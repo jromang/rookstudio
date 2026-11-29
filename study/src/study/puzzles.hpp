@@ -95,6 +95,19 @@ class PuzzleStore {
     [[nodiscard]] std::vector<uint32_t> pick(int list, int rating, std::size_t n,
                                              const std::function<bool(const std::string& id)>& skip,
                                              uint64_t seed) const;
+    // Up to `n` puzzles of ratings `low` to `high`, at random among them all and never outside (#121), with the same
+    // puzzles left out.
+    [[nodiscard]] std::vector<uint32_t> pickBetween(int list, int low, int high, std::size_t n,
+                                                    const std::function<bool(const std::string& id)>& skip,
+                                                    uint64_t seed) const;
+    // How many puzzles of ratings `low` to `high` a pick could give, counted up to `limit`: each one looked at, for a
+    // range of a few hundred.
+    [[nodiscard]] std::size_t countBetween(int list, int low, int high,
+                                           const std::function<bool(const std::string& id)>& skip,
+                                           std::size_t limit) const;
+    // The puzzles a pick could give, by rating (RATINGS entries, 0 to 4095), skip aside: one pass over the list, or
+    // over the whole store for -1 (a fraction of a second warm, longer from the disk: off the frame).
+    [[nodiscard]] std::vector<uint32_t> ratingCounts(int list) const;
 
     // A puzzle, by its number (0 to size() - 1).
     [[nodiscard]] Puzzle puzzle(uint32_t number) const;
@@ -103,6 +116,10 @@ class PuzzleStore {
 
    private:
     [[nodiscard]] const uint8_t* record(uint32_t number) const;
+    // Candidates of [first, last) of `list` (-1: every puzzle) given to `take` in a random order until `enough` says
+    // so; too many to list, `draws` drawn at random instead (some twice).
+    void drawFrom(int list, uint32_t first, uint32_t last, std::size_t draws, const std::function<uint64_t()>& random,
+                  const std::function<void(uint32_t)>& take, const std::function<bool()>& enough) const;
     struct List {
         const uint8_t* skips = nullptr;  // (first, offset) every 128 puzzles
         const uint8_t* data  = nullptr;  // the gaps between the others, as varints

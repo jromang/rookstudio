@@ -545,11 +545,16 @@ std::string puzzleOpeningName(std::string_view key) {
 
 int difficultyOffset(PuzzleDifficulty difficulty) {
     switch (difficulty) {
+        case PuzzleDifficulty::Easiest:
+            return -600;
         case PuzzleDifficulty::Easier:
             return -300;
         case PuzzleDifficulty::Harder:
             return 300;
+        case PuzzleDifficulty::Hardest:
+            return 600;
         case PuzzleDifficulty::Normal:
+        case PuzzleDifficulty::Range:
             break;
     }
     return 0;
@@ -557,14 +562,96 @@ int difficultyOffset(PuzzleDifficulty difficulty) {
 
 const char* difficultyKey(PuzzleDifficulty difficulty) {
     switch (difficulty) {
+        case PuzzleDifficulty::Easiest:
+            return "easiest";
         case PuzzleDifficulty::Easier:
             return "easier";
         case PuzzleDifficulty::Harder:
             return "harder";
+        case PuzzleDifficulty::Hardest:
+            return "hardest";
         case PuzzleDifficulty::Normal:
+        case PuzzleDifficulty::Range:
             break;
     }
     return "normal";
+}
+
+std::pair<int, int> puzzleRangeRatings(int low, int high) {
+    return {low <= PUZZLE_RANGE_MIN ? 0 : low, high >= PUZZLE_RANGE_MAX ? 4095 : high};
+}
+
+std::string puzzleRangeText(int low, int high) {
+    const auto from = low <= PUZZLE_RANGE_MIN ? fmt::format("≤ {}", PUZZLE_RANGE_MIN) : std::to_string(low);
+    const auto to   = high >= PUZZLE_RANGE_MAX ? fmt::format("{}+", PUZZLE_RANGE_MAX) : std::to_string(high);
+    return from + "–" + to;
+}
+
+std::optional<std::pair<int, int>> puzzleRangeIn(std::string_view text) {
+    // Two numbers of three or four digits with a dash (or an en dash) between them, spaces allowed around it.
+    const auto digits = [&](std::size_t& at) -> std::optional<int> {
+        const auto from = at;
+        int v           = 0;
+        while (at < text.size() && text[at] >= '0' && text[at] <= '9' && at - from < 5) v = v * 10 + (text[at++] - '0');
+        const auto n = at - from;
+        if (n < 3 || n > 4 || (at < text.size() && text[at] >= '0' && text[at] <= '9')) return std::nullopt;
+        return v;
+    };
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] < '0' || text[i] > '9' || (i > 0 && text[i - 1] >= '0' && text[i - 1] <= '9')) continue;
+        std::size_t at = i;
+        const auto a   = digits(at);
+        if (!a) continue;
+        while (at < text.size() && text[at] == ' ') ++at;
+        if (text.substr(at, 1) == "-") {
+            at += 1;
+        } else if (text.substr(at, 3) == "–") {
+            at += 3;
+        } else {
+            continue;
+        }
+        while (at < text.size() && text[at] == ' ') ++at;
+        const auto b = digits(at);
+        if (!b) continue;
+        auto low  = std::clamp(std::min(*a, *b), PUZZLE_RANGE_MIN, PUZZLE_RANGE_MAX - PUZZLE_RANGE_STEP);
+        auto high = std::clamp(std::max(*a, *b), low + PUZZLE_RANGE_STEP, PUZZLE_RANGE_MAX);
+        return std::pair{low, high};
+    }
+    return std::nullopt;
+}
+
+PuzzleChoice readPuzzleChoice(const fs::path& folder) {
+    PuzzleChoice out;
+    const auto file = folder / "choice.json";
+    if (const auto j = readProfileJson(file)) {
+        ProfileEntries entries(file);
+        entries.entry("theme", [&] { out.theme = j->value("theme", ""); });
+        entries.entry("difficulty", [&] {
+            const auto key = j->value("difficulty", "normal");
+            for (const auto d : {PuzzleDifficulty::Easiest, PuzzleDifficulty::Easier, PuzzleDifficulty::Harder,
+                                 PuzzleDifficulty::Hardest})
+                if (key == difficultyKey(d)) out.difficulty = d;
+            if (key == "range") out.difficulty = PuzzleDifficulty::Range;
+        });
+        entries.entry("low", [&] { out.low = j->value("low", out.low); });
+        entries.entry("high", [&] { out.high = j->value("high", out.high); });
+        entries.sayUnread();
+    }
+    // Kept within the scale, the low bound under the high one (a hand edit).
+    out.low  = std::clamp(out.low, PUZZLE_RANGE_MIN, PUZZLE_RANGE_MAX - PUZZLE_RANGE_STEP);
+    out.high = std::clamp(out.high, out.low + PUZZLE_RANGE_STEP, PUZZLE_RANGE_MAX);
+    return out;
+}
+
+bool writePuzzleChoice(const fs::path& folder, const PuzzleChoice& choice) {
+    std::error_code ec;
+    fs::create_directories(folder, ec);
+    return writeJson(
+        folder / "choice.json",
+        {{"theme", choice.theme},
+         {"difficulty", choice.difficulty == PuzzleDifficulty::Range ? "range" : difficultyKey(choice.difficulty)},
+         {"low", choice.low},
+         {"high", choice.high}});
 }
 
 }  // namespace fcg

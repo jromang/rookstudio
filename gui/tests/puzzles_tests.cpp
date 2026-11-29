@@ -428,9 +428,64 @@ TEST_CASE("puzzles: the themes' names, the openings', the difficulties") {
     CHECK(puzzleThemeName("aThemeOfTomorrow") == "aThemeOfTomorrow");
     CHECK(puzzleOpeningName("Sicilian_Defense_Najdorf_Variation") == "Sicilian Defense Najdorf Variation");
     CHECK(puzzleThemesShown().size() >= 70);
+    CHECK(difficultyOffset(PuzzleDifficulty::Easiest) == -600);
     CHECK(difficultyOffset(PuzzleDifficulty::Easier) == -300);
     CHECK(difficultyOffset(PuzzleDifficulty::Normal) == 0);
+    CHECK(difficultyOffset(PuzzleDifficulty::Hardest) == 600);
+    CHECK(std::string(difficultyKey(PuzzleDifficulty::Easiest)) == "easiest");
     CHECK(std::string(difficultyKey(PuzzleDifficulty::Harder)) == "harder");
+    CHECK(std::string(difficultyKey(PuzzleDifficulty::Hardest)) == "hardest");
+    // A range is offline only: online, it asks at the user's level.
+    CHECK(std::string(difficultyKey(PuzzleDifficulty::Range)) == "normal");
+}
+
+TEST_CASE("puzzles: a range of ratings, as the page says it and as the command palette reads it (#121)") {
+    CHECK(puzzleRangeText(1400, 1600) == "1400–1600");
+    CHECK(puzzleRangeText(400, 600) == "≤ 400–600");
+    CHECK(puzzleRangeText(2800, 3000) == "2800–3000+");
+    CHECK(puzzleRangeRatings(1400, 1600) == std::pair{1400, 1600});
+    CHECK(puzzleRangeRatings(400, 3000) == std::pair{0, 4095});
+
+    CHECK(puzzleRangeIn("puzzles fork 1400-1600") == std::pair{1400, 1600});
+    CHECK(puzzleRangeIn("puzzles 1800 - 2000") == std::pair{1800, 2000});
+    CHECK(puzzleRangeIn("puzzles 1800–2000") == std::pair{1800, 2000});
+    CHECK(puzzleRangeIn("puzzles 2000-1800") == std::pair{1800, 2000});  // in order
+    CHECK(puzzleRangeIn("puzzles 100-500") == std::pair{400, 500});      // within the scale
+    CHECK(puzzleRangeIn("puzzles 2990-3500") == std::pair{2950, 3000});  // 50 points at least
+    CHECK(puzzleRangeIn("puzzles 1500-1500") == std::pair{1500, 1550});  // a range, not a point
+    CHECK_FALSE(puzzleRangeIn("puzzles fork"));
+    CHECK_FALSE(puzzleRangeIn("puzzles 1500"));
+    CHECK_FALSE(puzzleRangeIn("mate in 2-3"));
+    CHECK_FALSE(puzzleRangeIn("puzzles 12345-13000"));
+    CHECK_FALSE(puzzleRangeIn(""));
+}
+
+TEST_CASE("puzzles: the page's choice kept in the profile, a value of the wrong type or out of the scale set right") {
+    const test::ScratchDir folder("puzzles-choice");
+    // None yet: the user's level, every theme, the range a newcomer finds.
+    CHECK(readPuzzleChoice(folder) == PuzzleChoice{});
+    for (const auto& choice :
+         {PuzzleChoice{.theme = "fork", .difficulty = PuzzleDifficulty::Range, .low = 1725, .high = 2000},
+          PuzzleChoice{.theme = "opening:Sicilian_Defense", .difficulty = PuzzleDifficulty::Hardest},
+          PuzzleChoice{.difficulty = PuzzleDifficulty::Easiest, .low = 400, .high = 3000}}) {
+        REQUIRE(writePuzzleChoice(folder, choice));
+        CHECK(readPuzzleChoice(folder) == choice);
+    }
+    // A hand edit: a bound out of the scale, the bounds crossed, a difficulty of another version.
+    std::ofstream(folder / "choice.json", std::ios::binary)
+        << R"({"theme": "pin", "difficulty": "impossible", "low": 2990, "high": 100})";
+    const auto edited = readPuzzleChoice(folder);
+    CHECK(edited.theme == "pin");
+    CHECK(edited.difficulty == PuzzleDifficulty::Normal);
+    CHECK(edited.low == 2950);
+    CHECK(edited.high == 3000);
+    // A value of the wrong type: the others kept, the file set aside.
+    std::ofstream(folder / "choice.json", std::ios::binary) << R"({"theme": 7, "difficulty": "range", "low": 1600})";
+    const auto typed = readPuzzleChoice(folder);
+    CHECK(typed.theme.empty());
+    CHECK(typed.difficulty == PuzzleDifficulty::Range);
+    CHECK(typed.low == 1600);
+    CHECK(typed.high == 1650);  // over the low bound
 }
 
 namespace {

@@ -3046,6 +3046,7 @@ class App {
         std::string label;
         std::string where;  // the page, the tournament or the menu it belongs to, shown beside it, searched after it
         std::function<void()> run;
+        bool fallback = false;  // the guide searched for what is typed: after every other match, which it always is
     };
     void drawPalette();
     [[nodiscard]] std::vector<PaletteEntry> paletteEntries();

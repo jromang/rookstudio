@@ -499,6 +499,9 @@ class App::ModulesContext final : public AppContext {
     void stopReview() override { app_.training_->stopReview(); }
     void drawReviewNext(bool enter) override { app_.training_->drawReviewNext(enter); }
 
+    // The command palette.
+    std::string paletteQuery() const override { return app_.palette_query_; }
+
     // The user's mistakes, their module's.
     std::map<std::string, std::size_t> mistakeKinds(uint32_t since) override {
         return app_.mistakes_->mistakeKinds(since);

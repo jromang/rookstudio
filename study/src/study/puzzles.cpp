@@ -519,6 +519,28 @@ bool PuzzleStore::inList(int list, uint32_t puzzle) const {
     return found;
 }
 
+void PuzzleStore::drawFrom(int list, uint32_t first, uint32_t last, std::size_t draws,
+                           const std::function<uint64_t()>& random, const std::function<void(uint32_t)>& take,
+                           const std::function<bool()>& enough) const {
+    if (first >= last) return;
+    std::vector<uint32_t> candidates;
+    if (list >= 0) {
+        candidates = listed(list, first, last);
+    } else if (last - first <= 4 * CHUNK * 64) {
+        for (uint32_t k = first; k < last; ++k) candidates.push_back(k);
+    } else {
+        for (std::size_t tries = 0; !enough() && tries < draws; ++tries)
+            take(first + static_cast<uint32_t>(random() % (last - first)));
+        return;
+    }
+    // Shuffled as far as needed (Fisher and Yates, the same everywhere for a seed).
+    for (std::size_t i = 0; i < candidates.size() && !enough(); ++i) {
+        const auto j = i + static_cast<std::size_t>(random() % (candidates.size() - i));
+        std::swap(candidates[i], candidates[j]);
+        take(candidates[i]);
+    }
+}
+
 std::vector<uint32_t> PuzzleStore::pick(int list, int rating, std::size_t n,
                                         const std::function<bool(const std::string&)>& skip, uint64_t seed) const {
     std::vector<uint32_t> out;
@@ -532,28 +554,85 @@ std::vector<uint32_t> PuzzleStore::pick(int list, int rating, std::size_t n,
         if (skip && skip(text62(load32(r + 1), 5))) return;
         out.push_back(k);
     };
+    const auto enough = [&] { return out.size() >= n; };
     for (const int window : {100, 200, 400, 800, 1600, RATINGS}) {
         const auto [first, last] = ratingRange(rating - window, rating + window);
-        if (first >= last) continue;
-        std::vector<uint32_t> candidates;
-        if (list >= 0) {
-            candidates = listed(list, first, last);
-        } else if (last - first <= 4 * CHUNK * 64) {
-            for (uint32_t k = first; k < last; ++k) candidates.push_back(k);
-        } else {
-            // Too many to list: drawn at random, a few times as many as wanted.
-            for (std::size_t tries = 0; out.size() < n && tries < 50 * n; ++tries)
-                take(first + static_cast<uint32_t>(rng() % (last - first)));
-            if (out.size() >= n) break;
-            continue;
+        drawFrom(list, first, last, 50 * n, [&] { return rng(); }, take, enough);
+        if (enough()) break;
+    }
+    return out;
+}
+
+std::vector<uint32_t> PuzzleStore::pickBetween(int list, int low, int high, std::size_t n,
+                                               const std::function<bool(const std::string&)>& skip,
+                                               uint64_t seed) const {
+    std::vector<uint32_t> out;
+    if (count_ == 0 || n == 0) return out;
+    std::mt19937_64 rng(seed);
+    std::unordered_set<uint32_t> tried;
+    const auto take = [&](uint32_t k) {
+        if (!tried.insert(k).second) return;
+        const uint8_t* r = record(k);
+        if (static_cast<int8_t>(r[8]) < 0) return;
+        if (skip && skip(text62(load32(r + 1), 5))) return;
+        out.push_back(k);
+    };
+    const auto enough        = [&] { return out.size() >= n; };
+    const auto [first, last] = ratingRange(low, high);
+    drawFrom(list, first, last, 50 * n, [&] { return rng(); }, take, enough);
+    // Drawn at random from a wide range of every puzzle, most of it seen: the rest looked for in order, so that a few
+    // left are found.
+    if (!enough() && list < 0 && last - first > 4 * CHUNK * 64)
+        for (uint32_t k = first; k < last && !enough(); ++k) take(k);
+    return out;
+}
+
+std::size_t PuzzleStore::countBetween(int list, int low, int high, const std::function<bool(const std::string&)>& skip,
+                                      std::size_t limit) const {
+    std::size_t n = 0;
+    if (count_ == 0) return n;
+    const auto range     = ratingRange(low, high);
+    const uint32_t first = range.first, last = range.second;  // not a structured binding: captured below
+    const auto count = [&](uint32_t k) {
+        const uint8_t* r = record(k);
+        if (static_cast<int8_t>(r[8]) < 0) return;
+        if (skip && skip(text62(load32(r + 1), 5))) return;
+        ++n;
+    };
+    if (list >= 0) {
+        if (list >= static_cast<int>(lists_.size()) || first >= last) return n;
+        walk(lists_[static_cast<std::size_t>(list)], first, [&](uint32_t k) {
+            if (k >= last || n >= limit) return false;
+            count(k);
+            return true;
+        });
+    } else {
+        for (uint32_t k = first; k < last && n < limit; ++k) count(k);
+    }
+    return n;
+}
+
+std::vector<uint32_t> PuzzleStore::ratingCounts(int list) const {
+    std::vector<uint32_t> out(RATINGS, 0);
+    if (count_ == 0 || list >= static_cast<int>(lists_.size())) return out;
+    // A cursor along the records: the list's puzzles come in order, most a few records after the one before.
+    uint32_t at      = 0;
+    const uint8_t* r = records_ + load64(blocks_);
+    const auto add   = [&](uint32_t k) {
+        if (k / BLOCK != at / BLOCK || k < at) {
+            at = k - k % BLOCK;
+            r  = records_ + load64(blocks_ + 8ull * (k / BLOCK));
         }
-        // Shuffled as far as needed (Fisher and Yates, the same everywhere for a seed).
-        for (std::size_t i = 0; i < candidates.size() && out.size() < n; ++i) {
-            const auto j = i + static_cast<std::size_t>(rng() % (candidates.size() - i));
-            std::swap(candidates[i], candidates[j]);
-            take(candidates[i]);
-        }
-        if (out.size() >= n) break;
+        for (; at < k; ++at) r += r[0];
+        if (static_cast<int8_t>(r[8]) >= 0) ++out[std::min<std::size_t>(load16(r + 5), RATINGS - 1)];
+    };
+    if (list < 0) {
+        for (uint32_t k = 0; k < count_; ++k) add(k);
+    } else {
+        walk(lists_[static_cast<std::size_t>(list)], 0, [&](uint32_t k) {
+            add(k);
+            return true;
+        });
     }
     return out;
 }

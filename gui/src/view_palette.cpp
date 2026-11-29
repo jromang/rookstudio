@@ -694,9 +694,11 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             add(trf("Guide: {}", s.heading->title), TR("Guide"), [this, id = en->headings[i].id] { guide_.open(id); });
         }
     }
-    if (!palette_query_.empty())
+    if (!palette_query_.empty()) {
         add(trf("Search the guide for “{}”", palette_query_), TR("Guide"),
             [this, q = palette_query_] { guide_.search(q); });
+        out.back().fallback = true;
+    }
     return out;
 }
 
@@ -759,7 +761,11 @@ void App::drawPalette() {
         labels.push_back(e.label);
         wheres.push_back(e.where);
     }
-    const auto order  = palette::rank(palette_query_, labels, &wheres);
+    auto order = palette::rank(palette_query_, labels, &wheres);
+    // The guide's search holds what is typed word for word, so it matches best: it goes after the entries that match,
+    // so that Enter runs "Puzzles: Fork · 1400-1600" for "puzzles fork 1400-1600" rather than a search.
+    std::stable_partition(order.begin(), order.end(),
+                          [&](int i) { return !entries[static_cast<std::size_t>(i)].fallback; });
     const int matches = static_cast<int>(order.size());
 
     bool moved = false;

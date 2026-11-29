@@ -23,6 +23,7 @@
 #include <set>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include <chess.hpp>
@@ -202,10 +203,35 @@ enum class PuzzleAnswer { Right, Solved, Wrong };
 // An opening tag ("Sicilian_Defense_Najdorf_Variation") as a name ("Sicilian Defense Najdorf Variation").
 [[nodiscard]] std::string puzzleOpeningName(std::string_view key);
 
-// Lichess's puzzle difficulties, by how far from the user's rating: easier -300, normal, harder +300.
-enum class PuzzleDifficulty { Easier, Normal, Harder };
-[[nodiscard]] int difficultyOffset(PuzzleDifficulty difficulty);
-[[nodiscard]] const char* difficultyKey(PuzzleDifficulty difficulty);  // "easier", "normal", "harder"
+// Lichess's puzzle difficulties, by how far from the user's rating: easiest -600, easier -300, normal, harder +300,
+// hardest +600; or, offline only, a range of ratings of the user's (#121).
+enum class PuzzleDifficulty { Easiest, Easier, Normal, Harder, Hardest, Range };
+[[nodiscard]] int difficultyOffset(PuzzleDifficulty difficulty);  // 0 for a range
+// Lichess's word ("easiest" to "hardest"); "normal" for a range, which Lichess does not know.
+[[nodiscard]] const char* difficultyKey(PuzzleDifficulty difficulty);
+
+// A range's bounds: by 50 points from 400 ("and below") to 3000 ("and above").
+constexpr int PUZZLE_RANGE_MIN  = 400;
+constexpr int PUZZLE_RANGE_MAX  = 3000;
+constexpr int PUZZLE_RANGE_STEP = 50;
+// The ratings a range asks of the store: its open ends to the ends of the scale.
+[[nodiscard]] std::pair<int, int> puzzleRangeRatings(int low, int high);
+// A range as the page says it: "1400–1600", "≤ 400–600", "2800–3000+".
+[[nodiscard]] std::string puzzleRangeText(int low, int high);
+// A range typed in the command palette ("puzzles fork 1400-1600"), its bounds in order and kept within the scale;
+// none when the text has none.
+[[nodiscard]] std::optional<std::pair<int, int>> puzzleRangeIn(std::string_view text);
+
+// The page's choice, kept from a launch to the next (choice.json in the profile's puzzles/ folder): the theme ("" every
+// theme, a theme's key, "opening:<key>"), the difficulty, the range's bounds (kept while a level is chosen).
+struct PuzzleChoice {
+    std::string theme;
+    PuzzleDifficulty difficulty = PuzzleDifficulty::Normal;
+    int low = 1400, high = 1600;
+    bool operator==(const PuzzleChoice&) const = default;
+};
+[[nodiscard]] PuzzleChoice readPuzzleChoice(const std::filesystem::path& folder);
+bool writePuzzleChoice(const std::filesystem::path& folder, const PuzzleChoice& choice);
 
 // A series on the Board page.
 struct PuzzleRun {

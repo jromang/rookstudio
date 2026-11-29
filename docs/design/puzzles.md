@@ -89,6 +89,20 @@ to 30 on the 32 hardware threads):
   (4,412,284 puzzles read), the program closed, then *Go on* from the frame's end (a Range request): the store came out
   byte for byte the one of the bench, its header's date apart.
 
+## Picking
+
+A series near a rating (`PuzzleStore::pick`) takes the puzzles within 100 points of it, at random, and widens the window
+(200, 400, 800, 1,600 points, then every rating) while it has too few. A range of the user's (#121, `pickBetween`)
+takes them at random from the whole range and never widens it: a series of a range that holds fewer than 20 puzzles
+never seen is shorter, and the page says so before it starts. Either way, the puzzles its players disliked (a negative
+popularity) and the ones seen are left out; a window of every puzzle too wide to list is drawn from at random, and a
+range then looks through the rest in order, so that the last few left are found.
+
+The range's slider shows the theme's puzzles by rating (`ratingCounts`: one pass over the list, or over every record
+for every theme, off the frame, kept until the store changes). How many puzzles of the range were never seen is the
+range's count less the ones of the results in it, or, when the range holds 1,000 puzzles or fewer, each one looked at
+(`countBetween`) as a pick looks at it.
+
 ## The RookStudio rating
 
 Glicko-2 (`study/glicko2.hpp`), Lichess's system constant (0.75): each offline puzzle is a game against the puzzle's

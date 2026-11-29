@@ -280,6 +280,84 @@ TEST_CASE("puzzles: a rating's puzzles, a theme's and an opening's, picked at ra
     CHECK(far.size() == 5);
 }
 
+TEST_CASE("puzzles: a range of ratings picked within it only, counted, and the puzzles by rating (#121)") {
+    const auto puzzles = randomPuzzles(4000, 83);
+    std::vector<std::string> lines;
+    for (const auto& p : puzzles) lines.push_back(lineOf(p));
+    const PuzzleStore store(made(fs::temp_directory_path() / "puzzles-range", lines));
+    const auto fork = store.themeList("fork");
+    REQUIRE(fork);
+    const auto has = [](const std::vector<std::string>& tags, const std::string& tag) {
+        return std::find(tags.begin(), tags.end(), tag) != tags.end();
+    };
+    // What a pick can give: not disliked, of the list, within the ratings.
+    const auto kept = [&](int list, int low, int high, const std::set<std::string>& seen) {
+        std::size_t n = 0;
+        for (const auto& p : puzzles)
+            n += p.popularity >= 0 && p.rating >= low && p.rating <= high && !seen.count(p.id) &&
+                 (list < 0 || has(p.themes, "fork"));
+        return n;
+    };
+
+    // The puzzles by rating, of every puzzle and of a list.
+    const auto all = store.ratingCounts(-1), forks = store.ratingCounts(*fork);
+    REQUIRE(all.size() == 4096);
+    REQUIRE(forks.size() == 4096);
+    std::size_t in_all = 0, in_forks = 0;
+    for (int r = 1400; r <= 1600; ++r) {
+        in_all += all[static_cast<std::size_t>(r)];
+        in_forks += forks[static_cast<std::size_t>(r)];
+    }
+    CHECK(in_all == kept(-1, 1400, 1600, {}));
+    CHECK(in_forks == kept(*fork, 1400, 1600, {}));
+    std::size_t total = 0;
+    for (const auto n : all) total += n;
+    CHECK(total == kept(-1, 0, 4095, {}));
+
+    // Counted one by one, the seen ones left out; up to a limit.
+    std::set<std::string> seen;
+    for (const auto& p : puzzles)
+        if (p.rating >= 1500 && p.rating <= 1550 && seen.size() < 25) seen.insert(p.id);
+    const auto skip = [&](const std::string& id) { return seen.count(id) > 0; };
+    CHECK(store.countBetween(*fork, 1500, 1600, skip, SIZE_MAX) == kept(*fork, 1500, 1600, seen));
+    CHECK(store.countBetween(-1, 1500, 1600, skip, SIZE_MAX) == kept(-1, 1500, 1600, seen));
+    CHECK(store.countBetween(-1, 1500, 1600, skip, 10) == 10);
+
+    // Picked: within the range only, never twice, never seen nor disliked; the same seed, the same picks.
+    const auto picked = store.pickBetween(*fork, 1500, 1600, 20, skip, 11);
+    CHECK(picked.size() == std::min<std::size_t>(20, kept(*fork, 1500, 1600, seen)));
+    CHECK(std::set<uint32_t>(picked.begin(), picked.end()).size() == picked.size());
+    for (const auto k : picked) {
+        const auto p = store.puzzle(k);
+        CHECK((p.rating >= 1500 && p.rating <= 1600));
+        CHECK(has(p.themes, "fork"));
+        CHECK(p.popularity >= 0);
+        CHECK(seen.count(p.id) == 0);
+    }
+    CHECK(store.pickBetween(*fork, 1500, 1600, 20, skip, 11) == picked);
+
+    // A narrow range of few puzzles: all of them and no more, where pick() would widen its window.
+    int narrow = 0;
+    for (int r = 1000; r < 3000 && narrow == 0; ++r)
+        if (const auto n = kept(*fork, r, r + 9, {}); n > 0 && n < 20) narrow = r;
+    REQUIRE(narrow > 0);
+    const auto few = store.pickBetween(*fork, narrow, narrow + 9, 20, {}, 5);
+    CHECK(few.size() == kept(*fork, narrow, narrow + 9, {}));
+    for (const auto k : few) CHECK((store.ratingOf(k) >= narrow && store.ratingOf(k) <= narrow + 9));
+    CHECK(store.pick(*fork, narrow + 5, 20, {}, 5).size() == 20);
+    // Nothing in it: none. Every puzzle of the whole scale, all seen but a few: those few found.
+    CHECK(store.pickBetween(-1, 5000, 6000, 20, {}, 5).empty());
+    std::set<std::string> nearly_all;
+    for (const auto& p : puzzles) nearly_all.insert(p.id);
+    std::vector<std::string> left;
+    for (const auto& p : puzzles)
+        if (p.popularity >= 0 && left.size() < 3) left.push_back(p.id);
+    for (const auto& id : left) nearly_all.erase(id);
+    const auto last =
+        store.pickBetween(-1, 0, 4095, 20, [&](const std::string& id) { return nearly_all.count(id) > 0; }, 5);
+    CHECK(last.size() == left.size());
+}
+
 TEST_CASE("puzzles: a reading cut short goes on from its mark, and gives the same store") {
     const auto puzzles = randomPuzzles(1500, 82);
     std::vector<std::string> lines;

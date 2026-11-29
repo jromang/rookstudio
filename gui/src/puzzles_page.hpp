@@ -16,9 +16,12 @@
 #include <cstdint>
 #include <filesystem>
 #include <future>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
+#include <tuple>
+#include <vector>
 
 #include <chess.hpp>
 
@@ -84,6 +87,9 @@ class PuzzlesPage final : public TrainingKind {
     [[nodiscard]] std::shared_ptr<const study::PuzzleStore> store() const { return offline_puzzles_->store(); }
     [[nodiscard]] PuzzleRating puzzleRating();  // the user's, or where it would start
     [[nodiscard]] PuzzleRecord& puzzleRecord();
+    // A range chosen offline (#121): how many of its puzzles of the theme chosen were never seen; none while they are
+    // counted, or when no range is chosen or the database is not there.
+    [[nodiscard]] std::optional<std::size_t> rangeLeft();
     [[nodiscard]] bool puzzleScopes() const;  // the token may read and write puzzles
     // Why the last request of the batch online gave nothing (empty when it went through), as the Puzzles part says it.
     [[nodiscard]] const std::string& onlineError() const { return online_error_; }
@@ -114,6 +120,17 @@ class PuzzlesPage final : public TrainingKind {
     [[nodiscard]] std::string puzzleLock() const;                  // why a series cannot start, empty when it can
     // A series.
     void startPuzzles();  // of the page's choice
+    // The page's choice (theme, difficulty, range), read from the profile once; saved when it changed (not by a run
+    // for screenshots).
+    void loadChoice();
+    void saveChoice();
+    [[nodiscard]] PuzzleChoice choice() const;
+    // A range (#121): its slider (the puzzles of the theme by rating behind it, the user's rating marked) and the line
+    // that says how many puzzles it holds that the user never saw, that count (none while the puzzles are counted).
+    std::optional<std::size_t> drawRange(bool& enter, const study::PuzzleStore& store, int list);
+    [[nodiscard]] std::optional<std::size_t> rangeLeftOf(const study::PuzzleStore& store, int list);
+    [[nodiscard]] const std::vector<uint32_t>* countsOf(int list);                       // null while counted
+    [[nodiscard]] std::optional<int> chosenList(const study::PuzzleStore& store) const;  // -1 every puzzle
     void startPuzzleRun(std::unique_ptr<PuzzleRun> run);
     void askPuzzle();  // the next puzzle of the queue, the opponent's move played
     void showPuzzlePosition(std::size_t index,
@@ -164,6 +181,20 @@ class PuzzlesPage final : public TrainingKind {
     bool puzzles_online_ = false;
     std::string puzzles_theme_;
     PuzzleDifficulty puzzles_difficulty_ = PuzzleDifficulty::Normal;
+    int puzzles_low_ = 1400, puzzles_high_ = 1600;  // the range's bounds, kept while a level is chosen
+    bool choice_loaded_ = false;
+    PuzzleChoice choice_saved_;
+    // The range's slider: the bound typed (1 low, 2 high, 0 none) and its text; the puzzles by rating of each list
+    // (-1 every puzzle) of the store they were counted in, counted off the frame.
+    int range_typing_      = 0;
+    bool range_typing_new_ = false;  // focus given to its field
+    std::array<char, 8> range_text_{};
+    const study::PuzzleStore* counts_store_ = nullptr;
+    std::map<int, std::vector<uint32_t>> rating_counts_;
+    std::map<int, std::future<std::vector<uint32_t>>> rating_counting_;
+    // The puzzles of the range never seen, counted one by one when they are few: for (list, low, high, seen).
+    std::tuple<int, int, int, std::size_t> left_key_{-2, 0, 0, 0};
+    std::size_t left_count_              = 0;
     bool puzzles_themes_open_            = false;  // the list of every theme and opening
     std::array<char, 48> puzzles_filter_{};
     // A series on the Board page.

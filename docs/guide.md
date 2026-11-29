@@ -2129,9 +2129,19 @@ kept apart). Nothing leaves the machine but the request for the file.
 **The choice.** *Offline* (the database) or *Online* (your Lichess account, see [Lichess puzzles
 online](#lichess-puzzles-online)); a theme among the first ones offered, each with how often you solve it at the first
 try, or among *All themes…*, which lists every theme and every opening with its puzzles (type a few letters to find
-one); and a difficulty: *Easier* (300 points under your rating), *Your rating*, *Harder* (300 over). *Start · 20
-puzzles* (Enter) begins a series near your rating, never a puzzle you saw before; Ctrl+K has *Puzzles: Fork* and the
-other themes, which start a series at once.
+one); and a difficulty, one of Lichess's five: *Easiest* (600 points under your rating), *Easier* (300 under), *Your
+rating*, *Harder* (300 over), *Hardest* (600 over). *Start · 20 puzzles* (Enter) begins a series near the rating chosen,
+never a puzzle you saw before; Ctrl+K has *Puzzles: Fork* and the other themes, which start a series at once. The
+choice is kept for the next time.
+
+**A range of ratings.** Offline, *Range…* chooses the puzzles' ratings yourself, whatever yours: 1400 to 1600, say. Its
+slider goes from 400 (and below) to 3000 (and above) by 50 points; behind it, the puzzles of the theme chosen by rating,
+your rating dashed. Drag a bound, or give it the focus (Tab, or a click) and move it with ←/→ (50 points) or Page
+Up/Page Down (200); Enter or a double click types it exactly. The line below says how many puzzles of the range you
+have never seen. A series takes them at random from the whole range and never outside it: when it holds fewer than 20,
+the series is shorter, and the line says so before it starts. These puzzles count for your rating as the others do.
+In Ctrl+K, a range typed after the theme starts a series at once: `puzzles fork 1400-1600`, `puzzles 1800-2000`. Online,
+Lichess knows only its five levels: a range chosen offline asks at *Your rating* there, and stays for offline puzzles.
 
 **A series** takes the Board page, its column becoming the puzzle's, as the repertoires' training does; the game on the
 board waits among the recent games and comes back after it. The board shows the position from your side, the

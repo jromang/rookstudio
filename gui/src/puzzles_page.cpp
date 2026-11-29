@@ -14,12 +14,15 @@
 
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <chrono>
 #include <cmath>
 #include <ctime>
 #include <map>
+#include <set>
 #include <string>
 #include <string_view>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -168,7 +171,11 @@ PuzzlesPage::PuzzlesPage(PuzzlesContext& app)
                [this](Retry what) { askAgain(what); }),
       offline_puzzles_(std::make_unique<OfflinePuzzles>(app.jobs(), app.profileDir() / "lichess-puzzles")) {}
 
-PuzzlesPage::~PuzzlesPage() = default;
+PuzzlesPage::~PuzzlesPage() {
+    // The puzzles by rating still counted: their tasks end in a moment, kept until then rather than waited for here.
+    for (auto& [list, counting] : rating_counting_)
+        if (counting.valid()) app_.jobs().park(std::move(counting));
+}
 
 bool PuzzlesPage::hidesAids() const {
     return puzzle_ && (puzzle_->phase == PuzzlePhase::Asking || puzzle_->phase == PuzzlePhase::Reply);
@@ -299,6 +306,7 @@ void PuzzlesPage::sendOnlineResults() {
 }
 
 void PuzzlesPage::poll() {
+    loadChoice();
     if (offline_puzzles_) {
         if (isReady(offline_puzzles_update_)) {
             const auto size  = offline_puzzles_update_.get();
@@ -444,6 +452,7 @@ void PuzzlesPage::drawHomeLine() {
 }
 
 bool PuzzlesPage::startTheme(const std::string& theme) {
+    loadChoice();
     puzzles_theme_ = theme;
     if (store()) {
         puzzles_online_ = false;
@@ -460,9 +469,28 @@ bool PuzzlesPage::startTheme(const std::string& theme) {
 }
 
 void PuzzlesPage::addCommands(const PaletteAdd& add, const std::string& training_view) {
+    loadChoice();
     add(TR("Puzzles"), training_view, [this] { app_.showTrainingPage(TrainingPart::Puzzles); });
     if (offline_puzzles_) {
         const auto store = offline_puzzles_->store();
+        // A range typed ("puzzles fork 1400-1600", #121): a series of each theme in it, at once.
+        if (const auto range = puzzleRangeIn(app_.paletteQuery()); range && store && puzzleLock().empty()) {
+            const auto words = fmt::format("{}-{}", range->first, range->second);
+            const auto start = [this, range = *range](std::string theme) {
+                puzzles_online_     = false;
+                puzzles_theme_      = std::move(theme);
+                puzzles_difficulty_ = PuzzleDifficulty::Range;
+                puzzles_low_        = range.first;
+                puzzles_high_       = range.second;
+                startPuzzles();
+            };
+            add(trf("Puzzles: random · {}", words), TR("Training"), [start] { start({}); });
+            for (const auto key : puzzleThemesShown()) {
+                if (!store->themeList(key)) continue;
+                add(trf("Puzzles: {} · {}", puzzleThemeName(key), words), TR("Training"),
+                    [start, key = std::string(key)] { start(key); });
+            }
+        }
         if (store && puzzleLock().empty()) {
             add(TR("Puzzles: random"), TR("Training"), [this] {
                 puzzles_online_ = false;
@@ -514,12 +542,114 @@ void PuzzlesPage::addFocusWords(FocusWords& words, const std::string& w) {
         app_.showTrainingPage(TrainingPart::Puzzles);
         startOffline(w.substr(13));
     });
+    words.on({"puzzles-range=*"}, [&] {  // puzzles-range=LOW-HIGH: the Puzzles part, that range chosen (#121)
+        loadChoice();
+        app_.showTrainingPage(TrainingPart::Puzzles);
+        if (const auto range = puzzleRangeIn(w.substr(14))) {
+            puzzles_online_     = false;
+            puzzles_difficulty_ = PuzzleDifficulty::Range;
+            puzzles_low_        = range->first;
+            puzzles_high_       = range->second;
+        }
+    });
     words.on({"puzzles-series", "puzzles-series=*"}, [&] {
         // puzzles-series[=THEME]: a series of the offline puzzles at once, of THEME (a Lichess key) or any.
+        loadChoice();
         puzzles_online_ = false;
         puzzles_theme_  = w.size() > 15 ? w.substr(15) : std::string();
         startPuzzles();
     });
+}
+
+// ---------------------------------------------------------------------------
+// The choice
+
+void PuzzlesPage::loadChoice() {
+    if (choice_loaded_) return;
+    choice_loaded_      = true;
+    choice_saved_       = readPuzzleChoice(puzzlesFolder());
+    puzzles_theme_      = choice_saved_.theme;
+    puzzles_difficulty_ = choice_saved_.difficulty;
+    puzzles_low_        = choice_saved_.low;
+    puzzles_high_       = choice_saved_.high;
+}
+
+PuzzleChoice PuzzlesPage::choice() const {
+    return {.theme = puzzles_theme_, .difficulty = puzzles_difficulty_, .low = puzzles_low_, .high = puzzles_high_};
+}
+
+void PuzzlesPage::saveChoice() {
+    if (!choice_loaded_ || app_.scripted()) return;
+    const auto now = choice();
+    if (now == choice_saved_) return;
+    choice_saved_ = now;  // a write that fails is not tried again each frame
+    (void)writePuzzleChoice(puzzlesFolder(), now);
+}
+
+std::optional<int> PuzzlesPage::chosenList(const study::PuzzleStore& store) const {
+    if (puzzles_theme_.empty()) return -1;
+    if (std::string_view(puzzles_theme_).rfind(OPENING_PREFIX, 0) == 0)
+        return store.openingList(puzzles_theme_.substr(OPENING_PREFIX.size()));
+    return store.themeList(puzzles_theme_);
+}
+
+const std::vector<uint32_t>* PuzzlesPage::countsOf(int list) {
+    const auto shared = store();
+    if (!shared) return nullptr;
+    if (shared.get() != counts_store_) {  // another store (Update): counted again
+        counts_store_ = shared.get();
+        rating_counts_.clear();
+        for (auto& [l, counting] : rating_counting_)
+            if (counting.valid()) app_.jobs().park(std::move(counting));
+        rating_counting_.clear();
+    }
+    if (const auto it = rating_counts_.find(list); it != rating_counts_.end()) return &it->second;
+    auto& counting = rating_counting_[list];
+    if (!counting.valid()) {
+        counting = std::async(std::launch::async, [shared, list] { return shared->ratingCounts(list); });
+    } else if (isReady(counting)) {
+        auto& counts = rating_counts_[list] = counting.get();
+        rating_counting_.erase(list);
+        return &counts;
+    }
+    return nullptr;
+}
+
+std::optional<std::size_t> PuzzlesPage::rangeLeft() {
+    const auto shared = store();
+    if (!shared || puzzles_online_ || puzzles_difficulty_ != PuzzleDifficulty::Range) return std::nullopt;
+    const auto list = chosenList(*shared);
+    return list ? rangeLeftOf(*shared, *list) : std::nullopt;
+}
+
+std::optional<std::size_t> PuzzlesPage::rangeLeftOf(const study::PuzzleStore& store, int list) {
+    const auto* counts = countsOf(list);
+    if (!counts) return std::nullopt;
+    const auto [low, high] = puzzleRangeRatings(puzzles_low_, puzzles_high_);
+    const auto& record     = puzzleRecord();
+    const std::tuple<int, int, int, std::size_t> key{list, low, high, record.seen.size()};
+    if (key == left_key_) return left_count_;
+    left_key_       = key;
+    std::size_t all = 0;
+    for (int r = low; r <= high && r < static_cast<int>(counts->size()); ++r)
+        all += (*counts)[static_cast<std::size_t>(r)];
+    if (all <= 1000) {
+        // Few: each one looked at, the seen ones left out as a pick leaves them.
+        left_count_ = store.countBetween(
+            list, low, high, [&](const std::string& id) { return record.seen.count(id) > 0; }, SIZE_MAX);
+    } else {
+        // Many: the ones seen of the range and the theme, as the results say them, taken off.
+        std::set<std::string> seen;
+        for (const auto& r : record.results) {
+            if (r.rating < low || r.rating > high) continue;
+            if (!puzzles_theme_.empty() &&
+                std::find(r.themes.begin(), r.themes.end(), puzzles_theme_) == r.themes.end())
+                continue;
+            seen.insert(r.id);
+        }
+        left_count_ = all - std::min(all, seen.size());
+    }
+    return left_count_;
 }
 
 // ---------------------------------------------------------------------------
@@ -529,6 +659,8 @@ std::string PuzzlesPage::puzzleLock() const { return app_.sessionLock(); }
 
 void PuzzlesPage::startPuzzles() {
     if (!puzzleLock().empty()) return;
+    loadChoice();
+    saveChoice();
     auto run = std::make_unique<PuzzleRun>();
     if (puzzles_online_) {
         auto* batch = onlineBatch();
@@ -556,18 +688,27 @@ void PuzzlesPage::startPuzzles() {
             }
             list = *found;
         }
-        const int rating =
-            static_cast<int>(std::lround(puzzleRating().glicko.rating)) + difficultyOffset(puzzles_difficulty_);
         const auto& seen = puzzleRecord().seen;
+        const auto skip  = [&](const std::string& id) { return seen.count(id) > 0; };
         const auto seed  = static_cast<uint64_t>(Clock::now().time_since_epoch().count());
-        for (const auto k :
-             store->pick(list, rating, PUZZLE_SERIES, [&](const std::string& id) { return seen.count(id) > 0; }, seed))
-            run->puzzles.push_back(store->puzzle(k));
+        const bool range = puzzles_difficulty_ == PuzzleDifficulty::Range;
+        std::vector<uint32_t> picked;
+        if (range) {
+            // A range of the user's (#121): within it only, at random, a shorter series when it holds fewer.
+            const auto [low, high] = puzzleRangeRatings(puzzles_low_, puzzles_high_);
+            picked                 = store->pickBetween(list, low, high, PUZZLE_SERIES, skip, seed);
+        } else {
+            const int rating =
+                static_cast<int>(std::lround(puzzleRating().glicko.rating)) + difficultyOffset(puzzles_difficulty_);
+            picked = store->pick(list, rating, PUZZLE_SERIES, skip, seed);
+        }
+        for (const auto k : picked) run->puzzles.push_back(store->puzzle(k));
         run->source = PuzzleRun::Source::Offline;
         run->title  = puzzles_theme_.empty() ? std::string(TR("Random"))
                       : std::string_view(puzzles_theme_).rfind("opening:", 0) == 0
                           ? puzzleOpeningName(puzzles_theme_.substr(8))
                           : puzzleThemeName(puzzles_theme_);
+        if (range) run->title += " · " + puzzleRangeText(puzzles_low_, puzzles_high_);
     }
     if (run->puzzles.empty()) {
         app_.toast(TR("No puzzle left of this choice: every one was seen."));
@@ -1513,42 +1654,276 @@ void PuzzlesPage::drawChooser(bool& enter) {
                       onlineBatch()->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(onlineBatch()->angle))
                       .c_str());
 
-    // The difficulty, then what starts.
+    // The difficulty: Lichess's five levels, and offline a range of the user's (#121); then what starts.
     ImGui::Spacing();
-    for (const auto d : {PuzzleDifficulty::Easier, PuzzleDifficulty::Normal, PuzzleDifficulty::Harder}) {
-        const char* label = d == PuzzleDifficulty::Easier   ? TR("Easier")
+    const bool range_chosen = puzzles_difficulty_ == PuzzleDifficulty::Range;
+    // Online, a range chosen offline asks at the user's level: Lichess knows no range.
+    const auto level = range_chosen && puzzles_online_ ? PuzzleDifficulty::Normal : puzzles_difficulty_;
+    const int base   = puzzles_online_ && lichessPuzzleRating() ? *lichessPuzzleRating()
+                                                                : static_cast<int>(std::lround(rating.glicko.rating));
+    for (const auto d : {PuzzleDifficulty::Easiest, PuzzleDifficulty::Easier, PuzzleDifficulty::Normal,
+                         PuzzleDifficulty::Harder, PuzzleDifficulty::Hardest}) {
+        const char* label = d == PuzzleDifficulty::Easiest  ? TR("Easiest")
+                            : d == PuzzleDifficulty::Easier ? TR("Easier")
                             : d == PuzzleDifficulty::Normal ? TR("Your rating")
-                                                            : TR("Harder");
-        if (chip(label, puzzles_difficulty_ == d, difficultyKey(d))) {
+                            : d == PuzzleDifficulty::Harder ? TR("Harder")
+                                                            : TR("Hardest");
+        if (chip(label, level == d, difficultyKey(d))) {
             puzzles_difficulty_ = d;
             app_.setEnterStartsPuzzles(true);
         }
+        const int offset = difficultyOffset(d);
+        tip(offset == 0  ? trf("About {}, your rating", base)
+            : offset < 0 ? trf("About {}, {} below your rating", base + offset, -offset)
+                         : trf("About {}, {} above your rating", base + offset, offset));
         ImGui::SameLine(0, px(4));
     }
-    ImGui::SameLine(0, px(12));
+    if (!puzzles_online_) {
+        ImGui::SameLine(0, px(8));
+        const auto at = ImGui::GetCursorScreenPos();
+        ImGui::GetWindowDrawList()->AddLine(ImVec2(at.x, at.y + px(3)),
+                                            ImVec2(at.x, at.y + ImGui::GetFrameHeight() - px(3)),
+                                            ImGui::GetColorU32(ImGuiCol_Separator));
+        ImGui::Dummy(ImVec2(px(1), ImGui::GetFrameHeight()));
+        ImGui::SameLine(0, px(8));
+        if (chip(TR("Range…"), range_chosen, "range")) {
+            puzzles_difficulty_ = PuzzleDifficulty::Range;
+            app_.setEnterStartsPuzzles(true);
+        }
+        tip(trf("Puzzles of the ratings you choose, whatever yours: {} now.",
+                puzzleRangeText(puzzles_low_, puzzles_high_)));
+    }
+    std::optional<std::size_t> left;  // a range's puzzles never seen, once counted
+    bool row_open = true;             // the chips' row goes on with what starts
+    if (!puzzles_online_ && range_chosen && store) {
+        ImGui::Spacing();  // the Range chip ended its row
+        row_open = false;
+        if (const auto list = chosenList(*store)) left = drawRange(enter, *store, *list);
+    } else if (puzzles_online_ && range_chosen) {
+        ImGui::NewLine();
+        row_open = false;
+        wrapped(trf("Lichess chooses its puzzles around your Lichess rating, at one of these five levels. Your range "
+                    "{} stays for offline puzzles.",
+                    puzzleRangeText(puzzles_low_, puzzles_high_)),
+                true);
+    } else {
+        ImGui::SameLine(0, px(12));
+    }
     if (!puzzles_online_) {
         if (state.ready) {
-            const auto label = trn("Start · {} puzzle", "Start · {} puzzles", PUZZLE_SERIES, PUZZLE_SERIES);
-            if (primaryButton(label.c_str(), lock.empty()) || (enter && lock.empty())) {
+            const bool none  = left && *left == 0;
+            const auto n     = left && *left > 0 ? std::min<std::size_t>(*left, PUZZLE_SERIES) : PUZZLE_SERIES;
+            const bool can   = lock.empty() && !none;
+            const auto label = trn("Start · {} puzzle", "Start · {} puzzles", n, n);
+            if (primaryButton(label.c_str(), can) || (enter && can)) {
                 enter = false;
                 startPuzzles();
             }
-            tip(lock.empty() ? std::string(TR("On the Board page, its column becoming the puzzle's; never a puzzle "
-                                              "you saw before."))
-                             : lock);
+            tip(!lock.empty() ? lock
+                : none
+                    ? std::string(TR("Every puzzle of this choice was seen: widen the range, or choose another theme."))
+                    : std::string(TR("On the Board page, its column becoming the puzzle's; never a puzzle you saw "
+                                     "before.")));
             ImGui::SameLine(0, px(8));
-            ImGui::TextDisabled("%s", TR("Enter · Ctrl+K “puzzles fork”"));
+            // A range's own words in Ctrl+K: its theme's name, then its bounds (an opening has none: Enter alone).
+            std::string keys = TR("Enter · Ctrl+K “puzzles fork”");
+            if (range_chosen && std::string_view(puzzles_theme_).rfind(OPENING_PREFIX, 0) == 0) {
+                keys = TR("Enter");
+            } else if (range_chosen) {
+                const auto theme =
+                    puzzles_theme_.empty() ? std::string() : lower(puzzleThemeName(puzzles_theme_)) + " ";
+                keys = trf("Enter · Ctrl+K “puzzles {}{}-{}”", theme, puzzles_low_, puzzles_high_);
+            }
+            ImGui::TextDisabled("%s", keys.c_str());
         } else {
-            ImGui::NewLine();
+            if (row_open) ImGui::NewLine();
             drawPuzzleStoreCard();
         }
         ImGui::TextDisabled("%s", TR("What leaves the machine: nothing, once the database is downloaded."));
     } else {
-        ImGui::NewLine();
+        if (row_open) ImGui::NewLine();
         drawOnlinePuzzles(enter);
     }
     ImGui::PopTextWrapPos();
+    if (!ImGui::IsAnyItemActive()) saveChoice();  // not while a range's bound is dragged
     ui::endCard();
+}
+
+std::optional<std::size_t> PuzzlesPage::drawRange(bool& enter, const study::PuzzleStore& store, int list) {
+    constexpr int MIN = PUZZLE_RANGE_MIN, MAX = PUZZLE_RANGE_MAX, STEP = PUZZLE_RANGE_STEP;
+    const int you      = static_cast<int>(std::lround(puzzleRating().glicko.rating));
+    const auto* counts = countsOf(list);
+    ImGui::Indent(px(4));
+
+    // The range, where its middle is from the user's rating, the keys.
+    {
+        ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+        ImGui::TextUnformatted(puzzleRangeText(puzzles_low_, puzzles_high_).c_str());
+        ImGui::PopFont();
+        ImGui::SameLine();
+        const int gap = (puzzles_low_ + puzzles_high_) / 2 - you;
+        ImGui::TextDisabled("%s", (gap == 0  ? std::string(TR("· around your rating"))
+                                   : gap < 0 ? trf("· its middle {} below your rating", -gap)
+                                             : trf("· its middle {} above your rating", gap))
+                                      .c_str());
+    }
+
+    // The track: the theme's puzzles by 50 points behind it (the ends with what is beyond them), the range's in the
+    // accent, the user's rating dashed; a handle at each bound.
+    const float width  = std::min(ImGui::GetContentRegionAvail().x - px(8), px(620));
+    const float bars_h = px(48), handle_w = px(12), handle_h = px(20), axis_h = ImGui::GetTextLineHeight();
+    const ImVec2 origin = ImGui::GetCursorScreenPos();
+    const auto xOf      = [&](int v) {
+        return origin.x + width * static_cast<float>(std::clamp(v, MIN, MAX) - MIN) / static_cast<float>(MAX - MIN);
+    };
+    auto* dl          = ImGui::GetWindowDrawList();
+    const float top   = origin.y + ImGui::GetTextLineHeight();  // the user's rating written above the bars
+    const float base  = top + bars_h;
+    const ImU32 out   = ImGui::GetColorU32(ImGuiCol_FrameBgHovered);
+    const ImU32 in    = (ui::ACCENT & 0x00FFFFFF) | 0xA0000000;
+    const ImU32 muted = ImGui::GetColorU32(ImGuiCol_TextDisabled);
+    if (counts) {
+        constexpr int BARS = (MAX - MIN) / STEP;
+        std::array<uint64_t, BARS> bars{};
+        for (std::size_t r = 0; r < counts->size(); ++r) {
+            const int bar = std::clamp((static_cast<int>(r) - MIN) / STEP, 0, BARS - 1);
+            bars[static_cast<std::size_t>(bar)] += (*counts)[r];
+        }
+        const uint64_t peak = std::max<uint64_t>(1, *std::max_element(bars.begin(), bars.end()));
+        for (int i = 0; i < BARS; ++i) {
+            const int from = MIN + i * STEP;
+            const float h  = bars_h * static_cast<float>(bars[static_cast<std::size_t>(i)]) / static_cast<float>(peak);
+            const bool on  = from >= puzzles_low_ && from < puzzles_high_;
+            dl->AddRectFilled(ImVec2(xOf(from) + 0.5f, base - std::max(h, 1.0f)), ImVec2(xOf(from + STEP) - 0.5f, base),
+                              on ? in : out);
+        }
+    } else {
+        dl->AddRectFilled(ImVec2(origin.x, base - 1), ImVec2(origin.x + width, base), out);
+    }
+    dl->AddLine(ImVec2(xOf(puzzles_low_), base), ImVec2(xOf(puzzles_high_), base), ui::ACCENT, px(2));
+    if (you >= MIN && you <= MAX) {
+        const float x = xOf(you);
+        for (float y = top; y < base; y += px(6))
+            dl->AddLine(ImVec2(x, y), ImVec2(x, std::min(y + px(3), base)), ui::GOOD);
+        const auto label = trf("you {}", you);
+        const float w    = ImGui::CalcTextSize(label.c_str()).x;
+        dl->AddText(ImVec2(x + w + px(4) > origin.x + width ? x - w - px(4) : x + px(4), origin.y), ui::GOOD,
+                    label.c_str());
+    }
+    for (int v = 500; v <= MAX; v += 500) {
+        const auto text = std::to_string(v);
+        const float w   = ImGui::CalcTextSize(text.c_str()).x;
+        dl->AddText(ImVec2(std::min(xOf(v) - w / 2, origin.x + width - w), base + handle_h / 2 + px(2)), muted,
+                    text.c_str());
+    }
+
+    // The handles: dragged by 50, moved by the keys once focused (Tab, or a click), Enter or a double click to type.
+    const auto handle = [&](int which, int& value, int low, int high) {
+        ImGui::SetCursorScreenPos(ImVec2(xOf(value) - handle_w / 2, base - handle_h / 2));
+        ImGui::InvisibleButton(which == 1 ? "##range_low" : "##range_high", ImVec2(handle_w, handle_h));
+        const auto id     = ImGui::GetItemID();
+        const bool active = ImGui::IsItemActive(), focused = ImGui::IsItemFocused();
+        if (active && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f)) {
+            const float at = (ImGui::GetIO().MousePos.x - origin.x) / width;
+            const int v    = MIN + static_cast<int>(std::lround(at * (MAX - MIN) / STEP)) * STEP;
+            value          = std::clamp(v, low, high);
+        }
+        if (ImGui::IsItemHovered() && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) {
+            range_typing_     = which;
+            range_typing_new_ = true;
+        }
+        if (focused) {
+            for (const auto key : {ImGuiKey_LeftArrow, ImGuiKey_RightArrow, ImGuiKey_PageUp, ImGuiKey_PageDown})
+                ImGui::SetKeyOwner(key, id);
+            int move = 0;
+            if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow, ImGuiInputFlags_Repeat, id)) move -= STEP;
+            if (ImGui::IsKeyPressed(ImGuiKey_RightArrow, ImGuiInputFlags_Repeat, id)) move += STEP;
+            if (ImGui::IsKeyPressed(ImGuiKey_PageDown, ImGuiInputFlags_Repeat, id)) move -= 4 * STEP;
+            if (ImGui::IsKeyPressed(ImGuiKey_PageUp, ImGuiInputFlags_Repeat, id)) move += 4 * STEP;
+            if (move != 0) value = std::clamp(value + move, low, high);
+            if (enter) {
+                enter             = false;
+                range_typing_     = which;
+                range_typing_new_ = true;
+            }
+        }
+        const bool lit = active || focused || ImGui::IsItemHovered();
+        const ImVec2 min(xOf(value) - handle_w / 2, base - handle_h / 2);
+        dl->AddRectFilled(min, ImVec2(min.x + handle_w, min.y + handle_h),
+                          lit ? ImGui::GetColorU32(ImGuiCol_Text) : ui::ACCENT, px(3));
+        if (ImGui::IsItemHovered() && !active)
+            ImGui::SetTooltip("%s", which == 1
+                                        ? TR("The lowest rating: drag it, or ←/→ once focused; Enter types it")
+                                        : TR("The highest rating: drag it, or ←/→ once focused; Enter types it"));
+    };
+    handle(1, puzzles_low_, MIN, puzzles_high_ - STEP);
+    handle(2, puzzles_high_, puzzles_low_ + STEP, MAX);
+
+    // A bound typed in place of its handle: kept on Enter, as it is typed (1725), within the other bound.
+    if (range_typing_ != 0) {
+        int& value = range_typing_ == 1 ? puzzles_low_ : puzzles_high_;
+        if (range_typing_new_) {
+            const auto text = std::to_string(value);
+            range_text_.fill(0);
+            std::copy_n(text.begin(), std::min(text.size(), range_text_.size() - 1), range_text_.begin());
+        }
+        ImGui::SetCursorScreenPos(ImVec2(std::min(xOf(value) - px(28), origin.x + width - px(56)), base - px(12)));
+        ImGui::SetNextItemWidth(px(56));
+        if (range_typing_new_) ImGui::SetKeyboardFocusHere();
+        const bool done = ImGui::InputText("##range_typed", range_text_.data(), range_text_.size(),
+                                           ImGuiInputTextFlags_CharsDecimal | ImGuiInputTextFlags_EnterReturnsTrue |
+                                               ImGuiInputTextFlags_AutoSelectAll);
+        if (done) {
+            int v = 0;
+            const std::string_view typed(range_text_.data());
+            if (std::from_chars(typed.data(), typed.data() + typed.size(), v).ec == std::errc{})
+                value = range_typing_ == 1 ? std::clamp(v, MIN, puzzles_high_ - STEP)
+                                           : std::clamp(v, puzzles_low_ + STEP, MAX);
+            range_typing_ = 0;
+        } else if (!range_typing_new_ && !ImGui::IsItemActive()) {
+            range_typing_ = 0;  // Esc, or a click elsewhere: the bound as it was
+        }
+        range_typing_new_ = false;
+    }
+    ImGui::SetCursorScreenPos(ImVec2(origin.x, base + handle_h / 2 + axis_h + px(6)));
+    ImGui::Dummy(ImVec2(width, 0));
+
+    // What the range holds.
+    const auto left = rangeLeftOf(store, list);
+    const auto name = puzzles_theme_.empty() ? std::string()
+                      : std::string_view(puzzles_theme_).rfind(OPENING_PREFIX, 0) == 0
+                          ? puzzleOpeningName(puzzles_theme_.substr(OPENING_PREFIX.size()))
+                          : puzzleThemeName(puzzles_theme_);
+    const auto warn = ImGui::ColorConvertU32ToFloat4(ui::WARN);
+    if (!left) {
+        ImGui::TextDisabled("%s", TR("Counting the puzzles of this range…"));
+    } else if (*left == 0) {
+        ImGui::PushStyleColor(ImGuiCol_Text, warn);
+        wrapped(name.empty() ? std::string(TR("You have seen every puzzle of this range: widen it."))
+                             : trf("You have seen every puzzle of “{}” in this range: widen it, or choose another "
+                                   "theme.",
+                                   name));
+        ImGui::PopStyleColor();
+    } else if (*left < PUZZLE_SERIES) {
+        ImGui::PushStyleColor(ImGuiCol_Text, warn);
+        wrapped(name.empty()
+                    ? trn("Only {} puzzle of this range that you have not seen: a shorter series.",
+                          "Only {} puzzles of this range that you have not seen: a shorter series.", *left, *left)
+                    : trn("Only {} puzzle of “{}” in this range that you have not seen: a shorter series.",
+                          "Only {} puzzles of “{}” in this range that you have not seen: a shorter series.", *left,
+                          *left, name));
+        ImGui::PopStyleColor();
+    } else {
+        ImGui::TextDisabled(
+            "%s", (name.empty() ? trn("{} puzzle of this range that you have not seen.",
+                                      "{} puzzles of this range that you have not seen.", *left, ui::exactCount(*left))
+                                : trn("{} puzzle of “{}” in this range that you have not seen.",
+                                      "{} puzzles of “{}” in this range that you have not seen.", *left,
+                                      ui::exactCount(*left), name))
+                      .c_str());
+    }
+    ImGui::Unindent(px(4));
+    return left;
 }
 
 void PuzzlesPage::drawOnlinePuzzles(bool& enter) {

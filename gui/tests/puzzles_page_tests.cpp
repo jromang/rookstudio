@@ -124,6 +124,7 @@ class FakeApp final : public PuzzlesContext {
     bool nextReview() override { return false; }
     void stopReview() override { ++review_stopped; }
     void drawReviewNext(bool) override {}
+    std::string paletteQuery() const override { return palette_query; }
 
     // The user's mistakes; the file dialogs.
     std::map<std::string, std::size_t> mistakeKinds(uint32_t) override { return {}; }
@@ -159,6 +160,7 @@ class FakeApp final : public PuzzlesContext {
     // What the module was told, and what the test sets.
     int frame_ = 0;
     std::vector<std::string> toasts;
+    std::string palette_query;         // what the command palette has typed
     BoardTaken before{true, true, 3};  // the Board before a series: a game put aside, Black below, the Tree's tab
     int taken = 0, board_page = 0, picks_dropped = 0, typed_dropped = 0, tabs_drawn = 0;
     std::string board_title;
@@ -617,6 +619,70 @@ TEST_CASE("puzzles page: a series of the database on the Board, a right answer a
     CHECK(app.review_stopped == 1);
     CHECK_FALSE(app.enter_puzzles);
     CHECK(app.left.empty());
+}
+
+TEST_CASE("puzzles page: a range of ratings (#121), its puzzles only, none to start when it has none, kept") {
+    ScratchDir profile("puzzles-page-range");
+    ScratchDir files("puzzles-page-range-files");
+    auto puzzles = madePuzzles(12, 121);
+    for (std::size_t i = 0; i < 4; ++i) puzzles[i].rating = 2010 + static_cast<int>(i);  // the others about 1500
+    const auto file = files / "lichess_db_puzzle.csv.zst";
+    std::ofstream(file, std::ios::binary) << database(puzzles);
+    FakeApp app(profile);
+    PuzzlesPage page(app);
+    page.startOffline(file.string());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return page.storeState().ready;
+        },
+        60s));
+
+    // Ctrl+K: a range typed gives each theme's series in it.
+    CHECK_FALSE(has(commands(page), "Puzzles: Fork · 2000-2100"));
+    app.palette_query = "puzzles fork 2000-2100";
+    const auto labels = commands(page);
+    CHECK(has(labels, "Puzzles: Fork · 2000-2100"));
+    CHECK(has(labels, "Puzzles: random · 2000-2100"));
+    app.palette_query.clear();
+
+    // A range of no puzzle, chosen as its focus word chooses it: once counted, none, and Enter starts nothing.
+    Frames frames;
+    const auto choose = [&](const std::string& word) {
+        FocusWords words(word);
+        page.addFocusWords(words, word);
+        REQUIRE(words.applied());
+        CHECK(app.training_part == TrainingPart::Puzzles);
+        REQUIRE(waitUntil(
+            [&] {
+                frames.draw(app, [&] { page.drawPart(); });
+                return page.rangeLeft().has_value();
+            },
+            10s));
+    };
+    choose("puzzles-range=2500-3000");
+    CHECK(page.rangeLeft() == 0u);
+    app.setEnterStartsPuzzles(true);
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    CHECK_FALSE(page.onBoard());
+
+    // A range of four: Enter starts a series of those four, a shorter one, and of them only.
+    choose("puzzles-range=2000-2100");
+    CHECK(page.rangeLeft() == 4u);
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    REQUIRE(page.onBoard());
+    CHECK(app.board_title == "Puzzles · Random · 2000–2100");
+    const auto* run = page.series();
+    REQUIRE(run);
+    CHECK(run->total == 4);
+    for (const auto& p : run->puzzles) CHECK((p.rating >= 2010 && p.rating <= 2013));
+
+    // The choice kept for the next launch.
+    const auto kept = readPuzzleChoice(profile / "puzzles");
+    CHECK(kept.difficulty == PuzzleDifficulty::Range);
+    CHECK(kept.low == 2000);
+    CHECK(kept.high == 2100);
+    CHECK(kept.theme.empty());
 }
 
 TEST_CASE("puzzles page: a batch of the Lichess account solved, its answers sent back in one request") {

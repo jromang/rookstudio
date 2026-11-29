@@ -451,6 +451,15 @@ class Training {
     virtual void drawReviewNext(bool enter)          = 0;
 };
 
+// The command palette (Ctrl+K): what is typed in it while it makes its entries, which a module may read for entries
+// of their own (a puzzles' range: "puzzles fork 1400-1600", #121).
+class Palette {
+   public:
+    virtual ~Palette() = default;
+
+    [[nodiscard]] virtual std::string paletteQuery() const = 0;
+};
+
 // The user's mistakes as exercises (#81, their module's, mistakes_page.hpp): the kinds of their mistakes since `since`
 // (a packed date, packedDaysBefore()), counted, as their reviews' "To work on" says them; the exercises asked (those of
 // the record but a position a repertoire of the same side trains), whose positions of 7 men or fewer the endgames play
@@ -756,6 +765,7 @@ class PuzzlesContext : public virtual context::Program,
                        public virtual context::Clock,
                        public virtual context::SessionBoard,
                        public virtual context::Training,
+                       public virtual context::Palette,
                        public virtual context::Mistakes,
                        public virtual context::FileDialogs,
                        public virtual context::LinkedAccount,

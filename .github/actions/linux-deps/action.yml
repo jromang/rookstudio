@@ -20,12 +20,11 @@ runs:
   using: composite
   steps:
     - name: Use the main Ubuntu archive
-      # The runners' Azure mirror can stay unresolvable for hours; the main archive does not depend on it.
+      # The runners' Azure mirror can stay unresolvable for hours; the main archive does not depend on it. The main
+      # archive can be out of reach too (all its addresses timed out on 2026-11-29): Azure's mirror then, for every
+      # pocket.
       shell: bash
       run: |
-        sudo sed -i -e 's#mirror+file:/etc/apt/apt-mirrors.txt#http://archive.ubuntu.com/ubuntu/#' \
-          -e 's#http://azure.archive.ubuntu.com/ubuntu/*#http://archive.ubuntu.com/ubuntu/#' \
-          /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
         echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/80-retries
         # The runner's resolver can fail on Ubuntu's hosts alone: public resolvers then.
         if ! getent hosts archive.ubuntu.com > /dev/null; then
@@ -33,6 +32,18 @@ runs:
           printf '[Resolve]\nDNS=1.1.1.1 8.8.8.8\n' | sudo tee /etc/systemd/resolved.conf.d/fallback.conf
           sudo systemctl restart systemd-resolved
           getent hosts archive.ubuntu.com || true
+        fi
+        archive=http://archive.ubuntu.com/ubuntu/
+        release=$(. /etc/os-release && echo "${VERSION_CODENAME}")
+        sources=(/etc/apt/sources.list /etc/apt/sources.list.d/*.sources)
+        if curl -fsS -m 20 -o /dev/null "${archive}dists/${release}/InRelease"; then
+          sudo sed -i -e "s#mirror+file:/etc/apt/apt-mirrors.txt#${archive}#" \
+            -e "s#http://azure.archive.ubuntu.com/ubuntu/*#${archive}#" "${sources[@]}" 2>/dev/null || true
+        else
+          mirror=http://azure.archive.ubuntu.com/ubuntu/
+          echo "Ubuntu's main archive is out of reach: ${mirror}"
+          sudo sed -i -e "s#mirror+file:/etc/apt/apt-mirrors.txt#${mirror}#" \
+            -e "s#http://\(archive\|security\)\.ubuntu\.com/ubuntu/*#${mirror}#" "${sources[@]}" 2>/dev/null || true
         fi
         # Ubuntu 26.04's runner takes its packages from the archive's amd64v3 variant, built for x86-64-v3 (AVX2): its
         # gcc aims at it by default, and the startup files, libstdc++.a and libgcc.a it links into the programs hold

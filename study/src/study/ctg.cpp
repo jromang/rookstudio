@@ -10,6 +10,7 @@
 #include <unordered_set>
 
 #include <tour/polyglot.hpp>
+#include "held_board.hpp"
 
 namespace fcg::study {
 
@@ -476,7 +477,7 @@ CtgWalk walkCtg(const CtgBook& book, const std::function<void(const chess::Board
                 std::atomic<uint64_t>* reached, const std::atomic<bool>* cancel) {
     CtgWalk walk;
     std::unordered_set<uint64_t> seen;  // the positions' Polyglot keys
-    std::vector<chess::Board> stack{chess::Board()};
+    std::vector<HeldBoard> stack{HeldBoard()};
     seen.insert(stack.back().hash());
     while (!stack.empty()) {
         if (cancel && cancel->load(std::memory_order_relaxed)) {

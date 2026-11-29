@@ -308,7 +308,9 @@ std::optional<double> CrosstableBuilder::encounter(uint32_t a, uint32_t b) const
 std::vector<std::vector<uint32_t>> CrosstableBuilder::directEncounter(const std::vector<uint32_t>& members,
                                                                       std::vector<double>& de,
                                                                       std::vector<bool>& applied) {
-    if (members.size() <= 1) return {members};
+    // Not `return {members}`: GCC 13 and 14, knowing the size at most 1 there, take that copy for one past its bounds
+    // (-Warray-bounds, a false positive).
+    if (members.size() <= 1) return std::vector<std::vector<uint32_t>>(1, members);
     std::map<uint32_t, double> scores;
     std::map<uint32_t, int> missing;
     bool all_met = true;

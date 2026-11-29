@@ -253,7 +253,7 @@ if(FCG_BUILD_TESTS)
     set_target_properties(fcg_random_mover PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
 
     file(GLOB FCG_TOURNAMENT_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tournament/tests/*.cpp)
-    fcg_add_test_program(fcg-tournament-tests ${FCG_TOURNAMENT_TEST_SOURCES} LIBRARIES fcg_tournament)
+    fcg_add_test_program(fcg-tournament-tests ${FCG_TOURNAMENT_TEST_SOURCES})  # fcg_tournament through fcg_test_support
     add_dependencies(fcg-tournament-tests fcg_random_mover)
     target_compile_definitions(fcg-tournament-tests PRIVATE FCG_RANDOM_MOVER="$<TARGET_FILE_NAME:fcg_random_mover>"
                                                               FCG_PRODUCT_NAME="${FCG_PRODUCT_NAME}")

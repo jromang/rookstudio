@@ -12,6 +12,7 @@
 #include <fmt/include/fmt/format.h>
 #include <chess.hpp>
 #include <json.hpp>
+#include <study/held_board.hpp>
 #include <study/sources.hpp>
 #include <tour/files.hpp>
 
@@ -25,8 +26,8 @@ namespace fs = std::filesystem;
 namespace {
 
 // The positions after each of `pgn`'s moves; none when a move cannot be read.
-std::optional<std::vector<chess::Board>> boardsOf(std::string_view pgn) {
-    std::vector<chess::Board> out;
+std::optional<std::vector<HeldBoard>> boardsOf(std::string_view pgn) {
+    std::vector<HeldBoard> out;
     chess::Board board;
     std::size_t at = 0;
     while (at < pgn.size()) {
@@ -105,7 +106,7 @@ std::vector<EvaluatedPosition> readRows(const fs::path& file) {
 }  // namespace
 
 std::vector<EvalCandidate> evalCandidates(const std::vector<NamedOpening>& all) {
-    std::vector<std::optional<std::vector<chess::Board>>> lines;
+    std::vector<std::optional<std::vector<HeldBoard>>> lines;
     lines.reserve(all.size());
     for (const auto& o : all) lines.push_back(boardsOf(o.pgn));
     // The positions the named lines come to: the first line of the table's order for each.

@@ -511,7 +511,7 @@ TEST_CASE("search: a man's route as a brute force finds it, where it goes next a
         std::optional<uint32_t> ply;
         bool started = false;
         int next     = -1;
-        std::set<std::vector<uint8_t>> parted;
+        std::set<std::vector<uint8_t>, RouteOrder> parted;
         std::vector<std::pair<std::vector<uint8_t>, uint32_t>> parted_at;  // and the ply of the move that parts
     };
     const auto brute = [&](const ManoeuvreQuery& q, const Played& g, uint32_t start) {

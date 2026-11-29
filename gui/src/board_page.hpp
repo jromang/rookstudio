@@ -83,10 +83,19 @@ struct BoardSettings {
     int practical_level         = 1500;
     std::string practical_speed = "rapid";
 };
+// GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
+// destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
+#if defined(__GNUC__) && !defined(__clang__)
+#    pragma GCC diagnostic push
+#    pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_threads, side_engines, arrows,
                                                 review_ceiling_ms, game_first, game_second, first_clock, second_clock,
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed)
+#if defined(__GNUC__) && !defined(__clang__)
+#    pragma GCC diagnostic pop
+#endif
 
 // The analysis's engines in their order (#78): the first from `analysis` (none while it names no engine) and
 // first_threads, then side_engines; each engine once, MAX_SIDE_ENGINES at most.

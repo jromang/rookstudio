@@ -171,8 +171,6 @@ std::optional<uint32_t> findPattern(const Snapshot& snap, GameId id, const Patte
 // ---------------------------------------------------------------------------------------------------------------
 // Patterns of the language
 
-inline uint64_t sq(int square) noexcept { return uint64_t{1} << square; }
-
 // A name's man followed through a move: where it goes, or gone when the move takes it.
 void follow(Binding& b, const ScanBoard& before, const CodedMove& move) noexcept {
     if (move.flags & MOVE_NULL) return;

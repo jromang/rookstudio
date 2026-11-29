@@ -71,6 +71,7 @@ struct HeaderNumbers {
     uint16_t eco       = 0;
     uint16_t flags     = 0;
     char result        = '*';
+    bool operator==(const HeaderNumbers&) const = default;
 };
 
 // A game's move codes, what replaying it needs (a game with a start position of its own: GAME_FEN). Its plies never

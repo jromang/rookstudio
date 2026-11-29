@@ -18,6 +18,7 @@
 #include <imgui_internal.h>  // SetKeyOwner
 
 #include <commentary/writing.hpp>
+#include <study/held_board.hpp>
 
 #include "app.hpp"
 #include "assistant_service.hpp"
@@ -403,7 +404,7 @@ void App::drawVisitPage() {
     } else if (shows.arrows && v.phase == VisitRun::Phase::Checking && v.answered) {
         decor.arrows.push_back({v.answer, markColour('B', false)});
     }
-    std::optional<chess::Board> preview;
+    std::optional<HeldBoard> preview;
     if (b.preview) {
         auto at = boardAt(b.game, b.chess960, b.preview->ply);
         for (const auto& mv : legalPrefix(at, b.preview->moves, b.preview->moves.size())) at.makeMove(mv);

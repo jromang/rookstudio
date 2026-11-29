@@ -386,7 +386,7 @@ void pruneVariables(study::Pattern& p) {
 // The builder's rows: each condition's words, a click on a word opening what it can become.
 class Builder {
    public:
-    Builder(study::Pattern& p, const std::array<int8_t, 64>& men) : p_(p), men_(men) {}
+    explicit Builder(study::Pattern& p) : p_(p) {}
     bool changed = false;
     std::optional<std::size_t> remove;
 
@@ -711,7 +711,6 @@ class Builder {
 
    private:
     study::Pattern& p_;
-    const std::array<int8_t, 64>& men_;
     std::array<bool, study::Pattern::MAX_VARIABLES> introduced_{};
 };
 
@@ -1195,7 +1194,7 @@ void App::drawPatternTab() {
 
     // The builder's rows: the other conditions of the position.
     ImGui::Spacing();
-    Builder builder(p.language, p.pattern);
+    Builder builder(p.language);
     for (std::size_t i = 0; i < p.language.conditions.size(); ++i) builder.row(i, p.language.conditions[i]);
     if (builder.remove) p.language.conditions.erase(p.language.conditions.begin() + static_cast<long>(*builder.remove));
     changed         = changed || builder.changed || builder.remove.has_value();

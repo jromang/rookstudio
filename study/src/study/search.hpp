@@ -6,6 +6,7 @@
 // hits growing as it goes, the games in order, and stops within a twentieth of a second when cancelled; a search
 // cancelled can be resumed, the parts it searched kept.
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -89,6 +90,17 @@ struct StructureQuery {
 using SearchQuery =
     std::variant<PositionQuery, MaterialQuery, PatternQuery, RelationQuery, ManoeuvreQuery, StructureQuery>;
 
+// Routes (their squares) in std::less's order, written out: GCC 13 and 14 take the memcmp std::less inlines for vectors
+// of bytes for one past any object's size (-Wstringop-overread, a false positive).
+struct RouteOrder {
+    bool operator()(const std::vector<uint8_t>& a, const std::vector<uint8_t>& b) const noexcept {
+        const auto n = std::min(a.size(), b.size());
+        for (std::size_t i = 0; i < n; ++i)
+            if (a[i] != b[i]) return a[i] < b[i];
+        return a.size() < b.size();
+    }
+};
+
 // What a search found besides its games, gathered as it goes: the games' results, and for a route or a structure what
 // the search panel tells of them.
 struct SearchStats {
@@ -102,7 +114,7 @@ struct SearchStats {
     // that part from it, sharing its first move at least (their squares), each counted once a game.
     uint64_t started = 0;
     std::array<uint64_t, 64> next{};
-    std::map<std::vector<uint8_t>, uint64_t> parted;
+    std::map<std::vector<uint8_t>, uint64_t, RouteOrder> parted;
 
     void add(const SearchStats& other);
 };

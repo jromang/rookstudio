@@ -57,9 +57,10 @@ jobs:
         # Ubuntu 26.04's glslc (shaderc 2026.1) knows the extensions of ggml's faster shaders, all but two of the
         # newest: NVIDIA's vector decoding for cooperative matrices and FP4 (commentary-v11 on an RTX 5080: prompts
         # 4 to 7 % slower than with LunarG's SDK, a comment 0.5 %). With the headers, ggml's SPIRV-Headers and the
-        # loader to link with.
+        # loader to link with. From the baseline index as the rest (linux-deps): the loader the runner has from the
+        # amd64v3 one is the same version, which apt counts as a downgrade.
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-        run: sudo apt-get install -y --no-install-recommends glslc libvulkan-dev spirv-headers
+        run: sudo apt-get install -y --no-install-recommends --allow-downgrades glslc libvulkan-dev spirv-headers
 
       - name: Compiler cache
         # What the last runs compiled (the dependencies above all): only what changed is compiled again.
@@ -264,7 +265,7 @@ jobs:
         # but the two newest (see the Linux job's). The Vulkan headers and loader library for Windows are made by the
         # build.
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-        run: sudo apt-get install -y --no-install-recommends glslc
+        run: sudo apt-get install -y --no-install-recommends --allow-downgrades glslc
 
       - name: Compiler cache
         # What the last runs compiled (the dependencies above all): only what changed is compiled again.

@@ -127,10 +127,9 @@ jobs:
         # The notes above are not enough: preview 5 asked for x86-64-v2 alone, yet the AVX2 code of the libstdc++.a
         # linked in stopped it at its start. Started under qemu as an Intel Nehalem, x86-64-v2's floor, with the
         # baseline archive's glibc (the runner's own is built for x86-64-v3): what runs before main(), the libraries'
-        # too.
+        # too. qemu comes with the build's dependencies; the archive can be out of reach a moment, as it was once.
         run: |
-          sudo apt-get install -y --no-install-recommends qemu-user
-          (cd "${RUNNER_TEMP}" && apt-get download libc6)
+          for i in 1 2 3; do (cd "${RUNNER_TEMP}" && apt-get download libc6) && break; sleep 20; done
           dpkg-deb -x "${RUNNER_TEMP}"/libc6_*.deb "${RUNNER_TEMP}/baseline"
           lib="${RUNNER_TEMP}/baseline/usr/lib/x86_64-linux-gnu"
           nehalem() { qemu-x86_64 -cpu Nehalem "${lib}/ld-linux-x86-64.so.2" --library-path "${lib}:build" "$@"; }

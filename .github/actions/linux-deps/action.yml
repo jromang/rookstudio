@@ -66,6 +66,8 @@ runs:
           gcc="${BASH_REMATCH[1]}"
           packages+=("gcc-${gcc}" "cpp-${gcc}" "gcc-${gcc}-x86-64-linux-gnu" "g++-${gcc}-x86-64-linux-gnu"
                      "cpp-${gcc}-x86-64-linux-gnu" "gcc-${gcc}-base" "libgcc-${gcc}-dev" "libstdc++-${gcc}-dev" libc6-dev)
+          # qemu, which starts the release's programs as an older processor (the Linux job).
+          packages+=(qemu-user)
         fi
         if [ "${GUI_HEADERS}" = true ]; then
           packages+=(libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev

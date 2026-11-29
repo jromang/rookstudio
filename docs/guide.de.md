@@ -2447,7 +2447,7 @@ Aufgaben zusammen mit anderen Arten fällig, wiederholen *Nur meine Fehler* und 
 alles, ebenso Strg+K *Alles wiederholen*.
 
 ### Aufgaben
-<!-- en: puzzles 4fd9ffec -->
+<!-- en: puzzles 5364298e -->
 
 Lichess veröffentlicht seine Aufgaben jeden Monat als Datenbank (database.lichess.org, CC0): 6.193.530 Aufgaben im
 November 2026, jede mit ihrer Wertung, ihren Themen und, vor Zug 20, ihrer Eröffnung. RookStudio bewahrt sie auf deiner
@@ -2464,9 +2464,22 @@ Aufgaben bleiben, getrennt aufbewahrt). Außer der Anfrage nach der Datei verlä
 **Die Auswahl.** *Offline* (die Datenbank) oder *Online* (dein Lichess-Konto, siehe [Lichess-Aufgaben
 online](#lichess-aufgaben-online)); ein Thema unter den ersten angebotenen, jedes damit, wie oft du es im ersten Versuch
 löst, oder unter *Alle Themen…*, das jedes Thema und jede Eröffnung mit ihren Aufgaben auflistet (tippe ein paar
-Buchstaben, um eines zu finden); und eine Schwierigkeit: *Leichter* (300 Punkte unter deiner Wertung), *Deine Wertung*,
-*Schwerer* (300 darüber). *Start · 20 Aufgaben* (Enter) beginnt eine Serie nahe deiner Wertung, nie mit einer Aufgabe,
-die du schon gesehen hast; Strg+K hat *Aufgaben: Gabel* und die anderen Themen, die sofort eine Serie starten.
+Buchstaben, um eines zu finden); und eine Schwierigkeit, eine der fünf von Lichess: *Sehr leicht* (600 Punkte unter
+deiner Wertung), *Leichter* (300 darunter), *Deine Wertung*, *Schwerer* (300 darüber), *Sehr schwer* (600 darüber).
+*Start · 20 Aufgaben* (Enter) beginnt eine Serie nahe der gewählten Wertung, nie mit einer Aufgabe, die du schon gesehen
+hast; Strg+K hat *Aufgaben: Gabel* und die anderen Themen, die sofort eine Serie starten. Die Auswahl bleibt für das
+nächste Mal erhalten.
+
+**Ein Wertungsbereich.** Offline wählst du mit *Bereich…* die Wertung der Aufgaben selbst, unabhängig von deiner: zum
+Beispiel 1400 bis 1600. Sein Schieberegler reicht von 400 (und darunter) bis 3000 (und darüber) in Schritten von 50
+Punkten; dahinter die Aufgaben des gewählten Themas nach Wertung, deine Wertung gestrichelt. Ziehe eine Grenze, oder gib
+ihr den Fokus (Tab oder ein Klick) und bewege sie mit ←/→ (50 Punkte) oder Bild↑/Bild↓ (200); Enter oder ein Doppelklick
+lässt sie genau eintippen. Die Zeile darunter sagt, wie viele Aufgaben des Bereichs du noch nie gesehen hast. Eine Serie
+nimmt sie zufällig aus dem ganzen Bereich und nie von außerhalb: Enthält er weniger als 20, ist die Serie kürzer, und
+die Zeile sagt es, bevor sie beginnt. Diese Aufgaben zählen für deine Wertung wie die anderen. In Strg+K startet ein
+nach dem Thema getippter Bereich sofort eine Serie: „Aufgaben Gabel 1400-1600“, „Aufgaben 1800-2000“. Online kennt
+Lichess nur seine fünf Stufen: Ein offline gewählter Bereich fragt dort nach *Deine Wertung* und bleibt für die
+Offline-Aufgaben.
 
 **Eine Serie** nimmt die Seite Brett ein, deren Spalte zu der der Aufgabe wird, wie beim Training der Repertoires; die
 Partie auf dem Brett wartet unter den letzten Partien und kommt danach zurück. Das Brett zeigt die Stellung von deiner

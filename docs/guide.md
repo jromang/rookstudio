@@ -2140,7 +2140,7 @@ your rating dashed. Drag a bound, or give it the focus (Tab, or a click) and mov
 Up/Page Down (200); Enter or a double click types it exactly. The line below says how many puzzles of the range you
 have never seen. A series takes them at random from the whole range and never outside it: when it holds fewer than 20,
 the series is shorter, and the line says so before it starts. These puzzles count for your rating as the others do.
-In Ctrl+K, a range typed after the theme starts a series at once: `puzzles fork 1400-1600`, `puzzles 1800-2000`. Online,
+In Ctrl+K, a range typed after the theme starts a series at once: “puzzles fork 1400-1600”, “puzzles 1800-2000”. Online,
 Lichess knows only its five levels: a range chosen offline asks at *Your rating* there, and stays for offline puzzles.
 
 **A series** takes the Board page, its column becoming the puzzle's, as the repertoires' training does; the game on the

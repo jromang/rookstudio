@@ -1016,6 +1016,15 @@ msgstr "约 {}，同时进行 {} 局"
 msgid "About {} {}"
 msgstr "约 {} {}"
 
+msgid "About {}, your rating"
+msgstr "约 {}，即你的等级分"
+
+msgid "About {}, {} above your rating"
+msgstr "约 {}，比你的等级分高 {}"
+
+msgid "About {}, {} below your rating"
+msgstr "约 {}，比你的等级分低 {}"
+
 msgid "Accept"
 msgstr "接受"
 
@@ -3339,6 +3348,9 @@ msgstr "统计了其中 {} 局（共 {} 局），均匀抽取。"
 msgid "Counting the games of this level in your databases…"
 msgstr "正在统计你的数据库中此水平的对局…"
 
+msgid "Counting the puzzles of this range…"
+msgstr "正在统计此区间的谜题…"
+
 msgid "Counting the structures and the plans in the position's games…"
 msgstr "正在统计该局面对局中的兵型和计划…"
 
@@ -3880,6 +3892,9 @@ msgstr "每个句子都对照这些数据和事实审读。错误的句子会被
 msgid "Easier"
 msgstr "更容易"
 
+msgid "Easiest"
+msgstr "最容易"
+
 msgid "Edit in place"
 msgstr "就地编辑"
 
@@ -4092,6 +4107,9 @@ msgstr "Enter 开始，Esc 停止；练习期间棋盘不显示字母和数字�
 
 msgid "Enter · Ctrl+K “puzzles fork”"
 msgstr "Enter · Ctrl+K 中输入“谜题 捉双”"
+
+msgid "Enter · Ctrl+K “puzzles {}{}-{}”"
+msgstr "Enter · Ctrl+K 中输入“谜题 {}{}-{}”"
 
 msgid "Enter · Ctrl+P"
 msgstr "Enter · Ctrl+P"
@@ -4310,6 +4328,9 @@ msgstr "所有局面都已学过。"
 
 msgid "Every position: the evaluation, the depth and the best move of each"
 msgstr "所有局面：每个局面的评估、深度和最佳着法"
+
+msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
+msgstr "此选择的谜题都已做过：放宽区间，或换一个主题。"
 
 msgid "Every segment read again from the disk, every game replayed, its signature and its key made again and compared; the opening tree compared with the games. In the background, the database readable all along."
 msgstr "从磁盘重新读取每个分段，重放每局对局，重新生成其签名和键值并进行比较；将开局树与对局进行比较。在后台进行，整个过程中数据库始终可读。"
@@ -5141,6 +5162,9 @@ msgstr "悬子"
 
 msgid "Harder"
 msgstr "更难"
+
+msgid "Hardest"
+msgstr "最难"
 
 msgid "Hash"
 msgstr "Hash"
@@ -6471,6 +6495,9 @@ msgstr "无法从这里连接 Lichess：已保存的答复仍会显示，由你�
 
 msgid "Lichess cannot be reached from here: the link waits for a connection. Everything else works without it."
 msgstr "无法从这里连接 Lichess：关联将等待网络连接。其他功能无需它也能正常使用。"
+
+msgid "Lichess chooses its puzzles around your Lichess rating, at one of these five levels. Your range {} stays for offline puzzles."
+msgstr "Lichess 在你的 Lichess 等级分附近，按这五个难度之一挑选谜题。你的区间 {} 仍保留给离线谜题。"
 
 msgid "Lichess did not answer ({}): asked again in a minute. The local databases answer as always."
 msgstr "Lichess 没有回应（{}）：一分钟后会再次请求。本地数据库照常提供结果。"
@@ -8834,6 +8861,14 @@ msgstr "仅显示：{}"
 msgid "Only {} free of {} on the drive of {}: a tournament stops when its games cannot be written."
 msgstr "仅剩 {} 可用（共 {}），位于 {} 所在的磁盘：对局无法写入时锦标赛会停止。"
 
+msgid "Only {} puzzle of this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of this range that you have not seen: a shorter series."
+msgstr[0] "此区间只剩 {} 道你没做过的谜题：这一组会短一些。"
+
+msgid "Only {} puzzle of “{}” in this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of “{}” in this range that you have not seen: a shorter series."
+msgstr[0] "此区间只剩 {} 道你没做过的“{}”谜题：这一组会短一些。"
+
 msgid "Open"
 msgstr "打开"
 
@@ -9734,6 +9769,9 @@ msgstr "永久隐藏此卡片；快速入门仍在指南中。"
 msgid "Puzzles"
 msgstr "谜题"
 
+msgid "Puzzles of the ratings you choose, whatever yours: {} now."
+msgstr "按你选择的等级分出题，不论你自己的等级分：当前为 {}。"
+
 msgid "Puzzles online come from your Lichess account: link it first. Offline puzzles need no account."
 msgstr "在线谜题来自你的 Lichess 账户：请先关联账户。离线谜题无需账户。"
 
@@ -9755,8 +9793,14 @@ msgstr "谜题“{}”：{} / {}"
 msgid "Puzzles: random"
 msgstr "谜题：随机"
 
+msgid "Puzzles: random · {}"
+msgstr "谜题：随机 · {}"
+
 msgid "Puzzles: {}"
 msgstr "谜题：{}"
+
+msgid "Puzzles: {} · {}"
+msgstr "谜题：{} · {}"
 
 msgid "Quality %d samples"
 msgstr "质量 %d 个采样"
@@ -9839,6 +9883,9 @@ msgstr "随机顺序"
 
 msgid "Randomness"
 msgstr "随机度"
+
+msgid "Range…"
+msgstr "区间…"
 
 msgid "Rapid"
 msgstr "快棋"
@@ -12985,6 +13032,9 @@ msgstr "在页面顶部显示头信息"
 msgid "The hedgehog's break"
 msgstr "刺猬结构的突破"
 
+msgid "The highest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr "最高等级分：拖动它，或获得焦点后按 ←/→；按 Enter 直接输入"
+
 msgid "The highest: {} in {}."
 msgstr "最高：{}（{}）。"
 
@@ -13197,6 +13247,9 @@ msgstr "无法显示 {} 的标志：{}"
 
 msgid "The logo was not changed: {}"
 msgstr "标志未更改：{}"
+
+msgid "The lowest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr "最低等级分：拖动它，或获得焦点后按 ←/→；按 Enter 直接输入"
 
 msgid "The machine"
 msgstr "机器"
@@ -15945,6 +15998,12 @@ msgstr "你当时走了 {} {}；复盘给出的应着是 {}。"
 
 msgid "You have not joined it."
 msgstr "你还没有加入。"
+
+msgid "You have seen every puzzle of this range: widen it."
+msgstr "此区间的谜题你都做过了：请放宽区间。"
+
+msgid "You have seen every puzzle of “{}” in this range: widen it, or choose another theme."
+msgstr "此区间的“{}”谜题你都做过了：请放宽区间，或换一个主题。"
 
 msgid "You lost"
 msgstr "你输了"
@@ -19085,6 +19144,9 @@ msgstr "你执黑"
 msgid "you are White"
 msgstr "你执白"
 
+msgid "you {}"
+msgstr "你 {}"
+
 msgid "you {}, the engine {}"
 msgstr "你 {}，引擎 {}"
 
@@ -20739,6 +20801,14 @@ msgid "{} puzzle of the batch left: its answers go to Lichess once it is done."
 msgid_plural "{} puzzles of the batch left: their answers go to Lichess once it is done."
 msgstr[0] "这一批还剩 {} 道谜题：全部做完后答案会发送给 Lichess。"
 
+msgid "{} puzzle of this range that you have not seen."
+msgid_plural "{} puzzles of this range that you have not seen."
+msgstr[0] "此区间有 {} 道你没做过的谜题。"
+
+msgid "{} puzzle of “{}” in this range that you have not seen."
+msgid_plural "{} puzzles of “{}” in this range that you have not seen."
+msgstr[0] "此区间有 {} 道你没做过的“{}”谜题。"
+
 msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
 msgstr[0] "{} 道谜题，答对 {} 道"
@@ -21716,6 +21786,9 @@ msgstr "· 约 {}"
 msgid "· after round {}"
 msgstr "· 第 {} 轮后"
 
+msgid "· around your rating"
+msgstr "· 在你的等级分附近"
+
 msgid "· as Lichess judges them"
 msgstr "· 按 Lichess 的判定"
 
@@ -21757,6 +21830,12 @@ msgstr "· 在聊天中"
 
 msgid "· it waits for the network, then resumes by itself"
 msgstr "· 正在等待网络，之后会自动恢复"
+
+msgid "· its middle {} above your rating"
+msgstr "· 中点比你的等级分高 {}"
+
+msgid "· its middle {} below your rating"
+msgstr "· 中点比你的等级分低 {}"
 
 msgid "· its model is writing: {} of {} passages…"
 msgstr "· 其模型正在撰写：{} / {} 段…"

@@ -2374,7 +2374,7 @@ ejercicios pendientes junto con otros tipos, *Solo mis errores* y *Solo los ejer
 también Ctrl+K *Repasar todo*.
 
 ### Ejercicios
-<!-- en: puzzles 4fd9ffec -->
+<!-- en: puzzles 5364298e -->
 
 Lichess publica cada mes sus ejercicios como base de datos (database.lichess.org, CC0): 6.193.530 ejercicios en
 noviembre de 2026, cada uno con su rating, sus temas y, antes de la jugada 20, su apertura. RookStudio la guarda en tu
@@ -2391,10 +2391,21 @@ salvo la petición del archivo.
 **La elección.** *Sin conexión* (la base de datos) o *En línea* (tu cuenta de Lichess, consulta [Los ejercicios de
 Lichess en línea](#los-ejercicios-de-lichess-en-línea)); un tema entre los primeros ofrecidos, cada uno con la
 frecuencia con la que lo resuelves al primer intento, o entre *Todos los temas…*, que lista cada tema y cada apertura
-con sus ejercicios (escribe unas letras para encontrar uno); y una dificultad: *Más fácil* (300 puntos por debajo de tu
-rating), *Tu rating*, *Más difícil* (300 por encima). *Iniciar · 20 ejercicios* (Intro) empieza una serie cerca de tu
-rating, nunca con un ejercicio que ya hayas visto; Ctrl+K tiene *Ejercicios: Ataque doble* y los demás temas, que
-inician una serie al momento.
+con sus ejercicios (escribe unas letras para encontrar uno); y una dificultad, uno de los cinco niveles de Lichess: *Muy
+fácil* (600 puntos por debajo de tu rating), *Más fácil* (300 por debajo), *Tu rating*, *Más difícil* (300 por encima),
+*Muy difícil* (600 por encima). *Iniciar · 20 ejercicios* (Intro) empieza una serie cerca del rating elegido, nunca con
+un ejercicio que ya hayas visto; Ctrl+K tiene *Ejercicios: Ataque doble* y los demás temas, que inician una serie al
+momento. La elección se guarda para la próxima vez.
+
+**Un rango de ratings.** Sin conexión, *Rango…* te deja elegir tú mismo el rating de los ejercicios, sea cual sea el
+tuyo: de 1400 a 1600, por ejemplo. Su control deslizante va de 400 (y menos) a 3000 (y más) de 50 en 50 puntos; detrás,
+los ejercicios del tema elegido según su rating, con tu rating en línea discontinua. Arrastra un extremo, o dale el foco
+(Tab, o un clic) y muévelo con ←/→ (50 puntos) o Re Pág/Av Pág (200); Intro o un doble clic permite escribirlo
+exactamente. La línea de debajo dice cuántos ejercicios del rango no has visto nunca. Una serie los toma al azar de todo
+el rango y nunca de fuera: cuando tiene menos de 20, la serie es más corta, y la línea lo dice antes de empezar. Estos
+ejercicios cuentan para tu rating como los demás. En Ctrl+K, un rango escrito después del tema inicia una serie al
+momento: «ejercicios ataque doble 1400-1600», «ejercicios 1800-2000». En línea, Lichess solo conoce sus cinco niveles:
+un rango elegido sin conexión pide *Tu rating* allí, y se mantiene para los ejercicios sin conexión.
 
 **Una serie** ocupa la página Tablero, cuya columna pasa a ser la del ejercicio, como hace el entrenamiento de los
 repertorios; la partida del tablero espera entre las partidas recientes y vuelve después. El tablero muestra la posición

@@ -2398,7 +2398,7 @@ trois jours. Quand des erreurs ou des problèmes sont à revoir avec d'autres ty
 Ctrl+K *Tout réviser* aussi.
 
 ### Problèmes
-<!-- en: puzzles 4fd9ffec -->
+<!-- en: puzzles 5364298e -->
 
 Lichess publie ses problèmes chaque mois sous forme de base (database.lichess.org, CC0) : 6 193 530 problèmes en
 novembre 2026, chacun avec son classement, ses thèmes et, avant le coup 20, son ouverture. RookStudio la garde sur ton
@@ -2415,10 +2415,22 @@ d'autre que la demande du fichier ne quitte la machine.
 **Le choix.** *Hors ligne* (la base) ou *En ligne* (ton compte Lichess, voir [Les problèmes Lichess en
 ligne](#les-problèmes-lichess-en-ligne)) ; un thème parmi les premiers proposés, chacun avec la fréquence à laquelle tu
 le résous du premier coup, ou parmi *Tous les thèmes…*, qui liste chaque thème et chaque ouverture avec ses problèmes
-(tape quelques lettres pour en trouver un) ; et une difficulté : *Plus facile* (300 points sous ton classement), *Ton
-classement*, *Plus difficile* (300 au-dessus). *Commencer · 20 problèmes* (Entrée) lance une série proche de ton
-classement, jamais un problème déjà vu ; Ctrl+K a *Problèmes : Fourchette* et les autres thèmes, qui lancent aussitôt une
-série.
+(tape quelques lettres pour en trouver un) ; et une difficulté, l'une des cinq de Lichess : *Très facile* (600 points
+sous ton classement), *Plus facile* (300 sous), *Ton classement*, *Plus difficile* (300 au-dessus), *Très difficile*
+(600 au-dessus). *Commencer · 20 problèmes* (Entrée) lance une série proche du classement choisi, jamais un problème
+déjà vu ; Ctrl+K a *Problèmes : Fourchette* et les autres thèmes, qui lancent aussitôt une série. Le choix est gardé
+pour la fois suivante.
+
+**Une tranche de classement.** Hors ligne, *Tranche…* te laisse choisir toi-même le classement des problèmes, quel que
+soit le tien : de 1400 à 1600, par exemple. Son curseur va de 400 (et moins) à 3000 (et plus) par pas de 50 points ;
+derrière lui, les problèmes du thème choisi, par classement, le tien en pointillé. Fais glisser une borne, ou donne-lui
+le focus (Tab, ou un clic) et déplace-la avec ←/→ (50 points) ou Page préc./Page suiv. (200) ; Entrée ou un double-clic
+permet de la taper exactement. La ligne en dessous dit combien de problèmes de la tranche tu n'as jamais vus. Une série
+les prend au hasard dans toute la tranche, et jamais en dehors : quand elle en compte moins de 20, la série est plus
+courte, et la ligne le dit avant qu'elle commence. Ces problèmes comptent pour ton classement comme les autres. Dans
+Ctrl+K, une tranche tapée après le thème lance aussitôt une série : « problèmes fourchette 1400-1600 », « problèmes
+1800-2000 ». En ligne, Lichess ne connaît que ses cinq niveaux : une tranche choisie hors ligne y demande *Ton
+classement*, et reste pour les problèmes hors ligne.
 
 **Une série** prend la page Échiquier, dont la colonne devient celle du problème, comme le fait l'entraînement des
 répertoires ; la partie de l'échiquier attend parmi les parties récentes et revient après. L'échiquier montre la

@@ -1028,6 +1028,15 @@ msgstr ""
 msgid "About {} {}"
 msgstr ""
 
+msgid "About {}, your rating"
+msgstr ""
+
+msgid "About {}, {} above your rating"
+msgstr ""
+
+msgid "About {}, {} below your rating"
+msgstr ""
+
 msgid "Accept"
 msgstr ""
 
@@ -3361,6 +3370,9 @@ msgstr ""
 msgid "Counting the games of this level in your databases…"
 msgstr ""
 
+msgid "Counting the puzzles of this range…"
+msgstr ""
+
 msgid "Counting the structures and the plans in the position's games…"
 msgstr ""
 
@@ -3906,6 +3918,9 @@ msgstr ""
 msgid "Easier"
 msgstr ""
 
+msgid "Easiest"
+msgstr ""
+
 msgid "Edit in place"
 msgstr ""
 
@@ -4117,6 +4132,9 @@ msgid "Enter starts, Escape stops; the board without its letters and figures whi
 msgstr ""
 
 msgid "Enter · Ctrl+K “puzzles fork”"
+msgstr ""
+
+msgid "Enter · Ctrl+K “puzzles {}{}-{}”"
 msgstr ""
 
 msgid "Enter · Ctrl+P"
@@ -4337,6 +4355,9 @@ msgid "Every position has been learnt."
 msgstr ""
 
 msgid "Every position: the evaluation, the depth and the best move of each"
+msgstr ""
+
+msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
 msgstr ""
 
 msgid "Every segment read again from the disk, every game replayed, its signature and its key made again and compared; the opening tree compared with the games. In the background, the database readable all along."
@@ -5174,6 +5195,9 @@ msgid "Hanging piece"
 msgstr ""
 
 msgid "Harder"
+msgstr ""
+
+msgid "Hardest"
 msgstr ""
 
 msgid "Hash"
@@ -6511,6 +6535,9 @@ msgid "Lichess cannot be reached from here: the answers kept still show, your en
 msgstr ""
 
 msgid "Lichess cannot be reached from here: the link waits for a connection. Everything else works without it."
+msgstr ""
+
+msgid "Lichess chooses its puzzles around your Lichess rating, at one of these five levels. Your range {} stays for offline puzzles."
 msgstr ""
 
 msgid "Lichess did not answer ({}): asked again in a minute. The local databases answer as always."
@@ -8888,6 +8915,16 @@ msgstr ""
 msgid "Only {} free of {} on the drive of {}: a tournament stops when its games cannot be written."
 msgstr ""
 
+msgid "Only {} puzzle of this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of this range that you have not seen: a shorter series."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Only {} puzzle of “{}” in this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of “{}” in this range that you have not seen: a shorter series."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Open"
 msgstr ""
 
@@ -9791,6 +9828,9 @@ msgstr ""
 msgid "Puzzles"
 msgstr ""
 
+msgid "Puzzles of the ratings you choose, whatever yours: {} now."
+msgstr ""
+
 msgid "Puzzles online come from your Lichess account: link it first. Offline puzzles need no account."
 msgstr ""
 
@@ -9812,7 +9852,13 @@ msgstr ""
 msgid "Puzzles: random"
 msgstr ""
 
+msgid "Puzzles: random · {}"
+msgstr ""
+
 msgid "Puzzles: {}"
+msgstr ""
+
+msgid "Puzzles: {} · {}"
 msgstr ""
 
 msgid "Quality %d samples"
@@ -9896,6 +9942,9 @@ msgid "Random order"
 msgstr ""
 
 msgid "Randomness"
+msgstr ""
+
+msgid "Range…"
 msgstr ""
 
 msgid "Rapid"
@@ -13080,6 +13129,9 @@ msgstr ""
 msgid "The hedgehog's break"
 msgstr ""
 
+msgid "The highest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr ""
+
 msgid "The highest: {} in {}."
 msgstr ""
 
@@ -13291,6 +13343,9 @@ msgid "The logo of {} cannot be shown: {}"
 msgstr ""
 
 msgid "The logo was not changed: {}"
+msgstr ""
+
+msgid "The lowest rating: drag it, or ←/→ once focused; Enter types it"
 msgstr ""
 
 msgid "The machine"
@@ -16060,6 +16115,12 @@ msgid "You had played {} {}; the review answers {}."
 msgstr ""
 
 msgid "You have not joined it."
+msgstr ""
+
+msgid "You have seen every puzzle of this range: widen it."
+msgstr ""
+
+msgid "You have seen every puzzle of “{}” in this range: widen it, or choose another theme."
 msgstr ""
 
 msgid "You lost"
@@ -19241,6 +19302,9 @@ msgstr ""
 msgid "you are White"
 msgstr ""
 
+msgid "you {}"
+msgstr ""
+
 msgid "you {}, the engine {}"
 msgstr ""
 
@@ -21082,6 +21146,16 @@ msgid_plural "{} puzzles of the batch left: their answers go to Lichess once it 
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "{} puzzle of this range that you have not seen."
+msgid_plural "{} puzzles of this range that you have not seen."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} puzzle of “{}” in this range that you have not seen."
+msgid_plural "{} puzzles of “{}” in this range that you have not seen."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
 msgstr[0] ""
@@ -22115,6 +22189,9 @@ msgstr ""
 msgid "· after round {}"
 msgstr ""
 
+msgid "· around your rating"
+msgstr ""
+
 msgid "· as Lichess judges them"
 msgstr ""
 
@@ -22155,6 +22232,12 @@ msgid "· in the chat"
 msgstr ""
 
 msgid "· it waits for the network, then resumes by itself"
+msgstr ""
+
+msgid "· its middle {} above your rating"
+msgstr ""
+
+msgid "· its middle {} below your rating"
 msgstr ""
 
 msgid "· its model is writing: {} of {} passages…"

@@ -1040,6 +1040,15 @@ msgstr "Около {}; одновременных партий: {}"
 msgid "About {} {}"
 msgstr "Примерно {} {}"
 
+msgid "About {}, your rating"
+msgstr "Около {}, ваш рейтинг"
+
+msgid "About {}, {} above your rating"
+msgstr "Около {}, на {} выше вашего рейтинга"
+
+msgid "About {}, {} below your rating"
+msgstr "Около {}, на {} ниже вашего рейтинга"
+
 msgid "Accept"
 msgstr "Принять"
 
@@ -3383,6 +3392,9 @@ msgstr "Подсчитано в {} из {} партий, взятых равно
 msgid "Counting the games of this level in your databases…"
 msgstr "Подсчёт партий этого уровня в ваших базах…"
 
+msgid "Counting the puzzles of this range…"
+msgstr "Подсчёт задач этого диапазона…"
+
 msgid "Counting the structures and the plans in the position's games…"
 msgstr "Подсчёт структур и планов в партиях позиции…"
 
@@ -3932,6 +3944,9 @@ msgstr "Каждая фраза сверена с этими цифрами и �
 msgid "Easier"
 msgstr "Легче"
 
+msgid "Easiest"
+msgstr "Намного легче"
+
 msgid "Edit in place"
 msgstr "Изменить здесь"
 
@@ -4144,6 +4159,9 @@ msgstr "Enter — начать, Esc — остановить; пока идёт 
 
 msgid "Enter · Ctrl+K “puzzles fork”"
 msgstr "Enter · Ctrl+K «задачи вилка»"
+
+msgid "Enter · Ctrl+K “puzzles {}{}-{}”"
+msgstr "Enter · Ctrl+K «задачи {}{}-{}»"
 
 msgid "Enter · Ctrl+P"
 msgstr "Enter · Ctrl+P"
@@ -4366,6 +4384,9 @@ msgstr "Все позиции выучены."
 
 msgid "Every position: the evaluation, the depth and the best move of each"
 msgstr "Все позиции: оценка, глубина и лучший ход каждой"
+
+msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
+msgstr "Все задачи этого выбора уже просмотрены: расширьте диапазон или выберите другую тему."
 
 msgid "Every segment read again from the disk, every game replayed, its signature and its key made again and compared; the opening tree compared with the games. In the background, the database readable all along."
 msgstr "Каждый сегмент заново читается с диска, каждая партия переигрывается, её сигнатура и ключ вычисляются заново и сравниваются; дебютное дерево сверяется с партиями. В фоне, база всё время доступна для чтения."
@@ -5209,6 +5230,9 @@ msgstr "Незащищённая фигура"
 
 msgid "Harder"
 msgstr "Труднее"
+
+msgid "Hardest"
+msgstr "Намного труднее"
 
 msgid "Hash"
 msgstr "Hash"
@@ -6553,6 +6577,9 @@ msgstr "Lichess недоступен отсюда: сохранённые отв
 
 msgid "Lichess cannot be reached from here: the link waits for a connection. Everything else works without it."
 msgstr "Lichess недоступен отсюда: привязка ждёт соединения. Всё остальное работает и без неё."
+
+msgid "Lichess chooses its puzzles around your Lichess rating, at one of these five levels. Your range {} stays for offline puzzles."
+msgstr "Lichess подбирает задачи вокруг вашего рейтинга на Lichess, на одном из этих пяти уровней. Ваш диапазон {} остаётся для задач офлайн."
 
 msgid "Lichess did not answer ({}): asked again in a minute. The local databases answer as always."
 msgstr "Lichess не ответил ({}): повторный запрос через минуту. Локальные базы отвечают как обычно."
@@ -8942,6 +8969,18 @@ msgstr "Только {}"
 msgid "Only {} free of {} on the drive of {}: a tournament stops when its games cannot be written."
 msgstr "Свободно лишь {} из {} на диске {}: турнир останавливается, когда его партии нельзя записать."
 
+msgid "Only {} puzzle of this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of this range that you have not seen: a shorter series."
+msgstr[0] "Осталась только {} задача этого диапазона, которую вы не видели: серия будет короче."
+msgstr[1] "Осталось только {} задачи этого диапазона, которые вы не видели: серия будет короче."
+msgstr[2] "Осталось только {} задач этого диапазона, которые вы не видели: серия будет короче."
+
+msgid "Only {} puzzle of “{}” in this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of “{}” in this range that you have not seen: a shorter series."
+msgstr[0] "Осталась только {} задача «{}» в этом диапазоне, которую вы не видели: серия будет короче."
+msgstr[1] "Осталось только {} задачи «{}» в этом диапазоне, которые вы не видели: серия будет короче."
+msgstr[2] "Осталось только {} задач «{}» в этом диапазоне, которые вы не видели: серия будет короче."
+
 msgid "Open"
 msgstr "Открыть"
 
@@ -9848,6 +9887,9 @@ msgstr "Убирает эту карточку насовсем; «Быстры�
 msgid "Puzzles"
 msgstr "Задачи"
 
+msgid "Puzzles of the ratings you choose, whatever yours: {} now."
+msgstr "Задачи выбранного вами рейтинга, каким бы ни был ваш: сейчас {}."
+
 msgid "Puzzles online come from your Lichess account: link it first. Offline puzzles need no account."
 msgstr "Задачи онлайн берутся из вашей учётной записи Lichess: сначала привяжите её. Офлайн-задачам учётная запись не нужна."
 
@@ -9869,8 +9911,14 @@ msgstr "Задачи «{}»: {} из {}"
 msgid "Puzzles: random"
 msgstr "Задачи: случайные"
 
+msgid "Puzzles: random · {}"
+msgstr "Задачи: случайные · {}"
+
 msgid "Puzzles: {}"
 msgstr "Задачи: {}"
+
+msgid "Puzzles: {} · {}"
+msgstr "Задачи: {} · {}"
 
 msgid "Quality %d samples"
 msgstr "Качество: %d сэмплов"
@@ -9955,6 +10003,9 @@ msgstr "Случайный порядок"
 
 msgid "Randomness"
 msgstr "Случайность"
+
+msgid "Range…"
+msgstr "Диапазон…"
 
 msgid "Rapid"
 msgstr "Рапид"
@@ -13175,6 +13226,9 @@ msgstr "Заголовки вверху страницы"
 msgid "The hedgehog's break"
 msgstr "Подрыв в «еже»"
 
+msgid "The highest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr "Наибольший рейтинг: перетащите его или нажимайте ←/→, когда он в фокусе; Enter — ввести вручную"
+
 msgid "The highest: {} in {}."
 msgstr "Наивысший: {}, {}."
 
@@ -13387,6 +13441,9 @@ msgstr "Логотип {} не удаётся показать: {}"
 
 msgid "The logo was not changed: {}"
 msgstr "Логотип не изменён: {}"
+
+msgid "The lowest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr "Наименьший рейтинг: перетащите его или нажимайте ←/→, когда он в фокусе; Enter — ввести вручную"
 
 msgid "The machine"
 msgstr "Машина"
@@ -16177,6 +16234,12 @@ msgstr "Вы сыграли {} {}; разбор отвечает {}."
 
 msgid "You have not joined it."
 msgstr "Вы в нём не участвуете."
+
+msgid "You have seen every puzzle of this range: widen it."
+msgstr "Вы видели все задачи этого диапазона: расширьте его."
+
+msgid "You have seen every puzzle of “{}” in this range: widen it, or choose another theme."
+msgstr "Вы видели все задачи «{}» в этом диапазоне: расширьте его или выберите другую тему."
 
 msgid "You lost"
 msgstr "Вы проиграли"
@@ -19397,6 +19460,9 @@ msgstr "вы за чёрных"
 msgid "you are White"
 msgstr "вы за белых"
 
+msgid "you {}"
+msgstr "вы {}"
+
 msgid "you {}, the engine {}"
 msgstr "у вас {}, у движка {}"
 
@@ -21425,6 +21491,18 @@ msgstr[0] "Осталась {} задача пакета: ответы уйду�
 msgstr[1] "Осталось {} задачи пакета: ответы уйдут на Lichess, когда пакет будет решён."
 msgstr[2] "Осталось {} задач пакета: ответы уйдут на Lichess, когда пакет будет решён."
 
+msgid "{} puzzle of this range that you have not seen."
+msgid_plural "{} puzzles of this range that you have not seen."
+msgstr[0] "{} задача этого диапазона, которую вы не видели."
+msgstr[1] "{} задачи этого диапазона, которые вы не видели."
+msgstr[2] "{} задач этого диапазона, которые вы не видели."
+
+msgid "{} puzzle of “{}” in this range that you have not seen."
+msgid_plural "{} puzzles of “{}” in this range that you have not seen."
+msgstr[0] "{} задача «{}» в этом диапазоне, которую вы не видели."
+msgstr[1] "{} задачи «{}» в этом диапазоне, которые вы не видели."
+msgstr[2] "{} задач «{}» в этом диапазоне, которые вы не видели."
+
 msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
 msgstr[0] "{} задача, решено {}"
@@ -22514,6 +22592,9 @@ msgstr "· около {}"
 msgid "· after round {}"
 msgstr "· после тура {}"
 
+msgid "· around your rating"
+msgstr "· вокруг вашего рейтинга"
+
 msgid "· as Lichess judges them"
 msgstr "· по оценке Lichess"
 
@@ -22555,6 +22636,12 @@ msgstr "· в чате"
 
 msgid "· it waits for the network, then resumes by itself"
 msgstr "· он ждёт сеть, затем возобновит работу сам"
+
+msgid "· its middle {} above your rating"
+msgstr "· его середина на {} выше вашего рейтинга"
+
+msgid "· its middle {} below your rating"
+msgstr "· его середина на {} ниже вашего рейтинга"
 
 msgid "· its model is writing: {} of {} passages…"
 msgstr "· его модель пишет: фрагмент {} из {}…"

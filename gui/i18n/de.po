@@ -1028,6 +1028,15 @@ msgstr "Etwa {} mit {} Partien gleichzeitig"
 msgid "About {} {}"
 msgstr "Etwa {} {}"
 
+msgid "About {}, your rating"
+msgstr "Etwa {}, deine Wertung"
+
+msgid "About {}, {} above your rating"
+msgstr "Etwa {}, {} über deiner Wertung"
+
+msgid "About {}, {} below your rating"
+msgstr "Etwa {}, {} unter deiner Wertung"
+
 msgid "Accept"
 msgstr "Annehmen"
 
@@ -3361,6 +3370,9 @@ msgstr "Gezählt in {} der {} Partien, gleichmäßig verteilt."
 msgid "Counting the games of this level in your databases…"
 msgstr "Zähle die Partien dieses Niveaus in deinen Datenbanken…"
 
+msgid "Counting the puzzles of this range…"
+msgstr "Die Aufgaben dieses Bereichs werden gezählt…"
+
 msgid "Counting the structures and the plans in the position's games…"
 msgstr "Zähle die Strukturen und Pläne in den Partien der Stellung…"
 
@@ -3906,6 +3918,9 @@ msgstr "Jeder Satz an diesen Zahlen und Fakten geprüft. Ein falscher Satz hätt
 msgid "Easier"
 msgstr "Leichter"
 
+msgid "Easiest"
+msgstr "Sehr leicht"
+
 msgid "Edit in place"
 msgstr "Hier bearbeiten"
 
@@ -4118,6 +4133,9 @@ msgstr "Enter startet, Esc beendet; das Brett ohne seine Buchstaben und Ziffern,
 
 msgid "Enter · Ctrl+K “puzzles fork”"
 msgstr "Enter · Strg+K „Aufgaben Gabel“"
+
+msgid "Enter · Ctrl+K “puzzles {}{}-{}”"
+msgstr "Enter · Strg+K „Aufgaben {}{}-{}“"
 
 msgid "Enter · Ctrl+P"
 msgstr "Enter · Strg+P"
@@ -4338,6 +4356,9 @@ msgstr "Jede Stellung ist gelernt."
 
 msgid "Every position: the evaluation, the depth and the best move of each"
 msgstr "Jede Stellung: die Bewertung, die Tiefe und der beste Zug jeder einzelnen"
+
+msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
+msgstr "Jede Aufgabe dieser Auswahl wurde schon gesehen: erweitere den Bereich oder wähle ein anderes Thema."
 
 msgid "Every segment read again from the disk, every game replayed, its signature and its key made again and compared; the opening tree compared with the games. In the background, the database readable all along."
 msgstr "Jedes Segment neu von der Festplatte gelesen, jede Partie nachgespielt, ihre Signatur und ihr Schlüssel neu erstellt und verglichen; der Eröffnungsbaum mit den Partien verglichen. Im Hintergrund, die Datenbank die ganze Zeit lesbar."
@@ -5175,6 +5196,9 @@ msgstr "Hängende Figur"
 
 msgid "Harder"
 msgstr "Schwerer"
+
+msgid "Hardest"
+msgstr "Sehr schwer"
 
 msgid "Hash"
 msgstr "Hash"
@@ -6512,6 +6536,9 @@ msgstr "Lichess ist von hier aus nicht erreichbar: Die gespeicherten Antworten w
 
 msgid "Lichess cannot be reached from here: the link waits for a connection. Everything else works without it."
 msgstr "Lichess ist von hier aus nicht erreichbar: Die Verknüpfung wartet auf eine Verbindung. Alles andere funktioniert ohne sie."
+
+msgid "Lichess chooses its puzzles around your Lichess rating, at one of these five levels. Your range {} stays for offline puzzles."
+msgstr "Lichess wählt seine Aufgaben um deine Lichess-Wertung herum, auf einer dieser fünf Stufen. Dein Bereich {} bleibt für die Offline-Aufgaben."
 
 msgid "Lichess did not answer ({}): asked again in a minute. The local databases answer as always."
 msgstr "Lichess hat nicht geantwortet ({}): neue Anfrage in einer Minute. Die lokalen Datenbanken antworten wie immer."
@@ -8888,6 +8915,16 @@ msgstr "Nur {}"
 msgid "Only {} free of {} on the drive of {}: a tournament stops when its games cannot be written."
 msgstr "Nur {} von {} frei auf dem Laufwerk von {}: ein Turnier stoppt, wenn seine Partien nicht mehr geschrieben werden können."
 
+msgid "Only {} puzzle of this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of this range that you have not seen: a shorter series."
+msgstr[0] "Nur {} Aufgabe dieses Bereichs, die du noch nicht gesehen hast: eine kürzere Serie."
+msgstr[1] "Nur {} Aufgaben dieses Bereichs, die du noch nicht gesehen hast: eine kürzere Serie."
+
+msgid "Only {} puzzle of “{}” in this range that you have not seen: a shorter series."
+msgid_plural "Only {} puzzles of “{}” in this range that you have not seen: a shorter series."
+msgstr[0] "Nur {} Aufgabe zu „{}“ in diesem Bereich, die du noch nicht gesehen hast: eine kürzere Serie."
+msgstr[1] "Nur {} Aufgaben zu „{}“ in diesem Bereich, die du noch nicht gesehen hast: eine kürzere Serie."
+
 msgid "Open"
 msgstr "Öffnen"
 
@@ -9791,6 +9828,9 @@ msgstr "Blendet diese Karte endgültig aus; der Schnellstart bleibt in der Anlei
 msgid "Puzzles"
 msgstr "Aufgaben"
 
+msgid "Puzzles of the ratings you choose, whatever yours: {} now."
+msgstr "Aufgaben mit den Wertungen, die du wählst, unabhängig von deiner: derzeit {}."
+
 msgid "Puzzles online come from your Lichess account: link it first. Offline puzzles need no account."
 msgstr "Online-Aufgaben kommen von deinem Lichess-Konto: Verknüpfe es zuerst. Offline-Aufgaben brauchen kein Konto."
 
@@ -9812,8 +9852,14 @@ msgstr "Aufgaben „{}“: {} von {}"
 msgid "Puzzles: random"
 msgstr "Aufgaben: zufällig"
 
+msgid "Puzzles: random · {}"
+msgstr "Aufgaben: zufällig · {}"
+
 msgid "Puzzles: {}"
 msgstr "Aufgaben: {}"
+
+msgid "Puzzles: {} · {}"
+msgstr "Aufgaben: {} · {}"
 
 msgid "Quality %d samples"
 msgstr "Qualität %d Samples"
@@ -9897,6 +9943,9 @@ msgstr "Zufällige Reihenfolge"
 
 msgid "Randomness"
 msgstr "Zufall"
+
+msgid "Range…"
+msgstr "Bereich…"
 
 msgid "Rapid"
 msgstr "Schnellschach"
@@ -13080,6 +13129,9 @@ msgstr "Die Kopfdaten oben auf der Seite"
 msgid "The hedgehog's break"
 msgstr "Der Hebel des Igels"
 
+msgid "The highest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr "Die höchste Wertung: ziehen, oder ←/→ mit dem Fokus darauf; Enter zum Eintippen"
+
 msgid "The highest: {} in {}."
 msgstr "Die höchste: {} ({})."
 
@@ -13292,6 +13344,9 @@ msgstr "Das Logo von {} kann nicht gezeigt werden: {}"
 
 msgid "The logo was not changed: {}"
 msgstr "Das Logo wurde nicht geändert: {}"
+
+msgid "The lowest rating: drag it, or ←/→ once focused; Enter types it"
+msgstr "Die niedrigste Wertung: ziehen, oder ←/→ mit dem Fokus darauf; Enter zum Eintippen"
 
 msgid "The machine"
 msgstr "Die Maschine"
@@ -16061,6 +16116,12 @@ msgstr "Du hattest {} {} gespielt; die Auswertung antwortet {}."
 
 msgid "You have not joined it."
 msgstr "Du bist ihm nicht beigetreten."
+
+msgid "You have seen every puzzle of this range: widen it."
+msgstr "Du hast jede Aufgabe dieses Bereichs gesehen: erweitere ihn."
+
+msgid "You have seen every puzzle of “{}” in this range: widen it, or choose another theme."
+msgstr "Du hast jede Aufgabe zu „{}“ in diesem Bereich gesehen: erweitere ihn oder wähle ein anderes Thema."
 
 msgid "You lost"
 msgstr "Du hast verloren"
@@ -19241,6 +19302,9 @@ msgstr "du bist Schwarz"
 msgid "you are White"
 msgstr "du bist Weiß"
 
+msgid "you {}"
+msgstr "du {}"
+
 msgid "you {}, the engine {}"
 msgstr "du {}, die Engine {}"
 
@@ -21082,6 +21146,16 @@ msgid_plural "{} puzzles of the batch left: their answers go to Lichess once it 
 msgstr[0] "Noch {} Aufgabe im Paket: Seine Antworten gehen an Lichess, sobald es fertig ist."
 msgstr[1] "Noch {} Aufgaben im Paket: Seine Antworten gehen an Lichess, sobald es fertig ist."
 
+msgid "{} puzzle of this range that you have not seen."
+msgid_plural "{} puzzles of this range that you have not seen."
+msgstr[0] "{} Aufgabe dieses Bereichs, die du noch nicht gesehen hast."
+msgstr[1] "{} Aufgaben dieses Bereichs, die du noch nicht gesehen hast."
+
+msgid "{} puzzle of “{}” in this range that you have not seen."
+msgid_plural "{} puzzles of “{}” in this range that you have not seen."
+msgstr[0] "{} Aufgabe zu „{}“ in diesem Bereich, die du noch nicht gesehen hast."
+msgstr[1] "{} Aufgaben zu „{}“ in diesem Bereich, die du noch nicht gesehen hast."
+
 msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
 msgstr[0] "{} Aufgabe, {} richtig"
@@ -22115,6 +22189,9 @@ msgstr "· etwa {}"
 msgid "· after round {}"
 msgstr "· nach Runde {}"
 
+msgid "· around your rating"
+msgstr "· um deine Wertung herum"
+
 msgid "· as Lichess judges them"
 msgstr "· wie Lichess sie beurteilt"
 
@@ -22156,6 +22233,12 @@ msgstr "· im Chat"
 
 msgid "· it waits for the network, then resumes by itself"
 msgstr "· er wartet auf das Netz und macht dann von selbst weiter"
+
+msgid "· its middle {} above your rating"
+msgstr "· seine Mitte {} über deiner Wertung"
+
+msgid "· its middle {} below your rating"
+msgstr "· seine Mitte {} unter deiner Wertung"
 
 msgid "· its model is writing: {} of {} passages…"
 msgstr "· sein Modell schreibt: {} von {} Abschnitten…"

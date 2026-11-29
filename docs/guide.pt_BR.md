@@ -2320,7 +2320,7 @@ O *Em andamento* da página Início tem a mesma contagem (*35 a revisar hoje · 
 o Ctrl+K *Revisar tudo* também.
 
 ### Problemas
-<!-- en: puzzles 4fd9ffec -->
+<!-- en: puzzles 5364298e -->
 
 O Lichess publica seus problemas todo mês como uma base (database.lichess.org, CC0): 6.193.530 problemas em novembro de
 2026, cada um com o rating, os temas e, antes do lance 20, a abertura. O RookStudio a guarda no seu disco e lhe dá
@@ -2336,9 +2336,21 @@ resultados e seus problemas a revisar ficam, guardados à parte). Nada sai da m�
 **A escolha.** *Offline* (a base) ou *Online* (a sua conta do Lichess, veja [Problemas do Lichess
 online](#problemas-do-lichess-online)); um tema entre os primeiros oferecidos, cada um com a frequência com que você o
 resolve na primeira tentativa, ou em *Todos os temas…*, que lista cada tema e cada abertura com os seus problemas
-(digite algumas letras para encontrar um); e uma dificuldade: *Mais fácil* (300 pontos abaixo do seu rating), *Seu
-rating*, *Mais difícil* (300 acima). *Começar · 20 problemas* (Enter) inicia uma série perto do seu rating, nunca com um
-problema que você já viu; o Ctrl+K tem *Problemas: Garfo* e os outros temas, que iniciam uma série na hora.
+(digite algumas letras para encontrar um); e uma dificuldade, um dos cinco níveis do Lichess: *Muito fácil* (600 pontos
+abaixo do seu rating), *Mais fácil* (300 abaixo), *Seu rating*, *Mais difícil* (300 acima), *Muito difícil* (600 acima).
+*Começar · 20 problemas* (Enter) inicia uma série perto do rating escolhido, nunca com um problema que você já viu; o
+Ctrl+K tem *Problemas: Garfo* e os outros temas, que iniciam uma série na hora. A escolha fica guardada para a próxima
+vez.
+
+**Uma faixa de rating.** Offline, *Faixa…* permite que você mesmo escolha o rating dos problemas, seja qual for o seu:
+de 1400 a 1600, por exemplo. O controle deslizante vai de 400 (e abaixo) a 3000 (e acima), de 50 em 50 pontos; atrás
+dele, os problemas do tema escolhido por rating, com o seu rating tracejado. Arraste um limite, ou dê o foco a ele (Tab,
+ou um clique) e mova-o com ←/→ (50 pontos) ou Page Up/Page Down (200); Enter ou um clique duplo permite digitá-lo
+exatamente. A linha abaixo diz quantos problemas da faixa você nunca viu. Uma série os sorteia em toda a faixa e nunca
+fora dela: quando ela tem menos de 20, a série é mais curta, e a linha avisa antes de começar. Esses problemas contam
+para o seu rating como os outros. No Ctrl+K, uma faixa digitada depois do tema inicia uma série na hora: “problemas
+garfo 1400-1600”, “problemas 1800-2000”. Online, o Lichess só conhece os seus cinco níveis: uma faixa escolhida offline
+pede *Seu rating* lá, e fica para os problemas offline.
 
 **Uma série** ocupa a página Tabuleiro, cuja coluna passa a ser a do problema, como faz o treino dos repertórios; a
 partida do tabuleiro espera entre as partidas recentes e volta depois. O tabuleiro mostra a posição do seu lado, com o

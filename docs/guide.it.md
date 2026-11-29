@@ -2371,7 +2371,7 @@ ripassano da soli.
 lo stesso fa Ctrl+K *Ripassa tutto*.
 
 ### Problemi
-<!-- en: puzzles 4fd9ffec -->
+<!-- en: puzzles 5364298e -->
 
 Lichess pubblica ogni mese i suoi problemi come database (database.lichess.org, CC0): 6.193.530 problemi a novembre
 2026, ciascuno con il suo rating, i suoi temi e, prima della mossa 20, la sua apertura. RookStudio lo conserva sul tuo
@@ -2388,9 +2388,20 @@ richiesta del file.
 **La scelta.** *Offline* (il database) o *Online* (il tuo account Lichess, vedi [Problemi di Lichess
 online](#problemi-di-lichess-online)); un tema tra i primi proposti, ciascuno con quanto spesso lo risolvi al primo
 tentativo, o tra *Tutti i temi…*, che elenca ogni tema e ogni apertura con i suoi problemi (digita qualche lettera per
-trovarne uno); e una difficoltà: *Più facile* (300 punti sotto il tuo rating), *Il tuo rating*, *Più difficile* (300
-sopra). *Inizia · 20 problemi* (Invio) avvia una serie vicina al tuo rating, mai un problema che hai già visto; Ctrl+K
-ha *Problemi: Forchetta* e gli altri temi, che avviano subito una serie.
+trovarne uno); e una difficoltà, uno dei cinque livelli di Lichess: *Molto facile* (600 punti sotto il tuo rating), *Più
+facile* (300 sotto), *Il tuo rating*, *Più difficile* (300 sopra), *Molto difficile* (600 sopra). *Inizia · 20 problemi*
+(Invio) avvia una serie vicina al rating scelto, mai un problema che hai già visto; Ctrl+K ha *Problemi: Forchetta* e
+gli altri temi, che avviano subito una serie. La scelta viene conservata per la volta successiva.
+
+**Una fascia di rating.** Offline, *Fascia…* ti fa scegliere tu stesso il rating dei problemi, qualunque sia il tuo: da
+1400 a 1600, per esempio. Il suo cursore va da 400 (e meno) a 3000 (e più) a passi di 50 punti; dietro, i problemi del
+tema scelto per rating, il tuo rating tratteggiato. Trascina un estremo, oppure dagli il focus (Tab, o un clic) e
+spostalo con ←/→ (50 punti) o Pag↑/Pag↓ (200); Invio o un doppio clic permette di digitarlo esattamente. La riga sotto
+dice quanti problemi della fascia non hai mai visto. Una serie li prende a caso da tutta la fascia e mai fuori: quando
+ne contiene meno di 20, la serie è più corta, e la riga lo dice prima che cominci. Questi problemi contano per il tuo
+rating come gli altri. In Ctrl+K, una fascia digitata dopo il tema avvia subito una serie: «problemi forchetta
+1400-1600», «problemi 1800-2000». Online, Lichess conosce solo i suoi cinque livelli: una fascia scelta offline lì
+chiede *Il tuo rating*, e resta per i problemi offline.
 
 **Una serie** occupa la pagina Scacchiera, la cui colonna diventa quella del problema, come fa l'allenamento dei
 repertori; la partita sulla scacchiera aspetta tra le partite recenti e torna dopo. La scacchiera mostra la posizione

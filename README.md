@@ -441,6 +441,7 @@ RookStudio comes in previews, each a step of the plan:
   public.
 - Preview 5: what the first testers reported, the Chess space's errors said with the action that repairs them, and a
   sturdier program (damaged databases and profile files, crashed engines).
+- Preview 6: the Linux build running again on processors without AVX2.
 
 Next, more feedback and finishing touches: what testers report; DGT boards and voice input, to be decided after trying
 them on real hardware; the assistant's comments in the six other languages of the interface, which needs phrasebooks for

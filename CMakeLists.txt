@@ -28,8 +28,11 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-# The x86-64 level the code aims at, on Linux and Windows. Ubuntu 26.04's gcc aims at x86-64-v3 (AVX2, FMA) by
-# default: its builds then stop on the processors of before 2013, which the releases before ran on. x86-64-v2 (SSE4.2,
+# The x86-64 level the code aims at, on Linux and Windows. A system built for x86-64-v3 (Ubuntu's amd64v3 variant, which
+# the CI's runner has, until .github/actions/linux-deps takes the toolchain from the baseline archive) has a gcc that
+# aims at it (AVX2, FMA) by default, and a libstdc++.a and libgcc.a that hold its instructions: what this compiles and
+# links then stops on the processors of before 2013. -march covers our code and the dependencies'; the libraries
+# linked in must come from a baseline system (the CI starts the programs on an emulated Nehalem). x86-64-v2 (SSE4.2,
 # POPCNT: every x86-64 processor since 2009, an Intel Sandy Bridge included) unless told otherwise; empty, the
 # compiler's own (a build for this machine alone). Set before anything is added, so that the dependencies' sources
 # aim at it too; llama.cpp's CPU variants add their own instructions on top.
@@ -38,9 +41,9 @@ if(FCG_X86_64_LEVEL AND NOT APPLE AND NOT MSVC AND CMAKE_SYSTEM_PROCESSOR MATCHE
     string(APPEND CMAKE_C_FLAGS " -march=${FCG_X86_64_LEVEL} -mtune=generic")
     string(APPEND CMAKE_CXX_FLAGS " -march=${FCG_X86_64_LEVEL} -mtune=generic")
 endif()
-# The startup files of a newer glibc may ask for more than the code does in their GNU property note (Ubuntu 26.04's
-# Scrt1.o asks for x86-64-v3), which the linker carries into every program: the loader then refuses an older processor
-# ("CPU ISA level is lower than required"). A shipped program's note removed after its link.
+# The startup files of a glibc built for x86-64-v3 ask for it in their GNU property note (the amd64v3 variant's
+# Scrt1.o), which the linker carries into every program: the loader then refuses an older processor ("CPU ISA level is
+# lower than required"). A shipped program's note removed after its link.
 function(fcg_drop_isa_note target)
     if(FCG_X86_64_LEVEL AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_OBJCOPY
        AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")

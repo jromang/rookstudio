@@ -123,6 +123,20 @@ jobs:
             exit 1
           fi
 
+      - name: The programs started on a processor of 2009
+        # The notes above are not enough: preview 5 asked for x86-64-v2 alone, yet the AVX2 code of the libstdc++.a
+        # linked in stopped it at its start. Started under qemu as an Intel Nehalem, x86-64-v2's floor, with the
+        # baseline archive's glibc (the runner's own is built for x86-64-v3): what runs before main(), the libraries'
+        # too.
+        run: |
+          sudo apt-get install -y --no-install-recommends qemu-user
+          (cd "${RUNNER_TEMP}" && apt-get download libc6)
+          dpkg-deb -x "${RUNNER_TEMP}"/libc6_*.deb "${RUNNER_TEMP}/baseline"
+          lib="${RUNNER_TEMP}/baseline/usr/lib/x86_64-linux-gnu"
+          nehalem() { qemu-x86_64 -cpu Nehalem "${lib}/ld-linux-x86-64.so.2" --library-path "${lib}:build" "$@"; }
+          nehalem build/rookstudio --version
+          nehalem build/fastchess -version
+
       - name: Tests
         # Side by side, each test case in a process of its own (tools/run_tests.py): they mostly wait, so two per
         # processor, counted on the runner (a public repository's has four, a private one's two: twice as many tests at

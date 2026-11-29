@@ -34,6 +34,15 @@ runs:
           sudo systemctl restart systemd-resolved
           getent hosts archive.ubuntu.com || true
         fi
+        # Ubuntu 26.04's runner takes its packages from the archive's amd64v3 variant, built for x86-64-v3 (AVX2): its
+        # gcc aims at it by default, and the startup files, libstdc++.a and libgcc.a it links into the programs hold
+        # AVX2 instructions, which stopped the release at once on older processors. The baseline amd64 index only, as
+        # the runner image does for a PPA.
+        for f in /etc/apt/sources.list.d/*.sources; do
+          if grep -qE '^URIs:.*(archive|security)\.ubuntu\.com' "$f"; then
+            sudo sed -i -e '/^Architectures:/d' -e '/^Types:/a Architectures: amd64' "$f"
+          fi
+        done
 
     - name: Install the compiler and the headers
       shell: bash
@@ -51,10 +60,20 @@ runs:
             | sudo tee "/etc/apt/sources.list.d/llvm-${llvm}.list"
           packages+=("libclang-rt-${llvm}-dev")
         fi
+        if [[ "${COMPILER}" =~ ^g\+\+-([0-9]+)$ ]]; then
+          # The compiler and what it links into the programs, from the baseline index even when the runner already
+          # has them from the amd64v3 one: the same versions, which apt counts as a downgrade (allowed below).
+          gcc="${BASH_REMATCH[1]}"
+          packages+=("gcc-${gcc}" "cpp-${gcc}" "gcc-${gcc}-x86-64-linux-gnu" "g++-${gcc}-x86-64-linux-gnu"
+                     "cpp-${gcc}-x86-64-linux-gnu" "gcc-${gcc}-base" "libgcc-${gcc}-dev" "libstdc++-${gcc}-dev" libc6-dev)
+        fi
         if [ "${GUI_HEADERS}" = true ]; then
           packages+=(libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev
                      libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl1-mesa-dev libgl1-mesa-dev
                      libdrm-dev libgbm-dev libdbus-1-dev libudev-dev libpipewire-0.3-dev libpulse-dev libasound2-dev)
         fi
         sudo apt-get update
-        sudo apt-get install -y --no-install-recommends "${packages[@]}"
+        sudo apt-get install -y --no-install-recommends --allow-downgrades "${packages[@]}"
+        if [[ "${COMPILER}" == g++-* ]]; then
+          echo "${COMPILER}'s default: $("${COMPILER}" -Q --help=target | grep -E '^\s+-march=' | tr -s ' \t' ' ')"
+        fi

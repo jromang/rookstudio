@@ -71,12 +71,16 @@ runs:
             | sudo tee "/etc/apt/sources.list.d/llvm-${llvm}.list"
           packages+=("libclang-rt-${llvm}-dev")
         fi
+        sudo apt-get update
         if [[ "${COMPILER}" =~ ^g\+\+-([0-9]+)$ ]]; then
           # The compiler and what it links into the programs, from the baseline index even when the runner already
           # has them from the amd64v3 one: the same versions, which apt counts as a downgrade (allowed below).
           gcc="${BASH_REMATCH[1]}"
-          packages+=("gcc-${gcc}" "cpp-${gcc}" "gcc-${gcc}-x86-64-linux-gnu" "g++-${gcc}-x86-64-linux-gnu"
-                     "cpp-${gcc}-x86-64-linux-gnu" "gcc-${gcc}-base" "libgcc-${gcc}-dev" "libstdc++-${gcc}-dev" libc6-dev)
+          packages+=("gcc-${gcc}" "cpp-${gcc}" "gcc-${gcc}-base" "libgcc-${gcc}-dev" "libstdc++-${gcc}-dev" libc6-dev)
+          # Newer Ubuntu releases split the compiler into packages per target; 22.04 (CodeQL's runner) has none.
+          for split in "gcc-${gcc}-x86-64-linux-gnu" "g++-${gcc}-x86-64-linux-gnu" "cpp-${gcc}-x86-64-linux-gnu"; do
+            if [ -n "$(apt-cache madison "${split}")" ]; then packages+=("${split}"); fi
+          done
           # qemu, which starts the release's programs as an older processor (the Linux job).
           packages+=(qemu-user)
         fi
@@ -85,7 +89,6 @@ runs:
                      libxkbcommon-dev libwayland-dev wayland-protocols libdecor-0-dev libegl1-mesa-dev libgl1-mesa-dev
                      libdrm-dev libgbm-dev libdbus-1-dev libudev-dev libpipewire-0.3-dev libpulse-dev libasound2-dev)
         fi
-        sudo apt-get update
         sudo apt-get install -y --no-install-recommends --allow-downgrades "${packages[@]}"
         if [[ "${COMPILER}" == g++-* ]]; then
           echo "${COMPILER}'s default: $("${COMPILER}" -Q --help=target | grep -E '^\s+-march=' | tr -s ' \t' ' ')"

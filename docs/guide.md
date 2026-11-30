@@ -1868,6 +1868,10 @@ A Scid database, of format 4 (.si4, .sn4, .sg4) or 5 (.si5, .sn5, .sg5), dropped
 many games its index holds, what comes in and what stays out, where it goes and about how long it takes; *Import*
 (Enter) starts the copy, *Not now* (Esc) leaves it. The Scid files are only read, nothing is written beside them.
 
+A database that comes in a .zip or a .7z is read from the archive as it is, without unpacking it first: drop the
+archive itself. Its games are counted as they come. A .7z is unpacked in memory before its games are read (up to
+4 GB); a larger one is unpacked by hand first, then any of its files is dropped.
+
 The copy keeps the moves and their variations, the comments before and after the moves, the symbols, every tag, and
 the squares and arrows Scid draws from its comments, which become coloured squares and arrows (in the nearest of red,
 green, yellow and blue); clocks and engines' evaluations written in the comments are read as in a PGN file. Scid's

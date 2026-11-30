@@ -83,13 +83,16 @@ void App::importIntoDatabase(int index, const std::filesystem::path& file, bool 
         ChessBaseAsk ask;
         ask.index = index;
         ask.file  = file;
-        ask.scid  = true;
-        try {  // its index only: the moves are read by the copy
-            const study::ScidDatabase scid(file);
-            ask.format  = scid.format() == study::ScidFormat::Scid5 ? "si5" : "si4";
-            ask.records = scid.records();
-        } catch (const std::exception& e) {
-            ask.error = e.what();
+        ask.scid    = true;
+        ask.archive = study::isScidArchive(file);  // .zip, .7z: counted as it is read
+        if (!ask.archive) {
+            try {  // its index only: the moves are read by the copy
+                const study::ScidDatabase scid(file);
+                ask.format  = scid.format() == study::ScidFormat::Scid5 ? "si5" : "si4";
+                ask.records = scid.records();
+            } catch (const std::exception& e) {
+                ask.error = e.what();
+            }
         }
         db_chessbase_ = std::move(ask);
         page_         = Page::Databases;
@@ -2096,19 +2099,20 @@ void App::drawChessBaseAsk() {
     ImGui::PushTextWrapPos();
     ImGui::TextUnformatted(a.file.stem().string().c_str());
     ImGui::SameLine(0, px(10));
-    // The archive's kind by its name: CBV, CBZ, 2CBV, 2CBZ.
+    // The archive's kind by its name: CBV, CBZ, 2CBV, 2CBZ; a Scid database's, ZIP or 7Z.
     auto kind = a.file.extension().string();
     if (!kind.empty()) kind.erase(0, 1);
     for (auto& c : kind) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-    ImGui::TextDisabled("%s", (a.scid      ? trf("Scid database · {} · only read", a.format)
-                               : a.archive ? trf("ChessBase archive · {} · only read", kind)
-                                           : trf("ChessBase database · {} · only read", a.format))
+    ImGui::TextDisabled("%s", (a.scid && a.archive ? trf("Scid database in an archive · {} · only read", kind)
+                               : a.scid            ? trf("Scid database · {} · only read", a.format)
+                               : a.archive         ? trf("ChessBase archive · {} · only read", kind)
+                                                   : trf("ChessBase database · {} · only read", a.format))
                                   .c_str());
     ui::topic(a.scid ? guide::topics::ScidImport : guide::topics::ChessBaseImport);
     if (!a.error.empty()) {
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", a.error.c_str());
     } else {
-        if (a.scid)
+        if (a.scid && !a.archive)
             ImGui::TextUnformatted(
                 trn("According to its index (.{}), without opening its moves: {} game",
                     "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it "

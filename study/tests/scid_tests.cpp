@@ -358,11 +358,94 @@ TEST_CASE("Scid databases: truncated and garbled copies are refused or read as d
     CHECK(damaged > 0);
 }
 
+TEST_CASE("Scid databases in a .zip and in a .7z: the games of the database beside them") {
+    // A zip with the database in a folder and a Mac's resource fork; a solid 7z in LZMA2; a 7z in LZMA, a folder for
+    // each file, the readme's passed over (make_scid.tcl).
+    for (const auto& [archive, plain] : {std::pair{"scidtest4.zip", "scidtest4.si4"},
+                                         {"scidtest5.7z", "scidtest5.si5"},
+                                         {"scidtest4.7z", "scidtest4.si4"}}) {
+        CAPTURE(archive);
+        CHECK(isScid(scidData(archive)));
+        CHECK(isScidArchive(scidData(archive)));
+        ScidDatabase db(scidData(archive));
+        CHECK(db.format() == ScidDatabase(scidData(plain)).format());
+        CHECK(db.records() == ScidDatabase(scidData(plain)).records());
+        ScidReport report, plain_report;
+        const auto got  = databaseGames(scidData(archive), &report);
+        const auto want = databaseGames(scidData(plain), &plain_report);
+        REQUIRE(got.size() == want.size());
+        for (std::size_t n = 0; n < want.size(); ++n) {
+            INFO("game " << n + 1);
+            CHECK(got[n].tree.main.headers == want[n].tree.main.headers);
+            CHECK(got[n].tree.main.moves.size() == want[n].tree.main.moves.size());
+            CHECK(got[n].tree.variations.size() == want[n].tree.variations.size());
+        }
+        CHECK(report.deleted == 1);
+        CHECK(report.damaged == plain_report.damaged);
+        CHECK(report.unreadable == 0);
+    }
+    // Archives of PGN files are not Scid databases; a file named .zip that is none is not either.
+    for (const char* other : {"games.zip", "stored.zip", "games.7z", "several.7z", "games.pgn"}) {
+        CAPTURE(other);
+        CHECK_FALSE(isScidArchive(data(other)));
+        CHECK_FALSE(isScid(data(other)));
+    }
+    const auto dir = fs::temp_directory_path() / "scid-archives";
+    fs::remove_all(dir);
+    fs::create_directories(dir);
+    spit(dir / "fake.zip", "not an archive at all");
+    spit(dir / "fake.7z", "not an archive at all");
+    CHECK_FALSE(isScid(dir / "fake.zip"));
+    CHECK_FALSE(isScid(dir / "fake.7z"));
+    CHECK_THROWS_AS(ScidDatabase(dir / "fake.zip"), std::runtime_error);
+    CHECK_THROWS_AS(ScidDatabase(dir / "fake.7z"), std::runtime_error);
+    try {
+        ScidDatabase db(data("games.zip"));
+        FAIL("a zip of PGN files opened as a Scid database");
+    } catch (const std::runtime_error& e) {
+        CHECK(std::string(e.what()).find("no Scid database") != std::string::npos);
+    }
+    // A zip without the database's games: named in the message. The games' file renamed in the archive's own bytes,
+    // its directory's and its local header's names (.sg4 becomes .sx4).
+    auto renamed = readFile(scidData("scidtest4.zip"));
+    for (std::size_t at = 0; (at = renamed.find(".sg4", at)) != std::string::npos; ++at) renamed[at + 2] = 'x';
+    spit(dir / "without-games.zip", renamed);
+    try {
+        ScidDatabase db(dir / "without-games.zip");
+        FAIL("an archive without its games opened");
+    } catch (const std::runtime_error& e) {
+        CHECK(std::string(e.what()).find(".sg4 is missing") != std::string::npos);
+    }
+    // Truncated and garbled archives: refused, or read as damaged, never past their bytes.
+    std::mt19937 random(20261201);
+    for (const char* archive : {"scidtest4.zip", "scidtest5.7z", "scidtest4.7z"}) {
+        const auto original = readFile(scidData(archive));
+        for (int round = 0; round < 40; ++round) {
+            INFO(archive << " round " << round);
+            auto bytes = original;
+            if (round % 4 == 0) {
+                bytes.resize(random() % bytes.size());
+            } else {
+                for (int k = 0; k < 1 + round % 5; ++k) bytes[random() % bytes.size()] = static_cast<char>(random());
+            }
+            const auto file = dir / (std::string("damaged") + fs::path(archive).extension().string());
+            spit(file, bytes);
+            (void)isScid(file);
+            try {
+                ScidDatabase db(file);
+                for (uint32_t r = 1; r <= db.records(); ++r) (void)db.read(r);
+                for (uint32_t r = db.records(); r >= 1; --r) (void)db.read(r);
+            } catch (const std::runtime_error&) {
+            }
+        }
+    }
+}
+
 TEST_CASE("Scid databases: copied into a database, then again: only new games come in") {
     const auto dir = fs::temp_directory_path() / "scid-into";
     fs::remove_all(dir);
     auto db = Database::create(dir / "Copy.fcgdb");
-    for (const char* name : {"scidtest5.si5", "scidtest4.sg4", "scidtest5.sn5"}) {
+    for (const char* name : {"scidtest5.si5", "scidtest4.sg4", "scidtest5.sn5", "scidtest5.7z", "scidtest4.zip"}) {
         CAPTURE(name);
         ImportProgress progress;
         std::atomic<bool> cancel{false};
@@ -373,13 +456,13 @@ TEST_CASE("Scid databases: copied into a database, then again: only new games co
         CHECK(done.scid->deleted == 1);
         CHECK_FALSE(done.chessbase.has_value());
         // The first copy brings every game but the deleted one; the format 4 one, the same games without Chess960's,
-        // brings none; the first again, none.
+        // brings none; the first again, none, and so do the archives of either.
         if (std::string(name) == "scidtest5.si5") {
             CHECK(done.added == 124);
             CHECK(progress.bytes.load() == progress.total_bytes.load());
         } else {
             CHECK(done.added == 0);
-            CHECK(done.duplicates == (std::string(name) == "scidtest4.sg4" ? 103u : 124u));
+            CHECK(done.duplicates == (std::string(name).starts_with("scidtest4") ? 103u : 124u));
         }
     }
     CHECK(db->snapshot()->games() == 124);

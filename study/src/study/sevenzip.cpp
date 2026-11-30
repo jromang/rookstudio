@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
+#include <functional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -59,9 +60,49 @@ SRes fileSeek(ISeekInStreamPtr p, Int64* pos, ESzSeek origin) {
     return SZ_OK;
 }
 
+// A 7z name in UTF-16, its terminating zero left out, as UTF-8.
+std::string utf8Name(const std::vector<UInt16>& name) {
+    std::string out;
+    const std::size_t n = name.empty() ? 0 : name.size() - 1;
+    for (std::size_t i = 0; i < n; ++i) {
+        uint32_t c = name[i];
+        if (c >= 0xD800 && c < 0xDC00 && i + 1 < n && name[i + 1] >= 0xDC00 && name[i + 1] < 0xE000)
+            c = 0x10000 + ((c - 0xD800) << 10) + (name[++i] - 0xDC00u);
+        if (c < 0x80) {
+            out += static_cast<char>(c);
+        } else if (c < 0x800) {
+            out += static_cast<char>(0xC0 | c >> 6);
+            out += static_cast<char>(0x80 | (c & 0x3F));
+        } else if (c < 0x10000) {
+            out += static_cast<char>(0xE0 | c >> 12);
+            out += static_cast<char>(0x80 | ((c >> 6) & 0x3F));
+            out += static_cast<char>(0x80 | (c & 0x3F));
+        } else {
+            out += static_cast<char>(0xF0 | c >> 18);
+            out += static_cast<char>(0x80 | ((c >> 12) & 0x3F));
+            out += static_cast<char>(0x80 | ((c >> 6) & 0x3F));
+            out += static_cast<char>(0x80 | (c & 0x3F));
+        }
+    }
+    return out;
+}
+
+bool pgnName(const std::string& name) {
+    if (name.size() < 4) return false;
+    std::string end = name.substr(name.size() - 4);
+    for (auto& c : end)
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+    return end == ".pgn";
+}
+
+// The archive's files, decoded folder by folder: the PGN files' text given as one stream (a ByteSource), or, when
+// `files` is given, the files `wanted` takes each unpacked into `files` (by the archive's file numbers).
 class SevenZipSource final : public ByteSource {
    public:
-    explicit SevenZipSource(const std::filesystem::path& file) : file_(tour::openFile(file, "rb")) {
+    explicit SevenZipSource(const std::filesystem::path& file,
+                            const std::function<bool(const std::string&)>& wanted = {},
+                            std::vector<std::vector<uint8_t>>* files              = nullptr)
+        : file_(tour::openFile(file, "rb")), files_(files) {
         static const bool crc_table = (CrcGenerateTable(), true);
         (void)crc_table;
         name_ = file.filename().string();
@@ -81,26 +122,39 @@ class SevenZipSource final : public ByteSource {
         opened_  = true;
         bool any = false;
         pgn_.resize(db_.NumFiles);
+        names_.resize(db_.NumFiles);
         for (UInt32 i = 0; i < db_.NumFiles; ++i) {
             if (SzArEx_IsDir(&db_, i)) continue;
             std::vector<UInt16> name(SzArEx_GetFileNameUtf16(&db_, i, nullptr));
             SzArEx_GetFileNameUtf16(&db_, i, name.data());
-            // ".pgn" at its end (before the terminating zero), whatever the case.
-            const std::size_t n = name.empty() ? 0 : name.size() - 1;
-            bool pgn            = n >= 4;
-            const char suffix[] = ".pgn";
-            for (std::size_t k = 0; pgn && k < 4; ++k) {
-                UInt16 c = name[n - 4 + k];
-                if (c >= 'A' && c <= 'Z') c = static_cast<UInt16>(c - 'A' + 'a');
-                pgn = c == static_cast<UInt16>(suffix[k]);
-            }
-            pgn_[i] = pgn;
-            any |= pgn;
+            names_[i] = utf8Name(name);
+            pgn_[i]   = wanted ? wanted(names_[i]) : pgnName(names_[i]);
+            any |= pgn_[i];
         }
-        if (!any) throw std::runtime_error(name_ + " holds no PGN file");
+        if (!any && !files_) throw std::runtime_error(name_ + " holds no PGN file");
+        if (files_) files_->assign(db_.NumFiles, {});
         in_.resize(std::size_t{1} << 16);
         decoded_.resize(std::size_t{1} << 20);
     }
+
+    // Its files' names (empty for a folder), by the archive's file numbers.
+    [[nodiscard]] const std::vector<std::string>& names() const noexcept { return names_; }
+    [[nodiscard]] uint64_t fileSize(UInt32 file) const { return SzArEx_GetFileSize(&db_, file); }
+    [[nodiscard]] bool isWanted(UInt32 file) const { return pgn_[file]; }
+
+    // The wanted files unpacked into `files`: their folders decoded, the others passed over.
+    void unpack() {
+        for (UInt32 i = 0; i < db_.NumFiles; ++i) {
+            if (!pgn_[i]) continue;
+            (*files_)[i].reserve(static_cast<std::size_t>(std::min<uint64_t>(fileSize(i), 64u << 20)));
+            wanted_left_ += fileSize(i);
+        }
+        while (wanted_left_ > 0 && decodeMore()) {  // what follows the last of them is left
+        }
+        for (UInt32 i = 0; i < db_.NumFiles; ++i)
+            if (pgn_[i] && (*files_)[i].size() != fileSize(i)) throw std::runtime_error(name_ + " is cut short");
+    }
+
     ~SevenZipSource() override {
         closeFolder();
         if (opened_) SzArEx_Free(&db_, &ALLOC);
@@ -162,6 +216,11 @@ class SevenZipSource final : public ByteSource {
         next_file_        = db_.FolderToFile[f];
         file_left_        = 0;
     }
+    [[nodiscard]] bool folderWanted(UInt32 f) const {
+        for (UInt32 i = 0; i < db_.NumFiles; ++i)
+            if (db_.FileToFolder[i] == f && pgn_[i]) return true;
+        return false;
+    }
     void closeFolder() {
         if (!folder_open_) return;
         if (method_ == Method::Lzma) LzmaDec_Free(&lzma_, &ALLOC);
@@ -179,10 +238,14 @@ class SevenZipSource final : public ByteSource {
                 file_left_ = SzArEx_GetFileSize(&db_, next_file_);
                 giving_    = pgn_[next_file_];
                 ++next_file_;
-                if (giving_ && last_ != 0 && last_ != '\n') out_ += '\n';  // a line break between two files
+                if (giving_ && !files_ && last_ != 0 && last_ != '\n') out_ += '\n';  // a line break between two files
             }
             const auto take = static_cast<std::size_t>(std::min<uint64_t>(len, file_left_));
-            if (giving_ && take > 0) {
+            if (files_ && giving_ && take > 0) {
+                auto& to = (*files_)[next_file_ - 1];
+                to.insert(to.end(), data, data + take);
+                wanted_left_ -= take;
+            } else if (giving_ && take > 0) {
                 out_.append(reinterpret_cast<const char*>(data), take);
                 last_ = static_cast<char>(data[take - 1]);
             }
@@ -195,7 +258,11 @@ class SevenZipSource final : public ByteSource {
         out_.clear();
         out_pos_ = 0;
         while (out_.empty()) {
-            if (folder_ >= db_.db.NumFolders) return false;
+            if (folder_ >= db_.db.NumFolders || (files_ && wanted_left_ == 0)) return false;
+            if (files_ && !folder_open_ && !folderWanted(folder_)) {
+                ++folder_;
+                continue;
+            }
             if (!folder_open_) openFolder(folder_);
             if (unpack_left_ == 0) {
                 closeFolder();
@@ -240,7 +307,10 @@ class SevenZipSource final : public ByteSource {
     std::vector<Byte> look_buf_;
     CSzArEx db_{};
     bool opened_ = false;
-    std::vector<bool> pgn_;  // by file: a PGN file, given
+    std::vector<std::vector<uint8_t>>* files_ = nullptr;
+    std::vector<bool> pgn_;  // by file: a PGN file (or a file wanted), given
+    std::vector<std::string> names_;
+    uint64_t wanted_left_ = 0;  // the bytes of the wanted files still to unpack
     UInt32 folder_    = 0;
     bool folder_open_ = false;
     Method method_    = Method::Copy;
@@ -262,6 +332,33 @@ class SevenZipSource final : public ByteSource {
 
 std::unique_ptr<ByteSource> sevenZipSource(const std::filesystem::path& file) {
     return std::make_unique<SevenZipSource>(file);
+}
+
+std::vector<std::string> sevenZipNames(const std::filesystem::path& file) {
+    std::vector<std::vector<uint8_t>> none;
+    const SevenZipSource archive(file, [](const std::string&) { return false; }, &none);
+    std::vector<std::string> out;
+    for (const auto& name : archive.names())
+        if (!name.empty()) out.push_back(name);
+    return out;
+}
+
+std::vector<std::pair<std::string, std::vector<uint8_t>>> sevenZipFiles(
+    const std::filesystem::path& file, const std::function<bool(const std::string& name)>& wanted, uint64_t most) {
+    std::vector<std::vector<uint8_t>> files;
+    SevenZipSource archive(file, wanted, &files);
+    uint64_t total = 0;
+    for (UInt32 i = 0; i < archive.names().size(); ++i)
+        if (archive.isWanted(i)) total += archive.fileSize(i);
+    if (total > most)
+        throw std::runtime_error(archive.name() + ": its files take " + std::to_string(total >> 20) +
+                                 " MB unpacked, more than this program unpacks in memory (" +
+                                 std::to_string(most >> 20) + " MB): unpack the archive, then open its files");
+    archive.unpack();
+    std::vector<std::pair<std::string, std::vector<uint8_t>>> out;
+    for (UInt32 i = 0; i < archive.names().size(); ++i)
+        if (archive.isWanted(i)) out.emplace_back(archive.names()[i], std::move(files[i]));
+    return out;
 }
 
 }  // namespace fcg::study

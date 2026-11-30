@@ -6,6 +6,12 @@
 # For each format (4 and 5): the database, its games imported from the files in turn (format 4 leaves out the
 # Chess960 games), the first game of the last file flagged W and T, its last game marked deleted, and Scid's PGN export
 # of every game (the deleted one included) beside it.
+#
+# The archives of the same databases, with readme.txt (a line of text) beside them:
+# - scidtest4.zip (zip -X -9 -r): the database in a folder "Scid test", and a Mac's copy of a resource fork,
+#   "__MACOSX/Scid test/._scidtest4.si4" (33 bytes of text);
+# - scidtest5.7z: LZMA2, solid (7z a -m0=lzma2 -mx=9 -ms=on), readme.txt first;
+# - scidtest4.7z: LZMA, each file in a folder of its own (7z a -m0=lzma -mx=9 -ms=off), readme.txt first.
 set dir [lindex $argv 0]
 set pgns [lrange $argv 1 end]
 foreach {codec name} {SCID4 scidtest4 SCID5 scidtest5.si5} {

@@ -938,8 +938,8 @@ endif()
 #   own reader takes it through the book inspection;
 # - the study layer: what a database is made of, changed after it was written (#102): a segment's files, its edits,
 #   its table of names; what the store imports: a PGN file plain or compressed, a ChessBase archive, a ChessBase
-#   database in its own files, an archive enciphered with its password (#119), a Scid database in its own files
-#   (#127); and a game's PGN as the study layer reads and writes it;
+#   database in its own files, an archive enciphered with its password (#119), a Scid database in its own files and
+#   in a zip or a 7z archive (#127); and a game's PGN as the study layer reads and writes it;
 # - the window's library, built with the window only: what others send the program: a web request, the tunnel
 #   server's text, a TLCS datagram.
 # Compiled as our sources are (C++20), whatever library they link.
@@ -948,7 +948,7 @@ if(FCG_FUZZ)
                            pgn_book|fcg_tournament epd_book|fcg_tournament app_pgn|fcg_tournament
                            segment|fcg_study edits|fcg_study players|fcg_study import|fcg_study chessbase|fcg_study
                            chessbase_files|fcg_study chessbase_enciphered|fcg_study scid_files|fcg_study
-                           pgn_reader|fcg_study)
+                           scid_archive|fcg_study pgn_reader|fcg_study)
     if(FCG_BUILD_GUI)
         list(APPEND FCG_FUZZ_LIBRARIES web_request|fcg_lib tunnel_text|fcg_lib tlcs_message|fcg_lib)
     endif()

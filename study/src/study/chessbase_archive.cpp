@@ -799,24 +799,36 @@ class InflatedMember final : public Source {
 
 class ZipMembers final : public Members {
    public:
-    ZipMembers(std::shared_ptr<CipheredFile> file, uint64_t whole) : file_(std::move(file)), whole_(whole) {
+    // The database: the first file named <base><header> for the headers in their order, at the archive's root (or in
+    // any of its folders when `anywhere`).
+    ZipMembers(std::shared_ptr<CipheredFile> file, uint64_t whole, const std::vector<std::string>& headers,
+               bool anywhere, std::string_view what)
+        : file_(std::move(file)), whole_(whole) {
         try {
             entries_ = zipEntries(file_->size(), zipBytes(file_), file_->path());
         } catch (const Damage& e) {
             throw std::runtime_error(e.what());
         }
-        // The database: the file at the archive's root named <base>.2cbh, else <base>.cbh.
-        for (const char* header : {".2cbh", ".cbh"}) {
+        for (const auto& header : headers) {
             for (const auto& e : entries_) {
                 const auto name = lower(e.name);
-                if (name.find('\\') != std::string::npos || name.find('/') != std::string::npos) continue;
-                if (name.size() > std::strlen(header) && name.ends_with(header)) {
-                    base_ = e.name.substr(0, e.name.size() - std::strlen(header));
+                const auto slash = name.find_last_of("/\\");
+                if (!anywhere && slash != std::string::npos) continue;
+                // A Mac's archive keeps its files' resource forks beside them: __MACOSX/folder/._Base.si4.
+                if (name.starts_with("__macosx/") ||
+                    name.compare(slash == std::string::npos ? 0 : slash + 1, 2, "._") == 0)
+                    continue;
+                if (name.size() > header.size() && name.ends_with(header) && !name.ends_with("/" + header)) {
+                    base_ = e.name.substr(0, e.name.size() - header.size());
                     return;
                 }
             }
         }
-        throw std::runtime_error(file_->path() + ": the archive holds no ChessBase database (no .2cbh or .cbh)");
+        std::string list;
+        for (std::size_t i = 0; i < headers.size(); ++i)
+            list += (i == 0 ? "" : i + 1 == headers.size() ? " or " : ", ") + headers[i];
+        throw std::runtime_error(file_->path() + ": the archive holds no " + std::string(what) + " database (no " +
+                                 list + ")");
     }
 
     [[nodiscard]] std::string label() const override { return file_->path() + ": " + base_; }
@@ -886,11 +898,25 @@ std::unique_ptr<Members> archiveMembers(const fs::path& file, const std::string&
         const auto first = ciphered->bytes(0, 8);
         std::copy(first.begin(), first.end(), head.begin());
         if (containerHeader(head.data())) return std::make_unique<ArchiveMembers>(std::move(ciphered), whole);
-        if (zipHeader(head.data())) return std::make_unique<ZipMembers>(std::move(ciphered), whole);
+        if (zipHeader(head.data()))
+            return std::make_unique<ZipMembers>(std::move(ciphered), whole, std::vector<std::string>{".2cbh", ".cbh"},
+                                                false, "ChessBase");
         if (ciphered->enciphered()) throw std::runtime_error(path + ": wrong password");
         throw std::runtime_error(path +
                                  ": not a ChessBase archive (its header is not one); a .cbz or a .2cbz needs its "
                                  "password");
+    } catch (const Damage& e) {
+        throw std::runtime_error(e.what());
+    }
+}
+
+std::unique_ptr<Members> zipMembers(const fs::path& file, const std::vector<std::string>& headers, bool anywhere,
+                                    uint64_t whole, std::string_view what) {
+    try {
+        auto plain = std::make_shared<CipheredFile>(file, std::string());
+        if (plain->size() < 4 || !zipHeader(plain->bytes(0, 4).data()))
+            throw std::runtime_error(plain->path() + ": not a zip archive");
+        return std::make_unique<ZipMembers>(std::move(plain), whole, headers, anywhere, what);
     } catch (const Damage& e) {
         throw std::runtime_error(e.what());
     }

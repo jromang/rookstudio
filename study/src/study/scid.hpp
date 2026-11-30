@@ -5,9 +5,13 @@
 //   its data is), the names in .sn4 (players, events, sites, rounds; sorted and front-coded), the games in .sg4;
 // - format 5: .si5 (56-byte records), .sn5 (the names one after the other, each with its kind), .sg5.
 //
-// A database is opened from any of its three files, then read record by record, in order or not: each game as a
-// GameTree (tags, start position, moves with their comments, symbols and variations). The files are mapped and read
-// where each record points, so a database of millions of games is never loaded whole.
+// A database is opened from any of its three files, or from a .zip or a .7z that holds them, then read record by
+// record, in order or not: each game as a GameTree (tags, start position, moves with their comments, symbols and
+// variations). The files are mapped and read where each record points, so a database of millions of games is never
+// loaded whole. In a zip archive, its files are unpacked as they are read: whole up to 1 GiB each, a larger one as the
+// reads go. In a 7z archive (a stream decoded from its start), they are unpacked whole in memory first (4 GiB at
+// most).
+// Nothing is ever written onto the disk.
 //
 // What a game brings:
 // - the tags its record holds, those its data holds besides, and its flags as a ScidFlags tag (their letters, as
@@ -36,8 +40,12 @@ namespace fcg::study {
 
 enum class ScidFormat : uint8_t { Scid4, Scid5 };
 
-// The file is one of a Scid database's (.si4, .sn4, .sg4, .si5, .sn5, .sg5), whatever the case of its name.
+// The file is one of a Scid database's (.si4, .sn4, .sg4, .si5, .sn5, .sg5), whatever the case of its name, or an
+// archive that holds one (isScidArchive()).
 [[nodiscard]] bool isScid(const std::filesystem::path& file);
+// The file is a .zip or a .7z that holds a Scid database: an index (.si4, else .si5) at its root or in a folder, a
+// Mac's copies of resource forks left out. Only the archive's list of files is read; false for one that cannot be.
+[[nodiscard]] bool isScidArchive(const std::filesystem::path& file);
 
 // One game of a database.
 struct ScidGame {
@@ -60,9 +68,11 @@ struct ScidReport {
 
 class ScidDatabase {
    public:
-    // `file` is any of a database's three files. Throws std::runtime_error with a readable message when a file the
-    // database needs is missing or is not of the format.
-    explicit ScidDatabase(const std::filesystem::path& file);
+    // `file` is any of a database's three files, or an archive that holds them (the first index it lists, .si4
+    // before .si5). Throws std::runtime_error with a readable message when a file the database needs is missing or
+    // is not of the format, or when the archive cannot be read. A 7z's files are unpacked in memory up to
+    // `unpack_most` bytes.
+    explicit ScidDatabase(const std::filesystem::path& file, uint64_t unpack_most = uint64_t{4} << 30);
     ~ScidDatabase();
     ScidDatabase(ScidDatabase&&) noexcept;
     ScidDatabase& operator=(ScidDatabase&&) noexcept;

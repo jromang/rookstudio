@@ -5,14 +5,15 @@
 #include <cctype>
 #include <cstring>
 #include <optional>
+#include <span>
 #include <stdexcept>
 #include <string_view>
 #include <tour/chess_text.hpp>
 
 #include "chessbase.hpp"
 #include "chessbase_detail.hpp"
-#include "mapped_file.hpp"
 #include "pgn_reader.hpp"
+#include "sevenzip.hpp"
 
 namespace fcg::study {
 
@@ -633,7 +634,7 @@ constexpr uint32_t MAX_GAME_BYTES  = 1u << 17;
 
 // Format 4's names: for each kind, its count, then the names sorted, each after its number and an old frequency, all
 // but the first written after the bytes they share with the one before.
-std::array<std::vector<std::string>, KINDS> names4(const MappedFile& file, const std::string& label) {
+std::array<std::vector<std::string>, KINDS> names4(std::span<const uint8_t> file, const std::string& label) {
     std::array<std::vector<std::string>, KINDS> out;
     Bytes b(file.data(), file.size());
     try {
@@ -667,7 +668,7 @@ std::array<std::vector<std::string>, KINDS> names4(const MappedFile& file, const
 
 // Format 5's names: one after the other, each a varint (its length times 8 plus its kind) then its bytes; the kind 4
 // is the database's own information.
-std::array<std::vector<std::string>, KINDS> names5(const MappedFile& file, const std::string& label) {
+std::array<std::vector<std::string>, KINDS> names5(std::span<const uint8_t> file, const std::string& label) {
     std::array<std::vector<std::string>, KINDS> out;
     Bytes b(file.data(), file.size());
     try {
@@ -691,12 +692,40 @@ std::array<std::vector<std::string>, KINDS> names5(const MappedFile& file, const
     return out;
 }
 
+// A database's files named so, whatever their case.
+bool scidName(const fs::path& file) {
+    const auto ext = extensionOf(file);
+    for (const char* known : {".si4", ".sn4", ".sg4", ".si5", ".sn5", ".sg5"})
+        if (ext == known) return true;
+    return false;
+}
+
+std::string lower(std::string text) {
+    for (auto& c : text) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return text;
+}
+
+// The name of an archive's file that is a database's index (.si4, then .si5: the first of either), none when it holds
+// none; a Mac's copies of its files' resource forks (__MACOSX/, ._Base.si4) left out.
+std::optional<std::string> indexAmong(const std::vector<std::string>& names) {
+    for (const char* ext : {".si4", ".si5"}) {
+        for (const auto& name : names) {
+            const auto low   = lower(name);
+            const auto slash = low.find_last_of("/\\");
+            const auto base  = slash == std::string::npos ? low : low.substr(slash + 1);
+            if (low.starts_with("__macosx/") || base.starts_with("._") || base.size() <= 4) continue;
+            if (low.ends_with(ext)) return name;
+        }
+    }
+    return std::nullopt;
+}
+
 }  // namespace
 
 struct ScidDatabase::Impl {
     ScidFormat format = ScidFormat::Scid4;
     std::string label;
-    MappedFile index, games;
+    std::unique_ptr<chessbase::Source> index, games;
     std::size_t first = 0, size = RECORD4;  // where the records start in the index, and their size
     uint32_t records = 0;
     std::array<std::vector<std::string>, KINDS> names;
@@ -706,7 +735,7 @@ struct ScidDatabase::Impl {
         if (report.problems.size() < MAX_PROBLEMS) report.problems.push_back(std::move(text));
     }
     [[nodiscard]] Record record(uint32_t n) const {
-        const uint8_t* p = index.data() + first + static_cast<std::size_t>(n - 1) * size;
+        const uint8_t* p = index->read(first + static_cast<uint64_t>(n - 1) * size, size).data();
         return format == ScidFormat::Scid5 ? record5(p) : record4(p, size == RECORD3);
     }
     [[nodiscard]] std::string name(int kind, uint32_t id) const {
@@ -715,55 +744,113 @@ struct ScidDatabase::Impl {
     }
 };
 
-bool isScid(const fs::path& file) {
+bool isScidArchive(const fs::path& file) {
     const auto ext = extensionOf(file);
-    for (const char* known : {".si4", ".sn4", ".sg4", ".si5", ".sn5", ".sg5"})
-        if (ext == known) return true;
-    return false;
+    if (ext != ".zip" && ext != ".7z") return false;
+    try {
+        if (ext == ".7z") return indexAmong(sevenZipNames(file)).has_value();
+        (void)chessbase::zipMembers(file, {".si4", ".si5"}, true, 0, "Scid");
+        return true;
+    } catch (const std::exception&) {
+        return false;
+    }
 }
 
-ScidDatabase::ScidDatabase(const fs::path& file) : impl_(std::make_unique<Impl>()) {
+bool isScid(const fs::path& file) { return scidName(file) || isScidArchive(file); }
+
+ScidDatabase::ScidDatabase(const fs::path& file, uint64_t unpack_most) : impl_(std::make_unique<Impl>()) {
     std::error_code ec;
     if (!fs::is_regular_file(file, ec)) throw std::runtime_error(file.string() + ": no such file");
     const auto ext = extensionOf(file);
-    if (!isScid(file)) throw std::runtime_error(file.string() + ": not a Scid database");
-    auto& d       = *impl_;
-    d.format      = ext.back() == '5' ? ScidFormat::Scid5 : ScidFormat::Scid4;
-    const char v  = d.format == ScidFormat::Scid5 ? '5' : '4';
-    fs::path stem = file;
-    stem.replace_extension();
-    d.label         = stem.filename().string();
-    const auto need = [&](const char* kind) {
-        const auto path = chessbase::sibling(stem, std::string(".s") + kind + v);  // in any case
-        if (!fs::is_regular_file(path, ec))
-            throw std::runtime_error(d.label + ": its file " + path.filename().string() + " is missing");
-        return path;
-    };
-    const auto index_path = need("i"), names_path = need("n"), games_path = need("g");
-    d.index = MappedFile(index_path);
-    d.games = MappedFile(games_path);
-    d.games.adviseRandom();
-    const MappedFile names(names_path);
+    auto& d        = *impl_;
+    std::unique_ptr<chessbase::Source> names;
+    if (ext == ".zip") {
+        // Its files unpacked as they are read: whole up to 1 GiB (the games too, which a sorted database reads out
+        // of order), a larger one as the reads go.
+        auto zip        = chessbase::zipMembers(file, {".si4", ".si5"}, true, 16u << 20, "Scid");
+        d.format        = zip->has(".si4") ? ScidFormat::Scid4 : ScidFormat::Scid5;
+        d.label         = zip->label();
+        const char v    = d.format == ScidFormat::Scid5 ? '5' : '4';
+        const auto need = [&](const char* kind) {
+            const auto extension = std::string(".s") + kind + v;
+            auto source          = zip->open(extension, true);
+            if (!source) throw std::runtime_error(d.label + ": its file " + extension + " is missing from the archive");
+            return source;
+        };
+        try {
+            d.index = need("i");
+            names   = need("n");
+            d.games = need("g");
+        } catch (const chessbase::Damage& e) {
+            throw std::runtime_error(e.what());
+        }
+    } else if (ext == ".7z") {
+        const auto index = indexAmong(sevenZipNames(file));
+        if (!index) throw std::runtime_error(file.string() + ": the archive holds no Scid database (no .si4 or .si5)");
+        const auto base = lower(index->substr(0, index->size() - 4));
+        const char v    = index->back();
+        d.format        = v == '5' ? ScidFormat::Scid5 : ScidFormat::Scid4;
+        d.label         = file.string() + ": " + index->substr(0, index->size() - 4);
+        auto files      = sevenZipFiles(
+            file,
+            [&](const std::string& name) {
+                const auto low = lower(name);
+                for (const char kind : {'i', 'n', 'g'})
+                    if (low == base + ".s" + kind + v) return true;
+                return false;
+            },
+            unpack_most);
+        for (auto& [name, bytes] : files) {
+            const char kind = static_cast<char>(std::tolower(static_cast<unsigned char>(name[name.size() - 2])));
+            auto source     = chessbase::memorySource(file.string() + ": " + name, std::move(bytes));
+            (kind == 'i' ? d.index : kind == 'n' ? names : d.games) = std::move(source);
+        }
+        for (const auto& [kind, source] : {std::pair{'i', &d.index}, {'n', &names}, {'g', &d.games}})
+            if (!*source)
+                throw std::runtime_error(d.label + ": its file .s" + std::string(1, kind) + v +
+                                         " is missing from the archive");
+    } else {
+        if (!scidName(file)) throw std::runtime_error(file.string() + ": not a Scid database");
+        d.format      = ext.back() == '5' ? ScidFormat::Scid5 : ScidFormat::Scid4;
+        const char v  = d.format == ScidFormat::Scid5 ? '5' : '4';
+        fs::path stem = file;
+        stem.replace_extension();
+        d.label         = stem.filename().string();
+        const auto need = [&](const char* kind) {
+            const auto path = chessbase::sibling(stem, std::string(".s") + kind + v);  // in any case
+            if (!fs::is_regular_file(path, ec))
+                throw std::runtime_error(d.label + ": its file " + path.filename().string() + " is missing");
+            return chessbase::mappedSource(path);
+        };
+        d.index = need("i");
+        names   = need("n");
+        d.games = need("g");
+    }
+    const auto index_size = d.index->size();
+    const auto all_names  = names->read(0, static_cast<std::size_t>(names->size()));
     if (d.format == ScidFormat::Scid5) {
-        if (d.index.size() % RECORD5 != 0) throw std::runtime_error(d.label + ": its index (.si5) is not whole");
+        if (index_size % RECORD5 != 0) throw std::runtime_error(d.label + ": its index (.si5) is not whole");
         d.first   = 0;
         d.size    = RECORD5;
-        d.records = static_cast<uint32_t>(std::min<std::size_t>(d.index.size() / RECORD5, UINT32_MAX - 1));
-        d.names   = names5(names, d.label);
+        d.records = static_cast<uint32_t>(std::min<uint64_t>(index_size / RECORD5, UINT32_MAX - 1));
+        d.names   = names5(all_names, d.label);
     } else {
-        if (d.index.size() < HEADER4 || std::memcmp(d.index.data(), "Scid.si\0", 8) != 0)
+        if (index_size < HEADER4)
             throw std::runtime_error(d.label + ": not a Scid database (its index, .si4, is of another kind)");
-        const uint32_t version = big(d.index.data() + 8, 2);
+        const uint8_t* header = d.index->read(0, HEADER4).data();
+        if (std::memcmp(header, "Scid.si\0", 8) != 0)
+            throw std::runtime_error(d.label + ": not a Scid database (its index, .si4, is of another kind)");
+        const uint32_t version = big(header + 8, 2);
         if (version < 300 || version > 400)
             throw std::runtime_error(d.label + ": a Scid database of a version this reader does not know (" +
                                      std::to_string(version) + ")");
-        d.size = version < 400 ? RECORD3 : RECORD4;
+        const uint32_t said = big(header + 14, 3);
+        d.size              = version < 400 ? RECORD3 : RECORD4;
         // Format 3's header has no descriptions of the custom flags.
-        d.first                 = version < 400 ? HEADER4 - 54 : HEADER4;
-        const uint32_t said     = big(d.index.data() + 14, 3);
-        const std::size_t whole = (d.index.size() - d.first) / d.size;
-        d.records               = static_cast<uint32_t>(std::min<std::size_t>(said, whole));
-        d.names                 = names4(names, d.label);
+        d.first              = version < 400 ? HEADER4 - 54 : HEADER4;
+        const uint64_t whole = (index_size - d.first) / d.size;
+        d.records            = static_cast<uint32_t>(std::min<uint64_t>(said, whole));
+        d.names              = names4(all_names, d.label);
     }
 }
 
@@ -774,7 +861,7 @@ ScidDatabase& ScidDatabase::operator=(ScidDatabase&&) noexcept = default;
 ScidFormat ScidDatabase::format() const noexcept { return impl_->format; }
 uint32_t ScidDatabase::records() const noexcept { return impl_->records; }
 const ScidReport& ScidDatabase::report() const noexcept { return impl_->report; }
-uint64_t ScidDatabase::indexBytes() const noexcept { return impl_->index.size(); }
+uint64_t ScidDatabase::indexBytes() const noexcept { return impl_->index->size(); }
 uint64_t ScidDatabase::indexEnd(uint32_t record) const noexcept {
     return impl_->first + static_cast<uint64_t>(std::min(record, impl_->records)) * impl_->size;
 }
@@ -784,19 +871,30 @@ std::optional<ScidGame> ScidDatabase::read(uint32_t number) {
     if (number == 0 || number > d.records)
         throw std::out_of_range("record " + std::to_string(number) + " of a database of " + std::to_string(d.records));
     ++d.report.records;
-    const Record r = d.record(number);
-    if (r.flags & FLAG_DELETE) {
-        ++d.report.deleted;
-        return std::nullopt;
-    }
     const auto unreadable = [&](const std::string& why) {
         ++d.report.unreadable;
         d.problem("game " + std::to_string(number) + ": " + why);
         return std::nullopt;
     };
-    if (r.length == 0 || r.length >= MAX_GAME_BYTES || r.offset > d.games.size() ||
-        r.length > d.games.size() - r.offset)
+    Record r;
+    try {
+        r = d.record(number);
+    } catch (const chessbase::Damage& e) {  // an archive's index cut short
+        return unreadable(e.what());
+    }
+    if (r.flags & FLAG_DELETE) {
+        ++d.report.deleted;
+        return std::nullopt;
+    }
+    if (r.length == 0 || r.length >= MAX_GAME_BYTES || r.offset > d.games->size() ||
+        r.length > d.games->size() - r.offset)
         return unreadable("its data lies outside the games' file");
+    std::span<const uint8_t> data;
+    try {
+        data = d.games->read(r.offset, r.length);
+    } catch (const chessbase::Damage& e) {  // an archive's games that do not unpack
+        return unreadable(e.what());
+    }
 
     ScidGame game;
     game.record   = number;
@@ -818,7 +916,7 @@ std::optional<ScidGame> ScidDatabase::read(uint32_t number) {
                           std::to_string(r.black_elo));
     if (const auto eco = ecoOf(r.eco); !eco.empty()) tags.emplace_back("ECO", eco);
     std::vector<std::pair<std::string, std::string>> extra;
-    Bytes bytes(d.games.data() + r.offset, r.length);
+    Bytes bytes(data.data(), data.size());
     std::string fen;
     try {
         // The tags its record does not hold: a length and a name (or a number from 241 for a common one), then a

@@ -84,6 +84,15 @@ class Members {
 [[nodiscard]] std::unique_ptr<Members> archiveMembers(const std::filesystem::path& file, const std::string& password,
                                                       uint64_t whole);
 
+// The database in the zip archive `file` whose header file is the first named <base><header>, for `headers` (lower
+// case, ".si4") in their order: at the archive's root, or in any of its folders when `anywhere`. Its members are
+// unpacked as they are read, whole up to `whole` bytes (and a member opened `random`, up to 1 GiB). `what` names the
+// kind of database in the messages. Throws std::runtime_error with a readable message when the file is no zip archive,
+// is damaged, or holds no such database.
+[[nodiscard]] std::unique_ptr<Members> zipMembers(const std::filesystem::path& file,
+                                                  const std::vector<std::string>& headers, bool anywhere,
+                                                  uint64_t whole, std::string_view what);
+
 // Whether `password` deciphers the enciphered archive `file` (.cbz, .2cbz): its first block becomes an archive's
 // header. False for a file that cannot be read.
 [[nodiscard]] bool passwordFits(const std::filesystem::path& file, const std::string& password);

@@ -972,20 +972,22 @@ void ChessBaseDatabase::forEach(const std::function<bool(ChessBaseGame&&)>& sink
 // As a database takes it
 // ---------------------------------------------------------------------------------------------------------------
 
-ImportedGame importedGame(const ChessBaseGame& game) {
+ImportedGame importedGame(const ChessBaseGame& game) { return importedGame(game.tree, game.chess960, game.damaged); }
+
+ImportedGame importedGame(const GameTree& tree, bool chess960, bool damaged) {
     ImportedGame out;
-    const auto& main    = game.tree.main;
+    const auto& main    = tree.main;
     out.tags            = main.headers;
-    out.chess960        = game.chess960;
+    out.chess960        = chess960;
     const bool standard = main.start_fen.empty() || main.start_fen == chess::constants::STARTPOS;
     out.start_fen       = standard ? std::string() : main.start_fen;
     out.result          = resultChar(main.result);
-    out.damaged   = game.damaged;
-    out.annotated = !game.tree.variations.empty() || !main.pre_comment.empty();
+    out.damaged         = damaged;
+    out.annotated       = !tree.variations.empty() || !main.pre_comment.empty();
 
     ScanBoard board;
     if (!board.setFen(standard ? std::string_view(chess::constants::STARTPOS) : std::string_view(main.start_fen),
-                      game.chess960)) {
+                      chess960)) {
         out.damaged = true;
     } else {
         SignatureMaker signature(board);
@@ -1024,7 +1026,7 @@ ImportedGame importedGame(const ChessBaseGame& game) {
         if (any_eval) out.evals = std::move(evals);
         out.signature = signature.finish(board);
     }
-    if (out.annotated || out.damaged) out.text = writePgnGame(game.tree, PgnWriteOptions{game.chess960, {}});
+    if (out.annotated || out.damaged) out.text = writePgnGame(tree, PgnWriteOptions{chess960, {}});
     return out;
 }
 

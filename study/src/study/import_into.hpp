@@ -1,7 +1,7 @@
 #pragma once
 
-// A file's games imported into a database (store.hpp): a PGN (.zst, .gz, .zip) read as import.hpp reads it, or a
-// ChessBase database or archive as chessbase.hpp does, committed as it is read.
+// A file's games imported into a database (store.hpp): a PGN (.zst, .gz, .zip) read as import.hpp reads it, a
+// ChessBase database or archive as chessbase.hpp does, or a Scid database as scid.hpp does, committed as it is read.
 
 #include <atomic>
 #include <cstddef>
@@ -14,6 +14,7 @@
 
 #include "chessbase.hpp"
 #include "import.hpp"
+#include "scid.hpp"
 #include "store.hpp"
 #include "store_error.hpp"
 
@@ -23,6 +24,7 @@ namespace fcg::study {
 struct DatabaseImport {
     ImportReport read;                         // what reading the file gave
     std::optional<ChessBaseReport> chessbase;  // a ChessBase database's: what its games left out
+    std::optional<ScidReport> scid;            // a Scid database's
     uint64_t added      = 0;
     uint64_t duplicates = 0;
     uint64_t damaged    = 0;  // of the games added, those damaged (read.damaged counts the duplicates too)
@@ -39,7 +41,7 @@ struct DatabaseImport {
 // left out, unless `keep_duplicates`). `cancel` stops the reading within a tenth of a second, what was read being
 // committed; importInto sets it itself when the disk refuses (`error` then says why).
 // A ChessBase database or archive (isChessBase()) is read as importChessBase() reads it, `chessbase` its options (a
-// .cbz's password).
+// .cbz's password); a Scid database (isScid()) as importScid() reads it.
 // The file is kept as its games' source (Snapshot::source()). The keys of `forget` (sorted) do not count as games the
 // database has: a damaged game's, imported again from its file.
 DatabaseImport importInto(Database& db, const std::filesystem::path& file, const ImportOptions& options,

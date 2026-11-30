@@ -1861,6 +1861,19 @@ pictures, sounds and videos, web links, games quoted, pawn structures and piece 
 texts (articles) stay out: the report at the end counts them by kind. Imported again (new games added in ChessBase
 since), only the new games come in. Players' names are written as the database writes them, "Last, First".
 
+### Scid databases
+
+A Scid database, of format 4 (.si4, .sn4, .sg4) or 5 (.si5, .sn5, .sg5), dropped on the Databases page or chosen with
+*Import a file…* (any of its three files), is copied into a RookStudio database the same way: a card says first how
+many games its index holds, what comes in and what stays out, where it goes and about how long it takes; *Import*
+(Enter) starts the copy, *Not now* (Esc) leaves it. The Scid files are only read, nothing is written beside them.
+
+The copy keeps the moves and their variations, the comments before and after the moves, the symbols, every tag, and
+the squares and arrows Scid draws from its comments, which become coloured squares and arrows (in the nearest of red,
+green, yellow and blue); clocks and engines' evaluations written in the comments are read as in a PGN file. Scid's
+flags become a *ScidFlags* tag, their letters as Scid writes them (W for White's openings, T for tactics…). The games
+marked deleted stay out: the report at the end counts them. Imported again, only the new games come in.
+
 ### TWIC
 
 *From a source…* brings games from a site, downloaded only when you ask. **TWIC**, The Week in Chess, publishes an

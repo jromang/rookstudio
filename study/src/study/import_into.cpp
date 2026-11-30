@@ -43,6 +43,10 @@ DatabaseImport importInto(Database& db, const std::filesystem::path& file, const
         ChessBaseReport left_out;
         out.read      = importChessBase(file, options, progress, cancel, take, &left_out, chessbase);
         out.chessbase = std::move(left_out);
+    } else if (isScid(file)) {
+        ScidReport left_out;
+        out.read = importScid(file, options, progress, cancel, take, &left_out);
+        out.scid = std::move(left_out);
     } else {
         out.read = importGames(file, options, progress, cancel, take);
     }

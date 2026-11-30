@@ -397,15 +397,17 @@ class App {
     };
     std::optional<ImportOutcome> db_outcome_;
     void drawImportOutcome(std::size_t index);
-    // A ChessBase database dropped or chosen (#69, mockup M10, board 1): what it brings and leaves, asked before its
-    // copy into a RookStudio database; an enciphered archive's password (.cbz, .2cbz) asked there, not kept, and
-    // tried on the archive's first block before the copy starts: a wrong one is said there, to be typed again.
+    // A ChessBase database dropped or chosen (#69, mockup M10, board 1), or a Scid database (#127, the same card):
+    // what it brings and leaves, asked before its copy into a RookStudio database; an enciphered archive's password
+    // (.cbz, .2cbz) asked there, not kept, and tried on the archive's first block before the copy starts: a wrong one
+    // is said there, to be typed again.
     struct ChessBaseAsk {
         int index = -1;  // the database it goes into; -1, a new one named after it
         std::filesystem::path file;
-        std::string format;  // "CBH" or "2CBH", empty for an archive (counted as it is read)
+        std::string format;  // "CBH" or "2CBH", empty for an archive (counted as it is read); "si4" or "si5"
         uint32_t records = 0;
         bool archive = false, enciphered = false;
+        bool scid = false;  // a Scid database (#127), asked on the same card
         std::string error;
         std::array<char, 128> password{};
         bool wrong_password = false;  // the last one tried does not decipher the archive

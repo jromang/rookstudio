@@ -82,6 +82,12 @@ format are themselves ported from cbformat of oschess-cb-bridge. MIT license:
     COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
     OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## The reader of Scid databases (`study/src/study/scid.cpp`)
+
+Written for RookStudio from the description of Scid's formats 4 and 5 in Scid's sources
+(https://github.com/benini/scid: `codec_scid4.cpp`, `codec_scid5.h`, `bytebuf.h`, `game.cpp`, `position.cpp`), read
+to understand the format; none of their code is copied.
+
 ## Chess pieces (`pieces/<set>/*.svg`)
 
 Four sets, embedded in the program and chosen in **Settings** > Appearance. Each is the version the lichess project

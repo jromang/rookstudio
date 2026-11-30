@@ -1,6 +1,6 @@
 # The study layer's test games, byte for byte on every system: a checkout on Windows must not turn their
 # line ends into "\r\n".
-study/tests/data/* -text
+study/tests/data/** -text
 commentary/data/* -text
 # A tournament folder an earlier version left, byte for byte: its journal points into its PGN files by offset.
 tournament/tests/data/** -text

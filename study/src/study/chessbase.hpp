@@ -129,6 +129,8 @@ class ChessBaseDatabase {
 // One game as a database takes it, as the PGN import makes it: its tags, its moves' codes, its clocks and
 // evaluations, and its text written as PGN when it has notes or variations.
 [[nodiscard]] ImportedGame importedGame(const ChessBaseGame& game);
+// The same for a game read from any database: its tree, whether it is a Chess960 game, whether it is damaged.
+[[nodiscard]] ImportedGame importedGame(const GameTree& tree, bool chess960, bool damaged);
 
 // Reads `file`'s games as importGames() reads a PGN file's: a batch at a time (of options.piece_bytes / 1024 games
 // at most), in the database's order, from the calling thread; `progress` counts the header file's bytes. `cancel`

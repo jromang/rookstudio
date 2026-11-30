@@ -188,6 +188,7 @@ const std::vector<const char*>& allTopics() {
                                               LichessMonths,
                                               ChessCom,
                                               ChessBaseImport,
+                                              ScidImport,
                                               Lumbra,
                                               Maintenance,
                                               DuplicateGames,

@@ -129,6 +129,7 @@ inline constexpr const char* Twic               = "twic";
 inline constexpr const char* LichessMonths      = "lichess-months";
 inline constexpr const char* ChessCom           = "a-chesscom-player";
 inline constexpr const char* ChessBaseImport    = "chessbase-databases";
+inline constexpr const char* ScidImport         = "scid-databases";
 inline constexpr const char* Lumbra             = "lumbras-gigabase";
 inline constexpr const char* Maintenance        = "maintenance";
 inline constexpr const char* DuplicateGames     = "duplicate-games";

@@ -18,6 +18,7 @@
 
 #include <study/background.hpp>
 #include <study/import.hpp>
+#include <study/scid.hpp>
 #include <tour/files.hpp>
 
 #include "app.hpp"
@@ -61,9 +62,10 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
 const std::vector<std::pair<std::string, std::string>>& gameFiles() {
     static const std::vector<std::pair<std::string, std::string>> filters = {
-        {"PGN, ChessBase", "pgn;zst;gz;zip;7z;cbh;2cbh;cbv;cbz;2cbv;2cbz"},
+        {"PGN, ChessBase, Scid", "pgn;zst;gz;zip;7z;cbh;2cbh;cbv;cbz;2cbv;2cbz;si4;si5"},
         {"PGN", "pgn;zst;gz;zip;7z"},
-        {"ChessBase", "cbh;2cbh;cbv;cbz;2cbv;2cbz"}};
+        {"ChessBase", "cbh;2cbh;cbv;cbz;2cbv;2cbz"},
+        {"Scid", "si4;si5"}};
     return filters;
 }
 
@@ -76,7 +78,24 @@ DatabaseShelf& App::shelf() {
 
 void App::importIntoDatabase(int index, const std::filesystem::path& file, bool pasted, std::vector<uint64_t> forget) {
     auto& s = shelf();
-    // A ChessBase database: what it brings, asked first (M10, board 1).
+    // A ChessBase or a Scid database: what it brings, asked first (M10, board 1; #127).
+    if (study::isScid(file) && !db_chessbase_go_) {
+        ChessBaseAsk ask;
+        ask.index = index;
+        ask.file  = file;
+        ask.scid  = true;
+        try {  // its index only: the moves are read by the copy
+            const study::ScidDatabase scid(file);
+            ask.format  = scid.format() == study::ScidFormat::Scid5 ? "si5" : "si4";
+            ask.records = scid.records();
+        } catch (const std::exception& e) {
+            ask.error = e.what();
+        }
+        db_chessbase_ = std::move(ask);
+        page_         = Page::Databases;
+        db_list_      = false;
+        return;
+    }
     if (study::isChessBase(file) && !db_chessbase_go_) {
         ChessBaseAsk ask;
         ask.index      = index;
@@ -576,6 +595,15 @@ void App::drawImportOutcome(std::size_t index) {
         for (const auto& l : left) said += (said.empty() ? "" : ", ") + l;
         ImGui::TextDisabled(
             "%s", said.empty() ? TR("Nothing of its games stayed out.") : trf("Stayed out: {}.", said).c_str());
+    }
+    // A Scid database: its games marked deleted, left out (#127).
+    if (o.report.scid && o.report.read.error.empty()) {
+        const auto deleted = o.report.scid->deleted;
+        ImGui::TextDisabled("%s", deleted == 0
+                                      ? TR("Nothing of its games stayed out.")
+                                      : trn("Stayed out: {} game marked deleted.",
+                                            "Stayed out: {} games marked deleted.", deleted, ui::exactCount(deleted))
+                                            .c_str());
     }
     if (ImGui::SmallButton(TR("Close"))) {
         db_outcome_.reset();
@@ -2072,14 +2100,22 @@ void App::drawChessBaseAsk() {
     auto kind = a.file.extension().string();
     if (!kind.empty()) kind.erase(0, 1);
     for (auto& c : kind) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-    ImGui::TextDisabled("%s", (a.archive ? trf("ChessBase archive · {} · only read", kind)
-                                         : trf("ChessBase database · {} · only read", a.format))
+    ImGui::TextDisabled("%s", (a.scid      ? trf("Scid database · {} · only read", a.format)
+                               : a.archive ? trf("ChessBase archive · {} · only read", kind)
+                                           : trf("ChessBase database · {} · only read", a.format))
                                   .c_str());
-    ui::topic(guide::topics::ChessBaseImport);
+    ui::topic(a.scid ? guide::topics::ScidImport : guide::topics::ChessBaseImport);
     if (!a.error.empty()) {
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", a.error.c_str());
     } else {
-        if (!a.archive)
+        if (a.scid)
+            ImGui::TextUnformatted(
+                trn("According to its index (.{}), without opening its moves: {} game",
+                    "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it "
+                    "has some)",
+                    static_cast<int>(std::min<uint32_t>(a.records, 1000000000)), a.format, ui::exactCount(a.records))
+                    .c_str());
+        else if (!a.archive)
             ImGui::TextUnformatted(
                 trn("According to its header file (.cbh), without opening its moves: {} record (a game, or a text)",
                     "According to its header file (.cbh), without opening its moves: {} records (games, and texts "
@@ -2090,22 +2126,33 @@ void App::drawChessBaseAsk() {
             ImGui::TextUnformatted(TR("An archive: unpacked while it is read, its games counted as they come."));
         ImGui::Spacing();
         ImGui::TextUnformatted(TR("Comes in"));
-        ImGui::TextDisabled("%s", TR("The moves and their variations, the comments before and after the moves, the "
-                                     "symbols, the coloured squares and arrows, the clocks and the time spent, the "
-                                     "engines' evaluations, the medals, the critical positions, the time controls."));
+        if (a.scid)
+            ImGui::TextDisabled("%s", TR("The moves and their variations, the comments before and after the moves, the "
+                                         "symbols, the coloured squares and arrows, the clocks and the engines' "
+                                         "evaluations kept in comments, every tag, the flags (a ScidFlags tag)."));
+        else
+            ImGui::TextDisabled("%s",
+                                TR("The moves and their variations, the comments before and after the moves, the "
+                                   "symbols, the coloured squares and arrows, the clocks and the time spent, the "
+                                   "engines' evaluations, the medals, the critical positions, the time controls."));
         ImGui::TextUnformatted(TR("Stays out, counted at the end"));
-        ImGui::TextDisabled("%s", TR("Training (questions and solutions), pictures, sounds and videos, web links, "
-                                     "games quoted, pawn structures and piece paths, variation colours, the texts "
-                                     "(articles)."));
+        if (a.scid)
+            ImGui::TextDisabled("%s", TR("The games marked deleted."));
+        else
+            ImGui::TextDisabled("%s", TR("Training (questions and solutions), pictures, sounds and videos, web links, "
+                                         "games quoted, pawn structures and piece paths, variation colours, the texts "
+                                         "(articles)."));
         ImGui::Spacing();
         const bool new_one = a.index < 0 || a.index >= static_cast<int>(s.entries().size());
         const auto into    = new_one ? trf("Into a new database, “{}”", a.file.stem().string())
                                      : trf("Into “{}”", s.entries()[static_cast<std::size_t>(a.index)].name);
         std::string estimate;
-        if (a.records > 0) {  // about 350 bytes and 25 µs a game, as measured on large databases
-            estimate = trf(
+        if (a.records > 0) {
+            // About 350 bytes and 25 µs a game, as measured on large ChessBase databases; 50 µs a Scid game (#127).
+            const uint32_t a_minute = a.scid ? 1'200'000 : 2'400'000;
+            estimate                = trf(
                 " · about {} · about {} on this machine", formatBytes(static_cast<uint64_t>(a.records) * 350),
-                a.records < 2'400'000 ? std::string(TR("a minute or less")) : trf("{} min", a.records / 2'400'000 + 1));
+                a.records < a_minute ? std::string(TR("a minute or less")) : trf("{} min", a.records / a_minute + 1));
         }
         ImGui::TextUnformatted((into + estimate).c_str());
         bool typed = false;  // Enter in the password field
@@ -2134,9 +2181,14 @@ void App::drawChessBaseAsk() {
     later = ImGui::Button(TR("Not now")) || ImGui::IsKeyPressed(ImGuiKey_Escape, false);
     ImGui::SameLine(0, px(4));
     ImGui::TextDisabled("%s", TR("Esc"));
-    ImGui::TextDisabled("%s", TR("The ChessBase files are only read: nothing is written beside them. Imported again, "
-                                 "only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked "
-                                 "here and not kept."));
+    if (a.scid)
+        ImGui::TextDisabled("%s",
+                            TR("The Scid files are only read: nothing is written beside them. Imported again, only "
+                               "its new games come in."));
+    else
+        ImGui::TextDisabled("%s", TR("The ChessBase files are only read: nothing is written beside them. Imported "
+                                     "again, only its new games come in. An enciphered archive's password (.cbz, "
+                                     ".2cbz) is asked here and not kept."));
     ImGui::PopTextWrapPos();
     ui::endCard();
     // A wrong password is told here, before anything is copied: it shows in the archive's first block.

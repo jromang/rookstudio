@@ -15885,8 +15885,8 @@ msgstr "带页眉"
 msgid "With a man given, the openings meet positions they do not have: the engine plays from the first move."
 msgstr "让子后，开局会遇到其中没有的局面：引擎从第一步起自己下。"
 
-msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread."
-msgstr "按时间：物理核心数 − 1，再除以引擎的线程数；按节点或深度：所有硬件线程。"
+msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread. When Settings › Cores outside tournaments chooses some cores: one per core chosen, or per thread."
+msgstr "按时间：物理核心数 − 1，再除以引擎的线程数；按节点或深度：所有硬件线程。当“设置 › 锦标赛之外使用的核心”选择了部分核心时：每个所选核心一个，或每个线程一个。"
 
 msgid "With help: the right move shown, or a move taken back."
 msgstr "借助了帮助：显示了正确着法，或悔了棋。"

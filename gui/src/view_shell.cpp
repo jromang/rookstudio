@@ -1067,6 +1067,9 @@ void App::drawSettings() {
     });
 
     section(tournaments, [&] { drawMachineBudget(label); });
+    // The cores of the engines outside tournaments, with the pages that start them (fastchess-gui #181).
+    section(tournaments || board || engines || lichess || v.holds(views::PageId::Training),
+            [&] { drawOutsideCores(label); });
 
     // The remote machines (view_machines.cpp).
     section(tournaments || engines, [&] { drawMachineSettings(label); });

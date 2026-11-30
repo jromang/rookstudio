@@ -16003,8 +16003,8 @@ msgstr "Avec un en-tête"
 msgid "With a man given, the openings meet positions they do not have: the engine plays from the first move."
 msgstr "Avec une pièce donnée, les ouvertures rencontrent des positions qu'elles n'ont pas : le moteur joue dès le premier coup."
 
-msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread."
-msgstr "Au temps : cœurs physiques − 1, divisés par les threads des moteurs ; aux nœuds ou à la profondeur, tous les threads."
+msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread. When Settings › Cores outside tournaments chooses some cores: one per core chosen, or per thread."
+msgstr "Au temps : cœurs physiques − 1, divisés par les threads des moteurs ; aux nœuds ou à la profondeur, tous les threads. Quand Réglages › Cœurs hors tournoi choisit des cœurs : un par cœur choisi, ou par thread."
 
 msgid "With help: the right move shown, or a move taken back."
 msgstr "Avec de l'aide : le bon coup montré, ou un coup repris."

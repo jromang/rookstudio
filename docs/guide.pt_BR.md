@@ -3180,7 +3180,7 @@ passa a ser seu: num lance que já tem um comentário seu, o texto corrigido é 
 comentário. Uma resposta da aba Perguntas adicionada à notação também é um comentário do assistente.
 
 ## Suítes de testes
-<!-- en: test-suites 42c2b2ba -->
+<!-- en: test-suites 2127eb6d -->
 
 A página **Suítes** roda uma suíte de testes EPD: posições com o melhor lance (`bm`), os lances a evitar (`am`), ou,
 para a Strategic Test Suite, os pontos de vários lances (`c0 "f5=10, Be5+=2"`).
@@ -3193,7 +3193,8 @@ para a Strategic Test Suite, os pontos de vários lances (`c0 "f5=10, Be5+=2"`).
   solução continuou sendo o primeiro lance do engine por esse número de meios-lances de profundidade a mais (0 = toda
   busca usa o tempo inteiro).
 - **Paralelismo automático**: com um tempo, núcleos físicos − 1 divididos pelas threads dos engines; com nós ou uma
-  profundidade, todas as threads de hardware.
+  profundidade, todas as threads de hardware. Quando **Preferências** › *Núcleos fora dos torneios* escolhe núcleos, os
+  engines da suíte se mantêm neles, e a conta é um por núcleo escolhido, ou por thread.
 
 Uma posição é resolvida quando o lance final do engine é uma solução: um dos `bm`, nenhum dos `am`, ou, só com
 pontos, o lance que vale mais. O tempo até a solução é o momento em que o engine se fixou nesse lance. A grade mostra

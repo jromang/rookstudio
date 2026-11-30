@@ -16003,8 +16003,8 @@ msgstr "Mit Kopf"
 msgid "With a man given, the openings meet positions they do not have: the engine plays from the first move."
 msgstr "Mit einem vorgegebenen Stein treffen die Eröffnungen auf Stellungen, die sie nicht haben: Die Engine spielt ab dem ersten Zug."
 
-msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread."
-msgstr "Mit Zeit: physische Kerne − 1, geteilt durch die Threads der Engines; mit Knoten oder Tiefe alle Hardware-Threads."
+msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread. When Settings › Cores outside tournaments chooses some cores: one per core chosen, or per thread."
+msgstr "Mit Zeit: physische Kerne − 1, geteilt durch die Threads der Engines; mit Knoten oder Tiefe alle Hardware-Threads. Wenn Einstellungen › Kerne außerhalb von Turnieren Kerne wählt: einer pro gewähltem Kern oder pro Thread."
 
 msgid "With help: the right move shown, or a move taken back."
 msgstr "Mit Hilfe: der richtige Zug gezeigt oder ein Zug zurückgenommen."

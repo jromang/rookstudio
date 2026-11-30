@@ -16121,8 +16121,8 @@ msgstr "С заголовком"
 msgid "With a man given, the openings meet positions they do not have: the engine plays from the first move."
 msgstr "При форе дебюты встречают позиции, которых в них нет: движок играет с первого хода."
 
-msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread."
-msgstr "С часами: физические ядра − 1, делённые на потоки движков; при узлах или глубине — все аппаратные потоки."
+msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread. When Settings › Cores outside tournaments chooses some cores: one per core chosen, or per thread."
+msgstr "С часами: физические ядра − 1, делённые на потоки движков; при узлах или глубине — все аппаратные потоки. Когда в «Параметры › Ядра вне турниров» выбраны ядра: по одному на выбранное ядро или на поток."
 
 msgid "With help: the right move shown, or a move taken back."
 msgstr "С помощью: был показан правильный ход или взят назад ход."

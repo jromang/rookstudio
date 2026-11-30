@@ -16003,7 +16003,7 @@ msgstr ""
 msgid "With a man given, the openings meet positions they do not have: the engine plays from the first move."
 msgstr ""
 
-msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread."
+msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread. When Settings › Cores outside tournaments chooses some cores: one per core chosen, or per thread."
 msgstr ""
 
 msgid "With help: the right move shown, or a move taken back."

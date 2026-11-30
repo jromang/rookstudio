@@ -1054,6 +1054,11 @@ msgid_plural "According to its header file (.cbh), without opening its moves: {}
 msgstr[0] "Segundo o arquivo de cabeçalhos (.cbh), sem abrir os lances: {} registro (uma partida ou um texto)"
 msgstr[1] "Segundo o arquivo de cabeçalhos (.cbh), sem abrir os lances: {} registros (partidas, e textos se houver)"
 
+msgid "According to its index (.{}), without opening its moves: {} game"
+msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Accuracy by each analysis: {}"
 msgstr "Precisão segundo cada análise: {}"
 
@@ -1314,6 +1319,9 @@ msgstr "As 324 posições…"
 
 msgid "All but the pawns"
 msgstr "Todas menos os peões"
+
+msgid "All cores"
+msgstr "Todos os núcleos"
 
 msgid "All engines"
 msgstr "Todos os engines"
@@ -2951,6 +2959,9 @@ msgstr "Escolher a compilação {}…"
 msgid "Choose this folder"
 msgstr "Escolher esta pasta"
 
+msgid "Choose this group alone"
+msgstr "Escolher só este grupo"
+
 msgid "Choose two different engines, or give them books of their own."
 msgstr "Escolha dois engines diferentes, ou dê a eles livros próprios."
 
@@ -2965,6 +2976,9 @@ msgstr "Escolher…"
 
 msgid "Chosen by you: a click changes it."
 msgstr "Escolhido por você: um clique o muda."
+
+msgid "Chosen…"
+msgstr "Escolhidos…"
 
 msgid "Claim a draw"
 msgstr "Reivindicar o empate"
@@ -3339,6 +3353,15 @@ msgstr "Núcleos para os torneios"
 
 msgid "Cores kept busy while it thinks · share of a core used while its opponent thinks (0 % without pondering). Measured after 20 s of each."
 msgstr "Núcleos ocupados enquanto ele pensa · fração de um núcleo usada enquanto o adversário pensa (0% sem ponder). Medido após 20 s de cada."
+
+msgid "Cores outside tournaments"
+msgstr "Núcleos fora dos torneios"
+
+msgid "Cores outside tournaments: {}"
+msgstr "Núcleos fora dos torneios: {}"
+
+msgid "Cores: {}"
+msgstr "Núcleos: {}"
 
 msgid "Corner mate"
 msgstr "Mate do canto"
@@ -3849,6 +3872,15 @@ msgstr "Partidas duplicadas"
 msgid "Duration"
 msgstr "Duração"
 
+msgid "E-cores"
+msgstr "Núcleos E"
+
+msgid "E-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr "Os núcleos E foram escolhidos, mas este computador tem um só tipo de núcleo: os engines usam todos."
+
+msgid "E-cores: the engines run in the background, as taskpolicy -b does: macOS keeps them on its efficiency cores. Cooler, longer on battery; slower when the Mac is busy."
+msgstr "Núcleos E: os engines rodam em segundo plano, como com taskpolicy -b: o macOS os mantém nos seus núcleos de eficiência. Menos calor, mais bateria; mais lentos quando o Mac está ocupado."
+
 msgid "ECO"
 msgstr "ECO"
 
@@ -4237,6 +4269,9 @@ msgstr "Toda segunda-feira, procurar uma nova edição"
 msgid "Every concurrent game on a port of its own: game #1 of the Live tab on the UDP port, #2 on the next one, and so on, so that every game can be followed. Each port is opened when its game starts."
 msgstr "Cada partida simultânea em uma porta própria: a partida #1 da aba Ao vivo na porta UDP, a #2 na seguinte, e assim por diante, para que todas as partidas possam ser acompanhadas. Cada porta é aberta quando sua partida começa."
 
+msgid "Every core, as macOS chooses."
+msgstr "Todos os núcleos, como o macOS decidir."
+
 msgid "Every engine again"
 msgstr "Todos os engines de novo"
 
@@ -4356,6 +4391,9 @@ msgstr "Todas as posições foram aprendidas."
 
 msgid "Every position: the evaluation, the depth and the best move of each"
 msgstr "Todas as posições: a avaliação, a profundidade e o melhor lance de cada uma"
+
+msgid "Every processor, as the system chooses."
+msgstr "Todos os processadores, como o sistema decidir."
 
 msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
 msgstr "Todos os problemas desta escolha já foram vistos: amplie a faixa ou escolha outro tema."
@@ -5511,6 +5549,9 @@ msgstr "Na arena: as ajudas ficam bloqueadas entre duas partidas"
 msgid "In the arena: {}"
 msgstr "Na arena: {}"
 
+msgid "In the background, on the E-cores: cooler and longer on battery, slower when the Mac is busy."
+msgstr "Em segundo plano, nos núcleos E: menos calor e mais bateria, mais lentos quando o Mac está ocupado."
+
 msgid "In the background, resumed where it stopped if it is cut; each file's SHA-256 checked there after; then the engine's path set and checked."
 msgstr "Em segundo plano, retomado de onde parou se for interrompido; o SHA-256 de cada arquivo verificado lá depois; depois o caminho do motor definido e verificado."
 
@@ -5886,6 +5927,9 @@ msgstr "A cobertura dele é medida nas bases cuja árvore de aberturas está con
 
 msgid "Its criteria, not its games: on any database, its new games found next time."
 msgstr "Os critérios, não as partidas: em qualquer base, com as novas partidas encontradas da próxima vez."
+
+msgid "Its engines play on {} (cores: {}, threads: {})."
+msgstr "Seus engines jogam em {} (núcleos: {}, threads: {})."
 
 msgid "Its evaluation, White's."
 msgstr "Sua avaliação, a das brancas."
@@ -8215,6 +8259,9 @@ msgstr "Nenhuma posição, partida ou lance encontrado no texto."
 msgid "No position: widen the choices."
 msgstr "Nenhuma posição: amplie as escolhas."
 
+msgid "No processor is chosen: the engines use every core."
+msgstr "Nenhum processador escolhido: os engines usam todos os núcleos."
+
 msgid "No profile"
 msgstr "Sem perfil"
 
@@ -8373,6 +8420,9 @@ msgstr "Nenhuma agora. Uma partida por correspondência espera aqui o seu lance;
 msgid "None of its first eight plays now: their games come here as they start, three moves late."
 msgstr "Nenhum dos oito primeiros joga agora: as partidas deles vêm para cá quando começarem, com três lances de atraso."
 
+msgid "None of the processors chosen exists here (this computer has processors {}): the engines use every core."
+msgstr "Nenhum dos processadores escolhidos existe aqui (este computador tem os processadores {}): os engines usam todos os núcleos."
+
 msgid "None of their games reaches this position."
 msgstr "Nenhuma das partidas dele chega a esta posição."
 
@@ -8474,6 +8524,9 @@ msgstr "Ausente do PGN desta partida: seu torneio foi jogado com \"{}\" desativa
 
 msgid "Not kept in the tables of names: {}"
 msgstr "Não guardado nas tabelas de nomes: {}"
+
+msgid "Not kept on the cores of Settings: {}"
+msgstr "Não mantido nos núcleos das Preferências: {}"
 
 msgid "Not loaded: the next question or comment loads it, in a few seconds."
 msgstr "Não carregado: a próxima pergunta ou comentário o carrega, em poucos segundos."
@@ -8804,8 +8857,14 @@ msgstr "Um único arquivo com tudo dentro: ele abre sem Internet, também em um 
 msgid "One game"
 msgstr "Uma partida"
 
+msgid "One game per core chosen ({}): the program and the system keep the other cores."
+msgstr "Uma partida por núcleo escolhido ({}): o programa e o sistema ficam com os outros núcleos."
+
 msgid "One game per hardware thread ({} on this machine): a node count or a depth plays the same moves however the cores are shared."
 msgstr "Uma partida por thread de hardware ({} nesta máquina): um número de nós ou uma profundidade joga os mesmos lances, seja qual for a divisão dos núcleos."
+
+msgid "One game per hardware thread of the cores chosen ({}): a node count or a depth plays the same moves however the cores are shared."
+msgstr "Uma partida por thread de hardware dos núcleos escolhidos ({}): um número de nós ou uma profundidade joga os mesmos lances, seja como for a divisão dos núcleos."
 
 msgid "One kind after the other, on the Board page: each answer graded by itself, each card back on its day."
 msgstr "Um tipo após o outro, na página Tabuleiro: cada resposta avaliada sozinha, cada cartão de volta no seu dia."
@@ -9219,6 +9278,18 @@ msgstr "Livros próprios: {}"
 msgid "OwnBook is set to false on the engines that have it, so that every game is played from the openings of the tournament."
 msgstr "OwnBook é definido como false nos engines que o têm, para que cada partida seja jogada a partir das aberturas do torneio."
 
+msgid "P-cores"
+msgstr "Núcleos P"
+
+msgid "P-cores were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr "Os núcleos P foram escolhidos, mas o macOS não consegue manter um programa neles: os engines usam todos os núcleos."
+
+msgid "P-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr "Os núcleos P foram escolhidos, mas este computador tem um só tipo de núcleo: os engines usam todos."
+
+msgid "P-cores: {}, E-cores: {}"
+msgstr "núcleos P: {}, núcleos E: {}"
+
 msgid "PGN and misc"
 msgstr "PGN e outros"
 
@@ -9431,8 +9502,8 @@ msgstr "Rosa"
 msgid "Pins"
 msgstr "Cravadas"
 
-msgid "Pins every game to its own processor, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
-msgstr "Fixa cada partida no seu próprio processador, compartilhado pelos seus dois engines, já que eles nunca pensam ao mesmo tempo: 2 partidas mantêm 2 núcleos ocupados e deixam os outros livres. Útil com relógio, irrelevante para uma contagem de nós."
+msgid "Pins every game to its own processor, among the cores chosen above, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
+msgstr "Fixa cada partida no seu próprio processador, entre os núcleos escolhidos acima, compartilhado pelos seus dois engines, já que eles nunca pensam ao mesmo tempo: 2 partidas mantêm 2 núcleos ocupados e deixam os outros livres. Útil com relógio, irrelevante para uma contagem de nós."
 
 msgid "Pl."
 msgstr "Pos."
@@ -9725,6 +9796,21 @@ msgstr "Processador"
 
 msgid "Processor use"
 msgstr "Uso do processador"
+
+msgid "Processor {} does not exist here: this computer has processors {}. The engines use {}."
+msgstr "O processador {} não existe aqui: este computador tem os processadores {}. Os engines usam {}."
+
+msgid "Processors were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr "Foram escolhidos processadores, mas o macOS não consegue manter um programa neles: os engines usam todos os núcleos."
+
+msgid "Processors {}"
+msgstr "Processadores {}"
+
+msgid "Processors {}: one thread of this core only"
+msgstr "Processadores {}: só uma thread deste núcleo"
+
+msgid "Processors: {} · cores: {}."
+msgstr "Processadores: {} · núcleos: {}."
 
 msgid "Profile"
 msgstr "Perfil"
@@ -10838,6 +10924,12 @@ msgstr "Diga qual engine da biblioteca é um jogador dos arquivos PGN."
 msgid "Schedule"
 msgstr "Calendário"
 
+msgid "Scid database in an archive · {} · only read"
+msgstr ""
+
+msgid "Scid database · {} · only read"
+msgstr ""
+
 msgid "Score"
 msgstr "Pontuação"
 
@@ -11509,6 +11601,11 @@ msgstr "Ficar nesta partida"
 msgid "Stay · Esc"
 msgstr "Ficar · Esc"
 
+msgid "Stayed out: {} game marked deleted."
+msgid_plural "Stayed out: {} games marked deleted."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Stayed out: {}."
 msgstr "Ficaram de fora: {}."
 
@@ -11992,8 +12089,14 @@ msgid_plural "The Board page: {} cores for its analysis and its games"
 msgstr[0] "A página Tabuleiro: {} núcleo para sua análise e suas partidas"
 msgstr[1] "A página Tabuleiro: {} núcleos para sua análise e suas partidas"
 
+msgid "The Board, Training and Play pages, the Lichess bot, the engine console and the suites. An engine already running keeps its cores."
+msgstr "As páginas Tabuleiro, Treino e Jogar, o bot do Lichess, o console de engines e as suítes. Um engine já em execução mantém seus núcleos."
+
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
 msgstr "Os arquivos ChessBase são apenas lidos: nada é gravado ao lado deles. Importada de novo, a base traz só as partidas novas. A senha de um arquivo compactado cifrado (.cbz, .2cbz) é pedida aqui e não é guardada."
+
+msgid "The E-cores, processors {}: slower, cooler, all at the same speed."
+msgstr "Os núcleos E, processadores {}: mais lentos, menos calor, todos na mesma velocidade."
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "A diferença de Elo que a pontuação de {} representa, com o intervalo de 95 %, contada sobre os pares de partidas como num match (pentanomial); LOS: a probabilidade de que seja a equipe mais forte. +{} ={} −{}."
@@ -12041,6 +12144,9 @@ msgstr "Não foi possível guardar os estudos do Lichess: {}"
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "A página Log: a saída do fastchess e as mensagens do programa"
 
+msgid "The P-cores, processors {}: the fastest, all at the same speed."
+msgstr "Os núcleos P, processadores {}: os mais rápidos, todos na mesma velocidade."
+
 msgid "The PDF is saved in {}; its folder opens."
 msgstr "O PDF foi salvo em {}; a pasta dele se abre."
 
@@ -12070,6 +12176,9 @@ msgstr "A sessão SSH não pode iniciar."
 
 msgid "The Schedule tab shows the impact before anything changes."
 msgstr "A aba Calendário mostra o impacto antes de qualquer mudança."
+
+msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
+msgstr ""
 
 msgid "The Swiss is over"
 msgstr "O suíço terminou"
@@ -12671,6 +12780,9 @@ msgstr "O engine, a árvore, a nuvem, as tablebases, o assistente e os relatóri
 msgid "The engines are those of {}, kept before the last change."
 msgstr "Os motores são os de {}, guardado antes da última alteração."
 
+msgid "The engines cannot be kept on {}: {}"
+msgstr "Os engines não podem ser mantidos em {}: {}"
+
 msgid "The engines did not report it in this game."
 msgstr "As engines não o informaram nesta partida."
 
@@ -13047,6 +13159,9 @@ msgstr "As partidas contadas, como um PGN de cabeçalhos, que o Ordo e o BayesEl
 
 msgid "The games in progress are lost; each tournament resumes exactly where it stopped."
 msgstr "As partidas em andamento são perdidas; cada torneio retoma exatamente de onde parou."
+
+msgid "The games marked deleted."
+msgstr ""
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "As partidas do canal Bots da Lichess TV no mosaico, cada uma analisada por {} na sua máquina; nenhuma conta necessária."
@@ -13470,6 +13585,9 @@ msgstr "Lances seguintes substituídos · Ctrl+Z os traz de volta"
 
 msgid "The moves and the games are given; no plans nor structures under 50 games."
 msgstr "Os lances e as partidas são dados; nem planos nem estruturas abaixo de 50 partidas."
+
+msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
+msgstr ""
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "Os lances e suas variantes, os comentários antes e depois dos lances, os símbolos, as casas coloridas e as setas, os relógios e o tempo gasto, as avaliações dos engines, as medalhas, as posições críticas, os controles de tempo."
@@ -15686,6 +15804,9 @@ msgstr "Qual engine da biblioteca é cada jogador dos arquivos PGN, ou um engine
 msgid "Which piece is on {} now?"
 msgstr "Que peça está em {} agora?"
 
+msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
+msgstr "Quais processadores os engines podem usar, como taskset -c (Linux) ou start /affinity (Windows) os definem. Núcleos P e núcleos E: os núcleos de desempenho e de eficiência da Intel e da Apple. Com a afinidade de CPU, cada partida recebe também um núcleo só seu entre eles."
+
 msgid "While a tournament runs, an SSH tunnel built into RookStudio gives the page a public https address, without opening a port in the router or installing anything. Only the page is reachable that way, read-only."
 msgstr "Durante um torneio, um túnel SSH embutido no RookStudio dá à página um endereço https público, sem abrir uma porta no roteador nem instalar nada. Só a página fica acessível assim, somente leitura."
 
@@ -15835,6 +15956,9 @@ msgstr "WinBoard, o protocolo dele"
 
 msgid "Window light"
 msgstr "Luz de janela"
+
+msgid "Windows keeps a program within one group of 64 processors: the engines use those of group {} only."
+msgstr "O Windows mantém um programa dentro de um só grupo de 64 processadores: os engines usam só os do grupo {}."
 
 msgid "Winner: {}"
 msgstr "Vencedor: {}"
@@ -18179,8 +18303,14 @@ msgstr "uma é mais curta (uma transmissão interrompida)"
 msgid "one opening per round"
 msgstr "uma abertura por rodada"
 
+msgid "one per core chosen, for a clock"
+msgstr "uma por núcleo escolhido, para um relógio"
+
 msgid "one per hardware thread, for a node count or a depth"
 msgstr "uma por thread de hardware, para número de nós ou profundidade"
+
+msgid "one per thread chosen, for a node count or a depth"
+msgstr "uma por thread escolhida, para número de nós ou profundidade"
 
 msgid "one request, at most once an hour: the player's name"
 msgstr "um pedido, no máximo uma vez por hora: o nome do jogador"
@@ -18339,6 +18469,12 @@ msgstr "do programa"
 
 msgid "private"
 msgstr "privado"
+
+msgid "processor numbers, as taskset -c writes them"
+msgstr "números de processadores, como taskset -c os escreve"
+
+msgid "processors {}"
+msgstr "processadores {}"
 
 msgid "proposed: their games in your databases are at {}"
 msgstr "sugerido: as partidas dele nas suas bases têm Elo {}"
@@ -22480,6 +22616,9 @@ msgstr "“{}” já está na teoria."
 
 msgid "“{}” is not a date: YYYY.MM.DD, with ?? for what is not known (2024.??.??)"
 msgstr "“{}” não é uma data: AAAA.MM.DD, com ?? para o que não se sabe (2024.??.??)"
+
+msgid "“{}” is not a processor number or a range (0-7): the engines use every core."
+msgstr "“{}” não é um número de processador nem um intervalo (0-7): os engines usam todos os núcleos."
 
 msgid "“{}” is open read-only."
 msgstr "“{}” está aberta só para leitura."

@@ -1054,6 +1054,11 @@ msgid_plural "According to its header file (.cbh), without opening its moves: {}
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "According to its index (.{}), without opening its moves: {} game"
+msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Accuracy by each analysis: {}"
 msgstr ""
 
@@ -1313,6 +1318,9 @@ msgid "All 324 positions…"
 msgstr ""
 
 msgid "All but the pawns"
+msgstr ""
+
+msgid "All cores"
 msgstr ""
 
 msgid "All engines"
@@ -2951,6 +2959,9 @@ msgstr ""
 msgid "Choose this folder"
 msgstr ""
 
+msgid "Choose this group alone"
+msgstr ""
+
 msgid "Choose two different engines, or give them books of their own."
 msgstr ""
 
@@ -2964,6 +2975,9 @@ msgid "Choose…"
 msgstr ""
 
 msgid "Chosen by you: a click changes it."
+msgstr ""
+
+msgid "Chosen…"
 msgstr ""
 
 msgid "Claim a draw"
@@ -3338,6 +3352,15 @@ msgid "Cores for the tournaments"
 msgstr ""
 
 msgid "Cores kept busy while it thinks · share of a core used while its opponent thinks (0 % without pondering). Measured after 20 s of each."
+msgstr ""
+
+msgid "Cores outside tournaments"
+msgstr ""
+
+msgid "Cores outside tournaments: {}"
+msgstr ""
+
+msgid "Cores: {}"
 msgstr ""
 
 msgid "Corner mate"
@@ -3849,6 +3872,15 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
+msgid "E-cores"
+msgstr ""
+
+msgid "E-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr ""
+
+msgid "E-cores: the engines run in the background, as taskpolicy -b does: macOS keeps them on its efficiency cores. Cooler, longer on battery; slower when the Mac is busy."
+msgstr ""
+
 msgid "ECO"
 msgstr ""
 
@@ -4237,6 +4269,9 @@ msgstr ""
 msgid "Every concurrent game on a port of its own: game #1 of the Live tab on the UDP port, #2 on the next one, and so on, so that every game can be followed. Each port is opened when its game starts."
 msgstr ""
 
+msgid "Every core, as macOS chooses."
+msgstr ""
+
 msgid "Every engine again"
 msgstr ""
 
@@ -4355,6 +4390,9 @@ msgid "Every position has been learnt."
 msgstr ""
 
 msgid "Every position: the evaluation, the depth and the best move of each"
+msgstr ""
+
+msgid "Every processor, as the system chooses."
 msgstr ""
 
 msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
@@ -5511,6 +5549,9 @@ msgstr ""
 msgid "In the arena: {}"
 msgstr ""
 
+msgid "In the background, on the E-cores: cooler and longer on battery, slower when the Mac is busy."
+msgstr ""
+
 msgid "In the background, resumed where it stopped if it is cut; each file's SHA-256 checked there after; then the engine's path set and checked."
 msgstr ""
 
@@ -5885,6 +5926,9 @@ msgid "Its coverage is measured on the databases whose opening tree is built: im
 msgstr ""
 
 msgid "Its criteria, not its games: on any database, its new games found next time."
+msgstr ""
+
+msgid "Its engines play on {} (cores: {}, threads: {})."
 msgstr ""
 
 msgid "Its evaluation, White's."
@@ -8215,6 +8259,9 @@ msgstr ""
 msgid "No position: widen the choices."
 msgstr ""
 
+msgid "No processor is chosen: the engines use every core."
+msgstr ""
+
 msgid "No profile"
 msgstr ""
 
@@ -8373,6 +8420,9 @@ msgstr ""
 msgid "None of its first eight plays now: their games come here as they start, three moves late."
 msgstr ""
 
+msgid "None of the processors chosen exists here (this computer has processors {}): the engines use every core."
+msgstr ""
+
 msgid "None of their games reaches this position."
 msgstr ""
 
@@ -8473,6 +8523,9 @@ msgid "Not in this game's PGN: its tournament was played with \"{}\" off in the 
 msgstr ""
 
 msgid "Not kept in the tables of names: {}"
+msgstr ""
+
+msgid "Not kept on the cores of Settings: {}"
 msgstr ""
 
 msgid "Not loaded: the next question or comment loads it, in a few seconds."
@@ -8804,7 +8857,13 @@ msgstr ""
 msgid "One game"
 msgstr ""
 
+msgid "One game per core chosen ({}): the program and the system keep the other cores."
+msgstr ""
+
 msgid "One game per hardware thread ({} on this machine): a node count or a depth plays the same moves however the cores are shared."
+msgstr ""
+
+msgid "One game per hardware thread of the cores chosen ({}): a node count or a depth plays the same moves however the cores are shared."
 msgstr ""
 
 msgid "One kind after the other, on the Board page: each answer graded by itself, each card back on its day."
@@ -9219,6 +9278,18 @@ msgstr ""
 msgid "OwnBook is set to false on the engines that have it, so that every game is played from the openings of the tournament."
 msgstr ""
 
+msgid "P-cores"
+msgstr ""
+
+msgid "P-cores were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr ""
+
+msgid "P-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr ""
+
+msgid "P-cores: {}, E-cores: {}"
+msgstr ""
+
 msgid "PGN and misc"
 msgstr ""
 
@@ -9431,7 +9502,7 @@ msgstr ""
 msgid "Pins"
 msgstr ""
 
-msgid "Pins every game to its own processor, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
+msgid "Pins every game to its own processor, among the cores chosen above, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
 msgstr ""
 
 msgid "Pl."
@@ -9724,6 +9795,21 @@ msgid "Processor"
 msgstr ""
 
 msgid "Processor use"
+msgstr ""
+
+msgid "Processor {} does not exist here: this computer has processors {}. The engines use {}."
+msgstr ""
+
+msgid "Processors were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr ""
+
+msgid "Processors {}"
+msgstr ""
+
+msgid "Processors {}: one thread of this core only"
+msgstr ""
+
+msgid "Processors: {} · cores: {}."
 msgstr ""
 
 msgid "Profile"
@@ -10838,6 +10924,12 @@ msgstr ""
 msgid "Schedule"
 msgstr ""
 
+msgid "Scid database in an archive · {} · only read"
+msgstr ""
+
+msgid "Scid database · {} · only read"
+msgstr ""
+
 msgid "Score"
 msgstr ""
 
@@ -11509,6 +11601,11 @@ msgstr ""
 msgid "Stay · Esc"
 msgstr ""
 
+msgid "Stayed out: {} game marked deleted."
+msgid_plural "Stayed out: {} games marked deleted."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Stayed out: {}."
 msgstr ""
 
@@ -11992,7 +12089,13 @@ msgid_plural "The Board page: {} cores for its analysis and its games"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "The Board, Training and Play pages, the Lichess bot, the engine console and the suites. An engine already running keeps its cores."
+msgstr ""
+
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
+msgstr ""
+
+msgid "The E-cores, processors {}: slower, cooler, all at the same speed."
 msgstr ""
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
@@ -12041,6 +12144,9 @@ msgstr ""
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr ""
 
+msgid "The P-cores, processors {}: the fastest, all at the same speed."
+msgstr ""
+
 msgid "The PDF is saved in {}; its folder opens."
 msgstr ""
 
@@ -12069,6 +12175,9 @@ msgid "The SSH session cannot start."
 msgstr ""
 
 msgid "The Schedule tab shows the impact before anything changes."
+msgstr ""
+
+msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
 msgstr ""
 
 msgid "The Swiss is over"
@@ -12671,6 +12780,9 @@ msgstr ""
 msgid "The engines are those of {}, kept before the last change."
 msgstr ""
 
+msgid "The engines cannot be kept on {}: {}"
+msgstr ""
+
 msgid "The engines did not report it in this game."
 msgstr ""
 
@@ -13046,6 +13158,9 @@ msgid "The games counted, as a PGN of headers, which Ordo and BayesElo read: ord
 msgstr ""
 
 msgid "The games in progress are lost; each tournament resumes exactly where it stopped."
+msgstr ""
+
+msgid "The games marked deleted."
 msgstr ""
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
@@ -13469,6 +13584,9 @@ msgid "The moves after replaced · Ctrl+Z gives them back"
 msgstr ""
 
 msgid "The moves and the games are given; no plans nor structures under 50 games."
+msgstr ""
+
+msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
 msgstr ""
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
@@ -15686,6 +15804,9 @@ msgstr ""
 msgid "Which piece is on {} now?"
 msgstr ""
 
+msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
+msgstr ""
+
 msgid "While a tournament runs, an SSH tunnel built into RookStudio gives the page a public https address, without opening a port in the router or installing anything. Only the page is reachable that way, read-only."
 msgstr ""
 
@@ -15834,6 +15955,9 @@ msgid "WinBoard, its own protocol"
 msgstr ""
 
 msgid "Window light"
+msgstr ""
+
+msgid "Windows keeps a program within one group of 64 processors: the engines use those of group {} only."
 msgstr ""
 
 msgid "Winner: {}"
@@ -18179,7 +18303,13 @@ msgstr ""
 msgid "one opening per round"
 msgstr ""
 
+msgid "one per core chosen, for a clock"
+msgstr ""
+
 msgid "one per hardware thread, for a node count or a depth"
+msgstr ""
+
+msgid "one per thread chosen, for a node count or a depth"
 msgstr ""
 
 msgid "one request, at most once an hour: the player's name"
@@ -18338,6 +18468,12 @@ msgid "preset"
 msgstr ""
 
 msgid "private"
+msgstr ""
+
+msgid "processor numbers, as taskset -c writes them"
+msgstr ""
+
+msgid "processors {}"
 msgstr ""
 
 msgid "proposed: their games in your databases are at {}"
@@ -22479,6 +22615,9 @@ msgid "“{}” is in the theory already."
 msgstr ""
 
 msgid "“{}” is not a date: YYYY.MM.DD, with ?? for what is not known (2024.??.??)"
+msgstr ""
+
+msgid "“{}” is not a processor number or a range (0-7): the engines use every core."
 msgstr ""
 
 msgid "“{}” is open read-only."

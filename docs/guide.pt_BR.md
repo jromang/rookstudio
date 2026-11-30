@@ -3412,20 +3412,32 @@ tempo; um tempo fixo por lance (`go movetime`, com a mesma margem); um número f
 profundidade fixa em meios-lances (`go depth`), com a qual nenhum engine pode perder por tempo.
 
 ### Paralelismo
-<!-- en: concurrency c02ee2cf -->
+<!-- en: concurrency ca1929dc -->
 
 O número de partidas jogadas ao mesmo tempo. No modo automático, ele é medido na inicialização:
 
 - nós ou profundidade fixos: uma partida por thread de hardware, já que o Hyper-Threading não muda os lances jogados;
 - com relógio: núcleos físicos − 1, para que os engines não atrasem uns aos outros.
 
-A linha e o texto sob o campo dizem qual regra escolheu o número. *Afinidade de CPU* (desligada por padrão; ausente
-no macOS, que não a tem) fixa cada partida num processador, compartilhado pelos seus dois engines, já que eles nunca
-pensam ao mesmo tempo. O fastchess só a suporta para engines de uma thread, então ela é desligada automaticamente
-quando um engine tem `Threads` > 1. Um aviso aparece quando paralelismo × threads passa das threads de hardware (ou,
-com relógio, dos núcleos físicos). *Jogar em* escolhe a máquina em que o torneio é jogado (veja [Um torneio numa
-máquina](#um-torneio-numa-máquina)).
+*Núcleos* escolhe os processadores que os engines podem usar: *Todos os núcleos* (o padrão), *Núcleos P* ou *Núcleos E*
+numa máquina que tem os dois (Intel desde a 12ª geração, Apple silicon, os núcleos big e LITTLE da ARM), ou
+*Escolhidos…*: uma lista como `taskset -c` a escreve (`0-7,16-23`), com um mapa dos núcleos agrupados pelo cache que
+compartilham, onde um clique inclui ou tira um núcleo e o nome de um grupo escolhe só esse grupo (a metade de um
+processador X3D com o cache grande, num clique). O processo do torneio se mantém neles, e os engines que ele inicia
+também. No macOS, que não mantém nenhum programa em núcleos dados, *Núcleos E* roda os engines em segundo plano, como
+`taskpolicy -b`: menos calor e mais bateria, mais lentos quando o Mac está ocupado; não há *Núcleos P* nem
+*Escolhidos…*. Numa parte dos núcleos, o número automático é uma partida por núcleo escolhido com relógio, uma por
+thread escolhida com nós ou profundidade fixos, e o campo para nas threads escolhidas. Um torneio guarda a sua escolha,
+que a sua linha nas listas e o seu cabeçalho mostram: retomado num computador que não pode segui-la (núcleos P numa
+máquina com um só tipo de núcleo, um processador que lhe falta), ele joga em todos os núcleos e diz isso no cabeçalho e
+no log. Um torneio numa máquina das **Preferências** não tem *Núcleos*.
 
+A linha e o texto sob o campo dizem qual regra escolheu o número. *Afinidade de CPU* (desligada por padrão; ausente no
+macOS, que não a tem) fixa cada partida num processador, entre os núcleos escolhidos, compartilhado pelos seus dois
+engines, já que eles nunca pensam ao mesmo tempo. O fastchess só a suporta para engines de uma thread, então ela é
+desligada automaticamente quando um engine tem `Threads` > 1. Um aviso aparece quando paralelismo × threads passa das
+threads de hardware (ou, com relógio, dos núcleos físicos). *Jogar em* escolhe a máquina em que o torneio é jogado (veja
+[Um torneio numa máquina](#um-torneio-numa-máquina)).
 ### Aberturas
 <!-- en: openings 19256fe4 -->
 
@@ -3773,7 +3785,7 @@ inicia em vez disso a configuração salva. Um participante cujo programa foi re
 programa como ele é agora, com as opções que o torneio lhe deu.
 
 ### Vários torneios ao mesmo tempo
-<!-- en: several-tournaments-at-once 4914f1d0 -->
+<!-- en: several-tournaments-at-once f99b6220 -->
 
 Vários torneios podem ser jogados lado a lado: um gauntlet ao lado de um SPRT, dois gauntlets ao mesmo tempo.
 *Iniciar* na página *Novo torneio* inicia outro enquanto alguns são jogados; *Retomar* retoma um ao lado deles. Cada
@@ -3805,6 +3817,10 @@ disso (64 MB, e 8 MB por thread), cabem no que as partidas em jogo deixam do or�
 motores* em **Preferências**, 75 % da memória instalada por padrão), dividido entre os torneios. O resumo da
 configuração diz quantas partidas o orçamento deixa jogar ao mesmo tempo, e o cartão *Saúde* da página Torneios avisa
 quando há partidas esperando memória.
+
+**Núcleos fora dos torneios**: a mesma escolha que os *Núcleos* de um torneio, nas **Preferências**, para os engines
+iniciados fora de um torneio: os das páginas Tabuleiro, Treino e Jogar (análise, partidas, treino), o bot do Lichess, o
+console de engines e as suítes. Cada engine a recebe ao iniciar; um engine já em execução mantém seus núcleos.
 
 **GPUs**: um engine marcado com *Usa uma GPU* na ficha (um engine de rede neural como o Lc0) conta nas *GPUs* de
 **Preferências**: não jogam ao mesmo tempo mais engines desses do que há GPUs, num torneio e entre torneios, enquanto

@@ -1041,6 +1041,10 @@ msgid "According to its header file (.cbh), without opening its moves: {} record
 msgid_plural "According to its header file (.cbh), without opening its moves: {} records (games, and texts if it has some)"
 msgstr[0] "根据其头文件（.cbh），未打开其着法：{} 条记录（对局或文本）"
 
+msgid "According to its index (.{}), without opening its moves: {} game"
+msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
+msgstr[0] ""
+
 msgid "Accuracy by each analysis: {}"
 msgstr "各分析给出的准确率：{}"
 
@@ -1298,6 +1302,9 @@ msgstr "全部 324 个局面…"
 
 msgid "All but the pawns"
 msgstr "除兵以外全部隐藏"
+
+msgid "All cores"
+msgstr "所有核心"
 
 msgid "All engines"
 msgstr "所有引擎"
@@ -2930,6 +2937,9 @@ msgstr "选择 {} 构建版本…"
 msgid "Choose this folder"
 msgstr "选择此文件夹"
 
+msgid "Choose this group alone"
+msgstr "只选这一组"
+
 msgid "Choose two different engines, or give them books of their own."
 msgstr "请选择两个不同的引擎，或为它们各自指定专属开局库。"
 
@@ -2944,6 +2954,9 @@ msgstr "选择…"
 
 msgid "Chosen by you: a click changes it."
 msgstr "由你选择：单击可更改。"
+
+msgid "Chosen…"
+msgstr "指定…"
 
 msgid "Claim a draw"
 msgstr "宣布和棋"
@@ -3317,6 +3330,15 @@ msgstr "锦标赛使用的核心"
 
 msgid "Cores kept busy while it thinks · share of a core used while its opponent thinks (0 % without pondering). Measured after 20 s of each."
 msgstr "思考时占用的核心数 · 对手思考时占用一个核心的比例（不后台思考时为 0 %）。各测量 20 秒后得出。"
+
+msgid "Cores outside tournaments"
+msgstr "锦标赛之外使用的核心"
+
+msgid "Cores outside tournaments: {}"
+msgstr "锦标赛之外使用的核心：{}"
+
+msgid "Cores: {}"
+msgstr "核心：{}"
 
 msgid "Corner mate"
 msgstr "角落杀"
@@ -3823,6 +3845,15 @@ msgstr "重复对局"
 msgid "Duration"
 msgstr "时长"
 
+msgid "E-cores"
+msgstr "E 核"
+
+msgid "E-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr "选择了 E 核，但这台电脑只有一种核心：引擎会使用全部核心。"
+
+msgid "E-cores: the engines run in the background, as taskpolicy -b does: macOS keeps them on its efficiency cores. Cooler, longer on battery; slower when the Mac is busy."
+msgstr "E 核：引擎在后台运行，与 taskpolicy -b 相同：macOS 把它们留在能效核心上。发热更少、续航更长；Mac 忙碌时会变慢。"
+
 msgid "ECO"
 msgstr "ECO"
 
@@ -4209,6 +4240,9 @@ msgstr "每周一检查新的一期"
 msgid "Every concurrent game on a port of its own: game #1 of the Live tab on the UDP port, #2 on the next one, and so on, so that every game can be followed. Each port is opened when its game starts."
 msgstr "每局同时进行的对局使用各自的端口：“实时”页的第 #1 局使用该 UDP 端口，#2 使用下一个端口，依此类推，以便每局都能被观看。每个端口在其对局开始时打开。"
 
+msgid "Every core, as macOS chooses."
+msgstr "所有核心，由 macOS 安排。"
+
 msgid "Every engine again"
 msgstr "重新显示所有引擎"
 
@@ -4328,6 +4362,9 @@ msgstr "所有局面都已学过。"
 
 msgid "Every position: the evaluation, the depth and the best move of each"
 msgstr "所有局面：每个局面的评估、深度和最佳着法"
+
+msgid "Every processor, as the system chooses."
+msgstr "所有处理器，由系统安排。"
 
 msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
 msgstr "此选择的谜题都已做过：放宽区间，或换一个主题。"
@@ -5473,6 +5510,9 @@ msgstr "在竞技场中：两局之间辅助功能仍保持锁定"
 msgid "In the arena: {}"
 msgstr "在竞技场中：{}"
 
+msgid "In the background, on the E-cores: cooler and longer on battery, slower when the Mac is busy."
+msgstr "在后台、在 E 核上运行：发热更少、续航更长，Mac 忙碌时会变慢。"
+
 msgid "In the background, resumed where it stopped if it is cut; each file's SHA-256 checked there after; then the engine's path set and checked."
 msgstr "在后台进行，中断后从停止处继续；之后在那里检查每个文件的 SHA-256；然后设置并检查引擎的路径。"
 
@@ -5846,6 +5886,9 @@ msgstr "覆盖率在已构建开局树的数据库上测量：请在“数据库
 
 msgid "Its criteria, not its games: on any database, its new games found next time."
 msgstr "保存的是条件而非对局：可用于任何数据库，下次会找到新增的对局。"
+
+msgid "Its engines play on {} (cores: {}, threads: {})."
+msgstr "其引擎在 {} 上对局（核心：{}，线程：{}）。"
 
 msgid "Its evaluation, White's."
 msgstr "它的评估，白方视角。"
@@ -8163,6 +8206,9 @@ msgstr "文本中没有找到局面、对局或着法。"
 msgid "No position: widen the choices."
 msgstr "没有局面：请放宽选择条件。"
 
+msgid "No processor is chosen: the engines use every core."
+msgstr "没有选择处理器：引擎会使用所有核心。"
+
 msgid "No profile"
 msgstr "无配置"
 
@@ -8320,6 +8366,9 @@ msgstr "目前没有。通信棋对局会在这里等你走棋；单击即可在
 msgid "None of its first eight plays now: their games come here as they start, three moves late."
 msgstr "前八名目前都没有在下棋：他们的对局开始时会出现在这里，延迟三步。"
 
+msgid "None of the processors chosen exists here (this computer has processors {}): the engines use every core."
+msgstr "所选的处理器在这里都不存在（这台电脑的处理器是 {}）：引擎会使用所有核心。"
+
 msgid "None of their games reaches this position."
 msgstr "其对局中没有一局到达此局面。"
 
@@ -8421,6 +8470,9 @@ msgstr "不在本局 PGN 中：其锦标赛进行时，设置的 PGN 选项中�
 
 msgid "Not kept in the tables of names: {}"
 msgstr "未保存到名字表：{}"
+
+msgid "Not kept on the cores of Settings: {}"
+msgstr "未能限制在设置所选的核心上：{}"
 
 msgid "Not loaded: the next question or comment loads it, in a few seconds."
 msgstr "未加载：下一次提问或注释时会加载，只需几秒钟。"
@@ -8750,8 +8802,14 @@ msgstr "一个文件包含全部内容：无需互联网即可打开，手机上
 msgid "One game"
 msgstr "单局"
 
+msgid "One game per core chosen ({}): the program and the system keep the other cores."
+msgstr "每个所选核心一局（{}）：其余核心留给本程序和系统。"
+
 msgid "One game per hardware thread ({} on this machine): a node count or a depth plays the same moves however the cores are shared."
 msgstr "每个硬件线程一局（本机 {} 个）：固定节点或深度无论核心如何分配走法都相同。"
+
+msgid "One game per hardware thread of the cores chosen ({}): a node count or a depth plays the same moves however the cores are shared."
+msgstr "所选核心的每个硬件线程一局（{}）：固定节点数或深度时，无论核心如何分配，走法都相同。"
 
 msgid "One kind after the other, on the Board page: each answer graded by itself, each card back on its day."
 msgstr "在棋盘页面上逐类进行：每次作答自动评分，每张卡片在其到期日再次出现。"
@@ -9163,6 +9221,18 @@ msgstr "专属开局库：{}"
 msgid "OwnBook is set to false on the engines that have it, so that every game is played from the openings of the tournament."
 msgstr "对具有 OwnBook 选项的引擎将其设为 false，使每局都从锦标赛的开局开始。"
 
+msgid "P-cores"
+msgstr "P 核"
+
+msgid "P-cores were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr "选择了 P 核，但 macOS 无法把程序限制在它们上面：引擎会使用所有核心。"
+
+msgid "P-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr "选择了 P 核，但这台电脑只有一种核心：引擎会使用全部核心。"
+
+msgid "P-cores: {}, E-cores: {}"
+msgstr "P 核：{}，E 核：{}"
+
 msgid "PGN and misc"
 msgstr "PGN 及其他"
 
@@ -9374,8 +9444,8 @@ msgstr "粉色"
 msgid "Pins"
 msgstr "牵制"
 
-msgid "Pins every game to its own processor, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
-msgstr "把每局对局固定在一个处理器上，由该局的两个引擎共用，因为它们不会同时思考：2 局对局占满 2 个核心，其余核心空闲。有计时时有用，对固定节点数无影响。"
+msgid "Pins every game to its own processor, among the cores chosen above, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
+msgstr "在上面所选的核心中，把每局对局固定在一个处理器上，由该局的两个引擎共用，因为它们不会同时思考：2 局对局占满 2 个核心，其余核心空闲。有计时时有用，对固定节点数无影响。"
 
 msgid "Pl."
 msgstr "名次"
@@ -9666,6 +9736,21 @@ msgstr "处理器"
 
 msgid "Processor use"
 msgstr "处理器占用"
+
+msgid "Processor {} does not exist here: this computer has processors {}. The engines use {}."
+msgstr "处理器 {} 在这里不存在：这台电脑的处理器是 {}。引擎使用 {}。"
+
+msgid "Processors were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr "指定了处理器，但 macOS 无法把程序限制在它们上面：引擎会使用所有核心。"
+
+msgid "Processors {}"
+msgstr "处理器 {}"
+
+msgid "Processors {}: one thread of this core only"
+msgstr "处理器 {}：只选了这个核心的一个线程"
+
+msgid "Processors: {} · cores: {}."
+msgstr "处理器：{} · 核心：{}。"
 
 msgid "Profile"
 msgstr "配置文件夹"
@@ -10766,6 +10851,12 @@ msgstr "指定 PGN 文件中的某位棋手是哪个库引擎。"
 msgid "Schedule"
 msgstr "赛程"
 
+msgid "Scid database in an archive · {} · only read"
+msgstr ""
+
+msgid "Scid database · {} · only read"
+msgstr ""
+
 msgid "Score"
 msgstr "得分"
 
@@ -11427,6 +11518,10 @@ msgstr "停留在这局"
 msgid "Stay · Esc"
 msgstr "留下 · Esc"
 
+msgid "Stayed out: {} game marked deleted."
+msgid_plural "Stayed out: {} games marked deleted."
+msgstr[0] ""
+
 msgid "Stayed out: {}."
 msgstr "被排除的内容：{}。"
 
@@ -11901,8 +11996,14 @@ msgid "The Board page: {} core for its analysis and its games"
 msgid_plural "The Board page: {} cores for its analysis and its games"
 msgstr[0] "棋盘页面：{} 个核心用于其分析和对局"
 
+msgid "The Board, Training and Play pages, the Lichess bot, the engine console and the suites. An engine already running keeps its cores."
+msgstr "“棋盘”“训练”和“对弈”页面、Lichess 机器人、引擎控制台和测试集。已在运行的引擎保留其核心。"
+
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
 msgstr "ChessBase 文件只读取：不会在其旁边写入任何内容。再次导入时，只导入其新对局。加密归档文件（.cbz、.2cbz）的密码在此询问，不会保存。"
+
+msgid "The E-cores, processors {}: slower, cooler, all at the same speed."
+msgstr "E 核，处理器 {}：较慢、发热少，速度都相同。"
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "{} 的得分所对应的 Elo 差及其 95 % 区间，按对局对计算，与对抗赛相同（五项分布）；LOS：它是较强一队的概率。+{} ={} −{}。"
@@ -11948,6 +12049,9 @@ msgstr "无法保存 Lichess 研究：{}"
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "日志页面：fastchess 的输出和程序的消息"
 
+msgid "The P-cores, processors {}: the fastest, all at the same speed."
+msgstr "P 核，处理器 {}：最快，速度都相同。"
+
 msgid "The PDF is saved in {}; its folder opens."
 msgstr "PDF 已保存在 {}；会打开其所在文件夹。"
 
@@ -11977,6 +12081,9 @@ msgstr "无法启动 SSH 会话。"
 
 msgid "The Schedule tab shows the impact before anything changes."
 msgstr "赛程标签页会在任何改动之前显示影响。"
+
+msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
+msgstr ""
 
 msgid "The Swiss is over"
 msgstr "瑞士制锦标赛已结束"
@@ -12575,6 +12682,9 @@ msgstr "引擎、开局树、云端、残局库、助手和报告。你在竞技
 msgid "The engines are those of {}, kept before the last change."
 msgstr "引擎来自 {}，即上次更改前保留的副本。"
 
+msgid "The engines cannot be kept on {}: {}"
+msgstr "无法把引擎限制在 {} 上：{}"
+
 msgid "The engines did not report it in this game."
 msgstr "本局中引擎没有报告此项。"
 
@@ -12950,6 +13060,9 @@ msgstr "计入的对局，以只含头信息的 PGN 输出，可供 Ordo 和 Bay
 
 msgid "The games in progress are lost; each tournament resumes exactly where it stopped."
 msgstr "进行中的对局会丢失；每个锦标赛都会从停止处准确继续。"
+
+msgid "The games marked deleted."
+msgstr ""
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "在平铺视图中显示 Lichess TV 机器人频道的对局，每局都由 {} 在你的机器上分析；无需账户。"
@@ -13373,6 +13486,9 @@ msgstr "后续着法已替换 · Ctrl+Z 恢复"
 
 msgid "The moves and the games are given; no plans nor structures under 50 games."
 msgstr "会给出着法和对局；少于 50 局时不给出计划和兵型。"
+
+msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
+msgstr ""
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "着法及其变化、着法前后的注释、符号、彩色格子和箭头、棋钟和用时、引擎的评估、奖章、关键局面、时限。"
@@ -15572,6 +15688,9 @@ msgstr "PGN 文件中每位棋手对应库中的哪个引擎，或作为单独�
 msgid "Which piece is on {} now?"
 msgstr "现在 {} 上是什么棋子？"
 
+msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
+msgstr "引擎可以使用哪些处理器，与 taskset -c（Linux）或 start /affinity（Windows）的设置相同。P 核和 E 核：Intel 和 Apple 的性能核与能效核。启用 CPU 亲和性时，每局对局还会在其中独占一个核心。"
+
 msgid "While a tournament runs, an SSH tunnel built into RookStudio gives the page a public https address, without opening a port in the router or installing anything. Only the page is reachable that way, read-only."
 msgstr "锦标赛进行期间，RookStudio 内置的 SSH 隧道会为该页面提供一个公开的 https 地址，无需在路由器上开放端口，也无需安装任何东西。通过这种方式只能访问该页面，且为只读。"
 
@@ -15721,6 +15840,9 @@ msgstr "WinBoard，它自己的协议"
 
 msgid "Window light"
 msgstr "窗光"
+
+msgid "Windows keeps a program within one group of 64 processors: the engines use those of group {} only."
+msgstr "Windows 只能把程序限制在一个 64 处理器的组内：引擎只使用第 {} 组的处理器。"
 
 msgid "Winner: {}"
 msgstr "冠军：{}"
@@ -18035,8 +18157,14 @@ msgstr "其中一局较短（直播被截断）"
 msgid "one opening per round"
 msgstr "每轮一个开局"
 
+msgid "one per core chosen, for a clock"
+msgstr "每个所选核心一局，用于棋钟"
+
 msgid "one per hardware thread, for a node count or a depth"
 msgstr "每个硬件线程一局，用于固定节点或深度"
+
+msgid "one per thread chosen, for a node count or a depth"
+msgstr "每个所选线程一局，用于固定节点或深度"
 
 msgid "one request, at most once an hour: the player's name"
 msgstr "一次请求，每小时最多一次：发送棋手名称"
@@ -18191,6 +18319,12 @@ msgstr "预设"
 
 msgid "private"
 msgstr "私有"
+
+msgid "processor numbers, as taskset -c writes them"
+msgstr "处理器编号，写法与 taskset -c 相同"
+
+msgid "processors {}"
+msgstr "处理器 {}"
 
 msgid "proposed: their games in your databases are at {}"
 msgstr "建议：其在你的数据库中的对局等级分为 {}"
@@ -22072,6 +22206,9 @@ msgstr "“{}”已在理论中。"
 
 msgid "“{}” is not a date: YYYY.MM.DD, with ?? for what is not known (2024.??.??)"
 msgstr "“{}”不是日期：格式为 YYYY.MM.DD，未知部分用 ?? 表示（2024.??.??）"
+
+msgid "“{}” is not a processor number or a range (0-7): the engines use every core."
+msgstr "“{}”不是处理器编号，也不是范围（0-7）：引擎会使用所有核心。"
 
 msgid "“{}” is open read-only."
 msgstr "“{}”以只读方式打开。"

@@ -1067,6 +1067,12 @@ msgstr[0] "По её файлу заголовков (.cbh), без открыт
 msgstr[1] "По её файлу заголовков (.cbh), без открытия ходов: записей — {} (партии и, если есть, тексты)"
 msgstr[2] "По её файлу заголовков (.cbh), без открытия ходов: записей — {} (партии и, если есть, тексты)"
 
+msgid "According to its index (.{}), without opening its moves: {} game"
+msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Accuracy by each analysis: {}"
 msgstr "Точность по каждому анализу: {}"
 
@@ -1330,6 +1336,9 @@ msgstr "Все 324 позиции…"
 
 msgid "All but the pawns"
 msgstr "Все, кроме пешек"
+
+msgid "All cores"
+msgstr "Все ядра"
 
 msgid "All engines"
 msgstr "Все движки"
@@ -2972,6 +2981,9 @@ msgstr "Выбрать сборку {}…"
 msgid "Choose this folder"
 msgstr "Выбрать эту папку"
 
+msgid "Choose this group alone"
+msgstr "Выбрать только эту группу"
+
 msgid "Choose two different engines, or give them books of their own."
 msgstr "Выберите два разных движка или дайте им собственные книги."
 
@@ -2986,6 +2998,9 @@ msgstr "Выбрать…"
 
 msgid "Chosen by you: a click changes it."
 msgstr "Выбрано вами: щелчок меняет выбор."
+
+msgid "Chosen…"
+msgstr "Выбранные…"
 
 msgid "Claim a draw"
 msgstr "Потребовать ничью"
@@ -3361,6 +3376,15 @@ msgstr "Ядра для турниров"
 
 msgid "Cores kept busy while it thinks · share of a core used while its opponent thinks (0 % without pondering). Measured after 20 s of each."
 msgstr "Ядра, занятые, пока он думает · доля ядра, используемая, пока думает соперник (0 % без ponder). Измеряется после 20 с каждого режима."
+
+msgid "Cores outside tournaments"
+msgstr "Ядра вне турниров"
+
+msgid "Cores outside tournaments: {}"
+msgstr "Ядра вне турниров: {}"
+
+msgid "Cores: {}"
+msgstr "Ядра: {}"
 
 msgid "Corner mate"
 msgstr "Угловой мат"
@@ -3875,6 +3899,15 @@ msgstr "Повторяющиеся партии"
 msgid "Duration"
 msgstr "Длительность"
 
+msgid "E-cores"
+msgstr "E-ядра"
+
+msgid "E-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr "Выбраны E-ядра, но у этого компьютера ядра одного типа: движки используют их все."
+
+msgid "E-cores: the engines run in the background, as taskpolicy -b does: macOS keeps them on its efficiency cores. Cooler, longer on battery; slower when the Mac is busy."
+msgstr "E-ядра: движки работают в фоне, как с taskpolicy -b: macOS держит их на энергоэффективных ядрах. Меньше нагрева, дольше от батареи; медленнее, когда Mac занят."
+
 msgid "ECO"
 msgstr "ECO"
 
@@ -4265,6 +4298,9 @@ msgstr "Каждый понедельник проверять новый вып
 msgid "Every concurrent game on a port of its own: game #1 of the Live tab on the UDP port, #2 on the next one, and so on, so that every game can be followed. Each port is opened when its game starts."
 msgstr "Каждая одновременная партия — на своём порту: партия #1 вкладки «Онлайн» на порту UDP, #2 на следующем и так далее, чтобы можно было следить за каждой партией. Каждый порт открывается, когда начинается его партия."
 
+msgid "Every core, as macOS chooses."
+msgstr "Все ядра, как решит macOS."
+
 msgid "Every engine again"
 msgstr "Снова все движки"
 
@@ -4384,6 +4420,9 @@ msgstr "Все позиции выучены."
 
 msgid "Every position: the evaluation, the depth and the best move of each"
 msgstr "Все позиции: оценка, глубина и лучший ход каждой"
+
+msgid "Every processor, as the system chooses."
+msgstr "Все процессоры, как решит система."
 
 msgid "Every puzzle of this choice was seen: widen the range, or choose another theme."
 msgstr "Все задачи этого выбора уже просмотрены: расширьте диапазон или выберите другую тему."
@@ -5549,6 +5588,9 @@ msgstr "На арене: средства анализа остаются заб
 msgid "In the arena: {}"
 msgstr "На арене: {}"
 
+msgid "In the background, on the E-cores: cooler and longer on battery, slower when the Mac is busy."
+msgstr "В фоне, на E-ядрах: меньше нагрева и дольше от батареи, медленнее, когда Mac занят."
+
 msgid "In the background, resumed where it stopped if it is cut; each file's SHA-256 checked there after; then the engine's path set and checked."
 msgstr "В фоновом режиме, с продолжением с места остановки при обрыве; SHA-256 каждого файла проверяется там после; затем путь движка задаётся и проверяется."
 
@@ -5926,6 +5968,9 @@ msgstr "Его покрытие измеряется по базам с пост
 
 msgid "Its criteria, not its games: on any database, its new games found next time."
 msgstr "Сохраняются условия, а не партии: поиск работает в любой базе и в следующий раз найдёт и новые партии."
+
+msgid "Its engines play on {} (cores: {}, threads: {})."
+msgstr "Его движки играют на {} (ядер: {}, потоков: {})."
 
 msgid "Its evaluation, White's."
 msgstr "Его оценка, с точки зрения белых."
@@ -8267,6 +8312,9 @@ msgstr "В тексте не найдено ни позиции, ни парти
 msgid "No position: widen the choices."
 msgstr "Нет позиций: расширьте условия."
 
+msgid "No processor is chosen: the engines use every core."
+msgstr "Не выбран ни один процессор: движки используют все ядра."
+
 msgid "No profile"
 msgstr "Без профиля"
 
@@ -8426,6 +8474,9 @@ msgstr "Сейчас нет. Партия по переписке ждёт зд�
 msgid "None of its first eight plays now: their games come here as they start, three moves late."
 msgstr "Сейчас никто из первой восьмёрки не играет: их партии появятся здесь, когда начнутся, с задержкой в три хода."
 
+msgid "None of the processors chosen exists here (this computer has processors {}): the engines use every core."
+msgstr "Ни одного из выбранных процессоров здесь нет (у этого компьютера процессоры {}): движки используют все ядра."
+
 msgid "None of their games reaches this position."
 msgstr "Ни одна партия игрока не доходит до этой позиции."
 
@@ -8527,6 +8578,9 @@ msgstr "Нет в PGN этой партии: её турнир игрался с
 
 msgid "Not kept in the tables of names: {}"
 msgstr "Не сохранено в таблицах имён: {}"
+
+msgid "Not kept on the cores of Settings: {}"
+msgstr "Не удержан на ядрах из параметров: {}"
 
 msgid "Not loaded: the next question or comment loads it, in a few seconds."
 msgstr "Не загружен: следующий вопрос или комментарий загрузит его за несколько секунд."
@@ -8858,8 +8912,14 @@ msgstr "Один файл, в котором есть всё: открывает
 msgid "One game"
 msgstr "Одна партия"
 
+msgid "One game per core chosen ({}): the program and the system keep the other cores."
+msgstr "Одна партия на выбранное ядро ({}): остальные ядра остаются программе и системе."
+
 msgid "One game per hardware thread ({} on this machine): a node count or a depth plays the same moves however the cores are shared."
 msgstr "Одна партия на аппаратный поток ({} на этом компьютере): число узлов или глубина дают те же ходы, как бы ни делились ядра."
+
+msgid "One game per hardware thread of the cores chosen ({}): a node count or a depth plays the same moves however the cores are shared."
+msgstr "Одна партия на аппаратный поток выбранных ядер ({}): при числе узлов или глубине ходы те же, как бы ни делились ядра."
 
 msgid "One kind after the other, on the Board page: each answer graded by itself, each card back on its day."
 msgstr "Вид за видом, на странице «Доска»: каждый ответ оценивается автоматически, каждая карточка возвращается в свой день."
@@ -9275,6 +9335,18 @@ msgstr "Собственные книги: {}"
 msgid "OwnBook is set to false on the engines that have it, so that every game is played from the openings of the tournament."
 msgstr "У движков с опцией OwnBook она устанавливается в false, чтобы каждая партия игралась из дебютов турнира."
 
+msgid "P-cores"
+msgstr "P-ядра"
+
+msgid "P-cores were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr "Выбраны P-ядра, но macOS не умеет держать программу на них: движки используют все ядра."
+
+msgid "P-cores were chosen, but this computer has one kind of core: the engines use them all."
+msgstr "Выбраны P-ядра, но у этого компьютера ядра одного типа: движки используют их все."
+
+msgid "P-cores: {}, E-cores: {}"
+msgstr "P-ядер: {}, E-ядер: {}"
+
 msgid "PGN and misc"
 msgstr "PGN и прочее"
 
@@ -9488,8 +9560,8 @@ msgstr "Розовая"
 msgid "Pins"
 msgstr "Связки"
 
-msgid "Pins every game to its own processor, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
-msgstr "Закрепляет каждую партию за своим процессором, общим для обоих её движков, поскольку они никогда не думают одновременно: 2 партии загружают 2 ядра, а остальные простаивают. Полезно при игре с часами, бесполезно при фиксированном числе узлов."
+msgid "Pins every game to its own processor, among the cores chosen above, shared by its two engines since they never think at the same time: 2 games keep 2 cores busy and leave the others idle. Useful with a clock, irrelevant to a node count."
+msgstr "Закрепляет каждую партию за своим процессором среди выбранных выше ядер, общим для обоих её движков, поскольку они никогда не думают одновременно: 2 партии загружают 2 ядра, а остальные простаивают. Полезно при игре с часами, бесполезно при фиксированном числе узлов."
 
 msgid "Pl."
 msgstr "М."
@@ -9784,6 +9856,21 @@ msgstr "Процессор"
 
 msgid "Processor use"
 msgstr "Загрузка процессора"
+
+msgid "Processor {} does not exist here: this computer has processors {}. The engines use {}."
+msgstr "Процессора {} здесь нет: у этого компьютера процессоры {}. Движки используют {}."
+
+msgid "Processors were chosen, but macOS cannot keep a program on them: the engines use every core."
+msgstr "Выбраны процессоры, но macOS не умеет держать программу на них: движки используют все ядра."
+
+msgid "Processors {}"
+msgstr "Процессоры {}"
+
+msgid "Processors {}: one thread of this core only"
+msgstr "Процессоры {}: только один поток этого ядра"
+
+msgid "Processors: {} · cores: {}."
+msgstr "Процессоров: {} · ядер: {}."
 
 msgid "Profile"
 msgstr "Профиль"
@@ -10910,6 +10997,12 @@ msgstr "Укажите, каким движком библиотеки явля�
 msgid "Schedule"
 msgstr "Расписание"
 
+msgid "Scid database in an archive · {} · only read"
+msgstr ""
+
+msgid "Scid database · {} · only read"
+msgstr ""
+
 msgid "Score"
 msgstr "Счёт"
 
@@ -11591,6 +11684,12 @@ msgstr "Остаться на этой партии"
 msgid "Stay · Esc"
 msgstr "Остаться · Esc"
 
+msgid "Stayed out: {} game marked deleted."
+msgid_plural "Stayed out: {} games marked deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Stayed out: {}."
 msgstr "Пропущено: {}."
 
@@ -12083,8 +12182,14 @@ msgstr[0] "Страница «Доска»: {} ядро для анализа и
 msgstr[1] "Страница «Доска»: {} ядра для анализа и партий"
 msgstr[2] "Страница «Доска»: {} ядер для анализа и партий"
 
+msgid "The Board, Training and Play pages, the Lichess bot, the engine console and the suites. An engine already running keeps its cores."
+msgstr "Страницы «Доска», «Тренировка» и «Играть», бот Lichess, консоль движков и наборы. Уже запущенный движок сохраняет свои ядра."
+
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
 msgstr "Файлы ChessBase только читаются: рядом с ними ничего не записывается. При повторном импорте добавляются только новые партии. Пароль зашифрованного архива (.cbz, .2cbz) запрашивается здесь и не сохраняется."
+
+msgid "The E-cores, processors {}: slower, cooler, all at the same speed."
+msgstr "E-ядра, процессоры {}: медленнее, холоднее, все с одной скоростью."
 
 msgid "The Elo difference {}'s score stands for, with its 95 % interval, counted on the pairs of games as in a match (pentanomial); LOS: the likelihood that it is the stronger team. +{} ={} −{}."
 msgstr "Разница Elo, которой соответствует результат команды {}, с интервалом 95 %, по парам партий, как в матче (пентаномиально); LOS: вероятность того, что это более сильная команда. +{} ={} −{}."
@@ -12134,6 +12239,9 @@ msgstr "Не удалось сохранить исследования Lichess:
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "Страница «Журнал»: вывод fastchess и сообщения программы"
 
+msgid "The P-cores, processors {}: the fastest, all at the same speed."
+msgstr "P-ядра, процессоры {}: самые быстрые, все с одной скоростью."
+
 msgid "The PDF is saved in {}; its folder opens."
 msgstr "PDF сохранён в {}; открывается его папка."
 
@@ -12163,6 +12271,9 @@ msgstr "Сеанс SSH не может начаться."
 
 msgid "The Schedule tab shows the impact before anything changes."
 msgstr "Вкладка «Расписание» показывает последствия до того, как что-либо изменится."
+
+msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
+msgstr ""
 
 msgid "The Swiss is over"
 msgstr "Швейцарский турнир завершён"
@@ -12767,6 +12878,9 @@ msgstr "Движок, дерево, облако, таблицы, ассисте
 msgid "The engines are those of {}, kept before the last change."
 msgstr "Движки взяты из {}, сохранённого до последнего изменения."
 
+msgid "The engines cannot be kept on {}: {}"
+msgstr "Движки не удаётся удержать на {}: {}"
+
 msgid "The engines did not report it in this game."
 msgstr "Движки не сообщали это в этой партии."
 
@@ -13144,6 +13258,9 @@ msgstr "Учтённые партии в виде PGN из одних загол
 
 msgid "The games in progress are lost; each tournament resumes exactly where it stopped."
 msgstr "Текущие партии будут потеряны; каждый турнир продолжится ровно с того места, где остановился."
+
+msgid "The games marked deleted."
+msgstr ""
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "Партии канала «Боты» Lichess TV в мозаике, каждую анализирует {} на вашем компьютере; учётная запись не нужна."
@@ -13567,6 +13684,9 @@ msgstr "Последующие ходы заменены · Ctrl+Z — верн�
 
 msgid "The moves and the games are given; no plans nor structures under 50 games."
 msgstr "Ходы и партии приводятся; при менее чем 50 партиях — без планов и структур."
+
+msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
+msgstr ""
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "Ходы и их варианты, комментарии до и после ходов, знаки, цветные поля и стрелки, показания часов и затраченное время, оценки движков, медали, критические позиции, контроль времени."
@@ -15800,6 +15920,9 @@ msgstr "Каким движком библиотеки является кажд
 msgid "Which piece is on {} now?"
 msgstr "Какая фигура сейчас на {}?"
 
+msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
+msgstr "Какие процессоры могут использовать движки, как задают taskset -c (Linux) или start /affinity (Windows). P-ядра и E-ядра: производительные и энергоэффективные ядра Intel и Apple. С привязкой к CPU каждая партия ещё получает среди них собственное ядро."
+
 msgid "While a tournament runs, an SSH tunnel built into RookStudio gives the page a public https address, without opening a port in the router or installing anything. Only the page is reachable that way, read-only."
 msgstr "Пока идёт турнир, встроенный в RookStudio SSH-туннель даёт странице публичный https-адрес без открытия порта на роутере и без установки чего-либо. Так доступна только страница, только для чтения."
 
@@ -15949,6 +16072,9 @@ msgstr "WinBoard, его собственный протокол"
 
 msgid "Window light"
 msgstr "Свет из окна"
+
+msgid "Windows keeps a program within one group of 64 processors: the engines use those of group {} only."
+msgstr "Windows держит программу в одной группе из 64 процессоров: движки используют только процессоры группы {}."
 
 msgid "Winner: {}"
 msgstr "Победитель: {}"
@@ -18323,8 +18449,14 @@ msgstr "одна короче (оборванная трансляция)"
 msgid "one opening per round"
 msgstr "один дебют на тур"
 
+msgid "one per core chosen, for a clock"
+msgstr "одна на выбранное ядро, для часов"
+
 msgid "one per hardware thread, for a node count or a depth"
 msgstr "одна на аппаратный поток, для числа узлов или глубины"
+
+msgid "one per thread chosen, for a node count or a depth"
+msgstr "одна на выбранный поток, для числа узлов или глубины"
 
 msgid "one request, at most once an hour: the player's name"
 msgstr "один запрос, не чаще раза в час: имя игрока"
@@ -18487,6 +18619,12 @@ msgstr "готовый"
 
 msgid "private"
 msgstr "приватное"
+
+msgid "processor numbers, as taskset -c writes them"
+msgstr "номера процессоров, как их пишет taskset -c"
+
+msgid "processors {}"
+msgstr "процессоры {}"
 
 msgid "proposed: their games in your databases are at {}"
 msgstr "предложено: у партий игрока в ваших базах рейтинг {}"
@@ -22888,6 +23026,9 @@ msgstr "«{}» уже есть в теории."
 
 msgid "“{}” is not a date: YYYY.MM.DD, with ?? for what is not known (2024.??.??)"
 msgstr "«{}» — не дата: ГГГГ.ММ.ДД, ?? там, где неизвестно (2024.??.??)"
+
+msgid "“{}” is not a processor number or a range (0-7): the engines use every core."
+msgstr "«{}» — не номер процессора и не диапазон (0-7): движки используют все ядра."
 
 msgid "“{}” is open read-only."
 msgstr "База «{}» открыта только для чтения."

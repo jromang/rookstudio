@@ -855,15 +855,16 @@ La tavolozza dei comandi ha *Offri … a lichess.org…* nella pagina Motori, *F
 *Riprendi il servizio di … su lichess.org*.
 
 ## Libri
-<!-- en: books 4cf13005 -->
+<!-- en: books 2043b6fe -->
 
 **Aggiungi…** registra un libro di aperture (EPD, PGN o Polyglot `.bin`) con un nome e una descrizione; per un libro
-PGN il numero di semimosse tenute, per un libro Polyglot la profondità fino a cui vengono seguite le sue linee. La
+PGN il numero di semimosse tenute e *Varianti come linee a sé* (vedi [Aperture](#aperture)), per un libro Polyglot la
+profondità fino a cui vengono seguite le sue linee. La
 sezione *Aperture* della configurazione propone poi i libri della libreria per nome, con il loro numero di aperture
 (si può comunque scegliere qualsiasi altro file). *Rimuovi* toglie un libro dalla libreria e lascia stare il file.
 
 ### Verificare un libro
-<!-- en: checking-a-book 96eee229 -->
+<!-- en: checking-a-book 8d3b230e -->
 
 Il libro scelto viene letto in background, con i lettori propri di fastchess (così le sue aperture sono esattamente
 quelle che gioca un torneo), e verificato:
@@ -880,11 +881,14 @@ malformata, un re che potrebbe essere catturato, una partita PGN il cui tag FEN 
 libro; qui vengono contate come posizioni illegali. Una partita PGN le cui mosse smettono di essere lette (una mossa
 malformata o ambigua) tiene le mosse precedenti. Le righe di un libro PGN che iniziano con `%` (righe di escape, che
 lo standard PGN rende commenti; i libri AVT ne hanno alcune) vengono ignorate, anche dai tornei, e la pagina Libri le
-conta (*righe che iniziano con %, ignorate*).
+conta (*righe che iniziano con %, ignorate*). Un libro PGN letto senza le sue varianti conta quelle che un torneo non
+giocherebbe (*varianti non giocate*, e in quante partite); con *Varianti come linee a sé*, fanno parte delle sue
+aperture, e sono controllate come le altre.
 
 Le sue aperture sono elencate sotto, tutte o solo quelle con un problema, ricercabili per parte di un FEN o per mosse
 (un libro PGN mostra le sue mosse in SAN); un clic mostra la posizione su una scacchiera. *Usalo per il prossimo
-torneo* lo mette nella configurazione (con Chess960 per un libro Chess960). *Salva una copia ripulita…* scrive un
+torneo* lo mette nella configurazione (con le sue varianti come linee a sé se spuntato, e Chess960 per un libro
+Chess960). *Salva una copia ripulita…* scrive un
 libro EPD senza le posizioni illegali, i duplicati e le partite finite (e, se spuntato, le posizioni a colori
 invertiti), e lo aggiunge alla libreria. *Esegui come suite di test…* apre un libro EPD in **Suite**.
 
@@ -3293,7 +3297,7 @@ libreria](#partecipanti-e-libreria). **Avvia** crea il torneo e lo gioca; **Mett
 [Coda e rilancio](#coda-e-rilancio)).
 
 ### Il riepilogo e i suoi controlli
-<!-- en: the-summary-and-its-checks 5609344a -->
+<!-- en: the-summary-and-its-checks d0557940 -->
 
 Il riepilogo indica la memoria che possono occupare le tabelle hash: due processi di motore per ogni partita giocata
 in contemporanea, e i motori in attesa della loro prossima partita, ciascuno con il suo `Hash`. Oltre la memoria
@@ -3311,11 +3315,13 @@ dei comandi elenca le stesse soluzioni):
 - un programma o una cartella di lavoro non trovati: *Apri il motore* (la sua scheda nella pagina Motori),
   *Individua…*; un libro di aperture non trovato: *Individua…*;
 - un motore il cui `Threads` proprio (la sua impostazione, altrimenti il suo predefinito: alcuni motori prendono tutti
-  i core) supera la metà dei thread hardware, o i thread di cui dispone ogni partita con le partite giocate
-  insieme (i core fisici con un orologio): *Abbassa Threads a N* imposta l'opzione del motore nella libreria, *Apri il
-  motore*. I `Threads` dati dalla configurazione oltre le capacità della macchina ricevono *Abbassa Threads* dove sono
-  dati (la cella del partecipante, le impostazioni comuni). L'elenco dei partecipanti marca un motore del genere con
-  un *!*, i motori del match sono segnalati sotto di essi;
+  i core) supera i thread di cui dispone ogni partita con le partite giocate insieme (i core fisici con un orologio e
+  più partite insieme; tutti i thread hardware per una partita da sola, i cui due motori pensano a turno), o la metà
+  dei thread hardware quando si giocano più partite insieme: *Abbassa Threads a N* imposta l'opzione del motore nella
+  libreria, *Apri il motore*. I `Threads` dati dalla configurazione oltre le capacità della macchina ricevono *Abbassa
+  Threads* dove sono dati (la cella del partecipante, le impostazioni comuni). Quando una partita alla volta li
+  conterrebbe, *Gioca una partita alla volta* porta invece il parallelismo a 1, e i motori tengono i loro thread.
+  L'elenco dei partecipanti marca un motore del genere con un *!*, i motori del match sono segnalati sotto di essi;
 - un valore di opzione che un motore rifiuta (fuori dal suo intervallo, non tra le sue scelte, un'opzione che non ha
   più): fastchess non lo invia, e il motore gioca con il suo predefinito;
 - le tablebase Syzygy che usa il torneo: le cartelle dell'aggiudicazione e ciò a cui punta il `SyzygyPath` di ogni
@@ -3490,7 +3496,7 @@ tempo; un tempo fisso per mossa (`go movetime`, con lo stesso margine); un numer
 profondità fissa in semimosse (`go depth`), con cui nessun motore può perdere per tempo.
 
 ### Parallelismo
-<!-- en: concurrency ca1929dc -->
+<!-- en: concurrency 2a1855c3 -->
 
 Il numero di partite giocate contemporaneamente. In modalità automatica viene misurato all'avvio:
 
@@ -3514,10 +3520,12 @@ La riga e la linea sotto il campo dicono quale regola ha scelto il numero. *Affi
 predefinita; non su macOS, che non ne dispone) vincola ogni partita a un processore, tra i core scelti, condiviso dai
 suoi due motori perché non pensano mai nello stesso momento. fastchess la supporta solo per motori a un thread, quindi
 viene disattivata automaticamente quando un motore ha `Threads` > 1. Compare un avviso quando parallelismo × thread
-supera i thread hardware (o, con un orologio, i core fisici). *Gioca su* sceglie la macchina su cui gioca il torneo
-(vedi [Un torneo su una macchina](#un-torneo-su-una-macchina)).
+supera i thread hardware (o, con un orologio e più partite insieme, i core fisici). Una partita da sola può usare tutti
+i thread hardware: i suoi due motori pensano a turno e non rallentano nessun'altra partita, quindi la riga sotto il
+campo dice solo che oltre i core fisici l'hyperthreading aggiunge poca velocità. *Gioca su* sceglie la macchina su cui
+gioca il torneo (vedi [Un torneo su una macchina](#un-torneo-su-una-macchina)).
 ### Aperture
-<!-- en: openings 19256fe4 -->
+<!-- en: openings 0592eef6 -->
 
 Un libro EPD, PGN o Polyglot (`.bin`) (una suite di aperture), ordine casuale o sequenziale, il numero di semimosse
 tenute da un libro PGN, l'indice di partenza e il seme casuale (0 = un nuovo ordine per ogni torneo). Ogni apertura
@@ -3539,6 +3547,18 @@ allo stesso modo (le mosse rare tornano); a metà strada, −50 eleva i pesi al 
 Sceglie anche le mosse dei libri propri dei partecipanti, e viene mostrata per loro anche con un libro EPD o PGN; il
 riepilogo la indica, e la riga sotto le copie della classifica dà il libro con la sua profondità e, per un libro
 Polyglot, questa casualità.
+
+*Varianti come linee a sé* (un libro PGN; disattivato per impostazione predefinita) fa anche di ogni variante delle sue
+partite un'apertura: le mosse prima di essa, poi le sue fino alla fine, dopo la linea principale della partita,
+varianti annidate comprese; una linea che le semimosse riducono a una già data dalla sua partita compare una sola
+volta. Senza, viene giocata solo la linea principale di ogni partita, e il riepilogo dice quante varianti non vengono
+giocate, con *Gioca le sue varianti*. Le linee vengono scritte una volta in `<book>-lines.pgn` nella cartella del
+torneo, tagliate alle semimosse, e giocate come qualsiasi libro PGN, che la riga sotto la classifica nomina con le sue
+varianti. Per provare più mosse in una posizione, scrivile come varianti di una sola partita
+(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), togli la spunta a *Ordine casuale*, e ognuna viene giocata
+tanto quanto le altre, nell'ordine del libro, due volte ciascuna a colori invertiti; la scheda *Aperture* dà poi i
+risultati di ognuna. Anche i libri PGN propri dei partecipanti contano con essa le mosse delle loro varianti, come
+quelle delle loro partite (ogni mossa una volta per partita); viene mostrata per loro anche senza un libro PGN.
 
 In un girone all'italiana, un gauntlet, un sistema svizzero o un incontro a squadre, *La stessa apertura per tutte le
 coppie di un turno* dà a ogni coppia di partite di un turno la stessa apertura (scacchiera per scacchiera, un ciclo è
@@ -3595,7 +3615,7 @@ una valutazione, facoltativamente con entrambi i motori d'accordo), un numero ma
   prima mossa; le mosse con una PV errata sono segnate nella scheda Partite e scritte nel log.
 
 ### Consigli per le impostazioni
-<!-- en: tips-for-the-settings 62afdb4d -->
+<!-- en: tips-for-the-settings bdbfc7b7 -->
 
 - **Confrontare due versioni di un motore**: un SPRT, miglioramento [0, 3] per una modifica pensata per guadagnare,
   non regressione [-5, 0] per una semplificazione o una pulizia del codice. Prima una cadenza breve (10+0.1), poi una
@@ -3604,7 +3624,9 @@ una valutazione, facoltativamente con entrambi i motori d'accordo), un numero ma
 - **Parallelismo**: lascialo automatico. Con un orologio, più partite dei core fisici meno uno fanno rallentare i
   motori a vicenda, e i risultati si falsano; con nodi o una profondità per mossa, può giocare ogni thread hardware.
 - **Threads**: 1 per motore per i test; molte partite da un thread ciascuna danno più risultati all'ora di poche
-  partite da molti thread. Dai a ogni motore gli stessi `Threads` e `Hash` in *Impostazioni dei motori*.
+  partite da molti thread. Dai a ogni motore gli stessi `Threads` e `Hash` in *Impostazioni dei motori*. Per vedere
+  come due motori giocano una posizione con tutta la macchina, dai loro tutti i thread hardware e porta *Parallelismo*
+  a 1: non pensano mai sul tempo dell'avversario, quindi pensano a turno.
 - **Hash**: abbastanza per la cadenza (da 16 a 64 MB a 10+0.1, 256 MB a 40/15 e oltre); il riepilogo dice quando
   l'hash delle partite non entra più nella memoria.
 - **Aggiudicazione**: il profilo standard fa risparmiare tempo nei tornei lunghi senza cambiare molto i risultati;
@@ -4695,7 +4717,7 @@ rookstudio --version
   `UCI_Chess960` (UCI) o la variante `fischerandom` (WinBoard); il riepilogo nomina quelli che non le hanno.
 
 ### Partite perse o che sembrano sbagliate
-<!-- en: games-are-lost-or-look-wrong f8a7cc97 -->
+<!-- en: games-are-lost-or-look-wrong 0a9cef29 -->
 
 - **Un motore perde per tempo all'inizio delle sue partite.** Più spesso è configurato male che non gioca male: troppi
   thread per i core di cui dispongono le partite, un hash troppo grande per essere allocato in tempo, una rete
@@ -4703,7 +4725,8 @@ rookstudio --version
   motore a ogni partita*, aumenta *Timeout di avvio*; la scheda *Affidabilità* e la colonna *TF* della panoramica
   mostrano le sconfitte per tempo.
 - **I motori sembrano più lenti di quanto dovrebbero.** Troppe partite insieme: lascia *Parallelismo* automatico, e
-  mantieni parallelismo × thread entro i core fisici. *Uso del processore* nella panoramica nomina un motore che usa
+  mantieni parallelismo × thread entro i core fisici (una partita da sola può prendere tutti i thread hardware). *Uso
+  del processore* nella panoramica nomina un motore che usa
   più core dei suoi `Threads`, o pensa sul tempo del suo avversario.
 - **Il riepilogo avvisa che la memoria non basta.** Le tabelle hash delle partite non entrerebbero nella memoria
   libera: abbassa l'`Hash` (in *Impostazioni dei motori*, o quello del motore che nomina) o il parallelismo.

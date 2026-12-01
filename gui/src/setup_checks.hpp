@@ -8,6 +8,7 @@
 #include <vector>
 
 #include <tour/budget.hpp>
+#include <tour/pgn_lines.hpp>
 
 #include "cores.hpp"
 #include "machines.hpp"
@@ -26,7 +27,8 @@ namespace fcg {
 [[nodiscard]] int setupConcurrency(const MatchSetup& setup, const CpuTopology& topology);
 
 // The threads each engine of a game may use without slowing down the other games: the hardware threads (the
-// physical cores with a clock) shared by the games played at once, as buildRun() sets their number. At least 1.
+// physical cores with a clock and several games at once) shared by the games played at once, as buildRun() sets
+// their number. A game alone has every hardware thread, its two engines thinking in turn (#152). At least 1.
 [[nodiscard]] int threadsPerGame(const MatchSetup& setup, const CpuTopology& topology);
 
 // The Threads a participant plays with, and where they come from: its own in the setup, the setup's common ones
@@ -58,8 +60,9 @@ struct BudgetLimit {
                                       const tour::Budget& budget, int concurrency);
 
 // Participant `index` of setupParticipants(setup) plays with too many threads: its engine's own Threads (some engines
-// take every core by default) above half the hardware threads or above threadsPerGame(), or Threads the setup gives
-// above threadsPerGame(). With Lower Threads (where they come from) and, for the engine's own, Open the engine.
+// take every core by default) above threadsPerGame() or, with several games at once, above half the hardware threads;
+// or Threads the setup gives above threadsPerGame(). With Lower Threads (where they come from), for the engine's own
+// Open the engine, and Play one game at a time when one game would hold them.
 [[nodiscard]] std::optional<Notice> threadNotice(const MatchSetup& setup, std::size_t index,
                                                  const std::vector<EngineEntry>& engines, const CpuTopology& topology);
 
@@ -92,6 +95,10 @@ struct BudgetLimit {
 
 // The setup's opening book, given and not found, with Locate…; nullopt otherwise.
 [[nodiscard]] std::optional<Notice> bookNotice(const MatchSetup& setup);
+
+// The setup's PGN book has variations (`count`, tour::countVariations()) it would not play, Variations as lines of
+// their own not ticked: only the main line of each game is (#154). With Play its variations.
+[[nodiscard]] std::optional<Notice> variationsNotice(const MatchSetup& setup, const tour::VariationCount& count);
 
 // The engine that could not start, as fastchess says it in the log when it gives up and stops the tournament
 // ("Fatal; Alpha engine startup failure: \"…\""): its name and why. The last one of `lines`; nullopt when none says.

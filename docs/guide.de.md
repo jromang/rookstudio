@@ -887,16 +887,16 @@ Die Befehlspalette hat *… lichess.org anbieten…* auf der Seite Engines, *Den
 *Den Dienst von … auf lichess.org fortsetzen*.
 
 ## Bücher
-<!-- en: books 4cf13005 -->
+<!-- en: books 2043b6fe -->
 
 **Hinzufügen…** nimmt ein Eröffnungsbuch (EPD, PGN oder Polyglot `.bin`) unter einem Namen auf, mit einer
-Beschreibung; bei einem PGN-Buch die Zahl der übernommenen Halbzüge, bei einem Polyglot-Buch die Tiefe, bis zu der
-seinen Linien gefolgt wird. Der Abschnitt *Eröffnungen* der Einrichtung bietet dann die Bücher der Bibliothek nach Namen
+Beschreibung; bei einem PGN-Buch die Zahl der übernommenen Halbzüge und *Varianten als eigene Linien* (siehe
+[Eröffnungen](#eröffnungen)), bei einem Polyglot-Buch die Tiefe, bis zu der seinen Linien gefolgt wird. Der Abschnitt *Eröffnungen* der Einrichtung bietet dann die Bücher der Bibliothek nach Namen
 an, mit ihrer Zahl an Eröffnungen (jede andere Datei lässt sich weiterhin wählen). *Entfernen* nimmt ein Buch aus der
 Bibliothek und lässt die Datei unberührt.
 
 ### Ein Buch prüfen
-<!-- en: checking-a-book 96eee229 -->
+<!-- en: checking-a-book 8d3b230e -->
 
 Das gewählte Buch wird im Hintergrund gelesen, mit den eigenen Lesern von fastchess (seine Eröffnungen sind also
 genau die, die ein Turnier spielt), und geprüft:
@@ -914,11 +914,14 @@ FEN-Tag), mit einer Warnung pro Buch; sie werden hier als illegale Stellungen ge
 ab einer Stelle nicht mehr lesen lassen (ein fehlerhafter oder mehrdeutiger Zug), behält die Züge davor. Die Zeilen
 eines PGN-Buchs, die mit `%` beginnen (Escape-Zeilen, die der PGN-Standard zu Kommentaren macht; die AVT-Bücher haben
 welche), werden ignoriert, auch von den Turnieren, und die Seite Bücher zählt sie (*Zeilen, die mit % beginnen,
-ignoriert*).
+ignoriert*). Ein PGN-Buch, das ohne seine Varianten gelesen wird, zählt die, die ein Turnier nicht spielen würde
+(*nicht gespielte Varianten*, und in wie vielen Partien); mit *Varianten als eigene Linien* gehören sie zu seinen
+Eröffnungen und werden wie die anderen geprüft.
 
 Seine Eröffnungen werden darunter aufgelistet, alle oder nur die mit einem Problem, durchsuchbar nach einem Teil einer
 FEN oder nach Zügen (ein PGN-Buch zeigt seine Züge in SAN); ein Klick zeigt die Stellung auf einem Brett. *Für das
-nächste Turnier verwenden* übernimmt es in die Einrichtung (mit Chess960 bei einem Chess960-Buch). *Bereinigte Kopie
+nächste Turnier verwenden* übernimmt es in die Einrichtung (mit seinen Varianten als eigenen Linien, falls angehakt,
+und mit Chess960 bei einem Chess960-Buch). *Bereinigte Kopie
 speichern…* schreibt ein EPD-Buch ohne die illegalen Stellungen, die Duplikate und die beendeten Partien (und, falls
 angehakt, ohne die Stellungen mit vertauschten Farben) und fügt es zur Bibliothek hinzu. *Als Testsuite ausführen…*
 öffnet ein EPD-Buch in **Suiten**.
@@ -3396,7 +3399,7 @@ spielt es; **Zur Warteschlange hinzufügen** hebt es für später auf (siehe
 [Warteschlange und Neustart](#warteschlange-und-neustart)).
 
 ### Die Zusammenfassung und ihre Prüfungen
-<!-- en: the-summary-and-its-checks 5609344a -->
+<!-- en: the-summary-and-its-checks d0557940 -->
 
 Die Zusammenfassung gibt den Speicher an, den die Hashtabellen belegen können: zwei Engine-Prozesse pro gleichzeitig
 gespielter Partie und die Engines, die auf ihre nächste Partie warten, jeweils mit ihrem `Hash`. Übersteigt dieser
@@ -3415,11 +3418,14 @@ Befehlspalette listet dieselben Behebungen auf):
 - ein Programm oder ein Arbeitsverzeichnis, das nicht gefunden wird: *Engine öffnen* (ihre Karte auf der Seite
   Engines), *Suchen…*; ein Eröffnungsbuch, das nicht gefunden wird: *Suchen…*;
 - eine Engine, deren eigene `Threads` (ihre Einstellung, sonst ihr Standard: Manche Engines nehmen jeden Kern) über
-  der Hälfte der Hardware-Threads liegen oder über den Threads, die jeder Partie bei der Zahl gleichzeitiger Partien
-  zustehen (mit einer Uhr gemessen an den physischen Kernen): *Threads auf N senken* setzt die Option der Engine in der Bibliothek, *Engine
-  öffnen*. `Threads`, die die Einrichtung über die Maschine hinaus vorgibt, bekommen *Threads auf N senken* dort, wo
-  sie vorgegeben werden (die Zelle des Teilnehmers, die gemeinsamen Einstellungen). Die Teilnehmerliste markiert eine
-  solche Engine mit einem *!*, die Engines des Matches werden darunter gekennzeichnet;
+  den Threads liegen, die jeder Partie bei der Zahl gleichzeitiger Partien zustehen (mit einer Uhr und mehreren
+  Partien gleichzeitig gemessen an den physischen Kernen; eine Partie allein hat alle Hardware-Threads, ihre beiden
+  Engines denken abwechselnd), oder über der Hälfte der Hardware-Threads, wenn mehrere Partien gleichzeitig laufen:
+  *Threads auf N senken* setzt die Option der Engine in der Bibliothek, *Engine öffnen*. `Threads`, die die
+  Einrichtung über die Maschine hinaus vorgibt, bekommen *Threads auf N senken* dort, wo sie vorgegeben werden (die
+  Zelle des Teilnehmers, die gemeinsamen Einstellungen). Wenn eine Partie nach der anderen sie fassen würde, setzt
+  *Eine Partie nach der anderen* stattdessen die Parallelität auf 1, und die Engines behalten ihre Threads. Die
+  Teilnehmerliste markiert eine solche Engine mit einem *!*, die Engines des Matches werden darunter gekennzeichnet;
 - ein Optionswert, den eine Engine ablehnt (außerhalb ihres Bereichs, keiner ihrer Auswahlwerte, eine Option, die sie
   nicht mehr hat): fastchess sendet ihn nicht, und die Engine spielt mit ihrem Standard;
 - die Syzygy-Tablebases, die das Turnier verwendet: die Ordner der Abschätzung und das, worauf der `SyzygyPath` jeder
@@ -3603,7 +3609,7 @@ verloren ist; eine feste Zeit pro Zug (`go movetime`, mit derselben Toleranz); e
 eine feste Tiefe in Halbzügen (`go depth`), bei der keine Engine durch Zeit verlieren kann.
 
 ### Parallelität
-<!-- en: concurrency ca1929dc -->
+<!-- en: concurrency 2a1855c3 -->
 
 Die Zahl der gleichzeitig gespielten Partien. Im automatischen Modus wird sie beim Start ermittelt:
 
@@ -3628,10 +3634,13 @@ Die Zeile der Einrichtung und der Hinweis unter dem Feld sagen, welche Regel die
 (standardmäßig aus; nicht unter macOS, das keine hat) bindet jede Partie an einen Prozessor unter den gewählten Kernen,
 den sich ihre beiden Engines teilen, da sie nie gleichzeitig denken. fastchess unterstützt das nur für Engines mit einem
 Thread, daher wird es automatisch ausgeschaltet, wenn eine Engine `Threads` > 1 hat. Eine Warnung erscheint, wenn
-Parallelität × Threads die Hardware-Threads übersteigt (oder, mit einer Uhr, die physischen Kerne). *Spielen auf* wählt
-die Maschine, auf der das Turnier spielt (siehe [Ein Turnier auf einer Maschine](#ein-turnier-auf-einer-maschine)).
+Parallelität × Threads die Hardware-Threads übersteigt (oder, mit einer Uhr und mehreren Partien gleichzeitig, die
+physischen Kerne). Eine Partie allein darf alle Hardware-Threads nutzen: Ihre beiden Engines denken abwechselnd und
+bremsen keine andere Partie, daher sagt die Zeile unter dem Feld nur, dass Hyperthreading über die physischen Kerne
+hinaus wenig Geschwindigkeit bringt. *Spielen auf* wählt die Maschine, auf der das Turnier spielt (siehe [Ein Turnier
+auf einer Maschine](#ein-turnier-auf-einer-maschine)).
 ### Eröffnungen
-<!-- en: openings 19256fe4 -->
+<!-- en: openings 0592eef6 -->
 
 Ein EPD-, PGN- oder Polyglot-Buch (`.bin`), also eine Eröffnungssammlung, zufällige oder sequenzielle Reihenfolge, die
 Zahl der aus einem PGN-Buch übernommenen Halbzüge, der Startindex und der Zufallsstartwert (0 = eine neue Reihenfolge
@@ -3653,6 +3662,19 @@ es sei denn, mehrere teilen das beste Gewicht), 100 jeden Zug gleich (die selten
 quadriert −50 die Gewichte, und 50 nimmt die Quadratwurzel aus ihnen. Er wählt auch die Züge der eigenen Bücher der
 Teilnehmer und wird für sie auch bei einem EPD- oder PGN-Buch angezeigt; die Zusammenfassung nennt ihn, und die
 Schlusszeile der Tabellenkopien gibt das Buch mit seiner Tiefe an und, bei einem Polyglot-Buch, diesen Zufall.
+
+*Varianten als eigene Linien* (ein PGN-Buch; standardmäßig aus) macht auch jede Variante seiner Partien zu einer
+Eröffnung: die Züge vor ihr, dann ihre eigenen bis zu ihrem Ende, nach der Hauptlinie der Partie, verschachtelte
+Varianten eingeschlossen; eine Linie, die die Halbzüge auf eine schon von ihrer Partie gegebene kürzen, kommt nur
+einmal. Ohne das wird nur die Hauptlinie jeder Partie gespielt, und die Zusammenfassung sagt, wie viele Varianten nicht
+gespielt werden, mit *Seine Varianten spielen*. Die Linien werden einmal nach `<book>-lines.pgn` im Turnierordner
+geschrieben, an den Halbzügen gekürzt, und wie jedes PGN-Buch gespielt, das die Zeile unter der Tabelle mit seinen
+Varianten nennt. Um mehrere Züge in einer Stellung zu probieren, schreib sie als Varianten einer Partie
+(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), nimm den Haken bei *Zufällige Reihenfolge* weg, und jeder wird
+so oft gespielt wie die anderen, in der Reihenfolge des Buchs, jeder zweimal mit vertauschten Farben; der Reiter
+*Eröffnungen* gibt dann die Ergebnisse jedes einzelnen. Die eigenen PGN-Bücher der Teilnehmer zählen damit auch
+die Züge ihrer Varianten, wie die ihrer Partien (jeden Zug einmal je Partie); für sie wird das Kästchen auch ohne
+PGN-Buch gezeigt.
 
 In einem Rundenturnier, einem Gauntlet, einem Schweizer System oder einem Mannschaftskampf gibt *Dieselbe Eröffnung
 für alle Paare einer Runde* jedem Partiepaar einer Runde dieselbe Eröffnung (bei Brett gegen Brett ist ein Zyklus eine
@@ -3709,7 +3731,7 @@ Remis (ab einer Zugnummer, für N aufeinanderfolgende Züge, unter einer Bewertu
   Züge mit einer falschen PV werden im Tab Partien markiert und ins Protokoll geschrieben.
 
 ### Tipps für die Einstellungen
-<!-- en: tips-for-the-settings 62afdb4d -->
+<!-- en: tips-for-the-settings bdbfc7b7 -->
 
 - **Zwei Versionen einer Engine vergleichen**: ein SPRT, Verbesserung [0, 3] für eine Änderung, die etwas bringen
   soll, keine Verschlechterung [-5, 0] für eine Vereinfachung oder ein Aufräumen. Zuerst eine kurze Bedenkzeit
@@ -3720,7 +3742,8 @@ Remis (ab einer Zugnummer, für N aufeinanderfolgende Züge, unter einer Bewertu
   Hardware-Thread spielen.
 - **Threads**: 1 pro Engine zum Testen; viele Partien mit je einem Thread liefern mehr Ergebnisse pro Stunde als wenige
   Partien mit vielen Threads. Gib jeder Engine dieselben `Threads` und denselben `Hash` unter
-  *Engine-Einstellungen*.
+  *Engine-Einstellungen*. Um zu sehen, wie zwei Engines eine Stellung mit der ganzen Maschine spielen, gib ihnen alle
+  Hardware-Threads und stelle *Parallelität* auf 1: Sie denken nie in der Zeit des Gegners, also abwechselnd.
 - **Hash**: genug für die Bedenkzeit (16 bis 64 MB bei 10+0.1, 256 MB bei 40/15 und länger); die Zusammenfassung sagt,
   wenn der Hash der Partien nicht mehr in den Speicher passt.
 - **Abschätzung**: Das Standardprofil spart in langen Turnieren Zeit, ohne die Ergebnisse stark zu verändern; lass sie
@@ -4846,7 +4869,7 @@ rookstudio --version
   oder die Variante `fischerandom` (WinBoard) haben; die Zusammenfassung nennt die, die sie nicht haben.
 
 ### Verlorene oder fragwürdige Partien
-<!-- en: games-are-lost-or-look-wrong f8a7cc97 -->
+<!-- en: games-are-lost-or-look-wrong 0a9cef29 -->
 
 - **Eine Engine verliert früh in ihren Partien durch Zeit.** Häufiger ist sie falsch eingerichtet, als dass sie
   schlecht spielt: zu viele Threads für die Kerne, die die Partien haben, ein Hash, der zu groß ist, um rechtzeitig reserviert
@@ -4854,7 +4877,8 @@ rookstudio --version
   entferne das Häkchen bei *Die Engine für jede Partie neu starten*, erhöhe *Start-Timeout*; die Karte *Zustand* und
   *TF* in der Übersicht zeigen die Zeitverluste.
 - **Die Engines wirken langsamer, als sie sein sollten.** Zu viele Partien gleichzeitig: Lass *Parallelität* auf
-  automatisch, und halte Parallelität × Threads innerhalb der physischen Kerne. *Prozessornutzung* in der Übersicht
+  automatisch, und halte Parallelität × Threads innerhalb der physischen Kerne (eine Partie allein darf alle
+  Hardware-Threads nehmen). *Prozessornutzung* in der Übersicht
   nennt eine Engine, die mehr Kerne nutzt als ihre `Threads` oder auf der Zeit ihres Gegners denkt.
 - **Die Zusammenfassung warnt, dass der Speicher nicht reicht.** Die Hashtabellen der Partien würden nicht in den
   freien Speicher passen: Senke den `Hash` (unter *Engine-Einstellungen* oder den der genannten Engine) oder die

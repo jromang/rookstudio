@@ -22,6 +22,7 @@
 #include <types/exception.hpp>
 
 #include <tour/pgn_book.hpp>
+#include <tour/pgn_lines.hpp>
 #include <tour/polyglot.hpp>
 #include <tour/runner.hpp>
 #include <tour/sprt_rules.hpp>
@@ -170,7 +171,7 @@ std::string timestamp() {
 // The name of the PGN book a Polyglot book's lines are written to in the tournament folder: <book>-<N>plies.pgn, or
 // with a number after it when that is the name of one of the folder's PGN files of games, which are named after the
 // tournament (namePgnFiles()): a tournament named after its book would otherwise append its games to its openings.
-std::string polyglotPgnName(const MatchSetup& setup, const std::string& book, int plies) {
+std::string folderPgnName(const MatchSetup& setup, const std::string& stem) {
     tour::TournamentSpec named;
     named.name = setup.name.empty() ? defaultTournamentName(setup) : setup.name;
     tour::namePgnFiles(named);
@@ -178,10 +179,18 @@ std::string polyglotPgnName(const MatchSetup& setup, const std::string& book, in
     const auto taken = [&](const std::string& file) {
         return lower(file) == lower(named.pgnFile()) || lower(file) == lower(named.chessbasePgnFile());
     };
-    const auto stem = fmt::format("{}-{}plies", fs::path(book).stem().string(), plies);
-    auto file       = stem + ".pgn";
+    auto file = stem + ".pgn";
     for (int n = 2; taken(file); ++n) file = fmt::format("{}-{}.pgn", stem, n);
     return file;
+}
+
+std::string polyglotPgnName(const MatchSetup& setup, const std::string& book, int plies) {
+    return folderPgnName(setup, fmt::format("{}-{}plies", fs::path(book).stem().string(), plies));
+}
+
+// The same for the lines of a PGN book with its variations (#154): <book>-lines.pgn.
+std::string linesPgnName(const MatchSetup& setup, const std::string& book) {
+    return folderPgnName(setup, fs::path(book).stem().string() + "-lines");
 }
 
 }  // namespace
@@ -374,9 +383,9 @@ std::string ownBookProblem(const std::string& path) {
     return {};
 }
 
-std::string pgnBookProblem(const std::string& path, int depth, bool chess960) {
+std::string pgnBookProblem(const std::string& path, int depth, bool chess960, bool variations) {
     try {
-        (void)tour::preparePgnBook(path, depth, chess960);
+        (void)tour::preparePgnBook(path, depth, chess960, variations);
     } catch (const std::exception& e) {
         return e.what();
     }
@@ -390,7 +399,7 @@ std::vector<OwnBookNeed> pgnBookNeeds(const MatchSetup& setup) {
     for (std::size_t i = 0; i < people.size(); ++i) {
         const auto& book = people[i].book;
         if (!book.empty() && tour::isPgnBook(book.path))
-            needs.push_back({names[i], book.path, book.depth, setup.chess960});
+            needs.push_back({names[i], book.path, book.depth, setup.chess960, setup.book_variations});
     }
     return needs;
 }
@@ -399,8 +408,8 @@ std::vector<OwnBookNeed> pgnBookNeeds(const tour::TournamentSpec& spec) {
     std::vector<OwnBookNeed> needs;
     for (const auto& p : spec.participants) {
         if (p.active && !p.book.empty() && tour::isPgnBook(p.book)) {
-            needs.push_back(
-                {p.engine.name, p.book, p.book_depth, spec.conditions.variant == fastchess::VariantType::FRC});
+            needs.push_back({p.engine.name, p.book, p.book_depth,
+                             spec.conditions.variant == fastchess::VariantType::FRC, spec.own_book_variations});
         }
     }
     return needs;
@@ -565,8 +574,8 @@ BuiltRun buildRun(const MatchSetup& setup, const std::vector<EngineEntry>& engin
                 throw fastchess_exception(trf("The book of {} is not found: {}", names[i], book.path));
             }
             // A PGN book: turned into a Polyglot book, here when the window did not do it before (or a --run).
-            const auto problem =
-                pgn ? pgnBookProblem(book.path, book.depth, setup.chess960) : ownBookProblem(book.path);
+            const auto problem = pgn ? pgnBookProblem(book.path, book.depth, setup.chess960, setup.book_variations)
+                                     : ownBookProblem(book.path);
             if (!problem.empty()) {
                 throw fastchess_exception(trf("The book of {} cannot be used: {}", names[i], problem));
             }
@@ -623,6 +632,27 @@ BuiltRun buildRun(const MatchSetup& setup, const std::vector<EngineEntry>& engin
         book           = pgn.string();
         book_plies     = -1;     // every move of the lines
         book_random    = false;  // drawn in order already
+    }
+
+    // A PGN book whose variations are played (#154) becomes the PGN book of its lines, kept in the tournament folder
+    // as a Polyglot book's: each game's main line, then each of its variations, cut at the plies. An earlier version
+    // resumes it as any PGN book.
+    std::string variations = {};
+    int variations_plies   = -1;
+    if (setup.book_variations && !book.empty() && tour::isPgnBook(book)) {
+        if (!fs::is_regular_file(book)) throw fastchess_exception(trf("Opening book not found: {}", book));
+        std::error_code ec;
+        fs::create_directories(run_dir, ec);
+        const auto pgn = run_dir / linesPgnName(setup, book);
+        try {
+            (void)tour::variationLinesToPgn(book, pgn, book_plies, setup.chess960);
+        } catch (const std::exception& e) {
+            throw fastchess_exception(e.what());
+        }
+        variations       = book;
+        variations_plies = book_plies > 0 ? book_plies : -1;
+        book             = pgn.string();
+        book_plies       = -1;  // cut already
     }
 
     if (!book.empty()) {
@@ -710,6 +740,10 @@ BuiltRun buildRun(const MatchSetup& setup, const std::vector<EngineEntry>& engin
     spec.conditions        = t;
     spec.polyglot_book         = polyglot;
     spec.polyglot_plies        = polyglot_plies;
+    spec.variations_book       = variations;
+    spec.variations_plies      = variations_plies;
+    // The participants' own PGN books count their variations too, as the tournament's book plays them.
+    spec.own_book_variations   = setup.book_variations && !pgnBookNeeds(setup).empty();
     spec.book_randomness       = randomness;
     spec.unbalanced_cp         = setup.unbalanced_enabled ? std::max(1, setup.unbalanced_cp) : 0;
     spec.unbalanced_moves      = std::max(1, setup.unbalanced_moves);
@@ -948,7 +982,8 @@ std::string RunController::resume(const fs::path& dir) {
     if (tournament->finished()) return TR("This match is already finished.");
     // Its PGN books in the cache again, made again if their files changed (the window has done it already).
     for (const auto& need : pgnBookNeeds(tournament->spec())) {
-        if (const auto problem = pgnBookProblem(need.path, need.depth, need.chess960); !problem.empty()) {
+        if (const auto problem = pgnBookProblem(need.path, need.depth, need.chess960, need.variations);
+            !problem.empty()) {
             return trf("Cannot resume the match: {}",
                        trf("The book of {} cannot be used: {}", need.participant, problem));
         }

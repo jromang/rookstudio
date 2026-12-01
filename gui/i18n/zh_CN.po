@@ -3920,6 +3920,12 @@ msgstr "每轮让得分相近的引擎配对，同一对手不会相遇两次；
 msgid "Each sentence read against these figures and facts. A false sentence would have given way to the templates', and the cursor would say why."
 msgstr "每个句子都对照这些数据和事实审读。错误的句子会被换成模板的句子，悬停时会说明原因。"
 
+msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others."
+msgstr "开局库对局中的每个变化也成为一个开局：先是变化之前的着法，然后是变化自己的着法，排在该对局主线之后。不勾选时，每局对局只下主线。写成同一局对局变化的候选着法，每一步都会和其他各步下得一样多。"
+
+msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others. The participants' own PGN books count the moves of their variations too, as those of their games."
+msgstr "开局库对局中的每个变化也成为一个开局：先是变化之前的着法，然后是变化自己的着法，排在该对局主线之后。不勾选时，每局对局只下主线。写成同一局对局变化的候选着法，每一步都会和其他各步下得一样多。参赛者的专属 PGN 开局库也会计入其变化中的着法，与对局中的着法一样。"
+
 msgid "Easier"
 msgstr "更容易"
 
@@ -5549,6 +5555,10 @@ msgstr "已在名字表中。"
 
 msgid "In the theory ›"
 msgstr "已在理论中 ›"
+
+msgid "In {} game. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
+msgid_plural "In {} games. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
+msgstr[0] "分布在 {} 局对局中。每局对局只下主线：勾选“变化作为独立的开局”，每个变化也会作为一个开局来下。"
 
 msgid "In {} moves at most"
 msgstr "最多 {} 步内"
@@ -8802,6 +8812,9 @@ msgstr "一个文件包含全部内容：无需互联网即可打开，手机上
 msgid "One game"
 msgstr "单局"
 
+msgid "One game at a time: its two engines think in turn, so each may use every hardware thread. Beyond the {} physical cores, the hyperthreads add little speed; both engines get the same."
+msgstr "一次只下一局：它的两个引擎轮流思考，因此每个引擎都可以使用全部硬件线程。超出 {} 个物理核心之后，超线程带来的速度提升很少；两个引擎得到的是一样的。"
+
 msgid "One game per core chosen ({}): the program and the system keep the other cores."
 msgstr "每个所选核心一局（{}）：其余核心留给本程序和系统。"
 
@@ -9486,11 +9499,17 @@ msgstr "在棋盘上走出，或输入后按 Enter。提问期间，开局树、
 msgid "Play it on the board, or type it. Nothing is shown before your answer; Space: “I don't know”."
 msgstr "在棋盘上走出，或输入着法。作答之前什么都不显示；空格键：“我不知道”。"
 
+msgid "Play its variations"
+msgstr "下它的变化"
+
 msgid "Play on Lichess"
 msgstr "在 Lichess 上下棋"
 
 msgid "Play on the board, or type the move and press Enter."
 msgstr "在棋盘上走出，或输入着法后按 Enter。"
+
+msgid "Play one game at a time"
+msgstr "一次只下一局"
 
 msgid "Play the pair again from another opening"
 msgstr "用另一个开局重下这一对"
@@ -9845,8 +9864,8 @@ msgstr "把选中的参赛者放入 B 队。"
 msgid "Puts an engine of the library on this machine's list: then give its path there, or copy it there."
 msgstr "将引擎库中的一个引擎加入此机器的列表：然后填写它在那台机器上的路径，或将其复制过去。"
 
-msgid "Puts it in the Openings of the New tournament page, with its plies, and Chess960 for a book of Chess960 positions."
-msgstr "将其放入“新建锦标赛”页面的“开局”中，连同其半回合数；若为 Chess960 局面的开局库，则同时启用 Chess960。"
+msgid "Puts it in the Openings of the New tournament page, with its plies, its variations as lines of their own if ticked, and Chess960 for a book of Chess960 positions."
+msgstr "把它放入新建锦标赛页面的开局中，带上它的半回合数、如果勾选了也带上变化作为独立的开局，Chess960 局面的开局库会同时开启 Chess960。"
 
 msgid "Puts this card away for good; the quick start stays in the guide."
 msgstr "永久隐藏此卡片；快速入门仍在指南中。"
@@ -14780,6 +14799,12 @@ msgstr "该锦标赛正显示在另一个窗口中。"
 msgid "This tournament was started without \"Restart an engine that crashes\" (setup, PGN and misc): ending a game stops the engine on move, which would stop the tournament. Set the result once the game is over, in the Games tab."
 msgstr "此赛事启动时未开启“重启崩溃的引擎”（设置，PGN 及其他）：结束对局会停止轮到走子的引擎，这会使赛事停止。请在对局结束后，在“对局”标签页设定结果。"
 
+msgid "This tournament's Openings: Variations as lines of their own, each variation an opening of its own after its game's main line."
+msgstr "本锦标赛的开局：变化作为独立的开局，每个变化都在其对局主线之后作为一个独立的开局。"
+
+msgid "This tournament: Concurrency set to 1. The engines keep their {} threads, and the games are played one after the other, each engine thinking in turn on every hardware thread."
+msgstr "本锦标赛：并发设为 1。引擎保留各自的 {} 个线程，对局一局接一局地进行，每个引擎轮到时使用全部硬件线程思考。"
+
 msgid "This tournament: its Run on, in Concurrency."
 msgstr "本锦标赛：其“运行于”，位于“并发”中。"
 
@@ -15340,6 +15365,9 @@ msgstr "已添加变化 · Ctrl+Z 撤回 · Alt+↑ 设为主线"
 
 msgid "Variation moved up · Ctrl+Z undoes it"
 msgstr "变化已上移 · Ctrl+Z 撤销"
+
+msgid "Variations as lines of their own"
+msgstr "变化作为独立的开局"
 
 msgid "Variations follow a click; the arrows and squares show at their move; ← and → on the keyboard."
 msgstr "单击即可进入变化；箭头和格子标记显示在相应着法处；也可用键盘的 ← 和 →。"
@@ -18206,6 +18234,9 @@ msgstr[0] "专属开局库 {}，{} 个半回合"
 msgid "own books off"
 msgstr "关闭自带开局库"
 
+msgid "own books with their variations"
+msgstr "专属开局库含变化"
+
 msgid "own books: {}"
 msgstr "专属开局库：{}"
 
@@ -19169,6 +19200,12 @@ msgstr "对手思考时占用一个核心的 {:.0f} %"
 
 msgid "uses {:.1f} cores while it thinks, with {} thread(s)"
 msgstr "思考时占用 {:.1f} 个核心，使用 {} 个线程"
+
+msgid "variations as lines"
+msgstr "变化作为开局"
+
+msgid "variations not played"
+msgstr "未下的变化"
 
 msgid "voided"
 msgstr "已作废"
@@ -21217,6 +21254,10 @@ msgstr[0] "{} 个变化"
 msgid "{} variation colour"
 msgid_plural "{} variation colours"
 msgstr[0] "{} 个变化颜色"
+
+msgid "{} variation of the book is not played (in {} of its games): only the main line of each game is."
+msgid_plural "{} variations of the book are not played (in {} of its games): only the main line of each game is."
+msgstr[0] "开局库中有 {} 个变化不会被下（涉及 {} 局对局）：每局对局只下主线。"
 
 msgid "{} views: {}; {} shown first, Ctrl+1 to Ctrl+{}."
 msgstr "{} 个视图：{}；首先显示 {}，Ctrl+1 至 Ctrl+{} 切换。"

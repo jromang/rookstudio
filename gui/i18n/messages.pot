@@ -3947,6 +3947,12 @@ msgstr ""
 msgid "Each sentence read against these figures and facts. A false sentence would have given way to the templates', and the cursor would say why."
 msgstr ""
 
+msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others."
+msgstr ""
+
+msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others. The participants' own PGN books count the moves of their variations too, as those of their games."
+msgstr ""
+
 msgid "Easier"
 msgstr ""
 
@@ -5589,6 +5595,11 @@ msgstr ""
 
 msgid "In the theory ›"
 msgstr ""
+
+msgid "In {} game. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
+msgid_plural "In {} games. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "In {} moves at most"
 msgstr ""
@@ -8857,6 +8868,9 @@ msgstr ""
 msgid "One game"
 msgstr ""
 
+msgid "One game at a time: its two engines think in turn, so each may use every hardware thread. Beyond the {} physical cores, the hyperthreads add little speed; both engines get the same."
+msgstr ""
+
 msgid "One game per core chosen ({}): the program and the system keep the other cores."
 msgstr ""
 
@@ -9544,10 +9558,16 @@ msgstr ""
 msgid "Play it on the board, or type it. Nothing is shown before your answer; Space: “I don't know”."
 msgstr ""
 
+msgid "Play its variations"
+msgstr ""
+
 msgid "Play on Lichess"
 msgstr ""
 
 msgid "Play on the board, or type the move and press Enter."
+msgstr ""
+
+msgid "Play one game at a time"
 msgstr ""
 
 msgid "Play the pair again from another opening"
@@ -9905,7 +9925,7 @@ msgstr ""
 msgid "Puts an engine of the library on this machine's list: then give its path there, or copy it there."
 msgstr ""
 
-msgid "Puts it in the Openings of the New tournament page, with its plies, and Chess960 for a book of Chess960 positions."
+msgid "Puts it in the Openings of the New tournament page, with its plies, its variations as lines of their own if ticked, and Chess960 for a book of Chess960 positions."
 msgstr ""
 
 msgid "Puts this card away for good; the quick start stays in the guide."
@@ -14891,6 +14911,12 @@ msgstr ""
 msgid "This tournament was started without \"Restart an engine that crashes\" (setup, PGN and misc): ending a game stops the engine on move, which would stop the tournament. Set the result once the game is over, in the Games tab."
 msgstr ""
 
+msgid "This tournament's Openings: Variations as lines of their own, each variation an opening of its own after its game's main line."
+msgstr ""
+
+msgid "This tournament: Concurrency set to 1. The engines keep their {} threads, and the games are played one after the other, each engine thinking in turn on every hardware thread."
+msgstr ""
+
 msgid "This tournament: its Run on, in Concurrency."
 msgstr ""
 
@@ -15453,6 +15479,9 @@ msgid "Variation added · Ctrl+Z takes it away · Alt+↑ makes it the main line
 msgstr ""
 
 msgid "Variation moved up · Ctrl+Z undoes it"
+msgstr ""
+
+msgid "Variations as lines of their own"
 msgstr ""
 
 msgid "Variations follow a click; the arrows and squares show at their move; ← and → on the keyboard."
@@ -18353,6 +18382,9 @@ msgstr[1] ""
 msgid "own books off"
 msgstr ""
 
+msgid "own books with their variations"
+msgstr ""
+
 msgid "own books: {}"
 msgstr ""
 
@@ -19328,6 +19360,12 @@ msgid "uses {:.0f} % of a core while its opponent thinks"
 msgstr ""
 
 msgid "uses {:.1f} cores while it thinks, with {} thread(s)"
+msgstr ""
+
+msgid "variations as lines"
+msgstr ""
+
+msgid "variations not played"
 msgstr ""
 
 msgid "voided"
@@ -21599,6 +21637,11 @@ msgstr[1] ""
 
 msgid "{} variation colour"
 msgid_plural "{} variation colours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} variation of the book is not played (in {} of its games): only the main line of each game is."
+msgid_plural "{} variations of the book are not played (in {} of its games): only the main line of each game is."
 msgstr[0] ""
 msgstr[1] ""
 

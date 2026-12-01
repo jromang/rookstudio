@@ -860,16 +860,16 @@ La paleta de comandos tiene *Ofrecer … a lichess.org…* en la página Motores
 *Reanudar el servicio de … en lichess.org*.
 
 ## Libros
-<!-- en: books 4cf13005 -->
+<!-- en: books 2043b6fe -->
 
 **Añadir…** registra un libro de aperturas (EPD, PGN o Polyglot `.bin`) con un nombre y una descripción; para un
-libro PGN, el número de medias jugadas que se conservan; para un libro Polyglot, la profundidad hasta la que se siguen
-sus líneas. La sección *Aperturas* de la configuración ofrece entonces los libros de la biblioteca por su nombre, con
+libro PGN, el número de medias jugadas que se conservan y *Variantes como líneas propias* (consulta
+[Aperturas](#aperturas)); para un libro Polyglot, la profundidad hasta la que se siguen sus líneas. La sección *Aperturas* de la configuración ofrece entonces los libros de la biblioteca por su nombre, con
 su número de aperturas (aún se puede elegir cualquier otro archivo). *Quitar* saca un libro de la biblioteca y deja
 el archivo intacto.
 
 ### Comprobar un libro
-<!-- en: checking-a-book 96eee229 -->
+<!-- en: checking-a-book 8d3b230e -->
 
 El libro elegido se lee en segundo plano, con los lectores propios de fastchess (así que sus aperturas son
 exactamente las que juega un torneo), y se comprueba:
@@ -886,11 +886,14 @@ formada de otro modo, un rey que podría ser capturado, una partida PGN cuya eti
 por libro; aquí se cuentan como posiciones ilegales. Una partida PGN cuyas jugadas dejan de poder analizarse (una
 jugada mal formada o ambigua) conserva las jugadas anteriores. Las líneas de un libro PGN que empiezan por `%` (líneas
 de escape, que el estándar PGN convierte en comentarios; los libros AVT tienen algunas) se ignoran, también en los
-torneos, y la página Libros las cuenta (*líneas que empiezan por %, ignoradas*).
+torneos, y la página Libros las cuenta (*líneas que empiezan por %, ignoradas*). Un libro PGN leído sin sus variantes
+cuenta las que un torneo no jugaría (*variantes no jugadas*, y en cuántas partidas); con *Variantes como líneas
+propias*, forman parte de sus aperturas y se comprueban como las demás.
 
 Sus aperturas se listan debajo, todas o solo las que tienen algún problema, y se pueden buscar por parte de una FEN
 o por jugadas (un libro PGN muestra sus jugadas en SAN); un clic muestra la posición en un tablero. *Usarlo en el
-próximo torneo* lo pone en la configuración (con Chess960 para un libro Chess960). *Guardar una copia limpia…*
+próximo torneo* lo pone en la configuración (con sus variantes como líneas propias si está marcado, y Chess960 para un
+libro Chess960). *Guardar una copia limpia…*
 escribe un libro EPD sin las posiciones ilegales, los duplicados ni las partidas terminadas (ni, si está marcado, las
 posiciones con los colores invertidos), y lo añade a la biblioteca. *Ejecutar como suite de tests…* abre un libro EPD
 en **Suites**.
@@ -3292,7 +3295,7 @@ biblioteca](#los-participantes-y-la-biblioteca) funcionan ahí. **Iniciar** crea
 cola** lo guarda para más tarde (consulta [Cola y relanzamiento](#cola-y-relanzamiento)).
 
 ### El resumen y sus comprobaciones
-<!-- en: the-summary-and-its-checks 5609344a -->
+<!-- en: the-summary-and-its-checks d0557940 -->
 
 El resumen indica la memoria que pueden ocupar las tablas hash: dos procesos de motor por cada partida jugada a la
 vez, y los motores que esperan su siguiente partida, cada uno con su `Hash`. Por encima de la memoria libre avisa (el
@@ -3310,11 +3313,13 @@ las mismas soluciones):
 - un programa o una carpeta de trabajo no encontrados: *Abrir el motor* (su ficha en la página Motores),
   *Localizar…*; un libro de aperturas no encontrado: *Localizar…*;
 - un motor cuyos propios `Threads` (su ajuste, o si no su valor por defecto: algunos motores toman todos los núcleos)
-  superan la mitad de los hilos de hardware, o los hilos que le tocan a cada partida con las partidas jugadas a la vez
-  (los núcleos físicos con un reloj): *Bajar Threads a N* fija la opción del motor en la biblioteca, *Abrir el
-  motor*. Unos `Threads` dados por la configuración por encima de lo que tiene la máquina reciben *Bajar Threads*
-  donde se dan (la celda del participante, los ajustes comunes). La lista de participantes marca un motor así con un
-  *!*, y los motores del match se señalan debajo de ellos;
+  superan los hilos que le tocan a cada partida con las partidas jugadas a la vez (los núcleos físicos con un reloj y
+  varias partidas a la vez; todos los hilos de hardware para una partida sola, cuyos dos motores piensan por turnos), o
+  la mitad de los hilos de hardware cuando se juegan varias partidas a la vez: *Bajar Threads a N* fija la opción del
+  motor en la biblioteca, *Abrir el motor*. Unos `Threads` dados por la configuración por encima de lo que tiene la
+  máquina reciben *Bajar Threads* donde se dan (la celda del participante, los ajustes comunes). Cuando una partida a
+  la vez los cabría, *Jugar una partida a la vez* pone en cambio la concurrencia a 1, y los motores conservan sus
+  hilos. La lista de participantes marca un motor así con un *!*, y los motores del match se señalan debajo de ellos;
 - un valor de opción que un motor rechaza (fuera de su rango, que no está entre sus valores posibles, una opción que
   ya no tiene): fastchess no lo envía, y el motor juega con su valor por defecto;
 - las tablas Syzygy que usa el torneo: las carpetas de la adjudicación y aquello a lo que apunta el `SyzygyPath` de
@@ -3491,7 +3496,7 @@ por tiempo; un tiempo fijo por jugada (`go movetime`, con el mismo margen); un n
 profundidad fija en medias jugadas (`go depth`), con la que ningún motor puede perder por tiempo.
 
 ### Concurrencia
-<!-- en: concurrency ca1929dc -->
+<!-- en: concurrency 2a1855c3 -->
 
 El número de partidas jugadas a la vez. En modo automático se mide al iniciar:
 
@@ -3516,10 +3521,12 @@ La fila y la línea bajo el campo dicen qué regla eligió el número. *Afinidad
 macOS, que no la tiene) fija cada partida a un procesador, entre los núcleos elegidos, compartido por sus dos motores ya
 que nunca piensan a la vez. fastchess solo la admite para motores de un solo hilo, así que se desactiva automáticamente
 cuando un motor tiene `Threads` > 1. Aparece un aviso cuando concurrencia × hilos supera los hilos de hardware (o, con
-reloj, los núcleos físicos). *Jugar en* elige la máquina en la que se juega el torneo (consulta [Un torneo en una
-máquina](#un-torneo-en-una-máquina)).
+reloj y varias partidas a la vez, los núcleos físicos). Una partida sola puede usar todos los hilos de hardware: sus dos
+motores piensan por turnos y no frenan ninguna otra partida, así que la línea bajo el campo solo dice que más allá de los
+núcleos físicos el hyperthreading añade poca velocidad. *Jugar en* elige la máquina en la que se juega el torneo
+(consulta [Un torneo en una máquina](#un-torneo-en-una-máquina)).
 ### Aperturas
-<!-- en: openings 19256fe4 -->
+<!-- en: openings 0592eef6 -->
 
 Un libro EPD, PGN o Polyglot (`.bin`) (una suite de aperturas), orden aleatorio o secuencial, el número de medias
 jugadas que se conservan de un libro PGN, el índice de inicio y la semilla aleatoria (0 = un orden nuevo para cada
@@ -3541,6 +3548,18 @@ jugadas raras); entre medias, −50 eleva los pesos al cuadrado y 50 toma sus ra
 jugadas de los libros propios de los participantes, y se muestra para ellos incluso con un libro EPD o PGN; el resumen
 lo indica, y la línea bajo las copias de la clasificación da el libro con su profundidad y, para un libro Polyglot,
 esta aleatoriedad.
+
+*Variantes como líneas propias* (un libro PGN; desactivado por defecto) hace también de cada variante de sus partidas
+una apertura: las jugadas anteriores a ella, luego las suyas hasta su final, después de la línea principal de la
+partida, variantes anidadas incluidas; una línea que las medias jugadas reducen a otra ya dada por su partida aparece
+una sola vez. Sin ello, solo se juega la línea principal de cada partida, y el resumen dice cuántas variantes no se
+juegan, con *Jugar sus variantes*. Las líneas se escriben una vez en `<book>-lines.pgn` en la carpeta del torneo,
+cortadas en las medias jugadas, y se juegan como cualquier libro PGN, que la línea bajo la clasificación nombra con sus
+variantes. Para probar varias jugadas en una posición, escríbelas como variantes de una sola partida
+(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), desmarca *Orden aleatorio*, y cada una se juega tantas veces
+como las demás, en el orden del libro, dos veces cada una con los colores invertidos; la pestaña *Aperturas* da luego
+los resultados de cada una. Los libros PGN propios de los participantes cuentan también con ella las jugadas de sus
+variantes, como las de sus partidas (cada jugada una vez por partida); se muestra para ellos incluso sin libro PGN.
 
 En un todos contra todos, un gauntlet, un suizo o un encuentro por equipos, *La misma apertura para todos los pares de
 una ronda* da a todos los pares de partidas de una ronda la misma apertura (tablero a tablero, un ciclo es una ronda:
@@ -3599,7 +3618,7 @@ tablas Syzygy.
   registro.
 
 ### Consejos para los ajustes
-<!-- en: tips-for-the-settings 62afdb4d -->
+<!-- en: tips-for-the-settings bdbfc7b7 -->
 
 - **Comparar dos versiones de un motor**: un SPRT, mejora [0, 3] para un cambio que pretende ganar fuerza, no
   regresión [-5, 0] para una simplificación o una limpieza de código. Primero un ritmo de juego corto (10+0.1), luego
@@ -3609,7 +3628,9 @@ tablas Syzygy.
   se ralenticen unos a otros, y los resultados se desvían; con nodos o una profundidad por jugada, pueden jugar todos
   los hilos de hardware.
 - **Threads**: 1 por motor para probar; muchas partidas de un hilo cada una dan más resultados por hora que pocas
-  partidas de muchos hilos. Da a todos los motores los mismos `Threads` y `Hash` en *Ajustes de los motores*.
+  partidas de muchos hilos. Da a todos los motores los mismos `Threads` y `Hash` en *Ajustes de los motores*. Para ver
+  cómo juegan dos motores una posición con toda la máquina, dales todos los hilos de hardware y pon *Concurrencia* a 1:
+  nunca piensan en el tiempo del rival, así que piensan por turnos.
 - **Hash**: lo suficiente para el ritmo de juego (de 16 a 64 MB a 10+0.1, 256 MB a 40/15 y ritmos más largos); el
   resumen avisa cuando el hash de las partidas ya no cabe en la memoria.
 - **Adjudicación**: el perfil estándar ahorra tiempo en torneos largos sin cambiar mucho los resultados; desactívala
@@ -4714,7 +4735,7 @@ rookstudio --version
   `UCI_Chess960` (UCI) o la variante `fischerandom` (WinBoard); el resumen nombra los que no la tienen.
 
 ### Partidas perdidas o que parecen erróneas
-<!-- en: games-are-lost-or-look-wrong f8a7cc97 -->
+<!-- en: games-are-lost-or-look-wrong 0a9cef29 -->
 
 - **Un motor pierde por tiempo al principio de sus partidas.** Lo más frecuente es que esté mal configurado, no que
   juegue mal: demasiados hilos para los núcleos que tienen las partidas, un hash demasiado grande para reservarlo a
@@ -4722,7 +4743,8 @@ rookstudio --version
   motor en cada partida*, aumenta *Tiempo de arranque*; la tarjeta *Fiabilidad* y la columna *TF* de la vista general
   muestran las pérdidas por tiempo.
 - **Los motores parecen más lentos de lo que deberían.** Demasiadas partidas a la vez: deja *Concurrencia* en
-  automático, y mantén concurrencia × hilos dentro de los núcleos físicos. *Uso del procesador* en la vista general
+  automático, y mantén concurrencia × hilos dentro de los núcleos físicos (una partida sola puede tomar todos los hilos
+  de hardware). *Uso del procesador* en la vista general
   nombra a un motor que usa más núcleos que sus `Threads`, o que piensa durante el tiempo de su rival.
 - **El resumen avisa de que la memoria no será suficiente.** Las tablas hash de las partidas no cabrían en la memoria
   libre: baja el `Hash` (en *Ajustes de los motores*, o el del motor que nombra) o la concurrencia.

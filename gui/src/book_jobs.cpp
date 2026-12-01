@@ -8,8 +8,8 @@ namespace fcg {
 
 namespace fs = std::filesystem;
 
-PgnBookJobs::Status PgnBookJobs::want(const std::string& pgn, int depth, bool chess960) {
-    const Key key{pgn, tour::pgnBookPlies(depth), chess960};
+PgnBookJobs::Status PgnBookJobs::want(const std::string& pgn, int depth, bool chess960, bool variations) {
+    const Key key{pgn, tour::pgnBookPlies(depth), chess960, variations};
     auto& book = books_[key];
     book.asked = frame_;
 
@@ -29,7 +29,7 @@ PgnBookJobs::Status PgnBookJobs::want(const std::string& pgn, int depth, bool ch
         book.size   = size;
         book.time   = time;
         book.status = {};
-        if (const auto cached = tour::cachedPgnBook(pgn, key.plies, chess960)) {
+        if (const auto cached = tour::cachedPgnBook(pgn, key.plies, chess960, variations)) {
             book.status.state = Status::State::Ready;
             book.status.stats = cached->stats;
         }
@@ -43,8 +43,8 @@ PgnBookJobs::Status PgnBookJobs::want(const std::string& pgn, int depth, bool ch
     return book.status;
 }
 
-void PgnBookJobs::retry(const std::string& pgn, int depth, bool chess960) {
-    const auto it = books_.find(Key{pgn, tour::pgnBookPlies(depth), chess960});
+void PgnBookJobs::retry(const std::string& pgn, int depth, bool chess960, bool variations) {
+    const auto it = books_.find(Key{pgn, tour::pgnBookPlies(depth), chess960, variations});
     if (it != books_.end() && it->second.status.state == Status::State::Failed) it->second.known = false;
 }
 
@@ -86,7 +86,7 @@ std::vector<PgnBookJobs::Ended> PgnBookJobs::poll() {
         for (const auto& [key, book] : books_) {
             if (book.asked < frame_ || !book.known || book.status.state != Status::State::Queued) continue;
             auto& job = job_.start([key](TaskState<Converting>& converting) {
-                return tour::preparePgnBook(key.pgn, key.plies, key.chess960, [&](double share) {
+                return tour::preparePgnBook(key.pgn, key.plies, key.chess960, key.variations, [&](double share) {
                     converting.progress = share;
                     return !converting.cancel;
                 });

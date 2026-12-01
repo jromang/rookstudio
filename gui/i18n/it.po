@@ -3947,6 +3947,12 @@ msgstr "Ogni turno abbina motori con punteggi simili, mai due volte gli stessi; 
 msgid "Each sentence read against these figures and facts. A false sentence would have given way to the templates', and the cursor would say why."
 msgstr "Ogni frase letta confrontandola con questi numeri e fatti. Una frase falsa avrebbe lasciato il posto a quella predefinita, e il cursore direbbe il perché."
 
+msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others."
+msgstr "Ogni variante delle partite del libro è anche un'apertura: le mosse prima di essa, poi le sue, dopo la linea principale della partita. Senza, viene giocata solo la linea principale di ogni partita. Le mosse candidate scritte come varianti di una sola partita vengono giocate ognuna tanto quanto le altre."
+
+msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others. The participants' own PGN books count the moves of their variations too, as those of their games."
+msgstr "Ogni variante delle partite del libro è anche un'apertura: le mosse prima di essa, poi le sue, dopo la linea principale della partita. Senza, viene giocata solo la linea principale di ogni partita. Le mosse candidate scritte come varianti di una sola partita vengono giocate ognuna tanto quanto le altre. Anche i libri PGN propri dei partecipanti contano le mosse delle loro varianti, come quelle delle loro partite."
+
 msgid "Easier"
 msgstr "Più facile"
 
@@ -5589,6 +5595,11 @@ msgstr "Già nella tabella dei nomi."
 
 msgid "In the theory ›"
 msgstr "Nella teoria ›"
+
+msgid "In {} game. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
+msgid_plural "In {} games. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
+msgstr[0] "In {} partita. Viene giocata solo la linea principale di ogni partita: spunta Varianti come linee a sé per giocare anche ogni variante come un'apertura."
+msgstr[1] "In {} partite. Viene giocata solo la linea principale di ogni partita: spunta Varianti come linee a sé per giocare anche ogni variante come un'apertura."
 
 msgid "In {} moves at most"
 msgstr "In {} mosse al massimo"
@@ -8857,6 +8868,9 @@ msgstr "Un solo file con tutto dentro: si apre senza Internet, anche su un telef
 msgid "One game"
 msgstr "Una partita"
 
+msgid "One game at a time: its two engines think in turn, so each may use every hardware thread. Beyond the {} physical cores, the hyperthreads add little speed; both engines get the same."
+msgstr "Una partita alla volta: i suoi due motori pensano a turno, quindi ognuno può usare tutti i thread hardware. Oltre i {} core fisici, l'hyperthreading aggiunge poca velocità; entrambi i motori ricevono lo stesso."
+
 msgid "One game per core chosen ({}): the program and the system keep the other cores."
 msgstr "Una partita per core scelto ({}): il programma e il sistema tengono gli altri core."
 
@@ -9544,11 +9558,17 @@ msgstr "Giocala sulla scacchiera, o digitala e premi Invio. L'albero, il motore 
 msgid "Play it on the board, or type it. Nothing is shown before your answer; Space: “I don't know”."
 msgstr "Giocala sulla scacchiera, o digitala. Niente viene mostrato prima della tua risposta; Spazio: «Non lo so»."
 
+msgid "Play its variations"
+msgstr "Gioca le sue varianti"
+
 msgid "Play on Lichess"
 msgstr "Gioca su Lichess"
 
 msgid "Play on the board, or type the move and press Enter."
 msgstr "Gioca sulla scacchiera, o digita la mossa e premi Invio."
+
+msgid "Play one game at a time"
+msgstr "Gioca una partita alla volta"
 
 msgid "Play the pair again from another opening"
 msgstr "Rigiocare la coppia da un'altra apertura"
@@ -9905,8 +9925,8 @@ msgstr "Metti i partecipanti selezionati nella squadra B."
 msgid "Puts an engine of the library on this machine's list: then give its path there, or copy it there."
 msgstr "Mette un motore della libreria nella lista di questa macchina: poi indica il suo percorso lì, o copialo lì."
 
-msgid "Puts it in the Openings of the New tournament page, with its plies, and Chess960 for a book of Chess960 positions."
-msgstr "Lo mette nelle Aperture della pagina Nuovo torneo, con le sue semimosse, e Chess960 per un libro di posizioni Chess960."
+msgid "Puts it in the Openings of the New tournament page, with its plies, its variations as lines of their own if ticked, and Chess960 for a book of Chess960 positions."
+msgstr "Lo mette nelle Aperture della pagina Nuovo torneo, con le sue semimosse, le sue varianti come linee a sé se spuntato, e Chess960 per un libro di posizioni Chess960."
 
 msgid "Puts this card away for good; the quick start stays in the guide."
 msgstr "Toglie questa scheda per sempre; l'avvio rapido resta nella guida."
@@ -14891,6 +14911,12 @@ msgstr "Questo torneo è mostrato in un'altra finestra."
 msgid "This tournament was started without \"Restart an engine that crashes\" (setup, PGN and misc): ending a game stops the engine on move, which would stop the tournament. Set the result once the game is over, in the Games tab."
 msgstr "Questo torneo è stato avviato senza «Riavvia un motore che va in crash» (preparazione, PGN e varie): terminare una partita ferma il motore al tratto, il che fermerebbe il torneo. Fissa il risultato quando la partita è finita, nella scheda Partite."
 
+msgid "This tournament's Openings: Variations as lines of their own, each variation an opening of its own after its game's main line."
+msgstr "Le Aperture di questo torneo: Varianti come linee a sé, ogni variante un'apertura a sé dopo la linea principale della sua partita."
+
+msgid "This tournament: Concurrency set to 1. The engines keep their {} threads, and the games are played one after the other, each engine thinking in turn on every hardware thread."
+msgstr "Questo torneo: Parallelismo a 1. I motori tengono i loro {} thread, e le partite si giocano una dopo l'altra, ogni motore che pensa a turno su tutti i thread hardware."
+
 msgid "This tournament: its Run on, in Concurrency."
 msgstr "Questo torneo: il suo «Gioca su», in Parallelismo."
 
@@ -15454,6 +15480,9 @@ msgstr "Variante aggiunta · Ctrl+Z la toglie · Alt+↑ la rende linea principa
 
 msgid "Variation moved up · Ctrl+Z undoes it"
 msgstr "Variante promossa di un livello · Ctrl+Z annulla"
+
+msgid "Variations as lines of their own"
+msgstr "Varianti come linee a sé"
 
 msgid "Variations follow a click; the arrows and squares show at their move; ← and → on the keyboard."
 msgstr "Le varianti seguono un clic; le frecce e le case compaiono alla loro mossa; ← e → sulla tastiera."
@@ -18353,6 +18382,9 @@ msgstr[1] "libro proprio {}, {} semimosse"
 msgid "own books off"
 msgstr "libri propri disattivati"
 
+msgid "own books with their variations"
+msgstr "libri propri con le loro varianti"
+
 msgid "own books: {}"
 msgstr "libri propri: {}"
 
@@ -19329,6 +19361,12 @@ msgstr "usa il {:.0f} % di un core mentre pensa l'avversario"
 
 msgid "uses {:.1f} cores while it thinks, with {} thread(s)"
 msgstr "usa {:.1f} core mentre pensa, con {} thread"
+
+msgid "variations as lines"
+msgstr "varianti come linee"
+
+msgid "variations not played"
+msgstr "varianti non giocate"
 
 msgid "voided"
 msgstr "annullata"
@@ -21601,6 +21639,11 @@ msgid "{} variation colour"
 msgid_plural "{} variation colours"
 msgstr[0] "{} colore di variante"
 msgstr[1] "{} colori di varianti"
+
+msgid "{} variation of the book is not played (in {} of its games): only the main line of each game is."
+msgid_plural "{} variations of the book are not played (in {} of its games): only the main line of each game is."
+msgstr[0] "{} variante del libro non viene giocata (partite interessate: {}): solo la linea principale di ogni partita."
+msgstr[1] "{} varianti del libro non vengono giocate (partite interessate: {}): solo la linea principale di ogni partita."
 
 msgid "{} views: {}; {} shown first, Ctrl+1 to Ctrl+{}."
 msgstr "{} viste: {}; {} mostrata per prima, da Ctrl+1 a Ctrl+{}."

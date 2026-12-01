@@ -261,8 +261,9 @@ search, its moves and its graph](docs/screenshots/live.png)
   engine or several, and a review of each side's accuracy and key moments. A game between two engines, or between you
   and an engine, from any position.
 - Opening books: EPD, PGN and Polyglot, checked for illegal, duplicate, mirrored and finished positions, browsed on a
-  board, cleaned; CTG books read, and copied as Polyglot for the engines; Chess324 books, Polyglot books built from PGN
-  files, books of Lichess's named openings or of its evaluated positions; results by opening after a tournament.
+  board, cleaned; a PGN book's variations played as lines of their own, candidate moves each as often as the others;
+  CTG books read, and copied as Polyglot for the engines; Chess324 books, Polyglot books built from PGN files, books of
+  Lichess's named openings or of its evaluated positions; results by opening after a tournament.
 - Test suites (STS, WAC, ERET…): several engines on the positions of an EPD file, as a grid with the time to solution,
   saved to compare versions.
 

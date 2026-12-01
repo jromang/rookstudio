@@ -160,7 +160,8 @@ std::string skippedText(uint64_t skipped) {
 
 void App::pollOwnBooks() {
     // The setup's PGN books, prepared as soon as they are chosen or loaded (a template, the queue).
-    for (const auto& need : pgnBookNeeds(setup_)) (void)pgn_books_.want(need.path, need.depth, need.chess960);
+    for (const auto& need : pgnBookNeeds(setup_))
+        (void)pgn_books_.want(need.path, need.depth, need.chess960, need.variations);
     for (const auto& ended : pgn_books_.poll()) {
         const auto name = std::filesystem::path(ended.pgn).filename().string();
         if (ended.status.state == BookState::Failed) {
@@ -199,7 +200,7 @@ bool App::ownBookButton(const char* id, OwnBook& book, float width, bool* again,
     const bool pgn = !book.empty() && tour::isPgnBook(book.path);
     PgnBookJobs::Status status;
     status.state = BookState::Ready;
-    if (pgn) status = pgn_books_.want(book.path, book.depth, setup_.chess960);
+    if (pgn) status = pgn_books_.want(book.path, book.depth, setup_.chess960, setup_.book_variations);
     const bool preparing = status.state == BookState::Preparing || status.state == BookState::Queued;
 
     // A book icon, then the book's name and depth, cut to the button.
@@ -304,13 +305,14 @@ bool App::ownBookButton(const char* id, OwnBook& book, float width, bool* again,
         if (pgn) {
             // The PGN book being turned into a Polyglot book, or what that found. Asked again: the depth may have
             // changed above.
-            const auto now = pgn_books_.want(book.path, book.depth, setup_.chess960);
+            const auto now = pgn_books_.want(book.path, book.depth, setup_.chess960, setup_.book_variations);
             if (now.state == BookState::Preparing || now.state == BookState::Queued) {
                 ImGui::ProgressBar(static_cast<float>(now.progress), ImVec2(px(260), 0),
                                    trf("Preparing the book… {} %", percent(now.progress)).c_str());
             } else if (now.state == BookState::Failed) {
                 warn(trf("This book cannot play for an engine: {}", now.error));
-                if (ImGui::Button(TR("Try again"))) pgn_books_.retry(book.path, book.depth, setup_.chess960);
+                if (ImGui::Button(TR("Try again")))
+                    pgn_books_.retry(book.path, book.depth, setup_.chess960, setup_.book_variations);
             } else {
                 ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + px(260));
                 ImGui::TextDisabled("%s", pgnBookStatsText(now.stats).c_str());
@@ -1214,11 +1216,20 @@ void App::setupConcurrency() {
         ImGui::TextColored(ImVec4(0.95f, 0.65f, 0.3f, 1), TR("%d games × %d threads > %d available threads."), value,
                            threads, threads_on);
         ImGui::PopTextWrapPos();
-    } else if (!fixed_nodes && value * threads > cores_on) {
+    } else if (!fixed_nodes && value > 1 && value * threads > cores_on) {
         ImGui::PushTextWrapPos(0);
         ImGui::TextColored(ImVec4(0.95f, 0.65f, 0.3f, 1),
                            TR("With a clock, %d games × %d threads exceed the %d physical cores."), value, threads,
                            cores_on);
+        ImGui::PopTextWrapPos();
+    } else if (!fixed_nodes && threads > cores_on) {
+        // A game alone: no other game to slow down, its engines think in turn (#152). Said, not warned.
+        ImGui::PushTextWrapPos(0);
+        ImGui::TextDisabled("%s", trf("One game at a time: its two engines think in turn, so each may use every "
+                                      "hardware thread. Beyond the {} physical cores, the hyperthreads add little "
+                                      "speed; both engines get the same.",
+                                      cores_on)
+                                      .c_str());
         ImGui::PopTextWrapPos();
     }
 
@@ -1249,8 +1260,9 @@ void App::setupOpenings() {
                     b.positions > 0 && !ctg ? trf("{}  ({} openings)", b.name, ui::formatCount(b.positions)) : b.name;
                 ImGui::BeginDisabled(ctg);
                 if (ImGui::Selectable(label.c_str(), b.path == setup_.book) && !ctg) {
-                    setup_.book       = b.path;
-                    setup_.book_plies = b.plies;
+                    setup_.book            = b.path;
+                    setup_.book_plies      = b.plies;
+                    setup_.book_variations = b.variations;
                     if (b.chess960) setup_.chess960 = true;
                     changed = true;
                 }
@@ -1308,6 +1320,17 @@ void App::setupOpenings() {
     if (!polyglot) {
         changed |= inputInt(TR("Plies (PGN)"), "##plies", setup_.book_plies, -1, 1000);
         ui::help(TR("For a PGN book: number of plies kept. -1 = all."));
+    }
+    // The participants' own PGN books count their variations with it too.
+    const bool own_pgn = std::any_of(people.begin(), people.end(),
+                                     [](const auto& p) { return !p.book.empty() && tour::isPgnBook(p.book.path); });
+    if (tour::isPgnBook(setup_.book) || own_pgn) {
+        changed |= ImGui::Checkbox(TR("Variations as lines of their own"), &setup_.book_variations);
+        ui::help(
+            TR("Each variation of the book's games is an opening too: the moves before it, then its own, after the "
+               "game's main line. Without it, only the main line of each game is played. Candidate moves written as "
+               "variations of one game are each played as often as the others. The participants' own PGN books count "
+               "the moves of their variations too, as those of their games."));
     }
     changed |= inputInt(TR("Start at"), "##book_start", setup_.book_start, 1, 100'000'000);
     if (setup_.format == TournamentFormat::RoundRobin || setup_.format == TournamentFormat::Gauntlet ||
@@ -1839,7 +1862,7 @@ void App::drawSetupSummary() {
         const bool found = std::filesystem::is_regular_file(book.path);
         if (found && tour::isPgnBook(book.path)) {
             // A PGN book: being turned into a Polyglot book, or what that found.
-            const auto status = pgn_books_.want(book.path, book.depth, setup_.chess960);
+            const auto status = pgn_books_.want(book.path, book.depth, setup_.chess960, setup_.book_variations);
             const auto text   = fmt::format("{}: {}", names_played[i], ownBookText(book));
             if (status.state == BookState::Failed) {
                 check(false, trf("{}: its book cannot be used: {}", names_played[i], status.error));

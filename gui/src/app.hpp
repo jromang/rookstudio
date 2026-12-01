@@ -111,6 +111,7 @@
 #include "topology.hpp"
 #include "twic.hpp"
 #include "ui.hpp"
+#include "variation_checks.hpp"
 #include "views.hpp"
 #include "visit.hpp"
 
@@ -3192,6 +3193,7 @@ class App {
     std::filesystem::path board_message_file_;
     std::string board_message_file_for_;
     TablebaseChecks tb_checks_;
+    VariationChecks variation_checks_;  // the setup's PGN book, its variations counted (#154)
     void drawTemplates();
     void setupEngines();
     void setupEngineOptions();  // the settings forced on every engine

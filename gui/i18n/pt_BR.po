@@ -1038,8 +1038,10 @@ msgstr "Cerca de {} partidas se a mudança valer elo0, {} se valer elo1."
 msgid "About {} more is needed for the rest. "
 msgstr "São necessários cerca de mais {} para o resto. "
 
-msgid "About {} with {} games at a time"
-msgstr "Cerca de {} com {} partidas simultâneas"
+msgid "About {} with {} game at a time"
+msgid_plural "About {} with {} games at a time"
+msgstr[0] "Cerca de {} com {} partida por vez"
+msgstr[1] "Cerca de {} com {} partidas por vez"
 
 msgid "About {} {}"
 msgstr "Cerca de {} {}"

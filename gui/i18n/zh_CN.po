@@ -1024,8 +1024,9 @@ msgstr "如果改动价值 elo0，约需 {} 局；如果价值 elo1，约需 {} 
 msgid "About {} more is needed for the rest. "
 msgstr "其余部分还需要约 {} 的空间。 "
 
-msgid "About {} with {} games at a time"
-msgstr "约 {}，同时进行 {} 局"
+msgid "About {} with {} game at a time"
+msgid_plural "About {} with {} games at a time"
+msgstr[0] "约 {}，同时进行 {} 局"
 
 msgid "About {} {}"
 msgstr "约 {} {}"

@@ -1038,8 +1038,10 @@ msgstr "Etwa {} Partien, wenn die Änderung elo0 wert ist, {}, wenn sie elo1 wer
 msgid "About {} more is needed for the rest. "
 msgstr "Für den Rest werden etwa {} mehr gebraucht. "
 
-msgid "About {} with {} games at a time"
-msgstr "Etwa {} mit {} Partien gleichzeitig"
+msgid "About {} with {} game at a time"
+msgid_plural "About {} with {} games at a time"
+msgstr[0] "Etwa {} mit {} Partie gleichzeitig"
+msgstr[1] "Etwa {} mit {} Partien gleichzeitig"
 
 msgid "About {} {}"
 msgstr "Etwa {} {}"

@@ -1038,8 +1038,10 @@ msgstr "Unas {} partidas si el cambio vale elo0, {} si vale elo1."
 msgid "About {} more is needed for the rest. "
 msgstr "Hacen falta unos {} más para el resto. "
 
-msgid "About {} with {} games at a time"
-msgstr "Unas {} con {} partidas a la vez"
+msgid "About {} with {} game at a time"
+msgid_plural "About {} with {} games at a time"
+msgstr[0] "Unas {} con {} partida a la vez"
+msgstr[1] "Unas {} con {} partidas a la vez"
 
 msgid "About {} {}"
 msgstr "Unas {} {}"

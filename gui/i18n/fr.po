@@ -1072,8 +1072,8 @@ msgstr[1] "D'après son fichier d'en-têtes (.cbh), sans ouvrir ses coups : {} e
 
 msgid "According to its index (.{}), without opening its moves: {} game"
 msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "D'après son index (.{}), sans ouvrir ses coups : {} partie"
+msgstr[1] "D'après son index (.{}), sans ouvrir ses coups : {} parties (dont les supprimées, si elle en a)"
 
 msgid "Accuracy by each analysis: {}"
 msgstr "Précision selon chaque analyse : {}"
@@ -10964,10 +10964,10 @@ msgid "Schedule"
 msgstr "Calendrier"
 
 msgid "Scid database in an archive · {} · only read"
-msgstr ""
+msgstr "Base Scid dans une archive · {} · seulement lue"
 
 msgid "Scid database · {} · only read"
-msgstr ""
+msgstr "Base Scid · {} · seulement lue"
 
 msgid "Score"
 msgstr "Score"
@@ -11642,8 +11642,8 @@ msgstr "Rester · Échap"
 
 msgid "Stayed out: {} game marked deleted."
 msgid_plural "Stayed out: {} games marked deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Laissée de côté : {} partie marquée supprimée."
+msgstr[1] "Laissées de côté : {} parties marquées supprimées."
 
 msgid "Stayed out: {}."
 msgstr "Laissés de côté : {}."
@@ -12220,7 +12220,7 @@ msgid "The Schedule tab shows the impact before anything changes."
 msgstr "L'onglet Calendrier montre l'impact avant que rien ne change."
 
 msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
-msgstr ""
+msgstr "Les fichiers Scid sont seulement lus : rien n'est écrit à côté d'eux. Si elle est importée de nouveau, seules ses nouvelles parties entrent."
 
 msgid "The Swiss is over"
 msgstr "Le suisse est terminé"
@@ -13203,7 +13203,7 @@ msgid "The games in progress are lost; each tournament resumes exactly where it 
 msgstr "Les parties en cours sont perdues ; chaque tournoi reprend exactement là où il s'est arrêté."
 
 msgid "The games marked deleted."
-msgstr ""
+msgstr "Les parties marquées supprimées."
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "Les parties de la chaîne Bots de Lichess TV dans la mosaïque, chacune analysée par {} sur ta machine ; aucun compte nécessaire."
@@ -13629,7 +13629,7 @@ msgid "The moves and the games are given; no plans nor structures under 50 games
 msgstr "Les coups et les parties sont donnés ; pas de plans ni de structures sous 50 parties."
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
-msgstr ""
+msgstr "Les coups et leurs variantes, les commentaires avant et après les coups, les symboles, les cases et flèches colorées, les pendules et les évaluations des moteurs que gardent les commentaires, toutes les étiquettes, les marqueurs (une étiquette ScidFlags)."
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "Les coups et leurs variantes, les commentaires avant et après les coups, les symboles, les cases et flèches colorées, les pendules et le temps passé, les évaluations des moteurs, les médailles, les positions critiques, les cadences."

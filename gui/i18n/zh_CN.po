@@ -1057,7 +1057,7 @@ msgstr[0] "根据其头文件（.cbh），未打开其着法：{} 条记录（�
 
 msgid "According to its index (.{}), without opening its moves: {} game"
 msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
-msgstr[0] ""
+msgstr[0] "根据其索引（.{}），未打开其着法：{} 局对局（如有已删除的对局，也包含在内）"
 
 msgid "Accuracy by each analysis: {}"
 msgstr "各分析给出的准确率：{}"
@@ -10888,10 +10888,10 @@ msgid "Schedule"
 msgstr "赛程"
 
 msgid "Scid database in an archive · {} · only read"
-msgstr ""
+msgstr "归档中的 Scid 数据库 · {} · 只读"
 
 msgid "Scid database · {} · only read"
-msgstr ""
+msgstr "Scid 数据库 · {} · 只读"
 
 msgid "Score"
 msgstr "得分"
@@ -11556,7 +11556,7 @@ msgstr "留下 · Esc"
 
 msgid "Stayed out: {} game marked deleted."
 msgid_plural "Stayed out: {} games marked deleted."
-msgstr[0] ""
+msgstr[0] "被排除：{} 局标记为已删除的对局。"
 
 msgid "Stayed out: {}."
 msgstr "被排除的内容：{}。"
@@ -12122,7 +12122,7 @@ msgid "The Schedule tab shows the impact before anything changes."
 msgstr "赛程标签页会在任何改动之前显示影响。"
 
 msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
-msgstr ""
+msgstr "Scid 文件只读取：不会在其旁边写入任何内容。再次导入时，只导入其新对局。"
 
 msgid "The Swiss is over"
 msgstr "瑞士制锦标赛已结束"
@@ -13101,7 +13101,7 @@ msgid "The games in progress are lost; each tournament resumes exactly where it 
 msgstr "进行中的对局会丢失；每个锦标赛都会从停止处准确继续。"
 
 msgid "The games marked deleted."
-msgstr ""
+msgstr "标记为已删除的对局。"
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "在平铺视图中显示 Lichess TV 机器人频道的对局，每局都由 {} 在你的机器上分析；无需账户。"
@@ -13527,7 +13527,7 @@ msgid "The moves and the games are given; no plans nor structures under 50 games
 msgstr "会给出着法和对局；少于 50 局时不给出计划和兵型。"
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
-msgstr ""
+msgstr "着法及其变化、着法前后的注释、符号、彩色格子和箭头、保存在注释中的棋钟和引擎评估、所有标签、标记（ScidFlags 标签）。"
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "着法及其变化、着法前后的注释、符号、彩色格子和箭头、棋钟和用时、引擎的评估、奖章、关键局面、时限。"

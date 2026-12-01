@@ -2118,6 +2118,28 @@ et trajets de pièces, les couleurs de variantes et les textes (articles) resten
 par type. Importée de nouveau (après l'ajout de nouvelles parties dans ChessBase), la base n'apporte que ses nouvelles
 parties. Les noms des joueurs sont écrits comme la base les écrit, « Nom, Prénom ».
 
+### Bases Scid
+<!-- en: scid-databases dabf9889 -->
+
+Une base Scid, au format 4 (.si4, .sn4, .sg4) ou 5 (.si5, .sn5, .sg5), déposée sur la page Bases ou choisie avec
+*Importer un fichier…* (n'importe lequel de ses trois fichiers), est copiée de la même façon dans une base RookStudio :
+une carte dit d'abord combien de parties compte son index, ce qui entre et ce qui reste dehors, où elle va et combien de
+temps cela prend environ ; *Importer* (Entrée) lance la copie, *Pas maintenant* (Échap) la laisse. Les fichiers Scid
+sont seulement lus, rien n'est écrit à côté d'eux.
+
+Une base qui arrive dans un .zip ou un .7z est lue dans l'archive telle quelle, sans la décompresser d'abord : dépose
+l'archive elle-même. Ses parties sont comptées à mesure qu'elles arrivent. Un .7z est décompressé en mémoire avant la
+lecture de ses parties (jusqu'à 4 Go) ; un plus gros se décompresse d'abord à la main, puis on dépose n'importe lequel
+de ses fichiers.
+
+La copie garde les coups et leurs variantes, les commentaires avant et après les coups, les symboles, toutes les
+balises, et les cases et flèches que Scid dessine d'après ses commentaires, qui deviennent des cases et flèches colorées
+(dans la plus proche des couleurs rouge, vert, jaune et bleu) ; les temps de pendule et les évaluations des moteurs que
+contiennent les commentaires sont lus comme dans un fichier PGN. Les marqueurs de Scid deviennent une balise
+*ScidFlags*, leurs lettres telles que Scid les écrit (W pour les ouvertures des Blancs, T pour la tactique…). Les
+parties marquées supprimées restent dehors : le rapport de fin les compte. Importée de nouveau, la base n'apporte que
+ses nouvelles parties.
+
 ### TWIC
 <!-- en: twic 56b70a1d -->
 

@@ -2094,6 +2094,27 @@ restano fuori: il rapporto alla fine li conta per tipo. Se lo importi di nuovo (
 ChessBase nel frattempo), entrano solo le nuove partite. I nomi dei giocatori vengono scritti come li scrive il
 database, «Cognome, Nome».
 
+### Database Scid
+<!-- en: scid-databases dabf9889 -->
+
+Un database Scid, nel formato 4 (.si4, .sn4, .sg4) o 5 (.si5, .sn5, .sg5), trascinato sulla pagina Database o scelto con
+*Importa un file…* (uno qualsiasi dei suoi tre file), viene copiato allo stesso modo in un database RookStudio: una
+scheda dice prima quante partite contiene il suo indice, cosa entra e cosa resta fuori, dove va e quanto tempo ci vuole
+all'incirca; *Importa* (Invio) avvia la copia, *Non ora* (Esc) la lascia stare. I file Scid vengono solo letti, e
+accanto a loro non viene scritto niente.
+
+Un database che arriva in un .zip o in un .7z viene letto dall'archivio così com'è, senza estrarlo prima: trascina
+l'archivio stesso. Le sue partite vengono contate man mano che arrivano. Un .7z viene estratto in memoria prima che le
+sue partite siano lette (fino a 4 GB); uno più grande va prima estratto a mano, poi si trascina uno qualsiasi dei suoi
+file.
+
+La copia conserva le mosse e le loro varianti, i commenti prima e dopo le mosse, i simboli, tutti i tag, e le case e le
+frecce che Scid disegna a partire dai suoi commenti, che diventano case e frecce colorate (nel colore più vicino tra
+rosso, verde, giallo e blu); gli orologi e le valutazioni dei motori scritti nei commenti vengono letti come in un file
+PGN. I flag di Scid diventano un tag *ScidFlags*, con le loro lettere come le scrive Scid (W per le aperture del Bianco,
+T per la tattica…). Le partite segnate come eliminate restano fuori: il rapporto finale le conta. Se lo importi di
+nuovo, entrano solo le partite nuove.
+
 ### TWIC
 <!-- en: twic 56b70a1d -->
 

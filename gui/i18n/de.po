@@ -1072,8 +1072,8 @@ msgstr[1] "Laut ihrer Kopfdatei (.cbh), ohne ihre Züge zu öffnen: {} Einträge
 
 msgid "According to its index (.{}), without opening its moves: {} game"
 msgid_plural "According to its index (.{}), without opening its moves: {} games (deleted ones among them, if it has some)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Laut ihrem Index (.{}), ohne ihre Züge zu öffnen: {} Partie"
+msgstr[1] "Laut ihrem Index (.{}), ohne ihre Züge zu öffnen: {} Partien (darunter gelöschte, falls vorhanden)"
 
 msgid "Accuracy by each analysis: {}"
 msgstr "Genauigkeit nach jeder Analyse: {}"
@@ -10964,10 +10964,10 @@ msgid "Schedule"
 msgstr "Spielplan"
 
 msgid "Scid database in an archive · {} · only read"
-msgstr ""
+msgstr "Scid-Datenbank in einem Archiv · {} · nur gelesen"
 
 msgid "Scid database · {} · only read"
-msgstr ""
+msgstr "Scid-Datenbank · {} · nur gelesen"
 
 msgid "Score"
 msgstr "Punktzahl"
@@ -11642,8 +11642,8 @@ msgstr "Bleiben · Esc"
 
 msgid "Stayed out: {} game marked deleted."
 msgid_plural "Stayed out: {} games marked deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ausgelassen: {} als gelöscht markierte Partie."
+msgstr[1] "Ausgelassen: {} als gelöscht markierte Partien."
 
 msgid "Stayed out: {}."
 msgstr "Ausgelassen: {}."
@@ -12220,7 +12220,7 @@ msgid "The Schedule tab shows the impact before anything changes."
 msgstr "Der Tab Spielplan zeigt die Auswirkung, bevor sich etwas ändert."
 
 msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
-msgstr ""
+msgstr "Die Scid-Dateien werden nur gelesen: Nichts wird daneben geschrieben. Bei einem erneuten Import kommen nur ihre neuen Partien hinzu."
 
 msgid "The Swiss is over"
 msgstr "Das Turnier ist vorbei"
@@ -13203,7 +13203,7 @@ msgid "The games in progress are lost; each tournament resumes exactly where it 
 msgstr "Die laufenden Partien gehen verloren; jedes Turnier wird genau dort fortgesetzt, wo es aufgehört hat."
 
 msgid "The games marked deleted."
-msgstr ""
+msgstr "Die als gelöscht markierten Partien."
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "Die Partien des Kanals Bots von Lichess TV im Mosaik, jede von {} auf deinem Computer analysiert; kein Konto nötig."
@@ -13629,7 +13629,7 @@ msgid "The moves and the games are given; no plans nor structures under 50 games
 msgstr "Die Züge und Partien werden angegeben; keine Pläne und Strukturen unter 50 Partien."
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the engines' evaluations kept in comments, every tag, the flags (a ScidFlags tag)."
-msgstr ""
+msgstr "Die Züge und ihre Varianten, die Kommentare vor und nach den Zügen, die Symbole, die farbigen Felder und Pfeile, die Uhren und die Bewertungen der Engines, die in Kommentaren stehen, alle Tags, die Flags (ein Tag ScidFlags)."
 
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "Die Züge und ihre Varianten, die Kommentare vor und nach den Zügen, die Symbole, die farbigen Felder und Pfeile, die Uhren und die verbrauchte Zeit, die Bewertungen der Engines, die Medaillen, die kritischen Stellungen, die Bedenkzeiten."

@@ -2157,6 +2157,27 @@ und die Texte (Artikel) werden ausgelassen: Der Bericht am Ende zählt sie nach 
 in ChessBase hinzugefügte Partien) kommen nur die neuen Partien hinzu. Die Namen der Spieler werden so geschrieben, wie
 die Datenbank sie schreibt, „Nachname, Vorname“.
 
+### Scid-Datenbanken
+<!-- en: scid-databases dabf9889 -->
+
+Eine Scid-Datenbank im Format 4 (.si4, .sn4, .sg4) oder 5 (.si5, .sn5, .sg5), auf die Seite Datenbanken gezogen oder mit
+*Datei importieren…* gewählt (eine beliebige ihrer drei Dateien), wird auf dieselbe Weise in eine RookStudio-Datenbank
+kopiert: Eine Karte sagt zuerst, wie viele Partien ihr Index enthält, was übernommen und was ausgelassen wird, wohin sie
+kommt und wie lange es ungefähr dauert; *Importieren* (Enter) startet die Kopie, *Nicht jetzt* (Esc) lässt sie. Die
+Scid-Dateien werden nur gelesen, nichts wird daneben geschrieben.
+
+Eine Datenbank, die in einer .zip oder einer .7z kommt, wird so, wie sie ist, aus dem Archiv gelesen, ohne es vorher zu
+entpacken: Zieh das Archiv selbst auf die Seite. Ihre Partien werden gezählt, wie sie kommen. Eine .7z wird im Speicher
+entpackt, bevor ihre Partien gelesen werden (bis 4 GB); eine größere wird zuerst von Hand entpackt, dann wird eine
+beliebige ihrer Dateien auf die Seite gezogen.
+
+Die Kopie behält die Züge und ihre Varianten, die Kommentare vor und nach den Zügen, die Symbole, alle Tags sowie die
+Felder und Pfeile, die Scid aus seinen Kommentaren zeichnet; sie werden zu farbigen Feldern und Pfeilen (in der
+nächstliegenden Farbe aus Rot, Grün, Gelb und Blau). Uhren und Bewertungen der Engines, die in den Kommentaren stehen,
+werden wie in einer PGN-Datei gelesen. Die Flags von Scid werden zu einem Tag *ScidFlags*, ihre Buchstaben so, wie Scid
+sie schreibt (W für die Eröffnungen von Weiß, T für Taktik…). Die als gelöscht markierten Partien werden ausgelassen:
+Der Bericht am Ende zählt sie. Bei einem erneuten Import kommen nur die neuen Partien hinzu.
+
 ### TWIC
 <!-- en: twic 56b70a1d -->
 

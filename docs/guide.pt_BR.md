@@ -2051,6 +2051,27 @@ variantes e os textos (artigos) ficam de fora: o relatório no fim os conta por 
 novas adicionadas no ChessBase desde então), a base traz só as partidas novas. Os nomes dos jogadores são escritos como
 a base os escreve, "Sobrenome, Nome".
 
+### Bases Scid
+<!-- en: scid-databases dabf9889 -->
+
+Uma base Scid, de formato 4 (.si4, .sn4, .sg4) ou 5 (.si5, .sn5, .sg5), solta na página Bases ou escolhida com *Importar
+um arquivo…* (qualquer um dos seus três arquivos), é copiada do mesmo jeito para uma base do RookStudio: um cartão diz
+primeiro quantas partidas o índice dela tem, o que entra e o que fica de fora, para onde ela vai e quanto tempo leva,
+aproximadamente; *Importar* (Enter) inicia a cópia, *Agora não* (Esc) a deixa de lado. Os arquivos Scid são apenas
+lidos, nada é gravado ao lado deles.
+
+Uma base que vem em um .zip ou um .7z é lida do arquivo compactado como ele está, sem descompactá-lo antes: solte o
+próprio arquivo compactado. As partidas dela são contadas à medida que chegam. Um .7z é descompactado na memória antes
+que as partidas sejam lidas (até 4 GB); um maior é descompactado à mão antes, e então qualquer um dos seus arquivos é
+solto.
+
+A cópia mantém os lances e suas variantes, os comentários antes e depois dos lances, os símbolos, todas as tags, e as
+casas e setas que o Scid desenha a partir dos seus comentários, que viram casas coloridas e setas (na cor mais próxima
+entre vermelho, verde, amarelo e azul); os relógios e as avaliações dos engines escritos nos comentários são lidos como
+em um arquivo PGN. As marcações do Scid viram uma tag *ScidFlags*, com as letras como o Scid as escreve (W para as
+aberturas das brancas, T para tática…). As partidas marcadas como excluídas ficam de fora: o relatório do final as
+conta. Importada de novo, a base traz só as partidas novas.
+
 ### TWIC
 <!-- en: twic 56b70a1d -->
 

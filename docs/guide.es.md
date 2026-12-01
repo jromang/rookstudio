@@ -2096,6 +2096,28 @@ fuera: el informe del final los cuenta por tipo. Si se importa de nuevo (con par
 entonces), solo entran las partidas nuevas. Los nombres de los jugadores se escriben como los escribe la base de datos,
 «Apellido, Nombre».
 
+### Bases de datos Scid
+<!-- en: scid-databases dabf9889 -->
+
+Una base de datos Scid, de formato 4 (.si4, .sn4, .sg4) o 5 (.si5, .sn5, .sg5), soltada en la página Bases de datos o
+elegida con *Importar un archivo…* (cualquiera de sus tres archivos), se copia del mismo modo en una base de datos de
+RookStudio: una tarjeta dice primero cuántas partidas tiene su índice, lo que entra y lo que queda fuera, adónde va y
+cuánto tarda aproximadamente; *Importar* (Intro) inicia la copia, *Ahora no* (Esc) la cierra. Los archivos Scid solo se
+leen, no se escribe nada junto a ellos.
+
+Una base de datos que viene en un .zip o un .7z se lee del archivo comprimido tal como está, sin descomprimirlo antes:
+suelta el propio archivo comprimido. Sus partidas se cuentan según llegan. Un .7z se descomprime en memoria antes de
+leer sus partidas (hasta 4 GB); uno más grande se descomprime antes a mano, y luego se suelta cualquiera de sus
+archivos.
+
+La copia conserva las jugadas y sus variantes, los comentarios antes y después de las jugadas, los símbolos, todas las
+etiquetas, y las casillas y flechas que Scid dibuja a partir de sus comentarios, que se convierten en casillas y flechas
+de colores (en el más cercano entre rojo, verde, amarillo y azul); los relojes y las evaluaciones de los motores
+escritos en los comentarios se leen como en un archivo PGN. Las marcas de Scid se convierten en una etiqueta
+*ScidFlags*, con sus letras tal como las escribe Scid (W para las aperturas de las blancas, T para la táctica…). Las
+partidas marcadas como borradas quedan fuera: el informe del final las cuenta. Si se importa de nuevo, solo entran las
+partidas nuevas.
+
 ### TWIC
 <!-- en: twic 56b70a1d -->
 

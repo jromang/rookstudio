@@ -950,6 +950,12 @@ msgstr "Una macchina di test, un server o un secondo PC con un server SSH (su Wi
 msgid "A theme or an opening"
 msgstr "Un tema o un'apertura"
 
+msgid "A tournament from the Board's position…"
+msgstr "Un torneo dalla posizione della scacchiera…"
+
+msgid "A tournament from this position…"
+msgstr "Un torneo da questa posizione…"
+
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr "Qui è in corso un torneo: tiene i suoi {} thread, l'analisi ne prende al massimo {}."
 
@@ -964,6 +970,16 @@ msgstr "Un torneo ha bisogno dei core ora: le sfide vengono rifiutate con «più
 
 msgid "A tournament needs the cores: the challenges are declined “later” meanwhile."
 msgstr "Un torneo ha bisogno dei core: nel frattempo le sfide vengono rifiutate con «più tardi»."
+
+msgid "A tournament of its {} move…"
+msgid_plural "A tournament of its {} moves…"
+msgstr[0] "Un torneo della sua {} mossa…"
+msgstr[1] "Un torneo delle sue {} mosse…"
+
+msgid "A tournament of the {} move of the Board's position…"
+msgid_plural "A tournament of the {} moves of the Board's position…"
+msgstr[0] "Un torneo della {} mossa della posizione della scacchiera…"
+msgstr[1] "Un torneo delle {} mosse della posizione della scacchiera…"
 
 msgid "A tournament waits to start."
 msgstr "Un torneo attende di partire."
@@ -8901,6 +8917,9 @@ msgstr "Una delle tue partite si sta giocando su Lichess: gli aiuti sono bloccat
 msgid "One of your studies:"
 msgstr "Uno dei tuoi studi:"
 
+msgid "One opening for each move played from this position in the game and its variations, each played as often as the others: the Openings tab of the tournament gives the results of each."
+msgstr "Un'apertura per ogni mossa giocata da questa posizione nella partita e nelle sue varianti, ognuna giocata tanto quanto le altre: la scheda Aperture del torneo dà i risultati di ognuna."
+
 msgid "One pawn away"
 msgstr "A un pedone di distanza"
 
@@ -12163,6 +12182,9 @@ msgstr "Impossibile conservare gli studi Lichess: {}"
 
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "La pagina Log: l'output di fastchess e i messaggi del programma"
+
+msgid "The New tournament page, this position as its opening: as many games as you like, each pair with the colours reversed, between these two engines."
+msgstr "La pagina Nuovo torneo, questa posizione come apertura: quante partite vuoi, ogni coppia a colori invertiti, tra questi due motori."
 
 msgid "The P-cores, processors {}: the fastest, all at the same speed."
 msgstr "I core P, processori {}: i più veloci, tutti alla stessa velocità."
@@ -20992,6 +21014,11 @@ msgid "{} opening"
 msgid_plural "{} openings"
 msgstr[0] "{} apertura"
 msgstr[1] "{} aperture"
+
+msgid "{} opening from the Board's position, in {}: the book of the next tournament."
+msgid_plural "{} openings from the Board's position, in {}: the book of the next tournament."
+msgstr[0] "{} apertura dalla posizione della scacchiera, in {}: il libro del prossimo torneo."
+msgstr[1] "{} aperture dalla posizione della scacchiera, in {}: il libro del prossimo torneo."
 
 msgid "{} opening move, theory in your databases, went by itself."
 msgid_plural "{} opening moves, theory in your databases, went by themselves."

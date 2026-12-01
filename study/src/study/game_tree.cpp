@@ -43,6 +43,23 @@ ReplayGame lineOf(const GameTree& tree, int line) {
     return game;
 }
 
+std::vector<chess::Move> movesFrom(const GameTree& tree, int line, int ply) {
+    const auto shown = lineOf(tree, line);
+    if (ply < 0 || ply > static_cast<int>(shown.moves.size())) return {};
+    const auto n = static_cast<std::size_t>(ply);
+    std::vector<chess::Move> out;
+    for (int l = -1; l < static_cast<int>(tree.variations.size()); ++l) {
+        const auto other = l == line ? shown : lineOf(tree, l);
+        if (other.moves.size() <= n || other.start_fen != shown.start_fen) continue;
+        const bool same =
+            std::equal(shown.moves.begin(), shown.moves.begin() + static_cast<std::ptrdiff_t>(n), other.moves.begin(),
+                       [](const auto& a, const auto& b) { return a.move == b.move; });
+        const auto move = other.moves[n].move;
+        if (same && std::find(out.begin(), out.end(), move) == out.end()) out.push_back(move);
+    }
+    return out;
+}
+
 int ownerOf(const GameTree& tree, int line, int ply) {
     while (line >= 0 && line < static_cast<int>(tree.variations.size()) &&
            ply < tree.variations[static_cast<std::size_t>(line)].from)

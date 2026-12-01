@@ -1177,7 +1177,7 @@ dove la regola delle 50 mosse è vicina. Le tabelle sono quelle del processo del
 mentre un torneo vi gioca.
 
 ### Giocare una partita da una posizione
-<!-- en: playing-a-game-from-a-position 6b5eb32f -->
+<!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Gioca una partita…** gioca una partita dalla posizione sulla scacchiera tra due motori della libreria, o tra te e uno
 di essi (vedi *Umano* più sotto) (*Bianco* e *Nero*, `<->` li scambia con i loro orologi), con un orologio per ciascuno
@@ -1196,6 +1196,15 @@ mentre ne gioca uno, senza toccarlo. I loro thread (il maggiore tra quelli dei d
 contano nel budget dei core; quando le partite dei tornei in corso e l'analisi riempiono già la macchina, la scheda lo
 dice e propone *Gioca comunque* invece di *Gioca*. L'analisi si ferma quando inizia una partita, perché competerebbe
 con i suoi motori.
+
+Per più di due partite, **Un torneo da questa posizione…**, nella stessa scheda, fa della posizione le aperture
+del prossimo torneo: le mosse che vi portano vengono scritte in un libro PGN in `books/` nel profilo, e la pagina Nuovo
+torneo si apre con esso in *Aperture*, in ordine, e i due motori della scheda come A e B di un match. Ogni apertura
+viene giocata due volte, a colori invertiti, tante volte quante dice il numero di partite del torneo. Quando dalla
+posizione si giocano mosse nella partita e nelle sue varianti (le mosse candidate di uno studio, giocate sulla
+scacchiera o lette da un PGN), **Un torneo delle sue N mosse…** dà a ognuna un'apertura a sé: ogni candidata viene
+giocata tanto quanto le altre, e la scheda *Aperture* del torneo dà i risultati di ognuna. La palette dei comandi
+offre entrambi.
 
 **Umano**, primo negli elenchi *Bianco* e *Nero*, sei tu: giochi quel lato in prima persona; le tue mosse si fanno sulla
 scacchiera con il mouse, su quella piatta come su quella 3D (un pedone che raggiunge l'ultima traversa chiede il suo

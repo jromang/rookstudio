@@ -11,6 +11,7 @@
 
 #include "app.hpp"
 #include "board_text.hpp"
+#include "board_tournament.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "layout.hpp"
@@ -520,6 +521,15 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             page_            = Page::Board;
             board_.play_open = true;
         });
+    }
+    // The Board's position as the next tournament's openings, or each of its candidate moves (#153).
+    if (!(chessBoard() && aidsLocked()) && !board_.editor && positionProblem(boardFen(), board_.chess960).empty()) {
+        add(TR("A tournament from the Board's position…"), TR("Board"), [this] { tournamentFromBoard(false); });
+        if (const int n = boardCandidates(board_.game, board_.tree, board_.line, board_.ply); n > 1) {
+            add(trn("A tournament of the {} move of the Board's position…",
+                    "A tournament of the {} moves of the Board's position…", static_cast<uint64_t>(n), n),
+                TR("Board"), [this] { tournamentFromBoard(true); });
+        }
     }
     if (board_.reviewing()) {
         add(TR("Cancel the analysis of the game"), TR("Board"), [this] { cancelGameReview(); });

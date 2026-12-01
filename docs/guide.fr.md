@@ -1197,7 +1197,7 @@ là où la règle des 50 coups est proche. Les tables sont celles du processus d
 interrogées pendant qu'un tournoi y joue.
 
 ### Jouer une partie depuis une position
-<!-- en: playing-a-game-from-a-position 6b5eb32f -->
+<!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Jouer une partie…** joue une partie depuis la position de l'échiquier entre deux moteurs de la bibliothèque, ou entre
 toi et l'un d'eux (voir *Humain* plus bas) (*Blancs* et *Noirs*, `<->` les échange avec leurs pendules), avec une
@@ -1216,6 +1216,15 @@ pendant qu'un tournoi joue, sans y toucher. Leurs threads (le plus grand nombre 
 tour de rôle) comptent dans le budget de cœurs ; quand les parties des tournois en cours et l'analyse remplissent déjà
 la machine, la carte le dit et propose *Jouer quand même* au lieu de *Jouer*. L'analyse s'arrête quand une partie
 commence, car elle serait en concurrence avec ses moteurs.
+
+Pour plus de deux parties, **Un tournoi depuis cette position…**, dans la même carte, fait de la position les
+ouvertures du prochain tournoi : les coups qui y mènent sont écrits dans un livre PGN dans `books/` du profil, et la
+page Nouveau tournoi s'ouvre avec lui dans *Ouvertures*, dans l'ordre, et les deux moteurs de la carte comme A et B
+d'un match. Chaque ouverture est jouée deux fois, couleurs inversées, aussi souvent que le nombre de parties du tournoi
+le dit. Quand des coups sont joués depuis la position dans la partie et ses variantes (les coups candidats d'une étude,
+joués sur l'échiquier ou lus dans un PGN), **Un tournoi de ses N coups…** donne à chacun une ouverture à part entière :
+chaque candidat est joué aussi souvent que les autres, et l'onglet *Ouvertures* du tournoi donne les résultats de
+chacun. La palette de commandes propose les deux.
 
 **Humain**, en tête des listes *Blancs* et *Noirs*, c'est toi : tu joues ce camp toi-même ; tes coups se jouent sur le
 plateau à la souris, sur le plateau à plat comme sur le plateau 3D (un pion qui atteint la dernière rangée demande sa

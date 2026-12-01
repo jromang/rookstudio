@@ -1182,7 +1182,7 @@ regla de las 50 jugadas está cerca. Las tablas son las del proceso del programa
 torneo en él.
 
 ### Jugar una partida desde una posición
-<!-- en: playing-a-game-from-a-position 6b5eb32f -->
+<!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Jugar una partida…** juega una partida desde la posición del tablero entre dos motores de la biblioteca, o entre tú y
 uno de ellos (ver *Humano* más abajo) (*Blancas* y *Negras*; `<->` los intercambia con sus relojes), con un reloj para
@@ -1201,6 +1201,15 @@ mientras se juega uno, sin interferir con él. Sus hilos (los del motor que más
 turnos) cuentan en el presupuesto de núcleos; cuando las partidas de los torneos en marcha y el análisis ya llenan la
 máquina, la tarjeta lo indica y ofrece *Jugar de todos modos* en lugar de *Jugar*. El análisis se detiene cuando
 empieza una partida, ya que competiría con sus motores.
+
+Para más de dos partidas, **Un torneo desde esta posición…**, en la misma tarjeta, hace de la posición las
+aperturas del próximo torneo: las jugadas que llevan a ella se escriben en un libro PGN en `books/` del perfil, y la
+página Nuevo torneo se abre con él en *Aperturas*, en orden, y los dos motores de la tarjeta como A y B de un match.
+Cada apertura se juega dos veces, con los colores invertidos, tantas veces como diga el número de partidas del torneo.
+Cuando se juegan jugadas desde la posición en la partida y sus variantes (las jugadas candidatas de un estudio, jugadas
+en el tablero o leídas de un PGN), **Un torneo de sus N jugadas…** da a cada una una apertura propia: cada candidata
+se juega tantas veces como las demás, y la pestaña *Aperturas* del torneo da los resultados de cada una. La paleta de
+comandos ofrece ambos.
 
 **Humano**, primero en las listas de *Blancas* y *Negras*, eres tú: juegas ese bando tú mismo; tus jugadas se hacen en
 el tablero con el ratón, en el tablero plano como en el 3D (un peón que llega a la última fila pide su pieza). El

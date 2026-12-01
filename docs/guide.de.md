@@ -1216,7 +1216,7 @@ wird abgefragt, als wäre gerade ein Schlagzug oder ein Bauernzug gespielt worde
 darin spielt.
 
 ### Eine Partie aus einer Stellung spielen
-<!-- en: playing-a-game-from-a-position 6b5eb32f -->
+<!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Eine Partie spielen…** spielt eine Partie aus der Stellung auf dem Brett zwischen zwei Engines der Bibliothek oder
 zwischen dir und einer davon (siehe *Mensch* weiter unten) (*Weiß* und *Schwarz*, `<->` tauscht sie samt ihren Uhren),
@@ -1235,6 +1235,15 @@ während eines spielt, ohne es zu berühren. Ihre Threads (die der größeren de
 ziehen) zählen zum Kern-Budget; füllen die Partien der laufenden Turniere und die Analyse die Maschine schon aus, sagt
 die Karte das und bietet *Trotzdem spielen* statt *Spielen* an. Die Analyse endet, wenn eine Partie beginnt, da sie
 mit deren Engines konkurrieren würde.
+
+Für mehr als zwei Partien macht **Ein Turnier aus dieser Stellung…** in derselben Karte die Stellung zu den
+Eröffnungen des nächsten Turniers: Die Züge, die zu ihr führen, werden in ein PGN-Buch in `books/` im Profil
+geschrieben, und die Seite Neues Turnier öffnet sich mit ihm unter *Eröffnungen*, in der Reihenfolge, und den beiden
+Engines der Karte als A und B eines Matches. Jede Eröffnung wird zweimal gespielt, mit vertauschten Farben, so oft, wie
+die Zahl der Partien des Turniers sagt. Wenn in der Partie und ihren Varianten Züge aus der Stellung gespielt werden
+(die Kandidatenzüge einer Studie, auf dem Brett gespielt oder aus einer PGN gelesen), gibt **Ein Turnier aus ihren N
+Zügen…** jedem eine eigene Eröffnung: Jeder Kandidat wird so oft gespielt wie die anderen, und der Reiter *Eröffnungen*
+des Turniers gibt die Ergebnisse jedes einzelnen. Die Befehlspalette bietet beides an.
 
 **Mensch**, als Erstes in den Listen *Weiß* und *Schwarz*, bist du: Du spielst diese Seite selbst; Deine Züge machst du
 mit der Maus auf dem Brett, auf dem flachen wie auf dem 3D-Brett (ein Bauer, der die letzte Reihe erreicht, fragt nach

@@ -3041,6 +3041,9 @@ class App {
     void startBoardGames();
     void pollBoardGames();  // every frame: the board follows the game being played
     void drawBoardPlay();   // their settings, then the games as they are played
+    // The Board's position as the next tournament's openings, or its candidate moves one opening each (#153): the
+    // New tournament page then shows it.
+    void tournamentFromBoard(bool candidates);
     [[nodiscard]] int engineThreads(const std::string& name) const;  // a library engine's Threads, 1 without
     void drawQuitModal();
 

@@ -1080,6 +1080,14 @@ without touching it. Their threads (the larger of the two engines', as they take
 when the running tournaments' games and the analysis already fill the machine, the card says so and offers *Play
 anyway* instead of *Play*. The analysis stops when a game starts, as it would compete with its engines.
 
+For more games than two, **A tournament from this position…**, in the same card, makes the position the openings of
+the next tournament: the moves that lead to it are written to a PGN book in `books/` in the profile, and the New
+tournament page opens with it in *Openings*, in order, and the card's two engines as A and B of a match. Each opening
+is played twice, colours reversed, as often as the tournament's number of games says. When moves are played from the
+position in the game and its variations (a study's candidate moves, played on the board or read from a PGN), **A
+tournament of its N moves…** gives each one an opening of its own: every candidate is played as often as the others,
+and the tournament's *Openings* tab gives the results of each. The command palette offers both.
+
 **Human**, first in the lists of *White* and *Black*, is you: you play that side yourself, your moves made on the board
 with the mouse, on the flat board as on the 3D one (a pawn reaching the last rank asks for its piece). The board turns
 so that your side is at the bottom at each game (*Flip* still turns it), takes your pieces only at your turn (the card

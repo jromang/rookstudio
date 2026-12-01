@@ -259,7 +259,7 @@ search, its moves and its graph](docs/screenshots/live.png)
   PGN file opened and replayed with its evaluations, a game graph (the analysis, each engine's evaluations, the book,
   the phases, the tablebase zone, the time of each move), a continuous analysis that sharpens at each pass, by one
   engine or several, and a review of each side's accuracy and key moments. A game between two engines, or between you
-  and an engine, from any position.
+  and an engine, from any position; a tournament from it, or from each of its candidate moves.
 - Opening books: EPD, PGN and Polyglot, checked for illegal, duplicate, mirrored and finished positions, browsed on a
   board, cleaned; a PGN book's variations played as lines of their own, candidate moves each as often as the others;
   CTG books read, and copied as Polyglot for the engines; Chess324 books, Polyglot books built from PGN files, books of

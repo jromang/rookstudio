@@ -950,6 +950,12 @@ msgstr ""
 msgid "A theme or an opening"
 msgstr ""
 
+msgid "A tournament from the Board's position…"
+msgstr ""
+
+msgid "A tournament from this position…"
+msgstr ""
+
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr ""
 
@@ -964,6 +970,16 @@ msgstr ""
 
 msgid "A tournament needs the cores: the challenges are declined “later” meanwhile."
 msgstr ""
+
+msgid "A tournament of its {} move…"
+msgid_plural "A tournament of its {} moves…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "A tournament of the {} move of the Board's position…"
+msgid_plural "A tournament of the {} moves of the Board's position…"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "A tournament waits to start."
 msgstr ""
@@ -8901,6 +8917,9 @@ msgstr ""
 msgid "One of your studies:"
 msgstr ""
 
+msgid "One opening for each move played from this position in the game and its variations, each played as often as the others: the Openings tab of the tournament gives the results of each."
+msgstr ""
+
 msgid "One pawn away"
 msgstr ""
 
@@ -12162,6 +12181,9 @@ msgid "The Lichess studies could not be kept: {}"
 msgstr ""
 
 msgid "The Log page: fastchess' output and the program's messages"
+msgstr ""
+
+msgid "The New tournament page, this position as its opening: as many games as you like, each pair with the colours reversed, between these two engines."
 msgstr ""
 
 msgid "The P-cores, processors {}: the fastest, all at the same speed."
@@ -20990,6 +21012,11 @@ msgstr ""
 
 msgid "{} opening"
 msgid_plural "{} openings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} opening from the Board's position, in {}: the book of the next tournament."
+msgid_plural "{} openings from the Board's position, in {}: the book of the next tournament."
 msgstr[0] ""
 msgstr[1] ""
 

@@ -962,6 +962,12 @@ msgstr "Тестовая машина, сервер или второй ПК с 
 msgid "A theme or an opening"
 msgstr "Тема или дебют"
 
+msgid "A tournament from the Board's position…"
+msgstr "Турнир из позиции на доске…"
+
+msgid "A tournament from this position…"
+msgstr "Турнир из этой позиции…"
+
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr "Здесь идёт турнир: он сохраняет свои потоки ({}), анализ берёт не больше {}."
 
@@ -976,6 +982,18 @@ msgstr "Сейчас ядра нужны турниру: вызовы откло
 
 msgid "A tournament needs the cores: the challenges are declined “later” meanwhile."
 msgstr "Ядра нужны турниру: тем временем вызовы отклоняются с причиной «позже»."
+
+msgid "A tournament of its {} move…"
+msgid_plural "A tournament of its {} moves…"
+msgstr[0] "Турнир из её {} хода…"
+msgstr[1] "Турнир из её {} ходов…"
+msgstr[2] "Турнир из её {} ходов…"
+
+msgid "A tournament of the {} move of the Board's position…"
+msgid_plural "A tournament of the {} moves of the Board's position…"
+msgstr[0] "Турнир из {} хода позиции на доске…"
+msgstr[1] "Турнир из {} ходов позиции на доске…"
+msgstr[2] "Турнир из {} ходов позиции на доске…"
 
 msgid "A tournament waits to start."
 msgstr "Турнир ожидает запуска."
@@ -8957,6 +8975,9 @@ msgstr "На Lichess идёт одна из ваших партий: средс�
 msgid "One of your studies:"
 msgstr "Одно из ваших исследований:"
 
+msgid "One opening for each move played from this position in the game and its variations, each played as often as the others: the Openings tab of the tournament gives the results of each."
+msgstr "Отдельный дебют для каждого хода, сыгранного из этой позиции в партии и её вариантах, каждый играется столько же раз, сколько остальные: вкладка «Дебюты» турнира даёт результаты каждого."
+
 msgid "One pawn away"
 msgstr "Отличие в одну пешку"
 
@@ -12259,6 +12280,9 @@ msgstr "Не удалось сохранить исследования Lichess:
 
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "Страница «Журнал»: вывод fastchess и сообщения программы"
+
+msgid "The New tournament page, this position as its opening: as many games as you like, each pair with the colours reversed, between these two engines."
+msgstr "Страница «Новый турнир», эта позиция как дебют: сколько угодно партий, каждая пара со сменой цветов, между этими двумя движками."
 
 msgid "The P-cores, processors {}: the fastest, all at the same speed."
 msgstr "P-ядра, процессоры {}: самые быстрые, все с одной скоростью."
@@ -21298,6 +21322,12 @@ msgid_plural "{} openings"
 msgstr[0] "{} дебют"
 msgstr[1] "{} дебюта"
 msgstr[2] "{} дебютов"
+
+msgid "{} opening from the Board's position, in {}: the book of the next tournament."
+msgid_plural "{} openings from the Board's position, in {}: the book of the next tournament."
+msgstr[0] "{} дебют из позиции на доске, в {}: книга следующего турнира."
+msgstr[1] "{} дебюта из позиции на доске, в {}: книга следующего турнира."
+msgstr[2] "{} дебютов из позиции на доске, в {}: книга следующего турнира."
 
 msgid "{} opening move, theory in your databases, went by itself."
 msgid_plural "{} opening moves, theory in your databases, went by themselves."

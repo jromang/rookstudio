@@ -938,6 +938,12 @@ msgstr "一台测试机、服务器或第二台电脑，需运行 SSH 服务器�
 msgid "A theme or an opening"
 msgstr "主题或开局"
 
+msgid "A tournament from the Board's position…"
+msgstr "从棋盘上的局面开始一场锦标赛…"
+
+msgid "A tournament from this position…"
+msgstr "从这个局面开始一场锦标赛…"
+
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr "本机上有锦标赛正在进行：它保留其 {} 个线程，分析最多使用 {} 个。"
 
@@ -952,6 +958,14 @@ msgstr "现在有锦标赛需要核心：挑战会以“稍后”拒绝。"
 
 msgid "A tournament needs the cores: the challenges are declined “later” meanwhile."
 msgstr "有锦标赛需要核心：在此期间挑战会以“稍后”拒绝。"
+
+msgid "A tournament of its {} move…"
+msgid_plural "A tournament of its {} moves…"
+msgstr[0] "用它的 {} 步棋开一场锦标赛…"
+
+msgid "A tournament of the {} move of the Board's position…"
+msgid_plural "A tournament of the {} moves of the Board's position…"
+msgstr[0] "用棋盘局面的 {} 步棋开一场锦标赛…"
 
 msgid "A tournament waits to start."
 msgstr "有一个锦标赛正在等待开始。"
@@ -8845,6 +8859,9 @@ msgstr "你的一局对局正在 Lichess 上进行：辅助功能已锁定"
 msgid "One of your studies:"
 msgstr "你的某个研究："
 
+msgid "One opening for each move played from this position in the game and its variations, each played as often as the others: the Openings tab of the tournament gives the results of each."
+msgstr "在对局及其变化中从这个局面走出的每一步棋各作为一个开局，每一步都和其他各步下得一样多：锦标赛的开局选项卡会给出每一步的结果。"
+
 msgid "One pawn away"
 msgstr "相差一个兵"
 
@@ -12067,6 +12084,9 @@ msgstr "无法保存 Lichess 研究：{}"
 
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "日志页面：fastchess 的输出和程序的消息"
+
+msgid "The New tournament page, this position as its opening: as many games as you like, each pair with the colours reversed, between these two engines."
+msgstr "打开新建锦标赛页面，以这个局面作为开局：想下多少局都可以，每对对局交换颜色，由这两个引擎对弈。"
 
 msgid "The P-cores, processors {}: the fastest, all at the same speed."
 msgstr "P 核，处理器 {}：最快，速度都相同。"
@@ -20686,6 +20706,10 @@ msgstr "{} 在线"
 msgid "{} opening"
 msgid_plural "{} openings"
 msgstr[0] "{} 个开局"
+
+msgid "{} opening from the Board's position, in {}: the book of the next tournament."
+msgid_plural "{} openings from the Board's position, in {}: the book of the next tournament."
+msgstr[0] "从棋盘局面得到 {} 个开局，保存在 {}：作为下一场锦标赛的开局库。"
 
 msgid "{} opening move, theory in your databases, went by itself."
 msgid_plural "{} opening moves, theory in your databases, went by themselves."

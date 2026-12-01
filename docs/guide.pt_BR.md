@@ -1159,7 +1159,7 @@ captura ou um lance de peão tivesse acabado de ser jogado, o que é exato excet
 perto. As tabelas são as do processo do programa: elas não são consultadas enquanto um torneio joga nele.
 
 ### Jogar uma partida a partir de uma posição
-<!-- en: playing-a-game-from-a-position 6b5eb32f -->
+<!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Jogar uma partida…** joga uma partida a partir da posição do tabuleiro entre dois engines da biblioteca, ou entre você
 e um deles (veja *Humano* mais abaixo) (*Brancas* e *Pretas*, `<->` os troca junto com os relógios), com um relógio para
@@ -1177,6 +1177,15 @@ enquanto um torneio é jogado, sem mexer nele. As threads delas (o maior valor e
 alternadamente) contam no orçamento de núcleos; quando as partidas dos torneios em andamento e a análise já ocupam a
 máquina, o cartão avisa e oferece *Jogar mesmo assim* em vez de *Jogar*. A análise para quando uma partida começa, já
 que competiria com os engines dela.
+
+Para mais de duas partidas, **Um torneio a partir desta posição…**, no mesmo cartão, faz da posição as
+aberturas do próximo torneio: os lances que levam a ela são gravados num livro PGN em `books/` no perfil, e a página
+Novo torneio se abre com ele em *Aberturas*, em ordem, e os dois engines do cartão como A e B de um match. Cada
+abertura é jogada duas vezes, com as cores invertidas, tantas vezes quanto diz o número de partidas do torneio. Quando
+lances são jogados a partir da posição na partida e nas variantes dela (os lances candidatos de um estudo, jogados no
+tabuleiro ou lidos de um PGN), **Um torneio dos seus N lances…** dá a cada um uma abertura própria: cada candidato é
+jogado tantas vezes quanto os outros, e a aba *Aberturas* do torneio dá os resultados de cada um. A paleta de comandos
+oferece os dois.
 
 **Humano**, primeiro nas listas de *Brancas* e *Pretas*, é você: você joga esse lado; seus lances são feitos no
 tabuleiro com o mouse, no tabuleiro plano como no 3D (um peão que chega à última fileira pede a peça). O tabuleiro gira

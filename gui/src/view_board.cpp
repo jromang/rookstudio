@@ -24,6 +24,7 @@
 #include "app.hpp"
 #include "assistant_notes.hpp"
 #include "board_text.hpp"
+#include "board_tournament.hpp"
 #include "console.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
@@ -3588,6 +3589,26 @@ void App::pollBoardGames() {
     }
 }
 
+void App::tournamentFromBoard(bool candidates) {
+    auto& b             = board_;
+    const auto& s       = b.settings;
+    const auto openings = boardOpenings(b.game, b.tree, b.line, b.ply, candidates);
+    // The engines of Play a game, unless one of them is the user.
+    const auto white = s.game_human == 0 ? std::string() : s.game_first;
+    const auto black = s.game_human == 1 ? std::string() : s.game_second;
+    try {
+        const auto book = setBoardBook(setup_, openings, storage_.root() / "books", b.chess960, white, black);
+        saveSetupSoon();
+        page_ = Page::NewMatch;
+        Console::instance().add(trn("{} opening from the Board's position, in {}: the book of the next tournament.",
+                                    "{} openings from the Board's position, in {}: the book of the next tournament.",
+                                    openings.size(), openings.size(), book.string()));
+    } catch (const std::exception& e) {
+        b.message       = e.what();
+        b.message_error = true;
+    }
+}
+
 void App::drawBoardPlay() {
     auto& b             = board_;
     auto& s             = b.settings;
@@ -3786,6 +3807,28 @@ void App::drawBoardPlay() {
     const auto fen = boardFen();
     ImGui::TextDisabled("%s", TR("From the position on the board"));
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", fen.c_str());
+    // More games than two, from the position or from each of its candidate moves: a tournament (#153).
+    {
+        const int moves = boardCandidates(b.game, b.tree, b.line, b.ply);
+        ImGui::BeginDisabled(!positionProblem(fen, b.chess960).empty());
+        if (ImGui::SmallButton(TR("A tournament from this position…"))) tournamentFromBoard(false);
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+            ImGui::SetTooltip("%s", TR("The New tournament page, this position as its opening: as many games as you "
+                                       "like, each pair with the colours reversed, between these two engines."));
+        }
+        if (moves > 1) {
+            ImGui::SameLine();
+            const auto label = trn("A tournament of its {} move…", "A tournament of its {} moves…",
+                                   static_cast<uint64_t>(moves), moves);
+            if (ImGui::SmallButton((label + "##board_candidates").c_str())) tournamentFromBoard(true);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+                ImGui::SetTooltip("%s", TR("One opening for each move played from this position in the game and its "
+                                           "variations, each played as often as the others: the Openings tab of "
+                                           "the tournament gives the results of each."));
+            }
+        }
+        ImGui::EndDisabled();
+    }
 
     // Its place among the cores: refused, or played anyway, when the machine is full.
     const int need  = std::max(s.game_human == 0 ? 0 : engineThreads(s.game_first),

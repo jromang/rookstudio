@@ -28,6 +28,16 @@ TEST_CASE("new version: versions compared number by number") {
     CHECK(compareVersions("0.6.0-rc1", "0.6.0") < 0);
     CHECK(compareVersions("0.6.0-rc1", "0.5.9") > 0);
     CHECK(compareVersions("0.6.0-rc2", "0.6.0-rc1") > 0);
+    // The previews' numbers as numbers, not as text.
+    CHECK(compareVersions("0.7.0-preview.10", "0.7.0-preview.9") > 0);
+    CHECK(compareVersions("v0.7.0-preview.9", "0.7.0-preview.10") < 0);
+    CHECK(compareVersions("0.7.0-preview.8", "v0.7.0-preview.8") == 0);
+    CHECK(compareVersions("0.7.0-preview.8", "0.7.0") < 0);
+    CHECK(compareVersions("0.7.0-preview.8", "0.6.13") > 0);
+    CHECK(compareVersions("0.6.0-rc10", "0.6.0-rc9") > 0);
+    CHECK(compareVersions("0.7.0-preview.010", "0.7.0-preview.9") > 0);
+    CHECK(compareVersions("0.7.0-preview.99999999999999999999", "0.7.0-preview.9") > 0);  // no overflow
+    CHECK(compareVersions("0.7.0-preview.9.1", "0.7.0-preview.9") > 0);
     // Nonsense is not newer than anything.
     CHECK(compareVersions("", "0.5.9") < 0);
     CHECK(compareVersions("latest", "0.0.1") < 0);

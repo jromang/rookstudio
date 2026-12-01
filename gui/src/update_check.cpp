@@ -35,6 +35,32 @@ Parsed parse(std::string_view v) {
     return p;
 }
 
+// Two suffixes, their numbers compared as numbers ("-preview.10" after "-preview.9"), the rest letter by letter.
+int compareSuffixes(std::string_view a, std::string_view b) {
+    const auto digit = [](char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; };
+    // The number at `k`, without its leading zeros: compared by its length, then digit by digit, whatever its size.
+    const auto number = [&](std::string_view s, std::size_t& k) {
+        while (k < s.size() && s[k] == '0') ++k;
+        const auto start = k;
+        while (k < s.size() && digit(s[k])) ++k;
+        return s.substr(start, k - start);
+    };
+    std::size_t i = 0, j = 0;
+    while (i < a.size() && j < b.size()) {
+        if (digit(a[i]) && digit(b[j])) {
+            const auto x = number(a, i), y = number(b, j);
+            if (x.size() != y.size()) return x.size() < y.size() ? -1 : 1;
+            if (const int c = x.compare(y); c != 0) return c < 0 ? -1 : 1;
+        } else {
+            if (a[i] != b[j]) return static_cast<unsigned char>(a[i]) < static_cast<unsigned char>(b[j]) ? -1 : 1;
+            ++i;
+            ++j;
+        }
+    }
+    if (i < a.size() || j < b.size()) return i < a.size() ? 1 : -1;
+    return 0;
+}
+
 }  // namespace
 
 int compareVersions(std::string_view a, std::string_view b) {
@@ -45,7 +71,7 @@ int compareVersions(std::string_view a, std::string_view b) {
         if (x != y) return x < y ? -1 : 1;
     }
     if (pa.suffix.empty() != pb.suffix.empty()) return pa.suffix.empty() ? 1 : -1;
-    return pa.suffix.compare(pb.suffix) < 0 ? -1 : pa.suffix == pb.suffix ? 0 : 1;
+    return compareSuffixes(pa.suffix, pb.suffix);
 }
 
 std::optional<Release> parseRelease(std::string_view json) {

@@ -36,7 +36,8 @@ struct Settings {
 
 // Less than 0, 0 or more than 0 as `a` is older than, the same as or newer than `b`: numbers separated by dots, a
 // "v" in front ignored, missing numbers taken as 0 ("0.6" is "0.6.0"); a version with a suffix ("0.6.0-rc1") comes
-// before the same without one.
+// before the same without one, and two suffixes compare their numbers as numbers ("0.7.0-preview.10" is newer than
+// "0.7.0-preview.9").
 [[nodiscard]] int compareVersions(std::string_view a, std::string_view b);
 
 // The release in an answer of LATEST_API; nullopt when it is not one, a draft or a pre-release. A page that is not

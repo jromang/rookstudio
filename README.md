@@ -53,6 +53,8 @@ your Lichess account and your games in progress there, and what the day's traini
   games scroll and sort at once, and the quick filter takes free words (`carlsen 2024 B90`).
 - ChessBase databases (CBH and 2CBH, and their CBV, CBZ, 2CBV and 2CBZ archives) copied into a RookStudio database,
   with their variations, comments, symbols, arrows and squares, clocks and evaluations; their files are only read.
+- Scid databases (formats 4 and 5, also in a `.zip` or a `.7z`) copied the same way, with their variations,
+  comments, symbols, every tag and Scid's flags; their files are only read.
 - Games from their sources, only when you ask: The Week in Chess's issues, each Monday if you wish, a month of
   Lichess's games filtered while it downloads, a month of Lichess's broadcasts, a chess.com player's games, Lumbra's
   Gigabase from its `.7z`.
@@ -445,6 +447,9 @@ RookStudio comes in previews, each a step of the plan:
 - Preview 6: the Linux build running again on processors without AVX2.
 - Preview 7: offline puzzles chosen by a range of ratings, Lichess's five levels of difficulty, and fastchess's latest
   fixes to the engines' processes.
+- Preview 8: Scid databases, a tournament from the Board's position or from each of its candidate moves, and what
+  fastchess-gui 0.6.11 to 0.6.13 brought (the engines kept on chosen cores, a PGN book's variations played as openings,
+  a game alone on every hardware thread, a light window without a graphics card).
 
 Next, more feedback and finishing touches: what testers report; DGT boards and voice input, to be decided after trying
 them on real hardware; the assistant's comments in the six other languages of the interface, which needs phrasebooks for
@@ -461,7 +466,7 @@ RookStudio is under the MIT licence, like fastchess (see [LICENSE](LICENSE)).
 - The libraries fetched at build time: SDL 3 (zlib), Dear ImGui and ImPlot (MIT), nanosvg (zlib), stb (MIT or public
   domain), md4c (MIT), Mbed TLS (Apache-2.0), libssh2 (BSD-3-Clause), QR Code generator (MIT), tinygettext (zlib), zstd
   (BSD-3-Clause), zlib (zlib), the LZMA SDK (public domain), llama.cpp and ggml (MIT).
-- The reading of ChessBase databases is ported from cbvault (MIT); the CTG reader is written for RookStudio.
+- The reading of ChessBase databases is ported from cbvault (MIT); the CTG and Scid readers are written for RookStudio.
 - The pieces: Cburnett by Colin M.L. Burnett (BSD 3-clause), Chessnut by Alexis Luengas (Apache 2.0), Celtic and
   Fantasy by Maurizio Monge (MIT), as the Lichess project optimized them; the 3D board's pieces are clarkerubber's
   Staunton-Pieces (MIT), its tone mapping Benjamin Wrensch's AgX (MIT). The fonts: Inter (SIL Open Font License 1.1) and

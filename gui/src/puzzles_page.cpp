@@ -64,6 +64,26 @@ double since(Clock::time_point t) { return std::chrono::duration<double>(Clock::
 
 // The opponent's reply comes after this: time to see the move that was right.
 constexpr double REPLY_SECONDS = 0.5;
+constexpr double RACE_REPLY_SECONDS = 0.25;  // a race's opponent answers sooner: its clock runs
+
+// A race's name: "Timed, 3 min", "No mistakes", "Three errors" (with its clock when it has one).
+std::string raceName(const RaceRules& rules) {
+    switch (rules.kind) {
+        case RaceKind::NoMistakes:
+            return TR("No mistakes");
+        case RaceKind::ThreeErrors:
+            return rules.seconds > 0 ? trf("Three errors, {} min", rules.seconds / 60)
+                                     : std::string(TR("Three errors"));
+        case RaceKind::Timed:
+            break;
+    }
+    return trf("Timed, {} min", rules.seconds / 60);
+}
+
+std::string clockText(double seconds) {
+    const auto s = static_cast<int>(std::ceil(std::max(0.0, seconds)));
+    return fmt::format("{}:{:02}", s / 60, s % 60);
+}
 
 // How much of its tone a tinted card takes: the answer's on the Board page, a card of the Training page.
 constexpr ui::Tint SERIES_TINT{.fill = 0.10f};
@@ -307,6 +327,15 @@ void PuzzlesPage::sendOnlineResults() {
 
 void PuzzlesPage::poll() {
     loadChoice();
+    // A race's clock (#128): it runs while a puzzle is asked, whatever page shows; a live game stops it (fair play).
+    if (puzzle_ && puzzle_->race && !puzzle_->practice && !puzzle_->race->over() &&
+        (puzzle_->phase == PuzzlePhase::Asking || puzzle_->phase == PuzzlePhase::Reply)) {
+        auto& p        = *puzzle_;
+        const auto now = Clock::now();
+        if (!app_.liveGameOn()) raceTick(*p.race, std::chrono::duration<double>(now - p.ticked).count());
+        p.ticked = now;
+        if (p.race->over()) raceTimeUp();
+    }
     if (offline_puzzles_) {
         if (isReady(offline_puzzles_update_)) {
             const auto size  = offline_puzzles_update_.get();
@@ -506,6 +535,22 @@ void PuzzlesPage::addCommands(const PaletteAdd& add, const std::string& training
                 });
             }
         }
+        // The races (#128), of the theme chosen.
+        if (store && puzzleLock().empty()) {
+            const auto race = [this](RaceKind kind, int seconds) {
+                return [this, kind, seconds] {
+                    puzzles_online_ = false;
+                    how_            = raceModeKey(kind);
+                    if (kind == RaceKind::Timed) timed_seconds_ = seconds;
+                    if (kind == RaceKind::ThreeErrors) three_seconds_ = seconds;
+                    beginRace(chosenRules());
+                };
+            };
+            add(trf("Race: timed, {} min", 3), TR("Training"), race(RaceKind::Timed, 180));
+            add(trf("Race: timed, {} min", 5), TR("Training"), race(RaceKind::Timed, 300));
+            add(TR("Race: no mistakes"), TR("Training"), race(RaceKind::NoMistakes, 0));
+            add(TR("Race: three errors"), TR("Training"), race(RaceKind::ThreeErrors, three_seconds_));
+        }
         if (offline_puzzles_->busy()) {
             add(TR("Cancel the download of Lichess's puzzles"), TR("Training"), [this] { offline_puzzles_->cancel(); });
         } else if (store) {
@@ -552,6 +597,28 @@ void PuzzlesPage::addFocusWords(FocusWords& words, const std::string& w) {
             puzzles_high_       = range->second;
         }
     });
+    words.on({"puzzles-how=*"}, [&] {
+        // puzzles-how=WAY: the Puzzles part, offline, solved that way (series, timed, no-mistakes, three-errors).
+        loadChoice();
+        app_.showTrainingPage(TrainingPart::Puzzles);
+        puzzles_online_ = false;
+        const auto way  = w.substr(12);
+        if (way == "series" || raceKindOf(way)) how_ = way;
+    });
+    words.on({"puzzles-race=*"}, [&] {
+        // puzzles-race=MODE[-SECONDS]: a race of the offline puzzles at once ("timed-300", "no-mistakes").
+        loadChoice();
+        puzzles_online_ = false;
+        auto spec       = w.substr(13);
+        int seconds     = 180;
+        const auto dash = spec.rfind('-');
+        if (dash != std::string::npos && std::isdigit(static_cast<unsigned char>(spec[dash + 1]))) {
+            seconds = std::atoi(spec.c_str() + dash + 1);
+            spec    = spec.substr(0, dash);
+        }
+        const auto kind = raceKindOf(spec).value_or(RaceKind::Timed);
+        beginRace(fcg::startRace({kind, seconds}).rules);
+    });
     words.on({"puzzles-series", "puzzles-series=*"}, [&] {
         // puzzles-series[=THEME]: a series of the offline puzzles at once, of THEME (a Lichess key) or any.
         loadChoice();
@@ -572,10 +639,19 @@ void PuzzlesPage::loadChoice() {
     puzzles_difficulty_ = choice_saved_.difficulty;
     puzzles_low_        = choice_saved_.low;
     puzzles_high_       = choice_saved_.high;
+    how_                = choice_saved_.how;
+    timed_seconds_      = choice_saved_.timed_seconds;
+    three_seconds_      = choice_saved_.three_seconds;
 }
 
 PuzzleChoice PuzzlesPage::choice() const {
-    return {.theme = puzzles_theme_, .difficulty = puzzles_difficulty_, .low = puzzles_low_, .high = puzzles_high_};
+    return {.theme         = puzzles_theme_,
+            .difficulty    = puzzles_difficulty_,
+            .low           = puzzles_low_,
+            .high          = puzzles_high_,
+            .how           = how_,
+            .timed_seconds = timed_seconds_,
+            .three_seconds = three_seconds_};
 }
 
 void PuzzlesPage::saveChoice() {
@@ -765,7 +841,7 @@ void PuzzlesPage::askPuzzle() {
         p.queue.pop_front();  // its moves do not play: left out
         p.total = p.total > 0 ? p.total - 1 : 0;
     }
-    if (p.queue.empty()) return finishPuzzles(false);
+    if (p.queue.empty()) return endOfQueue();
     p.again = std::any_of(p.outcomes.begin(), p.outcomes.end(), [&](const auto& o) { return o.puzzle == p.current; });
     p.step  = 0;
     p.hint = p.hinted = p.retry = p.shown = p.hovered = p.next_again = false;
@@ -790,6 +866,16 @@ void PuzzlesPage::puzzleAnswer(chess::Move move) {
     app_.playSessionMove(move);
     app_.dropPick();
     app_.dropTypedMove();
+    if (p.race && !p.practice) {  // a race: no pause on the answer, the next puzzle at once
+        if (answer == PuzzleAnswer::Right) {
+            ++p.step;
+            p.phase    = PuzzlePhase::Reply;
+            p.reply_at = Clock::now();
+        } else {
+            raceAnswered(answer == PuzzleAnswer::Solved);
+        }
+        return;
+    }
     switch (answer) {
         case PuzzleAnswer::Right:
             ++p.step;
@@ -918,8 +1004,15 @@ void PuzzlesPage::puzzleSolutionStep() {
 void PuzzlesPage::puzzleNext() {
     auto& p = *puzzle_;
     if (!p.queue.empty()) p.queue.pop_front();
-    if (p.queue.empty()) return finishPuzzles(false);
+    if (p.queue.empty()) return endOfQueue();
     askPuzzle();
+}
+
+void PuzzlesPage::endOfQueue() {
+    auto& p = *puzzle_;
+    if (!p.race || p.practice || p.race->over()) return finishPuzzles(false);
+    p.race->end = RaceState::End::NoPuzzle;
+    raceFinish();
 }
 
 void PuzzlesPage::finishPuzzles(bool stopped) {
@@ -936,7 +1029,7 @@ void PuzzlesPage::reviewMissedPuzzles() {
     auto& p = *puzzle_;
     std::deque<std::size_t> missed;
     for (const auto& o : p.outcomes)
-        if (!o.win) missed.push_back(o.puzzle);
+        if (!o.win && !o.cut && !o.skipped) missed.push_back(o.puzzle);
     if (missed.empty()) return;
     p.queue    = std::move(missed);
     p.practice = true;  // their cards stay as they are: back tomorrow
@@ -970,6 +1063,469 @@ void PuzzlesPage::dropPuzzles() {
 }
 
 // ---------------------------------------------------------------------------
+// A race (#128)
+
+RaceRules PuzzlesPage::chosenRules() const {
+    const auto kind = raceKindOf(how_).value_or(RaceKind::Timed);
+    RaceRules rules{kind, kind == RaceKind::Timed         ? timed_seconds_
+                          : kind == RaceKind::ThreeErrors ? three_seconds_
+                                                          : 0};
+    return startRace(rules).rules;  // as a race keeps them
+}
+
+std::vector<RaceResult>& PuzzlesPage::raceResults() {
+    if (!race_results_) race_results_ = readRaceResults(puzzlesFolder());
+    return *race_results_;
+}
+
+std::unique_ptr<PuzzleRun> PuzzlesPage::makeRace(RaceRules rules) {
+    const auto store = offline_puzzles_ ? offline_puzzles_->store() : nullptr;
+    if (!store) return nullptr;
+    const auto list = chosenList(*store);
+    if (!list) {
+        app_.toast(trf("No puzzle of “{}” in this database.", puzzleThemeName(puzzles_theme_)));
+        return nullptr;
+    }
+    auto run         = std::make_unique<PuzzleRun>();
+    run->source      = PuzzleRun::Source::Offline;
+    run->race        = startRace(rules);
+    run->scope       = puzzles_theme_;
+    run->user_rating = static_cast<int>(std::lround(puzzleRating().glicko.rating));
+    const auto now   = app_.now();
+    const auto& kept = raceResults();
+    run->record      = raceRecords(kept, raceModeKey(run->race->rules.kind), run->race->rules.seconds, run->scope,
+                                   trainingDayEnd(now) - 24 * 3600, now)
+                           .ever;
+    // Those raced in the past month come last.
+    const auto month  = racedSince(kept, now - 30 * 24 * 3600);
+    const auto seed   = static_cast<uint64_t>(Clock::now().time_since_epoch().count());
+    const auto picked = pickRacePuzzles(
+        *store, *list, run->user_rating, RACE_PUZZLES, [&](const std::string& id) { return month.count(id) > 0; },
+        seed);
+    for (const auto k : picked) run->puzzles.push_back(store->puzzle(k));
+    if (run->puzzles.empty()) {
+        app_.toast(TR("No puzzle of this choice near your rating."));
+        return nullptr;
+    }
+    run->title = raceName(run->race->rules);
+    if (!puzzles_theme_.empty())
+        run->title += " · " + (std::string_view(puzzles_theme_).rfind(OPENING_PREFIX, 0) == 0
+                                   ? puzzleOpeningName(puzzles_theme_.substr(OPENING_PREFIX.size()))
+                                   : puzzleThemeName(puzzles_theme_));
+    return run;
+}
+
+bool PuzzlesPage::beginRace(RaceRules rules) {
+    if (!puzzleLock().empty()) return false;
+    loadChoice();
+    auto run = makeRace(rules);
+    if (!run) return false;
+    saveChoice();
+    startPuzzleRun(std::move(run));
+    if (puzzle_) puzzle_->ticked = Clock::now();
+    return true;
+}
+
+void PuzzlesPage::raceAgain() {
+    auto& p   = *puzzle_;
+    auto next = makeRace(p.race->rules);
+    if (!next) return;
+    // The board kept as the first race took it.
+    next->aside = p.aside;
+    next->flip  = p.flip;
+    next->tab   = p.tab;
+    for (std::size_t i = 0; i < next->puzzles.size(); ++i) next->queue.push_back(i);
+    next->total        = next->puzzles.size();
+    next->rating_start = p.rating_start;
+    next->started = next->ticked = Clock::now();
+    puzzle_                      = std::move(next);
+    askPuzzle();
+}
+
+void PuzzlesPage::raceGrade(bool win) {
+    auto& p            = *puzzle_;
+    const auto& puzzle = p.puzzles[p.current];
+    p.seconds          = since(p.asked);
+    PuzzleRun::Outcome outcome;
+    outcome.puzzle  = p.current;
+    outcome.win     = win;
+    outcome.played  = win ? std::string() : p.played;
+    outcome.seconds = p.seconds;
+    const int delta = win ? raceRight(*p.race) : raceWrong(*p.race);
+    const auto name = mainTheme(puzzle.themes, TR("Puzzle"));
+    if (win) {
+        p.hardest = std::max(p.hardest, puzzle.rating);
+        if (delta > 0) p.events.push_front({delta, true, trf("five right in a row ({}, {})", name, puzzle.rating)});
+    } else {
+        std::string text = trf("{}, {}", name, puzzle.rating);
+        if (p.play && p.step < p.play->solution.size()) {
+            const auto question = boardOf(*p.play, p.step);
+            text += " · " + trf("you: {} · the solution: {}", numbered(question, p.played_move),
+                                numbered(question, p.play->solution[p.step]));
+        }
+        p.events.push_front({delta, false, text});
+        // Missed: a card of the day's review, back tomorrow; the user's rating stays as it is.
+        if (!app_.scripted()) {
+            const auto now          = app_.now();
+            auto& record            = puzzleRecord();
+            record.cards[puzzle.id] = missedCard(puzzle, now, trainingDayEnd(now), trainingScheduler());
+            (void)writePuzzleCards(puzzlesFolder(), record.cards);
+        }
+    }
+    while (p.events.size() > 4) p.events.pop_back();
+    p.outcomes.push_back(outcome);
+    ++p.done;
+    p.stop_asked = false;
+}
+
+void PuzzlesPage::raceAnswered(bool win) {
+    auto& p    = *puzzle_;
+    p.answered = Clock::now();
+    raceGrade(win);
+    if (p.race->over()) return raceFinish();
+    puzzleNext();
+}
+
+void PuzzlesPage::raceSkipPuzzle() {
+    auto& p = *puzzle_;
+    if (p.phase != PuzzlePhase::Asking || !raceSkip(*p.race)) return;
+    PuzzleRun::Outcome outcome;
+    outcome.puzzle  = p.current;
+    outcome.skipped = true;
+    outcome.seconds = since(p.asked);
+    p.outcomes.push_back(outcome);
+    ++p.done;
+    const auto& puzzle = p.puzzles[p.current];
+    p.events.push_front({0, true, trf("skipped ({}, {})", mainTheme(puzzle.themes, TR("Puzzle")), puzzle.rating)});
+    while (p.events.size() > 4) p.events.pop_back();
+    app_.dropTypedMove();
+    puzzleNext();
+}
+
+void PuzzlesPage::raceTimeUp() {
+    auto& p = *puzzle_;
+    // The puzzle asked when the time ran out: cut, neither counted nor to review.
+    if (p.play && !p.queue.empty()) {
+        PuzzleRun::Outcome outcome;
+        outcome.puzzle  = p.current;
+        outcome.cut     = true;
+        outcome.seconds = since(p.asked);
+        p.outcomes.push_back(outcome);
+    }
+    raceFinish();
+}
+
+void PuzzlesPage::stopRace() {
+    auto& p = *puzzle_;
+    if (!p.race || p.race->over()) return;
+    p.race->end = RaceState::End::Stopped;
+    raceFinish();
+}
+
+void PuzzlesPage::raceFinish() {
+    auto& p = *puzzle_;
+    finishPuzzles(p.race->end == RaceState::End::Stopped);
+    if (app_.scripted()) return;  // a run for screenshots leaves the profile as it was
+    RaceResult result;
+    result.mode    = raceModeKey(p.race->rules.kind);
+    result.seconds = p.race->rules.seconds;
+    result.scope   = p.scope;
+    result.score   = p.race->right;
+    result.at      = app_.now();
+    for (const auto& o : p.outcomes) result.puzzles.push_back(p.puzzles[o.puzzle].id);
+    appendRaceResult(puzzlesFolder(), result);
+    raceResults().push_back(std::move(result));
+}
+
+void PuzzlesPage::showOutcome(std::size_t puzzle) {
+    auto& p         = *puzzle_;
+    const auto play = puzzlePlay(p.puzzles[puzzle]);
+    if (!play) return;
+    p.missed_shown = static_cast<int>(puzzle);
+    p.current      = puzzle;
+    p.play         = play;
+    p.step         = 0;
+    showPuzzlePosition(p.current, 0);
+    app_.setFlip(play->before.sideToMove() == chess::Color::WHITE);
+}
+
+void PuzzlesPage::drawRaceColumn() {
+    auto& p          = *puzzle_;
+    const auto& race = *p.race;
+    const bool white = p.play->before.sideToMove() == chess::Color::BLACK;  // the solver: after the opponent's move
+    beginTinted("##race_question", ui::CARD_BD, SERIES_TINT);
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
+    ImGui::TextUnformatted(white ? TR("Your move, White") : TR("Your move, Black"));
+    ImGui::PopFont();
+    wrapped(TR("Play on the board, or type the move and press Enter. The opponent's next move is played by "
+               "RookStudio; the next puzzle comes at once."),
+            true);
+    app_.drawMoveField();
+    endTinted();
+    ImGui::Dummy(ImVec2(0, px(6)));
+
+    // The clock and the score.
+    if (race.clock()) {
+        bigCount(clockText(race.left), TR("left"));
+        ImGui::SameLine(0, px(30));
+    }
+    bigCount(ui::exactCount(race.right), p.record ? trf("right · record {}", *p.record) : std::string(TR("right")));
+    ImGui::Dummy(ImVec2(0, px(4)));
+    switch (race.rules.kind) {
+        case RaceKind::Timed:
+            wrapped(trf("Streak: {} of {} · {} more right: +{} s", race.streak, RACE_BONUS_STREAK,
+                        RACE_BONUS_STREAK - race.streak, RACE_BONUS),
+                    true);
+            break;
+        case RaceKind::NoMistakes:
+            wrapped(TR("No clock: take your time. The first mistake ends the race; a puzzle can be skipped, once."),
+                    true);
+            ImGui::BeginDisabled(race.skipped);
+            if (ImGui::Button(TR("Skip this one · Space"))) raceSkipPuzzle();
+            ImGui::EndDisabled();
+            if (!puzzle_) return;
+            ImGui::SameLine(0, px(8));
+            ImGui::TextDisabled("%s",
+                                race.skipped ? TR("skip used") : TR("1 allowed · it counts neither right nor wrong"));
+            break;
+        case RaceKind::ThreeErrors: {
+            const int allowed = raceMistakesAllowed(race.rules.kind);
+            std::string marks;
+            for (int i = 0; i < allowed; ++i) marks += i < race.mistakes ? "● " : "○ ";
+            ImGui::TextUnformatted(trf("Mistakes {}", marks).c_str());
+            if (race.mistakes == allowed - 1) {
+                ImGui::SameLine();
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", TR("the next one ends it"));
+            }
+            break;
+        }
+    }
+    if (!p.events.empty()) {
+        ImGui::Dummy(ImVec2(0, px(4)));
+        ImGui::TextDisabled("%s", TR("The last puzzles"));
+        for (const auto& e : p.events) {
+            const auto colour = e.right ? ui::GOOD : ui::WARN;
+            const auto delta  = e.delta != 0 ? fmt::format("{:+} s", e.delta)
+                                : e.right    ? std::string("·")
+                                             : std::string(TR("missed"));
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(colour), "%s", delta.c_str());
+            ImGui::SameLine(px(70));
+            wrapped(e.text, true);
+        }
+    }
+    ImGui::Dummy(ImVec2(0, px(6)));
+    if (ImGui::Button(TR("Stop · Esc"))) return stopRace();
+    if (p.stop_asked) {
+        ImGui::SameLine(0, px(8));
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                           race.clock() ? TR("Esc again to stop; the clock goes on.") : TR("Esc again to stop."));
+    }
+    ImGui::Dummy(ImVec2(0, px(4)));
+    wrapped(TR("No hint nor “I don't know” in a race: time is the price. The engine, the tree and your notes stay "
+               "quiet until the end; each puzzle's themes are shown at the end."),
+            true);
+}
+
+void PuzzlesPage::drawRaceEnd() {
+    auto& p          = *puzzle_;
+    const auto& race = *p.race;
+    std::vector<const PuzzleRun::Outcome*> missed;
+    double right_seconds = 0;
+    bool cut             = false;
+    for (const auto& o : p.outcomes) {
+        if (o.win) right_seconds += o.seconds;
+        if (o.cut) cut = true;
+        if (!o.win && !o.cut && !o.skipped) missed.push_back(&o);
+    }
+    ui::inlineIcon(ui::Icon::Check, ui::GOOD);
+    ImGui::SameLine();
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.35f);
+    ImGui::TextUnformatted(
+        trn("{}: {} right", "{}: {} right", race.right, raceName(race.rules), ui::exactCount(race.right)).c_str());
+    ImGui::PopFont();
+    const char* why = nullptr;
+    switch (race.end) {
+        case RaceState::End::Time:
+            why = TR("The time is up.");
+            break;
+        case RaceState::End::Mistakes:
+            why = race.rules.kind == RaceKind::NoMistakes ? TR("The first mistake ended it.")
+                                                          : TR("The third mistake ended it.");
+            break;
+        case RaceState::End::Stopped:
+            why = TR("Stopped.");
+            break;
+        case RaceState::End::NoPuzzle:
+            why = TR("No puzzle left of this choice at these ratings.");
+            break;
+        case RaceState::End::None:
+            break;
+    }
+    if (why) wrapped(why, true);
+    ImGui::Dummy(ImVec2(0, px(4)));
+    const bool best = race.right > 0 && (!p.record || race.right > *p.record);
+    bigCount(ui::exactCount(race.right), best       ? std::string(TR("right · a new record"))
+                                         : p.record ? trf("right · record {}", *p.record)
+                                                    : std::string(TR("right")));
+    ImGui::SameLine(0, px(30));
+    bigCount(ui::exactCount(missed.size()), TR("missed, to review tomorrow"));
+    if (p.hardest > 0) {
+        ImGui::SameLine(0, px(30));
+        bigCount(std::to_string(p.hardest), TR("the hardest solved"));
+    }
+    if (race.right > 0) {
+        ImGui::SameLine(0, px(30));
+        bigCount(fmt::format("{:.1f} s", right_seconds / race.right), TR("per right puzzle"));
+    }
+
+    // The puzzles in order, each one's position at a click.
+    if (!p.outcomes.empty()) {
+        ImGui::Dummy(ImVec2(0, px(6)));
+        ImGui::TextUnformatted(TR("The puzzles, in order"));
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("· green right, orange missed; a click shows the position and the solution"));
+        for (std::size_t i = 0; i < p.outcomes.size(); ++i) {
+            const auto& o      = p.outcomes[i];
+            const auto& puzzle = p.puzzles[o.puzzle];
+            const auto label   = fmt::format("{}##race_outcome_{}", puzzle.rating, i);
+            ui::sameLineOrWrap(std::to_string(puzzle.rating).c_str());
+            const auto tone = o.win ? ui::GOOD : o.cut || o.skipped ? ui::MUTED : ui::WARN;
+            ImGui::PushStyleColor(ImGuiCol_Button, ImGui::ColorConvertU32ToFloat4((tone & 0x00FFFFFF) | 0x40000000));
+            if (ImGui::SmallButton(label.c_str())) showOutcome(o.puzzle);
+            ImGui::PopStyleColor();
+            const auto theme = mainTheme(puzzle.themes, TR("Puzzle"));
+            tip(o.cut       ? trf("{} · cut by the end of time", theme)
+                : o.skipped ? trf("{} · skipped", theme)
+                : o.win     ? trf("{} · right in {:.1f} s", theme, o.seconds)
+                            : trf("{} · missed", theme));
+        }
+    }
+    drawMissedPuzzles(missed);
+
+    ImGui::Dummy(ImVec2(0, px(6)));
+    if (primaryButton(TR("Another · Enter"))) return raceAgain();
+    if (!missed.empty() && !p.practice) {
+        ImGui::SameLine();
+        if (ImGui::Button(trn("Review {} now", "Review the {} now", missed.size(), missed.size()).c_str()))
+            return reviewMissedPuzzles();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Back to the Training page · Esc"))) return closePuzzles(true);
+    ImGui::Dummy(ImVec2(0, px(4)));
+    wrapped(trf("Your rating: {}, unchanged. The records are kept by mode, clock and theme, today's and this week's "
+                "beside the record of all time.",
+                p.user_rating),
+            true);
+    if (cut) wrapped(TR("The last puzzle, cut by the end of time, does not count and does not go to review."), true);
+}
+
+void PuzzlesPage::drawRaceChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock) {
+    const auto kind = raceKindOf(how_).value_or(RaceKind::Timed);
+    ImGui::Spacing();
+    // The clock: Timed's 3 or 5 minutes, Three errors' none, 3 or 5.
+    int* seconds = kind == RaceKind::Timed         ? &timed_seconds_
+                   : kind == RaceKind::ThreeErrors ? &three_seconds_
+                                                   : nullptr;
+    if (seconds) {
+        const auto clock = [&](int s, const std::string& name) {
+            if (chip(name.c_str(), *seconds == s, fmt::format("race_clock_{}", s).c_str())) {
+                *seconds = s;
+                app_.setEnterStartsPuzzles(true);
+            }
+            ImGui::SameLine(0, px(4));
+        };
+        if (kind == RaceKind::ThreeErrors) clock(0, TR("No clock"));
+        clock(180, trf("{} min", 3));
+        clock(300, trf("{} min", 5));
+        ImGui::SameLine(0, px(8));
+    }
+    const auto rules = chosenRules();
+    const auto now   = app_.now();
+    const auto rec   = raceRecords(raceResults(), raceModeKey(rules.kind), rules.seconds, puzzles_theme_,
+                                   trainingDayEnd(now) - 24 * 3600, now);
+    const auto score = [](const std::optional<int>& n) { return n ? std::to_string(*n) : std::string("—"); };
+    ImGui::TextDisabled("%s", rec.ever ? trf("Record of {}: {} · today {} · this week {}", raceName(rules), *rec.ever,
+                                             score(rec.today), score(rec.week))
+                                             .c_str()
+                                       : TR("No race of these yet: your first one sets the record."));
+    tip(TR("A record for each theme and each clock."));
+    switch (rules.kind) {
+        case RaceKind::Timed:
+            wrapped(trf("The puzzles get harder: the first {} below your rating, then {} more each. Five right in a "
+                        "row: +{} s. A mistake: −{} s, and the next one. The score: the puzzles right.",
+                        RACE_START_BELOW, RACE_STEP, RACE_BONUS, RACE_PENALTY),
+                    true);
+            break;
+        case RaceKind::NoMistakes:
+            wrapped(trf("Until the first mistake, without a clock; one puzzle can be skipped. The puzzles get harder: "
+                        "the first {} below your rating, then {} more each.",
+                        RACE_START_BELOW, RACE_STEP),
+                    true);
+            break;
+        case RaceKind::ThreeErrors:
+            wrapped(trf("The third mistake ends it{}. The puzzles get harder: the first {} below your rating, then {} "
+                        "more each.",
+                        rules.seconds > 0 ? trf(", or the end of the {} minutes", rules.seconds / 60) : std::string(),
+                        RACE_START_BELOW, RACE_STEP),
+                    true);
+            break;
+    }
+    if (!state.ready) {
+        drawPuzzleStoreCard();
+        return;
+    }
+    const bool can = lock.empty();
+    if (primaryButton(TR("Start the race"), can) || (enter && can)) {
+        enter = false;
+        beginRace(rules);
+    }
+    tip(!lock.empty() ? lock : std::string(TR("On the Board page, the puzzles one after the other.")));
+    ImGui::SameLine(0, px(8));
+    ImGui::TextDisabled("%s", rules.kind == RaceKind::Timed
+                                  ? trf("Enter · Ctrl+K “race {} min”", rules.seconds / 60).c_str()
+                                  : TR("Enter"));
+    wrapped(TR("A race leaves your rating as it is: speed is not strength. A missed puzzle still goes to review; the "
+               "one cut by the end of time does not."),
+            true);
+    ImGui::TextDisabled("%s", TR("What leaves the machine: nothing, once the database is downloaded."));
+}
+
+void PuzzlesPage::drawMissedPuzzles(const std::vector<const PuzzleRun::Outcome*>& missed) {
+    auto& p = *puzzle_;
+    if (!missed.empty()) {
+        ImGui::Dummy(ImVec2(0, px(6)));
+        ImGui::TextUnformatted(TR("The missed"));
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("· a click shows the position and the solution"));
+        ui::beginCard("##puzzles_missed");
+        for (const auto* o : missed) {
+            const auto& puzzle = p.puzzles[o->puzzle];
+            const auto play    = puzzlePlay(puzzle);
+            if (!play) continue;
+            const auto question = boardOf(*play, 0);
+            const auto label    = fmt::format("{} · {}", mainTheme(puzzle.themes, p.title), puzzle.rating);
+            std::string yours   = localSan(o->played);
+            try {
+                if (const auto m = chess::uci::parseSan(question, o->played); m != chess::Move::NO_MOVE)
+                    yours = numbered(question, m);
+            } catch (const std::exception&) {
+            }
+            const auto said =
+                o->played.empty()
+                    ? trf("I don't know · the solution: {}", numbered(question, play->solution.front()))
+                    : trf("you: {} · the solution: {}", yours, numbered(question, play->solution.front()));
+            ImGui::PushID(static_cast<int>(o->puzzle));
+            if (ImGui::Selectable(label.c_str(), p.missed_shown == static_cast<int>(o->puzzle))) showOutcome(o->puzzle);
+            ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(10),
+                                     ImGui::GetContentRegionMax().x - ImGui::CalcTextSize(said.c_str()).x));
+            ImGui::TextDisabled("%s", said.c_str());
+            ImGui::PopID();
+        }
+        ui::endCard();
+    }
+}
+
+// ---------------------------------------------------------------------------
 // The Board page during a series
 
 void PuzzlesPage::puzzleKeys() {
@@ -983,6 +1539,29 @@ void PuzzlesPage::puzzleKeys() {
     const bool plain = !io.KeyCtrl && !io.KeyAlt && !io.KeySuper;
     const bool enter  = plain && keyboard::enterPressed();
     const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape, false);
+    if (p.race && !p.practice && p.phase != PuzzlePhase::End) {
+        // A race: Escape twice stops it (the clock going on meanwhile), Space passes No mistakes' puzzle once; no
+        // hint, no "I don't know".
+        if (escape) {
+            if (p.stop_asked)
+                stopRace();
+            else
+                p.stop_asked = true;
+        } else if (p.phase == PuzzlePhase::Asking && !app_.liveGameOn()) {
+            if (plain && ImGui::IsKeyPressed(ImGuiKey_Space, false))
+                raceSkipPuzzle();
+            else
+                app_.moveKeys();
+        }
+        return;
+    }
+    if (p.race && p.phase == PuzzlePhase::End && !app_.reviewRunning()) {
+        if (escape)
+            closePuzzles(true);
+        else if (enter)
+            raceAgain();
+        return;
+    }
     switch (p.phase) {
         case PuzzlePhase::Asking:
             if (escape) {
@@ -1037,7 +1616,7 @@ void PuzzlesPage::drawPuzzlePage() {
     if (!puzzle_) return;  // left by a key
     auto& p = *puzzle_;
     // The opponent's reply, half a second after a right move.
-    if (p.phase == PuzzlePhase::Reply && since(p.reply_at) >= REPLY_SECONDS && p.play &&
+    if (p.phase == PuzzlePhase::Reply && since(p.reply_at) >= (p.race ? RACE_REPLY_SECONDS : REPLY_SECONDS) && p.play &&
         p.step < p.play->solution.size()) {
         app_.playSessionMove(p.play->solution[p.step]);
         ++p.step;
@@ -1065,7 +1644,9 @@ void PuzzlesPage::drawPuzzlePage() {
             what += " · " + trf("puzzle rated {}", p.puzzles[p.current].rating);
         ImGui::TextDisabled("%s", what.c_str());
         std::string where;
-        if (p.phase != PuzzlePhase::End) {
+        if (p.race && !p.practice) {
+            if (p.phase != PuzzlePhase::End) where = trf("puzzle {}", p.done + 1);
+        } else if (p.phase != PuzzlePhase::End) {
             // The puzzle shown: once answered, it is among those done.
             const bool answered = p.phase == PuzzlePhase::Right || p.phase == PuzzlePhase::Wrong;
             const auto at       = std::clamp<std::size_t>(p.again || answered ? p.done : p.done + 1, 1, p.total);
@@ -1165,11 +1746,17 @@ void PuzzlesPage::drawPuzzleColumn() {
     const ui::TopicRegion topic(guide::topics::Puzzles);
     if (app_.liveGameOn()) {  // fair play (#48): a live game on Lichess stops the series where it is
         app_.drawFairPlayBanner();
-        if (ImGui::Button(TR("Stop · Esc"))) finishPuzzles(true);
+        if (ImGui::Button(TR("Stop · Esc"))) {
+            if (p.race && !p.practice && !p.race->over())
+                stopRace();
+            else
+                finishPuzzles(true);
+        }
         return;
     }
-    if (p.phase == PuzzlePhase::End) return drawPuzzleEnd();
+    if (p.phase == PuzzlePhase::End) return p.race ? drawRaceEnd() : drawPuzzleEnd();
     if (!p.play) return;
+    if (p.race && !p.practice) return drawRaceColumn();
     const auto& puzzle = p.puzzles[p.current];
     const auto& play   = *p.play;
 
@@ -1373,44 +1960,7 @@ void PuzzlesPage::drawPuzzleEnd() {
                 trf("your rating: {}", static_cast<int>(std::lround(now))));
         }
     }
-    if (!missed.empty()) {
-        ImGui::Dummy(ImVec2(0, px(6)));
-        ImGui::TextUnformatted(TR("The missed"));
-        ImGui::SameLine();
-        ImGui::TextDisabled("%s", TR("· a click shows the position and the solution"));
-        ui::beginCard("##puzzles_missed");
-        for (const auto* o : missed) {
-            const auto& puzzle = p.puzzles[o->puzzle];
-            const auto play    = puzzlePlay(puzzle);
-            if (!play) continue;
-            const auto question = boardOf(*play, 0);
-            const auto label    = fmt::format("{} · {}", mainTheme(puzzle.themes, p.title), puzzle.rating);
-            std::string yours   = localSan(o->played);
-            try {
-                if (const auto m = chess::uci::parseSan(question, o->played); m != chess::Move::NO_MOVE)
-                    yours = numbered(question, m);
-            } catch (const std::exception&) {
-            }
-            const auto said =
-                o->played.empty()
-                    ? trf("I don't know · the solution: {}", numbered(question, play->solution.front()))
-                    : trf("you: {} · the solution: {}", yours, numbered(question, play->solution.front()));
-            ImGui::PushID(static_cast<int>(o->puzzle));
-            if (ImGui::Selectable(label.c_str(), p.missed_shown == static_cast<int>(o->puzzle))) {
-                p.missed_shown = static_cast<int>(o->puzzle);
-                p.current      = o->puzzle;
-                p.play         = play;
-                p.step         = 0;
-                showPuzzlePosition(p.current, 0);
-                app_.setFlip(play->before.sideToMove() == chess::Color::WHITE);
-            }
-            ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(10),
-                                     ImGui::GetContentRegionMax().x - ImGui::CalcTextSize(said.c_str()).x));
-            ImGui::TextDisabled("%s", said.c_str());
-            ImGui::PopID();
-        }
-        ui::endCard();
-    }
+    drawMissedPuzzles(missed);
     // Online: where the batch's results are.
     if (p.source == PuzzleRun::Source::Online) {
         ImGui::Dummy(ImVec2(0, px(4)));
@@ -1526,6 +2076,7 @@ void PuzzlesPage::drawChooser(bool& enter) {
 
     // Where they come from.
     ImGui::Spacing();
+    ImGui::TextDisabled("%s", TR("Where from"));
     const auto source = [&](bool online, const char* name, const std::string& text) {
         ImGui::BeginGroup();
         if (ImGui::RadioButton(fmt::format("{}##puzzles_source_{}", name, online ? 1 : 0).c_str(),
@@ -1545,6 +2096,35 @@ void PuzzlesPage::drawChooser(bool& enter) {
                        : std::string(TR("Lichess's database (CC0), on your disk once downloaded.")));
     source(true, TR("Online"),
            TR("Your Lichess puzzles, never seen, at your Lichess rating; your answers go back to it."));
+    ImGui::Spacing();
+
+    // How they are solved (#128): a series, or a race; online, a series only (Lichess chooses the puzzles).
+    ImGui::TextDisabled("%s", TR("How"));
+    {
+        const auto way = [&](const char* key, const char* name, const char* what) {
+            const bool allowed = !puzzles_online_ || std::string_view(key) == "series";
+            ui::sameLineOrWrap(name);
+            ImGui::BeginDisabled(!allowed);
+            if (chip(name, allowed && (how_ == key || (puzzles_online_ && std::string_view(key) == "series")),
+                     fmt::format("how_{}", key).c_str())) {
+                how_ = key;
+                app_.setEnterStartsPuzzles(true);
+            }
+            ImGui::EndDisabled();
+            tip(what);
+        };
+        way("series", TR("A series"), TR("Twenty puzzles at your level; your rating moves."));
+        way(raceModeKey(RaceKind::Timed), TR("Timed"),
+            TR("Three or five minutes, the puzzles getting harder; five right in a row add time, a mistake takes "
+               "some. Elsewhere: Puzzle Storm (Lichess), Puzzle Rush timed (chess.com)."));
+        way(raceModeKey(RaceKind::NoMistakes), TR("No mistakes"),
+            TR("Until the first mistake, one puzzle skipped allowed, without a clock. Elsewhere: Puzzle Streak "
+               "(Lichess)."));
+        way(raceModeKey(RaceKind::ThreeErrors), TR("Three errors"),
+            TR("The third mistake ends it, with a clock or without. Elsewhere: Puzzle Rush, Survival (chess.com)."));
+        if (puzzles_online_ && how_ != "series")
+            wrapped(TR("Online, Lichess chooses the puzzles: a series only. The races are offline."), true);
+    }
     ImGui::Spacing();
 
     // The theme: chips, then every theme and opening.
@@ -1653,6 +2233,15 @@ void PuzzlesPage::drawChooser(bool& enter) {
             "%s", trf("The batch under way is of “{}”: the next one takes the theme chosen.",
                       onlineBatch()->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(onlineBatch()->angle))
                       .c_str());
+
+    // A race: its clock, its records and its rules, then what starts (#128).
+    if (!puzzles_online_ && raceKindOf(how_)) {
+        drawRaceChoice(enter, state, lock);
+        ImGui::PopTextWrapPos();
+        if (!ImGui::IsAnyItemActive()) saveChoice();
+        ui::endCard();
+        return;
+    }
 
     // The difficulty: Lichess's five levels, and offline a range of the user's (#121); then what starts.
     ImGui::Spacing();

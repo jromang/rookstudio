@@ -635,8 +635,15 @@ PuzzleChoice readPuzzleChoice(const fs::path& folder) {
         });
         entries.entry("low", [&] { out.low = j->value("low", out.low); });
         entries.entry("high", [&] { out.high = j->value("high", out.high); });
+        entries.entry("how", [&] { out.how = j->value("how", out.how); });
+        entries.entry("timed_seconds", [&] { out.timed_seconds = j->value("timed_seconds", out.timed_seconds); });
+        entries.entry("three_seconds", [&] { out.three_seconds = j->value("three_seconds", out.three_seconds); });
         entries.sayUnread();
     }
+    // A way or a clock it does not know (a hand edit, a later version): the default's.
+    if (out.how != "series" && !raceKindOf(out.how)) out.how = "series";
+    if (out.timed_seconds != 180 && out.timed_seconds != 300) out.timed_seconds = 180;
+    if (out.three_seconds != 0 && out.three_seconds != 180 && out.three_seconds != 300) out.three_seconds = 0;
     // Kept within the scale, the low bound under the high one (a hand edit).
     out.low  = std::clamp(out.low, PUZZLE_RANGE_MIN, PUZZLE_RANGE_MAX - PUZZLE_RANGE_STEP);
     out.high = std::clamp(out.high, out.low + PUZZLE_RANGE_STEP, PUZZLE_RANGE_MAX);
@@ -651,7 +658,10 @@ bool writePuzzleChoice(const fs::path& folder, const PuzzleChoice& choice) {
         {{"theme", choice.theme},
          {"difficulty", choice.difficulty == PuzzleDifficulty::Range ? "range" : difficultyKey(choice.difficulty)},
          {"low", choice.low},
-         {"high", choice.high}});
+         {"high", choice.high},
+         {"how", choice.how},
+         {"timed_seconds", choice.timed_seconds},
+         {"three_seconds", choice.three_seconds}});
 }
 
 }  // namespace fcg

@@ -33,6 +33,7 @@
 #include <study/training.hpp>
 
 #include "jobs.hpp"
+#include "puzzle_race.hpp"
 #include "zstd_reading.hpp"
 
 namespace fcg {
@@ -223,11 +224,17 @@ constexpr int PUZZLE_RANGE_STEP = 50;
 [[nodiscard]] std::optional<std::pair<int, int>> puzzleRangeIn(std::string_view text);
 
 // The page's choice, kept from a launch to the next (choice.json in the profile's puzzles/ folder): the theme ("" every
-// theme, a theme's key, "opening:<key>"), the difficulty, the range's bounds (kept while a level is chosen).
+// theme, a theme's key, "opening:<key>"), the difficulty, the range's bounds (kept while a level is chosen), and how
+// they are solved.
+// How they are solved (#128): "series", or a race's mode (raceModeKey()); a Timed race's clock (180 or 300 seconds),
+// a Three errors race's (0 without one, 180 or 300).
 struct PuzzleChoice {
     std::string theme;
     PuzzleDifficulty difficulty = PuzzleDifficulty::Normal;
     int low = 1400, high = 1600;
+    std::string how                            = "series";
+    int timed_seconds                          = 180;
+    int three_seconds                          = 0;
     bool operator==(const PuzzleChoice&) const = default;
 };
 [[nodiscard]] PuzzleChoice readPuzzleChoice(const std::filesystem::path& folder);
@@ -270,7 +277,10 @@ struct PuzzleRun {
     struct Outcome {
         std::size_t puzzle = 0;
         bool win           = false;
-        std::string played;  // the wrong move in SAN, "" for "I don't know"
+        std::string played;      // the wrong move in SAN, "" for "I don't know"
+        bool skipped   = false;  // a race's: passed (No mistakes), neither right nor wrong
+        bool cut       = false;  // a race's: cut by the end of its time, not answered
+        double seconds = 0;
     };
     std::vector<Outcome> outcomes;
     double rating_start = 0;  // the user's rating when the series began (offline)
@@ -284,6 +294,21 @@ struct PuzzleRun {
     double took      = 0;
     bool stopped     = false;
     int missed_shown = -1;  // the missed puzzle whose position the board shows
+
+    // A race (#128): its rules and how it goes; none for a series. The user's rating stays as it is.
+    std::optional<RaceState> race;
+    std::string scope;          // the race's theme, as its records keep it ("" every theme)
+    int user_rating = 0;        // when it began
+    int hardest     = 0;        // the hardest puzzle solved
+    std::optional<int> record;  // the best score of these rules and scope before it
+    struct RaceEvent {
+        int delta  = 0;  // the seconds it gave or took, 0 for none
+        bool right = false;
+        std::string text;
+    };
+    std::deque<RaceEvent> events;                  // the last ones, the newest first
+    bool stop_asked = false;                       // Escape once: a second one stops it
+    std::chrono::steady_clock::time_point ticked;  // the clock's last run
 };
 
 }  // namespace fcg

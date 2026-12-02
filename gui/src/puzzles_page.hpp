@@ -80,6 +80,11 @@ class PuzzlesPage final : public TrainingKind {
     [[nodiscard]] const char* reviewOnlyLabel() const override;
     // Lichess's puzzle database read from `source` (an http(s) address, else a file of the disk) into the store.
     void startOffline(std::string source);
+    // A race (#128) of the offline puzzles of the theme chosen, with these rules; false when none can start (no
+    // database, the Board held, no puzzle of the theme).
+    bool beginRace(RaceRules rules);
+    // The rules the page's choice makes (its race's mode and clock), Timed's for a series.
+    [[nodiscard]] RaceRules chosenRules() const;
 
     // What the other parts of the Training page show of them: the database on the disk (its state, its store, null
     // when there is none), the user's rating, their puzzles.
@@ -142,6 +147,22 @@ class PuzzlesPage final : public TrainingKind {
     void puzzleSolutionStep();  // the solution, a move at a time
     void puzzleNext();
     void finishPuzzles(bool stopped);
+    void endOfQueue();  // no puzzle left to ask: the series' end, or the race's
+    // A race (#128).
+    [[nodiscard]] std::unique_ptr<PuzzleRun> makeRace(RaceRules rules);  // its puzzles picked; null when none
+    void raceAgain();                                                    // Another: the same rules, the board kept
+    void raceAnswered(bool win);  // the puzzle's answer counted, then the next one or the end
+    void raceGrade(bool win);
+    void raceSkipPuzzle();  // No mistakes' one skip
+    void raceTimeUp();      // the puzzle asked cut, the race over
+    void stopRace();
+    void raceFinish();                                     // over: the end shown, the result kept with the records
+    void showOutcome(std::size_t puzzle);                  // at the end, a puzzle's position and its solution's arrow
+    [[nodiscard]] std::vector<RaceResult>& raceResults();  // read from the profile once
+    void drawRaceChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock);
+    void drawRaceColumn();
+    void drawRaceEnd();
+    void drawMissedPuzzles(const std::vector<const PuzzleRun::Outcome*>& missed);
     void reviewMissedPuzzles();  // "Review the 4 now": the puzzles missed in a series of their own
     void closePuzzles(bool to_training);
     void dropPuzzles();  // another game came on the board: the series left where it is
@@ -184,6 +205,11 @@ class PuzzlesPage final : public TrainingKind {
     int puzzles_low_ = 1400, puzzles_high_ = 1600;  // the range's bounds, kept while a level is chosen
     bool choice_loaded_ = false;
     PuzzleChoice choice_saved_;
+    // How they are solved (#128): "series", or a race's mode; the races' clocks.
+    std::string how_   = "series";
+    int timed_seconds_ = 180;
+    int three_seconds_ = 0;
+    std::optional<std::vector<RaceResult>> race_results_;
     // The range's slider: the bound typed (1 low, 2 high, 0 none) and its text; the puzzles by rating of each list
     // (-1 every puzzle) of the store they were counted in, counted off the frame.
     int range_typing_      = 0;

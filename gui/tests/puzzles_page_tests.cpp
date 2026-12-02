@@ -621,6 +621,168 @@ TEST_CASE("puzzles page: a series of the database on the Board, a right answer a
     CHECK(app.left.empty());
 }
 
+// The puzzle asked in a race played to its end: the solver's moves, the opponent's replies played by the page.
+void solveAsked(FakeApp& app, PuzzlesPage& page, Frames& frames) {
+    const auto* run = page.series();
+    const auto id   = run->puzzles[run->current].id;
+    while (page.series() == run && run->phase != PuzzleRun::Phase::End && run->puzzles[run->current].id == id) {
+        if (run->phase == PuzzleRun::Phase::Asking) {
+            page.sessionMove(moveAt(app, run->puzzles[run->current].moves[1 + run->step]));
+        } else {
+            REQUIRE(waitUntil([&] {
+                frames.draw(app, boardPage(page));
+                return run->phase != PuzzleRun::Phase::Reply;
+            }));
+        }
+    }
+}
+
+TEST_CASE("puzzles page: a race against the clock, the next puzzle at once, the rating left alone, its record (#128)") {
+    ScratchDir profile("puzzles-race");
+    ScratchDir files("puzzles-race-files");
+    const auto file = files / "lichess_db_puzzle.csv.zst";
+    std::ofstream(file, std::ios::binary) << database(madePuzzles(30, 128));
+    FakeApp app(profile);
+    PuzzlesPage page(app);
+    page.startOffline(file.string());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return page.storeState().ready;
+        },
+        60s));
+    const auto labels = commands(page);
+    CHECK(has(labels, "Race: timed, 3 min"));
+    CHECK(has(labels, "Race: no mistakes"));
+
+    // Timed, 3 minutes, as its focus word starts it.
+    FocusWords words("puzzles-race=timed-180");
+    page.addFocusWords(words, "puzzles-race=timed-180");
+    REQUIRE(words.applied());
+    REQUIRE(page.onBoard());
+    CHECK(app.board_title == "Puzzles · Timed, 3 min");
+    const auto* run = page.series();
+    REQUIRE(run);
+    REQUIRE(run->race);
+    CHECK(run->race->left == doctest::Approx(180).epsilon(0.01));
+    CHECK_FALSE(run->record);
+    CHECK(page.hidesAids());
+    Frames frames;
+    frames.draw(app, boardPage(page));
+
+    // Solved: counted, the next puzzle asked at once.
+    const auto first = run->puzzles[run->current];
+    solveAsked(app, page, frames);
+    CHECK(run->race->right == 1);
+    CHECK(run->phase == PuzzleRun::Phase::Asking);
+    const auto second = run->puzzles[run->current];
+    CHECK(second.id != first.id);
+
+    // Missed: ten seconds less, the next one at once, a card of the day's review; no result, no rating.
+    page.sessionMove(wrongMove(app, second.moves[1]));
+    CHECK(run->race->mistakes == 1);
+    CHECK(run->race->left < 171);
+    CHECK(run->phase == PuzzleRun::Phase::Asking);
+    CHECK(run->puzzles[run->current].id != second.id);
+    CHECK(page.puzzleRecord().cards.count(second.id) == 1);
+    CHECK(page.puzzleRecord().results.empty());
+    CHECK_FALSE(page.puzzleRecord().rating);
+    CHECK(page.hidesAids());
+
+    // Escape once asks, the race goes on; a second time stops it, its result kept.
+    frames.draw(app, boardPage(page), ImGuiKey_Escape);
+    CHECK(run->stop_asked);
+    CHECK(run->phase == PuzzleRun::Phase::Asking);
+    frames.draw(app, boardPage(page), ImGuiKey_Escape);
+    CHECK(run->phase == PuzzleRun::Phase::End);
+    CHECK(run->race->end == RaceState::End::Stopped);
+    CHECK_FALSE(page.hidesAids());
+    const auto kept = readRaceResults(profile / "puzzles");
+    REQUIRE(kept.size() == 1);
+    CHECK(kept[0].mode == "timed");
+    CHECK(kept[0].seconds == 180);
+    CHECK(kept[0].score == 1);
+    CHECK(kept[0].puzzles == std::vector<std::string>{first.id, second.id});
+    frames.draw(app, boardPage(page));
+
+    // Enter: another, on the board taken once; the first one's score its record.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    run = page.series();
+    REQUIRE(run);
+    REQUIRE(run->race);
+    CHECK(run->record == 1);
+    CHECK(run->phase == PuzzleRun::Phase::Asking);
+    CHECK(app.taken == 1);
+
+    // The time runs out while a puzzle is asked: cut, neither counted nor to review.
+    const auto asked                        = run->puzzles[run->current];
+    const_cast<PuzzleRun*>(run)->race->left = 0.001;
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return run->phase == PuzzleRun::Phase::End;
+    }));
+    CHECK(run->race->end == RaceState::End::Time);
+    REQUIRE(run->outcomes.size() == 1);
+    CHECK(run->outcomes[0].cut);
+    CHECK(page.puzzleRecord().cards.count(asked.id) == 0);
+    CHECK(readRaceResults(profile / "puzzles").size() == 2);
+    frames.draw(app, boardPage(page));
+
+    // Escape: back to the Training page, the Board given back.
+    frames.draw(app, boardPage(page), ImGuiKey_Escape);
+    CHECK_FALSE(page.onBoard());
+    REQUIRE(app.given_back.size() == 1);
+}
+
+TEST_CASE("puzzles page: No mistakes' one skip, its first mistake the end, the choice of the way kept (#128)") {
+    ScratchDir profile("puzzles-streak");
+    ScratchDir files("puzzles-streak-files");
+    const auto file = files / "lichess_db_puzzle.csv.zst";
+    std::ofstream(file, std::ios::binary) << database(madePuzzles(20, 129));
+    FakeApp app(profile);
+    PuzzlesPage page(app);
+    page.startOffline(file.string());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return page.storeState().ready;
+        },
+        60s));
+
+    // Chosen on the Puzzles part, kept in the profile; Enter starts it there.
+    FocusWords words("puzzles-how=no-mistakes");
+    page.addFocusWords(words, "puzzles-how=no-mistakes");
+    REQUIRE(words.applied());
+    Frames frames;
+    frames.draw(app, [&] { page.drawPart(); });
+    CHECK(readPuzzleChoice(profile / "puzzles").how == "no-mistakes");
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    REQUIRE(page.onBoard());
+    const auto* run = page.series();
+    REQUIRE(run->race);
+    CHECK(run->race->rules.kind == RaceKind::NoMistakes);
+    CHECK_FALSE(run->race->clock());
+
+    // Space passes one puzzle, once.
+    const auto skipped = run->puzzles[run->current];
+    frames.draw(app, boardPage(page), ImGuiKey_Space);
+    CHECK(run->race->skipped);
+    REQUIRE(run->outcomes.size() == 1);
+    CHECK(run->outcomes[0].skipped);
+    CHECK(run->puzzles[run->current].id != skipped.id);
+    const auto next = run->puzzles[run->current];
+    frames.draw(app, boardPage(page), ImGuiKey_Space);
+    CHECK(run->puzzles[run->current].id == next.id);  // used: Space does nothing
+
+    // The first mistake ends it.
+    page.sessionMove(wrongMove(app, next.moves[1]));
+    CHECK(run->phase == PuzzleRun::Phase::End);
+    CHECK(run->race->end == RaceState::End::Mistakes);
+    CHECK(page.puzzleRecord().cards.count(next.id) == 1);
+    CHECK(page.puzzleRecord().cards.count(skipped.id) == 0);
+    frames.draw(app, boardPage(page));
+}
+
 TEST_CASE("puzzles page: a range of ratings (#121), its puzzles only, none to start when it has none, kept") {
     ScratchDir profile("puzzles-page-range");
     ScratchDir files("puzzles-page-range-files");

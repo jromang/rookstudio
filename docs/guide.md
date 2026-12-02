@@ -2123,8 +2123,9 @@ Openings and Lichess, in the views *Study* and *Everything*. A view you made bef
 Home page offers once to add the page to the view shown (*Add it to …*, or *Not now*), and Ctrl+K *Training* leads
 there meanwhile.
 
-Its title has six parts: **Today** (the day's review, the kinds of exercises, the puzzles to start), **Puzzles** (the
-same choice of puzzles, Lichess's database kept on your disk, your results by theme), **My mistakes** (see [Your
+Its title has seven parts: **Today** (the day's review, the kinds of exercises, the puzzles to start), **Puzzles** (the
+same choice of puzzles, Lichess's database kept on your disk, your results by theme), **Collections** (your own
+exercises, see [Collections of exercises](#collections-of-exercises)), **My mistakes** (see [Your
 mistakes as exercises](#your-mistakes-as-exercises)), **Guess the moves** (see [Guessing the
 moves](#guessing-the-moves)), **Endgames** (see [Endgames against the tables](#endgames-against-the-tables) and
 [Mates](#mates)) and **Vision** (see [Board vision](#board-vision)). A card for each kind of exercise leads to its part.
@@ -2163,7 +2164,9 @@ try, or among *All themes…*, which lists every theme and every opening with it
 one); and a difficulty, one of Lichess's five: *Easiest* (600 points under your rating), *Easier* (300 under), *Your
 rating*, *Harder* (300 over), *Hardest* (600 over). *Start · 20 puzzles* (Enter) begins a series near the rating chosen,
 never a puzzle you saw before; Ctrl+K has *Puzzles: Fork* and the other themes, which start a series at once. The
-choice is kept for the next time.
+choice is kept for the next time. *How* gives a series, a race (see [Races](#races)) or Woodpecker cycles (see
+[Woodpecker](#woodpecker)); *Where from* *A collection* takes your own exercises (see [Collections of
+exercises](#collections-of-exercises)).
 
 **A range of ratings.** Offline, *Range…* chooses the puzzles' ratings yourself, whatever yours: 1400 to 1600, say. Its
 slider goes from 400 (and below) to 3000 (and above) by 50 points; behind it, the puzzles of the theme chosen by rating,
@@ -2220,6 +2223,65 @@ When Lichess cannot take the answers they stay on the disk, said with what to do
 by themselves a minute later, even if RookStudio was closed meanwhile; the network down, sent again a minute later;
 the token refused, sent once the account is linked again. *Try again now* does not wait. What leaves the machine: the
 batch asked for (its theme or opening, its difficulty), then each puzzle's id with right or wrong, rated or not.
+
+### Races
+
+*How* on the Puzzles part gives three races besides *A series*, on the database offline or on a collection. Your rating
+stays as it is: speed is not strength.
+
+- **Timed**: 3 or 5 minutes; five right in a row add 5 seconds, a mistake takes 10 and the next puzzle comes.
+  Elsewhere, Puzzle Storm or a timed Puzzle Rush.
+- **No mistakes**: no clock, until the first mistake; one puzzle can be skipped (Space). Elsewhere, Puzzle Streak.
+- **Three errors**: the third mistake ends it, without a clock or with 3 or 5 minutes. Elsewhere, Puzzle Rush's
+  Survival.
+
+The puzzles get harder one after the other: the first 400 points under your rating, then 30 more each, never twice the
+same in a race, those of the past month last. A race runs on the Board page: the next puzzle comes at once, without a
+hint or *I don't know*, the engine, the tree and your notes quiet until the end; Escape twice stops it (the clock goes
+on after the first). At the end: your score against the record of the mode, the clock and the theme (today's and this
+week's beside it), the puzzles missed, the hardest solved, the time per puzzle, and every puzzle in order (a click
+shows its position and its solution); *Another* (Enter), *Review the 4 now*, *Back to the Training page*. A missed
+puzzle goes to the day's review; the one cut by the end of time does not. Ctrl+K has *Race: timed, 3 min* and the
+others. The races are kept in the profile's `puzzles/races.jsonl`.
+
+### Collections of exercises
+
+The **Collections** part keeps your own exercises. *Import exercises…* (Ctrl+O, a file dropped on the Training page, or
+Ctrl+K *Import exercises…*) reads a file in the background, with *Cancel*:
+
+- EPD: the position, and bm (the move to find, or several) or am (the move to avoid); id and c0 give the name and the
+  comment;
+- PGN: each game an exercise, its FEN its position, its moves the solution (RookStudio plays the opponent's), a
+  variation another move admitted;
+- a list of FEN (.txt, one a line): no solution, the engine judges.
+
+Before anything is kept, it says what it read and the lines it left out, with their number and why (an illegal bm, a
+king missing): correct them in the file and import it again, and only the new positions enter. *Its misses go to
+review* sends the missed exercises to the day's review; it is unchecked first, for a suite of tests. The list gives
+each collection's exercises, results and cards; its ⋯ menu solves it, renames it (F2), exports it as EPD or PGN,
+resets its results or deletes it (Del): a bar says what goes, and Ctrl+Z gives it back.
+
+A collection is solved from the Puzzles part: *Where from* *A collection*, then *How*: a series of 20 in its order from
+where it stopped, or a race, its exercises mixed. A written solution decides; without one, and for am, the analysis
+engine judges: 2 seconds on the position, 2 after your move, right within 0.3 pawn of the best (0.5 for am), as for
+your mistakes. A race with a clock leaves out the exercises the engine judges. Collections leave your rating alone.
+They are kept in the profile's `puzzles/collections` folder.
+
+### Woodpecker
+
+*How* *Woodpecker* solves a fixed set in cycles, each aimed at half the time of the one before (the method of Axel
+Smith and Hans Tikkanen, *The Woodpecker Method*). *A new set…* draws it once: puzzles of the database by themes,
+ratings (your rating less 200 to plus 100 proposed) and size (50 to 500, 100 proposed), never seen ones first; or a
+collection, whole or its first exercises. One set is under way at a time.
+
+The first cycle has no target: it measures. Each cycle mixes the order; its clock counts the time spent on the puzzles,
+not the pauses: Escape pauses it, and Home's line or the Puzzles part takes it up where it stopped. A missed puzzle
+shows its solution and comes back at the next cycle; it does not go to the day's review. At a cycle's end: the
+cycles' times and right ones, and the next target (half of the last, never under 10 seconds a puzzle) after two days
+of rest, proposed and never imposed; Home says when the next cycle is ready. A cycle that holds its target with 95 %
+right ends the set. The sets wait on the Collections part with their cycles: *Resume*, *Restart* (a new cycle 1),
+*Delete…* (Ctrl+Z gives it back). Your rating stays as it is. The sets are kept in the profile's `puzzles/woodpecker`
+folder.
 
 ### Your mistakes as exercises
 

@@ -2451,17 +2451,18 @@ Zügen, wie viele Notizen die Stellung hat, und führt zum Tab Baum (Alt+3). Wä
 gespielt wird, sind die Notizen mit dem Baum ausgeblendet.
 
 ## Die Seite Training
-<!-- en: the-training-page 5ebf17d1 -->
+<!-- en: the-training-page 843dc935 -->
 
 Die Seite **Training** versammelt, was heute wiederkommt, dann die Übungen nach Art. Sie steht in der Leiste zwischen
 Eröffnungen und Lichess, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die du vorher erstellt hast, ändert sich
 nicht von selbst: Die Startseite bietet einmal an, die Seite zur gezeigten Ansicht hinzuzufügen (*Zu … hinzufügen* oder
 *Nicht jetzt*), und Strg+K *Training* führt bis dahin dorthin.
 
-Ihr Titel hat sechs Teile: **Heute** (die Wiederholung des Tages, die Arten von Übungen, die zu startenden Aufgaben),
+Ihr Titel hat sieben Teile: **Heute** (die Wiederholung des Tages, die Arten von Übungen, die zu startenden Aufgaben),
 **Aufgaben** (dieselbe Auswahl an Aufgaben, die auf deiner Festplatte aufbewahrte Datenbank von Lichess, deine
-Ergebnisse nach Thema), **Meine Fehler** (siehe [Deine Fehler als Übungen](#deine-fehler-als-übungen)), **Züge erraten**
-(siehe [Züge erraten](#züge-erraten)), **Endspiele** (siehe [Endspiele gegen die
+Ergebnisse nach Thema), **Sammlungen** (deine eigenen Übungen, siehe [Übungssammlungen](#übungssammlungen)), **Meine
+Fehler** (siehe [Deine Fehler als Übungen](#deine-fehler-als-übungen)), **Züge erraten** (siehe [Züge
+erraten](#züge-erraten)), **Endspiele** (siehe [Endspiele gegen die
 Tablebases](#endspiele-gegen-die-tablebases) und [Matts](#matts)) und **Visualisierung** (siehe
 [Brettvisualisierung](#brettvisualisierung)). Eine Karte für jede Art von Übung führt zu ihrem Teil. Alles funktioniert
 offline; was an Lichess geht, steht dort, wo du es wählst.
@@ -2483,7 +2484,7 @@ Aufgaben zusammen mit anderen Arten fällig, wiederholen *Nur meine Fehler* und 
 alles, ebenso Strg+K *Alles wiederholen*.
 
 ### Aufgaben
-<!-- en: puzzles 5364298e -->
+<!-- en: puzzles c291a5f8 -->
 
 Lichess veröffentlicht seine Aufgaben jeden Monat als Datenbank (database.lichess.org, CC0): 6.193.530 Aufgaben im
 November 2026, jede mit ihrer Wertung, ihren Themen und, vor Zug 20, ihrer Eröffnung. RookStudio bewahrt sie auf deiner
@@ -2504,7 +2505,9 @@ Buchstaben, um eines zu finden); und eine Schwierigkeit, eine der fünf von Lich
 deiner Wertung), *Leichter* (300 darunter), *Deine Wertung*, *Schwerer* (300 darüber), *Sehr schwer* (600 darüber).
 *Start · 20 Aufgaben* (Enter) beginnt eine Serie nahe der gewählten Wertung, nie mit einer Aufgabe, die du schon gesehen
 hast; Strg+K hat *Aufgaben: Gabel* und die anderen Themen, die sofort eine Serie starten. Die Auswahl bleibt für das
-nächste Mal erhalten.
+nächste Mal erhalten. *Wie* gibt eine Serie, ein Rennen (siehe [Rennen](#rennen)) oder Woodpecker-Zyklen (siehe
+[Woodpecker](#woodpecker)); *Woher* *Eine Sammlung* nimmt deine eigenen Übungen (siehe
+[Übungssammlungen](#übungssammlungen)).
 
 **Ein Wertungsbereich.** Offline wählst du mit *Bereich…* die Wertung der Aufgaben selbst, unabhängig von deiner: zum
 Beispiel 1400 bis 1600. Sein Schieberegler reicht von 400 (und darunter) bis 3000 (und darüber) in Schritten von 50
@@ -2570,6 +2573,74 @@ Anfragen (429), eine Minute später von selbst erneut gesendet, auch wenn RookSt
 Netz weg, eine Minute später erneut gesendet; das Token abgelehnt, gesendet, sobald das Konto erneut verknüpft ist.
 *Jetzt erneut versuchen* wartet nicht. Was den Computer verlässt: die Anfrage nach dem Paket (sein Thema oder seine
 Eröffnung, seine Schwierigkeit), dann die ID jeder Aufgabe mit richtig oder falsch, gewertet oder nicht.
+
+### Rennen
+<!-- en: races 5ed5a248 -->
+
+*Wie* im Teil Aufgaben gibt neben *Eine Serie* drei Rennen, auf der Offline-Datenbank oder auf einer Sammlung. Deine
+Wertung bleibt, wie sie ist: Tempo ist nicht Stärke.
+
+- **Gegen die Uhr**: 3 oder 5 Minuten; fünf richtige in Folge bringen 5 Sekunden, ein Fehler kostet 10, und die nächste
+  Aufgabe kommt. Anderswo: Puzzle Storm oder ein Puzzle Rush mit Zeit.
+- **Fehlerfrei**: ohne Uhr, bis zum ersten Fehler; eine Aufgabe darf übersprungen werden (Leertaste). Anderswo: Puzzle
+  Streak.
+- **Drei Fehler**: Der dritte Fehler beendet es, ohne Uhr oder mit 3 oder 5 Minuten. Anderswo: Survival von Puzzle
+  Rush.
+
+Die Aufgaben werden eine nach der anderen schwerer: die erste 400 Punkte unter deiner Wertung, dann jede 30 höher, nie
+zweimal dieselbe in einem Rennen, die im vergangenen Monat gesehenen zuletzt. Ein Rennen läuft auf der Seite Brett: Die
+nächste Aufgabe kommt sofort, ohne Hinweis und ohne *Ich weiß es nicht*, die Engine, der Baum und deine Notizen
+schweigen bis zum Ende; zweimal Esc hält es an (nach dem ersten läuft die Uhr weiter). Am Ende: deine Punktzahl gegen
+den Rekord des Modus, der Uhr und des Themas (die von heute und dieser Woche daneben), die verfehlten Aufgaben, die
+schwerste gelöste, die Zeit pro Aufgabe und jede Aufgabe der Reihe nach (ein Klick zeigt ihre Stellung und ihre
+Lösung); *Noch eins* (Enter), *Die 4 jetzt wiederholen*, *Zurück zur Seite Training*. Eine verfehlte Aufgabe kommt in
+die Wiederholung des Tages; die vom Ende der Zeit abgeschnittene nicht. Strg+K hat *Rennen: gegen die Uhr, 3 min* und
+die anderen. Die Rennen werden in der Datei `puzzles/races.jsonl` des Profils aufbewahrt.
+
+### Übungssammlungen
+<!-- en: collections-of-exercises a77c875d -->
+
+Der Teil **Sammlungen** bewahrt deine eigenen Übungen auf. *Übungen importieren…* (Strg+O, eine auf die Seite Training
+gezogene Datei oder Strg+K *Übungen importieren…*) liest eine Datei im Hintergrund, mit *Abbrechen*:
+
+- EPD: die Stellung und bm (der zu findende Zug, oder mehrere) oder am (der zu vermeidende Zug); id und c0 geben den
+  Namen und den Kommentar;
+- PGN: jede Partie eine Übung, ihr FEN ihre Stellung, ihre Züge die Lösung (RookStudio spielt die des Gegners), eine
+  Variante ein weiterer zugelassener Zug;
+- eine FEN-Liste (.txt, eine pro Zeile): keine Lösung, die Engine urteilt.
+
+Bevor etwas aufbewahrt wird, sagt der Import, was er gelesen hat, und die Zeilen, die er ausgelassen hat, mit ihrer
+Nummer und dem Grund (ein illegales bm, ein fehlender König): Korrigiere sie in der Datei und importiere sie erneut,
+dann kommen nur die neuen Stellungen hinzu. *Verfehlte kommen in die Wiederholung* schickt die verfehlten Übungen in die
+Wiederholung des Tages; es ist anfangs nicht angehakt, passend für eine Testsuite. Die Liste gibt die Übungen,
+Ergebnisse und Karten jeder Sammlung; ihr Menü ⋯ löst sie, benennt sie um (F2), exportiert sie als EPD oder PGN, setzt
+ihre Ergebnisse zurück oder löscht sie (Entf): Eine Leiste sagt, was verschwindet, und Strg+Z holt es zurück.
+
+Eine Sammlung wird im Teil Aufgaben gelöst: *Woher* *Eine Sammlung*, dann *Wie*: eine Serie von 20 in ihrer
+Reihenfolge, ab dort, wo sie aufhörte, oder ein Rennen, ihre Übungen gemischt. Eine niedergeschriebene Lösung
+entscheidet; ohne sie, und bei am, urteilt die Analyse-Engine: 2 Sekunden auf der Stellung, 2 nach deinem Zug, richtig
+innerhalb von 0,3 Bauern vom besten (0,5 bei am), wie bei deinen Fehlern. Ein Rennen mit Uhr lässt die Übungen aus,
+die die Engine beurteilt. Sammlungen lassen deine Wertung in Ruhe. Sie werden im Ordner `puzzles/collections` des
+Profils aufbewahrt.
+
+### Woodpecker
+<!-- en: woodpecker f6b26853 -->
+
+*Wie* *Woodpecker* löst einen festen Satz in Zyklen, jeder mit der halben Zeit des vorigen als Ziel (die Methode von
+Axel Smith und Hans Tikkanen, *The Woodpecker Method*). *Ein neuer Satz…* stellt ihn einmal zusammen: Aufgaben der
+Datenbank nach Themen, Wertungen (vorgeschlagen: deine Wertung minus 200 bis plus 100) und Größe (50 bis 500,
+vorgeschlagen 100), nie gesehene zuerst; oder eine Sammlung, ganz oder ihre ersten Übungen. Es ist immer nur ein Satz
+in Arbeit.
+
+Der erste Zyklus hat kein Ziel: Er misst. Jeder Zyklus mischt die Reihenfolge; seine Uhr zählt die Zeit für die
+Aufgaben, nicht die Pausen: Esc pausiert ihn, und die Zeile der Startseite oder der Teil Aufgaben setzt ihn dort fort,
+wo er aufhörte. Eine verfehlte Aufgabe zeigt ihre Lösung und kommt im nächsten Zyklus wieder; sie kommt nicht in die
+Wiederholung des Tages. Am Ende eines Zyklus: die Zeiten und richtigen Antworten der Zyklen und das nächste Ziel (die
+Hälfte des letzten, nie unter 10 Sekunden pro Aufgabe) nach zwei Tagen Pause, vorgeschlagen und nie vorgeschrieben;
+die Startseite sagt, wann der nächste Zyklus bereit ist. Ein Zyklus, der sein Ziel mit 95 % richtig hält, schließt den
+Satz ab. Die Sätze warten mit ihren Zyklen im Teil Sammlungen: *Fortsetzen*, *Neu starten* (ein neuer Zyklus 1),
+*Löschen…* (Strg+Z holt ihn zurück). Deine Wertung bleibt, wie sie ist. Die Sätze werden im Ordner
+`puzzles/woodpecker` des Profils aufbewahrt.
 
 ### Deine Fehler als Übungen
 <!-- en: your-mistakes-as-exercises b0e75f68 -->

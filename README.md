@@ -130,7 +130,10 @@ Everything here is optional, and each request is said where you choose it.
   repertoires, the mistakes of your own games turned into exercises from their review, the puzzles and the endgames
   you missed.
 - Lichess's puzzles: its whole database kept on your disk and solved without a network, by theme, opening and rating,
-  with a rating of your own; or batches of your Lichess account, whose results go back to it.
+  with a rating of your own; or batches of your Lichess account, whose results go back to it. Races against the clock
+  or against mistakes, with their records; Woodpecker sets solved in cycles, each aimed at half the time of the last.
+- Your own collections of exercises: EPD suites (bm, am), PGN files of positions with their solution, lists of FEN
+  judged by the engine; solved in a series, in a race or in Woodpecker cycles.
 - Guessing the moves of a game, scored by the engine; eighteen endgames to win or to hold against the tablebases, from
   the elementary mates to Lucena, Philidor and Vancura (the tables of your disk, those of 3 to 5 pieces downloaded on a
   click, or Lichess's online); mates by pattern; board vision: coordinates, blindfold games, a line read in your head.
@@ -450,6 +453,8 @@ RookStudio comes in previews, each a step of the plan:
 - Preview 8: Scid databases, a tournament from the Board's position or from each of its candidate moves, and what
   fastchess-gui 0.6.11 to 0.6.13 brought (the engines kept on chosen cores, a PGN book's variations played as openings,
   a game alone on every hardware thread, a light window without a graphics card).
+- Preview 9: races of puzzles, your own collections of exercises, Woodpecker sets, and what fastchess-gui 0.6.14 and
+  0.6.15 brought (machines with an Ed25519 host key, a tournament deleted to the system's trash).
 
 Next, more feedback and finishing touches: what testers report; DGT boards and voice input, to be decided after trying
 them on real hardware; the assistant's comments in the six other languages of the interface, which needs phrasebooks for

@@ -2403,16 +2403,17 @@ au-dessus des coups dit combien de notes a la position, et mène à l'onglet Arb
 parties se joue en direct sur Lichess, les notes sont masquées avec l'arbre.
 
 ## La page Entraînement
-<!-- en: the-training-page 5ebf17d1 -->
+<!-- en: the-training-page 843dc935 -->
 
 La page **Entraînement** rassemble ce qui revient aujourd'hui, puis les exercices par type. Elle est dans la barre entre
 Ouvertures et Lichess, dans les vues *Étude* et *Tout*. Une vue que tu as créée avant elle ne change pas d'elle-même :
 la page Accueil propose une fois d'ajouter la page à la vue affichée (*L'ajouter à …*, ou *Pas maintenant*), et Ctrl+K
 *Entraînement* y mène en attendant.
 
-Son titre a six sections : **Aujourd'hui** (la révision du jour, les types d'exercices, les problèmes à lancer),
-**Problèmes** (le même choix de problèmes, la base de Lichess gardée sur ton disque, tes résultats par thème), **Mes
-erreurs** (voir [Tes erreurs en exercices](#tes-erreurs-en-exercices)), **Deviner les coups** (voir [Deviner les
+Son titre a sept sections : **Aujourd'hui** (la révision du jour, les types d'exercices, les problèmes à lancer),
+**Problèmes** (le même choix de problèmes, la base de Lichess gardée sur ton disque, tes résultats par thème),
+**Collections** (tes propres exercices, voir [Collections d'exercices](#collections-dexercices)), **Mes erreurs** (voir
+[Tes erreurs en exercices](#tes-erreurs-en-exercices)), **Deviner les coups** (voir [Deviner les
 coups](#deviner-les-coups)), **Finales** (voir [Les finales contre les tables](#les-finales-contre-les-tables) et
 [Mats](#mats)) et **Vision** (voir [Vision de l'échiquier](#vision-de-léchiquier)). Une carte pour chaque type
 d'exercice mène à sa section. Tout fonctionne hors ligne ; ce qui part chez Lichess est indiqué là où tu le choisis.
@@ -2435,7 +2436,7 @@ trois jours. Quand des erreurs ou des problèmes sont à revoir avec d'autres ty
 Ctrl+K *Tout réviser* aussi.
 
 ### Problèmes
-<!-- en: puzzles 5364298e -->
+<!-- en: puzzles c291a5f8 -->
 
 Lichess publie ses problèmes chaque mois sous forme de base (database.lichess.org, CC0) : 6 193 530 problèmes en
 novembre 2026, chacun avec son classement, ses thèmes et, avant le coup 20, son ouverture. RookStudio la garde sur ton
@@ -2456,7 +2457,9 @@ le résous du premier coup, ou parmi *Tous les thèmes…*, qui liste chaque th�
 sous ton classement), *Plus facile* (300 sous), *Ton classement*, *Plus difficile* (300 au-dessus), *Très difficile*
 (600 au-dessus). *Commencer · 20 problèmes* (Entrée) lance une série proche du classement choisi, jamais un problème
 déjà vu ; Ctrl+K a *Problèmes : Fourchette* et les autres thèmes, qui lancent aussitôt une série. Le choix est gardé
-pour la fois suivante.
+pour la fois suivante. *Comment* donne une série, une course (voir [Courses](#courses)) ou des cycles Woodpecker (voir
+[Woodpecker](#woodpecker)) ; *D'où* *Une collection* prend tes propres exercices (voir [Collections
+d'exercices](#collections-dexercices)).
 
 **Une tranche de classement.** Hors ligne, *Tranche…* te laisse choisir toi-même le classement des problèmes, quel que
 soit le tien : de 1400 à 1600, par exemple. Son curseur va de 400 (et moins) à 3000 (et plus) par pas de 50 points ;
@@ -2520,6 +2523,71 @@ requêtes (429), renvoyées d'elles-mêmes une minute plus tard, même si RookSt
 coupé, renvoyées une minute plus tard ; le jeton refusé, envoyées une fois le compte associé de nouveau. *Réessayer
 maintenant* n'attend pas. Ce qui quitte la machine : le lot demandé (son thème ou son ouverture, sa difficulté), puis
 l'identifiant de chaque problème avec juste ou faux, classé ou non.
+
+### Courses
+<!-- en: races 5ed5a248 -->
+
+*Comment*, dans la section Problèmes, donne trois courses en plus d'*Une série*, sur la base hors ligne ou sur une
+collection. Ton classement reste tel quel : la vitesse n'est pas la force.
+
+- **Contre la montre** : 3 ou 5 minutes ; cinq justes d'affilée ajoutent 5 secondes, une erreur en retire 10 et le
+  problème suivant arrive. Ailleurs, Puzzle Storm ou un Puzzle Rush chronométré.
+- **Sans faute** : sans pendule, jusqu'à la première erreur ; un problème peut être passé (Espace). Ailleurs, Puzzle
+  Streak.
+- **Trois erreurs** : la troisième erreur arrête la course, sans pendule ou avec 3 ou 5 minutes. Ailleurs, le mode
+  Survival de Puzzle Rush.
+
+Les problèmes deviennent plus difficiles l'un après l'autre : le premier à 400 points sous ton classement, puis 30 de
+plus chacun, jamais deux fois le même dans une course, ceux du mois passé en dernier. Une course se joue sur la page
+Échiquier : le problème suivant vient aussitôt, sans indice ni *Je ne sais pas*, le moteur, l'arbre et tes notes muets
+jusqu'à la fin ; Échap deux fois l'arrête (la pendule continue après le premier appui). À la fin : ton score face au
+record du mode, de la pendule et du thème (ceux du jour et de la semaine à côté), les problèmes manqués, le plus
+difficile résolu, le temps par problème, et chaque problème dans l'ordre (un clic montre sa position et sa solution) ;
+*Une autre* (Entrée), *Réviser les 4 maintenant*, *Revenir à la page Entraînement*. Un problème manqué va dans la
+révision du jour ; celui coupé par la fin du temps, non. Ctrl+K a *Course : contre la montre, 3 min* et les autres. Les
+courses sont gardées dans le fichier `puzzles/races.jsonl` du profil.
+
+### Collections d'exercices
+<!-- en: collections-of-exercises a77c875d -->
+
+La section **Collections** garde tes propres exercices. *Importer des exercices…* (Ctrl+O, un fichier déposé sur la page
+Entraînement, ou Ctrl+K *Importer des exercices…*) lit un fichier en arrière-plan, avec *Annuler* :
+
+- EPD : la position, et bm (le coup à trouver, ou plusieurs) ou am (le coup à éviter) ; id et c0 donnent le nom et le
+  commentaire ;
+- PGN : chaque partie un exercice, son FEN sa position, ses coups la solution (RookStudio joue ceux de l'adversaire),
+  une variante un autre coup admis ;
+- une liste de FEN (.txt, un par ligne) : pas de solution, le moteur juge.
+
+Avant de rien garder, l'import dit ce qu'il a lu et les lignes qu'il a écartées, avec leur numéro et la raison (un bm
+illégal, un roi manquant) : corrige-les dans le fichier et importe-le de nouveau, et seules les nouvelles positions
+entrent. *Ses manqués vont à revoir* envoie les exercices manqués dans la révision du jour ; la case est décochée au
+départ, pour une suite de tests. La liste donne pour chaque collection ses exercices, ses résultats et ses cartes ; son
+menu ⋯ la résout, la renomme (F2), l'exporte en EPD ou en PGN, remet ses résultats à zéro ou la supprime (Suppr) : une
+barre dit ce qui part, et Ctrl+Z la rétablit.
+
+Une collection se résout depuis la section Problèmes : *D'où* *Une collection*, puis *Comment* : une série de 20 dans
+son ordre, depuis là où elle s'est arrêtée, ou une course, ses exercices mélangés. Une solution écrite décide ; sans
+elle, et pour am, le moteur d'analyse juge : 2 secondes sur la position, 2 après ton coup, juste à 0,3 pion au plus du
+meilleur (0,5 pour am), comme pour tes erreurs. Une course avec pendule laisse de côté les exercices que le moteur juge.
+Les collections ne touchent pas à ton classement. Elles sont gardées dans le dossier `puzzles/collections` du profil.
+
+### Woodpecker
+<!-- en: woodpecker f6b26853 -->
+
+*Comment* *Woodpecker* résout un jeu fixe en cycles, chacun visant la moitié du temps du précédent (la méthode d'Axel
+Smith et Hans Tikkanen, *The Woodpecker Method*). *Un nouveau jeu…* le tire une fois pour toutes : des problèmes de la
+base par thèmes, classements (proposés : de ton classement moins 200 à plus 100) et taille (de 50 à 500, 100 proposé),
+ceux jamais vus d'abord ; ou une collection, entière ou ses premiers exercices. Un seul jeu est en cours à la fois.
+
+Le premier cycle n'a pas d'objectif : il mesure. Chaque cycle mélange l'ordre ; sa pendule compte le temps passé sur les
+problèmes, pas les pauses : Échap le met en pause, et la ligne de la page Accueil ou la section Problèmes le reprend là
+où il s'est arrêté. Un problème manqué montre sa solution et revient au cycle suivant ; il ne va pas dans la révision du
+jour. À la fin d'un cycle : les temps et les justes des cycles, et l'objectif suivant (la moitié du dernier, jamais
+moins de 10 secondes par problème) après un repos de deux jours, proposé et jamais imposé ; la page Accueil dit quand le
+cycle suivant est prêt. Un cycle qui tient son objectif avec 95 % de justes termine le jeu. Les jeux attendent dans la
+section Collections avec leurs cycles : *Reprendre*, *Redémarrer* (un nouveau cycle 1), *Supprimer…* (Ctrl+Z le
+rétablit). Ton classement reste tel quel. Les jeux sont gardés dans le dossier `puzzles/woodpecker` du profil.
 
 ### Tes erreurs en exercices
 <!-- en: your-mistakes-as-exercises b0e75f68 -->

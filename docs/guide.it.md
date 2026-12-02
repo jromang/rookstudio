@@ -2376,16 +2376,17 @@ posizione, e porta alla scheda Albero (Alt+3). Mentre una delle tue partite si g
 sono nascoste insieme all'albero.
 
 ## La pagina Allenamento
-<!-- en: the-training-page 5ebf17d1 -->
+<!-- en: the-training-page 843dc935 -->
 
 La pagina **Allenamento** raccoglie ciò che torna oggi, poi gli esercizi per tipo. Si trova nella barra laterale tra le
 Aperture e Lichess, nelle viste *Studio* e *Tutto*. Una vista che hai creato prima non cambia da sola: la pagina Home
 propone una volta di aggiungere la pagina alla vista mostrata (*Aggiungila a …*, o *Non ora*), e nel frattempo Ctrl+K
 *Allenamento* porta lì.
 
-Il suo titolo ha sei parti: **Oggi** (il ripasso del giorno, i tipi di esercizi, i problemi da avviare), **Problemi**
-(la stessa scelta di problemi, il database di Lichess conservato sul tuo disco, i tuoi risultati per tema), **I miei
-errori** (vedi [I tuoi errori come esercizi](#i-tuoi-errori-come-esercizi)), **Indovina le mosse** (vedi [Indovinare le
+Il suo titolo ha sette parti: **Oggi** (il ripasso del giorno, i tipi di esercizi, i problemi da avviare), **Problemi**
+(la stessa scelta di problemi, il database di Lichess conservato sul tuo disco, i tuoi risultati per tema),
+**Collezioni** (i tuoi esercizi, vedi [Collezioni di esercizi](#collezioni-di-esercizi)), **I miei errori** (vedi [I
+tuoi errori come esercizi](#i-tuoi-errori-come-esercizi)), **Indovina le mosse** (vedi [Indovinare le
 mosse](#indovinare-le-mosse)), **Finali** (vedi [Finali contro le tablebase](#finali-contro-le-tablebase) e
 [Matti](#matti)) e **Visione** (vedi [Visione della scacchiera](#visione-della-scacchiera)). Una scheda per ogni tipo di
 esercizio porta alla sua parte. Tutto funziona offline; ciò che va a Lichess viene indicato dove lo scegli.
@@ -2408,7 +2409,7 @@ ripassano da soli.
 lo stesso fa Ctrl+K *Ripassa tutto*.
 
 ### Problemi
-<!-- en: puzzles 5364298e -->
+<!-- en: puzzles c291a5f8 -->
 
 Lichess pubblica ogni mese i suoi problemi come database (database.lichess.org, CC0): 6.193.530 problemi a novembre
 2026, ciascuno con il suo rating, i suoi temi e, prima della mossa 20, la sua apertura. RookStudio lo conserva sul tuo
@@ -2428,7 +2429,9 @@ tentativo, o tra *Tutti i temi…*, che elenca ogni tema e ogni apertura con i s
 trovarne uno); e una difficoltà, uno dei cinque livelli di Lichess: *Molto facile* (600 punti sotto il tuo rating), *Più
 facile* (300 sotto), *Il tuo rating*, *Più difficile* (300 sopra), *Molto difficile* (600 sopra). *Inizia · 20 problemi*
 (Invio) avvia una serie vicina al rating scelto, mai un problema che hai già visto; Ctrl+K ha *Problemi: Forchetta* e
-gli altri temi, che avviano subito una serie. La scelta viene conservata per la volta successiva.
+gli altri temi, che avviano subito una serie. La scelta viene conservata per la volta successiva. *Come* dà una serie,
+una corsa (vedi [Corse](#corse)) o i cicli Woodpecker (vedi [Woodpecker](#woodpecker)); *Da dove* *Una collezione*
+prende i tuoi esercizi (vedi [Collezioni di esercizi](#collezioni-di-esercizi)).
 
 **Una fascia di rating.** Offline, *Fascia…* ti fa scegliere tu stesso il rating dei problemi, qualunque sia il tuo: da
 1400 a 1600, per esempio. Il suo cursore va da 400 (e meno) a 3000 (e più) a passi di 50 punti; dietro, i problemi del
@@ -2492,6 +2495,70 @@ Quando Lichess non può accettare le risposte, restano sul disco, con l'indicazi
 un minuto dopo; il token rifiutato, inviate una volta collegato di nuovo l'account. *Riprova ora* non aspetta. Cosa
 esce dalla macchina: il lotto richiesto (il suo tema o la sua apertura, la sua difficoltà), poi l'id di ogni problema
 con giusto o sbagliato, classificato o no.
+
+### Corse
+<!-- en: races 5ed5a248 -->
+
+*Come* nella parte Problemi dà tre corse oltre a *Una serie*, sul database offline o su una collezione. Il tuo rating
+resta com'è: la velocità non è forza.
+
+- **Contro il tempo**: 3 o 5 minuti; cinque giusti di fila aggiungono 5 secondi, un errore ne toglie 10 e arriva il
+  problema successivo. Altrove, Puzzle Storm o un Puzzle Rush a tempo.
+- **Senza errori**: senza orologio, fino al primo errore; si può saltare un problema (Spazio). Altrove, Puzzle Streak.
+- **Tre errori**: il terzo errore la chiude, senza orologio o con 3 o 5 minuti. Altrove, la modalità Survival di Puzzle
+  Rush.
+
+I problemi diventano più difficili uno dopo l'altro: il primo 400 punti sotto il tuo rating, poi 30 in più ciascuno, mai
+due volte lo stesso in una corsa, quelli dell'ultimo mese per ultimi. Una corsa si svolge nella pagina Scacchiera: il
+problema successivo arriva subito, senza suggerimenti né *Non lo so*, e il motore, l'albero e le tue note tacciono fino
+alla fine; Esc due volte la ferma (dopo il primo l'orologio continua). Alla fine: il tuo punteggio rispetto al record
+della modalità, della cadenza e del tema (con quelli di oggi e di questa settimana accanto), i problemi sbagliati, il
+più difficile risolto, il tempo per problema, e tutti i problemi in ordine (un clic mostra la posizione e la soluzione);
+*Un'altra* (Invio), *Ripassa ora i 4*, *Torna alla pagina Allenamento*. Un problema sbagliato va al ripasso del giorno;
+quello interrotto dalla fine del tempo no. Ctrl+K ha *Corsa: contro il tempo, 3 min* e le altre. Le corse sono
+conservate nel file `puzzles/races.jsonl` del profilo.
+
+### Collezioni di esercizi
+<!-- en: collections-of-exercises a77c875d -->
+
+La parte **Collezioni** conserva i tuoi esercizi. *Importa esercizi…* (Ctrl+O, un file trascinato sulla pagina
+Allenamento, o Ctrl+K *Importa esercizi…*) legge un file in background, con *Annulla*:
+
+- EPD: la posizione, e bm (la mossa da trovare, o più d'una) o am (la mossa da evitare); id e c0 danno il nome e il
+  commento;
+- PGN: ogni partita un esercizio, il suo FEN la sua posizione, le sue mosse la soluzione (RookStudio gioca quelle
+  dell'avversario), una variante un'altra mossa ammessa;
+- una lista di FEN (.txt, uno per riga): nessuna soluzione, giudica il motore.
+
+Prima di conservare qualcosa, dice cosa ha letto e le righe che ha escluso, con il loro numero e il motivo (un bm
+illegale, un re mancante): correggile nel file e importalo di nuovo, ed entrano solo le posizioni nuove. *Gli sbagliati
+vanno al ripasso* manda gli esercizi sbagliati al ripasso del giorno; all'inizio non è selezionato, per una suite di
+test. L'elenco dà per ogni collezione i suoi esercizi, i risultati e le schede; il suo menu ⋯ la risolve, la rinomina
+(F2), la esporta in EPD o PGN, ne azzera i risultati o la elimina (Canc): una barra dice cosa se ne va, e Ctrl+Z la
+rimette.
+
+Una collezione si risolve dalla parte Problemi: *Da dove* *Una collezione*, poi *Come*: una serie di 20 nel suo ordine
+da dove si era fermata, o una corsa, con i suoi esercizi mescolati. Una soluzione scritta decide; senza, e per am,
+giudica il motore di analisi: 2 secondi sulla posizione, 2 dopo la tua mossa, giusta entro 0,3 pedoni dalla migliore
+(0,5 per am), come per i tuoi errori. Una corsa con l'orologio esclude gli esercizi che giudica il motore. Le collezioni
+non toccano il tuo rating. Sono conservate nella cartella `puzzles/collections` del profilo.
+
+### Woodpecker
+<!-- en: woodpecker f6b26853 -->
+
+*Come* *Woodpecker* risolve un set fisso in cicli, ciascuno con l'obiettivo di metà del tempo del precedente (il metodo
+di Axel Smith e Hans Tikkanen, *The Woodpecker Method*). *Un nuovo set…* lo estrae una volta per tutte: problemi del
+database per temi, rating (proposti: dal tuo rating meno 200 a più 100) e dimensione (da 50 a 500, proposti 100), prima
+quelli mai visti; o una collezione, intera o i suoi primi esercizi. Un solo set alla volta è in corso.
+
+Il primo ciclo non ha obiettivo: misura. Ogni ciclo mescola l'ordine; il suo orologio conta il tempo passato sui
+problemi, non le pause: Esc lo mette in pausa, e la riga della Home o la parte Problemi lo riprende da dove si era
+fermato. Un problema sbagliato mostra la sua soluzione e torna al ciclo successivo; non va al ripasso del giorno. Alla
+fine di un ciclo: i tempi e i giusti dei cicli, e il prossimo obiettivo (metà dell'ultimo, mai sotto i 10 secondi per
+problema) dopo due giorni di riposo, proposti e mai imposti; la Home dice quando il ciclo successivo è pronto. Un ciclo
+che tiene il suo obiettivo con il 95 % di giusti chiude il set. I set aspettano nella parte Collezioni con i loro cicli:
+*Riprendi*, *Riavvia* (un nuovo ciclo 1), *Elimina…* (Ctrl+Z lo rimette). Il tuo rating resta com'è. I set sono
+conservati nella cartella `puzzles/woodpecker` del profilo.
 
 ### I tuoi errori come esercizi
 <!-- en: your-mistakes-as-exercises b0e75f68 -->

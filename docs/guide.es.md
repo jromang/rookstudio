@@ -2379,16 +2379,17 @@ la posición, y lleva a la pestaña Árbol (Alt+3). Mientras se juega en directo
 se ocultan con el árbol.
 
 ## La página Entrenamiento
-<!-- en: the-training-page 5ebf17d1 -->
+<!-- en: the-training-page 843dc935 -->
 
 La página **Entrenamiento** reúne lo que vuelve hoy, y luego los ejercicios por tipo. Está en la barra lateral entre
 Aperturas y Lichess, en las vistas *Estudio* y *Todo*. Una vista que creaste antes no cambia sola: la página Inicio
 ofrece una vez añadir la página a la vista mostrada (*Añadirla a …*, o *Ahora no*), y mientras tanto Ctrl+K
 *Entrenamiento* lleva allí.
 
-Su título tiene seis partes: **Hoy** (el repaso del día, los tipos de ejercicios, los ejercicios que iniciar),
+Su título tiene siete partes: **Hoy** (el repaso del día, los tipos de ejercicios, los ejercicios que iniciar),
 **Ejercicios** (la misma elección de ejercicios, la base de datos de Lichess guardada en tu disco, tus resultados por
-tema), **Mis errores** (consulta [Tus errores como ejercicios](#tus-errores-como-ejercicios)), **Adivinar las jugadas**
+tema), **Colecciones** (tus propios ejercicios, consulta [Colecciones de ejercicios](#colecciones-de-ejercicios)),
+**Mis errores** (consulta [Tus errores como ejercicios](#tus-errores-como-ejercicios)), **Adivinar las jugadas**
 (consulta [Adivinar las jugadas](#adivinar-las-jugadas)), **Finales** (consulta [Finales contra las
 tablas](#finales-contra-las-tablas) y [Mates](#mates)) y **Visión** (consulta [Visión del
 tablero](#visión-del-tablero)). Una tarjeta para cada tipo de ejercicio lleva a su parte. Todo funciona sin conexión; lo
@@ -2411,7 +2412,7 @@ ejercicios pendientes junto con otros tipos, *Solo mis errores* y *Solo los ejer
 también Ctrl+K *Repasar todo*.
 
 ### Ejercicios
-<!-- en: puzzles 5364298e -->
+<!-- en: puzzles c291a5f8 -->
 
 Lichess publica cada mes sus ejercicios como base de datos (database.lichess.org, CC0): 6.193.530 ejercicios en
 noviembre de 2026, cada uno con su rating, sus temas y, antes de la jugada 20, su apertura. RookStudio la guarda en tu
@@ -2432,7 +2433,9 @@ con sus ejercicios (escribe unas letras para encontrar uno); y una dificultad, u
 fácil* (600 puntos por debajo de tu rating), *Más fácil* (300 por debajo), *Tu rating*, *Más difícil* (300 por encima),
 *Muy difícil* (600 por encima). *Iniciar · 20 ejercicios* (Intro) empieza una serie cerca del rating elegido, nunca con
 un ejercicio que ya hayas visto; Ctrl+K tiene *Ejercicios: Ataque doble* y los demás temas, que inician una serie al
-momento. La elección se guarda para la próxima vez.
+momento. La elección se guarda para la próxima vez. *Cómo* da una serie, una carrera (consulta [Carreras](#carreras)) o
+ciclos Woodpecker (consulta [Woodpecker](#woodpecker)); *De dónde* *Una colección* toma tus propios ejercicios (consulta
+[Colecciones de ejercicios](#colecciones-de-ejercicios)).
 
 **Un rango de ratings.** Sin conexión, *Rango…* te deja elegir tú mismo el rating de los ejercicios, sea cual sea el
 tuyo: de 1400 a 1600, por ejemplo. Su control deslizante va de 400 (y menos) a 3000 (y más) de 50 en 50 puntos; detrás,
@@ -2496,6 +2499,70 @@ peticiones (429), se vuelven a enviar solas un minuto después, aunque RookStudi
 caída, se vuelven a enviar un minuto después; el token rechazado, se envían cuando la cuenta vuelve a estar vinculada.
 *Reintentar ahora* no espera. Lo que sale de la máquina: la tanda pedida (su tema o su apertura, su dificultad), y luego
 el id de cada ejercicio con correcto o incorrecto, por puntos o no.
+
+### Carreras
+<!-- en: races 5ed5a248 -->
+
+*Cómo*, en la parte Ejercicios, da tres carreras además de *Una serie*, con la base de datos sin conexión o con una
+colección. Tu rating se queda como está: la velocidad no es fuerza.
+
+- **Contrarreloj**: 3 o 5 minutos; cinco aciertos seguidos suman 5 segundos, un error resta 10 y llega el siguiente
+  ejercicio. En otros sitios, Puzzle Storm o un Puzzle Rush con reloj.
+- **Sin fallos**: sin reloj, hasta el primer error; se puede saltar un ejercicio (Espacio). En otros sitios, Puzzle
+  Streak.
+- **Tres errores**: el tercer error la termina, sin reloj o con 3 o 5 minutos. En otros sitios, el Survival de Puzzle
+  Rush.
+
+Los ejercicios son cada vez más difíciles, uno tras otro: el primero, 400 puntos por debajo de tu rating; luego, 30 más
+cada uno, nunca dos veces el mismo en una carrera, y los vistos en el último mes en último lugar. Una carrera se juega
+en la página Tablero: el siguiente ejercicio llega al momento, sin pista ni *No lo sé*, y el motor, el árbol y tus notas
+callan hasta el final; Esc dos veces la detiene (el reloj sigue tras la primera). Al final: tu puntuación frente al
+récord del modo, el reloj y el tema (con el de hoy y el de esta semana al lado), los ejercicios fallados, el más difícil
+resuelto, el tiempo por ejercicio, y todos los ejercicios en orden (un clic muestra su posición y su solución); *Otra*
+(Intro), *Repasar los 4 ahora*, *Volver a la página Entrenamiento*. Un ejercicio fallado va al repaso del día; el que
+corta el final del tiempo, no. Ctrl+K tiene *Carrera: contrarreloj, 3 min* y las demás. Las carreras se guardan en
+`puzzles/races.jsonl`, en el perfil.
+
+### Colecciones de ejercicios
+<!-- en: collections-of-exercises a77c875d -->
+
+La parte **Colecciones** guarda tus propios ejercicios. *Importar ejercicios…* (Ctrl+O, un archivo soltado en la página
+Entrenamiento, o Ctrl+K *Importar ejercicios…*) lee un archivo en segundo plano, con *Cancelar*:
+
+- EPD: la posición, y bm (la jugada que hay que encontrar, o varias) o am (la jugada que hay que evitar); id y c0 dan el
+  nombre y el comentario;
+- PGN: cada partida, un ejercicio; su FEN, su posición; sus jugadas, la solución (RookStudio hace las del rival); una
+  variante, otra jugada admitida;
+- una lista de FEN (.txt, una por línea): sin solución, juzga el motor.
+
+Antes de guardar nada, dice lo que leyó y las líneas que dejó fuera, con su número y el motivo (un bm ilegal, un rey que
+falta): corrígelas en el archivo y vuelve a importarlo, y solo entran las posiciones nuevas. *Sus fallos van al repaso*
+envía los ejercicios fallados al repaso del día; está desmarcado de entrada, para una suite de tests. La lista da los
+ejercicios, los resultados y las tarjetas de cada colección; su menú ⋯ la resuelve, la renombra (F2), la exporta como
+EPD o PGN, reinicia sus resultados o la elimina (Supr): una barra dice lo que se va, y Ctrl+Z la recupera.
+
+Una colección se resuelve desde la parte Ejercicios: *De dónde* *Una colección*, y luego *Cómo*: una serie de 20 en su
+orden desde donde se detuvo, o una carrera, con sus ejercicios mezclados. Una solución escrita decide; sin ella, y para
+am, juzga el motor de análisis: 2 segundos en la posición, 2 tras tu jugada, y la jugada es correcta a 0,3 peones o
+menos de la mejor (0,5 para am), como para tus errores. Una carrera con reloj deja fuera los ejercicios que juzga el
+motor. Las colecciones no tocan tu rating. Se guardan en la carpeta `puzzles/collections` del perfil.
+
+### Woodpecker
+<!-- en: woodpecker f6b26853 -->
+
+*Cómo* *Woodpecker* resuelve un juego fijo en ciclos, cada uno con el objetivo de la mitad del tiempo del anterior (el
+método de Axel Smith y Hans Tikkanen, *The Woodpecker Method*). *Un nuevo juego…* lo forma una sola vez: ejercicios de
+la base de datos por temas, ratings (se propone de tu rating menos 200 a más 100) y tamaño (de 50 a 500, se proponen
+100), primero los nunca vistos; o una colección, entera o sus primeros ejercicios. Hay un solo juego en curso a la vez.
+
+El primer ciclo no tiene objetivo: mide. Cada ciclo mezcla el orden; su reloj cuenta el tiempo pasado en los ejercicios,
+no las pausas: Esc lo pausa, y la línea de Inicio o la parte Ejercicios lo retoman donde se detuvo. Un ejercicio fallado
+muestra su solución y vuelve en el próximo ciclo; no va al repaso del día. Al final de un ciclo: los tiempos y los
+aciertos de los ciclos, y el siguiente objetivo (la mitad del último, nunca menos de 10 segundos por ejercicio) tras dos
+días de descanso, propuestos y nunca impuestos; Inicio dice cuándo está listo el siguiente ciclo. Un ciclo que cumple su
+objetivo con un 95 % de aciertos termina el juego. Los juegos esperan en la parte Colecciones con sus ciclos:
+*Reanudar*, *Reiniciar* (un nuevo ciclo 1), *Eliminar…* (Ctrl+Z lo recupera). Tu rating se queda como está. Los juegos
+se guardan en la carpeta `puzzles/woodpecker` del perfil.
 
 ### Tus errores como ejercicios
 <!-- en: your-mistakes-as-exercises b0e75f68 -->

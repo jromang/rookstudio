@@ -2327,19 +2327,20 @@ Na aba **Notação**, *Teoria · 3* acima dos lances diz quantas notas a posiç�
 Enquanto uma das suas partidas é jogada ao vivo no Lichess, as notas ficam ocultas junto com a árvore.
 
 ## A página Treino
-<!-- en: the-training-page 5ebf17d1 -->
+<!-- en: the-training-page 843dc935 -->
 
 A página **Treino** reúne o que volta hoje, depois os exercícios por tipo. Ela fica na barra lateral entre Aberturas e
 Lichess, nas visões *Estudo* e *Tudo*. Uma visão que você criou antes dela não muda sozinha: a página Início oferece uma
 vez adicionar a página à visão mostrada (*Adicioná-la a …*, ou *Agora não*), e enquanto isso o Ctrl+K *Treino* leva
 até lá.
 
-O título dela tem seis partes: **Hoje** (a revisão do dia, os tipos de exercícios, os problemas a iniciar),
-**Problemas** (a mesma escolha de problemas, a base do Lichess guardada no seu disco, seus resultados por tema), **Meus
-erros** (veja [Seus erros como exercícios](#seus-erros-como-exercícios)), **Adivinhar os lances** (veja [Adivinhar os
+O título dela tem sete partes: **Hoje** (a revisão do dia, os tipos de exercícios, os problemas a iniciar),
+**Problemas** (a mesma escolha de problemas, a base do Lichess guardada no seu disco, seus resultados por tema),
+**Coleções** (seus próprios exercícios, veja [Coleções de exercícios](#coleções-de-exercícios)), **Meus erros** (veja
+[Seus erros como exercícios](#seus-erros-como-exercícios)), **Adivinhar os lances** (veja [Adivinhar os
 lances](#adivinhar-os-lances)), **Finais** (veja [Finais contra as tablebases](#finais-contra-as-tablebases) e
-[Mates](#mates)) e **Visão** (veja [Visão do tabuleiro](#visão-do-tabuleiro)). Um cartão para cada tipo de exercício leva
-à parte dele. Tudo funciona offline; o que vai para o Lichess é informado onde você escolhe.
+[Mates](#mates)) e **Visão** (veja [Visão do tabuleiro](#visão-do-tabuleiro)). Um cartão para cada tipo de exercício
+leva à parte dele. Tudo funciona offline; o que vai para o Lichess é informado onde você escolhe.
 
 ### A revisão do dia
 <!-- en: the-days-review b7049c16 -->
@@ -2357,7 +2358,7 @@ O *Em andamento* da página Início tem a mesma contagem (*35 a revisar hoje · 
 o Ctrl+K *Revisar tudo* também.
 
 ### Problemas
-<!-- en: puzzles 5364298e -->
+<!-- en: puzzles c291a5f8 -->
 
 O Lichess publica seus problemas todo mês como uma base (database.lichess.org, CC0): 6.193.530 problemas em novembro de
 2026, cada um com o rating, os temas e, antes do lance 20, a abertura. O RookStudio a guarda no seu disco e lhe dá
@@ -2367,8 +2368,9 @@ problemas dela sem rede.
 MB no perfil; o arquivo em si não é guardado. Um download interrompido (*Cancelar*, a rede, o programa fechado)
 continua de onde parou: *Continuar*, ou *Recomeçar*. *Um arquivo já baixado…* lê em vez disso
 `lichess_db_puzzle.csv.zst` do seu disco. Depois disso: *Atualizar* pergunta a database.lichess.org a data do arquivo e
-lê um mais novo enquanto os problemas guardados continuam disponíveis; *Remover os problemas* libera o disco (seu rating, seus
-resultados e seus problemas a revisar ficam, guardados à parte). Nada sai da máquina além do pedido do arquivo.
+lê um mais novo enquanto os problemas guardados continuam disponíveis; *Remover os problemas* libera o disco (seu
+rating, seus resultados e seus problemas a revisar ficam, guardados à parte). Nada sai da máquina além do pedido do
+arquivo.
 
 **A escolha.** *Offline* (a base) ou *Online* (a sua conta do Lichess, veja [Problemas do Lichess
 online](#problemas-do-lichess-online)); um tema entre os primeiros oferecidos, cada um com a frequência com que você o
@@ -2377,7 +2379,9 @@ resolve na primeira tentativa, ou em *Todos os temas…*, que lista cada tema e 
 abaixo do seu rating), *Mais fácil* (300 abaixo), *Seu rating*, *Mais difícil* (300 acima), *Muito difícil* (600 acima).
 *Começar · 20 problemas* (Enter) inicia uma série perto do rating escolhido, nunca com um problema que você já viu; o
 Ctrl+K tem *Problemas: Garfo* e os outros temas, que iniciam uma série na hora. A escolha fica guardada para a próxima
-vez.
+vez. *Como* dá uma série, uma corrida (veja [Corridas](#corridas)) ou ciclos Woodpecker (veja
+[Woodpecker](#woodpecker)); *De onde* *Uma coleção* pega os seus próprios exercícios (veja [Coleções de
+exercícios](#coleções-de-exercícios)).
 
 **Uma faixa de rating.** Offline, *Faixa…* permite que você mesmo escolha o rating dos problemas, seja qual for o seu:
 de 1400 a 1600, por exemplo. O controle deslizante vai de 400 (e abaixo) a 3000 (e acima), de 50 em 50 pontos; atrás
@@ -2440,6 +2444,71 @@ Quando o Lichess não consegue aceitar as respostas, elas ficam no disco, inform
 caída, enviadas de novo um minuto depois; o token recusado, enviadas assim que a conta for vinculada de novo. *Tentar
 de novo agora* não espera. O que sai da máquina: o lote pedido (o tema ou a abertura, a dificuldade), depois o id de
 cada problema com certo ou errado, ranqueado ou não.
+
+### Corridas
+<!-- en: races 5ed5a248 -->
+
+*Como*, na parte Problemas, dá três corridas além de *Uma série*, na base offline ou numa coleção. O seu rating fica
+como está: velocidade não é força.
+
+- **Contra o relógio**: 3 ou 5 minutos; cinco certos seguidos somam 5 segundos, um erro tira 10 e o próximo problema
+  vem. Em outros lugares, Puzzle Storm ou um Puzzle Rush cronometrado.
+- **Sem erros**: sem relógio, até o primeiro erro; um problema pode ser pulado (Espaço). Em outros lugares, Puzzle
+  Streak.
+- **Três erros**: o terceiro erro a encerra, sem relógio ou com 3 ou 5 minutos. Em outros lugares, o Survival do Puzzle
+  Rush.
+
+Os problemas ficam mais difíceis um após o outro: o primeiro 400 pontos abaixo do seu rating, depois 30 a mais a cada
+um, nunca o mesmo duas vezes numa corrida, os do último mês por último. Uma corrida acontece na página Tabuleiro: o
+próximo problema vem na hora, sem dica nem *Não sei*, com o engine, a árvore e suas notas em silêncio até o fim; Esc
+duas vezes a interrompe (o relógio continua depois da primeira). No fim: a sua pontuação contra o recorde do modo, do
+relógio e do tema (o de hoje e o desta semana ao lado), os problemas errados, o mais difícil resolvido, o tempo por
+problema, e todos os problemas em ordem (um clique mostra a posição e a solução); *Outra* (Enter), *Revisar os 4
+agora*, *Voltar à página Treino*. Um problema errado vai para a revisão do dia; o interrompido pelo fim do tempo, não.
+O Ctrl+K tem *Corrida: contra o relógio, 3 min* e as outras. As corridas ficam guardadas em `puzzles/races.jsonl` no
+perfil.
+
+### Coleções de exercícios
+<!-- en: collections-of-exercises a77c875d -->
+
+A parte **Coleções** guarda os seus próprios exercícios. *Importar exercícios…* (Ctrl+O, um arquivo solto na página
+Treino, ou o Ctrl+K *Importar exercícios…*) lê um arquivo em segundo plano, com *Cancelar*:
+
+- EPD: a posição, e bm (o lance a encontrar, ou vários) ou am (o lance a evitar); id e c0 dão o nome e o
+  comentário;
+- PGN: cada partida um exercício, o FEN dela a posição, os lances dela a solução (o RookStudio joga os do adversário),
+  uma variante outro lance aceito;
+- uma lista de FEN (.txt, um por linha): sem solução, o engine julga.
+
+Antes de guardar qualquer coisa, a importação diz o que leu e as linhas que deixou de fora, com o número e o motivo
+(um bm ilegal, um rei faltando): corrija-as no arquivo e importe-o de novo, e só as posições novas entram. *Os errados
+vão para a revisão* manda os exercícios errados para a revisão do dia; fica desmarcado de início, para uma suíte de
+testes. A lista dá de cada coleção os exercícios, os resultados e os cartões; o menu ⋯ dela a resolve, a renomeia
+(F2), a exporta como EPD ou PGN, zera os resultados dela ou a exclui (Del): uma barra diz o que vai embora, e Ctrl+Z a
+traz de volta.
+
+Uma coleção é resolvida a partir da parte Problemas: *De onde* *Uma coleção*, depois *Como*: uma série de 20 na ordem
+dela, de onde parou, ou uma corrida, com os exercícios embaralhados. Uma solução escrita decide; sem ela, e para am, o
+engine de análise julga: 2 segundos na posição, 2 depois do seu lance, certo a até 0,3 peão do melhor (0,5 para am),
+como para os seus erros. Uma corrida com relógio deixa de fora os exercícios que o engine julga. As coleções não mexem
+no seu rating. Elas ficam guardadas na pasta `puzzles/collections` do perfil.
+
+### Woodpecker
+<!-- en: woodpecker f6b26853 -->
+
+*Como* *Woodpecker* resolve um conjunto fixo em ciclos, cada um com a meta de metade do tempo do anterior (o método de
+Axel Smith e Hans Tikkanen, *The Woodpecker Method*). *Um novo conjunto…* o sorteia uma vez: problemas da base por
+temas, ratings (proposto: o seu rating menos 200 a mais 100) e tamanho (de 50 a 500, proposto 100), os nunca vistos
+primeiro; ou uma coleção, inteira ou os primeiros exercícios dela. Um só conjunto fica em andamento por vez.
+
+O primeiro ciclo não tem meta: ele mede. Cada ciclo embaralha a ordem; o relógio dele conta o tempo gasto nos
+problemas, não as pausas: Esc o pausa, e a linha da página Início ou a parte Problemas o retoma de onde parou. Um
+problema errado mostra a solução e volta no próximo ciclo; ele não vai para a revisão do dia. No fim de um ciclo: os
+tempos e os acertos dos ciclos, e a próxima meta (metade da última, nunca abaixo de 10 segundos por problema) após dois
+dias de descanso, propostos e nunca impostos; a página Início diz quando o próximo ciclo está pronto. Um ciclo que
+cumpre a meta com 95 % de acertos encerra o conjunto. Os conjuntos esperam na parte Coleções com os seus ciclos:
+*Retomar*, *Reiniciar* (um novo ciclo 1), *Excluir…* (Ctrl+Z o traz de volta). O seu rating fica como está. Os
+conjuntos ficam guardados na pasta `puzzles/woodpecker` do perfil.
 
 ### Seus erros como exercícios
 <!-- en: your-mistakes-as-exercises b0e75f68 -->

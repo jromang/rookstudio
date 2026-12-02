@@ -77,10 +77,10 @@ CollectionsPage::~CollectionsPage() {
 }
 
 TrainingKind::Part CollectionsPage::part() const {
-    return {TrainingPart::Collections, TR("Collections"), "collections", guide::topics::Puzzles};
+    return {TrainingPart::Collections, TR("Collections"), "collections", guide::topics::Collections};
 }
 
-const char* CollectionsPage::guideTopic() const { return guide::topics::Puzzles; }
+const char* CollectionsPage::guideTopic() const { return guide::topics::Collections; }
 
 bool CollectionsPage::exerciseFile(const fs::path& file) {
     const auto ext = lower(file.extension().string());
@@ -471,7 +471,7 @@ void CollectionsPage::drawSets() {
 }
 
 void CollectionsPage::drawPart() {
-    const ui::TopicRegion topic(guide::topics::Puzzles);
+    const ui::TopicRegion topic(guide::topics::Collections);
     poll();
     // Keys: Ctrl+O imports, Ctrl+Z gives back the last one deleted; on a row chosen, Del asks to delete it, F2 renames.
     if (keyboard::available() && !ImGui::IsAnyItemActive()) {

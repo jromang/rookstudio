@@ -4507,7 +4507,7 @@ Andere Computer, auf denen Turniere laufen: ein Testrechner, ein Server, ein zwe
 SSH-Server, und das Programm speichert nichts Geheimes.
 
 ### Eine Maschine hinzufügen
-<!-- en: adding-a-machine 6415de10 -->
+<!-- en: adding-a-machine 61cfa111 -->
 
 *Maschine hinzufügen*, dann auf ihrer Karte:
 
@@ -4522,8 +4522,9 @@ SSH-Server, und das Programm speichert nichts Geheimes.
 - *Ordner dort*: der Ordner von RookStudio auf der Maschine, für das Programm, seine Turniere, Bücher und
   Tablebases, relativ zum Home-Ordner des Benutzers (standardmäßig `rookstudio`) oder absolut (`/srv/fcg`,
   `D:\fcg`);
-- *Budget*: die Kerne und der Speicher, die die Turniere auf der Maschine gleichzeitig nutzen dürfen; 0 nimmt, was der
-  Test ermittelt hat, alle Threads bis auf einen und 80 % des Speichers.
+- *Budget*: die Kerne und der Speicher, die die Turniere auf der Maschine und die dort laufenden Engines der Turniere
+  dieses Computers gleichzeitig nutzen dürfen; 0 nimmt, was der Test ermittelt hat, alle Threads bis auf einen und 80 %
+  des Speichers.
 
 *Verbindung testen* meldet sich an und nennt dann das System der Maschine, ihre Threads, ihren Speicher, den freien
 Platz dort, wo ihr Ordner liegt, und ob RookStudio dort installiert ist, in welcher Version. Die erste Verbindung
@@ -4599,7 +4600,7 @@ Terabytes. Ein Turnier startet auf einer Maschine nicht ohne sein Buch; fehlende
 Abschätzung und die Engines kommen ohne sie aus).
 
 ### Ein Turnier auf einer Maschine
-<!-- en: a-tournament-on-a-machine f5d4c423 -->
+<!-- en: a-tournament-on-a-machine 9c52bc25 -->
 
 In der Einrichtung wählt *Spielen auf* (unter *Parallelität*), wo das Turnier spielt: *Dieser Computer* oder eine
 Maschine. *Start* bereitet es dann dort vor: RookStudio muss dort in dieser Version installiert sein (sonst
@@ -4622,12 +4623,12 @@ Turniers einer Maschine setzt es dort fort. Das Budget der Maschine (ihre Kerne 
 eigenen Turniere, getrennt von denen dieses Computers. Ein Turnier spielt auf genau einer Maschine: Seine Partien werden
 nicht auf mehrere verteilt.
 
-Eine Maschine braucht einen OpenSSH-Server (Linux, macOS, BSD; Windows 10 1809 und neuer), mit einem RSA-Host-Schlüssel
-und SFTP, beides standardmäßig vorhanden. Befehle laufen über `sh`, welche Shell der Benutzer auch hat (fish oder csh
-sind kein Problem), und unter Windows über cmd, die Standard-Shell seines OpenSSH-Servers.
+Eine Maschine braucht einen OpenSSH-Server (Linux, macOS, BSD; Windows 10 1809 und neuer), mit einem RSA- oder
+Ed25519-Host-Schlüssel und SFTP, beides standardmäßig vorhanden. Befehle laufen über `sh`, welche Shell der Benutzer
+auch hat (fish oder csh sind kein Problem), und unter Windows über cmd, die Standard-Shell seines OpenSSH-Servers.
 
 ### Von diesem Computer aus gespielte Engines
-<!-- en: engines-played-from-this-computer 785e6bae -->
+<!-- en: engines-played-from-this-computer 6334eb13 -->
 
 Eine Engine der Bibliothek kann auf einer Maschine laufen, während das Turnier hier spielt: eine GPU-Engine auf dem
 GPU-Rechner, eine für ein anderes System gebaute Engine, eine Maschine, die einer einzigen Engine vorbehalten ist. Auf
@@ -4649,8 +4650,8 @@ SSH-Agent.
 Jede Engine wird über ein Relais gestartet, `rookstudio --remote-engine <key>`, das der Prozess bedient, der sie
 spielt: eine SSH-Verbindung zur Maschine für höchstens zehn Engines (die `MaxSessions` eines OpenSSH-Servers), jede
 Engine aus ihrem Ordner dort gestartet. Eine Engine, deren Relais wegfällt, wird auch dort beendet, über ihre
-Prozess-ID, wenn sie nicht von selbst endet (auf einer Linux- oder macOS-Maschine; auf einer Windows-Maschine wird ihr
-Kanal geschlossen).
+Prozess-ID, wenn sie nicht von selbst endet (unter Windows zusammen mit dem cmd, das sie gestartet hat, dessen ID
+PowerShell nennt).
 
 *Prüfen* misst die Umlaufzeit zur Maschine, den Median einiger `isready`. Sie wird auf die Uhr angerechnet: Die
 Zusammenfassung der Einrichtung warnt, wenn sie mehr als 5 % des Inkrements beträgt, oder ohne Inkrement der Zeit für
@@ -4665,8 +4666,9 @@ versuchen* und *\<machine\> testen*. Eine Partie, die eine Engine verloren hat, 
 als Verbindungsverlust), wird annulliert und neu gespielt und mit ihrem Grund ins Journal geschrieben
 (`connection to its machine lost: <machine>`); *Zustand* zählt sie gesondert, nicht als Absturz der Engine. Bei einer
 Maschine, deren Verbindung innerhalb einer Stunde mehr als dreimal abbricht, werden ihre Engines zurückgestellt. Die
-Kerne, der Speicher und die GPUs dieses Computers zählen die Engines auf Maschinen nicht mit, nur ihre Relais; das
-Budget der Maschine, das sich ihre eigenen Turniere teilen, zählt sie noch nicht.
+Kerne, der Speicher und die GPUs dieses Computers zählen die Engines auf Maschinen nicht mit, nur ihre Relais: Jede
+Engine zählt im Budget ihrer Maschine, das sie mit den dort spielenden Turnieren teilt, und eine Partie wartet, solange
+die Maschine ihrer Engine voll ist. Die Zeile *Maschinen* zeigt die belegten Kerne des Budgets jeder Maschine.
 
 ### Eine Windows-Maschine
 <!-- en: a-windows-machine cd5493d1 -->

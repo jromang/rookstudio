@@ -3884,8 +3884,8 @@ machine is reached with SSH: nothing has to be opened on it but its SSH server, 
   `C:\ProgramData\ssh\administrators_authorized_keys`;
 - *Folder there*: RookStudio's folder on the machine, for the program, its tournaments, books and tablebases,
   relative to the user's home folder (`rookstudio` by default) or absolute (`/srv/fcg`, `D:\fcg`);
-- *Budget*: the cores and the memory the tournaments on the machine may use at once; 0 takes what the test found,
-  every thread but one and 80 % of the memory.
+- *Budget*: the cores and the memory the tournaments on the machine, and the engines of this computer's tournaments that
+  run there, may use at once; 0 takes what the test found, every thread but one and 80 % of the memory.
 
 *Test the connection* logs in, then tells the machine's system, threads, memory, the free space where its folder is,
 and whether RookStudio is installed there, in which version. The first connection shows the machine's host key
@@ -3971,8 +3971,8 @@ says which machine and folder). Closing the window leaves it playing there; the 
 an interrupted tournament of a machine resumes it there. The machine's budget (its cores and memory) is shared by its
 own tournaments, apart from this computer's. One tournament plays on one machine: its games are not spread over several.
 
-A machine needs an OpenSSH server (Linux, macOS, BSD; Windows 10 1809 and later), with an RSA host key and SFTP,
-both there by default. Commands go through `sh` whatever the user's shell is (fish or csh are fine), and through
+A machine needs an OpenSSH server (Linux, macOS, BSD; Windows 10 1809 and later), with an RSA or Ed25519 host key and
+SFTP, both there by default. Commands go through `sh` whatever the user's shell is (fish or csh are fine), and through
 cmd on Windows, the default shell of its OpenSSH server.
 
 ### Engines played from this computer
@@ -3995,7 +3995,7 @@ SSH agent there.
 Each engine is started through a relay, `rookstudio --remote-engine <key>`, which the process that plays it
 serves: one SSH connection to the machine for ten engines at most (the `MaxSessions` of an OpenSSH server), each engine
 started from its folder there. An engine whose relay goes is ended there too, by its process id, when it does not end
-by itself (on a Linux or macOS machine; on a Windows one, its channel is closed).
+by itself (on Windows, with the cmd that started it, whose id PowerShell tells).
 
 *Check* measures the round trip to the machine, the median of a few `isready`. The clock counts it: the setup's summary
 warns when it takes more than 5 % of the increment, or of the time a move has without one, with *Set a margin of … ms*
@@ -4008,8 +4008,9 @@ engines' games are set aside and tried again, the others go on, with *Try again*
 an engine lost because its connection broke (its end as a disconnection) is voided and played again, written in the
 journal with its reason (`connection to its machine lost: <machine>`); *Health* counts it apart, not as the engine's
 crash. A machine cut off more than three times in an hour has its engines set aside. This computer's cores, memory and
-GPUs do not count the engines on machines, only their relays; the machine's budget, which its own tournaments share,
-does not count them yet.
+GPUs do not count the engines on machines, only their relays: each engine counts in its machine's budget, shared with
+the tournaments that play there, and a game waits while its engine's machine is full. The *Machines* line shows the
+cores in use of each machine's budget.
 
 ### A Windows machine
 

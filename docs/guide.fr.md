@@ -4417,7 +4417,7 @@ D'autres ordinateurs sur lesquels faire tourner des tournois : une machine de te
 serveur SSH, et le programme ne garde rien de secret.
 
 ### Ajouter une machine
-<!-- en: adding-a-machine 6415de10 -->
+<!-- en: adding-a-machine 61cfa111 -->
 
 *Ajouter une machine*, puis sur sa carte :
 
@@ -4431,8 +4431,9 @@ serveur SSH, et le programme ne garde rien de secret.
   machine Windows, dans `C:\ProgramData\ssh\administrators_authorized_keys` ;
 - *Dossier là-bas* : le dossier de RookStudio sur la machine, pour le programme, ses tournois, ses livres et ses
   tables, relatif au dossier personnel de l'utilisateur (`rookstudio` par défaut) ou absolu (`/srv/fcg`, `D:\fcg`) ;
-- *Budget* : les cœurs et la mémoire que les tournois de la machine peuvent utiliser à la fois ; 0 prend ce que le test
-  a trouvé, tous les threads sauf un et 80 % de la mémoire.
+- *Budget* : les cœurs et la mémoire que les tournois de la machine, et les moteurs des tournois de cet ordinateur qui y
+  tournent, peuvent utiliser à la fois ; 0 prend ce que le test a trouvé, tous les threads sauf un et 80 % de la
+  mémoire.
 
 *Tester la connexion* se connecte, puis indique le système de la machine, ses threads, sa mémoire, l'espace libre là où
 se trouve son dossier, et si RookStudio y est installé, dans quelle version. La première connexion montre la clé
@@ -4508,7 +4509,7 @@ téraoctets. Un tournoi ne démarre pas sur une machine sans son livre ; des tab
 (l'adjudication et les moteurs s'en passent).
 
 ### Un tournoi sur une machine
-<!-- en: a-tournament-on-a-machine f5d4c423 -->
+<!-- en: a-tournament-on-a-machine 9c52bc25 -->
 
 Dans la configuration, *Jouer sur* (dans *Parallélisme*) choisit où le tournoi joue : *Cet ordinateur*, ou une
 machine. *Lancer* l'y prépare alors : RookStudio doit y être installé dans cette version (sinon *Mettre à jour
@@ -4531,12 +4532,12 @@ machine le reprend là-bas. Le budget de la machine (ses cœurs et sa mémoire) 
 séparément de celui de cet ordinateur. Un tournoi joue sur une seule machine : ses parties ne sont pas réparties sur
 plusieurs.
 
-Une machine a besoin d'un serveur OpenSSH (Linux, macOS, BSD ; Windows 10 1809 et ultérieur), avec une clé d'hôte RSA
-et SFTP, tous deux présents par défaut. Les commandes passent par `sh` quel que soit le shell de l'utilisateur (fish ou
-csh conviennent), et par cmd sous Windows, le shell par défaut de son serveur OpenSSH.
+Une machine a besoin d'un serveur OpenSSH (Linux, macOS, BSD ; Windows 10 1809 et ultérieur), avec une clé d'hôte RSA ou
+Ed25519 et SFTP, tous deux présents par défaut. Les commandes passent par `sh` quel que soit le shell de l'utilisateur
+(fish ou csh conviennent), et par cmd sous Windows, le shell par défaut de son serveur OpenSSH.
 
 ### Moteurs joués depuis cet ordinateur
-<!-- en: engines-played-from-this-computer 785e6bae -->
+<!-- en: engines-played-from-this-computer 6334eb13 -->
 
 Un moteur de la bibliothèque peut tourner sur une machine pendant que le tournoi joue ici : un moteur GPU sur la machine
 à GPU, un moteur compilé pour un autre système, une machine réservée à un moteur. Sur sa carte, *Tourne sur* choisit
@@ -4557,8 +4558,8 @@ du tournoi la reçoit de la fenêtre et la garde, pour que le tournoi continue d
 Chaque moteur est lancé par un relais, `rookstudio --remote-engine <key>`, que sert le processus qui le fait jouer :
 une connexion SSH à la machine pour dix moteurs au plus (le `MaxSessions` d'un serveur OpenSSH), chaque moteur étant
 lancé depuis son dossier là-bas. Un moteur dont le relais disparaît est arrêté là-bas aussi, par son identifiant de
-processus, quand il ne s'arrête pas de lui-même (sur une machine Linux ou macOS ; sur une machine Windows, son canal est
-fermé).
+processus, quand il ne s'arrête pas de lui-même (sous Windows, avec le cmd qui l'a lancé, dont PowerShell donne
+l'identifiant).
 
 *Vérifier* mesure l'aller-retour jusqu'à la machine, la médiane de quelques `isready`. La pendule le compte : le résumé
 de la configuration avertit quand il prend plus de 5 % de l'incrément, ou du temps dont dispose un coup sans incrément,
@@ -4573,7 +4574,9 @@ les parties de ses moteurs sont mises de côté et réessayées, les autres cont
 annulée et rejouée, écrite dans le journal avec sa raison (`connection to its machine lost: <machine>`) ; *Santé* la
 compte à part, pas comme un plantage du moteur. Une machine coupée plus de trois fois en une heure voit ses moteurs mis
 de côté. Les cœurs, la mémoire et les GPU de cet ordinateur ne comptent pas les moteurs sur des machines, seulement
-leurs relais ; le budget de la machine, que partagent ses propres tournois, ne les compte pas encore.
+leurs relais : chaque moteur compte dans le budget de sa machine, partagé avec les tournois qui y jouent, et une partie
+attend tant que la machine de son moteur est pleine. La ligne *Machines* montre les cœurs en usage du budget de chaque
+machine.
 
 ### Une machine Windows
 <!-- en: a-windows-machine cd5493d1 -->

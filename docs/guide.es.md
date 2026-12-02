@@ -4384,7 +4384,7 @@ Otros ordenadores en los que jugar torneos: una máquina de pruebas, un servidor
 programa no guarda nada secreto.
 
 ### Añadir una máquina
-<!-- en: adding-a-machine 6415de10 -->
+<!-- en: adding-a-machine 61cfa111 -->
 
 *Añadir una máquina*, y luego, en su ficha:
 
@@ -4399,8 +4399,9 @@ programa no guarda nada secreto.
 - *Carpeta allí*: la carpeta de RookStudio en la máquina, para el programa, sus torneos, libros y tablas de
   finales, relativa a la carpeta personal del usuario (`rookstudio` por defecto) o absoluta (`/srv/fcg`,
   `D:\fcg`);
-- *Presupuesto*: los núcleos y la memoria que pueden usar a la vez los torneos de la máquina; 0 toma lo que encontró
-  la prueba, todos los hilos menos uno y el 80 % de la memoria.
+- *Presupuesto*: los núcleos y la memoria que pueden usar a la vez los torneos de la máquina y los motores de los
+  torneos de este ordenador que funcionan allí; 0 toma lo que encontró la prueba, todos los hilos menos uno y el 80 % de
+  la memoria.
 
 *Probar la conexión* inicia sesión y luego indica el sistema de la máquina, sus hilos, su memoria, el espacio libre
 donde está su carpeta, y si RookStudio está instalado allí, y en qué versión. La primera conexión muestra la clave
@@ -4474,7 +4475,7 @@ no empieza en una máquina sin su libro; las tablas de finales que faltan son un
 se las arreglan sin ellas).
 
 ### Un torneo en una máquina
-<!-- en: a-tournament-on-a-machine f5d4c423 -->
+<!-- en: a-tournament-on-a-machine 9c52bc25 -->
 
 En la configuración, *Jugar en* (en *Concurrencia*) elige dónde se juega el torneo: *Este ordenador*, o una máquina.
 *Iniciar* lo prepara entonces allí: RookStudio debe estar instalado allí en esta versión (si no, *Actualizar
@@ -4496,12 +4497,12 @@ jugándose allí; el siguiente inicio lo vuelve a mostrar. *Reanudar* un torneo 
 allí. El presupuesto de la máquina (sus núcleos y su memoria) lo comparten sus propios torneos, aparte de los de este
 ordenador. Un torneo se juega en una sola máquina: sus partidas no se reparten entre varias.
 
-Una máquina necesita un servidor OpenSSH (Linux, macOS, BSD; Windows 10 1809 y posteriores), con una clave de host RSA
-y SFTP, ambos presentes por defecto. Los comandos pasan por `sh` sea cual sea el shell del usuario (fish o csh no son
-un problema), y por cmd en Windows, el shell por defecto de su servidor OpenSSH.
+Una máquina necesita un servidor OpenSSH (Linux, macOS, BSD; Windows 10 1809 y posteriores), con una clave de host RSA o
+Ed25519 y SFTP, ambos presentes por defecto. Los comandos pasan por `sh` sea cual sea el shell del usuario (fish o csh
+no son un problema), y por cmd en Windows, el shell por defecto de su servidor OpenSSH.
 
 ### Motores jugados desde este ordenador
-<!-- en: engines-played-from-this-computer 785e6bae -->
+<!-- en: engines-played-from-this-computer 6334eb13 -->
 
 Un motor de la biblioteca puede ejecutarse en una máquina mientras el torneo se juega aquí: un motor de GPU en la
 máquina con GPU, un motor compilado para otro sistema, una máquina reservada para un motor. En su ficha, *Se ejecuta en*
@@ -4522,8 +4523,8 @@ terminal no la pide: usa allí el agente SSH.
 Cada motor se inicia a través de un intermediario, `rookstudio --remote-engine <key>`, que atiende el proceso que lo
 hace jugar: una conexión SSH a la máquina para diez motores como máximo (el `MaxSessions` de un servidor OpenSSH), y
 cada motor se inicia desde su carpeta allí. Un motor cuyo intermediario desaparece también se detiene allí, por su
-identificador de proceso, cuando no se detiene por sí solo (en una máquina Linux o macOS; en una de Windows, se cierra
-su canal).
+identificador de proceso, cuando no se detiene por sí solo (en Windows, junto con el cmd que lo inició, cuyo
+identificador da PowerShell).
 
 *Comprobar* mide el tiempo de ida y vuelta hasta la máquina, la mediana de unos cuantos `isready`. El reloj lo
 descuenta: el resumen de la configuración avisa cuando supera el 5 % del incremento, o del tiempo que tiene una jugada
@@ -4538,7 +4539,9 @@ las partidas de sus motores se apartan y se vuelven a intentar, las demás sigue
 anula y se vuelve a jugar, anotada en el diario con su motivo (`connection to its machine lost: <machine>`);
 *Fiabilidad* la cuenta aparte, no como un cuelgue del motor. Una máquina cortada más de tres veces en una hora queda con
 sus motores apartados. Los núcleos, la memoria y las GPU de este ordenador no cuentan los motores en máquinas, solo sus
-intermediarios; el presupuesto de la máquina, que comparten sus propios torneos, aún no los cuenta.
+intermediarios: cada motor cuenta en el presupuesto de su máquina, compartido con los torneos que juegan allí, y una
+partida espera mientras la máquina de su motor está llena. La línea *Máquinas* muestra los núcleos en uso del
+presupuesto de cada máquina.
 
 ### Una máquina Windows
 <!-- en: a-windows-machine cd5493d1 -->

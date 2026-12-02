@@ -8,6 +8,7 @@
 #include <condition_variable>
 #include <deque>
 #include <filesystem>
+#include <fstream>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -16,12 +17,23 @@
 
 #include <libssh2.h>  // before windows.h: it includes winsock2.h
 
+#ifdef _WIN32
+#    include <windows.h>
+#else
+#    include <unistd.h>
+#endif
+
+#include <engine/uci_engine.hpp>  // fastchess' Process
+
+#include "self_path.hpp"
+
 #include "engine_hub.hpp"
 #include "engine_relay.hpp"
 #include "machines.hpp"
 #include "net.hpp"
 #include "ssh_client.hpp"
 #include "ssh_server.hpp"
+#include "test_modes.hpp"
 #include "test_support.hpp"
 
 using namespace fcg;
@@ -35,8 +47,9 @@ using Clock = std::chrono::steady_clock;
 
 using fcg::test::waitUntil;
 
-// A profile with one Linux machine on the test server's port, tested or not (its host key known).
-Machine writeMachine(const fs::path& profile, uint16_t port) {
+// A profile with one Linux machine on the test server's port (or a Windows one, cmd its shell), tested or not (its
+// host key known).
+Machine writeMachine(const fs::path& profile, uint16_t port, RemoteShell shell = RemoteShell::Posix) {
     Machine m;
     m.id           = "box1";
     m.name         = "test-box";
@@ -44,8 +57,8 @@ Machine writeMachine(const fs::path& profile, uint16_t port) {
     m.port         = port;
     m.user         = "tester";
     m.auth         = SshAuth::Agent;  // the test server lets the user in without a key
-    m.system.shell = RemoteShell::Posix;
-    m.system.os    = "Linux";
+    m.system.shell   = shell;
+    m.system.os      = shell == RemoteShell::Cmd ? "Windows" : "Linux";
     m.system.checked = "2026-11-15 10:00";  // the system is kept once tested
     REQUIRE(saveMachines(profile, {m}));
     return m;
@@ -96,8 +109,8 @@ tour::RemoteEngine engineAt(const std::string& program, std::vector<std::string>
     return {"box1", program, std::move(args), ""};
 }
 
-// A Linux box with engines: a UCI one, one that ends on neither quit nor the end of its input, and the commands that
-// end processes.
+// A Linux box with engines: a UCI one, one that ends on neither quit nor the end of its input, its Windows twin, and
+// the commands that end processes.
 ssh::MockServer::Command engines(const std::string& command) {
     ssh::MockServer::Command reply;
     if (command.find("exec '\\''/engines/mock'\\''") != std::string::npos) {
@@ -115,7 +128,13 @@ ssh::MockServer::Command engines(const std::string& command) {
             ended = false;
             return input.find("uci") != std::string::npos ? std::string("uciok\n") : std::string();
         };
-    } else if (command.find("kill ") != std::string::npos) {
+    } else if (command.find("\"C:\\Engines\\stubborn.exe\"") != std::string::npos) {
+        reply.out  = "888\r\n";  // cmd's process id, as PowerShell prints it there
+        reply.talk = [](const std::string& input, bool, bool& ended) {
+            ended = false;
+            return input.find("uci") != std::string::npos ? std::string("uciok\r\n") : std::string();
+        };
+    } else if (command.find("kill ") != std::string::npos || command.find("taskkill ") != std::string::npos) {
         reply.status = 0;
     } else {
         reply.err    = "sh: not found\n";
@@ -238,6 +257,44 @@ TEST_CASE("Relay: frames read back whole however they arrive; a stream that is n
     CHECK(bad.broken());
 }
 
+namespace {
+
+// This program started by a test, as fastchess starts a WinBoard adapter: it writes the id of the process that
+// started it, as a relay tells it, whole by a rename, and ends.
+int parentIdMode(const std::vector<std::string>& args) {
+    if (args.empty()) return 2;
+    {
+        std::ofstream(args[0] + ".tmp") << relay::parentProcessId();
+    }
+    std::rename((args[0] + ".tmp").c_str(), args[0].c_str());
+    return 0;
+}
+[[maybe_unused]] const bool parent_id_mode = fcg::test::addMode("--parent-id", parentIdMode);
+
+}  // namespace
+
+TEST_CASE("Relay: the process that started it told, on every system (a WinBoard engine's adapter)") {
+    // This program started by this process, as fastchess starts a WinBoard adapter: the id it tells is this one's.
+    const ScratchDir dir("parent");
+    const auto file = dir / "parent.id";
+#ifdef _WIN32
+    const auto self_id = static_cast<int64_t>(GetCurrentProcessId());
+#else
+    const auto self_id = static_cast<int64_t>(getpid());
+#endif
+    using fastchess::engine::process::Status;
+    fastchess::engine::process::Process child;
+    child.setRealtimeLogging(false);
+    // From this program's folder: on Windows a folder a process works in cannot be removed while it ends.
+    const auto self = test::selfPath();
+    REQUIRE(child.init(self.parent_path().string(), self.string(), "--parent-id \"" + file.string() + "\"", "parent")
+                .code == Status::OK);
+    REQUIRE(waitUntil([&] { return fs::exists(file); }));
+    int64_t told = 0;
+    std::ifstream(file) >> told;
+    CHECK(told == self_id);
+}
+
 TEST_CASE("Relay: the hello and the hub's environment read back; an engine's key the same for the same engine") {
     const auto line = relay::helloLine({"s3cr3t", "abc", 1234});
     CHECK(line.back() == '\n');
@@ -264,7 +321,7 @@ TEST_CASE("Relay: the hello and the hub's environment read back; an engine's key
     CHECK(relay::keyOf(a) != relay::keyOf(engineAt("/engines/sf", {"--threads 2"})));
 }
 
-TEST_CASE("Machines: an engine's command quotes each argument, its process id first on a POSIX machine") {
+TEST_CASE("Machines: an engine's command quotes each argument, its process id first, on POSIX and Windows") {
     const auto posix = engineCommand(RemoteShell::Posix, "/opt/sf dev/stockfish", {"--x", "a'b; rm -rf ~"}, "");
     REQUIRE(posix);
     const auto outer = shWords(*posix);
@@ -285,11 +342,18 @@ TEST_CASE("Machines: an engine's command quotes each argument, its process id fi
     const auto elsewhere = engineCommand(RemoteShell::Posix, "engines/gaia/gaia", {}, "/data/nets");
     REQUIRE(elsewhere);
     CHECK(shWords(shWords(*elsewhere)[2]).back() == "\"$OLDPWD\"/engines/gaia/gaia");
+    // On Windows, cmd's process id first, told by PowerShell (0 if it fails), then the engine as cmd's child.
+    const std::string pid =
+        "(powershell -NoProfile -NonInteractive -Command \"[string](Get-CimInstance Win32_Process "
+        "-Filter ProcessId=$PID).ParentProcessId\" 2>nul || echo 0) & ";
     const auto windows = engineCommand(RemoteShell::Cmd, "C:\\Engines\\sf.exe", {"a b"}, "");
     REQUIRE(windows);
-    CHECK(*windows == "cd /d \"C:\\Engines\" && \"C:\\Engines\\sf.exe\" \"a b\"");
+    CHECK(*windows == pid + "cd /d \"C:\\Engines\" && \"C:\\Engines\\sf.exe\" \"a b\"");
+    CHECK(engineCommand(RemoteShell::Cmd, "sf.exe", {}, "") == pid + "\"sf.exe\"");
     CHECK_FALSE(engineCommand(RemoteShell::Cmd, "C:\\sf.exe", {"100%"}, "").has_value());
-    CHECK(endProcessCommand(4242) == "sh -c 'kill 4242 2>/dev/null; sleep 1; kill -9 4242 2>/dev/null; true'");
+    CHECK(endProcessCommand(RemoteShell::Posix, 4242) ==
+          "sh -c 'kill 4242 2>/dev/null; sleep 1; kill -9 4242 2>/dev/null; true'");
+    CHECK(endProcessCommand(RemoteShell::Cmd, 4242) == "taskkill /PID 4242 /T /F >nul 2>&1 & exit /b 0");
 }
 
 TEST_CASE("Engine hub: an engine played through a relay, after its machine was tested; never one not allowed") {
@@ -429,6 +493,40 @@ TEST_CASE("Engine hub: a relay that goes has its engine ended there, by its proc
     };
     CHECK(waitUntil(ended));
     hub.reset();  // the test server's engine does not die of it: the relay ends with the hub
+    CHECK(relay.exit() == std::optional<int>(1));
+    fs::remove_all(profile);
+}
+
+TEST_CASE("Engine hub: on a Windows machine, a relay that goes has its engine ended by cmd's process id") {
+    const ScratchDir profile("end-windows");
+    ssh::MockServer::Options server_options;
+    server_options.root = profile;
+    server_options.exec = engines;
+    ssh::MockServer server(0, server_options);
+    const auto machine = writeMachine(profile, server.port(), RemoteShell::Cmd);
+    testMachine(profile, machine);
+
+    auto options      = hubOptions(profile);
+    options.end_after = 200ms;
+    auto hub          = std::make_unique<EngineHub>(options);
+    std::string error;
+    REQUIRE(hub->start(error));
+    const auto stubborn = engineAt("C:\\Engines\\stubborn.exe");
+    hub->allow({stubborn});
+
+    TestRelay relay(relay::keyOf(stubborn), hub->environment());
+    relay.send("uci\n");
+    REQUIRE(relay.saw("uciok"));
+    CHECK_FALSE(relay.saw("888", 0ms));  // the process id is the hub's, not the engine's output
+    relay.close();
+    const auto ended = [&] {
+        for (const auto& c : server.commands()) {
+            if (c.find("taskkill /PID 888 /T /F") != std::string::npos) return true;
+        }
+        return false;
+    };
+    CHECK(waitUntil(ended));
+    hub.reset();
     CHECK(relay.exit() == std::optional<int>(1));
     fs::remove_all(profile);
 }

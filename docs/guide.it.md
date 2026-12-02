@@ -4371,7 +4371,7 @@ li elenca. Una macchina si raggiunge con SSH: su di essa non bisogna aprire null
 programma non conserva nulla di segreto.
 
 ### Aggiungere una macchina
-<!-- en: adding-a-machine 6415de10 -->
+<!-- en: adding-a-machine 61cfa111 -->
 
 *Aggiungi una macchina*, poi sulla sua scheda:
 
@@ -4386,8 +4386,8 @@ programma non conserva nulla di segreto.
 - *Cartella lì*: la cartella di RookStudio sulla macchina, per il programma, i suoi tornei, libri e tablebase,
   relativa alla cartella home dell'utente (`rookstudio` per impostazione predefinita) o assoluta (`/srv/fcg`,
   `D:\fcg`);
-- *Budget*: i core e la memoria che i tornei sulla macchina possono usare insieme; 0 prende ciò che ha trovato il
-  test, tutti i thread tranne uno e l'80 % della memoria.
+- *Budget*: i core e la memoria che i tornei sulla macchina, e i motori dei tornei di questo computer che vi girano,
+  possono usare insieme; 0 prende ciò che ha trovato il test, tutti i thread tranne uno e l'80 % della memoria.
 
 *Prova la connessione* accede, poi indica il sistema della macchina, i thread, la memoria, lo spazio libero dove si
 trova la sua cartella, e se RookStudio vi è installato, in quale versione. La prima connessione mostra la chiave
@@ -4460,7 +4460,7 @@ terabyte. Un torneo non parte su una macchina senza il suo libro; le tablebase m
 (l'aggiudicazione e i motori ne fanno a meno).
 
 ### Un torneo su una macchina
-<!-- en: a-tournament-on-a-machine f5d4c423 -->
+<!-- en: a-tournament-on-a-machine 9c52bc25 -->
 
 Nella configurazione, *Gioca su* (in *Parallelismo*) sceglie dove gioca il torneo: *Questo computer*, o una macchina.
 *Avvia* allora lo prepara lì: RookStudio deve esservi installato in questa versione (altrimenti *Aggiorna
@@ -4482,12 +4482,12 @@ lì; l'avvio successivo lo mostra di nuovo. *Riprendi* su un torneo interrotto d
 della macchina (i suoi core e la sua memoria) è condiviso dai suoi tornei, separatamente da quelli di questo computer.
 Un torneo gioca su una sola macchina: le sue partite non vengono distribuite su più macchine.
 
-Una macchina ha bisogno di un server OpenSSH (Linux, macOS, BSD; Windows 10 1809 e successivi), con una chiave host
-RSA e SFTP, entrambi presenti per impostazione predefinita. I comandi passano per `sh` qualunque sia la shell
+Una macchina ha bisogno di un server OpenSSH (Linux, macOS, BSD; Windows 10 1809 e successivi), con una chiave host RSA
+o Ed25519 e SFTP, entrambi presenti per impostazione predefinita. I comandi passano per `sh` qualunque sia la shell
 dell'utente (fish o csh vanno bene), e per cmd su Windows, la shell predefinita del suo server OpenSSH.
 
 ### Motori giocati da questo computer
-<!-- en: engines-played-from-this-computer 785e6bae -->
+<!-- en: engines-played-from-this-computer 6334eb13 -->
 
 Un motore della libreria può girare su una macchina mentre il torneo gioca qui: un motore GPU sulla macchina con le GPU,
 un motore compilato per un altro sistema, una macchina riservata a un solo motore. Sulla sua scheda, *Gira su* sceglie
@@ -4508,8 +4508,8 @@ della finestra. `--run` in un terminale non la chiede: lì usa l'agente SSH.
 Ogni motore viene avviato tramite un relay, `rookstudio --remote-engine <key>`, servito dal processo che lo fa
 giocare: una connessione SSH alla macchina per dieci motori al massimo (il `MaxSessions` di un server OpenSSH), ogni
 motore avviato dalla sua cartella lì. Un motore il cui relay se ne va viene terminato anche lì, tramite il suo
-identificativo di processo, quando non termina da solo (su una macchina Linux o macOS; su una Windows, viene chiuso il
-suo canale).
+identificativo di processo, quando non termina da solo (su Windows, insieme al cmd che lo ha avviato, il cui
+identificativo è dato da PowerShell).
 
 *Verifica* misura il tempo di andata e ritorno verso la macchina, la mediana di alcuni `isready`. L'orologio lo conta:
 il riepilogo della configurazione avvisa quando supera il 5 % dell'incremento, o del tempo che una mossa ha senza
@@ -4523,8 +4523,9 @@ motori vengono messe da parte e riprovate, le altre proseguono, con *Riprova* e 
 motore ha perso perché la sua connessione si è interrotta (la sua fine come disconnessione) viene annullata e rigiocata,
 scritta nel diario con il suo motivo (`connection to its machine lost: <machine>`); *Affidabilità* la conta a parte, non
 come crash del motore. I motori di una macchina disconnessa più di tre volte in un'ora vengono messi da parte. I core,
-la memoria e le GPU di questo computer non contano i motori sulle macchine, solo i loro relay; il budget della macchina,
-condiviso dai suoi tornei, non li conta ancora.
+la memoria e le GPU di questo computer non contano i motori sulle macchine, solo i loro relay: ogni motore conta nel
+budget della sua macchina, condiviso con i tornei che vi giocano, e una partita attende finché la macchina del suo
+motore è piena. La riga *Macchine* mostra i core in uso del budget di ogni macchina.
 
 ### Una macchina Windows
 <!-- en: a-windows-machine cd5493d1 -->

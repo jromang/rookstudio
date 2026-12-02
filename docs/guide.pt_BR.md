@@ -4288,7 +4288,7 @@ Outros computadores para rodar torneios: uma máquina de testes, um servidor, um
 não guarda nenhum segredo.
 
 ### Adicionar uma máquina
-<!-- en: adding-a-machine 6415de10 -->
+<!-- en: adding-a-machine 61cfa111 -->
 
 *Adicionar uma máquina*, depois na ficha dela:
 
@@ -4302,8 +4302,8 @@ não guarda nenhum segredo.
   Windows, em `C:\ProgramData\ssh\administrators_authorized_keys`;
 - *Pasta lá*: a pasta do RookStudio na máquina, para o programa, os torneios, os livros e as tablebases, relativa
   à pasta pessoal do usuário (`rookstudio` por padrão) ou absoluta (`/srv/fcg`, `D:\fcg`);
-- *Orçamento*: os núcleos e a memória que os torneios da máquina podem usar ao mesmo tempo; 0 pega o que o teste
-  encontrou, todas as threads menos uma e 80 % da memória.
+- *Orçamento*: os núcleos e a memória que os torneios da máquina, e os engines dos torneios deste computador que rodam
+  lá, podem usar ao mesmo tempo; 0 pega o que o teste encontrou, todas as threads menos uma e 80 % da memória.
 
 *Testar a conexão* entra na máquina, depois informa o sistema, as threads, a memória, o espaço livre onde está a
 pasta dela, e se o RookStudio está instalado lá, em qual versão. A primeira conexão mostra a chave de host da
@@ -4373,7 +4373,7 @@ retomada. As tabelas de 7 peças não são oferecidas: elas ocupam terabytes. Um
 livro dele; tablebases ausentes são um aviso (a adjudicação e os engines se viram sem elas).
 
 ### Um torneio numa máquina
-<!-- en: a-tournament-on-a-machine f5d4c423 -->
+<!-- en: a-tournament-on-a-machine 9c52bc25 -->
 
 Na configuração, *Jogar em* (em *Paralelismo*) escolhe onde o torneio é jogado: *Este computador*, ou uma máquina.
 *Iniciar* então o prepara lá: o RookStudio precisa estar instalado lá nesta versão (senão, *Atualizar o
@@ -4395,12 +4395,12 @@ inicialização o mostra de novo. *Retomar* um torneio interrompido de uma máqu
 (os núcleos e a memória dela) é dividido pelos torneios dela, à parte dos deste computador. Um torneio é jogado numa
 só máquina: as partidas dele não são distribuídas entre várias.
 
-Uma máquina precisa de um servidor OpenSSH (Linux, macOS, BSD; Windows 10 1809 e posteriores), com uma chave de host
-RSA e SFTP, os dois presentes por padrão. Os comandos passam pelo `sh`, qualquer que seja o shell do usuário (fish ou
-csh servem), e pelo cmd no Windows, o shell padrão do servidor OpenSSH dele.
+Uma máquina precisa de um servidor OpenSSH (Linux, macOS, BSD; Windows 10 1809 e posteriores), com uma chave de host RSA
+ou Ed25519 e SFTP, os dois presentes por padrão. Os comandos passam pelo `sh`, qualquer que seja o shell do usuário
+(fish ou csh servem), e pelo cmd no Windows, o shell padrão do servidor OpenSSH dele.
 
 ### Engines jogados a partir deste computador
-<!-- en: engines-played-from-this-computer 785e6bae -->
+<!-- en: engines-played-from-this-computer 6334eb13 -->
 
 Um engine da biblioteca pode rodar numa máquina enquanto o torneio é jogado aqui: um engine de GPU na máquina com a GPU,
 um engine compilado para outro sistema, uma máquina reservada para um engine. Na ficha dele, *Roda em* escolhe *Este
@@ -4420,7 +4420,7 @@ pede: use o agente SSH lá.
 Cada engine é iniciado por meio de um retransmissor, `rookstudio --remote-engine <key>`, servido pelo processo que o
 joga: uma conexão SSH com a máquina para no máximo dez engines (o `MaxSessions` de um servidor OpenSSH), cada engine
 iniciado a partir da pasta dele lá. Um engine cujo retransmissor termina é encerrado lá também, pelo id do processo
-dele, quando não termina sozinho (numa máquina Linux ou macOS; numa máquina Windows, o canal dele é fechado).
+dele, quando não termina sozinho (no Windows, junto com o cmd que o iniciou, cujo id o PowerShell informa).
 
 *Verificar* mede o tempo de ida e volta até a máquina, a mediana de alguns `isready`. O relógio o conta: o resumo da
 configuração avisa quando ele passa de 5 % do incremento, ou do tempo por lance quando não há incremento, com *Definir
@@ -4435,7 +4435,9 @@ dos engines dela são postas de lado e tentadas de novo, as outras continuam, co
 anulada e jogada de novo, registrada no diário com o motivo (`connection to its machine lost: <machine>`); *Saúde* a
 conta à parte, não como um crash do engine. Uma máquina desconectada mais de três vezes em uma hora tem os engines dela
 postos de lado. Os núcleos, a memória e as GPUs deste computador não contam os engines em máquinas, só os
-retransmissores deles; o orçamento da máquina, que os torneios dela dividem, ainda não os conta.
+retransmissores deles: cada engine conta no orçamento da máquina dele, dividido com os torneios que jogam lá, e uma
+partida espera enquanto a máquina do engine dela está cheia. A linha *Máquinas* mostra os núcleos em uso do orçamento de
+cada máquina.
 
 ### Uma máquina Windows
 <!-- en: a-windows-machine cd5493d1 -->

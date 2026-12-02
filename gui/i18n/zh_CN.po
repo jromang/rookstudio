@@ -17492,6 +17492,9 @@ msgstr "对局在等待核心"
 msgid "games wait for memory"
 msgstr "对局在等待内存"
 
+msgid "games wait for {}"
+msgstr "对局在等待机器 {}"
+
 msgid "gives check"
 msgstr "将军"
 
@@ -19795,8 +19798,8 @@ msgstr "{} 没有及时给出着法。"
 msgid "{} did not show an RSA host key"
 msgstr "{} 未提供 RSA 主机密钥"
 
-msgid "{} did not show an RSA host key."
-msgstr "{} 未提供 RSA 主机密钥。"
+msgid "{} did not show an RSA or Ed25519 host key."
+msgstr "{} 未提供 RSA 或 Ed25519 主机密钥。"
 
 msgid "{} did not start (try {} of {})"
 msgstr "{} 未能启动（第 {} 次尝试，共 {} 次）"
@@ -20257,8 +20260,8 @@ msgstr "{} 没有 Elo 设置（UCI_Elo）：它按每步节点数下棋，节点
 msgid "{} has no algorithm in common with RookStudio (it needs curve25519-sha256, an RSA host key and AES)"
 msgstr "{} 与 RookStudio 没有共同支持的算法（需要 curve25519-sha256、RSA 主机密钥和 AES）"
 
-msgid "{} has no algorithm in common with RookStudio (it needs curve25519-sha256, an RSA host key and AES): add an RSA host key to its SSH server (ssh-keygen -A)."
-msgstr "{} 与 RookStudio 没有共同支持的算法（需要 curve25519-sha256、RSA 主机密钥和 AES）：请为其 SSH 服务器添加 RSA 主机密钥（ssh-keygen -A）。"
+msgid "{} has no algorithm in common with RookStudio (it needs curve25519-sha256, an RSA or Ed25519 host key and AES): add a host key to its SSH server (ssh-keygen -A)."
+msgstr "{} 与 RookStudio 没有共同的算法（需要 curve25519-sha256、RSA 或 Ed25519 主机密钥和 AES）：请为其 SSH 服务器添加主机密钥（ssh-keygen -A）。"
 
 msgid "{} has no option {} (any more): its value {} is not sent."
 msgstr "{} 没有（或不再有）选项 {}：其值 {} 不会发送。"

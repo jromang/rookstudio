@@ -1098,6 +1098,10 @@ void App::drawRemoteMachinesLine() {
         std::string text = m.name;
         if (up) {
             text += " · " + trn("{} engine playing", "{} engines playing", m.engines, m.engines);
+            // What the games playing take of its budget, those of the tournaments there and of this computer's.
+            if (const auto* machine = machineById(m.id); machine && machine->coreBudget() > 0) {
+                text += " · " + trf("{} of {} cores", machineThreads(m.id), machine->coreBudget());
+            }
         } else if (!m.error.empty() && m.since > 0) {
             const auto t = static_cast<std::time_t>(m.since);
             const auto tm = localTime(t);

@@ -1666,6 +1666,9 @@ msgstr ""
 msgid "Another popular engine…"
 msgstr ""
 
+msgid "Another program is playing it: stop it there first."
+msgstr ""
+
 msgid "Another program of {}, for {}: copied instead of the library's, and kept for this machine."
 msgstr ""
 
@@ -3567,6 +3570,9 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
+msgid "Delete for good"
+msgstr ""
+
 msgid "Delete it"
 msgstr ""
 
@@ -3574,6 +3580,9 @@ msgid "Delete it: click again"
 msgstr ""
 
 msgid "Delete the profile {}?"
+msgstr ""
+
+msgid "Delete the tournament?"
 msgstr ""
 
 msgid "Delete the variation"
@@ -3586,6 +3595,9 @@ msgid "Delete {}…"
 msgstr ""
 
 msgid "Deleted; “{}” asks for it again: downloaded again from its release, its hash checked."
+msgstr ""
+
+msgid "Delete…"
 msgstr ""
 
 msgid "Depth"
@@ -5771,6 +5783,9 @@ msgstr ""
 msgid "It continues exactly where it stopped: no game is lost or played twice."
 msgstr ""
 
+msgid "It could not be deleted: {}"
+msgstr ""
+
 msgid "It could not be kept: {}"
 msgstr ""
 
@@ -5793,6 +5808,9 @@ msgid "It ended: {}. The channel's next game comes…"
 msgstr ""
 
 msgid "It expected"
+msgstr ""
+
+msgid "It goes to the trash, from where it can be put back."
 msgstr ""
 
 msgid "It has not started: the games of its first eight come here when it does."
@@ -5823,6 +5841,9 @@ msgid "It is not an SVG picture the program can draw."
 msgstr ""
 
 msgid "It is over: its standing stays."
+msgstr ""
+
+msgid "It is playing: stop it first."
 msgstr ""
 
 msgid "It is read while it downloads and is not kept: only the positions found stay, a few megabytes. A download cut short goes on from where it stopped."
@@ -5946,6 +5967,9 @@ msgid "Its comments, symbols, evaluations, arrows and squares in the Tree tab, a
 msgstr ""
 
 msgid "Its copy in your profile"
+msgstr ""
+
+msgid "Its copy on {} stays there."
 msgstr ""
 
 msgid "Its coverage and its gaps"
@@ -7763,6 +7787,9 @@ msgid "Move sounds"
 msgstr ""
 
 msgid "Move to the top"
+msgstr ""
+
+msgid "Move to the trash"
 msgstr ""
 
 msgid "Move up"
@@ -14626,6 +14653,9 @@ msgid "The tournaments' setting (Settings › Adjudication): no folder yet."
 msgstr ""
 
 msgid "The tournaments' setting (Settings › Adjudication): {}."
+msgstr ""
+
+msgid "The trash did not take it: {}"
 msgstr ""
 
 msgid "The tree of “{}” is being built: the report is made again once it is."
@@ -22599,6 +22629,11 @@ msgstr ""
 msgid "“{}” added: its notes show in the Tree tab once it is read."
 msgstr ""
 
+msgid "“{}” and everything in its folder: its {} game, its results and its settings."
+msgid_plural "“{}” and everything in its folder: its {} games, its results and its settings."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "“{}” and “{}” brought together"
 msgstr ""
 
@@ -22659,6 +22694,9 @@ msgstr ""
 msgid "“{}” could not take the chapters: {}."
 msgstr ""
 
+msgid "“{}” deleted."
+msgstr ""
+
 msgid "“{}” gives the same"
 msgstr ""
 
@@ -22705,6 +22743,9 @@ msgid "“{}” is read-only while another program writes to it: import into it 
 msgstr ""
 
 msgid "“{}” is written by another program"
+msgstr ""
+
+msgid "“{}” moved to the trash."
 msgstr ""
 
 msgid "“{}” on the Board at this move; the game shown goes to the recent games (Ctrl+Tab)."

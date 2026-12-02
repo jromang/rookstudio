@@ -471,7 +471,7 @@ La pagina **Home** di una vista raccoglie in schede le pagine della vista, a com
 Il pulsante di ricerca in alto, o Ctrl+K, trova un comando, una partita, un database.
 
 ## La pagina Tornei
-<!-- en: the-tournaments-page 91a20163 -->
+<!-- en: the-tournaments-page 24bc6c3a -->
 
 La pagina **Tornei** è una sala di controllo: prima ciò che è in corso e ciò che ha bisogno di te, poi il resto.
 
@@ -516,8 +516,11 @@ La pagina **Tornei** è una sala di controllo: prima ciò che è in corso e ciò
   di ogni partita finita male). Una sconfitta per tempo prima della mossa 20 viene distinta: più spesso è un motore
   configurato male (troppi thread, un hash troppo grande per essere allocato in tempo, una rete caricata a ogni
   partita, un avvio lento) che un problema di gestione del tempo.
-- **Tutti i tornei**: tutti i tornei del profilo, dal più recente, con *Apri*, *Clona* e *Cartella*; il titolo li
-  ripiega. Il risultato di un torneo terminato compare al passaggio del mouse, sopra il suo stato.
+- **Tutti i tornei**: tutti i tornei del profilo, dal più recente, con *Apri*, *Clona*, *Cartella* ed *Elimina…*; il
+  titolo li ripiega. Il risultato di un torneo terminato compare al passaggio del mouse, sopra il suo stato. *Elimina…*
+  dice cosa se ne va (le partite, i risultati e le impostazioni: la cartella del torneo) e la sposta nel cestino del
+  sistema, da cui si può ripristinare; quando il cestino non la accetta (un'unità rimovibile o di rete su Windows),
+  propone di eliminarla definitivamente. Un torneo in corso, qui o in un altro programma, non viene eliminato.
 
 Anche la tavolozza dei comandi ha queste azioni: *Metti tutto in pausa*, *Riprendi tutto*, *Rilancia … con…* per gli
 ultimi match terminati, *Clona …* per il torneo mostrato e gli ultimi terminati, *Apri la cartella dei tornei* e

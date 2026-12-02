@@ -1666,6 +1666,9 @@ msgstr "Une autre partie · {}"
 msgid "Another popular engine…"
 msgstr "Un autre moteur populaire…"
 
+msgid "Another program is playing it: stop it there first."
+msgstr "Un autre programme le joue : arrête-le d'abord là-bas."
+
 msgid "Another program of {}, for {}: copied instead of the library's, and kept for this machine."
 msgstr "Un autre programme de {}, pour {} : copié à la place de celui de la bibliothèque, et gardé pour cette machine."
 
@@ -3567,6 +3570,9 @@ msgstr "Déviation"
 msgid "Delete"
 msgstr "Supprimer"
 
+msgid "Delete for good"
+msgstr "Supprimer définitivement"
+
 msgid "Delete it"
 msgstr "La supprimer"
 
@@ -3575,6 +3581,9 @@ msgstr "La supprimer : clique encore"
 
 msgid "Delete the profile {}?"
 msgstr "Supprimer le profil {} ?"
+
+msgid "Delete the tournament?"
+msgstr "Supprimer le tournoi ?"
 
 msgid "Delete the variation"
 msgstr "Supprimer la variante"
@@ -3587,6 +3596,9 @@ msgstr "Supprimer {}…"
 
 msgid "Deleted; “{}” asks for it again: downloaded again from its release, its hash checked."
 msgstr "Supprimée ; « {} » la redemande : téléchargée à nouveau depuis sa version publiée, son empreinte vérifiée."
+
+msgid "Delete…"
+msgstr "Supprimer…"
 
 msgid "Depth"
 msgstr "Profondeur"
@@ -5771,6 +5783,9 @@ msgstr "Elle revient demain."
 msgid "It continues exactly where it stopped: no game is lost or played twice."
 msgstr "Il reprend exactement où il s'est arrêté : aucune partie n'est perdue ni jouée deux fois."
 
+msgid "It could not be deleted: {}"
+msgstr "Impossible de le supprimer : {}"
+
 msgid "It could not be kept: {}"
 msgstr "Il n'a pas pu être gardé : {}"
 
@@ -5794,6 +5809,9 @@ msgstr "Elle s'est terminée : {}. La partie suivante de la chaîne arrive…"
 
 msgid "It expected"
 msgstr "Il attendait"
+
+msgid "It goes to the trash, from where it can be put back."
+msgstr "Il va à la corbeille, d'où il peut être restauré."
 
 msgid "It has not started: the games of its first eight come here when it does."
 msgstr "Il n'a pas commencé : les parties de ses huit premiers viendront ici quand il commencera."
@@ -5824,6 +5842,9 @@ msgstr "Ce n'est pas une image SVG que le programme sait dessiner."
 
 msgid "It is over: its standing stays."
 msgstr "Il est terminé : son classement reste."
+
+msgid "It is playing: stop it first."
+msgstr "Il est en cours : arrête-le d'abord."
 
 msgid "It is read while it downloads and is not kept: only the positions found stay, a few megabytes. A download cut short goes on from where it stopped."
 msgstr "Elle est lue pendant son téléchargement et n'est pas gardée : seules les positions trouvées restent, quelques mégaoctets. Un téléchargement interrompu reprend là où il s'était arrêté."
@@ -5947,6 +5968,9 @@ msgstr "Ses commentaires, symboles, évaluations, flèches et cases dans l'ongle
 
 msgid "Its copy in your profile"
 msgstr "Sa copie dans ton profil"
+
+msgid "Its copy on {} stays there."
+msgstr "Sa copie sur {} y reste."
 
 msgid "Its coverage and its gaps"
 msgstr "Sa couverture et ses lacunes"
@@ -7764,6 +7788,9 @@ msgstr "Sons des coups"
 
 msgid "Move to the top"
 msgstr "Tout en haut"
+
+msgid "Move to the trash"
+msgstr "Mettre à la corbeille"
 
 msgid "Move up"
 msgstr "Monter"
@@ -14627,6 +14654,9 @@ msgstr "Le réglage des tournois (Réglages › Adjudication) : aucun dossier po
 
 msgid "The tournaments' setting (Settings › Adjudication): {}."
 msgstr "Le réglage des tournois (Réglages › Adjudication) : {}."
+
+msgid "The trash did not take it: {}"
+msgstr "La corbeille ne l'a pas accepté : {}"
 
 msgid "The tree of “{}” is being built: the report is made again once it is."
 msgstr "L'arbre de « {} » est en cours de construction : le rapport est refait une fois qu'il l'est."
@@ -22599,6 +22629,11 @@ msgstr "« {} » (rondes {} à {}) et « {} » (rondes {} à {}), jamais appari�
 msgid "“{}” added: its notes show in the Tree tab once it is read."
 msgstr "« {} » ajouté : ses notes s'afficheront dans l'onglet Arbre après sa lecture."
 
+msgid "“{}” and everything in its folder: its {} game, its results and its settings."
+msgid_plural "“{}” and everything in its folder: its {} games, its results and its settings."
+msgstr[0] "« {} » et tout son dossier : sa {} partie, ses résultats et ses réglages."
+msgstr[1] "« {} » et tout son dossier : ses {} parties, ses résultats et ses réglages."
+
 msgid "“{}” and “{}” brought together"
 msgstr "« {} » et « {} » réunis"
 
@@ -22659,6 +22694,9 @@ msgstr "« {} » n'a pas pu être enregistré : {}."
 msgid "“{}” could not take the chapters: {}."
 msgstr "« {} » n'a pas pu prendre les chapitres : {}."
 
+msgid "“{}” deleted."
+msgstr "« {} » supprimé."
+
 msgid "“{}” gives the same"
 msgstr "« {} » donne les mêmes coups"
 
@@ -22706,6 +22744,9 @@ msgstr "« {} » est en lecture seule tant qu'un autre programme y écrit : impo
 
 msgid "“{}” is written by another program"
 msgstr "« {} » est en cours d'écriture par un autre programme"
+
+msgid "“{}” moved to the trash."
+msgstr "« {} » mis à la corbeille."
 
 msgid "“{}” on the Board at this move; the game shown goes to the recent games (Ctrl+Tab)."
 msgstr "« {} » sur l'Échiquier à ce coup ; la partie affichée va dans les parties récentes (Ctrl+Tab)."

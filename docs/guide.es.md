@@ -472,7 +472,7 @@ La página **Inicio** de una vista reúne en tarjetas las páginas de la vista, 
 El botón de búsqueda de arriba, o Ctrl+K, encuentra un comando, una partida, una base de datos.
 
 ## La página Torneos
-<!-- en: the-tournaments-page 91a20163 -->
+<!-- en: the-tournaments-page 24bc6c3a -->
 
 La página **Torneos** es una sala de control: primero lo que está en marcha y lo que te necesita, después el resto.
 
@@ -520,8 +520,11 @@ La página **Torneos** es una sala de control: primero lo que está en marcha y 
   motor de cada partida que terminó mal). Una pérdida por tiempo antes de la jugada 20 se distingue aparte: se debe
   más a menudo a un motor mal configurado (demasiados hilos, un hash demasiado grande para reservarlo a tiempo, una
   red cargada en cada partida, un arranque lento) que a su gestión del tiempo.
-- **Todos los torneos**: todos los torneos del perfil, del más reciente al más antiguo, con *Abrir*, *Clonar* y
-  *Carpeta*; su título lo pliega. El resultado de uno terminado aparece bajo el cursor, sobre su estado.
+- **Todos los torneos**: todos los torneos del perfil, del más reciente al más antiguo, con *Abrir*, *Clonar*, *Carpeta*
+  y *Eliminar…*; su título lo pliega. El resultado de uno terminado aparece bajo el cursor, sobre su estado. *Eliminar…*
+  dice lo que se va (las partidas, los resultados y los ajustes: la carpeta del torneo) y la mueve a la papelera del
+  sistema, desde donde se puede recuperar; cuando la papelera no la acepta (una unidad extraíble o de red en Windows),
+  ofrece eliminarla definitivamente. Un torneo en marcha, aquí o en otro programa, no se elimina.
 
 La paleta de comandos también tiene estas acciones: *Pausar todo*, *Reanudar todo*, *Relanzar … con…* para los
 últimos matches terminados, *Clonar …* para el torneo mostrado y los últimos terminados, *Abrir la carpeta de

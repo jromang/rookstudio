@@ -1688,6 +1688,9 @@ msgstr "Ещё партия · {}"
 msgid "Another popular engine…"
 msgstr "Другой популярный движок…"
 
+msgid "Another program is playing it: stop it there first."
+msgstr "Его играет другая программа: сначала остановите его там."
+
 msgid "Another program of {}, for {}: copied instead of the library's, and kept for this machine."
 msgstr "Другая программа {} для {}: копируется вместо программы из библиотеки и запоминается для этой машины."
 
@@ -3593,6 +3596,9 @@ msgstr "Отвлечение"
 msgid "Delete"
 msgstr "Удалить"
 
+msgid "Delete for good"
+msgstr "Удалить навсегда"
+
 msgid "Delete it"
 msgstr "Удалить"
 
@@ -3601,6 +3607,9 @@ msgstr "Удалить: щёлкните ещё раз"
 
 msgid "Delete the profile {}?"
 msgstr "Удалить профиль {}?"
+
+msgid "Delete the tournament?"
+msgstr "Удалить турнир?"
 
 msgid "Delete the variation"
 msgstr "Удалить вариант"
@@ -3613,6 +3622,9 @@ msgstr "Удалить {}…"
 
 msgid "Deleted; “{}” asks for it again: downloaded again from its release, its hash checked."
 msgstr "Удалена; «{}» снова её запрашивает: загружается заново из её выпуска, с проверкой хеша."
+
+msgid "Delete…"
+msgstr "Удалить…"
 
 msgid "Depth"
 msgstr "Глубина"
@@ -5816,6 +5828,9 @@ msgstr "Вернётся завтра."
 msgid "It continues exactly where it stopped: no game is lost or played twice."
 msgstr "Он продолжится ровно с того места, где остановился: ни одна партия не потеряется и не будет сыграна дважды."
 
+msgid "It could not be deleted: {}"
+msgstr "Не удалось удалить: {}"
+
 msgid "It could not be kept: {}"
 msgstr "Не удалось сохранить: {}"
 
@@ -5839,6 +5854,9 @@ msgstr "Партия окончена: {}. Загружается следующ
 
 msgid "It expected"
 msgstr "Ожидал"
+
+msgid "It goes to the trash, from where it can be put back."
+msgstr "Он попадёт в корзину, откуда его можно восстановить."
 
 msgid "It has not started: the games of its first eight come here when it does."
 msgstr "Он ещё не начался: партии первой восьмёрки появятся здесь, когда он начнётся."
@@ -5869,6 +5887,9 @@ msgstr "Это не изображение SVG, которое программ�
 
 msgid "It is over: its standing stays."
 msgstr "Он окончен: его таблица остаётся."
+
+msgid "It is playing: stop it first."
+msgstr "Он идёт: сначала остановите его."
 
 msgid "It is read while it downloads and is not kept: only the positions found stay, a few megabytes. A download cut short goes on from where it stopped."
 msgstr "Она читается во время загрузки и не сохраняется: остаются только найденные позиции, несколько мегабайт. Прерванная загрузка продолжается с места остановки."
@@ -5992,6 +6013,9 @@ msgstr "Его комментарии, знаки, оценки, стрелки 
 
 msgid "Its copy in your profile"
 msgstr "Его копия в вашем профиле"
+
+msgid "Its copy on {} stays there."
+msgstr "Его копия на {} остаётся там."
 
 msgid "Its coverage and its gaps"
 msgstr "Охват и пробелы"
@@ -7816,6 +7840,9 @@ msgstr "Звуки ходов"
 
 msgid "Move to the top"
 msgstr "В начало"
+
+msgid "Move to the trash"
+msgstr "В корзину"
 
 msgid "Move up"
 msgstr "Вверх"
@@ -14737,6 +14764,9 @@ msgstr "Настройка турниров (Параметры › Присуж
 
 msgid "The tournaments' setting (Settings › Adjudication): {}."
 msgstr "Настройка турниров (Параметры › Присуждение результата): {}."
+
+msgid "The trash did not take it: {}"
+msgstr "Корзина его не приняла: {}"
 
 msgid "The tree of “{}” is being built: the report is made again once it is."
 msgstr "Дерево «{}» строится: отчёт будет составлен заново, когда оно будет готово."
@@ -23015,6 +23045,12 @@ msgstr "«{}» (туры {}–{}) и «{}» (туры {}–{}) ни разу н�
 msgid "“{}” added: its notes show in the Tree tab once it is read."
 msgstr "Добавлено: «{}» — его заметки появятся на вкладке «Дерево» после чтения."
 
+msgid "“{}” and everything in its folder: its {} game, its results and its settings."
+msgid_plural "“{}” and everything in its folder: its {} games, its results and its settings."
+msgstr[0] "«{}» и всё в его папке: {} партия, результаты и настройки."
+msgstr[1] "«{}» и всё в его папке: {} партии, результаты и настройки."
+msgstr[2] "«{}» и всё в его папке: {} партий, результаты и настройки."
+
 msgid "“{}” and “{}” brought together"
 msgstr "«{}» и «{}» объединены"
 
@@ -23075,6 +23111,9 @@ msgstr "Не удалось сохранить «{}»: {}."
 msgid "“{}” could not take the chapters: {}."
 msgstr "Не удалось добавить главы в «{}»: {}."
 
+msgid "“{}” deleted."
+msgstr "«{}» удалён."
+
 msgid "“{}” gives the same"
 msgstr "«{}» даёт то же самое"
 
@@ -23122,6 +23161,9 @@ msgstr "База «{}» доступна только для чтения, по�
 
 msgid "“{}” is written by another program"
 msgstr "В «{}» пишет другая программа"
+
+msgid "“{}” moved to the trash."
+msgstr "«{}» перемещён в корзину."
 
 msgid "“{}” on the Board at this move; the game shown goes to the recent games (Ctrl+Tab)."
 msgstr "«{}» на доске на этом ходу; показанная партия переходит в недавние (Ctrl+Tab)."

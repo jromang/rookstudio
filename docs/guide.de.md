@@ -482,7 +482,7 @@ Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das La
 Der Suchknopf oben oder Strg+K findet einen Befehl, eine Partie, eine Datenbank.
 
 ## Die Seite Turniere
-<!-- en: the-tournaments-page 91a20163 -->
+<!-- en: the-tournaments-page 24bc6c3a -->
 
 Die Seite **Turniere** ist ein Kontrollraum: Was läuft und was dich braucht, kommt zuerst, danach der Rest.
 
@@ -530,9 +530,12 @@ Die Seite **Turniere** ist ein Kontrollraum: Was läuft und was dich braucht, ko
   Partie auf, die schlecht endete). Ein Zeitverlust vor dem 20. Zug wird gesondert ausgewiesen: Er liegt häufiger an
   einer falsch eingerichteten Engine (zu viele Threads, ein Hash, der zu groß ist, um rechtzeitig reserviert zu werden,
   ein Netz, das bei jeder Partie geladen wird, ein langsamer Start) als an ihrem Zeitmanagement.
-- **Alle Turniere**: jedes Turnier des Profils, das neueste zuerst, mit *Öffnen*, *Klonen* und *Ordner*; ein Klick
-  auf den Titel klappt die Liste zu. Das Ergebnis eines beendeten Turniers erscheint unter dem Mauszeiger, über seinem
-  Zustand.
+- **Alle Turniere**: jedes Turnier des Profils, das neueste zuerst, mit *Öffnen*, *Klonen*, *Ordner* und *Löschen…*; ein
+  Klick auf den Titel klappt die Liste zu. Das Ergebnis eines beendeten Turniers erscheint unter dem Mauszeiger, über
+  seinem Zustand. *Löschen…* sagt, was verschwindet (die Partien, die Ergebnisse und die Einstellungen: der Ordner des
+  Turniers), und verschiebt ihn in den Papierkorb des Systems, aus dem er sich wiederherstellen lässt; nimmt der
+  Papierkorb ihn nicht an (ein Wechsel- oder Netzlaufwerk unter Windows), bietet es an, ihn endgültig zu löschen. Ein
+  laufendes Turnier, hier oder in einem anderen Programm, wird nicht gelöscht.
 
 Die Befehlspalette hat diese Aktionen auch: *Alles pausieren*, *Alles fortsetzen*, *… neu starten mit…* für die
 zuletzt beendeten Matches, *… klonen* für das angezeigte Turnier und die zuletzt beendeten, *Turnierordner öffnen*

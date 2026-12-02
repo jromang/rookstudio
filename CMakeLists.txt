@@ -877,7 +877,11 @@ if(FCG_BUILD_GUI)
         target_link_libraries(fcg_lib PUBLIC fcg_assistant)
     endif()
     if(WIN32)
-        target_link_libraries(fcg_lib PUBLIC ws2_32)
+        # shell32: the Recycle Bin (trash.cpp).
+        target_link_libraries(fcg_lib PUBLIC ws2_32 shell32)
+    elseif(APPLE)
+        # The Trash (trash.cpp): NSFileManager, through the Objective-C runtime.
+        target_link_libraries(fcg_lib PUBLIC "-framework Foundation" "-framework CoreFoundation" objc)
     endif()
 
     set(FCG_PLATFORM_SOURCES "")

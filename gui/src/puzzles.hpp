@@ -32,6 +32,7 @@
 #include <study/puzzles.hpp>
 #include <study/training.hpp>
 
+#include "collections.hpp"
 #include "jobs.hpp"
 #include "puzzle_race.hpp"
 #include "zstd_reading.hpp"
@@ -185,16 +186,31 @@ bool writePuzzleCards(const std::filesystem::path& folder, const std::map<std::s
 // plays them; none when the puzzle's moves do not play (a store from another program's file).
 struct PuzzlePlay {
     chess::Board before;                // the puzzle's position, before the opponent's move
-    chess::Move opponent;               // that move
+    chess::Move opponent;               // that move; none for an exercise of a collection, its position the question
     std::vector<chess::Move> solution;  // the solver's moves at even places, the opponent's replies at odd ones
+    // An exercise's (#128): how it is judged; its lines (a PGN's moves, then its variations, each from its position),
+    // a move of one making it the solution; bm's moves, am's.
+    Exercise::Judge judge = Exercise::Judge::Lines;
+    std::vector<std::vector<chess::Move>> lines;
+    std::vector<chess::Move> best, avoid;
+    // The ply of the question on the board: after the opponent's move, or at once for an exercise.
+    [[nodiscard]] std::size_t first() const noexcept { return opponent == chess::Move::NO_MOVE ? 0 : 1; }
+    [[nodiscard]] bool exercise() const noexcept { return opponent == chess::Move::NO_MOVE; }
 };
 [[nodiscard]] std::optional<PuzzlePlay> puzzlePlay(const study::Puzzle& puzzle);
+// An exercise's: none when its position or its moves do not play.
+[[nodiscard]] std::optional<PuzzlePlay> exercisePlay(const Exercise& exercise);
 
 // A move of the solver's at `step` (an even place of the solution): right (the next move of the solution, or a
 // checkmate, which Lichess accepts whatever the solution), the puzzle solved by it, or wrong.
-enum class PuzzleAnswer { Right, Solved, Wrong };
+// For an exercise judged by am or by the engine alone, Check: the engine says (the move to avoid is wrong at once, a
+// mate right).
+enum class PuzzleAnswer { Right, Solved, Wrong, Check };
 [[nodiscard]] PuzzleAnswer judgeMove(const PuzzlePlay& play, std::size_t step, const chess::Board& board,
                                      chess::Move move);
+// An exercise's line that the moves played so far and `move` follow, the solution first: its index in `play.lines`;
+// none when none does.
+[[nodiscard]] std::optional<std::size_t> followedLine(const PuzzlePlay& play, std::size_t step, chess::Move move);
 
 // Lichess's theme keys in the words of the interface ("fork": "Fork", "mateIn2": "Mate in 2"); a key it does not know
 // as it is.
@@ -227,7 +243,7 @@ constexpr int PUZZLE_RANGE_STEP = 50;
 // theme, a theme's key, "opening:<key>"), the difficulty, the range's bounds (kept while a level is chosen), and how
 // they are solved.
 // How they are solved (#128): "series", or a race's mode (raceModeKey()); a Timed race's clock (180 or 300 seconds),
-// a Three errors race's (0 without one, 180 or 300).
+// a Three errors race's (0 without one, 180 or 300). Where from: "offline", or "collection" and the collection's id.
 struct PuzzleChoice {
     std::string theme;
     PuzzleDifficulty difficulty = PuzzleDifficulty::Normal;
@@ -235,6 +251,8 @@ struct PuzzleChoice {
     std::string how                            = "series";
     int timed_seconds                          = 180;
     int three_seconds                          = 0;
+    std::string from                           = "offline";
+    std::string collection;
     bool operator==(const PuzzleChoice&) const = default;
 };
 [[nodiscard]] PuzzleChoice readPuzzleChoice(const std::filesystem::path& folder);
@@ -242,8 +260,8 @@ bool writePuzzleChoice(const std::filesystem::path& folder, const PuzzleChoice& 
 
 // A series on the Board page.
 struct PuzzleRun {
-    enum class Source { Offline, Online, Review };
-    enum class Phase { Asking, Reply, Right, Wrong, End };
+    enum class Source { Offline, Online, Review, Collection };
+    enum class Phase { Asking, Reply, Checking, Right, Wrong, End };
     Source source = Source::Offline;
     std::string title;  // "Fork", "Puzzles to review"…
     std::vector<study::Puzzle> puzzles;
@@ -309,6 +327,23 @@ struct PuzzleRun {
     std::deque<RaceEvent> events;                  // the last ones, the newest first
     bool stop_asked = false;                       // Escape once: a second one stops it
     std::chrono::steady_clock::time_point ticked;  // the clock's last run
+
+    // Exercises of collections (#128), each at the place of the puzzle that stands for it (its position, its name): the
+    // exercise (an empty position where a puzzle stands), its collection and its place there. Empty for a run of
+    // Lichess's puzzles alone. `collection`: the one it was started for ("" the day's review).
+    std::string collection;
+    std::vector<Exercise> exercises;
+    std::vector<std::pair<std::string, std::size_t>> places;
+    [[nodiscard]] bool exerciseAt(std::size_t index) const {
+        return index < exercises.size() && !exercises[index].fen.empty();
+    }
+    // An answer the engine judges: the position's search, then the answer's; what they said.
+    std::string best_move;  // the position's best move, UCI
+    int best_cp   = 0;      // its score, the solver's point of view
+    int answer_cp = 0;      // the answer's, the same point of view
+    bool judged   = false;  // both known
+    bool admitted = false;
+    std::string check_error;  // why it could not be judged (no engine)
 };
 
 }  // namespace fcg

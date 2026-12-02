@@ -19,6 +19,7 @@
 #include <cmath>
 #include <ctime>
 #include <map>
+#include <random>
 #include <set>
 #include <string>
 #include <string_view>
@@ -45,6 +46,7 @@
 #include "lichess_profile.hpp"
 #include "machines.hpp"
 #include "mistakes.hpp"
+#include "practical.hpp"
 #include "training.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
@@ -129,7 +131,8 @@ ReplayGame gameOf(const PuzzlePlay& play, std::size_t played) {
     ReplayGame game;
     game.start_fen = play.before.getFen();
     auto board     = play.before;
-    std::vector<chess::Move> moves{play.opponent};
+    std::vector<chess::Move> moves;
+    if (!play.exercise()) moves.push_back(play.opponent);
     for (std::size_t i = 0; i < played && i < play.solution.size(); ++i) moves.push_back(play.solution[i]);
     for (const auto m : moves) {
         ReplayMove r;
@@ -145,9 +148,14 @@ ReplayGame gameOf(const PuzzlePlay& play, std::size_t played) {
 // The board after the opponent's move and `played` moves of the solution.
 chess::Board boardOf(const PuzzlePlay& play, std::size_t played) {
     auto board = play.before;
-    board.makeMove(play.opponent);
+    if (!play.exercise()) board.makeMove(play.opponent);
     for (std::size_t i = 0; i < played && i < play.solution.size(); ++i) board.makeMove(play.solution[i]);
     return board;
+}
+
+// The side that solves: the one after the opponent's move, or an exercise's side to move.
+chess::Color solverOf(const PuzzlePlay& play) {
+    return play.exercise() ? play.before.sideToMove() : ~play.before.sideToMove();
 }
 
 // "Fork, middlegame, short": a puzzle's themes in the words of the interface.
@@ -327,6 +335,7 @@ void PuzzlesPage::sendOnlineResults() {
 
 void PuzzlesPage::poll() {
     loadChoice();
+    pollChecking();  // an answer the engine judges (#128)
     // A race's clock (#128): it runs while a puzzle is asked, whatever page shows; a live game stops it (fair play).
     if (puzzle_ && puzzle_->race && !puzzle_->practice && !puzzle_->race->over() &&
         (puzzle_->phase == PuzzlePhase::Asking || puzzle_->phase == PuzzlePhase::Reply)) {
@@ -452,6 +461,17 @@ ReviewCount PuzzlesPage::reviewCount() {
     out.due        = cardsDue(r.cards, day.end);
     out.tomorrow   = cardsDue(r.cards, day.end + study::fsrs::DAY) - out.due;
     out.three_days = cardsDue(r.cards, day.end + 3 * study::fsrs::DAY) - out.due;
+    // The collections' missed exercises, of those that send them to review (#128).
+    for (const auto& c : collections()) {
+        if (!c.review) continue;
+        for (const auto& [place, card] : c.cards) {
+            if (card.due <= day.end)
+                ++out.due;
+            else if (card.due <= day.end + study::fsrs::DAY)
+                ++out.tomorrow;
+            if (card.due > day.end && card.due <= day.end + 3 * study::fsrs::DAY) ++out.three_days;
+        }
+    }
     // The pace of the last answers.
     int64_t ms = 0, n = 0;
     for (auto it = r.results.rbegin(); it != r.results.rend() && n < 50; ++it, ++n)
@@ -642,6 +662,8 @@ void PuzzlesPage::loadChoice() {
     how_                = choice_saved_.how;
     timed_seconds_      = choice_saved_.timed_seconds;
     three_seconds_      = choice_saved_.three_seconds;
+    from_collection_    = choice_saved_.from == "collection";
+    collection_         = choice_saved_.collection;
 }
 
 PuzzleChoice PuzzlesPage::choice() const {
@@ -651,7 +673,9 @@ PuzzleChoice PuzzlesPage::choice() const {
             .high          = puzzles_high_,
             .how           = how_,
             .timed_seconds = timed_seconds_,
-            .three_seconds = three_seconds_};
+            .three_seconds = three_seconds_,
+            .from          = from_collection_ ? "collection" : "offline",
+            .collection    = collection_};
 }
 
 void PuzzlesPage::saveChoice() {
@@ -805,6 +829,21 @@ bool PuzzlesPage::startReview() {
         if (c.card.due <= day.end) due.push_back(&c);
     std::sort(due.begin(), due.end(), [](const auto* a, const auto* b) { return a->card.due < b->card.due; });
     for (const auto* c : due) run->puzzles.push_back(c->puzzle);
+    // Then the collections' exercises due (#128), each at the place of a puzzle that stands for it.
+    for (const auto& c : collections()) {
+        if (!c.review) continue;
+        for (const auto& [place, card] : c.cards) {
+            if (card.due > day.end || place >= c.exercises.size()) continue;
+            if (run->exercises.size() < run->puzzles.size()) run->exercises.resize(run->puzzles.size());
+            if (run->places.size() < run->puzzles.size()) run->places.resize(run->puzzles.size());
+            study::Puzzle stand;
+            stand.id  = c.id + "#" + std::to_string(place);
+            stand.fen = c.exercises[place].fen;
+            run->puzzles.push_back(std::move(stand));
+            run->exercises.push_back(c.exercises[place]);
+            run->places.emplace_back(c.id, place);
+        }
+    }
     if (run->puzzles.empty()) return false;
     startPuzzleRun(std::move(run));
     return true;
@@ -836,7 +875,7 @@ void PuzzlesPage::askPuzzle() {
     auto& p = *puzzle_;
     while (!p.queue.empty()) {
         p.current = p.queue.front();
-        p.play    = puzzlePlay(p.puzzles[p.current]);
+        p.play    = playOf(p, p.current);
         if (p.play) break;
         p.queue.pop_front();  // its moves do not play: left out
         p.total = p.total > 0 ? p.total - 1 : 0;
@@ -849,23 +888,31 @@ void PuzzlesPage::askPuzzle() {
     p.played.clear();
     p.phase = PuzzlePhase::Asking;
     showPuzzlePosition(p.current, 0);
-    // From the side of the one who solves it: the side to move after the opponent's move.
-    app_.setFlip(p.play->before.sideToMove() == chess::Color::WHITE);
+    // From the side of the one who solves it.
+    app_.setFlip(solverOf(*p.play) == chess::Color::BLACK);
     p.asked = Clock::now();
+    p.judged = p.admitted = false;
+    p.best_move.clear();
+    p.check_error.clear();
+    judge_stage_ = 0;
 }
 
 void PuzzlesPage::puzzleAnswer(chess::Move move) {
     auto& p = *puzzle_;
     if (p.phase != PuzzlePhase::Asking || !p.play || app_.liveGameOn()) return;
     const int ply = app_.sessionPly();
-    if (ply != static_cast<int>(1 + p.step)) return;  // the question's position only
+    if (ply != static_cast<int>(p.play->first() + p.step)) return;  // the question's position only
     const auto board  = boardAt(app_.sessionGame(), false, ply);
     const auto answer = judgeMove(*p.play, p.step, board, move);
+    // An exercise's line followed (a PGN's variation): its moves the solution from now on.
+    if (p.play->exercise() && (answer == PuzzleAnswer::Right || answer == PuzzleAnswer::Solved))
+        if (const auto k = followedLine(*p.play, p.step, move)) p.play->solution = p.play->lines[*k];
     p.played          = chess::uci::moveToSan(board, move);
     p.played_move     = move;
     app_.playSessionMove(move);
     app_.dropPick();
     app_.dropTypedMove();
+    if (answer == PuzzleAnswer::Check) return startChecking();  // the engine says (#128)
     if (p.race && !p.practice) {  // a race: no pause on the answer, the next puzzle at once
         if (answer == PuzzleAnswer::Right) {
             ++p.step;
@@ -894,11 +941,22 @@ void PuzzlesPage::puzzleAnswer(chess::Move move) {
             if (!p.retry && !p.practice) puzzleGrade(false);
             p.phase = PuzzlePhase::Wrong;
             break;
+        case PuzzleAnswer::Check:  // the engine's, above
+            break;
     }
 }
 
 void PuzzlesPage::puzzleGrade(bool win) {
-    auto& p             = *puzzle_;
+    auto& p = *puzzle_;
+    if (p.exerciseAt(p.current)) {  // a collection's: no rating, its results kept with it
+        p.seconds = since(p.asked);
+        recordExercise(win);
+        if (!p.again) {
+            p.outcomes.push_back({p.current, win, win ? std::string() : p.played});
+            ++p.done;
+        }
+        return;
+    }
     const auto& puzzle  = p.puzzles[p.current];
     p.seconds           = since(p.asked);
     const auto now      = app_.now();
@@ -951,6 +1009,8 @@ void PuzzlesPage::puzzleGrade(bool win) {
             if (!scripted) (void)writePuzzleCards(puzzlesFolder(), record.cards);
             break;
         }
+        case PuzzleRun::Source::Collection:  // its exercises, above
+            break;
     }
     // Missed: a card of the day's review, back tomorrow.
     if (!win && p.source != PuzzleRun::Source::Review) {
@@ -1152,6 +1212,7 @@ void PuzzlesPage::raceGrade(bool win) {
     outcome.played  = win ? std::string() : p.played;
     outcome.seconds = p.seconds;
     const int delta = win ? raceRight(*p.race) : raceWrong(*p.race);
+    if (win && p.exerciseAt(p.current)) recordExercise(true);
     const auto name = mainTheme(puzzle.themes, TR("Puzzle"));
     if (win) {
         p.hardest = std::max(p.hardest, puzzle.rating);
@@ -1165,7 +1226,9 @@ void PuzzlesPage::raceGrade(bool win) {
         }
         p.events.push_front({delta, false, text});
         // Missed: a card of the day's review, back tomorrow; the user's rating stays as it is.
-        if (!app_.scripted()) {
+        if (p.exerciseAt(p.current)) {
+            recordExercise(false);
+        } else if (!app_.scripted()) {
             const auto now          = app_.now();
             auto& record            = puzzleRecord();
             record.cards[puzzle.id] = missedCard(puzzle, now, trainingDayEnd(now), trainingScheduler());
@@ -1239,20 +1302,20 @@ void PuzzlesPage::raceFinish() {
 
 void PuzzlesPage::showOutcome(std::size_t puzzle) {
     auto& p         = *puzzle_;
-    const auto play = puzzlePlay(p.puzzles[puzzle]);
+    const auto play = playOf(p, puzzle);
     if (!play) return;
     p.missed_shown = static_cast<int>(puzzle);
     p.current      = puzzle;
     p.play         = play;
     p.step         = 0;
     showPuzzlePosition(p.current, 0);
-    app_.setFlip(play->before.sideToMove() == chess::Color::WHITE);
+    app_.setFlip(solverOf(*play) == chess::Color::BLACK);
 }
 
 void PuzzlesPage::drawRaceColumn() {
     auto& p          = *puzzle_;
     const auto& race = *p.race;
-    const bool white = p.play->before.sideToMove() == chess::Color::BLACK;  // the solver: after the opponent's move
+    const bool white = solverOf(*p.play) == chess::Color::WHITE;
     beginTinted("##race_question", ui::CARD_BD, SERIES_TINT);
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
     ImGui::TextUnformatted(white ? TR("Your move, White") : TR("Your move, Black"));
@@ -1419,26 +1482,98 @@ void PuzzlesPage::drawRaceEnd() {
     if (cut) wrapped(TR("The last puzzle, cut by the end of time, does not count and does not go to review."), true);
 }
 
-void PuzzlesPage::drawRaceChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock) {
+void PuzzlesPage::drawRaceClock() {
     const auto kind = raceKindOf(how_).value_or(RaceKind::Timed);
-    ImGui::Spacing();
-    // The clock: Timed's 3 or 5 minutes, Three errors' none, 3 or 5.
+    // The clock: Timed's 3 or 5 minutes, Three errors' none, 3 or 5; No mistakes has none.
     int* seconds = kind == RaceKind::Timed         ? &timed_seconds_
                    : kind == RaceKind::ThreeErrors ? &three_seconds_
                                                    : nullptr;
-    if (seconds) {
-        const auto clock = [&](int s, const std::string& name) {
-            if (chip(name.c_str(), *seconds == s, fmt::format("race_clock_{}", s).c_str())) {
-                *seconds = s;
-                app_.setEnterStartsPuzzles(true);
-            }
-            ImGui::SameLine(0, px(4));
-        };
-        if (kind == RaceKind::ThreeErrors) clock(0, TR("No clock"));
-        clock(180, trf("{} min", 3));
-        clock(300, trf("{} min", 5));
-        ImGui::SameLine(0, px(8));
+    if (!seconds) return;
+    const auto clock = [&](int s, const std::string& name) {
+        if (chip(name.c_str(), *seconds == s, fmt::format("race_clock_{}", s).c_str())) {
+            *seconds = s;
+            app_.setEnterStartsPuzzles(true);
+        }
+        ImGui::SameLine(0, px(4));
+    };
+    if (kind == RaceKind::ThreeErrors) clock(0, TR("No clock"));
+    clock(180, trf("{} min", 3));
+    clock(300, trf("{} min", 5));
+    ImGui::SameLine(0, px(8));
+}
+
+void PuzzlesPage::drawCollectionChoice(bool& enter, const std::string& lock) {
+    auto& all = collections();
+    ImGui::Spacing();
+    if (all.empty()) {
+        wrapped(
+            TR("No collection yet: import a file of exercises (EPD, PGN, a list of FEN) on the Collections part, or "
+               "drop it on the Training page."),
+            true);
+        if (ImGui::Button(TR("Collections…"))) app_.showTrainingPage(TrainingPart::Collections);
+        return;
     }
+    if (!collection(collection_)) collection_ = all.front().id;
+    ImGui::TextDisabled("%s", TR("The collection"));
+    for (const auto& c : all) {
+        const auto rate =
+            c.done() > 0 ? trf(" · {} done, {} % right", c.done(), 100 * c.right() / c.done()) : std::string();
+        const auto label = fmt::format("{} · {} · {}{}##collection_{}", c.name, ui::exactCount(c.exercises.size()),
+                                       c.format, rate, c.id);
+        if (ImGui::Selectable(label.c_str(), c.id == collection_)) {
+            collection_ = c.id;
+            app_.setEnterStartsPuzzles(true);
+        }
+    }
+    const auto& c = *collection(collection_);
+    ImGui::Spacing();
+    std::string what = trf("{}: {} positions", c.name, ui::exactCount(c.exercises.size()));
+    if (const auto n = c.count(Exercise::Judge::Best)) what += ", " + trf("{} with the best move (bm)", n);
+    if (const auto n = c.count(Exercise::Judge::Avoid)) what += ", " + trf("{} with the move to avoid (am)", n);
+    if (const auto n = c.count(Exercise::Judge::Lines)) what += ", " + trf("{} with their moves (PGN)", n);
+    if (const auto n = c.count(Exercise::Judge::Engine))
+        what += ", " + trf("{} without a solution (the engine judges)", n);
+    what += ".";
+    if (c.done() > 0) what += " " + trf("Done: {}, right: {} %.", c.done(), 100 * c.right() / c.done());
+    wrapped(what, true);
+
+    const auto race = raceKindOf(how_);
+    if (race) drawRaceClock();
+    if (race) {
+        const auto rules = chosenRules();
+        const auto now   = app_.now();
+        const auto rec   = raceRecords(raceResults(), raceModeKey(rules.kind), rules.seconds, "collection:" + c.id,
+                                       trainingDayEnd(now) - 24 * 3600, now);
+        ImGui::TextDisabled("%s", rec.ever ? trf("Record of {} with it: {}", raceName(rules), *rec.ever).c_str()
+                                           : TR("No race with it yet."));
+        if (rules.seconds > 0 && (c.count(Exercise::Judge::Engine) + c.count(Exercise::Judge::Avoid)) > 0)
+            wrapped(
+                TR("The exercises the engine judges are left out of a race with a clock: the engine would take 2 s."),
+                true);
+    }
+    const bool can   = lock.empty();
+    const auto first = c.next >= c.exercises.size() ? 0 : c.next;
+    const auto last  = std::min(first + PUZZLE_SERIES, c.exercises.size());
+    const auto label =
+        race ? std::string(TR("Start the race")) : trf("Start · the next, from {} to {}", first + 1, last);
+    if (primaryButton(label.c_str(), can) || (enter && can)) {
+        enter = false;
+        startCollection(c.id);
+    }
+    tip(!lock.empty() ? lock
+        : race        ? std::string(TR("Its exercises mixed, one after the other."))
+                      : std::string(TR("In the collection's order, a series of 20, where it stopped last time.")));
+    ImGui::SameLine(0, px(8));
+    ImGui::TextDisabled("%s", TR("Enter"));
+    wrapped(TR("A collection is solved as the puzzles are: in a series or in a race, How above. Its exercises have no "
+               "rating and yours stays as it is; their misses go to review if you asked for it on the Collections "
+               "part."),
+            true);
+}
+
+void PuzzlesPage::drawRaceChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock) {
+    ImGui::Spacing();
+    drawRaceClock();
     const auto rules = chosenRules();
     const auto now   = app_.now();
     const auto rec   = raceRecords(raceResults(), raceModeKey(rules.kind), rules.seconds, puzzles_theme_,
@@ -1500,8 +1635,8 @@ void PuzzlesPage::drawMissedPuzzles(const std::vector<const PuzzleRun::Outcome*>
         ui::beginCard("##puzzles_missed");
         for (const auto* o : missed) {
             const auto& puzzle = p.puzzles[o->puzzle];
-            const auto play    = puzzlePlay(puzzle);
-            if (!play) continue;
+            const auto play    = playOf(p, o->puzzle);
+            if (!play || play->solution.empty()) continue;
             const auto question = boardOf(*play, 0);
             const auto label    = fmt::format("{} · {}", mainTheme(puzzle.themes, p.title), puzzle.rating);
             std::string yours   = localSan(o->played);
@@ -1522,6 +1657,215 @@ void PuzzlesPage::drawMissedPuzzles(const std::vector<const PuzzleRun::Outcome*>
             ImGui::PopID();
         }
         ui::endCard();
+    }
+}
+
+// ---------------------------------------------------------------------------
+// The collections (#128)
+
+std::vector<Collection>& PuzzlesPage::collections() {
+    if (!collections_) collections_ = readCollections(collectionsFolder());
+    return *collections_;
+}
+
+Collection* PuzzlesPage::collection(const std::string& id) {
+    for (auto& c : collections())
+        if (c.id == id) return &c;
+    return nullptr;
+}
+
+void PuzzlesPage::saveCollection(const Collection& changed) {
+    auto& all = collections();
+    auto it   = std::find_if(all.begin(), all.end(), [&](const Collection& c) { return c.id == changed.id; });
+    if (it == all.end()) {
+        all.push_back(changed);
+        std::sort(all.begin(), all.end(), [](const Collection& a, const Collection& b) { return a.name < b.name; });
+    } else if (&*it != &changed) {
+        *it = changed;
+    }
+    if (!app_.scripted()) (void)writeCollection(collectionsFolder(), changed);
+}
+
+void PuzzlesPage::dropCollection(const std::string& id) {
+    auto& all = collections();
+    std::erase_if(all, [&](const Collection& c) { return c.id == id; });
+    if (collection_ == id) collection_.clear();
+    if (!app_.scripted()) (void)removeCollection(collectionsFolder(), id);
+}
+
+void PuzzlesPage::restoreCollection(Collection c) { saveCollection(c); }
+
+void PuzzlesPage::chooseCollection(const std::string& id) {
+    loadChoice();
+    puzzles_online_  = false;
+    from_collection_ = true;
+    collection_      = id;
+    app_.setEnterStartsPuzzles(true);
+}
+
+std::optional<PuzzlePlay> PuzzlesPage::playOf(const PuzzleRun& run, std::size_t index) const {
+    if (run.exerciseAt(index)) return exercisePlay(run.exercises[index]);
+    if (index >= run.puzzles.size()) return std::nullopt;
+    return puzzlePlay(run.puzzles[index]);
+}
+
+bool PuzzlesPage::startCollection(const std::string& id) {
+    if (!puzzleLock().empty()) return false;
+    loadChoice();
+    auto* c = collection(id);
+    if (!c || c->exercises.empty()) return false;
+    const auto race_kind = raceKindOf(how_);
+    auto run             = std::make_unique<PuzzleRun>();
+    run->source          = PuzzleRun::Source::Collection;
+    run->collection      = c->id;
+    std::vector<std::size_t> chosen;
+    if (race_kind) {
+        // A race: the exercises mixed; those the engine judges left out when a clock runs (it would take 2 s).
+        const auto rules = chosenRules();
+        for (std::size_t i = 0; i < c->exercises.size(); ++i) {
+            const auto judge  = c->exercises[i].judge();
+            const bool engine = judge == Exercise::Judge::Engine || judge == Exercise::Judge::Avoid;
+            if (!(engine && rules.seconds > 0)) chosen.push_back(i);
+        }
+        std::mt19937 rng(static_cast<uint32_t>(Clock::now().time_since_epoch().count()));
+        std::shuffle(chosen.begin(), chosen.end(), rng);
+        run->race        = startRace(rules);
+        run->scope       = "collection:" + c->id;
+        run->user_rating = static_cast<int>(std::lround(puzzleRating().glicko.rating));
+        const auto now   = app_.now();
+        run->record      = raceRecords(raceResults(), raceModeKey(run->race->rules.kind), run->race->rules.seconds,
+                                       run->scope, trainingDayEnd(now) - 24 * 3600, now)
+                               .ever;
+        run->title       = raceName(run->race->rules) + " · " + c->name;
+    } else {
+        // A series: in the collection's order, from where it stopped, twenty; at its end, from the start again.
+        if (c->next >= c->exercises.size()) c->next = 0;
+        for (std::size_t i = c->next; i < c->exercises.size() && chosen.size() < PUZZLE_SERIES; ++i)
+            chosen.push_back(i);
+        run->title = c->name;
+    }
+    if (chosen.empty()) {
+        app_.toast(TR("No exercise of this collection can be raced against a clock: the engine judges them all."));
+        return false;
+    }
+    for (const auto i : chosen) {
+        study::Puzzle stand;
+        stand.id   = c->id + "#" + std::to_string(i);
+        stand.fen  = c->exercises[i].fen;
+        stand.game = {};
+        run->puzzles.push_back(std::move(stand));
+        run->exercises.push_back(c->exercises[i]);
+        run->places.emplace_back(c->id, i);
+    }
+    from_collection_ = true;
+    collection_      = c->id;
+    saveChoice();
+    startPuzzleRun(std::move(run));
+    if (puzzle_) puzzle_->ticked = Clock::now();
+    return true;
+}
+
+void PuzzlesPage::recordExercise(bool win) {
+    auto& p = *puzzle_;
+    if (p.current >= p.places.size() || app_.scripted()) return;
+    const auto& [id, place] = p.places[p.current];
+    auto* c                 = collection(id);
+    if (!c || place >= c->exercises.size()) return;
+    const auto now = app_.now();
+    auto& r        = c->results[place];
+    if (!p.retry && !p.practice) {
+        if (r.tries == 0) r.first_right = win;
+        ++r.tries;
+        r.last = now;
+        // The day's review: its card graded; otherwise a miss gets one, when the collection asks for it.
+        if (p.source == PuzzleRun::Source::Review) {
+            if (const auto it = c->cards.find(place); it != c->cards.end()) {
+                it->second = trainingScheduler().review(
+                    it->second, win ? study::fsrs::Rating::Good : study::fsrs::Rating::Again, now);
+                p.next_review = it->second.due;
+            }
+        } else if (!win && c->review) {
+            c->cards[place] = missedCard(p.puzzles[p.current], now, trainingDayEnd(now), trainingScheduler()).card;
+            p.next_review   = c->cards[place].due;
+        }
+    }
+    // A series in the collection's order goes on after it next time.
+    if (p.source == PuzzleRun::Source::Collection && !p.race && place + 1 > c->next) c->next = place + 1;
+    saveCollection(*c);
+}
+
+void PuzzlesPage::startChecking() {
+    auto& p    = *puzzle_;
+    p.answered = Clock::now();
+    p.judged = p.admitted = false;
+    p.check_error.clear();
+    p.phase                   = PuzzlePhase::Checking;
+    const EngineEntry* engine = app_.analysisEngine();
+    if (!engine) {
+        p.check_error =
+            TR("No engine to judge the move: this position has no written solution. Add one on the "
+               "Engines page, or choose one in the Analysis tab.");
+        p.phase = PuzzlePhase::Wrong;
+        p.shown = true;  // not graded: Next
+        return;
+    }
+    if (!judge_.active() || judge_engine_ != engine->name) {
+        AnalysisSettings settings;
+        settings.engine  = engine->name;
+        settings.threads = 1;
+        settings.multipv = 1;
+        judge_.start(*engine, settings);
+        judge_engine_ = engine->name;
+    }
+    judge_.analyse({p.play->before.getFen(), {}, false}, SearchLimit{EXERCISE_ENGINE_MS}, true);
+    judge_stage_ = 1;
+}
+
+void PuzzlesPage::pollChecking() {
+    if (!puzzle_ || puzzle_->phase != PuzzlePhase::Checking || judge_stage_ == 0) return;
+    auto& p = *puzzle_;
+    judge_.poll();
+    if (judge_.state() == Analyser::State::Failed) {
+        p.check_error = trf("The engine could not judge the move: {}", judge_.error());
+        p.phase       = PuzzlePhase::Wrong;
+        p.shown       = true;
+        judge_stage_  = 0;
+        return;
+    }
+    if (!judge_.finished() || judge_.lines().empty() || !judge_.lines().front().score) return;
+    const int cp      = scoreCp(*judge_.lines().front().score);
+    const auto played = chess::uci::moveToUci(p.played_move);
+    if (judge_stage_ == 1) {
+        if (judge_.position().moves.size() != 0) return;  // another search's end
+        p.best_cp   = cp;
+        p.best_move = judge_.bestmove();
+        if (played == p.best_move) {
+            p.answer_cp = cp;
+            return exerciseJudged();
+        }
+        judge_.analyse({p.play->before.getFen(), {played}, false}, SearchLimit{EXERCISE_ENGINE_MS}, false);
+        judge_stage_ = 2;
+        return;
+    }
+    if (judge_.position().moves.size() != 1) return;
+    p.answer_cp = -cp;  // the opponent's point of view, turned
+    exerciseJudged();
+}
+
+void PuzzlesPage::exerciseJudged() {
+    auto& p           = *puzzle_;
+    judge_stage_      = 0;
+    p.judged          = true;
+    const int allowed = p.play->judge == Exercise::Judge::Avoid ? EXERCISE_AVOID_CP : EXERCISE_ENGINE_CP;
+    p.admitted        = p.best_cp - p.answer_cp <= allowed;
+    if (p.race && !p.practice) return raceAnswered(p.admitted);
+    if (p.admitted) {
+        p.step = p.play->solution.size();
+        if (!p.retry && !p.practice) puzzleGrade(!p.hinted);
+        p.phase = PuzzlePhase::Right;
+    } else {
+        if (!p.retry && !p.practice) puzzleGrade(false);
+        p.phase = PuzzlePhase::Wrong;
     }
 }
 
@@ -1575,6 +1919,7 @@ void PuzzlesPage::puzzleKeys() {
             }
             break;
         case PuzzlePhase::Reply:
+        case PuzzlePhase::Checking:
             if (escape) finishPuzzles(true);
             break;
         case PuzzlePhase::Right:
@@ -1640,8 +1985,12 @@ void PuzzlesPage::drawPuzzlePage() {
     {
         const auto start = ImGui::GetCursorPosX();
         std::string what = p.title;
-        if (p.phase != PuzzlePhase::End && p.current < p.puzzles.size())
+        if (p.phase != PuzzlePhase::End && p.exerciseAt(p.current)) {
+            const auto& e = p.exercises[p.current];
+            what += " · " + (e.name.empty() ? trf("exercise {}", p.places[p.current].second + 1) : e.name);
+        } else if (p.phase != PuzzlePhase::End && p.current < p.puzzles.size()) {
             what += " · " + trf("puzzle rated {}", p.puzzles[p.current].rating);
+        }
         ImGui::TextDisabled("%s", what.c_str());
         std::string where;
         if (p.race && !p.practice) {
@@ -1661,7 +2010,16 @@ void PuzzlesPage::drawPuzzlePage() {
     }
     drawPuzzleBoard(size);
     // Under it: what was just played, where the puzzle comes from.
-    if (p.play && p.phase != PuzzlePhase::End) {
+    if (p.play && p.phase != PuzzlePhase::End && p.exerciseAt(p.current)) {
+        // An exercise: its collection, its place there, its comment.
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + size);
+        const auto& [id, place] = p.places[p.current];
+        const auto* c           = collection(id);
+        std::string line        = trf("Exercise {} of “{}”.", place + 1, c ? c->name : id);
+        if (!p.exercises[p.current].comment.empty()) line += " " + p.exercises[p.current].comment;
+        ImGui::TextDisabled("%s", line.c_str());
+        ImGui::PopTextWrapPos();
+    } else if (p.play && p.phase != PuzzlePhase::End) {
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + size);
         // The opponent's last move: the one before the puzzle, or its last reply.
         const bool black = p.play->before.sideToMove() == chess::Color::BLACK;
@@ -1699,7 +2057,7 @@ void PuzzlesPage::drawPuzzleBoard(float size) {
     BoardDecor marks;  // the squares tinted and the arrows of the puzzle's: the Board adds the rest
     const auto green    = markColour('G', true);
     const auto orange   = IM_COL32(236, 140, 52, 150);
-    const bool question = p.play && ply == static_cast<int>(1 + p.step);
+    const bool question = p.play && ply == static_cast<int>(p.play->first() + p.step);
     switch (p.phase) {
         case PuzzlePhase::Asking:
             if (p.hint && p.play && p.step < p.play->solution.size())
@@ -1718,7 +2076,7 @@ void PuzzlesPage::drawPuzzleBoard(float size) {
                     marks.tints.push_back({last_move->from(), green});
                     marks.tints.push_back({displayedTarget(*last_move), green});
                 }
-                if (ply == static_cast<int>(1 + p.step) && p.step < p.play->solution.size())
+                if (ply == static_cast<int>(p.play->first() + p.step) && p.step < p.play->solution.size())
                     marks.arrows.push_back({p.play->solution[p.step], markColour('G', false)});
                 break;
             }
@@ -1731,10 +2089,16 @@ void PuzzlesPage::drawPuzzleBoard(float size) {
             break;
         case PuzzlePhase::End:
             if (p.play && p.missed_shown >= 0 && p.step < p.play->solution.size() &&
-                ply == static_cast<int>(1 + p.step))
+                ply == static_cast<int>(p.play->first() + p.step))
                 marks.arrows.push_back({p.play->solution[p.step], markColour('G', false)});
             break;
         case PuzzlePhase::Reply:
+            break;
+        case PuzzlePhase::Checking:
+            if (last_move) {
+                marks.tints.push_back({last_move->from(), markColour('B', true)});
+                marks.tints.push_back({displayedTarget(*last_move), markColour('B', true)});
+            }
             break;
     }
     const bool moves = p.phase == PuzzlePhase::Asking && question && !app_.liveGameOn();
@@ -1765,10 +2129,18 @@ void PuzzlesPage::drawPuzzleColumn() {
     ImGui::ProgressBar(done, ImVec2(-1, px(6)), "");
     ImGui::PopStyleColor();
     ImGui::Dummy(ImVec2(0, px(4)));
-
-    const bool white = play.before.sideToMove() == chess::Color::BLACK;  // the solver: the side after the opponent
+    const bool white = solverOf(play) == chess::Color::WHITE;
     const auto at    = [&](std::size_t played) { return boardOf(play, played); };
-    const auto first = numbered(at(0), play.solution.front());
+    // The first move to find; an exercise the engine judges has none written: its best move once searched.
+    std::string first;
+    if (!play.solution.empty()) {
+        first = numbered(at(0), play.solution.front());
+    } else if (!p.best_move.empty()) {
+        try {
+            first = numbered(at(0), chess::uci::uciToMove(at(0), p.best_move));
+        } catch (const std::exception&) {
+        }
+    }
     const auto taken = static_cast<int>(std::lround(p.seconds));
     switch (p.phase) {
         case PuzzlePhase::Asking:
@@ -1802,19 +2174,42 @@ void PuzzlesPage::drawPuzzleColumn() {
                     true);
             break;
         }
+        case PuzzlePhase::Checking: {
+            beginTinted("##puzzle_checking", ui::CARD_BD, SERIES_TINT);
+            ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
+            ImGui::TextUnformatted(trf("{}: the engine judges…", numbered(at(p.step), p.played_move)).c_str());
+            ImGui::PopFont();
+            wrapped(p.play->judge == Exercise::Judge::Avoid
+                        ? trf("This exercise names the move to avoid: any other counts as right if it loses {} pawn at "
+                              "most against the best, as the engine says ({} s).",
+                              EXERCISE_AVOID_CP / 100.0, EXERCISE_ENGINE_MS / 1000)
+                        : trf("This position has no written solution: the engine judges ({} s). Within {} pawn of the "
+                              "best, a move counts as right, as in “My mistakes”.",
+                              EXERCISE_ENGINE_MS / 1000, EXERCISE_ENGINE_CP / 100.0),
+                    true);
+            if (ImGui::Button(TR("Stop · Esc"))) finishPuzzles(true);
+            endTinted();
+            break;
+        }
         case PuzzlePhase::Right: {
             beginTinted("##puzzle_right", ui::GOOD, SERIES_TINT);
             ui::inlineIcon(ui::Icon::Check, ui::GOOD);
             ImGui::SameLine();
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
             const auto moves = (play.solution.size() + 1) / 2;
-            ImGui::TextUnformatted((p.retry ? trf("{}! Solved, this time", first)
-                                            : trn("{}! Solved in {} move, {} s", "{}! Solved in {} moves, {} s", moves,
-                                                  first, moves, taken))
-                                       .c_str());
+            if (p.judged)
+                ImGui::TextUnformatted(trf("{}: admitted", numbered(at(0), p.played_move)).c_str());
+            else
+                ImGui::TextUnformatted((p.retry ? trf("{}! Solved, this time", first)
+                                                : trn("{}! Solved in {} move, {} s", "{}! Solved in {} moves, {} s",
+                                                      moves, first, moves, taken))
+                                           .c_str());
             ImGui::PopFont();
-            // What it was: the solution in moves.
-            {
+            // What it was: the solution in moves, or what the engine said.
+            if (p.judged) {
+                wrapped(trf("The engine: your move {:+.2f}, the best {} {:+.2f}.", p.answer_cp / 100.0, first,
+                            p.best_cp / 100.0));
+            } else if (!play.solution.empty()) {
                 std::string line;
                 auto board = at(0);
                 for (std::size_t i = 0; i < play.solution.size(); ++i) {
@@ -1835,6 +2230,8 @@ void PuzzlesPage::drawPuzzleColumn() {
                             : trf("Your rating {}", ratingChange(p.rating_before, p.rating_after));
             else if (p.source == PuzzleRun::Source::Online)
                 after = TR("Its result goes to Lichess at the batch's end.");
+            else if (p.source == PuzzleRun::Source::Collection)
+                after = TR("Its result is kept with the collection; your rating stays as it is.");
             else
                 after = p.next_again ? std::string(TR("Asked again in this series, then tomorrow."))
                                      : trf("Next review {}.", whenText(p.next_review - app_.now()));
@@ -1869,12 +2266,22 @@ void PuzzlesPage::drawPuzzleColumn() {
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
             const auto question = at(p.step);
             const auto expected = p.step < play.solution.size() ? numbered(question, play.solution[p.step]) : first;
-            if (!p.played.empty())
+            if (!p.check_error.empty())
+                ImGui::TextUnformatted(trf("{}: not judged", numbered(question, p.played_move)).c_str());
+            else if (p.judged)
+                ImGui::TextUnformatted(trf("{}: not admitted", numbered(question, p.played_move)).c_str());
+            else if (!p.played.empty())
                 ImGui::TextUnformatted(trf("{} is not the solution", numbered(question, p.played_move)).c_str());
-            else
+            else if (!expected.empty())
                 ImGui::TextUnformatted(trf("The solution: {}", expected).c_str());
             ImGui::PopFont();
-            if (!p.played.empty()) wrapped(trf("The solution: {}, the green arrow.", expected));
+            if (!p.check_error.empty())
+                wrapped(p.check_error, true);
+            else if (p.judged)
+                wrapped(trf("The engine: your move {:+.2f}, the best {} {:+.2f}.", p.answer_cp / 100.0, first,
+                            p.best_cp / 100.0));
+            else if (!p.played.empty() && !expected.empty())
+                wrapped(trf("The solution: {}, the green arrow.", expected));
             if (!p.retry && !p.practice) {
                 std::string what;
                 if (p.source == PuzzleRun::Source::Offline)
@@ -1884,6 +2291,12 @@ void PuzzlesPage::drawPuzzleColumn() {
                     what = TR(
                         "Missed: its result goes to Lichess at the batch's end; it comes back tomorrow in “To review "
                         "today”.");
+                else if (p.source == PuzzleRun::Source::Collection)
+                    what =
+                        p.next_review > app_.now()
+                            ? std::string(TR("Missed: it comes back tomorrow in “To review today”, as its collection "
+                                             "asks."))
+                            : std::string(TR("Missed: kept with the collection's results."));
                 else
                     what = p.next_again ? std::string(TR("Asked again in this series, then tomorrow."))
                                         : trf("Next review {}.", whenText(p.next_review - app_.now()));
@@ -2077,25 +2490,37 @@ void PuzzlesPage::drawChooser(bool& enter) {
     // Where they come from.
     ImGui::Spacing();
     ImGui::TextDisabled("%s", TR("Where from"));
-    const auto source = [&](bool online, const char* name, const std::string& text) {
+    // 0 the database offline, 1 online, 2 a collection (#128).
+    const int from    = puzzles_online_ ? 1 : from_collection_ ? 2 : 0;
+    const auto source = [&](int which, const char* name, const std::string& text) {
         ImGui::BeginGroup();
-        if (ImGui::RadioButton(fmt::format("{}##puzzles_source_{}", name, online ? 1 : 0).c_str(),
-                               puzzles_online_ == online)) {
-            puzzles_online_ = online;
+        if (ImGui::RadioButton(fmt::format("{}##puzzles_source_{}", name, which).c_str(), from == which)) {
+            puzzles_online_  = which == 1;
+            from_collection_ = which == 2;
             app_.setEnterStartsPuzzles(true);
         }
         ImGui::SameLine();
         ImGui::TextDisabled("%s", text.c_str());
         ImGui::EndGroup();
     };
-    source(false, TR("Offline"),
+    source(0, TR("Offline"),
            state.ready ? (state.date.empty()
                               ? trf("Lichess's database, on the disk: {} puzzles (CC0).", ui::exactCount(state.puzzles))
                               : trf("Lichess's database, on the disk: {} puzzles (CC0), of {}.",
                                     ui::exactCount(state.puzzles), state.date))
                        : std::string(TR("Lichess's database (CC0), on your disk once downloaded.")));
-    source(true, TR("Online"),
+    source(1, TR("Online"),
            TR("Your Lichess puzzles, never seen, at your Lichess rating; your answers go back to it."));
+    {
+        const auto& all       = collections();
+        std::size_t exercises = 0;
+        for (const auto& c : all) exercises += c.exercises.size();
+        source(2, TR("A collection"),
+               all.empty() ? std::string(TR("Your own exercises, imported: EPD, PGN, lists of FEN."))
+                           : trn("Your own exercises: {} collection, {} exercises.",
+                                 "Your own exercises: {} collections, {} exercises.", all.size(), all.size(),
+                                 ui::exactCount(exercises)));
+    }
     ImGui::Spacing();
 
     // How they are solved (#128): a series, or a race; online, a series only (Lichess chooses the puzzles).
@@ -2234,6 +2659,14 @@ void PuzzlesPage::drawChooser(bool& enter) {
                       onlineBatch()->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(onlineBatch()->angle))
                       .c_str());
 
+    // A collection: which, and what starts (#128).
+    if (fromCollection()) {
+        drawCollectionChoice(enter, lock);
+        ImGui::PopTextWrapPos();
+        if (!ImGui::IsAnyItemActive()) saveChoice();
+        ui::endCard();
+        return;
+    }
     // A race: its clock, its records and its rules, then what starts (#128).
     if (!puzzles_online_ && raceKindOf(how_)) {
         drawRaceChoice(enter, state, lock);

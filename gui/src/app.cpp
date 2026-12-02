@@ -3,6 +3,7 @@
 #include "app_context.hpp"
 #include "assistant_service.hpp"
 #include "board_session.hpp"
+#include "collections_page.hpp"
 #include "cores.hpp"
 #include "endgames_page.hpp"
 #include "engine_hub.hpp"

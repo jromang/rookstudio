@@ -31,6 +31,7 @@
 #include "board_text.hpp"
 #include "board_view.hpp"
 #include "chesscom.hpp"
+#include "collections_page.hpp"
 #include "endgames_page.hpp"
 #include "fide_rating_list.hpp"
 #include "focus_words.hpp"
@@ -524,6 +525,23 @@ class App::ModulesContext final : public AppContext {
                                {{"zstd", "zst"}, {TR("All files"), "*"}});
     }
 
+    // The collections' files (#128).
+    void chooseExerciseFile(std::function<void(const std::string&)> chosen) override {
+        app_.dialogs_.openFile(
+            std::move(chosen),
+            {{TR("Exercises"), "epd;pgn;txt;fen"}, {"EPD", "epd"}, {"PGN", "pgn"}, {TR("All files"), "*"}});
+    }
+    void saveExerciseFile(const std::string& suggested, const char* format, std::string text) override {
+        const std::string ext = std::string(format) == "PGN" ? "pgn" : "epd";
+        app_.dialogs_.saveFile(
+            [text = std::move(text)](const std::string& path) {
+                std::ofstream out(path, std::ios::binary);
+                out << text;
+                if (!out) Console::instance().add(trf("{}: could not be written", path), true);
+            },
+            {{format, ext}}, (app_.storage_.root() / suggested).string());
+    }
+
     // The user's names.
     std::vector<std::string> userNames() const override { return app_.userNames(); }
     void drawPlayerNames(const char* id) override { app_.drawPlayerNames(id); }
@@ -723,6 +741,7 @@ void App::initChessModules() {
     arenas_          = std::make_unique<LichessArenasPage>(*modules_context_);
     bot_             = std::make_unique<LichessBotPage>(*modules_context_);
     puzzles_         = std::make_unique<PuzzlesPage>(*modules_context_);
+    collections_     = std::make_unique<CollectionsPage>(*modules_context_, *puzzles_);
     mistakes_        = std::make_unique<MistakesPage>(*modules_context_);
     guessing_        = std::make_unique<GuessPage>(*modules_context_);
     endgames_        = std::make_unique<EndgamesPage>(*modules_context_);
@@ -730,8 +749,9 @@ void App::initChessModules() {
     rep_training_    = std::make_unique<RepertoireTrainingPage>(*modules_context_);
     // The Training page and the kinds of training that plug into it, in the order the Board asks them which holds it.
     training_ = std::make_unique<TrainingPage>(
-        *modules_context_, std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), mistakes_.get(),
-                                                      guessing_.get(), endgames_.get(), vision_.get()});
+        *modules_context_,
+        std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), collections_.get(), mistakes_.get(),
+                                   guessing_.get(), endgames_.get(), vision_.get()});
 }
 
 // The Training page's hooks in fastchess-gui's pages (#80), which do not include its module's header.
@@ -839,7 +859,9 @@ void App::pollChess() {
     pollStudies();             // the user's Lichess studies: read, imported, followed, a game sent (#79)
     pollTheory();              // the theory studies: read, read again when their files change (#77)
     rep_training_->poll();     // a repertoire's training: a session's cards prepared, its first question (#76)
-    puzzles_->poll();          // Lichess's puzzles: a preparation's end, the batch online's requests (#80)
+    puzzles_->poll();
+    collections_->poll();  // a file of exercises read (#128)          // Lichess's puzzles: a preparation's end, the
+                           // batch online's requests (#80)
     mistakes_->poll();         // the user's mistakes: looked for, their games reviewed, a session's engine (#81)
     guessing_->poll();         // guessing the moves: a game drawn at random, the theory, the engine's searches (#81)
     pollTablesDownload();      // the Syzygy tables' download: its end, the tables loaded again (#82)

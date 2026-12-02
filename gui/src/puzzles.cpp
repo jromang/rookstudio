@@ -424,17 +424,90 @@ std::optional<PuzzlePlay> puzzlePlay(const study::Puzzle& puzzle) {
     }
 }
 
+std::optional<PuzzlePlay> exercisePlay(const Exercise& exercise) {
+    try {
+        PuzzlePlay out;
+        out.before.setFen(exercise.fen);
+        out.opponent = chess::Move::NO_MOVE;
+        out.judge    = exercise.judge();
+        // Moves of the position, one after the other for a line, each from the position for bm and am.
+        const auto moves = [&](const std::vector<std::string>& ucis,
+                               bool line) -> std::optional<std::vector<chess::Move>> {
+            std::vector<chess::Move> made;
+            auto board = out.before;
+            for (const auto& uci : ucis) {
+                const auto m = chess::uci::uciToMove(board, uci);
+                chess::Movelist legal;
+                chess::movegen::legalmoves(legal, board);
+                if (m == chess::Move::NO_MOVE || std::find(legal.begin(), legal.end(), m) == legal.end())
+                    return std::nullopt;
+                made.push_back(m);
+                if (line) board.makeMove<true>(m);
+            }
+            return made;
+        };
+        for (const auto& line : exercise.lines) {
+            auto made = moves(line, true);
+            if (!made || made->empty()) return std::nullopt;
+            out.lines.push_back(std::move(*made));
+        }
+        auto best  = moves(exercise.best, false);
+        auto avoid = moves(exercise.avoid, false);
+        if (!best || !avoid) return std::nullopt;
+        out.best  = std::move(*best);
+        out.avoid = std::move(*avoid);
+        // The solution the arrow shows: the first line, or a single move to find.
+        if (!out.lines.empty())
+            out.solution = out.lines.front();
+        else if (!out.best.empty())
+            out.solution = {out.best.front()};
+        return out;
+    } catch (const std::exception&) {
+        return std::nullopt;
+    }
+}
+
+std::optional<std::size_t> followedLine(const PuzzlePlay& play, std::size_t step, chess::Move move) {
+    for (std::size_t k = 0; k < play.lines.size(); ++k) {
+        const auto& line = play.lines[k];
+        if (line.size() <= step || line[step] != move || play.solution.size() < step) continue;
+        if (std::equal(play.solution.begin(), play.solution.begin() + static_cast<std::ptrdiff_t>(step), line.begin()))
+            return k;
+    }
+    return std::nullopt;
+}
+
 PuzzleAnswer judgeMove(const PuzzlePlay& play, std::size_t step, const chess::Board& board, chess::Move move) {
+    // Another move that mates: Lichess takes it, and so does an exercise.
+    const auto mates = [&] {
+        auto after = board;
+        after.makeMove<true>(move);
+        chess::Movelist replies;
+        chess::movegen::legalmoves(replies, after);
+        return replies.empty() && after.inCheck();
+    };
+    if (play.exercise()) {
+        switch (play.judge) {
+            case Exercise::Judge::Lines:
+                if (const auto k = followedLine(play, step, move))
+                    return step + 1 >= play.lines[*k].size() ? PuzzleAnswer::Solved : PuzzleAnswer::Right;
+                return mates() ? PuzzleAnswer::Solved : PuzzleAnswer::Wrong;
+            case Exercise::Judge::Best:
+                return std::find(play.best.begin(), play.best.end(), move) != play.best.end() || mates()
+                           ? PuzzleAnswer::Solved
+                           : PuzzleAnswer::Wrong;
+            case Exercise::Judge::Avoid:
+                if (std::find(play.avoid.begin(), play.avoid.end(), move) != play.avoid.end())
+                    return PuzzleAnswer::Wrong;
+                return mates() ? PuzzleAnswer::Solved : PuzzleAnswer::Check;
+            case Exercise::Judge::Engine:
+                return mates() ? PuzzleAnswer::Solved : PuzzleAnswer::Check;
+        }
+    }
     if (step >= play.solution.size()) return PuzzleAnswer::Wrong;
     if (move == play.solution[step])
         return step + 1 >= play.solution.size() ? PuzzleAnswer::Solved : PuzzleAnswer::Right;
-    // Another move that mates: Lichess takes it.
-    auto after = board;
-    after.makeMove<true>(move);
-    chess::Movelist replies;
-    chess::movegen::legalmoves(replies, after);
-    if (replies.empty() && after.inCheck()) return PuzzleAnswer::Solved;
-    return PuzzleAnswer::Wrong;
+    return mates() ? PuzzleAnswer::Solved : PuzzleAnswer::Wrong;
 }
 
 namespace {
@@ -638,12 +711,15 @@ PuzzleChoice readPuzzleChoice(const fs::path& folder) {
         entries.entry("how", [&] { out.how = j->value("how", out.how); });
         entries.entry("timed_seconds", [&] { out.timed_seconds = j->value("timed_seconds", out.timed_seconds); });
         entries.entry("three_seconds", [&] { out.three_seconds = j->value("three_seconds", out.three_seconds); });
+        entries.entry("from", [&] { out.from = j->value("from", out.from); });
+        entries.entry("collection", [&] { out.collection = j->value("collection", out.collection); });
         entries.sayUnread();
     }
     // A way or a clock it does not know (a hand edit, a later version): the default's.
     if (out.how != "series" && !raceKindOf(out.how)) out.how = "series";
     if (out.timed_seconds != 180 && out.timed_seconds != 300) out.timed_seconds = 180;
     if (out.three_seconds != 0 && out.three_seconds != 180 && out.three_seconds != 300) out.three_seconds = 0;
+    if (out.from != "offline" && out.from != "collection") out.from = "offline";
     // Kept within the scale, the low bound under the high one (a hand edit).
     out.low  = std::clamp(out.low, PUZZLE_RANGE_MIN, PUZZLE_RANGE_MAX - PUZZLE_RANGE_STEP);
     out.high = std::clamp(out.high, out.low + PUZZLE_RANGE_STEP, PUZZLE_RANGE_MAX);
@@ -661,7 +737,9 @@ bool writePuzzleChoice(const fs::path& folder, const PuzzleChoice& choice) {
          {"high", choice.high},
          {"how", choice.how},
          {"timed_seconds", choice.timed_seconds},
-         {"three_seconds", choice.three_seconds}});
+         {"three_seconds", choice.three_seconds},
+         {"from", choice.from},
+         {"collection", choice.collection}});
 }
 
 }  // namespace fcg

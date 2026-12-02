@@ -25,6 +25,7 @@
 #include "assistant_notes.hpp"
 #include "board_text.hpp"
 #include "board_tournament.hpp"
+#include "collections_page.hpp"
 #include "console.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
@@ -1275,6 +1276,11 @@ void App::dropFile(const std::string& path) {
     if (page_ == Page::Databases && (ext == ".pgn" || ext == ".zst" || ext == ".gz" || ext == ".zip" || ext == ".7z" ||
                                      study::isChessBase(file) || study::isScid(file))) {
         importIntoDatabase(db_selected_, file);
+        return;
+    }
+    // On the Training page, a file of exercises becomes a collection (#128).
+    if (page_ == Page::Training && CollectionsPage::exerciseFile(file)) {
+        collections_->importFile(file);
         return;
     }
     // On the Openings page, an annotated PGN becomes a theory study (#77).

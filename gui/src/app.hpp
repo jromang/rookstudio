@@ -139,6 +139,7 @@ class LichessBotPage;
 class LichessTvPage;
 class MistakesPage;
 class PuzzlesPage;
+class CollectionsPage;
 class RepertoireTrainingPage;
 class TrainingPage;
 class VisionPage;
@@ -923,6 +924,7 @@ class App {
     // Puzzles part, a series on the Board page (a training session, below). The Training page reaches it as a kind of
     // training, the endgames' mates through context::Puzzles.
     std::unique_ptr<PuzzlesPage> puzzles_;
+    std::unique_ptr<CollectionsPage> collections_;  // its collections are the puzzles' (#128): gone first
 
     // Your mistakes as exercises and guessing the moves (#81, mockup M12, board 2), each a module of its own
     // (mistakes_page.hpp, guess_page.hpp, #107), made by initChessModules(): the exercises the user's reviewed games

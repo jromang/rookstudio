@@ -282,10 +282,10 @@ bool focus(TrainingPage& page, const std::string& word) {
 // the fourth, and a fifth whose positions came due), "Drills" as the puzzles (none due today, 4 tomorrow and 2 within
 // three days), "Sight" as board vision (no cards). Given to the page in the order the Board asks them.
 struct Kinds {
-    FakeKind exercises{"Exercises", "exercises", 2, ReviewKind::Mistakes};
+    FakeKind exercises{"Exercises", "exercises", 3, ReviewKind::Mistakes};
     FakeKind lines{"Lines", "lines", 0, ReviewKind::Repertoire};
     FakeKind drills{"Drills", "drills", 1, ReviewKind::Puzzles};
-    FakeKind sight{"Sight", "sight", 5, std::nullopt};
+    FakeKind sight{"Sight", "sight", 6, std::nullopt};
     std::vector<std::string> order;
 
     Kinds() {

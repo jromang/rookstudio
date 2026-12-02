@@ -34,6 +34,7 @@
 
 #include "app_context.hpp"
 #include "board_view.hpp"
+#include "collections_page.hpp"
 #include "databases.hpp"
 #include "focus_words.hpp"
 #include "guide.hpp"
@@ -42,6 +43,7 @@
 #include "lichess_account.hpp"
 #include "lichess_api.hpp"
 #include "lichess_puzzles.hpp"
+#include "mock_engines.hpp"
 #include "noon_clock.hpp"
 #include "puzzles.hpp"
 #include "puzzles_page.hpp"
@@ -58,9 +60,15 @@ namespace {
 // What the module asks of App, answered by the test: the profile of a scratch folder, a Board that keeps the position
 // the module gives it and plays the moves it is told on it, a Training page, a day's review and file dialogs that only
 // count what they were told, the user's account set by the test, a right answer going on by Enter alone.
-class FakeApp final : public PuzzlesContext {
+class FakeApp : public PuzzlesContext {
    public:
     explicit FakeApp(const fs::path& profile) : profile_(profile), shelf_(jobs_, profile) { settings_.advance_ms = 0; }
+
+    // The engine that judges an exercise without a solution (#128): none until a test gives one.
+    const EngineEntry* analysisEngine() override { return engine; }
+    const AnalysisSettings& analysisSettings() override { return analysis_settings; }
+    const EngineEntry* engine = nullptr;
+    AnalysisSettings analysis_settings;
 
     // The program.
     int frame() const override { return frame_; }
@@ -198,16 +206,20 @@ class Frames {
         io.IniFilename = nullptr;
         io.DisplaySize = ImVec2(1280, 900);
         io.DeltaTime   = 1.0f / 60.0f;
+        // On macOS Dear ImGui swaps Ctrl and Cmd by default: the Ctrl the tests send is meant as Ctrl.
+        io.ConfigMacOSXBehaviors = false;
     }
     ~Frames() { ImGui::DestroyContext(context_); }
     Frames(const Frames&)            = delete;
     Frames& operator=(const Frames&) = delete;
 
-    void draw(FakeApp& app, const std::function<void()>& page, ImGuiKey key = ImGuiKey_None) {
+    void draw(FakeApp& app, const std::function<void()>& page, ImGuiKey key = ImGuiKey_None, bool ctrl = false) {
+        if (ctrl) ImGui::GetIO().AddKeyEvent(ImGuiMod_Ctrl, true);
         if (key != ImGuiKey_None) ImGui::GetIO().AddKeyEvent(key, true);
         frame(app, page);
         if (key != ImGuiKey_None) {
             ImGui::GetIO().AddKeyEvent(key, false);
+            if (ctrl) ImGui::GetIO().AddKeyEvent(ImGuiMod_Ctrl, false);
             frame(app, page);
         }
     }
@@ -781,6 +793,241 @@ TEST_CASE("puzzles page: No mistakes' one skip, its first mistake the end, the c
     CHECK(page.puzzleRecord().cards.count(next.id) == 1);
     CHECK(page.puzzleRecord().cards.count(skipped.id) == 0);
     frames.draw(app, boardPage(page));
+}
+
+// An environment variable for the time of a test case.
+void setEnvironment(const char* name, const char* value) {
+#ifdef _WIN32
+    _putenv_s(name, value ? value : "");
+#else
+    if (value)
+        setenv(name, value, 1);
+    else
+        unsetenv(name);
+#endif
+}
+struct EnvFor {
+    const char* name;
+    EnvFor(const char* n, const char* value) : name(n) { setEnvironment(n, value); }
+    ~EnvFor() { setEnvironment(name, nullptr); }
+};
+
+// The exercise asked played to its end along its solution, the replies played by the page.
+void solveExercise(FakeApp& app, PuzzlesPage& page, Frames& frames) {
+    const auto* run = page.series();
+    const auto at   = run->current;
+    while (page.series() == run && run->current == at && run->phase != PuzzleRun::Phase::Right &&
+           run->phase != PuzzleRun::Phase::End) {
+        if (run->phase == PuzzleRun::Phase::Asking) {
+            page.sessionMove(run->play->solution[run->step]);
+        } else {
+            REQUIRE(waitUntil([&] {
+                frames.draw(app, boardPage(page));
+                return run->phase != PuzzleRun::Phase::Reply;
+            }));
+        }
+    }
+    (void)app;
+}
+
+TEST_CASE("puzzles page: a collection solved in its order, its results kept with it, the engine judging (#128)") {
+    const EnvFor analysis("FCG_MOCK_ANALYSIS", "1");
+    ScratchDir profile("puzzles-collection");
+    FakeApp app(profile);
+    EngineEntry engine;
+    engine.name     = "Mock";
+    engine.cmd      = randomMover();
+    engine.protocol = "uci";
+    app.engine      = &engine;
+    PuzzlesPage page(app);
+
+    // A collection as the Collections part keeps it: a move to find (bm), a position without a solution, a game's
+    // moves.
+    Collection ours;
+    ours.id          = "ours";
+    ours.name        = "Ours";
+    ours.format      = "EPD";
+    ours.review      = true;
+    ours.exercises   = readExercisesText(
+                           "2rr3k/pp3pp1/1nnqbN1p/3pN3/2pP4/2P3Q1/PPB4P/R4RK1 w - - bm Qg6; id \"first\";\n"
+                           "4k3/8/8/8/8/8/8/3nK3 w - - 0 1\n",
+                           "")
+                           .exercises;
+    const auto games = readExercisesText("[Event \"Scholar\"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# *\n", "PGN");
+    ours.exercises.push_back(games.exercises.at(0));
+    ours.results.resize(ours.exercises.size());
+    REQUIRE(ours.exercises.size() == 3);
+    page.saveCollection(ours);
+    CHECK(readCollections(profile / "puzzles" / "collections").size() == 1);
+
+    // A series of it, from its first exercise: the position itself the question, from its side.
+    page.chooseCollection("ours");
+    REQUIRE(page.startCollection("ours"));
+    const auto* run = page.series();
+    REQUIRE(run);
+    CHECK(run->source == PuzzleRun::Source::Collection);
+    CHECK(run->total == 3);
+    CHECK(app.board_title == "Puzzles · Ours");
+    CHECK(app.game.moves.empty());  // no opponent's move first
+    CHECK(app.ply == 0);
+    Frames frames;
+    frames.draw(app, boardPage(page));
+
+    // bm: found, kept with the collection, no rating.
+    page.sessionMove(moveAt(app, "g3g6"));
+    CHECK(run->phase == PuzzleRun::Phase::Right);
+    CHECK_FALSE(page.puzzleRecord().rating);
+    REQUIRE(page.collection("ours"));
+    CHECK(page.collection("ours")->results[0] == ExerciseResult{1, true, app.now()});
+    CHECK(page.collection("ours")->next == 1);
+
+    // No solution: the engine judges (the mock's best move, its first legal one, takes the knight). A move that leaves
+    // it is not admitted, its card made (the collection asks for it); played again, the capture is.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->phase == PuzzleRun::Phase::Asking);
+    page.sessionMove(moveAt(app, "e1f1"));
+    CHECK(run->phase == PuzzleRun::Phase::Checking);
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return run->phase != PuzzleRun::Phase::Checking;
+    }));
+    CHECK(run->phase == PuzzleRun::Phase::Wrong);
+    CHECK(run->judged);
+    CHECK_FALSE(run->admitted);
+    CHECK(page.collection("ours")->results[1].tries == 1);
+    CHECK_FALSE(page.collection("ours")->results[1].first_right);
+    CHECK(page.collection("ours")->cards.count(1) == 1);
+    CHECK(page.reviewCount().tomorrow == 1);  // in the day's review tomorrow, with the missed puzzles
+    frames.draw(app, boardPage(page));
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);  // Retry
+    REQUIRE(run->phase == PuzzleRun::Phase::Asking);
+    page.sessionMove(moveAt(app, "e1d1"));
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return run->phase != PuzzleRun::Phase::Checking;
+    }));
+    CHECK(run->phase == PuzzleRun::Phase::Right);
+    CHECK(run->admitted);
+    CHECK(page.collection("ours")->results[1].tries == 1);  // played again: not counted again
+
+    // A game's moves: the opponent's replies played by the page, mate at the end.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->phase == PuzzleRun::Phase::Asking);
+    solveExercise(app, page, frames);
+    CHECK(run->phase == PuzzleRun::Phase::Right);
+    CHECK(app.game.moves.size() == 7);
+    CHECK(page.collection("ours")->next == 3);
+
+    // What the profile keeps.
+    const auto kept = readCollections(profile / "puzzles" / "collections");
+    REQUIRE(kept.size() == 1);
+    CHECK(kept[0].results[2].first_right);
+    CHECK(kept[0].cards.count(1) == 1);
+    CHECK(kept[0].next == 3);
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    CHECK(run->phase == PuzzleRun::Phase::End);
+    frames.draw(app, boardPage(page));
+}
+
+// The Collections part's program too: the file dialogs answered by the test.
+class FakeCollectionsApp final : public FakeApp, public CollectionsContext {
+   public:
+    using FakeApp::FakeApp;
+    void chooseExerciseFile(std::function<void(const std::string&)> chosen) override {
+        ++chosen_files;
+        if (!file_to_choose.empty()) chosen(file_to_choose);
+    }
+    void saveExerciseFile(const std::string& suggested, const char* format, std::string text) override {
+        saved.push_back({suggested, std::string(format), std::move(text)});
+    }
+    std::string file_to_choose;
+    int chosen_files = 0;
+    struct Saved {
+        std::string name, format, text;
+    };
+    std::vector<Saved> saved;
+};
+
+TEST_CASE("collections page: a file read, its lines left out said, imported; again, its new positions only (#128)") {
+    ScratchDir profile("collections-page");
+    ScratchDir files("collections-page-files");
+    const auto file = files / "ours.epd";
+    std::ofstream(file) << "2rr3k/pp3pp1/1nnqbN1p/3pN3/2pP4/2P3Q1/PPB4P/R4RK1 w - - bm Qg6; id \"one\";\n"
+                           "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - bm Ke2; id \"two\";\n"
+                           "4k3/8/8/8/8/8/8/3nK3 w - - id \"three\";\n";
+    FakeCollectionsApp app(profile);
+    PuzzlesPage puzzles(app);
+    CollectionsPage page(app, puzzles);
+    CHECK(page.part().place == TrainingPart::Collections);
+    CHECK(CollectionsPage::exerciseFile(file));
+    CHECK_FALSE(CollectionsPage::exerciseFile(files / "games.zst"));
+
+    // Read in the background, as its focus word asks: what it read waits, the line left out said.
+    const auto word = "collections-import=" + file.string();
+    FocusWords words(word);
+    page.addFocusWords(words, word);
+    REQUIRE(words.applied());
+    CHECK(app.training_part == TrainingPart::Collections);
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return page.pending() != nullptr;
+    }));
+    CHECK(page.pending()->exercises.size() == 2);
+    REQUIRE(page.pending()->refused.size() == 1);
+    CHECK(page.pending()->refused[0].line == 2);
+    CHECK(puzzles.collections().empty());  // nothing kept before Import
+
+    // Enter imports it: a collection of the profile, named after its file, its misses not sent to review.
+    Frames frames;
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    REQUIRE(puzzles.collections().size() == 1);
+    const auto id = puzzles.collections()[0].id;
+    CHECK(puzzles.collections()[0].name == "ours");
+    CHECK(puzzles.collections()[0].origin == "ours.epd");
+    CHECK(puzzles.collections()[0].format == "EPD");
+    CHECK_FALSE(puzzles.collections()[0].review);
+    CHECK(puzzles.collections()[0].exercises.size() == 2);
+    CHECK(readCollections(profile / "puzzles" / "collections").size() == 1);
+    frames.draw(app, [&] { page.drawPart(); });
+
+    // The line corrected, the file imported again: its new position goes into the same collection.
+    std::ofstream(file) << "2rr3k/pp3pp1/1nnqbN1p/3pN3/2pP4/2P3Q1/PPB4P/R4RK1 w - - bm Qg6; id \"one\";\n"
+                           "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - bm e4; id \"two\";\n"
+                           "4k3/8/8/8/8/8/8/3nK3 w - - id \"three\";\n";
+    page.importFile(file);
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return page.pending() != nullptr;
+    }));
+    CHECK(page.pending()->refused.empty());
+    REQUIRE(page.keepPending());
+    REQUIRE(puzzles.collections().size() == 1);
+    CHECK(puzzles.collections()[0].exercises.size() == 3);
+    CHECK(puzzles.collections()[0].results.size() == 3);
+
+    // Ctrl+K: the part, the import, the collection itself.
+    std::vector<std::string> labels;
+    page.addCommands([&](std::string label, std::string, std::function<void()>) { labels.push_back(std::move(label)); },
+                     "Study");
+    CHECK(has(labels, "Collections"));
+    CHECK(has(labels, "Import exercises…"));
+    CHECK(has(labels, "Collection: ours"));
+
+    // Exported as EPD: what the dialog gets reads back to the same exercises.
+    REQUIRE(puzzles.collection(id));
+    app.saveExerciseFile(id + ".epd", "EPD", collectionEpd(*puzzles.collection(id)));
+    REQUIRE(app.saved.size() == 1);
+    CHECK(readExercisesText(app.saved[0].text, "EPD").exercises.size() == 3);
+
+    // Deleted, its file gone; Ctrl+Z gives it back.
+    page.deleteCollection(id);
+    CHECK(puzzles.collections().empty());
+    CHECK(readCollections(profile / "puzzles" / "collections").empty());
+    frames.draw(app, [&] { page.drawPart(); });
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Z, true);
+    REQUIRE(puzzles.collections().size() == 1);
+    CHECK(readCollections(profile / "puzzles" / "collections").size() == 1);
+    CHECK_FALSE(page.undoDelete());  // once
 }
 
 TEST_CASE("puzzles page: a range of ratings (#121), its puzzles only, none to start when it has none, kept") {

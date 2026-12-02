@@ -25,6 +25,7 @@
 
 #include <chess.hpp>
 
+#include "analysis.hpp"
 #include "app_context.hpp"
 #include "focus_words.hpp"
 #include "lichess_evals.hpp"
@@ -86,6 +87,20 @@ class PuzzlesPage final : public TrainingKind {
     // The rules the page's choice makes (its race's mode and clock), Timed's for a series.
     [[nodiscard]] RaceRules chosenRules() const;
 
+    // The user's collections (#128), read from the profile once, by name; one by its id (null when none); one kept
+    // after a change; one removed, and given back (Ctrl+Z).
+    [[nodiscard]] std::vector<Collection>& collections();
+    [[nodiscard]] Collection* collection(const std::string& id);
+    void saveCollection(const Collection& collection);
+    void dropCollection(const std::string& id);
+    void restoreCollection(Collection collection);
+    [[nodiscard]] std::filesystem::path collectionsFolder() const { return puzzlesFolder() / "collections"; }
+    // Solving one, as the page's How says: a series of 20 from where it stopped, or a race (its exercises mixed, those
+    // the engine judges left out when a clock runs). False when none can start.
+    bool startCollection(const std::string& id);
+    // The collection chosen on the Puzzles part ("Where from": a collection), and choosing one there.
+    void chooseCollection(const std::string& id);
+
     // What the other parts of the Training page show of them: the database on the disk (its state, its store, null
     // when there is none), the user's rating, their puzzles.
     [[nodiscard]] OfflinePuzzles::State storeState() const { return offline_puzzles_->state(); }
@@ -121,6 +136,15 @@ class PuzzlesPage final : public TrainingKind {
 
    private:
     [[nodiscard]] std::filesystem::path puzzlesFolder() const { return app_.profileDir() / "puzzles"; }
+    // A run's question at `index`: a puzzle's, or an exercise's.
+    [[nodiscard]] std::optional<PuzzlePlay> playOf(const PuzzleRun& run, std::size_t index) const;
+    // An exercise answered: its collection's results, its card of the day's review when asked for (no rating).
+    void recordExercise(bool win);
+    // An answer the engine judges (#128): the position's search, then the answer's; its verdict.
+    void startChecking();
+    void pollChecking();
+    void exerciseJudged();
+    [[nodiscard]] bool fromCollection() const { return !puzzles_online_ && from_collection_; }
     [[nodiscard]] std::optional<int> lichessPuzzleRating() const;  // the linked account's, when known
     [[nodiscard]] std::string puzzleLock() const;                  // why a series cannot start, empty when it can
     // A series.
@@ -160,6 +184,8 @@ class PuzzlesPage final : public TrainingKind {
     void showOutcome(std::size_t puzzle);                  // at the end, a puzzle's position and its solution's arrow
     [[nodiscard]] std::vector<RaceResult>& raceResults();  // read from the profile once
     void drawRaceChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock);
+    void drawRaceClock();  // a race's clock chosen: Timed's 3 or 5 minutes, Three errors' none, 3 or 5
+    void drawCollectionChoice(bool& enter, const std::string& lock);
     void drawRaceColumn();
     void drawRaceEnd();
     void drawMissedPuzzles(const std::vector<const PuzzleRun::Outcome*>& missed);
@@ -210,6 +236,13 @@ class PuzzlesPage final : public TrainingKind {
     int timed_seconds_ = 180;
     int three_seconds_ = 0;
     std::optional<std::vector<RaceResult>> race_results_;
+    // The collections (#128), where from (a collection, its id), the engine that judges answers without a solution.
+    std::optional<std::vector<Collection>> collections_;
+    bool from_collection_ = false;
+    std::string collection_;
+    Analyser judge_;
+    std::string judge_engine_;
+    int judge_stage_ = 0;  // 1 the position searched, 2 the answer
     // The range's slider: the bound typed (1 low, 2 high, 0 none) and its text; the puzzles by rating of each list
     // (-1 every puzzle) of the store they were counted in, counted off the frame.
     int range_typing_      = 0;

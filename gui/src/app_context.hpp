@@ -84,7 +84,7 @@ enum class PageId;
 using PaletteAdd = std::function<void(std::string, std::string, std::function<void()>)>;
 
 // The parts of the Training page, in their order (#117): Today, then the part of each kind of training that has one.
-enum class TrainingPart { Today, Puzzles, Mistakes, GuessMoves, Endgames, Vision };
+enum class TrainingPart { Today, Puzzles, Collections, Mistakes, GuessMoves, Endgames, Vision };
 
 namespace context {
 
@@ -496,6 +496,16 @@ class FileDialogs {
     virtual void choosePuzzleFile() = 0;
 };
 
+// The collections of exercises (#128): a file of exercises chosen (EPD, PGN, a list of FEN), given to `chosen`; a
+// collection written to a file chosen, `suggested` its name.
+class ExerciseFiles {
+   public:
+    virtual ~ExerciseFiles() = default;
+
+    virtual void chooseExerciseFile(std::function<void(const std::string&)> chosen)                   = 0;
+    virtual void saveExerciseFile(const std::string& suggested, const char* format, std::string text) = 0;
+};
+
 // The user's names (Settings › Your names, #81): a game where one of them plays is the user's; the linked Lichess
 // account's name counts by itself.
 class Names {
@@ -763,6 +773,7 @@ class BotContext : public virtual context::Program,
 // What the puzzles ask of the program (puzzles_page.hpp).
 class PuzzlesContext : public virtual context::Program,
                        public virtual context::Clock,
+                       public virtual context::Analysis,
                        public virtual context::SessionBoard,
                        public virtual context::Training,
                        public virtual context::Palette,
@@ -772,6 +783,13 @@ class PuzzlesContext : public virtual context::Program,
                        public virtual context::Account,
                        public virtual context::FairPlay,
                        public virtual context::Repairs {};
+
+// What the collections of exercises ask of the program (collections_page.hpp, #128).
+class CollectionsContext : public virtual context::Program,
+                           public virtual context::Clock,
+                           public virtual context::Training,
+                           public virtual context::Palette,
+                           public virtual context::ExerciseFiles {};
 
 // What the user's mistakes as exercises ask of the program (mistakes_page.hpp).
 class MistakesContext : public virtual context::Program,
@@ -839,6 +857,7 @@ class AppContext : public TvContext,
                    public ArenasContext,
                    public BotContext,
                    public PuzzlesContext,
+                   public CollectionsContext,
                    public MistakesContext,
                    public GuessContext,
                    public EndgamesContext,

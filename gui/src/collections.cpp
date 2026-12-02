@@ -361,15 +361,7 @@ namespace {
 
 nlohmann::json toJson(const Collection& c) {
     nlohmann::json exercises = nlohmann::json::array();
-    for (const auto& e : c.exercises) {
-        nlohmann::json j = {{"fen", e.fen}, {"line", e.line}};
-        if (!e.name.empty()) j["name"] = e.name;
-        if (!e.comment.empty()) j["comment"] = e.comment;
-        if (!e.best.empty()) j["best"] = e.best;
-        if (!e.avoid.empty()) j["avoid"] = e.avoid;
-        if (!e.lines.empty()) j["lines"] = e.lines;
-        exercises.push_back(std::move(j));
-    }
+    for (const auto& e : c.exercises) exercises.push_back(exerciseJson(e));
     nlohmann::json results = nlohmann::json::array();
     for (const auto& r : c.results)
         results.push_back({{"tries", r.tries}, {"first_right", r.first_right}, {"last", r.last}});
@@ -379,6 +371,20 @@ nlohmann::json toJson(const Collection& c) {
             {"imported", c.imported}, {"review", c.review}, {"next", c.next},
             {"exercises", exercises}, {"results", results}, {"cards", cards}};
 }
+
+}  // namespace
+
+nlohmann::json exerciseJson(const Exercise& e) {
+    nlohmann::json j = {{"fen", e.fen}, {"line", e.line}};
+    if (!e.name.empty()) j["name"] = e.name;
+    if (!e.comment.empty()) j["comment"] = e.comment;
+    if (!e.best.empty()) j["best"] = e.best;
+    if (!e.avoid.empty()) j["avoid"] = e.avoid;
+    if (!e.lines.empty()) j["lines"] = e.lines;
+    return j;
+}
+
+namespace {
 
 std::vector<std::string> strings(const nlohmann::json& j, const char* key) {
     std::vector<std::string> out;
@@ -397,27 +403,9 @@ Collection fromJson(const nlohmann::json& j, std::string id) {
     c.imported = j.value("imported", int64_t{0});
     c.review   = j.value("review", false);
     c.next     = j.value("next", std::size_t{0});
-    if (const auto it = j.find("exercises"); it != j.end() && it->is_array()) {
-        for (const auto& x : *it) {
-            if (!x.is_object()) continue;
-            Exercise e;
-            e.fen     = x.value("fen", "");
-            e.name    = x.value("name", "");
-            e.comment = x.value("comment", "");
-            e.line    = x.value("line", std::size_t{0});
-            e.best    = strings(x, "best");
-            e.avoid   = strings(x, "avoid");
-            if (const auto lines = x.find("lines"); lines != x.end() && lines->is_array())
-                for (const auto& l : *lines)
-                    if (l.is_array()) {
-                        std::vector<std::string> moves;
-                        for (const auto& m : l)
-                            if (m.is_string()) moves.push_back(m.get<std::string>());
-                        e.lines.push_back(std::move(moves));
-                    }
-            if (positionProblem(e.fen).empty()) c.exercises.push_back(std::move(e));
-        }
-    }
+    if (const auto it = j.find("exercises"); it != j.end() && it->is_array())
+        for (const auto& x : *it)
+            if (auto e = exerciseOf(x)) c.exercises.push_back(std::move(*e));
     if (const auto it = j.find("results"); it != j.end() && it->is_array())
         for (const auto& r : *it)
             if (r.is_object())
@@ -436,6 +424,27 @@ Collection fromJson(const nlohmann::json& j, std::string id) {
 }
 
 }  // namespace
+
+std::optional<Exercise> exerciseOf(const nlohmann::json& x) {
+    if (!x.is_object()) return std::nullopt;
+    Exercise e;
+    e.fen     = x.value("fen", "");
+    e.name    = x.value("name", "");
+    e.comment = x.value("comment", "");
+    e.line    = x.value("line", std::size_t{0});
+    e.best    = strings(x, "best");
+    e.avoid   = strings(x, "avoid");
+    if (const auto lines = x.find("lines"); lines != x.end() && lines->is_array())
+        for (const auto& l : *lines)
+            if (l.is_array()) {
+                std::vector<std::string> moves;
+                for (const auto& m : l)
+                    if (m.is_string()) moves.push_back(m.get<std::string>());
+                e.lines.push_back(std::move(moves));
+            }
+    if (!positionProblem(e.fen).empty()) return std::nullopt;
+    return e;
+}
 
 std::vector<Collection> readCollections(const fs::path& folder) {
     std::vector<Collection> out;

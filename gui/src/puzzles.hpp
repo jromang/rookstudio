@@ -35,6 +35,7 @@
 #include "collections.hpp"
 #include "jobs.hpp"
 #include "puzzle_race.hpp"
+#include "woodpecker.hpp"
 #include "zstd_reading.hpp"
 
 namespace fcg {
@@ -260,7 +261,7 @@ bool writePuzzleChoice(const std::filesystem::path& folder, const PuzzleChoice& 
 
 // A series on the Board page.
 struct PuzzleRun {
-    enum class Source { Offline, Online, Review, Collection };
+    enum class Source { Offline, Online, Review, Collection, Woodpecker };
     enum class Phase { Asking, Reply, Checking, Right, Wrong, End };
     Source source = Source::Offline;
     std::string title;  // "Fork", "Puzzles to review"…
@@ -332,6 +333,7 @@ struct PuzzleRun {
     // exercise (an empty position where a puzzle stands), its collection and its place there. Empty for a run of
     // Lichess's puzzles alone. `collection`: the one it was started for ("" the day's review).
     std::string collection;
+    std::string woodpecker;  // a Woodpecker set's id (#128): its cycle under way
     std::vector<Exercise> exercises;
     std::vector<std::pair<std::string, std::size_t>> places;
     [[nodiscard]] bool exerciseAt(std::size_t index) const {

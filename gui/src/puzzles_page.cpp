@@ -490,7 +490,26 @@ std::string PuzzlesPage::dueWords(std::size_t n) const { return trn("missed puzz
 const char* PuzzlesPage::reviewOnlyLabel() const { return TR("Only the puzzles"); }
 
 void PuzzlesPage::drawHomeLine() {
-    if (!puzzle_) return;
+    if (!puzzle_) {
+        // The Woodpecker set under way (#128): its cycle to take up, or the next one, ready or when.
+        auto* set = currentWoodpecker();
+        if (!set || set->cycles.empty()) return;
+        const auto* cycle = set->current();
+        std::string label;
+        if (cycle) {
+            label =
+                trf("Woodpecker · {} · cycle {} · {} left", set->name, set->cycles.size(), set->size() - cycle->done);
+        } else {
+            const auto ready = nextCycleReady(*set);
+            label = ready > app_.now() ? trf("Woodpecker · {} · cycle {} ready {}", set->name, set->cycles.size() + 1,
+                                             whenText(ready - app_.now()))
+                                       : trf("Woodpecker · {} · cycle {} is ready", set->name, set->cycles.size() + 1);
+        }
+        ImGui::TextUnformatted(label.c_str());
+        ImGui::SameLine();
+        if (ImGui::SmallButton(cycle ? TR("Resume##woodpecker") : TR("Start##woodpecker"))) startWoodpecker(set->id);
+        return;
+    }
     const auto& p    = *puzzle_;
     const auto label = p.phase != PuzzleRun::Phase::End
                            ? trf("Puzzles “{}”: {} of {}", p.title, std::min(p.done + 1, p.total), p.total)
@@ -571,6 +590,19 @@ void PuzzlesPage::addCommands(const PaletteAdd& add, const std::string& training
             add(TR("Race: no mistakes"), TR("Training"), race(RaceKind::NoMistakes, 0));
             add(TR("Race: three errors"), TR("Training"), race(RaceKind::ThreeErrors, three_seconds_));
         }
+        // Woodpecker (#128): the set under way, a new one.
+        if (puzzleLock().empty()) {
+            if (auto* set = currentWoodpecker())
+                add(trf("Woodpecker: {}, cycle {}", set->name,
+                        set->current() ? set->cycles.size() : set->cycles.size() + 1),
+                    TR("Training"), [this, id = set->id] { startWoodpecker(id); });
+            add(TR("Woodpecker: a new set…"), TR("Training"), [this] {
+                app_.showTrainingPage(TrainingPart::Puzzles);
+                puzzles_online_ = false;
+                how_            = "woodpecker";
+                woodpecker_new_ = true;
+            });
+        }
         if (offline_puzzles_->busy()) {
             add(TR("Cancel the download of Lichess's puzzles"), TR("Training"), [this] { offline_puzzles_->cancel(); });
         } else if (store) {
@@ -623,7 +655,11 @@ void PuzzlesPage::addFocusWords(FocusWords& words, const std::string& w) {
         app_.showTrainingPage(TrainingPart::Puzzles);
         puzzles_online_ = false;
         const auto way  = w.substr(12);
-        if (way == "series" || raceKindOf(way)) how_ = way;
+        if (way == "series" || way == "woodpecker" || raceKindOf(way)) how_ = way;
+    });
+    words.on({"puzzles-woodpecker"}, [&] {  // the Woodpecker set under way, its cycle at once
+        loadChoice();
+        if (auto* set = currentWoodpecker()) startWoodpecker(set->id);
     });
     words.on({"puzzles-race=*"}, [&] {
         // puzzles-race=MODE[-SECONDS]: a race of the offline puzzles at once ("timed-300", "no-mistakes").
@@ -948,6 +984,10 @@ void PuzzlesPage::puzzleAnswer(chess::Move move) {
 
 void PuzzlesPage::puzzleGrade(bool win) {
     auto& p = *puzzle_;
+    if (p.source == PuzzleRun::Source::Woodpecker) {  // its cycle's: no rating, no review (#128)
+        p.seconds = since(p.asked);
+        return woodpeckerGrade(win);
+    }
     if (p.exerciseAt(p.current)) {  // a collection's: no rating, its results kept with it
         p.seconds = since(p.asked);
         recordExercise(win);
@@ -1010,6 +1050,7 @@ void PuzzlesPage::puzzleGrade(bool win) {
             break;
         }
         case PuzzleRun::Source::Collection:  // its exercises, above
+        case PuzzleRun::Source::Woodpecker:
             break;
     }
     // Missed: a card of the day's review, back tomorrow.
@@ -1537,6 +1578,7 @@ void PuzzlesPage::drawCollectionChoice(bool& enter, const std::string& lock) {
     if (c.done() > 0) what += " " + trf("Done: {}, right: {} %.", c.done(), 100 * c.right() / c.done());
     wrapped(what, true);
 
+    if (how_ == "woodpecker") return;  // the set it makes is said below
     const auto race = raceKindOf(how_);
     if (race) drawRaceClock();
     if (race) {
@@ -1870,6 +1912,469 @@ void PuzzlesPage::exerciseJudged() {
 }
 
 // ---------------------------------------------------------------------------
+// Woodpecker (#128)
+
+namespace {
+
+// "1 h 09 min", "35 min", "48:12" for a clock.
+std::string longDuration(double seconds) {
+    const auto s = static_cast<int64_t>(std::lround(std::max(0.0, seconds)));
+    if (s >= 3600) return fmt::format("{} h {:02} min", s / 3600, (s % 3600) / 60);
+    return fmt::format("{} min", std::max<int64_t>(1, (s + 30) / 60));
+}
+
+std::string cycleClock(double seconds) {
+    const auto s = static_cast<int64_t>(std::max(0.0, seconds));
+    if (s >= 3600) return fmt::format("{}:{:02}:{:02}", s / 3600, (s % 3600) / 60, s % 60);
+    return fmt::format("{}:{:02}", s / 60, s % 60);
+}
+
+}  // namespace
+
+std::vector<WoodpeckerSet>& PuzzlesPage::woodpeckerSets() {
+    if (!woodpecker_sets_) woodpecker_sets_ = readWoodpeckerSets(woodpeckerFolder());
+    return *woodpecker_sets_;
+}
+
+WoodpeckerSet* PuzzlesPage::woodpeckerSet(const std::string& id) {
+    for (auto& s : woodpeckerSets())
+        if (s.id == id) return &s;
+    return nullptr;
+}
+
+WoodpeckerSet* PuzzlesPage::currentWoodpecker() {
+    for (auto& s : woodpeckerSets())  // the most recent first
+        if (!s.done) return &s;
+    return nullptr;
+}
+
+void PuzzlesPage::saveWoodpecker(const WoodpeckerSet& changed) {
+    auto& all = woodpeckerSets();
+    auto it   = std::find_if(all.begin(), all.end(), [&](const WoodpeckerSet& s) { return s.id == changed.id; });
+    if (it == all.end()) {
+        all.insert(all.begin(), changed);
+        std::stable_sort(all.begin(), all.end(),
+                         [](const WoodpeckerSet& a, const WoodpeckerSet& b) { return a.created > b.created; });
+    } else if (&*it != &changed) {
+        *it = changed;
+    }
+    if (!app_.scripted()) (void)writeWoodpeckerSet(woodpeckerFolder(), changed);
+}
+
+void PuzzlesPage::dropWoodpecker(const std::string& id) {
+    std::erase_if(woodpeckerSets(), [&](const WoodpeckerSet& s) { return s.id == id; });
+    if (!app_.scripted()) (void)removeWoodpeckerSet(woodpeckerFolder(), id);
+}
+
+void PuzzlesPage::restoreWoodpecker(WoodpeckerSet set) { saveWoodpecker(set); }
+
+void PuzzlesPage::restartWoodpecker(const std::string& id) {
+    auto* set = woodpeckerSet(id);
+    if (!set) return;
+    // A cycle 1 of its own: the cycles before stay in a copy, the set made again as new.
+    WoodpeckerSet again = *set;
+    std::vector<std::string> taken;
+    for (const auto& s : woodpeckerSets()) taken.push_back(s.id);
+    again.id      = collectionId(set->name, taken);
+    again.created = app_.now();
+    again.cycles.clear();
+    again.done = false;
+    saveWoodpecker(again);
+}
+
+std::optional<std::string> PuzzlesPage::createWoodpecker() {
+    WoodpeckerSet set;
+    set.created = app_.now();
+    std::string name(woodpecker_name_.data());
+    if (fromCollection()) {
+        const auto* c = collection(collection_);
+        if (!c || c->exercises.empty()) return std::nullopt;
+        const auto n = woodpecker_first_ > 0 ? std::min(woodpecker_first_, c->exercises.size()) : c->exercises.size();
+        set.exercises.assign(c->exercises.begin(), c->exercises.begin() + static_cast<std::ptrdiff_t>(n));
+        set.source = "collection:" + c->id;
+        set.scope  = n < c->exercises.size() ? trf("{}, 1 to {}", c->name, n) : c->name;
+        if (name.empty()) name = set.scope;
+    } else {
+        const auto store = offline_puzzles_ ? offline_puzzles_->store() : nullptr;
+        if (!store) return std::nullopt;
+        const int you  = static_cast<int>(std::lround(puzzleRating().glicko.rating));
+        const int low  = woodpecker_low_ > 0 ? woodpecker_low_ : you - WOODPECKER_BELOW;
+        const int high = woodpecker_high_ > 0 ? woodpecker_high_ : you + WOODPECKER_ABOVE;
+        std::vector<int> lists;
+        for (const auto& t : woodpecker_themes_)
+            if (const auto l = store->themeList(t)) lists.push_back(*l);
+        if (lists.empty()) lists.push_back(-1);
+        // Drawn once for all: never seen ones first, each theme its share.
+        const auto& seen = puzzleRecord().seen;
+        std::set<std::string> taken;
+        const auto seed  = static_cast<uint64_t>(Clock::now().time_since_epoch().count());
+        const auto share = (woodpecker_size_ + lists.size() - 1) / lists.size();
+        for (int pass = 0; pass < 2 && set.puzzles.size() < woodpecker_size_; ++pass) {
+            for (std::size_t k = 0; k < lists.size() && set.puzzles.size() < woodpecker_size_; ++k) {
+                const auto skip = [&](const std::string& id) {
+                    return taken.count(id) > 0 || (pass == 0 && seen.count(id) > 0);
+                };
+                const auto want = std::min(share, woodpecker_size_ - set.puzzles.size());
+                for (const auto i : store->pickBetween(lists[k], low, high, want, skip, seed + k + 31 * pass)) {
+                    auto puzzle = store->puzzle(i);
+                    if (!taken.insert(puzzle.id).second) continue;
+                    set.puzzles.push_back(std::move(puzzle));
+                }
+            }
+        }
+        if (set.puzzles.empty()) {
+            app_.toast(TR("No puzzle of these themes in these ratings."));
+            return std::nullopt;
+        }
+        std::string themes;
+        for (const auto& t : woodpecker_themes_) themes += (themes.empty() ? "" : ", ") + puzzleThemeName(t);
+        if (themes.empty()) themes = TR("Every theme");
+        set.source = "puzzles";
+        set.scope  = themes + " · " + puzzleRangeText(low, high);
+        if (name.empty()) name = themes;
+    }
+    std::vector<std::string> taken_ids;
+    for (const auto& s : woodpeckerSets()) taken_ids.push_back(s.id);
+    set.name = name;
+    set.id   = collectionId(name, taken_ids);
+    saveWoodpecker(set);
+    woodpecker_new_ = false;
+    woodpecker_name_.fill(0);
+    return set.id;
+}
+
+bool PuzzlesPage::startWoodpecker(const std::string& id) {
+    if (!puzzleLock().empty()) return false;
+    auto* set = woodpeckerSet(id);
+    if (!set || set->size() == 0 || set->done) return false;
+    auto* cycle = set->current();
+    if (!cycle) cycle = &beginCycle(*set, app_.now(), static_cast<uint64_t>(Clock::now().time_since_epoch().count()));
+    ++cycle->sessions;
+    saveWoodpecker(*set);
+    auto run        = std::make_unique<PuzzleRun>();
+    run->source     = PuzzleRun::Source::Woodpecker;
+    run->woodpecker = set->id;
+    run->title      = set->name;
+    for (std::size_t k = cycle->done; k < cycle->order.size(); ++k) {
+        const auto place = cycle->order[k];
+        if (!set->puzzles.empty()) {
+            run->puzzles.push_back(set->puzzles[place]);
+        } else {
+            study::Puzzle stand;
+            stand.id  = set->id + "#" + std::to_string(place);
+            stand.fen = set->exercises[place].fen;
+            run->puzzles.push_back(std::move(stand));
+            run->exercises.push_back(set->exercises[place]);
+        }
+        run->places.emplace_back(set->id, place);
+    }
+    if (run->puzzles.empty()) return false;
+    how_ = "woodpecker";
+    saveChoice();
+    startPuzzleRun(std::move(run));
+    return true;
+}
+
+void PuzzlesPage::woodpeckerGrade(bool win) {
+    auto& p   = *puzzle_;
+    auto* set = woodpeckerSet(p.woodpecker);
+    if (set && !app_.scripted()) {
+        (void)answerCycle(*set, win, p.seconds, app_.now());
+        saveWoodpecker(*set);
+    }
+    if (!win) {  // its solution shown, and Enter goes on: it comes back at the next cycle
+        p.shown          = true;
+        p.solution_shown = p.step;
+    }
+    if (!p.again) {
+        p.outcomes.push_back({p.current, win, win ? std::string() : p.played});
+        ++p.done;
+    }
+}
+
+void PuzzlesPage::drawWoodpeckerColumn() {
+    auto& p          = *puzzle_;
+    const auto* set  = woodpeckerSet(p.woodpecker);
+    const bool white = solverOf(*p.play) == chess::Color::WHITE;
+    beginTinted("##woodpecker_question", ui::CARD_BD, SERIES_TINT);
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
+    ImGui::TextUnformatted(white ? TR("Your move, White") : TR("Your move, Black"));
+    ImGui::PopFont();
+    // What the cycles before said of it.
+    if (set && p.current < p.places.size()) {
+        const auto place = p.places[p.current].second;
+        std::vector<std::size_t> before, right;
+        for (std::size_t c = 0; c + 1 < set->cycles.size() || (c < set->cycles.size() && set->cycles[c].finished);
+             ++c) {
+            if (set->cycles[c].finished == 0) break;
+            before.push_back(c + 1);
+            if (place < set->cycles[c].right.size() && set->cycles[c].right[place]) right.push_back(c + 1);
+        }
+        if (!before.empty()) {
+            std::string list;
+            for (std::size_t i = 0; i < before.size(); ++i)
+                list += (i == 0                   ? ""
+                         : i + 1 == before.size() ? std::string(TR(" and "))
+                                                  : ", ") +
+                        std::to_string(before[i]);
+            wrapped(right.size() == before.size()
+                        ? trn("Seen at cycle {}, right.", "Seen at cycles {}, right each time.", before.size(), list)
+                        : trn("Seen at cycle {}, right {} time.", "Seen at cycles {}, right {} times.", right.size(),
+                              list, right.size()),
+                    true);
+        }
+    }
+    wrapped(TR("Play on the board, or type the move and press Enter."), true);
+    app_.drawMoveField();
+    endTinted();
+    ImGui::Dummy(ImVec2(0, px(6)));
+    if (set) {
+        if (const auto* cycle = set->current()) {
+            const double now = cycle->seconds + (p.phase == PuzzlePhase::Asking ? since(p.asked) : 0.0);
+            bigCount(cycleClock(now), TR("this cycle"));
+            if (cycle->target > 0) {
+                ImGui::SameLine(0, px(30));
+                bigCount(cycleClock(cycle->target), TR("target"));
+            }
+            if (cycle->done > 0) {
+                ImGui::SameLine(0, px(30));
+                std::size_t right = 0;
+                for (std::size_t k = 0; k < cycle->done; ++k) right += cycle->right[cycle->order[k]] ? 1 : 0;
+                bigCount(fmt::format("{} %", 100 * right / cycle->done), TR("right"));
+            }
+            if (const auto pace = cyclePace(*set))
+                wrapped(pace->second <= pace->first ? trf("Ahead: {} % of the set in {} % of the target.",
+                                                          static_cast<int>(std::lround(100 * pace->first)),
+                                                          static_cast<int>(std::lround(100 * pace->second)))
+                                                    : trf("Behind: {} % of the set in {} % of the target.",
+                                                          static_cast<int>(std::lround(100 * pace->first)),
+                                                          static_cast<int>(std::lround(100 * pace->second))),
+                        true);
+        }
+    }
+    ImGui::Dummy(ImVec2(0, px(4)));
+    if (ImGui::Button(TR("I don't know · Space"))) puzzleDontKnow();
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Pause · Esc"))) return finishPuzzles(true);
+    ImGui::Dummy(ImVec2(0, px(4)));
+    wrapped(
+        TR("The clock counts the time spent on the puzzles, not the pauses: Esc pauses the cycle, Home and the page "
+           "take it up where it stopped. A missed puzzle shows its solution and comes back at the next cycle, as "
+           "the others; it does not go to review, the cycles review it already."),
+        true);
+}
+
+void PuzzlesPage::drawWoodpeckerEnd() {
+    auto& p         = *puzzle_;
+    const auto* set = woodpeckerSet(p.woodpecker);
+    if (!set) return;
+    const auto size = set->size();
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.35f);
+    if (const auto* cycle = set->current()) {
+        ImGui::TextUnformatted(trf("Paused: cycle {}, {} of {} done", set->cycles.size(), cycle->done, size).c_str());
+        ImGui::PopFont();
+        wrapped(TR("Home and the Puzzles part take it up where it stopped."), true);
+    } else if (!set->cycles.empty()) {
+        const auto& last = set->cycles.back();
+        const auto rate  = size ? 100 * last.rightCount() / size : 0;
+        ImGui::TextUnformatted(
+            (last.target > 0 ? trf("Cycle {}: {}, target {} · {} % right", set->cycles.size(),
+                                   longDuration(last.seconds), last.held() ? TR("held") : TR("missed"), rate)
+                             : trf("Cycle {}: {} · {} % right", set->cycles.size(), longDuration(last.seconds), rate))
+                .c_str());
+        ImGui::PopFont();
+    } else {
+        ImGui::PopFont();
+    }
+    // The cycles: the bar their time, the number their right ones.
+    ImGui::Dummy(ImVec2(0, px(6)));
+    ImGui::TextUnformatted(TR("The cycles"));
+    ImGui::SameLine();
+    ImGui::TextDisabled("%s", TR("· the bar: the time; the number: the right ones"));
+    double longest = 1;
+    for (const auto& c : set->cycles) longest = std::max(longest, c.seconds);
+    for (std::size_t i = 0; i < set->cycles.size(); ++i) {
+        const auto& c = set->cycles[i];
+        ImGui::TextUnformatted(trf("Cycle {}", i + 1).c_str());
+        ImGui::SameLine(px(80));
+        ImGui::ProgressBar(static_cast<float>(c.seconds / longest), ImVec2(px(220), px(10)), "");
+        ImGui::SameLine();
+        const auto rate  = size ? 100 * c.rightCount() / size : 0;
+        std::string text = c.target > 0
+                               ? trf("{} (target {}) · {} %", longDuration(c.seconds), longDuration(c.target), rate)
+                               : trf("{} · {} %", longDuration(c.seconds), rate);
+        if (c.sessions > 1) text += " · " + trf("in {} times", c.sessions);
+        if (c.finished == 0) text += " · " + trf("{} of {} done", c.done, size);
+        ImGui::TextDisabled("%s", text.c_str());
+    }
+    ImGui::Dummy(ImVec2(0, px(6)));
+    if (set->done) {
+        wrapped(trf("The set is done: a cycle held its target with {} % right or more. It stays with its cycles on the "
+                    "Collections part.",
+                    static_cast<int>(WOODPECKER_RIGHT * 100)),
+                true);
+        if (primaryButton(TR("Back to the Training page · Enter"))) closePuzzles(true);
+        return;
+    }
+    if (!set->current()) {
+        const auto ready = nextCycleReady(*set);
+        wrapped(
+            trf("Cycle {}: target {}, after {} days of rest. The rest is proposed, not imposed: the method leaves a "
+                "few days between two cycles, for the memory to work; Home reminds you of it the day it is ready.",
+                set->cycles.size() + 1, longDuration(nextTarget(*set)), WOODPECKER_REST_DAYS),
+            true);
+        if (primaryButton(trf("{}, from Home · Enter", whenText(ready - app_.now())).c_str()))
+            return closePuzzles(true);
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Start now"))) {
+            const auto id = set->id;
+            closePuzzles(false);
+            startWoodpecker(id);
+            return;
+        }
+    } else {
+        if (primaryButton(TR("Back to the Training page · Enter"))) return closePuzzles(true);
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Resume"))) {
+            const auto id = set->id;
+            closePuzzles(false);
+            startWoodpecker(id);
+            return;
+        }
+    }
+    wrapped(trf("The target stops at {} s a puzzle; a cycle that holds it with {} % right ends the set, kept with its "
+                "cycles. The missed puzzles come back at the next cycle. Your rating stays as it is.",
+                static_cast<int>(WOODPECKER_FLOOR), static_cast<int>(WOODPECKER_RIGHT * 100)),
+            true);
+}
+
+void PuzzlesPage::drawNewWoodpecker(bool& enter, const std::string& lock) {
+    const int you = static_cast<int>(std::lround(puzzleRating().glicko.rating));
+    if (woodpecker_low_ <= 0) woodpecker_low_ = you - WOODPECKER_BELOW;
+    if (woodpecker_high_ <= 0) woodpecker_high_ = you + WOODPECKER_ABOVE;
+    ImGui::TextUnformatted(TR("A new Woodpecker set"));
+    if (fromCollection()) {
+        const auto* c = collection(collection_);
+        if (!c) {
+            wrapped(TR("Choose a collection above, or import one on the Collections part."), true);
+            return;
+        }
+        wrapped(trf("Of “{}”: the whole collection ({}), or its first exercises.", c->name, c->exercises.size()), true);
+        int first = static_cast<int>(woodpecker_first_);
+        ImGui::SetNextItemWidth(px(120));
+        if (ImGui::InputInt(TR("first exercises (0: all)"), &first, 10, 50))
+            woodpecker_first_ = static_cast<std::size_t>(std::clamp(first, 0, static_cast<int>(c->exercises.size())));
+    } else {
+        ImGui::TextDisabled("%s", TR("Themes"));
+        ImGui::SameLine();
+        if (chip(TR("All"), woodpecker_themes_.empty(), "wp_all")) woodpecker_themes_.clear();
+        for (const auto key : FIRST_THEMES) {
+            const auto name = puzzleThemeName(key);
+            ui::sameLineOrWrap(name.c_str());
+            const bool on =
+                std::find(woodpecker_themes_.begin(), woodpecker_themes_.end(), key) != woodpecker_themes_.end();
+            if (chip(name.c_str(), on, fmt::format("wp_{}", key).c_str())) {
+                if (on)
+                    std::erase(woodpecker_themes_, std::string(key));
+                else
+                    woodpecker_themes_.emplace_back(key);
+            }
+        }
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", TR("Level"));
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(px(110));
+        ImGui::InputInt(TR("to##wp_low"), &woodpecker_low_, PUZZLE_RANGE_STEP, 200);
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(px(110));
+        ImGui::InputInt("##wp_high", &woodpecker_high_, PUZZLE_RANGE_STEP, 200);
+        woodpecker_low_  = std::clamp(woodpecker_low_, PUZZLE_RANGE_MIN, PUZZLE_RANGE_MAX - PUZZLE_RANGE_STEP);
+        woodpecker_high_ = std::clamp(woodpecker_high_, woodpecker_low_ + PUZZLE_RANGE_STEP, PUZZLE_RANGE_MAX);
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s",
+                            trf("proposed: your rating less {}, plus {}", WOODPECKER_BELOW, WOODPECKER_ABOVE).c_str());
+        ImGui::TextDisabled("%s", TR("Size"));
+        for (const auto n : WOODPECKER_SIZES) {
+            ImGui::SameLine();
+            if (chip(std::to_string(n).c_str(), woodpecker_size_ == n, fmt::format("wp_size_{}", n).c_str()))
+                woodpecker_size_ = n;
+        }
+    }
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", TR("Name"));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(px(320));
+    ImGui::InputTextWithHint("##wp_name", TR("proposed from its themes"), woodpecker_name_.data(),
+                             woodpecker_name_.size());
+    const bool can = lock.empty() && (fromCollection() || store());
+    if (primaryButton(TR("Create and start cycle 1"), can) || (enter && can && !ImGui::IsAnyItemActive())) {
+        enter = false;
+        if (const auto id = createWoodpecker()) startWoodpecker(*id);
+    }
+    tip(!lock.empty() ? lock : std::string(TR("One set under way at a time; the others wait, with their cycles.")));
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Cancel##wp_new"))) woodpecker_new_ = false;
+    wrapped(TR("The first cycle has no target: it measures. The next ones aim at half the time of the one before. The "
+               "order of the puzzles is mixed at each cycle, to recognise the positions and not their order."),
+            true);
+}
+
+void PuzzlesPage::drawWoodpeckerChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock) {
+    ImGui::Spacing();
+    auto* set = currentWoodpecker();
+    if (!set || woodpecker_new_) {
+        if (!fromCollection() && !state.ready) {
+            drawPuzzleStoreCard();
+            return;
+        }
+        drawNewWoodpecker(enter, lock);
+        return;
+    }
+    const auto size = set->size();
+    ImGui::TextUnformatted(set->name.c_str());
+    ImGui::SameLine();
+    std::string what = trn("· {} puzzle", "· {} puzzles", size, size);
+    if (!set->scope.empty()) what += " · " + set->scope;
+    ImGui::TextDisabled("%s", what.c_str());
+    const auto* cycle = set->current();
+    const auto n      = cycle ? set->cycles.size() : set->cycles.size() + 1;
+    if (cycle) {
+        ImGui::TextUnformatted(trf("Cycle {} · {} of {} done", n, cycle->done, size).c_str());
+        std::string time = trf("{} so far", longDuration(cycle->seconds));
+        if (cycle->target > 0) time += " · " + trf("target {}", longDuration(cycle->target));
+        ImGui::TextDisabled("%s", time.c_str());
+        if (cycle->done > 0) {
+            std::size_t right = 0;
+            for (std::size_t k = 0; k < cycle->done; ++k) right += cycle->right[cycle->order[k]] ? 1 : 0;
+            ImGui::TextDisabled("%s", trf("{} % right this cycle", 100 * right / cycle->done).c_str());
+        }
+    } else if (!set->cycles.empty()) {
+        const auto ready = nextCycleReady(*set);
+        ImGui::TextUnformatted(
+            (ready > app_.now()
+                 ? trf("Cycle {}: target {}, ready {}", n, longDuration(nextTarget(*set)), whenText(ready - app_.now()))
+                 : trf("Cycle {}: target {}, ready", n, longDuration(nextTarget(*set))))
+                .c_str());
+    }
+    const bool can   = lock.empty();
+    const auto label = cycle ? trf("Resume cycle {}", n) : trf("Start cycle {}", n);
+    if (primaryButton(label.c_str(), can) || (enter && can)) {
+        enter = false;
+        startWoodpecker(set->id);
+    }
+    if (!lock.empty()) tip(lock);
+    ImGui::SameLine(0, px(8));
+    ImGui::TextDisabled(
+        "%s", cycle ? trn("Enter · {} left", "Enter · {} left", size - cycle->done, size - cycle->done).c_str()
+                    : TR("Enter"));
+    ImGui::SameLine(0, px(16));
+    if (ImGui::Button(TR("A new set…"))) woodpecker_new_ = true;
+    wrapped(TR("The same puzzles, cycle after cycle, each aimed at half the time of the one before. Your rating does "
+               "not move: solving the same puzzles again would swell it."),
+            true);
+}
+
+// ---------------------------------------------------------------------------
 // The Board page during a series
 
 void PuzzlesPage::puzzleKeys() {
@@ -1897,6 +2402,10 @@ void PuzzlesPage::puzzleKeys() {
             else
                 app_.moveKeys();
         }
+        return;
+    }
+    if (p.source == PuzzleRun::Source::Woodpecker && p.phase == PuzzlePhase::End) {
+        if (escape || enter) closePuzzles(true);
         return;
     }
     if (p.race && p.phase == PuzzlePhase::End && !app_.reviewRunning()) {
@@ -2118,9 +2627,14 @@ void PuzzlesPage::drawPuzzleColumn() {
         }
         return;
     }
-    if (p.phase == PuzzlePhase::End) return p.race ? drawRaceEnd() : drawPuzzleEnd();
+    if (p.phase == PuzzlePhase::End)
+        return p.race                                      ? drawRaceEnd()
+               : p.source == PuzzleRun::Source::Woodpecker ? drawWoodpeckerEnd()
+                                                           : drawPuzzleEnd();
     if (!p.play) return;
     if (p.race && !p.practice) return drawRaceColumn();
+    if (p.source == PuzzleRun::Source::Woodpecker && (p.phase == PuzzlePhase::Asking || p.phase == PuzzlePhase::Reply))
+        return drawWoodpeckerColumn();
     const auto& puzzle = p.puzzles[p.current];
     const auto& play   = *p.play;
 
@@ -2232,6 +2746,8 @@ void PuzzlesPage::drawPuzzleColumn() {
                 after = TR("Its result goes to Lichess at the batch's end.");
             else if (p.source == PuzzleRun::Source::Collection)
                 after = TR("Its result is kept with the collection; your rating stays as it is.");
+            else if (p.source == PuzzleRun::Source::Woodpecker)
+                after = TR("Kept with the cycle; your rating stays as it is.");
             else
                 after = p.next_again ? std::string(TR("Asked again in this series, then tomorrow."))
                                      : trf("Next review {}.", whenText(p.next_review - app_.now()));
@@ -2291,6 +2807,8 @@ void PuzzlesPage::drawPuzzleColumn() {
                     what = TR(
                         "Missed: its result goes to Lichess at the batch's end; it comes back tomorrow in “To review "
                         "today”.");
+                else if (p.source == PuzzleRun::Source::Woodpecker)
+                    what = TR("Missed: it comes back at the next cycle.");
                 else if (p.source == PuzzleRun::Source::Collection)
                     what =
                         p.next_review > app_.now()
@@ -2547,6 +3065,9 @@ void PuzzlesPage::drawChooser(bool& enter) {
                "(Lichess)."));
         way(raceModeKey(RaceKind::ThreeErrors), TR("Three errors"),
             TR("The third mistake ends it, with a clock or without. Elsewhere: Puzzle Rush, Survival (chess.com)."));
+        way("woodpecker", TR("Woodpecker"),
+            TR("A fixed set solved in cycles, each aimed at half the time of the one before (the method of Smith and "
+               "Tikkanen, The Woodpecker Method)."));
         if (puzzles_online_ && how_ != "series")
             wrapped(TR("Online, Lichess chooses the puzzles: a series only. The races are offline."), true);
     }
@@ -2659,6 +3180,15 @@ void PuzzlesPage::drawChooser(bool& enter) {
                       onlineBatch()->angle == "mix" ? std::string(TR("Random")) : puzzleThemeName(onlineBatch()->angle))
                       .c_str());
 
+    // Woodpecker: the set under way, or a new one (#128).
+    if (!puzzles_online_ && how_ == "woodpecker") {
+        if (fromCollection()) drawCollectionChoice(enter, lock);
+        drawWoodpeckerChoice(enter, state, lock);
+        ImGui::PopTextWrapPos();
+        if (!ImGui::IsAnyItemActive()) saveChoice();
+        ui::endCard();
+        return;
+    }
     // A collection: which, and what starts (#128).
     if (fromCollection()) {
         drawCollectionChoice(enter, lock);

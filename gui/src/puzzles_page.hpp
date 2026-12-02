@@ -101,6 +101,20 @@ class PuzzlesPage final : public TrainingKind {
     // The collection chosen on the Puzzles part ("Where from": a collection), and choosing one there.
     void chooseCollection(const std::string& id);
 
+    // The Woodpecker sets (#128), read from the profile once, the most recent first; one by its id; one kept, removed,
+    // given back; started again (a new cycle 1, the cycles before kept as they were). The set under way: the most
+    // recent one not done.
+    [[nodiscard]] std::vector<WoodpeckerSet>& woodpeckerSets();
+    [[nodiscard]] WoodpeckerSet* woodpeckerSet(const std::string& id);
+    [[nodiscard]] WoodpeckerSet* currentWoodpecker();
+    void saveWoodpecker(const WoodpeckerSet& set);
+    void dropWoodpecker(const std::string& id);
+    void restoreWoodpecker(WoodpeckerSet set);
+    void restartWoodpecker(const std::string& id);
+    [[nodiscard]] std::filesystem::path woodpeckerFolder() const { return puzzlesFolder() / "woodpecker"; }
+    // Its cycle on the Board: the one under way where it stopped, else the next one. False when none can start.
+    bool startWoodpecker(const std::string& id);
+
     // What the other parts of the Training page show of them: the database on the disk (its state, its store, null
     // when there is none), the user's rating, their puzzles.
     [[nodiscard]] OfflinePuzzles::State storeState() const { return offline_puzzles_->state(); }
@@ -186,6 +200,13 @@ class PuzzlesPage final : public TrainingKind {
     void drawRaceChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock);
     void drawRaceClock();  // a race's clock chosen: Timed's 3 or 5 minutes, Three errors' none, 3 or 5
     void drawCollectionChoice(bool& enter, const std::string& lock);
+    // Woodpecker (#128): the set under way and its cycle, or a new set made; its column on the Board; a cycle's end.
+    void drawWoodpeckerChoice(bool& enter, const OfflinePuzzles::State& state, const std::string& lock);
+    void drawNewWoodpecker(bool& enter, const std::string& lock);
+    std::optional<std::string> createWoodpecker();  // the new set's id
+    void woodpeckerGrade(bool win);
+    void drawWoodpeckerColumn();
+    void drawWoodpeckerEnd();
     void drawRaceColumn();
     void drawRaceEnd();
     void drawMissedPuzzles(const std::vector<const PuzzleRun::Outcome*>& missed);
@@ -243,6 +264,15 @@ class PuzzlesPage final : public TrainingKind {
     Analyser judge_;
     std::string judge_engine_;
     int judge_stage_ = 0;  // 1 the position searched, 2 the answer
+    // The Woodpecker sets, and a new one being made: of the database (its themes, its ratings, its size) or of the
+    // collection chosen (its first N exercises, 0 all), its name.
+    std::optional<std::vector<WoodpeckerSet>> woodpecker_sets_;
+    bool woodpecker_new_ = false;
+    std::vector<std::string> woodpecker_themes_;
+    int woodpecker_low_ = 0, woodpecker_high_ = 0;  // 0: the user's rating less 200, plus 100
+    std::size_t woodpecker_size_  = WOODPECKER_SIZE;
+    std::size_t woodpecker_first_ = 0;
+    std::array<char, 64> woodpecker_name_{};
     // The range's slider: the bound typed (1 low, 2 high, 0 none) and its text; the puzzles by rating of each list
     // (-1 every puzzle) of the store they were counted in, counted off the frame.
     int range_typing_      = 0;

@@ -182,6 +182,11 @@ void CollectionsPage::deleteCollection(const std::string& id) {
 }
 
 bool CollectionsPage::undoDelete() {
+    if (deleted_set_) {
+        puzzles_.restoreWoodpecker(std::move(*deleted_set_));
+        deleted_set_.reset();
+        return true;
+    }
     if (!deleted_) return false;
     chosen_ = deleted_->id;
     puzzles_.restoreCollection(std::move(*deleted_));
@@ -404,6 +409,67 @@ void CollectionsPage::drawRows() {
     }
 }
 
+void CollectionsPage::drawSets() {
+    auto& sets = puzzles_.woodpeckerSets();
+    if (sets.empty()) return;
+    ImGui::Spacing();
+    ImGui::TextUnformatted(TR("The Woodpecker sets"));
+    if (const auto* asked = [&]() -> const WoodpeckerSet* {
+            for (const auto& s : sets)
+                if (s.id == asked_delete_set_) return &s;
+            return nullptr;
+        }()) {
+        ui::beginCard("##woodpecker_delete");
+        wrappedLine(trn("Delete the set “{}” and its {} cycle.", "Delete the set “{}” and its {} cycles.",
+                        asked->cycles.size(), asked->name, asked->cycles.size()));
+        if (primaryButton(TR("Delete##woodpecker_delete"), true, ui::BAD)) {
+            deleted_set_ = *asked;
+            deleted_.reset();
+            puzzles_.dropWoodpecker(asked->id);
+            asked_delete_set_.clear();
+        } else {
+            ImGui::SameLine();
+            if (ImGui::Button(TR("Cancel##woodpecker_delete"))) asked_delete_set_.clear();
+        }
+        ui::endCard();
+    } else if (deleted_set_) {
+        ImGui::TextDisabled("%s", trf("“{}” deleted · Ctrl+Z gives it back", deleted_set_->name).c_str());
+    }
+    std::string start, restart;
+    for (const auto& set : sets) {
+        ImGui::PushID(set.id.c_str());
+        const auto size = set.size();
+        std::string line =
+            trf("{} · {} · {}", set.name, size,
+                set.source == "puzzles" ? std::string(TR("of the database")) : std::string(TR("of a collection")));
+        std::string state;
+        if (set.done)
+            state = trn("done · {} cycle", "done · {} cycles", set.cycles.size(), set.cycles.size());
+        else if (const auto* c = set.current())
+            state = trf("cycle {} under way · {} of {}", set.cycles.size(), c->done, size);
+        else if (!set.cycles.empty())
+            state = trf("cycle {} next", set.cycles.size() + 1);
+        else
+            state = TR("not begun");
+        if (!set.cycles.empty() && set.cycles.back().finished > 0 && size > 0)
+            state += " · " + trf("the last: {} %", 100 * set.cycles.back().rightCount() / size);
+        ImGui::TextUnformatted(line.c_str());
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", state.c_str());
+        ImGui::SameLine();
+        if (!set.done && ImGui::SmallButton(set.current() ? TR("Resume") : TR("Start"))) start = set.id;
+        if (!set.done) ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Restart"))) restart = set.id;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", TR("A new cycle 1 of the same puzzles, its cycles kept with the set as it was."));
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Delete…"))) asked_delete_set_ = set.id;
+        ImGui::PopID();
+    }
+    if (!restart.empty()) puzzles_.restartWoodpecker(restart);
+    if (!start.empty()) puzzles_.startWoodpecker(start);
+}
+
 void CollectionsPage::drawPart() {
     const ui::TopicRegion topic(guide::topics::Puzzles);
     poll();
@@ -456,6 +522,7 @@ void CollectionsPage::drawPart() {
     }
 
     drawRows();
+    drawSets();
     ImGui::Spacing();
     wrappedLine(TR("The collections live in the profile, beside the puzzles' database, not in a game database: their "
                    "results with them. A collection is solved from the Puzzles part (Where from: a collection), in a "

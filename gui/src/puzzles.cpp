@@ -716,7 +716,7 @@ PuzzleChoice readPuzzleChoice(const fs::path& folder) {
         entries.sayUnread();
     }
     // A way or a clock it does not know (a hand edit, a later version): the default's.
-    if (out.how != "series" && !raceKindOf(out.how)) out.how = "series";
+    if (out.how != "series" && out.how != "woodpecker" && !raceKindOf(out.how)) out.how = "series";
     if (out.timed_seconds != 180 && out.timed_seconds != 300) out.timed_seconds = 180;
     if (out.three_seconds != 0 && out.three_seconds != 180 && out.three_seconds != 300) out.three_seconds = 0;
     if (out.from != "offline" && out.from != "collection") out.from = "offline";

@@ -1030,6 +1030,106 @@ TEST_CASE("collections page: a file read, its lines left out said, imported; aga
     CHECK_FALSE(page.undoDelete());  // once
 }
 
+TEST_CASE("puzzles page: a Woodpecker set made, a cycle solved, the next aimed at half its time; no rating (#128)") {
+    ScratchDir profile("puzzles-woodpecker");
+    ScratchDir files("puzzles-woodpecker-files");
+    auto made = madePuzzles(30, 130);
+    for (std::size_t i = 0; i < made.size(); ++i) made[i].rating = 1300 + 10 * static_cast<int>(i % 12);
+    const auto file = files / "lichess_db_puzzle.csv.zst";
+    std::ofstream(file, std::ios::binary) << database(made);
+    FakeApp app(profile);
+    PuzzlesPage page(app);
+    page.startOffline(file.string());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return page.storeState().ready;
+        },
+        60s));
+
+    // Woodpecker chosen, no set yet: the new set's form; Enter makes it (every theme, the proposed ratings, at most
+    // 100) and starts its first cycle.
+    FocusWords words("puzzles-how=woodpecker");
+    page.addFocusWords(words, "puzzles-how=woodpecker");
+    REQUIRE(words.applied());
+    Frames frames;
+    frames.draw(app, [&] { page.drawPart(); });
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    REQUIRE(page.onBoard());
+    REQUIRE(page.woodpeckerSets().size() == 1);
+    auto* set       = &page.woodpeckerSets()[0];
+    const auto size = set->size();
+    CHECK(size == 30);  // every one in 1300 to 1600
+    REQUIRE(set->current());
+    CHECK(set->current()->target == 0);
+    const auto* run = page.series();
+    REQUIRE(run);
+    CHECK(run->source == PuzzleRun::Source::Woodpecker);
+    CHECK(run->total == size);
+
+    // The first answered wrong: its solution shown, Enter goes on; then Escape pauses the cycle.
+    page.sessionMove(wrongMove(app, run->puzzles[run->current].moves[1]));
+    CHECK(run->phase == PuzzleRun::Phase::Wrong);
+    CHECK(run->shown);
+    CHECK(page.puzzleRecord().cards.empty());  // no review: the cycles review it
+    CHECK_FALSE(page.puzzleRecord().rating);
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->phase == PuzzleRun::Phase::Asking);
+    frames.draw(app, boardPage(page), ImGuiKey_Escape);
+    CHECK(run->phase == PuzzleRun::Phase::End);
+    set = &page.woodpeckerSets()[0];
+    REQUIRE(set->current());
+    CHECK(set->current()->done == 1);
+    frames.draw(app, boardPage(page));
+    frames.draw(app, boardPage(page), ImGuiKey_Escape);  // back to the Training page
+    CHECK_FALSE(page.onBoard());
+
+    // Taken up where it stopped (its focus word, as Home's line does): the rest of the cycle, every one right.
+    FocusWords again("puzzles-woodpecker");
+    page.addFocusWords(again, "puzzles-woodpecker");
+    REQUIRE(again.applied());
+    run = page.series();
+    REQUIRE(run);
+    CHECK(run->total == size - 1);
+    for (int answered = 0; run->phase != PuzzleRun::Phase::End; ++answered) {
+        REQUIRE(answered <= static_cast<int>(size));
+        // The puzzle asked, to its end: the solver's moves, the replies played by the page.
+        for (int moves = 0; run->phase == PuzzleRun::Phase::Asking || run->phase == PuzzleRun::Phase::Reply; ++moves) {
+            REQUIRE(moves < 20);
+            if (run->phase == PuzzleRun::Phase::Asking)
+                page.sessionMove(moveAt(app, run->puzzles[run->current].moves[1 + run->step]));
+            else
+                REQUIRE(waitUntil([&] {
+                    frames.draw(app, boardPage(page));
+                    return run->phase != PuzzleRun::Phase::Reply;
+                }));
+        }
+        REQUIRE(run->phase == PuzzleRun::Phase::Right);
+        frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    }
+    set = &page.woodpeckerSets()[0];
+    CHECK_FALSE(set->current());
+    REQUIRE(set->cycles.size() == 1);
+    CHECK(set->cycles[0].finished > 0);
+    CHECK(set->cycles[0].rightCount() == size - 1);
+    CHECK(set->cycles[0].sessions == 2);
+    CHECK(nextCycleReady(*set) == set->cycles[0].finished + 2 * 24 * 3600);
+    frames.draw(app, boardPage(page));
+
+    // Kept in the profile; the next cycle aims at half the first one's time, never under 10 s a puzzle.
+    const auto kept = readWoodpeckerSets(profile / "puzzles" / "woodpecker");
+    REQUIRE(kept.size() == 1);
+    CHECK(kept[0].cycles == set->cycles);
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);  // "Thursday, from Home": back to the page
+    CHECK_FALSE(page.onBoard());
+    REQUIRE(page.startWoodpecker(set->id));
+    set = &page.woodpeckerSets()[0];
+    REQUIRE(set->current());
+    CHECK(set->current()->target == doctest::Approx(10.0 * size));
+    CHECK(set->current()->order != set->cycles[0].order);
+    CHECK_FALSE(page.puzzleRecord().rating);
+}
+
 TEST_CASE("puzzles page: a range of ratings (#121), its puzzles only, none to start when it has none, kept") {
     ScratchDir profile("puzzles-page-range");
     ScratchDir files("puzzles-page-range-files");

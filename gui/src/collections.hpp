@@ -17,6 +17,7 @@
 #include <vector>
 
 #include <chess.hpp>
+#include <json.hpp>
 #include <study/fsrs.hpp>
 
 namespace fcg {
@@ -94,6 +95,10 @@ struct Collection {
     [[nodiscard]] std::size_t count(Exercise::Judge judge) const;
     bool operator==(const Collection&) const = default;
 };
+
+// An exercise as the collections' files keep it, and back (none for a position that is not one).
+[[nodiscard]] nlohmann::json exerciseJson(const Exercise& exercise);
+[[nodiscard]] std::optional<Exercise> exerciseOf(const nlohmann::json& j);
 
 // A name that makes a file's name: lower case letters, digits and dashes, from `name`, different from those `taken`.
 [[nodiscard]] std::string collectionId(std::string_view name, const std::vector<std::string>& taken);

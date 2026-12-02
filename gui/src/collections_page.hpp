@@ -18,6 +18,7 @@
 #include "collections.hpp"
 #include "focus_words.hpp"
 #include "training_kind.hpp"
+#include "woodpecker.hpp"
 
 namespace fcg {
 
@@ -68,6 +69,7 @@ class CollectionsPage final : public TrainingKind {
     void drawImport();
     void drawRows();
     void drawMenu(Collection& c);
+    void drawSets();  // the Woodpecker sets: each one's cycles, Resume or Restart, Delete
 
     CollectionsContext& app_;
     PuzzlesPage& puzzles_;
@@ -90,6 +92,8 @@ class CollectionsPage final : public TrainingKind {
     std::optional<Pending> pending_;
     std::string asked_delete_;           // the collection whose deletion its bar asks to confirm
     std::optional<Collection> deleted_;  // the last one deleted, given back by Ctrl+Z during the session
+    std::string asked_delete_set_;       // the Woodpecker set whose deletion its bar asks to confirm
+    std::optional<WoodpeckerSet> deleted_set_;  // the last one deleted, Ctrl+Z
     std::string renaming_;               // the collection renamed in place (F2)
     std::array<char, 96> rename_{};
     std::string chosen_;  // the row chosen (Del, F2)

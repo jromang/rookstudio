@@ -12,6 +12,7 @@
 #include <iterator>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <string>
 #include <thread>
 
@@ -123,6 +124,9 @@ struct Harness {
     void pump() {
         run.update();
         if (auto* obs = run.observer()) {
+            // Its copy opened again, or caught up with games no window was told of: the lists start over from it, as
+            // the window's do (App::pollRun()).
+            if (run.takeReopened() && run.tournament()) games = obs->records(run.tournament()->results());
             obs->drain(games, stats);
             for (int i = 0; i < obs->slotCount(); ++i) {
                 SlotState slot;
@@ -235,6 +239,31 @@ class ScriptedLink final : public Link {
 
    private:
     std::shared_ptr<ProcessSide> side_;
+};
+
+// A link the test holds and the window reaches while it is there, cut as a network or a busy machine does: closed,
+// then let go once the window saw it end, which ends it for the process too (on Windows a named pipe's end closes
+// with its handle).
+class SharedLink final : public Link {
+   public:
+    explicit SharedLink(const std::shared_ptr<Link>& link) : link_(link) {}
+    long read(char* buffer, std::size_t size) override {
+        const auto link = link_.lock();
+        return link ? link->read(buffer, size) : 0;
+    }
+    bool write(const std::string& data) override {
+        const auto link = link_.lock();
+        return link && link->write(data);
+    }
+    void close() override {
+        if (const auto link = link_.lock()) link->close();
+    }
+    void finish() override {
+        if (const auto link = link_.lock()) link->finish();
+    }
+
+   private:
+    std::weak_ptr<Link> link_;
 };
 
 }  // namespace
@@ -588,4 +617,72 @@ TEST_CASE("remote: a tournament on its socket plays on without the window, which
     REQUIRE(attach.start(guiProgram(), {"--attach", dir.string()}, error));
     attach.closeInput();
     CHECK(attach.wait() == 2);
+}
+
+TEST_CASE("remote: a window whose connection broke connects again, and lists the games played meanwhile") {
+    const ScopedEnv mock_move_ms("FCG_MOCK_MOVE_MS", "15");
+    const auto profile = fs::temp_directory_path() / "fcg-remote-tests-cut";
+    const auto dir     = makeTournament(profile, roundRobin(3, 30), 3);
+
+    // The window reaches the process through links the test can cut; while `away`, it does not get through again.
+    std::shared_ptr<Link> link;
+    bool away       = false;
+    int connections = 0;
+    Harness h;
+    h.run.setReconnect([&](std::string&) -> std::unique_ptr<Link> {
+        if (away) return nullptr;
+        const auto file = local::readControlFile(dir);
+        std::string error;
+        auto made = local::connect(file ? file->endpoint : local::endpointFor(dir), error);
+        if (!made) return nullptr;
+        link = std::shared_ptr<Link>(std::move(made));
+        ++connections;
+        return std::make_unique<SharedLink>(link);
+    });
+    RemoteStart start;
+    start.program  = guiProgram();
+    start.profile  = profile;
+    start.dir      = dir;
+    start.detached = true;
+    REQUIRE(h.run.start(start).empty());
+    REQUIRE(h.waitFor([&] { return h.games.size() >= 2; }, 60s));
+    REQUIRE(connections == 1);
+
+    // The connection breaks: the tournament plays on, three games more, while the window tries to connect again.
+    away = true;
+    link->close();
+    REQUIRE(h.waitFor([&] { return h.run.connecting(); }, 60s));
+    link.reset();  // the window read its end: let go
+    const auto seen    = h.run.tournament()->results().size();
+    const auto on_disk = [&] {
+        try {
+            return tour::TournamentState::open(dir, true)->results().size();
+        } catch (const std::exception&) {
+            return std::size_t{0};
+        }
+    };
+    const auto until = std::chrono::steady_clock::now() + 60s;
+    while (on_disk() < seen + 3 && std::chrono::steady_clock::now() < until)
+        (void)h.waitFor([] { return false; }, 100ms);
+    REQUIRE(on_disk() >= seen + 3);
+
+    // It gets through: its copy catches up with the journal, and its lists with the games played meanwhile.
+    away = false;
+    REQUIRE(h.waitFor(
+        [&] { return connections == 2 && !h.run.connecting() && h.run.tournament()->results().size() >= seen + 3; },
+        60s));
+    CHECK(h.run.state() == Run::State::Running);
+    h.run.stopWhenIdle();
+    REQUIRE(h.waitFor([&] { return h.run.state() == Run::State::Finished; }, 60s));
+    CHECK(h.run.error().empty());
+    REQUIRE(h.waitFor([&] { return !h.run.observer()->loading(); }, 60s));
+    h.pump();
+
+    // Every game once in its list, those played while it was away among them.
+    const auto fresh = tour::TournamentState::open(dir, true);
+    REQUIRE(fresh->results().size() == h.run.tournament()->results().size());
+    std::set<uint64_t> ids;
+    for (const auto& g : h.games) ids.insert(g.game_id);
+    CHECK(ids.size() == h.games.size());
+    CHECK(h.games.size() == fresh->results().size());
 }

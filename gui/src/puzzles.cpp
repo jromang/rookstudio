@@ -13,6 +13,7 @@
 #include "console.hpp"
 #include "i18n.hpp"
 #include "profile_entries.hpp"
+#include "puzzle_stats.hpp"
 #include "storage.hpp"
 
 namespace fcg {
@@ -318,9 +319,18 @@ PuzzleRecord readPuzzleRecord(const fs::path& folder) {
                 r.ms     = j.value("ms", int64_t{0});
                 r.online = j.value("online", false);
                 r.review = j.value("review", false);
-                if (const auto it = j.find("themes"); it != j.end() && it->is_array())
-                    for (const auto& t : *it)
-                        if (t.is_string()) r.themes.push_back(t.get<std::string>());
+                const auto strings = [&](const char* key, std::vector<std::string>& into) {
+                    if (const auto it = j.find(key); it != j.end() && it->is_array())
+                        for (const auto& t : *it)
+                            if (t.is_string()) into.push_back(t.get<std::string>());
+                };
+                strings("themes", r.themes);
+                // The puzzle itself, kept since #155; none in the lines written before.
+                strings("openings", r.openings);
+                strings("moves", r.moves);
+                r.fen    = j.value("fen", "");
+                r.game   = j.value("game", "");
+                r.played = j.value("played", "");
                 if (!r.id.empty()) out.add(r);
             } catch (const std::exception&) {
                 ++wrong;
@@ -355,9 +365,15 @@ PuzzleRecord readPuzzleRecord(const fs::path& folder) {
 void appendPuzzleResult(const fs::path& folder, const PuzzleResult& r) {
     std::error_code ec;
     fs::create_directories(folder, ec);
-    const nlohmann::json line = {{"id", r.id},         {"at", r.at},        {"win", r.win},       {"rating", r.rating},
-                                 {"before", r.before}, {"after", r.after},  {"themes", r.themes}, {"ms", r.ms},
-                                 {"online", r.online}, {"review", r.review}};
+    nlohmann::json line = {{"id", r.id},         {"at", r.at},        {"win", r.win},       {"rating", r.rating},
+                           {"before", r.before}, {"after", r.after},  {"themes", r.themes}, {"ms", r.ms},
+                           {"online", r.online}, {"review", r.review}};
+    // The puzzle itself, for "Your puzzles" (#155): what it has.
+    if (!r.openings.empty()) line["openings"] = r.openings;
+    if (!r.fen.empty()) line["fen"] = r.fen;
+    if (!r.moves.empty()) line["moves"] = r.moves;
+    if (!r.game.empty()) line["game"] = r.game;
+    if (!r.played.empty()) line["played"] = r.played;
     (void)appendJsonLine(folder / "results.jsonl", line);
 }
 
@@ -713,8 +729,11 @@ PuzzleChoice readPuzzleChoice(const fs::path& folder) {
         entries.entry("three_seconds", [&] { out.three_seconds = j->value("three_seconds", out.three_seconds); });
         entries.entry("from", [&] { out.from = j->value("from", out.from); });
         entries.entry("collection", [&] { out.collection = j->value("collection", out.collection); });
+        entries.entry("period", [&] { out.period = j->value("period", out.period); });
+        entries.entry("by", [&] { out.by_opening = j->value("by", std::string("themes")) == "openings"; });
         entries.sayUnread();
     }
+    if (!statsPeriodOf(out.period)) out.period = "30";
     // A way or a clock it does not know (a hand edit, a later version): the default's.
     if (out.how != "series" && out.how != "woodpecker" && !raceKindOf(out.how)) out.how = "series";
     if (out.timed_seconds != 180 && out.timed_seconds != 300) out.timed_seconds = 180;
@@ -739,7 +758,9 @@ bool writePuzzleChoice(const fs::path& folder, const PuzzleChoice& choice) {
          {"timed_seconds", choice.timed_seconds},
          {"three_seconds", choice.three_seconds},
          {"from", choice.from},
-         {"collection", choice.collection}});
+         {"collection", choice.collection},
+         {"period", choice.period},
+         {"by", choice.by_opening ? "openings" : "themes"}});
 }
 
 }  // namespace fcg

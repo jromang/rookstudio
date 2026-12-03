@@ -45,6 +45,7 @@
 #include "lichess_puzzles.hpp"
 #include "mock_engines.hpp"
 #include "noon_clock.hpp"
+#include "puzzle_stats.hpp"
 #include "puzzles.hpp"
 #include "puzzles_page.hpp"
 #include "scripted_server.hpp"
@@ -165,6 +166,14 @@ class FakeApp : public PuzzlesContext {
     }
     void repair(const Fix& fix) override { repairs.push_back(fix); }
 
+    // context::Pieces, context::GamesOnBoard ("Your puzzles", #155)
+    const PieceAtlas& pieces() const override { return atlas_; }
+    void openDatabaseGame(const std::string&, const std::string&, const fs::path&, const std::string&, uint64_t,
+                          int) override {}
+    void openGameOnBoard(ReplayGame g, int at, std::string title) override {
+        opened.push_back({std::move(g), at, std::move(title)});
+    }
+
     // What the module was told, and what the test sets.
     int frame_ = 0;
     std::vector<std::string> toasts;
@@ -186,8 +195,15 @@ class FakeApp : public PuzzlesContext {
     bool live_game = false;
     std::map<std::string, std::chrono::milliseconds> pauses;
     std::vector<Fix> repairs;
+    struct Opened {
+        ReplayGame game;
+        int ply = 0;
+        std::string title;
+    };
+    std::vector<Opened> opened;  // games opened on the Board
 
    private:
+    PieceAtlas atlas_;  // no textures: the boards are drawn without pieces
     fs::path profile_;
     JobGroup jobs_;
     fcg::test::NoonClock clock_;
@@ -336,9 +352,12 @@ std::string rawFrame(std::string_view text) {
 std::string database(const std::vector<study::Puzzle>& all) {
     std::string text =
         "PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate\n";
-    for (const auto& p : all)
-        text += fmt::format("{},{},{} {},{},{},{},{},fork short,{},,\n", p.id, p.fen, p.moves[0], p.moves[1], p.rating,
-                            p.deviation, p.popularity, 500, p.gameUrl());
+    for (const auto& p : all) {
+        std::string openings;
+        for (const auto& o : p.openings) openings += (openings.empty() ? "" : " ") + o;
+        text += fmt::format("{},{},{} {},{},{},{},{},fork short,{},{},\n", p.id, p.fen, p.moves[0], p.moves[1],
+                            p.rating, p.deviation, p.popularity, 500, p.gameUrl(), openings);
+    }
     return rawFrame(text);
 }
 
@@ -1384,4 +1403,190 @@ TEST_CASE("puzzles page: Lichess in trouble or its pause offer Try again, queued
     CHECK(sent() == 3);
     CHECK_FALSE(page.onlineNotice());
     CHECK(app.repairs.empty());
+}
+
+TEST_CASE(
+    "puzzles page: Your puzzles from the results kept, its period and its lists, a theme chosen and kept (#155)") {
+    ScratchDir profile("puzzles-dashboard");
+    FakeApp app(profile);
+    const auto folder  = profile / "puzzles";
+    const int64_t now  = app.now();  // noon: the training day began at 4 this morning
+    const auto puzzles = madePuzzles(1, 155);
+    const auto answer  = [&](std::string id, int64_t at, bool win, std::vector<std::string> themes) {
+        PuzzleResult r;
+        r.id     = std::move(id);
+        r.at     = at;
+        r.win    = win;
+        r.rating = 1500;
+        r.themes = std::move(themes);
+        r.ms     = 30000;
+        r.before = 1500;
+        r.after  = 1500 + (win ? 5 : -5);
+        r.fen    = puzzles[0].fen;
+        r.moves  = puzzles[0].moves;
+        r.game   = puzzles[0].game;
+        appendPuzzleResult(folder, r);
+    };
+    for (int i = 0; i < 10; ++i) answer(fmt::format("f{}", i), now - i * 3600, i != 0, {"fork", "short"});  // 9 of 10
+    for (int i = 0; i < 8; ++i) answer(fmt::format("p{}", i), now - 2 * 86400 - i, i < 2, {"pin"});         // 2 of 8
+    answer("old", now - 60 * 86400, true, {"skewer"});  // in 90 days, not in 30
+    PuzzlesPage page(app);
+    Frames frames;
+    page.poll();
+    frames.draw(app, [&] { page.drawPart(); });
+
+    auto& dashboard    = page.dashboard();
+    const auto& record = page.puzzleRecord();
+    CHECK(dashboard.period() == StatsPeriod::Month);  // the one shown first
+    const auto& month = dashboard.stats(record);
+    CHECK(month.played == 18);
+    CHECK(month.won == 11);
+    CHECK(month.performance);
+    const auto ranked = rankLines(month.themes, 1500, true);
+    REQUIRE(ranked.work.size() == 1);
+    CHECK(ranked.work[0].key == "pin");
+    REQUIRE(ranked.strong.size() == 1);
+    CHECK(ranked.strong[0].key == "fork");  // "short" says no motif
+    CHECK(dashboard.weakestTheme(record, 1500) == "pin");
+    CHECK(has(commands(page), "Puzzles: your figures"));
+    dashboard.setPeriod(StatsPeriod::Quarter);
+    CHECK(dashboard.stats(record).played == 19);
+    dashboard.setPeriod(StatsPeriod::Today);
+    CHECK(dashboard.stats(record).played == 9);  // the one answered at 3 this morning belongs to yesterday
+
+    // A theme of a list chosen: the next series', the block's difficulty and way kept; the card's choices kept too.
+    page.dashboardAsked({.choose = "pin"});
+    CHECK(app.enter_puzzles);
+    dashboard.setByOpening(true);
+    frames.draw(app, [&] { page.drawPart(); });
+    const auto kept = readPuzzleChoice(folder);
+    CHECK(kept.theme == "pin");
+    CHECK(kept.period == "today");
+    CHECK(kept.by_opening);
+    PuzzlesPage again(app);
+    again.poll();
+    CHECK(again.dashboard().period() == StatsPeriod::Today);
+    CHECK(again.dashboard().byOpening());
+
+    // Every part of the card drawn, as its focus word opens it: the table, the history, its last miss shown.
+    FocusWords words("puzzles-dashboard=30,table,history,open");
+    page.addFocusWords(words, "puzzles-dashboard=30,table,history,open");
+    REQUIRE(words.applied());
+    CHECK(app.training_part == TrainingPart::Puzzles);
+    CHECK(dashboard.period() == StatsPeriod::Month);
+    frames.draw(app, [&] { page.drawPart(); });
+    CHECK(dashboard.puzzleOf(record, 0));  // f0, missed at noon: its puzzle kept with it
+}
+
+TEST_CASE("puzzles page: a puzzle of Your puzzles played again without counting, or opened on the Board (#155)") {
+    ScratchDir profile("puzzles-dashboard-replay");
+    FakeApp app(profile);
+    const auto puzzle = madePuzzles(1, 156)[0];
+    PuzzlesPage page(app);
+    page.poll();
+    // Not while the user plays a live game.
+    app.live_game = true;
+    page.dashboardAsked({.replay = puzzle});
+    CHECK_FALSE(page.onBoard());
+    app.live_game = false;
+    page.dashboardAsked({.replay = puzzle});
+    REQUIRE(page.onBoard());
+    const auto* run = page.series();
+    REQUIRE(run);
+    CHECK(run->practice);
+    CHECK(run->replay);
+    page.sessionMove(moveAt(app, puzzle.moves[1]));
+    CHECK(run->phase == PuzzleRun::Phase::Right);
+    Frames frames;
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);  // none left: back to the Training page
+    CHECK_FALSE(page.onBoard());
+    REQUIRE_FALSE(app.given_back.empty());
+    CHECK(app.given_back.back().second);
+    CHECK(page.puzzleRecord().results.empty());  // nothing counted
+    CHECK_FALSE(fs::exists(profile / "puzzles" / "results.jsonl"));
+
+    // Opened on the Board after the opponent's move, the solution after it, the engine on.
+    page.dashboardAsked({.analyse = puzzle});
+    REQUIRE(app.opened.size() == 1);
+    CHECK(app.opened[0].ply == 1);
+    CHECK(app.opened[0].game.moves.size() == puzzle.moves.size());
+    CHECK(app.analysing);
+}
+
+TEST_CASE(
+    "puzzles page: the answers from before found once in the database, their openings and positions kept (#155)") {
+    ScratchDir profile("puzzles-dashboard-past");
+    ScratchDir files("puzzles-dashboard-past-files");
+    auto all = madePuzzles(12, 157);
+    for (int i = 0; i < 3; ++i)
+        all[static_cast<std::size_t>(i)].openings = {"Italian_Game", "Italian_Game_Two_Knights"};
+    const auto file = files / "lichess_db_puzzle.csv.zst";
+    std::ofstream(file, std::ios::binary) << database(all);
+    FakeApp app(profile);
+    const int64_t now = app.now();
+    // Answers written before results kept their puzzle: an id and its themes, no position; one the database lacks.
+    for (std::size_t i = 0; i < 6; ++i) {
+        PuzzleResult r;
+        r.id     = all[i].id;
+        r.at     = now - static_cast<int64_t>(i);
+        r.win    = i % 2 == 0;
+        r.rating = all[i].rating;
+        r.themes = {"fork"};
+        appendPuzzleResult(profile / "puzzles", r);
+    }
+    PuzzleResult gone;
+    gone.id     = "zzzzz";
+    gone.at     = now;
+    gone.rating = 1500;
+    gone.themes = {"pin"};
+    appendPuzzleResult(profile / "puzzles", gone);
+    PuzzlesPage page(app);
+    page.startOffline(file.string());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return page.storeState().ready;
+        },
+        60s));
+    Frames frames;
+    auto& dashboard = page.dashboard();
+    frames.draw(app, [&] { page.drawPart(); });
+    CHECK_FALSE(dashboard.searching());  // by theme, the history folded: nothing needed yet
+    dashboard.setByOpening(true);
+    frames.draw(app, [&] { page.drawPart(); });
+    CHECK(dashboard.searching());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return !dashboard.searching();
+        },
+        60s));
+    const auto& past = dashboard.past();
+    CHECK(past.size() == 7);
+    CHECK(past.at(all[0].id).openings == all[0].openings);
+    CHECK(past.at(all[4].id).fen == all[4].fen);
+    CHECK(past.at(all[4].id).moves == all[4].moves);
+    CHECK(past.at("zzzzz") == PastPuzzle{});  // not in it: not looked for again
+    CHECK(readPastPuzzles(profile / "puzzles") == past);
+    const auto& record = page.puzzleRecord();
+    const auto& s      = dashboard.stats(record);
+    REQUIRE_FALSE(s.openings.empty());
+    CHECK(s.openings[0].key == "Italian_Game");
+    CHECK(s.openings[0].tried == 3);
+    CHECK(s.without_opening == 4);
+    CHECK(dashboard.puzzleOf(record, 4));
+    CHECK_FALSE(dashboard.puzzleOf(record, 6));
+
+    // Another session: nothing left to look for.
+    frames.draw(app, [&] { page.drawPart(); });  // the choice saved: by opening
+    PuzzlesPage again(app);
+    REQUIRE(waitUntil(
+        [&] {
+            again.poll();
+            return again.storeState().ready;
+        },
+        60s));
+    frames.draw(app, [&] { again.drawPart(); });
+    CHECK(again.dashboard().byOpening());
+    CHECK_FALSE(again.dashboard().searching());
 }

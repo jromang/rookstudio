@@ -141,6 +141,7 @@ const std::vector<const char*>& allTopics() {
                                               DayReview,
                                               Puzzles,
                                               PuzzlesOnline,
+                                              YourPuzzles,
                                               Mistakes,
                                               GuessMoves,
                                               Endgames,

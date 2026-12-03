@@ -142,6 +142,13 @@ struct PuzzleResult {
     int64_t ms                                 = 0;
     bool online                                = false;  // a puzzle of a Lichess batch: its result goes to Lichess
     bool review                                = false;  // a missed puzzle asked again by the day's review: no rating
+    // The puzzle itself, so that "Your puzzles" shows it again (#155): its opening tags (the family first), its
+    // position and moves, its game. Results written before kept none of them.
+    std::vector<std::string> openings;
+    std::string fen;
+    std::vector<std::string> moves;
+    std::string game;
+    std::string played;  // missed: the move played instead (UCI), empty after a hint or "I don't know"
     bool operator==(const PuzzleResult&) const = default;
 };
 
@@ -254,6 +261,9 @@ struct PuzzleChoice {
     int three_seconds                          = 0;
     std::string from                           = "offline";
     std::string collection;
+    // "Your puzzles" (#155): its period (statsPeriodKey()), by opening rather than by theme.
+    std::string period                         = "30";
+    bool by_opening                            = false;
     bool operator==(const PuzzleChoice&) const = default;
 };
 [[nodiscard]] PuzzleChoice readPuzzleChoice(const std::filesystem::path& folder);
@@ -282,6 +292,7 @@ struct PuzzleRun {
     std::size_t solution_shown = 0;      // the solution's moves on the board, a move at a time
     bool again                 = false;  // a review's puzzle asked again in the series
     bool practice              = false;  // "Review them now": the missed puzzles again, nothing graded
+    bool replay                = false;  // a puzzle of "Your puzzles" played again (#155): its end, the Training page
     std::string played;                  // the wrong move, in SAN
     chess::Move played_move{};
     std::chrono::steady_clock::time_point started, asked, answered, reply_at;

@@ -350,6 +350,12 @@ TEST_CASE("puzzles: the user's puzzles kept in the profile, missed ones as cards
     PuzzleResult won{all[0].id, now, true, all[0].rating, 1500, 1620, {"fork", "short"}, 9000, false, false};
     PuzzleResult missed{all[1].id, now + 20, false, all[1].rating, 1620, 1580, {"pin", "short"}, 30000, true, false};
     PuzzleResult again{all[1].id, now + 86400, true, all[1].rating, 0, 0, {"pin", "short"}, 5000, false, true};
+    // The puzzle itself, kept since #155, with the move played instead of the solution.
+    missed.openings = {"Sicilian_Defense", "Sicilian_Defense_Najdorf_Variation"};
+    missed.fen      = all[1].fen;
+    missed.moves    = all[1].moves;
+    missed.game     = all[1].game;
+    missed.played   = "e2e4";
     for (const auto& r : {won, missed, again}) appendPuzzleResult(folder, r);
     PuzzleRating rating  = startingRating(std::nullopt);
     rating.glicko.rating = 1580;
@@ -467,15 +473,17 @@ TEST_CASE("puzzles: the page's choice kept in the profile, a value of the wrong 
     for (const auto& choice :
          {PuzzleChoice{.theme = "fork", .difficulty = PuzzleDifficulty::Range, .low = 1725, .high = 2000},
           PuzzleChoice{.theme = "opening:Sicilian_Defense", .difficulty = PuzzleDifficulty::Hardest},
-          PuzzleChoice{.difficulty = PuzzleDifficulty::Easiest, .low = 400, .high = 3000}}) {
+          PuzzleChoice{.difficulty = PuzzleDifficulty::Easiest, .low = 400, .high = 3000},
+          PuzzleChoice{.period = "7", .by_opening = true}}) {
         REQUIRE(writePuzzleChoice(folder, choice));
         CHECK(readPuzzleChoice(folder) == choice);
     }
     // A hand edit: a bound out of the scale, the bounds crossed, a difficulty of another version.
     std::ofstream(folder / "choice.json", std::ios::binary)
-        << R"({"theme": "pin", "difficulty": "impossible", "low": 2990, "high": 100})";
+        << R"({"theme": "pin", "difficulty": "impossible", "low": 2990, "high": 100, "period": "365"})";
     const auto edited = readPuzzleChoice(folder);
     CHECK(edited.theme == "pin");
+    CHECK(edited.period == "30");  // a period it does not offer
     CHECK(edited.difficulty == PuzzleDifficulty::Normal);
     CHECK(edited.low == 2950);
     CHECK(edited.high == 3000);

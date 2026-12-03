@@ -197,7 +197,8 @@ PuzzlesPage::PuzzlesPage(PuzzlesContext& app)
     : app_(app),
       retries_([this](const std::string& host) { return app_.pausedFor(host); },
                [this](Retry what) { askAgain(what); }),
-      offline_puzzles_(std::make_unique<OfflinePuzzles>(app.jobs(), app.profileDir() / "lichess-puzzles")) {}
+      offline_puzzles_(std::make_unique<OfflinePuzzles>(app.jobs(), app.profileDir() / "lichess-puzzles")),
+      dashboard_(app, app.profileDir() / "puzzles") {}
 
 PuzzlesPage::~PuzzlesPage() {
     // The puzzles by rating still counted: their tasks end in a moment, kept until then rather than waited for here.
@@ -340,7 +341,8 @@ void PuzzlesPage::sendOnlineResults() {
 
 void PuzzlesPage::poll() {
     loadChoice();
-    pollChecking();  // an answer the engine judges (#128)
+    pollChecking();     // an answer the engine judges (#128)
+    dashboard_.poll();  // the past puzzles found in the database (#155)
     // A race's clock (#128): it runs while a puzzle is asked, whatever page shows; a live game stops it (fair play).
     if (puzzle_ && puzzle_->race && !puzzle_->practice && !puzzle_->race->over() &&
         (puzzle_->phase == PuzzlePhase::Asking || puzzle_->phase == PuzzlePhase::Reply)) {
@@ -544,6 +546,22 @@ bool PuzzlesPage::startTheme(const std::string& theme) {
 void PuzzlesPage::addCommands(const PaletteAdd& add, const std::string& training_view) {
     loadChoice();
     add(TR("Puzzles"), training_view, [this] { app_.showTrainingPage(TrainingPart::Puzzles); });
+    // "Your puzzles" (#155): its card, and a series of the theme the furthest under the rating.
+    add(TR("Puzzles: your figures"), TR("Training"), [this] {
+        app_.showTrainingPage(TrainingPart::Puzzles);
+        dashboard_.focus();
+    });
+    if (const auto store = offline_puzzles_ ? offline_puzzles_->store() : nullptr; store && puzzleLock().empty()) {
+        const auto rating = static_cast<int>(std::lround(puzzleRating().glicko.rating));
+        if (const auto weakest = dashboard_.weakestTheme(puzzleRecord(), rating); weakest && store->themeList(*weakest))
+            add(trf("Puzzles: your weakest theme, {}", puzzleThemeName(*weakest)), TR("Training"),
+                [this, key = *weakest] {
+                    puzzles_online_  = false;
+                    from_collection_ = false;
+                    puzzles_theme_   = key;
+                    startPuzzles();
+                });
+    }
     if (offline_puzzles_) {
         const auto store = offline_puzzles_->store();
         // A range typed ("puzzles fork 1400-1600", #121): a series of each theme in it, at once.
@@ -680,6 +698,36 @@ void PuzzlesPage::addFocusWords(FocusWords& words, const std::string& w) {
         const auto kind = raceKindOf(spec).value_or(RaceKind::Timed);
         beginRace(fcg::startRace({kind, seconds}).rules);
     });
+    words.on({"puzzles-dashboard", "puzzles-dashboard=*"}, [&] {
+        // puzzles-dashboard[=WHAT,…]: the Puzzles part's "Your puzzles" (#155); WHAT a period (today, 7, 30, 90, all),
+        // openings, table, history, or open (the history, its latest puzzle missed shown).
+        loadChoice();
+        app_.showTrainingPage(TrainingPart::Puzzles);
+        dashboard_.focus();
+        std::string_view rest = w.size() > 18 ? std::string_view(w).substr(18) : std::string_view();
+        while (!rest.empty()) {
+            const auto comma = rest.find(',');
+            const auto item  = rest.substr(0, comma);
+            rest             = comma == std::string_view::npos ? std::string_view() : rest.substr(comma + 1);
+            if (const auto period = statsPeriodOf(item)) {
+                dashboard_.setPeriod(*period);
+            } else if (item == "openings") {
+                dashboard_.setByOpening(true);
+            } else if (item == "table") {
+                dashboard_.showTable(true);
+            } else if (item == "history" || item == "open") {
+                dashboard_.showHistory(true);
+                if (item == "open") {
+                    const auto& record = puzzleRecord();
+                    for (const auto i : dashboard_.stats(record).history)
+                        if (!record.results[i].win) {
+                            dashboard_.openPuzzle(i);
+                            break;
+                        }
+                }
+            }
+        }
+    });
     words.on({"puzzles-series", "puzzles-series=*"}, [&] {
         // puzzles-series[=THEME]: a series of the offline puzzles at once, of THEME (a Lichess key) or any.
         loadChoice();
@@ -705,6 +753,8 @@ void PuzzlesPage::loadChoice() {
     three_seconds_      = choice_saved_.three_seconds;
     from_collection_    = choice_saved_.from == "collection";
     collection_         = choice_saved_.collection;
+    dashboard_.setPeriod(statsPeriodOf(choice_saved_.period).value_or(StatsPeriod::Month));
+    dashboard_.setByOpening(choice_saved_.by_opening);
 }
 
 PuzzleChoice PuzzlesPage::choice() const {
@@ -716,7 +766,9 @@ PuzzleChoice PuzzlesPage::choice() const {
             .timed_seconds = timed_seconds_,
             .three_seconds = three_seconds_,
             .from          = from_collection_ ? "collection" : "offline",
-            .collection    = collection_};
+            .collection    = collection_,
+            .period        = statsPeriodKey(dashboard_.period()),
+            .by_opening    = dashboard_.byOpening()};
 }
 
 void PuzzlesPage::saveChoice() {
@@ -1014,6 +1066,12 @@ void PuzzlesPage::puzzleGrade(bool win) {
     result.rating = puzzle.rating;
     result.themes = puzzle.themes;
     result.ms     = static_cast<int64_t>(std::min(p.seconds, 600.0) * 1000);
+    // The puzzle itself, for "Your puzzles" (#155), with the move played when it was missed.
+    result.openings = puzzle.openings;
+    result.fen      = puzzle.fen;
+    result.moves    = puzzle.moves;
+    result.game     = puzzle.game;
+    if (!win && !p.played.empty()) result.played = chess::uci::moveToUci(p.played_move);
     switch (p.source) {
         case PuzzleRun::Source::Offline: {
             const auto before = puzzleRating();
@@ -1116,6 +1174,7 @@ void PuzzlesPage::puzzleNext() {
 
 void PuzzlesPage::endOfQueue() {
     auto& p = *puzzle_;
+    if (p.replay) return closePuzzles(true);  // a puzzle of "Your puzzles" played again: back to its card (#155)
     if (!p.race || p.practice || p.race->over()) return finishPuzzles(false);
     p.race->end = RaceState::End::NoPuzzle;
     raceFinish();
@@ -2992,7 +3051,48 @@ void PuzzlesPage::drawPart() {
         drawPuzzleStoreCard();
     }
     ImGui::Dummy(ImVec2(0, px(4)));
-    drawPuzzleThemes();
+    const auto& record = puzzleRecord();
+    dashboardAsked(dashboard_.draw({.record    = &record,
+                                    .rating    = static_cast<int>(std::lround(puzzleRating().glicko.rating)),
+                                    .to_review = reviewCount().due,
+                                    .store     = offline_puzzles_ ? offline_puzzles_->store() : nullptr,
+                                    .chosen    = puzzles_online_ || from_collection_ ? std::string() : puzzles_theme_,
+                                    .lock      = puzzleLock()}));
+    if (!ImGui::IsAnyItemActive()) saveChoice();  // its period and its ranking by opening kept
+}
+
+void PuzzlesPage::dashboardAsked(const PuzzleDashboard::Asked& asked) {
+    if (!asked.choose.empty()) {
+        // The theme for the next series, in the block above: its difficulty and its way kept (#155, point 6).
+        if (offline_puzzles_ && offline_puzzles_->store()) puzzles_online_ = false;
+        from_collection_ = false;
+        puzzles_theme_   = asked.choose;
+        app_.setEnterStartsPuzzles(true);
+    }
+    if (asked.replay) replayPuzzle(*asked.replay);
+    if (asked.analyse) analysePuzzle(*asked.analyse);
+    if (asked.review) app_.showTrainingPage(TrainingPart::Today);
+}
+
+void PuzzlesPage::replayPuzzle(const study::Puzzle& puzzle) {
+    if (!puzzleLock().empty() || !app_.sessionLock().empty() || puzzle_) return;
+    // Played again as the missed ones of a series' end are: nothing graded, and its end back to the Training page.
+    auto run      = std::make_unique<PuzzleRun>();
+    run->source   = PuzzleRun::Source::Offline;
+    run->title    = trf("{}, played again", mainTheme(puzzle.themes, TR("A puzzle")));
+    run->puzzles  = {puzzle};
+    run->practice = true;
+    run->replay   = true;
+    startPuzzleRun(std::move(run));
+}
+
+void PuzzlesPage::analysePuzzle(const study::Puzzle& puzzle) {
+    const auto play = puzzlePlay(puzzle);
+    if (!play) return;
+    // Its position after the opponent's move, the solution after it, on the Board with the engine.
+    app_.openGameOnBoard(gameOf(*play, play->solution.size()), play->exercise() ? 0 : 1,
+                         trf("Puzzle {} · {}", puzzle.rating, mainTheme(puzzle.themes, TR("A puzzle"))));
+    app_.analyse(true);
 }
 
 void PuzzlesPage::drawChooser(bool& enter) {
@@ -3838,37 +3938,6 @@ void PuzzlesPage::drawPuzzleStoreCard() {
     tip(TR("lichess_db_puzzle.csv.zst, from database.lichess.org: read from the disk, nothing is downloaded."));
     ImGui::TextDisabled("%s", TR("What leaves the machine: the request for the file to database.lichess.org, its size "
                                  "said before. Then nothing."));
-}
-
-void PuzzlesPage::drawPuzzleThemes() {
-    const auto& r = puzzleRecord();
-    const ui::Card card("##puzzle_results");
-    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
-    ImGui::TextUnformatted(TR("Your results by theme"));
-    ImGui::PopFont();
-    if (r.themes.empty()) {
-        ImGui::TextDisabled("%s", TR("None yet: each puzzle answered counts for its themes."));
-        return;
-    }
-    std::vector<std::pair<std::string, ThemeResults>> rows(r.themes.begin(), r.themes.end());
-    std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) { return a.second.tried > b.second.tried; });
-    if (ImGui::BeginTable("##puzzle_theme_table", 3, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_RowBg)) {
-        ImGui::TableSetupColumn(TR("Theme"));
-        ImGui::TableSetupColumn(TR("Puzzles"), ImGuiTableColumnFlags_WidthFixed, px(90));
-        ImGui::TableSetupColumn(TR("Right at the first try"), ImGuiTableColumnFlags_WidthFixed, px(170));
-        ImGui::TableHeadersRow();
-        for (std::size_t i = 0; i < rows.size() && i < 16; ++i) {
-            const auto& [key, t] = rows[i];
-            ImGui::TableNextRow();
-            ImGui::TableNextColumn();
-            ImGui::TextUnformatted(puzzleThemeName(key).c_str());
-            ImGui::TableNextColumn();
-            ImGui::TextUnformatted(ui::exactCount(static_cast<uint64_t>(t.tried)).c_str());
-            ImGui::TableNextColumn();
-            ImGui::TextUnformatted(fmt::format("{} %", t.tried ? 100 * t.won / t.tried : 0).c_str());
-        }
-        ImGui::EndTable();
-    }
 }
 
 }  // namespace fcg

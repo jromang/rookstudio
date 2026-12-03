@@ -30,6 +30,7 @@
 #include "focus_words.hpp"
 #include "lichess_evals.hpp"
 #include "lichess_puzzles.hpp"
+#include "puzzle_dashboard.hpp"
 #include "puzzles.hpp"
 #include "repairs.hpp"
 #include "review_queue.hpp"
@@ -121,6 +122,10 @@ class PuzzlesPage final : public TrainingKind {
     [[nodiscard]] std::shared_ptr<const study::PuzzleStore> store() const { return offline_puzzles_->store(); }
     [[nodiscard]] PuzzleRating puzzleRating();  // the user's, or where it would start
     [[nodiscard]] PuzzleRecord& puzzleRecord();
+    // "Your puzzles", the part's last card (#155); what it asked for, done here (a theme chosen, a puzzle played again
+    // or opened on the Board, the day's review): as a click on it does (the tests).
+    [[nodiscard]] PuzzleDashboard& dashboard() noexcept { return dashboard_; }
+    void dashboardAsked(const PuzzleDashboard::Asked& asked);
     // A range chosen offline (#121): how many of its puzzles of the theme chosen were never seen; none while they are
     // counted, or when no range is chosen or the database is not there.
     [[nodiscard]] std::optional<std::size_t> rangeLeft();
@@ -222,7 +227,8 @@ class PuzzlesPage final : public TrainingKind {
     // The Training page.
     void drawPuzzleStoreCard();
     void drawOnlinePuzzles(bool& enter);
-    void drawPuzzleThemes();  // the results by theme
+    void replayPuzzle(const study::Puzzle& puzzle);
+    void analysePuzzle(const study::Puzzle& puzzle);
     // Online (lichess_puzzles.hpp): the batch kept in the profile, its requests one at a time.
     lichess::OnlineBatch* onlineBatch();  // read from the profile once; null when none
     void saveOnlineBatch();
@@ -235,6 +241,7 @@ class PuzzlesPage final : public TrainingKind {
     OwnRetries retries_;
     // Lichess's database offline, in the profile.
     std::unique_ptr<OfflinePuzzles> offline_puzzles_;
+    PuzzleDashboard dashboard_;          // "Your puzzles", the part's last card (#155)
     std::string offline_puzzles_error_;  // why the last preparation stopped
     NetFailure offline_puzzles_failure_;  // the download's or the file's failure it says (#141), the file beside it
     std::string offline_puzzles_note_;   // what Update found

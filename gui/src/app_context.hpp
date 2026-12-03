@@ -294,9 +294,17 @@ class Engines {
     virtual void showEngineCard(std::optional<int> engine, bool alone) = 0;
 };
 
+// The pieces the boards are drawn with: a page that draws a small board of its own (#155).
+class Pieces {
+   public:
+    virtual ~Pieces() = default;
+
+    [[nodiscard]] virtual const PieceAtlas& pieces() const = 0;
+};
+
 // The Board, taken by a game played elsewhere and followed move by move (the Lichess bot's, #85), and how it writes and
 // draws a game.
-class LiveBoard {
+class LiveBoard : public virtual Pieces {
    public:
     virtual ~LiveBoard() = default;
 
@@ -310,10 +318,8 @@ class LiveBoard {
     // The Board page, in a view that holds the Board (the study's, when the view shown holds none), without a way back
     // to the page before.
     virtual void showLiveBoard() = 0;
-    // A move in SAN as the Board writes it (in the Chess space, its pieces' letters in the reader's language); the
-    // pieces the boards are drawn with.
+    // A move in SAN as the Board writes it (in the Chess space, its pieces' letters in the reader's language).
     [[nodiscard]] virtual std::string boardSan(std::string san) const = 0;
-    [[nodiscard]] virtual const PieceAtlas& pieces() const            = 0;
 };
 
 // The Lichess tokens given up (one replaced by another, one RookStudio received for an account it refuses): revoked in
@@ -782,7 +788,9 @@ class PuzzlesContext : public virtual context::Program,
                        public virtual context::LinkedAccount,
                        public virtual context::Account,
                        public virtual context::FairPlay,
-                       public virtual context::Repairs {};
+                       public virtual context::Repairs,
+                       public virtual context::Pieces,
+                       public virtual context::GamesOnBoard {};
 
 // What the collections of exercises ask of the program (collections_page.hpp, #128).
 class CollectionsContext : public virtual context::Program,

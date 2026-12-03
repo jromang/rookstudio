@@ -2409,7 +2409,7 @@ ripassano da soli.
 lo stesso fa Ctrl+K *Ripassa tutto*.
 
 ### Problemi
-<!-- en: puzzles c291a5f8 -->
+<!-- en: puzzles fe4c2540 -->
 
 Lichess pubblica ogni mese i suoi problemi come database (database.lichess.org, CC0): 6.193.530 problemi a novembre
 2026, ciascuno con il suo rating, i suoi temi e, prima della mossa 20, la sua apertura. RookStudio lo conserva sul tuo
@@ -2467,8 +2467,8 @@ ripropone senza contare, *Torna alla pagina Allenamento* esce.
 **Il tuo rating** è proprio di RookStudio, calcolato con Glicko-2 come Lichess calcola i rating dei suoi problemi: un
 problema risolto al primo tentativo, senza suggerimenti, è vinto contro il rating del problema. Parte dal tuo rating dei
 problemi di Lichess quando il tuo account è collegato, altrimenti da 1500, e si muove in fretta finché è nuovo; i
-risultati dei problemi offline non possono tornare a Lichess. *I tuoi risultati per tema* (la parte Problemi) conta i
-problemi di ogni tema e quanto spesso li hai risolti al primo tentativo.
+risultati dei problemi offline non possono tornare a Lichess. *I tuoi problemi*, l'ultima scheda della parte Problemi,
+dice come te la cavi in un periodo (vedi [I tuoi problemi](#i-tuoi-problemi)).
 
 Un problema che sbagli diventa una scheda del ripasso del giorno: torna domani, poi a intervalli sempre più lunghi ogni
 volta che lo risolvi; sbagliato di nuovo, più avanti nella stessa serie, poi il giorno dopo. Tutto viene conservato
@@ -2495,6 +2495,45 @@ Quando Lichess non può accettare le risposte, restano sul disco, con l'indicazi
 un minuto dopo; il token rifiutato, inviate una volta collegato di nuovo l'account. *Riprova ora* non aspetta. Cosa
 esce dalla macchina: il lotto richiesto (il suo tema o la sua apertura, la sua difficoltà), poi l'id di ogni problema
 con giusto o sbagliato, classificato o no.
+
+### I tuoi problemi
+<!-- en: your-puzzles ccf626dc -->
+
+L'ultima scheda della parte Problemi dice come te la cavi con i problemi, dalle tue risposte conservate nel profilo,
+calcolato sul tuo computer: nulla ne esce.
+
+- **Il periodo**: *Oggi* (dalle 4 del mattino, quando comincia la giornata di allenamento), *7 giorni*, *30 giorni*, *90
+  giorni* o *Tutto*; prima 30 giorni, e la tua scelta resta.
+- **I numeri**: i problemi giocati; la parte giusta al primo tentativo; la performance, il rating al quale quelle
+  risposte erano attese contro i rating dei problemi, come la performance di un torneo, detta rispetto al tuo rating
+  (nessuna sotto i 5 problemi; tutto giusto o tutto sbagliato, 400 sopra il più difficile o sotto il più facile); il tuo
+  rating, la sua variazione e la sua curva nel periodo; i problemi del ripasso del giorno, che un clic apre.
+- **Da allenare, punti di forza**: i temi con 5 problemi o più nel periodo, classificati per performance. Sotto il tuo
+  rating, il più basso prima, sono da allenare; sopra, il più alto prima, sono i tuoi punti di forza; cinque per parte.
+  Ogni barra va dal tuo rating, la linea di mezzo, alla performance del tema, 300 punti alle estremità. I temi che
+  dicono la lunghezza di un problema, la sua valutazione o la sua origine (*Problema breve*, *Schiacciante*, *Partite di
+  maestri*…) non sono classificati. Un clic su un tema lo sceglie nel blocco sopra per la tua prossima serie, con la sua
+  difficoltà e il suo modo; Invio la avvia. *Per apertura* classifica allo stesso modo le famiglie di aperture; un
+  problema preso dopo la 20ª mossa non ne ha.
+- **Tutti i temi**: ogni tema del periodo in una tabella, ordinata con un clic su una colonna; in grigio, quelli con
+  meno di 5 problemi.
+- **I problemi del periodo**: i più recenti prima, *Solo sbagliati* se vuoi, 50 alla volta. Un clic su uno mostra la sua
+  posizione, la tua mossa in arancione quando l'hai sbagliato, la soluzione in verde. *Rigiocalo, senza contare* (Invio
+  sulla riga mostrata) lo ripropone sulla Scacchiera, senza toccare il tuo rating né questi numeri; *Analizza qui* lo
+  apre sulla Scacchiera con il motore; *La partita su lichess.org* apre la partita da cui viene.
+
+Cosa conta: i problemi di una serie offline e dei lotti Lichess risolti qui, giusti al primo tentativo senza
+suggerimenti, come li conta il tuo rating. Il ripasso del giorno ripropone problemi già visti, e le corse, i cicli
+Woodpecker e le collezioni hanno numeri propri: nessuno di loro è in questa scheda.
+
+Ogni risposta ora conserva il suo problema (la posizione, le mosse, l'apertura). Quelle conservate prima, che non lo
+hanno, ritrovano il loro una volta nel database, in background, quando la scheda ne ha bisogno (per apertura, o nella
+lista dei problemi del periodo): una riga lo dice man mano, *Annulla* la ferma. Senza il database sul disco restano
+senza apertura né posizione. Quanto trovato è conservato nel file `puzzles/past.json` del profilo.
+
+*La tua dashboard su lichess.org*, quando il tuo account è collegato, apre la pagina di Lichess nel tuo browser, per i
+problemi risolti là; RookStudio non invia nulla. In Ctrl+K, *Problemi: i tuoi numeri* mostra la scheda, e *Problemi: il
+tuo tema più debole* avvia una serie del tema più lontano sotto il tuo rating.
 
 ### Corse
 <!-- en: races 5ed5a248 -->

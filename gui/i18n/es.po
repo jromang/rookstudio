@@ -198,6 +198,9 @@ msgid_plural "+{} new games"
 msgstr[0] "+{} partida nueva"
 msgstr[1] "+{} partidas nuevas"
 
+msgid "+{} over your rating"
+msgstr "+{} por encima de tu rating"
+
 msgid "+{} point"
 msgid_plural "+{} points"
 msgstr[0] "+{} punto"
@@ -313,6 +316,9 @@ msgstr "200k nodos"
 msgid "3. On lichess.org, the analysis board offers “{}” in its engine menu."
 msgstr "3. En lichess.org, el tablero de análisis ofrece «{}» en su menú de motores."
 
+msgid "30 days"
+msgstr "30 días"
+
 msgid "3D board"
 msgstr "Tablero 3D"
 
@@ -321,6 +327,12 @@ msgstr "50 jugadas {}/100"
 
 msgid "50-move rule"
 msgstr "regla de las 50 jugadas"
+
+msgid "7 days"
+msgstr "7 días"
+
+msgid "90 days"
+msgstr "90 días"
 
 msgid "95 % interval"
 msgstr "intervalo del 95 %"
@@ -426,6 +438,9 @@ msgstr "Un clic pide a Lichess sus partidas del último año y su perfil públic
 msgid "A click asks Lichess's explorer for this position, as the Tree tab does: the position and its filters only."
 msgstr "Un clic pide esta posición al explorador de Lichess, como hace la pestaña Árbol: solo la posición y sus filtros."
 
+msgid "A click chooses it for the next series, in the block above."
+msgstr "Un clic lo elige para la próxima serie, en el bloque de arriba."
+
 msgid "A click chooses the game; a double click follows it on the board."
 msgstr "Un clic elige la partida; un doble clic la sigue en el tablero."
 
@@ -452,6 +467,9 @@ msgstr "Un clic en una línea la abre en la página Tablero, con la pestaña Ár
 
 msgid "A click on a move shows it, in a variation too; ← and → go through the moves, F turns the board over."
 msgstr "Un clic en una jugada la muestra, también en una variante; ← y → recorren las jugadas, F gira el tablero."
+
+msgid "A click on a row shows its position and solution here; Enter on it again plays it again."
+msgstr "Un clic en una fila muestra aquí su posición y su solución; Intro otra vez sobre ella lo vuelve a jugar."
 
 msgid "A click on a square then empties it. A right click empties a square whatever is chosen."
 msgstr "Un clic en una casilla la vacía entonces. Un clic derecho vacía una casilla, sea cual sea la pieza elegida."
@@ -877,6 +895,9 @@ msgstr "Un programa no juega ni blitz ni bullet en un torneo: solo lo hace el si
 msgid "A program there… (a new engine of the library)"
 msgstr "Un programa de allí… (un motor nuevo de la biblioteca)"
 
+msgid "A puzzle"
+msgstr "Un ejercicio"
+
 msgid "A race leaves your rating as it is: speed is not strength. A missed puzzle still goes to review; the one cut by the end of time does not."
 msgstr "Una carrera deja tu rating como está: la velocidad no es fuerza. Un ejercicio fallado sigue yendo al repaso; el que corta el final del tiempo, no."
 
@@ -921,6 +942,9 @@ msgstr "Un motor aparte"
 
 msgid "A series"
 msgstr "Una serie"
+
+msgid "A series offline or a Lichess batch solved here counts; the day's review, races, Woodpecker cycles and collections keep figures of their own."
+msgstr "Cuenta una serie sin conexión o una tanda de Lichess resuelta aquí; el repaso del día, las carreras, los ciclos Woodpecker y las colecciones llevan sus propias cifras."
 
 msgid "A series stopped midway keeps its answers. The missed ones come back in “To review today” (FSRS): tomorrow, then further apart when they are right."
 msgstr "Una serie detenida a medias conserva sus respuestas. Los fallados vuelven en «Por repasar hoy» (FSRS): mañana, y luego más espaciados cuando son correctos."
@@ -1414,14 +1438,23 @@ msgstr "Todas las retransmisiones en directo ({})"
 msgid "All the games of the position in “{}” ›"
 msgstr "Todas las partidas de la posición en «{}» ›"
 
+msgid "All the openings ({})"
+msgstr "Todas las aperturas ({})"
+
 msgid "All the players ({})"
 msgstr "Todos los jugadores ({})"
+
+msgid "All the themes ({})"
+msgstr "Todos los temas ({})"
 
 msgid "All themes…"
 msgstr "Todos los temas…"
 
 msgid "All these engines are already in the library."
 msgstr "Todos estos motores ya están en la biblioteca."
+
+msgid "All time"
+msgstr "Todo"
 
 msgid "All to default"
 msgstr "Todo por defecto"
@@ -1610,6 +1643,9 @@ msgstr "Una actualización se detuvo en {} de {}."
 
 msgid "Analyse"
 msgstr "Analizar"
+
+msgid "Analyse here"
+msgstr "Analizar aquí"
 
 msgid "Analyse here · Alt+A"
 msgstr "Analizar aquí · Alt+A"
@@ -2002,6 +2038,9 @@ msgstr "Al final de la tanda, tus {} respuestas van a Lichess en una sola petici
 msgid "At the end of a PGN file…"
 msgstr "Al final de un archivo PGN…"
 
+msgid "At the first try"
+msgstr "Al primer intento"
+
 msgid "At the import, a game already there from another source is told in its report, with “Merge them”: never merged without your click."
 msgstr "En la importación, una partida que ya estaba, de otra fuente, se indica en su informe, con «Fusionarlas»: nunca se fusiona sin tu clic."
 
@@ -2049,6 +2088,9 @@ msgstr "Duración media de las partidas, en jugadas."
 
 msgid "Average loss"
 msgstr "Pérdida media"
+
+msgid "Average rating"
+msgstr "Elo medio"
 
 msgid "Average rating of the opponents"
 msgstr "Rating medio de los rivales"
@@ -2341,6 +2383,9 @@ msgstr "Juegan las negras"
 msgid "Black to play"
 msgstr "Juegan las negras"
 
+msgid "Black to play."
+msgstr "Juegan las negras."
+
 msgid "Black wins"
 msgstr "ganan las negras"
 
@@ -2619,8 +2664,14 @@ msgstr "Por número"
 msgid "By month"
 msgstr "Por mes"
 
+msgid "By opening"
+msgstr "Por apertura"
+
 msgid "By score"
 msgstr "Por puntos"
+
+msgid "By theme"
+msgstr "Por tema"
 
 msgid "By time control"
 msgstr "Por ritmo de juego"
@@ -5350,6 +5401,9 @@ msgstr "Verde"
 msgid "Grey"
 msgstr "Gris"
 
+msgid "Greyed: fewer than {} puzzles in the period, no performance. A click on a row chooses it, as in the lists."
+msgstr "En gris: menos de {} ejercicios en el periodo, sin rendimiento. Un clic en una fila lo elige, como en las listas."
+
 msgid "Group"
 msgstr "Grupo"
 
@@ -6331,6 +6385,12 @@ msgstr "Su ruta está en el portapapeles."
 msgid "Its play"
 msgstr "Su juego"
 
+msgid "Its position was not kept: answered before this version, and the database does not hold it."
+msgstr "Su posición no se guardó: respondido antes de esta versión, y la base no lo tiene."
+
+msgid "Its position was not kept: answered before this version, and the database is not on the disk."
+msgstr "Su posición no se guardó: respondido antes de esta versión, y la base no está en el disco."
+
 msgid "Its positions with a best move (bm), moves to avoid (am) or STS points, in the Suites page."
 msgstr "Sus posiciones con una mejor jugada (bm), jugadas que evitar (am) o puntos STS, en la página Suites."
 
@@ -6810,6 +6870,9 @@ msgstr "Lichess pide esperar un minuto: demasiadas peticiones"
 msgid "Lichess asks to wait a minute: your moves are kept, the judging goes on by itself."
 msgstr "Lichess pide esperar un minuto: tus jugadas se conservan, y el juicio continúa solo."
 
+msgid "Lichess batch"
+msgstr "tanda de Lichess"
+
 msgid "Lichess bookmarks"
 msgstr "Marcadores de Lichess"
 
@@ -7259,6 +7322,9 @@ msgstr "Se abre la página de Lichess: inicia sesión con la cuenta del bot, no 
 msgid "Lichess's page opens; your account stays linked meanwhile, and the token it replaces is revoked. The same permission serves the lock and the challenges received."
 msgstr "Se abre la página de Lichess; tu cuenta sigue vinculada mientras tanto, y el token que sustituye se revoca. El mismo permiso sirve para el bloqueo y para los desafíos recibidos."
 
+msgid "Lichess's page, in your browser: nothing is sent from here."
+msgstr "La página de Lichess, en tu navegador: no se envía nada desde aquí."
+
 msgid "Lichess's page, logged in with the bot's account, the permission to play as a bot (bot:play) ticked."
 msgstr "La página de Lichess, con la sesión iniciada en la cuenta del bot y el permiso para jugar como bot (bot:play) marcado."
 
@@ -7557,6 +7623,9 @@ msgstr "Buscar una lista más reciente"
 
 msgid "Look for new games"
 msgstr "Buscar partidas nuevas"
+
+msgid "Look for the openings and positions of your answers from before"
+msgstr "Buscar las aperturas y posiciones de tus respuestas anteriores"
 
 msgid "Look for their new versions once a day, when the Engines page opens"
 msgstr "Buscar sus nuevas versiones una vez al día, al abrir la página Motores"
@@ -7929,8 +7998,14 @@ msgstr "Minutos y segundos añadidos por jugada, o días por jugada"
 msgid "Minutes for the game."
 msgstr "Minutos para la partida."
 
+msgid "Missed"
+msgstr "Fallado"
+
 msgid "Missed chances"
 msgstr "Ocasiones perdidas"
+
+msgid "Missed only"
+msgstr "Solo fallados"
 
 msgid "Missed: it comes back at the next cycle."
 msgstr "Fallado: vuelve en el próximo ciclo."
@@ -8533,6 +8608,9 @@ msgstr "Ahora no hay ninguna retransmisión oficial."
 msgid "No opening book: every game starts from the initial position"
 msgstr "Sin libro de aperturas: cada partida empieza desde la posición inicial"
 
+msgid "No opening has {} puzzles in this period yet."
+msgstr "Ninguna apertura tiene aún {} ejercicios en este periodo."
+
 msgid "No options yet: click Read the UCI options again."
 msgstr "Aún no hay opciones: haz clic en Volver a leer las opciones UCI."
 
@@ -8578,6 +8656,9 @@ msgstr "Sin perfil: estos ajustes son los de este torneo. Elige un perfil, o gu�
 msgid "No public study on this account."
 msgstr "Ningún estudio público en esta cuenta."
 
+msgid "No puzzle in {} days."
+msgstr "Ningún ejercicio en {} días."
+
 msgid "No puzzle left of this choice at these ratings."
 msgstr "No quedan ejercicios de esta selección con estos ratings."
 
@@ -8595,6 +8676,12 @@ msgstr "Ningún ejercicio de «{}» en esta base de datos."
 
 msgid "No puzzle to solve now"
 msgstr "Ningún ejercicio que resolver ahora"
+
+msgid "No puzzle today."
+msgstr "Ningún ejercicio hoy."
+
+msgid "No puzzle yet: your first series fills this card."
+msgstr "Aún ningún ejercicio: tu primera serie llena esta tarjeta."
 
 msgid "No queens"
 msgstr "Sin damas"
@@ -8668,6 +8755,9 @@ msgstr "No se pueden deshacer jugadas en esta partida: la página Jugar lo permi
 msgid "No template yet."
 msgstr "Aún no hay plantillas."
 
+msgid "No theme has {} puzzles in this period yet."
+msgstr "Ningún tema tiene aún {} ejercicios en este periodo."
+
 msgid "No theory from “{}” before the first error"
 msgstr "Sin teoría de «{}» antes del primer error"
 
@@ -8727,6 +8817,9 @@ msgstr "Ninguno"
 msgid "None has its opening tree yet: import games on the Databases page."
 msgstr "Ninguna tiene aún su árbol de aperturas: importa partidas en la página Bases de datos."
 
+msgid "None in this period."
+msgstr "Ninguno en este periodo."
+
 msgid "None in your databases (Settings › Your names)."
 msgstr "Ninguna en tus bases de datos (Ajustes › Tus nombres)."
 
@@ -8762,9 +8855,6 @@ msgstr "Ninguna aún."
 
 msgid "None yet: a study is read on the Lichess page."
 msgstr "Ninguno aún: un estudio se lee en la página Lichess."
-
-msgid "None yet: each puzzle answered counts for its themes."
-msgstr "Ninguno aún: cada ejercicio respondido cuenta para sus temas."
 
 msgid "None yet: make one on the Openings page."
 msgstr "Ninguno aún: crea uno en la página Aperturas."
@@ -9878,6 +9968,9 @@ msgstr "Jugar de todos modos"
 msgid "Play games again"
 msgstr "Volver a jugar partidas"
 
+msgid "Play it again, without counting"
+msgstr "Jugarlo otra vez, sin contar"
+
 msgid "Play it on lichess.org"
 msgstr "Jugar en lichess.org"
 
@@ -9934,6 +10027,9 @@ msgstr "Jugadas"
 
 msgid "Played again right, it no longer counts: the grade is given at the first move."
 msgstr "Jugado de nuevo bien, ya no cuenta: la calificación se da en la primera jugada."
+
+msgid "Played again, it counts neither for your rating nor for these figures; missed, it is already in the day's review."
+msgstr "Jugado de nuevo, no cuenta ni para tu rating ni para estas cifras; si lo fallaste, ya está en el repaso del día."
 
 msgid "Played again: it no longer counts."
 msgstr "Jugado de nuevo: ya no cuenta."
@@ -10266,6 +10362,12 @@ msgstr "Quita esta tarjeta para siempre; el inicio rápido sigue en la guía."
 msgid "Puzzle"
 msgstr "Ejercicio"
 
+msgid "Puzzle theme"
+msgstr "Tema"
+
+msgid "Puzzle {} · {}"
+msgstr "Ejercicio {} · {}"
+
 msgid "Puzzles"
 msgstr "Ejercicios"
 
@@ -10295,6 +10397,12 @@ msgstr "Ejercicios: al azar"
 
 msgid "Puzzles: random · {}"
 msgstr "Ejercicios: al azar · {}"
+
+msgid "Puzzles: your figures"
+msgstr "Ejercicios: tus cifras"
+
+msgid "Puzzles: your weakest theme, {}"
+msgstr "Ejercicios: tu tema más débil, {}"
 
 msgid "Puzzles: {}"
 msgstr "Ejercicios: {}"
@@ -10952,11 +11060,11 @@ msgstr "Una vez revisadas, dan sus ejercicios."
 msgid "Rewrite"
 msgstr "Reescribir"
 
+msgid "Right"
+msgstr "Acertado"
+
 msgid "Right after a hint, in {}: next review {}."
 msgstr "Correcto tras una pista, en {}: próximo repaso {}."
-
-msgid "Right at the first try"
-msgstr "Correctos al primer intento"
 
 msgid "Right at the first try, in {}: next review {}."
 msgstr "Correcto al primer intento, en {}: próximo repaso {}."
@@ -12136,6 +12244,9 @@ msgstr "Deteniendo…"
 msgid "Streak: {} of {} · {} more right: +{} s"
 msgstr "Racha: {} de {} · {} aciertos más: +{} s"
 
+msgid "Strengths"
+msgstr "Puntos fuertes"
+
 msgid "Strong games on Lichess"
 msgstr "Partidas fuertes en Lichess"
 
@@ -13054,6 +13165,9 @@ msgstr "El repaso del día en un solo lugar, y los ejercicios de Lichess, sin co
 
 msgid "The day's review is done."
 msgstr "El repaso del día está hecho."
+
+msgid "The day's review: the puzzles you missed, back when they are due."
+msgstr "El repaso del día: los ejercicios que fallaste, de vuelta cuando toca."
 
 msgid "The defender plays the move that resists the longest. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
 msgstr "El defensor hace la jugada que resiste más tiempo. Cada jugada se juzga al momento: el veredicto se mantiene o cambia, y lo sabes antes de seguir."
@@ -14151,6 +14265,11 @@ msgstr "La única jugada a menos de 0,3 peones de la mejor del motor: {}."
 msgid "The opening"
 msgstr "La apertura"
 
+msgid "The opening and position of your {} answer from before, looked for in the database"
+msgid_plural "The openings and positions of your {} answers from before, looked for in the database"
+msgstr[0] "La apertura y la posición de tu {} respuesta anterior, buscadas en la base"
+msgstr[1] "Las aperturas y posiciones de tus {} respuestas anteriores, buscadas en la base"
+
 msgid "The opening book must be an .epd, .pgn or .bin (Polyglot) file."
 msgstr "El libro de aperturas debe ser un archivo .epd, .pgn o .bin (Polyglot)."
 
@@ -14516,6 +14635,9 @@ msgstr "La cola espera a Reanudar todo."
 msgid "The rail"
 msgstr "La barra lateral"
 
+msgid "The rating at which your answers at the first try were expected against these puzzles, as a tournament's performance. Over the period chosen; under {} puzzles, none. All right or all wrong: 400 over the hardest or under the easiest. It does not move your rating."
+msgstr "El rating con el que se esperaban tus respuestas al primer intento frente a estos ejercicios, como el rendimiento de un torneo. En el periodo elegido; con menos de {} ejercicios, ninguno. Todo acertado o todo fallado: 400 por encima del más difícil o por debajo del más fácil. No cambia tu rating."
+
 msgid "The rating change by FIDE's formula: K × (score − expected score) over the games rated; a forfeit counts in the points only."
 msgstr "La variación de rating según la fórmula de la FIDE: K × (puntuación − puntuación esperada) sobre las partidas válidas para el rating; una incomparecencia solo cuenta en los puntos."
 
@@ -14761,6 +14883,9 @@ msgstr "La solución"
 
 msgid "The solution move by move · →"
 msgstr "La solución jugada a jugada · →"
+
+msgid "The solution, in green: {}"
+msgstr "La solución, en verde: {}"
 
 msgid "The solution: {}"
 msgstr "La solución: {}"
@@ -15152,6 +15277,11 @@ msgstr "Las {} partidas ya guardadas se conservan; reanudar la importación solo
 msgid "The {} games looked at in {}. A database made of one source has none: the duplicates of one file do not come in at the import."
 msgstr "Las {} partidas examinadas en {}. Una base de datos hecha de una sola fuente no tiene ninguno: los duplicados de un archivo no entran en la importación."
 
+msgid "The {} puzzle of the period"
+msgid_plural "The {} puzzles of the period"
+msgstr[0] "El {} ejercicio del periodo"
+msgstr[1] "Los {} ejercicios del periodo"
+
 msgid "The {} to confirm"
 msgstr "Los {} por confirmar"
 
@@ -15495,6 +15625,9 @@ msgstr "Tiempo por jugada"
 msgid "Time played"
 msgstr "Tiempo jugado"
 
+msgid "Time taken"
+msgstr "Tiempo"
+
 msgid "Time used"
 msgstr "Tiempo usado"
 
@@ -15570,11 +15703,17 @@ msgstr "Para mostrar las partidas de los jugadores que sigue tu cuenta, RookStud
 msgid "To the repertoire"
 msgstr "Al repertorio"
 
+msgid "To work on"
+msgstr "Por trabajar"
+
 msgid "To {}"
 msgstr "A {}"
 
 msgid "Today"
 msgstr "Hoy"
+
+msgid "Today {}"
+msgstr "Hoy {}"
 
 msgid "Today: {}, {}."
 msgstr "Hoy: {}, {}."
@@ -16396,6 +16535,9 @@ msgstr "Juegan las blancas"
 msgid "White to play and win"
 msgstr "Juegan las blancas y ganan"
 
+msgid "White to play."
+msgstr "Juegan las blancas."
+
 msgid "White wins"
 msgstr "ganan las blancas"
 
@@ -16606,6 +16748,9 @@ msgstr "Sin detenerlo: las partidas en curso continúan, no se pierde nada de lo
 msgid "Without tables, the endgames that need them are greyed, each with what it needs; the other exercises work. Online, a cut makes the endgame wait: your moves are kept, the judging goes on when the network comes back."
 msgstr "Sin tablas, los finales que las necesitan aparecen en gris, cada uno con lo que necesita; los demás ejercicios funcionan. En línea, un corte deja el final en espera: tus jugadas se conservan, y el juicio continúa cuando vuelve la red."
 
+msgid "Without the database on the disk, your answers from before this version stay without their opening and position."
+msgstr "Sin la base en el disco, tus respuestas anteriores a esta versión se quedan sin su apertura ni su posición."
+
 msgid "Without the model: {}."
 msgstr "Sin el modelo: {}."
 
@@ -16760,6 +16905,9 @@ msgstr "X: la mejor jugada del rival si pudiera volver a jugar, como flecha roja
 
 msgid "Years"
 msgstr "Años"
+
+msgid "Yesterday {}"
+msgstr "Ayer {}"
 
 msgid "You"
 msgstr "Tú"
@@ -16950,6 +17098,9 @@ msgstr "Tu partida por correspondencia pasa por esta posición"
 msgid "Your correspondence games: their positions are never analysed"
 msgstr "Tus partidas por correspondencia: sus posiciones nunca se analizan"
 
+msgid "Your dashboard on lichess.org"
+msgstr "Tu panel en lichess.org"
+
 msgid "Your databases"
 msgstr "Tus bases de datos"
 
@@ -17135,6 +17286,9 @@ msgstr "Juegan las blancas: jugada {}"
 msgid "Your move, White: win"
 msgstr "Juegan las blancas y ganan"
 
+msgid "Your move, in orange: {}"
+msgstr "Tu jugada, en naranja: {}"
+
 msgid "Your move, the best"
 msgstr "Tu jugada, la mejor"
 
@@ -17194,11 +17348,17 @@ msgstr "Tu propia partida: nunca se muestra aquí (juego limpio)."
 msgid "Your public studies only: RookStudio may not read the others."
 msgstr "Solo tus estudios públicos: RookStudio no tiene permiso para leer los demás."
 
+msgid "Your puzzles"
+msgstr "Tus ejercicios"
+
 msgid "Your question about the position or the game"
 msgstr "Tu pregunta sobre la posición o la partida"
 
 msgid "Your rating"
 msgstr "Tu rating"
+
+msgid "Your rating after each puzzle of the period solved offline."
+msgstr "Tu rating tras cada ejercicio del periodo resuelto sin conexión."
 
 msgid "Your rating {}"
 msgstr "Tu rating {}"
@@ -17234,9 +17394,6 @@ msgstr "También los comentarios de tus repertorios en el árbol"
 
 msgid "Your repertoires' comments too"
 msgstr "También los comentarios de tus repertorios"
-
-msgid "Your results by theme"
-msgstr "Tus resultados por tema"
 
 msgid "Your reviewed games' mistakes, turned into exercises."
 msgstr "Los errores de tus partidas revisadas, convertidos en ejercicios."
@@ -17700,6 +17857,9 @@ msgstr "en los momentos clave ({})"
 
 msgid "at the start"
 msgstr "al principio"
+
+msgid "at your rating"
+msgstr "a la altura de tu rating"
 
 msgid "at {}"
 msgstr "en {}"
@@ -18959,6 +19119,9 @@ msgstr "otro…"
 msgid "over"
 msgstr "terminado"
 
+msgid "over your rating"
+msgstr "por encima de tu rating"
+
 msgid "own book {}, all of it"
 msgstr "libro propio {}, entero"
 
@@ -19019,6 +19182,9 @@ msgstr "peones perdidos por jugada, de media"
 
 msgid "per right puzzle"
 msgstr "por ejercicio acertado"
+
+msgid "performance"
+msgstr "rendimiento"
 
 msgid "performance {}"
 msgstr "rendimiento {}"
@@ -19117,8 +19283,23 @@ msgstr "rating provisional"
 msgid "public"
 msgstr "público"
 
+msgid "puzzle in {} days"
+msgid_plural "puzzles in {} days"
+msgstr[0] "ejercicio en {} días"
+msgstr[1] "ejercicios en {} días"
+
 msgid "puzzle rated {}"
 msgstr "ejercicio con rating {}"
+
+msgid "puzzle since {}"
+msgid_plural "puzzles since {}"
+msgstr[0] "ejercicio desde el {}"
+msgstr[1] "ejercicios desde el {}"
+
+msgid "puzzle today"
+msgid_plural "puzzles today"
+msgstr[0] "ejercicio hoy"
+msgstr[1] "ejercicios hoy"
 
 msgid "puzzle {}"
 msgstr "ejercicio {}"
@@ -19138,6 +19319,16 @@ msgstr "aleatoriedad {}"
 msgid "rank {} of {}"
 msgstr "puesto {} de {}"
 
+msgid "ranked from {} puzzles in the period · {} theme played"
+msgid_plural "ranked from {} puzzles in the period · {} themes played"
+msgstr[0] "clasificados desde {} ejercicios en el periodo · {} tema jugado"
+msgstr[1] "clasificados desde {} ejercicios en el periodo · {} temas jugados"
+
+msgid "ranked from {} puzzles · {} puzzle of the period has no opening (after move 20)"
+msgid_plural "ranked from {} puzzles · {} puzzles of the period have no opening (after move 20)"
+msgstr[0] "clasificadas desde {} ejercicios · {} ejercicio del periodo no tiene apertura (tras la jugada 20)"
+msgstr[1] "clasificadas desde {} ejercicios · {} ejercicios del periodo no tienen apertura (tras la jugada 20)"
+
 msgid "rapid"
 msgstr "rápida"
 
@@ -19152,6 +19343,9 @@ msgstr "con rating de"
 
 msgid "rated only"
 msgstr "solo por puntos"
+
+msgid "rating {}"
+msgstr "Elo {}"
 
 msgid "ratings"
 msgstr "ratings"
@@ -19281,6 +19475,9 @@ msgstr[1] "visto con las tablas de finales ({} accesos)"
 
 msgid "send at startup"
 msgstr "enviar al arrancar"
+
+msgid "series offline and Lichess batches, at the first try"
+msgstr "series sin conexión y tandas de Lichess, al primer intento"
 
 msgid "set by hand"
 msgstr "puesto a mano"
@@ -19566,6 +19763,9 @@ msgstr "la grafía de las cabeceras"
 
 msgid "the host key of {} cannot be checked: its fingerprint could not be computed"
 msgstr "la clave de host de {} no se puede comprobar: no se pudo calcular su huella"
+
+msgid "the last one on {}"
+msgstr "el último el {}"
 
 msgid "the last, {}, in green"
 msgstr "la última, {}, en verde"
@@ -19992,6 +20192,9 @@ msgid_plural "unbalanced openings replaced (±{} cp for {} moves)"
 msgstr[0] "aperturas desequilibradas sustituidas (±{} cp durante {} jugada)"
 msgstr[1] "aperturas desequilibradas sustituidas (±{} cp durante {} jugadas)"
 
+msgid "under your rating"
+msgstr "por debajo de tu rating"
+
 msgid "unlisted"
 msgstr "no listado"
 
@@ -20168,6 +20371,9 @@ msgstr "primero tus nombres"
 
 msgid "your own game: not shown"
 msgstr "tu propia partida: no se muestra"
+
+msgid "your rating"
+msgstr "tu rating"
 
 msgid "your rating {}{}"
 msgstr "tu rating {}{}"
@@ -21480,6 +21686,11 @@ msgid_plural "{} months added before; the newest is asked for again, it may have
 msgstr[0] "{} mes añadido antes; el más reciente se pide de nuevo, puede haber crecido."
 msgstr[1] "{} meses añadidos antes; el más reciente se pide de nuevo, puede haber crecido."
 
+msgid "{} more"
+msgid_plural "{} more"
+msgstr[0] "{} más"
+msgstr[1] "{} más"
+
 msgid "{} more line"
 msgid_plural "{} more lines"
 msgstr[0] "{} línea más"
@@ -22022,6 +22233,11 @@ msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
 msgstr[0] "{} ejercicio, aciertos: {}"
 msgstr[1] "{} ejercicios, aciertos: {}"
+
+msgid "{} puzzle: a performance and the themes from {}."
+msgid_plural "{} puzzles: a performance and the themes from {}."
+msgstr[0] "{} ejercicio: rendimiento y temas a partir de {}."
+msgstr[1] "{} ejercicios: rendimiento y temas a partir de {}."
 
 msgid "{} puzzles · {}"
 msgstr "{} ejercicios · {}"
@@ -22735,6 +22951,9 @@ msgstr "{}, el {}"
 
 msgid "{}, on {} in {} %"
 msgstr "{}, a {} en el {} %"
+
+msgid "{}, played again"
+msgstr "{}, jugado de nuevo"
 
 msgid "{}, round {}"
 msgstr "{}, ronda {}"
@@ -23518,6 +23737,9 @@ msgstr "↑ ↓ para elegir, Intro para jugar"
 
 msgid "↑ ↓ go through the list · Enter opens · a click on a heading sorts"
 msgstr "↑ ↓ recorren la lista · Intro abre · un clic en un encabezado ordena"
+
+msgid "−{} under your rating"
+msgstr "−{} por debajo de tu rating"
 
 msgid "● Connecting again… ({})"
 msgstr "● Reconectando… ({})"

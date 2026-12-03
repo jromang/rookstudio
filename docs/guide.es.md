@@ -2412,7 +2412,7 @@ ejercicios pendientes junto con otros tipos, *Solo mis errores* y *Solo los ejer
 también Ctrl+K *Repasar todo*.
 
 ### Ejercicios
-<!-- en: puzzles c291a5f8 -->
+<!-- en: puzzles fe4c2540 -->
 
 Lichess publica cada mes sus ejercicios como base de datos (database.lichess.org, CC0): 6.193.530 ejercicios en
 noviembre de 2026, cada uno con su rating, sus temas y, antes de la jugada 20, su apertura. RookStudio la guarda en tu
@@ -2471,8 +2471,8 @@ contar, y *Volver a la página Entrenamiento* sale.
 **Tu rating** es el propio de RookStudio, calculado con Glicko-2 como calcula Lichess sus ratings de ejercicios: un
 ejercicio resuelto al primer intento, sin pista, se gana frente al rating del ejercicio. Parte de tu rating de
 ejercicios de Lichess cuando tu cuenta está vinculada, si no de 1500, y se mueve deprisa mientras es nuevo; los
-resultados de los ejercicios sin conexión no pueden volver a Lichess. *Tus resultados por tema* (la parte Ejercicios)
-cuenta los ejercicios de cada tema y con qué frecuencia los resolviste al primer intento.
+resultados de los ejercicios sin conexión no pueden volver a Lichess. *Tus ejercicios*, la última tarjeta de la parte
+Ejercicios, dice cómo te va en un periodo (consulta [Tus ejercicios](#tus-ejercicios)).
 
 Un ejercicio que fallas pasa a ser una tarjeta del repaso del día: vuelve mañana, y luego cada vez más espaciado cada
 vez que lo resuelves; fallado de nuevo, más tarde en la misma serie, y luego al día siguiente. Todo ello se guarda en la
@@ -2499,6 +2499,46 @@ peticiones (429), se vuelven a enviar solas un minuto después, aunque RookStudi
 caída, se vuelven a enviar un minuto después; el token rechazado, se envían cuando la cuenta vuelve a estar vinculada.
 *Reintentar ahora* no espera. Lo que sale de la máquina: la tanda pedida (su tema o su apertura, su dificultad), y luego
 el id de cada ejercicio con correcto o incorrecto, por puntos o no.
+
+### Tus ejercicios
+<!-- en: your-puzzles ccf626dc -->
+
+La última tarjeta de la parte Ejercicios dice cómo te va con los ejercicios, a partir de tus respuestas guardadas en el
+perfil, calculado en tu equipo: nada sale de él.
+
+- **El periodo**: *Hoy* (desde las 4 de la mañana, cuando empieza el día de entrenamiento), *7 días*, *30 días*, *90
+  días* o *Todo*; primero 30 días, y tu elección se guarda.
+- **Las cifras**: los ejercicios jugados; la parte acertada al primer intento; el rendimiento, el rating con el que se
+  esperaban esas respuestas frente a los ratings de los ejercicios, como el rendimiento de un torneo, dicho respecto a
+  tu rating (ninguno con menos de 5 ejercicios; todo acertado o todo fallado, 400 por encima del más difícil o por
+  debajo del más fácil); tu rating, su cambio y su curva en el periodo; los ejercicios del repaso del día, que un clic
+  abre.
+- **Por trabajar, puntos fuertes**: los temas con 5 ejercicios o más en el periodo, clasificados por su rendimiento. Por
+  debajo de tu rating, el más bajo primero, están por trabajar; por encima, el más alto primero, son tus puntos fuertes;
+  cinco de cada. Cada barra va de tu rating, la línea del medio, al rendimiento del tema, 300 puntos en sus extremos.
+  Los temas que dicen la longitud de un ejercicio, su evaluación o su origen (*Ejercicio corto*, *Aplastante*, *Partidas
+  de maestros*…) no se clasifican. Un clic en un tema lo elige en el bloque de arriba para tu próxima serie, con su
+  dificultad y su modo; Intro la empieza. *Por apertura* clasifica igual las familias de aperturas; un ejercicio tomado
+  después de la jugada 20 no tiene.
+- **Todos los temas**: cada tema del periodo en una tabla, ordenada con un clic en una columna; en gris, los que tienen
+  menos de 5 ejercicios.
+- **Los ejercicios del periodo**: los más recientes primero, *Solo fallados* si quieres, de 50 en 50. Un clic en uno
+  muestra su posición, tu jugada en naranja cuando lo fallaste, la solución en verde. *Jugarlo otra vez, sin contar*
+  (Intro en la fila mostrada) lo plantea en el Tablero, sin tocar tu rating ni estas cifras; *Analizar aquí* lo abre en
+  el Tablero con el motor; *La partida en lichess.org* abre la partida de la que viene.
+
+Lo que cuenta: los ejercicios de una serie sin conexión y de las tandas de Lichess resueltas aquí, acertados al primer
+intento sin pista, como los cuenta tu rating. El repaso del día plantea ejercicios ya vistos, y las carreras, los ciclos
+Woodpecker y las colecciones llevan sus propias cifras: ninguno está en esta tarjeta.
+
+Cada respuesta guarda ahora su ejercicio (su posición, sus jugadas, su apertura). Las guardadas antes, que no lo tienen,
+encuentran el suyo una vez en la base, en segundo plano, cuando la tarjeta lo necesita (por apertura, o en la lista de
+ejercicios del periodo): una línea lo indica a medida que avanza, *Cancelar* lo detiene. Sin la base en el disco, se
+quedan sin su apertura ni su posición. Lo encontrado se guarda en el archivo `puzzles/past.json` del perfil.
+
+*Tu panel en lichess.org*, cuando tu cuenta está vinculada, abre la propia página de Lichess en tu navegador, para los
+ejercicios resueltos allí; RookStudio no envía nada. En Ctrl+K, *Ejercicios: tus cifras* muestra la tarjeta, y
+*Ejercicios: tu tema más débil* empieza una serie del tema más alejado por debajo de tu rating.
 
 ### Carreras
 <!-- en: races 5ed5a248 -->

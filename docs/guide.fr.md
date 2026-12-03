@@ -2436,7 +2436,7 @@ trois jours. Quand des erreurs ou des problèmes sont à revoir avec d'autres ty
 Ctrl+K *Tout réviser* aussi.
 
 ### Problèmes
-<!-- en: puzzles c291a5f8 -->
+<!-- en: puzzles fe4c2540 -->
 
 Lichess publie ses problèmes chaque mois sous forme de base (database.lichess.org, CC0) : 6 193 530 problèmes en
 novembre 2026, chacun avec son classement, ses thèmes et, avant le coup 20, son ouverture. RookStudio la garde sur ton
@@ -2495,8 +2495,8 @@ Entraînement* quitte.
 **Ton classement** est celui de RookStudio, calculé avec Glicko-2 comme Lichess calcule ses classements de problèmes :
 un problème résolu du premier coup, sans indice, est gagné contre le classement du problème. Il part de ton classement
 de problèmes Lichess quand ton compte est associé, sinon de 1500, et bouge vite tant qu'il est nouveau ; les résultats
-des problèmes hors ligne ne peuvent pas retourner à Lichess. *Tes résultats par thème* (la section Problèmes) compte les
-problèmes de chaque thème et la fréquence à laquelle tu les as résolus du premier coup.
+des problèmes hors ligne ne peuvent pas retourner à Lichess. *Tes problèmes*, la dernière carte de la section Problèmes,
+dit comment tu t'en sors sur une période (voir [Tes problèmes](#tes-problèmes)).
 
 Un problème que tu manques devient une carte de la révision du jour : il revient le lendemain, puis à intervalles plus
 longs chaque fois que tu le résous ; manqué de nouveau, plus tard dans la même série, puis le lendemain. Tout cela est
@@ -2523,6 +2523,47 @@ requêtes (429), renvoyées d'elles-mêmes une minute plus tard, même si RookSt
 coupé, renvoyées une minute plus tard ; le jeton refusé, envoyées une fois le compte associé de nouveau. *Réessayer
 maintenant* n'attend pas. Ce qui quitte la machine : le lot demandé (son thème ou son ouverture, sa difficulté), puis
 l'identifiant de chaque problème avec juste ou faux, classé ou non.
+
+### Tes problèmes
+<!-- en: your-puzzles ccf626dc -->
+
+La dernière carte de la section Problèmes dit comment tu t'en sors aux problèmes, à partir de tes réponses gardées dans
+le profil, calculé sur ta machine : rien n'en sort.
+
+- **La période** : *Aujourd'hui* (depuis 4 h du matin, quand commence la journée d'entraînement), *7 jours*, *30 jours*,
+  *90 jours* ou *Tout* ; 30 jours d'abord, ton choix gardé.
+- **Les chiffres** : les problèmes joués ; la part juste du premier coup ; la performance, le classement auquel ces
+  réponses étaient attendues contre les classements des problèmes, comme une performance de tournoi, dite par rapport à
+  ton classement (aucune sous 5 problèmes ; tout juste ou tout raté, 400 au-dessus du plus difficile ou sous le plus
+  facile) ; ton classement, son évolution et sa courbe sur la période ; les problèmes de la révision du jour, qu'un clic
+  ouvre.
+- **À travailler, points forts** : les thèmes qui ont 5 problèmes ou plus sur la période, classés par leur performance.
+  Sous ton classement, le plus bas d'abord, ils sont à travailler ; au-dessus, le plus haut d'abord, ce sont tes points
+  forts ; cinq de chaque. Chaque barre va de ton classement, le trait du milieu, à la performance du thème, 300 points à
+  ses bouts. Les thèmes qui disent la longueur d'un problème, son évaluation ou sa source (*Problème court*, *Écrasant*,
+  *Parties de maîtres*…) ne sont pas classés. Un clic sur un thème le choisit dans le bloc au-dessus pour ta prochaine
+  série, sa difficulté et sa façon gardées ; Entrée la lance. *Par ouverture* classe de la même façon les familles
+  d'ouvertures ; un problème pris après le 20e coup n'en a pas.
+- **Tous les thèmes** : chaque thème de la période dans un tableau, trié par un clic sur une colonne ; en gris, ceux qui
+  ont moins de 5 problèmes.
+- **Les problèmes de la période** : les plus récents d'abord, *Ratés seulement* si tu veux, 50 à la fois. Un clic sur
+  l'un montre sa position, ton coup en orange quand tu l'as raté, la solution en vert. *Le rejouer, sans compter*
+  (Entrée sur la ligne montrée) le pose sur l'Échiquier, ton classement et ces chiffres laissés tels quels ; *Analyser
+  ici* l'ouvre sur l'Échiquier avec le moteur ; *La partie sur lichess.org* ouvre la partie d'où il vient.
+
+Ce qui compte : les problèmes d'une série hors ligne et des lots Lichess résolus ici, justes du premier coup sans
+indice, comme les compte ton classement. La révision du jour pose des problèmes déjà vus, et les courses, les cycles
+Woodpecker et les collections gardent leurs propres chiffres : aucun d'eux n'est dans cette carte.
+
+Chaque réponse garde désormais son problème (sa position, ses coups, son ouverture). Celles gardées avant, qui n'en ont
+pas, retrouvent le leur une fois dans la base, en arrière-plan, quand la carte en a besoin (par ouverture, ou dans la
+liste des problèmes de la période) : une ligne le dit à mesure, *Annuler* l'arrête. Sans la base sur le disque, elles
+restent sans leur ouverture ni leur position. Ce qui a été trouvé est gardé dans le fichier `puzzles/past.json` du
+profil.
+
+*Ton tableau sur lichess.org*, quand ton compte est associé, ouvre la propre page de Lichess dans ton navigateur, pour
+les problèmes résolus là-bas ; rien n'est envoyé par RookStudio. Dans Ctrl+K, *Problèmes : tes chiffres* montre la
+carte, et *Problèmes : ton thème le plus faible* lance une série du thème le plus loin sous ton classement.
 
 ### Courses
 <!-- en: races 5ed5a248 -->

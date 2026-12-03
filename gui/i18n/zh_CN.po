@@ -193,6 +193,9 @@ msgid "+{} new game"
 msgid_plural "+{} new games"
 msgstr[0] "+{} 局新对局"
 
+msgid "+{} over your rating"
+msgstr "高出你的等级分 {}"
+
 msgid "+{} point"
 msgid_plural "+{} points"
 msgstr[0] "+{} 分"
@@ -303,6 +306,9 @@ msgstr "20 万节点"
 msgid "3. On lichess.org, the analysis board offers “{}” in its engine menu."
 msgstr "3. 在 lichess.org 上，分析棋盘的引擎菜单中会出现“{}”。"
 
+msgid "30 days"
+msgstr "30 天"
+
 msgid "3D board"
 msgstr "3D 棋盘"
 
@@ -311,6 +317,12 @@ msgstr "50 步 {}/100"
 
 msgid "50-move rule"
 msgstr "50 回合规则"
+
+msgid "7 days"
+msgstr "7 天"
+
+msgid "90 days"
+msgstr "90 天"
 
 msgid "95 % interval"
 msgstr "95 % 区间"
@@ -415,6 +427,9 @@ msgstr "单击会向 Lichess 请求其最近一年的对局和公开资料：只
 msgid "A click asks Lichess's explorer for this position, as the Tree tab does: the position and its filters only."
 msgstr "单击会像“开局树”标签页一样向 Lichess 开局浏览器查询此局面：只发送局面及其筛选条件。"
 
+msgid "A click chooses it for the next series, in the block above."
+msgstr "单击即选定它，用于上方区块的下一组。"
+
 msgid "A click chooses the game; a double click follows it on the board."
 msgstr "单击选择对局；双击在棋盘上跟随它。"
 
@@ -441,6 +456,9 @@ msgstr "单击变化可在棋盘页面打开，“开局树”标签页只显示
 
 msgid "A click on a move shows it, in a variation too; ← and → go through the moves, F turns the board over."
 msgstr "单击着法即可显示该着法（变化中的着法也可以）；← 和 → 逐步浏览着法，F 翻转棋盘。"
+
+msgid "A click on a row shows its position and solution here; Enter on it again plays it again."
+msgstr "单击一行即在此显示其局面与解答；在该行再按回车可重做。"
 
 msgid "A click on a square then empties it. A right click empties a square whatever is chosen."
 msgstr "选中后，点击格子即可将其清空。无论选中什么，右键点击都会清空格子。"
@@ -864,6 +882,9 @@ msgstr "程序不能在锦标赛中下超快棋或子弹棋：只有网站本身
 msgid "A program there… (a new engine of the library)"
 msgstr "那边的程序…（引擎库中的新引擎）"
 
+msgid "A puzzle"
+msgstr "一道谜题"
+
 msgid "A race leaves your rating as it is: speed is not strength. A missed puzzle still goes to review; the one cut by the end of time does not."
 msgstr "竞速不改变你的等级分：速度不等于棋力。答错的谜题仍会进入复习；因时间结束而中断的那道则不会。"
 
@@ -908,6 +929,9 @@ msgstr "单独的引擎"
 
 msgid "A series"
 msgstr "一组"
+
+msgid "A series offline or a Lichess batch solved here counts; the day's review, races, Woodpecker cycles and collections keep figures of their own."
+msgstr "计入的是离线的一组和在此完成的 Lichess 一批；今日复习、竞速、Woodpecker 轮次和题集各有各的数据。"
 
 msgid "A series stopped midway keeps its answers. The missed ones come back in “To review today” (FSRS): tomorrow, then further apart when they are right."
 msgstr "中途停止的一组会保留已作答的结果。答错的会出现在“今天待复习”中（FSRS）：明天出现，之后答对时间隔会更长。"
@@ -1392,14 +1416,23 @@ msgstr "所有正在进行的直播（{}）"
 msgid "All the games of the position in “{}” ›"
 msgstr "“{}”中此局面的所有对局 ›"
 
+msgid "All the openings ({})"
+msgstr "全部开局（{}）"
+
 msgid "All the players ({})"
 msgstr "所有棋手（{}）"
+
+msgid "All the themes ({})"
+msgstr "全部主题（{}）"
 
 msgid "All themes…"
 msgstr "所有主题…"
 
 msgid "All these engines are already in the library."
 msgstr "这些引擎都已在库中。"
+
+msgid "All time"
+msgstr "全部"
 
 msgid "All to default"
 msgstr "全部恢复默认"
@@ -1587,6 +1620,9 @@ msgstr "一次更新在 {} / {} 处中止。"
 
 msgid "Analyse"
 msgstr "分析"
+
+msgid "Analyse here"
+msgstr "在此分析"
 
 msgid "Analyse here · Alt+A"
 msgstr "在此分析 · Alt+A"
@@ -1977,6 +2013,9 @@ msgstr "这一批结束时，你的 {} 个答案会在一次请求中发送给 L
 msgid "At the end of a PGN file…"
 msgstr "追加到 PGN 文件末尾…"
 
+msgid "At the first try"
+msgstr "一次答对"
+
 msgid "At the import, a game already there from another source is told in its report, with “Merge them”: never merged without your click."
 msgstr "导入时，已存在的、来自其他来源的对局会在导入报告中注明，并附“合并”按钮：未经你点击绝不会合并。"
 
@@ -2024,6 +2063,9 @@ msgstr "对局的平均长度，以步数计。"
 
 msgid "Average loss"
 msgstr "平均损失"
+
+msgid "Average rating"
+msgstr "平均等级分"
 
 msgid "Average rating of the opponents"
 msgstr "对手平均等级分"
@@ -2316,6 +2358,9 @@ msgstr "黑方走棋"
 msgid "Black to play"
 msgstr "黑方走棋"
 
+msgid "Black to play."
+msgstr "黑方走。"
+
 msgid "Black wins"
 msgstr "黑方胜"
 
@@ -2593,8 +2638,14 @@ msgstr "按次数"
 msgid "By month"
 msgstr "按月"
 
+msgid "By opening"
+msgstr "按开局"
+
 msgid "By score"
 msgstr "按得分"
+
+msgid "By theme"
+msgstr "按主题"
 
 msgid "By time control"
 msgstr "按时限"
@@ -5307,6 +5358,9 @@ msgstr "绿色"
 msgid "Grey"
 msgstr "灰色"
 
+msgid "Greyed: fewer than {} puzzles in the period, no performance. A click on a row chooses it, as in the lists."
+msgstr "灰色：本时段少于 {} 道谜题，没有表现分。单击一行即选定它，与列表中相同。"
+
 msgid "Group"
 msgstr "分组"
 
@@ -6279,6 +6333,12 @@ msgstr "其路径已复制到剪贴板。"
 msgid "Its play"
 msgstr "其下法"
 
+msgid "Its position was not kept: answered before this version, and the database does not hold it."
+msgstr "未保存其局面：在此版本之前作答，且数据库中没有它。"
+
+msgid "Its position was not kept: answered before this version, and the database is not on the disk."
+msgstr "未保存其局面：在此版本之前作答，且数据库不在磁盘上。"
+
 msgid "Its positions with a best move (bm), moves to avoid (am) or STS points, in the Suites page."
 msgstr "其中带最佳着法 (bm)、应避免的着法 (am) 或 STS 分数的局面，位于“测试集”页。"
 
@@ -6757,6 +6817,9 @@ msgstr "Lichess 要求等待一分钟：请求过多"
 msgid "Lichess asks to wait a minute: your moves are kept, the judging goes on by itself."
 msgstr "Lichess 要求等待一分钟：你的着法会保留，评判会自动继续。"
 
+msgid "Lichess batch"
+msgstr "Lichess 一批"
+
 msgid "Lichess bookmarks"
 msgstr "Lichess 收藏"
 
@@ -7205,6 +7268,9 @@ msgstr "会打开 Lichess 的页面：请用机器人的账户登录，而不是
 msgid "Lichess's page opens; your account stays linked meanwhile, and the token it replaces is revoked. The same permission serves the lock and the challenges received."
 msgstr "会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。同一项权限也用于锁定和接收挑战。"
 
+msgid "Lichess's page, in your browser: nothing is sent from here."
+msgstr "在你的浏览器中打开 Lichess 的页面：这里不会发送任何内容。"
+
 msgid "Lichess's page, logged in with the bot's account, the permission to play as a bot (bot:play) ticked."
 msgstr "Lichess 的页面，需用机器人的账户登录，并已勾选作为机器人下棋的权限（bot:play）。"
 
@@ -7502,6 +7568,9 @@ msgstr "查找更新的名单"
 
 msgid "Look for new games"
 msgstr "查找新对局"
+
+msgid "Look for the openings and positions of your answers from before"
+msgstr "查找你以前作答的开局和局面"
 
 msgid "Look for their new versions once a day, when the Engines page opens"
 msgstr "每天一次，在打开“引擎”页面时检查其新版本"
@@ -7870,8 +7939,14 @@ msgstr "分钟数和每步加秒，或每步天数"
 msgid "Minutes for the game."
 msgstr "整局的分钟数。"
 
+msgid "Missed"
+msgstr "答错"
+
 msgid "Missed chances"
 msgstr "错失机会"
+
+msgid "Missed only"
+msgstr "只看答错"
 
 msgid "Missed: it comes back at the next cycle."
 msgstr "答错：它会在下一轮再出现。"
@@ -8469,6 +8544,9 @@ msgstr "目前没有官方直播。"
 msgid "No opening book: every game starts from the initial position"
 msgstr "无开局库：每局对局都从初始局面开始"
 
+msgid "No opening has {} puzzles in this period yet."
+msgstr "本时段还没有哪个开局达到 {} 道谜题。"
+
 msgid "No options yet: click Read the UCI options again."
 msgstr "还没有选项：请点击“重新读取 UCI 选项”。"
 
@@ -8514,6 +8592,9 @@ msgstr "无配置：这些是本次比赛的设置。选择一个配置，或将
 msgid "No public study on this account."
 msgstr "此账户没有公开研究。"
 
+msgid "No puzzle in {} days."
+msgstr "{} 天内没有谜题。"
+
 msgid "No puzzle left of this choice at these ratings."
 msgstr "此选择在这些等级分中已没有谜题。"
 
@@ -8531,6 +8612,12 @@ msgstr "此数据库中没有“{}”的谜题。"
 
 msgid "No puzzle to solve now"
 msgstr "现在没有要解的谜题"
+
+msgid "No puzzle today."
+msgstr "今天没有谜题。"
+
+msgid "No puzzle yet: your first series fills this card."
+msgstr "还没有谜题：你的第一组会填满这张卡片。"
 
 msgid "No queens"
 msgstr "无后"
@@ -8604,6 +8691,9 @@ msgstr "这局对局不允许悔棋：可在“对弈”页面为下一局开启
 msgid "No template yet."
 msgstr "还没有模板。"
 
+msgid "No theme has {} puzzles in this period yet."
+msgstr "本时段还没有哪个主题达到 {} 道谜题。"
+
 msgid "No theory from “{}” before the first error"
 msgstr "第一个错误之前没有来自“{}”的理论"
 
@@ -8662,6 +8752,9 @@ msgstr "无"
 msgid "None has its opening tree yet: import games on the Databases page."
 msgstr "还没有数据库构建了开局树：请在“数据库”页面导入对局。"
 
+msgid "None in this period."
+msgstr "本时段没有。"
+
 msgid "None in your databases (Settings › Your names)."
 msgstr "你的数据库中没有（设置 › 你的名称）。"
 
@@ -8697,9 +8790,6 @@ msgstr "暂无。"
 
 msgid "None yet: a study is read on the Lichess page."
 msgstr "暂无：研究需在 Lichess 页面上读取。"
-
-msgid "None yet: each puzzle answered counts for its themes."
-msgstr "暂无：每道作答过的谜题都会计入其主题。"
 
 msgid "None yet: make one on the Openings page."
 msgstr "暂无：请在“开局”页面创建一个。"
@@ -9809,6 +9899,9 @@ msgstr "仍然对弈"
 msgid "Play games again"
 msgstr "重下对局"
 
+msgid "Play it again, without counting"
+msgstr "重做一次，不计分"
+
 msgid "Play it on lichess.org"
 msgstr "在 lichess.org 上下"
 
@@ -9865,6 +9958,9 @@ msgstr "已赛"
 
 msgid "Played again right, it no longer counts: the grade is given at the first move."
 msgstr "重走正确也不再计分：评分在第一步时就已给出。"
+
+msgid "Played again, it counts neither for your rating nor for these figures; missed, it is already in the day's review."
+msgstr "重做不计入你的等级分，也不计入这些数据；答错的题已在今日复习中。"
 
 msgid "Played again: it no longer counts."
 msgstr "重新走过：不再计分。"
@@ -10195,6 +10291,12 @@ msgstr "永久隐藏此卡片；快速入门仍在指南中。"
 msgid "Puzzle"
 msgstr "谜题"
 
+msgid "Puzzle theme"
+msgstr "主题"
+
+msgid "Puzzle {} · {}"
+msgstr "谜题 {} · {}"
+
 msgid "Puzzles"
 msgstr "谜题"
 
@@ -10224,6 +10326,12 @@ msgstr "谜题：随机"
 
 msgid "Puzzles: random · {}"
 msgstr "谜题：随机 · {}"
+
+msgid "Puzzles: your figures"
+msgstr "谜题：你的数据"
+
+msgid "Puzzles: your weakest theme, {}"
+msgstr "谜题：你最弱的主题，{}"
 
 msgid "Puzzles: {}"
 msgstr "谜题：{}"
@@ -10868,11 +10976,11 @@ msgstr "复盘后，它们会生成练习。"
 msgid "Rewrite"
 msgstr "重写"
 
+msgid "Right"
+msgstr "答对"
+
 msgid "Right after a hint, in {}: next review {}."
 msgstr "提示后答对，用时 {}，下次复习：{}。"
-
-msgid "Right at the first try"
-msgstr "一次答对"
 
 msgid "Right at the first try, in {}: next review {}."
 msgstr "一次答对，用时 {}，下次复习：{}。"
@@ -12039,6 +12147,9 @@ msgstr "正在停止…"
 msgid "Streak: {} of {} · {} more right: +{} s"
 msgstr "连对：{} / {} · 再答对 {} 道：+{} 秒"
 
+msgid "Strengths"
+msgstr "强项"
+
 msgid "Strong games on Lichess"
 msgstr "Lichess 上的强手对局"
 
@@ -12946,6 +13057,9 @@ msgstr "今日复习集中在一处，还有 Lichess 谜题，离线或在线皆
 
 msgid "The day's review is done."
 msgstr "今日复习已完成。"
+
+msgid "The day's review: the puzzles you missed, back when they are due."
+msgstr "今日复习：你答错的谜题，到期时再出现。"
 
 msgid "The defender plays the move that resists the longest. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
 msgstr "防守方走能坚持最久的着法。每步棋都会立即得到评判：结论保持不变或发生改变，你在继续之前就会知道。"
@@ -14041,6 +14155,10 @@ msgstr "与引擎最佳着法相差在 0.3 兵以内的唯一着法：{}。"
 msgid "The opening"
 msgstr "开局"
 
+msgid "The opening and position of your {} answer from before, looked for in the database"
+msgid_plural "The openings and positions of your {} answers from before, looked for in the database"
+msgstr[0] "正在数据库中查找你以前 {} 次作答的开局和局面"
+
 msgid "The opening book must be an .epd, .pgn or .bin (Polyglot) file."
 msgstr "开局库必须是 .epd、.pgn 或 .bin (Polyglot) 文件。"
 
@@ -14402,6 +14520,9 @@ msgstr "队列等待“全部继续”。"
 msgid "The rail"
 msgstr "导航栏"
 
+msgid "The rating at which your answers at the first try were expected against these puzzles, as a tournament's performance. Over the period chosen; under {} puzzles, none. All right or all wrong: 400 over the hardest or under the easiest. It does not move your rating."
+msgstr "按这些谜题的等级分推算出与你一次答对的成绩相符的等级分，就像赛事中的表现分。按所选时段计算；少于 {} 道谜题则不计。全对或全错时，取最难一题加 400 或最易一题减 400。它不会改变你的等级分。"
+
 msgid "The rating change by FIDE's formula: K × (score − expected score) over the games rated; a forfeit counts in the points only."
 msgstr "按 FIDE 公式计算的等级分变化：在计等级分的对局上计算 K × (得分 − 预期得分)；弃权只计入积分。"
 
@@ -14647,6 +14768,9 @@ msgstr "解答"
 
 msgid "The solution move by move · →"
 msgstr "逐步显示解答 · →"
+
+msgid "The solution, in green: {}"
+msgstr "解答（绿色）：{}"
 
 msgid "The solution: {}"
 msgstr "解答：{}"
@@ -15032,6 +15156,10 @@ msgstr "之前已提交的 {} 局保留；继续导入只会添加缺少的对�
 msgid "The {} games looked at in {}. A database made of one source has none: the duplicates of one file do not come in at the import."
 msgstr "已检查 {} 局对局，用时 {}。只由一个来源构成的数据库不会有重复对局：同一文件中的重复对局在导入时不会进入数据库。"
 
+msgid "The {} puzzle of the period"
+msgid_plural "The {} puzzles of the period"
+msgstr[0] "本时段的 {} 道谜题"
+
 msgid "The {} to confirm"
 msgstr "待确认的 {} 位"
 
@@ -15373,6 +15501,9 @@ msgstr "每步时间"
 msgid "Time played"
 msgstr "下棋时长"
 
+msgid "Time taken"
+msgstr "用时"
+
 msgid "Time used"
 msgstr "用时"
 
@@ -15448,11 +15579,17 @@ msgstr "要显示你的账户所关注棋手的对局，RookStudio 需要获得�
 msgid "To the repertoire"
 msgstr "加入开局体系"
 
+msgid "To work on"
+msgstr "待加强"
+
 msgid "To {}"
 msgstr "复制到 {}"
 
 msgid "Today"
 msgstr "今天"
+
+msgid "Today {}"
+msgstr "今天 {}"
 
 msgid "Today: {}, {}."
 msgstr "今天：{}，{}。"
@@ -16269,6 +16406,9 @@ msgstr "白方走棋"
 msgid "White to play and win"
 msgstr "白先胜"
 
+msgid "White to play."
+msgstr "白方走。"
+
 msgid "White wins"
 msgstr "白方胜"
 
@@ -16476,6 +16616,9 @@ msgstr "无需停止：进行中的对局继续，已下的内容不会丢失。
 msgid "Without tables, the endgames that need them are greyed, each with what it needs; the other exercises work. Online, a cut makes the endgame wait: your moves are kept, the judging goes on when the network comes back."
 msgstr "没有残局库时，需要残局库的残局会显示为灰色，并注明各自所需；其他练习照常可用。使用在线残局库时，网络中断会让残局暂停：你的着法会保留，网络恢复后继续评判。"
 
+msgid "Without the database on the disk, your answers from before this version stay without their opening and position."
+msgstr "磁盘上没有数据库时，你在此版本之前的作答没有开局和局面。"
+
 msgid "Without the model: {}."
 msgstr "不使用模型：{}。"
 
@@ -16629,6 +16772,9 @@ msgstr "X：如果对手能再走一步时的最佳着法，以红色箭头显�
 
 msgid "Years"
 msgstr "年份"
+
+msgid "Yesterday {}"
+msgstr "昨天 {}"
 
 msgid "You"
 msgstr "你"
@@ -16819,6 +16965,9 @@ msgstr "你的通信棋对局经过此局面"
 msgid "Your correspondence games: their positions are never analysed"
 msgstr "你的通信棋对局：其局面绝不会被分析"
 
+msgid "Your dashboard on lichess.org"
+msgstr "你在 lichess.org 上的统计"
+
 msgid "Your databases"
 msgstr "你的数据库"
 
@@ -17000,6 +17149,9 @@ msgstr "轮到你走，白方：第 {} 回合"
 msgid "Your move, White: win"
 msgstr "轮到你走，白方：取胜"
 
+msgid "Your move, in orange: {}"
+msgstr "你的着法（橙色）：{}"
+
 msgid "Your move, the best"
 msgstr "你的着法、最佳着法"
 
@@ -17058,11 +17210,17 @@ msgstr "你自己的对局：绝不会在这里显示（公平竞赛）。"
 msgid "Your public studies only: RookStudio may not read the others."
 msgstr "仅限你的公开研究：RookStudio 无权读取其他研究。"
 
+msgid "Your puzzles"
+msgstr "你的谜题"
+
 msgid "Your question about the position or the game"
 msgstr "关于局面或对局的问题"
 
 msgid "Your rating"
 msgstr "你的等级分"
+
+msgid "Your rating after each puzzle of the period solved offline."
+msgstr "本时段每道离线谜题之后你的等级分。"
 
 msgid "Your rating {}"
 msgstr "你的等级分 {}"
@@ -17097,9 +17255,6 @@ msgstr "在开局树中也显示你的开局体系的注释"
 
 msgid "Your repertoires' comments too"
 msgstr "也显示你的开局体系的注释"
-
-msgid "Your results by theme"
-msgstr "你按主题的成绩"
 
 msgid "Your reviewed games' mistakes, turned into exercises."
 msgstr "把你已复盘对局中的错误变成练习。"
@@ -17558,6 +17713,9 @@ msgstr "在关键时刻（{}）"
 
 msgid "at the start"
 msgstr "开始时"
+
+msgid "at your rating"
+msgstr "与你的等级分持平"
 
 msgid "at {}"
 msgstr "停在 {}"
@@ -18800,6 +18958,9 @@ msgstr "其他…"
 msgid "over"
 msgstr "已结束"
 
+msgid "over your rating"
+msgstr "高于你的等级分"
+
 msgid "own book {}, all of it"
 msgstr "专属开局库 {}，全部"
 
@@ -18858,6 +19019,9 @@ msgstr "平均每步损失的兵数"
 
 msgid "per right puzzle"
 msgstr "每道答对的谜题"
+
+msgid "performance"
+msgstr "表现分"
 
 msgid "performance {}"
 msgstr "表现分 {}"
@@ -18954,8 +19118,20 @@ msgstr "暂定等级分"
 msgid "public"
 msgstr "公开"
 
+msgid "puzzle in {} days"
+msgid_plural "puzzles in {} days"
+msgstr[0] "道谜题（{} 天内）"
+
 msgid "puzzle rated {}"
 msgstr "谜题等级分 {}"
+
+msgid "puzzle since {}"
+msgid_plural "puzzles since {}"
+msgstr[0] "道谜题（自 {} 起）"
+
+msgid "puzzle today"
+msgid_plural "puzzles today"
+msgstr[0] "道谜题（今天）"
 
 msgid "puzzle {}"
 msgstr "第 {} 道"
@@ -18975,6 +19151,14 @@ msgstr "随机度 {}"
 msgid "rank {} of {}"
 msgstr "第 {} 名 / 共 {} 人"
 
+msgid "ranked from {} puzzles in the period · {} theme played"
+msgid_plural "ranked from {} puzzles in the period · {} themes played"
+msgstr[0] "本时段满 {} 道谜题才排名 · 已做 {} 个主题"
+
+msgid "ranked from {} puzzles · {} puzzle of the period has no opening (after move 20)"
+msgid_plural "ranked from {} puzzles · {} puzzles of the period have no opening (after move 20)"
+msgstr[0] "满 {} 道谜题才排名 · 本时段有 {} 道谜题没有开局（第 20 步之后）"
+
 msgid "rapid"
 msgstr "快棋"
 
@@ -18989,6 +19173,9 @@ msgstr "等级分从"
 
 msgid "rated only"
 msgstr "只下计分对局"
+
+msgid "rating {}"
+msgstr "等级分 {}"
 
 msgid "ratings"
 msgstr "等级分"
@@ -19115,6 +19302,9 @@ msgstr[0] "借助残局库看到（{} 次命中）"
 
 msgid "send at startup"
 msgstr "启动时发送"
+
+msgid "series offline and Lichess batches, at the first try"
+msgstr "离线的各组和 Lichess 各批，一次答对"
 
 msgid "set by hand"
 msgstr "手动设置"
@@ -19397,6 +19587,9 @@ msgstr "头信息的写法"
 
 msgid "the host key of {} cannot be checked: its fingerprint could not be computed"
 msgstr "无法检查 {} 的主机密钥：无法计算其指纹"
+
+msgid "the last one on {}"
+msgstr "最近一次是 {}"
 
 msgid "the last, {}, in green"
 msgstr "最后一个，{}，显示为绿色"
@@ -19819,6 +20012,9 @@ msgid "unbalanced openings replaced (±{} cp for {} move)"
 msgid_plural "unbalanced openings replaced (±{} cp for {} moves)"
 msgstr[0] "替换失衡开局（±{} cp，{} 步）"
 
+msgid "under your rating"
+msgstr "低于你的等级分"
+
 msgid "unlisted"
 msgstr "不公开列出"
 
@@ -19995,6 +20191,9 @@ msgstr "请先设置你的名称"
 
 msgid "your own game: not shown"
 msgstr "你自己的对局：不显示"
+
+msgid "your rating"
+msgstr "你的等级分"
 
 msgid "your rating {}{}"
 msgstr "你的等级分 {}{}"
@@ -21181,6 +21380,10 @@ msgid "{} month added before; the newest is asked for again, it may have grown."
 msgid_plural "{} months added before; the newest is asked for again, it may have grown."
 msgstr[0] "之前已添加 {} 个月；最新的一个月会重新请求，它可能有新增对局。"
 
+msgid "{} more"
+msgid_plural "{} more"
+msgstr[0] "再显示 {} 个"
+
 msgid "{} more line"
 msgid_plural "{} more lines"
 msgstr[0] "还有 {} 个变化"
@@ -21654,6 +21857,10 @@ msgstr[0] "此区间有 {} 道你没做过的“{}”谜题。"
 msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
 msgstr[0] "{} 道谜题，答对 {} 道"
+
+msgid "{} puzzle: a performance and the themes from {}."
+msgid_plural "{} puzzles: a performance and the themes from {}."
+msgstr[0] "{} 道谜题：满 {} 道才有表现分和主题。"
 
 msgid "{} puzzles · {}"
 msgstr "{} 道谜题 · {}"
@@ -22321,6 +22528,9 @@ msgstr "{}，于 {}"
 
 msgid "{}, on {} in {} %"
 msgstr "{}，走到 {}（{} %）"
+
+msgid "{}, played again"
+msgstr "{}，重做"
 
 msgid "{}, round {}"
 msgstr "{}，第 {} 轮"
@@ -23083,6 +23293,9 @@ msgstr "↑ ↓ 选择，Enter 走棋"
 
 msgid "↑ ↓ go through the list · Enter opens · a click on a heading sorts"
 msgstr "↑ ↓ 浏览列表 · Enter 打开 · 单击列标题排序"
+
+msgid "−{} under your rating"
+msgstr "低于你的等级分 {}"
 
 msgid "● Connecting again… ({})"
 msgstr "● 正在重新连接…（{}）"

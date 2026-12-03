@@ -2200,7 +2200,7 @@ Training page* leaves.
 **Your rating** is RookStudio's own, computed with Glicko-2 as Lichess computes its puzzle ratings: a puzzle solved at
 the first try, without a hint, is won against the puzzle's rating. It starts from your Lichess puzzle rating when your
 account is linked, else at 1500, and moves fast while it is new; results of offline puzzles cannot go back to Lichess.
-*Your results by theme* (the Puzzles part) counts each theme's puzzles and how often you solved them at the first try.
+*Your puzzles*, the Puzzles part's last card, says how you do over a period (see [Your puzzles](#your-puzzles)).
 
 A puzzle you miss becomes a card of the day's review: it comes back tomorrow, then further apart each time you solve
 it; missed again, later in the same series, then the next day. All of it is kept in the profile's `puzzles` folder
@@ -2223,6 +2223,43 @@ When Lichess cannot take the answers they stay on the disk, said with what to do
 by themselves a minute later, even if RookStudio was closed meanwhile; the network down, sent again a minute later;
 the token refused, sent once the account is linked again. *Try again now* does not wait. What leaves the machine: the
 batch asked for (its theme or opening, its difficulty), then each puzzle's id with right or wrong, rated or not.
+
+### Your puzzles
+
+The last card of the Puzzles part says how you do at puzzles, from your answers kept in the profile, computed on your
+machine: nothing leaves it.
+
+- **The period**: *Today* (since 4 in the morning, when the training day starts), *7 days*, *30 days*, *90 days* or
+  *All time*; 30 days first, your choice kept.
+- **The figures**: the puzzles played; the share right at the first try; the performance, the rating at which those
+  answers were expected against the puzzles' ratings, as a tournament's performance, said against your rating (none
+  under 5 puzzles; all right or all wrong, 400 over the hardest or under the easiest); your rating, its change and its
+  curve over the period; the puzzles of the day's review, which a click opens.
+- **To work on, strengths**: the themes with 5 puzzles or more in the period, ranked by their performance. Under your
+  rating, the lowest first, they are to work on; over it, the highest first, your strengths; five each. Each bar goes
+  from your rating, the middle line, to the theme's performance, 300 points at its ends. The themes that say a puzzle's
+  length, evaluation or source (*Short puzzle*, *Crushing*, *Master games*…) are not ranked. A click on a theme chooses
+  it in the block above for your next series, its difficulty and its way kept; Enter starts it. *By opening* ranks the
+  openings' families the same way; a puzzle taken after move 20 has none.
+- **All the themes**: every theme of the period in a table, sorted by a click on a column; greyed, those with fewer
+  than 5 puzzles.
+- **The puzzles of the period**: the most recent first, *Missed only* if you like, 50 at a time. A click on one shows
+  its position, your move in orange when you missed it, the solution in green. *Play it again, without counting*
+  (Enter on the row shown) asks it on the Board, your rating and these figures left as they are; *Analyse here* opens
+  it on the Board with the engine; *The game on lichess.org* opens the game it comes from.
+
+What counts: the puzzles of a series offline and of the Lichess batches solved here, right at the first try without a
+hint, as your rating counts them. The day's review asks puzzles you saw before, and races, Woodpecker cycles and
+collections keep figures of their own: none of them is in this card.
+
+Each answer now keeps its puzzle (its position, its moves, its opening). Those kept before, which have none, find
+theirs once in the database, in the background, when the card needs them (by opening, or in the list of the period's
+puzzles): a line says it as it goes, *Cancel* stops it. Without the database on the disk they stay without their
+opening and position. What was found is kept in the profile's `puzzles/past.json`.
+
+*Your dashboard on lichess.org*, when your account is linked, opens Lichess's own page in your browser, for the
+puzzles solved there; nothing is sent from RookStudio. In Ctrl+K, *Puzzles: your figures* shows the card, and
+*Puzzles: your weakest theme* starts a series of the theme the furthest under your rating.
 
 ### Races
 

@@ -2484,7 +2484,7 @@ Aufgaben zusammen mit anderen Arten fällig, wiederholen *Nur meine Fehler* und 
 alles, ebenso Strg+K *Alles wiederholen*.
 
 ### Aufgaben
-<!-- en: puzzles c291a5f8 -->
+<!-- en: puzzles fe4c2540 -->
 
 Lichess veröffentlicht seine Aufgaben jeden Monat als Datenbank (database.lichess.org, CC0): 6.193.530 Aufgaben im
 November 2026, jede mit ihrer Wertung, ihren Themen und, vor Zug 20, ihrer Eröffnung. RookStudio bewahrt sie auf deiner
@@ -2544,8 +2544,8 @@ erneut ab, ohne zu zählen, *Zurück zur Seite Training* verlässt die Serie.
 **Deine Wertung** ist die eigene von RookStudio, mit Glicko-2 berechnet, wie Lichess seine Aufgabenwertungen berechnet:
 Eine im ersten Versuch ohne Hinweis gelöste Aufgabe ist gegen die Wertung der Aufgabe gewonnen. Sie beginnt bei deiner
 Lichess-Aufgabenwertung, wenn dein Konto verknüpft ist, sonst bei 1500, und bewegt sich schnell, solange sie neu ist;
-Ergebnisse von Offline-Aufgaben können nicht an Lichess zurückgehen. *Deine Ergebnisse nach Thema* (der Teil Aufgaben)
-zählt die Aufgaben jedes Themas und wie oft du sie im ersten Versuch gelöst hast.
+Ergebnisse von Offline-Aufgaben können nicht an Lichess zurückgehen. *Deine Aufgaben*, die letzte Karte des Teils
+Aufgaben, zeigt, wie du über einen Zeitraum abschneidest (siehe [Deine Aufgaben](#deine-aufgaben)).
 
 Eine verfehlte Aufgabe wird zu einer Karte der Wiederholung des Tages: Sie kommt morgen wieder, dann in größeren
 Abständen, je öfter du sie löst; erneut verfehlt, später in derselben Serie, dann am nächsten Tag. All das wird im
@@ -2573,6 +2573,48 @@ Anfragen (429), eine Minute später von selbst erneut gesendet, auch wenn RookSt
 Netz weg, eine Minute später erneut gesendet; das Token abgelehnt, gesendet, sobald das Konto erneut verknüpft ist.
 *Jetzt erneut versuchen* wartet nicht. Was den Computer verlässt: die Anfrage nach dem Paket (sein Thema oder seine
 Eröffnung, seine Schwierigkeit), dann die ID jeder Aufgabe mit richtig oder falsch, gewertet oder nicht.
+
+### Deine Aufgaben
+<!-- en: your-puzzles ccf626dc -->
+
+Die letzte Karte des Teils Aufgaben zeigt, wie du bei Aufgaben abschneidest, aus deinen im Profil gespeicherten
+Antworten, auf deinem Rechner berechnet: Nichts verlässt ihn.
+
+- **Der Zeitraum**: *Heute* (seit 4 Uhr morgens, wenn der Trainingstag beginnt), *7 Tage*, *30 Tage*, *90 Tage* oder
+  *Gesamt*; zuerst 30 Tage, deine Wahl bleibt gespeichert.
+- **Die Zahlen**: die gespielten Aufgaben; der Anteil im ersten Versuch richtig; die Performance, die Wertung, bei der
+  diese Antworten gegen die Wertungen der Aufgaben zu erwarten waren, wie eine Turnier-Performance, gegenüber deiner
+  Wertung angegeben (keine unter 5 Aufgaben; alles richtig oder alles falsch: 400 über der schwersten oder unter der
+  leichtesten); deine Wertung, ihre Änderung und ihre Kurve über den Zeitraum; die Aufgaben der Wiederholung des Tages,
+  die ein Klick öffnet.
+- **Zu üben, Stärken**: die Themen mit 5 oder mehr Aufgaben im Zeitraum, nach ihrer Performance geordnet. Unter deiner
+  Wertung, die niedrigste zuerst, sind sie zu üben; darüber, die höchste zuerst, deine Stärken; je fünf. Jeder Balken
+  reicht von deiner Wertung, der Mittellinie, bis zur Performance des Themas, 300 Punkte an seinen Enden. Themen, die
+  Länge, Bewertung oder Herkunft einer Aufgabe angeben (*Kurze Aufgabe*, *Vernichtend*, *Meisterpartien*…), werden nicht
+  geordnet. Ein Klick auf ein Thema wählt es im Block darüber für deine nächste Serie, Schwierigkeit und Art bleiben;
+  Enter startet sie. *Nach Eröffnung* ordnet die Eröffnungsfamilien ebenso; eine nach dem 20. Zug genommene Aufgabe hat
+  keine.
+- **Alle Themen**: jedes Thema des Zeitraums in einer Tabelle, sortiert durch einen Klick auf eine Spalte; grau jene mit
+  weniger als 5 Aufgaben.
+- **Die Aufgaben des Zeitraums**: die neuesten zuerst, auf Wunsch *Nur verfehlte*, 50 auf einmal. Ein Klick auf eine
+  zeigt ihre Stellung, deinen Zug in Orange, wenn du sie verfehlt hast, die Lösung in Grün. *Noch einmal spielen, ohne
+  zu zählen* (Enter auf der gezeigten Zeile) stellt sie auf dem Brett, deine Wertung und diese Zahlen bleiben, wie sie
+  sind; *Hier analysieren* öffnet sie auf dem Brett mit der Engine; *Die Partie auf lichess.org* öffnet die Partie, aus
+  der sie stammt.
+
+Was zählt: die Aufgaben einer Offline-Serie und der hier gelösten Lichess-Pakete, im ersten Versuch ohne Hinweis
+richtig, so wie deine Wertung sie zählt. Die Wiederholung des Tages stellt schon gesehene Aufgaben, und Rennen,
+Woodpecker-Zyklen und Sammlungen haben eigene Zahlen: Keines davon ist in dieser Karte.
+
+Jede Antwort behält jetzt ihre Aufgabe (ihre Stellung, ihre Züge, ihre Eröffnung). Die früher gespeicherten, die keine
+haben, finden ihre einmal in der Datenbank, im Hintergrund, wenn die Karte sie braucht (nach Eröffnung oder in der Liste
+der Aufgaben des Zeitraums): Eine Zeile zeigt den Fortschritt, *Abbrechen* hält die Suche an. Ohne die Datenbank auf der
+Festplatte bleiben sie ohne Eröffnung und Stellung. Was gefunden wurde, wird in der Datei `puzzles/past.json` des
+Profils gespeichert.
+
+*Dein Dashboard auf lichess.org* öffnet, wenn dein Konto verknüpft ist, die eigene Seite von Lichess in deinem Browser,
+für die dort gelösten Aufgaben; RookStudio sendet nichts. In Strg+K zeigt *Aufgaben: deine Zahlen* die Karte, und
+*Aufgaben: dein schwächstes Thema* startet eine Serie des Themas, das am weitesten unter deiner Wertung liegt.
 
 ### Rennen
 <!-- en: races 5ed5a248 -->

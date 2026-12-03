@@ -203,6 +203,9 @@ msgstr[0] "+{} новая партия"
 msgstr[1] "+{} новые партии"
 msgstr[2] "+{} новых партий"
 
+msgid "+{} over your rating"
+msgstr "+{} выше вашего рейтинга"
+
 msgid "+{} point"
 msgid_plural "+{} points"
 msgstr[0] "+{} очко"
@@ -323,6 +326,9 @@ msgstr "200k узлов"
 msgid "3. On lichess.org, the analysis board offers “{}” in its engine menu."
 msgstr "3. На lichess.org доска анализа предлагает «{}» в своём меню движков."
 
+msgid "30 days"
+msgstr "30 дней"
+
 msgid "3D board"
 msgstr "3D-доска"
 
@@ -331,6 +337,12 @@ msgstr "50 ходов {}/100"
 
 msgid "50-move rule"
 msgstr "правило 50 ходов"
+
+msgid "7 days"
+msgstr "7 дней"
+
+msgid "90 days"
+msgstr "90 дней"
 
 msgid "95 % interval"
 msgstr "Интервал 95 %"
@@ -437,6 +449,9 @@ msgstr "Щелчок запрашивает у Lichess партии игрока
 msgid "A click asks Lichess's explorer for this position, as the Tree tab does: the position and its filters only."
 msgstr "Щелчок запрашивает эту позицию у справочника Lichess, как это делает вкладка «Дерево»: только позицию и её фильтры."
 
+msgid "A click chooses it for the next series, in the block above."
+msgstr "Щелчок выбирает его для следующей серии в блоке выше."
+
 msgid "A click chooses the game; a double click follows it on the board."
 msgstr "Щелчок выбирает партию; двойной щелчок — следить за ней на доске."
 
@@ -463,6 +478,9 @@ msgstr "Щелчок по варианту открывает его на стр
 
 msgid "A click on a move shows it, in a variation too; ← and → go through the moves, F turns the board over."
 msgstr "Щелчок по ходу показывает его, в том числе в варианте; ← и → — перемещение по ходам, F переворачивает доску."
+
+msgid "A click on a row shows its position and solution here; Enter on it again plays it again."
+msgstr "Щелчок по строке показывает здесь позицию и решение; повторный Enter на ней — решить её снова."
 
 msgid "A click on a square then empties it. A right click empties a square whatever is chosen."
 msgstr "Тогда щелчок по полю очищает его. Щелчок правой кнопкой очищает поле, что бы ни было выбрано."
@@ -890,6 +908,9 @@ msgstr "Программа не играет в турнирах ни блиц, 
 msgid "A program there… (a new engine of the library)"
 msgstr "Программа на этой машине… (новый движок библиотеки)"
 
+msgid "A puzzle"
+msgstr "Задача"
+
 msgid "A race leaves your rating as it is: speed is not strength. A missed puzzle still goes to review; the one cut by the end of time does not."
 msgstr "Забег не меняет ваш рейтинг: скорость — не сила. Нерешённая задача всё равно идёт на повторение; прерванная окончанием времени — нет."
 
@@ -934,6 +955,9 @@ msgstr "Отдельный движок"
 
 msgid "A series"
 msgstr "Серия"
+
+msgid "A series offline or a Lichess batch solved here counts; the day's review, races, Woodpecker cycles and collections keep figures of their own."
+msgstr "Учитываются офлайн-серии и пакеты Lichess, решённые здесь; у повторения дня, забегов, циклов Woodpecker и коллекций свои показатели."
 
 msgid "A series stopped midway keeps its answers. The missed ones come back in “To review today” (FSRS): tomorrow, then further apart when they are right."
 msgstr "Прерванная серия сохраняет свои ответы. Нерешённые возвращаются в «К повторению сегодня» (FSRS): завтра, а затем, если решены верно, всё реже."
@@ -1436,14 +1460,23 @@ msgstr "Все трансляции в эфире ({})"
 msgid "All the games of the position in “{}” ›"
 msgstr "Все партии с этой позицией в «{}» ›"
 
+msgid "All the openings ({})"
+msgstr "Все дебюты ({})"
+
 msgid "All the players ({})"
 msgstr "Все игроки ({})"
+
+msgid "All the themes ({})"
+msgstr "Все темы ({})"
 
 msgid "All themes…"
 msgstr "Все темы…"
 
 msgid "All these engines are already in the library."
 msgstr "Все эти движки уже есть в библиотеке."
+
+msgid "All time"
+msgstr "Всё время"
 
 msgid "All to default"
 msgstr "Всё по умолчанию"
@@ -1633,6 +1666,9 @@ msgstr "Обновление остановилось на {} из {}."
 
 msgid "Analyse"
 msgstr "Анализировать"
+
+msgid "Analyse here"
+msgstr "Анализировать здесь"
 
 msgid "Analyse here · Alt+A"
 msgstr "Анализировать здесь · Alt+A"
@@ -2027,6 +2063,9 @@ msgstr "В конце пакета ваши ответы ({}) уходят на 
 msgid "At the end of a PGN file…"
 msgstr "В конец файла PGN…"
 
+msgid "At the first try"
+msgstr "С первой попытки"
+
 msgid "At the import, a game already there from another source is told in its report, with “Merge them”: never merged without your click."
 msgstr "При импорте партия, уже имеющаяся из другого источника, указывается в отчёте с кнопкой «Слить их»: без вашего щелчка ничего не сливается."
 
@@ -2074,6 +2113,9 @@ msgstr "Средняя длина партий в ходах."
 
 msgid "Average loss"
 msgstr "Средняя потеря"
+
+msgid "Average rating"
+msgstr "Средний рейтинг"
 
 msgid "Average rating of the opponents"
 msgstr "Средний рейтинг соперников"
@@ -2366,6 +2408,9 @@ msgstr "ход чёрных"
 msgid "Black to play"
 msgstr "Ход чёрных"
 
+msgid "Black to play."
+msgstr "Ход чёрных."
+
 msgid "Black wins"
 msgstr "чёрные выигрывают"
 
@@ -2645,8 +2690,14 @@ msgstr "По числу"
 msgid "By month"
 msgstr "По месяцам"
 
+msgid "By opening"
+msgstr "По дебютам"
+
 msgid "By score"
 msgstr "По очкам"
+
+msgid "By theme"
+msgstr "По темам"
 
 msgid "By time control"
 msgstr "По контролю времени"
@@ -5393,6 +5444,9 @@ msgstr "Зелёная"
 msgid "Grey"
 msgstr "Серая"
 
+msgid "Greyed: fewer than {} puzzles in the period, no performance. A click on a row chooses it, as in the lists."
+msgstr "Серым: меньше {} задач за период, без перфоманса. Щелчок по строке выбирает её, как в списках."
+
 msgid "Group"
 msgstr "Группа"
 
@@ -6383,6 +6437,12 @@ msgstr "Его путь скопирован в буфер обмена."
 msgid "Its play"
 msgstr "Его игра"
 
+msgid "Its position was not kept: answered before this version, and the database does not hold it."
+msgstr "Позиция не сохранена: решено до этой версии, а в базе её нет."
+
+msgid "Its position was not kept: answered before this version, and the database is not on the disk."
+msgstr "Позиция не сохранена: решено до этой версии, а базы нет на диске."
+
 msgid "Its positions with a best move (bm), moves to avoid (am) or STS points, in the Suites page."
 msgstr "Его позиции с лучшим ходом (bm), ходами, которых следует избегать (am), или очками STS — на странице «Наборы»."
 
@@ -6863,6 +6923,9 @@ msgstr "Lichess просит подождать минуту: слишком м�
 msgid "Lichess asks to wait a minute: your moves are kept, the judging goes on by itself."
 msgstr "Lichess просит подождать минуту: ваши ходы сохраняются, оценка продолжится сама."
 
+msgid "Lichess batch"
+msgstr "пакет Lichess"
+
 msgid "Lichess bookmarks"
 msgstr "Закладки Lichess"
 
@@ -7313,6 +7376,9 @@ msgstr "Откроется страница Lichess: войдите под уч�
 msgid "Lichess's page opens; your account stays linked meanwhile, and the token it replaces is revoked. The same permission serves the lock and the challenges received."
 msgstr "Открывается страница Lichess; учётная запись тем временем остаётся привязанной, а заменяемый токен отзывается. Это же разрешение служит для блокировки и для полученных вызовов."
 
+msgid "Lichess's page, in your browser: nothing is sent from here."
+msgstr "Страница Lichess в вашем браузере: отсюда ничего не отправляется."
+
 msgid "Lichess's page, logged in with the bot's account, the permission to play as a bot (bot:play) ticked."
 msgstr "Страница Lichess, вход под учётной записью бота, отмечено разрешение играть как бот (bot:play)."
 
@@ -7612,6 +7678,9 @@ msgstr "Поискать более новый список"
 
 msgid "Look for new games"
 msgstr "Искать новые партии"
+
+msgid "Look for the openings and positions of your answers from before"
+msgstr "Найти дебюты и позиции ваших прежних ответов"
 
 msgid "Look for their new versions once a day, when the Engines page opens"
 msgstr "Проверять новые версии раз в сутки, при открытии страницы «Движки»"
@@ -7988,8 +8057,14 @@ msgstr "Минуты и секунды добавки на ход или дни 
 msgid "Minutes for the game."
 msgstr "Минуты на партию."
 
+msgid "Missed"
+msgstr "Ошибка"
+
 msgid "Missed chances"
 msgstr "Упущенные возможности"
+
+msgid "Missed only"
+msgstr "Только ошибки"
 
 msgid "Missed: it comes back at the next cycle."
 msgstr "Не решено: задача вернётся в следующем цикле."
@@ -8597,6 +8672,9 @@ msgstr "Сейчас нет официальных трансляций."
 msgid "No opening book: every game starts from the initial position"
 msgstr "Без дебютной книги: каждая партия начинается из начальной позиции"
 
+msgid "No opening has {} puzzles in this period yet."
+msgstr "Ни у одного дебюта пока нет {} задач за этот период."
+
 msgid "No options yet: click Read the UCI options again."
 msgstr "Опций пока нет: нажмите «Перечитать опции UCI»."
 
@@ -8642,6 +8720,9 @@ msgstr "Без профиля: это настройки этого турнир
 msgid "No public study on this account."
 msgstr "У этой учётной записи нет публичных исследований."
 
+msgid "No puzzle in {} days."
+msgstr "Ни одной задачи за {} дней."
+
 msgid "No puzzle left of this choice at these ratings."
 msgstr "Задач этого выбора с такими рейтингами больше нет."
 
@@ -8659,6 +8740,12 @@ msgstr "В этой базе нет задач «{}»."
 
 msgid "No puzzle to solve now"
 msgstr "Сейчас задач нет"
+
+msgid "No puzzle today."
+msgstr "Сегодня ни одной задачи."
+
+msgid "No puzzle yet: your first series fills this card."
+msgstr "Пока нет задач: ваша первая серия заполнит эту карточку."
 
 msgid "No queens"
 msgstr "Без ферзей"
@@ -8732,6 +8819,9 @@ msgstr "В этой партии возврат ходов не разрешён
 msgid "No template yet."
 msgstr "Шаблонов пока нет."
 
+msgid "No theme has {} puzzles in this period yet."
+msgstr "Ни у одной темы пока нет {} задач за этот период."
+
 msgid "No theory from “{}” before the first error"
 msgstr "В «{}» нет теории до первой ошибки"
 
@@ -8792,6 +8882,9 @@ msgstr "Нет"
 msgid "None has its opening tree yet: import games on the Databases page."
 msgstr "Ни у одной базы пока нет дебютного дерева: импортируйте партии на странице «Базы»."
 
+msgid "None in this period."
+msgstr "За этот период нет."
+
 msgid "None in your databases (Settings › Your names)."
 msgstr "В ваших базах нет ни одной (Параметры › Ваши имена)."
 
@@ -8827,9 +8920,6 @@ msgstr "Пока нет."
 
 msgid "None yet: a study is read on the Lichess page."
 msgstr "Пока нет: исследования читаются на странице Lichess."
-
-msgid "None yet: each puzzle answered counts for its themes."
-msgstr "Пока нет: каждая решённая задача учитывается для своих тем."
 
 msgid "None yet: make one on the Openings page."
 msgstr "Пока нет: создайте его на странице «Дебюты»."
@@ -9947,6 +10037,9 @@ msgstr "Всё равно играть"
 msgid "Play games again"
 msgstr "Переиграть партии"
 
+msgid "Play it again, without counting"
+msgstr "Решить снова, без учёта"
+
 msgid "Play it on lichess.org"
 msgstr "Играть на lichess.org"
 
@@ -10003,6 +10096,9 @@ msgstr "Сыграно"
 
 msgid "Played again right, it no longer counts: the grade is given at the first move."
 msgstr "Повторное верное решение больше не засчитывается: оценка ставится по первому ходу."
+
+msgid "Played again, it counts neither for your rating nor for these figures; missed, it is already in the day's review."
+msgstr "Повторное решение не влияет ни на рейтинг, ни на эти показатели; задача с ошибкой уже есть в повторении дня."
 
 msgid "Played again: it no longer counts."
 msgstr "Сыграно повторно: больше не засчитывается."
@@ -10337,6 +10433,12 @@ msgstr "Убирает эту карточку насовсем; «Быстры�
 msgid "Puzzle"
 msgstr "Задача"
 
+msgid "Puzzle theme"
+msgstr "Тема"
+
+msgid "Puzzle {} · {}"
+msgstr "Задача {} · {}"
+
 msgid "Puzzles"
 msgstr "Задачи"
 
@@ -10366,6 +10468,12 @@ msgstr "Задачи: случайные"
 
 msgid "Puzzles: random · {}"
 msgstr "Задачи: случайные · {}"
+
+msgid "Puzzles: your figures"
+msgstr "Задачи: ваши показатели"
+
+msgid "Puzzles: your weakest theme, {}"
+msgstr "Задачи: ваша самая слабая тема, {}"
 
 msgid "Puzzles: {}"
 msgstr "Задачи: {}"
@@ -11036,11 +11144,11 @@ msgstr "После разбора они дадут свои упражнени�
 msgid "Rewrite"
 msgstr "Переписать"
 
+msgid "Right"
+msgstr "Верно"
+
 msgid "Right after a hint, in {}: next review {}."
 msgstr "Верно после подсказки, за {}: следующее повторение {}."
-
-msgid "Right at the first try"
-msgstr "Верно с первой попытки"
 
 msgid "Right at the first try, in {}: next review {}."
 msgstr "Верно с первой попытки, за {}: следующее повторение {}."
@@ -12233,6 +12341,9 @@ msgstr "Остановка…"
 msgid "Streak: {} of {} · {} more right: +{} s"
 msgstr "Серия: {} из {} · осталось верных: {} → +{} с"
 
+msgid "Strengths"
+msgstr "Сильные стороны"
+
 msgid "Strong games on Lichess"
 msgstr "Сильные партии на Lichess"
 
@@ -13162,6 +13273,9 @@ msgstr "Повторение дня в одном месте и задачи Lic
 
 msgid "The day's review is done."
 msgstr "Повторение дня завершено."
+
+msgid "The day's review: the puzzles you missed, back when they are due."
+msgstr "Повторение дня: задачи, в которых вы ошиблись, возвращаются в свой срок."
 
 msgid "The defender plays the move that resists the longest. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
 msgstr "Защищающаяся сторона делает ход, который сопротивляется дольше всего. Каждый ход сразу оценивается: вердикт сохраняется или меняется, и вы узнаёте об этом, прежде чем продолжить."
@@ -14261,6 +14375,12 @@ msgstr "Единственный ход в пределах 0.3 пешки от 
 msgid "The opening"
 msgstr "Дебют"
 
+msgid "The opening and position of your {} answer from before, looked for in the database"
+msgid_plural "The openings and positions of your {} answers from before, looked for in the database"
+msgstr[0] "Дебют и позиция вашего {} прежнего ответа ищутся в базе"
+msgstr[1] "Дебюты и позиции ваших {} прежних ответов ищутся в базе"
+msgstr[2] "Дебюты и позиции ваших {} прежних ответов ищутся в базе"
+
 msgid "The opening book must be an .epd, .pgn or .bin (Polyglot) file."
 msgstr "Дебютная книга должна быть файлом .epd, .pgn или .bin (Polyglot)."
 
@@ -14630,6 +14750,9 @@ msgstr "Очередь ждёт «Продолжить всё»."
 msgid "The rail"
 msgstr "Панель навигации"
 
+msgid "The rating at which your answers at the first try were expected against these puzzles, as a tournament's performance. Over the period chosen; under {} puzzles, none. All right or all wrong: 400 over the hardest or under the easiest. It does not move your rating."
+msgstr "Рейтинг, при котором ожидались ваши ответы с первой попытки против этих задач, как турнирный перфоманс. За выбранный период; меньше {} задач — нет. Всё верно или всё неверно: на 400 выше самой трудной или ниже самой лёгкой. Ваш рейтинг он не меняет."
+
 msgid "The rating change by FIDE's formula: K × (score − expected score) over the games rated; a forfeit counts in the points only."
 msgstr "Изменение рейтинга по формуле ФИДЕ: K × (результат − ожидаемый результат) по обсчитываемым партиям; неявка учитывается только в очках."
 
@@ -14875,6 +14998,9 @@ msgstr "Решение"
 
 msgid "The solution move by move · →"
 msgstr "Решение ход за ходом · →"
+
+msgid "The solution, in green: {}"
+msgstr "Решение, зелёным: {}"
 
 msgid "The solution: {}"
 msgstr "Решение: {}"
@@ -15272,6 +15398,12 @@ msgstr "Уже записанные партии ({}) остаются; прод
 msgid "The {} games looked at in {}. A database made of one source has none: the duplicates of one file do not come in at the import."
 msgstr "Просмотрено партий: {} за {}. В базе из одного источника их нет: дубликаты одного файла не попадают в неё при импорте."
 
+msgid "The {} puzzle of the period"
+msgid_plural "The {} puzzles of the period"
+msgstr[0] "{} задача периода"
+msgstr[1] "{} задачи периода"
+msgstr[2] "{} задач периода"
+
 msgid "The {} to confirm"
 msgstr "К подтверждению: {}"
 
@@ -15617,6 +15749,9 @@ msgstr "Время на ход"
 msgid "Time played"
 msgstr "Время в игре"
 
+msgid "Time taken"
+msgstr "Время"
+
 msgid "Time used"
 msgstr "Затрачено времени"
 
@@ -15692,11 +15827,17 @@ msgstr "Чтобы показывать партии игроков, на кот
 msgid "To the repertoire"
 msgstr "В репертуар"
 
+msgid "To work on"
+msgstr "Над чем работать"
+
 msgid "To {}"
 msgstr "В {}"
 
 msgid "Today"
 msgstr "Сегодня"
+
+msgid "Today {}"
+msgstr "Сегодня {}"
 
 msgid "Today: {}, {}."
 msgstr "Сегодня: {}, {}."
@@ -16523,6 +16664,9 @@ msgstr "Ход белых"
 msgid "White to play and win"
 msgstr "Белые начинают и выигрывают"
 
+msgid "White to play."
+msgstr "Ход белых."
+
 msgid "White wins"
 msgstr "белые выигрывают"
 
@@ -16736,6 +16880,9 @@ msgstr "Без остановки: текущие партии продолжа�
 msgid "Without tables, the endgames that need them are greyed, each with what it needs; the other exercises work. Online, a cut makes the endgame wait: your moves are kept, the judging goes on when the network comes back."
 msgstr "Без таблиц эндшпили, которым они нужны, затенены, и у каждого указано, что ему нужно; остальные упражнения работают. Онлайн обрыв связи заставляет эндшпиль ждать: ваши ходы сохраняются, оценка продолжится, когда вернётся сеть."
 
+msgid "Without the database on the disk, your answers from before this version stay without their opening and position."
+msgstr "Без базы на диске ваши ответы до этой версии останутся без дебюта и позиции."
+
 msgid "Without the model: {}."
 msgstr "Без модели: {}."
 
@@ -16891,6 +17038,9 @@ msgstr "X: лучший ход соперника, если бы он мог х�
 
 msgid "Years"
 msgstr "Годы"
+
+msgid "Yesterday {}"
+msgstr "Вчера {}"
 
 msgid "You"
 msgstr "Вы"
@@ -17081,6 +17231,9 @@ msgstr "Ваша партия по переписке проходит чере�
 msgid "Your correspondence games: their positions are never analysed"
 msgstr "Ваши партии по переписке: их позиции никогда не анализируются"
 
+msgid "Your dashboard on lichess.org"
+msgstr "Ваша панель на lichess.org"
+
 msgid "Your databases"
 msgstr "Ваши базы"
 
@@ -17270,6 +17423,9 @@ msgstr "Ход белых: {}-й ход"
 msgid "Your move, White: win"
 msgstr "Ход белых: выиграйте"
 
+msgid "Your move, in orange: {}"
+msgstr "Ваш ход, оранжевым: {}"
+
 msgid "Your move, the best"
 msgstr "Ваш ход, лучший"
 
@@ -17330,11 +17486,17 @@ msgstr "Ваша собственная партия: здесь она нико
 msgid "Your public studies only: RookStudio may not read the others."
 msgstr "Только ваши публичные исследования: RookStudio не может читать остальные."
 
+msgid "Your puzzles"
+msgstr "Ваши задачи"
+
 msgid "Your question about the position or the game"
 msgstr "Ваш вопрос о позиции или партии"
 
 msgid "Your rating"
 msgstr "Ваш рейтинг"
+
+msgid "Your rating after each puzzle of the period solved offline."
+msgstr "Ваш рейтинг после каждой задачи периода, решённой офлайн."
 
 msgid "Your rating {}"
 msgstr "Ваш рейтинг {}"
@@ -17371,9 +17533,6 @@ msgstr "Комментарии ваших репертуаров тоже в д�
 
 msgid "Your repertoires' comments too"
 msgstr "Также комментарии ваших репертуаров"
-
-msgid "Your results by theme"
-msgstr "Ваши результаты по темам"
 
 msgid "Your reviewed games' mistakes, turned into exercises."
 msgstr "Ошибки ваших разобранных партий, превращённые в упражнения."
@@ -17842,6 +18001,9 @@ msgstr "в ключевые моменты ({})"
 
 msgid "at the start"
 msgstr "в начале"
+
+msgid "at your rating"
+msgstr "на уровне вашего рейтинга"
 
 msgid "at {}"
 msgstr "на ходу {}"
@@ -19118,6 +19280,9 @@ msgstr "другой…"
 msgid "over"
 msgstr "завершено"
 
+msgid "over your rating"
+msgstr "выше вашего рейтинга"
+
 msgid "own book {}, all of it"
 msgstr "собственная книга {}, целиком"
 
@@ -19180,6 +19345,9 @@ msgstr "в среднем потеряно пешек за ход"
 
 msgid "per right puzzle"
 msgstr "на верную задачу"
+
+msgid "performance"
+msgstr "перфоманс"
 
 msgid "performance {}"
 msgstr "перфоманс {}"
@@ -19280,8 +19448,26 @@ msgstr "предварительный рейтинг"
 msgid "public"
 msgstr "публичное"
 
+msgid "puzzle in {} days"
+msgid_plural "puzzles in {} days"
+msgstr[0] "задача за {} дней"
+msgstr[1] "задачи за {} дней"
+msgstr[2] "задач за {} дней"
+
 msgid "puzzle rated {}"
 msgstr "задача с рейтингом {}"
+
+msgid "puzzle since {}"
+msgid_plural "puzzles since {}"
+msgstr[0] "задача с {}"
+msgstr[1] "задачи с {}"
+msgstr[2] "задач с {}"
+
+msgid "puzzle today"
+msgid_plural "puzzles today"
+msgstr[0] "задача сегодня"
+msgstr[1] "задачи сегодня"
+msgstr[2] "задач сегодня"
 
 msgid "puzzle {}"
 msgstr "задача {}"
@@ -19301,6 +19487,18 @@ msgstr "случайность {}"
 msgid "rank {} of {}"
 msgstr "место {} из {}"
 
+msgid "ranked from {} puzzles in the period · {} theme played"
+msgid_plural "ranked from {} puzzles in the period · {} themes played"
+msgstr[0] "в рейтинге от {} задач за период · сыграна {} тема"
+msgstr[1] "в рейтинге от {} задач за период · сыграно {} темы"
+msgstr[2] "в рейтинге от {} задач за период · сыграно {} тем"
+
+msgid "ranked from {} puzzles · {} puzzle of the period has no opening (after move 20)"
+msgid_plural "ranked from {} puzzles · {} puzzles of the period have no opening (after move 20)"
+msgstr[0] "в рейтинге от {} задач · у {} задачи периода нет дебюта (после 20-го хода)"
+msgstr[1] "в рейтинге от {} задач · у {} задач периода нет дебюта (после 20-го хода)"
+msgstr[2] "в рейтинге от {} задач · у {} задач периода нет дебюта (после 20-го хода)"
+
 msgid "rapid"
 msgstr "рапид"
 
@@ -19315,6 +19513,9 @@ msgstr "с рейтингом от"
 
 msgid "rated only"
 msgstr "только рейтинговые"
+
+msgid "rating {}"
+msgstr "рейтинг {}"
 
 msgid "ratings"
 msgstr "рейтинги"
@@ -19447,6 +19648,9 @@ msgstr[2] "найден с помощью таблиц ({} обращений)"
 
 msgid "send at startup"
 msgstr "отправить при запуске"
+
+msgid "series offline and Lichess batches, at the first try"
+msgstr "офлайн-серии и пакеты Lichess, с первой попытки"
 
 msgid "set by hand"
 msgstr "задано вручную"
@@ -19735,6 +19939,9 @@ msgstr "написание заголовков"
 
 msgid "the host key of {} cannot be checked: its fingerprint could not be computed"
 msgstr "ключ хоста {} нельзя проверить: не удалось вычислить его отпечаток"
+
+msgid "the last one on {}"
+msgstr "последняя — {}"
 
 msgid "the last, {}, in green"
 msgstr "последнее, {}, — зелёным"
@@ -20165,6 +20372,9 @@ msgstr[0] "неравные дебюты заменяются (±{} cp в теч
 msgstr[1] "неравные дебюты заменяются (±{} cp в течение {} ходов)"
 msgstr[2] "неравные дебюты заменяются (±{} cp в течение {} ходов)"
 
+msgid "under your rating"
+msgstr "ниже вашего рейтинга"
+
 msgid "unlisted"
 msgstr "по ссылке"
 
@@ -20341,6 +20551,9 @@ msgstr "сначала ваши имена"
 
 msgid "your own game: not shown"
 msgstr "ваша собственная партия: не показывается"
+
+msgid "your rating"
+msgstr "ваш рейтинг"
 
 msgid "your rating {}{}"
 msgstr "ваш рейтинг {}{}"
@@ -21779,6 +21992,12 @@ msgstr[0] "{} месяц уже добавлен; последний запра�
 msgstr[1] "{} месяца уже добавлены; последний запрашивается снова — он мог пополниться."
 msgstr[2] "{} месяцев уже добавлено; последний запрашивается снова — он мог пополниться."
 
+msgid "{} more"
+msgid_plural "{} more"
+msgstr[0] "ещё {}"
+msgstr[1] "ещё {}"
+msgstr[2] "ещё {}"
+
 msgid "{} more line"
 msgid_plural "{} more lines"
 msgstr[0] "ещё {} вариант"
@@ -22390,6 +22609,12 @@ msgid_plural "{} puzzles, {} right"
 msgstr[0] "{} задача, решено {}"
 msgstr[1] "{} задачи, решено {}"
 msgstr[2] "{} задач, решено {}"
+
+msgid "{} puzzle: a performance and the themes from {}."
+msgid_plural "{} puzzles: a performance and the themes from {}."
+msgstr[0] "{} задача: перфоманс и темы — от {}."
+msgstr[1] "{} задачи: перфоманс и темы — от {}."
+msgstr[2] "{} задач: перфоманс и темы — от {}."
 
 msgid "{} puzzles · {}"
 msgstr "задач: {} · {}"
@@ -23149,6 +23374,9 @@ msgstr "{}, {}"
 
 msgid "{}, on {} in {} %"
 msgstr "{}, на {} в {} %"
+
+msgid "{}, played again"
+msgstr "{}, повторно"
 
 msgid "{}, round {}"
 msgstr "{}, тур {}"
@@ -23953,6 +24181,9 @@ msgstr "↑ ↓ — выбор, Enter — сыграть"
 
 msgid "↑ ↓ go through the list · Enter opens · a click on a heading sorts"
 msgstr "↑ ↓ — по списку · Enter — открыть · щелчок по заголовку — сортировка"
+
+msgid "−{} under your rating"
+msgstr "−{} ниже вашего рейтинга"
 
 msgid "● Connecting again… ({})"
 msgstr "● Повторное подключение… ({})"

@@ -13,9 +13,9 @@ disableKinds = ["taxonomy", "term", "rss"]
   repo = "https://github.com/jromang/rookstudio"
   forum = "https://rookstudio.discourse.group"
   release_api = "https://api.github.com/repos/jromang/rookstudio/releases/latest"
-  # The languages whose site texts (i18n/) are complete: a first visit from a browser in one of them opens it.
-  # The guide's pages exist in all eight; the other languages' site texts fall back to English until translated.
-  auto_languages = ["fr"]
+  # The languages a first visit from a browser in one of them opens (English is the default). A language whose site
+  # texts (i18n/) are not complete stays out: its missing texts would show in English.
+  auto_languages = ["fr", "de", "es", "it", "pt-br", "ru", "zh-cn"]
 
 [languages]
   [languages.en]

@@ -76,6 +76,8 @@ key_comment = "comment"
 key_undo = "undo"
 key_tree = "the tree"
 key_review = "review the game"
+kbd_ctrl = "Ctrl"
+kbd_enter = "Enter"
 
 also_title = "Also in RookStudio"
 a1_t = "Play against an engine"

@@ -36,7 +36,7 @@
       <h2>{{ i18n (printf "f%s_title" $f.n) }}</h2>
       <p>{{ i18n (printf "f%s_text" $f.n) }}</p>
       {{- with $f.keys }}
-      <p class="keys">{{ range . }}<span>{{ range $j, $k := .k }}{{ if $j }} {{ end }}<kbd>{{ $k }}</kbd>{{ end }} {{ i18n .t }}</span>{{ end }}</p>
+      <p class="keys">{{ range . }}<span>{{ range $j, $k := .k }}{{ if $j }} {{ end }}<kbd>{{ index (dict "Ctrl" (i18n "kbd_ctrl") "Enter" (i18n "kbd_enter")) $k | default $k }}</kbd>{{ end }} {{ i18n .t }}</span>{{ end }}</p>
       {{- end }}
     </div>
     {{ partial "shot.html" (dict "name" $f.shot "alt" (i18n (printf "f%s_alt" $f.n)) "caption" (i18n (printf "f%s_caption" $f.n))) }}

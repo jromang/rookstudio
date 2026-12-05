@@ -76,6 +76,8 @@ key_comment = "commentaire"
 key_undo = "annuler"
 key_tree = "l’arbre"
 key_review = "revoir la partie"
+kbd_ctrl = "Ctrl"
+kbd_enter = "Entrée"
 
 also_title = "Et aussi dans RookStudio"
 a1_t = "Jouer contre un moteur"

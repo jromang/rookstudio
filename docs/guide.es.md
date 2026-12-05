@@ -2381,53 +2381,53 @@ se ocultan con el árbol.
 ## Proyectos de análisis
 <!-- en: analysis-projects 6f727597 -->
 
-Un proyecto de análisis deja una o varias posiciones a tus motores durante horas o días. Hacen crecer un árbol de
-análisis de jugadas candidatas y respuestas, profundizan en las líneas que importan y guardan todo lo que encuentran; tú
-recorres el árbol y lo diriges mientras crece. La página **Proyectos de análisis** está en la vista ya hecha *Análisis*
-(Ctrl+3 cuando la añades: el Inicio la ofrece una vez, *Ahora no* deja tus vistas como están), en *Todo* y en Ctrl+K
+Un proyecto de análisis deja una o varias posiciones a sus motores durante horas o días. Hacen crecer un árbol de
+análisis de jugadas candidatas y respuestas, profundizan en las líneas que importan y guardan todo lo que encuentran; usted
+recorre el árbol y lo dirige mientras crece. La página **Proyectos de análisis** está en la vista ya hecha *Análisis*
+(Ctrl+3 cuando la añade: el Inicio la ofrece una vez, *Ahora no* deja sus vistas como están), en *Todo* y en Ctrl+K
 *Proyectos de análisis*.
 
 - **Un proyecto nuevo**: *Proyecto nuevo…*, o Ctrl+K *Analizar esta posición a fondo* desde el Tablero, abre su hoja en
   la página. Parte de la posición que muestra el Tablero, o de posiciones pegadas o leídas de un archivo (EPD o FEN, una
   por línea), cada una analizada entonces una vez y guardada, sin árbol. *Empezar* (Intro) lo inicia; Esc vuelve.
 - **Ajustes ya hechos**: *Un vistazo* (10 minutos, 8 segundos por posición, un árbol estrecho), *Una noche* (8 horas, 15
-  segundos, un árbol medio), *Una jugada por correspondencia* (hasta que lo detengas, 20 segundos o 28 medias jugadas),
+  segundos, un árbol medio), *Una jugada por correspondencia* (hasta que lo detenga, 20 segundos o 28 medias jugadas),
   o *A medida*. *La forma del árbol* contiene el resto: la anchura, las alternativas como máximo para cada bando, el
   tiempo o la profundidad por posición, la longitud de las líneas, las jugadas temáticas siempre probadas donde son
   legales (*Nd5, g4*), los límites más allá de los cuales una línea está ganada o perdida y ya no se profundiza, y la
   comprobación de una jugada que parece mejor que todas, seguida enseguida seis medias jugadas más allá.
-- **El lado preferido**: el bando que preparas. El árbol busca entonces su mejor jugada contra toda respuesta sensata,
+- **El lado preferido**: el bando que prepara. El árbol busca entonces su mejor jugada contra toda respuesta sensata,
   muchas menos posiciones para la misma confianza. Elegir un repertorio lo fija y pone las jugadas del repertorio en el
   árbol.
-- **Lo que el árbol sabe desde el principio**: tus análisis guardados, las evaluaciones de Lichess sin conexión (dónde
-  profundizar primero, nunca un valor; consulta [Las evaluaciones de Lichess, sin
-  conexión](#las-evaluaciones-de-lichess-sin-conexión)), las jugadas de tus bases (primero las de los jugadores más
+- **Lo que el árbol sabe desde el principio**: sus análisis guardados, las evaluaciones de Lichess sin conexión (dónde
+  profundizar primero, nunca un valor; consulte [Las evaluaciones de Lichess, sin
+  conexión](#las-evaluaciones-de-lichess-sin-conexión)), las jugadas de sus bases (primero las de los jugadores más
   fuertes), las tablas de finales (una línea que llega a sus piezas toma su resultado exacto) y las jugadas del
-  repertorio. Si lo marcas, también las jugadas de las personas, del explorador de Lichess (sus jugadores con 2000 o
-  más): necesita tu cuenta vinculada y pide una posición a la vez, primero las respuestas que tus rivales jugarán de
-  verdad. Cada respuesta se guarda en el disco; no se pide nada mientras juegas una partida en directo, ni para una
-  posición de tus partidas en curso.
-- **Los motores**: uno o varios de tu biblioteca, aquí o en una máquina (consulta [Máquinas](#máquinas)), cada uno en
+  repertorio. Si lo marca, también las jugadas de las personas, del explorador de Lichess (sus jugadores con 2000 o
+  más): necesita su cuenta vinculada y pide una posición a la vez, primero las respuestas que sus rivales jugarán de
+  verdad. Cada respuesta se guarda en el disco; no se pide nada mientras usted juega una partida en directo, ni para una
+  posición de sus partidas en curso.
+- **Los motores**: uno o varios de su biblioteca, aquí o en una máquina (consulte [Máquinas](#máquinas)), cada uno en
   tantas copias de tantos hilos. Cuando dos motores valoran una posición con más de 0,25 de diferencia, la posición se
   vuelve una tarea.
-- **Los núcleos**: un proyecto comparte los núcleos que dejan los torneos y el Tablero con tus otros proyectos en
+- **Los núcleos**: un proyecto comparte los núcleos que dejan los torneos y el Tablero con sus otros proyectos en
   marcha, según su parte. Un torneo que empieza va primero, y el proyecto sigue después.
 
 La página muestra los proyectos a la izquierda, el árbol del elegido en el centro y su cola a la derecha.
 
-- **El árbol**: el tablero de la posición que miras (el lado preferido abajo), las jugadas que el árbol tiene ahí con
+- **El árbol**: el tablero de la posición que mira (el lado preferido abajo), las jugadas que el árbol tiene ahí con
   *Minimax* (lo que vale la jugada una vez jugadas las mejores respuestas que conoce el árbol), *Motor aquí* (la
   búsqueda de su posición sola), las posiciones de su rama, la opinión de cada motor, *Humanos* (la parte de la jugada
-  en las partidas jugadas ahí: la respuesta del explorador de Lichess cuando está guardada, si no tus bases) y tus
+  en las partidas jugadas ahí: la respuesta del explorador de Lichess cuando está guardada, si no sus bases) y sus
   marcas. Las puntuaciones son las de las blancas. ↑ ↓ eligen una jugada, → o un doble clic entra en ella, ← vuelve; los
   botones sobre el tablero llevan a cualquier jugada de la línea.
 - **Dirigir**: *Seguir* (S) solo analiza esa jugada en su posición, *Excluir* (E) ya no la analiza. Las jugadas hechas
   en el tablero se unen a la línea; *Analizar estas posiciones* (Intro) las manda al principio de la cola. *Una
   alternativa aquí*, *Jugar 10 jugadas desde aquí*, *Análisis infinito aquí* (hasta *Terminar* en la cola), *Hacerla
-  raíz* (el tiempo del proyecto repartido entre sus raíces) y *Marcar…* (crítica, interesante, buena, dudosa, con tu
+  raíz* (el tiempo del proyecto repartido entre sus raíces) y *Marcar…* (crítica, interesante, buena, dudosa, con su
   nota).
 - **La cola**: la etapa (buscar alternativas o prolongar las líneas), las tareas como cuadrados (hechas en gris, en
-  marcha en azul, pedidas por ti en naranja, en espera en claro), la posición, el motor y la línea de una tarea con un
+  marcha en azul, pedidas por usted en naranja, en espera en claro), la posición, el motor y la línea de una tarea con un
   clic, con *Terminar*, *Quitar* y *Ver la posición*, y el tiempo que aún necesita la etapa. Cada tarea terminada se
   escribe en el disco al instante: un fallo o un corte de luz no hace perder nada, y el proyecto sigue donde estaba.
 - **Exportar…**: la mejor línea en el Tablero (F4, como variante de la partida del Tablero cuando muestra la posición),
@@ -2436,12 +2436,12 @@ La página muestra los proyectos a la izquierda, el árbol del elegido en el cen
 
 Toda búsqueda lo bastante profunda se guarda, también la del Tablero (20 medias jugadas o más): la pestaña Análisis dice
 *Ya analizada* cuando una posición vuelve con cualquier orden de jugadas, con *Insertar la línea*, y la pestaña Árbol
-gana una columna *Tuyas* con lo que vale cada jugada en tus análisis guardados. Se guardan en la carpeta `kept-analyses`
-del perfil.
+gana una columna *Las suyas* con lo que vale cada jugada en sus análisis guardados. Se guardan en la carpeta
+`kept-analyses` del perfil.
 
-Juego limpio: un proyecto cuyo árbol llega a la posición de una de tus partidas en curso en Lichess espera a que esa
-partida termine, con su árbol oculto mientras tanto; mientras juegas una partida en directo, todos los proyectos esperan
-y ninguno muestra su árbol.
+Juego limpio: un proyecto cuyo árbol llega a la posición de una de sus partidas en curso en Lichess espera a que esa
+partida termine, con su árbol oculto mientras tanto; mientras usted juega una partida en directo, todos los proyectos
+esperan y ninguno muestra su árbol.
 ## La página Entrenamiento
 <!-- en: the-training-page 843dc935 -->
 

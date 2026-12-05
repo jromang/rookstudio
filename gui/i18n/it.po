@@ -926,10 +926,10 @@ msgid "A project"
 msgstr "Un progetto"
 
 msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."
-msgstr "Un progetto affida posizioni ai tuoi motori per ore o giorni: il suo albero cresce da solo e tu lo guidi. Nulla lascia la macchina, a meno che un progetto interroghi l'explorer di Lichess."
+msgstr "Un progetto affida posizioni ai suoi motori per ore o giorni: l'albero del progetto cresce da solo e lei lo guida. Nulla lascia la macchina, a meno che un progetto interroghi l'explorer di Lichess."
 
 msgid "A project needs an engine: add one from the library."
-msgstr "Un progetto ha bisogno di un motore: aggiungine uno dalla libreria."
+msgstr "Un progetto ha bisogno di un motore: ne aggiunga uno dalla libreria."
 
 msgid "A puzzle"
 msgstr "Un problema"
@@ -5709,10 +5709,10 @@ msgid "Hidden until the end of your game: Show them first, and the game is marke
 msgstr "Nascosti fino alla fine della sua partita: prima prema Mostrali, e la partita viene segnata «con aiuti»"
 
 msgid "Hidden while one of your games in progress reaches this tree (fair play)."
-msgstr "Nascosto finché una tua partita in corso raggiunge questo albero (fair play)."
+msgstr "Nascosto finché una sua partita in corso raggiunge questo albero (fair play)."
 
 msgid "Hidden while you play a live game (fair play)."
-msgstr "Nascosto mentre giochi una partita dal vivo (fair play)."
+msgstr "Nascosto mentre gioca una partita dal vivo (fair play)."
 
 msgid "Hidden: all but the pawns"
 msgstr "Nascosti: tutti tranne i pedoni"
@@ -6922,7 +6922,7 @@ msgid "Leave (Esc)"
 msgstr "Esci (Esc)"
 
 msgid "Leave a position to your engines for hours or days: its analysis tree grows by itself, you steer it, and everything they find is kept. Your views do not change unless you say so."
-msgstr "Affida una posizione ai tuoi motori per ore o giorni: il suo albero di analisi cresce da solo, tu lo guidi e tutto ciò che trovano viene conservato. Le tue viste non cambiano se non lo dici tu."
+msgstr "Affidi una posizione ai suoi motori per ore o giorni: l'albero di analisi cresce da solo, lei lo guida e tutto ciò che trovano viene conservato. Le sue viste non cambiano se non lo dice lei."
 
 msgid "Leave it"
 msgstr "Lascialo"
@@ -7434,7 +7434,7 @@ msgid "Lichess's explorer (the masters, all the players, one player) now asks fo
 msgstr "L'esploratore di Lichess (i maestri, tutti i giocatori, un giocatore) ora richiede un account collegato. Niente è obbligatorio: i database locali e i libri restano."
 
 msgid "Lichess's explorer asks for a linked account: link it on the Lichess page. Meanwhile the tree grows without it."
-msgstr "L'explorer di Lichess chiede un account collegato: collegalo nella pagina Lichess. Nel frattempo l'albero cresce senza."
+msgstr "L'explorer di Lichess chiede un account collegato: lo colleghi nella pagina Lichess. Nel frattempo l'albero cresce senza."
 
 msgid "Lichess's explorer gave nothing: {}."
 msgstr "L'esploratore di Lichess non ha dato niente: {}."
@@ -7718,7 +7718,7 @@ msgid "Link the bot's account…"
 msgstr "Collega l'account del bot…"
 
 msgid "Link your Lichess account on the Lichess page first."
-msgstr "Collega prima il tuo account Lichess nella pagina Lichess."
+msgstr "Colleghi prima il suo account Lichess nella pagina Lichess."
 
 msgid "Linked as {}"
 msgstr "Collegato come {}"
@@ -8308,7 +8308,7 @@ msgid "Moves deleted · Ctrl+Z brings them back"
 msgstr "Mosse eliminate · Ctrl+Z le rimette"
 
 msgid "Moves you played, not in the tree yet: Enter sends them to the head of the queue."
-msgstr "Mosse che hai giocato, non ancora nell'albero: Invio le manda in testa alla coda."
+msgstr "Mosse che ha giocato, non ancora nell'albero: Invio le manda in testa alla coda."
 
 msgid "My databases"
 msgstr "I miei database"
@@ -8873,7 +8873,7 @@ msgid "No profile: these settings are this tournament's. Choose a profile, or sa
 msgstr "Nessun profilo: queste impostazioni sono di questo torneo. Scelga un profilo, o le salvi come profilo."
 
 msgid "No project yet. A project lets your engines dig into a position for hours or days, and keeps everything they find."
-msgstr "Ancora nessun progetto. Un progetto lascia che i tuoi motori scavino in una posizione per ore o giorni, e conserva tutto ciò che trovano."
+msgstr "Ancora nessun progetto. Un progetto lascia che i suoi motori scavino in una posizione per ore o giorni, e conserva tutto ciò che trovano."
 
 msgid "No public study on this account."
 msgstr "Nessuno studio pubblico su questo account."
@@ -9519,7 +9519,7 @@ msgid "One of the {}, at the position found"
 msgstr "Una delle {}, alla posizione trovata"
 
 msgid "One of your games in progress reaches this tree: the project waits for its end (fair play)."
-msgstr "Una tua partita in corso raggiunge questo albero: il progetto attende la sua fine (fair play)."
+msgstr "Una sua partita in corso raggiunge questo albero: il progetto ne attende la fine (fair play)."
 
 msgid "One of your games is being played live on Lichess: no game against an engine meanwhile (fair play)."
 msgstr "Una delle sue partite si sta giocando in diretta su Lichess: nel frattempo nessuna partita contro un motore (fair play)."
@@ -9552,7 +9552,7 @@ msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each c
 msgstr "Una sola coda, la ripetizione dilazionata (FSRS) dell'allenamento delle Aperture, ogni scheda alla sua data. Poi: domani {} · entro tre giorni {}."
 
 msgid "One request at a time, and a minute's wait when Lichess asks for it; none while you play a live game, nor for a position of your games in progress."
-msgstr "Una richiesta alla volta, e un minuto di attesa quando Lichess lo chiede; nessuna mentre giochi una partita dal vivo, né per una posizione delle tue partite in corso."
+msgstr "Una richiesta alla volta, e un minuto di attesa quando Lichess lo chiede; nessuna mentre gioca una partita dal vivo, né per una posizione delle sue partite in corso."
 
 msgid "One set under way at a time; the others wait, with their cycles."
 msgstr "Un set in corso alla volta; gli altri aspettano, con i loro cicli."
@@ -9576,7 +9576,7 @@ msgid "Online, Lichess chooses the puzzles: a series only. The races are offline
 msgstr "Online, Lichess sceglie i problemi: solo una serie. Le corse sono offline."
 
 msgid "Online, one request at a time: the replies your opponents will really play come first."
-msgstr "Online, una richiesta alla volta: le risposte che i tuoi avversari giocheranno davvero vengono prima."
+msgstr "Online, una richiesta alla volta: le risposte che i suoi avversari giocheranno davvero vengono prima."
 
 msgid "Online, the bot shows where what runs shows: the Home page and the Tournaments page."
 msgstr "Online, il bot compare dove compare ciò che è in corso: la pagina Home e la pagina Tornei."
@@ -12077,7 +12077,7 @@ msgid "Shared equally between its engines, but those whose threads are set by ha
 msgstr "Divisi in parti uguali tra i suoi motori, tranne quelli i cui thread sono impostati a mano (il loro menu); quelli di un motore GPU non vengono contati. Un'unica impostazione per tutta l'analisi."
 
 msgid "Shared with your other running projects; a tournament that starts comes first, the project goes on after."
-msgstr "Condivisa con gli altri tuoi progetti in corso; un torneo che inizia ha la precedenza, il progetto riprende dopo."
+msgstr "Condivisa con gli altri suoi progetti in corso; un torneo che inizia ha la precedenza, il progetto riprende dopo."
 
 msgid "Shift held shows the pieces 2 s · {} more time"
 msgid_plural "Shift held shows the pieces 2 s · {} more times"
@@ -14056,7 +14056,7 @@ msgid "The games of Lichess TV's Computer channel, players against Lichess's AI,
 msgstr "Le partite del canale Computer di Lichess TV, giocatori contro l'IA di Lichess, nel mosaico, ciascuna analizzata da {} sulla sua macchina; senza bisogno di account."
 
 msgid "The games of Lichess's players rated 2000 and more; its explorer asks for a linked account. Each answer is kept on the disk: a position is asked once."
-msgstr "Le partite dei giocatori di Lichess con 2000 e più; il suo explorer chiede un account collegato. Ogni risposta è conservata sul disco: una posizione viene chiesta una sola volta."
+msgstr "Le partite dei giocatori di Lichess con 2000 e più; l'explorer di Lichess chiede un account collegato. Ogni risposta è conservata sul disco: una posizione viene chiesta una sola volta."
 
 msgid "The games of a channel of Lichess TV."
 msgstr "Le partite di un canale di Lichess TV."
@@ -15884,7 +15884,7 @@ msgid "This program cannot find its own file to start a tournament."
 msgstr "Questo programma non trova il proprio file per avviare un torneo."
 
 msgid "This project has no position to start from: add one in its settings."
-msgstr "Questo progetto non ha una posizione di partenza: aggiungine una nelle impostazioni."
+msgstr "Questo progetto non ha una posizione di partenza: ne aggiunga una nelle impostazioni."
 
 msgid "This section changed after it was translated; here it is in English."
 msgstr "Questa sezione è cambiata dopo la traduzione; eccola in inglese."
@@ -16439,7 +16439,7 @@ msgid "Until the next version."
 msgstr "Fino alla prossima versione."
 
 msgid "Until you stop it, 20 s a position, a medium tree."
-msgstr "Finché non lo fermi, 20 s per posizione, un albero medio."
+msgstr "Finché non lo ferma, 20 s per posizione, un albero medio."
 
 msgid "Up"
 msgstr "Su"
@@ -16721,7 +16721,7 @@ msgid "What leaves the machine: nothing, once the database is downloaded."
 msgstr "Cosa esce dalla macchina: niente, una volta scaricato il database."
 
 msgid "What leaves the machine: nothing. Everything is computed here and on your machines."
-msgstr "Cosa lascia la macchina: nulla. Tutto si calcola qui e sulle tue macchine."
+msgstr "Cosa lascia la macchina: nulla. Tutto si calcola qui e sulle sue macchine."
 
 msgid "What leaves the machine: the batch asked for (its theme, its difficulty), then each puzzle's id with right or wrong, rated or not; your last 30 days are asked once a session."
 msgstr "Cosa esce dalla macchina: il lotto richiesto (il suo tema, la sua difficoltà), poi l'id di ogni problema con giusto o sbagliato, classificato o no; i suoi ultimi 30 giorni vengono chiesti una volta per sessione."
@@ -16754,7 +16754,7 @@ msgid "What leaves the machine: the request for the file, nothing else."
 msgstr "Cosa esce dalla macchina: la richiesta del file, nient'altro."
 
 msgid "What leaves the machine: the tree's positions, asked of Lichess's explorer one at a time with your account's token, then kept on the disk."
-msgstr "Cosa lascia la macchina: le posizioni dell'albero, chieste all'explorer di Lichess una alla volta con il token del tuo account, poi conservate sul disco."
+msgstr "Cosa lascia la macchina: le posizioni dell'albero, chieste all'explorer di Lichess una alla volta con il token del suo account, poi conservate sul disco."
 
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
 msgstr "Cosa esce dalla macchina: questo nome, questi limiti e un segreto generato qui, che Lichess non mostra mai più; poi, a ogni richiesta della sua scacchiera di analisi, le linee del motore. Una macchina remota della vista Test (SSH) può servire invece di questo computer, con i propri thread."
@@ -16818,7 +16818,7 @@ msgstr[0] "Cosa dicono i suoi studi su questa posizione: {} nota, nella scheda A
 msgstr[1] "Cosa dicono i suoi studi su questa posizione: {} note, nella scheda Albero · Alt+3"
 
 msgid "What {} is worth in your kept analyses (the projects' and the Board's). Scores are White's."
-msgstr "Quanto vale {} nelle tue analisi conservate (quelle dei progetti e della Scacchiera). Punteggi dal punto di vista del Bianco."
+msgstr "Quanto vale {} nelle sue analisi conservate (quelle dei progetti e della Scacchiera). Punteggi dal punto di vista del Bianco."
 
 msgid "What's new"
 msgstr "Novità"
@@ -17537,7 +17537,7 @@ msgid "Your databases · {} · {}"
 msgstr "I suoi database · {} · {}"
 
 msgid "Your databases: the moves played, the strongest players' first"
-msgstr "I tuoi database: le mosse giocate, prima quelle dei giocatori più forti"
+msgstr "I suoi database: le mosse giocate, prima quelle dei giocatori più forti"
 
 msgid "Your draw offer goes with your next move."
 msgstr "La sua proposta di patta parte con la sua prossima mossa."
@@ -17636,8 +17636,8 @@ msgstr "Le sue partite dicono: {} questo mese («Su cosa lavorare» dei loro res
 
 msgid "Your kept analyses: {} position"
 msgid_plural "Your kept analyses: {} positions"
-msgstr[0] "Le tue analisi conservate: {} posizione"
-msgstr[1] "Le tue analisi conservate: {} posizioni"
+msgstr[0] "Le sue analisi conservate: {} posizione"
+msgstr[1] "Le sue analisi conservate: {} posizioni"
 
 msgid "Your last 30 days on Lichess"
 msgstr "I suoi ultimi 30 giorni su Lichess"
@@ -17742,7 +17742,7 @@ msgid "Your names…"
 msgstr "I suoi nomi…"
 
 msgid "Your note"
-msgstr "La tua nota"
+msgstr "La sua nota"
 
 msgid "Your note in the repertoire:"
 msgstr "La sua nota nel repertorio:"
@@ -17833,7 +17833,7 @@ msgid "Your seek, {}, waits in Lichess's lobby until someone takes it; the game 
 msgstr "La sua ricerca, {}, aspetta nella lobby di Lichess finché qualcuno non la accetta; la partita sarà tra le sue partite in corso. L'API non può ritirarla: la lobby di lichess.org sì."
 
 msgid "Your settings below."
-msgstr "Le tue impostazioni qui sotto."
+msgstr "Le sue impostazioni qui sotto."
 
 msgid "Your side"
 msgstr "Il suo lato"
@@ -19645,7 +19645,7 @@ msgid "pins… on…"
 msgstr "inchioda… contro…"
 
 msgid "play your moves on the board: they join the line, Enter sends them first"
-msgstr "gioca le tue mosse sulla scacchiera: si uniscono alla linea, Invio le manda per prime"
+msgstr "giochi le sue mosse sulla scacchiera: si uniscono alla linea, Invio le manda per prime"
 
 msgid "played as much lately"
 msgstr "giocata altrettanto di recente"
@@ -21643,8 +21643,8 @@ msgstr[1] "{} partite in diretta"
 
 msgid "{} game of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
 msgid_plural "{} games of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
-msgstr[0] "{} partita di giocatori di Lichess con 2000 e più, dal suo explorer (conservata sul disco)"
-msgstr[1] "{} partite di giocatori di Lichess con 2000 e più, dal suo explorer (conservate sul disco)"
+msgstr[0] "{} partita di giocatori di Lichess con 2000 e più, dall'explorer (conservata sul disco)"
+msgstr[1] "{} partite di giocatori di Lichess con 2000 e più, dall'explorer (conservate sul disco)"
 
 msgid "{} game of a source not known"
 msgid_plural "{} games of a source not known"
@@ -21663,8 +21663,8 @@ msgstr[1] "Impossibile leggere {} partite di questo database: un file è dannegg
 
 msgid "{} game of your databases"
 msgid_plural "{} games of your databases"
-msgstr[0] "{} partita dei tuoi database"
-msgstr[1] "{} partite dei tuoi database"
+msgstr[0] "{} partita dei suoi database"
+msgstr[1] "{} partite dei suoi database"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"
@@ -22009,7 +22009,7 @@ msgid "{} is not in the engine library any more."
 msgstr "{} non è più nella libreria dei motori."
 
 msgid "{} is not in the library: choose another engine in the project's settings."
-msgstr "{} non è nella libreria: scegli un altro motore nelle impostazioni del progetto."
+msgstr "{} non è nella libreria: scelga un altro motore nelle impostazioni del progetto."
 
 msgid "{} is not in your repertoire"
 msgstr "{} non è nel suo repertorio"
@@ -22831,7 +22831,7 @@ msgid "{} rounds × {} pairings × 2 games"
 msgstr "{} turni × {} abbinamenti × 2 partite"
 
 msgid "{} running + {} waiting, {} asked by you"
-msgstr "{} in corso + {} in attesa, {} chiesti da te"
+msgstr "{} in corso + {} in attesa, {} chiesti da lei"
 
 msgid "{} runs commands with a shell RookStudio does not speak (PowerShell?): on Windows, make cmd the SSH server's shell again (remove the value DefaultShell of HKEY_LOCAL_MACHINE\\SOFTWARE\\OpenSSH)."
 msgstr "{} esegue i comandi con una shell che RookStudio non parla (PowerShell?): su Windows, rimetta cmd come shell del server SSH (elimini il valore DefaultShell di HKEY_LOCAL_MACHINE\\SOFTWARE\\OpenSSH)."

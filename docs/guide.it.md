@@ -2378,52 +2378,53 @@ sono nascoste insieme all'albero.
 ## Progetti di analisi
 <!-- en: analysis-projects 6f727597 -->
 
-Un progetto di analisi affida una o più posizioni ai tuoi motori per ore o giorni. Fanno crescere un albero di analisi
-di mosse candidate e risposte, approfondiscono le linee che contano e conservano tutto ciò che trovano; tu percorri
+Un progetto di analisi affida una o più posizioni ai suoi motori per ore o giorni. Fanno crescere un albero di analisi
+di mosse candidate e risposte, approfondiscono le linee che contano e conservano tutto ciò che trovano; lei percorre
 l'albero e lo guidi mentre cresce. La pagina **Progetti di analisi** è nella vista già pronta *Analisi* (Ctrl+3 quando
-la aggiungi: la Home la propone una volta, *Non ora* lascia le tue viste come sono), in *Tutto* e in Ctrl+K *Progetti di
+la aggiunge: la Home la propone una volta, *Non ora* lascia le sue viste come sono), in *Tutto* e in Ctrl+K *Progetti di
 analisi*.
 
-- **Un nuovo progetto**: *Nuovo progetto…*, o Ctrl+K *Analizza questa posizione a fondo* dalla Scacchiera, apre il suo
-  foglio nella pagina. Parte dalla posizione che mostra la Scacchiera, o da posizioni incollate o lette da un file (EPD
-  o FEN, una per riga), ognuna allora analizzata una volta e conservata, senza albero. *Inizia* (Invio) lo avvia; Esc
-  torna indietro.
+- **Un nuovo progetto**: *Nuovo progetto…*, o Ctrl+K *Analizza questa posizione a fondo* dalla Scacchiera, apre il
+  foglio del progetto nella pagina. Parte dalla posizione che mostra la Scacchiera, o da posizioni incollate o lette da
+  un file (EPD o FEN, una per riga), ognuna allora analizzata una volta e conservata, senza albero. *Inizia* (Invio) lo
+  avvia; Esc torna indietro.
 - **Preimpostazioni**: *Un'occhiata* (10 minuti, 8 secondi per posizione, un albero stretto), *Una notte* (8 ore, 15
-  secondi, un albero medio), *Una mossa per corrispondenza* (finché non lo fermi, 20 secondi o 28 semimosse), o *Su
+  secondi, un albero medio), *Una mossa per corrispondenza* (finché non lo ferma, 20 secondi o 28 semimosse), o *Su
   misura*. *La forma dell'albero* contiene il resto: la larghezza, le alternative al massimo per ogni lato, il tempo o
   la profondità per posizione, la lunghezza delle linee, le mosse tematiche sempre provate dove sono legali (*Nd5, g4*),
   i limiti oltre i quali una linea è vinta o persa e non viene più approfondita, e la verifica di una mossa che sembra
   migliore di tutte, seguita subito sei semimosse più avanti.
-- **Il lato preferito**: il lato che prepari. L'albero cerca allora la sua mossa migliore contro ogni risposta sensata,
-  molte meno posizioni per la stessa fiducia. Scegliere un repertorio lo imposta e mette le mosse del repertorio
-  nell'albero.
-- **Cosa sa l'albero fin dall'inizio**: le tue analisi conservate, le valutazioni di Lichess offline (dove scavare
-  prima, mai un valore; vedi [Le valutazioni di Lichess, offline](#le-valutazioni-di-lichess-offline)), le mosse dei
-  tuoi database (prima quelle dei giocatori più forti), le tablebase (una linea che arriva ai loro pezzi prende il loro
-  risultato esatto) e le mosse del repertorio. Se lo spunti, anche le mosse degli umani, dall'explorer di Lichess (i
-  suoi giocatori con 2000 e più): serve il tuo account collegato, e chiede una posizione alla volta, prima le risposte
-  che i tuoi avversari giocheranno davvero. Ogni risposta è conservata sul disco; non si chiede nulla mentre giochi una
-  partita dal vivo, né per una posizione delle tue partite in corso.
-- **I motori**: uno o più della tua libreria, qui o su una macchina (vedi [Macchine](#macchine)), ognuno in tante copie
-  di tanti thread. Quando due motori valutano una posizione con più di 0,25 di scarto, la posizione diventa un compito.
-- **I core**: un progetto divide i core lasciati dai tornei e dalla Scacchiera con gli altri tuoi progetti in corso,
-  secondo la sua quota. Un torneo che inizia ha la precedenza, e il progetto riprende dopo.
+- **Il lato preferito**: il lato che prepara. L'albero cerca allora la mossa migliore di quel lato contro ogni risposta
+  sensata, molte meno posizioni per la stessa fiducia. Scegliere un repertorio lo imposta e mette le mosse del
+  repertorio nell'albero.
+- **Cosa sa l'albero fin dall'inizio**: le sue analisi conservate, le valutazioni di Lichess offline (dove scavare
+  prima, mai un valore; si veda [Le valutazioni di Lichess, offline](#le-valutazioni-di-lichess-offline)), le mosse dei
+  suoi database (prima quelle dei giocatori più forti), le tablebase (una linea che arriva ai loro pezzi prende il loro
+  risultato esatto) e le mosse del repertorio. Se lo spunta, anche le mosse degli umani, dall'explorer di Lichess (i
+  giocatori con 2000 e più): serve il suo account collegato, e chiede una posizione alla volta, prima le risposte
+  che i suoi avversari giocheranno davvero. Ogni risposta è conservata sul disco; non si chiede nulla mentre gioca una
+  partita dal vivo, né per una posizione delle sue partite in corso.
+- **I motori**: uno o più della sua libreria, qui o su una macchina (si veda [Macchine](#macchine)), ognuno in tante
+  copie di tanti thread. Quando due motori valutano una posizione con più di 0,25 di scarto, la posizione diventa un
+  compito.
+- **I core**: un progetto divide i core lasciati dai tornei e dalla Scacchiera con gli altri suoi progetti in corso,
+  secondo la propria quota. Un torneo che inizia ha la precedenza, e il progetto riprende dopo.
 
 La pagina mostra i progetti a sinistra, l'albero di quello scelto al centro e la sua coda a destra.
 
 - **L'albero**: la scacchiera della posizione guardata (il lato preferito in basso), le mosse che l'albero vi ha con
   *Minimax* (quanto vale la mossa una volta giocate le migliori risposte che l'albero conosce), *Motore qui* (la ricerca
-  della sua sola posizione), le posizioni del suo ramo, il parere di ogni motore, *Umani* (la quota della mossa nelle
-  partite giocate lì: la risposta dell'explorer di Lichess quando è conservata, altrimenti i tuoi database) e i tuoi
+  della sola posizione della mossa), le posizioni del ramo, il parere di ogni motore, *Umani* (la quota della mossa nelle
+  partite giocate lì: la risposta dell'explorer di Lichess quando è conservata, altrimenti i suoi database) e i suoi
   segni. I punteggi sono dal punto di vista del Bianco. ↑ ↓ scelgono una mossa, → o un doppio clic vi entra, ← torna
   indietro; i pulsanti sopra la scacchiera riportano a qualsiasi mossa della linea.
 - **Guidare**: *Segui* (S) analizza oltre solo quella mossa nella sua posizione, *Escludi* (E) non la analizza più. Le
   mosse giocate sulla scacchiera si uniscono alla linea; *Analizza queste posizioni* (Invio) le manda in testa alla
   coda. *Un'alternativa qui*, *Gioca 10 mosse da qui*, *Analisi infinita qui* (fino a *Termina* nella coda), *Rendila
   una radice* (il tempo del progetto diviso tra le sue radici) e *Segna…* (critica, interessante, buona, dubbia, con la
-  tua nota).
+  sua nota).
 - **La coda**: la fase (cercare alternative o prolungare le linee), i compiti come quadrati (fatti in grigio, in corso
-  in blu, chiesti da te in arancione, in attesa in chiaro), la posizione, il motore e la linea di un compito con un
+  in blu, chiesti da lei in arancione, in attesa in chiaro), la posizione, il motore e la linea di un compito con un
   clic, con *Termina*, *Rimuovi* e *Vedi la posizione*, e il tempo che serve ancora alla fase. Ogni compito finito viene
   scritto subito sul disco: un crash o un'interruzione di corrente non fanno perdere nulla, e il progetto riprende da
   dove era.
@@ -2433,12 +2434,12 @@ La pagina mostra i progetti a sinistra, l'albero di quello scelto al centro e la
 
 Ogni ricerca abbastanza profonda viene conservata, anche quella della Scacchiera (20 semimosse o più): la scheda Analisi
 dice *Già analizzata* quando una posizione torna con qualsiasi ordine di mosse, con *Inserisci la linea*, e la scheda
-Albero ottiene una colonna *Tue* con quanto vale ogni mossa nelle tue analisi conservate. Sono conservate nella cartella
-`kept-analyses` del profilo.
+Albero ottiene una colonna *I suoi* con quanto vale ogni mossa nelle sue analisi conservate. Sono conservate nella
+cartella `kept-analyses` del profilo.
 
-Fair play: un progetto il cui albero raggiunge la posizione di una tua partita in corso su Lichess attende la fine di
-quella partita, con il suo albero nascosto nel frattempo; mentre giochi una partita dal vivo, tutti i progetti attendono
-e nessuno mostra il suo albero.
+Fair play: un progetto il cui albero raggiunge la posizione di una sua partita in corso su Lichess attende la fine di
+quella partita, con l'albero nascosto nel frattempo; mentre gioca una partita dal vivo, tutti i progetti attendono
+e nessuno mostra il proprio albero.
 ## La pagina Allenamento
 <!-- en: the-training-page 843dc935 -->
 
@@ -3585,7 +3586,7 @@ motori.
 Il tooltip di ogni formato dice di cosa si tratta.
 
 - *Match*: due motori, A (il motore in prova; ogni statistica è dal suo punto di vista) e B (il riferimento). Un
-  numero fisso di partite, fino a quando lo fermi, o un SPRT: elo0, elo1, alpha, beta, modello (`normalized` usa limiti
+  numero fisso di partite, fino a quando lo ferma, o un SPRT: elo0, elo1, alpha, beta, modello (`normalized` usa limiti
   in nElo come fishtest e OpenBench, `logistic` l'Elo classico, `bayesian` il BayesElo) e un numero massimo di partite
   facoltativo. I profili SPRT miglioramento e non regressione danno i limiti abituali, e la riga sotto i limiti dice
   quante partite durerà probabilmente il test. *Calcolatore…* disegna, come fa il calcolatore SPRT di fishtest, la

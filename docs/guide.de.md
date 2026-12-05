@@ -666,9 +666,10 @@ Festplatte* auf, jede mit ihrem Zustand:
 
 - **Das Lesen der Optionen** blockiert nie einen Start. *Fortsetzen* startet sofort: Ein Turnier spielt die in seinen
   Ordner kopierten Engines. *Start*, die Warteschlange und der Schnelltest warten nur auf das Lesen einer Engine, die
-  sie spielen, und dieses wird vorgezogen; jedes andere Lesen oder Prüfen wird unterbrochen und später wiederholt. Ein Start, der wartet, zeigt es auf seinem Knopf (*Warte auf …*, mit *Abbrechen*), und ein weiterer Start
-  wird so lange abgelehnt. Ein Start wartet auch auf eine laufende Testsuite, und eine Testsuite startet nicht, während
-  der Schnelltest läuft oder ein Start wartet. Lesen, Prüfen und Testsuiten laufen neben den Turnieren, die in eigenen
+  sie spielen, und dieses wird vorgezogen; jedes andere Lesen oder Prüfen wird unterbrochen und später wiederholt. Ein
+  Start, der wartet, zeigt es auf seinem Knopf (*Warten auf …*, mit *Abbrechen*), und ein weiterer Start wird so lange
+  abgelehnt. Ein Start wartet auch auf eine laufende Testsuite, und eine Testsuite startet nicht, während der
+  Schnelltest läuft oder ein Start wartet. Lesen, Prüfen und Testsuiten laufen neben den Turnieren, die in eigenen
   Prozessen spielen. Eine Engine in der Warteschlange lässt sich über ihr Menü als nächste lesen.
 - *Die Engine für jede Partie neu starten* startet für jede Partie einen neuen Prozess, statt ihn wiederzuverwenden.
   Andernfalls hält ein Turnier einen wartenden Prozess pro Engine bereit, die noch Partien zu spielen hat, bis zu 32
@@ -2448,37 +2449,37 @@ gespielt wird, sind die Notizen mit dem Baum ausgeblendet.
 ## Analyseprojekte
 <!-- en: analysis-projects 6f727597 -->
 
-Ein Analyseprojekt überlässt deinen Engines eine oder mehrere Stellungen für Stunden oder Tage. Sie lassen einen
+Ein Analyseprojekt überlässt Ihren Engines eine oder mehrere Stellungen für Stunden oder Tage. Diese lassen einen
 Analysebaum aus Kandidatenzügen und Antworten wachsen, vertiefen die Varianten, auf die es ankommt, und behalten alles,
-was sie finden; du durchsuchst den Baum und lenkst ihn, während er wächst. Die Seite **Analyseprojekte** ist in der
-fertigen Ansicht *Analyse* (Strg+3, wenn du sie hinzufügst: die Startseite bietet sie einmal an, *Nicht jetzt* lässt
-deine Ansichten, wie sie sind), in *Alles* und in Strg+K *Analyseprojekte*.
+was sie finden; Sie durchsuchen den Baum und lenken ihn, während er wächst. Die Seite **Analyseprojekte** ist in der
+fertigen Ansicht *Analyse* (Strg+3, wenn Sie sie hinzufügen: die Startseite bietet sie einmal an, *Nicht jetzt* lässt
+Ihre Ansichten, wie sie sind), in *Alles* und in Strg+K *Analyseprojekte*.
 
 - **Ein neues Projekt**: *Neues Projekt…* oder Strg+K *Diese Stellung gründlich analysieren* vom Brett öffnet sein Blatt
   auf der Seite. Es beginnt in der Stellung, die das Brett zeigt, oder mit eingefügten oder aus einer Datei gelesenen
   Stellungen (EPD oder FEN, eine pro Zeile), jede dann einmal analysiert und behalten, ohne Baum. *Starten* (Enter)
   beginnt es; Esc kehrt zurück.
 - **Voreinstellungen**: *Ein kurzer Blick* (10 Minuten, 8 Sekunden pro Stellung, ein schmaler Baum), *Eine Nacht* (8
-  Stunden, 15 Sekunden, ein mittlerer Baum), *Ein Fernschachzug* (bis du es anhältst, 20 Sekunden oder 28 Halbzüge) oder
-  *Eigene*. *Die Form des Baums* enthält den Rest: die Breite, die höchstens erlaubten Alternativen für jede Seite, Zeit
-  oder Tiefe pro Stellung, die Länge der Varianten, die thematischen Züge, die überall versucht werden, wo sie legal
-  sind (*Nd5, g4*), die Grenzen, jenseits derer eine Variante gewonnen oder verloren ist und nicht weiter vertieft wird,
-  und die Prüfung eines Zuges, der besser als alle aussieht, sofort sechs Halbzüge weiter verfolgt.
-- **Die bevorzugte Seite**: die Seite, die du vorbereitest. Der Baum sucht dann ihren besten Zug gegen jede sinnvolle
+  Stunden, 15 Sekunden, ein mittlerer Baum), *Ein Fernschachzug* (bis Sie es anhalten, 20 Sekunden oder 28 Halbzüge)
+  oder *Eigene*. *Die Form des Baums* enthält den Rest: die Breite, die höchstens erlaubten Alternativen für jede Seite,
+  Zeit oder Tiefe pro Stellung, die Länge der Varianten, die thematischen Züge, die überall versucht werden, wo sie
+  legal sind (*Nd5, g4*), die Grenzen, jenseits derer eine Variante gewonnen oder verloren ist und nicht weiter vertieft
+  wird, und die Prüfung eines Zuges, der besser als alle aussieht, sofort sechs Halbzüge weiter verfolgt.
+- **Die bevorzugte Seite**: die Seite, die Sie vorbereiten. Der Baum sucht dann ihren besten Zug gegen jede sinnvolle
   Antwort, weit weniger Stellungen für dieselbe Sicherheit. Die Wahl eines Repertoires setzt sie und bringt die Züge des
   Repertoires in den Baum.
-- **Was der Baum von Anfang an weiß**: deine gespeicherten Analysen, die Bewertungen von Lichess offline (wo zuerst zu
+- **Was der Baum von Anfang an weiß**: Ihre gespeicherten Analysen, die Bewertungen von Lichess offline (wo zuerst zu
   graben ist, nie ein Wert; siehe [Die Bewertungen von Lichess, offline](#die-bewertungen-von-lichess-offline)), die
-  Züge deiner Datenbanken (die der stärksten Spieler zuerst), die Endspieldatenbanken (eine Variante, die ihre Steinzahl
+  Züge Ihrer Datenbanken (die der stärksten Spieler zuerst), die Endspieldatenbanken (eine Variante, die ihre Steinzahl
   erreicht, übernimmt ihr exaktes Ergebnis) und die Züge des Repertoires. Angekreuzt auch die Züge, die Menschen
-  spielen, aus dem Lichess-Explorer (seine Spieler mit 2000 und mehr): Er braucht dein verknüpftes Konto und fragt eine
-  Stellung nach der anderen an, die Antworten, die deine Gegner wirklich spielen werden, zuerst. Jede Antwort wird auf
-  der Festplatte gespeichert; nichts wird angefragt, während du eine Live-Partie spielst, und nichts für eine Stellung
-  deiner laufenden Partien.
-- **Engines**: eine oder mehrere deiner Bibliothek, hier oder auf einer Maschine (siehe [Maschinen](#maschinen)), jede
-  in so vielen Kopien mit so vielen Threads. Wenn zwei Engines eine Stellung um mehr als 0,25 verschieden bewerten, wird
+  spielen, aus dem Lichess-Explorer (seine Spieler mit 2000 und mehr): Er braucht Ihr verknüpftes Konto und fragt eine
+  Stellung nach der anderen an, die Antworten, die Ihre Gegner wirklich spielen werden, zuerst. Jede Antwort wird auf
+  der Festplatte gespeichert; nichts wird angefragt, während Sie eine Live-Partie spielen, und nichts für eine Stellung
+  Ihrer laufenden Partien.
+- **Engines**: eine oder mehrere Ihrer Bibliothek, hier oder auf einer Maschine (siehe [Maschinen](#maschinen)), jede in
+  so vielen Kopien mit so vielen Threads. Wenn zwei Engines eine Stellung um mehr als 0,25 verschieden bewerten, wird
   die Stellung zur Aufgabe.
-- **Die Kerne**: Ein Projekt teilt die Kerne, die Turniere und das Brett übrig lassen, mit deinen anderen laufenden
+- **Die Kerne**: Ein Projekt teilt die Kerne, die Turniere und das Brett übrig lassen, mit Ihren anderen laufenden
   Projekten, nach seinem Anteil. Ein beginnendes Turnier hat Vorrang, und das Projekt geht danach weiter.
 
 Die Seite zeigt links die Projekte, in der Mitte den Baum des gewählten, rechts seine Warteschlange.
@@ -2486,16 +2487,16 @@ Die Seite zeigt links die Projekte, in der Mitte den Baum des gewählten, rechts
 - **Der Baum**: das Brett der betrachteten Stellung (die bevorzugte Seite unten), die Züge, die der Baum dort hat, mit
   *Minimax* (was der Zug wert ist, wenn die besten Antworten gespielt werden, die der Baum kennt), *Engine hier* (die
   Suche seiner Stellung allein), den Stellungen seines Zweigs, der Sicht jeder Engine, *Menschen* (der Anteil des Zuges
-  an den dort gespielten Partien: die Antwort des Lichess-Explorers, wenn sie gespeichert ist, sonst deine Datenbanken)
-  und deinen Markierungen. Bewertungen aus Sicht von Weiß. ↑ ↓ wählen einen Zug, → oder ein Doppelklick geht hinein, ←
+  an den dort gespielten Partien: die Antwort des Lichess-Explorers, wenn sie gespeichert ist, sonst Ihre Datenbanken)
+  und Ihren Markierungen. Bewertungen aus Sicht von Weiß. ↑ ↓ wählen einen Zug, → oder ein Doppelklick geht hinein, ←
   zurück; die Knöpfe über dem Brett führen zu jedem Zug der Variante zurück.
 - **Lenken**: *Folgen* (S) analysiert in seiner Stellung nur noch diesen Zug weiter, *Ausschließen* (E) analysiert ihn
   nicht mehr. Auf dem Brett gespielte Züge schließen sich der Variante an; *Diese Stellungen analysieren* (Enter)
   schickt sie an die Spitze der Warteschlange. *Eine Alternative hier*, *Von hier 10 Züge spielen*, *Endlosanalyse hier*
   (bis *Beenden* in der Warteschlange), *Zur Wurzel machen* (die Zeit des Projekts auf seine Wurzeln verteilt) und
-  *Markieren…* (kritisch, interessant, gut, zweifelhaft, mit deiner Notiz).
+  *Markieren…* (kritisch, interessant, gut, zweifelhaft, mit Ihrer Notiz).
 - **Die Warteschlange**: die Stufe (Alternativen suchen oder Varianten verlängern), die Aufgaben als Quadrate (erledigt
-  grau, laufend blau, von dir angefragt orange, wartend hell), Stellung, Engine und Variante einer Aufgabe auf einen
+  grau, laufend blau, von Ihnen angefragt orange, wartend hell), Stellung, Engine und Variante einer Aufgabe auf einen
   Klick, mit *Beenden*, *Entfernen* und *Stellung ansehen*, und die Zeit, die die Stufe noch braucht. Jede erledigte
   Aufgabe wird sofort auf die Festplatte geschrieben: Ein Absturz oder Stromausfall verliert nichts, und das Projekt
   macht dort weiter, wo es war.
@@ -2505,11 +2506,11 @@ Die Seite zeigt links die Projekte, in der Mitte den Baum des gewählten, rechts
 
 Jede ausreichend tiefe Suche wird behalten, auch die des Bretts (20 Halbzüge oder mehr): Der Reiter Analyse sagt *Schon
 analysiert*, wenn eine Stellung in beliebiger Zugfolge wiederkehrt, mit *Variante einfügen*, und der Reiter Baum erhält
-eine Spalte *Deine* mit dem Wert jedes Zuges in deinen gespeicherten Analysen. Sie liegen im Ordner `kept-analyses` des
+eine Spalte *Ihre* mit dem Wert jedes Zuges in Ihren gespeicherten Analysen. Diese liegen im Ordner `kept-analyses` des
 Profils.
 
-Fairplay: Ein Projekt, dessen Baum die Stellung einer deiner laufenden Partien auf Lichess erreicht, wartet bis zum Ende
-dieser Partie, sein Baum bis dahin ausgeblendet; während du eine Live-Partie spielst, warten alle Projekte und keines
+Fairplay: Ein Projekt, dessen Baum die Stellung einer Ihrer laufenden Partien auf Lichess erreicht, wartet bis zum Ende
+dieser Partie, sein Baum bis dahin ausgeblendet; während Sie eine Live-Partie spielen, warten alle Projekte und keines
 zeigt seinen Baum.
 ## Die Seite Training
 <!-- en: the-training-page 843dc935 -->
@@ -4784,15 +4785,15 @@ Es spielt weiter, was auch immer mit dem Fenster oder dem Netzwerk geschieht. Da
 dieses Computers: Live, Partien, die Tabelle, Pause, Stopp und die Änderungen, über den Steuerkanal seines Prozesses
 (`rookstudio --attach <folder>` über SSH).
 
-Seine Karte auf der Seite Turniere sagt *Auf \<machine\>* und *Verbinde mit \<machine\>…*, solange die Verbindung unterbrochen
-ist: Das Fenster verbindet sich von selbst neu, nach jedem Fehlschlag etwas später, und nimmt die Ereignisse dort auf,
-wo seine Kopie aufgehört hat. Das Journal und die PGN-Dateien werden, während sie wachsen, alle paar Sekunden in den
-Ordner des Turniers hier zurückkopiert, damit Elo-Listen, Exporte und die Checkliste vor dem Einsenden sie lesen; der
-Ordner der Maschine bleibt die Referenz (`machine.json` hier sagt, welche Maschine und welcher Ordner). Das Schließen
-des Fensters lässt es dort weiterspielen; der nächste Start zeigt es wieder. *Fortsetzen* eines unterbrochenen
-Turniers einer Maschine setzt es dort fort. Das Budget der Maschine (ihre Kerne und ihr Speicher) teilen sich ihre
-eigenen Turniere, getrennt von denen dieses Computers. Ein Turnier spielt auf genau einer Maschine: Seine Partien werden
-nicht auf mehrere verteilt.
+Seine Karte auf der Seite Turniere sagt *Auf \<machine\>* und *Verbindung mit \<machine\> wird hergestellt…*, solange
+die Verbindung unterbrochen ist: Das Fenster verbindet sich von selbst neu, nach jedem Fehlschlag etwas später, und
+nimmt die Ereignisse dort auf, wo seine Kopie aufgehört hat. Das Journal und die PGN-Dateien werden, während sie
+wachsen, alle paar Sekunden in den Ordner des Turniers hier zurückkopiert, damit Elo-Listen, Exporte und die Checkliste
+vor dem Einsenden sie lesen; der Ordner der Maschine bleibt die Referenz (`machine.json` hier sagt, welche Maschine und
+welcher Ordner). Das Schließen des Fensters lässt es dort weiterspielen; der nächste Start zeigt es wieder. *Fortsetzen*
+eines unterbrochenen Turniers einer Maschine setzt es dort fort. Das Budget der Maschine (ihre Kerne und ihr Speicher)
+teilen sich ihre eigenen Turniere, getrennt von denen dieses Computers. Ein Turnier spielt auf genau einer Maschine:
+Seine Partien werden nicht auf mehrere verteilt.
 
 Eine Maschine braucht einen OpenSSH-Server (Linux, macOS, BSD; Windows 10 1809 und neuer), mit einem RSA- oder
 Ed25519-Host-Schlüssel und SFTP, beides standardmäßig vorhanden. Befehle laufen über `sh`, welche Shell der Benutzer

@@ -926,10 +926,10 @@ msgid "A project"
 msgstr "Ein Projekt"
 
 msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."
-msgstr "Ein Projekt überlässt deinen Engines Stellungen für Stunden oder Tage: Sein Baum wächst von selbst, und du lenkst ihn. Nichts verlässt den Rechner, außer ein Projekt fragt den Lichess-Explorer."
+msgstr "Ein Projekt überlässt Ihren Engines Stellungen für Stunden oder Tage: Sein Baum wächst von selbst, und Sie lenken ihn. Nichts verlässt den Rechner, außer ein Projekt fragt den Lichess-Explorer."
 
 msgid "A project needs an engine: add one from the library."
-msgstr "Ein Projekt braucht eine Engine: Füge eine aus der Bibliothek hinzu."
+msgstr "Ein Projekt braucht eine Engine: Fügen Sie eine aus der Bibliothek hinzu."
 
 msgid "A puzzle"
 msgstr "Eine Aufgabe"
@@ -1312,10 +1312,10 @@ msgid "Added, {} searches on the GPU: its threads do not count in the share."
 msgstr "Hinzugefügt, sucht {} auf der GPU: Die Threads der Engine zählen nicht zum Anteil."
 
 msgid "Adding the games: file {} of {}"
-msgstr "Füge die Partien hinzu: Datei {} von {}"
+msgstr "Die Partien werden hinzugefügt: Datei {} von {}"
 
 msgid "Adding the games…"
-msgstr "Füge die Partien hinzu…"
+msgstr "Die Partien werden hinzugefügt…"
 
 msgid "Adds an opening book of yours, EPD, PGN, Polyglot (.bin) or CTG (.ctg, with its .ctb and .cto), to the library: the setup's Openings then offer it by name, a CTG book once copied as a Polyglot book. The file stays where it is."
 msgstr "Fügt ein eigenes Eröffnungsbuch, EPD, PGN, Polyglot (.bin) oder CTG (.ctg, mit seinen .ctb und .cto), zur Bibliothek hinzu: Die Eröffnungen der Einrichtung bieten es dann mit Namen an, ein CTG-Buch, sobald es als Polyglot-Buch kopiert ist. Die Datei bleibt, wo sie ist."
@@ -2030,55 +2030,55 @@ msgid "Asked: your bookmarks, with your token."
 msgstr "Abgefragt: Ihre Lesezeichen, mit Ihrem Token."
 
 msgid "Asking Lichess for a batch…"
-msgstr "Frage Lichess nach einem Paket…"
+msgstr "Lichess wird nach einem Paket gefragt…"
 
 msgid "Asking Lichess for its analysis…"
-msgstr "Frage Lichess nach seiner Analyse…"
+msgstr "Lichess wird nach seiner Analyse gefragt…"
 
 msgid "Asking Lichess for the game…"
-msgstr "Frage Lichess nach der Partie…"
+msgstr "Lichess wird nach der Partie gefragt…"
 
 msgid "Asking Lichess for the study…"
-msgstr "Frage Lichess nach der Studie…"
+msgstr "Lichess wird nach der Studie gefragt…"
 
 msgid "Asking Lichess for your studies (your name goes)…"
-msgstr "Frage Lichess nach Ihren Studien (Ihr Name wird gesendet)…"
+msgstr "Lichess wird nach Ihren Studien gefragt (Ihr Name wird gesendet)…"
 
 msgid "Asking Lichess for {}'s FIDE card…"
-msgstr "Frage Lichess nach der FIDE-Karte von {}…"
+msgstr "Lichess wird nach der FIDE-Karte von {} gefragt…"
 
 msgid "Asking Lichess's explorer for the games of this level…"
-msgstr "Frage den Explorer von Lichess nach den Partien dieses Niveaus…"
+msgstr "Der Explorer von Lichess wird nach den Partien dieses Niveaus gefragt…"
 
 msgid "Asking Lichess's tables about the endgame: {} of {} positions…"
-msgstr "Frage die Lichess-Tablebases zum Endspiel: {} von {} Stellungen…"
+msgstr "Die Lichess-Tablebases werden zum Endspiel gefragt: {} von {} Stellungen…"
 
 msgid "Asking Lichess's tables…"
-msgstr "Frage die Lichess-Tablebases…"
+msgstr "Die Lichess-Tablebases werden gefragt…"
 
 msgid "Asking Lichess…"
-msgstr "Frage Lichess…"
+msgstr "Lichess wird gefragt…"
 
 msgid "Asking again…"
-msgstr "Frage erneut…"
+msgstr "Erneute Anfrage…"
 
 msgid "Asking chess.com for the player's months…"
-msgstr "Frage chess.com nach den Monaten des Spielers…"
+msgstr "chess.com wird nach den Monaten des Spielers gefragt…"
 
 msgid "Asking database.lichess.org for its months…"
-msgstr "Frage database.lichess.org nach seinen Monaten…"
+msgstr "database.lichess.org wird nach seinen Monaten gefragt…"
 
 msgid "Asking database.lichess.org for its size…"
-msgstr "Frage database.lichess.org nach ihrer Größe…"
+msgstr "database.lichess.org wird nach ihrer Größe gefragt…"
 
 msgid "Asking database.lichess.org…"
-msgstr "Frage database.lichess.org…"
+msgstr "database.lichess.org wird gefragt…"
 
 msgid "Asking ratings.fide.com for its latest list…"
-msgstr "Frage ratings.fide.com nach der neuesten Liste…"
+msgstr "ratings.fide.com wird nach der neuesten Liste gefragt…"
 
 msgid "Asking theweekinchess.com for its issues…"
-msgstr "Frage theweekinchess.com nach seinen Ausgaben…"
+msgstr "theweekinchess.com wird nach seinen Ausgaben gefragt…"
 
 msgid "Asks Lichess, for each move listed, how many games played it month by month: a request a move, its position sent with the filters chosen."
 msgstr "Fragt Lichess für jeden aufgelisteten Zug, wie viele Partien ihn Monat für Monat gespielt haben: eine Anfrage pro Zug, seine Stellung mit den gewählten Filtern gesendet."
@@ -2743,7 +2743,7 @@ msgid "Build the opening tree"
 msgstr "Den Eröffnungsbaum erstellen"
 
 msgid "Building the opening tree of “{}”"
-msgstr "Erstelle den Eröffnungsbaum von „{}“"
+msgstr "Der Eröffnungsbaum von „{}“ wird erstellt"
 
 msgid "Build…"
 msgstr "Erzeugen…"
@@ -3048,28 +3048,28 @@ msgid "Checked: it works."
 msgstr "Geprüft: es funktioniert."
 
 msgid "Checking the account…"
-msgstr "Prüfe das Konto…"
+msgstr "Das Konto wird geprüft…"
 
 msgid "Checking the copy of {}…"
-msgstr "Prüfe die Kopie von {}…"
+msgstr "Die Kopie von {} wird geprüft…"
 
 msgid "Checking the games that reached seven pieces or fewer: {} of {}…"
-msgstr "Prüfe die Partien, die sieben Steine oder weniger erreicht haben: {} von {}…"
+msgstr "Die Partien, die sieben Steine oder weniger erreicht haben, werden geprüft: {} von {}…"
 
 msgid "Checking the program on the machine…"
-msgstr "Prüfe das Programm auf der Maschine…"
+msgstr "Das Programm auf der Maschine wird geprüft…"
 
 msgid "Checking {}…"
-msgstr "Prüfe {}…"
+msgstr "{} wird geprüft…"
 
 msgid "Checking: every segment read again, every game replayed…"
-msgstr "Prüfe: jedes Segment neu gelesen, jede Partie nachgespielt…"
+msgstr "Prüfung: jedes Segment neu gelesen, jede Partie nachgespielt…"
 
 msgid "Checking: {} positions"
-msgstr "Prüfe: {} Stellungen"
+msgstr "Prüfung: {} Stellungen"
 
 msgid "Checking…"
-msgstr "Prüfe…"
+msgstr "Wird geprüft…"
 
 msgid "Checkmate"
 msgstr "Schachmatt"
@@ -3410,7 +3410,7 @@ msgid "Compacting waits until the segment that cannot be read is dealt with: “
 msgstr "Das Komprimieren wartet, bis das nicht lesbare Segment behandelt ist: zuerst „Behalten, was lesbar ist“."
 
 msgid "Compacting: segment {} of {}"
-msgstr "Komprimiere: Segment {} von {}"
+msgstr "Komprimierung: Segment {} von {}"
 
 msgid "Compare"
 msgstr "Vergleichen"
@@ -3422,7 +3422,7 @@ msgid "Compares the SHA-256 of each engine's program there with this computer's.
 msgstr "Vergleicht den SHA-256 des Programms jeder Engine dort mit dem dieses Computers."
 
 msgid "Comparing {} here and on {}…"
-msgstr "Vergleiche {} hier und auf {}…"
+msgstr "{} wird hier und auf {} verglichen…"
 
 msgid "Computed on {}."
 msgstr "Berechnet auf {}."
@@ -3452,13 +3452,13 @@ msgid "Connected. Host key {}: seen for the first time, trusted from now on."
 msgstr "Verbunden. Host-Schlüssel {}: zum ersten Mal gesehen, ab jetzt vertraut."
 
 msgid "Connecting to Lichess…"
-msgstr "Verbinde mit Lichess…"
+msgstr "Verbindung mit Lichess wird hergestellt…"
 
 msgid "Connecting to {}…"
-msgstr "Verbinde mit {}…"
+msgstr "Verbindung mit {} wird hergestellt…"
 
 msgid "Connecting…"
-msgstr "Verbinde…"
+msgstr "Verbindung wird hergestellt…"
 
 msgid "Consecutive moves"
 msgstr "Aufeinanderfolgende Züge"
@@ -3587,13 +3587,13 @@ msgid "Copy {} to {}…"
 msgstr "{} nach {} kopieren…"
 
 msgid "Copying fastchess-gui's profile…"
-msgstr "Kopiere das Profil von fastchess-gui…"
+msgstr "Das Profil von fastchess-gui wird kopiert…"
 
 msgid "Copying {} ({})…"
-msgstr "Kopiere {} ({})…"
+msgstr "{} ({}) wird kopiert…"
 
 msgid "Copying {} to {}…"
-msgstr "Kopiere {} nach {}…"
+msgstr "{} wird nach {} kopiert…"
 
 msgid "Copy…"
 msgstr "Kopieren…"
@@ -3647,16 +3647,16 @@ msgid "Counted in {} of the {} games, evenly spread."
 msgstr "Gezählt in {} der {} Partien, gleichmäßig verteilt."
 
 msgid "Counting the games of this level in your databases…"
-msgstr "Zähle die Partien dieses Niveaus in Ihren Datenbanken…"
+msgstr "Die Partien dieses Niveaus in Ihren Datenbanken werden gezählt…"
 
 msgid "Counting the puzzles of this range…"
 msgstr "Die Aufgaben dieses Bereichs werden gezählt…"
 
 msgid "Counting the structures and the plans in the position's games…"
-msgstr "Zähle die Strukturen und Pläne in den Partien der Stellung…"
+msgstr "Die Strukturen und Pläne in den Partien der Stellung werden gezählt…"
 
 msgid "Counting what compacting would give back…"
-msgstr "Berechne, was das Komprimieren freigeben würde…"
+msgstr "Es wird berechnet, was das Komprimieren freigeben würde…"
 
 msgid "Counts in the core budget · {} of {} threads"
 msgstr "Zählt zum Kernbudget · {} von {} Threads"
@@ -4074,22 +4074,22 @@ msgid "Downloaded from its author's release, its SHA-256 hash checked, into the 
 msgstr "Aus dem Release ihres Autors heruntergeladen, die SHA-256-Prüfsumme geprüft, in den Engine-Ordner des Profils."
 
 msgid "Downloading the assistant's model: {} %"
-msgstr "Lade das Modell des Assistenten herunter: {} %"
+msgstr "Das Modell des Assistenten wird heruntergeladen: {} %"
 
 msgid "Downloading the model"
-msgstr "Lade das Modell herunter"
+msgstr "Das Modell wird heruntergeladen"
 
 msgid "Downloading: {}"
 msgstr "Download: {}"
 
 msgid "Downloading: {} %"
-msgstr "Lade herunter: {} %"
+msgstr "Wird heruntergeladen: {} %"
 
 msgid "Downloading: {} of {} · Cancel, or a cut, resumes where it stopped"
 msgstr "Download: {} von {} · nach Abbrechen oder einer Unterbrechung geht es dort weiter, wo es aufhörte"
 
 msgid "Downloading…"
-msgstr "Lade herunter…"
+msgstr "Wird heruntergeladen…"
 
 msgid "Downloads Lichess's evaluations database and keeps what is chosen, while it arrives; a download cut short goes on from where it stopped."
 msgstr "Lädt die Bewertungsdatenbank von Lichess herunter und behält das Gewählte, während sie ankommt; ein abgebrochener Download geht dort weiter, wo er aufhörte."
@@ -4155,7 +4155,7 @@ msgid "Draw: {}"
 msgstr "Remis: {}"
 
 msgid "Drawing a game…"
-msgstr "Wähle eine zufällige Partie…"
+msgstr "Eine zufällige Partie wird gewählt…"
 
 msgid "Drawn in {} move"
 msgid_plural "Drawn in {} moves"
@@ -5005,7 +5005,7 @@ msgid "Find the square (a click)"
 msgstr "Das Feld finden (ein Klick)"
 
 msgid "Finding out the system…"
-msgstr "Ermittle das System…"
+msgstr "Das System wird ermittelt…"
 
 msgid "Finish"
 msgstr "Beenden"
@@ -5709,10 +5709,10 @@ msgid "Hidden until the end of your game: Show them first, and the game is marke
 msgstr "Bis zum Ende Ihrer Partie ausgeblendet: zuerst „Zeigen“, dann wird die Partie als „mit Hilfsmitteln“ markiert"
 
 msgid "Hidden while one of your games in progress reaches this tree (fair play)."
-msgstr "Ausgeblendet, solange eine deiner laufenden Partien diesen Baum erreicht (Fairplay)."
+msgstr "Ausgeblendet, solange eine Ihrer laufenden Partien diesen Baum erreicht (Fairplay)."
 
 msgid "Hidden while you play a live game (fair play)."
-msgstr "Ausgeblendet, während du eine Live-Partie spielst (Fairplay)."
+msgstr "Ausgeblendet, während Sie eine Live-Partie spielen (Fairplay)."
 
 msgid "Hidden: all but the pawns"
 msgstr "Verborgen: alle außer den Bauern"
@@ -6413,7 +6413,7 @@ msgid "Its game is over."
 msgstr "Seine Partie ist vorbei."
 
 msgid "Its game on Lichess, connecting…"
-msgstr "Seine Partie auf Lichess, verbinde…"
+msgstr "Seine Partie auf Lichess, Verbindung wird hergestellt…"
 
 msgid "Its games"
 msgstr "Die Partien"
@@ -6644,10 +6644,10 @@ msgid "Joining a team is done on lichess.org: RookStudio does not manage teams."
 msgstr "Einem Team treten Sie auf lichess.org bei: RookStudio verwaltet keine Teams."
 
 msgid "Joining…"
-msgstr "Trete bei…"
+msgstr "Beitritt…"
 
 msgid "Joins the arena again: Lichess pairs you, the aids are locked again."
-msgstr "Tritt der Arena wieder bei: Lichess paart Sie, die Hilfsmittel sind wieder gesperrt."
+msgstr "Erneuter Beitritt zur Arena: Lichess paart Sie, die Hilfsmittel sind wieder gesperrt."
 
 msgid "Judge the moves with it"
 msgstr "Die Züge damit beurteilen"
@@ -6922,7 +6922,7 @@ msgid "Leave (Esc)"
 msgstr "Verlassen (Esc)"
 
 msgid "Leave a position to your engines for hours or days: its analysis tree grows by itself, you steer it, and everything they find is kept. Your views do not change unless you say so."
-msgstr "Überlasse deinen Engines eine Stellung für Stunden oder Tage: Ihr Analysebaum wächst von selbst, du lenkst ihn, und alles, was sie finden, bleibt erhalten. Deine Ansichten ändern sich nur, wenn du es sagst."
+msgstr "Überlassen Sie Ihren Engines eine Stellung für Stunden oder Tage: Der Analysebaum wächst von selbst, Sie lenken ihn, und alles, was sie finden, bleibt erhalten. Ihre Ansichten ändern sich nur, wenn Sie es sagen."
 
 msgid "Leave it"
 msgstr "Verlassen"
@@ -7434,7 +7434,7 @@ msgid "Lichess's explorer (the masters, all the players, one player) now asks fo
 msgstr "Der Explorer von Lichess (die Meister, alle Spieler, ein Spieler) verlangt jetzt ein verknüpftes Konto. Nichts davon ist Pflicht: Die lokalen Datenbanken und die Bücher bleiben."
 
 msgid "Lichess's explorer asks for a linked account: link it on the Lichess page. Meanwhile the tree grows without it."
-msgstr "Der Lichess-Explorer verlangt ein verknüpftes Konto: Verknüpfe es auf der Seite Lichess. Bis dahin wächst der Baum ohne ihn."
+msgstr "Der Lichess-Explorer verlangt ein verknüpftes Konto: Verknüpfen Sie es auf der Seite Lichess. Bis dahin wächst der Baum ohne ihn."
 
 msgid "Lichess's explorer gave nothing: {}."
 msgstr "Der Explorer von Lichess lieferte nichts: {}."
@@ -7718,7 +7718,7 @@ msgid "Link the bot's account…"
 msgstr "Das Konto des Bots verknüpfen…"
 
 msgid "Link your Lichess account on the Lichess page first."
-msgstr "Verknüpfe zuerst dein Lichess-Konto auf der Seite Lichess."
+msgstr "Verknüpfen Sie zuerst Ihr Lichess-Konto auf der Seite Lichess."
 
 msgid "Linked as {}"
 msgstr "Verknüpft als {}"
@@ -7754,7 +7754,7 @@ msgid "Live: {} · {}"
 msgstr "Live: {} · {}"
 
 msgid "Loading its model…"
-msgstr "Lade sein Modell…"
+msgstr "Sein Modell wird geladen…"
 
 msgid "Locate…"
 msgstr "Suchen…"
@@ -7829,28 +7829,28 @@ msgid "Looked for in the background: the same moves, the same players (read in t
 msgstr "Im Hintergrund gesucht: dieselben Züge, dieselben Spieler (in der Namenstabelle gelesen), dasselbe Jahr. Die {} Partien in {} durchgesehen; eine schon vorhandene, genau gleiche Partie kam nie doppelt herein."
 
 msgid "Looking at its latest release…"
-msgstr "Prüfe die neueste Version…"
+msgstr "Die neueste Version wird geprüft…"
 
 msgid "Looking for the game's theory in your databases…"
-msgstr "Suche die Theorie der Partie in Ihren Datenbanken…"
+msgstr "Die Theorie der Partie wird in Ihren Datenbanken gesucht…"
 
 msgid "Looking for the game's theory in “{}”…"
-msgstr "Suche die Theorie der Partie in „{}“…"
+msgstr "Die Theorie der Partie wird in „{}“ gesucht…"
 
 msgid "Looking for the novelties along the main lines…"
-msgstr "Suche die Neuerungen entlang der Hauptvarianten…"
+msgstr "Die Neuerungen entlang der Hauptvarianten werden gesucht…"
 
 msgid "Looking for the same games from other sources…"
-msgstr "Suche dieselben Partien aus anderen Quellen…"
+msgstr "Dieselben Partien aus anderen Quellen werden gesucht…"
 
 msgid "Looking for your games and their reviews…"
-msgstr "Suche Ihre Partien und ihre Auswertungen…"
+msgstr "Ihre Partien und ihre Auswertungen werden gesucht…"
 
 msgid "Looking for {} on {}…"
-msgstr "Suche {} auf {}…"
+msgstr "{} wird auf {} gesucht…"
 
 msgid "Looking…"
-msgstr "Suche…"
+msgstr "Wird gesucht…"
 
 msgid "Looks for the program on {}."
 msgstr "Sucht das Programm auf {}."
@@ -8010,7 +8010,7 @@ msgid "Making the dossier… {} %"
 msgstr "Dossier wird erstellt… {} %"
 
 msgid "Making the folder {}…"
-msgstr "Lege den Ordner {} an…"
+msgstr "Der Ordner {} wird angelegt…"
 
 msgid "Making the report: {}… {} %"
 msgstr "Bericht wird erstellt: {}… {} %"
@@ -8138,7 +8138,7 @@ msgid "Measured on"
 msgstr "Gemessen an"
 
 msgid "Measuring…"
-msgstr "Messe…"
+msgstr "Wird gemessen…"
 
 msgid "Median Buchholz"
 msgstr "Mittlere Buchholz"
@@ -8308,7 +8308,7 @@ msgid "Moves deleted · Ctrl+Z brings them back"
 msgstr "Züge gelöscht · Strg+Z holt sie zurück"
 
 msgid "Moves you played, not in the tree yet: Enter sends them to the head of the queue."
-msgstr "Von dir gespielte Züge, noch nicht im Baum: Enter schickt sie an die Spitze der Warteschlange."
+msgstr "Von Ihnen gespielte Züge, noch nicht im Baum: Enter schickt sie an die Spitze der Warteschlange."
 
 msgid "My databases"
 msgstr "Meine Datenbanken"
@@ -8780,7 +8780,7 @@ msgid "No move left to guess after the position shown."
 msgstr "Nach der gezeigten Stellung ist kein Zug mehr zu erraten."
 
 msgid "No move of this position in the tree yet: its first search adds them."
-msgstr "Noch kein Zug dieser Stellung im Baum: Ihre erste Suche fügt sie hinzu."
+msgstr "Noch kein Zug dieser Stellung im Baum: Die erste Suche fügt sie hinzu."
 
 msgid "No move of yours to take back yet"
 msgstr "Noch kein Zug von Ihnen zum Zurücknehmen"
@@ -8873,7 +8873,7 @@ msgid "No profile: these settings are this tournament's. Choose a profile, or sa
 msgstr "Kein Profil: diese Einstellungen gehören zu diesem Turnier. Wählen Sie ein Profil oder speichern Sie sie als eines."
 
 msgid "No project yet. A project lets your engines dig into a position for hours or days, and keeps everything they find."
-msgstr "Noch kein Projekt. Ein Projekt lässt deine Engines eine Stellung stunden- oder tagelang ergründen und behält alles, was sie finden."
+msgstr "Noch kein Projekt. Ein Projekt lässt Ihre Engines eine Stellung stunden- oder tagelang ergründen und behält alles, was sie finden."
 
 msgid "No public study on this account."
 msgstr "Keine öffentliche Studie auf diesem Konto."
@@ -9519,7 +9519,7 @@ msgid "One of the {}, at the position found"
 msgstr "Eine der {}, bei der gefundenen Stellung"
 
 msgid "One of your games in progress reaches this tree: the project waits for its end (fair play)."
-msgstr "Eine deiner laufenden Partien erreicht diesen Baum: Das Projekt wartet auf ihr Ende (Fairplay)."
+msgstr "Eine Ihrer laufenden Partien erreicht diesen Baum: Das Projekt wartet auf ihr Ende (Fairplay)."
 
 msgid "One of your games is being played live on Lichess: no game against an engine meanwhile (fair play)."
 msgstr "Eine Ihrer Partien wird live auf Lichess gespielt: Währenddessen keine Partie gegen eine Engine (Fairplay)."
@@ -9552,7 +9552,7 @@ msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each c
 msgstr "Eine Warteschlange, die verteilte Wiederholung (FSRS) des Trainings der Eröffnungen, jede Karte an ihrem Datum. Danach: morgen {} · innerhalb von drei Tagen {}."
 
 msgid "One request at a time, and a minute's wait when Lichess asks for it; none while you play a live game, nor for a position of your games in progress."
-msgstr "Eine Anfrage nach der anderen und eine Minute Pause, wenn Lichess darum bittet; keine, während du eine Live-Partie spielst, und keine für eine Stellung deiner laufenden Partien."
+msgstr "Eine Anfrage nach der anderen und eine Minute Pause, wenn Lichess darum bittet; keine, während Sie eine Live-Partie spielen, und keine für eine Stellung Ihrer laufenden Partien."
 
 msgid "One set under way at a time; the others wait, with their cycles."
 msgstr "Ein Satz zur Zeit in Arbeit; die anderen warten, mit ihren Zyklen."
@@ -9576,7 +9576,7 @@ msgid "Online, Lichess chooses the puzzles: a series only. The races are offline
 msgstr "Online wählt Lichess die Aufgaben: nur eine Serie. Die Rennen sind offline."
 
 msgid "Online, one request at a time: the replies your opponents will really play come first."
-msgstr "Online, eine Anfrage nach der anderen: Die Antworten, die deine Gegner wirklich spielen werden, kommen zuerst."
+msgstr "Online, eine Anfrage nach der anderen: Die Antworten, die Ihre Gegner wirklich spielen werden, kommen zuerst."
 
 msgid "Online, the bot shows where what runs shows: the Home page and the Tournaments page."
 msgstr "Online erscheint der Bot dort, wo das Laufende erscheint: auf der Startseite und der Seite Turniere."
@@ -10438,7 +10438,7 @@ msgid "Preparing the book… {} %"
 msgstr "Buch wird vorbereitet… {} %"
 
 msgid "Preparing the session: what your databases play…"
-msgstr "Bereite die Sitzung vor: was Ihre Datenbanken spielen…"
+msgstr "Die Sitzung wird vorbereitet: was Ihre Datenbanken spielen…"
 
 msgid "Preset"
 msgstr "Voreinstellung"
@@ -10826,7 +10826,7 @@ msgid "Reached mostly by {}."
 msgstr "Meist erreicht durch {}."
 
 msgid "Reaching {}…"
-msgstr "Verbinde mit {}…"
+msgstr "Verbindung mit {} wird hergestellt…"
 
 msgid "Read a file already downloaded…"
 msgstr "Eine schon heruntergeladene Datei lesen…"
@@ -10877,40 +10877,40 @@ msgid "Read, imported into a database, followed, filled from the Board."
 msgstr "Gelesen, in eine Datenbank importiert, verfolgt, vom Brett aus gefüllt."
 
 msgid "Reading its games, in the background…"
-msgstr "Lese die Partien im Hintergrund…"
+msgstr "Die Partien werden im Hintergrund gelesen…"
 
 msgid "Reading its games…"
 msgstr "Seine Partien werden gelesen…"
 
 msgid "Reading the book…"
-msgstr "Lese das Buch…"
+msgstr "Das Buch wird gelesen…"
 
 msgid "Reading the engine…"
-msgstr "Lese die Engine…"
+msgstr "Die Engine wird gelesen…"
 
 msgid "Reading the file…"
-msgstr "Lese die Datei…"
+msgstr "Die Datei wird gelesen…"
 
 msgid "Reading the folder…"
-msgstr "Lese den Ordner…"
+msgstr "Der Ordner wird gelesen…"
 
 msgid "Reading the games… {} %"
 msgstr "Partien werden gelesen… {} %"
 
 msgid "Reading the list into your profile…"
-msgstr "Lese die Liste in Ihr Profil ein…"
+msgstr "Die Liste wird in Ihr Profil eingelesen…"
 
 msgid "Reading the options of an engine…"
-msgstr "Lese die Optionen einer Engine…"
+msgstr "Die Optionen einer Engine werden gelesen…"
 
 msgid "Reading the players' names…"
-msgstr "Lese die Namen der Spieler…"
+msgstr "Die Namen der Spieler werden gelesen…"
 
 msgid "Reading the positions kept…"
-msgstr "Lese die behaltenen Stellungen…"
+msgstr "Die behaltenen Stellungen werden gelesen…"
 
 msgid "Reading the tournament's games…"
-msgstr "Lese die Partien des Turniers…"
+msgstr "Die Partien des Turniers werden gelesen…"
 
 msgid "Reading your puzzles (puzzle:read), for puzzles at your rating that you never saw; writing your results (puzzle:write). Lichess's page opens; your account stays linked meanwhile, and the token it replaces is revoked."
 msgstr "Ihre Aufgaben lesen (puzzle:read), für Aufgaben auf Ihrer Wertung, die Sie nie gesehen haben; Ihre Ergebnisse schreiben (puzzle:write). Die Seite von Lichess öffnet sich; Ihr Konto bleibt währenddessen verknüpft, und das Token, das sie ersetzt, wird widerrufen."
@@ -10922,12 +10922,12 @@ msgid "Reading {}…"
 msgstr "{} wird gelesen…"
 
 msgid "Reading…"
-msgstr "Lese…"
+msgstr "Wird gelesen…"
 
 msgid "Reading… {} opening"
 msgid_plural "Reading… {} openings"
-msgstr[0] "Lese… {} Eröffnung"
-msgstr[1] "Lese… {} Eröffnungen"
+msgstr[0] "Wird gelesen… {} Eröffnung"
+msgstr[1] "Wird gelesen… {} Eröffnungen"
 
 msgid "Reads Lichess's evaluations database again, for its newer evaluations."
 msgstr "Liest die Bewertungsdatenbank von Lichess erneut, für ihre neueren Bewertungen."
@@ -10990,7 +10990,7 @@ msgid "Register it again"
 msgstr "Erneut registrieren"
 
 msgid "Registering the engine with Lichess…"
-msgstr "Registriere die Engine bei Lichess…"
+msgstr "Die Engine wird bei Lichess registriert…"
 
 msgid "Registers {} with Lichess again, under the same name and settings: they go to lichess.org, the engine stays on this machine."
 msgstr "Registriert {} erneut bei Lichess, mit demselben Namen und denselben Einstellungen: Diese gehen an lichess.org, die Engine bleibt auf diesem Computer."
@@ -11769,7 +11769,7 @@ msgid "Searches at a time"
 msgstr "Gleichzeitige Suchen"
 
 msgid "Searching…"
-msgstr "Suche…"
+msgstr "Wird gesucht…"
 
 msgid "Seconds a position"
 msgstr "Sekunden pro Stellung"
@@ -11916,13 +11916,13 @@ msgid "Send · Enter"
 msgstr "Senden · Enter"
 
 msgid "Sending the batch's answers to Lichess…"
-msgstr "Sende die Antworten des Pakets an Lichess…"
+msgstr "Die Antworten des Pakets werden an Lichess gesendet…"
 
 msgid "Sending your {} answers to Lichess…"
-msgstr "Sende Ihre {} Antworten an Lichess…"
+msgstr "Ihre {} Antworten werden an Lichess gesendet…"
 
 msgid "Sending…"
-msgstr "Sende…"
+msgstr "Wird gesendet…"
 
 msgid "Sends the same request again; nothing else is sent."
 msgstr "Stellt dieselbe Anfrage erneut; sonst wird nichts gesendet."
@@ -12077,7 +12077,7 @@ msgid "Shared equally between its engines, but those whose threads are set by ha
 msgstr "Gleichmäßig auf ihre Engines verteilt, außer auf die, deren Threads von Hand eingestellt sind (ihr Menü); die einer GPU-Engine werden nicht gezählt. Eine Einstellung für die ganze Analyse."
 
 msgid "Shared with your other running projects; a tournament that starts comes first, the project goes on after."
-msgstr "Geteilt mit deinen anderen laufenden Projekten; ein beginnendes Turnier hat Vorrang, das Projekt geht danach weiter."
+msgstr "Geteilt mit Ihren anderen laufenden Projekten; ein beginnendes Turnier hat Vorrang, das Projekt geht danach weiter."
 
 msgid "Shift held shows the pieces 2 s · {} more time"
 msgid_plural "Shift held shows the pieces 2 s · {} more times"
@@ -12238,7 +12238,7 @@ msgid "Sonneborn-Berger"
 msgstr "Sonneborn-Berger"
 
 msgid "Sorting them by rating: {} puzzles of {}"
-msgstr "Sortiere sie nach Wertung: {} von {} Aufgaben"
+msgstr "Sortierung nach Wertung: {} von {} Aufgaben"
 
 msgid "Sound"
 msgstr "Intakt"
@@ -12392,7 +12392,7 @@ msgid "Starting {}…"
 msgstr "{} startet…"
 
 msgid "Starting…"
-msgstr "Starte…"
+msgstr "Wird gestartet…"
 
 msgid "Starts by itself when the running tournament ends."
 msgstr "Startet von selbst, wenn das laufende Turnier endet."
@@ -12542,13 +12542,13 @@ msgid "Stopping after the running games"
 msgstr "Stoppt nach den laufenden Partien"
 
 msgid "Stopping after the running games ({})"
-msgstr "Stoppe nach den laufenden Partien ({})"
+msgstr "Stopp nach den laufenden Partien ({})"
 
 msgid "Stopping the engines…"
-msgstr "Stoppe die Engines…"
+msgstr "Die Engines werden gestoppt…"
 
 msgid "Stopping…"
-msgstr "Stoppe…"
+msgstr "Wird gestoppt…"
 
 msgid "Streak: {} of {} · {} more right: +{} s"
 msgstr "In Folge: {} von {} · noch {} richtig: +{} s"
@@ -12875,7 +12875,7 @@ msgid "Tester"
 msgstr "Tester"
 
 msgid "Testing…"
-msgstr "Teste…"
+msgstr "Wird getestet…"
 
 msgid "Tests"
 msgstr "Tests"
@@ -14002,7 +14002,7 @@ msgid "The game's line leaves “{}” at move {}:"
 msgstr "Die Variante der Partie verlässt „{}“ bei Zug {}:"
 
 msgid "The game's line leaves “{}” at move {}: looking whether a game reached its position…"
-msgstr "Die Variante der Partie verlässt „{}“ bei Zug {}: Suche, ob eine Partie ihre Stellung erreicht hat…"
+msgstr "Die Variante der Partie verlässt „{}“ bei Zug {}: Es wird gesucht, ob eine Partie ihre Stellung erreicht hat…"
 
 msgid "The game's pieces, shown."
 msgstr "Die Figuren der Partie, sichtbar."
@@ -15884,7 +15884,7 @@ msgid "This program cannot find its own file to start a tournament."
 msgstr "Dieses Programm findet seine eigene Datei nicht, um ein Turnier zu starten."
 
 msgid "This project has no position to start from: add one in its settings."
-msgstr "Dieses Projekt hat keine Ausgangsstellung: Füge eine in seinen Einstellungen hinzu."
+msgstr "Dieses Projekt hat keine Ausgangsstellung: Fügen Sie eine in seinen Einstellungen hinzu."
 
 msgid "This section changed after it was translated; here it is in English."
 msgstr "Dieser Abschnitt wurde nach seiner Übersetzung geändert; hier ist er auf Englisch."
@@ -16439,7 +16439,7 @@ msgid "Until the next version."
 msgstr "Bis zur nächsten Version."
 
 msgid "Until you stop it, 20 s a position, a medium tree."
-msgstr "Bis du es anhältst, 20 s pro Stellung, ein mittlerer Baum."
+msgstr "Bis Sie es anhalten, 20 s pro Stellung, ein mittlerer Baum."
 
 msgid "Up"
 msgstr "Nach oben"
@@ -16586,34 +16586,34 @@ msgid "WON"
 msgstr "WON"
 
 msgid "Waiting for Lichess's event stream ({}): a seek goes once it is open."
-msgstr "Warte auf den Ereignisstrom von Lichess ({}): Ein Partiegesuch geht los, sobald er offen ist."
+msgstr "Warten auf den Ereignisstrom von Lichess ({}): Ein Partiegesuch geht los, sobald er offen ist."
 
 msgid "Waiting for Lichess's event stream: a seek goes once it is open."
-msgstr "Warte auf den Ereignisstrom von Lichess: Ein Partiegesuch geht los, sobald er offen ist."
+msgstr "Warten auf den Ereignisstrom von Lichess: Ein Partiegesuch geht los, sobald er offen ist."
 
 msgid "Waiting for Lichess: allow RookStudio in the browser's page, then come back here."
-msgstr "Warte auf Lichess: Erlauben Sie RookStudio auf der Seite im Browser und kommen Sie dann hierher zurück."
+msgstr "Warten auf Lichess: Erlauben Sie RookStudio auf der Seite im Browser und kommen Sie dann hierher zurück."
 
 msgid "Waiting for Lichess: log in with the bot's account and allow RookStudio, then come back here."
-msgstr "Warte auf Lichess: Melden Sie sich mit dem Konto des Bots an und erlauben Sie RookStudio, dann kommen Sie hierher zurück."
+msgstr "Warten auf Lichess: Melden Sie sich mit dem Konto des Bots an und erlauben Sie RookStudio, dann kommen Sie hierher zurück."
 
 msgid "Waiting for a game… joined again {} s ago"
-msgstr "Warte auf eine Partie… vor {} s erneut beigetreten"
+msgstr "Warten auf eine Partie… vor {} s erneut beigetreten"
 
 msgid "Waiting for the book of {}…"
-msgstr "Warte auf das Buch von {}…"
+msgstr "Warten auf das Buch von {}…"
 
 msgid "Waiting for the evaluations…"
-msgstr "Warte auf die Bewertungen…"
+msgstr "Warten auf die Bewertungen…"
 
 msgid "Waiting for the next game…"
 msgstr "Warten auf die nächste Partie…"
 
 msgid "Waiting for the test suite…"
-msgstr "Warte auf die Testsuite…"
+msgstr "Warten auf die Testsuite…"
 
 msgid "Waiting for {}…"
-msgstr "Warte auf {}…"
+msgstr "Warten auf {}…"
 
 msgid "Waiting to be read · read it next"
 msgstr "Wartet aufs Lesen · als Nächstes lesen"
@@ -16721,7 +16721,7 @@ msgid "What leaves the machine: nothing, once the database is downloaded."
 msgstr "Was den Computer verlässt: nichts, sobald die Datenbank heruntergeladen ist."
 
 msgid "What leaves the machine: nothing. Everything is computed here and on your machines."
-msgstr "Was den Rechner verlässt: nichts. Alles wird hier und auf deinen Maschinen berechnet."
+msgstr "Was den Rechner verlässt: nichts. Alles wird hier und auf Ihren Maschinen berechnet."
 
 msgid "What leaves the machine: the batch asked for (its theme, its difficulty), then each puzzle's id with right or wrong, rated or not; your last 30 days are asked once a session."
 msgstr "Was den Computer verlässt: die Anfrage nach dem Paket (sein Thema, seine Schwierigkeit), dann die ID jeder Aufgabe mit richtig oder falsch, gewertet oder nicht; Ihre letzten 30 Tage werden einmal pro Sitzung abgefragt."
@@ -16754,7 +16754,7 @@ msgid "What leaves the machine: the request for the file, nothing else."
 msgstr "Was den Computer verlässt: die Anfrage nach der Datei, sonst nichts."
 
 msgid "What leaves the machine: the tree's positions, asked of Lichess's explorer one at a time with your account's token, then kept on the disk."
-msgstr "Was den Rechner verlässt: die Stellungen des Baums, eine nach der anderen mit dem Token deines Kontos beim Lichess-Explorer angefragt, dann auf der Festplatte gespeichert."
+msgstr "Was den Rechner verlässt: die Stellungen des Baums, eine nach der anderen mit dem Token Ihres Kontos beim Lichess-Explorer angefragt, dann auf der Festplatte gespeichert."
 
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
 msgstr "Was den Computer verlässt: dieser Name, diese Grenzen und ein hier gezogenes Geheimnis, das Lichess nie wieder zeigt; dann, bei jeder Anfrage Ihres Analysebretts, die Varianten der Engine. Eine entfernte Maschine der Ansicht Tests (SSH) kann stattdessen die Anfragen bedienen: mit eigenen Threads."
@@ -16818,7 +16818,7 @@ msgstr[0] "Was Ihre Studien zu dieser Stellung sagen: {} Notiz, im Tab Baum · A
 msgstr[1] "Was Ihre Studien zu dieser Stellung sagen: {} Notizen, im Tab Baum · Alt+3"
 
 msgid "What {} is worth in your kept analyses (the projects' and the Board's). Scores are White's."
-msgstr "Was {} in deinen gespeicherten Analysen wert ist (denen der Projekte und des Bretts). Bewertungen aus Sicht von Weiß."
+msgstr "Was {} in Ihren gespeicherten Analysen wert ist (denen der Projekte und des Bretts). Bewertungen aus Sicht von Weiß."
 
 msgid "What's new"
 msgstr "Neuerungen"
@@ -17252,22 +17252,22 @@ msgid "Write them into the game"
 msgstr "In die Partie schreiben"
 
 msgid "Writing in the database…"
-msgstr "Schreibe in die Datenbank…"
+msgstr "Wird in die Datenbank geschrieben…"
 
 msgid "Writing the Polyglot copy: {} positions"
-msgstr "Schreibe die Polyglot-Kopie: {} Stellungen"
+msgstr "Die Polyglot-Kopie wird geschrieben: {} Stellungen"
 
 msgid "Writing the index: {} positions of {}"
-msgstr "Schreibe den Index: {} von {} Stellungen"
+msgstr "Der Index wird geschrieben: {} von {} Stellungen"
 
 msgid "Writing to your studies needs a permission the account was linked without ({})."
 msgstr "Das Schreiben in Ihre Studien braucht eine Berechtigung, ohne die das Konto verknüpft wurde ({})."
 
 msgid "Writing {}"
-msgstr "Schreibe {}"
+msgstr "{} wird geschrieben"
 
 msgid "Writing…"
-msgstr "Schreibe…"
+msgstr "Wird geschrieben…"
 
 msgid "Written at {} in {}"
 msgstr "Geschrieben um {} in {}"
@@ -17537,7 +17537,7 @@ msgid "Your databases · {} · {}"
 msgstr "Ihre Datenbanken · {} · {}"
 
 msgid "Your databases: the moves played, the strongest players' first"
-msgstr "Deine Datenbanken: die gespielten Züge, die der stärksten Spieler zuerst"
+msgstr "Ihre Datenbanken: die gespielten Züge, die der stärksten Spieler zuerst"
 
 msgid "Your draw offer goes with your next move."
 msgstr "Ihr Remisangebot geht mit Ihrem nächsten Zug."
@@ -17636,8 +17636,8 @@ msgstr "Ihre Partien sagen: {} diesen Monat („Woran zu arbeiten ist“ ihrer A
 
 msgid "Your kept analyses: {} position"
 msgid_plural "Your kept analyses: {} positions"
-msgstr[0] "Deine gespeicherten Analysen: {} Stellung"
-msgstr[1] "Deine gespeicherten Analysen: {} Stellungen"
+msgstr[0] "Ihre gespeicherten Analysen: {} Stellung"
+msgstr[1] "Ihre gespeicherten Analysen: {} Stellungen"
 
 msgid "Your last 30 days on Lichess"
 msgstr "Ihre letzten 30 Tage auf Lichess"
@@ -17742,7 +17742,7 @@ msgid "Your names…"
 msgstr "Ihre Namen…"
 
 msgid "Your note"
-msgstr "Deine Notiz"
+msgstr "Ihre Notiz"
 
 msgid "Your note in the repertoire:"
 msgstr "Ihre Notiz im Repertoire:"
@@ -17833,7 +17833,7 @@ msgid "Your seek, {}, waits in Lichess's lobby until someone takes it; the game 
 msgstr "Ihr Partiegesuch, {}, wartet in der Lobby von Lichess, bis jemand es annimmt; die Partie wird unter Ihren laufenden Partien sein. Die API kann es nicht zurückziehen: Die Lobby von lichess.org kann es."
 
 msgid "Your settings below."
-msgstr "Deine Einstellungen unten."
+msgstr "Ihre Einstellungen unten."
 
 msgid "Your side"
 msgstr "Ihre Seite"
@@ -18202,7 +18202,7 @@ msgid "analysed by {}"
 msgstr "analysiert von {}"
 
 msgid "analysing…"
-msgstr "analysiere…"
+msgstr "wird analysiert…"
 
 msgid "analysis"
 msgstr "Analyse"
@@ -18465,7 +18465,7 @@ msgid "connecting"
 msgstr "Verbinden"
 
 msgid "connecting…"
-msgstr "verbinde…"
+msgstr "wird verbunden…"
 
 msgid "copies"
 msgstr "Kopien"
@@ -19058,7 +19058,7 @@ msgid "its own, on the GPU"
 msgstr "ihre eigenen, auf der GPU"
 
 msgid "its points: asking Lichess…"
-msgstr "ihre Punkte: frage Lichess…"
+msgstr "ihre Punkte: Lichess wird gefragt…"
 
 msgid "its public API, without an account, a month at a time"
 msgstr "seine öffentliche API, ohne Konto, ein Monat nach dem anderen"
@@ -19645,7 +19645,7 @@ msgid "pins… on…"
 msgstr "fesselt… an…"
 
 msgid "play your moves on the board: they join the line, Enter sends them first"
-msgstr "spiele deine Züge auf dem Brett: Sie schließen sich der Variante an, Enter schickt sie zuerst"
+msgstr "spielen Sie Ihre Züge auf dem Brett: Diese schließen sich der Variante an, Enter schickt sie zuerst"
 
 msgid "played as much lately"
 msgstr "zuletzt gleich oft gespielt"
@@ -21663,8 +21663,8 @@ msgstr[1] "{} Partien dieser Datenbank konnten nicht gelesen werden: Eine Datei 
 
 msgid "{} game of your databases"
 msgid_plural "{} games of your databases"
-msgstr[0] "{} Partie deiner Datenbanken"
-msgstr[1] "{} Partien deiner Datenbanken"
+msgstr[0] "{} Partie Ihrer Datenbanken"
+msgstr[1] "{} Partien Ihrer Datenbanken"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"
@@ -22009,7 +22009,7 @@ msgid "{} is not in the engine library any more."
 msgstr "{} ist nicht mehr in der Engine-Bibliothek."
 
 msgid "{} is not in the library: choose another engine in the project's settings."
-msgstr "{} ist nicht in der Bibliothek: Wähle in den Projekteinstellungen eine andere Engine."
+msgstr "{} ist nicht in der Bibliothek: Wählen Sie in den Projekteinstellungen eine andere Engine."
 
 msgid "{} is not in your repertoire"
 msgstr "{} ist nicht in Ihrem Repertoire"
@@ -22831,7 +22831,7 @@ msgid "{} rounds × {} pairings × 2 games"
 msgstr "{} Runden × {} Paarungen × 2 Partien"
 
 msgid "{} running + {} waiting, {} asked by you"
-msgstr "{} laufen + {} warten, {} von dir angefragt"
+msgstr "{} laufen + {} warten, {} von Ihnen angefragt"
 
 msgid "{} runs commands with a shell RookStudio does not speak (PowerShell?): on Windows, make cmd the SSH server's shell again (remove the value DefaultShell of HKEY_LOCAL_MACHINE\\SOFTWARE\\OpenSSH)."
 msgstr "{} führt Befehle mit einer Shell aus, die RookStudio nicht spricht (PowerShell?): Machen Sie unter Windows cmd wieder zur Shell des SSH-Servers (entfernen Sie den Wert DefaultShell unter HKEY_LOCAL_MACHINE\\SOFTWARE\\OpenSSH)."

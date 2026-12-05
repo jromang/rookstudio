@@ -913,7 +913,7 @@ msgid "A project"
 msgstr "一个项目"
 
 msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."
-msgstr "项目把局面交给你的引擎分析数小时或数天：它的树自行生长，由你来引导。除非某个项目查询 Lichess 开局浏览器，否则不会有任何内容离开本机。"
+msgstr "项目把局面交给您的引擎分析数小时或数天：它的树自行生长，由您来引导。除非某个项目查询 Lichess 开局浏览器，否则不会有任何内容离开本机。"
 
 msgid "A project needs an engine: add one from the library."
 msgstr "项目需要一个引擎：请从引擎库中添加。"
@@ -5664,10 +5664,10 @@ msgid "Hidden until the end of your game: Show them first, and the game is marke
 msgstr "在您的对局结束前隐藏：先点击“显示辅助”，对局会被标记为“使用了辅助”"
 
 msgid "Hidden while one of your games in progress reaches this tree (fair play)."
-msgstr "在你一盘进行中的对局到达这棵树期间隐藏（公平竞赛）。"
+msgstr "在您一盘进行中的对局到达这棵树期间隐藏（公平竞赛）。"
 
 msgid "Hidden while you play a live game (fair play)."
-msgstr "在你下实时对局期间隐藏（公平竞赛）。"
+msgstr "在您下实时对局期间隐藏（公平竞赛）。"
 
 msgid "Hidden: all but the pawns"
 msgstr "隐藏：除兵以外的所有棋子"
@@ -6869,7 +6869,7 @@ msgid "Leave (Esc)"
 msgstr "退出（Esc）"
 
 msgid "Leave a position to your engines for hours or days: its analysis tree grows by itself, you steer it, and everything they find is kept. Your views do not change unless you say so."
-msgstr "把一个局面交给你的引擎分析数小时或数天：它的分析树自行生长，由你引导，引擎找到的一切都会保存。除非你同意，否则你的视图不会改变。"
+msgstr "把一个局面交给您的引擎分析数小时或数天：它的分析树自行生长，由您引导，引擎找到的一切都会保存。除非您同意，否则您的视图不会改变。"
 
 msgid "Leave it"
 msgstr "退出"
@@ -7663,7 +7663,7 @@ msgid "Link the bot's account…"
 msgstr "关联机器人的账户…"
 
 msgid "Link your Lichess account on the Lichess page first."
-msgstr "请先在 Lichess 页面关联你的 Lichess 账户。"
+msgstr "请先在 Lichess 页面关联您的 Lichess 账户。"
 
 msgid "Linked as {}"
 msgstr "已关联为 {}"
@@ -8249,7 +8249,7 @@ msgid "Moves deleted · Ctrl+Z brings them back"
 msgstr "着法已删除 · Ctrl+Z 恢复"
 
 msgid "Moves you played, not in the tree yet: Enter sends them to the head of the queue."
-msgstr "你走的着法，尚未在树中：回车把它们送到队列最前面。"
+msgstr "您走的着法，尚未在树中：回车把它们送到队列最前面。"
 
 msgid "My databases"
 msgstr "我的数据库"
@@ -8809,7 +8809,7 @@ msgid "No profile: these settings are this tournament's. Choose a profile, or sa
 msgstr "无配置：这些是本次比赛的设置。选择一个配置，或将其另存为配置。"
 
 msgid "No project yet. A project lets your engines dig into a position for hours or days, and keeps everything they find."
-msgstr "还没有项目。项目让你的引擎对一个局面深挖数小时或数天，并保存它们找到的一切。"
+msgstr "还没有项目。项目让您的引擎对一个局面深挖数小时或数天，并保存它们找到的一切。"
 
 msgid "No public study on this account."
 msgstr "此账户没有公开研究。"
@@ -9453,7 +9453,7 @@ msgid "One of the {}, at the position found"
 msgstr "{} 局中的一局，停在找到的局面"
 
 msgid "One of your games in progress reaches this tree: the project waits for its end (fair play)."
-msgstr "你一盘进行中的对局到达了这棵树：项目会等它结束（公平竞赛）。"
+msgstr "您一盘进行中的对局到达了这棵树：项目会等它结束（公平竞赛）。"
 
 msgid "One of your games is being played live on Lichess: no game against an engine meanwhile (fair play)."
 msgstr "您的一局对局正在 Lichess 上实时进行：在此期间不能与引擎对局（公平竞赛）。"
@@ -9486,7 +9486,7 @@ msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each c
 msgstr "一个队列，采用与开局训练相同的间隔重复（FSRS），每张卡片按其日期出现。之后：明天 {} 个 · 三天内 {} 个。"
 
 msgid "One request at a time, and a minute's wait when Lichess asks for it; none while you play a live game, nor for a position of your games in progress."
-msgstr "一次一个请求，Lichess 要求时等待一分钟；你下实时对局时不发请求，也不请求你进行中对局的局面。"
+msgstr "一次一个请求，Lichess 要求时等待一分钟；您下实时对局时不发请求，也不请求您进行中对局的局面。"
 
 msgid "One set under way at a time; the others wait, with their cycles."
 msgstr "同一时间只进行一个题组；其他题组连同其各轮等待。"
@@ -11992,7 +11992,7 @@ msgid "Shared equally between its engines, but those whose threads are set by ha
 msgstr "在其引擎之间平均分配，手动设置线程的引擎（在其菜单中）除外；使用 GPU 的引擎的线程不计入。整个分析共用一个设置。"
 
 msgid "Shared with your other running projects; a tournament that starts comes first, the project goes on after."
-msgstr "与你其他正在运行的项目共享；开始的比赛优先，项目随后继续。"
+msgstr "与您其他正在运行的项目共享；开始的比赛优先，项目随后继续。"
 
 msgid "Shift held shows the pieces 2 s · {} more time"
 msgid_plural "Shift held shows the pieces 2 s · {} more times"
@@ -16312,7 +16312,7 @@ msgid "Until the next version."
 msgstr "直到下一个版本。"
 
 msgid "Until you stop it, 20 s a position, a medium tree."
-msgstr "直到你停止，每个局面 20 秒，中等宽度的树。"
+msgstr "直到您停止，每个局面 20 秒，中等宽度的树。"
 
 msgid "Up"
 msgstr "上移"
@@ -16594,7 +16594,7 @@ msgid "What leaves the machine: nothing, once the database is downloaded."
 msgstr "离开本机的内容：数据库下载完成后，无。"
 
 msgid "What leaves the machine: nothing. Everything is computed here and on your machines."
-msgstr "离开本机的内容：没有。一切都在本机和你的机器上计算。"
+msgstr "离开本机的内容：没有。一切都在本机和您的机器上计算。"
 
 msgid "What leaves the machine: the batch asked for (its theme, its difficulty), then each puzzle's id with right or wrong, rated or not; your last 30 days are asked once a session."
 msgstr "离开本机的内容：所请求的谜题批次（其主题、难度），然后是每道谜题的 ID 及对错、是否计分；您最近 30 天的数据每次会话请求一次。"
@@ -16627,7 +16627,7 @@ msgid "What leaves the machine: the request for the file, nothing else."
 msgstr "离开本机的内容：仅对该文件的请求，别无其他。"
 
 msgid "What leaves the machine: the tree's positions, asked of Lichess's explorer one at a time with your account's token, then kept on the disk."
-msgstr "离开本机的内容：树中的局面，附带你账户的令牌逐个向 Lichess 开局浏览器请求，然后保存在磁盘上。"
+msgstr "离开本机的内容：树中的局面，附带您账户的令牌逐个向 Lichess 开局浏览器请求，然后保存在磁盘上。"
 
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
 msgstr "离开本机的内容：此名称、这些限制以及在这里生成的密钥（Lichess 不会再显示它）；之后，在您的分析棋盘每次请求时，发送引擎的变化。“测试”视图中的远程机器（SSH）可以代为提供服务：使用其自己的线程。"
@@ -16689,7 +16689,7 @@ msgid_plural "What your studies say about this position: {} notes, in the Tree t
 msgstr[0] "您的研究对此局面怎么说：{} 条注解，位于“开局树”标签页 · Alt+3"
 
 msgid "What {} is worth in your kept analyses (the projects' and the Board's). Scores are White's."
-msgstr "{} 在你保存的分析中（项目与棋盘的）价值如何。评分以白方视角。"
+msgstr "{} 在您保存的分析中（项目与棋盘的）价值如何。评分以白方视角。"
 
 msgid "What's new"
 msgstr "新功能"
@@ -17404,7 +17404,7 @@ msgid "Your databases · {} · {}"
 msgstr "您的数据库 · {} · {}"
 
 msgid "Your databases: the moves played, the strongest players' first"
-msgstr "你的数据库：实战着法，最强棋手的优先"
+msgstr "您的数据库：实战着法，最强棋手的优先"
 
 msgid "Your draw offer goes with your next move."
 msgstr "您的提和会随您的下一步着法一起发出。"
@@ -17499,7 +17499,7 @@ msgstr "您的对局显示本月：{}（其复盘中的“需要改进之处”�
 
 msgid "Your kept analyses: {} position"
 msgid_plural "Your kept analyses: {} positions"
-msgstr[0] "你保存的分析：{} 个局面"
+msgstr[0] "您保存的分析：{} 个局面"
 
 msgid "Your last 30 days on Lichess"
 msgstr "您在 Lichess 上的最近 30 天"
@@ -17604,7 +17604,7 @@ msgid "Your names…"
 msgstr "您的名称…"
 
 msgid "Your note"
-msgstr "你的备注"
+msgstr "您的备注"
 
 msgid "Your note in the repertoire:"
 msgstr "您在开局体系中的注解："
@@ -17693,7 +17693,7 @@ msgid "Your seek, {}, waits in Lichess's lobby until someone takes it; the game 
 msgstr "您的对局请求（{}）会在 Lichess 大厅中等待，直到有人接受；对局将出现在您进行中的对局里。API 无法撤回它：可以在 lichess.org 的大厅中撤回。"
 
 msgid "Your settings below."
-msgstr "使用下面你的设置。"
+msgstr "使用下面您的设置。"
 
 msgid "Your side"
 msgstr "您执"
@@ -17740,7 +17740,7 @@ msgid_plural "Your {} games are in “{}”."
 msgstr[0] "您的 {} 局对局保存在“{}”中。"
 
 msgid "Yours"
-msgstr "您的布局"
+msgstr "您的"
 
 msgid "Yours: {}, its squares in green."
 msgstr "您的着法：{}，其格子以绿色显示。"
@@ -19481,7 +19481,7 @@ msgid "pins… on…"
 msgstr "牵制…，背后是…"
 
 msgid "play your moves on the board: they join the line, Enter sends them first"
-msgstr "在棋盘上走你的着法：它们会加入变着，回车会优先送出"
+msgstr "在棋盘上走您的着法：它们会加入变着，回车会优先送出"
 
 msgid "played as much lately"
 msgstr "近来走得一样多"
@@ -21398,7 +21398,7 @@ msgstr[0] "此数据库中有 {} 局对局无法读取：某个文件已损坏�
 
 msgid "{} game of your databases"
 msgid_plural "{} games of your databases"
-msgstr[0] "你数据库中的 {} 盘对局"
+msgstr[0] "您数据库中的 {} 盘对局"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"
@@ -22439,7 +22439,7 @@ msgid "{} rounds × {} pairings × 2 games"
 msgstr "{} 轮 × {} 组配对 × 2 局"
 
 msgid "{} running + {} waiting, {} asked by you"
-msgstr "{} 项运行中 + {} 项等待中，其中 {} 项是你请求的"
+msgstr "{} 项运行中 + {} 项等待中，其中 {} 项是您请求的"
 
 msgid "{} runs commands with a shell RookStudio does not speak (PowerShell?): on Windows, make cmd the SSH server's shell again (remove the value DefaultShell of HKEY_LOCAL_MACHINE\\SOFTWARE\\OpenSSH)."
 msgstr "{} 使用 RookStudio 无法识别的 shell 执行命令（PowerShell？）：在 Windows 上，请把 SSH 服务器的 shell 改回 cmd（删除 HKEY_LOCAL_MACHINE\\SOFTWARE\\OpenSSH 下的 DefaultShell 值）。"

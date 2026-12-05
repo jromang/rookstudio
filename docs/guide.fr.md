@@ -2407,36 +2407,36 @@ parties se joue en direct sur Lichess, les notes sont masquées avec l'arbre.
 ## Projets d'analyse
 <!-- en: analysis-projects 6f727597 -->
 
-Un projet d'analyse confie une ou plusieurs positions à tes moteurs pendant des heures ou des jours. Ils font grandir un
+Un projet d'analyse confie une ou plusieurs positions à vos moteurs pendant des heures ou des jours. Ils font grandir un
 arbre d'analyse de coups candidats et de réponses, creusent les lignes qui comptent et gardent tout ce qu'ils trouvent ;
-tu parcours l'arbre et tu le diriges pendant qu'il grandit. La page **Projets d'analyse** est dans la vue toute faite
-*Analyse* (Ctrl+3 quand tu l'ajoutes : l'Accueil la propose une fois, *Pas maintenant* garde tes vues telles quelles),
-dans *Tout*, et dans Ctrl+K *Projets d'analyse*.
+vous parcourez l'arbre et vous le dirigez pendant qu'il grandit. La page **Projets d'analyse** est dans la vue toute
+faite *Analyse* (Ctrl+3 quand vous l'ajoutez : l'Accueil la propose une fois, *Pas maintenant* garde vos vues telles
+quelles), dans *Tout*, et dans Ctrl+K *Projets d'analyse*.
 
 - **Un nouveau projet** : *Nouveau projet…*, ou Ctrl+K *Analyser cette position en profondeur* depuis l'Échiquier, ouvre
   sa feuille dans la page. Il part de la position que montre l'Échiquier, ou de positions collées ou lues dans un
   fichier (EPD ou FEN, une par ligne), chacune alors analysée une fois et gardée, sans arbre. *Commencer* (Entrée) le
   lance ; Échap revient.
 - **Les réglages tout faits** : *Un coup d'œil* (10 minutes, 8 secondes par position, un arbre étroit), *Une nuit* (8
-  heures, 15 secondes, un arbre moyen), *Un coup de correspondance* (jusqu'à ce que tu l'arrêtes, 20 secondes ou 28
+  heures, 15 secondes, un arbre moyen), *Un coup de correspondance* (jusqu'à ce que vous l'arrêtiez, 20 secondes ou 28
   demi-coups), ou *Sur mesure*. *La forme de l'arbre* contient le reste : la largeur, les alternatives au plus pour
   chaque camp, le temps ou la profondeur par position, la longueur des lignes, les coups thématiques toujours essayés là
   où ils sont légaux (*Nd5, g4*), les bornes au-delà desquelles une ligne est gagnée ou perdue et n'est plus creusée, et
   la vérification d'un coup qui paraît meilleur que tout, suivi aussitôt six demi-coups plus loin.
-- **Le côté préféré** : le camp que tu prépares. L'arbre cherche alors son meilleur coup contre toute réponse sensée,
+- **Le côté préféré** : le camp que vous préparez. L'arbre cherche alors son meilleur coup contre toute réponse sensée,
   bien moins de positions pour la même confiance. Choisir un répertoire le règle, et met les coups du répertoire dans
   l'arbre.
-- **Ce que l'arbre sait dès le départ** : tes analyses gardées, les évaluations de Lichess hors ligne (où creuser
+- **Ce que l'arbre sait dès le départ** : vos analyses gardées, les évaluations de Lichess hors ligne (où creuser
   d'abord, jamais une valeur ; voir [Les évaluations de Lichess, hors ligne](#les-évaluations-de-lichess-hors-ligne)),
-  les coups de tes bases (d'abord ceux des joueurs les plus forts), les tables de finales (une ligne qui atteint leurs
-  pièces prend leur résultat exact), et les coups du répertoire. Si tu le coches, aussi les coups des humains, de
-  l'explorateur de Lichess (ses joueurs classés 2000 et plus) : il faut ton compte lié, et il demande une position à la
-  fois, d'abord les réponses que tes adversaires joueront vraiment. Chaque réponse est gardée sur le disque ; rien n'est
-  demandé pendant que tu joues une partie en direct, ni pour une position de tes parties en cours.
-- **Les moteurs** : un ou plusieurs de ta bibliothèque, ici ou sur une machine (voir [Machines](#machines)), chacun en
-  tant de copies de tant de fils. Quand deux moteurs jugent une position à plus de 0,25 d'écart, la position devient une
-  tâche.
-- **Les cœurs** : un projet partage les cœurs que laissent les tournois et l'Échiquier avec tes autres projets en cours,
+  les coups de vos bases (d'abord ceux des joueurs les plus forts), les tables de finales (une ligne qui atteint leurs
+  pièces prend leur résultat exact), et les coups du répertoire. Si vous le cochez, aussi les coups des humains, de
+  l'explorateur de Lichess (ses joueurs classés 2000 et plus) : il faut votre compte lié, et il demande une position à
+  la fois, d'abord les réponses que vos adversaires joueront vraiment. Chaque réponse est gardée sur le disque ; rien
+  n'est demandé pendant que vous jouez une partie en direct, ni pour une position de vos parties en cours.
+- **Les moteurs** : un ou plusieurs de votre bibliothèque, ici ou sur une machine (voir [Machines](#machines)), chacun
+  en tant de copies de tant de fils. Quand deux moteurs jugent une position à plus de 0,25 d'écart, la position devient
+  une tâche.
+- **Les cœurs** : un projet partage les cœurs que laissent les tournois et l'Échiquier avec vos autres projets en cours,
   selon sa part. Un tournoi qui commence passe avant, et le projet reprend après.
 
 La page montre les projets à gauche, l'arbre de celui choisi au milieu, sa file à droite.
@@ -2444,15 +2444,16 @@ La page montre les projets à gauche, l'arbre de celui choisi au milieu, sa file
 - **L'arbre** : l'échiquier de la position regardée (le côté préféré en bas), les coups que l'arbre y a avec *Minimax*
   (ce que vaut le coup une fois jouées les meilleures réponses que l'arbre connaît), *Moteur ici* (la recherche de sa
   position seule), les positions de sa branche, l'avis de chaque moteur, *Humains* (la part du coup dans les parties
-  jouées là : la réponse de l'explorateur de Lichess quand elle est gardée, sinon tes bases) et tes marques. Les scores
+  jouées là : la réponse de l'explorateur de Lichess quand elle est gardée, sinon vos bases) et vos marques. Les scores
   sont ceux des Blancs. ↑ ↓ choisissent un coup, → ou un double clic entre dedans, ← revient ; les boutons au-dessus de
   l'échiquier ramènent à n'importe quel coup de la ligne.
 - **Diriger** : *Suivre* (S) n'analyse plus que ce coup dans sa position, *Exclure* (E) ne l'analyse plus. Les coups
   joués sur l'échiquier rejoignent la ligne ; *Analyser ces positions* (Entrée) les envoie en tête de file. *Une
   alternative ici*, *Jouer 10 coups d'ici*, *Analyse infinie ici* (jusqu'à *Finir* dans la file), *En faire une racine*
-  (le temps du projet partagé entre ses racines), et *Marquer…* (critique, intéressante, bonne, douteuse, avec ta note).
+  (le temps du projet partagé entre ses racines), et *Marquer…* (critique, intéressante, bonne, douteuse, avec votre
+  note).
 - **La file** : l'étape (chercher des alternatives, ou prolonger les lignes), les tâches en carrés (faites en gris, en
-  cours en bleu, demandées par toi en orange, en attente en clair), la position, le moteur et la ligne d'une tâche sur
+  cours en bleu, demandées par vous en orange, en attente en clair), la position, le moteur et la ligne d'une tâche sur
   un clic, avec *Finir*, *Retirer* et *Voir la position*, et le temps qu'il faut encore à l'étape. Chaque tâche finie
   est écrite sur le disque à l'instant : un plantage ou une coupure de courant ne fait rien perdre, et le projet reprend
   où il en était.
@@ -2462,11 +2463,11 @@ La page montre les projets à gauche, l'arbre de celui choisi au milieu, sa file
 
 Toute recherche assez profonde est gardée, celle de l'Échiquier aussi (20 demi-coups ou plus) : l'onglet Analyse dit
 *Déjà analysée* quand une position revient par n'importe quel ordre de coups, avec *Insérer la ligne*, et l'onglet Arbre
-gagne une colonne *Les tiennes* avec ce que vaut chaque coup dans tes analyses gardées. Elles sont gardées dans le
+gagne une colonne *Les vôtres* avec ce que vaut chaque coup dans vos analyses gardées. Elles sont gardées dans le
 dossier `kept-analyses` du profil.
 
-Fair-play : un projet dont l'arbre atteint la position d'une de tes parties en cours sur Lichess attend la fin de cette
-partie, son arbre masqué en attendant ; pendant que tu joues une partie en direct, tous les projets attendent et aucun
+Fair-play : un projet dont l'arbre atteint la position d'une de vos parties en cours sur Lichess attend la fin de cette
+partie, son arbre masqué en attendant ; pendant que vous jouez une partie en direct, tous les projets attendent et aucun
 ne montre son arbre.
 ## La page Entraînement
 <!-- en: the-training-page 843dc935 -->

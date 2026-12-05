@@ -32,3 +32,7 @@ reason = "7-Zip File Manager: a misleading entry name not warned about before Sh
 [[IgnoredVulns]]
 id = "CVE-2026-58052"
 reason = "7-Zip for Windows: the Mark-of-the-Web lost when it extracts a crafted RAR5 archive to an NTFS disk. No RAR handler is compiled in, only the LZMA SDK's C decoders and 7z reader (fcg_lzma), and no entry is extracted to the disk."
+
+[[IgnoredVulns]]
+id = "CVE-2026-119586"
+reason = "SQLite: the command-line shell's .recover writes dot-commands planted in a database's schema verbatim, which run when its output is piped into sqlite3. Only the library is compiled in (fcg_sqlite: the amalgamation's sqlite3.c, no shell.c): no shell is built, and RookStudio opens only the analysis store it writes itself."

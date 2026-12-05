@@ -18,7 +18,7 @@ struct AnnotateOptions {
     Judgment variations_from    = Judgment::Mistake;  // the moves at least this bad get one
 };
 
-// NAGs: "better is" (ChessBase's prefix of the line that should have been played), only move, novelty.
+// NAGs: "better is" (the prefix of the line that should have been played), only move, novelty.
 inline constexpr uint8_t NAG_BETTER_IS = 142;
 inline constexpr uint8_t NAG_ONLY_MOVE = 7;
 inline constexpr uint8_t NAG_NOVELTY   = 146;

@@ -12,6 +12,8 @@ disableKinds = ["taxonomy", "term", "rss"]
 [params]
   repo = "https://github.com/jromang/rookstudio"
   forum = "https://rookstudio.discourse.group"
+  # Visits counted anonymously, without cookies (static/js/count.js, GoatCounter's script, served from here).
+  goatcounter = "https://rookstudio.goatcounter.com/count"
   release_api = "https://api.github.com/repos/jromang/rookstudio/releases/latest"
   # The languages a first visit from a browser in one of them opens (English is the default). A language whose site
   # texts (i18n/) are not complete stays out: its missing texts would show in English.

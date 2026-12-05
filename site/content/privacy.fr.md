@@ -21,7 +21,10 @@ RookStudio n'envoie rien de lui-même : ce qui quitte votre ordinateur est dit l
 
 ## Ce site
 
-- Ni cookies, ni mesure d'audience, ni polices ou scripts d'autres sites.
+- Ni cookies, ni polices ou scripts d'autres sites.
+- Les visites sont comptées anonymement avec [GoatCounter](https://www.goatcounter.com) : la page, le site d'où
+  vous venez, votre navigateur, votre système, la largeur de votre écran et votre pays. Ni cookie ni adresse IP ne
+  sont gardés.
 - Votre navigateur retient la langue que vous choisissez ici, dans son propre stockage ; rien n'est envoyé.
 - Le site est hébergé par GitHub Pages : comme tout hébergeur, il reçoit votre adresse IP quand vous chargez une page
   (voir la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)).

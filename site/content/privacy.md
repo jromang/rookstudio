@@ -19,7 +19,9 @@ RookStudio sends nothing by itself: what leaves your computer is said where you 
 
 ## This site
 
-- No cookies, no analytics, and no fonts or scripts from other sites.
+- No cookies, and no fonts or scripts from other sites.
+- Visits are counted anonymously with [GoatCounter](https://www.goatcounter.com): the page, the site you came
+  from, your browser, system, screen width and country. Neither a cookie nor your IP address is kept.
 - Your browser remembers the language you choose here, in its own storage; nothing is sent.
 - The site is hosted by GitHub Pages: like any web host, it receives your IP address when you load a page (see
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)).

@@ -58,6 +58,11 @@ license:
 The reading of .7z archives uses the LZMA SDK's 7z reader and LZMA/LZMA2 decoders by Igor Pavlov, from 7-Zip 24.09
 (https://github.com/ip7z/7zip), placed in the public domain.
 
+## SQLite (`fcg_sqlite`)
+
+The analyses kept on the machine (analysis projects) are stored with SQLite 3.54.1 (https://www.sqlite.org), whose
+authors have placed it in the public domain.
+
 ## The reader of ChessBase databases (`study/src/study/chessbase*.cpp`)
 
 Its reading of CBH databases, of CBV and CBZ archives and of the framing of 2CBH's records is ported from cbvault 0.1.6
@@ -198,6 +203,7 @@ pages of HTML draw the piece set in use and carry its notice.
 | libssh2 (master, e75fa9a), modified for the tunnel's memory (see cmake/patch_libssh2.cmake in the sources), with a cryptography backend for Mbed TLS 4 written for fastchess-gui | BSD-3-Clause, below |
 | Monocypher 4.0.2 by Loup Vaillant, Michael Savage and Fabio Scotoni (Ed25519 signatures of the SSH client) | CC0-1.0 (public domain), or BSD-2-Clause |
 | Mbed TLS 4.1.2 (TLS for lichess, cryptography for the tunnel) | Apache-2.0: [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) |
+| SQLite 3.54.1 (the analyses kept on the machine) | Public domain |
 | QR Code generator 1.8.0 by Project Nayuki | MIT, below |
 | md4c 0.5.2 by Martin Mitáš (the guide's Markdown) | MIT, below |
 | tinygettext | zlib, below |

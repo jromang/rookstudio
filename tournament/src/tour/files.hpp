@@ -28,6 +28,7 @@ using File = std::unique_ptr<std::FILE, FileCloser>;
 // Whether syncFile(), syncFolder() and replaceFile() wait for the disk; on unless turned off. The tests turn it off:
 // their files need not survive a power loss, and on Windows thousands of syncs at once take minutes.
 void setSyncToDisk(bool on);
+[[nodiscard]] bool syncToDisk();
 
 // Asks the system to put a folder's entries on the disk, a file renamed or made there being on it once its folder is
 // (POSIX; nothing on Windows, where a rename is written through).

@@ -279,7 +279,13 @@ FetchContent_Declare(lzma
     URL https://github.com/ip7z/7zip/releases/download/24.09/7z2409-src.tar.xz
     URL_HASH SHA256=49c05169f49572c1128453579af1632a952409ced028259381dac30726b6133a
     SOURCE_SUBDIR fcg-no-cmake)
-FetchContent_MakeAvailable(zstd zlib lzma)
+# SQLite (public domain), its amalgamation: the analyses kept on the machine (#200), written in transactions that a
+# crash or a power loss never leaves half done.
+FetchContent_Declare(sqlite
+    URL https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
+    URL_HASH SHA256=0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9
+    SOURCE_SUBDIR fcg-no-cmake)
+FetchContent_MakeAvailable(zstd zlib lzma sqlite)
 
 # The decoder alone, in C, without its assembly (one source set on every system) or threads.
 file(GLOB FCG_ZSTD_SOURCES ${zstd_SOURCE_DIR}/lib/common/*.c ${zstd_SOURCE_DIR}/lib/decompress/*.c)
@@ -299,6 +305,18 @@ add_library(fcg_lzma STATIC
     ${lzma_SOURCE_DIR}/C/Bcj2.c ${lzma_SOURCE_DIR}/C/Bra.c ${lzma_SOURCE_DIR}/C/Bra86.c ${lzma_SOURCE_DIR}/C/BraIA64.c
     ${lzma_SOURCE_DIR}/C/Delta.c)
 target_include_directories(fcg_lzma SYSTEM PUBLIC ${lzma_SOURCE_DIR}/C)
+# SQLite as its documentation recommends for a program of its own: no extensions loaded from files, no deprecated or
+# shared-cache interfaces, double-quoted strings refused; one connection per store, used under the store's lock.
+add_library(fcg_sqlite STATIC ${sqlite_SOURCE_DIR}/sqlite3.c)
+target_include_directories(fcg_sqlite SYSTEM PUBLIC ${sqlite_SOURCE_DIR})
+target_compile_definitions(fcg_sqlite PRIVATE SQLITE_DQS=0 SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_OMIT_LOAD_EXTENSION
+    SQLITE_OMIT_DEPRECATED SQLITE_OMIT_SHARED_CACHE SQLITE_LIKE_DOESNT_MATCH_BLOBS SQLITE_USE_ALLOCA
+    SQLITE_DEFAULT_FOREIGN_KEYS=1 SQLITE_THREADSAFE=2)
+if(NOT MSVC)
+    target_compile_options(fcg_sqlite PRIVATE -w)
+endif()
+find_package(Threads REQUIRED)
+target_link_libraries(fcg_sqlite PUBLIC Threads::Threads)
 # The SDK reads an archive's numbers where they lie, unaligned (7zArcIn.c), as it means to on x86-64 and ARM64: like
 # pyrrhic's, its sources are left out of UBSan's alignment check.
 if(CMAKE_C_FLAGS MATCHES "sanitize=[^ ]*undefined" OR FCG_FUZZ)
@@ -314,7 +332,7 @@ add_library(fcg_study STATIC ${FCG_STUDY_SOURCES})
 target_compile_features(fcg_study PUBLIC cxx_std_20)
 target_include_directories(fcg_study PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/study/src)
 target_link_libraries(fcg_study PRIVATE fcg_warnings)
-target_link_libraries(fcg_study PUBLIC fcg_tournament PRIVATE fcg_zstd fcg_zlib fcg_lzma)
+target_link_libraries(fcg_study PUBLIC fcg_tournament PRIVATE fcg_zstd fcg_zlib fcg_lzma fcg_sqlite)
 
 if(FCG_BUILD_TESTS)
     file(GLOB FCG_STUDY_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/study/tests/*.cpp)

@@ -82,6 +82,8 @@ std::FILE* openFile(const fs::path& file, const char* mode) {
 
 void setSyncToDisk(bool on) { sync_to_disk = on; }
 
+bool syncToDisk() { return sync_to_disk; }
+
 void syncFolder([[maybe_unused]] const fs::path& dir) {
 #ifndef _WIN32
     if (!sync_to_disk) return;

@@ -3,12 +3,16 @@
 
 #include <doctest/doctest.hpp>
 
+#include <algorithm>
+#include <chrono>
 #include <cstdlib>
 #include <filesystem>
 #include <functional>
+#include <mutex>
 #include <string>
 #include <vector>
 
+#include <fmt/include/fmt/format.h>
 #include <imgui.h>
 #include <chess.hpp>
 
@@ -17,9 +21,12 @@
 #include "board_view.hpp"
 #include "databases.hpp"
 #include "focus_words.hpp"
+#include "https.hpp"
 #include "jobs.hpp"
+#include "lichess_account.hpp"
 #include "mock_engines.hpp"
 #include "repertoires.hpp"
+#include "scripted_server.hpp"
 #include "test_support.hpp"
 
 using namespace fcg;
@@ -98,6 +105,9 @@ class FakeApp final : public AnalysisProjectsContext {
         saved.emplace_back(name, std::move(text));
     }
     bool liveGameOn() const override { return false; }
+    // context::LinkedAccount
+    const lichess::Account* lichessAccount() const override { return account ? &*account : nullptr; }
+    std::optional<lichess::Account> account;
     std::string paletteQuery() const override { return {}; }
 
     struct Line {
@@ -253,4 +263,91 @@ TEST_CASE("analysis projects' page: the focus word shows the page, its sheet ope
     FocusWords other("training");
     page.addFocusWords(other, "training");
     CHECK_FALSE(other.applied());
+}
+
+TEST_CASE("analysis projects' page: the moves people play asked of Lichess's explorer, one position at a time, kept") {
+    using namespace std::chrono_literals;
+    ScopedEnv env("FCG_MOCK_ANALYSIS", "1");
+    std::mutex mutex;
+    std::vector<std::string> asked;
+    // The explorer: 1.e4's position has three replies people play; the others none.
+    fcg::test::ScriptedServer server(0, [&](const std::string& head, net::TcpConnection& c) {
+        const auto target = head.substr(4, head.find(' ', 4) - 4);
+        {
+            std::lock_guard lock(mutex);
+            asked.push_back(target);
+        }
+        const bool root = target.find("pppppppp") != std::string::npos && target.find("4P3") != std::string::npos;
+        const std::string body = root ? R"({"white":400,"draws":300,"black":300,"moves":[)"
+                                        R"({"uci":"c7c5","san":"c5","white":250,"draws":150,"black":200},)"
+                                        R"({"uci":"e7e5","san":"e5","white":120,"draws":100,"black":80},)"
+                                        R"({"uci":"e7e6","san":"e6","white":30,"draws":50,"black":20}],"topGames":[]})"
+                                      : R"({"white":0,"draws":0,"black":0,"moves":[],"topGames":[]})";
+        c.sendAll(fmt::format("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\n"
+                              "Connection: close\r\n\r\n",
+                              body.size()) +
+                  body);
+    });
+    REQUIRE(server.ok());
+    const auto base    = fmt::format("http://127.0.0.1:{}", server.port());
+    lichess::servers() = lichess::Servers{base, base + "/tb", base + "/explorer"};
+    HostGate::instance().setPause(50ms);
+
+    fcg::test::ScratchDir profile("projects-page");
+    FakeApp app(profile.path());
+    app.free_cores = 2;
+    app.account    = lichess::Account{"tester", "test-token", 0, {}};
+    Frames frames;
+    AnalysisProjectsPage page(app);
+    const auto draw = [&] {
+        page.poll();
+        frames.draw(app, [&] { page.draw(); });
+    };
+    AnalysisProject p;
+    p.name = "humans";
+    p.roots.push_back(ProjectRoot{"", {"e2e4"}, true});
+    p.engines.push_back(ProjectEngine{"mover", 2, 1, 16});
+    applyPreset(p, ProjectPreset::Correspondence, 0);
+    p.seconds        = 1;
+    p.depth          = 0;
+    p.next_depth     = false;
+    p.shape.width    = 0.5;
+    p.seeds.explorer = true;
+    const auto id    = page.projects().create(p);
+    page.projects().setRunning(id, true);
+
+    // The root asked first (Lichess's players, with the account's token), its answer kept and its moves in the tree.
+    const auto e4 = after({"e2e4"});
+    REQUIRE(fcg::test::waitUntil([&] {
+        draw();
+        auto* st = page.projects().store();
+        if (!st) return false;
+        const auto node = st->node(e4);
+        return node && node->edge(chess::uci::uciToMove(e4, "e7e6").move()) != nullptr;
+    }));
+    const auto kept = page.projects().store()->humans(study::analysisKey(e4));
+    REQUIRE(kept);
+    CHECK(kept->games == 1000);
+    CHECK(kept->moves.size() == 3);
+    CHECK(page.projects().store()->node(e4)->edge(chess::uci::uciToMove(e4, "c7c5").move())->origin ==
+          study::EdgeOrigin::Humans);
+    {
+        std::lock_guard lock(mutex);
+        REQUIRE_FALSE(asked.empty());
+        CHECK(asked.front().find("/explorer/lichess") == 0);
+        CHECK(asked.front().find("ratings=2000") != std::string::npos);
+        CHECK(asked.front().find("token") == std::string::npos);  // in a header, never in the address
+    }
+    // The positions the tree reaches by those moves are asked in turn, each once.
+    REQUIRE(fcg::test::waitUntil([&] {
+        draw();
+        return page.projects().store()->humans(study::analysisKey(after({"e2e4", "c7c5"}))).has_value();
+    }));
+    {
+        std::lock_guard lock(mutex);
+        std::vector<std::string> sorted = asked;
+        std::sort(sorted.begin(), sorted.end());
+        CHECK(std::adjacent_find(sorted.begin(), sorted.end()) == sorted.end());
+    }
+    page.projects().setRunning(id, false);
 }

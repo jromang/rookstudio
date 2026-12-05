@@ -2,9 +2,12 @@
 
 #include <algorithm>
 #include <chrono>
+#include <deque>
 #include <random>
 #include <set>
 #include <unordered_set>
+
+#include <study/scan_board.hpp>
 
 #include "profile_entries.hpp"
 #include "side_by_side.hpp"
@@ -72,6 +75,7 @@ void to_json(nlohmann::json& j, const AnalysisProject& p) {
     for (const auto& e : p.engines)
         engines.push_back({{"name", e.name}, {"copies", e.copies}, {"threads", e.threads}, {"hash", e.hash}});
     const auto& s = p.shape;
+
     j = {{"id", p.id},
          {"name", p.name},
          {"roots", roots},
@@ -101,7 +105,8 @@ void to_json(nlohmann::json& j, const AnalysisProject& p) {
           {{"lichess_offline", p.seeds.lichess_offline},
            {"databases", p.seeds.databases},
            {"repertoire", p.seeds.repertoire},
-           {"tables", p.seeds.tables}}},
+           {"tables", p.seeds.tables},
+           {"explorer", p.seeds.explorer}}},
          {"repertoire", p.repertoire},
          {"created", p.created},
          {"modified", p.modified},
@@ -157,6 +162,7 @@ void from_json(const nlohmann::json& j, AnalysisProject& p) {
         p.seeds.databases       = it->value("databases", true);
         p.seeds.repertoire      = it->value("repertoire", true);
         p.seeds.tables          = it->value("tables", true);
+        p.seeds.explorer        = it->value("explorer", false);
     }
     p.repertoire     = j.value("repertoire", std::string());
     p.created        = j.value("created", int64_t{0});
@@ -190,6 +196,49 @@ void applyPreset(AnalysisProject& p, ProjectPreset preset, int64_t now) {
     // The preferred side needs fewer of its own alternatives.
     if (s.preferred == study::PreferredSide::White) s.alternatives_white = std::max(2, s.alternatives_white - 2);
     if (s.preferred == study::PreferredSide::Black) s.alternatives_black = std::max(2, s.alternatives_black - 2);
+}
+
+std::vector<chess::Move> humanSeeds(const study::HumanMoves& humans, const chess::Board& board) {
+    std::vector<std::pair<uint16_t, uint64_t>> moves = humans.moves;
+    std::stable_sort(moves.begin(), moves.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, board);
+    std::vector<chess::Move> out;
+    for (const auto& [code, games] : moves) {
+        if (out.size() >= HUMAN_MOVES || games < HUMAN_LEAST || games * 20 < humans.games) break;
+        const chess::Move m(code);
+        if (std::find(legal.begin(), legal.end(), m) != legal.end()) out.push_back(m);
+    }
+    return out;
+}
+
+std::vector<chess::Move> databaseSeeds(const study::TreeAnswer& answer, const chess::Board& board) {
+    study::ScanBoard scan;
+    if (!scan.setFen(board.getFen(), board.chess960())) return {};
+    const bool white = board.sideToMove() == chess::Color::WHITE;
+    struct Seed {
+        chess::Move move;
+        uint64_t games = 0;
+        double rating  = 0;
+    };
+    std::vector<Seed> seeds;
+    for (const auto& m : answer.moves) {
+        if (m.code == study::TreeMove::END || m.stats.games < 3 || m.stats.games * 20 < answer.total.games) continue;
+        const auto move = study::moveOfCode(board, scan, m.code);
+        if (!move) continue;
+        const auto rated = white ? m.stats.white_rated : m.stats.black_rated;
+        const auto sum   = white ? m.stats.white_elo : m.stats.black_elo;
+        seeds.push_back({*move, m.stats.games, rated > 0 ? static_cast<double>(sum) / static_cast<double>(rated) : 0});
+    }
+    std::stable_sort(seeds.begin(), seeds.end(), [](const Seed& a, const Seed& b) {
+        return a.rating != b.rating ? a.rating > b.rating : a.games > b.games;
+    });
+    std::vector<chess::Move> out;
+    for (const auto& s : seeds) {
+        if (out.size() >= 5) break;
+        out.push_back(s.move);
+    }
+    return out;
 }
 
 std::vector<chess::Board> projectRoots(const AnalysisProject& p) {
@@ -668,6 +717,10 @@ void AnalysisProjects::integrate(Running& r, const AnalysisProject& p, const Eng
         if (first && hooks_.seeds) {
             for (const auto& [move, origin] : hooks_.seeds(info.board, p)) (void)store_->addEdge(info.board, move, origin);
         }
+        if (first && p.seeds.explorer)
+            if (const auto humans = store_->humans(info.key))
+                for (const auto& m : humanSeeds(*humans, info.board))
+                    (void)store_->addEdge(info.board, m, study::EdgeOrigin::Humans);
         if (info.autoplay > 0) {
             TaskInfo next   = info;
             next.done       = false;
@@ -736,6 +789,73 @@ void AnalysisProjects::markMove(const chess::Board& board, chess::Move move, stu
     (void)store_->markEdge(board, move, mark);
     std::lock_guard lock(mutex_);
     for (auto& [id, r] : running_) r->dirty = true;
+}
+
+bool AnalysisProjects::wantsHumans() const {
+    std::lock_guard lock(mutex_);
+    return std::any_of(projects_.begin(), projects_.end(),
+                       [](const AnalysisProject& p) { return p.running && p.seeds.explorer && !p.positions_only; });
+}
+
+std::vector<chess::Board> AnalysisProjects::humanGaps(std::size_t at_most) const {
+    std::vector<chess::Board> out;
+    auto* st = store();
+    if (!st || at_most == 0) return out;
+    std::vector<chess::Board> roots;
+    std::vector<uint64_t> locked;
+    {
+        std::lock_guard lock(mutex_);
+        locked = locked_keys_;
+        for (const auto& p : projects_) {
+            if (!p.running || !p.seeds.explorer || p.positions_only) continue;
+            if (const auto it = running_.find(p.id); it != running_.end() && it->second->locked) continue;
+            for (auto& b : projectRoots(p)) roots.push_back(std::move(b));
+        }
+    }
+    // Breadth first from the roots, through the moves people play whose positions the tree has reached.
+    std::unordered_set<uint64_t> seen;
+    std::deque<std::pair<chess::Board, int>> queue;
+    for (auto& r : roots) queue.emplace_back(std::move(r), 0);
+    while (!queue.empty() && out.size() < at_most) {
+        auto [board, ply] = std::move(queue.front());
+        queue.pop_front();
+        const auto key = study::analysisKey(board);
+        if (!seen.insert(key).second || std::binary_search(locked.begin(), locked.end(), key)) continue;
+        const auto humans = st->humans(key);
+        if (!humans) {
+            out.push_back(board);
+            continue;
+        }
+        if (ply >= HUMAN_PLIES) continue;
+        for (const auto& m : humanSeeds(*humans, board)) {
+            chess::Board next = board;
+            next.makeMove(m);
+            bool reached = false;
+            {
+                auto held = st->lock();
+                reached   = st->find(study::analysisKey(next)) != nullptr;
+            }
+            if (reached) queue.emplace_back(std::move(next), ply + 1);
+        }
+    }
+    return out;
+}
+
+bool AnalysisProjects::keepHumans(const chess::Board& board, const study::HumanMoves& humans) {
+    auto* st = store();
+    if (!st || !st->keepHumans(board, humans)) return false;
+    // Where the tree has searched the position; else its first search adds them (integrate()).
+    bool searched = false;
+    {
+        auto held     = st->lock();
+        const auto* n = st->find(study::analysisKey(board));
+        searched      = n && !n->searches.empty();
+    }
+    if (searched)
+        for (const auto& m : humanSeeds(humans, board)) (void)st->addEdge(board, m, study::EdgeOrigin::Humans);
+    std::lock_guard lock(mutex_);
+    for (auto& [id, r] : running_) r->dirty = true;
+    return true;
 }
 
 void AnalysisProjects::markPosition(const chess::Board& board, study::PositionMark mark, std::string note) {

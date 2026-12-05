@@ -287,3 +287,25 @@ TEST_CASE("deep analysis: a tree whose moves are all worth the same grows wide a
     }
     CHECK(store.size() > 20);
 }
+
+TEST_CASE("deep analysis: the moves people play are looked at before the databases' moves, both after the engine's") {
+    ScratchDir dir("deep");
+    AnalysisStore store(dir.path());
+    const chess::Board start;
+    analysed(store, start, 25, "e2e4");
+    REQUIRE(store.addEdge(start, mv(start, "d2d4"), EdgeOrigin::Database));
+    REQUIRE(store.addEdge(start, mv(start, "c2c4"), EdgeOrigin::Humans));
+    WishOptions opt;
+    auto held       = store.lock();
+    const auto wish = wishes(store, {start}, minimax(store, {analysisKey(start)}), opt);
+    const auto at   = [&](const char* uci) {
+        const auto key = analysisKey(after({uci}));
+        return std::find_if(wish.begin(), wish.end(), [&](const TaskWish& t) { return t.key == key; }) - wish.begin();
+    };
+    REQUIRE(at("e2e4") < static_cast<std::ptrdiff_t>(wish.size()));
+    REQUIRE(at("c2c4") < static_cast<std::ptrdiff_t>(wish.size()));
+    REQUIRE(at("d2d4") < static_cast<std::ptrdiff_t>(wish.size()));
+    CHECK(at("e2e4") < at("c2c4"));
+    CHECK(at("c2c4") < at("d2d4"));
+    CHECK(wish[static_cast<std::size_t>(at("c2c4"))].cost < wish[static_cast<std::size_t>(at("d2d4"))].cost);
+}

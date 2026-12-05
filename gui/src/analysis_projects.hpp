@@ -22,6 +22,7 @@
 
 #include <study/analysis_store.hpp>
 #include <study/deep_analysis.hpp>
+#include <study/tree.hpp>
 
 #include "analysis_workers.hpp"
 #include "model.hpp"
@@ -49,6 +50,7 @@ struct ProjectSeeds {
     bool databases       = true;  // the moves played in them
     bool repertoire      = true;  // the repertoire's moves
     bool tables          = true;  // exact results at 7 pieces or fewer
+    bool explorer        = false;  // the moves people play, from Lichess's explorer (a request each position, R16)
 };
 
 struct AnalysisProject {
@@ -79,6 +81,16 @@ void from_json(const nlohmann::json& j, AnalysisProject& p);
 void applyPreset(AnalysisProject& p, ProjectPreset preset, int64_t now);
 // The boards of a project's roots (the enabled ones), its positions for a positions-only project.
 [[nodiscard]] std::vector<chess::Board> projectRoots(const AnalysisProject& p);
+
+// The moves people play in a position that a tree takes, from Lichess's explorer's answer: those of 5 % of its games
+// and HUMAN_LEAST games at least, the most played first, HUMAN_MOVES at most.
+inline constexpr uint64_t HUMAN_LEAST    = 10;
+inline constexpr std::size_t HUMAN_MOVES = 6;
+inline constexpr int HUMAN_PLIES         = 30;  // from a root, the deepest position asked of the explorer
+[[nodiscard]] std::vector<chess::Move> humanSeeds(const study::HumanMoves& humans, const chess::Board& board);
+// The moves of the databases' games a tree takes in a position: those of 5 % of its games and 3 games at least, the
+// strongest players' first (the mover's average rating), 5 at most.
+[[nodiscard]] std::vector<chess::Move> databaseSeeds(const study::TreeAnswer& answer, const chess::Board& board);
 
 // One move of a position, as the window lists it.
 struct ProjectMove {
@@ -195,6 +207,13 @@ class AnalysisProjects {
     void finishTask(const std::string& id, uint64_t task);
     void removeTask(const std::string& id, uint64_t task);
     void markMove(const chess::Board& board, chess::Move move, study::EdgeMark mark);
+    // Lichess's explorer, for the projects that take the moves people play: whether a running one does, the
+    // positions of their trees to ask (those people reach from a root through the moves it answered, the nearest
+    // first; none a game in progress reaches), and an answer kept, its moves added where the tree has the position.
+    [[nodiscard]] bool wantsHumans() const;
+    [[nodiscard]] std::vector<chess::Board> humanGaps(std::size_t at_most) const;
+    // False: not written (the store's error()).
+    bool keepHumans(const chess::Board& board, const study::HumanMoves& humans);
     void markPosition(const chess::Board& board, study::PositionMark mark, std::string note);
 
     // The store, once open (nullptr before, or when it failed: storeError()).

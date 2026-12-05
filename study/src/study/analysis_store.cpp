@@ -111,6 +111,29 @@ std::vector<uint8_t> pvBlob(const std::vector<uint16_t>& pv) {
     return out;
 }
 
+// A human answer's moves: each its code then its games, little-endian (2 + 8 bytes).
+std::vector<uint8_t> humansBlob(const std::vector<std::pair<uint16_t, uint64_t>>& moves) {
+    std::vector<uint8_t> out;
+    out.reserve(moves.size() * 10);
+    for (const auto& [move, games] : moves) {
+        out.push_back(static_cast<uint8_t>(move & 0xff));
+        out.push_back(static_cast<uint8_t>(move >> 8));
+        for (int b = 0; b < 8; ++b) out.push_back(static_cast<uint8_t>(games >> (8 * b)));
+    }
+    return out;
+}
+
+std::vector<std::pair<uint16_t, uint64_t>> humansOf(const void* data, int bytes) {
+    std::vector<std::pair<uint16_t, uint64_t>> moves;
+    const auto* p = static_cast<const uint8_t*>(data);
+    for (int i = 0; i + 9 < bytes; i += 10) {
+        uint64_t games = 0;
+        for (int b = 0; b < 8; ++b) games |= static_cast<uint64_t>(p[i + 2 + b]) << (8 * b);
+        moves.emplace_back(static_cast<uint16_t>(p[i] | p[i + 1] << 8), games);
+    }
+    return moves;
+}
+
 std::vector<uint16_t> pvOf(const void* data, int bytes) {
     std::vector<uint16_t> pv;
     const auto* p = static_cast<const uint8_t*>(data);
@@ -131,6 +154,8 @@ CREATE TABLE IF NOT EXISTS edges(key INTEGER NOT NULL, move INTEGER NOT NULL, ch
     origin INTEGER NOT NULL, mark INTEGER NOT NULL, engine INTEGER, depth INTEGER, seldepth INTEGER, cp INTEGER,
     mate INTEGER, w INTEGER, d INTEGER, l INTEGER, millis INTEGER, nodes INTEGER, at INTEGER, pv BLOB,
     PRIMARY KEY(key, move)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS humans(key INTEGER PRIMARY KEY, at INTEGER NOT NULL, games INTEGER NOT NULL,
+    moves BLOB NOT NULL);
 INSERT OR IGNORE INTO meta VALUES('version', '1');
 )sql";
 
@@ -157,7 +182,8 @@ class AnalysisStore::Impl {
         load();
     }
     ~Impl() {
-        for (auto* s : {put_position_, put_search_, put_edge_, mark_edge_, put_engine_}) sqlite3_finalize(s);
+        for (auto* s : {put_position_, put_search_, put_edge_, mark_edge_, put_engine_, put_humans_})
+            sqlite3_finalize(s);
         if (db_) sqlite3_close(db_);
     }
 
@@ -262,6 +288,14 @@ class AnalysisStore::Impl {
                 if (sqlite3_column_type(st, 5) != SQLITE_NULL) e.search = searchAt(st, 5);
                 it->second.edges.push_back(std::move(e));
             }
+            query("SELECT key, at, games, moves FROM humans");
+            while (sqlite3_step(st) == SQLITE_ROW) {
+                HumanMoves h;
+                h.at    = sqlite3_column_int64(st, 1);
+                h.games = static_cast<uint64_t>(sqlite3_column_int64(st, 2));
+                h.moves = humansOf(sqlite3_column_blob(st, 3), sqlite3_column_bytes(st, 3));
+                humans_.emplace(static_cast<uint64_t>(sqlite3_column_int64(st, 0)), std::move(h));
+            }
         } catch (...) {
             sqlite3_finalize(st);
             throw;
@@ -338,8 +372,9 @@ class AnalysisStore::Impl {
     std::unique_ptr<tour::FolderLock> lock_;
     sqlite3* db_                = nullptr;
     sqlite3_stmt *put_position_ = nullptr, *put_search_ = nullptr, *put_edge_ = nullptr, *mark_edge_ = nullptr,
-                 *put_engine_ = nullptr;
+                 *put_engine_ = nullptr, *put_humans_ = nullptr;
     std::unordered_map<uint64_t, AnalysisNode> nodes_;
+    std::unordered_map<uint64_t, HumanMoves> humans_;
     std::vector<std::string> names_;
     std::string error_;
 };
@@ -470,6 +505,39 @@ bool AnalysisStore::markPosition(const chess::Board& board, PositionMark mark, s
     node->mark = changed.mark;
     node->note = std::move(changed.note);
     return true;
+}
+
+bool AnalysisStore::keepHumans(const chess::Board& board, const HumanMoves& humans) {
+    auto held      = lock();
+    const auto key = analysisKey(board);
+    const bool ok  = impl_->transaction([&] {
+        auto* st =
+            impl_->prepare(impl_->put_humans_, "INSERT OR REPLACE INTO humans(key, at, games, moves) VALUES(?,?,?,?)");
+        sqlite3_bind_int64(st, 1, static_cast<sqlite3_int64>(key));
+        sqlite3_bind_int64(st, 2, humans.at);
+        sqlite3_bind_int64(st, 3, static_cast<sqlite3_int64>(humans.games));
+        // An empty blob given as a null pointer would be NULL: a position no one played binds a blob of no byte.
+        const auto blob = humansBlob(humans.moves);
+        if (blob.empty())
+            sqlite3_bind_zeroblob(st, 4, 0);
+        else
+            sqlite3_bind_blob(st, 4, blob.data(), static_cast<int>(blob.size()), SQLITE_TRANSIENT);
+        impl_->step(st);
+    });
+    if (ok) impl_->humans_[key] = humans;
+    return ok;
+}
+
+std::optional<HumanMoves> AnalysisStore::humans(uint64_t key) const {
+    auto held     = lock();
+    const auto it = impl_->humans_.find(key);
+    if (it == impl_->humans_.end()) return std::nullopt;
+    return it->second;
+}
+
+std::size_t AnalysisStore::humansKept() const {
+    auto held = lock();
+    return impl_->humans_.size();
 }
 
 const AnalysisNode* AnalysisStore::find(uint64_t key) const {

@@ -908,6 +908,7 @@ class AnalysisProjectsContext : public virtual context::Program,
                                 public virtual context::ProjectsHost,
                                 public virtual context::ExerciseFiles,
                                 public virtual context::FairPlay,
+                                public virtual context::LinkedAccount,
                                 public virtual context::Palette {};
 
 class AppContext : public TvContext,

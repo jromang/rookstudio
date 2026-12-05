@@ -121,3 +121,49 @@ TEST_CASE("analysis store: a score from the WDL when given, else from the centip
     s.mate = -2;
     CHECK(expectedScore(s) == 0.0);
 }
+
+TEST_CASE("analysis store: what people play in a position, kept and read back, replaced by a newer answer") {
+    ScratchDir dir("analyses");
+    const auto e4 = after({"e2e4"});
+    HumanMoves h;
+    h.at    = 1700000000;
+    h.games = 5000000000ULL;  // more than 32 bits hold
+    h.moves = {{code(e4, "c7c5"), 2100000000ULL}, {code(e4, "e7e5"), 1900000000ULL}};
+    {
+        AnalysisStore store(dir.path());
+        CHECK_FALSE(store.humans(analysisKey(e4)));
+        REQUIRE(store.keepHumans(e4, h));
+        CHECK(store.size() == 0);  // the graph does not need the position
+    }
+    {
+        AnalysisStore store(dir.path());
+        CHECK(store.humansKept() == 1);
+        const auto read = store.humans(analysisKey(e4));
+        REQUIRE(read);
+        CHECK(*read == h);
+        HumanMoves later;
+        later.at    = 1700000100;
+        later.games = 1000;
+        later.moves = {{code(e4, "c7c5"), 600}};
+        REQUIRE(store.keepHumans(e4, later));
+        CHECK(store.humans(analysisKey(e4))->games == 1000);
+    }
+    {
+        // A position no one played: kept too, so that it is not asked again.
+        AnalysisStore store(dir.path());
+        HumanMoves none;
+        none.at = 1700000200;
+        REQUIRE(store.keepHumans(after({"h2h4", "h7h5", "h1h3"}), none));
+    }
+    AnalysisStore store(dir.path());
+    const auto nobody = store.humans(analysisKey(after({"h2h4", "h7h5", "h1h3"})));
+    REQUIRE(nobody);
+    CHECK(nobody->games == 0);
+    CHECK(nobody->moves.empty());
+    const auto read = store.humans(analysisKey(e4));
+    REQUIRE(read);
+    CHECK(read->at == 1700000100);
+    CHECK(read->games == 1000);
+    REQUIRE(read->moves.size() == 1);
+    CHECK(read->moves[0].second == 600);
+}

@@ -9,18 +9,23 @@
 #include <atomic>
 #include <cstdint>
 #include <functional>
+#include <future>
 #include <map>
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
 #include <chess.hpp>
 
+#include <study/repertoire.hpp>
+
 #include "analysis_projects.hpp"
 #include "app_context.hpp"
+#include "lichess_api.hpp"
 
 namespace fcg {
 
@@ -81,6 +86,8 @@ class AnalysisProjectsPage {
     void toPolyglot(const AnalysisProject& p);
     void toEpd(const AnalysisProject& p);
     void say(std::string text);
+    void pollHumans(double now);
+    void drawHumans(const ProjectMove& m, const chess::Board& board);
 
     AnalysisProjectsContext& app_;
     std::unique_ptr<AnalysisProjects> projects_;
@@ -108,6 +115,23 @@ class AnalysisProjectsPage {
     std::atomic<bool> tables_locked_{false};
     std::map<std::string, std::shared_ptr<const std::unordered_map<uint64_t, std::vector<std::string>>>>
         repertoire_moves_;  // each repertoire's moves by position (Polyglot key), in SAN
+    study::MovesAt db_moves_;  // the databases' trees, their numbers summed
+    double drawn_at_ = -100;   // the page last drawn
+
+    // Lichess's explorer, for the projects that take the moves people play: one request at a time, none while a live
+    // game is played, a minute's wait after a failure; a position it refused for good is not asked again.
+    std::future<lichess::Answer<lichess::Explorer>> human_job_;
+    chess::Board human_board_;
+    double human_next_ = 0;
+    std::string human_error_;
+    int humans_asked_ = 0;  // answers this session
+    std::set<uint64_t> human_refused_;
+    // The Humans column without an answer of the explorer kept: the databases' games of the position looked at, read
+    // in the background.
+    uint64_t db_share_key_ = 0;
+    chess::Board db_share_board_;
+    std::future<std::optional<study::TreeAnswer>> db_share_job_;
+    std::optional<study::HumanMoves> db_share_;
 };
 
 }  // namespace fcg

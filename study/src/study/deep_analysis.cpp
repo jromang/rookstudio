@@ -279,7 +279,9 @@ struct Wisher {
                 const bool engine_line = e.origin == EdgeOrigin::Best || e.origin == EdgeOrigin::Line ||
                                          e.origin == EdgeOrigin::User || e.origin == EdgeOrigin::Repertoire ||
                                          e.origin == EdgeOrigin::Thematic;
-                child_cost             = cost + (engine_line ? 0.0 : w * shape.width / 2) + PLY_COST;
+                // The moves people play come before the databases' (the replies the opponent will really play).
+                const double unknown = e.origin == EdgeOrigin::Humans ? w * shape.width / 4 : w * shape.width / 2;
+                child_cost           = cost + (engine_line ? 0.0 : unknown) + PLY_COST;
             }
             if (child_cost > shape.width) continue;
             path.push_back(move);

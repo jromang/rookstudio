@@ -43,7 +43,9 @@ struct EngineSearch {
 inline constexpr std::size_t PV_KEPT = 24;
 
 // Where a move of the graph comes from.
-enum class EdgeOrigin : uint8_t { Best, Alternative, User, Database, Repertoire, Thematic, Line };
+// Where a move of the graph comes from; Humans: Lichess's explorer, the moves people play (kept as numbers on the
+// disk: new origins go at the end).
+enum class EdgeOrigin : uint8_t { Best, Alternative, User, Database, Repertoire, Thematic, Line, Humans };
 // What the user asked of a move: analysed alone in its position, or no longer analysed.
 enum class EdgeMark : uint8_t { None, Follow, Exclude };
 // A position the user marked, with a note.
@@ -71,6 +73,14 @@ struct AnalysisNode {
     [[nodiscard]] const AnalysisEdge* edge(uint16_t move) const;
 };
 
+// What people played in a position, from Lichess's explorer, kept so that a position is asked once.
+struct HumanMoves {
+    int64_t at     = 0;                                // when Lichess answered, seconds since the epoch
+    uint64_t games = 0;                                // the position's games
+    std::vector<std::pair<uint16_t, uint64_t>> moves;  // each move (chess::Move code) with its games
+    bool operator==(const HumanMoves&) const = default;
+};
+
 class AnalysisStore {
    public:
     // Opens the store of `dir`, making it when it is not there, and reads it into memory. Throws std::runtime_error
@@ -95,6 +105,11 @@ class AnalysisStore {
     // On a move already there; false when it is not.
     bool markEdge(const chess::Board& board, chess::Move move, EdgeMark mark);
     bool markPosition(const chess::Board& board, PositionMark mark, std::string note);
+    // What Lichess's explorer answered for a position, kept whether the graph has the position or not; replaces the
+    // answer kept before.
+    bool keepHumans(const chess::Board& board, const HumanMoves& humans);
+    [[nodiscard]] std::optional<HumanMoves> humans(uint64_t key) const;
+    [[nodiscard]] std::size_t humansKept() const;
 
     // Reading: under lock(), find() gives a position's node or nullptr; the pointer lasts as long as the lock does
     // and no change is made.

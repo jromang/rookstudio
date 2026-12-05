@@ -14,14 +14,17 @@
 
 #include <study/analysis_store.hpp>
 #include <study/deep_analysis.hpp>
+#include <study/scan_board.hpp>
 #include <tour/files.hpp>
 #include <tour/pgn_book.hpp>
 
 #include "board_view.hpp"
+#include "databases.hpp"
 #include "focus_words.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
+#include "lichess_account.hpp"
 #include "machines.hpp"
 #include "repertoires.hpp"
 #include "side_by_side.hpp"
@@ -181,13 +184,26 @@ AnalysisProjectsPage::AnalysisProjectsPage(AnalysisProjectsContext& app) : app_(
     };
     hooks.seeds = [this](const chess::Board& board, const AnalysisProject& p) {
         std::vector<std::pair<chess::Move, study::EdgeOrigin>> out;
-        if (!p.seeds.repertoire || p.repertoire.empty()) return out;
         std::shared_ptr<const std::unordered_map<uint64_t, std::vector<std::string>>> moves;
+        study::MovesAt played;
         {
             std::lock_guard lock(engines_mutex_);
             if (const auto it = repertoire_moves_.find(p.repertoire); it != repertoire_moves_.end()) moves = it->second;
+            played = db_moves_;
         }
-        if (!moves) return out;
+        // The databases' moves, the strongest players' first; a tree that cannot be read gives none.
+        if (p.seeds.databases && played) {
+            study::ScanBoard scan;
+            if (scan.setFen(board.getFen(), board.chess960())) {
+                try {
+                    if (const auto answer = played(scan))
+                        for (const auto& m : databaseSeeds(*answer, board))
+                            out.emplace_back(m, study::EdgeOrigin::Database);
+                } catch (...) {
+                }
+            }
+        }
+        if (!p.seeds.repertoire || p.repertoire.empty() || !moves) return out;
         if (const auto it = moves->find(board.hash()); it != moves->end()) {
             for (const auto& san : it->second) {
                 try {
@@ -249,8 +265,100 @@ void AnalysisProjectsPage::poll() {
             }
             repertoire_moves_[shelf.entries()[i].name] = std::move(moves);
         }
+        // The databases' trees, while a project runs or the page is shown (a tree out of date is left out).
+        if (projects_->anyRunning() || now - drawn_at_ < 3.0) {
+            std::vector<study::TreeBase> bases;
+            auto& dbs = app_.shelf();
+            for (std::size_t i = 0; i < dbs.entries().size(); ++i)
+                if (!dbs.entries()[i].source)
+                    if (const auto src = dbs.treeSource(i); src && src->tree)
+                        bases.push_back({src->snapshot, src->tree});
+            db_moves_ = bases.empty() ? study::MovesAt{} : study::treeMoves(std::move(bases));
+        }
     }
     tables_locked_ = app_.diskTablesLocked();
+    pollHumans(now);
+}
+
+void AnalysisProjectsPage::pollHumans(double now) {
+    using namespace std::chrono_literals;
+    if (human_job_.valid() && human_job_.wait_for(0s) == std::future_status::ready) {
+        auto a          = human_job_.get();
+        const auto key  = study::analysisKey(human_board_);
+        const auto keep = [&](const lichess::Explorer* e) {
+            study::HumanMoves h;
+            h.at = nowSeconds();
+            if (e) {
+                h.games = e->white + e->draws + e->black;
+                for (const auto& m : e->moves) {
+                    try {
+                        h.moves.emplace_back(chess::uci::uciToMove(human_board_, m.uci).move(),
+                                             m.white + m.draws + m.black);
+                    } catch (...) {
+                    }
+                }
+            }
+            if (projects_->keepHumans(human_board_, h)) {
+                ++humans_asked_;
+                human_error_.clear();
+                return;
+            }
+            // Not written: the position is not asked again this session, and the store says why.
+            human_refused_.insert(key);
+            if (const auto* st = projects_->store()) human_error_ = st->error();
+        };
+        if (a.value)
+            keep(&*a.value);
+        else if (!a.failed())
+            keep(nullptr);  // no game there
+        else if (a.net != lichess::NetError::Cancelled) {
+            human_error_ = lichess::describe(a);
+            human_next_  = now + 60;
+            // Lichess refusing this position (not the token, not the pace, not the network): not asked again.
+            if (a.net == lichess::NetError::NotFound || a.net == lichess::NetError::BadAnswer ||
+                (a.net == lichess::NetError::Server && a.status >= 400 && a.status < 500))
+                human_refused_.insert(key);
+        }
+    }
+    // Lichess's explorer asks for a linked account (the queue's card says so).
+    const auto* account = app_.lichessAccount();
+    if (human_job_.valid() || app_.scripted() || app_.liveGameOn() || now < human_next_ || !account ||
+        account->token.empty() || !projects_->wantsHumans())
+        return;
+    human_next_ = now + 1.0;  // the next look for a position to ask, when this one finds none
+    // The position looked at first, when its project asks the explorer; then the trees' nearest gaps.
+    std::vector<chess::Board> gaps;
+    if (const auto p = projects_->project(chosen_); p && p->running && p->seeds.explorer && !p->positions_only) {
+        const auto b = here(*p);
+        if (auto* st = projects_->store(); st && !st->humans(study::analysisKey(b))) {
+            const auto locked  = app_.gamesInProgress();
+            const bool in_game = std::any_of(locked.begin(), locked.end(), [&](const std::string& fen) {
+                try {
+                    return study::analysisKey(chess::Board(fen)) == study::analysisKey(b);
+                } catch (...) {
+                    return false;
+                }
+            });
+            if (!in_game) gaps.push_back(b);
+        }
+    }
+    for (auto& b : projects_->humanGaps(8)) gaps.push_back(std::move(b));
+    for (const auto& b : gaps) {
+        if (human_refused_.count(study::analysisKey(b)) > 0) continue;
+        // What leaves the machine: the position, to lichess.org's explorer, with the account's token.
+        lichess::ExplorerQuery q;
+        q.source     = lichess::ExplorerSource::Lichess;
+        q.fen        = b.getFen();
+        q.speeds     = {"blitz", "rapid", "classical", "correspondence"};
+        q.ratings    = {2000, 2200, 2500};
+        q.moves      = 12;
+        q.top_games  = 0;
+        q.token      = account->token;
+        human_board_ = b;
+        human_job_   = std::async(std::launch::async,
+                                  [q, stop = app_.jobs().cancelFlag()] { return lichess::explorer(q, stop.get()); });
+        break;
+    }
 }
 
 chess::Board AnalysisProjectsPage::here(const AnalysisProject& p) const {
@@ -263,6 +371,7 @@ chess::Board AnalysisProjectsPage::here(const AnalysisProject& p) const {
 }
 
 void AnalysisProjectsPage::draw() {
+    drawn_at_ = app_.seconds();
     ui::pageTitle(TR("Analysis projects"), guide::topics::AnalysisProjects);
     if (sheet_) {
         drawSheet();
@@ -270,7 +379,7 @@ void AnalysisProjectsPage::draw() {
     }
     ImGui::TextDisabled("%s",
                         TR("A project leaves positions to your engines for hours or days: its tree grows by itself, "
-                           "and you steer it. Nothing leaves the machine."));
+                           "and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."));
     if (ui::primaryButton(TR("New project…"))) openSheet(std::nullopt);
     ImGui::SameLine();
     const bool any = projects_->anyRunning();
@@ -535,13 +644,59 @@ void AnalysisProjectsPage::drawTree(const AnalysisProject& p, const ProjectView&
     if (ImGui::Checkbox(TR("Disagreements only"), &disagree_only_)) row_ = 0;
     tip(TR("The moves whose position two engines judge more than 0.25 apart: each becomes a task."));
     const auto side = board.sideToMove();
+    // The Humans column: the explorer's answer kept, else the databases' games, read in the background.
+    {
+        using namespace std::chrono_literals;
+        const auto key = study::analysisKey(board);
+        if (db_share_job_.valid() && db_share_job_.wait_for(0s) == std::future_status::ready) {
+            const auto answer = db_share_job_.get();
+            db_share_.reset();
+            if (answer) {
+                study::ScanBoard scan;
+                if (scan.setFen(db_share_board_.getFen(), db_share_board_.chess960())) {
+                    study::HumanMoves h;
+                    h.games = answer->total.games;
+                    for (const auto& m : answer->moves)
+                        if (m.code != study::TreeMove::END)
+                            if (const auto mv = study::moveOfCode(db_share_board_, scan, m.code))
+                                h.moves.emplace_back(mv->move(), m.stats.games);
+                    db_share_ = std::move(h);
+                }
+            }
+        }
+        auto* st          = projects_->store();
+        const bool kept_h = st && st->humans(key).has_value();
+        if (!kept_h && key != db_share_key_ && !db_share_job_.valid()) {
+            study::MovesAt played;
+            {
+                std::lock_guard lock(engines_mutex_);
+                played = db_moves_;
+            }
+            // Asked once the databases' trees are read (poll()); until then, tried again each frame.
+            if (played) {
+                db_share_key_   = key;
+                db_share_board_ = board;
+                db_share_.reset();
+                db_share_job_ = std::async(std::launch::async, [played, board]() -> std::optional<study::TreeAnswer> {
+                    study::ScanBoard scan;
+                    if (!scan.setFen(board.getFen(), board.chess960())) return std::nullopt;
+                    try {
+                        return played(scan);
+                    } catch (...) {
+                        return std::nullopt;  // a tree that cannot be read: no numbers
+                    }
+                });
+            }
+        }
+    }
     if (played_.empty()) {
-        if (const ui::Table table("##moves", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp); table) {
+        if (const ui::Table table("##moves", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp); table) {
             ImGui::TableSetupColumn(TR("Move"));
             ImGui::TableSetupColumn(TR("Minimax"));
             ImGui::TableSetupColumn(TR("Engine here"));
             ImGui::TableSetupColumn(TR("Positions"));
             ImGui::TableSetupColumn(TR("Engines"));
+            ImGui::TableSetupColumn(TR("Humans"));
             ImGui::TableSetupColumn(TR("You"));
             ImGui::TableHeadersRow();
             for (std::size_t i = 0; i < moves.size(); ++i) {
@@ -567,15 +722,21 @@ void AnalysisProjectsPage::drawTree(const AnalysisProject& p, const ProjectView&
                 ImGui::TableNextColumn();
                 ImGui::TextDisabled("%llu", static_cast<unsigned long long>(m.positions));
                 ImGui::TableNextColumn();
-                std::string engines;
+                // Each engine's value, its name in the tooltip (the column stays narrow).
+                std::string engines, named;
                 for (const auto& [name, cp] : m.engines) {
                     if (!engines.empty()) engines += " · ";
-                    engines += name + " " + whiteEval(cp, 0, side);
+                    engines += whiteEval(cp, 0, side);
+                    if (!named.empty()) named += '\n';
+                    named += name + " " + whiteEval(cp, 0, side);
                 }
                 if (m.disagree)
                     ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", engines.c_str());
                 else
                     ImGui::TextDisabled("%s", engines.c_str());
+                if (!named.empty()) tip(named);
+                ImGui::TableNextColumn();
+                drawHumans(m, board);
                 ImGui::TableNextColumn();
                 const bool follow = m.mark == study::EdgeMark::Follow, exclude = m.mark == study::EdgeMark::Exclude;
                 if (ui::chip(TR("Follow"), follow, "follow"))
@@ -694,6 +855,39 @@ void AnalysisProjectsPage::drawTree(const AnalysisProject& p, const ProjectView&
     }
 }
 
+// A move's share of the games people played in the position: Lichess's explorer's answer kept, else the databases'.
+void AnalysisProjectsPage::drawHumans(const ProjectMove& m, const chess::Board& board) {
+    const auto key = study::analysisKey(board);
+    std::optional<study::HumanMoves> h;
+    bool lichess = false;
+    if (auto* st = projects_->store()) h = st->humans(key);
+    if (h)
+        lichess = true;
+    else if (db_share_ && db_share_key_ == key)
+        h = db_share_;
+    if (!h || h->games == 0) return;
+    uint64_t games = 0;
+    for (const auto& [code, n] : h->moves)
+        if (code == m.move.move()) games = n;
+    if (games == 0) return;
+    // A short bar on the text's line, then the share.
+    const float share = static_cast<float>(static_cast<double>(games) / static_cast<double>(h->games));
+    const ImVec2 at   = ImGui::GetCursorScreenPos();
+    const float line = ImGui::GetTextLineHeight(), width = px(28);
+    auto* draw = ImGui::GetWindowDrawList();
+    draw->AddRectFilled(ImVec2(at.x, at.y + line * 0.35f), ImVec2(at.x + width, at.y + line * 0.65f), ui::CARD_BD,
+                        px(2));
+    draw->AddRectFilled(ImVec2(at.x, at.y + line * 0.35f), ImVec2(at.x + width * share, at.y + line * 0.65f),
+                        ui::ACCENT, px(2));
+    ImGui::Dummy(ImVec2(width, line));
+    ImGui::SameLine(0, px(4));
+    ImGui::TextDisabled("%.0f %%", 100.0 * share);
+    tip(lichess ? trn("{} game of Lichess's players rated 2000 and more, from its explorer (kept on the disk)",
+                      "{} games of Lichess's players rated 2000 and more, from its explorer (kept on the disk)", games,
+                      games)
+                : trn("{} game of your databases", "{} games of your databases", games, games));
+}
+
 void AnalysisProjectsPage::drawQueue(const AnalysisProject& p, const ProjectView& v) {
     {
         const ui::Card card("##queue_card");
@@ -774,6 +968,22 @@ void AnalysisProjectsPage::drawQueue(const AnalysisProject& p, const ProjectView
             ImGui::TextDisabled("%s",
                                 trf("The stage ends in about {}", ui::formatDuration(v.stage_seconds_left)).c_str());
         ImGui::TextDisabled("%s", TR("Each task done is written to the disk at once."));
+        if (p.seeds.explorer && !p.positions_only) {
+            const auto* st = projects_->store();
+            ImGui::TextDisabled("%s", trf("Lichess's explorer: {} positions known, {} asked since the start",
+                                          st ? static_cast<unsigned long long>(st->humansKept()) : 0ULL, humans_asked_)
+                                          .c_str());
+            tip(
+                TR("One request at a time, and a minute's wait when Lichess asks for it; none while you play a live "
+                   "game, nor for a position of your games in progress."));
+            if (const auto* account = app_.lichessAccount(); !account || account->token.empty())
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                                   TR("Lichess's explorer asks for a linked account: link it on the Lichess page. "
+                                      "Meanwhile the tree grows without it."));
+            else if (!human_error_.empty())
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                                   trf("Lichess's explorer: {}. Asked again in a minute.", human_error_).c_str());
+        }
     }
     {
         const ui::Card card("##engines_card");
@@ -1091,7 +1301,21 @@ void AnalysisProjectsPage::drawSheet() {
     if (two_columns) ImGui::TableNextColumn();
     ImGui::TextUnformatted(TR("What the tree knows from the start"));
     ImGui::Checkbox(TR("Lichess's evaluations kept offline: where to dig, never a value"), &p.seeds.lichess_offline);
+    ImGui::Checkbox(TR("Your databases: the moves played, the strongest players' first"), &p.seeds.databases);
     ImGui::Checkbox(TR("The tablebases: a line reaching their pieces takes their exact result"), &p.seeds.tables);
+    ImGui::Checkbox(TR("The moves people play, Lichess's explorer"), &p.seeds.explorer);
+    tip(
+        TR("The games of Lichess's players rated 2000 and more; its explorer asks for a linked account. Each answer "
+           "is kept on the disk: a position is asked once."));
+    ImGui::Indent(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x);
+    ImGui::PushTextWrapPos(0);
+    ImGui::TextDisabled("%s", TR("Online, one request at a time: the replies your opponents will really play come "
+                                 "first."));
+    ImGui::PopTextWrapPos();
+    if (const auto* account = app_.lichessAccount(); p.seeds.explorer && (!account || account->token.empty()))
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                           TR("Link your Lichess account on the Lichess page first."));
+    ImGui::Unindent(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x);
     ImGui::Checkbox(TR("The repertoire's moves"), &p.seeds.repertoire);
     if (p.seeds.repertoire) {
         auto& shelf = app_.repertoires();
@@ -1139,8 +1363,13 @@ void AnalysisProjectsPage::drawSheet() {
     ImGui::SliderInt(TR("Share of the cores"), &p.share, 5, 100, "%d %%");
     tip(TR(
         "Shared with your other running projects; a tournament that starts comes first, the project goes on after."));
-    ImGui::TextDisabled("%s",
-                        TR("What leaves the machine: nothing. Everything is computed here and on your machines."));
+    ImGui::PushTextWrapPos(0);
+    ImGui::TextDisabled("%s", p.seeds.explorer
+                                  ? TR("What leaves the machine: the tree's positions, asked of Lichess's explorer one "
+                                       "at a time with your account's token, then kept on the disk.")
+                                  : TR("What leaves the machine: nothing. Everything is computed here and on your "
+                                       "machines."));
+    ImGui::PopTextWrapPos();
     if (two_columns) ImGui::EndTable();
     if (!s.error.empty()) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", s.error.c_str());
     ImGui::Separator();

@@ -83,6 +83,8 @@ class AnalysisStore {
     // An engine's index, its name recorded the first time; 0 is no engine (a failed write).
     uint16_t engineId(std::string_view name);
     [[nodiscard]] std::string engineName(uint16_t id) const;
+    // The same, under lock() (the lock is not taken again).
+    [[nodiscard]] std::string engineNameLocked(uint16_t id) const;
 
     // Each written in a transaction, then applied in memory; false when it could not be written (the reason in
     // error()). A search replaces its engine's only when it is deeper, or as deep and more recent.

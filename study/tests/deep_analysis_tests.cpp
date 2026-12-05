@@ -226,3 +226,54 @@ TEST_CASE("deep analysis: a position of the best lines searched by one engine is
     CHECK(second->key == analysisKey(start));
     CHECK(second->kind == TaskKind::Analyse);
 }
+
+TEST_CASE("deep analysis: a tree whose moves are all worth the same grows wide and stays quick") {
+    ScratchDir dir("deep");
+    AnalysisStore store(dir.path());
+    const chess::Board start;
+    WishOptions opt;
+    opt.shape.width     = 0.5;
+    opt.shape.max_plies = 40;
+    opt.limit           = 8;
+    // As the mock engine answers: every position worth +48, its first legal move the best (the first of those asked
+    // for an alternative).
+    for (int round = 0; round < 60; ++round) {
+        std::vector<TaskWish> w;
+        {
+            auto held = store.lock();
+            w         = wishes(store, {start}, minimax(store, {analysisKey(start)}), opt);
+        }
+        if (w.empty()) break;
+        for (const auto& t : w) {
+            chess::Movelist legal;
+            chess::movegen::legalmoves(legal, t.board);
+            if (legal.empty()) continue;
+            chess::Move best = legal[0];
+            if (t.kind == TaskKind::Alternative) {
+                bool found = false;
+                for (const auto& m : legal) {
+                    if (std::find(t.exclude.begin(), t.exclude.end(), m.move()) == t.exclude.end()) {
+                        best  = m;
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) continue;
+                auto s = search(t.board, 48);
+                s.pv   = {best.move()};
+                REQUIRE(store.addEdge(t.board, best, EdgeOrigin::Alternative, &s));
+            } else {
+                chess::Board b = start;
+                for (const auto& m : t.path) {
+                    REQUIRE(store.addEdge(b, m, EdgeOrigin::Line));
+                    b.makeMove(m);
+                }
+                auto s = search(t.board, 48);
+                s.pv   = {best.move()};
+                REQUIRE(store.addSearch(t.board, s));
+                REQUIRE(store.addEdge(t.board, best, EdgeOrigin::Best));
+            }
+        }
+    }
+    CHECK(store.size() > 20);
+}

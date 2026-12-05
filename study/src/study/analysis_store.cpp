@@ -367,6 +367,10 @@ uint16_t AnalysisStore::engineId(std::string_view name) {
 
 std::string AnalysisStore::engineName(uint16_t id) const {
     auto held = lock();
+    return engineNameLocked(id);
+}
+
+std::string AnalysisStore::engineNameLocked(uint16_t id) const {
     return id < impl_->names_.size() ? impl_->names_[id] : std::string();
 }
 

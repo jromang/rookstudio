@@ -20,7 +20,7 @@
 //
 // With FCG_MOCK_ANALYSIS=1 it also has the options Threads, MultiPV and UCI_ShowWDL, and searches as an analysis
 // engine does: "go infinite" writes info lines for depths 1 to 8, one per MultiPV line (the first legal moves in
-// order, the best first), with a WDL when asked, and gives its move only at "stop"; "go movetime", "go depth" and "go
+// order, the best first; with "searchmoves", the first of those moves), with a WDL when asked, and gives its move only at "stop"; "go movetime", "go depth" and "go
 // nodes" do the same, then give it at once. Its score is the material of the side to move, minus its opponent's, and
 // half of the best piece it can take; with FCG_MOCK_HASH=1, plus the searches made since the last ucinewgame, as a
 // hash table that remembers them changes what a search finds.
@@ -30,6 +30,7 @@
 // movetime" of the analysis takes its time before the bestmove, which a "stop" gives at once: a search that can be cut.
 // With FCG_MOCK_QUIT_AFTER=N it ends after the Nth move of its analysis: an engine that dies between two searches.
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cstdlib>
@@ -163,6 +164,15 @@ void uci_line(Board &board, const std::string &line) {
                (tokens[1] == "infinite" || tokens[1] == "movetime" || tokens[1] == "depth" || tokens[1] == "nodes")) {
         auto moves = Movelist();
         movegen::legalmoves(moves, board);
+        // "searchmoves m1 m2…": those alone, in the order of the legal moves.
+        if (const auto at = std::find(tokens.begin(), tokens.end(), "searchmoves"); at != tokens.end()) {
+            auto only = Movelist();
+            for (const auto &m : moves) {
+                const auto text = uci::moveToUci(m, chess960);
+                if (std::find(at + 1, tokens.end(), text) != tokens.end()) only.add(m);
+            }
+            moves = only;
+        }
         if (moves.empty()) {
             std::cout << "info depth 0 score " << (board.inCheck() ? "mate 0" : "cp 0") << std::endl;
             std::cout << "bestmove (none)" << std::endl;

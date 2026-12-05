@@ -28,8 +28,13 @@
     (dict "n" "4" "shot" "training" "keys" slice)
     (dict "n" "5" "shot" "study-review" "keys" (slice (dict "k" (slice "Alt" "G") "t" "key_review")))
     (dict "n" "6" "shot" "lichess" "keys" slice)
+    (dict "n" "7" "shot" "analysis-projects" "since" 10 "keys" (slice (dict "k" (slice "Ctrl" "3") "t" "key_analysis")))
   }}
-  {{- range $i, $f := $feats }}
+  {{- /* A feature shows once a release has it: "since" is the preview that brings it. */}}
+  {{- $r := partialCached "release.html" . site.Language.Lang }}
+  {{- $shown := slice }}
+  {{- range $feats }}{{ if or (not .since) (le .since $r.n) }}{{ $shown = $shown | append . }}{{ end }}{{ end }}
+  {{- range $i, $f := $shown }}
   <article class="feat{{ if modBool $i 2 }}{{ else }} flip{{ end }}">
     <div class="txt">
       <p class="where">{{ i18n (printf "f%s_where" $f.n) }}</p>

@@ -2403,7 +2403,7 @@ au-dessus des coups dit combien de notes a la position, et mène à l'onglet Arb
 parties se joue en direct sur Lichess, les notes sont masquées avec l'arbre.
 
 ## Projets d'analyse
-<!-- en: analysis-projects d57d8b1b -->
+<!-- en: analysis-projects 6f727597 -->
 
 Un projet d'analyse confie une ou plusieurs positions à tes moteurs pendant des heures ou des jours. Ils font grandir un
 arbre d'analyse de coups candidats et de réponses, creusent les lignes qui comptent et gardent tout ce qu'ils trouvent ;
@@ -2426,7 +2426,11 @@ dans *Tout*, et dans Ctrl+K *Projets d'analyse*.
   l'arbre.
 - **Ce que l'arbre sait dès le départ** : tes analyses gardées, les évaluations de Lichess hors ligne (où creuser
   d'abord, jamais une valeur ; voir [Les évaluations de Lichess, hors ligne](#les-évaluations-de-lichess-hors-ligne)),
-  les tables de finales (une ligne qui atteint leurs pièces prend leur résultat exact), et les coups du répertoire.
+  les coups de tes bases (d'abord ceux des joueurs les plus forts), les tables de finales (une ligne qui atteint leurs
+  pièces prend leur résultat exact), et les coups du répertoire. Si tu le coches, aussi les coups des humains, de
+  l'explorateur de Lichess (ses joueurs classés 2000 et plus) : il faut ton compte lié, et il demande une position à la
+  fois, d'abord les réponses que tes adversaires joueront vraiment. Chaque réponse est gardée sur le disque ; rien n'est
+  demandé pendant que tu joues une partie en direct, ni pour une position de tes parties en cours.
 - **Les moteurs** : un ou plusieurs de ta bibliothèque, ici ou sur une machine (voir [Machines](#machines)), chacun en
   tant de copies de tant de fils. Quand deux moteurs jugent une position à plus de 0,25 d'écart, la position devient une
   tâche.
@@ -2437,9 +2441,10 @@ La page montre les projets à gauche, l'arbre de celui choisi au milieu, sa file
 
 - **L'arbre** : l'échiquier de la position regardée (le côté préféré en bas), les coups que l'arbre y a avec *Minimax*
   (ce que vaut le coup une fois jouées les meilleures réponses que l'arbre connaît), *Moteur ici* (la recherche de sa
-  position seule), les positions de sa branche, l'avis de chaque moteur et tes marques. Les scores sont ceux des Blancs.
-  ↑ ↓ choisissent un coup, → ou un double clic entre dedans, ← revient ; les boutons au-dessus de l'échiquier ramènent à
-  n'importe quel coup de la ligne.
+  position seule), les positions de sa branche, l'avis de chaque moteur, *Humains* (la part du coup dans les parties
+  jouées là : la réponse de l'explorateur de Lichess quand elle est gardée, sinon tes bases) et tes marques. Les scores
+  sont ceux des Blancs. ↑ ↓ choisissent un coup, → ou un double clic entre dedans, ← revient ; les boutons au-dessus de
+  l'échiquier ramènent à n'importe quel coup de la ligne.
 - **Diriger** : *Suivre* (S) n'analyse plus que ce coup dans sa position, *Exclure* (E) ne l'analyse plus. Les coups
   joués sur l'échiquier rejoignent la ligne ; *Analyser ces positions* (Entrée) les envoie en tête de file. *Une
   alternative ici*, *Jouer 10 coups d'ici*, *Analyse infinie ici* (jusqu'à *Finir* dans la file), *En faire une racine*

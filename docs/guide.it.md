@@ -2376,7 +2376,7 @@ posizione, e porta alla scheda Albero (Alt+3). Mentre una delle tue partite si g
 sono nascoste insieme all'albero.
 
 ## Progetti di analisi
-<!-- en: analysis-projects d57d8b1b -->
+<!-- en: analysis-projects 6f727597 -->
 
 Un progetto di analisi affida una o più posizioni ai tuoi motori per ore o giorni. Fanno crescere un albero di analisi
 di mosse candidate e risposte, approfondiscono le linee che contano e conservano tutto ciò che trovano; tu percorri
@@ -2398,8 +2398,12 @@ analisi*.
   molte meno posizioni per la stessa fiducia. Scegliere un repertorio lo imposta e mette le mosse del repertorio
   nell'albero.
 - **Cosa sa l'albero fin dall'inizio**: le tue analisi conservate, le valutazioni di Lichess offline (dove scavare
-  prima, mai un valore; vedi [Le valutazioni di Lichess, offline](#le-valutazioni-di-lichess-offline)), le tablebase
-  (una linea che arriva ai loro pezzi prende il loro risultato esatto) e le mosse del repertorio.
+  prima, mai un valore; vedi [Le valutazioni di Lichess, offline](#le-valutazioni-di-lichess-offline)), le mosse dei
+  tuoi database (prima quelle dei giocatori più forti), le tablebase (una linea che arriva ai loro pezzi prende il loro
+  risultato esatto) e le mosse del repertorio. Se lo spunti, anche le mosse degli umani, dall'explorer di Lichess (i
+  suoi giocatori con 2000 e più): serve il tuo account collegato, e chiede una posizione alla volta, prima le risposte
+  che i tuoi avversari giocheranno davvero. Ogni risposta è conservata sul disco; non si chiede nulla mentre giochi una
+  partita dal vivo, né per una posizione delle tue partite in corso.
 - **I motori**: uno o più della tua libreria, qui o su una macchina (vedi [Macchine](#macchine)), ognuno in tante copie
   di tanti thread. Quando due motori valutano una posizione con più di 0,25 di scarto, la posizione diventa un compito.
 - **I core**: un progetto divide i core lasciati dai tornei e dalla Scacchiera con gli altri tuoi progetti in corso,
@@ -2409,9 +2413,10 @@ La pagina mostra i progetti a sinistra, l'albero di quello scelto al centro e la
 
 - **L'albero**: la scacchiera della posizione guardata (il lato preferito in basso), le mosse che l'albero vi ha con
   *Minimax* (quanto vale la mossa una volta giocate le migliori risposte che l'albero conosce), *Motore qui* (la ricerca
-  della sua sola posizione), le posizioni del suo ramo, il parere di ogni motore e i tuoi segni. I punteggi sono dal
-  punto di vista del Bianco. ↑ ↓ scelgono una mossa, → o un doppio clic vi entra, ← torna indietro; i pulsanti sopra la
-  scacchiera riportano a qualsiasi mossa della linea.
+  della sua sola posizione), le posizioni del suo ramo, il parere di ogni motore, *Umani* (la quota della mossa nelle
+  partite giocate lì: la risposta dell'explorer di Lichess quando è conservata, altrimenti i tuoi database) e i tuoi
+  segni. I punteggi sono dal punto di vista del Bianco. ↑ ↓ scelgono una mossa, → o un doppio clic vi entra, ← torna
+  indietro; i pulsanti sopra la scacchiera riportano a qualsiasi mossa della linea.
 - **Guidare**: *Segui* (S) analizza oltre solo quella mossa nella sua posizione, *Escludi* (E) non la analizza più. Le
   mosse giocate sulla scacchiera si uniscono alla linea; *Analizza queste posizioni* (Invio) le manda in testa alla
   coda. *Un'alternativa qui*, *Gioca 10 mosse da qui*, *Analisi infinita qui* (fino a *Termina* nella coda), *Rendila

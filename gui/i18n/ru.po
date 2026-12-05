@@ -938,8 +938,8 @@ msgstr "Программа на этой машине… (новый движо�
 msgid "A project"
 msgstr "Проект"
 
-msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine."
-msgstr "Проект отдаёт позиции вашим движкам на часы или дни: его дерево растёт само, а вы им управляете. Ничего не покидает компьютер."
+msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."
+msgstr "Проект отдаёт позиции вашим движкам на часы или дни: его дерево растёт само, а вы им управляете. Ничего не покидает компьютер, если только проект не обращается к справочнику Lichess."
 
 msgid "A project needs an engine: add one from the library."
 msgstr "Проекту нужен движок: добавьте его из библиотеки."
@@ -5864,6 +5864,9 @@ msgstr "Насколько несбалансированы дебюты: раз
 msgid "Human"
 msgstr "Человек"
 
+msgid "Humans"
+msgstr "Люди"
+
 msgid "I cannot tell."
 msgstr "Не могу сказать."
 
@@ -7484,6 +7487,9 @@ msgstr "Оценки Lichess: чтение прервано: {}"
 msgid "Lichess's explorer (the masters, all the players, one player) now asks for a linked account. Nothing is required: the local databases and the books stay."
 msgstr "Справочник Lichess (мастера, все игроки, один игрок) теперь требует привязанной учётной записи. Ничего не обязательно: локальные базы и книги остаются."
 
+msgid "Lichess's explorer asks for a linked account: link it on the Lichess page. Meanwhile the tree grows without it."
+msgstr "Справочнику Lichess нужна привязанная учётная запись: привяжите её на странице Lichess. Пока дерево растёт без него."
+
 msgid "Lichess's explorer gave nothing: {}."
 msgstr "Справочник Lichess ничего не дал: {}."
 
@@ -7498,6 +7504,12 @@ msgstr "Справочнику Lichess нужна привязанная учё�
 
 msgid "Lichess's explorer, in the Tree tab"
 msgstr "Справочник Lichess на вкладке «Дерево»"
+
+msgid "Lichess's explorer: {} positions known, {} asked since the start"
+msgstr "Справочник Lichess: известно позиций — {}, запрошено с запуска — {}"
+
+msgid "Lichess's explorer: {}. Asked again in a minute."
+msgstr "Справочник Lichess: {}. Повторный запрос через минуту."
 
 msgid "Lichess's file gives no move number: a position counts among the openings by the men still on the board. In Lichess's games, {} men or more is 89 % of the positions of the first 20 moves, and 8 % of the later ones."
 msgstr "В файле Lichess нет номеров ходов: позиция относится к дебютам по числу фигур и пешек, оставшихся на доске. В партиях Lichess позиции, где их не меньше {}, составляют 89 % позиций первых 20 ходов и 8 % более поздних."
@@ -7759,6 +7771,9 @@ msgstr "Привязать учётную запись…"
 
 msgid "Link the bot's account…"
 msgstr "Привязать учётную запись бота…"
+
+msgid "Link your Lichess account on the Lichess page first."
+msgstr "Сначала привяжите учётную запись Lichess на странице Lichess."
 
 msgid "Linked as {}"
 msgstr "Привязана учётная запись {}"
@@ -9602,6 +9617,9 @@ msgstr "Одна позиция на название варианта"
 msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each card at its date. Then: tomorrow {} · within three days {}."
 msgstr "Одна очередь, интервальное повторение (FSRS), как в тренировке дебютов, каждая карточка — в свой срок. Далее: завтра {} · в течение трёх дней {}."
 
+msgid "One request at a time, and a minute's wait when Lichess asks for it; none while you play a live game, nor for a position of your games in progress."
+msgstr "По одному запросу за раз и минута ожидания, когда Lichess об этом просит; ни одного, пока вы играете партию в реальном времени, и ни одного для позиции ваших текущих партий."
+
 msgid "One set under way at a time; the others wait, with their cycles."
 msgstr "Одновременно идёт один набор; остальные ждут вместе со своими циклами."
 
@@ -9622,6 +9640,9 @@ msgstr "Онлайн-сервисы для анализа"
 
 msgid "Online, Lichess chooses the puzzles: a series only. The races are offline."
 msgstr "Онлайн задачи выбирает Lichess: только серия. Забеги — офлайн."
+
+msgid "Online, one request at a time: the replies your opponents will really play come first."
+msgstr "Онлайн, по одному запросу: ответы, которые соперники действительно сыграют, идут первыми."
 
 msgid "Online, the bot shows where what runs shows: the Home page and the Tournaments page."
 msgstr "В онлайне бот показывается там же, где всё, что выполняется: на страницах «Главная» и «Турниры»."
@@ -14144,6 +14165,9 @@ msgstr "Партии канала «Боты» Lichess TV в мозаике, к�
 msgid "The games of Lichess TV's Computer channel, players against Lichess's AI, in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "Партии канала «Компьютер» Lichess TV (игроки против ИИ Lichess) в мозаике, каждую анализирует {} на вашем компьютере; учётная запись не нужна."
 
+msgid "The games of Lichess's players rated 2000 and more; its explorer asks for a linked account. Each answer is kept on the disk: a position is asked once."
+msgstr "Партии игроков Lichess с рейтингом 2000 и выше; его справочнику нужна привязанная учётная запись. Каждый ответ сохраняется на диске: позиция запрашивается один раз."
+
 msgid "The games of a channel of Lichess TV."
 msgstr "Партии канала Lichess TV."
 
@@ -14599,6 +14623,9 @@ msgstr "Ходы ваших разобранных партий, отмечен�
 
 msgid "The moves of your reviewed games marked ? and ?? on your side, where a better move is clear. Your games: those you played as {} (Settings › Your names)."
 msgstr "Ходы ваших разобранных партий, отмеченные ? и ?? с вашей стороны, где лучший ход очевиден. Ваши партии — те, где вы играли как {} (Параметры › Ваши имена)."
+
+msgid "The moves people play, Lichess's explorer"
+msgstr "Ходы людей, справочник Lichess"
 
 msgid "The moves played by many games of your databases (their opening tree): the guessing starts where the game leaves them."
 msgstr "Ходы, сыгранные во многих партиях ваших баз (по их дебютному дереву): угадывание начинается там, где партия от них отходит."
@@ -16853,6 +16880,9 @@ msgstr "Что уходит с компьютера: запрос файла к 
 msgid "What leaves the machine: the request for the file, nothing else."
 msgstr "Что уходит с компьютера: запрос файла, больше ничего."
 
+msgid "What leaves the machine: the tree's positions, asked of Lichess's explorer one at a time with your account's token, then kept on the disk."
+msgstr "Что покидает компьютер: позиции дерева, по одной запрашиваемые у справочника Lichess с токеном вашей учётной записи, затем сохраняемые на диске."
+
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
 msgstr "Что уходит с компьютера: это имя, эти пределы и секрет, созданный здесь, который Lichess больше никогда не показывает; затем, при каждом запросе вашей доски анализа, — линии движка. Вместо этого может работать удалённая машина вида «Тесты» (SSH): со своими потоками."
 
@@ -17638,6 +17668,9 @@ msgstr "Ваши базы · {}"
 
 msgid "Your databases · {} · {}"
 msgstr "Ваши базы · {} · {}"
+
+msgid "Your databases: the moves played, the strongest players' first"
+msgstr "Ваши базы: сыгранные ходы, сначала ходы сильнейших игроков"
 
 msgid "Your draw offer goes with your next move."
 msgstr "Ваше предложение ничьей уйдёт с вашим следующим ходом."
@@ -21869,6 +21902,12 @@ msgstr[0] "{} партия в эфире"
 msgstr[1] "{} партии в эфире"
 msgstr[2] "{} партий в эфире"
 
+msgid "{} game of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
+msgid_plural "{} games of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
+msgstr[0] "{} партия игроков Lichess с рейтингом 2000 и выше, из его справочника (сохранена на диске)"
+msgstr[1] "{} партии игроков Lichess с рейтингом 2000 и выше, из его справочника (сохранены на диске)"
+msgstr[2] "{} партий игроков Lichess с рейтингом 2000 и выше, из его справочника (сохранены на диске)"
+
 msgid "{} game of a source not known"
 msgid_plural "{} games of a source not known"
 msgstr[0] "{} партия из неизвестного источника"
@@ -21886,6 +21925,12 @@ msgid_plural "{} games of this database could not be read: a file is damaged."
 msgstr[0] "Не удалось прочитать {} партию этой базы: файл повреждён."
 msgstr[1] "Не удалось прочитать {} партии этой базы: файл повреждён."
 msgstr[2] "Не удалось прочитать {} партий этой базы: файл повреждён."
+
+msgid "{} game of your databases"
+msgid_plural "{} games of your databases"
+msgstr[0] "{} партия из ваших баз"
+msgstr[1] "{} партии из ваших баз"
+msgstr[2] "{} партий из ваших баз"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"

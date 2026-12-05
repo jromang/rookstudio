@@ -2379,7 +2379,7 @@ la posición, y lleva a la pestaña Árbol (Alt+3). Mientras se juega en directo
 se ocultan con el árbol.
 
 ## Proyectos de análisis
-<!-- en: analysis-projects d57d8b1b -->
+<!-- en: analysis-projects 6f727597 -->
 
 Un proyecto de análisis deja una o varias posiciones a tus motores durante horas o días. Hacen crecer un árbol de
 análisis de jugadas candidatas y respuestas, profundizan en las líneas que importan y guardan todo lo que encuentran; tú
@@ -2401,8 +2401,12 @@ recorres el árbol y lo diriges mientras crece. La página **Proyectos de análi
   árbol.
 - **Lo que el árbol sabe desde el principio**: tus análisis guardados, las evaluaciones de Lichess sin conexión (dónde
   profundizar primero, nunca un valor; consulta [Las evaluaciones de Lichess, sin
-  conexión](#las-evaluaciones-de-lichess-sin-conexión)), las tablas de finales (una línea que llega a sus piezas toma su
-  resultado exacto) y las jugadas del repertorio.
+  conexión](#las-evaluaciones-de-lichess-sin-conexión)), las jugadas de tus bases (primero las de los jugadores más
+  fuertes), las tablas de finales (una línea que llega a sus piezas toma su resultado exacto) y las jugadas del
+  repertorio. Si lo marcas, también las jugadas de las personas, del explorador de Lichess (sus jugadores con 2000 o
+  más): necesita tu cuenta vinculada y pide una posición a la vez, primero las respuestas que tus rivales jugarán de
+  verdad. Cada respuesta se guarda en el disco; no se pide nada mientras juegas una partida en directo, ni para una
+  posición de tus partidas en curso.
 - **Los motores**: uno o varios de tu biblioteca, aquí o en una máquina (consulta [Máquinas](#máquinas)), cada uno en
   tantas copias de tantos hilos. Cuando dos motores valoran una posición con más de 0,25 de diferencia, la posición se
   vuelve una tarea.
@@ -2413,9 +2417,10 @@ La página muestra los proyectos a la izquierda, el árbol del elegido en el cen
 
 - **El árbol**: el tablero de la posición que miras (el lado preferido abajo), las jugadas que el árbol tiene ahí con
   *Minimax* (lo que vale la jugada una vez jugadas las mejores respuestas que conoce el árbol), *Motor aquí* (la
-  búsqueda de su posición sola), las posiciones de su rama, la opinión de cada motor y tus marcas. Las puntuaciones son
-  las de las blancas. ↑ ↓ eligen una jugada, → o un doble clic entra en ella, ← vuelve; los botones sobre el tablero
-  llevan a cualquier jugada de la línea.
+  búsqueda de su posición sola), las posiciones de su rama, la opinión de cada motor, *Humanos* (la parte de la jugada
+  en las partidas jugadas ahí: la respuesta del explorador de Lichess cuando está guardada, si no tus bases) y tus
+  marcas. Las puntuaciones son las de las blancas. ↑ ↓ eligen una jugada, → o un doble clic entra en ella, ← vuelve; los
+  botones sobre el tablero llevan a cualquier jugada de la línea.
 - **Dirigir**: *Seguir* (S) solo analiza esa jugada en su posición, *Excluir* (E) ya no la analiza. Las jugadas hechas
   en el tablero se unen a la línea; *Analizar estas posiciones* (Intro) las manda al principio de la cola. *Una
   alternativa aquí*, *Jugar 10 jugadas desde aquí*, *Análisis infinito aquí* (hasta *Terminar* en la cola), *Hacerla

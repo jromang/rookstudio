@@ -2327,7 +2327,7 @@ Na aba **Notação**, *Teoria · 3* acima dos lances diz quantas notas a posiç�
 Enquanto uma das suas partidas é jogada ao vivo no Lichess, as notas ficam ocultas junto com a árvore.
 
 ## Projetos de análise
-<!-- en: analysis-projects d57d8b1b -->
+<!-- en: analysis-projects 6f727597 -->
 
 Um projeto de análise deixa uma ou mais posições com seus motores por horas ou dias. Eles fazem crescer uma árvore de
 análise de lances candidatos e respostas, aprofundam as linhas que importam e guardam tudo o que encontram; você
@@ -2348,8 +2348,12 @@ Ctrl+K *Projetos de análise*.
   muito menos posições para a mesma confiança. Escolher um repertório o define e coloca os lances do repertório na
   árvore.
 - **O que a árvore sabe desde o início**: suas análises guardadas, as avaliações do Lichess offline (onde aprofundar
-  primeiro, nunca um valor; veja [Avaliações do Lichess, offline](#avaliações-do-lichess-offline)), as tabelas de finais
-  (uma linha que chega às suas peças toma o resultado exato delas) e os lances do repertório.
+  primeiro, nunca um valor; veja [Avaliações do Lichess, offline](#avaliações-do-lichess-offline)), os lances das suas
+  bases (primeiro os dos jogadores mais fortes), as tabelas de finais (uma linha que chega às suas peças toma o
+  resultado exato delas) e os lances do repertório. Se marcado, também os lances das pessoas, do explorador do Lichess
+  (seus jogadores com 2000 ou mais): ele precisa da sua conta vinculada e pede uma posição por vez, primeiro as
+  respostas que seus adversários vão jogar de verdade. Cada resposta fica guardada no disco; nada é pedido enquanto você
+  joga uma partida ao vivo, nem para uma posição de suas partidas em andamento.
 - **Os motores**: um ou mais da sua biblioteca, aqui ou em uma máquina (veja [Máquinas](#máquinas)), cada um em tantas
   cópias de tantos threads. Quando dois motores avaliam uma posição com mais de 0,25 de diferença, a posição vira uma
   tarefa.
@@ -2360,9 +2364,10 @@ A página mostra os projetos à esquerda, a árvore do escolhido no meio e a fil
 
 - **A árvore**: o tabuleiro da posição vista (o lado preferido embaixo), os lances que a árvore tem ali com *Minimax*
   (quanto vale o lance depois de jogadas as melhores respostas que a árvore conhece), *Motor aqui* (a busca da posição
-  sozinha), as posições do seu ramo, a opinião de cada motor e suas marcas. As avaliações são do ponto de vista das
-  brancas. ↑ ↓ escolhem um lance, → ou um clique duplo entra nele, ← volta; os botões acima do tabuleiro levam de volta
-  a qualquer lance da linha.
+  sozinha), as posições do seu ramo, a opinião de cada motor, *Humanos* (a parte do lance nas partidas jogadas ali: a
+  resposta do explorador do Lichess quando está guardada, senão suas bases) e suas marcas. As avaliações são do ponto de
+  vista das brancas. ↑ ↓ escolhem um lance, → ou um clique duplo entra nele, ← volta; os botões acima do tabuleiro levam
+  de volta a qualquer lance da linha.
 - **Conduzir**: *Seguir* (S) só analisa esse lance adiante na posição dele, *Excluir* (E) não o analisa mais. Os lances
   jogados no tabuleiro entram na linha; *Analisar estas posições* (Enter) os manda para o início da fila. *Uma
   alternativa aqui*, *Jogar 10 lances daqui*, *Análise infinita aqui* (até *Terminar* na fila), *Torná-la uma raiz* (o

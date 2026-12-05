@@ -912,8 +912,8 @@ msgstr "那边的程序…（引擎库中的新引擎）"
 msgid "A project"
 msgstr "一个项目"
 
-msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine."
-msgstr "项目把局面交给你的引擎分析数小时或数天：它的树自行生长，由你来引导。不会有任何内容离开本机。"
+msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."
+msgstr "项目把局面交给你的引擎分析数小时或数天：它的树自行生长，由你来引导。除非某个项目查询 Lichess 开局浏览器，否则不会有任何内容离开本机。"
 
 msgid "A project needs an engine: add one from the library."
 msgstr "项目需要一个引擎：请从引擎库中添加。"
@@ -5774,6 +5774,9 @@ msgstr "开局的不平衡程度：它们带来的优势的离散度，以 Elo �
 msgid "Human"
 msgstr "人类"
 
+msgid "Humans"
+msgstr "人类"
+
 msgid "I cannot tell."
 msgstr "我无法判断。"
 
@@ -7376,6 +7379,9 @@ msgstr "Lichess 评估：读取已中止：{}"
 msgid "Lichess's explorer (the masters, all the players, one player) now asks for a linked account. Nothing is required: the local databases and the books stay."
 msgstr "Lichess 开局浏览器（大师、所有棋手、单个棋手）现在需要关联账户。这并非必需：本地数据库和开局库照常可用。"
 
+msgid "Lichess's explorer asks for a linked account: link it on the Lichess page. Meanwhile the tree grows without it."
+msgstr "Lichess 开局浏览器需要关联账户：请在 Lichess 页面关联。在此期间，树会在没有它的情况下生长。"
+
 msgid "Lichess's explorer gave nothing: {}."
 msgstr "Lichess 开局浏览器没有返回结果：{}。"
 
@@ -7390,6 +7396,12 @@ msgstr "Lichess 开局浏览器需要关联账户（Lichess 页面）。"
 
 msgid "Lichess's explorer, in the Tree tab"
 msgstr "Lichess 开局浏览器，用于“开局树”标签页"
+
+msgid "Lichess's explorer: {} positions known, {} asked since the start"
+msgstr "Lichess 开局浏览器：已知 {} 个局面，启动以来请求了 {} 个"
+
+msgid "Lichess's explorer: {}. Asked again in a minute."
+msgstr "Lichess 开局浏览器：{}。一分钟后再次请求。"
 
 msgid "Lichess's file gives no move number: a position counts among the openings by the men still on the board. In Lichess's games, {} men or more is 89 % of the positions of the first 20 moves, and 8 % of the later ones."
 msgstr "Lichess 的文件不提供回合数：一个局面是否算作开局，取决于棋盘上剩余的棋子数。在 Lichess 的对局中，{} 子及以上的局面占前 20 回合局面的 89 %，占之后局面的 8 %。"
@@ -7649,6 +7661,9 @@ msgstr "关联账户…"
 
 msgid "Link the bot's account…"
 msgstr "关联机器人的账户…"
+
+msgid "Link your Lichess account on the Lichess page first."
+msgstr "请先在 Lichess 页面关联你的 Lichess 账户。"
 
 msgid "Linked as {}"
 msgstr "已关联为 {}"
@@ -9470,6 +9485,9 @@ msgstr "每个命名变化一个局面"
 msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each card at its date. Then: tomorrow {} · within three days {}."
 msgstr "一个队列，采用与开局训练相同的间隔重复（FSRS），每张卡片按其日期出现。之后：明天 {} 个 · 三天内 {} 个。"
 
+msgid "One request at a time, and a minute's wait when Lichess asks for it; none while you play a live game, nor for a position of your games in progress."
+msgstr "一次一个请求，Lichess 要求时等待一分钟；你下实时对局时不发请求，也不请求你进行中对局的局面。"
+
 msgid "One set under way at a time; the others wait, with their cycles."
 msgstr "同一时间只进行一个题组；其他题组连同其各轮等待。"
 
@@ -9490,6 +9508,9 @@ msgstr "分析中的在线服务"
 
 msgid "Online, Lichess chooses the puzzles: a series only. The races are offline."
 msgstr "在线时由 Lichess 选择谜题：只能做一组。竞速仅限离线。"
+
+msgid "Online, one request at a time: the replies your opponents will really play come first."
+msgstr "在线，一次一个请求：对手真正会走的应着优先。"
 
 msgid "Online, the bot shows where what runs shows: the Home page and the Tournaments page."
 msgstr "在线时，机器人会出现在显示运行中任务的地方：主页和“锦标赛”页面。"
@@ -13924,6 +13945,9 @@ msgstr "在平铺视图中显示 Lichess TV 机器人频道的对局，每局都
 msgid "The games of Lichess TV's Computer channel, players against Lichess's AI, in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "在平铺视图中显示 Lichess TV 电脑频道的对局（棋手对阵 Lichess 的 AI），每局都由 {} 在你的机器上分析；无需账户。"
 
+msgid "The games of Lichess's players rated 2000 and more; its explorer asks for a linked account. Each answer is kept on the disk: a position is asked once."
+msgstr "等级分 2000 及以上的 Lichess 棋手的对局；其开局浏览器需要关联账户。每个回答都保存在磁盘上：一个局面只请求一次。"
+
 msgid "The games of a channel of Lichess TV."
 msgstr "Lichess TV 某个频道的对局。"
 
@@ -14379,6 +14403,9 @@ msgstr "你已复盘对局中你一方被标为 ? 和 ?? 且有明确更好着�
 
 msgid "The moves of your reviewed games marked ? and ?? on your side, where a better move is clear. Your games: those you played as {} (Settings › Your names)."
 msgstr "你已复盘对局中你一方被标为 ? 和 ?? 且有明确更好着法的着法。你的对局：你以 {} 的名义下的对局（设置 › 你的名称）。"
+
+msgid "The moves people play, Lichess's explorer"
+msgstr "人们下的着法，Lichess 开局浏览器"
 
 msgid "The moves played by many games of your databases (their opening tree): the guessing starts where the game leaves them."
 msgstr "你的数据库中许多对局都下过的着法（其开局树）：猜测从对局离开这些着法的地方开始。"
@@ -16599,6 +16626,9 @@ msgstr "离开本机的内容：向 database.lichess.org 请求该文件（事�
 msgid "What leaves the machine: the request for the file, nothing else."
 msgstr "离开本机的内容：仅对该文件的请求，别无其他。"
 
+msgid "What leaves the machine: the tree's positions, asked of Lichess's explorer one at a time with your account's token, then kept on the disk."
+msgstr "离开本机的内容：树中的局面，附带你账户的令牌逐个向 Lichess 开局浏览器请求，然后保存在磁盘上。"
+
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
 msgstr "离开本机的内容：此名称、这些限制以及在这里生成的密钥（Lichess 不会再显示它）；之后，在你的分析棋盘每次请求时，发送引擎的变化。“测试”视图中的远程机器（SSH）可以代为提供服务：使用其自己的线程。"
 
@@ -17372,6 +17402,9 @@ msgstr "你的数据库 · {}"
 
 msgid "Your databases · {} · {}"
 msgstr "你的数据库 · {} · {}"
+
+msgid "Your databases: the moves played, the strongest players' first"
+msgstr "你的数据库：实战着法，最强棋手的优先"
 
 msgid "Your draw offer goes with your next move."
 msgstr "你的提和会随你的下一步着法一起发出。"
@@ -21347,6 +21380,10 @@ msgid "{} game live"
 msgid_plural "{} games live"
 msgstr[0] "{} 局直播中"
 
+msgid "{} game of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
+msgid_plural "{} games of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
+msgstr[0] "{} 盘等级分 2000 及以上的 Lichess 棋手对局，来自其开局浏览器（保存在磁盘上）"
+
 msgid "{} game of a source not known"
 msgid_plural "{} games of a source not known"
 msgstr[0] "{} 局来源未知的对局"
@@ -21358,6 +21395,10 @@ msgstr[0] "最近一年 {} 局"
 msgid "{} game of this database could not be read: a file is damaged."
 msgid_plural "{} games of this database could not be read: a file is damaged."
 msgstr[0] "此数据库中有 {} 局对局无法读取：某个文件已损坏。"
+
+msgid "{} game of your databases"
+msgid_plural "{} games of your databases"
+msgstr[0] "你数据库中的 {} 盘对局"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"

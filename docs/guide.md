@@ -2136,8 +2136,11 @@ projects*.
   far fewer positions for the same confidence. Choosing a repertoire sets it, and puts the repertoire's moves in the
   tree.
 - **What the tree knows from the start**: your kept analyses, Lichess's evaluations kept offline (where to dig first,
-  never a value; see [Lichess's evaluations, offline](#lichesss-evaluations-offline)), the tablebases (a line that
-  reaches their pieces takes their exact result), and the repertoire's moves.
+  never a value; see [Lichess's evaluations, offline](#lichesss-evaluations-offline)), the moves of your databases (the
+  strongest players' first), the tablebases (a line that reaches their pieces takes their exact result), and the
+  repertoire's moves. Ticked, also the moves people play, from Lichess's explorer (its players rated 2000 and more): it
+  needs your linked account and asks one position at a time, the replies your opponents will really play first. Each
+  answer is kept on the disk; none is asked while you play a live game, nor for a position of your games in progress.
 - **Engines**: one or several of your library, here or on a machine (see [Machines](#machines)), each in so many
   copies of so many threads. When two engines judge a position more than 0.25 apart, the position becomes a task.
 - **The cores**: a project shares the cores the tournaments and the Board leave with your other running projects, by
@@ -2147,8 +2150,10 @@ The page shows the projects on the left, the tree of the one chosen in the middl
 
 - **The tree**: the board of the position looked at (the preferred side below), the moves the tree has there with
   *Minimax* (what the move is worth once the best answers the tree knows are played), *Engine here* (the search of its
-  position alone), the positions of its branch, each engine's view and your marks. Scores are White's. ↑ ↓ choose a
-  move, → or a double click goes into it, ← back; the buttons above the board go back to any move of the line.
+  position alone), the positions of its branch, each engine's view, *Humans* (the move's share of the games people
+  played there: Lichess's explorer's answer when it is kept, else your databases') and your marks. Scores are White's. ↑
+  ↓ choose a move, → or a double click goes into it, ← back; the buttons above the board go back to any move of the
+  line.
 - **Steering**: *Follow* (S) analyses only this move further in its position, *Exclude* (E) no longer analyses it.
   Moves played on the board join the line; *Analyse these positions* (Enter) sends them to the head of the queue.
   *An alternative here*, *Play 10 moves from here*, *Infinite analysis here* (until *Finish* in the queue), *Make it a

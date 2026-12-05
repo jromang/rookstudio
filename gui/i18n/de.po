@@ -925,8 +925,8 @@ msgstr "Ein Programm dort… (eine neue Engine der Bibliothek)"
 msgid "A project"
 msgstr "Ein Projekt"
 
-msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine."
-msgstr "Ein Projekt überlässt deinen Engines Stellungen für Stunden oder Tage: Sein Baum wächst von selbst, und du lenkst ihn. Nichts verlässt den Rechner."
+msgid "A project leaves positions to your engines for hours or days: its tree grows by itself, and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."
+msgstr "Ein Projekt überlässt deinen Engines Stellungen für Stunden oder Tage: Sein Baum wächst von selbst, und du lenkst ihn. Nichts verlässt den Rechner, außer ein Projekt fragt den Lichess-Explorer."
 
 msgid "A project needs an engine: add one from the library."
 msgstr "Ein Projekt braucht eine Engine: Füge eine aus der Bibliothek hinzu."
@@ -5819,6 +5819,9 @@ msgstr "Wie unausgeglichen die Eröffnungen sind: die Streuung des Vorteils, den
 msgid "Human"
 msgstr "Mensch"
 
+msgid "Humans"
+msgstr "Menschen"
+
 msgid "I cannot tell."
 msgstr "Das kann ich nicht sagen."
 
@@ -7430,6 +7433,9 @@ msgstr "Bewertungen von Lichess: Das Lesen wurde abgebrochen: {}"
 msgid "Lichess's explorer (the masters, all the players, one player) now asks for a linked account. Nothing is required: the local databases and the books stay."
 msgstr "Der Explorer von Lichess (die Meister, alle Spieler, ein Spieler) verlangt jetzt ein verknüpftes Konto. Nichts davon ist Pflicht: Die lokalen Datenbanken und die Bücher bleiben."
 
+msgid "Lichess's explorer asks for a linked account: link it on the Lichess page. Meanwhile the tree grows without it."
+msgstr "Der Lichess-Explorer verlangt ein verknüpftes Konto: Verknüpfe es auf der Seite Lichess. Bis dahin wächst der Baum ohne ihn."
+
 msgid "Lichess's explorer gave nothing: {}."
 msgstr "Der Explorer von Lichess lieferte nichts: {}."
 
@@ -7444,6 +7450,12 @@ msgstr "Der Explorer von Lichess braucht ein verknüpftes Konto (die Seite Liche
 
 msgid "Lichess's explorer, in the Tree tab"
 msgstr "Explorer von Lichess, im Tab Baum"
+
+msgid "Lichess's explorer: {} positions known, {} asked since the start"
+msgstr "Lichess-Explorer: {} Stellungen bekannt, {} seit dem Start angefragt"
+
+msgid "Lichess's explorer: {}. Asked again in a minute."
+msgstr "Lichess-Explorer: {}. Erneute Anfrage in einer Minute."
 
 msgid "Lichess's file gives no move number: a position counts among the openings by the men still on the board. In Lichess's games, {} men or more is 89 % of the positions of the first 20 moves, and 8 % of the later ones."
 msgstr "Die Datei von Lichess nennt keine Zugnummer: Eine Stellung zählt nach den noch auf dem Brett stehenden Steinen zu den Eröffnungen. In den Partien von Lichess sind {} Steine oder mehr 89 % der Stellungen der ersten 20 Züge und 8 % der späteren."
@@ -7704,6 +7716,9 @@ msgstr "Konto verknüpfen…"
 
 msgid "Link the bot's account…"
 msgstr "Das Konto des Bots verknüpfen…"
+
+msgid "Link your Lichess account on the Lichess page first."
+msgstr "Verknüpfe zuerst dein Lichess-Konto auf der Seite Lichess."
 
 msgid "Linked as {}"
 msgstr "Verknüpft als {}"
@@ -9536,6 +9551,9 @@ msgstr "Eine Stellung pro benannter Variante"
 msgid "One queue, the spaced repetition (FSRS) of the Openings' training, each card at its date. Then: tomorrow {} · within three days {}."
 msgstr "Eine Warteschlange, die verteilte Wiederholung (FSRS) des Trainings der Eröffnungen, jede Karte an ihrem Datum. Danach: morgen {} · innerhalb von drei Tagen {}."
 
+msgid "One request at a time, and a minute's wait when Lichess asks for it; none while you play a live game, nor for a position of your games in progress."
+msgstr "Eine Anfrage nach der anderen und eine Minute Pause, wenn Lichess darum bittet; keine, während du eine Live-Partie spielst, und keine für eine Stellung deiner laufenden Partien."
+
 msgid "One set under way at a time; the others wait, with their cycles."
 msgstr "Ein Satz zur Zeit in Arbeit; die anderen warten, mit ihren Zyklen."
 
@@ -9556,6 +9574,9 @@ msgstr "Online für die Analyse"
 
 msgid "Online, Lichess chooses the puzzles: a series only. The races are offline."
 msgstr "Online wählt Lichess die Aufgaben: nur eine Serie. Die Rennen sind offline."
+
+msgid "Online, one request at a time: the replies your opponents will really play come first."
+msgstr "Online, eine Anfrage nach der anderen: Die Antworten, die deine Gegner wirklich spielen werden, kommen zuerst."
 
 msgid "Online, the bot shows where what runs shows: the Home page and the Tournaments page."
 msgstr "Online erscheint der Bot dort, wo das Laufende erscheint: auf der Startseite und der Seite Turniere."
@@ -14034,6 +14055,9 @@ msgstr "Die Partien des Kanals Bots von Lichess TV im Mosaik, jede von {} auf de
 msgid "The games of Lichess TV's Computer channel, players against Lichess's AI, in the mosaic, each analysed by {} on your machine; no account needed."
 msgstr "Die Partien des Kanals Computer von Lichess TV, Spieler gegen die KI von Lichess, im Mosaik, jede von {} auf deinem Computer analysiert; kein Konto nötig."
 
+msgid "The games of Lichess's players rated 2000 and more; its explorer asks for a linked account. Each answer is kept on the disk: a position is asked once."
+msgstr "Die Partien der Lichess-Spieler mit 2000 und mehr; sein Explorer verlangt ein verknüpftes Konto. Jede Antwort wird auf der Festplatte gespeichert: Eine Stellung wird nur einmal angefragt."
+
 msgid "The games of a channel of Lichess TV."
 msgstr "Die Partien eines Kanals von Lichess TV."
 
@@ -14489,6 +14513,9 @@ msgstr "Die mit ? und ?? markierten Züge deiner Seite in deinen ausgewerteten P
 
 msgid "The moves of your reviewed games marked ? and ?? on your side, where a better move is clear. Your games: those you played as {} (Settings › Your names)."
 msgstr "Die mit ? und ?? markierten Züge deiner Seite in deinen ausgewerteten Partien, wo ein besserer Zug klar ist. Deine Partien: die, die du als {} gespielt hast (Einstellungen › Deine Namen)."
+
+msgid "The moves people play, Lichess's explorer"
+msgstr "Die Züge, die Menschen spielen, Lichess-Explorer"
 
 msgid "The moves played by many games of your databases (their opening tree): the guessing starts where the game leaves them."
 msgstr "Die Züge, die viele Partien deiner Datenbanken gespielt haben (ihr Eröffnungsbaum): Das Raten beginnt dort, wo die Partie sie verlässt."
@@ -16726,6 +16753,9 @@ msgstr "Was den Computer verlässt: die Anfrage nach der Datei an database.liche
 msgid "What leaves the machine: the request for the file, nothing else."
 msgstr "Was den Computer verlässt: die Anfrage nach der Datei, sonst nichts."
 
+msgid "What leaves the machine: the tree's positions, asked of Lichess's explorer one at a time with your account's token, then kept on the disk."
+msgstr "Was den Rechner verlässt: die Stellungen des Baums, eine nach der anderen mit dem Token deines Kontos beim Lichess-Explorer angefragt, dann auf der Festplatte gespeichert."
+
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
 msgstr "Was den Computer verlässt: dieser Name, diese Grenzen und ein hier gezogenes Geheimnis, das Lichess nie wieder zeigt; dann, bei jeder Anfrage deines Analysebretts, die Varianten der Engine. Eine entfernte Maschine der Ansicht Tests (SSH) kann stattdessen die Anfragen bedienen: mit eigenen Threads."
 
@@ -17505,6 +17535,9 @@ msgstr "Deine Datenbanken · {}"
 
 msgid "Your databases · {} · {}"
 msgstr "Deine Datenbanken · {} · {}"
+
+msgid "Your databases: the moves played, the strongest players' first"
+msgstr "Deine Datenbanken: die gespielten Züge, die der stärksten Spieler zuerst"
 
 msgid "Your draw offer goes with your next move."
 msgstr "Dein Remisangebot geht mit deinem nächsten Zug."
@@ -21608,6 +21641,11 @@ msgid_plural "{} games live"
 msgstr[0] "{} Partie live"
 msgstr[1] "{} Partien live"
 
+msgid "{} game of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
+msgid_plural "{} games of Lichess's players rated 2000 and more, from its explorer (kept on the disk)"
+msgstr[0] "{} Partie von Lichess-Spielern mit 2000 und mehr, aus seinem Explorer (auf der Festplatte gespeichert)"
+msgstr[1] "{} Partien von Lichess-Spielern mit 2000 und mehr, aus seinem Explorer (auf der Festplatte gespeichert)"
+
 msgid "{} game of a source not known"
 msgid_plural "{} games of a source not known"
 msgstr[0] "{} Partie aus unbekannter Quelle"
@@ -21622,6 +21660,11 @@ msgid "{} game of this database could not be read: a file is damaged."
 msgid_plural "{} games of this database could not be read: a file is damaged."
 msgstr[0] "{} Partie dieser Datenbank konnte nicht gelesen werden: Eine Datei ist beschädigt."
 msgstr[1] "{} Partien dieser Datenbank konnten nicht gelesen werden: Eine Datei ist beschädigt."
+
+msgid "{} game of your databases"
+msgid_plural "{} games of your databases"
+msgstr[0] "{} Partie deiner Datenbanken"
+msgstr[1] "{} Partien deiner Datenbanken"
 
 msgid "{} game pair"
 msgid_plural "{} game pairs"

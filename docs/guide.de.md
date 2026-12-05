@@ -2451,7 +2451,7 @@ Zügen, wie viele Notizen die Stellung hat, und führt zum Tab Baum (Alt+3). Wä
 gespielt wird, sind die Notizen mit dem Baum ausgeblendet.
 
 ## Analyseprojekte
-<!-- en: analysis-projects d57d8b1b -->
+<!-- en: analysis-projects 6f727597 -->
 
 Ein Analyseprojekt überlässt deinen Engines eine oder mehrere Stellungen für Stunden oder Tage. Sie lassen einen
 Analysebaum aus Kandidatenzügen und Antworten wachsen, vertiefen die Varianten, auf die es ankommt, und behalten alles,
@@ -2474,8 +2474,12 @@ deine Ansichten, wie sie sind), in *Alles* und in Strg+K *Analyseprojekte*.
   Repertoires in den Baum.
 - **Was der Baum von Anfang an weiß**: deine gespeicherten Analysen, die Bewertungen von Lichess offline (wo zuerst zu
   graben ist, nie ein Wert; siehe [Die Bewertungen von Lichess, offline](#die-bewertungen-von-lichess-offline)), die
-  Endspieldatenbanken (eine Variante, die ihre Steinzahl erreicht, übernimmt ihr exaktes Ergebnis) und die Züge des
-  Repertoires.
+  Züge deiner Datenbanken (die der stärksten Spieler zuerst), die Endspieldatenbanken (eine Variante, die ihre Steinzahl
+  erreicht, übernimmt ihr exaktes Ergebnis) und die Züge des Repertoires. Angekreuzt auch die Züge, die Menschen
+  spielen, aus dem Lichess-Explorer (seine Spieler mit 2000 und mehr): Er braucht dein verknüpftes Konto und fragt eine
+  Stellung nach der anderen an, die Antworten, die deine Gegner wirklich spielen werden, zuerst. Jede Antwort wird auf
+  der Festplatte gespeichert; nichts wird angefragt, während du eine Live-Partie spielst, und nichts für eine Stellung
+  deiner laufenden Partien.
 - **Engines**: eine oder mehrere deiner Bibliothek, hier oder auf einer Maschine (siehe [Maschinen](#maschinen)), jede
   in so vielen Kopien mit so vielen Threads. Wenn zwei Engines eine Stellung um mehr als 0,25 verschieden bewerten, wird
   die Stellung zur Aufgabe.
@@ -2486,9 +2490,10 @@ Die Seite zeigt links die Projekte, in der Mitte den Baum des gewählten, rechts
 
 - **Der Baum**: das Brett der betrachteten Stellung (die bevorzugte Seite unten), die Züge, die der Baum dort hat, mit
   *Minimax* (was der Zug wert ist, wenn die besten Antworten gespielt werden, die der Baum kennt), *Engine hier* (die
-  Suche seiner Stellung allein), den Stellungen seines Zweigs, der Sicht jeder Engine und deinen Markierungen.
-  Bewertungen aus Sicht von Weiß. ↑ ↓ wählen einen Zug, → oder ein Doppelklick geht hinein, ← zurück; die Knöpfe über
-  dem Brett führen zu jedem Zug der Variante zurück.
+  Suche seiner Stellung allein), den Stellungen seines Zweigs, der Sicht jeder Engine, *Menschen* (der Anteil des Zuges
+  an den dort gespielten Partien: die Antwort des Lichess-Explorers, wenn sie gespeichert ist, sonst deine Datenbanken)
+  und deinen Markierungen. Bewertungen aus Sicht von Weiß. ↑ ↓ wählen einen Zug, → oder ein Doppelklick geht hinein, ←
+  zurück; die Knöpfe über dem Brett führen zu jedem Zug der Variante zurück.
 - **Lenken**: *Folgen* (S) analysiert in seiner Stellung nur noch diesen Zug weiter, *Ausschließen* (E) analysiert ihn
   nicht mehr. Auf dem Brett gespielte Züge schließen sich der Variante an; *Diese Stellungen analysieren* (Enter)
   schickt sie an die Spitze der Warteschlange. *Eine Alternative hier*, *Von hier 10 Züge spielen*, *Endlosanalyse hier*

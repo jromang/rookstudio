@@ -1,0 +1,26 @@
+{{- $r := partialCached "release.html" . site.Language.Lang -}}
+{{- $privacy := site.GetPage "/privacy" -}}
+<footer class="s-foot">
+  <div class="w">
+    <div>
+      <a class="logo" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" }}RookStudio</a>
+      <p class="blurb">{{ i18n "ft_blurb" }}</p>
+    </div>
+    <div><h2>RookStudio</h2><ul>
+      <li><a href="{{ site.Home.RelPermalink }}#features">{{ i18n "nav_features" }}</a></li>
+      <li><a href="{{ relLangURL "download/" }}">{{ i18n "nav_download" }}</a></li>
+      <li><a href="{{ $r.url | default (printf "%s/releases" site.Params.repo) }}" target="_blank" rel="noopener">{{ i18n "ft_whatsnew" }}{{ partial "icon.html" "ext" }}</a></li>
+      <li><a href="{{ relLangURL "guide/" }}">{{ i18n "nav_guide" }}</a></li>
+    </ul></div>
+    <div><h2>{{ i18n "ft_community" }}</h2><ul>
+      <li><a href="{{ site.Params.forum }}" target="_blank" rel="noopener">{{ i18n "nav_forum" }}{{ partial "icon.html" "ext" }}</a></li>
+      <li><a href="{{ site.Params.repo }}/issues" target="_blank" rel="noopener">{{ i18n "cm_3t" }}{{ partial "icon.html" "ext" }}</a></li>
+    </ul></div>
+    <div><h2>{{ i18n "ft_project" }}</h2><ul>
+      <li><a href="{{ site.Params.repo }}" target="_blank" rel="noopener">{{ i18n "ft_source" }}{{ partial "icon.html" "ext" }}</a></li>
+      <li><a href="{{ site.Params.repo }}/blob/main/LICENSE" target="_blank" rel="noopener">{{ i18n "ft_licence" }}{{ partial "icon.html" "ext" }}</a></li>
+      <li><a href="{{ with $privacy }}{{ .RelPermalink }}{{ else }}/privacy/{{ end }}">{{ i18n "ft_privacy" }}</a></li>
+    </ul></div>
+    <div class="bottom"><span>rookstudio.eu</span><span>{{ i18n "ft_nocookies" }}</span><span>{{ i18n "ft_host" }}</span></div>
+  </div>
+</footer>

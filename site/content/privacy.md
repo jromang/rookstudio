@@ -1,0 +1,27 @@
+---
+title: "Privacy"
+---
+
+RookStudio sends nothing by itself: what leaves your computer is said where you choose it.
+
+## The program
+
+- No account is needed. A Lichess account serves only what Lichess keeps to its members (your games there, your
+  studies, its opening explorer, its puzzles online). It is linked in the browser, without giving RookStudio a
+  password, and its token stays on your computer, readable by you alone, revoked when you unlink it.
+- Each other Lichess service (the cloud evaluations, the 7-piece tables, the explorer, the broadcasts) says what it
+  sends when you first use it. Every request names the program, never your personal data.
+- Downloads happen when you ask for them: the assistant's model, Lichess's puzzles and evaluations, The Week in
+  Chess, a chess.com player's games, FIDE's rating list, the endgame tables, an engine.
+- *Tell me when a new version is out* is off by default. *Report a problem…* opens a filled report in your browser,
+  to read before sending it: the program sends nothing itself.
+- The analysis, the assistant, the reviews, the reports and the exports run on your computer.
+
+## This site
+
+- No cookies, no analytics, and no fonts or scripts from other sites.
+- Your browser remembers the language you choose here, in its own storage; nothing is sent.
+- The site is hosted by GitHub Pages: like any web host, it receives your IP address when you load a page (see
+  [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)).
+- The forum is run by Discourse ([its privacy policy](https://www.discourse.org/privacy)), the source code and the
+  issues by GitHub.

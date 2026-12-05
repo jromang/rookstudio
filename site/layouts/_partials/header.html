@@ -1,0 +1,37 @@
+{{- $page := . -}}
+{{- $home := site.Home.RelPermalink -}}
+<a class="skip" href="#main">{{ i18n "skip" }}</a>
+<header class="s-head">
+  <div class="w">
+    <a class="logo" href="{{ $home }}">{{ partial "logo.html" }}RookStudio</a>
+    <nav class="s-nav" aria-label="RookStudio">
+      <a href="{{ $home }}#features">{{ i18n "nav_features" }}</a>
+      <a href="{{ relLangURL "download/" }}"{{ if eq .Layout "download" }} aria-current="page"{{ end }}>{{ i18n "nav_download" }}</a>
+      <a href="{{ relLangURL "guide/" }}"{{ if eq .Section "guide" }} aria-current="page"{{ end }}>{{ i18n "nav_guide" }}</a>
+      <a href="{{ site.Params.forum }}" target="_blank" rel="noopener">{{ i18n "nav_forum" }}{{ partial "icon.html" "ext" }}</a>
+    </nav>
+    <div class="s-right">
+      <details class="dd lang">
+        <summary class="ghost" aria-label="{{ i18n "language" }}">{{ partial "icon.html" "globe" }}<span class="lang-label">{{ site.Language.Label }}</span>{{ partial "icon.html" "down" }}</summary>
+        <ul class="pop">
+          {{- range hugo.Sites }}
+            {{- $lang := .Language.Lang }}
+            {{- $url := .Home.RelPermalink }}
+            {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+          <li><a href="{{ $url }}" hreflang="{{ $lang }}" lang="{{ $lang }}" data-lang="{{ $lang }}"{{ if eq $lang site.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+          {{- end }}
+        </ul>
+      </details>
+      <a class="ghost" href="{{ site.Params.repo }}" target="_blank" rel="noopener" title="{{ i18n "source_title" }}" aria-label="{{ i18n "source_title" }}">{{ partial "icon.html" "gh" }}</a>
+      <details class="dd mnav">
+        <summary class="ghost" aria-label="{{ i18n "menu" }}">{{ partial "icon.html" "menu" }}</summary>
+        <nav class="pop" aria-label="RookStudio">
+          <a href="{{ $home }}#features">{{ i18n "nav_features" }}</a>
+          <a href="{{ relLangURL "download/" }}">{{ i18n "nav_download" }}</a>
+          <a href="{{ relLangURL "guide/" }}">{{ i18n "nav_guide" }}</a>
+          <a href="{{ site.Params.forum }}" target="_blank" rel="noopener">{{ i18n "nav_forum" }}{{ partial "icon.html" "ext" }}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

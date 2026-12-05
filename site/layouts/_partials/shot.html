@@ -1,0 +1,13 @@
+{{- /* A screenshot of docs/screenshots, as WebP at two widths, with its caption. */ -}}
+{{- with resources.Get (printf "screenshots/%s.png" .name) -}}
+  {{- $big := .Process "resize 1480x webp q80" -}}
+  {{- $small := .Process "resize 760x webp q80" -}}
+<figure class="shot">
+  <img src="{{ $big.RelPermalink }}" srcset="{{ $small.RelPermalink }} 760w, {{ $big.RelPermalink }} 1480w"
+       sizes="(max-width: 760px) 100vw, 1060px" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ $.alt }}"
+       {{- if not $.eager }} loading="lazy" decoding="async"{{ end }}>
+  {{- with $.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+  {{- errorf "No screenshot docs/screenshots/%s.png" .name -}}
+{{- end -}}

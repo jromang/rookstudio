@@ -1,0 +1,6 @@
+{{- with .Translations }}
+<div class="langs">
+  <h2>{{ i18n "g_in_langs" }}</h2>
+  <p>{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}" hreflang="{{ $t.Language.Lang }}" lang="{{ $t.Language.Lang }}" data-lang="{{ $t.Language.Lang }}">{{ $t.Language.Label }}</a>{{ end }}</p>
+</div>
+{{- end }}

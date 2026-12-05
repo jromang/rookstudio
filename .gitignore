@@ -115,3 +115,7 @@ __pycache__/
 CLAUDE.md
 # The roadmap, kept beside the repository: its working notes are not published
 PLAN.md
+/site/_gen/
+/site/public/
+/site/resources/
+/site/.hugo_build.lock

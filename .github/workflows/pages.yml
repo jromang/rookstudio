@@ -1,0 +1,65 @@
+name: site
+
+# The website, https://rookstudio.eu, on GitHub Pages: built when the site or the guide changes on main, when a
+# release is published (gui.yml's release job runs this workflow, for the new version and its files), and by hand.
+on:
+  push:
+    branches: ["main"]
+    paths: ["site/**", "docs/guide*.md", "docs/screenshots/**", "tools/site_guide.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, the last one kept.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: "0.169.0"
+  HUGO_SHA256: "a20f7da84e0981bebbecc032cc87f0dda2049a844727720aab14e61ce416e5e9"
+  PAGEFIND_VERSION: "1.5.2"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Hugo
+        run: |
+          deb="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          curl -fsSL -o "$deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${deb}"
+          echo "${HUGO_SHA256}  ${deb}" | sha256sum -c -
+          sudo dpkg -i "$deb"
+          hugo version
+
+      - name: The guide's pages
+        run: python3 tools/site_guide.py
+
+      - name: Build
+        env:
+          # The latest release (its version, files and notes) is read from GitHub's API.
+          HUGO_GITHUB_TOKEN: ${{ github.token }}
+        run: hugo --source site --minify --gc
+
+      - name: Search index
+        run: npx --yes "pagefind@${PAGEFIND_VERSION}" --site site/public
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

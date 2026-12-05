@@ -1,0 +1,12 @@
+{{- $cur := . -}}
+<aside class="side">
+  <div id="search" class="search" data-placeholder="{{ i18n "g_search" }}"></div>
+  <details class="secs" open>
+    <summary>{{ i18n "g_sections" }}{{ partial "icon.html" "down" }}</summary>
+    <ul>
+      {{- range (site.GetPage "/guide").Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </details>
+</aside>

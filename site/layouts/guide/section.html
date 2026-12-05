@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="gd w">
+  {{ partial "guide-side.html" . }}
+  <article class="art" data-pagefind-body>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <h2 data-pagefind-ignore>{{ i18n "g_all" }}</h2>
+    <ol class="toc-all" data-pagefind-ignore>
+      {{- range .Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ol>
+  </article>
+  <aside class="toc">{{ partial "guide-langs.html" . }}</aside>
+</div>
+{{ end }}
+{{ define "scripts" }}{{ partial "guide-search.html" . }}{{ end }}

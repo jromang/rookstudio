@@ -1,0 +1,78 @@
+# RookStudio's website, https://rookstudio.eu, built by .github/workflows/pages.yml:
+#   python3 tools/site_guide.py && hugo --source site --minify && npx pagefind --site site/public
+# The guide's pages come from docs/ (tools/site_guide.py writes them into site/_gen, which is not committed).
+
+baseURL = "https://rookstudio.eu/"
+title = "RookStudio"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  repo = "https://github.com/jromang/rookstudio"
+  forum = "https://rookstudio.discourse.group"
+  release_api = "https://api.github.com/repos/jromang/rookstudio/releases/latest"
+  # The languages whose site texts (i18n/) are complete: a first visit from a browser in one of them opens it.
+  # The guide's pages exist in all eight; the other languages' site texts fall back to English until translated.
+  auto_languages = ["fr"]
+
+[languages]
+  [languages.en]
+    label = "English"
+    weight = 1
+  [languages.fr]
+    label = "Français"
+    weight = 2
+  [languages.de]
+    label = "Deutsch"
+    weight = 3
+  [languages.es]
+    label = "Español"
+    weight = 4
+  [languages.it]
+    label = "Italiano"
+    weight = 5
+  [languages.pt-br]
+    label = "Português (Brasil)"
+    weight = 6
+  [languages.ru]
+    label = "Русский"
+    weight = 7
+  [languages.zh-cn]
+    label = "简体中文"
+    weight = 8
+
+[markup]
+  [markup.goldmark.renderer]
+    # The guide writes keys as <kbd>: it is our own text.
+    unsafe = true
+  [markup.goldmark.parser]
+    autoHeadingIDType = "github"
+  [markup.tableOfContents]
+    startLevel = 3
+    endLevel = 3
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "_gen/content"
+    target = "content"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "_gen/assets"
+    target = "assets"
+
+[caches.getresource]
+  # The latest release is read at each build; ten minutes spare GitHub's API during a local `hugo server`.
+  maxAge = "10m"
+
+[security.http]
+  urls = ["^https://api\\.github\\.com/"]
+
+[minify.tdewolff.html]
+  keepWhitespace = false

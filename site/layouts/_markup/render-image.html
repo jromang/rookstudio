@@ -1,0 +1,7 @@
+{{- /* An image of the guide (docs/screenshots/…): as WebP, at its width. */ -}}
+{{- with resources.Get .Destination -}}
+  {{- $img := .Process "webp q80" -}}
+<img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.PlainText }}" loading="lazy" decoding="async">
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}

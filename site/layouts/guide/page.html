@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $pages := (site.GetPage "/guide").Pages.ByWeight -}}
+{{- $prev := false -}}{{- $next := false -}}
+{{- range $i, $p := $pages -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}
+    {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<div class="gd w">
+  {{ partial "guide-side.html" . }}
+  <article class="art">
+    <p class="crumb"><a href="{{ relLangURL "guide/" }}">{{ i18n "nav_guide" }}</a> › {{ .Title }}</p>
+    <div data-pagefind-body>
+      <h1 id="{{ .Params.anchor }}">{{ .Title }}</h1>
+      {{ .Content }}
+    </div>
+    <div class="f1">{{ partial "icon.html" "help" }}<span>{{ i18n "g_f1" }}</span></div>
+    <nav class="pager">
+      {{- with $prev }}<a class="prev" href="{{ .RelPermalink }}"><small>{{ i18n "g_prev" }}</small>← {{ .Title }}</a>{{ end }}
+      {{- with $next }}<a class="next" href="{{ .RelPermalink }}"><small>{{ i18n "g_next" }}</small>{{ .Title }} →</a>{{ end }}
+    </nav>
+  </article>
+  <aside class="toc">
+    {{- with .TableOfContents }}{{ if findRE "<li>" . }}
+    <h2>{{ i18n "g_on_page" }}</h2>
+    {{ . }}
+    {{- end }}{{ end }}
+    {{ partial "guide-langs.html" . }}
+  </aside>
+</div>
+{{ end }}
+{{ define "scripts" }}{{ partial "guide-search.html" . }}{{ end }}

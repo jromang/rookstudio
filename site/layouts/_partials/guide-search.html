@@ -1,0 +1,3 @@
+{{- /* Pagefind's search, indexed after the build (pages.yml); its index of the page's language is fetched at the
+       first character typed. Without it (a local `hugo server`), the box stays empty. */ -}}
+<script src="/pagefind/pagefind-ui.js" defer onload="window.rsSearch&&window.rsSearch()" onerror="document.getElementById('search').hidden=true"></script>

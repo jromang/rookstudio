@@ -1,0 +1,35 @@
+{{- /* The latest release, read from GitHub's API when the site is built: its version, date, files and notes.
+       A build for the site (production) fails without it; `hugo server` warns and goes on. */ -}}
+{{- $r := dict -}}
+{{- $h := dict "Accept" "application/vnd.github+json" -}}
+{{- with getenv "HUGO_GITHUB_TOKEN" }}{{ $h = merge $h (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
+{{- with try (resources.GetRemote site.Params.release_api (dict "headers" $h)) -}}
+  {{- with .Err -}}
+    {{- if hugo.IsProduction }}{{ errorf "The latest release could not be read: %s" . }}{{ else }}{{ warnf "The latest release could not be read: %s" . }}{{ end -}}
+  {{- else with .Value -}}
+    {{- $r = . | transform.Unmarshal -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := dict "ok" false "files" dict "version" "" -}}
+{{- with $r.tag_name -}}
+  {{- $tag := . -}}
+  {{- $v := replaceRE `^v([0-9.]+).*$` "$1" $tag -}}
+  {{- $version := i18n "version_plain" (dict "v" $v) -}}
+  {{- with findRESubmatch `-preview\.([0-9]+)$` $tag -}}
+    {{- $version = i18n "version_preview" (dict "v" $v "n" (index (index . 0) 1)) -}}
+  {{- end -}}
+  {{- $files := dict -}}
+  {{- range $r.assets -}}
+    {{- $f := dict "name" .name "url" .browser_download_url "mb" (math.Round (div (float .size) 1048576)) -}}
+    {{- if strings.HasSuffix .name "-windows-x86_64.zip" }}{{ $files = merge $files (dict "win" $f) }}{{ end -}}
+    {{- if strings.HasSuffix .name "-macos-universal.zip" }}{{ $files = merge $files (dict "mac" $f) }}{{ end -}}
+    {{- if strings.HasSuffix .name "-linux-x86_64.tar.gz" }}{{ $files = merge $files (dict "linux" $f) }}{{ end -}}
+    {{- if eq .name "SHA256SUMS.txt" }}{{ $files = merge $files (dict "sums" $f) }}{{ end -}}
+  {{- end -}}
+  {{- $body := replace ($r.body | default "") "\r\n" "\n" -}}
+  {{- $intro := index (split $body "\n\n") 0 -}}
+  {{- $out = dict "ok" true "tag" $tag "version" $version "preview" (strings.Contains $tag "-preview.")
+        "date" (time.Format ":date_long" (time.AsTime $r.published_at)) "files" $files
+        "intro" ($intro | markdownify) "url" $r.html_url -}}
+{{- end -}}
+{{- return $out -}}

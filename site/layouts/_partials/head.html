@@ -1,0 +1,47 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond .IsHome (printf "RookStudio · %s" (i18n "hero_eyebrow")) (printf "%s · RookStudio" .Title) }}
+<title>{{ $title }}</title>
+{{- $desc := cond (and .IsPage (ne .Section "guide") (gt (len .Summary) 0)) (.Summary | plainify) (i18n "meta_description") }}
+<meta name="description" content="{{ $desc | truncate 300 }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- with site.Home.Permalink }}<link rel="alternate" hreflang="x-default" href="{{ . }}">{{ end }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RookStudio">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc | truncate 300 }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with resources.Get "screenshots/study-board.png" }}{{ with .Fill "1200x630 TopLeft jpg q85" }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}{{ end }}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if eq .Section "guide" }}
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+{{- end }}
+<script>
+{{- /* The visitor's system, for the download button; a phone cannot run RookStudio. */}}
+(function(){var u=navigator.userAgent||"",p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"",o="other";
+if(/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(/Mac/i.test(p)&&navigator.maxTouchPoints>1))o="phone";
+else if(/Win/i.test(p)||/Windows/.test(u))o="win";else if(/Mac/i.test(p)||/Mac OS X/.test(u))o="mac";else if(/Linux|X11|CrOS/i.test(p+" "+u))o=/CrOS/.test(u)?"other":"linux";
+document.documentElement.setAttribute("data-os",o);})();
+{{- if and .IsHome (eq site.Home.RelPermalink "/") }}
+{{- /* A first visit in a browser of a language the site speaks opens it; a choice in the menu is kept. */}}
+(function(){try{if(localStorage.getItem("rs-lang"))return;}catch(e){return;}
+var ok={{ site.Params.auto_languages | jsonify | safeJS }},l=navigator.languages||[navigator.language||""];
+for(var i=0;i<l.length;i++){var t=(l[i]||"").toLowerCase(),c=t.split("-")[0];
+if(c==="pt")c="pt-br";if(c==="zh")c=/tw|hk|mo|hant/.test(t)?"":"zh-cn";
+if(c==="en")return;if(c&&ok.indexOf(c)>=0){location.replace("/"+c+"/");return;}}})();
+{{- end }}
+</script>

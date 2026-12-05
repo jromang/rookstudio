@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="nf w">
+  <h1>{{ i18n "nf_title" }}</h1>
+  <p>{{ i18n "nf_text" }}</p>
+  <div class="row">
+    <a class="btn" href="{{ site.Home.RelPermalink }}">{{ i18n "nf_home" }}</a>
+    <a class="btn sec" href="{{ relLangURL "guide/" }}">{{ i18n "nf_guide" }}</a>
+    <a class="btn sec" href="{{ relLangURL "download/" }}">{{ i18n "nav_download" }}</a>
+  </div>
+</section>
+{{ end }}

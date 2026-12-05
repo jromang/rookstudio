@@ -1,0 +1,88 @@
+{{ define "main" }}
+<section class="hero w">
+  <div class="hero-top">
+    <div>
+      <p class="eyebrow">{{ i18n "hero_eyebrow" }}</p>
+      <h1>{{ i18n "hero_title" }}</h1>
+      <p class="lead">{{ i18n "hero_lead" }}</p>
+    </div>
+    {{ partial "getbox.html" . }}
+  </div>
+  {{ partial "shot.html" (dict "name" "study-board" "alt" (i18n "hero_alt") "caption" (i18n "hero_caption") "eager" true) }}
+</section>
+
+<section class="promises" aria-label="{{ i18n "promises" }}">
+  <div class="w">
+    <div class="prom">{{ partial "icon.html" "scale" }}<strong>{{ i18n "p1_t" }}</strong><span>{{ i18n "p1_d" }}</span></div>
+    <div class="prom">{{ partial "icon.html" "shield" }}<strong>{{ i18n "p2_t" }}</strong><span>{{ i18n "p2_d" }}</span></div>
+    <div class="prom">{{ partial "icon.html" "lang" }}<strong>{{ i18n "p3_t" }}</strong><span>English, Français, Deutsch, Español, Italiano, Português, Русский, 中文</span></div>
+    <div class="prom">{{ partial "icon.html" "box" }}<strong>{{ i18n "p4_t" }}</strong><span>{{ i18n "p4_d" }}</span></div>
+  </div>
+</section>
+
+<section class="feats w" id="features">
+  {{- $feats := slice
+    (dict "n" "1" "shot" "search" "keys" (slice (dict "k" (slice "Ctrl" "F") "t" "key_search")))
+    (dict "n" "2" "shot" "board-3d" "keys" (slice (dict "k" (slice "Enter") "t" "key_comment") (dict "k" (slice "Ctrl" "Z") "t" "key_undo")))
+    (dict "n" "3" "shot" "tree" "keys" (slice (dict "k" (slice "Alt" "3") "t" "key_tree")))
+    (dict "n" "4" "shot" "training" "keys" slice)
+    (dict "n" "5" "shot" "study-review" "keys" (slice (dict "k" (slice "Alt" "G") "t" "key_review")))
+    (dict "n" "6" "shot" "lichess" "keys" slice)
+  }}
+  {{- range $i, $f := $feats }}
+  <article class="feat{{ if modBool $i 2 }}{{ else }} flip{{ end }}">
+    <div class="txt">
+      <p class="where">{{ i18n (printf "f%s_where" $f.n) }}</p>
+      <h2>{{ i18n (printf "f%s_title" $f.n) }}</h2>
+      <p>{{ i18n (printf "f%s_text" $f.n) }}</p>
+      {{- with $f.keys }}
+      <p class="keys">{{ range . }}<span>{{ range $j, $k := .k }}{{ if $j }} {{ end }}<kbd>{{ $k }}</kbd>{{ end }} {{ i18n .t }}</span>{{ end }}</p>
+      {{- end }}
+    </div>
+    {{ partial "shot.html" (dict "name" $f.shot "alt" (i18n (printf "f%s_alt" $f.n)) "caption" (i18n (printf "f%s_caption" $f.n))) }}
+  </article>
+  {{- end }}
+</section>
+
+<section class="also w">
+  <h2>{{ i18n "also_title" }}</h2>
+  <div class="grid3">
+    {{- range $n, $icon := dict "1" "play" "2" "file" "3" "flag" "4" "kbd" "5" "cpu" "6" "trophy" }}
+    <div class="mini-card">{{ partial "icon.html" $icon }}<strong>{{ i18n (printf "a%s_t" $n) }}</strong><p>{{ i18n (printf "a%s_d" $n) }}</p>
+      {{- if eq $n "6" }}<a href="{{ relLangURL "guide/new-tournament/" }}">{{ i18n "a6_link" }}{{ partial "icon.html" "right" }}</a>{{ end }}</div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="privacy">
+  <div class="w">
+    <div>
+      <h2>{{ i18n "pr_title" }}</h2>
+      <p>{{ i18n "pr_text" }}</p>
+    </div>
+    <ul class="checks">
+      {{- range slice "pr_1" "pr_2" "pr_3" "pr_4" }}
+      <li>{{ partial "icon.html" "check" }}<span>{{ i18n . }}</span></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="steps w">
+  <h2>{{ i18n "st_title" }}</h2>
+  <ol>
+    {{- range slice "1" "2" "3" }}
+    <li><strong>{{ i18n (printf "st_%st" .) }}</strong><span>{{ i18n (printf "st_%sd" .) }}</span></li>
+    {{- end }}
+  </ol>
+</section>
+
+<section class="comm w">
+  <h2>{{ i18n "cm_title" }}</h2>
+  <div class="grid3">
+    <div class="mini-card">{{ partial "icon.html" "msg" }}<strong>{{ i18n "cm_1t" }}</strong><p>{{ i18n "cm_1d" }}</p><a href="{{ site.Params.forum }}" target="_blank" rel="noopener">{{ i18n "cm_1l" }}{{ partial "icon.html" "ext" }}</a></div>
+    <div class="mini-card">{{ partial "icon.html" "book" }}<strong>{{ i18n "cm_2t" }}</strong><p>{{ i18n "cm_2d" }}</p><a href="{{ relLangURL "guide/" }}">{{ i18n "cm_2l" }}{{ partial "icon.html" "right" }}</a></div>
+    <div class="mini-card">{{ partial "icon.html" "alert" }}<strong>{{ i18n "cm_3t" }}</strong><p>{{ i18n "cm_3d" }}</p><a href="{{ site.Params.repo }}/issues" target="_blank" rel="noopener">{{ i18n "cm_3l" }}{{ partial "icon.html" "ext" }}</a></div>
+  </div>
+</section>
+{{ end }}

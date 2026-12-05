@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{- $r := partialCached "release.html" . site.Language.Lang -}}
+<section class="dl w">
+  <h1>{{ .Title }}</h1>
+  {{- if $r.ok }}
+  <p class="sub">{{ i18n "dl_sub" (dict "version" $r.version "date" $r.date) }}</p>
+  {{- end }}
+  <div class="started" id="started" hidden>
+    {{ partial "icon.html" "checkc" }}
+    <div><p>{{ i18n "dl_started" }} <code id="started-file"></code></p><p>{{ i18n "dl_next" }}</p></div>
+  </div>
+  <div class="get phone-dl">
+    <div class="phone-msg">
+      <strong>{{ i18n "phone_title" }}</strong>
+      <p>{{ i18n "phone_text" }}</p>
+      <button class="btn sec" type="button" data-copy="{{ .Permalink }}" data-done="{{ i18n "phone_copied" }}">{{ partial "icon.html" "copy" }}<span>{{ i18n "phone_copy" }}</span></button>
+    </div>
+  </div>
+  <div class="oscards">
+    {{- range $os := slice "win" "mac" "linux" }}
+    {{- $f := index $r.files $os }}
+    <article class="os" data-os="{{ $os }}" id="{{ $os }}">
+      <header>{{ partial "icon.html" (index (dict "win" "win" "mac" "apple" "linux" "term") $os) }}<h2>{{ index (dict "win" "Windows" "mac" "macOS" "linux" "Linux") $os }}</h2><span class="yours">{{ i18n "dl_yours" }}</span></header>
+      {{- $k := index (dict "win" "w" "mac" "m" "linux" "l") $os }}
+      <ul class="req"><li>{{ i18n (printf "%s_r1" $k) }}</li><li>{{ i18n (printf "%s_r2" $k) }}</li></ul>
+      {{- with $f }}
+      <a class="btn" href="{{ .url }}" data-file="{{ .name }}">{{ partial "icon.html" "dl" }}<span>{{ i18n "download" }} · {{ i18n "mb" (dict "n" .mb) }}</span></a>
+      <span class="file">{{ .name }}</span>
+      {{- else }}
+      <a class="btn" href="{{ site.Params.repo }}/releases/latest">{{ partial "icon.html" "dl" }}<span>{{ i18n "download" }}</span></a>
+      {{- end }}
+      <h3>{{ i18n "dl_first" }}</h3>
+      <ol>{{ range slice "1" "2" "3" }}{{ $s := printf "%s_s%s" $k . }}{{ $t := i18n $s }}{{ if $t }}<li>{{ $t | safeHTML }}</li>{{ end }}{{ end }}</ol>
+    </article>
+    {{- end }}
+  </div>
+
+  <div class="dl-more">
+    <div>
+      {{- if $r.ok }}
+      <h2>{{ i18n "dl_new" }}</h2>
+      <div class="intro">{{ $r.intro }}</div>
+      <p><a href="{{ $r.url }}" target="_blank" rel="noopener">{{ i18n "dl_notes" }}{{ partial "icon.html" "ext" }}</a></p>
+      {{- end }}
+    </div>
+    <div>
+      <div class="box">
+        <h2>{{ i18n "dl_engine_t" }}</h2>
+        <p>{{ i18n "dl_engine_d" }}</p>
+      </div>
+      <div class="box">
+        <h2>{{ i18n "dl_check_t" }}</h2>
+        <p>{{ i18n "dl_check_d" }} {{ with $r.files.sums }}<a href="{{ .url }}">SHA256SUMS.txt</a>{{ else }}SHA256SUMS.txt{{ end }}:</p>
+        <code class="cmd">sha256sum -c SHA256SUMS.txt --ignore-missing</code>
+        <p><a href="{{ site.Params.repo }}/releases" target="_blank" rel="noopener">{{ i18n "dl_older" }}{{ partial "icon.html" "ext" }}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

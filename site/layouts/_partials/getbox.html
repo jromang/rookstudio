@@ -1,0 +1,30 @@
+{{- /* The call to download, for the visitor's system (data-os on <html>, set in the head). Without script, the
+       generic button leads to the download page. */ -}}
+{{- $r := partialCached "release.html" . site.Language.Lang -}}
+{{- $names := dict "win" "Windows" "mac" "macOS" "linux" "Linux" -}}
+{{- $dl := relLangURL "download/" -}}
+<div class="get">
+  {{- if $r.preview }}
+  <span class="pill">{{ i18n "preview_pill" }}</span>
+  <p class="pv">{{ i18n "preview_text" }}</p>
+  {{- end }}
+  {{- range $os := slice "win" "mac" "linux" }}
+    {{- with index $r.files $os }}
+      {{- $others := slice }}{{ range slice "win" "mac" "linux" }}{{ if ne . $os }}{{ $others = $others | append (index $names .) }}{{ end }}{{ end }}
+  <div class="for" data-for="{{ $os }}">
+    <a class="btn" href="{{ .url }}" data-start="{{ $os }}" data-dl="{{ $dl }}">{{ partial "icon.html" "dl" }}<span>{{ i18n "download_for" (dict "os" (index $names $os)) }}</span></a>
+    <p class="meta">{{ $r.version }} · {{ i18n "mb" (dict "n" .mb) }} · {{ i18n (printf "req_%s" $os) }}</p>
+    <p class="others"><a href="{{ $dl }}">{{ i18n "also_for" (dict "a" (index $others 0) "b" (index $others 1)) }}</a></p>
+  </div>
+    {{- end }}
+  {{- end }}
+  <div class="for" data-for="other">
+    <a class="btn" href="{{ $dl }}">{{ partial "icon.html" "dl" }}<span>{{ i18n "download" }}</span></a>
+    <p class="meta">{{ with $r.version }}{{ . }} · {{ end }}{{ i18n "all_downloads" }}</p>
+  </div>
+  <div class="for phone-msg" data-for="phone">
+    <strong>{{ i18n "phone_title" }}</strong>
+    <p>{{ i18n "phone_text" }}</p>
+    <button class="btn sec" type="button" data-copy="{{ site.Home.Permalink }}" data-done="{{ i18n "phone_copied" }}">{{ partial "icon.html" "copy" }}<span>{{ i18n "phone_copy" }}</span></button>
+  </div>
+</div>

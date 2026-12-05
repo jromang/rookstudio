@@ -8,6 +8,19 @@ program](#help-in-the-program)).
 
 ## Quick start
 
+### Studying your games
+
+1. **A database.** In the rail, *Databases*, then *New database*, named in place, and *Import a file…*: a PGN file,
+   or a `.zst`, `.gz` or `.zip` file holding one (a file dropped on the page does the same). The games come in the
+   background, then the database's opening tree is built.
+2. **A game.** A click on a game of the list shows it beside; Enter or a double click opens it on the *Board*. Ctrl+O
+   opens a PGN file there, Ctrl+V pastes a game or a FEN.
+3. **An engine.** The analysis needs an engine: with an empty library, the *Analysis* tab offers to download Gaia in a
+   click (see [Popular engines](#popular-engines)). A starts and stops the analysis of the position, G analyses the
+   whole game (Alt+A and Alt+G on the study Board).
+4. **Your notes.** Enter writes a comment after the move, `!` and `?` put symbols, a move other than the game's starts
+   a variation, the right button draws arrows and squares; Ctrl+S saves the game into its database.
+
 ### Your first tournament
 
 1. **Engines.** In the rail on the left, *Engines*, then *Add…* and choose an engine's program (a UCI or WinBoard
@@ -35,19 +48,6 @@ go wrong (a program not found, too many threads, a book missing), each with a bu
 The match stops by itself once the SPRT decides: H1 accepted (A is stronger, by the bounds) or H0 accepted (it is
 not). The *Overview* shows the Elo, the LLR and its bounds as the games come. The setup is kept: next time, choose the
 next version as A and **Start**, or click *Relaunch with…* on the finished match.
-
-### Studying your games
-
-1. **A database.** In the rail, *Databases*, then *New database*, named in place, and *Import a file…*: a PGN file,
-   or a `.zst`, `.gz` or `.zip` file holding one (a file dropped on the page does the same). The games come in the
-   background, then the database's opening tree is built.
-2. **A game.** A click on a game of the list shows it beside; Enter or a double click opens it on the *Board*. Ctrl+O
-   opens a PGN file there, Ctrl+V pastes a game or a FEN.
-3. **An engine.** The analysis needs an engine: with an empty library, the *Analysis* tab offers to download Gaia in a
-   click (see [Popular engines](#popular-engines)). A starts and stops the analysis of the position, G analyses the
-   whole game (Alt+A and Alt+G on the study Board).
-4. **Your notes.** Enter writes a comment after the move, `!` and `?` put symbols, a move other than the game's starts
-   a variation, the right button draws arrows and squares; Ctrl+S saves the game into its database.
 
 ### Where to go next
 

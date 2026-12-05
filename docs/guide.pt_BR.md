@@ -8,6 +8,20 @@ lado da página, na seção do que está sob o mouse, no idioma da interface (ve
 ## Início rápido
 <!-- en: quick-start 92353f2c -->
 
+### Estudar suas partidas
+<!-- en: studying-your-games 9a78e41c -->
+
+1. **Uma base.** Na barra lateral, *Bases*, depois *Nova base*, nomeada ali mesmo, e *Importar um arquivo…*: um
+   arquivo PGN, ou um arquivo `.zst`, `.gz` ou `.zip` que contenha um (um arquivo solto na página faz o mesmo). As
+   partidas chegam em segundo plano, depois a árvore de aberturas da base é construída.
+2. **Uma partida.** Um clique numa partida da lista a mostra ao lado; Enter ou um duplo clique a abre no
+   *Tabuleiro*. Ctrl+O abre ali um arquivo PGN, Ctrl+V cola uma partida ou um FEN.
+3. **Um engine.** A análise precisa de um engine: com a biblioteca vazia, a aba *Análise* oferece baixar o Gaia com
+   um clique (veja [Engines populares](#engines-populares)). A inicia e para a análise da posição, G analisa a partida
+   inteira (Alt+A e Alt+G no Tabuleiro de estudo).
+4. **Suas notas.** Enter escreve um comentário após o lance, `!` e `?` põem símbolos, um lance diferente do da partida
+   inicia uma variante, o botão direito desenha setas e casas; Ctrl+S salva a partida na base dela.
+
 ### Seu primeiro torneio
 <!-- en: your-first-tournament 75e9a891 -->
 
@@ -37,20 +51,6 @@ O resumo à direita da configuração diz quantas partidas serão jogadas e quan
 O match para sozinho assim que o SPRT decide: H1 aceita (A é mais forte, segundo os limites) ou H0 aceita (não é). A
 *Visão geral* mostra o Elo, o LLR e seus limites à medida que as partidas chegam. A configuração é guardada: da
 próxima vez, escolha a versão seguinte como A e clique em **Iniciar**, ou em *Relançar com…* no match terminado.
-
-### Estudar suas partidas
-<!-- en: studying-your-games 9a78e41c -->
-
-1. **Uma base.** Na barra lateral, *Bases*, depois *Nova base*, nomeada ali mesmo, e *Importar um arquivo…*: um
-   arquivo PGN, ou um arquivo `.zst`, `.gz` ou `.zip` que contenha um (um arquivo solto na página faz o mesmo). As
-   partidas chegam em segundo plano, depois a árvore de aberturas da base é construída.
-2. **Uma partida.** Um clique numa partida da lista a mostra ao lado; Enter ou um duplo clique a abre no
-   *Tabuleiro*. Ctrl+O abre ali um arquivo PGN, Ctrl+V cola uma partida ou um FEN.
-3. **Um engine.** A análise precisa de um engine: com a biblioteca vazia, a aba *Análise* oferece baixar o Gaia com
-   um clique (veja [Engines populares](#engines-populares)). A inicia e para a análise da posição, G analisa a partida
-   inteira (Alt+A e Alt+G no Tabuleiro de estudo).
-4. **Suas notas.** Enter escreve um comentário após o lance, `!` e `?` põem símbolos, um lance diferente do da partida
-   inicia uma variante, o botão direito desenha setas e casas; Ctrl+S salva a partida na base dela.
 
 ### Próximos passos
 <!-- en: where-to-go-next d21be582 -->

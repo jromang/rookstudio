@@ -9,6 +9,21 @@ programa](#la-ayuda-del-programa)).
 ## Inicio rápido
 <!-- en: quick-start 92353f2c -->
 
+### Estudiar tus partidas
+<!-- en: studying-your-games 9a78e41c -->
+
+1. **Una base de datos.** En la barra lateral, *Bases de datos*, luego *Nueva base de datos*, con su nombre escrito en
+   el sitio, e *Importar un archivo…*: un archivo PGN, o un archivo `.zst`, `.gz` o `.zip` que contenga uno (soltar un
+   archivo sobre la página hace lo mismo). Las partidas llegan en segundo plano y luego se construye el árbol de
+   aperturas de la base de datos.
+2. **Una partida.** Un clic en una partida de la lista la muestra al lado; Intro o un doble clic la abre en el
+   *Tablero*. Ctrl+O abre allí un archivo PGN, Ctrl+V pega una partida o una FEN.
+3. **Un motor.** El análisis necesita un motor: con la biblioteca vacía, la pestaña *Análisis* ofrece descargar Gaia con
+   un clic (consulta [Motores populares](#motores-populares)). A inicia y detiene el análisis de la posición, G analiza
+   la partida entera (Alt+A y Alt+G en el Tablero de estudio).
+4. **Tus notas.** Intro escribe un comentario tras la jugada, `!` y `?` ponen símbolos, una jugada distinta de la de la
+   partida abre una variante, el botón derecho dibuja flechas y casillas; Ctrl+S guarda la partida en su base de datos.
+
 ### Tu primer torneo
 <!-- en: your-first-tournament 75e9a891 -->
 
@@ -39,21 +54,6 @@ El match se detiene solo en cuanto el SPRT decide: H1 aceptada (A es más fuerte
 lo es). La *Vista general* muestra el Elo, el LLR y sus límites a medida que llegan las partidas. La configuración se
 conserva: la próxima vez, elige la siguiente versión como A y pulsa **Iniciar**, o haz clic en *Relanzar con…* en el
 match terminado.
-
-### Estudiar tus partidas
-<!-- en: studying-your-games 9a78e41c -->
-
-1. **Una base de datos.** En la barra lateral, *Bases de datos*, luego *Nueva base de datos*, con su nombre escrito en
-   el sitio, e *Importar un archivo…*: un archivo PGN, o un archivo `.zst`, `.gz` o `.zip` que contenga uno (soltar un
-   archivo sobre la página hace lo mismo). Las partidas llegan en segundo plano y luego se construye el árbol de
-   aperturas de la base de datos.
-2. **Una partida.** Un clic en una partida de la lista la muestra al lado; Intro o un doble clic la abre en el
-   *Tablero*. Ctrl+O abre allí un archivo PGN, Ctrl+V pega una partida o una FEN.
-3. **Un motor.** El análisis necesita un motor: con la biblioteca vacía, la pestaña *Análisis* ofrece descargar Gaia con
-   un clic (consulta [Motores populares](#motores-populares)). A inicia y detiene el análisis de la posición, G analiza
-   la partida entera (Alt+A y Alt+G en el Tablero de estudio).
-4. **Tus notas.** Intro escribe un comentario tras la jugada, `!` y `?` ponen símbolos, una jugada distinta de la de la
-   partida abre una variante, el botón derecho dibuja flechas y casillas; Ctrl+S guarda la partida en su base de datos.
 
 ### Qué leer después
 <!-- en: where-to-go-next d21be582 -->

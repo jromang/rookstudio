@@ -9,6 +9,21 @@ Oberfläche (siehe [Hilfe im Programm](#hilfe-im-programm)).
 ## Schnellstart
 <!-- en: quick-start 92353f2c -->
 
+### Deine Partien studieren
+<!-- en: studying-your-games 9a78e41c -->
+
+1. **Eine Datenbank.** In der Leiste *Datenbanken*, dann *Neue Datenbank*, direkt benannt, und *Datei importieren…*:
+   eine PGN-Datei oder eine Datei `.zst`, `.gz` oder `.zip`, die eine enthält (eine auf die Seite gezogene Datei tut
+   dasselbe). Die Partien kommen im Hintergrund, danach wird der Eröffnungsbaum der Datenbank erstellt.
+2. **Eine Partie.** Ein Klick auf eine Partie der Liste zeigt sie daneben; Enter oder ein Doppelklick öffnet sie auf dem
+   *Brett*. Strg+O öffnet dort eine PGN-Datei, Strg+V fügt eine Partie oder eine FEN ein.
+3. **Eine Engine.** Die Analyse braucht eine Engine: Bei leerer Bibliothek bietet der Tab *Analyse* an, Gaia mit einem
+   Klick herunterzuladen (siehe [Beliebte Engines](#beliebte-engines)). A startet und beendet die Analyse der Stellung,
+   G analysiert die ganze Partie (Alt+A und Alt+G auf dem Brett fürs Studium).
+4. **Deine Notizen.** Enter schreibt einen Kommentar nach dem Zug, `!` und `?` setzen Symbole, ein anderer Zug als der
+   der Partie beginnt eine Variante, die rechte Maustaste zeichnet Pfeile und Felder; Strg+S speichert die Partie in
+   ihre Datenbank.
+
 ### Dein erstes Turnier
 <!-- en: your-first-tournament 75e9a891 -->
 
@@ -41,21 +56,6 @@ Das Match endet von selbst, sobald der SPRT entscheidet: H1 angenommen (A ist st
 H0 angenommen (es ist nicht stärker). Die *Übersicht* zeigt die Elo, die LLR und ihre Grenzen, während die Partien
 eintreffen. Die Einrichtung bleibt erhalten: Wähle beim nächsten Mal die nächste Version als A und **Start**, oder
 klicke beim beendeten Match auf *Neu starten mit…*.
-
-### Deine Partien studieren
-<!-- en: studying-your-games 9a78e41c -->
-
-1. **Eine Datenbank.** In der Leiste *Datenbanken*, dann *Neue Datenbank*, direkt benannt, und *Datei importieren…*:
-   eine PGN-Datei oder eine Datei `.zst`, `.gz` oder `.zip`, die eine enthält (eine auf die Seite gezogene Datei tut
-   dasselbe). Die Partien kommen im Hintergrund, danach wird der Eröffnungsbaum der Datenbank erstellt.
-2. **Eine Partie.** Ein Klick auf eine Partie der Liste zeigt sie daneben; Enter oder ein Doppelklick öffnet sie auf dem
-   *Brett*. Strg+O öffnet dort eine PGN-Datei, Strg+V fügt eine Partie oder eine FEN ein.
-3. **Eine Engine.** Die Analyse braucht eine Engine: Bei leerer Bibliothek bietet der Tab *Analyse* an, Gaia mit einem
-   Klick herunterzuladen (siehe [Beliebte Engines](#beliebte-engines)). A startet und beendet die Analyse der Stellung,
-   G analysiert die ganze Partie (Alt+A und Alt+G auf dem Brett fürs Studium).
-4. **Deine Notizen.** Enter schreibt einen Kommentar nach dem Zug, `!` und `?` setzen Symbole, ein anderer Zug als der
-   der Partie beginnt eine Variante, die rechte Maustaste zeichnet Pfeile und Felder; Strg+S speichert die Partie in
-   ihre Datenbank.
 
 ### Wie es weitergeht
 <!-- en: where-to-go-next d21be582 -->

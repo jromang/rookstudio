@@ -9,6 +9,21 @@ ouvre ce guide à côté de la page, à la section de ce qui est sous la souris,
 ## Démarrage rapide
 <!-- en: quick-start 92353f2c -->
 
+### Étudier tes parties
+<!-- en: studying-your-games 9a78e41c -->
+
+1. **Une base.** Dans la barre, *Bases*, puis *Nouvelle base*, nommée sur place, et *Importer un fichier…* : un
+   fichier PGN, ou un fichier `.zst`, `.gz` ou `.zip` qui en contient un (un fichier déposé sur la page fait de
+   même). Les parties arrivent en arrière-plan, puis l'arbre d'ouvertures de la base est construit.
+2. **Une partie.** Un clic sur une partie de la liste la montre à côté ; Entrée ou un double clic l'ouvre sur
+   l'*Échiquier*. Ctrl+O y ouvre un fichier PGN, Ctrl+V colle une partie ou un FEN.
+3. **Un moteur.** L'analyse a besoin d'un moteur : avec une bibliothèque vide, l'onglet *Analyse* propose de
+   télécharger Gaia en un clic (voir [Moteurs populaires](#moteurs-populaires)). A lance et arrête l'analyse de la
+   position, G analyse toute la partie (Alt+A et Alt+G sur l'Échiquier d'étude).
+4. **Tes notes.** Entrée écrit un commentaire après le coup, `!` et `?` posent des symboles, un coup autre que celui de
+   la partie commence une variante, le bouton droit dessine des flèches et des cases ; Ctrl+S enregistre la partie dans
+   sa base.
+
 ### Ton premier tournoi
 <!-- en: your-first-tournament 75e9a891 -->
 
@@ -40,21 +55,6 @@ Le match s'arrête de lui-même dès que le SPRT tranche : H1 acceptée (A est p
 acceptée (il ne l'est pas). La *Vue d'ensemble* montre l'Elo, le LLR et ses bornes au fil des parties. La
 configuration est gardée : la prochaine fois, choisis la version suivante comme A, puis **Lancer**, ou clique sur
 *Relancer avec…* sur le match terminé.
-
-### Étudier tes parties
-<!-- en: studying-your-games 9a78e41c -->
-
-1. **Une base.** Dans la barre, *Bases*, puis *Nouvelle base*, nommée sur place, et *Importer un fichier…* : un
-   fichier PGN, ou un fichier `.zst`, `.gz` ou `.zip` qui en contient un (un fichier déposé sur la page fait de
-   même). Les parties arrivent en arrière-plan, puis l'arbre d'ouvertures de la base est construit.
-2. **Une partie.** Un clic sur une partie de la liste la montre à côté ; Entrée ou un double clic l'ouvre sur
-   l'*Échiquier*. Ctrl+O y ouvre un fichier PGN, Ctrl+V colle une partie ou un FEN.
-3. **Un moteur.** L'analyse a besoin d'un moteur : avec une bibliothèque vide, l'onglet *Analyse* propose de
-   télécharger Gaia en un clic (voir [Moteurs populaires](#moteurs-populaires)). A lance et arrête l'analyse de la
-   position, G analyse toute la partie (Alt+A et Alt+G sur l'Échiquier d'étude).
-4. **Tes notes.** Entrée écrit un commentaire après le coup, `!` et `?` posent des symboles, un coup autre que celui de
-   la partie commence une variante, le bouton droit dessine des flèches et des cases ; Ctrl+S enregistre la partie dans
-   sa base.
 
 ### Pour aller plus loin
 <!-- en: where-to-go-next d21be582 -->

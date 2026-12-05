@@ -9,6 +9,20 @@ programma](#aiuto-nel-programma)).
 ## Avvio rapido
 <!-- en: quick-start 92353f2c -->
 
+### Studiare le tue partite
+<!-- en: studying-your-games 9a78e41c -->
+
+1. **Un database.** Nella barra laterale, *Database*, poi *Nuovo database*, con il nome scritto sul posto, e *Importa un
+   file…*: un file PGN, o un file `.zst`, `.gz` o `.zip` che ne contiene uno (un file trascinato sulla pagina fa lo
+   stesso). Le partite arrivano in background, poi viene costruito l'albero delle aperture del database.
+2. **Una partita.** Un clic su una partita della lista la mostra accanto; Invio o un doppio clic la apre nella
+   *Scacchiera*. Ctrl+O vi apre un file PGN, Ctrl+V incolla una partita o un FEN.
+3. **Un motore.** L'analisi richiede un motore: con la libreria vuota, la scheda *Analisi* propone di scaricare Gaia con
+   un clic (vedi [Motori popolari](#motori-popolari)). A avvia e ferma l'analisi della posizione, G analizza l'intera
+   partita (Alt+A e Alt+G sulla Scacchiera per lo studio).
+4. **Le tue note.** Invio scrive un commento dopo la mossa, `!` e `?` mettono dei simboli, una mossa diversa da quella
+   della partita apre una variante, il tasto destro disegna frecce e case; Ctrl+S salva la partita nel suo database.
+
 ### Il tuo primo torneo
 <!-- en: your-first-tournament 75e9a891 -->
 
@@ -39,20 +53,6 @@ Il match si ferma da solo appena l'SPRT decide: H1 accettata (A è più forte, s
 è). La *Panoramica* mostra l'Elo, l'LLR e i suoi limiti man mano che arrivano le partite. La configurazione viene
 conservata: la volta successiva scegli la versione seguente come A e **Avvia**, oppure clicca *Rilancia con…* sul
 match terminato.
-
-### Studiare le tue partite
-<!-- en: studying-your-games 9a78e41c -->
-
-1. **Un database.** Nella barra laterale, *Database*, poi *Nuovo database*, con il nome scritto sul posto, e *Importa un
-   file…*: un file PGN, o un file `.zst`, `.gz` o `.zip` che ne contiene uno (un file trascinato sulla pagina fa lo
-   stesso). Le partite arrivano in background, poi viene costruito l'albero delle aperture del database.
-2. **Una partita.** Un clic su una partita della lista la mostra accanto; Invio o un doppio clic la apre nella
-   *Scacchiera*. Ctrl+O vi apre un file PGN, Ctrl+V incolla una partita o un FEN.
-3. **Un motore.** L'analisi richiede un motore: con la libreria vuota, la scheda *Analisi* propone di scaricare Gaia con
-   un clic (vedi [Motori popolari](#motori-popolari)). A avvia e ferma l'analisi della posizione, G analizza l'intera
-   partita (Alt+A e Alt+G sulla Scacchiera per lo studio).
-4. **Le tue note.** Invio scrive un commento dopo la mossa, `!` e `?` mettono dei simboli, una mossa diversa da quella
-   della partita apre una variante, il tasto destro disegna frecce e case; Ctrl+S salva la partita nel suo database.
 
 ### Dove proseguire
 <!-- en: where-to-go-next d21be582 -->

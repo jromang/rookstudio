@@ -66,8 +66,9 @@ translation, such as a typo).
 
 Rules for translations: the same sections, the same inline code spans and code blocks (commands, file names and
 option names are not translated), the labels of the interface as its `.po` file translates them, the register of the
-interface (French *tu*, German *du*, Spanish *tú*, Italian *tu*, Brazilian Portuguese *você*, Russian *вы*), and
-internal links to the translated heading's anchor in the same file.
+interface, which is the polite form in every language (French *vous*, German *Sie*, Spanish *usted*, Italian *Lei*,
+Brazilian Portuguese *você*, Russian *вы*, Chinese *您*), and internal links to the translated heading's anchor in
+the same file.
 
 ### Showing a translation
 

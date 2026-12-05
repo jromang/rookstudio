@@ -9,7 +9,7 @@ ouvre ce guide à côté de la page, à la section de ce qui est sous la souris,
 ## Démarrage rapide
 <!-- en: quick-start 92353f2c -->
 
-### Étudier tes parties
+### Étudier vos parties
 <!-- en: studying-your-games 9a78e41c -->
 
 1. **Une base.** Dans la barre, *Bases*, puis *Nouvelle base*, nommée sur place, et *Importer un fichier…* : un
@@ -20,21 +20,21 @@ ouvre ce guide à côté de la page, à la section de ce qui est sous la souris,
 3. **Un moteur.** L'analyse a besoin d'un moteur : avec une bibliothèque vide, l'onglet *Analyse* propose de
    télécharger Gaia en un clic (voir [Moteurs populaires](#moteurs-populaires)). A lance et arrête l'analyse de la
    position, G analyse toute la partie (Alt+A et Alt+G sur l'Échiquier d'étude).
-4. **Tes notes.** Entrée écrit un commentaire après le coup, `!` et `?` posent des symboles, un coup autre que celui de
+4. **Vos notes.** Entrée écrit un commentaire après le coup, `!` et `?` posent des symboles, un coup autre que celui de
    la partie commence une variante, le bouton droit dessine des flèches et des cases ; Ctrl+S enregistre la partie dans
    sa base.
 
-### Ton premier tournoi
+### Votre premier tournoi
 <!-- en: your-first-tournament 75e9a891 -->
 
-1. **Moteurs.** Dans la barre de gauche, *Moteurs*, puis *Ajouter…* et choisis le programme d'un moteur (un
+1. **Moteurs.** Dans la barre de gauche, *Moteurs*, puis *Ajouter…* et choisissez le programme d'un moteur (un
    exécutable UCI ou WinBoard) : il est lancé une fois pour lire son nom et ses options. *Importer…* > *Une liste de
    moteurs…* reprend les moteurs d'un autre programme (cutechess, Banksia, Arena, ChessGUI), *Importer…* > *Tous les
    moteurs d'un dossier…* tous les programmes d'un dossier. *Vérifier* dit si un moteur fonctionne.
-2. **Nouveau tournoi.** *Tournois* > *Nouveau tournoi*. Choisis un *Format* dans sa liste (*Toutes rondes*,
-   *Gauntlet*…) et une *Cadence* (*10+0.1* pour un premier essai), et laisse les autres lignes telles quelles.
-3. **Participants.** Double-clique sur des moteurs dans la *Bibliothèque*, à côté des participants, ou
-   sélectionnes-en plusieurs et appuie sur Entrée.
+2. **Nouveau tournoi.** *Tournois* > *Nouveau tournoi*. Choisissez un *Format* dans sa liste (*Toutes rondes*,
+   *Gauntlet*…) et une *Cadence* (*10+0.1* pour un premier essai), et laissez les autres lignes telles quelles.
+3. **Participants.** Double-cliquez sur des moteurs dans la *Bibliothèque*, à côté des participants, ou
+   sélectionnez-en plusieurs et appuyez sur Entrée.
 4. **Lancer.** Le tournoi s'ouvre dans son espace de travail : *Vue d'ensemble* pour le classement et le temps
    restant, *Direct* pour les parties en cours.
 
@@ -45,15 +45,15 @@ bouton qui le corrige.
 ### Tester une nouvelle version d'un moteur
 <!-- en: testing-a-new-version-of-an-engine 300dc828 -->
 
-1. Ajoute les deux versions à la bibliothèque.
+1. Ajoutez les deux versions à la bibliothèque.
 2. *Nouveau tournoi*, *Format* : *SPRT gain [0, 3]* (la nouvelle version gagne-t-elle ?) ou *SPRT non-régression
    [-5, 0]* (n'est-elle pas plus faible ?).
-3. Choisis la nouvelle version comme **A** et l'ancienne comme **B**, une cadence courte (*10+0.1*) et, dans
+3. Choisissez la nouvelle version comme **A** et l'ancienne comme **B**, une cadence courte (*10+0.1*) et, dans
    *Ouvertures*, un livre de positions équilibrées (EPD), puis **Lancer**.
 
 Le match s'arrête de lui-même dès que le SPRT tranche : H1 acceptée (A est plus fort, au sens des bornes) ou H0
 acceptée (il ne l'est pas). La *Vue d'ensemble* montre l'Elo, le LLR et ses bornes au fil des parties. La
-configuration est gardée : la prochaine fois, choisis la version suivante comme A, puis **Lancer**, ou clique sur
+configuration est gardée : la prochaine fois, choisissez la version suivante comme A, puis **Lancer**, ou cliquez sur
 *Relancer avec…* sur le match terminé.
 
 ### Pour aller plus loin
@@ -65,8 +65,8 @@ configuration est gardée : la prochaine fois, choisis la version suivante comme
   pendant qu'il se joue ;
 - [Classements](#classements) : une seule liste de classement sur toutes les parties jouées ;
 - [Bases](#bases), [l'Échiquier d'étude](#léchiquier-détude), [la page Ouvertures](#la-page-ouvertures), [la page
-  Lichess](#la-page-lichess) et [l'assistant](#lassistant) pour tes propres parties ;
-- [Vues](#vues) : les pages de la barre, comme tu les veux ;
+  Lichess](#la-page-lichess) et [l'assistant](#lassistant) pour vos propres parties ;
+- [Vues](#vues) : les pages de la barre, comme vous les voulez ;
 - [Diffusion](#diffusion) : les parties en direct sur une page web, dans TLCV ou sur lichess ;
 - [Dépannage](#dépannage) quand quelque chose ne va pas, et le [Glossaire](#glossaire) pour les mots des testeurs.
 
@@ -80,14 +80,14 @@ Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée
 
 | Page | Contenu |
 |---|---|
-| Accueil | La partie à reprendre, ce qu'on peut lancer, les parties récentes, tes bases, Lichess et ce qui tourne : des cartes des pages de la vue (voir [La page Accueil](#la-page-accueil)) |
+| Accueil | La partie à reprendre, ce qu'on peut lancer, les parties récentes, vos bases, Lichess et ce qui tourne : des cartes des pages de la vue (voir [La page Accueil](#la-page-accueil)) |
 | Tournois | Ce qui tourne et ce qui demande une action, la file d'attente, les derniers tournois terminés, tous les tournois du profil, *Nouveau tournoi* |
 | Échiquier | Une partie ou une position venue de n'importe où, analysée par un moteur de la bibliothèque ; dans une vue pour l'étude, la notation écrite sur place (voir [L'Échiquier d'étude](#léchiquier-détude)) |
-| Bases | Tes bases de parties : l'import, la liste des parties, les recherches |
-| Ouvertures | Tes répertoires, leur couverture et leurs lacunes |
-| Entraînement | La révision du jour, les problèmes de Lichess, tes erreurs en exercices, deviner les coups, les finales contre les tables, les mats, la vision de l'échiquier (voir [La page Entraînement](#la-page-entraînement)) |
-| Jouer | Une partie contre un moteur de la bibliothèque à la force que tu choisis, avec ses ouvertures et un handicap, et tes parties sur Lichess, jouées les unes et les autres sur la page Échiquier (voir [La page Jouer](#la-page-jouer)) |
-| Lichess | Ton compte Lichess, les parties d'un joueur, les diffusions officielles, ce que l'analyse peut demander à Lichess |
+| Bases | Vos bases de parties : l'import, la liste des parties, les recherches |
+| Ouvertures | Vos répertoires, leur couverture et leurs lacunes |
+| Entraînement | La révision du jour, les problèmes de Lichess, vos erreurs en exercices, deviner les coups, les finales contre les tables, les mats, la vision de l'échiquier (voir [La page Entraînement](#la-page-entraînement)) |
+| Jouer | Une partie contre un moteur de la bibliothèque à la force que vous choisissez, avec ses ouvertures et un handicap, et vos parties sur Lichess, jouées les unes et les autres sur la page Échiquier (voir [La page Jouer](#la-page-jouer)) |
+| Lichess | Votre compte Lichess, les parties d'un joueur, les diffusions officielles, ce que l'analyse peut demander à Lichess |
 | Moteurs | La bibliothèque de moteurs : options, vérifications, groupes, Elo de référence, import des listes d'autres programmes, les moteurs populaires |
 | Livres | La bibliothèque de livres d'ouvertures, et les ouvertures de chaque livre avec ce qui ne va pas chez elles |
 | Suites | Les suites de tests (STS, WAC, ERET…) : des moteurs face aux positions d'un fichier EPD |
@@ -98,7 +98,7 @@ Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée
 ### Vues
 <!-- en: views 9c72e404 -->
 
-Une vue est un ensemble de pages à toi : jusqu'à trois, chacune avec son nom, son icône et sa couleur, et on passe de
+Une vue est un ensemble de pages à vous : jusqu'à trois, chacune avec son nom, son icône et sa couleur, et on passe de
 l'une à l'autre en haut de la barre. Chaque vue y a une pastille, pleine pour la vue affichée, et le nom de la vue
 affichée est écrit en dessous ; un clic sur une pastille, ou Ctrl+1 à Ctrl+3, affiche cette vue, à la page où elle
 était. Avec une seule vue, le sélecteur disparaît.
@@ -106,7 +106,7 @@ affichée est écrit en dessous ; un clic sur une pastille, ou Ctrl+1 à Ctrl+3,
 Le premier démarrage en propose trois : *Tests* (Tournois, Moteurs, Livres, Échiquier, Suites, Classements, Journal),
 *Étude* (Accueil, Échiquier, Bases, Ouvertures, Entraînement, Jouer, Lichess, Moteurs) et *Tout* (toutes les pages).
 Réglages est dans chaque vue. Une page qui arrive avec une nouvelle version n'est pas ajoutée d'elle-même à une vue que
-tu as : la page Accueil la propose une fois (voir [La page Entraînement](#la-page-entraînement) et [La page
+vous avez : la page Accueil la propose une fois (voir [La page Entraînement](#la-page-entraînement) et [La page
 Jouer](#la-page-jouer)).
 
 *Modifier les vues* ouvre l'éditeur des vues à la place de la page : *Réglages* > *Vues*, ⋯ sous le sélecteur, un clic
@@ -135,7 +135,7 @@ Une page qu'aucune vue ne contient (un avis peut y mener) s'ouvre dans la vue af
 Au premier démarrage, RookStudio demande :
 
 - la langue de l'interface ;
-- ce que tu veux faire : les vues proposées, chacune cochée ou non (*Tests*, *Étude*, *Tout*), et laquelle s'affiche
+- ce que vous voulez faire : les vues proposées, chacune cochée ou non (*Tests*, *Étude*, *Tout*), et laquelle s'affiche
   en premier ;
 - quand un profil fastchess-gui est sur la machine, s'il faut le copier : ses moteurs, ses livres, ses tournois et ses
   réglages. fastchess-gui reste tel quel et peut continuer à tourner à côté ; *Démarrer sans* n'y touche pas.
@@ -145,7 +145,7 @@ Tout peut se changer plus tard dans *Réglages* > *Vues*.
 ### Aide dans le programme
 <!-- en: help-in-the-program c08dbff5 -->
 
-- **Infobulles.** Laisse la souris sur un contrôle pour voir ce qu'il fait. L'infobulle d'un contrôle que ce guide
+- **Infobulles.** Laissez la souris sur un contrôle pour voir ce qu'il fait. L'infobulle d'un contrôle que ce guide
   explique plus en détail se termine par *F1 : en savoir plus dans le guide*.
 - **F1** ouvre ce guide dans un panneau à droite de la page, à la section de ce qui est sous la souris (une ligne de
   la configuration, une carte de la page Tournois, un onglet, une colonne du classement) ; sans rien sous la souris,
@@ -157,7 +157,7 @@ Tout peut se changer plus tard dans *Réglages* > *Vues*.
   dans le panneau) et *Ouvrir dans le navigateur* (ce guide sur GitHub, pour la version qui tourne). La recherche
   trouve chaque mot tapé, dans n'importe quel ordre, sans tenir compte de la casse ni des accents ; les titres
   viennent en premier, et les correspondances sont surlignées. Les liens vers d'autres sections s'ouvrent dans le
-  panneau, les liens vers des pages web dans le navigateur, et un bloc de code a *Copier*. Fais glisser le bord
+  panneau, les liens vers des pages web dans le navigateur, et un bloc de code a *Copier*. Faites glisser le bord
   gauche du panneau pour l'élargir ; sa largeur est gardée.
 - **Langues.** Le guide est intégré au programme, dans chaque langue de l'interface, et suit la version qui tourne ;
   rien n'est récupéré sur le réseau. Une section dont la traduction manque ou est plus ancienne que le texte anglais
@@ -234,9 +234,9 @@ et un échec (pas de réseau, GitHub injoignable) est seulement écrit dans le j
 *Signaler un problème…* (dans **Réglages**, sur la page **Journal**, dans la palette de commandes, et dans le message
 d'un échec au démarrage) ouvre un nouveau ticket sur GitHub dans le navigateur, à partir du formulaire de rapport de
 bug, déjà rempli avec la version, le système (système d'exploitation, processeur, mémoire, carte graphique et pilote)
-et les dernières lignes du journal. Relis-le avant de l'envoyer, retire ce que tu ne veux pas montrer (chemins, noms
-de moteurs) et dis ce que tu as fait, ce que tu attendais et ce qui s'est passé. Le programme n'envoie rien lui-même.
-Les idées vont au même endroit : *New issue*, *Idea*.
+et les dernières lignes du journal. Relisez-le avant de l'envoyer, retirez ce que vous ne voulez pas montrer (chemins,
+noms de moteurs) et dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Le programme n'envoie rien
+lui-même. Les idées vont au même endroit : *New issue*, *Idea*.
 
 ### Taille et position de la fenêtre
 <!-- en: window-size-and-place 892d41c4 -->
@@ -260,7 +260,7 @@ pour un pilote graphique qui échoue ou plante. Il prend plus de temps processeu
 qui bouge, comme les pendules, 15 fois par seconde plutôt que 30 tant que la souris et le clavier sont au repos),
 dessine des coins carrés, et les panneaux de l'espace de travail flottent à l'intérieur de la fenêtre principale plutôt
 que sur un autre écran. Sous Wayland (et sur macOS), l'image dessinée par le processeur passe tout de même par le pilote
-graphique ; s'il n'y en a pas, lance le programme avec `SDL_VIDEODRIVER=x11`. Quand aucune manière de dessiner ne
+graphique ; s'il n'y en a pas, lancez le programme avec `SDL_VIDEODRIVER=x11`. Quand aucune manière de dessiner ne
 fonctionne, un message le dit avant que le programme se termine.
 
 ### Apparence
@@ -278,7 +278,7 @@ ouvertures d'un livre), avec, à côté des choix, un petit échiquier qui les m
   couleur, et changer une couleur fait de l'échiquier un échiquier personnalisé à partir des couleurs qu'il avait.
   *Dernier coup* est posé sur les deux cases du dernier coup, sa transparence laissant passer la couleur de la case.
 - **Pièces** : un jeu intégré au programme (*Cburnett*, celui par défaut ; *Chessnut* ; *Celtic* ; *Fantasy* ; leurs
-  auteurs et leurs licences dans l'infobulle et dans `ATTRIBUTION.md`), ou *Ton propre dossier…* : un dossier de
+  auteurs et leurs licences dans l'infobulle et dans `ATTRIBUTION.md`), ou *Votre propre dossier…* : un dossier de
   12 images SVG nommées `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` et `bK.svg` … `bP.svg` (roi,
   dame, tour, fou, cavalier, pion, blancs puis noirs). Les images sont dessinées avec nanosvg, comme celles intégrées :
   formes simples, remplissages, contours et dégradés ; ni texte, ni filtres, ni images incorporées. Quand un fichier
@@ -392,15 +392,15 @@ licence MIT ; *Apparence* donne le lien vers elles.
 | <kbd>Entrée</kbd> | La page Entraînement | Tout réviser ; ou lancer les problèmes une fois l'un de leurs choix cliqué |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Une série de problèmes | Un indice, « Je ne sais pas », arrêter |
 | <kbd>Entrée</kbd>, <kbd>→</kbd> | Une série de problèmes | Le problème suivant, ou de nouveau après une mauvaise réponse ; la solution un coup à la fois |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Un exercice de tes erreurs | Un indice, « Je ne sais pas », arrêter |
-| <kbd>Entrée</kbd> | Un exercice de tes erreurs | L'exercice suivant, ou de nouveau après une mauvaise réponse |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Un exercice de vos erreurs | Un indice, « Je ne sais pas », arrêter |
+| <kbd>Entrée</kbd> | Un exercice de vos erreurs | L'exercice suivant, ou de nouveau après une mauvaise réponse |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Deviner les coups | La partie continue aussitôt après une note ; arrêter |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Les finales de la page Entraînement | Choisir une finale une fois l'une d'elles cliquée ; la jouer |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | Une finale contre les tables | Reprendre un coup, le bon coup, arrêter |
 | <kbd>Entrée</kbd> | Une finale contre les tables | Après une faute : la reprendre ; à la fin : recommencer, ou la suivante |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Vision de l'échiquier | Commencer, continuer ; arrêter |
 | <kbd>Entrée</kbd> | La page Jouer | Jouer une partie contre le moteur choisi |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Une partie contre un moteur | Reprendre ton dernier coup ; un indice |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Une partie contre un moteur | Reprendre votre dernier coup ; un indice |
 | <kbd>Entrée</kbd> | Une partie contre un moteur | Confirmer *Abandonner…* ; reprendre une partie gardée à la fermeture de RookStudio ; une fois terminée, faire son bilan |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La page Jouer, sur Lichess | Accepter le défi reçu, sinon chercher une partie ; retirer la recherche d'adversaire ou le défi |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Une partie sur Lichess | Envoyer le coup par correspondance en attente, confirmer *Abandonner…* ; retirer le coup en attente ou joué à l'avance |
@@ -448,10 +448,10 @@ licence MIT ; *Apparence* donne le lien vers elles.
 
 La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne en premier :
 
-- **L'arène** où tu es depuis RookStudio, en haut : son nom, ton rang et tes points, le temps restant, *Revenir à
-  l'arène* et *Pause* (Alt+P) ; un tournoi suisse que tu as rejoint, sa ronde (voir [Arènes et tournois
+- **L'arène** où vous êtes depuis RookStudio, en haut : son nom, votre rang et vos points, le temps restant, *Revenir à
+  l'arène* et *Pause* (Alt+P) ; un tournoi suisse que vous avez rejoint, sa ronde (voir [Arènes et tournois
   suisses](#arènes-et-tournois-suisses)).
-- **Reprendre là où tu en étais**, quand la vue contient l'Échiquier : la partie sur l'échiquier à son coup, sur un
+- **Reprendre là où vous en étiez**, quand la vue contient l'Échiquier : la partie sur l'échiquier à son coup, sur un
   petit échiquier, d'où elle vient (sa base et son numéro, sa place dans un filtre, ou son fichier), ses commentaires,
   et si elle a des modifications pas encore enregistrées. *Reprendre* (Entrée) y revient ; Ctrl+Tab liste les parties
   récentes.
@@ -462,11 +462,12 @@ La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne
 - **Récemment** : les parties ouvertes sur l'échiquier, un clic en rouvrant une avec ses modifications.
 - **Mes bases** : chacune avec ses parties et l'état de son arbre d'ouvertures, l'import en cours, *+ Importer…*, et
   les tournois lus sans copie (voir [Bases](#bases)).
-- **Lichess** : le compte, les parties d'un joueur avec *Synchroniser*, les nouvelles parties comptées si tu l'as
+- **Lichess** : le compte, les parties d'un joueur avec *Synchroniser*, les nouvelles parties comptées si vous l'avez
   choisi, les diffusions en direct (voir [La page Lichess](#la-page-lichess)).
 - **En cours** : une partie sur Lichess jouée depuis RookStudio (*Revenir à la partie*) et les défis reçus (voir [Sur
-  Lichess](#sur-lichess)), ton bot Lichess en ligne et sa partie (voir [Un bot Lichess](#un-bot-lichess)), tes moteurs
-  au service de l'échiquier d'analyse de lichess.org (voir [Ton moteur sur lichess.org](#ton-moteur-sur-lichessorg)),
+  Lichess](#sur-lichess)), votre bot Lichess en ligne et sa partie (voir [Un bot Lichess](#un-bot-lichess)), vos moteurs
+  au service de l'échiquier d'analyse de lichess.org (voir [Votre moteur sur
+  lichess.org](#votre-moteur-sur-lichessorg)),
   l'analyse de la partie, celle de la position, un import, l'assistant (son téléchargement, son modèle chargé, *Décharger*), une série de problèmes, une séance d'exercices, une partie à deviner, une finale ou un
   exercice de vision en cours, et ce que la révision du jour a à revoir, en un seul compte, un clic révisant le tout
   (voir [La révision du jour](#la-révision-du-jour)).
@@ -476,7 +477,7 @@ Le bouton de recherche en haut, ou Ctrl+K, trouve une commande, une partie, une 
 ## La page Tournois
 <!-- en: the-tournaments-page 24bc6c3a -->
 
-La page **Tournois** est une salle de contrôle : d'abord ce qui tourne et ce qui a besoin de toi, puis le reste.
+La page **Tournois** est une salle de contrôle : d'abord ce qui tourne et ce qui a besoin de vous, puis le reste.
 
 - **Premiers pas**, jusqu'au lancement d'un premier tournoi : les étapes du [Démarrage rapide](#démarrage-rapide)
   (ajouter des moteurs, préparer un tournoi, le lancer), chacune avec son bouton et cochée une fois faite, et *Lire le
@@ -488,7 +489,7 @@ La page **Tournois** est une salle de contrôle : d'abord ce qui tourne et ce qu
 - **Cœurs** : les threads matériels de la machine, et ceux que prennent les parties en cours, le reste libre. Une
   partie prend les `Threads` de celui de ses deux moteurs qui en a le plus, puisque les deux moteurs réfléchissent
   chacun à leur tour ; la barre montre le nom de chaque tournoi et son nombre (les moteurs de la page Échiquier, la
-  partie du bot Lichess et les requêtes de tes moteurs sur lichess.org aussi), les détails s'affichant au curseur.
+  partie du bot Lichess et les requêtes de vos moteurs sur lichess.org aussi), les détails s'affichant au curseur.
 - **À traiter**, quand quelque chose l'exige, chaque fois avec sa correction sur place : un moteur qui ne démarre pas
   (voir [Un moteur qui ne démarre pas](#un-moteur-qui-ne-démarre-pas) : *Réessayer*, *Retirer…*, *Remplacer…*,
   *Journal moteur*) ; le tournoi qu'une erreur ou un moteur a arrêté, avec ce qui l'a arrêté, *Ouvrir le moteur*,
@@ -503,12 +504,12 @@ La page **Tournois** est une salle de contrôle : d'abord ce qui tourne et ce qu
   LLR d'un SPRT avec ses bornes, puis l'Elo et le score. *Ouvrir* va à son espace de travail, *Pause* le met en pause.
   Un tournoi qui peut être repris s'affiche à la place sous *Interrompu*, avec *Reprendre*. Voir
   [Plusieurs tournois à la fois](#plusieurs-tournois-à-la-fois) pour les poids et les cœurs de chacun.
-- **Ton bot Lichess**, tant qu'il est en ligne : son moteur, sa partie en cours avec *Sur l'Échiquier*, *Sa fiche* et
+- **Votre bot Lichess**, tant qu'il est en ligne : son moteur, sa partie en cours avec *Sur l'Échiquier*, *Sa fiche* et
   *Mettre hors ligne* ; il refuse les défis *plus tard* tant que les tournois ont besoin des cœurs (voir [Un bot
   Lichess](#un-bot-lichess)).
-- **Tes moteurs sur lichess.org**, tant qu'ils servent : chacun avec son état, *La fiche du moteur* et *Arrêter le
-  service* ; ils ne prennent que les threads que les tournois laissent libres (voir [Ton moteur sur
-  lichess.org](#ton-moteur-sur-lichessorg)).
+- **Vos moteurs sur lichess.org**, tant qu'ils servent : chacun avec son état, *La fiche du moteur* et *Arrêter le
+  service* ; ils ne prennent que les threads que les tournois laissent libres (voir [Votre moteur sur
+  lichess.org](#votre-moteur-sur-lichessorg)).
 - **File d'attente** : les tournois en attente, chacun avec sa durée et l'heure à laquelle il commence, et l'heure à
   laquelle tout se termine (voir [File d'attente et relance](#file-dattente-et-relance)).
 - **Derniers terminés** : les cinq derniers tournois terminés, avec leur résultat : le score d'un match, la décision
@@ -594,7 +595,7 @@ en premier.
 - **Utilise un GPU** (sur la fiche) : un moteur à réseau qui joue sur une carte graphique, comme Lc0. Pas plus de tels
   moteurs ne jouent à la fois que les *GPU* des **Réglages**, dans un tournoi et entre tournois (voir
   [Plusieurs tournois à la fois](#plusieurs-tournois-à-la-fois)) ; à partir du prochain tournoi qu'il rejoint.
-- **Elo de référence** : le classement du moteur sur une liste à laquelle tu te fies. Un tournoi ou la liste de
+- **Elo de référence** : le classement du moteur sur une liste à laquelle vous vous fiez. Un tournoi ou la liste de
   classement peuvent être ancrés dessus, et les parties d'un tournoi le portent dans leurs balises `WhiteElo` et
   `BlackElo` (copié quand le moteur rejoint le tournoi). *Importer…* > *Une liste de classement, pour l'Elo de
   référence…* le règle pour beaucoup de moteurs à la fois (voir
@@ -681,10 +682,10 @@ disque*, chacune avec son état :
 -  **Ce qu'une nouvelle compilation a changé** : quand la nouvelle lecture diffère de la précédente, le moteur est
   marqué **Δ** et sa fiche liste les différences jusqu'à *Fermer* : son nouveau `id name` (avec *Le renommer* quand le
   moteur portait l'ancien nom) et son auteur, chaque option dont le défaut, les bornes ou les choix ont changé (avant et
-  maintenant), les options nouvelles et disparues, et ta valeur pour chacune (la valeur d'une option disparue est
+  maintenant), les options nouvelles et disparues, et votre valeur pour chacune (la valeur d'une option disparue est
   abandonnée ; celle que la nouvelle compilation n'accepte plus est en orange). Pour une option dont le défaut a changé,
-  ou dont la valeur ne convient plus, choisis *Garder ma valeur* (ou *Garder l'ancien défaut* là où tu n'en avais pas :
-  il joue comme avant) ou *Prendre le nouveau défaut* ; *Garder mes valeurs* et *Prendre les nouveaux défauts*
+  ou dont la valeur ne convient plus, choisissez *Garder ma valeur* (ou *Garder l'ancien défaut* là où vous n'en aviez
+  pas : il joue comme avant) ou *Prendre le nouveau défaut* ; *Garder mes valeurs* et *Prendre les nouveaux défauts*
   choisissent pour toutes. L'avis disparaît une fois chaque choix fait, à moins qu'il n'ait autre chose à signaler.
   Plusieurs compilations avant qu'il soit fermé font un seul avis, par rapport à la lecture d'avant la première. *En
   échec ou modifié*, dans le filtre d'état, montre aussi ces moteurs, et la palette de commandes a *Ce qui a changé*,
@@ -716,7 +717,7 @@ CSV de lignes `name,elo`. Un nom de la liste correspond au moteur de la biblioth
 dont le nom est le même aux majuscules et aux espaces près (comme pour les joueurs des fichiers PGN importés, voir
 [Classements](#classements)). L'aperçu montre l'Elo de référence de chaque moteur, ancien et nouveau, coché pour être
 appliqué, et les noms de la liste qui ne sont aucun moteur de la bibliothèque. Les noms d'une liste portent souvent
-leur compilation (`64-bit 4CPU`) : renomme les moteurs pour qu'ils correspondent si besoin.
+leur compilation (`64-bit 4CPU`) : renommez les moteurs pour qu'ils correspondent si besoin.
 
 ### Moteurs WinBoard
 <!-- en: winboard-engines ff0920db -->
@@ -731,7 +732,7 @@ envoient aucune ; positions par `setboard`, ou par le mode édition ; coups en c
 WinBoard.
 
 - Un moteur du protocole 1 sans `setboard` ni mode édition (TSCP, par exemple) ne peut partir que de la position
-  initiale : donne-lui des ouvertures sous forme de coups (un livre PGN), pas de positions (EPD).
+  initiale : donnez-lui des ouvertures sous forme de coups (un livre PGN), pas de positions (EPD).
 - Chess960 pour un moteur qui a la variante `fischerandom` : `variant fischerandom`, positions en X-FEN, roques en
   `O-O`/`O-O-O`, comme WinBoard les envoie.
 - *Scores from White's side*, parmi les options du moteur : pour les vieux moteurs qui donnent leurs scores du point
@@ -745,44 +746,45 @@ WinBoard.
 <!-- en: a-lichess-bot 5ae494c4 -->
 
 La fiche d'un moteur a une ligne **Sur Lichess, en bot** : *En faire un bot Lichess…* prépare le moteur à jouer sur
-Lichess sous un compte bot, par la Bot API de Lichess (là où les moteurs sont autorisés), en acceptant les défis que tu
-choisis pendant que RookStudio est ouvert. La ligne devient une section de la fiche, qui guide à travers les étapes
-ci-dessous.
+Lichess sous un compte bot, par la Bot API de Lichess (là où les moteurs sont autorisés), en acceptant les défis que
+vous choisissez pendant que RookStudio est ouvert. La ligne devient une section de la fiche, qui guide à travers les
+étapes ci-dessous.
 
-- **Le compte du bot** est un second compte Lichess, distinct du tien : nouveau, avec un nom à lui, et sans aucune
+- **Le compte du bot** est un second compte Lichess, distinct du vôtre : nouveau, avec un nom à lui, et sans aucune
   partie jouée. RookStudio ne crée pas de comptes : *Créer le compte sur lichess.org* ouvre la page de Lichess.
   *Associer le compte du bot…* ouvre la page de Lichess qui demande une permission, *jouer en tant que bot*
-  (`bot:play`) : connecte-toi là avec le compte du bot, pas le tien (une fenêtre privée du navigateur évite de te
+  (`bot:play`) : connectez-vous là avec le compte du bot, pas le vôtre (une fenêtre privée du navigateur évite de vous
   déconnecter). Ou colle un jeton du compte du bot créé sur lichess.org (*Créer un jeton sur lichess.org* ouvre la page
-  avec cette permission cochée) et *Le vérifier*. Ton propre compte reste associé à part, pour le reste de RookStudio ;
-  le bot a son propre jeton, gardé dans le `lichess-bot.json` du profil, lisible par toi seul.
+  avec cette permission cochée) et *Le vérifier*. Votre propre compte reste associé à part, pour le reste de
+  RookStudio ; le bot a son propre jeton, gardé dans le `lichess-bot.json` du profil, lisible par vous seul.
 - **Les vérifications**, avant que rien qui modifie le compte ne soit demandé : son nom et sa date de création, les
-  parties qu'il a jouées (aucune), s'il est déjà un bot (il sert alors tel quel), et qu'il n'est pas ton propre compte
-  associé. Ton propre compte n'est jamais gardé (le jeton que RookStudio a obtenu pour lui est aussitôt révoqué) ; un
+  parties qu'il a jouées (aucune), s'il est déjà un bot (il sert alors tel quel), et qu'il n'est pas votre propre compte
+  associé. Votre propre compte n'est jamais gardé (le jeton que RookStudio a obtenu pour lui est aussitôt révoqué) ; un
   compte fermé, ou un jeton sans la permission, non plus. Un compte qui a joué est refusé, comme Lichess le ferait :
-  crée un nouveau compte, n'y joue rien, puis associe-le (*Associer un autre compte…*, *Dissocier celui-ci*).
+  créez un nouveau compte, n'y jouez rien, puis associez-le (*Associer un autre compte…*, *Dissocier celui-ci*).
 - **En faire un bot…** est irréversible : le compte ne joue plus jamais comme une personne, Lichess le marque BOT, et il
   ne joue que des défis (pas de salon, pas de tournois sauf les arènes ouvertes aux bots). L'étape le dit et demande le
   nom du compte : *En faire un bot* s'allume dès que le nom tapé est le sien (Échap annule). Ce qui quitte la machine :
   cette demande, avec le jeton du bot. Un refus est dit avec les mots de Lichess ; sans réponse, rien n'a changé :
-  réessaie.
+  réessayez.
 - **Les défis qu'il accepte**, sur la fiche : les cadences (bullet, blitz, rapide, classique, correspondance ; jamais
   l'UltraBullet, que Lichess ne laisse pas jouer aux bots), les parties classées ou seulement amicales, les personnes et
   les bots, une fourchette de classement pour l'auteur du défi (0 : sans limite), le Chess960 quand le moteur le connaît
   (`UCI_Chess960`), une partie à la fois. Au départ : amicales seulement, blitz et rapide, puisque Lichess demande aux
-  bots de jouer en amical pendant qu'on les essaie ; élargis-les ensuite. Un défi classé venant de ton propre compte est
-  refusé (Lichess interdit les parties classées entre les comptes d'une même personne) ; un défi amical est joué. Les
-  autres défis sont refusés poliment, avec la raison que Lichess montre à l'auteur du défi : *trop rapide*, *trop lent*,
-  *pas cette cadence*, *amicales seulement*, *échecs standard seulement*, *pas cette variante*, *pas de bots*, *bots
-  seulement*, ou *plus tard* pendant qu'il joue, qu'il passe hors ligne, ou qu'un tournoi a besoin des cœurs.
+  bots de jouer en amical pendant qu'on les essaie ; élargissez-les ensuite. Un défi classé venant de votre propre
+  compte est refusé (Lichess interdit les parties classées entre les comptes d'une même personne) ; un défi amical est
+  joué. Les autres défis sont refusés poliment, avec la raison que Lichess montre à l'auteur du défi : *trop rapide*,
+  *trop lent*, *pas cette cadence*, *amicales seulement*, *échecs standard seulement*, *pas cette variante*, *pas de
+  bots*, *bots seulement*, ou *plus tard* pendant qu'il joue, qu'il passe hors ligne, ou qu'un tournoi a besoin des
+  cœurs.
 - **Son jeu** : le moteur avec ses options de la bibliothèque (ses `Threads` et son `Hash` comptés dans le budget de
-  cœurs de la machine pendant qu'il joue), un livre Polyglot de ta bibliothèque joué tant qu'il a un coup, les tables des
+  cœurs de la machine pendant qu'il joue), un livre Polyglot de votre bibliothèque joué tant qu'il a un coup, les tables des
   tournois (`SyzygyPath`, pour un moteur qui a l'option et pas de chemin à lui), et pas de réflexion pendant le temps de
   l'adversaire. Sa pendule vient de Lichess à chaque coup, moins une marge pour le réseau (un dixième de son temps
   restant, de 0,2 à 1 seconde) ; avant que les deux camps aient joué, il joue dans le temps que Lichess donne pour le
   premier coup ; par correspondance, il réfléchit 15 secondes par coup. Il accepte une nulle proposée quand le moteur est nettement moins
   bien, ou pas mieux tard dans la partie, refuse une reprise de coup, et revendique la victoire quand son adversaire est
-  parti assez longtemps. Ses mots, dits dans la discussion des joueurs au début et à la fin, sont à toi de choisir
+  parti assez longtemps. Ses mots, dits dans la discussion des joueurs au début et à la fin, sont à vous de choisir
   (vides : rien n'est dit). Un moteur qui ne peut pas démarrer ou qui s'arrête abandonne la partie (l'annule avant que
   les deux camps aient joué), et la fiche dit pourquoi.
 - **Mettre en ligne** (Entrée) ouvre le flux d'événements propre au bot (Lichess en garde un par jeton) : les défis
@@ -804,23 +806,23 @@ ci-dessous.
   cœurs que prendrait le moteur du bot. Une partie du bot déjà en cours quand un tournoi commence va jusqu'à sa fin, les
   threads de son moteur comptés dans le budget de cœurs comme le sont ceux des moteurs de la page Échiquier ; aucun
   nouveau défi n'est pris pendant ce temps.
-- **Fair-play** : les parties du bot ne sont pas les tiennes, et elles ne verrouillent pas tes aides. Pendant ta propre
-  partie en direct sur Lichess, la recherche du bot n'est montrée ni sur sa carte ni sur l'Échiquier (la carte dit
-  pourquoi) ; ses parties continuent.
+- **Fair-play** : les parties du bot ne sont pas les vôtres, et elles ne verrouillent pas vos aides. Pendant votre
+  propre partie en direct sur Lichess, la recherche du bot n'est montrée ni sur sa carte ni sur l'Échiquier (la carte
+  dit pourquoi) ; ses parties continuent.
 - **Dissocier le bot…** (un second clic) révoque son jeton chez Lichess et le supprime ici ; le compte reste un bot.
 - Ce qui quitte la machine : les coups du moteur, ses mots dans la discussion, ses réponses aux défis, avec le jeton du
-  bot ; rien de ton compte. Son profil (nom, description) se règle sur lichess.org. Ses choix et ses dernières parties
+  bot ; rien de votre compte. Son profil (nom, description) se règle sur lichess.org. Ses choix et ses dernières parties
   sont gardés dans le `bot/bot.json` du profil.
 
 La palette de commandes a *Mettre le bot Lichess en ligne*, *Mettre le bot Lichess hors ligne*, *La partie du bot
 Lichess sur l'Échiquier* et *La fiche du bot Lichess*, et sur la page Moteurs *Faire de … un bot Lichess…*.
 
-### Ton moteur sur lichess.org
+### Votre moteur sur lichess.org
 <!-- en: your-engine-on-lichessorg 6bee0124 -->
 
 La fiche d'un moteur a une ligne **Sur lichess.org, pour l'analyse** : *Proposer à Lichess…* propose le moteur à
-l'échiquier d'analyse de lichess.org, par l'API des moteurs externes de Lichess. Il calcule ici, sur ta machine, et ses
-lignes s'affichent là-bas, pour ton compte seulement, dans le menu des moteurs de l'échiquier d'analyse, tant que
+l'échiquier d'analyse de lichess.org, par l'API des moteurs externes de Lichess. Il calcule ici, sur votre machine, et
+ses lignes s'affichent là-bas, pour votre compte seulement, dans le menu des moteurs de l'échiquier d'analyse, tant que
 RookStudio est ouvert. L'API de Lichess pour cela est encore en alpha.
 
 - **Ce sous quoi il est proposé** : son nom chez Lichess (3 à 200 caractères ; *Gaia 4.4.4 (RookStudio)* par défaut),
@@ -829,29 +831,29 @@ RookStudio est ouvert. L'API de Lichess pour cela est encore en alpha.
   plus. Lichess fait tourner un tel moteur en mode Chess960 (`UCI_Chess960`) pour toutes les parties : un moteur qui ne
   l'a pas ne peut pas être proposé, et sa ligne le dit à la place de *Proposer à Lichess…*.
 - **La première fois**, Lichess demande deux permissions de plus, `engine:read` et `engine:write` (pour enregistrer un
-  moteur pour ton compte, le lire, le retirer) : *Autoriser sur Lichess…* (Entrée) ouvre la page de Lichess ; ton
+  moteur pour votre compte, le lire, le retirer) : *Autoriser sur Lichess…* (Entrée) ouvre la page de Lichess ; votre
   compte reste associé, et le jeton qu'elle remplace est révoqué. Sans compte associé, la fiche le dit, avec *Associer
   le compte…*.
-- **Ensuite, sans rien demander de plus**, RookStudio enregistre le moteur sur ton compte (une requête, avec ton jeton)
-  et un secret tiré ici, que Lichess ne montre plus jamais ; RookStudio le garde dans le `lichess-engines.json` du
-  profil, lisible par toi seul, et ne le montre ni ne le journalise jamais. Il attend ensuite du travail sur
-  engine.lichess.ovh avec ce seul secret, sans ton jeton : une longue attente, renouvelée tant que le service tourne.
-  Quand ton échiquier d'analyse le demande, une requête arrive avec la position (une position de départ et des coups),
+- **Ensuite, sans rien demander de plus**, RookStudio enregistre le moteur sur votre compte (une requête, avec votre
+  jeton) et un secret tiré ici, que Lichess ne montre plus jamais ; RookStudio le garde dans le `lichess-engines.json`
+  du profil, lisible par vous seul, et ne le montre ni ne le journalise jamais. Il attend ensuite du travail sur
+  engine.lichess.ovh avec ce seul secret, sans votre jeton : une longue attente, renouvelée tant que le service tourne.
+  Quand votre échiquier d'analyse le demande, une requête arrive avec la position (une position de départ et des coups),
   les threads, la mémoire, 1 à 5 lignes et un temps, une profondeur ou des nœuds : le moteur est réglé (le mode
   Chess960, `UCI_AnalyseMode` quand il l'a, ses options de la bibliothèque), et ses lignes (profondeur, multipv, score,
-  nœuds, temps, pv) partent vers Lichess à mesure qu'il les trouve, puis son meilleur coup. Quand tu passes à autre
+  nœuds, temps, pv) partent vers Lichess à mesure qu'il les trouve, puis son meilleur coup. Quand vous passez à autre
   chose, Lichess ferme la requête, et le moteur s'arrête.
 - **En service**, la fiche montre la requête en cours (ses lignes, threads, mémoire, profondeur et vitesse), les
   requêtes et les minutes d'analyse du jour, la position demandée avec le meilleur coup du moteur, *Ouvrir l'échiquier
-  d'analyse de Lichess* et **Arrêter le service**. La page Lichess liste les moteurs proposés (*Tes moteurs sur
+  d'analyse de Lichess* et **Arrêter le service**. La page Lichess liste les moteurs proposés (*Vos moteurs sur
   lichess.org*) ; la page Accueil (sous *En cours*) et la page Tournois montrent ceux en service, et la barre des cœurs
   leurs threads.
 - **Le tournoi d'abord** : le service ne prend que les threads que laissent libres les tournois qui jouent sur sa
   machine (les cœurs des Réglages), la partie du bot Lichess passant d'abord aussi (voir [Un bot
   Lichess](#un-bot-lichess)) ; s'il n'en reste aucun, il se met en pause et le dit, les requêtes de Lichess attendant.
   Une requête en cours quand un tournoi a besoin de ses threads s'arrête là.
-- **Fair-play** : pendant ta propre partie en direct sur Lichess, le service se met en pause jusqu'à la fin de la
-  partie (les requêtes restent sans réponse), puis reprend de lui-même. Les positions de tes parties par
+- **Fair-play** : pendant votre propre partie en direct sur Lichess, le service se met en pause jusqu'à la fin de la
+  partie (les requêtes restent sans réponse), puis reprend de lui-même. Les positions de vos parties par
   correspondance ne sont jamais analysées : une requête sur l'une d'elles, sur une ligne qui y passe ou un coup avant
   elle (comparée par les pièces et le camp au trait, comme le fait le verrou du [Fair-play](#fair-play)) reçoit une
   réponse vide. Lichess lui-même ne propose un moteur externe que sur ses pages d'analyse, jamais pendant une partie.
@@ -865,9 +867,9 @@ RookStudio est ouvert. L'API de Lichess pour cela est encore en alpha.
   de Lichess que RookStudio ne lit pas (l'API est en alpha) l'arrête plutôt que de répondre faux, et le dit, avec *Voir
   si une version de RookStudio la suit* ; hors ligne, le service attend le réseau et reprend de lui-même (après trop
   de requêtes, la minute de Lichess).
-- Ce qui quitte la machine : à l'enregistrement, le nom, les limites et le secret, avec ton jeton ; puis les lignes du
-  moteur pour les positions qu'envoie Lichess. Ces positions viennent de ton propre navigateur, via Lichess, qui voit
-  les lignes. Rien d'autre de ta machine.
+- Ce qui quitte la machine : à l'enregistrement, le nom, les limites et le secret, avec votre jeton ; puis les lignes du
+  moteur pour les positions qu'envoie Lichess. Ces positions viennent de votre propre navigateur, via Lichess, qui voit
+  les lignes. Rien d'autre de votre machine.
 
 La palette de commandes a *Proposer … à lichess.org…* sur la page Moteurs, *Arrêter le service de … sur lichess.org*
 et *Reprendre le service de … sur lichess.org*.
@@ -1203,7 +1205,7 @@ interrogées pendant qu'un tournoi y joue.
 <!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Jouer une partie…** joue une partie depuis la position de l'échiquier entre deux moteurs de la bibliothèque, ou entre
-toi et l'un d'eux (voir *Humain* plus bas) (*Blancs* et *Noirs*, `<->` les échange avec leurs pendules), avec une
+vous et l'un d'eux (voir *Humain* plus bas) (*Blancs* et *Noirs*, `<->` les échange avec leurs pendules), avec une
 pendule pour chacun (des minutes et un incrément en secondes ; *La même pour les deux*, ou une chacun pour un handicap
 de temps), et, si c'est coché, une seconde partie avec les couleurs inversées. Les moteurs sont lancés avec les valeurs
 d'options de la bibliothèque, un moteur WinBoard par l'adaptateur. L'échiquier suit la partie au fil du jeu (revenir en
@@ -1229,21 +1231,21 @@ joués sur l'échiquier ou lus dans un PGN), **Un tournoi de ses N coups…** do
 chaque candidat est joué aussi souvent que les autres, et l'onglet *Ouvertures* du tournoi donne les résultats de
 chacun. La palette de commandes propose les deux.
 
-**Humain**, en tête des listes *Blancs* et *Noirs*, c'est toi : tu joues ce camp toi-même ; tes coups se jouent sur le
-plateau à la souris, sur le plateau à plat comme sur le plateau 3D (un pion qui atteint la dernière rangée demande sa
-pièce). Le plateau se retourne pour mettre ton camp en bas à chaque partie (*Retourner* le tourne toujours), ne prend
-tes pièces qu'à ton tour (la carte affiche *À toi de jouer*), et un clic pendant que tu regardes un coup précédent le
-ramène à la partie. Ta pendule tourne comme celle d'un moteur, perte au temps comprise : donne-toi plus de temps qu'au
-moteur en décochant *La même pour les deux*. Pendant que tu joues, ce que pense le moteur est gardé de côté (son score,
-sa profondeur et sa ligne, donc aussi la barre d'évaluation et la courbe du graphe) ; la partie terminée les a, prête
-pour *Analyser la partie*. *Abandonner la partie* la termine à tout moment, gagnée par le moteur ; avec une seconde
-partie, celle-ci suit, ta couleur inversée. Tes parties sont enregistrées sous ton nom de session, et seul le moteur
-compte dans le budget de cœurs. On ne peut pas reprendre un coup, et le moteur joue à pleine force sauf si sa fiche en
-règle une plus faible (`UCI_LimitStrength` et `UCI_Elo`, ou `Skill Level`, s'il les a).
+**Humain**, en tête des listes *Blancs* et *Noirs*, c'est vous : vous jouez ce camp vous-même ; vos coups se jouent sur
+le plateau à la souris, sur le plateau à plat comme sur le plateau 3D (un pion qui atteint la dernière rangée demande sa
+pièce). Le plateau se retourne pour mettre votre camp en bas à chaque partie (*Retourner* le tourne toujours), ne prend
+vos pièces qu'à votre tour (la carte affiche *À vous de jouer*), et un clic pendant que vous regardez un coup précédent
+le ramenez à la partie. Votre pendule tourne comme celle d'un moteur, perte au temps comprise : donnez-vous plus de
+temps qu'au moteur en décochant *La même pour les deux*. Pendant que vous jouez, ce que pense le moteur est gardé de
+côté (son score, sa profondeur et sa ligne, donc aussi la barre d'évaluation et la courbe du graphe) ; la partie
+terminée les a, prête pour *Analyser la partie*. *Abandonner la partie* la termine à tout moment, gagnée par le moteur ;
+avec une seconde partie, celle-ci suit, votre couleur inversée. Vos parties sont enregistrées sous votre nom de session,
+et seul le moteur compte dans le budget de cœurs. On ne peut pas reprendre un coup, et le moteur joue à pleine force
+sauf si sa fiche en règle une plus faible (`UCI_LimitStrength` et `UCI_Elo`, ou `Skill Level`, s'il les a).
 
-Dans une vue pour l'étude, la carte mène aussi à la page Jouer : une partie à toi contre un moteur à la force que tu
-choisis, avec ses ouvertures, un handicap, des reprises et des indices, ses aides masquées jusqu'à la fin (voir [La page
-Jouer](#la-page-jouer)).
+Dans une vue pour l'étude, la carte mène aussi à la page Jouer : une partie à vous contre un moteur à la force que vous
+choisissez, avec ses ouvertures, un handicap, des reprises et des indices, ses aides masquées jusqu'à la fin (voir [La
+page Jouer](#la-page-jouer)).
 
 ### L'Échiquier d'étude
 <!-- en: the-study-board 165eb3bd -->
@@ -1256,9 +1258,9 @@ Alt+6 :
   commentaires, symboles et variantes, écrits sur place (voir [Notation](#notation)) ; le tableau des coups et le bilan
   sont dans des onglets à eux (voir [Le bilan d'une partie](#le-bilan-dune-partie)) ;
 - **Analyse** : jusqu'à quatre moteurs côte à côte (voir [Plusieurs moteurs côte à
-  côte](#plusieurs-moteurs-côte-à-côte)), et le cloud et les tables de finales de Lichess quand tu les as choisis (voir
-  [En ligne pour l'analyse](#en-ligne-pour-lanalyse)), avec le graphe de la partie ;
-- **Arbre** : les coups joués depuis la position dans tes bases, tes livres et sur Lichess (voir
+  côte](#plusieurs-moteurs-côte-à-côte)), et le cloud et les tables de finales de Lichess quand vous les avez choisis
+  (voir [En ligne pour l'analyse](#en-ligne-pour-lanalyse)), avec le graphe de la partie ;
+- **Arbre** : les coups joués depuis la position dans vos bases, vos livres et sur Lichess (voir
   [L'onglet Arbre](#longlet-arbre)) ;
 - **Références** : les parties les plus fortes de la position (voir [Parties de référence](#parties-de-référence)) ;
 - **Questions** : l'assistant (voir [Questions](#questions)) ;
@@ -1281,7 +1283,7 @@ allemand. Une lettre à deux sens propose les deux : en français, en espagnol, 
 d'abord les coups du roi, puis ceux de la tour, marqués *tour (en anglais)* ; en russe, К donne les coups du cavalier
 et ceux du roi, Кр ceux du roi seulement. Les cases où vont les coups proposés sont pointées sur l'échiquier, la flèche
 du premier dessinée : ↑ et ↓ en choisissent un autre, Entrée joue celui choisi, un clic joue n'importe lequel, et
-`0-0` est aussi le roque. Le même champ prend les coups des exercices de la page Entraînement (les problèmes, tes
+`0-0` est aussi le roque. Le même champ prend les coups des exercices de la page Entraînement (les problèmes, vos
 erreurs, deviner les coups, les finales) et des parties de la page Jouer. L'interface écrit les coups dans les mêmes
 lettres (la notation quand *Figurines dans la notation* est désactivé, les lignes des moteurs, le bilan) ; le PGN
 garde le SAN anglais, comme le lit tout programme, et les commentaires de l'assistant gardent les lettres de leur
@@ -1324,7 +1326,7 @@ analyse par le nouveau premier moteur, cette analyse juge les coups et dessine l
 ligne fine de sa couleur (*analyse en direct*), celles du premier moteur en courbe tant que la partie n'a pas
 d'analyse.
 
-Pendant qu'une de tes parties se joue sur Lichess, tous les moteurs s'arrêtent aussitôt, et l'Échiquier d'étude ne
+Pendant qu'une de vos parties se joue sur Lichess, tous les moteurs s'arrêtent aussitôt, et l'Échiquier d'étude ne
 montre aucune de leurs flèches (voir [Fair-play](#fair-play)). *Décharger les moteurs de l'analyse*, dans le menu d'un
 moteur ou dans la palette de commandes, termine leurs processus. Chaque geste de l'onglet est dans la palette de
 commandes (Ctrl+K) : un moteur ajouté, mis en premier ou retiré, ses réglages, les threads de l'analyse.
@@ -1336,7 +1338,7 @@ Sous les moteurs, *Contre un humain de 1500, rapide* (le niveau et la vitesse ga
 coup pratique : parmi les coups que le premier moteur place à moins de 0,3 pion de son meilleur (ou, une fois que les
 tables connaissent la position, ceux qui gardent leur verdict), celui qui marque le plus contre un joueur de ce niveau,
 dans les parties de ce niveau. Avec un compte Lichess associé, les parties sont celles de l'explorateur de Lichess au
-groupe de classement et à la vitesse du niveau (*Lichess 1400–1600, rapide*) ; sans compte, celles de tes bases dont le
+groupe de classement et à la vitesse du niveau (*Lichess 1400–1600, rapide*) ; sans compte, celles de vos bases dont le
 classement moyen des joueurs est dans la tranche du niveau, quelle que soit leur vitesse. Le score d'un coup compte à
 partir de 200 parties au niveau ; hors des parties connues, le coup pratique est celui qui laisse à l'adversaire le
 moins de bonnes réponses, selon le moteur : un moteur à part, sur un thread, cherche les réponses de chaque candidat,
@@ -1349,7 +1351,7 @@ pratique : 4.Cg5 — à 0.13 du meilleur coup du moteur, et 58 % attendus à ce 
 elle continue avec la réponse la plus jouée au niveau le long de la ligne et ce qui la punit, la réponse du moteur :
 *Après 4…d5 5.exd5, la réponse la plus jouée à 1500 est 5…Cxd5? (46 % pour les Noirs), que 6.Cxf7 punit.* Les coups
 pratiques demandent l'analyse en cours (Alt+A). Ce qui quitte la machine : avec un compte associé, la position et le
-niveau, vers l'explorateur de Lichess ; sans compte, rien. Verrouillé avec l'onglet Analyse pendant qu'une de tes
+niveau, vers l'explorateur de Lichess ; sans compte, rien. Verrouillé avec l'onglet Analyse pendant qu'une de vos
 parties se joue sur Lichess.
 
 ### Notation
@@ -1371,9 +1373,9 @@ La notation s'écrit sur place, sans boîte de dialogue :
   **Ctrl+Y** la rétablit ; une ligne sous la notation dit ce qui a été fait et comment l'annuler.
 
 *Figurines dans la notation* (*Réglages* > *Apparence*) montre les pièces en figurines. Les commentaires de
-l'assistant s'affichent à part des tiens, en gris bleu et en italique, après une bulle, ou dans un encadré sous son nom
+l'assistant s'affichent à part des vôtres, en gris bleu et en italique, après une bulle, ou dans un encadré sous son nom
 après un commentaire qui était déjà là (voir [Les commentaires de l'assistant](#les-commentaires-de-lassistant)).
-Quand tes études de théorie commentent la position affichée, *Théorie · 3* au-dessus des coups mène à leurs notes dans
+Quand vos études de théorie commentent la position affichée, *Théorie · 3* au-dessus des coups mène à leurs notes dans
 l'onglet Arbre (voir [Études de théorie](#études-de-théorie)).
 
 **La partie d'un tournoi**, dans l'un ou l'autre style de son PGN (le `{+0.35/18 1.234s, n=…}` de fastchess ou les
@@ -1414,7 +1416,7 @@ champ sa valeur.
 
 Ctrl+S enregistre la partie là où elle doit aller : une partie ouverte depuis une base y retourne, sous son numéro ;
 une partie d'un fichier PGN retourne dans le fichier, à sa place (le fichier est réécrit aussitôt, ses autres parties
-telles quelles). Toute autre partie ouvre un menu sous *Enregistrer*, où Entrée prend la première ligne : l'une de tes
+telles quelles). Toute autre partie ouvre un menu sous *Enregistrer*, où Entrée prend la première ligne : l'une de vos
 bases (celle de la dernière fois en premier), un nouveau fichier PGN, ou la fin d'un fichier PGN. Ctrl+Maj+S
 enregistre une copie de n'importe quelle partie ailleurs. Une partie sans joueurs ouvre d'abord ses en-têtes.
 
@@ -1430,11 +1432,11 @@ va dans l'adresse, rien d'autre. *Partager la partie* l'importe sur Lichess sans
 quiconque a l'adresse voit la partie, les noms de ses joueurs aussi. *Faire jouer la position*, avec une cadence (de
 3+2 à 30+20, ou des jours par coup), crée un défi ouvert depuis la position : un lien pour chaque camp, à envoyer à son
 joueur ; une telle partie n'est pas classée. *Mettre la partie en favori sur Lichess*, pour une partie qui en vient,
-la met dans tes favoris : l'action envoie l'identifiant de la partie avec ton jeton, et demande une fois à Lichess la
-permission de modifier tes préférences. *Vers une étude Lichess…* envoie la partie dans une de tes études ou dans une
-nouvelle (voir [Tes études Lichess](#tes-études-lichess)).
+la met dans vos favoris : l'action envoie l'identifiant de la partie avec votre jeton, et demande une fois à Lichess la
+permission de modifier vos préférences. *Vers une étude Lichess…* envoie la partie dans une de vos études ou dans une
+nouvelle (voir [Vos études Lichess](#vos-études-lichess)).
 
-Pendant que tu joues une partie sur Lichess, aucune de ces actions ne touche à sa ligne : une position sur le chemin
+Pendant que vous jouez une partie sur Lichess, aucune de ces actions ne touche à sa ligne : une position sur le chemin
 de sa position, ou la partie qui passe par elle, ne quitte pas la machine (voir [Fair-play](#fair-play)). Le reste
 demeure possible.
 
@@ -1444,7 +1446,7 @@ demeure possible.
 Ctrl+Tab montre les parties récentes, celle de l'échiquier en premier (douze au plus) : Ctrl+Tab de nouveau descend
 dans la liste, Ctrl+Maj+Tab remonte, et relâcher Ctrl ouvre la partie choisie, avec sa liste, son fichier, ses
 modifications et son historique d'annulation. Une partie dont les modifications ne sont pas enregistrées est gardée
-telle quelle jusqu'à ce que tu y reviennes. *Récentes*, sur le bandeau, les liste aussi : un clic en ouvre une, et le
+telle quelle jusqu'à ce que vous y reveniez. *Récentes*, sur le bandeau, les liste aussi : un clic en ouvre une, et le
 bouton droit sur une partie modifiée abandonne ses modifications (Ctrl+Y les rétablit).
 
 Une partie ouverte depuis la liste d'une base y garde sa place : Ctrl+← et Ctrl+→ ouvrent la partie précédente et la
@@ -1457,26 +1459,26 @@ L'onglet Arbre donne les coups joués depuis la position affichée : leurs parti
 des nulles et des victoires des Noirs, le score, l'Elo moyen, la performance du camp au trait (d'après la table de la
 FIDE) et la dernière année où le coup a été joué. Ses sources sont des boutons au-dessus des coups :
 
-- **Mes bases** : tes bases additionnées, coup par coup (le bouton droit choisit lesquelles ; la part de chacune
+- **Mes bases** : vos bases additionnées, coup par coup (le bouton droit choisit lesquelles ; la part de chacune
   s'affiche au curseur sur les parties) ;
 - chaque base dont l'arbre d'ouvertures est construit, et chaque livre Polyglot de la bibliothèque ;
-- **Maîtres (Lichess)**, **Lichess** (le bouton droit choisit ses cadences et ses classements) et le joueur dont tu as
-  importé les parties : l'explorateur d'ouvertures de Lichess, qui demande un compte associé (voir [Associer ton
-  compte](#associer-ton-compte)).
+- **Maîtres (Lichess)**, **Lichess** (le bouton droit choisit ses cadences et ses classements) et le joueur dont vous
+  avez importé les parties : l'explorateur d'ouvertures de Lichess, qui demande un compte associé (voir [Associer votre
+  compte](#associer-votre-compte)).
 
 Le coup sous la souris, ou choisi avec ↑ ↓, s'affiche en flèche bleue sur l'échiquier ; un clic ou Entrée le joue, et
 `*` ou son étoile le marque dans le répertoire actif (voir [La page Ouvertures](#la-page-ouvertures)). Quand la ligne
 de la partie quitte la base, l'onglet dit à quel coup, et si ce coup est une **nouveauté**, ce que confirme une
 recherche de position (*Voir la dernière position connue*). L'arbre d'une base est construit après chaque import, et
 de nouveau en arrière-plan après qu'une partie y a été enregistrée, sa progression affichée avec *Annuler*. Les notes
-de tes études de théorie accompagnent les coups, quelle que soit la source : une colonne *Théorie*, et *Ce que disent
-tes études* sous les coups (voir [Études de théorie](#études-de-théorie)). *Rapport sur cette position*, à droite des
+de vos études de théorie accompagnent les coups, quelle que soit la source : une colonne *Théorie*, et *Ce que disent
+vos études* sous les coups (voir [Études de théorie](#études-de-théorie)). *Rapport sur cette position*, à droite des
 parties, ouvre son rapport d'ouverture (voir [Le rapport d'ouverture](#le-rapport-douverture)).
 
 ### Parties de référence
 <!-- en: reference-games c45f1d18 -->
 
-L'onglet Références cherche les parties les plus fortes de la position dans tes bases, en arrière-plan : les plus
+L'onglet Références cherche les parties les plus fortes de la position dans vos bases, en arrière-plan : les plus
 fortes d'abord (selon le classement moyen des joueurs), puis les plus récentes ; un clic en ouvre une. Tôt dans
 l'ouverture, trop de parties atteignent la position pour chercher les plus fortes : l'onglet Arbre en dit plus.
 *Toutes les parties de la position dans « … »* les liste dans la base.
@@ -1498,15 +1500,15 @@ depuis la position, l'assistant dit ce qu'a fait son coup, instruit par les tabl
 tables donnent le mat aux Noirs en 19 coups. 52.g5 gardait la nulle théorique (tables à 7 pièces).*), écrit d'après
 leurs seuls verdicts : il ne le dit que quand elles le disent.
 
-Tes tables sur le disque répondent d'abord (Syzygy, celles qu'utilisent l'adjudication des tournois et les finales de
+Vos tables sur le disque répondent d'abord (Syzygy, celles qu'utilisent l'adjudication des tournois et les finales de
 la page Entraînement : leur verdict et les coups jusqu'à une prise ou un coup de pion, pas de distance au mat) ; celles
 de Lichess répondent pour les positions qui leur manquent, une fois autorisées. La première fois, l'onglet demande :
 pour cette position, toujours, ou pas maintenant (*Toujours* peut être changé sur la page Lichess, sous *En ligne pour
 l'analyse*). Seul le FEN de la position part vers tablebase.lichess.ovh, sans compte, une requête à la fois : la
-position que tu regardes, et les lignes principales de ses coups, celles qui gâchent le résultat d'abord et les autres
-quand elles sont survolées. Chaque réponse est gardée dans ton profil et n'est jamais redemandée. L'onglet Analyse garde
-le verdict et sa distance, avec un lien vers cet onglet. L'onglet est verrouillé pendant qu'une de tes parties se joue
-sur Lichess, comme l'onglet Analyse, et masqué pendant une partie contre un moteur jusqu'à sa fin.
+position que vous regardez, et les lignes principales de ses coups, celles qui gâchent le résultat d'abord et les autres
+quand elles sont survolées. Chaque réponse est gardée dans votre profil et n'est jamais redemandée. L'onglet Analyse
+garde le verdict et sa distance, avec un lien vers cet onglet. L'onglet est verrouillé pendant qu'une de vos parties se
+joue sur Lichess, comme l'onglet Analyse, et masqué pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Plus loin avec l'explorateur
 <!-- en: the-explorer-more 1471aca0 -->
@@ -1519,12 +1521,12 @@ Avec la source *Lichess* (tous ses joueurs), *Chaque coup mois par mois* demande
 combien de parties l'ont joué mois par mois : une ligne de ses deux dernières années dans la colonne *Par mois*, verte
 quand il est plus joué ces derniers temps, rouge quand il l'est moins ; sous la souris, ses parties des six derniers
 mois contre celles des six mois d'avant. Le résumé dit la même chose de la position. Cela coûte une requête par coup,
-aussi l'option reste-t-elle désactivée tant que tu ne la demandes pas ; l'explorateur des maîtres n'a pas de mois.
+aussi l'option reste-t-elle désactivée tant que vous ne la demandez pas ; l'explorateur des maîtres n'a pas de mois.
 
 ### Le rapport d'ouverture
 <!-- en: the-opening-report 4d6f6a24 -->
 
-Le **rapport d'ouverture** d'une position rassemble ce que tes bases en savent. Il s'ouvre depuis *Rapport sur cette
+Le **rapport d'ouverture** d'une position rassemble ce que vos bases en savent. Il s'ouvre depuis *Rapport sur cette
 position* de l'onglet Arbre, depuis une ligne de la page Ouvertures (le bouton droit sur une lacune : *Rapport
 d'ouverture*) et depuis Ctrl+K, *Rapport d'ouverture* ; il s'affiche à la place de la page Échiquier, Échap revenant à
 la position. Il est refait à chaque ouverture, en arrière-plan à basse priorité, section par section avec sa
@@ -1532,7 +1534,7 @@ progression et *Annuler* : une fraction de seconde pour la plupart des positions
 de millions de parties.
 
 En haut : la position, son ouverture (les ouvertures nommées de Lichess) et les coups qui y mènent ; puis ses sources,
-celles de l'onglet Arbre : tes bases dont l'arbre d'ouvertures est construit (celles qu'additionne *Mes bases*), avec
+celles de l'onglet Arbre : vos bases dont l'arbre d'ouvertures est construit (celles qu'additionne *Mes bases*), avec
 leurs parties ; **Maîtres (Lichess)** et **Lichess** avec les vitesses et les classements de l'onglet Arbre, cochées
 quand l'onglet Arbre les montre, ou d'un clic (elles demandent la position à l'explorateur de Lichess, comme le fait
 l'onglet Arbre, et demandent un compte associé) ; et d'où viennent les évaluations. *Au répertoire* ajoute la première
@@ -1560,20 +1562,20 @@ l'une à l'autre) :
   moyenne, et la première partie d'une nouveauté répétée depuis, chacune avec sa raison et le plan qu'elle joue ;
   *Ouvrir* la montre sur la page Échiquier à la position (*Revenir au rapport* y ramène) ;
 - **Nouveautés** : le long des lignes principales, les coups joués pour la première fois dans les cinq dernières années
-  de tes bases et répétés depuis, avec leur première année, combien de fois ils ont été répétés et leur score ; et ta
-  propre partie qui a quitté tes bases là (tes noms sont ceux de *Réglages › Tes noms*). La première année d'un coup
+  de vos bases et répétés depuis, avec leur première année, combien de fois ils ont été répétés et leur score ; et votre
+  propre partie qui a quitté vos bases là (vos noms sont ceux de *Réglages › Vos noms*). La première année d'un coup
   vient des arbres, qui contiennent toutes les parties qui atteignent sa position dans leurs 60 premiers demi-coups ;
-  ta partie est confirmée par une recherche de la position, comme l'onglet Arbre confirme une nouveauté ;
+  votre partie est confirmée par une recherche de la position, comme l'onglet Arbre confirme une nouveauté ;
 - **Résumé** : le résumé du rapport par l'assistant, écrit par son modèle d'après les seuls chiffres et faits du
   rapport (voir [Le résumé du rapport](#le-résumé-du-rapport)).
 
 Une position qu'atteignent moins de 50 parties donne ses coups et ses parties, sans plans ni structures (*Ajouter les
 joueurs de Lichess comme source*). Sans base dont l'arbre couvre ses parties, le rapport est fait des maîtres de
-Lichess, avec *Reconstruire l'arbre de …* et *Importer une base*. Hors ligne, tes bases et les évaluations gardées hors
+Lichess, avec *Reconstruire l'arbre de …* et *Importer une base*. Hors ligne, vos bases et les évaluations gardées hors
 ligne répondent, et les sources de Lichess montrent les derniers chiffres que le rapport a gardés pour la position,
 datés. Sans moteur ni évaluations de Lichess gardées hors ligne, les évaluations restent vides et le résumé n'en dit
-rien (*Télécharger Gaia…*). Pendant qu'une de tes parties se joue en direct sur Lichess, le rapport est verrouillé, et
-revient de lui-même à sa fin ; sur la position d'une partie par correspondance, les lignes et les chiffres de tes bases
+rien (*Télécharger Gaia…*). Pendant qu'une de vos parties se joue en direct sur Lichess, le rapport est verrouillé, et
+revient de lui-même à sa fin ; sur la position d'une partie par correspondance, les lignes et les chiffres de vos bases
 restent (Lichess autorise un livre et une base), les évaluations, l'explorateur de Lichess et le résumé attendent. Rien
 ne quitte la machine sinon ce qu'envoie l'onglet Arbre : les sources Lichess cochées.
 
@@ -1611,7 +1613,7 @@ un entraîneur :
 
 - en haut, les chances des Blancs au fil de la partie, avec les moments clés en points (foncés pour un bon coup,
   orange pour une erreur) ; un clic va au coup ;
-- la théorie de la partie dans l'une de tes bases (celle de l'onglet Arbre, sinon la première) : ses coups du livre ne
+- la théorie de la partie dans l'une de vos bases (celle de l'onglet Arbre, sinon la première) : ses coups du livre ne
   sont pas jugés, et sa nouveauté est nommée ; le livre s'arrête avant la première erreur que voit le moteur. Les coups
   qu'a joués le livre d'ouvertures d'un tournoi (`{book}` dans le PGN) ne sont pas jugés non plus ;
 - **Moments clés** : les coups des points, chacun avec son verdict (une erreur avec les chances qu'elle a perdues et le
@@ -1632,7 +1634,7 @@ la position avec deux lignes donne le deuxième meilleur coup : un seul coup est
 
 Les positions de la finale à sept pièces ou moins peuvent être jugées exactement par les tables de Lichess,
 interrogées une fois pour cette partie ou toujours. *Commenter les moments clés* écrit un commentaire de l'assistant
-sur chacun, en arrière-plan, à côté du commentaire qu'un coup peut déjà avoir (l'analyse de Lichess, le tien, celui
+sur chacun, en arrière-plan, à côté du commentaire qu'un coup peut déjà avoir (l'analyse de Lichess, le vôtre, celui
 d'un annotateur), qui n'est jamais remplacé ; *Annoter la partie* écrit les évaluations, les symboles et les meilleures
 lignes dans la notation. Ctrl+Z retire l'un comme l'autre.
 
@@ -1656,7 +1658,7 @@ le bilan fait. Les lignes arrivent en arrière-plan, chacune dès qu'elle est é
 *Annuler* ; celles déjà écrites restent, et *Expliquer le reste* les termine plus tard.
 
 - **La théorie** est regroupée : une ligne pour chaque nom d'ouverture qu'atteignent ses coups, trois au plus, avec les
-  parties de tes bases qui ont atteint sa dernière position (*théorie, 61 204 parties de tes bases*).
+  parties de vos bases qui ont atteint sa dernière position (*théorie, 61 204 parties de vos bases*).
 - **Un coup trop simple pour plus** est dit en un mot : *Reprise forcée.*, *Seul coup légal.*
 - **Les autres** reçoivent une phrase du modèle de l'assistant, écrite d'après les faits de la position, sa grammaire
   ne le laissant nommer que des coups légaux, chaque phrase lue par le vérificateur ; une phrase que le vérificateur
@@ -1671,33 +1673,33 @@ et phrase du modèle vérifiée : environ un quart de seconde pour la phrase sur
 un processeur partagé avec d'autres travaux (32 coups expliqués en une minute et demie). Elles sont gardées avec le
 bilan, à côté des coups, jamais dans la partie : *Les écrire dans la partie* en fait des commentaires de l'assistant,
 marqués comme les siens dans le PGN, à côté du commentaire qu'un coup a déjà, qui n'est jamais remplacé ; Ctrl+Z les
-retire tous. Rien ne quitte la machine. Verrouillé pendant qu'une de tes parties se joue sur Lichess, masqué pendant
+retire tous. Rien ne quitte la machine. Verrouillé pendant qu'une de vos parties se joue sur Lichess, masqué pendant
 une partie contre un moteur jusqu'à sa fin.
 
 ### La visite guidée et « Pourquoi pas ? »
 <!-- en: the-guided-visit-and-why-not f67b11ea -->
 
-*Visite guidée*, dans l'onglet *Bilan* (ou Ctrl+K), te fait parcourir les moments clés du bilan l'un après l'autre
+*Visite guidée*, dans l'onglet *Bilan* (ou Ctrl+K), vous fait parcourir les moments clés du bilan l'un après l'autre
 (ses coups marqués quand il n'en a pas) : l'échiquier montre la position avant le coup de la partie, et demande *Avant
-de voir pourquoi : qu'aurais-tu joué ?* Joue le coup sur l'échiquier ou tape-le ; rien n'est montré avant ta réponse,
-ni l'évaluation, ni une flèche, ni la notation de la partie, et Espace dit *Je ne sais pas*. Puis ta réponse est jugée
-comme *Deviner les coups* juge une proposition (voir [Deviner les coups](#deviner-les-coups)) : le coup du moteur
-3 points, un coup aussi bon 2, un coup jouable 1, sinon 0, par le moteur de l'analyse, une seconde pour chacun ;
-l'échiquier montre ton coup en bleu, celui du moteur en vert et celui de la partie en orange, avec une explication
+de voir pourquoi : qu'auriez-vous joué ?* Joue le coup sur l'échiquier ou tapez-le ; rien n'est montré avant votre
+réponse, ni l'évaluation, ni une flèche, ni la notation de la partie, et Espace dit *Je ne sais pas*. Puis votre réponse
+est jugée comme *Deviner les coups* juge une proposition (voir [Deviner les coups](#deviner-les-coups)) : le coup du
+moteur 3 points, un coup aussi bon 2, un coup jouable 1, sinon 0, par le moteur de l'analyse, une seconde pour chacun ;
+l'échiquier montre votre coup en bleu, celui du moteur en vert et celui de la partie en orange, avec une explication
 tenue aux faits du bilan et ce sur quoi elle s'appuie (le moteur du bilan et sa ligne, les faits des positions). Entrée
 passe au moment suivant, *Voir la ligne* joue la ligne du moteur sur l'échiquier, Échap arrête. Une mauvaise réponse,
-aucun point ou *Je ne sais pas*, devient une carte à revoir aujourd'hui, comme tes erreurs (voir [Tes erreurs en
-exercices](#tes-erreurs-en-exercices)) : la position, le coup du moteur à trouver.
+aucun point ou *Je ne sais pas*, devient une carte à revoir aujourd'hui, comme vos erreurs (voir [Vos erreurs en
+exercices](#vos-erreurs-en-exercices)) : la position, le coup du moteur à trouver.
 
 **Pourquoi pas ?** (Alt+Q) pose d'une seule touche la question *Comparer* de l'assistant (voir
 [Questions](#questions)), partout où un coup s'affiche : après un coup essayé sur l'échiquier (une variante, comme
 toujours), il oppose ce coup à celui de la partie ; sur le coup même de la partie, le meilleur du bilan contre lui ; le
 bouton droit sur une ligne d'un moteur dans l'onglet Analyse, ou sur un coup de l'onglet Arbre, propose *Pourquoi
-pas … ?* ; dans la visite guidée, *Pourquoi pas un autre coup ?* oppose ta réponse, ou le coup de la partie, à celui du
-moteur. La réponse arrive dans l'onglet Questions (dans la visite, en dessous) : le moteur après chacun des deux coups
-(un thread, 300 000 nœuds par position), les faits des deux positions, les parties et le score de tes bases, la suite ;
-*Ajouter à la notation* l'écrit, comme pour toute question. Pas de conversation libre : l'assistant répond ce
-qu'établissent le moteur, tes bases et les faits. Les deux sont verrouillés pendant qu'une de tes parties se joue sur
+pas … ?* ; dans la visite guidée, *Pourquoi pas un autre coup ?* oppose votre réponse, ou le coup de la partie, à celui
+du moteur. La réponse arrive dans l'onglet Questions (dans la visite, en dessous) : le moteur après chacun des deux
+coups (un thread, 300 000 nœuds par position), les faits des deux positions, les parties et le score de vos bases, la
+suite ; *Ajouter à la notation* l'écrit, comme pour toute question. Pas de conversation libre : l'assistant répond ce
+qu'établissent le moteur, vos bases et les faits. Les deux sont verrouillés pendant qu'une de vos parties se joue sur
 Lichess, et masqués pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Exporter et imprimer
@@ -1708,7 +1710,7 @@ place de la page ; Échap y revient. Ses formats sont des pastilles en haut, cel
 (<kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd> et <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> les parcourent) ; sa gauche montre le
 fichier tel qu'il sera, sa droite ce qui y entre, et chaque format garde ses réglages pour la fois suivante. Entrée
 enregistre : la boîte de dialogue du système s'ouvre dans le dossier choisi la dernière fois. Tout est fait par
-RookStudio, sur ton disque : rien n'est envoyé nulle part (partager une partie sur lichess.org, c'est le rôle de
+RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une partie sur lichess.org, c'est le rôle de
 *lichess.org…*, voir [Positions et parties vers Lichess](#positions-et-parties-vers-lichess)).
 
 - **Page HTML** : un seul fichier qui contient tout, qui s'ouvre sans Internet, sur un téléphone aussi, et peut être
@@ -1724,7 +1726,7 @@ RookStudio, sur ton disque : rien n'est envoyé nulle part (partager une partie 
 - **Diagramme, PNG ou SVG** : la position affichée, avec les flèches et les cases dessinées à ce coup (le bouton
   droit), les coordonnées, un point près du bord du camp au trait, les Noirs en bas quand c'est aux Noirs de jouer (si
   coché), le dernier coup (si coché) et une légende sous l'échiquier, qui commence par *Trait aux Blancs* et s'écrit
-  comme tu veux (*Les Blancs jouent et gagnent*). Aux couleurs de l'application, ou en noir et blanc pour
+  comme vous voulez (*Les Blancs jouent et gagnent*). Aux couleurs de l'application, ou en noir et blanc pour
   l'impression. Le PNG fait 480 pixels de large, ou le double pour un écran dense ; le SVG n'a pas de taille et se
   dessine net à n'importe laquelle. *Copier l'image*, ou <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>C</kbd> de n'importe où
   sur la page Échiquier (et *Copier le diagramme* dans la palette de commandes), met le PNG dans le presse-papiers,
@@ -1736,13 +1738,13 @@ RookStudio, sur ton disque : rien n'est envoyé nulle part (partager une partie 
   dit qu'il est lourd pour un message ou un forum, et propose un passage ou une taille plus petite.
 - **Impression · PDF** : un PDF fait par RookStudio, le même sur tous les systèmes, son aperçu étant la page exacte.
   *Ouvrir pour imprimer* (Entrée, <kbd>Ctrl</kbd>+<kbd>P</kbd>) le donne au lecteur du système, qui imprime ;
-  *Enregistrer le PDF…* le garde là où tu le choisis. Le papier est A4 ou Letter, selon la langue et le pays du système,
-  ou comme choisi. Une partie s'imprime sur une ou deux colonnes, ses en-têtes en haut de la page, avec des diagrammes
-  à ses moments clés (les erreurs du bilan, sinon les coups marqués !!, ??, ? et !), à chaque commentaire avec des
-  flèches ou des cases (ou `[#]`), tous les 10 coups, ou aucun ; les commentaires de l'assistant et les évaluations à
-  côté des coups quand c'est coché. Son texte peut être sélectionné et copié : ses polices sont incorporées, Inter, et
-  la police chinoise du système quand la page a des caractères chinois. Quand le système n'a pas de lecteur de fichiers
-  PDF, le PDF est enregistré et son dossier s'ouvre.
+  *Enregistrer le PDF…* le garde là où vous le choisissez. Le papier est A4 ou Letter, selon la langue et le pays du
+  système, ou comme choisi. Une partie s'imprime sur une ou deux colonnes, ses en-têtes en haut de la page, avec des
+  diagrammes à ses moments clés (les erreurs du bilan, sinon les coups marqués !!, ??, ? et !), à chaque commentaire
+  avec des flèches ou des cases (ou `[#]`), tous les 10 coups, ou aucun ; les commentaires de l'assistant et les
+  évaluations à côté des coups quand c'est coché. Son texte peut être sélectionné et copié : ses polices sont
+  incorporées, Inter, et la police chinoise du système quand la page a des caractères chinois. Quand le système n'a pas
+  de lecteur de fichiers PDF, le PDF est enregistré et son dossier s'ouvre.
 - **PGN**, depuis la page Bases : la partie choisie ou les parties du filtre. *Écrire les noms dans les parties*
   (désactivé au départ, les parties telles qu'elles ont été lues) écrit White et Black comme les a la table des noms de
   la base (voir [Noms des joueurs](#noms-des-joueurs)), avec les identifiants FIDE et les titres des joueurs quand elle
@@ -1754,7 +1756,7 @@ pages HTML et les PDF se terminent par la mention des pièces dessinées (*Cburn
 commentaire.
 
 *Imprimer…* est aussi là où il y a quelque chose à lire sur papier : un répertoire sur la page Ouvertures (chaque ligne
-sous celle qu'elle quitte, un diagramme à chaque embranchement, tes notes, et sa couverture et ses lacunes en annexe,
+sous celle qu'elle quitte, un diagramme à chaque embranchement, vos notes, et sa couverture et ses lacunes en annexe,
 quand elles sont mesurées ; un répertoire vide n'a rien à imprimer, ses coups à marquer d'abord d'une étoile dans
 l'onglet Arbre), le dossier d'un joueur, un rapport d'ouverture et le tableau croisé d'un tournoi (sur des pages en
 paysage, chaque joueur listé). Le dossier, le rapport et le tableau croisé ont aussi *Page HTML* : le même contenu en
@@ -1764,7 +1766,7 @@ propres exports (*Copier le PGN*, *Enregistrer la partie en PGN…*).
 ## Bases
 <!-- en: databases e5980ed0 -->
 
-La page **Bases** contient tes bases de parties : leur liste à gauche, les parties de celle choisie à droite. Une base
+La page **Bases** contient vos bases de parties : leur liste à gauche, les parties de celle choisie à droite. Une base
 est un dossier à part (`Name.fcgdb`), lu vite même avec des millions de parties.
 
 ### Importer des parties
@@ -1814,27 +1816,27 @@ imprimer](#exporter-et-imprimer)).
 <!-- en: fide-cards 20b6e988 -->
 
 La **fiche FIDE** d'un joueur (titre, fédération, année de naissance, identifiant FIDE, classements standard, rapide et
-blitz) est demandée à Lichess, qui tient la liste de la FIDE, sans compte et seulement quand tu le demandes : *Fiche
+blitz) est demandée à Lichess, qui tient la liste de la FIDE, sans compte et seulement quand vous le demandez : *Fiche
 FIDE de …*, dans le menu du clic droit sur un nom de la liste des parties ou dans l'aperçu de la partie. Une partie qui
 donne l'identifiant FIDE du joueur (*WhiteFideId*, comme le font les diffusions de Lichess) envoie cet identifiant ;
-sinon, le nom est envoyé, et quand plusieurs joueurs de la liste de la FIDE s'appellent ainsi, tu choisis lequel c'est.
-La fiche est gardée dans ton profil pour ce nom : elle s'affiche ensuite sous la souris sur le nom, et dans l'aperçu.
-*Sur lichess.org* y ouvre la page du joueur, *Dossier de …* son dossier (voir [Le dossier d'un
+sinon, le nom est envoyé, et quand plusieurs joueurs de la liste de la FIDE s'appellent ainsi, vous choisissez lequel
+c'est. La fiche est gardée dans votre profil pour ce nom : elle s'affiche ensuite sous la souris sur le nom, et dans
+l'aperçu. *Sur lichess.org* y ouvre la page du joueur, *Dossier de …* son dossier (voir [Le dossier d'un
 joueur](#le-dossier-dun-joueur)). Un joueur rapproché de la liste de classement FIDE dans la table des noms de la base
 montre à la place la fiche de la liste, sans demander à Lichess.
 
 ### Le dossier d'un joueur
 <!-- en: a-players-dossier 3e1a2bc7 -->
 
-Le **dossier** d'un joueur rassemble ce que tes bases savent de lui. Il s'ouvre depuis son nom : *Dossier de …* dans
+Le **dossier** d'un joueur rassemble ce que vos bases savent de lui. Il s'ouvre depuis son nom : *Dossier de …* dans
 le menu du clic droit sur un nom de la liste des parties, dans l'aperçu d'une partie ou sur une fiche FIDE ; Ctrl+K,
 *Dossier : Duval* ; *Préparer une partie contre* de la page Lichess (voir [Préparer une
 partie](#préparer-une-partie)). Il s'affiche à la place de la page, Échap revenant en arrière. Il est refait à chaque
-ouverture, d'après tes bases telles qu'elles sont, en arrière-plan à basse priorité avec sa progression et *Annuler*
+ouverture, d'après vos bases telles qu'elles sont, en arrière-plan à basse priorité avec sa progression et *Annuler*
 (quelques secondes au plus, même pour un joueur de milliers de parties parmi des millions) ; rien n'en est gardé.
 
 Ses parties sont trouvées par la table des noms de chaque base (voir [Noms des joueurs](#noms-des-joueurs)) : toutes
-les graphies d'un joueur réunies, dans chacune de tes bases sauf celles des parties de joueurs Lichess (*Lichess ·
+les graphies d'un joueur réunies, dans chacune de vos bases sauf celles des parties de joueurs Lichess (*Lichess ·
 nom* : celles de son compte sont la source Lichess). Un joueur rapproché de la liste de classement FIDE se distingue de
 ses homonymes par l'identifiant FIDE que donnent les parties, et les parties jouées avant qu'il ait pu jouer sont
 écartées. Quand la liste de la FIDE a plusieurs joueurs de ce nom, le dossier demande lequel, celui dont le classement
@@ -1843,7 +1845,7 @@ dossier ne prend alors que les parties de ce joueur (Ctrl+Z annule ; *Pas mainte
 nom).
 
 En haut : le titre du joueur, sa fédération, son année de naissance et ses classements FIDE quand il est rapproché de
-la liste, et ce dont il est fait : tes bases, avec leurs parties et leurs années, et Lichess quand sa source est cochée.
+la liste, et ce dont il est fait : vos bases, avec leurs parties et leurs années, et Lichess quand sa source est cochée.
 *Ses parties dans la liste* les montre sur la page Bases ; *Imprimer…* fait du dossier un PDF de quelques pages, *Page
 HTML* une page à part dont les lignes se rejouent sur un échiquier (voir [Exporter et
 imprimer](#exporter-et-imprimer)). Puis quatre onglets (Ctrl+Page suiv. et Ctrl+Page préc. passent de l'un à
@@ -1851,29 +1853,29 @@ l'autre) :
 
 - **Vue d'ensemble** : ses premiers coups avec les Blancs et son score, ses réponses avec les Noirs aux premiers coups
   qu'il rencontre le plus, son classement au fil des années, ses résultats contre des joueurs plus forts et plus
-  faibles, ses structures de pions, et tes parties contre lui (tes noms sont ceux de *Réglages › Tes noms*) ; puis ses
+  faibles, ses structures de pions, et vos parties contre lui (vos noms sont ceux de *Réglages › Vos noms*) ; puis ses
   dernières parties. Un clic en ouvre une sur la page Échiquier avec le dossier comme liste : Ctrl+← et Ctrl+→
   parcourent ses parties, et *Revenir au dossier* y ramène ;
 - **Ouvertures** : ses lignes avec les Blancs et avec les Noirs, par code ECO, chacune avec ses parties, ses gains,
   nulles et pertes, son score et la dernière année où il l'a jouée. Un clic ouvre la ligne sur la page Échiquier, son
-  onglet Arbre sur ses seules parties, de son côté (*Duval, Anne avec les Blancs*). En dessous, les lacunes de tes
-  répertoires contre lui : les lignes qu'il joue trois fois ou plus et que tes répertoires laissent sans réponse, les
+  onglet Arbre sur ses seules parties, de son côté (*Duval, Anne avec les Blancs*). En dessous, les lacunes de vos
+  répertoires contre lui : les lignes qu'il joue trois fois ou plus et que vos répertoires laissent sans réponse, les
   plus fréquentes d'abord ;
 - **Classement et structures** : son classement année par année, la moyenne de l'Elo que donnent ses parties
   classiques chaque année (pas de courbe sous trois ans), son plus haut et ce que dit la liste de la FIDE ; ses
   structures de pions au 20e coup, telles que les nomment les faits de l'assistant (aucune sous cinq parties), un clic
-  montrant ces parties dans la liste avec la recherche Structure partant de ses pions ; et quand tu as fait le bilan de
-  parties à lui (Alt+G), sa précision dans chaque phase et où tombent ses erreurs nettes ;
-- **Lichess**, avec sa source : ce qu'il joue sur l'échiquier et en ligne côte à côte, son niveau en ligne, tes parties
-  contre lui des deux côtés, et les lacunes de tes répertoires sur les deux sources.
+  montrant ces parties dans la liste avec la recherche Structure partant de ses pions ; et quand vous avez fait le bilan
+  de parties à lui (Alt+G), sa précision dans chaque phase et où tombent ses erreurs nettes ;
+- **Lichess**, avec sa source : ce qu'il joue sur l'échiquier et en ligne côte à côte, son niveau en ligne, vos parties
+  contre lui des deux côtés, et les lacunes de vos répertoires sur les deux sources.
 
 *+ Lichess…* lui associe son compte Lichess, le lien gardé dans les tables des noms, et coche la source : ses parties
 de la dernière année arrivent comme pour une partie préparée contre lui ; un clic sur la pastille de la source la
 retire, ou la remet. Sous vingt parties, le dossier dit qu'il donne des indices plutôt que des tendances. Un joueur
-sans partie dans tes bases est signalé, avec *Depuis une source…* et *+ Lichess…* pour en faire venir. Rien ne quitte
+sans partie dans vos bases est signalé, avec *Depuis une source…* et *+ Lichess…* pour en faire venir. Rien ne quitte
 la machine, sauf, avec la source Lichess cochée, ce qu'envoie la préparation d'une partie : son nom avec les filtres de
 ses parties, et son profil public. Hors ligne, la source montre les parties de sa dernière synchronisation, datées.
-Pendant que tu joues contre lui sur Lichess, le dossier ne montre rien de lui.
+Pendant que vous jouez contre lui sur Lichess, le dossier ne montre rien de lui.
 
 ### Tournois et tableaux croisés
 <!-- en: tournaments-and-crosstables 208330d7 -->
@@ -1918,10 +1920,10 @@ Au-dessus du tableau croisé, une ligne pour chaque chose qui ne va pas dans les
 
 - **des parties manquantes** (une paire d'un toutes rondes qui ne s'est pas rencontrée, deux joueurs d'un suisse sans
   partie dans une ronde) sont comptées « ? », et les points, les départages et les variations de classement qui les
-  lisent disent « ? ». *Les chercher dans tes autres bases* les trouve sous d'autres graphies, *La copier dans ce
+  lisent disent « ? ». *Les chercher dans vos autres bases* les trouve sous d'autres graphies, *La copier dans ce
   tournoi* en ajoute une, son événement, son lieu et ses joueurs écrits comme ceux du tournoi (Ctrl+Z la retire) ;
   *Fixer les résultats à la main* donne à chacune son résultat, comme le fait un clic sur un « ? », gardé avec le
-  tournoi dans ton profil, la base inchangée ;
+  tournoi dans votre profil, la base inchangée ;
 - **un joueur sous deux noms** : deux noms qui peuvent être ceux d'un même joueur, jamais appariés ensemble, leurs
   rondes séparées ; *Les réunir* les joint dans la table des noms (Ctrl+Z annule) ;
 - **des parties venues deux fois** : *Les fusionner* garde chacune en une seule partie, avec les champs les plus
@@ -2097,7 +2099,7 @@ cherche aussitôt ses pions.
 ### Tournois et fichiers PGN
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->
 
-Les tournois du profil, et le fichier PGN ouvert sur la page Échiquier, s'affichent sous *Lus sans copie* après tes
+Les tournois du profil, et le fichier PGN ouvert sur la page Échiquier, s'affichent sous *Lus sans copie* après vos
 bases : leurs parties listées et cherchées comme celles d'une base, mises à jour en arrière-plan à l'affichage (les
 parties qu'un tournoi termine, un fichier qui a grandi ou changé). Ils ne sont ni importés ni supprimés.
 
@@ -2130,7 +2132,7 @@ une carte dit d'abord combien de parties compte son index, ce qui entre et ce qu
 temps cela prend environ ; *Importer* (Entrée) lance la copie, *Pas maintenant* (Échap) la laisse. Les fichiers Scid
 sont seulement lus, rien n'est écrit à côté d'eux.
 
-Une base qui arrive dans un .zip ou un .7z est lue dans l'archive telle quelle, sans la décompresser d'abord : dépose
+Une base qui arrive dans un .zip ou un .7z est lue dans l'archive telle quelle, sans la décompresser d'abord : déposez
 l'archive elle-même. Ses parties sont comptées à mesure qu'elles arrivent. Un .7z est décompressé en mémoire avant la
 lecture de ses parties (jusqu'à 4 Go) ; un plus gros se décompresse d'abord à la main, puis on dépose n'importe lequel
 de ses fichiers.
@@ -2146,20 +2148,20 @@ ses nouvelles parties.
 ### TWIC
 <!-- en: twic 56b70a1d -->
 
-*Depuis une source…* apporte des parties d'un site, téléchargées seulement quand tu le demandes. **TWIC**, The Week in
+*Depuis une source…* apporte des parties d'un site, téléchargées seulement quand vous le demandez. **TWIC**, The Week in
 Chess, publie chaque lundi un numéro des parties de la semaine : sa feuille demande à theweekinchess.com sa liste de
-numéros et montre les derniers, avec leur lundi, leurs parties et si chacun est déjà dans la base choisie. Coches-en
-quelques-uns, choisis la base (*Une nouvelle base, « TWIC »* par défaut), puis *Télécharger et ajouter* : le PGN de
+numéros et montre les derniers, avec leur lundi, leurs parties et si chacun est déjà dans la base choisie. Cochez-en
+quelques-uns, choisissez la base (*Une nouvelle base, « TWIC »* par défaut), puis *Télécharger et ajouter* : le PGN de
 chaque numéro est téléchargé, puis importé, l'un après l'autre, la base restant lisible tout du long ; *Annuler*
 s'arrête après ce qui a été ajouté. Une partie que la base a déjà, mêmes balises et mêmes coups, n'est pas ajoutée deux
 fois. Ensuite, un rapport donne les tournois les plus forts des parties ajoutées (le classement moyen de leurs joueurs)
 et les joueurs les mieux classés ; un nom ouvre ses parties dans la liste. Les parties déjà là, venues d'une autre
 source, une diffusion suivie auparavant par exemple, y sont signalées avec *Les fusionner*.
 
-*Chaque lundi, chercher un nouveau numéro* est désactivé tant que tu ne le coches pas. Coché, RookStudio demande la
+*Chaque lundi, chercher un nouveau numéro* est désactivé tant que vous ne le cochez pas. Coché, RookStudio demande la
 liste des numéros pendant qu'il est ouvert, quatre fois par jour au plus ; un nouveau numéro s'affiche sous la liste
 des bases, dans *Sources suivies*, et sur la carte *Mes bases* de la page Accueil, avec *Ajouter à « … »* : il n'est
-jamais ajouté sans toi. Ce qui quitte la machine : la demande de la liste des numéros, puis des fichiers PGN des
+jamais ajouté sans vous. Ce qui quitte la machine : la demande de la liste des numéros, puis des fichiers PGN des
 numéros choisis, rien d'autre. TWIC est gratuit pour un usage personnel ; rien de lui n'est livré avec RookStudio.
 
 ### Les mois de Lichess
@@ -2167,10 +2169,10 @@ numéros choisis, rien d'autre. TWIC est gratuit pour un usage personnel ; rien 
 
 *Depuis une source… › Diffusions Lichess* ajoute un mois des diffusions officielles de Lichess (database.lichess.org,
 CC BY-SA 4.0) : sa feuille demande la page des fichiers du site et liste les derniers mois avec leur taille et leurs
-parties. Choisis-en un et la base (*Une nouvelle base, « Diffusions Lichess »* par défaut), puis *Télécharger et
+parties. Choisissez-en un et la base (*Une nouvelle base, « Diffusions Lichess »* par défaut), puis *Télécharger et
 ajouter* : le fichier du mois est téléchargé, avec reprise possible, puis importé, et un rapport donne ses tournois les
 plus forts et ses joueurs les mieux classés. Une partie que la base a déjà n'est pas ajoutée deux fois. Les parties
-gardent leur source, la page de la diffusion dans leur balise Site : ce que tu en partages est partagé sous la même
+gardent leur source, la page de la diffusion dans leur balise Site : ce que vous en partagez est partagé sous la même
 licence. Ce qui quitte la machine : la demande de la page, puis du fichier du mois.
 
 *Depuis une source… › Parties Lichess* lit un mois des parties classées de Lichess (CC0, environ 95 millions de
@@ -2184,7 +2186,7 @@ s'est arrêtée, avec les mêmes filtres ; les parties relues ne sont pas ajout�
 ### Un joueur de chess.com
 <!-- en: a-chesscom-player 39157248 -->
 
-*Depuis une source… › chess.com* ajoute les parties d'un joueur depuis l'API publique de chess.com, sans compte : tape
+*Depuis une source… › chess.com* ajoute les parties d'un joueur depuis l'API publique de chess.com, sans compte : tapez
 son nom, et *Chercher* demande les mois où il a joué ; *Télécharger et ajouter* demande les parties de chaque mois, un
 mois à la fois, et les importe dans la base choisie (*Une nouvelle base, « chess.com · nom »* par défaut), avec le même
 rapport. Avec *Suivre* coché, le joueur s'affiche sous la liste des bases, dans *Sources suivies* : *Chercher de
@@ -2195,10 +2197,10 @@ api.chess.com.
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
 
-*Depuis une source… › Lumbra's Gigabase* explique comment l'obtenir : son site te demande d'accepter sa licence (CC
-BY-NC 4.0) et de montrer que tu n'es pas un robot, ce que RookStudio ne fait pas pour toi. *Ouvrir son site* l'ouvre
-dans ton navigateur ; une fois le fichier téléchargé, *Importer le fichier téléchargé…* l'importe tel quel. Une
-archive .7z (LZMA ou LZMA2) est lue pendant sa décompression : ses fichiers PGN l'un après l'autre, ses autres
+*Depuis une source… › Lumbra's Gigabase* explique comment l'obtenir : son site vous demande d'accepter sa licence (CC
+BY-NC 4.0) et de montrer que vous n'êtes pas un robot, ce que RookStudio ne fait pas pour vous. *Ouvrir son site*
+l'ouvre dans votre navigateur ; une fois le fichier téléchargé, *Importer le fichier téléchargé…* l'importe tel quel.
+Une archive .7z (LZMA ou LZMA2) est lue pendant sa décompression : ses fichiers PGN l'un après l'autre, ses autres
 fichiers passés, rien n'étant écrit sur le disque que les parties. N'importe quel .7z de fichiers PGN peut être
 importé, ou déposé sur la page, de la même façon.
 
@@ -2227,7 +2229,7 @@ coups pour être reconnue (vingt quand son jour n'est pas connu) ; deux parties 
 de Lichess) sont deux parties.
 
 Il les compte par genre : les mêmes coups avec d'autres en-têtes ; l'une plus courte, une diffusion écourtée ; des
-résultats qui diffèrent, laissés à toi. *Tout fusionner* (Entrée) fusionne les deux premiers genres : chaque groupe
+résultats qui diffèrent, laissés à vous. *Tout fusionner* (Entrée) fusionne les deux premiers genres : chaque groupe
 devient une seule partie avec le plus complet de chaque champ (un nom en entier plutôt qu'une initiale, l'événement le
 plus long, la ronde qui en dit le plus, « 9.2 » plutôt que « 9 », une date qui en sait plus, les classements, le code
 ECO, les identifiants FIDE, les coups les plus longs avec leurs commentaires, les pendules et les évaluations, un
@@ -2239,7 +2241,7 @@ d'une diffusion écartée au profit d'un lieu reste comme son *GameURL*. Ctrl+Z 
 la liste* montre les doublons dans la liste des parties, où *Tout afficher* montre de nouveau toutes les parties.
 
 À la fin d'un import, les parties déjà là, venues d'une autre source, sont signalées dans son rapport, avec *Les
-fusionner* : elles ne sont jamais fusionnées sans ton clic. Les rapports des sources (*Depuis une source…*) les
+fusionner* : elles ne sont jamais fusionnées sans votre clic. Les rapports des sources (*Depuis une source…*) les
 signalent aussi.
 
 ### Noms des joueurs
@@ -2271,12 +2273,12 @@ l'identifiant FIDE d'un joueur ou écrivent son nom en entier ; une autre graphi
 La FIDE publie sa liste de classement chaque mois, environ deux millions de joueurs : leurs identifiants FIDE, noms,
 fédérations, titres, classements et années de naissance. RookStudio ne la livre pas, puisque la FIDE ne lui donne
 aucune licence. *Télécharger*, dans la partie *Noms des joueurs*, demande à ratings.fide.com sa liste combinée (un zip
-d'environ 43 Mo) et la lit dans ton profil (environ 90 Mo), où elle reste, jamais envoyée nulle part ; *Un fichier déjà
-téléchargé…* en lit un que tu as. Un téléchargement interrompu reprend où il s'est arrêté (*Reprendre*). Chaque mois
-ensuite, la page Accueil dit qu'une nouvelle liste est parue, avec *La télécharger* : elle n'est jamais prise sans ton
-clic. *Chercher une liste plus récente* redemande ; *La retirer* retire la liste de ton profil, les joueurs réunis
-restant tels quels. Une liste dont les colonnes ont changé est refusée, la précédente restant en service, avec *Le
-signaler*. Ce qui quitte la machine : la demande du fichier, quand tu le télécharges.
+d'environ 43 Mo) et la lit dans votre profil (environ 90 Mo), où elle reste, jamais envoyée nulle part ; *Un fichier
+déjà téléchargé…* en lit un que vous avez. Un téléchargement interrompu reprend où il s'est arrêté (*Reprendre*). Chaque
+mois ensuite, la page Accueil dit qu'une nouvelle liste est parue, avec *La télécharger* : elle n'est jamais prise sans
+votre clic. *Chercher une liste plus récente* redemande ; *La retirer* retire la liste de votre profil, les joueurs
+réunis restant tels quels. Une liste dont les colonnes ont changé est refusée, la précédente restant en service, avec
+*Le signaler*. Ce qui quitte la machine : la demande du fichier, quand vous le téléchargez.
 
 ### Vérifier et compacter
 <!-- en: checking-and-compacting d17eb6df -->
@@ -2312,38 +2314,38 @@ assez de place pour la copie, *Compacter segment par segment* ne demande que la 
 ## La page Ouvertures
 <!-- en: the-openings-page 296260e5 -->
 
-Tes répertoires : chacun un fichier PGN du profil (une partie et ses variantes, pour les Blancs ou pour les Noirs), que
+Vos répertoires : chacun un fichier PGN du profil (une partie et ses variantes, pour les Blancs ou pour les Noirs), que
 la page Échiquier ouvre et modifie comme une partie (*Ouvrir son fichier sur l'échiquier*), et qu'*Imprimer…* imprime
 (voir [Exporter et imprimer](#exporter-et-imprimer)). L'un d'eux est actif :
 l'étoile de l'onglet Arbre y ajoute le coup affiché, ou l'en retire, quel que soit le camp au trait ; la première
 étoile crée un répertoire quand il n'y en a aucun. *Nouveau répertoire* en crée un d'après son nom et son camp.
 
-La **couverture** du répertoire actif se mesure sur tes bases dont l'arbre d'ouvertures est construit (*Mesurée sur* :
+La **couverture** du répertoire actif se mesure sur vos bases dont l'arbre d'ouvertures est construit (*Mesurée sur* :
 un bouton pour chacune, un clic la retire ou la remet), en arrière-plan : la part des parties le long du répertoire
 qui trouvent une réponse jusqu'au bout de ses lignes, ou jusqu'au coup 10 ou 15. Ses **lacunes** suivent, les plus
-fréquentes d'abord : un coup de l'adversaire joué assez souvent sans ta réponse, ou une ligne qui se termine sur un
+fréquentes d'abord : un coup de l'adversaire joué assez souvent sans votre réponse, ou une ligne qui se termine sur un
 coup de l'adversaire. Un clic montre la position, avec l'arbre à côté ; le bouton droit propose aussi son rapport
 d'ouverture (voir [Le rapport d'ouverture](#le-rapport-douverture)).
 
 ### S'entraîner sur un répertoire
 <!-- en: training-a-repertoire 6b0acafe -->
 
-Chaque position d'un répertoire où c'est à toi de jouer, et où le répertoire a ton coup, est une position à
-travailler. RookStudio te les redemande encore et encore, à intervalles plus longs chaque fois que tu les sais, avec
-FSRS, la répétition espacée qu'utilise Anki : une position bien répondue revient dans quelques jours, puis dans
-quelques semaines ; une position que tu manques revient plus tard dans la séance, puis le lendemain.
+Chaque position d'un répertoire où c'est à vous de jouer, et où le répertoire a votre coup, est une position à
+travailler. RookStudio vous les redemande encore et encore, à intervalles plus longs chaque fois que vous les savez,
+avec FSRS, la répétition espacée qu'utilise Anki : une position bien répondue revient dans quelques jours, puis dans
+quelques semaines ; une position que vous manquez revient plus tard dans la séance, puis le lendemain.
 
 La carte **Entraînement** de la page Ouvertures compte les positions à revoir aujourd'hui, les nouvelles du jour, et
-celles que tu sais, à revoir plus tard. *Commencer · N positions* (Entrée) demande les positions à revoir, puis les
+celles que vous savez, à revoir plus tard. *Commencer · N positions* (Entrée) demande les positions à revoir, puis les
 nouvelles du jour ; *Seulement les nouvelles* ne demande que les nouvelles. Les nouvelles positions viennent dans
-l'ordre où tes bases les rencontrent le plus, les plus jouées d'abord, 20 par jour au plus (le bouton à côté, *20 par
+l'ordre où vos bases les rencontrent le plus, les plus jouées d'abord, 20 par jour au plus (le bouton à côté, *20 par
 jour*, le change). En dessous : ce qui revient demain, d'ici trois jours et d'ici une semaine.
 
 Une séance prend la page Échiquier, dont la colonne devient celle de l'entraînement ; la partie qui était sur
-l'échiquier attend parmi les parties récentes et revient après. RookStudio joue les coups de ton adversaire en suivant
-le répertoire jusqu'à chaque position, les coups que tes bases jouent le plus d'abord là où le répertoire en a
-plusieurs. Joue ton coup sur l'échiquier, ou tape-le (ses lettres, puis Entrée). Pendant la question, l'arbre, les
-moteurs et tes notes sont masqués ; ils reviennent avec la réponse.
+l'échiquier attend parmi les parties récentes et revient après. RookStudio joue les coups de votre adversaire en suivant
+le répertoire jusqu'à chaque position, les coups que vos bases jouent le plus d'abord là où le répertoire en a
+plusieurs. Jouez votre coup sur l'échiquier, ou tapez-le (ses lettres, puis Entrée). Pendant la question, l'arbre, les
+moteurs et vos notes sont masqués ; ils reviennent avec la réponse.
 
 - **Alt+H** : un indice, la case de la pièce à jouer en bleu (H seul commence un coup du pion h).
 - **Espace** : « Je ne sais pas », et le coup est montré.
@@ -2353,39 +2355,39 @@ Chaque réponse est notée d'elle-même, sans bouton à presser : juste du premi
 ou après plus de 20 secondes, *difficile* ; fausse, ou « Je ne sais pas », *à revoir*. Une bonne réponse montre le
 commentaire du répertoire sur le coup et quand la position reviendra ; la suivante vient sur Entrée, ou d'elle-même
 après une seconde (le *…* à côté le change, et la souris sur la réponse la retient). Une mauvaise réponse montre le
-coup de ton répertoire sur ses cases, en vert : *Réessayer* (Entrée) le redemande ; *Voir l'arbre ici* montre la
-position avec l'onglet Arbre ; *Ajouter … au répertoire* fait du coup que tu as joué une seconde réponse acceptée là
+coup de votre répertoire sur ses cases, en vert : *Réessayer* (Entrée) le redemande ; *Voir l'arbre ici* montre la
+position avec l'onglet Arbre ; *Ajouter … au répertoire* fait du coup que vous avez joué une seconde réponse acceptée là
 (Ctrl+Z la retire).
 
-À la fin : les comptes, les coups que tu as manqués (un clic montre la position, avec le coup de ton répertoire) et
-*Réviser maintenant les … positions manquées*.
+À la fin : les comptes, les coups que vous avez manqués (un clic montre la position, avec le coup de votre répertoire)
+et *Réviser maintenant les … positions manquées*.
 
 Les révisions sont gardées dans le profil à côté du répertoire (`Najdorf.training.json`, et `Najdorf.reviews.jsonl`,
 une ligne par réponse) : son PGN ne change pas. Un coup modifié dans le répertoire rend sa position de nouveau
 nouvelle. Rien ne quitte la machine. Les positions à revoir comptent dans la révision du jour avec les autres types
 (voir [La révision du jour](#la-révision-du-jour)) ; Ctrl+K *S'entraîner sur le répertoire* aussi. Pendant qu'une de
-tes parties se joue en direct sur Lichess, l'entraînement attend ; les positions sur la ligne d'une de tes parties par
+vos parties se joue en direct sur Lichess, l'entraînement attend ; les positions sur la ligne d'une de vos parties par
 correspondance sont laissées de côté jusqu'à ce qu'elle se termine.
 
 ### Études de théorie
 <!-- en: theory-studies 8ba97ca4 -->
 
-La section **Théorie** de la page Ouvertures (à côté de *Répertoires*, sur la ligne de son titre) contient tes études
-de théorie : des fichiers PGN annotés, tes analyses ou un livre en PGN, et des études Lichess. Leurs notes s'affichent
+La section **Théorie** de la page Ouvertures (à côté de *Répertoires*, sur la ligne de son titre) contient vos études
+de théorie : des fichiers PGN annotés, vos analyses ou un livre en PGN, et des études Lichess. Leurs notes s'affichent
 dans l'onglet Arbre de la page Échiquier, à chaque position qu'elles commentent, quel que soit l'ordre de coups qui y
 mène.
 
 *Ajouter un PGN…*, ou un PGN déposé sur la page, ajoute un fichier : RookStudio le lit là où il est, en arrière-plan,
 et le relit de lui-même quand il change sur le disque. La théorie n'y écrit jamais, et rien ne quitte la machine.
-*Depuis une étude Lichess…* ajoute une de tes études Lichess lues sur cette machine (voir [Tes études
-Lichess](#tes-études-lichess)) : sa copie dans ton profil est lue, et relue avec l'étude.
+*Depuis une étude Lichess…* ajoute une de vos études Lichess lues sur cette machine (voir [Vos études
+Lichess](#vos-études-lichess)) : sa copie dans votre profil est lue, et relue avec l'étude.
 
 Ce qui devient une note : chaque position annotée du fichier, variantes comprises, avec les commentaires avant et
 après le coup, ses symboles (!, ?!, ±…), une évaluation écrite (`[%eval]`), et ses flèches et ses cases ; le
 commentaire d'une partie avant son premier coup est une note sur son début. Les commentaires de l'assistant n'en sont
 pas (voir [Les commentaires de l'assistant](#les-commentaires-de-lassistant)) : ils portent sur le coup d'une partie,
-et l'assistant commente n'importe quelle position sur demande. Les commentaires de tes répertoires s'affichent de la
-même façon, sous leurs noms (*Les commentaires de tes répertoires aussi*, sous la liste).
+et l'assistant commente n'importe quelle position sur demande. Les commentaires de vos répertoires s'affichent de la
+même façon, sous leurs noms (*Les commentaires de vos répertoires aussi*, sous la liste).
 
 Chaque étude montre ses chiffres : les positions annotées, les commentaires, les symboles et les évaluations.
 *Montrer ses notes dans l'arbre* (activé par défaut) les masque, ou les montre de nouveau. *L'ouvrir sur l'Échiquier*
@@ -2393,13 +2395,13 @@ Chaque étude montre ses chiffres : les positions annotées, les commentaires, l
 fichier reste tel que son auteur l'écrit. *La retirer de la théorie* (Suppr) laisse le fichier où il est, et
 *Annuler* la remet. Un fichier déplacé le dit, avec *Le retrouver…*.
 
-Dans l'**onglet Arbre**, la colonne *Théorie* marque les coups que commentent tes études : leurs symboles, et combien
-de notes en disent plus qu'un symbole. Sous les coups, **Ce que disent tes études** liste les notes de la position
+Dans l'**onglet Arbre**, la colonne *Théorie* marque les coups que commentent vos études : leurs symboles, et combien
+de notes en disent plus qu'un symbole. Sous les coups, **Ce que disent vos études** liste les notes de la position
 affichée : la source de chacune, où elle est (*après 7.f4*, *sur 7…Db6*, ou *trouvée par transposition* avec ses
 propres coups quand ils atteignent la position dans un autre ordre), son texte, et sa ligne, qu'un clic ouvre sur
 l'Échiquier à son coup. La souris sur une note portant sur un coup montre ce coup comme la flèche de l'arbre ; sur une
 note portant sur la position, ses flèches et ses cases sur l'échiquier. Dans l'onglet **Notation**, *Théorie · 3*
-au-dessus des coups dit combien de notes a la position, et mène à l'onglet Arbre (Alt+3). Pendant qu'une de tes
+au-dessus des coups dit combien de notes a la position, et mène à l'onglet Arbre (Alt+3). Pendant qu'une de vos
 parties se joue en direct sur Lichess, les notes sont masquées avec l'arbre.
 
 ## Projets d'analyse
@@ -2470,29 +2472,30 @@ ne montre son arbre.
 <!-- en: the-training-page 843dc935 -->
 
 La page **Entraînement** rassemble ce qui revient aujourd'hui, puis les exercices par type. Elle est dans la barre entre
-Ouvertures et Lichess, dans les vues *Étude* et *Tout*. Une vue que tu as créée avant elle ne change pas d'elle-même :
-la page Accueil propose une fois d'ajouter la page à la vue affichée (*L'ajouter à …*, ou *Pas maintenant*), et Ctrl+K
-*Entraînement* y mène en attendant.
+Ouvertures et Lichess, dans les vues *Étude* et *Tout*. Une vue que vous avez créée avant elle ne change pas
+d'elle-même : la page Accueil propose une fois d'ajouter la page à la vue affichée (*L'ajouter à …*, ou *Pas
+maintenant*), et Ctrl+K *Entraînement* y mène en attendant.
 
 Son titre a sept sections : **Aujourd'hui** (la révision du jour, les types d'exercices, les problèmes à lancer),
-**Problèmes** (le même choix de problèmes, la base de Lichess gardée sur ton disque, tes résultats par thème),
-**Collections** (tes propres exercices, voir [Collections d'exercices](#collections-dexercices)), **Mes erreurs** (voir
-[Tes erreurs en exercices](#tes-erreurs-en-exercices)), **Deviner les coups** (voir [Deviner les
+**Problèmes** (le même choix de problèmes, la base de Lichess gardée sur votre disque, vos résultats par thème),
+**Collections** (vos propres exercices, voir [Collections d'exercices](#collections-dexercices)), **Mes erreurs** (voir
+[Vos erreurs en exercices](#vos-erreurs-en-exercices)), **Deviner les coups** (voir [Deviner les
 coups](#deviner-les-coups)), **Finales** (voir [Les finales contre les tables](#les-finales-contre-les-tables) et
 [Mats](#mats)) et **Vision** (voir [Vision de l'échiquier](#vision-de-léchiquier)). Une carte pour chaque type
-d'exercice mène à sa section. Tout fonctionne hors ligne ; ce qui part chez Lichess est indiqué là où tu le choisis.
+d'exercice mène à sa section. Tout fonctionne hors ligne ; ce qui part chez Lichess est indiqué là où vous le
+choisissez.
 
 ### La révision du jour
 <!-- en: the-days-review b7049c16 -->
 
 *À revoir aujourd'hui* compte ce que chaque type d'entraînement a à revoir aujourd'hui, chacun avec sa répétition
-espacée (FSRS), en une seule file : les erreurs de tes parties (voir [Tes erreurs en
-exercices](#tes-erreurs-en-exercices)), les positions de tes répertoires (leur entraînement reste sur la page
-Ouvertures, voir [S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)), les problèmes et les finales que tu as
-manqués. *Tout réviser* (Entrée) les prend l'un après l'autre sur la page Échiquier : tes erreurs à revoir, les
+espacée (FSRS), en une seule file : les erreurs de vos parties (voir [Vos erreurs en
+exercices](#vos-erreurs-en-exercices)), les positions de vos répertoires (leur entraînement reste sur la page
+Ouvertures, voir [S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)), les problèmes et les finales que vous
+avez manqués. *Tout réviser* (Entrée) les prend l'un après l'autre sur la page Échiquier : vos erreurs à revoir, les
 positions à revoir de chaque répertoire, les problèmes à revoir, puis les finales. À la fin de chacun, *Ensuite : …*
 (Entrée) continue, *Revenir à la page Entraînement* (Échap) s'arrête là ; ce qui a été répondu est gardé. À côté du
-bouton, le temps que cela devrait prendre, d'après le rythme de tes réponses ; en dessous, ce qui revient demain et d'ici
+bouton, le temps que cela devrait prendre, d'après le rythme de vos réponses ; en dessous, ce qui revient demain et d'ici
 trois jours. Quand des erreurs ou des problèmes sont à revoir avec d'autres types, *Seulement mes erreurs* et
 *Seulement les problèmes* les révisent seuls.
 
@@ -2503,84 +2506,87 @@ Ctrl+K *Tout réviser* aussi.
 <!-- en: puzzles fe4c2540 -->
 
 Lichess publie ses problèmes chaque mois sous forme de base (database.lichess.org, CC0) : 6 193 530 problèmes en
-novembre 2026, chacun avec son classement, ses thèmes et, avant le coup 20, son ouverture. RookStudio la garde sur ton
-disque et t'en donne des problèmes sans réseau.
+novembre 2026, chacun avec son classement, ses thèmes et, avant le coup 20, son ouverture. RookStudio la garde sur votre
+disque et vous en donne des problèmes sans réseau.
 
 **La base.** *Télécharger* récupère le fichier (environ 295 Mo) et le lit à mesure qu'il arrive dans un magasin
 d'environ 293 Mo dans le profil ; le fichier lui-même n'est pas gardé. Un téléchargement interrompu (*Annuler*, le
 réseau, le programme fermé) reprend là où il s'était arrêté : *Continuer*, ou *Recommencer*. *Un fichier déjà
-téléchargé…* lit à la place `lichess_db_puzzle.csv.zst` sur ton disque. Une fois la base là : *Mettre à jour* demande à
-database.lichess.org la date de son fichier et lit un fichier plus récent pendant que les problèmes gardés répondent ;
-*Retirer les problèmes* libère le disque (ton classement, tes résultats et tes problèmes à revoir restent, gardés à part). Rien
+téléchargé…* lit à la place `lichess_db_puzzle.csv.zst` sur votre disque. Une fois la base là : *Mettre à jour* demande
+à database.lichess.org la date de son fichier et lit un fichier plus récent pendant que les problèmes gardés répondent ;
+*Retirer les problèmes* libère le disque (votre classement, vos résultats et vos problèmes à revoir restent, gardés à part). Rien
 d'autre que la demande du fichier ne quitte la machine.
 
-**Le choix.** *Hors ligne* (la base) ou *En ligne* (ton compte Lichess, voir [Les problèmes Lichess en
-ligne](#les-problèmes-lichess-en-ligne)) ; un thème parmi les premiers proposés, chacun avec la fréquence à laquelle tu
-le résous du premier coup, ou parmi *Tous les thèmes…*, qui liste chaque thème et chaque ouverture avec ses problèmes
-(tape quelques lettres pour en trouver un) ; et une difficulté, l'une des cinq de Lichess : *Très facile* (600 points
-sous ton classement), *Plus facile* (300 sous), *Ton classement*, *Plus difficile* (300 au-dessus), *Très difficile*
-(600 au-dessus). *Commencer · 20 problèmes* (Entrée) lance une série proche du classement choisi, jamais un problème
-déjà vu ; Ctrl+K a *Problèmes : Fourchette* et les autres thèmes, qui lancent aussitôt une série. Le choix est gardé
-pour la fois suivante. *Comment* donne une série, une course (voir [Courses](#courses)) ou des cycles Woodpecker (voir
-[Woodpecker](#woodpecker)) ; *D'où* *Une collection* prend tes propres exercices (voir [Collections
+**Le choix.** *Hors ligne* (la base) ou *En ligne* (votre compte Lichess, voir [Les problèmes Lichess en
+ligne](#les-problèmes-lichess-en-ligne)) ; un thème parmi les premiers proposés, chacun avec la fréquence à laquelle
+vous le résolvez du premier coup, ou parmi *Tous les thèmes…*, qui liste chaque thème et chaque ouverture avec ses
+problèmes (tape quelques lettres pour en trouver un) ; et une difficulté, l'une des cinq de Lichess : *Très facile* (600
+points sous votre classement), *Plus facile* (300 sous), *Votre classement*, *Plus difficile* (300 au-dessus), *Très
+difficile* (600 au-dessus). *Commencer · 20 problèmes* (Entrée) lance une série proche du classement choisi, jamais un
+problème déjà vu ; Ctrl+K a *Problèmes : Fourchette* et les autres thèmes, qui lancent aussitôt une série. Le choix est
+gardé pour la fois suivante. *Comment* donne une série, une course (voir [Courses](#courses)) ou des cycles Woodpecker
+(voir [Woodpecker](#woodpecker)) ; *D'où* *Une collection* prend vos propres exercices (voir [Collections
 d'exercices](#collections-dexercices)).
 
-**Une tranche de classement.** Hors ligne, *Tranche…* te laisse choisir toi-même le classement des problèmes, quel que
-soit le tien : de 1400 à 1600, par exemple. Son curseur va de 400 (et moins) à 3000 (et plus) par pas de 50 points ;
-derrière lui, les problèmes du thème choisi, par classement, le tien en pointillé. Fais glisser une borne, ou donne-lui
-le focus (Tab, ou un clic) et déplace-la avec ←/→ (50 points) ou Page préc./Page suiv. (200) ; Entrée ou un double-clic
-permet de la taper exactement. La ligne en dessous dit combien de problèmes de la tranche tu n'as jamais vus. Une série
-les prend au hasard dans toute la tranche, et jamais en dehors : quand elle en compte moins de 20, la série est plus
-courte, et la ligne le dit avant qu'elle commence. Ces problèmes comptent pour ton classement comme les autres. Dans
-Ctrl+K, une tranche tapée après le thème lance aussitôt une série : « problèmes fourchette 1400-1600 », « problèmes
-1800-2000 ». En ligne, Lichess ne connaît que ses cinq niveaux : une tranche choisie hors ligne y demande *Ton
-classement*, et reste pour les problèmes hors ligne.
+**Une tranche de classement.** Hors ligne, *Tranche…* vous laisse choisir vous-même le classement des problèmes, quel
+que soit le vôtre : de 1400 à 1600, par exemple. Son curseur va de 400 (et moins) à 3000 (et plus) par pas de 50
+points ; derrière lui, les problèmes du thème choisi, par classement, le vôtre en pointillé. Faites glisser une borne,
+ou donnez-lui le focus (Tab, ou un clic) et déplacez-la avec ←/→ (50 points) ou Page préc./Page suiv. (200) ; Entrée ou
+un double-clic permet de la taper exactement. La ligne en dessous dit combien de problèmes de la tranche vous n'avez
+jamais vus. Une série les prend au hasard dans toute la tranche, et jamais en dehors : quand elle en compte moins de 20,
+la série est plus courte, et la ligne le dit avant qu'elle commence. Ces problèmes comptent pour votre classement comme
+les autres. Dans Ctrl+K, une tranche tapée après le thème lance aussitôt une série : « problèmes fourchette 1400-1600 »,
+« problèmes 1800-2000 ». En ligne, Lichess ne connaît que ses cinq niveaux : une tranche choisie hors ligne y demande
+*Votre classement*, et reste pour les problèmes hors ligne.
 
 **Une série** prend la page Échiquier, dont la colonne devient celle du problème, comme le fait l'entraînement des
 répertoires ; la partie de l'échiquier attend parmi les parties récentes et revient après. L'échiquier montre la
-position de ton côté, le coup que l'adversaire vient de jouer en vert pâle. Joue ton coup sur l'échiquier, ou tape-le
-(ses lettres, puis Entrée) ; RookStudio joue les réponses de l'adversaire, le reste de la solution. Pendant la question,
-le moteur, l'arbre et tes notes sont masqués, de même que les thèmes du problème.
+position de votre côté, le coup que l'adversaire vient de jouer en vert pâle. Jouez votre coup sur l'échiquier, ou
+tapez-le (ses lettres, puis Entrée) ; RookStudio joue les réponses de l'adversaire, le reste de la solution. Pendant la
+question, le moteur, l'arbre et vos notes sont masqués, de même que les thèmes du problème.
 
 - **Alt+H** : un indice, la case de la pièce à jouer en bleu ; le problème compte alors comme manqué.
 - **Espace** : « Je ne sais pas » ; la solution est montrée et le problème compte comme manqué.
 - **Échap** : arrêter ; ce qui a été répondu est gardé.
 
-Juste : la solution en coups, la variation de ton classement et les thèmes du problème ; *Suivant* vient sur Entrée, ou
+Juste : la solution en coups, la variation de votre classement et les thèmes du problème ; *Suivant* vient sur Entrée,
+ou
 d'elle-même après une seconde (le réglage de l'entraînement des répertoires) ; *Analyser ici* (Alt+A) lance le moteur sur
 la position ; *La partie sur lichess.org* ouvre la partie d'où vient le problème. Tout coup qui mate est juste, comme
-sur Lichess. Faux : ton coup en orange et le premier coup de la solution en flèche verte ; *Réessayer* (Entrée) le fait
-rejouer, sans compter de nouveau ; *La solution coup par coup* (→) la joue un coup à la fois ; *Suivant* continue.
+sur Lichess. Faux : votre coup en orange et le premier coup de la solution en flèche verte ; *Réessayer* (Entrée) le
+fait rejouer, sans compter de nouveau ; *La solution coup par coup* (→) la joue un coup à la fois ; *Suivant* continue.
 
-À la fin : les problèmes résolus du premier coup, ceux manqués, la variation de ton classement, et les manqués (un clic
+À la fin : les problèmes résolus du premier coup, ceux manqués, la variation de votre classement, et les manqués (un
+clic
 montre la position avec la solution) ; *Réviser les 3 maintenant* (autant que de manqués) les redemande sans compter, *Revenir à la page
 Entraînement* quitte.
 
-**Ton classement** est celui de RookStudio, calculé avec Glicko-2 comme Lichess calcule ses classements de problèmes :
-un problème résolu du premier coup, sans indice, est gagné contre le classement du problème. Il part de ton classement
-de problèmes Lichess quand ton compte est associé, sinon de 1500, et bouge vite tant qu'il est nouveau ; les résultats
-des problèmes hors ligne ne peuvent pas retourner à Lichess. *Tes problèmes*, la dernière carte de la section Problèmes,
-dit comment tu t'en sors sur une période (voir [Tes problèmes](#tes-problèmes)).
+**Votre classement** est celui de RookStudio, calculé avec Glicko-2 comme Lichess calcule ses classements de problèmes :
+un problème résolu du premier coup, sans indice, est gagné contre le classement du problème. Il part de votre classement
+de problèmes Lichess quand votre compte est associé, sinon de 1500, et bouge vite tant qu'il est nouveau ; les résultats
+des problèmes hors ligne ne peuvent pas retourner à Lichess. *Vos problèmes*, la dernière carte de la section Problèmes,
+dit comment vous vous en sortez sur une période (voir [Vos problèmes](#vos-problèmes)).
 
-Un problème que tu manques devient une carte de la révision du jour : il revient le lendemain, puis à intervalles plus
-longs chaque fois que tu le résous ; manqué de nouveau, plus tard dans la même série, puis le lendemain. Tout cela est
-gardé dans le dossier `puzzles` du profil (`rating.json`, `results.jsonl` une ligne par problème, `review.json`), la
+Un problème que vous manquez devient une carte de la révision du jour : il revient le lendemain, puis à intervalles plus
+longs chaque fois que vous le résolvez ; manqué de nouveau, plus tard dans la même série, puis le lendemain. Tout cela
+est gardé dans le dossier `puzzles` du profil (`rating.json`, `results.jsonl` une ligne par problème, `review.json`), la
 base dans `lichess-puzzles`.
 
 ### Les problèmes Lichess en ligne
 <!-- en: lichess-puzzles-online 51fd9d60 -->
 
-*En ligne* donne des problèmes de ton compte Lichess : des problèmes que tu n'as jamais vus, à ton classement Lichess,
-dont les résultats retournent à Lichess. Il faut ton compte associé (voir [Associer ton compte](#associer-ton-compte)) ;
-la première fois, Lichess demande deux permissions de plus, *puzzle:read* et *puzzle:write* : *Autoriser sur Lichess…*
-ouvre sa page, ton compte reste associé pendant ce temps, et le jeton qu'elle remplace est révoqué.
+*En ligne* donne des problèmes de votre compte Lichess : des problèmes que vous n'avez jamais vus, à votre classement
+Lichess, dont les résultats retournent à Lichess. Il faut votre compte associé (voir [Associer votre
+compte](#associer-votre-compte)) ; la première fois, Lichess demande deux permissions de plus, *puzzle:read* et
+*puzzle:write* : *Autoriser sur Lichess…* ouvre sa page, votre compte reste associé pendant ce temps, et le jeton
+qu'elle remplace est révoqué.
 
 *Obtenir un lot · 50 problèmes* demande à Lichess cinquante problèmes du thème et de la difficulté choisis. Le lot est
-gardé sur ton disque : il se résout aussi hors ligne, en autant de séries que tu veux (*Reprendre · encore N*). *Classé*
-ou *Non classé, pour essayer* est envoyé avec chaque réponse. À la fin du lot, ses réponses partent chez Lichess en une
-requête, qui apporte le lot suivant ; ton classement Lichess bouge alors, et la page dit quand les dernières réponses
-ont été prises. Lichess demande aux programmes de ne pas télécharger sa collection par ces requêtes : la base est là
-pour cela.
+gardé sur votre disque : il se résout aussi hors ligne, en autant de séries que vous voulez (*Reprendre · encore N*).
+*Classé* ou *Non classé, pour essayer* est envoyé avec chaque réponse. À la fin du lot, ses réponses partent chez
+Lichess en une requête, qui apporte le lot suivant ; votre classement Lichess bouge alors, et la page dit quand les
+dernières réponses ont été prises. Lichess demande aux programmes de ne pas télécharger sa collection par ces requêtes :
+la base est là pour cela.
 
 Quand Lichess ne peut pas prendre les réponses, elles restent sur le disque, avec ce qu'il faut faire : trop de
 requêtes (429), renvoyées d'elles-mêmes une minute plus tard, même si RookStudio a été fermé entre-temps ; le réseau
@@ -2588,35 +2594,35 @@ coupé, renvoyées une minute plus tard ; le jeton refusé, envoyées une fois l
 maintenant* n'attend pas. Ce qui quitte la machine : le lot demandé (son thème ou son ouverture, sa difficulté), puis
 l'identifiant de chaque problème avec juste ou faux, classé ou non.
 
-### Tes problèmes
+### Vos problèmes
 <!-- en: your-puzzles ccf626dc -->
 
-La dernière carte de la section Problèmes dit comment tu t'en sors aux problèmes, à partir de tes réponses gardées dans
-le profil, calculé sur ta machine : rien n'en sort.
+La dernière carte de la section Problèmes dit comment vous vous en sortez aux problèmes, à partir de vos réponses
+gardées dans le profil, calculé sur votre machine : rien n'en sort.
 
 - **La période** : *Aujourd'hui* (depuis 4 h du matin, quand commence la journée d'entraînement), *7 jours*, *30 jours*,
-  *90 jours* ou *Tout* ; 30 jours d'abord, ton choix gardé.
+  *90 jours* ou *Tout* ; 30 jours d'abord, votre choix gardé.
 - **Les chiffres** : les problèmes joués ; la part juste du premier coup ; la performance, le classement auquel ces
   réponses étaient attendues contre les classements des problèmes, comme une performance de tournoi, dite par rapport à
-  ton classement (aucune sous 5 problèmes ; tout juste ou tout raté, 400 au-dessus du plus difficile ou sous le plus
-  facile) ; ton classement, son évolution et sa courbe sur la période ; les problèmes de la révision du jour, qu'un clic
-  ouvre.
+  votre classement (aucune sous 5 problèmes ; tout juste ou tout raté, 400 au-dessus du plus difficile ou sous le plus
+  facile) ; votre classement, son évolution et sa courbe sur la période ; les problèmes de la révision du jour, qu'un
+  clic ouvre.
 - **À travailler, points forts** : les thèmes qui ont 5 problèmes ou plus sur la période, classés par leur performance.
-  Sous ton classement, le plus bas d'abord, ils sont à travailler ; au-dessus, le plus haut d'abord, ce sont tes points
-  forts ; cinq de chaque. Chaque barre va de ton classement, le trait du milieu, à la performance du thème, 300 points à
-  ses bouts. Les thèmes qui disent la longueur d'un problème, son évaluation ou sa source (*Problème court*, *Écrasant*,
-  *Parties de maîtres*…) ne sont pas classés. Un clic sur un thème le choisit dans le bloc au-dessus pour ta prochaine
-  série, sa difficulté et sa façon gardées ; Entrée la lance. *Par ouverture* classe de la même façon les familles
-  d'ouvertures ; un problème pris après le 20e coup n'en a pas.
+  Sous votre classement, le plus bas d'abord, ils sont à travailler ; au-dessus, le plus haut d'abord, ce sont vos
+  points forts ; cinq de chaque. Chaque barre va de votre classement, le trait du milieu, à la performance du thème, 300
+  points à ses bouts. Les thèmes qui disent la longueur d'un problème, son évaluation ou sa source (*Problème court*,
+  *Écrasant*, *Parties de maîtres*…) ne sont pas classés. Un clic sur un thème le choisit dans le bloc au-dessus pour
+  votre prochaine série, sa difficulté et sa façon gardées ; Entrée la lance. *Par ouverture* classe de la même façon
+  les familles d'ouvertures ; un problème pris après le 20e coup n'en a pas.
 - **Tous les thèmes** : chaque thème de la période dans un tableau, trié par un clic sur une colonne ; en gris, ceux qui
   ont moins de 5 problèmes.
-- **Les problèmes de la période** : les plus récents d'abord, *Ratés seulement* si tu veux, 50 à la fois. Un clic sur
-  l'un montre sa position, ton coup en orange quand tu l'as raté, la solution en vert. *Le rejouer, sans compter*
-  (Entrée sur la ligne montrée) le pose sur l'Échiquier, ton classement et ces chiffres laissés tels quels ; *Analyser
-  ici* l'ouvre sur l'Échiquier avec le moteur ; *La partie sur lichess.org* ouvre la partie d'où il vient.
+- **Les problèmes de la période** : les plus récents d'abord, *Ratés seulement* si vous voulez, 50 à la fois. Un clic
+  sur l'un montre sa position, votre coup en orange quand vous l'avez raté, la solution en vert. *Le rejouer, sans
+  compter* (Entrée sur la ligne montrée) le pose sur l'Échiquier, votre classement et ces chiffres laissés tels quels ;
+  *Analyser ici* l'ouvre sur l'Échiquier avec le moteur ; *La partie sur lichess.org* ouvre la partie d'où il vient.
 
 Ce qui compte : les problèmes d'une série hors ligne et des lots Lichess résolus ici, justes du premier coup sans
-indice, comme les compte ton classement. La révision du jour pose des problèmes déjà vus, et les courses, les cycles
+indice, comme les compte votre classement. La révision du jour pose des problèmes déjà vus, et les courses, les cycles
 Woodpecker et les collections gardent leurs propres chiffres : aucun d'eux n'est dans cette carte.
 
 Chaque réponse garde désormais son problème (sa position, ses coups, son ouverture). Celles gardées avant, qui n'en ont
@@ -2625,15 +2631,15 @@ liste des problèmes de la période) : une ligne le dit à mesure, *Annuler* l'a
 restent sans leur ouverture ni leur position. Ce qui a été trouvé est gardé dans le fichier `puzzles/past.json` du
 profil.
 
-*Ton tableau sur lichess.org*, quand ton compte est associé, ouvre la propre page de Lichess dans ton navigateur, pour
-les problèmes résolus là-bas ; rien n'est envoyé par RookStudio. Dans Ctrl+K, *Problèmes : tes chiffres* montre la
-carte, et *Problèmes : ton thème le plus faible* lance une série du thème le plus loin sous ton classement.
+*Votre tableau sur lichess.org*, quand votre compte est associé, ouvre la propre page de Lichess dans votre navigateur,
+pour les problèmes résolus là-bas ; rien n'est envoyé par RookStudio. Dans Ctrl+K, *Problèmes : vos chiffres* montre la
+carte, et *Problèmes : votre thème le plus faible* lance une série du thème le plus loin sous votre classement.
 
 ### Courses
 <!-- en: races 5ed5a248 -->
 
 *Comment*, dans la section Problèmes, donne trois courses en plus d'*Une série*, sur la base hors ligne ou sur une
-collection. Ton classement reste tel quel : la vitesse n'est pas la force.
+collection. Votre classement reste tel quel : la vitesse n'est pas la force.
 
 - **Contre la montre** : 3 ou 5 minutes ; cinq justes d'affilée ajoutent 5 secondes, une erreur en retire 10 et le
   problème suivant arrive. Ailleurs, Puzzle Storm ou un Puzzle Rush chronométré.
@@ -2642,10 +2648,10 @@ collection. Ton classement reste tel quel : la vitesse n'est pas la force.
 - **Trois erreurs** : la troisième erreur arrête la course, sans pendule ou avec 3 ou 5 minutes. Ailleurs, le mode
   Survival de Puzzle Rush.
 
-Les problèmes deviennent plus difficiles l'un après l'autre : le premier à 400 points sous ton classement, puis 30 de
+Les problèmes deviennent plus difficiles l'un après l'autre : le premier à 400 points sous votre classement, puis 30 de
 plus chacun, jamais deux fois le même dans une course, ceux du mois passé en dernier. Une course se joue sur la page
-Échiquier : le problème suivant vient aussitôt, sans indice ni *Je ne sais pas*, le moteur, l'arbre et tes notes muets
-jusqu'à la fin ; Échap deux fois l'arrête (la pendule continue après le premier appui). À la fin : ton score face au
+Échiquier : le problème suivant vient aussitôt, sans indice ni *Je ne sais pas*, le moteur, l'arbre et vos notes muets
+jusqu'à la fin ; Échap deux fois l'arrête (la pendule continue après le premier appui). À la fin : votre score face au
 record du mode, de la pendule et du thème (ceux du jour et de la semaine à côté), les problèmes manqués, le plus
 difficile résolu, le temps par problème, et chaque problème dans l'ordre (un clic montre sa position et sa solution) ;
 *Une autre* (Entrée), *Réviser les 4 maintenant*, *Revenir à la page Entraînement*. Un problème manqué va dans la
@@ -2655,7 +2661,7 @@ courses sont gardées dans le fichier `puzzles/races.jsonl` du profil.
 ### Collections d'exercices
 <!-- en: collections-of-exercises a77c875d -->
 
-La section **Collections** garde tes propres exercices. *Importer des exercices…* (Ctrl+O, un fichier déposé sur la page
+La section **Collections** garde vos propres exercices. *Importer des exercices…* (Ctrl+O, un fichier déposé sur la page
 Entraînement, ou Ctrl+K *Importer des exercices…*) lit un fichier en arrière-plan, avec *Annuler* :
 
 - EPD : la position, et bm (le coup à trouver, ou plusieurs) ou am (le coup à éviter) ; id et c0 donnent le nom et le
@@ -2665,7 +2671,7 @@ Entraînement, ou Ctrl+K *Importer des exercices…*) lit un fichier en arrière
 - une liste de FEN (.txt, un par ligne) : pas de solution, le moteur juge.
 
 Avant de rien garder, l'import dit ce qu'il a lu et les lignes qu'il a écartées, avec leur numéro et la raison (un bm
-illégal, un roi manquant) : corrige-les dans le fichier et importe-le de nouveau, et seules les nouvelles positions
+illégal, un roi manquant) : corrigez-les dans le fichier et importez-le de nouveau, et seules les nouvelles positions
 entrent. *Ses manqués vont à revoir* envoie les exercices manqués dans la révision du jour ; la case est décochée au
 départ, pour une suite de tests. La liste donne pour chaque collection ses exercices, ses résultats et ses cartes ; son
 menu ⋯ la résout, la renomme (F2), l'exporte en EPD ou en PGN, remet ses résultats à zéro ou la supprime (Suppr) : une
@@ -2673,16 +2679,16 @@ barre dit ce qui part, et Ctrl+Z la rétablit.
 
 Une collection se résout depuis la section Problèmes : *D'où* *Une collection*, puis *Comment* : une série de 20 dans
 son ordre, depuis là où elle s'est arrêtée, ou une course, ses exercices mélangés. Une solution écrite décide ; sans
-elle, et pour am, le moteur d'analyse juge : 2 secondes sur la position, 2 après ton coup, juste à 0,3 pion au plus du
-meilleur (0,5 pour am), comme pour tes erreurs. Une course avec pendule laisse de côté les exercices que le moteur juge.
-Les collections ne touchent pas à ton classement. Elles sont gardées dans le dossier `puzzles/collections` du profil.
+elle, et pour am, le moteur d'analyse juge : 2 secondes sur la position, 2 après votre coup, juste à 0,3 pion au plus du
+meilleur (0,5 pour am), comme pour vos erreurs. Une course avec pendule laisse de côté les exercices que le moteur juge.
+Les collections ne touchent pas à votre classement. Elles sont gardées dans le dossier `puzzles/collections` du profil.
 
 ### Woodpecker
 <!-- en: woodpecker f6b26853 -->
 
 *Comment* *Woodpecker* résout un jeu fixe en cycles, chacun visant la moitié du temps du précédent (la méthode d'Axel
 Smith et Hans Tikkanen, *The Woodpecker Method*). *Un nouveau jeu…* le tire une fois pour toutes : des problèmes de la
-base par thèmes, classements (proposés : de ton classement moins 200 à plus 100) et taille (de 50 à 500, 100 proposé),
+base par thèmes, classements (proposés : de votre classement moins 200 à plus 100) et taille (de 50 à 500, 100 proposé),
 ceux jamais vus d'abord ; ou une collection, entière ou ses premiers exercices. Un seul jeu est en cours à la fois.
 
 Le premier cycle n'a pas d'objectif : il mesure. Chaque cycle mélange l'ordre ; sa pendule compte le temps passé sur les
@@ -2692,91 +2698,93 @@ jour. À la fin d'un cycle : les temps et les justes des cycles, et l'objectif s
 moins de 10 secondes par problème) après un repos de deux jours, proposé et jamais imposé ; la page Accueil dit quand le
 cycle suivant est prêt. Un cycle qui tient son objectif avec 95 % de justes termine le jeu. Les jeux attendent dans la
 section Collections avec leurs cycles : *Reprendre*, *Redémarrer* (un nouveau cycle 1), *Supprimer…* (Ctrl+Z le
-rétablit). Ton classement reste tel quel. Les jeux sont gardés dans le dossier `puzzles/woodpecker` du profil.
+rétablit). Votre classement reste tel quel. Les jeux sont gardés dans le dossier `puzzles/woodpecker` du profil.
 
-### Tes erreurs en exercices
+### Vos erreurs en exercices
 <!-- en: your-mistakes-as-exercises b0e75f68 -->
 
-Les erreurs de tes propres parties reviennent en exercices : la position avant ton coup, pour trouver mieux. Tes
-parties sont celles où tu joues sous un de tes noms (voir [Tes noms](#tes-noms)), dans tes bases. Chacune qui a un
+Les erreurs de vos propres parties reviennent en exercices : la position avant votre coup, pour trouver mieux. Vos
+parties sont celles où vous jouez sous un de vos noms (voir [Vos noms](#vos-noms)), dans vos bases. Chacune qui a un
 bilan (voir [Le bilan d'une partie](#le-bilan-dune-partie)) donne les coups que le bilan a marqués **?** et **??** de
-ton côté, là où un meilleur coup est net : le bilan a cherché la position assez profondément pour nommer son meilleur
-coup (sa troisième passe au moins), et la partie n'était pas décidée de toute façon (le meilleur coup du bilan te garde
-dans la partie ; ton coup n'a pas gardé un gain). Les imprécisions (?!) sont laissées de côté : elles ont rarement une
-seule bonne réponse.
+votre côté, là où un meilleur coup est net : le bilan a cherché la position assez profondément pour nommer son meilleur
+coup (sa troisième passe au moins), et la partie n'était pas décidée de toute façon (le meilleur coup du bilan vous
+garde dans la partie ; votre coup n'a pas gardé un gain). Les imprécisions (?!) sont laissées de côté : elles ont
+rarement une seule bonne réponse.
 
 La section **Mes erreurs** compte les exercices et les parties d'où ils viennent, ceux à revoir aujourd'hui, les
-nouveaux et ceux que tu sais, à revoir plus tard. Leurs types viennent de *Ce qu'il faut travailler* de chaque bilan :
-fourchettes, pièces laissées en prise, finales de tours… ; une pastille pour chacun limite la liste et la séance à ce
-type, *Tous les types* les prend tous. La liste donne pour chaque exercice sa partie, où et quand elle a été jouée, ton
-coup et celui du bilan, et quand il revient. *Commencer · N exercices* (Entrée) demande ceux à revoir, puis les nouveaux
-du jour (autant par jour que les nouvelles positions des répertoires).
+nouveaux et ceux que vous savez, à revoir plus tard. Leurs types viennent de *Ce qu'il faut travailler* de chaque
+bilan : fourchettes, pièces laissées en prise, finales de tours… ; une pastille pour chacun limite la liste et la séance
+à ce type, *Tous les types* les prend tous. La liste donne pour chaque exercice sa partie, où et quand elle a été jouée,
+votre coup et celui du bilan, et quand il revient. *Commencer · N exercices* (Entrée) demande ceux à revoir, puis les
+nouveaux du jour (autant par jour que les nouvelles positions des répertoires).
 
-Tes dernières parties sans bilan sont indiquées sous la liste : *En faire le bilan · en arrière-plan* en fait le bilan
+Vos dernières parties sans bilan sont indiquées sous la liste : *En faire le bilan · en arrière-plan* en fait le bilan
 l'une après l'autre, comme la page Échiquier fait le bilan d'une partie (son moteur, ses réglages, les processus laissés
 à côté d'un tournoi), chaque bilan gardé avec sa partie ; leurs exercices viennent partie par partie. La progression, le
 temps restant et *Annuler* s'affichent pendant ce temps ; les bilans attendent pendant que la page Échiquier analyse.
 
 **Un exercice** prend la page Échiquier, dont la colonne devient celle de l'exercice, comme le fait l'entraînement des
-répertoires : la partie jusqu'à la position, de ton côté, le dernier coup de l'adversaire en vert pâle ; sous
-l'échiquier, quand elle a été jouée et ce que tu as joué alors. Joue ton coup sur l'échiquier, ou tape-le. Le meilleur
-coup du bilan est juste aussitôt ; tout autre coup est cherché par le moteur du bilan aux réglages du bilan (un thread,
-son nombre de nœuds, depuis une table vide), et il est juste quand il perd 0,3 pion au plus par rapport au meilleur coup
-du bilan, ou garde un gain que le bilan ne marquerait pas. Le moteur, l'arbre et tes notes sont masqués pendant la
-question.
+répertoires : la partie jusqu'à la position, de votre côté, le dernier coup de l'adversaire en vert pâle ; sous
+l'échiquier, quand elle a été jouée et ce que vous avez joué alors. Jouez votre coup sur l'échiquier, ou tapez-le. Le
+meilleur coup du bilan est juste aussitôt ; tout autre coup est cherché par le moteur du bilan aux réglages du bilan (un
+thread, son nombre de nœuds, depuis une table vide), et il est juste quand il perd 0,3 pion au plus par rapport au
+meilleur coup du bilan, ou garde un gain que le bilan ne marquerait pas. Le moteur, l'arbre et vos notes sont masqués
+pendant la question.
 
 - **Alt+H** : un indice, la case de la pièce à jouer en bleu.
 - **Espace** : « Je ne sais pas » ; le coup du bilan est montré.
 - **Échap** : arrêter ; ce qui a été répondu est gardé.
 
 Chaque réponse est notée d'elle-même, comme une position d'un répertoire : juste du premier coup, *correct* ; juste après
-un indice ou après plus de 20 secondes, *difficile* ; fausse, *à revoir*. Juste : la ligne du bilan et celle de ta
-partie, ce que le bilan disait de ton coup, et quand l'exercice revient ; *Ouvrir la partie à ce coup* l'ouvre sur la
-page Échiquier. Faux : ton coup en orange, le coup du bilan en flèche verte, et ce que le moteur a trouvé après le tien ;
+un indice ou après plus de 20 secondes, *difficile* ; fausse, *à revoir*. Juste : la ligne du bilan et celle de votre
+partie, ce que le bilan disait de votre coup, et quand l'exercice revient ; *Ouvrir la partie à ce coup* l'ouvre sur la
+page Échiquier. Faux : votre coup en orange, le coup du bilan en flèche verte, et ce que le moteur a trouvé après le vôtre ;
 *Réessayer* (Entrée) le fait rejouer sans compter de nouveau ; un exercice manqué revient quelques exercices plus tard,
 puis le lendemain.
 
 Les exercices à revoir comptent dans la révision du jour (voir [La révision du jour](#la-révision-du-jour)), *Seulement
-mes erreurs* les révise seuls ; Ctrl+K a *Réviser mes erreurs* et *Exercices tirés de mes erreurs*. Une position que ton
+mes erreurs* les révise seuls ; Ctrl+K a *Réviser mes erreurs* et *Exercices tirés de mes erreurs*. Une position que
+votre
 répertoire entraîne n'est pas prise ici : elle se travaille sur la page Ouvertures. Une partie retirée de sa base emporte
 ses exercices avec elle. Les exercices et leurs cartes sont gardés dans le dossier `mistakes` du profil
-(`exercises.json`, et `answers.jsonl`, une ligne par réponse) ; tes parties ne changent pas, et rien ne quitte la
-machine. Ce que disent tes parties ordonne aussi les thèmes des problèmes : les types de tes erreurs du dernier mois
+(`exercises.json`, et `answers.jsonl`, une ligne par réponse) ; vos parties ne changent pas, et rien ne quitte la
+machine. Ce que disent vos parties ordonne aussi les thèmes des problèmes : les types de vos erreurs du dernier mois
 viennent en premier parmi eux, indiqués sous les pastilles.
 
-### Tes noms
+### Vos noms
 <!-- en: your-names 4a0ddfdd -->
 
-*Réglages › Tes noms* (ou la section *Mes erreurs*, avant tout nom) liste les noms sous lesquels tu joues, comme tes
-bases les écrivent : une partie où l'un d'eux joue est la tienne. Un nom correspond par ses mots entiers, sans tenir
+*Réglages › Vos noms* (ou la section *Mes erreurs*, avant tout nom) liste les noms sous lesquels vous jouez, comme vos
+bases les écrivent : une partie où l'un d'eux joue est la vôtre. Un nom correspond par ses mots entiers, sans tenir
 compte de la casse ni des accents : *Tester* est *Tester, Sam* et *TESTER, S.*, *Sam Tester* est *Tester, Sam*, mais
-*Test* n'est personne. Le nom de ton compte Lichess associé compte de lui-même. Clique sur un nom pour le retirer : les
-exercices de ses parties s'en vont, mais leurs cartes sont gardées, et reviennent avec eux si tu ajoutes de nouveau le
-nom.
+*Test* n'est personne. Le nom de votre compte Lichess associé compte de lui-même. Cliquez sur un nom pour le retirer :
+les exercices de ses parties s'en vont, mais leurs cartes sont gardées, et reviennent avec eux si vous ajoutez de
+nouveau le nom.
 
 ### Deviner les coups
 <!-- en: guessing-the-moves e004de63 -->
 
-**Deviner les coups** rejoue une partie de tes bases d'un côté : à chacun de ses coups, tu devines celui qui a été joué.
+**Deviner les coups** rejoue une partie de vos bases d'un côté : à chacun de ses coups, vous devinez celui qui a été
+joué.
 Le moteur note chaque réponse par rapport au coup de la partie : *comme la partie* 3 points ; *aussi bon* selon le moteur
 (0,2 pion de moins au plus, ou mieux) 2 ; *jouable* (0,5 pion de moins au plus) 1 ; sinon aucun. C'est le moteur
-d'analyse, sur un thread, une seconde par coup ; le coup de la partie est cherché pendant que tu réfléchis.
+d'analyse, sur un thread, une seconde par coup ; le coup de la partie est cherché pendant que vous réfléchissez.
 
 *Une partie au hasard* en tire une de la base choisie, à travers un filtre : le filtre rapide de la liste des parties
-(joueurs, événement, un code ECO, une année) et l'Elo des joueurs. Choisis ton camp, puis *Commencer · une partie au
-hasard* (Entrée). Avec *Les coups de la théorie passent d'eux-mêmes* (gardé pour la prochaine fois), l'exercice commence
-là où la partie quitte les coups qu'ont joués beaucoup de parties de tes bases (leur arbre d'ouvertures). *La partie de
-la page Échiquier* fait deviner la partie affichée depuis sa position, pour le camp au trait : Ctrl+K *Deviner les
-coups* sur la page Échiquier.
+(joueurs, événement, un code ECO, une année) et l'Elo des joueurs. Choisissez votre camp, puis *Commencer · une partie
+au hasard* (Entrée). Avec *Les coups de la théorie passent d'eux-mêmes* (gardé pour la prochaine fois), l'exercice
+commence là où la partie quitte les coups qu'ont joués beaucoup de parties de vos bases (leur arbre d'ouvertures). *La
+partie de la page Échiquier* fait deviner la partie affichée depuis sa position, pour le camp au trait : Ctrl+K *Deviner
+les coups* sur la page Échiquier.
 
 La partie prend la page Échiquier, dont la colonne devient celle de l'exercice ; la partie n'est pas modifiée, et ses
-coups suivants ne sont pas montrés. Après chaque réponse : ton coup en flèche bleue, celui de la partie en flèche verte,
-les points et les deux évaluations ; la partie continue d'elle-même après un instant (Entrée aussitôt), la réponse de
-l'adversaire jouée, et le coup suivant est à toi. En dessous : chaque réponse et ses points, et le score jusqu'ici. À la
-fin : tes points, combien de réponses étaient le coup de la partie, les pions perdus par coup en moyenne, et les coups
-qui t'ont coûté le plus (un clic montre leur position) ; toute la partie est sur l'échiquier, ← et → la parcourent.
-Chaque partie devinée est gardée dans le dossier `guess` du profil ; la page Entraînement montre les points de la
-dernière.
+coups suivants ne sont pas montrés. Après chaque réponse : votre coup en flèche bleue, celui de la partie en flèche
+verte, les points et les deux évaluations ; la partie continue d'elle-même après un instant (Entrée aussitôt), la
+réponse de l'adversaire jouée, et le coup suivant est à vous. En dessous : chaque réponse et ses points, et le score
+jusqu'ici. À la fin : vos points, combien de réponses étaient le coup de la partie, les pions perdus par coup en
+moyenne, et les coups qui vous ont coûté le plus (un clic montre leur position) ; toute la partie est sur l'échiquier, ←
+et → la parcourent. Chaque partie devinée est gardée dans le dossier `guess` du profil ; la page Entraînement montre les
+points de la dernière.
 
 ### Les finales contre les tables
 <!-- en: endgames-against-the-tables 6ded57cf -->
@@ -2785,57 +2793,58 @@ La section **Finales** est un catalogue de finales à gagner ou à tenir, jouée
 en quatre groupes. *Mats élémentaires* : la dame, la tour, les deux fous, fou et cavalier. *Pions* : l'opposition, la
 règle du carré, le pion passé éloigné, la manœuvre de Réti. *Tours* : Lucena, Philidor, Vancura, tour contre pion, tour
 et deux pions contre tour. *Pièces et dame* : dame contre tour, dame contre pion, le mauvais fou, tour contre fou, fou
-contre cavalier. Chacune dit ce qu'elle demande (*mat*, *gain* ou *tenir la nulle*) et où tu en es : *à faire*, *fait*,
-*fait en 9 (les tables : 7)* pour un mat, *à refaire* après une faute. Une finale à laquelle les tables disponibles ne
+contre cavalier. Chacune dit ce qu'elle demande (*mat*, *gain* ou *tenir la nulle*) et où vous en êtes : *à faire*,
+*fait*, *fait en 9 (les tables : 7)* pour un mat, *à refaire* après une faute. Une finale à laquelle les tables
+disponibles ne
 peuvent pas répondre est grisée, ses pièces indiquées (voir [Des tables pour les finales](#des-tables-pour-les-finales)) ;
-survole-en une pour l'idée qui la gagne ou la tient. Un clic la joue ; ensuite ↑ et ↓ en choisissent une autre et
+survolez-en une pour l'idée qui la gagne ou la tient. Un clic la joue ; ensuite ↑ et ↓ en choisissent une autre et
 Entrée la joue. Ctrl+K a *Finale : Lucena* et les autres.
 
 **Une finale** prend la page Échiquier, dont la colonne devient celle de la finale, comme le font les problèmes ; la
-partie de l'échiquier attend parmi les parties récentes. Tu joues de ton côté ; les tables répondent à chaque coup par
-celui qui résiste le plus longtemps (avec les tables Syzygy, le plus long jusqu'à la prochaine prise ou le prochain coup
-de pion, et parmi les coups aussi longs celui qui te laisse le moins de bonnes réponses). Au-dessus de la question : le
-verdict des tables maintenant (*Les tables : les Blancs gagnent*), et à quelle distance, les coups jusqu'au mat quand
-Lichess les connaît, sinon les coups au plus avant une prise ou un coup de pion.
+partie de l'échiquier attend parmi les parties récentes. Vous jouez de votre côté ; les tables répondent à chaque coup
+par celui qui résiste le plus longtemps (avec les tables Syzygy, le plus long jusqu'à la prochaine prise ou le prochain
+coup de pion, et parmi les coups aussi longs celui qui vous laisse le moins de bonnes réponses). Au-dessus de la
+question : le verdict des tables maintenant (*Les tables : les Blancs gagnent*), et à quelle distance, les coups
+jusqu'au mat quand Lichess les connaît, sinon les coups au plus avant une prise ou un coup de pion.
 
-- **Ctrl+Z** : reprendre ton dernier coup et la réponse des tables.
+- **Ctrl+Z** : reprendre votre dernier coup et la réponse des tables.
 - **Alt+H** : le bon coup, en flèche verte ; la finale compte alors comme faite avec aide.
 - **Recommencer** : retour au départ. **Échap** : arrêter.
 
 Chaque coup est jugé aussitôt. Un coup qui change un gain en nulle, ou une nulle en perte, est une faute : les tables
 répondent, puis la colonne le dit (*1.Rd5? Re7 : c'est nulle, maintenant*) avec les coups qui gardaient le résultat
-(*Coups qui gardaient le gain : 1.Rd6!, 1.Rf6!*, leurs cases en vert, ton coup en orange) et l'idée de la finale.
+(*Coups qui gardaient le gain : 1.Rd6!, 1.Rf6!*, leurs cases en vert, votre coup en orange) et l'idée de la finale.
 *Reprendre* (Entrée, ou Ctrl+Z) le fait rejouer ; *Voir le gain* le reprend et écrit la ligne des tables à partir de là ;
 *Continuer quand même* continue dans le nouveau verdict. En dessous, le verdict au départ et chaque coup qui l'a changé.
 
-Un gain compte au mat, ou dès qu'un de tes pions devient dame ou que l'autre roi est seul, le gain gardé ; dans les mats
-élémentaires, le mat lui-même est le but, tes coups comparés au mat des tables depuis le départ. Une nulle compte quand
+Un gain compte au mat, ou dès qu'un de vos pions devient dame ou que l'autre roi est seul, le gain gardé ; dans les mats
+élémentaires, le mat lui-même est le but, vos coups comparés au mat des tables depuis le départ. Une nulle compte quand
 une règle annule la partie (pat, matériel insuffisant, la triple répétition, les cinquante coups), ou après 15 coups
 tenus. À la fin : *Recommencer* (Entrée), *Suivant :* la finale suivante pas encore faite, *Revenir à la page
 Entraînement*.
 
 La position d'avant une faute devient une carte de la révision du jour (voir [La révision du
 jour](#la-révision-du-jour)) : elle revient le lendemain, la finale rejouée à partir d'elle, puis à intervalles plus
-longs chaque fois que tu la gagnes ou la tiens sans faute (avec de l'aide, elle compte comme difficile ; une faute,
+longs chaque fois que vous la gagnez ou la tenez sans faute (avec de l'aide, elle compte comme difficile ; une faute,
 comme manquée). Ctrl+K *Réviser les finales manquées*.
 
-**Tirées de tes parties** prend les positions de 7 pièces ou moins parmi tes erreurs (voir [Tes erreurs en
-exercices](#tes-erreurs-en-exercices)), là où le bilan de ta partie a vu le gain, ou la nulle, s'échapper. *Commencer* les
-joue l'une après l'autre contre les tables, chacune depuis la position avant ton coup ; une position que les tables
+**Tirées de vos parties** prend les positions de 7 pièces ou moins parmi vos erreurs (voir [Vos erreurs en
+exercices](#vos-erreurs-en-exercices)), là où le bilan de votre partie a vu le gain, ou la nulle, s'échapper. *Commencer* les
+joue l'une après l'autre contre les tables, chacune depuis la position avant votre coup ; une position que les tables
 disent perdue de toute façon est laissée de côté. Les résultats et les cartes sont gardés dans le dossier `endgames` du
 profil (`record.json`).
 
 ### Des tables pour les finales
 <!-- en: tables-for-the-endgames 0e49bbca -->
 
-Les tables sont celles de ton disque, les dossiers Syzygy des tournois (*Adjudication* > tables de finales, voir [Les
+Les tables sont celles de votre disque, les dossiers Syzygy des tournois (*Adjudication* > tables de finales, voir [Les
 tables de finales sur la page Échiquier](#les-tables-de-finales-sur-la-page-échiquier)), avec celles du profil une fois
-téléchargées ; pour plus de pièces qu'elles n'en contiennent, celles de Lichess en ligne, jusqu'à 7 pièces, avec ton
+téléchargées ; pour plus de pièces qu'elles n'en contiennent, celles de Lichess en ligne, jusqu'à 7 pièces, avec votre
 accord pour les tables en ligne (celui de la page Échiquier, voir [En ligne pour l'analyse](#en-ligne-pour-lanalyse)).
 Pendant qu'un tournoi joue dans le processus du programme, les tables du disque sont à lui : celles de Lichess
 répondent en attendant, ou la finale attend.
 
-Quand une finale demande des tables que tu n'as pas, la section le dit (*Pas de tables pour « Lucena »*) et propose
+Quand une finale demande des tables que vous n'avez pas, la section le dit (*Pas de tables pour « Lucena »*) et propose
 trois solutions :
 
 - **Télécharger les tables de 3 à 5 pièces** (290 fichiers, 938 Mo) depuis le miroir de Lichess, un fichier à la fois,
@@ -2847,7 +2856,7 @@ trois solutions :
 - **Celles de Lichess, en ligne** : jusqu'à 7 pièces, une requête par position jouée ; les choisir donne l'accord.
 
 Sans tables, les finales qui en ont besoin sont grisées, chacune avec ce qu'il lui faut ; les autres exercices
-fonctionnent. En ligne, une coupure fait attendre la finale : ton coup est gardé, et jugé quand le réseau revient
+fonctionnent. En ligne, une coupure fait attendre la finale : votre coup est gardé, et jugé quand le réseau revient
 (*Réessayer maintenant* n'attend pas) ; un 429 attend la minute que demande Lichess. Ce qui quitte la machine : avec les
 tables du disque, rien ; avec celles de Lichess, chaque position jouée, sous forme de FEN ; pour le téléchargement, la
 demande de chaque fichier.
@@ -2857,70 +2866,70 @@ demande de chaque fichier.
 
 La carte **Mats** (dans la section Finales, à laquelle mène la carte de la section Aujourd'hui) lance 20 problèmes de mat
 de Lichess (voir [Problèmes](#problèmes)) : en 1 à 5 coups, ou par motif (du couloir, de l'étouffé, d'Anastasia, arabe,
-de Boden, des deux fous, du crochet), chaque pastille avec la fréquence à laquelle tu le résous du premier coup. Ils
-viennent de la base sur ton disque, sinon d'un lot de ton compte Lichess ; sans l'un ni l'autre, le clic mène à la
-section Problèmes. Les mats élémentaires contre les tables sont dans le catalogue ci-dessus, tes coups comptés par
+de Boden, des deux fous, du crochet), chaque pastille avec la fréquence à laquelle vous le résolvez du premier coup. Ils
+viennent de la base sur votre disque, sinon d'un lot de votre compte Lichess ; sans l'un ni l'autre, le clic mène à la
+section Problèmes. Les mats élémentaires contre les tables sont dans le catalogue ci-dessus, vos coups comptés par
 rapport au mat des tables.
 
 ### Vision de l'échiquier
 <!-- en: board-vision dd34b350 -->
 
-La section **Vision** entraîne à voir l'échiquier dans ta tête. Rien ne quitte la machine ; les records sont gardés dans
-le `vision.json` du profil.
+La section **Vision** entraîne à voir l'échiquier dans votre tête. Rien ne quitte la machine ; les records sont gardés
+dans le `vision.json` du profil.
 
-**Coordonnées** : trente secondes de cases. *Trouver la case* : une case est nommée, clique dessus sur un échiquier sans
-ses lettres ni ses chiffres ; *Nommer la case* : une case est marquée en bleu, tape son nom (une lettre, puis un
+**Coordonnées** : trente secondes de cases. *Trouver la case* : une case est nommée, cliquez dessus sur un échiquier
+sans ses lettres ni ses chiffres ; *Nommer la case* : une case est marquée en bleu, tapez son nom (une lettre, puis un
 chiffre). Vu des Blancs, des Noirs, ou *Au hasard*, l'échiquier tournant case après case. Une faute montre la case
-demandée en vert et la tienne en orange. À la fin, ton compte et ton record pour cette façon et ce côté. Entrée commence,
+demandée en vert et la vôtre en orange. À la fin, votre compte et votre record pour cette façon et ce côté. Entrée commence,
 Échap arrête.
 
 **À l'aveugle** : une partie contre le moteur de la page Jouer, à la force et avec les ouvertures choisies là-bas
-(*Changer sur la page Jouer*, voir [Contre un moteur](#contre-un-moteur)). Tu joues les Blancs, les Noirs ou l'un ou
+(*Changer sur la page Jouer*, voir [Contre un moteur](#contre-un-moteur)). Vous jouez les Blancs, les Noirs ou l'un ou
 l'autre au hasard ; l'échiquier masque toutes les pièces, toutes les pièces après le 10e coup, ou toutes sauf les pions,
-le dernier coup marqué. Tape tes coups, ou joue-les sur l'échiquier ; les coups joués jusqu'ici sont écrits dans la
-colonne. Garde Maj enfoncée un instant pour voir les pièces pendant 2 secondes, trois fois par partie ; F2 demande *Où
-est… ?* d'une pièce que ses mots seuls désignent (*le fou noir de cases noires*) : clique sur sa case, ou tape-la. Ta
-pendule est longue, celle du moteur courte ; chaque partie est ajoutée au `games/blindfold.pgn` du profil.
+le dernier coup marqué. Tapez vos coups, ou jouez-les sur l'échiquier ; les coups joués jusqu'ici sont écrits dans la
+colonne. Gardez Maj enfoncée un instant pour voir les pièces pendant 2 secondes, trois fois par partie ; F2 demande *Où
+est… ?* d'une pièce que ses mots seuls désignent (*le fou noir de cases noires*) : cliquez sur sa case, ou tapez-la.
+Votre pendule est longue, celle du moteur courte ; chaque partie est ajoutée au `games/blindfold.pgn` du profil.
 
 **Une ligne lue de tête** : une position d'une ouverture connue, les six coups qui suivent écrits à côté sans que les
-pièces bougent, puis une question : quelle pièce est sur une case qu'ils ont changée ? Clique sur la réponse, ou tape la
-pièce comme l'écrit le FEN (*N* un cavalier blanc, *n* un noir, *-* une case vide) ; l'échiquier montre alors la
+pièces bougent, puis une question : quelle pièce est sur une case qu'ils ont changée ? Cliquez sur la réponse, ou tapez
+la pièce comme l'écrit le FEN (*N* un cavalier blanc, *n* un noir, *-* une case vide) ; l'échiquier montre alors la
 position après les coups. Dix lignes par série.
 
 ## La page Jouer
 <!-- en: the-play-page 7168b30b -->
 
-La page **Jouer** a deux sections : *Contre un moteur*, une partie contre un moteur de ta bibliothèque jouée sur la page
-Échiquier, et *Sur Lichess*, tes parties Lichess jouées depuis RookStudio (voir [Sur Lichess](#sur-lichess)) et les
+La page **Jouer** a deux sections : *Contre un moteur*, une partie contre un moteur de votre bibliothèque jouée sur la
+page Échiquier, et *Sur Lichess*, vos parties Lichess jouées depuis RookStudio (voir [Sur Lichess](#sur-lichess)) et les
 arènes et tournois suisses de Lichess (voir [Arènes et tournois suisses](#arènes-et-tournois-suisses)) ; la section
 affichée en dernier revient. Elle est dans la barre après la page Entraînement, dans les vues *Étude* et *Tout*.
-Une vue que tu as créée avant elle ne change pas d'elle-même : la page Accueil propose une fois de l'ajouter à la vue
-affichée (*L'ajouter à …*, ou *Pas maintenant*), et Ctrl+K *Jouer contre un moteur* (ou *Jouer sur Lichess*) y mène en
-attendant, comme *Jouer contre un moteur* sur la page Accueil et *La page Jouer* dans la carte *Jouer une partie…* de la
-page Échiquier. Contre un moteur, rien ne quitte la machine : le moteur y tourne. Pendant qu'une de tes parties se joue
-en direct sur Lichess, la page le dit et ne lance aucune partie contre un moteur (voir [Fair-play](#fair-play)).
+Une vue que vous avez créée avant elle ne change pas d'elle-même : la page Accueil propose une fois de l'ajouter à la
+vue affichée (*L'ajouter à …*, ou *Pas maintenant*), et Ctrl+K *Jouer contre un moteur* (ou *Jouer sur Lichess*) y mène
+en attendant, comme *Jouer contre un moteur* sur la page Accueil et *La page Jouer* dans la carte *Jouer une partie…* de
+la page Échiquier. Contre un moteur, rien ne quitte la machine : le moteur y tourne. Pendant qu'une de vos parties se
+joue en direct sur Lichess, la page le dit et ne lance aucune partie contre un moteur (voir [Fair-play](#fair-play)).
 
 ### Contre un moteur
 <!-- en: against-an-engine 1cf4f880 -->
 
 Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) suffit.
 
-- **L'adversaire** : un moteur de ta bibliothèque, avec les forces qu'il peut prendre.
+- **L'adversaire** : un moteur de votre bibliothèque, avec les forces qu'il peut prendre.
 - **Sa force** : l'Elo qu'il vise (`UCI_Elo`, avec `UCI_LimitStrength`), sur sa propre échelle : une indication, pas un
   classement FIDE. Un moteur sans ce réglage joue à la place un nombre de nœuds par coup, de 1 à un million, moins pour
   un jeu plus faible. *Pleine force* le laisse à son meilleur, quoi que limite sa fiche.
-- **Son style : ses ouvertures**, ce qu'il joue avant ses propres coups : *Les siennes* (pas de livre) ; *Tes bases*
-  (les coups les plus joués là, dans toutes tes bases ayant un arbre d'ouvertures ou dans l'une d'elles) ; *Ton
-  répertoire* (les coups contre lesquels tu t'es préparé, puis le moteur ; tu joues la couleur du répertoire, que ce
-  choix règle) ; *Les parties d'un joueur* (les coups qu'un joueur a joués avec la couleur du moteur, d'une base nommée
-  *Lichess · nom*, comme en crée la préparation d'une partie contre lui, voir [Préparer une
+- **Son style : ses ouvertures**, ce qu'il joue avant ses propres coups : *Les siennes* (pas de livre) ; *Vos bases*
+  (les coups les plus joués là, dans toutes vos bases ayant un arbre d'ouvertures ou dans l'une d'elles) ; *Votre
+  répertoire* (les coups contre lesquels vous vous êtes préparé, puis le moteur ; vous jouez la couleur du répertoire,
+  que ce choix règle) ; *Les parties d'un joueur* (les coups qu'un joueur a joués avec la couleur du moteur, d'une base
+  nommée *Lichess · nom*, comme en crée la préparation d'une partie contre lui, voir [Préparer une
   partie](#préparer-une-partie)) ; *Un livre de la bibliothèque* (un livre Polyglot ou CTG de la page Livres, ses coups
   à éviter écartés). *Varier* choisit au hasard parmi les coups joués au moins 5 fois, aussi souvent qu'ils ont été
   joués (les coups d'un livre aussi souvent que le disent ses poids, ceux d'un répertoire aussi souvent les uns que les autres) ; décoché, le coup le plus joué, le coup
   principal d'un livre d'abord. Une fois que ses ouvertures n'ont plus de coup pour la position, le moteur joue jusqu'à
   la fin. Son style, ce sont ses ouvertures : les réglages propres du moteur restent sur sa fiche. Avec un
   handicap, les ouvertures rencontrent des positions qu'elles n'ont pas, et le moteur joue dès le premier coup.
-- **Toi** : les Blancs, les Noirs ou au hasard ; la pendule, des minutes et un incrément, *La même pour les deux* ou,
+- **Vous** : les Blancs, les Noirs ou au hasard ; la pendule, des minutes et un incrément, *La même pour les deux* ou,
   décoché, celle du moteur à part (temps inégal) ; depuis la position initiale, ou depuis celle de la page Échiquier.
 - **Le handicap** : ce que le moteur donne au départ : rien, son pion f, son cavalier b, sa tour a (le roque de ce côté
   disparaissant avec elle) ou sa dame ; une pièce qu'il n'a pas à son départ est grisée, et le Chess960 n'en a aucun.
@@ -2932,173 +2941,173 @@ page dit quand la machine est pleine.
 ### La partie contre un moteur
 <!-- en: the-game-against-an-engine bfdb25dc -->
 
-*Jouer* emmène la partie sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de ton côté, les pendules
-tournant dans les bandeaux des joueurs (celui du moteur avec sa force), et au-dessus de la colonne la carte de la
-partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Reprendre · Ctrl+Z*, *Indice · Alt+H*, *Arrêter*.
+*Jouer* emmène la partie sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de votre côté, les
+pendules tournant dans les bandeaux des joueurs (celui du moteur avec sa force), et au-dessus de la colonne la carte de
+la partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Reprendre · Ctrl+Z*, *Indice · Alt+H*, *Arrêter*.
 
-- Joue tes coups sur l'échiquier, ou tape-les : la première lettre d'un coup ouvre le champ, Entrée le joue.
+- Jouez vos coups sur l'échiquier, ou tapez-les : la première lettre d'un coup ouvre le champ, Entrée le joue.
 - **Les aides sont masquées jusqu'à la fin** : les onglets Analyse, Arbre, Références et Questions, l'analyse (Alt+A), la
   menace, l'analyse de la partie (Alt+G), les tables de finales et l'assistant. Le moteur ne montre rien de sa recherche
   non plus : ses évaluations arrivent avec la partie terminée. *Les montrer*, dans la carte ou à la place d'un onglet,
   les rend pendant la partie, qui est alors marquée *avec aides*.
-- *Reprendre* (Ctrl+Z) reprend ton dernier coup et la réponse du moteur, ou ton coup pendant que le moteur réfléchit,
-  les pendules comme elles étaient avant : compté, et écrit dans la partie.
-- *Indice* (Alt+H) : à ton tour, le coup du moteur d'analyse après une seconde de recherche, en flèche verte ; trois par
-  partie, comptés et écrits dans la partie.
+- *Reprendre* (Ctrl+Z) reprend votre dernier coup et la réponse du moteur, ou votre coup pendant que le moteur
+  réfléchit, les pendules comme elles étaient avant : compté, et écrit dans la partie.
+- *Indice* (Alt+H) : à votre tour, le coup du moteur d'analyse après une seconde de recherche, en flèche verte ; trois
+  par partie, comptés et écrits dans la partie.
 - *Proposer la nulle* : le moteur répond avec son prochain coup. Il accepte la nulle quand il se fait mater ou est
   nettement moins bien, ou quand il n'est pas mieux une fois 20 coups joués ; un coup de ses ouvertures la refuse.
 - *Abandonner…* demande Entrée, ou un second clic, dans les quelques secondes ; *Arrêter* termine la partie sans
   résultat, enregistrée telle quelle.
-- Là où les ouvertures du moteur se sont terminées, la notation le dit (*fin de ton répertoire · puis le moteur*).
+- Là où les ouvertures du moteur se sont terminées, la notation le dit (*fin de votre répertoire · puis le moteur*).
 
 Fermer RookStudio pendant la partie la garde : au prochain lancement, elle revient sur la page Échiquier, ses pendules
-attendant que tu la reprennes (*Reprendre*, Entrée) ou que tu l'arrêtes (*L'arrêter*). Une autre partie ouverte sur
-l'échiquier entre-temps laisse la tienne continuer, ta pendule tournant quand c'est à toi de jouer : *Revenir à la
+attendant que vous la repreniez (*Reprendre*, Entrée) ou que vous l'arrêtiez (*L'arrêter*). Une autre partie ouverte sur
+l'échiquier entre-temps laisse la vôtre continuer, votre pendule tournant quand c'est à vous de jouer : *Revenir à la
 partie* la ramène.
 
 ### Après la partie
 <!-- en: after-the-game 44d80f6b -->
 
 À la fin, les aides reviennent, et la carte dit comment la partie s'est terminée (*Nulle : triple répétition au coup
-34*), contre quoi et comment : la force, ta couleur, la pendule, les reprises, les indices, avec ou sans aides. La partie
+34*), contre quoi et comment : la force, votre couleur, la pendule, les reprises, les indices, avec ou sans aides. La partie
 est enregistrée dans la base **Mes parties contre les moteurs**, créée à la première partie, avec ses réglages dans ses
 balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
 `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, avec la position de départ),
 `Takebacks`, `Hints`, `Aids`. Ctrl+S l'y remet après une modification.
 
 - *Faire son bilan* (Entrée) : l'analyse de la partie, comme le fait Alt+G (voir [Le bilan d'une
-  partie](#le-bilan-dune-partie)) ; une fois le bilan fait, tes erreurs y deviennent des exercices (voir [Tes erreurs en
-  exercices](#tes-erreurs-en-exercices)) quand tes noms disent que la partie est la tienne (voir [Tes noms](#tes-noms)).
+  partie](#le-bilan-dune-partie)) ; une fois le bilan fait, vos erreurs y deviennent des exercices (voir [Vos erreurs en
+  exercices](#vos-erreurs-en-exercices)) quand vos noms disent que la partie est la vôtre (voir [Vos noms](#vos-noms)).
 - *Revanche, couleurs inversées* : le même choix, l'autre couleur.
 - *Changer les réglages* : la page Jouer.
 - *Fermer* : la partie reste sur l'échiquier comme n'importe quelle partie.
 
-En dessous, **tes parties contre ce moteur à ce niveau** : gagnées, nulles et perdues, celles avec aides à part et non
-comptées, et où tu as perdu la dernière (*une finale de tours*), avec si elle est parmi tes exercices. Le niveau suivant
-se choisit là ou sur la page Jouer : rien ne monte de lui-même. Chaque partie est aussi une ligne du `play/games.jsonl`
-du profil.
+En dessous, **vos parties contre ce moteur à ce niveau** : gagnées, nulles et perdues, celles avec aides à part et non
+comptées, et où vous avez perdu la dernière (*une finale de tours*), avec si elle est parmi vos exercices. Le niveau
+suivant se choisit là ou sur la page Jouer : rien ne monte de lui-même. Chaque partie est aussi une ligne du
+`play/games.jsonl` du profil.
 
 ### Sur Lichess
 <!-- en: on-lichess 37d530b3 -->
 
-La section **Sur Lichess** de la page Jouer joue tes parties Lichess depuis RookStudio, par la Board API de Lichess, qui
+La section **Sur Lichess** de la page Jouer joue vos parties Lichess depuis RookStudio, par la Board API de Lichess, qui
 est faite pour des personnes. Elle a deux moitiés, *Parties*, décrite ici, et *Tournois* (voir [Arènes et tournois
-suisses](#arènes-et-tournois-suisses)) ; celle affichée en dernier revient. Il faut ton compte associé (voir [Associer
-ton compte](#associer-ton-compte)) ; la première fois, Lichess demande une permission de plus, *Jouer tes parties* (`board:play`) : *Autoriser sur Lichess…* (Entrée)
-ouvre la page de Lichess, ton compte reste associé pendant ce temps, et le jeton qu'elle remplace est révoqué. RookStudio
-ne joue jamais un coup que tu n'as pas joué. Ce qui quitte la machine : tes recherches d'adversaire et tes défis, tes
-coups, tes messages de discussion, nulles et abandons, avec le jeton de ton compte ; les choix sont gardés dans le
+suisses](#arènes-et-tournois-suisses)) ; celle affichée en dernier revient. Il faut votre compte associé (voir [Associer
+votre compte](#associer-votre-compte)) ; la première fois, Lichess demande une permission de plus, *Jouer vos parties* (`board:play`) : *Autoriser sur Lichess…* (Entrée)
+ouvre la page de Lichess, votre compte reste associé pendant ce temps, et le jeton qu'elle remplace est révoqué. RookStudio
+ne joue jamais un coup que vous n'avez pas joué. Ce qui quitte la machine : vos recherches d'adversaire et vos défis,
+vos coups, vos messages de discussion, nulles et abandons, avec le jeton de votre compte ; les choix sont gardés dans le
 `play/lichess.json` du profil.
 
 - **Chercher une partie** : rapide (10+0, 10+5, 15+10), classique (30+0, 30+20) ou par correspondance (1 à 14 jours par
-  coup), classée ou non, contre des adversaires de tout classement ou d'un classement proche du tien à cette cadence
+  coup), classée ou non, contre des adversaires de tout classement ou d'un classement proche du vôtre à cette cadence
   (±). Lichess garde le blitz et le bullet pour son site : un programme ne les cherche pas, et le blitz reste possible en
   défi direct. *Chercher un adversaire* (Entrée) met la recherche dans le salon de Lichess une fois le flux d'événements
   de Lichess ouvert, comme Lichess le demande, pour que le début de la partie ne soit pas manqué. Une recherche en direct
   vit tant que RookStudio la tient ouverte : Échap la retire, de même que fermer RookStudio ; la partie trouvée s'ouvre
   sur la page Échiquier. Une recherche par correspondance reste dans le salon jusqu'à ce que quelqu'un l'accepte (l'API
-  ne peut pas la retirer ; le salon de lichess.org le peut), et sa partie arrive parmi tes parties en cours.
+  ne peut pas la retirer ; le salon de lichess.org le peut), et sa partie arrive parmi vos parties en cours.
 - **Défier un joueur** : son nom, la cadence (3+2, 5+3, 10+5, 15+10, 3 jours, ou *autre…* : minutes et secondes ajoutées
   par coup, ou jours par coup ; trois minutes au moins, l'incrément compté quarante fois, puisque la Board API ne joue
-  pas de bullet), classée ou non, ta couleur. Un défi en direct attend la réponse tant que tu restes (Échap, ou *Le
+  pas de bullet), classée ou non, votre couleur. Un défi en direct attend la réponse tant que vous restez (Échap, ou *Le
   retirer*). Refusé, la raison de Lichess est indiquée (*trop rapide pour lui*) avec d'autres cadences à un clic (plus
   lentes après « trop rapide ») ; accepté, la partie s'ouvre sur la page Échiquier.
 - **Un défi reçu** arrive en haut de la section (*Accepter* · Entrée, *Refuser ▾* avec les raisons de Lichess : *Pas
   maintenant*, *Plus tard*, *Trop rapide pour moi*, *Trop lent pour moi*, *Amicales seulement*, *Classées seulement*),
-  sur la page Accueil sous *En cours*, et dans un avis au coin de la fenêtre où que tu sois, avec un son quand les sons
-  sont activés ; *Plus tard* met l'avis de côté. Pendant une partie en direct, il attend la fin de la partie. Une partie
-  que la Board API ne peut pas jouer (bullet, une variante autre que le Chess960) se joue sur lichess.org.
-- **Tes parties en cours** : celles où c'est à toi de jouer d'abord, avec le temps qui reste pour jouer ; un clic en
-  ouvre une sur la page Échiquier, où ton coup se joue.
+  sur la page Accueil sous *En cours*, et dans un avis au coin de la fenêtre où que vous soyez, avec un son quand les
+  sons sont activés ; *Plus tard* met l'avis de côté. Pendant une partie en direct, il attend la fin de la partie. Une
+  partie que la Board API ne peut pas jouer (bullet, une variante autre que le Chess960) se joue sur lichess.org.
+- **Vos parties en cours** : celles où c'est à vous de jouer d'abord, avec le temps qui reste pour jouer ; un clic en
+  ouvre une sur la page Échiquier, où votre coup se joue.
 
 Le flux d'événements est celui du [Fair-play](#fair-play) : Lichess en ouvre un par jeton, et il dit les débuts et les
-fins des parties, les défis reçus et le sort de ceux que tu as envoyés.
+fins des parties, les défis reçus et le sort de ceux que vous avez envoyés.
 
 ### Une partie sur Lichess
 <!-- en: a-game-on-lichess 15ac0e49 -->
 
-La partie se joue sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de ton côté, les classements et
-les pendules des joueurs dans leurs bandeaux, et au-dessus de la colonne la carte de la partie : ce qu'elle est
+La partie se joue sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de votre côté, les classements
+et les pendules des joueurs dans leurs bandeaux, et au-dessus de la colonne la carte de la partie : ce qu'elle est
 (*Classée · Rapide 10+5 contre …*), à qui c'est de jouer, *Proposer la nulle*, *Abandonner…* (Entrée, ou un second clic,
 dans les quelques secondes), *Proposer de reprendre le coup*, *Annuler la partie* (avant que les deux camps aient joué),
 *Discussion* (la discussion des joueurs), *Ouvrir sur lichess.org*.
 
-- En direct, tes coups partent dès qu'ils sont joués, sur l'échiquier ou tapés (la première lettre d'un coup ouvre le
-  champ, Entrée le joue). Un coup joué pendant le tour de ton adversaire attend le tien (une flèche en pointillés), et il
-  est alors joué s'il est légal ; Échap le retire. Avant ton premier coup, la carte décompte le temps que donne Lichess
-  avant d'annuler la partie.
-- Par correspondance, un coup attend ta confirmation (*Ton coup : 10.g4 · pas encore envoyé*, une flèche sur
-  l'échiquier) : *Envoyer* (Entrée), ou *Le reprendre* (Échap). La carte liste tes autres parties par correspondance, à
+- En direct, vos coups partent dès qu'ils sont joués, sur l'échiquier ou tapés (la première lettre d'un coup ouvre le
+  champ, Entrée le joue). Un coup joué pendant le tour de votre adversaire attend le vôtre (une flèche en pointillés), et il
+  est alors joué s'il est légal ; Échap le retire. Avant votre premier coup, la carte décompte le temps que donne
+  Lichess avant d'annuler la partie.
+- Par correspondance, un coup attend votre confirmation (*Votre coup : 10.g4 · pas encore envoyé*, une flèche sur
+  l'échiquier) : *Envoyer* (Entrée), ou *Le reprendre* (Échap). La carte liste vos autres parties par correspondance, à
   un clic.
-- La proposition de nulle ou la demande de reprise de ton adversaire arrive dans la carte avec *Accepter* et *Refuser* ;
-  la tienne attend sa réponse. Si ton adversaire quitte la partie, la carte décompte jusqu'à ce que Lichess te laisse
-  revendiquer la victoire (*Revendiquer la victoire*, *Réclamer la nulle*).
-- **Les aides** : le verrouillage du [Fair-play](#fair-play) tient, comme pour toute partie à toi. En direct, toutes les
-  aides sont verrouillées sur chaque position : les onglets Analyse, Arbre, Références et Questions, l'analyse, la
+- La proposition de nulle ou la demande de reprise de votre adversaire arrive dans la carte avec *Accepter* et
+  *Refuser* ; la vôtre attend sa réponse. Si votre adversaire quitte la partie, la carte décompte jusqu'à ce que Lichess
+  vous laisse revendiquer la victoire (*Revendiquer la victoire*, *Réclamer la nulle*).
+- **Les aides** : le verrouillage du [Fair-play](#fair-play) tient, comme pour toute partie à vous. En direct, toutes
+  les aides sont verrouillées sur chaque position : les onglets Analyse, Arbre, Références et Questions, l'analyse, la
   menace, les tables, le cloud et l'assistant. Par correspondance, le moteur, le cloud, les tables et l'assistant sont
-  verrouillés sur la partie ; l'arbre de tes bases et tes livres restent ouverts, puisque Lichess y autorise un livre.
-- **Une coupure** : la carte le dit (*ta pendule tourne sur Lichess*) et réessaie d'elle-même, après 1, 2, 3, puis
+  verrouillés sur la partie ; l'arbre de vos bases et vos livres restent ouverts, puisque Lichess y autorise un livre.
+- **Une coupure** : la carte le dit (*votre pendule tourne sur Lichess*) et réessaie d'elle-même, après 1, 2, 3, puis
   toutes les 5 secondes ; toute la partie revient avec la connexion, la discussion aussi. Un coup joué entre-temps ne
-  part pas : rejoue-le une fois la connexion revenue. *Ouvrir la partie sur lichess.org* reste à portée de main.
+  part pas : rejouez-le une fois la connexion revenue. *Ouvrir la partie sur lichess.org* reste à portée de main.
 - **Fermer RookStudio** pendant une partie en direct demande d'abord (*Rester* · Échap, *Fermer quand même*) : la partie
-  continue sur Lichess, ta pendule tournant. Au prochain lancement, une partie encore en cours revient sur la page
+  continue sur Lichess, votre pendule tournant. Au prochain lancement, une partie encore en cours revient sur la page
   Échiquier, et la page Accueil la montre en premier. Une autre partie ouverte sur l'échiquier entre-temps laisse la
-  tienne continuer : *Revenir à la partie* la ramène.
-- À la fin, la carte dit comment la partie s'est terminée et ce qu'elle a fait à ton classement ; la partie arrive dans
-  ta base Lichess, avec l'analyse de Lichess quand il y en a une, son bilan à un clic, comme tes autres parties
-  terminées (voir [Tes parties terminées](#tes-parties-terminées)). *Une autre partie* cherche de nouveau avec la même
+  vôtre continuer : *Revenir à la partie* la ramène.
+- À la fin, la carte dit comment la partie s'est terminée et ce qu'elle a fait à votre classement ; la partie arrive
+  dans votre base Lichess, avec l'analyse de Lichess quand il y en a une, son bilan à un clic, comme vos autres parties
+  terminées (voir [Vos parties terminées](#vos-parties-terminées)). *Une autre partie* cherche de nouveau avec la même
   cadence.
 
 ### Arènes et tournois suisses
 <!-- en: arenas-and-swiss-tournaments 042061fe -->
 
 La moitié *Tournois* de la section **Sur Lichess** de la page Jouer rejoint une arène de Lichess, ou un tournoi suisse
-d'une de tes équipes, et joue ses parties depuis RookStudio. La carte *Tournois Lichess* de la page Lichess y mène
+d'une de vos équipes, et joue ses parties depuis RookStudio. La carte *Tournois Lichess* de la page Lichess y mène
 aussi, *Rejoindre* sur la ligne d'une arène (voir [Les tournois Lichess](#les-tournois-lichess)).
 
 - **Ce que Lichess permet.** Sa Board API ne joue que des parties rapides, classiques et par correspondance, jamais de
   blitz ni de bullet en tournoi : ces arènes-là se suivent dans la mosaïque et se jouent sur lichess.org, et leur
-  ligne le dit, avec le lien. La section liste les arènes rapides et classiques que tu peux jouer.
+  ligne le dit, avec le lien. La section liste les arènes rapides et classiques que vous pouvez jouer.
 - **La première fois**, Lichess demande une permission de plus, `tournament:write` (pour rejoindre un tournoi, s'y
   mettre en pause et le quitter) ; `board:play`, pour jouer, est déjà donnée. *Autoriser sur Lichess…* (Entrée) ouvre
-  la page de Lichess ; ton compte reste associé en attendant, et le jeton qu'elle remplace est révoqué.
-- **Rejoindre une arène** : ses conditions telles que Lichess les juge, chacune avec tes chiffres (*Au moins 20 parties
-  classées en Rapide (toi : 312)*), une condition manquante dite avant que tu rejoignes ; ses règles en une ligne
+  la page de Lichess ; votre compte reste associé en attendant, et le jeton qu'elle remplace est révoqué.
+- **Rejoindre une arène** : ses conditions telles que Lichess les juge, chacune avec vos chiffres (*Au moins 20 parties
+  classées en Rapide (vous : 312)*), une condition manquante dite avant que vous rejoigniez ; ses règles en une ligne
   chacune, et *Les règles complètes sur lichess.org* ; *Rejoindre* (Entrée). Un refus est dit avec les mots de
   Lichess : pour une arène réservée aux membres d'une équipe, *Ouvrir l'équipe sur lichess.org*, car RookStudio ne gère
   pas les équipes.
 - **En attendant une partie** : Lichess n'apparie un joueur absent de la page de l'arène que pendant une minute, aussi
-  RookStudio te réinscrit-il chaque minute pendant que tu attends ; fermé, il ne le fait plus, et tu n'es plus apparié,
-  tes points restant. La partie suivante s'ouvre d'elle-même sur la page Échiquier.
-- **La ligne de l'arène**, au-dessus de la section et de la carte de la partie : ton rang sur tant de joueurs, tes
-  points, la série (*le prochain gain compte double*), le temps restant, et *Pause* (Alt+P), qui te retire après la
-  partie en cours, tes points restant ; *Retour dans l'arène* (Alt+P) te réinscrit. La page de l'arène est demandée
-  toutes les 15 secondes ; après un 429 (trop de requêtes), son classement attend une minute et le dit, tes parties
+  RookStudio vous réinscrit-il chaque minute pendant que vous attendez ; fermé, il ne le fait plus, et vous n'êtes plus
+  apparié, vos points restant. La partie suivante s'ouvre d'elle-même sur la page Échiquier.
+- **La ligne de l'arène**, au-dessus de la section et de la carte de la partie : votre rang sur tant de joueurs, vos
+  points, la série (*le prochain gain compte double*), le temps restant, et *Pause* (Alt+P), qui vous retire après la
+  partie en cours, vos points restant ; *Retour dans l'arène* (Alt+P) vous réinscrit. La page de l'arène est demandée
+  toutes les 15 secondes ; après un 429 (trop de requêtes), son classement attend une minute et le dit, vos parties
   continuant.
 - **Jouer** : comme toute partie sur Lichess (voir [Une partie sur Lichess](#une-partie-sur-lichess)), avec *Berserk*
-  là où l'arène le permet, avant ton premier coup seulement (la moitié de ta pendule, un point de plus si tu gagnes) ;
-  Lichess ne permet ni de reprendre un coup ni d'annuler la partie dans un tournoi. Une partie de tournoi dont tu ne
-  joues pas le premier coup à temps est perdue, pas annulée, et la carte le dit. Sous la carte, la partie précédente à
-  sa fin : *Gagnée en 34 coups · +2 points · la série commence*.
-- **Les aides** restent verrouillées tant que tu es dans l'arène une fois qu'elle a commencé, entre deux parties
+  là où l'arène le permet, avant votre premier coup seulement (la moitié de votre pendule, un point de plus si vous
+  gagnez) ; Lichess ne permet ni de reprendre un coup ni d'annuler la partie dans un tournoi. Une partie de tournoi dont
+  vous ne jouez pas le premier coup à temps est perdue, pas annulée, et la carte le dit. Sous la carte, la partie
+  précédente à sa fin : *Gagnée en 34 coups · +2 points · la série commence*.
+- **Les aides** restent verrouillées tant que vous êtes dans l'arène une fois qu'elle a commencé, entre deux parties
   aussi, puisque la suivante arrive en quelques secondes : le moteur, l'arbre, le cloud, les tables, l'assistant et les
-  rapports (le dossier d'un joueur, un rapport d'ouverture, un tableau croisé). *Pause* te les rend (voir
+  rapports (le dossier d'un joueur, un rapport d'ouverture, un tableau croisé). *Pause* vous les rend (voir
   [Fair-play](#fair-play)).
-- **Sa fin** : ton rang et tes points ; chaque partie est dans *Lichess · ton nom*, comme tes parties terminées (voir
-  [Tes parties terminées](#tes-parties-terminées)), leur bilan proposé alors : *Faire le bilan de la dernière partie*,
-  *Ses parties dans la liste*. Fermer RookStudio pendant une arène demande d'abord : *Mettre en pause et fermer*, ou
-  *Rester* (Échap).
+- **Sa fin** : votre rang et vos points ; chaque partie est dans *Lichess · votre nom*, comme vos parties terminées
+  (voir [Vos parties terminées](#vos-parties-terminées)), leur bilan proposé alors : *Faire le bilan de la dernière
+  partie*, *Ses parties dans la liste*. Fermer RookStudio pendant une arène demande d'abord : *Mettre en pause et
+  fermer*, ou *Rester* (Échap).
 - **Un tournoi suisse**, pour les membres de son équipe : sa ronde sur tant, le classement après sa dernière ronde
-  (points, départage, performance), tes parties ronde par ronde, et l'heure de la ronde suivante. Deux minutes avant,
-  un avis dans le coin de la fenêtre le dit où que tu sois ; ta partie s'ouvre d'elle-même sur la page Échiquier, et une
-  partie dont tu ne joues pas le premier coup à temps est perdue. *Ses parties dans la mosaïque* montre les parties de
-  la ronde de ses huit premiers. Une fois qu'il est terminé, *Le garder dans une base…* prend ses parties, chacune avec
-  sa ronde, et son classement (son fichier TRF) dans *Tournois Lichess* ou une autre de tes bases : le tableau croisé
-  de la base le lit alors, exemptions et arrivées tardives comprises (voir [Tournois et tableaux
+  (points, départage, performance), vos parties ronde par ronde, et l'heure de la ronde suivante. Deux minutes avant,
+  un avis dans le coin de la fenêtre le dit où que vous soyez ; votre partie s'ouvre d'elle-même sur la page Échiquier,
+  et une partie dont vous ne jouez pas le premier coup à temps est perdue. *Ses parties dans la mosaïque* montre les
+  parties de la ronde de ses huit premiers. Une fois qu'il est terminé, *Le garder dans une base…* prend ses parties,
+  chacune avec sa ronde, et son classement (son fichier TRF) dans *Tournois Lichess* ou une autre de vos bases : le
+  tableau croisé de la base le lit alors, exemptions et arrivées tardives comprises (voir [Tournois et tableaux
   croisés](#tournois-et-tableaux-croisés)), à un clic avec *Ouvrir son tableau croisé*.
 
-Ce qui quitte la machine : pour suivre, le tournoi demandé et ses parties, sans compte ; pour rejoindre, avec ton
-jeton, l'inscription, la pause et tes coups. Une requête à la fois, une minute après un 429. Ctrl+K a *Jouer une arène
+Ce qui quitte la machine : pour suivre, le tournoi demandé et ses parties, sans compte ; pour rejoindre, avec votre
+jeton, l'inscription, la pause et vos coups. Une requête à la fois, une minute après un 429. Ctrl+K a *Jouer une arène
 ou un tournoi suisse sur Lichess*, *Rejoindre l'arène : …*, *Pause dans l'arène*, *Revenir à l'arène*, *Berserk* et
 *Garder le suisse dans une base…*.
 
@@ -3106,52 +3115,52 @@ ou un tournoi suisse sur Lichess*, *Rejoindre l'arène : …*, *Pause dans l'ar�
 <!-- en: the-lichess-page 0c6f9833 -->
 
 Tout ici est facultatif : RookStudio fonctionne sans compte et sans Internet, et ce qui part chez Lichess est indiqué
-là où tu le décides. Sa colonne de droite contient les services : les diffusions, les tournois de Lichess, Lichess TV,
-les joueurs suivis, les évaluations gardées hors ligne, *Tes moteurs sur lichess.org* dès qu'un de tes moteurs est
-proposé à l'échiquier d'analyse de lichess.org (voir [Ton moteur sur lichess.org](#ton-moteur-sur-lichessorg)), et ce
-que l'analyse peut demander en ligne.
+là où vous le décidez. Sa colonne de droite contient les services : les diffusions, les tournois de Lichess, Lichess TV,
+les joueurs suivis, les évaluations gardées hors ligne, *Vos moteurs sur lichess.org* dès qu'un de vos moteurs est
+proposé à l'échiquier d'analyse de lichess.org (voir [Votre moteur sur lichess.org](#votre-moteur-sur-lichessorg)), et
+ce que l'analyse peut demander en ligne.
 
-### Associer ton compte
+### Associer votre compte
 <!-- en: linking-your-account 8b1bc649 -->
 
-*Associer le compte…* ouvre lichess.org dans le navigateur, où tu autorises RookStudio sans lui donner de mot de
+*Associer le compte…* ouvre lichess.org dans le navigateur, où vous autorisez RookStudio sans lui donner de mot de
 passe. Lichess renvoie le navigateur vers 127.0.0.1, sur un port que seul RookStudio écoute pendant l'association ;
 sans réponse en 5 minutes, l'association s'arrête d'elle-même. Quand aucun navigateur ne s'ouvre, l'adresse s'affiche,
 à coller dans un navigateur de cette machine.
 
 Une fois le compte associé, la carte donne son nom et la date d'expiration de son jeton (un an après ; *Renouveler…* un
-mois avant). RookStudio ne lit que ton nom et tes données publiques, et en demande plus quand une fonction en a
-besoin : lire les diffusions, par exemple. Le jeton est gardé dans ton profil, lisible par toi seul ; *Dissocier* le
-révoque chez Lichess et le supprime ici, et tes bases restent. Un compte associé apporte l'explorateur d'ouvertures de
-Lichess dans l'onglet Arbre (les maîtres, tous les joueurs, un joueur), et tes parties synchronisées plus vite, tes
+mois avant). RookStudio ne lit que votre nom et vos données publiques, et en demande plus quand une fonction en a
+besoin : lire les diffusions, par exemple. Le jeton est gardé dans votre profil, lisible par vous seul ; *Dissocier* le
+révoque chez Lichess et le supprime ici, et vos bases restent. Un compte associé apporte l'explorateur d'ouvertures de
+Lichess dans l'onglet Arbre (les maîtres, tous les joueurs, un joueur), et vos parties synchronisées plus vite, vos
 parties privées aussi.
 
 ### Les parties d'un joueur
 <!-- en: a-players-games 3d841cf1 -->
 
-*Les parties d'un joueur* importe les parties publiques d'un joueur Lichess, toi ou un autre, dans une base
+*Les parties d'un joueur* importe les parties publiques d'un joueur Lichess, vous ou un autre, dans une base
 (*Lichess · nom*), sans compte aussi : *Importer*, puis *Synchroniser* pour les parties jouées depuis. Les parties
-arrivent par lots, les plus anciennes d'abord, et ce qui est reçu reste si tu annules. *Ce qui est demandé* : les
+arrivent par lots, les plus anciennes d'abord, et ce qui est reçu reste si vous annulez. *Ce qui est demandé* : les
 cadences (toutes ; blitz, rapide et classique ; classique et correspondance), depuis quand (la première partie, il y a un an,
 une date), les échecs standard et le Chess960 seulement. Les parties gardent leur lien vers lichess.org, leurs pendules
 et les évaluations de Lichess. *Compter les nouvelles parties à l'ouverture de la page Accueil* interroge Lichess au
 plus une fois par heure, avec le nom du joueur.
 
-### Tes études Lichess
+### Vos études Lichess
 <!-- en: your-lichess-studies 11bcbad8 -->
 
-*Tes études*, sur la page Lichess, liste les études de ton compte associé, les plus récemment modifiées d'abord. La
-première fois que la carte est ouverte, RookStudio demande à Lichess la permission de lire tes études (*Autoriser sur
-Lichess…*) : avec elle, tes études privées et non listées sont listées aussi ; *Sans elle*, seulement les publiques.
+*Vos études*, sur la page Lichess, liste les études de votre compte associé, les plus récemment modifiées d'abord. La
+première fois que la carte est ouverte, RookStudio demande à Lichess la permission de lire vos études (*Autoriser sur
+Lichess…*) : avec elle, vos études privées et non listées sont listées aussi ; *Sans elle*, seulement les publiques.
 La liste de Lichess donne le nom de chaque étude et la date de sa dernière modification ; ses chapitres s'affichent une
 fois qu'elle a été lue, et sa visibilité pour les études créées depuis RookStudio. L'étude d'un autre vient par son
 lien (voir [Liens Lichess](#liens-lichess)).
 
-Un clic sur une étude la lit la première fois : ses chapitres s'affichent, et restent dans ton profil, hors ligne
+Un clic sur une étude la lit la première fois : ses chapitres s'affichent, et restent dans votre profil, hors ligne
 aussi. *Ouvrir un chapitre sur l'Échiquier* (ou un double clic dessus) l'ouvre, vu du côté d'où Lichess le montre.
 *Importer dans une base* met chaque chapitre dans une base, comme une partie : *Études Lichess*, créée si elle manque,
 ou une autre choisie à côté. Refait, ou avec *Relire* une fois l'étude importée, seuls les chapitres modifiés depuis
-sont remplacés et les nouveaux ajoutés ; une partie que tu y as supprimée reste supprimée. *En faire une étude de
+sont remplacés et les nouveaux ajoutés ; une partie que vous y avez supprimée reste supprimée. *En faire une étude de
 théorie* montre ses commentaires dans l'onglet Arbre, relus avec l'étude (voir [Études de théorie](#études-de-théorie)) ;
 une étude jamais lue est d'abord lue.
 
@@ -3161,17 +3170,17 @@ sur sa ligne quand la carte est repliée, avec *Relire* : rien n'est télécharg
 modifiés depuis la lecture précédente sont marqués.
 
 **Depuis l'Échiquier**, *lichess.org…* › *Vers une étude Lichess…* ouvre à côté de l'échiquier une carte qui envoie la
-partie dans une de tes études (une étude pleine, à 64 chapitres, n'est pas proposée) ou dans une nouvelle, dont le nom
+partie dans une de vos études (une étude pleine, à 64 chapitres, n'est pas proposée) ou dans une nouvelle, dont le nom
 et la visibilité se choisissent là : privée, non listée ou publique, privée d'abord. Le nom du chapitre, le côté d'où
 il est vu et si les commentaires de l'assistant partent aussi (comme simples commentaires après ceux du coup) se
 choisissent dans la même carte ; Entrée envoie, Échap l'abandonne. Ce qui part, c'est la partie en PGN : ses en-têtes,
-ses coups et variantes, tes commentaires et symboles, ses flèches et cases, ses pendules ; les données des moteurs, les
-évaluations et tout le reste de ce qui est à toi restent ici. Le premier envoi demande à Lichess la permission d'écrire
-dans tes études. Une fois l'envoi fait, *L'ouvrir sur lichess.org* ou *Copier son lien*.
+ses coups et variantes, vos commentaires et symboles, ses flèches et cases, ses pendules ; les données des moteurs, les
+évaluations et tout le reste de ce qui est à vous restent ici. Le premier envoi demande à Lichess la permission d'écrire
+dans vos études. Une fois l'envoi fait, *L'ouvrir sur lichess.org* ou *Copier son lien*.
 
 Plus tard, le bandeau au-dessus des coups dit *Envoyée à Lichess · 2 modifications depuis*, avec *Envoyer les
 modifications* : les coups, variantes et notes du chapitre sont remplacés sur Lichess par ceux de la partie, ses
-balises aussi quand elles ont changé. Rien ne part de lui-même. Un chapitre ouvert depuis tes études dit *De ton étude
+balises aussi quand elles ont changé. Rien ne part de lui-même. Un chapitre ouvert depuis vos études dit *De votre étude
 Lichess*, et envoie ses modifications de la même façon.
 
 Les limites de Lichess : 64 chapitres par étude, 30 nouvelles études par jour.
@@ -3183,10 +3192,10 @@ Les diffusions officielles en direct, les plus connues d'abord (*Toutes les diff
 les prochaines. *Suivre* ouvre une ronde dans une mosaïque sur la page Lichess : la carte de chaque partie avec les
 noms, les pendules, le dernier coup, la barre d'évaluation, et le score et la ligne du moteur choisi dans *Analysées
 par* ; à droite, la partie choisie avec ses derniers coups, *Suivre sur l'échiquier* et *Copier le PGN*, puis la ronde.
-Les parties sont analysées sur ta machine, avec ton moteur, autant à la fois que le permettent les cœurs que laissent
-les tournois, la partie choisie en premier, et seulement tant que la mosaïque est affichée. Sur l'échiquier, la partie
-avance à chaque coup reçu ; revenir en arrière pour l'analyser la laisse avancer derrière, et *Retour au direct* la
-ramène ; *Retour à la mosaïque* (Échap) revient à la ronde.
+Les parties sont analysées sur votre machine, avec votre moteur, autant à la fois que le permettent les cœurs que
+laissent les tournois, la partie choisie en premier, et seulement tant que la mosaïque est affichée. Sur l'échiquier, la
+partie avance à chaque coup reçu ; revenir en arrière pour l'analyser la laisse avancer derrière, et *Retour au direct*
+la ramène ; *Retour à la mosaïque* (Échap) revient à la ronde.
 
 Lichess permet de suivre quatre rondes à la fois sans compte, huit avec un compte. Depuis août 2026, il ralentit
 fortement une diffusion suivie sans un compte autorisé à lire les diffusions : la première fois, RookStudio demande
@@ -3217,88 +3226,89 @@ nouveau les diffusions en cours.
 
 Une adresse Lichess collée avec Ctrl+V sur la page Échiquier ou sur la page Bases est reconnue sans rien demander à
 Lichess : une partie (`lichess.org/abcd1234`, avec `/white`, `/black` ou un coup après `#`), une étude ou un de ses
-chapitres, une ronde ou un tournoi de diffusion, une arène, un tournoi suisse, un joueur (`lichess.org/@/name`) ou tes
+chapitres, une ronde ou un tournoi de diffusion, une arène, un tournoi suisse, un joueur (`lichess.org/@/name`) ou vos
 favoris. Une adresse que RookStudio ne connaît pas est signalée comme telle, et rien n'est demandé.
 
 Une carte dit alors ce que c'est, où vont ses parties et ce qui est demandé à Lichess ; Entrée le fait, Échap
 l'abandonne :
 
 - une partie ou un chapitre s'ouvre sur l'échiquier, du côté et au coup que montre l'adresse, ou va dans une base ;
-- une étude, une diffusion, une arène, un tournoi suisse ou tes favoris arrivent dans une base en arrière-plan, leurs
+- une étude, une diffusion, une arène, un tournoi suisse ou vos favoris arrivent dans une base en arrière-plan, leurs
   parties comptées à mesure qu'elles arrivent, avec *Annuler* ; puis *Ouvrir la base* ;
 - une ronde en cours peut plutôt être suivie en direct (voir [Diffusions officielles](#diffusions-officielles)) ;
 - les parties d'un joueur vont dans sa base, par [sa synchronisation](#les-parties-dun-joueur).
 
 La base proposée est celle choisie sur la page Bases quand le lien y a été collé, sinon *Parties Lichess*, *Études
 Lichess*, *Diffusions*, *Tournois Lichess* ou *Favoris Lichess*, créée si elle manque ; une autre peut être choisie.
-Une partie est demandée par son identifiant, sans compte ; une étude privée avec ton jeton ; les diffusions avec un
-compte autorisé à les lire, demandé une fois, comme pour suivre une ronde ; tes favoris demandent un compte associé.
+Une partie est demandée par son identifiant, sans compte ; une étude privée avec votre jeton ; les diffusions avec un
+compte autorisé à les lire, demandé une fois, comme pour suivre une ronde ; vos favoris demandent un compte associé.
 
 ### Fair-play
 <!-- en: fair-play ca194626 -->
 
-Lichess interdit toute aide pendant une partie. Avec ton compte associé, RookStudio s'y tient où que tu joues, dans le
-navigateur ou sur un téléphone :
+Lichess interdit toute aide pendant une partie. Avec votre compte associé, RookStudio s'y tient où que vous jouiez, dans
+le navigateur ou sur un téléphone :
 
-- tant que dure une de tes parties en direct, la page Échiquier verrouille ses onglets Analyse, Arbre, Références et
+- tant que dure une de vos parties en direct, la page Échiquier verrouille ses onglets Analyse, Arbre, Références et
   Questions, et ni le moteur, ni la menace, ni les tables, ni le cloud, ni l'assistant ne regardent la moindre
   position ; les échiquiers ne montrent aucune des flèches de l'analyse ni son évaluation, y compris celles de la
   recherche que le verrouillage a arrêtée. Un bilan en cours s'arrête, les passes qu'il a faites étant gardées. Les
   tournois de moteurs continuent, sans analyse sur leur Échiquier. Tout revient de lui-même quand la partie se termine.
 - une partie par correspondance verrouille le moteur, le cloud, les tables et l'assistant sur la partie de l'échiquier
   qui passe par sa position, du premier coup jusqu'à ce qui la suit, y compris une position de cette partie montrée
-  depuis une variante ; Lichess y autorise un livre et une base, si bien que l'arbre de tes bases et leurs parties de
+  depuis une variante ; Lichess y autorise un livre et une base, si bien que l'arbre de vos bases et leurs parties de
   référence restent ouverts. Avant son premier coup, elle ne verrouille que la position de départ : toute partie y
   passe. Sur toute autre partie, tout fonctionne.
-- tant que tu es dans une arène depuis RookStudio, chaque aide reste verrouillée entre deux parties aussi, les rapports
-  avec elles, jusqu'à *Pause* (Alt+P) ou la fin de l'arène (voir [Arènes et tournois
+- tant que vous êtes dans une arène depuis RookStudio, chaque aide reste verrouillée entre deux parties aussi, les
+  rapports avec elles, jusqu'à *Pause* (Alt+P) ou la fin de l'arène (voir [Arènes et tournois
   suisses](#arènes-et-tournois-suisses)).
 
-Un bandeau sur la page Échiquier dit quelle partie verrouille quoi. La carte Lichess de la page Accueil liste tes
-parties en cours, celles où c'est ton tour d'abord, chacune avec sa pendule ou le temps qui reste pour jouer, et
-*Ouvrir sur lichess.org*, ou *Sur l'Échiquier* une fois que RookStudio peut jouer tes parties (voir [Une partie sur
-Lichess](#une-partie-sur-lichess)). Les parties de ton bot Lichess ne sont pas les tiennes et ne verrouillent rien ;
-pendant ta propre partie en direct, la recherche du bot n'est pas montrée (voir [Un bot Lichess](#un-bot-lichess)).
-Lichess TV ne montre jamais tes propres parties, même à la une, et les moteurs de la mosaïque se reposent pendant ta
-partie en direct (voir [Lichess TV](#lichess-tv)). Ton moteur proposé à l'échiquier d'analyse de lichess.org se met en
-pause pendant ta partie en direct, et n'analyse jamais les positions de tes parties par correspondance (voir [Ton
-moteur sur lichess.org](#ton-moteur-sur-lichessorg)).
+Un bandeau sur la page Échiquier dit quelle partie verrouille quoi. La carte Lichess de la page Accueil liste vos
+parties en cours, celles où c'est votre tour d'abord, chacune avec sa pendule ou le temps qui reste pour jouer, et
+*Ouvrir sur lichess.org*, ou *Sur l'Échiquier* une fois que RookStudio peut jouer vos parties (voir [Une partie sur
+Lichess](#une-partie-sur-lichess)). Les parties de votre bot Lichess ne sont pas les vôtres et ne verrouillent rien ;
+pendant votre propre partie en direct, la recherche du bot n'est pas montrée (voir [Un bot Lichess](#un-bot-lichess)).
+Lichess TV ne montre jamais vos propres parties, même à la une, et les moteurs de la mosaïque se reposent pendant votre
+partie en direct (voir [Lichess TV](#lichess-tv)). Votre moteur proposé à l'échiquier d'analyse de lichess.org se met en
+pause pendant votre partie en direct, et n'analyse jamais les positions de vos parties par correspondance (voir [Votre
+moteur sur lichess.org](#votre-moteur-sur-lichessorg)).
 
-Tes parties en cours sont demandées avec le jeton de ton compte quand la page Accueil s'affiche, toutes les trente
+Vos parties en cours sont demandées avec le jeton de votre compte quand la page Accueil s'affiche, toutes les trente
 secondes tant que dure une partie en direct et toutes les dix minutes tant que dure une partie par correspondance. La
 page Lichess propose une fois d'être plutôt averti de leur début et de leur fin, pendant que RookStudio est ouvert :
-une permission de plus, lire tes défis ; la permission de jouer tes parties (voir [Sur Lichess](#sur-lichess)) en est
-avertie par le même flux. RookStudio ne lit les coups que des parties que tu joues depuis lui, et ne joue que les coups
-que tu joues. Sans l'une ni l'autre permission, le verrouillage vient quand la page Accueil s'affiche.
+une permission de plus, lire vos défis ; la permission de jouer vos parties (voir [Sur Lichess](#sur-lichess)) en est
+avertie par le même flux. RookStudio ne lit les coups que des parties que vous jouez depuis lui, et ne joue que les
+coups que vous jouez. Sans l'une ni l'autre permission, le verrouillage vient quand la page Accueil s'affiche.
 
-### Tes parties terminées
+### Vos parties terminées
 <!-- en: your-finished-games 3109239c -->
 
-Quand une de tes parties se termine, RookStudio l'amène dans *Lichess · ton nom*, une base créée si elle manque, avec
-ses pendules, son ouverture et, quand tu as demandé à Lichess de l'analyser, les évaluations de Lichess. Un bandeau sur
-la page Échiquier, et une ligne sur la page Accueil, disent comment elle s'est terminée ; *Faire son bilan* (Entrée)
+Quand une de vos parties se termine, RookStudio l'amène dans *Lichess · votre nom*, une base créée si elle manque, avec
+ses pendules, son ouverture et, quand vous avez demandé à Lichess de l'analyser, les évaluations de Lichess. Un bandeau
+sur la page Échiquier, et une ligne sur la page Accueil, disent comment elle s'est terminée ; *Faire son bilan* (Entrée)
 redemande à Lichess son analyse, qui a pu être demandée entre-temps, ouvre la partie et lance son bilan.
 *Pas maintenant* (Échap) met le bandeau de côté.
 
-L'analyse de Lichess s'affiche alors à côté de celle de ton moteur : sa courbe sur le graphe, et la précision de chaque
-analyse sous les chiffres des deux camps dans l'onglet Bilan, la même formule pour les deux. *Faire aussitôt le bilan
-de mes parties terminées*, sur la page Lichess, lance le bilan de lui-même, sauf si l'Échiquier contient une partie
-aux modifications non enregistrées ou un travail en cours ; le bandeau le propose alors. Les parties d'une arène
+L'analyse de Lichess s'affiche alors à côté de celle de votre moteur : sa courbe sur le graphe, et la précision de
+chaque analyse sous les chiffres des deux camps dans l'onglet Bilan, la même formule pour les deux. *Faire aussitôt le
+bilan de mes parties terminées*, sur la page Lichess, lance le bilan de lui-même, sauf si l'Échiquier contient une
+partie aux modifications non enregistrées ou un travail en cours ; le bandeau le propose alors. Les parties d'une arène
 arrivent de la même façon, leur bilan proposé à la fin de l'arène.
 
 ### Joueurs suivis
 <!-- en: followed-players 9a60f4cb -->
 
-La carte *Joueurs suivis* de la page Lichess liste les joueurs que ton compte suit sur Lichess et ceux que tu ajoutes
-par leur nom, chacun avec un point : rouge pendant qu'il joue, avec la cadence de la partie, vert quand il est en
-ligne. Leur statut est demandé toutes les quinze secondes tant que la carte ou leur mosaïque est affichée, sans compte.
+La carte *Joueurs suivis* de la page Lichess liste les joueurs que votre compte suit sur Lichess et ceux que vous
+ajoutez par leur nom, chacun avec un point : rouge pendant qu'il joue, avec la cadence de la partie, vert quand il est
+en ligne. Leur statut est demandé toutes les quinze secondes tant que la carte ou leur mosaïque est affichée, sans
+compte.
 
 *Leurs parties dans la mosaïque* montre les parties qu'ils jouent dans la mosaïque des diffusions, chacune analysée
-par ton moteur, huit au plus, comme Lichess le permet à une adresse, les rondes que tu suis et les parties de Lichess
-TV comptées avec elles ; Lichess montre leurs coups avec trois coups de retard, à tout le monde. Une partie qui se
-termine reste avec son résultat jusqu'à ce qu'une autre prenne sa place. Lire les joueurs que suit ton compte demande
-une permission de plus, demandée la première fois ; *Sans elle*, les joueurs ajoutés par leur nom sont suivis. Ton
-propre compte et tes propres parties n'y viennent jamais.
+par votre moteur, huit au plus, comme Lichess le permet à une adresse, les rondes que vous suivez et les parties de
+Lichess TV comptées avec elles ; Lichess montre leurs coups avec trois coups de retard, à tout le monde. Une partie qui
+se termine reste avec son résultat jusqu'à ce qu'une autre prenne sa place. Lire les joueurs que suit votre compte
+demande une permission de plus, demandée la première fois ; *Sans elle*, les joueurs ajoutés par leur nom sont suivis.
+Votre propre compte et vos propres parties n'y viennent jamais.
 
 ### Lichess TV
 <!-- en: lichess-tv 820042bb -->
@@ -3311,28 +3321,28 @@ classements, et sa cadence. La liste est relue quand la carte s'affiche, au plus
 
 *La mosaïque* montre les parties en cours de la chaîne dans la mosaïque des diffusions, sa troisième source : la ligne
 en haut passe de l'une à l'autre (*Diffusions*, *Joueurs suivis*, *Lichess TV*, *Tournois Lichess*), et les chaînes
-sont des pastilles en dessous. Les mêmes tuiles, un de tes moteurs pour chaque partie, la partie choisie à droite avec *Suivre sur
+sont des pastilles en dessous. Les mêmes tuiles, un de vos moteurs pour chaque partie, la partie choisie à droite avec *Suivre sur
 l'échiquier*. Lichess liste jusqu'à 30 parties par chaîne, et permet à une adresse de suivre 8 parties à la fois, les
-rondes que tu suis (une chacune) et les parties des joueurs suivis comptées avec elles : la mosaïque montre ce qui reste,
+rondes que vous suivez (une chacune) et les parties des joueurs suivis comptées avec elles : la mosaïque montre ce qui reste,
 la partie à la une d'abord. Une partie terminée montre son résultat quelques secondes, puis laisse sa place à une autre
 de la chaîne. Lichess montre les coups avec trois coups de retard à quiconque regarde, et la mosaïque le dit.
 
 *L'Échiquier* (ou un double clic sur une tuile) ouvre la partie sur l'Échiquier, qui la suit ; la carte au-dessus de sa
 colonne dit ce qu'elle est : *Lichess TV · Blitz · la partie à la une, 3+0*. Quand elle se termine, l'Échiquier passe de
 lui-même à la partie à la une suivante de la chaîne, la partie quittée à un Ctrl+Tab ; *Rester sur cette partie* garde
-l'échiquier sur elle. *Garder cette partie…* la met, à sa fin, dans une base de ton choix : *Lichess TV*, créée si elle
-manque, ou une autre des tiennes ; d'ici là, elle attend dans ton profil, même si RookStudio se ferme. *Retour à la
-mosaïque* (Échap) revient à la mosaïque de la chaîne.
+l'échiquier sur elle. *Garder cette partie…* la met, à sa fin, dans une base de votre choix : *Lichess TV*, créée si
+elle manque, ou une autre des vôtres ; d'ici là, elle attend dans votre profil, même si RookStudio se ferme. *Retour à
+la mosaïque* (Échap) revient à la mosaïque de la chaîne.
 
 Sur la page Moteurs, la fiche d'un moteur a *Lichess TV : Bots, Ordinateur* : les meilleurs bots de Lichess, ou des
 joueurs contre son IA, dans la mosaïque, ce moteur analysant chaque partie.
 
-Tes propres parties ne s'affichent jamais, même à la une : celles de ton compte associé et de ton bot Lichess (voir [Un
-bot Lichess](#un-bot-lichess)). Tant que dure une de tes parties en direct, les moteurs de la mosaïque se reposent (voir
-[Fair-play](#fair-play)). Ce qui quitte la machine : la chaîne demandée et les parties suivies, sans compte ; rien n'est
-gardé de lui-même. Ctrl+K a *Lichess TV*, chaque chaîne dans la mosaïque (et sur l'Échiquier une fois la carte lue),
-et, pour la partie de l'Échiquier, rester sur elle ou passer à la partie suivante de la chaîne, la garder, et revenir à
-la mosaïque.
+Vos propres parties ne s'affichent jamais, même à la une : celles de votre compte associé et de votre bot Lichess (voir
+[Un bot Lichess](#un-bot-lichess)). Tant que dure une de vos parties en direct, les moteurs de la mosaïque se reposent
+(voir [Fair-play](#fair-play)). Ce qui quitte la machine : la chaîne demandée et les parties suivies, sans compte ; rien
+n'est gardé de lui-même. Ctrl+K a *Lichess TV*, chaque chaîne dans la mosaïque (et sur l'Échiquier une fois la carte
+lue), et, pour la partie de l'Échiquier, rester sur elle ou passer à la partie suivante de la chaîne, la garder, et
+revenir à la mosaïque.
 
 ### Les tournois Lichess
 <!-- en: lichess-tournaments fe42cfa6 -->
@@ -3340,23 +3350,23 @@ la mosaïque.
 La carte *Tournois Lichess* de la page Lichess liste les arènes de Lichess en cours et à venir, lues sans compte :
 *Rapide*, *Classique* ou *Toutes*, chaque ligne avec son nom, sa cadence, quand (*encore 38 min*, *dans 40 min*), ses
 joueurs, *Suivre*, et *Rejoindre* ou pourquoi pas : *Blitz : sur lichess.org* (un clic l'ouvre), *condition non
-remplie* (sous la souris, laquelle, avec tes chiffres). Les arènes des variantes ne sont pas montrées ; la liste est
+remplie* (sous la souris, laquelle, avec vos chiffres). Les arènes des variantes ne sont pas montrées ; la liste est
 relue quand la carte s'affiche, au plus une fois par minute.
 
-*Les tournois suisses de tes équipes*, en dessous, liste ceux des équipes dont tu es membre : lire tes équipes demande
-une permission de plus, `team:read`, demandée une fois (*Lire mes équipes…*). Chaque ligne donne ses rondes, sa
+*Les tournois suisses de vos équipes*, en dessous, liste ceux des équipes dont vous êtes membre : lire vos équipes
+demande une permission de plus, `team:read`, demandée une fois (*Lire mes équipes…*). Chaque ligne donne ses rondes, sa
 cadence, quand, ses joueurs, et *Rejoindre* ; *Suivre* pendant qu'il se joue ; *Le garder dans une base…* une fois
 terminé.
 
 *Suivre* montre le tournoi dans la mosaïque des diffusions, sa quatrième source à côté de *Diffusions*, *Joueurs
 suivis* et *Lichess TV* : les parties en cours de ses huit premiers, comme le tournoi les donne, une partie terminée
 laissant sa place à la suivante ; Lichess montre leurs coups avec trois coups de retard, et permet à une adresse de
-suivre huit parties à la fois, les rondes et les joueurs que tu suis comptés avec elles ; chacune analysée par ton
+suivre huit parties à la fois, les rondes et les joueurs que vous suivez comptés avec elles ; chacune analysée par votre
 moteur, comme le fait la mosaïque. À droite, son classement, demandé toutes les 15 secondes : le rang, le classement,
 la feuille de chaque joueur (les points de chaque partie, la plus récente en dernier comme sur lichess.org, les points
 doublés d'une série en orange) et son score ; celui d'un suisse après sa dernière ronde. Un clic choisit une partie, un
-double clic l'ouvre sur la page Échiquier ; ta propre partie ne s'affiche jamais. Un suisse ne liste pas ses parties en
-cours : elles sont trouvées par joueur, ceux de ses huit premiers, à chaque ronde. Sans compte ; rien n'est gardé de
+double clic l'ouvre sur la page Échiquier ; votre propre partie ne s'affiche jamais. Un suisse ne liste pas ses parties
+en cours : elles sont trouvées par joueur, ceux de ses huit premiers, à chaque ronde. Sans compte ; rien n'est gardé de
 lui-même. Ctrl+K a *Tournois Lichess : arènes et tournois suisses*, *Suivre l'arène : …* (une fois que la carte a lu
 la liste) et le tournoi suivi dans la mosaïque.
 
@@ -3366,17 +3376,17 @@ la liste) et le tournoi suivi dans la mosaïque.
 La carte *Préparer une partie contre* de la page Lichess prend un nom Lichess et ouvre son dossier (voir [Le dossier
 d'un joueur](#le-dossier-dun-joueur)) avec sa source Lichess cochée. Les parties de ce joueur sur la dernière année, en
 blitz, rapide et classique, arrivent dans une base à part, *Lichess · nom*, synchronisée de nouveau la fois suivante,
-et son profil public donne son niveau. Le dossier montre alors ce qu'il joue en ligne à côté de ce que tes bases ont
-de lui (le joueur dont c'est le compte Lichess, une fois associé), tes parties contre lui (ton compte associé), et les
-lignes qu'il joue souvent auxquelles tes répertoires ne répondent pas, sur les deux sources, les plus fréquentes
+et son profil public donne son niveau. Le dossier montre alors ce qu'il joue en ligne à côté de ce que vos bases ont
+de lui (le joueur dont c'est le compte Lichess, une fois associé), vos parties contre lui (votre compte associé), et les
+lignes qu'il joue souvent auxquelles vos répertoires ne répondent pas, sur les deux sources, les plus fréquentes
 d'abord ; un clic sur l'une d'elles l'ouvre sur l'Échiquier, son onglet Arbre sur ses parties. Seuls son nom et ces
-filtres partent chez Lichess. Pendant qu'une de tes parties contre lui se joue sur Lichess, le dossier ne montre rien
+filtres partent chez Lichess. Pendant qu'une de vos parties contre lui se joue sur Lichess, le dossier ne montre rien
 de lui.
 
 ### Les évaluations de Lichess, hors ligne
 <!-- en: lichesss-evaluations-offline e972bc19 -->
 
-La carte *Les évaluations de Lichess, hors ligne* garde sur ton disque ce que les serveurs de Lichess ont calculé pour
+La carte *Les évaluations de Lichess, hors ligne* garde sur votre disque ce que les serveurs de Lichess ont calculé pour
 418 millions de positions (database.lichess.org, CC0) : pour chacune, l'évaluation, la profondeur et le premier coup
 de sa recherche la plus profonde. Plus rien n'est demandé au réseau ensuite, et une évaluation s'affiche aussitôt
 partout où Lichess en a une.
@@ -3384,12 +3394,12 @@ partout où Lichess en a une.
 - **Ce qui est gardé** : toutes les positions (environ 3,6 Go), ou les ouvertures seulement (environ 1,5 Go), les
   positions à 24 pièces ou plus sur l'échiquier, pions compris. Le fichier de Lichess ne donne aucun numéro de coup :
   dans les parties de Lichess, 24 pièces ou plus, c'est 89 % des positions des 20 premiers coups et 8 % des suivantes.
-  Les lignes de Lichess sont écartées : elles prendraient près de cinq fois la place, pour ce que ton moteur retrouve
+  Les lignes de Lichess sont écartées : elles prendraient près de cinq fois la place, pour ce que votre moteur retrouve
   en une seconde.
 - **Télécharger et préparer** (Entrée) lit le fichier de Lichess, environ 21 Go, pendant son téléchargement, et n'en
-  garde que ce que tu as choisi ; *Un fichier déjà téléchargé…* lit à la place `lichess_db_eval.jsonl.zst` sur ton
+  garde que ce que vous avez choisi ; *Un fichier déjà téléchargé…* lit à la place `lichess_db_eval.jsonl.zst` sur votre
   disque. Pendant la préparation, il faut un peu plus de deux fois la place de ce qui est gardé ; la carte dit ce que
-  ton disque a de libre.
+  votre disque a de libre.
 - Les positions lues répondent par quelques millions à la fois, sans attendre la fin. *Annuler*, une coupure du
   réseau ou la fermeture du programme : *Continuer* reprend le fichier là où il s'était arrêté, *Recommencer* oublie
   ce qui a été lu.
@@ -3405,7 +3415,7 @@ Elles s'affichent à trois endroits :
   moteur cherche les autres (sa dernière passe, 5 secondes par position par défaut, va rarement plus loin) ;
 - l'onglet Arbre : une colonne *Éval.*, l'évaluation après chaque coup.
 
-Ce qui quitte la machine : la demande du fichier à database.lichess.org, et rien d'autre. Pendant qu'une de tes
+Ce qui quitte la machine : la demande du fichier à database.lichess.org, et rien d'autre. Pendant qu'une de vos
 parties se joue sur Lichess, elles se masquent comme le moteur (voir [Fair-play](#fair-play)).
 
 ### En ligne pour l'analyse
@@ -3415,9 +3425,9 @@ Trois services, chacun demandé à sa première utilisation (pour cette position
 réglable ici :
 
 - **L'évaluation cloud de Lichess**, dans l'onglet Analyse : le FEN de chaque position affichée est envoyé, sans
-  compte, et Lichess répond avec les lignes que ses serveurs ont déjà calculées, quand il les a. Ton moteur répond
+  compte, et Lichess répond avec les lignes que ses serveurs ont déjà calculées, quand il les a. Votre moteur répond
   toujours.
-- **Finales en ligne, jusqu'à 7 pièces** : pour une position de sept pièces ou moins que les tables de ton disque ne
+- **Finales en ligne, jusqu'à 7 pièces** : pour une position de sept pièces ou moins que les tables de votre disque ne
   connaissent pas, son FEN est envoyé aux tables de Lichess, sans compte. Elles donnent le verdict et la distance de la
   fin, dans l'onglet Analyse, et chaque coup selon son issue dans l'onglet Finales, avec les lignes principales de ses
   coups (voir [L'onglet Finales](#longlet-finales)). Un gain que la règle des 50 coups change en nulle, un « gain
@@ -3426,17 +3436,17 @@ réglable ici :
   des finales d'un tournoi terminé leur demande quelques positions par partie, une fois autorisée pour cette
   vérification ou toujours (voir [Vérifier les finales avec les tables](#vérifier-les-finales-avec-les-tables)).
 - **L'explorateur de Lichess**, dans l'onglet Arbre : pour chaque position, son FEN et le filtre choisi sont envoyés
-  avec ton jeton ; il demande un compte associé. Rien de tes bases n'est envoyé.
+  avec votre jeton ; il demande un compte associé. Rien de vos bases n'est envoyé.
 
-Les réponses sont gardées dans ton profil : celles des tables pour toujours, celles du cloud pendant un mois. Quand
+Les réponses sont gardées dans votre profil : celles des tables pour toujours, celles du cloud pendant un mois. Quand
 Lichess demande une pause (trop de requêtes en peu de temps), le compte à rebours s'affiche ; hors ligne, ce qui
 fonctionne encore est indiqué.
 
 ## L'assistant
 <!-- en: the-assistant d3ffeeba -->
 
-L'assistant commente tes parties et répond à tes questions à leur sujet, sur ta machine. Il s'appuie sur ce
-qu'établissent ton moteur, tes bases et les tables de finales, et le dit en mots ; quand rien ne l'établit, il le dit
+L'assistant commente vos parties et répond à vos questions à leur sujet, sur votre machine. Il s'appuie sur ce
+qu'établissent votre moteur, vos bases et les tables de finales, et le dit en mots ; quand rien ne l'établit, il le dit
 aussi. Il écrit en anglais ou en français (en anglais pour les autres langues de l'interface).
 
 ### Son modèle
@@ -3446,14 +3456,14 @@ L'assistant a besoin de son modèle, *RookStudio commentary v11*, téléchargé 
 (environ 2,7 Go sur le disque, et environ 3 Go de mémoire quand il est actif), vérifié à l'arrivée ; un téléchargement
 coupé reprend où il en était. La première carte de l'onglet Questions, de *Commenter ce coup* et du bilan le propose ;
 *Un fichier GGUF sur le disque…* prend un autre modèle, qui répond aux questions mais n'a pas appris les commentaires
-de RookStudio (ceux-ci restent des commentaires types). Seul le téléchargement du modèle passe par Internet : tes
-parties, tes questions et ses réponses restent sur la machine.
+de RookStudio (ceux-ci restent des commentaires types). Seul le téléchargement du modèle passe par Internet : vos
+parties, vos questions et ses réponses restent sur la machine.
 
 Il tourne dans un processus à part, sur le GPU quand il y en a un disponible (un commentaire en un quart de seconde
 environ), sinon sur le processeur (environ 3 secondes). Il est chargé à la première question ou au premier
 commentaire, et déchargé après un quart d'heure d'inactivité, ou avec *Décharger* (sur la page Accueil, dans
 **Réglages**, ou dans Ctrl+K). Pendant qu'un tournoi utilise le GPU, il répond sur le processeur (*Prendre le GPU quand
-même* si tu le souhaites) ; un pilote graphique qui échoue l'envoie sur le processeur, et *Réessayer le GPU* réessaie.
+même* si vous le souhaitez) ; un pilote graphique qui échoue l'envoie sur le processeur, et *Réessayer le GPU* réessaie.
 *Réglages* > *Assistant* : son modèle, le GPU ou le processeur, les minutes avant qu'il soit déchargé (0 : gardé
 jusqu'à *Décharger*).
 
@@ -3483,11 +3493,11 @@ italique, après une bulle ; au curseur, ce sur quoi chacun s'appuie : le moteur
 théorie, le modèle ou un commentaire type. Sans le modèle, les commentaires sont des commentaires types, écrits à
 partir des mêmes faits.
 
-Un coup qui a déjà un commentaire (le tien, l'analyse de Lichess d'une partie, celui de l'annotateur d'une partie) le
+Un coup qui a déjà un commentaire (le vôtre, l'analyse de Lichess d'une partie, celui de l'annotateur d'une partie) le
 garde tel quel : celui de l'assistant vient après lui, à part, dans un encadré de sa couleur sous son nom. Dans le PGN,
 ce sont deux commentaires à la suite, celui de l'assistant marqué `[%rs assistant]` ; un autre programme lit deux
 commentaires, et RookStudio redonne à chacun sa place. Ctrl+Z retire le commentaire de l'assistant. Un double clic le
-corrige, et il devient le tien : sur un coup qui a déjà un commentaire de toi, le texte corrigé est ajouté après lui,
+corrige, et il devient le vôtre : sur un coup qui a déjà un commentaire de vous, le texte corrigé est ajouté après lui,
 en un seul commentaire. Une réponse de l'onglet Questions ajoutée à la notation est aussi un commentaire de
 l'assistant.
 
@@ -3499,7 +3509,7 @@ La page **Suites** fait passer une suite de tests EPD : des positions avec leur 
 
 - **Suite** : un fichier EPD, ou un livre EPD de la bibliothèque. Les lignes sans position légale ou sans aucune de
   ces opérations sont écartées (leur nombre est affiché).
-- **Moteurs** : autant de moteurs de la bibliothèque que tu veux, avec leurs options ; *Hash* et *Threads* imposent
+- **Moteurs** : autant de moteurs de la bibliothèque que vous voulez, avec leurs options ; *Hash* et *Threads* imposent
   une valeur à chacun (0 = celle de chaque moteur).
 - **Temps**, **Nœuds** ou **Profondeur** par position. *Trouvé depuis (demi-coups)* : une recherche s'arrête dès
   qu'une solution est restée le premier coup du moteur pendant ce nombre de demi-coups de profondeur supplémentaires
@@ -3596,7 +3606,7 @@ préréglages :
   moteurs désactivés ;
 - ouvertures : pas de livre, ou les 960 positions du Chess960.
 
-Un profil à toi enregistré sous le nom d'un préréglage prend sa place ; le supprimer (depuis sa liste, après
+Un profil à vous enregistré sous le nom d'un préréglage prend sa place ; le supprimer (depuis sa liste, après
 confirmation) fait revenir le préréglage, et les configurations et modèles qui l'utilisaient gardent ses valeurs. Les
 profils sont gardés dans `profiles.json`, dans le dossier du profil, et la palette de commandes (Ctrl+K) les liste :
 en choisir un l'applique à la configuration. La palette ouvre aussi chaque ligne de la configuration par son titre, et
@@ -3619,7 +3629,7 @@ nom vide est formé à partir des moteurs.
 L'infobulle de chaque format dit ce qu'il est.
 
 -  *Match* : deux moteurs, A (le moteur testé ; chaque statistique est donnée de son point de vue) et B (la référence).
-  Un nombre fixe de parties, jusqu'à ce que tu l'arrêtes, ou un SPRT : elo0, elo1, alpha, beta, modèle (`normalized`
+  Un nombre fixe de parties, jusqu'à ce que vous l'arrêtiez, ou un SPRT : elo0, elo1, alpha, beta, modèle (`normalized`
   utilise des bornes en nElo comme fishtest et OpenBench, `logistic` l'Elo classique, `bayesian` le BayesElo) et un
   nombre maximum de parties facultatif. Les profils SPRT gain et non-régression donnent les bornes habituelles, et la
   ligne sous les bornes dit combien de parties le test devrait durer. *Calculateur…* trace, comme le calculateur SPRT de
@@ -3671,8 +3681,8 @@ ligne : sa place (une étoile pour les têtes de série d'un gauntlet), son nom,
 autrement que les réglages communs (« Hash 512 Mo · 80 % du temps ») et ⋯, mis en évidence quand il a des réglages
 propres. ⋯, un clic droit, ou la touche Menu les ouvre : son propre `Hash`, ses `Threads`, des nœuds ou une profondeur
 fixes, un handicap de temps (un pourcentage de la cadence, pour une pendule), son propre *Livre*, *Ce moteur une fois
-de plus, avec un autre livre*, les déplacements et *Retirer*. L'ordre de la liste est celui des têtes de série : fais
-glisser les participants pour changer leur ordre (têtes de série en premier), ou appuie sur Ctrl+Haut ou Ctrl+Bas
+de plus, avec un autre livre*, les déplacements et *Retirer*. L'ordre de la liste est celui des têtes de série : faites
+glisser les participants pour changer leur ordre (têtes de série en premier), ou appuyez sur Ctrl+Haut ou Ctrl+Bas
 pour les envoyer tout en haut ou tout en bas, Alt+Haut ou Alt+Bas pour les déplacer d'une place. Un clic avec Ctrl ou
 Maj en sélectionne plusieurs ; Suppr (ou *Retirer*) les retire.
 
@@ -3689,8 +3699,8 @@ colonne), un `!` sur ceux qui ont un problème (programme manquant ou recompilé
 l'infobulle dit lequel) et un ✓ sur ceux qui jouent déjà. Le filtre cherche dans les noms, les noms que les moteurs
 annoncent, leurs auteurs, programmes, notes et groupes (Ctrl+F lui donne le clavier ; Entrée dans le filtre ajoute
 les moteurs sélectionnés, ou le premier affiché) ; une puce par groupe ne montre que ce groupe, et *Ajouter tous ceux
-affichés* ajoute le groupe entier. Double-clique sur un moteur, ou sélectionnes-en plusieurs avec Ctrl ou Maj
-(Ctrl+A : tous ceux affichés) et appuie sur Entrée, pour les ajouter ; ou fais-les glisser à une place parmi les
+affichés* ajoute le groupe entier. Double-cliquez sur un moteur, ou sélectionnez-en plusieurs avec Ctrl ou Maj
+(Ctrl+A : tous ceux affichés) et appuyez sur Entrée, pour les ajouter ; ou faites-les glisser à une place parmi les
 participants. *Suggérer…* sélectionne les N moteurs actifs qui fonctionnent et dont l'Elo de référence est le plus
 proche de celui du premier participant (le moteur testé d'un gauntlet), à 150 au plus par défaut ; Entrée les ajoute.
 Pour un match, la bibliothèque remplit A, puis B (B est remplacé quand les deux sont choisis), et un moteur glissé sur
@@ -3714,10 +3724,10 @@ Tant que la position est dans ce livre, le participant joue aussitôt le coup du
 livre tels que les règle le *Hasard* des ouvertures (aussi dans la fenêtre *Livre*, le même pour tous les livres du
 tournoi : voir [Ouvertures](#ouvertures)) ; puis son moteur prend le relais. Les ouvertures du tournoi, s'il y en a,
 sont jouées d'abord, par chaque moteur ; les livres EPD ne donnent que celles-là et sont grisés dans la liste. Pour
-comparer des livres avec un moteur, choisis *Ce moteur une fois de plus, avec un autre livre* dans son menu ⋯ : chaque
-copie joue sous le nom `<engine> (<book>)`, si bien que ses résultats et son classement restent à part. Dans un match,
-les boutons *Livre* sont à côté de A et de B, et un moteur peut jouer contre lui-même avec deux livres. Les coups de
-livre sont marqués `{book}` dans le PGN ; survoler un nom dans le classement montre son livre. Les moteurs WinBoard
+comparer des livres avec un moteur, choisissez *Ce moteur une fois de plus, avec un autre livre* dans son menu ⋯ :
+chaque copie joue sous le nom `<engine> (<book>)`, si bien que ses résultats et son classement restent à part. Dans un
+match, les boutons *Livre* sont à côté de A et de B, et un moteur peut jouer contre lui-même avec deux livres. Les coups
+de livre sont marqués `{book}` dans le PGN ; survoler un nom dans le classement montre son livre. Les moteurs WinBoard
 peuvent en avoir un aussi.
 
 ### Réglages des moteurs
@@ -3796,8 +3806,8 @@ partie, variantes imbriquées comprises ; une ligne que les demi-coups ramènent
 vient qu'une fois. Sans cela, seule la ligne principale de chaque partie est jouée, et le résumé dit combien de
 variantes ne sont pas jouées, avec *Jouer ses variantes*. Les lignes sont écrites une fois dans `<book>-lines.pgn`
 dans le dossier du tournoi, coupées aux demi-coups, et jouées comme n'importe quel livre PGN, que la ligne sous le
-classement nomme avec ses variantes. Pour essayer plusieurs coups dans une position, écris-les comme variantes d'une
-seule partie (`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), décoche *Ordre aléatoire*, et chacun est joué
+classement nomme avec ses variantes. Pour essayer plusieurs coups dans une position, écrivez-les comme variantes d'une
+seule partie (`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), décochez *Ordre aléatoire*, et chacun est joué
 aussi souvent que les autres, dans l'ordre du livre, deux fois chacun avec les couleurs inversées ; l'onglet
 *Ouvertures* donne ensuite les résultats de chacun. Les livres PGN propres aux participants comptent eux aussi
 les coups de leurs variantes, comme ceux de leurs parties (chaque coup une fois par partie) ; la case leur est
@@ -3839,7 +3849,7 @@ au-dessus d'un score, avec l'accord des deux moteurs si l'on veut), un nombre ma
 <!-- en: pgn-and-misc ddcc7fe4 -->
 
 - Nom de l'événement : son infobulle nomme les deux fichiers PGN dans lesquels chaque partie est écrite.
-- *Ajouter aussi chaque partie à* : un fichier PGN à toi auquel chaque tournoi ajoute ses parties, comme `-pgnout` de
+- *Ajouter aussi chaque partie à* : un fichier PGN à vous auquel chaque tournoi ajoute ses parties, comme `-pgnout` de
   cutechess (jamais écrasé, dans le style de commentaires ChessBase / Lichess ou cutechess), dans l'ordre du
   calendrier : les deux parties d'une ouverture côte à côte, les rondes dans l'ordre, quel que soit l'ordre dans lequel
   elles se terminent. Une partie y attend que celles qui la précèdent soient écrites ; une reprise continue ; quand le
@@ -3862,23 +3872,23 @@ au-dessus d'un score, avec l'accord des deux moteurs si l'on veut), un nombre ma
 
 - **Comparer deux versions d'un moteur** : un SPRT, gain [0, 3] pour une modification censée gagner, non-régression
   [-5, 0] pour une simplification ou un nettoyage. Une cadence courte (10+0.1) d'abord, puis une longue (60+0.6) pour
-  ce qui passe. Utilise un livre de positions équilibrées, pas la position de départ : sinon chaque partie serait l'une
+  ce qui passe. Utilisez un livre de positions équilibrées, pas la position de départ : sinon chaque partie serait l'une
   d'une poignée d'ouvertures.
-- **Parallélisme** : laisse-le automatique. Avec une pendule, plus de parties que de cœurs physiques moins un font que
+- **Parallélisme** : laissez-le automatique. Avec une pendule, plus de parties que de cœurs physiques moins un font que
   les moteurs se ralentissent les uns les autres, et les résultats dérivent ; avec des nœuds ou une profondeur par
   coup, chaque thread matériel peut jouer.
 - **Threads** : 1 par moteur pour tester ; beaucoup de parties d'un thread chacune donnent plus de résultats par heure
-  que peu de parties de beaucoup de threads. Donne à chaque moteur les mêmes `Threads` et `Hash` dans *Réglages des
-  moteurs*. Pour voir comment deux moteurs jouent une position avec toute la machine, donne-leur tous les threads
-  matériels et mets le *Parallélisme* à 1 : ils ne réfléchissent jamais sur le temps de l'adversaire, donc chacun à
+  que peu de parties de beaucoup de threads. Donnez à chaque moteur les mêmes `Threads` et `Hash` dans *Réglages des
+  moteurs*. Pour voir comment deux moteurs jouent une position avec toute la machine, donnez-leur tous les threads
+  matériels et mettez le *Parallélisme* à 1 : ils ne réfléchissent jamais sur le temps de l'adversaire, donc chacun à
   son tour.
 - **Hash** : assez pour la cadence (16 à 64 Mo en 10+0.1, 256 Mo en 40/15 et plus long) ; le résumé dit quand le hash
   des parties ne tient plus dans la mémoire.
 - **Adjudication** : le profil standard fait gagner du temps dans les longs tournois sans beaucoup changer les
-  résultats ; laisse-la désactivée pour tester les finales d'un moteur, ou utilise les tables.
+  résultats ; laissez-la désactivée pour tester les finales d'un moteur, ou utilisez les tables.
 - **Ouvertures** : l'ordre aléatoire avec une graine fixe permet de rejouer un test à l'identique ; *La même ouverture
   pour toutes les paires d'une ronde* est plus équitable dans un toutes rondes avec peu de cycles.
-- **Plusieurs tournois** : donne à celui qui compte le plus un poids plus grand plutôt que de mettre les autres en
+- **Plusieurs tournois** : donnez à celui qui compte le plus un poids plus grand plutôt que de mettre les autres en
   pause (voir [Plusieurs tournois à la fois](#plusieurs-tournois-à-la-fois)).
 
 ## Un tournoi en cours
@@ -4083,18 +4093,18 @@ ouverture : le décompte porte sur les parties, et les colonnes et filtres sur l
 ### Panneaux et dispositions
 <!-- en: panels-and-layouts 9ed9b915 -->
 
-Chaque onglet est un panneau. Fais-en glisser un par son onglet pour l'ancrer sur un côté d'un autre panneau ou comme
-onglet à côté de lui, ou dépose-le ailleurs pour le faire flotter (aussi sur un second écran sous Windows et
+Chaque onglet est un panneau. Faites-en glisser un par son onglet pour l'ancrer sur un côté d'un autre panneau ou comme
+onglet à côté de lui, ou déposez-le ailleurs pour le faire flotter (aussi sur un second écran sous Windows et
 Linux/X11, pas sous Wayland ni avec le rendu logiciel). La partie suivie dans *Direct* se décompose en panneaux
 *Échiquier*, *Joueurs*, *Recherches*, *Coups* et *Graphique* ; les éléments qui n'ont pas de panneau ouvert restent à
-côté de la mosaïque dans *Direct*, et les échiquiers détachés s'ancrent comme les autres panneaux. Ferme un panneau
-avec le x de son onglet ; fais-le revenir depuis *Disposition* > *Panneaux*, ou avec *Afficher : …* dans la palette de
+côté de la mosaïque dans *Direct*, et les échiquiers détachés s'ancrent comme les autres panneaux. Fermez un panneau
+avec le x de son onglet ; faites-le revenir depuis *Disposition* > *Panneaux*, ou avec *Afficher : …* dans la palette de
 commandes, et il revient ancré.
 
 *Disposition* propose aussi des dispositions toutes prêtes (*Onglets*, comme par défaut ; *Suivre une partie* :
 l'échiquier à gauche, les joueurs, les recherches et le graphique à droite, le classement en dessous ; *Grand tournoi* :
 la mosaïque à côté du classement ; *Diffusion* : un grand échiquier avec les joueurs, les recherches et le classement),
-*Enregistrer la disposition sous…* (les tiennes, par nom, gardées dans `layouts.json` dans le profil), *Supprimer* et
+*Enregistrer la disposition sous…* (les vôtres, par nom, gardées dans `layouts.json` dans le profil), *Supprimer* et
 *Disposition par défaut*. Un panneau sorti de l'espace de travail reste à l'écran sur les autres pages ; l'agencement
 est gardé d'une session à l'autre.
 
@@ -4131,7 +4141,7 @@ dans les commentaires des coups (les NPS seulement quand le PGN les enregistre, 
 programme s'est terminé pendant qu'un tournoi tournait (un plantage, une coupure de courant, un redémarrage, ou le
 programme quitté pendant qu'il tournait), le lancement suivant le reprend de lui-même, et la file d'attente continue
 après lui : *Reprendre au lancement le tournoi qui était en cours*, dans **Réglages**, activé par défaut. Un tournoi mis
-en pause ou arrêté t'attend, et `--autostart` lance à la place la configuration enregistrée. Un participant dont le
+en pause ou arrêté vous attend, et `--autostart` lance à la place la configuration enregistrée. Un participant dont le
 programme a été recompilé ou a disparu depuis qu'il a rejoint le tournoi est nommé dans l'en-tête du tournoi repris,
 avec *Continuer* et *Pause* : ses parties suivantes sont jouées par le programme tel qu'il est maintenant, avec les
 options que le tournoi lui a données.
@@ -4185,7 +4195,7 @@ quitter* (le choix par défaut) laisse chacun jouer dans son processus ; la fen�
 sont, à son lancement suivant. *Arrêter et quitter* les arrête, chacun pour être repris exactement là où il s'est
 arrêté. Le test rapide s'arrête dans les deux cas. Un tournoi dont le processus a disparu au lancement suivant (un
 redémarrage, un plantage) est repris comme tout tournoi interrompu. La diffusion de l'onglet *Diffusion* tourne dans
-la fenêtre, pour le tournoi affiché : pour une diffusion qui continue sans la fenêtre, lance le tournoi depuis un
+la fenêtre, pour le tournoi affiché : pour une diffusion qui continue sans la fenêtre, lancez le tournoi depuis un
 terminal avec les options de diffusion (voir [Mode sans interface](#mode-sans-interface)).
 
 ### Un moteur qui ne démarre pas
@@ -4230,14 +4240,14 @@ propres d'un participant sur la page *Nouveau tournoi*. Un tournoi créé avant 
 ceux de son premier moteur en tiennent lieu, et ce pouvaient être ses réglages propres.
 
 Dans un match par équipes, un moteur ajouté rejoint l'équipe choisie et joue contre chaque moteur de l'autre équipe ;
-échiquier par échiquier, on ne peut pas ajouter de moteur (son échiquier n'aurait pas d'adversaire) : remplaces-en un
+échiquier par échiquier, on ne peut pas ajouter de moteur (son échiquier n'aurait pas d'adversaire) : remplacez-en un
 à la place. Un remplaçant prend l'équipe et l'échiquier du moteur qu'il remplace ; davantage de cycles apparient les
 moteurs qui jouent encore (échiquier par échiquier, sur les échiquiers du premier cycle). Les parties qu'un moteur
 retiré ou remplacé a jouées comptent toujours pour son équipe, à moins qu'elles ne soient annulées.
 
 **Fixer le résultat** tranche une partie que le programme n'a pas su bien trancher : un blocage qu'il n'a pas détecté,
-une finale gagnée où les moteurs tournent en rond, une partie terminée pour une mauvaise raison. Choisis 1-0, ½-½ ou
-0-1 et donne une raison ; les points que cela déplace sont montrés avant que *Fixer le résultat* l'applique. Le
+une finale gagnée où les moteurs tournent en rond, une partie terminée pour une mauvaise raison. Choisissez 1-0, ½-½ ou
+0-1 et donnez une raison ; les points que cela déplace sont montrés avant que *Fixer le résultat* l'applique. Le
 classement, le tableau croisé, les classements Elo et la liste de contrôle avant envoi comptent le nouveau résultat
 (une adjudication : une perte au temps changée en nulle ne compte plus comme telle) ; l'onglet *Parties* le marque d'un
 `*`, son infobulle donnant la raison et la façon dont la partie s'est terminée telle que jouée, et *Revenir au résultat
@@ -4278,7 +4288,7 @@ match (ceux de la page *Nouveau tournoi* pour un match lancé par une version pl
 ouvre la page *Nouveau tournoi* remplie avec la configuration de ce tournoi, quel que soit son format : les
 participants avec leurs propres réglages, la cadence, les ouvertures, l'adjudication et le reste, chaque valeur telle
 qu'elle a été jouée. Ses profils sont nommés, et un profil modifié depuis est marqué comme changé pour ce tournoi.
-Change ce qui doit différer (une autre cadence, la version suivante d'un moteur, un autre livre), puis **Lancer** ou
+Changez ce qui doit différer (une autre cadence, la version suivante d'un moteur, un autre livre), puis **Lancer** ou
 *Mettre en file d'attente*. Un tournoi qui joue encore peut aussi être cloné ; un tournoi lancé par une version plus
 ancienne, qui ne gardait pas sa configuration, ne le peut pas.
 
@@ -4302,11 +4312,11 @@ coup concerné :
 
 Quelques positions par partie sont demandées : la première que les tables savent dire et la dernière, et quand leurs
 verdicts diffèrent, une dichotomie entre elles jusqu'au coup qui l'a changé (une dizaine de positions pour une longue
-finale). Tes tables sur le disque d'abord (voir [Des tables pour les finales](#des-tables-pour-les-finales)), puis les
-réponses que Lichess a données avant, gardées dans ton profil, puis les tables à 7 pièces de Lichess pour le reste,
+finale). Vos tables sur le disque d'abord (voir [Des tables pour les finales](#des-tables-pour-les-finales)), puis les
+réponses que Lichess a données avant, gardées dans votre profil, puis les tables à 7 pièces de Lichess pour le reste,
 une fois autorisées : pour cette vérification, toujours, ou pas maintenant (le FEN de chaque position part vers
 tablebase.lichess.ovh, sans compte), une requête à la fois, chaque réponse gardée pour de bon. Sans elles, les parties
-que les tables de ton disque ne savent pas dire sont comptées comme non jugées. Rien de la page du tournoi ne change
+que les tables de votre disque ne savent pas dire sont comptées comme non jugées. Rien de la page du tournoi ne change
 avant le clic.
 
 ## Classements
@@ -4323,11 +4333,11 @@ de la page, pour tous les onglets :
   le PGN leur donne, et un nom qui est celui d'un moteur de la bibliothèque, aux majuscules et aux espaces près
   (« stockfish  17 » pour « Stockfish 17 »), est ce moteur : ses parties comptent comme celles du moteur et son Elo
   de référence peut les ancrer. Rien de plus lâche n'est appliqué de soi-même : « Stockfish 17 64-bit » reste un
-  moteur à part jusqu'à ce que tu dises quel moteur c'est dans *Joueurs PGN…* (à côté du nombre de moteurs de la
+  moteur à part jusqu'à ce que vous disiez quel moteur c'est dans *Joueurs PGN…* (à côté du nombre de moteurs de la
   bibliothèque, ou dans *Fichiers PGN…*). Cette fenêtre liste par leur nom les joueurs qui ne sont aucun moteur de la
   bibliothèque, avec une recherche : pour chacun, *Un moteur à part* (le défaut) ou un moteur de la bibliothèque. Un
   nom que deux moteurs de la bibliothèque partagent, aux majuscules près, est affiché dans la couleur d'avertissement
-  pour que tu choisisses ; un moteur probable (son nom commence celui du joueur) est suggéré sous la forme *Peut-être
+  pour que vous choisissiez ; un moteur probable (son nom commence celui du joueur) est suggéré sous la forme *Peut-être
   … ?*, jamais appliqué. La fenêtre s'ouvre d'elle-même après l'ajout d'un fichier PGN quand il y a quelque chose à
   décider. Les choix, un moteur à part compris, sont gardés avec le moteur (ils suivent un renommage) et s'appliquent
   à chaque fichier PGN et aux listes de classement importées pour l'Elo de référence ; les parties sont relues avec eux
@@ -4385,7 +4395,7 @@ l'onglet *Direct*.
 ### Fichiers en direct
 <!-- en: live-files 09341896 -->
 
-Écrits de façon atomique dans un dossier de ton choix, à publier où tu veux (FTP, rsync, un site web) : `live.pgn`
+Écrits de façon atomique dans un dossier de votre choix, à publier où vous voulez (FTP, rsync, un site web) : `live.pgn`
 (les parties en cours), `standings.html` (classement et tableau croisé), `tournament.json` (tout, pour les scripts).
 
 ### Serveur TLCS
@@ -4406,9 +4416,9 @@ actualisée chaque seconde. La partie suivie (la première en cours, ou celle cl
 dernier coup, un roi en échec, les coordonnées et les flèches ; la pendule de chaque joueur en gros caractères ;
 l'évaluation de chaque moteur en gros caractères, avec celui qui réfléchit, sa recherche en vignettes
 (profondeur/profondeur sélective, nœuds, vitesse, temps, accès aux tables, hash) et sa ligne de jeu ; et les coups, avec
-les coups de livre en italique. Parcours les coups avec les flèches sous l'échiquier ou les touches ← → (▶ après le
-dernier coup revient à la partie telle qu'elle se joue), retourne l'échiquier avec ⇅ ou F, et copie le PGN de la partie
-ou le FEN de la position.
+les coups de livre en italique. Parcourez les coups avec les flèches sous l'échiquier ou les touches ← → (▶ après le
+dernier coup revient à la partie telle qu'elle se joue), retournez l'échiquier avec ⇅ ou F, et copiez le PGN de la
+partie ou le FEN de la position.
 
 À côté de la partie, des onglets montrent le classement et le tableau croisé, les graphiques de la partie suivie, la
 recherche de chaque moteur en moyenne par coup avec ses anomalies, les prochaines parties du calendrier (un suisse ou un
@@ -4442,14 +4452,14 @@ lichess.org (Google Trust Services) et à ceux de Let's Encrypt. Elle passe par 
 les hôtes de `NO_PROXY` ; sous Windows aussi, le proxy vient de ces variables, pas des réglages du système. Les proxys
 SOCKS ne sont pas pris en charge.
 
-### Ta propre diffusion Lichess
+### Votre propre diffusion Lichess
 <!-- en: your-own-lichess-broadcast 114edd02 -->
 
 *Diffuser sur Lichess…*, dans l'en-tête d'un tournoi qui joue sur cette machine, ouvre une feuille : le nom de la
-diffusion (celui du tournoi par défaut), non listée (pour ceux qui ont son lien) sauf si tu choisis *Publique : listée
-sur Lichess*, et ce qui part chez Lichess, le nom, le format et la cadence du tournoi, et le PGN de chaque partie.
-*Créer la diffusion* demande la première fois une permission de plus à ton compte associé, créer des études et des
-diffusions (la page de Lichess s'ouvre pour cela), ou associe le compte avec elle ; le jeton collé dans la carte
+diffusion (celui du tournoi par défaut), non listée (pour ceux qui ont son lien) sauf si vous choisissez *Publique :
+listée sur Lichess*, et ce qui part chez Lichess, le nom, le format et la cadence du tournoi, et le PGN de chaque
+partie. *Créer la diffusion* demande la première fois une permission de plus à votre compte associé, créer des études et
+des diffusions (la page de Lichess s'ouvre pour cela), ou associe le compte avec elle ; le jeton collé dans la carte
 lichess ci-dessus sert quand aucun compte n'est associé. Ensuite, les parties vont à la diffusion comme décrit plus
 haut, et un bandeau sous l'en-tête dit combien de parties ont été envoyées et quand la dernière l'a été, avec *Ouvrir
 sur lichess.org* et *Arrêter*.
@@ -4467,7 +4477,7 @@ PGN, que les exports gardent.
 ### Mettre la page web sur internet
 <!-- en: putting-the-web-page-on-the-internet ec2bc274 -->
 
-La page web peut être suivie de n'importe où sans ouvrir de port dans le routeur : coche *Publier sur internet* sous
+La page web peut être suivie de n'importe où sans ouvrir de port dans le routeur : cochez *Publier sur internet* sous
 *Page web* dans l'onglet *Diffusion*. Pendant qu'un tournoi tourne, RookStudio ouvre un tunnel SSH (libssh2,
 intégré au programme) vers un service de tunnel, qui donne à la page une adresse https publique ; rien n'a besoin
 d'être installé.
@@ -4487,8 +4497,8 @@ connue, l'adresse publique avec *Copier*, *Ouvrir* (pour voir la page comme les 
 téléphone (clique dessus pour l'agrandir). Le tunnel se reconnecte de lui-même après un échec, en attendant un peu plus
 longtemps chaque fois, et montre la nouvelle adresse si elle a changé. Il s'arrête avec la page web ou avec le tournoi.
 
-D'autres tunnels fonctionnent aussi, lancés à part : avec celui de Cloudflare, par exemple, active la page web (port
-8080 ici) et lance `cloudflared tunnel --url http://localhost:8080` ; il affiche une adresse comme
+D'autres tunnels fonctionnent aussi, lancés à part : avec celui de Cloudflare, par exemple, activez la page web (port
+8080 ici) et lancez `cloudflared tunnel --url http://localhost:8080` ; il affiche une adresse comme
 `https://some-words.trycloudflare.com`. ngrok, tailscale funnel ou un reverse proxy comme nginx, également sous un
 chemin à lui (`location /live/ { proxy_pass http://localhost:8080/; }`), fonctionnent de la même façon.
 
@@ -4581,7 +4591,7 @@ rookstudio --run FOLDER --lichess new            # a new lichess broadcast; or -
 `--lichess` prend le jeton dans la variable d'environnement `FCG_LICHESS_TOKEN`, ou celui du profil.
 
 Les options peuvent être combinées. Un fichier de configuration enregistré avec la diffusion activée diffuse de la même
-façon sans elles. Pour des spectateurs hors du réseau local, ouvre les ports dans le routeur : TLCV et node-tlcv se
+façon sans elles. Pour des spectateurs hors du réseau local, ouvrez les ports dans le routeur : TLCV et node-tlcv se
 connectent au port TLCS. Pour la page web, un tunnel évite d'ouvrir un port (voir
 [Mettre la page web sur internet](#mettre-la-page-web-sur-internet)).
 
@@ -4600,7 +4610,7 @@ serveur SSH, et le programme ne garde rien de secret.
 - *Nom*, *Hôte* (son nom sur le réseau, ou son adresse), *Port* (22) et *Utilisateur*, le compte sous lequel ses
   tournois tournent ;
 - *Connexion avec* : l'*Agent SSH* (ssh-agent sous Linux et macOS, Pageant ou le service *OpenSSH Authentication
-  Agent* sous Windows ; ajoutes-y ta clé avec `ssh-add`), ou un *Fichier de clé*, RSA ou Ed25519
+  Agent* sous Windows ; ajoutez-y votre clé avec `ssh-add`), ou un *Fichier de clé*, RSA ou Ed25519
   (`~/.ssh/id_ed25519`). La phrase de passe d'un fichier de clé est demandée une fois par session : elle reste en
   mémoire et n'est jamais écrite nulle part. La machine doit connaître la clé : sa moitié publique (`id_ed25519.pub`)
   va dans `~/.ssh/authorized_keys` sur la machine (`ssh-copy-id user@host` l'y met), ou, pour un administrateur d'une
@@ -4622,7 +4632,7 @@ pas la bonne, aucun agent en cours.
 *Installer RookStudio* (*Mettre à jour RookStudio* une fois qu'il y est) copie le programme dans le dossier de la
 machine par SFTP, puis vérifie qu'il y démarre (`rookstudio --version`). Il copie ce programme-ci quand la machine a
 le même système (Linux x86-64 vers Linux x86-64) ; pour un autre, une machine Windows depuis Linux par exemple,
-télécharge la version pour ce système et choisis son programme sur la carte (*RookStudio pour Windows x86_64*). Une
+téléchargez la version pour ce système et choisissez son programme sur la carte (*RookStudio pour Windows x86_64*). Une
 copie coupée par le réseau reprend là où elle s'est arrêtée.
 
 ### Moteurs sur une machine
@@ -4639,7 +4649,7 @@ palette de commandes, ou le bouton d'un lancement refusé parce qu'un moteur n'a
 s'ouvre dit d'abord ce qui part : le programme, sa taille et le système pour lequel il est compilé, lu dans ses
 premiers octets (un programme Windows, un programme Linux ou macOS, universel ou non, ou un script). Un programme que
 la machine ne peut pas lancer est refusé avant que quoi que ce soit soit envoyé, en disant quelle compilation choisir :
-« Alpha est un programme Windows ; tc-box tourne sous Linux : choisis la compilation Linux d'Alpha ». L'architecture
+« Alpha est un programme Windows ; tc-box tourne sous Linux : choisissez la compilation Linux d'Alpha ». L'architecture
 compte aussi (x86-64 ou arm64) ; une compilation x86-64 sur un Mac arm64 ne tourne que sous Rosetta, et un format que
 le programme ne connaît pas est copié quand même : les deux sont signalés, pas refusés. Un script ne va que sur une
 machine Linux ou macOS, et seulement quand l'interpréteur de sa première ligne (`python3`, `/bin/sh`) y est.
@@ -4729,7 +4739,7 @@ La machine doit avoir été testée une fois (*Tester la connexion*), pour que s
 connecte jamais à une machine dont la clé n'a pas été montrée et acceptée. La phrase de passe de la clé, si elle en a
 une, est demandée une fois par session, avant la première lecture ou le lancement, et gardée en mémoire : le processus
 du tournoi la reçoit de la fenêtre et la garde, pour que le tournoi continue de jouer une fois la fenêtre fermée.
-`--run` dans un terminal ne la demande pas : là, utilise l'agent SSH.
+`--run` dans un terminal ne la demande pas : là, utilisez l'agent SSH.
 
 Chaque moteur est lancé par un relais, `rookstudio --remote-engine <key>`, que sert le processus qui le fait jouer :
 une connexion SSH à la machine pour dix moteurs au plus (le `MaxSessions` d'un serveur OpenSSH), chaque moteur étant
@@ -4766,7 +4776,7 @@ Start-Service sshd
 Set-Service sshd -StartupType Automatic
 ```
 
-L'installation ouvre le port 22 dans le pare-feu. Mets ensuite ta clé publique dans
+L'installation ouvre le port 22 dans le pare-feu. Mettez ensuite votre clé publique dans
 `C:\Users\<user>\.ssh\authorized_keys`, ou, pour un compte du groupe Administrateurs, dans
 `C:\ProgramData\ssh\administrators_authorized_keys`, que seuls les Administrateurs et SYSTEM peuvent lire (les groupes
 sont désignés par leurs SID, les mêmes dans toutes les langues de Windows) :
@@ -4775,8 +4785,8 @@ sont désignés par leurs SID, les mêmes dans toutes les langues de Windows) :
 icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"
 ```
 
-Garde cmd comme shell du serveur : RookStudio parle cmd, pas PowerShell (si une valeur `DefaultShell` a été créée
-sous `HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH`, supprime-la). Sur la carte de la machine, choisis le `rookstudio.exe` de
+Gardez cmd comme shell du serveur : RookStudio parle cmd, pas PowerShell (si une valeur `DefaultShell` a été créée
+sous `HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH`, supprimez-la). Sur la carte de la machine, choisissez le `rookstudio.exe` de
 la version Windows, puis *Installer RookStudio*.
 
 ## Fichiers
@@ -4798,10 +4808,10 @@ choisis pour les tournois, les exports et autres. Les chemins de ce qui se trouv
 (moteurs, livres, tables, suites de tests, fichiers PGN des classements et de la configuration, dossiers choisis) sont
 gardés relatifs à lui dans les fichiers du profil, si bien que le dossier entier peut être déplacé, copié sur une
 autre machine ou lancé depuis une clé USB, quelle que soit sa lettre de lecteur, et ses moteurs sont retrouvés.
-**Réglages** affiche *Mode portable* à côté du dossier du profil. Pour reprendre un profil existant, copie ses
+**Réglages** affiche *Mode portable* à côté du dossier du profil. Pour reprendre un profil existant, copiez ses
 fichiers dans `data`. `--profile` choisit toujours un autre dossier, hors du mode portable. Un tournoi garde les
-chemins des moteurs du moment de sa création : reprends un tournoi inachevé avant de déplacer le dossier. Sous macOS,
-retire d'abord la quarantaine (voir le README) : sinon macOS lance l'application depuis un emplacement temporaire, où
+chemins des moteurs du moment de sa création : reprenez un tournoi inachevé avant de déplacer le dossier. Sous macOS,
+retirez d'abord la quarantaine (voir le README) : sinon macOS lance l'application depuis un emplacement temporaire, où
 le fichier `portable` n'est pas.
 
 ### Le dossier du profil
@@ -4809,7 +4819,7 @@ le fichier `portable` n'est pas.
 
 - `engines.json` : la bibliothèque de moteurs, et `engines.json.bak` sa version précédente, lue si la première est
   perdue ;
-- `setup.json` : la dernière configuration ; `profiles.json` : tes profils des sections de la configuration ;
+- `setup.json` : la dernière configuration ; `profiles.json` : vos profils des sections de la configuration ;
   `templates/*.json` : les modèles enregistrés ; `queue.json` : la file d'attente ;
 - `book-cache/` : les livres PGN transformés en livres Polyglot pour les livres propres des participants (supprimés
   après 30 jours sans usage) ;
@@ -4833,12 +4843,12 @@ le fichier `portable` n'est pas.
   lancement, il dit quoi montrer de nouveau (un tournoi qui a continué de jouer sans la fenêtre) ou reprendre ;
 - `runs/` : les tournois, à moins qu'un autre dossier ait été choisi (voir
   [Le dossier d'un tournoi](#le-dossier-dun-tournoi)) ;
-- `databases.json` : tes bases, et `databases/` les dossiers de celles créées ici (`Name.fcgdb`) ; `searches.json` :
-  les recherches gardées ; `repertoires/` : tes répertoires, un fichier PGN chacun ;
+- `databases.json` : vos bases, et `databases/` les dossiers de celles créées ici (`Name.fcgdb`) ; `searches.json` :
+  les recherches gardées ; `repertoires/` : vos répertoires, un fichier PGN chacun ;
 - `recent.json` : la partie de la page Échiquier et les parties récentes, avec leurs modifications non enregistrées ;
 - `engines/` : les moteurs populaires téléchargés, chaque version dans un dossier à part ;
 - `assistant.json` : les réglages de l'assistant, et `models/` son modèle ;
-- `lichess-account.json` : le compte Lichess associé, ses permissions et son jeton (un fichier lisible par toi seul) ;
+- `lichess-account.json` : le compte Lichess associé, ses permissions et son jeton (un fichier lisible par vous seul) ;
   `lichess-cache/` : les réponses des tables et du cloud de Lichess.
 
 ### Le dossier d'un tournoi
@@ -4921,7 +4931,7 @@ rookstudio --version
   (`home`, `setup`, `engines`, `books`, `board`, `ratings`, `ratings-engine`, `ratings-h2h`, `ratings-progress`,
   `console`, `settings`) ou un onglet (`live`, `games`, `openings`, `standings`, `schedule`, `bracket`, `broadcast`).
   La souris est ignorée dans ce mode et, sous Linux, la fenêtre est rendue hors écran (aucune fenêtre n'apparaît ;
-  règle `SDL_VIDEODRIVER` pour passer outre) ; la fenêtre s'ouvre à la taille par défaut, ou à `--size`, et la taille
+  réglez `SDL_VIDEODRIVER` pour passer outre) ; la fenêtre s'ouvre à la taille par défaut, ou à `--size`, et la taille
   et la position gardées ne sont pas touchées ;
 - `--focus WINDOW` ouvre cette page ou cet onglet au lancement, ou : `engines-card` (la fiche du premier moteur),
   `engines-refresh` (*Actualiser : les nouveaux moteurs du dossier*), `engines-ratings=FILE` (l'aperçu de cette liste
@@ -4957,12 +4967,12 @@ rookstudio --version
   le laisse démarrer ; on peut dire à un antivirus d'autoriser son dossier. Les versions sont compilées par GitHub
   Actions à partir des sources publiques.
 - **macOS refuse de l'ouvrir.** Il n'est pas signé par un compte de développeur Apple : Contrôle-clic (clic droit)
-  dessus, Ouvrir, puis Ouvrir de nouveau ; sur macOS 15 et ultérieur, essaie de l'ouvrir une fois, puis Réglages
+  dessus, Ouvrir, puis Ouvrir de nouveau ; sur macOS 15 et ultérieur, essayez de l'ouvrir une fois, puis Réglages
   Système, Confidentialité et sécurité, Ouvrir quand même. Ou lance `xattr -dr com.apple.quarantine` sur le dossier
   décompressé.
 - **Un message dit qu'aucune manière de dessiner la fenêtre ne fonctionne, ou la fenêtre reste noire.** Le pilote
-  graphique n'a pas OpenGL 3.2 ou échoue : lance avec `--software` (le processeur dessine la fenêtre), et si cela
-  fonctionne, coche *Rendu logiciel* dans **Réglages**. Sous Wayland sans pilote graphique, lance avec
+  graphique n'a pas OpenGL 3.2 ou échoue : lancez avec `--software` (le processeur dessine la fenêtre), et si cela
+  fonctionne, cochez *Rendu logiciel* dans **Réglages**. Sous Wayland sans pilote graphique, lancez avec
   `SDL_VIDEODRIVER=x11`. Voir [Rendu de la fenêtre](#rendu-de-la-fenêtre).
 - **Le texte chinois s'affiche en carrés.** Le chinois a besoin d'une police du système : Microsoft YaHei sous
   Windows, Noto Sans CJK ou WenQuanYi sous Linux (installe `fonts-noto-cjk` ou un équivalent).
@@ -4970,14 +4980,14 @@ rookstudio --version
 ### Un moteur ne démarre pas
 <!-- en: an-engine-does-not-start 202a67d4 -->
 
-- **Sa vérification échoue, ou son tournoi dit qu'il ne démarre pas.** Lis l'erreur sous le moteur, puis son journal
+- **Sa vérification échoue, ou son tournoi dit qu'il ne démarre pas.** Lisez l'erreur sous le moteur, puis son journal
   moteur (*Journal moteur*, ou `logs/start-<engine>.log` dans le dossier du tournoi) : la sortie d'erreur du moteur
   nomme souvent le fichier manquant. Les causes habituelles : le programme a été déplacé (*Localiser…*), un réseau ou
   une bibliothèque introuvable (règle le dossier de travail, ou `EvalFile`, sur sa fiche), un programme compilé pour un
   autre processeur (une compilation qui utilise l'AVX-512 sur une machine qui ne l'a pas), un démarrage lent (augmente
   le *Délai de démarrage* sur sa fiche). Voir [Un moteur qui ne démarre pas](#un-moteur-qui-ne-démarre-pas).
 - **Un moteur WinBoard ne part pas des positions du livre.** Un moteur du protocole 1 sans `setboard` ne peut partir
-  que de la position initiale : donne-lui un livre PGN (des coups), pas un livre EPD. Voir
+  que de la position initiale : donnez-lui un livre PGN (des coups), pas un livre EPD. Voir
   [Moteurs WinBoard](#moteurs-winboard).
 - **Le tournoi refuse de démarrer : un moteur ne joue pas le Chess960.** Chaque moteur doit avoir l'option
   `UCI_Chess960` (UCI) ou la variante `fischerandom` (WinBoard) ; le résumé nomme ceux qui ne l'ont pas.
@@ -4987,17 +4997,18 @@ rookstudio --version
 
 - **Un moteur perd au temps tôt dans ses parties.** Il est plus souvent mal réglé qu'il ne joue mal : trop de threads
   pour les cœurs dont disposent les parties, un hash trop grand pour être alloué à temps, un réseau chargé à chaque
-  partie, un démarrage lent. Baisse ses `Threads` et son `Hash`, décoche *Relancer le moteur à chaque partie*, augmente
-  le *Délai de démarrage* ; la carte *Santé* et la colonne *TF* de la vue d'ensemble montrent les pertes au temps.
-- **Les moteurs semblent plus lents qu'ils ne devraient.** Trop de parties à la fois : laisse le *Parallélisme* en
-  automatique, et garde parallélisme × threads dans la limite des cœurs physiques (une partie seule peut prendre tous
+  partie, un démarrage lent. Baissez ses `Threads` et son `Hash`, décochez *Relancer le moteur à chaque partie*,
+  augmentez le *Délai de démarrage* ; la carte *Santé* et la colonne *TF* de la vue d'ensemble montrent les pertes au
+  temps.
+- **Les moteurs semblent plus lents qu'ils ne devraient.** Trop de parties à la fois : laissez le *Parallélisme* en
+  automatique, et gardez parallélisme × threads dans la limite des cœurs physiques (une partie seule peut prendre tous
   les threads matériels). *Utilisation du processeur*, dans la
   vue d'ensemble, nomme un moteur qui utilise plus de cœurs que ses `Threads`, ou réfléchit sur le temps de son
   adversaire.
 - **Le résumé avertit que la mémoire ne suffira pas.** Les tables de hachage des parties ne tiendraient pas dans la
-  mémoire libre : baisse le `Hash` (dans *Réglages des moteurs*, ou celui du moteur qu'il nomme) ou le parallélisme.
+  mémoire libre : baissez le `Hash` (dans *Réglages des moteurs*, ou celui du moteur qu'il nomme) ou le parallélisme.
 - **Des fichiers de tables seraient manquants ou tronqués.** Un téléchargement s'est arrêté à mi-chemin, ou le dossier
-  ne contient que des tables plus petites : télécharge de nouveau les fichiers nommés dans l'infobulle, ou ramène
+  ne contient que des tables plus petites : téléchargez de nouveau les fichiers nommés dans l'infobulle, ou ramenez
   l'adjudication aux pièces trouvées (*Descendre à 5 pièces*).
 - **Un livre contiendrait des positions illégales ou des doublons.** fastchess les écarte ; *Enregistrer une copie
   nettoyée…* sur la page Livres écrit un livre sans eux. Voir [Vérifier un livre](#vérifier-un-livre).
@@ -5007,12 +5018,12 @@ rookstudio --version
 ### Problèmes de diffusion
 <!-- en: broadcasting 4a2e6916 -->
 
-- **TLCV ou une autre visionneuse ne se connecte pas.** Lance le tournoi (et son serveur TLCS) avant la visionneuse :
-  elle ne se reconnecte pas d'elle-même. Ouvre le port UDP dans le routeur pour les spectateurs hors du réseau local.
-- **La page web n'est pas joignable de l'extérieur.** Coche *Publier sur internet* pour un tunnel (voir
-  [Mettre la page web sur internet](#mettre-la-page-web-sur-internet)), ou ouvre le port TCP dans le routeur.
-- **lichess refuse le jeton.** Le jeton a besoin de la portée `study:write` : crées-en un nouveau avec *Créer un jeton
-  sur lichess…*. Derrière un proxy, règle `HTTPS_PROXY`.
+- **TLCV ou une autre visionneuse ne se connecte pas.** Lancez le tournoi (et son serveur TLCS) avant la visionneuse :
+  elle ne se reconnecte pas d'elle-même. Ouvrez le port UDP dans le routeur pour les spectateurs hors du réseau local.
+- **La page web n'est pas joignable de l'extérieur.** Cochez *Publier sur internet* pour un tunnel (voir
+  [Mettre la page web sur internet](#mettre-la-page-web-sur-internet)), ou ouvrez le port TCP dans le routeur.
+- **lichess refuse le jeton.** Le jeton a besoin de la portée `study:write` : créez-en un nouveau avec *Créer un jeton
+  sur lichess…*. Derrière un proxy, réglez `HTTPS_PROXY`.
 
 ### Autre chose
 <!-- en: anything-else ce59c083 -->

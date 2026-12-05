@@ -9,7 +9,7 @@ Oberfläche (siehe [Hilfe im Programm](#hilfe-im-programm)).
 ## Schnellstart
 <!-- en: quick-start 92353f2c -->
 
-### Deine Partien studieren
+### Ihre Partien studieren
 <!-- en: studying-your-games 9a78e41c -->
 
 1. **Eine Datenbank.** In der Leiste *Datenbanken*, dann *Neue Datenbank*, direkt benannt, und *Datei importieren…*:
@@ -20,22 +20,23 @@ Oberfläche (siehe [Hilfe im Programm](#hilfe-im-programm)).
 3. **Eine Engine.** Die Analyse braucht eine Engine: Bei leerer Bibliothek bietet der Tab *Analyse* an, Gaia mit einem
    Klick herunterzuladen (siehe [Beliebte Engines](#beliebte-engines)). A startet und beendet die Analyse der Stellung,
    G analysiert die ganze Partie (Alt+A und Alt+G auf dem Brett fürs Studium).
-4. **Deine Notizen.** Enter schreibt einen Kommentar nach dem Zug, `!` und `?` setzen Symbole, ein anderer Zug als der
+4. **Ihre Notizen.** Enter schreibt einen Kommentar nach dem Zug, `!` und `?` setzen Symbole, ein anderer Zug als der
    der Partie beginnt eine Variante, die rechte Maustaste zeichnet Pfeile und Felder; Strg+S speichert die Partie in
    ihre Datenbank.
 
-### Dein erstes Turnier
+### Ihr erstes Turnier
 <!-- en: your-first-tournament 75e9a891 -->
 
-1. **Engines.** In der Leiste links *Engines*, dann *Hinzufügen…*, und wähle das Programm einer Engine (eine
+1. **Engines.** In der Leiste links *Engines*, dann *Hinzufügen…*, und wählen Sie das Programm einer Engine (eine
    ausführbare UCI- oder WinBoard-Datei): Es wird einmal gestartet, um seinen Namen und seine Optionen zu lesen.
    *Importieren…* > *Eine Engine-Liste…* übernimmt die Engines eines anderen Programms (cutechess, Banksia, Arena,
-   ChessGUI), *Importieren…* > *Alle Engines eines Ordners…* alle Programme eines Ordners. *Prüfen* sagt dir, ob eine
+   ChessGUI), *Importieren…* > *Alle Engines eines Ordners…* alle Programme eines Ordners. *Prüfen* sagt Ihnen, ob eine
    Engine funktioniert.
-2. **Neues Turnier.** *Turniere* > *Neues Turnier*. Wähle ein *Format* aus seiner Liste (*Rundenturnier*,
-   *Gauntlet*…) und eine *Bedenkzeit* (*10+0.1* für einen ersten Versuch), und lass die anderen Zeilen, wie sie sind.
-3. **Teilnehmer.** Doppelklicke Engines in der *Bibliothek* neben den Teilnehmern, oder wähle mehrere aus und drücke
-   Enter.
+2. **Neues Turnier.** *Turniere* > *Neues Turnier*. Wählen Sie ein *Format* aus seiner Liste (*Rundenturnier*,
+   *Gauntlet*…) und eine *Bedenkzeit* (*10+0.1* für einen ersten Versuch), und lassen Sie die anderen Zeilen, wie sie
+   sind.
+3. **Teilnehmer.** Doppelklicken Sie Engines in der *Bibliothek* neben den Teilnehmern, oder wählen Sie mehrere aus und
+   drücken Sie Enter.
 4. **Start.** Das Turnier öffnet sich in seinem Arbeitsbereich: *Übersicht* für die Tabelle und die verbleibende
    Zeit, *Live* für die laufenden Partien.
 
@@ -46,28 +47,28 @@ Knopf, der es behebt.
 ### Eine neue Version einer Engine testen
 <!-- en: testing-a-new-version-of-an-engine 300dc828 -->
 
-1. Füge beide Versionen zur Bibliothek hinzu.
+1. Fügen Sie beide Versionen zur Bibliothek hinzu.
 2. *Neues Turnier*, *Format*: *SPRT Verbesserung [0, 3]* (bringt die neue Version etwas?) oder
    *SPRT keine Verschlechterung [-5, 0]* (ist sie nicht schwächer?).
-3. Wähle die neue Version als **A** und die alte als **B**, eine kurze Bedenkzeit (*10+0.1*) und unter *Eröffnungen*
-   ein Buch mit ausgeglichenen Stellungen (EPD), dann **Start**.
+3. Wählen Sie die neue Version als **A** und die alte als **B**, eine kurze Bedenkzeit (*10+0.1*) und unter
+   *Eröffnungen* ein Buch mit ausgeglichenen Stellungen (EPD), dann **Start**.
 
-Das Match endet von selbst, sobald der SPRT entscheidet: H1 angenommen (A ist stärker, gemessen an den Grenzen) oder
-H0 angenommen (es ist nicht stärker). Die *Übersicht* zeigt die Elo, die LLR und ihre Grenzen, während die Partien
-eintreffen. Die Einrichtung bleibt erhalten: Wähle beim nächsten Mal die nächste Version als A und **Start**, oder
-klicke beim beendeten Match auf *Neu starten mit…*.
+Das Match endet von selbst, sobald der SPRT entscheidet: H1 angenommen (A ist stärker, gemessen an den Grenzen) oder H0
+angenommen (es ist nicht stärker). Die *Übersicht* zeigt die Elo, die LLR und ihre Grenzen, während die Partien
+eintreffen. Die Einrichtung bleibt erhalten: Wählen Sie beim nächsten Mal die nächste Version als A und **Start**, oder
+klicken Sie beim beendeten Match auf *Neu starten mit…*.
 
 ### Wie es weitergeht
 <!-- en: where-to-go-next d21be582 -->
 
-- [Neues Turnier](#neues-turnier): jede Einstellung, und [Tipps](#tipps-für-die-einstellungen), wie du sie wählst;
+- [Neues Turnier](#neues-turnier): jede Einstellung, und [Tipps](#tipps-für-die-einstellungen), wie Sie sie wählen;
 - [Ein Turnier durchführen](#ein-turnier-durchführen): was die Tabs zeigen, Pausieren, ein Turnier ändern, während es
   läuft;
 - [Elo-Listen](#elo-listen): eine Rangliste über alle gespielten Partien;
 - [Datenbanken](#datenbanken), [das Brett fürs Studium](#das-brett-fürs-studium), [die Seite
-  Eröffnungen](#die-seite-eröffnungen), [die Seite Lichess](#die-seite-lichess) und [der Assistent](#der-assistent)
-  für deine eigenen Partien;
-- [Ansichten](#ansichten): die Seiten der Leiste, wie du sie haben willst;
+  Eröffnungen](#die-seite-eröffnungen), [die Seite Lichess](#die-seite-lichess) und [der Assistent](#der-assistent) für
+  Ihre eigenen Partien;
+- [Ansichten](#ansichten): die Seiten der Leiste, wie Sie sie haben wollen;
 - [Übertragung](#übertragung): die Partien live auf einer Webseite, in TLCV oder auf lichess;
 - [Fehlerbehebung](#fehlerbehebung), wenn etwas schiefgeht, und das [Glossar](#glossar) für die Begriffe der Tester.
 
@@ -81,14 +82,14 @@ Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansic
 
 | Seite | Inhalt |
 |---|---|
-| Startseite | Die Partie zum Weitermachen, was sich starten lässt, die letzten Partien, deine Datenbanken, Lichess und was läuft: Karten der Seiten der Ansicht (siehe [Die Startseite](#die-startseite)) |
+| Startseite | Die Partie zum Weitermachen, was sich starten lässt, die letzten Partien, Ihre Datenbanken, Lichess und was läuft: Karten der Seiten der Ansicht (siehe [Die Startseite](#die-startseite)) |
 | Turniere | Was läuft und was zu erledigen ist, die Warteschlange, die zuletzt beendeten Turniere, alle Turniere des Profils, *Neues Turnier* |
 | Brett | Eine Partie oder eine Stellung von irgendwoher, analysiert von einer Engine der Bibliothek; in einer Ansicht fürs Studium die direkt bearbeitete Notation (siehe [Das Brett fürs Studium](#das-brett-fürs-studium)) |
-| Datenbanken | Deine Partiedatenbanken: Import, die Partieliste, die Suchen |
-| Eröffnungen | Deine Repertoires, ihre Abdeckung und ihre Lücken |
-| Training | Die Wiederholung des Tages, die Aufgaben von Lichess, deine Fehler als Übungen, Züge erraten, Endspiele gegen die Tablebases, Matts, Brettvisualisierung (siehe [Die Seite Training](#die-seite-training)) |
-| Spielen | Eine Partie gegen eine Engine der Bibliothek in der Stärke, die du wählst, mit ihren Eröffnungen und einer Vorgabe, und deine Partien auf Lichess, beide auf der Seite Brett gespielt (siehe [Die Seite Spielen](#die-seite-spielen)) |
-| Lichess | Dein Lichess-Konto, die Partien eines Spielers, die offiziellen Übertragungen, was die Analyse Lichess fragen darf |
+| Datenbanken | Ihre Partiedatenbanken: Import, die Partieliste, die Suchen |
+| Eröffnungen | Ihre Repertoires, ihre Abdeckung und ihre Lücken |
+| Training | Die Wiederholung des Tages, die Aufgaben von Lichess, Ihre Fehler als Übungen, Züge erraten, Endspiele gegen die Tablebases, Matts, Brettvisualisierung (siehe [Die Seite Training](#die-seite-training)) |
+| Spielen | Eine Partie gegen eine Engine der Bibliothek in der Stärke, die Sie wählen, mit ihren Eröffnungen und einer Vorgabe, und Ihre Partien auf Lichess, beide auf der Seite Brett gespielt (siehe [Die Seite Spielen](#die-seite-spielen)) |
+| Lichess | Ihr Lichess-Konto, die Partien eines Spielers, die offiziellen Übertragungen, was die Analyse Lichess fragen darf |
 | Engines | Die Engine-Bibliothek: Optionen, Prüfungen, Gruppen, Referenz-Elo, Import der Listen anderer Programme, die beliebten Engines |
 | Bücher | Die Bibliothek der Eröffnungsbücher, und die Eröffnungen jedes Buchs mit dem, was an ihnen nicht stimmt |
 | Suiten | Testsuiten (STS, WAC, ERET…): Engines gegen die Stellungen einer EPD-Datei |
@@ -106,7 +107,7 @@ war. Mit einer einzigen Ansicht verschwindet der Umschalter.
 
 Der erste Start bietet drei an: *Tests* (Turniere, Engines, Bücher, Brett, Suiten, Elo-Listen, Protokoll), *Studium*
 (Startseite, Brett, Datenbanken, Eröffnungen, Training, Spielen, Lichess, Engines) und *Alles* (alle Seiten). Die Seite
-Einstellungen ist in jeder Ansicht. Eine Seite, die mit einer neuen Version kommt, wird nicht von selbst zu einer deiner
+Einstellungen ist in jeder Ansicht. Eine Seite, die mit einer neuen Version kommt, wird nicht von selbst zu einer Ihrer
 Ansichten hinzugefügt: Die Startseite bietet sie einmal an (siehe [Die Seite Training](#die-seite-training) und [Die
 Seite Spielen](#die-seite-spielen)).
 
@@ -129,7 +130,7 @@ Alles erscheint sofort in der Leiste. Strg+Z macht jede Änderung rückgängig, 
 übernimmt die Änderungen, Esc lässt die Ansichten, wie sie waren. *Vorgeschlagene Ansichten wiederherstellen* holt die
 drei des ersten Starts zurück.
 
-Strg+K listet jede Seite mit der Ansicht auf, in der sie sich öffnet: Wählst du eine Seite einer anderen Ansicht, wird
+Strg+K listet jede Seite mit der Ansicht auf, in der sie sich öffnet: Wählen Sie eine Seite einer anderen Ansicht, wird
 zu dieser umgeschaltet. Eine Seite, die in keiner Ansicht ist (ein Hinweis kann dorthin führen), öffnet sich in der
 gezeigten Ansicht, mit *Zu … hinzufügen*.
 
@@ -139,7 +140,7 @@ gezeigten Ansicht, mit *Zu … hinzufügen*.
 Beim ersten Start fragt RookStudio:
 
 - nach der Sprache der Oberfläche;
-- was du tun möchtest: die angebotenen Ansichten, jede angehakt oder nicht (*Tests*, *Studium*, *Alles*), und welche
+- was Sie tun möchten: die angebotenen Ansichten, jede angehakt oder nicht (*Tests*, *Studium*, *Alles*), und welche
   zuerst erscheint;
 - wenn ein fastchess-gui-Profil auf dem Computer ist, ob es kopiert werden soll: seine Engines, Bücher, Turniere und
   Einstellungen. fastchess-gui bleibt, wie es ist, und kann daneben weiterlaufen; *Ohne Kopie starten* lässt es
@@ -150,20 +151,20 @@ Alles lässt sich später unter *Einstellungen* > *Ansichten* ändern.
 ### Hilfe im Programm
 <!-- en: help-in-the-program c08dbff5 -->
 
-- **Tooltips.** Lass die Maus auf einem Bedienelement ruhen, um zu sehen, was es tut. Der Tooltip eines Elements, das
-  diese Anleitung weiter erklärt, endet mit *F1: mehr in der Anleitung*.
+- **Tooltips.** Lassen Sie die Maus auf einem Bedienelement ruhen, um zu sehen, was es tut. Der Tooltip eines Elements,
+  das diese Anleitung weiter erklärt, endet mit *F1: mehr in der Anleitung*.
 - **F1** öffnet diese Anleitung in einem Bereich rechts der Seite, beim Abschnitt zu dem, was unter der Maus liegt
   (eine Zeile der Einrichtung, eine Karte der Seite Turniere, ein Tab, eine Spalte der Tabelle); liegt nichts unter der
   Maus, beim Abschnitt des zuletzt angeklickten Bereichs, sonst der Seite. Das runde **?** neben dem Titel einer Seite
   öffnet den Abschnitt der Seite. F1 noch einmal oder Esc im Bereich schließt ihn.
 - **Der Anleitungsbereich** zeigt einen Abschnitt mit seinen Unterabschnitten, und die Seite daneben bleibt bedienbar:
-  Du kannst die Erklärung lesen, während du die Einstellung änderst. Sein Kopf hat *Zurück* und *Vorwärts* (auch
-  Alt+Links und Alt+Rechts oder die Seitentasten der Maus), *Inhalt* (alle Abschnitte), das Suchfeld (Strg+F im
-  Bereich) und *Im Browser öffnen* (diese Anleitung auf GitHub, für die laufende Version). Die Suche findet jedes
-  eingetippte Wort, in beliebiger Reihenfolge, unabhängig von Groß-/Kleinschreibung und Akzenten; Titel kommen zuerst,
-  und die Treffer werden hervorgehoben. Links zu anderen Abschnitten öffnen sich im Bereich, Links zu Webseiten im
-  Browser, und ein Codeblock hat *Kopieren*. Zieh am linken Rand des Bereichs, um ihn zu verbreitern; seine Breite
-  bleibt erhalten.
+  Sie können die Erklärung lesen, während Sie die Einstellung ändern. Sein Kopf hat *Zurück* und *Vorwärts* (auch
+  Alt+Links und Alt+Rechts oder die Seitentasten der Maus), *Inhalt* (alle Abschnitte), das Suchfeld (Strg+F im Bereich)
+  und *Im Browser öffnen* (diese Anleitung auf GitHub, für die laufende Version). Die Suche findet jedes eingetippte
+  Wort, in beliebiger Reihenfolge, unabhängig von Groß-/Kleinschreibung und Akzenten; Titel kommen zuerst, und die
+  Treffer werden hervorgehoben. Links zu anderen Abschnitten öffnen sich im Bereich, Links zu Webseiten im Browser, und
+  ein Codeblock hat *Kopieren*. Ziehen Sie am linken Rand des Bereichs, um ihn zu verbreitern; seine Breite bleibt
+  erhalten.
 - **Sprachen.** Die Anleitung ist in das Programm eingebaut, in jeder Sprache der Oberfläche, und passt zur laufenden
   Version; nichts wird aus dem Netz geholt. Ein Abschnitt, dessen Übersetzung fehlt oder älter ist als der englische
   Text, wird auf Englisch gezeigt, mit einer Zeile, die darauf hinweist. Die Release-Archive enthalten sie auch
@@ -175,7 +176,7 @@ Alles lässt sich später unter *Einstellungen* > *Ansichten* ändern.
 - **Erste Schritte.** Bis ein erstes Turnier gestartet wurde, zeigt die Seite Turniere die Schritte des
   [Schnellstarts](#schnellstart), jeden mit seinem Knopf und abgehakt, sobald er erledigt ist; *Ausblenden* räumt sie
   weg.
-- [Melde ein Problem](#ein-problem-melden), wenn das Programm nicht tut, was es soll.
+- [Melden Sie ein Problem](#ein-problem-melden), wenn das Programm nicht tut, was es soll.
 
 ### Die Befehlspalette
 <!-- en: the-command-palette 14590459 -->
@@ -194,9 +195,9 @@ Runter wählen, Enter führt aus, Esc schließt; Strg+K wird ignoriert, solange 
 
 Die Oberfläche gibt es auf Englisch, Französisch, Deutsch, Spanisch, Italienisch, brasilianischem Portugiesisch,
 Russisch und vereinfachtem Chinesisch. Beim Start folgt sie der ersten bevorzugten Sprache des Systems (Englisch, wenn
-es für diese keine Übersetzung gibt); in den **Einstellungen** lässt sie sich fest einstellen. Chinesisch verwendet
-eine Schrift des Systems: Microsoft YaHei unter Windows, Noto Sans CJK oder WenQuanYi unter Linux. Das Design ist hell,
-außer du wählst in den **Einstellungen** dunkel oder die Vorgabe des Systems.
+es für diese keine Übersetzung gibt); in den **Einstellungen** lässt sie sich fest einstellen. Chinesisch verwendet eine
+Schrift des Systems: Microsoft YaHei unter Windows, Noto Sans CJK oder WenQuanYi unter Linux. Das Design ist hell, außer
+Sie wählen in den **Einstellungen** dunkel oder die Vorgabe des Systems.
 
 Die spanische, italienische, portugiesische, russische und chinesische Übersetzung sind neu: Korrekturen von Spielern
 dieser Sprachen sind willkommen. Die der Oberfläche sind einfache `.po`-Dateien in `gui/i18n`, die Poedit und
@@ -204,13 +205,13 @@ dieser Sprachen sind willkommen. Die der Oberfläche sind einfache `.po`-Dateien
 
 Die Seiten nutzen das ganze Fenster, wie groß es auch ist: Die Bretter des Tabs Live wachsen mit, das Formular für ein
 neues Turnier teilt sich in einem breiten Fenster in zwei Spalten, und die Liste der Seiten Engines, Bücher und
-Elo-Listen lässt sich verbreitern, indem du ihren rechten Rand ziehst. Alles (Text, Knöpfe, Bretter) lässt sich
+Elo-Listen lässt sich verbreitern, indem Sie ihren rechten Rand ziehen. Alles (Text, Knöpfe, Bretter) lässt sich
 außerdem vergrößern oder verkleinern, von 80 bis 250 %: **Einstellungen** > Größe der Oberfläche, oder Strg + Mausrad,
 Strg + und Strg -, und Strg 0 für die Rückkehr zu 100 %. F11 schaltet das Fenster auf Vollbild und zurück.
 
 Ein Zähler auf dem Tab *Live* und auf dem Knopf *Turniere* gibt die Zahl der laufenden Partien an. Ein Zahlenfeld nimmt
-Rechenausdrücke an: `40*60`, `15+10`, mit `+ - * /` und Klammern, ausgerechnet bei Enter oder wenn du das Feld
-verlässt; Esc gibt dem Feld seinen Wert zurück.
+Rechenausdrücke an: `40*60`, `15+10`, mit `+ - * /` und Klammern, ausgerechnet bei Enter oder wenn Sie das Feld
+verlassen; Esc gibt dem Feld seinen Wert zurück.
 
 ### Bretter und ihre Knöpfe
 <!-- en: boards-and-their-buttons 1ed997f4 -->
@@ -229,30 +230,30 @@ der Seite [Brett](#brett) und analysiert sie.
 
 Die Version steht im Fenstertitel und in den **Einstellungen**, deren *Kopieren* sie zusammen mit dem System in die
 Zwischenablage legt, für einen Fehlerbericht. *Mir sagen, wenn eine neue Version erscheint* (standardmäßig aus) fragt
-GitHub beim Start nach der neuesten Version, höchstens einmal am Tag und im Hintergrund; ist sie neuer, sagt die
-Seite Turniere es dir, mit *Download-Seite* (die Seite der Version auf GitHub, im Browser), *Neuerungen* (ihre Hinweise)
-und *Ausblenden* (bis zur nächsten Version). Das Programm lädt nichts herunter und installiert nichts, und ein
-Fehlschlag (kein Netz, GitHub nicht erreichbar) wird nur ins Protokoll geschrieben.
+GitHub beim Start nach der neuesten Version, höchstens einmal am Tag und im Hintergrund; ist sie neuer, sagt die Seite
+Turniere es Ihnen, mit *Download-Seite* (die Seite der Version auf GitHub, im Browser), *Neuerungen* (ihre Hinweise) und
+*Ausblenden* (bis zur nächsten Version). Das Programm lädt nichts herunter und installiert nichts, und ein Fehlschlag
+(kein Netz, GitHub nicht erreichbar) wird nur ins Protokoll geschrieben.
 
 ### Ein Problem melden
 <!-- en: reporting-a-problem 3e4e5989 -->
 
-*Problem melden…* (in den **Einstellungen**, auf der Seite **Protokoll**, in der Befehlspalette und in der Meldung
-eines Fehlschlags beim Start) öffnet im Browser ein neues Issue auf GitHub, aus dem Formular für Fehlerberichte, schon
+*Problem melden…* (in den **Einstellungen**, auf der Seite **Protokoll**, in der Befehlspalette und in der Meldung eines
+Fehlschlags beim Start) öffnet im Browser ein neues Issue auf GitHub, aus dem Formular für Fehlerberichte, schon
 ausgefüllt mit der Version, dem System (Betriebssystem, Prozessor, Speicher, Grafikkarte und Treiber) und den letzten
-Zeilen des Protokolls. Lies es vor dem Absenden, entferne, was du nicht zeigen willst (Pfade, Engine-Namen), und
-schreib, was du getan hast, was du erwartet hast und was passiert ist. Das Programm selbst sendet nichts. Ideen
-gehören an denselben Ort: *New issue*, *Idea*.
+Zeilen des Protokolls. Lesen Sie es vor dem Absenden, entfernen Sie, was Sie nicht zeigen wollen (Pfade, Engine-Namen),
+und schreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist. Das Programm selbst sendet nichts.
+Ideen gehören an denselben Ort: *New issue*, *Idea*.
 
 ### Größe und Lage des Fensters
 <!-- en: window-size-and-place 892d41c4 -->
 
-Das Fenster öffnet sich so, wie du es verlassen hast: seine Größe, seine Lage auf den Bildschirmen, maximiert oder
+Das Fenster öffnet sich so, wie Sie es verlassen haben: seine Größe, seine Lage auf den Bildschirmen, maximiert oder
 nicht. Ist der Bildschirm, auf dem es war, nicht mehr da (ein abgesteckter Monitor), öffnet es sich in der Mitte des
 Hauptbildschirms; passt seine Größe nicht mehr auf den Bildschirm (eine geringere Auflösung), in der Standardgröße. Die
-herausgezogenen Bereiche, etwa ein abgetrenntes Brett, kommen ebenfalls dorthin zurück, wo sie waren (`layout.ini`),
-und ins Fenster, wenn ihr Bildschirm fehlt. Wayland lässt ein Programm die Lage seines Fensters nicht wählen: Dort
-kehren nur die Größe und der maximierte Zustand zurück.
+herausgezogenen Bereiche, etwa ein abgetrenntes Brett, kommen ebenfalls dorthin zurück, wo sie waren (`layout.ini`), und
+ins Fenster, wenn ihr Bildschirm fehlt. Wayland lässt ein Programm die Lage seines Fensters nicht wählen: Dort kehren
+nur die Größe und der maximierte Zustand zurück.
 
 ### Wie das Fenster gezeichnet wird
 <!-- en: drawing-the-window caff7bef -->
@@ -263,11 +264,11 @@ unter Windows, OpenGL 2.1 oder allein mit dem Prozessor. Das Protokoll nennt den
 verwendet wurde; **Einstellungen** > Grafikausgabe zeigt es auch, mit dem Namen der Grafikkarte, wenn OpenGL zeichnet.
 *Software-Rendering* dort (oder `--software` in der Befehlszeile, für einen Start) lässt ab dem nächsten Start den
 Prozessor das Fenster zeichnen, für einen Grafiktreiber, der versagt oder abstürzt. Das kostet mehr Prozessorzeit,
-zeichnet nur neu, was sich ändert (und was sich bewegt, etwa Uhren, 15-mal pro Sekunde statt 30, solange Maus und
-Tasten ruhen), zeichnet eckige Ecken, und die Bereiche des Arbeitsbereichs schweben im Hauptfenster statt auf einem
-anderen Bildschirm. Unter Wayland (und unter macOS) wird das Bild des Prozessors trotzdem über den Grafiktreiber
-gezeigt; gibt es keinen, starte das Programm mit `SDL_VIDEODRIVER=x11`. Funktioniert keine Art des Zeichnens, sagt
-eine Meldung das, bevor das Programm endet.
+zeichnet nur neu, was sich ändert (und was sich bewegt, etwa Uhren, 15-mal pro Sekunde statt 30, solange Maus und Tasten
+ruhen), zeichnet eckige Ecken, und die Bereiche des Arbeitsbereichs schweben im Hauptfenster statt auf einem anderen
+Bildschirm. Unter Wayland (und unter macOS) wird das Bild des Prozessors trotzdem über den Grafiktreiber gezeigt; gibt
+es keinen, starten Sie das Programm mit `SDL_VIDEODRIVER=x11`. Funktioniert keine Art des Zeichnens, sagt eine Meldung
+das, bevor das Programm endet.
 
 ### Darstellung
 <!-- en: appearance 312266af -->
@@ -284,13 +285,13 @@ verfolgte Partie, die abgetrennten Bretter, das Großbild, eine in *Partien* nac
   eine Farbe ändert, macht das Brett zu einem eigenen, ausgehend von den Farben, die es hatte. *Letzter Zug* liegt über
   den beiden Feldern des letzten Zugs, und seine Transparenz lässt die Farbe des Felds durchscheinen.
 - **Figuren**: ein in das Programm eingebauter Satz (*Cburnett*, der Standard; *Chessnut*; *Celtic*; *Fantasy*; ihre
-  Autoren und Lizenzen im Tooltip und in `ATTRIBUTION.md`) oder *Dein eigener Ordner…*: ein Ordner mit 12 SVG-Bildern
-  namens `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` und `bK.svg` … `bP.svg` (weißer und schwarzer
-  König, Dame, Turm, Läufer, Springer, Bauer). Die Bilder werden wie die eingebauten mit nanosvg gezeichnet: einfache
-  Formen, Füllungen, Linien und Verläufe; kein Text, keine Filter, keine eingebetteten Bilder. Fehlt eine Datei, ist
-  sie größer als 1 MB oder kein Bild, das sich zeichnen lässt, sagt die Seite, welche und warum; bis dahin werden die
-  Standardfiguren gezeichnet, und *Neu einlesen* liest den Ordner, sobald die Dateien in Ordnung sind. Die Webseite
-  der Übertragung behält die Standardfiguren.
+  Autoren und Lizenzen im Tooltip und in `ATTRIBUTION.md`) oder *Ihr eigener Ordner…*: ein Ordner mit 12 SVG-Bildern
+  namens `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` und `bK.svg` … `bP.svg` (weißer und schwarzer König,
+  Dame, Turm, Läufer, Springer, Bauer). Die Bilder werden wie die eingebauten mit nanosvg gezeichnet: einfache Formen,
+  Füllungen, Linien und Verläufe; kein Text, keine Filter, keine eingebetteten Bilder. Fehlt eine Datei, ist sie größer
+  als 1 MB oder kein Bild, das sich zeichnen lässt, sagt die Seite, welche und warum; bis dahin werden die
+  Standardfiguren gezeichnet, und *Neu einlesen* liest den Ordner, sobald die Dateien in Ordnung sind. Die Webseite der
+  Übertragung behält die Standardfiguren.
 - **Zugtöne** (standardmäßig aus): *Ein Ton für jeden Zug* spielt ein kurzes Klopfen für jeden Zug der verfolgten
   Partie, in *Live* und auf dem Großbild, und ein schwereres für ein Schlagen; nicht für jede Partie des Mosaiks.
   *Lautstärke*, und *Zug anhören* / *Schlagen anhören*, um sie zu hören. Die Töne erzeugt das Programm selbst (keine
@@ -339,7 +340,7 @@ ziehen kann, ein König im Schach, die Pfeile der Analyse, die schwach durch die
 Antwort, die die Engine des Zuges erwartete, gestrichelt, das Urteil über den Zug als Plakette über seinem Feld und der
 Rahmen einer Variante, die statt der Partie gezeigt wird. Ein Linksklick wählt ein Feld wie auf dem flachen Brett, auf
 einer Figur oder auf dem Brett dahinter, und eine Figur lässt sich ziehen, ihr Abbild folgt dem Zeiger (siehe
-[Brett](#brett)). Hältst du die rechte Maustaste gedrückt und bewegst die Maus, kreist die Kamera um das Brett (ein
+[Brett](#brett)). Halten Sie die rechte Maustaste gedrückt und bewegen die Maus, kreist die Kamera um das Brett (ein
 Rechtsklick ohne Bewegung legt die aufgenommene Figur weiterhin ab), das Mausrad geht näher heran, und ein Klick mit dem
 Mausrad holt die Ansicht zurück; das Brett zu drehen (F) lässt die Kamera eine halbe Runde machen.
 
@@ -398,15 +399,15 @@ der MIT-Lizenz; die *Darstellung* verlinkt sie.
 | <kbd>Enter</kbd> | Die Seite Training | Alles wiederholen; oder die Aufgaben starten, sobald eine ihrer Auswahlen angeklickt wurde |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Serie von Aufgaben | Ein Hinweis, „Ich weiß es nicht“, anhalten |
 | <kbd>Enter</kbd>, <kbd>→</kbd> | Eine Serie von Aufgaben | Die nächste Aufgabe oder noch einmal nach einer falschen Antwort; die Lösung Zug für Zug |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Übung aus deinen Fehlern | Ein Hinweis, „Ich weiß es nicht“, anhalten |
-| <kbd>Enter</kbd> | Eine Übung aus deinen Fehlern | Die nächste Übung oder noch einmal nach einer falschen Antwort |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Übung aus Ihren Fehlern | Ein Hinweis, „Ich weiß es nicht“, anhalten |
+| <kbd>Enter</kbd> | Eine Übung aus Ihren Fehlern | Die nächste Übung oder noch einmal nach einer falschen Antwort |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Züge erraten | Die Partie geht nach einer Bewertung sofort weiter; anhalten |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Die Endspiele der Seite Training | Ein Endspiel wählen, sobald eines angeklickt wurde; es spielen |
 | <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Ein Endspiel gegen die Tablebases | Einen Zug zurücknehmen, der richtige Zug, anhalten |
 | <kbd>Enter</kbd> | Ein Endspiel gegen die Tablebases | Nach einem Fehler: ihn zurücknehmen; am Ende: noch einmal oder das nächste |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Brettvisualisierung | Starten, weitermachen; anhalten |
 | <kbd>Enter</kbd> | Die Seite Spielen | Eine Partie gegen die gewählte Engine spielen |
-| <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Eine Partie gegen eine Engine | Deinen letzten Zug zurücknehmen; ein Hinweis |
+| <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Eine Partie gegen eine Engine | Ihren letzten Zug zurücknehmen; ein Hinweis |
 | <kbd>Enter</kbd> | Eine Partie gegen eine Engine | *Aufgeben…* bestätigen; eine beim Schließen von RookStudio aufbewahrte Partie fortsetzen; nach ihrem Ende sie auswerten |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Seite Spielen, auf Lichess | Die empfangene Herausforderung annehmen, sonst eine Partie suchen; das Partiegesuch oder die Herausforderung zurückziehen |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Eine Partie auf Lichess | Den wartenden Fernschachzug senden, *Aufgeben…* bestätigen; den wartenden oder vorausgezogenen Zug zurücknehmen |
@@ -436,7 +437,7 @@ der MIT-Lizenz; die *Darstellung* verlinkt sie.
 | <kbd>Tab</kbd>, Pfeiltasten, <kbd>Enter</kbd>, <kbd>Leertaste</kbd> | Neues Turnier | Zwischen den Zeilen, Listen und Knöpfen wechseln; eine Zeile oder eine Liste öffnen |
 | <kbd>Strg</kbd>+<kbd>↑</kbd>, <kbd>Strg</kbd>+<kbd>↓</kbd> | Die Teilnehmer | Die ausgewählten Teilnehmer ganz nach oben, ganz nach unten schicken |
 | <kbd>Alt</kbd>+<kbd>↑</kbd>, <kbd>Alt</kbd>+<kbd>↓</kbd> | Die Teilnehmer | Sie um einen Platz verschieben |
-| <kbd>Entf</kbd> | Die Teilnehmer | Sie entfernen |
+| <kbd>Entf</kbd> | Die Teilnehmer | Die gewählten entfernen |
 | <kbd>Menü</kbd>, <kbd>Umschalt</kbd>+<kbd>F10</kbd> | Die Teilnehmer | Das Menü des Teilnehmers öffnen (seine eigenen Einstellungen) |
 | <kbd>Strg</kbd>+<kbd>F</kbd> | Die Bibliothek der Einrichtung | Zu ihrem Filter springen |
 | <kbd>Enter</kbd> | Die Bibliothek der Einrichtung | Die ausgewählten Engines hinzufügen, oder die erste angezeigte |
@@ -454,11 +455,10 @@ der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das Laufende zuerst:
 
-- **Die Arena**, in der du von RookStudio aus bist, ganz oben: ihr Name, dein Platz und deine Punkte, die
-  verbleibende Zeit, *Zurück zur Arena* und *Pause* (Alt+P); ein Turnier nach Schweizer System, dem du beigetreten bist,
-  mit seiner Runde (siehe [Arenen und Turniere nach Schweizer
-  System](#arenen-und-turniere-nach-schweizer-system)).
-- **Dort weitermachen, wo du warst**, wenn die Ansicht das Brett enthält: die Partie auf dem Brett bei ihrem Zug, auf
+- **Die Arena**, in der Sie von RookStudio aus sind, ganz oben: ihr Name, Ihr Platz und Ihre Punkte, die verbleibende
+  Zeit, *Zurück zur Arena* und *Pause* (Alt+P); ein Turnier nach Schweizer System, dem Sie beigetreten sind, mit seiner
+  Runde (siehe [Arenen und Turniere nach Schweizer System](#arenen-und-turniere-nach-schweizer-system)).
+- **Dort weitermachen, wo Sie waren**, wenn die Ansicht das Brett enthält: die Partie auf dem Brett bei ihrem Zug, auf
   einem kleinen Brett, woher sie stammt (ihre Datenbank und Nummer, ihr Platz in einem Filter oder ihre Datei), ihre
   Kommentare und ob sie noch nicht gespeicherte Änderungen hat. *Fortsetzen* (Enter) kehrt zu ihr zurück; Strg+Tab
   listet die letzten Partien auf.
@@ -469,12 +469,12 @@ Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das La
 - **Zuletzt geöffnet**: die auf dem Brett geöffneten Partien; ein Klick öffnet eine wieder, mit ihren Änderungen.
 - **Meine Datenbanken**: jede mit ihren Partien und dem Stand ihres Eröffnungsbaums, der laufende Import,
   *+ Importieren…* und die ohne Kopie gelesenen Turniere (siehe [Datenbanken](#datenbanken)).
-- **Lichess**: das Konto, die Partien eines Spielers mit *Abgleichen*, die neuen Partien gezählt, wenn du es gewählt
-  hast, die laufenden Übertragungen (siehe [Die Seite Lichess](#die-seite-lichess)).
+- **Lichess**: das Konto, die Partien eines Spielers mit *Abgleichen*, die neuen Partien gezählt, wenn Sie es gewählt
+  haben, die laufenden Übertragungen (siehe [Die Seite Lichess](#die-seite-lichess)).
 - **Laufend**: eine von RookStudio aus gespielte Partie auf Lichess (*Zurück zur Partie*) und die empfangenen
-  Herausforderungen (siehe [Auf Lichess](#auf-lichess)), dein Lichess-Bot online und seine Partie (siehe [Ein
-  Lichess-Bot](#ein-lichess-bot)), deine Engines, die das Analysebrett von lichess.org bedienen (siehe [Deine Engine auf
-  lichess.org](#deine-engine-auf-lichessorg)), die Analyse der Partie, die der Stellung, ein Import, der Assistent (sein
+  Herausforderungen (siehe [Auf Lichess](#auf-lichess)), Ihr Lichess-Bot online und seine Partie (siehe [Ein
+  Lichess-Bot](#ein-lichess-bot)), Ihre Engines, die das Analysebrett von lichess.org bedienen (siehe [Ihre Engine auf
+  lichess.org](#ihre-engine-auf-lichessorg)), die Analyse der Partie, die der Stellung, ein Import, der Assistent (sein
   Download, sein geladenes Modell, *Entladen*), eine laufende Serie von Aufgaben, eine Sitzung mit Übungen, eine
   geratene Partie, ein Endspiel oder eine Visualisierungsübung, und was die Wiederholung des Tages fällig hat, in einer
   Zahl; ein Klick wiederholt alles (siehe [Die Wiederholung des Tages](#die-wiederholung-des-tages)).
@@ -484,7 +484,7 @@ Der Suchknopf oben oder Strg+K findet einen Befehl, eine Partie, eine Datenbank.
 ## Die Seite Turniere
 <!-- en: the-tournaments-page 24bc6c3a -->
 
-Die Seite **Turniere** ist ein Kontrollraum: Was läuft und was dich braucht, kommt zuerst, danach der Rest.
+Die Seite **Turniere** ist ein Kontrollraum: Was läuft und was Sie braucht, kommt zuerst, danach der Rest.
 
 - **Erste Schritte**, bis ein erstes Turnier gestartet wurde: die Schritte des [Schnellstarts](#schnellstart)
   (Engines hinzufügen, ein Turnier einrichten, es starten), jeder mit seinem Knopf und abgehakt, sobald er erledigt
@@ -496,7 +496,7 @@ Die Seite **Turniere** ist ein Kontrollraum: Was läuft und was dich braucht, ko
 - **Kerne**: die Hardware-Threads der Maschine, und die davon, die die laufenden Partien belegen, der Rest frei. Eine
   Partie belegt die `Threads` derjenigen ihrer beiden Engines, die die meisten hat, da die beiden Engines abwechselnd
   denken; der Balken zeigt den Namen jedes Turniers und seine Zahl (auch die Engines der Seite Brett, die Partie des
-  Lichess-Bots und die Anfragen deiner Engines auf lichess.org), der Mauszeiger die Einzelheiten.
+  Lichess-Bots und die Anfragen Ihrer Engines auf lichess.org), der Mauszeiger die Einzelheiten.
 - **Zu erledigen**, wenn etwas zu erledigen ist, jeweils mit der Behebung gleich daneben: eine Engine, die nicht
   startet (siehe [Wenn eine Engine nicht starten kann](#wenn-eine-engine-nicht-starten-kann): *Erneut versuchen*,
   *Zurückziehen…*, *Ersetzen…*, *Engine-Log*); das Turnier, das ein Fehler oder eine Engine angehalten hat, mit dem,
@@ -512,12 +512,12 @@ Die Seite **Turniere** ist ein Kontrollraum: Was läuft und was dich braucht, ko
   Arbeitsbereich, *Pause* pausiert es. Ein Turnier, das fortgesetzt werden kann, erscheint stattdessen unter
   *Unterbrochen*, mit *Fortsetzen*. Siehe [Mehrere Turniere gleichzeitig](#mehrere-turniere-gleichzeitig) für die
   Gewichte und die Kerne jedes Turniers.
-- **Dein Lichess-Bot**, solange er online ist: seine Engine, seine laufende Partie mit *Aufs Brett*, *Seine Karte* und
+- **Ihr Lichess-Bot**, solange er online ist: seine Engine, seine laufende Partie mit *Aufs Brett*, *Seine Karte* und
   *Offline schalten*; er lehnt Herausforderungen mit *später* ab, solange die Turniere die Kerne brauchen (siehe [Ein
   Lichess-Bot](#ein-lichess-bot)).
-- **Deine Engines auf lichess.org**, solange sie die Anfragen bedienen: jede mit ihrem Zustand, *Die Karte der Engine*
-  und *Dienst beenden*; sie nehmen nur die Threads, die die Turniere frei lassen (siehe [Deine Engine auf
-  lichess.org](#deine-engine-auf-lichessorg)).
+- **Ihre Engines auf lichess.org**, solange sie die Anfragen bedienen: jede mit ihrem Zustand, *Die Karte der Engine*
+  und *Dienst beenden*; sie nehmen nur die Threads, die die Turniere frei lassen (siehe [Ihre Engine auf
+  lichess.org](#ihre-engine-auf-lichessorg)).
 - **Warteschlange**: die wartenden Turniere, jedes mit seiner Dauer und wann es startet, und wann alles endet (siehe
   [Warteschlange und Neustart](#warteschlange-und-neustart)).
 - **Zuletzt beendet**: die letzten fünf beendeten Turniere mit ihrem Ergebnis: der Stand eines Matches, die
@@ -572,14 +572,14 @@ Werte, die vom Standard der Engine abweichen, werden zu Beginn jeder Partie mit 
   angehakt ist) und die Stellung der Seite Brett. *Kopieren* und *Speichern…* bewahren das Log auf. Die Konsole
   erscheint anstelle der Einstellungen der Engine (*Einstellungen* führt zu ihnen zurück, die Konsole bleibt offen);
   *Schließen* beendet die Engine. Während ein Turnier läuft, nimmt das, was die Engine sucht, seinen Partien Kerne weg:
-  Die Konsole weist darauf hin. Ihre Engine ist keiner der Prozesse des Turniers: Das Ende eines Turniers beendet sie
-  nicht.
+  Die Konsole weist darauf hin. Die Engine der Konsole ist keiner der Prozesse des Turniers: Das Ende eines Turniers
+  beendet sie nicht.
 - **Schnelltest** spielt ein kurzes Match gegen die Engine selbst oder eine andere: 10 Partien bei 10+0.1 aus 5
   Stellungen (eine mit einem En-passant-Schlag), über denselben Code wie ein Turnier, in seinem Arbeitsbereich gezeigt,
   während er läuft. Das Ergebnis bleibt neben der Engine stehen: ihre Punkte, ihre Zeitverluste, Abstürze und illegalen
   Züge, und der Anteil ihrer Uhr, den sie verbraucht hat, woran sich eine Engine erkennen lässt, die viel zu schnell
-  oder zu nah am Zeitlimit spielt. Ihre Matt-PVs werden geprüft (siehe *Matt-PVs prüfen* in
-  [PGN und Sonstiges](#pgn-und-sonstiges)). Nur der letzte Schnelltest wird aufbewahrt, in `tests/` im Profil (mit den
+  oder zu nah am Zeitlimit spielt. Die Matt-PVs der Engine werden geprüft (siehe *Matt-PVs prüfen* in [PGN und
+  Sonstiges](#pgn-und-sonstiges)). Nur der letzte Schnelltest wird aufbewahrt, in `tests/` im Profil (mit den
   Engine-Logs seiner Partien, die schlecht endeten).
 
 ### Eine große Bibliothek
@@ -604,10 +604,10 @@ Werte, die vom Standard der Engine abweichen, werden zu Beginn jeder Partie mit 
   mehr solche Engines gleichzeitig, als die **Einstellungen** unter *GPUs* angeben, in einem Turnier und über Turniere
   hinweg (siehe [Mehrere Turniere gleichzeitig](#mehrere-turniere-gleichzeitig)); ab dem nächsten Turnier, an dem sie
   teilnimmt.
-- **Referenz-Elo**: die Wertung der Engine auf einer Liste, der du vertraust. Ein Turnier oder die Rangliste lässt
-  sich daran verankern, und die Partien eines Turniers tragen sie in ihren Tags `WhiteElo` und `BlackElo` (kopiert,
-  wenn die Engine dem Turnier beitritt). *Importieren…* > *Eine Rangliste, für die Referenz-Elo…* setzt sie für viele
-  Engines auf einmal (siehe [Engines und Wertungen importieren](#engines-und-wertungen-importieren)).
+- **Referenz-Elo**: die Wertung der Engine auf einer Liste, der Sie vertrauen. Ein Turnier oder die Rangliste lässt sich
+  daran verankern, und die Partien eines Turniers tragen sie in ihren Tags `WhiteElo` und `BlackElo` (kopiert, wenn die
+  Engine dem Turnier beitritt). *Importieren…* > *Eine Rangliste, für die Referenz-Elo…* setzt sie für viele Engines auf
+  einmal (siehe [Engines und Wertungen importieren](#engines-und-wertungen-importieren)).
 
 ### Beliebte Engines
 <!-- en: popular-engines bda147a5 -->
@@ -647,8 +647,8 @@ beendetes Turnier (laufend, pausiert oder gestoppt) sie spielt: sofort, wenn kei
 da RookStudio am Ende jedes Turniers erneut nachsieht. Ein Hinweis in der Fensterecke sagt es: *Gaia 4.4.3 gelöscht:
 „Night Gaia“ ist beendet · 118 MB freigegeben*, mit *Die Karte der Engine*.
 
-Hat die Engine mehr als die Version ihrer Bibliothek auf der Festplatte, listet ihre Karte sie unter *Ihre Versionen
-auf der Festplatte* auf, jede mit ihrem Zustand:
+Hat die Engine mehr als die Version ihrer Bibliothek auf der Festplatte, listet ihre Karte sie unter *Versionen auf der
+Festplatte* auf, jede mit ihrem Zustand:
 
 - die der Bibliothek: die, die die Analyse, neue Turniere, der Bot und der Dienst für Lichess nehmen;
 - eine, die ein nicht beendetes Turnier spielt, mit diesem Turnier und seinem Stand (*spielt, Partie 212 von 400*), an
@@ -689,17 +689,17 @@ auf der Festplatte* auf, jede mit ihrem Zustand:
   einem Programm, das sich geändert hat (ein neuer Build oder eine andere Datei unter demselben Pfad), werden die
   Optionen automatisch neu gelesen.
 - **Was ein neuer Build geändert hat**: Weicht das neue Lesen vom vorigen ab, wird die Engine mit **Δ** markiert, und
-  ihre Karte listet die Unterschiede auf, bis *Schließen*: ihr neuer `id name` (mit *In „…“ umbenennen*, wenn die
-  Engine nach dem alten benannt war) und Autor, jede Option, deren Standard, Grenzen oder Auswahlwerte sich geändert
-  haben (vorher und jetzt), die neuen und die weggefallenen Optionen, und dein Wert für jede (der Wert einer
-  weggefallenen Option entfällt; einer, den der neue Build nicht mehr annimmt, steht in Orange). Für eine Option, deren
-  Standard sich geändert hat oder deren Wert nicht mehr passt, wähle *Meinen Wert behalten* (oder *Alten Standard
-  behalten*, wo du keinen hattest: Sie spielt wie bisher) oder *Neuen Standard nehmen*; *Meine Werte behalten* und
-  *Neue Standards nehmen* wählen für alle. Der Hinweis verschwindet, sobald jede Wahl getroffen ist, es sei denn, er
-  hat noch mehr mitzuteilen. Mehrere Builds, bevor er geschlossen wird, ergeben einen einzigen Hinweis, verglichen mit
-  dem Lesen vor dem ersten. *Fehlgeschlagen oder geändert* im Zustandsfilter zeigt diese Engines ebenfalls, und die
-  Befehlspalette hat für jede *Was sich geändert hat*, *Meine Werte behalten*, *Neue Standards nehmen* und *Hinweis zu
-  den Änderungen schließen*.
+  ihre Karte listet die Unterschiede auf, bis *Schließen*: ihr neuer `id name` (mit *In „…“ umbenennen*, wenn die Engine
+  nach dem alten benannt war) und Autor, jede Option, deren Standard, Grenzen oder Auswahlwerte sich geändert haben
+  (vorher und jetzt), die neuen und die weggefallenen Optionen, und Ihr Wert für jede (der Wert einer weggefallenen
+  Option entfällt; einer, den der neue Build nicht mehr annimmt, steht in Orange). Für eine Option, deren Standard sich
+  geändert hat oder deren Wert nicht mehr passt, wählen Sie *Meinen Wert behalten* (oder *Alten Standard behalten*, wo
+  Sie keinen hatten: Die Engine spielt wie bisher) oder *Neuen Standard nehmen*; *Meine Werte behalten* und *Neue
+  Standards nehmen* wählen für alle. Der Hinweis verschwindet, sobald jede Wahl getroffen ist, es sei denn, er hat noch
+  mehr mitzuteilen. Mehrere Builds, bevor er geschlossen wird, ergeben einen einzigen Hinweis, verglichen mit dem Lesen
+  vor dem ersten. *Fehlgeschlagen oder geändert* im Zustandsfilter zeigt diese Engines ebenfalls, und die Befehlspalette
+  hat für jede *Was sich geändert hat*, *Meine Werte behalten*, *Neue Standards nehmen* und *Hinweis zu den Änderungen
+  schließen*.
 - **Die Programme der Turniere**: Jedes Turnier hält die Programme fest, mit denen es gestartet wurde. Die
   Zusammenfassung der Einrichtung warnt vor einer Engine, deren Programm sich seit ihrem letzten Turnier geändert hat
   (dem neuesten Turnier des Turnierordners, das dieses Programm gespielt hat), mit *Was sich geändert hat*, wenn ihre
@@ -717,17 +717,17 @@ gelesenen Formaten und *Alle Engines eines Ordners…* als Alternative.
 
 *Alle Engines eines Ordners…* übernimmt jedes in einem Ordner gefundene Programm und merkt sich den Ordner:
 *Aktualisieren: die neuen Engines des Ordners* bietet dann nur die seither hinzugekommenen Engines an. Die gefundenen
-Engines werden zuerst aufgelistet, damit du bei denen, die du weglassen willst, das Häkchen entfernst; Engines, die
+Engines werden zuerst aufgelistet, damit Sie bei denen, die Sie weglassen wollen, das Häkchen entfernen; Engines, die
 schon in der Bibliothek sind (gleiches Programm und gleiche Argumente), werden übersprungen; die Optionen der anderen
 werden gelesen; WinBoard-Engines werden ebenfalls importiert.
 
-*Importieren…* > *Eine Rangliste, für die Referenz-Elo…* liest eine Rangliste, eingefügt oder geöffnet: die
-Textversion einer Rangliste oder ihre Webseite (gespeichert oder kopiert), die Ausgabe von Ordo (Text oder CSV) oder
-eine CSV-Datei mit Zeilen `name,elo`. Ein Name der Liste ist eine Engine der Bibliothek mit demselben Namen, oder die
-einzige, deren Name von Groß-/Kleinschreibung und Leerzeichen abgesehen derselbe ist (wie bei den Spielern
-importierter PGN-Dateien, siehe [Elo-Listen](#elo-listen)). Die Vorschau zeigt die alte und die neue Referenz-Elo jeder
-Engine, zum Setzen angehakt, und die Namen der Liste, die keine Engine der Bibliothek sind. Die Namen einer Liste
-enthalten oft ihren Build (`64-bit 4CPU`): Benenne die Engines bei Bedarf passend um.
+*Importieren…* > *Eine Rangliste, für die Referenz-Elo…* liest eine Rangliste, eingefügt oder geöffnet: die Textversion
+einer Rangliste oder ihre Webseite (gespeichert oder kopiert), die Ausgabe von Ordo (Text oder CSV) oder eine CSV-Datei
+mit Zeilen `name,elo`. Ein Name der Liste ist eine Engine der Bibliothek mit demselben Namen, oder die einzige, deren
+Name von Groß-/Kleinschreibung und Leerzeichen abgesehen derselbe ist (wie bei den Spielern importierter PGN-Dateien,
+siehe [Elo-Listen](#elo-listen)). Die Vorschau zeigt die alte und die neue Referenz-Elo jeder Engine, zum Setzen
+angehakt, und die Namen der Liste, die keine Engine der Bibliothek sind. Die Namen einer Liste enthalten oft ihren Build
+(`64-bit 4CPU`): Benennen Sie die Engines bei Bedarf passend um.
 
 ### WinBoard-Engines
 <!-- en: winboard-engines ff0920db -->
@@ -741,8 +741,8 @@ die keine senden; Stellungen mit `setboard` oder im Edit-Modus; Züge in Koordin
 `time`/`otim`, `st`, `sd`, `nps`; Denkausgabe, Aufgabe. Engines, die in der Liste mit ↔ markiert sind, sind
 WinBoard-Engines.
 
-- Eine Engine mit Protokoll 1 ohne `setboard` und ohne Edit-Modus (TSCP zum Beispiel) kann nur aus der
-  Ausgangsstellung beginnen: Gib ihr die Eröffnungen als Züge (ein PGN-Buch), nicht als Stellungen (EPD).
+- Eine Engine mit Protokoll 1 ohne `setboard` und ohne Edit-Modus (TSCP zum Beispiel) kann nur aus der Ausgangsstellung
+  beginnen: Geben Sie ihr die Eröffnungen als Züge (ein PGN-Buch), nicht als Stellungen (EPD).
 - Chess960 für eine Engine mit der Variante `fischerandom`: `variant fischerandom`, Stellungen in X-FEN, Rochade als
   `O-O`/`O-O-O`, so wie WinBoard sie sendet.
 - *Scores from White's side* unter den Optionen der Engine: für die alten Engines, die ihre Bewertungen aus der Sicht
@@ -757,46 +757,46 @@ WinBoard-Engines.
 
 Die Karte einer Engine hat eine Zeile **Auf Lichess, als Bot**: *Zum Lichess-Bot machen…* richtet die Engine so ein,
 dass sie auf Lichess unter einem Bot-Konto spielt, über die Bot-API von Lichess (wo Engines erlaubt sind), und die
-Herausforderungen annimmt, die du wählst, solange RookStudio offen ist. Die Zeile wird zu einem Teil der Karte, der
+Herausforderungen annimmt, die Sie wählen, solange RookStudio offen ist. Die Zeile wird zu einem Teil der Karte, der
 durch die folgenden Schritte führt.
 
-- **Das Konto des Bots** ist ein zweites Lichess-Konto, getrennt von deinem: neu, mit einem eigenen Namen und ohne
+- **Das Konto des Bots** ist ein zweites Lichess-Konto, getrennt von Ihrem: neu, mit einem eigenen Namen und ohne
   gespielte Partie. RookStudio erstellt keine Konten: *Das Konto auf lichess.org erstellen* öffnet die Seite von
   Lichess. *Das Konto des Bots verknüpfen…* öffnet die Seite von Lichess, die um eine Berechtigung bittet, *als Bot
-  spielen* (`bot:play`): Melde dich dort mit dem Konto des Bots an, nicht mit deinem (ein privates Fenster des Browsers
-  vermeidet, dass du abgemeldet wirst). Oder füge ein auf lichess.org erstelltes Token des Bot-Kontos ein (*Ein Token
-  auf lichess.org erstellen* öffnet die Seite mit dieser Berechtigung angehakt) und *Prüfen*. Dein eigenes Konto bleibt
-  getrennt verknüpft, für den Rest von RookStudio; der Bot hat sein eigenes Token, in `lichess-bot.json` im Profil
-  aufbewahrt, nur für dich lesbar.
+  spielen* (`bot:play`): Melden Sie sich dort mit dem Konto des Bots an, nicht mit Ihrem (ein privates Fenster des
+  Browsers vermeidet, dass Sie abgemeldet werden). Oder fügen Sie ein auf lichess.org erstelltes Token des Bot-Kontos
+  ein (*Ein Token auf lichess.org erstellen* öffnet die Seite mit dieser Berechtigung angehakt) und *Prüfen*. Ihr
+  eigenes Konto bleibt getrennt verknüpft, für den Rest von RookStudio; der Bot hat sein eigenes Token, in
+  `lichess-bot.json` im Profil aufbewahrt, nur für Sie lesbar.
 - **Die Prüfungen**, bevor irgendetwas erbeten wird, das das Konto verändert: sein Name und wann es erstellt wurde, die
-  Partien, die es gespielt hat (keine), ob es schon ein Bot ist (dann dient es so, wie es ist) und dass es nicht dein
-  eigenes verknüpftes Konto ist. Dein eigenes Konto wird nie behalten (das Token, das RookStudio dafür bekommen hat,
-  wird sofort widerrufen); ein geschlossenes Konto oder ein Token ohne die Berechtigung ebenso wenig. Ein Konto, das
-  gespielt hat, wird abgelehnt, wie Lichess es täte: Erstelle ein neues, spiele nichts darauf, dann verknüpfe es (*Ein
-  anderes Konto verknüpfen…*, *Dieses trennen*).
+  Partien, die es gespielt hat (keine), ob es schon ein Bot ist (dann dient es so, wie es ist) und dass es nicht Ihr
+  eigenes verknüpftes Konto ist. Ihr eigenes Konto wird nie behalten (das Token, das RookStudio dafür bekommen hat, wird
+  sofort widerrufen); ein geschlossenes Konto oder ein Token ohne die Berechtigung ebenso wenig. Ein Konto, das gespielt
+  hat, wird abgelehnt, wie Lichess es täte: Erstellen Sie ein neues, spielen Sie nichts darauf, dann verknüpfen Sie es
+  (*Ein anderes Konto verknüpfen…*, *Dieses trennen*).
 - **Zum Bot machen…** lässt sich nicht rückgängig machen: Das Konto spielt nie wieder als Mensch, Lichess markiert es
   als BOT, und es spielt nur Herausforderungen (keine Lobby, keine Turniere außer den für Bots offenen Arenen). Der
   Schritt sagt das und fragt nach dem Namen des Kontos: *Zum Bot machen* wird aktiv, sobald der eingetippte Name seiner
   ist (Esc bricht ab). Was den Computer verlässt: diese Anfrage, mit dem Token des Bots. Eine Ablehnung wird mit den
-  Worten von Lichess genannt; ohne Antwort hat sich nichts geändert: Versuche es erneut.
+  Worten von Lichess genannt; ohne Antwort hat sich nichts geändert: Versuchen Sie es erneut.
 - **Die Herausforderungen, die er annimmt**, auf der Karte: die Bedenkzeiten (Bullet, Blitz, Schnellschach, klassisch,
   Fernschach; nie UltraBullet, das Lichess Bots nicht spielen lässt), gewertete Partien oder nur ungewertete, Menschen
   und Bots, ein Wertungsbereich für den Herausforderer (0: keine Grenze), Chess960, wenn die Engine es kennt
   (`UCI_Chess960`), eine Partie nach der anderen. Anfangs: nur ungewertet, Blitz und Schnellschach, da Lichess Bots
-  bittet, ungewertet zu spielen, solange sie getestet werden; erweitere sie danach. Eine gewertete Herausforderung von
-  deinem eigenen Konto wird abgelehnt (Lichess verbietet gewertete Partien zwischen den Konten einer Person); eine
+  bittet, ungewertet zu spielen, solange sie getestet werden; erweitern Sie sie danach. Eine gewertete Herausforderung
+  von Ihrem eigenen Konto wird abgelehnt (Lichess verbietet gewertete Partien zwischen den Konten einer Person); eine
   ungewertete wird gespielt. Die anderen Herausforderungen werden höflich abgelehnt, mit dem Grund, den Lichess dem
   Herausforderer zeigt: *zu schnell*, *zu langsam*, *nicht diese Bedenkzeit*, *nur ungewertet*, *nur Standardschach*,
   *nicht diese Variante*, *keine Bots*, *nur Bots* oder *später*, solange er spielt, offline geht oder ein Turnier die
   Kerne braucht.
 - **Sein Spiel**: die Engine mit ihren Optionen der Bibliothek (ihre `Threads` und ihr `Hash` zählen zum Kernbudget der
-  Maschine, solange sie spielt), ein Polyglot-Buch deiner Bibliothek, gespielt, solange es einen Zug hat, die Tablebases
+  Maschine, solange sie spielt), ein Polyglot-Buch Ihrer Bibliothek, gespielt, solange es einen Zug hat, die Tablebases
   der Turniere (`SyzygyPath`, für eine Engine, die die Option und keinen eigenen Pfad hat) und kein Nachdenken in der
   Zeit des Gegners. Seine Uhr kommt bei jedem Zug von Lichess, abzüglich einer Reserve für das Netz (ein Zehntel seiner
   verbleibenden Zeit, von 0,2 bis 1 Sekunde); bevor beide Seiten gezogen haben, spielt er innerhalb der Zeit, die
   Lichess für den ersten Zug gibt; im Fernschach denkt er 15 Sekunden pro Zug. Er nimmt ein angebotenes Remis an, wenn
   die Engine klar schlechter steht oder spät in der Partie nicht besser, lehnt eine Zugrücknahme ab und beansprucht den
-  Sieg, wenn sein Gegner lange genug weg ist. Seine Worte, im Chat der Spieler zu Beginn und am Ende gesagt, wählst du
+  Sieg, wenn sein Gegner lange genug weg ist. Seine Worte, im Chat der Spieler zu Beginn und am Ende gesagt, wählen Sie
   (leer: nichts gesagt). Eine Engine, die nicht startet oder stehen bleibt, gibt die Partie auf (bricht sie ab, bevor
   beide Seiten gezogen haben), und die Karte sagt, warum.
 - **Online schalten** (Enter) öffnet den eigenen Ereignisstrom des Bots (Lichess hält einen pro Token): Die
@@ -819,25 +819,25 @@ durch die folgenden Schritte führt.
   Turnier die Kerne braucht, die die Engine des Bots nähme. Eine Partie des Bots, die schon läuft, wenn ein Turnier
   beginnt, geht bis zu ihrem Ende weiter, die Threads ihrer Engine zum Kernbudget gezählt wie die der Engines der Seite
   Brett; währenddessen wird keine neue Herausforderung angenommen.
-- **Fairplay**: Die Partien des Bots sind nicht deine, und sie sperren deine Hilfsmittel nicht. Während deiner eigenen
+- **Fairplay**: Die Partien des Bots sind nicht Ihre, und sie sperren Ihre Hilfsmittel nicht. Während Ihrer eigenen
   Live-Partie auf Lichess wird die Suche des Bots weder auf seiner Karte noch auf dem Brett gezeigt (die Karte sagt,
   warum); seine Partien gehen weiter.
 - **Den Bot trennen…** (ein zweiter Klick) widerruft sein Token bei Lichess und löscht es hier; das Konto bleibt ein
   Bot.
 - Was den Computer verlässt: die Züge der Engine, seine Worte im Chat, seine Antworten auf die Herausforderungen, mit
-  dem Token des Bots; nichts von deinem Konto. Sein Profil (Name, Beschreibung) wird auf lichess.org eingestellt. Seine
+  dem Token des Bots; nichts von Ihrem Konto. Sein Profil (Name, Beschreibung) wird auf lichess.org eingestellt. Seine
   Wahl und seine letzten Partien werden in `bot/bot.json` im Profil aufbewahrt.
 
 Die Befehlspalette hat *Den Lichess-Bot online schalten*, *Den Lichess-Bot offline schalten*, *Die Partie des
 Lichess-Bots auf dem Brett* und *Die Karte des Lichess-Bots*, und auf der Seite Engines *… zum Lichess-Bot machen…*.
 
-### Deine Engine auf lichess.org
+### Ihre Engine auf lichess.org
 <!-- en: your-engine-on-lichessorg 6bee0124 -->
 
 Die Karte einer Engine hat eine Zeile **Auf lichess.org, für die Analyse**: *Lichess anbieten…* bietet die Engine dem
-Analysebrett von lichess.org an, über die API für externe Engines von Lichess. Sie rechnet hier, auf deinem Computer,
-und ihre Varianten erscheinen dort, nur für dein Konto, im Engine-Menü des Analysebretts, solange RookStudio offen ist.
-Die API von Lichess dafür ist noch im Alpha-Stadium.
+Analysebrett von lichess.org an, über die API für externe Engines von Lichess. Sie rechnet hier, auf Ihrem Computer, und
+ihre Varianten erscheinen dort, nur für Ihr Konto, im Engine-Menü des Analysebretts, solange RookStudio offen ist. Die
+API von Lichess dafür ist noch im Alpha-Stadium.
 
 - **Als was sie angeboten wird**: ihr Name bei Lichess (3 bis 200 Zeichen; *Gaia 4.4.4 (RookStudio)* als Vorgabe), die
   Maschine (dieser Computer oder eine entfernte Maschine aus Einstellungen > Maschinen, auf der die Engine ihren Pfad
@@ -845,32 +845,32 @@ Die API von Lichess dafür ist noch im Alpha-Stadium.
   Speicher höchstens. Lichess lässt eine solche Engine für jede Partie im Chess960-Modus (`UCI_Chess960`) laufen: Eine
   Engine ohne ihn kann nicht angeboten werden, und ihre Zeile sagt es statt *Lichess anbieten…*.
 - **Beim ersten Mal** fragt Lichess nach zwei weiteren Berechtigungen, `engine:read` und `engine:write` (um eine Engine
-  für dein Konto zu registrieren, sie zu lesen, sie zurückzuziehen): *Auf Lichess erlauben…* (Enter) öffnet die Seite
-  von Lichess; dein Konto bleibt verknüpft, und das Token, das sie ersetzt, wird widerrufen. Ohne verknüpftes Konto sagt
-  es die Karte, mit *Konto verknüpfen…*.
-- **Dann, ohne weitere Fragen**, registriert RookStudio die Engine bei deinem Konto (eine Anfrage, mit deinem Token)
-  und ein hier gezogenes Geheimnis, das Lichess nie wieder zeigt; RookStudio bewahrt es in der Datei
-  `lichess-engines.json` des Profils auf, nur für dich lesbar, und zeigt oder protokolliert es nie. Danach wartet es bei
-  engine.lichess.ovh nur mit diesem Geheimnis auf Arbeit, ohne dein Token: ein langes Warten, erneuert, solange der
-  Dienst läuft. Fragt dein Analysebrett, kommt eine Anfrage mit der Stellung (eine Ausgangsstellung und Züge), den
-  Threads, dem Speicher, 1 bis 5 Varianten und einer Zeit, einer Tiefe oder Knoten: Die Engine wird eingestellt (der
-  Chess960-Modus, `UCI_AnalyseMode`, wenn sie ihn hat, ihre Optionen aus der Bibliothek), und ihre Varianten (Tiefe,
-  MultiPV, Bewertung, Knoten, Zeit, PV) gehen an Lichess, sobald sie sie findet, dann ihr bester Zug. Wenn du
-  weiterziehst, schließt Lichess die Anfrage, und die Engine hält an.
-- **In Betrieb** zeigt die Karte die Anfrage, die gerade beantwortet wird (ihre Varianten, Threads, Speicher, Tiefe
-  und Geschwindigkeit), die Anfragen und Analyseminuten von heute, die angefragte Stellung mit dem besten Zug der Engine,
-  *Analysebrett von Lichess öffnen* und **Dienst beenden**. Die Seite Lichess listet die angebotenen Engines auf
-  (*Deine Engines auf lichess.org*); die Startseite (unter *Laufend*) und die Seite Turniere zeigen die, die in Betrieb
-  sind, und der Balken der Kerne ihre Threads.
+  für Ihr Konto zu registrieren, sie zu lesen, sie zurückzuziehen): *Auf Lichess erlauben…* (Enter) öffnet die Seite von
+  Lichess; Ihr Konto bleibt verknüpft, und das Token, das sie ersetzt, wird widerrufen. Ohne verknüpftes Konto sagt es
+  die Karte, mit *Konto verknüpfen…*.
+- **Dann, ohne weitere Fragen**, registriert RookStudio die Engine bei Ihrem Konto (eine Anfrage, mit Ihrem Token) und
+  ein hier gezogenes Geheimnis, das Lichess nie wieder zeigt; RookStudio bewahrt es in der Datei `lichess-engines.json`
+  des Profils auf, nur für Sie lesbar, und zeigt oder protokolliert es nie. Danach wartet es bei engine.lichess.ovh nur
+  mit diesem Geheimnis auf Arbeit, ohne Ihr Token: ein langes Warten, erneuert, solange der Dienst läuft. Fragt Ihr
+  Analysebrett, kommt eine Anfrage mit der Stellung (eine Ausgangsstellung und Züge), den Threads, dem Speicher, 1 bis 5
+  Varianten und einer Zeit, einer Tiefe oder Knoten: Die Engine wird eingestellt (der Chess960-Modus, `UCI_AnalyseMode`,
+  wenn sie ihn hat, ihre Optionen aus der Bibliothek), und ihre Varianten (Tiefe, MultiPV, Bewertung, Knoten, Zeit, PV)
+  gehen an Lichess, sobald sie sie findet, dann ihr bester Zug. Wenn Sie weiterziehen, schließt Lichess die Anfrage, und
+  die Engine hält an.
+- **In Betrieb** zeigt die Karte die Anfrage, die gerade beantwortet wird (ihre Varianten, Threads, Speicher, Tiefe und
+  Geschwindigkeit), die Anfragen und Analyseminuten von heute, die angefragte Stellung mit dem besten Zug der Engine,
+  *Analysebrett von Lichess öffnen* und **Dienst beenden**. Die Seite Lichess listet die angebotenen Engines auf (*Ihre
+  Engines auf lichess.org*); die Startseite (unter *Laufend*) und die Seite Turniere zeigen die, die in Betrieb sind,
+  und der Balken der Kerne ihre Threads.
 - **Das Turnier zuerst**: Der Dienst nimmt nur die Threads, die die auf seiner Maschine laufenden Turniere frei lassen
   (die Kerne aus den Einstellungen), auch die Partie des Lichess-Bots geht vor (siehe [Ein
   Lichess-Bot](#ein-lichess-bot)); bleibt keiner übrig, pausiert er und sagt es, die Anfragen von Lichess warten. Eine
   laufende Anfrage wird abgebrochen, wenn ein Turnier ihre Threads braucht.
-- **Fairplay**: Während deiner eigenen Live-Partie auf Lichess pausiert der Dienst bis zum Ende der Partie (die
-  Anfragen bleiben unbeantwortet) und macht dann von selbst weiter. Die Stellungen deiner Fernpartien werden nie
-  analysiert: Eine Anfrage zu einer von ihnen, zu einer Variante durch sie hindurch oder zu einem Zug davor (verglichen
-  nach den Steinen und der Seite am Zug, wie es die Sperre aus [Fairplay](#fairplay) tut) erhält eine leere Antwort.
-  Lichess selbst bietet eine externe Engine nur auf seinen Analyseseiten an, nie während einer Partie.
+- **Fairplay**: Während Ihrer eigenen Live-Partie auf Lichess pausiert der Dienst bis zum Ende der Partie (die Anfragen
+  bleiben unbeantwortet) und macht dann von selbst weiter. Die Stellungen Ihrer Fernpartien werden nie analysiert: Eine
+  Anfrage zu einer von ihnen, zu einer Variante durch sie hindurch oder zu einem Zug davor (verglichen nach den Steinen
+  und der Seite am Zug, wie es die Sperre aus [Fairplay](#fairplay) tut) erhält eine leere Antwort. Lichess selbst
+  bietet eine externe Engine nur auf seinen Analyseseiten an, nie während einer Partie.
 - **Dienst beenden**: RookStudio wartet nicht mehr auf Arbeit; die Engine bleibt bei Lichess registriert, ohne zu
   antworten; *Fortsetzen* (Enter) bedient sie wieder. *Ändern…* registriert sie neu, mit einem anderen Namen, einer
   anderen Maschine oder anderen Grenzen. **Von Lichess zurückziehen** löscht die Registrierung (eine Anfrage), und ihr
@@ -882,9 +882,9 @@ Die API von Lichess dafür ist noch im Alpha-Stadium.
   Geheimnis)*; eine Antwort von Lichess, die RookStudio nicht liest (die API ist im Alpha-Stadium), stoppt ihn, statt
   falsch zu antworten, und sagt es, mit *Nachsehen, ob eine Version von RookStudio ihr folgt*; offline wartet der
   Dienst auf das Netz und macht von selbst weiter (nach zu vielen Anfragen nach der Minute von Lichess).
-- Was den Computer verlässt: bei der Registrierung der Name, die Grenzen und das Geheimnis, mit deinem Token; danach
-  die Varianten der Engine für die Stellungen, die Lichess schickt. Diese Stellungen kommen aus deinem eigenen Browser,
-  über Lichess, das die Varianten sieht. Sonst nichts von deinem Computer.
+- Was den Computer verlässt: bei der Registrierung der Name, die Grenzen und das Geheimnis, mit Ihrem Token; danach die
+  Varianten der Engine für die Stellungen, die Lichess schickt. Diese Stellungen kommen aus Ihrem eigenen Browser, über
+  Lichess, das die Varianten sieht. Sonst nichts von Ihrem Computer.
 
 Die Befehlspalette hat *… lichess.org anbieten…* auf der Seite Engines, *Den Dienst von … auf lichess.org beenden* und
 *Den Dienst von … auf lichess.org fortsetzen*.
@@ -975,10 +975,10 @@ fügt sie zur Bibliothek hinzu.
 
 *Aus den bewerteten Stellungen von Lichess…* in **Erstellen…** erstellt ein Buch aus den Stellungen, die die Spieler von
 Lichess analysiert hatten: denen der Varianten der benannten Eröffnungen und denen, die einen Zug davon abweichen, jede
-mit ihrer Bewertung und deren Tiefe. Sie stammen aus der Bewertungsdatenbank von Lichess (CC0, 22,5 GB und 418 Millionen
-Stellungen): Ihre Größe wird bei database.lichess.org abgefragt und genannt, bevor irgendetwas heruntergeladen wird;
-*Herunterladen und lesen* liest sie, während sie ankommt, und behält nur die gefundenen Stellungen (ein paar Megabyte,
-im Profil), nicht die Datei. *Eine schon heruntergeladene Datei lesen…* liest stattdessen eine
+mit ihrer Bewertung und deren Tiefe. Diese stammen aus der Bewertungsdatenbank von Lichess (CC0, 22,5 GB und 418
+Millionen Stellungen): Die Größe wird bei database.lichess.org abgefragt und genannt, bevor irgendetwas heruntergeladen
+wird; *Herunterladen und lesen* liest sie, während sie ankommt, und behält nur die gefundenen Stellungen (ein paar
+Megabyte, im Profil), nicht die Datei. *Eine schon heruntergeladene Datei lesen…* liest stattdessen eine
 `lichess_db_eval.jsonl.zst` von der Festplatte. Außer der Anfrage nach der Datei verlässt nichts den Computer. Das Lesen
 zeigt, wie viel gelesen und behalten ist; *Abbrechen*, eine Netzunterbrechung oder das geschlossene Programm behält, was
 gelesen wurde, und *Fortsetzen* macht dort weiter (eine seither auf dem Server geänderte Datei wird von vorn gelesen).
@@ -1019,8 +1019,8 @@ hat und ob sich ein Zug nicht lesen ließ. Nichts verlässt den Computer.
 Die Seite Brett zeigt eine Partie oder eine Stellung, von irgendwoher: **A** auf einem beliebigen Brett des Programms
 (eine Partie des Mosaiks im Tab *Live* oder die verfolgte, das Brett des Tabs *Partien*, des Tabs *Eröffnungen*, einer
 Eröffnung eines Buchs) öffnet seine Stellung hier und analysiert sie; auf der Seite Brett startet und beendet A die
-Analyse. *Zurück zum Turnier* (oder *Zurück*) kehrt zu der Seite zurück, von der aus sie geöffnet wurde. Ihr Brett kann
-in 3D gezeichnet werden: siehe [Das 3D-Brett](#das-3d-brett).
+Analyse. *Zurück zum Turnier* (oder *Zurück*) kehrt zu der Seite zurück, von der aus sie geöffnet wurde. Das Brett der
+Seite kann in 3D gezeichnet werden: siehe [Das 3D-Brett](#das-3d-brett).
 
 Das Brett steht links, mit den Spielern darüber und darunter; rechts, von oben nach unten, die Analyse, die Züge (mit
 der Tabelle der Züge, der Auswertung der Partie und den Partien der Datei in Tabs) und die Partiegrafik. Der
@@ -1036,15 +1036,15 @@ während das Bild bleibt, wie es ist; die Figur selbst bewegt sich, wenn sie los
 ### Eine Stellung öffnen, einfügen und aufbauen
 <!-- en: opening-pasting-and-setting-up-a-position b8dc5047 -->
 
-- **PGN öffnen…** liest eine beliebige PGN-Datei (eine Datei lässt sich auch auf das Fenster ziehen), im Hintergrund
-  mit einem Fortschrittsbalken: Eine Datei mit Millionen Partien braucht ein paar Sekunden, und ihre Partien werden in
-  einem Tab neben den Zügen aufgelistet, gefiltert nach dem Eingetippten (jedes Wort, gefunden in den Spielern, der
+- **PGN öffnen…** liest eine beliebige PGN-Datei (eine Datei lässt sich auch auf das Fenster ziehen), im Hintergrund mit
+  einem Fortschrittsbalken: Eine Datei mit Millionen Partien braucht ein paar Sekunden, und ihre Partien werden in einem
+  Tab neben den Zügen aufgelistet, gefiltert nach dem Eingetippten (jedes Wort, gefunden in den Spielern, der
   Veranstaltung, dem Ort, dem Datum, der Runde, der Eröffnung, dem ECO-Code oder dem Ergebnis). Ein Klick zeigt eine
   Partie. Die Bewertungen ihrer Züge zeichnen die Grafik: Gelesen werden die Kommentare von cutechess und fastchess
   (`{+0.35/18 1.2s}`) und das `[%eval 0.35]` von lichess und ChessBase (aus der Sicht von Weiß, `#-3` für ein Matt),
-  ebenso die Uhren von `[%clk 0:01:23]`. Ihre Varianten bleiben erhalten (siehe [Varianten](#varianten)). Eine
-  Partie, deren FEN-Tag sich nicht spielen lässt, wird abgelehnt, und die Züge einer Partie enden beim ersten, der
-  sich nicht lesen lässt.
+  ebenso die Uhren von `[%clk 0:01:23]`. Die Varianten bleiben erhalten (siehe [Varianten](#varianten)). Eine Partie,
+  deren FEN-Tag sich nicht spielen lässt, wird abgelehnt, und die Züge einer Partie enden beim ersten, der sich nicht
+  lesen lässt.
 - **Einfügen** (Strg+V auf der Seite) liest die Zwischenablage: eine FEN oder die vier Felder einer EPD-Zeile; ein PGN
   mit einer oder mehreren Partien (aufgelistet wie die einer Datei); eine Zugliste ab der Ausgangsstellung, in SAN mit
   oder ohne Zugnummern (`1. e4 e5 2. Nf3`) oder in UCI (`e2e4 e7e5`). Eine Stellung, die sich nicht spielen lässt,
@@ -1099,9 +1099,9 @@ blendet sie aus; die Linien zeigen die Züge weiterhin).
 Zug des Gegners, dürfte er noch einmal ziehen, als roter Pfeil gezeichnet und unter die Linien geschrieben (keiner,
 solange die Seite am Zug im Schach steht).
 
-Die Analyse wartet, während eine andere Seite gezeigt wird, und geht weiter, wenn die Seite Brett wiederkommt;
-*Analyse beenden* (oder A) beendet sie, und ein Punkt auf dem Knopf *Brett* der Leiste zeigt an, dass sie läuft. Ihre
-Engine ist keiner der Prozesse des Turniers: Das Ende eines Turniers beendet sie nicht. Nach dem Beenden bleibt die
+Die Analyse wartet, während eine andere Seite gezeigt wird, und geht weiter, wenn die Seite Brett wiederkommt; *Analyse
+beenden* (oder A) beendet sie, und ein Punkt auf dem Knopf *Brett* der Leiste zeigt an, dass sie läuft. Die Engine der
+Analyse ist keiner der Prozesse des Turniers: Das Ende eines Turniers beendet sie nicht. Nach dem Beenden bleibt die
 Engine für die nächste Suche gestartet, mit ihrer Hashtabelle (und dem GPU-Speicher einer Netz-Engine): Der
 Ein/Aus-Knopf neben der Engine, *Engine entladen* (auch in der Befehlspalette), beendet sie und die der Drohung.
 
@@ -1131,14 +1131,14 @@ einem eigenen Thread mit einem eigenen Engine-Prozess, ihre Threads zählen zum 
 pausiert sie, und wenn A eine Stellung der Partie länger durchsucht, als der Durchgang es tat, tritt ihr Wert an die
 Stelle des Werts dieser Stellung.
 
-**Mehrere Analysen**: *+ Engine* in der Legende der Grafik lässt eine weitere Engine der Bibliothek die Partie
-ebenfalls analysieren, bei jedem Durchgang gleich lang. Jede Analyse hat ihre Farbe auf der Grafik und auf dem Brett
-(ihr bester Zug als Pfeil, solange die Analyse des Bretts aus ist), ihre Zeile in *Dieser Zug* und ihre Genauigkeiten
-in der Auswertung. Sie gehen gemeinsam Durchgang für Durchgang vor, alle gleichzeitig, wenn die Kerne es erlauben,
-sonst eine nach der anderen. Eine Analyse beurteilt die Züge (die erste; ein Rechtsklick auf eine andere in der
-Legende macht sie zum Richter oder entfernt sie); eine Markierung ist hohl, wenn die Analysen den Zug nicht alle
-gleich beurteilen. Gewinnchancen vergleichen Engines besser als Centipawns, die sich von einer Engine zur anderen
-unterscheiden: Sie nehmen das WDL jeder Engine, wenn sie eines angibt.
+**Mehrere Analysen**: *+ Engine* in der Legende der Grafik lässt eine weitere Engine der Bibliothek die Partie ebenfalls
+analysieren, bei jedem Durchgang gleich lang. Jede Analyse hat ihre Farbe auf der Grafik und auf dem Brett (ihr bester
+Zug als Pfeil, solange die Analyse des Bretts aus ist), ihre Zeile in *Dieser Zug* und ihre Genauigkeiten in der
+Auswertung. Die Analysen gehen gemeinsam Durchgang für Durchgang vor, alle gleichzeitig, wenn die Kerne es erlauben,
+sonst eine nach der anderen. Eine Analyse beurteilt die Züge (die erste; ein Rechtsklick auf eine andere in der Legende
+macht sie zum Richter oder entfernt sie); eine Markierung ist hohl, wenn die Analysen den Zug nicht alle gleich
+beurteilen. Gewinnchancen vergleichen Engines besser als Centipawns, die sich von einer Engine zur anderen
+unterscheiden: Diese nehmen das WDL jeder Engine, wenn sie eines angibt.
 
 ### Die Partiegrafik
 <!-- en: the-game-graph 14e02bad -->
@@ -1154,10 +1154,10 @@ Unter den Zügen die Grafik der Partie, dieselbe wie in *Live* und *Partien*:
   wie lichess eine Partie einteilt), die Zone, die die Tablebases kennen, eingefärbt, die Zugnummern am unteren Rand.
 - Unter der Achse die Zeit jedes Zugs: die von Weiß nach oben, die von Schwarz nach unten.
 
-Ihre Tabs: *Gewinnchancen* (aus dem WDL, wenn die Engines es angeben, sonst nach der Formel von lichess), *S/R/N* (die
-Anteile, die die Engines gemeldet haben, die Siege von Weiß unten), *Zeit* (mit der Entscheidungszeit), *Tiefe* (mit
-der seldepth), *Knoten*, *Geschwindigkeit*, *TB-Treffer*, *Übereinstimmung* (wie weit die Bewertungen der beiden
-Spieler auseinanderliegen, jeder Zug gegen den vorherigen, und die der Analysen in jeder Stellung) und
+Die Tabs der Grafik: *Gewinnchancen* (aus dem WDL, wenn die Engines es angeben, sonst nach der Formel von lichess),
+*S/R/N* (die Anteile, die die Engines gemeldet haben, die Siege von Weiß unten), *Zeit* (mit der Entscheidungszeit),
+*Tiefe* (mit der seldepth), *Knoten*, *Geschwindigkeit*, *TB-Treffer*, *Übereinstimmung* (wie weit die Bewertungen der
+beiden Spieler auseinanderliegen, jeder Zug gegen den vorherigen, und die der Analysen in jeder Stellung) und
 *PV-Übereinstimmung* (wie viele Halbzüge der PV einer Engine wiederholen, was die der anderen vorhergesagt hat); die,
 für die die Partie keine Werte hat, werden weggelassen, und die, die keinen Platz haben, kommen in das Menü `⋯`. Steht
 die Maus darüber, nennt die Grafik den Zug und was jede Engine sagte; ein Klick oder ein Ziehen geht zu dem Zug. Ein
@@ -1211,18 +1211,17 @@ Forum.
 ### Tablebases auf der Seite Brett
 <!-- en: tablebases-on-the-board-page 721b71dd -->
 
-Mit den Syzygy-Ordnern der Einrichtung (*Abschätzung* > Tablebases) fragt die Seite Brett jede Stellung der Partie
-ab: Die Grafik färbt die Zone ein, die die Tabellen kennen, *Dieser Zug* nennt das Ergebnis nach dem Zug und ob der
-Zug das vorherige gehalten oder verdorben hat, und die Auswertung markiert, wo die Tabellen übernehmen. Jede Stellung
-wird abgefragt, als wäre gerade ein Schlagzug oder ein Bauernzug gespielt worden, was genau ist, außer wo die
-50-Züge-Regel nahe ist. Die Tabellen sind die des Programmprozesses: Sie werden nicht abgefragt, während ein Turnier
-darin spielt.
+Mit den Syzygy-Ordnern der Einrichtung (*Abschätzung* > Tablebases) fragt die Seite Brett jede Stellung der Partie ab:
+Die Grafik färbt die Zone ein, die die Tabellen kennen, *Dieser Zug* nennt das Ergebnis nach dem Zug und ob der Zug das
+vorherige gehalten oder verdorben hat, und die Auswertung markiert, wo die Tabellen übernehmen. Jede Stellung wird
+abgefragt, als wäre gerade ein Schlagzug oder ein Bauernzug gespielt worden, was genau ist, außer wo die 50-Züge-Regel
+nahe ist. Die Tabellen sind die des Programmprozesses: Diese werden nicht abgefragt, während ein Turnier darin spielt.
 
 ### Eine Partie aus einer Stellung spielen
 <!-- en: playing-a-game-from-a-position 8e660482 -->
 
 **Eine Partie spielen…** spielt eine Partie aus der Stellung auf dem Brett zwischen zwei Engines der Bibliothek oder
-zwischen dir und einer davon (siehe *Mensch* weiter unten) (*Weiß* und *Schwarz*, `<->` tauscht sie samt ihren Uhren),
+zwischen Ihnen und einer davon (siehe *Mensch* weiter unten) (*Weiß* und *Schwarz*, `<->` tauscht sie samt ihren Uhren),
 mit einer Uhr für jede (Minuten und ein Inkrement in Sekunden; *Für beide gleich* oder je eine eigene für Zeitvorgabe)
 und, falls angehakt, eine zweite Partie mit vertauschten Farben. Die Engines werden mit den Optionswerten der Bibliothek
 gestartet, eine WinBoard-Engine über den Adapter. Das Brett folgt der Partie, während sie gespielt wird (geht man in ihr
@@ -1233,11 +1232,11 @@ stehen bleibt, oder durch Zeitverlust (mit 0,1 s Spielraum auf der Uhr, damit de
 ihrem Ende an eine PGN-Datei in `games/` im Profil angehängt (benannt nach dem Datum und den Engines, mit einem Tag
 `Termination`), die *Partien öffnen* auf dem Brett auflistet.
 
-Die Partien werden vom eigenen Engine-Client von RookStudio gespielt, unabhängig von jedem Turnier: Sie laufen,
-während eines spielt, ohne es zu berühren. Ihre Threads (die der größeren der beiden Engines, da sie abwechselnd
+Die Partien werden vom eigenen Engine-Client von RookStudio gespielt, unabhängig von jedem Turnier: Diese laufen,
+während eines spielt, ohne es zu berühren. Deren Threads (die der größeren der beiden Engines, da sie abwechselnd
 ziehen) zählen zum Kern-Budget; füllen die Partien der laufenden Turniere und die Analyse die Maschine schon aus, sagt
-die Karte das und bietet *Trotzdem spielen* statt *Spielen* an. Die Analyse endet, wenn eine Partie beginnt, da sie
-mit deren Engines konkurrieren würde.
+die Karte das und bietet *Trotzdem spielen* statt *Spielen* an. Die Analyse endet, wenn eine Partie beginnt, da sie mit
+deren Engines konkurrieren würde.
 
 Für mehr als zwei Partien macht **Ein Turnier aus dieser Stellung…** in derselben Karte die Stellung zu den
 Eröffnungen des nächsten Turniers: Die Züge, die zu ihr führen, werden in ein PGN-Buch in `books/` im Profil
@@ -1248,20 +1247,21 @@ die Zahl der Partien des Turniers sagt. Wenn in der Partie und ihren Varianten Z
 Zügen…** jedem eine eigene Eröffnung: Jeder Kandidat wird so oft gespielt wie die anderen, und der Reiter *Eröffnungen*
 des Turniers gibt die Ergebnisse jedes einzelnen. Die Befehlspalette bietet beides an.
 
-**Mensch**, als Erstes in den Listen *Weiß* und *Schwarz*, bist du: Du spielst diese Seite selbst; Deine Züge machst du
-mit der Maus auf dem Brett, auf dem flachen wie auf dem 3D-Brett (ein Bauer, der die letzte Reihe erreicht, fragt nach
-seiner Figur). Das Brett dreht sich bei jeder Partie so, dass deine Seite unten ist (*Drehen* dreht es weiterhin), nimmt
-deine Figuren nur an, wenn du am Zug bist (die Karte zeigt *Du bist am Zug*), und ein Klick, während du dir einen
-früheren Zug ansiehst, bringt es zur Partie zurück. Deine Uhr läuft wie die einer Engine, Zeitverlust inbegriffen: Gib
-dir mehr Zeit als der Engine, indem du *Für beide gleich* abwählst. Während du spielst, wird zurückgehalten, was die
-Engine denkt (ihre Bewertung, Tiefe und Variante, also auch der Bewertungsbalken und die Kurve des Graphen); die
-beendete Partie hat es, bereit für *Partie analysieren*. *Partie aufgeben* beendet sie jederzeit, gewonnen von der
-Engine; mit einer zweiten Partie folgt diese, mit vertauschter Farbe. Deine Partien werden unter deinem Anmeldenamen
-gespeichert, und nur die Engine zählt im Kernbudget. Zurücknehmen geht nicht, und die Engine spielt mit voller Stärke,
-außer ihre Karte stellt eine geringere ein (`UCI_LimitStrength` und `UCI_Elo` oder `Skill Level`, wo sie diese hat).
+**Mensch**, als Erstes in den Listen *Weiß* und *Schwarz*, sind Sie: Sie spielen diese Seite selbst; Ihre Züge machen
+Sie mit der Maus auf dem Brett, auf dem flachen wie auf dem 3D-Brett (ein Bauer, der die letzte Reihe erreicht, fragt
+nach seiner Figur). Das Brett dreht sich bei jeder Partie so, dass Ihre Seite unten ist (*Drehen* dreht es weiterhin),
+nimmt Ihre Figuren nur an, wenn Sie am Zug sind (die Karte zeigt *Sie sind am Zug*), und ein Klick, während Sie sich
+einen früheren Zug ansehen, bringt es zur Partie zurück. Ihre Uhr läuft wie die einer Engine, Zeitverlust inbegriffen:
+Geben Sie sich mehr Zeit als der Engine, indem Sie *Für beide gleich* abwählen. Während Sie spielen, wird
+zurückgehalten, was die Engine denkt (ihre Bewertung, Tiefe und Variante, also auch der Bewertungsbalken und die Kurve
+des Graphen); die beendete Partie hat es, bereit für *Partie analysieren*. *Partie aufgeben* beendet sie jederzeit,
+gewonnen von der Engine; mit einer zweiten Partie folgt diese, mit vertauschter Farbe. Ihre Partien werden unter Ihrem
+Anmeldenamen gespeichert, und nur die Engine zählt im Kernbudget. Zurücknehmen geht nicht, und die Engine spielt mit
+voller Stärke, außer ihre Karte stellt eine geringere ein (`UCI_LimitStrength` und `UCI_Elo` oder `Skill Level`, wo sie
+diese hat).
 
-In einer Ansicht fürs Studium führt die Karte auch zur Seite Spielen: eine Partie von dir gegen eine Engine in der
-Stärke, die du wählst, mit ihren Eröffnungen, einer Vorgabe, Zugrücknahmen und Hinweisen, ihre Hilfsmittel bis zum Ende
+In einer Ansicht fürs Studium führt die Karte auch zur Seite Spielen: eine Partie von Ihnen gegen eine Engine in der
+Stärke, die Sie wählen, mit ihren Eröffnungen, einer Vorgabe, Zugrücknahmen und Hinweisen, ihre Hilfsmittel bis zum Ende
 ausgeblendet (siehe [Die Seite Spielen](#die-seite-spielen)).
 
 ### Das Brett fürs Studium
@@ -1275,10 +1275,10 @@ bis Alt+6:
   Kommentare, Symbole und Varianten, direkt bearbeitet (siehe [Notation](#notation)); die Tabelle der Züge und die
   Auswertung sind in eigenen Tabs (siehe [Die Auswertung einer Partie](#die-auswertung-einer-partie));
 - **Analyse**: bis zu vier Engines nebeneinander (siehe [Mehrere Engines nebeneinander](#mehrere-engines-nebeneinander))
-  und, wenn du sie gewählt hast, die Cloud und die Endspieldatenbanken von Lichess (siehe
-  [Online für die Analyse](#online-für-die-analyse)), mit der Partiegrafik;
-- **Baum**: die von der Stellung aus gespielten Züge in deinen Datenbanken, deinen Büchern und auf Lichess (siehe
-  [Der Tab Baum](#der-tab-baum));
+  und, wenn Sie sie gewählt haben, die Cloud und die Endspieldatenbanken von Lichess (siehe [Online für die
+  Analyse](#online-für-die-analyse)), mit der Partiegrafik;
+- **Baum**: die von der Stellung aus gespielten Züge in Ihren Datenbanken, Ihren Büchern und auf Lichess (siehe [Der Tab
+  Baum](#der-tab-baum));
 - **Referenzen**: die stärksten Partien der Stellung (siehe [Referenzpartien](#referenzpartien));
 - **Fragen**: der Assistent (siehe [Fragen](#fragen));
 - **Endspiele**: was die Endspieldatenbanken zur Stellung sagen, sobald sieben Steine oder weniger übrig sind (siehe
@@ -1301,7 +1301,7 @@ Portugiesisch gibt R zuerst die Züge des Königs, dann die des Turms, markiert 
 die Züge des Springers und die des Königs, Кр nur die des Königs. Die Felder, auf die die angebotenen Züge führen, sind
 auf dem Brett mit Punkten markiert, der Pfeil des ersten ist gezeichnet: ↑ und ↓ wählen einen anderen, Enter spielt den
 gewählten, ein Klick spielt einen beliebigen davon, und `0-0` ist ebenfalls die Rochade. Dasselbe Feld nimmt die Züge
-der Übungen der Seite Training (die Aufgaben, deine Fehler, Züge erraten, die Endspiele) und der Partien der Seite
+der Übungen der Seite Training (die Aufgaben, Ihre Fehler, Züge erraten, die Endspiele) und der Partien der Seite
 Spielen an. Die Oberfläche schreibt die Züge mit denselben Buchstaben (die Notation, wenn *Figurinen in der Notation*
 aus ist, die Varianten der Engines, die Auswertung); das PGN behält das englische SAN, wie es jedes Programm liest, und
 die Kommentare des Assistenten behalten die Buchstaben ihrer eigenen Sprache. Die Buchstaben des Bretts für die
@@ -1344,7 +1344,7 @@ der Partiegrafik. Die Bewertungen jeder Engine für die Stellungen der Partie, d
 Grafik als dünne Linie in ihrer Farbe (*Live-Analyse*), die der ersten Engine als Kurve, solange die Partie keine
 Analyse hat.
 
-Während eine deiner Partien auf Lichess gespielt wird, hält jede Engine sofort an, und das Brett fürs Studium zeigt
+Während eine Ihrer Partien auf Lichess gespielt wird, hält jede Engine sofort an, und das Brett fürs Studium zeigt
 keinen ihrer Pfeile (siehe [Fairplay](#fairplay)). *Engines der Analyse entladen*, im Menü einer Engine oder in der
 Befehlspalette, beendet ihre Prozesse. Jede Geste des Tabs steht in der Befehlspalette (Strg+K): eine Engine
 hinzugefügt, zur ersten gemacht oder entfernt, ihre Einstellungen, die Threads der Analyse.
@@ -1355,9 +1355,9 @@ hinzugefügt, zur ersten gemacht oder entfernt, ihre Einstellungen, die Threads 
 Unter den Engines sucht *Gegen einen Menschen mit 1500, Schnellschach* (Niveau und Bedenkzeit bleiben von einem Mal zum
 nächsten erhalten) den praktischen Zug: Unter den Zügen, die die erste Engine innerhalb von 0,3 Bauern von ihrem besten
 sieht (oder, sobald die Tablebases die Stellung kennen, denen, die ihr Urteil halten), derjenige, der gegen einen
-Spieler dieses Niveaus am besten abschneidet, in den Partien dieses Niveaus. Mit einem verknüpften Lichess-Konto sind
-es die Partien des Explorers von Lichess in der Wertungsgruppe und der Bedenkzeit des Niveaus (*Lichess 1400–1600,
-Schnellschach*); ohne Konto die Partien deiner Datenbanken, deren Spieler im Schnitt eine Wertung im Band des Niveaus
+Spieler dieses Niveaus am besten abschneidet, in den Partien dieses Niveaus. Mit einem verknüpften Lichess-Konto sind es
+die Partien des Explorers von Lichess in der Wertungsgruppe und der Bedenkzeit des Niveaus (*Lichess 1400–1600,
+Schnellschach*); ohne Konto die Partien Ihrer Datenbanken, deren Spieler im Schnitt eine Wertung im Band des Niveaus
 haben, gleich welcher Bedenkzeit. Das Ergebnis eines Zugs zählt ab 200 Partien auf dem Niveau; außerhalb bekannter
 Partien ist der praktische Zug derjenige, der dem Gegner laut Engine die wenigsten guten Antworten lässt: Eine eigene
 Engine sucht auf einem Thread die Antworten jedes Kandidaten, und die Tabelle sagt, wie viele halten (*2 von 31*). Nie
@@ -1371,7 +1371,7 @@ die Partien es zeigen, geht er mit der meistgespielten Antwort des Niveaus entla
 sie bestraft, der Antwort der Engine darauf: *Nach 4…d5 5.exd5: Die meistgespielte Antwort bei 1500 ist 5…Sxd5? (46 %
 für Schwarz), die von 6.Sxf7 bestraft wird.* Die praktischen Züge brauchen die laufende Analyse (Alt+A). Was den
 Computer verlässt: mit einem verknüpften Konto die Stellung und das Niveau, an den Explorer von Lichess; ohne Konto
-nichts. Gesperrt mit dem Tab Analyse, solange eine deiner Partien auf Lichess gespielt wird.
+nichts. Gesperrt mit dem Tab Analyse, solange eine Ihrer Partien auf Lichess gespielt wird.
 
 ### Notation
 <!-- en: notation 5147406e -->
@@ -1394,10 +1394,10 @@ Die Notation wird direkt bearbeitet, ohne Dialog:
   rückgängig machen lässt.
 
 *Figurinen in der Notation* (*Einstellungen* > *Darstellung*) zeigt die Figuren als Figurinen. Die Kommentare des
-Assistenten erscheinen getrennt von deinen, in Blaugrau und kursiv, nach einer Sprechblase, oder in einem Kasten unter
+Assistenten erscheinen getrennt von Ihren, in Blaugrau und kursiv, nach einer Sprechblase, oder in einem Kasten unter
 seinem Namen nach einem Kommentar, der schon da war (siehe [Kommentare des Assistenten](#kommentare-des-assistenten)).
-Wenn deine Theoriestudien die gezeigte Stellung kommentieren, führt *Theorie · 3* über den Zügen zu ihren Notizen im
-Tab Baum (siehe [Theoriestudien](#theoriestudien)).
+Wenn Ihre Theoriestudien die gezeigte Stellung kommentieren, führt *Theorie · 3* über den Zügen zu ihren Notizen im Tab
+Baum (siehe [Theoriestudien](#theoriestudien)).
 
 **Die Partie eines Turniers**, in einem der beiden Stile ihres PGN (`{+0.35/18 1.234s, n=…}` von fastchess oder
 `[%eval]`, `[%clk]` und `[%emt]` im ChessBase-Stil), ob aus ihrer Datei geöffnet, aus einer Datenbank, die sie
@@ -1438,7 +1438,7 @@ wie die Partie sie hat, und ein weiteres Feld wird über seinen Namen hinzugefü
 Strg+S speichert die Partie dort, wo sie hingehört: Eine aus einer Datenbank geöffnete Partie geht unter ihrer Nummer
 dorthin zurück; eine Partie einer PGN-Datei geht an ihrer Stelle in die Datei zurück (die Datei wird sofort neu
 geschrieben, ihre anderen Partien unverändert). Jede andere Partie öffnet unter *Speichern* ein Menü, in dem Enter die
-erste Zeile nimmt: eine deiner Datenbanken (die vom letzten Mal zuerst), eine neue PGN-Datei oder das Ende einer
+erste Zeile nimmt: eine Ihrer Datenbanken (die vom letzten Mal zuerst), eine neue PGN-Datei oder das Ende einer
 PGN-Datei. Strg+Umschalt+S speichert eine Kopie jeder Partie anderswo. Eine Partie ohne Spieler öffnet zuerst ihre
 Kopfdaten.
 
@@ -1454,11 +1454,11 @@ Adresse, sonst nichts. *Die Partie teilen* importiert sie ohne Konto auf Lichess
 Adresse hat, sieht die Partie, auch die Namen ihrer Spieler. *Die Stellung ausspielen lassen*, mit einer Bedenkzeit (3+2
 bis 30+20 oder Tage pro Zug), erstellt eine offene Herausforderung aus der Stellung: ein Link für jede Seite, an ihren
 Spieler zu senden; eine solche Partie ist nicht gewertet. *Lesezeichen für die Partie auf Lichess setzen*, für eine
-Partie, die von dort stammt, legt sie in deine Lesezeichen: Es sendet die ID der Partie mit deinem Token und bittet
-Lichess einmal um die Berechtigung, deine Einstellungen zu ändern. *An eine Lichess-Studie…* sendet die Partie in eine
-deiner Studien oder in eine neue (siehe [Deine Lichess-Studien](#deine-lichess-studien)).
+Partie, die von dort stammt, legt sie in Ihre Lesezeichen: Es sendet die ID der Partie mit Ihrem Token und bittet
+Lichess einmal um die Berechtigung, Ihre Einstellungen zu ändern. *An eine Lichess-Studie…* sendet die Partie in eine
+Ihrer Studien oder in eine neue (siehe [Ihre Lichess-Studien](#ihre-lichess-studien)).
 
-Während du eine Partie auf Lichess spielst, berührt keine dieser Aktionen ihre Variante: Eine Stellung auf dem Weg zu
+Während Sie eine Partie auf Lichess spielen, berührt keine dieser Aktionen ihre Variante: Eine Stellung auf dem Weg zu
 ihrer Stellung oder die Partie, die durch sie geht, verlässt den Computer nicht (siehe [Fairplay](#fairplay)). Der Rest
 bleibt möglich.
 
@@ -1468,7 +1468,7 @@ bleibt möglich.
 Strg+Tab zeigt die letzten Partien, die auf dem Brett zuerst (höchstens zwölf): Strg+Tab noch einmal geht in der Liste
 nach unten, Strg+Umschalt+Tab nach oben, und Loslassen von Strg öffnet die gewählte Partie, mit ihrer Liste, ihrer
 Datei, ihren Änderungen und ihrem Rückgängig-Verlauf. Eine Partie mit nicht gespeicherten Änderungen bleibt, wie sie
-ist, bis du zu ihr zurückkommst. *Zuletzt* im Streifen listet sie ebenfalls auf: Ein Klick öffnet eine, und die rechte
+ist, bis Sie zu ihr zurückkommen. *Zuletzt* im Streifen listet sie ebenfalls auf: Ein Klick öffnet eine, und die rechte
 Maustaste auf einer geänderten verwirft ihre Änderungen (Strg+Y stellt sie wieder her).
 
 Eine aus der Liste einer Datenbank geöffnete Partie behält ihren Platz darin: Strg+← und Strg+→ öffnen die vorige und
@@ -1481,30 +1481,29 @@ Der Tab Baum zeigt die von der gezeigten Stellung aus gespielten Züge: ihre Par
 der Remis und der Siege von Schwarz, die Punktzahl, die durchschnittliche Elo, die Performance der Seite am Zug (nach
 der Tabelle der FIDE) und das letzte Jahr, in dem der Zug gespielt wurde. Seine Quellen sind Chips über den Zügen:
 
-- **Meine Datenbanken**: deine Datenbanken zusammengerechnet, Zug für Zug (die rechte Maustaste wählt, welche; der
-  Anteil jeder erscheint unter dem Mauszeiger über den Partien);
+- **Meine Datenbanken**: Ihre Datenbanken zusammengerechnet, Zug für Zug (die rechte Maustaste wählt, welche; der Anteil
+  jeder erscheint unter dem Mauszeiger über den Partien);
 - jede Datenbank, deren Eröffnungsbaum erstellt ist, und jedes Polyglot-Buch der Bibliothek;
 - **Meister (Lichess)**, **Lichess** (die rechte Maustaste wählt seine Bedenkzeiten und Wertungen) und der Spieler,
-  dessen Partien du importiert hast: der Eröffnungsexplorer von Lichess, der ein verknüpftes Konto braucht (siehe
-  [Dein Konto verknüpfen](#dein-konto-verknüpfen)).
+  dessen Partien Sie importiert haben: der Eröffnungsexplorer von Lichess, der ein verknüpftes Konto braucht (siehe [Ihr
+  Konto verknüpfen](#ihr-konto-verknüpfen)).
 
 Der Zug unter der Maus oder der mit ↑ ↓ gewählte erscheint als blauer Pfeil auf dem Brett; ein Klick oder Enter spielt
 ihn, und `*` oder sein Stern markiert ihn im aktiven Repertoire (siehe [Die Seite Eröffnungen](#die-seite-eröffnungen)).
 Verlässt die Variante der Partie die Datenbank, sagt der Tab, bei welchem Zug, und ob dieser Zug eine **Neuerung** ist,
 wie eine Stellungssuche bestätigt (*Letzte bekannte Stellung zeigen*). Der Baum einer Datenbank wird nach jedem Import
 erstellt, und erneut im Hintergrund, nachdem eine Partie in sie gespeichert wurde, mit seinem Fortschritt und
-*Abbrechen*. Die Notizen deiner Theoriestudien kommen mit den Zügen, egal aus welcher Quelle: eine Spalte *Theorie*
-und *Was deine Studien sagen* unter den Zügen (siehe [Theoriestudien](#theoriestudien)). *Bericht zu dieser
-Stellung*, rechts neben den Partien, öffnet ihren Eröffnungsbericht (siehe [Der
-Eröffnungsbericht](#der-eröffnungsbericht)).
+*Abbrechen*. Die Notizen Ihrer Theoriestudien kommen mit den Zügen, egal aus welcher Quelle: eine Spalte *Theorie* und
+*Was Ihre Studien sagen* unter den Zügen (siehe [Theoriestudien](#theoriestudien)). *Bericht zu dieser Stellung*, rechts
+neben den Partien, öffnet ihren Eröffnungsbericht (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)).
 
 ### Referenzpartien
 <!-- en: reference-games c45f1d18 -->
 
-Der Tab Referenzen sucht im Hintergrund die stärksten Partien der Stellung in deinen Datenbanken: die stärksten zuerst
+Der Tab Referenzen sucht im Hintergrund die stärksten Partien der Stellung in Ihren Datenbanken: die stärksten zuerst
 (nach der mittleren Wertung der Spieler), dann die neuesten; ein Klick öffnet eine. Früh in der Eröffnung erreichen zu
-viele Partien die Stellung, um nach den stärksten zu suchen: Der Tab Baum sagt mehr. *Alle Partien der Stellung in
-„…“* listet sie in der Datenbank auf.
+viele Partien die Stellung, um nach den stärksten zu suchen: Der Tab Baum sagt mehr. *Alle Partien der Stellung in „…“*
+listet sie in der Datenbank auf.
 
 ### Der Tab Endspiele
 <!-- en: the-endgames-tab 330bcfca -->
@@ -1524,15 +1523,15 @@ Assistent, was ihr Zug bewirkt hat, von den Tablebases unterrichtet (auf Englisc
 after 52…Kxh7, the tables give Black mate in 19 moves. 52.g5 kept the theoretical draw (7-piece tables).*), nur aus
 ihren Urteilen geschrieben: Er sagt es nur, wenn sie es sagen.
 
-Deine Tablebases auf der Festplatte antworten zuerst (Syzygy, die, die die Abschätzung der Turniere und die Endspiele
-der Seite Training verwenden: ihr Urteil und die Züge bis zu einem Schlag- oder Bauernzug, keine Entfernung zum Matt);
-die von Lichess beantworten die Stellungen, die ihnen fehlen, sobald erlaubt. Beim ersten Mal fragt der Tab: für diese
+Ihre Tablebases auf der Festplatte antworten zuerst (Syzygy, die, die die Abschätzung der Turniere und die Endspiele der
+Seite Training verwenden: ihr Urteil und die Züge bis zu einem Schlag- oder Bauernzug, keine Entfernung zum Matt); die
+von Lichess beantworten die Stellungen, die ihnen fehlen, sobald erlaubt. Beim ersten Mal fragt der Tab: für diese
 Stellung, immer oder nicht jetzt (*Immer* lässt sich auf der Seite Lichess unter *Online für die Analyse* ändern). Nur
-die FEN der Stellung geht an tablebase.lichess.ovh, ohne Konto, eine Anfrage nach der anderen: die Stellung, die du
-ansiehst, und die Hauptvarianten ihrer Züge, zuerst die, die das Ergebnis verderben, die anderen, wenn sie unter der
-Maus sind. Jede Antwort wird in deinem Profil gespeichert und nie erneut abgefragt. Der Tab Analyse behält das Urteil
-und seine Entfernung, mit einem Link zu diesem Tab. Der Tab ist gesperrt, solange eine deiner Partien auf Lichess
-gespielt wird, wie der Tab Analyse, und während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
+die FEN der Stellung geht an tablebase.lichess.ovh, ohne Konto, eine Anfrage nach der anderen: die Stellung, die Sie
+ansehen, und die Hauptvarianten ihrer Züge, zuerst die, die das Ergebnis verderben, die anderen, wenn sie unter der Maus
+sind. Jede Antwort wird in Ihrem Profil gespeichert und nie erneut abgefragt. Der Tab Analyse behält das Urteil und
+seine Entfernung, mit einem Link zu diesem Tab. Der Tab ist gesperrt, solange eine Ihrer Partien auf Lichess gespielt
+wird, wie der Tab Analyse, und während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Mehr vom Explorer
 <!-- en: the-explorer-more 1471aca0 -->
@@ -1550,7 +1549,7 @@ bleibt es aus, bis es verlangt wird; der Explorer der Meister hat keine Monate.
 ### Der Eröffnungsbericht
 <!-- en: the-opening-report 4d6f6a24 -->
 
-Der **Eröffnungsbericht** einer Stellung stellt zusammen, was deine Datenbanken über sie wissen. Er öffnet sich über
+Der **Eröffnungsbericht** einer Stellung stellt zusammen, was Ihre Datenbanken über sie wissen. Er öffnet sich über
 *Bericht zu dieser Stellung* im Tab Baum, über eine Variante der Seite Eröffnungen (die rechte Maustaste auf einer
 Lücke: *Eröffnungsbericht*) und über Strg+K, *Eröffnungsbericht*; er erscheint anstelle der Seite Brett, und Esc geht
 zurück zur Stellung. Er wird bei jedem Öffnen neu erstellt, im Hintergrund mit niedriger Priorität, Abschnitt für
@@ -1558,7 +1557,7 @@ Abschnitt mit seinem Fortschritt und *Abbrechen*: ein Bruchteil einer Sekunde f�
 Sekunde für eine mit Millionen von Partien.
 
 Oben: die Stellung, ihre Eröffnung (die benannten Eröffnungen von Lichess) und die Züge, die dorthin führen; dann ihre
-Quellen, die des Tabs Baum: deine Datenbanken, deren Eröffnungsbaum erstellt ist (die, die *Meine Datenbanken*
+Quellen, die des Tabs Baum: Ihre Datenbanken, deren Eröffnungsbaum erstellt ist (die, die *Meine Datenbanken*
 zusammenzählt), mit ihren Partien; **Meister (Lichess)** und **Lichess** mit den Bedenkzeiten und Wertungen des Tabs
 Baum, angehakt, wenn der Tab Baum sie zeigt, oder per Klick (sie fragen den Explorer von Lichess nach der Stellung, wie
 der Tab Baum, und brauchen ein verknüpftes Konto); und woher die Bewertungen stammen. *Ins Repertoire* fügt die erste
@@ -1586,25 +1585,25 @@ auf einem Brett nachspielen lassen (siehe [Exportieren und drucken](#exportieren
 - **Schlüsselpartien**: die stärkste (die höchste durchschnittliche Wertung der Spieler), die jüngste mit 2500 und mehr
   im Schnitt und die erste Partie einer seither wiederholten Neuerung, jede mit Begründung und dem Plan, den sie spielt;
   *Öffnen* zeigt sie auf der Seite Brett bei der Stellung (*Zurück zum Bericht* kehrt zurück);
-- **Neuerungen**: entlang der Hauptvarianten die Züge, die in den letzten fünf Jahren deiner Datenbanken zum ersten Mal
-  gespielt und seither wiederholt wurden, mit ihrem ersten Jahr, wie oft sie wiederholt wurden, und ihrem Ergebnis;
-  und deine eigene Partie, die dort deine Datenbanken verlassen hat (deine Namen sind die aus *Einstellungen › Deine
-  Namen*). Das erste Jahr eines Zugs stammt aus den Bäumen, die jede Partie enthalten, die seine Stellung in ihren
-  ersten 60 Halbzügen erreicht; deine Partie wird durch eine Suche der Stellung bestätigt, so wie der Tab Baum eine
-  Neuerung bestätigt;
+- **Neuerungen**: entlang der Hauptvarianten die Züge, die in den letzten fünf Jahren Ihrer Datenbanken zum ersten Mal
+  gespielt und seither wiederholt wurden, mit ihrem ersten Jahr, wie oft sie wiederholt wurden, und ihrem Ergebnis; und
+  Ihre eigene Partie, die dort Ihre Datenbanken verlassen hat (Ihre Namen sind die aus *Einstellungen › Ihre Namen*).
+  Das erste Jahr eines Zugs stammt aus den Bäumen, die jede Partie enthalten, die seine Stellung in ihren ersten 60
+  Halbzügen erreicht; Ihre Partie wird durch eine Suche der Stellung bestätigt, so wie der Tab Baum eine Neuerung
+  bestätigt;
 - **Zusammenfassung**: die Zusammenfassung des Berichts durch den Assistenten, von seinem Modell nur aus den Zahlen
   und Fakten des Berichts geschrieben (siehe [Die Zusammenfassung des Berichts](#die-zusammenfassung-des-berichts)).
 
 Eine Stellung, die weniger als 50 Partien erreichen, gibt ihre Züge und Partien an, ohne Pläne und Strukturen (*Die
 Lichess-Spieler als Quelle hinzufügen*). Ohne eine Datenbank, deren Baum ihre Partien abdeckt, entsteht der Bericht aus
-den Meistern von Lichess, mit *Den Baum von „…“ neu erstellen* und *Eine Datenbank importieren*. Offline antworten
-deine Datenbanken und die offline aufbewahrten Bewertungen, und die Lichess-Quellen zeigen die letzten Zahlen, die der
-Bericht für die Stellung aufbewahrt hat, mit Datum. Ohne Engine und ohne offline aufbewahrte Bewertungen von Lichess
-bleiben die Bewertungen leer, und die Zusammenfassung sagt nichts über sie (*Gaia herunterladen…*). Solange eine deiner
-Partien live auf Lichess gespielt wird, ist der Bericht gesperrt und kommt an ihrem Ende von selbst zurück; bei der
-Stellung einer Fernpartie bleiben die Varianten und Zahlen deiner Datenbanken (Lichess erlaubt ein Buch und eine
-Datenbank), die Bewertungen, der Explorer von Lichess und die Zusammenfassung warten. Nichts verlässt den Computer außer
-dem, was der Tab Baum sendet: die angehakten Lichess-Quellen.
+den Meistern von Lichess, mit *Den Baum von „…“ neu erstellen* und *Eine Datenbank importieren*. Offline antworten Ihre
+Datenbanken und die offline aufbewahrten Bewertungen, und die Lichess-Quellen zeigen die letzten Zahlen, die der Bericht
+für die Stellung aufbewahrt hat, mit Datum. Ohne Engine und ohne offline aufbewahrte Bewertungen von Lichess bleiben die
+Bewertungen leer, und die Zusammenfassung sagt nichts über sie (*Gaia herunterladen…*). Solange eine Ihrer Partien live
+auf Lichess gespielt wird, ist der Bericht gesperrt und kommt an ihrem Ende von selbst zurück; bei der Stellung einer
+Fernpartie bleiben die Varianten und Zahlen Ihrer Datenbanken (Lichess erlaubt ein Buch und eine Datenbank), die
+Bewertungen, der Explorer von Lichess und die Zusammenfassung warten. Nichts verlässt den Computer außer dem, was der
+Tab Baum sendet: die angehakten Lichess-Quellen.
 
 ### Die Zusammenfassung des Berichts
 <!-- en: the-reports-summary a859f9a6 -->
@@ -1640,7 +1639,7 @@ Trainer täte:
 
 - oben die Chancen von Weiß im Verlauf der Partie, mit den Schlüsselmomenten als Punkten (dunkel für einen guten Zug,
   orange für einen Fehler); ein Klick springt zum Zug;
-- die Theorie der Partie in einer deiner Datenbanken (der des Tabs Baum, sonst der ersten): Ihre Buchzüge werden nicht
+- die Theorie der Partie in einer Ihrer Datenbanken (der des Tabs Baum, sonst der ersten): Deren Buchzüge werden nicht
   beurteilt, und ihre Neuerung wird genannt; das Buch endet vor dem ersten Fehler, den die Engine sieht. Die Züge, die
   das Eröffnungsbuch eines Turniers gespielt hat (`{book}` im PGN), werden ebenfalls nicht beurteilt;
 - **Schlüsselmomente**: die Züge der Punkte, jeder mit seinem Urteil (ein Fehler mit den Chancen, die er verloren hat,
@@ -1661,8 +1660,8 @@ einseitig ist, liefert eine zweite Suche der Stellung mit zwei Linien den nächs
 ihm genannt.
 
 Die Stellungen des Endspiels mit sieben Steinen oder weniger können die Lichess-Tablebases exakt beurteilen, einmal für
-diese Partie oder immer abgefragt. *Schlüsselmomente kommentieren* schreibt im Hintergrund zu jedem einen Kommentar
-des Assistenten, neben den Kommentar, den ein Zug vielleicht schon hat (die Analyse von Lichess, deinen, den eines
+diese Partie oder immer abgefragt. *Schlüsselmomente kommentieren* schreibt im Hintergrund zu jedem einen Kommentar des
+Assistenten, neben den Kommentar, den ein Zug vielleicht schon hat (die Analyse von Lichess, Ihren, den eines
 Kommentators), der nie ersetzt wird; *Partie annotieren* trägt die Bewertungen, die Symbole und die besseren Varianten
 in die Notation ein. Strg+Z nimmt beides zurück.
 
@@ -1686,8 +1685,7 @@ Auswertung fertig ist. Die Zeilen kommen im Hintergrund, jede, sobald sie geschr
 und *Abbrechen*; die geschriebenen bleiben, und *Den Rest erklären* vervollständigt sie später.
 
 - **Theorie** wird zusammengefasst: eine Zeile für jeden Eröffnungsnamen, den ihre Züge erreichen, höchstens drei, mit
-  den Partien deiner Datenbanken, die ihre letzte Stellung erreicht haben (*Theorie, 61.204 Partien deiner
-  Datenbanken*).
+  den Partien Ihrer Datenbanken, die ihre letzte Stellung erreicht haben (*Theorie, 61.204 Partien Ihrer Datenbanken*).
 - **Ein Zug, der für mehr zu einfach ist**, wird mit einem Wort gesagt (auf Englisch oder Französisch, in der Sprache
   des Assistenten): *Forced recapture.*, *The only legal move.*
 - **Die anderen** bekommen einen Satz des Modells des Assistenten, aus den Fakten der Stellung geschrieben, wobei seine
@@ -1699,39 +1697,39 @@ und *Abbrechen*; die geschriebenen bleiben, und *Den Rest erklären* vervollstä
 Jede Zeile sagt, woher sie stammt: Theorie, das Modell, eine Vorlage, ein Wort, die Auswertung. *Alle Züge*, *Die
 wichtigen Züge* (die markierten Züge, die einzigen Züge, die Wendepunkte, die Neuerung) und *Die Schlüsselmomente*
 wählen, welche erscheinen; ein Klick geht zum Zug. Die Zusammenfassung zählt sie und gibt die Zeit an, die ein Zug
-braucht, die gesammelten Fakten und den geprüften Satz des Modells: etwa eine Viertelsekunde für den Satz auf einer
-GPU, rund 3 Sekunden pro Zug auf einem Prozessor, der mit anderer Arbeit geteilt wird (32 erklärte Züge in anderthalb
-Minuten). Sie werden mit der Auswertung gespeichert, neben den Zügen, nie in der Partie: *In die Partie schreiben* macht
-sie zu Kommentaren des Assistenten, im PGN als seine eigenen markiert, neben dem Kommentar, den ein Zug schon hat und
-der nie ersetzt wird; Strg+Z nimmt sie alle zurück. Nichts verlässt den Computer. Gesperrt, solange eine deiner Partien
-auf Lichess gespielt wird, während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
+braucht, die gesammelten Fakten und den geprüften Satz des Modells: etwa eine Viertelsekunde für den Satz auf einer GPU,
+rund 3 Sekunden pro Zug auf einem Prozessor, der mit anderer Arbeit geteilt wird (32 erklärte Züge in anderthalb
+Minuten). Diese werden mit der Auswertung gespeichert, neben den Zügen, nie in der Partie: *In die Partie schreiben*
+macht sie zu Kommentaren des Assistenten, im PGN als seine eigenen markiert, neben dem Kommentar, den ein Zug schon hat
+und der nie ersetzt wird; Strg+Z nimmt sie alle zurück. Nichts verlässt den Computer. Gesperrt, solange eine Ihrer
+Partien auf Lichess gespielt wird, während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Der geführte Rundgang und „Warum nicht?“
 <!-- en: the-guided-visit-and-why-not f67b11ea -->
 
-*Geführter Rundgang* im Tab *Auswertung* (oder Strg+K) führt dich nacheinander durch die Schlüsselmomente der
-Auswertung (ihre markierten Züge, wenn sie keine hat): Das Brett zeigt die Stellung vor dem Zug der Partie und fragt
-*Bevor du siehst, warum: Was hättest du gespielt?* Spiele den Zug auf dem Brett oder tippe ihn ein; vor deiner Antwort
+*Geführter Rundgang* im Tab *Auswertung* (oder Strg+K) führt Sie nacheinander durch die Schlüsselmomente der Auswertung
+(ihre markierten Züge, wenn sie keine hat): Das Brett zeigt die Stellung vor dem Zug der Partie und fragt *Bevor Sie
+sehen, warum: Was hätten Sie gespielt?* Spielen Sie den Zug auf dem Brett oder tippen Sie ihn ein; vor Ihrer Antwort
 wird nichts gezeigt, weder die Bewertung noch ein Pfeil noch die Notation der Partie, und die Leertaste sagt *Ich weiß
-es nicht*. Dann wird deine Antwort so beurteilt, wie *Züge erraten* einen Tipp beurteilt (siehe [Züge
-erraten](#züge-erraten)): der Zug der Engine 3 Punkte, ein gleich guter Zug 2, ein spielbarer 1, sonst 0, von der
-Engine der Analyse, eine Sekunde für jeden; das Brett zeigt deinen Zug in Blau, den der Engine in Grün und den der
-Partie in Orange, mit einer an die Fakten der Auswertung gebundenen Erklärung und dem, worauf sie beruht (die Engine
-der Auswertung und ihre Variante, die Fakten der Stellungen). Enter geht zum nächsten Moment, *Variante ansehen*
-spielt die Variante der Engine auf dem Brett, Esc hält an. Eine falsche Antwort, kein Punkt oder *Ich weiß es nicht*,
-wird zu einer Karte der heutigen Wiederholung, wie deine Fehler (siehe [Deine Fehler als
-Übungen](#deine-fehler-als-übungen)): die Stellung, mit dem Zug der Engine zu finden.
+es nicht*. Dann wird Ihre Antwort so beurteilt, wie *Züge erraten* einen Tipp beurteilt (siehe [Züge
+erraten](#züge-erraten)): der Zug der Engine 3 Punkte, ein gleich guter Zug 2, ein spielbarer 1, sonst 0, von der Engine
+der Analyse, eine Sekunde für jeden; das Brett zeigt Ihren Zug in Blau, den der Engine in Grün und den der Partie in
+Orange, mit einer an die Fakten der Auswertung gebundenen Erklärung und dem, worauf sie beruht (die Engine der
+Auswertung und ihre Variante, die Fakten der Stellungen). Enter geht zum nächsten Moment, *Variante ansehen* spielt die
+Variante der Engine auf dem Brett, Esc hält an. Eine falsche Antwort, kein Punkt oder *Ich weiß es nicht*, wird zu einer
+Karte der heutigen Wiederholung, wie Ihre Fehler (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)): die
+Stellung, mit dem Zug der Engine zu finden.
 
-**Warum nicht?** (Alt+Q) stellt die Frage *Vergleichen* des Assistenten (siehe [Fragen](#fragen)) mit einer Taste,
-wo immer ein Zug zu sehen ist: nach einem auf dem Brett probierten Zug (wie immer eine Variante) stellt sie den Zug dem
-der Partie gegenüber; beim Zug der Partie selbst den besten der Auswertung ihm gegenüber; die rechte Maustaste auf
-einer Variante einer Engine im Tab Analyse oder auf einem Zug des Tabs Baum bietet *Warum nicht …?* an; im geführten
-Rundgang stellt *Warum nicht ein anderer Zug?* deine Antwort oder den Zug der Partie dem der Engine gegenüber. Die
-Antwort kommt im Tab Fragen (im Rundgang darunter): die Engine nach jedem der beiden Züge (ein Thread, 300.000 Knoten
-pro Stellung), die Fakten beider Stellungen, die Partien und das Ergebnis deiner Datenbanken, die Fortsetzung; *Zur
-Notation hinzufügen* schreibt sie hinein, wie bei jeder Frage. Kein freies Gespräch: Der Assistent beantwortet, was
-die Engine, deine Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine deiner Partien auf Lichess
-gespielt wird, und während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
+**Warum nicht?** (Alt+Q) stellt die Frage *Vergleichen* des Assistenten (siehe [Fragen](#fragen)) mit einer Taste, wo
+immer ein Zug zu sehen ist: nach einem auf dem Brett probierten Zug (wie immer eine Variante) stellt sie den Zug dem der
+Partie gegenüber; beim Zug der Partie selbst den besten der Auswertung ihm gegenüber; die rechte Maustaste auf einer
+Variante einer Engine im Tab Analyse oder auf einem Zug des Tabs Baum bietet *Warum nicht …?* an; im geführten Rundgang
+stellt *Warum nicht ein anderer Zug?* Ihre Antwort oder den Zug der Partie dem der Engine gegenüber. Die Antwort kommt
+im Tab Fragen (im Rundgang darunter): die Engine nach jedem der beiden Züge (ein Thread, 300.000 Knoten pro Stellung),
+die Fakten beider Stellungen, die Partien und das Ergebnis Ihrer Datenbanken, die Fortsetzung; *Zur Notation hinzufügen*
+schreibt sie hinein, wie bei jeder Frage. Kein freies Gespräch: Der Assistent beantwortet, was die Engine, Ihre
+Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine Ihrer Partien auf Lichess gespielt wird, und
+während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Exportieren und drucken
 <!-- en: exporting-and-printing 33db051f -->
@@ -1740,18 +1738,18 @@ gespielt wird, und während einer Partie gegen eine Engine bis zu ihrem Ende aus
 Bereich Exportieren; Esc geht zurück zur Seite. Seine Formate sind Chips oben, das zuletzt gewählte schon gewählt
 (<kbd>Strg</kbd>+<kbd>Bild↓</kbd> und <kbd>Strg</kbd>+<kbd>Bild↑</kbd> gehen sie durch); links zeigt er die Datei, wie
 sie sein wird, rechts, was hineinkommt, und jedes Format behält seine Einstellungen für das nächste Mal. Enter
-speichert: Der Dialog des Systems öffnet sich im zuletzt gewählten Ordner. Alles wird von RookStudio erstellt, auf
-deiner Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu teilen, ist Sache von
-*lichess.org…*, siehe [Stellungen und Partien zu Lichess](#stellungen-und-partien-zu-lichess)).
+speichert: Der Dialog des Systems öffnet sich im zuletzt gewählten Ordner. Alles wird von RookStudio erstellt, auf Ihrer
+Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu teilen, ist Sache von *lichess.org…*, siehe
+[Stellungen und Partien zu Lichess](#stellungen-und-partien-zu-lichess)).
 
 - **HTML-Seite**: eine Datei mit allem darin, die sich ohne Internet öffnet, auch auf einem Handy, und so verschickt
   werden kann, wie sie ist. Das Brett in den Farben und Figuren der App, die Züge, ihre Kommentare und Varianten; ein
   Klick auf einen Zug zeigt ihn, auch in einer Variante, mit den bei diesem Zug gezeichneten Pfeilen und Feldern;
   <kbd>←</kbd> <kbd>→</kbd> <kbd>Pos1</kbd> <kbd>Ende</kbd> gehen durch die Züge, und <kbd>F</kbd> dreht das Brett. Was
   sie enthält, wird angehakt: die Kommentare, die Varianten, die Pfeile und Felder, die Kommentare des Assistenten (als
-  seine eigenen markiert), die Bewertungen und ihre Kurve, die Uhren. Ihr Gewicht wird vor dem Speichern geschätzt. Von
-  der Seite Datenbanken aus, oder von der Seite Brett, wenn ihre Partie aus der Liste einer Datenbank geöffnet wurde,
-  enthält die Seite diese Partie oder die Partien des Filters, oben in einer Liste gewählt (<kbd>Bild↑</kbd>,
+  seine eigenen markiert), die Bewertungen und ihre Kurve, die Uhren. Die Dateigröße wird vor dem Speichern geschätzt.
+  Von der Seite Datenbanken aus, oder von der Seite Brett, wenn ihre Partie aus der Liste einer Datenbank geöffnet
+  wurde, enthält die Seite diese Partie oder die Partien des Filters, oben in einer Liste gewählt (<kbd>Bild↑</kbd>,
   <kbd>Bild↓</kbd>); bei mehr als 200 Partien wäre sie zu schwer zum Öffnen, und der Bereich fragt: eine Seite pro
   Partie in einem Ordner, mit ihrer Liste (`index.html`), oder die ersten 200.
 - **Diagramm, PNG oder SVG**: die gezeigte Stellung, mit den bei diesem Zug gezeichneten Pfeilen und Feldern (die
@@ -1770,13 +1768,13 @@ deiner Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org
   Ausschnitt oder eine kleinere Größe an.
 - **Drucken · PDF**: ein von RookStudio erstelltes PDF, gleich auf jedem System, seine Vorschau die genaue Seite. *Zum
   Drucken öffnen* (Enter, <kbd>Strg</kbd>+<kbd>P</kbd>) übergibt es dem Anzeigeprogramm des Systems, das druckt; *PDF
-  speichern…* bewahrt es dort auf, wo du willst. Das Papier ist A4 oder Letter, wie es Sprache und Land des Systems
+  speichern…* bewahrt es dort auf, wo Sie wollen. Das Papier ist A4 oder Letter, wie es Sprache und Land des Systems
   vorsehen, oder wie gewählt. Eine Partie wird in einer oder zwei Spalten gedruckt, ihre Kopfdaten oben auf der Seite,
   mit Diagrammen bei ihren Schlüsselmomenten (den Fehlern der Auswertung, sonst den mit !!, ??, ? und ! markierten
   Zügen), bei jedem Kommentar mit Pfeilen oder Feldern (oder `[#]`), alle 10 Züge oder keinen; die Kommentare des
-  Assistenten und die Bewertungen neben den Zügen, wenn angehakt. Ihr Text lässt sich markieren und kopieren: Ihre
-  Schriften sind eingebettet, Inter und die chinesische Schrift des Systems, wenn die Seite chinesische Zeichen hat.
-  Hat das System kein Anzeigeprogramm für PDF-Dateien, wird das PDF gespeichert, und sein Ordner öffnet sich.
+  Assistenten und die Bewertungen neben den Zügen, wenn angehakt. Der Text lässt sich markieren und kopieren: Die
+  Schriften sind eingebettet, Inter und die chinesische Schrift des Systems, wenn die Seite chinesische Zeichen hat. Hat
+  das System kein Anzeigeprogramm für PDF-Dateien, wird das PDF gespeichert, und sein Ordner öffnet sich.
 - **PGN**, von der Seite Datenbanken aus: die gewählte Partie oder die Partien des Filters. *Die Namen in die Partien
   schreiben* (zu Beginn aus, die Partien wie gelesen) schreibt Weiß und Schwarz so, wie die Namenstabelle der
   Datenbank sie hat (siehe [Spielernamen](#spielernamen)), mit den FIDE-IDs und Titeln der Spieler, wenn sie sie kennt;
@@ -1788,7 +1786,7 @@ HTML-Seiten und die PDFs enden mit dem Hinweis zu den gezeichneten Figuren (*Cbu
 einem Kommentar.
 
 *Drucken…* gibt es auch dort, wo es etwas auf Papier zu lesen gibt: ein Repertoire auf der Seite Eröffnungen (jede
-Variante unter der, die sie verlässt, ein Diagramm an jeder Verzweigung, deine Notizen und, wenn gemessen, seine
+Variante unter der, die sie verlässt, ein Diagramm an jeder Verzweigung, Ihre Notizen und, wenn gemessen, seine
 Abdeckung und seine Lücken als Anhang; ein leeres Repertoire hat nichts zu drucken, seine Züge zuerst im Tab Baum mit
 Sternen markieren), das Dossier eines Spielers, ein Eröffnungsbericht und die Kreuztabelle eines Turniers (im
 Querformat, alle Spieler aufgeführt). Das Dossier, der Bericht und die Kreuztabelle haben auch *HTML-Seite*: derselbe
@@ -1798,7 +1796,7 @@ behält seine eigenen Exporte (*PGN kopieren*, *Partie als PGN speichern…*).
 ## Datenbanken
 <!-- en: databases e5980ed0 -->
 
-Die Seite **Datenbanken** enthält deine Partiedatenbanken: ihre Liste links, die Partien der gewählten rechts. Eine
+Die Seite **Datenbanken** enthält Ihre Partiedatenbanken: ihre Liste links, die Partien der gewählten rechts. Eine
 Datenbank ist ein eigener Ordner (`Name.fcgdb`), schnell gelesen, selbst mit Millionen Partien.
 
 ### Partien importieren
@@ -1849,10 +1847,10 @@ und drucken](#exportieren-und-drucken)).
 <!-- en: fide-cards 20b6e988 -->
 
 Die **FIDE-Karte** eines Spielers (Titel, Föderation, Geburtsjahr, FIDE-ID, Standard-, Schnellschach- und Blitzwertung)
-wird bei Lichess abgefragt, das die Liste der FIDE führt, ohne Konto und nur, wenn du es verlangst: *FIDE-Karte von …*, im
-Menü des Rechtsklicks auf einen Namen der Partieliste oder in der Vorschau der Partie. Eine Partie, die die FIDE-ID des
-Spielers angibt (*WhiteFideId*, wie die Übertragungen von Lichess), sendet diese ID; sonst wird der Name gesendet, und
-wenn mehrere Spieler der FIDE-Liste so heißen, wählst du, welcher es ist. Die Karte wird für diesen Namen in deinem
+wird bei Lichess abgefragt, das die Liste der FIDE führt, ohne Konto und nur, wenn Sie es verlangen: *FIDE-Karte von …*,
+im Menü des Rechtsklicks auf einen Namen der Partieliste oder in der Vorschau der Partie. Eine Partie, die die FIDE-ID
+des Spielers angibt (*WhiteFideId*, wie die Übertragungen von Lichess), sendet diese ID; sonst wird der Name gesendet,
+und wenn mehrere Spieler der FIDE-Liste so heißen, wählen Sie, welcher es ist. Die Karte wird für diesen Namen in Ihrem
 Profil gespeichert: Sie erscheint dann, wenn die Maus über dem Namen steht, und in der Vorschau. *Auf lichess.org*
 öffnet dort die Seite des Spielers, *Dossier von …* sein Dossier (siehe [Das Dossier eines
 Spielers](#das-dossier-eines-spielers)). Ein Spieler, der in der Namenstabelle der Datenbank der FIDE-Elo-Liste
@@ -1861,55 +1859,54 @@ zugeordnet ist, zeigt stattdessen die Karte der Liste, ohne Lichess zu fragen.
 ### Das Dossier eines Spielers
 <!-- en: a-players-dossier 3e1a2bc7 -->
 
-Das **Dossier** eines Spielers stellt zusammen, was deine Datenbanken über ihn wissen. Es öffnet sich über seinen
-Namen: *Dossier von …* im Menü des Rechtsklicks auf einen Namen der Partieliste, in der Vorschau einer Partie oder auf
-einer FIDE-Karte; Strg+K, *Dossier: Duval*; *Eine Partie vorbereiten gegen* auf der Seite Lichess (siehe [Eine Partie
+Das **Dossier** eines Spielers stellt zusammen, was Ihre Datenbanken über ihn wissen. Es öffnet sich über seinen Namen:
+*Dossier von …* im Menü des Rechtsklicks auf einen Namen der Partieliste, in der Vorschau einer Partie oder auf einer
+FIDE-Karte; Strg+K, *Dossier: Duval*; *Eine Partie vorbereiten gegen* auf der Seite Lichess (siehe [Eine Partie
 vorbereiten](#eine-partie-vorbereiten)). Es erscheint anstelle der Seite, und Esc geht zurück. Es wird bei jedem Öffnen
-neu erstellt, aus deinen Datenbanken, wie sie sind, im Hintergrund mit niedriger Priorität, mit seinem Fortschritt und
+neu erstellt, aus Ihren Datenbanken, wie sie sind, im Hintergrund mit niedriger Priorität, mit seinem Fortschritt und
 *Abbrechen* (höchstens ein paar Sekunden, selbst für einen Spieler mit Tausenden von Partien unter Millionen); nichts
 davon wird aufbewahrt.
 
 Seine Partien werden über die Namenstabelle jeder Datenbank gefunden (siehe [Spielernamen](#spielernamen)): alle
-Schreibweisen eines Spielers zusammen, in jeder deiner Datenbanken außer denen mit Partien von Lichess-Spielern
-(*Lichess · Name*: Die seines Kontos sind die Quelle Lichess). Ein der FIDE-Elo-Liste zugeordneter Spieler wird von
-seinen Namensvettern über die FIDE-ID unterschieden, die die Partien angeben, und die Partien, die gespielt wurden,
-bevor er spielen konnte, werden ausgelassen. Hat die FIDE-Liste mehrere Spieler dieses Namens, fragt das Dossier,
-welcher es ist, und schlägt zuerst den vor, dessen Wertung zu seinen Partien passt: ↑ ↓ wählen, Enter speichert die
-Wahl in den Namenstabellen, und das Dossier nimmt dann nur die Partien dieses Spielers (Strg+Z macht es rückgängig;
-*Nicht jetzt* zeigt alle Partien dieses Namens).
+Schreibweisen eines Spielers zusammen, in jeder Ihrer Datenbanken außer denen mit Partien von Lichess-Spielern (*Lichess
+· Name*: Die seines Kontos sind die Quelle Lichess). Ein der FIDE-Elo-Liste zugeordneter Spieler wird von seinen
+Namensvettern über die FIDE-ID unterschieden, die die Partien angeben, und die Partien, die gespielt wurden, bevor er
+spielen konnte, werden ausgelassen. Hat die FIDE-Liste mehrere Spieler dieses Namens, fragt das Dossier, welcher es ist,
+und schlägt zuerst den vor, dessen Wertung zu seinen Partien passt: ↑ ↓ wählen, Enter speichert die Wahl in den
+Namenstabellen, und das Dossier nimmt dann nur die Partien dieses Spielers (Strg+Z macht es rückgängig; *Nicht jetzt*
+zeigt alle Partien dieses Namens).
 
 Oben: Titel, Föderation, Geburtsjahr und FIDE-Wertungen des Spielers, wenn er der Liste zugeordnet ist, und woraus es
-besteht: deine Datenbanken, mit ihren Partien und Jahren, und Lichess, wenn seine Quelle angehakt ist. *Seine Partien in
+besteht: Ihre Datenbanken, mit ihren Partien und Jahren, und Lichess, wenn seine Quelle angehakt ist. *Seine Partien in
 der Liste* zeigt sie auf der Seite Datenbanken; *Drucken…* macht aus dem Dossier ein PDF von wenigen Seiten,
 *HTML-Seite* eine eigene Seite, deren Varianten sich auf einem Brett nachspielen lassen (siehe [Exportieren und
 drucken](#exportieren-und-drucken)). Dann vier Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum nächsten):
 
-- **Übersicht**: seine ersten Züge mit Weiß und seine Ausbeute, seine Antworten mit Schwarz auf die ersten Züge, die
-  ihm am häufigsten begegnen, seine Wertung über die Jahre, seine Ergebnisse gegen stärkere und schwächere Spieler,
-  seine Bauernstrukturen und deine Partien gegen ihn (deine Namen sind die aus *Einstellungen › Deine Namen*); dann
-  seine letzten Partien. Ein Klick öffnet eine auf der Seite Brett, mit dem Dossier als Liste: Strg+← und Strg+→ gehen
-  durch seine Partien, und *Zurück zum Dossier* kehrt zurück;
+- **Übersicht**: seine ersten Züge mit Weiß und seine Ausbeute, seine Antworten mit Schwarz auf die ersten Züge, die ihm
+  am häufigsten begegnen, seine Wertung über die Jahre, seine Ergebnisse gegen stärkere und schwächere Spieler, seine
+  Bauernstrukturen und Ihre Partien gegen ihn (Ihre Namen sind die aus *Einstellungen › Ihre Namen*); dann seine letzten
+  Partien. Ein Klick öffnet eine auf der Seite Brett, mit dem Dossier als Liste: Strg+← und Strg+→ gehen durch seine
+  Partien, und *Zurück zum Dossier* kehrt zurück;
 - **Eröffnungen**: seine Varianten mit Weiß und mit Schwarz, nach ECO-Code, jede mit ihren Partien, ihren Gewinnen,
   Remis und Verlusten, seiner Ausbeute und dem letzten Jahr, in dem er sie gespielt hat. Ein Klick öffnet die Variante
   auf der Seite Brett, ihren Tab Baum nur auf seinen Partien, von seiner Seite aus (*Duval, Anne mit Weiß*). Darunter
-  die Lücken deiner Repertoires gegen ihn: die Varianten, die er dreimal oder öfter spielt und auf die deine
-  Repertoires keine Antwort haben, die häufigsten zuerst;
+  die Lücken Ihrer Repertoires gegen ihn: die Varianten, die er dreimal oder öfter spielt und auf die Ihre Repertoires
+  keine Antwort haben, die häufigsten zuerst;
 - **Wertung und Strukturen**: seine Wertung Jahr für Jahr, der Mittelwert der Elo, die seine klassischen Partien in
   jedem Jahr angeben (keine Kurve unter drei Jahren), seine höchste und was die FIDE-Liste sagt; seine Bauernstrukturen
   beim 20. Zug, wie die Fakten des Assistenten sie benennen (keine unter fünf Partien), ein Klick zeigt diese Partien in
-  der Liste, die Suche Struktur geht von seinen Bauern aus; und wenn du Partien von ihm ausgewertet hast (Alt+G), seine
-  Genauigkeit in jeder Phase und wohin seine klaren Fehler fallen;
-- **Lichess**, mit seiner Quelle: was er am Brett und online spielt, nebeneinander, sein Niveau online, deine Partien
-  gegen ihn auf beiden und die Lücken deiner Repertoires über beide Quellen.
+  der Liste, die Suche Struktur geht von seinen Bauern aus; und wenn Sie Partien von ihm ausgewertet haben (Alt+G),
+  seine Genauigkeit in jeder Phase und wohin seine klaren Fehler fallen;
+- **Lichess**, mit seiner Quelle: was er am Brett und online spielt, nebeneinander, sein Niveau online, Ihre Partien
+  gegen ihn auf beiden und die Lücken Ihrer Repertoires über beide Quellen.
 
 *+ Lichess…* verknüpft sein Lichess-Konto mit ihm, die Verknüpfung in den Namenstabellen gespeichert, und hakt die
 Quelle an: Seine Partien des letzten Jahres kommen wie bei einer gegen ihn vorbereiteten Partie; ein Klick auf den Chip
 der Quelle nimmt sie heraus oder fügt sie wieder hinzu. Unter zwanzig Partien sagt das Dossier, dass es eher Hinweise
-als Trends gibt. Ein Spieler ohne Partie in deinen Datenbanken wird so genannt, mit *Aus einer Quelle…* und *+
-Lichess…*, um welche zu holen. Nichts verlässt den Computer, außer, mit angehakter Quelle Lichess, dem, was das
-Vorbereiten einer Partie sendet: sein Name mit den Filtern seiner Partien und sein öffentliches Profil. Offline zeigt
-die Quelle die Partien ihres letzten Abgleichs, mit Datum. Solange du auf Lichess gegen ihn spielst, zeigt das Dossier
-nichts von ihm.
+als Trends gibt. Ein Spieler ohne Partie in Ihren Datenbanken wird so genannt, mit *Aus einer Quelle…* und *+ Lichess…*,
+um welche zu holen. Nichts verlässt den Computer, außer, mit angehakter Quelle Lichess, dem, was das Vorbereiten einer
+Partie sendet: sein Name mit den Filtern seiner Partien und sein öffentliches Profil. Offline zeigt die Quelle die
+Partien ihres letzten Abgleichs, mit Datum. Solange Sie auf Lichess gegen ihn spielen, zeigt das Dossier nichts von ihm.
 
 ### Turniere und Kreuztabellen
 <!-- en: tournaments-and-crosstables 208330d7 -->
@@ -1930,11 +1927,11 @@ wenn sich jedes Paar zweimal getroffen hat), sonst Schweizer System; *?*, wenn e
 Rundenturniers). Mannschaftsturniere und K.-o.-Turniere werden genannt, ihre Kreuztabellen kommen später. Ein Klick
 auf das System ändert es, für das Turnier gespeichert.
 
-Ein Klick auf ein Turnier oder Enter öffnet anstelle der Liste seine **Kreuztabelle**, und Esc geht zurück; auch
-Strg+K öffnet eine (*Kreuztabelle: Autumn Open*). Ihre Spieler sind die der Namenstabelle der Datenbank (siehe
+Ein Klick auf ein Turnier oder Enter öffnet anstelle der Liste seine **Kreuztabelle**, und Esc geht zurück; auch Strg+K
+öffnet eine (*Kreuztabelle: Autumn Open*). Die Spieler sind die der Namenstabelle der Datenbank (siehe
 [Spielernamen](#spielernamen)): alle Schreibweisen eines Spielers zusammen. Die Partien, die doppelt aus zwei Quellen
-gekommen sind (dieselben Spieler mit denselben Farben, Runden, die dieselbe sein können), werden einmal gezählt, und
-die Runde jeder Partie wird aus ihrem Tag Round gelesen (*9.2*: Runde 9, Brett 2).
+gekommen sind (dieselben Spieler mit denselben Farben, Runden, die dieselbe sein können), werden einmal gezählt, und die
+Runde jeder Partie wird aus ihrem Tag Round gelesen (*9.2*: Runde 9, Brett 2).
 
 - Die Kreuztabelle eines Rundenturniers hat eine Zelle für jeden Gegner: 1, ½ oder 0 (ein Ergebnis pro Zyklus bei
   einem doppelrundigen Turnier), + und − für kampflos; dann die Punkte, die Feinwertungen, die Siege, die Performance
@@ -1954,10 +1951,10 @@ eine eigene Seite (siehe [Exportieren und drucken](#exportieren-und-drucken)).
 
 - **fehlende Partien** (ein Paar eines Rundenturniers, das sich nicht getroffen hat, zwei Spieler eines Turniers nach
   Schweizer System ohne Partie in einer Runde) werden als „?“ gezählt, und die Punkte, Feinwertungen und
-  Wertungsänderungen, die sie lesen, zeigen „?“. *In deinen anderen Datenbanken suchen* findet sie unter anderen
+  Wertungsänderungen, die sie lesen, zeigen „?“. *In Ihren anderen Datenbanken suchen* findet sie unter anderen
   Schreibweisen, *In dieses Turnier kopieren* fügt eine hinzu, Veranstaltung, Ort und Spieler wie die des Turniers
   geschrieben (Strg+Z nimmt sie wieder heraus); *Ergebnisse von Hand setzen* gibt jeder ihr Ergebnis, wie ein Klick auf
-  ein „?“, mit dem Turnier in deinem Profil gespeichert, die Datenbank unverändert;
+  ein „?“, mit dem Turnier in Ihrem Profil gespeichert, die Datenbank unverändert;
 - **ein Spieler unter zwei Namen**: zwei Namen, die einem Spieler gehören können, nie gegeneinander gepaart, ihre
   Runden getrennt; *Zusammenführen* vereint sie in der Namenstabelle (Strg+Z macht es rückgängig);
 - **doppelt gekommene Partien**: *Zusammenführen* behält jede als eine Partie, mit den vollständigsten Feldern aus jeder
@@ -2014,7 +2011,7 @@ nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
 
 - **Kopfdaten**: ein Spieler und seine Farbe, der Gegner, die Veranstaltung, die Jahre, die ECO-Codes, die Elo beider
   Spieler mindestens, das Ergebnis; *Nur beschädigte Partien*;
-- **Stellung**: die Stellung der Seite Brett oder eine aufgebaute (*Figuren aufstellen…*): Ihre Partien werden im
+- **Stellung**: die Stellung der Seite Brett oder eine aufgebaute (*Figuren aufstellen…*): Die Partien werden im
   Hintergrund gefunden, die, die sie nicht erreichen können (ihre Bauern, ihr Material), ausgelassen, ohne nachgespielt
   zu werden;
 - **Material**: eine Voreinstellung (Turmendspiele, ohne Damen, das Läuferpaar gegen Läufer und Springer, eine Dame
@@ -2124,7 +2121,7 @@ Der Tab **Struktur** sucht nur die Bauern der Seite Brett, die Figuren beiseiteg
 oder *Zwei Bauern Abstand* (ein Bauer mehr, weniger oder auf einem anderen Feld, auf einer der beiden Seiten, ist ein
 Bauer), *Beide Seiten* oder nur *Die Bauern von Weiß* oder *Die Bauern von Schwarz*, *Auch mit vertauschten Farben*,
 mindestens so viele Halbzüge gehalten. *Die Bauern der Seite Brett erneut übernehmen* übernimmt sie neu; *Bauern
-aufstellen…* ändert sie Feld für Feld. Ihr Name erscheint, wenn die Fakten des Assistenten sie kennen (Karlsbader
+aufstellen…* ändert sie Feld für Feld. Der Name erscheint, wenn die Fakten des Assistenten sie kennen (Karlsbader
 Struktur, Maróczy-Aufbau, Igel, Stonewall, die Bauernketten, Benoni, isolierter Damenbauer).
 
 Die Ergebnisse geben die genau gehaltenen Partien und die nahen an, die Eröffnungen, die sie am häufigsten erreichen,
@@ -2136,9 +2133,9 @@ sofort nach ihren Bauern.
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->
 
 Die Turniere des Profils und die auf der Seite Brett geöffnete PGN-Datei erscheinen unter *Ohne Kopie gelesen* nach
-deinen Datenbanken: Ihre Partien werden wie die einer Datenbank aufgelistet und durchsucht und beim Anzeigen im
+Ihren Datenbanken: Deren Partien werden wie die einer Datenbank aufgelistet und durchsucht und beim Anzeigen im
 Hintergrund aktualisiert (die Partien, die ein Turnier beendet, eine Datei, die gewachsen ist oder sich geändert hat).
-Sie werden weder importiert noch entfernt.
+Diese werden weder importiert noch entfernt.
 
 ### ChessBase-Datenbanken
 <!-- en: chessbase-databases 3da99106 -->
@@ -2170,9 +2167,9 @@ kommt und wie lange es ungefähr dauert; *Importieren* (Enter) startet die Kopie
 Scid-Dateien werden nur gelesen, nichts wird daneben geschrieben.
 
 Eine Datenbank, die in einer .zip oder einer .7z kommt, wird so, wie sie ist, aus dem Archiv gelesen, ohne es vorher zu
-entpacken: Zieh das Archiv selbst auf die Seite. Ihre Partien werden gezählt, wie sie kommen. Eine .7z wird im Speicher
-entpackt, bevor ihre Partien gelesen werden (bis 4 GB); eine größere wird zuerst von Hand entpackt, dann wird eine
-beliebige ihrer Dateien auf die Seite gezogen.
+entpacken: Ziehen Sie das Archiv selbst auf die Seite. Die Partien werden gezählt, wie sie kommen. Eine .7z wird im
+Speicher entpackt, bevor ihre Partien gelesen werden (bis 4 GB); eine größere wird zuerst von Hand entpackt, dann wird
+eine beliebige ihrer Dateien auf die Seite gezogen.
 
 Die Kopie behält die Züge und ihre Varianten, die Kommentare vor und nach den Zügen, die Symbole, alle Tags sowie die
 Felder und Pfeile, die Scid aus seinen Kommentaren zeichnet; sie werden zu farbigen Feldern und Pfeilen (in der
@@ -2184,21 +2181,21 @@ Der Bericht am Ende zählt sie. Bei einem erneuten Import kommen nur die neuen P
 ### TWIC
 <!-- en: twic 56b70a1d -->
 
-*Aus einer Quelle…* holt Partien von einer Website, nur heruntergeladen, wenn du es verlangst. **TWIC**, The Week in
+*Aus einer Quelle…* holt Partien von einer Website, nur heruntergeladen, wenn Sie es verlangen. **TWIC**, The Week in
 Chess, veröffentlicht jeden Montag eine Ausgabe mit den Partien der Woche: Sein Bereich fragt theweekinchess.com nach
 seiner Liste der Ausgaben und zeigt die neuesten, mit ihrem Montag, ihren Partien und ob jede schon in der gewählten
-Datenbank ist. Hake einige an, wähle die Datenbank (anfangs *Eine neue Datenbank, „TWIC“*), dann *Herunterladen und
-hinzufügen*: Das PGN jeder Ausgabe wird heruntergeladen und dann importiert, eine nach der anderen, während die
-Datenbank lesbar bleibt; *Abbrechen* hält nach dem schon Hinzugefügten an. Eine Partie, die die Datenbank schon hat, mit
-gleichen Tags und Zügen, wird nicht doppelt hinzugefügt. Danach nennt ein Bericht die stärksten Turniere der
-hinzugefügten Partien (die mittlere Wertung ihrer Spieler) und die Spieler mit der besten Wertung; ein Name öffnet seine
-Partien in der Liste. Die schon aus einer anderen Quelle vorhandenen Partien, etwa aus einer früher verfolgten
+Datenbank ist. Haken Sie einige an, wählen Sie die Datenbank (anfangs *Eine neue Datenbank, „TWIC“*), dann
+*Herunterladen und hinzufügen*: Das PGN jeder Ausgabe wird heruntergeladen und dann importiert, eine nach der anderen,
+während die Datenbank lesbar bleibt; *Abbrechen* hält nach dem schon Hinzugefügten an. Eine Partie, die die Datenbank
+schon hat, mit gleichen Tags und Zügen, wird nicht doppelt hinzugefügt. Danach nennt ein Bericht die stärksten Turniere
+der hinzugefügten Partien (die mittlere Wertung ihrer Spieler) und die Spieler mit der besten Wertung; ein Name öffnet
+seine Partien in der Liste. Die schon aus einer anderen Quelle vorhandenen Partien, etwa aus einer früher verfolgten
 Übertragung, werden dort mit *Zusammenführen* genannt.
 
-*Jeden Montag nach einer neuen Ausgabe suchen* ist aus, bis du es anhakst. Angehakt fragt RookStudio, solange es offen
+*Jeden Montag nach einer neuen Ausgabe suchen* ist aus, bis Sie es anhaken. Angehakt fragt RookStudio, solange es offen
 ist, nach der Liste der Ausgaben, höchstens viermal am Tag; eine neue Ausgabe erscheint unter der Liste der Datenbanken
 in *Verfolgte Quellen* und auf der Karte *Meine Datenbanken* der Startseite, mit *Zu „…“ hinzufügen*: Sie wird nie ohne
-dich hinzugefügt. Was den Computer verlässt: die Anfrage nach der Liste der Ausgaben, dann nach den PGN-Dateien der
+Sie hinzugefügt. Was den Computer verlässt: die Anfrage nach der Liste der Ausgaben, dann nach den PGN-Dateien der
 gewählten Ausgaben, sonst nichts. TWIC ist für den persönlichen Gebrauch frei; nichts davon wird mit RookStudio
 ausgeliefert.
 
@@ -2207,11 +2204,11 @@ ausgeliefert.
 
 *Aus einer Quelle… › Lichess-Übertragungen* fügt einen Monat der offiziellen Übertragungen von Lichess hinzu
 (database.lichess.org, CC BY-SA 4.0): Sein Bereich fragt nach der Dateiseite der Website und listet die neuesten Monate
-mit ihrer Größe und ihren Partien auf. Wähle einen und die Datenbank (anfangs *Eine neue Datenbank,
+mit ihrer Größe und ihren Partien auf. Wählen Sie einen und die Datenbank (anfangs *Eine neue Datenbank,
 „Lichess-Übertragungen“*), dann *Herunterladen und hinzufügen*: Die Datei des Monats wird heruntergeladen, fortsetzbar,
 dann importiert, und ein Bericht nennt seine stärksten Turniere und die Spieler mit der besten Wertung. Eine Partie, die
 die Datenbank schon hat, wird nicht doppelt hinzugefügt. Die Partien behalten ihre Quelle, die Seite der Übertragung in
-ihrem Tag Site: Was du davon teilst, wird unter derselben Lizenz geteilt. Was den Computer verlässt: die Anfrage nach
+ihrem Tag Site: Was Sie davon teilen, wird unter derselben Lizenz geteilt. Was den Computer verlässt: die Anfrage nach
 der Seite, dann nach der Datei des Monats.
 
 *Aus einer Quelle… › Lichess-Partien* liest einen Monat gewerteter Partien von Lichess (CC0, etwa 95 Millionen Partien
@@ -2227,8 +2224,8 @@ doppelt hinzugefügt.
 <!-- en: a-chesscom-player 39157248 -->
 
 *Aus einer Quelle… › chess.com* fügt die Partien eines Spielers über die öffentliche API von chess.com hinzu, ohne
-Konto: Tippe seinen Namen ein, und *Nachschlagen* fragt nach den Monaten, in denen er gespielt hat; *Herunterladen und
-hinzufügen* fragt nach den Partien jedes Monats, ein Monat nach dem anderen, und importiert sie in die gewählte
+Konto: Tippen Sie seinen Namen ein, und *Nachschlagen* fragt nach den Monaten, in denen er gespielt hat; *Herunterladen
+und hinzufügen* fragt nach den Partien jedes Monats, ein Monat nach dem anderen, und importiert sie in die gewählte
 Datenbank (anfangs *Eine neue Datenbank, „chess.com · Name“*), mit demselben Bericht. Ist *Folgen* angehakt, erscheint
 der Spieler unter der Liste der Datenbanken in *Verfolgte Quellen*: *Nach neuen Partien suchen* fragt erneut nach den
 noch nicht hinzugefügten Monaten und nach dem neuesten (seine Partien sind vielleicht mehr geworden); eine schon
@@ -2238,12 +2235,12 @@ seinen Monaten, an api.chess.com.
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
 
-*Aus einer Quelle… › Lumbra's Gigabase* erklärt, wie man sie holt: Die Website verlangt, dass du ihre Lizenz akzeptierst
-(CC BY-NC 4.0) und zeigst, dass du kein Roboter bist; das tut RookStudio nicht für dich. *Website öffnen* öffnet sie in
-deinem Browser; sobald die Datei heruntergeladen ist, importiert *Die heruntergeladene Datei importieren…* sie, wie sie
-ist. Ein .7z-Archiv (LZMA oder LZMA2) wird beim Entpacken gelesen: seine PGN-Dateien eine nach der anderen, seine
-anderen Dateien übergangen, nichts außer den Partien wird auf die Festplatte geschrieben. Jedes .7z mit PGN-Dateien
-lässt sich genauso importieren oder auf die Seite ziehen.
+*Aus einer Quelle… › Lumbra's Gigabase* erklärt, wie man sie holt: Die Website verlangt, dass Sie ihre Lizenz
+akzeptieren (CC BY-NC 4.0) und zeigen, dass Sie kein Roboter sind; das tut RookStudio nicht für Sie. *Website öffnen*
+öffnet sie in Ihrem Browser; sobald die Datei heruntergeladen ist, importiert *Die heruntergeladene Datei importieren…*
+sie, wie sie ist. Ein .7z-Archiv (LZMA oder LZMA2) wird beim Entpacken gelesen: seine PGN-Dateien eine nach der anderen,
+seine anderen Dateien übergangen, nichts außer den Partien wird auf die Festplatte geschrieben. Jedes .7z mit
+PGN-Dateien lässt sich genauso importieren oder auf die Seite ziehen.
 
 ### Wartung
 <!-- en: maintenance 9c828c81 -->
@@ -2251,12 +2248,12 @@ lässt sich genauso importieren oder auf die Seite ziehen.
 Das ⋯ einer Datenbank, neben ihren Knöpfen auf der Seite Datenbanken, oder ein Rechtsklick auf sie in der Liste öffnet
 anstelle der Seite ihre Wartung, in drei Teilen: *Doppelte Partien*, *Spielernamen*, *Prüfen und komprimieren*; Esc
 kehrt zurück. Strg+K hat *Doppelte Partien*, *Spielernamen*, *FIDE-Elo-Liste*, *Datenbank prüfen* und *Datenbank
-komprimieren*. Jede lange Aufgabe läuft im Hintergrund mit niedriger Priorität, mit ihrem Fortschritt und
-*Abbrechen*, während die Datenbank die ganze Zeit lesbar bleibt: Ein Turnier daneben verliert keine Zeit. Strg+Z macht
-die letzte Zusammenführung, die zuletzt zusammengeführten Spieler oder die beiseitegelegten beschädigten Partien
-rückgängig. Eine Datenbank, in die ein anderes Programm schreibt, ist schreibgeschützt geöffnet: Ihre Wartung wartet,
-bis das Programm sie freigibt. Die Startseite spricht von der Wartung nur, wenn sie etwas findet: Duplikate nach einem
-Import, beschädigte Partien, die eine Prüfung oder das Öffnen einer Datenbank gefunden hat.
+komprimieren*. Jede lange Aufgabe läuft im Hintergrund mit niedriger Priorität, mit ihrem Fortschritt und *Abbrechen*,
+während die Datenbank die ganze Zeit lesbar bleibt: Ein Turnier daneben verliert keine Zeit. Strg+Z macht die letzte
+Zusammenführung, die zuletzt zusammengeführten Spieler oder die beiseitegelegten beschädigten Partien rückgängig. Eine
+Datenbank, in die ein anderes Programm schreibt, ist schreibgeschützt geöffnet: Die Wartung wartet, bis das Programm sie
+freigibt. Die Startseite spricht von der Wartung nur, wenn sie etwas findet: Duplikate nach einem Import, beschädigte
+Partien, die eine Prüfung oder das Öffnen einer Datenbank gefunden hat.
 
 ### Doppelte Partien
 <!-- en: duplicate-games f3c8990b -->
@@ -2270,19 +2267,19 @@ mindestens zehn Züge, um erkannt zu werden (zwanzig, wenn ihr Tag unbekannt ist
 Adresse (der von Lichess) sind zwei Partien.
 
 Sie zählt sie nach Art: dieselben Züge mit anderen Kopfdaten; eine kürzer, eine abgebrochene Übertragung; abweichende
-Ergebnisse, dir überlassen. *Alle zusammenführen* (Enter) führt die ersten beiden Arten zusammen: Jede Gruppe wird eine
-Partie mit dem vollständigsten Inhalt jedes Felds (ein ausgeschriebener Name vor einer Initiale, die längere
+Ergebnisse, Ihnen überlassen. *Alle zusammenführen* (Enter) führt die ersten beiden Arten zusammen: Jede Gruppe wird
+eine Partie mit dem vollständigsten Inhalt jedes Felds (ein ausgeschriebener Name vor einer Initiale, die längere
 Veranstaltung, die aussagekräftigere Runde, „9.2“ vor „9“, ein genaueres Datum, die Wertungen, der ECO-Code, die
 FIDE-IDs, die längeren Züge mit ihren Kommentaren, die Uhren und Bewertungen, ein Ergebnis vor keinem), die anderen
 Partien als gelöscht markiert. Ein Klick auf eine Gruppe vergleicht sie Feld für Feld, jede Quelle in einer Spalte und
-die zusammengeführte Partie daneben: Ein Klick auf eine Zelle nimmt dieses Feld aus dieser Quelle; dann
-*Zusammenführen* (Enter), *Beide behalten* (zwei Partien, nie wieder angeboten) oder *Nächste Gruppe* (↓). Die
-zusammengeführte Partie behält die Nummer der ältesten; ihr Tag *MergedFrom* sagt, woher jedes Feld kam, und eine
-zurückgelassene Adresse einer Übertragung bleibt als ihr *GameURL*. Strg+Z holt die anderen Partien zurück. *In der
-Liste zeigen* zeigt die Duplikate in der Partieliste, wo *Alle zeigen* wieder alle Partien zeigt.
+die zusammengeführte Partie daneben: Ein Klick auf eine Zelle nimmt dieses Feld aus dieser Quelle; dann *Zusammenführen*
+(Enter), *Beide behalten* (zwei Partien, nie wieder angeboten) oder *Nächste Gruppe* (↓). Die zusammengeführte Partie
+behält die Nummer der ältesten; ihr Tag *MergedFrom* sagt, woher jedes Feld kam, und eine zurückgelassene Adresse einer
+Übertragung bleibt als ihr *GameURL*. Strg+Z holt die anderen Partien zurück. *In der Liste zeigen* zeigt die Duplikate
+in der Partieliste, wo *Alle zeigen* wieder alle Partien zeigt.
 
 Am Ende eines Imports werden die schon aus einer anderen Quelle vorhandenen Partien in seinem Bericht genannt, mit
-*Zusammenführen*: Sie werden nie ohne deinen Klick zusammengeführt. Die Berichte der Quellen (*Aus einer Quelle…*)
+*Zusammenführen*: Diese werden nie ohne Ihren Klick zusammengeführt. Die Berichte der Quellen (*Aus einer Quelle…*)
 nennen sie ebenfalls.
 
 ### Spielernamen
@@ -2313,35 +2310,34 @@ diese Seite.
 <!-- en: fides-rating-list 85d6baa0 -->
 
 Die FIDE veröffentlicht jeden Monat ihre Elo-Liste, etwa zwei Millionen Spieler: ihre FIDE-IDs, Namen, Föderationen,
-Titel, Wertungen und Geburtsjahre. RookStudio liefert sie nicht mit, da die FIDE ihr keine Lizenz gibt.
-*Herunterladen* im Teil *Spielernamen* fragt ratings.fide.com nach ihrer kombinierten Liste (ein Zip von etwa 43 MB)
-und liest sie in dein Profil ein (etwa 90 MB), wo sie bleibt, nie irgendwohin gesendet; *Eine schon heruntergeladene
-Datei…* liest eine, die du hast. Ein unterbrochener Download geht dort weiter, wo er aufhörte (*Fortsetzen*). Jeden
-Monat danach sagt die Startseite, dass eine neue Liste erschienen ist, mit *Übernehmen*: Sie wird nie ohne deinen Klick
-übernommen. *Nach einer neueren Liste suchen* fragt erneut; *Entfernen* nimmt die Liste aus deinem Profil, die
-zusammengeführten Spieler bleiben, wie sie sind. Eine Liste, deren Spalten sich geändert haben, wird abgelehnt, und die
-vorige bleibt in Gebrauch, mit *Melden*. Was den Computer verlässt: die Anfrage nach der Datei, wenn du sie
-herunterlädst.
+Titel, Wertungen und Geburtsjahre. RookStudio liefert sie nicht mit, da die FIDE ihr keine Lizenz gibt. *Herunterladen*
+im Teil *Spielernamen* fragt ratings.fide.com nach ihrer kombinierten Liste (ein Zip von etwa 43 MB) und liest sie in
+Ihr Profil ein (etwa 90 MB), wo sie bleibt, nie irgendwohin gesendet; *Eine schon heruntergeladene Datei…* liest eine,
+die Sie haben. Ein unterbrochener Download geht dort weiter, wo er aufhörte (*Fortsetzen*). Jeden Monat danach sagt die
+Startseite, dass eine neue Liste erschienen ist, mit *Übernehmen*: Sie wird nie ohne Ihren Klick übernommen. *Nach einer
+neueren Liste suchen* fragt erneut; *Entfernen* nimmt die Liste aus Ihrem Profil, die zusammengeführten Spieler bleiben,
+wie sie sind. Eine Liste, deren Spalten sich geändert haben, wird abgelehnt, und die vorige bleibt in Gebrauch, mit
+*Melden*. Was den Computer verlässt: die Anfrage nach der Datei, wenn Sie sie herunterladen.
 
 ### Prüfen und komprimieren
 <!-- en: checking-and-compacting d17eb6df -->
 
-*Prüfen* (Enter oder Strg+K *Datenbank prüfen*) liest jedes Segment der Datenbank neu von der Festplatte und spielt
-jede Partie nach: Ihre Signatur und ihr Schlüssel (eine Prüfsumme ihrer Kopfdaten und Züge) werden neu erstellt und mit
-den gespeicherten verglichen, und eine Partie, die sich anders liest, als sie geschrieben wurde, ist beschädigt. Es
-sagt *Intakt* oder nennt die beschädigten Partien und die Dateien, aus denen sie importiert wurden: *Behalten, was
+*Prüfen* (Enter oder Strg+K *Datenbank prüfen*) liest jedes Segment der Datenbank neu von der Festplatte und spielt jede
+Partie nach: Die Signatur und der Schlüssel jeder Partie (eine Prüfsumme ihrer Kopfdaten und Züge) werden neu erstellt
+und mit den gespeicherten verglichen, und eine Partie, die sich anders liest, als sie geschrieben wurde, ist beschädigt.
+Es sagt *Intakt* oder nennt die beschädigten Partien und die Dateien, aus denen sie importiert wurden: *Behalten, was
 lesbar ist* legt sie beiseite (gelöscht; Strg+Z holt sie zurück), und *Die Datei erneut importieren* holt sie aus ihrer
 Datei zurück, wenn sie noch da ist. Auch der Eröffnungsbaum wird mit den Partien verglichen.
 
 Ein Segment, dessen Dateien sich beim Öffnen der Datenbank nicht mehr lesen lassen (abgeschnitten, fehlend oder
 geändert, während RookStudio geschlossen war: ein Festplattenfehler, eine halb fertige Kopie, ein
-Synchronisationswerkzeug), hindert die Datenbank nicht am Öffnen. Ihre anderen Segmente funktionieren: Die Liste, der
+Synchronisationswerkzeug), hindert die Datenbank nicht am Öffnen. Die anderen Segmente funktionieren: Die Liste, der
 Eröffnungsbaum und die Suchen lesen ihre Partien, und die Partien des beschädigten Segments behalten ihre Nummern. Die
-Startseite und die Seite Datenbanken sagen es, mit *Ansehen*, und *Prüfen und komprimieren* sagt es sofort: das
-Segment, wie viele Partien sich nicht lesen lassen, und die Dateien, aus denen sie importiert wurden. *Behalten, was
-lesbar ist* schreibt dieses Segment neu, seine Partien beiseitegelegt (gelöscht, ihre Nummern behalten). Die mit ihm
-zuerst importierten Spieler, Veranstaltungen und Orte bleiben erhalten, wenn seine Namensliste noch lesbar ist; sonst
-zeigen die anderen Partien, die sie verwenden, „?“ an ihrer Stelle. Seine beschädigten Dateien bleiben, bis RookStudio
+Startseite und die Seite Datenbanken sagen es, mit *Ansehen*, und *Prüfen und komprimieren* sagt es sofort: das Segment,
+wie viele Partien sich nicht lesen lassen, und die Dateien, aus denen sie importiert wurden. *Behalten, was lesbar ist*
+schreibt dieses Segment neu, seine Partien beiseitegelegt (gelöscht, ihre Nummern behalten). Die mit ihm zuerst
+importierten Spieler, Veranstaltungen und Orte bleiben erhalten, wenn seine Namensliste noch lesbar ist; sonst zeigen
+die anderen Partien, die sie verwenden, „?“ an ihrer Stelle. Seine beschädigten Dateien bleiben, bis RookStudio
 geschlossen wird: Bis dahin legt *Rückgängig* (oder Strg+Z) sie zurück, solange nichts anderes in die Datenbank
 geschrieben wird. *Die Datei erneut importieren* holt seine Partien aus ihrer Datei zurück, wenn sie noch da ist. Das
 Komprimieren wartet, bis ein solches Segment behandelt ist, und eine schreibgeschützt geöffnete Datenbank wird nie
@@ -2358,38 +2354,38 @@ Platz eines Segments, lässt sich aber nicht rückgängig machen.
 ## Die Seite Eröffnungen
 <!-- en: the-openings-page 296260e5 -->
 
-Deine Repertoires: jedes eine PGN-Datei des Profils (eine Partie und ihre Varianten, für Weiß oder für Schwarz), die
-die Seite Brett wie eine Partie öffnet und bearbeitet (*Seine Datei auf dem Brett öffnen*) und *Drucken…* druckt (siehe
-[Exportieren und drucken](#exportieren-und-drucken)). Eines ist aktiv: Der Stern
-des Tabs Baum fügt ihm den gezeigten Zug hinzu oder nimmt ihn heraus, egal welche Seite am Zug ist; der erste Stern
-legt ein Repertoire an, wenn es keines gibt. *Neues Repertoire* erstellt eines mit seinem Namen und seiner Seite.
+Ihre Repertoires: jedes eine PGN-Datei des Profils (eine Partie und ihre Varianten, für Weiß oder für Schwarz), die die
+Seite Brett wie eine Partie öffnet und bearbeitet (*Seine Datei auf dem Brett öffnen*) und *Drucken…* druckt (siehe
+[Exportieren und drucken](#exportieren-und-drucken)). Eines ist aktiv: Der Stern des Tabs Baum fügt ihm den gezeigten
+Zug hinzu oder nimmt ihn heraus, egal welche Seite am Zug ist; der erste Stern legt ein Repertoire an, wenn es keines
+gibt. *Neues Repertoire* erstellt eines mit seinem Namen und seiner Seite.
 
-Die **Abdeckung** des aktiven Repertoires wird im Hintergrund an deinen Datenbanken gemessen, deren Eröffnungsbaum
+Die **Abdeckung** des aktiven Repertoires wird im Hintergrund an Ihren Datenbanken gemessen, deren Eröffnungsbaum
 erstellt ist (*Gemessen an*: ein Chip für jede, ein Klick nimmt sie heraus oder wieder hinein): der Anteil der Partien
 entlang des Repertoires, die bis zum Ende seiner Varianten eine Antwort finden, oder bis Zug 10 oder 15. Seine
-**Lücken** folgen, die häufigsten zuerst: ein Zug des Gegners, der oft genug ohne deine Antwort gespielt wurde, oder
-eine Variante, die mit einem Zug des Gegners endet. Ein Klick zeigt die Stellung, mit dem Baum daneben; die rechte
-Maustaste bietet auch ihren Eröffnungsbericht an (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)).
+**Lücken** folgen, die häufigsten zuerst: ein Zug des Gegners, der oft genug ohne Ihre Antwort gespielt wurde, oder eine
+Variante, die mit einem Zug des Gegners endet. Ein Klick zeigt die Stellung, mit dem Baum daneben; die rechte Maustaste
+bietet auch ihren Eröffnungsbericht an (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)).
 
 ### Ein Repertoire trainieren
 <!-- en: training-a-repertoire 6b0acafe -->
 
-Jede Stellung eines Repertoires, in der du am Zug bist und für die das Repertoire deinen Zug hat, ist eine
-Trainingsstellung. RookStudio fragt sie immer wieder ab, in immer größeren Abständen, je öfter du sie weißt, mit FSRS,
+Jede Stellung eines Repertoires, in der Sie am Zug sind und für die das Repertoire Ihren Zug hat, ist eine
+Trainingsstellung. RookStudio fragt sie immer wieder ab, in immer größeren Abständen, je öfter Sie sie wissen, mit FSRS,
 der verteilten Wiederholung, die Anki verwendet: Eine richtig beantwortete Stellung kommt nach ein paar Tagen wieder,
-dann nach Wochen; eine, die du verfehlst, kommt später in der Sitzung wieder, dann am nächsten Tag.
+dann nach Wochen; eine, die Sie verfehlen, kommt später in der Sitzung wieder, dann am nächsten Tag.
 
-Die Karte **Trainieren** der Seite Eröffnungen zählt die heute fälligen Stellungen, die neuen von heute und die, die du
-weißt und die später fällig sind. *Start · N Stellungen* (Enter) fragt die fälligen Stellungen ab, dann die neuen von
-heute; *Nur die neuen* fragt nur die neuen ab. Neue Stellungen kommen in der Reihenfolge, in der deine Datenbanken sie
-am häufigsten antreffen, die meistgespielten zuerst, höchstens 20 pro Tag (der Knopf daneben, *20 pro Tag*, ändert das).
+Die Karte **Trainieren** der Seite Eröffnungen zählt die heute fälligen Stellungen, die neuen von heute und die, die Sie
+wissen und die später fällig sind. *Start · N Stellungen* (Enter) fragt die fälligen Stellungen ab, dann die neuen von
+heute; *Nur die neuen* fragt nur die neuen ab. Neue Stellungen kommen in der Reihenfolge, in der Ihre Datenbanken sie am
+häufigsten antreffen, die meistgespielten zuerst, höchstens 20 pro Tag (der Knopf daneben, *20 pro Tag*, ändert das).
 Darunter: was morgen, innerhalb von drei Tagen und innerhalb einer Woche wiederkommt.
 
 Eine Sitzung nimmt die Seite Brett ein, deren Spalte zu der des Trainings wird; die Partie, die auf dem Brett war,
-wartet unter den letzten Partien und kommt danach zurück. RookStudio spielt die Züge deines Gegners entlang des
-Repertoires bis zu jeder Stellung, wo das Repertoire mehrere hat, zuerst die, die deine Datenbanken am häufigsten
-spielen. Spiele deinen Zug auf dem Brett oder tippe ihn ein (seine Buchstaben, dann Enter). Während der Frage sind der
-Baum, die Engines und deine Notizen ausgeblendet; sie kommen mit der Antwort zurück.
+wartet unter den letzten Partien und kommt danach zurück. RookStudio spielt die Züge Ihres Gegners entlang des
+Repertoires bis zu jeder Stellung, wo das Repertoire mehrere hat, zuerst die, die Ihre Datenbanken am häufigsten
+spielen. Spielen Sie Ihren Zug auf dem Brett oder tippen Sie ihn ein (seine Buchstaben, dann Enter). Während der Frage
+sind der Baum, die Engines und Ihre Notizen ausgeblendet; sie kommen mit der Antwort zurück.
 
 - **Alt+H**: ein Hinweis, das Feld der zu ziehenden Figur in Blau (H allein beginnt einen Zug des h-Bauern).
 - **Leertaste**: „Ich weiß es nicht“, und der Zug wird gezeigt.
@@ -2400,40 +2396,39 @@ Jede Antwort wird von selbst bewertet, ohne Knopfdruck: im ersten Versuch richti
 oder nach mehr als 20 Sekunden, *schwer*; falsch oder „Ich weiß es nicht“, *noch einmal*. Eine richtige Antwort zeigt
 den Kommentar des Repertoires zum Zug und wann die Stellung wiederkommt; die nächste kommt mit Enter oder von selbst
 nach einer Sekunde (das *…* daneben ändert das, und die Maus auf der Antwort hält sie an). Eine falsche zeigt den Zug
-deines Repertoires auf seinen Feldern, in Grün: *Noch einmal* (Enter) fragt sie erneut; *Den Baum hier ansehen* zeigt
-die Stellung mit dem Tab Baum; *… zum Repertoire hinzufügen* macht den gespielten Zug zu einer zweiten dort akzeptierten
+Ihres Repertoires auf seinen Feldern, in Grün: *Noch einmal* (Enter) fragt sie erneut; *Den Baum hier ansehen* zeigt die
+Stellung mit dem Tab Baum; *… zum Repertoire hinzufügen* macht den gespielten Zug zu einer zweiten dort akzeptierten
 Antwort (Strg+Z nimmt das zurück).
 
-Am Ende: die Zahlen, die verfehlten Züge (ein Klick zeigt die Stellung, mit dem Zug deines Repertoires) und *Die …
+Am Ende: die Zahlen, die verfehlten Züge (ein Klick zeigt die Stellung, mit dem Zug Ihres Repertoires) und *Die …
 verfehlten Stellungen jetzt wiederholen*.
 
 Die Wiederholungen werden im Profil neben dem Repertoire aufbewahrt (`Najdorf.training.json` und
 `Najdorf.reviews.jsonl`, eine Zeile pro Antwort): Sein PGN ändert sich nicht. Ein im Repertoire geänderter Zug macht
 seine Stellung wieder neu. Nichts verlässt den Computer. Die fälligen Stellungen zählen mit den anderen Arten zur
 Wiederholung des Tages (siehe [Die Wiederholung des Tages](#die-wiederholung-des-tages)); dazu *Das Repertoire …
-trainieren* in Strg+K. Während eine deiner Partien live auf Lichess gespielt wird, wartet das Training; die Stellungen
-auf der Variante einer deiner Fernpartien werden ausgelassen, bis sie endet.
+trainieren* in Strg+K. Während eine Ihrer Partien live auf Lichess gespielt wird, wartet das Training; die Stellungen
+auf der Variante einer Ihrer Fernpartien werden ausgelassen, bis sie endet.
 
 ### Theoriestudien
 <!-- en: theory-studies 8ba97ca4 -->
 
-Der Teil **Theorie** der Seite Eröffnungen (neben *Repertoires*, in der Zeile ihres Titels) enthält deine
-Theoriestudien: kommentierte PGN-Dateien, deine Analysen oder ein Buch als PGN, und Lichess-Studien. Ihre Notizen
-erscheinen im Tab Baum der Seite Brett, bei jeder Stellung, die sie kommentieren, egal über welche Zugfolge sie erreicht
-wird.
+Der Teil **Theorie** der Seite Eröffnungen (neben *Repertoires*, in der Zeile ihres Titels) enthält Ihre Theoriestudien:
+kommentierte PGN-Dateien, Ihre Analysen oder ein Buch als PGN, und Lichess-Studien. Deren Notizen erscheinen im Tab Baum
+der Seite Brett, bei jeder Stellung, die sie kommentieren, egal über welche Zugfolge sie erreicht wird.
 
 *Ein PGN hinzufügen…* oder ein auf die Seite gezogenes PGN fügt eine Datei hinzu: RookStudio liest sie dort, wo sie
 liegt, im Hintergrund, und liest sie von selbst neu, wenn sie sich auf der Festplatte ändert. Die Theorie schreibt nie
-hinein, und nichts verlässt den Computer. *Aus einer Lichess-Studie…* fügt eine deiner auf diesem Computer gelesenen
-Lichess-Studien hinzu (siehe [Deine Lichess-Studien](#deine-lichess-studien)): Ihre Kopie in deinem Profil wird gelesen,
+hinein, und nichts verlässt den Computer. *Aus einer Lichess-Studie…* fügt eine Ihrer auf diesem Computer gelesenen
+Lichess-Studien hinzu (siehe [Ihre Lichess-Studien](#ihre-lichess-studien)): Deren Kopie in Ihrem Profil wird gelesen,
 und mit der Studie neu gelesen.
 
 Was zu einer Notiz wird: jede kommentierte Stellung der Datei, Varianten eingeschlossen, mit den Kommentaren vor und
 nach dem Zug, seinen Symbolen (!, ?!, ±…), einer geschriebenen Bewertung (`[%eval]`) und seinen Pfeilen und Feldern; der
 Kommentar einer Partie vor ihrem ersten Zug ist eine Notiz zu ihrem Anfang. Die Kommentare des Assistenten werden es
-nicht (siehe [Kommentare des Assistenten](#kommentare-des-assistenten)): Sie betreffen den Zug einer Partie, und der
-Assistent kommentiert jede Stellung auf Anfrage. Die Kommentare deiner Repertoires erscheinen genauso, unter ihren Namen
-(*Auch die Kommentare deiner Repertoires*, unter der Liste).
+nicht (siehe [Kommentare des Assistenten](#kommentare-des-assistenten)): Diese betreffen den Zug einer Partie, und der
+Assistent kommentiert jede Stellung auf Anfrage. Die Kommentare Ihrer Repertoires erscheinen genauso, unter ihren Namen
+(*Auch die Kommentare Ihrer Repertoires*, unter der Liste).
 
 Jede Studie zeigt ihre Zahlen: die kommentierten Stellungen, die Kommentare, Symbole und Bewertungen. *Notizen im Baum
 zeigen* (anfangs an) blendet sie aus oder wieder ein. *Auf dem Brett öffnen* (Enter oder ein Doppelklick in der Liste)
@@ -2441,13 +2436,13 @@ zeigen* (anfangs an) blendet sie aus oder wieder ein. *Auf dem Brett öffnen* (E
 schreibt. *Aus der Theorie entfernen* (Entf) lässt die Datei, wo sie ist, und *Rückgängig* holt sie zurück. Eine
 verschobene Datei sagt das, mit *Suchen…*.
 
-Im **Tab Baum** markiert die Spalte *Theorie* die Züge, die deine Studien kommentieren: ihre Symbole und wie viele
-Notizen mehr als ein Symbol sagen. Unter den Zügen listet **Was deine Studien sagen** die Notizen der gezeigten Stellung
+Im **Tab Baum** markiert die Spalte *Theorie* die Züge, die Ihre Studien kommentieren: ihre Symbole und wie viele
+Notizen mehr als ein Symbol sagen. Unter den Zügen listet **Was Ihre Studien sagen** die Notizen der gezeigten Stellung
 auf: die Quelle jeder Notiz, wo sie steht (*nach 7.f4*, *auf 7…Qb6* oder *durch Zugumstellung gefunden* mit ihren
 eigenen Zügen, wenn sie die Stellung in anderer Reihenfolge erreichen), ihren Text und ihre Variante, die ein Klick auf
 dem Brett bei ihrem Zug öffnet. Steht die Maus über einer Notiz zu einem Zug, zeigt sie den Zug als Pfeil des Baums;
 über einer Notiz zur Stellung ihre Pfeile und Felder auf dem Brett. Im Tab **Notation** sagt *Theorie · 3* über den
-Zügen, wie viele Notizen die Stellung hat, und führt zum Tab Baum (Alt+3). Während eine deiner Partien live auf Lichess
+Zügen, wie viele Notizen die Stellung hat, und führt zum Tab Baum (Alt+3). Während eine Ihrer Partien live auf Lichess
 gespielt wird, sind die Notizen mit dem Baum ausgeblendet.
 
 ## Analyseprojekte
@@ -2520,30 +2515,29 @@ zeigt seinen Baum.
 <!-- en: the-training-page 843dc935 -->
 
 Die Seite **Training** versammelt, was heute wiederkommt, dann die Übungen nach Art. Sie steht in der Leiste zwischen
-Eröffnungen und Lichess, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die du vorher erstellt hast, ändert sich
-nicht von selbst: Die Startseite bietet einmal an, die Seite zur gezeigten Ansicht hinzuzufügen (*Zu … hinzufügen* oder
-*Nicht jetzt*), und Strg+K *Training* führt bis dahin dorthin.
+Eröffnungen und Lichess, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die Sie vorher erstellt haben, ändert
+sich nicht von selbst: Die Startseite bietet einmal an, die Seite zur gezeigten Ansicht hinzuzufügen (*Zu … hinzufügen*
+oder *Nicht jetzt*), und Strg+K *Training* führt bis dahin dorthin.
 
-Ihr Titel hat sieben Teile: **Heute** (die Wiederholung des Tages, die Arten von Übungen, die zu startenden Aufgaben),
-**Aufgaben** (dieselbe Auswahl an Aufgaben, die auf deiner Festplatte aufbewahrte Datenbank von Lichess, deine
-Ergebnisse nach Thema), **Sammlungen** (deine eigenen Übungen, siehe [Übungssammlungen](#übungssammlungen)), **Meine
-Fehler** (siehe [Deine Fehler als Übungen](#deine-fehler-als-übungen)), **Züge erraten** (siehe [Züge
-erraten](#züge-erraten)), **Endspiele** (siehe [Endspiele gegen die
-Tablebases](#endspiele-gegen-die-tablebases) und [Matts](#matts)) und **Visualisierung** (siehe
-[Brettvisualisierung](#brettvisualisierung)). Eine Karte für jede Art von Übung führt zu ihrem Teil. Alles funktioniert
-offline; was an Lichess geht, steht dort, wo du es wählst.
+Der Titel der Seite hat sieben Teile: **Heute** (die Wiederholung des Tages, die Arten von Übungen, die zu startenden
+Aufgaben), **Aufgaben** (dieselbe Auswahl an Aufgaben, die auf Ihrer Festplatte aufbewahrte Datenbank von Lichess, Ihre
+Ergebnisse nach Thema), **Sammlungen** (Ihre eigenen Übungen, siehe [Übungssammlungen](#übungssammlungen)), **Meine
+Fehler** (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), **Züge erraten** (siehe [Züge
+erraten](#züge-erraten)), **Endspiele** (siehe [Endspiele gegen die Tablebases](#endspiele-gegen-die-tablebases) und
+[Matts](#matts)) und **Visualisierung** (siehe [Brettvisualisierung](#brettvisualisierung)). Eine Karte für jede Art von
+Übung führt zu ihrem Teil. Alles funktioniert offline; was an Lichess geht, steht dort, wo Sie es wählen.
 
 ### Die Wiederholung des Tages
 <!-- en: the-days-review b7049c16 -->
 
 *Heute zu wiederholen* zählt, was jede Art von Training heute fällig hat, jede mit ihrer verteilten Wiederholung (FSRS),
-in einer Warteschlange: die Fehler deiner Partien (siehe [Deine Fehler als Übungen](#deine-fehler-als-übungen)), die
-Stellungen deiner Repertoires (ihr Training bleibt auf der Seite Eröffnungen, siehe [Ein Repertoire
-trainieren](#ein-repertoire-trainieren)), die Aufgaben und die Endspiele, die du verfehlt hast. *Alles wiederholen*
-(Enter) nimmt sie nacheinander auf der Seite Brett: deine fälligen Fehler, die fälligen Stellungen jedes Repertoires,
-die zu wiederholenden Aufgaben, dann die Endspiele. Am Ende jeder Art geht *Als Nächstes: …* (Enter) weiter, *Zurück zur
+in einer Warteschlange: die Fehler Ihrer Partien (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), die
+Stellungen Ihrer Repertoires (ihr Training bleibt auf der Seite Eröffnungen, siehe [Ein Repertoire
+trainieren](#ein-repertoire-trainieren)), die Aufgaben und die Endspiele, die Sie verfehlt haben. *Alles wiederholen*
+(Enter) nimmt sie nacheinander auf der Seite Brett: Ihre fälligen Fehler, die fälligen Stellungen jedes Repertoires, die
+zu wiederholenden Aufgaben, dann die Endspiele. Am Ende jeder Art geht *Als Nächstes: …* (Enter) weiter, *Zurück zur
 Seite Training* (Esc) hört dort auf; was beantwortet wurde, bleibt erhalten. Neben dem Knopf die Zeit, die es dauern
-sollte, nach dem Tempo deiner Antworten; darunter, was morgen und innerhalb von drei Tagen wiederkommt. Sind Fehler oder
+sollte, nach dem Tempo Ihrer Antworten; darunter, was morgen und innerhalb von drei Tagen wiederkommt. Sind Fehler oder
 Aufgaben zusammen mit anderen Arten fällig, wiederholen *Nur meine Fehler* und *Nur die Aufgaben* sie allein.
 
 *Laufend* auf der Startseite hat dieselbe Zahl (*35 heute zu wiederholen · Alles wiederholen*); ein Klick wiederholt
@@ -2553,84 +2547,84 @@ alles, ebenso Strg+K *Alles wiederholen*.
 <!-- en: puzzles fe4c2540 -->
 
 Lichess veröffentlicht seine Aufgaben jeden Monat als Datenbank (database.lichess.org, CC0): 6.193.530 Aufgaben im
-November 2026, jede mit ihrer Wertung, ihren Themen und, vor Zug 20, ihrer Eröffnung. RookStudio bewahrt sie auf deiner
-Festplatte auf und gibt dir daraus Aufgaben ohne Netz.
+November 2026, jede mit ihrer Wertung, ihren Themen und, vor Zug 20, ihrer Eröffnung. RookStudio bewahrt sie auf Ihrer
+Festplatte auf und gibt Ihnen daraus Aufgaben ohne Netz.
 
 **Die Datenbank.** *Herunterladen* holt die Datei (etwa 295 MB) und liest sie, während sie ankommt, in einen Speicher
 von etwa 293 MB im Profil; die Datei selbst wird nicht aufbewahrt. Ein abgebrochener Download (*Abbrechen*, das Netz,
 das Programm geschlossen) geht dort weiter, wo er aufhörte: *Fortsetzen* oder *Neu beginnen*. *Eine schon
-heruntergeladene Datei…* liest stattdessen `lichess_db_puzzle.csv.zst` von deiner Festplatte. Einmal da: *Aktualisieren*
+heruntergeladene Datei…* liest stattdessen `lichess_db_puzzle.csv.zst` von Ihrer Festplatte. Einmal da: *Aktualisieren*
 fragt database.lichess.org nach dem Datum seiner Datei und liest eine neuere, während die aufbewahrten Aufgaben
-antworten; *Aufgaben entfernen* gibt die Festplatte frei (deine Wertung, deine Ergebnisse und deine zu wiederholenden
+antworten; *Aufgaben entfernen* gibt die Festplatte frei (Ihre Wertung, Ihre Ergebnisse und Ihre zu wiederholenden
 Aufgaben bleiben, getrennt aufbewahrt). Außer der Anfrage nach der Datei verlässt nichts den Computer.
 
-**Die Auswahl.** *Offline* (die Datenbank) oder *Online* (dein Lichess-Konto, siehe [Lichess-Aufgaben
-online](#lichess-aufgaben-online)); ein Thema unter den ersten angebotenen, jedes damit, wie oft du es im ersten Versuch
-löst, oder unter *Alle Themen…*, das jedes Thema und jede Eröffnung mit ihren Aufgaben auflistet (tippe ein paar
-Buchstaben, um eines zu finden); und eine Schwierigkeit, eine der fünf von Lichess: *Sehr leicht* (600 Punkte unter
-deiner Wertung), *Leichter* (300 darunter), *Deine Wertung*, *Schwerer* (300 darüber), *Sehr schwer* (600 darüber).
-*Start · 20 Aufgaben* (Enter) beginnt eine Serie nahe der gewählten Wertung, nie mit einer Aufgabe, die du schon gesehen
-hast; Strg+K hat *Aufgaben: Gabel* und die anderen Themen, die sofort eine Serie starten. Die Auswahl bleibt für das
-nächste Mal erhalten. *Wie* gibt eine Serie, ein Rennen (siehe [Rennen](#rennen)) oder Woodpecker-Zyklen (siehe
-[Woodpecker](#woodpecker)); *Woher* *Eine Sammlung* nimmt deine eigenen Übungen (siehe
+**Die Auswahl.** *Offline* (die Datenbank) oder *Online* (Ihr Lichess-Konto, siehe [Lichess-Aufgaben
+online](#lichess-aufgaben-online)); ein Thema unter den ersten angebotenen, jedes damit, wie oft Sie es im ersten
+Versuch lösen, oder unter *Alle Themen…*, das jedes Thema und jede Eröffnung mit ihren Aufgaben auflistet (tippen Sie
+ein paar Buchstaben, um eines zu finden); und eine Schwierigkeit, eine der fünf von Lichess: *Sehr leicht* (600 Punkte
+unter Ihrer Wertung), *Leichter* (300 darunter), *Ihre Wertung*, *Schwerer* (300 darüber), *Sehr schwer* (600 darüber).
+*Start · 20 Aufgaben* (Enter) beginnt eine Serie nahe der gewählten Wertung, nie mit einer Aufgabe, die Sie schon
+gesehen haben; Strg+K hat *Aufgaben: Gabel* und die anderen Themen, die sofort eine Serie starten. Die Auswahl bleibt
+für das nächste Mal erhalten. *Wie* gibt eine Serie, ein Rennen (siehe [Rennen](#rennen)) oder Woodpecker-Zyklen (siehe
+[Woodpecker](#woodpecker)); *Woher* *Eine Sammlung* nimmt Ihre eigenen Übungen (siehe
 [Übungssammlungen](#übungssammlungen)).
 
-**Ein Wertungsbereich.** Offline wählst du mit *Bereich…* die Wertung der Aufgaben selbst, unabhängig von deiner: zum
+**Ein Wertungsbereich.** Offline wählen Sie mit *Bereich…* die Wertung der Aufgaben selbst, unabhängig von Ihrer: zum
 Beispiel 1400 bis 1600. Sein Schieberegler reicht von 400 (und darunter) bis 3000 (und darüber) in Schritten von 50
-Punkten; dahinter die Aufgaben des gewählten Themas nach Wertung, deine Wertung gestrichelt. Ziehe eine Grenze, oder gib
-ihr den Fokus (Tab oder ein Klick) und bewege sie mit ←/→ (50 Punkte) oder Bild↑/Bild↓ (200); Enter oder ein Doppelklick
-lässt sie genau eintippen. Die Zeile darunter sagt, wie viele Aufgaben des Bereichs du noch nie gesehen hast. Eine Serie
-nimmt sie zufällig aus dem ganzen Bereich und nie von außerhalb: Enthält er weniger als 20, ist die Serie kürzer, und
-die Zeile sagt es, bevor sie beginnt. Diese Aufgaben zählen für deine Wertung wie die anderen. In Strg+K startet ein
-nach dem Thema getippter Bereich sofort eine Serie: „Aufgaben Gabel 1400-1600“, „Aufgaben 1800-2000“. Online kennt
-Lichess nur seine fünf Stufen: Ein offline gewählter Bereich fragt dort nach *Deine Wertung* und bleibt für die
-Offline-Aufgaben.
+Punkten; dahinter die Aufgaben des gewählten Themas nach Wertung, Ihre Wertung gestrichelt. Ziehen Sie eine Grenze, oder
+geben Sie ihr den Fokus (Tab oder ein Klick) und bewegen Sie sie mit ←/→ (50 Punkte) oder Bild↑/Bild↓ (200); Enter oder
+ein Doppelklick lässt sie genau eintippen. Die Zeile darunter sagt, wie viele Aufgaben des Bereichs Sie noch nie gesehen
+haben. Eine Serie nimmt sie zufällig aus dem ganzen Bereich und nie von außerhalb: Enthält er weniger als 20, ist die
+Serie kürzer, und die Zeile sagt es, bevor sie beginnt. Diese Aufgaben zählen für Ihre Wertung wie die anderen. In
+Strg+K startet ein nach dem Thema getippter Bereich sofort eine Serie: „Aufgaben Gabel 1400-1600“, „Aufgaben 1800-2000“.
+Online kennt Lichess nur seine fünf Stufen: Ein offline gewählter Bereich fragt dort nach *Ihre Wertung* und bleibt für
+die Offline-Aufgaben.
 
 **Eine Serie** nimmt die Seite Brett ein, deren Spalte zu der der Aufgabe wird, wie beim Training der Repertoires; die
-Partie auf dem Brett wartet unter den letzten Partien und kommt danach zurück. Das Brett zeigt die Stellung von deiner
-Seite aus, den gerade gespielten Zug des Gegners in Hellgrün. Spiele deinen Zug auf dem Brett oder tippe ihn ein (seine
-Buchstaben, dann Enter); RookStudio spielt die Antworten des Gegners, den Rest der Lösung. Während der Frage sind die
-Engine, der Baum und deine Notizen ausgeblendet, ebenso die Themen der Aufgabe.
+Partie auf dem Brett wartet unter den letzten Partien und kommt danach zurück. Das Brett zeigt die Stellung von Ihrer
+Seite aus, den gerade gespielten Zug des Gegners in Hellgrün. Spielen Sie Ihren Zug auf dem Brett oder tippen Sie ihn
+ein (seine Buchstaben, dann Enter); RookStudio spielt die Antworten des Gegners, den Rest der Lösung. Während der Frage
+sind die Engine, der Baum und Ihre Notizen ausgeblendet, ebenso die Themen der Aufgabe.
 
 - **Alt+H**: ein Hinweis, das Feld der zu ziehenden Figur in Blau; die Aufgabe zählt dann als verfehlt.
 - **Leertaste**: „Ich weiß es nicht“; die Lösung wird gezeigt, und die Aufgabe zählt als verfehlt.
 - **Esc**: anhalten; was beantwortet wurde, bleibt erhalten.
 
-Richtig: die Lösung in Zügen, die Änderung deiner Wertung und die Themen der Aufgabe; *Weiter* kommt mit Enter oder von
+Richtig: die Lösung in Zügen, die Änderung Ihrer Wertung und die Themen der Aufgabe; *Weiter* kommt mit Enter oder von
 selbst nach einer Sekunde (die Einstellung des Trainings der Repertoires); *Hier analysieren* (Alt+A) startet die Engine
 auf der Stellung; *Die Partie auf lichess.org* öffnet die Partie, aus der die Aufgabe stammt. Jeder Zug, der mattsetzt,
-ist richtig, wie auf Lichess. Falsch: dein Zug in Orange und der erste Zug der Lösung als grüner Pfeil; *Noch einmal*
+ist richtig, wie auf Lichess. Falsch: Ihr Zug in Orange und der erste Zug der Lösung als grüner Pfeil; *Noch einmal*
 (Enter) spielt sie erneut, ohne erneut zu zählen; *Die Lösung Zug für Zug* (→) spielt sie Zug für Zug; *Weiter* geht
 weiter.
 
-Am Ende: die im ersten Versuch gelösten Aufgaben, die verfehlten, die Änderung deiner Wertung und die verfehlten
-Aufgaben (ein Klick zeigt die Stellung mit der Lösung); *Die 3 jetzt wiederholen* (so viele wie verfehlt) fragt sie
-erneut ab, ohne zu zählen, *Zurück zur Seite Training* verlässt die Serie.
+Am Ende: die im ersten Versuch gelösten Aufgaben, die verfehlten, die Änderung Ihrer Wertung und die verfehlten Aufgaben
+(ein Klick zeigt die Stellung mit der Lösung); *Die 3 jetzt wiederholen* (so viele wie verfehlt) fragt sie erneut ab,
+ohne zu zählen, *Zurück zur Seite Training* verlässt die Serie.
 
-**Deine Wertung** ist die eigene von RookStudio, mit Glicko-2 berechnet, wie Lichess seine Aufgabenwertungen berechnet:
-Eine im ersten Versuch ohne Hinweis gelöste Aufgabe ist gegen die Wertung der Aufgabe gewonnen. Sie beginnt bei deiner
-Lichess-Aufgabenwertung, wenn dein Konto verknüpft ist, sonst bei 1500, und bewegt sich schnell, solange sie neu ist;
-Ergebnisse von Offline-Aufgaben können nicht an Lichess zurückgehen. *Deine Aufgaben*, die letzte Karte des Teils
-Aufgaben, zeigt, wie du über einen Zeitraum abschneidest (siehe [Deine Aufgaben](#deine-aufgaben)).
+**Ihre Wertung** ist die eigene von RookStudio, mit Glicko-2 berechnet, wie Lichess seine Aufgabenwertungen berechnet:
+Eine im ersten Versuch ohne Hinweis gelöste Aufgabe ist gegen die Wertung der Aufgabe gewonnen. Sie beginnt bei Ihrer
+Lichess-Aufgabenwertung, wenn Ihr Konto verknüpft ist, sonst bei 1500, und bewegt sich schnell, solange sie neu ist;
+Ergebnisse von Offline-Aufgaben können nicht an Lichess zurückgehen. *Ihre Aufgaben*, die letzte Karte des Teils
+Aufgaben, zeigt, wie Sie über einen Zeitraum abschneiden (siehe [Ihre Aufgaben](#ihre-aufgaben)).
 
 Eine verfehlte Aufgabe wird zu einer Karte der Wiederholung des Tages: Sie kommt morgen wieder, dann in größeren
-Abständen, je öfter du sie löst; erneut verfehlt, später in derselben Serie, dann am nächsten Tag. All das wird im
+Abständen, je öfter Sie sie lösen; erneut verfehlt, später in derselben Serie, dann am nächsten Tag. All das wird im
 Ordner `puzzles` des Profils aufbewahrt (`rating.json`, `results.jsonl` mit einer Zeile pro Aufgabe, `review.json`), die
 Datenbank in `lichess-puzzles`.
 
 ### Lichess-Aufgaben online
 <!-- en: lichess-puzzles-online 51fd9d60 -->
 
-*Online* gibt Aufgaben von deinem Lichess-Konto: Aufgaben, die du nie gesehen hast, auf deiner Lichess-Wertung, deren
-Ergebnisse an Lichess zurückgehen. Es braucht dein verknüpftes Konto (siehe [Dein Konto
-verknüpfen](#dein-konto-verknüpfen)); beim ersten Mal verlangt Lichess zwei weitere Berechtigungen, *puzzle:read* und
-*puzzle:write*: *Auf Lichess erlauben…* öffnet seine Seite, dein Konto bleibt währenddessen verknüpft, und das Token,
-das sie ersetzt, wird widerrufen.
+*Online* gibt Aufgaben von Ihrem Lichess-Konto: Aufgaben, die Sie nie gesehen haben, auf Ihrer Lichess-Wertung, deren
+Ergebnisse an Lichess zurückgehen. Es braucht Ihr verknüpftes Konto (siehe [Ihr Konto
+verknüpfen](#ihr-konto-verknüpfen)); beim ersten Mal verlangt Lichess zwei weitere Berechtigungen, *puzzle:read* und
+*puzzle:write*: *Auf Lichess erlauben…* öffnet seine Seite, Ihr Konto bleibt währenddessen verknüpft, und das Token, das
+sie ersetzt, wird widerrufen.
 
 *Ein Paket holen · 50 Aufgaben* fragt Lichess nach fünfzig Aufgaben zum gewählten Thema und in der gewählten
-Schwierigkeit. Das Paket wird auf deiner Festplatte aufbewahrt: Es wird auch offline gelöst, in beliebig vielen Serien
+Schwierigkeit. Das Paket wird auf Ihrer Festplatte aufbewahrt: Es wird auch offline gelöst, in beliebig vielen Serien
 (*Fortsetzen · noch N*). *Gewertet* oder *Ungewertet, zum Ausprobieren* wird mit jeder Antwort gesendet. Am Ende des
-Pakets gehen seine Antworten in einer Anfrage an Lichess, die das nächste Paket bringt; dann bewegt sich deine
+Pakets gehen seine Antworten in einer Anfrage an Lichess, die das nächste Paket bringt; dann bewegt sich Ihre
 Lichess-Wertung, und die Seite sagt, wann die letzten Antworten angenommen wurden. Lichess bittet Programme, seine
 Sammlung nicht über diese Anfragen herunterzuladen: Dafür gibt es die Datenbank.
 
@@ -2640,36 +2634,36 @@ Netz weg, eine Minute später erneut gesendet; das Token abgelehnt, gesendet, so
 *Jetzt erneut versuchen* wartet nicht. Was den Computer verlässt: die Anfrage nach dem Paket (sein Thema oder seine
 Eröffnung, seine Schwierigkeit), dann die ID jeder Aufgabe mit richtig oder falsch, gewertet oder nicht.
 
-### Deine Aufgaben
+### Ihre Aufgaben
 <!-- en: your-puzzles ccf626dc -->
 
-Die letzte Karte des Teils Aufgaben zeigt, wie du bei Aufgaben abschneidest, aus deinen im Profil gespeicherten
-Antworten, auf deinem Rechner berechnet: Nichts verlässt ihn.
+Die letzte Karte des Teils Aufgaben zeigt, wie Sie bei Aufgaben abschneiden, aus Ihren im Profil gespeicherten
+Antworten, auf Ihrem Rechner berechnet: Nichts verlässt ihn.
 
 - **Der Zeitraum**: *Heute* (seit 4 Uhr morgens, wenn der Trainingstag beginnt), *7 Tage*, *30 Tage*, *90 Tage* oder
-  *Gesamt*; zuerst 30 Tage, deine Wahl bleibt gespeichert.
+  *Gesamt*; zuerst 30 Tage, Ihre Wahl bleibt gespeichert.
 - **Die Zahlen**: die gespielten Aufgaben; der Anteil im ersten Versuch richtig; die Performance, die Wertung, bei der
-  diese Antworten gegen die Wertungen der Aufgaben zu erwarten waren, wie eine Turnier-Performance, gegenüber deiner
+  diese Antworten gegen die Wertungen der Aufgaben zu erwarten waren, wie eine Turnier-Performance, gegenüber Ihrer
   Wertung angegeben (keine unter 5 Aufgaben; alles richtig oder alles falsch: 400 über der schwersten oder unter der
-  leichtesten); deine Wertung, ihre Änderung und ihre Kurve über den Zeitraum; die Aufgaben der Wiederholung des Tages,
+  leichtesten); Ihre Wertung, ihre Änderung und ihre Kurve über den Zeitraum; die Aufgaben der Wiederholung des Tages,
   die ein Klick öffnet.
-- **Zu üben, Stärken**: die Themen mit 5 oder mehr Aufgaben im Zeitraum, nach ihrer Performance geordnet. Unter deiner
-  Wertung, die niedrigste zuerst, sind sie zu üben; darüber, die höchste zuerst, deine Stärken; je fünf. Jeder Balken
-  reicht von deiner Wertung, der Mittellinie, bis zur Performance des Themas, 300 Punkte an seinen Enden. Themen, die
+- **Zu üben, Stärken**: die Themen mit 5 oder mehr Aufgaben im Zeitraum, nach ihrer Performance geordnet. Unter Ihrer
+  Wertung, die niedrigste zuerst, sind sie zu üben; darüber, die höchste zuerst, Ihre Stärken; je fünf. Jeder Balken
+  reicht von Ihrer Wertung, der Mittellinie, bis zur Performance des Themas, 300 Punkte an seinen Enden. Themen, die
   Länge, Bewertung oder Herkunft einer Aufgabe angeben (*Kurze Aufgabe*, *Vernichtend*, *Meisterpartien*…), werden nicht
-  geordnet. Ein Klick auf ein Thema wählt es im Block darüber für deine nächste Serie, Schwierigkeit und Art bleiben;
+  geordnet. Ein Klick auf ein Thema wählt es im Block darüber für Ihre nächste Serie, Schwierigkeit und Art bleiben;
   Enter startet sie. *Nach Eröffnung* ordnet die Eröffnungsfamilien ebenso; eine nach dem 20. Zug genommene Aufgabe hat
   keine.
 - **Alle Themen**: jedes Thema des Zeitraums in einer Tabelle, sortiert durch einen Klick auf eine Spalte; grau jene mit
   weniger als 5 Aufgaben.
 - **Die Aufgaben des Zeitraums**: die neuesten zuerst, auf Wunsch *Nur verfehlte*, 50 auf einmal. Ein Klick auf eine
-  zeigt ihre Stellung, deinen Zug in Orange, wenn du sie verfehlt hast, die Lösung in Grün. *Noch einmal spielen, ohne
-  zu zählen* (Enter auf der gezeigten Zeile) stellt sie auf dem Brett, deine Wertung und diese Zahlen bleiben, wie sie
+  zeigt ihre Stellung, Ihren Zug in Orange, wenn Sie sie verfehlt haben, die Lösung in Grün. *Noch einmal spielen, ohne
+  zu zählen* (Enter auf der gezeigten Zeile) stellt sie auf dem Brett, Ihre Wertung und diese Zahlen bleiben, wie sie
   sind; *Hier analysieren* öffnet sie auf dem Brett mit der Engine; *Die Partie auf lichess.org* öffnet die Partie, aus
   der sie stammt.
 
 Was zählt: die Aufgaben einer Offline-Serie und der hier gelösten Lichess-Pakete, im ersten Versuch ohne Hinweis
-richtig, so wie deine Wertung sie zählt. Die Wiederholung des Tages stellt schon gesehene Aufgaben, und Rennen,
+richtig, so wie Ihre Wertung sie zählt. Die Wiederholung des Tages stellt schon gesehene Aufgaben, und Rennen,
 Woodpecker-Zyklen und Sammlungen haben eigene Zahlen: Keines davon ist in dieser Karte.
 
 Jede Antwort behält jetzt ihre Aufgabe (ihre Stellung, ihre Züge, ihre Eröffnung). Die früher gespeicherten, die keine
@@ -2678,14 +2672,14 @@ der Aufgaben des Zeitraums): Eine Zeile zeigt den Fortschritt, *Abbrechen* hält
 Festplatte bleiben sie ohne Eröffnung und Stellung. Was gefunden wurde, wird in der Datei `puzzles/past.json` des
 Profils gespeichert.
 
-*Dein Dashboard auf lichess.org* öffnet, wenn dein Konto verknüpft ist, die eigene Seite von Lichess in deinem Browser,
-für die dort gelösten Aufgaben; RookStudio sendet nichts. In Strg+K zeigt *Aufgaben: deine Zahlen* die Karte, und
-*Aufgaben: dein schwächstes Thema* startet eine Serie des Themas, das am weitesten unter deiner Wertung liegt.
+*Ihr Dashboard auf lichess.org* öffnet, wenn Ihr Konto verknüpft ist, die eigene Seite von Lichess in Ihrem Browser, für
+die dort gelösten Aufgaben; RookStudio sendet nichts. In Strg+K zeigt *Aufgaben: Ihre Zahlen* die Karte, und *Aufgaben:
+Ihr schwächstes Thema* startet eine Serie des Themas, das am weitesten unter Ihrer Wertung liegt.
 
 ### Rennen
 <!-- en: races 5ed5a248 -->
 
-*Wie* im Teil Aufgaben gibt neben *Eine Serie* drei Rennen, auf der Offline-Datenbank oder auf einer Sammlung. Deine
+*Wie* im Teil Aufgaben gibt neben *Eine Serie* drei Rennen, auf der Offline-Datenbank oder auf einer Sammlung. Ihre
 Wertung bleibt, wie sie ist: Tempo ist nicht Stärke.
 
 - **Gegen die Uhr**: 3 oder 5 Minuten; fünf richtige in Folge bringen 5 Sekunden, ein Fehler kostet 10, und die nächste
@@ -2695,20 +2689,20 @@ Wertung bleibt, wie sie ist: Tempo ist nicht Stärke.
 - **Drei Fehler**: Der dritte Fehler beendet es, ohne Uhr oder mit 3 oder 5 Minuten. Anderswo: Survival von Puzzle
   Rush.
 
-Die Aufgaben werden eine nach der anderen schwerer: die erste 400 Punkte unter deiner Wertung, dann jede 30 höher, nie
+Die Aufgaben werden eine nach der anderen schwerer: die erste 400 Punkte unter Ihrer Wertung, dann jede 30 höher, nie
 zweimal dieselbe in einem Rennen, die im vergangenen Monat gesehenen zuletzt. Ein Rennen läuft auf der Seite Brett: Die
-nächste Aufgabe kommt sofort, ohne Hinweis und ohne *Ich weiß es nicht*, die Engine, der Baum und deine Notizen
-schweigen bis zum Ende; zweimal Esc hält es an (nach dem ersten läuft die Uhr weiter). Am Ende: deine Punktzahl gegen
-den Rekord des Modus, der Uhr und des Themas (die von heute und dieser Woche daneben), die verfehlten Aufgaben, die
-schwerste gelöste, die Zeit pro Aufgabe und jede Aufgabe der Reihe nach (ein Klick zeigt ihre Stellung und ihre
-Lösung); *Noch eins* (Enter), *Die 4 jetzt wiederholen*, *Zurück zur Seite Training*. Eine verfehlte Aufgabe kommt in
-die Wiederholung des Tages; die vom Ende der Zeit abgeschnittene nicht. Strg+K hat *Rennen: gegen die Uhr, 3 min* und
-die anderen. Die Rennen werden in der Datei `puzzles/races.jsonl` des Profils aufbewahrt.
+nächste Aufgabe kommt sofort, ohne Hinweis und ohne *Ich weiß es nicht*, die Engine, der Baum und Ihre Notizen schweigen
+bis zum Ende; zweimal Esc hält es an (nach dem ersten läuft die Uhr weiter). Am Ende: Ihre Punktzahl gegen den Rekord
+des Modus, der Uhr und des Themas (die von heute und dieser Woche daneben), die verfehlten Aufgaben, die schwerste
+gelöste, die Zeit pro Aufgabe und jede Aufgabe der Reihe nach (ein Klick zeigt ihre Stellung und ihre Lösung); *Noch
+eins* (Enter), *Die 4 jetzt wiederholen*, *Zurück zur Seite Training*. Eine verfehlte Aufgabe kommt in die Wiederholung
+des Tages; die vom Ende der Zeit abgeschnittene nicht. Strg+K hat *Rennen: gegen die Uhr, 3 min* und die anderen. Die
+Rennen werden in der Datei `puzzles/races.jsonl` des Profils aufbewahrt.
 
 ### Übungssammlungen
 <!-- en: collections-of-exercises a77c875d -->
 
-Der Teil **Sammlungen** bewahrt deine eigenen Übungen auf. *Übungen importieren…* (Strg+O, eine auf die Seite Training
+Der Teil **Sammlungen** bewahrt Ihre eigenen Übungen auf. *Übungen importieren…* (Strg+O, eine auf die Seite Training
 gezogene Datei oder Strg+K *Übungen importieren…*) liest eine Datei im Hintergrund, mit *Abbrechen*:
 
 - EPD: die Stellung und bm (der zu findende Zug, oder mehrere) oder am (der zu vermeidende Zug); id und c0 geben den
@@ -2718,70 +2712,68 @@ gezogene Datei oder Strg+K *Übungen importieren…*) liest eine Datei im Hinter
 - eine FEN-Liste (.txt, eine pro Zeile): keine Lösung, die Engine urteilt.
 
 Bevor etwas aufbewahrt wird, sagt der Import, was er gelesen hat, und die Zeilen, die er ausgelassen hat, mit ihrer
-Nummer und dem Grund (ein illegales bm, ein fehlender König): Korrigiere sie in der Datei und importiere sie erneut,
-dann kommen nur die neuen Stellungen hinzu. *Verfehlte kommen in die Wiederholung* schickt die verfehlten Übungen in die
-Wiederholung des Tages; es ist anfangs nicht angehakt, passend für eine Testsuite. Die Liste gibt die Übungen,
-Ergebnisse und Karten jeder Sammlung; ihr Menü ⋯ löst sie, benennt sie um (F2), exportiert sie als EPD oder PGN, setzt
-ihre Ergebnisse zurück oder löscht sie (Entf): Eine Leiste sagt, was verschwindet, und Strg+Z holt es zurück.
+Nummer und dem Grund (ein illegales bm, ein fehlender König): Korrigieren Sie sie in der Datei und importieren Sie sie
+erneut, dann kommen nur die neuen Stellungen hinzu. *Verfehlte kommen in die Wiederholung* schickt die verfehlten
+Übungen in die Wiederholung des Tages; es ist anfangs nicht angehakt, passend für eine Testsuite. Die Liste gibt die
+Übungen, Ergebnisse und Karten jeder Sammlung; ihr Menü ⋯ löst sie, benennt sie um (F2), exportiert sie als EPD oder
+PGN, setzt ihre Ergebnisse zurück oder löscht sie (Entf): Eine Leiste sagt, was verschwindet, und Strg+Z holt es zurück.
 
-Eine Sammlung wird im Teil Aufgaben gelöst: *Woher* *Eine Sammlung*, dann *Wie*: eine Serie von 20 in ihrer
-Reihenfolge, ab dort, wo sie aufhörte, oder ein Rennen, ihre Übungen gemischt. Eine niedergeschriebene Lösung
-entscheidet; ohne sie, und bei am, urteilt die Analyse-Engine: 2 Sekunden auf der Stellung, 2 nach deinem Zug, richtig
-innerhalb von 0,3 Bauern vom besten (0,5 bei am), wie bei deinen Fehlern. Ein Rennen mit Uhr lässt die Übungen aus,
-die die Engine beurteilt. Sammlungen lassen deine Wertung in Ruhe. Sie werden im Ordner `puzzles/collections` des
-Profils aufbewahrt.
+Eine Sammlung wird im Teil Aufgaben gelöst: *Woher* *Eine Sammlung*, dann *Wie*: eine Serie von 20 in ihrer Reihenfolge,
+ab dort, wo sie aufhörte, oder ein Rennen, ihre Übungen gemischt. Eine niedergeschriebene Lösung entscheidet; ohne sie,
+und bei am, urteilt die Analyse-Engine: 2 Sekunden auf der Stellung, 2 nach Ihrem Zug, richtig innerhalb von 0,3 Bauern
+vom besten (0,5 bei am), wie bei Ihren Fehlern. Ein Rennen mit Uhr lässt die Übungen aus, die die Engine beurteilt.
+Sammlungen lassen Ihre Wertung in Ruhe. Aufbewahrt werden sie im Ordner `puzzles/collections` des Profils.
 
 ### Woodpecker
 <!-- en: woodpecker f6b26853 -->
 
 *Wie* *Woodpecker* löst einen festen Satz in Zyklen, jeder mit der halben Zeit des vorigen als Ziel (die Methode von
 Axel Smith und Hans Tikkanen, *The Woodpecker Method*). *Ein neuer Satz…* stellt ihn einmal zusammen: Aufgaben der
-Datenbank nach Themen, Wertungen (vorgeschlagen: deine Wertung minus 200 bis plus 100) und Größe (50 bis 500,
-vorgeschlagen 100), nie gesehene zuerst; oder eine Sammlung, ganz oder ihre ersten Übungen. Es ist immer nur ein Satz
-in Arbeit.
+Datenbank nach Themen, Wertungen (vorgeschlagen: Ihre Wertung minus 200 bis plus 100) und Größe (50 bis 500,
+vorgeschlagen 100), nie gesehene zuerst; oder eine Sammlung, ganz oder ihre ersten Übungen. Es ist immer nur ein Satz in
+Arbeit.
 
 Der erste Zyklus hat kein Ziel: Er misst. Jeder Zyklus mischt die Reihenfolge; seine Uhr zählt die Zeit für die
 Aufgaben, nicht die Pausen: Esc pausiert ihn, und die Zeile der Startseite oder der Teil Aufgaben setzt ihn dort fort,
 wo er aufhörte. Eine verfehlte Aufgabe zeigt ihre Lösung und kommt im nächsten Zyklus wieder; sie kommt nicht in die
 Wiederholung des Tages. Am Ende eines Zyklus: die Zeiten und richtigen Antworten der Zyklen und das nächste Ziel (die
-Hälfte des letzten, nie unter 10 Sekunden pro Aufgabe) nach zwei Tagen Pause, vorgeschlagen und nie vorgeschrieben;
-die Startseite sagt, wann der nächste Zyklus bereit ist. Ein Zyklus, der sein Ziel mit 95 % richtig hält, schließt den
-Satz ab. Die Sätze warten mit ihren Zyklen im Teil Sammlungen: *Fortsetzen*, *Neu starten* (ein neuer Zyklus 1),
-*Löschen…* (Strg+Z holt ihn zurück). Deine Wertung bleibt, wie sie ist. Die Sätze werden im Ordner
-`puzzles/woodpecker` des Profils aufbewahrt.
+Hälfte des letzten, nie unter 10 Sekunden pro Aufgabe) nach zwei Tagen Pause, vorgeschlagen und nie vorgeschrieben; die
+Startseite sagt, wann der nächste Zyklus bereit ist. Ein Zyklus, der sein Ziel mit 95 % richtig hält, schließt den Satz
+ab. Die Sätze warten mit ihren Zyklen im Teil Sammlungen: *Fortsetzen*, *Neu starten* (ein neuer Zyklus 1), *Löschen…*
+(Strg+Z holt ihn zurück). Ihre Wertung bleibt, wie sie ist. Die Sätze werden im Ordner `puzzles/woodpecker` des Profils
+aufbewahrt.
 
-### Deine Fehler als Übungen
+### Ihre Fehler als Übungen
 <!-- en: your-mistakes-as-exercises b0e75f68 -->
 
-Die Fehler deiner eigenen Partien kommen als Übungen zurück: die Stellung vor deinem Zug, um Besseres zu finden. Deine
-Partien sind die, in denen du unter einem deiner Namen spielst (siehe [Deine Namen](#deine-namen)), in deinen
-Datenbanken. Jede von ihnen, die eine Auswertung hat (siehe [Die Auswertung einer
-Partie](#die-auswertung-einer-partie)), liefert die Züge deiner Seite, die die Auswertung mit **?** und **??** markiert
-hat, wo ein besserer Zug klar ist: Die Auswertung hat die Stellung tief genug durchsucht, um ihren besten Zug zu nennen
-(mindestens ihr dritter Durchgang), und die Partie war nicht ohnehin entschieden (der beste Zug der Auswertung hält dich
-in der Partie; dein Zug hat keinen Gewinn gehalten). Ungenauigkeiten (?!) werden ausgelassen: Sie haben selten eine
-einzige gute Antwort.
+Die Fehler Ihrer eigenen Partien kommen als Übungen zurück: die Stellung vor Ihrem Zug, um Besseres zu finden. Ihre
+Partien sind die, in denen Sie unter einem Ihrer Namen spielen (siehe [Ihre Namen](#ihre-namen)), in Ihren Datenbanken.
+Jede von ihnen, die eine Auswertung hat (siehe [Die Auswertung einer Partie](#die-auswertung-einer-partie)), liefert die
+Züge Ihrer Seite, die die Auswertung mit **?** und **??** markiert hat, wo ein besserer Zug klar ist: Die Auswertung hat
+die Stellung tief genug durchsucht, um ihren besten Zug zu nennen (mindestens ihr dritter Durchgang), und die Partie war
+nicht ohnehin entschieden (der beste Zug der Auswertung hält Sie in der Partie; Ihr Zug hat keinen Gewinn gehalten).
+Ungenauigkeiten (?!) werden ausgelassen: Diese haben selten eine einzige gute Antwort.
 
 Der Teil **Meine Fehler** zählt die Übungen und die Partien, aus denen sie stammen, die heute fälligen, die neuen und
-die, die du kannst, später fällig. Ihre Arten stammen aus *Woran zu arbeiten ist* jeder Auswertung: Gabeln, hängen
+die, die Sie können, später fällig. Die Arten stammen aus *Woran zu arbeiten ist* jeder Auswertung: Gabeln, hängen
 gelassene Figuren, Turmendspiele…; ein Chip für jede beschränkt die Liste und die Sitzung auf diese Art, *Alle Arten*
-nimmt sie alle. Die Liste nennt für jede Übung die Partie, wo und wann sie gespielt wurde, deinen Zug und den der
+nimmt sie alle. Die Liste nennt für jede Übung die Partie, wo und wann sie gespielt wurde, Ihren Zug und den der
 Auswertung und wann sie wiederkommt. *Start · N Übungen* (Enter) fragt die fälligen ab, dann die neuen von heute (so
 viele pro Tag wie die neuen Stellungen der Repertoires).
 
-Deine letzten Partien ohne Auswertung werden unter der Liste genannt: *Auswerten · im Hintergrund* wertet sie
+Ihre letzten Partien ohne Auswertung werden unter der Liste genannt: *Auswerten · im Hintergrund* wertet sie
 nacheinander aus, so wie die Seite Brett eine Partie auswertet (ihre Engine, ihre Einstellungen, die neben einem Turnier
 übrig gelassenen Prozesse), jede Auswertung mit ihrer Partie aufbewahrt; ihre Übungen kommen Partie für Partie. Der
 Fortschritt, die verbleibende Zeit und *Abbrechen* erscheinen währenddessen; die Auswertungen warten, solange die Seite
 Brett analysiert.
 
 **Eine Übung** nimmt die Seite Brett ein, deren Spalte zu der der Übung wird, wie beim Training der Repertoires: die
-Partie bis zur Stellung, von deiner Seite aus, der letzte Zug des Gegners in Hellgrün; unter dem Brett, wann sie
-gespielt wurde und was du damals gespielt hast. Spiele deinen Zug auf dem Brett oder tippe ihn ein. Der beste Zug der
+Partie bis zur Stellung, von Ihrer Seite aus, der letzte Zug des Gegners in Hellgrün; unter dem Brett, wann sie gespielt
+wurde und was Sie damals gespielt haben. Spielen Sie Ihren Zug auf dem Brett oder tippen Sie ihn ein. Der beste Zug der
 Auswertung ist sofort richtig; jeder andere Zug wird von der Engine der Auswertung mit den Einstellungen der Auswertung
 durchsucht (ein Thread, ihre Knotenzahl, ab einer leeren Tabelle), und er ist richtig, wenn er höchstens 0,3 Bauern
 gegenüber dem besten der Auswertung verliert oder einen Gewinn hält, den die Auswertung nicht markieren würde. Die
-Engine, der Baum und deine Notizen sind während der Frage ausgeblendet.
+Engine, der Baum und Ihre Notizen sind während der Frage ausgeblendet.
 
 - **Alt+H**: ein Hinweis, das Feld der zu ziehenden Figur in Blau.
 - **Leertaste**: „Ich weiß es nicht“; der Zug der Auswertung wird gezeigt.
@@ -2789,53 +2781,52 @@ Engine, der Baum und deine Notizen sind während der Frage ausgeblendet.
 
 Jede Antwort wird von selbst bewertet, wie eine Stellung eines Repertoires: im ersten Versuch richtig, *gut*; richtig
 nach einem Hinweis oder nach mehr als 20 Sekunden, *schwer*; falsch, *noch einmal*. Richtig: die Variante der Auswertung
-und die deiner Partie, was die Auswertung über deinen Zug sagte und wann die Übung wiederkommt; *Die Partie bei diesem
-Zug öffnen* öffnet sie auf der Seite Brett. Falsch: dein Zug in Orange, der Zug der Auswertung als grüner Pfeil und was
-die Engine nach deinem fand; *Noch einmal* (Enter) spielt sie erneut, ohne erneut zu zählen; eine verfehlte Übung kommt
-ein paar Übungen später wieder, dann am nächsten Tag.
+und die Ihrer Partie, was die Auswertung über Ihren Zug sagte und wann die Übung wiederkommt; *Die Partie bei diesem Zug
+öffnen* öffnet sie auf der Seite Brett. Falsch: Ihr Zug in Orange, der Zug der Auswertung als grüner Pfeil und was die
+Engine nach Ihrem fand; *Noch einmal* (Enter) spielt sie erneut, ohne erneut zu zählen; eine verfehlte Übung kommt ein
+paar Übungen später wieder, dann am nächsten Tag.
 
 Die fälligen Übungen zählen zur Wiederholung des Tages (siehe [Die Wiederholung des
 Tages](#die-wiederholung-des-tages)), *Nur meine Fehler* wiederholt sie allein; Strg+K hat *Meine Fehler wiederholen*
-und *Übungen aus meinen Fehlern*. Eine Stellung, die dein Repertoire trainiert, wird hier nicht übernommen: Sie wird auf
+und *Übungen aus meinen Fehlern*. Eine Stellung, die Ihr Repertoire trainiert, wird hier nicht übernommen: Sie wird auf
 der Seite Eröffnungen trainiert. Eine aus ihrer Datenbank entfernte Partie nimmt ihre Übungen mit. Die Übungen und ihre
 Karten werden im Ordner `mistakes` des Profils aufbewahrt (`exercises.json` und `answers.jsonl`, eine Zeile pro
-Antwort); deine Partien ändern sich nicht, und nichts verlässt den Computer. Was deine Partien sagen, ordnet auch die
-Themen der Aufgaben: Die Arten deiner Fehler des letzten Monats kommen unter ihnen zuerst, unter den Chips genannt.
+Antwort); Ihre Partien ändern sich nicht, und nichts verlässt den Computer. Was Ihre Partien sagen, ordnet auch die
+Themen der Aufgaben: Die Arten Ihrer Fehler des letzten Monats kommen unter ihnen zuerst, unter den Chips genannt.
 
-### Deine Namen
+### Ihre Namen
 <!-- en: your-names 4a0ddfdd -->
 
-*Einstellungen › Deine Namen* (oder der Teil *Meine Fehler*, solange es keinen Namen gibt) listet die Namen auf, unter
-denen du spielst, so wie deine Datenbanken sie schreiben: Eine Partie, in der einer von ihnen spielt, ist deine. Ein
-Name passt über seine ganzen Wörter, Groß- und Kleinschreibung und Akzente außer Acht gelassen: *Tester* ist *Tester,
-Sam* und *TESTER, S.*, *Sam Tester* ist *Tester, Sam*, aber *Test* ist niemand. Der Name deines verknüpften
-Lichess-Kontos zählt von selbst. Klicke auf einen Namen, um ihn zu entfernen: Die Übungen seiner Partien gehen, aber
-ihre Karten bleiben erhalten und kommen mit ihnen zurück, wenn du den Namen wieder hinzufügst.
+*Einstellungen › Ihre Namen* (oder der Teil *Meine Fehler*, solange es keinen Namen gibt) listet die Namen auf, unter
+denen Sie spielen, so wie Ihre Datenbanken sie schreiben: Eine Partie, in der einer von ihnen spielt, ist Ihre. Ein Name
+passt über seine ganzen Wörter, Groß- und Kleinschreibung und Akzente außer Acht gelassen: *Tester* ist *Tester, Sam*
+und *TESTER, S.*, *Sam Tester* ist *Tester, Sam*, aber *Test* ist niemand. Der Name Ihres verknüpften Lichess-Kontos
+zählt von selbst. Klicken Sie auf einen Namen, um ihn zu entfernen: Die Übungen seiner Partien gehen, aber ihre Karten
+bleiben erhalten und kommen mit ihnen zurück, wenn Sie den Namen wieder hinzufügen.
 
 ### Züge erraten
 <!-- en: guessing-the-moves e004de63 -->
 
-**Züge erraten** spielt eine Partie deiner Datenbanken von einer Seite aus nach: Bei jedem ihrer Züge errätst du den
+**Züge erraten** spielt eine Partie Ihrer Datenbanken von einer Seite aus nach: Bei jedem ihrer Züge erraten Sie den
 gespielten. Die Engine bewertet jeden Tipp gegen den Zug der Partie: *wie in der Partie* 3 Punkte; laut Engine *gleich
 gut* (höchstens 0,2 Bauern schlechter, oder besser) 2; *spielbar* (höchstens 0,5 Bauern schlechter) 1; sonst keinen. Es
-ist die Analyse-Engine, mit einem Thread, eine Sekunde pro Zug; der Zug der Partie wird durchsucht, während du
-nachdenkst.
+ist die Analyse-Engine, mit einem Thread, eine Sekunde pro Zug; der Zug der Partie wird durchsucht, während Sie
+nachdenken.
 
 *Eine zufällige Partie* zieht eine aus der gewählten Datenbank, über einen Filter: den Schnellfilter der Partieliste
-(Spieler, Veranstaltung, ein ECO-Code, ein Jahr) und die Elo der Spieler. Wähle deine Seite, dann *Start · eine
+(Spieler, Veranstaltung, ein ECO-Code, ein Jahr) und die Elo der Spieler. Wählen Sie Ihre Seite, dann *Start · eine
 zufällige Partie* (Enter). Mit *Die Theoriezüge laufen von selbst durch* (für das nächste Mal gespeichert) beginnt das
-Raten dort, wo die Partie die Züge verlässt, die viele Partien deiner Datenbanken gespielt haben (ihr Eröffnungsbaum).
+Raten dort, wo die Partie die Züge verlässt, die viele Partien Ihrer Datenbanken gespielt haben (ihr Eröffnungsbaum).
 *Die Partie der Seite Brett* lässt die gezeigte Partie ab ihrer Stellung erraten, für die Seite am Zug: Strg+K *Züge
 erraten* auf der Seite Brett.
 
 Die Partie nimmt die Seite Brett ein, deren Spalte zu der des Ratens wird; die Partie wird nicht verändert, und ihre
-späteren Züge werden nicht gezeigt. Nach jedem Tipp: dein Zug als blauer Pfeil, der der Partie als grüner, die Punkte
-und beide Bewertungen; die Partie geht nach einem Moment von selbst weiter (sofort mit Enter), die Antwort des Gegners
-wird gespielt, und der nächste Zug gehört dir. Darunter: jeder Tipp mit seinen Punkten und der bisherige Stand. Am Ende:
-deine Punkte, wie viele Tipps der Zug der Partie waren, die im Schnitt pro Zug verlorenen Bauern und die Züge, die dich
-am meisten gekostet haben (ein Klick zeigt ihre Stellung); die ganze Partie steht auf dem Brett, ← und → gehen durch
-sie. Jede geratene Partie wird im Ordner `guess` des Profils aufbewahrt; die Seite Training zeigt die Punkte der
-letzten.
+späteren Züge werden nicht gezeigt. Nach jedem Tipp: Ihr Zug als blauer Pfeil, der der Partie als grüner, die Punkte und
+beide Bewertungen; die Partie geht nach einem Moment von selbst weiter (sofort mit Enter), die Antwort des Gegners wird
+gespielt, und der nächste Zug gehört Ihnen. Darunter: jeder Tipp mit seinen Punkten und der bisherige Stand. Am Ende:
+Ihre Punkte, wie viele Tipps der Zug der Partie waren, die im Schnitt pro Zug verlorenen Bauern und die Züge, die Sie am
+meisten gekostet haben (ein Klick zeigt ihre Stellung); die ganze Partie steht auf dem Brett, ← und → gehen durch sie.
+Jede geratene Partie wird im Ordner `guess` des Profils aufbewahrt; die Seite Training zeigt die Punkte der letzten.
 
 ### Endspiele gegen die Tablebases
 <!-- en: endgames-against-the-tables 6ded57cf -->
@@ -2844,59 +2835,59 @@ Der Teil **Endspiele** ist ein Katalog von Endspielen zum Gewinnen oder Halten, 
 in vier Gruppen. *Elementare Mattführungen*: die Dame, der Turm, die zwei Läufer, Läufer und Springer. *Bauern*: die
 Opposition, die Quadratregel, der entfernte Freibauer, das Réti-Manöver. *Türme*: Lucena, Philidor, Vancura, Turm gegen
 Bauer, Turm und zwei Bauern gegen Turm. *Figuren und Dame*: Dame gegen Turm, Dame gegen Bauer, der falsche Läufer, Turm
-gegen Läufer, Läufer gegen Springer. Jedes sagt, was es verlangt (*Matt*, *Gewinn* oder *Remis halten*) und wo du
-stehst: *zu tun*, *geschafft*, bei einem Matt *geschafft in 9 (die Tablebases: 7)*, *erneut zu tun* nach einem Fehler.
+gegen Läufer, Läufer gegen Springer. Jedes sagt, was es verlangt (*Matt*, *Gewinn* oder *Remis halten*) und wo Sie
+stehen: *zu tun*, *geschafft*, bei einem Matt *geschafft in 9 (die Tablebases: 7)*, *erneut zu tun* nach einem Fehler.
 Eines, das die verfügbaren Tablebases nicht beantworten können, ist ausgegraut, seine Steine genannt (siehe [Tablebases
 für die Endspiele](#tablebases-für-die-endspiele)); steht die Maus darüber, erscheint die Idee, die es gewinnt oder
 hält. Ein Klick spielt es; danach wählen ↑ und ↓ ein anderes, und Enter spielt es. Strg+K hat *Endspiel: Lucena* und die
 anderen.
 
 **Ein Endspiel** nimmt die Seite Brett ein, deren Spalte zu der des Endspiels wird, wie bei den Aufgaben; die Partie auf
-dem Brett wartet unter den letzten Partien. Du spielst von deiner Seite aus; die Tablebases beantworten jeden Zug mit
+dem Brett wartet unter den letzten Partien. Sie spielen von Ihrer Seite aus; die Tablebases beantworten jeden Zug mit
 dem, der am längsten Widerstand leistet (mit den Syzygy-Tablebases der längste bis zum nächsten Schlagen oder Bauernzug,
-und unter gleich langen der, der dir die wenigsten guten Antworten lässt). Über der Frage: das Urteil der Tablebases
+und unter gleich langen der, der Ihnen die wenigsten guten Antworten lässt). Über der Frage: das Urteil der Tablebases
 jetzt (*Die Tablebases: Weiß gewinnt*) und wie weit, die Züge bis zum Matt, wenn Lichess sie kennt, sonst höchstens die
 Züge vor einem Schlagen oder Bauernzug.
 
-- **Strg+Z**: deinen letzten Zug und die Antwort der Tablebases zurücknehmen.
+- **Strg+Z**: Ihren letzten Zug und die Antwort der Tablebases zurücknehmen.
 - **Alt+H**: der richtige Zug, als grüner Pfeil; das Endspiel zählt dann als mit Hilfe geschafft.
 - **Neu beginnen**: zurück zum Anfang. **Esc**: anhalten.
 
 Jeder Zug wird sofort beurteilt. Einer, der einen Gewinn in ein Remis oder ein Remis in eine Niederlage verwandelt, ist
 ein Fehler: Die Tablebases antworten, dann sagt es die Spalte (*1.Kd5? Ke7: jetzt Remis*) mit den Zügen, die das
-Ergebnis gehalten hätten (*Den Gewinn hätten gehalten: 1.Kd6!, 1.Kf6!*, ihre Felder in Grün, dein Zug in Orange), und
-der Idee des Endspiels. *Zurücknehmen* (Enter oder Strg+Z) spielt ihn erneut; *Den Gewinn zeigen* nimmt ihn zurück und
+Ergebnis gehalten hätten (*Den Gewinn hätten gehalten: 1.Kd6!, 1.Kf6!*, ihre Felder in Grün, Ihr Zug in Orange), und der
+Idee des Endspiels. *Zurücknehmen* (Enter oder Strg+Z) spielt ihn erneut; *Den Gewinn zeigen* nimmt ihn zurück und
 schreibt die Variante der Tablebases ab dort; *Trotzdem weiter* spielt im neuen Urteil weiter. Darunter das Urteil zu
 Beginn und jeder Zug, der es geändert hat.
 
-Ein Gewinn zählt beim Matt oder sobald ein Bauer von dir zur Dame wird oder der andere König allein steht, der Gewinn
-gehalten; in den elementaren Mattführungen ist das Matt selbst das Ziel, deine Züge gemessen am Matt der Tablebases ab
+Ein Gewinn zählt beim Matt oder sobald ein Bauer von Ihnen zur Dame wird oder der andere König allein steht, der Gewinn
+gehalten; in den elementaren Mattführungen ist das Matt selbst das Ziel, Ihre Züge gemessen am Matt der Tablebases ab
 dem Anfang. Ein Remis zählt, wenn eine Regel die Partie remis macht (Patt, zu wenig Material, die dreifache
 Wiederholung, die fünfzig Züge), oder nach 15 gehaltenen Zügen. Am Ende: *Noch einmal* (Enter), *Als Nächstes:* das
 nächste noch nicht geschaffte Endspiel, *Zurück zur Seite Training*.
 
 Die Stellung vor einem Fehler wird zu einer Karte der Wiederholung des Tages (siehe [Die Wiederholung des
 Tages](#die-wiederholung-des-tages)): Sie kommt morgen wieder, das Endspiel ab ihr erneut gespielt, dann in größeren
-Abständen, je öfter du es ohne Fehler gewinnst oder hältst (mit Hilfe zählt es als schwer, ein Fehler als verfehlt).
+Abständen, je öfter Sie es ohne Fehler gewinnen oder halten (mit Hilfe zählt es als schwer, ein Fehler als verfehlt).
 Strg+K *Die verfehlten Endspiele wiederholen*.
 
-**Aus deinen Partien** nimmt die Stellungen mit 7 Steinen oder weniger unter deinen Fehlern (siehe [Deine Fehler als
-Übungen](#deine-fehler-als-übungen)), in denen die Auswertung deiner Partie den Gewinn oder das Remis entgleiten sah.
-*Start* spielt sie nacheinander gegen die Tablebases, jede ab der Stellung vor deinem Zug; eine, die laut den Tablebases
+**Aus Ihren Partien** nimmt die Stellungen mit 7 Steinen oder weniger unter Ihren Fehlern (siehe [Ihre Fehler als
+Übungen](#ihre-fehler-als-übungen)), in denen die Auswertung Ihrer Partie den Gewinn oder das Remis entgleiten sah.
+*Start* spielt sie nacheinander gegen die Tablebases, jede ab der Stellung vor Ihrem Zug; eine, die laut den Tablebases
 ohnehin verloren war, wird ausgelassen. Die Ergebnisse und die Karten werden im Ordner `endgames` des Profils aufbewahrt
 (`record.json`).
 
 ### Tablebases für die Endspiele
 <!-- en: tables-for-the-endgames 0e49bbca -->
 
-Die Tablebases sind die deiner Festplatte, die Syzygy-Ordner der Turniere (*Abschätzung* > Tablebases, siehe [Tablebases
+Die Tablebases sind die Ihrer Festplatte, die Syzygy-Ordner der Turniere (*Abschätzung* > Tablebases, siehe [Tablebases
 auf der Seite Brett](#tablebases-auf-der-seite-brett)), mit den eigenen des Profils, sobald sie heruntergeladen sind;
-für mehr Steine, als sie enthalten, die von Lichess online, bis 7 Steine, mit deiner Zustimmung zu den Online-Tablebases
+für mehr Steine, als sie enthalten, die von Lichess online, bis 7 Steine, mit Ihrer Zustimmung zu den Online-Tablebases
 (der der Seite Brett, siehe [Online für die Analyse](#online-für-die-analyse)). Während ein Turnier im Prozess des
 Programms spielt, gehören die Tablebases der Festplatte ihm: Dann antworten die von Lichess, oder das Endspiel wartet.
 
-Braucht ein Endspiel Tablebases, die du nicht hast, sagt der Teil das (*Keine Tablebases für „Lucena“*) und bietet drei
-Wege an:
+Braucht ein Endspiel Tablebases, die Sie nicht haben, sagt der Teil das (*Keine Tablebases für „Lucena“*) und bietet
+drei Wege an:
 
 - **Die Tablebases für 3 bis 5 Steine herunterladen** (290 Dateien, 938 MB) vom Spiegelserver von Lichess, eine Datei
   nach der anderen, die kleinsten zuerst: Die Endspiele mit 3 und 4 Steinen sind in Sekunden bereit, die anderen, sobald
@@ -2907,8 +2898,8 @@ Wege an:
 - **Die von Lichess, online**: bis 7 Steine, eine Anfrage pro gespielter Stellung; die Wahl gibt die Zustimmung.
 
 Ohne Tablebases sind die Endspiele, die sie brauchen, ausgegraut, jedes mit dem, was es braucht; die anderen Übungen
-funktionieren. Online lässt eine Unterbrechung das Endspiel warten: Dein Zug bleibt erhalten und wird beurteilt, wenn
-das Netz zurückkommt (*Jetzt erneut versuchen* wartet nicht); ein 429 wartet die Minute, um die Lichess bittet. Was den
+funktionieren. Online lässt eine Unterbrechung das Endspiel warten: Ihr Zug bleibt erhalten und wird beurteilt, wenn das
+Netz zurückkommt (*Jetzt erneut versuchen* wartet nicht); ein 429 wartet die Minute, um die Lichess bittet. Was den
 Computer verlässt: mit den Tablebases der Festplatte nichts; mit denen von Lichess jede gespielte Stellung als FEN; für
 den Download die Anfrage nach jeder Datei.
 
@@ -2917,9 +2908,9 @@ den Download die Anfrage nach jeder Datei.
 
 Die Karte **Matts** (im Teil Endspiele, zu dem die Karte des Teils Heute führt) startet 20 Mattaufgaben von Lichess
 (siehe [Aufgaben](#aufgaben)): in 1 bis 5 Zügen oder nach Muster (Grundreihe, erstickt, Anastasia, arabisch, Boden,
-Doppelläufer, Haken), jeder Chip damit, wie oft du es im ersten Versuch löst. Sie kommen aus der Datenbank auf deiner
-Festplatte, sonst aus einem Paket deines Lichess-Kontos; ohne beides führt der Klick zum Teil Aufgaben. Die elementaren
-Mattführungen gegen die Tablebases stehen im Katalog oben, deine Züge gemessen am Matt der Tablebases.
+Doppelläufer, Haken), jeder Chip damit, wie oft Sie es im ersten Versuch lösen. Die Aufgaben kommen aus der Datenbank
+auf Ihrer Festplatte, sonst aus einem Paket Ihres Lichess-Kontos; ohne beides führt der Klick zum Teil Aufgaben. Die
+elementaren Mattführungen gegen die Tablebases stehen im Katalog oben, Ihre Züge gemessen am Matt der Tablebases.
 
 ### Brettvisualisierung
 <!-- en: board-vision dd34b350 -->
@@ -2927,37 +2918,37 @@ Mattführungen gegen die Tablebases stehen im Katalog oben, deine Züge gemessen
 Der Teil **Visualisierung** trainiert, das Brett im Kopf zu sehen. Nichts verlässt den Computer; die Rekorde werden in
 `vision.json` im Profil aufbewahrt.
 
-**Koordinaten**: dreißig Sekunden Felder. *Das Feld finden*: Ein Feld wird genannt, klicke es auf einem Brett ohne seine
-Buchstaben und Ziffern an; *Das Feld benennen*: Ein Feld ist blau markiert, tippe seinen Namen ein (einen Buchstaben,
-dann eine Ziffer). Aus Sicht von Weiß, von Schwarz oder *Zufällig*, wobei sich das Brett von Feld zu Feld dreht. Ein
-Fehler zeigt das gefragte Feld in Grün und deines in Orange. Am Ende deine Zahl und dein Rekord für diese Art und Seite.
-Enter startet, Esc beendet.
+**Koordinaten**: dreißig Sekunden Felder. *Das Feld finden*: Ein Feld wird genannt, klicken Sie es auf einem Brett ohne
+seine Buchstaben und Ziffern an; *Das Feld benennen*: Ein Feld ist blau markiert, tippen Sie seinen Namen ein (einen
+Buchstaben, dann eine Ziffer). Aus Sicht von Weiß, von Schwarz oder *Zufällig*, wobei sich das Brett von Feld zu Feld
+dreht. Ein Fehler zeigt das gefragte Feld in Grün und Ihres in Orange. Am Ende Ihre Zahl und Ihr Rekord für diese Art
+und Seite. Enter startet, Esc beendet.
 
 **Blind**: eine Partie gegen die Engine der Seite Spielen, in der Stärke und mit den Eröffnungen, die dort gewählt sind
-(*Auf der Seite Spielen ändern*, siehe [Gegen eine Engine](#gegen-eine-engine)). Du spielst Weiß, Schwarz oder zufällig
+(*Auf der Seite Spielen ändern*, siehe [Gegen eine Engine](#gegen-eine-engine)). Sie spielen Weiß, Schwarz oder zufällig
 eines von beiden; das Brett verbirgt alle Figuren, alle Figuren ab dem 10. Zug oder alle außer den Bauern, der letzte
-Zug markiert. Tippe deine Züge oder spiele sie auf dem Brett; die bisherigen Züge stehen in der Spalte. Halte Umschalt
-einen Moment, um die Figuren 2 Sekunden lang zu sehen, dreimal pro Partie; F2 fragt *Wo steht…?* nach einer Figur, die
-ihre Worte allein bezeichnen (*der schwarzfeldrige Läufer von Schwarz*): Klicke auf ihr Feld oder tippe es ein. Deine
-Uhr ist lang, die der Engine kurz; jede Partie wird an `games/blindfold.pgn` im Profil angehängt.
+Zug markiert. Tippen Sie Ihre Züge oder spielen Sie sie auf dem Brett; die bisherigen Züge stehen in der Spalte. Halten
+Sie Umschalt einen Moment, um die Figuren 2 Sekunden lang zu sehen, dreimal pro Partie; F2 fragt *Wo steht…?* nach einer
+Figur, die ihre Worte allein bezeichnen (*der schwarzfeldrige Läufer von Schwarz*): Klicken Sie auf ihr Feld oder tippen
+Sie es ein. Ihre Uhr ist lang, die der Engine kurz; jede Partie wird an `games/blindfold.pgn` im Profil angehängt.
 
 **Eine Variante im Kopf nachspielen**: eine Stellung einer bekannten Eröffnung, die sechs folgenden Züge daneben
 geschrieben, ohne dass sich die Figuren bewegen, dann eine Frage: Welche Figur steht auf einem Feld, das sie verändert
-haben? Klicke die Antwort an oder tippe die Figur so, wie FEN sie schreibt (*N* ein weißer Springer, *n* ein schwarzer,
-*-* ein leeres Feld); das Brett zeigt dann die Stellung nach den Zügen. Zehn Varianten pro Serie.
+haben? Klicken Sie die Antwort an oder tippen Sie die Figur so, wie FEN sie schreibt (*N* ein weißer Springer, *n* ein
+schwarzer, *-* ein leeres Feld); das Brett zeigt dann die Stellung nach den Zügen. Zehn Varianten pro Serie.
 
 ## Die Seite Spielen
 <!-- en: the-play-page 7168b30b -->
 
 Die Seite **Spielen** hat zwei Teile: *Gegen eine Engine*, eine auf der Seite Brett gespielte Partie gegen eine Engine
-deiner Bibliothek, und *Auf Lichess*, deine von RookStudio aus gespielten Lichess-Partien (siehe [Auf
+Ihrer Bibliothek, und *Auf Lichess*, Ihre von RookStudio aus gespielten Lichess-Partien (siehe [Auf
 Lichess](#auf-lichess)) und die Arenen und Turniere nach Schweizer System von Lichess (siehe [Arenen und Turniere nach
 Schweizer System](#arenen-und-turniere-nach-schweizer-system)); der zuletzt gezeigte Teil kommt wieder. Sie steht in der
-Leiste nach der Seite Training, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die du vorher erstellt hast,
+Leiste nach der Seite Training, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die Sie vorher erstellt haben,
 ändert sich nicht von selbst: Die Startseite bietet einmal an, sie zur gezeigten Ansicht hinzuzufügen (*Zu … hinzufügen*
 oder *Nicht jetzt*), und Strg+K *Gegen eine Engine spielen* (oder *Auf Lichess spielen*) führt bis dahin dorthin, ebenso
 *Gegen eine Engine spielen* auf der Startseite und *Die Seite Spielen* in der Karte *Eine Partie spielen…* der Seite
-Brett. Gegen eine Engine verlässt nichts den Computer: Die Engine läuft auf ihm. Während eine deiner Partien live auf
+Brett. Gegen eine Engine verlässt nichts den Computer: Die Engine läuft auf ihm. Während eine Ihrer Partien live auf
 Lichess gespielt wird, sagt die Seite das und startet keine Partie gegen eine Engine (siehe [Fairplay](#fairplay)).
 
 ### Gegen eine Engine
@@ -2965,25 +2956,25 @@ Lichess gespielt wird, sagt die Seite das und startet keine Partie gegen eine En
 
 Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *Spielen* (Enter).
 
-- **Der Gegner**: eine Engine deiner Bibliothek, mit den Stärken, die sie annehmen kann.
-- **Ihre Stärke**: die Elo, die sie anstrebt (`UCI_Elo`, mit `UCI_LimitStrength`), auf ihrer eigenen Skala: ein
+- **Der Gegner**: eine Engine Ihrer Bibliothek, mit den Stärken, die sie annehmen kann.
+- **Stärke der Engine**: die Elo, die sie anstrebt (`UCI_Elo`, mit `UCI_LimitStrength`), auf ihrer eigenen Skala: ein
   Anhaltspunkt, keine FIDE-Wertung. Eine Engine ohne diese Einstellung spielt stattdessen eine Anzahl Knoten pro Zug,
   von 1 bis zu einer Million, weniger für ein schwächeres Spiel. *Volle Stärke* lässt sie in Bestform, was auch immer
   ihre Karte begrenzt.
-- **Ihr Stil: ihre Eröffnungen**, was sie vor ihren eigenen Zügen spielt: *Ihre eigenen* (kein Buch); *Deine
-  Datenbanken* (die dort am häufigsten gespielten Züge, in all deinen Datenbanken mit Eröffnungsbaum oder in einer
-  davon); *Dein Repertoire* (die Züge, gegen die du dich vorbereitet hast, dann die Engine; du spielst die Farbe des
+- **Stil der Engine: ihre Eröffnungen**, was sie vor ihren eigenen Zügen spielt: *Eigene der Engine* (kein Buch); *Ihre
+  Datenbanken* (die dort am häufigsten gespielten Züge, in all Ihren Datenbanken mit Eröffnungsbaum oder in einer
+  davon); *Ihr Repertoire* (die Züge, gegen die Sie sich vorbereitet haben, dann die Engine; Sie spielen die Farbe des
   Repertoires, die seine Wahl einstellt); *Partien eines Spielers* (die Züge, die ein Spieler mit der Farbe der Engine
   gespielt hat, aus einer Datenbank namens *Lichess · Name*, wie sie das Vorbereiten einer Partie gegen ihn anlegt,
   siehe [Eine Partie vorbereiten](#eine-partie-vorbereiten)); *Ein Buch der Bibliothek* (ein Polyglot- oder CTG-Buch der
   Seite Bücher, ohne seine zu vermeidenden Züge). *Variieren* wählt zufällig unter den mindestens 5-mal gespielten
   Zügen, so oft, wie sie gespielt wurden (die Züge eines Buchs so oft, wie seine Gewichte es sagen, die eines
   Repertoires gleich oft); nicht angehakt, der am häufigsten gespielte Zug, bei einem Buch zuerst sein Hauptzug. Sobald
-  ihre Eröffnungen für die Stellung keinen Zug haben, spielt die Engine bis zum Ende. Ihr Stil sind ihre Eröffnungen:
-  Die eigenen Einstellungen der Engine bleiben auf ihrer Karte. Mit einer Vorgabe treffen die Eröffnungen auf
-  Stellungen, die sie nicht haben, und die Engine spielt ab dem ersten Zug.
-- **Du**: Weiß, Schwarz oder zufällig; die Uhr, Minuten und ein Inkrement, *Für beide gleich* oder, nicht angehakt, eine
-  eigene für die Engine (ungleiche Zeit); ab der Ausgangsstellung oder ab der der Seite Brett.
+  ihre Eröffnungen für die Stellung keinen Zug haben, spielt die Engine bis zum Ende. Der Stil der Engine sind ihre
+  Eröffnungen: Die eigenen Einstellungen der Engine bleiben auf ihrer Karte. Mit einer Vorgabe treffen die Eröffnungen
+  auf Stellungen, die sie nicht haben, und die Engine spielt ab dem ersten Zug.
+- **Sie**: Weiß, Schwarz oder zufällig; die Uhr, Minuten und ein Inkrement, *Für beide gleich* oder, nicht angehakt,
+  eine eigene für die Engine (ungleiche Zeit); ab der Ausgangsstellung oder ab der der Seite Brett.
 - **Die Vorgabe**: was die Engine zu Beginn vorgibt: nichts, ihren f-Bauern, ihren b-Springer, ihren a-Turm (die Rochade
   auf dieser Seite fällt mit ihm weg) oder ihre Dame; ein Stein, den sie dort, wo sie beginnt, nicht hat, ist
   ausgegraut, und Chess960 hat keine. *Zugrücknahme* (erlaubt, außer nicht angehakt) und *Hinweise* (3 pro Partie) sind
@@ -2995,36 +2986,37 @@ wenn die Maschine voll ist.
 ### Die Partie gegen die Engine
 <!-- en: the-game-against-an-engine bfdb25dc -->
 
-*Spielen* bringt die Partie auf die Seite Brett, in einer Ansicht fürs Studium: das Brett zu deiner Seite gedreht, die
+*Spielen* bringt die Partie auf die Seite Brett, in einer Ansicht fürs Studium: das Brett zu Ihrer Seite gedreht, die
 Uhren laufen in den Streifen der Spieler (der der Engine mit ihrer Stärke), und über der Spalte die Karte der Partie:
 wer am Zug ist, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*, *Hinweis · Alt+H*, *Stopp*.
 
-- Spiele deine Züge auf dem Brett oder tippe sie ein: Der erste Buchstabe eines Zugs öffnet das Feld, Enter spielt ihn.
+- Spielen Sie Ihre Züge auf dem Brett oder tippen Sie sie ein: Der erste Buchstabe eines Zugs öffnet das Feld, Enter
+  spielt ihn.
 - **Die Hilfsmittel sind bis zum Ende ausgeblendet**: die Tabs Analyse, Baum, Referenzen und Fragen, die Analyse
   (Alt+A), die Drohung, die Analyse der Partie (Alt+G), die Tablebases und der Assistent. Auch die Engine zeigt nichts
-  von ihrer Suche: Ihre Bewertungen kommen mit der beendeten Partie. *Zeigen*, in der Karte oder anstelle eines Tabs,
+  von ihrer Suche: Die Bewertungen kommen mit der beendeten Partie. *Zeigen*, in der Karte oder anstelle eines Tabs,
   gibt sie während der Partie zurück, die dann als *mit Hilfsmitteln* markiert wird.
-- *Zurücknehmen* (Strg+Z) nimmt deinen letzten Zug und die Antwort der Engine zurück, oder deinen Zug, während die
-  Engine nachdenkt, die Uhren wie zuvor: gezählt und in der Partie vermerkt.
-- *Hinweis* (Alt+H): wenn du am Zug bist, der Zug der Analyse-Engine nach einer Sekunde Suche, als grüner Pfeil; drei
+- *Zurücknehmen* (Strg+Z) nimmt Ihren letzten Zug und die Antwort der Engine zurück, oder Ihren Zug, während die Engine
+  nachdenkt, die Uhren wie zuvor: gezählt und in der Partie vermerkt.
+- *Hinweis* (Alt+H): wenn Sie am Zug sind, der Zug der Analyse-Engine nach einer Sekunde Suche, als grüner Pfeil; drei
   pro Partie, gezählt und in der Partie vermerkt.
 - *Remis anbieten*: Die Engine antwortet mit ihrem nächsten Zug. Sie nimmt das Remis an, wenn sie mattgesetzt wird oder
   klar schlechter steht oder wenn sie nicht besser steht, sobald 20 Züge gespielt sind; ein Zug aus ihren Eröffnungen
   lehnt es ab.
 - *Aufgeben…* verlangt innerhalb weniger Sekunden Enter oder einen zweiten Klick; *Stopp* beendet die Partie ohne
   Ergebnis, so gespeichert, wie sie ist.
-- Wo die Eröffnungen der Engine endeten, sagt es die Notation (*Ende deines Repertoires · dann die Engine*).
+- Wo die Eröffnungen der Engine endeten, sagt es die Notation (*Ende Ihres Repertoires · dann die Engine*).
 
 Das Schließen von RookStudio während der Partie bewahrt sie auf: Beim nächsten Start ist sie wieder auf der Seite Brett,
-ihre Uhren warten, bis du sie fortsetzt (*Fortsetzen*, Enter) oder beendest (*Beenden*). Eine inzwischen auf dem Brett
-geöffnete andere Partie lässt deine weiterlaufen, deine Uhr läuft, wenn du am Zug bist: *Zurück zur Partie* holt sie
+ihre Uhren warten, bis Sie sie fortsetzen (*Fortsetzen*, Enter) oder beenden (*Beenden*). Eine inzwischen auf dem Brett
+geöffnete andere Partie lässt Ihre weiterlaufen, Ihre Uhr läuft, wenn Sie am Zug sind: *Zurück zur Partie* holt sie
 zurück.
 
 ### Nach der Partie
 <!-- en: after-the-game 44d80f6b -->
 
 Am Ende kommen die Hilfsmittel zurück, und die Karte sagt, wie die Partie endete (*Remis: dreifache
-Stellungswiederholung, bei Zug 34*), gegen wen und wie: die Stärke, deine Farbe, die Uhr, die Zugrücknahmen, die
+Stellungswiederholung, bei Zug 34*), gegen wen und wie: die Stärke, Ihre Farbe, die Uhr, die Zugrücknahmen, die
 Hinweise, mit oder ohne Hilfsmittel. Die Partie wird in der Datenbank **Meine Partien gegen Engines** gespeichert, die
 bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Strength` (`UCI_Elo 1800`, `nodes 1000`,
 `full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`),
@@ -3032,146 +3024,145 @@ bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Str
 Änderung wieder dorthin.
 
 - *Auswerten* (Enter): die Analyse der Partie, wie Alt+G sie macht (siehe [Die Auswertung einer
-  Partie](#die-auswertung-einer-partie)); sobald sie ausgewertet ist, werden deine Fehler darin zu Übungen (siehe [Deine
-  Fehler als Übungen](#deine-fehler-als-übungen)), wenn deine Namen sagen, dass die Partie deine ist (siehe [Deine
-  Namen](#deine-namen)).
+  Partie](#die-auswertung-einer-partie)); sobald sie ausgewertet ist, werden Ihre Fehler darin zu Übungen (siehe [Ihre
+  Fehler als Übungen](#ihre-fehler-als-übungen)), wenn Ihre Namen sagen, dass die Partie Ihre ist (siehe [Ihre
+  Namen](#ihre-namen)).
 - *Revanche, mit vertauschten Farben*: dieselbe Wahl, die andere Farbe.
 - *Einstellungen ändern*: die Seite Spielen.
 - *Schließen*: Die Partie bleibt wie jede Partie auf dem Brett.
 
-Darunter **deine Partien gegen diese Engine auf dieser Stufe**: gewonnen, remis und verloren, die mit Hilfsmitteln
-getrennt und nicht gezählt, und wo du die letzte verloren hast (*ein Turmendspiel*), mit der Angabe, ob sie unter deinen
-Übungen ist. Die nächste Stufe wird dort oder auf der Seite Spielen gewählt: Nichts steigt von selbst. Jede Partie ist
-außerdem eine Zeile von `play/games.jsonl` im Profil.
+Darunter **Ihre Partien gegen diese Engine auf dieser Stufe**: gewonnen, remis und verloren, die mit Hilfsmitteln
+getrennt und nicht gezählt, und wo Sie die letzte verloren haben (*ein Turmendspiel*), mit der Angabe, ob sie unter
+Ihren Übungen ist. Die nächste Stufe wird dort oder auf der Seite Spielen gewählt: Nichts steigt von selbst. Jede Partie
+ist außerdem eine Zeile von `play/games.jsonl` im Profil.
 
 ### Auf Lichess
 <!-- en: on-lichess 37d530b3 -->
 
-Der Teil **Auf Lichess** der Seite Spielen spielt deine Lichess-Partien aus RookStudio, über die Board-API von Lichess,
+Der Teil **Auf Lichess** der Seite Spielen spielt Ihre Lichess-Partien aus RookStudio, über die Board-API von Lichess,
 die für Menschen gemacht ist. Er hat zwei Hälften, *Partien*, hier beschrieben, und *Turniere* (siehe [Arenen und
 Turniere nach Schweizer System](#arenen-und-turniere-nach-schweizer-system)); die zuletzt gezeigte kommt wieder. Er
-braucht dein verknüpftes Konto (siehe [Dein Konto verknüpfen](#dein-konto-verknüpfen));
-beim ersten Mal verlangt Lichess eine weitere Berechtigung, *Deine Partien spielen* (`board:play`): *Auf Lichess
-erlauben…* (Enter) öffnet die Seite von Lichess, dein Konto bleibt währenddessen verknüpft, und das Token, das sie
-ersetzt, wird widerrufen. RookStudio spielt nie einen Zug, den du nicht gespielt hast. Was den Computer verlässt: deine
-Partiegesuche und Herausforderungen, deine Züge, deine Chatnachrichten, Remisangebote und Aufgaben, mit dem Token deines
-Kontos; die Wahl wird in `play/lichess.json` im Profil gespeichert.
+braucht Ihr verknüpftes Konto (siehe [Ihr Konto verknüpfen](#ihr-konto-verknüpfen)); beim ersten Mal verlangt Lichess
+eine weitere Berechtigung, *Ihre Partien spielen* (`board:play`): *Auf Lichess erlauben…* (Enter) öffnet die Seite von
+Lichess, Ihr Konto bleibt währenddessen verknüpft, und das Token, das sie ersetzt, wird widerrufen. RookStudio spielt
+nie einen Zug, den Sie nicht gespielt haben. Was den Computer verlässt: Ihre Partiegesuche und Herausforderungen, Ihre
+Züge, Ihre Chatnachrichten, Remisangebote und Aufgaben, mit dem Token Ihres Kontos; die Wahl wird in `play/lichess.json`
+im Profil gespeichert.
 
 - **Eine Partie suchen**: Schnellschach (10+0, 10+5, 15+10), klassisch (30+0, 30+20) oder Fernschach (1 bis 14 Tage pro
-  Zug), gewertet oder nicht, gegen Gegner jeder Wertung oder mit einer Wertung um deine in dieser Bedenkzeit (±).
-  Lichess behält Blitz und Bullet seiner Website vor: Ein Programm sucht sie nicht, und Blitz bleibt als direkte
-  Herausforderung möglich. *Einen Gegner suchen* (Enter) stellt das Partiegesuch in die Lobby von Lichess, sobald der
-  Ereignisstrom von Lichess offen ist, wie Lichess es verlangt, damit der Beginn der Partie nicht verpasst wird. Ein
-  Live-Gesuch lebt, solange RookStudio es offen hält: Esc zieht es zurück, ebenso das Schließen von RookStudio; die
-  gefundene Partie öffnet sich auf der Seite Brett. Ein Fernschachgesuch bleibt in der Lobby, bis jemand es annimmt (die
-  API kann es nicht zurückziehen, die Lobby von lichess.org schon), und seine Partie erscheint unter deinen laufenden
-  Partien.
+  Zug), gewertet oder nicht, gegen Gegner jeder Wertung oder mit einer Wertung um Ihre in dieser Bedenkzeit (±). Lichess
+  behält Blitz und Bullet seiner Website vor: Ein Programm sucht sie nicht, und Blitz bleibt als direkte Herausforderung
+  möglich. *Einen Gegner suchen* (Enter) stellt das Partiegesuch in die Lobby von Lichess, sobald der Ereignisstrom von
+  Lichess offen ist, wie Lichess es verlangt, damit der Beginn der Partie nicht verpasst wird. Ein Live-Gesuch lebt,
+  solange RookStudio es offen hält: Esc zieht es zurück, ebenso das Schließen von RookStudio; die gefundene Partie
+  öffnet sich auf der Seite Brett. Ein Fernschachgesuch bleibt in der Lobby, bis jemand es annimmt (die API kann es
+  nicht zurückziehen, die Lobby von lichess.org schon), und seine Partie erscheint unter Ihren laufenden Partien.
 - **Einen Spieler herausfordern**: sein Name, die Bedenkzeit (3+2, 5+3, 10+5, 15+10, 3 Tage oder *andere…*: Minuten und
   Sekunden Zuschlag pro Zug oder Tage pro Zug; mindestens drei Minuten, das Inkrement vierzigmal gezählt, da die
-  Board-API kein Bullet spielt), gewertet oder nicht, deine Farbe. Eine Live-Herausforderung wartet auf die Antwort,
-  solange du bleibst (Esc oder *Zurückziehen*). Abgelehnt wird der Grund von Lichess genannt (*zu schnell für ihn*), mit
-  anderen Bedenkzeiten einen Klick entfernt (langsameren nach „zu schnell“); angenommen öffnet sich die Partie auf der
-  Seite Brett.
+  Board-API kein Bullet spielt), gewertet oder nicht, Ihre Farbe. Eine Live-Herausforderung wartet auf die Antwort,
+  solange Sie bleiben (Esc oder *Zurückziehen*). Abgelehnt wird der Grund von Lichess genannt (*zu schnell für ihn*),
+  mit anderen Bedenkzeiten einen Klick entfernt (langsameren nach „zu schnell“); angenommen öffnet sich die Partie auf
+  der Seite Brett.
 - **Eine empfangene Herausforderung** erscheint oben im Teil (*Annehmen* · Enter, *Ablehnen ▾* mit den Gründen von
   Lichess: *Nicht jetzt*, *Später*, *Zu schnell für mich*, *Zu langsam für mich*, *Nur ungewertet*, *Nur gewertet*), auf
-  der Startseite unter *Laufend* und in einem Hinweis in der Ecke des Fensters, wo immer du bist, mit einem Ton, wenn
+  der Startseite unter *Laufend* und in einem Hinweis in der Ecke des Fensters, wo immer Sie sind, mit einem Ton, wenn
   die Töne eingeschaltet sind; *Später* legt den Hinweis beiseite. Während einer Live-Partie wartet sie auf deren Ende.
   Eine Partie, die die Board-API nicht spielen kann (Bullet, eine andere Variante als Chess960), wird auf lichess.org
   gespielt.
-- **Deine laufenden Partien**: die, in denen du am Zug bist, zuerst, mit der verbleibenden Zeit für den Zug; ein Klick
-  öffnet eine auf der Seite Brett, wo dein Zug gespielt wird.
+- **Ihre laufenden Partien**: die, in denen Sie am Zug sind, zuerst, mit der verbleibenden Zeit für den Zug; ein Klick
+  öffnet eine auf der Seite Brett, wo Ihr Zug gespielt wird.
 
 Der Ereignisstrom ist der von [Fairplay](#fairplay): Lichess öffnet einen pro Token, und er meldet Beginn und Ende der
-Partien, die empfangenen Herausforderungen und was aus denen wird, die du gesendet hast.
+Partien, die empfangenen Herausforderungen und was aus denen wird, die Sie gesendet haben.
 
 ### Eine Partie auf Lichess
 <!-- en: a-game-on-lichess 15ac0e49 -->
 
-Die Partie wird auf der Seite Brett gespielt, in einer Ansicht fürs Studium: das Brett zu deiner Seite gedreht, die
+Die Partie wird auf der Seite Brett gespielt, in einer Ansicht fürs Studium: das Brett zu Ihrer Seite gedreht, die
 Wertungen und Uhren der Spieler in ihren Streifen, und über der Spalte die Karte der Partie: was sie ist (*Gewertet ·
 Schnellschach 10+5 gegen …*), wer am Zug ist, *Remis anbieten*, *Aufgeben…* (innerhalb weniger Sekunden Enter oder ein
 zweiter Klick), *Um Zugrücknahme bitten*, *Partie abbrechen* (bevor beide Seiten gezogen haben), *Chat* (der Chat der
 Spieler), *Auf lichess.org öffnen*.
 
-- Live gehen deine Züge los, sobald sie gespielt sind, auf dem Brett oder getippt (der erste Buchstabe eines Zugs öffnet
-  das Feld, Enter spielt ihn). Ein während des Zugs deines Gegners gemachter Zug wartet auf deinen (ein gestrichelter
-  Pfeil) und wird dann gespielt, wenn er legal ist; Esc nimmt ihn zurück. Vor deinem ersten Zug zählt die Karte die Zeit
+- Live gehen Ihre Züge los, sobald sie gespielt sind, auf dem Brett oder getippt (der erste Buchstabe eines Zugs öffnet
+  das Feld, Enter spielt ihn). Ein während des Zugs Ihres Gegners gemachter Zug wartet auf Ihren (ein gestrichelter
+  Pfeil) und wird dann gespielt, wenn er legal ist; Esc nimmt ihn zurück. Vor Ihrem ersten Zug zählt die Karte die Zeit
   herunter, die Lichess gibt, bevor es die Partie abbricht.
-- Im Fernschach wartet ein Zug auf deine Bestätigung (*Dein Zug: 10.g4 · noch nicht gesendet*, ein Pfeil auf dem Brett):
-  *Senden* (Enter) oder *Zurücknehmen* (Esc). Die Karte listet deine anderen Fernpartien auf, einen Klick entfernt.
-- Das Remisangebot oder die Bitte um Zugrücknahme deines Gegners erscheint in der Karte mit *Annehmen* und *Ablehnen*;
-  deines wartet auf seine Antwort. Verlässt dein Gegner die Partie, zählt die Karte herunter, bis Lichess dich den Sieg
+- Im Fernschach wartet ein Zug auf Ihre Bestätigung (*Ihr Zug: 10.g4 · noch nicht gesendet*, ein Pfeil auf dem Brett):
+  *Senden* (Enter) oder *Zurücknehmen* (Esc). Die Karte listet Ihre anderen Fernpartien auf, einen Klick entfernt.
+- Das Remisangebot oder die Bitte um Zugrücknahme Ihres Gegners erscheint in der Karte mit *Annehmen* und *Ablehnen*;
+  Ihres wartet auf seine Antwort. Verlässt Ihr Gegner die Partie, zählt die Karte herunter, bis Lichess Sie den Sieg
   beanspruchen lässt (*Sieg beanspruchen*, *Remis beanspruchen*).
-- **Die Hilfsmittel**: Die Sperre aus [Fairplay](#fairplay) gilt, wie für jede deiner Partien. Live ist jedes
-  Hilfsmittel für jede Stellung gesperrt: die Tabs Analyse, Baum, Referenzen und Fragen, die Analyse, die Drohung, die
-  Tablebases, die Cloud und der Assistent. Im Fernschach sind die Engine, die Cloud, die Tablebases und der Assistent
-  für die Partie gesperrt; der Baum deiner Datenbanken und deine Bücher bleiben offen, da Lichess dort ein Buch erlaubt.
-- **Eine Unterbrechung**: Die Karte sagt das (*deine Uhr läuft auf Lichess*) und versucht es von selbst erneut, nach 1,
+- **Die Hilfsmittel**: Die Sperre aus [Fairplay](#fairplay) gilt, wie für jede Ihrer Partien. Live ist jedes Hilfsmittel
+  für jede Stellung gesperrt: die Tabs Analyse, Baum, Referenzen und Fragen, die Analyse, die Drohung, die Tablebases,
+  die Cloud und der Assistent. Im Fernschach sind die Engine, die Cloud, die Tablebases und der Assistent für die Partie
+  gesperrt; der Baum Ihrer Datenbanken und Ihre Bücher bleiben offen, da Lichess dort ein Buch erlaubt.
+- **Eine Unterbrechung**: Die Karte sagt das (*Ihre Uhr läuft auf Lichess*) und versucht es von selbst erneut, nach 1,
   2, 3, dann alle 5 Sekunden; die ganze Partie kommt mit der Verbindung zurück, der Chat auch. Ein inzwischen gespielter
-  Zug geht nicht durch: Spiele ihn erneut, sobald die Verbindung zurück ist. *Die Partie auf lichess.org öffnen* bleibt
-  zur Hand.
+  Zug geht nicht durch: Spielen Sie ihn erneut, sobald die Verbindung zurück ist. *Die Partie auf lichess.org öffnen*
+  bleibt zur Hand.
 - **Das Schließen von RookStudio** während einer Live-Partie fragt zuerst nach (*Bleiben* · Esc, *Trotzdem schließen*):
-  Die Partie geht auf Lichess weiter, deine Uhr läuft. Beim nächsten Start kommt eine noch laufende Partie auf die Seite
-  Brett zurück, und die Startseite zeigt sie zuerst. Eine inzwischen auf dem Brett geöffnete andere Partie lässt deine
+  Die Partie geht auf Lichess weiter, Ihre Uhr läuft. Beim nächsten Start kommt eine noch laufende Partie auf die Seite
+  Brett zurück, und die Startseite zeigt sie zuerst. Eine inzwischen auf dem Brett geöffnete andere Partie lässt Ihre
   weiterlaufen: *Zurück zur Partie* holt sie zurück.
-- Am Ende sagt die Karte, wie die Partie endete und was sie an deiner Wertung geändert hat; die Partie kommt in deine
-  Lichess-Datenbank, mit der Analyse von Lichess, wenn es eine gibt, ihre Auswertung einen Klick entfernt, wie bei
-  deinen anderen beendeten Partien (siehe [Deine beendeten Partien](#deine-beendeten-partien)). *Noch eine Partie* sucht
-  erneut mit derselben Bedenkzeit.
+- Am Ende sagt die Karte, wie die Partie endete und was sie an Ihrer Wertung geändert hat; die Partie kommt in Ihre
+  Lichess-Datenbank, mit der Analyse von Lichess, wenn es eine gibt, ihre Auswertung einen Klick entfernt, wie bei Ihren
+  anderen beendeten Partien (siehe [Ihre beendeten Partien](#ihre-beendeten-partien)). *Noch eine Partie* sucht erneut
+  mit derselben Bedenkzeit.
 
 ### Arenen und Turniere nach Schweizer System
 <!-- en: arenas-and-swiss-tournaments 042061fe -->
 
 Die Hälfte *Turniere* im Teil **Auf Lichess** der Seite Spielen tritt einer Arena von Lichess oder einem Turnier nach
-Schweizer System eines deiner Teams bei und spielt seine Partien von RookStudio aus. Die Karte *Lichess-Turniere* der
+Schweizer System eines Ihrer Teams bei und spielt seine Partien von RookStudio aus. Die Karte *Lichess-Turniere* der
 Seite Lichess führt ebenfalls dorthin, *Beitreten* in der Zeile einer Arena (siehe
 [Lichess-Turniere](#lichess-turniere)).
 
 - **Was Lichess erlaubt.** Seine Board-API spielt nur Schnellschach-, klassische und Fernpartien, nie Blitz oder Bullet
   in einem Turnier: Diese Arenen werden in der Mosaikansicht verfolgt und auf lichess.org gespielt, und ihre Zeile sagt
-  es, mit dem Link. Der Teil listet die Schnellschach- und klassischen Arenen auf, die du spielen kannst.
-- **Beim ersten Mal** fragt Lichess nach einer weiteren Berechtigung, `tournament:write` (um einem Turnier
-  beizutreten, darin zu pausieren und es zu verlassen); `board:play`, zum Spielen, ist schon erteilt. *Auf Lichess
-  erlauben…* (Enter) öffnet die Seite von Lichess; dein Konto bleibt währenddessen verknüpft, und das Token, das sie
-  ersetzt, wird widerrufen.
-- **Einer Arena beitreten**: ihre Bedingungen, wie Lichess sie beurteilt, jede mit deinen Werten (*Mindestens 20
-  gewertete Partien (Schnellschach) (du: 312)*), eine fehlende Bedingung vor dem Beitritt genannt; ihre Regeln je in
-  einer Zeile und *Die vollständigen Regeln auf lichess.org*; *Beitreten* (Enter). Eine Ablehnung wird in den Worten
-  von Lichess gesagt: Für eine den Mitgliedern eines Teams vorbehaltene Arena *Das Team auf lichess.org öffnen*, da
+  es, mit dem Link. Der Teil listet die Schnellschach- und klassischen Arenen auf, die Sie spielen können.
+- **Beim ersten Mal** fragt Lichess nach einer weiteren Berechtigung, `tournament:write` (um einem Turnier beizutreten,
+  darin zu pausieren und es zu verlassen); `board:play`, zum Spielen, ist schon erteilt. *Auf Lichess erlauben…* (Enter)
+  öffnet die Seite von Lichess; Ihr Konto bleibt währenddessen verknüpft, und das Token, das sie ersetzt, wird
+  widerrufen.
+- **Einer Arena beitreten**: ihre Bedingungen, wie Lichess sie beurteilt, jede mit Ihren Werten (*Mindestens 20
+  gewertete Partien (Schnellschach) (Sie: 312)*), eine fehlende Bedingung vor dem Beitritt genannt; ihre Regeln je in
+  einer Zeile und *Die vollständigen Regeln auf lichess.org*; *Beitreten* (Enter). Eine Ablehnung wird in den Worten von
+  Lichess gesagt: Für eine den Mitgliedern eines Teams vorbehaltene Arena *Das Team auf lichess.org öffnen*, da
   RookStudio keine Teams verwaltet.
 - **Auf eine Partie warten**: Lichess paart einen Spieler, der nicht auf der Seite der Arena ist, nur eine Minute lang,
-  also meldet RookStudio dich jede Minute erneut an, während du wartest; geschlossen tut es das nicht mehr, und du wirst
-  nicht mehr gepaart, deine Punkte bleiben. Die nächste Partie öffnet sich von selbst auf der Seite Brett.
-- **Die Zeile der Arena**, über dem Teil und über der Karte der Partie: dein Platz von so vielen, deine Punkte, die
-  Serie (*Der nächste Sieg zählt doppelt*), die verbleibende Zeit und *Pause* (Alt+P), das dich nach der laufenden
-  Partie herausnimmt, während deine Punkte bleiben; *Zurück in die Arena* (Alt+P) tritt wieder bei. Die Seite der Arena
-  wird alle 15 Sekunden abgefragt; nach einem 429 (zu viele Anfragen) wartet ihre Tabelle eine Minute und sagt es,
-  deine Partien laufen weiter.
+  also meldet RookStudio Sie jede Minute erneut an, während Sie warten; geschlossen tut es das nicht mehr, und Sie
+  werden nicht mehr gepaart, Ihre Punkte bleiben. Die nächste Partie öffnet sich von selbst auf der Seite Brett.
+- **Die Zeile der Arena**, über dem Teil und über der Karte der Partie: Ihr Platz von so vielen, Ihre Punkte, die Serie
+  (*Der nächste Sieg zählt doppelt*), die verbleibende Zeit und *Pause* (Alt+P), das Sie nach der laufenden Partie
+  herausnimmt, während Ihre Punkte bleiben; *Zurück in die Arena* (Alt+P) tritt wieder bei. Die Seite der Arena wird
+  alle 15 Sekunden abgefragt; nach einem 429 (zu viele Anfragen) wartet ihre Tabelle eine Minute und sagt es, Ihre
+  Partien laufen weiter.
 - **Spielen**: wie jede Partie auf Lichess (siehe [Eine Partie auf Lichess](#eine-partie-auf-lichess)), mit *Berserk*,
-  wo die Arena es erlaubt, nur vor deinem ersten Zug (die Hälfte deiner Bedenkzeit, ein Punkt mehr, wenn du gewinnst);
-  Lichess erlaubt in einer Turnierpartie keine Rücknahme und keinen Abbruch. Eine Turnierpartie, deren ersten Zug du
-  nicht rechtzeitig spielst, ist verloren, nicht abgebrochen, und die Karte sagt es. Unter der Karte die Partie davor,
+  wo die Arena es erlaubt, nur vor Ihrem ersten Zug (die Hälfte Ihrer Bedenkzeit, ein Punkt mehr, wenn Sie gewinnen);
+  Lichess erlaubt in einer Turnierpartie keine Rücknahme und keinen Abbruch. Eine Turnierpartie, deren ersten Zug Sie
+  nicht rechtzeitig spielen, ist verloren, nicht abgebrochen, und die Karte sagt es. Unter der Karte die Partie davor,
   an ihrem Ende: *Gewonnen in 34 Zügen · +2 Punkte · die Serie beginnt*.
-- **Die Hilfsmittel** bleiben gesperrt, solange du in der Arena bist, sobald sie begonnen hat, auch zwischen zwei
+- **Die Hilfsmittel** bleiben gesperrt, solange Sie in der Arena sind, sobald sie begonnen hat, auch zwischen zwei
   Partien, da die nächste innerhalb von Sekunden kommt: die Engine, der Baum, die Cloud, die Tablebases, der Assistent
   und die Berichte (das Dossier eines Spielers, ein Eröffnungsbericht, eine Kreuztabelle). *Pause* gibt sie zurück
   (siehe [Fairplay](#fairplay)).
-- **Ihr Ende**: dein Platz und deine Punkte; jede Partie ist in *Lichess · dein Name*, wie deine beendeten Partien
-  (siehe [Deine beendeten Partien](#deine-beendeten-partien)), ihre Auswertung dann angeboten: *Die letzte Partie
-  auswerten*, *Ihre Partien in der Liste*. RookStudio während einer Arena zu schließen, fragt zuerst: *Pausieren und
-  schließen* oder *Bleiben* (Esc).
+- **Das Ende**: Ihr Platz und Ihre Punkte; jede Partie ist in *Lichess · Ihr Name*, wie Ihre beendeten Partien (siehe
+  [Ihre beendeten Partien](#ihre-beendeten-partien)), ihre Auswertung dann angeboten: *Die letzte Partie auswerten*,
+  *Partien in der Liste*. RookStudio während einer Arena zu schließen, fragt zuerst: *Pausieren und schließen* oder
+  *Bleiben* (Esc).
 - **Ein Turnier nach Schweizer System**, für die Mitglieder seines Teams: seine Runde von so vielen, die Tabelle nach
-  seiner letzten Runde (Punkte, Feinwertung, Performance), deine Partien Runde für Runde und die Zeit der nächsten
-  Runde. Zwei Minuten vorher sagt es ein Hinweis in der Fensterecke, wo immer du bist; deine Partie öffnet sich von
-  selbst auf der Seite Brett, und eine Partie, deren ersten Zug du nicht rechtzeitig spielst, ist verloren. *Seine
-  Partien in der Mosaikansicht* zeigt die Partien der Runde seiner ersten acht. Ist es vorbei, nimmt *In einer
-  Datenbank aufbewahren…* seine Partien, jede mit ihrer Runde, und seine Tabelle (seine TRF-Datei) in *Lichess-Turniere*
-  oder eine andere deiner Datenbanken auf: Die Kreuztabelle der Datenbank liest sie dann, spielfreie Runden
-  und späte Einstiege eingeschlossen (siehe [Turniere und Kreuztabellen](#turniere-und-kreuztabellen)), einen Klick
-  entfernt mit *Seine Kreuztabelle öffnen*.
+  seiner letzten Runde (Punkte, Feinwertung, Performance), Ihre Partien Runde für Runde und die Zeit der nächsten Runde.
+  Zwei Minuten vorher sagt es ein Hinweis in der Fensterecke, wo immer Sie sind; Ihre Partie öffnet sich von selbst auf
+  der Seite Brett, und eine Partie, deren ersten Zug Sie nicht rechtzeitig spielen, ist verloren. *Seine Partien in der
+  Mosaikansicht* zeigt die Partien der Runde seiner ersten acht. Ist es vorbei, nimmt *In einer Datenbank aufbewahren…*
+  seine Partien, jede mit ihrer Runde, und seine Tabelle (seine TRF-Datei) in *Lichess-Turniere* oder eine andere Ihrer
+  Datenbanken auf: Die Kreuztabelle der Datenbank liest sie dann, spielfreie Runden und späte Einstiege eingeschlossen
+  (siehe [Turniere und Kreuztabellen](#turniere-und-kreuztabellen)), einen Klick entfernt mit *Seine Kreuztabelle
+  öffnen*.
 
 Was den Computer verlässt: beim Verfolgen das abgefragte Turnier und seine Partien, ohne Konto; beim Beitreten, mit
-deinem Token, der Beitritt, die Pause und deine Züge. Eine Anfrage nach der anderen, eine Minute nach einem 429. Strg+K
+Ihrem Token, der Beitritt, die Pause und Ihre Züge. Eine Anfrage nach der anderen, eine Minute nach einem 429. Strg+K
 hat *Eine Arena oder ein Turnier nach Schweizer System auf Lichess spielen*, *Der Arena beitreten: …*, *In der Arena
 pausieren*, *Zurück zur Arena*, *Berserk* und *Das Turnier nach Schweizer System in einer Datenbank aufbewahren…*.
 
@@ -3179,52 +3170,52 @@ pausieren*, *Zurück zur Arena*, *Berserk* und *Das Turnier nach Schweizer Syste
 <!-- en: the-lichess-page 0c6f9833 -->
 
 Alles hier ist optional: RookStudio funktioniert ohne Konto und ohne Internet, und was an Lichess geht, steht dort, wo
-du es entscheidest. Ihre rechte Spalte enthält die Dienste: die Übertragungen, die Turniere von Lichess, Lichess TV,
-die verfolgten Spieler, die offline aufbewahrten Bewertungen, *Deine Engines auf lichess.org*, sobald eine deiner
-Engines dem Analysebrett von lichess.org angeboten ist (siehe [Deine Engine auf
-lichess.org](#deine-engine-auf-lichessorg)), und was die Analyse online abfragen darf.
+Sie es entscheiden. Die rechte Spalte der Seite enthält die Dienste: die Übertragungen, die Turniere von Lichess,
+Lichess TV, die verfolgten Spieler, die offline aufbewahrten Bewertungen, *Ihre Engines auf lichess.org*, sobald eine
+Ihrer Engines dem Analysebrett von lichess.org angeboten ist (siehe [Ihre Engine auf
+lichess.org](#ihre-engine-auf-lichessorg)), und was die Analyse online abfragen darf.
 
-### Dein Konto verknüpfen
+### Ihr Konto verknüpfen
 <!-- en: linking-your-account 8b1bc649 -->
 
-*Konto verknüpfen…* öffnet lichess.org im Browser, wo du RookStudio den Zugriff erlaubst, ohne ihm ein Passwort zu
+*Konto verknüpfen…* öffnet lichess.org im Browser, wo Sie RookStudio den Zugriff erlauben, ohne ihm ein Passwort zu
 geben. Lichess schickt den Browser zurück an 127.0.0.1, auf einen Port, auf dem nur RookStudio während der Verknüpfung
 lauscht; ohne Antwort innerhalb von 5 Minuten bricht die Verknüpfung von selbst ab. Öffnet sich kein Browser, erscheint
 die Adresse, um sie in einen Browser auf diesem Computer einzufügen.
 
 Verknüpft nennt die Karte den Namen des Kontos und wann sein Token abläuft (nach einem Jahr; *Erneuern…* einen Monat
-vorher). RookStudio liest nur deinen Namen und öffentliche Daten und fragt nach mehr, wenn eine Funktion es braucht:
-zum Beispiel, um die Übertragungen zu lesen. Das Token wird in deinem Profil gespeichert, nur für dich lesbar;
-*Trennen* widerruft es bei Lichess und löscht es hier, und deine Datenbanken bleiben. Ein verknüpftes Konto bringt den
-Eröffnungsexplorer von Lichess in den Tab Baum (die Meister, alle Spieler, ein Spieler) und deine Partien schneller
+vorher). RookStudio liest nur Ihren Namen und öffentliche Daten und fragt nach mehr, wenn eine Funktion es braucht: zum
+Beispiel, um die Übertragungen zu lesen. Das Token wird in Ihrem Profil gespeichert, nur für Sie lesbar; *Trennen*
+widerruft es bei Lichess und löscht es hier, und Ihre Datenbanken bleiben. Ein verknüpftes Konto bringt den
+Eröffnungsexplorer von Lichess in den Tab Baum (die Meister, alle Spieler, ein Spieler) und Ihre Partien schneller
 abgeglichen, auch die privaten.
 
 ### Partien eines Spielers
 <!-- en: a-players-games 3d841cf1 -->
 
-*Partien eines Spielers* importiert die öffentlichen Partien eines Lichess-Spielers, deine oder die eines anderen, in
-eine Datenbank (*Lichess · Name*), auch ohne Konto: *Importieren*, dann *Abgleichen* für die seither gespielten
-Partien. Die Partien kommen in Stapeln, die ältesten zuerst, und was empfangen wurde, bleibt, wenn du abbrichst. *Was
-abgefragt wird*: die Bedenkzeiten (alle; Blitz, Schnellschach und klassisch; klassisch und Fernschach), ab wann (die
-erste Partie, vor einem Jahr, ein Datum), nur Standardschach und Chess960. Die Partien behalten ihren Link zu lichess.org,
-ihre Uhren und die Bewertungen von Lichess. *Neue Partien zählen, wenn sich die Startseite öffnet* fragt Lichess
-höchstens einmal pro Stunde, mit dem Namen des Spielers.
+*Partien eines Spielers* importiert die öffentlichen Partien eines Lichess-Spielers, Ihre oder die eines anderen, in
+eine Datenbank (*Lichess · Name*), auch ohne Konto: *Importieren*, dann *Abgleichen* für die seither gespielten Partien.
+Die Partien kommen in Stapeln, die ältesten zuerst, und was empfangen wurde, bleibt, wenn Sie abbrechen. *Was abgefragt
+wird*: die Bedenkzeiten (alle; Blitz, Schnellschach und klassisch; klassisch und Fernschach), ab wann (die erste Partie,
+vor einem Jahr, ein Datum), nur Standardschach und Chess960. Die Partien behalten ihren Link zu lichess.org, ihre Uhren
+und die Bewertungen von Lichess. *Neue Partien zählen, wenn sich die Startseite öffnet* fragt Lichess höchstens einmal
+pro Stunde, mit dem Namen des Spielers.
 
-### Deine Lichess-Studien
+### Ihre Lichess-Studien
 <!-- en: your-lichess-studies 11bcbad8 -->
 
-*Deine Studien* auf der Seite Lichess listet die Studien deines verknüpften Kontos auf, die zuletzt geänderten zuerst.
-Beim ersten Öffnen der Karte bittet RookStudio Lichess um die Berechtigung, deine Studien zu lesen (*Auf Lichess
-erlauben…*): Mit ihr werden auch deine privaten und nicht gelisteten Studien aufgelistet; *Ohne sie* nur die
+*Ihre Studien* auf der Seite Lichess listet die Studien Ihres verknüpften Kontos auf, die zuletzt geänderten zuerst.
+Beim ersten Öffnen der Karte bittet RookStudio Lichess um die Berechtigung, Ihre Studien zu lesen (*Auf Lichess
+erlauben…*): Mit ihr werden auch Ihre privaten und nicht gelisteten Studien aufgelistet; *Ohne sie* nur die
 öffentlichen. Die Liste von Lichess nennt den Namen jeder Studie und wann sie sich zuletzt geändert hat; ihre Kapitel
 erscheinen, sobald sie gelesen wurde, und ihre Sichtbarkeit bei den von RookStudio erstellten Studien. Die Studie eines
 anderen kommt über ihren Link (siehe [Lichess-Links](#lichess-links)).
 
-Ein Klick auf eine Studie liest sie beim ersten Mal: Ihre Kapitel erscheinen und bleiben in deinem Profil, auch offline.
+Ein Klick auf eine Studie liest sie beim ersten Mal: Die Kapitel erscheinen und bleiben in Ihrem Profil, auch offline.
 *Ein Kapitel auf dem Brett öffnen* (oder ein Doppelklick darauf) öffnet es, aus der Sicht der Seite, von der Lichess es
 zeigt. *In eine Datenbank importieren* legt jedes Kapitel als Partie in eine Datenbank: *Lichess-Studien*, angelegt,
 wenn sie fehlt, oder eine andere, daneben gewählt. Beim nächsten Mal, oder mit *Neu einlesen* nach einem Import, werden
-nur die seither geänderten Kapitel ersetzt und die neuen hinzugefügt; eine Partie, die du dort gelöscht hast, bleibt
+nur die seither geänderten Kapitel ersetzt und die neuen hinzugefügt; eine Partie, die Sie dort gelöscht haben, bleibt
 gelöscht. *Zur Theoriestudie machen* zeigt ihre Kommentare im Tab Baum, mit der Studie neu gelesen (siehe
 [Theoriestudien](#theoriestudien)); eine nie gelesene Studie wird zuerst gelesen.
 
@@ -3234,17 +3225,17 @@ Karte und auf ihrer Zeile, wenn die Karte zugeklappt ist, mit *Neu einlesen*: Vo
 einem Lesen sind die seit dem vorherigen Lesen geänderten Kapitel markiert.
 
 **Vom Brett aus** öffnet *lichess.org…* › *An eine Lichess-Studie…* neben dem Brett eine Karte, die die Partie in eine
-deiner Studien sendet (eine volle, mit 64 Kapiteln, wird nicht angeboten) oder in eine neue, deren Name und Sichtbarkeit
+Ihrer Studien sendet (eine volle, mit 64 Kapiteln, wird nicht angeboten) oder in eine neue, deren Name und Sichtbarkeit
 dort gewählt werden: privat, nicht gelistet oder öffentlich, privat zuerst. Der Name des Kapitels, die Seite, aus deren
 Sicht es gezeigt wird, und ob die Kommentare des Assistenten mitgehen (als einfache Kommentare nach denen des Zugs)
 werden in derselben Karte gewählt; Enter sendet, Esc schließt sie. Gesendet wird die Partie als PGN: ihre Kopfdaten,
-Züge und Varianten, deine Kommentare und Symbole, ihre Pfeile und Felder, ihre Uhren; die Daten der Engines, die
-Bewertungen und alles andere von dir bleiben hier. Das erste Senden bittet Lichess um die Berechtigung, in deine Studien
-zu schreiben. Einmal gesendet: *Auf lichess.org öffnen* oder *Link kopieren*.
+Züge und Varianten, Ihre Kommentare und Symbole, ihre Pfeile und Felder, ihre Uhren; die Daten der Engines, die
+Bewertungen und alles andere von Ihnen bleiben hier. Das erste Senden bittet Lichess um die Berechtigung, in Ihre
+Studien zu schreiben. Einmal gesendet: *Auf lichess.org öffnen* oder *Link kopieren*.
 
 Später sagt der Streifen über den Zügen *An Lichess gesendet · 2 Änderungen seitdem*, mit *Änderungen senden*: Die Züge,
 Varianten und Notizen des Kapitels werden auf Lichess durch die der Partie ersetzt, auch ihre Tags, wenn sie sich
-geändert haben. Nichts geht von selbst. Ein aus deinen Studien geöffnetes Kapitel sagt *Aus deiner Lichess-Studie* und
+geändert haben. Nichts geht von selbst. Ein aus Ihren Studien geöffnetes Kapitel sagt *Aus Ihrer Lichess-Studie* und
 sendet seine Änderungen genauso.
 
 Die Grenzen von Lichess: 64 Kapitel pro Studie, 30 neue Studien pro Tag.
@@ -3256,9 +3247,9 @@ Die laufenden offiziellen Übertragungen, die bekanntesten zuerst (*Alle laufend
 die nächsten. *Folgen* öffnet eine Runde in einem Mosaik auf der Seite Lichess: die Karte jeder Partie mit den Namen,
 den Uhren, dem letzten Zug, der Bewertungsleiste sowie der Bewertung und der Variante der unter *Analysiert von*
 gewählten Engine; rechts die gewählte Partie mit ihren letzten Zügen, *Auf dem Brett verfolgen* und *PGN kopieren*, dann
-die Runde. Die Partien werden auf deinem Computer analysiert, mit deiner Engine, so viele gleichzeitig, wie es die von
-den Turnieren übrig gelassenen Kerne erlauben, die gewählte Partie zuerst, und nur solange das Mosaik zu sehen ist. Auf
-dem Brett geht die Partie mit jedem empfangenen Zug weiter; gehst du zum Analysieren zurück, läuft sie im Hintergrund
+die Runde. Die Partien werden auf Ihrem Computer analysiert, mit Ihrer Engine, so viele gleichzeitig, wie es die von den
+Turnieren übrig gelassenen Kerne erlauben, die gewählte Partie zuerst, und nur solange das Mosaik zu sehen ist. Auf dem
+Brett geht die Partie mit jedem empfangenen Zug weiter; gehen Sie zum Analysieren zurück, läuft sie im Hintergrund
 weiter, und *Zurück zu Live* holt sie zurück; *Zurück zum Mosaik* (Esc) führt zur Runde zurück.
 
 Lichess lässt ohne Konto vier Runden gleichzeitig verfolgen, mit Konto acht. Seit August 2026 bremst es eine
@@ -3291,7 +3282,7 @@ gerade laufenden Übertragungen.
 Eine mit Strg+V auf der Seite Brett oder auf der Seite Datenbanken eingefügte Lichess-Adresse wird erkannt, ohne Lichess
 etwas zu fragen: eine Partie (`lichess.org/abcd1234`, mit `/white`, `/black` oder einem Zug nach `#`), eine Studie oder
 eines ihrer Kapitel, eine Runde oder ein Turnier einer Übertragung, eine Arena, ein Turnier nach Schweizer System, ein
-Spieler (`lichess.org/@/name`) oder deine Lesezeichen. Bei einer Adresse, die RookStudio nicht kennt, wird das gesagt,
+Spieler (`lichess.org/@/name`) oder Ihre Lesezeichen. Bei einer Adresse, die RookStudio nicht kennt, wird das gesagt,
 und nichts wird abgefragt.
 
 Eine Karte sagt dann, was es ist, wohin seine Partien gehen und was bei Lichess abgefragt wird; Enter führt es aus, Esc
@@ -3299,7 +3290,7 @@ schließt sie:
 
 - eine Partie oder ein Kapitel öffnet sich auf dem Brett, mit der Seite und dem Zug, die die Adresse zeigt, oder kommt
   in eine Datenbank;
-- eine Studie, eine Übertragung, eine Arena, ein Turnier nach Schweizer System oder deine Lesezeichen kommen im
+- eine Studie, eine Übertragung, eine Arena, ein Turnier nach Schweizer System oder Ihre Lesezeichen kommen im
   Hintergrund in eine Datenbank, ihre Partien gezählt, wie sie kommen, mit *Abbrechen*; dann *Datenbank öffnen*;
 - eine laufende Runde lässt sich stattdessen live verfolgen (siehe [Offizielle
   Übertragungen](#offizielle-übertragungen));
@@ -3307,57 +3298,57 @@ schließt sie:
 
 Angeboten wird die auf der Seite Datenbanken gewählte Datenbank, wenn der Link dort eingefügt wurde, sonst
 *Lichess-Partien*, *Lichess-Studien*, *Übertragungen*, *Lichess-Turniere* oder *Lichess-Lesezeichen*, angelegt, wenn sie
-fehlt; eine andere lässt sich wählen. Eine Partie wird über ihre ID abgefragt, ohne Konto; eine private Studie mit
-deinem Token; Übertragungen mit einem Konto, das sie lesen darf, einmal angefragt, wie zum Verfolgen einer Runde; deine
+fehlt; eine andere lässt sich wählen. Eine Partie wird über ihre ID abgefragt, ohne Konto; eine private Studie mit Ihrem
+Token; Übertragungen mit einem Konto, das sie lesen darf, einmal angefragt, wie zum Verfolgen einer Runde; Ihre
 Lesezeichen brauchen ein verknüpftes Konto.
 
 ### Fairplay
 <!-- en: fair-play ca194626 -->
 
-Lichess verbietet jede Hilfe während einer Partie. Mit verknüpftem Konto hält sich RookStudio daran, wo immer du
-spielst, im Browser oder auf einem Telefon:
+Lichess verbietet jede Hilfe während einer Partie. Mit verknüpftem Konto hält sich RookStudio daran, wo immer Sie
+spielen, im Browser oder auf einem Telefon:
 
-- solange eine deiner Live-Partien dauert, sperrt die Seite Brett ihre Tabs Analyse, Baum, Referenzen und Fragen, und
+- solange eine Ihrer Live-Partien dauert, sperrt die Seite Brett ihre Tabs Analyse, Baum, Referenzen und Fragen, und
   weder die Engine noch die Drohung, die Tablebases, die Cloud oder der Assistent sehen sich irgendeine Stellung an; die
   Bretter zeigen keinen der Pfeile der Analyse und nicht ihre Bewertung, auch nicht die der Suche, die die Sperre
   angehalten hat. Eine laufende Auswertung hält an, ihre erledigten Durchgänge bleiben erhalten. Engine-Turniere laufen
   weiter, ohne Analyse auf ihrem Brett. Alles kommt von selbst zurück, wenn die Partie endet.
 - eine Fernpartie sperrt die Engine, die Cloud, die Tablebases und den Assistenten für die Partie auf dem Brett, die
   durch ihre Stellung geht, vom ersten Zug bis zu dem, was folgt, eine aus einer Variante gezeigte Stellung dieser
-  Partie eingeschlossen; Lichess erlaubt dort ein Buch und eine Datenbank, also bleiben der Baum deiner Datenbanken und
+  Partie eingeschlossen; Lichess erlaubt dort ein Buch und eine Datenbank, also bleiben der Baum Ihrer Datenbanken und
   ihre Referenzpartien offen. Vor ihrem ersten Zug sperrt sie nur die Ausgangsstellung: Jede Partie geht durch sie. Bei
   jeder anderen Partie funktioniert alles.
-- solange du von RookStudio aus in einer Arena bist, bleiben alle Hilfsmittel auch zwischen zwei Partien gesperrt, mit
+- solange Sie von RookStudio aus in einer Arena sind, bleiben alle Hilfsmittel auch zwischen zwei Partien gesperrt, mit
   ihnen die Berichte, bis *Pause* (Alt+P) oder zum Ende der Arena (siehe [Arenen und Turniere nach Schweizer
   System](#arenen-und-turniere-nach-schweizer-system)).
 
-Ein Banner auf der Seite Brett sagt, welche Partie was sperrt. Die Karte Lichess der Startseite listet deine laufenden
-Partien auf, die, in denen du am Zug bist, zuerst, jede mit ihrer Uhr oder der verbleibenden Zeit für den Zug, und *Auf
-lichess.org öffnen* oder *Aufs Brett*, sobald RookStudio deine Partien spielen darf (siehe [Eine Partie auf
-Lichess](#eine-partie-auf-lichess)). Die Partien deines Lichess-Bots sind nicht deine und sperren nichts; während deiner
+Ein Banner auf der Seite Brett sagt, welche Partie was sperrt. Die Karte Lichess der Startseite listet Ihre laufenden
+Partien auf, die, in denen Sie am Zug sind, zuerst, jede mit ihrer Uhr oder der verbleibenden Zeit für den Zug, und *Auf
+lichess.org öffnen* oder *Aufs Brett*, sobald RookStudio Ihre Partien spielen darf (siehe [Eine Partie auf
+Lichess](#eine-partie-auf-lichess)). Die Partien Ihres Lichess-Bots sind nicht Ihre und sperren nichts; während Ihrer
 eigenen Live-Partie wird die Suche des Bots nicht gezeigt (siehe [Ein Lichess-Bot](#ein-lichess-bot)). Lichess TV zeigt
-deine eigenen Partien nie, auch nicht hervorgehoben, und die Engines des Mosaiks pausieren während deiner Live-Partie
-(siehe [Lichess TV](#lichess-tv)). Deine dem Analysebrett von lichess.org angebotene Engine pausiert während deiner
-Live-Partie und analysiert nie die Stellungen deiner Fernpartien (siehe [Deine Engine auf
-lichess.org](#deine-engine-auf-lichessorg)).
+Ihre eigenen Partien nie, auch nicht hervorgehoben, und die Engines des Mosaiks pausieren während Ihrer Live-Partie
+(siehe [Lichess TV](#lichess-tv)). Ihre dem Analysebrett von lichess.org angebotene Engine pausiert während Ihrer
+Live-Partie und analysiert nie die Stellungen Ihrer Fernpartien (siehe [Ihre Engine auf
+lichess.org](#ihre-engine-auf-lichessorg)).
 
-Deine laufenden Partien werden mit dem Token deines Kontos abgefragt, wenn die Startseite erscheint, alle halbe Minute,
+Ihre laufenden Partien werden mit dem Token Ihres Kontos abgefragt, wenn die Startseite erscheint, alle halbe Minute,
 solange eine Live-Partie dauert, und alle zehn Minuten, solange eine Fernpartie läuft. Die Seite Lichess bietet einmal
-an, stattdessen auf ihren Beginn und ihr Ende zu hören, solange RookStudio offen ist: eine weitere Berechtigung, deine
-Herausforderungen lesen; die Berechtigung, deine Partien zu spielen (siehe [Auf Lichess](#auf-lichess)), hört sie über
-denselben Strom. RookStudio liest nur die Züge der Partien, die du von ihm aus spielst, und spielt nur die Züge, die du
-spielst. Ohne eine der beiden Berechtigungen greift die Sperre, wenn die Startseite erscheint.
+an, stattdessen auf ihren Beginn und ihr Ende zu hören, solange RookStudio offen ist: eine weitere Berechtigung, Ihre
+Herausforderungen lesen; die Berechtigung, Ihre Partien zu spielen (siehe [Auf Lichess](#auf-lichess)), hört sie über
+denselben Strom. RookStudio liest nur die Züge der Partien, die Sie von ihm aus spielen, und spielt nur die Züge, die
+Sie spielen. Ohne eine der beiden Berechtigungen greift die Sperre, wenn die Startseite erscheint.
 
-### Deine beendeten Partien
+### Ihre beendeten Partien
 <!-- en: your-finished-games 3109239c -->
 
-Wenn eine deiner Partien endet, holt RookStudio sie in *Lichess · dein Name*, eine Datenbank, die angelegt wird, wenn
-sie fehlt, mit ihren Uhren, ihrer Eröffnung und, wenn du Lichess um eine Analyse gebeten hast, den Bewertungen von
+Wenn eine Ihrer Partien endet, holt RookStudio sie in *Lichess · Ihr Name*, eine Datenbank, die angelegt wird, wenn sie
+fehlt, mit ihren Uhren, ihrer Eröffnung und, wenn Sie Lichess um eine Analyse gebeten haben, den Bewertungen von
 Lichess. Ein Banner auf der Seite Brett und eine Zeile auf der Startseite sagen, wie sie endete; *Auswerten* (Enter)
 fragt Lichess noch einmal nach seiner Analyse, die inzwischen angefordert worden sein kann, öffnet die Partie und
 startet ihre Auswertung. *Nicht jetzt* (Esc) legt das Banner beiseite.
 
-Die Analyse von Lichess erscheint dann neben der deiner Engine: ihre Kurve auf der Grafik und die Genauigkeit jeder
+Die Analyse von Lichess erscheint dann neben der Ihrer Engine: ihre Kurve auf der Grafik und die Genauigkeit jeder
 Analyse unter den Zahlen der beiden Seiten im Tab Auswertung, für beide mit derselben Formel. *Meine beendeten Partien
 sofort auswerten* auf der Seite Lichess startet die Auswertung von selbst, außer das Brett hat eine Partie mit
 ungespeicherten Änderungen oder laufende Arbeit; dann bietet das Banner sie an. Die Partien einer Arena kommen auf
@@ -3366,17 +3357,17 @@ dieselbe Weise, ihre Auswertung am Ende der Arena angeboten.
 ### Verfolgte Spieler
 <!-- en: followed-players 9a60f4cb -->
 
-Die Karte *Verfolgte Spieler* der Seite Lichess listet die Spieler auf, denen dein Konto auf Lichess folgt, und die, die
-du über ihren Namen hinzufügst, jeden mit einem Punkt: rot, solange er spielt, mit der Bedenkzeit der Partie, grün, wenn
-er online ist. Ihr Status wird alle fünfzehn Sekunden abgefragt, solange die Karte oder ihr Mosaik zu sehen ist, ohne
-Konto.
+Die Karte *Verfolgte Spieler* der Seite Lichess listet die Spieler auf, denen Ihr Konto auf Lichess folgt, und die, die
+Sie über ihren Namen hinzufügen, jeden mit einem Punkt: rot, solange er spielt, mit der Bedenkzeit der Partie, grün,
+wenn er online ist. Der Status wird alle fünfzehn Sekunden abgefragt, solange die Karte oder ihr Mosaik zu sehen ist,
+ohne Konto.
 
-*Ihre Partien im Mosaik* zeigt die Partien, die sie gerade spielen, im Mosaik der Übertragungen, jede von deiner Engine
-analysiert, höchstens acht, so viele, wie Lichess einer Adresse erlaubt, die Runden, die du verfolgst, und die Partien
-von Lichess TV mitgezählt; Lichess zeigt ihre Züge drei Züge verzögert, für alle. Eine beendete Partie bleibt mit ihrem
-Ergebnis, bis eine andere ihren Platz einnimmt. Um zu lesen, wem dein Konto folgt, braucht es eine weitere Berechtigung,
-beim ersten Mal angefragt; *Ohne sie* werden die über ihren Namen hinzugefügten Spieler verfolgt. Dein eigenes Konto und
-deine eigenen Partien erscheinen dort nie.
+*Die Partien der Spieler im Mosaik* zeigt die Partien, die sie gerade spielen, im Mosaik der Übertragungen, jede von
+Ihrer Engine analysiert, höchstens acht, so viele, wie Lichess einer Adresse erlaubt, die Runden, die Sie verfolgen, und
+die Partien von Lichess TV mitgezählt; Lichess zeigt ihre Züge drei Züge verzögert, für alle. Eine beendete Partie
+bleibt mit ihrem Ergebnis, bis eine andere ihren Platz einnimmt. Um zu lesen, wem Ihr Konto folgt, braucht es eine
+weitere Berechtigung, beim ersten Mal angefragt; *Ohne sie* werden die über ihren Namen hinzugefügten Spieler verfolgt.
+Ihr eigenes Konto und Ihre eigenen Partien erscheinen dort nie.
 
 ### Lichess TV
 <!-- en: lichess-tv 820042bb -->
@@ -3388,30 +3379,30 @@ mit ihren Wertungen und ihre Bedenkzeit. Die Liste wird neu abgerufen, wenn die 
 30 Sekunden.
 
 *Mosaik* zeigt die laufenden Partien des Kanals im Mosaik der Übertragungen, seiner dritten Quelle: Die Zeile oben darin
-wechselt von einer zur anderen (*Übertragungen*, *Verfolgte Spieler*, *Lichess TV*, *Lichess-Turniere*), und die Kanäle sind
-Chips darunter.
-Dieselben Kacheln, eine Engine von dir für jede Partie, die gewählte Partie rechts mit *Auf dem Brett verfolgen*.
-Lichess listet bis zu 30 Partien pro Kanal auf und lässt eine Adresse 8 Partien gleichzeitig verfolgen, die Runden, die
-du verfolgst (je eine), und die Partien der verfolgten Spieler mitgezählt: Das Mosaik zeigt, was übrig bleibt, die
-hervorgehobene Partie zuerst. Eine beendete Partie zeigt ein paar Sekunden lang ihr Ergebnis und macht dann einer
-anderen des Kanals Platz. Lichess zeigt die Züge jedem Zuschauer drei Züge verzögert, und das Mosaik sagt es.
+wechselt von einer zur anderen (*Übertragungen*, *Verfolgte Spieler*, *Lichess TV*, *Lichess-Turniere*), und die Kanäle
+sind Chips darunter. Dieselben Kacheln, eine Engine von Ihnen für jede Partie, die gewählte Partie rechts mit *Auf dem
+Brett verfolgen*. Lichess listet bis zu 30 Partien pro Kanal auf und lässt eine Adresse 8 Partien gleichzeitig
+verfolgen, die Runden, die Sie verfolgen (je eine), und die Partien der verfolgten Spieler mitgezählt: Das Mosaik zeigt,
+was übrig bleibt, die hervorgehobene Partie zuerst. Eine beendete Partie zeigt ein paar Sekunden lang ihr Ergebnis und
+macht dann einer anderen des Kanals Platz. Lichess zeigt die Züge jedem Zuschauer drei Züge verzögert, und das Mosaik
+sagt es.
 
 *Brett* (oder ein Doppelklick auf eine Kachel) öffnet die Partie auf dem Brett, das ihr folgt; die Karte über seiner
 Spalte sagt, was sie ist: *Lichess TV · Blitz · die hervorgehobene Partie, 3+0*. Wenn sie endet, geht das Brett von
 selbst zur nächsten hervorgehobenen Partie des Kanals über, die verlassene Partie mit Strg+Tab erreichbar; *Bei dieser
-Partie bleiben* hält das Brett bei ihr. *Diese Partie behalten…* speichert sie an ihrem Ende in einer Datenbank deiner
-Wahl: *Lichess TV*, die angelegt wird, wenn sie fehlt, oder einer anderen von dir; bis dahin wartet sie in deinem
+Partie bleiben* hält das Brett bei ihr. *Diese Partie behalten…* speichert sie an ihrem Ende in einer Datenbank Ihrer
+Wahl: *Lichess TV*, die angelegt wird, wenn sie fehlt, oder einer anderen von Ihnen; bis dahin wartet sie in Ihrem
 Profil, auch wenn RookStudio geschlossen wird. *Zurück zum Mosaik* (Esc) führt zum Mosaik des Kanals zurück.
 
 Auf der Seite Engines hat die Karte einer Engine *Lichess TV: Bots, Computer*: die besten Bots von Lichess oder Spieler
 gegen seine KI im Mosaik, jede Partie von dieser Engine analysiert.
 
-Deine eigenen Partien erscheinen nie, auch nicht hervorgehoben: die deines verknüpften Kontos und die deines
-Lichess-Bots (siehe [Ein Lichess-Bot](#ein-lichess-bot)). Solange eine deiner Live-Partien dauert, pausieren die Engines
-des Mosaiks (siehe [Fairplay](#fairplay)). Was den Computer verlässt: der abgefragte Kanal und die verfolgten Partien,
-ohne Konto; nichts wird von selbst gespeichert. Strg+K hat *Lichess TV*, jeden Kanal im Mosaik (und auf dem Brett,
-sobald die Karte abgerufen wurde) und für die Partie des Bretts Befehle, um bei ihr zu bleiben oder zur nächsten Partie
-des Kanals überzugehen, sie zu behalten und zum Mosaik zurückzukehren.
+Ihre eigenen Partien erscheinen nie, auch nicht hervorgehoben: die Ihres verknüpften Kontos und die Ihres Lichess-Bots
+(siehe [Ein Lichess-Bot](#ein-lichess-bot)). Solange eine Ihrer Live-Partien dauert, pausieren die Engines des Mosaiks
+(siehe [Fairplay](#fairplay)). Was den Computer verlässt: der abgefragte Kanal und die verfolgten Partien, ohne Konto;
+nichts wird von selbst gespeichert. Strg+K hat *Lichess TV*, jeden Kanal im Mosaik (und auf dem Brett, sobald die Karte
+abgerufen wurde) und für die Partie des Bretts Befehle, um bei ihr zu bleiben oder zur nächsten Partie des Kanals
+überzugehen, sie zu behalten und zum Mosaik zurückzukehren.
 
 ### Lichess-Turniere
 <!-- en: lichess-tournaments fe42cfa6 -->
@@ -3419,25 +3410,25 @@ des Kanals überzugehen, sie zu behalten und zum Mosaik zurückzukehren.
 Die Karte *Lichess-Turniere* der Seite Lichess listet die laufenden und kommenden Arenen von Lichess auf, ohne Konto
 gelesen: *Schnellschach*, *Klassisch* oder *Alle*, jede Zeile mit ihrem Namen, ihrer Bedenkzeit, wann (*noch 38 min*,
 *in 40 min*), ihren Spielern, *Folgen* und *Beitreten* oder warum nicht: *Blitz: auf lichess.org* (ein Klick öffnet
-sie), *Bedingung nicht erfüllt* (unter der Maus welche, mit deinen Werten). Die Arenen der Varianten werden nicht
+sie), *Bedingung nicht erfüllt* (unter der Maus welche, mit Ihren Werten). Die Arenen der Varianten werden nicht
 gezeigt; die Liste wird neu gelesen, wenn die Karte erscheint, höchstens einmal pro Minute.
 
-*Die Turniere nach Schweizer System deiner Teams*, darunter, listet die der Teams auf, in denen du Mitglied bist:
-Deine Teams zu lesen, braucht eine weitere Berechtigung, `team:read`, einmal erfragt (*Meine Teams lesen…*). Jede
-Zeile gibt seine Runden, seine Bedenkzeit, wann, seine Spieler und *Beitreten* an; *Folgen*, solange es läuft; *In
-einer Datenbank aufbewahren…*, sobald es vorbei ist.
+*Die Turniere nach Schweizer System Ihrer Teams*, darunter, listet die der Teams auf, in denen Sie Mitglied sind: Ihre
+Teams zu lesen, braucht eine weitere Berechtigung, `team:read`, einmal erfragt (*Meine Teams lesen…*). Jede Zeile gibt
+seine Runden, seine Bedenkzeit, wann, seine Spieler und *Beitreten* an; *Folgen*, solange es läuft; *In einer Datenbank
+aufbewahren…*, sobald es vorbei ist.
 
-*Folgen* zeigt das Turnier im Mosaik der Übertragungen, seiner vierten Quelle neben *Übertragungen*, *Verfolgte
-Spieler* und *Lichess TV*: die laufenden Partien seiner ersten acht, wie das Turnier sie liefert, wobei eine beendete
-Partie der nächsten Platz macht; Lichess zeigt ihre Züge drei Züge verzögert und lässt eine Adresse acht Partien
-gleichzeitig verfolgen, die Runden und die Spieler, denen du folgst, mitgezählt; jede wird von deiner Engine
-analysiert, wie es das Mosaik tut. Rechts seine Tabelle, alle 15 Sekunden abgefragt: Platz, Wertung, Bogen (die Punkte
-jeder Partie, die neueste zuletzt wie auf lichess.org, die verdoppelten Punkte einer Serie in Orange) und Punktzahl
-jedes Spielers; bei einem Turnier nach Schweizer System die nach seiner letzten Runde. Ein Klick wählt eine Partie,
-ein Doppelklick öffnet sie auf der Seite Brett; deine eigene Partie erscheint nie. Ein Turnier nach Schweizer System
-listet seine laufenden Partien nicht auf: Sie werden in jeder Runde über die Spieler gefunden, die seiner ersten acht.
-Ohne Konto; nichts wird von selbst aufbewahrt. Strg+K hat *Lichess-Turniere: Arenen und Turniere nach Schweizer
-System*, *Der Arena folgen: …* (sobald die Karte die Liste gelesen hat) und das in der Mosaikansicht verfolgte Turnier.
+*Folgen* zeigt das Turnier im Mosaik der Übertragungen, seiner vierten Quelle neben *Übertragungen*, *Verfolgte Spieler*
+und *Lichess TV*: die laufenden Partien seiner ersten acht, wie das Turnier sie liefert, wobei eine beendete Partie der
+nächsten Platz macht; Lichess zeigt ihre Züge drei Züge verzögert und lässt eine Adresse acht Partien gleichzeitig
+verfolgen, die Runden und die Spieler, denen Sie folgen, mitgezählt; jede wird von Ihrer Engine analysiert, wie es das
+Mosaik tut. Rechts seine Tabelle, alle 15 Sekunden abgefragt: Platz, Wertung, Bogen (die Punkte jeder Partie, die
+neueste zuletzt wie auf lichess.org, die verdoppelten Punkte einer Serie in Orange) und Punktzahl jedes Spielers; bei
+einem Turnier nach Schweizer System die nach seiner letzten Runde. Ein Klick wählt eine Partie, ein Doppelklick öffnet
+sie auf der Seite Brett; Ihre eigene Partie erscheint nie. Ein Turnier nach Schweizer System listet seine laufenden
+Partien nicht auf: Diese werden in jeder Runde über die Spieler gefunden, die seiner ersten acht. Ohne Konto; nichts
+wird von selbst aufbewahrt. Strg+K hat *Lichess-Turniere: Arenen und Turniere nach Schweizer System*, *Der Arena folgen:
+…* (sobald die Karte die Liste gelesen hat) und das in der Mosaikansicht verfolgte Turnier.
 
 ### Eine Partie vorbereiten
 <!-- en: preparing-a-game 2c8891af -->
@@ -3445,17 +3436,17 @@ System*, *Der Arena folgen: …* (sobald die Karte die Liste gelesen hat) und da
 Die Karte *Eine Partie vorbereiten gegen* der Seite Lichess nimmt einen Lichess-Namen und öffnet das Dossier dieses
 Spielers (siehe [Das Dossier eines Spielers](#das-dossier-eines-spielers)) mit angehakter Quelle Lichess. Seine Partien
 aus dem letzten Jahr, Blitz, Schnellschach und klassisch, kommen in eine eigene Datenbank, *Lichess · Name*, beim
-nächsten Mal erneut abgeglichen, und sein öffentliches Profil gibt sein Niveau an. Das Dossier zeigt dann, was er
-online spielt, neben dem, was deine Datenbanken von ihm haben (dem Spieler, dem das Lichess-Konto gehört, sobald
-verknüpft), deine Partien gegen ihn (mit verknüpftem Konto) und die Varianten, die er oft spielt und auf die deine
-Repertoires nicht antworten, über beide Quellen, die häufigsten zuerst; ein Klick auf eine öffnet sie auf dem Brett,
-den Tab Baum auf seinen Partien. Nur sein Name und diese Filter gehen an Lichess. Während eine deiner Partien gegen ihn
-auf Lichess gespielt wird, zeigt das Dossier nichts von ihm.
+nächsten Mal erneut abgeglichen, und sein öffentliches Profil gibt sein Niveau an. Das Dossier zeigt dann, was er online
+spielt, neben dem, was Ihre Datenbanken von ihm haben (dem Spieler, dem das Lichess-Konto gehört, sobald verknüpft),
+Ihre Partien gegen ihn (mit verknüpftem Konto) und die Varianten, die er oft spielt und auf die Ihre Repertoires nicht
+antworten, über beide Quellen, die häufigsten zuerst; ein Klick auf eine öffnet sie auf dem Brett, den Tab Baum auf
+seinen Partien. Nur sein Name und diese Filter gehen an Lichess. Während eine Ihrer Partien gegen ihn auf Lichess
+gespielt wird, zeigt das Dossier nichts von ihm.
 
 ### Die Bewertungen von Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->
 
-Die Karte *Die Bewertungen von Lichess, offline* bewahrt auf deiner Festplatte auf, was die Server von Lichess für 418
+Die Karte *Die Bewertungen von Lichess, offline* bewahrt auf Ihrer Festplatte auf, was die Server von Lichess für 418
 Millionen Stellungen berechnet haben (database.lichess.org, CC0): für jede die Bewertung, die Tiefe und den ersten Zug
 ihrer tiefsten Suche. Danach wird nichts mehr im Netz abgefragt, und eine Bewertung erscheint sofort, wo immer Lichess
 eine hat.
@@ -3463,11 +3454,11 @@ eine hat.
 - **Was aufbewahrt wird**: jede Stellung (etwa 3,6 GB) oder nur die Eröffnungen (etwa 1,5 GB), die Stellungen mit 24
   Steinen oder mehr auf dem Brett. Die Datei von Lichess nennt keine Zugnummer: In den Partien von Lichess sind 24
   Steine oder mehr 89 % der Stellungen der ersten 20 Züge und 8 % der späteren. Die Varianten von Lichess werden
-  ausgelassen: Sie bräuchten fast fünfmal so viel Platz, für das, was deine Engine in einer Sekunde wiederfindet.
+  ausgelassen: Diese bräuchten fast fünfmal so viel Platz, für das, was Ihre Engine in einer Sekunde wiederfindet.
 - **Herunterladen und vorbereiten** (Enter) liest die Datei von Lichess, etwa 21 GB, beim Herunterladen und behält davon
-  nur, was du gewählt hast; *Eine schon heruntergeladene Datei…* liest stattdessen `lichess_db_eval.jsonl.zst` von
-  deiner Festplatte. Während der Vorbereitung braucht es etwas mehr als den doppelten Platz dessen, was es behält; die
-  Karte sagt, wie viel deine Festplatte frei hat.
+  nur, was Sie gewählt haben; *Eine schon heruntergeladene Datei…* liest stattdessen `lichess_db_eval.jsonl.zst` von
+  Ihrer Festplatte. Während der Vorbereitung braucht es etwas mehr als den doppelten Platz dessen, was es behält; die
+  Karte sagt, wie viel Ihre Festplatte frei hat.
 - Die gelesenen Stellungen antworten schon, ein paar Millionen auf einmal, ohne auf das Ende zu warten. *Abbrechen*,
   eine Netzunterbrechung oder das geschlossene Programm: *Fortsetzen* nimmt die Datei dort wieder auf, wo sie aufhörte,
   *Neu beginnen* vergisst, was gelesen wurde.
@@ -3475,7 +3466,7 @@ eine hat.
   neu: *Aktualisieren* fragt database.lichess.org nach ihrem Datum und liest eine neuere Datei, während die aufbewahrten
   Bewertungen antworten, bis sie fertig ist. *Entfernen* gibt die Festplatte frei.
 
-Sie erscheinen an drei Stellen:
+Diese erscheinen an drei Stellen:
 
 - im Tab Analyse: eine Zeile über der Engine, *Lichess offline · +0.31 · Tiefe 46 · 6…e6*, die Bewertung aus der Sicht
   von Weiß (ein Klick zeigt den Zug auf dem Brett);
@@ -3484,7 +3475,7 @@ Sie erscheinen an drei Stellen:
   selten tiefer);
 - im Tab Baum: eine Spalte *Bew.*, die Bewertung nach jedem Zug.
 
-Was den Computer verlässt: die Anfrage nach der Datei an database.lichess.org, sonst nichts. Während eine deiner Partien
+Was den Computer verlässt: die Anfrage nach der Datei an database.lichess.org, sonst nichts. Während eine Ihrer Partien
 auf Lichess gespielt wird, verschwinden sie wie die Engine (siehe [Fairplay](#fairplay)).
 
 ### Online für die Analyse
@@ -3493,10 +3484,10 @@ auf Lichess gespielt wird, verschwinden sie wie die Engine (siehe [Fairplay](#fa
 Drei Dienste, jeder bei seiner ersten Nutzung angefragt (für diese Stellung, immer oder nicht jetzt) und hier geändert:
 
 - **Cloud-Bewertung von Lichess**, im Tab Analyse: Die FEN jeder gezeigten Stellung wird gesendet, ohne Konto, und
-  Lichess antwortet mit den Varianten, die seine Server schon berechnet haben, falls vorhanden. Deine Engine antwortet
+  Lichess antwortet mit den Varianten, die seine Server schon berechnet haben, falls vorhanden. Ihre Engine antwortet
   immer.
-- **Endspiele online, bis 7 Steine**: Für eine Stellung mit sieben Steinen oder weniger, die die Tablebases auf deiner
-  Festplatte nicht kennen, wird ihre FEN an die Lichess-Tablebases gesendet, ohne Konto. Sie liefern das Urteil und
+- **Endspiele online, bis 7 Steine**: Für eine Stellung mit sieben Steinen oder weniger, die die Tablebases auf Ihrer
+  Festplatte nicht kennen, wird ihre FEN an die Lichess-Tablebases gesendet, ohne Konto. Diese liefern das Urteil und
   wie weit das Ende entfernt ist, im Tab Analyse, und jeden Zug nach seinem Ergebnis im Tab Endspiele, mit den
   Hauptvarianten seiner Züge (siehe [Der Tab Endspiele](#der-tab-endspiele)). Ein Gewinn, den die 50-Züge-Regel in ein
   Remis verwandelt, ein „cursed win“ in der Sprache der Tablebases, heißt „Gewonnen, aber remis durch die
@@ -3504,36 +3495,35 @@ Drei Dienste, jeder bei seiner ersten Nutzung angefragt (für diese Stellung, im
   Schlagen, zur nächsten Umwandlung oder zum Matt. Die Prüfung der Endspiele eines beendeten Turniers fragt sie nach ein
   paar Stellungen pro Partie, sobald für diese Prüfung oder immer erlaubt (siehe [Die Endspiele mit den Tablebases
   prüfen](#die-endspiele-mit-den-tablebases-prüfen)).
-- **Explorer von Lichess**, im Tab Baum: Für jede Stellung werden ihre FEN und der gewählte Filter mit deinem Token
-  gesendet; er braucht ein verknüpftes Konto. Nichts aus deinen Datenbanken wird gesendet.
+- **Explorer von Lichess**, im Tab Baum: Für jede Stellung werden ihre FEN und der gewählte Filter mit Ihrem Token
+  gesendet; er braucht ein verknüpftes Konto. Nichts aus Ihren Datenbanken wird gesendet.
 
-Die Antworten werden in deinem Profil gespeichert: die der Tablebases für immer, die der Cloud einen Monat lang. Bittet
+Die Antworten werden in Ihrem Profil gespeichert: die der Tablebases für immer, die der Cloud einen Monat lang. Bittet
 Lichess um eine Pause (zu viele Anfragen in kurzer Zeit), erscheint der Countdown; offline wird gesagt, was weiterhin
 funktioniert.
 
 ## Der Assistent
 <!-- en: the-assistant d3ffeeba -->
 
-Der Assistent kommentiert deine Partien und beantwortet deine Fragen zu ihnen, auf deinem Computer. Er stützt sich auf
-das, was deine Engine, deine Datenbanken und die Endspieldatenbanken feststellen, und sagt es in Worten; wenn nichts es
-belegt, sagt er auch das. Er schreibt auf Englisch oder Französisch (auf Englisch für die anderen Sprachen der
-Oberfläche).
+Der Assistent kommentiert Ihre Partien und beantwortet Ihre Fragen zu ihnen, auf Ihrem Computer. Er stützt sich auf das,
+was Ihre Engine, Ihre Datenbanken und die Endspieldatenbanken feststellen, und sagt es in Worten; wenn nichts es belegt,
+sagt er auch das. Er schreibt auf Englisch oder Französisch (auf Englisch für die anderen Sprachen der Oberfläche).
 
 ### Sein Modell
 <!-- en: its-model 1e5f4544 -->
 
 Der Assistent braucht sein Modell, *RookStudio commentary v11*, einmal von huggingface.co heruntergeladen (etwa 2,7 GB
 auf der Festplatte und etwa 3 GB Arbeitsspeicher im Betrieb), bei Ankunft geprüft; ein abgebrochener Download wird dort
-fortgesetzt, wo er war. Die erste Karte des Tabs Fragen, von *Diesen Zug kommentieren* und der Auswertung bietet es
-an; *Eine GGUF-Datei von der Festplatte…* nimmt ein anderes Modell, das Fragen beantwortet, aber die Kommentare von
-RookStudio nicht gelernt hat (die bleiben bei den Vorlagen). Nur der Download des Modells geht über das Internet: Deine
-Partien, deine Fragen und seine Antworten bleiben auf dem Computer.
+fortgesetzt, wo er war. Die erste Karte des Tabs Fragen, von *Diesen Zug kommentieren* und der Auswertung bietet es an;
+*Eine GGUF-Datei von der Festplatte…* nimmt ein anderes Modell, das Fragen beantwortet, aber die Kommentare von
+RookStudio nicht gelernt hat (die bleiben bei den Vorlagen). Nur der Download des Modells geht über das Internet: Ihre
+Partien, Ihre Fragen und seine Antworten bleiben auf dem Computer.
 
 Das Modell läuft in einem eigenen Prozess, auf der GPU, wenn eine nutzbar ist (ein Kommentar in etwa einer
 Viertelsekunde), sonst auf dem Prozessor (etwa 3 Sekunden). Es wird bei der ersten Frage oder dem ersten Kommentar
 geladen und nach einer Viertelstunde ohne Einsatz entladen, oder mit *Entladen* (auf der Startseite, in den
 **Einstellungen** oder in Strg+K). Während ein Turnier die GPU nutzt, antwortet es auf dem Prozessor (*GPU trotzdem
-nehmen*, wenn du willst); ein Grafiktreiber, der versagt, schickt es auf den Prozessor, und *GPU erneut versuchen*
+nehmen*, wenn Sie wollen); ein Grafiktreiber, der versagt, schickt es auf den Prozessor, und *GPU erneut versuchen*
 versucht es noch einmal. *Einstellungen* > *Assistent*: sein Modell, die GPU oder der Prozessor, die Minuten, bevor es
 entladen wird (0: geladen bis *Entladen*).
 
@@ -3563,12 +3553,12 @@ und kursiv gezeigt, nach einer Sprechblase; unter dem Mauszeiger steht, worauf j
 Stellungen, die Datenbank der Theorie, das Modell oder eine Vorlage. Ohne das Modell sind die Kommentare Vorlagen, aus
 denselben Fakten geschrieben.
 
-Ein Zug, der schon einen Kommentar hat (deinen, die Analyse von Lichess zu einer Partie, den des Kommentators einer
+Ein Zug, der schon einen Kommentar hat (Ihren, die Analyse von Lichess zu einer Partie, den des Kommentators einer
 Partie), behält ihn, wie er ist: Der des Assistenten kommt danach, getrennt, in einem Kasten in seiner Farbe unter
 seinem Namen. Im PGN sind es zwei Kommentare hintereinander, der des Assistenten mit `[%rs assistant]` markiert; ein
 anderes Programm liest zwei Kommentare, und RookStudio gibt jedem wieder seinen Platz. Strg+Z nimmt den Kommentar des
-Assistenten zurück. Ein Doppelklick korrigiert ihn, und er wird deiner: Bei einem Zug, der schon einen Kommentar von
-dir hat, wird der korrigierte Text danach angefügt, als ein einziger Kommentar. Eine Antwort des Tabs Fragen, die zur
+Assistenten zurück. Ein Doppelklick korrigiert ihn, und er wird Ihrer: Bei einem Zug, der schon einen Kommentar von
+Ihnen hat, wird der korrigierte Text danach angefügt, als ein einziger Kommentar. Eine Antwort des Tabs Fragen, die zur
 Notation hinzugefügt wird, ist ebenfalls ein Kommentar des Assistenten.
 
 ## Testsuiten
@@ -3587,13 +3577,13 @@ Die Seite **Suiten** führt eine EPD-Testsuite aus: Stellungen mit ihrem besten 
   Knoten oder einer Tiefe jeder Hardware-Thread. Wenn **Einstellungen** › *Kerne außerhalb von Turnieren* Kerne wählt,
   halten sich die Engines der Suite daran, und die Zahl ist eine pro gewähltem Kern oder pro Thread.
 
-Eine Stellung ist gelöst, wenn der endgültige Zug der Engine eine Lösung ist: einer aus `bm`, keiner aus `am`, oder,
-nur mit Punkten, der Zug mit den meisten. Ihre Lösungszeit ist der Zeitpunkt, an dem sich die Engine auf diesen Zug
-festgelegt hat. Das Raster zeigt die Stellungen gegen die Engines, ✓ mit der Lösungszeit oder ✗ mit dem gespielten
-Zug, und die STS-Punkte; die Summen stehen vorn: gelöste Stellungen, ihre durchschnittliche Zeit und die STS-Punktzahl.
-Ein beendeter Lauf wird in `suites/` im Profil aufbewahrt; *Mit einem gespeicherten Lauf vergleichen…* fügt die
-Spalten eines früheren Laufs derselben Suite hinzu, um Versionen einer Engine zu vergleichen. *CSV exportieren…*
-schreibt das Raster.
+Eine Stellung ist gelöst, wenn der endgültige Zug der Engine eine Lösung ist: einer aus `bm`, keiner aus `am`, oder, nur
+mit Punkten, der Zug mit den meisten. Die Lösungszeit ist der Zeitpunkt, an dem sich die Engine auf diesen Zug
+festgelegt hat. Das Raster zeigt die Stellungen gegen die Engines, ✓ mit der Lösungszeit oder ✗ mit dem gespielten Zug,
+und die STS-Punkte; die Summen stehen vorn: gelöste Stellungen, ihre durchschnittliche Zeit und die STS-Punktzahl. Ein
+beendeter Lauf wird in `suites/` im Profil aufbewahrt; *Mit einem gespeicherten Lauf vergleichen…* fügt die Spalten
+eines früheren Laufs derselben Suite hinzu, um Versionen einer Engine zu vergleichen. *CSV exportieren…* schreibt das
+Raster.
 
 ## Neues Turnier
 <!-- en: new-tournament 6d169de4 -->
@@ -3677,11 +3667,11 @@ Namen). Das Programm bringt Vorgaben mit:
   eigenen Büchern der Engines;
 - Eröffnungen: kein Buch, oder die 960 Stellungen von Chess960.
 
-Ein eigenes Profil, das unter dem Namen einer Vorgabe gespeichert wird, tritt an ihre Stelle; löschst du es (aus seiner
+Ein eigenes Profil, das unter dem Namen einer Vorgabe gespeichert wird, tritt an ihre Stelle; löschen Sie es (aus seiner
 Liste, nach einer Bestätigung), kommt die Vorgabe zurück, und die Einrichtungen und Vorlagen, die es verwendet haben,
 behalten seine Werte. Profile werden in `profiles.json` im Profilordner gespeichert, und die Befehlspalette (Strg+K)
-listet sie auf: Wählst du eines, wird es auf die Einrichtung angewendet. Die Palette öffnet außerdem jede Zeile der
-Einrichtung über ihren Titel und lädt oder speichert Vorlagen. Die Syzygy-Verzeichnisse stehen in keinem Profil: Sie
+listet sie auf: Wählen Sie eines, wird es auf die Einrichtung angewendet. Die Palette öffnet außerdem jede Zeile der
+Einrichtung über ihren Titel und lädt oder speichert Vorlagen. Die Syzygy-Verzeichnisse stehen in keinem Profil: Diese
 gehören zu diesem Computer, und die Abschätzung und die Engines teilen sie sich. Die Zeilen *Parallelität* und *PGN und
 Sonstiges* enthalten, was nur zu diesem Turnier gehört.
 
@@ -3700,29 +3690,28 @@ aus den Engines gebildet.
 Der Tooltip jedes Formats sagt, was es ist.
 
 - *Match*: zwei Engines, A (die getestete Engine; jede Statistik ist aus ihrer Sicht) und B (die Vergleichsbasis). Eine
-  feste Zahl von Partien, bis du es anhältst, oder ein SPRT: elo0, elo1, alpha, beta, Modell (`normalized` verwendet
-  nElo-Grenzen wie fishtest und OpenBench, `logistic` klassische Elo, `bayesian` BayesElo) und eine optionale
-  Höchstzahl von Partien. Die Profile SPRT Verbesserung und keine Verschlechterung geben die üblichen Grenzen vor, und
-  die Zeile unter den Grenzen sagt, wie viele Partien der Test voraussichtlich dauert. *Rechner…* zeichnet, wie der
-  SPRT-Rechner von fishtest, die Wahrscheinlichkeit, dass H1 angenommen wird, und die erwartete Zahl der Partien in
-  Abhängigkeit vom wahren Elo-Unterschied, aus einer erwarteten Remisquote und dem RMS-Bias der Eröffnungen; *Diese Grenzen
-  verwenden* kopiert die ihm gegebenen Grenzen zurück in die Einrichtung. *Elo-Verschiebung* (standardmäßig 0) wird zu
-  beiden Grenzen addiert, um gegen eine Version zu testen, die bekanntlich um so viel stärker oder schwächer ist:
-  [0, 3] mit einer Verschiebung von 5 ergibt den SPRT [5, 8], den die Zusammenfassung, die Übersicht und der
-  Headless-Modus als `SPRT [0, 3] + 5` schreiben; der Rechner und die Zeile unter den Grenzen berücksichtigen sie.
-  *Min. Partien* (standardmäßig 0, keine) hält die Entscheidung zurück, bis so viele Partien gespielt sind, während die
-  LLR weiter berechnet und angezeigt wird, um einen kurzen Test vor einem frühen Glückstreffer zu schützen: Eine LLR
-  jenseits einer Grenze vor diesem Punkt wird unter dem LLR-Balken gemeldet, und das Match geht weiter; sind die
-  Partien erreicht, beendet das nächste Paar, das mit der LLR jenseits einer Grenze endet, das Match. Eine Höchstzahl
-  an Partien unter der Mindestzahl beendet das Match ohne Entscheidung. Das ist der schnellste Weg, zwei Versionen
-  einer Engine zu vergleichen, und mehr braucht es nicht.
-  *Farben* (standardmäßig *Abwechselnd*) legt fest, wer Weiß hat: A und B im Wechsel, oder *A immer mit Weiß* oder *B
-  immer mit Weiß*, wie fastchess' `-noswap` (und `-reverse`), für Vorgabepartien, in denen die stärkere Engine immer die
-  benachteiligte Seite haben muss, oder für eine Eröffnung, die nur von einer Seite erprobt wird. Die Partien gehen
-  weiterhin in Paaren, beide mit denselben Farben, aber jede Partie hat ihre eigene Eröffnung, die nächste des Buchs
-  (wie fastchess' `-games 1`): Die Paare und ihre Statistiken bleiben, das Ergebnis enthält den Vorteil von Weiß, und
-  der RMS-Bias, den das Vertauschen der Farben aufhebt, wird nicht angezeigt. Die Zusammenfassung und der Kopf des
-  Matches zeigen es an.
+  feste Zahl von Partien, bis Sie es anhalten, oder ein SPRT: elo0, elo1, alpha, beta, Modell (`normalized` verwendet
+  nElo-Grenzen wie fishtest und OpenBench, `logistic` klassische Elo, `bayesian` BayesElo) und eine optionale Höchstzahl
+  von Partien. Die Profile SPRT Verbesserung und keine Verschlechterung geben die üblichen Grenzen vor, und die Zeile
+  unter den Grenzen sagt, wie viele Partien der Test voraussichtlich dauert. *Rechner…* zeichnet, wie der SPRT-Rechner
+  von fishtest, die Wahrscheinlichkeit, dass H1 angenommen wird, und die erwartete Zahl der Partien in Abhängigkeit vom
+  wahren Elo-Unterschied, aus einer erwarteten Remisquote und dem RMS-Bias der Eröffnungen; *Diese Grenzen verwenden*
+  kopiert die ihm gegebenen Grenzen zurück in die Einrichtung. *Elo-Verschiebung* (standardmäßig 0) wird zu beiden
+  Grenzen addiert, um gegen eine Version zu testen, die bekanntlich um so viel stärker oder schwächer ist: [0, 3] mit
+  einer Verschiebung von 5 ergibt den SPRT [5, 8], den die Zusammenfassung, die Übersicht und der Headless-Modus als
+  `SPRT [0, 3] + 5` schreiben; der Rechner und die Zeile unter den Grenzen berücksichtigen sie. *Min. Partien*
+  (standardmäßig 0, keine) hält die Entscheidung zurück, bis so viele Partien gespielt sind, während die LLR weiter
+  berechnet und angezeigt wird, um einen kurzen Test vor einem frühen Glückstreffer zu schützen: Eine LLR jenseits einer
+  Grenze vor diesem Punkt wird unter dem LLR-Balken gemeldet, und das Match geht weiter; sind die Partien erreicht,
+  beendet das nächste Paar, das mit der LLR jenseits einer Grenze endet, das Match. Eine Höchstzahl an Partien unter der
+  Mindestzahl beendet das Match ohne Entscheidung. Das ist der schnellste Weg, zwei Versionen einer Engine zu
+  vergleichen, und mehr braucht es nicht. *Farben* (standardmäßig *Abwechselnd*) legt fest, wer Weiß hat: A und B im
+  Wechsel, oder *A immer mit Weiß* oder *B immer mit Weiß*, wie fastchess' `-noswap` (und `-reverse`), für
+  Vorgabepartien, in denen die stärkere Engine immer die benachteiligte Seite haben muss, oder für eine Eröffnung, die
+  nur von einer Seite erprobt wird. Die Partien gehen weiterhin in Paaren, beide mit denselben Farben, aber jede Partie
+  hat ihre eigene Eröffnung, die nächste des Buchs (wie fastchess' `-games 1`): Die Paare und ihre Statistiken bleiben,
+  das Ergebnis enthält den Vorteil von Weiß, und der RMS-Bias, den das Vertauschen der Farben aufhebt, wird nicht
+  angezeigt. Die Zusammenfassung und der Kopf des Matches zeigen es an.
 - *Rundenturnier*: Jede Engine spielt gegen jede andere, *Zyklen*-mal, jedes Mal zwei Partien mit vertauschten Farben
   (was cutechess Runden nennt, mit 2 Partien pro Begegnung). Die Runden folgen Berger-Tabellen, so dass jede Engine
   einmal pro Runde spielt.
@@ -3755,10 +3744,10 @@ sein Platz (ein Stern für die gesetzten Engines eines Gauntlets), sein Name, se
 als die gemeinsamen Einstellungen („Hash 512 MB · 80 % der Zeit“) und ⋯, hervorgehoben, wenn er eigene Einstellungen
 hat. ⋯, ein Rechtsklick oder die Menütaste öffnet sie: sein eigener `Hash`, eigene `Threads`, feste Knoten oder Tiefe,
 Zeitvorgabe (ein Prozentsatz der Bedenkzeit, für eine Uhr), sein eigenes *Buch*, *Diese Engine noch einmal, mit einem
-anderen Buch*, die Verschiebe-Befehle und *Entfernen*. Die Reihenfolge der Liste ist die Setzliste: Ziehe Teilnehmer,
-um sie umzuordnen (die Gesetzten zuerst), oder drücke Strg+Hoch oder Strg+Runter, um sie ganz nach oben oder unten zu
-schicken, Alt+Hoch oder Alt+Runter, um sie um eins zu verschieben. Strg- oder Umschalt-Klick wählt mehrere aus; Entf
-(oder *Entfernen*) entfernt sie.
+anderen Buch*, die Verschiebe-Befehle und *Entfernen*. Die Reihenfolge der Liste ist die Setzliste: Ziehen Sie
+Teilnehmer, um sie umzuordnen (die Gesetzten zuerst), oder drücken Sie Strg+Hoch oder Strg+Runter, um sie ganz nach oben
+oder unten zu schicken, Alt+Hoch oder Alt+Runter, um sie um eins zu verschieben. Strg- oder Umschalt-Klick wählt mehrere
+aus; Entf (oder *Entfernen*) entfernt sie.
 
 In einem Mannschaftskampf ist der Platz die Mannschaft und das Brett, A1, A2… für Mannschaft A, B1, B2… für
 Mannschaft B, in der Reihenfolge der Liste (Brett gegen Brett spielt A1 gegen B1). Das Menü ⋯ teilt den Teilnehmer
@@ -3769,16 +3758,16 @@ sagt, wie viele Engines jede Mannschaft hat, und ein Start wird mit Grund abgele
 oder, bei Brett gegen Brett, wenn die Mannschaften verschieden groß sind.
 
 Die Bibliothek listet die aktiven Engines mit ihrer Referenz-Elo auf, sortiert nach Name oder nach Elo (Klick auf die
-Spalte), ein `!` bei denen mit einem Problem (Programm fehlt oder neu gebaut, letzte Prüfung fehlgeschlagen: der
-Tooltip sagt, was) und ein ✓ bei denen, die schon mitspielen. Der Filter durchsucht die Namen, die Namen, die die
-Engines melden, ihre Autoren, Programme, Notizen und Gruppen (Strg+F gibt ihm die Tastatur; Enter darin fügt die
-ausgewählten Engines hinzu, oder die erste angezeigte); ein Chip pro Gruppe zeigt nur diese Gruppe, und *Alle
-angezeigten hinzufügen* fügt die ganze Gruppe hinzu. Doppelklicke eine Engine, oder wähle mehrere mit Strg oder
-Umschalt aus (Strg+A: alle angezeigten) und drücke Enter, um sie hinzuzufügen; oder ziehe sie an eine Stelle unter den
-Teilnehmern. *Vorschlagen…* wählt die N aktiven Engines aus, die funktionieren und deren Referenz-Elo der des ersten
-Teilnehmers (der getesteten Engine eines Gauntlets) am nächsten liegt, standardmäßig höchstens 150 entfernt; Enter
-fügt sie hinzu. Bei einem Match füllt die Bibliothek A, dann B (B wird ersetzt, wenn beide gewählt sind), und eine
-auf A oder B gezogene Engine nimmt deren Platz ein.
+Spalte), ein `!` bei denen mit einem Problem (Programm fehlt oder neu gebaut, letzte Prüfung fehlgeschlagen: der Tooltip
+sagt, was) und ein ✓ bei denen, die schon mitspielen. Der Filter durchsucht die Namen, die Namen, die die Engines
+melden, ihre Autoren, Programme, Notizen und Gruppen (Strg+F gibt ihm die Tastatur; Enter darin fügt die ausgewählten
+Engines hinzu, oder die erste angezeigte); ein Chip pro Gruppe zeigt nur diese Gruppe, und *Alle angezeigten hinzufügen*
+fügt die ganze Gruppe hinzu. Doppelklicken Sie eine Engine, oder wählen Sie mehrere mit Strg oder Umschalt aus (Strg+A:
+alle angezeigten) und drücken Sie Enter, um sie hinzuzufügen; oder ziehen Sie sie an eine Stelle unter den Teilnehmern.
+*Vorschlagen…* wählt die N aktiven Engines aus, die funktionieren und deren Referenz-Elo der des ersten Teilnehmers (der
+getesteten Engine eines Gauntlets) am nächsten liegt, standardmäßig höchstens 150 entfernt; Enter fügt sie hinzu. Bei
+einem Match füllt die Bibliothek A, dann B (B wird ersetzt, wenn beide gewählt sind), und eine auf A oder B gezogene
+Engine nimmt deren Platz ein.
 
 ### Eigene Bücher der Teilnehmer
 <!-- en: participants-own-books 580e52cc -->
@@ -3795,14 +3784,14 @@ mit *Erneut versuchen*; jeder Start versucht es ebenfalls erneut. Ein Turnier sp
 Fortsetzen vorbereitet war, auch wenn sich die PGN-Datei inzwischen ändert.
 
 Solange die Stellung in diesem Buch steht, spielt der Teilnehmer sofort den Zug des Buchs, gewählt nach den Gewichten
-des Buchs, so wie der *Zufall* der Eröffnungen sie gestaltet (auch im Popup *Buch*, gleich für jedes Buch des
-Turniers: siehe [Eröffnungen](#eröffnungen)); dann übernimmt seine Engine. Die Eröffnungen des Turniers, falls
-vorhanden, werden zuerst gespielt, von jeder Engine; EPD-Bücher liefern nur diese und sind in der Liste ausgegraut. Um
-Bücher mit einer Engine zu vergleichen, wähle *Diese Engine noch einmal, mit einem anderen Buch* in ihrem Menü ⋯:
-Jede Kopie spielt als `<engine> (<book>)`, so dass ihre Ergebnisse und ihre Wertung getrennt bleiben. In einem Match
-sitzen die Knöpfe *Buch* neben A und B, und eine Engine kann mit zwei Büchern gegen sich selbst spielen. Buchzüge
-werden im PGN mit `{book}` markiert; steht die Maus über einem Namen in der Tabelle, erscheint sein Buch.
-WinBoard-Engines können auch eines haben.
+des Buchs, so wie der *Zufall* der Eröffnungen sie gestaltet (auch im Popup *Buch*, gleich für jedes Buch des Turniers:
+siehe [Eröffnungen](#eröffnungen)); dann übernimmt seine Engine. Die Eröffnungen des Turniers, falls vorhanden, werden
+zuerst gespielt, von jeder Engine; EPD-Bücher liefern nur diese und sind in der Liste ausgegraut. Um Bücher mit einer
+Engine zu vergleichen, wählen Sie *Diese Engine noch einmal, mit einem anderen Buch* in ihrem Menü ⋯: Jede Kopie spielt
+als `<engine> (<book>)`, so dass ihre Ergebnisse und ihre Wertung getrennt bleiben. In einem Match sitzen die Knöpfe
+*Buch* neben A und B, und eine Engine kann mit zwei Büchern gegen sich selbst spielen. Buchzüge werden im PGN mit
+`{book}` markiert; steht die Maus über einem Namen in der Tabelle, erscheint sein Buch. WinBoard-Engines können auch
+eines haben.
 
 ### Engine-Einstellungen
 <!-- en: engine-settings 7a93d075 -->
@@ -3847,7 +3836,7 @@ Die Zeile der Einrichtung und der Hinweis unter dem Feld sagen, welche Regel die
 den sich ihre beiden Engines teilen, da sie nie gleichzeitig denken. fastchess unterstützt das nur für Engines mit einem
 Thread, daher wird es automatisch ausgeschaltet, wenn eine Engine `Threads` > 1 hat. Eine Warnung erscheint, wenn
 Parallelität × Threads die Hardware-Threads übersteigt (oder, mit einer Uhr und mehreren Partien gleichzeitig, die
-physischen Kerne). Eine Partie allein darf alle Hardware-Threads nutzen: Ihre beiden Engines denken abwechselnd und
+physischen Kerne). Eine Partie allein darf alle Hardware-Threads nutzen: Die beiden Engines denken abwechselnd und
 bremsen keine andere Partie, daher sagt die Zeile unter dem Feld nur, dass Hyperthreading über die physischen Kerne
 hinaus wenig Geschwindigkeit bringt. *Spielen auf* wählt die Maschine, auf der das Turnier spielt (siehe [Ein Turnier
 auf einer Maschine](#ein-turnier-auf-einer-maschine)).
@@ -3881,12 +3870,12 @@ Varianten eingeschlossen; eine Linie, die die Halbzüge auf eine schon von ihrer
 einmal. Ohne das wird nur die Hauptlinie jeder Partie gespielt, und die Zusammenfassung sagt, wie viele Varianten nicht
 gespielt werden, mit *Seine Varianten spielen*. Die Linien werden einmal nach `<book>-lines.pgn` im Turnierordner
 geschrieben, an den Halbzügen gekürzt, und wie jedes PGN-Buch gespielt, das die Zeile unter der Tabelle mit seinen
-Varianten nennt. Um mehrere Züge in einer Stellung zu probieren, schreib sie als Varianten einer Partie
-(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), nimm den Haken bei *Zufällige Reihenfolge* weg, und jeder wird
-so oft gespielt wie die anderen, in der Reihenfolge des Buchs, jeder zweimal mit vertauschten Farben; der Reiter
-*Eröffnungen* gibt dann die Ergebnisse jedes einzelnen. Die eigenen PGN-Bücher der Teilnehmer zählen damit auch
-die Züge ihrer Varianten, wie die ihrer Partien (jeden Zug einmal je Partie); für sie wird das Kästchen auch ohne
-PGN-Buch gezeigt.
+Varianten nennt. Um mehrere Züge in einer Stellung zu probieren, schreiben Sie sie als Varianten einer Partie
+(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), nehmen Sie den Haken bei *Zufällige Reihenfolge* weg, und jeder
+wird so oft gespielt wie die anderen, in der Reihenfolge des Buchs, jeder zweimal mit vertauschten Farben; der Reiter
+*Eröffnungen* gibt dann die Ergebnisse jedes einzelnen. Die eigenen PGN-Bücher der Teilnehmer zählen damit auch die Züge
+ihrer Varianten, wie die ihrer Partien (jeden Zug einmal je Partie); für sie wird das Kästchen auch ohne PGN-Buch
+gezeigt.
 
 In einem Rundenturnier, einem Gauntlet, einem Schweizer System oder einem Mannschaftskampf gibt *Dieselbe Eröffnung
 für alle Paare einer Runde* jedem Partiepaar einer Runde dieselbe Eröffnung (bei Brett gegen Brett ist ein Zyklus eine
@@ -3945,25 +3934,26 @@ Remis (ab einer Zugnummer, für N aufeinanderfolgende Züge, unter einer Bewertu
 ### Tipps für die Einstellungen
 <!-- en: tips-for-the-settings bdbfc7b7 -->
 
-- **Zwei Versionen einer Engine vergleichen**: ein SPRT, Verbesserung [0, 3] für eine Änderung, die etwas bringen
-  soll, keine Verschlechterung [-5, 0] für eine Vereinfachung oder ein Aufräumen. Zuerst eine kurze Bedenkzeit
-  (10+0.1), dann eine lange (60+0.6) für das, was besteht. Verwende ein Buch mit ausgeglichenen Stellungen, nicht die
+- **Zwei Versionen einer Engine vergleichen**: ein SPRT, Verbesserung [0, 3] für eine Änderung, die etwas bringen soll,
+  keine Verschlechterung [-5, 0] für eine Vereinfachung oder ein Aufräumen. Zuerst eine kurze Bedenkzeit (10+0.1), dann
+  eine lange (60+0.6) für das, was besteht. Verwenden Sie ein Buch mit ausgeglichenen Stellungen, nicht die
   Ausgangsstellung: Sonst wäre jede Partie eine von wenigen Eröffnungen.
-- **Parallelität**: Lass sie automatisch. Mit einer Uhr bremsen sich die Engines bei mehr Partien als physischen
+- **Parallelität**: Lassen Sie sie automatisch. Mit einer Uhr bremsen sich die Engines bei mehr Partien als physischen
   Kernen weniger einem gegenseitig, und die Ergebnisse verschieben sich; mit Knoten oder einer Tiefe pro Zug darf jeder
   Hardware-Thread spielen.
 - **Threads**: 1 pro Engine zum Testen; viele Partien mit je einem Thread liefern mehr Ergebnisse pro Stunde als wenige
-  Partien mit vielen Threads. Gib jeder Engine dieselben `Threads` und denselben `Hash` unter
-  *Engine-Einstellungen*. Um zu sehen, wie zwei Engines eine Stellung mit der ganzen Maschine spielen, gib ihnen alle
-  Hardware-Threads und stelle *Parallelität* auf 1: Sie denken nie in der Zeit des Gegners, also abwechselnd.
+  Partien mit vielen Threads. Geben Sie jeder Engine dieselben `Threads` und denselben `Hash` unter
+  *Engine-Einstellungen*. Um zu sehen, wie zwei Engines eine Stellung mit der ganzen Maschine spielen, geben Sie ihnen
+  alle Hardware-Threads und stellen Sie *Parallelität* auf 1: Die Engines denken nie in der Zeit des Gegners, also
+  abwechselnd.
 - **Hash**: genug für die Bedenkzeit (16 bis 64 MB bei 10+0.1, 256 MB bei 40/15 und länger); die Zusammenfassung sagt,
   wenn der Hash der Partien nicht mehr in den Speicher passt.
-- **Abschätzung**: Das Standardprofil spart in langen Turnieren Zeit, ohne die Ergebnisse stark zu verändern; lass sie
-  aus, um die Endspiele einer Engine zu testen, oder verwende die Tablebases.
+- **Abschätzung**: Das Standardprofil spart in langen Turnieren Zeit, ohne die Ergebnisse stark zu verändern; lassen Sie
+  sie aus, um die Endspiele einer Engine zu testen, oder verwenden Sie die Tablebases.
 - **Eröffnungen**: Zufällige Reihenfolge mit festem Startwert macht einen Test exakt wiederholbar; *Dieselbe Eröffnung
   für alle Paare einer Runde* ist in einem Rundenturnier mit wenigen Zyklen fairer.
-- **Mehrere Turniere**: Gib dem wichtigsten ein größeres Gewicht, statt die anderen zu pausieren (siehe
-  [Mehrere Turniere gleichzeitig](#mehrere-turniere-gleichzeitig)).
+- **Mehrere Turniere**: Geben Sie dem wichtigsten ein größeres Gewicht, statt die anderen zu pausieren (siehe [Mehrere
+  Turniere gleichzeitig](#mehrere-turniere-gleichzeitig)).
 
 ## Ein Turnier durchführen
 <!-- en: running-a-tournament 9bcba803 -->
@@ -4001,8 +3991,8 @@ verbleibende Zeit, die neuesten Ergebnisse.
 *Suche pro Engine* gibt für jede Engine den Schnitt über die Züge, die sie gesucht hat, ohne Buchzüge: Tiefe, NPS, Zeit
 pro Zug, Entscheidungszeit und Prozessornutzung; ein Klick auf eine Spalte sortiert die Engines danach. Neben ihren NPS
 sagt ×4, dass die Engine mit 4 Threads sucht: Sie zählt mehr Knoten als mit einem, ohne deshalb schneller zu sein, also
-vergleiche ihre NPS mit Engines, die ebenso viele haben. Die NPS brauchen Engines, die sie angeben, und *nps* in *PGN
-und Sonstiges*, um beim Fortsetzen zurückgelesen zu werden.
+vergleichen Sie ihre NPS mit Engines, die ebenso viele haben. Die NPS brauchen Engines, die sie angeben, und *nps* in
+*PGN und Sonstiges*, um beim Fortsetzen zurückgelesen zu werden.
 
 Beide zählen die Partien aus unausgeglichenen Eröffnungen und die ersetzten Eröffnungen, wenn die Einrichtung nach
 ihnen sucht, mit *Zeigen* für diese Partien. Ein beendetes Turnier fügt eine *Checkliste vor dem Einsenden* hinzu: alle
@@ -4170,18 +4160,18 @@ angezeigt.
 ### Bereiche und Layouts
 <!-- en: panels-and-layouts 9ed9b915 -->
 
-Jeder Tab ist ein Bereich. Zieh einen an seinem Tab, um ihn an einer Seite eines anderen Bereichs oder als Tab daneben
-anzudocken, oder lass ihn woanders los, damit er frei schwebt (auch auf einen zweiten Bildschirm unter Windows und
-Linux/X11, nicht unter Wayland und nicht mit Software-Rendering). Die verfolgte Partie in *Live* zerfällt in die
-Bereiche *Brett*, *Spieler*, *Suchen*, *Züge* und *Diagramm*; die Teile, deren Bereich nicht geöffnet ist, bleiben
-neben dem Mosaik in *Live*, und abgetrennte Bretter docken wie die anderen Bereiche an. Schließe einen Bereich mit dem
-x auf seinem Tab; hol ihn über *Layout* > *Bereiche* oder mit *… anzeigen* in der Befehlspalette zurück, dann erscheint
-er angedockt.
+Jeder Tab ist ein Bereich. Ziehen Sie einen an seinem Tab, um ihn an einer Seite eines anderen Bereichs oder als Tab
+daneben anzudocken, oder lassen Sie ihn woanders los, damit er frei schwebt (auch auf einen zweiten Bildschirm unter
+Windows und Linux/X11, nicht unter Wayland und nicht mit Software-Rendering). Die verfolgte Partie in *Live* zerfällt in
+die Bereiche *Brett*, *Spieler*, *Suchen*, *Züge* und *Diagramm*; die Teile, deren Bereich nicht geöffnet ist, bleiben
+neben dem Mosaik in *Live*, und abgetrennte Bretter docken wie die anderen Bereiche an. Schließen Sie einen Bereich mit
+dem x auf seinem Tab; holen Sie ihn über *Layout* > *Bereiche* oder mit *… anzeigen* in der Befehlspalette zurück, dann
+erscheint er angedockt.
 
-*Layout* bietet außerdem fertige Layouts an (*Reiter*, wie standardmäßig; *Eine Partie verfolgen*: das Brett links,
-die Spieler, Suchen und das Diagramm rechts, die Tabelle darunter; *Großes Turnier*: das Mosaik neben der Tabelle;
-*Übertragung*: ein großes Brett mit den Spielern, Suchen und der Tabelle), *Layout speichern unter…* (deine eigenen,
-nach Namen, in `layouts.json` im Profil gespeichert), *Löschen* und *Standard-Layout*. Ein aus dem Arbeitsbereich
+*Layout* bietet außerdem fertige Layouts an (*Reiter*, wie standardmäßig; *Eine Partie verfolgen*: das Brett links, die
+Spieler, Suchen und das Diagramm rechts, die Tabelle darunter; *Großes Turnier*: das Mosaik neben der Tabelle;
+*Übertragung*: ein großes Brett mit den Spielern, Suchen und der Tabelle), *Layout speichern unter…* (Ihre eigenen, nach
+Namen, in `layouts.json` im Profil gespeichert), *Löschen* und *Standard-Layout*. Ein aus dem Arbeitsbereich
 herausgenommener Bereich bleibt auf den anderen Seiten auf dem Bildschirm; die Anordnung bleibt zwischen den Sitzungen
 erhalten.
 
@@ -4213,11 +4203,11 @@ oder antwortet nicht mehr (Partie 12)* (ohne *Eine abgestürzte Engine neu start
 **Jedes Turnier wird genau dort fortgesetzt, wo es aufgehört hat**, nach einem Stopp, einem geschlossenen Fenster, einem
 Absturz oder einem Stromausfall: Keine Partie geht verloren und keine wird doppelt gespielt, und ein halb gespieltes
 Partiepaar wird mit derselben Eröffnung und denselben Farben vervollständigt. *Fortsetzen* auf der Seite Turniere setzt
-es fort, mit der Statistik der schon gespielten Partien: Ergebnisse, und Tiefe, Zeit pro Zug und NPS der Engines, aus den
-Zugkommentaren zurückgelesen (NPS nur, wenn das PGN sie aufzeichnet, *nps* in *PGN und Sonstiges*). Endete das
+es fort, mit der Statistik der schon gespielten Partien: Ergebnisse, und Tiefe, Zeit pro Zug und NPS der Engines, aus
+den Zugkommentaren zurückgelesen (NPS nur, wenn das PGN sie aufzeichnet, *nps* in *PGN und Sonstiges*). Endete das
 Programm, während ein Turnier lief (ein Absturz, ein Stromausfall, ein Neustart, oder Beenden, während es lief), setzt
 der nächste Start es von selbst fort, und die Warteschlange geht danach weiter: *Beim Start das Turnier fortsetzen, das
-lief*, in den **Einstellungen**, standardmäßig an. Ein pausiertes oder angehaltenes Turnier wartet auf dich, und
+lief*, in den **Einstellungen**, standardmäßig an. Ein pausiertes oder angehaltenes Turnier wartet auf Sie, und
 `--autostart` startet stattdessen die gespeicherte Einrichtung. Ein Teilnehmer, dessen Programm seit seinem Beitritt neu
 gebaut wurde oder verschwunden ist, wird im Kopf des fortgesetzten Turniers genannt, mit *Weiter* und *Pause*: Seine
 nächsten Partien spielt das Programm, wie es jetzt ist, mit den Optionen, die das Turnier ihm gegeben hat.
@@ -4269,13 +4259,13 @@ Turnier und über Turniere hinweg, während die anderen Partien daneben spielen.
 sagt, wie viele Partien mit einer GPU-Engine das zulässt, und warnt, wenn keine GPU gezählt ist oder wenn eine Partie
 zwischen zwei GPU-Engines mehr GPUs braucht, als die Maschine hat (sie spielt dann allein).
 
-**Weiterlaufen lassen**: Wird das Fenster geschlossen, während Turniere spielen, fragt es, was zu tun ist.
-*Weiterlaufen lassen und beenden* (der Standard) lässt jedes in seinem Prozess weiterspielen; das Fenster zeigt sie bei
-seinem nächsten Start wieder, so wie sie gerade stehen. *Stoppen und beenden* hält sie an; jedes wird später genau
-dort fortgesetzt, wo es aufgehört hat. Der Schnelltest endet in beiden Fällen. Ein Turnier, dessen Prozess beim
-nächsten Start nicht mehr da ist (ein Neustart, ein Absturz), wird wie jedes unterbrochene Turnier fortgesetzt. Die
-Übertragung des Tabs *Übertragung* läuft im Fenster, für das gezeigte Turnier: Für eine Übertragung, die ohne das
-Fenster weiterläuft, starte das Turnier in einem Terminal mit den Übertragungsoptionen (siehe
+**Weiterlaufen lassen**: Wird das Fenster geschlossen, während Turniere spielen, fragt es, was zu tun ist. *Weiterlaufen
+lassen und beenden* (der Standard) lässt jedes in seinem Prozess weiterspielen; das Fenster zeigt sie bei seinem
+nächsten Start wieder, so wie sie gerade stehen. *Stoppen und beenden* hält sie an; jedes wird später genau dort
+fortgesetzt, wo es aufgehört hat. Der Schnelltest endet in beiden Fällen. Ein Turnier, dessen Prozess beim nächsten
+Start nicht mehr da ist (ein Neustart, ein Absturz), wird wie jedes unterbrochene Turnier fortgesetzt. Die Übertragung
+des Tabs *Übertragung* läuft im Fenster, für das gezeigte Turnier: Für eine Übertragung, die ohne das Fenster
+weiterläuft, starten Sie das Turnier in einem Terminal mit den Übertragungsoptionen (siehe
 [Headless-Modus](#headless-modus)).
 
 ### Wenn eine Engine nicht starten kann
@@ -4287,7 +4277,7 @@ versucht; dann werden ihre Partien zurückgestellt, und die anderen Partien gehe
 versucht, eine Partie nach der anderen, und ihre Partien kommen zurück, sobald sie startet. Der Kopf des Turniers und
 die Seite Turniere (unter *Zu erledigen*) nennen die Engine und den Fehler und bieten an:
 
-- **Erneut versuchen**: sofort statt beim nächsten Versuch (etwa nachdem du das Programm repariert hast).
+- **Erneut versuchen**: sofort statt beim nächsten Versuch (etwa nachdem Sie das Programm repariert haben).
 - **Zurückziehen…** und **Ersetzen…** (Rundenturniere, Gauntlets und Mannschaftskämpfe): der Änderungsbereich des
   Tabs Spielplan, auf diese Engine eingestellt, mit der Auswirkung, die gezeigt wird, bevor sich etwas ändert.
 - **Engine-Log**: `logs/start-<engine>.log` im Turnierordner, was beim letzten Versuch an die Engines gesendet wurde
@@ -4309,8 +4299,9 @@ keine gespielte Partie geht verloren. Jede Änderung zeigt ihre Auswirkung, bevo
 
 - **Engine hinzufügen**: Sie spielt die bereits begonnenen Zyklen nach (*Die bereits begonnenen Zyklen nachholen*)
   oder steigt ab dem nächsten Zyklus ein.
-- **Engine zurückziehen**: Ihre verbleibenden Partien fallen weg; ihre bisher gespielten Partien zählen oder nicht.
-- **Engine ersetzen**: Ihre Partien zählen nicht mehr und werden von der neuen Engine neu gespielt.
+- **Engine zurückziehen**: Die verbleibenden Partien der Engine fallen weg; ihre bisher gespielten Partien zählen oder
+  nicht.
+- **Engine ersetzen**: Die Partien der Engine zählen nicht mehr und werden von der neuen Engine neu gespielt.
 - **Anzahl der Zyklen**: mehr oder weniger.
 - **Partien neu spielen**: jede Partie einer Engine, oder die Zeitverluste und Abstürze.
 - Rechtsklick auf eine Partie (hier oder im Tab *Partien*): sie neu spielen, sie annullieren (ohne Neuspielen) oder
@@ -4323,23 +4314,22 @@ erstellt wurde, hat seine Einstellungen nicht gespeichert: Die seiner ersten Eng
 können deren eigene gewesen sein.
 
 In einem Mannschaftskampf tritt eine hinzugefügte Engine der gewählten Mannschaft bei und spielt gegen jede Engine der
-anderen Mannschaft; bei Brett gegen Brett lässt sich keine Engine hinzufügen (ihr Brett hätte keinen Gegner): Ersetze
-stattdessen eine. Ein Ersatz übernimmt die Mannschaft und das Brett der Engine, die er ersetzt; weitere Zyklen paaren
-die Engines, die noch spielen (bei Brett gegen Brett auf den Brettern des ersten Zyklus). Die Partien, die eine
-zurückgezogene oder ersetzte Engine gespielt hat, zählen weiter für ihre Mannschaft, es sei denn, sie werden
-annulliert.
+anderen Mannschaft; bei Brett gegen Brett lässt sich keine Engine hinzufügen (ihr Brett hätte keinen Gegner): Ersetzen
+Sie stattdessen eine. Ein Ersatz übernimmt die Mannschaft und das Brett der Engine, die er ersetzt; weitere Zyklen
+paaren die Engines, die noch spielen (bei Brett gegen Brett auf den Brettern des ersten Zyklus). Die Partien, die eine
+zurückgezogene oder ersetzte Engine gespielt hat, zählen weiter für ihre Mannschaft, es sei denn, sie werden annulliert.
 
-**Ergebnis setzen** entscheidet eine Partie, die das Programm nicht richtig entscheiden konnte: ein Hänger, den es
-nicht erkannt hat, ein gewonnenes Endspiel, in dem die Engines hin und her ziehen, eine Partie, die aus einem falschen
-Grund endete. Wähle 1-0, ½-½ oder 0-1 und gib einen Grund an; die Punkte, die sich dadurch verschieben, werden gezeigt,
-bevor *Ergebnis setzen* es anwendet. Die Tabelle, die Kreuztabelle, die Wertungen und die Checkliste vor dem Einsenden
-zählen das neue Ergebnis (als Abschätzung: Ein auf Remis gesetzter Zeitverlust zählt nicht mehr als Zeitverlust); der
-Tab *Partien* markiert es mit einem `*`, dessen Tooltip den Grund angibt und wie die Partie gespielt endete, und
-*Zurück zum gespielten Ergebnis* nimmt es zurück. Eine laufende Partie wird auf dieselbe Weise beendet: Rechtsklick auf
-ihr Brett im Tab *Live*, *Mit einem Ergebnis beenden* (für die verfolgte Partie auch in der Befehlspalette). Die Engine
-am Zug wird gestoppt, fastchess beendet die Partie sofort, und sie zählt mit dem gewählten Ergebnis; die Engine startet
-für ihre nächste Partie neu. Das setzt *Eine abgestürzte Engine neu starten* voraus (Einrichtung, *PGN und Sonstiges*,
-standardmäßig an).
+**Ergebnis setzen** entscheidet eine Partie, die das Programm nicht richtig entscheiden konnte: ein Hänger, den es nicht
+erkannt hat, ein gewonnenes Endspiel, in dem die Engines hin und her ziehen, eine Partie, die aus einem falschen Grund
+endete. Wählen Sie 1-0, ½-½ oder 0-1 und geben Sie einen Grund an; die Punkte, die sich dadurch verschieben, werden
+gezeigt, bevor *Ergebnis setzen* es anwendet. Die Tabelle, die Kreuztabelle, die Wertungen und die Checkliste vor dem
+Einsenden zählen das neue Ergebnis (als Abschätzung: Ein auf Remis gesetzter Zeitverlust zählt nicht mehr als
+Zeitverlust); der Tab *Partien* markiert es mit einem `*`, dessen Tooltip den Grund angibt und wie die Partie gespielt
+endete, und *Zurück zum gespielten Ergebnis* nimmt es zurück. Eine laufende Partie wird auf dieselbe Weise beendet:
+Rechtsklick auf ihr Brett im Tab *Live*, *Mit einem Ergebnis beenden* (für die verfolgte Partie auch in der
+Befehlspalette). Die Engine am Zug wird gestoppt, fastchess beendet die Partie sofort, und sie zählt mit dem gewählten
+Ergebnis; die Engine startet für ihre nächste Partie neu. Das setzt *Eine abgestürzte Engine neu starten* voraus
+(Einrichtung, *PGN und Sonstiges*, standardmäßig an).
 
 Annullierte Partien und von Hand gesetzte Ergebnisse bleiben in den PGN-Dateien und im Journal so, wie sie gespielt
 wurden: An die PGN-Dateien wird immer nur angehängt. Alles, was die Partien liest, berücksichtigt das: Annullierte Partien werden
@@ -4369,13 +4359,13 @@ es erneut mit einer anderen Engine A, typischerweise der nächsten Version, gege
 Einstellungen des Matches (denen der Seite *Neues Turnier* bei einem Match, das eine ältere Version gestartet hat, die
 sie nicht aufbewahrte).
 
-**Klonen** (im Kopf eines Turniers, unter *Zuletzt beendet* und in *Alle Turniere* auf der Seite Turniere) öffnet die Seite
-*Neues Turnier*, gefüllt mit der Einrichtung dieses Turniers, gleich welches Format: die Teilnehmer mit ihren eigenen
-Einstellungen, die Bedenkzeit, die Eröffnungen, die Abschätzung und der Rest, jeder Wert so, wie er gespielt wurde.
-Seine Profile sind genannt, und ein seitdem geändertes Profil ist als für dieses Turnier geändert markiert. Ändere, was
-anders sein soll (eine andere Bedenkzeit, die nächste Version einer Engine, ein anderes Buch), dann **Start** oder *Zur
-Warteschlange hinzufügen*. Ein Turnier, das noch spielt, lässt sich ebenfalls klonen; eines, das eine ältere Version
-gestartet hat, die seine Einrichtung nicht aufbewahrte, nicht.
+**Klonen** (im Kopf eines Turniers, unter *Zuletzt beendet* und in *Alle Turniere* auf der Seite Turniere) öffnet die
+Seite *Neues Turnier*, gefüllt mit der Einrichtung dieses Turniers, gleich welches Format: die Teilnehmer mit ihren
+eigenen Einstellungen, die Bedenkzeit, die Eröffnungen, die Abschätzung und der Rest, jeder Wert so, wie er gespielt
+wurde. Seine Profile sind genannt, und ein seitdem geändertes Profil ist als für dieses Turnier geändert markiert.
+Ändern Sie, was anders sein soll (eine andere Bedenkzeit, die nächste Version einer Engine, ein anderes Buch), dann
+**Start** oder *Zur Warteschlange hinzufügen*. Ein Turnier, das noch spielt, lässt sich ebenfalls klonen; eines, das
+eine ältere Version gestartet hat, die seine Einrichtung nicht aufbewahrte, nicht.
 
 ### Die Endspiele mit den Tablebases prüfen
 <!-- en: checking-the-endgames-against-the-tables fb5b1e89 -->
@@ -4398,12 +4388,12 @@ Befund, wobei *Öffnen* seine Partie im Tab *Partien* bei dem Zug zeigt, um den 
   verlorene Partie wird nur nach ihren Zügen beurteilt.
 
 Ein paar Stellungen pro Partie werden abgefragt: die erste, die die Tablebases beurteilen können, und die letzte, und
-wenn ihre Urteile abweichen, eine Bisektion zwischen ihnen bis zu dem Zug, der es geändert hat (etwa zehn Stellungen
-für ein langes Endspiel). Zuerst deine Tablebases auf der Festplatte (siehe [Tablebases für die
-Endspiele](#tablebases-für-die-endspiele)), dann die Antworten, die Lichess früher gegeben hat, in deinem Profil
+wenn ihre Urteile abweichen, eine Bisektion zwischen ihnen bis zu dem Zug, der es geändert hat (etwa zehn Stellungen für
+ein langes Endspiel). Zuerst Ihre Tablebases auf der Festplatte (siehe [Tablebases für die
+Endspiele](#tablebases-für-die-endspiele)), dann die Antworten, die Lichess früher gegeben hat, in Ihrem Profil
 gespeichert, dann die 7-Steine-Tablebases von Lichess für den Rest, sobald erlaubt: für diese Prüfung, immer oder nicht
 jetzt (die FEN jeder Stellung geht an tablebase.lichess.ovh, ohne Konto), eine Anfrage nach der anderen, jede Antwort
-für immer gespeichert. Ohne sie werden die Partien, die die Tablebases deiner Festplatte nicht beurteilen können, als
+für immer gespeichert. Ohne sie werden die Partien, die die Tablebases Ihrer Festplatte nicht beurteilen können, als
 nicht beurteilt gezählt. Nichts an der Seite des Turniers ändert sich vor dem Klick.
 
 ## Elo-Listen
@@ -4418,13 +4408,13 @@ werden an ihrem Namen erkannt. Die gezählten Partien lassen sich oben auf der S
 - *Importierte Partien*: die Partien der unter *PGN-Dateien…* aufgeführten PGN-Dateien (der Download einer Rangliste,
   die Partien eines anderen Programms), aus ihren Kopfzeilen gelesen; ihre Engines werden an den Namen erkannt, die das
   PGN ihnen gibt, und ein Name, der von Groß-/Kleinschreibung und Leerzeichen abgesehen der einer Engine der Bibliothek
-  ist („stockfish  17“ für „Stockfish 17“), ist diese Engine: Seine Partien zählen als die der Engine, und ihre
+  ist („stockfish 17“ für „Stockfish 17“), ist diese Engine: Seine Partien zählen als die der Engine, und ihre
   Referenz-Elo kann sie verankern. Nichts Ungenaueres wird von selbst angewendet: „Stockfish 17 64-bit“ bleibt eine
-  eigene Engine, bis du unter *PGN-Spieler…* (neben der Zahl der Engines der Bibliothek, oder unter *PGN-Dateien…*)
-  angibst, welche Engine es ist. Dieses Fenster listet die Spieler auf, die dem Namen nach keine Engine der Bibliothek
+  eigene Engine, bis Sie unter *PGN-Spieler…* (neben der Zahl der Engines der Bibliothek, oder unter *PGN-Dateien…*)
+  angeben, welche Engine es ist. Dieses Fenster listet die Spieler auf, die dem Namen nach keine Engine der Bibliothek
   sind, mit einer Suche: für jeden *Eine eigene Engine* (der Standard) oder eine Engine der Bibliothek. Ein Name, den
-  zwei Engines der Bibliothek von Groß-/Kleinschreibung abgesehen teilen, wird in der Warnfarbe gezeigt, damit du
-  wählst; eine wahrscheinliche Engine (ihr Name ist der Anfang des Spielernamens) wird als *Vielleicht …?*
+  zwei Engines der Bibliothek von Groß-/Kleinschreibung abgesehen teilen, wird in der Warnfarbe gezeigt, damit Sie
+  wählen; eine wahrscheinliche Engine (ihr Name ist der Anfang des Spielernamens) wird als *Vielleicht …?*
   vorgeschlagen, nie angewendet. Das Fenster öffnet sich von selbst, nachdem eine PGN-Datei hinzugefügt wurde, wenn es
   etwas zu entscheiden gibt. Die Wahl, eine eigene Engine eingeschlossen, wird bei der Engine gespeichert (sie folgt
   einer Umbenennung) und gilt für jede PGN-Datei und für die für die Referenz-Elo importierten Ranglisten; die Partien
@@ -4457,7 +4447,7 @@ aus Kopfzeilen, das Ordo und BayesElo lesen (`ordo -p ratings.pgn -o ratings.txt
 Die Karte einer Engine: ihre Wertung, ihre Ergebnisse insgesamt und nach Bedenkzeit, ihre Zeitverluste, Abstürze und
 illegalen Züge (jede Partie öffnet sich in ihrem Turnier), ihre Turniere (jedes lässt sich öffnen), ihre
 durchschnittliche Tiefe, Zeit pro Zug und NPS aus den Zugkommentaren, und ihre Wertung nach jedem Turnier. Die Seite
-*Engines* führt mit *Ihre Ergebnisse…* zu ihr.
+*Engines* führt mit *Ergebnisse…* zu ihr.
 
 ### Direkter Vergleich
 <!-- en: head-to-head 1021ba2f -->
@@ -4482,9 +4472,8 @@ die im Tab *Live* gewählte.
 ### Live-Dateien
 <!-- en: live-files 09341896 -->
 
-Atomar in einen Ordner deiner Wahl geschrieben, um sie irgendwo zu veröffentlichen (FTP, rsync, eine Website):
-`live.pgn` (die laufenden Partien), `standings.html` (Tabelle und Kreuztabelle), `tournament.json` (alles, für
-Skripte).
+Atomar in einen Ordner Ihrer Wahl geschrieben, um sie irgendwo zu veröffentlichen (FTP, rsync, eine Website): `live.pgn`
+(die laufenden Partien), `standings.html` (Tabelle und Kreuztabelle), `tournament.json` (alles, für Skripte).
 
 ### TLCS-Server
 <!-- en: tlcs-server 712f28cb -->
@@ -4503,9 +4492,9 @@ aktualisiert. Die verfolgte Partie (die erste laufende oder die angeklickte) ste
 letzten Zug, einem König im Schach, den Koordinaten und den Pfeilen; die Uhr jedes Spielers in großer Schrift; die
 Bewertung jeder Engine in großer Schrift, mit der Angabe, wer gerade denkt, ihre Suche als Kacheln (Tiefe/selektive
 Tiefe, Knoten, Geschwindigkeit, Zeit, Tablebase-Treffer, Hash) und ihre Hauptvariante; und die Züge, die Buchzüge
-kursiv. Geh mit den Pfeilen unter dem Brett oder den Tasten ← → durch die Züge (▶ hinter dem letzten Zug kehrt zur
-Partie zurück, wie sie gespielt wird), dreh das Brett mit ⇅ oder F, und kopiere das PGN der Partie oder die FEN der
-Stellung.
+kursiv. Gehen Sie mit den Pfeilen unter dem Brett oder den Tasten ← → durch die Züge (▶ hinter dem letzten Zug kehrt zur
+Partie zurück, wie sie gespielt wird), drehen Sie das Brett mit ⇅ oder F, und kopieren Sie das PGN der Partie oder die
+FEN der Stellung.
 
 Neben der Partie zeigen Tabs die Tabelle und die Kreuztabelle, die Diagramme der verfolgten Partie, die Suche jeder
 Engine im Schnitt pro Zug mit ihren Auffälligkeiten, die nächsten Partien des Spielplans (ein Schweizer System oder ein
@@ -4523,15 +4512,15 @@ selbst ausliefert; die Seite erfährt nur die der Engines des Turniers.
 
 Eine lichess-Übertragung, mit dem Brett, der Bewertungsleiste und dem Chat von lichess, für alle im Internet. Sie
 braucht ein persönliches API-Token mit dem Scope `study:write` (*Token auf lichess erstellen…*), das nur in
-`settings.json` im Profil gespeichert wird, sobald du sein Feld verlässt. Ist keine Runde angegeben, wird eine nach
-dem Turnier benannte Übertragung angelegt, nicht gelistet, es sei denn, *Unter den lichess-Übertragungen aufgeführt*
-ist angehakt; ihr Link wird gezeigt, sobald sie auf Sendung ist. Andernfalls gehen die Partien an die Runde, deren URL
-oder ID angegeben ist (eine Übertragung, die per Push gespeist wird, nicht über eine Quell-URL). Die laufenden Partien
-werden alle 8 Sekunden mit ihren Uhren gesendet, und jede beendete Partie einmal; eine Runde fasst 64 Partien, danach
-wird die nächste Runde derselben Übertragung angelegt. Nur die Partien, die nach dem Einschalten beendet wurden, werden
-gesendet; `lichess.json` im Turnierordner merkt sich, wohin sie gingen, so dass ein fortgesetztes Turnier dieselbe
-Übertragung fortführt. lichess behält von dem, was es bekommt, nur die Uhren (es verwirft das `[%eval]` und den Text
-der Zugkommentare): Seine Bewertungsleiste ist seine eigene, und die Bewertungen der Engines erscheinen dort nicht.
+`settings.json` im Profil gespeichert wird, sobald Sie sein Feld verlassen. Ist keine Runde angegeben, wird eine nach
+dem Turnier benannte Übertragung angelegt, nicht gelistet, es sei denn, *Unter den lichess-Übertragungen aufgeführt* ist
+angehakt; ihr Link wird gezeigt, sobald sie auf Sendung ist. Andernfalls gehen die Partien an die Runde, deren URL oder
+ID angegeben ist (eine Übertragung, die per Push gespeist wird, nicht über eine Quell-URL). Die laufenden Partien werden
+alle 8 Sekunden mit ihren Uhren gesendet, und jede beendete Partie einmal; eine Runde fasst 64 Partien, danach wird die
+nächste Runde derselben Übertragung angelegt. Nur die Partien, die nach dem Einschalten beendet wurden, werden gesendet;
+`lichess.json` im Turnierordner merkt sich, wohin sie gingen, so dass ein fortgesetztes Turnier dieselbe Übertragung
+fortführt. lichess behält von dem, was es bekommt, nur die Uhren (es verwirft das `[%eval]` und den Text der
+Zugkommentare): Seine Bewertungsleiste ist seine eigene, und die Bewertungen der Engines erscheinen dort nicht.
 
 Die Verbindung verwendet Mbed TLS, in das Programm eingebaut, und vertraut nur den Stammzertifikaten, die lichess.org
 signieren (Google Trust Services), und denen von Let's Encrypt. Sie geht über den HTTP-Proxy, den `HTTPS_PROXY` (oder
@@ -4539,13 +4528,13 @@ signieren (Google Trust Services), und denen von Let's Encrypt. Sie geht über d
 Hosts von `NO_PROXY`; auch unter Windows kommt der Proxy aus diesen Variablen, nicht aus den Systemeinstellungen.
 SOCKS-Proxys werden nicht unterstützt.
 
-### Deine eigene Lichess-Übertragung
+### Ihre eigene Lichess-Übertragung
 <!-- en: your-own-lichess-broadcast 114edd02 -->
 
 *Auf Lichess übertragen…* in der Kopfzeile eines Turniers, das auf diesem Computer spielt, öffnet einen Bereich: den
 Namen der Übertragung (anfangs den des Turniers), nicht gelistet (für alle, die ihren Link haben), es sei denn,
 *Öffentlich: auf Lichess gelistet* ist gewählt, und was an Lichess geht: der Name, Format und Bedenkzeit des Turniers
-und das PGN jeder Partie. *Übertragung erstellen* bittet dein verknüpftes Konto beim ersten Mal um eine weitere
+und das PGN jeder Partie. *Übertragung erstellen* bittet Ihr verknüpftes Konto beim ersten Mal um eine weitere
 Berechtigung, Studien und Übertragungen zu erstellen (dafür öffnet sich die Seite von Lichess), oder verknüpft das Konto
 mit ihr; das in der lichess-Karte oben eingefügte Token dient, wenn kein Konto verknüpft ist. Danach gehen die Partien
 wie oben beschrieben an die Übertragung, und ein Banner unter der Kopfzeile sagt, wie viele gesendet wurden und wann die
@@ -4563,10 +4552,10 @@ Partien tragen in den PGN-Dateien die Tags `WhiteTeam` und `BlackTeam`, die die 
 ### Die Webseite ins Internet stellen
 <!-- en: putting-the-web-page-on-the-internet ec2bc274 -->
 
-Die Webseite lässt sich von überall verfolgen, ohne einen Port im Router zu öffnen: Hake *Im Internet veröffentlichen*
-unter *Webseite* im Tab *Übertragung* an. Während ein Turnier läuft, öffnet RookStudio einen SSH-Tunnel (libssh2,
-in das Programm eingebaut) zu einem Tunneldienst, der der Seite eine öffentliche https-Adresse gibt; nichts muss
-installiert werden.
+Die Webseite lässt sich von überall verfolgen, ohne einen Port im Router zu öffnen: Haken Sie *Im Internet
+veröffentlichen* unter *Webseite* im Tab *Übertragung* an. Während ein Turnier läuft, öffnet RookStudio einen SSH-Tunnel
+(libssh2, in das Programm eingebaut) zu einem Tunneldienst, der der Seite eine öffentliche https-Adresse gibt; nichts
+muss installiert werden.
 
 - *localhost.run* (der Standard): kostenlos, ohne Konto. Seine Adressen ändern sich ab und zu, und seine
   Geschwindigkeit ist begrenzt; die Seite und ihr Zustand werden komprimiert gesendet, das fällt also kaum ins Gewicht.
@@ -4580,13 +4569,13 @@ installiert werden.
   Servers bestätigt, dass er sich geändert hat.
 
 Der Tab zeigt den Zustand (verbindet, auf Sendung mit der Zahl der Verbindungen, verbindet neu, oder ein Fehler) und,
-sobald bekannt, die öffentliche Adresse mit *Kopieren*, *Öffnen* (um die Seite so zu sehen, wie die Zuschauer sie
-sehen) und einem QR-Code für ein Telefon (klicke darauf, um ihn zu vergrößern). Der Tunnel verbindet sich nach einem
+sobald bekannt, die öffentliche Adresse mit *Kopieren*, *Öffnen* (um die Seite so zu sehen, wie die Zuschauer sie sehen)
+und einem QR-Code für ein Telefon (klicken Sie darauf, um ihn zu vergrößern). Der Tunnel verbindet sich nach einem
 Fehlschlag von selbst neu, wartet dabei jedes Mal etwas länger und zeigt die neue Adresse, falls sie sich geändert hat.
 Er endet mit der Webseite oder mit dem Turnier.
 
-Andere Tunnel funktionieren auch, getrennt gestartet: Mit dem von Cloudflare zum Beispiel schaltest du die Webseite
-ein (hier Port 8080) und führst `cloudflared tunnel --url http://localhost:8080` aus; es gibt eine Adresse wie
+Andere Tunnel funktionieren auch, getrennt gestartet: Mit dem von Cloudflare zum Beispiel schalten Sie die Webseite ein
+(hier Port 8080) und führen `cloudflared tunnel --url http://localhost:8080` aus; es gibt eine Adresse wie
 `https://some-words.trycloudflare.com` aus. ngrok, tailscale funnel oder ein Reverse-Proxy wie nginx, auch unter einem
 eigenen Pfad (`location /live/ { proxy_pass http://localhost:8080/; }`), funktionieren genauso.
 
@@ -4676,9 +4665,9 @@ rookstudio --run FOLDER --lichess new            # a new lichess broadcast; or -
 
 `--lichess` nimmt das Token aus der Umgebungsvariable `FCG_LICHESS_TOKEN` oder das des Profils.
 
-Die Optionen lassen sich kombinieren. Eine mit eingeschalteter Übertragung gespeicherte Einrichtungsdatei überträgt
-auch ohne diese Optionen auf dieselbe Weise. Für Zuschauer außerhalb des lokalen Netzwerks öffne die Ports im Router: TLCV und node-tlcv
-verbinden sich mit dem TLCS-Port. Für die Webseite erspart ein Tunnel das Öffnen eines Ports (siehe
+Die Optionen lassen sich kombinieren. Eine mit eingeschalteter Übertragung gespeicherte Einrichtungsdatei überträgt auch
+ohne diese Optionen auf dieselbe Weise. Für Zuschauer außerhalb des lokalen Netzwerks öffnen Sie die Ports im Router:
+TLCV und node-tlcv verbinden sich mit dem TLCS-Port. Für die Webseite erspart ein Tunnel das Öffnen eines Ports (siehe
 [Die Webseite ins Internet stellen](#die-webseite-ins-internet-stellen)).
 
 ## Maschinen
@@ -4696,7 +4685,7 @@ SSH-Server, und das Programm speichert nichts Geheimes.
 - *Name*, *Host* (ihr Name im Netzwerk oder ihre Adresse), *Port* (22) und *Benutzer*, das Konto, unter dem ihre
   Turniere laufen;
 - *Anmelden mit*: dem *SSH-Agent* (ssh-agent unter Linux und macOS, Pageant oder der Dienst *OpenSSH Authentication
-  Agent* unter Windows; füge deinen Schlüssel mit `ssh-add` hinzu) oder einer *Schlüsseldatei*, RSA oder Ed25519
+  Agent* unter Windows; fügen Sie Ihren Schlüssel mit `ssh-add` hinzu) oder einer *Schlüsseldatei*, RSA oder Ed25519
   (`~/.ssh/id_ed25519`). Die Passphrase einer Schlüsseldatei wird einmal pro Sitzung abgefragt: Sie bleibt im Speicher
   und wird nirgends geschrieben. Die Maschine muss den Schlüssel kennen: Seine öffentliche Hälfte (`id_ed25519.pub`)
   kommt in `~/.ssh/authorized_keys` auf der Maschine (`ssh-copy-id user@host` legt sie dort ab), oder, für einen
@@ -4716,11 +4705,11 @@ das, mit *Dem neuen Schlüssel vertrauen* für eine Maschine, die neu installier
 Maschine und was zu tun ist: der Host, der nicht erreichbar ist, ein Schlüssel, den die Maschine ablehnt (und wohin
 seine öffentliche Hälfte gehört), eine Passphrase, die nicht stimmt, kein laufender Agent.
 
-*RookStudio installieren* (*RookStudio aktualisieren*, sobald es dort ist) kopiert das Programm über SFTP in den
-Ordner der Maschine und prüft dann, ob es dort startet (`rookstudio --version`). Es kopiert dieses Programm, wenn
-die Maschine dasselbe System hat (Linux x86-64 zu Linux x86-64); für ein anderes, etwa eine Windows-Maschine von Linux
-aus, lade das Release für dieses System herunter und wähle sein Programm auf der Karte (*RookStudio für Windows
-x86_64*). Eine vom Netzwerk unterbrochene Kopie wird dort fortgesetzt, wo sie aufgehört hat.
+*RookStudio installieren* (*RookStudio aktualisieren*, sobald es dort ist) kopiert das Programm über SFTP in den Ordner
+der Maschine und prüft dann, ob es dort startet (`rookstudio --version`). Es kopiert dieses Programm, wenn die Maschine
+dasselbe System hat (Linux x86-64 zu Linux x86-64); für ein anderes, etwa eine Windows-Maschine von Linux aus, laden Sie
+das Release für dieses System herunter und wählen Sie sein Programm auf der Karte (*RookStudio für Windows x86_64*).
+Eine vom Netzwerk unterbrochene Kopie wird dort fortgesetzt, wo sie aufgehört hat.
 
 ### Engines auf einer Maschine
 <!-- en: engines-on-a-machine 4b00e462 -->
@@ -4737,7 +4726,7 @@ keinen Pfad hat). Der Bereich, der sich öffnet, sagt zuerst, was übertragen wi
 System, für das es gebaut ist, aus seinen ersten Bytes gelesen (ein Windows-Programm, ein Linux- oder macOS-Programm,
 universell oder nicht, oder ein Skript). Ein Programm, das die Maschine nicht ausführen kann, wird abgelehnt, bevor
 etwas gesendet wird, mit dem Hinweis, welcher Build zu wählen ist: „Alpha ist ein Windows-Programm; tc-box läuft unter
-Linux: wähle den Linux-Build von Alpha“. Die Architektur zählt ebenfalls (x86-64 oder arm64); ein x86-64-Build auf
+Linux: wählen Sie den Linux-Build von Alpha“. Die Architektur zählt ebenfalls (x86-64 oder arm64); ein x86-64-Build auf
 einem arm64-Mac läuft nur unter Rosetta, und ein Format, das das Programm nicht kennt, wird trotzdem kopiert: Beides
 wird gesagt, nicht abgelehnt. Ein Skript geht nur auf eine Linux- oder macOS-Maschine, und nur, wenn der Interpreter
 seiner ersten Zeile (`python3`, `/bin/sh`) dort vorhanden ist. *Den \<system\>-Build von \<engine\> wählen…* nimmt eine
@@ -4773,13 +4762,13 @@ wie es war.
 <!-- en: books-and-tablebases-on-a-machine 8542f2e7 -->
 
 *Prüfen, was die Einstellung verwendet* vergleicht das Eröffnungsbuch und die eigenen Bücher der Teilnehmer in der
-Einrichtung mit dem Bücherordner der Maschine, nach Größe und SHA-256 (ein Buch gleichen Namens, aber mit anderem
-Inhalt ist nicht dasselbe Buch), und die Syzygy-Dateien der Einrichtung mit höchstens 6 Steinen mit dem
-Tablebase-Ordner der Maschine, nach Name und Größe. *Fehlende Dateien übertragen* kopiert, was fehlt oder abweicht, im
-Hintergrund, mit der verbleibenden Zeit; jedes Buch wird nach dem Kopieren über seinen Hash geprüft, jede Tabelle über
-ihre Größe, und eine abgebrochene Kopie wird fortgesetzt. Tabellen mit 7 Steinen werden nicht angeboten: Sie belegen
-Terabytes. Ein Turnier startet auf einer Maschine nicht ohne sein Buch; fehlende Tablebases sind eine Warnung (die
-Abschätzung und die Engines kommen ohne sie aus).
+Einrichtung mit dem Bücherordner der Maschine, nach Größe und SHA-256 (ein Buch gleichen Namens, aber mit anderem Inhalt
+ist nicht dasselbe Buch), und die Syzygy-Dateien der Einrichtung mit höchstens 6 Steinen mit dem Tablebase-Ordner der
+Maschine, nach Name und Größe. *Fehlende Dateien übertragen* kopiert, was fehlt oder abweicht, im Hintergrund, mit der
+verbleibenden Zeit; jedes Buch wird nach dem Kopieren über seinen Hash geprüft, jede Tabelle über ihre Größe, und eine
+abgebrochene Kopie wird fortgesetzt. Tabellen mit 7 Steinen werden nicht angeboten: Diese belegen Terabytes. Ein Turnier
+startet auf einer Maschine nicht ohne sein Buch; fehlende Tablebases sind eine Warnung (die Abschätzung und die Engines
+kommen ohne sie aus).
 
 ### Ein Turnier auf einer Maschine
 <!-- en: a-tournament-on-a-machine 9c52bc25 -->
@@ -4819,15 +4808,15 @@ dort* sind dann Pfade auf der Maschine (leer: der Ordner des Programms dort), un
 die eine Datei angeben, durchsuchen die Dateien der Maschine. Sobald es Maschinen gibt, bietet *Hinzufügen…* auch *Ein
 Programm auf \<machine\>…* an, *Importieren…* auch *Alle Engines eines Ordners auf \<machine\>…*, und *Engine
 hinzufügen…* der Maschine bietet *Ein Programm dort…* an. Die Engine wird wie eine Engine dieses Computers gelesen,
-geprüft und in der Konsole, im Schnelltest und in Turnieren gespielt. Ihr Pfad ist zugleich der in der Engine-Liste der
+geprüft und in der Konsole, im Schnelltest und in Turnieren gespielt. Der Pfad ist zugleich der in der Engine-Liste der
 Maschine, und der SHA-256 ihres Programms dort zeigt, wann sie neu gebaut wurde (Δ, neu gelesen).
 
 Die Maschine muss einmal getestet worden sein (*Verbindung testen*), damit ihr Host-Schlüssel bekannt ist: Eine Engine
 verbindet sich nie mit einer Maschine, deren Schlüssel nicht gezeigt und für vertrauenswürdig erklärt wurde. Die
 Passphrase des Schlüssels, falls er eine hat, wird einmal pro Sitzung abgefragt, vor dem ersten Lesen oder dem Start,
 und im Speicher behalten: Der Prozess des Turniers bekommt sie vom Fenster und behält sie, damit das Turnier
-weiterspielt, nachdem das Fenster geschlossen wurde. `--run` in einem Terminal fragt nicht danach: Verwende dort den
-SSH-Agent.
+weiterspielt, nachdem das Fenster geschlossen wurde. `--run` in einem Terminal fragt nicht danach: Verwenden Sie dort
+den SSH-Agent.
 
 Jede Engine wird über ein Relais gestartet, `rookstudio --remote-engine <key>`, das der Prozess bedient, der sie
 spielt: eine SSH-Verbindung zur Maschine für höchstens zehn Engines (die `MaxSessions` eines OpenSSH-Servers), jede
@@ -4864,17 +4853,17 @@ Start-Service sshd
 Set-Service sshd -StartupType Automatic
 ```
 
-Die Installation öffnet Port 22 in der Firewall. Lege dann deinen öffentlichen Schlüssel in
+Die Installation öffnet Port 22 in der Firewall. Legen Sie dann Ihren öffentlichen Schlüssel in
 `C:\Users\<user>\.ssh\authorized_keys` ab, oder, für ein Konto der Gruppe Administratoren, in
-`C:\ProgramData\ssh\administrators_authorized_keys`, die nur Administratoren und SYSTEM lesen dürfen (die Gruppen
-werden über ihre SIDs angegeben, die in jeder Sprache von Windows gleich sind):
+`C:\ProgramData\ssh\administrators_authorized_keys`, die nur Administratoren und SYSTEM lesen dürfen (die Gruppen werden
+über ihre SIDs angegeben, die in jeder Sprache von Windows gleich sind):
 
 ```powershell
 icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"
 ```
 
-Behalte cmd als Shell des Servers: RookStudio spricht cmd, nicht PowerShell (wurde ein Wert `DefaultShell` unter
-`HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH` gesetzt, entferne ihn). Wähle auf der Karte der Maschine die
+Behalten Sie cmd als Shell des Servers: RookStudio spricht cmd, nicht PowerShell (wurde ein Wert `DefaultShell` unter
+`HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH` gesetzt, entfernen Sie ihn). Wählen Sie auf der Karte der Maschine die
 `rookstudio.exe` des Windows-Release, dann *RookStudio installieren*.
 
 ## Dateien
@@ -4889,25 +4878,25 @@ seinen Besitzer lesbar, sobald es ein lichess-Token enthält. Die **Einstellunge
 ### Portabler Modus
 <!-- en: portable-mode 228dba26 -->
 
-Liegt eine Datei namens `portable` (leer, ohne Endung) neben dem Programm (neben `rookstudio.exe` oder
-`rookstudio`, unter macOS neben `RookStudio.app`), ist das Profil stattdessen der Ordner `data` neben dem
-Programm, und der Standard-Turnierordner ist `data/runs`: Nichts wird anderswo geschrieben, außer in den Ordnern, die
-für Turniere, Exporte und Ähnliches gewählt werden. Die Pfade dessen, was im Ordner des Programms liegt (Engines,
-Bücher, Tablebases, Testsuiten, die PGN-Dateien der Elo-Listen und der Einrichtung, die gewählten Ordner), werden in
-den Dateien des Profils relativ zu ihm gespeichert, so dass sich der ganze Ordner verschieben, auf eine andere
-Maschine kopieren oder von einem USB-Stick starten lässt, egal mit welchem Laufwerksbuchstaben, und seine Engines
-wiedergefunden werden. Die **Einstellungen** zeigen *Portabler Modus* neben dem Profilordner. Um ein bestehendes Profil
-mitzunehmen, kopiere seine Dateien nach `data`. `--profile` wählt weiterhin einen anderen Ordner, außerhalb des
-portablen Modus. Ein Turnier behält die Pfade der Engines aus der Zeit, als es angelegt wurde: Setze ein
-unvollendetes fort, bevor du den Ordner verschiebst. Entferne unter macOS zuerst die Quarantäne (siehe das README):
-Sonst führt macOS die Anwendung von einem temporären Ort aus, an dem die Datei `portable` nicht liegt.
+Liegt eine Datei namens `portable` (leer, ohne Endung) neben dem Programm (neben `rookstudio.exe` oder `rookstudio`,
+unter macOS neben `RookStudio.app`), ist das Profil stattdessen der Ordner `data` neben dem Programm, und der
+Standard-Turnierordner ist `data/runs`: Nichts wird anderswo geschrieben, außer in den Ordnern, die für Turniere,
+Exporte und Ähnliches gewählt werden. Die Pfade dessen, was im Ordner des Programms liegt (Engines, Bücher, Tablebases,
+Testsuiten, die PGN-Dateien der Elo-Listen und der Einrichtung, die gewählten Ordner), werden in den Dateien des Profils
+relativ zu ihm gespeichert, so dass sich der ganze Ordner verschieben, auf eine andere Maschine kopieren oder von einem
+USB-Stick starten lässt, egal mit welchem Laufwerksbuchstaben, und seine Engines wiedergefunden werden. Die
+**Einstellungen** zeigen *Portabler Modus* neben dem Profilordner. Um ein bestehendes Profil mitzunehmen, kopieren Sie
+seine Dateien nach `data`. `--profile` wählt weiterhin einen anderen Ordner, außerhalb des portablen Modus. Ein Turnier
+behält die Pfade der Engines aus der Zeit, als es angelegt wurde: Setzen Sie ein unvollendetes fort, bevor Sie den
+Ordner verschieben. Entfernen Sie unter macOS zuerst die Quarantäne (siehe das README): Sonst führt macOS die Anwendung
+von einem temporären Ort aus, an dem die Datei `portable` nicht liegt.
 
 ### Der Profilordner
 <!-- en: the-profile-folder e39d5884 -->
 
 - `engines.json`: die Engine-Bibliothek, und `engines.json.bak` ihre vorige Version, gelesen, wenn die erste verloren
   ist;
-- `setup.json`: die letzte Einrichtung; `profiles.json`: deine Profile der Abschnitte der Einrichtung;
+- `setup.json`: die letzte Einrichtung; `profiles.json`: Ihre Profile der Abschnitte der Einrichtung;
   `templates/*.json`: die gespeicherten Vorlagen; `queue.json`: die Warteschlange;
 - `book-cache/`: die in Polyglot-Bücher umgewandelten PGN-Bücher für die eigenen Bücher der Teilnehmer (nach 30 Tagen
   ohne Verwendung entfernt);
@@ -4932,13 +4921,13 @@ Sonst führt macOS die Anwendung von einem temporären Ort aus, an dem die Datei
   ist;
 - `runs/`: die Turniere, sofern kein anderer Ordner gewählt wurde (siehe
   [Der Ordner eines Turniers](#der-ordner-eines-turniers));
-- `databases.json`: deine Datenbanken, und `databases/` die Ordner der hier erstellten (`Name.fcgdb`);
-  `searches.json`: die gespeicherten Suchen; `repertoires/`: deine Repertoires, je eine PGN-Datei;
+- `databases.json`: Ihre Datenbanken, und `databases/` die Ordner der hier erstellten (`Name.fcgdb`); `searches.json`:
+  die gespeicherten Suchen; `repertoires/`: Ihre Repertoires, je eine PGN-Datei;
 - `recent.json`: die Partie der Seite Brett und die letzten Partien, mit ihren nicht gespeicherten Änderungen;
 - `engines/`: die heruntergeladenen beliebten Engines, jede Version in einem eigenen Ordner;
 - `assistant.json`: die Einstellungen des Assistenten, und `models/` sein Modell;
-- `lichess-account.json`: das verknüpfte Lichess-Konto, seine Berechtigungen und sein Token (eine Datei, die nur du
-  lesen kannst); `lichess-cache/`: die Antworten der Tablebases und der Cloud von Lichess.
+- `lichess-account.json`: das verknüpfte Lichess-Konto, seine Berechtigungen und sein Token (eine Datei, die nur Sie
+  lesen können); `lichess-cache/`: die Antworten der Tablebases und der Cloud von Lichess.
 
 ### Der Ordner eines Turniers
 <!-- en: a-tournaments-folder 2189632d -->
@@ -5016,13 +5005,13 @@ rookstudio --version
 - `--software` lässt den Prozessor das Fenster zeichnen (den Software-Renderer von SDL) statt OpenGL, wie es
   *Software-Rendering* in den **Einstellungen** tut, für diesen Start (siehe
   [Wie das Fenster gezeichnet wird](#wie-das-fenster-gezeichnet-wird));
-- `--shot` speichert nach der angegebenen Zahl von Sekunden (standardmäßig 5) einen Screenshot des Fensters, mit
-  WINDOW im Vordergrund, und beendet sich, sobald jeder Screenshot gemacht ist. Es lässt sich wiederholen. WINDOW ist
-  eine Seite (`home`, `setup`, `engines`, `books`, `board`, `ratings`, `ratings-engine`, `ratings-h2h`,
-  `ratings-progress`, `console`, `settings`) oder ein Tab (`live`, `games`, `openings`, `standings`, `schedule`,
-  `bracket`, `broadcast`). Die Maus wird in diesem Modus ignoriert, und unter Linux wird das Fenster außerhalb des
-  Bildschirms gerendert (es erscheint kein Fenster; setze `SDL_VIDEODRIVER`, um das zu ändern); das Fenster öffnet
-  sich in der Standardgröße oder mit `--size`, und die gespeicherte Größe und Lage bleiben unberührt;
+- `--shot` speichert nach der angegebenen Zahl von Sekunden (standardmäßig 5) einen Screenshot des Fensters, mit WINDOW
+  im Vordergrund, und beendet sich, sobald jeder Screenshot gemacht ist. Es lässt sich wiederholen. WINDOW ist eine
+  Seite (`home`, `setup`, `engines`, `books`, `board`, `ratings`, `ratings-engine`, `ratings-h2h`, `ratings-progress`,
+  `console`, `settings`) oder ein Tab (`live`, `games`, `openings`, `standings`, `schedule`, `bracket`, `broadcast`).
+  Die Maus wird in diesem Modus ignoriert, und unter Linux wird das Fenster außerhalb des Bildschirms gerendert (es
+  erscheint kein Fenster; setzen Sie `SDL_VIDEODRIVER`, um das zu ändern); das Fenster öffnet sich in der Standardgröße
+  oder mit `--size`, und die gespeicherte Größe und Lage bleiben unberührt;
 - `--focus WINDOW` öffnet beim Start diese Seite oder diesen Tab, oder: `engines-card` (die Karte der ersten Engine),
   `engines-refresh` (*Aktualisieren: die neuen Engines des Ordners*), `engines-ratings=FILE` (die Vorschau dieser
   Rangliste), `setup-picker` und `setup-suggest` (der Filter der Bibliothek fokussiert, oder die vorgeschlagenen
@@ -5056,28 +5045,30 @@ rookstudio --version
   daher misstrauen ihm Windows SmartScreen und manche Virenscanner. *Weitere Informationen*, *Trotzdem ausführen* lässt
   es starten; einem Virenscanner lässt sich sagen, dass er seinen Ordner zulassen soll. Die Releases werden von GitHub
   Actions aus den öffentlichen Quellen gebaut.
-- **macOS weigert sich, es zu öffnen.** Es ist nicht von einem Apple-Entwicklerkonto signiert: Klicke es mit gedrückter
-  Ctrl-Taste an (Rechtsklick), Öffnen, dann noch einmal Öffnen; ab macOS 15 versuche einmal, es zu öffnen, dann
-  Systemeinstellungen, Datenschutz & Sicherheit, Dennoch öffnen. Oder führe `xattr -dr com.apple.quarantine` auf dem
-  entpackten Ordner aus.
+- **macOS weigert sich, es zu öffnen.** Es ist nicht von einem Apple-Entwicklerkonto signiert: Klicken Sie es mit
+  gedrückter Ctrl-Taste an (Rechtsklick), Öffnen, dann noch einmal Öffnen; ab macOS 15 versuchen Sie einmal, es zu
+  öffnen, dann Systemeinstellungen, Datenschutz & Sicherheit, Dennoch öffnen. Oder führen Sie
+  `xattr -dr com.apple.quarantine` auf dem entpackten Ordner aus.
 - **Eine Meldung sagt, dass keine Art funktioniert, das Fenster zu zeichnen, oder das Fenster bleibt schwarz.** Dem
-  Grafiktreiber fehlt OpenGL 3.2, oder er versagt: Starte mit `--software` (der Prozessor zeichnet das Fenster), und
-  wenn das funktioniert, hake *Software-Rendering* in den **Einstellungen** an. Unter Wayland ohne Grafiktreiber starte
-  mit `SDL_VIDEODRIVER=x11`. Siehe [Wie das Fenster gezeichnet wird](#wie-das-fenster-gezeichnet-wird).
+  Grafiktreiber fehlt OpenGL 3.2, oder er versagt: Starten Sie mit `--software` (der Prozessor zeichnet das Fenster),
+  und wenn das funktioniert, haken Sie *Software-Rendering* in den **Einstellungen** an. Unter Wayland ohne
+  Grafiktreiber starten Sie mit `SDL_VIDEODRIVER=x11`. Siehe [Wie das Fenster gezeichnet
+  wird](#wie-das-fenster-gezeichnet-wird).
 - **Chinesischer Text erscheint als Kästchen.** Chinesisch braucht eine Systemschrift: Microsoft YaHei unter Windows,
-  Noto Sans CJK oder WenQuanYi unter Linux (installiere `fonts-noto-cjk` oder Ähnliches).
+  Noto Sans CJK oder WenQuanYi unter Linux (installieren Sie `fonts-noto-cjk` oder Ähnliches).
 
 ### Eine Engine startet nicht
 <!-- en: an-engine-does-not-start 202a67d4 -->
 
-- **Ihre Prüfung schlägt fehl, oder ihr Turnier sagt, dass sie nicht starten kann.** Lies den Fehler unter der Engine,
-  dann ihr Engine-Log (*Engine-Log*, oder `logs/start-<engine>.log` im Turnierordner): Die Fehlerausgabe der Engine
-  nennt oft die fehlende Datei. Die üblichen Ursachen: das Programm wurde verschoben (*Suchen…*), ein Netz oder eine
-  Bibliothek wird nicht gefunden (setze das Arbeitsverzeichnis oder `EvalFile` auf ihrer Karte), ein Programm für einen
-  anderen Prozessor gebaut (ein Build mit AVX-512 auf einer Maschine ohne), ein langsamer Start (erhöhe
-  *Start-Timeout* auf ihrer Karte). Siehe [Wenn eine Engine nicht starten kann](#wenn-eine-engine-nicht-starten-kann).
-- **Eine WinBoard-Engine startet nicht aus den Stellungen des Buchs.** Eine Engine mit Protokoll 1 ohne `setboard`
-  kann nur aus der Ausgangsstellung beginnen: Gib ihr ein PGN-Buch (Züge), kein EPD-Buch. Siehe
+- **Die Prüfung einer Engine schlägt fehl, oder ihr Turnier sagt, dass sie nicht starten kann.** Lesen Sie den Fehler
+  unter der Engine, dann ihr Engine-Log (*Engine-Log*, oder `logs/start-<engine>.log` im Turnierordner): Die
+  Fehlerausgabe der Engine nennt oft die fehlende Datei. Die üblichen Ursachen: das Programm wurde verschoben
+  (*Suchen…*), ein Netz oder eine Bibliothek wird nicht gefunden (setzen Sie das Arbeitsverzeichnis oder `EvalFile` auf
+  ihrer Karte), ein Programm für einen anderen Prozessor gebaut (ein Build mit AVX-512 auf einer Maschine ohne), ein
+  langsamer Start (erhöhen Sie *Start-Timeout* auf ihrer Karte). Siehe [Wenn eine Engine nicht starten
+  kann](#wenn-eine-engine-nicht-starten-kann).
+- **Eine WinBoard-Engine startet nicht aus den Stellungen des Buchs.** Eine Engine mit Protokoll 1 ohne `setboard` kann
+  nur aus der Ausgangsstellung beginnen: Geben Sie ihr ein PGN-Buch (Züge), kein EPD-Buch. Siehe
   [WinBoard-Engines](#winboard-engines).
 - **Das Turnier startet nicht: Eine Engine spielt kein Chess960.** Jede Engine muss die Option `UCI_Chess960` (UCI)
   oder die Variante `fischerandom` (WinBoard) haben; die Zusammenfassung nennt die, die sie nicht haben.
@@ -5085,36 +5076,37 @@ rookstudio --version
 ### Verlorene oder fragwürdige Partien
 <!-- en: games-are-lost-or-look-wrong 0a9cef29 -->
 
-- **Eine Engine verliert früh in ihren Partien durch Zeit.** Häufiger ist sie falsch eingerichtet, als dass sie
-  schlecht spielt: zu viele Threads für die Kerne, die die Partien haben, ein Hash, der zu groß ist, um rechtzeitig reserviert
-  zu werden, ein Netz, das bei jeder Partie geladen wird, ein langsamer Start. Senke ihre `Threads` und ihren `Hash`,
-  entferne das Häkchen bei *Die Engine für jede Partie neu starten*, erhöhe *Start-Timeout*; die Karte *Zustand* und
-  *TF* in der Übersicht zeigen die Zeitverluste.
-- **Die Engines wirken langsamer, als sie sein sollten.** Zu viele Partien gleichzeitig: Lass *Parallelität* auf
-  automatisch, und halte Parallelität × Threads innerhalb der physischen Kerne (eine Partie allein darf alle
-  Hardware-Threads nehmen). *Prozessornutzung* in der Übersicht
-  nennt eine Engine, die mehr Kerne nutzt als ihre `Threads` oder auf der Zeit ihres Gegners denkt.
-- **Die Zusammenfassung warnt, dass der Speicher nicht reicht.** Die Hashtabellen der Partien würden nicht in den
-  freien Speicher passen: Senke den `Hash` (unter *Engine-Einstellungen* oder den der genannten Engine) oder die
+- **Eine Engine verliert früh in ihren Partien durch Zeit.** Häufiger ist sie falsch eingerichtet, als dass sie schlecht
+  spielt: zu viele Threads für die Kerne, die die Partien haben, ein Hash, der zu groß ist, um rechtzeitig reserviert zu
+  werden, ein Netz, das bei jeder Partie geladen wird, ein langsamer Start. Senken Sie ihre `Threads` und ihren `Hash`,
+  entfernen Sie das Häkchen bei *Die Engine für jede Partie neu starten*, erhöhen Sie *Start-Timeout*; die Karte
+  *Zustand* und *TF* in der Übersicht zeigen die Zeitverluste.
+- **Die Engines wirken langsamer, als sie sein sollten.** Zu viele Partien gleichzeitig: Lassen Sie *Parallelität* auf
+  automatisch, und halten Sie Parallelität × Threads innerhalb der physischen Kerne (eine Partie allein darf alle
+  Hardware-Threads nehmen). *Prozessornutzung* in der Übersicht nennt eine Engine, die mehr Kerne nutzt als ihre
+  `Threads` oder auf der Zeit ihres Gegners denkt.
+- **Die Zusammenfassung warnt, dass der Speicher nicht reicht.** Die Hashtabellen der Partien würden nicht in den freien
+  Speicher passen: Senken Sie den `Hash` (unter *Engine-Einstellungen* oder den der genannten Engine) oder die
   Parallelität.
 - **Tablebase-Dateien sollen fehlen oder abgeschnitten sein.** Ein Download wurde mittendrin abgebrochen, oder der
-  Ordner enthält nur kleinere Tabellen: Lade die im Tooltip genannten Dateien erneut herunter, oder senke die
+  Ordner enthält nur kleinere Tabellen: Laden Sie die im Tooltip genannten Dateien erneut herunter, oder senken Sie die
   Abschätzung auf die gefundene Steinzahl (*Auf 5 Steine senken*).
 - **Ein Buch soll illegale Stellungen oder Duplikate enthalten.** fastchess lässt sie weg; *Bereinigte Kopie
   speichern…* auf der Seite Bücher schreibt ein Buch ohne sie. Siehe [Ein Buch prüfen](#ein-buch-prüfen).
-- **Eine Partie wurde falsch entschieden.** Rechtsklick auf sie in *Partien* oder *Spielplan*: Spiele sie neu,
-  annulliere sie oder setze ihr Ergebnis, mit dem Grund. Siehe
-  [Ein laufendes Turnier ändern](#ein-laufendes-turnier-ändern).
+- **Eine Partie wurde falsch entschieden.** Rechtsklick auf sie in *Partien* oder *Spielplan*: Spielen Sie sie neu,
+  annullieren Sie sie oder setzen Sie ihr Ergebnis, mit dem Grund. Siehe [Ein laufendes Turnier
+  ändern](#ein-laufendes-turnier-ändern).
 
 ### Probleme bei der Übertragung
 <!-- en: broadcasting 4a2e6916 -->
 
-- **TLCV oder ein anderer Viewer verbindet sich nicht.** Starte das Turnier (und seinen TLCS-Server) vor dem Viewer:
-  Er meldet sich nicht von selbst neu an. Öffne den UDP-Port im Router für Zuschauer außerhalb des lokalen Netzwerks.
-- **Die Webseite ist von außen nicht erreichbar.** Hake *Im Internet veröffentlichen* für einen Tunnel an (siehe
-  [Die Webseite ins Internet stellen](#die-webseite-ins-internet-stellen)), oder öffne den TCP-Port im Router.
-- **lichess lehnt das Token ab.** Das Token braucht den Scope `study:write`: Erstelle ein neues mit *Token auf lichess
-  erstellen…*. Hinter einem Proxy setze `HTTPS_PROXY`.
+- **TLCV oder ein anderer Viewer verbindet sich nicht.** Starten Sie das Turnier (und seinen TLCS-Server) vor dem
+  Viewer: Er meldet sich nicht von selbst neu an. Öffnen Sie den UDP-Port im Router für Zuschauer außerhalb des lokalen
+  Netzwerks.
+- **Die Webseite ist von außen nicht erreichbar.** Haken Sie *Im Internet veröffentlichen* für einen Tunnel an (siehe
+  [Die Webseite ins Internet stellen](#die-webseite-ins-internet-stellen)), oder öffnen Sie den TCP-Port im Router.
+- **lichess lehnt das Token ab.** Das Token braucht den Scope `study:write`: Erstellen Sie ein neues mit *Token auf
+  lichess erstellen…*. Hinter einem Proxy setzen Sie `HTTPS_PROXY`.
 
 ### Alles andere
 <!-- en: anything-else ce59c083 -->

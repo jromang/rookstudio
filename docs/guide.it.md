@@ -3,13 +3,13 @@
 Questa guida descrive ogni pagina, impostazione e file di RookStudio: i motori che giocano tornei, e lo studio delle
 partite (database, notazione, albero delle aperture, repertori, Lichess e un assistente locale). Il
 [README](../README.md) dice cos'è il programma, dove scaricarlo e come compilarlo. Nel programma, F1 apre questa guida
-accanto alla pagina, alla sezione di ciò che si trova sotto il mouse, nella lingua dell'interfaccia (vedi [Aiuto nel
+accanto alla pagina, alla sezione di ciò che si trova sotto il mouse, nella lingua dell'interfaccia (si veda [Aiuto nel
 programma](#aiuto-nel-programma)).
 
 ## Avvio rapido
 <!-- en: quick-start 92353f2c -->
 
-### Studiare le tue partite
+### Studiare le sue partite
 <!-- en: studying-your-games 9a78e41c -->
 
 1. **Un database.** Nella barra laterale, *Database*, poi *Nuovo database*, con il nome scritto sul posto, e *Importa un
@@ -18,22 +18,22 @@ programma](#aiuto-nel-programma)).
 2. **Una partita.** Un clic su una partita della lista la mostra accanto; Invio o un doppio clic la apre nella
    *Scacchiera*. Ctrl+O vi apre un file PGN, Ctrl+V incolla una partita o un FEN.
 3. **Un motore.** L'analisi richiede un motore: con la libreria vuota, la scheda *Analisi* propone di scaricare Gaia con
-   un clic (vedi [Motori popolari](#motori-popolari)). A avvia e ferma l'analisi della posizione, G analizza l'intera
+   un clic (si veda [Motori popolari](#motori-popolari)). A avvia e ferma l'analisi della posizione, G analizza l'intera
    partita (Alt+A e Alt+G sulla Scacchiera per lo studio).
-4. **Le tue note.** Invio scrive un commento dopo la mossa, `!` e `?` mettono dei simboli, una mossa diversa da quella
+4. **Le sue note.** Invio scrive un commento dopo la mossa, `!` e `?` mettono dei simboli, una mossa diversa da quella
    della partita apre una variante, il tasto destro disegna frecce e case; Ctrl+S salva la partita nel suo database.
 
-### Il tuo primo torneo
+### Il suo primo torneo
 <!-- en: your-first-tournament 75e9a891 -->
 
-1. **Motori.** Nella barra a sinistra, *Motori*, poi *Aggiungi…* e scegli il programma di un motore (un eseguibile
+1. **Motori.** Nella barra a sinistra, *Motori*, poi *Aggiungi…* e scelga il programma di un motore (un eseguibile
    UCI o WinBoard): viene avviato una volta per leggerne il nome e le opzioni. *Importa…* > *Una lista di motori…*
    prende i motori di un altro programma (cutechess, Banksia, Arena, ChessGUI), *Importa…* > *Tutti i motori di una
    cartella…* tutti i programmi di una cartella. *Verifica* dice se un motore funziona.
-2. **Nuovo torneo.** *Tornei* > *Nuovo torneo*. Scegli un *Formato* nel suo elenco (*Girone all'italiana*,
-   *Gauntlet*…) e una *Cadenza* (*10+0.1* per una prima prova), e lascia le altre righe come sono.
-3. **Partecipanti.** Fai doppio clic sui motori nella *Libreria* accanto ai partecipanti, oppure selezionane diversi e
-   premi Invio.
+2. **Nuovo torneo.** *Tornei* > *Nuovo torneo*. Scelga un *Formato* nel suo elenco (*Girone all'italiana*,
+   *Gauntlet*…) e una *Cadenza* (*10+0.1* per una prima prova), e lasci le altre righe come sono.
+3. **Partecipanti.** Faccia doppio clic sui motori nella *Libreria* accanto ai partecipanti, oppure ne selezioni diversi e
+   prema Invio.
 4. **Avvia.** Il torneo si apre nel suo spazio di lavoro: *Panoramica* per la classifica e il tempo rimanente,
    *Diretta* per le partite in corso.
 
@@ -43,15 +43,15 @@ storto (un programma non trovato, troppi thread, un libro mancante), ogni cosa c
 ### Testare una nuova versione di un motore
 <!-- en: testing-a-new-version-of-an-engine 300dc828 -->
 
-1. Aggiungi entrambe le versioni alla libreria.
+1. Aggiunga entrambe le versioni alla libreria.
 2. *Nuovo torneo*, *Formato*: *SPRT miglioramento [0, 3]* (la nuova versione guadagna?) o *SPRT non regressione
    [-5, 0]* (non è più debole?).
-3. Scegli la nuova versione come **A** e quella vecchia come **B**, una cadenza breve (*10+0.1*) e, in *Aperture*, un
+3. Scelga la nuova versione come **A** e quella vecchia come **B**, una cadenza breve (*10+0.1*) e, in *Aperture*, un
    libro di posizioni equilibrate (EPD), poi **Avvia**.
 
 Il match si ferma da solo appena l'SPRT decide: H1 accettata (A è più forte, secondo i limiti) o H0 accettata (non lo
 è). La *Panoramica* mostra l'Elo, l'LLR e i suoi limiti man mano che arrivano le partite. La configurazione viene
-conservata: la volta successiva scegli la versione seguente come A e **Avvia**, oppure clicca *Rilancia con…* sul
+conservata: la volta successiva scelga la versione seguente come A e **Avvia**, oppure clicchi *Rilancia con…* sul
 match terminato.
 
 ### Dove proseguire
@@ -62,9 +62,9 @@ match terminato.
   mentre gioca;
 - [Classifiche](#classifiche): una sola lista Elo su tutte le partite giocate;
 - [Database](#database), [la Scacchiera per lo studio](#la-scacchiera-per-lo-studio), [la pagina
-  Aperture](#la-pagina-aperture), [la pagina Lichess](#la-pagina-lichess) e [l'assistente](#lassistente) per le tue
+  Aperture](#la-pagina-aperture), [la pagina Lichess](#la-pagina-lichess) e [l'assistente](#lassistente) per le sue
   partite;
-- [Viste](#viste): le pagine della barra laterale, come le vuoi;
+- [Viste](#viste): le pagine della barra laterale, come le vuole;
 - [Trasmissione](#trasmissione): le partite in diretta su una pagina web, in TLCV o su lichess;
 - [Risoluzione dei problemi](#risoluzione-dei-problemi) quando qualcosa va storto, e il [Glossario](#glossario) per le
   parole dei tester.
@@ -79,14 +79,14 @@ Una barra di navigazione a sinistra porta alle pagine della [vista](#viste) most
 
 | Pagina | Contenuto |
 |---|---|
-| Home | La partita da riprendere, cosa avviare, le partite recenti, i tuoi database, Lichess e ciò che è in corso: schede delle pagine della vista (vedi [La pagina Home](#la-pagina-home)) |
+| Home | La partita da riprendere, cosa avviare, le partite recenti, i suoi database, Lichess e ciò che è in corso: schede delle pagine della vista (si veda [La pagina Home](#la-pagina-home)) |
 | Tornei | Cosa è in corso e cosa richiede un intervento, la coda, gli ultimi tornei terminati, tutti i tornei del profilo, *Nuovo torneo* |
-| Scacchiera | Una partita o una posizione di qualsiasi provenienza, analizzata da un motore della libreria; in una vista per lo studio, la notazione modificabile direttamente (vedi [La Scacchiera per lo studio](#la-scacchiera-per-lo-studio)) |
-| Database | I tuoi database di partite: importazione, lista delle partite, ricerche |
-| Aperture | I tuoi repertori, la loro copertura e le loro lacune |
-| Allenamento | Il ripasso del giorno, i problemi di Lichess, i tuoi errori come esercizi, indovinare le mosse, i finali contro le tablebase, i matti, la visione della scacchiera (vedi [La pagina Allenamento](#la-pagina-allenamento)) |
-| Gioca | Una partita contro un motore della libreria alla forza che scegli, con le sue aperture e un handicap, e le tue partite su Lichess, entrambe giocate nella pagina Scacchiera (vedi [La pagina Gioca](#la-pagina-gioca)) |
-| Lichess | Il tuo account Lichess, le partite di un giocatore, le trasmissioni ufficiali, ciò che l'analisi può chiedere a Lichess |
+| Scacchiera | Una partita o una posizione di qualsiasi provenienza, analizzata da un motore della libreria; in una vista per lo studio, la notazione modificabile direttamente (si veda [La Scacchiera per lo studio](#la-scacchiera-per-lo-studio)) |
+| Database | I suoi database di partite: importazione, lista delle partite, ricerche |
+| Aperture | I suoi repertori, la loro copertura e le loro lacune |
+| Allenamento | Il ripasso del giorno, i problemi di Lichess, i suoi errori come esercizi, indovinare le mosse, i finali contro le tablebase, i matti, la visione della scacchiera (si veda [La pagina Allenamento](#la-pagina-allenamento)) |
+| Gioca | Una partita contro un motore della libreria alla forza che sceglie, con le aperture del motore e un handicap, e le sue partite su Lichess, entrambe giocate nella pagina Scacchiera (si veda [La pagina Gioca](#la-pagina-gioca)) |
+| Lichess | Il suo account Lichess, le partite di un giocatore, le trasmissioni ufficiali, ciò che l'analisi può chiedere a Lichess |
 | Motori | La libreria dei motori: opzioni, verifiche, gruppi, Elo di riferimento, importazione delle liste di altri programmi, i motori popolari |
 | Libri | La libreria dei libri di aperture, e le aperture di ogni libro con i loro difetti |
 | Suite | Suite di test (STS, WAC, ERET…): motori contro le posizioni di un file EPD |
@@ -97,15 +97,15 @@ Una barra di navigazione a sinistra porta alle pagine della [vista](#viste) most
 ### Viste
 <!-- en: views 9c72e404 -->
 
-Una vista è un insieme di pagine tutto tuo: fino a tre, ciascuna con il suo nome, la sua icona e il suo colore, da
+Una vista è un insieme di pagine tutto suo: fino a tre, ciascuna con il suo nome, la sua icona e il suo colore, da
 scegliere in cima alla barra laterale. Ogni vista vi ha un pallino, pieno per la vista mostrata, e il nome della vista
 mostrata è scritto sotto di essi; un clic su un pallino, o da Ctrl+1 a Ctrl+3, mostra quella vista, alla pagina in cui
 era. Con una sola vista, il selettore scompare.
 
 Il primo avvio ne propone tre: *Test* (Tornei, Motori, Libri, Scacchiera, Suite, Classifiche, Log), *Studio* (Home,
 Scacchiera, Database, Aperture, Allenamento, Gioca, Lichess, Motori) e *Tutto* (tutte le pagine). Impostazioni è in ogni
-vista. Una pagina che arriva con una nuova versione non viene aggiunta da sola a una vista che hai già: la pagina Home
-la propone una volta (vedi [La pagina Allenamento](#la-pagina-allenamento) e [La pagina Gioca](#la-pagina-gioca)).
+vista. Una pagina che arriva con una nuova versione non viene aggiunta da sola a una vista che ha già: la pagina Home
+la propone una volta (si veda [La pagina Allenamento](#la-pagina-allenamento) e [La pagina Gioca](#la-pagina-gioca)).
 
 *Modifica le viste* apre l'editor delle viste al posto della pagina: *Impostazioni* > *Viste*, ⋯ sotto il selettore, un
 clic destro su un pallino (l'editor si apre sulla sua vista), o *Modifica le viste…* in Ctrl+K. Contiene:
@@ -114,7 +114,7 @@ clic destro su un pallino (l'editor si apre sulla sua vista), o *Modifica le vis
 - la vista scelta: il suo nome (breve: viene scritto sotto il selettore), la sua icona tra dodici, il suo colore tra
   sei;
 - la sua Scacchiera: *Per lo studio* (la notazione modificabile direttamente, le frecce e le case, le schede Albero,
-  Riferimenti e Domande: vedi [La Scacchiera per lo studio](#la-scacchiera-per-lo-studio)) o *Per l'analisi dei
+  Riferimenti e Domande: si veda [La Scacchiera per lo studio](#la-scacchiera-per-lo-studio)) o *Per l'analisi dei
   motori* (la Scacchiera dei tester di motori, com'era);
 - le sue pagine, spuntate, nell'ordine della barra laterale (↑ e ↓ accanto a ciascuna la spostano; Impostazioni resta
   ultima); una pagina può stare in più viste, e *anche: …* nomina le altre;
@@ -132,7 +132,7 @@ pagina che nessuna vista contiene (un avviso può portarvi) si apre nella vista 
 Al primo avvio, RookStudio chiede:
 
 - la lingua dell'interfaccia;
-- cosa vuoi fare: le viste proposte, ciascuna spuntata o no (*Test*, *Studio*, *Tutto*), e quale si mostra per prima;
+- cosa vuole fare: le viste proposte, ciascuna spuntata o no (*Test*, *Studio*, *Tutto*), e quale si mostra per prima;
 - quando sulla macchina c'è un profilo di fastchess-gui, se copiarlo: i suoi motori, libri, tornei e impostazioni.
   fastchess-gui resta com'è e può continuare a funzionare in parallelo; *Inizia senza* lo lascia stare.
 
@@ -141,7 +141,7 @@ Tutto si può cambiare più tardi in *Impostazioni* > *Viste*.
 ### Aiuto nel programma
 <!-- en: help-in-the-program c08dbff5 -->
 
-- **Tooltip.** Lascia il mouse su un controllo per vedere cosa fa. Il tooltip di un controllo che questa guida spiega
+- **Tooltip.** Lasci il mouse su un controllo per vedere cosa fa. Il tooltip di un controllo che questa guida spiega
   più a fondo termina con *F1: maggiori dettagli nella guida*.
 - **F1** apre questa guida in un pannello a destra della pagina, alla sezione di ciò che si trova sotto il mouse (una
   riga della configurazione, una scheda della pagina Tornei, la linguetta di una scheda, una colonna della
@@ -154,7 +154,7 @@ Tutto si può cambiare più tardi in *Impostazioni* > *Viste*.
   nel pannello) e *Apri nel browser* (questa guida su GitHub, per la versione in uso). La ricerca trova tutte le
   parole digitate, in qualsiasi ordine, maiuscole e accenti a parte; i titoli vengono prima, e le corrispondenze sono
   evidenziate. I link ad altre sezioni si aprono nel pannello, quelli a pagine web nel browser, e un blocco di codice
-  ha *Copia*. Trascina il bordo sinistro del pannello per allargarlo; la sua larghezza viene conservata.
+  ha *Copia*. Trascini il bordo sinistro del pannello per allargarlo; la sua larghezza viene conservata.
 - **Lingue.** La guida è integrata nel programma, in tutte le lingue dell'interfaccia, e segue la versione in uso;
   niente viene scaricato dalla rete. Una sezione la cui traduzione manca o è più vecchia del testo inglese viene
   mostrata in inglese, con una riga che lo dice. Anche gli archivi delle versioni la contengono (`guide.md`, e
@@ -231,8 +231,8 @@ nulla, e un errore (nessuna rete, GitHub irraggiungibile) viene solo scritto nel
 *Segnala un problema…* (in **Impostazioni**, nella pagina **Log**, nella tavolozza dei comandi e nel messaggio di un
 errore all'avvio) apre una nuova issue su GitHub nel browser, dal modulo di segnalazione dei bug, già compilata con la
 versione, il sistema (sistema operativo, processore, memoria, scheda grafica e driver) e le ultime righe del log.
-Rileggila prima di inviarla, togli ciò che non vuoi mostrare (percorsi, nomi di motori) e di' cosa hai fatto, cosa ti
-aspettavi e cosa è successo. Il programma non invia nulla da sé. Le idee vanno nello stesso posto: *New issue*,
+La rilegga prima di inviarla, tolga ciò che non vuole mostrare (percorsi, nomi di motori) e dica cosa ha fatto, cosa si
+aspettava e cosa è successo. Il programma non invia nulla da sé. Le idee vanno nello stesso posto: *New issue*,
 *Idea*.
 
 ### Dimensione e posizione della finestra
@@ -257,7 +257,7 @@ successivo, per un driver grafico che non funziona o va in crash. Usa più tempo
 cambia (e ciò che si muove, come gli orologi, 15 volte al secondo invece di 30 mentre mouse e tastiera sono fermi),
 disegna angoli squadrati, e i pannelli dello spazio di lavoro fluttuano dentro la finestra principale invece che su
 un altro schermo. Sotto Wayland (e su macOS) l'immagine del processore viene comunque mostrata tramite il driver
-grafico; se non ce n'è uno, avvia il programma con `SDL_VIDEODRIVER=x11`. Quando nessun modo di disegnare funziona,
+grafico; se non ce n'è uno, avvii il programma con `SDL_VIDEODRIVER=x11`. Quando nessun modo di disegnare funziona,
 un messaggio lo dice prima che il programma termini.
 
 ### Aspetto
@@ -275,7 +275,7 @@ le aperture di un libro), con una piccola scacchiera accanto alle scelte che le 
   colore, e cambiare un colore rende la scacchiera personalizzata a partire dai colori che aveva. *Ultima mossa* viene
   sovrapposta alle due case dell'ultima mossa, con una trasparenza che lascia vedere il colore della casa.
 - **Pezzi**: un set integrato nel programma (*Cburnett*, quello predefinito; *Chessnut*; *Celtic*; *Fantasy*; autori e
-  licenze nel tooltip e in `ATTRIBUTION.md`), oppure *La tua cartella…*: una cartella di 12 immagini SVG chiamate
+  licenze nel tooltip e in `ATTRIBUTION.md`), oppure *La sua cartella…*: una cartella di 12 immagini SVG chiamate
   `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` e `bK.svg` … `bP.svg` (re, donna, torre, alfiere,
   cavallo e pedone bianchi e neri). Le immagini sono disegnate con nanosvg, come quelle integrate: forme semplici,
   riempimenti, tratti e sfumature; niente testo, filtri o immagini incorporate. Quando un file manca, supera 1 MB o non
@@ -292,7 +292,7 @@ le aperture di un libro), con una piccola scacchiera accanto alle scelte che le 
   e nelle linee della sua analisi, sono scritte con i pezzi del set scelto sopra (Nf3 diventa un cavallo e f3);
   disattivate, con le lettere.
 - **Loghi** (disattivati per impostazione predefinita): *I loghi dei motori in Diretta e sullo schermo grande* disegna
-  il logo di ogni motore, scelto sulla sua scheda (vedi sotto), accanto al suo nome in *Diretta*, sui suoi riquadri e
+  il logo di ogni motore, scelto sulla sua scheda (si veda sotto), accanto al suo nome in *Diretta*, sui suoi riquadri e
   sullo schermo grande; disattivati, solo i nomi. La pagina web della trasmissione li mostra comunque.
 
 Anche la tavolozza dei comandi ha queste scelte (*Colori della scacchiera: Marrone*, *Pezzi: Celtic*, *Attiva i suoni
@@ -329,8 +329,8 @@ Ciò che mostra la scacchiera piatta c'è: la barra di valutazione, l'ultima mos
 re sotto scacco, le frecce dell'analisi, che si vedono in trasparenza attraverso i pezzi, la risposta che il motore che
 ha giocato la mossa si aspettava, tratteggiata, il giudizio sulla mossa come bollino sopra la sua casa, e la cornice di
 una linea mostrata al posto della partita. Un clic sinistro sceglie una casa come sulla scacchiera piatta, su un pezzo o
-sulla scacchiera dietro di esso, e un pezzo si può trascinare, con il suo fantasma che segue il puntatore (vedi
-[Scacchiera](#scacchiera)). Se tieni premuto il tasto destro mentre muovi il mouse, la telecamera gira intorno alla
+sulla scacchiera dietro di esso, e un pezzo si può trascinare, con il suo fantasma che segue il puntatore (si veda
+[Scacchiera](#scacchiera)). Se tiene premuto il tasto destro mentre muove il mouse, la telecamera gira intorno alla
 scacchiera (un clic destro senza muoversi lascia sempre il pezzo preso), la rotellina avvicina, e un clic della
 rotellina riporta la vista; ruotare la scacchiera (F) fa fare alla telecamera mezzo giro.
 
@@ -389,15 +389,15 @@ collegamento.
 | <kbd>Invio</kbd> | La pagina Allenamento | Ripassa tutto; oppure avvia i problemi dopo un clic su una delle loro scelte |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Una serie di problemi | Un suggerimento, «Non lo so», ferma |
 | <kbd>Invio</kbd>, <kbd>→</kbd> | Una serie di problemi | Il problema successivo, o di nuovo dopo una risposta sbagliata; la soluzione una mossa alla volta |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Un esercizio dei tuoi errori | Un suggerimento, «Non lo so», ferma |
-| <kbd>Invio</kbd> | Un esercizio dei tuoi errori | L'esercizio successivo, o di nuovo dopo una risposta sbagliata |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Un esercizio dei suoi errori | Un suggerimento, «Non lo so», ferma |
+| <kbd>Invio</kbd> | Un esercizio dei suoi errori | L'esercizio successivo, o di nuovo dopo una risposta sbagliata |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Indovina le mosse | La partita prosegue subito dopo un punteggio; ferma |
-| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd> | I finali della pagina Allenamento | Scegli un finale dopo averne cliccato uno; giocalo |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd> | I finali della pagina Allenamento | Sceglie un finale dopo averne cliccato uno; lo gioca |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un finale contro le tablebase | Ritira una mossa, la mossa giusta, ferma |
-| <kbd>Invio</kbd> | Un finale contro le tablebase | Dopo un errore: ritirala; alla fine: di nuovo, o il successivo |
-| <kbd>Invio</kbd>, <kbd>Esc</kbd> | Visione della scacchiera | Avvia, prosegui; ferma |
+| <kbd>Invio</kbd> | Un finale contro le tablebase | Dopo un errore: la ritira; alla fine: di nuovo, o il successivo |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | Visione della scacchiera | Avvia, prosegue; ferma |
 | <kbd>Invio</kbd> | La pagina Gioca | Gioca una partita contro il motore scelto |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partita contro un motore | Ritira la tua ultima mossa; un suggerimento |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partita contro un motore | Ritira l'ultima mossa giocata da lei; un suggerimento |
 | <kbd>Invio</kbd> | Una partita contro un motore | Conferma *Abbandona…*; riprende una partita conservata alla chiusura di RookStudio; una volta finita, la esamina |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | La pagina Gioca, su Lichess | Accetta la sfida ricevuta, altrimenti cerca una partita; ritira la ricerca o la sfida |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Una partita su Lichess | Invia la mossa per corrispondenza in attesa, conferma *Abbandona…*; ritira la mossa in attesa o fatta in anticipo |
@@ -445,10 +445,10 @@ collegamento.
 
 La pagina **Home** di una vista raccoglie in schede le pagine della vista, a cominciare da ciò che è in corso:
 
-- **L'arena** in cui sei da RookStudio, in cima: il suo nome, la tua posizione e i tuoi punti, il tempo rimasto, *Torna
-  all'arena* e *Pausa* (Alt+P); un torneo svizzero a cui ti sei iscritto, il suo turno (vedi [Arene e tornei
+- **L'arena** in cui è da RookStudio, in cima: il nome, la sua posizione e i suoi punti, il tempo rimasto, *Torna
+  all'arena* e *Pausa* (Alt+P); un torneo svizzero a cui si è iscritto, il turno (si veda [Arene e tornei
   svizzeri](#arene-e-tornei-svizzeri)).
-- **Riprendi da dove eri**, quando la vista contiene la Scacchiera: la partita sulla scacchiera alla sua mossa, su una
+- **Riprendi da dove era**, quando la vista contiene la Scacchiera: la partita sulla scacchiera alla sua mossa, su una
   piccola scacchiera, da dove viene (il suo database e il suo numero, il suo posto in un filtro, o il suo file), i suoi
   commenti, e se ha modifiche non ancora salvate. *Riprendi* (Invio) vi ritorna; Ctrl+Tab elenca le partite recenti.
 - Cosa avviare, ciascuno con il suo tasto: *Apri un PGN…* (Ctrl+O), *Incolla una partita o un FEN* (Ctrl+V), *Nuova
@@ -457,23 +457,23 @@ La pagina **Home** di una vista raccoglie in schede le pagine della vista, a com
 - I tornei in corso, come nella pagina Tornei, quando la vista contiene Tornei.
 - **Di recente**: le partite aperte sulla scacchiera; un clic ne riapre una con le sue modifiche.
 - **I miei database**: ciascuno con le sue partite e lo stato del suo albero delle aperture, l'importazione in corso,
-  *+ Importa…*, e i tornei letti senza copia (vedi [Database](#database)).
-- **Lichess**: l'account, le partite di un giocatore con *Sincronizza*, le nuove partite contate se l'hai scelto, le
-  trasmissioni in diretta (vedi [La pagina Lichess](#la-pagina-lichess)).
-- **In corso**: una partita su Lichess giocata da RookStudio (*Torna alla partita*) e le sfide ricevute (vedi [Su
-  Lichess](#su-lichess)), il tuo bot Lichess online e la sua partita (vedi [Un bot Lichess](#un-bot-lichess)), i tuoi
-  motori al servizio della scacchiera di analisi di lichess.org (vedi [Il tuo motore su
-  lichess.org](#il-tuo-motore-su-lichessorg)), l'analisi della partita, quella della posizione, un'importazione, l'assistente (il suo
-  download, il suo modello caricato, *Scarica dalla memoria*), una serie di problemi, una sessione di esercizi, una
-  partita da indovinare, un finale o un esercizio di visione in corso, e ciò che il ripasso del giorno ha da ripassare,
-  in un unico conteggio, che un clic ripassa tutto (vedi [Il ripasso del giorno](#il-ripasso-del-giorno)).
+  *+ Importa…*, e i tornei letti senza copia (si veda [Database](#database)).
+- **Lichess**: l'account, le partite di un giocatore con *Sincronizza*, le nuove partite contate se l'ha scelto, le
+  trasmissioni in diretta (si veda [La pagina Lichess](#la-pagina-lichess)).
+- **In corso**: una partita su Lichess giocata da RookStudio (*Torna alla partita*) e le sfide ricevute (si veda [Su
+  Lichess](#su-lichess)), il suo bot Lichess online e la partita del bot (si veda [Un bot Lichess](#un-bot-lichess)), i suoi
+  motori al servizio della scacchiera di analisi di lichess.org (si veda [Il suo motore su
+  lichess.org](#il-suo-motore-su-lichessorg)), l'analisi della partita, quella della posizione, un'importazione,
+  l'assistente (il suo download, il suo modello caricato, *Scarica dalla memoria*), una serie di problemi, una sessione di
+  esercizi, una partita da indovinare, un finale o un esercizio di visione in corso, e ciò che il ripasso del giorno ha da
+  ripassare, in un unico conteggio, che un clic ripassa tutto (si veda [Il ripasso del giorno](#il-ripasso-del-giorno)).
 
 Il pulsante di ricerca in alto, o Ctrl+K, trova un comando, una partita, un database.
 
 ## La pagina Tornei
 <!-- en: the-tournaments-page 24bc6c3a -->
 
-La pagina **Tornei** è una sala di controllo: prima ciò che è in corso e ciò che ha bisogno di te, poi il resto.
+La pagina **Tornei** è una sala di controllo: prima ciò che è in corso e ciò che ha bisogno di lei, poi il resto.
 
 - **Per iniziare**, finché non viene avviato un primo torneo: i passi dell'[Avvio rapido](#avvio-rapido) (aggiungere
   motori, configurare un torneo, avviarlo), ciascuno con il suo pulsante e spuntato una volta fatto, e *Leggi l'avvio
@@ -485,8 +485,8 @@ La pagina **Tornei** è una sala di controllo: prima ciò che è in corso e ciò
 - **Core**: i thread hardware della macchina, e quelli occupati dalle partite in corso, il resto libero. Una partita
   occupa i `Threads` del suo motore che ne ha di più, perché i due motori pensano a turno; la barra mostra il nome di
   ogni torneo e il suo conteggio (anche i motori della pagina Scacchiera, la partita del bot Lichess e le richieste dei
-  tuoi motori su lichess.org), e al passaggio del mouse i dettagli.
-- **Da sistemare**, quando c'è qualcosa, ognuno con la sua soluzione a portata di mano: un motore che non parte (vedi
+  suoi motori su lichess.org), e al passaggio del mouse i dettagli.
+- **Da sistemare**, quando c'è qualcosa, ognuno con la sua soluzione a portata di mano: un motore che non parte (si veda
   [Un motore che non parte](#un-motore-che-non-parte): *Riprova*, *Ritira…*, *Sostituisci…*, *Log del motore*); il
   torneo che un errore o un motore ha fermato, con ciò che l'ha fermato, *Apri il motore*, *Apri il log*, *Riprendi*,
   *Apri* e *Nascondi*; un disco troppo pieno per una notte di partite (meno di 1 GB libero, o meno del 2 % di un disco
@@ -497,18 +497,18 @@ La pagina **Tornei** è una sala di controllo: prima ciò che è in corso e ciò
   con il suo rating contro il resto del campo e i suoi punti (un'eliminazione diretta: i giocatori rimasti; un incontro
   a squadre: il punteggio delle squadre e il suo Elo), il motore in vantaggio in un match con il suo Elo e il
   punteggio, o l'LLR di un SPRT con i suoi limiti, poi l'Elo e il punteggio. *Apri* va al suo spazio di lavoro,
-  *Pausa* lo mette in pausa. Un torneo che si può riprendere compare invece sotto *Interrotto*, con *Riprendi*. Vedi
+  *Pausa* lo mette in pausa. Un torneo che si può riprendere compare invece sotto *Interrotto*, con *Riprendi*. Si veda
   [Più tornei insieme](#più-tornei-insieme) per i pesi e i core di ciascuno.
-- **Il tuo bot Lichess**, mentre è online: il suo motore, la sua partita in corso con *Sulla Scacchiera*, *La sua
-  scheda* e *Metti offline*; rifiuta le sfide con *più tardi* finché i tornei hanno bisogno dei core (vedi [Un bot
+- **Il suo bot Lichess**, mentre è online: il motore, la partita in corso con *Sulla Scacchiera*, *La sua
+  scheda* e *Metti offline*; rifiuta le sfide con *più tardi* finché i tornei hanno bisogno dei core (si veda [Un bot
   Lichess](#un-bot-lichess)).
-- **I tuoi motori su lichess.org**, mentre servono: ciascuno con il suo stato, *La scheda del motore* e *Ferma il servizio*;
-  prendono solo i thread che i tornei lasciano liberi (vedi [Il tuo motore su lichess.org](#il-tuo-motore-su-lichessorg)).
-- **Coda**: i tornei in attesa, ciascuno con la sua durata e quando parte, e quando finisce tutto (vedi [Coda e
+- **I suoi motori su lichess.org**, mentre servono: ciascuno con il suo stato, *La scheda del motore* e *Ferma il servizio*;
+  prendono solo i thread che i tornei lasciano liberi (si veda [Il suo motore su lichess.org](#il-suo-motore-su-lichessorg)).
+- **Coda**: i tornei in attesa, ciascuno con la sua durata e quando parte, e quando finisce tutto (si veda [Coda e
   rilancio](#coda-e-rilancio)).
 - **Ultimi terminati**: gli ultimi cinque tornei terminati, con il loro risultato: il punteggio di un match, la
   decisione dell'SPRT, il vincitore di un'eliminazione diretta (della sua finale), il punteggio di un incontro a
-  squadre, o il primo della classifica con i punti delle sue partite. *Rilancia con…* per un match, *Clona* (vedi
+  squadre, o il primo della classifica con i punti delle sue partite. *Rilancia con…* per un match, *Clona* (si veda
   [Coda e rilancio](#coda-e-rilancio)) e *Apri*.
 - **Affidabilità**: i crash o blocchi, le sconfitte per tempo e le mosse illegali delle ultime 24 ore, la memoria
   libera e installata, e i processi dei motori in esecuzione; poi i motori che hanno perso quelle partite, i tre con il
@@ -561,7 +561,7 @@ primi.
   una presa en passant), con lo stesso codice di un torneo, mostrato nel suo spazio di lavoro mentre gioca. Il
   risultato resta accanto al motore: il suo punteggio, le sue sconfitte per tempo, i crash e le mosse illegali, e la
   quota del suo orologio che ha usato, che rivela un motore che gioca troppo in fretta o troppo vicino alla caduta
-  della bandierina. Le sue PV di matto vengono verificate (vedi *Verifica le PV di matto* in [PGN e
+  della bandierina. Le sue PV di matto vengono verificate (si veda *Verifica le PV di matto* in [PGN e
   varie](#pgn-e-varie)). Viene conservato solo l'ultimo test rapido, in `tests/` nel profilo (con i log del motore
   delle sue partite finite male).
 
@@ -571,7 +571,7 @@ primi.
 - **Gruppi**: etichette libere separate da virgole (`pool A`, `list 40/15`…). L'elenco si può filtrare per gruppo o
   cercare, e un gruppo si può aggiungere a un torneo con un clic. *Note*: qualsiasi cosa da ricordare sul motore.
   *Logo*: un'immagine mostrata accanto al suo nome in *Diretta* e sullo schermo grande quando i loghi sono attivi, e
-  sulla pagina web della trasmissione (vedi [Aspetto](#aspetto)).
+  sulla pagina web della trasmissione (si veda [Aspetto](#aspetto)).
 - **Ricerca e filtri**: ogni ricerca di motori (la libreria, e gli elenchi di motori delle altre pagine) trova un
   nome, il nome che il motore dichiara, il suo autore, il percorso del suo programma o le sue note; il filtro di stato
   mostra i motori che funzionano, che hanno fallito o sono cambiati, mai verificati, che hanno perso il loro
@@ -583,12 +583,12 @@ primi.
   grigio, ma è escluso dai selettori di motori (configurazione, suite, test rapido, rilancio, aggiunta di un motore a
   un torneo in corso) e da *Verifica quelli non verificati*. Un torneo o una configurazione che lo ha già lo tiene.
 - **Usa una GPU** (sulla scheda): un motore a rete che gioca su una scheda grafica, come Lc0. Non giocano insieme più
-  motori di questo tipo delle *GPU* di **Impostazioni**, in un torneo e tra tornei (vedi [Più tornei
+  motori di questo tipo delle *GPU* di **Impostazioni**, in un torneo e tra tornei (si veda [Più tornei
   insieme](#più-tornei-insieme)); dal prossimo torneo a cui partecipa.
-- **Elo di riferimento**: il rating del motore in una lista di cui ti fidi. Un torneo o la lista Elo possono essere
+- **Elo di riferimento**: il rating del motore in una lista di cui si fida. Un torneo o la lista Elo possono essere
   ancorati su di esso, e le partite di un torneo lo riportano nei loro tag `WhiteElo` e `BlackElo` (copiato quando il
   motore entra nel torneo). *Importa…* > *Una lista Elo, per l'Elo di riferimento…* lo imposta per molti motori in una
-  volta (vedi [Importare motori e rating](#importare-motori-e-rating)).
+  volta (si veda [Importare motori e rating](#importare-motori-e-rating)).
 
 ### Motori popolari
 <!-- en: popular-engines bda147a5 -->
@@ -609,7 +609,7 @@ Un motore aggiunto così segue le sue nuove versioni: vengono cercate una volta 
 (o solo quando si apre *Motori popolari…*, in *Impostazioni*), e mostrate sopra l'elenco con *Aggiorna*. La nuova
 versione va in una cartella tutta sua e il motore la adotta quando ha risposto a `uci`; *Tieni anche la …* conserva la
 versione precedente come motore a sé, per un match tra le due. Un torneo non ancora finito mantiene i file con cui è
-iniziato; la versione precedente viene eliminata quando i tornei che la giocano sono finiti (vedi [Le versioni di un
+iniziato; la versione precedente viene eliminata quando i tornei che la giocano sono finiti (si veda [Le versioni di un
 motore](#le-versioni-di-un-motore)).
 
 Dove serve per la prima volta un motore (l'analisi della pagina Scacchiera, le sue domande e il suo resoconto) e la
@@ -657,7 +657,7 @@ sul disco*, ciascuna con il suo stato:
   quando parte e `isready` all'inizio di ogni partita; un motore lento ad avviarsi (una grande rete da caricare) ne ha
   bisogno di più. Un motore che non riesce ad avviarsi viene riprovato tre volte, a 10 s di distanza, con lo stesso
   timeout; una pausa trattiene i tentativi, senza consumarli. Poi le sue partite vengono messe da parte e le altre
-  proseguono (vedi [Un motore che non parte](#un-motore-che-non-parte)). Un torneo creato dopo copia il timeout nei
+  proseguono (si veda [Un motore che non parte](#un-motore-che-non-parte)). Un torneo creato dopo copia il timeout nei
   suoi partecipanti.
 
 ### Programmi ricompilati
@@ -669,10 +669,10 @@ sul disco*, ciascuna con il suo stato:
 - **Cosa ha cambiato una nuova build**: quando la nuova lettura differisce dalla precedente, il motore viene marcato
   **Δ** e la sua scheda elenca le differenze fino a *Chiudi*: il suo nuovo `id name` (con *Rinominalo* quando il
   motore aveva preso il nome da quello vecchio) e autore, ogni opzione il cui predefinito, i cui limiti o le cui
-  scelte sono cambiati (prima e ora), le opzioni nuove e sparite, e il tuo valore di ciascuna (il valore di
+  scelte sono cambiati (prima e ora), le opzioni nuove e sparite, e il suo valore di ciascuna (il valore di
   un'opzione sparita viene scartato; uno che la nuova build non accetta più è in arancione). Per un'opzione il cui
-  predefinito è cambiato, o il cui valore non va più bene, scegli *Tieni il mio valore* (o *Tieni il vecchio
-  predefinito* dove non ne avevi uno: gioca come prima) o *Usa il nuovo predefinito*; *Tieni i miei valori* e *Usa i
+  predefinito è cambiato, o il cui valore non va più bene, scelga *Tieni il mio valore* (o *Tieni il vecchio
+  predefinito* dove non ne aveva uno: gioca come prima) o *Usa il nuovo predefinito*; *Tieni i miei valori* e *Usa i
   nuovi predefiniti* scelgono per tutte. L'avviso se ne va una volta fatta ogni scelta, a meno che non abbia altro da
   dire. Più build prima che sia chiuso danno un solo avviso, rispetto alla lettura precedente alla prima. Anche
   *Fallito o modificato* nel filtro di stato mostra questi motori, e la tavolozza dei comandi ha *Cosa è cambiato*,
@@ -700,7 +700,7 @@ vengono saltati; le opzioni degli altri vengono lette; vengono importati anche i
 *Importa…* > *Una lista Elo, per l'Elo di riferimento…* legge una lista Elo, incollata o aperta: la versione di
 testo di una lista Elo o la sua pagina web (salvata o copiata), l'output di Ordo (testo o CSV), o un CSV di righe
 `name,elo`. Un nome della lista è il motore della libreria con lo stesso nome, o l'unico il cui nome è lo stesso a
-parte maiuscole e spazi (come per i giocatori dei file PGN importati, vedi [Classifiche](#classifiche)). L'anteprima
+parte maiuscole e spazi (come per i giocatori dei file PGN importati, si veda [Classifiche](#classifiche)). L'anteprima
 mostra l'Elo di riferimento di ogni motore, vecchio e nuovo, spuntato per essere impostato, e i nomi della lista che
 non sono un motore della libreria. I nomi di una lista spesso riportano la loro build (`64-bit 4CPU`): se serve,
 rinomina i motori perché corrispondano.
@@ -731,44 +731,44 @@ pensiero, abbandono. I motori marcati ↔ nell'elenco sono motori WinBoard.
 <!-- en: a-lichess-bot 5ae494c4 -->
 
 La scheda di un motore ha una riga **Su Lichess, come bot**: *Rendilo un bot Lichess…* prepara il motore a giocare su
-Lichess con un account bot, tramite la Bot API di Lichess (dove i motori sono ammessi), accettando le sfide che scegli
+Lichess con un account bot, tramite la Bot API di Lichess (dove i motori sono ammessi), accettando le sfide che lei sceglie
 mentre RookStudio è aperto. La riga diventa una parte della scheda, che guida attraverso i passi qui sotto.
 
-- **L'account del bot** è un secondo account Lichess, separato dal tuo: nuovo, con un nome proprio, e senza nessuna
-  partita giocata. RookStudio non crea account: *Crea l'account su lichess.org* apre la pagina di Lichess. *Collega
-  l'account del bot…* apre la pagina di Lichess che chiede un solo permesso, *giocare come bot* (`bot:play`): accedi lì
-  con l'account del bot, non con il tuo (una finestra privata del browser evita di disconnetterti). Oppure incolla un
-  token dell'account del bot creato su lichess.org (*Crea un token su lichess.org* apre la pagina con quel permesso
-  spuntato) e *Verificalo*. Il tuo account resta collegato a parte, per il resto di RookStudio; il bot ha il suo token,
-  conservato nel file `lichess-bot.json` del profilo, leggibile solo da te.
+- **L'account del bot** è un secondo account Lichess, separato dal suo account personale: nuovo, con un nome proprio, e
+  senza nessuna partita giocata. RookStudio non crea account: *Crea l'account su lichess.org* apre la pagina di Lichess.
+  *Collega l'account del bot…* apre la pagina di Lichess che chiede un solo permesso, *giocare come bot* (`bot:play`):
+  acceda lì con l'account del bot, non con quello personale (una finestra privata del browser evita di disconnetterla).
+  Oppure incolli un token dell'account del bot creato su lichess.org (*Crea un token su lichess.org* apre la pagina con
+  quel permesso spuntato) e *Verificalo*. Il suo account personale resta collegato a parte, per il resto di RookStudio; il
+  bot ha il suo token, conservato nel file `lichess-bot.json` del profilo, leggibile solo da lei.
 - **Le verifiche**, prima di chiedere qualsiasi cosa che modifichi l'account: il suo nome e quando è stato creato, le
-  partite che ha giocato (nessuna), se è già un bot (allora serve così com'è), e che non sia il tuo account collegato.
-  Il tuo account non viene mai conservato (il token che RookStudio ha ottenuto per esso viene revocato subito); né un
+  partite che ha giocato (nessuna), se è già un bot (allora serve così com'è), e che non sia l'account che lei ha collegato.
+  Il suo account personale non viene mai conservato (il token che RookStudio ha ottenuto per esso viene revocato subito); né un
   account chiuso, né un token senza il permesso. Un account che ha giocato viene rifiutato, come farebbe Lichess:
-  creane uno nuovo, non giocarci nulla, poi collegalo (*Collega un altro account…*, *Scollega questo*).
+  ne crei uno nuovo, non ci giochi nulla, poi lo colleghi (*Collega un altro account…*, *Scollega questo*).
 - **Rendilo un bot…** è irreversibile: l'account non gioca mai più come persona, Lichess lo segna BOT, e gioca solo
   sfide (niente lobby, niente tornei tranne le arene aperte ai bot). Il passo lo dice e chiede il nome dell'account:
   *Rendilo un bot* si accende quando il nome digitato è il suo (Esc annulla). Cosa esce dalla macchina: quella
   richiesta, con il token del bot. Un rifiuto viene indicato con le parole di Lichess; senza risposta, non è cambiato
-  niente: riprova.
+  niente: riprovi.
 - **Le sfide che accetta**, sulla scheda: le cadenze (bullet, blitz, rapida, classica, corrispondenza; mai UltraBullet,
   che Lichess non lascia giocare ai bot), le partite classificate o solo amichevoli, persone e bot, una fascia di
   rating per lo sfidante (0: nessun limite), Chess960 quando il motore lo conosce (`UCI_Chess960`), una partita alla
   volta. All'inizio: solo amichevoli, blitz e rapida, perché Lichess chiede ai bot di giocare amichevoli mentre vengono
-  provati; allargale dopo. Una sfida classificata dal tuo account viene rifiutata (Lichess vieta le partite classificate
-  tra account della stessa persona); una amichevole viene giocata. Le altre sfide vengono rifiutate con cortesia, con il
-  motivo che Lichess mostra allo sfidante: *troppo veloce*, *troppo lenta*, *non con questa cadenza*, *solo
+  provati; le allarghi dopo. Una sfida classificata dal suo account personale viene rifiutata (Lichess vieta le partite
+  classificate tra account della stessa persona); una amichevole viene giocata. Le altre sfide vengono rifiutate con
+  cortesia, con il motivo che Lichess mostra allo sfidante: *troppo veloce*, *troppo lenta*, *non con questa cadenza*, *solo
   amichevoli*, *solo scacchi standard*, *non questa variante*, *niente bot*, *solo bot*, o *più tardi* mentre gioca,
   va offline, o un torneo ha bisogno dei core.
 - **Il suo gioco**: il motore con le sue opzioni della libreria (i suoi `Threads` e `Hash` contati nel budget dei core
-  della macchina mentre gioca), un libro Polyglot della tua libreria giocato finché ha una mossa, le tablebase dei
+  della macchina mentre gioca), un libro Polyglot della libreria giocato finché ha una mossa, le tablebase dei
   tornei (`SyzygyPath`, per un motore che ha l'opzione e nessun percorso proprio), e niente riflessione sul tempo
   dell'avversario. Il suo orologio arriva da Lichess a ogni mossa, meno un margine per la rete (un decimo del tempo che
   gli resta, da 0,2 a 1 secondo); prima che entrambi i lati abbiano mosso, gioca entro il tempo che Lichess concede per
   la prima mossa; per corrispondenza, pensa 15 secondi per mossa. Accetta una patta proposta quando il motore sta
   chiaramente peggio, o non meglio a partita inoltrata, rifiuta il ritiro di una mossa, e rivendica la vittoria quando
   il suo avversario se n'è andato da abbastanza tempo. Le sue parole, dette nella chat dei giocatori all'inizio e alla
-  fine, le scegli tu (vuote: non dice niente). Un motore che non parte o che si ferma abbandona la partita (la annulla
+  fine, le sceglie lei (vuote: non dice niente). Un motore che non parte o che si ferma abbandona la partita (la annulla
   prima che entrambi i lati abbiano mosso), e la scheda dice perché.
 - **Metti online** (Invio) apre il flusso di eventi proprio del bot (Lichess ne tiene uno per token): le sfide arrivano,
   e ricevono subito risposta secondo le sue regole. Online, la scheda mostra la giornata del bot (partite vinte, patte e
@@ -789,23 +789,23 @@ mentre RookStudio è aperto. La riga diventa una parte della scheda, che guida a
   bisogno dei core che il motore del bot occuperebbe. Una partita del bot già in corso quando inizia un torneo prosegue
   fino alla fine, con i thread del suo motore contati nel budget dei core come quelli dei motori della pagina
   Scacchiera; nel frattempo non viene accettata nessuna nuova sfida.
-- **Fair play**: le partite del bot non sono tue, e non bloccano i tuoi aiuti. Durante una tua partita in diretta su
-  Lichess, la ricerca del bot non viene mostrata né sulla sua scheda né sulla Scacchiera (la scheda dice perché); le
-  sue partite continuano.
+- **Fair play**: le partite del bot non sono giocate da lei, e non le tolgono gli aiuti. Durante una partita in diretta
+  che lei gioca su Lichess, la ricerca del bot non viene mostrata né sulla sua scheda né sulla Scacchiera (la scheda dice
+  perché); le sue partite continuano.
 - **Scollega il bot…** (un secondo clic) revoca il suo token su Lichess e lo elimina qui; l'account resta un bot.
 - Cosa esce dalla macchina: le mosse del motore, le sue parole nella chat, le sue risposte alle sfide, con il token del
-  bot; niente del tuo account. Il suo profilo (nome, descrizione) si imposta su lichess.org. Le sue scelte e le sue
+  bot; niente del suo account personale. Il suo profilo (nome, descrizione) si imposta su lichess.org. Le sue scelte e le sue
   ultime partite sono conservate nel file `bot/bot.json` del profilo.
 
 La tavolozza dei comandi ha *Metti online il bot Lichess*, *Metti offline il bot Lichess*, *La partita del bot Lichess
 sulla Scacchiera* e *La scheda del bot Lichess*, e nella pagina Motori *Rendi … un bot Lichess…*.
 
-### Il tuo motore su lichess.org
+### Il suo motore su lichess.org
 <!-- en: your-engine-on-lichessorg 6bee0124 -->
 
 La scheda di un motore ha una riga **Su lichess.org, per l'analisi**: *Offri a Lichess…* offre il motore alla scacchiera
-di analisi di lichess.org, tramite l'API dei motori esterni di Lichess. Calcola qui, sulla tua macchina, e le sue linee
-compaiono lì, solo per il tuo account, nel menu dei motori della scacchiera di analisi, mentre RookStudio è aperto.
+di analisi di lichess.org, tramite l'API dei motori esterni di Lichess. Calcola qui, sulla sua macchina, e le linee del motore
+compaiono lì, solo per il suo account, nel menu dei motori della scacchiera di analisi, mentre RookStudio è aperto.
 L'API di Lichess per questo è ancora in alfa.
 
 - **Come viene offerto**: il suo nome su Lichess (da 3 a 200 caratteri; *Gaia 4.4.4 (RookStudio)* per impostazione
@@ -814,29 +814,29 @@ L'API di Lichess per questo è ancora in alfa.
   richiesta) e la memoria al massimo. Lichess usa un motore del genere in modalità Chess960 (`UCI_Chess960`) per ogni
   partita: un motore che non la ha non può essere offerto, e la sua riga lo dice al posto di *Offri a Lichess…*.
 - **La prima volta**, Lichess chiede due permessi in più, `engine:read` ed `engine:write` (per registrare un motore per
-  il tuo account, leggerlo, ritirarlo): *Autorizza su Lichess…* (Invio) apre la pagina di Lichess; il tuo account resta
+  il suo account, leggerlo, ritirarlo): *Autorizza su Lichess…* (Invio) apre la pagina di Lichess; il suo account resta
   collegato, e il token che sostituisce viene revocato. Senza un account collegato, la scheda lo dice, con *Collega
   l'account…*.
-- **Poi, senza chiedere nient'altro**, RookStudio registra il motore con il tuo account (una richiesta, con il tuo
+- **Poi, senza chiedere nient'altro**, RookStudio registra il motore con il suo account (una richiesta, con il suo
   token) e un segreto generato qui, che Lichess non mostra mai più; RookStudio lo conserva nel file
-  `lichess-engines.json` del profilo, leggibile solo da te, e non lo mostra né lo scrive mai nei log. Poi aspetta
-  lavoro su engine.lichess.ovh con quel solo segreto, senza il tuo token: un'attesa lunga, rinnovata finché il servizio
-  è attivo. Quando la tua scacchiera di analisi chiede, arriva una richiesta con la posizione (una posizione di
+  `lichess-engines.json` del profilo, leggibile solo da lei, e non lo mostra né lo scrive mai nei log. Poi aspetta
+  lavoro su engine.lichess.ovh con quel solo segreto, senza il suo token: un'attesa lunga, rinnovata finché il servizio
+  è attivo. Quando la sua scacchiera di analisi chiede, arriva una richiesta con la posizione (una posizione di
   partenza e delle mosse), i thread, la memoria, da 1 a 5 linee e un tempo, una profondità o dei nodi: il motore viene
   impostato (la modalità Chess960, `UCI_AnalyseMode` quando ce l'ha, le sue opzioni della libreria), e le sue linee
   (profondità, multipv, punteggio, nodi, tempo, pv) vanno a Lichess man mano che le trova, poi la sua mossa migliore.
-  Quando passi oltre, Lichess chiude la richiesta, e il motore si ferma.
+  Quando passa oltre, Lichess chiude la richiesta, e il motore si ferma.
 - **In servizio**, la scheda mostra la richiesta a cui sta rispondendo (le sue linee, i thread, la memoria, la
   profondità e la velocità), le richieste e i minuti di analisi di oggi, la posizione richiesta con la mossa migliore
   del motore, *Apri la scacchiera di analisi di Lichess* e **Ferma il servizio**. La pagina Lichess elenca i motori
-  offerti (*I tuoi motori su lichess.org*); la pagina Home (sotto *In corso*) e la pagina Tornei mostrano quelli in
+  offerti (*I suoi motori su lichess.org*); la pagina Home (sotto *In corso*) e la pagina Tornei mostrano quelli in
   servizio, e la barra dei core i loro thread.
 - **Prima il torneo**: il servizio prende solo i thread che i tornei in corso sulla sua macchina lasciano liberi (i
-  core delle Impostazioni), dando la precedenza anche alla partita del bot Lichess (vedi [Un bot
+  core delle Impostazioni), dando la precedenza anche alla partita del bot Lichess (si veda [Un bot
   Lichess](#un-bot-lichess)); se non ne resta nessuno, si mette in pausa e lo dice, con le richieste di Lichess in
   attesa. Una richiesta in corso quando un torneo ha bisogno dei suoi thread viene fermata lì.
-- **Fair play**: durante una tua partita in diretta su Lichess, il servizio si mette in pausa fino alla fine della
-  partita (le richieste restano senza risposta), poi riprende da solo. Le posizioni delle tue partite per
+- **Fair play**: durante una sua partita in diretta su Lichess, il servizio si mette in pausa fino alla fine della
+  partita (le richieste restano senza risposta), poi riprende da solo. Le posizioni delle sue partite per
   corrispondenza non vengono mai analizzate: una richiesta su una di esse, su una linea che vi passa o una mossa prima
   (confrontata per i pezzi e il lato al tratto, come fa il blocco del [Fair play](#fair-play)) riceve una risposta
   vuota. Lichess stesso offre un motore esterno solo sulle sue pagine di analisi, mai durante una partita.
@@ -844,15 +844,15 @@ L'API di Lichess per questo è ancora in alfa.
   *Riprendi* (Invio) lo rimette in servizio. *Cambia…* lo registra di nuovo con un altro nome, un'altra macchina o
   altri limiti. **Ritira da Lichess** elimina la registrazione (una richiesta), e il suo segreto non viene più usato;
   *Offri a Lichess…* la rifà. Chiuso RookStudio, il motore resta nell'elenco di Lichess senza rispondere; al prossimo
-  avvio, il servizio riprende se era in servizio quando hai chiuso.
+  avvio, il servizio riprende se era in servizio quando lei ha chiuso il programma.
 - **Quando qualcosa va storto**: se Lichess rifiuta il segreto (401: la registrazione è stata ritirata su lichess.org,
   o il segreto è cambiato) il servizio si ferma, con *Registra di nuovo (un nuovo segreto)*; una risposta di Lichess
   che RookStudio non sa leggere (l'API è in alfa) lo ferma piuttosto che rispondere in modo sbagliato, e lo dice, con
   *Vedi se una versione di RookStudio si adegua*; offline, il servizio aspetta la rete e riprende da solo (dopo troppe
   richieste, il minuto di Lichess).
-- Cosa esce dalla macchina: alla registrazione, il nome, i limiti e il segreto, con il tuo token; poi le linee del
-  motore per le posizioni che Lichess invia. Quelle posizioni vengono dal tuo browser, tramite Lichess, che vede le
-  linee. Nient'altro della tua macchina.
+- Cosa esce dalla macchina: alla registrazione, il nome, i limiti e il segreto, con il suo token; poi le linee del
+  motore per le posizioni che Lichess invia. Quelle posizioni vengono dal suo browser, tramite Lichess, che vede le
+  linee. Nient'altro della sua macchina.
 
 La tavolozza dei comandi ha *Offri … a lichess.org…* nella pagina Motori, *Ferma il servizio di … su lichess.org* e
 *Riprendi il servizio di … su lichess.org*.
@@ -861,7 +861,7 @@ La tavolozza dei comandi ha *Offri … a lichess.org…* nella pagina Motori, *F
 <!-- en: books 2043b6fe -->
 
 **Aggiungi…** registra un libro di aperture (EPD, PGN o Polyglot `.bin`) con un nome e una descrizione; per un libro
-PGN il numero di semimosse tenute e *Varianti come linee a sé* (vedi [Aperture](#aperture)), per un libro Polyglot la
+PGN il numero di semimosse tenute e *Varianti come linee a sé* (si veda [Aperture](#aperture)), per un libro Polyglot la
 profondità fino a cui vengono seguite le sue linee. La
 sezione *Aperture* della configurazione propone poi i libri della libreria per nome, con il loro numero di aperture
 (si può comunque scegliere qualsiasi altro file). *Rimuovi* toglie un libro dalla libreria e lascia stare il file.
@@ -984,7 +984,7 @@ La pagina Scacchiera mostra una partita o una posizione, di qualsiasi provenienz
 programma (una partita del mosaico della scheda *Diretta* o quella seguita, la scacchiera della scheda *Partite*, della
 scheda *Aperture*, di un'apertura di un libro) apre qui la sua posizione e la analizza; nella pagina Scacchiera, A avvia
 e ferma l'analisi. *Torna al torneo* (o *Indietro*) riporta alla pagina da cui si è arrivati. La sua scacchiera può
-essere disegnata in 3D: vedi [La scacchiera 3D](#la-scacchiera-3d).
+essere disegnata in 3D: si veda [La scacchiera 3D](#la-scacchiera-3d).
 
 La scacchiera è a sinistra, con i giocatori sopra e sotto di essa; a destra, dall'alto, l'analisi, le mosse (con la
 tabella delle mosse, il resoconto della partita e le partite del file in schede) e il grafico della partita. Il
@@ -1006,7 +1006,7 @@ stesso si muove quando viene lasciato.
   luogo, nella data, nel turno, nell'apertura, nel codice ECO o nel risultato). Un clic mostra una partita. Le
   valutazioni delle sue mosse disegnano il grafico: vengono letti i commenti di cutechess e fastchess
   (`{+0.35/18 1.2s}`) e il `[%eval 0.35]` di lichess e ChessBase (dal punto di vista del Bianco, `#-3` per un matto),
-  e anche gli orologi di `[%clk 0:01:23]`. Le sue varianti vengono conservate (vedi [Varianti](#varianti)). Una
+  e anche gli orologi di `[%clk 0:01:23]`. Le sue varianti vengono conservate (si veda [Varianti](#varianti)). Una
   partita il cui tag FEN non si può giocare viene rifiutata, e le mosse di una partita si fermano alla prima che non
   si può leggere.
 - **Incolla** (Ctrl+V sulla pagina) legge gli appunti: un FEN, o i quattro campi di una riga EPD; un PGN di una o più
@@ -1051,7 +1051,7 @@ quanti thread prendono le partite del torneo: l'analisi compete con esse).
 La ricerca si presenta in riquadri (profondità e seldepth, nodi, velocità, tempo, accessi alle tablebase, quanto è
 pieno l'hash), le probabilità di vittoria, patta e sconfitta quando il motore le dà (`UCI_ShowWDL`), e ogni linea: il
 suo punteggio (del Bianco, il migliore messo in risalto), la sua profondità e le sue mosse su due righe, con le figurine
-(vedi [Aspetto](#aspetto)). Passare il mouse su una mossa di una linea mostra sulla scacchiera, incorniciata, la
+(si veda [Aspetto](#aspetto)). Passare il mouse su una mossa di una linea mostra sulla scacchiera, incorniciata, la
 posizione dopo di essa; un clic gioca la linea fino a quella mossa. La prima mossa di ogni linea è disegnata come una
 freccia, la migliore più scura (**Impostazioni** > *Aspetto* > *Le frecce dell'analisi nella pagina Scacchiera* le
 toglie; le linee mostrano comunque le mosse).
@@ -1152,7 +1152,7 @@ una variante, il grafico segna dove essa lascia la partita.
 ### Le mosse, la tabella e il resoconto
 <!-- en: the-moves-the-table-and-the-review 7880f8d8 -->
 
-**Mosse** scrive la partita come testo continuo: figurine (vedi [Aspetto](#aspetto)), le mosse di libro in grigio e la
+**Mosse** scrive la partita come testo continuo: figurine (si veda [Aspetto](#aspetto)), le mosse di libro in grigio e la
 fine del libro segnata, i giudizi a colori, la mossa attuale incorniciata; passando il mouse su una mossa si vedono ciò
 che ha detto il suo motore e il suo giudizio. **Tabella** elenca ogni mossa con il punteggio del suo motore (del
 Bianco), la profondità e il tempo, una barra per il tempo, le mosse segnate colorate.
@@ -1182,8 +1182,8 @@ mentre un torneo vi gioca.
 ### Giocare una partita da una posizione
 <!-- en: playing-a-game-from-a-position 8e660482 -->
 
-**Gioca una partita…** gioca una partita dalla posizione sulla scacchiera tra due motori della libreria, o tra te e uno
-di essi (vedi *Umano* più sotto) (*Bianco* e *Nero*, `<->` li scambia con i loro orologi), con un orologio per ciascuno
+**Gioca una partita…** gioca una partita dalla posizione sulla scacchiera tra due motori della libreria, o tra lei e uno
+di essi (si veda *Umano* più sotto) (*Bianco* e *Nero*, `<->` li scambia con i loro orologi), con un orologio per ciascuno
 (minuti e un incremento in secondi; *Lo stesso per entrambi*, o uno ciascuno per un handicap di tempo), e, se spuntata,
 una seconda partita a colori invertiti. I motori vengono avviati con i valori delle opzioni della libreria, un motore
 WinBoard tramite l'adattatore. La scacchiera segue la partita mentre viene giocata (tornare indietro smette di seguirla
@@ -1209,49 +1209,49 @@ scacchiera o lette da un PGN), **Un torneo delle sue N mosse…** dà a ognuna u
 giocata tanto quanto le altre, e la scheda *Aperture* del torneo dà i risultati di ognuna. La palette dei comandi
 offre entrambi.
 
-**Umano**, primo negli elenchi *Bianco* e *Nero*, sei tu: giochi quel lato in prima persona; le tue mosse si fanno sulla
+**Umano**, primo negli elenchi *Bianco* e *Nero*, è lei: gioca quel lato in prima persona; le sue mosse si fanno sulla
 scacchiera con il mouse, su quella piatta come su quella 3D (un pedone che raggiunge l'ultima traversa chiede il suo
-pezzo). La scacchiera si gira per mettere il tuo lato in basso a ogni partita (*Ruota* continua a girarla), accetta i
-tuoi pezzi solo quando tocca a te (la scheda mostra *Tocca a te*), e un clic mentre guardi una mossa precedente la
-riporta alla partita. Il tuo orologio scorre come quello di un motore, sconfitta per tempo compresa: concediti più tempo
-del motore togliendo la spunta a *Lo stesso per entrambi*. Mentre giochi, ciò che pensa il motore viene tenuto da parte
+pezzo). La scacchiera si gira per mettere il suo lato in basso a ogni partita (*Ruota* continua a girarla), accetta i
+suoi pezzi solo quando tocca a lei (la scheda mostra *Tocca a lei*), e un clic mentre guarda una mossa precedente la
+riporta alla partita. Il suo orologio scorre come quello di un motore, sconfitta per tempo compresa: si conceda più tempo
+del motore togliendo la spunta a *Lo stesso per entrambi*. Mentre gioca, ciò che pensa il motore viene tenuto da parte
 (la sua valutazione, la profondità e la variante, quindi anche la barra di valutazione e la curva del grafico); la
 partita finita li ha, pronta per *Analizza la partita*. *Abbandona la partita* la chiude in qualsiasi momento, vinta dal
-motore; con una seconda partita, questa segue, con il tuo colore invertito. Le tue partite vengono salvate con il tuo
+motore; con una seconda partita, questa segue, con il suo colore invertito. Le sue partite vengono salvate con il suo
 nome utente, e solo il motore conta nel budget dei core. Non si può ritirare una mossa, e il motore gioca a piena forza
 a meno che la sua scheda non ne imposti una minore (`UCI_LimitStrength` e `UCI_Elo`, o `Skill Level`, se li ha).
 
-In una vista per lo studio, la scheda porta anche alla pagina Gioca: una tua partita contro un motore alla forza che
-scegli, con le sue aperture, un handicap, mosse ritirate e suggerimenti, e gli aiuti nascosti fino alla fine (vedi [La
-pagina Gioca](#la-pagina-gioca)).
+In una vista per lo studio, la scheda porta anche alla pagina Gioca: una sua partita contro un motore alla forza che
+sceglie, con le aperture del motore, un handicap, mosse ritirate e suggerimenti, e gli aiuti nascosti fino alla fine (si
+veda [La pagina Gioca](#la-pagina-gioca)).
 
 ### La Scacchiera per lo studio
 <!-- en: the-study-board 165eb3bd -->
 
-In una vista la cui Scacchiera è *Per lo studio* (vedi [Viste](#viste)), la pagina Scacchiera è dove si leggono e si
+In una vista la cui Scacchiera è *Per lo studio* (si veda [Viste](#viste)), la pagina Scacchiera è dove si leggono e si
 scrivono le partite. La scacchiera è a sinistra; a destra, la striscia della partita, poi sei schede, da Alt+1 ad
 Alt+6:
 
-- **Notazione**: la riga del titolo della partita e le sue intestazioni (vedi [Intestazioni](#intestazioni)), poi le
-  mosse, i loro commenti, simboli e varianti, scritti direttamente (vedi [Notazione](#notazione)); la tabella delle
-  mosse e il resoconto sono in schede proprie (vedi [Il resoconto di una partita](#il-resoconto-di-una-partita));
-- **Analisi**: fino a quattro motori affiancati (vedi [Più motori affiancati](#più-motori-affiancati)), e il cloud e
-  le tablebase di Lichess quando li hai scelti (vedi [Online per l'analisi](#online-per-lanalisi)), con il grafico
+- **Notazione**: la riga del titolo della partita e le sue intestazioni (si veda [Intestazioni](#intestazioni)), poi le
+  mosse, i loro commenti, simboli e varianti, scritti direttamente (si veda [Notazione](#notazione)); la tabella delle
+  mosse e il resoconto sono in schede proprie (si veda [Il resoconto di una partita](#il-resoconto-di-una-partita));
+- **Analisi**: fino a quattro motori affiancati (si veda [Più motori affiancati](#più-motori-affiancati)), e il cloud e
+  le tablebase di Lichess quando li ha scelti (si veda [Online per l'analisi](#online-per-lanalisi)), con il grafico
   della partita;
-- **Albero**: le mosse giocate dalla posizione nei tuoi database, nei tuoi libri e su Lichess (vedi [La scheda
+- **Albero**: le mosse giocate dalla posizione nei suoi database, nei suoi libri e su Lichess (si veda [La scheda
   Albero](#la-scheda-albero));
-- **Riferimenti**: le partite più forti della posizione (vedi [Partite di riferimento](#partite-di-riferimento));
-- **Domande**: l'assistente (vedi [Domande](#domande));
-- **Finali**: cosa dicono le tablebase della posizione, quando restano sette pezzi o meno (vedi [La scheda
+- **Riferimenti**: le partite più forti della posizione (si veda [Partite di riferimento](#partite-di-riferimento));
+- **Domande**: l'assistente (si veda [Domande](#domande));
+- **Finali**: cosa dicono le tablebase della posizione, quando restano sette pezzi o meno (si veda [La scheda
   Finali](#la-scheda-finali)).
 
 La striscia sopra le schede dice da dove viene la partita e cosa ne è stato: *Salva* (Ctrl+S) con il suo stato
 (*Modificata: 2 modifiche*, poi *Salvata in «Mega»*), il posto della partita nella lista da cui viene, con
-la partita precedente e la successiva (Ctrl+← e Ctrl+→), e *Recenti* (vedi [Le partite recenti e la
+la partita precedente e la successiva (Ctrl+← e Ctrl+→), e *Recenti* (si veda [Le partite recenti e la
 lista](#le-partite-recenti-e-la-lista)). Con la libreria vuota, le schede Analisi, Domande e Resoconto propongono di
 scaricare Gaia con un clic. *Esporta…*, sotto la scacchiera, trasforma la partita in una pagina da rigiocare, un
 diagramma, una GIF animata o un PDF; <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> copia il diagramma della posizione
-(vedi [Esportare e stampare](#esportare-e-stampare)).
+(si veda [Esportare e stampare](#esportare-e-stampare)).
 
 Una mossa si può digitare oltre che giocare: la sua prima lettera apre un campo sopra le schede, che propone le mosse
 legali che iniziano così, nelle lettere dei pezzi della lingua dell'interfaccia: K Q R B N in inglese e in cinese,
@@ -1261,7 +1261,7 @@ lettera con due significati propone entrambi: in francese, spagnolo, italiano e 
 poi quelle della torre, segnate *torre (inglese)*; in russo, К dà le mosse del cavallo e quelle del re, Кр solo quelle
 del re. Le case in cui vanno le mosse proposte sono segnate da un punto sulla scacchiera, con la freccia della prima
 disegnata: ↑ e ↓ ne scelgono un'altra, Invio gioca quella scelta, un clic gioca una qualsiasi di esse, e `0-0` è anche
-l'arrocco. Lo stesso campo accetta le mosse degli esercizi della pagina Allenamento (i problemi, i tuoi errori,
+l'arrocco. Lo stesso campo accetta le mosse degli esercizi della pagina Allenamento (i problemi, i suoi errori,
 indovinare le mosse, i finali) e delle partite della pagina Gioca. L'interfaccia scrive le mosse con le stesse lettere
 (la notazione quando *Figurine nella notazione* è disattivato, le linee dei motori, il resoconto); il PGN mantiene la
 SAN inglese, come la leggono tutti i programmi, e i commenti dell'assistente mantengono le lettere della propria lingua.
@@ -1304,8 +1304,8 @@ nuovo primo motore, è quell'analisi a giudicare le mosse e a disegnare la curva
 valutazioni di ogni motore sulle posizioni della partita che ha cercato compaiono sul grafico come una linea sottile
 del suo colore (*analisi in diretta*), quelle del primo motore come la curva finché la partita non ha un'analisi.
 
-Mentre una delle tue partite si gioca su Lichess, ogni motore si ferma subito, e la Scacchiera per lo studio non
-mostra nessuna delle loro frecce (vedi [Fair play](#fair-play)). *Scarica dalla memoria i motori dell'analisi*, nel
+Mentre una delle sue partite si gioca su Lichess, ogni motore si ferma subito, e la Scacchiera per lo studio non
+mostra nessuna delle loro frecce (si veda [Fair play](#fair-play)). *Scarica dalla memoria i motori dell'analisi*, nel
 menu di un motore o nella tavolozza dei comandi, ne termina i processi. Ogni gesto della scheda è nella tavolozza dei
 comandi (Ctrl+K): un motore aggiunto, reso il primo o rimosso, le sue impostazioni, i thread dell'analisi.
 
@@ -1316,7 +1316,7 @@ Sotto i motori, *Contro un umano da 1500, rapida* (il livello e la cadenza conse
 mossa pratica: tra le mosse che il primo motore mette entro 0,3 pedoni dalla sua migliore (o, quando le tablebase
 conoscono la posizione, quelle che mantengono il loro verdetto), quella che rende di più contro un giocatore di quel
 livello, nelle partite di quel livello. Con un account Lichess collegato, le partite sono quelle dell'esploratore di
-Lichess nella fascia di rating e alla cadenza del livello (*Lichess 1400–1600, rapida*); senza, quelle dei tuoi database
+Lichess nella fascia di rating e alla cadenza del livello (*Lichess 1400–1600, rapida*); senza, quelle dei suoi database
 i cui giocatori hanno un rating medio nella fascia del livello, qualunque sia la loro cadenza. Il punteggio di una mossa
 conta da 200 partite al livello in su; fuori dalle partite note, la mossa pratica è quella che lascia all'avversario
 meno buone risposte, secondo il motore: un motore tutto suo, su un thread, cerca le risposte di ogni candidata, e la
@@ -1330,7 +1330,7 @@ Quando le partite lo mostrano, prosegue con la risposta più giocata a quel live
 la risposta del motore: *Dopo 4…d5 5.exd5, la risposta più giocata al livello 1500 è 5…Cxd5? (46 % per il Nero), che
 6.Cxf7 punisce.* Le mosse pratiche richiedono l'analisi in corso (Alt+A). Cosa esce dalla macchina: con un account
 collegato, la posizione e il livello, all'esploratore di Lichess; senza, niente. Bloccate con la scheda Analisi mentre
-una delle tue partite si gioca su Lichess.
+una delle sue partite si gioca su Lichess.
 
 ### Notazione
 <!-- en: notation 5147406e -->
@@ -1352,9 +1352,9 @@ La notazione si scrive direttamente, senza finestre di dialogo:
   **Ctrl+Y** la ripristina; una riga sotto la notazione dice cosa è stato fatto e come annullarlo.
 
 *Figurine nella notazione* (*Impostazioni* > *Aspetto*) mostra i pezzi come figure. I commenti dell'assistente si
-distinguono dai tuoi, in grigio azzurro e in corsivo, dopo un fumetto, o in un riquadro sotto il suo nome dopo un
-commento che c'era già (vedi [I commenti dell'assistente](#i-commenti-dellassistente)). Quando i tuoi studi di teoria
-commentano la posizione mostrata, *Teoria · 3* sopra le mosse porta alle loro note nella scheda Albero (vedi [Studi di
+distinguono dai suoi, in grigio azzurro e in corsivo, dopo un fumetto, o in un riquadro sotto il nome dell'assistente dopo un
+commento che c'era già (si veda [I commenti dell'assistente](#i-commenti-dellassistente)). Quando i suoi studi di teoria
+commentano la posizione mostrata, *Teoria · 3* sopra le mosse porta alle loro note nella scheda Albero (si veda [Studi di
 teoria](#studi-di-teoria)).
 
 **La partita di un torneo**, in entrambi gli stili del suo PGN (quello di fastchess `{+0.35/18 1.234s, n=…}` o lo stile
@@ -1394,7 +1394,7 @@ Ogni campo cambiato è una modifica (Ctrl+Z); Invio comprime le intestazioni, Es
 
 Ctrl+S salva la partita dove deve stare: una partita aperta da un database vi ritorna, con il suo numero; una partita
 di un file PGN ritorna nel file, al suo posto (il file viene riscritto subito, con le altre partite com'erano).
-Qualsiasi altra partita apre un menu sotto *Salva*, dove Invio prende la prima riga: uno dei tuoi database (prima
+Qualsiasi altra partita apre un menu sotto *Salva*, dove Invio prende la prima riga: uno dei suoi database (prima
 quello dell'ultima volta), un nuovo file PGN, o la fine di un file PGN. Ctrl+Maiusc+S salva una copia di qualsiasi
 partita altrove. Una partita senza giocatori apre prima le sue intestazioni.
 
@@ -1410,12 +1410,12 @@ nell'indirizzo, nient'altro. *Condividi la partita* la importa su Lichess senza 
 l'indirizzo vede la partita, anche i nomi dei suoi giocatori. *Fai giocare la posizione*, con una cadenza (da 3+2 a
 30+20, o giorni per mossa), crea una sfida aperta dalla posizione: un link per ogni lato, da mandare al suo giocatore;
 una partita così non è classificata. *Aggiungi la partita ai preferiti su Lichess*, per una partita che viene da
-lì, la mette nei tuoi preferiti: invia l'id della partita con il tuo token, e chiede una volta a Lichess il permesso
-di modificare le tue preferenze. *In uno studio Lichess…* invia la partita in uno dei tuoi studi o in uno nuovo (vedi
-[I tuoi studi Lichess](#i-tuoi-studi-lichess)).
+lì, la mette nei suoi preferiti: invia l'id della partita con il suo token, e chiede una volta a Lichess il permesso
+di modificare le sue preferenze. *In uno studio Lichess…* invia la partita in uno dei suoi studi o in uno nuovo (si veda
+[I suoi studi Lichess](#i-suoi-studi-lichess)).
 
-Mentre giochi una partita su Lichess, nessuna di queste azioni tocca la sua linea: una posizione sulla strada verso la
-sua posizione, o la partita che vi passa, non esce dalla macchina (vedi [Fair play](#fair-play)). Il resto resta
+Mentre gioca una partita su Lichess, nessuna di queste azioni tocca la sua linea: una posizione sulla strada verso la
+sua posizione, o la partita che vi passa, non esce dalla macchina (si veda [Fair play](#fair-play)). Il resto resta
 possibile.
 
 ### Le partite recenti e la lista
@@ -1424,7 +1424,7 @@ possibile.
 Ctrl+Tab mostra le partite recenti, per prima quella sulla scacchiera (dodici al massimo): di nuovo Ctrl+Tab scende
 nella lista, Ctrl+Maiusc+Tab risale, e rilasciando Ctrl si apre la partita scelta, con la sua lista, il suo file, le
 sue modifiche e la sua cronologia di annullamento. Una partita con modifiche non salvate resta com'è finché non ci
-torni. Anche *Recenti*, sulla striscia, le elenca: un clic ne apre una, e il tasto destro su una partita modificata ne
+torna. Anche *Recenti*, sulla striscia, le elenca: un clic ne apre una, e il tasto destro su una partita modificata ne
 scarta le modifiche (Ctrl+Y le ripristina).
 
 Una partita aperta dalla lista di un database ne conserva il posto: Ctrl+← e Ctrl+→ aprono la partita precedente e la
@@ -1437,26 +1437,26 @@ La scheda Albero dà le mosse giocate dalla posizione mostrata: le loro partite,
 vittorie del Nero, il punteggio, l'Elo medio, la performance del lato al tratto (dalla tabella FIDE) e l'ultimo anno in
 cui la mossa è stata giocata. Le sue fonti sono dei chip sopra le mosse:
 
-- **I miei database**: i tuoi database sommati, mossa per mossa (il tasto destro sceglie quali; la quota di ciascuno
+- **I miei database**: i suoi database sommati, mossa per mossa (il tasto destro sceglie quali; la quota di ciascuno
   compare passando il mouse sulle partite);
 - ogni database il cui albero delle aperture è costruito, e ogni libro Polyglot della libreria;
-- **Maestri (Lichess)**, **Lichess** (il tasto destro ne sceglie cadenze e fasce Elo) e il giocatore di cui hai
-  importato le partite: l'esploratore delle aperture di Lichess, che richiede un account collegato (vedi [Collegare il
-  tuo account](#collegare-il-tuo-account)).
+- **Maestri (Lichess)**, **Lichess** (il tasto destro ne sceglie cadenze e fasce Elo) e il giocatore di cui ha
+  importato le partite: l'esploratore delle aperture di Lichess, che richiede un account collegato (si veda [Collegare il
+  suo account](#collegare-il-suo-account)).
 
 La mossa sotto il mouse, o scelta con ↑ ↓, compare come freccia blu sulla scacchiera; un clic o Invio la gioca, e `*` o
-la sua stella la segna nel repertorio attivo (vedi [La pagina Aperture](#la-pagina-aperture)). Quando la linea della
+la sua stella la segna nel repertorio attivo (si veda [La pagina Aperture](#la-pagina-aperture)). Quando la linea della
 partita esce dal database, la scheda dice a quale mossa, e se quella mossa è una **novità**, come conferma una ricerca
 per posizione (*Vedi l'ultima posizione nota*). L'albero di un database viene costruito dopo ogni importazione, e di
-nuovo in background dopo che vi è stata salvata una partita, con il suo avanzamento e *Annulla*. Le note dei tuoi studi
-di teoria accompagnano le mosse, qualunque sia la fonte: una colonna *Teoria*, e *Cosa dicono i tuoi studi* sotto le
-mosse (vedi [Studi di teoria](#studi-di-teoria)). *Rapporto su questa posizione*, a destra delle partite, apre il suo
-rapporto sull'apertura (vedi [Il rapporto sull'apertura](#il-rapporto-sullapertura)).
+nuovo in background dopo che vi è stata salvata una partita, con il suo avanzamento e *Annulla*. Le note dei suoi studi
+di teoria accompagnano le mosse, qualunque sia la fonte: una colonna *Teoria*, e *Cosa dicono i suoi studi* sotto le
+mosse (si veda [Studi di teoria](#studi-di-teoria)). *Rapporto su questa posizione*, a destra delle partite, apre il suo
+rapporto sull'apertura (si veda [Il rapporto sull'apertura](#il-rapporto-sullapertura)).
 
 ### Partite di riferimento
 <!-- en: reference-games c45f1d18 -->
 
-La scheda Riferimenti cerca le partite più forti della posizione nei tuoi database, in background: prima le più forti
+La scheda Riferimenti cerca le partite più forti della posizione nei suoi database, in background: prima le più forti
 (secondo l'Elo medio dei giocatori), poi le più recenti; un clic ne apre una. All'inizio dell'apertura, troppe partite
 raggiungono la posizione per cercare le più forti: la scheda Albero dice di più. *Tutte le partite della posizione in
 «…»* le elenca nel database.
@@ -1470,22 +1470,22 @@ attenuata oltre, lo dice quando viene scelta. In cima, il verdetto (*Vince il Bi
 ma patta per la regola delle cinquanta mosse*), da dove viene e quanto è lontana la fine: le mosse fino al matto fino a
 sei pezzi (DTM, come lo chiamano altri programmi), a sette le mosse fino a una cattura o a una mossa di pedone (DTZ), a
 otto le mosse fino alla prossima cattura, promozione o matto (DTC). Poi le mosse, raggruppate secondo l'esito che
-lasciano al lato che le gioca, le migliori per prime: *Mantieni la vittoria*, *Mantieni la patta*, *Butti via la
-vittoria: patta*, *Perdi*… Una mossa che rovina il risultato viene indicata con il perché: la risposta che la confuta e
+lasciano al lato che le gioca, le migliori per prime: *Vittoria mantenuta*, *Patta mantenuta*, *Vittoria
+buttata via: patta*, *Sconfitta*… Una mossa che rovina il risultato viene indicata con il perché: la risposta che la confuta e
 cosa dicono allora le tablebase (*→ 52…Rxh7 · Vince il Nero: matto in 19 mosse*). Una mossa sotto il mouse mostra la
 sua linea principale sulla scacchiera; un clic la gioca, come variante quando la partita è andata diversamente, come
 sulla scacchiera. Quando la partita prosegue dalla posizione, l'assistente dice cosa ha fatto la sua mossa, istruito
 dalle tablebase (*52.Txh7 perde: dopo 52…Rxh7, le tablebase danno al Nero il matto in 19 mosse. 52.g5 ha mantenuto la
 patta teorica (tablebase a 7 pezzi).*), scritto solo a partire dai loro verdetti: lo dice solo quando lo dicono loro.
 
-Le tue tablebase sul disco rispondono per prime (Syzygy, quelle usate dall'aggiudicazione dei tornei e dai finali della
+Le sue tablebase sul disco rispondono per prime (Syzygy, quelle usate dall'aggiudicazione dei tornei e dai finali della
 pagina Allenamento: il loro verdetto e le mosse fino a una cattura o a una mossa di pedone, nessuna distanza dal matto);
 quelle di Lichess rispondono per le posizioni che mancano loro, una volta autorizzate. La prima volta, la scheda chiede:
 per questa posizione, sempre, o non ora (*Sempre* si può cambiare nella pagina Lichess, sotto *Online per l'analisi*).
 Solo il FEN della posizione va a tablebase.lichess.ovh, senza account, una richiesta alla volta: la posizione che
-guardi, e le linee principali delle sue mosse, prima quelle che rovinano il risultato e le altre al passaggio del
-mouse. Ogni risposta viene conservata nel tuo profilo e non viene mai chiesta di nuovo. La scheda Analisi mantiene il
-verdetto e la sua distanza, con un link a questa scheda. La scheda è bloccata mentre una delle tue partite si gioca su
+guarda, e le linee principali delle sue mosse, prima quelle che rovinano il risultato e le altre al passaggio del
+mouse. Ogni risposta viene conservata nel suo profilo e non viene mai chiesta di nuovo. La scheda Analisi mantiene il
+verdetto e la sua distanza, con un link a questa scheda. La scheda è bloccata mentre una delle sue partite si gioca su
 Lichess, come la scheda Analisi, e nascosta durante una partita contro un motore fino alla sua fine.
 
 ### Ancora sull'esploratore
@@ -1499,12 +1499,12 @@ Con la fonte *Lichess* (tutti i suoi giocatori), *Ogni mossa mese per mese* chie
 quante partite l'hanno giocata mese per mese: una linea dei suoi ultimi due anni nella colonna *Per mese*, verde quando
 è giocata di più di recente, rossa quando di meno; sotto il mouse, le sue partite negli ultimi sei mesi contro i sei
 precedenti. Il riepilogo dice lo stesso della posizione. Costa una richiesta per mossa, quindi resta disattivato finché
-non lo chiedi; l'esploratore dei maestri non ha i mesi.
+non lo chiede; l'esploratore dei maestri non ha i mesi.
 
 ### Il rapporto sull'apertura
 <!-- en: the-opening-report 4d6f6a24 -->
 
-Il **rapporto sull'apertura** di una posizione riunisce ciò che ne sanno i tuoi database. Si apre da *Rapporto su questa
+Il **rapporto sull'apertura** di una posizione riunisce ciò che ne sanno i suoi database. Si apre da *Rapporto su questa
 posizione* della scheda Albero, da una linea della pagina Aperture (il tasto destro su una lacuna: *Rapporto
 sull'apertura*) e da Ctrl+K, *Rapporto sull'apertura*; compare al posto della pagina Scacchiera, ed Esc torna alla
 posizione. Viene rifatto ogni volta che si apre, in background a bassa priorità, sezione per sezione con il suo
@@ -1512,18 +1512,18 @@ avanzamento e *Annulla*: una frazione di secondo per la maggior parte delle posi
 milioni di partite.
 
 In cima: la posizione, la sua apertura (le aperture con nome di Lichess) e le mosse che vi portano; poi le sue fonti,
-quelle della scheda Albero: i tuoi database il cui albero delle aperture è costruito (quelli che *I miei database*
+quelle della scheda Albero: i suoi database il cui albero delle aperture è costruito (quelli che *I miei database*
 somma), con le loro partite; **Maestri (Lichess)** e **Lichess** con le cadenze e i rating della scheda Albero,
 spuntati quando la scheda Albero li mostra, o con un clic (chiedono la posizione all'esploratore di Lichess, come fa la
 scheda Albero, e richiedono un account collegato); e da dove vengono le valutazioni. *Al repertorio* aggiunge la prima
 linea principale al repertorio attivo (Ctrl+Z la toglie); *Stampa…* trasforma il rapporto in un PDF, con il riepilogo
 segnato come dell'assistente, e *Pagina HTML* in una pagina a sé le cui linee principali si rigiocano su una scacchiera
-(vedi [Esportare e stampare](#esportare-e-stampare)). Seguono cinque sezioni (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
+(si veda [Esportare e stampare](#esportare-e-stampare)). Seguono cinque sezioni (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
 all'altra):
 
 - **Linee**: le mosse giocate dalla posizione con i numeri della scheda Albero (partite, vittorie del Bianco, patte e
   vittorie del Nero, punteggio, Elo medio, performance, ultimo anno) e una valutazione: quella di Lichess, conservata
-  offline (vedi [Le valutazioni di Lichess, offline](#le-valutazioni-di-lichess-offline)), altrimenti quella del motore
+  offline (si veda [Le valutazioni di Lichess, offline](#le-valutazioni-di-lichess-offline)), altrimenti quella del motore
   dell'analisi (un milione di nodi su un thread, per le prime cinque mosse che non ne hanno una); la sua fonte e la sua
   profondità sotto il cursore. Un clic, o ↑ ↓ e Invio, gioca la mossa nella pagina Scacchiera. Poi le **linee
   principali**: le continuazioni più giocate, finché conservano un quinto delle partite della loro prima mossa, con le
@@ -1538,22 +1538,22 @@ all'altra):
 - **Partite chiave**: la più forte (il rating medio dei giocatori più alto), la più recente con 2500 e più di media, e
   la prima partita di una novità ripetuta in seguito, ciascuna con il perché e il piano che gioca; *Apri* la mostra
   nella pagina Scacchiera alla posizione (*Torna al rapporto* riporta indietro);
-- **Novità**: lungo le linee principali, le mosse giocate per la prima volta negli ultimi cinque anni dei tuoi database
-  e ripetute in seguito, con il loro primo anno, quante volte sono state ripetute e il loro punteggio; e la tua partita
-  che lì ha lasciato i tuoi database (i tuoi nomi sono quelli di *Impostazioni › I tuoi nomi*). Il primo anno di una
+- **Novità**: lungo le linee principali, le mosse giocate per la prima volta negli ultimi cinque anni dei suoi database
+  e ripetute in seguito, con il loro primo anno, quante volte sono state ripetute e il loro punteggio; e la sua partita
+  che lì ha lasciato i suoi database (i suoi nomi sono quelli di *Impostazioni › I suoi nomi*). Il primo anno di una
   mossa viene dagli alberi, che contengono ogni partita che raggiunge la sua posizione nelle loro prime 60 semimosse; la
-  tua partita viene confermata da una ricerca della posizione, come la scheda Albero conferma una novità;
+  sua partita viene confermata da una ricerca della posizione, come la scheda Albero conferma una novità;
 - **Riepilogo**: il riepilogo del rapporto fatto dall'assistente, scritto dal suo modello solo a partire dai numeri e
-  dai fatti del rapporto (vedi [Il riepilogo del rapporto](#il-riepilogo-del-rapporto)).
+  dai fatti del rapporto (si veda [Il riepilogo del rapporto](#il-riepilogo-del-rapporto)).
 
 Una posizione raggiunta da meno di 50 partite dà le sue mosse e le sue partite, senza piani né strutture (*Aggiungi i
 giocatori di Lichess come fonte*). Senza un database il cui albero copra le sue partite, il rapporto è fatto con i
-maestri di Lichess, con *Ricostruisci l'albero di …* e *Importa un database*. Offline, rispondono i tuoi database e le
+maestri di Lichess, con *Ricostruisci l'albero di …* e *Importa un database*. Offline, rispondono i suoi database e le
 valutazioni conservate offline, e le fonti di Lichess mostrano gli ultimi numeri che il rapporto ha conservato per la
 posizione, datati. Senza né un motore né valutazioni di Lichess conservate offline, le valutazioni restano vuote e il
-riepilogo non ne dice niente (*Scarica Gaia…*). Mentre una delle tue partite si gioca in diretta su Lichess, il rapporto
+riepilogo non ne dice niente (*Scarica Gaia…*). Mentre una delle sue partite si gioca in diretta su Lichess, il rapporto
 è bloccato, e torna da solo alla sua fine; sulla posizione di una partita per corrispondenza, le linee e i numeri dei
-tuoi database restano (Lichess permette un libro e un database), mentre le valutazioni, l'esploratore di Lichess e il
+suoi database restano (Lichess permette un libro e un database), mentre le valutazioni, l'esploratore di Lichess e il
 riepilogo aspettano. Non esce niente dalla macchina tranne ciò che invia la scheda Albero: le fonti Lichess spuntate.
 
 ### Il riepilogo del rapporto
@@ -1590,7 +1590,7 @@ farebbe un allenatore:
 
 - in alto, le probabilità del Bianco lungo la partita, con i momenti chiave come punti (scuri per una buona mossa,
   arancioni per un errore); un clic porta alla mossa;
-- la teoria della partita in uno dei tuoi database (quello della scheda Albero, altrimenti il primo): le sue mosse di
+- la teoria della partita in uno dei suoi database (quello della scheda Albero, altrimenti il primo): le sue mosse di
   libro non vengono giudicate, e la sua novità viene indicata; il libro si ferma prima del primo errore che il motore
   vede. Nemmeno le mosse giocate dal libro di aperture di un torneo (`{book}` nel PGN) vengono giudicate;
 - **Momenti chiave**: le mosse dei punti, ciascuna con il suo verdetto (un errore con le probabilità che ha perso e la
@@ -1612,7 +1612,7 @@ a essa.
 
 Le posizioni del finale con sette pezzi o meno possono essere giudicate esattamente dalle tablebase di Lichess,
 interrogate una volta per questa partita o sempre. *Commenta i momenti chiave* scrive un commento dell'assistente su
-ciascuno, in background, accanto al commento che una mossa può già avere (l'analisi di Lichess, il tuo, quello di un
+ciascuno, in background, accanto al commento che una mossa può già avere (l'analisi di Lichess, uno scritto da lei, quello di un
 annotatore), che non viene mai sostituito; *Annota la partita* scrive le valutazioni, i simboli e le linee migliori
 nella notazione. Ctrl+Z annulla l'uno o l'altro.
 
@@ -1636,7 +1636,7 @@ una volta finito il resoconto. Le righe arrivano in background, ciascuna appena 
 *Annulla*; quelle scritte restano, e *Spiega il resto* le completa più tardi.
 
 - **La teoria** è raggruppata: una riga per ogni nome di apertura raggiunto dalle sue mosse, tre al massimo, con le
-  partite dei tuoi database che hanno raggiunto la sua ultima posizione (*teoria, 61.204 partite dei tuoi database*).
+  partite dei suoi database che hanno raggiunto la sua ultima posizione (*teoria, 61.204 partite dei suoi database*).
 - **Una mossa troppo semplice per dire di più** è detta in una parola: *Forced recapture.*, *The only legal move.*
 - **Le altre** ricevono una frase del modello dell'assistente, scritta a partire dai fatti della posizione, con la sua
   grammatica che gli permette di nominare solo mosse legali, e ogni frase letta dal verificatore; una frase che il
@@ -1652,35 +1652,35 @@ e frase del modello verificata: circa un quarto di secondo per la frase su una G
 processore condiviso con altro lavoro (32 mosse spiegate in un minuto e mezzo). Sono conservate con il resoconto,
 accanto alle mosse, mai nella partita: *Scrivile nella partita* le rende commenti dell'assistente, segnati come suoi
 nel PGN, accanto al commento che una mossa ha già, che non viene mai sostituito; Ctrl+Z li toglie tutti. Niente esce
-dalla macchina. Bloccate mentre una delle tue partite si gioca su Lichess, nascoste durante una partita contro un
+dalla macchina. Bloccate mentre una delle sue partite si gioca su Lichess, nascoste durante una partita contro un
 motore fino alla sua fine.
 
 ### La visita guidata e «Perché no?»
 <!-- en: the-guided-visit-and-why-not f67b11ea -->
 
-*Visita guidata*, nella scheda *Resoconto* (o Ctrl+K), ti accompagna attraverso i momenti chiave del resoconto uno
+*Visita guidata*, nella scheda *Resoconto* (o Ctrl+K), la accompagna attraverso i momenti chiave del resoconto uno
 dopo l'altro (le sue mosse segnate quando non ne ha): la scacchiera mostra la posizione prima della mossa della
-partita, e chiede *Prima di vedere il perché: cosa avresti giocato?* Gioca la mossa sulla scacchiera o digitala; niente
-viene mostrato prima della tua risposta, né la valutazione, né una freccia, né la notazione della partita, e Spazio
-dice *Non lo so*. Poi la tua risposta viene giudicata come *Indovina le mosse* giudica un tentativo (vedi [Indovinare
+partita, e chiede *Prima di vedere il perché: cosa avrebbe giocato?* Giochi la mossa sulla scacchiera o la digiti; niente
+viene mostrato prima della sua risposta, né la valutazione, né una freccia, né la notazione della partita, e Spazio
+dice *Non lo so*. Poi la sua risposta viene giudicata come *Indovina le mosse* giudica un tentativo (si veda [Indovinare
 le mosse](#indovinare-le-mosse)): la mossa del motore 3 punti, una mossa altrettanto buona 2, una giocabile 1,
-altrimenti 0, secondo il motore dell'analisi, un secondo per ciascuna; la scacchiera mostra la tua mossa in blu, quella
+altrimenti 0, secondo il motore dell'analisi, un secondo per ciascuna; la scacchiera mostra la sua mossa in blu, quella
 del motore in verde e quella della partita in arancione, con una spiegazione che si attiene ai fatti del resoconto e
 ciò su cui si basa (il motore del resoconto e la sua linea, i fatti delle posizioni). Invio va al momento successivo,
 *Vedi la linea* gioca la linea del motore sulla scacchiera, Esc ferma. Una risposta sbagliata, nessun punto o *Non lo
-so*, diventa una scheda del ripasso di oggi, come i tuoi errori (vedi [I tuoi errori come
-esercizi](#i-tuoi-errori-come-esercizi)): la posizione, con la mossa del motore da trovare.
+so*, diventa una scheda del ripasso di oggi, come i suoi errori (si veda [I suoi errori come
+esercizi](#i-suoi-errori-come-esercizi)): la posizione, con la mossa del motore da trovare.
 
-**Perché no?** (Alt+Q) pone la domanda *Confronta* dell'assistente (vedi [Domande](#domande)) con un tasto, ovunque
+**Perché no?** (Alt+Q) pone la domanda *Confronta* dell'assistente (si veda [Domande](#domande)) con un tasto, ovunque
 compaia una mossa: dopo una mossa provata sulla scacchiera (una variante, come sempre), mette a confronto la mossa con
 quella della partita; sulla mossa stessa della partita, la migliore del resoconto con essa; il tasto destro su una
 linea di un motore nella scheda Analisi, o su una mossa della scheda Albero, propone *Perché non …?*; nella visita
-guidata, *Perché non un'altra mossa?* mette a confronto la tua risposta, o la mossa della partita, con quella del
+guidata, *Perché non un'altra mossa?* mette a confronto la sua risposta, o la mossa della partita, con quella del
 motore. La risposta arriva nella scheda Domande (nella visita, sotto di essa): il motore dopo ciascuna delle due mosse
-(un thread, 300.000 nodi per posizione), i fatti di entrambe le posizioni, le partite e il punteggio dei tuoi database,
+(un thread, 300.000 nodi per posizione), i fatti di entrambe le posizioni, le partite e il punteggio dei suoi database,
 la continuazione; *Aggiungi alla notazione* la scrive, come per qualsiasi domanda. Nessuna conversazione libera:
-l'assistente risponde ciò che stabiliscono il motore, i tuoi database e i fatti. Entrambe sono bloccate mentre una
-delle tue partite si gioca su Lichess, e nascoste durante una partita contro un motore fino alla sua fine.
+l'assistente risponde ciò che stabiliscono il motore, i suoi database e i fatti. Entrambe sono bloccate mentre una
+delle sue partite si gioca su Lichess, e nascoste durante una partita contro un motore fino alla sua fine.
 
 ### Esportare e stampare
 <!-- en: exporting-and-printing 33db051f -->
@@ -1689,8 +1689,8 @@ delle tue partite si gioca su Lichess, e nascoste durante una partita contro un 
 della pagina; Esc vi torna. I suoi formati sono dei chip in cima, con quello scelto l'ultima volta già scelto
 (<kbd>Ctrl</kbd>+<kbd>Pag↓</kbd> e <kbd>Ctrl</kbd>+<kbd>Pag↑</kbd> li scorrono); a sinistra mostra il file come sarà, a
 destra cosa ci va dentro, e ogni formato conserva le sue impostazioni per la volta successiva. Invio salva: la finestra
-di dialogo del sistema si apre nella cartella scelta l'ultima volta. Tutto è fatto da RookStudio, sul tuo disco: niente
-viene inviato da nessuna parte (condividere una partita su lichess.org spetta a *lichess.org…*, vedi [Posizioni e
+di dialogo del sistema si apre nella cartella scelta l'ultima volta. Tutto è fatto da RookStudio, sul suo disco: niente
+viene inviato da nessuna parte (condividere una partita su lichess.org spetta a *lichess.org…*, si veda [Posizioni e
 partite verso Lichess](#posizioni-e-partite-verso-lichess)).
 
 - **Pagina HTML**: un solo file con tutto dentro, che si apre senza Internet, anche su un telefono, e si può inviare
@@ -1706,7 +1706,7 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
 - **Diagramma, PNG o SVG**: la posizione mostrata, con le frecce e le case disegnate a quella mossa (il tasto destro),
   le coordinate, un punto accanto al bordo del lato al tratto, il Nero in basso quando tocca al Nero (se spuntato),
   l'ultima mossa (se spuntato) e una didascalia sotto la scacchiera, che inizia come *Muove il Bianco* e si scrive come
-  vuoi (*Il Bianco muove e vince*). Con i colori dell'app, o in bianco e nero per la stampa. Il PNG è largo 480 pixel,
+  vuole (*Il Bianco muove e vince*). Con i colori dell'app, o in bianco e nero per la stampa. Il PNG è largo 480 pixel,
   o il doppio per uno schermo ad alta densità; l'SVG non ha dimensione e si disegna nitido a qualsiasi dimensione.
   *Copia l'immagine*, o <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> da qualsiasi punto della pagina Scacchiera (e
   *Copia il diagramma* nella tavolozza dei comandi), mette il PNG negli appunti, per un messaggio o un documento.
@@ -1717,7 +1717,7 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   che è pesante per un messaggio o un forum, e propone un tratto o una dimensione più piccola.
 - **Stampa · PDF**: un PDF creato da RookStudio, identico su ogni sistema, con l'anteprima che è la pagina esatta.
   *Apri per stampare* (Invio, <kbd>Ctrl</kbd>+<kbd>P</kbd>) lo passa al lettore del sistema, che stampa; *Salva il
-  PDF…* lo conserva dove scegli. La carta è A4 o Letter, secondo la lingua e il paese del sistema, o come scelto. Una
+  PDF…* lo conserva dove sceglie. La carta è A4 o Letter, secondo la lingua e il paese del sistema, o come scelto. Una
   partita si stampa su una o due colonne, con le intestazioni in cima alla pagina, con diagrammi ai suoi momenti chiave
   (gli errori del resoconto, altrimenti le mosse segnate !!, ??, ? e !), a ogni commento con frecce o case (o `[#]`),
   ogni 10 mosse, o nessuno; i commenti dell'assistente e le valutazioni accanto alle mosse quando spuntati. Il suo testo
@@ -1726,7 +1726,7 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   cartella.
 - **PGN**, dalla pagina Database: la partita scelta o le partite del filtro. *Scrivi i nomi nelle partite*
   (disattivato all'inizio, le partite come sono state lette) scrive il Bianco e il Nero come li ha la tabella dei nomi
-  del database (vedi [Nomi dei giocatori](#nomi-dei-giocatori)), con gli ID FIDE e i titoli dei giocatori quando li
+  del database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)), con gli ID FIDE e i titoli dei giocatori quando li
   conosce; il database stesso non cambia.
 
 Ciò che un'esportazione mostra nomina i giocatori come fa la tabella dei nomi, come li mostra la lista delle partite.
@@ -1734,8 +1734,8 @@ Le pagine HTML e i PDF finiscono con l'avviso dei pezzi disegnati (*Cburnett*, l
 Apache 2.0; *Celtic* e *Fantasy*, MIT); il PNG di un diagramma lo porta nel suo testo, il suo SVG in un commento.
 
 *Stampa…* c'è anche dove c'è qualcosa da leggere su carta: un repertorio nella pagina Aperture (ogni linea sotto quella
-da cui si separa, un diagramma a ogni diramazione, le tue note, e la sua copertura e le sue lacune in appendice, quando
-misurate; un repertorio vuoto non ha niente da stampare, prima metti una stella alle sue mosse nella scheda Albero), il
+da cui si separa, un diagramma a ogni diramazione, le sue note, e la copertura e le lacune del repertorio in appendice, quando
+misurate; un repertorio vuoto non ha niente da stampare, prima metta una stella alle sue mosse nella scheda Albero), il
 dossier di un giocatore, un rapporto sull'apertura e la tabella incrociata di un torneo (su pagine orizzontali, con
 tutti i giocatori). Il dossier, il rapporto e la tabella incrociata hanno anche *Pagina HTML*: lo stesso contenuto come
 pagina a sé, con le loro linee rigiocabili su una scacchiera accanto al testo. La Scacchiera dello spazio Motori
@@ -1744,7 +1744,7 @@ mantiene le sue esportazioni (*Copia PGN*, *Salva la partita in PGN…*).
 ## Database
 <!-- en: databases e5980ed0 -->
 
-La pagina **Database** contiene i tuoi database di partite: il loro elenco a sinistra, le partite di quello scelto a
+La pagina **Database** contiene i suoi database di partite: il loro elenco a sinistra, le partite di quello scelto a
 destra. Un database è una cartella a sé (`Name.fcgdb`), letta velocemente anche con milioni di partite.
 
 ### Importare partite
@@ -1762,7 +1762,7 @@ Alla fine, un riquadro sul database dice cosa è arrivato: le partite aggiunte, 
 aggiunte, quelle danneggiate (una mossa illeggibile o illegale, un testo troncato, una posizione iniziale non valida),
 ciascuna conservata fino a quella mossa con il suo testo com'era; *Vedile nella lista*, o un clic su una di esse,
 mostra il file alla sua riga. Le partite già presenti da un'altra fonte, la stessa partita con le intestazioni scritte
-in modo diverso, vengono segnalate con *Fondile* e *Prima vedile* (vedi [Partite duplicate](#partite-duplicate)). Un
+in modo diverso, vengono segnalate con *Fondile* e *Prima vedile* (si veda [Partite duplicate](#partite-duplicate)). Un
 disco pieno, un'interruzione richiesta o un altro errore dicono cosa viene conservato
 e cosa serve, con *Riprendi l'importazione* e *Apri la cartella del database*; un file di cui non si può proseguire la
 lettura dice perché, e le partite lette prima restano. Poi viene costruito l'albero delle aperture del database, in
@@ -1781,41 +1781,41 @@ programma abbia finito. *Togli dalla lista* lascia i file di un database dove so
 
 La lista dà per ogni partita il numero, i giocatori, l'Elo, il risultato, l'evento, la data, il codice ECO e la
 lunghezza; un clic su un'intestazione di colonna la ordina. Le grafie di un giocatore unite nella tabella dei nomi del
-database (vedi [Nomi dei giocatori](#nomi-dei-giocatori)) compaiono sotto il nome del giocatore, e sotto il mouse il
+database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)) compaiono sotto il nome del giocatore, e sotto il mouse il
 nome dice come lo scrive la partita. Il filtro rapido in alto accetta parole libere: giocatori, evento, anno, codice
 ECO, risultato (`carlsen 2024 B90`). ↑ ↓ scorrono la lista e la partita scelta compare accanto, su una piccola
 scacchiera con le sue mosse; Invio o un doppio clic la apre nella pagina Scacchiera. Milioni di partite si scorrono e
 si ordinano all'istante. **Partite** e **Tornei**, accanto al nome del database sopra la lista, passano dalle sue
-partite ai suoi tornei (vedi [Tornei e tabelle incrociate](#tornei-e-tabelle-incrociate)). *Esporta…*, dopo il
+partite ai suoi tornei (si veda [Tornei e tabelle incrociate](#tornei-e-tabelle-incrociate)). *Esporta…*, dopo il
 conteggio delle partite, trasforma la partita scelta o le partite del filtro in una pagina da rigiocare, una GIF
-animata, un PDF o un file PGN, con i nomi dei giocatori della tabella dei nomi scritti al suo interno se richiesto (vedi
+animata, un PDF o un file PGN, con i nomi dei giocatori della tabella dei nomi scritti al suo interno se richiesto (si veda
 [Esportare e stampare](#esportare-e-stampare)).
 
 ### Schede FIDE
 <!-- en: fide-cards 20b6e988 -->
 
 La **scheda FIDE** di un giocatore (titolo, federazione, anno di nascita, ID FIDE, Elo standard, rapid e blitz) viene
-chiesta a Lichess, che conserva la lista FIDE, senza account e solo quando lo chiedi: *Scheda FIDE di …*, nel menu del
+chiesta a Lichess, che conserva la lista FIDE, senza account e solo quando lo chiede: *Scheda FIDE di …*, nel menu del
 clic destro su un nome della lista delle partite o nell'anteprima della partita. Una partita che dà l'ID FIDE del
 giocatore (*WhiteFideId*, come fanno le trasmissioni di Lichess) invia quell'ID; altrimenti viene inviato il nome, e
-quando nella lista FIDE ci sono più giocatori con quel nome, scegli tu quale è. La scheda viene conservata nel tuo
+quando nella lista FIDE ci sono più giocatori con quel nome, sceglie lei quale è. La scheda viene conservata nel suo
 profilo per quel nome: compare poi passando il mouse sul nome, e nell'anteprima. *Su lichess.org* apre lì la pagina del
-giocatore, *Dossier di …* il suo dossier (vedi [Il dossier di un giocatore](#il-dossier-di-un-giocatore)). Un
+giocatore, *Dossier di …* il suo dossier (si veda [Il dossier di un giocatore](#il-dossier-di-un-giocatore)). Un
 giocatore associato alla lista Elo FIDE nella tabella dei nomi del database mostra invece la scheda della lista, senza
 chiedere a Lichess.
 
 ### Il dossier di un giocatore
 <!-- en: a-players-dossier 3e1a2bc7 -->
 
-Il **dossier** di un giocatore riunisce ciò che ne sanno i tuoi database. Si apre dal suo nome: *Dossier di …* nel menu
+Il **dossier** di un giocatore riunisce ciò che ne sanno i suoi database. Si apre dal suo nome: *Dossier di …* nel menu
 del clic destro su un nome della lista delle partite, nell'anteprima di una partita o su una scheda FIDE; Ctrl+K,
-*Dossier: Duval*; *Prepara una partita contro* della pagina Lichess (vedi [Preparare una
+*Dossier: Duval*; *Prepara una partita contro* della pagina Lichess (si veda [Preparare una
 partita](#preparare-una-partita)). Compare al posto della pagina, ed Esc torna indietro. Viene rifatto ogni volta che si
-apre, dai tuoi database così come sono, in background a bassa priorità con il suo avanzamento e *Annulla* (al massimo
+apre, dai suoi database così come sono, in background a bassa priorità con il suo avanzamento e *Annulla* (al massimo
 qualche secondo, anche per un giocatore con migliaia di partite tra milioni); non ne viene conservato niente.
 
-Le sue partite vengono trovate tramite la tabella dei nomi di ogni database (vedi [Nomi dei
-giocatori](#nomi-dei-giocatori)): tutte le grafie di un giocatore insieme, in ogni tuo database tranne quelli delle
+Le sue partite vengono trovate tramite la tabella dei nomi di ogni database (si veda [Nomi dei
+giocatori](#nomi-dei-giocatori)): tutte le grafie di un giocatore insieme, in ogni database del profilo tranne quelli delle
 partite dei giocatori di Lichess (*Lichess · nome*: quello del suo account è la fonte Lichess). Un giocatore associato
 alla lista Elo FIDE viene distinto dai suoi omonimi grazie all'ID FIDE che danno le partite, e le partite giocate prima
 che potesse giocare vengono escluse. Quando la lista FIDE ha più giocatori con quel nome, il dossier chiede quale,
@@ -1824,36 +1824,36 @@ tabelle dei nomi, e il dossier prende allora solo le partite di quel giocatore (
 partita con quel nome).
 
 In cima: il titolo, la federazione, l'anno di nascita e gli Elo FIDE del giocatore quando è associato alla lista, e di
-cosa è composto: i tuoi database, con le loro partite e i loro anni, e Lichess quando la sua fonte è spuntata. *Le sue
-partite nella lista* le mostra nella pagina Database; *Stampa…* trasforma il dossier in un PDF di poche pagine,
-*Pagina HTML* in una pagina a sé le cui linee si rigiocano su una scacchiera (vedi [Esportare e
+cosa è composto: i suoi database, con le loro partite e i loro anni, e Lichess quando la sua fonte è spuntata. *Le partite
+del giocatore nella lista* le mostra nella pagina Database; *Stampa…* trasforma il dossier in un PDF di poche pagine,
+*Pagina HTML* in una pagina a sé le cui linee si rigiocano su una scacchiera (si veda [Esportare e
 stampare](#esportare-e-stampare)). Poi quattro schede (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una all'altra):
 
 - **Panoramica**: le sue prime mosse con il Bianco e il suo punteggio, le sue risposte con il Nero alle prime mosse
   che incontra di più, il suo rating negli anni, i suoi risultati contro giocatori più forti e più deboli, le sue
-  strutture pedonali, e le tue partite contro di lui (i tuoi nomi sono quelli di *Impostazioni › I tuoi nomi*); poi le
-  sue ultime partite. Un clic ne apre una nella pagina Scacchiera con il dossier come lista: Ctrl+← e Ctrl+→ scorrono
+  strutture pedonali, e le partite giocate da lei contro di lui (i suoi nomi sono quelli di *Impostazioni › I suoi nomi*);
+  poi le sue ultime partite. Un clic ne apre una nella pagina Scacchiera con il dossier come lista: Ctrl+← e Ctrl+→ scorrono
   le sue partite, e *Torna al dossier* riporta indietro;
 - **Aperture**: le sue linee con il Bianco e con il Nero, per codice ECO, ciascuna con le sue partite, le sue vittorie,
   patte e sconfitte, il suo punteggio e l'ultimo anno in cui l'ha giocata. Un clic apre la linea nella pagina
   Scacchiera, con la scheda Albero solo sulle sue partite, dalla sua parte (*Duval, Anne con il Bianco*). Sotto, le
-  lacune dei tuoi repertori contro di lui: le linee che gioca tre volte o più e che i tuoi repertori lasciano senza
+  lacune dei suoi repertori contro di lui: le linee che gioca tre volte o più e che i suoi repertori lasciano senza
   risposta, le più frequenti per prime;
 - **Rating e strutture**: il suo rating anno per anno, la media degli Elo che danno le sue partite classiche in ogni
   anno (nessuna curva sotto i tre anni), il suo più alto e cosa dice la lista FIDE; le sue strutture pedonali alla
   mossa 20, come le nominano i fatti dell'assistente (nessuna sotto le cinque partite), con un clic che mostra quelle
-  partite nella lista con la ricerca Struttura che parte dai suoi pedoni; e quando hai fatto il resoconto di alcune sue
-  partite (Alt+G), la sua precisione in ogni fase e dove cadono i suoi errori netti;
-- **Lichess**, con la sua fonte: cosa gioca a tavolino e online a confronto, il suo livello online, le tue partite
-  contro di lui su entrambi, e le lacune dei tuoi repertori su entrambe le fonti.
+  partite nella lista con la ricerca Struttura che parte dai suoi pedoni; e quando lei ha fatto il resoconto di alcune
+  partite del giocatore (Alt+G), la sua precisione in ogni fase e dove cadono i suoi errori netti;
+- **Lichess**, con la sua fonte: cosa gioca a tavolino e online a confronto, il suo livello online, le partite giocate da lei
+  contro di lui su entrambi, e le lacune dei suoi repertori su entrambe le fonti.
 
 *+ Lichess…* collega il suo account Lichess al giocatore, con il collegamento conservato nelle tabelle dei nomi, e
 spunta la fonte: le sue partite dell'ultimo anno arrivano come per una partita preparata contro di lui; un clic sul chip
 della fonte la toglie, o la rimette. Sotto le venti partite, il dossier dice che dà indizi più che tendenze. Per un
-giocatore senza partite nei tuoi database lo dice, con *Da una fonte…* e *+ Lichess…* per portarne qualcuna. Niente
+giocatore senza partite nei suoi database lo dice, con *Da una fonte…* e *+ Lichess…* per portarne qualcuna. Niente
 esce dalla macchina, tranne, con la fonte Lichess spuntata, ciò che invia la preparazione di una partita: il suo nome
 con i filtri delle sue partite, e il suo profilo pubblico. Offline, la fonte mostra le partite della sua ultima
-sincronizzazione, datate. Mentre giochi contro di lui su Lichess, il dossier non mostra niente di lui.
+sincronizzazione, datate. Mentre lei gioca contro di lui su Lichess, il dossier non mostra niente di lui.
 
 ### Tornei e tabelle incrociate
 <!-- en: tournaments-and-crosstables 208330d7 -->
@@ -1875,7 +1875,7 @@ arrivo più avanti. Un clic sul sistema lo cambia, e la scelta viene conservata 
 
 Un clic su un torneo, o Invio, apre la sua **tabella incrociata** al posto dell'elenco, ed Esc torna indietro; anche
 Ctrl+K ne apre una (*Tabella incrociata: Open d'autunno*). I suoi giocatori sono quelli della tabella dei nomi del
-database (vedi [Nomi dei giocatori](#nomi-dei-giocatori)): tutte le grafie di un giocatore insieme. Le partite arrivate
+database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)): tutte le grafie di un giocatore insieme. Le partite arrivate
 due volte da due fonti (gli stessi giocatori con gli stessi colori, turni che possono essere uno solo) vengono contate
 una volta, e il turno di ogni partita viene letto dal suo tag Round (*9.2*: turno 9, scacchiera 2).
 
@@ -1888,18 +1888,18 @@ una volta, e il turno di ogni partita viene letto dal suo tag Round (*9.2*: turn
   nel colore d'accento; *Tutti i giocatori* mostra gli altri.
 
 Un clic su una partita la apre nella pagina Scacchiera, con le partite del torneo come lista (Ctrl+← e Ctrl+→, *Torna
-alla tabella incrociata*); un clic su un nome apre il dossier del giocatore (vedi [Il dossier di un
+alla tabella incrociata*); un clic su un nome apre il dossier del giocatore (si veda [Il dossier di un
 giocatore](#il-dossier-di-un-giocatore)). La performance e la variazione di rating dicono sotto il mouse come sono
 state calcolate. *Stampa…* trasforma la tabella incrociata in un PDF su pagine orizzontali, con tutti i giocatori, e
-*Pagina HTML* in una pagina a sé (vedi [Esportare e stampare](#esportare-e-stampare)).
+*Pagina HTML* in una pagina a sé (si veda [Esportare e stampare](#esportare-e-stampare)).
 
 Sopra la tabella incrociata, una riga per ogni problema dei dati, con ciò che lo risolve:
 
 - **partite mancanti** (una coppia di un girone all'italiana che non si è incontrata, due giocatori di uno svizzero
   senza partita in un turno) vengono contate «?», e i punti, gli spareggi e le variazioni di rating che le leggono
-  dicono «?». *Cercale negli altri tuoi database* le trova sotto altre grafie, *Copiala in questo torneo* ne aggiunge
+  dicono «?». *Cercale negli altri suoi database* le trova sotto altre grafie, *Copiala in questo torneo* ne aggiunge
   una, con evento, luogo e giocatori scritti come quelli del torneo (Ctrl+Z la toglie di nuovo); *Inserisci i risultati
-  a mano* dà a ciascuna il suo risultato, come fa un clic su un «?», conservato con il torneo nel tuo profilo, con il
+  a mano* dà a ciascuna il suo risultato, come fa un clic su un «?», conservato con il torneo nel suo profilo, con il
   database invariato;
 - **un giocatore con due nomi**: due nomi che possono essere di un solo giocatore, mai abbinati tra loro, con i loro
   turni separati; *Uniscili* li unisce nella tabella dei nomi (Ctrl+Z annulla);
@@ -1941,7 +1941,7 @@ differenza che la tabella della FIDE dà per il punteggio in quelle partite (arr
 di rating** è la formula della FIDE: per ogni partita giocata sulla scacchiera contro un avversario con rating, il
 punteggio meno il punteggio atteso dalla tabella della FIDE (una differenza contata al massimo 400, sotto 2650), per K.
 K è quello proprio del giocatore dalla lista Elo FIDE quando è associato a essa nella tabella dei nomi e la lista è
-dell'anno del torneo o del successivo (vedi [La lista Elo FIDE](#la-lista-elo-fide)); altrimenti lo danno le regole
+dell'anno del torneo o del successivo (si veda [La lista Elo FIDE](#la-lista-elo-fide)); altrimenti lo danno le regole
 della FIDE: 40 fino alla fine dell'anno del suo 18° compleanno finché è sotto 2300, 10 da 2400, 20 altrimenti, più
 piccolo quando si supererebbero i 700 su tutte le sue partite. Un torneo rapid o blitz segue le regole rapid e blitz
 della FIDE. Un forfait conta solo nei punti.
@@ -1962,10 +1962,10 @@ all'altra); la lista segue ogni criterio man mano che viene digitato:
   numero di semimosse;
 - **Schema**: pezzi e pedoni messi sulla scacchiera con il mouse (un clic mette il pezzo scelto, un altro clic lo
   toglie; Maiusc e un clic, una casa vuota; le altre case, qualsiasi cosa), *Il Bianco ha solo questi pedoni*, tre
-  esempi, e condizioni oltre a questi: cosa attacca, difende o inchioda cosa, una linea di mosse (vedi
+  esempi, e condizioni oltre a questi: cosa attacca, difende o inchioda cosa, una linea di mosse (si veda
   [Schemi](#schemi));
-- **Manovra**: il percorso di un pezzo, come un cavallo che va in b1, d2, f1, g3 (vedi [Manovre](#manovre));
-- **Struttura**: i pedoni della pagina Scacchiera, esattamente o a uno o due pedoni di distanza (vedi [Strutture
+- **Manovra**: il percorso di un pezzo, come un cavallo che va in b1, d2, f1, g3 (si veda [Manovre](#manovre));
+- **Struttura**: i pedoni della pagina Scacchiera, esattamente o a uno o due pedoni di distanza (si veda [Strutture
   pedonali](#strutture-pedonali)).
 
 Ogni ricerca dà le sue partite e il suo tempo; *Aggiungi al filtro* e *Togli dal filtro* le combinano, *Vedi nella
@@ -2074,7 +2074,7 @@ questa struttura* ne cerca subito i pedoni.
 ### Tornei e file PGN
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->
 
-I tornei del profilo, e il file PGN aperto nella pagina Scacchiera, compaiono sotto *Letti senza copia* dopo i tuoi
+I tornei del profilo, e il file PGN aperto nella pagina Scacchiera, compaiono sotto *Letti senza copia* dopo i suoi
 database: le loro partite si elencano e si cercano come quelle di un database, aggiornate in background quando vengono
 mostrate (le partite che un torneo termina, un file che è cresciuto o cambiato). Non vengono né importati né rimossi.
 
@@ -2093,7 +2093,7 @@ La copia conserva le mosse e le loro varianti, i commenti prima e dopo le mosse 
 l'inglese, poi le altre), i simboli, le case e le frecce colorate, gli orologi e il tempo impiegato, le valutazioni dei
 motori, le medaglie (un tag *Medals*), le posizioni critiche e le cadenze. Domande di allenamento, immagini, suoni e
 video, link web, partite citate, strutture pedonali e percorsi dei pezzi, colori delle varianti e i testi (articoli)
-restano fuori: il rapporto alla fine li conta per tipo. Se lo importi di nuovo (con nuove partite aggiunte in
+restano fuori: il rapporto alla fine li conta per tipo. Se lo importa di nuovo (con nuove partite aggiunte in
 ChessBase nel frattempo), entrano solo le nuove partite. I nomi dei giocatori vengono scritti come li scrive il
 database, «Cognome, Nome».
 
@@ -2106,7 +2106,7 @@ scheda dice prima quante partite contiene il suo indice, cosa entra e cosa resta
 all'incirca; *Importa* (Invio) avvia la copia, *Non ora* (Esc) la lascia stare. I file Scid vengono solo letti, e
 accanto a loro non viene scritto niente.
 
-Un database che arriva in un .zip o in un .7z viene letto dall'archivio così com'è, senza estrarlo prima: trascina
+Un database che arriva in un .zip o in un .7z viene letto dall'archivio così com'è, senza estrarlo prima: trascini
 l'archivio stesso. Le sue partite vengono contate man mano che arrivano. Un .7z viene estratto in memoria prima che le
 sue partite siano lette (fino a 4 GB); uno più grande va prima estratto a mano, poi si trascina uno qualsiasi dei suoi
 file.
@@ -2115,26 +2115,26 @@ La copia conserva le mosse e le loro varianti, i commenti prima e dopo le mosse,
 frecce che Scid disegna a partire dai suoi commenti, che diventano case e frecce colorate (nel colore più vicino tra
 rosso, verde, giallo e blu); gli orologi e le valutazioni dei motori scritti nei commenti vengono letti come in un file
 PGN. I flag di Scid diventano un tag *ScidFlags*, con le loro lettere come le scrive Scid (W per le aperture del Bianco,
-T per la tattica…). Le partite segnate come eliminate restano fuori: il rapporto finale le conta. Se lo importi di
+T per la tattica…). Le partite segnate come eliminate restano fuori: il rapporto finale le conta. Se lo importa di
 nuovo, entrano solo le partite nuove.
 
 ### TWIC
 <!-- en: twic 56b70a1d -->
 
-*Da una fonte…* porta partite da un sito, scaricate solo quando lo chiedi. **TWIC**, The Week in Chess, pubblica ogni
+*Da una fonte…* porta partite da un sito, scaricate solo quando lo chiede. **TWIC**, The Week in Chess, pubblica ogni
 lunedì un numero con le partite della settimana: la sua scheda chiede a theweekinchess.com l'elenco dei numeri e
-mostra gli ultimi, con il loro lunedì, le loro partite e se ciascuno è già nel database scelto. Spunta quelli che
-vuoi, scegli il database (*Un nuovo database, «TWIC»* all'inizio), poi *Scarica e aggiungi*: il PGN di ogni numero
+mostra gli ultimi, con il loro lunedì, le loro partite e se ciascuno è già nel database scelto. Spunti quelli che
+vuole, scelga il database (*Un nuovo database, «TWIC»* all'inizio), poi *Scarica e aggiungi*: il PGN di ogni numero
 viene scaricato, poi importato, uno dopo l'altro, con il database leggibile per tutto il tempo; *Annulla* si ferma
 dopo ciò che è stato aggiunto. Una partita che il database ha già, con gli stessi tag e le stesse mosse, non viene
 aggiunta due volte. Poi un rapporto dà i tornei più forti delle partite aggiunte (secondo l'Elo medio dei loro
-giocatori) e i giocatori con l'Elo più alto; un nome apre le sue partite nella lista. Le partite già presenti da
+giocatori) e i giocatori con l'Elo più alto; un nome apre le partite di quel giocatore nella lista. Le partite già presenti da
 un'altra fonte, per esempio una trasmissione seguita prima, vengono segnalate lì con *Fondile*.
 
-*Ogni lunedì, cerca un nuovo numero* è disattivato finché non lo spunti. Spuntato, RookStudio chiede l'elenco dei
+*Ogni lunedì, cerca un nuovo numero* è disattivato finché non lo spunta. Spuntato, RookStudio chiede l'elenco dei
 numeri mentre è aperto, al massimo quattro volte al giorno; un nuovo numero compare sotto l'elenco dei database, in
 *Fonti seguite*, e nella scheda *I miei database* della pagina Home, con *Aggiungi a «…»*: non viene mai aggiunto
-senza di te. Cosa esce dalla macchina: la richiesta dell'elenco dei numeri, poi dei file PGN dei numeri scelti, nient'altro.
+senza di lei. Cosa esce dalla macchina: la richiesta dell'elenco dei numeri, poi dei file PGN dei numeri scelti, nient'altro.
 TWIC è gratuito per uso personale; niente di esso è distribuito con RookStudio.
 
 ### Mesi di Lichess
@@ -2142,10 +2142,10 @@ TWIC è gratuito per uso personale; niente di esso è distribuito con RookStudio
 
 *Da una fonte… › Trasmissioni Lichess* aggiunge un mese delle trasmissioni ufficiali di Lichess (database.lichess.org,
 CC BY-SA 4.0): la sua scheda chiede la pagina dei file del sito ed elenca gli ultimi mesi con la loro dimensione e le
-loro partite. Scegline uno e il database (*Un nuovo database, «Trasmissioni Lichess»* all'inizio), poi *Scarica e
+loro partite. Ne scelga uno e il database (*Un nuovo database, «Trasmissioni Lichess»* all'inizio), poi *Scarica e
 aggiungi*: il file del mese viene scaricato, con la possibilità di riprendere, poi importato, e un rapporto dà i suoi
 tornei più forti e i giocatori con l'Elo più alto. Una partita che il database ha già non viene aggiunta due volte. Le
-partite conservano la loro fonte, la pagina della trasmissione nel loro tag Site: ciò che ne condividi viene condiviso
+partite conservano la loro fonte, la pagina della trasmissione nel loro tag Site: ciò che ne condivide viene condiviso
 con la stessa licenza. Cosa esce dalla macchina: la richiesta della pagina, poi del file del mese.
 
 *Da una fonte… › Partite Lichess* legge un mese delle partite classificate di Lichess (CC0, circa 95 milioni di
@@ -2159,7 +2159,7 @@ riprende da dove si era fermato, con gli stessi filtri; le partite rilette non v
 ### Un giocatore di chess.com
 <!-- en: a-chesscom-player 39157248 -->
 
-*Da una fonte… › chess.com* aggiunge le partite di un giocatore dall'API pubblica di chess.com, senza account: scrivi
+*Da una fonte… › chess.com* aggiunge le partite di un giocatore dall'API pubblica di chess.com, senza account: scriva
 il suo nome e *Cerca* chiede i mesi in cui ha giocato; *Scarica e aggiungi* chiede le partite di ogni mese, un mese
 alla volta, e le importa nel database scelto (*Un nuovo database, «chess.com · nome»* all'inizio), con lo stesso
 rapporto. Con *Segui* spuntato, il giocatore compare sotto l'elenco dei database, in *Fonti seguite*: *Cerca nuove
@@ -2170,8 +2170,8 @@ suoi mesi, a api.chess.com.
 ### Lumbra's Gigabase
 <!-- en: lumbras-gigabase 19d9d71f -->
 
-*Da una fonte… › Lumbra's Gigabase* spiega come ottenerla: il suo sito ti chiede di accettarne la licenza (CC BY-NC
-4.0) e di dimostrare che non sei un robot, cosa che RookStudio non fa al posto tuo. *Apri il suo sito* lo apre nel tuo
+*Da una fonte… › Lumbra's Gigabase* spiega come ottenerla: il suo sito le chiede di accettarne la licenza (CC BY-NC
+4.0) e di dimostrare che non è un robot, cosa che RookStudio non può fare per lei. *Apri il suo sito* lo apre nel suo
 browser; una volta scaricato il file, *Importa il file scaricato…* lo importa così com'è. Un archivio .7z (LZMA o
 LZMA2) viene letto mentre viene estratto: i suoi file PGN uno dopo l'altro, gli altri file saltati, senza scrivere
 niente sul disco tranne le partite. Qualsiasi .7z di file PGN si può importare, o trascinare sulla pagina, allo stesso
@@ -2202,7 +2202,7 @@ deve avere almeno dieci mosse per essere riconosciuta (venti quando il suo giorn
 indirizzo proprio (quello di Lichess) sono due partite.
 
 Le conta per tipo: le stesse mosse con altre intestazioni; una più corta, una trasmissione interrotta; risultati
-diversi, lasciati a te. *Fondi tutti* (Invio) fonde i primi due tipi: ogni gruppo diventa una sola partita con il più
+diversi, lasciati a lei. *Fondi tutti* (Invio) fonde i primi due tipi: ogni gruppo diventa una sola partita con il più
 completo di ogni campo (un nome per intero al posto di un'iniziale, l'evento più lungo, il turno che dice di più, "9.2"
 al posto di "9", una data che sa di più, i rating, il codice ECO, gli ID FIDE, le mosse più lunghe con i loro commenti,
 gli orologi e le valutazioni, un risultato al posto di nessuno), e le altre partite vengono segnate come eliminate. Un
@@ -2214,7 +2214,7 @@ partite. *Vedi nella lista* mostra i duplicati nella lista delle partite, dove *
 partita.
 
 Alla fine di un'importazione, le partite già presenti da un'altra fonte vengono segnalate nel suo rapporto, con
-*Fondile*: non vengono mai fuse senza un tuo clic. Lo dicono anche i rapporti delle fonti (*Da una fonte…*).
+*Fondile*: non vengono mai fuse senza un suo clic. Lo dicono anche i rapporti delle fonti (*Da una fonte…*).
 
 ### Nomi dei giocatori
 <!-- en: players-names 6b9a8fcb -->
@@ -2243,13 +2243,13 @@ giocatore o ne scrivono il nome per intero; un'altra grafia aspetta questa pagin
 
 La FIDE pubblica la sua lista Elo ogni mese, circa due milioni di giocatori: i loro ID FIDE, nomi, federazioni, titoli,
 rating e anni di nascita. RookStudio non la distribuisce, perché la FIDE non le dà nessuna licenza. *Scarica*, nella
-parte *Nomi dei giocatori*, chiede a ratings.fide.com la sua lista combinata (uno zip di circa 43 MB) e la legge nel tuo
-profilo (circa 90 MB), dove resta, mai inviata da nessuna parte; *Un file già scaricato…* ne legge uno che hai già. Un
+parte *Nomi dei giocatori*, chiede a ratings.fide.com la sua lista combinata (uno zip di circa 43 MB) e la legge nel suo
+profilo (circa 90 MB), dove resta, mai inviata da nessuna parte; *Un file già scaricato…* ne legge uno che ha già. Un
 download interrotto riprende da dove si era fermato (*Riprendi*). Ogni mese successivo, la pagina Home dice che è uscita
-una nuova lista, con *Prendila*: non viene mai presa senza un tuo clic. *Cerca una lista più recente* chiede di nuovo;
-*Rimuovila* toglie la lista dal tuo profilo, e i giocatori uniti restano come sono. Una lista le cui colonne sono
+una nuova lista, con *Prendila*: non viene mai presa senza un suo clic. *Cerca una lista più recente* chiede di nuovo;
+*Rimuovila* toglie la lista dal suo profilo, e i giocatori uniti restano come sono. Una lista le cui colonne sono
 cambiate viene rifiutata, e la lista precedente resta in uso, con *Segnalalo*. Cosa esce dalla macchina: la richiesta
-del file, quando lo scarichi.
+del file, quando lo scarica.
 
 ### Verifica e compattazione
 <!-- en: checking-and-compacting d17eb6df -->
@@ -2285,80 +2285,80 @@ può annullare.
 ## La pagina Aperture
 <!-- en: the-openings-page 296260e5 -->
 
-I tuoi repertori: ciascuno un file PGN del profilo (una partita e le sue varianti, per il Bianco o per il Nero), che la
-pagina Scacchiera apre e modifica come una partita (*Apri il suo file sulla scacchiera*), e che *Stampa…* stampa (vedi
+I suoi repertori: ciascuno un file PGN del profilo (una partita e le sue varianti, per il Bianco o per il Nero), che la
+pagina Scacchiera apre e modifica come una partita (*Apri il suo file sulla scacchiera*), e che *Stampa…* stampa (si veda
 [Esportare e stampare](#esportare-e-stampare)). Uno è attivo: la stella della
 scheda Albero vi aggiunge la mossa mostrata, o la toglie, qualunque sia il lato al tratto; la prima stella crea un
 repertorio quando non ce n'è nessuno. *Nuovo repertorio* ne crea uno dal suo nome e dal suo lato.
 
-La **copertura** del repertorio attivo si misura sui tuoi database il cui albero delle aperture è costruito (*Misurata
+La **copertura** del repertorio attivo si misura sui suoi database il cui albero delle aperture è costruito (*Misurata
 su*: un chip per ciascuno, un clic lo toglie o lo rimette), in background: la quota delle partite lungo il repertorio
 che trovano una risposta fino alla fine delle sue linee, o fino alla mossa 10 o 15. Seguono le sue **lacune**, le più
-frequenti per prime: una mossa dell'avversario giocata abbastanza spesso senza una tua risposta, o una linea che finisce
-su una mossa dell'avversario. Un clic mostra la posizione, con l'albero accanto; il tasto destro propone anche il suo
-rapporto sull'apertura (vedi [Il rapporto sull'apertura](#il-rapporto-sullapertura)).
+frequenti per prime: una mossa dell'avversario giocata abbastanza spesso senza una risposta del repertorio, o una linea
+che finisce su una mossa dell'avversario. Un clic mostra la posizione, con l'albero accanto; il tasto destro propone anche
+il suo rapporto sull'apertura (si veda [Il rapporto sull'apertura](#il-rapporto-sullapertura)).
 
 ### Allenare un repertorio
 <!-- en: training-a-repertoire 6b0acafe -->
 
-Ogni posizione di un repertorio in cui tocca a te, e in cui il repertorio ha la tua mossa, è una posizione da allenare.
-RookStudio te le chiede ancora e ancora, a intervalli sempre più lunghi ogni volta che le sai, con FSRS, la
-ripetizione dilazionata usata da Anki: una posizione a cui rispondi giusto ritorna dopo qualche giorno, poi dopo
-settimane; una che sbagli ritorna più avanti nella sessione, poi il giorno dopo.
+Ogni posizione di un repertorio in cui tocca a lei, e in cui il repertorio ha la sua mossa, è una posizione da allenare.
+RookStudio gliele chiede ancora e ancora, a intervalli sempre più lunghi ogni volta che le sa, con FSRS, la
+ripetizione dilazionata usata da Anki: una posizione a cui risponde giusto ritorna dopo qualche giorno, poi dopo
+settimane; una che sbaglia ritorna più avanti nella sessione, poi il giorno dopo.
 
 La scheda **Allenamento** della pagina Aperture conta le posizioni da ripassare oggi, le nuove di oggi e quelle che
-sai, da ripassare più avanti. *Inizia · N posizioni* (Invio) chiede le posizioni da ripassare, poi le nuove di oggi;
-*Solo le nuove* chiede soltanto quelle nuove. Le nuove posizioni arrivano nell'ordine in cui i tuoi database le incontrano più spesso,
-prima le più giocate, al massimo 20 al giorno (il pulsante accanto, *20 al giorno*, cambia il limite). Sotto: ciò che
-torna domani, entro tre giorni ed entro una settimana.
+sa, da ripassare più avanti. *Inizia · N posizioni* (Invio) chiede le posizioni da ripassare, poi le nuove di oggi;
+*Solo le nuove* chiede soltanto quelle nuove. Le nuove posizioni arrivano nell'ordine in cui i suoi database le incontrano
+più spesso, prima le più giocate, al massimo 20 al giorno (il pulsante accanto, *20 al giorno*, cambia il limite). Sotto:
+ciò che torna domani, entro tre giorni ed entro una settimana.
 
 Una sessione occupa la pagina Scacchiera, la cui colonna diventa quella dell'allenamento; la partita che era sulla
-scacchiera aspetta tra le partite recenti e torna dopo. RookStudio gioca le mosse del tuo avversario lungo il
-repertorio fino a ogni posizione, per prime le mosse che i tuoi database giocano di più dove il repertorio ne ha più di
-una. Gioca la tua mossa sulla scacchiera, o digitala (le sue lettere, poi Invio). Durante la domanda, l'albero, i
-motori e le tue note sono nascosti; tornano con la risposta.
+scacchiera aspetta tra le partite recenti e torna dopo. RookStudio gioca le mosse del suo avversario lungo il
+repertorio fino a ogni posizione, per prime le mosse che i suoi database giocano di più dove il repertorio ne ha più di
+una. Giochi la sua mossa sulla scacchiera, o la digiti (le sue lettere, poi Invio). Durante la domanda, l'albero, i
+motori e le sue note sono nascosti; tornano con la risposta.
 
 - **Alt+H**: un suggerimento, la casa del pezzo da giocare in blu (H da sola inizia una mossa del pedone h).
 - **Spazio**: «Non lo so», e la mossa viene mostrata.
-- **Esc**: ferma. Ciò a cui hai risposto viene conservato; la sessione successiva prosegue con ciò che resta da
+- **Esc**: ferma. Ciò a cui ha risposto viene conservato; la sessione successiva prosegue con ciò che resta da
   ripassare.
 
 Ogni risposta viene valutata da sola, senza pulsanti da premere: giusta al primo tentativo, *buona*; giusta dopo un
 suggerimento o dopo più di 20 secondi, *difficile*; sbagliata, o «Non lo so», *di nuovo*. Una risposta giusta mostra il
 commento del repertorio sulla mossa e quando la posizione ritornerà; la successiva arriva con Invio, o da sola dopo un
-secondo (il *…* accanto lo cambia, e il mouse sulla risposta la trattiene). Una sbagliata mostra la mossa del tuo
+secondo (il *…* accanto lo cambia, e il mouse sulla risposta la trattiene). Una sbagliata mostra la mossa del suo
 repertorio sulle sue case, in verde: *Riprova* (Invio) la chiede di nuovo; *Vedi l'albero qui* mostra la posizione con
-la scheda Albero; *Aggiungi … al repertorio* fa della mossa che hai giocato una seconda risposta accettata lì (Ctrl+Z
+la scheda Albero; *Aggiungi … al repertorio* fa della mossa che ha giocato una seconda risposta accettata lì (Ctrl+Z
 la toglie).
 
-Alla fine: i conteggi, le mosse che hai sbagliato (un clic mostra la posizione, con la mossa del tuo repertorio) e
+Alla fine: i conteggi, le mosse che ha sbagliato (un clic mostra la posizione, con la mossa del suo repertorio) e
 *Ripassa ora le … posizioni sbagliate*.
 
 I ripassi vengono conservati nel profilo accanto al repertorio (`Najdorf.training.json`, e `Najdorf.reviews.jsonl`,
 una riga per risposta): il suo PGN non cambia. Una mossa cambiata nel repertorio rende di nuovo nuova la sua posizione.
-Niente esce dalla macchina. Le posizioni da ripassare contano nel ripasso del giorno insieme agli altri tipi (vedi [Il
-ripasso del giorno](#il-ripasso-del-giorno)); anche Ctrl+K *Allena il repertorio*. Mentre una delle tue partite si gioca
-in diretta su Lichess, l'allenamento aspetta; le posizioni sulla linea di una delle tue partite per corrispondenza sono
+Niente esce dalla macchina. Le posizioni da ripassare contano nel ripasso del giorno insieme agli altri tipi (si veda [Il
+ripasso del giorno](#il-ripasso-del-giorno)); anche Ctrl+K *Allena il repertorio*. Mentre una delle sue partite si gioca
+in diretta su Lichess, l'allenamento aspetta; le posizioni sulla linea di una delle sue partite per corrispondenza sono
 escluse finché non finisce.
 
 ### Studi di teoria
 <!-- en: theory-studies 8ba97ca4 -->
 
-La parte **Teoria** della pagina Aperture (accanto a *Repertori*, nella riga del suo titolo) contiene i tuoi studi di
-teoria: file PGN annotati, le tue analisi o un libro in PGN, e studi Lichess. Le loro note compaiono nella scheda
+La parte **Teoria** della pagina Aperture (accanto a *Repertori*, nella riga del suo titolo) contiene i suoi studi di
+teoria: file PGN annotati, le sue analisi o un libro in PGN, e studi Lichess. Le loro note compaiono nella scheda
 Albero della pagina Scacchiera, in ogni posizione che commentano, qualunque sia l'ordine di mosse che vi porta.
 
 *Aggiungi un PGN…*, o un PGN trascinato sulla pagina, aggiunge un file: RookStudio lo legge dov'è, in background, e lo
 rilegge da solo quando cambia sul disco. La teoria non vi scrive mai, e niente esce dalla macchina. *Da uno studio
-Lichess…* aggiunge uno dei tuoi studi Lichess letti su questa macchina (vedi [I tuoi studi
-Lichess](#i-tuoi-studi-lichess)): viene letta la sua copia nel tuo profilo, e riletta con lo studio.
+Lichess…* aggiunge uno dei suoi studi Lichess letti su questa macchina (si veda [I suoi studi
+Lichess](#i-suoi-studi-lichess)): viene letta la sua copia nel suo profilo, e riletta con lo studio.
 
 Cosa diventa una nota: ogni posizione annotata del file, varianti comprese, con i commenti prima e dopo la mossa, i
 suoi simboli (!, ?!, ±…), una valutazione scritta (`[%eval]`), e le sue frecce e case; il commento di una partita prima
-della sua prima mossa è una nota sul suo inizio. I commenti dell'assistente non lo sono (vedi [I commenti
+della sua prima mossa è una nota sul suo inizio. I commenti dell'assistente non lo sono (si veda [I commenti
 dell'assistente](#i-commenti-dellassistente)): riguardano la mossa di una partita, e l'assistente commenta qualsiasi
-posizione su richiesta. I commenti dei tuoi repertori compaiono allo stesso modo, sotto i loro nomi (*Anche i commenti
-dei tuoi repertori*, sotto l'elenco).
+posizione su richiesta. I commenti dei suoi repertori compaiono allo stesso modo, sotto i loro nomi (*Anche i commenti
+dei suoi repertori*, sotto l'elenco).
 
 Ogni studio mostra i suoi numeri: le posizioni annotate, i commenti, i simboli e le valutazioni. *Mostra le sue note
 nell'albero* (attivo all'inizio) le nasconde, o le mostra di nuovo. *Aprilo sulla Scacchiera* (Invio, o un doppio clic
@@ -2366,13 +2366,13 @@ nell'elenco) vi apre le sue partite come copia: Ctrl+S salva una partita altrove
 autore. *Toglilo dalla teoria* (Canc) lascia il file dov'è, e *Annulla* lo rimette. Un file spostato altrove lo dice,
 con *Trovalo…*.
 
-Nella **scheda Albero**, la colonna *Teoria* segna le mosse che i tuoi studi commentano: i loro simboli, e quante note
-dicono più di un simbolo. Sotto le mosse, **Cosa dicono i tuoi studi** elenca le note della posizione mostrata: la
+Nella **scheda Albero**, la colonna *Teoria* segna le mosse che i suoi studi commentano: i loro simboli, e quante note
+dicono più di un simbolo. Sotto le mosse, **Cosa dicono i suoi studi** elenca le note della posizione mostrata: la
 fonte di ciascuna, dove si trova (*dopo 7.f4*, *su 7…Qb6*, o *trovata per trasposizione* con le sue mosse quando
 raggiungono la posizione in un altro ordine), il suo testo, e la sua linea, che un clic apre sulla Scacchiera alla sua
 mossa. Il mouse su una nota su una mossa mostra la mossa come freccia dell'albero; su una nota sulla posizione, le sue
 frecce e case sulla scacchiera. Nella scheda **Notazione**, *Teoria · 3* sopra le mosse dice quante note ha la
-posizione, e porta alla scheda Albero (Alt+3). Mentre una delle tue partite si gioca in diretta su Lichess, le note
+posizione, e porta alla scheda Albero (Alt+3). Mentre una delle sue partite si gioca in diretta su Lichess, le note
 sono nascoste insieme all'albero.
 
 ## Progetti di analisi
@@ -2443,29 +2443,29 @@ e nessuno mostra il suo albero.
 <!-- en: the-training-page 843dc935 -->
 
 La pagina **Allenamento** raccoglie ciò che torna oggi, poi gli esercizi per tipo. Si trova nella barra laterale tra le
-Aperture e Lichess, nelle viste *Studio* e *Tutto*. Una vista che hai creato prima non cambia da sola: la pagina Home
+Aperture e Lichess, nelle viste *Studio* e *Tutto*. Una vista che ha creato prima non cambia da sola: la pagina Home
 propone una volta di aggiungere la pagina alla vista mostrata (*Aggiungila a …*, o *Non ora*), e nel frattempo Ctrl+K
 *Allenamento* porta lì.
 
 Il suo titolo ha sette parti: **Oggi** (il ripasso del giorno, i tipi di esercizi, i problemi da avviare), **Problemi**
-(la stessa scelta di problemi, il database di Lichess conservato sul tuo disco, i tuoi risultati per tema),
-**Collezioni** (i tuoi esercizi, vedi [Collezioni di esercizi](#collezioni-di-esercizi)), **I miei errori** (vedi [I
-tuoi errori come esercizi](#i-tuoi-errori-come-esercizi)), **Indovina le mosse** (vedi [Indovinare le
-mosse](#indovinare-le-mosse)), **Finali** (vedi [Finali contro le tablebase](#finali-contro-le-tablebase) e
-[Matti](#matti)) e **Visione** (vedi [Visione della scacchiera](#visione-della-scacchiera)). Una scheda per ogni tipo di
-esercizio porta alla sua parte. Tutto funziona offline; ciò che va a Lichess viene indicato dove lo scegli.
+(la stessa scelta di problemi, il database di Lichess conservato sul suo disco, i suoi risultati per tema),
+**Collezioni** (i suoi esercizi, si veda [Collezioni di esercizi](#collezioni-di-esercizi)), **I miei errori** (si veda [I
+suoi errori come esercizi](#i-suoi-errori-come-esercizi)), **Indovina le mosse** (si veda [Indovinare le
+mosse](#indovinare-le-mosse)), **Finali** (si veda [Finali contro le tablebase](#finali-contro-le-tablebase) e
+[Matti](#matti)) e **Visione** (si veda [Visione della scacchiera](#visione-della-scacchiera)). Una scheda per ogni tipo di
+esercizio porta alla sua parte. Tutto funziona offline; ciò che va a Lichess viene indicato dove lo sceglie.
 
 ### Il ripasso del giorno
 <!-- en: the-days-review b7049c16 -->
 
 *Da ripassare oggi* conta ciò che ogni tipo di allenamento ha da ripassare oggi, ciascuno con la sua ripetizione
-dilazionata (FSRS), in un'unica coda: gli errori delle tue partite (vedi [I tuoi errori come
-esercizi](#i-tuoi-errori-come-esercizi)), le posizioni dei tuoi repertori (il loro allenamento resta nella pagina
-Aperture, vedi [Allenare un repertorio](#allenare-un-repertorio)), i problemi e i finali che hai sbagliato. *Ripassa
-tutto* (Invio) li propone uno dopo l'altro nella pagina Scacchiera: i tuoi errori da ripassare, le posizioni da
+dilazionata (FSRS), in un'unica coda: gli errori delle sue partite (si veda [I suoi errori come
+esercizi](#i-suoi-errori-come-esercizi)), le posizioni dei suoi repertori (il loro allenamento resta nella pagina
+Aperture, si veda [Allenare un repertorio](#allenare-un-repertorio)), i problemi e i finali che ha sbagliato. *Ripassa
+tutto* (Invio) li propone uno dopo l'altro nella pagina Scacchiera: i suoi errori da ripassare, le posizioni da
 ripassare di ogni repertorio, i problemi da ripassare, poi i finali. Alla fine di ciascuno, *Avanti: …* (Invio)
-prosegue, *Torna alla pagina Allenamento* (Esc) si ferma lì; ciò a cui hai risposto viene conservato. Accanto al
-pulsante, il tempo che dovrebbe servire, secondo il ritmo delle tue risposte; sotto, ciò che torna domani ed entro tre
+prosegue, *Torna alla pagina Allenamento* (Esc) si ferma lì; ciò a cui ha risposto viene conservato. Accanto al
+pulsante, il tempo che dovrebbe servire, secondo il ritmo delle sue risposte; sotto, ciò che torna domani ed entro tre
 giorni. Quando errori o problemi sono da ripassare insieme ad altri tipi, *Solo i miei errori* e *Solo i problemi* li
 ripassano da soli.
 
@@ -2476,81 +2476,81 @@ lo stesso fa Ctrl+K *Ripassa tutto*.
 <!-- en: puzzles fe4c2540 -->
 
 Lichess pubblica ogni mese i suoi problemi come database (database.lichess.org, CC0): 6.193.530 problemi a novembre
-2026, ciascuno con il suo rating, i suoi temi e, prima della mossa 20, la sua apertura. RookStudio lo conserva sul tuo
-disco e ti dà problemi da esso senza rete.
+2026, ciascuno con il suo rating, i suoi temi e, prima della mossa 20, la sua apertura. RookStudio lo conserva sul suo
+disco e le dà problemi da esso senza rete.
 
 **Il database.** *Scarica* scarica il file (circa 295 MB) e lo legge mentre arriva in un archivio di circa 293 MB nel
 profilo; il file stesso non viene conservato. Un download interrotto (*Annulla*, la rete, il programma chiuso) riprende
 da dove si era fermato: *Continua*, o *Ricomincia*. *Un file già scaricato…* legge invece `lichess_db_puzzle.csv.zst`
-dal tuo disco. Una volta lì: *Aggiorna* chiede a database.lichess.org la data del suo file e legge un file più recente
-mentre i problemi conservati continuano a rispondere; *Rimuovi i problemi* libera il disco (il tuo rating, i tuoi
-risultati e i tuoi problemi da ripassare restano, conservati a parte). Dalla macchina non esce nient'altro che la
+dal suo disco. Una volta lì: *Aggiorna* chiede a database.lichess.org la data del suo file e legge un file più recente
+mentre i problemi conservati continuano a rispondere; *Rimuovi i problemi* libera il disco (il suo rating, i suoi
+risultati e i suoi problemi da ripassare restano, conservati a parte). Dalla macchina non esce nient'altro che la
 richiesta del file.
 
-**La scelta.** *Offline* (il database) o *Online* (il tuo account Lichess, vedi [Problemi di Lichess
-online](#problemi-di-lichess-online)); un tema tra i primi proposti, ciascuno con quanto spesso lo risolvi al primo
-tentativo, o tra *Tutti i temi…*, che elenca ogni tema e ogni apertura con i suoi problemi (digita qualche lettera per
-trovarne uno); e una difficoltà, uno dei cinque livelli di Lichess: *Molto facile* (600 punti sotto il tuo rating), *Più
-facile* (300 sotto), *Il tuo rating*, *Più difficile* (300 sopra), *Molto difficile* (600 sopra). *Inizia · 20 problemi*
-(Invio) avvia una serie vicina al rating scelto, mai un problema che hai già visto; Ctrl+K ha *Problemi: Forchetta* e
+**La scelta.** *Offline* (il database) o *Online* (il suo account Lichess, si veda [Problemi di Lichess
+online](#problemi-di-lichess-online)); un tema tra i primi proposti, ciascuno con quanto spesso lo risolve al primo
+tentativo, o tra *Tutti i temi…*, che elenca ogni tema e ogni apertura con i suoi problemi (digiti qualche lettera per
+trovarne uno); e una difficoltà, uno dei cinque livelli di Lichess: *Molto facile* (600 punti sotto il suo rating), *Più
+facile* (300 sotto), *Il suo rating*, *Più difficile* (300 sopra), *Molto difficile* (600 sopra). *Inizia · 20 problemi*
+(Invio) avvia una serie vicina al rating scelto, mai un problema che ha già visto; Ctrl+K ha *Problemi: Forchetta* e
 gli altri temi, che avviano subito una serie. La scelta viene conservata per la volta successiva. *Come* dà una serie,
-una corsa (vedi [Corse](#corse)) o i cicli Woodpecker (vedi [Woodpecker](#woodpecker)); *Da dove* *Una collezione*
-prende i tuoi esercizi (vedi [Collezioni di esercizi](#collezioni-di-esercizi)).
+una corsa (si veda [Corse](#corse)) o i cicli Woodpecker (si veda [Woodpecker](#woodpecker)); *Da dove* *Una collezione*
+prende i suoi esercizi (si veda [Collezioni di esercizi](#collezioni-di-esercizi)).
 
-**Una fascia di rating.** Offline, *Fascia…* ti fa scegliere tu stesso il rating dei problemi, qualunque sia il tuo: da
+**Una fascia di rating.** Offline, *Fascia…* le fa scegliere direttamente il rating dei problemi, qualunque sia il suo: da
 1400 a 1600, per esempio. Il suo cursore va da 400 (e meno) a 3000 (e più) a passi di 50 punti; dietro, i problemi del
-tema scelto per rating, il tuo rating tratteggiato. Trascina un estremo, oppure dagli il focus (Tab, o un clic) e
-spostalo con ←/→ (50 punti) o Pag↑/Pag↓ (200); Invio o un doppio clic permette di digitarlo esattamente. La riga sotto
-dice quanti problemi della fascia non hai mai visto. Una serie li prende a caso da tutta la fascia e mai fuori: quando
-ne contiene meno di 20, la serie è più corta, e la riga lo dice prima che cominci. Questi problemi contano per il tuo
+tema scelto per rating, il suo rating tratteggiato. Trascini un estremo, oppure gli dia il focus (Tab, o un clic) e
+lo sposti con ←/→ (50 punti) o Pag↑/Pag↓ (200); Invio o un doppio clic permette di digitarlo esattamente. La riga sotto
+dice quanti problemi della fascia non ha mai visto. Una serie li prende a caso da tutta la fascia e mai fuori: quando
+ne contiene meno di 20, la serie è più corta, e la riga lo dice prima che cominci. Questi problemi contano per il suo
 rating come gli altri. In Ctrl+K, una fascia digitata dopo il tema avvia subito una serie: «problemi forchetta
 1400-1600», «problemi 1800-2000». Online, Lichess conosce solo i suoi cinque livelli: una fascia scelta offline lì
-chiede *Il tuo rating*, e resta per i problemi offline.
+chiede *Il suo rating*, e resta per i problemi offline.
 
 **Una serie** occupa la pagina Scacchiera, la cui colonna diventa quella del problema, come fa l'allenamento dei
 repertori; la partita sulla scacchiera aspetta tra le partite recenti e torna dopo. La scacchiera mostra la posizione
-dal tuo lato, con la mossa dell'avversario appena giocata in verde chiaro. Gioca la tua mossa sulla scacchiera, o
-digitala (le sue lettere, poi Invio); RookStudio gioca le risposte dell'avversario, il resto della soluzione. Durante
-la domanda il motore, l'albero e le tue note sono nascosti, e così i temi del problema.
+dal suo lato, con la mossa dell'avversario appena giocata in verde chiaro. Giochi la sua mossa sulla scacchiera, o
+la digiti (le sue lettere, poi Invio); RookStudio gioca le risposte dell'avversario, il resto della soluzione. Durante
+la domanda il motore, l'albero e le sue note sono nascosti, e così i temi del problema.
 
 - **Alt+H**: un suggerimento, la casa del pezzo da giocare in blu; il problema conta allora come sbagliato.
 - **Spazio**: «Non lo so»; viene mostrata la soluzione e il problema conta come sbagliato.
-- **Esc**: ferma; ciò a cui hai risposto viene conservato.
+- **Esc**: ferma; ciò a cui ha risposto viene conservato.
 
-Giusto: la soluzione in mosse, la variazione del tuo rating e i temi del problema; *Avanti* arriva con Invio, o da solo
+Giusto: la soluzione in mosse, la variazione del suo rating e i temi del problema; *Avanti* arriva con Invio, o da solo
 dopo un secondo (l'impostazione dell'allenamento dei repertori); *Analizza qui* (Alt+A) avvia il motore sulla
 posizione; *La partita su lichess.org* apre la partita da cui viene il problema. Qualsiasi mossa che dà matto è giusta,
-come su Lichess. Sbagliato: la tua mossa in arancione e la prima mossa della soluzione come freccia verde; *Riprova*
+come su Lichess. Sbagliato: la sua mossa in arancione e la prima mossa della soluzione come freccia verde; *Riprova*
 (Invio) la fa rigiocare, senza contare di nuovo; *La soluzione mossa per mossa* (→) la gioca una mossa alla volta;
 *Avanti* prosegue.
 
-Alla fine: i problemi risolti al primo tentativo, quanti ne hai sbagliati, la variazione del tuo rating, e l'elenco di
+Alla fine: i problemi risolti al primo tentativo, quanti ne ha sbagliati, la variazione del suo rating, e l'elenco di
 quelli sbagliati (un clic mostra la posizione con la soluzione); *Ripassa ora i 3* (tanti quanti gli sbagliati) li
 ripropone senza contare, *Torna alla pagina Allenamento* esce.
 
-**Il tuo rating** è proprio di RookStudio, calcolato con Glicko-2 come Lichess calcola i rating dei suoi problemi: un
-problema risolto al primo tentativo, senza suggerimenti, è vinto contro il rating del problema. Parte dal tuo rating dei
-problemi di Lichess quando il tuo account è collegato, altrimenti da 1500, e si muove in fretta finché è nuovo; i
-risultati dei problemi offline non possono tornare a Lichess. *I tuoi problemi*, l'ultima scheda della parte Problemi,
-dice come te la cavi in un periodo (vedi [I tuoi problemi](#i-tuoi-problemi)).
+**Il suo rating** è proprio di RookStudio, calcolato con Glicko-2 come Lichess calcola i rating dei suoi problemi: un
+problema risolto al primo tentativo, senza suggerimenti, è vinto contro il rating del problema. Parte dal suo rating dei
+problemi di Lichess quando il suo account è collegato, altrimenti da 1500, e si muove in fretta finché è nuovo; i
+risultati dei problemi offline non possono tornare a Lichess. *I suoi problemi*, l'ultima scheda della parte Problemi,
+dice come se la cava in un periodo (si veda [I suoi problemi](#i-suoi-problemi)).
 
-Un problema che sbagli diventa una scheda del ripasso del giorno: torna domani, poi a intervalli sempre più lunghi ogni
-volta che lo risolvi; sbagliato di nuovo, più avanti nella stessa serie, poi il giorno dopo. Tutto viene conservato
+Un problema che sbaglia diventa una scheda del ripasso del giorno: torna domani, poi a intervalli sempre più lunghi ogni
+volta che lo risolve; sbagliato di nuovo, più avanti nella stessa serie, poi il giorno dopo. Tutto viene conservato
 nella cartella `puzzles` del profilo (`rating.json`, `results.jsonl` una riga per problema, `review.json`), il database
 in `lichess-puzzles`.
 
 ### Problemi di Lichess online
 <!-- en: lichess-puzzles-online 51fd9d60 -->
 
-*Online* dà problemi dal tuo account Lichess: problemi che non hai mai visto, al tuo rating Lichess, i cui risultati
-tornano a Lichess. Richiede il tuo account collegato (vedi [Collegare il tuo account](#collegare-il-tuo-account)); la
+*Online* dà problemi dal suo account Lichess: problemi che non ha mai visto, al suo rating Lichess, i cui risultati
+tornano a Lichess. Richiede il suo account collegato (si veda [Collegare il suo account](#collegare-il-suo-account)); la
 prima volta, Lichess chiede due permessi in più, *puzzle:read* e *puzzle:write*: *Autorizza su Lichess…* apre la sua
-pagina, nel frattempo il tuo account resta collegato, e il token che sostituisce viene revocato.
+pagina, nel frattempo il suo account resta collegato, e il token che sostituisce viene revocato.
 
 *Chiedi un lotto · 50 problemi* chiede a Lichess cinquanta problemi del tema e della difficoltà scelti. Il lotto viene
-conservato sul tuo disco: si risolve anche offline, in quante serie vuoi (*Riprendi · ne restano N*). *Classificata* o
+conservato sul suo disco: si risolve anche offline, in quante serie vuole (*Riprendi · ne restano N*). *Classificata* o
 *Non classificata, per provare* viene inviato con ogni risposta. Alla fine del lotto, le sue risposte vanno a Lichess
-con una sola richiesta, che porta il lotto successivo; il tuo rating Lichess si muove allora, e la pagina dice quando
+con una sola richiesta, che porta il lotto successivo; il suo rating Lichess si muove allora, e la pagina dice quando
 sono state accettate le ultime risposte. Lichess chiede ai programmi di non scaricare la sua raccolta tramite queste
 richieste: per questo c'è il database.
 
@@ -2560,34 +2560,34 @@ un minuto dopo; il token rifiutato, inviate una volta collegato di nuovo l'accou
 esce dalla macchina: il lotto richiesto (il suo tema o la sua apertura, la sua difficoltà), poi l'id di ogni problema
 con giusto o sbagliato, classificato o no.
 
-### I tuoi problemi
+### I suoi problemi
 <!-- en: your-puzzles ccf626dc -->
 
-L'ultima scheda della parte Problemi dice come te la cavi con i problemi, dalle tue risposte conservate nel profilo,
-calcolato sul tuo computer: nulla ne esce.
+L'ultima scheda della parte Problemi dice come se la cava con i problemi, dalle sue risposte conservate nel profilo,
+calcolato sul suo computer: nulla ne esce.
 
 - **Il periodo**: *Oggi* (dalle 4 del mattino, quando comincia la giornata di allenamento), *7 giorni*, *30 giorni*, *90
-  giorni* o *Tutto*; prima 30 giorni, e la tua scelta resta.
+  giorni* o *Tutto*; prima 30 giorni, e la sua scelta resta.
 - **I numeri**: i problemi giocati; la parte giusta al primo tentativo; la performance, il rating al quale quelle
-  risposte erano attese contro i rating dei problemi, come la performance di un torneo, detta rispetto al tuo rating
-  (nessuna sotto i 5 problemi; tutto giusto o tutto sbagliato, 400 sopra il più difficile o sotto il più facile); il tuo
+  risposte erano attese contro i rating dei problemi, come la performance di un torneo, detta rispetto al suo rating
+  (nessuna sotto i 5 problemi; tutto giusto o tutto sbagliato, 400 sopra il più difficile o sotto il più facile); il suo
   rating, la sua variazione e la sua curva nel periodo; i problemi del ripasso del giorno, che un clic apre.
-- **Da allenare, punti di forza**: i temi con 5 problemi o più nel periodo, classificati per performance. Sotto il tuo
-  rating, il più basso prima, sono da allenare; sopra, il più alto prima, sono i tuoi punti di forza; cinque per parte.
-  Ogni barra va dal tuo rating, la linea di mezzo, alla performance del tema, 300 punti alle estremità. I temi che
+- **Da allenare, punti di forza**: i temi con 5 problemi o più nel periodo, classificati per performance. Sotto il suo
+  rating, il più basso prima, sono da allenare; sopra, il più alto prima, sono i suoi punti di forza; cinque per parte.
+  Ogni barra va dal suo rating, la linea di mezzo, alla performance del tema, 300 punti alle estremità. I temi che
   dicono la lunghezza di un problema, la sua valutazione o la sua origine (*Problema breve*, *Schiacciante*, *Partite di
-  maestri*…) non sono classificati. Un clic su un tema lo sceglie nel blocco sopra per la tua prossima serie, con la sua
+  maestri*…) non sono classificati. Un clic su un tema lo sceglie nel blocco sopra per la sua prossima serie, con la sua
   difficoltà e il suo modo; Invio la avvia. *Per apertura* classifica allo stesso modo le famiglie di aperture; un
   problema preso dopo la 20ª mossa non ne ha.
 - **Tutti i temi**: ogni tema del periodo in una tabella, ordinata con un clic su una colonna; in grigio, quelli con
   meno di 5 problemi.
-- **I problemi del periodo**: i più recenti prima, *Solo sbagliati* se vuoi, 50 alla volta. Un clic su uno mostra la sua
-  posizione, la tua mossa in arancione quando l'hai sbagliato, la soluzione in verde. *Rigiocalo, senza contare* (Invio
-  sulla riga mostrata) lo ripropone sulla Scacchiera, senza toccare il tuo rating né questi numeri; *Analizza qui* lo
+- **I problemi del periodo**: i più recenti prima, *Solo sbagliati* se vuole, 50 alla volta. Un clic su uno mostra la sua
+  posizione, la sua mossa in arancione quando l'ha sbagliato, la soluzione in verde. *Rigiocalo, senza contare* (Invio
+  sulla riga mostrata) lo ripropone sulla Scacchiera, senza toccare il suo rating né questi numeri; *Analizza qui* lo
   apre sulla Scacchiera con il motore; *La partita su lichess.org* apre la partita da cui viene.
 
 Cosa conta: i problemi di una serie offline e dei lotti Lichess risolti qui, giusti al primo tentativo senza
-suggerimenti, come li conta il tuo rating. Il ripasso del giorno ripropone problemi già visti, e le corse, i cicli
+suggerimenti, come li conta il suo rating. Il ripasso del giorno ripropone problemi già visti, e le corse, i cicli
 Woodpecker e le collezioni hanno numeri propri: nessuno di loro è in questa scheda.
 
 Ogni risposta ora conserva il suo problema (la posizione, le mosse, l'apertura). Quelle conservate prima, che non lo
@@ -2595,14 +2595,14 @@ hanno, ritrovano il loro una volta nel database, in background, quando la scheda
 lista dei problemi del periodo): una riga lo dice man mano, *Annulla* la ferma. Senza il database sul disco restano
 senza apertura né posizione. Quanto trovato è conservato nel file `puzzles/past.json` del profilo.
 
-*La tua dashboard su lichess.org*, quando il tuo account è collegato, apre la pagina di Lichess nel tuo browser, per i
-problemi risolti là; RookStudio non invia nulla. In Ctrl+K, *Problemi: i tuoi numeri* mostra la scheda, e *Problemi: il
-tuo tema più debole* avvia una serie del tema più lontano sotto il tuo rating.
+*La sua dashboard su lichess.org*, quando il suo account è collegato, apre la pagina di Lichess nel suo browser, per i
+problemi risolti là; RookStudio non invia nulla. In Ctrl+K, *Problemi: i suoi numeri* mostra la scheda, e *Problemi: il
+suo tema più debole* avvia una serie del tema più lontano sotto il suo rating.
 
 ### Corse
 <!-- en: races 5ed5a248 -->
 
-*Come* nella parte Problemi dà tre corse oltre a *Una serie*, sul database offline o su una collezione. Il tuo rating
+*Come* nella parte Problemi dà tre corse oltre a *Una serie*, sul database offline o su una collezione. Il suo rating
 resta com'è: la velocità non è forza.
 
 - **Contro il tempo**: 3 o 5 minuti; cinque giusti di fila aggiungono 5 secondi, un errore ne toglie 10 e arriva il
@@ -2611,10 +2611,10 @@ resta com'è: la velocità non è forza.
 - **Tre errori**: il terzo errore la chiude, senza orologio o con 3 o 5 minuti. Altrove, la modalità Survival di Puzzle
   Rush.
 
-I problemi diventano più difficili uno dopo l'altro: il primo 400 punti sotto il tuo rating, poi 30 in più ciascuno, mai
+I problemi diventano più difficili uno dopo l'altro: il primo 400 punti sotto il suo rating, poi 30 in più ciascuno, mai
 due volte lo stesso in una corsa, quelli dell'ultimo mese per ultimi. Una corsa si svolge nella pagina Scacchiera: il
-problema successivo arriva subito, senza suggerimenti né *Non lo so*, e il motore, l'albero e le tue note tacciono fino
-alla fine; Esc due volte la ferma (dopo il primo l'orologio continua). Alla fine: il tuo punteggio rispetto al record
+problema successivo arriva subito, senza suggerimenti né *Non lo so*, e il motore, l'albero e le sue note tacciono fino
+alla fine; Esc due volte la ferma (dopo il primo l'orologio continua). Alla fine: il suo punteggio rispetto al record
 della modalità, della cadenza e del tema (con quelli di oggi e di questa settimana accanto), i problemi sbagliati, il
 più difficile risolto, il tempo per problema, e tutti i problemi in ordine (un clic mostra la posizione e la soluzione);
 *Un'altra* (Invio), *Ripassa ora i 4*, *Torna alla pagina Allenamento*. Un problema sbagliato va al ripasso del giorno;
@@ -2624,7 +2624,7 @@ conservate nel file `puzzles/races.jsonl` del profilo.
 ### Collezioni di esercizi
 <!-- en: collections-of-exercises a77c875d -->
 
-La parte **Collezioni** conserva i tuoi esercizi. *Importa esercizi…* (Ctrl+O, un file trascinato sulla pagina
+La parte **Collezioni** conserva i suoi esercizi. *Importa esercizi…* (Ctrl+O, un file trascinato sulla pagina
 Allenamento, o Ctrl+K *Importa esercizi…*) legge un file in background, con *Annulla*:
 
 - EPD: la posizione, e bm (la mossa da trovare, o più d'una) o am (la mossa da evitare); id e c0 danno il nome e il
@@ -2634,7 +2634,7 @@ Allenamento, o Ctrl+K *Importa esercizi…*) legge un file in background, con *A
 - una lista di FEN (.txt, uno per riga): nessuna soluzione, giudica il motore.
 
 Prima di conservare qualcosa, dice cosa ha letto e le righe che ha escluso, con il loro numero e il motivo (un bm
-illegale, un re mancante): correggile nel file e importalo di nuovo, ed entrano solo le posizioni nuove. *Gli sbagliati
+illegale, un re mancante): le corregga nel file e lo importi di nuovo, ed entrano solo le posizioni nuove. *Gli sbagliati
 vanno al ripasso* manda gli esercizi sbagliati al ripasso del giorno; all'inizio non è selezionato, per una suite di
 test. L'elenco dà per ogni collezione i suoi esercizi, i risultati e le schede; il suo menu ⋯ la risolve, la rinomina
 (F2), la esporta in EPD o PGN, ne azzera i risultati o la elimina (Canc): una barra dice cosa se ne va, e Ctrl+Z la
@@ -2642,16 +2642,16 @@ rimette.
 
 Una collezione si risolve dalla parte Problemi: *Da dove* *Una collezione*, poi *Come*: una serie di 20 nel suo ordine
 da dove si era fermata, o una corsa, con i suoi esercizi mescolati. Una soluzione scritta decide; senza, e per am,
-giudica il motore di analisi: 2 secondi sulla posizione, 2 dopo la tua mossa, giusta entro 0,3 pedoni dalla migliore
-(0,5 per am), come per i tuoi errori. Una corsa con l'orologio esclude gli esercizi che giudica il motore. Le collezioni
-non toccano il tuo rating. Sono conservate nella cartella `puzzles/collections` del profilo.
+giudica il motore di analisi: 2 secondi sulla posizione, 2 dopo la sua mossa, giusta entro 0,3 pedoni dalla migliore
+(0,5 per am), come per i suoi errori. Una corsa con l'orologio esclude gli esercizi che giudica il motore. Le collezioni
+non toccano il suo rating. Sono conservate nella cartella `puzzles/collections` del profilo.
 
 ### Woodpecker
 <!-- en: woodpecker f6b26853 -->
 
 *Come* *Woodpecker* risolve un set fisso in cicli, ciascuno con l'obiettivo di metà del tempo del precedente (il metodo
 di Axel Smith e Hans Tikkanen, *The Woodpecker Method*). *Un nuovo set…* lo estrae una volta per tutte: problemi del
-database per temi, rating (proposti: dal tuo rating meno 200 a più 100) e dimensione (da 50 a 500, proposti 100), prima
+database per temi, rating (proposti: dal suo rating meno 200 a più 100) e dimensione (da 50 a 500, proposti 100), prima
 quelli mai visti; o una collezione, intera o i suoi primi esercizi. Un solo set alla volta è in corso.
 
 Il primo ciclo non ha obiettivo: misura. Ogni ciclo mescola l'ordine; il suo orologio conta il tempo passato sui
@@ -2660,91 +2660,91 @@ fermato. Un problema sbagliato mostra la sua soluzione e torna al ciclo successi
 fine di un ciclo: i tempi e i giusti dei cicli, e il prossimo obiettivo (metà dell'ultimo, mai sotto i 10 secondi per
 problema) dopo due giorni di riposo, proposti e mai imposti; la Home dice quando il ciclo successivo è pronto. Un ciclo
 che tiene il suo obiettivo con il 95 % di giusti chiude il set. I set aspettano nella parte Collezioni con i loro cicli:
-*Riprendi*, *Riavvia* (un nuovo ciclo 1), *Elimina…* (Ctrl+Z lo rimette). Il tuo rating resta com'è. I set sono
+*Riprendi*, *Riavvia* (un nuovo ciclo 1), *Elimina…* (Ctrl+Z lo rimette). Il suo rating resta com'è. I set sono
 conservati nella cartella `puzzles/woodpecker` del profilo.
 
-### I tuoi errori come esercizi
+### I suoi errori come esercizi
 <!-- en: your-mistakes-as-exercises b0e75f68 -->
 
-Gli errori delle tue partite tornano come esercizi: la posizione prima della tua mossa, per trovare di meglio. Le tue
-partite sono quelle in cui giochi con uno dei tuoi nomi (vedi [I tuoi nomi](#i-tuoi-nomi)), nei tuoi database. Ognuna
-di esse che ha un resoconto (vedi [Il resoconto di una partita](#il-resoconto-di-una-partita)) dà le mosse che il
-resoconto ha segnato **?** e **??** dalla tua parte, dove una mossa migliore è chiara: il resoconto ha cercato la
+Gli errori delle sue partite tornano come esercizi: la posizione prima della sua mossa, per trovare di meglio. Le sue
+partite sono quelle in cui gioca con uno dei suoi nomi (si veda [I suoi nomi](#i-suoi-nomi)), nei suoi database. Ognuna
+di esse che ha un resoconto (si veda [Il resoconto di una partita](#il-resoconto-di-una-partita)) dà le mosse che il
+resoconto ha segnato **?** e **??** dalla sua parte, dove una mossa migliore è chiara: il resoconto ha cercato la
 posizione abbastanza a fondo da indicarne la mossa migliore (almeno il suo terzo passaggio), e la partita non era
-comunque decisa (la mossa migliore del resoconto ti tiene in partita; la tua mossa non ha mantenuto una vittoria). Le
+comunque decisa (la mossa migliore del resoconto la tiene in partita; la sua mossa non ha mantenuto una vittoria). Le
 imprecisioni (?!) sono escluse: di rado hanno una sola buona risposta.
 
 La parte **I miei errori** conta gli esercizi e le partite da cui vengono, quelli da ripassare oggi, quelli nuovi e
-quelli che sai, da ripassare più avanti. I loro tipi vengono da *Su cosa lavorare* di ogni resoconto: forchette, pezzi
+quelli che sa, da ripassare più avanti. I loro tipi vengono da *Su cosa lavorare* di ogni resoconto: forchette, pezzi
 lasciati in presa, finali di torre…; un chip per ciascuno limita l'elenco e la sessione a quel tipo, *Ogni tipo* li
-prende tutti. L'elenco dà per ogni esercizio la partita, dove e quando è stata giocata, la tua mossa e quella del
+prende tutti. L'elenco dà per ogni esercizio la partita, dove e quando è stata giocata, la sua mossa e quella del
 resoconto, e quando torna. *Inizia · N esercizi* (Invio) chiede quelli da ripassare, poi i nuovi di oggi (tanti al
 giorno quante le nuove posizioni dei repertori).
 
-Le tue ultime partite senza resoconto sono indicate sotto l'elenco: *Esaminale · in background* le esamina una dopo
+Le sue ultime partite senza resoconto sono indicate sotto l'elenco: *Esaminale · in background* le esamina una dopo
 l'altra, come la pagina Scacchiera fa il resoconto di una partita (il suo motore, le sue impostazioni, i processi
 lasciati liberi accanto a un torneo), e ogni resoconto viene conservato con la sua partita; i loro esercizi arrivano
 partita per partita. Nel frattempo compaiono l'avanzamento, il tempo rimasto e *Annulla*; i resoconti aspettano mentre
 la pagina Scacchiera analizza.
 
 **Un esercizio** occupa la pagina Scacchiera, la cui colonna diventa quella dell'esercizio, come fa l'allenamento dei
-repertori: la partita fino alla posizione, dal tuo lato, l'ultima mossa dell'avversario in verde chiaro; sotto la
-scacchiera, quando è stata giocata e cosa hai giocato allora. Gioca la tua mossa sulla scacchiera, o digitala. La mossa
+repertori: la partita fino alla posizione, dal suo lato, l'ultima mossa dell'avversario in verde chiaro; sotto la
+scacchiera, quando è stata giocata e cosa ha giocato allora. Giochi la sua mossa sulla scacchiera, o la digiti. La mossa
 migliore del resoconto è subito giusta; qualsiasi altra mossa viene cercata dal motore del resoconto con le impostazioni
 del resoconto (un thread, il suo numero di nodi, partendo da una tabella vuota), ed è giusta quando perde al massimo
 0,3 pedoni rispetto alla migliore del resoconto, o mantiene una vittoria che il resoconto non segnerebbe. Il motore,
-l'albero e le tue note sono nascosti durante la domanda.
+l'albero e le sue note sono nascosti durante la domanda.
 
 - **Alt+H**: un suggerimento, la casa del pezzo da giocare in blu.
 - **Spazio**: «Non lo so»; viene mostrata la mossa del resoconto.
-- **Esc**: ferma; ciò a cui hai risposto viene conservato.
+- **Esc**: ferma; ciò a cui ha risposto viene conservato.
 
 Ogni risposta viene valutata da sola, come una posizione di repertorio: giusta al primo tentativo, *buona*; giusta dopo
 un suggerimento o dopo più di 20 secondi, *difficile*; sbagliata, *di nuovo*. Giusta: la linea del resoconto e quella
-della tua partita, cosa ha detto il resoconto della tua mossa, e quando l'esercizio torna; *Apri la partita a questa
-mossa* la apre nella pagina Scacchiera. Sbagliata: la tua mossa in arancione, la mossa del resoconto come freccia
-verde, e cosa ha trovato il motore dopo la tua; *Riprova* (Invio) la fa rigiocare senza contare di nuovo; un esercizio
+della sua partita, cosa ha detto il resoconto della sua mossa, e quando l'esercizio torna; *Apri la partita a questa
+mossa* la apre nella pagina Scacchiera. Sbagliata: la sua mossa in arancione, la mossa del resoconto come freccia
+verde, e cosa ha trovato il motore dopo la sua; *Riprova* (Invio) la fa rigiocare senza contare di nuovo; un esercizio
 sbagliato torna qualche esercizio dopo, poi il giorno dopo.
 
-Gli esercizi da ripassare contano nel ripasso del giorno (vedi [Il ripasso del giorno](#il-ripasso-del-giorno)), *Solo i
+Gli esercizi da ripassare contano nel ripasso del giorno (si veda [Il ripasso del giorno](#il-ripasso-del-giorno)), *Solo i
 miei errori* li ripassa da soli; Ctrl+K ha *Ripassa i miei errori* ed *Esercizi dai miei errori*. Una posizione che il
-tuo repertorio allena non viene presa qui: si allena nella pagina Aperture. Una partita tolta dal suo database porta
+suo repertorio allena non viene presa qui: si allena nella pagina Aperture. Una partita tolta dal suo database porta
 via con sé i suoi esercizi. Gli esercizi e le loro schede sono conservati nella cartella `mistakes` del profilo
-(`exercises.json`, e `answers.jsonl`, una riga per risposta); le tue partite non cambiano, e niente esce dalla macchina.
-Ciò che dicono le tue partite ordina anche i temi dei problemi: i tipi dei tuoi errori dell'ultimo mese vengono per
+(`exercises.json`, e `answers.jsonl`, una riga per risposta); le sue partite non cambiano, e niente esce dalla macchina.
+Ciò che dicono le sue partite ordina anche i temi dei problemi: i tipi dei suoi errori dell'ultimo mese vengono per
 primi tra essi, indicati sotto i chip.
 
-### I tuoi nomi
+### I suoi nomi
 <!-- en: your-names 4a0ddfdd -->
 
-*Impostazioni › I tuoi nomi* (o la parte *I miei errori*, prima di qualsiasi nome) elenca i nomi con cui giochi, come
-li scrivono i tuoi database: una partita in cui gioca uno di essi è tua. Un nome corrisponde per parole intere, senza
+*Impostazioni › I suoi nomi* (o la parte *I miei errori*, prima di qualsiasi nome) elenca i nomi con cui gioca, come
+li scrivono i suoi database: una partita in cui gioca uno di essi è sua. Un nome corrisponde per parole intere, senza
 badare a maiuscole e accenti: *Tester* è *Tester, Sam* e *TESTER, S.*, *Sam Tester* è *Tester, Sam*, ma *Test* non è
-nessuno. Il nome del tuo account Lichess collegato conta da solo. Clicca un nome per toglierlo: gli esercizi delle sue
-partite se ne vanno, ma le loro schede vengono conservate, e tornano con essi se aggiungi di nuovo il nome.
+nessuno. Il nome del suo account Lichess collegato conta da solo. Clicchi un nome per toglierlo: gli esercizi delle sue
+partite se ne vanno, ma le loro schede vengono conservate, e tornano con essi se aggiunge di nuovo il nome.
 
 ### Indovinare le mosse
 <!-- en: guessing-the-moves e004de63 -->
 
-**Indovina le mosse** rigioca una partita dei tuoi database da un lato: a ognuna delle sue mosse, indovini quella
+**Indovina le mosse** rigioca una partita dei suoi database da un lato: a ognuna delle sue mosse, indovina quella
 giocata. Il motore dà un punteggio a ogni tentativo rispetto alla mossa della partita: *come la partita* 3 punti;
 *altrettanto buona* per il motore (al massimo 0,2 pedoni peggio, o meglio) 2; *giocabile* (al massimo 0,5 pedoni
 peggio) 1; altrimenti nessuno. È il motore di analisi, su un thread, un secondo per mossa; la mossa della partita viene
-cercata mentre pensi.
+cercata mentre pensa.
 
 *Una partita a caso* ne estrae una dal database scelto, attraverso un filtro: il filtro rapido della lista delle
-partite (giocatori, evento, un codice ECO, un anno) e l'Elo dei giocatori. Scegli il tuo lato, poi *Inizia · una
+partite (giocatori, evento, un codice ECO, un anno) e l'Elo dei giocatori. Scelga il suo lato, poi *Inizia · una
 partita a caso* (Invio). Con *Le mosse di teoria passano da sole* (conservato per la volta successiva), si inizia a
-indovinare dove la partita lascia le mosse che molte partite dei tuoi database hanno giocato (il loro albero delle
+indovinare dove la partita lascia le mosse che molte partite dei suoi database hanno giocato (il loro albero delle
 aperture). *La partita della pagina Scacchiera* fa indovinare la partita mostrata dalla sua posizione, per il lato al
 tratto: Ctrl+K *Indovina le mosse* nella pagina Scacchiera.
 
 La partita occupa la pagina Scacchiera, la cui colonna diventa quella di Indovina le mosse; la partita non viene
-modificata, e le sue mosse successive non vengono mostrate. Dopo ogni tentativo: la tua mossa come freccia blu, quella
+modificata, e le sue mosse successive non vengono mostrate. Dopo ogni tentativo: la sua mossa come freccia blu, quella
 della partita come freccia verde, i punti ed entrambe le valutazioni; la partita prosegue da sola dopo un momento
-(subito con Invio), con la risposta dell'avversario giocata, e la mossa successiva è tua. Sotto: ogni tentativo con i
-suoi punti, e il punteggio finora. Alla fine: i tuoi punti, quanti tentativi erano la mossa della partita, i pedoni
-persi in media per mossa, e le mosse che ti sono costate di più (un clic mostra la loro posizione); tutta la partita è
+(subito con Invio), con la risposta dell'avversario giocata, e tocca di nuovo a lei. Sotto: ogni tentativo con i
+suoi punti, e il punteggio finora. Alla fine: i suoi punti, quanti tentativi erano la mossa della partita, i pedoni
+persi in media per mossa, e le mosse che le sono costate di più (un clic mostra la loro posizione); tutta la partita è
 sulla scacchiera, ← e → la percorrono. Ogni partita indovinata viene conservata nella cartella `guess` del profilo; la
 pagina Allenamento mostra i punti dell'ultima.
 
@@ -2757,56 +2757,56 @@ del quadrato, il pedone passato lontano, la manovra di Réti. *Torri*: Lucena, P
 torre e due pedoni contro torre. *Pezzi e donna*: donna contro torre, donna contro pedone, l'alfiere sbagliato, torre
 contro alfiere, alfiere contro cavallo. Ognuno dice cosa chiede (*matto*, *vittoria* o *tenere la patta*) e a che punto
 sei: *da fare*, *fatto*, *fatto in 9 (le tablebase: 7)* per un matto, *da rifare* dopo un errore. Uno a cui le
-tablebase disponibili non sanno rispondere è in grigio, con i suoi pezzi indicati (vedi [Tablebase per i
-finali](#tablebase-per-i-finali)); passa il mouse su uno per l'idea che lo vince o lo tiene. Un clic lo gioca; poi ↑ e
+tablebase disponibili non sanno rispondere è in grigio, con i suoi pezzi indicati (si veda [Tablebase per i
+finali](#tablebase-per-i-finali)); passi il mouse su uno per l'idea che lo vince o lo tiene. Un clic lo gioca; poi ↑ e
 ↓ ne scelgono un altro e Invio lo gioca. Ctrl+K ha *Finale: Lucena* e gli altri.
 
 **Un finale** occupa la pagina Scacchiera, la cui colonna diventa quella del finale, come fanno i problemi; la partita
-sulla scacchiera aspetta tra le partite recenti. Giochi dal tuo lato; le tablebase rispondono a ogni mossa con quella
+sulla scacchiera aspetta tra le partite recenti. Gioca dal suo lato; le tablebase rispondono a ogni mossa con quella
 che resiste più a lungo (con le tablebase Syzygy, la più lunga fino alla prossima cattura o mossa di pedone, e tra
-mosse altrettanto lunghe quella che ti lascia meno buone risposte). Sopra la domanda: il verdetto attuale delle
+mosse altrettanto lunghe quella che le lascia meno buone risposte). Sopra la domanda: il verdetto attuale delle
 tablebase (*Le tablebase: vince il Bianco*), e a che distanza, le mosse al matto quando Lichess le conosce, altrimenti
 le mosse al massimo prima di una cattura o di una mossa di pedone.
 
-- **Ctrl+Z**: ritira la tua ultima mossa e la risposta delle tablebase.
+- **Ctrl+Z**: ritira la sua ultima mossa e la risposta delle tablebase.
 - **Alt+H**: la mossa giusta, come freccia verde; il finale conta allora come fatto con aiuto.
 - **Ricomincia**: torna all'inizio. **Esc**: ferma.
 
 Ogni mossa viene giudicata subito. Una che trasforma una vittoria in patta, o una patta in sconfitta, è un errore: le
 tablebase rispondono, poi la colonna lo dice (*1.Kd5? Ke7: ora è patta*) con le mosse che mantenevano il risultato
-(*Mantenevano la vittoria: 1.Kd6!, 1.Kf6!*, con le loro case in verde e la tua mossa in arancione) e l'idea del finale.
+(*Mantenevano la vittoria: 1.Kd6!, 1.Kf6!*, con le loro case in verde e la sua mossa in arancione) e l'idea del finale.
 *Ritira la mossa* (Invio, o Ctrl+Z) la fa rigiocare; *Vedi la vittoria* la ritira e scrive da lì la linea delle
 tablebase; *Continua comunque* prosegue con il nuovo verdetto. Sotto, il verdetto all'inizio e ogni mossa che lo ha
 cambiato.
 
-Una vittoria conta al matto, o quando un tuo pedone diventa donna o l'altro re resta solo, con la vittoria mantenuta;
-nei matti elementari l'obiettivo è il matto stesso, con le tue mosse confrontate con il matto delle tablebase
+Una vittoria conta al matto, o quando un suo pedone diventa donna o l'altro re resta solo, con la vittoria mantenuta;
+nei matti elementari l'obiettivo è il matto stesso, con le sue mosse confrontate con il matto delle tablebase
 dall'inizio. Una patta conta quando una regola rende patta la partita (stallo, materiale insufficiente, la triplice
 ripetizione, le cinquanta mosse), o dopo 15 mosse tenute. Alla fine: *Di nuovo* (Invio), *Avanti:* il finale
 successivo non ancora fatto, *Torna alla pagina Allenamento*.
 
-La posizione prima di un errore diventa una scheda del ripasso del giorno (vedi [Il ripasso del
+La posizione prima di un errore diventa una scheda del ripasso del giorno (si veda [Il ripasso del
 giorno](#il-ripasso-del-giorno)): torna domani, con il finale rigiocato da lì, poi a intervalli sempre più lunghi ogni
-volta che lo vinci o lo tieni senza errori (con aiuto conta come difficile; con un errore, come sbagliato). Ctrl+K
+volta che lo vince o lo tiene senza errori (con aiuto conta come difficile; con un errore, come sbagliato). Ctrl+K
 *Ripassa i finali sbagliati*.
 
-**Dalle tue partite** prende le posizioni con 7 pezzi o meno tra i tuoi errori (vedi [I tuoi errori come
-esercizi](#i-tuoi-errori-come-esercizi)), in cui il resoconto della tua partita ha visto sfuggire la vittoria, o la
-patta. *Inizia* le gioca una dopo l'altra contro le tablebase, ciascuna dalla posizione prima della tua mossa; una che
+**Dalle sue partite** prende le posizioni con 7 pezzi o meno tra i suoi errori (si veda [I suoi errori come
+esercizi](#i-suoi-errori-come-esercizi)), in cui il resoconto della sua partita ha visto sfuggire la vittoria, o la
+patta. *Inizia* le gioca una dopo l'altra contro le tablebase, ciascuna dalla posizione prima della sua mossa; una che
 le tablebase dicono persa comunque viene esclusa. I risultati e le schede sono conservati nella cartella `endgames` del
 profilo (`record.json`).
 
 ### Tablebase per i finali
 <!-- en: tables-for-the-endgames 0e49bbca -->
 
-Le tablebase sono quelle del tuo disco, le cartelle Syzygy dei tornei (*Aggiudicazione* > tablebase, vedi [Le tablebase
+Le tablebase sono quelle del suo disco, le cartelle Syzygy dei tornei (*Aggiudicazione* > tablebase, si veda [Le tablebase
 nella pagina Scacchiera](#le-tablebase-nella-pagina-scacchiera)), con quelle proprie del profilo una volta scaricate;
-per più pezzi di quanti ne contengano, quelle online di Lichess, fino a 7 pezzi, con il tuo consenso alle tablebase
-online (quello della pagina Scacchiera, vedi [Online per l'analisi](#online-per-lanalisi)). Mentre un torneo gioca nel
+per più pezzi di quanti ne contengano, quelle online di Lichess, fino a 7 pezzi, con il suo consenso alle tablebase
+online (quello della pagina Scacchiera, si veda [Online per l'analisi](#online-per-lanalisi)). Mentre un torneo gioca nel
 processo del programma, le tablebase del disco sono sue: nel frattempo rispondono quelle di Lichess, o il finale
 aspetta.
 
-Quando un finale richiede tablebase che non hai, la parte lo dice (*Nessuna tablebase per «Lucena»*) e propone tre
+Quando un finale richiede tablebase che non ha, la parte lo dice (*Nessuna tablebase per «Lucena»*) e propone tre
 strade:
 
 - **Scarica le tablebase da 3 a 5 pezzi** (290 file, 938 MB) dal mirror di Lichess, un file alla volta, prima i più
@@ -2818,7 +2818,7 @@ strade:
 - **Quelle di Lichess, online**: fino a 7 pezzi, una richiesta per posizione giocata; sceglierle dà il consenso.
 
 Senza tablebase, i finali che ne hanno bisogno sono in grigio, ciascuno con ciò che gli serve; gli altri esercizi
-funzionano. Online, un'interruzione fa aspettare il finale: la tua mossa viene conservata, e giudicata quando torna la
+funzionano. Online, un'interruzione fa aspettare il finale: la sua mossa viene conservata, e giudicata quando torna la
 rete (*Riprova ora* non aspetta); un 429 aspetta il minuto che chiede Lichess. Cosa esce dalla macchina: con le
 tablebase del disco, niente; con quelle di Lichess, ogni posizione giocata, come FEN; per il download, la richiesta di
 ogni file.
@@ -2827,10 +2827,10 @@ ogni file.
 <!-- en: mates 803d99bd -->
 
 La scheda **Matti** (nella parte Finali, a cui porta la scheda della parte Oggi) avvia 20 problemi di matto di Lichess
-(vedi [Problemi](#problemi)): da 1 a 5 mosse, o per schema (del corridoio, affogato, di Anastasia, arabo, di Boden, dei
-due alfieri, a uncino), ciascun chip con quanto spesso lo risolvi al primo tentativo. Vengono dal database sul tuo
-disco, altrimenti da un lotto del tuo account Lichess; senza nessuno dei due, il clic porta alla parte Problemi. I
-matti elementari contro le tablebase sono nel catalogo qui sopra, con le tue mosse contate rispetto al matto delle
+(si veda [Problemi](#problemi)): da 1 a 5 mosse, o per schema (del corridoio, affogato, di Anastasia, arabo, di Boden, dei
+due alfieri, a uncino), ciascun chip con quanto spesso lo risolve al primo tentativo. Vengono dal database sul suo
+disco, altrimenti da un lotto del suo account Lichess; senza nessuno dei due, il clic porta alla parte Problemi. I
+matti elementari contro le tablebase sono nel catalogo qui sopra, con le sue mosse contate rispetto al matto delle
 tablebase.
 
 ### Visione della scacchiera
@@ -2839,36 +2839,36 @@ tablebase.
 La parte **Visione** allena a vedere la scacchiera a mente. Niente esce dalla macchina; i record sono conservati nel
 file `vision.json` del profilo.
 
-**Coordinate**: trenta secondi di case. *Trova la casa*: viene nominata una casa, cliccala su una scacchiera senza
-lettere né numeri; *Nomina la casa*: una casa è segnata in blu, digita il suo nome (una lettera, poi un numero). Vista
+**Coordinate**: trenta secondi di case. *Trova la casa*: viene nominata una casa, la clicchi su una scacchiera senza
+lettere né numeri; *Nomina la casa*: una casa è segnata in blu, digiti il suo nome (una lettera, poi un numero). Vista
 dal Bianco, dal Nero, o *A caso*, con la scacchiera che ruota casa per casa. Un errore mostra la casa richiesta in verde
-e la tua in arancione. Alla fine, il tuo conteggio e il tuo record per quel modo e quel lato. Invio avvia, Esc ferma.
+e la sua in arancione. Alla fine, il suo conteggio e il suo record per quel modo e quel lato. Invio avvia, Esc ferma.
 
 **Alla cieca**: una partita contro il motore della pagina Gioca, alla forza e con le aperture scelte lì (*Cambia nella
-pagina Gioca*, vedi [Contro un motore](#contro-un-motore)). Giochi con il Bianco, il Nero o uno dei due a caso; la
+pagina Gioca*, si veda [Contro un motore](#contro-un-motore)). Gioca con il Bianco, il Nero o uno dei due a caso; la
 scacchiera nasconde tutti i pezzi, tutti i pezzi dopo la 10ª mossa, o tutti tranne i pedoni, con l'ultima mossa
-segnata. Digita le tue mosse, o giocale sulla scacchiera; le mosse fatte finora sono scritte nella colonna. Tieni
+segnata. Digiti le sue mosse, o le giochi sulla scacchiera; le mosse fatte finora sono scritte nella colonna. Tenga
 premuto Maiusc un momento per vedere i pezzi per 2 secondi, tre volte a partita; F2 chiede *Dov'è…?* di un pezzo che le
-sue parole nominano da sole (*l'alfiere nero camposcuro*): clicca la sua casa, o digitala. Il tuo orologio è lungo,
+sue parole nominano da sole (*l'alfiere nero camposcuro*): clicchi la sua casa, o la digiti. Il suo orologio è lungo,
 quello del motore breve; ogni partita viene aggiunta al file `games/blindfold.pgn` del profilo.
 
 **Una linea letta a mente**: una posizione di un'apertura nota, le sei mosse che seguono scritte accanto senza che i
-pezzi si muovano, poi una domanda: quale pezzo c'è su una casa che hanno cambiato? Clicca la risposta, o digita il
+pezzi si muovano, poi una domanda: quale pezzo c'è su una casa che hanno cambiato? Clicchi la risposta, o digiti il
 pezzo come lo scrive il FEN (*N* un cavallo bianco, *n* uno nero, *-* una casa vuota); la scacchiera mostra poi la
 posizione dopo le mosse. Dieci linee per serie.
 
 ## La pagina Gioca
 <!-- en: the-play-page 7168b30b -->
 
-La pagina **Gioca** ha due parti: *Contro un motore*, una partita contro un motore della tua libreria giocata nella
-pagina Scacchiera, e *Su Lichess*, le tue partite Lichess giocate da RookStudio (vedi [Su Lichess](#su-lichess)) e le
-arene e i tornei svizzeri di Lichess (vedi [Arene e tornei svizzeri](#arene-e-tornei-svizzeri)); riappare la parte
+La pagina **Gioca** ha due parti: *Contro un motore*, una partita contro un motore della sua libreria giocata nella
+pagina Scacchiera, e *Su Lichess*, le sue partite Lichess giocate da RookStudio (si veda [Su Lichess](#su-lichess)) e le
+arene e i tornei svizzeri di Lichess (si veda [Arene e tornei svizzeri](#arene-e-tornei-svizzeri)); riappare la parte
 mostrata per ultima. Si trova nella barra laterale dopo la pagina Allenamento, nelle viste *Studio* e
-*Tutto*. Una vista che hai creato prima non cambia da sola: la pagina Home propone una volta di aggiungerla alla vista
+*Tutto*. Una vista che ha creato prima non cambia da sola: la pagina Home propone una volta di aggiungerla alla vista
 mostrata (*Aggiungila a …*, o *Non ora*), e nel frattempo Ctrl+K *Gioca contro un motore* (o *Gioca su Lichess*) porta
 lì, come *Gioca contro un motore* nella pagina Home e *La pagina Gioca* nella scheda *Gioca una partita…* della pagina
-Scacchiera. Contro un motore, niente esce dalla macchina: il motore gira su di essa. Mentre una delle tue partite si
-gioca in diretta su Lichess, la pagina lo dice e non avvia nessuna partita contro un motore (vedi [Fair
+Scacchiera. Contro un motore, niente esce dalla macchina: il motore gira su di essa. Mentre una delle sue partite si
+gioca in diretta su Lichess, la pagina lo dice e non avvia nessuna partita contro un motore (si veda [Fair
 play](#fair-play)).
 
 ### Contro un motore
@@ -2876,15 +2876,15 @@ play](#fair-play)).
 
 La scelta viene conservata per la partita successiva: una volta fatta, basta *Gioca* (Invio).
 
-- **L'avversario**: un motore della tua libreria, con le forze che può assumere.
+- **L'avversario**: un motore della sua libreria, con le forze che può assumere.
 - **La sua forza**: l'Elo a cui mira (`UCI_Elo`, con `UCI_LimitStrength`), sulla sua scala: un'indicazione, non un Elo
   FIDE. Un motore senza quell'impostazione gioca invece un numero di nodi per mossa, da 1 a un milione, meno per un
   gioco più debole. *Piena forza* lo lascia al suo meglio, qualunque limite imponga la sua scheda.
-- **Il suo stile: le sue aperture**, ciò che gioca prima delle sue mosse: *Le proprie* (nessun libro); *I tuoi database*
-  (le mosse più giocate lì, in tutti i tuoi database con un albero delle aperture o in uno di essi); *Il tuo repertorio*
-  (le mosse contro cui ti sei preparato, poi il motore; giochi il colore del repertorio, che sceglierlo imposta); *Le
+- **Il suo stile: le sue aperture**, ciò che gioca prima delle sue mosse: *Le proprie* (nessun libro); *I suoi database*
+  (le mosse più giocate lì, in tutti i suoi database con un albero delle aperture o in uno di essi); *Il suo repertorio*
+  (le mosse contro cui si è preparato, poi il motore; gioca il colore del repertorio, che sceglierlo imposta); *Le
   partite di un giocatore* (le mosse che un giocatore ha giocato con il colore del motore, da un database chiamato
-  *Lichess · nome*, come quello che crea la preparazione di una partita contro di lui, vedi [Preparare una
+  *Lichess · nome*, come quello che crea la preparazione di una partita contro di lui, si veda [Preparare una
   partita](#preparare-una-partita)); *Un libro della libreria* (un libro Polyglot o CTG della pagina Libri, senza le sue
   mosse da evitare). *Varia* sceglie a caso tra le mosse giocate almeno 5 volte, con la frequenza con cui sono state
   giocate (quelle di un libro con la frequenza indicata dai loro pesi, quelle di un repertorio con la stessa frequenza);
@@ -2892,11 +2892,11 @@ La scelta viene conservata per la partita successiva: una volta fatta, basta *Gi
   per la posizione, il motore gioca fino alla fine. Il suo stile sono le sue aperture: le impostazioni proprie del
   motore restano sulla sua scheda. Con un handicap, le aperture incontrano posizioni che non hanno, e il motore gioca
   dalla prima mossa.
-- **Tu**: Bianco, Nero o a caso; l'orologio, minuti e un incremento, *Lo stesso per entrambi* o, senza spunta, quello
+- **Lei**: Bianco, Nero o a caso; l'orologio, minuti e un incremento, *Lo stesso per entrambi* o, senza spunta, quello
   proprio del motore (tempo diseguale); dalla posizione iniziale, o da quella della pagina Scacchiera.
 - **L'handicap**: ciò che il motore dà all'inizio: niente, il suo pedone f, il suo cavallo b, la sua torre a (e con
   essa l'arrocco da quel lato) o la sua donna; un pezzo che non ha dove inizia è in grigio, e Chess960 non ne ha.
-  *Ritirare una mossa* (permesso, a meno che non togli la spunta) e *Suggerimenti* (3 a partita) sono anch'essi
+  *Ritirare una mossa* (permesso, a meno che non tolga la spunta) e *Suggerimenti* (3 a partita) sono anch'essi
   handicap, conteggiati.
 
 La partita conta nel budget dei core (i thread del motore, come per una partita giocata dalla scacchiera); la pagina
@@ -2905,171 +2905,171 @@ dice quando la macchina è piena.
 ### La partita contro un motore
 <!-- en: the-game-against-an-engine bfdb25dc -->
 
-*Gioca* porta la partita nella pagina Scacchiera, in una vista per lo studio: la scacchiera girata dal tuo lato, gli
+*Gioca* porta la partita nella pagina Scacchiera, in una vista per lo studio: la scacchiera girata dal suo lato, gli
 orologi che corrono nelle strisce dei giocatori (quella del motore con la sua forza), e sopra la colonna la scheda della
 partita: a chi tocca, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+Z*, *Suggerimento · Alt+H*, *Ferma*.
 
-- Gioca le tue mosse sulla scacchiera, o digitale: la prima lettera di una mossa apre il campo, Invio la gioca.
+- Giochi le sue mosse sulla scacchiera, o le digiti: la prima lettera di una mossa apre il campo, Invio la gioca.
 - **Gli aiuti sono nascosti fino alla fine**: le schede Analisi, Albero, Riferimenti e Domande, l'analisi (Alt+A), la
   minaccia, l'analisi della partita (Alt+G), le tablebase e l'assistente. Nemmeno il motore mostra qualcosa della sua
   ricerca: le sue valutazioni arrivano con la partita finita. *Mostrali*, nella scheda della partita o al posto di una
   scheda nascosta, li restituisce durante la partita, che viene allora segnata *con aiuti*.
-- *Ritira la mossa* (Ctrl+Z) ritira la tua ultima mossa e la risposta del motore, o la tua mossa mentre il motore
+- *Ritira la mossa* (Ctrl+Z) ritira la sua ultima mossa e la risposta del motore, o la sua mossa mentre il motore
   pensa, con gli orologi come erano prima: conteggiato, e scritto nella partita.
-- *Suggerimento* (Alt+H): quando tocca a te, la mossa del motore di analisi dopo un secondo di ricerca, come freccia
+- *Suggerimento* (Alt+H): quando tocca a lei, la mossa del motore di analisi dopo un secondo di ricerca, come freccia
   verde; tre a partita, conteggiati e scritti nella partita.
 - *Proponi patta*: il motore risponde con la sua prossima mossa. Accetta la patta quando sta per subire matto o sta
   chiaramente peggio, o quando non sta meglio dopo 20 mosse giocate; una mossa delle sue aperture la rifiuta.
 - *Abbandona…* chiede Invio, o un secondo clic, entro pochi secondi; *Ferma* chiude la partita senza risultato,
   salvata così com'è.
-- Dove sono finite le aperture del motore, la notazione lo dice (*fine del tuo repertorio · poi il motore*).
+- Dove sono finite le aperture del motore, la notazione lo dice (*fine del suo repertorio · poi il motore*).
 
 Chiudere RookStudio durante la partita la conserva: al prossimo avvio è di nuovo nella pagina Scacchiera, con gli
-orologi in attesa finché non la riprendi (*Riprendi*, Invio) o la fermi (*Fermala*). Un'altra partita aperta sulla
-scacchiera nel frattempo lascia proseguire la tua, con il tuo orologio che corre quando tocca a te: *Torna alla
+orologi in attesa finché non la riprende (*Riprendi*, Invio) o la ferma (*Fermala*). Un'altra partita aperta sulla
+scacchiera nel frattempo lascia proseguire la sua, con il suo orologio che corre quando tocca a lei: *Torna alla
 partita* la riporta.
 
 ### Dopo la partita
 <!-- en: after-the-game 44d80f6b -->
 
 Alla fine, gli aiuti tornano, e la scheda dice come è finita la partita (*Patta: triplice ripetizione alla mossa 34*),
-contro cosa e come: la forza, il tuo colore, l'orologio, le mosse ritirate, i suggerimenti, con o senza aiuti. La
+contro cosa e come: la forza, il suo colore, l'orologio, le mosse ritirate, i suggerimenti, con o senza aiuti. La
 partita viene salvata nel database **Le mie partite contro i motori**, creato alla prima partita, con le sue
 impostazioni nei suoi tag: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`,
 `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, con la posizione
 iniziale), `Takebacks`, `Hints`, `Aids`. Ctrl+S la rimette lì dopo una modifica.
 
-- *Esaminala* (Invio): l'analisi della partita, come fa Alt+G (vedi [Il resoconto di una
-  partita](#il-resoconto-di-una-partita)); una volta fatto il resoconto, i tuoi errori in essa diventano esercizi (vedi
-  [I tuoi errori come esercizi](#i-tuoi-errori-come-esercizi)) quando i tuoi nomi dicono che la partita è tua (vedi [I
-  tuoi nomi](#i-tuoi-nomi)).
+- *Esaminala* (Invio): l'analisi della partita, come fa Alt+G (si veda [Il resoconto di una
+  partita](#il-resoconto-di-una-partita)); una volta fatto il resoconto, i suoi errori in essa diventano esercizi (si veda
+  [I suoi errori come esercizi](#i-suoi-errori-come-esercizi)) quando i suoi nomi dicono che la partita è sua (si veda [I
+  suoi nomi](#i-suoi-nomi)).
 - *Rivincita, a colori invertiti*: la stessa scelta, l'altro colore.
 - *Cambia le impostazioni*: la pagina Gioca.
 - *Chiudi*: la partita resta sulla scacchiera come qualsiasi partita.
 
-Sotto, **le tue partite contro quel motore a quel livello**: vinte, patte e perse, quelle con aiuti a parte e non
-contate, e dove hai perso l'ultima (*un finale di torre*), con l'indicazione se è tra i tuoi esercizi. Il livello
+Sotto, **le sue partite contro quel motore a quel livello**: vinte, patte e perse, quelle con aiuti a parte e non
+contate, e dove ha perso l'ultima (*un finale di torre*), con l'indicazione se è tra i suoi esercizi. Il livello
 successivo si sceglie lì o nella pagina Gioca: niente sale da solo. Ogni partita è anche una riga del file
 `play/games.jsonl` del profilo.
 
 ### Su Lichess
 <!-- en: on-lichess 37d530b3 -->
 
-La parte **Su Lichess** della pagina Gioca gioca le tue partite Lichess da RookStudio, tramite la Board API di Lichess,
-che è fatta per le persone. Ha due metà, *Partite*, descritta qui, e *Tornei* (vedi [Arene e tornei
-svizzeri](#arene-e-tornei-svizzeri)); riappare quella mostrata per ultima. Richiede il tuo account collegato (vedi
-[Collegare il tuo account](#collegare-il-tuo-account)); la prima volta, Lichess chiede un permesso in più, *Giocare le tue partite*
-(`board:play`): *Autorizza su Lichess…* (Invio) apre la pagina di Lichess, nel frattempo il tuo account resta
-collegato, e il token che sostituisce viene revocato. RookStudio non gioca mai una mossa che non hai giocato tu. Cosa
-esce dalla macchina: le tue ricerche e sfide, le tue mosse, i tuoi messaggi in chat, patte e abbandoni, con il token del
-tuo account; le scelte sono conservate nel file `play/lichess.json` del profilo.
+La parte **Su Lichess** della pagina Gioca gioca le sue partite Lichess da RookStudio, tramite la Board API di Lichess,
+che è fatta per le persone. Ha due metà, *Partite*, descritta qui, e *Tornei* (si veda [Arene e tornei
+svizzeri](#arene-e-tornei-svizzeri)); riappare quella mostrata per ultima. Richiede il suo account collegato (si veda
+[Collegare il suo account](#collegare-il-suo-account)); la prima volta, Lichess chiede un permesso in più, *Giocare le sue
+partite* (`board:play`): *Autorizza su Lichess…* (Invio) apre la pagina di Lichess, nel frattempo il suo account resta
+collegato, e il token che sostituisce viene revocato. RookStudio non gioca mai una mossa che non ha giocato lei. Cosa
+esce dalla macchina: le sue ricerche e sfide, le sue mosse, i suoi messaggi in chat, patte e abbandoni, con il token del
+suo account; le scelte sono conservate nel file `play/lichess.json` del profilo.
 
 - **Cerca una partita**: rapida (10+0, 10+5, 15+10), classica (30+0, 30+20) o per corrispondenza (da 1 a 14 giorni per
-  mossa), classificata o no, contro avversari di qualsiasi rating o di un rating vicino al tuo a quella cadenza (±).
+  mossa), classificata o no, contro avversari di qualsiasi rating o di un rating vicino al suo a quella cadenza (±).
   Lichess riserva blitz e bullet al suo sito: un programma non li cerca, e il blitz resta possibile come sfida diretta.
   *Cerca un avversario* (Invio) mette la ricerca nella lobby di Lichess una volta aperto il flusso di eventi di
   Lichess, come chiede Lichess, così che l'inizio della partita non venga perso. Una ricerca in diretta vive finché
   RookStudio la tiene aperta: Esc la ritira, e così chiudere RookStudio; la partita trovata si apre nella pagina
   Scacchiera. Una ricerca per corrispondenza resta nella lobby finché qualcuno non la accetta (l'API non può ritirarla;
-  la lobby di lichess.org sì), e la sua partita arriva tra le tue partite in corso.
+  la lobby di lichess.org sì), e la sua partita arriva tra le sue partite in corso.
 - **Sfida un giocatore**: il suo nome, l'orologio (3+2, 5+3, 10+5, 15+10, 3 giorni, o *altro…*: minuti e secondi
   aggiunti per mossa, o giorni per mossa; almeno tre minuti, con l'incremento contato quaranta volte, perché la Board
-  API non gioca il bullet), classificata o no, il tuo colore. Una sfida in diretta aspetta la risposta finché resti
+  API non gioca il bullet), classificata o no, il suo colore. Una sfida in diretta aspetta la risposta finché resta
   (Esc, o *Ritirala*). Rifiutata, viene indicato il motivo di Lichess (*troppo veloce*) con altre cadenze a un clic (più
   lente dopo «troppo veloce»); accettata, la partita si apre nella pagina Scacchiera.
 - **Una sfida ricevuta** arriva in cima alla parte (*Accetta* · Invio, *Rifiuta ▾* con i motivi di Lichess: *Non ora*,
   *Più tardi*, *Troppo veloce per me*, *Troppo lenta per me*, *Solo amichevoli*, *Solo classificate*), nella pagina Home
-  sotto *In corso*, e in un avviso nell'angolo della finestra ovunque tu sia, con un suono quando i suoni sono attivi;
+  sotto *In corso*, e in un avviso nell'angolo della finestra ovunque lei sia, con un suono quando i suoni sono attivi;
   *Più tardi* mette da parte l'avviso. Durante una partita in diretta, aspetta la fine della partita. Una partita che la
   Board API non può giocare (bullet, una variante diversa da Chess960) si gioca su lichess.org.
-- **Le tue partite in corso**: prima quelle in cui tocca a te, con il tempo rimasto per muovere; un clic ne apre una
-  nella pagina Scacchiera, dove si gioca la tua mossa.
+- **Le sue partite in corso**: prima quelle in cui tocca a lei, con il tempo rimasto per muovere; un clic ne apre una
+  nella pagina Scacchiera, dove si gioca la sua mossa.
 
 Il flusso di eventi è quello del [Fair play](#fair-play): Lichess ne apre uno per token, e comunica l'inizio e la fine
-delle partite, le sfide ricevute e la sorte di quelle che hai inviato.
+delle partite, le sfide ricevute e la sorte di quelle che ha inviato.
 
 ### Una partita su Lichess
 <!-- en: a-game-on-lichess 15ac0e49 -->
 
-La partita si gioca nella pagina Scacchiera, in una vista per lo studio: la scacchiera girata dal tuo lato, i rating e
+La partita si gioca nella pagina Scacchiera, in una vista per lo studio: la scacchiera girata dal suo lato, i rating e
 gli orologi dei giocatori nelle loro strisce, e sopra la colonna la scheda della partita: cos'è (*Classificata · Rapida
 10+5 contro …*), a chi tocca, *Proponi patta*, *Abbandona…* (Invio, o un secondo clic, entro pochi secondi), *Chiedi di
 ritirare la mossa*, *Annulla partita* (prima che entrambi i lati abbiano mosso), *Chat* (la chat dei giocatori), *Apri
 su lichess.org*.
 
-- In diretta, le tue mosse partono appena giocate, sulla scacchiera o digitate (la prima lettera di una mossa apre il
-  campo, Invio la gioca). Una mossa fatta durante il turno dell'avversario aspetta il tuo (una freccia tratteggiata), e
-  viene giocata allora se è legale; Esc la ritira. Prima della tua prima mossa, la scheda conta alla rovescia il tempo
-  che Lichess concede prima di annullare la partita.
-- Per corrispondenza, una mossa aspetta la tua conferma (*La tua mossa: 10.g4 · non ancora inviata*, una freccia sulla
-  scacchiera): *Invia* (Invio), o *Ritirala* (Esc). La scheda elenca le tue altre partite per corrispondenza, a un clic.
-- La proposta di patta o la richiesta di ritirare la mossa del tuo avversario arriva nella scheda con *Accetta* e
-  *Rifiuta*; la tua aspetta la sua risposta. Se il tuo avversario lascia la partita, la scheda conta alla rovescia
-  finché Lichess non ti permette di rivendicare la vittoria (*Rivendica la vittoria*, *Rivendica la patta*).
-- **Gli aiuti**: vale il blocco del [Fair play](#fair-play), come per qualsiasi tua partita. In diretta, ogni aiuto è
+- In diretta, le sue mosse partono appena giocate, sulla scacchiera o digitate (la prima lettera di una mossa apre il
+  campo, Invio la gioca). Una mossa fatta durante il turno dell'avversario aspetta che tocchi a lei (una freccia
+  tratteggiata), e viene giocata allora se è legale; Esc la ritira. Prima della sua prima mossa, la scheda conta alla
+  rovescia il tempo che Lichess concede prima di annullare la partita.
+- Per corrispondenza, una mossa aspetta la sua conferma (*La sua mossa: 10.g4 · non ancora inviata*, una freccia sulla
+  scacchiera): *Invia* (Invio), o *Ritirala* (Esc). La scheda elenca le sue altre partite per corrispondenza, a un clic.
+- La proposta di patta o la richiesta di ritirare la mossa del suo avversario arriva nella scheda con *Accetta* e
+  *Rifiuta*; la sua aspetta la risposta dell'avversario. Se il suo avversario lascia la partita, la scheda conta alla rovescia
+  finché Lichess non le permette di rivendicare la vittoria (*Rivendica la vittoria*, *Rivendica la patta*).
+- **Gli aiuti**: vale il blocco del [Fair play](#fair-play), come per qualsiasi sua partita. In diretta, ogni aiuto è
   bloccato su ogni posizione: le schede Analisi, Albero, Riferimenti e Domande, l'analisi, la minaccia, le tablebase, il
   cloud e l'assistente. Per corrispondenza, il motore, il cloud, le tablebase e l'assistente sono bloccati sulla
-  partita; l'albero dei tuoi database e i tuoi libri restano aperti, perché lì Lichess permette un libro.
-- **Un'interruzione**: la scheda lo dice (*il tuo orologio corre su Lichess*) e riprova da sola, dopo 1, 2, 3, poi ogni
+  partita; l'albero dei suoi database e i suoi libri restano aperti, perché lì Lichess permette un libro.
+- **Un'interruzione**: la scheda lo dice (*il suo orologio corre su Lichess*) e riprova da sola, dopo 1, 2, 3, poi ogni
   5 secondi; l'intera partita torna con la connessione, anche la chat. Una mossa giocata nel frattempo non parte:
-  rigiocala una volta tornata la connessione. *Apri la partita su lichess.org* resta a portata di mano.
+  la rigiochi una volta tornata la connessione. *Apri la partita su lichess.org* resta a portata di mano.
 - **Chiudere RookStudio** durante una partita in diretta chiede prima (*Resta* · Esc, *Chiudi comunque*): la partita
-  continua su Lichess, con il tuo orologio che corre. Al prossimo avvio, una partita ancora in corso torna nella pagina
+  continua su Lichess, con il suo orologio che corre. Al prossimo avvio, una partita ancora in corso torna nella pagina
   Scacchiera, e la pagina Home la mostra per prima. Un'altra partita aperta sulla scacchiera nel frattempo lascia
-  proseguire la tua: *Torna alla partita* la riporta.
-- Alla fine, la scheda dice come è finita la partita e cosa ha fatto al tuo rating; la partita entra nel tuo database
-  Lichess, con l'analisi di Lichess quando c'è, e il suo resoconto a un clic, come le tue altre partite finite (vedi
-  [Le tue partite finite](#le-tue-partite-finite)). *Un'altra partita* cerca di nuovo con lo stesso orologio.
+  proseguire la sua: *Torna alla partita* la riporta.
+- Alla fine, la scheda dice come è finita la partita e cosa ha fatto al suo rating; la partita entra nel suo database
+  Lichess, con l'analisi di Lichess quando c'è, e il suo resoconto a un clic, come le sue altre partite finite (si veda
+  [Le sue partite finite](#le-sue-partite-finite)). *Un'altra partita* cerca di nuovo con lo stesso orologio.
 
 ### Arene e tornei svizzeri
 <!-- en: arenas-and-swiss-tournaments 042061fe -->
 
 La metà *Tornei* della parte **Su Lichess** della pagina Gioca si iscrive a un'arena di Lichess, o a un torneo svizzero
-di una delle tue squadre, e ne gioca le partite da RookStudio. Ci porta anche la scheda *Tornei Lichess* della pagina
-Lichess, con *Partecipa* sulla riga di un'arena (vedi [Tornei Lichess](#tornei-lichess)).
+di una delle sue squadre, e ne gioca le partite da RookStudio. Ci porta anche la scheda *Tornei Lichess* della pagina
+Lichess, con *Partecipa* sulla riga di un'arena (si veda [Tornei Lichess](#tornei-lichess)).
 
 - **Cosa permette Lichess.** La sua Board API gioca solo partite rapide, classiche e per corrispondenza, mai blitz o
   bullet in un torneo: quelle arene si seguono nel mosaico e si giocano su lichess.org, e la loro riga lo dice, con il
-  link. La parte elenca le arene rapide e classiche che puoi giocare.
-- **La prima volta**, Lichess chiede un permesso in più, `tournament:write` (per iscriverti a un torneo, metterti in
+  link. La parte elenca le arene rapide e classiche che può giocare.
+- **La prima volta**, Lichess chiede un permesso in più, `tournament:write` (per iscriversi a un torneo, mettersi in
   pausa e lasciarlo); `board:play`, per giocare, è già concesso. *Autorizza su Lichess…* (Invio) apre la pagina di
-  Lichess; nel frattempo il tuo account resta collegato, e il token che sostituisce viene revocato.
-- **Iscriversi a un'arena**: le sue condizioni come le giudica Lichess, ciascuna con i tuoi numeri (*Almeno 20 partite
-  con rating, cadenza Rapida (tu: 312)*), con una condizione mancante segnalata prima di iscriverti; le sue regole, una
+  Lichess; nel frattempo il suo account resta collegato, e il token che sostituisce viene revocato.
+- **Iscriversi a un'arena**: le sue condizioni come le giudica Lichess, ciascuna con i suoi numeri (*Almeno 20 partite
+  con rating, cadenza Rapida (lei: 312)*), con una condizione mancante segnalata prima di iscriversi; le sue regole, una
   riga ciascuna, e *Le regole complete su lichess.org*; *Partecipa* (Invio). Un rifiuto viene indicato con le parole di
   Lichess: per un'arena riservata ai membri di una squadra, *Apri la squadra su lichess.org*, perché RookStudio non
   gestisce le squadre.
 - **In attesa di una partita**: Lichess abbina un giocatore lontano dalla pagina dell'arena solo per un minuto, quindi
-  RookStudio ti iscrive di nuovo ogni minuto mentre aspetti; chiuso, non lo fa più, e non vieni più abbinato, mentre i
-  tuoi punti restano. La prossima partita si apre da sola nella pagina Scacchiera.
-- **La riga dell'arena**, sopra la parte e sopra la scheda della partita: la tua posizione su tanti giocatori, i tuoi
-  punti, la serie (*la prossima vittoria conta doppio*), il tempo rimasto, e *Pausa* (Alt+P), che ti fa uscire dopo la
-  partita in corso, mentre i tuoi punti restano; *Torna nell'arena* (Alt+P) ti iscrive di nuovo. La pagina dell'arena
+  RookStudio la iscrive di nuovo ogni minuto mentre aspetta; chiuso, non lo fa più, e non viene più abbinato, mentre i
+  suoi punti restano. La prossima partita si apre da sola nella pagina Scacchiera.
+- **La riga dell'arena**, sopra la parte e sopra la scheda della partita: la sua posizione su tanti giocatori, i suoi
+  punti, la serie (*la prossima vittoria conta doppio*), il tempo rimasto, e *Pausa* (Alt+P), che la fa uscire dopo la
+  partita in corso, mentre i suoi punti restano; *Torna nell'arena* (Alt+P) la iscrive di nuovo. La pagina dell'arena
   viene chiesta ogni 15 secondi; dopo un 429 (troppe richieste), la sua classifica aspetta un minuto e lo dice, mentre
-  le tue partite continuano.
-- **Giocare**: come qualsiasi partita su Lichess (vedi [Una partita su Lichess](#una-partita-su-lichess)), con
-  *Berserk* dove l'arena lo permette, solo prima della tua prima mossa (metà del tuo tempo, un punto in più se vinci);
+  le sue partite continuano.
+- **Giocare**: come qualsiasi partita su Lichess (si veda [Una partita su Lichess](#una-partita-su-lichess)), con
+  *Berserk* dove l'arena lo permette, solo prima della sua prima mossa (metà del suo tempo, un punto in più se vince);
   Lichess non permette di ritirare una mossa in una partita di torneo, né di annullarla. Una partita di torneo in cui
-  non giochi in tempo la prima mossa è persa, non annullata, e la scheda lo dice. Sotto la scheda, la partita
+  non gioca in tempo la prima mossa è persa, non annullata, e la scheda lo dice. Sotto la scheda, la partita
   precedente alla sua fine: *Vinta in 34 mosse · +2 punti · inizia la serie*.
-- **Gli aiuti** restano bloccati mentre sei nell'arena una volta iniziata, anche tra due partite, perché la successiva
+- **Gli aiuti** restano bloccati mentre è nell'arena una volta iniziata, anche tra due partite, perché la successiva
   arriva in pochi secondi: il motore, l'albero, il cloud, le tablebase, l'assistente e i rapporti (il dossier di un
-  giocatore, un rapporto sull'apertura, una tabella incrociata). *Pausa* li restituisce (vedi [Fair play](#fair-play)).
-- **La sua fine**: la tua posizione e i tuoi punti; ogni partita è in *Lichess · il tuo nome*, come le tue partite
-  finite (vedi [Le tue partite finite](#le-tue-partite-finite)), con il loro resoconto proposto allora: *Analizza
+  giocatore, un rapporto sull'apertura, una tabella incrociata). *Pausa* li restituisce (si veda [Fair play](#fair-play)).
+- **La fine**: la sua posizione e i suoi punti; ogni partita è in *Lichess · il suo nome*, come le sue partite
+  finite (si veda [Le sue partite finite](#le-sue-partite-finite)), con il loro resoconto proposto allora: *Analizza
   l'ultima partita*, *Le sue partite nella lista*. Chiudere RookStudio durante un'arena chiede prima: *Metti in pausa e
   chiudi*, o *Resta* (Esc).
 - **Un torneo svizzero**, per i membri della sua squadra: il suo turno su tanti, la classifica dopo il suo ultimo turno
-  (punti, spareggio, performance), le tue partite turno per turno, e l'ora del turno successivo. Due minuti prima, un
-  avviso nell'angolo della finestra lo dice ovunque tu sia; la tua partita si apre da sola nella pagina Scacchiera, e una
-  partita in cui non giochi in tempo la prima mossa è persa. *Le sue partite nel mosaico* mostra le partite del turno
+  (punti, spareggio, performance), le sue partite turno per turno, e l'ora del turno successivo. Due minuti prima, un
+  avviso nell'angolo della finestra lo dice ovunque lei sia; la sua partita si apre da sola nella pagina Scacchiera, e una
+  partita in cui non gioca in tempo la prima mossa è persa. *Le sue partite nel mosaico* mostra le partite del turno
   dei suoi primi otto. Una volta finito, *Conservalo in un database…* prende le sue partite, ciascuna con il suo turno,
-  e la sua classifica (il suo file TRF) in *Tornei Lichess* o in un altro tuo database: la tabella incrociata del
-  database poi la legge, riposi e ingressi in ritardo compresi (vedi [Tornei e tabelle
+  e la sua classifica (il suo file TRF) in *Tornei Lichess* o in un altro suo database: la tabella incrociata del
+  database poi la legge, riposi e ingressi in ritardo compresi (si veda [Tornei e tabelle
   incrociate](#tornei-e-tabelle-incrociate)), a un clic con *Apri la sua tabella incrociata*.
 
-Cosa esce dalla macchina: per seguire, il torneo chiesto e le sue partite, senza account; per partecipare, con il tuo
-token, l'iscrizione, la pausa e le tue mosse. Una richiesta alla volta, un minuto dopo un 429. Ctrl+K ha *Gioca un'arena
+Cosa esce dalla macchina: per seguire, il torneo chiesto e le sue partite, senza account; per partecipare, con il suo
+token, l'iscrizione, la pausa e le sue mosse. Una richiesta alla volta, un minuto dopo un 429. Ctrl+K ha *Gioca un'arena
 o un torneo svizzero su Lichess*, *Partecipa all'arena: …*, *Pausa nell'arena*, *Torna all'arena*, *Berserk* e
 *Conserva lo svizzero in un database…*.
 
@@ -3077,53 +3077,53 @@ o un torneo svizzero su Lichess*, *Partecipa all'arena: …*, *Pausa nell'arena*
 <!-- en: the-lichess-page 0c6f9833 -->
 
 Qui tutto è facoltativo: RookStudio funziona senza account e senza Internet, e ciò che va a Lichess viene indicato dove
-lo decidi. La sua colonna di destra raccoglie i servizi: le trasmissioni, i tornei di Lichess, Lichess TV, i giocatori
-seguiti, le valutazioni conservate offline, *I tuoi motori su lichess.org* quando uno dei tuoi motori è offerto alla
-scacchiera di analisi di lichess.org (vedi [Il tuo motore su lichess.org](#il-tuo-motore-su-lichessorg)), e ciò che
+lo decide. La sua colonna di destra raccoglie i servizi: le trasmissioni, i tornei di Lichess, Lichess TV, i giocatori
+seguiti, le valutazioni conservate offline, *I suoi motori su lichess.org* quando uno dei suoi motori è offerto alla
+scacchiera di analisi di lichess.org (si veda [Il suo motore su lichess.org](#il-suo-motore-su-lichessorg)), e ciò che
 l'analisi può chiedere online.
 
-### Collegare il tuo account
+### Collegare il suo account
 <!-- en: linking-your-account 8b1bc649 -->
 
-*Collega l'account…* apre lichess.org nel browser, dove autorizzi RookStudio senza dargli una password. Lichess rimanda
+*Collega l'account…* apre lichess.org nel browser, dove autorizza RookStudio senza dargli una password. Lichess rimanda
 il browser a 127.0.0.1, su una porta che solo RookStudio ascolta durante il collegamento; senza risposta entro 5
 minuti, il collegamento si interrompe da solo. Quando non si apre nessun browser, compare l'indirizzo, da incollare in
 un browser di questa macchina.
 
 Una volta collegato, la scheda dà il nome dell'account e quando scade il suo token (un anno dopo; *Rinnova…* un mese
-prima). RookStudio legge solo il tuo nome e i dati pubblici, e chiede di più quando una funzione ne ha bisogno: leggere
-le trasmissioni, per esempio. Il token è conservato nel tuo profilo, leggibile solo da te; *Scollega* lo revoca su
-Lichess e lo elimina qui, e i tuoi database restano. Un account collegato porta l'esploratore delle aperture di Lichess
-nella scheda Albero (i maestri, tutti i giocatori, un giocatore), e le tue partite sincronizzate più in fretta, anche
+prima). RookStudio legge solo il suo nome e i dati pubblici, e chiede di più quando una funzione ne ha bisogno: leggere
+le trasmissioni, per esempio. Il token è conservato nel suo profilo, leggibile solo da lei; *Scollega* lo revoca su
+Lichess e lo elimina qui, e i suoi database restano. Un account collegato porta l'esploratore delle aperture di Lichess
+nella scheda Albero (i maestri, tutti i giocatori, un giocatore), e le sue partite sincronizzate più in fretta, anche
 quelle private.
 
 ### Le partite di un giocatore
 <!-- en: a-players-games 3d841cf1 -->
 
-*Le partite di un giocatore* importa le partite pubbliche di un giocatore di Lichess, tue o di un altro, in un database
+*Le partite di un giocatore* importa le partite pubbliche di un giocatore di Lichess, lei o un altro, in un database
 (*Lichess · nome*), anche senza account: *Importa*, poi *Sincronizza* per le partite giocate da allora. Le partite
-arrivano a blocchi, prima le più vecchie, e ciò che è stato ricevuto resta se annulli. *Cosa viene chiesto*: le cadenze
+arrivano a blocchi, prima le più vecchie, e ciò che è stato ricevuto resta se annulla. *Cosa viene chiesto*: le cadenze
 (tutte; blitz, rapide e classiche; classiche e per corrispondenza), da quando (la prima partita, un anno fa, una data),
 solo scacchi standard e Chess960. Le partite mantengono il loro link a lichess.org, gli orologi e le valutazioni di
 Lichess. *Conta le nuove partite quando si apre la pagina Home* interroga Lichess al massimo una volta all'ora, con il
 nome del giocatore.
 
-### I tuoi studi Lichess
+### I suoi studi Lichess
 <!-- en: your-lichess-studies 11bcbad8 -->
 
-*I tuoi studi*, nella pagina Lichess, elenca gli studi del tuo account collegato, prima quelli modificati più di
-recente. La prima volta che si apre la scheda, RookStudio chiede a Lichess il permesso di leggere i tuoi studi
-(*Autorizza su Lichess…*): con esso vengono elencati anche i tuoi studi privati e non in elenco; *Senza permesso*,
+*I suoi studi*, nella pagina Lichess, elenca gli studi del suo account collegato, prima quelli modificati più di
+recente. La prima volta che si apre la scheda, RookStudio chiede a Lichess il permesso di leggere i suoi studi
+(*Autorizza su Lichess…*): con esso vengono elencati anche i suoi studi privati e non in elenco; *Senza permesso*,
 solo quelli pubblici. L'elenco di Lichess dà il nome di ogni studio e quando è cambiato l'ultima volta; i suoi capitoli
 compaiono una volta letto, e la sua visibilità per gli studi creati da RookStudio. Lo studio di un altro arriva tramite
-il suo link (vedi [Link di Lichess](#link-di-lichess)).
+il suo link (si veda [Link di Lichess](#link-di-lichess)).
 
-Un clic su uno studio lo legge la prima volta: i suoi capitoli compaiono, e restano nel tuo profilo, anche offline.
+Un clic su uno studio lo legge la prima volta: i suoi capitoli compaiono, e restano nel suo profilo, anche offline.
 *Apri un capitolo sulla Scacchiera* (o un doppio clic su di esso) lo apre, visto dal lato da cui lo mostra Lichess.
 *Importa in un database* mette ogni capitolo in un database come partita: *Studi Lichess*, creato se manca, o un altro
-scelto accanto. Se lo rifai, o con *Rileggi* una volta importato, vengono sostituiti solo i capitoli cambiati nel
-frattempo e aggiunti quelli nuovi; una partita che hai eliminato lì resta eliminata. *Rendilo uno studio di teoria*
-mostra i suoi commenti nella scheda Albero, riletti con lo studio (vedi [Studi di teoria](#studi-di-teoria)); uno
+scelto accanto. Se lo rifà, o con *Rileggi* una volta importato, vengono sostituiti solo i capitoli cambiati nel
+frattempo e aggiunti quelli nuovi; una partita che ha eliminato lì resta eliminata. *Rendilo uno studio di teoria*
+mostra i suoi commenti nella scheda Albero, riletti con lo studio (si veda [Studi di teoria](#studi-di-teoria)); uno
 studio mai letto viene letto prima.
 
 *Seguilo*: quando si apre la pagina Lichess (al massimo ogni cinque minuti), RookStudio chiede a Lichess se ogni studio
@@ -3132,17 +3132,17 @@ riga quando la scheda è chiusa, con *Rileggi*: prima non viene scaricato niente
 capitoli cambiati rispetto alla lettura precedente.
 
 **Dalla Scacchiera**, *lichess.org…* › *In uno studio Lichess…* apre accanto alla scacchiera una scheda che invia la
-partita in uno dei tuoi studi (uno pieno, a 64 capitoli, non viene proposto) o in uno nuovo, di cui lì si scelgono il
+partita in uno dei suoi studi (uno pieno, a 64 capitoli, non viene proposto) o in uno nuovo, di cui lì si scelgono il
 nome e la visibilità: privato, non in elenco o pubblico, privato all'inizio. Il nome del capitolo, il lato da cui è
 visto e se vanno anche i commenti dell'assistente (come semplici commenti dopo quelli della mossa) si scelgono nella
 stessa scheda; Invio invia, Esc la lascia. Ciò che va è la partita in PGN: le sue intestazioni, le mosse e le varianti,
-i tuoi commenti e simboli, le frecce e le case, gli orologi; i dati dei motori, le valutazioni e qualsiasi altra cosa
-tua restano qui. Il primo invio chiede a Lichess il permesso di scrivere nei tuoi studi. Una volta inviata, *Aprilo su
+i suoi commenti e simboli, le frecce e le case, gli orologi; i dati dei motori, le valutazioni e qualsiasi altra cosa
+sua restano qui. Il primo invio chiede a Lichess il permesso di scrivere nei suoi studi. Una volta inviata, *Aprilo su
 lichess.org* o *Copia il suo link*.
 
 In seguito, la striscia sopra le mosse dice *Inviata a Lichess · 2 modifiche da allora*, con *Invia le modifiche*: le
 mosse, le varianti e le note del capitolo vengono sostituite su Lichess da quelle della partita, anche i suoi tag
-quando sono cambiati. Niente parte da solo. Un capitolo aperto dai tuoi studi dice *Dal tuo studio Lichess*, e invia
+quando sono cambiati. Niente parte da solo. Un capitolo aperto dai suoi studi dice *Dal suo studio Lichess*, e invia
 le sue modifiche allo stesso modo.
 
 Limiti di Lichess: 64 capitoli per studio, 30 nuovi studi al giorno.
@@ -3154,7 +3154,7 @@ Le trasmissioni ufficiali in diretta, prima le più note (*Tutte le trasmissioni
 prossime. *Segui* apre un turno in un mosaico nella pagina Lichess: la scheda di ogni partita con i nomi, gli orologi,
 l'ultima mossa, la barra di valutazione, e il punteggio e la linea del motore scelto in *Analizzate da*; a destra, la
 partita scelta con le sue ultime mosse, *Segui sulla scacchiera* e *Copia il PGN*, poi il turno. Le partite vengono
-analizzate sulla tua macchina, con il tuo motore, tante insieme quante lo permettono i core lasciati liberi dai tornei,
+analizzate sulla sua macchina, con il suo motore, tante insieme quante lo permettono i core lasciati liberi dai tornei,
 prima la partita scelta, e solo mentre il mosaico è visibile. Sulla scacchiera la partita avanza a ogni mossa ricevuta;
 tornare indietro per analizzarla la lascia avanzare dietro le quinte, e *Torna alla diretta* la riporta al punto
 attuale; *Torna al mosaico* (Esc) riporta al turno.
@@ -3175,7 +3175,7 @@ individuali. Lichess la dà senza account; viene richiesta di nuovo ogni due min
 *Tutto il torneo*, accanto al nome di un turno, segue tutti i turni in corso del torneo, e ogni turno successivo appena
 inizia: il mosaico mostra il turno in diretta, e **I turni** sopra di esso ne mostra un altro (un clic su quello in
 diretta segue di nuovo i successivi). Ogni turno va nel database *Trasmissioni* quando finisce. *Tabella incrociata*,
-accanto alla classifica, mostra la tabella incrociata dei turni seguiti al posto delle scacchiere (vedi [Tornei e tabelle
+accanto alla classifica, mostra la tabella incrociata dei turni seguiti al posto delle scacchiere (si veda [Tornei e tabelle
 incrociate](#tornei-e-tabelle-incrociate)).
 
 **Cerca tra le trasmissioni**, in cima alle trasmissioni ufficiali, cerca una trasmissione recente per nome: Lichess
@@ -3188,70 +3188,70 @@ mostra di nuovo le trasmissioni in corso.
 Un indirizzo di Lichess incollato con Ctrl+V nella pagina Scacchiera o nella pagina Database viene riconosciuto senza
 chiedere niente a Lichess: una partita (`lichess.org/abcd1234`, con `/white`, `/black` o una mossa dopo `#`), uno
 studio o uno dei suoi capitoli, un turno o un torneo di una trasmissione, un'arena, un torneo svizzero, un giocatore
-(`lichess.org/@/name`) o i tuoi preferiti. Un indirizzo che RookStudio non conosce viene segnalato, e non viene chiesto
+(`lichess.org/@/name`) o i suoi preferiti. Un indirizzo che RookStudio non conosce viene segnalato, e non viene chiesto
 niente.
 
 Una scheda dice poi cos'è, dove vanno le sue partite e cosa viene chiesto a Lichess; Invio esegue, Esc la lascia:
 
 - una partita o un capitolo si apre sulla scacchiera, dal lato e alla mossa che mostra l'indirizzo, o va in un
   database;
-- uno studio, una trasmissione, un'arena, un torneo svizzero o i tuoi preferiti entrano in un database in background,
+- uno studio, una trasmissione, un'arena, un torneo svizzero o i suoi preferiti entrano in un database in background,
   con le partite contate man mano che arrivano, e *Annulla*; poi *Apri il database*;
-- un turno in corso si può invece seguire in diretta (vedi [Trasmissioni ufficiali](#trasmissioni-ufficiali));
+- un turno in corso si può invece seguire in diretta (si veda [Trasmissioni ufficiali](#trasmissioni-ufficiali));
 - le partite di un giocatore vanno nel suo database, tramite [la sua sincronizzazione](#le-partite-di-un-giocatore).
 
 Il database proposto è quello scelto nella pagina Database quando il link è stato incollato lì, altrimenti *Partite
 Lichess*, *Studi Lichess*, *Trasmissioni*, *Tornei Lichess* o *Preferiti Lichess*, creato se manca; se ne può scegliere
-un altro. Una partita viene chiesta tramite il suo id, senza account; uno studio privato con il tuo token; le
-trasmissioni con un account autorizzato a leggerle, permesso chiesto una volta, come per seguire un turno; i tuoi
+un altro. Una partita viene chiesta tramite il suo id, senza account; uno studio privato con il suo token; le
+trasmissioni con un account autorizzato a leggerle, permesso chiesto una volta, come per seguire un turno; i suoi
 preferiti richiedono un account collegato.
 
 ### Fair play
 <!-- en: fair-play ca194626 -->
 
-Lichess vieta qualsiasi aiuto durante una partita. Con il tuo account collegato, RookStudio rispetta questa regola
-ovunque tu giochi, nel browser o su un telefono:
+Lichess vieta qualsiasi aiuto durante una partita. Con il suo account collegato, RookStudio rispetta questa regola
+ovunque lei giochi, nel browser o su un telefono:
 
-- finché dura una delle tue partite in diretta, la pagina Scacchiera blocca le schede Analisi, Albero, Riferimenti e
+- finché dura una delle sue partite in diretta, la pagina Scacchiera blocca le schede Analisi, Albero, Riferimenti e
   Domande, e né il motore, né la minaccia, né le tablebase, né il cloud, né l'assistente guardano alcuna posizione; le
   scacchiere non mostrano né le frecce dell'analisi né la sua valutazione, comprese quelle della ricerca interrotta dal
   blocco. Un resoconto in corso si ferma, e i passaggi già fatti vengono conservati. I tornei tra motori continuano,
   senza analisi sulla loro Scacchiera. Tutto torna da solo quando la partita finisce.
 - una partita per corrispondenza blocca il motore, il cloud, le tablebase e l'assistente sulla partita sulla
   scacchiera che passa per la sua posizione, dalla prima mossa a ciò che la segue, compresa una posizione di quella
-  partita mostrata da una variante; lì Lichess permette un libro e un database, quindi l'albero dei tuoi database e le
+  partita mostrata da una variante; lì Lichess permette un libro e un database, quindi l'albero dei suoi database e le
   loro partite di riferimento restano aperti. Prima della sua prima mossa, blocca solo la posizione iniziale: ogni
   partita vi passa. Su qualsiasi altra partita, tutto funziona.
-- mentre sei in un'arena da RookStudio, ogni aiuto resta bloccato anche tra due partite, e con essi i rapporti, fino a
-  *Pausa* (Alt+P) o alla fine dell'arena (vedi [Arene e tornei svizzeri](#arene-e-tornei-svizzeri)).
+- mentre è in un'arena da RookStudio, ogni aiuto resta bloccato anche tra due partite, e con essi i rapporti, fino a
+  *Pausa* (Alt+P) o alla fine dell'arena (si veda [Arene e tornei svizzeri](#arene-e-tornei-svizzeri)).
 
-Un banner nella pagina Scacchiera dice quale partita blocca cosa. La scheda Lichess della pagina Home elenca le tue
-partite in corso, prima quelle in cui tocca a te, ciascuna con il suo orologio o il tempo rimasto per muovere, e *Apri
-su lichess.org*, o *Sulla Scacchiera* una volta che RookStudio può giocare le tue partite (vedi [Una partita su
-Lichess](#una-partita-su-lichess)). Le partite del tuo bot Lichess non sono tue e non bloccano niente; durante una tua
-partita in diretta, la ricerca del bot non viene mostrata (vedi [Un bot Lichess](#un-bot-lichess)). Lichess TV non
-mostra mai le tue partite, nemmeno in evidenza, e i motori del mosaico restano a riposo durante la tua partita in
-diretta (vedi [Lichess TV](#lichess-tv)). Il tuo motore offerto alla scacchiera di analisi di lichess.org si mette in
-pausa durante la tua partita in diretta, e non analizza mai le posizioni delle tue partite per corrispondenza (vedi [Il
-tuo motore su lichess.org](#il-tuo-motore-su-lichessorg)).
+Un banner nella pagina Scacchiera dice quale partita blocca cosa. La scheda Lichess della pagina Home elenca le sue
+partite in corso, prima quelle in cui tocca a lei, ciascuna con il suo orologio o il tempo rimasto per muovere, e *Apri
+su lichess.org*, o *Sulla Scacchiera* una volta che RookStudio può giocare le sue partite (si veda [Una partita su
+Lichess](#una-partita-su-lichess)). Le partite del suo bot Lichess non sono giocate da lei e non bloccano niente; durante
+una sua partita in diretta, la ricerca del bot non viene mostrata (si veda [Un bot Lichess](#un-bot-lichess)). Lichess TV
+non mostra mai le sue partite, nemmeno in evidenza, e i motori del mosaico restano a riposo durante la sua partita in
+diretta (si veda [Lichess TV](#lichess-tv)). Il suo motore offerto alla scacchiera di analisi di lichess.org si mette in
+pausa durante la sua partita in diretta, e non analizza mai le posizioni delle sue partite per corrispondenza (si veda [Il
+suo motore su lichess.org](#il-suo-motore-su-lichessorg)).
 
-Le tue partite in corso vengono chieste con il token del tuo account quando compare la pagina Home, ogni mezzo minuto
+Le sue partite in corso vengono chieste con il token del suo account quando compare la pagina Home, ogni mezzo minuto
 finché dura una partita in diretta e ogni dieci minuti finché dura una partita per corrispondenza. La pagina Lichess
 propone una volta di sapere invece quando iniziano e finiscono, mentre RookStudio è aperto: un permesso in più, leggere
-le tue sfide; il permesso di giocare le tue partite (vedi [Su Lichess](#su-lichess)) le ascolta tramite lo stesso
-flusso. RookStudio legge le mosse solo delle partite che giochi da esso, e gioca solo le mosse che giochi tu. Senza
+le sue sfide; il permesso di giocare le sue partite (si veda [Su Lichess](#su-lichess)) le ascolta tramite lo stesso
+flusso. RookStudio legge le mosse solo delle partite che lei gioca da esso, e gioca solo le mosse che gioca lei. Senza
 nessuno dei due permessi, il blocco arriva quando compare la pagina Home.
 
-### Le tue partite finite
+### Le sue partite finite
 <!-- en: your-finished-games 3109239c -->
 
-Quando una delle tue partite finisce, RookStudio la porta in *Lichess · tuo nome*, un database creato se manca, con i
-suoi orologi, la sua apertura e, quando hai chiesto a Lichess di analizzarla, le valutazioni di Lichess. Un banner
+Quando una delle sue partite finisce, RookStudio la porta in *Lichess · suo nome*, un database creato se manca, con i
+suoi orologi, la sua apertura e, quando ha chiesto a Lichess di analizzarla, le valutazioni di Lichess. Un banner
 nella pagina Scacchiera, e una riga nella pagina Home, dicono come è finita; *Esaminala* (Invio) chiede di nuovo a
 Lichess la sua analisi, che nel frattempo può essere stata chiesta, apre la partita e ne avvia il resoconto. *Non ora*
 (Esc) mette da parte il banner.
 
-L'analisi di Lichess compare allora accanto a quella del tuo motore: la sua curva sul grafico, e la precisione secondo
+L'analisi di Lichess compare allora accanto a quella del suo motore: la curva di Lichess sul grafico, e la precisione secondo
 ciascuna analisi sotto i numeri dei due lati nella scheda Resoconto, con la stessa formula per entrambe. *Esamina subito
 le mie partite finite* della pagina Lichess avvia il resoconto da solo, a meno che la Scacchiera non contenga una
 partita con modifiche non salvate o un lavoro in corso; in quel caso lo propone il banner. Le partite di un'arena
@@ -3260,15 +3260,15 @@ arrivano allo stesso modo, con il loro resoconto proposto alla fine dell'arena.
 ### Giocatori seguiti
 <!-- en: followed-players 9a60f4cb -->
 
-La scheda *Giocatori seguiti* della pagina Lichess elenca i giocatori che il tuo account segue su Lichess e quelli che
-aggiungi per nome, ciascuno con un punto: rosso mentre gioca, con la cadenza della partita, verde quando è online. Il
+La scheda *Giocatori seguiti* della pagina Lichess elenca i giocatori che il suo account segue su Lichess e quelli che
+aggiunge per nome, ciascuno con un punto: rosso mentre gioca, con la cadenza della partita, verde quando è online. Il
 loro stato viene chiesto ogni quindici secondi mentre la scheda o il loro mosaico sono visibili, senza account.
 
 *Le loro partite nel mosaico* mostra le partite che stanno giocando nel mosaico delle trasmissioni, ciascuna analizzata
-dal tuo motore, otto al massimo, quante Lichess ne permette a un indirizzo, contando con esse i turni che segui e le
+dal suo motore, otto al massimo, quante Lichess ne permette a un indirizzo, contando con esse i turni che segue e le
 partite di Lichess TV; Lichess mostra le loro mosse con tre mosse di ritardo, a chiunque. Una partita che finisce resta
-con il suo risultato finché un'altra non ne prende il posto. Leggere chi segue il tuo account richiede un permesso in
-più, chiesto la prima volta; *Senza permesso*, vengono seguiti i giocatori aggiunti per nome. Il tuo account e le tue
+con il suo risultato finché un'altra non ne prende il posto. Leggere chi segue il suo account richiede un permesso in
+più, chiesto la prima volta; *Senza permesso*, vengono seguiti i giocatori aggiunti per nome. Il suo account e le sue
 partite non compaiono mai lì.
 
 ### Lichess TV
@@ -3282,25 +3282,25 @@ sua cadenza. L'elenco viene riletto quando compare la scheda, al massimo una vol
 *Il mosaico* mostra le partite in corso del canale nel mosaico delle trasmissioni, la sua terza fonte: la riga in alto
 passa dall'una all'altra (*Trasmissioni*, *Giocatori seguiti*, *Lichess TV*, *Tornei Lichess*), e i canali sono dei
 chip sotto di essa.
-Gli stessi riquadri, un tuo motore per ogni partita, la partita scelta a destra con *Segui sulla scacchiera*. Lichess
+Gli stessi riquadri, un suo motore per ogni partita, la partita scelta a destra con *Segui sulla scacchiera*. Lichess
 elenca fino a 30 partite per canale, e permette a un indirizzo di seguire 8 partite alla volta, contando con esse i
-turni che segui (uno ciascuno) e le partite dei giocatori seguiti: il mosaico mostra ciò che resta, prima la partita in
+turni che segue (uno ciascuno) e le partite dei giocatori seguiti: il mosaico mostra ciò che resta, prima la partita in
 evidenza. Una partita finita mostra il suo risultato per qualche secondo, poi lascia il posto a un'altra del canale.
 Lichess mostra le mosse con tre mosse di ritardo a chiunque guardi, e il mosaico lo dice.
 
 *La Scacchiera* (o un doppio clic su un riquadro) apre la partita sulla Scacchiera, che la segue; la scheda sopra la sua
 colonna dice cos'è: *Lichess TV · Blitz · la partita in evidenza, 3+0*. Quando finisce, la Scacchiera passa da sola alla
 prossima partita in evidenza del canale, e la partita lasciata resta a un Ctrl+Tab di distanza; *Resta su questa
-partita* tiene la scacchiera su di essa. *Conserva questa partita…* la mette, alla fine, in un database a tua scelta:
-*Lichess TV*, creato se manca, o un altro dei tuoi; fino ad allora aspetta nel tuo profilo, anche se RookStudio si
+partita* tiene la scacchiera su di essa. *Conserva questa partita…* la mette, alla fine, in un database a sua scelta:
+*Lichess TV*, creato se manca, o un altro dei suoi; fino ad allora aspetta nel suo profilo, anche se RookStudio si
 chiude. *Torna al mosaico* (Esc) riporta al mosaico del canale.
 
 Nella pagina Motori, la scheda di un motore ha *Lichess TV: Bot, Computer*: i migliori bot di Lichess, o giocatori
 contro la sua IA, nel mosaico, con quel motore che analizza ogni partita.
 
-Le tue partite non compaiono mai, nemmeno in evidenza: quelle del tuo account collegato e del tuo bot Lichess (vedi [Un
-bot Lichess](#un-bot-lichess)). Finché dura una delle tue partite in diretta, i motori del mosaico restano a riposo
-(vedi [Fair play](#fair-play)). Cosa esce dalla macchina: il canale chiesto e le partite seguite, senza account; niente
+Le sue partite non compaiono mai, nemmeno in evidenza: quelle del suo account collegato e del suo bot Lichess (si veda [Un
+bot Lichess](#un-bot-lichess)). Finché dura una delle sue partite in diretta, i motori del mosaico restano a riposo
+(si veda [Fair play](#fair-play)). Cosa esce dalla macchina: il canale chiesto e le partite seguite, senza account; niente
 viene conservato da solo. Ctrl+K ha *Lichess TV*, ogni canale nel mosaico (e sulla Scacchiera una volta letta la
 scheda), e, per la partita della Scacchiera, restarci o passare alla prossima partita del canale, conservarla, e tornare
 al mosaico.
@@ -3311,10 +3311,10 @@ al mosaico.
 La scheda *Tornei Lichess* della pagina Lichess elenca le arene di Lichess in corso e in arrivo, lette senza account:
 *Rapida*, *Classica* o *Tutte*, ogni riga con il suo nome, la sua cadenza, quando (*mancano 38 min*, *tra 40 min*), i
 suoi giocatori, *Segui*, e *Partecipa* o il motivo per cui non si può: *Blitz: su lichess.org* (un clic lo apre),
-*condizione non soddisfatta* (sotto il mouse, quale, con i tuoi numeri). Le arene delle varianti non sono mostrate;
+*condizione non soddisfatta* (sotto il mouse, quale, con i suoi numeri). Le arene delle varianti non sono mostrate;
 l'elenco viene riletto quando compare la scheda, al massimo una volta al minuto.
 
-*I tornei svizzeri delle tue squadre*, sotto, elenca quelli delle squadre di cui fai parte: leggere le tue squadre
+*I tornei svizzeri delle sue squadre*, sotto, elenca quelli delle squadre di cui fa parte: leggere le sue squadre
 richiede un permesso in più, `team:read`, chiesto una volta sola (*Leggi le mie squadre…*). Ogni riga indica i suoi
 turni, la sua cadenza, quando, i suoi giocatori, e *Partecipa*; *Segui* mentre è in corso; *Conservalo in un
 database…* una volta finito.
@@ -3322,11 +3322,11 @@ database…* una volta finito.
 *Segui* mostra il torneo nel mosaico delle trasmissioni, la sua quarta fonte accanto a *Trasmissioni*, *Giocatori
 seguiti* e *Lichess TV*: le partite in corso dei suoi primi otto, come le dà il torneo, con una partita finita che lascia
 il posto alla successiva; Lichess mostra le loro mosse con tre mosse di ritardo, e permette a un indirizzo di seguire
-otto partite alla volta, contando con esse i turni e i giocatori che segui; ciascuna analizzata dal tuo motore, come fa
+otto partite alla volta, contando con esse i turni e i giocatori che segue; ciascuna analizzata dal suo motore, come fa
 il mosaico. A destra, la sua classifica, chiesta ogni 15 secondi: il posto di ogni giocatore, il rating, il foglio (i
 punti di ogni partita, la più recente per ultima come su lichess.org, i punti raddoppiati di una serie in arancione) e
 il punteggio; quella di uno svizzero dopo il suo ultimo turno. Un clic sceglie una partita, un doppio clic la apre nella
-pagina Scacchiera; la tua partita non compare mai. Uno svizzero non elenca le sue partite in corso: vengono trovate per
+pagina Scacchiera; la sua partita non compare mai. Uno svizzero non elenca le sue partite in corso: vengono trovate per
 giocatore, quelle dei suoi primi otto, a ogni turno. Senza account; niente viene conservato da solo. Ctrl+K ha *Tornei
 Lichess: arene e tornei svizzeri*, *Segui l'arena: …* (una volta che la scheda ha letto l'elenco) e il torneo seguito
 nel mosaico.
@@ -3334,20 +3334,20 @@ nel mosaico.
 ### Preparare una partita
 <!-- en: preparing-a-game 2c8891af -->
 
-La scheda *Prepara una partita contro* della pagina Lichess prende un nome Lichess e apre il suo dossier (vedi [Il
+La scheda *Prepara una partita contro* della pagina Lichess prende un nome Lichess e apre il suo dossier (si veda [Il
 dossier di un giocatore](#il-dossier-di-un-giocatore)) con la sua fonte Lichess spuntata. Le partite dell'avversario
 nell'ultimo anno, blitz, rapide e classiche, entrano in un database a parte, *Lichess · nome*, sincronizzato di nuovo
 la volta successiva, e il suo profilo pubblico ne dà il livello. Il dossier mostra poi cosa gioca online accanto a ciò
-che i tuoi database hanno di lui (il giocatore di cui è l'account Lichess, una volta collegato), le tue partite contro
-di lui (con il tuo account collegato), e le linee che gioca spesso a cui i tuoi repertori non rispondono, su entrambe le
-fonti, prima le più frequenti; un clic su una di esse la apre sulla Scacchiera, con la scheda Albero sulle sue partite.
-A Lichess vanno solo il suo nome e quei filtri. Mentre una tua partita contro di lui si gioca su Lichess, il dossier non
-mostra niente di lui.
+che i suoi database hanno di lui (il giocatore di cui è l'account Lichess, una volta collegato), le partite giocate da lei
+contro di lui (con il suo account collegato), e le linee che gioca spesso a cui i suoi repertori non rispondono, su
+entrambe le fonti, prima le più frequenti; un clic su una di esse la apre sulla Scacchiera, con la scheda Albero sulle sue
+partite. A Lichess vanno solo il suo nome e quei filtri. Mentre una sua partita contro di lui si gioca su Lichess, il
+dossier non mostra niente di lui.
 
 ### Le valutazioni di Lichess, offline
 <!-- en: lichesss-evaluations-offline e972bc19 -->
 
-La scheda *Valutazioni di Lichess, offline* conserva sul tuo disco ciò che i server di Lichess hanno calcolato per 418
+La scheda *Valutazioni di Lichess, offline* conserva sul suo disco ciò che i server di Lichess hanno calcolato per 418
 milioni di posizioni (database.lichess.org, CC0): per ciascuna, la valutazione, la profondità e la prima mossa della sua
 ricerca più profonda. Dopo non si chiede più niente alla rete, e una valutazione compare subito ovunque Lichess ne
 abbia una.
@@ -3355,10 +3355,10 @@ abbia una.
 - **Cosa viene conservato**: tutte le posizioni (circa 3,6 GB), o solo le aperture (circa 1,5 GB), cioè le posizioni
   con 24 pezzi o più sulla scacchiera, pedoni compresi. Il file di Lichess non dà il numero di mossa: nelle partite di
   Lichess, 24 pezzi o più sono l'89 % delle posizioni delle prime 20 mosse e l'8 % di quelle successive. Le linee di
-  Lichess sono escluse: occuperebbero quasi cinque volte lo spazio, per ciò che il tuo motore ritrova in un secondo.
+  Lichess sono escluse: occuperebbero quasi cinque volte lo spazio, per ciò che il suo motore ritrova in un secondo.
 - **Scarica e prepara** (Invio) legge il file di Lichess, circa 21 GB, mentre si scarica, e ne conserva solo ciò che
-  hai scelto; *Un file già scaricato…* legge invece `lichess_db_eval.jsonl.zst` dal tuo disco. Durante la preparazione
-  serve poco più del doppio dello spazio di ciò che conserva; la scheda dice quanto spazio libero ha il tuo disco.
+  ha scelto; *Un file già scaricato…* legge invece `lichess_db_eval.jsonl.zst` dal suo disco. Durante la preparazione
+  serve poco più del doppio dello spazio di ciò che conserva; la scheda dice quanto spazio libero ha il suo disco.
 - Le posizioni lette rispondono qualche milione alla volta, senza aspettare la fine. *Annulla*, un'interruzione di rete
   o la chiusura del programma: *Continua* riprende il file da dove si era fermato, *Ricomincia* dimentica ciò che è
   stato letto.
@@ -3375,8 +3375,8 @@ Compaiono in tre punti:
   più a fondo);
 - la scheda Albero: una colonna *Val.*, la valutazione dopo ogni mossa.
 
-Cosa esce dalla macchina: la richiesta del file a database.lichess.org, e nient'altro. Mentre una delle tue partite si
-gioca su Lichess, si nascondono come fa il motore (vedi [Fair play](#fair-play)).
+Cosa esce dalla macchina: la richiesta del file a database.lichess.org, e nient'altro. Mentre una delle sue partite si
+gioca su Lichess, si nascondono come fa il motore (si veda [Fair play](#fair-play)).
 
 ### Online per l'analisi
 <!-- en: online-for-the-analysis 1f447190 -->
@@ -3385,29 +3385,29 @@ Tre servizi, per ciascuno dei quali viene chiesto al primo utilizzo (per questa 
 cambiano qui:
 
 - **La valutazione cloud di Lichess**, nella scheda Analisi: viene inviato il FEN di ogni posizione mostrata, senza
-  account, e Lichess risponde con le linee che i suoi server hanno già calcolato, quando le ha. Il tuo motore risponde
+  account, e Lichess risponde con le linee che i suoi server hanno già calcolato, quando le ha. Il suo motore risponde
   sempre.
-- **Finali online, fino a 7 pezzi**: per una posizione con sette pezzi o meno che le tablebase sul tuo disco non
+- **Finali online, fino a 7 pezzi**: per una posizione con sette pezzi o meno che le tablebase sul suo disco non
   conoscono, il suo FEN viene inviato alle tablebase di Lichess, senza account. Danno il verdetto e quanto è lontana la
   fine, nella scheda Analisi, e ogni mossa secondo il suo esito nella scheda Finali, con le linee principali delle sue
-  mosse (vedi [La scheda Finali](#la-scheda-finali)). Una vittoria che la regola delle cinquanta mosse trasforma in
+  mosse (si veda [La scheda Finali](#la-scheda-finali)). Una vittoria che la regola delle cinquanta mosse trasforma in
   patta, una «cursed win» nelle parole delle tablebase, viene detta «vinta, ma patta per la regola delle cinquanta
   mosse». Con otto pezzi e pedoni contrapposti, danno il verdetto e le mosse fino alla prossima cattura, promozione o
   matto. La verifica dei finali di un torneo finito chiede loro qualche posizione per partita, una volta autorizzate per
-  quella verifica o sempre (vedi [Verificare i finali con le
+  quella verifica o sempre (si veda [Verificare i finali con le
   tablebase](#verificare-i-finali-con-le-tablebase)).
 - **L'esploratore di Lichess**, nella scheda Albero: per ogni posizione, il suo FEN e il filtro scelto vengono inviati
-  con il tuo token; richiede un account collegato. Non viene inviato niente dei tuoi database.
+  con il suo token; richiede un account collegato. Non viene inviato niente dei suoi database.
 
-Le risposte vengono conservate nel tuo profilo: quelle delle tablebase per sempre, quelle del cloud per un mese. Quando
+Le risposte vengono conservate nel suo profilo: quelle delle tablebase per sempre, quelle del cloud per un mese. Quando
 Lichess chiede una pausa (troppe richieste in poco tempo), compare il conto alla rovescia; offline, viene indicato ciò
 che funziona ancora.
 
 ## L'assistente
 <!-- en: the-assistant d3ffeeba -->
 
-L'assistente commenta le tue partite e risponde alle tue domande su di esse, sulla tua macchina. Si basa su ciò che
-stabiliscono il tuo motore, i tuoi database e le tablebase, e lo dice a parole; quando niente lo stabilisce, lo dice.
+L'assistente commenta le sue partite e risponde alle sue domande su di esse, sulla sua macchina. Si basa su ciò che
+stabiliscono il suo motore, i suoi database e le tablebase, e lo dice a parole; quando niente lo stabilisce, lo dice.
 Scrive in inglese o in francese (in inglese per le altre lingue dell'interfaccia).
 
 ### Il suo modello
@@ -3417,16 +3417,16 @@ L'assistente ha bisogno del suo modello, *RookStudio commentary v11*, scaricato 
 2,7 GB sul disco, e circa 3 GB di memoria mentre è in uso), verificato all'arrivo; un download interrotto riprende da
 dove era arrivato. Il primo riquadro della scheda Domande, di *Commenta questa mossa* e del resoconto lo propone; *Un
 file GGUF sul disco…* prende un altro modello, che risponde alle domande ma non ha imparato i commenti di RookStudio
-(quelli restano predefiniti). Solo il download del modello passa da Internet: le tue partite, le tue domande e le sue
-risposte restano sulla macchina.
+(quelli restano predefiniti). Solo il download del modello passa da Internet: le sue partite, le sue domande e le
+risposte dell'assistente restano sulla macchina.
 
 Gira in un processo proprio, sulla GPU quando ce n'è una utilizzabile (un commento in circa un quarto di secondo),
 altrimenti sul processore (circa 3 secondi). Viene caricato alla prima domanda o al primo commento, e scaricato dalla
 memoria dopo un quarto d'ora di inattività, o con *Scarica dalla memoria* (nella pagina Home, in **Impostazioni**, o in
 Ctrl+K).
-Mentre un torneo usa la GPU, risponde sul processore (*Usa comunque la GPU* se vuoi); un driver grafico che non
+Mentre un torneo usa la GPU, risponde sul processore (*Usa comunque la GPU* se vuole); un driver grafico che non
 funziona lo manda sul processore, e *Riprova la GPU* riprova. *Impostazioni* > *Assistente*: il suo modello, la GPU o
-il processore, i minuti prima che venga scaricato dalla memoria (0: resta caricato finché non premi *Scarica dalla
+il processore, i minuti prima che venga scaricato dalla memoria (0: resta caricato finché non preme *Scarica dalla
 memoria*).
 
 Senza il modello, tutto il resto funziona: l'analisi, i numeri del resoconto, i commenti predefiniti, l'albero.
@@ -3454,12 +3454,12 @@ corsivo, dopo un fumetto; passando il mouse, su cosa si basa ciascuno: il motore
 della teoria, il modello o un testo predefinito. Senza il modello, i commenti sono predefiniti, scritti a partire dagli
 stessi fatti.
 
-Una mossa che ha già un commento (tuo, dell'analisi di Lichess di una partita, dell'annotatore di una partita) lo
+Una mossa che ha già un commento (scritto da lei, dell'analisi di Lichess di una partita, dell'annotatore di una partita) lo
 conserva così com'è: quello dell'assistente viene dopo, a parte, in un riquadro del suo colore sotto il suo nome. Nel
 PGN sono due commenti di seguito, quello dell'assistente segnato `[%rs assistant]`; un altro programma legge due
 commenti, e RookStudio ridà a ciascuno il suo posto. Ctrl+Z toglie il commento dell'assistente. Un doppio clic lo
-corregge, e diventa tuo: su una mossa che ha già un tuo commento, il testo corretto viene aggiunto dopo di esso, come un
-unico commento. Anche una risposta della scheda Domande aggiunta alla notazione è un commento dell'assistente.
+corregge, e diventa un commento di lei: su una mossa che ha già un suo commento, il testo corretto viene aggiunto dopo di
+esso, come un unico commento. Anche una risposta della scheda Domande aggiunta alla notazione è un commento dell'assistente.
 
 ## Suite di test
 <!-- en: test-suites 2127eb6d -->
@@ -3491,12 +3491,12 @@ un'esecuzione precedente della stessa suite, per confrontare versioni di un moto
 **Tornei → Nuovo torneo** apre la configurazione: una scheda di righe ripiegate che dicono come si giocano le partite,
 i partecipanti con la libreria dei motori accanto, e un riepilogo aggiornato in tempo reale a destra (numero di
 partite, partite per motore, durata stimata, aperture, impostazioni comuni, handicap di tempo). La configurazione
-dell'ultimo torneo viene conservata, quindi testare di nuovo due versioni di un motore significa: scegli A e B,
+dell'ultimo torneo viene conservata, quindi testare di nuovo due versioni di un motore significa: scelga A e B,
 **Avvia**.
 
 Tutto nella pagina si può fare da tastiera: Tab e le frecce spostano tra le righe, gli elenchi e i pulsanti, Invio o
 Spazio aprono una riga o un elenco, e lì funzionano i tasti dei [partecipanti e della
-libreria](#partecipanti-e-libreria). **Avvia** crea il torneo e lo gioca; **Metti in coda** lo tiene per dopo (vedi
+libreria](#partecipanti-e-libreria). **Avvia** crea il torneo e lo gioca; **Metti in coda** lo tiene per dopo (si veda
 [Coda e rilancio](#coda-e-rilancio)).
 
 ### Il riepilogo e i suoi controlli
@@ -3509,7 +3509,7 @@ torneo non parte. `--run` dice lo stesso. Quando il budget di memoria di **Impos
 meno partite di quante ne indica il parallelismo, il riepilogo dice quante (ogni partita occupa l'`Hash` dei suoi due
 motori e ciò che i loro processi occupano in più), e così la riga *Parallelismo*; lo stesso per le partite con un
 motore che usa una GPU, rispetto alle *GPU*. Nomina anche i motori il cui programma è cambiato dal loro ultimo torneo
-(una nuova build), con *Cosa è cambiato* quando la scheda del motore elenca nuovi predefiniti o nuove opzioni (vedi
+(una nuova build), con *Cosa è cambiato* quando la scheda del motore elenca nuovi predefiniti o nuove opzioni (si veda
 [Programmi ricompilati](#programmi-ricompilati)).
 
 Ciò che andrebbe storto viene detto con il motore, la risorsa e la soluzione, un pulsante sotto la riga (la tavolozza
@@ -3562,7 +3562,7 @@ elenco e i suoi dettagli propongono *Aggiorna* (il profilo prende la modifica, p
   disattivati;
 - aperture: nessun libro, o le 960 posizioni di Chess960.
 
-Un tuo profilo salvato con il nome di un predefinito ne prende il posto; eliminarlo (dal suo elenco, dopo una
+Un suo profilo salvato con il nome di un predefinito ne prende il posto; eliminarlo (dal suo elenco, dopo una
 conferma) riporta il predefinito, e le configurazioni e i modelli che lo usavano ne conservano i valori. I profili
 sono conservati in `profiles.json` nella cartella del profilo, e la tavolozza dei comandi (Ctrl+K) li elenca:
 sceglierne uno lo applica alla configurazione. La tavolozza apre anche ogni riga della configurazione per titolo, e
@@ -3637,8 +3637,8 @@ posto (una stella per le teste di serie di un gauntlet), il suo nome, il suo Elo
 diverso dalle impostazioni comuni ("Hash 512 MB · 80 % del tempo") e ⋯, evidenziato quando ha impostazioni proprie.
 ⋯, un clic destro o il tasto Menu le aprono: il suo `Hash`, i suoi `Threads`, nodi o profondità fissi, handicap di
 tempo (una percentuale della cadenza, per un orologio), il suo *Libro*, *Questo motore ancora una volta, con un altro
-libro*, gli spostamenti e *Rimuovi*. L'ordine dell'elenco definisce le teste di serie: trascina i partecipanti per
-riordinarli (prima le teste di serie), o premi Ctrl+Su o Ctrl+Giù per mandarli in cima o in fondo, Alt+Su o Alt+Giù
+libro*, gli spostamenti e *Rimuovi*. L'ordine dell'elenco definisce le teste di serie: trascini i partecipanti per
+riordinarli (prima le teste di serie), o prema Ctrl+Su o Ctrl+Giù per mandarli in cima o in fondo, Alt+Su o Alt+Giù
 per spostarli di uno. Ctrl o Maiusc clic ne seleziona diversi; Canc (o *Rimuovi*) li toglie.
 
 In un incontro a squadre il posto è la squadra e la scacchiera, A1, A2… per la squadra A, B1, B2… per la squadra B,
@@ -3648,13 +3648,13 @@ squadre dalle metà dell'elenco (la tavolozza dei comandi propone lo stesso). Un
 già scelte entra nella più piccola. Il riepilogo dice quanti motori ha ogni squadra, e un avvio viene rifiutato, con il
 motivo, quando una squadra è vuota o, scacchiera per scacchiera, quando le squadre hanno dimensioni diverse.
 
-La libreria elenca i motori attivi con il loro Elo di riferimento, ordinati per nome o per Elo (clicca sulla colonna),
+La libreria elenca i motori attivi con il loro Elo di riferimento, ordinati per nome o per Elo (clicchi sulla colonna),
 un `!` su quelli con un problema (programma mancante o ricompilato, ultima verifica fallita: il tooltip dice quale) e
 un ✓ su quelli che giocano già. Il filtro cerca nei nomi, nei nomi dichiarati dai motori, nei loro autori, programmi,
 note e gruppi (Ctrl+F gli dà la tastiera; Invio al suo interno aggiunge i motori selezionati, o il primo mostrato); un
-chip per gruppo mostra solo quel gruppo, e *Aggiungi tutti quelli mostrati* aggiunge l'intero gruppo. Fai doppio clic
-su un motore, o selezionane diversi con Ctrl o Maiusc (Ctrl+A: tutti quelli mostrati) e premi Invio, per aggiungerli;
-oppure trascinali in un punto tra i partecipanti. *Suggerisci…* seleziona gli N motori attivi che funzionano e il cui
+chip per gruppo mostra solo quel gruppo, e *Aggiungi tutti quelli mostrati* aggiunge l'intero gruppo. Faccia doppio clic
+su un motore, o ne selezioni diversi con Ctrl o Maiusc (Ctrl+A: tutti quelli mostrati) e prema Invio, per aggiungerli;
+oppure li trascini in un punto tra i partecipanti. *Suggerisci…* seleziona gli N motori attivi che funzionano e il cui
 Elo di riferimento è il più vicino a quello del primo partecipante (il motore in prova di un gauntlet), al massimo a
 150 di distanza per impostazione predefinita; Invio li aggiunge. Per un match, la libreria riempie A, poi B (B viene
 sostituito quando entrambi sono scelti), e un motore trascinato su A o B ne prende il posto.
@@ -3675,9 +3675,9 @@ anche se nel frattempo il file PGN cambia.
 
 Finché la posizione è in quel libro, il partecipante gioca subito la mossa del libro, scelta secondo i pesi del libro
 così come li rende la *Casualità* delle aperture (anche nel popup *Libro*, la stessa per tutti i libri del torneo:
-vedi [Aperture](#aperture)); poi subentra il suo motore. Le aperture del torneo, se ci sono, vengono giocate per prime,
+si veda [Aperture](#aperture)); poi subentra il suo motore. Le aperture del torneo, se ci sono, vengono giocate per prime,
 da ogni motore; i libri EPD danno solo quelle e sono in grigio nell'elenco. Per confrontare libri con un solo motore,
-scegli *Questo motore ancora una volta, con un altro libro* nel suo menu ⋯: ogni copia gioca come `<engine> (<book>)`,
+scelga *Questo motore ancora una volta, con un altro libro* nel suo menu ⋯: ogni copia gioca come `<engine> (<book>)`,
 così i suoi risultati e il suo rating restano separati. In un match i pulsanti *Libro* stanno accanto ad A e B, e un
 motore può giocare contro se stesso con due libri. Le mosse di libro sono marcate `{book}` nel PGN; passare il mouse
 su un nome nella classifica mostra il suo libro. Anche i motori WinBoard possono averne uno.
@@ -3726,7 +3726,7 @@ viene disattivata automaticamente quando un motore ha `Threads` > 1. Compare un 
 supera i thread hardware (o, con un orologio e più partite insieme, i core fisici). Una partita da sola può usare tutti
 i thread hardware: i suoi due motori pensano a turno e non rallentano nessun'altra partita, quindi la riga sotto il
 campo dice solo che oltre i core fisici l'hyperthreading aggiunge poca velocità. *Gioca su* sceglie la macchina su cui
-gioca il torneo (vedi [Un torneo su una macchina](#un-torneo-su-una-macchina)).
+gioca il torneo (si veda [Un torneo su una macchina](#un-torneo-su-una-macchina)).
 ### Aperture
 <!-- en: openings 0592eef6 -->
 
@@ -3757,8 +3757,8 @@ varianti annidate comprese; una linea che le semimosse riducono a una già data 
 volta. Senza, viene giocata solo la linea principale di ogni partita, e il riepilogo dice quante varianti non vengono
 giocate, con *Gioca le sue varianti*. Le linee vengono scritte una volta in `<book>-lines.pgn` nella cartella del
 torneo, tagliate alle semimosse, e giocate come qualsiasi libro PGN, che la riga sotto la classifica nomina con le sue
-varianti. Per provare più mosse in una posizione, scrivile come varianti di una sola partita
-(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), togli la spunta a *Ordine casuale*, e ognuna viene giocata
+varianti. Per provare più mosse in una posizione, le scriva come varianti di una sola partita
+(`12...Qc7 (12...d6) (12...d5) (12...f6) (12...O-O)`), tolga la spunta a *Ordine casuale*, e ognuna viene giocata
 tanto quanto le altre, nell'ordine del libro, due volte ciascuna a colori invertiti; la scheda *Aperture* dà poi i
 risultati di ognuna. Anche i libri PGN propri dei partecipanti contano con essa le mosse delle loro varianti, come
 quelle delle loro partite (ogni mossa una volta per partita); viene mostrata per loro anche senza un libro PGN.
@@ -3799,7 +3799,7 @@ una valutazione, facoltativamente con entrambi i motori d'accordo), un numero ma
 <!-- en: pgn-and-misc ddcc7fe4 -->
 
 - Nome dell'evento: il suo tooltip nomina i due file PGN in cui viene scritta ogni partita.
-- *Aggiungi anche ogni partita a*: un tuo file PGN a cui ogni torneo aggiunge le sue partite, come `-pgnout` di
+- *Aggiungi anche ogni partita a*: un suo file PGN a cui ogni torneo aggiunge le sue partite, come `-pgnout` di
   cutechess (mai sovrascritto, nello stile di commento ChessBase / Lichess o cutechess), nell'ordine del calendario: le
   due partite di un'apertura una accanto all'altra, i turni in ordine, in qualunque ordine finiscano. Una partita
   attende lì finché quelle precedenti non sono scritte; una ripresa continua; quando il file non si può scrivere
@@ -3811,7 +3811,7 @@ una valutazione, facoltativamente con entrambi i motori d'accordo), un numero ma
   impostazione predefinita perché i grafici della scheda *Partite* li leggono (pv rende il PGN sensibilmente più
   grande). Con tutti disattivati, il commento di una mossa tiene solo la sua valutazione, la profondità e il tempo.
 - *Riavvia un motore che va in crash*, e *Ferma il torneo quando un motore non parte* (disattivato per impostazione
-  predefinita: vedi [Un motore che non parte](#un-motore-che-non-parte)).
+  predefinita: si veda [Un motore che non parte](#un-motore-che-non-parte)).
 - Conservare il log del motore di ogni partita (viene sempre conservato per le partite finite male).
 - *Verifica le PV di matto*: la PV di una valutazione di matto deve avere la lunghezza giusta e finire con un matto.
   Ogni PV viene verificata per mosse illegali, mosse dopo la fine della partita e una mossa migliore che non è la sua
@@ -3822,21 +3822,21 @@ una valutazione, facoltativamente con entrambi i motori d'accordo), un numero ma
 
 - **Confrontare due versioni di un motore**: un SPRT, miglioramento [0, 3] per una modifica pensata per guadagnare,
   non regressione [-5, 0] per una semplificazione o una pulizia del codice. Prima una cadenza breve (10+0.1), poi una
-  lunga (60+0.6) per ciò che passa. Usa un libro di posizioni equilibrate, non la posizione iniziale: altrimenti ogni
+  lunga (60+0.6) per ciò che passa. Usi un libro di posizioni equilibrate, non la posizione iniziale: altrimenti ogni
   partita sarebbe una di poche aperture.
-- **Parallelismo**: lascialo automatico. Con un orologio, più partite dei core fisici meno uno fanno rallentare i
+- **Parallelismo**: lo lasci automatico. Con un orologio, più partite dei core fisici meno uno fanno rallentare i
   motori a vicenda, e i risultati si falsano; con nodi o una profondità per mossa, può giocare ogni thread hardware.
 - **Threads**: 1 per motore per i test; molte partite da un thread ciascuna danno più risultati all'ora di poche
-  partite da molti thread. Dai a ogni motore gli stessi `Threads` e `Hash` in *Impostazioni dei motori*. Per vedere
-  come due motori giocano una posizione con tutta la macchina, dai loro tutti i thread hardware e porta *Parallelismo*
+  partite da molti thread. Dia a ogni motore gli stessi `Threads` e `Hash` in *Impostazioni dei motori*. Per vedere
+  come due motori giocano una posizione con tutta la macchina, dia loro tutti i thread hardware e porti *Parallelismo*
   a 1: non pensano mai sul tempo dell'avversario, quindi pensano a turno.
 - **Hash**: abbastanza per la cadenza (da 16 a 64 MB a 10+0.1, 256 MB a 40/15 e oltre); il riepilogo dice quando
   l'hash delle partite non entra più nella memoria.
 - **Aggiudicazione**: il profilo standard fa risparmiare tempo nei tornei lunghi senza cambiare molto i risultati;
-  lasciala disattivata per testare i finali di un motore, o usa le tablebase.
+  la lasci disattivata per testare i finali di un motore, o usi le tablebase.
 - **Aperture**: l'ordine casuale con un seme fisso permette di rigiocare un test esattamente; *La stessa apertura per
   tutte le coppie di un turno* è più equa in un girone all'italiana con pochi cicli.
-- **Più tornei**: dai a quello che conta di più un peso maggiore invece di mettere in pausa gli altri (vedi [Più tornei
+- **Più tornei**: dia a quello che conta di più un peso maggiore invece di mettere in pausa gli altri (si veda [Più tornei
   insieme](#più-tornei-insieme)).
 
 ## Svolgimento di un torneo
@@ -3875,7 +3875,7 @@ e il tempo rimanente, gli ultimi risultati.
 *Ricerca per motore* dà la media di ogni motore sulle mosse che ha cercato, escluse le mosse di libro: profondità, NPS,
 tempo per mossa, tempo di decisione e uso del processore; un clic su una colonna ordina i motori secondo quella. Accanto
 ai suoi NPS, ×4 dice che il motore cerca con 4 thread: conta più nodi che con uno solo senza essere per questo più
-veloce, quindi confronta i suoi NPS con quelli dei motori che ne hanno altrettanti. Gli NPS richiedono motori che li
+veloce, quindi confronti i suoi NPS con quelli dei motori che ne hanno altrettanti. Gli NPS richiedono motori che li
 forniscano, e *nps* in *PGN e varie* per essere riletti alla ripresa.
 
 Entrambi contano le partite da aperture sbilanciate, e le aperture sostituite, quando la configurazione le cerca, con
@@ -3921,7 +3921,7 @@ sotto di essi.
 
 *Tabellone*, solo per un'eliminazione diretta: il tabellone, turno per turno, con il punteggio di ogni match.
 *Calendario*: ogni coppia di partite per ciclo o per turno, con il suo stato e l'apertura che gioca (una volta
-iniziata, o una volta iniziato il suo turno quando il turno ne condivide una), e le modifiche al torneo (vedi
+iniziata, o una volta iniziato il suo turno quando il turno ne condivide una), e le modifiche al torneo (si veda
 [Modificare un torneo in corso](#modificare-un-torneo-in-corso)).
 
 ### Diretta
@@ -3929,7 +3929,7 @@ iniziata, o una volta iniziato il suo turno quando il turno ne condivide una), e
 
 Le partite in corso, come un mosaico di scacchiere o una sola partita in primo piano con gli orologi, la ricerca in
 corso di ogni motore (profondità, valutazione, nodi, nps, PV in SAN), l'elenco delle mosse e il grafico della partita
-(vedi [Il grafico della partita](#il-grafico-della-partita)): le valutazioni dei due motori, e nelle sue schede le loro
+(si veda [Il grafico della partita](#il-grafico-della-partita)): le valutazioni dei due motori, e nelle sue schede le loro
 probabilità di vittoria, il tempo per mossa con il tempo di decisione, la profondità con la seldepth, i nodi, la
 velocità, gli accessi alle tablebase, quanto distano, o quante semimosse una PV ripete di ciò che la PV dell'altro
 motore aveva previsto. Le quote di vittoria/patta/sconfitta (`UCI_ShowWDL`, attivato per i motori che lo hanno quando
@@ -3937,7 +3937,7 @@ vengono aggiunti) seguono ogni riga di ricerca; la scheda *V/P/S* le disegna com
 basso.
 
 Quando c'è spazio (una partita in primo piano, un pannello grande), ogni motore ha il suo riquadro: il logo alto quanto
-il nome e l'orologio (quando i loghi sono attivi, vedi [Aspetto](#aspetto)), cosa fa (pensa, o la mossa che ha giocato),
+il nome e l'orologio (quando i loghi sono attivi, si veda [Aspetto](#aspetto)), cosa fa (pensa, o la mossa che ha giocato),
 la sua ricerca cifra per cifra (profondità e seldepth, valutazione, nodi, velocità, gli accessi alle tablebase e il
 riempimento dell'hash quando il motore li invia, il tempo speso sulla mossa finora) e tutta la sua PV; il motore che
 attende mostra ciò che diceva quando ha giocato, con il momento in cui si è deciso. Accanto al mosaico, il pannello
@@ -3966,7 +3966,7 @@ pagina.
 Sotto la scacchiera: il contatore delle 50 mosse (semimosse dall'ultima cattura o mossa di pedone, su 100), la
 differenza di materiale con i pezzi che una parte ha in più, e i pezzi rimasti, marcati *TB* quando l'aggiudicazione
 con le tablebase può terminare la partita; *Dettagli sotto le scacchiere* li aggiunge al mosaico. Sotto di essi, i
-pulsanti per scorrere le mosse (vedi [Le scacchiere e i loro pulsanti](#le-scacchiere-e-i-loro-pulsanti)): la
+pulsanti per scorrere le mosse (si veda [Le scacchiere e i loro pulsanti](#le-scacchiere-e-i-loro-pulsanti)): la
 partita in primo piano, o una scacchiera staccata, si può riportare indietro mentre prosegue (anche con ← → Inizio
 Fine, un clic su una mossa dell'elenco o sulla curva), con la posizione precedente mostrata e la sua mossa segnata
 nell'elenco e sulla curva; *Torna alla mossa attuale* (o Fine, o un clic sull'ultima mossa) la riporta a seguire la
@@ -3977,8 +3977,8 @@ motore e la risposta che si aspetta, più chiara, nel colore dell'avversario, su
 quelle staccate (non sul mosaico), quando mostra la mossa attuale. In un gauntlet, *Motore testato in basso* (attivo
 per impostazione predefinita) mostra ogni nuova partita dal lato del motore testato; ruotare la scacchiera (F, o il suo
 pulsante) la capovolge comunque fino alla partita successiva. *Stacca* apre una scacchiera in una finestra propria. Un
-clic destro su una scacchiera termina la sua partita con un risultato (vedi [Modificare un torneo in
-corso](#modificare-un-torneo-in-corso)). *Schermo grande* mostra la partita seguita a tutta finestra (vedi [Schermo
+clic destro su una scacchiera termina la sua partita con un risultato (si veda [Modificare un torneo in
+corso](#modificare-un-torneo-in-corso)). *Schermo grande* mostra la partita seguita a tutta finestra (si veda [Schermo
 grande](#schermo-grande)).
 
 ### Schermo grande
@@ -4004,7 +4004,7 @@ finestra principale continua; agganciata nella finestra principale, lo mostra la
 
 Le partite terminate con la loro apertura (codice ECO e nome), e una scacchiera di riproduzione: i pulsanti sotto di
 essa, ← → Inizio Fine e F, o un clic su una mossa o sul grafico; gli stessi dettagli sotto di essa e lo stesso grafico
-della partita che in *Diretta* (vedi [Il grafico della partita](#il-grafico-della-partita)), dai campi con cui è stato
+della partita che in *Diretta* (si veda [Il grafico della partita](#il-grafico-della-partita)), dai campi con cui è stato
 scritto il PGN: un grafico il cui campo il torneo non ha scritto si trova nel menu `⋯` del grafico della partita, in
 grigio, e lo dice con un pulsante verso le opzioni PGN della configurazione.
 
@@ -4023,8 +4023,8 @@ come li scrivono le liste, `<engine> 64-bit 4CPU` (modificabile per ogni parteci
 che non si tolga la spunta; il `PlyCount` di una partita persa per mossa illegale conta solo le mosse scritte. Il
 tester e il sito vengono ricordati.
 
-*Log del motore* apre il log di una partita che ne ha uno (vedi [File](#file)). Un clic destro su una partita la
-rigioca, la annulla o ne fissa il risultato (vedi [Modificare un torneo in corso](#modificare-un-torneo-in-corso)).
+*Log del motore* apre il log di una partita che ne ha uno (si veda [File](#file)). Un clic destro su una partita la
+rigioca, la annulla o ne fissa il risultato (si veda [Modificare un torneo in corso](#modificare-un-torneo-in-corso)).
 
 ### La scheda Aperture
 <!-- en: the-openings-tab c51dd29a -->
@@ -4032,7 +4032,7 @@ rigioca, la annulla o ne fissa il risultato (vedi [Modificare un torneo in corso
 Risultati per posizione di partenza: le sue coppie di partite, il punteggio del Bianco, le patte, e quante coppie il
 Bianco ha vinto due volte, il Nero ha vinto due volte (l'apertura favorisce un colore) o un motore ha vinto due volte
 (distingue i motori), con la lunghezza media. Ordinabili per qualsiasi colonna, filtrate sulle sbilanciate, sulle
-patte o sulle decisive, o su quelle *Segnalate come sbilanciate durante le partite* (vedi [Aperture](#aperture) nella
+patte o sulle decisive, o su quelle *Segnalate come sbilanciate durante le partite* (si veda [Aperture](#aperture) nella
 configurazione: marcate `!`, il loro numero accanto al conteggio, con le aperture sostituite). *Esporta come EPD…*
 scrive le posizioni mostrate, per conservarle o per ripulire un libro, con *Senza le sbilanciate* (attivo per
 impostazione predefinita, mostrato appena un'apertura viene segnalata) che esclude quelle segnalate. Un clic mostra la
@@ -4042,17 +4042,17 @@ partite, e le colonne e i filtri sulle coppie non vengono mostrati.
 ### Pannelli e layout
 <!-- en: panels-and-layouts 9ed9b915 -->
 
-Ogni scheda è un pannello. Trascinane uno per la sua linguetta per agganciarlo a un lato di un altro pannello o come
-scheda accanto ad esso, o rilascialo altrove per farlo fluttuare (anche su un secondo schermo su Windows e Linux/X11,
+Ogni scheda è un pannello. Ne trascini uno per la sua linguetta per agganciarlo a un lato di un altro pannello o come
+scheda accanto ad esso, o lo rilasci altrove per farlo fluttuare (anche su un secondo schermo su Windows e Linux/X11,
 non su Wayland né con il rendering software). La partita seguita in *Diretta* si scompone nei pannelli *Scacchiera*,
 *Giocatori*, *Ricerche*, *Mosse* e *Grafico*; le parti che non hanno un pannello aperto restano accanto al mosaico in
-*Diretta*, e le scacchiere staccate si agganciano come gli altri pannelli. Chiudi un pannello con la x sulla sua
-linguetta; fallo tornare da *Layout* > *Pannelli*, o con *Mostra: …* nella tavolozza dei comandi, e torna agganciato.
+*Diretta*, e le scacchiere staccate si agganciano come gli altri pannelli. Chiuda un pannello con la x sulla sua
+linguetta; lo faccia tornare da *Layout* > *Pannelli*, o con *Mostra: …* nella tavolozza dei comandi, e torna agganciato.
 
 *Layout* propone anche dei layout già pronti (*Schede*, come per impostazione predefinita; *Segui una partita*: la
 scacchiera a sinistra, i giocatori, le ricerche e il grafico a destra, la classifica sotto di essi; *Torneo grande*: il
 mosaico accanto alla classifica; *Trasmissione*: una scacchiera grande con i giocatori, le ricerche e la classifica),
-*Salva il layout come…* (i tuoi, per nome, conservati in `layouts.json` nel profilo), *Elimina* e *Layout
+*Salva il layout come…* (i suoi, per nome, conservati in `layouts.json` nel profilo), *Elimina* e *Layout
 predefinito*. Un pannello portato fuori dallo spazio di lavoro resta sullo schermo nelle altre pagine; la disposizione
 viene conservata tra una sessione e l'altra.
 
@@ -4087,7 +4087,7 @@ le statistiche delle partite già giocate: risultati, e profondità, tempo per m
 commenti delle mosse (NPS solo quando il PGN lo registra, *nps* in *PGN e varie*). Quando il programma è terminato
 mentre un torneo era in corso (un crash, un'interruzione di corrente, un riavvio, o l'uscita mentre era in corso),
 l'avvio successivo lo riprende da solo, e la coda prosegue dopo di esso: *Riprendi all'avvio il torneo che era in
-corso*, in **Impostazioni**, attivo per impostazione predefinita. Un torneo in pausa o fermato ti aspetta, e
+corso*, in **Impostazioni**, attivo per impostazione predefinita. Un torneo in pausa o fermato la aspetta, e
 `--autostart` avvia invece la configurazione salvata. Un partecipante il cui programma è stato ricompilato o è sparito
 da quando è entrato viene nominato nell'intestazione del torneo ripreso, con *Continua* e *Pausa*: le sue prossime
 partite vengono giocate dal programma com'è ora, con le opzioni che il torneo gli ha dato.
@@ -4141,8 +4141,8 @@ quante ne abbia la macchina (allora gioca da sola).
 sono, al suo avvio successivo. *Ferma ed esci* li ferma, ciascuno da riprendere esattamente da dove si è fermato. Il
 test rapido si ferma in entrambi i casi. Un torneo il cui processo non c'è più all'avvio successivo (un riavvio, un
 crash) viene ripreso come qualsiasi torneo interrotto. La trasmissione della scheda *Trasmissione* gira nella
-finestra, per il torneo mostrato: per una trasmissione che continui senza la finestra, avvia il torneo da un terminale
-con le opzioni di trasmissione (vedi [Modalità headless](#modalità-headless)).
+finestra, per il torneo mostrato: per una trasmissione che continui senza la finestra, avvii il torneo da un terminale
+con le opzioni di trasmissione (si veda [Modalità headless](#modalità-headless)).
 
 ### Un motore che non parte
 <!-- en: an-engine-that-cannot-start 26c20dee -->
@@ -4187,14 +4187,14 @@ le sue impostazioni: le sostituiscono quelle del suo primo motore, che potevano 
 motore.
 
 In un incontro a squadre un motore aggiunto entra nella squadra scelta e gioca contro ogni motore dell'altra squadra;
-scacchiera per scacchiera non si può aggiungere un motore (la sua scacchiera non avrebbe avversario): sostituiscine
+scacchiera per scacchiera non si può aggiungere un motore (la sua scacchiera non avrebbe avversario): ne sostituisca
 uno invece. Un sostituto prende la squadra e la scacchiera del motore che sostituisce; più cicli abbinano i motori che
 giocano ancora (scacchiera per scacchiera, sulle scacchiere del primo ciclo). Le partite giocate da un motore ritirato
 o sostituito contano ancora per la sua squadra, a meno che non vengano annullate.
 
 **Fissa il risultato** decide una partita che il programma non ha saputo decidere bene: un blocco che non ha
-rilevato, un finale vinto in cui i motori girano a vuoto, una partita finita per un motivo sbagliato. Scegli 1-0, ½-½
-o 0-1 e indica un motivo; i punti che sposta vengono mostrati prima che *Fissa il risultato* lo applichi. La
+rilevato, un finale vinto in cui i motori girano a vuoto, una partita finita per un motivo sbagliato. Scelga 1-0, ½-½
+o 0-1 e indichi un motivo; i punti che sposta vengono mostrati prima che *Fissa il risultato* lo applichi. La
 classifica, la tabella incrociata, i rating e la checklist dell'invio contano il nuovo risultato (un'aggiudicazione:
 una sconfitta per tempo cambiata in patta non conta più come tale); la scheda *Partite* la segna con un `*`, con il
 tooltip che indica il motivo e come è finita la partita giocata, e *Torna al risultato giocato* torna indietro. Una
@@ -4234,7 +4234,7 @@ conservava).
 **Clona** (nell'intestazione di un torneo, sotto *Ultimi terminati* e in *Tutti i tornei* nella pagina Tornei) apre
 la pagina *Nuovo torneo* compilata con la configurazione di quel torneo, qualunque sia il formato: i partecipanti con le
 loro impostazioni, la cadenza, le aperture, l'aggiudicazione e il resto, ogni valore com'è stato giocato. I suoi
-profili sono indicati per nome, e un profilo modificato da allora è segnato come cambiato per questo torneo. Cambia ciò
+profili sono indicati per nome, e un profilo modificato da allora è segnato come cambiato per questo torneo. Cambi ciò
 che deve essere diverso (un'altra cadenza, la versione successiva di un motore, un altro libro), poi **Avvia** o *Metti
 in coda*. Anche un torneo ancora in corso si può clonare; uno avviato da una versione precedente, che non ne conservava
 la configurazione, no.
@@ -4261,11 +4261,11 @@ mossa di cui si tratta:
 
 Per ogni partita vengono chieste poche posizioni: la prima che le tablebase sanno giudicare e l'ultima, e quando i loro
 verdetti differiscono, una bisezione tra le due fino alla mossa che l'ha cambiato (circa dieci posizioni per un finale
-lungo). Prima le tue tablebase sul disco (vedi [Tablebase per i finali](#tablebase-per-i-finali)), poi le risposte che
-Lichess ha dato in precedenza, conservate nel tuo profilo, poi le tablebase a 7 pezzi di Lichess per il resto, una volta
+lungo). Prima le sue tablebase sul disco (si veda [Tablebase per i finali](#tablebase-per-i-finali)), poi le risposte che
+Lichess ha dato in precedenza, conservate nel suo profilo, poi le tablebase a 7 pezzi di Lichess per il resto, una volta
 autorizzate: per questa verifica, sempre, o non ora (il FEN di ogni posizione va a tablebase.lichess.ovh, senza
 account), una richiesta alla volta, ogni risposta conservata per sempre. Senza di esse, le partite che le tablebase del
-tuo disco non sanno giudicare vengono contate come non giudicate. Niente della pagina del torneo cambia prima del clic.
+suo disco non sanno giudicare vengono contate come non giudicate. Niente della pagina del torneo cambia prima del clic.
 
 ## Classifiche
 <!-- en: ratings 3e4be48f -->
@@ -4280,11 +4280,11 @@ scheda:
   altro programma), lette dalle loro intestazioni; i loro motori sono riconosciuti dai nomi che dà loro il PGN, e un
   nome che è quello di un motore della libreria, maiuscole e spazi a parte ("stockfish  17" per "Stockfish 17"), è quel
   motore: le sue partite contano come quelle del motore e il suo Elo di riferimento può ancorarle. Nulla di più
-  approssimativo viene applicato da sé: "Stockfish 17 64-bit" resta un motore separato finché non dici quale motore è
+  approssimativo viene applicato da sé: "Stockfish 17 64-bit" resta un motore separato finché non dice quale motore è
   in *Giocatori PGN…* (accanto al conteggio dei motori della libreria, o in *File PGN…*). Quella finestra elenca i
   giocatori che non sono un motore della libreria per nome, con una ricerca: per ciascuno, *Un motore a sé* (il
   predefinito) o un motore della libreria. Un nome che hanno due motori della libreria, maiuscole a parte, viene
-  mostrato nel colore di avviso perché tu scelga; un motore probabile (il cui nome è l'inizio di quello del giocatore)
+  mostrato nel colore di avviso perché lei scelga; un motore probabile (il cui nome è l'inizio di quello del giocatore)
   viene suggerito come *Forse …?*, mai applicato. La finestra si apre da sola dopo l'aggiunta di un file PGN quando c'è
   qualcosa da decidere. Le scelte, compreso un motore a sé, vengono conservate con il motore (seguono una
   ridenominazione) e valgono per ogni file PGN e per le liste Elo importate per l'Elo di riferimento; le partite vengono
@@ -4342,7 +4342,7 @@ scheda *Diretta*.
 ### File in diretta
 <!-- en: live-files 09341896 -->
 
-Scritti in modo atomico in una cartella a tua scelta, da pubblicare dove vuoi (FTP, rsync, un sito web): `live.pgn`
+Scritti in modo atomico in una cartella a sua scelta, da pubblicare dove vuole (FTP, rsync, un sito web): `live.pgn`
 (le partite in corso), `standings.html` (classifica e tabella incrociata), `tournament.json` (tutto, per gli script).
 
 ### Server TLCS
@@ -4363,8 +4363,8 @@ ogni secondo. La partita seguita (la prima in corso, o quella cliccata) è al ce
 un re sotto scacco, le coordinate e le frecce; l'orologio di ogni giocatore a caratteri grandi; la valutazione di ogni
 motore a caratteri grandi con chi sta pensando, la sua ricerca a riquadri (profondità/profondità selettiva, nodi,
 velocità, tempo, accessi alle tablebase, hash) e la sua linea di gioco; e le mosse, con le mosse di libro in corsivo.
-Scorri le mosse con le frecce sotto la scacchiera o i tasti ← → (▶ oltre l'ultima mossa torna alla partita mentre
-viene giocata), ruota la scacchiera con ⇅ o F, e copia il PGN della partita o il FEN della posizione.
+Scorra le mosse con le frecce sotto la scacchiera o i tasti ← → (▶ oltre l'ultima mossa torna alla partita mentre
+viene giocata), ruoti la scacchiera con ⇅ o F, e copi il PGN della partita o il FEN della posizione.
 
 Accanto alla partita, delle schede mostrano la classifica e la tabella incrociata, i grafici della partita seguita, la
 ricerca di ogni motore in media per mossa con le sue anomalie, le prossime partite del calendario (un sistema svizzero
@@ -4373,7 +4373,7 @@ l'evento. Ogni partita in corso è mostrata sotto, con una piccola barra di valu
 *Moves* alterna le mosse tra lettere (Nf3) e figurine (♘f3), e il tema segue il sistema o è impostato su chiaro o
 scuro; il browser ricorda queste scelte. La pagina non carica nulla da altrove e funziona sui telefoni. *Download the
 games (PGN)* dà il file PGN del torneo, fino all'ultima partita registrata. `state.json`, che la pagina legge, contiene
-tutto per gli script. I loghi dei motori (vedi [Aspetto](#aspetto)) compaiono accanto ai loro nomi, come piccole
+tutto per gli script. I loghi dei motori (si veda [Aspetto](#aspetto)) compaiono accanto ai loro nomi, come piccole
 immagini PNG che il programma ne ricava e serve da sé; la pagina conosce solo quelli dei motori del torneo.
 
 ### lichess
@@ -4397,13 +4397,13 @@ La connessione usa Mbed TLS, integrato nel programma, e si fida solo dei certifi
 `NO_PROXY`; anche su Windows il proxy viene da queste variabili, non dalle impostazioni di sistema. I proxy SOCKS non
 sono supportati.
 
-### La tua trasmissione su Lichess
+### La sua trasmissione su Lichess
 <!-- en: your-own-lichess-broadcast 114edd02 -->
 
 *Trasmetti su Lichess…*, nell'intestazione di un torneo che si gioca su questa macchina, apre un riquadro: il nome
 della trasmissione (all'inizio quello del torneo), non elencata (per chi ha il suo link) a meno che non si scelga
 *Pubblica: elencata su Lichess*, e cosa va a Lichess, il nome, il formato e la cadenza del torneo, e il PGN di ogni
-partita. *Crea la trasmissione* chiede la prima volta al tuo account collegato un permesso in più, creare studi e
+partita. *Crea la trasmissione* chiede la prima volta al suo account collegato un permesso in più, creare studi e
 trasmissioni (per questo si apre la pagina di Lichess), o collega l'account con quel permesso; il token incollato nella
 scheda lichess qui sopra serve quando nessun account è collegato. Poi le partite vanno alla trasmissione come descritto
 sopra, e un banner sotto l'intestazione dice quante ne sono state inviate e quando è stata inviata l'ultima, con *Apri
@@ -4421,7 +4421,7 @@ squadra contro quelli dell'altra), in `tournament.json` e `state.json` (`teams`,
 ### Pubblicare la pagina web su internet
 <!-- en: putting-the-web-page-on-the-internet ec2bc274 -->
 
-La pagina web si può seguire da ovunque senza aprire una porta nel router: spunta *Pubblica su internet* sotto
+La pagina web si può seguire da ovunque senza aprire una porta nel router: spunti *Pubblica su internet* sotto
 *Pagina web* nella scheda *Trasmissione*. Mentre un torneo è in corso, RookStudio apre un tunnel SSH (libssh2,
 integrato nel programma) verso un servizio di tunnel, che dà alla pagina un indirizzo https pubblico; non serve
 installare nulla.
@@ -4438,11 +4438,11 @@ installare nulla.
 
 La scheda mostra lo stato (connessione in corso, in onda con il numero di connessioni, riconnessione, o un errore) e,
 una volta noto, l'indirizzo pubblico con *Copia*, *Apri* (per vedere la pagina come la vedono gli spettatori) e un
-codice QR per un telefono (cliccalo per ingrandirlo). Il tunnel si riconnette da solo dopo un errore, aspettando un
+codice QR per un telefono (lo clicchi per ingrandirlo). Il tunnel si riconnette da solo dopo un errore, aspettando un
 po' di più ogni volta, e mostra il nuovo indirizzo se è cambiato. Si ferma con la pagina web o con il torneo.
 
-Funzionano anche altri tunnel, avviati a parte: con quello di Cloudflare, per esempio, attiva la pagina web (qui porta
-8080) ed esegui `cloudflared tunnel --url http://localhost:8080`; stampa un indirizzo come
+Funzionano anche altri tunnel, avviati a parte: con quello di Cloudflare, per esempio, attivi la pagina web (qui porta
+8080) ed esegua `cloudflared tunnel --url http://localhost:8080`; stampa un indirizzo come
 `https://some-words.trycloudflare.com`. ngrok, tailscale funnel o un reverse proxy come nginx, anche sotto un percorso
 proprio (`location /live/ { proxy_pass http://localhost:8080/; }`), funzionano allo stesso modo.
 
@@ -4532,8 +4532,8 @@ rookstudio --run FOLDER --lichess new            # a new lichess broadcast; or -
 `--lichess` prende il token dalla variabile d'ambiente `FCG_LICHESS_TOKEN`, o quello del profilo.
 
 Le opzioni si possono combinare. Un file di configurazione salvato con la trasmissione attiva trasmette allo stesso
-modo senza di esse. Per gli spettatori fuori dalla rete locale, apri le porte nel router: TLCV e node-tlcv si collegano
-alla porta TLCS. Per la pagina web, un tunnel evita di aprire una porta (vedi [Pubblicare la pagina web su
+modo senza di esse. Per gli spettatori fuori dalla rete locale, apra le porte nel router: TLCV e node-tlcv si collegano
+alla porta TLCS. Per la pagina web, un tunnel evita di aprire una porta (si veda [Pubblicare la pagina web su
 internet](#pubblicare-la-pagina-web-su-internet)).
 
 ## Macchine
@@ -4551,7 +4551,7 @@ programma non conserva nulla di segreto.
 - *Nome*, *Host* (il suo nome sulla rete, o il suo indirizzo), *Porta* (22) e *Utente*, l'account con cui girano i suoi
   tornei;
 - *Accedi con*: l'*Agente SSH* (ssh-agent su Linux e macOS, Pageant o il servizio *OpenSSH Authentication Agent* su
-  Windows; aggiungigli la tua chiave con `ssh-add`), o un *File di chiave*, RSA o Ed25519 (`~/.ssh/id_ed25519`). La
+  Windows; gli aggiunga la sua chiave con `ssh-add`), o un *File di chiave*, RSA o Ed25519 (`~/.ssh/id_ed25519`). La
   passphrase di un file di chiave viene chiesta una volta per sessione: resta in memoria e non viene mai scritta da
   nessuna parte. La macchina deve conoscere la chiave: la sua metà pubblica (`id_ed25519.pub`) va in
   `~/.ssh/authorized_keys` sulla macchina (`ssh-copy-id user@host` ce la mette), o, per un amministratore di una
@@ -4572,8 +4572,8 @@ passphrase che non è quella giusta, nessun agente in esecuzione.
 
 *Installa RookStudio* (*Aggiorna RookStudio* una volta che c'è) copia il programma nella cartella della macchina
 via SFTP, poi verifica che lì si avvii (`rookstudio --version`). Copia questo programma quando la macchina usa lo
-stesso sistema (da Linux x86-64 a Linux x86-64); per un altro, per esempio una macchina Windows da Linux, scarica la
-versione per quel sistema e scegli il suo programma sulla scheda (*RookStudio per Windows x86_64*). Una copia
+stesso sistema (da Linux x86-64 a Linux x86-64); per un altro, per esempio una macchina Windows da Linux, scarichi la
+versione per quel sistema e scelga il suo programma sulla scheda (*RookStudio per Windows x86_64*). Una copia
 interrotta dalla rete riprende da dove si era fermata.
 
 ### Motori su una macchina
@@ -4590,7 +4590,7 @@ nella tavolozza dei comandi, o il pulsante di un avvio rifiutato perché un moto
 che si apre dice prima cosa viene inviato: il programma, la sua dimensione e il sistema per cui è compilato, letto dai suoi
 primi byte (un programma Windows, uno Linux o macOS, universale o no, o uno script). Un programma che la macchina non
 può eseguire viene rifiutato prima di inviare qualsiasi cosa, indicando quale build scegliere: "Alpha è un programma
-Windows; tc-box usa Linux: scegli la build Linux di Alpha". Conta anche l'architettura (x86-64 o arm64); una build
+Windows; tc-box usa Linux: scelga la build Linux di Alpha". Conta anche l'architettura (x86-64 o arm64); una build
 x86-64 su un Mac arm64 gira solo sotto Rosetta, e un formato che il programma non conosce viene copiato lo stesso:
 entrambi i casi vengono segnalati, non rifiutati. Uno script va solo su una macchina Linux o macOS, e solo quando
 l'interprete della sua prima riga (`python3`, `/bin/sh`) c'è. *Scegli la build \<sistema\> di \<motore\>…* prende
@@ -4712,7 +4712,7 @@ Start-Service sshd
 Set-Service sshd -StartupType Automatic
 ```
 
-L'installazione apre la porta 22 nel firewall. Poi metti la tua chiave pubblica in
+L'installazione apre la porta 22 nel firewall. Poi metta la sua chiave pubblica in
 `C:\Users\<user>\.ssh\authorized_keys`, o, per un account del gruppo Administrators, in
 `C:\ProgramData\ssh\administrators_authorized_keys`, che solo Administrators e SYSTEM possono leggere (i gruppi sono
 indicati dai loro SID, uguali in tutte le lingue di Windows):
@@ -4721,8 +4721,8 @@ indicati dai loro SID, uguali in tutte le lingue di Windows):
 icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"
 ```
 
-Mantieni cmd come shell del server: RookStudio parla cmd, non PowerShell (se è stato impostato un valore
-`DefaultShell` sotto `HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH`, rimuovilo). Sulla scheda della macchina, scegli il
+Mantenga cmd come shell del server: RookStudio parla cmd, non PowerShell (se è stato impostato un valore
+`DefaultShell` sotto `HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH`, lo rimuova). Sulla scheda della macchina, scelga il
 `rookstudio.exe` della versione per Windows, poi *Installa RookStudio*.
 
 ## File
@@ -4743,17 +4743,17 @@ tornei, esportazioni e simili. I percorsi di ciò che si trova nella cartella de
 suite di test, i file PGN delle classifiche e della configurazione, le cartelle scelte) vengono conservati relativi a
 essa nei file del profilo, così l'intera cartella si può spostare, copiare su un'altra macchina o eseguire da una
 chiavetta USB, qualunque sia la lettera della sua unità, e i suoi motori vengono ritrovati. **Impostazioni** indica
-*Modalità portatile* accanto alla cartella del profilo. Per trasferire un profilo esistente, copia i suoi file in
+*Modalità portatile* accanto alla cartella del profilo. Per trasferire un profilo esistente, copi i suoi file in
 `data`. `--profile` sceglie comunque un'altra cartella, fuori dalla modalità portatile. Un torneo conserva i percorsi
-dei motori del momento in cui è stato creato: riprendi un torneo non finito prima di spostare la cartella. Su macOS,
-togli prima la quarantena (vedi il README): altrimenti macOS esegue l'applicazione da una posizione temporanea, dove il
+dei motori del momento in cui è stato creato: riprenda un torneo non finito prima di spostare la cartella. Su macOS,
+tolga prima la quarantena (si veda il README): altrimenti macOS esegue l'applicazione da una posizione temporanea, dove il
 file `portable` non c'è.
 
 ### La cartella del profilo
 <!-- en: the-profile-folder e39d5884 -->
 
 - `engines.json`: la libreria dei motori, e `engines.json.bak` la sua versione precedente, letta se il primo va perso;
-- `setup.json`: l'ultima configurazione; `profiles.json`: i tuoi profili delle sezioni della configurazione;
+- `setup.json`: l'ultima configurazione; `profiles.json`: i suoi profili delle sezioni della configurazione;
   `templates/*.json`: i modelli salvati; `queue.json`: la coda;
 - `book-cache/`: i libri PGN trasformati in libri Polyglot per i libri propri dei partecipanti (rimossi dopo 30 giorni
   di inutilizzo);
@@ -4775,14 +4775,14 @@ file `portable` non c'è.
   macchine e del tunnel;
 - `running.json`: i tornei che giocano in questo momento, con i loro pesi, ciascuno rimosso quando si ferma; trovato
   all'avvio, dice cosa mostrare di nuovo (un torneo che ha continuato a giocare senza la finestra) o riprendere;
-- `runs/`: i tornei, a meno che non sia stata scelta un'altra cartella (vedi [La cartella di un
+- `runs/`: i tornei, a meno che non sia stata scelta un'altra cartella (si veda [La cartella di un
   torneo](#la-cartella-di-un-torneo));
-- `databases.json`: i tuoi database, e `databases/` le cartelle di quelli creati qui (`Name.fcgdb`); `searches.json`:
-  le ricerche salvate; `repertoires/`: i tuoi repertori, un file PGN ciascuno;
+- `databases.json`: i suoi database, e `databases/` le cartelle di quelli creati qui (`Name.fcgdb`); `searches.json`:
+  le ricerche salvate; `repertoires/`: i suoi repertori, un file PGN ciascuno;
 - `recent.json`: la partita della pagina Scacchiera e le partite recenti, con le loro modifiche non salvate;
 - `engines/`: i motori popolari scaricati, ogni versione in una cartella tutta sua;
 - `assistant.json`: le impostazioni dell'assistente, e `models/` il suo modello;
-- `lichess-account.json`: l'account Lichess collegato, i suoi permessi e il suo token (un file leggibile solo da te);
+- `lichess-account.json`: l'account Lichess collegato, i suoi permessi e il suo token (un file leggibile solo da lei);
   `lichess-cache/`: le risposte delle tablebase e del cloud di Lichess.
 
 ### La cartella di un torneo
@@ -4793,7 +4793,7 @@ cartella ciascuno, che si può spostare, copiare, comprimere in zip e inviare:
 
 - `tournament.json`: il formato, i partecipanti (motori copiati con le loro opzioni) e le condizioni;
 - `setup.json`: la configurazione della pagina *Nuovo torneo* da cui è partito, che leggono *Clona* e *Rilancia con…*
-  (vedi [Coda e rilancio](#coda-e-rilancio)); un torneo avviato da una versione precedente non ce l'ha;
+  (si veda [Coda e rilancio](#coda-e-rilancio)); un torneo avviato da una versione precedente non ce l'ha;
 - `journal.jsonl`: tutto ciò che è successo da allora, una riga per evento (coppie di partite iniziate, partite
   terminate, modifiche, abbinamenti del sistema svizzero e dell'eliminazione diretta); con i file PGN, è ciò che legge
   una ripresa. Una partita è su disco prima della sua riga, quindi un'interruzione di corrente perde al massimo le
@@ -4824,7 +4824,7 @@ cartella ciascuno, che si può spostare, copiare, comprimere in zip e inviare:
   motore e le ultime 5000 righe della partita, nell'ordine in cui sono arrivate. È ciò di cui ha bisogno l'autore di un
   motore per riprodurre un bug. Per un motore WinBoard mostra il lato UCI; `FCG_WB2UCI_LOG` dà il lato WinBoard;
 - `logs/start-<engine>.log`: l'ultimo tentativo fallito di avviare un motore che non parte: il suo programma, l'errore,
-  e le righe scambiate con i motori di quella partita fino a quel momento (vedi [Un motore che non
+  e le righe scambiate con i motori di quella partita fino a quel momento (si veda [Un motore che non
   parte](#un-motore-che-non-parte)).
 
 Una cartella ricevuta da qualcun altro si può aprire senza rischi: il file di *Aggiungi anche ogni partita a* deve
@@ -4849,18 +4849,18 @@ rookstudio --version
 ```
 
 - `--profile DIR` usa un'altra cartella del profilo;
-- `--autostart` avvia la configurazione salvata all'avvio (invece di riprendere il torneo che era in corso, vedi
+- `--autostart` avvia la configurazione salvata all'avvio (invece di riprendere il torneo che era in corso, si veda
   [Pausa, arresto e ripresa](#pausa-arresto-e-ripresa));
 - `--size WxH` apre la finestra a quella dimensione, centrata, invece che come è stata lasciata, e non tocca la
   dimensione e la posizione conservate per l'avvio successivo;
 - `--software` fa disegnare la finestra al processore (il renderer software di SDL) invece che a OpenGL, come fa
-  *Rendering software* in **Impostazioni**, per questo avvio (vedi [Disegno della finestra](#disegno-della-finestra));
+  *Rendering software* in **Impostazioni**, per questo avvio (si veda [Disegno della finestra](#disegno-della-finestra));
 - `--shot` salva uno screenshot della finestra dopo il numero di secondi indicato (5 per impostazione predefinita), con
   WINDOW portata in primo piano, ed esce una volta presi tutti gli screenshot. Si può ripetere. WINDOW è una pagina
   (`home`, `setup`, `engines`, `books`, `board`, `ratings`, `ratings-engine`, `ratings-h2h`, `ratings-progress`,
   `console`, `settings`) o una scheda (`live`, `games`, `openings`, `standings`, `schedule`, `bracket`, `broadcast`). Il
   mouse viene ignorato in questa modalità e, su Linux, la finestra viene disegnata fuori dallo schermo (non compare
-  nessuna finestra; imposta `SDL_VIDEODRIVER` per cambiarlo); la finestra si apre alla dimensione predefinita, o
+  nessuna finestra; imposti `SDL_VIDEODRIVER` per cambiarlo); la finestra si apre alla dimensione predefinita, o
   `--size`, e la dimensione e la posizione conservate non vengono toccate;
 - `--focus WINDOW` apre all'avvio quella pagina o scheda, oppure: `engines-card` (la scheda del primo motore),
   `engines-refresh` (*Aggiorna: i nuovi motori della cartella*), `engines-ratings=FILE` (l'anteprima di quella lista
@@ -4881,8 +4881,8 @@ rookstudio --version
   della guida, alla sezione ID), `guide-search=TEXT` (il pannello della guida, con la ricerca di TEXT);
 - `--select-game N` apre la partita N (in ordine di conclusione) nella scheda *Partite* appena esiste;
 - `--quit-after SECONDS` ferma il torneo ed esce;
-- `--run`, `--detach`, `--attach`, `--control`, `--allowance`: vedi [Modalità headless](#modalità-headless);
-- `--version` stampa la versione e il protocollo del canale tramite cui la finestra segue un torneo remoto (vedi
+- `--run`, `--detach`, `--attach`, `--control`, `--allowance`: si veda [Modalità headless](#modalità-headless);
+- `--version` stampa la versione e il protocollo del canale tramite cui la finestra segue un torneo remoto (si veda
   [Macchine](#macchine)), ed esce.
 
 ## Risoluzione dei problemi
@@ -4895,27 +4895,27 @@ rookstudio --version
   SmartScreen e alcuni antivirus ne diffidano. *Ulteriori informazioni*, *Esegui comunque* lo lascia partire; a un
   antivirus si può dire di consentire la sua cartella. Le versioni sono compilate da GitHub Actions a partire dai
   sorgenti pubblici.
-- **macOS si rifiuta di aprirlo.** Non è firmato da un account sviluppatore Apple: fai Ctrl-clic (clic destro) su di
-  esso, Apri, poi di nuovo Apri; su macOS 15 e successivi, prova ad aprirlo una volta, poi Impostazioni di Sistema,
-  Privacy e sicurezza, Apri comunque. Oppure esegui `xattr -dr com.apple.quarantine` sulla cartella estratta.
+- **macOS si rifiuta di aprirlo.** Non è firmato da un account sviluppatore Apple: faccia Ctrl-clic (clic destro) su di
+  esso, Apri, poi di nuovo Apri; su macOS 15 e successivi, provi ad aprirlo una volta, poi Impostazioni di Sistema,
+  Privacy e sicurezza, Apri comunque. Oppure esegua `xattr -dr com.apple.quarantine` sulla cartella estratta.
 - **Un messaggio dice che nessun modo di disegnare la finestra funziona, o la finestra resta nera.** Al driver grafico
-  manca OpenGL 3.2 o non funziona: avvia con `--software` (il processore disegna la finestra), e se funziona, spunta
-  *Rendering software* in **Impostazioni**. Sotto Wayland senza un driver grafico, avvia con `SDL_VIDEODRIVER=x11`.
-  Vedi [Disegno della finestra](#disegno-della-finestra).
+  manca OpenGL 3.2 o non funziona: avvii con `--software` (il processore disegna la finestra), e se funziona, spunti
+  *Rendering software* in **Impostazioni**. Sotto Wayland senza un driver grafico, avvii con `SDL_VIDEODRIVER=x11`.
+  Si veda [Disegno della finestra](#disegno-della-finestra).
 - **Il testo cinese appare come quadratini.** Il cinese ha bisogno di un font del sistema: Microsoft YaHei su Windows,
-  Noto Sans CJK o WenQuanYi su Linux (installa `fonts-noto-cjk` o simili).
+  Noto Sans CJK o WenQuanYi su Linux (installi `fonts-noto-cjk` o simili).
 
 ### Un motore non parte
 <!-- en: an-engine-does-not-start 202a67d4 -->
 
-- **La sua verifica fallisce, o il suo torneo dice che non riesce ad avviarsi.** Leggi l'errore sotto il motore, poi il
+- **La sua verifica fallisce, o il suo torneo dice che non riesce ad avviarsi.** Legga l'errore sotto il motore, poi il
   suo log del motore (*Log del motore*, o `logs/start-<engine>.log` nella cartella del torneo): l'output degli errori
   del motore spesso nomina il file mancante. Le cause abituali: il programma spostato (*Individua…*), una rete o una
-  libreria non trovate (imposta la cartella di lavoro, o `EvalFile`, sulla sua scheda), un programma compilato per un
-  altro processore (una build che usa AVX-512 su una macchina che non lo ha), un avvio lento (aumenta *Timeout di
-  avvio* sulla sua scheda). Vedi [Un motore che non parte](#un-motore-che-non-parte).
+  libreria non trovate (imposti la cartella di lavoro, o `EvalFile`, sulla sua scheda), un programma compilato per un
+  altro processore (una build che usa AVX-512 su una macchina che non lo ha), un avvio lento (aumenti *Timeout di
+  avvio* sulla sua scheda). Si veda [Un motore che non parte](#un-motore-che-non-parte).
 - **Un motore WinBoard non parte dalle posizioni del libro.** Un motore del protocollo 1 senza `setboard` può partire
-  solo dalla posizione iniziale: dagli un libro PGN (mosse), non un libro EPD. Vedi [Motori
+  solo dalla posizione iniziale: gli dia un libro PGN (mosse), non un libro EPD. Si veda [Motori
   WinBoard](#motori-winboard).
 - **Il torneo si rifiuta di partire: un motore non gioca a Chess960.** Ogni motore deve avere l'opzione
   `UCI_Chess960` (UCI) o la variante `fischerandom` (WinBoard); il riepilogo nomina quelli che non le hanno.
@@ -4925,45 +4925,45 @@ rookstudio --version
 
 - **Un motore perde per tempo all'inizio delle sue partite.** Più spesso è configurato male che non gioca male: troppi
   thread per i core di cui dispongono le partite, un hash troppo grande per essere allocato in tempo, una rete
-  caricata a ogni partita, un avvio lento. Abbassa i suoi `Threads` e il suo `Hash`, togli la spunta a *Riavvia il
-  motore a ogni partita*, aumenta *Timeout di avvio*; la scheda *Affidabilità* e la colonna *TF* della panoramica
+  caricata a ogni partita, un avvio lento. Abbassi i suoi `Threads` e il suo `Hash`, tolga la spunta a *Riavvia il
+  motore a ogni partita*, aumenti *Timeout di avvio*; la scheda *Affidabilità* e la colonna *TF* della panoramica
   mostrano le sconfitte per tempo.
-- **I motori sembrano più lenti di quanto dovrebbero.** Troppe partite insieme: lascia *Parallelismo* automatico, e
-  mantieni parallelismo × thread entro i core fisici (una partita da sola può prendere tutti i thread hardware). *Uso
+- **I motori sembrano più lenti di quanto dovrebbero.** Troppe partite insieme: lasci *Parallelismo* automatico, e
+  mantenga parallelismo × thread entro i core fisici (una partita da sola può prendere tutti i thread hardware). *Uso
   del processore* nella panoramica nomina un motore che usa
   più core dei suoi `Threads`, o pensa sul tempo del suo avversario.
 - **Il riepilogo avvisa che la memoria non basta.** Le tabelle hash delle partite non entrerebbero nella memoria
-  libera: abbassa l'`Hash` (in *Impostazioni dei motori*, o quello del motore che nomina) o il parallelismo.
+  libera: abbassi l'`Hash` (in *Impostazioni dei motori*, o quello del motore che nomina) o il parallelismo.
 - **Dei file di tablebase risultano mancanti o troncati.** Un download si è fermato a metà, o la cartella contiene solo
-  tabelle più piccole: scarica di nuovo i file nominati nel tooltip, o abbassa l'aggiudicazione ai pezzi trovati
+  tabelle più piccole: scarichi di nuovo i file nominati nel tooltip, o abbassi l'aggiudicazione ai pezzi trovati
   (*Abbassa a 5 pezzi*).
 - **Un libro risulta avere posizioni illegali o duplicati.** fastchess le esclude; *Salva una copia ripulita…* nella
-  pagina Libri scrive un libro senza di esse. Vedi [Verificare un libro](#verificare-un-libro).
-- **Una partita è stata decisa in modo sbagliato.** Clic destro su di essa in *Partite* o *Calendario*: rigiocala,
-  annullala, o fissane il risultato, con il motivo. Vedi [Modificare un torneo in
+  pagina Libri scrive un libro senza di esse. Si veda [Verificare un libro](#verificare-un-libro).
+- **Una partita è stata decisa in modo sbagliato.** Clic destro su di essa in *Partite* o *Calendario*: la rigiochi,
+  la annulli, o ne fissi il risultato, con il motivo. Si veda [Modificare un torneo in
   corso](#modificare-un-torneo-in-corso).
 
 ### Trasmettere
 <!-- en: broadcasting 4a2e6916 -->
 
-- **TLCV o un altro visualizzatore non si collega.** Avvia il torneo (e il suo server TLCS) prima del visualizzatore:
-  non si riconnette da solo. Apri la porta UDP nel router per gli spettatori fuori dalla rete locale.
-- **La pagina web non è raggiungibile dall'esterno.** Spunta *Pubblica su internet* per un tunnel (vedi [Pubblicare la
-  pagina web su internet](#pubblicare-la-pagina-web-su-internet)), o apri la porta TCP nel router.
-- **lichess rifiuta il token.** Il token ha bisogno del permesso `study:write`: creane uno nuovo con *Crea un token su
-  lichess…*. Dietro un proxy, imposta `HTTPS_PROXY`.
+- **TLCV o un altro visualizzatore non si collega.** Avvii il torneo (e il suo server TLCS) prima del visualizzatore:
+  non si riconnette da solo. Apra la porta UDP nel router per gli spettatori fuori dalla rete locale.
+- **La pagina web non è raggiungibile dall'esterno.** Spunti *Pubblica su internet* per un tunnel (si veda [Pubblicare la
+  pagina web su internet](#pubblicare-la-pagina-web-su-internet)), o apra la porta TCP nel router.
+- **lichess rifiuta il token.** Il token ha bisogno del permesso `study:write`: ne crei uno nuovo con *Crea un token su
+  lichess…*. Dietro un proxy, imposti `HTTPS_PROXY`.
 
 ### Tutto il resto
 <!-- en: anything-else ce59c083 -->
 
 *Segnala un problema…* in **Impostazioni** o nella pagina **Log** apre una issue su GitHub già compilata con la
-versione, il sistema e le ultime righe del log (vedi [Segnalare un problema](#segnalare-un-problema)).
+versione, il sistema e le ultime righe del log (si veda [Segnalare un problema](#segnalare-un-problema)).
 
 ## Glossario
 <!-- en: glossary 7cb8fba3 -->
 
 - **Aggiudicazione**: terminare una partita prima del matto quando il suo risultato è chiaro: patta quando entrambe le
-  valutazioni restano vicine a 0, sconfitta quando restano molto sotto, o ciò che dicono le tablebase. Vedi
+  valutazioni restano vicine a 0, sconfitta quando restano molto sotto, o ciò che dicono le tablebase. Si veda
   [Aggiudicazione](#aggiudicazione).
 - **BayesElo, DrawElo**: un modello di rating con un parametro separato per le patte (DrawElo), dal programma di Rémi
   Coulom.

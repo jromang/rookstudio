@@ -105,7 +105,7 @@ msgid "(Black)"
 msgstr "（黑方）"
 
 msgid "(It is in your exercises.)"
-msgstr "（它已在你的练习中。）"
+msgstr "（它已在您的练习中。）"
 
 msgid "(White)"
 msgstr "（白方）"
@@ -147,10 +147,10 @@ msgid "(withdrawn)"
 msgstr "（已退赛）"
 
 msgid "(you: not rated yet)"
-msgstr "（你：尚无等级分）"
+msgstr "（您：尚无等级分）"
 
 msgid "(you: {})"
-msgstr "（你：{}）"
+msgstr "（您：{}）"
 
 msgid "({} does not know it)"
 msgstr "（{} 不支持）"
@@ -197,7 +197,7 @@ msgid_plural "+{} new games"
 msgstr[0] "+{} 局新对局"
 
 msgid "+{} over your rating"
-msgstr "高出你的等级分 {}"
+msgstr "高出您的等级分 {}"
 
 msgid "+{} point"
 msgid_plural "+{} points"
@@ -220,7 +220,7 @@ msgid ", or the end of the {} minutes"
 msgstr "，或 {} 分钟用完"
 
 msgid ", stopped at your request"
-msgstr "，已按你的要求停止"
+msgstr "，已按您的要求停止"
 
 msgid ", {} already there left out"
 msgstr "，跳过已存在的 {} 局"
@@ -289,7 +289,7 @@ msgid "1 request in progress"
 msgstr "1 个请求进行中"
 
 msgid "1. RookStudio registers the engine with your account (one request, with the token)."
-msgstr "1. RookStudio 为你的账户注册引擎（一次请求，附带令牌）。"
+msgstr "1. RookStudio 为您的账户注册引擎（一次请求，附带令牌）。"
 
 msgid "1.{} in {} % · score {} %"
 msgstr "1.{}，占 {} % · 得分 {} %"
@@ -383,7 +383,7 @@ msgid "A Polyglot book is followed from the initial position to this depth (-1 =
 msgstr "从初始局面沿 Polyglot 开局库走到此深度（-1 = {}），去掉权重不足最佳着法十分之一的着法；到达的局面即为开局。"
 
 msgid "A Polyglot book of your library, played while it has a move; then the engine."
-msgstr "你的库中的 Polyglot 开局库，有着法时就走开局库的着法；之后由引擎下棋。"
+msgstr "您的库中的 Polyglot 开局库，有着法时就走开局库的着法；之后由引擎下棋。"
 
 msgid "A Polyglot book…"
 msgstr "Polyglot 开局库…"
@@ -428,7 +428,7 @@ msgid "A chapter of a study"
 msgstr "研究中的一章"
 
 msgid "A chapter of one of your studies, or of a new one; its link to open or copy."
-msgstr "成为你的某个研究或新研究中的一章；可打开或复制其链接。"
+msgstr "成为您的某个研究或新研究中的一章；可打开或复制其链接。"
 
 msgid "A click adds it to the active repertoire"
 msgstr "单击可加入当前开局体系"
@@ -482,7 +482,7 @@ msgid "A click on the curve goes to the move. The dots are the key moments: dark
 msgstr "单击曲线即可跳到对应着法。圆点是关键时刻：深色为好着，橙色为失误。"
 
 msgid "A click opens it on the Board; your move is played there."
-msgstr "单击即可在棋盘上打开；你的着法在那里走出。"
+msgstr "单击即可在棋盘上打开；您的着法在那里走出。"
 
 msgid "A click opens one, the right button on a changed one discards its changes; Ctrl+Tab from any page of a view whose Board is for study"
 msgstr "单击打开一局，在已修改的对局上按右键可放弃其修改；在棋盘为研究用的视图中，可从任何页面按 Ctrl+Tab 打开"
@@ -522,10 +522,10 @@ msgid "A click shows the line on the board. Scores are White's."
 msgstr "单击可在棋盘上显示该变化。分数以白方计。"
 
 msgid "A click starts 20 puzzles of the database on your disk; Ctrl+K “puzzles mate”."
-msgstr "单击即可开始你磁盘上数据库中的 20 道谜题；也可在 Ctrl+K 中输入“谜题 杀”。"
+msgstr "单击即可开始您磁盘上数据库中的 20 道谜题；也可在 Ctrl+K 中输入“谜题 杀”。"
 
 msgid "A click starts a batch of your Lichess puzzles; the database offline is on the Puzzles part."
-msgstr "单击即可开始一批你的 Lichess 谜题；离线数据库位于“谜题”部分。"
+msgstr "单击即可开始一批您的 Lichess 谜题；离线数据库位于“谜题”部分。"
 
 msgid "A click switches between “takes on” and “goes to”."
 msgstr "单击可在“吃”和“走到”之间切换。"
@@ -543,7 +543,7 @@ msgid "A collection"
 msgstr "题集"
 
 msgid "A collection is solved as the puzzles are: in a series or in a race, How above. Its exercises have no rating and yours stays as it is; their misses go to review if you asked for it on the Collections part."
-msgstr "题集的解法与谜题相同：一组或竞速，见上方的“方式”。其练习没有等级分，你的等级分也保持不变；如果你在“题集”部分选择了，答错的练习会进入复习。"
+msgstr "题集的解法与谜题相同：一组或竞速，见上方的“方式”。其练习没有等级分，您的等级分也保持不变；如果您在“题集”部分选择了，答错的练习会进入复习。"
 
 msgid "A colour won both games of a pair"
 msgstr "同一方赢下一对中的两局"
@@ -645,13 +645,13 @@ msgid "A game against an engine is being played on the Board."
 msgstr "棋盘上正在进行一局与引擎的对局。"
 
 msgid "A game against an engine needs one in your library."
-msgstr "与引擎对弈需要你的引擎库中有一个引擎。"
+msgstr "与引擎对弈需要您的引擎库中有一个引擎。"
 
 msgid "A game against an engine of your library at the strength you choose, with the openings of your databases, your repertoire, a player or a book, and a handicap if you like. Your view does not change unless you say so."
-msgstr "与你的引擎库中的引擎按你选择的棋力对弈，开局可取自你的数据库、你的开局体系、某位棋手或某个开局库，还可以设置让子。除非你同意，否则你的视图不会改变。"
+msgstr "与您的引擎库中的引擎按您选择的棋力对弈，开局可取自您的数据库、您的开局体系、某位棋手或某个开局库，还可以设置让子。除非您同意，否则您的视图不会改变。"
 
 msgid "A game against an engine of your library: add one on the Engines page first."
-msgstr "与你的引擎库中的引擎对局：请先在“引擎”页面添加一个。"
+msgstr "与您的引擎库中的引擎对局：请先在“引擎”页面添加一个。"
 
 msgid "A game at random"
 msgstr "随机对局"
@@ -670,13 +670,13 @@ msgid "A game of a database, a side, move by move; the engine scores."
 msgstr "数据库中的一局对局，选一方，逐步猜着法；引擎评分。"
 
 msgid "A game of your databases replayed from one side: at each of its moves, guess the one played. The engine scores the guess: as the game 3 points, as good 2, playable 1."
-msgstr "从你的数据库中选一局对局，从一方的视角重放：每到它的一步棋，猜出实际所走的着法。引擎为你的猜测评分：与对局相同 3 分，同样好 2 分，可以接受 1 分。"
+msgstr "从您的数据库中选一局对局，从一方的视角重放：每到它的一步棋，猜出实际所走的着法。引擎为您的猜测评分：与对局相同 3 分，同样好 2 分，可以接受 1 分。"
 
 msgid "A game on the Board page, at the position where the guessing starts: Ctrl+K “Guess the moves” there."
 msgstr "在棋盘页面上打开一局对局，停在猜测开始的局面：然后在那里使用 Ctrl+K 中的“猜着法”。"
 
 msgid "A game over, the next one comes within seconds; Pause takes you out, your points stay."
-msgstr "一局结束后，几秒内就会开始下一局；“暂停”可让你退出，你的积分保留。"
+msgstr "一局结束后，几秒内就会开始下一局；“暂停”可让您退出，您的积分保留。"
 
 msgid "A game starts only when the Hash of its two engines, and what each engine process takes besides ({} MB, and {} MB per thread), fit in what the games playing leave: no tournament swaps. Automatic: {} % of the installed memory."
 msgstr "只有当一局的两个引擎的 Hash，加上每个引擎进程额外占用的内存（{} MB，每线程 {} MB），能放进进行中的对局剩下的内存时，这局才会开始：没有锦标赛会用到交换空间。自动：已安装内存的 {} %。"
@@ -688,7 +688,7 @@ msgid "A game with moves."
 msgstr "需要有着法的对局。"
 
 msgid "A game you are playing on Lichess is on this line: nothing of it leaves the machine while it is played."
-msgstr "你正在 Lichess 上下的一局对局经过这条变化：对局进行期间，与之相关的任何内容都不会离开本机。"
+msgstr "您正在 Lichess 上下的一局对局经过这条变化：对局进行期间，与之相关的任何内容都不会离开本机。"
 
 msgid "A game, or two with the colours reversed, between two engines of the library from this position, with a clock for each."
 msgstr "从此局面在引擎库的两个引擎之间下一局（或交换颜色下两局），各有自己的棋钟。"
@@ -703,7 +703,7 @@ msgid "A hint"
 msgstr "提示"
 
 msgid "A hint comes at your move"
-msgstr "轮到你走棋时才能提示"
+msgstr "轮到您走棋时才能提示"
 
 msgid "A hint needs an engine for the analysis: add one on the Engines page"
 msgstr "提示需要一个用于分析的引擎：请在“引擎”页面添加一个"
@@ -772,7 +772,7 @@ msgid "A move is kept when at least this many games play it in its position; the
 msgstr "当至少有这么多局对局在该局面下走出某着法时，该着法才被保留；其余着法因走得太少而被排除（即 Polyglot 的 -min-game）。"
 
 msgid "A move made in advance waits for your turn (the dashed arrow): played then if it is legal. Esc takes it back."
-msgstr "预走着法会等到轮到你时走出（虚线箭头）：届时如果合法就会走出。Esc 撤回。"
+msgstr "预走着法会等到轮到您时走出（虚线箭头）：届时如果合法就会走出。Esc 撤回。"
 
 msgid "A move of the game cannot be played on this board."
 msgstr "对局中的一步着法无法在这个棋盘上走出。"
@@ -787,16 +787,16 @@ msgid "A move weighs the points the side that played it made in its games: a win
 msgstr "着法的权重为走出它的一方在这些对局中的得分：胜 2、和 1、负 0，与 Polyglot 的算法相同。没有结果的对局被排除，所有对局都输掉的着法也被排除。"
 
 msgid "A move's first year comes from the trees of your databases, which hold every game that reaches its position; your game that left them is confirmed by a search of the position, as the Tree tab confirms a novelty."
-msgstr "一步棋首次出现的年份来自你的数据库的开局树，开局树包含到达该局面的每一局对局；你的对局脱离数据库这一点会通过局面搜索确认，与“开局树”标签页确认新着的方式相同。"
+msgstr "一步棋首次出现的年份来自您的数据库的开局树，开局树包含到达该局面的每一局对局；您的对局脱离数据库这一点会通过局面搜索确认，与“开局树”标签页确认新着的方式相同。"
 
 msgid "A move:"
 msgstr "每步："
 
 msgid "A name opens its games in the database. This report is made on your machine, from the games added."
-msgstr "单击名称即可在数据库中打开其对局。此报告在你的机器上根据添加的对局生成。"
+msgstr "单击名称即可在数据库中打开其对局。此报告在您的机器上根据添加的对局生成。"
 
 msgid "A name you play under, then Enter"
-msgstr "输入你下棋时用的名称，然后按 Enter"
+msgstr "输入您下棋时用的名称，然后按 Enter"
 
 msgid "A network engine that plays on a graphics card (Lc0...): no more such engines play at once than the GPUs of Settings ({}), in a tournament and across tournaments. From the next tournament it joins."
 msgstr "在显卡上运行的神经网络引擎（Lc0……）：同时下棋的此类引擎不会多于设置中的 GPU 数（{}），在一个锦标赛内和各锦标赛之间都是如此。从它加入的下一个锦标赛起生效。"
@@ -823,7 +823,7 @@ msgid "A new record: {} before."
 msgstr "新纪录：之前为 {}。"
 
 msgid "A new secret drawn here, and the registration changed at Lichess with it (one request, with your token); made again if it was withdrawn."
-msgstr "在这里生成新密钥，并用它更新 Lichess 上的注册（一次请求，附带你的令牌）；如果注册已被撤回，则重新注册。"
+msgstr "在这里生成新密钥，并用它更新 Lichess 上的注册（一次请求，附带您的令牌）；如果注册已被撤回，则重新注册。"
 
 msgid "A new set…"
 msgstr "新题组…"
@@ -877,7 +877,7 @@ msgid "A position analysed"
 msgstr "分析一个局面"
 
 msgid "A position of your repertoire is not taken here: it is trained on the Openings page. A game removed from its database takes its exercises with it. What leaves the machine: nothing, your games, their reviews and the engine are on it."
-msgstr "你的开局体系中的局面不会出现在这里：它们在“开局”页面上训练。从数据库中移除的对局会带走其练习。离开本机的内容：无，你的对局、复盘和引擎都在本机上。"
+msgstr "您的开局体系中的局面不会出现在这里：它们在“开局”页面上训练。从数据库中移除的对局会带走其练习。离开本机的内容：无，您的对局、复盘和引擎都在本机上。"
 
 msgid "A position the tablebases win only past the 50-move rule (a cursed win) is adjudicated a win rather than a draw (-tbignore50)."
 msgstr "残局库显示须超出 50 步规则才能获胜的局面（cursed win）裁定为胜，而非和棋（-tbignore50）。"
@@ -886,7 +886,7 @@ msgid "A preset of the program."
 msgstr "程序自带的预设。"
 
 msgid "A preset of this name: your profile takes its place."
-msgstr "已有同名预设：你的配置将取而代之。"
+msgstr "已有同名预设：您的配置将取而代之。"
 
 msgid "A private key file, RSA or Ed25519 (~/.ssh/id_ed25519): its passphrase, if it has one, is asked once a session and never saved."
 msgstr "私钥文件，RSA 或 Ed25519（~/.ssh/id_ed25519）：如有口令，每次会话询问一次，从不保存。"
@@ -925,7 +925,7 @@ msgid "A quick look"
 msgstr "快速一看"
 
 msgid "A race leaves your rating as it is: speed is not strength. A missed puzzle still goes to review; the one cut by the end of time does not."
-msgstr "竞速不改变你的等级分：速度不等于棋力。答错的谜题仍会进入复习；因时间结束而中断的那道则不会。"
+msgstr "竞速不改变您的等级分：速度不等于棋力。答错的谜题仍会进入复习；因时间结束而中断的那道则不会。"
 
 msgid "A rating list's text or web page, Ordo, CSV (name,elo)"
 msgstr "等级分列表的文本或网页、Ordo、CSV (name,elo)"
@@ -985,7 +985,7 @@ msgid "A series stopped midway keeps its answers; the batch's results go to Lich
 msgstr "中途停止的一组会保留已作答的结果；这一批的结果会在其结束时发送给 Lichess。"
 
 msgid "A server that lets the user in without a key or a password (authentication \"none\"): a service of that kind, or a server of yours."
-msgstr "无需密钥或密码即可让该用户登录的服务器（\"none\" 认证）：此类服务，或你自己的服务器。"
+msgstr "无需密钥或密码即可让该用户登录的服务器（\"none\" 认证）：此类服务，或您自己的服务器。"
 
 msgid "A session stopped midway keeps its answers. Each exercise comes back on its day (FSRS): a missed one in the session and tomorrow, a right one further apart."
 msgstr "中途停止的训练会保留已作答的结果。每个练习都在其到期日再次出现（FSRS）：答错的在本次训练中和明天再出现，答对的间隔会更长。"
@@ -1000,7 +1000,7 @@ msgid "A single player of that name on the list."
 msgstr "名单中只有一位同名棋手。"
 
 msgid "A small request to theweekinchess.com while RookStudio is open; the new issue is offered on the Home page, never added without you."
-msgstr "RookStudio 打开期间向 theweekinchess.com 发送一个小请求；新的一期会在主页上提供，绝不会未经你同意就添加。"
+msgstr "RookStudio 打开期间向 theweekinchess.com 发送一个小请求；新的一期会在主页上提供，绝不会未经您同意就添加。"
 
 msgid "A sound for each move"
 msgstr "每步棋发出声音"
@@ -1042,7 +1042,7 @@ msgid "A template is the whole setup: a profile for each section, and what no pr
 msgstr "模板是整个设置：每个部分一个配置，加上配置不包含的内容（名称、参赛者、并发、PGN 文件、直播）。与配置一致的部分会采用该配置当前的值。"
 
 msgid "A test box, a server or a second PC with an SSH server (on Windows, its built-in OpenSSH Server): the window logs in with your SSH agent or a key file, finds out the machine, installs RookStudio there and copies the books and tablebases. Nothing secret is saved: the key's passphrase is asked once a session."
-msgstr "一台测试机、服务器或第二台电脑，需运行 SSH 服务器（在 Windows 上为其内置的 OpenSSH Server）：窗口会用你的 SSH 代理或密钥文件登录，识别该机器，在其上安装 RookStudio 并复制开局库和残局库。不保存任何机密信息：密钥的口令每次会话询问一次。"
+msgstr "一台测试机、服务器或第二台电脑，需运行 SSH 服务器（在 Windows 上为其内置的 OpenSSH Server）：窗口会用您的 SSH 代理或密钥文件登录，识别该机器，在其上安装 RookStudio 并复制开局库和残局库。不保存任何机密信息：密钥的口令每次会话询问一次。"
 
 msgid "A theme or an opening"
 msgstr "主题或开局"
@@ -1141,13 +1141,13 @@ msgid "About {} {}"
 msgstr "约 {} {}"
 
 msgid "About {}, your rating"
-msgstr "约 {}，即你的等级分"
+msgstr "约 {}，即您的等级分"
 
 msgid "About {}, {} above your rating"
-msgstr "约 {}，比你的等级分高 {}"
+msgstr "约 {}，比您的等级分高 {}"
 
 msgid "About {}, {} below your rating"
-msgstr "约 {}，比你的等级分低 {}"
+msgstr "约 {}，比您的等级分低 {}"
 
 msgid "Accept"
 msgstr "接受"
@@ -1212,7 +1212,7 @@ msgid "Add all shown"
 msgstr "添加所有显示的"
 
 msgid "Add an annotated PGN (your analyses, a book in PGN), drop one here, or start from one of your Lichess studies: their comments, symbols, evaluations, arrows and squares show in the Board page's Tree tab, at each position they comment, whatever the move order that leads there."
-msgstr "添加一个带注解的 PGN（你的分析、PGN 格式的书），把它拖放到这里，或者从你的某个 Lichess 研究开始：其注释、符号、评估、箭头和格子标记会显示在棋盘页面的“开局树”标签页中，位于它们所注解的每个局面，无论以何种着法次序到达该局面。"
+msgstr "添加一个带注解的 PGN（您的分析、PGN 格式的书），把它拖放到这里，或者从您的某个 Lichess 研究开始：其注释、符号、评估、箭头和格子标记会显示在棋盘页面的“开局树”标签页中，位于它们所注解的每个局面，无论以何种着法次序到达该局面。"
 
 msgid "Add an engine"
 msgstr "添加引擎"
@@ -1298,7 +1298,7 @@ msgid "Adding the games…"
 msgstr "正在添加对局…"
 
 msgid "Adds an opening book of yours, EPD, PGN, Polyglot (.bin) or CTG (.ctg, with its .ctb and .cto), to the library: the setup's Openings then offer it by name, a CTG book once copied as a Polyglot book. The file stays where it is."
-msgstr "将你的开局库（EPD、PGN、Polyglot (.bin) 或 CTG（.ctg 及其 .ctb 和 .cto））加入库中：之后设置中的“开局”会按名称提供它，CTG 开局库则需先复制为 Polyglot 开局库。文件保留在原处。"
+msgstr "将您的开局库（EPD、PGN、Polyglot (.bin) 或 CTG（.ctg 及其 .ctb 和 .cto））加入库中：之后设置中的“开局”会按名称提供它，CTG 开局库则需先复制为 Polyglot 开局库。文件保留在原处。"
 
 msgid "Adds the columns of an earlier run of this suite to the grid, to compare versions of an engine."
 msgstr "将此测试集之前一次运行的列加入表格，以比较引擎的不同版本。"
@@ -1338,7 +1338,7 @@ msgid "After"
 msgstr "走过"
 
 msgid "After a hint: missed. Your rating {}"
-msgstr "提示后：计为答错。你的等级分 {}"
+msgstr "提示后：计为答错。您的等级分 {}"
 
 msgid "After a right answer, the next position"
 msgstr "答对后进入下一个局面"
@@ -1381,7 +1381,7 @@ msgid "Again, White"
 msgstr "再试一次，白方"
 
 msgid "Again: the move of your repertoire"
-msgstr "再试一次：你的开局体系中的着法"
+msgstr "再试一次：您的开局体系中的着法"
 
 msgid "Against 1.{}"
 msgstr "对 1.{}"
@@ -1414,7 +1414,7 @@ msgid "Against {}"
 msgstr "对阵 {}"
 
 msgid "Against {} at {}, you with {} · {} · {}."
-msgstr "对阵 {}（{}），你执{} · {} · {}。"
+msgstr "对阵 {}（{}），您执{} · {} · {}。"
 
 msgid "Against {} · {}"
 msgstr "对阵 {} · {}"
@@ -1489,7 +1489,7 @@ msgid "All tournaments"
 msgstr "所有锦标赛"
 
 msgid "Allow RookStudio to play your Lichess games…"
-msgstr "允许 RookStudio 下你的 Lichess 对局…"
+msgstr "允许 RookStudio 下您的 Lichess 对局…"
 
 msgid "Allow bookmarking games…"
 msgstr "允许收藏对局…"
@@ -1513,10 +1513,10 @@ msgid "Allow reading studies…"
 msgstr "允许读取研究…"
 
 msgid "Allow reading whom you follow…"
-msgstr "允许读取你关注的棋手…"
+msgstr "允许读取您关注的棋手…"
 
 msgid "Allow reading your teams…"
-msgstr "允许读取你的团队…"
+msgstr "允许读取您的团队…"
 
 msgid "Allow registering engines…"
 msgstr "允许注册引擎…"
@@ -1543,7 +1543,7 @@ msgid "Also as a zip"
 msgstr "同时生成 zip"
 
 msgid "Also on the Lichess page, under “Your engines on lichess.org”, and on the Home page, under “In progress”."
-msgstr "也显示在 Lichess 页面的“你在 lichess.org 上的引擎”下，以及主页的“进行中”下。"
+msgstr "也显示在 Lichess 页面的“您在 lichess.org 上的引擎”下，以及主页的“进行中”下。"
 
 msgid "Alt+A, or Analyse, for the engines' best moves here; + An engine sets another beside them."
 msgstr "按 Alt+A 或“分析”可查看各引擎在此局面的最佳着法；“+ 引擎”可再加入一个引擎。"
@@ -1591,7 +1591,7 @@ msgid "Among the moves the engine puts within 0.3 pawn of its best (or that keep
 msgstr "在引擎评估与其最佳着法相差 0.3 兵以内（或保持残局库结论不变）的着法中，选出在此水平的对局里对阵此水平棋手得分最高的一步（至少 200 局）；超出已知对局时，则按引擎选出让对手好应着最少的一步。绝不会是输棋的着法。"
 
 msgid "Among your bookmarks on lichess.org."
-msgstr "加入你在 lichess.org 上的收藏。"
+msgstr "加入您在 lichess.org 上的收藏。"
 
 msgid "An ECO code or its beginning (B9), a range (B20-B99), or words of the name (sicilian najdorf)."
 msgstr "ECO 代码或其开头（B9）、范围（B20-B99），或开局名称中的英文单词（sicilian najdorf）。"
@@ -1640,7 +1640,7 @@ msgid "An arena"
 msgstr "竞技场锦标赛"
 
 msgid "An assistant that comments on your games and answers your questions, on your machine"
-msgstr "在你的机器上运行的助手，可以注释你的对局并回答你的问题"
+msgstr "在您的机器上运行的助手，可以注释您的对局并回答您的问题"
 
 msgid "An engine"
 msgstr "引擎"
@@ -1896,7 +1896,7 @@ msgid "Arguments"
 msgstr "参数"
 
 msgid "Arrange the panels: a ready-made layout, or one of yours. A panel dragged by its tab docks beside another, or floats."
-msgstr "排列面板：现成的布局，或你自己的布局。按住标签拖动面板，可停靠在其他面板旁，或浮动显示。"
+msgstr "排列面板：现成的布局，或您自己的布局。按住标签拖动面板，可停靠在其他面板旁，或浮动显示。"
 
 msgid "Arrows"
 msgstr "箭头"
@@ -1966,7 +1966,7 @@ msgid "Asked again in {} s."
 msgstr "{} 秒后重新请求。"
 
 msgid "Asked of Lichess without an account: the channels, and the games you follow. Nothing is kept unless you keep it."
-msgstr "向 Lichess 请求的内容（无需账户）：频道以及你跟随的对局。除非你保存，否则不会保留任何内容。"
+msgstr "向 Lichess 请求的内容（无需账户）：频道以及您跟随的对局。除非您保存，否则不会保留任何内容。"
 
 msgid "Asked of Lichess, as the Tree tab asks it: the position, with its filters. A click takes the source out."
 msgstr "与“开局树”标签页一样向 Lichess 查询：局面及其筛选条件。单击可移除此来源。"
@@ -1975,10 +1975,10 @@ msgid "Asked of Lichess: their name with a year of blitz, rapid and classical ga
 msgstr "向 Lichess 查询：其用户名及一年内的超快棋、快棋和慢棋对局，以及其公开资料。单击可移除此来源。"
 
 msgid "Asked of Lichess: their name with a year of blitz, rapid and classical games, and their public profile. Nothing of yours."
-msgstr "向 Lichess 请求的内容：其名称（用于获取一年内的超快棋、快棋和慢棋对局）及其公开资料。不涉及你的任何内容。"
+msgstr "向 Lichess 请求的内容：其名称（用于获取一年内的超快棋、快棋和慢棋对局）及其公开资料。不涉及您的任何内容。"
 
 msgid "Asked once, kept in your profile: a verdict never changes."
-msgstr "只查询一次并保存在你的配置文件夹中：结论永远不会改变。"
+msgstr "只查询一次并保存在您的配置文件夹中：结论永远不会改变。"
 
 msgid "Asked whether it changed each time this page opens: one request, nothing downloaded. Read again downloads it."
 msgstr "每次打开此页面时询问它是否有更改：一次请求，不下载任何内容。“重新读取”才会下载。"
@@ -1987,22 +1987,22 @@ msgid "Asked: the game by its id, without an account."
 msgstr "请求的内容：按 ID 请求该对局，无需账户。"
 
 msgid "Asked: the round as PGN, with your token."
-msgstr "请求的内容：该轮的 PGN，附带你的令牌。"
+msgstr "请求的内容：该轮的 PGN，附带您的令牌。"
 
 msgid "Asked: the study as PGN; a private one with your token."
-msgstr "请求的内容：研究的 PGN；私有研究会附带你的令牌。"
+msgstr "请求的内容：研究的 PGN；私有研究会附带您的令牌。"
 
 msgid "Asked: the tournament's games, streamed, without an account."
 msgstr "请求的内容：锦标赛的对局，以流式传输，无需账户。"
 
 msgid "Asked: the tournament's rounds as PGN, with your token."
-msgstr "请求的内容：赛事各轮的 PGN，附带你的令牌。"
+msgstr "请求的内容：赛事各轮的 PGN，附带您的令牌。"
 
 msgid "Asked: their name and the filters of the sync."
 msgstr "请求的内容：其名称和同步的筛选条件。"
 
 msgid "Asked: your bookmarks, with your token."
-msgstr "请求的内容：你的收藏，附带你的令牌。"
+msgstr "请求的内容：您的收藏，附带您的令牌。"
 
 msgid "Asking Lichess for a batch…"
 msgstr "正在向 Lichess 请求一批谜题…"
@@ -2017,7 +2017,7 @@ msgid "Asking Lichess for the study…"
 msgstr "正在向 Lichess 请求该研究…"
 
 msgid "Asking Lichess for your studies (your name goes)…"
-msgstr "正在向 Lichess 请求你的研究（会发送你的用户名）…"
+msgstr "正在向 Lichess 请求您的研究（会发送您的用户名）…"
 
 msgid "Asking Lichess for {}'s FIDE card…"
 msgstr "正在向 Lichess 查询 {} 的 FIDE 卡片…"
@@ -2107,7 +2107,7 @@ msgid "At random"
 msgstr "随机"
 
 msgid "At the batch's end, your {} answers go to Lichess in one request, which brings the next batch; your Lichess rating moves then."
-msgstr "这一批结束时，你的 {} 个答案会在一次请求中发送给 Lichess，同时取回下一批；届时你的 Lichess 等级分会随之变化。"
+msgstr "这一批结束时，您的 {} 个答案会在一次请求中发送给 Lichess，同时取回下一批；届时您的 Lichess 等级分会随之变化。"
 
 msgid "At the end of a PGN file…"
 msgstr "追加到 PGN 文件末尾…"
@@ -2116,7 +2116,7 @@ msgid "At the first try"
 msgstr "一次答对"
 
 msgid "At the import, a game already there from another source is told in its report, with “Merge them”: never merged without your click."
-msgstr "导入时，已存在的、来自其他来源的对局会在导入报告中注明，并附“合并”按钮：未经你点击绝不会合并。"
+msgstr "导入时，已存在的、来自其他来源的对局会在导入报告中注明，并附“合并”按钮：未经您点击绝不会合并。"
 
 msgid "At the next launch, a game still being played comes back on the Board."
 msgstr "下次启动时，仍在进行的对局会回到棋盘上。"
@@ -2332,7 +2332,7 @@ msgid "Before both sides have moved, the game ends without a result."
 msgstr "在双方都走棋之前，对局在没有结果的情况下结束。"
 
 msgid "Before seeing why: what would you have played?"
-msgstr "在看原因之前：你会怎么走？"
+msgstr "在看原因之前：您会怎么走？"
 
 msgid "Behind: {} % of the set in {} % of the target."
 msgstr "落后：已完成题组的 {} %，用时为目标的 {} %。"
@@ -2359,7 +2359,7 @@ msgid "Berserk: half your clock, a point more if you win"
 msgstr "狂暴：用时减半，获胜时多得 1 分"
 
 msgid "Berserk: half your clock, a point more if you win; before your first move."
-msgstr "狂暴：用时减半，获胜时多得 1 分；须在你走第一步之前开启。"
+msgstr "狂暴：用时减半，获胜时多得 1 分；须在您走第一步之前开启。"
 
 msgid "Beside a tournament"
 msgstr "与锦标赛并行时"
@@ -2389,7 +2389,7 @@ msgid "Best: {} ({})"
 msgstr "最佳：{}（{}）"
 
 msgid "Between you two"
-msgstr "你们之间"
+msgstr "您与对方之间"
 
 msgid "Beyond {} games, a page per game in a folder, with their list."
 msgstr "超过 {} 局时，每局一个页面，放在一个文件夹中，并附对局列表。"
@@ -2482,7 +2482,7 @@ msgid "Black's connection stalls"
 msgstr "黑方连接无响应"
 
 msgid "Black's moves are played by RookStudio, along the repertoire; where it has several, the most frequent in your databases comes first."
-msgstr "黑方的着法由 RookStudio 沿开局体系走出；有多个着法时，优先走你的数据库中最常见的那个。"
+msgstr "黑方的着法由 RookStudio 沿开局体系走出；有多个着法时，优先走您的数据库中最常见的那个。"
 
 msgid "Black's pawns"
 msgstr "黑方的兵"
@@ -2500,10 +2500,10 @@ msgid "Blindfold against an engine"
 msgstr "与引擎下盲棋"
 
 msgid "Blindfold against {} · you: Black"
-msgstr "与 {} 下盲棋 · 你：黑方"
+msgstr "与 {} 下盲棋 · 您：黑方"
 
 msgid "Blindfold against {} · you: White"
-msgstr "与 {} 下盲棋 · 你：白方"
+msgstr "与 {} 下盲棋 · 您：白方"
 
 msgid "Blindfold · {}"
 msgstr "盲棋 · {}"
@@ -2650,7 +2650,7 @@ msgid "Bring together the {} · Enter"
 msgstr "合并这 {} 位 · Enter"
 
 msgid "Bring your king back toward the pawn at once: with its king beside it, the rook alone cannot stop it."
-msgstr "立即把你的王调回兵的方向：兵有王在旁支援时，单车拦不住它。"
+msgstr "立即把您的王调回兵的方向：兵有王在旁支援时，单车拦不住它。"
 
 msgid "Broadcast"
 msgstr "直播"
@@ -2711,7 +2711,7 @@ msgid "Build a Polyglot book…"
 msgstr "生成 Polyglot 开局库…"
 
 msgid "Build a bridge: the rook on the fourth rank shelters your king from the checks."
-msgstr "搭桥：第四横排上的车为你的王挡住将军。"
+msgstr "搭桥：第四横排上的车为您的王挡住将军。"
 
 msgid "Build the opening tree"
 msgstr "构建开局树"
@@ -2729,10 +2729,10 @@ msgid "Bullet is not played through the Board API: three minutes at least, the i
 msgstr "Board API 不能下子弹棋：至少三分钟，加秒按四十次计算。"
 
 msgid "By correspondence, a move waits for your Enter; live, it goes at once."
-msgstr "通信棋中，着法要等你按 Enter 才发出；实时对局中则立即发出。"
+msgstr "通信棋中，着法要等您按 Enter 才发出；实时对局中则立即发出。"
 
 msgid "By correspondence: it waits for your move."
-msgstr "通信棋：它在等你走棋。"
+msgstr "通信棋：它在等您走棋。"
 
 msgid "By count"
 msgstr "按次数"
@@ -2756,7 +2756,7 @@ msgid "By {}, under the {} license."
 msgstr "作者 {}，采用 {} 许可证。"
 
 msgid "CC BY-NC 4.0 · its site asks you to accept its licence"
-msgstr "CC BY-NC 4.0 · 其网站要求你接受其许可"
+msgstr "CC BY-NC 4.0 · 其网站要求您接受其许可"
 
 msgid "CPU affinity"
 msgstr "CPU 亲和性"
@@ -3009,7 +3009,7 @@ msgid "Check those not checked ({})"
 msgstr "检查尚未检查的（{}）"
 
 msgid "Check toward the pawn until the king has to stand in front of it, then bring your king a step closer."
-msgstr "朝兵的方向连续将军，直到对方的王不得不站到兵的前面，然后把你的王再靠近一步。"
+msgstr "朝兵的方向连续将军，直到对方的王不得不站到兵的前面，然后把您的王再靠近一步。"
 
 msgid "Check what the setup uses"
 msgstr "检查设置所用的文件"
@@ -3048,7 +3048,7 @@ msgid "Checkmate"
 msgstr "将死"
 
 msgid "Checkmate: you lost"
-msgstr "被将杀：你输了"
+msgstr "被将杀：您输了"
 
 msgid "Checks them one after the other, not while a tournament plays."
 msgstr "逐个检查，锦标赛进行时不检查。"
@@ -3138,10 +3138,10 @@ msgid "Choose engines A and B."
 msgstr "请选择引擎 A 和 B。"
 
 msgid "Choose one of your studies, or a new one."
-msgstr "请选择你的一个研究，或新建一个。"
+msgstr "请选择您的一个研究，或新建一个。"
 
 msgid "Choose the engine you play against."
-msgstr "请选择你要对弈的引擎。"
+msgstr "请选择您要对弈的引擎。"
 
 msgid "Choose the folder…"
 msgstr "选择文件夹…"
@@ -3189,7 +3189,7 @@ msgid "Choose…"
 msgstr "选择…"
 
 msgid "Chosen by you: a click changes it."
-msgstr "由你选择：单击可更改。"
+msgstr "由您选择：单击可更改。"
 
 msgid "Chosen…"
 msgstr "指定…"
@@ -3247,7 +3247,7 @@ msgid "Click its square, or type it."
 msgstr "单击它所在的格子，或输入格子名。"
 
 msgid "Click the square asked; a fault shows it in green, yours in orange."
-msgstr "单击所问的格子；答错时，正确的格子显示为绿色，你点的显示为橙色。"
+msgstr "单击所问的格子；答错时，正确的格子显示为绿色，您点的显示为橙色。"
 
 msgid "Click to enlarge"
 msgstr "点击放大"
@@ -3619,7 +3619,7 @@ msgid "Counted in {} of the {} games, evenly spread."
 msgstr "统计了其中 {} 局（共 {} 局），均匀抽取。"
 
 msgid "Counting the games of this level in your databases…"
-msgstr "正在统计你的数据库中此水平的对局…"
+msgstr "正在统计您的数据库中此水平的对局…"
 
 msgid "Counting the puzzles of this range…"
 msgstr "正在统计此区间的谜题…"
@@ -3700,7 +3700,7 @@ msgid "Ctrl+Tab forward, Ctrl+Shift+Tab back; letting Ctrl go opens the game cho
 msgstr "Ctrl+Tab 向前，Ctrl+Shift+Tab 向后；松开 Ctrl 即打开所选对局"
 
 msgid "Ctrl+Z takes it back · a double click corrects it, and it then becomes yours"
-msgstr "Ctrl+Z 撤回 · 双击可修改，修改后即归你所有"
+msgstr "Ctrl+Z 撤回 · 双击可修改，修改后即归您所有"
 
 msgid "Ctrl+Z undoes"
 msgstr "Ctrl+Z 可撤销"
@@ -3730,7 +3730,7 @@ msgid "Cycle {} · {} of {} done"
 msgstr "第 {} 轮 · 已完成 {} / {}"
 
 msgid "Cycle {}: target {}, after {} days of rest. The rest is proposed, not imposed: the method leaves a few days between two cycles, for the memory to work; Home reminds you of it the day it is ready."
-msgstr "第 {} 轮：目标 {}，休息 {} 天之后开始。休息只是建议，不是强制：该方法在两轮之间留出几天，让记忆发挥作用；就绪当天，主页会提醒你。"
+msgstr "第 {} 轮：目标 {}，休息 {} 天之后开始。休息只是建议，不是强制：该方法在两轮之间留出几天，让记忆发挥作用；就绪当天，主页会提醒您。"
 
 msgid "Cycle {}: target {}, ready"
 msgstr "第 {} 轮：目标 {}，已就绪"
@@ -3949,7 +3949,7 @@ msgid "Dossier of “{}”"
 msgstr "“{}”的档案"
 
 msgid "Dossier of “{}”: no game in your databases"
-msgstr "“{}”的档案：你的数据库中没有其对局"
+msgstr "“{}”的档案：您的数据库中没有其对局"
 
 msgid "Dossier: {}"
 msgstr "档案：{}"
@@ -4204,7 +4204,7 @@ msgid "Each engine's own"
 msgstr "各引擎自己的设置"
 
 msgid "Each group merged into one game, the fullest of each field; the others marked deleted. The results that differ are left to you."
-msgstr "每组合并为一局，各字段取最完整的内容；其他对局标记为已删除。结果不同的留给你处理。"
+msgstr "每组合并为一局，各字段取最完整的内容；其他对局标记为已删除。结果不同的留给您处理。"
 
 msgid "Each kept as one game with the fullest fields of each source, as the maintenance merges duplicates; Ctrl+Z undoes."
 msgstr "每组合并为一局，取各来源最完整的字段，与维护功能合并重复对局的方式相同；Ctrl+Z 可撤销。"
@@ -4213,7 +4213,7 @@ msgid "Each kept once, with the fullest of each field; the other marked deleted.
 msgstr "每组只保留一局，各字段取最完整的内容；另一局标记为已删除。可在随后打开的维护页面中按 Ctrl+Z 撤销。"
 
 msgid "Each key moment of the review: what would you have played? Then the engine's move and why; a wrong answer becomes a card of today's review"
-msgstr "复盘中的每个关键时刻：你会怎么走？然后给出引擎的着法及理由；答错的会成为“今天待复习”中的一张卡片"
+msgstr "复盘中的每个关键时刻：您会怎么走？然后给出引擎的着法及理由；答错的会成为“今天待复习”中的一张卡片"
 
 msgid "Each move by its outcome: the Endgames tab"
 msgstr "按结果列出每步棋：“残局”标签页"
@@ -4387,7 +4387,7 @@ msgid "Endgames of my games"
 msgstr "我的对局中的残局"
 
 msgid "Endgames of your games"
-msgstr "你的对局中的残局"
+msgstr "您的对局中的残局"
 
 msgid "Endgames online, up to 7 pieces"
 msgstr "在线残局库，最多 7 子"
@@ -4501,7 +4501,7 @@ msgid "Enter · kept in the tables of names"
 msgstr "Enter · 保存在名字表中"
 
 msgid "Enter · the review, then your mistakes as exercises"
-msgstr "Enter · 复盘，然后把你的错误变成练习"
+msgstr "Enter · 复盘，然后把您的错误变成练习"
 
 msgid "Enter · the time said once the pace is known"
 msgstr "Enter · 速度已知后会显示所需时间"
@@ -4618,7 +4618,7 @@ msgid "Every engine of the library analyses it already."
 msgstr "库中的所有引擎都已在分析它。"
 
 msgid "Every engine of your library is set aside: bring one back on the Engines page."
-msgstr "你的引擎库中的所有引擎都已搁置：请在“引擎”页面恢复一个。"
+msgstr "您的引擎库中的所有引擎都已搁置：请在“引擎”页面恢复一个。"
 
 msgid "Every engine the filter and the group show: a whole group at once."
 msgstr "筛选和分组显示的所有引擎：一次添加整组。"
@@ -4693,7 +4693,7 @@ msgid "Every option back to the engine's default: the library then sets none of 
 msgstr "所有选项恢复为引擎的默认值：引擎库随后不再用 setoption 设置其中任何一项。"
 
 msgid "Every option listed plays as before the new build: with your value, or the old default where you had none."
-msgstr "列出的每个选项都按新版本之前的方式运行：使用你的值，或在你未设置处使用旧的默认值。"
+msgstr "列出的每个选项都按新版本之前的方式运行：使用您的值，或在您未设置处使用旧的默认值。"
 
 msgid "Every option listed plays with the default of the new build."
 msgstr "列出的每个选项都使用新版本的默认值。"
@@ -4750,7 +4750,7 @@ msgid "Everything can be changed later in Settings › Views, or with ⋯ under 
 msgstr "以上都可以稍后在 设置 › 视图 中更改，或用导航栏顶部切换器下方的 ⋯ 更改。"
 
 msgid "Everything here is optional: RookStudio works without an account and without the Internet. What goes to Lichess is said where you decide it."
-msgstr "这里的一切都是可选的：RookStudio 无需账户、无需联网也能使用。发送给 Lichess 的内容会在你做决定的地方说明。"
+msgstr "这里的一切都是可选的：RookStudio 无需账户、无需联网也能使用。发送给 Lichess 的内容会在您做决定的地方说明。"
 
 msgid "Everything paused: no new game pair starts, and the queue waits for Resume all."
 msgstr "已全部暂停：不再开始新的对局对，队列等待“全部继续”。"
@@ -4759,7 +4759,7 @@ msgid "Everything resumed."
 msgstr "已全部继续。"
 
 msgid "Everything: your games, your questions, its answers. Only the model's download goes through the Internet, once, from huggingface.co, checked when it arrives; it resumes where it was after a break."
-msgstr "全部：你的对局、你的问题、它的回答。只有模型的下载经过互联网，仅一次，来自 huggingface.co，下载完成后会校验；中断后会从中断处继续。"
+msgstr "全部：您的对局、您的问题、它的回答。只有模型的下载经过互联网，仅一次，来自 huggingface.co，下载完成后会校验；中断后会从中断处继续。"
 
 msgid "Exactly"
 msgstr "完全相同"
@@ -4853,7 +4853,7 @@ msgid "FIDE card of {}"
 msgstr "{} 的 FIDE 卡片"
 
 msgid "FIDE gives its list no licence: it stays on your machine, never sent nor shared. What leaves the machine: the request for the file to ratings.fide.com, when you download it."
-msgstr "FIDE 没有为其名单提供许可证：它只保留在你的机器上，绝不发送或分享。离开本机的内容：在你下载时向 ratings.fide.com 发出的文件请求。"
+msgstr "FIDE 没有为其名单提供许可证：它只保留在您的机器上，绝不发送或分享。离开本机的内容：在您下载时向 ratings.fide.com 发出的文件请求。"
 
 msgid "FIDE has published no newer list: the list of {} is the latest."
 msgstr "FIDE 没有发布更新的名单：{}的名单就是最新的。"
@@ -4898,7 +4898,7 @@ msgid "FIDE's rating list in the profile cannot be read: {}"
 msgstr "无法读取配置文件夹中的 FIDE 等级分名单：{}"
 
 msgid "FIDE's rating list of {}: {} players, kept in your profile"
-msgstr "{}的 FIDE 等级分名单：{} 名棋手，已保存到你的配置文件夹"
+msgstr "{}的 FIDE 等级分名单：{} 名棋手，已保存到您的配置文件夹"
 
 msgid "Failed or changed"
 msgstr "失败或已更改"
@@ -4931,7 +4931,7 @@ msgid "Fewer than {} games at this level"
 msgstr "此水平的对局少于 {} 局"
 
 msgid "Fifty puzzles you never saw, at your Lichess rating, of the theme chosen; kept on the disk until their results are sent."
-msgstr "五十道你从未做过的谜题，符合你的 Lichess 等级分，属于所选的主题；在其结果发送之前保存在磁盘上。"
+msgstr "五十道您从未做过的谜题，符合您的 Lichess 等级分，属于所选的主题；在其结果发送之前保存在磁盘上。"
 
 msgid "Figurines in the notation"
 msgstr "棋谱中使用棋子图形"
@@ -5060,7 +5060,7 @@ msgid "Follow on the board"
 msgstr "在棋盘上跟随"
 
 msgid "Follow opens the round in a mosaic on this page, each game analysed by your engine, on your machine. Lichess limits the rounds followed at once: 4 without an account, 8 with one."
-msgstr "“跟随”会在本页的平铺视图中打开该轮，每局都由你的引擎在你的机器上分析。Lichess 限制同时跟随的轮数：无账户 4 轮，有账户 8 轮。"
+msgstr "“跟随”会在本页的平铺视图中打开该轮，每局都由您的引擎在您的机器上分析。Lichess 限制同时跟随的轮数：无账户 4 轮，有账户 8 轮。"
 
 msgid "Follow the arena: {}"
 msgstr "跟随竞技场：{}"
@@ -5210,7 +5210,7 @@ msgid "From Lichess, as the organisers give them, asked again every two minutes.
 msgstr "来自 Lichess，以组织者提供的为准，每两分钟重新查询一次。"
 
 msgid "From Lichess, which keeps FIDE's list; asked on {}, kept in your profile."
-msgstr "来自保存 FIDE 名单的 Lichess；查询于 {}，保存在你的配置文件夹中。"
+msgstr "来自保存 FIDE 名单的 Lichess；查询于 {}，保存在您的配置文件夹中。"
 
 msgid "From a Lichess study…"
 msgstr "取自 Lichess 研究…"
@@ -5258,10 +5258,10 @@ msgid "From the starting position: {} positions reached of the {} the book holds
 msgstr "从初始局面出发：到达 {} 个局面（开局库共含 {} 个），{} 个着法。"
 
 msgid "From your Lichess study"
-msgstr "来自你的 Lichess 研究"
+msgstr "来自您的 Lichess 研究"
 
 msgid "From your games"
-msgstr "来自你的对局"
+msgstr "来自您的对局"
 
 msgid "From {} to {}, from their games; the highest, {} in {}."
 msgstr "{} 至 {} 年，依据其对局；最高为 {}（{}）。"
@@ -5382,13 +5382,13 @@ msgid "Games for Ordo…"
 msgstr "用于 Ordo 的对局…"
 
 msgid "Games from a site, downloaded when you ask: TWIC's issues of the week, Lichess's broadcasts and monthly files, a chess.com player's games, Lumbra's Gigabase."
-msgstr "来自网站的对局，只在你要求时下载：TWIC 每周的各期、Lichess 的直播和月度文件、chess.com 棋手的对局、Lumbra's Gigabase。"
+msgstr "来自网站的对局，只在您要求时下载：TWIC 每周的各期、Lichess 的直播和月度文件、chess.com 棋手的对局、Lumbra's Gigabase。"
 
 msgid "Games lost on time, by a crash or an illegal move"
 msgstr "超时判负、崩溃或非法着法而输掉的对局"
 
 msgid "Games of other programs or rating lists counted with the tournaments'. Engines are known by their name, as in the PGN; a player whose name is a library engine's, letter case and spaces aside, is that engine, and you can say which engine another player is."
-msgstr "其他程序或等级分列表的对局，与锦标赛的对局一起计入。引擎按名称识别，与 PGN 中相同；名称与库中某引擎相同（不计大小写和空格）的棋手即为该引擎，你也可以指定其他棋手是哪个引擎。"
+msgstr "其他程序或等级分列表的对局，与锦标赛的对局一起计入。引擎按名称识别，与 PGN 中相同；名称与库中某引擎相同（不计大小写和空格）的棋手即为该引擎，您也可以指定其他棋手是哪个引擎。"
 
 msgid "Games played from this position."
 msgstr "从此局面下的对局。"
@@ -5464,7 +5464,7 @@ msgid "Give the user to log in as."
 msgstr "请填写登录用户名。"
 
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
-msgstr "Glicko-2，与 Lichess 为谜题评分的方式相同：一次解出且未用提示的谜题，算作战胜了与谜题等级分相同的对手。关联账户时从你的 Lichess 谜题等级分开始，否则从 1500 开始；离线谜题的结果无法回传给 Lichess。目前已有 {} 道谜题计入等级分。"
+msgstr "Glicko-2，与 Lichess 为谜题评分的方式相同：一次解出且未用提示的谜题，算作战胜了与谜题等级分相同的对手。关联账户时从您的 Lichess 谜题等级分开始，否则从 1500 开始；离线谜题的结果无法回传给 Lichess。目前已有 {} 道谜题计入等级分。"
 
 msgid "Gloss %.0f %%"
 msgstr "光泽 %.0f %%"
@@ -5473,7 +5473,7 @@ msgid "Go on"
 msgstr "继续"
 
 msgid "Go to the corner your bishop does not cover: there it blocks the checks."
-msgstr "走到你的象控制不到的角落：在那里，象能挡住将军。"
+msgstr "走到您的象控制不到的角落：在那里，象能挡住将军。"
 
 msgid "Go to the engines"
 msgstr "前往引擎页"
@@ -5569,7 +5569,7 @@ msgid "HTML page…"
 msgstr "HTML 页面…"
 
 msgid "Half your clock, a point more if you win: before your first move only."
-msgstr "用时减半，获胜时多得 1 分：只能在你走第一步之前开启。"
+msgstr "用时减半，获胜时多得 1 分：只能在您走第一步之前开启。"
 
 msgid "Half-width of the 95 % interval of the rating."
 msgstr "等级分 95% 区间的半宽。"
@@ -5618,7 +5618,7 @@ msgid "Have the position played out on Lichess…"
 msgstr "在 Lichess 上从此局面对弈…"
 
 msgid "Have this engine play on Lichess under a bot account: it accepts the challenges you choose, while RookStudio is open. It needs a new Lichess account, apart from yours, that has never played. Becoming a bot cannot be undone."
-msgstr "让这个引擎以机器人账户在 Lichess 上下棋：在 RookStudio 打开期间，它会接受你选择的挑战。这需要一个新的 Lichess 账户，与你的账户分开，且从未下过棋。成为机器人后无法撤销。"
+msgstr "让这个引擎以机器人账户在 Lichess 上下棋：在 RookStudio 打开期间，它会接受您选择的挑战。这需要一个新的 Lichess 账户，与您的账户分开，且从未下过棋。成为机器人后无法撤销。"
 
 msgid "Head to head"
 msgstr "交手记录"
@@ -5655,13 +5655,13 @@ msgid "Hidden files"
 msgstr "隐藏文件"
 
 msgid "Hidden until the end of your game against the engine."
-msgstr "在你与引擎的对局结束前隐藏。"
+msgstr "在您与引擎的对局结束前隐藏。"
 
 msgid "Hidden until the end of your game, as you chose"
-msgstr "按照你的选择，在对局结束前隐藏"
+msgstr "按照您的选择，在对局结束前隐藏"
 
 msgid "Hidden until the end of your game: Show them first, and the game is marked “with aids”"
-msgstr "在你的对局结束前隐藏：先点击“显示辅助”，对局会被标记为“使用了辅助”"
+msgstr "在您的对局结束前隐藏：先点击“显示辅助”，对局会被标记为“使用了辅助”"
 
 msgid "Hidden while one of your games in progress reaches this tree (fair play)."
 msgstr "在你一盘进行中的对局到达这棵树期间隐藏（公平竞赛）。"
@@ -5846,10 +5846,10 @@ msgid_plural "Import of {} done: {} games added."
 msgstr[0] "{} 导入完成：添加了 {} 局对局。"
 
 msgid "Import of {} stopped at your request: {} games kept."
-msgstr "已按你的要求中止 {} 的导入：保留 {} 局。"
+msgstr "已按您的要求中止 {} 的导入：保留 {} 局。"
 
 msgid "Import of {} stopped at your request: {} games kept. Importing the file again adds the missing ones only."
-msgstr "已按你的要求中止 {} 的导入：保留 {} 局。再次导入该文件只会添加缺少的对局。"
+msgstr "已按您的要求中止 {} 的导入：保留 {} 局。再次导入该文件只会添加缺少的对局。"
 
 msgid "Import of {} stopped: {}."
 msgstr "{} 的导入已中止：{}。"
@@ -5932,7 +5932,7 @@ msgid "In the background: {} of {}"
 msgstr "后台：{} / {}"
 
 msgid "In the background: {} of {} · waiting while one of your games is played on Lichess"
-msgstr "后台：{} / {} · 你的一局对局正在 Lichess 上进行，等待中"
+msgstr "后台：{} / {} · 您的一局对局正在 Lichess 上进行，等待中"
 
 msgid "In the background: {} of {} · waiting while the Board page analyses"
 msgstr "后台：{} / {} · 棋盘页面正在分析，等待中"
@@ -5951,7 +5951,7 @@ msgid "In the database's table of names: the games stay as they are written."
 msgstr "在数据库的名字表中进行：对局本身保持原样。"
 
 msgid "In the day's queue, with your mistakes and your missed puzzles; unchecked first, for a suite of tests."
-msgstr "进入今日复习的队列，与你的错误和答错的谜题一起；默认不勾选，以便用于测试集。"
+msgstr "进入今日复习的队列，与您的错误和答错的谜题一起；默认不勾选，以便用于测试集。"
 
 msgid "In the guide: {}"
 msgstr "指南中的说明：{}"
@@ -6063,10 +6063,10 @@ msgid "Into a database"
 msgstr "存入数据库"
 
 msgid "Into a database of your choice, at its end."
-msgstr "在对局结束时保存到你选择的数据库。"
+msgstr "在对局结束时保存到您选择的数据库。"
 
 msgid "Into a database of your choice, now."
-msgstr "立即保存到你选择的数据库。"
+msgstr "立即保存到您选择的数据库。"
 
 msgid "Into a database, its PGN file or another: a menu · Ctrl+S"
 msgstr "存入数据库、其 PGN 文件或其他文件：弹出菜单 · Ctrl+S"
@@ -6205,10 +6205,10 @@ msgid "It is your opponent's move"
 msgstr "现在轮到对手走棋"
 
 msgid "It is your own account ({}): never that one."
-msgstr "这是你自己的账户（{}）：绝不能用它。"
+msgstr "这是您自己的账户（{}）：绝不能用它。"
 
 msgid "It is {}; you said {}."
-msgstr "是{}；你说的是{}。"
+msgstr "是{}；您说的是{}。"
 
 msgid "It is {}×{} pixels: at most {} each way."
 msgstr "图片为 {}×{} 像素：每个方向最多 {}。"
@@ -6229,10 +6229,10 @@ msgid "It plays this plan: {}."
 msgstr "它执行了这个计划：{}。"
 
 msgid "It plays what you prepared against, then the engine; you play the repertoire's colour."
-msgstr "它先走你准备应对的着法，之后由引擎下棋；你执开局体系所属的一方。"
+msgstr "它先走您准备应对的着法，之后由引擎下棋；您执开局体系所属的一方。"
 
 msgid "It relies on what your engine, your databases and the endgame tables establish, and says it in words; when nothing establishes it, it says so too. In English or in French."
-msgstr "它依据你的引擎、数据库和残局库所确认的内容，并用文字表述出来；无法确认时，它也会如实说明。使用英语或法语。"
+msgstr "它依据您的引擎、数据库和残局库所确认的内容，并用文字表述出来；无法确认时，它也会如实说明。使用英语或法语。"
 
 msgid "It resumes by itself once threads are free again; Lichess waits. The tournament first, as for the bot."
 msgstr "一旦有空闲线程就会自动恢复；Lichess 会等待。锦标赛优先，与机器人相同。"
@@ -6265,7 +6265,7 @@ msgid "It waits for their answer on Lichess; the game opens on the Board when th
 msgstr "在 Lichess 上等待对方答复；对方接受后，对局会在棋盘上打开。"
 
 msgid "It waits for their answer while you stay; Esc calls it back."
-msgstr "在你停留期间等待对方答复；Esc 撤回。"
+msgstr "在您停留期间等待对方答复；Esc 撤回。"
 
 msgid "Italian Game"
 msgstr "意大利开局"
@@ -6319,7 +6319,7 @@ msgid "Its comments, symbols, evaluations, arrows and squares in the Tree tab, a
 msgstr "其注释、符号、评估、箭头和格子标记显示在“开局树”标签页中，位于其各章到达的每个局面；随研究一起重新读取。不再向 Lichess 请求其他内容。"
 
 msgid "Its copy in your profile"
-msgstr "它在你的配置文件夹中的副本"
+msgstr "它在您的配置文件夹中的副本"
 
 msgid "Its copy on {} stays there."
 msgstr "它在 {} 上的副本保留在那里。"
@@ -6373,7 +6373,7 @@ msgid "Its games are set aside, the others go on. Next try in {}."
 msgstr "它的对局已搁置，其他对局继续。下次尝试在 {} 后。"
 
 msgid "Its games are under CC BY-NC 4.0: for a use that is not commercial, their source named. What leaves the machine: nothing, the site opened in your browser."
-msgstr "其对局采用 CC BY-NC 4.0 许可：仅限非商业用途，并须注明来源。离开本机的内容：无，网站在你的浏览器中打开。"
+msgstr "其对局采用 CC BY-NC 4.0 许可：仅限非商业用途，并须注明来源。离开本机的内容：无，网站在您的浏览器中打开。"
 
 msgid "Its games as they are now; a round under way can be followed live instead."
 msgstr "其对局的当前状态；进行中的一轮也可以改为实时跟随。"
@@ -6430,7 +6430,7 @@ msgid "Its misses go to review"
 msgstr "答错的进入复习"
 
 msgid "Its misses go to the day's review, with your mistakes and your missed puzzles."
-msgstr "答错的练习进入今日复习，与你的错误和答错的谜题一起。"
+msgstr "答错的练习进入今日复习，与您的错误和答错的谜题一起。"
 
 msgid "Its model"
 msgstr "模型"
@@ -6460,7 +6460,7 @@ msgid "Its new version in a folder of its own: the engine takes it once it has a
 msgstr "新版本放在单独的文件夹中：它响应 uci 后，引擎即改用新版本。尚未结束的锦标赛继续使用开始时的文件。"
 
 msgid "Its notes are kept by position, as the tree is: they show whatever the move order that leads there, in a game, a database or your repertoire."
-msgstr "其注解按局面保存，与开局树相同：无论在对局、数据库还是你的开局体系中以何种着法次序到达，都会显示。"
+msgstr "其注解按局面保存，与开局树相同：无论在对局、数据库还是您的开局体系中以何种着法次序到达，都会显示。"
 
 msgid "Its notes show in the Tree tab; the Openings page's Theory part hides them or takes it out."
 msgstr "其注解显示在“开局树”标签页中；可在“开局”页面的“理论”部分隐藏这些注解或将其移除。"
@@ -6517,19 +6517,19 @@ msgid "Its result goes to Lichess at the batch's end."
 msgstr "其结果会在这一批结束时发送给 Lichess。"
 
 msgid "Its result is kept with the collection; your rating stays as it is."
-msgstr "其结果随题集保存；你的等级分保持不变。"
+msgstr "其结果随题集保存；您的等级分保持不变。"
 
 msgid "Its results…"
 msgstr "它的成绩…"
 
 msgid "Its rounds without a game (byes, late joins, absences), kept with this tournament in your profile; the database is unchanged."
-msgstr "其无对局的轮次（轮空、迟到加入、缺席），随此锦标赛保存在你的配置文件夹中；数据库不变。"
+msgstr "其无对局的轮次（轮空、迟到加入、缺席），随此锦标赛保存在您的配置文件夹中；数据库不变。"
 
 msgid "Its rules…"
 msgstr "其规则…"
 
 msgid "Its search is hidden while you play a live game on Lichess (fair play); its game goes on."
-msgstr "你在 Lichess 上下实时对局期间，其搜索信息会隐藏（公平竞赛）；其对局照常进行。"
+msgstr "您在 Lichess 上下实时对局期间，其搜索信息会隐藏（公平竞赛）；其对局照常进行。"
 
 msgid "Its settings here are the analysis's; the library and tournaments see none of them."
 msgstr "这里的设置属于本次分析；引擎库和锦标赛都看不到。"
@@ -6538,7 +6538,7 @@ msgid "Its share of the cores against the other tournaments': a tournament of we
 msgstr "它相对其他锦标赛的核心份额：权重为 2 的锦标赛得到的核心是权重为 1 的两倍，但不超过它自己的并发数。只要预算允许（设置），每个锦标赛先得到够下一局的核心。"
 
 msgid "Its site asks you to accept its licence and to show you are not a robot: RookStudio does not do it for you. Download the file on its site, then import it here as it is, .7z or .pgn: a .7z is read as it is unpacked, nothing written onto the disk but the games."
-msgstr "其网站要求你接受其许可并证明你不是机器人：RookStudio 不会代你完成。请在其网站上下载文件，然后在这里按原样导入（.7z 或 .pgn）：.7z 会边解压边读取，除对局外不会向磁盘写入任何内容。"
+msgstr "其网站要求您接受其许可并证明您不是机器人：RookStudio 不会代您完成。请在其网站上下载文件，然后在这里按原样导入（.7z 或 .pgn）：.7z 会边解压边读取，除对局外不会向磁盘写入任何内容。"
 
 msgid "Its size is not known: {}"
 msgstr "无法得知其大小：{}"
@@ -6595,7 +6595,7 @@ msgid "Joining…"
 msgstr "正在加入…"
 
 msgid "Joins the arena again: Lichess pairs you, the aids are locked again."
-msgstr "重新加入竞技场：Lichess 会为你配对，辅助功能再次锁定。"
+msgstr "重新加入竞技场：Lichess 会为您配对，辅助功能再次锁定。"
 
 msgid "Judge the moves with it"
 msgstr "用它评判着法"
@@ -6667,7 +6667,7 @@ msgid "Keep the game, at its end, in"
 msgstr "对局结束时保存到"
 
 msgid "Keep the king boxed in with the queen a knight's jump away, bring your own king, and mind the stalemate."
-msgstr "用后在相隔一个马步的位置把王困住，把你的王调上来，并当心逼和。"
+msgstr "用后在相隔一个马步的位置把王困住，把您的王调上来，并当心逼和。"
 
 msgid "Keep the old default"
 msgstr "保留旧的默认值"
@@ -6676,10 +6676,10 @@ msgid "Keep the puzzles"
 msgstr "保留谜题"
 
 msgid "Keep the rook beside the pawn, on its rank, and your king on g7 or h7: White's rook stays tied to it."
-msgstr "把车放在兵的旁边、与兵同一横排，你的王在 g7 或 h7：白方的车就被拴在兵上。"
+msgstr "把车放在兵的旁边、与兵同一横排，您的王在 g7 或 h7：白方的车就被拴在兵上。"
 
 msgid "Keep the rook on your third rank; once the pawn steps onto it, check from behind."
-msgstr "把车留在你的第三横排；一旦兵走上这一排，就从后方将军。"
+msgstr "把车留在您的第三横排；一旦兵走上这一排，就从后方将军。"
 
 msgid "Keep the win"
 msgstr "保持胜势"
@@ -6742,7 +6742,7 @@ msgid "Kept the win: {} (the green squares)."
 msgstr "能保持胜势的着法：{}（绿色格子）。"
 
 msgid "Kept when RookStudio closed, at move {}: the clocks wait until you resume."
-msgstr "RookStudio 关闭时已保存，停在第 {} 回合：棋钟会等到你继续时再走。"
+msgstr "RookStudio 关闭时已保存，停在第 {} 回合：棋钟会等到您继续时再走。"
 
 msgid "Kept while {} tournament plays it; deleted at the end of the last one, {} freed."
 msgid_plural "Kept while {} tournaments play it; deleted at the end of the last one, {} freed."
@@ -6752,13 +6752,13 @@ msgid "Kept while “{}” plays it ({}); deleted at its end, {} freed."
 msgstr "在“{}”使用它期间保留（{}）；在其结束时删除，释放 {}。"
 
 msgid "Kept with the cycle; your rating stays as it is."
-msgstr "随本轮保存；你的等级分保持不变。"
+msgstr "随本轮保存；您的等级分保持不变。"
 
 msgid "Kept with the review, beside the moves; “Write them into the game” makes them the assistant's comments, which Ctrl+Z takes back."
 msgstr "与复盘一起保存，显示在着法旁；“写入棋谱”会把它们变成助手的注释，Ctrl+Z 可撤回。"
 
 msgid "Kept with this tournament in your profile; the database is unchanged."
-msgstr "随此锦标赛保存在你的配置文件夹中；数据库不变。"
+msgstr "随此锦标赛保存在您的配置文件夹中；数据库不变。"
 
 msgid "Kept: {}"
 msgstr "已保存：{}"
@@ -6803,7 +6803,7 @@ msgid "Know when my Lichess games start and end…"
 msgstr "获知我的 Lichess 对局何时开始和结束…"
 
 msgid "Know when one of your games starts and ends, wherever you play"
-msgstr "无论你在哪里下棋，都能知道你的对局何时开始和结束"
+msgstr "无论您在哪里下棋，都能知道您的对局何时开始和结束"
 
 msgid "Koya"
 msgstr "科亚分"
@@ -6947,7 +6947,7 @@ msgid "Lichess TV: “{}” could not be written: {} was not kept."
 msgstr "Lichess TV：无法写入“{}”：{} 未能保存。"
 
 msgid "Lichess allows an opening book and a database there: the tree of your databases stays open. The engine, the cloud, the tables and the assistant look at no position of this game, before the one it has reached or after it."
-msgstr "Lichess 允许在通信棋中使用开局库和数据库：你的数据库的开局树保持可用。引擎、云端、残局库和助手不会查看这局对局的任何局面，无论是在当前局面之前还是之后。"
+msgstr "Lichess 允许在通信棋中使用开局库和数据库：您的数据库的开局树保持可用。引擎、云端、残局库和助手不会查看这局对局的任何局面，无论是在当前局面之前还是之后。"
 
 msgid "Lichess analysis"
 msgstr "Lichess 分析"
@@ -6971,13 +6971,13 @@ msgid "Lichess asks for the Chess960 mode, which this engine does not know: it c
 msgstr "Lichess 要求 Chess960 模式，而此引擎不支持：无法提供服务。"
 
 msgid "Lichess asks for the permission to read your teams (team:read); RookStudio writes nothing to them."
-msgstr "Lichess 会请求读取你的团队的权限（team:read）；RookStudio 不会向团队写入任何内容。"
+msgstr "Lichess 会请求读取您的团队的权限（team:read）；RookStudio 不会向团队写入任何内容。"
 
 msgid "Lichess asks to wait a minute: too many requests"
 msgstr "Lichess 要求等待一分钟：请求过多"
 
 msgid "Lichess asks to wait a minute: your moves are kept, the judging goes on by itself."
-msgstr "Lichess 要求等待一分钟：你的着法会保留，评判会自动继续。"
+msgstr "Lichess 要求等待一分钟：您的着法会保留，评判会自动继续。"
 
 msgid "Lichess batch"
 msgstr "Lichess 一批"
@@ -7004,19 +7004,19 @@ msgid "Lichess cannot be reached"
 msgstr "无法连接 Lichess"
 
 msgid "Lichess cannot be reached from here ({}): the answers kept still show, your engine answers."
-msgstr "无法从这里连接 Lichess（{}）：已保存的答复仍会显示，由你的引擎作答。"
+msgstr "无法从这里连接 Lichess（{}）：已保存的答复仍会显示，由您的引擎作答。"
 
 msgid "Lichess cannot be reached from here."
 msgstr "无法从这里连接 Lichess。"
 
 msgid "Lichess cannot be reached from here: the answers kept still show, your engine answers."
-msgstr "无法从这里连接 Lichess：已保存的答复仍会显示，由你的引擎作答。"
+msgstr "无法从这里连接 Lichess：已保存的答复仍会显示，由您的引擎作答。"
 
 msgid "Lichess cannot be reached from here: the link waits for a connection. Everything else works without it."
 msgstr "无法从这里连接 Lichess：关联将等待网络连接。其他功能无需它也能正常使用。"
 
 msgid "Lichess chooses its puzzles around your Lichess rating, at one of these five levels. Your range {} stays for offline puzzles."
-msgstr "Lichess 在你的 Lichess 等级分附近，按这五个难度之一挑选谜题。你的区间 {} 仍保留给离线谜题。"
+msgstr "Lichess 在您的 Lichess 等级分附近，按这五个难度之一挑选谜题。您的区间 {} 仍保留给离线谜题。"
 
 msgid "Lichess did not answer ({}): asked again in a minute. The local databases answer as always."
 msgstr "Lichess 没有回应（{}）：一分钟后会再次请求。本地数据库照常提供结果。"
@@ -7040,7 +7040,7 @@ msgid "Lichess did not give the study: {}."
 msgstr "Lichess 没有返回该研究：{}。"
 
 msgid "Lichess did not give your studies ({}): those read before show here."
-msgstr "Lichess 没有返回你的研究（{}）：这里显示之前读取的研究。"
+msgstr "Lichess 没有返回您的研究（{}）：这里显示之前读取的研究。"
 
 msgid "Lichess did not search: {}"
 msgstr "Lichess 未执行搜索：{}"
@@ -7064,7 +7064,7 @@ msgid "Lichess games"
 msgstr "Lichess 对局"
 
 msgid "Lichess gave no permission to write in your studies: nothing was sent."
-msgstr "Lichess 没有授予写入你的研究的权限：没有发送任何内容。"
+msgstr "Lichess 没有授予写入您的研究的权限：没有发送任何内容。"
 
 msgid "Lichess gave nothing ({})."
 msgstr "Lichess 没有返回任何内容（{}）。"
@@ -7073,7 +7073,7 @@ msgid "Lichess has no account of that name"
 msgstr "Lichess 上没有这个名字的账户"
 
 msgid "Lichess has no puzzle of this theme for you now."
-msgstr "Lichess 目前没有适合你的这一主题的谜题。"
+msgstr "Lichess 目前没有适合您的这一主题的谜题。"
 
 msgid "Lichess has no such FIDE player"
 msgstr "Lichess 上没有这位 FIDE 棋手"
@@ -7118,7 +7118,7 @@ msgid "Lichess lets an account make {} studies a day ({} made from here in the l
 msgstr "Lichess 允许每个账户每天创建 {} 个研究（过去一天内从这里创建了 {} 个），每个研究最多 {} 章。"
 
 msgid "Lichess lets an account make {} studies a day: send it into one of yours, or tomorrow."
-msgstr "Lichess 允许每个账户每天创建 {} 个研究：请发送到你已有的研究中，或明天再试。"
+msgstr "Lichess 允许每个账户每天创建 {} 个研究：请发送到您已有的研究中，或明天再试。"
 
 msgid "Lichess lets an address follow {} games at once: the rounds and the players followed take them all now."
 msgstr "Lichess 允许一个地址同时跟随 {} 局对局：现在跟随的轮次和棋手已全部占满。"
@@ -7136,13 +7136,13 @@ msgid "Lichess needs a permission the account was linked without ({})."
 msgstr "Lichess 需要一项关联账户时未授予的权限（{}）。"
 
 msgid "Lichess no longer answers for your game against {}: {}."
-msgstr "Lichess 不再响应你对阵 {} 的对局：{}。"
+msgstr "Lichess 不再响应您对阵 {} 的对局：{}。"
 
 msgid "Lichess no longer knows “{}” as your engine."
-msgstr "Lichess 上已没有你注册的引擎“{}”。"
+msgstr "Lichess 上已没有您注册的引擎“{}”。"
 
 msgid "Lichess offers an engine to the analysis board of an account: linking yours asks for the permissions to register an engine (engine:read, engine:write). Lichess's page opens."
-msgstr "Lichess 把引擎提供给某个账户的分析棋盘：关联你的账户时会请求注册引擎的权限（engine:read、engine:write）。会打开 Lichess 的页面。"
+msgstr "Lichess 把引擎提供给某个账户的分析棋盘：关联您的账户时会请求注册引擎的权限（engine:read、engine:write）。会打开 Lichess 的页面。"
 
 msgid "Lichess offline"
 msgstr "Lichess 离线"
@@ -7157,16 +7157,16 @@ msgid "Lichess offline, depth {}: {}"
 msgstr "Lichess 离线，深度 {}：{}"
 
 msgid "Lichess pairs a player away from the arena's page for a minute only: RookStudio joins you again each minute while you wait for a game. Closed, it no longer does: you are paired no more, your points stay."
-msgstr "离开竞技场页面的棋手，Lichess 只会继续为其配对一分钟：在你等待对局期间，RookStudio 每分钟都会让你重新加入。RookStudio 关闭后就不会再这样做：你不再被配对，你的积分保留。"
+msgstr "离开竞技场页面的棋手，Lichess 只会继续为其配对一分钟：在您等待对局期间，RookStudio 每分钟都会让您重新加入。RookStudio 关闭后就不会再这样做：您不再被配对，您的积分保留。"
 
 msgid "Lichess pairs you no more from the next round; your points stay."
-msgstr "从下一轮起 Lichess 不再为你配对；你的积分保留。"
+msgstr "从下一轮起 Lichess 不再为您配对；您的积分保留。"
 
 msgid "Lichess publishes the file again each month: Update reads the new one, the evaluations kept answering meanwhile."
 msgstr "Lichess 每月重新发布该文件：“更新”会读取新文件，期间已保存的评估照常可用。"
 
 msgid "Lichess publishes the file again each month: Update reads the new one, the puzzles kept answering meanwhile. Your rating, results and puzzles to review are kept apart: removing the database leaves them."
-msgstr "Lichess 每月重新发布该文件：“更新”会读取新文件，期间已保存的谜题照常可用。你的等级分、结果和待复习的谜题单独保存：移除数据库不会影响它们。"
+msgstr "Lichess 每月重新发布该文件：“更新”会读取新文件，期间已保存的谜题照常可用。您的等级分、结果和待复习的谜题单独保存：移除数据库不会影响它们。"
 
 msgid "Lichess refused the bot's token: link its account again."
 msgstr "Lichess 拒绝了机器人的令牌：请重新关联其账户。"
@@ -7187,7 +7187,7 @@ msgid "Lichess refused the token: link the account again"
 msgstr "Lichess 拒绝了令牌：请重新关联账户"
 
 msgid "Lichess refused your move: {}"
-msgstr "Lichess 拒绝了你的着法：{}"
+msgstr "Lichess 拒绝了您的着法：{}"
 
 msgid "Lichess refuses it: private, or for another account"
 msgstr "Lichess 拒绝提供：内容是私有的，或属于另一个账户"
@@ -7227,10 +7227,10 @@ msgid "Lichess takes it only from an account that has never played."
 msgstr "Lichess 只接受从未下过棋的账户。"
 
 msgid "Lichess tells your opponent, who takes it or not."
-msgstr "Lichess 会通知你的对手，由对方决定是否接受。"
+msgstr "Lichess 会通知您的对手，由对方决定是否接受。"
 
 msgid "Lichess took your {} answers; the next batch is here: {} puzzles."
-msgstr "Lichess 已接收你的 {} 个答案；下一批已到：{} 道谜题。"
+msgstr "Lichess 已接收您的 {} 个答案；下一批已到：{} 道谜题。"
 
 msgid "Lichess tournaments"
 msgstr "Lichess 锦标赛"
@@ -7272,10 +7272,10 @@ msgid "Lichess · {}: {} games received"
 msgstr "Lichess · {}：已收到 {} 局"
 
 msgid "Lichess's 7-piece tables (none on your disk)"
-msgstr "Lichess 七子残局库（你的磁盘上没有残局库）"
+msgstr "Lichess 七子残局库（您的磁盘上没有残局库）"
 
 msgid "Lichess's 7-piece tables (yours on the disk go up to {} pieces)"
-msgstr "Lichess 七子残局库（你磁盘上的残局库最多到 {} 子）"
+msgstr "Lichess 七子残局库（您磁盘上的残局库最多到 {} 子）"
 
 msgid "Lichess's 8-piece tables (op1)"
 msgstr "Lichess 八子残局库（op1）"
@@ -7311,7 +7311,7 @@ msgid "Lichess's bookmarks need a linked account"
 msgstr "Lichess 收藏需要关联账户"
 
 msgid "Lichess's broadcasts are under CC BY-SA 4.0: their games keep their source, the broadcast's page in their Site tag; what you share of them is shared alike."
-msgstr "Lichess 的直播采用 CC BY-SA 4.0 许可：其对局保留来源，即 Site 标签中的直播页面；你分享其中的内容时须以相同方式共享。"
+msgstr "Lichess 的直播采用 CC BY-SA 4.0 许可：其对局保留来源，即 Site 标签中的直播页面；您分享其中的内容时须以相同方式共享。"
 
 msgid "Lichess's cloud"
 msgstr "Lichess 云端"
@@ -7323,7 +7323,7 @@ msgid "Lichess's cloud may have computed this position already."
 msgstr "Lichess 云端可能已经计算过这个局面。"
 
 msgid "Lichess's database (CC0), on your disk once downloaded."
-msgstr "Lichess 的数据库（CC0），下载后保存在你的磁盘上。"
+msgstr "Lichess 的数据库（CC0），下载后保存在您的磁盘上。"
 
 msgid "Lichess's database, on the disk: {} puzzles (CC0), of {}."
 msgstr "Lichess 的数据库，已在磁盘上：{} 道谜题（CC0），日期 {}。"
@@ -7386,7 +7386,7 @@ msgid "Lichess's explorer gave nothing: {}."
 msgstr "Lichess 开局浏览器没有返回结果：{}。"
 
 msgid "Lichess's explorer is paused on the positions of your correspondence game."
-msgstr "在你的通信棋对局的局面上，Lichess 开局浏览器已暂停。"
+msgstr "在您的通信棋对局的局面上，Lichess 开局浏览器已暂停。"
 
 msgid "Lichess's explorer is turned off on the Lichess page."
 msgstr "Lichess 开局浏览器已在 Lichess 页面中关闭。"
@@ -7431,19 +7431,19 @@ msgid "Lichess's opening names (public domain), the line played"
 msgstr "Lichess 的开局名称（公有领域），以及所走的变化"
 
 msgid "Lichess's page opens to link your account, with the permission to create studies and broadcasts."
-msgstr "会打开 Lichess 的页面以关联你的账户，并请求创建研究和直播的权限。"
+msgstr "会打开 Lichess 的页面以关联您的账户，并请求创建研究和直播的权限。"
 
 msgid "Lichess's page opens to link your account, with the permission to write in your studies (study:write)."
-msgstr "会打开 Lichess 的页面以关联你的账户，并请求写入你的研究的权限（study:write）。"
+msgstr "会打开 Lichess 的页面以关联您的账户，并请求写入您的研究的权限（study:write）。"
 
 msgid "Lichess's page opens: log in with the bot's account, not yours (a private window avoids logging you out). The permission asked: play as a bot (bot:play)."
-msgstr "会打开 Lichess 的页面：请用机器人的账户登录，而不是你自己的账户（使用隐私窗口可以避免你被登出）。所请求的权限：作为机器人下棋（bot:play）。"
+msgstr "会打开 Lichess 的页面：请用机器人的账户登录，而不是您自己的账户（使用隐私窗口可以避免您被登出）。所请求的权限：作为机器人下棋（bot:play）。"
 
 msgid "Lichess's page opens; your account stays linked meanwhile, and the token it replaces is revoked. The same permission serves the lock and the challenges received."
-msgstr "会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。同一项权限也用于锁定和接收挑战。"
+msgstr "会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。同一项权限也用于锁定和接收挑战。"
 
 msgid "Lichess's page, in your browser: nothing is sent from here."
-msgstr "在你的浏览器中打开 Lichess 的页面：这里不会发送任何内容。"
+msgstr "在您的浏览器中打开 Lichess 的页面：这里不会发送任何内容。"
 
 msgid "Lichess's page, logged in with the bot's account, the permission to play as a bot (bot:play) ticked."
 msgstr "Lichess 的页面，需用机器人的账户登录，并已勾选作为机器人下棋的权限（bot:play）。"
@@ -7455,10 +7455,10 @@ msgid "Lichess's players' games; the right button chooses their speeds and ratin
 msgstr "Lichess 棋手的对局；右键可选择棋速和等级分"
 
 msgid "Lichess's puzzle database (database.lichess.org, CC0): {} puzzles in November 2026, with their themes, ratings and openings. Downloaded once, on your click, and kept on your disk, it gives puzzles without a network."
-msgstr "Lichess 谜题数据库（database.lichess.org，CC0）：2026 年 11 月有 {} 道谜题，附其主题、等级分和开局。在你点击后下载一次并保存在你的磁盘上，无需联网即可提供谜题。"
+msgstr "Lichess 谜题数据库（database.lichess.org，CC0）：2026 年 11 月有 {} 道谜题，附其主题、等级分和开局。在您点击后下载一次并保存在您的磁盘上，无需联网即可提供谜题。"
 
 msgid "Lichess's puzzle database first, on the Puzzles part (a click leads there), or your account online."
-msgstr "请先在“谜题”部分获取 Lichess 谜题数据库（单击即可前往），或使用你的在线账户。"
+msgstr "请先在“谜题”部分获取 Lichess 谜题数据库（单击即可前往），或使用您的在线账户。"
 
 msgid "Lichess's puzzles kept offline: {} puzzles, {}"
 msgstr "Lichess 谜题已离线保存：{} 道谜题，{}"
@@ -7470,7 +7470,7 @@ msgid "Lichess's puzzles, offline"
 msgstr "Lichess 离线谜题"
 
 msgid "Lichess's puzzles: its whole database on your disk, solved without a network, with a RookStudio rating; or batches of your Lichess account, whose results go back to it."
-msgstr "Lichess 谜题：把其整个数据库存到你的磁盘上，无需联网即可解题，使用 RookStudio 等级分；或者使用你的 Lichess 账户的谜题批次，其结果会回传给该账户。"
+msgstr "Lichess 谜题：把其整个数据库存到您的磁盘上，无需联网即可解题，使用 RookStudio 等级分；或者使用您的 Lichess 账户的谜题批次，其结果会回传给该账户。"
 
 msgid "Lichess's puzzles: {} answers sent and taken"
 msgstr "Lichess 谜题：已发送并被接收 {} 个答案"
@@ -7483,13 +7483,13 @@ msgid "Lichess's tables could not be asked to the end ({}): the engine judged th
 msgstr "未能向 Lichess 残局库查询完毕（{}）：没有得到答复的着法由引擎评判。"
 
 msgid "Lichess's tables do not answer ({}): your moves are kept, the judging goes on when the network comes back."
-msgstr "Lichess 残局库没有响应（{}）：你的着法会保留，网络恢复后继续评判。"
+msgstr "Lichess 残局库没有响应（{}）：您的着法会保留，网络恢复后继续评判。"
 
 msgid "Lichess's tables do not know this position."
 msgstr "Lichess 残局库不知道这个局面。"
 
 msgid "Lichess's tables know this ending ({} pieces); those of your disk do not."
-msgstr "Lichess 残局库知道这个残局（{} 子）；你磁盘上的残局库不知道。"
+msgstr "Lichess 残局库知道这个残局（{} 子）；您磁盘上的残局库不知道。"
 
 msgid "Lichess's tables may know this ending: eight pieces with opposing pawns, their verdict and the moves to the next capture."
 msgstr "Lichess 残局库可能知道这个残局：八子且有对顶的兵，可给出判断以及到下一次吃子的步数。"
@@ -7498,13 +7498,13 @@ msgid "Lichess's tables online ({} pieces)"
 msgstr "Lichess 在线残局库（{} 子）"
 
 msgid "Lichess's tables online, the tournament holding those of your disk while it plays"
-msgstr "Lichess 的在线残局库（锦标赛进行期间，你磁盘上的残局库由锦标赛占用）"
+msgstr "Lichess 的在线残局库（锦标赛进行期间，您磁盘上的残局库由锦标赛占用）"
 
 msgid "Lichess's tables would tell the positions your disk's do not cover: the Lichess page, under Online for the analysis, lets you allow them."
-msgstr "Lichess 残局库可以判断你磁盘上的残局库未涵盖的局面：可在 Lichess 页面的“分析中的在线服务”下允许查询。"
+msgstr "Lichess 残局库可以判断您磁盘上的残局库未涵盖的局面：可在 Lichess 页面的“分析中的在线服务”下允许查询。"
 
 msgid "Lichess's, by theme and at your rating, offline or online."
-msgstr "Lichess 的谜题，按主题并符合你的等级分，离线或在线皆可。"
+msgstr "Lichess 的谜题，按主题并符合您的等级分，离线或在线皆可。"
 
 msgid "Lichess's, online"
 msgstr "Lichess 的在线残局库"
@@ -7528,10 +7528,10 @@ msgid "Lichess: the token replaced could not be revoked: {}"
 msgstr "Lichess：无法吊销被替换的令牌：{}"
 
 msgid "Lichess: your game against {} is over; its review runs on the Board page."
-msgstr "Lichess：你对阵 {} 的对局已结束；正在棋盘页面进行复盘。"
+msgstr "Lichess：您对阵 {} 的对局已结束；正在棋盘页面进行复盘。"
 
 msgid "Lichess: your game against {}: {}"
-msgstr "Lichess：你对阵 {} 的对局：{}"
+msgstr "Lichess：您对阵 {} 的对局：{}"
 
 msgid "Lichess: {}"
 msgstr "Lichess：{}"
@@ -7705,13 +7705,13 @@ msgid "Locate…"
 msgstr "定位…"
 
 msgid "Locked while one of your games is played on Lichess."
-msgstr "你的一局对局正在 Lichess 上进行，期间已锁定。"
+msgstr "您的一局对局正在 Lichess 上进行，期间已锁定。"
 
 msgid "Locked while you are in an arena on Lichess, between two games too."
-msgstr "你在 Lichess 参加竞技场期间会锁定，两局之间也是如此。"
+msgstr "您在 Lichess 参加竞技场期间会锁定，两局之间也是如此。"
 
 msgid "Locked while your game against {} is played on Lichess."
-msgstr "你对阵 {} 的对局正在 Lichess 上进行，期间已锁定。"
+msgstr "您对阵 {} 的对局正在 Lichess 上进行，期间已锁定。"
 
 msgid "Log"
 msgstr "日志"
@@ -7720,7 +7720,7 @@ msgid "Log in with"
 msgstr "登录方式"
 
 msgid "Log in with the bot's account on lichess.org (a private window avoids logging you out), then link again. Nothing was kept."
-msgstr "请在 lichess.org 上用机器人的账户登录（使用隐私窗口可以避免你被登出），然后重新关联。没有保存任何内容。"
+msgstr "请在 lichess.org 上用机器人的账户登录（使用隐私窗口可以避免您被登出），然后重新关联。没有保存任何内容。"
 
 msgid "Logistic Elo, with its 95 % interval."
 msgstr "逻辑斯谛 Elo，及其 95 % 区间。"
@@ -7753,7 +7753,7 @@ msgid "Look for new games"
 msgstr "查找新对局"
 
 msgid "Look for the openings and positions of your answers from before"
-msgstr "查找你以前作答的开局和局面"
+msgstr "查找您以前作答的开局和局面"
 
 msgid "Look for their new versions once a day, when the Engines page opens"
 msgstr "每天一次，在打开“引擎”页面时检查其新版本"
@@ -7762,7 +7762,7 @@ msgid "Look for them"
 msgstr "查找"
 
 msgid "Look for them in your other databases"
-msgstr "在你的其他数据库中查找"
+msgstr "在您的其他数据库中查找"
 
 msgid "Look in the whole database"
 msgstr "在整个数据库中查找"
@@ -7777,7 +7777,7 @@ msgid "Looking at its latest release…"
 msgstr "正在查看其最新发布版本…"
 
 msgid "Looking for the game's theory in your databases…"
-msgstr "正在你的数据库中查找对局的理论…"
+msgstr "正在您的数据库中查找对局的理论…"
 
 msgid "Looking for the game's theory in “{}”…"
 msgstr "正在“{}”中查找对局的理论…"
@@ -7789,7 +7789,7 @@ msgid "Looking for the same games from other sources…"
 msgstr "正在查找来自其他来源的相同对局…"
 
 msgid "Looking for your games and their reviews…"
-msgstr "正在查找你的对局及其复盘…"
+msgstr "正在查找您的对局及其复盘…"
 
 msgid "Looking for {} on {}…"
 msgstr "正在查找 {}（在 {} 上）…"
@@ -7841,7 +7841,7 @@ msgid "Lost, but saved by the fifty-move rule"
 msgstr "本应告负，但因五十步规则得救"
 
 msgid "Lost: your first move did not come in time"
-msgstr "告负：你的第一步没有及时走出"
+msgstr "告负：您的第一步没有及时走出"
 
 msgid "Low key"
 msgstr "低调"
@@ -7884,7 +7884,7 @@ msgid "Made in {:.1f} s; only what the Lichess source asks leaves the machine."
 msgstr "用时 {:.1f} 秒生成；只有 Lichess 来源所请求的内容会离开本机。"
 
 msgid "Made of your databases alone, in {:.1f} s; nothing leaves the machine."
-msgstr "仅由你的数据库生成，用时 {:.1f} 秒；不会有任何内容离开本机。"
+msgstr "仅由您的数据库生成，用时 {:.1f} 秒；不会有任何内容离开本机。"
 
 msgid "Made of:"
 msgstr "数据来源："
@@ -8159,7 +8159,7 @@ msgid "Missed: kept with the collection's results."
 msgstr "答错：随题集的结果保存。"
 
 msgid "Missed: your rating {}. It comes back tomorrow in “To review today”."
-msgstr "答错：你的等级分 {}。它会在明天出现在“今天待复习”中。"
+msgstr "答错：您的等级分 {}。它会在明天出现在“今天待复习”中。"
 
 msgid "Missing"
 msgstr "缺少"
@@ -8177,7 +8177,7 @@ msgid "Modified"
 msgstr "修改时间"
 
 msgid "Moment {} of {} · your game played {}"
-msgstr "第 {} / {} 个时刻 · 你的对局中走的是 {}"
+msgstr "第 {} / {} 个时刻 · 您的对局中走的是 {}"
 
 msgid "Monday"
 msgstr "周一"
@@ -8234,7 +8234,7 @@ msgid "Move up"
 msgstr "上移"
 
 msgid "Move {} · you: {} · the game: {}"
-msgstr "第 {} 回合 · 你：{} · 对局：{}"
+msgstr "第 {} 回合 · 您：{} · 对局：{}"
 
 msgid "Move {} · {}, as the game"
 msgstr "第 {} 回合 · {}，与对局相同"
@@ -8318,7 +8318,7 @@ msgid "New positions a day at most"
 msgstr "每天最多的新局面数"
 
 msgid "New positions come in the order your databases meet them most"
-msgstr "新局面按在你的数据库中出现的频率排序，最常见的在前"
+msgstr "新局面按在您的数据库中出现的频率排序，最常见的在前"
 
 msgid "New project…"
 msgstr "新建项目…"
@@ -8403,13 +8403,13 @@ msgid "No Polyglot (.bin) or PGN book in the library: add one in the Books windo
 msgstr "库中没有 Polyglot（.bin）或 PGN 开局库：请在“开局库”窗口中添加。"
 
 msgid "No Polyglot book in your library (the Books page)."
-msgstr "你的库中没有 Polyglot 开局库（“开局库”页面）。"
+msgstr "您的库中没有 Polyglot 开局库（“开局库”页面）。"
 
 msgid "No SSH agent answers on this computer: start one and add your key to it (ssh-add), or log in with a key file."
-msgstr "本机上没有 SSH 代理响应：请启动一个并加入你的密钥（ssh-add），或使用密钥文件登录。"
+msgstr "本机上没有 SSH 代理响应：请启动一个并加入您的密钥（ssh-add），或使用密钥文件登录。"
 
 msgid "No Swiss tournament of your teams now."
-msgstr "你所在的团队目前没有瑞士制锦标赛。"
+msgstr "您所在的团队目前没有瑞士制锦标赛。"
 
 msgid "No account linked. Linked, it brings:"
 msgstr "未关联账户。关联后可获得："
@@ -8463,7 +8463,7 @@ msgid "No database has an up-to-date opening tree"
 msgstr "没有数据库具有最新的开局树"
 
 msgid "No database of yours yet: make one, or import a file, first."
-msgstr "你还没有数据库：请先创建一个，或导入一个文件。"
+msgstr "您还没有数据库：请先创建一个，或导入一个文件。"
 
 msgid "No database to look in: import games first."
 msgstr "没有可查询的数据库：请先导入对局。"
@@ -8550,13 +8550,13 @@ msgid "No exercise to do now"
 msgstr "现在没有要做的练习"
 
 msgid "No exercise yet: your reviewed games had no mistake of yours with a clear better move. Review your games on the Board page (Alt+G), or below."
-msgstr "还没有练习：你已复盘的对局中没有存在明确更好着法的你的错误。请在棋盘页面复盘你的对局（Alt+G），或在下方复盘。"
+msgstr "还没有练习：您已复盘的对局中没有存在明确更好着法的您的错误。请在棋盘页面复盘您的对局（Alt+G），或在下方复盘。"
 
 msgid "No folder of pieces is chosen."
 msgstr "尚未选择棋子文件夹。"
 
 msgid "No game between you"
-msgstr "你们之间没有对局"
+msgstr "您与对方之间没有对局"
 
 msgid "No game finished yet"
 msgstr "尚无已结束的对局"
@@ -8616,7 +8616,7 @@ msgid "No game of the round has come yet: they appear as Lichess sends them."
 msgstr "本轮还没有对局传来：Lichess 发送后会陆续显示。"
 
 msgid "No game of theirs in your databases."
-msgstr "你的数据库中没有其对局。"
+msgstr "您的数据库中没有其对局。"
 
 msgid "No game of these sources goes on from this position."
 msgstr "这些来源中没有对局从此局面继续。"
@@ -8628,7 +8628,7 @@ msgid "No game of this source reaches this position."
 msgstr "此来源中没有对局到达此局面。"
 
 msgid "No game of yours in your databases yet: import them (the Databases page), or link your Lichess account and bring its games."
-msgstr "你的数据库中还没有你的对局：请导入（“数据库”页面），或关联你的 Lichess 账户并获取其对局。"
+msgstr "您的数据库中还没有您的对局：请导入（“数据库”页面），或关联您的 Lichess 账户并获取其对局。"
 
 msgid "No game of {} gives a move: is it a PGN file?"
 msgstr "{} 中没有任何对局给出着法：这是 PGN 文件吗？"
@@ -8652,13 +8652,13 @@ msgid "No handicap in Chess960."
 msgstr "Chess960 不能让子。"
 
 msgid "No help during a game. Live, RookStudio locks all its aids on every position; by correspondence, its engine, the cloud, the tables and the assistant on that game, the tree of your databases and your books staying open (Lichess allows a book there)."
-msgstr "对局期间不得借助任何帮助。实时对局时，RookStudio 在所有局面上锁定其全部辅助功能；通信棋对局时，在该对局上锁定其引擎、云端、残局库和助手，你的数据库的开局树和你的开局库保持可用（Lichess 允许在通信棋中使用开局库）。"
+msgstr "对局期间不得借助任何帮助。实时对局时，RookStudio 在所有局面上锁定其全部辅助功能；通信棋对局时，在该对局上锁定其引擎、云端、残局库和助手，您的数据库的开局树和您的开局库保持可用（Lichess 允许在通信棋中使用开局库）。"
 
 msgid "No hint left in this game"
 msgstr "这局对局的提示已用完"
 
 msgid "No hint nor “I don't know” in a race: time is the price. The engine, the tree and your notes stay quiet until the end; each puzzle's themes are shown at the end."
-msgstr "竞速中没有提示，也没有“我不知道”：代价是时间。引擎、开局树和你的注解在结束前保持隐藏；每道谜题的主题在结束时显示。"
+msgstr "竞速中没有提示，也没有“我不知道”：代价是时间。引擎、开局树和您的注解在结束前保持隐藏；每道谜题的主题在结束时显示。"
 
 msgid "No hints in this game: the Play page allows them for the next one"
 msgstr "这局对局不允许提示：可在“对弈”页面为下一局开启"
@@ -8697,7 +8697,7 @@ msgid "No model on this machine: the Questions tab of the Board page offers it."
 msgstr "本机上没有模型：可在“棋盘”页面的“提问”标签页获取。"
 
 msgid "No more engines marked \"Uses a GPU\" (on their card) play at once than there are GPUs, in a tournament and across tournaments: two games never share a GPU without you knowing."
-msgstr "同时下棋的标为“使用 GPU”（在其卡片上）的引擎不会多于 GPU 数，在一个锦标赛内和各锦标赛之间都是如此：两局对局绝不会在你不知情时共用一块 GPU。"
+msgstr "同时下棋的标为“使用 GPU”（在其卡片上）的引擎不会多于 GPU 数，在一个锦标赛内和各锦标赛之间都是如此：两局对局绝不会在您不知情时共用一块 GPU。"
 
 msgid "No more engines that use a GPU play at once than the GPUs of Settings."
 msgstr "同时下棋的使用 GPU 的引擎不会多于设置中的 GPU 数。"
@@ -8706,7 +8706,7 @@ msgid "No move after 10 seconds of a 0.3 s search."
 msgstr "0.3 秒搜索 10 秒后仍未给出着法。"
 
 msgid "No move along the main lines was first played in the last five years of your databases, nor left them in a game of yours."
-msgstr "沿主线没有一步棋是在你的数据库中最近五年内首次出现的，你的对局也没有在主线上脱离你的数据库。"
+msgstr "沿主线没有一步棋是在您的数据库中最近五年内首次出现的，您的对局也没有在主线上脱离您的数据库。"
 
 msgid "No move is left: {} game of {} is left out by the rating, or by its missing result with weights by score. Lower the rating, or weigh the moves by count."
 msgid_plural "No move is left: {} games of {} are left out by the rating, or by their missing result with weights by score. Lower the rating, or weigh the moves by count."
@@ -8719,7 +8719,7 @@ msgid "No move of this position in the tree yet: its first search adds them."
 msgstr "树中暂无此局面的着法：它的第一次搜索会加入。"
 
 msgid "No move of yours to take back yet"
-msgstr "你还没有可悔的着法"
+msgstr "您还没有可悔的着法"
 
 msgid "No move of {} is left with these options."
 msgstr "使用这些选项后，{} 中没有剩下任何着法。"
@@ -8779,7 +8779,7 @@ msgid "No player yet: add one by name."
 msgstr "还没有棋手：请按名称添加。"
 
 msgid "No player yet: add one by name; those your account follows come with their games' mosaic."
-msgstr "还没有棋手：请按名称添加；你的账户关注的棋手会随其对局的平铺视图一起出现。"
+msgstr "还没有棋手：请按名称添加；您的账户关注的棋手会随其对局的平铺视图一起出现。"
 
 msgid "No point"
 msgstr "0 分"
@@ -8827,7 +8827,7 @@ msgid "No puzzle of these themes in these ratings."
 msgstr "这些主题在这些等级分中没有谜题。"
 
 msgid "No puzzle of this choice near your rating."
-msgstr "你的等级分附近没有此选择的谜题。"
+msgstr "您的等级分附近没有此选择的谜题。"
 
 msgid "No puzzle of “{}” in this database."
 msgstr "此数据库中没有“{}”的谜题。"
@@ -8839,7 +8839,7 @@ msgid "No puzzle today."
 msgstr "今天没有谜题。"
 
 msgid "No puzzle yet: your first series fills this card."
-msgstr "还没有谜题：你的第一组会填满这张卡片。"
+msgstr "还没有谜题：您的第一组会填满这张卡片。"
 
 msgid "No queens"
 msgstr "无后"
@@ -8896,16 +8896,16 @@ msgid "No tables for “{}”"
 msgstr "没有适用于“{}”的残局库"
 
 msgid "No tables on your disk, and Lichess's are not asked."
-msgstr "你的磁盘上没有残局库，且不会向 Lichess 残局库查询。"
+msgstr "您的磁盘上没有残局库，且不会向 Lichess 残局库查询。"
 
 msgid "No tables on your disk; Lichess's 7-piece tables would tell the positions: a few a game, one request at a time, each answer kept in your profile."
-msgstr "你的磁盘上没有残局库；可由 Lichess 七子残局库判断这些局面：每局几个，一次一个请求，每个答复都保存在你的配置文件夹中。"
+msgstr "您的磁盘上没有残局库；可由 Lichess 七子残局库判断这些局面：每局几个，一次一个请求，每个答复都保存在您的配置文件夹中。"
 
 msgid "No tables yet"
 msgstr "还没有残局库"
 
 msgid "No tables yet: those of your disk (Syzygy) or Lichess's online, after your consent."
-msgstr "还没有残局库：可使用你磁盘上的残局库（Syzygy），或经你同意后使用 Lichess 的在线残局库。"
+msgstr "还没有残局库：可使用您磁盘上的残局库（Syzygy），或经您同意后使用 Lichess 的在线残局库。"
 
 msgid "No takeback in this game: the Play page allows them for the next one"
 msgstr "这局对局不允许悔棋：可在“对弈”页面为下一局开启"
@@ -8953,7 +8953,7 @@ msgid "No. {}"
 msgstr "{} 号"
 
 msgid "Nobody took your seek before Lichess closed it: seek again?"
-msgstr "在 Lichess 关闭你的对局请求之前没有人接受：要再找一次吗？"
+msgstr "在 Lichess 关闭您的对局请求之前没有人接受：要再找一次吗？"
 
 msgid "Nodes"
 msgstr "节点"
@@ -8978,13 +8978,13 @@ msgid "None in this period."
 msgstr "本时段没有。"
 
 msgid "None in your databases (Settings › Your names)."
-msgstr "你的数据库中没有（设置 › 你的名称）。"
+msgstr "您的数据库中没有（设置 › 您的名称）。"
 
 msgid "None in your library: add a Polyglot or CTG book on the Books page."
-msgstr "你的库中没有：请在“开局库”页面添加 Polyglot 或 CTG 开局库。"
+msgstr "您的库中没有：请在“开局库”页面添加 Polyglot 或 CTG 开局库。"
 
 msgid "None now. A correspondence game waits here for your move; a click opens it on the Board."
-msgstr "目前没有。通信棋对局会在这里等你走棋；单击即可在棋盘上打开。"
+msgstr "目前没有。通信棋对局会在这里等您走棋；单击即可在棋盘上打开。"
 
 msgid "None of its first eight plays now: their games come here as they start, three moves late."
 msgstr "前八名目前都没有在下棋：他们的对局开始时会出现在这里，延迟三步。"
@@ -9017,7 +9017,7 @@ msgid "None yet: make one on the Openings page."
 msgstr "暂无：请在“开局”页面创建一个。"
 
 msgid "None yet: the positions of 7 pieces or fewer where the reviews of your games saw the win (or the draw) slip away come here (see My mistakes)."
-msgstr "暂无：你的对局复盘中出现胜局（或和局）溜走的七子及以下局面会出现在这里（见“我的错误”）。"
+msgstr "暂无：您的对局复盘中出现胜局（或和局）溜走的七子及以下局面会出现在这里（见“我的错误”）。"
 
 msgid "None."
 msgstr "无。"
@@ -9074,7 +9074,7 @@ msgid "Not enough memory to draw it."
 msgstr "内存不足，无法绘制。"
 
 msgid "Not found in your other databases."
-msgstr "在你的其他数据库中未找到。"
+msgstr "在您的其他数据库中未找到。"
 
 msgid "Not found where it was: {}. Put it back there, or find it where it went."
 msgstr "在原位置找不到：{}。请把它放回原处，或找到它的新位置。"
@@ -9107,7 +9107,7 @@ msgid "Not on FIDE's list: kept as they are. Their spellings are brought togethe
 msgstr "不在 FIDE 名单中：保持原样。其各种拼写可手动合并（右键 › 合并）。"
 
 msgid "Not on the line of a game you are playing."
-msgstr "你正在下的对局经过这条变化时不可用。"
+msgstr "您正在下的对局经过这条变化时不可用。"
 
 msgid "Not played yet against {}"
 msgstr "尚未与 {} 对局"
@@ -9212,7 +9212,7 @@ msgid "Nothing to review today."
 msgstr "今天没有待复习的内容。"
 
 msgid "Nothing to train yet: each position of the repertoire where it is your move, and where it has your move, becomes a position to train."
-msgstr "暂无可训练的内容：开局体系中每个轮到你走棋、且开局体系给出了你的着法的局面，都会成为训练局面。"
+msgstr "暂无可训练的内容：开局体系中每个轮到您走棋、且开局体系给出了您的着法的局面，都会成为训练局面。"
 
 msgid "Nothing to undo here."
 msgstr "这里没有可撤销的操作。"
@@ -9221,7 +9221,7 @@ msgid "Nothing was kept of it."
 msgstr "没有保留其中的任何内容。"
 
 msgid "Nothing yet: the positions of your repertoires (the Openings page), the mistakes of your games and the puzzles and endgames you miss come back here, each on its day."
-msgstr "暂无：你的开局体系中的局面（“开局”页面）、你的对局中的错误，以及你做错的谜题和残局，都会在各自的到期日回到这里。"
+msgstr "暂无：您的开局体系中的局面（“开局”页面）、您的对局中的错误，以及您做错的谜题和残局，都会在各自的到期日回到这里。"
 
 msgid "Notify when a match ends"
 msgstr "比赛结束时通知"
@@ -9288,7 +9288,7 @@ msgid "Offer {} to lichess.org…"
 msgstr "将 {} 提供给 lichess.org…"
 
 msgid "Offered from an engine's card on the Engines page; lichess.org shows them in its analysis board's engine menu, for your account only."
-msgstr "在“引擎”页面的引擎卡片上提供；lichess.org 会在其分析棋盘的引擎菜单中显示它们，仅限你的账户。"
+msgstr "在“引擎”页面的引擎卡片上提供；lichess.org 会在其分析棋盘的引擎菜单中显示它们，仅限您的账户。"
 
 msgid "Official broadcasts"
 msgstr "官方直播"
@@ -9342,22 +9342,22 @@ msgid "On the Board page, its column becoming the guessing's; the game is not ch
 msgstr "在棋盘页面上进行，其右侧栏变为猜着法界面；对局本身不会改变。"
 
 msgid "On the Board page, its column becoming the puzzle's; never a puzzle you saw before."
-msgstr "在棋盘页面上进行，其右侧栏变为谜题界面；绝不会出现你做过的谜题。"
+msgstr "在棋盘页面上进行，其右侧栏变为谜题界面；绝不会出现您做过的谜题。"
 
 msgid "On the Board page, the puzzles one after the other."
 msgstr "在棋盘页面上进行，谜题一道接一道。"
 
 msgid "On the Board: your moves are played there."
-msgstr "在棋盘上：你的着法在那里走出。"
+msgstr "在棋盘上：您的着法在那里走出。"
 
 msgid "On the Play page, its conditions and its rules; your games on the Board."
-msgstr "在“对弈”页面显示其条件和规则；你的对局在棋盘上进行。"
+msgstr "在“对弈”页面显示其条件和规则；您的对局在棋盘上进行。"
 
 msgid "On the board"
 msgstr "在棋盘上"
 
 msgid "On the board (your databases)"
-msgstr "线下（你的数据库）"
+msgstr "线下（您的数据库）"
 
 msgid "On the board, the game moves on with each move received, and the board goes on to the channel's next game when it ends; going back to analyse it lets it move on behind, “Back to live” brings it back."
 msgstr "在棋盘上，对局会随收到的每步棋推进，对局结束时棋盘会转到该频道的下一局；退回去分析时，对局在后台继续推进，“回到直播”可回到最新局面。"
@@ -9378,7 +9378,7 @@ msgid "On this machine"
 msgstr "在本机"
 
 msgid "On your disk ({}), offered to the tournaments: {}"
-msgstr "已在你的磁盘上（{}），并提供给锦标赛：{}"
+msgstr "已在您的磁盘上（{}），并提供给锦标赛：{}"
 
 msgid "On {}"
 msgstr "在 {} 上"
@@ -9411,7 +9411,7 @@ msgid "Once the game played on the board is over."
 msgstr "需等棋盘上正在下的对局结束。"
 
 msgid "Once your live game is over."
-msgstr "需等你的实时对局结束。"
+msgstr "需等您的实时对局结束。"
 
 msgid "One after the other, not while a tournament plays. Not the inactive ones."
 msgstr "逐个进行，锦标赛进行时不进行。不包括停用的。"
@@ -9456,16 +9456,16 @@ msgid "One of your games in progress reaches this tree: the project waits for it
 msgstr "你一盘进行中的对局到达了这棵树：项目会等它结束（公平竞赛）。"
 
 msgid "One of your games is being played live on Lichess: no game against an engine meanwhile (fair play)."
-msgstr "你的一局对局正在 Lichess 上实时进行：在此期间不能与引擎对局（公平竞赛）。"
+msgstr "您的一局对局正在 Lichess 上实时进行：在此期间不能与引擎对局（公平竞赛）。"
 
 msgid "One of your games is being played live: no seek meanwhile."
-msgstr "你的一局对局正在实时进行：在此期间不能寻找对局。"
+msgstr "您的一局对局正在实时进行：在此期间不能寻找对局。"
 
 msgid "One of your games is being played on Lichess: the aids are locked"
-msgstr "你的一局对局正在 Lichess 上进行：辅助功能已锁定"
+msgstr "您的一局对局正在 Lichess 上进行：辅助功能已锁定"
 
 msgid "One of your studies:"
-msgstr "你的某个研究："
+msgstr "您的某个研究："
 
 msgid "One opening for each move played from this position in the game and its variations, each played as often as the others: the Openings tab of the tournament gives the results of each."
 msgstr "在对局及其变化中从这个局面走出的每一步棋各作为一个开局，每一步都和其他各步下得一样多：锦标赛的开局选项卡会给出每一步的结果。"
@@ -9574,11 +9574,11 @@ msgstr "仅剩 {} 可用（共 {}），位于 {} 所在的磁盘：对局无法�
 
 msgid "Only {} puzzle of this range that you have not seen: a shorter series."
 msgid_plural "Only {} puzzles of this range that you have not seen: a shorter series."
-msgstr[0] "此区间只剩 {} 道你没做过的谜题：这一组会短一些。"
+msgstr[0] "此区间只剩 {} 道您没做过的谜题：这一组会短一些。"
 
 msgid "Only {} puzzle of “{}” in this range that you have not seen: a shorter series."
 msgid_plural "Only {} puzzles of “{}” in this range that you have not seen: a shorter series."
-msgstr[0] "此区间只剩 {} 道你没做过的“{}”谜题：这一组会短一些。"
+msgstr[0] "此区间只剩 {} 道您没做过的“{}”谜题：这一组会短一些。"
 
 msgid "Open"
 msgstr "打开"
@@ -9755,16 +9755,16 @@ msgid "Opens lichess' page for a new personal API token, with the study:write sc
 msgstr "打开 lichess 创建个人 API 令牌的页面，并带有所需的 study:write 权限：请将令牌粘贴到上方。"
 
 msgid "Opens lichess.org in your browser to link an account, asking for {}, without giving RookStudio a password. Nothing is sent before you agree there."
-msgstr "在浏览器中打开 lichess.org 以关联账户，并请求 {}，无需向 RookStudio 提供密码。你在那里同意之前，不会发送任何内容。"
+msgstr "在浏览器中打开 lichess.org 以关联账户，并请求 {}，无需向 RookStudio 提供密码。您在那里同意之前，不会发送任何内容。"
 
 msgid "Opens lichess.org in your browser to link an account, without giving RookStudio a password. Nothing is sent before you agree there."
-msgstr "在浏览器中打开 lichess.org 以关联账户，无需向 RookStudio 提供密码。你在那里同意之前，不会发送任何内容。"
+msgstr "在浏览器中打开 lichess.org 以关联账户，无需向 RookStudio 提供密码。您在那里同意之前，不会发送任何内容。"
 
 msgid "Opens lichess.org in your browser to link the account again. Nothing is sent before you agree there."
-msgstr "在浏览器中打开 lichess.org 以重新关联账户。你在那里同意之前，不会发送任何内容。"
+msgstr "在浏览器中打开 lichess.org 以重新关联账户。您在那里同意之前，不会发送任何内容。"
 
 msgid "Opens lichess.org in your browser, asking also for {}. Nothing is sent before you agree there; your account stays linked meanwhile."
-msgstr "在浏览器中打开 lichess.org，同时请求 {}。你在那里同意之前，不会发送任何内容；在此期间你的账户保持关联。"
+msgstr "在浏览器中打开 lichess.org，同时请求 {}。您在那里同意之前，不会发送任何内容；在此期间您的账户保持关联。"
 
 msgid "Opens the database's maintenance at its checks, which find what can be kept. Nothing leaves the machine."
 msgstr "打开数据库维护页面的检查部分：检查会找出可以保留的内容。不会有任何内容离开本机。"
@@ -9788,7 +9788,7 @@ msgid "Opponent"
 msgstr "对手"
 
 msgid "Opponent rated from {} to {} (your rating ± {})"
-msgstr "对手等级分在 {} 到 {} 之间（你的等级分 ± {}）"
+msgstr "对手等级分在 {} 到 {} 之间（您的等级分 ± {}）"
 
 msgid "Opponents"
 msgstr "对手"
@@ -9797,7 +9797,7 @@ msgid "Opponents around the reference Elo of {} ({})."
 msgstr "参考 Elo 接近 {}（{}）的对手。"
 
 msgid "Opponents of any rating, your rating in this speed not being sure yet"
-msgstr "任意等级分的对手，因为你在这个棋速下的等级分尚未确定"
+msgstr "任意等级分的对手，因为您在这个棋速下的等级分尚未确定"
 
 msgid "Opponents of any rating: paired fastest"
 msgstr "任意等级分的对手：配对最快"
@@ -9815,7 +9815,7 @@ msgid "Options not sent: {}"
 msgstr "未发送的选项：{}"
 
 msgid "Or paste a token of the bot's account (bot:play), made on lichess.org. Your own account stays linked apart, for the rest of RookStudio."
-msgstr "或者粘贴在 lichess.org 上为机器人账户创建的令牌（bot:play）。你自己的账户保持单独关联，用于 RookStudio 的其他功能。"
+msgstr "或者粘贴在 lichess.org 上为机器人账户创建的令牌（bot:play）。您自己的账户保持单独关联，用于 RookStudio 的其他功能。"
 
 msgid "Or plies"
 msgstr "或半回合"
@@ -10023,7 +10023,7 @@ msgid "Paused in the arena: {}"
 msgstr "在竞技场中暂停：{}"
 
 msgid "Paused: Lichess pairs you no more, your points stay. The aids are back. Back in the arena: Alt+P, or the button."
-msgstr "已暂停：Lichess 不再为你配对，你的积分保留。辅助功能已恢复。重返竞技场：Alt+P 或按钮。"
+msgstr "已暂停：Lichess 不再为您配对，您的积分保留。辅助功能已恢复。重返竞技场：Alt+P 或按钮。"
 
 msgid "Paused: cycle {}, {} of {} done"
 msgstr "已暂停：第 {} 轮，已完成 {} / {}"
@@ -10089,7 +10089,7 @@ msgid "Pieces: your own folder…"
 msgstr "棋子：自己的文件夹…"
 
 msgid "Pieces: your own set."
-msgstr "棋子：你自己的棋子套装。"
+msgstr "棋子：您自己的棋子套装。"
 
 msgid "Pieces: {}"
 msgstr "棋子：{}"
@@ -10155,7 +10155,7 @@ msgid "Play it on lichess.org"
 msgstr "在 lichess.org 上下"
 
 msgid "Play it on the board, or type it and press Enter. The tree, the engine and your notes are hidden during the question; they come back with the answer."
-msgstr "在棋盘上走出，或输入后按 Enter。提问期间，开局树、引擎和你的注解都会隐藏；作答后恢复显示。"
+msgstr "在棋盘上走出，或输入后按 Enter。提问期间，开局树、引擎和您的注解都会隐藏；作答后恢复显示。"
 
 msgid "Play it on the board, or type it. Nothing is shown before your answer; Space: “I don't know”."
 msgstr "在棋盘上走出，或输入着法。作答之前什么都不显示；空格键：“我不知道”。"
@@ -10191,10 +10191,10 @@ msgid "Play this game again"
 msgstr "重下这局对局"
 
 msgid "Play your first move within {} s, or Lichess aborts the game."
-msgstr "请在 {} 秒内走出你的第一步，否则 Lichess 会中止对局。"
+msgstr "请在 {} 秒内走出您的第一步，否则 Lichess 会中止对局。"
 
 msgid "Play your first move within {} s, or the game is lost."
-msgstr "请在 {} 秒内走出你的第一步，否则判负。"
+msgstr "请在 {} 秒内走出您的第一步，否则判负。"
 
 msgid "Play {}"
 msgstr "走 {}"
@@ -10209,7 +10209,7 @@ msgid "Played again right, it no longer counts: the grade is given at the first 
 msgstr "重走正确也不再计分：评分在第一步时就已给出。"
 
 msgid "Played again, it counts neither for your rating nor for these figures; missed, it is already in the day's review."
-msgstr "重做不计入你的等级分，也不计入这些数据；答错的题已在今日复习中。"
+msgstr "重做不计入您的等级分，也不计入这些数据；答错的题已在今日复习中。"
 
 msgid "Played again: it no longer counts."
 msgstr "重新走过：不再计分。"
@@ -10218,13 +10218,13 @@ msgid "Played as"
 msgstr "赛制"
 
 msgid "Played as a {}, as you chose."
-msgstr "按你的选择视为{}。"
+msgstr "按您的选择视为{}。"
 
 msgid "Played by nothing: being deleted."
 msgstr "没有任何锦标赛使用：正在删除。"
 
 msgid "Played by nothing: kept from before until you delete it ({})."
-msgstr "没有任何锦标赛使用：作为旧版本保留，直到你删除它（{}）。"
+msgstr "没有任何锦标赛使用：作为旧版本保留，直到您删除它（{}）。"
 
 msgid "Played by {} tournament that is not over."
 msgid_plural "Played by {} tournaments that are not over."
@@ -10264,13 +10264,13 @@ msgid "Players, event, ECO code, year"
 msgstr "棋手、赛事、ECO 代码、年份"
 
 msgid "Playing on Lichess needs your account linked"
-msgstr "在 Lichess 上下棋需要关联你的账户"
+msgstr "在 Lichess 上下棋需要关联您的账户"
 
 msgid "Playing your games (board:play): seeking and accepting games, playing your moves in them, offering a draw, resigning, writing in the chat. RookStudio never plays a move you did not play."
-msgstr "下你的对局（board:play）：寻找和接受对局、在对局中走出你的着法、提和、认输、在聊天中发言。RookStudio 绝不会走你没有走的着法。"
+msgstr "下您的对局（board:play）：寻找和接受对局、在对局中走出您的着法、提和、认输、在聊天中发言。RookStudio 绝不会走您没有走的着法。"
 
 msgid "Plays until you stop the match."
-msgstr "一直下到你停止比赛为止。"
+msgstr "一直下到您停止比赛为止。"
 
 msgid "Plies"
 msgstr "半回合"
@@ -10367,7 +10367,7 @@ msgid "Preparing the book… {} %"
 msgstr "正在准备开局库… {} %"
 
 msgid "Preparing the session: what your databases play…"
-msgstr "正在准备训练：查看你的数据库中的着法…"
+msgstr "正在准备训练：查看您的数据库中的着法…"
 
 msgid "Preset"
 msgstr "预设"
@@ -10424,7 +10424,7 @@ msgid "Private"
 msgstr "私有"
 
 msgid "Private study: you alone see it, and the members you invite."
-msgstr "私有研究：只有你和你邀请的成员能看到。"
+msgstr "私有研究：只有您和您邀请的成员能看到。"
 
 msgid "Probability that H1 is accepted (%)"
 msgstr "接受 H1 的概率 (%)"
@@ -10520,7 +10520,7 @@ msgid "Push the missing files ({})"
 msgstr "推送缺失的文件（{}）"
 
 msgid "Push the pawns side by side with your king close; your rook keeps the other king away."
-msgstr "在你的王就近支援下并排推进两兵；你的车把对方的王挡在远处。"
+msgstr "在您的王就近支援下并排推进两兵；您的车把对方的王挡在远处。"
 
 msgid "Put it offline"
 msgstr "让它下线"
@@ -10571,10 +10571,10 @@ msgid "Puzzles"
 msgstr "谜题"
 
 msgid "Puzzles of the ratings you choose, whatever yours: {} now."
-msgstr "按你选择的等级分出题，不论你自己的等级分：当前为 {}。"
+msgstr "按您选择的等级分出题，不论您自己的等级分：当前为 {}。"
 
 msgid "Puzzles online come from your Lichess account: link it first. Offline puzzles need no account."
-msgstr "在线谜题来自你的 Lichess 账户：请先关联账户。离线谜题无需账户。"
+msgstr "在线谜题来自您的 Lichess 账户：请先关联账户。离线谜题无需账户。"
 
 msgid "Puzzles online, from my Lichess account"
 msgstr "在线谜题，来自我的 Lichess 账户"
@@ -10598,10 +10598,10 @@ msgid "Puzzles: random · {}"
 msgstr "谜题：随机 · {}"
 
 msgid "Puzzles: your figures"
-msgstr "谜题：你的数据"
+msgstr "谜题：您的数据"
 
 msgid "Puzzles: your weakest theme, {}"
-msgstr "谜题：你最弱的主题，{}"
+msgstr "谜题：您最弱的主题，{}"
 
 msgid "Puzzles: {}"
 msgstr "谜题：{}"
@@ -10708,7 +10708,7 @@ msgstr "快棋"
 
 msgid "Rare position: {} game in your databases"
 msgid_plural "Rare position: {} games in your databases"
-msgstr[0] "罕见局面：你的数据库中只有 {} 局"
+msgstr[0] "罕见局面：您的数据库中只有 {} 局"
 
 msgid "Rated"
 msgstr "计分"
@@ -10825,7 +10825,7 @@ msgid "Reading the games… {} %"
 msgstr "正在读取对局… {} %"
 
 msgid "Reading the list into your profile…"
-msgstr "正在把名单读入你的配置文件夹…"
+msgstr "正在把名单读入您的配置文件夹…"
 
 msgid "Reading the options of an engine…"
 msgstr "正在读取某个引擎的选项…"
@@ -10840,10 +10840,10 @@ msgid "Reading the tournament's games…"
 msgstr "正在读取锦标赛的对局…"
 
 msgid "Reading your puzzles (puzzle:read), for puzzles at your rating that you never saw; writing your results (puzzle:write). Lichess's page opens; your account stays linked meanwhile, and the token it replaces is revoked."
-msgstr "读取你的谜题（puzzle:read），以获取符合你的等级分且你从未做过的谜题；写入你的结果（puzzle:write）。会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "读取您的谜题（puzzle:read），以获取符合您的等级分且您从未做过的谜题；写入您的结果（puzzle:write）。会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "Reading your studies needs a permission the account was linked without ({})."
-msgstr "读取你的研究需要一项关联账户时未授予的权限（{}）。"
+msgstr "读取您的研究需要一项关联账户时未授予的权限（{}）。"
 
 msgid "Reading {}…"
 msgstr "正在读取 {}…"
@@ -11001,7 +11001,7 @@ msgid "Remove “%s” from the list? The file is not deleted."
 msgstr "从列表中移除“%s”？文件不会被删除。"
 
 msgid "Removed, its copy stays in your profile. Read again on the Lichess page, its notes follow."
-msgstr "已移除，其副本保留在你的配置文件夹中。在 Lichess 页面上重新读取后，其注解会随之更新。"
+msgstr "已移除，其副本保留在您的配置文件夹中。在 Lichess 页面上重新读取后，其注解会随之更新。"
 
 msgid "Removed, the file stays where it is: RookStudio never writes into it. Changed on the disk, it is read again by itself."
 msgstr "已移除，文件保留在原处：RookStudio 从不写入该文件。磁盘上的文件更改后，会自动重新读取。"
@@ -11058,7 +11058,7 @@ msgid "Replaced by"
 msgstr "替换为"
 
 msgid "Replaces your layout of that name."
-msgstr "将替换你同名的布局。"
+msgstr "将替换您同名的布局。"
 
 msgid "Replace…"
 msgstr "替换…"
@@ -11331,13 +11331,13 @@ msgid "RookStudio is not installed on {}: Install it from Settings > Machines."
 msgstr "{} 上没有安装 RookStudio：请在 设置 > 机器 中安装。"
 
 msgid "RookStudio listens to the starts and ends of your Lichess games while it is open, to lock its aids while one is played. It does not read your moves during a game, and plays none. One more permission: reading your challenges."
-msgstr "RookStudio 打开期间会监听你的 Lichess 对局的开始和结束，以便在对局进行时锁定其辅助功能。它在对局中不读取你的着法，也不替你走棋。还需要一项权限：读取你的挑战。"
+msgstr "RookStudio 打开期间会监听您的 Lichess 对局的开始和结束，以便在对局进行时锁定其辅助功能。它在对局中不读取您的着法，也不替您走棋。还需要一项权限：读取您的挑战。"
 
 msgid "RookStudio may read your private and unlisted studies (study:read); your public ones are read without it."
-msgstr "RookStudio 可以读取你的私有和不公开列出的研究（study:read）；你的公开研究无需此权限即可读取。"
+msgstr "RookStudio 可以读取您的私有和不公开列出的研究（study:read）；您的公开研究无需此权限即可读取。"
 
 msgid "RookStudio may read your studies and the broadcasts."
-msgstr "RookStudio 可以读取你的研究和直播。"
+msgstr "RookStudio 可以读取您的研究和直播。"
 
 msgid "RookStudio no longer waits for work; the engine stays registered at Lichess, unanswered. “Resume” serves it again."
 msgstr "RookStudio 不再等待任务；引擎仍在 Lichess 上注册，但不会应答。“继续”可重新提供服务。"
@@ -11349,13 +11349,13 @@ msgid "RookStudio plays standard chess and Chess960 only: this one is played on 
 msgstr "RookStudio 只支持标准国际象棋和 Chess960：这一局需在 lichess.org 上下。"
 
 msgid "RookStudio plays your games through Lichess's Board API, with your account. Everything else in RookStudio works without it."
-msgstr "RookStudio 通过 Lichess 的 Board API 用你的账户下你的对局。RookStudio 的其他一切功能无需账户也能使用。"
+msgstr "RookStudio 通过 Lichess 的 Board API 用您的账户下您的对局。RookStudio 的其他一切功能无需账户也能使用。"
 
 msgid "RookStudio reads your name and public data only; it asks for more when a feature needs it."
-msgstr "RookStudio 只读取你的用户名和公开数据；某项功能需要更多权限时才会请求。"
+msgstr "RookStudio 只读取您的用户名和公开数据；某项功能需要更多权限时才会请求。"
 
 msgid "RookStudio tells you two minutes before, by a notice at the window's corner. A game whose first move you do not play in time is lost."
-msgstr "RookStudio 会提前两分钟在窗口角落显示提示通知你。没有及时走出第一步的对局判负。"
+msgstr "RookStudio 会提前两分钟在窗口角落显示提示通知您。没有及时走出第一步的对局判负。"
 
 msgid "RookStudio was copied to {}, but it does not start there: {}"
 msgstr "RookStudio 已复制到 {}，但无法在那里启动：{}"
@@ -11835,7 +11835,7 @@ msgid "Sending the batch's answers to Lichess…"
 msgstr "正在把这一批的答案发送给 Lichess…"
 
 msgid "Sending your {} answers to Lichess…"
-msgstr "正在把你的 {} 个答案发送给 Lichess…"
+msgstr "正在把您的 {} 个答案发送给 Lichess…"
 
 msgid "Sending…"
 msgstr "正在发送…"
@@ -11847,25 +11847,25 @@ msgid "Sends the same request to {} again; nothing else is sent."
 msgstr "再次向 {} 发送同一请求；不会发送其他任何内容。"
 
 msgid "Sent for a position of 7 pieces or fewer that the tables on your disk do not know: its FEN, without an account."
-msgstr "对你磁盘上的残局库未收录的 7 子及以下局面发送：其 FEN，无需账户。"
+msgstr "对您磁盘上的残局库未收录的 7 子及以下局面发送：其 FEN，无需账户。"
 
 msgid "Sent for each position shown: its FEN, without an account. Lichess answers with the lines its servers have already computed, when it has them; your engine always answers."
-msgstr "每个显示的局面都会发送：其 FEN，无需账户。如果 Lichess 的服务器已计算过，会返回这些变化；你的引擎始终会作答。"
+msgstr "每个显示的局面都会发送：其 FEN，无需账户。如果 Lichess 的服务器已计算过，会返回这些变化；您的引擎始终会作答。"
 
 msgid "Sent for each position: its FEN and the filter chosen (masters, speeds, a player), with your token. Nothing of your databases."
-msgstr "每个局面都会发送：其 FEN 和所选的筛选条件（大师、棋速、某位棋手），附带你的令牌。不会发送你数据库中的任何内容。"
+msgstr "每个局面都会发送：其 FEN 和所选的筛选条件（大师、棋速、某位棋手），附带您的令牌。不会发送您数据库中的任何内容。"
 
 msgid "Sent to Lichess"
 msgstr "已发送到 Lichess"
 
 msgid "Sent to Lichess for each position: its FEN and the filter chosen, with your token. Nothing of your databases."
-msgstr "每个局面都会发送给 Lichess：其 FEN 和所选的筛选条件，附带你的令牌。不会发送你数据库中的任何内容。"
+msgstr "每个局面都会发送给 Lichess：其 FEN 和所选的筛选条件，附带您的令牌。不会发送您数据库中的任何内容。"
 
 msgid "Sent to Lichess: the player's name, these filters and the date of the last game received; with a linked account, your token too. The games keep their link to lichess.org, their clocks and Lichess's evaluations."
-msgstr "发送给 Lichess 的内容：棋手名称、这些筛选条件和最后收到的对局日期；如已关联账户，还有你的令牌。对局保留其 lichess.org 链接、用时记录和 Lichess 的评估。"
+msgstr "发送给 Lichess 的内容：棋手名称、这些筛选条件和最后收到的对局日期；如已关联账户，还有您的令牌。对局保留其 lichess.org 链接、用时记录和 Lichess 的评估。"
 
 msgid "Sent to Lichess: your name for the list of your studies, then the study you choose, asked as PGN; for each study followed, one request when this page opens (has it changed?), nothing downloaded. Your token goes with them once RookStudio may read your studies."
-msgstr "发送给 Lichess 的内容：用于获取研究列表的你的用户名，然后是你选择的研究（以 PGN 请求）；对于每个关注的研究，在打开此页面时发出一次请求（是否有更改？），不下载任何内容。RookStudio 获得读取你的研究的权限后，这些请求会附带你的令牌。"
+msgstr "发送给 Lichess 的内容：用于获取研究列表的您的用户名，然后是您选择的研究（以 PGN 请求）；对于每个关注的研究，在打开此页面时发出一次请求（是否有更改？），不下载任何内容。RookStudio 获得读取您的研究的权限后，这些请求会附带您的令牌。"
 
 msgid "Sent to the head of the queue"
 msgstr "已送到队列最前面"
@@ -11880,10 +11880,10 @@ msgid "Sent: the name, without an account."
 msgstr "发送的内容：名称，无需账户。"
 
 msgid "Sent: the position and the level, to Lichess's explorer, with your account's token."
-msgstr "发送的内容：局面和水平，发往 Lichess 开局浏览器，附带你账户的令牌。"
+msgstr "发送的内容：局面和水平，发往 Lichess 开局浏览器，附带您账户的令牌。"
 
 msgid "Sent: the position's FEN, without an account. A position Lichess has not computed says nothing here: your engine alone answers."
-msgstr "发送的内容：局面的 FEN，无需账户。Lichess 未计算过的局面在这里不显示任何内容：仅由你的引擎作答。"
+msgstr "发送的内容：局面的 FEN，无需账户。Lichess 未计算过的局面在这里不显示任何内容：仅由您的引擎作答。"
 
 msgid "Sent: {}"
 msgstr "发送的内容：{}"
@@ -11968,7 +11968,7 @@ msgid "Settings › Views, or ⋯ under the switch · everything shows in the ra
 msgstr "设置 › 视图，或切换器下方的 ⋯ · 所有更改立即显示在导航栏中 · Enter 保存，Esc 恢复原样"
 
 msgid "Settings › Your names, and your linked account"
-msgstr "设置 › 你的名称，以及你关联的账户"
+msgstr "设置 › 您的名称，以及您关联的账户"
 
 msgid "Setup"
 msgstr "配置"
@@ -12074,7 +12074,7 @@ msgid "Sicilian, Najdorf"
 msgstr "西西里防御，纳道夫变例"
 
 msgid "Side by side, the bishops make a wall; with your king, drive the other one into a corner."
-msgstr "两象并排形成一堵墙；配合你的王，把对方的王赶到角落。"
+msgstr "两象并排形成一堵墙；配合您的王，把对方的王赶到角落。"
 
 msgid "Since"
 msgstr "起点"
@@ -12161,7 +12161,7 @@ msgid "Sources: {}"
 msgstr "来源：{}"
 
 msgid "Spaced repetition: FSRS, the scheduler Anki uses. Each position where it is your move comes back further apart each time you know it."
-msgstr "间隔重复：FSRS，即 Anki 使用的调度算法。每个轮到你走棋的局面，你每答对一次，再次出现的间隔就更长。"
+msgstr "间隔重复：FSRS，即 Anki 使用的调度算法。每个轮到您走棋的局面，您每答对一次，再次出现的间隔就更长。"
 
 msgid "Speak UCI to it through the translation a tournament uses, rather than its own protocol. The engine starts again."
 msgstr "通过锦标赛使用的转换以 UCI 与其通信，而不是用它自己的协议。引擎会重新启动。"
@@ -12398,7 +12398,7 @@ msgid "Stopped at move {}: no result"
 msgstr "在第 {} 回合停止：无结果"
 
 msgid "Stopped at your request: {} games kept in “{}”."
-msgstr "已按你的要求中止：{} 局对局保留在“{}”中。"
+msgstr "已按您的要求中止：{} 局对局保留在“{}”中。"
 
 msgid "Stopped before the end."
 msgstr "在结束前停止。"
@@ -12691,7 +12691,7 @@ msgid "Takes the logo away from this engine, and its copy from the profile's fol
 msgstr "移除此引擎的徽标，并删除配置文件夹 logos 中的副本，除非另一个引擎也在使用它。"
 
 msgid "Takes you out of the arena after the game being played: your points stay, the aids come back."
-msgstr "在当前对局结束后让你退出竞技场：你的积分保留，辅助功能恢复。"
+msgstr "在当前对局结束后让您退出竞技场：您的积分保留，辅助功能恢复。"
 
 msgid "Taking a move back: allowed, counted (Ctrl+Z)"
 msgstr "悔棋：允许，计入次数（Ctrl+Z）"
@@ -12751,7 +12751,7 @@ msgid "Test the connection"
 msgstr "测试连接"
 
 msgid "Test the connection first: it tells the machine's system."
-msgstr "请先测试连接：它会告诉你机器的系统。"
+msgstr "请先测试连接：它会告诉您机器的系统。"
 
 msgid "Test the connection to {}"
 msgstr "测试与 {} 的连接"
@@ -12784,7 +12784,7 @@ msgid "Thank you for the game!"
 msgstr "感谢这局对局！"
 
 msgid "That is you."
-msgstr "那是你自己。"
+msgstr "那是您自己。"
 
 msgid "The 3D pieces:"
 msgstr "3D 棋子："
@@ -12898,7 +12898,7 @@ msgid "The SSH agent cannot list its keys."
 msgstr "SSH 代理无法列出其密钥。"
 
 msgid "The SSH agent holds no key: add yours to it (ssh-add), or log in with a key file."
-msgstr "SSH 代理中没有密钥：请加入你的密钥（ssh-add），或使用密钥文件登录。"
+msgstr "SSH 代理中没有密钥：请加入您的密钥（ssh-add），或使用密钥文件登录。"
 
 msgid "The SSH session cannot be set up."
 msgstr "无法设置 SSH 会话。"
@@ -12943,7 +12943,7 @@ msgid "The aids during the game: hidden until the end"
 msgstr "对局期间的辅助：在结束前隐藏"
 
 msgid "The aids stay locked while you are in the arena, between two games too."
-msgstr "你在竞技场中期间辅助功能保持锁定，两局之间也是如此。"
+msgstr "您在竞技场中期间辅助功能保持锁定，两局之间也是如此。"
 
 msgid "The analysis engine waits."
 msgstr "分析引擎在等待。"
@@ -12976,7 +12976,7 @@ msgid "The analysis, the game's review, the questions and the assistant's commen
 msgstr "分析、复盘、提问和助手的注释都需要一个引擎。"
 
 msgid "The analysis, the tree, the tables and the assistant are hidden until the end, as you chose."
-msgstr "按照你的选择，分析、开局树、残局库和助手在对局结束前都会隐藏。"
+msgstr "按照您的选择，分析、开局树、残局库和助手在对局结束前都会隐藏。"
 
 msgid "The analysis, the tree, the tables and the assistant come back with the result. “Show them” gives them back during the game; the game is then marked “with aids”."
 msgstr "分析、开局树、残局库和助手会在对局结束后恢复。“显示辅助”可在对局中恢复它们；对局随之被标记为“使用了辅助”。"
@@ -13010,7 +13010,7 @@ msgid "The arrows and squares"
 msgstr "箭头和格子标记"
 
 msgid "The arrows and squares are those you drew at this move (the right button); the caption starts from the side to move."
-msgstr "箭头和格子标记是你在此着法处（用右键）画的；说明文字根据走棋方预先填写。"
+msgstr "箭头和格子标记是您在此着法处（用右键）画的；说明文字根据走棋方预先填写。"
 
 msgid "The arrows and squares of this move"
 msgstr "此着法的箭头和格子标记"
@@ -13043,10 +13043,10 @@ msgid "The assistant needs its model, downloaded once, to answer questions."
 msgstr "助手需要先下载模型（只需一次）才能回答问题。"
 
 msgid "The assistant's comment · Enter keeps it, and it becomes yours; Esc leaves it"
-msgstr "助手的注释 · Enter 保存，并归你所有；Esc 取消"
+msgstr "助手的注释 · Enter 保存，并归您所有；Esc 取消"
 
 msgid "The assistant's comment · a double click corrects it, and it becomes yours · Ctrl+Z takes it back"
-msgstr "助手的注释 · 双击可修改，修改后即归你所有 · Ctrl+Z 撤回"
+msgstr "助手的注释 · 双击可修改，修改后即归您所有 · Ctrl+Z 撤回"
 
 msgid "The assistant's comments, marked"
 msgstr "助手的注释（加标记）"
@@ -13106,7 +13106,7 @@ msgid "The best-rated players"
 msgstr "等级分最高的棋手"
 
 msgid "The bishop cannot cover h8: get your king into the corner and stay there."
-msgstr "象控制不了 h8：把你的王走进角落并待在那里。"
+msgstr "象控制不了 h8：把您的王走进角落并待在那里。"
 
 msgid "The bishop from {} to {}"
 msgstr "象从 {} 到 {}"
@@ -13115,7 +13115,7 @@ msgid "The bishop from {} to {}, then {}"
 msgstr "象从 {} 到 {}，再到 {}"
 
 msgid "The blindfold game stopped: one of your games is played live on Lichess."
-msgstr "盲棋对局已停止：你的一局对局正在 Lichess 上实时进行。"
+msgstr "盲棋对局已停止：您的一局对局正在 Lichess 上实时进行。"
 
 msgid "The board"
 msgstr "棋盘"
@@ -13148,7 +13148,7 @@ msgid "The book has no move to copy."
 msgstr "开局库中没有可复制的着法。"
 
 msgid "The book is no longer in your library: the engine plays from the first move."
-msgstr "该开局库已不在你的库中：引擎从第一步起自己下。"
+msgstr "该开局库已不在您的库中：引擎从第一步起自己下。"
 
 msgid "The book is written: {}"
 msgstr "开局库已写入：{}"
@@ -13181,7 +13181,7 @@ msgid "The browser could not be opened: the address of the new issue is on the c
 msgstr "无法打开浏览器：新问题的地址已复制到剪贴板。"
 
 msgid "The browser opens on lichess.org: you allow RookStudio there, without giving it a password."
-msgstr "浏览器会打开 lichess.org：你在那里授权 RookStudio，无需向它提供密码。"
+msgstr "浏览器会打开 lichess.org：您在那里授权 RookStudio，无需向它提供密码。"
 
 msgid "The builder keeps the last version that reads; nothing is searched while the text does not read."
 msgstr "构建器保留最后一个可识别的版本；文本无法识别时不会进行搜索。"
@@ -13208,7 +13208,7 @@ msgid "The channel's games"
 msgstr "该频道的对局"
 
 msgid "The channel's games in progress in the mosaic, each analysed by your engine: {} at most from this address."
-msgstr "在平铺视图中显示该频道进行中的对局，每局都由你的引擎分析：从这个地址最多 {} 局。"
+msgstr "在平铺视图中显示该频道进行中的对局，每局都由您的引擎分析：从这个地址最多 {} 局。"
 
 msgid "The chapter"
 msgstr "章节"
@@ -13284,7 +13284,7 @@ msgid "The comments"
 msgstr "注释"
 
 msgid "The comments of your repertoires show in the Tree tab the same way, under their names."
-msgstr "你的开局体系的注释以同样的方式显示在“开局树”标签页中，并标注其名称。"
+msgstr "您的开局体系的注释以同样的方式显示在“开局树”标签页中，并标注其名称。"
 
 msgid "The compaction is undone: the database is as before it."
 msgstr "压缩已撤销：数据库恢复到压缩之前的状态。"
@@ -13302,13 +13302,13 @@ msgid "The connection to Lichess is cut: tried again by itself."
 msgstr "与 Lichess 的连接已中断：会自动重试。"
 
 msgid "The connection to Lichess is cut: your clock runs on Lichess"
-msgstr "与 Lichess 的连接已中断：你的棋钟仍在 Lichess 上走"
+msgstr "与 Lichess 的连接已中断：您的棋钟仍在 Lichess 上走"
 
 msgid "The connection to Lichess is cut: your move did not go. Play it again when it comes back."
-msgstr "与 Lichess 的连接已中断：你的着法没有发出。连接恢复后请再走一次。"
+msgstr "与 Lichess 的连接已中断：您的着法没有发出。连接恢复后请再走一次。"
 
 msgid "The connection to Lichess is cut: your move does not go. Play it again when it comes back."
-msgstr "与 Lichess 的连接已中断：你的着法无法发出。连接恢复后请再走一次。"
+msgstr "与 Lichess 的连接已中断：您的着法无法发出。连接恢复后请再走一次。"
 
 msgid "The connection to {} broke while {}."
 msgstr "与 {} 的连接中断（步骤：{}）。"
@@ -13380,16 +13380,16 @@ msgid "The databases together; the right button chooses them"
 msgstr "合并的数据库；右键可选择"
 
 msgid "The day's review in one place, and Lichess's puzzles, offline or online. Your view does not change unless you say so."
-msgstr "今日复习集中在一处，还有 Lichess 谜题，离线或在线皆可。除非你同意，否则你的视图不会改变。"
+msgstr "今日复习集中在一处，还有 Lichess 谜题，离线或在线皆可。除非您同意，否则您的视图不会改变。"
 
 msgid "The day's review is done."
 msgstr "今日复习已完成。"
 
 msgid "The day's review: the puzzles you missed, back when they are due."
-msgstr "今日复习：你答错的谜题，到期时再出现。"
+msgstr "今日复习：您答错的谜题，到期时再出现。"
 
 msgid "The defender plays the move that resists the longest. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
-msgstr "防守方走能坚持最久的着法。每步棋都会立即得到评判：结论保持不变或发生改变，你在继续之前就会知道。"
+msgstr "防守方走能坚持最久的着法。每步棋都会立即得到评判：结论保持不变或发生改变，您在继续之前就会知道。"
 
 msgid "The depth must be positive."
 msgstr "深度必须为正数。"
@@ -13456,7 +13456,7 @@ msgid "The endgames against the tables"
 msgstr "残局与残局库对照"
 
 msgid "The endgames are played against the tables: those of your disk, or Lichess's online."
-msgstr "这些残局是与残局库对下的：使用你磁盘上的残局库，或 Lichess 的在线残局库。"
+msgstr "这些残局是与残局库对下的：使用您磁盘上的残局库，或 Lichess 的在线残局库。"
 
 msgid "The endgames of {} pieces or fewer are ready; the others come as their files arrive."
 msgstr "{} 子及以下的残局已就绪；其他残局随其文件到达而就绪。"
@@ -13486,7 +13486,7 @@ msgid "The engine has no SyzygyPath option."
 msgstr "该引擎没有 SyzygyPath 选项。"
 
 msgid "The engine looks at your {}…"
-msgstr "引擎正在查看你的 {}…"
+msgstr "引擎正在查看您的 {}…"
 
 msgid "The engine of the library that searches the position shown. Its options other than those beside are the library's, sent as a game sends them."
 msgstr "搜索当前局面的引擎库引擎。除旁边这些外，其余选项均取自引擎库，按对局中的方式发送。"
@@ -13534,16 +13534,16 @@ msgid "The engine's settings; the console stays open."
 msgstr "引擎的设置；控制台保持打开。"
 
 msgid "The engine, the tree and your notes are hidden during the question."
-msgstr "提问期间，引擎、开局树和你的注解都会隐藏。"
+msgstr "提问期间，引擎、开局树和您的注解都会隐藏。"
 
 msgid "The engine, the tree and your notes are hidden during the question; the puzzle's themes stay hidden until the answer. The opponent's moves are played by RookStudio, the rest of the solution."
-msgstr "提问期间，引擎、开局树和你的注解都会隐藏；谜题的主题在作答之前也保持隐藏。对手的着法由 RookStudio 走出，即解答的其余部分。"
+msgstr "提问期间，引擎、开局树和您的注解都会隐藏；谜题的主题在作答之前也保持隐藏。对手的着法由 RookStudio 走出，即解答的其余部分。"
 
 msgid "The engine, the tree, the cloud, the tables, the assistant and the reports. Between two games too, while you are in the arena: “Pause” gives them back."
-msgstr "引擎、开局树、云端、残局库、助手和报告。你在竞技场中时，两局之间也是如此：“暂停”可恢复它们。"
+msgstr "引擎、开局树、云端、残局库、助手和报告。您在竞技场中时，两局之间也是如此：“暂停”可恢复它们。"
 
 msgid "The engine: your move {:+.2f}, the best {} {:+.2f}."
-msgstr "引擎：你的着法 {:+.2f}，最佳着法 {} {:+.2f}。"
+msgstr "引擎：您的着法 {:+.2f}，最佳着法 {} {:+.2f}。"
 
 msgid "The engines are those of {}, kept before the last change."
 msgstr "引擎来自 {}，即上次更改前保留的副本。"
@@ -13606,7 +13606,7 @@ msgid "The evaluations, the symbols and the better lines written into the notati
 msgstr "将评估、符号和更好的变化写入棋谱；Ctrl+Z 撤回"
 
 msgid "The exercises of your mistakes could not be kept in {}"
-msgstr "无法将你的错误练习保存到 {}"
+msgstr "无法将您的错误练习保存到 {}"
 
 msgid "The exercises the engine judges are left out of a race with a clock: the engine would take 2 s."
 msgstr "由引擎评判的练习不参加计时竞速：引擎需要 2 秒。"
@@ -13615,7 +13615,7 @@ msgid "The exposure, quality, varnish and gloss as they were at first; the light
 msgstr "恢复初始的曝光、质量、清漆和光泽；布光保持不变。"
 
 msgid "The far passed pawn draws the king away; your king takes what it leaves."
-msgstr "远方的通路兵把对方的王引开；你的王吃掉它留下的兵。"
+msgstr "远方的通路兵把对方的王引开；您的王吃掉它留下的兵。"
 
 msgid "The featured game on the Board, which follows it; when it ends, the channel goes on to the next one."
 msgstr "在棋盘上跟随焦点对局；对局结束时，频道会转到下一局。"
@@ -13648,7 +13648,7 @@ msgid "The finished games of the match will appear here."
 msgstr "本场比赛已结束的对局会显示在这里。"
 
 msgid "The first cycle has no target: it measures. The next ones aim at half the time of the one before. The order of the puzzles is mixed at each cycle, to recognise the positions and not their order."
-msgstr "第一轮没有目标：它用于测量。之后每轮的目标是上一轮一半的时间。每轮都会打乱谜题的顺序，让你认出局面而不是记住顺序。"
+msgstr "第一轮没有目标：它用于测量。之后每轮的目标是上一轮一半的时间。每轮都会打乱谜题的顺序，让您认出局面而不是记住顺序。"
 
 msgid "The first engine of each team against the first of the other, the second against the second, and so on: two teams of the same size, in the order of the list."
 msgstr "每队第一个引擎对另一队第一个，第二个对第二个，依此类推：两队人数相同，按列表顺序。"
@@ -13694,7 +13694,7 @@ msgid "The first ten"
 msgstr "前十名"
 
 msgid "The first time, Lichess asks you to allow RookStudio to write in your studies (study:write)."
-msgstr "第一次发送时，Lichess 会请你允许 RookStudio 写入你的研究（study:write）。"
+msgstr "第一次发送时，Lichess 会请您允许 RookStudio 写入您的研究（study:write）。"
 
 msgid "The first time: Lichess asks for one more permission"
 msgstr "首次使用：Lichess 会再请求一项权限"
@@ -13739,7 +13739,7 @@ msgid "The game as PGN with the analysis written in: each position's evaluation 
 msgstr "写入分析的 PGN：每个局面的评估（[%eval]）、以 NAG 表示的评判，以及标记着法后分析偏好的变化。"
 
 msgid "The game as PGN: its headers, its moves and variations, your comments and symbols, its arrows and squares, its clocks. Nothing else of yours."
-msgstr "对局的 PGN：其头信息、着法和变化、你的注释和符号、箭头和格子标记、棋钟。不包含你的其他任何内容。"
+msgstr "对局的 PGN：其头信息、着法和变化、您的注释和符号、箭头和格子标记、棋钟。不包含您的其他任何内容。"
 
 msgid "The game as a page to replay, a diagram, an animated GIF or a PDF. Ctrl+Shift+C copies the diagram of the position."
 msgstr "把对局导出为可重放的网页、局面图、GIF 动画或 PDF。Ctrl+Shift+C 复制当前局面的局面图。"
@@ -13817,10 +13817,10 @@ msgid "The game is being analysed: its moves are explained once its review is do
 msgstr "正在分析对局：复盘完成后再讲解其着法。"
 
 msgid "The game is in your bookmarks on Lichess"
-msgstr "对局已加入你在 Lichess 上的收藏"
+msgstr "对局已加入您在 Lichess 上的收藏"
 
 msgid "The game is in your bookmarks on Lichess."
-msgstr "对局已加入你在 Lichess 上的收藏。"
+msgstr "对局已加入您在 Lichess 上的收藏。"
 
 msgid "The game is on Lichess, in the study “{}”: {}"
 msgstr "对局已在 Lichess 上，位于研究“{}”中：{}"
@@ -13859,7 +13859,7 @@ msgid "The game stays on the board as any game."
 msgstr "对局会像其他对局一样留在棋盘上。"
 
 msgid "The game stays on the board as any game; it comes into your Lichess database as your finished games do."
-msgstr "对局会像其他对局一样留在棋盘上；它会像你已结束的其他对局一样存入你的 Lichess 数据库。"
+msgstr "对局会像其他对局一样留在棋盘上；它会像您已结束的其他对局一样存入您的 Lichess 数据库。"
 
 msgid "The game waits: Resume it first (Enter)"
 msgstr "对局在等待：请先继续对局（Enter）"
@@ -13910,7 +13910,7 @@ msgid "The game, with its tags, moves and variations, as PGN."
 msgstr "这盘棋的 PGN，包括标签、着法和变化。"
 
 msgid "The games as rating list testers send them: the file named after you, the date and the conditions, the players as the lists write them, the rounds numbered again, the voided games and the duplicates left out."
-msgstr "按等级分列表测试者提交的方式整理对局：文件以你的名字命名，附日期和条件，棋手名称按列表的写法，轮次重新编号，去除作废对局和重复对局。"
+msgstr "按等级分列表测试者提交的方式整理对局：文件以您的名字命名，附日期和条件，棋手名称按列表的写法，轮次重新编号，去除作废对局和重复对局。"
 
 msgid "The games cannot be read: {}"
 msgstr "无法读取对局：{}"
@@ -13940,10 +13940,10 @@ msgid "The games marked deleted."
 msgstr "标记为已删除的对局。"
 
 msgid "The games of Lichess TV's Bots channel in the mosaic, each analysed by {} on your machine; no account needed."
-msgstr "在平铺视图中显示 Lichess TV 机器人频道的对局，每局都由 {} 在你的机器上分析；无需账户。"
+msgstr "在平铺视图中显示 Lichess TV 机器人频道的对局，每局都由 {} 在您的机器上分析；无需账户。"
 
 msgid "The games of Lichess TV's Computer channel, players against Lichess's AI, in the mosaic, each analysed by {} on your machine; no account needed."
-msgstr "在平铺视图中显示 Lichess TV 电脑频道的对局（棋手对阵 Lichess 的 AI），每局都由 {} 在你的机器上分析；无需账户。"
+msgstr "在平铺视图中显示 Lichess TV 电脑频道的对局（棋手对阵 Lichess 的 AI），每局都由 {} 在您的机器上分析；无需账户。"
 
 msgid "The games of Lichess's players rated 2000 and more; its explorer asks for a linked account. Each answer is kept on the disk: a position is asked once."
 msgstr "等级分 2000 及以上的 Lichess 棋手的对局；其开局浏览器需要关联账户。每个回答都保存在磁盘上：一个局面只请求一次。"
@@ -13952,7 +13952,7 @@ msgid "The games of a channel of Lichess TV."
 msgstr "Lichess TV 某个频道的对局。"
 
 msgid "The games of its first eight in progress, as the tournament gives them; a finished game leaves its place to the next. The moves come three moves late (Lichess's rule for spectators); eight games at most (eight streams an address); in orange, a streak's points (doubled). A click picks a game, a double click opens it on the Board; never your own game."
-msgstr "前八名正在进行的对局，按锦标赛提供的顺序；结束的对局会让位给下一局。着法延迟三步到来（Lichess 对观众的规定）；最多八局（每个地址八个数据流）；橙色表示连胜时的积分（双倍）。单击选择一局，双击在棋盘上打开；绝不会显示你自己的对局。"
+msgstr "前八名正在进行的对局，按锦标赛提供的顺序；结束的对局会让位给下一局。着法延迟三步到来（Lichess 对观众的规定）；最多八局（每个地址八个数据流）；橙色表示连胜时的积分（双倍）。单击选择一局，双击在棋盘上打开；绝不会显示您自己的对局。"
 
 msgid "The games of its rounds."
 msgstr "其各轮的对局。"
@@ -13961,7 +13961,7 @@ msgid "The games of the clipboard (a PGN text) imported into it."
 msgstr "将剪贴板中的对局（PGN 文本）导入其中。"
 
 msgid "The games of the players you follow."
-msgstr "你关注的棋手的对局。"
+msgstr "您关注的棋手的对局。"
 
 msgid "The games of “{}” could not be listed: {}."
 msgstr "无法列出“{}”中的对局：{}。"
@@ -13994,16 +13994,16 @@ msgid "The games won with Black over the board."
 msgstr "实际对弈中执黑赢下的对局。"
 
 msgid "The games you bookmarked on Lichess."
-msgstr "你在 Lichess 上收藏的对局。"
+msgstr "您在 Lichess 上收藏的对局。"
 
 msgid "The games you open on the board come here, Ctrl+Tab away."
-msgstr "你在棋盘上打开的对局会显示在这里，按 Ctrl+Tab 即可切换。"
+msgstr "您在棋盘上打开的对局会显示在这里，按 Ctrl+Tab 即可切换。"
 
 msgid "The games' boards again (Esc)."
 msgstr "回到各对局的棋盘（Esc）。"
 
 msgid "The gaps of your repertoires against them"
-msgstr "你的开局体系对其的漏洞"
+msgstr "您的开局体系对其的漏洞"
 
 msgid "The graphics driver cannot draw the 3D board ({}): the boards stay flat."
 msgstr "显卡驱动无法绘制 3D 棋盘（{}）：棋盘保持平面。"
@@ -14075,7 +14075,7 @@ msgid "The key moments"
 msgstr "关键时刻"
 
 msgid "The key moments come from the review, the question from Guess the moves; a wrong answer becomes a card of today's review, as your mistakes do."
-msgstr "关键时刻来自复盘，提问方式来自“猜着法”；答错的会像你的错误一样成为“今天待复习”中的一张卡片。"
+msgstr "关键时刻来自复盘，提问方式来自“猜着法”；答错的会像您的错误一样成为“今天待复习”中的一张卡片。"
 
 msgid "The key of {} needs its passphrase: Start asks for it once this session."
 msgstr "{} 的密钥需要口令：“开始”会在本次会话中询问一次。"
@@ -14084,7 +14084,7 @@ msgid "The key of {} needs its passphrase: type it, then start again."
 msgstr "{} 的密钥需要口令：请输入后重新开始。"
 
 msgid "The keys of your SSH agent (ssh-agent, Pageant, or the OpenSSH Authentication Agent service of Windows): add yours with ssh-add. The key never leaves it."
-msgstr "你的 SSH 代理中的密钥（ssh-agent、Pageant 或 Windows 的 OpenSSH Authentication Agent 服务）：用 ssh-add 加入你的密钥。密钥从不离开代理。"
+msgstr "您的 SSH 代理中的密钥（ssh-agent、Pageant 或 Windows 的 OpenSSH Authentication Agent 服务）：用 ssh-add 加入您的密钥。密钥从不离开代理。"
 
 msgid "The keys still work. Settings or the command palette shows them again."
 msgstr "按键仍然有效。可在设置或命令面板中重新显示它们。"
@@ -14123,10 +14123,10 @@ msgid "The last check or reading failed."
 msgstr "上一次检查或读取失败。"
 
 msgid "The last in {} (Settings › Your names)."
-msgstr "最近一局在 {} 年（设置 › 你的名称）。"
+msgstr "最近一局在 {} 年（设置 › 您的名称）。"
 
 msgid "The last in {}, at {} (Settings › Your names)."
-msgstr "最近一局在 {} 年的 {}（设置 › 你的名称）。"
+msgstr "最近一局在 {} 年的 {}（设置 › 您的名称）。"
 
 msgid "The last lost, {}: {}."
 msgstr "最近一次输棋，{}：{}。"
@@ -14144,7 +14144,7 @@ msgid "The last puzzles"
 msgstr "最近的谜题"
 
 msgid "The last request was a position of one of your correspondence games: answered empty, never analysed."
-msgstr "最近的请求是你某局通信棋中的局面：返回空答复，从不分析。"
+msgstr "最近的请求是您某局通信棋中的局面：返回空答复，从不分析。"
 
 msgid "The last request, closed by Lichess before its end: {}"
 msgstr "最近的请求在完成前被 Lichess 关闭：{}"
@@ -14183,16 +14183,16 @@ msgid "The line on the board, the game untouched."
 msgstr "在棋盘上显示这条变化，对局不变。"
 
 msgid "The lines and figures of your databases stay (Lichess allows a book and a database); the evaluations, Lichess's explorer and the summary wait for the end of the game."
-msgstr "你的数据库的变化和数据仍然显示（Lichess 允许使用开局库和数据库）；评估、Lichess 开局浏览器和摘要都要等到对局结束。"
+msgstr "您的数据库的变化和数据仍然显示（Lichess 允许使用开局库和数据库）；评估、Lichess 开局浏览器和摘要都要等到对局结束。"
 
 msgid "The lines of one tournament, or of the window."
 msgstr "某个锦标赛的日志行，或窗口自身的。"
 
 msgid "The lines they play three times or more, in your databases, that your repertoires leave without an answer."
-msgstr "在你的数据库中，其走过三次或以上、而你的开局体系没有应对的变化。"
+msgstr "在您的数据库中，其走过三次或以上、而您的开局体系没有应对的变化。"
 
 msgid "The lines they play three times or more, on the board and online, that your repertoires leave without an answer."
-msgstr "其在线下和线上走过三次或以上、而你的开局体系没有应对的变化。"
+msgstr "其在线下和线上走过三次或以上、而您的开局体系没有应对的变化。"
 
 msgid "The linked Lichess account's name counts by itself."
 msgstr "关联的 Lichess 账户名称会自动计入。"
@@ -14204,13 +14204,13 @@ msgid "The list does not read like the others: its columns changed."
 msgstr "该名单的格式与以往不同：其列已更改。"
 
 msgid "The list goes from your profile; the players already brought together stay as they are."
-msgstr "名单会从你的配置文件夹中移除；已合并的棋手保持不变。"
+msgstr "名单会从您的配置文件夹中移除；已合并的棋手保持不变。"
 
 msgid "The list of the arenas you can play; leaving this one pauses you in it."
-msgstr "你可以参加的竞技场列表；离开此竞技场会让你在其中暂停。"
+msgstr "您可以参加的竞技场列表；离开此竞技场会让您在其中暂停。"
 
 msgid "The list of your studies asked of Lichess again."
-msgstr "重新向 Lichess 请求你的研究列表。"
+msgstr "重新向 Lichess 请求您的研究列表。"
 
 msgid "The list of {} does not read like the others: its columns changed."
 msgstr "{}的名单格式与以往不同：其列已更改。"
@@ -14291,7 +14291,7 @@ msgid "The man"
 msgstr "棋子"
 
 msgid "The mate comes in a corner of your bishop's colour: drive the king there with the knight and your king."
-msgstr "将杀发生在与你的象同色的角落：用马和你的王把对方的王赶到那里。"
+msgstr "将杀发生在与您的象同色的角落：用马和您的王把对方的王赶到那里。"
 
 msgid "The mate counts, set against the tables' own from the start. Syzygy gives the distance to the next capture or pawn move (DTZ), Lichess the distance to mate up to 6 pieces."
 msgstr "以将杀为准，与残局库从开始起的将杀步数比较。Syzygy 给出距下一次吃子或兵步的步数（DTZ），Lichess 给出最多 6 子局面的距将杀步数。"
@@ -14312,7 +14312,7 @@ msgid "The missed"
 msgstr "答错的"
 
 msgid "The missing games could not be looked for in your other databases: {}."
-msgstr "无法在你的其他数据库中查找缺少的对局：{}。"
+msgstr "无法在您的其他数据库中查找缺少的对局：{}。"
 
 msgid "The model"
 msgstr "模型"
@@ -14381,13 +14381,13 @@ msgid "The moves come from Lichess's stream, opened again after a break."
 msgstr "着法来自 Lichess 的数据流，中断后会重新连接。"
 
 msgid "The moves come from Lichess's stream, opened again by itself after a break; the analysis is made on your machine, with your engines. A finished game stays here until the round ends, then the whole round goes into the “Broadcasts” database."
-msgstr "着法来自 Lichess 的数据流，中断后会自动重新连接；分析在你的机器上用你的引擎进行。结束的对局会留在这里直到本轮结束，然后整轮对局存入“直播”数据库。"
+msgstr "着法来自 Lichess 的数据流，中断后会自动重新连接；分析在您的机器上用您的引擎进行。结束的对局会留在这里直到本轮结束，然后整轮对局存入“直播”数据库。"
 
 msgid "The moves come from Lichess, three moves behind, as it shows them to anyone; the analysis is made on your machine, with your engines. A game that ends stays here until another takes its place."
-msgstr "着法来自 Lichess，落后三步，与 Lichess 向所有人显示的一致；分析在你的机器上用你的引擎进行。结束的对局会留在这里，直到被另一局取代。"
+msgstr "着法来自 Lichess，落后三步，与 Lichess 向所有人显示的一致；分析在您的机器上用您的引擎进行。结束的对局会留在这里，直到被另一局取代。"
 
 msgid "The moves come three moves late: Lichess's rule for spectators. A finished game gives its place to another of the channel; a double click follows a game on the board. The analysis is made on your machine, with your engines; nothing is kept unless you keep it."
-msgstr "着法延迟三步到来：这是 Lichess 对观众的规定。结束的对局会让位给该频道的另一局；双击即可在棋盘上跟随一局对局。分析在你的机器上用你的引擎进行；除非你保存，否则不会保留任何内容。"
+msgstr "着法延迟三步到来：这是 Lichess 对观众的规定。结束的对局会让位给该频道的另一局；双击即可在棋盘上跟随一局对局。分析在您的机器上用您的引擎进行；除非您保存，否则不会保留任何内容。"
 
 msgid "The moves missed"
 msgstr "答错的着法"
@@ -14399,22 +14399,22 @@ msgid "The moves of theory pass by themselves"
 msgstr "理论着法自动走过"
 
 msgid "The moves of your reviewed games marked ? and ?? on your side, where a better move is clear. Which games are yours? Those where you play under one of your names."
-msgstr "你已复盘对局中你一方被标为 ? 和 ?? 且有明确更好着法的着法。哪些对局是你的？就是你以你的某个名称下的对局。"
+msgstr "您已复盘对局中您一方被标为 ? 和 ?? 且有明确更好着法的着法。哪些对局是您的？就是您以您的某个名称下的对局。"
 
 msgid "The moves of your reviewed games marked ? and ?? on your side, where a better move is clear. Your games: those you played as {} (Settings › Your names)."
-msgstr "你已复盘对局中你一方被标为 ? 和 ?? 且有明确更好着法的着法。你的对局：你以 {} 的名义下的对局（设置 › 你的名称）。"
+msgstr "您已复盘对局中您一方被标为 ? 和 ?? 且有明确更好着法的着法。您的对局：您以 {} 的名义下的对局（设置 › 您的名称）。"
 
 msgid "The moves people play, Lichess's explorer"
 msgstr "人们下的着法，Lichess 开局浏览器"
 
 msgid "The moves played by many games of your databases (their opening tree): the guessing starts where the game leaves them."
-msgstr "你的数据库中许多对局都下过的着法（其开局树）：猜测从对局离开这些着法的地方开始。"
+msgstr "您的数据库中许多对局都下过的着法（其开局树）：猜测从对局离开这些着法的地方开始。"
 
 msgid "The moves played most there, then the engine."
 msgstr "先走那里下得最多的着法，之后由引擎下棋。"
 
 msgid "The moves that cost you most"
-msgstr "让你损失最多的着法"
+msgstr "让您损失最多的着法"
 
 msgid "The moves that matter"
 msgstr "重要着法"
@@ -14426,16 +14426,16 @@ msgid "The moves whose position two engines judge more than 0.25 apart: each bec
 msgstr "两个引擎对其局面评估相差超过 0.25 的着法：每一个都会成为一项任务。"
 
 msgid "The name chosen and the tournament's format and time control; for each game, its PGN as fastchess writes it, a hundred games at most a push. Nothing of other tournaments nor of your settings."
-msgstr "所选的名称以及锦标赛的格式和时限；每局对局按 fastchess 写出的 PGN 发送，每次推送最多一百局。不会发送其他锦标赛或你的设置中的任何内容。"
+msgstr "所选的名称以及锦标赛的格式和时限；每局对局按 fastchess 写出的 PGN 发送，每次推送最多一百局。不会发送其他锦标赛或您的设置中的任何内容。"
 
 msgid "The name you play under, as your databases write it (“Tester, Sam”, an account's name): a game where it plays is yours. A word is enough when it is yours alone; the linked Lichess account's name counts by itself."
-msgstr "你下棋时用的名称，按你的数据库中的写法（“Tester, Sam”、某个账户的名称）：有这个名称参与的对局就是你的。如果某个词只属于你，一个词就够了；关联的 Lichess 账户名称会自动计入。"
+msgstr "您下棋时用的名称，按您的数据库中的写法（“Tester, Sam”、某个账户的名称）：有这个名称参与的对局就是您的。如果某个词只属于您，一个词就够了；关联的 Lichess 账户名称会自动计入。"
 
 msgid "The names and the result in a banner"
 msgstr "在横幅中显示姓名和结果"
 
 msgid "The names you play under, as your databases write them: a game where one of them plays is yours, and the mistakes of your reviewed games become exercises (the Training page)."
-msgstr "你下棋时用的名称，按你的数据库中的写法：有其中某个名称参与的对局就是你的，你已复盘对局中的错误会变成练习（“训练”页面）。"
+msgstr "您下棋时用的名称，按您的数据库中的写法：有其中某个名称参与的对局就是您的，您已复盘对局中的错误会变成练习（“训练”页面）。"
 
 msgid "The neighbouring routes, a click sets them:"
 msgstr "相近的路线，单击即可设定："
@@ -14483,7 +14483,7 @@ msgid "The old files are kept until RookStudio closes: “Undo the compaction”
 msgstr "旧文件会保留到 RookStudio 关闭：在此之前可“撤销压缩”；关闭时释放空间。"
 
 msgid "The one chosen is kept for this name, in your profile."
-msgstr "所选的棋手会针对这个名称保存在你的配置文件夹中。"
+msgstr "所选的棋手会针对这个名称保存在您的配置文件夹中。"
 
 msgid "The only move within 0.3 pawn of the engine's best: {}."
 msgstr "与引擎最佳着法相差在 0.3 兵以内的唯一着法：{}。"
@@ -14493,7 +14493,7 @@ msgstr "开局"
 
 msgid "The opening and position of your {} answer from before, looked for in the database"
 msgid_plural "The openings and positions of your {} answers from before, looked for in the database"
-msgstr[0] "正在数据库中查找你以前 {} 次作答的开局和局面"
+msgstr[0] "正在数据库中查找您以前 {} 次作答的开局和局面"
 
 msgid "The opening book must be an .epd, .pgn or .bin (Polyglot) file."
 msgstr "开局库必须是 .epd、.pgn 或 .bin (Polyglot) 文件。"
@@ -14578,7 +14578,7 @@ msgid "The page shows Discord's widget of this server, in its light or dark them
 msgstr "页面以其浅色或深色主题显示该服务器的 Discord 小组件：服务器名称、在线成员和“加入”按钮，不显示消息。服务器所有者在“服务器设置”中的“小组件”里开启它，那里也显示服务器 ID。这样 Discord 会看到页面观众的访问。"
 
 msgid "The panels and where they are, under a name of yours."
-msgstr "以你选择的名称保存面板及其位置。"
+msgstr "以您选择的名称保存面板及其位置。"
 
 msgid "The participants selected (Delete)."
 msgstr "选中的参赛者（Delete）。"
@@ -14605,13 +14605,13 @@ msgid "The performance as FIDE computes it: the average rating of the opponents 
 msgstr "按 FIDE 方法计算的表现分：实际对弈过的对手的平均等级分，加上 FIDE 换算表中与该得分率对应的分差。"
 
 msgid "The permission lets RookStudio read the players you follow on Lichess; it writes nothing. Lichess's page opens for it; your account stays linked meanwhile, and the token it replaces is revoked."
-msgstr "该权限允许 RookStudio 读取你在 Lichess 上关注的棋手；它不会写入任何内容。授权时会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "该权限允许 RookStudio 读取您在 Lichess 上关注的棋手；它不会写入任何内容。授权时会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "The permission lets RookStudio read the teams you are a member of; it writes nothing. Lichess's page opens for it; your account stays linked meanwhile, and the token it replaces is revoked."
-msgstr "该权限让 RookStudio 读取你所属的团队；它不会写入任何内容。为此会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "该权限让 RookStudio 读取您所属的团队；它不会写入任何内容。为此会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "The permission lets RookStudio read your studies and the broadcasts; it writes nothing. Lichess's page opens for it; your account stays linked meanwhile, and the token it replaces is revoked."
-msgstr "该权限允许 RookStudio 读取你的研究和直播；它不会写入任何内容。授权时会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "该权限允许 RookStudio 读取您的研究和直播；它不会写入任何内容。授权时会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "The picture chosen on an engine's card (Engines page) beside its name: in Live, on its cards, and on the big screen. Without them, the names alone; the broadcast web page keeps its logos."
 msgstr "在引擎信息卡（引擎页）上选择的图片，显示在其名称旁边：实时页、其卡片和大屏幕上。关闭后只显示名称；直播网页仍保留标志。"
@@ -14656,10 +14656,10 @@ msgid "The players named “{}” could not be looked for: {}."
 msgstr "无法查找名为“{}”的棋手：{}。"
 
 msgid "The players of the PGN files taken for engines of the library, by their name, letter case and spaces aside, or by your choice: their games are the engine's, and its settings apply (its rating on a list, as the anchor)."
-msgstr "PGN 文件中按名称（不计大小写和空格）或按你的选择被视为库引擎的棋手：其对局计为该引擎的对局，并应用该引擎的设置（其在列表中的等级分作为锚点）。"
+msgstr "PGN 文件中按名称（不计大小写和空格）或按您的选择被视为库引擎的棋手：其对局计为该引擎的对局，并应用该引擎的设置（其在列表中的等级分作为锚点）。"
 
 msgid "The players of the PGN files that are no library engine by their name, letter case and spaces aside. Say which library engine a player is, and its games are the engine's; the choice is kept for every PGN file that names the player. A name that two library engines have waits for your choice; a hint is a guess, never applied."
-msgstr "PGN 文件中按名称（不计大小写和空格）不是库引擎的棋手。指定某位棋手是哪个库引擎，其对局即计为该引擎的对局；该选择对所有提到此棋手的 PGN 文件都有效。两个库引擎共有的名称需要你来选择；提示只是猜测，从不自动应用。"
+msgstr "PGN 文件中按名称（不计大小写和空格）不是库引擎的棋手。指定某位棋手是哪个库引擎，其对局即计为该引擎的对局；该选择对所有提到此棋手的 PGN 文件都有效。两个库引擎共有的名称需要您来选择；提示只是猜测，从不自动应用。"
 
 msgid "The players, events and sites first imported with it are lost too: other games show “?” in their place."
 msgstr "随它首次导入的棋手、赛事和地点也已丢失：其他对局中相应位置显示“?”。"
@@ -14701,7 +14701,7 @@ msgid "The position before the moves: read them without moving the pieces."
 msgstr "着法之前的局面：读这些着法时不要移动棋子。"
 
 msgid "The position before your move. Play on the board, or type the move and press Enter."
-msgstr "这是你走棋之前的局面。在棋盘上走出，或输入着法后按 Enter。"
+msgstr "这是您走棋之前的局面。在棋盘上走出，或输入着法后按 Enter。"
 
 msgid "The position cannot be searched."
 msgstr "无法搜索该局面。"
@@ -14803,7 +14803,7 @@ msgid_plural "The programs of {} are missing: their games cannot start until the
 msgstr[0] "{} 的程序不见了：在它恢复之前，其对局无法开始。"
 
 msgid "The program of {} is not a Windows, Linux or macOS program RookStudio knows, nor a script: copied all the same, the check after the copy tells whether it runs on {}."
-msgstr "{} 的程序既不是 RookStudio 认识的 Windows、Linux 或 macOS 程序，也不是脚本：仍会照常复制，复制后的检查会告诉你它能否在 {} 上运行。"
+msgstr "{} 的程序既不是 RookStudio 认识的 Windows、Linux 或 macOS 程序，也不是脚本：仍会照常复制，复制后的检查会告诉您它能否在 {} 上运行。"
 
 msgid "The program of {} is not found: {}"
 msgstr "找不到 {} 的程序：{}"
@@ -14836,13 +14836,13 @@ msgid "The project's settings"
 msgstr "项目设置"
 
 msgid "The public games of a Lichess player, yours or another's, in a database: without an account too."
-msgstr "将某位 Lichess 棋手（你自己或他人）的公开对局存入数据库：无需账户也可以。"
+msgstr "将某位 Lichess 棋手（您自己或他人）的公开对局存入数据库：无需账户也可以。"
 
 msgid "The push {}"
 msgstr "挺兵 {}"
 
 msgid "The puzzles get harder: the first {} below your rating, then {} more each. Five right in a row: +{} s. A mistake: −{} s, and the next one. The score: the puzzles right."
-msgstr "谜题会越来越难：第一道比你的等级分低 {}，之后每道高 {}。连续答对五道：+{} 秒。失误一次：−{} 秒，并进入下一道。得分：答对的谜题数。"
+msgstr "谜题会越来越难：第一道比您的等级分低 {}，之后每道高 {}。连续答对五道：+{} 秒。失误一次：−{} 秒，并进入下一道。得分：答对的谜题数。"
 
 msgid "The puzzles kept stay: {}."
 msgstr "已保存的谜题仍然保留：{}。"
@@ -14878,7 +14878,7 @@ msgid "The rail"
 msgstr "导航栏"
 
 msgid "The rating at which your answers at the first try were expected against these puzzles, as a tournament's performance. Over the period chosen; under {} puzzles, none. All right or all wrong: 400 over the hardest or under the easiest. It does not move your rating."
-msgstr "按这些谜题的等级分推算出与你一次答对的成绩相符的等级分，就像赛事中的表现分。按所选时段计算；少于 {} 道谜题则不计。全对或全错时，取最难一题加 400 或最易一题减 400。它不会改变你的等级分。"
+msgstr "按这些谜题的等级分推算出与您一次答对的成绩相符的等级分，就像赛事中的表现分。按所选时段计算；少于 {} 道谜题则不计。全对或全错时，取最难一题加 400 或最易一题减 400。它不会改变您的等级分。"
 
 msgid "The rating change by FIDE's formula: K × (score − expected score) over the games rated; a forfeit counts in the points only."
 msgstr "按 FIDE 公式计算的等级分变化：在计等级分的对局上计算 K × (得分 − 预期得分)；弃权只计入积分。"
@@ -14944,10 +14944,10 @@ msgid "The report could not be made: {}."
 msgstr "无法生成报告：{}。"
 
 msgid "The report is made of Lichess's masters alone (your linked account)."
-msgstr "报告只由 Lichess 大师对局生成（通过你关联的账户）。"
+msgstr "报告只由 Lichess 大师对局生成（通过您关联的账户）。"
 
 msgid "The report is made of your databases' opening trees, or of Lichess's masters with a linked account."
-msgstr "报告由你的数据库的开局树生成，或在关联账户后由 Lichess 大师对局生成。"
+msgstr "报告由您的数据库的开局树生成，或在关联账户后由 Lichess 大师对局生成。"
 
 msgid "The reports come back with Pause (Alt+P), or at the arena's end."
 msgstr "按“暂停”（Alt+P）或竞技场结束后，报告会恢复。"
@@ -14968,7 +14968,7 @@ msgid "The review of this game: {}."
 msgstr "这局对局的复盘：{}。"
 
 msgid "The review's move is the green arrow, yours is in orange: {}{}: {}."
-msgstr "复盘的着法是绿色箭头，你的着法为橙色：{}{}：{}。"
+msgstr "复盘的着法是绿色箭头，您的着法为橙色：{}{}：{}。"
 
 msgid "The review's move: {}"
 msgstr "复盘的着法：{}"
@@ -14977,13 +14977,13 @@ msgid "The review: {}, {}."
 msgstr "复盘：{}，{}。"
 
 msgid "The review: {}, {}. In your game: {}, {}."
-msgstr "复盘：{}，{}。你的对局中：{}，{}。"
+msgstr "复盘：{}，{}。您的对局中：{}，{}。"
 
 msgid "The right move · Alt+H"
 msgstr "正确着法 · Alt+H"
 
 msgid "The rook cuts the king off; your king faces it, then the rook checks: the box shrinks a rank at a time."
-msgstr "车切断王的退路；你的王与它对面，然后车将军：包围圈每次缩小一排。"
+msgstr "车切断王的退路；您的王与它对面，然后车将军：包围圈每次缩小一排。"
 
 msgid "The rook from {} to {}"
 msgstr "车从 {} 到 {}"
@@ -15010,7 +15010,7 @@ msgid "The rounds won, over the board or not: forfeits and byes worth a win coun
 msgstr "获胜的轮次，无论是否实际对弈：对手弃权和计为胜的轮空都算在内。"
 
 msgid "The rounds you follow."
-msgstr "你跟随的轮次。"
+msgstr "您跟随的轮次。"
 
 msgid "The route"
 msgstr "路线"
@@ -15052,7 +15052,7 @@ msgid "The same players, round and moves from two sources, their headers written
 msgstr "棋手、轮次和着法都相同，来自两个来源，只是头信息的写法不同。"
 
 msgid "The same puzzles, cycle after cycle, each aimed at half the time of the one before. Your rating does not move: solving the same puzzles again would swell it."
-msgstr "同样的谜题，一轮又一轮，每轮的目标是上一轮一半的时间。你的等级分不变：反复解同样的谜题会让它虚高。"
+msgstr "同样的谜题，一轮又一轮，每轮的目标是上一轮一半的时间。您的等级分不变：反复解同样的谜题会让它虚高。"
 
 msgid "The samples the picture is made of before it rests: more is finer, and keeps the graphics card at work longer. Fewer spare a processor's graphics during tournaments."
 msgstr "画面在停止前由多少个采样组成：越多越精细，显卡工作时间也越长。较少的采样可在比赛期间减轻处理器集成显卡的负担。"
@@ -15142,7 +15142,7 @@ msgid "The solution: {}."
 msgstr "解答：{}。"
 
 msgid "The speed chooses Lichess's games, with a linked account; your databases are taken by rating alone."
-msgstr "棋速用于挑选 Lichess 的对局（需关联账户）；你的数据库只按等级分挑选。"
+msgstr "棋速用于挑选 Lichess 的对局（需关联账户）；您的数据库只按等级分挑选。"
 
 msgid "The spread of the advantage the openings give, in Elo: what playing each opening twice, colours reversed, cancels out."
 msgstr "开局带来的优势的离散度，以 Elo 计：即每个开局交换颜色下两次所抵消的部分。"
@@ -15163,7 +15163,7 @@ msgid "The start position, {}."
 msgstr "初始局面，{}。"
 
 msgid "The start: you play, the tables answer."
-msgstr "开始：你走棋，残局库应着。"
+msgstr "开始：您走棋，残局库应着。"
 
 msgid "The starting positions of the openings shown, in the order shown: a book of them, to keep them or to remove them from another book."
 msgstr "所显示开局的起始局面，按显示顺序排列：用它们生成一个开局库，以保留它们或从另一开局库中移除它们。"
@@ -15216,7 +15216,7 @@ msgid "The summary is written once the report is made."
 msgstr "报告生成后才会撰写摘要。"
 
 msgid "The summary waits for the end of your correspondence game."
-msgstr "摘要需等到你的通信棋对局结束后才会撰写。"
+msgstr "摘要需等到您的通信棋对局结束后才会撰写。"
 
 msgid "The system could not open:"
 msgstr "系统无法打开："
@@ -15247,16 +15247,16 @@ msgid "The tables answer…"
 msgstr "残局库正在应着…"
 
 msgid "The tables attack with the move that leaves you the fewest ways to hold. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
-msgstr "残局库以让你守和办法最少的着法进攻。每步棋都会立即得到评判：结论保持不变或发生改变，你在继续之前就会知道。"
+msgstr "残局库以让您守和办法最少的着法进攻。每步棋都会立即得到评判：结论保持不变或发生改变，您在继续之前就会知道。"
 
 msgid "The tables of names are as they were."
 msgstr "名字表已恢复原样。"
 
 msgid "The tables of your disk are the tournament's while it plays: Lichess's online answer meanwhile."
-msgstr "锦标赛进行期间你磁盘上的残局库归锦标赛使用：在此期间由 Lichess 的在线残局库作答。"
+msgstr "锦标赛进行期间您磁盘上的残局库归锦标赛使用：在此期间由 Lichess 的在线残局库作答。"
 
 msgid "The tables of your disk are the tournament's while it plays: Lichess's online meanwhile, after your consent."
-msgstr "锦标赛进行期间你磁盘上的残局库归锦标赛使用：在此期间经你同意后使用 Lichess 的在线残局库。"
+msgstr "锦标赛进行期间您磁盘上的残局库归锦标赛使用：在此期间经您同意后使用 Lichess 的在线残局库。"
 
 msgid "The tables play {} (the green arrow); this endgame no longer counts as done without help."
 msgstr "残局库走 {}（绿色箭头）；此残局不再算作独立完成。"
@@ -15286,16 +15286,16 @@ msgid "The tables: those of the disk (Syzygy, up to {} pieces); nothing leaves t
 msgstr "残局库：磁盘上的残局库（Syzygy，最多 {} 子）；不会有任何内容离开本机。"
 
 msgid "The tables: those of your disk (Syzygy, up to {} pieces, the same as your tournaments'); beyond, Lichess's online, up to 7 pieces, after your consent."
-msgstr "残局库：你磁盘上的残局库（Syzygy，最多 {} 子，与你的锦标赛所用的相同）；超出部分经你同意后使用 Lichess 的在线残局库，最多 7 子。"
+msgstr "残局库：您磁盘上的残局库（Syzygy，最多 {} 子，与您的锦标赛所用的相同）；超出部分经您同意后使用 Lichess 的在线残局库，最多 7 子。"
 
 msgid "The tables: those of your disk (Syzygy, up to {} pieces, the same as your tournaments'); beyond, Lichess's online, up to 7 pieces."
-msgstr "残局库：你磁盘上的残局库（Syzygy，最多 {} 子，与你的锦标赛所用的相同）；超出部分使用 Lichess 的在线残局库，最多 7 子。"
+msgstr "残局库：您磁盘上的残局库（Syzygy，最多 {} 子，与您的锦标赛所用的相同）；超出部分使用 Lichess 的在线残局库，最多 7 子。"
 
 msgid "The takeback"
 msgstr "悔棋"
 
 msgid "The target stops at {} s a puzzle; a cycle that holds it with {} % right ends the set, kept with its cycles. The missed puzzles come back at the next cycle. Your rating stays as it is."
-msgstr "目标最低为每道谜题 {} 秒；某一轮达到目标且答对率达到 {} % 时，题组即完成，并连同其各轮保存。答错的谜题会在下一轮再出现。你的等级分保持不变。"
+msgstr "目标最低为每道谜题 {} 秒；某一轮达到目标且答对率达到 {} % 时，题组即完成，并连同其各轮保存。答错的谜题会在下一轮再出现。您的等级分保持不变。"
 
 msgid "The teams"
 msgstr "各队"
@@ -15331,7 +15331,7 @@ msgid "The third mistake ends it, with a clock or without. Elsewhere: Puzzle Rus
 msgstr "第三次失误即结束，可计时也可不计时。其他程序中：Puzzle Rush 的 Survival（chess.com）。"
 
 msgid "The third mistake ends it{}. The puzzles get harder: the first {} below your rating, then {} more each."
-msgstr "第三次失误即结束{}。谜题会越来越难：第一道比你的等级分低 {}，之后每道高 {}。"
+msgstr "第三次失误即结束{}。谜题会越来越难：第一道比您的等级分低 {}，之后每道高 {}。"
 
 msgid "The threads of the analysis: they count in the core budget, with a tournament's games."
 msgstr "分析的线程：与锦标赛对局一起计入核心预算。"
@@ -15358,7 +15358,7 @@ msgid "The token has ended: link the account again."
 msgstr "令牌已过期：请重新关联账户。"
 
 msgid "The token is kept in your profile, readable by you alone. Unlinking revokes it at Lichess and deletes it here; your databases stay."
-msgstr "令牌保存在你的配置文件夹中，只有你能读取。解除关联会在 Lichess 吊销令牌并在本地删除；你的数据库保持不变。"
+msgstr "令牌保存在您的配置文件夹中，只有您能读取。解除关联会在 Lichess 吊销令牌并在本地删除；您的数据库保持不变。"
 
 msgid "The tournament cannot be reached on {}: {}"
 msgstr "无法连接到 {} 上的比赛：{}"
@@ -15400,7 +15400,7 @@ msgid "The tournament was changed."
 msgstr "锦标赛已修改。"
 
 msgid "The tournament you follow: its standing, the games of its first eight."
-msgstr "你跟随的锦标赛：其排名，以及前八名的对局。"
+msgstr "您跟随的锦标赛：其排名，以及前八名的对局。"
 
 msgid "The tournament “{}” is playing and leaves no thread free: the service is paused"
 msgstr "锦标赛“{}”正在进行，没有空闲线程：服务已暂停"
@@ -15466,7 +15466,7 @@ msgid "The variance of a game when the games are counted in pairs, over the vari
 msgstr "按对局对计算时单局的方差与单独计算时单局方差之比：低于 1 时，成对对局只需相应更少的对局即可达到同样精度。"
 
 msgid "The variants' arenas are not shown. Asked of Lichess without an account: the list, and the tournament you follow. Joining asks your account."
-msgstr "不显示变体的竞技场。无需账户向 Lichess 查询的内容：列表，以及你跟随的锦标赛。加入则需要你的账户。"
+msgstr "不显示变体的竞技场。无需账户向 Lichess 查询的内容：列表，以及您跟随的锦标赛。加入则需要您的账户。"
 
 msgid "The variants' channels (Crazyhouse, Atomic…) are not shown. The list is read again when the card shows, at most once every 30 s."
 msgstr "变体频道（疯狂屋、原子棋……）不显示。卡片显示时会重新读取列表，最多每 30 秒一次。"
@@ -15542,7 +15542,7 @@ msgid "The {} to confirm"
 msgstr "待确认的 {} 位"
 
 msgid "Their Lichess account: its games of the last year beside those of your databases, the link kept in the tables of names."
-msgstr "其 Lichess 账户：最近一年的对局与你的数据库中的对局并列，关联保存在名字表中。"
+msgstr "其 Lichess 账户：最近一年的对局与您的数据库中的对局并列，关联保存在名字表中。"
 
 msgid "Their Lichess name"
 msgstr "其 Lichess 用户名"
@@ -15563,7 +15563,7 @@ msgid "Their dossier comes back at the end of the game."
 msgstr "对局结束后其档案会恢复。"
 
 msgid "Their dossier opens with its Lichess source: their games of the last year come into a database of their own; then what they play on the board and online, your games against them, and the lines they play that your repertoires do not answer."
-msgstr "其档案会连同 Lichess 来源一起打开：其最近一年的对局会存入一个单独的数据库；然后显示其在线下和线上走的开局、你与其的对局，以及其所走而你的开局体系没有应对的变化。"
+msgstr "其档案会连同 Lichess 来源一起打开：其最近一年的对局会存入一个单独的数据库；然后显示其在线下和线上走的开局、您与其的对局，以及其所走而您的开局体系没有应对的变化。"
 
 msgid "Their games"
 msgstr "他们的对局"
@@ -15575,11 +15575,11 @@ msgid "Their games in the mosaic"
 msgstr "在平铺视图中显示他们的对局"
 
 msgid "Their games in your databases, all their spellings together (the tables of names): nothing leaves the machine."
-msgstr "其在你的数据库中的对局，各种拼写合并在一起（名字表）：不会有任何内容离开本机。"
+msgstr "其在您的数据库中的对局，各种拼写合并在一起（名字表）：不会有任何内容离开本机。"
 
 msgid "Their games reviewed: {}, by you (Alt+G)"
 msgid_plural "Their games reviewed: {}, by you (Alt+G)"
-msgstr[0] "已复盘的其对局：{} 局，由你复盘（Alt+G）"
+msgstr[0] "已复盘的其对局：{} 局，由您复盘（Alt+G）"
 
 msgid "Their games: {}."
 msgstr "其对局：{}。"
@@ -15805,7 +15805,7 @@ msgid "Those with a problem"
 msgstr "有问题的开局"
 
 msgid "Those your account follows, or added by name. Lichess shows their moves three moves late; eight games at once at most."
-msgstr "你的账户关注的棋手，或按名称添加的棋手。Lichess 显示他们的着法时会延迟三步；最多同时显示八局。"
+msgstr "您的账户关注的棋手，或按名称添加的棋手。Lichess 显示他们的着法时会延迟三步；最多同时显示八局。"
 
 msgid "Threads"
 msgstr "线程"
@@ -15913,7 +15913,7 @@ msgid "To ask, each position's FEN goes to tablebase.lichess.ovh, without an acc
 msgstr "查询时，每个局面的 FEN 会发送到 tablebase.lichess.ovh，无需账户。不发送其他任何内容。"
 
 msgid "To ask, its FEN would go to lichess.org, without an account. Your engine answers either way."
-msgstr "查询时，其 FEN 会发送到 lichess.org，无需账户。无论如何，你的引擎都会作答。"
+msgstr "查询时，其 FEN 会发送到 lichess.org，无需账户。无论如何，您的引擎都会作答。"
 
 msgid "To ask, its FEN would go to tablebase.lichess.ovh, without an account. Nothing else."
 msgstr "查询时，其 FEN 会发送到 tablebase.lichess.ovh，无需账户。不发送其他内容。"
@@ -15922,7 +15922,7 @@ msgid "To ask, their FEN would go to tablebase.lichess.ovh, one at a time, witho
 msgstr "查询时，这些局面的 FEN 会逐个发送到 tablebase.lichess.ovh，无需账户；答复保存在配置文件夹中。"
 
 msgid "To bookmark a game, RookStudio must be allowed to change your preferences on Lichess; it changes nothing else. Lichess's page opens for it; your account stays linked meanwhile, and the token it replaces is revoked."
-msgstr "要收藏对局，RookStudio 需要获得更改你在 Lichess 上的偏好设置的权限；它不会更改其他任何内容。授权时会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "要收藏对局，RookStudio 需要获得更改您在 Lichess 上的偏好设置的权限；它不会更改其他任何内容。授权时会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "To confirm"
 msgstr "待确认"
@@ -15937,13 +15937,13 @@ msgid "To lichess.org"
 msgstr "发送到 lichess.org"
 
 msgid "To list your private and unlisted studies too, RookStudio must be allowed to read your studies; your public ones are read without it. It writes nothing. Lichess's page opens for it; your account stays linked meanwhile, and the token it replaces is revoked."
-msgstr "要同时列出你的私有和不公开列出的研究，RookStudio 需要获得读取你的研究的权限；你的公开研究无需此权限即可读取。它不会写入任何内容。授权时会打开 Lichess 的页面；在此期间你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "要同时列出您的私有和不公开列出的研究，RookStudio 需要获得读取您的研究的权限；您的公开研究无需此权限即可读取。它不会写入任何内容。授权时会打开 Lichess 的页面；在此期间您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "To list your teams' Swiss tournaments, RookStudio must be allowed to read your teams."
-msgstr "要列出你所在团队的瑞士制锦标赛，RookStudio 必须获得读取你的团队的权限。"
+msgstr "要列出您所在团队的瑞士制锦标赛，RookStudio 必须获得读取您的团队的权限。"
 
 msgid "To match your players' names with FIDE's: their FIDE ids, federations, titles and ratings. FIDE's combined list, a zip of about 43 MB, about two million players; read into about 90 MB of your profile."
-msgstr "用于将你的棋手姓名与 FIDE 的进行匹配：其 FIDE ID、协会、称号和等级分。FIDE 综合名单，一个约 43 MB 的 zip 文件，约两百万名棋手；读入后在你的配置文件夹中约占 90 MB。"
+msgstr "用于将您的棋手姓名与 FIDE 的进行匹配：其 FIDE ID、协会、称号和等级分。FIDE 综合名单，一个约 43 MB 的 zip 文件，约两百万名棋手；读入后在您的配置文件夹中约占 90 MB。"
 
 msgid "To move"
 msgstr "走棋方"
@@ -15964,7 +15964,7 @@ msgid "To search the broadcasts, Lichess asks for an account allowed to read stu
 msgstr "要搜索直播，Lichess 要求使用有权读取研究和直播的账户。"
 
 msgid "To show the games of the players your account follows, RookStudio must be allowed to read whom it follows."
-msgstr "要显示你的账户所关注棋手的对局，RookStudio 需要获得读取其关注列表的权限。"
+msgstr "要显示您的账户所关注棋手的对局，RookStudio 需要获得读取其关注列表的权限。"
 
 msgid "To the repertoire"
 msgstr "加入开局体系"
@@ -15994,7 +15994,7 @@ msgid "Too many requests (429): Lichess asks to wait a minute."
 msgstr "请求过多（429）：Lichess 要求等待一分钟。"
 
 msgid "Too many requests (429): the standing waits a minute ({} s left); your games go on."
-msgstr "请求过多（429）：排名暂停一分钟（剩余 {} 秒）；你的对局照常进行。"
+msgstr "请求过多（429）：排名暂停一分钟（剩余 {} 秒）；您的对局照常进行。"
 
 msgid "Too many requests in a short time: Lichess asked for a pause. Trying again in {} s."
 msgstr "短时间内请求过多：Lichess 要求暂停。将在 {} 秒后重试。"
@@ -16003,7 +16003,7 @@ msgid "Too many requests in a short time: Lichess asked for a pause. Trying agai
 msgstr "短时间内请求过多：Lichess 要求暂停。将在 {}:{:02} 后重试。"
 
 msgid "Too many requests: sent again by itself in a minute; your answers are kept, even if RookStudio is closed meanwhile."
-msgstr "请求过多：一分钟后会自动重新发送；你的答案会保留，即使在此期间关闭了 RookStudio。"
+msgstr "请求过多：一分钟后会自动重新发送；您的答案会保留，即使在此期间关闭了 RookStudio。"
 
 msgid "Too slow for me"
 msgstr "对我来说太慢"
@@ -16157,7 +16157,7 @@ msgid "Turns them into finished tournaments of the list."
 msgstr "将它们转为列表中已结束的锦标赛。"
 
 msgid "Twenty puzzles at your level; your rating moves."
-msgstr "二十道符合你水平的谜题；你的等级分会变化。"
+msgstr "二十道符合您水平的谜题；您的等级分会变化。"
 
 msgid "Twice as large, for a dense screen"
 msgstr "两倍大小，用于高密度屏幕"
@@ -16187,7 +16187,7 @@ msgid "Type the square marked: its letter, then its figure."
 msgstr "输入所标记的格子：先输入字母，再输入数字。"
 
 msgid "Type your move (Nf3, Enter) or play it on the board. The engine shows nothing of its search during the game; “Resign…” asks for Enter a second time."
-msgstr "输入你的着法（Nf3，Enter）或在棋盘上走出。对局期间引擎不显示任何搜索信息；“认输…”需要再按一次 Enter 确认。"
+msgstr "输入您的着法（Nf3，Enter）或在棋盘上走出。对局期间引擎不显示任何搜索信息；“认输…”需要再按一次 Enter 确认。"
 
 msgid "UCI compliance report"
 msgstr "UCI 合规性报告"
@@ -16294,7 +16294,7 @@ msgid "Unticked, the board goes on to the channel's next featured game when this
 msgstr "不勾选时，这局结束后棋盘会转到该频道的下一局焦点对局；离开的对局仍可用 Ctrl+Tab 找回。"
 
 msgid "Unticked: the move played most, a book's main move first, every time. A book or a repertoire offers each of its moves; your databases and a player's games those played at least {} times."
-msgstr "不勾选时：每次都走下得最多的着法，开局库的主着法优先。开局库或开局体系提供其每个着法；你的数据库和棋手的对局则提供至少下过 {} 次的着法。"
+msgstr "不勾选时：每次都走下得最多的着法，开局库的主着法优先。开局库或开局体系提供其每个着法；您的数据库和棋手的对局则提供至少下过 {} 次的着法。"
 
 msgid "Until stopped"
 msgstr "直到停止"
@@ -16306,7 +16306,7 @@ msgid "Until the first mistake, one puzzle skipped allowed, without a clock. Els
 msgstr "直到第一次失误为止，允许跳过一道谜题，不计时。其他程序中：Puzzle Streak（Lichess）。"
 
 msgid "Until the first mistake, without a clock; one puzzle can be skipped. The puzzles get harder: the first {} below your rating, then {} more each."
-msgstr "直到第一次失误为止，不计时；可以跳过一道谜题。谜题会越来越难：第一道比你的等级分低 {}，之后每道高 {}。"
+msgstr "直到第一次失误为止，不计时；可以跳过一道谜题。谜题会越来越难：第一道比您的等级分低 {}，之后每道高 {}。"
 
 msgid "Until the next version."
 msgstr "直到下一个版本。"
@@ -16321,7 +16321,7 @@ msgid "Up to 7 pieces, a request a position played; the online tables' consent, 
 msgstr "最多 7 子，所下的每个局面一次请求；在线残局库的同意只需一次（Lichess 页面，分析中的在线服务）。"
 
 msgid "Up to 7 pieces, a request a position played; you said never on the Lichess page (Online for the analysis): choosing it here allows them."
-msgstr "最多 7 子，所下的每个局面一次请求；你在 Lichess 页面（分析中的在线服务）中选择了“从不”：在这里选择它即表示允许。"
+msgstr "最多 7 子，所下的每个局面一次请求；您在 Lichess 页面（分析中的在线服务）中选择了“从不”：在这里选择它即表示允许。"
 
 msgid "Up to {} engines."
 msgstr "最多 {} 个引擎。"
@@ -16525,7 +16525,7 @@ msgid "What changed: {}"
 msgstr "更改内容：{}"
 
 msgid "What comes back today, then the exercises by kind. Everything works offline; what goes to Lichess is said where you choose it."
-msgstr "今天要复习的内容，然后是按类别分的练习。一切都可离线使用；发送给 Lichess 的内容会在你选择的地方说明。"
+msgstr "今天要复习的内容，然后是按类别分的练习。一切都可离线使用；发送给 Lichess 的内容会在您选择的地方说明。"
 
 msgid "What compacting would give back could not be counted: {}."
 msgstr "无法计算压缩可释放的空间：{}。"
@@ -16537,10 +16537,10 @@ msgid "What differs"
 msgstr "差异"
 
 msgid "What do you want to do first?"
-msgstr "你想先做什么？"
+msgstr "您想先做什么？"
 
 msgid "What do you want to do here? A view for each thing."
-msgstr "你想在这里做什么？每件事一个视图。"
+msgstr "您想在这里做什么？每件事一个视图。"
 
 msgid "What goes to Lichess"
 msgstr "发送给 Lichess 的内容"
@@ -16597,16 +16597,16 @@ msgid "What leaves the machine: nothing. Everything is computed here and on your
 msgstr "离开本机的内容：没有。一切都在本机和你的机器上计算。"
 
 msgid "What leaves the machine: the batch asked for (its theme, its difficulty), then each puzzle's id with right or wrong, rated or not; your last 30 days are asked once a session."
-msgstr "离开本机的内容：所请求的谜题批次（其主题、难度），然后是每道谜题的 ID 及对错、是否计分；你最近 30 天的数据每次会话请求一次。"
+msgstr "离开本机的内容：所请求的谜题批次（其主题、难度），然后是每道谜题的 ID 及对错、是否计分；您最近 30 天的数据每次会话请求一次。"
 
 msgid "What leaves the machine: the engine's moves, its words in the chat, its answers to the challenges, with the bot's token; nothing of your account. Its profile (name, description) is set on lichess.org."
-msgstr "离开本机的内容：引擎的着法、它在聊天中的发言、它对挑战的答复，附带机器人的令牌；不涉及你的账户的任何内容。其资料（名称、简介）在 lichess.org 上设置。"
+msgstr "离开本机的内容：引擎的着法、它在聊天中的发言、它对挑战的答复，附带机器人的令牌；不涉及您的账户的任何内容。其资料（名称、简介）在 lichess.org 上设置。"
 
 msgid "What leaves the machine: the join, the pause and your moves, with your account's token; the arena's page is asked every 15 s. Nothing else."
-msgstr "离开本机的内容：加入、暂停和你的着法，附带你账户的令牌；每 15 秒查询一次竞技场页面。没有其他内容。"
+msgstr "离开本机的内容：加入、暂停和您的着法，附带您账户的令牌；每 15 秒查询一次竞技场页面。没有其他内容。"
 
 msgid "What leaves the machine: the player's name and the requests for their months, to api.chess.com, one at a time; no account, nothing of you."
-msgstr "离开本机的内容：棋手的名称以及对其各月份的请求，发送到 api.chess.com，每次一个；无需账户，不涉及你的任何内容。"
+msgstr "离开本机的内容：棋手的名称以及对其各月份的请求，发送到 api.chess.com，每次一个；无需账户，不涉及您的任何内容。"
 
 msgid "What leaves the machine: the request for database.lichess.org's page, then for the month's file, nothing else."
 msgstr "离开本机的内容：请求 database.lichess.org 的页面，然后请求该月的文件，别无其他。"
@@ -16630,13 +16630,13 @@ msgid "What leaves the machine: the tree's positions, asked of Lichess's explore
 msgstr "离开本机的内容：树中的局面，附带你账户的令牌逐个向 Lichess 开局浏览器请求，然后保存在磁盘上。"
 
 msgid "What leaves the machine: this name, these limits and a secret drawn here, which Lichess never shows again; then, at each request of your analysis board, the engine's lines. A remote machine of the Tests view (SSH) can serve instead: its own threads."
-msgstr "离开本机的内容：此名称、这些限制以及在这里生成的密钥（Lichess 不会再显示它）；之后，在你的分析棋盘每次请求时，发送引擎的变化。“测试”视图中的远程机器（SSH）可以代为提供服务：使用其自己的线程。"
+msgstr "离开本机的内容：此名称、这些限制以及在这里生成的密钥（Lichess 不会再显示它）；之后，在您的分析棋盘每次请求时，发送引擎的变化。“测试”视图中的远程机器（SSH）可以代为提供服务：使用其自己的线程。"
 
 msgid "What leaves the machine: with the tables of the disk, nothing; with Lichess's, each position played, as its FEN; the download, on your click, its size said before."
-msgstr "离开本机的内容：使用磁盘上的残局库时，无；使用 Lichess 的残局库时，所下的每个局面（以 FEN 形式）；下载则在你点击后进行，事先会告知大小。"
+msgstr "离开本机的内容：使用磁盘上的残局库时，无；使用 Lichess 的残局库时，所下的每个局面（以 FEN 形式）；下载则在您点击后进行，事先会告知大小。"
 
 msgid "What leaves the machine: your seeks and challenges, your moves, your chat messages, draws and resignations, with your account's token. Nothing else."
-msgstr "离开本机的内容：你的对局请求和挑战、你的着法、你的聊天消息、和棋与认输，附带你账户的令牌。别无其他。"
+msgstr "离开本机的内容：您的对局请求和挑战、您的着法、您的聊天消息、和棋与认输，附带您账户的令牌。别无其他。"
 
 msgid "What my studies say here · {} note"
 msgid_plural "What my studies say here · {} notes"
@@ -16682,11 +16682,11 @@ msgid "What was sent to the engines of its last try and what they answered, thei
 msgstr "上次尝试时发送给引擎的内容以及它们的回复，包括错误输出：\n{}"
 
 msgid "What your studies say"
-msgstr "你的研究怎么说"
+msgstr "您的研究怎么说"
 
 msgid "What your studies say about this position: {} note, in the Tree tab · Alt+3"
 msgid_plural "What your studies say about this position: {} notes, in the Tree tab · Alt+3"
-msgstr[0] "你的研究对此局面怎么说：{} 条注解，位于“开局树”标签页 · Alt+3"
+msgstr[0] "您的研究对此局面怎么说：{} 条注解，位于“开局树”标签页 · Alt+3"
 
 msgid "What {} is worth in your kept analyses (the projects' and the Board's). Scores are White's."
 msgstr "{} 在你保存的分析中（项目与棋盘的）价值如何。评分以白方视角。"
@@ -16707,10 +16707,10 @@ msgid "When it settled on the move it played, on average: a decision long before
 msgstr "它平均何时确定最终走出的着法：如果远早于所用时间结束就已确定，说明时间没有用好。"
 
 msgid "When one of your Lichess games ends, it opens on the Board and its review starts, unless the Board holds a game with unsaved changes or work under way; a banner offers it then."
-msgstr "你的 Lichess 对局结束时，会在棋盘上打开并开始复盘，除非棋盘上有未保存修改的对局或正在进行的工作；此时会显示一条横幅提供复盘。"
+msgstr "您的 Lichess 对局结束时，会在棋盘上打开并开始复盘，除非棋盘上有未保存修改的对局或正在进行的工作；此时会显示一条横幅提供复盘。"
 
 msgid "When the program ended while a tournament was running (a crash, a power cut, a reboot, or quitting while it ran), it resumes at the next launch, and the queue goes on after it. A tournament paused or stopped waits for you."
-msgstr "如果程序在锦标赛进行时结束（崩溃、断电、重启，或在进行中退出），下次启动时会恢复该锦标赛，之后队列继续。已暂停或已停止的锦标赛会等待你操作。"
+msgstr "如果程序在锦标赛进行时结束（崩溃、断电、重启，或在进行中退出），下次启动时会恢复该锦标赛，之后队列继续。已暂停或已停止的锦标赛会等待您操作。"
 
 msgid "When the queue ends is not known: an SPRT without a game limit, or nodes or depth per move, has no length to tell."
 msgstr "无法得知队列何时结束：没有对局上限的 SPRT，或按节点数、深度每步计算的锦标赛，无法估算时长。"
@@ -16857,7 +16857,7 @@ msgid "White's connection stalls"
 msgstr "白方连接无响应"
 
 msgid "White's moves are played by RookStudio, along the repertoire; where it has several, the most frequent in your databases comes first."
-msgstr "白方的着法由 RookStudio 沿开局体系走出；有多个着法时，优先走你的数据库中最常见的那个。"
+msgstr "白方的着法由 RookStudio 沿开局体系走出；有多个着法时，优先走您的数据库中最常见的那个。"
 
 msgid "White's pawns"
 msgstr "白方的兵"
@@ -16881,7 +16881,7 @@ msgid "Why (kept with the game)"
 msgstr "原因（随对局保存）"
 
 msgid "Why believe it: it speaks only of what your engine, your databases and the tables establish, shown under the answer, and names only legal moves."
-msgstr "为何可信：它只陈述你的引擎、数据库和残局库所确认的内容（显示在回答下方），并且只提及合法着法。"
+msgstr "为何可信：它只陈述您的引擎、数据库和残局库所确认的内容（显示在回答下方），并且只提及合法着法。"
 
 msgid "Why not another move? · Alt+Q"
 msgstr "为什么不走别的着法？· Alt+Q"
@@ -16980,10 +16980,10 @@ msgid "With the program the system gives it; the game starts at line {}."
 msgstr "使用系统为其指定的程序打开；该对局从第 {} 行开始。"
 
 msgid "With your Lichess account linked, allowed to read broadcasts."
-msgstr "需要关联你的 Lichess 账户，并授予读取直播的权限。"
+msgstr "需要关联您的 Lichess 账户，并授予读取直播的权限。"
 
 msgid "With your Lichess account linked: a Swiss tournament is for its team's members."
-msgstr "需关联你的 Lichess 账户：瑞士制锦标赛只对其团队成员开放。"
+msgstr "需关联您的 Lichess 账户：瑞士制锦标赛只对其团队成员开放。"
 
 msgid "Withdraw an engine"
 msgstr "让一个引擎退赛"
@@ -16995,7 +16995,7 @@ msgid "Withdraw {}…"
 msgstr "让 {} 退赛…"
 
 msgid "Withdrawing it needs your Lichess account linked: link it on the Lichess page."
-msgstr "撤回需要关联你的 Lichess 账户：请在 Lichess 页面关联。"
+msgstr "撤回需要关联您的 Lichess 账户：请在 Lichess 页面关联。"
 
 msgid "Withdraw…"
 msgstr "退赛…"
@@ -17025,16 +17025,16 @@ msgid "Without it, everything else works: the analysis, the review's figures, th
 msgstr "没有它，其他一切照常可用：分析、复盘的数据、模板注释、开局树。"
 
 msgid "Without it: your games in progress are looked at when the Home page shows, and the lock comes then."
-msgstr "不授权时：在显示主页时查看你进行中的对局，届时才会锁定。"
+msgstr "不授权时：在显示主页时查看您进行中的对局，届时才会锁定。"
 
 msgid "Without stopping it: running games go on, nothing played is lost."
 msgstr "无需停止：进行中的对局继续，已下的内容不会丢失。"
 
 msgid "Without tables, the endgames that need them are greyed, each with what it needs; the other exercises work. Online, a cut makes the endgame wait: your moves are kept, the judging goes on when the network comes back."
-msgstr "没有残局库时，需要残局库的残局会显示为灰色，并注明各自所需；其他练习照常可用。使用在线残局库时，网络中断会让残局暂停：你的着法会保留，网络恢复后继续评判。"
+msgstr "没有残局库时，需要残局库的残局会显示为灰色，并注明各自所需；其他练习照常可用。使用在线残局库时，网络中断会让残局暂停：您的着法会保留，网络恢复后继续评判。"
 
 msgid "Without the database on the disk, your answers from before this version stay without their opening and position."
-msgstr "磁盘上没有数据库时，你在此版本之前的作答没有开局和局面。"
+msgstr "磁盘上没有数据库时，您在此版本之前的作答没有开局和局面。"
 
 msgid "Without the model: {}."
 msgstr "不使用模型：{}。"
@@ -17128,7 +17128,7 @@ msgid "Writing the index: {} positions of {}"
 msgstr "正在写入索引：{} / {} 个局面"
 
 msgid "Writing to your studies needs a permission the account was linked without ({})."
-msgstr "写入你的研究需要一项关联账户时未授予的权限（{}）。"
+msgstr "写入您的研究需要一项关联账户时未授予的权限（{}）。"
 
 msgid "Writing {}"
 msgstr "正在写入 {}"
@@ -17194,436 +17194,436 @@ msgid "Yesterday {}"
 msgstr "昨天 {}"
 
 msgid "You"
-msgstr "你"
+msgstr "您"
 
 msgid "You against them"
-msgstr "你与其的对局"
+msgstr "您与其的对局"
 
 msgid "You are in it."
-msgstr "你已加入。"
+msgstr "您已加入。"
 
 msgid "You are in no team on Lichess."
-msgstr "你在 Lichess 上没有加入任何团队。"
+msgstr "您在 Lichess 上没有加入任何团队。"
 
 msgid "You are in the arena “{}”."
-msgstr "你在竞技场“{}”中。"
+msgstr "您在竞技场“{}”中。"
 
 msgid "You are in the arena “{}”: closed, RookStudio no longer joins you again and Lichess pairs you no more; your points stay."
-msgstr "你在竞技场“{}”中：RookStudio 关闭后不会再让你重新加入，Lichess 也不再为你配对；你的积分保留。"
+msgstr "您在竞技场“{}”中：RookStudio 关闭后不会再让您重新加入，Lichess 也不再为您配对；您的积分保留。"
 
 msgid "You are paused in the arena “{}”."
-msgstr "你在竞技场“{}”中处于暂停状态。"
+msgstr "您在竞技场“{}”中处于暂停状态。"
 
 msgid "You did not know — the engine wanted {}"
-msgstr "你不知道 —— 引擎要走的是 {}"
+msgstr "您不知道 —— 引擎要走的是 {}"
 
 msgid "You had played {} {}."
-msgstr "你当时走了 {} {}。"
+msgstr "您当时走了 {} {}。"
 
 msgid "You had played {} {}; the review answers {}."
-msgstr "你当时走了 {} {}；复盘给出的应着是 {}。"
+msgstr "您当时走了 {} {}；复盘给出的应着是 {}。"
 
 msgid "You have not joined it."
-msgstr "你还没有加入。"
+msgstr "您还没有加入。"
 
 msgid "You have seen every puzzle of this range: widen it."
-msgstr "此区间的谜题你都做过了：请放宽区间。"
+msgstr "此区间的谜题您都做过了：请放宽区间。"
 
 msgid "You have seen every puzzle of “{}” in this range: widen it, or choose another theme."
-msgstr "此区间的“{}”谜题你都做过了：请放宽区间，或换一个主题。"
+msgstr "此区间的“{}”谜题您都做过了：请放宽区间，或换一个主题。"
 
 msgid "You lost"
-msgstr "你输了"
+msgstr "您输了"
 
 msgid "You lost on time"
-msgstr "你超时输了"
+msgstr "您超时输了"
 
 msgid "You lost: you left the game"
-msgstr "你输了：你离开了对局"
+msgstr "您输了：您离开了对局"
 
 msgid "You lost: your first move did not come in time"
-msgstr "你输了：你的第一步没有及时走出"
+msgstr "您输了：您的第一步没有及时走出"
 
 msgid "You lost: {}"
-msgstr "你输了：{}"
+msgstr "您输了：{}"
 
 msgid "You play, the tables defend: each of your moves is judged at once."
-msgstr "你来下，残局库来防守：你的每步棋都会立即得到评判。"
+msgstr "您来下，残局库来防守：您的每步棋都会立即得到评判。"
 
 msgid "You played no game of it from here."
-msgstr "你没有在这里下过其中的对局。"
+msgstr "您没有在这里下过其中的对局。"
 
 msgid "You refused it on Lichess: nothing changed."
-msgstr "你在 Lichess 上拒绝了授权：没有任何更改。"
+msgstr "您在 Lichess 上拒绝了授权：没有任何更改。"
 
 msgid "You refused it on Lichess: nothing was made."
-msgstr "你在 Lichess 上拒绝了授权：没有创建任何内容。"
+msgstr "您在 Lichess 上拒绝了授权：没有创建任何内容。"
 
 msgid "You refused it on Lichess: nothing was sent."
-msgstr "你在 Lichess 上拒绝了授权：没有发送任何内容。"
+msgstr "您在 Lichess 上拒绝了授权：没有发送任何内容。"
 
 msgid "You refused the access on Lichess: nothing is linked."
-msgstr "你在 Lichess 上拒绝了访问：未关联任何账户。"
+msgstr "您在 Lichess 上拒绝了访问：未关联任何账户。"
 
 msgid "You resigned"
-msgstr "你认输了"
+msgstr "您认输了"
 
 msgid "You won"
-msgstr "你赢了"
+msgstr "您赢了"
 
 msgid "You won by checkmate"
-msgstr "你将杀获胜"
+msgstr "您将杀获胜"
 
 msgid "You won on time"
-msgstr "对方超时，你赢了"
+msgstr "对方超时，您赢了"
 
 msgid "You won: {}"
-msgstr "你赢了：{}"
+msgstr "您赢了：{}"
 
 msgid "You won: {} did not play their first move in time"
-msgstr "你赢了：{} 没有及时走出第一步"
+msgstr "您赢了：{} 没有及时走出第一步"
 
 msgid "You won: {} left the game"
-msgstr "你赢了：{} 离开了对局"
+msgstr "您赢了：{} 离开了对局"
 
 msgid "You won: {} resigned"
-msgstr "你赢了：{} 认输"
+msgstr "您赢了：{} 认输"
 
 msgid "You: Black"
-msgstr "你：黑方"
+msgstr "您：黑方"
 
 msgid "You: White"
-msgstr "你：白方"
+msgstr "您：白方"
 
 msgid "You: either, at random"
-msgstr "你：随机执白或执黑"
+msgstr "您：随机执白或执黑"
 
 msgid "You: {}"
-msgstr "你：{}"
+msgstr "您：{}"
 
 msgid "You: {} — as good as the engine's {}"
-msgstr "你：{} —— 与引擎的 {} 同样好"
+msgstr "您：{} —— 与引擎的 {} 同样好"
 
 msgid "You: {} — playable; the engine wanted {}"
-msgstr "你：{} —— 可以走；引擎要走的是 {}"
+msgstr "您：{} —— 可以走；引擎要走的是 {}"
 
 msgid "You: {} — the engine wanted {}"
-msgstr "你：{} —— 引擎要走的是 {}"
+msgstr "您：{} —— 引擎要走的是 {}"
 
 msgid "You: {} — the move the engine wanted"
-msgstr "你：{} —— 正是引擎要走的着法"
+msgstr "您：{} —— 正是引擎要走的着法"
 
 msgid "You: {}, right."
-msgstr "你：{}，正确。"
+msgstr "您：{}，正确。"
 
 msgid "You: {}; it is on {}."
-msgstr "你：{}；它在 {}。"
+msgstr "您：{}；它在 {}。"
 
 msgid "Your Lichess account"
-msgstr "你的 Lichess 账户"
+msgstr "您的 Lichess 账户"
 
 msgid "Your Lichess account is not linked"
-msgstr "你的 Lichess 账户尚未关联"
+msgstr "您的 Lichess 账户尚未关联"
 
 msgid "Your Lichess account linked, on the Lichess page."
-msgstr "需要在 Lichess 页面上关联你的 Lichess 账户。"
+msgstr "需要在 Lichess 页面上关联您的 Lichess 账户。"
 
 msgid "Your Lichess bot is playing a game"
-msgstr "你的 Lichess 机器人正在下棋"
+msgstr "您的 Lichess 机器人正在下棋"
 
 msgid "Your Lichess bot {} is going offline"
-msgstr "你的 Lichess 机器人 {} 正在下线"
+msgstr "您的 Lichess 机器人 {} 正在下线"
 
 msgid "Your Lichess bot {} is online"
-msgstr "你的 Lichess 机器人 {} 在线"
+msgstr "您的 Lichess 机器人 {} 在线"
 
 msgid "Your Lichess bot {} plays {}."
-msgstr "你的 Lichess 机器人 {} 由 {} 下棋。"
+msgstr "您的 Lichess 机器人 {} 由 {} 下棋。"
 
 msgid "Your Lichess puzzles, never seen, at your Lichess rating; your answers go back to it."
-msgstr "你的 Lichess 谜题，从未做过，符合你的 Lichess 等级分；你的答案会回传给 Lichess。"
+msgstr "您的 Lichess 谜题，从未做过，符合您的 Lichess 等级分；您的答案会回传给 Lichess。"
 
 msgid "Your Lichess studies read on this machine"
-msgstr "已在本机上读取的你的 Lichess 研究"
+msgstr "已在本机上读取的您的 Lichess 研究"
 
 msgid "Your Lichess studies…"
-msgstr "你的 Lichess 研究…"
+msgstr "您的 Lichess 研究…"
 
 msgid "Your answers are kept, and sent again by themselves in a minute."
-msgstr "你的答案已保存，一分钟后会自动重新发送。"
+msgstr "您的答案已保存，一分钟后会自动重新发送。"
 
 msgid "Your answers are kept. Link the account again (Lichess page), then they are sent."
-msgstr "你的答案已保存。请重新关联账户（Lichess 页面），之后就会发送。"
+msgstr "您的答案已保存。请重新关联账户（Lichess 页面），之后就会发送。"
 
 msgid "Your bookmarked games"
-msgstr "你收藏的对局"
+msgstr "您收藏的对局"
 
 msgid "Your bookmarks need a linked Lichess account."
-msgstr "你的收藏需要关联 Lichess 账户。"
+msgstr "您的收藏需要关联 Lichess 账户。"
 
 msgid "Your bot {} is playing {} on Lichess: closing RookStudio stops its engine, and the game would be lost on time."
-msgstr "你的机器人 {} 正在 Lichess 上与 {} 对局：关闭 RookStudio 会停止其引擎，对局会超时判负。"
+msgstr "您的机器人 {} 正在 Lichess 上与 {} 对局：关闭 RookStudio 会停止其引擎，对局会超时判负。"
 
 msgid "Your challenge to {} is called back."
-msgstr "你向 {} 发出的挑战已撤回。"
+msgstr "您向 {} 发出的挑战已撤回。"
 
 msgid "Your challenge to {} stopped: {}."
-msgstr "你向 {} 发出的挑战已停止：{}。"
+msgstr "您向 {} 发出的挑战已停止：{}。"
 
 msgid "Your clock"
-msgstr "你的棋钟"
+msgstr "您的棋钟"
 
 msgid "Your clock runs when it is your move."
-msgstr "轮到你走棋时你的棋钟会走。"
+msgstr "轮到您走棋时您的棋钟会走。"
 
 msgid "Your correspondence game passes through this position"
-msgstr "你的通信棋对局经过此局面"
+msgstr "您的通信棋对局经过此局面"
 
 msgid "Your correspondence games: their positions are never analysed"
-msgstr "你的通信棋对局：其局面绝不会被分析"
+msgstr "您的通信棋对局：其局面绝不会被分析"
 
 msgid "Your dashboard on lichess.org"
-msgstr "你在 lichess.org 上的统计"
+msgstr "您在 lichess.org 上的统计"
 
 msgid "Your databases"
-msgstr "你的数据库"
+msgstr "您的数据库"
 
 msgid "Your databases and the evaluations kept offline answer; Lichess's sources show their last figures for this position, dated, when the report kept them."
-msgstr "你的数据库和离线保存的评估会作答；若报告保存过 Lichess 来源的数据，则显示其针对此局面的最近数据并注明日期。"
+msgstr "您的数据库和离线保存的评估会作答；若报告保存过 Lichess 来源的数据，则显示其针对此局面的最近数据并注明日期。"
 
 msgid "Your databases · no game of theirs"
-msgstr "你的数据库 · 没有其对局"
+msgstr "您的数据库 · 没有其对局"
 
 msgid "Your databases · no tree"
-msgstr "你的数据库 · 无开局树"
+msgstr "您的数据库 · 无开局树"
 
 msgid "Your databases · {}"
-msgstr "你的数据库 · {}"
+msgstr "您的数据库 · {}"
 
 msgid "Your databases · {} · {}"
-msgstr "你的数据库 · {} · {}"
+msgstr "您的数据库 · {} · {}"
 
 msgid "Your databases: the moves played, the strongest players' first"
 msgstr "你的数据库：实战着法，最强棋手的优先"
 
 msgid "Your draw offer goes with your next move."
-msgstr "你的提和会随你的下一步着法一起发出。"
+msgstr "您的提和会随您的下一步着法一起发出。"
 
 msgid "Your draw offer waits for their answer."
-msgstr "你的提和正在等待对方答复。"
+msgstr "您的提和正在等待对方答复。"
 
 msgid "Your engine in Lichess's analysis board: it computes here, on your machine, and its lines show there. Only your account sees it, in the analysis board's engine menu, while RookStudio is open."
-msgstr "你的引擎出现在 Lichess 的分析棋盘中：它在这里（你的机器上）计算，其变化显示在那里。只有你的账户能看到它，位于分析棋盘的引擎菜单中，仅在 RookStudio 打开期间可用。"
+msgstr "您的引擎出现在 Lichess 的分析棋盘中：它在这里（您的机器上）计算，其变化显示在那里。只有您的账户能看到它，位于分析棋盘的引擎菜单中，仅在 RookStudio 打开期间可用。"
 
 msgid "Your engine on lichess.org: {}"
-msgstr "你在 lichess.org 上的引擎：{}"
+msgstr "您在 lichess.org 上的引擎：{}"
 
 msgid "Your engines on lichess.org"
-msgstr "你在 lichess.org 上的引擎"
+msgstr "您在 lichess.org 上的引擎"
 
 msgid "Your engines on lichess.org: {} core for a request of your analysis board"
 msgid_plural "Your engines on lichess.org: {} cores for a request of your analysis board"
-msgstr[0] "你在 lichess.org 上的引擎：你的分析棋盘每个请求使用 {} 个核心"
+msgstr[0] "您在 lichess.org 上的引擎：您的分析棋盘每个请求使用 {} 个核心"
 
 msgid "Your exercises: EPD (bm, am), PGN with their solution, lists of FEN."
-msgstr "你的练习：EPD（bm、am）、带解答的 PGN、FEN 列表。"
+msgstr "您的练习：EPD（bm、am）、带解答的 PGN、FEN 列表。"
 
 msgid "Your first record."
-msgstr "你的第一个纪录。"
+msgstr "您的第一个纪录。"
 
 msgid "Your game against {} continues on Lichess."
-msgstr "你对阵 {} 的对局在 Lichess 上继续进行。"
+msgstr "您对阵 {} 的对局在 Lichess 上继续进行。"
 
 msgid "Your game against {} continues on Lichess: your clock runs ({})."
-msgstr "你对阵 {} 的对局在 Lichess 上继续进行：你的棋钟在走（{}）。"
+msgstr "您对阵 {} 的对局在 Lichess 上继续进行：您的棋钟在走（{}）。"
 
 msgid "Your game against {} goes on: it waits for you on the Board."
-msgstr "你对阵 {} 的对局仍在继续：它在棋盘上等你。"
+msgstr "您对阵 {} 的对局仍在继续：它在棋盘上等您。"
 
 msgid "Your game against {} is being played on the Board."
-msgstr "你对阵 {} 的对局正在棋盘上进行。"
+msgstr "您对阵 {} 的对局正在棋盘上进行。"
 
 msgid "Your game against {} is over"
-msgstr "你对阵 {} 的对局已结束"
+msgstr "您对阵 {} 的对局已结束"
 
 msgid "Your game against {} is over: {} in {} move"
 msgid_plural "Your game against {} is over: {} in {} moves"
-msgstr[0] "你对阵 {} 的对局已结束：{}，共 {} 步"
+msgstr[0] "您对阵 {} 的对局已结束：{}，共 {} 步"
 
 msgid "Your game against {} on Lichess"
-msgstr "你在 Lichess 上对阵 {} 的对局"
+msgstr "您在 Lichess 上对阵 {} 的对局"
 
 msgid "Your game against {} was kept when RookStudio closed: it waits on the Board."
-msgstr "你对阵 {} 的对局在 RookStudio 关闭时已保存：它在棋盘上等待。"
+msgstr "您对阵 {} 的对局在 RookStudio 关闭时已保存：它在棋盘上等待。"
 
 msgid "Your game against {}: {}."
-msgstr "你对阵 {} 的对局：{}。"
+msgstr "您对阵 {} 的对局：{}。"
 
 msgid "Your game goes on meanwhile, your clock running when it is your move."
-msgstr "在此期间你的对局继续进行，轮到你走棋时你的棋钟会走。"
+msgstr "在此期间您的对局继续进行，轮到您走棋时您的棋钟会走。"
 
 msgid "Your game is being played on the Board."
-msgstr "你的对局正在棋盘上进行。"
+msgstr "您的对局正在棋盘上进行。"
 
 msgid "Your game of {} ({}) left your databases here: {} game had reached the position, and played another move."
 msgid_plural "Your game of {} ({}) left your databases here: {} games had reached the position, and none played it."
-msgstr[0] "你在 {} 的对局（{}）在此脱离了你的数据库：此前到达该局面的 {} 局对局中没有一局走过这步棋。"
+msgstr[0] "您在 {} 的对局（{}）在此脱离了您的数据库：此前到达该局面的 {} 局对局中没有一局走过这步棋。"
 
 msgid "Your game on Lichess"
-msgstr "你在 Lichess 上的对局"
+msgstr "您在 Lichess 上的对局"
 
 msgid "Your game opens on the Board by itself. A first move not played in time loses it."
-msgstr "你的对局会自动在棋盘上打开。没有及时走出第一步即判负。"
+msgstr "您的对局会自动在棋盘上打开。没有及时走出第一步即判负。"
 
 msgid "Your games"
-msgstr "你的对局"
+msgstr "您的对局"
 
 msgid "Your games against {} at {}"
-msgstr "你对阵 {}（{}）的对局"
+msgstr "您对阵 {}（{}）的对局"
 
 msgid "Your games and others': databases, notation, the opening tree, Lichess, the assistant."
-msgstr "你和别人的对局：数据库、棋谱、开局树、Lichess、助手。"
+msgstr "您和别人的对局：数据库、棋谱、开局树、Lichess、助手。"
 
 msgid "Your games could not be looked through: {}."
-msgstr "无法逐一查看你的对局：{}。"
+msgstr "无法逐一查看您的对局：{}。"
 
 msgid "Your games in progress"
-msgstr "你进行中的对局"
+msgstr "您进行中的对局"
 
 msgid "Your games reviewed in the background: {} game"
 msgid_plural "Your games reviewed in the background: {} games"
-msgstr[0] "你的对局已在后台复盘：{} 局"
+msgstr[0] "您的对局已在后台复盘：{} 局"
 
 msgid "Your games say: {} this month (“To work on” of their reviews). These themes come first."
-msgstr "你的对局显示本月：{}（其复盘中的“需要改进之处”）。这些主题排在最前。"
+msgstr "您的对局显示本月：{}（其复盘中的“需要改进之处”）。这些主题排在最前。"
 
 msgid "Your kept analyses: {} position"
 msgid_plural "Your kept analyses: {} positions"
 msgstr[0] "你保存的分析：{} 个局面"
 
 msgid "Your last 30 days on Lichess"
-msgstr "你在 Lichess 上的最近 30 天"
+msgstr "您在 Lichess 上的最近 30 天"
 
 msgid "Your last move, and the engine's answer: counted, and written in the game."
-msgstr "撤回你的上一步及引擎的应着：会计入次数，并写入对局。"
+msgstr "撤回您的上一步及引擎的应着：会计入次数，并写入对局。"
 
 msgid "Your lines, each repertoire a PGN the Board page edits like a game. The star of the Board page's Tree tab adds a move to the active one."
-msgstr "你的变化：每个开局体系都是一个 PGN，可在“棋盘”页面像对局一样编辑。“棋盘”页面“开局树”标签页中的星标可将着法加入当前开局体系。"
+msgstr "您的变化：每个开局体系都是一个 PGN，可在“棋盘”页面像对局一样编辑。“棋盘”页面“开局树”标签页中的星标可将着法加入当前开局体系。"
 
 msgid "Your live game on Lichess: the report is locked"
-msgstr "你在 Lichess 上的实时对局：报告已锁定"
+msgstr "您在 Lichess 上的实时对局：报告已锁定"
 
 msgid "Your live game on Lichess: the service is paused until its end"
-msgstr "你在 Lichess 上的实时对局：服务暂停直到对局结束"
+msgstr "您在 Lichess 上的实时对局：服务暂停直到对局结束"
 
 msgid "Your mistakes"
-msgstr "你的错误"
+msgstr "您的错误"
 
 msgid "Your mistakes become exercises once RookStudio knows your names: “{}” plays this game (Settings › Your names)."
-msgstr "RookStudio 知道你的名称后，你的错误才会变成练习：这局对局中你的名称是“{}”（设置 › 你的名称）。"
+msgstr "RookStudio 知道您的名称后，您的错误才会变成练习：这局对局中您的名称是“{}”（设置 › 您的名称）。"
 
 msgid "Your mistakes: {} of {}"
-msgstr "你的错误：{} / {}"
+msgstr "您的错误：{} / {}"
 
 msgid "Your move"
-msgstr "轮到你走棋"
+msgstr "轮到您走棋"
 
 msgid "Your move goes to Lichess…"
-msgstr "你的着法正在发往 Lichess…"
+msgstr "您的着法正在发往 Lichess…"
 
 msgid "Your move in blue, the game's in green."
-msgstr "你的着法为蓝色，对局的着法为绿色。"
+msgstr "您的着法为蓝色，对局的着法为绿色。"
 
 msgid "Your move made in advance is not legal now: it is dropped"
-msgstr "你的预走着法现在不合法：已丢弃"
+msgstr "您的预走着法现在不合法：已丢弃"
 
 msgid "Your move, Black"
-msgstr "轮到你走，黑方"
+msgstr "轮到您走，黑方"
 
 msgid "Your move, Black: find better"
-msgstr "轮到你走，黑方：找出更好的着法"
+msgstr "轮到您走，黑方：找出更好的着法"
 
 msgid "Your move, Black: hold the draw"
-msgstr "轮到你走，黑方：守和"
+msgstr "轮到您走，黑方：守和"
 
 msgid "Your move, Black: mate"
-msgstr "轮到你走，黑方：将杀"
+msgstr "轮到您走，黑方：将杀"
 
 msgid "Your move, Black: move {}"
-msgstr "轮到你走，黑方：第 {} 回合"
+msgstr "轮到您走，黑方：第 {} 回合"
 
 msgid "Your move, Black: win"
-msgstr "轮到你走，黑方：取胜"
+msgstr "轮到您走，黑方：取胜"
 
 msgid "Your move, White"
-msgstr "轮到你走，白方"
+msgstr "轮到您走，白方"
 
 msgid "Your move, White: find better"
-msgstr "轮到你走，白方：找出更好的着法"
+msgstr "轮到您走，白方：找出更好的着法"
 
 msgid "Your move, White: hold the draw"
-msgstr "轮到你走，白方：守和"
+msgstr "轮到您走，白方：守和"
 
 msgid "Your move, White: mate"
-msgstr "轮到你走，白方：将杀"
+msgstr "轮到您走，白方：将杀"
 
 msgid "Your move, White: move {}"
-msgstr "轮到你走，白方：第 {} 回合"
+msgstr "轮到您走，白方：第 {} 回合"
 
 msgid "Your move, White: win"
-msgstr "轮到你走，白方：取胜"
+msgstr "轮到您走，白方：取胜"
 
 msgid "Your move, in orange: {}"
-msgstr "你的着法（橙色）：{}"
+msgstr "您的着法（橙色）：{}"
 
 msgid "Your move, the best"
-msgstr "你的着法、最佳着法"
+msgstr "您的着法、最佳着法"
 
 msgid "Your move: the move of your repertoire"
-msgstr "轮到你走：你的开局体系中的着法"
+msgstr "轮到您走：您的开局体系中的着法"
 
 msgid "Your move: {}"
-msgstr "你的着法：{}"
+msgstr "您的着法：{}"
 
 msgid "Your moves go as soon as they are played, on the board or typed (Nf3, Enter); a move made during your opponent's turn waits for yours. If your opponent leaves, “Claim the victory” comes when Lichess allows it."
-msgstr "你的着法一走出（在棋盘上走或输入 Nf3 后按 Enter）就会发出；在对手的回合走出的着法会等到轮到你时再走。如果你的对手离开，Lichess 允许时会出现“宣布胜利”。"
+msgstr "您的着法一走出（在棋盘上走或输入 Nf3 后按 Enter）就会发出；在对手的回合走出的着法会等到轮到您时再走。如果您的对手离开，Lichess 允许时会出现“宣布胜利”。"
 
 msgid "Your moves typed, or on the board; Shift held shows the pieces 2 s, three times a game; F2 asks where a piece is."
-msgstr "输入你的着法，或在棋盘上走出；按住 Shift 可显示棋子 2 秒，每局三次；F2 询问某个棋子在哪里。"
+msgstr "输入您的着法，或在棋盘上走出；按住 Shift 可显示棋子 2 秒，每局三次；F2 询问某个棋子在哪里。"
 
 msgid "Your names"
-msgstr "你的名称"
+msgstr "您的名称"
 
 msgid "Your names (Settings › Your names) tell your games against them."
-msgstr "你的名称（设置 › 你的名称）可用来识别你与其的对局。"
+msgstr "您的名称（设置 › 您的名称）可用来识别您与其的对局。"
 
 msgid "Your names first"
-msgstr "请先设置你的名称"
+msgstr "请先设置您的名称"
 
 msgid "Your names…"
-msgstr "你的名称…"
+msgstr "您的名称…"
 
 msgid "Your note"
 msgstr "你的备注"
 
 msgid "Your note in the repertoire:"
-msgstr "你在开局体系中的注解："
+msgstr "您在开局体系中的注解："
 
 msgid "Your note:"
-msgstr "你的注解："
+msgstr "您的注解："
 
 msgid "Your opponent takes it or not, as their Lichess preferences allow."
-msgstr "你的对手可以接受或拒绝，取决于其 Lichess 偏好设置。"
+msgstr "您的对手可以接受或拒绝，取决于其 Lichess 偏好设置。"
 
 msgid "Your other games:"
-msgstr "你的其他对局："
+msgstr "您的其他对局："
 
 msgid "Your own exercises, imported: EPD, PGN, lists of FEN."
-msgstr "你自己导入的练习：EPD、PGN、FEN 列表。"
+msgstr "您自己导入的练习：EPD、PGN、FEN 列表。"
 
 msgid "Your own exercises: {} collection, {} exercises."
 msgid_plural "Your own exercises: {} collections, {} exercises."
-msgstr[0] "你自己的练习：{} 个题集，{} 个练习。"
+msgstr[0] "您自己的练习：{} 个题集，{} 个练习。"
 
 msgid "Your own folder"
 msgstr "自己的文件夹"
@@ -17632,118 +17632,118 @@ msgid "Your own folder…"
 msgstr "自己的文件夹…"
 
 msgid "Your own game: it is never shown here (fair play)."
-msgstr "你自己的对局：绝不会在这里显示（公平竞赛）。"
+msgstr "您自己的对局：绝不会在这里显示（公平竞赛）。"
 
 msgid "Your public studies only: RookStudio may not read the others."
-msgstr "仅限你的公开研究：RookStudio 无权读取其他研究。"
+msgstr "仅限您的公开研究：RookStudio 无权读取其他研究。"
 
 msgid "Your puzzles"
-msgstr "你的谜题"
+msgstr "您的谜题"
 
 msgid "Your question about the position or the game"
 msgstr "关于局面或对局的问题"
 
 msgid "Your rating"
-msgstr "你的等级分"
+msgstr "您的等级分"
 
 msgid "Your rating after each puzzle of the period solved offline."
-msgstr "本时段每道离线谜题之后你的等级分。"
+msgstr "本时段每道离线谜题之后您的等级分。"
 
 msgid "Your rating {}"
-msgstr "你的等级分 {}"
+msgstr "您的等级分 {}"
 
 msgid "Your rating: {}, unchanged. The records are kept by mode, clock and theme, today's and this week's beside the record of all time."
-msgstr "你的等级分：{}，不变。纪录按模式、计时和主题分别保存，今天和本周的纪录与历史纪录并列。"
+msgstr "您的等级分：{}，不变。纪录按模式、计时和主题分别保存，今天和本周的纪录与历史纪录并列。"
 
 msgid "Your record: {}."
-msgstr "你的纪录：{}。"
+msgstr "您的纪录：{}。"
 
 msgid "Your records: {} seen from White · {} seen from Black · {} at random"
-msgstr "你的纪录：白方视角 {} · 黑方视角 {} · 随机 {}"
+msgstr "您的纪录：白方视角 {} · 黑方视角 {} · 随机 {}"
 
 msgid "Your repertoire"
-msgstr "你的开局体系"
+msgstr "您的开局体系"
 
 msgid "Your repertoire's move: {}"
-msgstr "你的开局体系中的着法：{}"
+msgstr "您的开局体系中的着法：{}"
 
 msgid "Your repertoires against them"
-msgstr "你的开局体系对其的应对"
+msgstr "您的开局体系对其的应对"
 
 msgid "Your repertoires against them: {} gap, the most frequent first"
 msgid_plural "Your repertoires against them: {} gaps, the most frequent first"
-msgstr[0] "你的开局体系对其的应对：{} 处漏洞，最常见的在前"
+msgstr[0] "您的开局体系对其的应对：{} 处漏洞，最常见的在前"
 
 msgid "Your repertoires answer the lines they play often."
-msgstr "你的开局体系能应对他们常走的变化。"
+msgstr "您的开局体系能应对他们常走的变化。"
 
 msgid "Your repertoires' comments in the tree too"
-msgstr "在开局树中也显示你的开局体系的注释"
+msgstr "在开局树中也显示您的开局体系的注释"
 
 msgid "Your repertoires' comments too"
-msgstr "也显示你的开局体系的注释"
+msgstr "也显示您的开局体系的注释"
 
 msgid "Your reviewed games' mistakes, turned into exercises."
-msgstr "把你已复盘对局中的错误变成练习。"
+msgstr "把您已复盘对局中的错误变成练习。"
 
 msgid "Your seek stopped: {}."
-msgstr "你的对局请求已停止：{}。"
+msgstr "您的对局请求已停止：{}。"
 
 msgid "Your seek, {}, waits in Lichess's lobby until someone takes it; the game will be among your games in progress. The API cannot call it back: lichess.org's lobby can."
-msgstr "你的对局请求（{}）会在 Lichess 大厅中等待，直到有人接受；对局将出现在你进行中的对局里。API 无法撤回它：可以在 lichess.org 的大厅中撤回。"
+msgstr "您的对局请求（{}）会在 Lichess 大厅中等待，直到有人接受；对局将出现在您进行中的对局里。API 无法撤回它：可以在 lichess.org 的大厅中撤回。"
 
 msgid "Your settings below."
 msgstr "使用下面你的设置。"
 
 msgid "Your side"
-msgstr "你执"
+msgstr "您执"
 
 msgid "Your studies"
-msgstr "你的研究"
+msgstr "您的研究"
 
 msgid "Your studies come with your Lichess account linked. Another's study comes by its link: Ctrl+V on the Board or on the Databases page."
-msgstr "关联 Lichess 账户后会显示你的研究。他人的研究可通过其链接获取：在棋盘或“数据库”页面上按 Ctrl+V。"
+msgstr "关联 Lichess 账户后会显示您的研究。他人的研究可通过其链接获取：在棋盘或“数据库”页面上按 Ctrl+V。"
 
 msgid "Your tables on the disk (Syzygy, up to {} pieces)"
-msgstr "你磁盘上的残局库（Syzygy，最多 {} 子）"
+msgstr "您磁盘上的残局库（Syzygy，最多 {} 子）"
 
 msgid "Your tables on the disk go up to {} pieces, and Lichess's are not asked."
-msgstr "你磁盘上的残局库最多到 {} 子，且不会向 Lichess 残局库查询。"
+msgstr "您磁盘上的残局库最多到 {} 子，且不会向 Lichess 残局库查询。"
 
 msgid "Your tables on the disk go up to {} pieces; Lichess's 7-piece tables would tell the rest: a few positions a game, one request at a time, each answer kept in your profile."
-msgstr "你磁盘上的残局库最多到 {} 子；其余的可由 Lichess 七子残局库判断：每局查询几个局面，一次一个请求，每个答复都保存在你的配置文件夹中。"
+msgstr "您磁盘上的残局库最多到 {} 子；其余的可由 Lichess 七子残局库判断：每局查询几个局面，一次一个请求，每个答复都保存在您的配置文件夹中。"
 
 msgid "Your takeback request waits for their answer."
-msgstr "你的悔棋请求正在等待对方答复。"
+msgstr "您的悔棋请求正在等待对方答复。"
 
 msgid "Your teams are not read."
-msgstr "未读取你的团队。"
+msgstr "未读取您的团队。"
 
 msgid "Your teams' Swiss tournaments"
-msgstr "你所在团队的瑞士制锦标赛"
+msgstr "您所在团队的瑞士制锦标赛"
 
 msgid "Your turn"
-msgstr "轮到你"
+msgstr "轮到您"
 
 msgid "Your value"
-msgstr "你的值"
+msgstr "您的值"
 
 msgid "Your views"
-msgstr "你的视图"
+msgstr "您的视图"
 
 msgid "Your {} game against {} at {}: {} won, {} drawn, {} lost."
 msgid_plural "Your {} games against {} at {}: {} won, {} drawn, {} lost."
-msgstr[0] "你的 {} 局对局（对阵 {}，{}）：胜 {}，和 {}，负 {}。"
+msgstr[0] "您的 {} 局对局（对阵 {}，{}）：胜 {}，和 {}，负 {}。"
 
 msgid "Your {} game is in “{}”."
 msgid_plural "Your {} games are in “{}”."
-msgstr[0] "你的 {} 局对局保存在“{}”中。"
+msgstr[0] "您的 {} 局对局保存在“{}”中。"
 
 msgid "Yours"
-msgstr "你的布局"
+msgstr "您的布局"
 
 msgid "Yours: {}, its squares in green."
-msgstr "你的着法：{}，其格子以绿色显示。"
+msgstr "您的着法：{}，其格子以绿色显示。"
 
 msgid "Zip written to {}"
 msgstr "Zip 已写入 {}"
@@ -18145,7 +18145,7 @@ msgid "at the start"
 msgstr "开始时"
 
 msgid "at your rating"
-msgstr "与你的等级分持平"
+msgstr "与您的等级分持平"
 
 msgid "at {}"
 msgstr "停在 {}"
@@ -18468,13 +18468,13 @@ msgid "end of its openings · then the engine"
 msgstr "其开局结束 · 之后由引擎下棋"
 
 msgid "end of your repertoire · then the engine"
-msgstr "你的开局体系结束 · 之后由引擎下棋"
+msgstr "您的开局体系结束 · 之后由引擎下棋"
 
 msgid "ended · {}"
 msgstr "已结束 · {}"
 
 msgid "engine:read and engine:write: to register an engine for your account, read it, withdraw it. Lichess's page opens; your account stays linked, the token it replaces is revoked."
-msgstr "engine:read 和 engine:write：用于为你的账户注册、读取和撤回引擎。会打开 Lichess 的页面；你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "engine:read 和 engine:write：用于为您的账户注册、读取和撤回引擎。会打开 Lichess 的页面；您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "estimating…"
 msgstr "正在估算…"
@@ -18672,10 +18672,10 @@ msgid "import of {}: {} %"
 msgstr "导入 {}：{} %"
 
 msgid "in a database of your choice"
-msgstr "保存到你选择的数据库"
+msgstr "保存到您选择的数据库"
 
 msgid "in a database of your choice, at its end"
-msgstr "在对局结束时保存到你选择的数据库"
+msgstr "在对局结束时保存到您选择的数据库"
 
 msgid "in a game"
 msgstr "对局中"
@@ -18883,10 +18883,10 @@ msgid "its games went on to {}, a move the engine sees as an error"
 msgstr "其中的对局续走到 {}，引擎认为这步棋是错误的"
 
 msgid "its id, with your token (one more permission, asked the first time)."
-msgstr "其 ID，附带你的令牌（还需要一项权限，首次时请求）。"
+msgstr "其 ID，附带您的令牌（还需要一项权限，首次时请求）。"
 
 msgid "its lines in lichess.org's analysis board, for your account only"
-msgstr "其变化显示在 lichess.org 的分析棋盘中，仅限你的账户"
+msgstr "其变化显示在 lichess.org 的分析棋盘中，仅限您的账户"
 
 msgid "its opening tree being built"
 msgstr "正在构建开局树"
@@ -19133,7 +19133,7 @@ msgid "no access"
 msgstr "未访问"
 
 msgid "no account of yours linked"
-msgstr "未关联你自己的账户"
+msgstr "未关联您自己的账户"
 
 msgid "no answer"
 msgstr "无回应"
@@ -19173,7 +19173,7 @@ msgid "no month added yet"
 msgstr "尚未添加任何月份"
 
 msgid "no move of yours here"
-msgstr "这里没有你的着法"
+msgstr "这里没有您的着法"
 
 msgid "no path"
 msgstr "无路径"
@@ -19284,7 +19284,7 @@ msgid "not yet"
 msgstr "尚未"
 
 msgid "not your account ({}) ✓"
-msgstr "不是你的账户（{}）✓"
+msgstr "不是您的账户（{}）✓"
 
 msgid "nothing"
 msgstr "无"
@@ -19398,7 +19398,7 @@ msgid "over"
 msgstr "已结束"
 
 msgid "over your rating"
-msgstr "高于你的等级分"
+msgstr "高于您的等级分"
 
 msgid "own book {}, all of it"
 msgstr "专属开局库 {}，全部"
@@ -19435,7 +19435,7 @@ msgid "paused"
 msgstr "已暂停"
 
 msgid "paused during your live game"
-msgstr "在你的实时对局期间暂停"
+msgstr "在您的实时对局期间暂停"
 
 msgid "paused while A analyses"
 msgstr "A 分析时暂停"
@@ -19552,13 +19552,13 @@ msgid "proposed from its themes"
 msgstr "默认按主题命名"
 
 msgid "proposed: their games in your databases are at {}"
-msgstr "建议：其在你的数据库中的对局等级分为 {}"
+msgstr "建议：其在您的数据库中的对局等级分为 {}"
 
 msgid "proposed: their games in your databases are at {}–{}"
-msgstr "建议：其在你的数据库中的对局等级分为 {}–{}"
+msgstr "建议：其在您的数据库中的对局等级分为 {}–{}"
 
 msgid "proposed: your rating less {}, plus {}"
-msgstr "建议：你的等级分减 {} 至加 {}"
+msgstr "建议：您的等级分减 {} 至加 {}"
 
 msgid "provisional rating"
 msgstr "暂定等级分"
@@ -19676,7 +19676,7 @@ msgid "resign {}/{} cp, both engines"
 msgstr "认输 {}/{} cp，双方引擎"
 
 msgid "resting during your game on Lichess"
-msgstr "你在 Lichess 上对局期间暂停"
+msgstr "您在 Lichess 上对局期间暂停"
 
 msgid "results that differ: to see one at a time"
 msgstr "结果不同：需逐一查看"
@@ -19916,7 +19916,7 @@ msgid "the book “{}”"
 msgstr "开局库“{}”"
 
 msgid "the challenges you choose, while RookStudio is open"
-msgstr "在 RookStudio 打开期间接受你选择的挑战"
+msgstr "在 RookStudio 打开期间接受您选择的挑战"
 
 msgid "the checker refused each of the model's passages twice"
 msgstr "校验器两次拒绝了模型的每一段"
@@ -19956,7 +19956,7 @@ msgid "the engine offered by default"
 msgstr "默认推荐的引擎"
 
 msgid "the engines rest during your game on Lichess"
-msgstr "你在 Lichess 上对局期间引擎暂停分析"
+msgstr "您在 Lichess 上对局期间引擎暂停分析"
 
 msgid "the evaluations"
 msgstr "评估"
@@ -20004,7 +20004,7 @@ msgid "the game already has this result"
 msgstr "该对局已是这个结果"
 
 msgid "the game as PGN, with your token (one more permission, asked the first time)."
-msgstr "对局的 PGN，附带你的令牌（还需要一项权限，首次时请求）。"
+msgstr "对局的 PGN，附带您的令牌（还需要一项权限，首次时请求）。"
 
 msgid "the game cannot be written as PGN"
 msgstr "对局无法写成 PGN"
@@ -20085,7 +20085,7 @@ msgid "the moves and the main lines"
 msgstr "着法和主线"
 
 msgid "the moves of your databases"
-msgstr "你的数据库中的着法"
+msgstr "您的数据库中的着法"
 
 msgid "the moves of “{}”"
 msgstr "“{}”中的着法"
@@ -20329,7 +20329,7 @@ msgid "theory"
 msgstr "理论"
 
 msgid "theory, {} games of your databases"
-msgstr "理论，你的数据库中有 {} 局对局"
+msgstr "理论，您的数据库中有 {} 局对局"
 
 msgid "theweekinchess.com did not answer: {}"
 msgstr "theweekinchess.com 没有响应：{}"
@@ -20450,7 +20450,7 @@ msgid "tournament on {}"
 msgstr "比赛占用 {}"
 
 msgid "tournament:write, to join, pause and leave a tournament. board:play, to play, is given already. Lichess's page opens; your account stays linked, the token it replaces is revoked."
-msgstr "tournament:write，用于加入、暂停和退出锦标赛。用于下棋的 board:play 已经授予。会打开 Lichess 的页面；你的账户保持关联，被替换的令牌会被吊销。"
+msgstr "tournament:write，用于加入、暂停和退出锦标赛。用于下棋的 board:play 已经授予。会打开 Lichess 的页面；您的账户保持关联，被替换的令牌会被吊销。"
 
 msgid "tree up to date"
 msgstr "开局树已是最新"
@@ -20465,7 +20465,7 @@ msgid "two games kept apart"
 msgstr "两局对局分开保留"
 
 msgid "type your move, Enter"
-msgstr "输入你的着法，按 Enter"
+msgstr "输入您的着法，按 Enter"
 
 msgid "unbalanced openings flagged (±{} cp for {} move)"
 msgid_plural "unbalanced openings flagged (±{} cp for {} moves)"
@@ -20476,7 +20476,7 @@ msgid_plural "unbalanced openings replaced (±{} cp for {} moves)"
 msgstr[0] "替换失衡开局（±{} cp，{} 步）"
 
 msgid "under your rating"
-msgstr "低于你的等级分"
+msgstr "低于您的等级分"
 
 msgid "unlisted"
 msgstr "不公开列出"
@@ -20614,70 +20614,70 @@ msgid "yesterday"
 msgstr "昨天"
 
 msgid "you are Black"
-msgstr "你执黑"
+msgstr "您执黑"
 
 msgid "you are White"
-msgstr "你执白"
+msgstr "您执白"
 
 msgid "you {}"
-msgstr "你 {}"
+msgstr "您 {}"
 
 msgid "you {}, the engine {}"
-msgstr "你 {}，引擎 {}"
+msgstr "您 {}，引擎 {}"
 
 msgid "you: Black"
-msgstr "你：黑方"
+msgstr "您：黑方"
 
 msgid "you: White"
-msgstr "你：白方"
+msgstr "您：白方"
 
 msgid "you: {}"
-msgstr "你：{}"
+msgstr "您：{}"
 
 msgid "you: {} · the game: {}"
-msgstr "你：{} · 对局：{}"
+msgstr "您：{} · 对局：{}"
 
 msgid "you: {} · the review: {}"
-msgstr "你：{} · 复盘：{}"
+msgstr "您：{} · 复盘：{}"
 
 msgid "you: {} · the solution: {}"
-msgstr "你：{} · 解答：{}"
+msgstr "您：{} · 解答：{}"
 
 msgid "your choice"
-msgstr "你的选择"
+msgstr "您的选择"
 
 msgid "your databases"
-msgstr "你的数据库"
+msgstr "您的数据库"
 
 msgid "your databases, players rated {}–{} on average"
-msgstr "你的数据库，棋手平均等级分 {}–{}"
+msgstr "您的数据库，棋手平均等级分 {}–{}"
 
 msgid "your games synced faster, your private ones too;"
-msgstr "更快地同步你的对局，包括非公开对局；"
+msgstr "更快地同步您的对局，包括非公开对局；"
 
 msgid "your names first"
-msgstr "请先设置你的名称"
+msgstr "请先设置您的名称"
 
 msgid "your own game: not shown"
-msgstr "你自己的对局：不显示"
+msgstr "您自己的对局：不显示"
 
 msgid "your rating"
-msgstr "你的等级分"
+msgstr "您的等级分"
 
 msgid "your rating {}{}"
-msgstr "你的等级分 {}{}"
+msgstr "您的等级分 {}{}"
 
 msgid "your rating: {}"
-msgstr "你的等级分：{}"
+msgstr "您的等级分：{}"
 
 msgid "your repertoire “{}”"
-msgstr "你的开局体系“{}”"
+msgstr "您的开局体系“{}”"
 
 msgid "your studies, Lichess's puzzles online, your games on Lichess from the Play page."
-msgstr "你的研究、Lichess 在线谜题，以及从“对弈”页面下你的 Lichess 对局。"
+msgstr "您的研究、Lichess 在线谜题，以及从“对弈”页面下您的 Lichess 对局。"
 
 msgid "yours, kept for this tournament"
-msgstr "你自定的，为此锦标赛保存"
+msgstr "您自定的，为此锦标赛保存"
 
 msgid "{:+.2f}  (DrawElo {:.0f})"
 msgstr "{:+.2f}  (DrawElo {:.0f})"
@@ -20752,10 +20752,10 @@ msgid "{} (their turn)"
 msgstr "{}（轮到对方）"
 
 msgid "{} (your turn)"
-msgstr "{}（轮到你）"
+msgstr "{}（轮到您）"
 
 msgid "{} (your turn, {})"
-msgstr "{}（轮到你，{}）"
+msgstr "{}（轮到您，{}）"
 
 msgid "{} ({} chapter of {})"
 msgid_plural "{} ({} chapters of {})"
@@ -20809,7 +20809,7 @@ msgid "{} a day"
 msgstr "每天 {} 个"
 
 msgid "{} accepts none of the SSH agent's keys for user {}: add your public key to ~/.ssh/authorized_keys on the machine (on Windows, for an administrator: C:\\ProgramData\\ssh\\administrators_authorized_keys)."
-msgstr "{} 不接受 SSH 代理中任何密钥（用户 {}）：请将你的公钥加入机器上的 ~/.ssh/authorized_keys（Windows 上的管理员：C:\\ProgramData\\ssh\\administrators_authorized_keys）。"
+msgstr "{} 不接受 SSH 代理中任何密钥（用户 {}）：请将您的公钥加入机器上的 ~/.ssh/authorized_keys（Windows 上的管理员：C:\\ProgramData\\ssh\\administrators_authorized_keys）。"
 
 msgid "{} added to “{}”"
 msgstr "{} 已加入“{}”"
@@ -20840,7 +20840,7 @@ msgstr "{} 和 {}"
 
 msgid "{} answer kept in your profile"
 msgid_plural "{} answers kept in your profile"
-msgstr[0] "{} 个保存在你配置文件夹中的答复"
+msgstr[0] "{} 个保存在您配置文件夹中的答复"
 
 msgid "{} answered {}"
 msgstr "{} 返回了 {}"
@@ -20936,10 +20936,10 @@ msgid_plural "{} challenges declined"
 msgstr[0] "拒绝了 {} 个挑战"
 
 msgid "{} challenges you"
-msgstr "{} 向你发起挑战"
+msgstr "{} 向您发起挑战"
 
 msgid "{} challenges you on Lichess"
-msgstr "{} 在 Lichess 上向你发起挑战"
+msgstr "{} 在 Lichess 上向您发起挑战"
 
 msgid "{} change since"
 msgid_plural "{} changes since"
@@ -21665,7 +21665,7 @@ msgid "{} is in an old encrypted format: convert it with ssh-keygen -p -f \"{}\"
 msgstr "{} 是旧的加密格式：请用 ssh-keygen -p -f \"{}\" 转换。"
 
 msgid "{} is in no view: shown here while you look at it."
-msgstr "{} 不在任何视图中：在你查看期间暂时显示在这里。"
+msgstr "{} 不在任何视图中：在您查看期间暂时显示在这里。"
 
 msgid "{} is larger than 1 MB: is it a piece?"
 msgstr "{} 大于 1 MB：这是棋子图片吗？"
@@ -21689,7 +21689,7 @@ msgid "{} is no longer in the library: add it there again, or remove it from the
 msgstr "{} 已不在引擎库中：请把它重新加入引擎库，或将其从分析中移除（在其菜单中）。"
 
 msgid "{} is no longer in your library."
-msgstr "{} 已不在你的引擎库中。"
+msgstr "{} 已不在您的引擎库中。"
 
 msgid "{} is not a file of the logos folder."
 msgstr "{} 不是 logos 文件夹中的文件。"
@@ -21716,7 +21716,7 @@ msgid "{} is not in the library: choose another engine in the project's settings
 msgstr "{} 不在引擎库中：请在项目设置中选择其他引擎。"
 
 msgid "{} is not in your repertoire"
-msgstr "{} 不在你的开局体系中"
+msgstr "{} 不在您的开局体系中"
 
 msgid "{} is not on this computer any more: choose the {} build of {} again."
 msgstr "{} 已不在本机上：请重新选择 {} 构建版本（{}）。"
@@ -21775,7 +21775,7 @@ msgid "{} left the game."
 msgstr "{} 离开了对局。"
 
 msgid "{} left the game: you may claim the victory in {} s."
-msgstr "{} 离开了对局：你可以在 {} 秒后宣布胜利。"
+msgstr "{} 离开了对局：您可以在 {} 秒后宣布胜利。"
 
 msgid "{} let the draw slip with {}: the tables then give {} the win."
 msgstr "{} 走 {} 让和局溜走：此后残局库判 {} 胜。"
@@ -21838,7 +21838,7 @@ msgid_plural "{} merges"
 msgstr[0] "{} 次合并"
 
 msgid "{} million positions evaluated by Stockfish on Lichess (database.lichess.org, CC0). Kept on your disk with their evaluation, depth and best move, they give an evaluation at once where Lichess has one, without asking the network."
-msgstr "Lichess 上由 Stockfish 评估的 {} 百万个局面（database.lichess.org，CC0）。连同其评估、深度和最佳着法保存在你的磁盘上后，凡是 Lichess 有评估的局面都能立即给出评估，无需联网查询。"
+msgstr "Lichess 上由 Stockfish 评估的 {} 百万个局面（database.lichess.org，CC0）。连同其评估、深度和最佳着法保存在您的磁盘上后，凡是 Lichess 有评估的局面都能立即给出评估，无需联网查询。"
 
 msgid "{} min"
 msgstr "{} 分"
@@ -21947,7 +21947,7 @@ msgstr "共 {} 个新局面，每天最多 {} 个"
 
 msgid "{} new position"
 msgid_plural "{} new positions, the most met in your databases first"
-msgstr[0] "{} 个新局面（按在你的数据库中出现的频率排序）"
+msgstr[0] "{} 个新局面（按在您的数据库中出现的频率排序）"
 
 msgid "{} new version"
 msgid_plural "{} new versions"
@@ -21983,11 +21983,11 @@ msgstr "可用内存 {}，共 {}"
 
 msgid "{} of your latest games has no review."
 msgid_plural "{} of your latest games have no review."
-msgstr[0] "你最近的对局中有 {} 局没有复盘。"
+msgstr[0] "您最近的对局中有 {} 局没有复盘。"
 
 msgid "{} of your latest games is being reviewed."
 msgid_plural "{} of your latest games are being reviewed."
-msgstr[0] "正在复盘你最近的 {} 局对局。"
+msgstr[0] "正在复盘您最近的 {} 局对局。"
 
 msgid "{} of {}"
 msgstr "{} / {}"
@@ -22029,7 +22029,7 @@ msgid "{} on the disk · about 3 GB of memory while it serves"
 msgstr "占用磁盘 {} · 运行时约占 3 GB 内存"
 
 msgid "{} on the disk · your rating {}"
-msgstr "磁盘上有 {} 道 · 你的等级分 {}"
+msgstr "磁盘上有 {} 道 · 您的等级分 {}"
 
 msgid "{} on {}"
 msgstr "{} 在 {}"
@@ -22047,7 +22047,7 @@ msgstr[0] "从棋盘局面得到 {} 个开局，保存在 {}：作为下一场�
 
 msgid "{} opening move, theory in your databases, went by itself."
 msgid_plural "{} opening moves, theory in your databases, went by themselves."
-msgstr[0] "开头的 {} 步理论着法（取自你的数据库）已自动走过。"
+msgstr[0] "开头的 {} 步理论着法（取自您的数据库）已自动走过。"
 
 msgid "{} opening replaced"
 msgid_plural "{} openings replaced"
@@ -22236,7 +22236,7 @@ msgid "{} plays with {}."
 msgstr "{} 使用 {}。"
 
 msgid "{} plays you: the analysis, the tree, the reference games, the tables and the assistant come back with the result."
-msgstr "{} 正在与你对弈：分析、开局树、参考对局、残局库和助手会在对局结束后恢复。"
+msgstr "{} 正在与您对弈：分析、开局树、参考对局、残局库和助手会在对局结束后恢复。"
 
 msgid "{} ply"
 msgid_plural "{} plies"
@@ -22271,7 +22271,7 @@ msgstr[0] "{} 个局面"
 
 msgid "{} position from your tables on the disk"
 msgid_plural "{} positions from your tables on the disk"
-msgstr[0] "{} 个局面来自你磁盘上的残局库"
+msgstr[0] "{} 个局面来自您磁盘上的残局库"
 
 msgid "{} position known from Lichess"
 msgid_plural "{} positions known from Lichess"
@@ -22299,7 +22299,7 @@ msgstr[0] "{} 个待复习局面"
 
 msgid "{} position where it is your move"
 msgid_plural "{} positions where it is your move"
-msgstr[0] "{} 个轮到你走棋的局面"
+msgstr[0] "{} 个轮到您走棋的局面"
 
 msgid "{} position written to {}"
 msgid_plural "{} positions written to {}"
@@ -22336,11 +22336,11 @@ msgstr[0] "这一批还剩 {} 道谜题：全部做完后答案会发送给 Lich
 
 msgid "{} puzzle of this range that you have not seen."
 msgid_plural "{} puzzles of this range that you have not seen."
-msgstr[0] "此区间有 {} 道你没做过的谜题。"
+msgstr[0] "此区间有 {} 道您没做过的谜题。"
 
 msgid "{} puzzle of “{}” in this range that you have not seen."
 msgid_plural "{} puzzles of “{}” in this range that you have not seen."
-msgstr[0] "此区间有 {} 道你没做过的“{}”谜题。"
+msgstr[0] "此区间有 {} 道您没做过的“{}”谜题。"
 
 msgid "{} puzzle, {} right"
 msgid_plural "{} puzzles, {} right"
@@ -22652,7 +22652,7 @@ msgid "{} vs {}"
 msgstr "{} 对 {}"
 
 msgid "{} waits for your turn · Esc takes it back"
-msgstr "{} 等待轮到你时走出 · Esc 撤回"
+msgstr "{} 等待轮到您时走出 · Esc 撤回"
 
 msgid "{} was copied to {}, but it does not run there: {}"
 msgstr "{} 已复制到 {}，但在那里无法运行：{}"
@@ -23083,7 +23083,7 @@ msgid "{}, {} threads, {} of memory."
 msgstr "{}，{} 个线程，{} 内存。"
 
 msgid "{}, {}, {} and your settings."
-msgstr "{}、{}、{} 以及你的设置。"
+msgstr "{}、{}、{} 以及您的设置。"
 
 msgid "{}-man Syzygy for every engine"
 msgstr "每个引擎都有 {} 子 Syzygy"
@@ -23122,7 +23122,7 @@ msgid "{}: accuracy {} · {}"
 msgstr "{}：准确率 {} · {}"
 
 msgid "{}: added to your repertoire"
-msgstr "{}：已加入你的开局体系"
+msgstr "{}：已加入您的开局体系"
 
 msgid "{}: admitted"
 msgstr "{}：可接受"
@@ -23213,7 +23213,7 @@ msgid "{}: one after the other, on the Board page, about {} min."
 msgstr "{}：在棋盘页面上依次进行，约 {} 分钟。"
 
 msgid "{}: one of your moves"
-msgstr "{}：你的着法之一"
+msgstr "{}：您的着法之一"
 
 msgid "{}: only PGN files, FEN and EPD positions can be dropped here."
 msgstr "{}：此处只能拖放 PGN 文件以及 FEN、EPD 局面。"
@@ -23291,10 +23291,10 @@ msgid "{}: won by forfeit against {} (in the points, not in the performance nor 
 msgstr "{}：对 {} 不战而胜（计入积分，不计入表现分和等级分变化）"
 
 msgid "{}: your game left your databases here."
-msgstr "{}：你的对局在此脱离了你的数据库。"
+msgstr "{}：您的对局在此脱离了您的数据库。"
 
 msgid "{}: your move"
-msgstr "{}：你的着法"
+msgstr "{}：您的着法"
 
 msgid "{}: {:.0f} % of the winning chances lost"
 msgstr "{}：失去 {:.0f} % 的胜率"
@@ -23329,7 +23329,7 @@ msgstr "{}：其对局的引擎使用 {}"
 
 msgid "{}: {} game in your databases"
 msgid_plural "{}: {} games in your databases"
-msgstr[0] "{}：你的数据库中有 {} 局"
+msgstr[0] "{}：您的数据库中有 {} 局"
 
 msgid "{}: {} game in {}"
 msgid_plural "{}: {} games in {}"
@@ -23423,7 +23423,7 @@ msgid "· after round {}"
 msgstr "· 第 {} 轮后"
 
 msgid "· around your rating"
-msgstr "· 在你的等级分附近"
+msgstr "· 在您的等级分附近"
 
 msgid "· as Lichess judges them"
 msgstr "· 按 Lichess 的判定"
@@ -23438,7 +23438,7 @@ msgid "· depth {} · already computed by its servers"
 msgstr "· 深度 {} · 其服务器已计算过"
 
 msgid "· downloaded when you ask, never shipped with RookStudio"
-msgstr "· 只在你要求时下载，从不随 RookStudio 一起发布"
+msgstr "· 只在您要求时下载，从不随 RookStudio 一起发布"
 
 msgid "· draws %.1f %%"
 msgstr "· 和棋 %.1f %%"
@@ -23471,10 +23471,10 @@ msgid "· it waits for the network, then resumes by itself"
 msgstr "· 正在等待网络，之后会自动恢复"
 
 msgid "· its middle {} above your rating"
-msgstr "· 中点比你的等级分高 {}"
+msgstr "· 中点比您的等级分高 {}"
 
 msgid "· its middle {} below your rating"
-msgstr "· 中点比你的等级分低 {}"
+msgstr "· 中点比您的等级分低 {}"
 
 msgid "· its model is writing: {} of {} passages…"
 msgstr "· 其模型正在撰写：{} / {} 段…"
@@ -23483,7 +23483,7 @@ msgid "· matched with FIDE's list of {}"
 msgstr "· 已与 {}的 FIDE 名单匹配"
 
 msgid "· never against your own account (Lichess forbids it)"
-msgstr "· 绝不与你自己的账户下（Lichess 禁止这样做）"
+msgstr "· 绝不与您自己的账户下（Lichess 禁止这样做）"
 
 msgid "· no UltraBullet (Lichess)"
 msgstr "· 不下超级子弹棋（Lichess）"
@@ -23507,10 +23507,10 @@ msgid "· pairs [0-2]: %d  %d  %d  %d  %d"
 msgstr "· 对局对 [0-2]：%d  %d  %d  %d  %d"
 
 msgid "· published on {} · {} players, {} rated · {} in your profile"
-msgstr "· 发布于 {} · {} 名棋手，{} 名有等级分 · 在你的配置文件夹中占 {}"
+msgstr "· 发布于 {} · {} 名棋手，{} 名有等级分 · 在您的配置文件夹中占 {}"
 
 msgid "· team:read, asked once to read your teams"
-msgstr "· team:read，只需请求一次，用于读取你的团队"
+msgstr "· team:read，只需请求一次，用于读取您的团队"
 
 msgid "· the bar: the time; the number: the right ones"
 msgstr "· 条形：用时；数字：答对的比例"
@@ -23532,7 +23532,7 @@ msgid "· unrated while you test it, as Lichess asks; tick it afterwards"
 msgstr "· 测试期间不计分（Lichess 的要求）；之后再勾选"
 
 msgid "· waiting for a request from your analysis board"
-msgstr "· 正在等待你的分析棋盘发出请求"
+msgstr "· 正在等待您的分析棋盘发出请求"
 
 msgid "· waiting for challenges"
 msgstr "· 等待挑战"
@@ -23547,17 +23547,17 @@ msgid "· written by the templates, from the same figures"
 msgstr "· 由模板撰写，依据相同的数据"
 
 msgid "· your figures"
-msgstr "· 你的数据"
+msgstr "· 您的数据"
 
 msgid "· your rating {} (RookStudio)"
-msgstr "· 你的等级分 {}（RookStudio）"
+msgstr "· 您的等级分 {}（RookStudio）"
 
 msgid "· {}"
 msgstr "· {}"
 
 msgid "· {} endgame of your reviewed games, of 7 pieces or fewer"
 msgid_plural "· {} endgames of your reviewed games, of 7 pieces or fewer"
-msgstr[0] "· 你已复盘对局中的 {} 个七子及以下残局"
+msgstr[0] "· 您已复盘对局中的 {} 个七子及以下残局"
 
 msgid "· {} game"
 msgid_plural "· {} games"
@@ -23577,7 +23577,7 @@ msgid "· {} of {} games"
 msgstr "· {} / {} 局"
 
 msgid "· {} pieces · Lichess · asked at {}, kept in your profile"
-msgstr "· {} 子 · Lichess · 查询于 {}，保存在你的配置文件夹中"
+msgstr "· {} 子 · Lichess · 查询于 {}，保存在您的配置文件夹中"
 
 msgid "· {} player of this name on FIDE's list: which one?"
 msgid_plural "· {} players of this name on FIDE's list: which one?"
@@ -23808,7 +23808,7 @@ msgid "↑ ↓ the moves · → into the move · ← back · S follow · E exclu
 msgstr "↑ ↓ 选着法 · → 进入着法 · ← 返回 · S 跟进 · E 排除 · F4 把最佳变着放到棋盘 · 空格 暂停"
 
 msgid "−{} under your rating"
-msgstr "低于你的等级分 {}"
+msgstr "低于您的等级分 {}"
 
 msgid "● Connecting again… ({})"
 msgstr "● 正在重新连接…（{}）"

@@ -2116,6 +2116,58 @@ shows the move as the tree's arrow; over a note about the position, its arrows a
 **Notation** tab, *Theory · 3* above the moves says how many notes the position has, and leads to the Tree tab (Alt+3).
 While one of your games is played live on Lichess, the notes are hidden with the tree.
 
+## Analysis projects
+
+An analysis project leaves one or more positions to your engines for hours or days. They grow an analysis tree of
+candidate moves and replies, dig deeper into the lines that matter, and keep everything they find; you browse the tree
+and steer it while it grows. The **Analysis projects** page is in the ready-made view *Analysis* (Ctrl+3 when you add it:
+the Home page offers it once, *Not now* keeps your views as they are), in *Everything*, and in Ctrl+K *Analysis
+projects*.
+
+- **A new project**: *New project…*, or Ctrl+K *Analyse this position in depth* from the Board, opens its sheet in the
+  page. It starts from the position the Board shows, or from positions pasted or read from a file (EPD or FEN, one a
+  line), each then analysed once and kept, without a tree. *Start* (Enter) begins it; Escape goes back.
+- **Presets**: *A quick look* (10 minutes, 8 seconds a position, a narrow tree), *A night* (8 hours, 15 seconds, a
+  medium tree), *A correspondence move* (until you stop it, 20 seconds or 28 plies), or *Custom*. *The tree's shape*
+  holds the rest: the width, the alternatives at most for each side, the time or depth a position, the length of the
+  lines, the thematic moves always tried where they are legal (*Nd5, g4*), the bounds beyond which a line is won or
+  lost and not dug further, and the check of a move that looks better than all, followed six plies at once.
+- **The preferred side**: the side you prepare. The tree then looks for its best move against every sensible answer,
+  far fewer positions for the same confidence. Choosing a repertoire sets it, and puts the repertoire's moves in the
+  tree.
+- **What the tree knows from the start**: your kept analyses, Lichess's evaluations kept offline (where to dig first,
+  never a value; see [Lichess's evaluations, offline](#lichesss-evaluations-offline)), the tablebases (a line that
+  reaches their pieces takes their exact result), and the repertoire's moves.
+- **Engines**: one or several of your library, here or on a machine (see [Machines](#machines)), each in so many
+  copies of so many threads. When two engines judge a position more than 0.25 apart, the position becomes a task.
+- **The cores**: a project shares the cores the tournaments and the Board leave with your other running projects, by
+  its share. A tournament that starts comes first, and the project goes on after.
+
+The page shows the projects on the left, the tree of the one chosen in the middle, its queue on the right.
+
+- **The tree**: the board of the position looked at (the preferred side below), the moves the tree has there with
+  *Minimax* (what the move is worth once the best answers the tree knows are played), *Engine here* (the search of its
+  position alone), the positions of its branch, each engine's view and your marks. Scores are White's. ↑ ↓ choose a
+  move, → or a double click goes into it, ← back; the buttons above the board go back to any move of the line.
+- **Steering**: *Follow* (S) analyses only this move further in its position, *Exclude* (E) no longer analyses it.
+  Moves played on the board join the line; *Analyse these positions* (Enter) sends them to the head of the queue.
+  *An alternative here*, *Play 10 moves from here*, *Infinite analysis here* (until *Finish* in the queue), *Make it a
+  root* (the project's time shared between its roots), and *Mark…* (critical, interesting, good, dubious, with your
+  note).
+- **The queue**: the stage (looking for alternatives, or extending the lines), the tasks as squares (done grey,
+  running blue, asked by you orange, waiting light), a task's position, engine and line on a click, with *Finish*,
+  *Remove* and *See the position*, and the time the stage still needs. Each task done is written to the disk at once:
+  a crash or a power cut loses nothing, and the project goes on where it was.
+- **Export…**: the best line on the Board (F4, a variation of the Board's game when it shows the position), into the
+  project's repertoire, a Polyglot book of the tree's moves (in the profile's `books` folder), an EPD file of its
+  positions with their values.
+
+Every search deep enough is kept, the Board's too (20 plies or more): the Analysis tab says *Already analysed* when a
+position comes back by any move order, with *Insert the line*, and the Tree tab gains a *Yours* column with what each
+move is worth in your kept analyses. They are kept in the profile's `kept-analyses` folder.
+
+Fair play: a project whose tree reaches the position of one of your games in progress on Lichess waits until that game
+ends, its tree hidden meanwhile; while you play a live game, every project waits and none shows its tree.
 ## The Training page
 
 The **Training** page gathers what comes back today, then the exercises by kind. It is in the rail between the

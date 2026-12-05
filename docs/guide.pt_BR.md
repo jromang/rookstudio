@@ -2326,6 +2326,62 @@ de um lance mostra o lance como a seta da árvore; sobre uma nota sobre a posiç
 Na aba **Notação**, *Teoria · 3* acima dos lances diz quantas notas a posição tem, e leva à aba Árvore (Alt+3).
 Enquanto uma das suas partidas é jogada ao vivo no Lichess, as notas ficam ocultas junto com a árvore.
 
+## Projetos de análise
+<!-- en: analysis-projects d57d8b1b -->
+
+Um projeto de análise deixa uma ou mais posições com seus motores por horas ou dias. Eles fazem crescer uma árvore de
+análise de lances candidatos e respostas, aprofundam as linhas que importam e guardam tudo o que encontram; você
+percorre a árvore e a conduz enquanto ela cresce. A página **Projetos de análise** está na visão pronta *Análise*
+(Ctrl+3 quando você a adiciona: o Início a oferece uma vez, *Agora não* mantém suas visões como estão), em *Tudo* e em
+Ctrl+K *Projetos de análise*.
+
+- **Um novo projeto**: *Novo projeto…*, ou Ctrl+K *Analisar esta posição a fundo* a partir do Tabuleiro, abre a folha
+  dele na página. Ele parte da posição que o Tabuleiro mostra, ou de posições coladas ou lidas de um arquivo (EPD ou
+  FEN, uma por linha), cada uma então analisada uma vez e guardada, sem árvore. *Começar* (Enter) o inicia; Esc volta.
+- **Predefinições**: *Uma olhada* (10 minutos, 8 segundos por posição, uma árvore estreita), *Uma noite* (8 horas, 15
+  segundos, uma árvore média), *Um lance por correspondência* (até você parar, 20 segundos ou 28 meios-lances), ou
+  *Personalizado*. *A forma da árvore* contém o resto: a largura, as alternativas no máximo para cada lado, o tempo ou a
+  profundidade por posição, o comprimento das linhas, os lances temáticos sempre tentados onde são legais (*Nd5, g4*),
+  os limites além dos quais uma linha está ganha ou perdida e não é mais aprofundada, e a verificação de um lance que
+  parece melhor que todos, seguido na hora seis meios-lances adiante.
+- **O lado preferido**: o lado que você prepara. A árvore procura então seu melhor lance contra toda resposta sensata,
+  muito menos posições para a mesma confiança. Escolher um repertório o define e coloca os lances do repertório na
+  árvore.
+- **O que a árvore sabe desde o início**: suas análises guardadas, as avaliações do Lichess offline (onde aprofundar
+  primeiro, nunca um valor; veja [Avaliações do Lichess, offline](#avaliações-do-lichess-offline)), as tabelas de finais
+  (uma linha que chega às suas peças toma o resultado exato delas) e os lances do repertório.
+- **Os motores**: um ou mais da sua biblioteca, aqui ou em uma máquina (veja [Máquinas](#máquinas)), cada um em tantas
+  cópias de tantos threads. Quando dois motores avaliam uma posição com mais de 0,25 de diferença, a posição vira uma
+  tarefa.
+- **Os núcleos**: um projeto divide os núcleos que os torneios e o Tabuleiro deixam com seus outros projetos em
+  andamento, conforme sua parte. Um torneio que começa vem primeiro, e o projeto continua depois.
+
+A página mostra os projetos à esquerda, a árvore do escolhido no meio e a fila dele à direita.
+
+- **A árvore**: o tabuleiro da posição vista (o lado preferido embaixo), os lances que a árvore tem ali com *Minimax*
+  (quanto vale o lance depois de jogadas as melhores respostas que a árvore conhece), *Motor aqui* (a busca da posição
+  sozinha), as posições do seu ramo, a opinião de cada motor e suas marcas. As avaliações são do ponto de vista das
+  brancas. ↑ ↓ escolhem um lance, → ou um clique duplo entra nele, ← volta; os botões acima do tabuleiro levam de volta
+  a qualquer lance da linha.
+- **Conduzir**: *Seguir* (S) só analisa esse lance adiante na posição dele, *Excluir* (E) não o analisa mais. Os lances
+  jogados no tabuleiro entram na linha; *Analisar estas posições* (Enter) os manda para o início da fila. *Uma
+  alternativa aqui*, *Jogar 10 lances daqui*, *Análise infinita aqui* (até *Terminar* na fila), *Torná-la uma raiz* (o
+  tempo do projeto dividido entre suas raízes) e *Marcar…* (crítica, interessante, boa, duvidosa, com sua nota).
+- **A fila**: a etapa (procurar alternativas ou prolongar as linhas), as tarefas como quadrados (feitas em cinza, em
+  andamento em azul, pedidas por você em laranja, esperando em claro), a posição, o motor e a linha de uma tarefa com um
+  clique, com *Terminar*, *Remover* e *Ver a posição*, e o tempo que a etapa ainda precisa. Cada tarefa feita é gravada
+  no disco na hora: uma falha ou queda de energia não faz perder nada, e o projeto continua de onde estava.
+- **Exportar…**: a melhor linha no Tabuleiro (F4, como variante da partida do Tabuleiro quando ele mostra a posição), no
+  repertório do projeto, um livro Polyglot dos lances da árvore (na pasta `books` do perfil), um arquivo EPD de suas
+  posições com seus valores.
+
+Toda busca profunda o bastante é guardada, inclusive a do Tabuleiro (20 meios-lances ou mais): a aba Análise diz *Já
+analisada* quando uma posição volta por qualquer ordem de lances, com *Inserir a linha*, e a aba Árvore ganha uma coluna
+*Suas* com quanto vale cada lance nas suas análises guardadas. Elas ficam na pasta `kept-analyses` do perfil.
+
+Jogo limpo: um projeto cuja árvore chega à posição de uma de suas partidas em andamento no Lichess espera essa partida
+terminar, com a árvore oculta enquanto isso; enquanto você joga uma partida ao vivo, todos os projetos esperam e nenhum
+mostra sua árvore.
 ## A página Treino
 <!-- en: the-training-page 843dc935 -->
 

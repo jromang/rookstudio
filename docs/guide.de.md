@@ -2450,6 +2450,67 @@ dem Brett bei ihrem Zug öffnet. Steht die Maus über einer Notiz zu einem Zug, 
 Zügen, wie viele Notizen die Stellung hat, und führt zum Tab Baum (Alt+3). Während eine deiner Partien live auf Lichess
 gespielt wird, sind die Notizen mit dem Baum ausgeblendet.
 
+## Analyseprojekte
+<!-- en: analysis-projects d57d8b1b -->
+
+Ein Analyseprojekt überlässt deinen Engines eine oder mehrere Stellungen für Stunden oder Tage. Sie lassen einen
+Analysebaum aus Kandidatenzügen und Antworten wachsen, vertiefen die Varianten, auf die es ankommt, und behalten alles,
+was sie finden; du durchsuchst den Baum und lenkst ihn, während er wächst. Die Seite **Analyseprojekte** ist in der
+fertigen Ansicht *Analyse* (Strg+3, wenn du sie hinzufügst: die Startseite bietet sie einmal an, *Nicht jetzt* lässt
+deine Ansichten, wie sie sind), in *Alles* und in Strg+K *Analyseprojekte*.
+
+- **Ein neues Projekt**: *Neues Projekt…* oder Strg+K *Diese Stellung gründlich analysieren* vom Brett öffnet sein Blatt
+  auf der Seite. Es beginnt in der Stellung, die das Brett zeigt, oder mit eingefügten oder aus einer Datei gelesenen
+  Stellungen (EPD oder FEN, eine pro Zeile), jede dann einmal analysiert und behalten, ohne Baum. *Starten* (Enter)
+  beginnt es; Esc kehrt zurück.
+- **Voreinstellungen**: *Ein kurzer Blick* (10 Minuten, 8 Sekunden pro Stellung, ein schmaler Baum), *Eine Nacht* (8
+  Stunden, 15 Sekunden, ein mittlerer Baum), *Ein Fernschachzug* (bis du es anhältst, 20 Sekunden oder 28 Halbzüge) oder
+  *Eigene*. *Die Form des Baums* enthält den Rest: die Breite, die höchstens erlaubten Alternativen für jede Seite, Zeit
+  oder Tiefe pro Stellung, die Länge der Varianten, die thematischen Züge, die überall versucht werden, wo sie legal
+  sind (*Nd5, g4*), die Grenzen, jenseits derer eine Variante gewonnen oder verloren ist und nicht weiter vertieft wird,
+  und die Prüfung eines Zuges, der besser als alle aussieht, sofort sechs Halbzüge weiter verfolgt.
+- **Die bevorzugte Seite**: die Seite, die du vorbereitest. Der Baum sucht dann ihren besten Zug gegen jede sinnvolle
+  Antwort, weit weniger Stellungen für dieselbe Sicherheit. Die Wahl eines Repertoires setzt sie und bringt die Züge des
+  Repertoires in den Baum.
+- **Was der Baum von Anfang an weiß**: deine gespeicherten Analysen, die Bewertungen von Lichess offline (wo zuerst zu
+  graben ist, nie ein Wert; siehe [Die Bewertungen von Lichess, offline](#die-bewertungen-von-lichess-offline)), die
+  Endspieldatenbanken (eine Variante, die ihre Steinzahl erreicht, übernimmt ihr exaktes Ergebnis) und die Züge des
+  Repertoires.
+- **Engines**: eine oder mehrere deiner Bibliothek, hier oder auf einer Maschine (siehe [Maschinen](#maschinen)), jede
+  in so vielen Kopien mit so vielen Threads. Wenn zwei Engines eine Stellung um mehr als 0,25 verschieden bewerten, wird
+  die Stellung zur Aufgabe.
+- **Die Kerne**: Ein Projekt teilt die Kerne, die Turniere und das Brett übrig lassen, mit deinen anderen laufenden
+  Projekten, nach seinem Anteil. Ein beginnendes Turnier hat Vorrang, und das Projekt geht danach weiter.
+
+Die Seite zeigt links die Projekte, in der Mitte den Baum des gewählten, rechts seine Warteschlange.
+
+- **Der Baum**: das Brett der betrachteten Stellung (die bevorzugte Seite unten), die Züge, die der Baum dort hat, mit
+  *Minimax* (was der Zug wert ist, wenn die besten Antworten gespielt werden, die der Baum kennt), *Engine hier* (die
+  Suche seiner Stellung allein), den Stellungen seines Zweigs, der Sicht jeder Engine und deinen Markierungen.
+  Bewertungen aus Sicht von Weiß. ↑ ↓ wählen einen Zug, → oder ein Doppelklick geht hinein, ← zurück; die Knöpfe über
+  dem Brett führen zu jedem Zug der Variante zurück.
+- **Lenken**: *Folgen* (S) analysiert in seiner Stellung nur noch diesen Zug weiter, *Ausschließen* (E) analysiert ihn
+  nicht mehr. Auf dem Brett gespielte Züge schließen sich der Variante an; *Diese Stellungen analysieren* (Enter)
+  schickt sie an die Spitze der Warteschlange. *Eine Alternative hier*, *Von hier 10 Züge spielen*, *Endlosanalyse hier*
+  (bis *Beenden* in der Warteschlange), *Zur Wurzel machen* (die Zeit des Projekts auf seine Wurzeln verteilt) und
+  *Markieren…* (kritisch, interessant, gut, zweifelhaft, mit deiner Notiz).
+- **Die Warteschlange**: die Stufe (Alternativen suchen oder Varianten verlängern), die Aufgaben als Quadrate (erledigt
+  grau, laufend blau, von dir angefragt orange, wartend hell), Stellung, Engine und Variante einer Aufgabe auf einen
+  Klick, mit *Beenden*, *Entfernen* und *Stellung ansehen*, und die Zeit, die die Stufe noch braucht. Jede erledigte
+  Aufgabe wird sofort auf die Festplatte geschrieben: Ein Absturz oder Stromausfall verliert nichts, und das Projekt
+  macht dort weiter, wo es war.
+- **Exportieren…**: die beste Variante aufs Brett (F4, als Abspiel der Partie des Bretts, wenn es die Stellung zeigt),
+  ins Repertoire des Projekts, ein Polyglot-Buch der Züge des Baums (im Ordner `books` des Profils), eine EPD-Datei
+  seiner Stellungen mit ihren Werten.
+
+Jede ausreichend tiefe Suche wird behalten, auch die des Bretts (20 Halbzüge oder mehr): Der Reiter Analyse sagt *Schon
+analysiert*, wenn eine Stellung in beliebiger Zugfolge wiederkehrt, mit *Variante einfügen*, und der Reiter Baum erhält
+eine Spalte *Deine* mit dem Wert jedes Zuges in deinen gespeicherten Analysen. Sie liegen im Ordner `kept-analyses` des
+Profils.
+
+Fairplay: Ein Projekt, dessen Baum die Stellung einer deiner laufenden Partien auf Lichess erreicht, wartet bis zum Ende
+dieser Partie, sein Baum bis dahin ausgeblendet; während du eine Live-Partie spielst, warten alle Projekte und keines
+zeigt seinen Baum.
 ## Die Seite Training
 <!-- en: the-training-page 843dc935 -->
 

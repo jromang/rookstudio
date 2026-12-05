@@ -448,6 +448,8 @@ const char* glyph(Icon icon) {
             return "\uE0CC";  // file-text
         case Icon::Table:
             return "\uE17D";  // table
+        case Icon::Tree:
+            return "\uE125";  // network
     }
     return "";
 }
@@ -541,6 +543,7 @@ Icon viewIcon(std::string_view name) {
     if (name == "chart") return Icon::Chart;
     if (name == "board") return Icon::Board;
     if (name == "rook") return Icon::Rook;
+    if (name == "tree") return Icon::Tree;
     return Icon::Flask;
 }
 

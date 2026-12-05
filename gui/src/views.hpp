@@ -23,6 +23,7 @@ enum class PageId {
     Board,
     Databases,
     Openings,
+    Analysis,  // analysis projects, #200
     Training,  // #80
     Lichess,
     Play,
@@ -65,6 +66,8 @@ struct View {
 // The three views offered at the first start (mockup M6, board 4): Tests (the Engines space's pages, its Board),
 // Study (the Chess space's) and Everything; their names in the language of the interface.
 [[nodiscard]] std::vector<View> proposed();
+// The ready-made view of the analysis projects (#200): offered once on the Home page to a profile with room for it.
+[[nodiscard]] View analysisView();
 
 // What a profile of before the views becomes: its two spaces as Tests and Study.
 [[nodiscard]] std::vector<View> fromSpaces();

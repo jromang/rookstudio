@@ -659,6 +659,42 @@ class Openings {
     virtual void showOpeningsPage()                                                  = 0;
 };
 
+// Lichess's evaluations kept offline (#58), for the analysis projects' choice of where to dig (#200): a function a
+// thread of theirs may call, which holds the files while it lasts; the expected score of the position's side to move,
+// none when the position is not kept (or nothing is). Empty when nothing is kept.
+class OfflineScores {
+   public:
+    virtual ~OfflineScores() = default;
+
+    [[nodiscard]] virtual std::function<std::optional<double>(const chess::Board&)> offlineScores() const = 0;
+};
+
+// What the analysis projects read of the program beside its pages (#200): the Syzygy tables of the disk (their folders,
+// the most pieces they cover, whether a tournament of this process holds them: DiskTables's), and the positions of the
+// user's games in progress on Lichess, as FENs (fair play: a project whose tree reaches one waits).
+class ProjectsHost {
+   public:
+    virtual ~ProjectsHost() = default;
+
+    [[nodiscard]] virtual std::string diskTablesPaths()                    = 0;
+    [[nodiscard]] virtual int diskTablesPieces()                           = 0;
+    [[nodiscard]] virtual bool diskTablesLocked() const                    = 0;
+    [[nodiscard]] virtual std::vector<std::string> gamesInProgress() const = 0;
+};
+
+// A line written on the Board (#200, an analysis project's best line): from the position after `moves` played from
+// `start_fen` (empty: the standard start), the moves of `line`; as a variation of the Board's game when the Board shows
+// that position (Ctrl+Z takes it away), else in a game of its own opened there, `title` its name.
+class BoardLines {
+   public:
+    virtual ~BoardLines() = default;
+
+    virtual void lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
+                             const std::vector<chess::Move>& line, const std::string& title) = 0;
+    // The analysis projects' page shown, in a view that holds it.
+    virtual void toAnalysisPage() = 0;
+};
+
 // The user's correspondence games in progress on Lichess (#48), whose positions a training does not ask while they last
 // (the repertoire would tell their next move): whether the user has games in progress there; the first ply of `line`
 // (a game of standard chess, all of its moves) whose position is a correspondence game's now, -1 when none.
@@ -861,6 +897,19 @@ class TrainingPageContext : public virtual context::Program,
                             public virtual context::TrainingPlace {};
 
 // What App answers: every module's context, each facet once.
+// What the analysis projects ask of the program (analysis_projects_page.hpp, #200).
+class AnalysisProjectsContext : public virtual context::Program,
+                                public virtual context::Pieces,
+                                public virtual context::Engines,
+                                public virtual context::Openings,
+                                public virtual context::BoardGame,
+                                public virtual context::BoardLines,
+                                public virtual context::OfflineScores,
+                                public virtual context::ProjectsHost,
+                                public virtual context::ExerciseFiles,
+                                public virtual context::FairPlay,
+                                public virtual context::Palette {};
+
 class AppContext : public TvContext,
                    public ArenasContext,
                    public BotContext,
@@ -871,6 +920,7 @@ class AppContext : public TvContext,
                    public EndgamesContext,
                    public VisionContext,
                    public RepertoireTrainingContext,
-                   public TrainingPageContext {};
+                   public TrainingPageContext,
+                   public AnalysisProjectsContext {};
 
 }  // namespace fcg

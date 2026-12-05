@@ -12,6 +12,7 @@
 #include <study/game_tree.hpp>
 #include <study/linked.hpp>
 
+#include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_service.hpp"
 #include "board_view.hpp"
@@ -66,6 +67,7 @@ void App::drawChessHome() {
     // The Training page offered once to a view made before it (#80); then the Play page (#83).
     training_->drawOffer();
     drawPlayOffer();
+    drawAnalysisOffer();  // the ready-made view of the analysis projects (#200)
     // The arena or the Swiss the user is in from here, first (R3, #95).
     arenas_->drawHome();
 
@@ -275,8 +277,9 @@ void App::drawChessHome() {
         (online_game_ && !online_game_->ended && !online_game_->state.over()) || !online_incoming_.empty();
     const bool bot            = bot_->running();     // the Lichess bot online, its game (#85)
     const bool engine_offered = !services_.empty();  // an engine of the user's serving lichess.org (#96)
+    const bool projects       = analysis_projects_->running();  // an analysis project running (#200)
     if (b.reviewing() || b.analysing || importing || !assistant.empty() || training || online || bot ||
-        engine_offered) {
+        engine_offered || projects) {
         ImGui::Dummy(ImVec2(0, px(6)));
         ui::beginCard("chess_running");
         ImGui::TextUnformatted(TR("In progress"));
@@ -284,6 +287,7 @@ void App::drawChessHome() {
         if (bot) bot_->drawRunning(true);
         if (engine_offered) drawLichessEngineRunning(true);
         if (training) training_->drawHome();
+        if (projects) analysis_projects_->drawHome();
         for (const auto& task : b.review_tasks) {
             const auto& done  = task.state.done;
             const auto count  = std::count(done.begin(), done.end(), true);

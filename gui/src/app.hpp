@@ -139,6 +139,7 @@ class LichessBotPage;
 class LichessTvPage;
 class MistakesPage;
 class PuzzlesPage;
+class AnalysisProjectsPage;
 class CollectionsPage;
 class RepertoireTrainingPage;
 class TrainingPage;
@@ -311,6 +312,7 @@ class App {
         Lichess,
         Training,  // #80
         Play,      // #83
+        Analysis,  // analysis projects, #200
         Count      // none: the sheet of the views is shown in place of the page
     };
     enum class Tab { Overview, Standings, Bracket, Schedule, Live, Games, Openings, Broadcast };
@@ -925,6 +927,7 @@ class App {
     // training, the endgames' mates through context::Puzzles.
     std::unique_ptr<PuzzlesPage> puzzles_;
     std::unique_ptr<CollectionsPage> collections_;  // its collections are the puzzles' (#128): gone first
+    std::unique_ptr<AnalysisProjectsPage> analysis_projects_;  // #200
 
     // Your mistakes as exercises and guessing the moves (#81, mockup M12, board 2), each a module of its own
     // (mistakes_page.hpp, guess_page.hpp, #107), made by initChessModules(): the exercises the user's reviewed games
@@ -1027,6 +1030,7 @@ class App {
     std::unique_ptr<EngineGame> engine_game_;
     std::string play_error_;  // why the last game could not start
     int play_offer_ = -1;     // the Play page offered to a view made before it: -1 not known yet, 0 to offer, 1 done
+    int analysis_offer_ = -1;     // the same, for the analysis projects' view (#200)
     void drawPlay();
     void drawPlayEngine();
     void drawPlayOpponent(PlaySettings& s, bool& changed);
@@ -1071,6 +1075,10 @@ class App {
     [[nodiscard]] bool playOffered() const;
     void answerPlayOffer(bool add);
     void drawPlayOffer();
+    // The ready-made view of the analysis projects offered once (#200): added as a view of its own when there is room
+    // for one, else its page added to the view shown.
+    void drawAnalysisOffer();
+    void answerAnalysisOffer(bool add);
 
     // Playing on Lichess (#84, mockup M12, board 5; lichess_board.hpp, view_play_lichess.cpp), through Lichess's Board
     // API once the token may play (board:play, asked at the first use): the Play page's "On Lichess" part (a seek in
@@ -1423,6 +1431,13 @@ class App {
     // Opens `game` on the Board page after `ply` moves, the page and tab shown kept to go back to; `analyse` starts
     // the analysis. `title` says what the game is.
     void openOnBoard(ReplayGame game, int ply, bool chess960, std::string title, bool analyse);
+    // A line written on the Board (#200): a variation of its game when it shows the position after `moves` from
+    // `start_fen`, else a game of its own opened there.
+    void lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
+                     const std::vector<chess::Move>& line, const std::string& title);
+    // The Analysis tab's line for the position shown when the analyses kept know it (#200): its best move, value,
+    // depth and age, its line written as a variation on a click.
+    void drawBoardKept();
     void openPositionOnBoard(const std::string& fen, bool chess960, std::string title, bool analyse);
     void setBoardAnalysis(bool on);
     void setBoardThreat(bool on);  // X: the opponent's best move were it to move again

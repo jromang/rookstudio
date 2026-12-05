@@ -12,6 +12,7 @@
 
 #include <tour/legacy.hpp>
 
+#include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "console.hpp"
 #include "cores.hpp"
@@ -279,6 +280,9 @@ void App::drawShell() {
             break;
         case Page::Play:
             drawPlay();
+            break;
+        case Page::Analysis:
+            analysis_projects_->draw();
             break;
         case Page::Count:
             break;

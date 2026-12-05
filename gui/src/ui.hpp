@@ -148,7 +148,8 @@ enum class Icon {
     Film,         // an animated GIF
     Printer,      // printed: a PDF
     FileText,     // a text file: PGN
-    Table         // a crosstable
+    Table,        // a crosstable
+    Tree          // an analysis project's tree (#200)
 };
 
 // The icon of a view, by the name views.hpp gives it ("flask", "cap"…).

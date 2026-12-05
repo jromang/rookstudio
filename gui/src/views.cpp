@@ -11,15 +11,15 @@ namespace fcg::views {
 
 namespace {
 
-constexpr std::array<PageId, 14> ALL = {PageId::Home,     PageId::Tournaments, PageId::Board,   PageId::Databases,
-                                        PageId::Openings, PageId::Training,    PageId::Lichess, PageId::Play,
-                                        PageId::Engines,  PageId::Books,       PageId::Suites,  PageId::Ratings,
-                                        PageId::Log,      PageId::Settings};
-constexpr std::array<std::string_view, 14> IDS   = {"home",     "tournaments", "board", "databases", "openings",
-                                                    "training", "lichess",     "play",  "engines",   "books",
-                                                    "suites",   "ratings",     "log",   "settings"};
-constexpr std::array<std::string_view, 12> ICONS = {"flask", "cap",   "layers", "trophy", "crown", "swords",
-                                                    "book",  "globe", "cpu",    "chart",  "board", "rook"};
+constexpr std::array<PageId, 15> ALL = {PageId::Home,     PageId::Tournaments, PageId::Board,    PageId::Databases,
+                                        PageId::Openings, PageId::Analysis,    PageId::Training, PageId::Lichess,
+                                        PageId::Play,     PageId::Engines,     PageId::Books,    PageId::Suites,
+                                        PageId::Ratings,  PageId::Log,         PageId::Settings};
+constexpr std::array<std::string_view, 15> IDS   = {"home",     "tournaments", "board",   "databases", "openings",
+                                                    "analysis", "training",    "lichess", "play",      "engines",
+                                                    "books",    "suites",      "ratings", "log",       "settings"};
+constexpr std::array<std::string_view, 13> ICONS = {"flask", "cap", "layers", "trophy", "crown", "swords", "book",
+                                                    "globe", "cpu", "chart",  "board",  "rook",  "tree"};
 constexpr std::array<Colour, 6> COLOURS          = {{
     {IM_COL32(47, 111, 222, 255), IM_COL32(31, 85, 181, 255), IM_COL32(227, 236, 251, 255)},   // blue
     {IM_COL32(26, 127, 75, 255), IM_COL32(20, 107, 62, 255), IM_COL32(224, 241, 231, 255)},    // green
@@ -78,10 +78,19 @@ std::vector<View> proposed() {
     out.push_back({TR("Everything"),
                    "layers",
                    2,
-                   {P::Home, P::Tournaments, P::Board, P::Databases, P::Openings, P::Training, P::Play, P::Lichess,
-                    P::Engines, P::Books, P::Suites, P::Ratings, P::Log, P::Settings},
+                   {P::Home, P::Tournaments, P::Board, P::Databases, P::Openings, P::Analysis, P::Training, P::Play,
+                    P::Lichess, P::Engines, P::Books, P::Suites, P::Ratings, P::Log, P::Settings},
                    true});
     return out;
+}
+
+View analysisView() {
+    using P = PageId;
+    return {TR("Analysis"),
+            "tree",
+            3,
+            {P::Home, P::Board, P::Databases, P::Openings, P::Analysis, P::Engines, P::Settings},
+            true};
 }
 
 std::vector<View> fromSpaces() {

@@ -9,6 +9,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "board_text.hpp"
 #include "board_tournament.hpp"
@@ -104,6 +105,8 @@ const char* App::guideSection() const {
             return trainingGuideTopic();  // the part shown's (#80, the Training page's module, #107)
         case Page::Play:
             return PlayEngine;
+        case Page::Analysis:
+            return analysis_projects_->guideTopic();
         case Page::Count:  // the views' sheet
             return Views;
         case Page::Suites:

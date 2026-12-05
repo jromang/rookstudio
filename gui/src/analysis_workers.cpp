@@ -313,9 +313,11 @@ void EngineWorkers::run(Worker& w) {
                 halt();
             } else if (managed && !task.infinite) {
                 if (task.depth > 0 && reached >= task.depth) halt();
+                // Once the time is out, the depth begun is finished; an engine that goes no deeper (a mate found,
+                // a depth it does not pass) is stopped after as long again.
                 if (elapsed >= task.seconds) {
                     if (at_time < 0) at_time = reached;
-                    if (reached > at_time) halt();
+                    if (reached > at_time || elapsed >= 2.0 * std::max(1, task.seconds)) halt();
                 }
                 if (elapsed >= std::max(task.seconds, task.max_seconds)) halt();
             }

@@ -12,6 +12,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_service.hpp"
 #include "i18n.hpp"
@@ -263,6 +264,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     // game, a random game; the endgames: each of the catalogue, the missed ones, those of the user's games, the tables'
     // download, the mates; board vision: the coordinates, blindfold, a line read in one's head).
     training_->addCommands(add, where(Page::Training));
+    analysis_projects_->addCommands(add, where(Page::Analysis));
     add("Lichess", where(Page::Lichess), page(Page::Lichess));
     // The practical moves against a human of a level (#94), in the Analysis tab.
     add(board_.settings.practical ? TR("Practical moves: off") : TR("Practical moves against a human of a level"),

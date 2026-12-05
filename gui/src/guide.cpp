@@ -142,6 +142,7 @@ const std::vector<const char*>& allTopics() {
                                               Puzzles,
                                               PuzzlesOnline,
                                               YourPuzzles,
+                                              AnalysisProjects,
                                               Mistakes,
                                               GuessMoves,
                                               Endgames,

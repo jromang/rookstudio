@@ -19,6 +19,7 @@
 #include <study/scan_board.hpp>
 #include <tour/files.hpp>
 
+#include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "board_session.hpp"
 #include "board_text.hpp"
@@ -572,6 +573,7 @@ void App::drawChessTabs() {
             break;
         case 1: {
             drawBoardOnline();  // Lichess's tables and cloud, when the user has chosen them (M4, board 5)
+            drawBoardKept();    // the position analysed before, by any move order (#200)
             drawSideBySide();   // up to four engines side by side (#78, M11 board 3)
             drawPractical();    // the practical moves against a human of a level (#94)
             const float graph = boardGraphHeight();
@@ -1004,8 +1006,10 @@ void App::drawBoardTree() {
     // moves.
     const auto& theory_here = boardTheory();
     const bool theory_col   = theory().anyNotes();
-    constexpr auto flags    = ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit;
-    const int columns       = (tree_book_ ? 3 : 9) + (evals ? 1 : 0) + (theory_col ? 1 : 0);
+    // The analyses kept (#200): what each move is worth as the projects and the Board's analyses found it.
+    const bool kept_col  = !b.chess960 && !aidsLocked() && analysis_projects_->knows(here);
+    constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit;
+    const int columns    = (tree_book_ ? 3 : 9) + (evals ? 1 : 0) + (kept_col ? 1 : 0) + (theory_col ? 1 : 0);
     // Room under the table for the star's Undo and the line of keys.
     const float games_h = online && !tree_games_.empty()
                               ? ImGui::GetTextLineHeightWithSpacing() * static_cast<float>(tree_games_.size() + 2)
@@ -1026,6 +1030,7 @@ void App::drawBoardTree() {
         ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFrameHeight());
         ImGui::TableSetupColumn(TR("Move"));
         if (evals) ImGui::TableSetupColumn(TR("Eval."));
+        if (kept_col) ImGui::TableSetupColumn(TR("Yours"));
         if (tree_book_) {
             ImGui::TableSetupColumn(TR("Weight"), ImGuiTableColumnFlags_WidthStretch);
         } else {
@@ -1091,7 +1096,19 @@ void App::drawBoardTree() {
                                                     .c_str());
                 }
             }
-            ImGui::TableSetColumnIndex(evals ? 3 : 2);
+            if (kept_col) {
+                ImGui::TableSetColumnIndex(evals ? 3 : 2);
+                if (const auto cp = analysis_projects_->keptMove(here, row.move)) {
+                    const int white = here.sideToMove() == chess::Color::WHITE ? *cp : -*cp;
+                    ImGui::TextUnformatted(fmt::format("{:+.2f}", white / 100.0).c_str());
+                    if (ImGui::IsItemHovered())
+                        ImGui::SetTooltip("%s", trf("What {} is worth in your kept analyses (the projects' and the "
+                                                    "Board's). Scores are White's.",
+                                                    row.san)
+                                                    .c_str());
+                }
+            }
+            ImGui::TableSetColumnIndex(2 + (evals ? 1 : 0) + (kept_col ? 1 : 0));
             if (tree_book_) {
                 ImGui::ProgressBar(static_cast<float>(row.games) / 1000.0f, ImVec2(-1, 0),
                                    fmt::format("{} %", std::lround(row.games / 10.0)).c_str());

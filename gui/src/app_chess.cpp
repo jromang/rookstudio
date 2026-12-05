@@ -8,6 +8,7 @@
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <ctime>
 #include <fstream>
 #include <future>
 #include <iterator>
@@ -19,12 +20,14 @@
 #include <SDL3/SDL.h>
 #include <imgui.h>
 
+#include <study/analysis_store.hpp>
 #include <study/evals_index.hpp>
 #include <study/game_tree.hpp>
 #include <study/import.hpp>
 #include <study/patterns.hpp>
 #include <tour/files.hpp>
 
+#include "analysis_projects_page.hpp"
 #include "app_context.hpp"
 #include "assistant_service.hpp"
 #include "board_session.hpp"
@@ -44,6 +47,7 @@
 #include "lichess_months.hpp"
 #include "lichess_tv_page.hpp"
 #include "mistakes_page.hpp"
+#include "offline_evals.hpp"
 #include "puzzles_page.hpp"
 #include "repertoire_training_page.hpp"
 #include "review_bridge.hpp"
@@ -52,6 +56,7 @@
 #include "training_page.hpp"
 #include "twic.hpp"
 #include "vision_page.hpp"
+#include "widgets.hpp"
 
 namespace fcg {
 
@@ -599,6 +604,32 @@ class App::ModulesContext final : public AppContext {
     void openGameOnBoard(ReplayGame game, int ply, std::string title) override {
         app_.openOnBoard(std::move(game), ply, false, std::move(title), false);
     }
+    std::function<std::optional<double>(const chess::Board&)> offlineScores() const override {
+        if (!app_.offline_evals_) return {};
+        auto lookup = app_.offline_evals_->lookup();
+        if (!lookup) return {};
+        return [lookup = std::move(lookup)](const chess::Board& board) -> std::optional<double> {
+            const auto e = findEval(*lookup, board);
+            if (!e) return std::nullopt;
+            const bool white = board.sideToMove() == chess::Color::WHITE;
+            if (e->mate != 0) return (e->mate > 0) == white ? 1.0 : 0.0;
+            return study::scoreOfCp(white ? e->cp : -e->cp);
+        };
+    }
+    void lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
+                     const std::vector<chess::Move>& line, const std::string& title) override {
+        app_.lineOnBoard(start_fen, moves, line, title);
+    }
+    std::vector<std::string> gamesInProgress() const override {
+        std::vector<std::string> out;
+        for (const auto& g : app_.lichess_playing_)
+            if (!g.fen.empty()) out.push_back(g.fen);
+        return out;
+    }
+    void toAnalysisPage() override {
+        app_.page_ = Page::Analysis;
+        app_.followPage();
+    }
 
     // The Board's own game.
     context::ShownGame shownGame() const override {
@@ -747,11 +778,86 @@ void App::initChessModules() {
     endgames_        = std::make_unique<EndgamesPage>(*modules_context_);
     vision_          = std::make_unique<VisionPage>(*modules_context_);
     rep_training_    = std::make_unique<RepertoireTrainingPage>(*modules_context_);
+    analysis_projects_ = std::make_unique<AnalysisProjectsPage>(*modules_context_);
     // The Training page and the kinds of training that plug into it, in the order the Board asks them which holds it.
     training_ = std::make_unique<TrainingPage>(
         *modules_context_,
         std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), collections_.get(), mistakes_.get(),
                                    guessing_.get(), endgames_.get(), vision_.get()});
+}
+
+void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
+                      const std::vector<chess::Move>& line, const std::string& title) {
+    if (line.empty()) return;
+    chess::Board want = start_fen.empty() ? chess::Board() : chess::Board(start_fen);
+    for (const auto& m : moves) want.makeMove<true>(m);
+    auto& b                  = board_;
+    const chess::Board shown = boardAt(b.game, b.chess960, b.ply);
+    const bool session =
+        rep_training_->onBoard() || puzzles_->onBoard() || mistakes_->onBoard() || guessing_->onBoard();
+    const bool same = shown.getFen(false) == want.getFen(false) && !session;
+    if (same && page_ == Page::Board) {
+        auto before = boardSnapshot();
+        int at_line = b.line, at = b.ply;
+        for (const auto& move : line) std::tie(at_line, at) = playInTree(b.tree, b.chess960, at_line, at, move);
+        boardChanged(std::move(before));
+        b.game = lineOf(b.tree, at_line);
+        showBoardLine(at_line, b.ply + 1);
+        boardToast(TR("The project's best line, a variation · Ctrl+Z takes it away"));
+        return;
+    }
+    ReplayGame game;
+    game.start_fen     = start_fen;
+    chess::Board board = start_fen.empty() ? chess::Board() : chess::Board(start_fen);
+    const auto add     = [&](chess::Move m) {
+        ReplayMove r;
+        r.move  = m;
+        r.san   = chess::uci::moveToSan(board, m);
+        r.mover = board.sideToMove();
+        board.makeMove<true>(m);
+        game.moves.push_back(std::move(r));
+    };
+    for (const auto& m : moves) add(m);
+    for (const auto& m : line) add(m);
+    openOnBoard(std::move(game), static_cast<int>(moves.size()), false, title, false);
+}
+
+void App::drawBoardKept() {
+    if (aidsLocked() || board_.chess960 || engineGameHidesAids() || trainingHidesAids()) return;
+    const auto& b    = board_;
+    const auto board = boardAt(b.game, b.chess960, b.ply);
+    const auto kept  = analysis_projects_->kept(board);
+    if (!kept || kept->line.empty()) return;
+    const bool white = board.sideToMove() == chess::Color::WHITE;
+    const int cp     = white ? kept->cp : -kept->cp;
+    const int mate   = white ? kept->mate : -kept->mate;
+    const auto value = mate ? fmt::format("#{}", mate) : fmt::format("{:+.2f}", cp / 100.0);
+    const auto days  = std::max<int64_t>(0, (std::time(nullptr) - kept->at) / 86400);
+    const auto when  = days == 0 ? std::string(TR("today")) : trn("{} day ago", "{} days ago", days, days);
+    ui::inlineIcon(ui::Icon::Tree, ui::ACCENT);
+    ImGui::SameLine();
+    ImGui::TextUnformatted(trf("Already analysed: {} {} · depth {} · {}", ui::numbered(board, kept->line.front()),
+                               value, kept->depth, when)
+                               .c_str());
+    if (ImGui::IsItemHovered()) {
+        std::string line;
+        auto walk = board;
+        for (const auto& m : kept->line) {
+            if (!line.empty()) line += ' ';
+            line += ui::numbered(walk, m);
+            walk.makeMove(m);
+        }
+        ImGui::SetTooltip("%s", trf("{}, by {}, kept: found again by any move order. {}", line, kept->engine,
+                                    TR("Scores are White's."))
+                                    .c_str());
+    }
+    ImGui::SameLine();
+    if (ImGui::SmallButton(TR("Insert the line"))) {
+        std::vector<chess::Move> moves;
+        for (int i = 0; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
+            moves.push_back(b.game.moves[static_cast<std::size_t>(i)].move);
+        lineOnBoard(b.game.start_fen, moves, kept->line, b.title);
+    }
 }
 
 // The Training page's hooks in fastchess-gui's pages (#80), which do not include its module's header.
@@ -877,6 +983,7 @@ void App::pollChess() {
     pollEnginePicker();
     pollEngineVersions();  // an engine's old versions deleted once the tournaments that play them are over (#65)
     pollQuestions();       // the answers, the assistant's download, its model unloaded when unused
+    analysis_projects_->poll();  // the analysis projects: their cores, the games in progress they keep away from (#200)
 }
 
 bool App::applyChessFocusWord(const std::string& w) {
@@ -1064,6 +1171,7 @@ bool App::applyChessFocusWord(const std::string& w) {
     // database, the user's mistakes, guessing the moves, the endgames, board vision): their modules' (#76, #80–#82,
     // #107).
     training_->addFocusWords(words, w);
+    analysis_projects_->addFocusWords(words, w);
     words.on({"board-analysis*"}, [&] {
         // The study Board's Analysis tab (#78); board-analysis=FILE[@PLY]: FILE on the board (at that ply once
         // read), analysed; board-analysis-menu[=FILE[@PLY]]: its "+ An engine" open too.

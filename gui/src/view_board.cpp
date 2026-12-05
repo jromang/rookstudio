@@ -21,6 +21,7 @@
 #include <study/scid.hpp>
 #include <tour/chess_text.hpp>
 
+#include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_notes.hpp"
 #include "board_text.hpp"
@@ -462,6 +463,15 @@ void App::pollBoard() {
         if (search) b.side_new_game = false;
     }
     if (!shown) return;
+    // The analyses deep enough kept for the analysis projects and the Tree (#200), outside fair play's locks.
+    if (chessBoard() && !aidsLocked() && !b.chess960) {
+        const auto here = boardAt(b.game, b.chess960, b.ply);
+        if (b.analyser->position() == position && !b.analyser->lines().empty())
+            analysis_projects_->keep(here, b.analyser->engine(), b.analyser->lines().front());
+        for (const auto& a : b.side)
+            if (a && a->position() == position && !a->lines().empty())
+                analysis_projects_->keep(here, a->engine(), a->lines().front());
+    }
     if (chessBoard()) keepSideTrails(position);
     // A position of the game analysed in passes, searched for longer than its pass did: its value offered.
     const auto& a               = *b.analyser;

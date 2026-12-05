@@ -1693,4 +1693,63 @@ void App::drawPlayOffer() {
     ImGui::Dummy(ImVec2(0, px(6)));
 }
 
+void App::answerAnalysisOffer(bool add) {
+    if (add && !views_.empty()) {
+        if (static_cast<int>(views_.size()) < views::MAX_VIEWS) {
+            views_.push_back(views::analysisView());
+            view_ = static_cast<int>(views_.size()) - 1;
+        } else {
+            auto& pages = views_[static_cast<std::size_t>(view_)].pages;
+            auto at     = std::find(pages.begin(), pages.end(), views::PageId::Openings);
+            if (at != pages.end())
+                ++at;
+            else
+                at = std::find(pages.begin(), pages.end(), views::PageId::Settings);
+            pages.insert(at, views::PageId::Analysis);
+            views::tidy(views_[static_cast<std::size_t>(view_)]);
+        }
+        saveViews();
+    }
+    auto offered = storage_.pagesOffered();
+    if (std::find(offered.begin(), offered.end(), "analysis") == offered.end()) offered.emplace_back("analysis");
+    if (!options_.scripted) storage_.setPagesOffered(offered);
+    analysis_offer_ = 1;
+}
+
+void App::drawAnalysisOffer() {
+    if (analysis_offer_ < 0) {
+        bool held = false;
+        for (const auto& v : views_) held = held || v.holds(views::PageId::Analysis);
+        const auto offered = storage_.pagesOffered();
+        analysis_offer_    = held || std::find(offered.begin(), offered.end(), "analysis") != offered.end() ? 1 : 0;
+    }
+    if (analysis_offer_ != 0 || views_.empty()) return;
+    // One offer at a time.
+    if ((training_->offerPending() && !view().holds(views::PageId::Training)) ||
+        (play_offer_ == 0 && !view().holds(views::PageId::Play)))
+        return;
+    const bool room = static_cast<int>(views_.size()) < views::MAX_VIEWS;
+    beginTinted("##analysis_offer", ui::ACCENT);
+    ImGui::PushTextWrapPos();
+    ui::inlineIcon(ui::Icon::Tree, ImGui::GetColorU32(ImGuiCol_Text));
+    ImGui::SameLine();
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.05f);
+    ImGui::TextUnformatted(TR("New: analysis projects"));
+    ImGui::PopFont();
+    wrapped(
+        TR("Leave a position to your engines for hours or days: its analysis tree grows by itself, you steer it, and "
+           "everything they find is kept. Your views do not change unless you say so."),
+        true);
+    const auto add =
+        room ? trf("Add the view “{}” (Ctrl+{})", TR("Analysis"), views_.size() + 1) : trf("Add it to {}", view().name);
+    if (primaryButton(add.c_str())) answerAnalysisOffer(true);
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Not now##analysis_offer"))) answerAnalysisOffer(false);
+    ImGui::SameLine(0, px(10));
+    ImGui::TextDisabled("%s", TR("Ctrl+K “Analysis projects” leads there meanwhile."));
+    ImGui::PopTextWrapPos();
+    endTinted();
+    ImGui::Dummy(ImVec2(0, px(6)));
+}
+
 }  // namespace fcg

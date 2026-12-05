@@ -79,6 +79,8 @@ const char* pageName(PageId page) {
             return TR("Databases");
         case PageId::Openings:
             return TR("Openings");
+        case PageId::Analysis:  // short in the rail: the page's title says "Analysis projects"
+            return TR("Projects");
         case PageId::Training:
             return TR("Training");
         case PageId::Lichess:
@@ -113,6 +115,8 @@ ui::Icon pageIcon(PageId page) {
             return ui::Icon::Database;
         case PageId::Openings:
             return ui::Icon::Openings;
+        case PageId::Analysis:
+            return ui::Icon::Tree;
         case PageId::Training:
             return ui::Icon::Cap;
         case PageId::Lichess:
@@ -160,6 +164,8 @@ std::optional<PageId> App::rootOf(Page page) {
             return PageId::Databases;
         case Page::Openings:
             return PageId::Openings;
+        case Page::Analysis:
+            return PageId::Analysis;
         case Page::Training:
             return PageId::Training;
         case Page::Play:
@@ -198,6 +204,8 @@ App::Page App::pageFor(PageId id) {
             return Page::Databases;
         case PageId::Openings:
             return Page::Openings;
+        case PageId::Analysis:
+            return Page::Analysis;
         case PageId::Training:
             return Page::Training;
         case PageId::Lichess:

@@ -90,6 +90,7 @@ inline constexpr const char* DayReview          = "the-days-review";
 inline constexpr const char* Puzzles            = "puzzles";
 inline constexpr const char* PuzzlesOnline      = "lichess-puzzles-online";
 inline constexpr const char* YourPuzzles        = "your-puzzles";
+inline constexpr const char* AnalysisProjects   = "analysis-projects";
 inline constexpr const char* Races              = "races";
 inline constexpr const char* Collections        = "collections-of-exercises";
 inline constexpr const char* Woodpecker         = "woodpecker";

@@ -1,5 +1,6 @@
 #include "app.hpp"
 
+#include "analysis_projects_page.hpp"
 #include "app_context.hpp"
 #include "assistant_service.hpp"
 #include "board_session.hpp"

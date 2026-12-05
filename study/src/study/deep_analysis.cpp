@@ -304,8 +304,10 @@ struct Wisher {
         chess::Movelist legal;
         chess::movegen::legalmoves(legal, board);
         if (counted < limit && static_cast<int>(node->edges.size()) < static_cast<int>(legal.size())) {
+            // Even the preferred side needs a few of its moves before its best is known: its weight counts from the
+            // third.
             const double gap = (counted >= 2 ? v.score - worst : 0.02) + 0.005 * counted;
-            const double c   = cost + w * gap + PLY_COST;
+            const double c   = cost + (counted < 3 ? 1.0 : w) * gap + PLY_COST;
             if (c <= shape.width) {
                 std::vector<uint16_t> exclude;
                 for (const auto& e : node->edges) exclude.push_back(e.move);

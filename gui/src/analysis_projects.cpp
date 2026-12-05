@@ -348,7 +348,19 @@ void AnalysisProjects::update(const AnalysisProject& p) {
         std::lock_guard lock(mutex_);
         for (auto& q : projects_)
             if (q.id == p.id) q = changed;
-        if (const auto it = running_.find(p.id); it != running_.end()) it->second->dirty = true;
+        // The tasks waiting were made with the settings before: dropped, the next ones made with these.
+        if (const auto it = running_.find(p.id); it != running_.end()) {
+            auto& r = *it->second;
+            r.dirty = true;
+            if (r.workers) {
+                std::set<uint64_t> busy;
+                for (const auto& w : r.workers->states())
+                    if (w.task) busy.insert(w.task);
+                r.workers->clearQueue();
+                for (auto t = r.tasks.begin(); t != r.tasks.end();)
+                    t = !t->second.done && !busy.count(t->first) ? r.tasks.erase(t) : std::next(t);
+            }
+        }
     }
     save(changed);
 }
@@ -456,11 +468,14 @@ bool AnalysisProjects::settle(const chess::Board& board, const AnalysisProject& 
     return false;
 }
 
-uint64_t AnalysisProjects::submit(Running& r, const AnalysisProject& p, TaskInfo info) {
+uint64_t AnalysisProjects::submit(Running& r, const AnalysisProject& given, TaskInfo info) {
     EngineTask t;
+    AnalysisProject p = given;  // its settings as they are now: changed since the step began, they count
     {
         std::lock_guard lock(mutex_);
         info.id = next_task_++;
+        for (const auto& q : projects_)
+            if (q.id == given.id) p = q;
     }
     t.id       = info.id;
     t.fen      = info.board.getFen();
@@ -579,7 +594,8 @@ void AnalysisProjects::feed(Running& r, const AnalysisProject& p) {
         }
     }
     if (fresh.empty()) return;
-    if (outstanding == 0) {
+    // A new stage when the queue ran dry, or the stage's tasks fill the window's grid.
+    if (outstanding == 0 || r.stage_tasks.size() >= 60) {
         std::lock_guard lock(mutex_);
         ++r.stage;
         r.stage_tasks.clear();

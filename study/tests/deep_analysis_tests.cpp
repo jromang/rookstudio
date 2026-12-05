@@ -146,15 +146,25 @@ TEST_CASE("deep analysis: the tasks, the root first, then its best move's positi
         CHECK(wishes(store, {start}, minimax(store, {analysisKey(start)}), opt).empty());
         opt.pending = nullptr;
     }
-    // White preferred: White needs its best move only, its alternative costs four times as much and goes over a
-    // narrow width.
+    // White preferred: its first alternatives are still looked for (its best is not known from one move), its third
+    // costs four times as much and goes over a narrow width.
     opt.shape.preferred = PreferredSide::White;
     opt.shape.width     = 0.05;
     {
         auto held       = store.lock();
         const auto wish = wishes(store, {start}, minimax(store, {analysisKey(start)}), opt);
-        REQUIRE(wish.size() == 1);
-        CHECK(wish[0].kind == TaskKind::Analyse);
+        CHECK(std::count_if(wish.begin(), wish.end(),
+                            [](const TaskWish& t) { return t.kind == TaskKind::Alternative; }) == 1);
+    }
+    for (const char* uci : {"d2d4", "c2c4"}) {
+        auto alt2 = search(start, 24, uci);
+        REQUIRE(store.addEdge(start, mv(start, uci), EdgeOrigin::Alternative, &alt2));
+    }
+    {
+        auto held       = store.lock();
+        const auto wish = wishes(store, {start}, minimax(store, {analysisKey(start)}), opt);
+        CHECK(
+            std::none_of(wish.begin(), wish.end(), [](const TaskWish& t) { return t.kind == TaskKind::Alternative; }));
     }
 }
 

@@ -16,7 +16,7 @@ TEST_CASE("views: the pages by their ids, the icons and colours") {
     }
     CHECK(idOf(PageId::Tournaments) == "tournaments");
     CHECK_FALSE(pageOf("nowhere"));
-    CHECK(iconNames().size() == 12);
+    CHECK(iconNames().size() == 13);
     CHECK(palette().size() == 6);
 }
 

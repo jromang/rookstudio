@@ -35,6 +35,7 @@
 #include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
 #include <study/game_checks.hpp>
+#include <study/game_report.hpp>
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
 #include <study/query.hpp>
@@ -929,6 +930,20 @@ class App {
     bool db_finding_ = false;
     void startFindDatabases(const std::filesystem::path& root);
     void drawFindDatabases();
+    // The report on a database or on the list's filter (#165, mockup M18, board 3): a page in the list's place,
+    // read in the background, exported as a PDF or an HTML page.
+    struct ListReport {
+        std::filesystem::path folder;
+        std::string name;    // the database's
+        std::string filter;  // the quick filter's text; empty: the whole database
+        bool from_list = false;
+        std::optional<study::GameReport> report;
+    };
+    std::optional<ListReport> db_report_;
+    Job<study::GameReport, study::JobProgress> db_report_job_{jobs_};
+    void openListReport(bool filter);
+    void drawListReport();
+    void openListReportExport(bool html);
     void drawDatabaseShelfList();
     void drawDatabaseHead(std::size_t index);
     void drawDatabaseDelete(std::size_t index);

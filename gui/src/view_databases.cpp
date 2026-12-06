@@ -678,6 +678,10 @@ void App::drawDatabases() {
         drawCare();
         return;
     }
+    if (db_report_) {  // the report on it or on its filter (#165)
+        drawListReport();
+        return;
+    }
     if (db_list_ && db_selected_ >= 0 && db_selected_ < static_cast<int>(s.entries().size())) {
         drawGameList();
         return;
@@ -1001,6 +1005,10 @@ void App::drawDatabases() {
         openGamesImport(gameFiles());
     ImGui::EndDisabled();
     ImGui::SameLine();
+    ImGui::BeginDisabled(!facts.error.empty() || facts.games == 0);
+    if (ui::iconButton("db_report_whole", ui::Icon::Chart, TR("Report"))) openListReport(false);
+    ImGui::EndDisabled();
+    ImGui::SameLine();
     if (ui::iconButton("db_folder", ui::Icon::FolderClosed, TR("Open the folder"))) ui::openPath(entries[index].folder);
     ImGui::SameLine();
     ImGui::BeginDisabled(s.import() != nullptr && s.import()->index == index);
@@ -1264,6 +1272,10 @@ void App::drawGameList() {
         db_search_open_ = !db_search_open_;
     ImGui::SameLine(0, px(4));
     ImGui::TextDisabled("%s", keyboard::name(keyboard::SEARCH).c_str());
+    // The report on what the list shows (#165): its filter's games, else the whole database.
+    ImGui::SameLine();
+    if (ui::iconButton("db_report", ui::Icon::Chart, db_filter_[0] ? TR("Report on this filter") : TR("Report")))
+        openListReport(true);
 
     // The view, made again in the background when what it shows changed: narrowed by the searches set (the position
     // added to the filter, a material, a pattern) once they are done.

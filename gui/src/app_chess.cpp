@@ -1148,6 +1148,11 @@ bool App::applyChessFocusWord(const std::string& w) {
         fide::setServer(w.substr(from, comma == std::string::npos ? std::string::npos : comma - from));
         if (comma != std::string::npos) focus_next_ = w.substr(comma + 1);
     });
+    words.on({"databases-report"}, [&] {  // the report on the first database (#165)
+        page_        = Page::Databases;
+        db_selected_ = 0;
+        openListReport(false);
+    });
     words.on({"databases-import-into=*"}, [&] {  // databases-import-into=FILE: into the first database
         page_        = Page::Databases;
         db_selected_ = 0;

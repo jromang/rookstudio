@@ -158,6 +158,10 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         });
         add(TR("Back up the database…"), where(Page::Databases),
             [this] { askBackup(static_cast<std::size_t>(db_selected_)); });
+        // The report (#165): on the list's filter while a filtered list is shown, else on the whole database.
+        if (page_ == Page::Databases && db_list_ && db_filter_[0])
+            add(TR("Report on this filter"), TR("Databases"), [this] { openListReport(true); });
+        add(TR("Report on this database"), where(Page::Databases), [this] { openListReport(false); });
     }
     add(TR("Restore a backup…"), where(Page::Databases), [this] {
         dialogs_.openFile([this](const std::string& path) { startRestore(std::filesystem::path(path)); },

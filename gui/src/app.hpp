@@ -30,6 +30,7 @@
 #include <commentary/tablebase.hpp>
 #include <study/copy_games.hpp>
 #include <study/ctg.hpp>
+#include <study/db_versions.hpp>
 #include <study/duplicates.hpp>
 #include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
@@ -883,6 +884,56 @@ class App {
     void saveListColumns();
     bool db_mark_asked_    = false;  // Ctrl+K asked the marks' menu
     bool db_headers_asked_ = false;  // Ctrl+K asked the headers' sheet
+    // The databases' own gestures (#157, mockup M18, board 5): renamed in place (F2), its description edited, its
+    // deletion previewed in place (Del), sent to the trash or, the trash refusing, deleted for good after a second
+    // confirmation; backed up to one .zip and a backup restored, in the background; databases found in a folder.
+    bool db_renaming_   = false;
+    bool db_describing_ = false;
+    std::array<char, 256> db_rename_{};
+    std::array<char, 1024> db_description_{};
+    bool db_deleting_ = false;     // the chosen database's deletion previewed
+    std::string db_shelf_notice_;  // what the last of these gestures did, said for a while under the actions
+    double db_shelf_notice_at_ = -100;
+    struct TrashRefused {
+        DatabaseEntry entry;
+        std::string why;
+    };
+    std::optional<TrashRefused> db_trash_refused_;
+    struct FolderJobState : study::JobProgress {
+        std::filesystem::path from, to;
+        std::string name;  // the database's (a backup), or the new one's (a restore)
+        bool restore = false;
+    };
+    Job<study::FolderCopy, FolderJobState> db_folder_job_{jobs_};
+    void askBackup(std::size_t index);  // its .zip asked for, then written in the background
+    void startBackup(std::size_t index, const std::filesystem::path& zip);
+    void startRestore(const std::filesystem::path& zip);
+    void pollFolderJob();
+    void drawFolderJob();
+    struct FoundDatabase {
+        std::filesystem::path folder;
+        uint64_t bytes = 0;
+        bool listed    = false;  // in the list already
+        bool chosen    = true;
+    };
+    struct FindState {
+        std::atomic<uint64_t> folders{0};
+        std::filesystem::path root;
+    };
+    struct FindResult {
+        std::vector<FoundDatabase> found;
+        double seconds = 0;
+    };
+    Job<FindResult, FindState> db_find_job_{jobs_};
+    std::optional<FindResult> db_found_;
+    bool db_finding_ = false;
+    void startFindDatabases(const std::filesystem::path& root);
+    void drawFindDatabases();
+    void drawDatabaseShelfList();
+    void drawDatabaseHead(std::size_t index);
+    void drawDatabaseDelete(std::size_t index);
+    void drawDatabaseVersions(std::size_t index);
+    void drawAddDatabaseMenu();
     // The names' tabs beside the games (#159, #165): 2 players, 3 annotators, 4 sources, 5 teams (0: none), listed in
     // the background; the line chosen, two spellings to merge, the filter.
     int db_names_tab_ = 0;

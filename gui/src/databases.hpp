@@ -15,6 +15,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -113,12 +114,48 @@ class DatabaseShelf {
     std::size_t create(const std::string& name);
     // A database folder made elsewhere, listed last (or where it already is): its index. Throws when it is none.
     std::size_t add(const std::filesystem::path& folder);
+    // Listed under `name` (a database restored).
+    std::size_t addNamed(const std::filesystem::path& folder, const std::string& name);
+    // A name no database of the list has, from `wanted`, and a folder of the profile no file has: a new database's.
+    [[nodiscard]] std::pair<std::string, std::filesystem::path> freeName(const std::string& wanted) const;
     // The session's scratch database (#156): its index, made and listed first when there is none (named `name`).
     // Throws std::runtime_error when it cannot be made.
     std::size_t scratch(const std::string& name);
     // Its kind and description changed, saved.
     void setKind(std::size_t index, std::string kind);
     void setDescription(std::size_t index, std::string description);
+    // Renamed (#157): its entry, and its folder when nothing else holds the database (no import, no tree being
+    // built); a folder in use keeps its name. Throws std::runtime_error for an empty name.
+    void rename(std::size_t index, const std::string& name);
+    // Out of the list, its folder sent to the system's trash, its versions removed; false when the trash refused it
+    // (`error` says why), the database then listed again as it was.
+    bool trash(std::size_t index, std::string& error);
+    // Out of the list, its folder and its versions removed for good (the trash having refused it).
+    bool deleteForGood(std::size_t index, std::string& error);
+
+    // Its versions (#157, mockup M18, board 5): the database's folder linked into the profile's versions/ (no room
+    // taken: its segments are never written again) before a big change; the last three kept, and one a day for the
+    // last seven when asked.
+    struct Version {
+        std::filesystem::path folder;
+        std::string why;  // "import", "compact", "headers", "daily"
+        std::string what;
+        std::time_t at = 0;
+        int64_t ms     = 0;  // its order, two in one second told apart
+        uint64_t games = 0, bytes = 0;
+    };
+    [[nodiscard]] std::vector<Version> versions(std::size_t index) const;
+    // `what` says more of the change (the file imported, the games changed). False when nothing was kept: no game,
+    // or a disk that makes no links with the profile's (a version would be a whole copy: noLinks() then says so).
+    bool makeVersion(std::size_t index, const std::string& why, const std::string& what = {},
+                     std::string* error = nullptr);
+    [[nodiscard]] bool noLinks(std::size_t index) const;
+    // A version opened as a new database, named `name`: its index. Throws std::runtime_error.
+    std::size_t restoreVersion(const Version& version, const std::string& name);
+    [[nodiscard]] bool dailyVersions() const noexcept { return daily_versions_; }
+    void setDailyVersions(bool on);
+    // Once a session: today's version of each database when one a day is asked.
+    void makeDailyVersions();
     // Out of the list; its files stay. Not a linked one's. Its import is cancelled and parked (the games it committed
     // stay), its opening tree's build cancelled; the builds of the databases after it, running or asked for, keep
     // theirs.
@@ -205,6 +242,10 @@ class DatabaseShelf {
         study::Duplicates duplicates;
     };
     void save() const;
+    [[nodiscard]] std::filesystem::path versionsOf(std::size_t index) const;
+    bool daily_versions_ = false;
+    bool daily_made_     = false;
+    std::set<std::filesystem::path> no_links_;  // the folders whose version was refused its links
 
     JobGroup& jobs_;
     std::filesystem::path profile_;

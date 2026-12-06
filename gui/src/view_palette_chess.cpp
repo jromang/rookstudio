@@ -139,6 +139,35 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         if (care_) care_->start_check = true;
     });
     add(TR("Compact the database"), where(Page::Databases), [this] { openCare(db_selected_, CarePart::Checks); });
+    // The database itself (#157, M18, board 5): of the database chosen.
+    const bool own = db_selected_ >= 0 && db_selected_ < static_cast<int>(shelf().entries().size()) &&
+                     !shelf().entries()[static_cast<std::size_t>(db_selected_)].source;
+    if (own) {
+        add(TR("Rename the database · F2"), where(Page::Databases), [this, go = page(Page::Databases)] {
+            go();
+            db_list_         = false;
+            db_renaming_     = true;
+            const auto& name = shelf().entries()[static_cast<std::size_t>(db_selected_)].name;
+            db_rename_.fill(0);
+            std::copy_n(name.begin(), std::min(name.size(), db_rename_.size() - 1), db_rename_.begin());
+        });
+        add(TR("Delete the database…"), where(Page::Databases), [this, go = page(Page::Databases)] {
+            go();
+            db_list_     = false;
+            db_deleting_ = true;
+        });
+        add(TR("Back up the database…"), where(Page::Databases),
+            [this] { askBackup(static_cast<std::size_t>(db_selected_)); });
+    }
+    add(TR("Restore a backup…"), where(Page::Databases), [this] {
+        dialogs_.openFile([this](const std::string& path) { startRestore(std::filesystem::path(path)); },
+                          {{"Backup", "zip"}});
+    });
+    add(TR("Find databases…"), where(Page::Databases), [this, go = page(Page::Databases)] {
+        go();
+        db_list_ = false;
+        startFindDatabases({});
+    });
     // The game list's chosen games (#156, M18, board 1), while a list is shown.
     if (page_ == Page::Databases && db_list_) {
         add(db_show_deleted_ ? TR("Hide the deleted games") : TR("Show the deleted games"), TR("Databases"),

@@ -15,6 +15,7 @@
 #include <vector>
 
 #include <study/chessbase.hpp>
+#include <study/imported_game.hpp>
 #include <study/pgn_reader.hpp>
 #include <study/repertoire.hpp>
 #include <study/scan_board.hpp>
@@ -42,6 +43,20 @@ fs::path pgnFile(const fs::path& dir, int count) {
             << "\"]\n[Result \"1-0\"]\n\n1. e4 " << replies[i % 8] << " 2. Nf3 1-0\n\n";
     }
     return file;
+}
+
+// `count` short games, each its own, numbered from `from`.
+std::vector<study::ImportedGame> someGames(int count, int from = 0) {
+    std::vector<study::ImportedGame> out;
+    const char* replies[] = {"e5", "c5", "e6", "c6", "d6", "g6", "Nf6", "d5"};
+    for (int i = from; i < from + count; ++i) {
+        study::ImportedGame g;
+        const auto text = "[Event \"Test\"]\n[Round \"" + std::to_string(i) + "\"]\n[White \"A" + std::to_string(i) +
+                          "\"]\n[Black \"B\"]\n[Result \"1-0\"]\n\n1. e4 " + replies[i % 8] + " 2. Nf3 1-0\n";
+        REQUIRE(study::readImportedGame(text, g));
+        out.push_back(std::move(g));
+    }
+    return out;
 }
 
 // The study's test data: archives of our own test games.
@@ -149,6 +164,36 @@ TEST_CASE("databases: a kind and a description kept, the scratch database made o
     CHECK(shelf.entries()[1].description == "The Najdorf lines, annotated.");
     CHECK(shelf.entries()[2].kind == "games");
     CHECK(shelf.entries()[2].description.empty());
+}
+
+TEST_CASE("databases: renamed with its folder, a version made before a change and restored as a new database (#157)") {
+    const ScratchDir profile("shelf-versions");
+    JobGroup jobs;
+    DatabaseShelf shelf(jobs, profile);
+    const auto made = shelf.create("Najdorf");
+    shelf.open(made)->append(someGames(3));
+    CHECK(shelf.versions(made).empty());
+    std::string error;
+    REQUIRE(shelf.makeVersion(made, "import", "games.pgn", &error));
+    CHECK(error.empty());
+    shelf.open(made)->append(someGames(5, 10));
+    CHECK(shelf.facts(made).games == 8);
+    shelf.rename(made, "Najdorf 2026");
+    CHECK(shelf.entries()[made].name == "Najdorf 2026");
+    CHECK(shelf.entries()[made].folder.filename() == "Najdorf 2026.fcgdb");
+    CHECK(fs::is_directory(shelf.entries()[made].folder));
+    CHECK_THROWS(shelf.rename(made, "  "));
+    const auto versions = shelf.versions(made);  // its versions followed it
+    REQUIRE(versions.size() == 1);
+    CHECK(versions[0].why == "import");
+    CHECK(versions[0].games == 3);
+    const auto restored = shelf.restoreVersion(versions[0], "Najdorf before");
+    CHECK(shelf.entries()[restored].name == "Najdorf before");
+    CHECK(shelf.facts(restored).games == 3);
+    CHECK(shelf.facts(made).games == 8);  // the database itself untouched
+    // The last three kept.
+    for (int i = 0; i < 4; ++i) REQUIRE(shelf.makeVersion(made, "compact"));
+    CHECK(shelf.versions(made).size() == 3);
 }
 
 TEST_CASE("databases: an import in the background, then the database's opening tree built") {

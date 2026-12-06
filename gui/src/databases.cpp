@@ -10,12 +10,14 @@
 #include <json.hpp>
 
 #include <study/background.hpp>
+#include <study/db_versions.hpp>
 #include <study/names.hpp>
 #include <tour/files.hpp>
 
 #include "console.hpp"
 #include "i18n.hpp"
 #include "portable.hpp"
+#include "trash.hpp"
 
 namespace fs = std::filesystem;
 
@@ -259,6 +261,11 @@ DatabaseShelf::DatabaseShelf(JobGroup& jobs, fs::path profile)
     errors_.resize(entries_.size());
     facts_.resize(entries_.size());
     for (std::size_t i = 0; i < entries_.size(); ++i) links_.emplace_back(jobs_);
+    try {
+        std::ifstream in(profile_ / "versions" / "settings.json", std::ios::binary);
+        if (in) daily_versions_ = nlohmann::json::parse(in).value("daily", false);
+    } catch (const std::exception&) {
+    }
 }
 
 void DatabaseShelf::save() const {
@@ -295,6 +302,208 @@ std::size_t DatabaseShelf::scratch(const std::string& name) {
     return 0;
 }
 
+void DatabaseShelf::rename(std::size_t index, const std::string& wanted) {
+    if (index >= entries_.size() || entries_[index].source) return;
+    const auto name = trimmed(wanted);
+    if (name.empty()) throw std::runtime_error("a database needs a name");
+    auto& e = entries_[index];
+    e.name  = name;
+    // Its folder renamed too while nothing holds the database but the shelf (and released for the rename).
+    const bool busy = (import() && import()->index == index) || (!tree_job_.idle() && tree_job_.state().index == index);
+    if (!busy && (!open_[index] || open_[index].use_count() == 1)) {
+        auto folder = e.folder.parent_path() / (folderName(name) + ".fcgdb");
+        std::error_code ec;
+        for (int n = 2; folder != e.folder && fs::exists(folder, ec); ++n)
+            folder = e.folder.parent_path() / (folderName(name) + " " + std::to_string(n) + ".fcgdb");
+        if (folder != e.folder) {
+            open_[index].reset();
+            trees_.erase(e.folder);
+            fs::rename(e.folder, folder, ec);
+            if (!ec) {
+                const auto versions_before = versionsOf(index);
+                const auto old             = e.folder;
+                e.folder                   = folder;
+                // Its versions follow it.
+                std::error_code ec2;
+                if (fs::exists(versions_before, ec2)) fs::rename(versions_before, versionsOf(index), ec2);
+                (void)old;
+            }
+            facts_[index] = CachedFacts{};
+        }
+    }
+    save();
+}
+
+bool DatabaseShelf::trash(std::size_t index, std::string& error) {
+    if (index >= entries_.size() || entries_[index].source) return false;
+    const auto entry    = entries_[index];
+    const auto versions = versionsOf(index);
+    remove(index);  // its import parked, its database let go
+    removeDiscarded();
+    if (trash::moveToTrash(entry.folder, error)) {
+        std::error_code ec;
+        fs::remove_all(versions, ec);  // their links would keep its room taken
+        return true;
+    }
+    // Refused: listed again where it was, nothing lost.
+    try {
+        const auto back            = add(entry.folder);
+        entries_[back].name        = entry.name;
+        entries_[back].kind        = entry.kind;
+        entries_[back].description = entry.description;
+        save();
+    } catch (const std::exception&) {
+    }
+    return false;
+}
+
+bool DatabaseShelf::deleteForGood(std::size_t index, std::string& error) {
+    if (index >= entries_.size() || entries_[index].source) return false;
+    const auto folder   = entries_[index].folder;
+    const auto versions = versionsOf(index);
+    remove(index);
+    removeDiscarded();
+    std::error_code ec;
+    fs::remove_all(folder, ec);
+    if (ec) {
+        error = ec.message();
+        return false;
+    }
+    fs::remove_all(versions, ec);
+    return true;
+}
+
+bool DatabaseShelf::noLinks(std::size_t index) const {
+    return index < entries_.size() && no_links_.count(entries_[index].folder) > 0;
+}
+
+std::filesystem::path DatabaseShelf::versionsOf(std::size_t index) const {
+    return profile_ / "versions" / entries_[index].folder.stem();
+}
+
+std::vector<DatabaseShelf::Version> DatabaseShelf::versions(std::size_t index) const {
+    std::vector<Version> out;
+    if (index >= entries_.size() || entries_[index].source) return out;
+    std::error_code ec;
+    for (fs::directory_iterator it(versionsOf(index), ec), end; !ec && it != end; it.increment(ec)) {
+        if (!it->is_directory(ec)) continue;
+        Version v;
+        v.folder = it->path();
+        try {
+            std::ifstream in(it->path() / "version.json", std::ios::binary);
+            const auto j = nlohmann::json::parse(in);
+            v.why        = j.value("why", std::string());
+            v.what       = j.value("what", std::string());
+            v.bytes      = j.value("bytes", uint64_t{0});
+            v.at         = j.value("at", std::time_t{0});
+            v.games      = j.value("games", uint64_t{0});
+            v.ms         = j.value("ms", int64_t{0});
+        } catch (const std::exception&) {
+            continue;  // not one of ours
+        }
+        out.push_back(std::move(v));
+    }
+    std::sort(out.begin(), out.end(),
+              [](const Version& a, const Version& b) { return a.ms != b.ms ? a.ms > b.ms : a.folder > b.folder; });
+    return out;
+}
+
+bool DatabaseShelf::makeVersion(std::size_t index, const std::string& why, const std::string& what,
+                                std::string* error) {
+    if (index >= entries_.size() || entries_[index].source) return false;
+    const auto db = open(index);
+    if (!db) return false;
+    const auto games = db->snapshot()->games() - db->snapshot()->deletedCount();
+    if (games == 0) return false;  // nothing to keep
+    const auto now = std::time(nullptr);
+    char stamp[32]{};
+    std::strftime(stamp, sizeof stamp, "%Y-%m-%d %H%M%S", std::localtime(&now));
+    auto dir = versionsOf(index) / (std::string(stamp) + " " + why);
+    std::error_code exists_ec;
+    for (int n = 2; fs::exists(dir, exists_ec); ++n)  // two in one second
+        dir = versionsOf(index) / (std::string(stamp) + " " + why + " " + std::to_string(n));
+    const auto made = study::linkFolder(entries_[index].folder, dir / "base.fcgdb", false);
+    if (!made.error.empty()) {
+        if (made.copied) no_links_.insert(entries_[index].folder);
+        std::error_code rm;
+        fs::remove_all(dir, rm);
+        if (error) *error = made.error;
+        return false;
+    }
+    try {
+        const auto ms =
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count();
+        tour::replaceFile(
+            dir / "version.json",
+            nlohmann::json{
+                {"why", why}, {"what", what}, {"at", now}, {"ms", ms}, {"games", games}, {"bytes", made.bytes}}
+                .dump());
+    } catch (const std::exception& e) {
+        if (error) *error = e.what();
+        return false;
+    }
+    // The last three kept, of the daily ones the last seven.
+    auto all        = versions(index);
+    std::size_t big = 0, daily = 0;
+    for (const auto& v : all) {
+        const bool is_daily = v.why == "daily";
+        if ((is_daily ? ++daily > 7 : ++big > 3)) {
+            std::error_code ec;
+            fs::remove_all(v.folder, ec);
+        }
+    }
+    return true;
+}
+
+std::size_t DatabaseShelf::restoreVersion(const Version& version, const std::string& wanted) {
+    const auto [name, folder] = freeName(wanted);
+    const auto made           = study::linkFolder(version.folder / "base.fcgdb", folder);
+    if (!made.error.empty()) throw std::runtime_error(made.error);
+    return addNamed(folder, name);
+}
+
+std::size_t DatabaseShelf::addNamed(const std::filesystem::path& folder, const std::string& name) {
+    const auto index     = add(folder);
+    entries_[index].name = name;
+    save();
+    return index;
+}
+
+void DatabaseShelf::setDailyVersions(bool on) {
+    daily_versions_ = on;
+    std::error_code ec;
+    fs::create_directories(profile_ / "versions", ec);
+    try {
+        tour::replaceFile(profile_ / "versions" / "settings.json", nlohmann::json{{"daily", on}}.dump());
+    } catch (const std::exception&) {
+    }
+    if (on) {
+        daily_made_ = false;
+        makeDailyVersions();
+    }
+}
+
+void DatabaseShelf::makeDailyVersions() {
+    if (daily_made_ || !daily_versions_) return;
+    daily_made_    = true;
+    const auto now = std::time(nullptr);
+    const auto day = [](std::time_t t) {
+        std::tm tm = *std::localtime(&t);
+        return tm.tm_year * 400 + tm.tm_yday;
+    };
+    for (std::size_t i = 0; i < entries_.size(); ++i) {
+        if (entries_[i].source || entries_[i].kind == "scratch") continue;
+        const auto all   = versions(i);
+        const bool today = std::any_of(all.begin(), all.end(),
+                                       [&](const Version& v) { return v.why == "daily" && day(v.at) == day(now); });
+        // A day it changed: nothing since its last version, nothing to keep.
+        const auto changed = facts(i).changed;
+        const bool kept    = !all.empty() && changed != 0 && all.front().at >= changed;
+        if (!today && !kept) (void)makeVersion(i, "daily");
+    }
+}
+
 void DatabaseShelf::setKind(std::size_t index, std::string kind) {
     if (index >= entries_.size() || entries_[index].source) return;
     if (std::find(DATABASE_KINDS.begin(), DATABASE_KINDS.end(), kind) == DATABASE_KINDS.end()) return;
@@ -308,7 +517,7 @@ void DatabaseShelf::setDescription(std::size_t index, std::string description) {
     save();
 }
 
-std::size_t DatabaseShelf::create(const std::string& wanted) {
+std::pair<std::string, std::filesystem::path> DatabaseShelf::freeName(const std::string& wanted) const {
     auto base = trimmed(wanted);
     if (base.empty()) base = "Database";
     auto name = base;
@@ -320,7 +529,12 @@ std::size_t DatabaseShelf::create(const std::string& wanted) {
     std::error_code ec;
     for (int n = 2; fs::exists(folder, ec); ++n) folder = dir / (folderName(name) + " " + std::to_string(n) + ".fcgdb");
     fs::create_directories(dir, ec);
-    auto db        = study::Database::create(folder);
+    return {name, folder};
+}
+
+std::size_t DatabaseShelf::create(const std::string& wanted) {
+    const auto [name, folder] = freeName(wanted);
+    auto db                   = study::Database::create(folder);
     const auto own = static_cast<std::ptrdiff_t>(
         std::count_if(entries_.begin(), entries_.end(), [](const DatabaseEntry& e) { return !e.source; }));
     entries_.insert(entries_.begin() + own, DatabaseEntry{name, folder, std::nullopt, "games", {}});
@@ -567,6 +781,7 @@ bool DatabaseShelf::startImport(std::size_t index, const fs::path& file, const s
     if (!import_.idle() || index >= entries_.size() || entries_[index].source) return false;
     const auto db = open(index);
     if (!db || db->readOnly()) return false;
+    (void)makeVersion(index, "import", file.filename().string());  // #157: what it was before, restored in one gesture
     const auto games_before = db->snapshot()->games();
     // The task holds the database and what it tells: removed meanwhile, the database is let go once it ended.
     auto& state   = import_.start([db, file, password, forget = std::move(forget), games_before](Import& job) {

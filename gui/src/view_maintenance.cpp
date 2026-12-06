@@ -1717,6 +1717,7 @@ void App::drawCareChecks(std::size_t index) {
                                 games, ui::exactCount(games), formatBytes(plan.bytes))
                                 .c_str());
         const auto start = [&](bool one_at_a_time) {
+            (void)shelf().makeVersion(index, "compact");  // #157: the deleted games still there in it
             auto job           = std::make_unique<CareJob>();
             job->kind          = CareJob::Kind::Compact;
             job->folder        = c.folder;

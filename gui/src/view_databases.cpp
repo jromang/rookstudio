@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <iterator>
 #include <set>
 #include <string>
@@ -18,6 +19,7 @@
 #include <imgui_internal.h>  // SetKeyOwner
 
 #include <study/background.hpp>
+#include <study/db_versions.hpp>
 #include <study/game_marks.hpp>
 #include <study/import.hpp>
 #include <study/pgn_reader.hpp>
@@ -110,6 +112,11 @@ DatabaseShelf& App::shelf() {
 
 void App::importIntoDatabase(int index, const std::filesystem::path& file, bool pasted, std::vector<uint64_t> forget) {
     auto& s = shelf();
+    // A database's backup (#157): restored as a new database, nothing imported.
+    if (study::isDatabaseBackup(file)) {
+        startRestore(file);
+        return;
+    }
     // A ChessBase or a Scid database: what it brings, asked first (M10, board 1; #127).
     if (study::isScid(file) && !db_chessbase_go_) {
         ChessBaseAsk ask;
@@ -676,6 +683,8 @@ void App::drawDatabases() {
         return;
     }
     db_list_ = false;
+    pollFolderJob();
+    s.makeDailyVersions();  // once a session, when asked (#157)
     ui::pageTitle(TR("Databases"), guideSection());
     // The tools, on the title's line.
     {
@@ -683,8 +692,9 @@ void App::drawDatabases() {
         const char* import  = TR("Import a file…");
         const char* sources = TR("From a source…");
         const char* add     = TR("Add a database…");
+        const char* find    = TR("Find databases…");
         float width         = px(36);
-        for (const char* label : {make, import, sources, add}) width += ImGui::CalcTextSize(label).x + px(44);
+        for (const char* label : {make, import, sources, add, find}) width += ImGui::CalcTextSize(label).x + px(44);
         width += ImGui::CalcTextSize(keyboard::name(keyboard::IMPORT).c_str()).x + px(8);
         ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(20), ImGui::GetContentRegionMax().x - width));
         if (ui::iconButton("db_new", ui::Icon::Plus, make)) {
@@ -709,18 +719,14 @@ void App::drawDatabases() {
                                  "broadcasts and monthly files, a chess.com player's games, Lumbra's Gigabase."));
         drawSourcesMenu();
         ImGui::SameLine();
-        if (ui::iconButton("db_add", ui::Icon::Database, add)) {
-            dialogs_.openFolder([this](const std::string& path) {
-                try {
-                    db_selected_ = static_cast<int>(shelf().add(std::filesystem::path(path)));
-                } catch (const std::exception& e) {
-                    db_message_ = {e.what(), study::errorCode(e)};
-                }
-            });
-        }
+        if (ui::iconButton("db_add", ui::Icon::Database, add)) ImGui::OpenPopup("##db_add_menu");
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", TR("A database folder (Name.fcgdb) made elsewhere: listed here, its files left "
-                                       "where they are."));
+                                       "where they are. Or a backup (.zip), restored as a new database."));
+        drawAddDatabaseMenu();
+        ImGui::SameLine();
+        // Databases found in a folder and its subfolders, in the background (#157).
+        if (ui::iconButton("db_find", ui::Icon::Search, find)) startFindDatabases({});
     }
     ImGui::TextDisabled("%s",
                         TR("Drop a PGN (.pgn, .zst, .gz, .zip, .7z) or a ChessBase database (.cbh, .2cbh) or archive "
@@ -761,6 +767,8 @@ void App::drawDatabases() {
         }
         ImGui::PopTextWrapPos();
     }
+    drawFindDatabases();
+    drawFolderJob();
     ImGui::Dummy(ImVec2(0, px(6)));
 
     // The linked sources: the Engines space's tournaments, the PGN file opened on the Board page.
@@ -815,41 +823,7 @@ void App::drawDatabases() {
     // The list, and the chosen database beside it.
     const float list_w = std::min(px(380), ImGui::GetContentRegionAvail().x * 0.45f);
     ImGui::BeginChild("##db_list", ImVec2(list_w, 0), ImGuiChildFlags_Borders);
-    for (std::size_t i = 0; i < entries.size(); ++i) {
-        if (entries[i].source && (i == 0 || !entries[i - 1].source)) {
-            ImGui::Dummy(ImVec2(0, px(6)));
-            ImGui::TextDisabled("%s", TR("Read without a copy"));
-            ImGui::Separator();
-        }
-        ImGui::PushID(static_cast<int>(i));
-        if (entries[i].source) s.refresh(i);  // once listed: its count comes
-        const bool refreshing = entries[i].source && s.refreshing(i);
-        const auto facts      = s.facts(i);
-        const bool on    = db_selected_ == static_cast<int>(i);
-        const auto start = ImGui::GetCursorPos();
-        if (ImGui::Selectable("##db", on, 0, ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 2.2f)))
-            db_selected_ = static_cast<int>(i);
-        if (!entries[i].source && ImGui::BeginPopupContextItem("##db_menu")) {
-            drawCareItems(static_cast<int>(i));
-            ImGui::EndPopup();
-        }
-        ImGui::SetCursorPos(ImVec2(start.x + px(6), start.y + px(3)));
-        ImGui::TextUnformatted(entries[i].name.c_str());
-        ImGui::SetCursorPosX(start.x + px(6));
-        if (!facts.error.empty()) {
-            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", TR("cannot be opened"));
-        } else {
-            auto line = trn("{} game", "{} games", static_cast<int>(std::min<uint64_t>(facts.games, 1000000000)),
-                            ui::exactCount(facts.games));
-            if (entries[i].source)
-                line += entries[i].source->kind == study::LinkedSource::Kind::Tournament ? TR(" · tournament")
-                                                                                         : TR(" · PGN file");
-            if (refreshing) line += TR(" · bringing up to date…");
-            if (!entries[i].source && facts.changed) line += " · " + trf("changed {}", ui::dayText(facts.changed));
-            ImGui::TextDisabled("%s", line.c_str());
-        }
-        ImGui::PopID();
-    }
+    drawDatabaseShelfList();  // grouped by kind (#157)
     drawFollowedSources();
     ImGui::EndChild();
     ImGui::SameLine(0, px(14));
@@ -859,7 +833,17 @@ void App::drawDatabases() {
     const bool linked = entries[index].source.has_value();
     if (linked) s.refresh(index);  // brought up to date once it is shown
     const auto facts = s.facts(index);
-    ui::pageTitle(entries[index].name.c_str());
+    // Its name (F2), its description and kind; its deletion previewed (Del) (#157).
+    const auto listed = entries.size();
+    drawDatabaseHead(index);
+    if (!linked && !db_deleting_ && !db_renaming_ && !db_describing_ && !ImGui::GetIO().WantTextInput &&
+        ImGui::IsKeyPressed(ImGuiKey_Delete, false))
+        db_deleting_ = true;
+    drawDatabaseDelete(index);
+    if (s.entries().size() != listed) {  // deleted: the page drawn again
+        ImGui::EndChild();
+        return;
+    }
     if (!linked) {
         ImGui::PushTextWrapPos();
         ImGui::TextDisabled("%s", folderText(entries[index].folder).c_str());
@@ -981,7 +965,8 @@ void App::drawDatabases() {
     }
     // Enter is the ChessBase card's while it is shown (its password field's too).
     if (ui::iconButton("db_open_list", ui::Icon::Contents, TR("Open the list")) ||
-        (!db_naming_ && !db_chessbase_ && db_named_frame_ != ImGui::GetFrameCount() && !linkCardTakesKeys() &&
+        (!db_naming_ && !db_chessbase_ && !db_deleting_ && !db_trash_refused_ && !db_renaming_ && !db_describing_ &&
+         db_named_frame_ != ImGui::GetFrameCount() && !linkCardTakesKeys() &&
          ImGui::IsKeyPressed(ImGuiKey_Enter, false))) {
         db_list_ = true;
         db_row_  = 0;
@@ -1026,6 +1011,14 @@ void App::drawDatabases() {
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
         ImGui::SetTooltip("%s", TR("Its files stay where they are: Add a database… lists it again."));
+    // Its backup in one .zip, and its deletion previewed (#157).
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!db_folder_job_.idle() || !facts.error.empty());
+    if (ImGui::Button(TR("Back up…"))) askBackup(index);
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(fmt::format("{}##db_delete_button", TR("Delete…")).c_str())) db_deleting_ = true;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("Into the system's trash, previewed first · Del"));
     // ⋯: its maintenance (M13, board 1).
     ImGui::SameLine();
     if (ui::iconOnlyButton("##db_more", ui::Icon::More, TR("More: the database's maintenance")))
@@ -1060,6 +1053,12 @@ void App::drawDatabases() {
         if (ImGui::SmallButton(TR("Cancel"))) db_copy_job_.cancel();
     }
     drawListNotice();
+    if (!db_shelf_notice_.empty() && ImGui::GetTime() - db_shelf_notice_at_ < 8) {
+        ImGui::PushTextWrapPos();
+        ImGui::TextUnformatted(db_shelf_notice_.c_str());
+        ImGui::PopTextWrapPos();
+    }
+    drawDatabaseVersions(index);
     ImGui::EndChild();
 }
 

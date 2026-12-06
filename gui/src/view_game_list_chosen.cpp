@@ -238,6 +238,7 @@ void App::startListEdit(std::size_t index, std::vector<study::GameId> ids,
         sayListChange(trf("“{}” is written by another program: nothing changed in it.", s.entries()[index].name));
         return;
     }
+    if (ids.size() > 1000) (void)s.makeVersion(index, "headers", what);  // #157: a big change, its version before
     const auto snap = db->snapshot();
     auto& state =
         db_edit_job_.start([db, snap, ids = std::move(ids), edit = std::move(edit)](TaskState<ListEditState>& job) {

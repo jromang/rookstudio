@@ -147,6 +147,23 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Move the chosen games to another database…"), TR("Databases"), [this] { db_copy_asked_ = 2; });
         add(TR("Delete the chosen games"), TR("Databases"), [this] { db_delete_asked_ = true; });
         add(TR("Mark the chosen games…"), TR("Databases"), [this] { db_mark_asked_ = true; });
+        add(TR("Edit the headers of the chosen games…"), TR("Databases"), [this] { db_headers_asked_ = true; });
+        add(TR("The database's players"), TR("Databases"), [this] {
+            db_names_tab_   = 2;
+            db_tournaments_ = false;
+        });
+        add(TR("The database's annotators"), TR("Databases"), [this] {
+            db_names_tab_   = 3;
+            db_tournaments_ = false;
+        });
+        add(TR("The database's sources"), TR("Databases"), [this] {
+            db_names_tab_   = 4;
+            db_tournaments_ = false;
+        });
+        add(TR("The database's teams"), TR("Databases"), [this] {
+            db_names_tab_   = 5;
+            db_tournaments_ = false;
+        });
         if (db_undo_) add(trf("Undo: {}", db_undo_->what), TR("Databases"), [this] { undoListChange(); });
     }
     add(TR("Put this game into the scratch database"), where(Page::Board), [this] { boardToScratch(); });

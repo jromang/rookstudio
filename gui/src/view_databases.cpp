@@ -220,6 +220,7 @@ void App::pollDatabases() {
     pollCare();         // the maintenance's tasks (M13, board 1), FIDE's list
     pollListCopy();     // games copied or moved from a list (#156)
     pollListEdit();     // games marked, their headers changed, fixed (#159, #160, #161)
+    pollNames();        // a database's names listed (#159, #165)
     pollTournaments();  // the lists of tournaments, the crosstable shown (#92)
     if (!shelf_) return;
     shelf_->pollTreeJob();
@@ -1211,6 +1212,12 @@ void App::drawGameList() {
         drawTournamentList(index);
         return;
     }
+    // Its names (#159, #165), and the headers of games being edited (#159), in place of its games.
+    if (db_names_tab_ >= 2 && snapshot->games() > 0) {
+        drawNameTab(index);
+        return;
+    }
+    if (drawHeadersSheet(index)) return;
 
     // Where it is: Databases › Name · N games.
     const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup) &&

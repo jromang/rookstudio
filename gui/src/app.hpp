@@ -33,6 +33,7 @@
 #include <study/duplicates.hpp>
 #include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
+#include <study/name_lists.hpp>
 #include <study/names.hpp>
 #include <study/query.hpp>
 #include <study/search.hpp>
@@ -862,7 +863,57 @@ class App {
     bool db_list_wide_          = false;  // the list's event last drawn at a fixed width (columns shown on demand)
     ListColumns& listColumnsOf(const std::string& folder);
     void saveListColumns();
-    bool db_mark_asked_   = false;  // Ctrl+K asked the marks' menu
+    bool db_mark_asked_    = false;  // Ctrl+K asked the marks' menu
+    bool db_headers_asked_ = false;  // Ctrl+K asked the headers' sheet
+    // The names' tabs beside the games (#159, #165): 2 players, 3 annotators, 4 sources, 5 teams (0: none), listed in
+    // the background; the line chosen, two spellings to merge, the filter.
+    int db_names_tab_ = 0;
+    struct NamesResult {
+        std::vector<study::NameLine> names;
+        std::vector<study::PlayerLine> players;
+    };
+    struct NamesKept : NamesResult {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        int tab             = 0;
+    };
+    std::optional<NamesKept> db_names_;
+    struct NamesState : study::JobProgress {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        int tab             = 0;
+    };
+    Job<NamesResult, NamesState> db_names_job_{jobs_};
+    std::size_t db_name_row_ = 0;
+    std::vector<std::size_t> db_name_pair_;
+    bool db_name_keep_first_ = true;
+    std::array<char, 96> db_name_filter_{};
+    void drawNameTab(std::size_t index);
+    void pollNames();
+    // The headers of many games edited (#159, M18, board 2), in the list's place: each kept, replaced or cleared, the
+    // ratings from the table of names; the first games read for the preview.
+    struct HeadersSheet {
+        std::filesystem::path folder;
+        std::vector<study::GameId> ids;
+        std::string scope;
+        struct Field {
+            std::string tag;
+            bool settable = true;
+            int mode      = 0;  // 0 keep, 1 replace, 2 clear
+            std::array<char, 128> value{};
+        };
+        std::vector<Field> fields{{"Event"},           {"Site"},   {"Round", false},
+                                  {"Annotator"},       {"Source"}, {"WhiteTeam", false},
+                                  {"BlackTeam", false}};
+        int ratings = 0;  // 0 keep, 1 from the table of names, 2 clear
+        study::RatingAt rating;
+        std::string preview_of;
+        std::size_t read = 0, changing = 0;
+        std::vector<std::tuple<study::GameId, std::string, std::string, std::string>> preview;
+    };
+    std::optional<HeadersSheet> db_headers_;
+    void openHeadersSheet(std::size_t index, std::vector<study::GameId> ids, std::string scope);
+    bool drawHeadersSheet(std::size_t index);  // true while it is shown
     int db_copy_asked_    = 0;      // Ctrl+K asked the copy menu: 1 to copy, 2 to move
     bool db_delete_asked_ = false;  // Ctrl+K asked the chosen games deleted
     // The Board's game put into the session's scratch database (#156, Ctrl+K).

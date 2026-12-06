@@ -62,37 +62,33 @@ void cellText(const std::string& text, std::optional<ImU32> colour = std::nullop
         ImGui::SetTooltip("%s", text.c_str());
 }
 
-// Two segments, the mockup's switch: true when the choice changed.
-bool twoSegments(const char* id, const char* first, const char* second, bool& on_second) {
+// Segments, the mockup's switch of several: the one chosen now (as before when none was clicked).
+int segments(const char* id, const char* const* labels, int count, int on) {
     ImGui::PushID(id);
-    bool changed = false;
     const ImVec2 pad(px(10), px(3));
     const auto start = ImGui::GetCursorScreenPos();
-    const float w1   = ImGui::CalcTextSize(first).x + pad.x * 2;
-    const float w2   = ImGui::CalcTextSize(second).x + pad.x * 2;
     const float h    = ImGui::GetTextLineHeight() + pad.y * 2;
-    auto* dl         = ImGui::GetWindowDrawList();
-    dl->AddRectFilled(ImVec2(start.x - px(2), start.y - px(2)), ImVec2(start.x + w1 + w2 + px(2), start.y + h + px(2)),
+    float total      = 0;
+    for (int k = 0; k < count; ++k) total += ImGui::CalcTextSize(labels[k]).x + pad.x * 2;
+    auto* dl = ImGui::GetWindowDrawList();
+    dl->AddRectFilled(ImVec2(start.x - px(2), start.y - px(2)), ImVec2(start.x + total + px(2), start.y + h + px(2)),
                       ImGui::GetColorU32(ImGuiCol_FrameBg), h * 0.4f);
-    for (int k = 0; k < 2; ++k) {
-        const char* label = k == 0 ? first : second;
-        const float w     = k == 0 ? w1 : w2;
-        const bool on     = (k == 1) == on_second;
-        const auto pos    = ImGui::GetCursorScreenPos();
-        if (ImGui::InvisibleButton(label, ImVec2(w, h)) && !on) {
-            on_second = k == 1;
-            changed   = true;
-        }
+    int chosen = on;
+    for (int k = 0; k < count; ++k) {
+        const float w  = ImGui::CalcTextSize(labels[k]).x + pad.x * 2;
+        const bool now = k == on;
+        const auto pos = ImGui::GetCursorScreenPos();
+        if (ImGui::InvisibleButton(labels[k], ImVec2(w, h)) && !now) chosen = k;
         const bool hovered = ImGui::IsItemHovered();
-        if (on || hovered)
+        if (now || hovered)
             dl->AddRectFilled(pos, ImVec2(pos.x + w, pos.y + h),
-                              on ? ui::CARD_BG : ImGui::GetColorU32(ImGuiCol_FrameBgHovered), h * 0.35f);
+                              now ? ui::CARD_BG : ImGui::GetColorU32(ImGuiCol_FrameBgHovered), h * 0.35f);
         dl->AddText(ImVec2(pos.x + pad.x, pos.y + pad.y),
-                    on ? ImGui::GetColorU32(ImGuiCol_Text) : ImGui::GetColorU32(ImGuiCol_TextDisabled), label);
-        if (k == 0) ImGui::SameLine(0, 0);
+                    now ? ImGui::GetColorU32(ImGuiCol_Text) : ImGui::GetColorU32(ImGuiCol_TextDisabled), labels[k]);
+        if (k + 1 < count) ImGui::SameLine(0, 0);
     }
     ImGui::PopID();
-    return changed;
+    return chosen;
 }
 
 // "October 2026", or "January 2026 to June 2026".
@@ -143,10 +139,19 @@ void issueLine(ui::Icon icon, ImU32 tone, const std::string& title, const std::s
 // The lists of tournaments
 
 bool App::drawListSwitch() {
-    bool tournaments = db_tournaments_;
-    if (!twoSegments("##list_switch", TR("Games"), TR("Tournaments"), tournaments)) return false;
-    db_tournaments_ = tournaments;
-    if (!tournaments) leaveCrosstable();
+    // A database's games, its tournaments (#92), and its names (#159, #165): Alt+1 to Alt+6.
+    const char* labels[] = {TR("Games"),      TR("Tournaments"), TR("Players"),
+                            TR("Annotators"), TR("Sources"),     TR("Teams")};
+    const int on         = db_tournaments_ ? 1 : db_names_tab_;
+    int chosen           = segments("##list_switch", labels, 6, on);
+    for (int k = 0; k < 6; ++k)
+        if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) chosen = k;
+    if (chosen == on) return false;
+    db_tournaments_ = chosen == 1;
+    db_names_tab_   = chosen >= 2 ? chosen : 0;
+    db_name_row_    = 0;
+    db_name_pair_.clear();
+    if (chosen != 1) leaveCrosstable();
     return true;
 }
 
@@ -380,6 +385,7 @@ void App::drawTournamentList(std::size_t database) {
     if (!rows.empty()) tournament_row_ = std::min(tournament_row_, rows.size() - 1);
 
     std::optional<std::size_t> open;
+    std::optional<std::size_t> edit;  // its games' headers edited (#159)
     std::optional<std::size_t> system_menu;
     constexpr auto flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg |
                            ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingFixedFit;
@@ -417,6 +423,7 @@ void App::drawTournamentList(std::size_t database) {
                 tournament_row_ = std::min(tournament_row_ + 20, rows.size() - 1);
             if (ImGui::IsKeyPressed(ImGuiKey_PageUp)) tournament_row_ = tournament_row_ > 20 ? tournament_row_ - 20 : 0;
             if (keyboard::enterPressed()) open = rows[tournament_row_];
+            if (keyboard::plain() && ImGui::IsKeyPressed(ImGuiKey_E, false)) edit = rows[tournament_row_];
         }
         ImGuiListClipper clipper;
         clipper.Begin(static_cast<int>(rows.size()));
@@ -531,6 +538,17 @@ void App::drawTournamentList(std::size_t database) {
         ImGui::EndPopup();
     }
     if (open) openCrosstable(database, list.tournaments[*open].key);
+    // A tournament's data edited once for all its games (#159, M18, board 2), in the list's place.
+    if (edit && !entry.source) {
+        if (const auto db = s.open(database)) {
+            const auto snap = db->snapshot();
+            const auto& t   = list.tournaments[*edit];
+            std::atomic<bool> no{false};
+            auto ids        = study::tournamentGames(*snap, t.ref, no);
+            db_tournaments_ = false;
+            openHeadersSheet(database, std::move(ids), std::string(snap->name(t.event)));
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

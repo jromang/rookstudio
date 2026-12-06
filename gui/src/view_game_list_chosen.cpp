@@ -229,7 +229,7 @@ void App::pollListCopy() {
 }
 
 void App::startListEdit(std::size_t index, std::vector<study::GameId> ids,
-                        std::function<bool(study::ImportedGame&)> edit, std::string what) {
+                        std::function<bool(study::GameId, study::ImportedGame&)> edit, std::string what) {
     auto& s = shelf();
     if (!db_edit_job_.idle() || index >= s.entries().size() || ids.empty()) return;
     const auto db = s.open(index);
@@ -461,7 +461,7 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
             const bool off = common & bit;
             startListEdit(
                 index, targets,
-                [bit, off](study::ImportedGame& g) {
+                [bit, off](study::GameId, study::ImportedGame& g) {
                     const auto marks = study::gameMarks(g.tags);
                     return study::setGameMarks(
                         g, off ? static_cast<uint16_t>(marks & ~bit) : static_cast<uint16_t>(marks | bit));

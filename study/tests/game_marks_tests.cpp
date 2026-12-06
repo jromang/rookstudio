@@ -66,8 +66,8 @@ TEST_CASE("edit games: the games changed replaced in one commit a batch, their s
     std::atomic<bool> cancel{false};
     const std::vector<GameId> ids{0, 1, 2};
     const auto report = editGames(
-        *db, *db->snapshot(), ids, [](ImportedGame& g) { return g.moves.size() > 0 && setGameMarks(g, MARK_MODEL); },
-        progress, cancel, 2);
+        *db, *db->snapshot(), ids,
+        [](GameId, ImportedGame& g) { return g.moves.size() > 0 && setGameMarks(g, MARK_MODEL); }, progress, cancel, 2);
     CHECK(report.changed == 3);
     CHECK(report.before.size() == 3);
     const auto snap = db->snapshot();
@@ -77,7 +77,30 @@ TEST_CASE("edit games: the games changed replaced in one commit a batch, their s
     for (GameId id = 0; id < 3; ++id) CHECK(gameMarks(*db->snapshot(), id) == 0);
 
     // A game the edit leaves as it is: not replaced.
-    const auto none = editGames(*db, *db->snapshot(), ids, [](ImportedGame&) { return false; }, progress, cancel);
+    const auto none =
+        editGames(*db, *db->snapshot(), ids, [](GameId, ImportedGame&) { return false; }, progress, cancel);
     CHECK(none.changed == 0);
     CHECK(none.before.empty());
+}
+
+TEST_CASE("set game tag: the result tag also the game's result and its text's last word") {
+    ImportedGame g;
+    REQUIRE(readImportedGame("[White \"A\"]\n[Black \"B\"]\n[Result \"1-0\"]\n\n1. f3 {weak} e5 2. g4 Qh4# 1-0\n", g));
+    REQUIRE_FALSE(g.text.empty());
+    CHECK(g.result == '1');
+    CHECK(setGameTag(g, "Result", "0-1"));
+    CHECK(g.result == '0');
+    const auto pgn = importedPgn(g);
+    CHECK(pgn.find("[Result \"0-1\"]") != std::string::npos);
+    CHECK(pgn.find("Qh4# 0-1") != std::string::npos);
+    ImportedGame back;
+    REQUIRE(readImportedGame(pgn, back));
+    CHECK(back.result == '0');
+    // The tag already so, the game's result not: changed all the same.
+    g.result = '1';
+    CHECK(setGameTag(g, "Result", "0-1"));
+    CHECK(g.result == '0');
+    auto plain = fcg::test::make(Spec{"1. e4 e5", '1'}, 0);
+    CHECK(setGameTag(plain, "Result", "1/2-1/2"));
+    CHECK(plain.result == '=');
 }

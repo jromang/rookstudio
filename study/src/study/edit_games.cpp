@@ -3,7 +3,7 @@
 namespace fcg::study {
 
 EditReport editGames(Database& db, const Snapshot& snapshot, std::span<const GameId> ids,
-                     const std::function<bool(ImportedGame&)>& edit, JobProgress& progress,
+                     const std::function<bool(GameId, ImportedGame&)>& edit, JobProgress& progress,
                      const std::atomic<bool>& cancel, std::size_t batch) {
     EditReport report;
     progress.total = ids.size();
@@ -25,7 +25,7 @@ EditReport editGames(Database& db, const Snapshot& snapshot, std::span<const Gam
         progress.done.fetch_add(1);
         if (id >= snapshot.games() || snapshot.deleted(id)) continue;
         auto game = snapshot.game(id);
-        if (!edit(game)) continue;
+        if (!edit(id, game)) continue;
         Database::Merge m;
         m.keep = id;
         m.game = std::move(game);

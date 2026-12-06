@@ -51,7 +51,7 @@ bool readImportedGame(std::string_view text, ImportedGame& out);
 // tags, the rest of the text as it was; what the Board and an export then read is what the tags say.
 void syncTextTags(ImportedGame& game);
 // A tag set (added after the others when the game has none), or taken out when `value` is empty; the text kept in
-// step. True when the game changed.
+// step (the Result tag's value also the game's result and its text's last word). True when the game changed.
 bool setGameTag(ImportedGame& game, std::string_view key, const std::string& value);
 
 // Why a damaged game's moves stop where they do: the move its text has there, which could not be read or is not

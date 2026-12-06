@@ -1062,10 +1062,11 @@ bool App::applyChessFocusWord(const std::string& w) {
         db_selected_ = 0;
     });
     words.on({"databases-care", "databases-care=*"}, [&] {
-        // databases-care[=names|checks|check|pair]: the first database's maintenance (#88), at that part; check:
-        // its check started; pair: its first group of duplicates compared.
+        // databases-care[=names|games|checks|check|pair]: the first database's maintenance (#88), at that part;
+        // games: what the games say (#160); check: its check started; pair: its first group of duplicates compared.
         const auto part = w.size() > 15 ? w.substr(15) : std::string("duplicates");
         openCare(0, part == "names"                       ? CarePart::Names
+                    : part == "games"                     ? CarePart::Games
                     : part == "checks" || part == "check" ? CarePart::Checks
                                                           : CarePart::Duplicates);
         if (care_) {

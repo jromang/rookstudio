@@ -22,11 +22,11 @@ struct EditReport {
     bool cancelled = false;  // stopped between two batches: the batches committed stay
 };
 
-// `edit` changes a game and says whether it did; the games it changed replace theirs, `batch` at a time. The deleted
-// games and the numbers the snapshot does not have are passed over. Throws what Database::merge() throws (the batches
-// before stay, their states in no report: the caller says the change is half done).
+// `edit` changes a game (its number given) and says whether it did; the games it changed replace theirs, `batch` at a
+// time. The deleted games and the numbers the snapshot does not have are passed over. Throws what Database::merge()
+// throws (the batches before stay, their states in no report: the caller says the change is half done).
 [[nodiscard]] EditReport editGames(Database& db, const Snapshot& snapshot, std::span<const GameId> ids,
-                                   const std::function<bool(ImportedGame&)>& edit, JobProgress& progress,
+                                   const std::function<bool(GameId, ImportedGame&)>& edit, JobProgress& progress,
                                    const std::atomic<bool>& cancel, std::size_t batch = 5000);
 
 }  // namespace fcg::study

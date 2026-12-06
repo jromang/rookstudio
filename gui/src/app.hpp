@@ -33,6 +33,7 @@
 #include <study/duplicates.hpp>
 #include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
+#include <study/game_checks.hpp>
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
 #include <study/query.hpp>
@@ -580,13 +581,30 @@ class App {
     // open, from a database's ⋯, an import's report or Ctrl+K: its duplicate games, its players' names and FIDE's
     // rating list, its check and its compaction. Each long task runs in the background, one at a time; Ctrl+Z undoes
     // the merges and the names brought together; "Undo the compaction" puts its old files back until RookStudio closes.
-    enum class CarePart { Duplicates, Names, Checks };
+    enum class CarePart { Duplicates, Names, Games, Checks };
     void openCare(int database, CarePart part);
     void drawCareItems(int database);  // the items that open it, in a database's context menu and its ⋯
     void drawCare();
     void drawCareDuplicates(std::size_t index);
     void drawCarePair(std::size_t index);
     void drawCareNames(std::size_t index);
+    // What the games say (#160, M18, board 4): checked in the background, the findings with their fixes to tick.
+    struct GamesCheck {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        std::vector<study::GameFinding> findings;
+        std::vector<char> on;          // a finding's fix to apply
+        std::array<bool, 4> closed{};  // its groups folded
+        double seconds = 0;
+    };
+    std::optional<GamesCheck> care_games_;
+    struct GamesCheckState : study::JobProgress {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        std::chrono::steady_clock::time_point started;
+    };
+    Job<std::vector<study::GameFinding>, GamesCheckState> care_games_job_{jobs_};
+    void drawCareGames(std::size_t index);
     void drawFideListCard();
     void drawCareChecks(std::size_t index);
     void pollCare();  // each frame: a task that ended taken, a database whose snapshot changed looked at again
@@ -843,7 +861,7 @@ class App {
     };
     Job<study::EditReport, ListEditState> db_edit_job_{jobs_};
     void startListEdit(std::size_t index, std::vector<study::GameId> ids,
-                       std::function<bool(study::ImportedGame&)> edit, std::string what);
+                       std::function<bool(study::GameId, study::ImportedGame&)> edit, std::string what);
     void pollListEdit();
     // The game list's columns (#158): one to show or hide asked (applied in the table), those shown last frame (a bit
     // a column), the widths fitted to their content once.

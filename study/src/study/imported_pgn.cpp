@@ -95,13 +95,31 @@ void syncTextTags(ImportedGame& game) {
 }
 
 bool setGameTag(ImportedGame& game, std::string_view key, const std::string& value) {
+    // The result is also the game's own field (its column) and the last word of its text.
+    bool result_changed = false;
+    if (key == "Result") {
+        const char r = value == "1-0" ? '1' : value == "0-1" ? '0' : (value == "1/2-1/2" || value == "½-½") ? '=' : '*';
+        const char was = game.result;
+        game.result    = r;
+        result_changed = was != r;
+        if (!game.text.empty() && was != r) {
+            const auto token = [](char c) -> std::string {
+                return c == '1' ? "1-0" : c == '0' ? "0-1" : c == '=' ? "1/2-1/2" : "*";
+            };
+            auto end             = game.text.find_last_not_of(" \t\r\n");
+            const auto old_token = token(was);
+            if (end != std::string::npos && end + 1 >= old_token.size() &&
+                game.text.compare(end + 1 - old_token.size(), old_token.size(), old_token) == 0)
+                game.text.replace(end + 1 - old_token.size(), old_token.size(), token(r));
+        }
+    }
     auto& tags    = game.tags;
     const auto it = std::find_if(tags.begin(), tags.end(), [&](const auto& t) { return t.first == key; });
     if (value.empty()) {
-        if (it == tags.end()) return false;
+        if (it == tags.end()) return result_changed;
         tags.erase(it);
     } else if (it != tags.end()) {
-        if (it->second == value) return false;
+        if (it->second == value) return result_changed;
         it->second = value;
     } else {
         tags.emplace_back(std::string(key), value);

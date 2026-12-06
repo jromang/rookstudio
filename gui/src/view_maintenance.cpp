@@ -552,10 +552,11 @@ void App::drawCare() {
     ui::guideLink("care_help", guide::topics::Maintenance);
 
     // The three parts.
-    const char* parts[] = {TR("Duplicate games"), TR("Players' names"), TR("Check and compact")};
+    const char* parts[] = {TR("Duplicate games"), TR("Players' names"), TR("What the games say"),
+                           TR("Check and compact")};
     if (ImGui::BeginTabBar("##care_parts")) {
         const int asked = care_->tab_shown != static_cast<int>(care_->part) ? static_cast<int>(care_->part) : -1;
-        for (int i = 0; i < 3; ++i) {
+        for (int i = 0; i < 4; ++i) {
             if (ImGui::BeginTabItem(parts[i], nullptr, asked == i ? ImGuiTabItemFlags_SetSelected : 0)) {
                 if (asked < 0) care_->part = static_cast<CarePart>(i);
                 ImGui::EndTabItem();
@@ -657,6 +658,11 @@ void App::drawCare() {
             drawCareNames(index);
             break;
         }
+        case CarePart::Games: {
+            ui::TopicRegion part(guide::topics::CheckCompact);
+            drawCareGames(index);
+            break;
+        }
         case CarePart::Checks: {
             ui::TopicRegion part(guide::topics::CheckCompact);
             drawCareChecks(index);
@@ -670,6 +676,8 @@ void App::drawCare() {
     if (!typing && !care_job_ && !db->readOnly() && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
         if (!care_->undo.empty())
             careUndo();
+        else if (db_undo_ && db_undo_->folder == care_->folder)
+            undoListChange();  // the fixes of what the games say (#160)
         else
             care_->said = TR("Nothing to undo here.");
     }
@@ -1827,6 +1835,205 @@ void App::drawCareHomeNotice() {
         if (ImGui::SmallButton(TR("See them##damaged"))) openCare(static_cast<int>(i), CarePart::Checks);
         ImGui::PopID();
     }
+}
+
+}  // namespace fcg
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What the games say (#160, M18, board 4).
+
+namespace fcg {
+
+namespace {
+
+std::string resultWords(char r) { return r == '1' ? "1-0" : r == '0' ? "0-1" : r == '=' ? "½-½" : "*"; }
+
+// A finding in words: what is wrong, and the fix proposed.
+std::pair<std::string, std::string> findingWords(const study::GameFinding& f) {
+    switch (f.kind) {
+        case study::FindingKind::Result: {
+            const auto written = resultWords(f.recorded);
+            if (f.why == study::GameFinding::Why::Mate)
+                return {
+                    trf("Written {}: {} is mated on the board.", written, f.value == "0-1" ? TR("White") : TR("Black")),
+                    trf("Correct to {}", f.value == "1/2-1/2" ? "½-½" : f.value)};
+            if (f.why == study::GameFinding::Why::Stalemate)
+                return {trf("Written {}: stalemate on the board.", written), TR("Correct to ½-½")};
+            return {trn("Written {}: {} is {} pawn ahead at the end. A loss on time, or a typo?",
+                        "Written {}: {} is {} pawns ahead at the end. A loss on time, or a typo?",
+                        static_cast<uint64_t>(std::abs(f.material)), written,
+                        f.material > 0 ? TR("White") : TR("Black"), std::abs(f.material)),
+                    trf("Correct to {}, or leave it", f.value)};
+        }
+        case study::FindingKind::Date:
+            return {trf("Dated {}: the month has no such day.", study::dateText(f.date)),
+                    trf("Change to {}?", f.value)};
+        case study::FindingKind::Round:
+            return {trf("{} plays twice in round {} of this event.", f.name, f.round), TR("To be seen in the game")};
+        case study::FindingKind::Rating:
+            return {trn("{} rated {}; their {} other game of the month: about {}.",
+                        "{} rated {}; their {} other games of the month: about {}.", static_cast<uint64_t>(f.games),
+                        f.name, f.elo, f.games, f.median),
+                    trf("Set to {}? Or clear it", f.value)};
+    }
+    return {};
+}
+
+}  // namespace
+
+void App::drawCareGames(std::size_t index) {
+    auto& s       = shelf();
+    const auto db = s.open(index);
+    if (!db) return;
+    const auto snapshot = db->snapshot();
+    const auto& folder  = s.entries()[index].folder;
+    // Read in the background when shown, again once the database changed.
+    if (care_games_job_.ready()) {
+        const auto& st = care_games_job_.state();
+        GamesCheck c;
+        c.folder     = st.folder;
+        c.generation = st.generation;
+        c.seconds    = std::chrono::duration<double>(std::chrono::steady_clock::now() - st.started).count();
+        try {
+            c.findings = care_games_job_.take();
+        } catch (const std::exception& e) {
+            care_->said = trf("The games could not be read: {}.", storeErrorText(e));
+            return;
+        }
+        for (const auto& f : c.findings) c.on.push_back(f.sure && !f.tag.empty() ? 1 : 0);
+        care_games_ = std::move(c);
+    }
+    const bool current =
+        care_games_ && care_games_->folder == folder && care_games_->generation == snapshot->generation();
+    if (!current) {
+        const bool running = !care_games_job_.idle() && care_games_job_.state().folder == folder &&
+                             care_games_job_.state().generation == snapshot->generation();
+        if (!running) {
+            auto& st      = care_games_job_.start([snapshot](TaskState<GamesCheckState>& job) {
+                study::enterBackground();
+                return study::checkGames(*snapshot, job, job.cancel);
+            });
+            st.folder     = folder;
+            st.generation = snapshot->generation();
+            st.started    = std::chrono::steady_clock::now();
+        }
+        const auto& st   = care_games_job_.state();
+        const auto total = std::max<uint64_t>(st.total.load(), 1);
+        ImGui::ProgressBar(static_cast<float>(st.done.load()) / static_cast<float>(total), ImVec2(px(320), 0),
+                           TR("Reading the games…"));
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Cancel##games_check"))) care_games_job_.cancel();
+        ImGui::TextDisabled("%s", TR("The database stays open and usable meanwhile."));
+        if (!care_games_ || care_games_->folder != folder) return;
+    }
+    auto& c          = *care_games_;
+    const auto games = snapshot->games() - snapshot->deletedCount();
+    ImGui::PushTextWrapPos();
+    ImGui::TextUnformatted(
+        trf("{} read in {:.0f} s · {} · nothing changes before Apply",
+            trn("{} game", "{} games", games, ui::exactCount(games)), c.seconds,
+            trn("{} point found", "{} points found", c.findings.size(), ui::exactCount(c.findings.size())))
+            .c_str());
+    ImGui::PopTextWrapPos();
+    if (c.findings.empty()) {
+        ImGui::TextDisabled("%s", TR("Nothing to say: the results, dates, rounds and ratings agree."));
+        return;
+    }
+    const char* titles[] = {TR("A result the final position contradicts"), TR("Dates that cannot be"),
+                            TR("Rounds that do not follow"),
+                            TR("A rating far from the player's other games that month")};
+    std::size_t ticked   = 0;
+    for (int kind = 0; kind < 4; ++kind) {
+        std::vector<std::size_t> rows;
+        for (std::size_t i = 0; i < c.findings.size(); ++i)
+            if (static_cast<int>(c.findings[i].kind) == kind) rows.push_back(i);
+        if (rows.empty()) continue;
+        ImGui::PushID(kind);
+        ImGui::SetNextItemOpen(!c.closed[static_cast<std::size_t>(kind)], ImGuiCond_Always);
+        const bool open =
+            ImGui::CollapsingHeader(fmt::format("{} · {}###group", titles[kind], ui::exactCount(rows.size())).c_str());
+        c.closed[static_cast<std::size_t>(kind)] = !open;
+        if (open && ImGui::BeginTable("##findings", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, px(28));
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, px(90));
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.6f);
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+            for (const auto i : rows) {
+                const auto& f          = c.findings[i];
+                const auto [what, fix] = findingWords(f);
+                ImGui::PushID(static_cast<int>(i));
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                bool on = c.on[i];
+                ImGui::BeginDisabled(f.tag.empty());
+                if (ImGui::Checkbox("##on", &on)) c.on[i] = on;
+                ImGui::EndDisabled();
+                ImGui::TableNextColumn();
+                if (ImGui::SmallButton(trf("No. {}", ui::exactCount(f.id + 1)).c_str())) {
+                    // The game in the list, alone.
+                    db_only_      = std::vector<study::GameId>{f.id};
+                    db_only_said_ = trf("game {}", ui::exactCount(f.id + 1));
+                    db_list_      = true;
+                    db_names_tab_ = 0;
+                    care_.reset();
+                    ImGui::PopID();
+                    ImGui::EndTable();
+                    ImGui::PopID();
+                    return;
+                }
+                ImGui::TableNextColumn();
+                ImGui::TextWrapped("%s", what.c_str());
+                ImGui::TableNextColumn();
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(on ? ui::GOOD : ui::MUTED), "%s", fix.c_str());
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        ImGui::PopID();
+    }
+    for (const auto v : c.on) ticked += v;
+    ImGui::Separator();
+    ImGui::BeginDisabled(ticked == 0 || !db_edit_job_.idle());
+    if (ui::primaryButton(
+            ticked == 0 ? TR("Nothing ticked")
+                        : trn("Apply the {} fix ticked", "Apply the {} fixes ticked", ticked, ui::exactCount(ticked))
+                              .c_str())) {
+        // Each game's fixes, applied together; a guessed one only when ticked.
+        auto fixes = std::make_shared<std::map<study::GameId, std::vector<std::pair<std::string, std::string>>>>();
+        std::vector<study::GameId> ids;
+        for (std::size_t i = 0; i < c.findings.size(); ++i) {
+            if (!c.on[i] || c.findings[i].tag.empty()) continue;
+            (*fixes)[c.findings[i].id].emplace_back(c.findings[i].tag, c.findings[i].value);
+            ids.push_back(c.findings[i].id);
+        }
+        std::sort(ids.begin(), ids.end());
+        ids.erase(std::unique(ids.begin(), ids.end()), ids.end());
+        startListEdit(
+            index, std::move(ids),
+            [fixes](study::GameId id, study::ImportedGame& g) {
+                bool changed = false;
+                if (const auto it = fixes->find(id); it != fixes->end())
+                    for (const auto& [tag, value] : it->second) changed |= study::setGameTag(g, tag, value);
+                return changed;
+            },
+            trn("{} fix of what the games say", "{} fixes of what the games say", ticked, ui::exactCount(ticked)));
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Copy the report"))) {
+        std::string text;
+        for (const auto& f : c.findings) {
+            const auto [what, fix] = findingWords(f);
+            text += trf("Game {}: {} {}\n", ui::exactCount(f.id + 1), what, fix);
+        }
+        ImGui::SetClipboardText(text.c_str());
+        care_->said = TR("The report is in the clipboard.");
+    }
+    drawListNotice();
+    ImGui::PushTextWrapPos();
+    ImGui::TextDisabled("%s", TR("A guessed fix (a date, a rating, a result against the material) is never ticked by "
+                                 "itself. Applied in the background, undone by Ctrl+Z."));
+    ImGui::PopTextWrapPos();
 }
 
 }  // namespace fcg

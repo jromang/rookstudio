@@ -138,7 +138,7 @@ void App::drawNameTab(std::size_t index) {
             const std::string from = gone.name, to = keep.name;
             startListEdit(
                 index, gone.games,
-                [tag, from, to](study::ImportedGame& g) {
+                [tag, from, to](study::GameId, study::ImportedGame& g) {
                     bool changed = false;
                     for (const auto& key : tag == "Team" ? std::vector<std::string>{"WhiteTeam", "BlackTeam"}
                                                          : std::vector<std::string>{tag}) {
@@ -446,7 +446,9 @@ bool App::drawHeadersSheet(std::size_t index) {
         (!edit.empty() && !typing && keyboard::enterPressed())) {
         startListEdit(
             index, h.ids,
-            [edit, rating = h.rating](study::ImportedGame& g) { return study::applyHeaderEdit(g, edit, rating); },
+            [edit, rating = h.rating](study::GameId, study::ImportedGame& g) {
+                return study::applyHeaderEdit(g, edit, rating);
+            },
             trn("Headers of {} game edited", "Headers of {} games edited", n, ui::exactCount(n)));
         db_headers_.reset();
         return true;

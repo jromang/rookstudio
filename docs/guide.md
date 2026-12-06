@@ -1639,7 +1639,7 @@ is restored as a new database, its contents checked, the original never touched.
 A double click on a `.pgn`, `.fen` or `.epd` file can open RookStudio: one game on the Board, several on the Databases
 page, read without a copy (*Import into a new database* copies them in one gesture); several positions are imported
 into a new database named after the file. Which types are chosen at the first start (`.pgn` ticked), and later in
-*Settings*, *Open from the file manager*. On Windows, RookStudio is written in your account's settings: it becomes the
+*Settings*, *Files*. On Windows, RookStudio is written in your account's settings: it becomes the
 program of the types no other program has, and *Open with* offers it for the others. On Linux, it is declared to your
 desktop (a desktop file in your applications, the FEN and EPD types), and the file manager offers it: you choose it.
 On macOS, the application declares the types itself. A file given on the command line (`rookstudio game.pgn`) opens

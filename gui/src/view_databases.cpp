@@ -968,7 +968,11 @@ void App::drawDatabases() {
         ImGui::Dummy(ImVec2(0, px(6)));
     }
 
-    // What can be done with it.
+    // What can be done with it, on as many lines as the width needs (a translation's longer labels).
+    const auto sameLineOrWrap = [](float next) {
+        const float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
+        if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + next <= right) ImGui::SameLine();
+    };
     ImGui::BeginDisabled(!facts.error.empty());
     if (!db_naming_ && !ImGui::GetIO().WantTextInput) {
         ImGui::SetKeyOwner(ImGuiKey_Enter, ImGui::GetID("##db_shelf_keys"));  // Enter is this page's: the list
@@ -1018,18 +1022,18 @@ void App::drawDatabases() {
         ImGui::EndChild();
         return;
     }
-    ImGui::SameLine();
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Import into this database…")).x + px(40));
     ImGui::BeginDisabled(s.import() != nullptr || !facts.error.empty());
     if (ui::iconButton("db_import_here", ui::Icon::Folder, TR("Import into this database…")))
         openGamesImport(gameFiles());
     ImGui::EndDisabled();
-    ImGui::SameLine();
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Report")).x + px(40));
     ImGui::BeginDisabled(!facts.error.empty() || facts.games == 0);
     if (ui::iconButton("db_report_whole", ui::Icon::Chart, TR("Report"))) openListReport(false);
     ImGui::EndDisabled();
-    ImGui::SameLine();
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Open the folder")).x + px(40));
     if (ui::iconButton("db_folder", ui::Icon::FolderClosed, TR("Open the folder"))) ui::openPath(entries[index].folder);
-    ImGui::SameLine();
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Remove from the list")).x + px(40));
     ImGui::BeginDisabled(s.import() != nullptr && s.import()->index == index);
     if (ImGui::Button(TR("Remove from the list"))) {
         s.remove(index);
@@ -1039,15 +1043,15 @@ void App::drawDatabases() {
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
         ImGui::SetTooltip("%s", TR("Its files stay where they are: Add a database… lists it again."));
     // Its backup in one .zip, and its deletion previewed (#157).
-    ImGui::SameLine();
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Back up…")).x + px(40));
     ImGui::BeginDisabled(!db_folder_job_.idle() || !facts.error.empty());
     if (ImGui::Button(TR("Back up…"))) askBackup(index);
     ImGui::EndDisabled();
-    ImGui::SameLine();
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Delete…")).x + px(40));
     if (ImGui::Button(fmt::format("{}##db_delete_button", TR("Delete…")).c_str())) db_deleting_ = true;
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("Into the system's trash, previewed first · Del"));
     // ⋯: its maintenance (M13, board 1).
-    ImGui::SameLine();
+    sameLineOrWrap(px(36));
     if (ui::iconOnlyButton("##db_more", ui::Icon::More, TR("More: the database's maintenance")))
         ImGui::OpenPopup("##db_more_menu");
     if (ImGui::BeginPopup("##db_more_menu")) {

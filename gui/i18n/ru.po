@@ -20354,6 +20354,9 @@ msgstr "открыта сейчас"
 msgid "open the line on the board"
 msgstr "открыть вариант на доске"
 
+msgid "opened from the file manager"
+msgstr "открываются из файлового менеджера"
+
 msgid "opponents within ±"
 msgstr "соперников в пределах ±"
 

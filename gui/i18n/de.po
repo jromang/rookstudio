@@ -20180,6 +20180,9 @@ msgstr "jetzt geöffnet"
 msgid "open the line on the board"
 msgstr "die Variante auf dem Brett öffnen"
 
+msgid "opened from the file manager"
+msgstr "aus dem Dateimanager geöffnet"
+
 msgid "opponents within ±"
 msgstr "Gegner innerhalb ±"
 

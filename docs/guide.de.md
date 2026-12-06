@@ -1877,12 +1877,12 @@ Strg+K hat *Datenbank umbenennen*, *Datenbank löschen…*, *Datenbank sichern�
 *Datenbanken suchen…*.
 
 ### Dateien aus dem Dateimanager
-<!-- en: files-from-the-file-manager 0d819cae -->
+<!-- en: files-from-the-file-manager b12bbff1 -->
 
 Ein Doppelklick auf eine Datei `.pgn`, `.fen` oder `.epd` kann RookStudio öffnen: eine Partie auf dem Brett, mehrere auf
 der Seite Datenbanken, ohne Kopie gelesen (*In eine neue Datenbank importieren* kopiert sie mit einer Geste); mehrere
 Stellungen werden in eine neue, nach der Datei benannte Datenbank importiert. Welche Typen, wird beim ersten Start
-gewählt (`.pgn` angehakt) und später in *Einstellungen*, *Aus dem Dateimanager öffnen*. Unter Windows wird RookStudio in
+gewählt (`.pgn` angehakt) und später in *Einstellungen*, *Dateien*. Unter Windows wird RookStudio in
 die Einstellungen Ihres Kontos eingetragen: Es wird das Programm der Typen, die noch kein anderes Programm haben, und
 *Öffnen mit* bietet es für die anderen an. Unter Linux wird es Ihrem Desktop bekannt gemacht (eine Desktop-Datei in
 Ihren Anwendungen, die Typen FEN und EPD), und der Dateimanager bietet es an: Sie wählen es. Unter macOS meldet die

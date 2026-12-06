@@ -1825,12 +1825,12 @@ sin tocar nunca el original. Ctrl+K tiene *Renombrar la base de datos*, *Elimina
 de seguridad de la base de datos…*, *Restaurar una copia de seguridad…* y *Buscar bases de datos…*.
 
 ### Archivos desde el gestor de archivos
-<!-- en: files-from-the-file-manager 0d819cae -->
+<!-- en: files-from-the-file-manager b12bbff1 -->
 
 Un doble clic en un archivo `.pgn`, `.fen` o `.epd` puede abrir RookStudio: una partida en el Tablero, varias en la
 página Bases de datos, leídas sin copia (*Importar a una base de datos nueva* las copia en un solo gesto); varias
 posiciones se importan en una base de datos nueva con el nombre del archivo. Los tipos se eligen en el primer inicio
-(`.pgn` marcado), y luego en *Ajustes*, *Abrir desde el gestor de archivos*. En Windows, RookStudio se inscribe en la
+(`.pgn` marcado), y luego en *Ajustes*, *Archivos*. En Windows, RookStudio se inscribe en la
 configuración de su cuenta: pasa a ser el programa de los tipos que ningún otro programa tiene, y *Abrir con* lo ofrece
 para los demás. En Linux, se declara a su escritorio (un archivo desktop en sus aplicaciones, los tipos FEN y EPD), y el
 gestor de archivos lo ofrece: usted lo elige. En macOS, la propia aplicación declara los tipos. Un archivo dado en la

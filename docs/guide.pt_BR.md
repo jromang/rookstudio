@@ -1785,12 +1785,12 @@ página Bases: ele é restaurado como uma nova base, com o conteúdo verificado,
 *Renomear a base*, *Excluir a base…*, *Fazer backup da base…*, *Restaurar um backup…* e *Procurar bases…*.
 
 ### Arquivos do gerenciador de arquivos
-<!-- en: files-from-the-file-manager 0d819cae -->
+<!-- en: files-from-the-file-manager b12bbff1 -->
 
 Um duplo clique num arquivo `.pgn`, `.fen` ou `.epd` pode abrir o RookStudio: uma partida no Tabuleiro, várias na
 página Bases, lidas sem cópia (*Importar para uma nova base* as copia num só gesto); várias posições são importadas
 para uma nova base com o nome do arquivo. Os tipos são escolhidos na primeira execução (`.pgn` marcado), e depois em
-*Preferências*, *Abrir pelo gerenciador de arquivos*. No Windows, o RookStudio é registrado nas configurações da sua
+*Preferências*, *Arquivos*. No Windows, o RookStudio é registrado nas configurações da sua
 conta: ele passa a ser o programa dos tipos que nenhum outro programa tem, e *Abrir com* o oferece para os outros. No
 Linux, ele é declarado ao seu ambiente de trabalho (um arquivo desktop nos seus aplicativos, os tipos FEN e EPD), e o
 gerenciador de arquivos o oferece: você o escolhe. No macOS, o próprio aplicativo declara os tipos. Um arquivo dado na

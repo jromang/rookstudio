@@ -20180,6 +20180,9 @@ msgstr "abierta ahora"
 msgid "open the line on the board"
 msgstr "abrir la línea en el tablero"
 
+msgid "opened from the file manager"
+msgstr "abiertos desde el gestor de archivos"
+
 msgid "opponents within ±"
 msgstr "rivales a ±"
 

@@ -947,10 +947,11 @@ void App::drawSettings() {
            "while it ran), it resumes at the next launch, and the queue goes on after it. A tournament paused or "
            "stopped waits for you."));
 
-    // The files opened from the file manager (#227): declared by the program where its bundle does not.
-    if (file_types::declares()) {
+    // The files opened from the file manager (#227): declared by the program where its bundle does not; a setting of
+    // the Chess space's views (the Engines space's Settings do not change).
+    if (file_types::declares() && chessBoard()) {
         ImGui::Spacing();
-        ui::label(TR("Open from the file manager"), label);
+        ui::label(TR("Files"), label);
         if (!file_types_) file_types_ = file_types::chosen(storage_.root());
         bool types_changed = false;
         for (const char* type : {".pgn", ".fen", ".epd"}) {
@@ -964,6 +965,8 @@ void App::drawSettings() {
                 types_changed = true;
             }
         }
+        ImGui::SameLine(0, px(12));
+        ImGui::TextDisabled("%s", TR("opened from the file manager"));
         if (types_changed)
             file_types_error_ = file_types::choose(storage_.root(), *file_types_, fastchess::engine::xboard_adapter);
         ui::help(

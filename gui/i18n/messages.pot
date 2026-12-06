@@ -20180,6 +20180,9 @@ msgstr ""
 msgid "open the line on the board"
 msgstr ""
 
+msgid "opened from the file manager"
+msgstr ""
+
 msgid "opponents within ±"
 msgstr ""
 

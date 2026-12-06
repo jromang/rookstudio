@@ -1823,12 +1823,12 @@ ha *Rinomina il database*, *Elimina il database…*, *Esegui il backup del datab
 database…*.
 
 ### File dal file manager
-<!-- en: files-from-the-file-manager 0d819cae -->
+<!-- en: files-from-the-file-manager b12bbff1 -->
 
 Un doppio clic su un file `.pgn`, `.fen` o `.epd` può aprire RookStudio: una partita sulla Scacchiera, più partite nella
 pagina Database, lette senza copia (*Importa in un nuovo database* le copia in un solo gesto); più posizioni vengono
 importate in un nuovo database con il nome del file. I tipi si scelgono al primo avvio (`.pgn` spuntato), e poi in
-*Impostazioni*, *Apri dal file manager*. Su Windows, RookStudio viene scritto nelle impostazioni del suo account:
+*Impostazioni*, *File*. Su Windows, RookStudio viene scritto nelle impostazioni del suo account:
 diventa il programma dei tipi che nessun altro programma ha, e *Apri con* lo propone per gli altri. Su Linux, viene
 dichiarato al suo desktop (un file desktop nelle sue applicazioni, i tipi FEN ed EPD), e il file manager lo propone: lo
 sceglie lei. Su macOS, l'applicazione dichiara i tipi da sola. Un file dato sulla riga di comando

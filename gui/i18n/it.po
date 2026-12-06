@@ -20180,6 +20180,9 @@ msgstr "aperta ora"
 msgid "open the line on the board"
 msgstr "apri la linea sulla scacchiera"
 
+msgid "opened from the file manager"
+msgstr "aperti dal file manager"
+
 msgid "opponents within ±"
 msgstr "avversari entro ±"
 

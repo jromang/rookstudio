@@ -1,7 +1,10 @@
 #pragma once
 
-// Lichess's answers kept in the profile (lichess-cache/), so that a position is asked once: the tables' for good (their
-// verdicts do not change), the cloud's a month (view_board_online.cpp).
+// Lichess's answers kept in the profile, so that a position is asked once: the tables' for good (their verdicts do not
+// change), the cloud's a month (view_board_online.cpp), the explorer's (opening_report.cpp). They are kept in
+// lichess-cache/answers.db (#230, study/answer_store.hpp); an answer kept before in a file of its own
+// (lichess-cache/<kind>/<hash>.json) is read the first time it is needed and copied into the database, the file left
+// where it is.
 
 #include <filesystem>
 #include <optional>
@@ -11,6 +14,9 @@
 #include "lichess_api.hpp"
 
 namespace fcg {
+
+// The database of the answers kept.
+[[nodiscard]] std::filesystem::path lichessAnswersFile(const std::filesystem::path& root);
 
 [[nodiscard]] std::optional<lichess::Tablebase> cachedTablebase(const std::filesystem::path& root,
                                                                 const std::string& fen);

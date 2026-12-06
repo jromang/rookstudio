@@ -425,8 +425,10 @@ class EvalsConsumer final : public ZstdConsumer {
         return true;
     }
     nlohmann::json mark() override { return {{"pending", pending_}, {"lines", lines_}}; }
+    // Synced, not only flushed: the checkpoint saved right after counts these rows (#230).
     void commit() override {
-        if (rows_) std::fflush(rows_.get());
+        if (rows_ && !tour::syncFile(rows_.get()))
+            error_ = "cannot write " + rows_file_.string() + " (is the disk full?)";
     }
     void restore(const nlohmann::json& state) override {
         pending_ = state.value("pending", "");

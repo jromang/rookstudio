@@ -291,25 +291,29 @@ void writePolyglotBook(const fs::path& file, std::vector<PolyglotEntry> entries)
     std::error_code ec;
     if (file.has_parent_path()) fs::create_directories(file.parent_path(), ec);
     {
-        std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+        // Synced before it is renamed into place: after a power loss the book is the old one or the new one, whole.
+        std::FILE* out = openFile(tmp, "wb");
+        if (!out) throw std::runtime_error(fmt::format("cannot write {}", tmp.string()));
         std::vector<char> chunk;
         chunk.reserve(16 * 4096);
+        bool ok        = true;
         const auto put = [&](uint64_t v, int bytes) {
             for (int i = bytes - 1; i >= 0; --i) chunk.push_back(static_cast<char>((v >> (8 * i)) & 0xff));
+        };
+        const auto flush = [&] {
+            ok = ok && std::fwrite(chunk.data(), 1, chunk.size(), out) == chunk.size();
+            chunk.clear();
         };
         for (const auto& e : entries) {
             put(e.key, 8);
             put(e.move, 2);
             put(e.weight, 2);
             put(0, 4);  // learn: unused
-            if (chunk.size() >= 16 * 4096) {
-                out.write(chunk.data(), static_cast<std::streamsize>(chunk.size()));
-                chunk.clear();
-            }
+            if (chunk.size() >= 16 * 4096) flush();
         }
-        out.write(chunk.data(), static_cast<std::streamsize>(chunk.size()));
-        out.close();
-        if (!out) {
+        flush();
+        ok = ok && syncFile(out);
+        if (std::fclose(out) != 0 || !ok) {
             fs::remove(tmp, ec);
             throw std::runtime_error(fmt::format("cannot write {}", tmp.string()));
         }
@@ -321,6 +325,7 @@ void writePolyglotBook(const fs::path& file, std::vector<PolyglotEntry> entries)
         fs::remove(tmp, ec);
         throw std::runtime_error(fmt::format("cannot write {}: {}", file.string(), reason));
     }
+    syncFolder(file.parent_path());
 }
 
 PgnBookStats pgnToPolyglot(const fs::path& pgn, const fs::path& bin, const PgnBookOptions& options,

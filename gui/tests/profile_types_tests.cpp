@@ -13,7 +13,9 @@
 #include <string>
 #include <vector>
 
+#include <fmt/include/fmt/format.h>
 #include <json.hpp>
+#include <tour/util.hpp>
 
 #include "assistant_service.hpp"
 #include "console.hpp"
@@ -326,40 +328,61 @@ TEST_CASE("profile types: the account's cache, an entry of another type set asid
         [&] { CHECK_FALSE(back); });
 }
 
-TEST_CASE("profile types: the explorer's cache, a move of another type set aside, the others kept (#143)") {
+TEST_CASE("profile types: the explorer's cache, a move of another type set aside, the others kept (#143, #230)") {
+    // An answer kept by the version before #230, in a file of its own: read entry by entry, then kept in the database
+    // (lichess-cache/answers.db), the file left where it is.
     const test::ScratchDir profile("explorer-types");
-    lichess::Explorer e;
-    e.white   = 10;
-    e.draws   = 5;
-    e.black   = 3;
-    e.opening = "King's Pawn";
-    lichess::ExplorerMove e4;
-    e4.uci                = "e2e4";
-    e4.san                = "e4";
-    e4.white              = 6;
-    auto d4               = e4;
-    d4.uci                = "d2d4";
-    d4.san                = "d4";
-    e.moves               = {e4, d4};
     const std::string key = "lichess|blitz|start";
-    keepExplorer(profile, key, e);
-    fs::path file;
-    for (const auto& entry : fs::directory_iterator(profile / "lichess-cache" / "explorer")) file = entry.path();
-    REQUIRE_FALSE(file.empty());
-    auto j                 = nlohmann::json::parse(test::readFile(file));
-    j["moves"][1]["white"] = "many";
+    const auto file       = profile / "lichess-cache" / "explorer" / fmt::format("{:016x}.json", fnv1a(key));
+    const nlohmann::json old{
+        {"key", key},
+        {"when", 1700000000},
+        {"white", 10},
+        {"draws", 5},
+        {"black", 3},
+        {"eco", "B00"},
+        {"opening", "King's Pawn"},
+        {"moves",
+         {{{"uci", "e2e4"}, {"san", "e4"}, {"white", 6}, {"draws", 0}, {"black", 0}, {"rating", 0}},
+          {{"uci", "d2d4"}, {"san", "d4"}, {"white", "many"}, {"draws", 0}, {"black", 0}}}}};
+    spit(file, old.dump());
     std::optional<std::pair<lichess::Explorer, int64_t>> back;
-    checkReader(
-        file, j.dump(), "moves/#2", [&] { back = keptExplorer(profile, key); },
-        [&] {
-            REQUIRE(back);
-            CHECK(back->first.white == 10);
-            CHECK(back->first.opening == "King's Pawn");
-            REQUIRE(back->first.moves.size() == 1);
-            CHECK(back->first.moves[0].san == "e4");
-            CHECK(back->second > 0);
-        },
-        [&] { CHECK_FALSE(back); });
+    const auto said = saidWhile([&] { back = keptExplorer(profile, key); });
+    saidOnce(said, {"could not be read and", "set aside (moves/#2)", file.filename().string() + ".unreadable"});
+    REQUIRE(back);
+    CHECK(back->first.white == 10);
+    CHECK(back->first.opening == "King's Pawn");
+    REQUIRE(back->first.moves.size() == 1);
+    CHECK(back->first.moves[0].san == "e4");
+    CHECK(back->second == 1700000000);  // its date kept
+    CHECK(test::readFile(fs::path(file).concat(".unreadable")) == old.dump());
+    CHECK(fs::exists(file));
+    CHECK(fs::exists(profile / "lichess-cache" / "answers.db"));
+    // Read again: from the database, nothing more said, nothing more set aside.
+    fs::remove(file);
+    CHECK(saidWhile([&] { back = keptExplorer(profile, key); }).empty());
+    REQUIRE(back);
+    CHECK(back->first.moves.size() == 1);
+    CHECK(back->second == 1700000000);
+
+    // An old file cut short (a power cut while it was written): kept aside and said, nothing kept, asked again.
+    const std::string other = "lichess|rapid|start";
+    const auto cut_file     = profile / "lichess-cache" / "explorer" / fmt::format("{:016x}.json", fnv1a(other));
+    auto cut_json           = old;
+    cut_json["key"]         = other;
+    const auto cut          = cut_json.dump().substr(0, cut_json.dump().size() / 2);
+    spit(cut_file, cut);
+    const auto cut_said = saidWhile([&] { back = keptExplorer(profile, other); });
+    saidOnce(cut_said, {"could not be read: kept as", cut_file.filename().string() + ".unreadable"});
+    CHECK_FALSE(back);
+
+    // An answer kept now reads back from the database.
+    lichess::Explorer e;
+    e.white = 7;
+    keepExplorer(profile, other, e);
+    back = keptExplorer(profile, other);
+    REQUIRE(back);
+    CHECK(back->first.white == 7);
 }
 
 TEST_CASE("profile types: play/games.jsonl, a game of another type or cut short left out and said (#143)") {

@@ -21,6 +21,8 @@
 #include <vector>
 
 #include <fmt/include/fmt/format.h>
+#include <study/answer_store.hpp>
+#include <tour/util.hpp>
 
 #include "board_tables.hpp"
 #include "endgames.hpp"
@@ -260,6 +262,35 @@ TEST_CASE("endgames tab: the profile's answers read before any request, an unkno
     CHECK(sent);
     CHECK(lichess.requests() == 4);
     fs::remove_all(profile);
+}
+
+TEST_CASE("endgames tab: an answer kept in a file of its own before #230 read once, then kept in the database") {
+    Tables lichess;
+    const fcg::test::ScratchDir made("tables-old");
+    bool sent = false;
+    REQUIRE(keptOrAskedTables(made.path(), ROOK_ENDING, sent).value);
+    // The answer as the version before kept it: its JSON in lichess-cache/tablebase/<hash of the position>.json.
+    std::string position;
+    for (int fields = 0; const char c : std::string(ROOK_ENDING)) {
+        if (c == ' ' && ++fields == 4) break;
+        position += c;
+    }
+    const auto kept = study::keptAnswer(lichessAnswersFile(made.path()), "tablebase", position);
+    REQUIRE(kept);
+    const fcg::test::ScratchDir profile("tables-old");
+    const auto old = profile.path() / "lichess-cache" / "tablebase" / fmt::format("{:016x}.json", fnv1a(position));
+    fs::create_directories(old.parent_path());
+    std::ofstream(old, std::ios::binary) << kept->body;
+    CHECK(study::keptAnswers(lichessAnswersFile(profile.path()), "tablebase") == 0);
+    const auto back = cachedTablebase(profile.path(), ROOK_ENDING);
+    REQUIRE(back);
+    CHECK(study::keptAnswers(lichessAnswersFile(profile.path()), "tablebase") == 1);
+    CHECK(fs::exists(old));  // never removed by the move
+    fs::remove(old);
+    REQUIRE(cachedTablebase(profile.path(), ROOK_ENDING));  // from the database now
+    (void)keptOrAskedTables(profile.path(), ROOK_ENDING, sent);
+    CHECK_FALSE(sent);
+    CHECK(lichess.requests() == 1);
 }
 
 TEST_CASE("endgames tab and check: an outage said as one, never as a position the tables do not know") {

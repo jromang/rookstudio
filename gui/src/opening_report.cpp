@@ -13,6 +13,7 @@
 #include <tour/util.hpp>
 
 #include <commentary/position.hpp>
+#include <study/answer_store.hpp>
 #include <study/background.hpp>
 #include <study/scan_board.hpp>
 
@@ -22,6 +23,7 @@
 #include "i18n.hpp"
 #include "mistakes.hpp"
 #include "offline_evals.hpp"
+#include "online_cache.hpp"
 #include "profile_entries.hpp"
 
 namespace fcg {
@@ -366,13 +368,17 @@ commentary::SummaryFigures summaryFigures(const ReportView& view, commentary::La
 
 namespace {
 
+// The file an answer had before the answers moved into the database (#230).
 std::filesystem::path explorerFile(const std::filesystem::path& profile, const std::string& key) {
     return profile / "lichess-cache" / "explorer" / fmt::format("{:016x}.json", fnv1a(key));
 }
 
 }  // namespace
 
-void keepExplorer(const std::filesystem::path& profile, const std::string& key, const lichess::Explorer& answer) {
+namespace {
+
+void keepExplorerAt(const std::filesystem::path& profile, const std::string& key, const lichess::Explorer& answer,
+                    int64_t when) {
     nlohmann::json moves = nlohmann::json::array();
     for (const auto& m : answer.moves)
         moves.push_back({{"uci", m.uci},
@@ -381,43 +387,30 @@ void keepExplorer(const std::filesystem::path& profile, const std::string& key, 
                          {"draws", m.draws},
                          {"black", m.black},
                          {"rating", m.average_rating}});
-    const auto now =
-        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     const nlohmann::json j{{"key", key},
-                           {"when", now},
+                           {"when", when},
                            {"white", answer.white},
                            {"draws", answer.draws},
                            {"black", answer.black},
                            {"eco", answer.eco},
                            {"opening", answer.opening},
                            {"moves", moves}};
-    const auto file = explorerFile(profile, key);
-    std::error_code ec;
-    std::filesystem::create_directories(file.parent_path(), ec);
-    try {
-        tour::replaceFile(file, j.dump());
-    } catch (const std::exception&) {
-    }
+    (void)study::keepAnswer(lichessAnswersFile(profile), "explorer", key, when, j.dump());
 }
 
-std::optional<std::pair<lichess::Explorer, int64_t>> keptExplorer(const std::filesystem::path& profile,
-                                                                  const std::string& key) {
-    // Entry by entry (#143): a figure or a move of another type is set aside and said, the others kept, the file as it
-    // was kept beside it; a file cut short is kept aside and said, and the explorer asked again.
-    const auto file = explorerFile(profile, key);
-    const auto j    = readProfileJson(file);
-    if (!j) return std::nullopt;
-    if (const auto kept = j->find("key"); kept == j->end() || !kept->is_string() || *kept != key) return std::nullopt;
-    ProfileEntries entries(file);
+// An answer from its JSON, entry by entry (#143): a figure or a move of another type set aside in `entries`.
+std::optional<std::pair<lichess::Explorer, int64_t>> explorerOf(const nlohmann::json& j, const std::string& key,
+                                                                ProfileEntries& entries) {
+    if (const auto kept = j.find("key"); kept == j.end() || !kept->is_string() || *kept != key) return std::nullopt;
     lichess::Explorer e;
     int64_t when = 0;
-    entries.entry("white", [&] { e.white = j->value("white", uint64_t{0}); });
-    entries.entry("draws", [&] { e.draws = j->value("draws", uint64_t{0}); });
-    entries.entry("black", [&] { e.black = j->value("black", uint64_t{0}); });
-    entries.entry("eco", [&] { e.eco = j->value("eco", std::string()); });
-    entries.entry("opening", [&] { e.opening = j->value("opening", std::string()); });
-    entries.entry("when", [&] { when = j->value("when", int64_t{0}); });
-    if (const auto moves = j->find("moves"); moves != j->end()) {
+    entries.entry("white", [&] { e.white = j.value("white", uint64_t{0}); });
+    entries.entry("draws", [&] { e.draws = j.value("draws", uint64_t{0}); });
+    entries.entry("black", [&] { e.black = j.value("black", uint64_t{0}); });
+    entries.entry("eco", [&] { e.eco = j.value("eco", std::string()); });
+    entries.entry("opening", [&] { e.opening = j.value("opening", std::string()); });
+    entries.entry("when", [&] { when = j.value("when", int64_t{0}); });
+    if (const auto moves = j.find("moves"); moves != j.end()) {
         if (!moves->is_array()) entries.entry("moves", [] { throw std::runtime_error("not a list"); });
         for (std::size_t i = 0; moves->is_array() && i < moves->size(); ++i) {
             entries.entry(fmt::format("moves/#{}", i + 1), [&] {
@@ -433,8 +426,41 @@ std::optional<std::pair<lichess::Explorer, int64_t>> keptExplorer(const std::fil
             });
         }
     }
-    entries.sayUnread();
     return std::pair{std::move(e), when};
+}
+
+}  // namespace
+
+void keepExplorer(const std::filesystem::path& profile, const std::string& key, const lichess::Explorer& answer) {
+    const auto now =
+        std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+    keepExplorerAt(profile, key, answer, now);
+}
+
+std::optional<std::pair<lichess::Explorer, int64_t>> keptExplorer(const std::filesystem::path& profile,
+                                                                  const std::string& key) {
+    // In the database (#230): an answer not as it was written is asked again.
+    if (const auto kept = study::keptAnswer(lichessAnswersFile(profile), "explorer", key)) {
+        try {
+            ProfileEntries entries(explorerFile(profile, key));
+            auto e = explorerOf(nlohmann::json::parse(kept->body), key, entries);
+            if (e && entries.unread().empty()) return e;
+        } catch (const std::exception&) {
+        }
+        return std::nullopt;
+    }
+    // Kept before in a file of its own: read entry by entry (#143), a figure or a move of another type set aside and
+    // said, the file as it was kept beside it; a file cut short kept aside and said, and the explorer asked again. Then
+    // copied into the database, the file left where it is.
+    const auto file = explorerFile(profile, key);
+    const auto j    = readProfileJson(file);
+    if (!j) return std::nullopt;
+    ProfileEntries entries(file);
+    auto e = explorerOf(*j, key, entries);
+    if (!e) return std::nullopt;
+    entries.sayUnread();
+    keepExplorerAt(profile, key, e->first, e->second);
+    return e;
 }
 
 std::string reportUnanswered(const lichess::Failure& failure) {

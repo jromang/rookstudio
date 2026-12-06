@@ -121,8 +121,9 @@ struct ReportView {
 // A line's codes from a position, as moves.
 [[nodiscard]] std::vector<chess::Move> movesOfCodes(const chess::Board& from, const std::vector<int>& codes);
 
-// Lichess's explorer answers the report showed, kept in the profile (lichess-cache/explorer/, by the Tree tab's key of
-// the question): shown with their date when Lichess cannot be reached.
+// Lichess's explorer answers the report showed, kept in the profile (lichess-cache/answers.db, #230, by the Tree tab's
+// key of the question; one kept before in lichess-cache/explorer/ read once and copied there): shown with their date
+// when Lichess cannot be reached.
 void keepExplorer(const std::filesystem::path& profile, const std::string& key, const lichess::Explorer& answer);
 [[nodiscard]] std::optional<std::pair<lichess::Explorer, int64_t>> keptExplorer(const std::filesystem::path& profile,
                                                                                 const std::string& key);

@@ -98,12 +98,21 @@ bool appendJsonLine(const fs::path& file, const nlohmann::json& line) {
             cut       = in.get(last) && last != '\n';
         }
     }
-    std::ofstream out(file, std::ios::binary | std::ios::app);
-    if (cut) out << '\n';
-    out << line.dump() << '\n';
-    out.close();
-    if (!out.fail()) return true;
-    const auto why = std::generic_category().message(errno);
+    // Synced to the disk (#230), as the profile's files replaced whole are: an answer said saved survives a power
+    // loss; a log made here is in its folder.
+    std::error_code ec;
+    const bool made = !std::filesystem::exists(file, ec);
+    tour::File out(tour::openFile(file, "ab"));
+    const std::string text = (cut ? "\n" : "") + line.dump() + "\n";
+    bool written           = out && std::fwrite(text.data(), 1, text.size(), out.get()) == text.size();
+    written                = written && tour::syncFile(out.get());
+    const int err          = errno;
+    written                = out && std::fclose(out.release()) == 0 && written;
+    if (written) {
+        if (made) tour::syncFolder(file.parent_path());
+        return true;
+    }
+    const auto why = std::generic_category().message(err ? err : errno);
     Console::instance().add(trf("Cannot save {}: {}", file.string(), why), true);
     return false;
 }

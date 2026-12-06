@@ -805,7 +805,11 @@ void EvalsBuilder::add(const EvalsLine& l) {
 
 void EvalsBuilder::openLog(bool truncate) {
     log_file_.reset(tour::openFile(logFile(log_), truncate ? "wb" : "ab"));
-    if (!log_file_) fail("cannot write " + logFile(log_).string());
+    if (!log_file_) {
+        fail("cannot write " + logFile(log_).string());
+        return;
+    }
+    tour::syncFolder(logFile(log_).parent_path());  // a log made here is in its folder before the state names it
 }
 
 void EvalsBuilder::cutRun() {
@@ -896,8 +900,10 @@ void EvalsBuilder::commit() {
             std::memcpy(record + 7, buffer_[i].eval.bytes, 5);
             bytes.insert(bytes.end(), record, record + LOG_RECORD);
         }
+        // Synced, not only flushed: the state saved right after claims these positions, and after a power loss the
+        // log must hold them (#230).
         if (std::fwrite(bytes.data(), 1, bytes.size(), log_file_.get()) != bytes.size() ||
-            std::fflush(log_file_.get()) != 0) {
+            !tour::syncFile(log_file_.get())) {
             fail("cannot write " + logFile(log_).string() + " (is the disk full?)");
             return;
         }

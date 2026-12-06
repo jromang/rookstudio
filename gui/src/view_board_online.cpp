@@ -15,6 +15,7 @@
 #include <imgui.h>
 #include <json.hpp>
 
+#include <study/answer_store.hpp>
 #include <tour/files.hpp>
 #include <tour/util.hpp>
 
@@ -46,32 +47,42 @@ std::string positionOf(const std::string& fen) {
     return out;
 }
 
-std::filesystem::path cacheFile(const std::filesystem::path& root, const char* kind, const std::string& fen) {
+// The file a position's answer had before the answers moved into the database (#230): read once, then kept in the
+// database; the file stays where it is.
+std::filesystem::path legacyFile(const std::filesystem::path& root, const char* kind, const std::string& fen) {
     return root / "lichess-cache" / kind / fmt::format("{:016x}.json", fnv1a(positionOf(fen)));
 }
 
-std::optional<nlohmann::json> readCached(const std::filesystem::path& file, const std::string& fen, int64_t lasts) {
-    std::ifstream in(file, std::ios::binary);
-    if (!in) return std::nullopt;
+// An answer's JSON when it is the position's and not older than `lasts` seconds (0: for good).
+std::optional<nlohmann::json> answerOf(const std::string& text, const std::string& fen, int64_t lasts) {
     try {
-        auto j = nlohmann::json::parse(in);
-        if (j.value("position", std::string()) != positionOf(fen)) return std::nullopt;
+        auto j = nlohmann::json::parse(text);
+        if (!j.is_object() || j.value("position", std::string()) != positionOf(fen)) return std::nullopt;
         if (lasts > 0 && nowSeconds() - j.value("when", int64_t{0}) > lasts) return std::nullopt;
         return j;
     } catch (const std::exception&) {
-        return std::nullopt;
+        return std::nullopt;  // not what was kept: asked again
     }
 }
 
-void writeCached(const std::filesystem::path& file, const std::string& fen, nlohmann::json answer) {
-    std::error_code ec;
-    std::filesystem::create_directories(file.parent_path(), ec);
+std::optional<nlohmann::json> readCached(const std::filesystem::path& root, const char* kind, const std::string& fen,
+                                         int64_t lasts) {
+    const auto db = lichessAnswersFile(root);
+    if (const auto kept = study::keptAnswer(db, kind, positionOf(fen))) return answerOf(kept->body, fen, lasts);
+    std::ifstream in(legacyFile(root, kind, fen), std::ios::binary);
+    if (!in) return std::nullopt;
+    const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const auto j = answerOf(text, fen, 0);
+    if (!j) return std::nullopt;
+    (void)study::keepAnswer(db, kind, positionOf(fen), j->value("when", int64_t{0}), j->dump());
+    return answerOf(text, fen, lasts);
+}
+
+void writeCached(const std::filesystem::path& root, const char* kind, const std::string& fen, nlohmann::json answer) {
+    const auto now     = nowSeconds();
     answer["position"] = positionOf(fen);
-    answer["when"]     = nowSeconds();
-    try {
-        tour::replaceFile(file, answer.dump());
-    } catch (const std::exception&) {
-    }
+    answer["when"]     = now;
+    (void)study::keepAnswer(lichessAnswersFile(root), kind, positionOf(fen), now, answer.dump());
 }
 
 nlohmann::json opt(const std::optional<int>& v) { return v ? nlohmann::json(*v) : nlohmann::json(); }
@@ -172,24 +183,28 @@ std::string trouble(const lichess::Failure& failure, const char* host) {
 
 }  // namespace
 
+std::filesystem::path lichessAnswersFile(const std::filesystem::path& root) {
+    return root / "lichess-cache" / "answers.db";
+}
+
 std::optional<lichess::Tablebase> cachedTablebase(const std::filesystem::path& root, const std::string& fen) {
-    if (const auto cached = readCached(cacheFile(root, "tablebase", fen), fen, 0)) return tablebaseFrom(*cached);
+    if (const auto cached = readCached(root, "tablebase", fen, 0)) return tablebaseFrom(*cached);
     return std::nullopt;
 }
 
 void keepTablebase(const std::filesystem::path& root, const std::string& fen, const lichess::Tablebase& t) {
-    writeCached(cacheFile(root, "tablebase", fen), fen, tablebaseJson(t));
+    writeCached(root, "tablebase", fen, tablebaseJson(t));
 }
 
 std::optional<std::vector<std::string>> cachedTablebaseLine(const std::filesystem::path& root, const std::string& fen) {
-    if (const auto cached = readCached(cacheFile(root, "tablebase-line", fen), fen, 0))
+    if (const auto cached = readCached(root, "tablebase-line", fen, 0))
         return cached->value("moves", std::vector<std::string>{});
     return std::nullopt;
 }
 
 void keepTablebaseLine(const std::filesystem::path& root, const std::string& fen,
                        const std::vector<std::string>& line) {
-    writeCached(cacheFile(root, "tablebase-line", fen), fen, nlohmann::json{{"moves", line}});
+    writeCached(root, "tablebase-line", fen, nlohmann::json{{"moves", line}});
 }
 
 namespace {}  // namespace
@@ -214,13 +229,13 @@ void App::drawBoardOnline() {
         // Kept for good, a verdict not changing; not a position the tables do not know (op1's eight pieces), which
         // they may know later.
         if (answer.value && answer.value->outcome != lichess::Outcome::Unknown)
-            writeCached(cacheFile(root, "tablebase", online_tb_asked_), online_tb_asked_, tablebaseJson(*answer.value));
+            writeCached(root, "tablebase", online_tb_asked_, tablebaseJson(*answer.value));
         online_tb_ = OnlineTablebase{online_tb_asked_, std::move(answer), nowSeconds()};
     }
     if (isReady(online_cloud_job_)) {
         auto answer = online_cloud_job_.get();
         if (answer.value)
-            writeCached(cacheFile(root, "cloud", online_cloud_asked_), online_cloud_asked_, cloudJson(*answer.value));
+            writeCached(root, "cloud", online_cloud_asked_, cloudJson(*answer.value));
         else if (!answer.failed())
             online_not_in_cloud_.insert(positionOf(online_cloud_asked_));
         online_cloud_ = OnlineCloud{online_cloud_asked_, std::move(answer), nowSeconds()};
@@ -257,8 +272,7 @@ void App::drawBoardOnline() {
     if (tb_fits && !local_knows && lichess_.tablebase != 2) {
         if (lichess_.tablebase == 1 || once) {
             if (!online_tb_ || positionOf(online_tb_->fen) != positionOf(fen)) {
-                const auto file = cacheFile(root, "tablebase", fen);
-                if (const auto cached = readCached(file, fen, 0)) {
+                if (const auto cached = readCached(root, "tablebase", fen, 0)) {
                     lichess::Answer<lichess::Tablebase> answer;
                     answer.value = tablebaseFrom(*cached);
                     online_tb_   = OnlineTablebase{fen, std::move(answer), cached->value("when", int64_t{0})};
@@ -299,8 +313,7 @@ void App::drawBoardOnline() {
         if (lichess_.cloud == 1 || once) {
             const bool known_empty = online_not_in_cloud_.count(positionOf(fen)) > 0;
             if (!known_empty && (!online_cloud_ || positionOf(online_cloud_->fen) != positionOf(fen))) {
-                const auto file = cacheFile(root, "cloud", fen);
-                if (const auto cached = readCached(file, fen, 30 * 24 * 3600)) {
+                if (const auto cached = readCached(root, "cloud", fen, 30 * 24 * 3600)) {
                     lichess::Answer<lichess::CloudEval> answer;
                     answer.value  = cloudFrom(*cached);
                     online_cloud_ = OnlineCloud{fen, std::move(answer), cached->value("when", int64_t{0})};

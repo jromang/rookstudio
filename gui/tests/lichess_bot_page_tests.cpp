@@ -547,10 +547,12 @@ TEST_CASE("Lichess bot's module without App: online by Enter, a challenge declin
         REQUIRE(waitUntil([&] { return lichess.eventStreams() == 1; }));
         CHECK(lichess.seen("/api/stream/event").at(0).authorization == "Bearer tok-bot");
 
-        // The bullet challenge declined with Lichess's reason, the blitz one accepted; its game starts.
+        // The bullet challenge declined with Lichess's reason, the blitz one accepted; its game starts. The decline
+        // goes on its own: its game may start before the fake server has it.
         REQUIRE(waitUntil([&] {
             bot.poll();
-            return bot.playing();
+            return bot.playing() && lichess.seen("/api/challenge/cHal0001/decline").size() == 1 &&
+                   lichess.seen("/api/challenge/cHal0002/accept").size() == 1;
         }));
         const auto declined = lichess.seen("/api/challenge/cHal0001/decline");
         REQUIRE(declined.size() == 1);

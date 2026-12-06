@@ -1714,7 +1714,7 @@ A página **Bases** guarda suas bases de partidas: a lista delas à esquerda, as
 base é uma pasta própria (`Name.fcgdb`), lida rapidamente mesmo com milhões de partidas.
 
 ### Importar partidas
-<!-- en: importing-games 8ebdd041 -->
+<!-- en: importing-games 3be603f2 -->
 
 *Nova base* cria uma, nomeada ali mesmo; *Adicionar uma base…* lista uma pasta de base criada em outro lugar, com os
 arquivos deixados onde estão. *Importar para esta base…* recebe um arquivo PGN, ou um arquivo `.zst`, `.gz` ou `.zip`
@@ -1736,23 +1736,141 @@ lidas antes disso ficam mantidas. Depois a árvore de aberturas da base é const
 Um arquivo cujos bytes não são texto (um programa, uma imagem, um arquivo compactado que a importação não conhece) é
 recusado antes de ser lido como PGN: nada é importado, e uma base nova criada para ele não é mantida.
 
+Um arquivo EPD ou FEN (`.epd`, `.fen`) também é aceito, importado ou solto na página: cada posição vira uma partida que
+começa nela, com as operações mantidas: `id` como o evento da partida, os comentários `c0` a `c9` e as outras operações
+(`bm`, `am`…) no primeiro comentário dela. As linhas que não são posições são indicadas no relatório.
+
 Uma base em que outro programa está gravando (outro RookStudio importando para ela, por exemplo) abre somente leitura:
 a lista, a árvore e as buscas funcionam; importar e salvar partidas esperam até esse programa terminar. *Remover da
 lista* deixa os arquivos de uma base onde estão.
 
+### As bases em si
+<!-- en: the-databases-themselves cedc49d9 -->
+
+A lista de bases é agrupada por tipo: *Rascunho*, *Minhas partidas*, *Partidas*, *Aberturas*, *Treino*, depois os
+torneios e arquivos PGN em *Leitura sem cópia*. Uma base arrastada para outro grupo muda de tipo; *Tipo*, sob o nome
+dela, faz o mesmo. A **base de rascunho** da sessão fica sempre no topo: as partidas vão para lá a partir da lista (C,
+depois *Rascunho*), do Tabuleiro (Ctrl+K, *Pôr esta partida na base de rascunho*) ou de uma busca, o tempo de
+organizá-las antes que entrem na base delas; ela é mantida até você esvaziá-la.
+
+F2, ou *Renomear* ao lado do nome dela, renomeia ali mesmo a base escolhida: Enter também renomeia a pasta dela, quando
+nada mais a usa (uma importação, a árvore de aberturas sendo construída), Esc mantém o nome. *Descrevê-la* adiciona uma
+linha dizendo o que ela contém, mostrada sob o nome dela.
+
+*Procurar bases…* lê a sua pasta pessoal e as subpastas dela em segundo plano (deixando de fora as pastas ocultas e o
+perfil do programa), ou outra pasta com *Outra pasta…*; ela lista as bases encontradas, com as já listadas em cinza, e
+*Adicionar as … escolhidas* lista as marcadas, lidas onde estão. *Adicionar uma base…* lista uma pasta de base
+(`.fcgdb`) criada em outro lugar, ou restaura um backup (`.zip`, veja [Backups e versões](#backups-e-versões)).
+
+*Excluir…* (ou Del) mostra ali mesmo o que vai embora: as partidas dela e o espaço que ela ocupa no disco vão para a
+lixeira do sistema, de onde você pode trazê-la de volta (depois *Adicionar uma base…*), e ela sai da lista com as
+versões dela; as partidas copiadas para outras bases ficam lá. Enter a move para a lixeira, Esc a mantém. Quando a
+lixeira recusa (uma unidade de rede, um pendrive), o programa diz por quê, a base é listada de novo, e só *Excluir
+definitivamente* remove os arquivos dela, que não podem ser trazidos de volta.
+
+### Backups e versões
+<!-- en: backups-and-versions 304331ea -->
+
+Uma **versão** é a base como ela era, guardada no seu perfil antes de cada grande alteração: uma importação, uma
+compactação, cabeçalhos editados em mais de 1.000 partidas. As três últimas são mantidas, listadas sob a base
+escolhida, cada uma com a alteração que ela precede e as partidas dela; *Restaurar como uma nova base* lista uma ao
+lado, sem nunca tocar na base em si. Uma versão não ocupa espaço: os arquivos dela são os da base, vinculados, já que
+uma base nunca regrava um arquivo. Uma base num disco diferente do disco do seu perfil não recebe nenhuma (seria uma
+cópia inteira), e a página o diz. *Também uma versão a cada dia em que a base muda* guarda também uma por dia, nos
+últimos sete dias.
+
+*Fazer backup…* grava a base num só arquivo `.zip`, em segundo plano com o progresso e *Cancelar*, deixando de fora a
+árvore de aberturas (ela é construída de novo). O arquivo é aberto de novo com *Adicionar uma base…*, ou solto na
+página Bases: ele é restaurado como uma nova base, com o conteúdo verificado, sem nunca tocar no original. O Ctrl+K tem
+*Renomear a base*, *Excluir a base…*, *Fazer backup da base…*, *Restaurar um backup…* e *Procurar bases…*.
+
+### Arquivos do gerenciador de arquivos
+<!-- en: files-from-the-file-manager 0d819cae -->
+
+Um duplo clique num arquivo `.pgn`, `.fen` ou `.epd` pode abrir o RookStudio: uma partida no Tabuleiro, várias na
+página Bases, lidas sem cópia (*Importar para uma nova base* as copia num só gesto); várias posições são importadas
+para uma nova base com o nome do arquivo. Os tipos são escolhidos na primeira execução (`.pgn` marcado), e depois em
+*Preferências*, *Abrir pelo gerenciador de arquivos*. No Windows, o RookStudio é registrado nas configurações da sua
+conta: ele passa a ser o programa dos tipos que nenhum outro programa tem, e *Abrir com* o oferece para os outros. No
+Linux, ele é declarado ao seu ambiente de trabalho (um arquivo desktop nos seus aplicativos, os tipos FEN e EPD), e o
+gerenciador de arquivos o oferece: você o escolhe. No macOS, o próprio aplicativo declara os tipos. Um arquivo dado na
+linha de comando (`rookstudio game.pgn`) abre da mesma forma.
+
 ### A lista de partidas
-<!-- en: the-game-list 7dc68173 -->
+<!-- en: the-game-list 7870d092 -->
 
 A lista dá, de cada partida, o número, os jogadores, o Elo, o resultado, o evento, a data, o código ECO e a duração;
 um clique no título de uma coluna a ordena. As grafias de um jogador unidas na tabela de nomes da base (veja [Nomes dos
 jogadores](#nomes-dos-jogadores)) aparecem sob o nome do jogador, e sob o mouse o nome diz como a partida o escreve. O
 filtro rápido acima aceita palavras livres: jogadores, evento, ano, código ECO, resultado (`carlsen 2024 B90`). ↑ ↓
 percorrem a lista e a partida escolhida aparece ao lado, num tabuleiro pequeno com os lances; Enter ou um duplo clique
-a abre na página Tabuleiro. Milhões de partidas rolam e são ordenadas na hora. **Partidas** e **Torneios**, ao lado do
-nome da base acima da lista, alternam entre as partidas e os torneios dela (veja [Torneios e tabelas
-cruzadas](#torneios-e-tabelas-cruzadas)). *Exportar…*, depois da contagem das partidas, faz da partida escolhida ou das
-partidas do filtro uma página para reproduzir, um GIF animado, um PDF ou um arquivo PGN, com os nomes dos jogadores da
-tabela de nomes escritos nele se pedido (veja [Exportar e imprimir](#exportar-e-imprimir)).
+a abre na página Tabuleiro. Milhões de partidas rolam e são ordenadas na hora. **Partidas**, **Jogadores**,
+**Torneios**, **Anotadores**, **Fontes** e **Equipes**, ao lado do nome da base acima da lista (Alt+1 a Alt+6),
+alternam entre as partidas e os nomes dela (veja [Jogadores, anotadores, fontes e
+equipes](#jogadores-anotadores-fontes-e-equipes) e [Torneios e tabelas cruzadas](#torneios-e-tabelas-cruzadas)).
+*Exportar…*, depois da contagem das partidas, faz da partida escolhida ou das partidas do filtro uma página para
+reproduzir, um GIF animado, um PDF ou um arquivo PGN, com os nomes dos jogadores da tabela de nomes escritos nele se
+pedido (veja [Exportar e imprimir](#exportar-e-imprimir)).
+
+### Escolher partidas
+<!-- en: choosing-games 8f352ea5 -->
+
+Ctrl+clique adiciona uma partida às escolhidas ou a retira, Shift+clique escolhe todas as partidas desde a última
+clicada, Espaço a partida sob o cursor, Ctrl+A todas as partidas do filtro; uma barra acima da lista diz quantas estão
+escolhidas. O que segue age sobre as partidas escolhidas, senão sobre a partida sob o cursor. **C** as copia para outra
+base (ou *Rascunho*), **D** as move, em segundo plano com o progresso. **Del** as exclui: uma partida excluída fica na
+base, em cinza, sob o chip *Excluídas* da barra (que as mostra ou oculta), e Enter nela a traz de volta; *Compactar a
+base* remove definitivamente as partidas excluídas (veja [Manutenção](#manutenção)). **K** as marca, **E** edita os
+cabeçalhos delas. Ctrl+Z desfaz a última dessas alterações, e as partidas copiadas são retiradas da nova base delas.
+
+### Colunas da lista
+<!-- en: columns-of-the-list bfa8be06 -->
+
+*Colunas…*, acima da lista, mostra ou oculta as colunas que não estão lá por padrão: local, rodada, anotador, abertura,
+controle de tempo, notas, Elo médio. Cada base guarda as próprias colunas, a ordem e as larguras delas, como você as
+deixar.
+
+### Marcas e posições críticas
+<!-- en: marks-and-critical-positions 538f0092 -->
+
+As **marcas** de uma partida dizem o que ela é para você: melhor partida, partida decisiva, partida modelo, novidade,
+teoria de aberturas, tática, estratégia, final, e uma bandeira laranja. K abre o menu delas sobre as partidas
+escolhidas, e um dígito de 1 a 9 põe ou retira uma marca; a coluna *Marcas* as mostra como pontos, e a prévia as
+nomeia. Elas são gravadas no PGN da partida como uma tag legível (`[Marks "model novelty"]`), e as medalhas de uma base
+ChessBase importada são lidas nela.
+
+Uma **posição crítica** é marcada no Tabuleiro: Alt+K na posição (Ctrl+K, *Marcar esta posição como crítica*). Ela fica
+guardada na partida como as setas dela, e a prévia da lista de partidas lista as posições críticas da partida
+escolhida.
+
+### Jogadores, anotadores, fontes e equipes
+<!-- en: players-annotators-sources-and-teams b0ec75c4 -->
+
+A aba **Jogadores** lista os jogadores da base com as partidas, a pontuação, os ratings e os anos deles; ↑ ↓ escolhem
+um, Enter mostra as partidas dele na lista, **D** abre o dossiê dele, **F** a ficha FIDE dele, **N** une outra grafia
+do nome dele em *Nomes dos jogadores* (veja [Nomes dos jogadores](#nomes-dos-jogadores)). **Anotadores**, **Fontes** e
+**Equipes** listam esses nomes com as partidas deles: Enter mostra as partidas; duas grafias de um mesmo nome são
+escolhidas com Ctrl+clique ou Espaço, depois **F** as mescla, e cada partida da outra grafia é regravada com a mantida
+(*Manter a outra grafia* as inverte), com Ctrl+Z desfazendo isso.
+
+### Cabeçalhos de muitas partidas
+<!-- en: headers-of-many-games b4a371d6 -->
+
+**E** abre os cabeçalhos das partidas escolhidas (ou de um torneio, a partir da aba **Torneios**): cada campo é mantido
+como está, substituído por um valor, ou apagado, e os ratings podem ser tirados da tabela dos jogadores (um rating dos
+doze meses em torno da partida) ou apagados. Antes que algo mude, as primeiras 300 partidas mostram o que cada uma se
+tornaria; *Aplicar* as grava em segundo plano, com Ctrl+Z desfazendo isso. Mais de 1.000 partidas: uma versão da base é
+guardada antes (veja [Backups e versões](#backups-e-versões)).
+
+### O relatório de uma base
+<!-- en: the-report-on-a-database e839c274 -->
+
+*Relatório*, sob uma base ou ao lado do filtro rápido da lista (*Relatório deste filtro*), mostra uma página no lugar
+da lista: as partidas por ano, os resultados com as proporções deles, o rating médio e a faixa dele, a duração média,
+as aberturas mais jogadas (o código ECO com o nome delas), os jogadores e os eventos com mais partidas. Uma abertura
+clicada filtra a lista pelo código ECO dela; um jogador ou um evento abre a aba **Jogadores** ou **Torneios**.
+*Exportar como PDF…* e *Página HTML…* fazem dela um arquivo (veja [Exportar e imprimir](#exportar-e-imprimir)); Esc
+volta. O Ctrl+K tem *Relatório desta base* e, com um filtro digitado, *Relatório deste filtro*.
 
 ### Fichas FIDE
 <!-- en: fide-cards 20b6e988 -->
@@ -2134,11 +2252,11 @@ descompactado: os arquivos PGN dele um após o outro, os outros arquivos ignorad
 partidas. Qualquer .7z de arquivos PGN pode ser importado, ou solto na página, do mesmo jeito.
 
 ### Manutenção
-<!-- en: maintenance 9c828c81 -->
+<!-- en: maintenance 7c3bcd4e -->
 
 O ⋯ de uma base, ao lado dos botões dela na página Bases, ou um clique direito nela na lista, abre a manutenção dela no
-lugar da página, em três partes: *Partidas duplicadas*, *Nomes dos jogadores*, *Verificar e compactar*; Esc volta. O
-Ctrl+K tem *Partidas duplicadas*, *Nomes dos jogadores*, *A lista de rating da FIDE*, *Verificar a base* e *Compactar
+lugar da página, em quatro partes: *Partidas duplicadas*, *Nomes dos jogadores*, *O que as partidas dizem*, *Verificar
+e compactar*; Esc volta. O Ctrl+K tem *Partidas duplicadas*, *Nomes dos jogadores*, *A lista de rating da FIDE*, *Verificar a base* e *Compactar
 a base*. Cada tarefa longa roda em segundo plano com baixa prioridade, com o progresso e *Cancelar*, e a base fica
 legível o tempo todo: um torneio ao lado não perde tempo. Ctrl+Z desfaz a última mesclagem, os últimos jogadores
 unidos, ou as partidas danificadas postas de lado. Uma base em que outro programa grava fica aberta somente para
@@ -2193,6 +2311,18 @@ Um jogador associado à lista mantém na tabela o id FIDE, a federação, o tít
 também depois que a lista é removida. Ctrl+Z desfaz. A tabela faz parte da base: ela vai junto com a pasta dela. As
 partidas de uma importação posterior se juntam sozinhas aos jogadores delas quando dão o id FIDE de um jogador ou
 escrevem o nome dele completo; outra grafia espera por esta página.
+
+### O que as partidas dizem
+<!-- en: what-the-games-say d2b9ed3e -->
+
+*O que as partidas dizem* lê cada partida em segundo plano e agrupa o que não se sustenta. Um resultado que a posição
+final contradiz: um mate ou um afogamento no tabuleiro com outro resultado (uma correção certa, marcada), ou um lado
+com cinco peões de material a mais, ou mais, e o resultado contra ele (uma derrota por tempo ou um erro de digitação:
+deduzida). Uma data que o mês não tem (31 de abril). Um jogador duas vezes numa mesma rodada de um evento (indicado,
+sem correção). Um rating a mais de 300 pontos da mediana das partidas do jogador no mesmo mês (quatro pelo menos). Uma
+correção deduzida nunca é marcada sozinha; o número de cada linha abre só aquela partida. *Aplicar as … correções
+marcadas* as grava em segundo plano, com Ctrl+Z desfazendo-as; *Copiar o relatório* põe as constatações na área de
+transferência.
 
 ### A lista de rating da FIDE
 <!-- en: fides-rating-list 85d6baa0 -->

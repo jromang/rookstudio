@@ -1770,7 +1770,7 @@ La page **Bases** contient vos bases de parties : leur liste à gauche, les part
 est un dossier à part (`Name.fcgdb`), lu vite même avec des millions de parties.
 
 ### Importer des parties
-<!-- en: importing-games 8ebdd041 -->
+<!-- en: importing-games 3be603f2 -->
 
 *Nouvelle base* en crée une, nommée sur place ; *Ajouter une base…* liste un dossier de base créé ailleurs, ses
 fichiers laissés où ils sont. *Importer dans cette base…* prend un fichier PGN, ou un fichier `.zst`, `.gz` ou `.zip`
@@ -1793,12 +1793,71 @@ arrière-plan.
 Un fichier dont les octets ne sont pas du texte (un programme, une image, une archive que l'import ne connaît pas) est
 refusé avant d'être lu comme un PGN : rien n'est importé, et une nouvelle base créée pour lui n'est pas gardée.
 
+Un fichier EPD ou FEN (`.epd`, `.fen`) est accepté aussi, importé ou déposé : chaque position devient une partie qui
+part d'elle, ses opérations gardées : `id` comme événement de la partie, les commentaires `c0` à `c9` et les autres
+opérations (`bm`, `am`…) dans son premier commentaire. Les lignes qui ne sont pas des positions sont signalées dans le
+rapport.
+
 Une base dans laquelle un autre programme écrit (un autre RookStudio qui y importe, par exemple) s'ouvre en lecture
 seule : la liste, l'arbre et les recherches fonctionnent ; l'import et l'enregistrement de parties attendent que ce
 programme ait fini. *Retirer de la liste* laisse les fichiers d'une base où ils sont.
 
+### Les bases elles-mêmes
+<!-- en: the-databases-themselves cedc49d9 -->
+
+La liste des bases est regroupée par genre : *Brouillon*, *Mes parties*, *Parties*, *Ouvertures*, *Entraînement*, puis
+les tournois et les fichiers PGN *Lus sans copie*. Une base glissée sur un autre groupe change de genre ; *Genre*, sous
+son nom, fait de même. La **base brouillon** de la session est toujours en haut : les parties y vont depuis la liste
+(C, puis *Brouillon*), depuis l'Échiquier (Ctrl+K, *Mettre cette partie dans la base brouillon*) ou depuis une
+recherche, le temps de les trier avant qu'elles rejoignent leur base ; elle est gardée jusqu'à ce que vous la vidiez.
+
+F2, ou *Renommer* à côté de son nom, renomme sur place la base choisie : Entrée renomme aussi son dossier, quand rien
+d'autre ne l'utilise (un import, l'arbre d'ouvertures en construction), Échap garde le nom. *La décrire* ajoute une
+ligne qui dit ce qu'elle contient, affichée sous son nom.
+
+*Chercher des bases…* lit votre dossier personnel et ses sous-dossiers en arrière-plan (les dossiers cachés et le
+profil du programme exclus), ou un autre dossier avec *Un autre dossier…* ; les bases trouvées s'affichent, celles déjà
+listées grisées, et *Ajouter les … bases choisies* liste celles qui sont cochées, lues là où elles sont. *Ajouter une
+base…* liste un dossier de base (`.fcgdb`) créé ailleurs, ou restaure une sauvegarde (`.zip`, voir [Sauvegardes et
+versions](#sauvegardes-et-versions)).
+
+*Supprimer…* (ou Suppr) montre sur place ce qui part : ses parties et sa place sur le disque vont dans la corbeille du
+système, d'où vous pouvez la récupérer (puis *Ajouter une base…*), et elle quitte la liste avec ses versions ; les
+parties copiées dans d'autres bases y restent. Entrée la met à la corbeille, Échap la garde. Quand la corbeille refuse
+(un lecteur réseau, une clé USB), on vous dit pourquoi, la base revient dans la liste, et seul *Supprimer
+définitivement* efface ses fichiers, qui ne peuvent plus être récupérés.
+
+### Sauvegardes et versions
+<!-- en: backups-and-versions 304331ea -->
+
+Une **version** est la base telle qu'elle était, gardée dans votre profil avant chaque grand changement : un import, un
+compactage, des en-têtes modifiés sur plus de 1 000 parties. Les trois dernières sont gardées, listées sous la base
+choisie avec ce qu'elles précédaient et leurs parties ; *Restaurer comme nouvelle base* en liste une à côté, sans
+jamais toucher à la base elle-même. Une version ne prend pas de place : ses fichiers sont ceux de la base, liés,
+puisqu'une base ne réécrit jamais un fichier. Une base sur un autre disque que celui de votre profil n'en a pas (ce
+serait une copie entière), et la page le dit. *Aussi une version chaque jour où la base change* en garde aussi une par
+jour, pour les sept derniers jours.
+
+*Sauvegarder…* écrit la base dans un seul fichier `.zip`, en arrière-plan avec sa progression et *Annuler*, sans
+l'arbre d'ouvertures (il est reconstruit). Le fichier se rouvre avec *Ajouter une base…*, ou en le déposant sur la page
+Bases : il est restauré comme nouvelle base, son contenu vérifié, l'original jamais touché. Ctrl+K a *Renommer la
+base*, *Supprimer la base…*, *Sauvegarder la base…*, *Restaurer une sauvegarde…* et *Chercher des bases…*.
+
+### Les fichiers du gestionnaire de fichiers
+<!-- en: files-from-the-file-manager 0d819cae -->
+
+Un double clic sur un fichier `.pgn`, `.fen` ou `.epd` peut ouvrir RookStudio : une partie sur l'Échiquier, plusieurs
+sur la page Bases, lues sans copie (*Importer dans une nouvelle base* les copie en un geste) ; plusieurs positions sont
+importées dans une nouvelle base qui porte le nom du fichier. Les types se choisissent au premier démarrage (`.pgn`
+coché), puis dans les *Réglages*, *Ouvrir depuis le gestionnaire de fichiers*. Sous Windows, RookStudio s'inscrit dans
+les paramètres de votre compte : il devient le programme des types qu'aucun autre programme n'a pris, et *Ouvrir avec*
+le propose pour les autres. Sous Linux, il est déclaré à votre bureau (un fichier desktop dans vos applications, les
+types FEN et EPD), et le gestionnaire de fichiers le propose : c'est vous qui le choisissez. Sous macOS, l'application
+déclare elle-même les types. Un fichier donné sur la ligne de commande (`rookstudio game.pgn`) s'ouvre de la même
+façon.
+
 ### La liste des parties
-<!-- en: the-game-list 7dc68173 -->
+<!-- en: the-game-list 7870d092 -->
 
 La liste donne pour chaque partie son numéro, ses joueurs, leur Elo, son résultat, son événement, sa date, son code
 ECO et sa longueur ; un clic sur un titre de colonne la trie. Les graphies d'un joueur réunies dans la table des noms
@@ -1806,11 +1865,74 @@ de la base (voir [Noms des joueurs](#noms-des-joueurs)) s'affichent sous le nom 
 dit comment la partie l'écrit. Le filtre rapide au-dessus prend des mots libres : joueurs, événement, année, code
 ECO, résultat (`carlsen 2024 B90`). ↑ ↓ parcourent la liste et la partie choisie s'affiche à côté, sur un petit
 échiquier avec ses coups ; Entrée ou un double clic l'ouvre sur la page Échiquier. Des millions de parties défilent et
-se trient aussitôt. **Parties** et **Tournois**, à côté du nom de la base au-dessus de la liste, passent de ses parties
-à ses tournois (voir [Tournois et tableaux croisés](#tournois-et-tableaux-croisés)). *Exporter…*, après le nombre de
-parties, fait de la partie choisie ou des parties du filtre une page à rejouer, un GIF animé, un PDF ou un fichier
-PGN, les noms des joueurs de la table des noms écrits dedans si on le demande (voir [Exporter et
-imprimer](#exporter-et-imprimer)).
+se trient aussitôt. **Parties**, **Joueurs**, **Tournois**, **Annotateurs**, **Sources** et **Équipes**, à côté du nom
+de la base au-dessus de la liste (Alt+1 à Alt+6), passent de ses parties à ses noms (voir [Joueurs, annotateurs,
+sources et équipes](#joueurs-annotateurs-sources-et-équipes) et [Tournois et tableaux
+croisés](#tournois-et-tableaux-croisés)). *Exporter…*, après le nombre de parties, fait de la partie choisie ou des
+parties du filtre une page à rejouer, un GIF animé, un PDF ou un fichier PGN, les noms des joueurs de la table des noms
+écrits dedans si on le demande (voir [Exporter et imprimer](#exporter-et-imprimer)).
+
+### Choisir des parties
+<!-- en: choosing-games 8f352ea5 -->
+
+Ctrl+clic ajoute une partie à celles choisies ou l'en retire, Maj+clic choisit toutes les parties depuis la dernière
+cliquée, Espace la partie sous le curseur, Ctrl+A toutes les parties du filtre ; une barre au-dessus de la liste dit
+combien sont choisies. Ce qui suit agit sur les parties choisies, sinon sur la partie sous le curseur. **C** les copie
+dans une autre base (ou *Brouillon*), **D** les déplace, en arrière-plan avec leur progression. **Suppr** les
+supprime : une partie supprimée reste dans la base, grisée sous la pastille *Supprimées* de la barre (qui les affiche ou
+les masque), et Entrée sur elle la rétablit ; *Compacter la base* retire définitivement les parties supprimées (voir
+[Maintenance](#maintenance)). **K** les marque, **E** modifie leurs en-têtes. Ctrl+Z annule la dernière de ces
+modifications, et les parties copiées sont retirées de leur nouvelle base.
+
+### Les colonnes de la liste
+<!-- en: columns-of-the-list bfa8be06 -->
+
+*Colonnes…*, au-dessus de la liste, affiche ou masque les colonnes qui ne sont pas là par défaut : lieu, ronde,
+annotateur, ouverture, cadence, notes, Elo moyen. Chaque base garde ses propres colonnes, leur ordre et leurs largeurs,
+telles que vous les laissez.
+
+### Marques et positions critiques
+<!-- en: marks-and-critical-positions 538f0092 -->
+
+Les **marques** d'une partie disent ce qu'elle est pour vous : meilleure partie, partie décisive, partie modèle,
+nouveauté, théorie des ouvertures, tactique, stratégie, finale, et un drapeau orange. K ouvre leur menu sur les parties
+choisies, un chiffre de 1 à 9 posant ou retirant une marque ; la colonne *Marques* les montre en points, et l'aperçu
+les nomme. Elles sont écrites dans le PGN de la partie comme une balise lisible (`[Marks "model novelty"]`), et les
+médailles d'une base ChessBase importée y sont lues.
+
+Une **position critique** se marque sur l'Échiquier : Alt+K sur la position (Ctrl+K, *Marquer cette position comme
+critique*). Elle est gardée dans la partie comme ses flèches, et l'aperçu de la liste des parties donne les positions
+critiques de la partie choisie.
+
+### Joueurs, annotateurs, sources et équipes
+<!-- en: players-annotators-sources-and-teams b0ec75c4 -->
+
+L'onglet **Joueurs** liste les joueurs de la base avec leurs parties, leur score, leurs classements et leurs années ;
+↑ ↓ en choisissent un, Entrée montre ses parties dans la liste, **D** ouvre son dossier, **F** sa fiche FIDE, **N**
+réunit une autre graphie de son nom dans *Noms des joueurs* (voir [Noms des joueurs](#noms-des-joueurs)).
+**Annotateurs**, **Sources** et **Équipes** listent ces noms avec leurs parties : Entrée montre les parties ; deux
+graphies d'un même nom se choisissent avec Ctrl+clic ou Espace, puis **F** les fusionne, chaque partie de l'autre
+graphie étant réécrite avec celle gardée (*Garder l'autre graphie* les inverse), Ctrl+Z l'annulant.
+
+### Les en-têtes de nombreuses parties
+<!-- en: headers-of-many-games b4a371d6 -->
+
+**E** ouvre les en-têtes des parties choisies (ou d'un tournoi, depuis l'onglet **Tournois**) : chaque champ est gardé
+tel quel, remplacé par une valeur, ou effacé, et les classements peuvent être pris dans la table des joueurs (un
+classement des douze mois autour de la partie) ou effacés. Avant que rien ne change, les 300 premières parties montrent
+ce que chacune deviendrait ; *Appliquer* les écrit en arrière-plan, Ctrl+Z l'annulant. Plus de 1 000 parties : une
+version de la base est gardée avant (voir [Sauvegardes et versions](#sauvegardes-et-versions)).
+
+### Le rapport sur une base
+<!-- en: the-report-on-a-database e839c274 -->
+
+*Rapport*, sous une base ou à côté du filtre rapide de la liste (*Rapport sur ce filtre*), affiche une page à la place
+de la liste : ses parties par année, les résultats avec leurs parts, le classement moyen et son étendue, la longueur
+moyenne, les ouvertures les plus jouées (leur code ECO avec leur nom), les joueurs et les événements qui ont le plus de
+parties. Une ouverture cliquée filtre la liste par son code ECO ; un joueur ou un événement ouvre l'onglet **Joueurs**
+ou **Tournois**. *Exporter en PDF…* et *Page HTML…* en font un fichier (voir [Exporter et
+imprimer](#exporter-et-imprimer)) ; Échap revient. Ctrl+K a *Rapport sur cette base* et, un filtre tapé, *Rapport sur ce
+filtre*.
 
 ### Fiches FIDE
 <!-- en: fide-cards 20b6e988 -->
@@ -2205,12 +2327,12 @@ fichiers passés, rien n'étant écrit sur le disque que les parties. N'importe 
 importé, ou déposé sur la page, de la même façon.
 
 ### Maintenance
-<!-- en: maintenance 9c828c81 -->
+<!-- en: maintenance 7c3bcd4e -->
 
 Le ⋯ d'une base, à côté de ses boutons sur la page Bases, ou un clic droit sur elle dans la liste, ouvre sa maintenance
-à la place de la page, en trois parties : *Parties en double*, *Noms des joueurs*, *Vérifier et compacter* ; Échap
-revient. Ctrl+K a *Parties en double*, *Noms des joueurs*, *Liste de classement FIDE*, *Vérifier la base* et *Compacter
-la base*. Chaque tâche longue tourne en arrière-plan à basse priorité, avec sa progression et *Annuler*, la base
+à la place de la page, en quatre parties : *Parties en double*, *Noms des joueurs*, *Ce que disent les parties*,
+*Vérifier et compacter* ; Échap revient. Ctrl+K a *Parties en double*, *Noms des joueurs*, *Liste de classement
+FIDE*, *Vérifier la base* et *Compacter la base*. Chaque tâche longue tourne en arrière-plan à basse priorité, avec sa progression et *Annuler*, la base
 restant lisible tout du long : un tournoi à côté ne perd pas de temps. Ctrl+Z annule la dernière fusion, les derniers
 joueurs réunis, ou les parties endommagées mises de côté. Une base dans laquelle un autre programme écrit est ouverte en
 lecture seule : sa maintenance attend que ce programme la libère. La page Accueil ne parle de la maintenance que
@@ -2266,6 +2388,18 @@ Un joueur rapproché de la liste garde dans la table son identifiant FIDE, sa f�
 naissance et ses classements, même une fois la liste retirée. Ctrl+Z annule. La table fait partie de la base : elle va
 avec son dossier. Les parties d'un import ultérieur rejoignent leurs joueurs d'elles-mêmes quand elles donnent
 l'identifiant FIDE d'un joueur ou écrivent son nom en entier ; une autre graphie attend cette page.
+
+### Ce que disent les parties
+<!-- en: what-the-games-say d2b9ed3e -->
+
+*Ce que disent les parties* lit chaque partie en arrière-plan et regroupe ce qui ne tient pas ensemble. Un résultat que
+la position finale contredit : un mat ou un pat sur l'échiquier avec un autre résultat (une correction sûre, cochée),
+ou un camp avec cinq pions de matériel d'avance, ou plus, et le résultat contre lui (une perte au temps ou une faute de
+frappe : devinée). Une date que le mois n'a pas (le 31 avril). Un joueur deux fois dans une même ronde d'un événement
+(signalé, sans correction). Un classement à plus de 300 points de la médiane des parties du joueur du même mois (quatre
+au moins). Une correction devinée n'est jamais cochée d'elle-même ; le numéro de chaque ligne ouvre la partie seule.
+*Appliquer les … corrections cochées* les écrit en arrière-plan, Ctrl+Z les annulant ; *Copier le rapport* met les
+constats dans le presse-papiers.
 
 ### La liste de classement FIDE
 <!-- en: fides-rating-list 85d6baa0 -->

@@ -1748,7 +1748,7 @@ La pagina **Database** contiene i suoi database di partite: il loro elenco a sin
 destra. Un database è una cartella a sé (`Name.fcgdb`), letta velocemente anche con milioni di partite.
 
 ### Importare partite
-<!-- en: importing-games 8ebdd041 -->
+<!-- en: importing-games 3be603f2 -->
 
 *Nuovo database* ne crea uno, con il nome scritto sul posto; *Aggiungi un database…* elenca una cartella di database
 creata altrove, con i suoi file lasciati dove sono. *Importa in questo database…* prende un file PGN, o un file `.zst`,
@@ -1772,24 +1772,145 @@ Un file i cui byte non sono testo (un programma, un'immagine, un archivio che l'
 rifiutato prima di essere letto come PGN: non viene importato niente, e un nuovo database creato per esso non viene
 conservato.
 
+Anche un file EPD o FEN (`.epd`, `.fen`) viene accettato, importato o trascinato: ogni posizione diventa una partita che
+parte da essa, con le sue operazioni conservate: `id` come evento della partita, i commenti da `c0` a `c9` e le altre
+operazioni (`bm`, `am`…) nel suo primo commento. Le righe che non sono posizioni vengono segnalate nel rapporto.
+
 Un database in cui un altro programma sta scrivendo (un altro RookStudio che vi importa, per esempio) si apre in sola
 lettura: la lista, l'albero e le ricerche funzionano; l'importazione e il salvataggio di partite aspettano che quel
 programma abbia finito. *Togli dalla lista* lascia i file di un database dove sono.
 
+### I database veri e propri
+<!-- en: the-databases-themselves cedc49d9 -->
+
+L'elenco dei database è raggruppato per tipo: *Provvisorio*, *Le mie partite*, *Partite*, *Aperture*, *Allenamento*, poi
+i tornei e i file PGN *Letti senza copia*. Un database trascinato su un altro gruppo cambia tipo; *Tipo*, sotto il suo
+nome, fa lo stesso. Il **database provvisorio** della sessione è sempre in cima: le partite ci arrivano dalla lista (C,
+poi *Provvisorio*), dalla Scacchiera (Ctrl+K, *Metti questa partita nel database provvisorio*) o da una ricerca, il
+tempo di sistemarle prima che raggiungano il loro database; viene conservato finché non lo svuota.
+
+F2, o *Rinomina* accanto al suo nome, rinomina sul posto il database scelto: Invio rinomina anche la sua cartella,
+quando nient'altro la usa (un'importazione, l'albero delle aperture in costruzione), Esc mantiene il nome. *Descrivilo*
+aggiunge una riga che dice cosa contiene, mostrata sotto il suo nome.
+
+*Cerca database…* legge la sua cartella personale e le sue sottocartelle in background (escluse le cartelle nascoste e
+il profilo del programma), o un'altra cartella con *Un'altra cartella…*; elenca i database trovati, con quelli già nella
+lista in grigio, e *Aggiungi i … database scelti* mette nella lista quelli spuntati, letti dove sono. *Aggiungi un
+database…* elenca una cartella di database (`.fcgdb`) creata altrove, o ripristina un backup (`.zip`, si veda [Backup e
+versioni](#backup-e-versioni)).
+
+*Elimina…* (o Canc) mostra sul posto cosa se ne va: le sue partite e il suo spazio sul disco vanno nel cestino del
+sistema, da cui può recuperarlo (poi *Aggiungi un database…*), ed esce dalla lista con le sue versioni; le partite
+copiate in altri database vi restano. Invio lo sposta nel cestino, Esc lo tiene. Quando il cestino rifiuta (un'unità di
+rete, una chiavetta USB), le viene detto perché, il database torna nella lista, e solo *Elimina definitivamente* rimuove
+i suoi file, che non si possono più recuperare.
+
+### Backup e versioni
+<!-- en: backups-and-versions 304331ea -->
+
+Una **versione** è il database com'era, conservato nel suo profilo prima di ogni grande modifica: un'importazione, una
+compattazione, intestazioni modificate su più di 1.000 partite. Si conservano le ultime tre, elencate sotto il database
+scelto con ciò che precedevano e le loro partite; *Ripristina come nuovo database* ne mette una nella lista accanto ad
+esso, senza mai toccare il database stesso. Una versione non occupa spazio: i suoi file sono quelli del database,
+collegati, poiché un database non riscrive mai un file. Un database su un disco diverso da quello del suo profilo non ne
+ha (sarebbe una copia intera), e la pagina lo dice. *Anche una versione ogni giorno in cui il database cambia* ne
+conserva inoltre una al giorno, per gli ultimi sette giorni.
+
+*Backup…* scrive il database in un solo file `.zip`, in background con il suo avanzamento e *Annulla*, escluso l'albero
+delle aperture (che viene ricostruito). Il file si riapre con *Aggiungi un database…*, o trascinandolo sulla pagina
+Database: viene ripristinato come nuovo database, con il suo contenuto verificato, senza mai toccare l'originale. Ctrl+K
+ha *Rinomina il database*, *Elimina il database…*, *Esegui il backup del database…*, *Ripristina un backup…* e *Cerca
+database…*.
+
+### File dal file manager
+<!-- en: files-from-the-file-manager 0d819cae -->
+
+Un doppio clic su un file `.pgn`, `.fen` o `.epd` può aprire RookStudio: una partita sulla Scacchiera, più partite nella
+pagina Database, lette senza copia (*Importa in un nuovo database* le copia in un solo gesto); più posizioni vengono
+importate in un nuovo database con il nome del file. I tipi si scelgono al primo avvio (`.pgn` spuntato), e poi in
+*Impostazioni*, *Apri dal file manager*. Su Windows, RookStudio viene scritto nelle impostazioni del suo account:
+diventa il programma dei tipi che nessun altro programma ha, e *Apri con* lo propone per gli altri. Su Linux, viene
+dichiarato al suo desktop (un file desktop nelle sue applicazioni, i tipi FEN ed EPD), e il file manager lo propone: lo
+sceglie lei. Su macOS, l'applicazione dichiara i tipi da sola. Un file dato sulla riga di comando
+(`rookstudio game.pgn`) si apre allo stesso modo.
+
 ### La lista delle partite
-<!-- en: the-game-list 7dc68173 -->
+<!-- en: the-game-list 7870d092 -->
 
 La lista dà per ogni partita il numero, i giocatori, l'Elo, il risultato, l'evento, la data, il codice ECO e la
 lunghezza; un clic su un'intestazione di colonna la ordina. Le grafie di un giocatore unite nella tabella dei nomi del
 database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)) compaiono sotto il nome del giocatore, e sotto il mouse il
 nome dice come lo scrive la partita. Il filtro rapido in alto accetta parole libere: giocatori, evento, anno, codice
 ECO, risultato (`carlsen 2024 B90`). ↑ ↓ scorrono la lista e la partita scelta compare accanto, su una piccola
-scacchiera con le sue mosse; Invio o un doppio clic la apre nella pagina Scacchiera. Milioni di partite si scorrono e
-si ordinano all'istante. **Partite** e **Tornei**, accanto al nome del database sopra la lista, passano dalle sue
-partite ai suoi tornei (si veda [Tornei e tabelle incrociate](#tornei-e-tabelle-incrociate)). *Esporta…*, dopo il
-conteggio delle partite, trasforma la partita scelta o le partite del filtro in una pagina da rigiocare, una GIF
-animata, un PDF o un file PGN, con i nomi dei giocatori della tabella dei nomi scritti al suo interno se richiesto (si veda
-[Esportare e stampare](#esportare-e-stampare)).
+scacchiera con le sue mosse; Invio o un doppio clic la apre nella pagina Scacchiera. Milioni di partite si scorrono e si
+ordinano all'istante. **Partite**, **Giocatori**, **Tornei**, **Annotatori**, **Fonti** e **Squadre**, accanto al nome
+del database sopra la lista (da Alt+1 ad Alt+6), passano dalle sue partite ai suoi nomi (si veda [Giocatori, annotatori,
+fonti e squadre](#giocatori-annotatori-fonti-e-squadre) e [Tornei e tabelle incrociate](#tornei-e-tabelle-incrociate)).
+*Esporta…*, dopo il conteggio delle partite, trasforma la partita scelta o le partite del filtro in una pagina da
+rigiocare, una GIF animata, un PDF o un file PGN, con i nomi dei giocatori della tabella dei nomi scritti al suo interno
+se richiesto (si veda [Esportare e stampare](#esportare-e-stampare)).
+
+### Scegliere partite
+<!-- en: choosing-games 8f352ea5 -->
+
+Ctrl+clic aggiunge una partita a quelle scelte o la toglie, Maiusc+clic sceglie tutte le partite a partire dall'ultima
+cliccata, Spazio la partita sotto il cursore, Ctrl+A tutte le partite del filtro; una barra sopra la lista dice quante
+sono scelte. Ciò che segue agisce sulle partite scelte, altrimenti sulla partita sotto il cursore. **C** le copia in un
+altro database (o in *Provvisorio*), **D** le sposta, in background con il loro avanzamento. **Canc** le elimina: una
+partita eliminata resta nel database, in grigio sotto il chip *Eliminate* della barra (che le mostra o le nasconde), e
+Invio su di essa la ripristina; *Compatta il database* rimuove definitivamente le partite eliminate (si veda
+[Manutenzione](#manutenzione)). **K** le contrassegna, **E** ne modifica le intestazioni. Ctrl+Z annulla l'ultima di
+queste modifiche, e le partite copiate vengono tolte dal loro nuovo database.
+
+### Colonne della lista
+<!-- en: columns-of-the-list bfa8be06 -->
+
+*Colonne…*, sopra la lista, mostra o nasconde le colonne che non ci sono per impostazione predefinita: luogo, turno,
+annotatore, apertura, cadenza, note, Elo medio. Ogni database conserva le sue colonne, il loro ordine e le loro
+larghezze, così come le lascia.
+
+### Contrassegni e posizioni critiche
+<!-- en: marks-and-critical-positions 538f0092 -->
+
+I **contrassegni** di una partita dicono cosa è per lei: partita migliore, partita decisiva, partita modello, novità,
+teoria d'apertura, tattica, strategia, finale, e una bandierina arancione. K apre il loro menu sulle partite scelte, e
+una cifra da 1 a 9 mette o toglie un contrassegno; la colonna *Contrassegni* li mostra come punti, e l'anteprima li
+nomina. Sono scritti nel PGN della partita come tag leggibile (`[Marks "model novelty"]`), e le medaglie di un database
+ChessBase importato vi vengono riportate.
+
+Una **posizione critica** si segna sulla Scacchiera: Alt+K sulla posizione (Ctrl+K, *Segna questa posizione come
+critica*). Viene conservata nella partita come le sue frecce, e l'anteprima della lista delle partite elenca le
+posizioni critiche della partita scelta.
+
+### Giocatori, annotatori, fonti e squadre
+<!-- en: players-annotators-sources-and-teams b0ec75c4 -->
+
+La scheda **Giocatori** elenca i giocatori del database con le loro partite, il punteggio, i rating e gli anni; ↑ ↓ ne
+scelgono uno, Invio mostra le sue partite nella lista, **D** apre il suo dossier, **F** la sua scheda FIDE, **N** unisce
+un'altra grafia del suo nome in *Nomi dei giocatori* (si veda [Nomi dei giocatori](#nomi-dei-giocatori)).
+**Annotatori**, **Fonti** e **Squadre** elencano quei nomi con le loro partite: Invio mostra le partite; due grafie di
+uno stesso nome si scelgono con Ctrl+clic o Spazio, poi **F** le fonde, e ogni partita dell'altra grafia viene riscritta
+con quella tenuta (*Tieni l'altra grafia* le scambia), con Ctrl+Z che annulla.
+
+### Intestazioni di molte partite
+<!-- en: headers-of-many-games b4a371d6 -->
+
+**E** apre le intestazioni delle partite scelte (o di un torneo, dalla scheda **Tornei**): ogni campo viene tenuto
+com'è, impostato a un valore, o cancellato, e i rating si possono prendere dalla tabella dei giocatori (un rating dei
+dodici mesi intorno alla partita) o cancellare. Prima che cambi qualcosa, le prime 300 partite mostrano cosa
+diventerebbe ciascuna; *Applica* le scrive in background, con Ctrl+Z che annulla. Oltre 1.000 partite, prima viene
+conservata una versione del database (si veda [Backup e versioni](#backup-e-versioni)).
+
+### Il rapporto su un database
+<!-- en: the-report-on-a-database e839c274 -->
+
+*Rapporto*, sotto un database o accanto al filtro rapido della lista (*Rapporto su questo filtro*), mostra una pagina al
+posto della lista: le sue partite per anno, i risultati con le loro percentuali, il rating medio e il suo intervallo, la
+lunghezza media, le aperture più giocate (il loro codice ECO con il loro nome), i giocatori e gli eventi con più
+partite. Un'apertura cliccata filtra la lista per il suo codice ECO; un giocatore o un evento apre la scheda
+**Giocatori** o **Tornei**. *Esporta come PDF…* e *Pagina HTML…* ne fanno un file (si veda [Esportare e
+stampare](#esportare-e-stampare)); Esc torna indietro. Ctrl+K ha *Rapporto su questo database* e, quando è scritto un
+filtro, *Rapporto su questo filtro*.
 
 ### Schede FIDE
 <!-- en: fide-cards 20b6e988 -->
@@ -2178,17 +2299,17 @@ niente sul disco tranne le partite. Qualsiasi .7z di file PGN si può importare,
 modo.
 
 ### Manutenzione
-<!-- en: maintenance 9c828c81 -->
+<!-- en: maintenance 7c3bcd4e -->
 
 Il ⋯ di un database, accanto ai suoi pulsanti nella pagina Database, o un clic destro su di esso nell'elenco, apre la
-sua manutenzione al posto della pagina, in tre parti: *Partite duplicate*, *Nomi dei giocatori*, *Verifica e
-compatta*; Esc torna indietro. Ctrl+K ha *Partite duplicate*, *Nomi dei giocatori*, *Lista Elo FIDE*, *Verifica il
-database* e *Compatta il database*. Ogni operazione lunga gira in background a bassa priorità, con il suo avanzamento e
-*Annulla*, con il database leggibile per tutto il tempo: un torneo accanto non perde tempo. Ctrl+Z annulla l'ultima
-fusione, gli ultimi giocatori uniti, o le partite danneggiate messe da parte. Un database in cui scrive un altro
-programma è aperto in sola lettura: la sua manutenzione aspetta che quel programma lo lasci. La pagina Home parla della
-manutenzione solo quando trova qualcosa: dei duplicati dopo un'importazione, delle partite danneggiate trovate da una
-verifica o all'apertura di un database.
+sua manutenzione al posto della pagina, in quattro parti: *Partite duplicate*, *Nomi dei giocatori*, *Cosa dicono le
+partite*, *Verifica e compatta*; Esc torna indietro. Ctrl+K ha *Partite duplicate*, *Nomi dei giocatori*, *Lista Elo
+FIDE*, *Verifica il database* e *Compatta il database*. Ogni operazione lunga gira in background a bassa priorità, con
+il suo avanzamento e *Annulla*, con il database leggibile per tutto il tempo: un torneo accanto non perde tempo. Ctrl+Z
+annulla l'ultima fusione, gli ultimi giocatori uniti, o le partite danneggiate messe da parte. Un database in cui scrive
+un altro programma è aperto in sola lettura: la sua manutenzione aspetta che quel programma lo lasci. La pagina Home
+parla della manutenzione solo quando trova qualcosa: dei duplicati dopo un'importazione, delle partite danneggiate
+trovate da una verifica o all'apertura di un database.
 
 ### Partite duplicate
 <!-- en: duplicate-games f3c8990b -->
@@ -2237,6 +2358,18 @@ Un giocatore associato alla lista conserva nella tabella il suo ID FIDE, la fede
 i rating, anche dopo che la lista è stata rimossa. Ctrl+Z annulla. La tabella fa parte del database: va con la sua
 cartella. Le partite di un'importazione successiva raggiungono da sole i loro giocatori quando danno l'ID FIDE di un
 giocatore o ne scrivono il nome per intero; un'altra grafia aspetta questa pagina.
+
+### Cosa dicono le partite
+<!-- en: what-the-games-say d2b9ed3e -->
+
+*Cosa dicono le partite* legge ogni partita in background e raggruppa ciò che non torna. Un risultato contraddetto dalla
+posizione finale: un matto o uno stallo sulla scacchiera con un altro risultato (una correzione sicura, spuntata), o un
+lato in vantaggio di cinque pedoni di materiale, o più, con il risultato contro di esso (una sconfitta per tempo o un
+errore di battitura: dedotta). Una data che il mese non ha (il 31 aprile). Un giocatore due volte nello stesso turno di
+un evento (segnalato, senza correzione). Un rating a più di 300 punti dalla mediana delle partite del giocatore nello
+stesso mese (almeno quattro). Una correzione dedotta non viene mai spuntata da sola; il numero di ogni riga apre quella
+partita da sola. *Applica le … correzioni spuntate* le scrive in background, con Ctrl+Z che le annulla; *Copia il
+rapporto* mette le anomalie trovate negli appunti.
 
 ### La lista Elo FIDE
 <!-- en: fides-rating-list 85d6baa0 -->

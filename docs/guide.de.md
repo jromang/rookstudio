@@ -1801,7 +1801,7 @@ Die Seite **Datenbanken** enthält Ihre Partiedatenbanken: ihre Liste links, die
 Datenbank ist ein eigener Ordner (`Name.fcgdb`), schnell gelesen, selbst mit Millionen Partien.
 
 ### Partien importieren
-<!-- en: importing-games 8ebdd041 -->
+<!-- en: importing-games 3be603f2 -->
 
 *Neue Datenbank* erstellt eine, direkt benannt; *Datenbank hinzufügen…* listet einen anderswo erstellten
 Datenbankordner auf, seine Dateien bleiben, wo sie sind. *In diese Datenbank importieren…* nimmt eine PGN-Datei oder
@@ -1825,12 +1825,71 @@ Eröffnungsbaum der Datenbank im Hintergrund erstellt.
 Eine Datei, deren Bytes kein Text sind (ein Programm, ein Bild, ein Archiv, das der Import nicht kennt), wird abgelehnt,
 bevor sie als PGN gelesen wird: Nichts wird importiert, und eine dafür angelegte neue Datenbank wird nicht behalten.
 
+Eine EPD- oder FEN-Datei (`.epd`, `.fen`) wird ebenfalls angenommen, importiert oder auf die Seite gezogen: Jede
+Stellung wird eine Partie, die von ihr ausgeht, ihre Operationen behalten: `id` als Veranstaltung der Partie, die
+Kommentare `c0` bis `c9` und die anderen Operationen (`bm`, `am`…) in ihrem ersten Kommentar. Die Zeilen, die keine
+Stellungen sind, werden im Bericht genannt.
+
 Eine Datenbank, in die ein anderes Programm schreibt (zum Beispiel ein anderes RookStudio, das in sie importiert),
 öffnet sich schreibgeschützt: Die Liste, der Baum und die Suchen funktionieren; Importieren und Speichern von Partien
 warten, bis dieses Programm fertig ist. *Aus der Liste entfernen* lässt die Dateien einer Datenbank, wo sie sind.
 
+### Die Datenbanken selbst
+<!-- en: the-databases-themselves cedc49d9 -->
+
+Die Liste der Datenbanken ist nach Art gruppiert: *Ablage*, *Meine Partien*, *Partien*, *Eröffnungen*, *Training*,
+dann die Turniere und PGN-Dateien *Ohne Kopie gelesen*. Eine auf eine andere Gruppe gezogene Datenbank ändert ihre Art;
+*Art*, unter ihrem Namen, tut dasselbe. Die **Ablagedatenbank** der Sitzung steht immer oben: Partien kommen aus der
+Liste dorthin (C, dann *Ablage*), vom Brett (Strg+K, *Diese Partie in die Ablagedatenbank legen*) oder aus einer Suche,
+für die Zeit, sie zu sortieren, bevor sie in ihre Datenbank kommen; sie bleibt, bis Sie sie leeren.
+
+F2 oder *Umbenennen* neben ihrem Namen benennt die gewählte Datenbank direkt um: Enter benennt auch ihren Ordner um,
+wenn nichts anderes ihn benutzt (ein Import, der Aufbau des Eröffnungsbaums), Esc behält den Namen. *Beschreiben* fügt
+eine Zeile hinzu, die sagt, was sie enthält, unter ihrem Namen gezeigt.
+
+*Datenbanken suchen…* liest Ihren persönlichen Ordner und seine Unterordner im Hintergrund (ohne die versteckten Ordner
+und das Profil des Programms) oder mit *Anderer Ordner…* einen anderen Ordner; es listet die gefundenen Datenbanken auf,
+die schon aufgelisteten ausgegraut, und *Die … gewählten hinzufügen* listet die angehakten auf, dort gelesen, wo sie
+liegen. *Datenbank hinzufügen…* listet einen anderswo erstellten Datenbankordner (`.fcgdb`) auf oder stellt eine
+Sicherung wieder her (`.zip`, siehe [Sicherungen und Versionen](#sicherungen-und-versionen)).
+
+*Löschen…* (oder Entf) zeigt an Ort und Stelle, was geht: Ihre Partien und ihr Platz auf der Festplatte kommen in den
+Papierkorb des Systems, aus dem Sie sie zurückholen können (dann *Datenbank hinzufügen…*), und sie verlässt die Liste
+mit ihren Versionen; in andere Datenbanken kopierte Partien bleiben dort. Enter verschiebt sie in den Papierkorb, Esc
+behält sie. Wenn der Papierkorb sie ablehnt (ein Netzlaufwerk, ein USB-Stick), wird Ihnen gesagt, warum, die Datenbank
+wird wieder aufgelistet, und nur *Endgültig löschen* entfernt ihre Dateien, die sich nicht zurückholen lassen.
+
+### Sicherungen und Versionen
+<!-- en: backups-and-versions 304331ea -->
+
+Eine **Version** ist die Datenbank, wie sie war, vor jeder großen Änderung in Ihrem Profil gespeichert: ein Import,
+eine Komprimierung, Kopfdaten von mehr als 1.000 Partien bearbeitet. Die letzten drei werden behalten, unter der
+gewählten Datenbank aufgelistet mit dem, wovor sie entstanden, und ihren Partien; *Als neue Datenbank wiederherstellen*
+listet eine daneben auf, die Datenbank selbst bleibt unberührt. Eine Version belegt keinen Platz: Ihre Dateien sind die
+der Datenbank, verknüpft, da eine Datenbank eine Datei nie neu schreibt. Eine Datenbank auf einer anderen Festplatte als
+der Ihres Profils bekommt keine (es wäre eine ganze Kopie), und die Seite sagt es. *Auch eine Version an jedem Tag, an
+dem sich die Datenbank ändert* behält zusätzlich eine pro Tag, für die letzten sieben Tage.
+
+*Sichern…* schreibt die Datenbank in eine einzige Datei `.zip`, im Hintergrund mit ihrem Fortschritt und *Abbrechen*,
+ohne den Eröffnungsbaum (er wird neu erstellt). Die Datei wird mit *Datenbank hinzufügen…* wieder geöffnet oder auf die
+Seite Datenbanken gezogen: Sie wird als neue Datenbank wiederhergestellt, ihr Inhalt geprüft, das Original nie berührt.
+Strg+K hat *Datenbank umbenennen*, *Datenbank löschen…*, *Datenbank sichern…*, *Eine Sicherung wiederherstellen…* und
+*Datenbanken suchen…*.
+
+### Dateien aus dem Dateimanager
+<!-- en: files-from-the-file-manager 0d819cae -->
+
+Ein Doppelklick auf eine Datei `.pgn`, `.fen` oder `.epd` kann RookStudio öffnen: eine Partie auf dem Brett, mehrere auf
+der Seite Datenbanken, ohne Kopie gelesen (*In eine neue Datenbank importieren* kopiert sie mit einer Geste); mehrere
+Stellungen werden in eine neue, nach der Datei benannte Datenbank importiert. Welche Typen, wird beim ersten Start
+gewählt (`.pgn` angehakt) und später in *Einstellungen*, *Aus dem Dateimanager öffnen*. Unter Windows wird RookStudio in
+die Einstellungen Ihres Kontos eingetragen: Es wird das Programm der Typen, die noch kein anderes Programm haben, und
+*Öffnen mit* bietet es für die anderen an. Unter Linux wird es Ihrem Desktop bekannt gemacht (eine Desktop-Datei in
+Ihren Anwendungen, die Typen FEN und EPD), und der Dateimanager bietet es an: Sie wählen es. Unter macOS meldet die
+Anwendung die Typen selbst an. Eine auf der Kommandozeile übergebene Datei (`rookstudio game.pgn`) öffnet sich ebenso.
+
 ### Die Partieliste
-<!-- en: the-game-list 7dc68173 -->
+<!-- en: the-game-list 7870d092 -->
 
 Die Liste zeigt für jede Partie Nummer, Spieler, Elo, Ergebnis, Veranstaltung, Datum, ECO-Code und Länge; ein Klick auf
 eine Überschrift sortiert sie. Die in der Namenstabelle der Datenbank zusammengeführten Schreibweisen eines Spielers
@@ -1838,11 +1897,76 @@ eine Überschrift sortiert sie. Die in der Namenstabelle der Datenbank zusammeng
 Partie ihn schreibt. Der Schnellfilter darüber nimmt freie Wörter: Spieler, Veranstaltung, Jahr, ECO-Code,
 Ergebnis (`carlsen 2024 B90`). ↑ ↓ gehen durch die Liste, und die gewählte Partie erscheint daneben, auf einem kleinen
 Brett mit ihren Zügen; Enter oder ein Doppelklick öffnet sie auf der Seite Brett. Millionen Partien scrollen und
-sortieren sich sofort. **Partien** und **Turniere**, neben dem Namen der Datenbank über der Liste, wechseln zwischen
-ihren Partien und ihren Turnieren (siehe [Turniere und Kreuztabellen](#turniere-und-kreuztabellen)). *Exportieren…*,
-nach der Zahl der Partien, macht aus der gewählten Partie oder den Partien des Filters eine Seite zum Nachspielen, ein
-animiertes GIF, ein PDF oder eine PGN-Datei, auf Wunsch mit den Spielernamen aus der Namenstabelle (siehe [Exportieren
+sortieren sich sofort. **Partien**, **Spieler**, **Turniere**, **Kommentatoren**, **Quellen** und **Mannschaften**,
+neben dem Namen der Datenbank über der Liste (Alt+1 bis Alt+6), wechseln zwischen ihren Partien und ihren Namen (siehe
+[Spieler, Kommentatoren, Quellen und Mannschaften](#spieler-kommentatoren-quellen-und-mannschaften) und
+[Turniere und Kreuztabellen](#turniere-und-kreuztabellen)). *Exportieren…*, nach der Zahl der Partien, macht aus der
+gewählten Partie oder den Partien des Filters eine Seite zum Nachspielen, ein animiertes GIF, ein PDF oder eine
+PGN-Datei, auf Wunsch mit den Spielernamen aus der Namenstabelle (siehe [Exportieren
 und drucken](#exportieren-und-drucken)).
+
+### Partien wählen
+<!-- en: choosing-games 8f352ea5 -->
+
+Strg+Klick fügt eine Partie zu den gewählten hinzu oder nimmt sie heraus, Umschalt+Klick wählt alle Partien ab der
+zuletzt angeklickten, die Leertaste die Partie unter dem Cursor, Strg+A jede Partie des Filters; eine Leiste über der
+Liste sagt, wie viele gewählt sind. Was folgt, wirkt auf die gewählten Partien, sonst auf die Partie unter dem Cursor.
+**C** kopiert sie in eine andere Datenbank (oder *Ablage*), **D** verschiebt sie, im Hintergrund mit ihrem Fortschritt.
+**Entf** löscht sie: Eine gelöschte Partie bleibt in der Datenbank, ausgegraut unter dem Chip *Gelöscht* der Leiste (der
+sie zeigt oder ausblendet), und Enter auf ihr holt sie zurück; *Datenbank komprimieren* entfernt die gelöschten Partien
+endgültig (siehe [Wartung](#wartung)). **K** markiert sie, **E** bearbeitet ihre Kopfdaten. Strg+Z macht die letzte
+dieser Änderungen rückgängig, und die kopierten Partien werden aus ihrer neuen Datenbank herausgenommen.
+
+### Spalten der Liste
+<!-- en: columns-of-the-list bfa8be06 -->
+
+*Spalten…*, über der Liste, zeigt oder verbirgt die Spalten, die standardmäßig nicht da sind: Ort, Runde, Kommentator,
+Eröffnung, Bedenkzeit, Notizen, Elo-Schnitt. Jede Datenbank behält ihre eigenen Spalten, ihre Reihenfolge und ihre
+Breiten, so wie Sie sie verlassen.
+
+### Markierungen und kritische Stellungen
+<!-- en: marks-and-critical-positions 538f0092 -->
+
+Die **Markierungen** einer Partie sagen, was sie für Sie ist: beste Partie, entscheidende Partie, Musterpartie,
+Neuerung, Eröffnungstheorie, Taktik, Strategie, Endspiel und eine orange Flagge. K öffnet ihr Menü über den gewählten
+Partien, eine Ziffer von 1 bis 9 setzt eine Markierung oder nimmt sie weg; die Spalte *Markierungen* zeigt sie als
+Punkte, und die Vorschau nennt sie. Sie werden als lesbares Tag ins PGN der Partie geschrieben
+(`[Marks "model novelty"]`), und die Medaillen einer importierten ChessBase-Datenbank werden darin übernommen.
+
+Eine **kritische Stellung** wird auf dem Brett markiert: Alt+K bei der Stellung (Strg+K, *Diese Stellung als kritisch
+markieren*). Sie wird in der Partie wie ihre Pfeile gespeichert, und die Vorschau der Partieliste listet die kritischen
+Stellungen der gewählten Partie auf.
+
+### Spieler, Kommentatoren, Quellen und Mannschaften
+<!-- en: players-annotators-sources-and-teams b0ec75c4 -->
+
+Der Tab **Spieler** listet die Spieler der Datenbank mit ihren Partien, ihrer Punktzahl, ihren Wertungen und Jahren
+auf; ↑ ↓ wählen einen, Enter zeigt seine Partien in der Liste, **D** öffnet sein Dossier, **F** seine FIDE-Karte, **N**
+führt eine andere Schreibweise seines Namens in *Spielernamen* zusammen (siehe [Spielernamen](#spielernamen)).
+**Kommentatoren**, **Quellen** und **Mannschaften** listen diese Namen mit ihren Partien auf: Enter zeigt die Partien;
+zwei Schreibweisen eines Namens werden mit Strg+Klick oder der Leertaste gewählt, dann führt **F** sie zusammen, jede
+Partie der anderen Schreibweise mit der behaltenen neu geschrieben (*Die andere Schreibweise behalten* vertauscht sie),
+und Strg+Z macht es rückgängig.
+
+### Kopfdaten vieler Partien
+<!-- en: headers-of-many-games b4a371d6 -->
+
+**E** öffnet die Kopfdaten der gewählten Partien (oder eines Turniers, aus dem Tab **Turniere**): Jedes Feld wird
+behalten, wie es ist, auf einen Wert gesetzt oder geleert, und die Wertungen lassen sich aus der Spielertabelle
+übernehmen (eine Wertung aus den zwölf Monaten um die Partie) oder leeren. Bevor sich etwas ändert, zeigen die ersten
+300 Partien, was aus jeder würde; *Anwenden* schreibt sie im Hintergrund, und Strg+Z macht es rückgängig. Mehr als 1.000
+Partien: Vorher wird eine Version der Datenbank behalten (siehe [Sicherungen und Versionen](#sicherungen-und-versionen)).
+
+### Der Bericht zu einer Datenbank
+<!-- en: the-report-on-a-database e839c274 -->
+
+*Bericht*, unter einer Datenbank oder neben dem Schnellfilter der Liste (*Bericht zu diesem Filter*), zeigt anstelle der
+Liste eine Seite: ihre Partien nach Jahr, die Ergebnisse mit ihren Anteilen, die mittlere Wertung und ihre Spanne, die
+mittlere Länge, die meistgespielten Eröffnungen (ihr ECO-Code mit ihrem Namen), die Spieler und die Veranstaltungen mit
+den meisten Partien. Eine angeklickte Eröffnung filtert die Liste nach ihrem ECO-Code; ein Spieler oder eine
+Veranstaltung öffnet den Tab **Spieler** oder **Turniere**. *Als PDF exportieren…* und *HTML-Seite…* machen eine Datei
+daraus (siehe [Exportieren und drucken](#exportieren-und-drucken)); Esc kehrt zurück. Strg+K hat *Bericht zu dieser
+Datenbank* und, wenn ein Filter eingegeben ist, *Bericht zu diesem Filter*.
 
 ### FIDE-Karten
 <!-- en: fide-cards 20b6e988 -->
@@ -2244,11 +2368,11 @@ seine anderen Dateien übergangen, nichts außer den Partien wird auf die Festpl
 PGN-Dateien lässt sich genauso importieren oder auf die Seite ziehen.
 
 ### Wartung
-<!-- en: maintenance 9c828c81 -->
+<!-- en: maintenance 7c3bcd4e -->
 
 Das ⋯ einer Datenbank, neben ihren Knöpfen auf der Seite Datenbanken, oder ein Rechtsklick auf sie in der Liste öffnet
-anstelle der Seite ihre Wartung, in drei Teilen: *Doppelte Partien*, *Spielernamen*, *Prüfen und komprimieren*; Esc
-kehrt zurück. Strg+K hat *Doppelte Partien*, *Spielernamen*, *FIDE-Elo-Liste*, *Datenbank prüfen* und *Datenbank
+anstelle der Seite ihre Wartung, in vier Teilen: *Doppelte Partien*, *Spielernamen*, *Was die Partien sagen*, *Prüfen
+und komprimieren*; Esc kehrt zurück. Strg+K hat *Doppelte Partien*, *Spielernamen*, *FIDE-Elo-Liste*, *Datenbank prüfen* und *Datenbank
 komprimieren*. Jede lange Aufgabe läuft im Hintergrund mit niedriger Priorität, mit ihrem Fortschritt und *Abbrechen*,
 während die Datenbank die ganze Zeit lesbar bleibt: Ein Turnier daneben verliert keine Zeit. Strg+Z macht die letzte
 Zusammenführung, die zuletzt zusammengeführten Spieler oder die beiseitegelegten beschädigten Partien rückgängig. Eine
@@ -2306,6 +2430,18 @@ Wertungen in der Tabelle, auch wenn die Liste entfernt wird. Strg+Z macht es rü
 Datenbank: Sie geht mit ihrem Ordner. Die Partien eines späteren Imports schließen sich von selbst ihren Spielern an,
 wenn sie die FIDE-ID eines Spielers angeben oder seinen Namen ausgeschrieben haben; eine andere Schreibweise wartet auf
 diese Seite.
+
+### Was die Partien sagen
+<!-- en: what-the-games-say d2b9ed3e -->
+
+*Was die Partien sagen* liest jede Partie im Hintergrund und gruppiert, was nicht zusammenpasst. Ein Ergebnis, dem die
+Schlussstellung widerspricht: ein Matt oder ein Patt auf dem Brett mit einem anderen Ergebnis (eine sichere Korrektur,
+angehakt), oder eine Seite mit fünf oder mehr Bauern Materialvorsprung und das Ergebnis gegen sie (ein Verlust auf Zeit
+oder ein Tippfehler: vermutet). Ein Datum, das der Monat nicht hat (der 31. April). Ein Spieler zweimal in einer Runde
+einer Veranstaltung (genannt, ohne Korrektur). Eine Wertung, die mehr als 300 Punkte vom Median der Partien des Spielers
+im selben Monat abweicht (mindestens vier). Eine vermutete Korrektur wird nie von selbst angehakt; die Nummer jeder
+Zeile öffnet die Partie allein. *Die … angehakten Korrekturen anwenden* schreibt sie im Hintergrund, und Strg+Z macht
+sie rückgängig; *Bericht kopieren* legt die Befunde in die Zwischenablage.
 
 ### Die FIDE-Elo-Liste
 <!-- en: fides-rating-list 85d6baa0 -->

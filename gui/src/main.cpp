@@ -482,7 +482,7 @@ bool runFirstStart(SDL_Window* window, const fs::path& own, const Args& args, bo
             const auto error = fcg::file_types::choose(page.own, types, fastchess::engine::xboard_adapter);
             if (!error.empty())
                 fcg::Console::instance().add(
-                    fcg::trf("RookStudio could not open files from the file manager: {}", error), true);
+                    fcg::trf("RookStudio could not be offered for the file manager's files: {}", error), true);
         }
     }
     return true;

@@ -1751,7 +1751,7 @@ La página **Bases de datos** reúne sus bases de datos de partidas: su lista a 
 la derecha. Una base de datos es una carpeta propia (`Name.fcgdb`), que se lee rápido incluso con millones de partidas.
 
 ### Importar partidas
-<!-- en: importing-games 8ebdd041 -->
+<!-- en: importing-games 3be603f2 -->
 
 *Nueva base de datos* crea una, con su nombre escrito en el sitio; *Añadir una base de datos…* lista una carpeta de base
 de datos creada en otro sitio, y sus archivos se quedan donde están. *Importar a esta base de datos…* toma un archivo
@@ -1773,12 +1773,71 @@ partidas leídas antes se conservan. Luego se construye el árbol de aperturas d
 Un archivo cuyos bytes no son texto (un programa, una imagen, un archivo comprimido que la importación no conoce) se
 rechaza antes de leerlo como PGN: no se importa nada, y una base de datos nueva creada para él no se conserva.
 
+Un archivo EPD o FEN (`.epd`, `.fen`) también se acepta, importado o soltado: cada posición pasa a ser una partida que
+empieza en ella, con sus operaciones conservadas: `id` como evento de la partida, los comentarios `c0` a `c9` y las
+demás operaciones (`bm`, `am`…) en su primer comentario. Las líneas que no son posiciones se indican en el informe.
+
 Una base de datos en la que escribe otro programa (otro RookStudio que importa en ella, por ejemplo) se abre en solo
 lectura: la lista, el árbol y las búsquedas funcionan; la importación y el guardado de partidas esperan a que ese
 programa haya terminado. *Quitar de la lista* deja los archivos de una base de datos donde están.
 
+### Las bases de datos en sí
+<!-- en: the-databases-themselves cedc49d9 -->
+
+La lista de bases de datos se agrupa por tipo: *Borrador*, *Mis partidas*, *Partidas*, *Aperturas*, *Entrenamiento*, y
+luego los torneos y archivos PGN *Leídas sin copia*. Una base de datos arrastrada a otro grupo cambia de tipo; *Tipo*,
+bajo su nombre, hace lo mismo. La **base de datos de borrador** de la sesión está siempre arriba: las partidas llegan a
+ella desde la lista (C, luego *Borrador*), desde el Tablero (Ctrl+K, *Poner esta partida en la base de datos de
+borrador*) o desde una búsqueda, el tiempo de clasificarlas antes de que pasen a su base de datos; se conserva hasta que
+usted la vacía.
+
+F2, o *Renombrar* junto a su nombre, renombra en el sitio la base de datos elegida: Intro también renombra su carpeta,
+cuando nada más la usa (una importación, el árbol de aperturas en construcción), y Esc conserva el nombre.
+*Describirla* añade una línea que dice lo que contiene, mostrada bajo su nombre.
+
+*Buscar bases de datos…* lee su carpeta personal y sus subcarpetas en segundo plano (sin las carpetas ocultas ni el
+perfil del programa), u otra carpeta con *Otra carpeta…*; lista las bases de datos encontradas, en gris las que ya están
+en la lista, y *Añadir las … elegidas* lista las marcadas, leídas donde están. *Añadir una base de datos…* lista una
+carpeta de base de datos (`.fcgdb`) creada en otro sitio, o restaura una copia de seguridad (`.zip`, consulte [Copias de
+seguridad y versiones](#copias-de-seguridad-y-versiones)).
+
+*Eliminar…* (o Supr) muestra en el sitio lo que se va: sus partidas y su espacio en el disco van a la papelera del
+sistema, desde donde puede recuperarla (y luego *Añadir una base de datos…*), y sale de la lista con sus versiones; las
+partidas copiadas en otras bases de datos se quedan allí. Intro la mueve a la papelera, Esc la conserva. Cuando la
+papelera la rechaza (una unidad de red, una memoria USB), se le dice por qué, la base de datos vuelve a la lista, y solo
+*Eliminar definitivamente* borra sus archivos, que no se pueden recuperar.
+
+### Copias de seguridad y versiones
+<!-- en: backups-and-versions 304331ea -->
+
+Una **versión** es la base de datos tal como estaba, guardada en su perfil antes de cada cambio grande: una importación,
+una compactación, cabeceras editadas en más de 1.000 partidas. Se conservan las tres últimas, listadas bajo la base de
+datos elegida con el cambio al que preceden y sus partidas; *Restaurar como base de datos nueva* lista una junto a ella,
+sin tocar nunca la base de datos en sí. Una versión no ocupa espacio: sus archivos son los de la base de datos,
+enlazados, ya que una base de datos nunca vuelve a escribir un archivo. Una base de datos en otro disco que el de su
+perfil no tiene ninguna (sería una copia completa), y la página lo dice. *También una versión cada día que la base de
+datos cambia* conserva además una al día, durante los siete últimos días.
+
+*Copia de seguridad…* escribe la base de datos en un solo archivo `.zip`, en segundo plano con su progreso y
+*Cancelar*, sin el árbol de aperturas (se vuelve a construir). El archivo se vuelve a abrir con *Añadir una base de
+datos…*, o soltándolo sobre la página Bases de datos: se restaura como base de datos nueva, con su contenido comprobado,
+sin tocar nunca el original. Ctrl+K tiene *Renombrar la base de datos*, *Eliminar la base de datos…*, *Hacer una copia
+de seguridad de la base de datos…*, *Restaurar una copia de seguridad…* y *Buscar bases de datos…*.
+
+### Archivos desde el gestor de archivos
+<!-- en: files-from-the-file-manager 0d819cae -->
+
+Un doble clic en un archivo `.pgn`, `.fen` o `.epd` puede abrir RookStudio: una partida en el Tablero, varias en la
+página Bases de datos, leídas sin copia (*Importar a una base de datos nueva* las copia en un solo gesto); varias
+posiciones se importan en una base de datos nueva con el nombre del archivo. Los tipos se eligen en el primer inicio
+(`.pgn` marcado), y luego en *Ajustes*, *Abrir desde el gestor de archivos*. En Windows, RookStudio se inscribe en la
+configuración de su cuenta: pasa a ser el programa de los tipos que ningún otro programa tiene, y *Abrir con* lo ofrece
+para los demás. En Linux, se declara a su escritorio (un archivo desktop en sus aplicaciones, los tipos FEN y EPD), y el
+gestor de archivos lo ofrece: usted lo elige. En macOS, la propia aplicación declara los tipos. Un archivo dado en la
+línea de comandos (`rookstudio game.pgn`) se abre del mismo modo.
+
 ### La lista de partidas
-<!-- en: the-game-list 7dc68173 -->
+<!-- en: the-game-list 7870d092 -->
 
 La lista da de cada partida su número, sus jugadores, su Elo, su resultado, el evento, la fecha, el código ECO y la
 longitud; un clic en un encabezado la ordena. Las grafías de un jugador unidas en la tabla de nombres de la base de
@@ -1786,11 +1845,74 @@ datos (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)) se muestr
 ratón el nombre dice cómo lo escribe la partida. El filtro rápido de arriba acepta palabras libres: jugadores, evento,
 año, código ECO, resultado (`carlsen 2024 B90`). ↑ ↓ recorren la lista y la partida elegida se muestra al lado, en un
 tablero pequeño con sus jugadas; Intro o un doble clic la abre en la página Tablero. Millones de partidas se desplazan y
-se ordenan al instante. **Partidas** y **Torneos**, junto al nombre de la base de datos sobre la lista, alternan entre
-sus partidas y sus torneos (consulte [Torneos y tablas cruzadas](#torneos-y-tablas-cruzadas)). *Exportar…*, tras el
-número de partidas, convierte la partida elegida o las partidas del filtro en una página para reproducir, un GIF
-animado, un PDF o un archivo PGN, con los nombres de los jugadores de la tabla de nombres escritos en ella si se pide
-(consulte [Exportar e imprimir](#exportar-e-imprimir)).
+se ordenan al instante. **Partidas**, **Jugadores**, **Torneos**, **Comentaristas**, **Fuentes** y **Equipos**, junto
+al nombre de la base de datos sobre la lista (Alt+1 a Alt+6), alternan entre sus partidas y sus nombres (consulte
+[Jugadores, comentaristas, fuentes y equipos](#jugadores-comentaristas-fuentes-y-equipos) y [Torneos y tablas
+cruzadas](#torneos-y-tablas-cruzadas)). *Exportar…*, tras el número de partidas, convierte la partida elegida o las
+partidas del filtro en una página para reproducir, un GIF animado, un PDF o un archivo PGN, con los nombres de los
+jugadores de la tabla de nombres escritos en ella si se pide (consulte [Exportar e imprimir](#exportar-e-imprimir)).
+
+### Elegir partidas
+<!-- en: choosing-games 8f352ea5 -->
+
+Ctrl+clic añade una partida a las elegidas o la quita, Mayús+clic elige todas las partidas desde la última en la que se
+hizo clic, Espacio la partida bajo el cursor, Ctrl+A todas las partidas del filtro; una barra sobre la lista dice
+cuántas hay elegidas. Lo que sigue actúa sobre las partidas elegidas, y si no sobre la partida bajo el cursor. **C** las
+copia a otra base de datos (o a *Borrador*), **D** las mueve, en segundo plano con su progreso. **Supr** las borra: una
+partida borrada se queda en la base de datos, en gris bajo el botón *Borradas* de la barra (que las muestra u oculta),
+e Intro sobre ella la recupera; *Compactar la base de datos* elimina definitivamente las partidas borradas (consulte
+[Mantenimiento](#mantenimiento)). **K** las marca, **E** edita sus cabeceras. Ctrl+Z deshace el último de estos
+cambios, y las partidas copiadas se sacan de su nueva base de datos.
+
+### Columnas de la lista
+<!-- en: columns-of-the-list bfa8be06 -->
+
+*Columnas…*, sobre la lista, muestra u oculta las columnas que no están por defecto: lugar, ronda, comentarista,
+apertura, ritmo de juego, notas, Elo medio. Cada base de datos conserva sus propias columnas, su orden y sus anchos, tal
+como usted los deja.
+
+### Marcas y posiciones críticas
+<!-- en: marks-and-critical-positions 538f0092 -->
+
+Las **marcas** de una partida dicen lo que es para usted: mejor partida, partida decisiva, partida modelo, novedad,
+teoría de aperturas, táctica, estrategia, final, y una bandera naranja. K abre su menú sobre las partidas elegidas, y
+una cifra del 1 al 9 pone o quita una marca; la columna *Marcas* las muestra como puntos, y la vista previa las nombra.
+Se escriben en el PGN de la partida como una etiqueta legible (`[Marks "model novelty"]`), y las medallas de una base de
+datos ChessBase importada se leen en ella.
+
+Una **posición crítica** se marca en el Tablero: Alt+K en la posición (Ctrl+K, *Marcar esta posición como crítica*).
+Se guarda en la partida como sus flechas, y la vista previa de la lista de partidas lista las posiciones críticas de la
+partida elegida.
+
+### Jugadores, comentaristas, fuentes y equipos
+<!-- en: players-annotators-sources-and-teams b0ec75c4 -->
+
+La pestaña **Jugadores** lista los jugadores de la base de datos con sus partidas, su puntuación, sus ratings y sus
+años; ↑ ↓ eligen uno, Intro muestra sus partidas en la lista, **D** abre su dosier, **F** su ficha FIDE, **N** une otra
+grafía de su nombre en *Nombres de los jugadores* (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)).
+**Comentaristas**, **Fuentes** y **Equipos** listan esos nombres con sus partidas: Intro muestra las partidas; dos
+grafías de un mismo nombre se eligen con Ctrl+clic o Espacio, y luego **F** las fusiona: cada partida de la otra grafía
+se reescribe con la conservada (*Conservar la otra grafía* las intercambia), y Ctrl+Z lo deshace.
+
+### Cabeceras de muchas partidas
+<!-- en: headers-of-many-games b4a371d6 -->
+
+**E** abre las cabeceras de las partidas elegidas (o de un torneo, desde la pestaña **Torneos**): cada campo se conserva
+como está, se pone a un valor o se borra, y los ratings se pueden tomar de la tabla de jugadores (un rating de los doce
+meses en torno a la partida) o borrar. Antes de que cambie nada, las 300 primeras partidas muestran en qué se
+convertiría cada una; *Aplicar* las escribe en segundo plano, y Ctrl+Z lo deshace. Más de 1.000 partidas: antes se
+guarda una versión de la base de datos (consulte [Copias de seguridad y versiones](#copias-de-seguridad-y-versiones)).
+
+### El informe sobre una base de datos
+<!-- en: the-report-on-a-database e839c274 -->
+
+*Informe*, bajo una base de datos o junto al filtro rápido de la lista (*Informe sobre este filtro*), muestra una página
+en lugar de la lista: sus partidas por año, los resultados con sus porcentajes, el rating medio y su intervalo, la
+longitud media, las aperturas más jugadas (su código ECO con su nombre), los jugadores y los eventos con más partidas.
+Un clic en una apertura filtra la lista por su código ECO; un jugador o un evento abre la pestaña **Jugadores** o
+**Torneos**. *Exportar como PDF…* y *Página HTML…* lo convierten en un archivo (consulte [Exportar e
+imprimir](#exportar-e-imprimir)); Esc vuelve atrás. Ctrl+K tiene *Informe sobre esta base de datos* y, con un filtro
+escrito, *Informe sobre este filtro*.
 
 ### Fichas FIDE
 <!-- en: fide-cards 20b6e988 -->
@@ -2182,11 +2304,11 @@ el disco nada más que las partidas. Cualquier .7z de archivos PGN se puede impo
 manera.
 
 ### Mantenimiento
-<!-- en: maintenance 9c828c81 -->
+<!-- en: maintenance 7c3bcd4e -->
 
 El ⋯ de una base de datos, junto a sus botones en la página Bases de datos, o un clic derecho sobre ella en la lista,
-abre su mantenimiento en lugar de la página, en tres partes: *Partidas duplicadas*, *Nombres de los jugadores*,
-*Comprobar y compactar*; Esc vuelve atrás. Ctrl+K tiene *Partidas duplicadas*, *Nombres de los jugadores*, *Lista de
+abre su mantenimiento en lugar de la página, en cuatro partes: *Partidas duplicadas*, *Nombres de los jugadores*,
+*Lo que dicen las partidas*, *Comprobar y compactar*; Esc vuelve atrás. Ctrl+K tiene *Partidas duplicadas*, *Nombres de los jugadores*, *Lista de
 rating de la FIDE*, *Comprobar la base de datos* y *Compactar la base de datos*. Cada tarea larga se hace en segundo
 plano con prioridad baja, con su progreso y *Cancelar*, y la base de datos se puede leer todo el tiempo: un torneo que se
 juegue al lado no pierde tiempo. Ctrl+Z deshace la última fusión, los últimos jugadores unidos o las partidas dañadas
@@ -2241,6 +2363,18 @@ Un jugador identificado con la lista conserva en la tabla su id FIDE, su federac
 sus ratings, también cuando se quita la lista. Ctrl+Z lo deshace. La tabla forma parte de la base de datos: va con su
 carpeta. Las partidas de una importación posterior se unen solas a sus jugadores cuando dan el id FIDE de un jugador o
 escriben su nombre completo; otra grafía espera a esta página.
+
+### Lo que dicen las partidas
+<!-- en: what-the-games-say d2b9ed3e -->
+
+*Lo que dicen las partidas* lee cada partida en segundo plano y agrupa lo que no cuadra. Un resultado que la posición
+final contradice: un mate o un ahogado en el tablero con otro resultado (una corrección segura, marcada), o un bando con
+cinco peones de material de ventaja, o más, con el resultado en su contra (una derrota por tiempo o un error al
+escribirlo: supuesta). Una fecha que el mes no tiene (el 31 de abril). Un jugador dos veces en una misma ronda de un
+evento (se indica, sin corrección). Un rating a más de 300 puntos de la mediana de las partidas del jugador en el mismo
+mes (cuatro como mínimo). Una corrección supuesta nunca se marca sola; el número de cada línea abre la partida sola.
+*Aplicar las … correcciones marcadas* las escribe en segundo plano, y Ctrl+Z las deshace; *Copiar el informe* pone los
+hallazgos en el portapapeles.
 
 ### La lista de rating de la FIDE
 <!-- en: fides-rating-list 85d6baa0 -->

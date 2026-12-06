@@ -1589,9 +1589,61 @@ database's opening tree is built, in the background.
 A file whose bytes are not text (a program, a picture, an archive the import does not know) is refused before it is
 read as a PGN: nothing is imported, and a new database made for it is not kept.
 
+An EPD or FEN file (`.epd`, `.fen`) is taken too, imported or dropped: each position becomes a game that starts from
+it, its operations kept: `id` as the game's event, the comments `c0` to `c9` and the other operations (`bm`, `am`…) in
+its first comment. The lines that are not positions are told in the report.
+
 A database that another program writes to (another RookStudio importing into it, for instance) opens read-only: the
 list, the tree and the searches work; importing and saving games wait until that program has finished. *Remove from
 the list* leaves a database's files where they are.
+
+### The databases themselves
+
+The list of databases is grouped by kind: *Scratch*, *My games*, *Games*, *Openings*, *Training*, then the tournaments
+and PGN files *Read without a copy*. A database dragged onto another group changes its kind; *Kind*, under its name,
+does the same. The **scratch database** of the session is always at the top: games go there from the list (C, then
+*Scratch*), from the Board (Ctrl+K, *Put this game into the scratch database*) or from a search, the time to sort them
+before they join their database; it is kept until you empty it.
+
+F2, or *Rename* beside its name, renames the database chosen in place: Enter renames its folder too, when nothing else
+uses it (an import, the opening tree being built), Esc keeps the name. *Describe it* adds a line saying what it holds,
+shown under its name.
+
+*Find databases…* reads your personal folder and its subfolders in the background (the hidden folders and the
+program's profile left out), or another folder with *Another folder…*; it lists the databases found, those already
+listed greyed, and *Add the … chosen* lists the ones ticked, read where they are. *Add a database…* lists a database
+folder (`.fcgdb`) made elsewhere, or restores a backup (`.zip`, see [Backups and versions](#backups-and-versions)).
+
+*Delete…* (or Del) shows in place what goes: its games and its room on the disk go to the system's trash, from where
+you can bring it back (then *Add a database…*), and it leaves the list with its versions; games copied into other
+databases stay there. Enter moves it to the trash, Esc keeps it. When the trash refuses (a network drive, a USB stick),
+you are told why, the database is listed again, and only *Delete for good* removes its files, which cannot be brought
+back.
+
+### Backups and versions
+
+A **version** is the database as it was, kept in your profile before each big change: an import, a compaction,
+headers edited over more than 1,000 games. The last three are kept, listed under the database chosen with what they
+were before and their games; *Restore as a new database* lists one beside it, the database itself never touched. A
+version takes no room: its files are those of the database, linked, since a database never writes a file again. A
+database on another disk than your profile's gets none (it would be a whole copy), and the page says so. *Also a
+version each day the database changes* keeps one a day as well, for the last seven days.
+
+*Back up…* writes the database in one `.zip` file, in the background with its progress and *Cancel*, the opening tree
+left out (it is built again). The file is opened again with *Add a database…*, or dropped on the Databases page: it
+is restored as a new database, its contents checked, the original never touched. Ctrl+K has *Rename the database*,
+*Delete the database…*, *Back up the database…*, *Restore a backup…* and *Find databases…*.
+
+### Files from the file manager
+
+A double click on a `.pgn`, `.fen` or `.epd` file can open RookStudio: one game on the Board, several on the Databases
+page, read without a copy (*Import into a new database* copies them in one gesture); several positions are imported
+into a new database named after the file. Which types are chosen at the first start (`.pgn` ticked), and later in
+*Settings*, *Open from the file manager*. On Windows, RookStudio is written in your account's settings: it becomes the
+program of the types no other program has, and *Open with* offers it for the others. On Linux, it is declared to your
+desktop (a desktop file in your applications, the FEN and EPD types), and the file manager offers it: you choose it.
+On macOS, the application declares the types itself. A file given on the command line (`rookstudio game.pgn`) opens
+the same way.
 
 ### The game list
 
@@ -1599,11 +1651,65 @@ The list gives each game's number, players, Elo, result, event, date, ECO code a
 it. A player's spellings brought together in the database's table of names (see [Players' names](#players-names)) show
 under the player's name, and under the mouse the name says how the game writes it. The quick filter above takes free words: players, event, year, ECO code, result (`carlsen 2024 B90`). ↑ ↓ go
 through the list and the game chosen shows beside, on a small board with its moves; Enter or a double click opens it
-on the Board page. Millions of games scroll and sort at once. **Games** and **Tournaments**, beside the database's name
-above the list, switch between its games and its tournaments (see [Tournaments and crosstables](#tournaments-and-crosstables)).
+on the Board page. Millions of games scroll and sort at once. **Games**, **Players**, **Tournaments**, **Annotators**,
+**Sources** and **Teams**, beside the database's name above the list (Alt+1 to Alt+6), switch between its games and
+its names (see [Players, annotators, sources and teams](#players-annotators-sources-and-teams) and
+[Tournaments and crosstables](#tournaments-and-crosstables)).
 *Export…*, after the count of the games, makes the chosen game or the filter's games a page to replay, an animated GIF, a
 PDF or a PGN file, the players' names from the table of names written in it if asked (see
 [Exporting and printing](#exporting-and-printing)).
+
+### Choosing games
+
+Ctrl+click adds a game to those chosen or takes it out, Shift+click chooses all the games from the last one clicked,
+Space the game under the cursor, Ctrl+A every game of the filter; a bar above the list says how many are chosen. What
+follows acts on the games chosen, else on the game under the cursor. **C** copies them into another database (or
+*Scratch*), **D** moves them, in the background with their progress. **Del** deletes them: a deleted game stays in the
+database, greyed under the *Deleted* chip of the bar (which shows or hides them), and Enter on it brings it back;
+*Compact the database* removes the deleted games for good (see [Maintenance](#maintenance)). **K** marks them,
+**E** edits their headers. Ctrl+Z undoes the last of these changes, and the copied games are taken out of their new
+database.
+
+### Columns of the list
+
+*Columns…*, above the list, shows or hides the columns that are not there by default: site, round, annotator, opening,
+time control, notes, average Elo. Each database keeps its own columns, their order and their widths, as you leave them.
+
+### Marks and critical positions
+
+A game's **marks** say what it is to you: best game, decisive game, model game, novelty, opening theory, tactics,
+strategy, endgame, and an orange flag. K opens their menu over the games chosen, a digit from 1 to 9 setting or taking
+off one mark; the *Marks* column shows them as dots, and the preview names them. They are written in the game's PGN as a
+readable tag (`[Marks "model novelty"]`), and the medals of an imported ChessBase database are read into it.
+
+A **critical position** is marked on the Board: Alt+K at the position (Ctrl+K, *Mark this position critical*). It is
+kept in the game like its arrows, and the preview of the game list lists the critical positions of the game chosen.
+
+### Players, annotators, sources and teams
+
+The **Players** tab lists the database's players with their games, score, ratings and years; ↑ ↓ choose one, Enter
+shows their games in the list, **D** opens their dossier, **F** their FIDE card, **N** brings another spelling of their
+name in *Players' names* (see [Players' names](#players-names)). **Annotators**, **Sources** and **Teams** list those
+names with their games: Enter shows the games; two spellings of one name are chosen with Ctrl+click or Space, then **F**
+merges them, every game of the other spelling written with the one kept (*Keep the other spelling* swaps them), Ctrl+Z
+undoing it.
+
+### Headers of many games
+
+**E** opens the headers of the games chosen (or of a tournament, from the **Tournaments** tab): each field is kept as it
+is, set to a value, or cleared, and the ratings can be taken from the players' table (a rating of the twelve months
+around the game) or cleared. Before anything changes, the first 300 games show what each would become; *Apply* writes
+them in the background, Ctrl+Z undoing it. More than 1,000 games: a version of the database is kept before (see
+[Backups and versions](#backups-and-versions)).
+
+### The report on a database
+
+*Report*, under a database or beside the list's quick filter (*Report on this filter*), shows a page in the list's
+place: its games by year, the results with their shares, the average rating and its range, the average length, the
+openings played most (their ECO code with their name), the players and the events with the most games. An opening
+clicked filters the list by its ECO code; a player or an event opens the **Players** or **Tournaments** tab. *Export as
+PDF…* and *HTML page…* make it a file (see [Exporting and printing](#exporting-and-printing)); Esc goes back. Ctrl+K
+has *Report on this database* and, a filter typed, *Report on this filter*.
 
 ### FIDE cards
 
@@ -1945,7 +2051,8 @@ but the games. Any .7z of PGN files can be imported, or dropped on the page, the
 ### Maintenance
 
 A database's ⋯, beside its buttons on the Databases page, or a right click on it in the list, opens its maintenance in
-place of the page, in three parts: *Duplicate games*, *Players' names*, *Check and compact*; Esc comes back. Ctrl+K has
+place of the page, in four parts: *Duplicate games*, *Players' names*, *What the games say*, *Check and compact*; Esc
+comes back. Ctrl+K has
 *Duplicate games*, *Players' names*, *FIDE's rating list*, *Check the database* and *Compact the database*. Each long
 task runs in the background at a low priority, with its progress and *Cancel*, the database read all along: a
 tournament beside it loses no time. Ctrl+Z undoes the last merge, the last players brought together, or the damaged
@@ -1994,6 +2101,16 @@ A player matched with the list keeps its FIDE id, federation, title, birth year 
 list is removed. Ctrl+Z undoes. The table is part of the database: it goes with its folder. The games of a later import
 join their players by themselves when they give a player's FIDE id or write its name in full; another spelling waits
 for this page.
+
+### What the games say
+
+*What the games say* reads every game in the background and groups what does not hold together. A result the final
+position contradicts: a mate or a stalemate on the board with another result (a sure fix, ticked), or a side five pawns
+of material ahead, or more, with the result against it (a loss on time or a typing error: guessed). A date the month
+does not have (the 31st of April). A player twice in one round of an event (said, without a fix). A rating more than
+300 points from the median of the player's games of the same month (four at least). A guessed fix is never ticked by
+itself; each line's number opens the game alone. *Apply the … fixes ticked* writes them in the background, Ctrl+Z
+undoing them; *Copy the report* puts the findings in the clipboard.
 
 ### FIDE's rating list
 

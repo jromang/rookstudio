@@ -122,6 +122,35 @@ TEST_CASE("databases: made, added, removed, and listed again from databases.json
     }
 }
 
+TEST_CASE("databases: a kind and a description kept, the scratch database made once and listed first (#156, #157)") {
+    const ScratchDir profile("shelf-kinds");
+    {
+        JobGroup jobs;
+        DatabaseShelf shelf(jobs, profile);
+        const auto a = shelf.create("Najdorf");
+        CHECK(shelf.entries()[a].kind == "games");
+        shelf.setKind(a, "openings");
+        shelf.setKind(a, "nonsense");  // not a kind: left as it was
+        shelf.setDescription(a, "The Najdorf lines, annotated.");
+        shelf.create("Club");
+        const auto scratch = shelf.scratch("Scratch");
+        CHECK(scratch == 0);
+        CHECK(shelf.entries()[0].kind == "scratch");
+        CHECK(shelf.entries()[0].name == "Scratch");
+        CHECK(shelf.scratch("Scratch") == 0);  // made once
+        CHECK(shelf.entries().size() == 3);
+        CHECK(shelf.entries()[1].name == "Najdorf");
+    }
+    JobGroup jobs;
+    DatabaseShelf shelf(jobs, profile);
+    REQUIRE(shelf.entries().size() == 3);
+    CHECK(shelf.entries()[0].kind == "scratch");
+    CHECK(shelf.entries()[1].kind == "openings");
+    CHECK(shelf.entries()[1].description == "The Najdorf lines, annotated.");
+    CHECK(shelf.entries()[2].kind == "games");
+    CHECK(shelf.entries()[2].description.empty());
+}
+
 TEST_CASE("databases: an import in the background, then the database's opening tree built") {
     const ScratchDir profile("shelf-import");
     JobGroup jobs;

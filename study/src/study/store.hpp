@@ -328,6 +328,7 @@ class Database {
         uint64_t added      = 0;
         uint64_t duplicates = 0;  // left out: a game it has, the same in all that duplicateKey() reads
         uint64_t damaged    = 0;  // of the games added, those kept up to what could not be read
+        GameId first        = 0;  // the number of the first game added; they follow it (#156: a copy undone)
     };
     // The games added, in segments of at most SEGMENT_GAMES, committed together: after a crash the database has all
     // of them or none. A game the database already has, or the batch had before it, is left out unless

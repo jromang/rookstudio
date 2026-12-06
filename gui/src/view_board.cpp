@@ -1283,8 +1283,9 @@ void App::dropFile(const std::string& path) {
     auto ext = file.extension().string();
     for (auto& c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     // On the Databases page, games go into the database chosen, or into a new one named after the file.
-    if (page_ == Page::Databases && (ext == ".pgn" || ext == ".zst" || ext == ".gz" || ext == ".zip" || ext == ".7z" ||
-                                     study::isChessBase(file) || study::isScid(file))) {
+    if (page_ == Page::Databases &&
+        (ext == ".pgn" || ext == ".zst" || ext == ".gz" || ext == ".zip" || ext == ".7z" || ext == ".epd" ||
+         ext == ".fen" || study::isChessBase(file) || study::isScid(file))) {
         importIntoDatabase(db_selected_, file);
         return;
     }

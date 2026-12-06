@@ -41,9 +41,10 @@ struct ImportReport {
 // feeds and the end-of-file mark of old files) far fewer than random bytes have.
 [[nodiscard]] bool looksLikeText(std::string_view head);
 
-// Reads `file` (PGN, .zst, .gz, .zip), giving its games to `sink` a batch at a time, in the file's order, from the
-// calling thread. `cancel` stops it between batches. A file, or a file of an archive, whose first bytes are not text
-// is refused (the report's error says so) before it makes junk games.
+// Reads `file` (PGN, .zst, .gz, .zip; a file of positions, .epd or .fen, each position a game: epd.hpp), giving its
+// games to `sink` a batch at a time, in the file's order, from the calling thread. `cancel` stops it between batches.
+// A file, or a file of an archive, whose first bytes are not text is refused (the report's error says so) before it
+// makes junk games.
 ImportReport importGames(const std::filesystem::path& file, const ImportOptions& options, ImportProgress& progress,
                          const std::atomic<bool>& cancel, const std::function<void(std::vector<ImportedGame>&&)>& sink);
 

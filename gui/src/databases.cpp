@@ -244,8 +244,12 @@ DatabaseShelf::DatabaseShelf(JobGroup& jobs, fs::path profile)
             const auto json = nlohmann::json::parse(in);
             for (const auto& e : json) {
                 DatabaseEntry entry;
-                entry.name   = e.value("name", std::string{});
-                entry.folder = fs::path(portable::resolved(e.value("folder", std::string{})));
+                entry.name        = e.value("name", std::string{});
+                entry.folder      = fs::path(portable::resolved(e.value("folder", std::string{})));
+                entry.kind        = e.value("kind", std::string("games"));
+                entry.description = e.value("description", std::string{});
+                if (std::find(DATABASE_KINDS.begin(), DATABASE_KINDS.end(), entry.kind) == DATABASE_KINDS.end())
+                    entry.kind = "games";
                 if (!entry.folder.empty()) entries_.push_back(std::move(entry));
             }
         } catch (const nlohmann::json::exception&) {
@@ -259,9 +263,49 @@ DatabaseShelf::DatabaseShelf(JobGroup& jobs, fs::path profile)
 
 void DatabaseShelf::save() const {
     auto json = nlohmann::json::array();
-    for (const auto& e : entries_)
-        if (!e.source) json.push_back({{"name", e.name}, {"folder", portable::stored(e.folder.string())}});
+    for (const auto& e : entries_) {
+        if (e.source) continue;
+        nlohmann::json j{{"name", e.name}, {"folder", portable::stored(e.folder.string())}};
+        if (e.kind != "games") j["kind"] = e.kind;
+        if (!e.description.empty()) j["description"] = e.description;
+        json.push_back(std::move(j));
+    }
     tour::replaceFile(listFile(profile_), json.dump(2) + "\n");
+}
+
+std::size_t DatabaseShelf::scratch(const std::string& name) {
+    for (std::size_t i = 0; i < entries_.size(); ++i)
+        if (!entries_[i].source && entries_[i].kind == "scratch") return i;
+    const auto made     = create(name);
+    entries_[made].kind = "scratch";
+    // First in the list.
+    if (made > 0) {
+        const auto at = static_cast<std::ptrdiff_t>(made);
+        std::rotate(entries_.begin(), entries_.begin() + at, entries_.begin() + at + 1);
+        std::rotate(open_.begin(), open_.begin() + at, open_.begin() + at + 1);
+        std::rotate(errors_.begin(), errors_.begin() + at, errors_.begin() + at + 1);
+        std::rotate(facts_.begin(), facts_.begin() + at, facts_.begin() + at + 1);
+        std::rotate(links_.begin(), links_.begin() + at, links_.begin() + at + 1);
+        if (auto* job = import(); job && job->index < made) ++job->index;
+        if (!tree_job_.idle() && tree_job_.state().index != TreeJob::REMOVED && tree_job_.state().index < made)
+            ++tree_job_.state().index;
+        if (tree_again_ && *tree_again_ < made) ++*tree_again_;
+    }
+    save();
+    return 0;
+}
+
+void DatabaseShelf::setKind(std::size_t index, std::string kind) {
+    if (index >= entries_.size() || entries_[index].source) return;
+    if (std::find(DATABASE_KINDS.begin(), DATABASE_KINDS.end(), kind) == DATABASE_KINDS.end()) return;
+    entries_[index].kind = std::move(kind);
+    save();
+}
+
+void DatabaseShelf::setDescription(std::size_t index, std::string description) {
+    if (index >= entries_.size() || entries_[index].source) return;
+    entries_[index].description = std::move(description);
+    save();
 }
 
 std::size_t DatabaseShelf::create(const std::string& wanted) {
@@ -279,7 +323,7 @@ std::size_t DatabaseShelf::create(const std::string& wanted) {
     auto db        = study::Database::create(folder);
     const auto own = static_cast<std::ptrdiff_t>(
         std::count_if(entries_.begin(), entries_.end(), [](const DatabaseEntry& e) { return !e.source; }));
-    entries_.insert(entries_.begin() + own, {name, folder, std::nullopt});
+    entries_.insert(entries_.begin() + own, DatabaseEntry{name, folder, std::nullopt, "games", {}});
     open_.insert(open_.begin() + own, std::move(db));
     errors_.insert(errors_.begin() + own, StoreFailure{});
     facts_.insert(facts_.begin() + own, CachedFacts{});
@@ -299,7 +343,8 @@ std::size_t DatabaseShelf::add(const fs::path& folder) {
     auto name      = folder.stem().string();
     const auto own = static_cast<std::ptrdiff_t>(
         std::count_if(entries_.begin(), entries_.end(), [](const DatabaseEntry& e) { return !e.source; }));
-    entries_.insert(entries_.begin() + own, {name.empty() ? folder.string() : name, folder, std::nullopt});
+    entries_.insert(entries_.begin() + own,
+                    DatabaseEntry{name.empty() ? folder.string() : name, folder, std::nullopt, "games", {}});
     open_.insert(open_.begin() + own, nullptr);
     errors_.insert(errors_.begin() + own, StoreFailure{});
     facts_.insert(facts_.begin() + own, CachedFacts{});
@@ -396,7 +441,7 @@ void DatabaseShelf::setLinked(const std::vector<std::pair<std::string, study::Li
             facts.push_back(facts_[i]);
             links.push_back(std::move(links_[i]));
         } else {
-            entries.push_back({name, cache / (study::linkedKey(source) + ".fcgdb"), source});
+            entries.push_back({name, cache / (study::linkedKey(source) + ".fcgdb"), source, "games", {}});
             open.emplace_back();
             errors.emplace_back();
             facts.emplace_back();

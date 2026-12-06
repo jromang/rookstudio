@@ -1217,6 +1217,7 @@ Database::Appended Database::append(std::vector<ImportedGame> games, bool keep_d
     if (games.empty()) return appended;
     uint64_t damaged = 0;
     for (const auto& game : games) damaged += game.damaged;
+    appended.first = current_->games_;  // under the writers' lock: the numbers the games take
     commit(games, keys, false, nullptr, nullptr, nullptr, source);
     if (keys_indexed_) {
         // Merged in: a sort of the new keys only, however many the database has.

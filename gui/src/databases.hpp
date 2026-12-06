@@ -4,6 +4,7 @@
 // opened when first shown; an import into one of them at a time, then its opening tree built again, both in the
 // background at a low priority (study/background.hpp) so that the tournaments' engines keep the machine.
 
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cstddef>
@@ -38,7 +39,14 @@ struct DatabaseEntry {
     // A tournament's games or a PGN file, read without a copy (study::LinkedDatabase): listed after the user's own
     // databases, never written but by the refresh that brings them up to date.
     std::optional<study::LinkedSource> source;
+    // Its kind (#157, mockup M18, board 5), by which the Databases page groups its list, and the user's description.
+    std::string kind = "games";  // one of DATABASE_KINDS
+    std::string description;
 };
+
+// The kinds of database, in the list's order: the session's scratch database (one, made at its first use), your own
+// games, games, openings, training.
+inline constexpr std::array<std::string_view, 5> DATABASE_KINDS{"scratch", "mine", "games", "openings", "training"};
 
 // What the list of databases says of one.
 struct DatabaseFacts {
@@ -105,6 +113,12 @@ class DatabaseShelf {
     std::size_t create(const std::string& name);
     // A database folder made elsewhere, listed last (or where it already is): its index. Throws when it is none.
     std::size_t add(const std::filesystem::path& folder);
+    // The session's scratch database (#156): its index, made and listed first when there is none (named `name`).
+    // Throws std::runtime_error when it cannot be made.
+    std::size_t scratch(const std::string& name);
+    // Its kind and description changed, saved.
+    void setKind(std::size_t index, std::string kind);
+    void setDescription(std::size_t index, std::string description);
     // Out of the list; its files stay. Not a linked one's. Its import is cancelled and parked (the games it committed
     // stay), its opening tree's build cancelled; the builds of the databases after it, running or asked for, keep
     // theirs.

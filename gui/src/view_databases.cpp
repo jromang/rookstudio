@@ -30,6 +30,7 @@
 #include "keyboard.hpp"
 #include "machines.hpp"
 #include "ui.hpp"
+#include "widgets.hpp"
 
 namespace fcg {
 
@@ -62,10 +63,11 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
 const std::vector<std::pair<std::string, std::string>>& gameFiles() {
     static const std::vector<std::pair<std::string, std::string>> filters = {
-        {"PGN, ChessBase, Scid", "pgn;zst;gz;zip;7z;cbh;2cbh;cbv;cbz;2cbv;2cbz;si4;si5"},
+        {"PGN, ChessBase, Scid, EPD", "pgn;zst;gz;zip;7z;cbh;2cbh;cbv;cbz;2cbv;2cbz;si4;si5;epd;fen"},
         {"PGN", "pgn;zst;gz;zip;7z"},
         {"ChessBase", "cbh;2cbh;cbv;cbz;2cbv;2cbz"},
-        {"Scid", "si4;si5"}};
+        {"Scid", "si4;si5"},
+        {"EPD, FEN", "epd;fen"}};  // each position a game (#156)
     return filters;
 }
 
@@ -186,6 +188,7 @@ void App::pasteGamesInto(int index) {
 
 void App::pollDatabases() {
     pollCare();         // the maintenance's tasks (M13, board 1), FIDE's list
+    pollListCopy();     // games copied or moved from a list (#156)
     pollTournaments();  // the lists of tournaments, the crosstable shown (#92)
     if (!shelf_) return;
     shelf_->pollTreeJob();
@@ -997,8 +1000,34 @@ void App::drawDatabases() {
         ImGui::OpenPopup("##db_more_menu");
     if (ImGui::BeginPopup("##db_more_menu")) {
         drawCareItems(static_cast<int>(index));
+        ImGui::Separator();
+        // The whole database copied into another (#156), in the background.
+        if (ImGui::BeginMenu(TR("Copy into another database"), db_copy_job_.idle() && facts.error.empty())) {
+            for (std::size_t i = 0; i < entries.size(); ++i) {
+                if (i == index || entries[i].source) continue;
+                if (ImGui::MenuItem(fmt::format("{}##copy_all{}", entries[i].name, i).c_str())) {
+                    if (const auto db = s.open(index)) {
+                        std::vector<study::GameId> all(db->snapshot()->games());
+                        for (std::size_t g = 0; g < all.size(); ++g) all[g] = g;
+                        startListCopy(index, i, std::move(all), false);
+                    }
+                }
+            }
+            ImGui::EndMenu();
+        }
         ImGui::EndPopup();
     }
+    // A copy of it running: its progress and Cancel.
+    if (!db_copy_job_.idle() && db_copy_job_.state().from == entries[index].folder) {
+        const auto& job  = db_copy_job_.state();
+        const auto total = std::max<uint64_t>(job.total.load(), 1);
+        ImGui::ProgressBar(static_cast<float>(job.done.load()) / static_cast<float>(total), ImVec2(px(220), 0));
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", trf("Copying to “{}”…", job.to_name).c_str());
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Cancel"))) db_copy_job_.cancel();
+    }
+    drawListNotice();
     ImGui::EndChild();
 }
 
@@ -1190,12 +1219,13 @@ void App::drawGameList() {
     std::string narrowing;
     for (const auto* job : narrowing_jobs)
         narrowing += job->of + (job->ready ? "+" : "-" + std::to_string(job->ids.size()));
-    const auto of = fmt::format(
-        "{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", s.entries()[index].folder.string(), snapshot->generation(),
-        db_filter_.data(), static_cast<int>(db_sort_), db_descending_, p.player.data(), p.opponent.data(),
-        p.event.data(), p.side, p.year_from.data(), p.year_to.data(), p.eco_from.data(), p.eco_to.data(),
-        p.elo_min.data(), static_cast<int>(p.result),
-        narrowing + (p.damaged ? "|damaged" : "") + (db_only_ ? "|only" + std::to_string(db_only_->size()) : ""));
+    const auto of =
+        fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", s.entries()[index].folder.string(),
+                    snapshot->generation(), db_filter_.data(), static_cast<int>(db_sort_), db_descending_,
+                    p.player.data(), p.opponent.data(), p.event.data(), p.side, p.year_from.data(), p.year_to.data(),
+                    p.eco_from.data(), p.eco_to.data(), p.elo_min.data(), static_cast<int>(p.result),
+                    narrowing + (p.damaged ? "|damaged" : "") + (db_show_deleted_ ? "|deleted" : "") +
+                        (db_only_ ? "|only" + std::to_string(db_only_->size()) : ""));
     if (db_view_of_ != of && (!db_view_job_ || db_view_job_->of != of)) {
         if (db_view_job_) *db_view_job_->cancel = true;
         ViewJob job;
@@ -1293,6 +1323,18 @@ void App::drawGameList() {
     const auto& ids  = db_view_->ids;
     const auto* snap = db_view_->snapshot.get();
     if (!ids.empty()) db_row_ = std::min(db_row_, ids.size() - 1);
+    // The deleted games (#156): shown greyed among the others on demand, brought back from there.
+    if (const auto gone = snapshot->deletedCount() - snapshot->unreadableGames(); gone > 0 || db_show_deleted_) {
+        ImGui::SameLine(0, px(12));
+        if (ui::chip(trf("Deleted ({})", ui::exactCount(gone)).c_str(), db_show_deleted_, "db_deleted"))
+            db_show_deleted_ = !db_show_deleted_;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", TR("The games deleted stay in the database, greyed, until Compact (in the "
+                                       "maintenance) removes them for good; Enter on one brings it back."));
+    }
+    // The games chosen and what is done of them (#156), what the last change did.
+    if (drawListChosen(index, ids)) return;
+    drawListNotice();
 
     // The list and, beside it, the game chosen.
     // The search panel as wide for each of its tabs, so that the tabs stay where they are when one is chosen: the
@@ -1364,11 +1406,23 @@ void App::drawGameList() {
                 ImGui::TableNextColumn();
                 ImGui::PushID(r);
                 const bool chosen = static_cast<std::size_t>(r) == db_row_;
-                if (ImGui::Selectable(ui::exactCount(id + 1).c_str(), chosen,
+                // A game chosen (#156) in the accent's tint; a deleted one greyed.
+                const bool marked = std::binary_search(db_chosen_.begin(), db_chosen_.end(), id);
+                const bool gone   = snap->deleted(id);
+                if (marked) {
+                    auto tint = ImGui::ColorConvertU32ToFloat4(ui::ACCENT);
+                    tint.w    = 0.35f;
+                    ImGui::PushStyleColor(ImGuiCol_Header, tint);
+                }
+                if (ImGui::Selectable(ui::exactCount(id + 1).c_str(), chosen || marked,
                                       ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowDoubleClick)) {
+                    const auto& io = ImGui::GetIO();
+                    chooseInList(ids, static_cast<std::size_t>(r), io.KeyCtrl, io.KeyShift);
                     db_row_ = static_cast<std::size_t>(r);
                     if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) open = true;
                 }
+                if (marked) ImGui::PopStyleColor();
+                if (gone) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
                 if (chosen && (ImGui::IsKeyPressed(ImGuiKey_DownArrow) || ImGui::IsKeyPressed(ImGuiKey_UpArrow) ||
                                ImGui::IsKeyPressed(ImGuiKey_PageDown) || ImGui::IsKeyPressed(ImGuiKey_PageUp)))
                     ImGui::SetScrollHereY();
@@ -1465,7 +1519,12 @@ void App::drawGameList() {
                 ImGui::Text("%u", (row.plies + 1) / 2);
                 ImGui::TableNextColumn();
                 if (row.date) ImGui::TextUnformatted(study::dateText(row.date).c_str());
-                text(row.event);
+                if (gone) {
+                    text(trf("deleted · {}", row.event));
+                    ImGui::PopStyleColor();
+                } else {
+                    text(row.event);
+                }
             }
         }
         ImGui::EndTable();
@@ -1572,11 +1631,16 @@ void App::drawGameList() {
         }
         ImGui::EndPopup();
     }
+    if (open && db_row_ < ids.size() && snap->deleted(ids[db_row_])) {
+        deleteListGames(index, {ids[db_row_]}, false);  // a deleted game brought back (#156)
+        open = false;
+    }
     if (open) openListedGame(db_row_);
 }
 
 study::Filter App::listFilter() const {
     auto f         = quickFilter(db_filter_.data());
+    f.with_deleted = db_show_deleted_;  // #156
     const auto& p  = db_search_;
     const auto add = [](std::string& to, const char* words) {
         if (*words) to += (to.empty() ? "" : " ") + std::string(words);

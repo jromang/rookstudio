@@ -28,6 +28,7 @@
 #include <commentary/story.hpp>
 #include <commentary/story_model.hpp>
 #include <commentary/tablebase.hpp>
+#include <study/copy_games.hpp>
 #include <study/ctg.hpp>
 #include <study/duplicates.hpp>
 #include <study/fide_list.hpp>
@@ -791,6 +792,47 @@ class App {
     };
     std::optional<NameMenu> db_name_menu_;
     bool db_name_menu_open_ = false;
+    // The games chosen in the list (#156, mockup M18, board 1): their ids, sorted, in the database db_chosen_of_; the
+    // anchor of Shift+click. An action takes them, else the game at the cursor (listTargets()).
+    std::vector<study::GameId> db_chosen_;
+    std::filesystem::path db_chosen_of_;
+    std::optional<study::GameId> db_anchor_;
+    bool db_show_deleted_ = false;  // the deleted games shown, greyed, among the others
+    bool db_copy_moves_   = false;  // the menu of the chosen games moves them rather than copies them
+    // The last change made from the list, undone by Ctrl+Z: the games' states before it in its database, and the games
+    // a copy added to another.
+    struct ListUndo {
+        std::filesystem::path folder;
+        std::vector<study::GameState> states;
+        std::filesystem::path target;
+        std::vector<std::pair<study::GameId, study::GameId>> added;
+        std::string what;
+    };
+    std::optional<ListUndo> db_undo_;
+    std::string db_notice_;  // what the last change did, said under the list for a while
+    double db_notice_at_ = -100;
+    // A copy or a move of games to another database, in the background (R18).
+    struct ListCopyState : study::JobProgress {
+        std::filesystem::path from, to;
+        std::string to_name;
+        bool move = false;
+        std::vector<study::GameId> ids;
+    };
+    Job<study::CopyReport, ListCopyState> db_copy_job_{jobs_};
+    [[nodiscard]] std::vector<study::GameId> listTargets(const std::vector<study::GameId>& view_ids) const;
+    void chooseInList(const std::vector<study::GameId>& view_ids, std::size_t row, bool ctrl, bool shift);
+    // True when the databases' list changed under it (the scratch database made): the page drawn again.
+    bool drawListChosen(std::size_t index, const std::vector<study::GameId>& view_ids);
+    void deleteListGames(std::size_t index, std::vector<study::GameId> ids, bool deleted);
+    void startListCopy(std::size_t from, std::size_t to, std::vector<study::GameId> ids, bool move);
+    void pollListCopy();
+    void undoListChange();
+    void sayListChange(std::string what);
+    void drawListNotice();
+    int db_copy_asked_    = 0;      // Ctrl+K asked the copy menu: 1 to copy, 2 to move
+    bool db_delete_asked_ = false;  // Ctrl+K asked the chosen games deleted
+    // The Board's game put into the session's scratch database (#156, Ctrl+K).
+    void boardToScratch();
     using SearchFields      = fcg::SearchFields;  // the panel's (search_fields.hpp)
     using KeptSearch        = fcg::KeptSearch;
     std::vector<KeptSearch> kept_searches_;

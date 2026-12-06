@@ -10,6 +10,9 @@
 #include <mutex>
 #include <thread>
 
+#include <tour/files.hpp>
+
+#include "epd.hpp"
 #include "pgn_lexer.hpp"
 #include "pgn_reader.hpp"
 #include "result_char.hpp"
@@ -314,6 +317,39 @@ ImportReport importGames(const fs::path& file, const ImportOptions& options, Imp
                          const std::atomic<bool>& cancel,
                          const std::function<void(std::vector<ImportedGame>&&)>& sink) {
     ImportReport report;
+    // A file of positions (#156): each position a game that starts from it, read whole (such files are small).
+    if (positionsFile(file.filename().string())) {
+        std::error_code ec;
+        progress.total_bytes = fs::file_size(file, ec);
+        std::string text;
+        try {
+            tour::File in(tour::openFile(file, "rb"));
+            if (!in) throw std::runtime_error("cannot open " + file.string());
+            char buffer[1 << 16];
+            for (std::size_t n; (n = std::fread(buffer, 1, sizeof buffer, in.get())) > 0;) text.append(buffer, n);
+        } catch (const std::exception& e) {
+            report.error = e.what();
+            return report;
+        }
+        if (!looksLikeText(std::string_view(text).substr(0, 4096))) {
+            report.error = file.string() + " is not a text file of positions";
+            return report;
+        }
+        auto read      = epdGames(text, file.stem().string());
+        progress.bytes = text.size();
+        report.games   = read.games.size();
+        for (std::size_t from = 0; from < read.games.size() && !cancel; from += 10000) {
+            const auto to = std::min(read.games.size(), from + 10000);
+            std::vector<ImportedGame> batch(
+                std::make_move_iterator(read.games.begin() + static_cast<std::ptrdiff_t>(from)),
+                std::make_move_iterator(read.games.begin() + static_cast<std::ptrdiff_t>(to)));
+            progress.games += batch.size();
+            sink(std::move(batch));
+        }
+        report.cancelled = cancel;
+        if (read.games.empty()) report.error = file.string() + " holds no position that can be read";
+        return report;
+    }
     std::vector<std::unique_ptr<ByteSource>> sources;
     try {
         sources = openSources(file);

@@ -36,6 +36,11 @@ struct FolderCopy {
 [[nodiscard]] FolderCopy unzipFolder(const std::filesystem::path& zip, const std::filesystem::path& folder,
                                      JobProgress& progress, const std::atomic<bool>& cancel);
 
+// A folder and what it holds removed a file at a time, its version.json first (a version leaves the list even when
+// some of its files stay): what cannot be removed now (a file a database has open, on Windows) left for later. True
+// when nothing is left. Never std::filesystem::remove_all, which can loop over a file it cannot remove.
+bool removeFolder(const std::filesystem::path& folder);
+
 // A .zip that zipFolder() wrote: its first file a database's, stored.
 [[nodiscard]] bool isDatabaseBackup(const std::filesystem::path& zip);
 

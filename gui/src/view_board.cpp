@@ -1156,7 +1156,18 @@ void App::pollBoardPgn() {
     source.name  = file.filename().string();
     source.file  = file;
     source.index = std::make_shared<const tour::PgnIndex>(std::move(index));
+    const auto games = source.index->size();
     showPgnSource(std::move(source));
+    // A file given by the file manager with several games (#227): listed on the Databases page, read without a copy,
+    // imported from there in one gesture.
+    if (!given_pgn_.empty() && given_pgn_ == file) {
+        if (games > 1) {
+            page_             = Page::Databases;
+            db_list_          = false;
+            db_select_source_ = file;
+        }
+        given_pgn_.clear();
+    }
     if (ply_when_read_ >= 0)
         board_.ply = std::clamp(std::exchange(ply_when_read_, -1), 0, static_cast<int>(board_.game.moves.size()));
     if (report_when_read_ >= 0) {  // --focus opening-report=FILE@PLY@TAB (#91)
@@ -1276,6 +1287,41 @@ void App::pasteOnBoard() {
         return;
     }
     readOnBoard(text, TR("From the clipboard"));
+}
+
+void App::openGivenFile(const std::string& path) {
+    const std::filesystem::path file(path);
+    auto ext = file.extension().string();
+    for (auto& c : ext) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (ext == ".pgn") {
+        // On the Board; with several games, on the Databases page once read (pollBoardPgn()).
+        given_pgn_ = file;
+        openBoardPgn(file);
+        return;
+    }
+    if (ext == ".fen" || ext == ".epd" || ext == ".txt") {
+        std::ifstream in(file, std::ios::binary);
+        std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        int lines = 0;
+        for (std::size_t at = 0; at < text.size() && lines < 2;) {
+            const auto end = std::min(text.find('\n', at), text.size());
+            if (text.find_first_not_of(" \t\r", at) < end) ++lines;
+            at = end + 1;
+        }
+        if (lines <= 1) {
+            readOnBoard(text.substr(0, 1 << 20), file.filename().string());
+            return;
+        }
+        // Several positions: each a game of a new database named after the file.
+        page_    = Page::Databases;
+        db_list_ = false;
+        importIntoDatabase(-1, file);
+        return;
+    }
+    // A database's backup, a ChessBase or Scid database, an archive of PGN: into a new database named after it.
+    page_    = Page::Databases;
+    db_list_ = false;
+    importIntoDatabase(-1, file);
 }
 
 void App::dropFile(const std::string& path) {

@@ -12,10 +12,13 @@
 
 #include <tour/legacy.hpp>
 
+#include <engine/uci_engine.hpp>
 #include "analysis_projects_page.hpp"
+
 #include "app.hpp"
 #include "console.hpp"
 #include "cores.hpp"
+#include "file_types.hpp"
 #include "gl.hpp"
 #include "home.hpp"
 #include "i18n.hpp"
@@ -943,6 +946,33 @@ void App::drawSettings() {
         TR("When the program ended while a tournament was running (a crash, a power cut, a reboot, or quitting "
            "while it ran), it resumes at the next launch, and the queue goes on after it. A tournament paused or "
            "stopped waits for you."));
+
+    // The files opened from the file manager (#227): declared by the program where its bundle does not.
+    if (file_types::declares()) {
+        ImGui::Spacing();
+        ui::label(TR("Open from the file manager"), label);
+        if (!file_types_) file_types_ = file_types::chosen(storage_.root());
+        bool types_changed = false;
+        for (const char* type : {".pgn", ".fen", ".epd"}) {
+            bool on = file_types_->count(type) > 0;
+            if (std::string_view(type) != ".pgn") ImGui::SameLine(0, px(16));
+            if (ImGui::Checkbox(type, &on)) {
+                if (on)
+                    file_types_->insert(type);
+                else
+                    file_types_->erase(type);
+                types_changed = true;
+            }
+        }
+        if (types_changed)
+            file_types_error_ = file_types::choose(storage_.root(), *file_types_, fastchess::engine::xboard_adapter);
+        ui::help(
+            TR("A double click on such a file opens RookStudio: one game on the Board, several on the Databases "
+               "page. On Windows, RookStudio becomes the program of the types no other program has, and is "
+               "offered by Open with for the others; on Linux, the file manager offers it, and you choose it."));
+        if (!file_types_error_.empty())
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", file_types_error_.c_str());
+    }
 
     // The views (M6, board 2): one to three sets of pages, switched at the top of the rail.
     ImGui::Spacing();

@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <functional>
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
 #include <thread>
@@ -50,6 +51,7 @@
 #include "console.hpp"
 #include "engine_relay.hpp"
 #include "engines.hpp"
+#include "file_types.hpp"
 #include "first_start.hpp"
 #include "headless.hpp"
 #include "i18n.hpp"
@@ -114,6 +116,7 @@ struct Args {
     std::optional<std::string> tunnel;    // localhost.run, or ssh://user@host[:port][/remote_port]
     fcg::ControlOptions control;          // --control stdio|socket, --detach, --allowance
     std::string attach;                   // --attach: a tournament folder whose process to talk with
+    std::vector<std::string> files;       // files to open (#227): a PGN, FEN or EPD file, a database's archive
 };
 
 Args parseArgs(int argc, char** argv) {
@@ -175,9 +178,11 @@ Args parseArgs(int argc, char** argv) {
             // channel its tournaments are followed through.
             std::printf("RookStudio %s\nprotocol %d\n", FCG_VERSION, fcg::REMOTE_PROTOCOL);
             std::exit(0);
+        } else if (!a.empty() && a[0] != '-') {
+            args.files.push_back(a);  // opened as a file dropped on the window
         } else if (a == "--help" || a == "-h") {
             std::printf(
-                "rookstudio [--profile DIR] [--autostart] [--size WxH] [--software]\n"
+                "rookstudio [--profile DIR] [--autostart] [--size WxH] [--software] [FILE.pgn|.fen|.epd]...\n"
                 "              [--shot FILE.png[@WINDOW[@SECONDS]]]... [--select-game N] [--focus WINDOW]\n"
                 "              [--quit-after SECONDS]\n"
                 "rookstudio [--profile DIR] --run TOURNAMENT_FOLDER|SETUP.json   (no window)\n"
@@ -373,7 +378,8 @@ fs::path profileFolder(const Args& args, const std::string& executable) {
 // screenshots: false then, as when the window was closed first.
 bool runFirstStart(SDL_Window* window, const fs::path& own, const Args& args, bool system_profile) {
     fcg::first::Page page;
-    page.own = own;
+    page.own              = own;
+    page.offer_file_types = fcg::file_types::declares();
     if (system_profile || std::getenv("FCG_LEGACY_PROFILE")) page.legacy = fcg::first::legacyProfile(own);
     if (!page.legacy.empty()) page.summary = fcg::first::summarize(page.legacy);
 
@@ -466,6 +472,19 @@ bool runFirstStart(SDL_Window* window, const fs::path& own, const Args& args, bo
     }
     profile.setViews(fcg::views::toJson(chosen), shown);
     profile.setPagesOffered({"training", "play"});  // the views offered hold the Training and Play pages (#80, #83)
+    // The files opened from the file manager (#227), as ticked.
+    if (page.offer_file_types) {
+        std::set<std::string> types;
+        const char* names[] = {".pgn", ".fen", ".epd"};
+        for (std::size_t i = 0; i < 3; ++i)
+            if (page.file_types[i]) types.insert(names[i]);
+        if (!types.empty()) {
+            const auto error = fcg::file_types::choose(page.own, types, fastchess::engine::xboard_adapter);
+            if (!error.empty())
+                fcg::Console::instance().add(
+                    fcg::trf("RookStudio could not open files from the file manager: {}", error), true);
+        }
+    }
     return true;
 }
 
@@ -696,8 +715,13 @@ int run(const Args& args, int argc, char** argv) {
 
     // The app lives in its own scope so its destructor (which joins the run thread) runs before teardown.
     {
+        const auto root = storage.root();
         fcg::App app(window, std::move(storage), fcg::detectTopology(), options);
         if (!app.initGraphics()) fcg::Console::instance().add(TR("Cannot draw the pieces."), true);
+        // #227: the file types declared again for the program where it is now (an archive moves), and the files given
+        // on the command line opened as files dropped on the window.
+        if (!options.scripted) fcg::file_types::refresh(root, fastchess::engine::xboard_adapter);
+        for (const auto& file : args.files) app.openGivenFile(file);
 
         const auto started = std::chrono::steady_clock::now();
         auto shots         = args.shots;

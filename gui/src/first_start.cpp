@@ -259,6 +259,21 @@ bool drawPage(Page& page) {
     ImGui::PopTextWrapPos();
     ImGui::Dummy(ImVec2(0, px(14)));
 
+    // The files opened from the file manager (#227): what an installer would ask.
+    if (page.offer_file_types) {
+        ImGui::TextUnformatted(TR("Open from the file manager"));
+        const char* names[] = {".pgn", ".fen", ".epd"};
+        for (std::size_t i = 0; i < 3; ++i) {
+            if (i > 0) ImGui::SameLine(0, px(16));
+            ImGui::Checkbox(names[i], &page.file_types[i]);
+        }
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
+        ImGui::TextDisabled("%s", TR("A double click on such a file opens RookStudio: one game on the Board, several "
+                                     "on the Databases page. Changed later in Settings."));
+        ImGui::PopTextWrapPos();
+        ImGui::Dummy(ImVec2(0, px(14)));
+    }
+
     // fastchess-gui's profile, to copy.
     if (!page.legacy.empty()) {
         ui::beginCard("first_legacy", ImVec2(width, 0));

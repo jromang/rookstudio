@@ -47,6 +47,9 @@ struct Page {
     std::array<bool, 3> views{true, true, false};  // the views offered (views::proposed()) that are chosen
     std::string language;               // the language chosen, as the setup keeps it ("fr")
     std::optional<bool> copy;           // set once chosen: copy fastchess-gui's profile or not
+    // The files opened from the file manager (#227): offered where the program declares itself, .pgn ticked.
+    bool offer_file_types = false;
+    std::array<bool, 3> file_types{true, false, false};  // .pgn, .fen, .epd
 };
 // Draws the page over the whole window; true once its choice is made (Continue, Start without, Enter).
 bool drawPage(Page& page);

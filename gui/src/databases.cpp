@@ -341,8 +341,7 @@ bool DatabaseShelf::trash(std::size_t index, std::string& error) {
     remove(index);  // its import parked, its database let go
     removeDiscarded();
     if (trash::moveToTrash(entry.folder, error)) {
-        std::error_code ec;
-        fs::remove_all(versions, ec);  // their links would keep its room taken
+        study::removeFolder(versions);  // their links would keep its room taken
         return true;
     }
     // Refused: listed again where it was, nothing lost.
@@ -363,13 +362,11 @@ bool DatabaseShelf::deleteForGood(std::size_t index, std::string& error) {
     const auto versions = versionsOf(index);
     remove(index);
     removeDiscarded();
-    std::error_code ec;
-    fs::remove_all(folder, ec);
-    if (ec) {
-        error = ec.message();
+    if (!study::removeFolder(folder)) {
+        error = "some of its files are still open: " + folder.string();
         return false;
     }
-    fs::remove_all(versions, ec);
+    study::removeFolder(versions);
     return true;
 }
 
@@ -425,8 +422,7 @@ bool DatabaseShelf::makeVersion(std::size_t index, const std::string& why, const
     const auto made = study::linkFolder(entries_[index].folder, dir / "base.fcgdb", false);
     if (!made.error.empty()) {
         if (made.copied) no_links_.insert(entries_[index].folder);
-        std::error_code rm;
-        fs::remove_all(dir, rm);
+        study::removeFolder(dir);
         if (error) *error = made.error;
         return false;
     }
@@ -443,16 +439,14 @@ bool DatabaseShelf::makeVersion(std::size_t index, const std::string& why, const
         if (error) *error = e.what();
         return false;
     }
-    // The last three kept, of the daily ones the last seven.
-    auto all        = versions(index);
+    // The last three kept, of the daily ones the last seven; what an earlier removal left (a file a database had open,
+    // on Windows) removed now.
     std::size_t big = 0, daily = 0;
-    for (const auto& v : all) {
-        const bool is_daily = v.why == "daily";
-        if ((is_daily ? ++daily > 7 : ++big > 3)) {
-            std::error_code ec;
-            fs::remove_all(v.folder, ec);
-        }
-    }
+    for (const auto& v : versions(index))
+        if (v.why == "daily" ? ++daily > 7 : ++big > 3) study::removeFolder(v.folder);
+    std::error_code ec;
+    for (fs::directory_iterator it(versionsOf(index), ec), end; !ec && it != end; it.increment(ec))
+        if (it->is_directory(ec) && !fs::exists(it->path() / "version.json", ec)) study::removeFolder(it->path());
     return true;
 }
 

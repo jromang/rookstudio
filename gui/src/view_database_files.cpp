@@ -188,6 +188,7 @@ void App::drawDatabaseHead(std::size_t index) {
             try {
                 const auto before = entry.folder;
                 s.rename(index, db_rename_.data());
+                if (s.entries()[index].folder != before) databaseMoved(before, s.entries()[index].folder);
                 db_shelf_notice_    = s.entries()[index].folder != before
                                           ? TR("Renamed, its folder too.")
                                           : TR("Renamed; its folder keeps its name (in use, or named so already).");
@@ -256,6 +257,53 @@ void App::drawDatabaseHead(std::size_t index) {
             ImGui::SetTooltip("%s", TR("The group it is listed in; a database dragged onto another group changes it "
                                        "too."));
     }
+}
+
+void App::databaseMoved(const fs::path& from, const fs::path& to) {
+    const auto a = from.string(), b = to.string();
+    if (!twic_loaded_) {
+        loadTwic();
+        twic_loaded_ = true;
+    }
+    bool twic = false;
+    if (twic_.database == a) {
+        twic_.database = b;
+        twic           = true;
+    }
+    if (const auto it = twic_.added.find(a); it != twic_.added.end()) {
+        auto issues = std::move(it->second);
+        twic_.added.erase(it);
+        twic_.added[b] = std::move(issues);
+        twic           = true;
+    }
+    if (twic) saveTwic();
+    if (!chesscom_loaded_) {
+        loadChesscom();
+        chesscom_loaded_ = true;
+    }
+    bool followed = false;
+    for (auto& f : chesscom_followed_)
+        if (f.database == a) {
+            f.database = b;
+            followed   = true;
+        }
+    if (followed) saveChesscom();
+    loadStudiesState();
+    bool studies = false;
+    for (auto& r : studies_.studies)
+        if (r.database == from) {
+            r.database = to;
+            studies    = true;
+        }
+    if (studies) saveStudiesState();
+    (void)listColumnsOf(a);  // the kept columns read
+    if (const auto it = db_list_columns_.find(a); it != db_list_columns_.end()) {
+        auto columns = std::move(it->second);
+        db_list_columns_.erase(it);
+        db_list_columns_[b] = std::move(columns);
+        saveListColumns();
+    }
+    if (board_origin_ && board_origin_->folder == from) board_origin_->folder = to;
 }
 
 // Its deletion, previewed in place (Del); the trash refusing, a second confirmation before it is deleted for good.
@@ -436,8 +484,7 @@ void App::startBackup(std::size_t index, const fs::path& zip) {
     auto& state       = db_folder_job_.start([from, still, zip](TaskState<FolderJobState>& job) {
         study::enterBackground();
         auto out = study::zipFolder(from, zip, job, job.cancel);
-        std::error_code rm;
-        fs::remove_all(still, rm);
+        study::removeFolder(still);
         return out;
     });
     state.from        = folder;

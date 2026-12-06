@@ -54,6 +54,27 @@ constexpr uint64_t MAX_STORED = 0xFFFFFFFFull;  // a member past 4 GB would need
 
 }  // namespace
 
+bool removeFolder(const fs::path& folder) {
+    std::error_code ec;
+    if (!fs::exists(folder, ec)) return true;
+    fs::remove(folder / "version.json", ec);
+    std::vector<fs::path> files, folders;
+    for (fs::recursive_directory_iterator it(folder, fs::directory_options::skip_permission_denied, ec), end;
+         !ec && it != end; it.increment(ec)) {
+        if (it->is_directory(ec))
+            folders.push_back(it->path());
+        else
+            files.push_back(it->path());
+    }
+    for (const auto& f : files) fs::remove(f, ec);
+    // The deepest first: a folder is removed once empty.
+    std::sort(folders.begin(), folders.end(),
+              [](const fs::path& a, const fs::path& b) { return a.native().size() > b.native().size(); });
+    for (const auto& d : folders) fs::remove(d, ec);
+    fs::remove(folder, ec);
+    return !fs::exists(folder, ec);
+}
+
 FolderCopy linkFolder(const fs::path& from, const fs::path& to, bool copy) {
     FolderCopy out;
     std::error_code ec;
@@ -74,7 +95,7 @@ FolderCopy linkFolder(const fs::path& from, const fs::path& to, bool copy) {
                 out.copied = true;
                 if (!copy) {
                     out.error = "cannot link " + src.string() + " into " + to.string() + ": " + ec.message();
-                    fs::remove_all(to, ec);
+                    removeFolder(to);
                     return out;
                 }
             }
@@ -82,7 +103,7 @@ FolderCopy linkFolder(const fs::path& from, const fs::path& to, bool copy) {
             fs::copy_file(src, dst, fs::copy_options::overwrite_existing, ec);
             if (ec) {
                 out.error = "cannot copy " + src.string() + ": " + ec.message();
-                fs::remove_all(to, ec);
+                removeFolder(to);
                 return out;
             }
         }
@@ -203,7 +224,7 @@ FolderCopy unzipFolder(const fs::path& zip, const fs::path& folder, JobProgress&
     tour::File in(tour::openFile(zip, "rb"));
     const auto fail = [&](std::string why) {
         out.error = std::move(why);
-        fs::remove_all(folder, ec);
+        removeFolder(folder);
         return out;
     };
     if (!in) return fail("cannot read " + zip.string());

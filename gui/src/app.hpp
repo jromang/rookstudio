@@ -945,6 +945,18 @@ class App {
     void drawListReport();
     void openListReportExport(bool html);
     void drawDatabaseShelfList();
+    // A database's folder renamed: what names it elsewhere follows (the sources followed, the studies imported, its
+    // list's columns, the Board's game).
+    void databaseMoved(const std::filesystem::path& from, const std::filesystem::path& to);
+    // A file given on the command line or by the file manager (#227).
+   public:
+    void openGivenFile(const std::string& path);
+
+   private:
+    std::filesystem::path given_pgn_;         // a PGN given: on the Databases page once read, when it has several games
+    std::filesystem::path db_select_source_;  // the linked source the Databases page chooses once listed
+    std::optional<std::set<std::string>> file_types_;  // the types opened from the file manager, as Settings shows
+    std::string file_types_error_;
     void drawDatabaseHead(std::size_t index);
     void drawDatabaseDelete(std::size_t index);
     void drawDatabaseVersions(std::size_t index);

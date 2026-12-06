@@ -791,6 +791,13 @@ void App::drawDatabases() {
             s.setLinked(sources);
             db_linked_key_ = key;
         }
+        // A PGN file given by the file manager (#227): chosen once listed.
+        if (!db_select_source_.empty()) {
+            for (std::size_t i = 0; i < s.entries().size(); ++i)
+                if (s.entries()[i].source && s.entries()[i].source->path == db_select_source_)
+                    db_selected_ = static_cast<int>(i);
+            db_select_source_.clear();
+        }
     }
     drawChessBaseAsk();
     drawTwicReport();
@@ -990,6 +997,18 @@ void App::drawDatabases() {
     ImGui::TextDisabled("%s", keyboard::name(keyboard::SEARCH).c_str());
     ImGui::EndDisabled();
     if (linked) {
+        // A PGN file read without a copy (one given by the file manager, #227): its games copied into a database of
+        // their own in one gesture.
+        if (entries[index].source->kind == study::LinkedSource::Kind::PgnFile) {
+            ImGui::SameLine();
+            ImGui::BeginDisabled(s.import() != nullptr);
+            if (ui::iconButton("db_import_linked", ui::Icon::Plus, TR("Import into a new database")))
+                importIntoDatabase(-1, entries[index].source->path);
+            ImGui::EndDisabled();
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", TR("Its games copied into a database named after the file: the opening tree, "
+                                           "the searches and the marks then work on them."));
+        }
         // A tournament's games or a file: shown where they are.
         ImGui::SameLine();
         if (ui::iconButton("db_source", ui::Icon::FolderClosed, TR("Open the folder"))) {

@@ -4751,7 +4751,7 @@ tolga prima la quarantena (si veda il README): altrimenti macOS esegue l'applica
 file `portable` non c'è.
 
 ### La cartella del profilo
-<!-- en: the-profile-folder e39d5884 -->
+<!-- en: the-profile-folder 2259128b -->
 
 - `engines.json`: la libreria dei motori, e `engines.json.bak` la sua versione precedente, letta se il primo va perso;
 - `setup.json`: l'ultima configurazione; `profiles.json`: i suoi profili delle sezioni della configurazione;
@@ -4784,7 +4784,9 @@ file `portable` non c'è.
 - `engines/`: i motori popolari scaricati, ogni versione in una cartella tutta sua;
 - `assistant.json`: le impostazioni dell'assistente, e `models/` il suo modello;
 - `lichess-account.json`: l'account Lichess collegato, i suoi permessi e il suo token (un file leggibile solo da lei);
-  `lichess-cache/`: le risposte delle tablebase e del cloud di Lichess.
+  `lichess-cache/answers.db`: le risposte delle tablebase, del cloud e dell'explorer di Lichess, perché una posizione
+  sia chiesta una sola volta (un database SQLite; i file di una versione precedente, uno per posizione, vengono letti
+  una volta e lasciati dove sono).
 
 ### La cartella di un torneo
 <!-- en: a-tournaments-folder 2189632d -->

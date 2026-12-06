@@ -4893,7 +4893,7 @@ Ordner verschieben. Entfernen Sie unter macOS zuerst die Quarantäne (siehe das 
 von einem temporären Ort aus, an dem die Datei `portable` nicht liegt.
 
 ### Der Profilordner
-<!-- en: the-profile-folder e39d5884 -->
+<!-- en: the-profile-folder 2259128b -->
 
 - `engines.json`: die Engine-Bibliothek, und `engines.json.bak` ihre vorige Version, gelesen, wenn die erste verloren
   ist;
@@ -4928,7 +4928,9 @@ von einem temporären Ort aus, an dem die Datei `portable` nicht liegt.
 - `engines/`: die heruntergeladenen beliebten Engines, jede Version in einem eigenen Ordner;
 - `assistant.json`: die Einstellungen des Assistenten, und `models/` sein Modell;
 - `lichess-account.json`: das verknüpfte Lichess-Konto, seine Berechtigungen und sein Token (eine Datei, die nur Sie
-  lesen können); `lichess-cache/`: die Antworten der Tablebases und der Cloud von Lichess.
+  lesen können); `lichess-cache/answers.db`: die Antworten der Tablebases, der Cloud und des Explorers von Lichess,
+  damit eine Stellung nur einmal angefragt wird (eine SQLite-Datenbank; die Dateien einer früheren Version, eine pro
+  Stellung, werden einmal gelesen und bleiben, wo sie sind).
 
 ### Der Ordner eines Turniers
 <!-- en: a-tournaments-folder 2189632d -->

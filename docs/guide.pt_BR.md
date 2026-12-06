@@ -4661,7 +4661,7 @@ antes de mover a pasta. No macOS, remova primeiro a quarentena (veja o README): 
 aplicativo a partir de um lugar temporário, onde o arquivo `portable` não está.
 
 ### A pasta do perfil
-<!-- en: the-profile-folder e39d5884 -->
+<!-- en: the-profile-folder 2259128b -->
 
 - `engines.json`: a biblioteca de engines, e `engines.json.bak` a versão anterior dela, lida se a primeira se perder;
 - `setup.json`: a última configuração; `profiles.json`: os seus perfis das seções da configuração;
@@ -4694,7 +4694,9 @@ aplicativo a partir de um lugar temporário, onde o arquivo `portable` não est�
 - `engines/`: os engines populares baixados, cada versão numa pasta própria;
 - `assistant.json`: as configurações do assistente, e `models/` o modelo dele;
 - `lichess-account.json`: a conta Lichess vinculada, as permissões dela e o token (um arquivo legível só por você);
-  `lichess-cache/`: as respostas das tablebases e da nuvem do Lichess.
+  `lichess-cache/answers.db`: as respostas das tablebases, da nuvem e do explorador do Lichess, para que uma posição
+  seja pedida uma só vez (um banco SQLite; os arquivos de uma versão anterior, um por posição, são lidos uma vez e
+  deixados onde estão).
 
 ### A pasta de um torneio
 <!-- en: a-tournaments-folder 2189632d -->

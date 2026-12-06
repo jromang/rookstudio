@@ -4245,7 +4245,8 @@ place, where the `portable` file is not.
 - `engines/`: the popular engines downloaded, each version in a folder of its own;
 - `assistant.json`: the assistant's settings, and `models/` its model;
 - `lichess-account.json`: the Lichess account linked, its permissions and its token (a file readable by you alone);
-  `lichess-cache/`: the answers of Lichess's tables and cloud.
+  `lichess-cache/answers.db`: the answers of Lichess's tables, cloud and explorer, so that a position is asked once (a
+  SQLite database; the files of a version before, one a position, are read once and left where they are).
 
 ### A tournament's folder
 

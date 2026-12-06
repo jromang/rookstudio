@@ -4551,7 +4551,7 @@ icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "
 приложение из временного места, где нет файла `portable`.
 
 ### Папка профиля
-<!-- en: the-profile-folder e39d5884 -->
+<!-- en: the-profile-folder 2259128b -->
 
 - `engines.json`: библиотека движков, а `engines.json.bak` — её предыдущая версия, которая читается, если первый файл
   потерян;
@@ -4582,7 +4582,8 @@ icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "
 - `engines/`: скачанные популярные движки, каждая версия в отдельной папке;
 - `assistant.json`: настройки ассистента, а `models/` — его модель;
 - `lichess-account.json`: привязанная учётная запись Lichess, её разрешения и токен (файл, доступный для чтения только
-  вам); `lichess-cache/`: ответы таблиц и облака Lichess.
+  вам); `lichess-cache/answers.db`: ответы таблиц, облака и справочника Lichess, чтобы каждая позиция запрашивалась один
+  раз (база SQLite; файлы прежней версии, по одному на позицию, читаются один раз и остаются на месте).
 
 ### Папка турнира
 <!-- en: a-tournaments-folder 2189632d -->

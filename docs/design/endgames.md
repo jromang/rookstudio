@@ -24,7 +24,7 @@ with the outcome it leaves the other side, the best first for the side to move.
   probing code would take the king.
 - **Lichess** (`lichess::tablebase()`): up to 7 pieces, one request a position played, with the user's consent to the
   online tables (the Board page's, `lichess.json` `tablebase`: 1); its order kept. Each answer is kept in the profile's
-  `lichess-cache` for good (a verdict does not change), as the Board page keeps them. A request that gives nothing (the
+  `lichess-cache/answers.db` for good (a verdict does not change), as the Board page keeps them (see storage.md). A request that gives nothing (the
   network, a 503) is asked again after 10 seconds, a 429 after a minute (the host's pause, `HostGate`); a move of the
   user's played meanwhile is kept and judged when the answer comes.
 

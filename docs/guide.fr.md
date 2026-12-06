@@ -4816,7 +4816,7 @@ retirez d'abord la quarantaine (voir le README) : sinon macOS lance l'applicatio
 le fichier `portable` n'est pas.
 
 ### Le dossier du profil
-<!-- en: the-profile-folder e39d5884 -->
+<!-- en: the-profile-folder 2259128b -->
 
 - `engines.json` : la bibliothèque de moteurs, et `engines.json.bak` sa version précédente, lue si la première est
   perdue ;
@@ -4850,7 +4850,9 @@ le fichier `portable` n'est pas.
 - `engines/` : les moteurs populaires téléchargés, chaque version dans un dossier à part ;
 - `assistant.json` : les réglages de l'assistant, et `models/` son modèle ;
 - `lichess-account.json` : le compte Lichess associé, ses permissions et son jeton (un fichier lisible par vous seul) ;
-  `lichess-cache/` : les réponses des tables et du cloud de Lichess.
+  `lichess-cache/answers.db` : les réponses des tables, du cloud et de l'explorateur de Lichess, pour qu'une position ne
+  soit demandée qu'une fois (une base SQLite ; les fichiers d'une version précédente, un par position, sont lus une fois
+  et laissés en place).
 
 ### Le dossier d'un tournoi
 <!-- en: a-tournaments-folder 2189632d -->

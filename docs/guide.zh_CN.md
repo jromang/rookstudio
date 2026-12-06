@@ -2019,7 +2019,7 @@ icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "
 如果程序旁边（`rookstudio.exe` 或 `rookstudio` 旁边，macOS 上为 `RookStudio.app` 旁边）有一个名为 `portable` 的文件（空文件，没有扩展名），配置文件夹就改为程序旁边的 `data` 文件夹，默认的锦标赛文件夹为 `data/runs`：除了为锦标赛、导出等选择的文件夹之外，不会向其他任何地方写入内容。位于程序文件夹中的内容（引擎、开局库、残局库、测试集、等级分和设置所用的 PGN 文件、选择的文件夹）的路径，在配置文件夹的文件中以相对于程序文件夹的形式保存，因此整个文件夹可以移动、复制到另一台机器，或者从 U 盘运行，无论盘符是什么，引擎都能再次找到。**设置**会在配置文件夹旁边显示*便携模式*。要沿用现有的配置文件夹，请把其中的文件复制到 `data` 中。`--profile` 仍然可以选择另一个文件夹，此时不处于便携模式。锦标赛保留创建时的引擎路径：请在移动文件夹之前恢复未完成的锦标赛。在 macOS 上，请先解除隔离（见 README）：否则 macOS 会从一个临时位置运行该应用程序，而 `portable` 文件不在那里。
 
 ### 配置文件夹
-<!-- en: the-profile-folder e39d5884 -->
+<!-- en: the-profile-folder 2259128b -->
 
 - `engines.json`：引擎库，`engines.json.bak` 是它的上一个版本，在前者丢失时读取；
 - `setup.json`：上一次的设置；`profiles.json`：您为设置的各个部分保存的配置；`templates/*.json`：保存的模板；`queue.json`：队列；
@@ -2036,7 +2036,7 @@ icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "
 - `recent.json`：棋盘页面的对局和最近的对局，连同其未保存的修改；
 - `engines/`：下载的热门引擎，每个版本放在单独的文件夹中；
 - `assistant.json`：助手的设置，`models/` 是它的模型；
-- `lichess-account.json`：关联的 Lichess 账户、其权限和令牌（只有您能读取的文件）；`lichess-cache/`：Lichess 残局库和云端的答复。
+- `lichess-account.json`：关联的 Lichess 账户、其权限和令牌（只有您能读取的文件）；`lichess-cache/answers.db`：Lichess 残局库、云端和开局浏览器的答复，使每个局面只请求一次（一个 SQLite 数据库；旧版本每个局面一个的文件只读取一次，并保留在原处）。
 
 ### 锦标赛的文件夹
 <!-- en: a-tournaments-folder 2189632d -->

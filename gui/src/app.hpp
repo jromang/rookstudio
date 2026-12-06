@@ -879,6 +879,7 @@ class App {
     std::map<std::string, ListColumns> db_list_columns_;  // by the database's folder
     bool db_list_columns_read_ = false;
     std::string db_columns_applied_;  // the table whose kept columns were applied
+    int db_columns_applied_frame_ = -10;  // the frame they were: what the table says is settled two frames later
     double db_columns_saved_at_ = 0;
     bool db_list_wide_          = false;  // the list's event last drawn at a fixed width (columns shown on demand)
     ListColumns& listColumnsOf(const std::string& folder);

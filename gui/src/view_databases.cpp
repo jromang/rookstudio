@@ -1515,7 +1515,8 @@ void App::drawGameList() {
         const int columns   = first_optional + static_cast<int>(OPTIONAL_COLUMNS);
         const int event_col = first_optional - 1;
         if (db_columns_applied_ != table_id) {
-            db_columns_applied_ = table_id;
+            db_columns_applied_       = table_id;
+            db_columns_applied_frame_ = ImGui::GetFrameCount();
             for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c) {
                 const bool want = kept.shown & (uint64_t{1} << c);
                 const bool on   = ImGui::TableGetColumnFlags(first_optional + c) & ImGuiTableColumnFlags_IsEnabled;
@@ -1523,7 +1524,7 @@ void App::drawGameList() {
             }
             if (static_cast<int>(kept.widths.size()) == columns)
                 for (int c = 0; c < columns; ++c)
-                    if (c != event_col && kept.widths[static_cast<std::size_t>(c)] > 0)
+                    if (c != event_col && kept.widths[static_cast<std::size_t>(c)] >= px(20))
                         ImGui::TableSetColumnWidth(c, kept.widths[static_cast<std::size_t>(c)]);
         }
         db_columns_on_ = 0;
@@ -1536,13 +1537,17 @@ void App::drawGameList() {
             db_list_wide_ = wide;
             if (wide) ImGui::TableSetColumnWidth(event_col, px(220));
         }
-        // What changed since: kept, saved now and then.
+        // What changed since: kept, saved now and then. Not in the frames after the kept columns were applied: ImGui
+        // shows a column the frame after it is asked, at a width of nothing first. Nor a width of nothing, kept 0.
         std::vector<float> widths(static_cast<std::size_t>(columns), 0.0f);
         for (int c = 0; c < columns && c < table->ColumnsCount; ++c)
-            if (c != event_col && (table->Columns[c].Flags & ImGuiTableColumnFlags_IsEnabled))
+            if (c != event_col && (table->Columns[c].Flags & ImGuiTableColumnFlags_IsEnabled) &&
+                table->Columns[c].WidthRequest >= px(20))
                 widths[static_cast<std::size_t>(c)] = table->Columns[c].WidthRequest;
         // A column shown or hidden saved at once; a width once the dragging stopped for a second.
-        if (kept.shown != db_columns_on_) {
+        if (ImGui::GetFrameCount() - db_columns_applied_frame_ <= 2) {
+            // settling
+        } else if (kept.shown != db_columns_on_) {
             kept.shown  = db_columns_on_;
             kept.widths = std::move(widths);
             saveListColumns();

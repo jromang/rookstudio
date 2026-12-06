@@ -47,6 +47,13 @@ bool readImportedGame(std::string_view text, ImportedGame& out);
 // not be read), else its tags, its moves in SAN and its result.
 [[nodiscard]] std::string importedPgn(const ImportedGame& game);
 
+// After its tags changed (#159, #161): the tag pairs that start its own text, when it kept one, written again from its
+// tags, the rest of the text as it was; what the Board and an export then read is what the tags say.
+void syncTextTags(ImportedGame& game);
+// A tag set (added after the others when the game has none), or taken out when `value` is empty; the text kept in
+// step. True when the game changed.
+bool setGameTag(ImportedGame& game, std::string_view key, const std::string& value);
+
 // Why a damaged game's moves stop where they do: the move its text has there, which could not be read or is not
 // legal (empty when the text ends there), or a start position (FEN) that is not one, no move being kept then.
 struct Damage {

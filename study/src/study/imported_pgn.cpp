@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <string>
 
 #include <chess.hpp>
@@ -67,6 +68,46 @@ std::string importedPgn(const ImportedGame& game) {
     }
     const char* result = game.result == '1' ? "1-0" : game.result == '0' ? "0-1" : game.result == '=' ? "1/2-1/2" : "*";
     return out + moves + result + "\n";
+}
+
+}  // namespace fcg::study
+
+namespace fcg::study {
+
+void syncTextTags(ImportedGame& game) {
+    if (game.text.empty()) return;
+    // The tag pairs end at the first line that is not one (blank lines between them passed over).
+    std::size_t at = 0, rest = 0;
+    const auto& text = game.text;
+    while (at < text.size()) {
+        auto end = text.find('\n', at);
+        if (end == std::string::npos) end = text.size();
+        std::size_t first = at;
+        while (first < end && (text[first] == ' ' || text[first] == '\t' || text[first] == '\r')) ++first;
+        if (first < end && text[first] != '[') break;
+        at   = end + 1;
+        rest = std::min(at, text.size());
+    }
+    std::string head;
+    for (const auto& [key, value] : game.tags) head += tour::pgnTagPair(key, value);
+    head += "\n";
+    game.text = head + text.substr(rest);
+}
+
+bool setGameTag(ImportedGame& game, std::string_view key, const std::string& value) {
+    auto& tags    = game.tags;
+    const auto it = std::find_if(tags.begin(), tags.end(), [&](const auto& t) { return t.first == key; });
+    if (value.empty()) {
+        if (it == tags.end()) return false;
+        tags.erase(it);
+    } else if (it != tags.end()) {
+        if (it->second == value) return false;
+        it->second = value;
+    } else {
+        tags.emplace_back(std::string(key), value);
+    }
+    syncTextTags(game);
+    return true;
 }
 
 }  // namespace fcg::study

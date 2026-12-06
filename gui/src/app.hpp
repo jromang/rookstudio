@@ -31,6 +31,7 @@
 #include <study/copy_games.hpp>
 #include <study/ctg.hpp>
 #include <study/duplicates.hpp>
+#include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
 #include <study/names.hpp>
 #include <study/query.hpp>
@@ -209,6 +210,10 @@ struct AppOptions {
     float ui_scale = 1.0f;     // DPI scale, to rebuild the style when the theme changes
     bool scripted  = false;    // scripted screenshots: nothing is asked from the internet
 };
+
+// A game mark's name and colour (#161), in the list and its menus.
+[[nodiscard]] const char* markName(std::size_t mark);
+[[nodiscard]] ImU32 markColour(std::size_t mark);
 
 class App {
    public:
@@ -829,6 +834,35 @@ class App {
     void undoListChange();
     void sayListChange(std::string what);
     void drawListNotice();
+    // Games of a database changed together in the background (#161 marks, #159 headers, #160 fixes): its database and
+    // what it does, said and kept for Ctrl+Z.
+    struct ListEditState : study::JobProgress {
+        std::filesystem::path folder;
+        std::string what;
+    };
+    Job<study::EditReport, ListEditState> db_edit_job_{jobs_};
+    void startListEdit(std::size_t index, std::vector<study::GameId> ids,
+                       std::function<bool(study::ImportedGame&)> edit, std::string what);
+    void pollListEdit();
+    // The game list's columns (#158): one to show or hide asked (applied in the table), those shown last frame (a bit
+    // a column), the widths fitted to their content once.
+    int db_column_toggle_   = -1;
+    uint64_t db_columns_on_ = 0;
+    bool db_fit_columns_    = false;
+    // Kept per database in the profile (list-columns.json), the page's window keeping no ImGui settings: the columns
+    // shown on demand and each column's width, applied when its table is first drawn, saved when they change.
+    struct ListColumns {
+        uint64_t shown = 0;
+        std::vector<float> widths;  // by column; 0 for one never resized
+    };
+    std::map<std::string, ListColumns> db_list_columns_;  // by the database's folder
+    bool db_list_columns_read_ = false;
+    std::string db_columns_applied_;  // the table whose kept columns were applied
+    double db_columns_saved_at_ = 0;
+    bool db_list_wide_          = false;  // the list's event last drawn at a fixed width (columns shown on demand)
+    ListColumns& listColumnsOf(const std::string& folder);
+    void saveListColumns();
+    bool db_mark_asked_   = false;  // Ctrl+K asked the marks' menu
     int db_copy_asked_    = 0;      // Ctrl+K asked the copy menu: 1 to copy, 2 to move
     bool db_delete_asked_ = false;  // Ctrl+K asked the chosen games deleted
     // The Board's game put into the session's scratch database (#156, Ctrl+K).
@@ -2570,6 +2604,7 @@ class App {
     void boardEditKeys();
     void boardMoveKeys();  // a letter that begins a move opens the move field
     void boardTypeNag(char sign);
+    void boardToggleCritical();  // Alt+K: the position marked critical, or no longer (#161)
     void boardSetNag(uint8_t nag);
     // The field opened on the move shown: its comment before it, after it, or the assistant's after it (#60).
     void boardComment(bool before, bool assistant = false);

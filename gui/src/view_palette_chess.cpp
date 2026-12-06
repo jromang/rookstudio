@@ -146,9 +146,11 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Copy the chosen games to another database…"), TR("Databases"), [this] { db_copy_asked_ = 1; });
         add(TR("Move the chosen games to another database…"), TR("Databases"), [this] { db_copy_asked_ = 2; });
         add(TR("Delete the chosen games"), TR("Databases"), [this] { db_delete_asked_ = true; });
+        add(TR("Mark the chosen games…"), TR("Databases"), [this] { db_mark_asked_ = true; });
         if (db_undo_) add(trf("Undo: {}", db_undo_->what), TR("Databases"), [this] { undoListChange(); });
     }
     add(TR("Put this game into the scratch database"), where(Page::Board), [this] { boardToScratch(); });
+    add(TR("Mark this position critical · Alt+K"), where(Page::Board), [this] { boardToggleCritical(); });
     add(TR("Openings: repertoires"), where(Page::Openings), [this, go = page(Page::Openings)] {
         go();
         openings_theory_ = false;

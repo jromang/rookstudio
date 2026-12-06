@@ -2,6 +2,7 @@
 // and what can be done with it, an import with its progress, a file dropped on the page.
 
 #include <algorithm>
+#include <bit>
 #include <cctype>
 #include <chrono>
 #include <cstdlib>
@@ -17,7 +18,9 @@
 #include <imgui_internal.h>  // SetKeyOwner
 
 #include <study/background.hpp>
+#include <study/game_marks.hpp>
 #include <study/import.hpp>
+#include <study/pgn_reader.hpp>
 #include <study/scid.hpp>
 #include <tour/files.hpp>
 
@@ -25,6 +28,7 @@
 #include "board_text.hpp"
 #include "board_view.hpp"
 #include "console.hpp"
+#include "dossier.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
@@ -60,6 +64,32 @@ std::string folderText(const std::filesystem::path& folder) {
 }
 
 float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
+
+// The moves of a game's main line that mark a critical position (#161), "23…Rxe3, 31.Qh5"; empty when none.
+std::string criticalPositions(const study::Snapshot& snap, study::GameId id) {
+    const auto pgn = study::importedPgn(snap.game(id));
+    if (pgn.find(study::CRITICAL_MARK) == std::string::npos) return {};
+    const auto read = study::readPgnGame(pgn);
+    if (!read.tree) return {};
+    std::string out;
+    chess::Board board;
+    board.set960(read.chess960);
+    if (!read.tree->main.start_fen.empty()) board.setFen(read.tree->main.start_fen);
+    for (const auto& m : read.tree->main.moves) {
+        const bool marked = std::find(m.notes.commands.begin(), m.notes.commands.end(),
+                                      std::string(study::CRITICAL_MARK)) != m.notes.commands.end();
+        if (marked) {
+            const auto number =
+                std::to_string(board.fullMoveNumber()) + (board.sideToMove() == chess::Color::WHITE ? "." : "…");
+            out += (out.empty() ? "" : ", ") + number + m.san;
+        }
+        board.makeMove(m.move);
+    }
+    return out;
+}
+
+// The game list's columns shown on demand (#158): site, round, annotator, opening, time control, notes, average Elo.
+constexpr std::size_t OPTIONAL_COLUMNS = 7;
 
 const std::vector<std::pair<std::string, std::string>>& gameFiles() {
     static const std::vector<std::pair<std::string, std::string>> filters = {
@@ -189,6 +219,7 @@ void App::pasteGamesInto(int index) {
 void App::pollDatabases() {
     pollCare();         // the maintenance's tasks (M13, board 1), FIDE's list
     pollListCopy();     // games copied or moved from a list (#156)
+    pollListEdit();     // games marked, their headers changed, fixed (#159, #160, #161)
     pollTournaments();  // the lists of tournaments, the crosstable shown (#92)
     if (!shelf_) return;
     shelf_->pollTreeJob();
@@ -1031,6 +1062,29 @@ void App::drawDatabases() {
     ImGui::EndChild();
 }
 
+App::ListColumns& App::listColumnsOf(const std::string& folder) {
+    if (!db_list_columns_read_) {
+        db_list_columns_read_ = true;
+        if (const auto j = readJson<nlohmann::json>(storage_.root() / "list-columns.json"); j && j->is_object()) {
+            for (const auto& [key, v] : j->items()) {
+                if (!v.is_object()) continue;
+                ListColumns c;
+                c.shown = v.value("shown", uint64_t{0});
+                if (const auto w = v.find("widths"); w != v.end() && w->is_array())
+                    for (const auto& x : *w) c.widths.push_back(x.is_number() ? x.get<float>() : 0.0f);
+                db_list_columns_[key] = std::move(c);
+            }
+        }
+    }
+    return db_list_columns_[folder];
+}
+
+void App::saveListColumns() {
+    nlohmann::json j = nlohmann::json::object();
+    for (const auto& [folder, c] : db_list_columns_) j[folder] = {{"shown", c.shown}, {"widths", c.widths}};
+    (void)writeJson(storage_.root() / "list-columns.json", j);
+}
+
 void App::drawCareItems(int database) {
     ImGui::TextDisabled("%s", TR("Maintenance"));
     if (ImGui::MenuItem(TR("Duplicate games"))) openCare(database, CarePart::Duplicates);
@@ -1319,6 +1373,24 @@ void App::drawGameList() {
                               TR("The chosen game, or the filter's games, as a page to replay, an animated GIF, a "
                                  "PDF or PGN."));
     }
+    // The columns of this database (#158): those shown on demand, the widths fitted.
+    ImGui::SameLine(0, px(8));
+    if (ui::iconButton("db_columns", ui::Icon::Layout, TR("Columns…"))) ImGui::OpenPopup("##db_columns_menu");
+    if (ImGui::BeginPopup("##db_columns_menu")) {
+        ImGui::TextDisabled("%s", TR("The columns of this database"));
+        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),         TR("Round"), TR("Annotator"),  TR("Opening"),
+                                               TR("Time control"), TR("Notes"), TR("Average Elo")};
+        for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c) {
+            bool on = db_columns_on_ & (uint64_t{1} << c);
+            if (ImGui::Checkbox(names[c], &on)) db_column_toggle_ = c;
+        }
+        if (ImGui::Button(TR("Fit the columns"))) {
+            db_fit_columns_ = true;
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::TextDisabled("%s", TR("Kept for this database · drag a heading to move it, click it to sort"));
+        ImGui::EndPopup();
+    }
 
     const auto& ids  = db_view_->ids;
     const auto* snap = db_view_->snapshot.get();
@@ -1346,10 +1418,20 @@ void App::drawGameList() {
     const auto found      = found_job && !found_job->hits->empty() ? found_job->hits : nullptr;
     constexpr auto flags  = ImGuiTableFlags_Sortable | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg |
                             ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable | ImGuiTableFlags_Hideable |
-                            ImGuiTableFlags_SizingFixedFit;
+                            ImGuiTableFlags_Reorderable | ImGuiTableFlags_SizingFixedFit;
     bool open             = false;
-    if (ImGui::BeginTable(found ? "##db_games_found" : "##db_games", found ? 11 : 10, flags,
-                          ImVec2(ImGui::GetContentRegionAvail().x - preview_w - px(14), 0))) {
+    // Its columns kept per database (#158, M18, board 1): the table's settings (shown, order, width) are ImGui's,
+    // kept in the profile's layout under an id of the database's own.
+    const auto table_id = fmt::format(
+        "##db_games_{:016x}{}", std::hash<std::string>{}(s.entries()[index].folder.string()), found ? "_found" : "");
+    // No., marks, White, Elo, Black, Elo, result, (found at), ECO, moves, date, event; then those shown on demand.
+    const int first_optional = found ? 12 : 11;
+    // The columns shown on demand widen the table: the event then as wide as the others need, the table scrolling
+    // sideways; without them, the event takes the room left as before.
+    const bool wide     = listColumnsOf(s.entries()[index].folder.string()).shown != 0;
+    const float outer_w = ImGui::GetContentRegionAvail().x - preview_w - px(14);
+    if (ImGui::BeginTable(table_id.c_str(), first_optional + static_cast<int>(OPTIONAL_COLUMNS),
+                          flags | (wide ? ImGuiTableFlags_ScrollX : 0), ImVec2(outer_w, 0))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         const auto column = [](const char* name, study::SortBy sort, float width, bool stretch = false) {
             ImGui::TableSetupColumn(name,
@@ -1357,6 +1439,7 @@ void App::drawGameList() {
                                     width, static_cast<ImGuiID>(sort));
         };
         column(TR("No."), study::SortBy::Number, px(64));
+        ImGui::TableSetupColumn(TR("Marks"), ImGuiTableColumnFlags_WidthFixed | ImGuiTableColumnFlags_NoSort, px(40));
         column(TR("White"), study::SortBy::White, px(130));
         column(TR("Elo"), study::SortBy::WhiteElo, px(44));
         column(TR("Black"), study::SortBy::Black, px(130));
@@ -1368,8 +1451,72 @@ void App::drawGameList() {
         column(TR("ECO"), study::SortBy::Eco, px(40));
         column(TR("Moves"), study::SortBy::Plies, px(48));
         column(TR("Date"), study::SortBy::Date, px(82));
-        column(TR("Event"), study::SortBy::Event, px(120), true);
+        if (wide)
+            ImGui::TableSetupColumn(TR("Event"), ImGuiTableColumnFlags_WidthFixed, px(220),
+                                    static_cast<ImGuiID>(study::SortBy::Event));
+        else
+            column(TR("Event"), study::SortBy::Event, px(120), true);
+        // Shown on demand (#158): the site and round sort, the others not.
+        const auto hidden = ImGuiTableColumnFlags_WidthFixed | ImGuiTableColumnFlags_DefaultHide;
+        ImGui::TableSetupColumn(TR("Site"), hidden, px(110), static_cast<ImGuiID>(study::SortBy::Site));
+        ImGui::TableSetupColumn(TR("Round"), hidden, px(52), static_cast<ImGuiID>(study::SortBy::Round));
+        ImGui::TableSetupColumn(TR("Annotator"), hidden | ImGuiTableColumnFlags_NoSort, px(110));
+        ImGui::TableSetupColumn(TR("Opening"), hidden | ImGuiTableColumnFlags_NoSort, px(180));
+        ImGui::TableSetupColumn(TR("Time control"), hidden | ImGuiTableColumnFlags_NoSort, px(80));
+        ImGui::TableSetupColumn(TR("Notes"), hidden | ImGuiTableColumnFlags_NoSort, px(48));
+        ImGui::TableSetupColumn(TR("Average Elo"), hidden | ImGuiTableColumnFlags_NoSort, px(70));
         ImGui::TableHeadersRow();
+        // The Columns… menu's choices, applied here; what is shown, kept for it.
+        if (db_column_toggle_ >= 0) {
+            const int c = first_optional + db_column_toggle_;
+            ImGui::TableSetColumnEnabled(c, !(ImGui::TableGetColumnFlags(c) & ImGuiTableColumnFlags_IsEnabled));
+            db_column_toggle_ = -1;
+        }
+        // Its kept columns applied when first drawn: those shown, their widths (the event stretches).
+        auto& kept          = listColumnsOf(s.entries()[index].folder.string());
+        auto* table         = ImGui::GetCurrentTable();
+        const int columns   = first_optional + static_cast<int>(OPTIONAL_COLUMNS);
+        const int event_col = first_optional - 1;
+        if (db_columns_applied_ != table_id) {
+            db_columns_applied_ = table_id;
+            for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c) {
+                const bool want = kept.shown & (uint64_t{1} << c);
+                const bool on   = ImGui::TableGetColumnFlags(first_optional + c) & ImGuiTableColumnFlags_IsEnabled;
+                if (want != on) ImGui::TableSetColumnEnabled(first_optional + c, want);
+            }
+            if (static_cast<int>(kept.widths.size()) == columns)
+                for (int c = 0; c < columns; ++c)
+                    if (c != event_col && kept.widths[static_cast<std::size_t>(c)] > 0)
+                        ImGui::TableSetColumnWidth(c, kept.widths[static_cast<std::size_t>(c)]);
+        }
+        db_columns_on_ = 0;
+        for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c)
+            if (ImGui::TableGetColumnFlags(first_optional + c) & ImGuiTableColumnFlags_IsEnabled)
+                db_columns_on_ |= uint64_t{1} << c;
+        if (std::exchange(db_fit_columns_, false)) ImGui::TableSetColumnWidthAutoAll(table);
+        // Back to a fixed width when the event stops stretching (the width it had stretched kept otherwise).
+        if (wide != db_list_wide_) {
+            db_list_wide_ = wide;
+            if (wide) ImGui::TableSetColumnWidth(event_col, px(220));
+        }
+        // What changed since: kept, saved now and then.
+        std::vector<float> widths(static_cast<std::size_t>(columns), 0.0f);
+        for (int c = 0; c < columns && c < table->ColumnsCount; ++c)
+            if (c != event_col && (table->Columns[c].Flags & ImGuiTableColumnFlags_IsEnabled))
+                widths[static_cast<std::size_t>(c)] = table->Columns[c].WidthRequest;
+        // A column shown or hidden saved at once; a width once the dragging stopped for a second.
+        if (kept.shown != db_columns_on_) {
+            kept.shown  = db_columns_on_;
+            kept.widths = std::move(widths);
+            saveListColumns();
+            db_columns_saved_at_ = 0;
+        } else if (kept.widths != widths) {
+            kept.widths          = std::move(widths);
+            db_columns_saved_at_ = ImGui::GetTime();  // changed: saved once it stays so
+        } else if (db_columns_saved_at_ > 0 && ImGui::GetTime() - db_columns_saved_at_ > 1) {
+            saveListColumns();
+            db_columns_saved_at_ = 0;
+        }
         if (auto* specs = ImGui::TableGetSortSpecs(); specs && specs->SpecsDirty) {
             if (specs->SpecsCount > 0) {
                 db_sort_       = static_cast<study::SortBy>(specs->Specs[0].ColumnUserID);
@@ -1423,6 +1570,26 @@ void App::drawGameList() {
                 }
                 if (marked) ImGui::PopStyleColor();
                 if (gone) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+                // Its marks (#161): a dot each, their names under the mouse.
+                if (ImGui::TableNextColumn()) {
+                    if (const auto marks = study::gameMarks(*snap, id)) {
+                        const auto at = ImGui::GetCursorScreenPos();
+                        const float r = px(3.5f), line = ImGui::GetTextLineHeight();
+                        float x = at.x + r;
+                        std::string names;
+                        for (std::size_t m = 0; m < study::MARK_COUNT; ++m) {
+                            if (!(marks & (1u << m))) continue;
+                            if (x < at.x + ImGui::GetContentRegionAvail().x - r)
+                                ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(x, at.y + line / 2), r,
+                                                                            markColour(m));
+                            x += r * 2.6f;
+                            names += (names.empty() ? "" : ", ") + std::string(markName(m));
+                        }
+                        ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x, line));
+                        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenOverlappedByItem))
+                            ImGui::SetTooltip("%s", names.c_str());
+                    }
+                }
                 if (chosen && (ImGui::IsKeyPressed(ImGuiKey_DownArrow) || ImGui::IsKeyPressed(ImGuiKey_UpArrow) ||
                                ImGui::IsKeyPressed(ImGuiKey_PageDown) || ImGui::IsKeyPressed(ImGuiKey_PageUp)))
                     ImGui::SetScrollHereY();
@@ -1519,12 +1686,35 @@ void App::drawGameList() {
                 ImGui::Text("%u", (row.plies + 1) / 2);
                 ImGui::TableNextColumn();
                 if (row.date) ImGui::TextUnformatted(study::dateText(row.date).c_str());
-                if (gone) {
+                if (gone)
                     text(trf("deleted · {}", row.event));
-                    ImGui::PopStyleColor();
-                } else {
+                else
                     text(row.event);
+                // The columns shown on demand (#158).
+                if (ImGui::TableNextColumn())
+                    ImGui::TextUnformatted(row.site.data(), row.site.data() + row.site.size());
+                if (ImGui::TableNextColumn())
+                    ImGui::TextUnformatted(row.round.data(), row.round.data() + row.round.size());
+                if (ImGui::TableNextColumn())
+                    ImGui::TextUnformatted(row.annotator.data(), row.annotator.data() + row.annotator.size());
+                if (ImGui::TableNextColumn() && row.eco) {
+                    const auto& names = dossierOpenings();
+                    if (const auto i = names.shortest(study::ecoText(row.eco)))
+                        ImGui::TextUnformatted(names[*i].name.c_str());
                 }
+                if (ImGui::TableNextColumn())
+                    ImGui::TextUnformatted(row.time_control.data(), row.time_control.data() + row.time_control.size());
+                if (ImGui::TableNextColumn() && (row.flags & study::GAME_ANNOTATED)) {
+                    const auto at = ImGui::GetCursorScreenPos();
+                    ImGui::GetWindowDrawList()->AddCircleFilled(
+                        ImVec2(at.x + px(5), at.y + ImGui::GetTextLineHeight() / 2), px(3.5f), ui::ACCENT);
+                    ImGui::Dummy(ImVec2(px(12), ImGui::GetTextLineHeight()));
+                    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenOverlappedByItem))
+                        ImGui::SetTooltip("%s", TR("Comments, symbols or variations"));
+                }
+                if (ImGui::TableNextColumn() && row.white_elo && row.black_elo)
+                    ImGui::Text("%u", (row.white_elo + row.black_elo) / 2u);
+                if (gone) ImGui::PopStyleColor();
             }
         }
         ImGui::EndTable();
@@ -1595,6 +1785,19 @@ void App::drawGameList() {
         add(row.result == '1' ? "1-0" : row.result == '0' ? "0-1" : row.result == '=' ? "½-½" : "*");
         if (row.eco) add(study::ecoText(row.eco));
         ImGui::TextDisabled("%s", where.c_str());
+        // Its marks and its critical positions (#161).
+        if (const auto marks = study::gameMarks(*snap, id)) {
+            std::string names;
+            for (std::size_t m = 0; m < study::MARK_COUNT; ++m)
+                if (marks & (1u << m)) names += (names.empty() ? "" : " · ") + std::string(markName(m));
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(markColour(std::countr_zero(marks))), "%s",
+                               names.c_str());
+        }
+        if (row.flags & study::GAME_ANNOTATED) {
+            if (const auto crit = criticalPositions(*snap, id); !crit.empty())
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                                   trf("Critical position: {}", crit).c_str());
+        }
         // Its moves, as the PGN gives them (the first ones).
         auto pgn         = study::importedPgn(snap->game(id));
         const auto moves = pgn.find("\n\n");

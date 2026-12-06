@@ -6,8 +6,11 @@
 #include <algorithm>
 #include <filesystem>
 
+#include <SDL3/SDL.h>
 #include <fmt/include/fmt/format.h>
 #include <imgui.h>
+
+#include <study/game_marks.hpp>
 
 #include "app.hpp"
 #include "board_text.hpp"
@@ -23,6 +26,60 @@ namespace {
 float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
 }  // namespace
+
+namespace {
+
+// A digit pressed, 1 to 9: its key, the keypad's, or the key where QWERTY has it (AZERTY's top row gives & é " '…
+// without Shift, which ImGui names otherwise), told by its place on the keyboard (SDL's scancode), whatever the layout.
+bool digitPressed(int digit) {
+    // The key's place read once a frame: its edge from up to down, the same press never counted twice.
+    static bool was[10]{};
+    static int frame[10]{};
+    static bool edge[10]{};
+    if (frame[digit] != ImGui::GetFrameCount()) {
+        frame[digit]    = ImGui::GetFrameCount();
+        const bool down = SDL_GetKeyboardState(nullptr)[SDL_SCANCODE_1 + digit - 1];
+        edge[digit]     = down && !was[digit];
+        was[digit]      = down;
+    }
+    return edge[digit] || ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_Keypad0 + digit), false) ||
+           (ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_0 + digit), false) && !was[digit]);
+}
+
+}  // namespace
+
+// A mark's name, in the user's language (#161).
+const char* markName(std::size_t mark) {
+    switch (mark) {
+        case 0:
+            return TR("Best game");
+        case 1:
+            return TR("Decisive game");
+        case 2:
+            return TR("Model game");
+        case 3:
+            return TR("Novelty");
+        case 4:
+            return TR("Opening theory");
+        case 5:
+            return TR("Tactics");
+        case 6:
+            return TR("Strategy");
+        case 7:
+            return TR("Endgame");
+        default:
+            return TR("Orange flag");
+    }
+}
+
+// A mark's colour, the same in the list and the menu.
+ImU32 markColour(std::size_t mark) {
+    static constexpr ImU32 colours[] = {
+        IM_COL32(47, 111, 222, 255), IM_COL32(31, 85, 181, 255),  IM_COL32(61, 122, 58, 255),
+        IM_COL32(163, 90, 0, 255),   IM_COL32(107, 79, 163, 255), IM_COL32(163, 52, 31, 255),
+        IM_COL32(45, 107, 115, 255), IM_COL32(91, 98, 112, 255),  IM_COL32(217, 130, 43, 255)};
+    return colours[std::min<std::size_t>(mark, 8)];
+}
 
 std::vector<study::GameId> App::listTargets(const std::vector<study::GameId>& view_ids) const {
     if (!db_chosen_.empty()) return db_chosen_;
@@ -171,6 +228,51 @@ void App::pollListCopy() {
     if (!undo.added.empty() || !undo.states.empty()) db_undo_ = std::move(undo);
 }
 
+void App::startListEdit(std::size_t index, std::vector<study::GameId> ids,
+                        std::function<bool(study::ImportedGame&)> edit, std::string what) {
+    auto& s = shelf();
+    if (!db_edit_job_.idle() || index >= s.entries().size() || ids.empty()) return;
+    const auto db = s.open(index);
+    if (!db) return;
+    if (db->readOnly()) {
+        sayListChange(trf("“{}” is written by another program: nothing changed in it.", s.entries()[index].name));
+        return;
+    }
+    const auto snap = db->snapshot();
+    auto& state =
+        db_edit_job_.start([db, snap, ids = std::move(ids), edit = std::move(edit)](TaskState<ListEditState>& job) {
+            study::enterBackground();
+            return study::editGames(*db, *snap, ids, edit, job, job.cancel);
+        });
+    state.folder = s.entries()[index].folder;
+    state.what   = std::move(what);
+}
+
+void App::pollListEdit() {
+    if (!db_edit_job_.ready()) return;
+    const auto folder = db_edit_job_.state().folder;
+    const auto what   = db_edit_job_.state().what;
+    study::EditReport report;
+    try {
+        report = db_edit_job_.take();
+    } catch (const std::exception& e) {
+        sayListChange(trf("Not done: {}. What was done before stays.", storeErrorText(e)));
+        return;
+    }
+    const auto n = report.changed;
+    auto said    = trn("{}: {} game changed.", "{}: {} games changed.", n, what, ui::exactCount(n));
+    if (n == 0) said = trf("{}: no game needed it.", what);
+    if (report.cancelled) said += " " + std::string(TR("Cancelled: the games changed before stay."));
+    sayListChange(said);
+    if (!report.before.empty()) {
+        ListUndo undo;
+        undo.folder = folder;
+        undo.states = std::move(report.before);
+        undo.what   = what;
+        db_undo_    = std::move(undo);
+    }
+}
+
 void App::undoListChange() {
     if (!db_undo_) return;
     auto undo = std::move(*db_undo_);
@@ -241,6 +343,17 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
         if (ImGui::SmallButton(TR("Cancel"))) db_copy_job_.cancel();
         return false;
     }
+    if (!db_edit_job_.idle()) {
+        const auto& job = db_edit_job_.state();
+        const auto done = job.done.load(), total = std::max<uint64_t>(job.total.load(), 1);
+        ImGui::ProgressBar(static_cast<float>(done) / static_cast<float>(total), ImVec2(px(220), 0),
+                           fmt::format("{} / {}", ui::exactCount(done), ui::exactCount(total)).c_str());
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", trf("{}…", job.what).c_str());
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Cancel##edit"))) db_edit_job_.cancel();
+        return false;
+    }
     const auto targets = listTargets(view_ids);
     const bool keys    = keyboard::plain();
     // The keys of the list: Ctrl+A the whole filter, Escape leaves the chosen games, Space chooses the cursor's.
@@ -270,7 +383,12 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
         }
         ImGui::SameLine(0, px(12));
     }
+    bool mark_menu = std::exchange(db_mark_asked_, false) && !targets.empty() && !linked;
     if (!targets.empty() && !db_chosen_.empty()) {
+        if (!linked) {
+            if (ui::iconButton("db_mark", ui::Icon::Star, TR("Mark… · K"))) mark_menu = true;
+            ImGui::SameLine();
+        }
         if (ui::iconButton("db_copy", ui::Icon::Copy, TR("Copy or move… · C · D"))) copy_menu = true;
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", TR("To another database, a new one or the session's scratch database: C copies, "
@@ -297,6 +415,7 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
             copy_menu      = true;
         }
         if (!linked && ImGui::IsKeyPressed(ImGuiKey_Delete, false)) deleteListGames(index, targets, true);
+        if (!linked && ImGui::IsKeyPressed(ImGuiKey_K, false)) mark_menu = true;
         if (!db_chosen_.empty() && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) db_chosen_.clear();
     }
     if (db_copy_asked_ && !targets.empty()) {
@@ -306,6 +425,38 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
     db_copy_asked_ = 0;
     if (std::exchange(db_delete_asked_, false) && !linked && !targets.empty()) deleteListGames(index, targets, true);
     if (copy_menu) ImGui::OpenPopup("##db_copy_menu");
+    if (mark_menu) ImGui::OpenPopup("##db_mark_menu");
+    // The marks (#161): one toggled on the games, 1 to 9 its key; a game that has it loses it, the others take it.
+    if (ImGui::BeginPopup("##db_mark_menu")) {
+        const auto n = targets.size();
+        ImGui::TextUnformatted(trn("Mark {} game", "Mark {} games", n, ui::exactCount(n)).c_str());
+        ImGui::Separator();
+        uint16_t common = 0xFFFF;  // the marks all of them have (checked)
+        if (snap)
+            for (std::size_t i = 0; i < std::min<std::size_t>(targets.size(), 200); ++i)
+                common &= study::gameMarks(*snap, targets[i]);
+        std::optional<std::size_t> pick;
+        for (std::size_t m = 0; m < study::MARK_COUNT; ++m) {
+            const bool has = common & (1u << m);
+            if (ImGui::MenuItem(markName(m), fmt::format("{}", m + 1).c_str(), has)) pick = m;
+            if (digitPressed(static_cast<int>(m) + 1)) pick = m;
+        }
+        ImGui::TextDisabled("%s", TR("Written in the games' PGN as a tag: they travel with them."));
+        if (pick) {
+            ImGui::CloseCurrentPopup();
+            const auto bit = static_cast<uint16_t>(1u << *pick);
+            const bool off = common & bit;
+            startListEdit(
+                index, targets,
+                [bit, off](study::ImportedGame& g) {
+                    const auto marks = study::gameMarks(g.tags);
+                    return study::setGameMarks(
+                        g, off ? static_cast<uint16_t>(marks & ~bit) : static_cast<uint16_t>(marks | bit));
+                },
+                off ? trf("“{}” taken off", markName(*pick)) : trf("Marked “{}”", markName(*pick)));
+        }
+        ImGui::EndPopup();
+    }
     if (ImGui::BeginPopup("##db_copy_menu")) {
         const auto n = targets.size();
         ImGui::TextUnformatted((db_copy_moves_ ? trn("Move {} game to", "Move {} games to", n, ui::exactCount(n))

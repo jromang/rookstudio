@@ -13,6 +13,8 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/game_marks.hpp>
+
 #include "app.hpp"
 #include "board_text.hpp"
 #include "i18n.hpp"
@@ -273,6 +275,26 @@ void App::boardSetNag(uint8_t nag) {
     b.game = lineOf(b.tree, b.line);
 }
 
+void App::boardToggleCritical() {
+    auto& b = board_;
+    if (b.ply <= 0) return;
+    auto before      = boardSnapshot();
+    MoveNotes* notes = notesAt(b.tree, b.line, b.ply);
+    if (!notes) return;
+    // A critical position (#161, M18): a command of the move's comment, kept with the game as arrows are.
+    auto& commands = notes->commands;
+    const auto it  = std::find(commands.begin(), commands.end(), std::string(study::CRITICAL_MARK));
+    const bool on  = it == commands.end();
+    if (on)
+        commands.emplace_back(study::CRITICAL_MARK);
+    else
+        commands.erase(it);
+    boardChanged(std::move(before));
+    b.game = lineOf(b.tree, b.line);
+    boardToast(on ? TR("A critical position, kept with the game · Alt+K takes it off")
+                  : TR("No longer a critical position · Ctrl+Z brings it back"));
+}
+
 void App::boardTypeNag(char sign) {
     auto& b = board_;
     if (b.ply <= 0) return;
@@ -316,6 +338,7 @@ void App::boardEditKeys() {
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) boardUndo(false);
     if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_C)) commentBoardMove();  // M5, board 3
     if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_Q)) whyNotHere();        // #94
+    if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_K)) boardToggleCritical();  // #161
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Y) ||
         ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z))
         boardUndo(true);

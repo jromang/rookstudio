@@ -37,6 +37,7 @@
 #include "i18n.hpp"
 #include "key_bindings.hpp"
 #include "keyboard.hpp"
+#include "lichess_arenas_page.hpp"
 #include "notation_view.hpp"
 #include "piece_letters.hpp"
 #include "review_bridge.hpp"
@@ -464,12 +465,16 @@ void App::pollBoard() {
     // A question of the repertoire's training hides the engines: they wait for the answer (#76).
     const bool shown    = b.analysing && page_ == Page::Board && !b.editor && !trainingHidesAids();
     const auto position = analysisPosition(b.game, b.chess960, b.ply);
+    takeAllMoves(position);  // before the engines are told again what to search: its search ended (#198)
     if (shown) {
         if (!(b.analyser->position() == position)) b.review_offered = 0;
+        // Where it searches: the position shown, or the one it is kept on, its moves left out (#198).
+        const auto& first = b.settings.analysis.engine;
+        const auto target = engineTarget(first, position);
         // Its threads as the Board has them: the analysis's, or its share beside the others (#78).
         if (b.analyser->active() && b.analyser->engine() == b.settings.analysis.engine)
-            b.analyser->update(firstEngineSettings());
-        b.analyser->analyse(position, {}, b.new_game);
+            b.analyser->update(withAllMoves(first, target, firstEngineSettings()));
+        b.analyser->analyse(target, engineLimit(first, target), b.new_game);
         b.new_game = false;
     } else if (b.analyser->state() == Analyser::State::Searching) {
         b.analyser->halt();
@@ -479,8 +484,13 @@ void App::pollBoard() {
         const auto list    = analysisEngines(b.settings);
         const auto threads = sideThreads();
         std::vector<SideRun> runs;
-        for (std::size_t i = 1; i < list.size(); ++i)
-            runs.push_back({engineNamed(list[i].engine), {list[i].engine, threads[i], list[i].hash, list[i].multipv}});
+        for (std::size_t i = 1; i < list.size(); ++i) {
+            const auto& name  = list[i].engine;
+            const auto target = engineTarget(name, position);
+            runs.push_back({engineNamed(name),
+                            withAllMoves(name, target, {name, threads[i], list[i].hash, list[i].multipv}), target,
+                            engineLimit(name, target)});
+        }
         const bool search = shown && chessBoard() && !aidsLocked();
         runSideBySide(b.side, runs, search, position, search && b.side_new_game);
         if (search) b.side_new_game = false;
@@ -489,10 +499,10 @@ void App::pollBoard() {
     // The analyses deep enough kept for the analysis projects and the Tree (#200), outside fair play's locks.
     if (chessBoard() && !aidsLocked() && !b.chess960) {
         const auto here = boardAt(b.game, b.chess960, b.ply);
-        if (b.analyser->position() == position && !b.analyser->lines().empty())
+        if (b.analyser->position() == position && b.analyser->whole() && !b.analyser->lines().empty())
             analysis_projects_->keep(here, b.analyser->engine(), b.analyser->lines().front());
         for (const auto& a : b.side)
-            if (a && a->position() == position && !a->lines().empty())
+            if (a && a->position() == position && a->whole() && !a->lines().empty())
                 analysis_projects_->keep(here, a->engine(), a->lines().front());
     }
     if (chessBoard()) keepSideTrails(position);
@@ -501,8 +511,8 @@ void App::pollBoard() {
     BoardPage::ReviewTask* same = nullptr;
     for (auto& t : b.review_tasks)
         if (t.engine == a.engine()) same = &t;
-    if (same && b.line < 0 && b.review_game_key == b.review_key && a.position() == position && !a.lines().empty() &&
-        a.lines().front().score && !a.lines().front().pv.empty()) {
+    if (same && b.line < 0 && b.review_game_key == b.review_key && a.position() == position && a.whole() &&
+        !a.lines().empty() && a.lines().front().score && !a.lines().front().pv.empty()) {
         const auto& line = a.lines().front();
         const auto ply   = static_cast<std::size_t>(b.ply);
         // Once a second at most, and when it went further than what the analysis has.
@@ -1334,6 +1344,10 @@ void App::drawBoardPage() {
     // Space: the game replayed by itself, or stopped (#196); the keyboard's navigation keeps it on a focused button.
     if (keys && chessBoard() && keyboard::available() && !ImGui::GetIO().NavVisible && keys::pressed("replay"))
         setReplay(!b.replaying);
+    // The first engine kept on this position, every legal move weighed (#198); Alt+P stays the arena's pause while the
+    // user sits in one.
+    if (chessBoard() && !(arenas_ && arenas_->seated()) && keys::pressed("keep_position")) keepEngine(0);
+    if (chessBoard() && keys::pressed("all_moves")) allMoves(0);
     // Games like this one (#169): Alt+L, again to close.
     if (chessBoard() && keys::pressed("alike")) {
         if (alike_open_)
@@ -2229,7 +2243,7 @@ void App::drawBoardColumn(float size) {
     // engine of the study Board while the aids are locked (#78), the engines' Board's while a game is played live.
     const bool hidden = engineGameHidesAids();  // a game against an engine (#83)
     const bool aids   = searchShown(chessBoard(), aidsLocked() || hidden, liveGameOn() != nullptr || hidden);
-    const bool fresh = aids && b.analyser->active() && b.analyser->position() == position;
+    const bool fresh  = aids && b.analyser->active() && b.analyser->position() == position && b.analyser->whole();
     if (chessBoard()) {
         pollBoardSounds();
         if (fresh) evalSwingSound(lines, board.hash());
@@ -2278,8 +2292,10 @@ void App::drawBoardColumn(float size) {
     } else if (side_by_side && b.settings.arrows) {
         decor.arrows.insert(decor.arrows.end(), side_arrows.begin(), side_arrows.end());
     } else if (fresh && b.settings.arrows) {
-        // The first move of each line, the best on top.
-        for (int i = static_cast<int>(lines.size()) - 1; i >= 0; --i) {
+        // The first move of each line, the best on top; as many as the analysis shows, while every move is weighed
+        // too (#198).
+        const auto shown_lines = std::min<std::size_t>(lines.size(), std::max(1, b.settings.analysis.multipv));
+        for (int i = static_cast<int>(shown_lines) - 1; i >= 0; --i) {
             const auto moves = legalPrefix(board, lines[static_cast<std::size_t>(i)].pv, 1);
             if (!moves.empty()) decor.arrows.push_back({moves.front(), arrowColour(i)});
         }

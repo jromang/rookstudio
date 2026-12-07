@@ -356,6 +356,8 @@ bool LichessArenasPage::isSwissGame(const std::string& swiss) const {
 
 bool LichessArenasPage::inArena() const { return arena_play_ && arena_play_->seat.in(); }
 
+bool LichessArenasPage::seated() const { return arena_play_ && (arena_play_->seat.in() || arena_play_->seat.paused()); }
+
 bool LichessArenasPage::arenaOver() const { return arena_play_ && arena_play_->seat.isOver(); }
 
 const std::string& LichessArenasPage::arenaName() const { return arena_play_->name; }

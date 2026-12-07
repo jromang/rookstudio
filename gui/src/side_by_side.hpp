@@ -93,11 +93,14 @@ void keepTrail(GameReview& trail, std::size_t plies, int ply, const AnalysisLine
 struct SideRun {
     const EngineEntry* entry = nullptr;
     AnalysisSettings settings;
+    AnalysisPosition position;  // where it searches, kept there (#198); empty: the position shown
+    SearchLimit limit;          // the moves it searches among, how long
 };
 
 // Brings `analysers` to `runs`, one each, in order. An analyser of another engine ends, and one that is off starts
 // when `search`; one that failed keeps its error until it is stopped; the others are told their settings
-// (Analyser::update). Then each searches `position` when `search`, or halts. Those beyond `runs` end.
+// (Analyser::update). Then each searches its run's position (or `position`) when `search`, or halts. Those beyond
+// `runs` end.
 void runSideBySide(std::vector<std::unique_ptr<Analyser>>& analysers, const std::vector<SideRun>& runs, bool search,
                    const AnalysisPosition& position, bool new_game);
 

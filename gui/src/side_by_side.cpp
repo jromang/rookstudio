@@ -221,7 +221,7 @@ void runSideBySide(std::vector<std::unique_ptr<Analyser>>& analysers, const std:
             a.update(run.settings);
         }
         if (search)
-            a.analyse(position, {}, new_game);
+            a.analyse(run.position.empty() ? position : run.position, run.limit, new_game);
         else
             a.halt();
     }

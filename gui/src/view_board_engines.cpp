@@ -15,6 +15,7 @@
 
 #include "app.hpp"
 #include "board_text.hpp"
+#include "engine_lines.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "notation_view.hpp"
@@ -151,7 +152,8 @@ std::vector<EngineVerdict> App::sideVerdicts(const chess::Board& board, const An
         EngineVerdict v;
         v.name        = list[i].engine;
         const auto* a = sideAnalyser(i);
-        if (a && a->active() && a->engine() == v.name && a->position() == position && !a->lines().empty()) {
+        if (a && a->active() && a->engine() == v.name && a->position() == position && a->whole() &&
+            !a->lines().empty()) {
             const auto& line = a->lines().front();
             if (!line.pv.empty()) {
                 if (const auto moves = legalPrefix(board, {line.pv.front()}, 1); !moves.empty())
@@ -172,7 +174,8 @@ void App::keepSideTrails(const AnalysisPosition& position) {
     std::string key;
     for (std::size_t i = 0; i < list.size(); ++i) {
         const auto* a = sideAnalyser(i);
-        if (!a || !a->active() || a->engine() != list[i].engine || !(a->position() == position) || a->lines().empty())
+        if (!a || !a->active() || a->engine() != list[i].engine || !(a->position() == position) || !a->whole() ||
+            a->lines().empty())
             continue;
         if (key.empty()) {
             key = reviewKey(b.tree.main);
@@ -394,6 +397,7 @@ void App::drawSideBySide() {
 
         // The engines, each a card.
         for (std::size_t i = 0; i < list.size(); ++i) drawSideEngineCard(i, list, threads, board, position, gesture);
+        drawAllMoves(position);  // every legal move, when one engine weighs them (#198)
         if (!b.analysing)
             ImGui::TextDisabled("%s", TR("Alt+A, or Analyse, for the engines' best moves here; + An engine sets "
                                          "another beside them."));
@@ -425,14 +429,18 @@ void App::drawSideBySide() {
 }
 
 void App::drawSideEngineCard(std::size_t index, const std::vector<SideEngine>& list, const std::vector<int>& threads,
-                             const chess::Board& board, const AnalysisPosition& position, SideGesture& gesture) {
+                             const chess::Board& shown_board, const AnalysisPosition& shown, SideGesture& gesture) {
     auto& b            = board_;
     const auto& e      = list[index];
     const auto* entry  = engineNamed(e.engine);
     auto* a            = sideAnalyser(index);
     const bool mine    = a && a->engine() == e.engine;
     const bool gpu     = entry && searchesOnGpu(*entry);
-    const auto stm     = board.sideToMove();
+    // Where it searches: the board's position, or the one it is kept on (#198).
+    const auto position = engineTarget(e.engine, shown);
+    const bool kept     = !(position == shown);
+    const auto board    = kept ? positionBoard(position) : shown_board;
+    const auto stm      = board.sideToMove();
     const ImU32 colour = sideColour(index);
 
     ImGui::PushID(static_cast<int>(index));
@@ -550,6 +558,9 @@ void App::drawSideEngineCard(std::size_t index, const std::vector<SideEngine>& l
         ImGui::PopTextWrapPos();
     }
 
+    // Keep it here, every move, the lines copied; where it is kept, the moves left out, how hard the position is.
+    if (entry && chessBoard()) drawEngineHold(index, board, position);
+
     if (fresh) {
         const auto* figurines = appearance::current().figurines ? &atlas_ : nullptr;
         const auto& lines     = a->lines();
@@ -565,7 +576,9 @@ void App::drawSideEngineCard(std::size_t index, const std::vector<SideEngine>& l
                 for (auto& it : items)
                     if (it.kind == NotationItem::Kind::Move) it.text = localSan(it.text);
             const auto ev = drawNotation(id, items, ImGui::GetContentRegionAvail().x, figurines, max_lines);
-            if (ev.hovered >= 0) {
+            if (ev.hovered >= 0 && kept) {
+                ImGui::SetTooltip("%s", TR("Click: back to the position kept, the line played up to this move."));
+            } else if (ev.hovered >= 0) {
                 BoardPreview preview;
                 preview.ply = preview.at = b.ply;
                 preview.moves.assign(
@@ -578,7 +591,9 @@ void App::drawSideEngineCard(std::size_t index, const std::vector<SideEngine>& l
                 ImGui::SetTooltip("%s", TR("Click: the line played up to this move. Scores are White's."));
             }
             if (ev.clicked >= 0) {
-                for (const auto& m : legalPrefix(board, l.pv, static_cast<std::size_t>(ev.clicked) + 1)) boardPlay(m);
+                const auto moves = legalPrefix(board, l.pv, static_cast<std::size_t>(ev.clicked) + 1);
+                if (kept) backToKept(index);
+                for (const auto& m : moves) boardPlay(m);
                 b.preview.reset();
             }
             // The right button: "Why not?" its first move, against the game's (#94).
@@ -597,10 +612,19 @@ void App::drawSideEngineCard(std::size_t index, const std::vector<SideEngine>& l
                 ImGui::EndPopup();
             }
         };
-        if (!lines.front().pv.empty()) line(lines.front(), "##best", 2);
+        if (!lines.front().pv.empty()) {
+            line(lines.front(), "##best", 2);
+            // The next move: the best one left out of the search (#198).
+            if (chessBoard() && ImGui::SmallButton(TR("Without this move")))
+                excludeMove(index, lines.front().pv.front());
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", TR("The engine searches every other move: the next one and its line. Several "
+                                           "in a row; each comes back from its chip."));
+        }
         // Its other lines, folded into one: a click shows them.
         std::vector<const AnalysisLine*> others;
-        for (std::size_t i = 1; i < lines.size(); ++i)
+        // As many as it is set to show, while every move is weighed too (#198).
+        for (std::size_t i = 1; i < std::min<std::size_t>(lines.size(), std::max(1, e.multipv)); ++i)
             if (!lines[i].pv.empty()) others.push_back(&lines[i]);
         if (!others.empty()) {
             const bool unfolded = side_unfolded_.count(e.engine) > 0;
@@ -715,6 +739,9 @@ bool App::drawSideEngineMenu(std::size_t index, const std::vector<int>& threads,
     }
     ImGui::Separator();
     bool open = true;
+    if (ImGui::MenuItem(TR("Copy the lines in English"))) copyEngineLines(index, true);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("Its lines as text in English piece letters, for a forum read everywhere."));
     if (ImGui::MenuItem(TR("Make it first"), nullptr, false, index > 0)) {
         gesture.move = std::make_pair(index, std::size_t{0});
         open         = false;

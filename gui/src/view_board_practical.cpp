@@ -218,7 +218,7 @@ void App::drawPractical() {
         p.since = now;
     }
     const bool settled = now - p.since > 0.4;
-    if (!b.analyser->active() || !(b.analyser->position() == position) || lines.empty()) {
+    if (!b.analyser->active() || !(b.analyser->position() == position) || !b.analyser->whole() || lines.empty()) {
         ImGui::TextDisabled("%s", TR("The practical move needs the engine's lines here: start the analysis (Alt+A)."));
         ImGui::PopTextWrapPos();
         ui::endCard();

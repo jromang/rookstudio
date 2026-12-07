@@ -36,6 +36,8 @@ constexpr Command COMMANDS[] = {
     {"critical", N_("Mark the position critical"), Scope::Board, ALT | ImGuiKey_K},
     {"overlays", N_("The overlays' bar"), Scope::Board, ALT | ImGuiKey_O},
     {"alike", N_("Games like this one"), Scope::Board, ALT | ImGuiKey_L},
+    {"keep_position", N_("Keep the engine on this position"), Scope::Board, ALT | ImGuiKey_P},
+    {"all_moves", N_("Every legal move evaluated"), Scope::Board, ALT | ImGuiKey_E},
     {"replay", N_("Replay the game by itself"), Scope::Board, ImGuiKey_Space},
     {"list_filter", N_("The list's quick filter"), Scope::GameList, CTRL | ImGuiKey_L},
     {"db_search", N_("Search the database"), Scope::GameList, CTRL | ImGuiKey_F},

@@ -1782,6 +1782,23 @@ class App {
     [[nodiscard]] std::vector<BoardArrow> sideBySideArrows(const chess::Board& board, const AnalysisPosition& position);
     [[nodiscard]] std::vector<EngineVerdict> sideVerdicts(const chess::Board& board, const AnalysisPosition& position);
     void keepSideTrails(const AnalysisPosition& position);  // each engine's evaluation of the game's position shown
+    // An engine kept on a position, the moves left out of its search, every legal move evaluated (#198, mockup M22,
+    // board 1; view_board_lines.cpp), each engine by its name.
+    [[nodiscard]] AnalysisPosition engineTarget(const std::string& engine, const AnalysisPosition& shown) const;
+    [[nodiscard]] SearchLimit engineLimit(const std::string& engine, const AnalysisPosition& target) const;
+    [[nodiscard]] AnalysisSettings withAllMoves(const std::string& engine, const AnalysisPosition& target,
+                                                AnalysisSettings settings) const;
+    [[nodiscard]] std::vector<std::string> engineExcluded(const std::string& engine,
+                                                          const AnalysisPosition& target) const;
+    void keepEngine(std::size_t index);                           // kept on the position shown, or let go
+    void backToKept(std::size_t index);                           // the board back on the position it is kept on
+    void excludeMove(std::size_t index, const std::string& uci);  // "Without this move"
+    void putBackMove(std::size_t index, const std::string& uci);
+    void allMoves(std::size_t index);                  // every legal move evaluated, or the table closed
+    void takeAllMoves(const AnalysisPosition& shown);  // their lines kept once the search ends
+    void copyEngineLines(std::size_t index, bool english);
+    void drawEngineHold(std::size_t index, const chess::Board& board, const AnalysisPosition& target);
+    void drawAllMoves(const AnalysisPosition& shown);
     // The colour of an analysis of the game (the graph's curves, its arrows): in the study Board, an engine of the
     // analysis's own; else analysisColour's.
     [[nodiscard]] ImU32 reviewColour(std::size_t index, const std::string& engine) const;

@@ -96,6 +96,41 @@ void App::addAnalysisCommands(const PaletteAdd& add) {
             at_tab();
             side_threads_open_ = true;
         });
+        // An engine kept on a position, the next move, every move, the lines copied (#198).
+        if (!list.empty()) {
+            const auto& first = list.front().engine;
+            const auto it     = board_.holds.find(first);
+            const bool kept   = it != board_.holds.end() && it->second.kept.has_value();
+            add(kept ? trf("Let {} follow the board again", first) : trf("Keep {} on this position", first),
+                TR("Board"), [this, at_tab] {
+                    at_tab();
+                    keepEngine(0);
+                });
+            for (std::size_t k = 0; k < list.size(); ++k) {
+                const auto h = board_.holds.find(list[k].engine);
+                if (h != board_.holds.end() && h->second.kept)
+                    add(trf("Back to the position {} is kept on", list[k].engine), TR("Board"), [this, at_tab, k] {
+                        at_tab();
+                        backToKept(k);
+                    });
+            }
+            add(TR("Without the best move"), TR("Board"), [this, at_tab] {
+                at_tab();
+                const auto shown  = analysisPosition(board_.game, board_.chess960, board_.ply);
+                const auto* a     = sideAnalyser(0);
+                const auto target = engineTarget(analysisEngines(board_.settings).front().engine, shown);
+                if (a && a->position() == target && !a->lines().empty() && !a->lines().front().pv.empty())
+                    excludeMove(0, a->lines().front().pv.front());
+                else
+                    boardToast(TR("No line yet: Alt+A first"));
+            });
+            add(TR("Every legal move evaluated"), TR("Board"), [this, at_tab] {
+                at_tab();
+                allMoves(0);
+            });
+            add(TR("Copy the lines"), TR("Board"), [this] { copyEngineLines(0, false); });
+            add(TR("Copy the lines in English"), TR("Board"), [this] { copyEngineLines(0, true); });
+        }
     }
 }
 

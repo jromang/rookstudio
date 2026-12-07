@@ -281,6 +281,29 @@ struct BoardPage {
     std::vector<std::unique_ptr<Analyser>> side;
     bool side_new_game = true;   // another game came: the engines beside get ucinewgame at their next search
     bool analysing     = false;  // asked for: the analysis follows the board while the page is shown
+    // An engine of the analysis kept on a position while the game is gone through, and the moves left out of its
+    // search (#198, mockup M22, board 1), by the engine's name.
+    struct EngineHold {
+        std::optional<AnalysisPosition> kept;
+        int kept_line = -1;  // where it is in the game, to go back there
+        int kept_ply  = 0;
+        AnalysisPosition excluded_at;                // the position the moves left out are of
+        std::vector<std::string> excluded;           // UCI, in the order they were left out
+        std::optional<fastchess::Score> best_score;  // the best line's when the first was left out
+    };
+    std::map<std::string, EngineHold> holds;
+    // Every legal move evaluated at once (#198): the engine that searches them all, where, and their lines once done.
+    struct AllMoves {
+        std::string engine;
+        AnalysisPosition position;
+        bool searching      = true;
+        int64_t movetime_ms = 0;
+        std::vector<AnalysisLine> lines;  // best first, once done
+        std::vector<std::pair<int, fastchess::Score>> depths;
+        std::vector<std::string> does;  // what each move does, by the lines
+        double seconds = 0;             // how long the search took
+    };
+    std::optional<AllMoves> all_moves;
     // Each engine's evaluations along the game shown, for the graph's thin lines (#78): the positions of the game its
     // search reached, by engine, for the game whose reviewKey() is trails_key.
     std::map<std::string, GameReview> trails;

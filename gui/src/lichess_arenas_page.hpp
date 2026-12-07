@@ -94,6 +94,8 @@ class LichessArenasPage {
     [[nodiscard]] bool isSwissGame(const std::string& swiss) const;
     [[nodiscard]] bool arenaChosen() const { return arena_play_.has_value(); }
     [[nodiscard]] bool inArena() const;
+    // In an arena, playing or paused: Alt+P is its pause, wherever the user is.
+    [[nodiscard]] bool seated() const;
     [[nodiscard]] bool arenaOver() const;
     [[nodiscard]] const std::string& arenaName() const;
     [[nodiscard]] const std::string& lastGame() const;

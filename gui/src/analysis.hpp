@@ -61,15 +61,19 @@ struct AnalysisPosition {
     [[nodiscard]] bool empty() const noexcept { return fen.empty(); }
 };
 
-// How long a search lasts: all 0, until it is stopped.
+// How long a search lasts: all 0, until it is stopped. `searchmoves` keeps the search to those moves (UCI; empty:
+// every move), as "Without this move" asks (#198).
 struct SearchLimit {
     int64_t movetime_ms = 0;
     int depth           = 0;
     uint64_t nodes      = 0;
+    std::vector<std::string> searchmoves;
     [[nodiscard]] bool infinite() const noexcept { return movetime_ms <= 0 && depth <= 0 && nodes == 0; }
+    [[nodiscard]] bool operator==(const SearchLimit&) const = default;
 };
 
-// "go infinite", "go movetime 1000", "go depth 20", "go nodes 300000".
+// "go infinite", "go movetime 1000", "go depth 20", "go nodes 300000", each followed by "searchmoves e2e4 d2d4" when
+// the search is kept to some moves.
 [[nodiscard]] std::string goCommand(const SearchLimit& limit);
 
 // "position fen <fen> moves e2e4 e7e5".
@@ -113,8 +117,19 @@ class Analyser {
     [[nodiscard]] bool finished() const noexcept { return finished_; }
     [[nodiscard]] const std::string& bestmove() const noexcept { return bestmove_; }
     [[nodiscard]] const std::vector<AnalysisLine>& lines() const noexcept { return lines_; }
+    // The search asked for with the position: its limit and the moves it is kept to.
+    [[nodiscard]] const SearchLimit& limit() const noexcept { return limit_; }
+    // Whether its search weighs every move, its best line the position's value: none left out (#198).
+    [[nodiscard]] bool whole() const noexcept { return limit_.searchmoves.empty(); }
+    // The best line's score at each depth the search reached (the side to move's, bounds left out), for how far the
+    // evaluation swings (#202): depth, score, deepest last.
+    [[nodiscard]] const std::vector<std::pair<int, fastchess::Score>>& depthScores() const noexcept {
+        return depth_scores_;
+    }
     // What the engine said it can do: Threads, MultiPV.
     [[nodiscard]] bool hasOption(const std::string& name) const;
+    // The most lines it can give at once: its MultiPV's maximum, 256 at most.
+    [[nodiscard]] int maxLines() const;
     // The threads its search uses now (0 between searches), counted in the core budget.
     [[nodiscard]] int threadsInUse() const noexcept { return claim_.threads(); }
     // How long it has been searching the position.
@@ -151,6 +166,7 @@ class Analyser {
     bool finished_ = false;
     std::string bestmove_;
     std::vector<AnalysisLine> lines_;
+    std::vector<std::pair<int, fastchess::Score>> depth_scores_;
     std::vector<std::string> last_words_;  // what it wrote last, for an error
     CoreClaim claim_;
 };

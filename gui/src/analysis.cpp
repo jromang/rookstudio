@@ -52,10 +52,18 @@ bool takeInfoLine(std::vector<AnalysisLine>& lines, const std::string& info, int
 }
 
 std::string goCommand(const SearchLimit& limit) {
-    if (limit.nodes > 0) return "go nodes " + std::to_string(limit.nodes);
-    if (limit.depth > 0) return "go depth " + std::to_string(limit.depth);
-    if (limit.movetime_ms > 0) return "go movetime " + std::to_string(limit.movetime_ms);
-    return "go infinite";
+    std::string go = "go infinite";
+    if (limit.nodes > 0)
+        go = "go nodes " + std::to_string(limit.nodes);
+    else if (limit.depth > 0)
+        go = "go depth " + std::to_string(limit.depth);
+    else if (limit.movetime_ms > 0)
+        go = "go movetime " + std::to_string(limit.movetime_ms);
+    if (!limit.searchmoves.empty()) {
+        go += " searchmoves";
+        for (const auto& m : limit.searchmoves) go += " " + m;
+    }
+    return go;
 }
 
 std::string positionCommand(const AnalysisPosition& position) {
@@ -69,6 +77,19 @@ std::string positionCommand(const AnalysisPosition& position) {
 
 bool Analyser::hasOption(const std::string& name) const {
     return std::any_of(options_.begin(), options_.end(), [&](const UciOptionInfo& o) { return o.name == name; });
+}
+
+int Analyser::maxLines() const {
+    // Every legal move at once asks for up to 218 (#198): as many as the engine declares it can give.
+    int most = 256;
+    for (const auto& o : options_) {
+        if (o.name != "MultiPV") continue;
+        try {
+            if (!o.max.empty()) most = std::min(most, std::stoi(o.max));
+        } catch (...) {
+        }
+    }
+    return std::max(1, most);
 }
 
 int Analyser::effectiveThreads() const {
@@ -161,8 +182,7 @@ void Analyser::analyse(const AnalysisPosition& position, SearchLimit limit, bool
     if (position.empty()) return;
     new_game_due_ |= new_game;
     // The same search already running: nothing to do.
-    if (state_ == State::Searching && !wanted_ && position == searched_ && !finished_ &&
-        limit.movetime_ms == limit_.movetime_ms && limit.depth == limit_.depth && !new_game) {
+    if (state_ == State::Searching && !wanted_ && position == searched_ && !finished_ && limit == limit_ && !new_game) {
         return;
     }
     wanted_       = position;
@@ -204,7 +224,8 @@ void Analyser::sendOptions(bool all) {
     if (settings_.threads > 0 && (all || settings_.threads != sent_.threads))
         set("Threads", std::to_string(settings_.threads));
     if (settings_.hash > 0 && (all || settings_.hash != sent_.hash)) set("Hash", std::to_string(settings_.hash));
-    if (all || settings_.multipv != sent_.multipv) set("MultiPV", std::to_string(std::clamp(settings_.multipv, 1, 64)));
+    if (all || settings_.multipv != sent_.multipv)
+        set("MultiPV", std::to_string(std::min(settings_.multipv, maxLines())));
     sent_ = settings_;
 }
 
@@ -226,6 +247,7 @@ void Analyser::beginSearch() {
     limit_    = wanted_limit_;
     wanted_.reset();
     lines_.clear();
+    depth_scores_.clear();
     bestmove_.clear();
     finished_ = false;
     (void)process_.send(positionCommand(searched_));
@@ -266,7 +288,17 @@ void Analyser::handle(const std::string& line) {
             break;
         case State::Searching:
             if (startsWith(line, "info")) {
-                (void)takeInfoLine(lines_, line, hasOption("MultiPV") ? settings_.multipv : 1);
+                if (takeInfoLine(lines_, line, hasOption("MultiPV") ? settings_.multipv : 1)) {
+                    // The best line at a new depth: its score kept for the swing (#202).
+                    const auto& best = lines_.front();
+                    if (best.score && !best.lowerbound && !best.upperbound && best.depth > 0) {
+                        const int depth = static_cast<int>(best.depth);
+                        if (!depth_scores_.empty() && depth_scores_.back().first == depth)
+                            depth_scores_.back().second = *best.score;
+                        else if (depth_scores_.empty() || depth_scores_.back().first < depth)
+                            depth_scores_.emplace_back(depth, *best.score);
+                    }
+                }
             } else if (startsWith(line, "bestmove")) {
                 // It ended on its own: a limited search, a mate found, or an engine that does not search forever.
                 const auto space = line.find(' ', 9);

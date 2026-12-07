@@ -830,7 +830,6 @@ void App::drawOpeningReport() {
         ImGui::PushFont(ui::titleFont(), ImGui::GetFontSize() * 1.3f);
         ImGui::TextUnformatted(r.opening.empty() ? TR("Opening report") : r.opening.c_str());
         ImGui::PopFont();
-        ImGui::SameLine();
         const bool white = r.board.sideToMove() == chess::Color::WHITE;
         std::string where;
         if (r.path.empty())
@@ -841,25 +840,32 @@ void App::drawOpeningReport() {
             const auto last = numbered(before, r.path.back());
             where           = white ? trf("after {}, White to move", last) : trf("after {}, Black to move", last);
         }
-        ImGui::TextDisabled("· %s", where.c_str());
-        // Printed, as a page of HTML (#93), and to the repertoire, at the right.
+        where = "· " + where;
+        ui::sameLineOrWrap(ImGui::CalcTextSize(where.c_str()).x);
+        ImGui::TextDisabled("%s", where.c_str());
+        // Printed, as a page of HTML (#93), and to the repertoire: at the right of the title's line when they fit
+        // there, else on the next line, each going under the others when the window is narrower still.
         const char* to    = TR("To the repertoire");
         const char* print = TR("Print…");
         const char* html  = TR("HTML page");
         const auto& style = ImGui::GetStyle();
         const float w     = ImGui::CalcTextSize(to).x + ImGui::CalcTextSize(print).x + ImGui::CalcTextSize(html).x +
                             style.FramePadding.x * 6 + style.ItemSpacing.x * 2;
-        ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(12), ImGui::GetContentRegionMax().x - w));
+        ImGui::SameLine(0, px(12));
+        if (ImGui::GetContentRegionAvail().x >= w)
+            ImGui::SetCursorPosX(ImGui::GetContentRegionMax().x - w);
+        else
+            ImGui::NewLine();
         ImGui::BeginDisabled(!r.report || r.report->made < study::ReportSection::Novelties);
         if (ImGui::Button(print)) openReportExport(false);
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", TR("The report as a PDF of a few pages, made by RookStudio"));
-        ImGui::SameLine();
+        ui::sameLineOrWrap(html);
         if (ImGui::Button(html)) openReportExport(true);
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", TR("The report as a page of its own, its lines replayable"));
         ImGui::EndDisabled();
-        ImGui::SameLine();
+        ui::sameLineOrWrap(to);
         ImGui::BeginDisabled(!r.report || r.report->lines.empty());
         if (ImGui::Button(to)) reportToRepertoire();
         ImGui::EndDisabled();

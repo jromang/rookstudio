@@ -1334,6 +1334,13 @@ void App::drawBoardPage() {
     // Space: the game replayed by itself, or stopped (#196); the keyboard's navigation keeps it on a focused button.
     if (keys && chessBoard() && keyboard::available() && !ImGui::GetIO().NavVisible && keys::pressed("replay"))
         setReplay(!b.replaying);
+    // Games like this one (#169): Alt+L, again to close.
+    if (chessBoard() && keys::pressed("alike")) {
+        if (alike_open_)
+            alike_open_ = false;
+        else
+            openAlike(alike_kind_);
+    }
     if (keys && !b.editor && letter(ImGuiKey_G, "review")) {
         if (b.reviewing())
             cancelGameReview();

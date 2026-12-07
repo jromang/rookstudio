@@ -999,6 +999,10 @@ bool App::applyChessFocusWord(const std::string& w) {
         db_list_     = true;
         if (w.size() > 15) std::snprintf(db_filter_.data(), db_filter_.size(), "%s", w.substr(15).c_str());
     });
+    words.on({"board-alike*"}, [&] {  // board-alike[=KIND]: games like the Board's (#169)
+        toStudyBoard();
+        openAlike(w.size() > 12 ? std::atoi(w.c_str() + 12) : 0);
+    });
     words.on({"board-tree-list"}, [&] {  // the Tree tab on the list shown by the Databases page (#172)
         toStudyBoard();
         board_side_tab_      = 2;

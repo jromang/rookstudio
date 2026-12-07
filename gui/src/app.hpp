@@ -3357,6 +3357,31 @@ class App {
     [[nodiscard]] const std::map<study::GameId, StrikingHunt::Found>& strikingOf(const std::string& folder);
     void saveStriking(const std::string& folder);
     void markBoardSacrifices();
+    // Games like the Board's (#169, view_alike.cpp): the likeness chosen, searched in each database of the user's, in
+    // place of the Board's tabs.
+    struct AlikeJob {
+        std::filesystem::path folder;
+        std::string name;
+        std::shared_ptr<const study::Snapshot> snapshot;
+        std::unique_ptr<study::Search> search;
+    };
+    struct AlikeRow {
+        std::filesystem::path folder;
+        std::string name;
+        std::shared_ptr<const study::Snapshot> snapshot;
+        study::GameId id = 0;
+        uint32_t ply     = 0;
+    };
+    bool alike_open_ = false;
+    int alike_kind_  = 0;
+    std::vector<AlikeJob> alike_jobs_;
+    std::vector<AlikeRow> alike_rows_;
+    std::vector<std::string> alike_players_;  // folded
+    std::string alike_said_;
+    void openAlike(int kind);
+    void drawAlikePanel();
+    void openAlikeList(std::size_t count, std::size_t row);
+    [[nodiscard]] std::string alikeShared(const study::HeaderRow& row, uint32_t ply) const;
     void drawTreeBookMark(const TreeRow& row);  // a CTG book's colour and symbols of a move (#68)  // where the game's
                                                 // line leaves the database, under the tree's summary
     // The tree's move under the mouse or chosen, an arrow on the board the next frame, with the position it is of.

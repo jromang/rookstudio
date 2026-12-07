@@ -600,6 +600,11 @@ void App::drawChessColumn() {
 }
 
 void App::drawChessTabs(bool notation) {
+    // Games like this one (#169), in place of the tabs.
+    if (alike_open_) {
+        drawAlikePanel();
+        return;
+    }
     // The tabs, in the order of the mockups; Alt+1 to Alt+6. Without the notation (shown beside them, #191), the
     // Analysis tab stands for it.
     const char* names[] = {TR("Notation"),   TR("Analysis"),  TR("Tree"),

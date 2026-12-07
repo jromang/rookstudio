@@ -549,6 +549,10 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
                     if (!striking_) startStrikingHunt();
                     striking_open_ = true;
                 });
+        add(TR("Games like this one"), TR("Board"), [this] {
+            page_ = Page::Board;
+            openAlike(alike_kind_);
+        });
         if (!board_.game.moves.empty() && !board_striking_)
             add(TR("Mark the sacrifices of the game"), TR("Board"), [this] {
                 page_ = Page::Board;

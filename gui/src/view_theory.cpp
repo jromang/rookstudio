@@ -334,8 +334,8 @@ void App::makeTheoryStudy(const std::string& id) {
 }
 
 void App::showTheoryPart(std::optional<std::size_t> chosen) {
-    page_            = Page::Openings;
-    openings_theory_ = true;
+    page_          = Page::Openings;
+    openings_part_ = OpeningsPart::Theory;
     if (chosen) theory_chosen_ = static_cast<int>(*chosen);
 }
 
@@ -403,18 +403,26 @@ void App::openTheoryNote(const TheoryFound& f) {
 // The Openings page's Theory part
 
 void App::drawOpeningsParts() {
-    // In the title's line: "· Repertoires · Theory", the part shown underlined.
+    // In the title's line: "· Repertoires · Theory · Catalogue", the part shown underlined.
     ImGui::SameLine(0, px(14));
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("·");
     ImGui::SameLine(0, px(8));
-    if (partLink(TR("Repertoires"), !openings_theory_)) openings_theory_ = false;
+    const auto part = openings_part_;
+    if (partLink(TR("Repertoires"), part == OpeningsPart::Repertoires)) openings_part_ = OpeningsPart::Repertoires;
     ImGui::SameLine(0, px(8));
     ImGui::TextDisabled("·");
     ImGui::SameLine(0, px(8));
-    if (partLink(TR("Theory"), openings_theory_)) openings_theory_ = true;
-    if (ImGui::IsItemHovered() && !openings_theory_)
+    if (partLink(TR("Theory"), part == OpeningsPart::Theory)) openings_part_ = OpeningsPart::Theory;
+    if (ImGui::IsItemHovered() && part != OpeningsPart::Theory)
         ImGui::SetTooltip("%s", TR("Annotated PGN files and Lichess studies, their notes in the Tree tab"));
+    ImGui::SameLine(0, px(8));
+    ImGui::TextDisabled("·");
+    ImGui::SameLine(0, px(8));
+    if (partLink(TR("Catalogue"), part == OpeningsPart::Catalogue)) showCatalogue();
+    if (ImGui::IsItemHovered() && part != OpeningsPart::Catalogue)
+        ImGui::SetTooltip("%s", TR("Every named opening by family, its variations as a tree, its games in your "
+                                   "databases (Ctrl+K: Opening: …)"));
 }
 
 void App::drawTheoryPart() {

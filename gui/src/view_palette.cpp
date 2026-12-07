@@ -100,7 +100,7 @@ const char* App::guideSection() const {
         case Page::Databases:
             return db_list_ && db_tournaments_ && !care_ ? Crosstables : Databases;
         case Page::Openings:
-            return openings_theory_ ? TheoryStudies : OpeningsPage;
+            return openings_part_ == OpeningsPart::Theory ? TheoryStudies : OpeningsPage;
         case Page::Lichess:
             return LichessPage;
         case Page::Training:

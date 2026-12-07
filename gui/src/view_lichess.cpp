@@ -1097,7 +1097,6 @@ bool App::lichessTreeRows(int source, const std::string& fen) {
     if (all > 0)
         tree_summary_ += trf(" · White {} % · draws {} % · Black {} %", std::lround(100.0 * e.white / all),
                              std::lround(100.0 * e.draws / all), std::lround(100.0 * e.black / all));
-    if (!e.opening.empty()) tree_summary_ += fmt::format(" · {} {}", e.eco, e.opening);
     // Where its games go, month by month (#56).
     switch (lichess::trendOf(e.history)) {
         case lichess::Trend::Rising:

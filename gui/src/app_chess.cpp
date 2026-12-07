@@ -1174,9 +1174,20 @@ bool App::applyChessFocusWord(const std::string& w) {
         page_ = Page::Databases;
         importIntoDatabase(-1, std::filesystem::path(w.substr(17)));
     });
-    words.on({"openings", "openings-theory"}, [&] {  // the Openings page; its Theory part (#77)
-        page_            = Page::Openings;
-        openings_theory_ = w == "openings-theory";
+    words.on({"openings", "openings-theory", "openings-catalogue"}, [&] {
+        // The Openings page; its Theory part (#77), its Catalogue (#176).
+        page_          = Page::Openings;
+        openings_part_ = w == "openings-theory"      ? OpeningsPart::Theory
+                         : w == "openings-catalogue" ? OpeningsPart::Catalogue
+                                                     : OpeningsPart::Repertoires;
+    });
+    words.on({"openings-catalogue=*"}, [&] {
+        // openings-catalogue=TEXT: the Catalogue searching TEXT, its first variation found chosen.
+        const auto text = w.substr(19);
+        catalogue_.query.fill(0);
+        std::copy_n(text.begin(), std::min(text.size(), catalogue_.query.size() - 1), catalogue_.query.begin());
+        catalogue_.in_variations = true;
+        showCatalogue();
     });
     words.on({"theory-add=*"}, [&] {
         // theory-add=FILE[,WORD]: FILE added to the theory (the profile left as it was in a run for captures);

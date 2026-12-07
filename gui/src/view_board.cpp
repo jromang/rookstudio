@@ -2481,7 +2481,13 @@ void App::drawBoardColumn(float size) {
         drawPlayerStrip(b.flip ? chess::Color::BLACK : chess::Color::WHITE, size, clocks);
     else if (boardStrips())
         ImGui::Dummy(ImVec2(size, ImGui::GetFrameHeight()));
+    const float info_left = ImGui::GetCursorPosX();
     drawBoardInfo(atlas_, board, size, 0);
+    // The name of the game's opening at the right of the line, whatever the Tree tab's source (#176).
+    if (chessBoard() && boardOpeningNamed()) {
+        ImGui::SameLine(0, px(16));
+        drawBoardOpeningName(std::max(px(40), size - (ImGui::GetCursorPosX() - info_left)), true);
+    }
 
     // Through the moves, back to the move being played while a game from here goes on, and the position as text.
     const int total = static_cast<int>(b.game.moves.size());

@@ -40,6 +40,7 @@
 #include <study/game_report.hpp>
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
+#include <study/opening_catalogue.hpp>
 #include <study/problems.hpp>
 #include <study/query.hpp>
 #include <study/search.hpp>
@@ -1512,8 +1513,10 @@ class App {
     // column and "What your studies say" under its moves, the Notation tab's "Theory · N".
     std::unique_ptr<TheoryShelf> theory_;
     TheoryShelf& theory();          // made when first needed, its studies read in the background
-    bool openings_theory_ = false;  // the Openings page shows its Theory part
-    int theory_chosen_    = 0;      // the study the part shows
+    // The parts of the Openings page, in its title's line: the repertoires, the theory studies, the catalogue (#176).
+    enum class OpeningsPart { Repertoires, Theory, Catalogue };
+    OpeningsPart openings_part_ = OpeningsPart::Repertoires;
+    int theory_chosen_          = 0;  // the study the part shows
     struct TheoryUndo {
         TheoryShelf::Removed removed;
         std::string said;
@@ -1553,6 +1556,70 @@ class App {
     void openTheoryDialog();
     void openTheoryCopy(const TheorySource& source);  // its games on the Board, a copy
     void openTheoryNote(const TheoryFound& found);    // its game at its move, a copy
+
+    // The catalogue of the named openings (#176, mockup M23, board 1; study/opening_catalogue.hpp, view_catalogue.cpp):
+    // the Openings page's Catalogue part, Lichess's names by family (the families by ECO letter, the chosen one's
+    // variations as a tree, the Games column from the databases' trees), a search by a name or by moves, the variation
+    // chosen on its board and what it leads to: the Board, its games in the list, its report, the repertoire. Ctrl+K
+    // finds each by its name ("Opening: …").
+    struct CatalogueState {
+        std::array<char, 128> query{};
+        std::string query_of;  // the search `parsed` and `shown` are of
+        study::CatalogueQuery parsed;
+        // By family, the variations shown (those the search finds, and the ones they are under); by family, how many
+        // it finds. Empty while nothing is searched.
+        std::vector<std::vector<char>> shown;
+        std::vector<std::size_t> found;
+        int letter            = 0;  // the families of an ECO letter: 0 all, 1 A ... 5 E
+        std::size_t family    = 0;  // the chosen one, and its variation (in the family's list)
+        std::size_t variation = 0;
+        bool in_variations    = false;    // ↑ ↓ move in the variations, else in the families
+        bool focus_search     = false;    // the search takes the keys at the next frame (Ctrl+F)
+        bool scroll           = false;    // the chosen family and variation scrolled to in this frame
+        std::vector<std::size_t> listed;  // the families listed in this frame, in their order
+        std::vector<std::size_t> rows;    // the chosen family's variations listed
+        // The games of each line in the databases' trees (by base, then by line), and those bases, by the shelf's
+        // index; made again once they change: what they were counted for, what is being counted, and the base read.
+        std::string games_of, games_asked;
+        std::vector<std::vector<uint64_t>> games;
+        std::vector<std::size_t> bases, asked_bases;
+        std::shared_ptr<std::size_t> reading = std::make_shared<std::size_t>(SIZE_MAX);
+        StoreFailure games_error;  // a tree that could not be read: why, with its database's check
+        int games_database = -1;   // that database, by the shelf's index
+        std::string said;          // what "To the repertoire" did; Ctrl+Z puts the repertoire back
+        std::optional<std::pair<std::size_t, GameTree>> undo;
+        // Ctrl+K's "Opening: …": the variations its words find, made again when they change.
+        std::string palette_of;
+        std::vector<study::OpeningCatalogue::Place> palette_found;
+        // The Board's opening: the moves it was found for, and its line in the table.
+        std::vector<uint16_t> board_of;
+        std::optional<std::size_t> board_named;
+    };
+    CatalogueState catalogue_;
+    using CatalogueCounts = std::vector<std::vector<uint64_t>>;
+    Job<CatalogueCounts> catalogue_job_{jobs_};
+    void drawCataloguePart();
+    void drawCatalogueFamilies(float width);
+    void drawCatalogueVariations(float width);
+    void drawCatalogueChosen(float width);
+    void catalogueSearch();  // the search's matches made again when it changed
+    void catalogueLists();   // the families listed, the chosen one's variations, a valid one chosen
+    void pollCatalogueGames();
+    // A variation's games in the databases' trees, all together; 0 while they are counted or without a tree.
+    [[nodiscard]] uint64_t catalogueGames(std::size_t entry) const;
+    // The Catalogue part with a variation chosen (none: as it was).
+    void showCatalogue(std::optional<study::OpeningCatalogue::Place> chosen = std::nullopt);
+    // The variation chosen in the catalogue, the search and the ECO letter cleared when they hide it.
+    void catalogueChoose(study::OpeningCatalogue::Place place);
+    // The variation on the study Board, its moves in the notation, the Tree tab beside it.
+    void catalogueOnBoard(study::OpeningCatalogue::Place place);
+    void catalogueInList(study::OpeningCatalogue::Place place, std::size_t database);
+    void catalogueToRepertoire(study::OpeningCatalogue::Place place);
+    // The name of the Board's opening (the last position of its line the table names; the position itself when the
+    // game starts elsewhere), whatever the Tree tab's source: its line in the table.
+    [[nodiscard]] std::optional<std::size_t> boardOpeningNamed();
+    // Under the board (at the right of `width`), or in the Tree tab; a click shows it in the catalogue.
+    void drawBoardOpeningName(float width, bool right);
 
     // shell
     void drawShell();
@@ -3631,6 +3698,7 @@ class App {
     void addAnalysisCommands(const PaletteAdd& add);
     void addNotationCommands(const PaletteAdd& add);
     void addChessCommands(const PaletteAdd& add, const PalettePage& page);
+    void addCatalogueCommands(const PaletteAdd& add);  // the catalogue's, and each named opening by its words (#176)
     [[nodiscard]] const char* guideSection() const;  // the guide's topic of the page and tab shown
     void toggleGuide();                              // F1
     bool palette_request_ = false;                   // opens on the next frame (Ctrl+K, --focus palette)

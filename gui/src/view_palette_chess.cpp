@@ -267,18 +267,25 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
                 [this, &symbol] { boardSetSymbol(symbol, false); });
     add(TR("Openings: repertoires"), where(Page::Openings), [this, go = page(Page::Openings)] {
         go();
-        openings_theory_ = false;
+        openings_part_ = OpeningsPart::Repertoires;
     });
     // The theory studies (#77): their part of the Openings page, a PGN added, what they say at the board's position.
     add(TR("Openings: theory studies"), where(Page::Openings), [this, go = page(Page::Openings)] {
         go();
-        openings_theory_ = true;
+        openings_part_ = OpeningsPart::Theory;
     });
     add(TR("Add a PGN to the theory…"), TR("Openings"), [this, go = page(Page::Openings)] {
         go();
-        openings_theory_ = true;
+        openings_part_ = OpeningsPart::Theory;
         openTheoryDialog();
     });
+    // The catalogue of the named openings (#176): its part, and each opening by its name.
+    add(TR("The openings catalogue"), where(Page::Openings), [this, go = page(Page::Openings)] {
+        go();
+        showCatalogue();
+        catalogue_.focus_search = true;
+    });
+    addCatalogueCommands(add);
     if (chessBoard() && !liveGameOn())
         if (const auto n = boardTheory().found.size(); n > 0)
             add(trn("What my studies say here · {} note", "What my studies say here · {} notes", n, n), "Alt+3",

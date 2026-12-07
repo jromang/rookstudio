@@ -50,10 +50,15 @@ void App::showLineOnBoard(const std::vector<std::string>& line, const std::strin
 void App::drawOpeningsPage() {
     auto& r = repertoires();
     ui::pageTitle(TR("Openings"), guideSection());
-    // Its two parts (M11, board 2): the repertoires, and the theory (view_theory.cpp).
+    // Its parts (M11, board 2; M23, board 1): the repertoires, the theory (view_theory.cpp), the catalogue of the named
+    // openings (view_catalogue.cpp).
     drawOpeningsParts();
-    if (openings_theory_) {
+    if (openings_part_ == OpeningsPart::Theory) {
         drawTheoryPart();
+        return;
+    }
+    if (openings_part_ == OpeningsPart::Catalogue) {
+        drawCataloguePart();  // the named openings (#176)
         return;
     }
     // At the right, as wide as its label in the language of the interface.

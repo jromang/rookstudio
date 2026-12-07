@@ -19,6 +19,7 @@
 #include <commentary/fact_parts.hpp>
 #include <study/dossier.hpp>
 #include <study/import.hpp>
+#include <study/opening_catalogue.hpp>
 #include <study/result_char.hpp>
 #include <study/scan_board.hpp>
 #include <tour/util.hpp>
@@ -312,20 +313,11 @@ void App::openOpeningReport(Page over) {
     r.board = boardAt(b.game, b.chess960, b.ply);
     r.fen   = r.board.getFen();
     if (const auto path = boardPath()) r.path = *path;
-    // Its opening: the last named position of its moves (Lichess's named openings).
+    // Its opening: the last named position of its moves (Lichess's named openings), the catalogue's (#176).
     const auto& names = dossierOpenings();
-    study::ScanBoard scan;
-    chess::Board walk;
-    std::optional<std::size_t> named;
-    if (scan.set(walk)) {
-        for (const auto& m : r.path) {
-            walk.makeMove(m);
-            if (!scan.set(walk)) break;
-            if (const auto n = names.at(scan.key())) named = n;
-        }
-        if (r.path.empty() && scan.set(r.board))
-            if (const auto n = names.at(scan.key())) named = n;
-    }
+    auto named        = study::lastNamed(names, r.path);
+    if (study::ScanBoard scan; r.path.empty() && scan.set(r.board))
+        if (const auto n = names.at(scan.key())) named = n;
     if (named) r.opening = fmt::format("{} {}", names[*named].eco, names[*named].name);
     // Lichess's sources: those the Tree tab shows (it asked them already), or its masters when no database can tell.
     const bool lichess = lichess_account_ && lichess_.explorer;

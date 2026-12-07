@@ -856,6 +856,9 @@ void App::drawBoardTree() {
         if (ImGui::SmallButton(TR("Cancel"))) tree_job ? s.cancelTreeJob() : s.cancelImport();
     }
 
+    // The position's opening, whatever the source (#176): the last name of its line, a click to it in the catalogue.
+    if (!b.chess960 && boardOpeningNamed()) drawBoardOpeningName(ImGui::GetContentRegionAvail().x, false);
+
     // The rows of the position shown, made again when it or the source changes.
     const auto fen            = boardFen();
     const bool filter_source  = filtered && tree_source_ == filter_at;

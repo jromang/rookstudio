@@ -119,6 +119,7 @@ GameReview reviewFromJson(const nlohmann::json& j) {
         e.depth   = p.value("depth", 0);
         e.time_ms = p.value("time_ms", int64_t{0});
         e.pv      = p.value("pv", "");
+        e.early_best = p.value("early", "");
         e.known   = p.value("known", false);
         e.wdl     = wdlFromJson(p);
         if (p.contains("second") && p["second"].is_object()) {
@@ -150,6 +151,7 @@ nlohmann::json reviewToJson(const GameReview& review) {
         e["depth"] = p.depth;
         if (p.time_ms > 0) e["time_ms"] = p.time_ms;
         if (!p.pv.empty()) e["pv"] = p.pv;
+        if (!p.early_best.empty()) e["early"] = p.early_best;
         if (p.wdl) e["wdl"] = *p.wdl;
         if (p.known) e["known"] = true;
         if (p.second_score) {

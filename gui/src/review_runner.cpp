@@ -660,6 +660,11 @@ void ReviewRunner::runReproducible(Setup setup, std::vector<AnalysisPosition> po
             taken[at(next)] = false;
             if (outcome == Searched::Failed) break;
             if (outcome == Searched::Interrupted || state_.pass != pass) continue;  // searched again later
+            // The first pass's best move, kept through the others (#204).
+            {
+                const auto& was  = state_.live.positions[at(next)];
+                value.early_best = pass == 0 ? value.best : !was.early_best.empty() ? was.early_best : was.best;
+            }
             state_.live.positions[at(next)] = std::move(value);
             state_.level[at(next)]          = pass;
             state_.done[at(next)]           = true;

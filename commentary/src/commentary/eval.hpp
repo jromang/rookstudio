@@ -56,8 +56,11 @@ struct GameEnd {
 struct PositionAnalysis {
     std::vector<EngineLine> lines;
     std::optional<GameEnd> end;
+    // The best move of the analysis's first, shortest pass, where it preferred another one than the last: a move hard
+    // to find (#204).
+    std::optional<Move> early;
 
-    [[nodiscard]] static PositionAnalysis ended(GameEnd end) { return {{}, end}; }
+    [[nodiscard]] static PositionAnalysis ended(GameEnd end) { return {{}, end, std::nullopt}; }
     [[nodiscard]] const EngineLine* best() const noexcept { return lines.empty() ? nullptr : &lines[0]; }
     [[nodiscard]] const EngineLine* second() const noexcept { return lines.size() < 2 ? nullptr : &lines[1]; }
     // White's evaluation in centipawns, capped; mates and finished games at the cap.

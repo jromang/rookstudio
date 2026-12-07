@@ -307,6 +307,7 @@ void App::pollQuestions() {
     assistant_->setGpuTaken(gpuTournament());
     assistant_->poll();
     pollBoardComments();
+    pollAnnotate();
     pollExplained();  // every move explained (#94)
     pollVisit();      // the guided visit (#94)
     pollStory();

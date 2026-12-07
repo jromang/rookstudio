@@ -3104,6 +3104,16 @@ class App {
     void commentBoardMove();
     void commentKeyMoments();
     void annotateBoardGame();
+    // The annotation runs on a thread of its own while it asks the engine about tempting moves (#204); its result is
+    // written once it ends, on the game it was made from. Its settings open under its button (#205).
+    struct AnnotateJob {
+        std::future<std::pair<GameTree, std::vector<int>>> result;
+        std::string before;  // the game's PGN when it started
+    };
+    std::optional<AnnotateJob> annotate_job_;
+    bool annotate_open_ = false;
+    void pollAnnotate();
+    void drawAnnotateSettings();
     void pollBoardComments();
     void drawCommentProgress();  // the key moments being commented: how many, Cancel
     void drawReviewAssistant();  // the review tab's story of the game and the assistant's gestures

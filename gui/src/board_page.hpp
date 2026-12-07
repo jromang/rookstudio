@@ -22,6 +22,7 @@
 #include <tour/pgn_index.hpp>
 
 #include "analysis.hpp"
+#include "annotate_settings.hpp"
 #include "board_game.hpp"
 #include "engine_client.hpp"
 #include "game_analysis.hpp"
@@ -89,6 +90,7 @@ struct BoardSettings {
     unsigned clean_parts        = 0;      // what the last cleaning took out (a bit each, by CleanPart: #184)
     int replay_pace             = 2;      // a game replayed by itself (#196): seconds a move, 1, 2, 4 or 8
     bool display_loop           = true;   // the display of a list starting again after its last game
+    AnnotateSettings annotate;            // what "Annotate the game" writes (#205)
 };
 // GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
 // destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
@@ -100,7 +102,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_t
                                                 review_ceiling_ms, game_first, game_second, first_clock, second_clock,
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed, nag_more,
-                                                wheel_moves, clean_parts, replay_pace, display_loop)
+                                                wheel_moves, clean_parts, replay_pace, display_loop, annotate)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif

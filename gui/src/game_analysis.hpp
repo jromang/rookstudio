@@ -47,6 +47,9 @@ struct PositionEval {
     std::string second_pv                            = {};
     int second_depth                                 = 0;
     std::optional<std::array<int64_t, 3>> second_wdl = std::nullopt;
+    // The best move of the review's first pass, kept through the passes after it: a move the last pass found and the
+    // first did not is hard to find (#204, "!").
+    std::string early_best = {};
 };
 
 // A whole game's analysis by one engine: one PositionEval per position, from the start (plies + 1 of them).

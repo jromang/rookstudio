@@ -108,6 +108,10 @@ commentary::Analyses analysesOf(const commentary::MainLine& line, const GameRevi
         if (auto second = lineOf(pos, e.second_score, e.second_wdl, e.second_depth, e.second_pv);
             second && second->moves.front() != a.lines.front().moves.front())
             a.lines.push_back(std::move(*second));
+        // The first pass's choice, where it was another move (#204).
+        if (!e.early_best.empty())
+            if (const auto early = pos.parseUci(e.early_best); early && *early != a.lines.front().moves.front())
+                a.early = *early;
         out[i] = std::move(a);
     }
     return out;

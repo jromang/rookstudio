@@ -26,6 +26,7 @@
 #include "app.hpp"
 #include "assistant_notes.hpp"
 #include "assistant_service.hpp"
+#include "board_text.hpp"
 #include "engine_oracle.hpp"
 #include "game_graph.hpp"
 #include "i18n.hpp"
@@ -519,14 +520,99 @@ void App::annotateBoardGame() {
         boardToast(TR("Analyse the game first (Alt+G): the annotation is its review written into the game"));
         return;
     }
-    auto before      = boardSnapshot();
-    const auto added = commentary::annotate(b.tree, review->line, review->report, review->analyses);
+    if (annotate_job_) return;
+    loadBoardSettings();
+    auto options = annotateOptions(b.settings.annotate);
+    // The engine that weighs the tempting moves: the analysis's, as the assistant's questions have it.
+    std::shared_ptr<EngineOracle> oracle;
+    if (options.refutations) {
+        const auto* engine = analysisEngine();
+        if (!engine)
+            oracle_.reset();
+        else if (!oracle_ || oracle_->engine() != engine->name)
+            oracle_ = std::make_shared<EngineOracle>(*engine);
+        oracle = oracle_;
+    }
+    options.oracle = oracle.get();
+    // How hard each position was (#202), for its highlight.
+    if (board_difficulty_ && board_difficulty_key_ == reviewKey(b.tree.main))
+        for (const auto& d : difficulties(*board_difficulty_))
+            options.sharpness.push_back(d ? std::optional(d->level) : std::nullopt);
+    AnnotateJob job;
+    job.before    = gamePgn(b.tree, b.chess960);
+    job.result    = std::async(std::launch::async, [tree = b.tree, review, options = std::move(options),
+                                                    oracle = std::move(oracle)]() mutable {
+        auto added = commentary::annotate(tree, review->line, review->report, review->analyses, options);
+        return std::pair{std::move(tree), std::move(added)};
+    });
+    annotate_job_ = std::move(job);
+}
+
+void App::pollAnnotate() {
+    if (!annotate_job_ || !isReady(annotate_job_->result)) return;
+    auto job = std::move(*annotate_job_);
+    annotate_job_.reset();
+    auto [tree, added] = job.result.get();
+    auto& b            = board_;
+    // Changed meanwhile: nothing written over the user's moves.
+    if (gamePgn(b.tree, b.chess960) != job.before) {
+        boardToast(TR("The game has changed meanwhile: annotate it again"));
+        return;
+    }
+    auto before = boardSnapshot();
+    b.tree      = std::move(tree);
     boardChanged(std::move(before));
     b.game = lineOf(b.tree, b.line);
-    boardToast(added.empty() ? TR("Game annotated: evaluations and symbols · Ctrl+Z takes it back")
-                             : trn("Game annotated: evaluations, symbols and {} better line · Ctrl+Z takes it back",
-                                   "Game annotated: evaluations, symbols and {} better lines · Ctrl+Z takes it back",
-                                   added.size(), added.size()));
+    boardToast(added.empty()
+                   ? TR("Game annotated · Ctrl+Z takes it back")
+                   : trn("Game annotated, {} line added · Ctrl+Z takes it all back",
+                         "Game annotated, {} lines added · Ctrl+Z takes it all back", added.size(), added.size()));
+}
+
+void App::drawAnnotateSettings() {
+    auto& b        = board_;
+    auto& s        = b.settings.annotate;
+    const auto was = s;
+    ImGui::Indent(px(8));
+    ImGui::TextDisabled("%s", TR("Better lines"));
+    const char* froms[] = {TR("from the inaccuracy ?!"), TR("from the mistake ?"), TR("from the blunder ??")};
+    for (int i = 0; i < 3; ++i) {
+        if (i > 0) ImGui::SameLine();
+        if (ImGui::RadioButton(froms[i], s.from == i)) s.from = i;
+    }
+    ImGui::SetNextItemWidth(px(90));
+    ImGui::InputInt(TR("plies at most"), &s.plies);
+    s.plies = std::clamp(s.plies, 1, 40);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("the evaluation at the end"), &s.line_eval);
+    ImGui::Checkbox(TR("The evaluation after each move"), &s.evals);
+    ImGui::Checkbox(TR("After a good move, another one worth as much"), &s.alternatives);
+    ImGui::TextDisabled("%s", TR("Praise and explain"));
+    ImGui::Checkbox(TR("The good moves: !, !! and !?"), &s.marks);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("! a best move hard to find: the first pass of the analysis preferred another, and "
+                                   "it leads the next by 10 points of expected score. !! a sound sacrifice or the only "
+                                   "winning move. !? a risky try that works: not the best, less than an inaccuracy "
+                                   "behind, and the reply played loses."));
+    ImGui::Checkbox(TR("The tempting moves, refuted (“Not 8.Bxh7+? …”)"), &s.refutations);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("At the key moments, a capture, a check or the first pass's choice that loses a "
+                                   "mistake at least, with the reply that refutes it; the analysis's engine weighs "
+                                   "them, three at most a move."));
+    ImGui::Checkbox(TR("The threats (“threatening 13.Qh7#”)"), &s.threats);
+    ImGui::Checkbox(TR("A word at the head for a game well played"), &s.praise);
+    ImGui::TextDisabled("%s", TR("Highlight, in a word at the move"));
+    for (std::size_t i = 0; i < s.highlights.size(); ++i) {
+        if (i % 2 == 1) ImGui::SameLine(px(260));
+        bool on = s.highlights[i];
+        if (ImGui::Checkbox(highlightName(i), &on)) s.highlights[i] = on;
+    }
+    ImGui::SetNextItemWidth(px(90));
+    ImGui::InputInt(TR("up to move (0: the end)"), &s.up_to);
+    s.up_to = std::max(0, s.up_to);
+    if (ImGui::SmallButton(TR("The settings as they came"))) s = AnnotateSettings{};
+    ImGui::Unindent(px(8));
+    if (!(s == was)) saveBoardSettings();
 }
 
 void App::drawCommentProgress() {
@@ -667,12 +753,16 @@ void App::drawReviewAssistant() {
                                     : TR("Template comments, without the assistant's model: the Questions tab offers "
                                          "it, for fuller ones"));
     ImGui::SameLine();
-    ImGui::BeginDisabled(!review->report.complete);
-    if (ImGui::Button(TR("Annotate the game"))) annotateBoardGame();
+    ImGui::BeginDisabled(!review->report.complete || annotate_job_.has_value());
+    if (ImGui::Button(annotate_job_ ? TR("Annotating…") : TR("Annotate the game"))) annotateBoardGame();
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-        ImGui::SetTooltip("%s", TR("The evaluations, the symbols and the better lines written into the notation; "
-                                   "Ctrl+Z takes them back"));
+        ImGui::SetTooltip("%s", TR("The evaluations, the symbols, the better lines, the good moves and the tempting "
+                                   "ones, as its settings (▾) say, written into the notation; Ctrl+Z takes them back"));
+    ImGui::SameLine(0, px(2));
+    if (ImGui::Button(annotate_open_ ? "▴###annotate_settings" : "▾###annotate_settings"))
+        annotate_open_ = !annotate_open_;
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("What the annotation writes: kept for the next time"));
     // Every move explained (#94), in the Explained tab beside the moves; the guided visit of the key moments.
     ui::sameLineOrWrap(ImGui::CalcTextSize(TR("Explain every move")).x + ImGui::GetStyle().FramePadding.x * 2);
     ImGui::BeginDisabled(explain_job_.has_value() || !review->report.complete);
@@ -688,6 +778,11 @@ void App::drawReviewAssistant() {
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
         ImGui::SetTooltip("%s", TR("Each key moment of the review: what would you have played? Then the engine's move "
                                    "and why; a wrong answer becomes a card of today's review"));
+    // What the annotation writes, in a line (R8); its settings under it once opened (#205).
+    ImGui::PushTextWrapPos();
+    ImGui::TextDisabled("%s", trf("Annotation: {}", annotateSummary(b.settings.annotate)).c_str());
+    ImGui::PopTextWrapPos();
+    if (annotate_open_) drawAnnotateSettings();
     // What the last gesture did, said here too: the notation that shows it is in the other tab.
     if (!b.toast.empty() && ImGui::GetTime() - b.toast_time < 4.0) {
         ImGui::PushTextWrapPos();

@@ -119,7 +119,7 @@ std::optional<Judged> judged(const Position& before, const Move& mv, const Oracl
         after_analysis.lines = {reply};
     }
     const MainLine game(before, {mv});
-    const Analyses analyses{PositionAnalysis{{*best}, std::nullopt}, after_analysis};
+    const Analyses analyses{PositionAnalysis{{*best}, std::nullopt, std::nullopt}, after_analysis};
     const auto report = review(game, analyses, Opening{});
     if (report.moves.empty()) return std::nullopt;
     return Judged{report.moves.front(), *best, reply};

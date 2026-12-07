@@ -27,7 +27,8 @@ std::vector<Move> at(const MainLine& g, std::size_t ply, std::initializer_list<s
 }
 
 PositionAnalysis analysis(std::vector<Move> moves, int32_t cp) {
-    return PositionAnalysis{{EngineLine{std::move(moves), Score::cp(cp), std::nullopt, 18}}, std::nullopt};
+    return PositionAnalysis{
+        {EngineLine{std::move(moves), Score::cp(cp), std::nullopt, 18}}, std::nullopt, std::nullopt};
 }
 
 GameTree tree(std::string_view pgn) {
@@ -60,7 +61,7 @@ TEST_CASE("annotate: mistakes get their symbols and the better line, what the us
     // The user judged 2.Qh5 themselves.
     auto t            = tree("1. e4 e5 2. Qh5 $5 Ke7 *");
     const auto report = review(g, a, Opening{});
-    const auto added  = annotate(t, g, report, a);
+    const auto added  = annotate(t, g, report, a, plainAnnotation());
 
     CHECK(t.main.moves[2].notes.nags == std::vector<uint8_t>{5});  // the user's symbol kept
     CHECK(t.main.moves[3].notes.nags == std::vector<uint8_t>{4});  // ?? added
@@ -82,7 +83,7 @@ TEST_CASE("annotate: mistakes get their symbols and the better line, what the us
     CHECK(better.moves[0].notes.nags == std::vector<uint8_t>{NAG_BETTER_IS});
     CHECK(better.moves[1].notes.nags == std::vector<uint8_t>{15});
     // The inaccuracy 2.Qh5 gets no line with the default options; annotating again adds no line twice.
-    CHECK(annotate(t, g, report, a).empty());
+    CHECK(annotate(t, g, report, a, plainAnnotation()).empty());
     CHECK(t.variations.size() == 1);
     // As PGN, read back the same.
     const auto text = study::writePgnGame(t, {});
@@ -108,7 +109,7 @@ TEST_CASE("annotate: an only move, a novelty, and a tournament engine's evaluati
     report.moves[1].ply       = 2;
     report.moves[1].novelty   = true;
     report.moves[1].judgment  = Judgment::Inaccuracy;
-    annotate(t, g, report, a);
+    annotate(t, g, report, a, plainAnnotation());
     CHECK(t.main.moves[0].notes.nags == std::vector<uint8_t>{NAG_ONLY_MOVE});
     CHECK(t.main.moves[1].notes.nags == std::vector<uint8_t>{6, NAG_NOVELTY});
     REQUIRE(t.main.moves[0].score);
@@ -119,7 +120,7 @@ TEST_CASE("annotate: an only move, a novelty, and a tournament engine's evaluati
 
     // The same engine's evaluation in the ChessBase style of a tournament's comments: kept too, with its comment (#87).
     t = tree("1. e4 {[%eval 0.25,20] [%clk 0:00:59.000] [%emt 0:00:01.000], n=1000} e5 {[%eval 0.17] Lichess} *");
-    annotate(t, g, report, a);
+    annotate(t, g, report, a, plainAnnotation());
     CHECK(t.main.moves[0].score->value == 25);
     CHECK(t.main.moves[0].depth == 20);
     CHECK(t.main.moves[1].score->value == -30);  // an analysis's [%eval], the review's in its place

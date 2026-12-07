@@ -67,6 +67,7 @@
 #include "engines.hpp"
 #include "explained.hpp"
 #include "export_sheet.hpp"
+#include "fast_games.hpp"
 #include "fide_cards.hpp"
 #include "fide_rating_list.hpp"
 #include "game_graph.hpp"
@@ -1209,6 +1210,15 @@ class App {
         uint64_t version = 0;
     };
     std::vector<QueueRun> queue_runs_;
+    // A position judged by fast games (#201, view_fast_games.cpp), in place of the Board's tabs.
+    std::unique_ptr<FastGames> fast_games_;
+    bool fast_open_ = false;
+    std::string fast_engine_;  // the engine against itself; empty: the analysis's first
+    int fast_count_ = 2;       // 100 games
+    int fast_time_  = 1;       // 1 s + 0.1 s
+    void openFastGames();
+    void startFastGames();
+    void drawFastGamesPanel();
     std::string queue_preview_said_;
     [[nodiscard]] GameQueues& gameQueues();
     void queueGames(std::string name, std::vector<QueueGame> games);  // a new queue, shown, to be started

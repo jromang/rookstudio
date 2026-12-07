@@ -740,6 +740,13 @@ bool App::drawSideEngineMenu(std::size_t index, const std::vector<int>& threads,
     ImGui::Separator();
     bool open = true;
     if (ImGui::MenuItem(TR("Copy the lines in English"))) copyEngineLines(index, true);
+    if (ImGui::MenuItem(TR("Judge the position by fast games"))) {
+        fast_engine_ = e.engine;
+        openFastGames();
+    }
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("The engine plays many fast games against itself from here: the score, the "
+                                   "endgames reached."));
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("Its lines as text in English piece letters, for a forum read everywhere."));
     if (ImGui::MenuItem(TR("Make it first"), nullptr, false, index > 0)) {

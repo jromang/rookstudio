@@ -547,6 +547,10 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             add(TR("Analyse these games…"), TR("Databases"), [this] { queueListGames(); });
         if (!board_.tree.main.moves.empty())
             add(TR("Add the game to the analysis queue"), TR("Board"), [this] { queueBoardGame(); });
+        add(TR("Judge the position by fast games"), TR("Board"), [this] {
+            page_ = Page::Board;
+            openFastGames();
+        });
         // The sacrifices and combinations of the list (#170), and the Board's game's marked.
         if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
             add(striking_ ? TR("Show the search for sacrifices") : TR("Find the sacrifices and combinations…"),

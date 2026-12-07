@@ -605,6 +605,11 @@ void App::drawChessTabs(bool notation) {
         drawAlikePanel();
         return;
     }
+    // A position judged by fast games (#201), in place of the tabs too.
+    if (fast_open_) {
+        drawFastGamesPanel();
+        return;
+    }
     // The tabs, in the order of the mockups; Alt+1 to Alt+6. Without the notation (shown beside them, #191), the
     // Analysis tab stands for it.
     const char* names[] = {TR("Notation"),   TR("Analysis"),  TR("Tree"),

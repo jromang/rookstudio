@@ -31,6 +31,8 @@
 #include <chess.hpp>
 #include <json.hpp>
 #include <study/game_tree.hpp>
+#include <study/repertoire_tree.hpp>
+#include <study/scan_board.hpp>
 
 #include "app_context.hpp"
 #include "board_view.hpp"
@@ -678,4 +680,125 @@ TEST_CASE("repertoire training page: a database whose tree cannot be read: the s
         return line.rfind(app.toasts[0], 0) == 0 && line.find(": a damaged tree)") != std::string::npos &&
                line.find(records.parent_path().filename().string()) != std::string::npos;
     }));
+}
+
+TEST_CASE("repertoire training page: an exercise from the tree, its cards asked in their order and graded (#180)") {
+    ScratchDir profile("repertoire-training-drill");
+    FakeApp app(profile);
+    Frames frames;
+    RepertoireTrainingPage page(app);
+    const auto now    = app.now();
+    const auto index  = najdorf(app, now);
+    const auto& entry = app.repertoires().entries()[index];
+    // The tree's row 1. e4 c5 2. Nf3 d6 and its variation, three times: c5, then d6, three times over.
+    const auto rows = study::repertoireRows(app.repertoires().map(index));
+    const auto row  = std::find_if(rows.begin(), rows.end(), [](const study::RepertoireRow& r) {
+        return !r.moves.empty() && r.moves.front().san == "e4";
+    });
+    REQUIRE(row != rows.end());
+    const auto drill = study::drillFrom(page.cards(index), rows, static_cast<std::size_t>(row - rows.begin()), 0,
+                                        study::DrillWay::Variation, 3);
+    REQUIRE(drill.positions == 2);
+    REQUIRE(drill.cards.size() == 6);
+    page.startDrill(index, drill.cards, "this variation, 3 times");
+    REQUIRE(page.onBoard());
+    CHECK(app.board_title == "Training · Najdorf");
+    REQUIRE(questionAsked(page));  // at once: its cards are given
+    const auto* run = page.session();
+    REQUIRE(run->session->total() == 6);
+    CHECK(run->kind == TrainingRun::Kind::Drill);
+    frames.draw(app, boardPage(page));
+
+    // Each round asks the variation in its order; each answer graded and kept, as the repertoire's training does.
+    for (int round = 0; round < 3; ++round) {
+        CAPTURE(round);
+        const auto* card = asked(page);
+        REQUIRE(card);
+        CHECK(card->line == std::vector<std::string>{"e4"});
+        CHECK(run->position == static_cast<std::size_t>(round * 2 + 1));
+        playOnBoard(app, page, "c5");
+        REQUIRE(run->phase == Phase::Right);
+        frames.draw(app, boardPage(page), ImGuiKey_Enter);
+        card = asked(page);
+        REQUIRE(card);
+        CHECK(card->line == std::vector<std::string>{"e4", "c5", "Nf3"});
+        playOnBoard(app, page, "d6");
+        REQUIRE(run->phase == Phase::Right);
+        frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    }
+    REQUIRE(run->phase == Phase::End);
+    CHECK(run->session->outcomes().size() == 6);
+    CHECK(reviewsOf(entry.file).size() == 6);
+    const auto kept = readTrainingFile(entry.file);
+    CHECK(kept.memories.size() == 2);  // the two positions, each graded three times
+    for (const auto& [key, m] : kept.memories) CHECK(m.card.reps >= 3);
+    frames.draw(app, boardPage(page));  // its end: the questions answered, each position counted once
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    CHECK_FALSE(page.onBoard());
+    CHECK(app.openings_page == 1);
+
+    // Nothing to ask: no session.
+    page.startDrill(index, {}, "nothing");
+    CHECK_FALSE(page.onBoard());
+}
+
+TEST_CASE("repertoire training page: an important position missed is asked again in the session, then that day") {
+    ScratchDir profile("repertoire-training-important");
+    FakeApp app(profile);
+    Frames frames;
+    RepertoireTrainingPage page(app);
+    const auto now    = app.now();
+    const auto index  = najdorf(app, now);
+    const auto& entry = app.repertoires().entries()[index];
+    // 1... c5 marked important: its card knows it, its memory kept (the moves are the same).
+    chess::Board after_e4;
+    after_e4.makeMove<false>(chess::uci::parseSan(after_e4, "e4"));
+    study::ScanBoard scan;
+    REQUIRE(scan.set(after_e4));
+    REQUIRE(app.repertoires().setImportant(index, scan.key(), "c5", true));
+    const auto& cards = page.cards(index);
+    const auto it =
+        std::find_if(cards.begin(), cards.end(), [&](const study::TrainingCard& c) { return c.key == scan.key(); });
+    REQUIRE(it != cards.end());
+    CHECK(it->important);
+    CHECK(page.listLine(index) == "1 to review");
+
+    // The session of the positions due: c5's, answered wrong, then right later in the session.
+    FocusWords words("training");
+    page.addFocusWords(words, "training");
+    REQUIRE(questionAsked(page));
+    const auto* run  = page.session();
+    const auto* card = asked(page);
+    REQUIRE(card);
+    REQUIRE(card->key == scan.key());
+    CHECK(card->important);
+    playOnBoard(app, page, "e5");
+    REQUIRE(run->phase == Phase::Wrong);
+    CHECK(run->graded.again);
+    CHECK(run->graded.after.missed == run->graded_at);
+    frames.draw(app, boardPage(page));  // "then again later today"
+    // Next (Enter retries; the session asks it again a few positions later): through the new ones to it.
+    for (int guard = 0; guard < 8; ++guard) {
+        if (run->phase == Phase::Wrong) {
+            frames.draw(app, boardPage(page), ImGuiKey_Enter);  // retry
+            playOnBoard(app, page, asked(page)->moves.front());
+        }
+        frames.draw(app, boardPage(page), ImGuiKey_Enter);
+        card = asked(page);
+        if (!card || (card->key == scan.key() && run->again)) break;
+        playOnBoard(app, page, card->moves.front());
+    }
+    card = asked(page);
+    REQUIRE(card);
+    REQUIRE(card->key == scan.key());
+    CHECK(run->again);
+    playOnBoard(app, page, "c5");
+    REQUIRE(run->phase == Phase::Right);
+    CHECK_FALSE(run->graded.again);  // not in this session any more
+    CHECK(run->graded.after.card.due == run->graded_at + study::SAME_DAY_AGAIN);
+    CHECK(run->graded.after.missed == 0);
+    const auto kept = readTrainingFile(entry.file);
+    REQUIRE(kept.memories.count(scan.key()));
+    CHECK(kept.memories.at(scan.key()).card.due == run->graded_at + study::SAME_DAY_AGAIN);
+    frames.draw(app, boardPage(page));  // "next review in 2 hours"
 }

@@ -49,11 +49,18 @@ class RepertoireTrainingPage final : public TrainingKind {
     // Once a frame, whatever shows: a session's cards prepared, its first question.
     void poll();
     // The Openings page's parts of the repertoire `index` (view_repertoires.cpp): its training card (what is due, the
-    // new positions, Start); the line of the list of repertoires ("23 to review"); its positions where it is the user's
-    // move.
-    void drawCard(std::size_t index);
+    // new positions, Start; Enter starts it unless `enter` is false: another part of the page has the keys); the line
+    // of the list of repertoires ("23 to review"); its positions where it is the user's move.
+    void drawCard(std::size_t index, bool enter = true);
     [[nodiscard]] std::string listLine(std::size_t index);
     [[nodiscard]] std::size_t cardCount(std::size_t index);
+    // Its cards and their memories, as they are counted for the day: the Training column of its tree (#180).
+    [[nodiscard]] const std::vector<study::TrainingCard>& cards(std::size_t index);
+    [[nodiscard]] const study::Memories& memories(std::size_t index);
+    // An exercise from its tree (#180, view_repertoire_tree.cpp): `cards` asked in their order, graded like the others
+    // (an important position's for 95 %), `label` said over the board ("this variation, 5 times"). The Board taken, as
+    // for its other sessions; nothing when a session cannot start now (sessionLock()) or there is no card.
+    void startDrill(std::size_t index, std::vector<study::TrainingCard> cards, std::string label);
     // The Home page's "In progress", while a session runs: where it is, Back to the session.
     void drawHomeLine() override;
     // Its entries of the command palette (Ctrl+K), among the Openings page's: a session of each repertoire, its new
@@ -112,7 +119,8 @@ class RepertoireTrainingPage final : public TrainingKind {
     [[nodiscard]] std::vector<study::TreeBase> trainingBases(std::string* key, std::vector<std::string>* names);
     [[nodiscard]] std::optional<std::size_t> repertoireOf(const std::filesystem::path& file);
     // A session.
-    void startTraining(std::size_t index, TrainingRun::Kind kind);
+    void startTraining(std::size_t index, TrainingRun::Kind kind, std::vector<study::TrainingCard> drill = {},
+                       std::string label = {});
     void trainingAnswer(chess::Move move);  // a move played on the board or typed
     void trainingGrade(bool right);         // the first answer to the card asked, kept
     void trainingDontKnow();

@@ -25,6 +25,7 @@
 #include <study/game_tree.hpp>
 #include <study/import.hpp>
 #include <study/patterns.hpp>
+#include <study/scan_board.hpp>
 #include <tour/files.hpp>
 
 #include "analysis_projects_page.hpp"
@@ -1180,6 +1181,45 @@ bool App::applyChessFocusWord(const std::string& w) {
         openings_part_ = w == "openings-theory"      ? OpeningsPart::Theory
                          : w == "openings-catalogue" ? OpeningsPart::Catalogue
                                                      : OpeningsPart::Repertoires;
+    });
+    words.on({"openings-tree", "openings-coverage", "openings-training"}, [&] {
+        // The repertoire's tabs (#180).
+        page_          = Page::Openings;
+        openings_part_ = OpeningsPart::Repertoires;
+        rep_tab_       = w == "openings-coverage"   ? RepertoireTab::Coverage
+                         : w == "openings-training" ? RepertoireTab::Training
+                                                    : RepertoireTab::Tree;
+    });
+    words.on({"openings-tree=*", "openings-drill=*"}, [&] {
+        // openings-tree=e4,e6,d4[@WAY]: the active repertoire's tree at the position after those moves, Train from
+        // here at WAY (0 this variation, 1 the branch, 2 the important moves first) with the keys when given;
+        // openings-drill=…: started (#180).
+        const bool drill = w.rfind("openings-drill=", 0) == 0;
+        auto rest        = w.substr(w.find('=') + 1);
+        std::optional<int> way;
+        if (const auto at = rest.find('@'); at != std::string::npos) {
+            way  = std::atoi(rest.c_str() + at + 1);
+            rest = rest.substr(0, at);
+        }
+        chess::Board board;
+        for (std::size_t at = 0; at < rest.size();) {
+            auto end = rest.find(',', at);
+            if (end == std::string::npos) end = rest.size();
+            chess::Move move = chess::Move::NO_MOVE;
+            try {
+                move = chess::uci::parseSan(board, rest.substr(at, end - at));
+            } catch (...) {
+            }
+            if (move == chess::Move::NO_MOVE) return;
+            board.makeMove<false>(move);
+            at = end + 1;
+        }
+        study::ScanBoard scan;
+        auto& r = repertoires();
+        if (!scan.set(board) || r.active() < 0) return;
+        const auto index = static_cast<std::size_t>(r.active());
+        if (!showRepertoireTreeAt(index, scan.key(), drill ? std::optional(way.value_or(0)) : way)) return;
+        if (drill) startTrainFromHere(index);
     });
     words.on({"openings-catalogue=*"}, [&] {
         // openings-catalogue=TEXT: the Catalogue searching TEXT, its first variation found chosen.

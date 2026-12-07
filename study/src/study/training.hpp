@@ -13,6 +13,11 @@
 //
 // What is kept of a card (CardMemory) is its FSRS memory and the repertoire's moves it was learnt with: when those
 // moves change, the card is new again.
+//
+// A position whose move is marked important (#180, IMPORTANT_MARK) comes back more often: its card is scheduled for a
+// 95 % chance of recalling it rather than 90 %, and once answered wrong, then right again, it is asked once more later
+// the same day. An exercise from a position of the repertoire's tree (a variation N times, a branch once, its
+// important moves first: drillFrom()) grades its cards like a session of the whole repertoire.
 
 #include <cstddef>
 #include <cstdint>
@@ -28,6 +33,7 @@
 #include "fsrs.hpp"
 #include "game.hpp"
 #include "repertoire.hpp"
+#include "repertoire_tree.hpp"
 
 namespace fcg::study {
 
@@ -39,7 +45,13 @@ struct TrainingCard {
     std::vector<std::string> line;  // the moves from the repertoire's start to it, in SAN, along the walk
     std::string comment;            // what the repertoire says of its move here (the first of them that has a comment)
     uint64_t games = 0;             // the games of the databases that reach it
+    bool important = false;         // one of its moves is marked important
 };
+
+// An important position's card: the chance of recalling it its reviews aim at; once answered wrong, then right again,
+// it comes back this much later (seconds), the same day, rather than a day or more later.
+inline constexpr double IMPORTANT_RETENTION = 0.95;
+inline constexpr int64_t SAME_DAY_AGAIN     = 2 * 3600;
 
 // What the databases say of a repertoire's positions: the games that reach each one, and at the opponent's, how often
 // each of the repertoire's moves there was played (by its code on the position's board).
@@ -66,8 +78,9 @@ inline constexpr double HARD_AFTER = 20.0;
 // What the profile keeps of a card.
 struct CardMemory {
     fsrs::Card card;
-    std::string moves;                             // the repertoire's moves when it was last reviewed (movesKey)
-    int64_t since                            = 0;  // its first review, seconds since the epoch
+    std::string moves;   // the repertoire's moves when it was last reviewed (movesKey)
+    int64_t since  = 0;  // its first review, seconds since the epoch
+    int64_t missed = 0;  // an important position answered wrong, not right since: when (seconds since the epoch)
     bool operator==(const CardMemory&) const = default;
 };
 using Memories = std::unordered_map<uint64_t, CardMemory>;  // by position
@@ -95,6 +108,30 @@ struct TrainingCounts {
 [[nodiscard]] TrainingCounts trainingCounts(const std::vector<TrainingCard>& cards, const Memories& memories,
                                             const TrainingDay& day, std::size_t new_per_day);
 
+// The training of each row of the repertoire's tree (repertoire_tree.hpp): the positions of its branch due by the end
+// of the day, and those never reviewed (or new again).
+struct RowTraining {
+    std::size_t due   = 0;
+    std::size_t fresh = 0;
+};
+[[nodiscard]] std::vector<RowTraining> rowsTraining(const std::vector<RepertoireRow>& rows,
+                                                    const std::vector<TrainingCard>& cards, const Memories& memories,
+                                                    const TrainingDay& day);
+
+// An exercise from a row of the repertoire's tree, from its move `from` on (#180, mockup M23, board 4):
+// - Variation: the variation through it (variationPositions()), `times` times in a row;
+// - Branch: every position of its branch where the side moves, once (branchPositions());
+// - ImportantFirst: the same, the important ones first.
+enum class DrillWay { Variation, Branch, ImportantFirst };
+struct Drill {
+    std::vector<TrainingCard> cards;  // in the order they are asked, each with the line the tree reaches it by
+    std::size_t positions = 0;        // the positions, each once
+    std::size_t important = 0;        // of them, the important ones
+};
+// `cards` are the repertoire's (trainingCards()): their moves, comments and marks.
+[[nodiscard]] Drill drillFrom(const std::vector<TrainingCard>& cards, const std::vector<RepertoireRow>& rows,
+                              std::size_t row, std::size_t from, DrillWay way, int times = 5);
+
 // The cards of a session, by their index: those due today in the walk's order (unless `with_due` is false), then
 // `fresh` new ones, the most met in the databases first. The positions of `left_out` are not asked.
 [[nodiscard]] std::vector<std::size_t> sessionOrder(const std::vector<TrainingCard>& cards, const Memories& memories,
@@ -102,7 +139,9 @@ struct TrainingCounts {
                                                     const std::unordered_set<uint64_t>& left_out = {});
 
 // A session: its cards asked one after the other. A card FSRS brings back within the hour (a learning or relearning
-// step: answered wrong, or right with difficulty while it is new) is asked again a few cards later in the session.
+// step: answered wrong, or right with difficulty while it is new) is asked again a few cards later in the session. An
+// important card is scheduled for IMPORTANT_RETENTION, by the same parameters; answered wrong, then right again, it is
+// due SAME_DAY_AGAIN later.
 class TrainingSession {
    public:
     static constexpr int64_t AGAIN_WITHIN    = 3600;  // seconds: due again within this, asked again in the session
@@ -114,6 +153,7 @@ class TrainingSession {
     [[nodiscard]] const std::vector<TrainingCard>& cards() const noexcept { return cards_; }
     [[nodiscard]] const Memories& memories() const noexcept { return memories_; }
     [[nodiscard]] const fsrs::Scheduler& scheduler() const noexcept { return scheduler_; }
+    [[nodiscard]] const fsrs::Scheduler& importantScheduler() const noexcept { return important_; }
     // The card asked, none at the end.
     [[nodiscard]] std::optional<std::size_t> current() const;
     // The card asked was answered earlier in the session, and comes back.
@@ -152,6 +192,7 @@ class TrainingSession {
     std::deque<std::size_t> queue_;
     Memories memories_;
     fsrs::Scheduler scheduler_;
+    fsrs::Scheduler important_;  // the same, for IMPORTANT_RETENTION
     std::size_t total_ = 0, done_ = 0;
     std::vector<Outcome> outcomes_;
     std::unordered_set<std::size_t> answered_;

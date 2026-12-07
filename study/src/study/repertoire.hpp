@@ -14,6 +14,10 @@
 // - an opponent's move the games played often enough (CoverageOptions) that the repertoire does not answer is a gap;
 // - its own choices at a position, when it has several, count alike; the opponent's moves count as often as the
 //   games played them.
+//
+// A move of its side may be marked important (#180, mockup M23, board 4): a command of the move's comment, [%imp],
+// which other programs pass over and RookStudio's reader keeps among the move's commands, so that the PGN reads back
+// to the same lines. The training asks an important position more often (training.hpp).
 
 #include <cstddef>
 #include <cstdint>
@@ -22,6 +26,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -34,11 +39,16 @@
 
 namespace fcg::study {
 
+// The command an important move carries in its comment (#180).
+inline constexpr std::string_view IMPORTANT_MARK = "[%imp]";
+[[nodiscard]] bool importantMove(const MoveNotes& notes);
+
 // A move of the repertoire from one of its positions.
 struct RepertoireMove {
     int code = 0;  // on the position's board (ScanBoard::encode), as the opening tree names its moves
     std::string san;
-    uint64_t to = 0;  // the key of the position it leads to
+    uint64_t to    = 0;      // the key of the position it leads to
+    bool important = false;  // marked important where its lines play it (IMPORTANT_MARK)
 };
 
 // A position the repertoire's lines reach.
@@ -91,6 +101,10 @@ class Repertoire {
 // where they reach that position already, by any move order, else as a variation where `path` leaves them, with the
 // rest of `path`. False, and the lines unchanged, when a move is not legal.
 bool addMove(GameTree& lines, bool chess960, std::span<const chess::Move> path, chess::Move move);
+
+// The move `san` from the position `key` marked important, or no longer, wherever the lines play it from there (by
+// any move order). False when the lines do not play it there, or it already was so: the lines unchanged.
+bool markImportant(GameTree& lines, bool chess960, uint64_t key, const std::string& san, bool important);
 
 // The moves the databases' games played from a position, and how they scored: none when they have no games there to
 // tell of.

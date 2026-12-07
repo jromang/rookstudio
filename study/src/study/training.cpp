@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <functional>
 #include <map>
+#include <unordered_map>
 #include <utility>
 
 #include "game_tree.hpp"
@@ -95,6 +96,7 @@ std::vector<TrainingCard> trainingCards(const GameTree& lines, chess::Color side
                 card.line = line;
                 for (const auto& m : pos->moves) {
                     card.moves.push_back(m.san);
+                    card.important = card.important || m.important;
                     if (const auto it = comments.find({key, m.san}); card.comment.empty() && it != comments.end())
                         card.comment = it->second;
                 }
@@ -159,6 +161,51 @@ TrainingCounts trainingCounts(const std::vector<TrainingCard>& cards, const Memo
     return out;
 }
 
+std::vector<RowTraining> rowsTraining(const std::vector<RepertoireRow>& rows, const std::vector<TrainingCard>& cards,
+                                      const Memories& memories, const TrainingDay& day) {
+    std::unordered_map<uint64_t, const TrainingCard*> by_key;
+    for (const auto& c : cards) by_key.try_emplace(c.key, &c);
+    std::vector<RowTraining> out(rows.size());
+    for (std::size_t r = 0; r < rows.size(); ++r) {
+        for (const auto& p : branchPositions(rows, r)) {
+            const auto it = by_key.find(p.key);
+            if (it == by_key.end()) continue;
+            const auto* m = memoryOf(memories, *it->second);
+            if (!m)
+                ++out[r].fresh;
+            else if (m->card.due <= day.end)
+                ++out[r].due;
+        }
+    }
+    return out;
+}
+
+Drill drillFrom(const std::vector<TrainingCard>& cards, const std::vector<RepertoireRow>& rows, std::size_t row,
+                std::size_t from, DrillWay way, int times) {
+    Drill out;
+    if (row >= rows.size()) return out;
+    std::unordered_map<uint64_t, const TrainingCard*> by_key;
+    for (const auto& c : cards) by_key.try_emplace(c.key, &c);
+    const auto positions =
+        way == DrillWay::Variation ? variationPositions(rows, row, from) : branchPositions(rows, row, from);
+    std::vector<TrainingCard> once;
+    for (const auto& p : positions) {
+        const auto it = by_key.find(p.key);
+        if (it == by_key.end()) continue;
+        auto card = *it->second;
+        card.line = p.line;  // the line the tree reaches it by, rather than the walk's
+        out.important += card.important ? 1 : 0;
+        once.push_back(std::move(card));
+    }
+    out.positions = once.size();
+    if (way == DrillWay::ImportantFirst)
+        std::stable_partition(once.begin(), once.end(), [](const TrainingCard& c) { return c.important; });
+    const int rounds = way == DrillWay::Variation ? std::max(1, times) : 1;
+    out.cards.reserve(once.size() * static_cast<std::size_t>(rounds));
+    for (int i = 0; i < rounds; ++i) out.cards.insert(out.cards.end(), once.begin(), once.end());
+    return out;
+}
+
 std::vector<std::size_t> sessionOrder(const std::vector<TrainingCard>& cards, const Memories& memories,
                                       const TrainingDay& day, std::size_t fresh, bool with_due,
                                       const std::unordered_set<uint64_t>& left_out) {
@@ -179,9 +226,22 @@ std::vector<std::size_t> sessionOrder(const std::vector<TrainingCard>& cards, co
     return due;
 }
 
+namespace {
+
+fsrs::Scheduler importantOf(const fsrs::Scheduler& scheduler) {
+    auto settings      = scheduler.settings();
+    settings.retention = IMPORTANT_RETENTION;
+    return fsrs::Scheduler(std::move(settings));
+}
+
+}  // namespace
+
 TrainingSession::TrainingSession(std::vector<TrainingCard> cards, std::vector<std::size_t> order, Memories memories,
                                  fsrs::Scheduler scheduler)
-    : cards_(std::move(cards)), memories_(std::move(memories)), scheduler_(std::move(scheduler)) {
+    : cards_(std::move(cards)),
+      memories_(std::move(memories)),
+      scheduler_(std::move(scheduler)),
+      important_(importantOf(scheduler_)) {
     for (const auto i : order)
         if (i < cards_.size()) queue_.push_back(i);
     total_ = queue_.size();
@@ -216,7 +276,17 @@ TrainingSession::Graded TrainingSession::grade(fsrs::Rating rating, const std::s
     if (!was) out.after.since = now;
     // The same review, the same spread of its interval.
     const uint64_t seed = card.key ^ (static_cast<uint64_t>(out.before.card.reps) * 0x9E3779B97F4A7C15ull);
-    out.after.card      = scheduler_.review(was ? was->card : fsrs::Card{}, rating, now, seed);
+    out.after.card =
+        (card.important ? important_ : scheduler_).review(was ? was->card : fsrs::Card{}, rating, now, seed);
+    // An important position answered wrong comes back the same day: once right again (in the session, which asks it
+    // again), later that day rather than a day or more later.
+    out.after.missed = 0;
+    if (card.important && rating == fsrs::Rating::Again) {
+        out.after.missed = now;
+    } else if (card.important && out.before.missed > 0 && now - out.before.missed < fsrs::DAY &&
+               out.after.card.due > now + SAME_DAY_AGAIN) {
+        out.after.card.due = now + SAME_DAY_AGAIN;
+    }
     memories_[card.key] = out.after;
     out.again           = out.after.card.due - now <= AGAIN_WITHIN;
     if (answered_.insert(index).second) outcomes_.push_back({index, rating, played});

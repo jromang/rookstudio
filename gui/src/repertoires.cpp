@@ -192,6 +192,13 @@ std::size_t RepertoireShelf::addLine(std::size_t index, std::span<const chess::M
     return added;
 }
 
+bool RepertoireShelf::setImportant(std::size_t index, uint64_t key, const std::string& san, bool important) {
+    if (index >= entries_.size()) return false;
+    if (!study::markImportant(entries_[index].lines, false, key, san, important)) return false;
+    changed(index);
+    return true;
+}
+
 void RepertoireShelf::restore(std::size_t index, GameTree lines) {
     if (index >= entries_.size()) return;
     entries_[index].lines = std::move(lines);

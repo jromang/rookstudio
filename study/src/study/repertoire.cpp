@@ -92,9 +92,13 @@ Repertoire::Repertoire(const GameTree& lines, chess::Color side, bool chess960) 
             via            = chess::uci::moveToSan(board, move);
             board.makeMove<false>(move);
             scan.play(c);
-            if (std::none_of(pos.moves.begin(), pos.moves.end(),
-                             [&](const RepertoireMove& m) { return m.code == code; }))
-                pos.moves.push_back({code, via, scan.key()});
+            const bool important = importantMove(game.moves[ply].notes);
+            const auto known     = std::find_if(pos.moves.begin(), pos.moves.end(),
+                                                [&](const RepertoireMove& m) { return m.code == code; });
+            if (known == pos.moves.end())
+                pos.moves.push_back({code, via, scan.key(), important});
+            else
+                known->important = known->important || important;
             before = key;
         }
     }
@@ -140,6 +144,42 @@ bool addMove(GameTree& lines, bool chess960, std::span<const chess::Move> path, 
     for (const auto& m : path) std::tie(line, ply) = playInTree(lines, chess960, line, ply, m);
     playInTree(lines, chess960, line, ply, move);
     return true;
+}
+
+bool importantMove(const MoveNotes& notes) {
+    return std::find(notes.commands.begin(), notes.commands.end(), IMPORTANT_MARK) != notes.commands.end();
+}
+
+bool markImportant(GameTree& lines, bool chess960, uint64_t key, const std::string& san, bool important) {
+    bool changed = false;
+    for (int line = -1; line < static_cast<int>(lines.variations.size()); ++line) {
+        const auto game = lineOf(lines, line);
+        auto board      = startOf(game, chess960);
+        ScanBoard scan;
+        if (!scan.set(board)) return false;
+        for (std::size_t ply = 0; ply < game.moves.size(); ++ply) {
+            const auto move = game.moves[ply].move;
+            if (move == chess::Move(chess::Move::NULL_MOVE) || !legal(board, move)) break;
+            if (scan.key() == key && chess::uci::moveToSan(board, move) == san) {
+                // The move's own notes, in the line that holds it (a variation's first moves are its parents').
+                if (auto* notes = notesAt(lines, line, static_cast<int>(ply) + 1)) {
+                    auto& commands = notes->commands;
+                    const auto it  = std::find(commands.begin(), commands.end(), IMPORTANT_MARK);
+                    if (important && it == commands.end()) {
+                        commands.emplace_back(IMPORTANT_MARK);
+                        changed = true;
+                    } else if (!important && it != commands.end()) {
+                        commands.erase(it);
+                        changed = true;
+                    }
+                }
+            }
+            const auto c = codedMove(move);
+            board.makeMove<false>(move);
+            scan.play(c);
+        }
+    }
+    return changed;
 }
 
 MovesAt treeMoves(std::vector<TreeBase> bases, std::size_t* reading) {

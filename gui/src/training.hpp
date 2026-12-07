@@ -62,8 +62,9 @@ void writeTrainingSettings(const std::filesystem::path& profile, const TrainingS
 
 // A session on the Board page.
 struct TrainingRun {
-    // Due: the positions due, then today's new ones; Review: the positions due alone (the day's review, #80).
-    enum class Kind { Due, New, Missed, Review };
+    // Due: the positions due, then today's new ones; Review: the positions due alone (the day's review, #80); Drill:
+    // an exercise from a position of the repertoire's tree, its cards given (#180).
+    enum class Kind { Due, New, Missed, Review, Drill };
     enum class Phase { Preparing, Asking, Right, Wrong, End };
     Kind kind = Kind::Due;
     std::filesystem::path file;  // the repertoire's PGN
@@ -75,6 +76,10 @@ struct TrainingRun {
     TrainingFile kept;  // as written after each answer
     TrainingSettings settings;
     std::size_t left_out = 0;  // positions not asked while a correspondence game on Lichess passes through them
+    // An exercise from the tree (Drill): its cards in the order they are asked, and what it is ("this variation, 5
+    // times"), said over the board.
+    std::vector<study::TrainingCard> drill;
+    std::string drill_label;
 
     // The question.
     std::size_t position = 0;      // its place in the session: "position 3 of 17"

@@ -7,12 +7,16 @@
 
 #include <chess.hpp>
 #include <study/pgn_reader.hpp>
+#include <study/scan_board.hpp>
 #include <tour/pgn_index.hpp>
 
 #include "repertoires.hpp"
+#include "test_support.hpp"
 
 namespace fs = std::filesystem;
 using namespace fcg;
+using fcg::test::readFile;
+using fcg::test::ScratchDir;
 
 namespace {
 
@@ -145,4 +149,35 @@ TEST_CASE("repertoires: one made with its lines, then taken away with its file")
     CHECK(shelf.entries()[0].name == "Again");
     CHECK(shelf.entries()[0].side == chess::Color::WHITE);
     CHECK(shelf.has(0, {}, next({}, "e4")));
+}
+
+TEST_CASE("repertoires: a move marked important, written in its PGN, read back, the mark taken off (#180)") {
+    const ScratchDir profile("repertoires-important");
+    chess::Board after_e4;
+    after_e4.makeMove<false>(chess::uci::parseSan(after_e4, "e4"));
+    study::ScanBoard scan;
+    REQUIRE(scan.set(after_e4));
+    std::string plain;
+    {
+        RepertoireShelf shelf(profile.path());
+        const auto black = shelf.create("French", chess::Color::BLACK);
+        REQUIRE(shelf.toggle(black, moves({"e4"}), next({"e4"}, "e6")));
+        REQUIRE(shelf.toggle(black, moves({"e4", "e6", "d4"}), next({"e4", "e6", "d4"}, "d5")));
+        plain              = readFile(shelf.entries()[black].file);
+        const auto changed = shelf.entries()[black].revision;
+        CHECK(shelf.setImportant(black, scan.key(), "e6", true));
+        CHECK(shelf.entries()[black].revision != changed);
+        CHECK(shelf.map(black).at(scan.key())->moves.at(0).important);
+        CHECK_FALSE(shelf.setImportant(black, scan.key(), "e6", true));  // already
+        CHECK_FALSE(shelf.setImportant(black, scan.key(), "c5", true));  // not played there
+        CHECK_FALSE(shelf.setImportant(black + 1, scan.key(), "e6", true));
+        CHECK(readFile(shelf.entries()[black].file).find("[%imp]") != std::string::npos);
+    }
+    {
+        RepertoireShelf shelf(profile.path());
+        REQUIRE(shelf.entries().size() == 1);
+        CHECK(shelf.map(0).at(scan.key())->moves.at(0).important);
+        CHECK(shelf.setImportant(0, scan.key(), "e6", false));
+        CHECK(readFile(shelf.entries()[0].file) == plain);
+    }
 }

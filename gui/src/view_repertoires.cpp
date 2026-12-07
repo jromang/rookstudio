@@ -79,14 +79,17 @@ void App::drawOpeningsPage() {
                                    "(Ctrl+K: New repertoire…)"));
     ImGui::TextDisabled("%s", TR("Your lines, each repertoire a PGN the Board page edits like a game. The star of the "
                                  "Board page's Tree tab adds a move to the active one."));
-    // The repertoire just made (#177), Ctrl+Z takes it away.
+    // Ctrl+Z: the last mark of an important move taken back (#180), else the repertoire just made taken away (#177).
+    if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_Z)) {
+        if (rep_tree_.undo)
+            undoRepertoireMark();
+        else if (!new_rep_.made.empty())
+            undoNewRepertoire();
+    }
     if (!new_rep_.made.empty()) {
-        if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_Z)) undoNewRepertoire();
-        if (!new_rep_.made.empty()) {
-            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", new_rep_.said.c_str());
-            ImGui::SameLine();
-            if (ImGui::SmallButton(TR("Undo"))) undoNewRepertoire();
-        }
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", new_rep_.said.c_str());
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Undo"))) undoNewRepertoire();
     } else if (!new_rep_.said.empty() && ImGui::GetTime() - new_rep_.said_at < 6) {
         ImGui::TextDisabled("%s", new_rep_.said.c_str());
     }
@@ -143,11 +146,48 @@ void App::drawOpeningsPage() {
                                   trn("{} position where it is your move", "{} positions where it is your move", cards,
                                       ui::exactCount(cards)))
                                   .c_str());
-    // Its training (#76, mockup M11, board 1), its module's (#107): what is due, the new positions, Start.
-    ImGui::Dummy(ImVec2(0, px(4)));
-    rep_training_->drawCard(index);
-    ImGui::Dummy(ImVec2(0, px(8)));
 
+    // Its tabs (#180, M23, board 4): its tree, its coverage, its training (Ctrl+Page Down, Ctrl+Page Up).
+    const char* tabs[]  = {TR("Tree"), TR("Coverage"), TR("Training")};
+    const char* tips[]  = {TR("Its lines as a tree: each row a branch, your move last; ★ an important move"),
+                           TR("What it answers of your databases' games, and its gaps"),
+                           TR("Spaced repetition (SRS): the positions due, the new ones, and Train from here")};
+    constexpr int count = 3;
+    auto tab            = static_cast<int>(rep_tab_);
+    if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_PageDown)) tab = (tab + 1) % count;
+    if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_PageUp)) tab = (tab + count - 1) % count;
+    rep_tab_ = static_cast<RepertoireTab>(std::clamp(tab, 0, count - 1));
+    if (ImGui::BeginTabBar("##rep_tabs")) {
+        const int asked = rep_tab_shown_ != static_cast<int>(rep_tab_) ? static_cast<int>(rep_tab_) : -1;
+        for (int i = 0; i < count; ++i) {
+            const bool open = ImGui::BeginTabItem(tabs[i], nullptr, asked == i ? ImGuiTabItemFlags_SetSelected : 0);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tips[i]);
+            if (open) {
+                if (asked < 0) rep_tab_ = static_cast<RepertoireTab>(i);
+                ImGui::EndTabItem();
+            }
+        }
+        rep_tab_shown_ = static_cast<int>(rep_tab_);
+        ImGui::EndTabBar();
+    }
+    switch (rep_tab_) {
+        case RepertoireTab::Tree:
+            drawRepertoireTree(index, true);
+            break;
+        case RepertoireTab::Coverage:
+            drawRepertoireCoverage(index);
+            break;
+        case RepertoireTab::Training:
+            drawRepertoireTraining(index);
+            break;
+    }
+    ImGui::EndChild();
+}
+
+void App::drawRepertoireCoverage(std::size_t index) {
+    auto& r       = repertoires();
+    const auto& e = r.entries()[index];
+    ImGui::BeginChild("##rep_coverage", ImVec2(0, 0));
     // Its coverage of the databases' games, measured in the background.
     auto& shelf_ = shelf();
     // Measured on (M3, board 2): the databases whose tree is built, each a chip that leaves it out or takes it back.

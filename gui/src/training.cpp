@@ -56,6 +56,7 @@ TrainingFile readTrainingFile(const fs::path& repertoire) {
                 study::CardMemory m;
                 m.moves         = j.value("moves", std::string());
                 m.since         = j.value("since", int64_t{0});
+                m.missed        = j.value("missed", int64_t{0});
                 m.card          = j.get<study::fsrs::Card>();  // its fields among the memory's
                 out.memories[k] = std::move(m);                // read whole first: nothing kept of an entry set aside
             });
@@ -71,6 +72,7 @@ bool writeTrainingFile(const fs::path& repertoire, const TrainingFile& file) {
         nlohmann::json one = m.card;  // its fields among the memory's
         one["moves"]       = m.moves;
         one["since"]       = m.since;
+        if (m.missed > 0) one["missed"] = m.missed;  // an important position answered wrong, not right since (#180)
         cards[hexKey(key)] = std::move(one);
     }
     const nlohmann::json json = {{"version", 1}, {"answer_ms", file.answer_ms}, {"cards", std::move(cards)}};

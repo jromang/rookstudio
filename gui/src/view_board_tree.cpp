@@ -1298,9 +1298,10 @@ void App::drawBoardTree() {
         const auto board = boardAt(b.game, b.chess960, b.ply);
         const auto san   = chess::uci::moveToSan(board, *star);
         const bool added = reps.toggle(index, *path, *star);
-        star_undo_       = StarUndo{
-            index, std::move(before),
-            trf(added ? TR("{} added to “{}”") : TR("{} taken out of “{}”"), san, reps.entries()[index].name), now};
+        star_undo_ =
+            StarUndo{index, std::move(before),
+                     trf(added ? TR("{} added to “{}”") : TR("{} taken out of “{}”"), san, reps.entries()[index].name),
+                     now, added};
     }
     if (star_undo_ && now - star_undo_->at < 8) {
         ImGui::TextUnformatted(star_undo_->said.c_str());
@@ -1308,6 +1309,17 @@ void App::drawBoardTree() {
         if (ImGui::SmallButton(TR("Undo"))) {
             repertoires().restore(star_undo_->index, std::move(star_undo_->lines));
             star_undo_.reset();
+        }
+        // The line trained from here at once (#180): the repertoire's tree at this position, Enter starts.
+        if (star_undo_ && star_undo_->added && !aidsLocked()) {
+            ImGui::SameLine();
+            if (ImGui::SmallButton(TR("Train from here"))) {
+                star_undo_.reset();
+                trainFromBoard(0);
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", TR("The repertoire's tree at this position, Train from here ready: Enter "
+                                           "starts this variation five times (Ctrl+K: Train the line from here)"));
         }
     }
     // The keys, said under the moves (M3, board 1).

@@ -312,6 +312,7 @@ void App::repertoireRemoved(std::size_t index) {
         return true;
     };
     if (star_undo_ && !fix(star_undo_->index)) star_undo_.reset();
+    if (rep_tree_.undo && !fix(rep_tree_.undo->first)) rep_tree_.undo.reset();
     if (catalogue_.undo && !fix(catalogue_.undo->first)) catalogue_.undo.reset();
     if (opening_report_ && opening_report_->undo && !fix(opening_report_->undo->first)) opening_report_->undo.reset();
     coverage_of_.clear();
@@ -381,7 +382,8 @@ void App::makeNewRepertoire() {
         n.said_at = ImGui::GetTime();
         return;
     }
-    n.made = r.entries()[index].file;
+    n.made    = r.entries()[index].file;
+    rep_tab_  = RepertoireTab::Coverage;  // shown with its coverage, as said (#180)
     n.said = trf("“{}” is made, active, its coverage measured below · Ctrl+Z takes it away", r.entries()[index].name);
     n.said_at = ImGui::GetTime();
     n.open    = false;

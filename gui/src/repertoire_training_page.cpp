@@ -125,8 +125,12 @@ void bigCount(std::size_t n, const char* what) {
     ImGui::EndGroup();
 }
 
-// When a card comes back: "in 6 days", "tomorrow".
+// When a card comes back: "in 6 days", "tomorrow"; "in 2 hours" the same day (an important position missed, #180).
 std::string whenText(int64_t seconds) {
+    if (seconds < study::fsrs::DAY / 2) {
+        const auto hours = std::max<int64_t>(1, (seconds + 1800) / 3600);
+        return trn("in {} hour", "in {} hours", static_cast<uint64_t>(hours), hours);
+    }
     const auto days = std::max<int64_t>(1, (seconds + study::fsrs::DAY / 2) / study::fsrs::DAY);
     if (days == 1) return TR("tomorrow");
     return trn("in {} day", "in {} days", static_cast<uint64_t>(days), days);
@@ -237,6 +241,12 @@ std::string RepertoireTrainingPage::listLine(std::size_t index) {
 
 std::size_t RepertoireTrainingPage::cardCount(std::size_t index) { return summary(index).counts.cards; }
 
+const std::vector<study::TrainingCard>& RepertoireTrainingPage::cards(std::size_t index) {
+    return summary(index).cards;
+}
+
+const study::Memories& RepertoireTrainingPage::memories(std::size_t index) { return summary(index).kept.memories; }
+
 std::array<std::unordered_set<uint64_t>, 2> RepertoireTrainingPage::repertoirePositions() {
     std::array<std::unordered_set<uint64_t>, 2> keys;
     for (std::size_t i = 0; i < app_.repertoires().entries().size(); ++i) {
@@ -249,7 +259,7 @@ std::array<std::unordered_set<uint64_t>, 2> RepertoireTrainingPage::repertoirePo
 // ---------------------------------------------------------------------------
 // The Openings page
 
-void RepertoireTrainingPage::drawCard(std::size_t index) {
+void RepertoireTrainingPage::drawCard(std::size_t index, bool enter) {
     const auto& e        = app_.repertoires().entries()[index];
     const auto& s        = summary(index);
     const auto& c        = s.counts;
@@ -334,7 +344,7 @@ void RepertoireTrainingPage::drawCard(std::size_t index) {
                 ImGui::EndPopup();
             }
             // Enter starts, unless a field or a menu has the keys.
-            const bool keys = keyboard::available();
+            const bool keys = keyboard::available() && enter;
             if (keys && !here && session > 0 && lock.empty()) {
                 const auto owner = ImGui::GetID("##training_start");
                 ImGui::SetKeyOwner(ImGuiKey_Enter, owner);
@@ -388,7 +398,13 @@ void RepertoireTrainingPage::drawCard(std::size_t index) {
 // ---------------------------------------------------------------------------
 // A session
 
-void RepertoireTrainingPage::startTraining(std::size_t index, TrainingRun::Kind kind) {
+void RepertoireTrainingPage::startDrill(std::size_t index, std::vector<study::TrainingCard> cards, std::string label) {
+    if (cards.empty()) return;
+    startTraining(index, TrainingRun::Kind::Drill, std::move(cards), std::move(label));
+}
+
+void RepertoireTrainingPage::startTraining(std::size_t index, TrainingRun::Kind kind,
+                                           std::vector<study::TrainingCard> drill, std::string label) {
     if (!app_.sessionLock().empty() || index >= app_.repertoires().entries().size()) return;
     // The Board taken, the session that holds it closed first, left where it is, its answers kept (#80–#82): the game
     // on the board goes among the recent games (Ctrl+Tab), given back after the session; with the answer, the tree
@@ -406,6 +422,8 @@ void RepertoireTrainingPage::startTraining(std::size_t index, TrainingRun::Kind 
     run->flip        = taken.flip;
     run->tab         = taken.tab;
     run->aside       = taken.aside;
+    run->drill       = std::move(drill);
+    run->drill_label = std::move(label);
     app_.showSessionGame(gameOf(run->start_fen, {}));  // the repertoire's start, until its cards are ready
     app_.setFlip(e.side == chess::Color::BLACK);
     run->started = Clock::now();
@@ -418,6 +436,24 @@ void RepertoireTrainingPage::poll() {
     auto& t          = *training_;
     const auto index = repertoireOf(t.file);
     if (!index) return closeTraining(false);
+    if (t.kind == TrainingRun::Kind::Drill) {
+        // An exercise from the tree (#180): its cards in their order, those of a correspondence game left out.
+        std::vector<std::size_t> order;
+        std::unordered_set<uint64_t> left_out;
+        for (std::size_t i = 0; i < t.drill.size(); ++i) {
+            if (app_.playingOnLichess() && app_.correspondencePly(gameOf(t.start_fen, t.drill[i].line)) >= 0) {
+                left_out.insert(t.drill[i].key);
+                continue;
+            }
+            order.push_back(i);
+        }
+        t.left_out = left_out.size();
+        t.session.emplace(t.drill, std::move(order), t.kept.memories, trainingScheduler());
+        t.started = Clock::now();
+        if (!t.session->current()) return finishTraining(false);
+        askTrainingCard();
+        return;
+    }
     const auto* cards = plannedCards(*index);
     if (!cards) return;
     const auto day    = trainingDay(app_.now());
@@ -593,13 +629,15 @@ void RepertoireTrainingPage::reviewMissed() {
     auto& t = *training_;
     if (!t.session) return;
     std::vector<std::size_t> order;
+    std::unordered_set<uint64_t> once;  // a position an exercise from the tree asked several times, once (#180)
     for (const auto& o : t.session->outcomes())
-        if (o.rating == Rating::Again) order.push_back(o.card);
+        if (o.rating == Rating::Again && once.insert(t.session->cards()[o.card].key).second) order.push_back(o.card);
     if (order.empty()) return;
     std::sort(order.begin(), order.end());  // the walk's order
     auto cards = t.session->cards();
     t.session.emplace(std::move(cards), std::move(order), t.kept.memories, trainingScheduler());
     t.kind    = TrainingRun::Kind::Missed;
+    t.drill_label.clear();
     t.stopped = false;
     t.started = Clock::now();
     askTrainingCard();
@@ -715,7 +753,11 @@ void RepertoireTrainingPage::drawTrainingPage() {
     // Over the board: the repertoire, and where the session is.
     {
         const auto start = ImGui::GetCursorPosX();
-        ImGui::TextDisabled("%s · %s", t.name.c_str(), t.side == chess::Color::WHITE ? TR("White") : TR("Black"));
+        if (t.drill_label.empty())
+            ImGui::TextDisabled("%s · %s", t.name.c_str(), t.side == chess::Color::WHITE ? TR("White") : TR("Black"));
+        else  // an exercise from the tree (#180): what it is
+            ImGui::TextDisabled("%s · %s · %s", t.name.c_str(),
+                                t.side == chess::Color::WHITE ? TR("White") : TR("Black"), t.drill_label.c_str());
         std::string where;
         if (t.session && t.phase != Ask::Preparing && t.phase != Ask::End) {
             where = trf("position {} of {}", t.position, t.session->total());
@@ -862,6 +904,13 @@ void RepertoireTrainingPage::drawTrainingColumn() {
         if (card.comment.empty()) return;
         wrapped(trf("{} “{}”", intro, card.comment));
     };
+    // A move marked important (#180), with the answer: why it comes back sooner.
+    const auto importantNote = [&] {
+        if (!card.important) return;
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "★");
+        ImGui::SameLine(0, px(4));
+        wrapped(TR("An important move: asked for a 95 % chance of remembering it rather than 90 %."), true);
+    };
     switch (t.phase) {
         case Ask::Asking: {
             beginTinted("##training_question", ui::CARD_BD);
@@ -900,6 +949,7 @@ void RepertoireTrainingPage::drawTrainingColumn() {
                                        .c_str());
             ImGui::PopFont();
             comment(TR("Your note in the repertoire:"));
+            importantNote();
             std::string when;
             if (t.retry) {
                 when = TR("Right this time: asked again in this session, then tomorrow.");
@@ -961,9 +1011,12 @@ void RepertoireTrainingPage::drawTrainingColumn() {
             } else {
                 wrapped(t.shown ? trf("Its squares in green.") : trf("Yours: {}, its squares in green.", moves));
                 comment(TR("Your note:"));
+                importantNote();
             }
             if (!t.retry) {
-                wrapped(t.graded.again ? TR("To review in this session, then tomorrow.")
+                // An important position missed comes back the same day once it is right again (#180).
+                wrapped(t.graded.again ? (card.important ? TR("To review in this session, then again later today.")
+                                                         : TR("To review in this session, then tomorrow."))
                                        : trf("Next review {}.", whenText(t.graded.after.card.due - t.graded_at)),
                         true);
             }
@@ -999,12 +1052,20 @@ void RepertoireTrainingPage::drawTrainingColumn() {
     }
     if (!training_ || t.phase == Ask::End) return;
     ImGui::Dummy(ImVec2(0, px(4)));
-    wrapped(t.side == chess::Color::BLACK
-                ? TR("White's moves are played by RookStudio, along the repertoire; where it has several, the most "
-                     "frequent in your databases comes first.")
-                : TR("Black's moves are played by RookStudio, along the repertoire; where it has several, the most "
-                     "frequent in your databases comes first."),
-            true);
+    if (t.kind == TrainingRun::Kind::Drill)  // an exercise from the tree (#180): its lines as the tree shows them
+        wrapped(t.side == chess::Color::BLACK
+                    ? TR("White's moves are played by RookStudio, along the repertoire's tree from the position "
+                         "chosen.")
+                    : TR("Black's moves are played by RookStudio, along the repertoire's tree from the position "
+                         "chosen."),
+                true);
+    else
+        wrapped(t.side == chess::Color::BLACK
+                    ? TR("White's moves are played by RookStudio, along the repertoire; where it has several, the most "
+                         "frequent in your databases comes first.")
+                    : TR("Black's moves are played by RookStudio, along the repertoire; where it has several, the most "
+                         "frequent in your databases comes first."),
+                true);
     if (t.left_out > 0)
         wrapped(
             trn("{} position left out while a correspondence game on Lichess goes through it.",
@@ -1021,23 +1082,32 @@ void RepertoireTrainingPage::drawTrainingEnd() {
     auto& t = *training_;
     if (!t.session) return;
     const auto& outcomes = t.session->outcomes();
+    const bool drill     = t.kind == TrainingRun::Kind::Drill;
     std::size_t first    = 0;
+    // An exercise from the tree asks a position several times (#180): each missed position listed once, each counted
+    // once.
     std::vector<const study::TrainingSession::Outcome*> missed;
+    std::unordered_set<uint64_t> listed;
     for (const auto& o : outcomes) {
-        if (o.rating == Rating::Again)
-            missed.push_back(&o);
-        else
+        if (o.rating != Rating::Again)
             ++first;
+        else if (listed.insert(t.session->cards()[o.card].key).second)
+            missed.push_back(&o);
     }
     const auto day       = trainingDay(app_.now());
     std::size_t tomorrow = 0, tomorrow_all = 0;
+    std::unordered_set<uint64_t> counted;
     for (const auto& o : outcomes) {
-        const auto it = t.session->memories().find(t.session->cards()[o.card].key);
-        if (it != t.session->memories().end() && it->second.card.due <= day.end + study::fsrs::DAY) ++tomorrow;
+        const auto key = t.session->cards()[o.card].key;
+        const auto it  = t.session->memories().find(key);
+        if (it != t.session->memories().end() && it->second.card.due <= day.end + study::fsrs::DAY &&
+            counted.insert(key).second)
+            ++tomorrow;
     }
+    counted.clear();
     for (const auto& card : t.session->cards())
         if (const auto* m = study::memoryOf(t.session->memories(), card);
-            m && m->card.due <= day.end + study::fsrs::DAY)
+            m && m->card.due <= day.end + study::fsrs::DAY && counted.insert(card.key).second)
             ++tomorrow_all;
 
     ui::inlineIcon(ui::Icon::Check, ui::GOOD);
@@ -1046,16 +1116,22 @@ void RepertoireTrainingPage::drawTrainingEnd() {
     const auto took = ui::formatDuration(t.took);
     if (outcomes.empty())
         ImGui::TextUnformatted(t.stopped ? TR("Stopped before the first answer") : TR("Nothing to review now"));
+    else if (drill)
+        ImGui::TextUnformatted(trn("{} question answered in {}", "{} questions answered in {}", outcomes.size(),
+                                   ui::exactCount(outcomes.size()), took)
+                                   .c_str());
     else
         ImGui::TextUnformatted(trn("{} position reviewed in {}", "{} positions reviewed in {}", outcomes.size(),
                                    ui::exactCount(outcomes.size()), took)
                                    .c_str());
     ImGui::PopFont();
     if (t.stopped && t.session->total() > outcomes.size())
-        wrapped(
-            trn("Stopped: {} position waits for the next session.", "Stopped: {} positions wait for the next session.",
-                t.session->total() - outcomes.size(), ui::exactCount(t.session->total() - outcomes.size())),
-            true);
+        wrapped(drill ? trn("Stopped: {} question not asked.", "Stopped: {} questions not asked.",
+                            t.session->total() - outcomes.size(), ui::exactCount(t.session->total() - outcomes.size()))
+                      : trn("Stopped: {} position waits for the next session.",
+                            "Stopped: {} positions wait for the next session.", t.session->total() - outcomes.size(),
+                            ui::exactCount(t.session->total() - outcomes.size())),
+                true);
     if (!outcomes.empty()) {
         ImGui::Dummy(ImVec2(0, px(4)));
         bigCount(first, TR("right at the first try"));

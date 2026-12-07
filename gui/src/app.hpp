@@ -44,7 +44,9 @@
 #include <study/problems.hpp>
 #include <study/query.hpp>
 #include <study/repertoire_make.hpp>
+#include <study/repertoire_tree.hpp>
 #include <study/search.hpp>
+#include <study/training.hpp>
 #include <tour/polyglot.hpp>
 #include "assistant_notes.hpp"
 #include "board_3d.hpp"
@@ -1150,7 +1152,8 @@ class App {
         std::size_t index = 0;
         GameTree lines;
         std::string said;
-        double at = 0;
+        double at  = 0;
+        bool added = false;  // the move added rather than taken out: Train from here offered beside (#180)
     };
     std::optional<StarUndo> star_undo_;  // the last star's change, undone by its toast
     struct CoverageJob {
@@ -1231,6 +1234,68 @@ class App {
     void makeNewRepertoire();  // Enter, "Create it": the way shown's repertoire made and shown on the page
     void undoNewRepertoire();  // Ctrl+Z: the repertoire made taken away, its file deleted
     void repertoireRemoved(std::size_t index);  // the undos that name repertoires by their index, moved or dropped
+    // The chosen repertoire's tabs (#180, mockup M23, board 4): its tree, its coverage, its training.
+    enum class RepertoireTab { Tree, Coverage, Training };
+    RepertoireTab rep_tab_ = RepertoireTab::Tree;
+    int rep_tab_shown_     = -1;  // the tab bar's, to select the one asked for (Ctrl+K, Ctrl+Page Down)
+    void drawRepertoireCoverage(std::size_t index);  // the coverage of the databases' games, its gaps
+    // The repertoire's tree (#180; view_repertoire_tree.cpp, study/repertoire_tree.hpp): its lines as rows, ← → fold
+    // and unfold a branch, ↑ ↓ choose, Enter shows it on the Board, I (or the row's star) marks the user's move
+    // important, written as [%imp] in its PGN (Ctrl+Z takes it back); Train from here beside it: this variation N
+    // times, the whole branch once, its important moves first, started as a session of the repertoire's training.
+    struct RepertoireTree {
+        std::filesystem::path file;  // the repertoire the rows are of
+        uint64_t revision = UINT64_MAX;
+        std::vector<study::RepertoireRow> rows;
+        std::vector<study::RowTraining> training;   // each row's positions due and new
+        std::string training_of;                    // what they were counted for (the revision, the minute)
+        std::set<std::vector<std::string>> folded;  // the rows folded, by their line
+        std::vector<std::string> chosen;            // the row chosen, by its line
+        std::size_t row  = 0;                       // its place among the rows
+        std::size_t from = 0;  // from its move `from` on (a position of the Board's inside it); 0: its start
+        bool scroll      = false;
+        // Train from here: the way (study::DrillWay), a variation's times; the panel has the keys (Enter starts)
+        // rather than the tree.
+        int way         = 0;
+        int times       = 5;
+        bool panel_keys = false;
+        int keys_from = -10;  // the frame a command gave the panel the keys at: the Enter that chose it starts nothing
+        // The last mark, which Ctrl+Z takes back: the repertoire's lines before it.
+        std::optional<std::pair<std::size_t, GameTree>> undo;
+        std::string said;
+        double said_at = -100;
+    };
+    RepertoireTree rep_tree_;
+    // The rows of the repertoire `index`, made again when its lines changed; the row chosen found again among them.
+    const std::vector<study::RepertoireRow>& repertoireRows(std::size_t index);
+    void drawRepertoireTree(std::size_t index, bool panel);  // the Tree tab, Train from here beside it when `panel`
+    void drawTrainFromHere(std::size_t index, bool keys);    // the panel; its keys when `keys`
+    void drawRepertoireTraining(std::size_t index);          // the Training tab: the Train card, Train from here
+    void chooseRepertoireRow(std::size_t row, std::size_t from = 0);
+    // The chosen row's move of the user's marked important, or no longer; said, Ctrl+Z taking it back.
+    void markRepertoireRow(std::size_t index);
+    void undoRepertoireMark();
+    // Train from here's exercise of the chosen row, from its move `from` on; started on the Board.
+    [[nodiscard]] study::Drill repertoireDrill(std::size_t index);
+    void startTrainFromHere(std::size_t index);
+    // The Board's position in a repertoire (#180): the active one's, else the first of another that has it; the
+    // repertoire and the position. None when no repertoire has it, or the Board's game starts elsewhere.
+    [[nodiscard]] std::optional<std::pair<std::size_t, uint64_t>> boardRepertoirePosition();
+    // Ctrl+K "Train the line from here": the Openings page, the repertoire's tree at the Board's position, Train from
+    // here with `way` chosen and the keys (Enter starts). False when no repertoire has the position.
+    bool trainFromBoard(int way);
+    // The same from a position of the repertoire `index` (the Board's, a --focus word's): its tree at the row that
+    // shows it first; Train from here with the keys when `way` is given.
+    bool showRepertoireTreeAt(std::size_t index, uint64_t key, std::optional<int> way);
+    // The Board's last move, when it is the user's in the active repertoire: the position it is played from, its SAN,
+    // whether it is marked important.
+    struct BoardRepertoireMove {
+        std::size_t repertoire = 0;
+        uint64_t from          = 0;
+        std::string san;
+        bool important = false;
+    };
+    [[nodiscard]] std::optional<BoardRepertoireMove> boardRepertoireMove();
     // The Board page's line to a position: from the start (the repertoires' start), none when it starts elsewhere.
     [[nodiscard]] std::optional<std::vector<chess::Move>> boardPath() const;
     // A line of moves from the start (SAN) shown on the board, at its end, the tree beside it.
@@ -3762,6 +3827,7 @@ class App {
     void addNotationCommands(const PaletteAdd& add);
     void addChessCommands(const PaletteAdd& add, const PalettePage& page);
     void addCatalogueCommands(const PaletteAdd& add);  // the catalogue's, and each named opening by its words (#176)
+    void addRepertoireTreeCommands(const PaletteAdd& add);  // the repertoire's tree and Train from here (#180)
     [[nodiscard]] const char* guideSection() const;  // the guide's topic of the page and tab shown
     void toggleGuide();                              // F1
     bool palette_request_ = false;                   // opens on the next frame (Ctrl+K, --focus palette)

@@ -106,3 +106,43 @@ TEST_CASE("repertoires: a move starred at a position its lines reach by another 
     CHECK_FALSE(shelf.toggle(white, moves({"c4", "Nf6", "d4", "e6"}), next({"c4", "Nf6", "d4", "e6"}, "Nf3")));
     CHECK_FALSE(shelf.has(white, moves({"d4", "Nf6", "c4", "e6"}), next({"d4", "Nf6", "c4", "e6"}, "Nf3")));
 }
+
+TEST_CASE("repertoires: one made with its lines, then taken away with its file") {
+    const auto profile = fs::temp_directory_path() / "repertoires-made-profile";
+    fs::remove_all(profile);
+    fs::create_directories(profile);
+    const auto read =
+        study::readPgnGame("[Event \"Proposed\"]\n[Result \"1-0\"]\n\n1. e4 e5 (1... c5 2. c3) 2. Nf3 *\n");
+    REQUIRE(read.tree);
+    {
+        RepertoireShelf shelf(profile);
+        const auto before = shelf.create("Before", chess::Color::BLACK);
+        const auto made   = shelf.create("White · main lines", chess::Color::WHITE, *read.tree);
+        CHECK(shelf.active() == static_cast<int>(made));
+        const auto& e = shelf.entries()[made];
+        CHECK(e.side == chess::Color::WHITE);
+        CHECK(e.lines.main.header("Event") == "Proposed");
+        CHECK(e.lines.main.header("RepertoireSide") == "White");
+        CHECK(shelf.has(made, moves({"e4", "c5"}), next({"e4", "c5"}, "c3")));
+        CHECK(fs::exists(e.file));
+        const auto file = e.file;
+        // Taken away: its file deleted, the active one the first left.
+        CHECK(shelf.remove(made));
+        CHECK_FALSE(fs::exists(file));
+        REQUIRE(shelf.entries().size() == 1);
+        CHECK(shelf.entries()[0].name == "Before");
+        CHECK(shelf.active() == 0);
+        CHECK_FALSE(shelf.remove(5));
+        // A repertoire before the active one taken away: the active one moves up with it.
+        const auto again = shelf.create("Again", chess::Color::WHITE, *read.tree);
+        CHECK(again == 1);
+        CHECK(shelf.remove(before));
+        CHECK(shelf.active() == 0);
+        CHECK(shelf.entries()[0].name == "Again");
+    }
+    RepertoireShelf shelf(profile);
+    REQUIRE(shelf.entries().size() == 1);
+    CHECK(shelf.entries()[0].name == "Again");
+    CHECK(shelf.entries()[0].side == chess::Color::WHITE);
+    CHECK(shelf.has(0, {}, next({}, "e4")));
+}

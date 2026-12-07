@@ -75,6 +75,8 @@ random_mover
 *.pgn
 *.epd
 UHO*
+# The starter repertoires the program embeds (#177)
+!gui/assets/repertoires/*.pgn
 # The study layer's test games, in their subfolders too (a ChessBase database's .cbp is not a project file)
 !study/tests/data/*
 !study/tests/data/**

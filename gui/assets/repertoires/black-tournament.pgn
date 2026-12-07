@@ -1,0 +1,154 @@
+[Event "Black, tournament"]
+[Result "*"]
+[RepertoireSide "Black"]
+
+1. e4 { King's Pawn Game } ( 1. d4 { Queen's Pawn Game } 1... Nf6
+{ Indian Defense } 2. c4 { Indian Defense: Normal Variation } ( 2. Nf3
+{ Indian Defense: Knights Variation } 2... e6 3. c4
+{ Indian Defense: Anti-Nimzo-Indian } ( 3. Bg5
+{ Torre Attack: Classical Defense } 3... c5 4. e3 Be7 5. Nbd2 b6 6. c3 Bb7 ) (
+3. Bf4 { Indian Defense: London System } 3... c5 4. e3 Nc6 5. c3 d5 6. Nbd2
+{ Queen's Pawn Game: London System } 6... Bd6 ) ( 3. g3 b6 4. Bg2 Bb7 5. O-O
+Be7 6. c4 { Queen's Indian Defense: Classical Variation } 6... O-O 7. Nc3
+{ Queen's Indian Defense: Classical Variation, Traditional Variation } 7... Ne4
+) ( 3. e3 { Yusupov-Rubinstein System } 3... b6 4. Bd3 Bb7 5. O-O c5 6. c4
+{ Queen's Indian Defense, with e3 } 6... Be7 ) 3... b6
+{ Queen's Indian Defense } ) ( 2. Bf4
+{ Indian Defense: Accelerated London System } 2... e6 3. e3 c5 4. c3 Nc6 5. Nd2
+d5 6. Ngf3 { Queen's Pawn Game: London System } 6... Bd6 ) ( 2. Bg5
+{ Trompowsky Attack } 2... Ne4 3. Bf4 ( 3. Bh4
+{ Trompowsky Attack: Edge Variation } 3... c5 ) 3... c5 4. f3 Qa5+ 5. c3 Nf6 6.
+d5 Qb6 ) ( 2. Nc3 d5 { Queen's Pawn Game: Chigorin Variation } 3. Bg5
+{ Richter-Veresov Attack } 3... Nbd7 ) 2... e6 3. Nc3 ( 3. Nf3
+{ Indian Defense: Anti-Nimzo-Indian } 3... b6 { Queen's Indian Defense } 4. g3
+{ Queen's Indian Defense: Fianchetto Variation } ( 4. a3
+{ Queen's Indian Defense: Petrosian Variation } 4... Bb7 5. Nc3
+{ Queen's Indian Defense: Kasparov-Petrosian Variation } 5... d5
+{ Queen's Indian Defense: Kasparov-Petrosian Variation, Main Line } 6. cxd5
+Nxd5 { Queen's Indian Defense: Kasparov-Petrosian Variation, Modern Variation }
+7. Qc2
+{ Queen's Indian Defense: Kasparov-Petrosian Variation, Kasparov Attack } ( 7.
+e3 { Queen's Indian Defense: Kasparov-Petrosian Variation, Petrosian Attack }
+7... Be7 8. Bb5+ c6 9. Bd3 O-O ) 7... Nxc3 8. bxc3 Be7 9. e4 O-O 10. Bd3 c5 ) (
+4. e3 { Queen's Indian Defense: Spassky System } 4... Bb7 5. Bd3 d5 6. O-O Bd6
+7. b3 O-O 8. Bb2 Nbd7 ) ( 4. Nc3 { Queen's Indian Defense: Kasparov Variation }
+4... Bb4 5. Bg5 ( 5. e3 Bb7 6. Bd3
+{ Nimzo-Indian Defense: St. Petersburg Variation } 6... O-O 7. O-O d5
+{ Nimzo-Indian Defense: Normal Variation, Schlechter Defense } ) 5... h6 6. Bh4
+Bb7 ) ( 4. Bf4 { Queen's Indian Defense: Miles Variation } 4... Bb7 5. e3 Be7
+6. h3 O-O 7. Nc3 d5 ) 4... Ba6
+{ Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation } 5. b3
+{ Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Quiet Line }
+( 5. Qa4
+{ Queen's Indian Defense: Fianchetto Variation, Nimzowitsch Variation, Nimzowitsch Attack }
+5... c5 6. Bg2 Bb7 ) ( 5. Nbd2 Bb7 6. Bg2 c5 ) ( 5. Qc2 Bb7 6. Bg2 c5 ) 5...
+Bb4+ { Queen's Indian Defense: Fianchetto Variation, Check Variation } 6. Bd2
+Be7
+{ Queen's Indian Defense: Fianchetto Variation, Check Variation, Intermezzo Line }
+7. Bg2 c6 8. Bc3 d5 9. Ne5 Nfd7 10. Nxd7 Nxd7 11. Nd2 O-O ) ( 3. g3
+{ Catalan Opening } 3... d5 4. Bg2 { Catalan Opening: Open Defense } ( 4. Nf3
+Be7 ) 4... Be7 5. Nf3 { Catalan Opening: Closed } 5... O-O 6. O-O dxc4
+{ Catalan Opening: Open Defense, Classical Line } 7. Qc2 ( 7. Ne5 Nc6 ) 7... a6
+8. a4 Bd7 9. Qxc4 Bc6 ) ( 3. Bg5 { Indian Defense: Seirawan Attack } 3... h6 4.
+Bxf6 Qxf6 5. Nc3 Bb4 ) 3... Bb4 { Nimzo-Indian Defense } 4. e3
+{ Nimzo-Indian Defense: Rubinstein System } ( 4. Qc2
+{ Nimzo-Indian Defense: Classical Variation } 4... O-O 5. a3 ( 5. Nf3 d5 6. a3
+Bxc3+ ) ( 5. e4 d5 ) 5... Bxc3+ 6. Qxc3 b6
+{ Nimzo-Indian Defense: Classical Variation, Keres Defense } 7. Bg5 Bb7 8. f3
+h6 9. Bh4 d5 10. e3 Nbd7 11. cxd5 Nxd5 ) ( 4. f3
+{ Nimzo-Indian Defense: Kmoch Variation } 4... d5 5. a3 Be7 6. e4 dxe4 7. fxe4
+e5 8. d5 Bc5 ) ( 4. Nf3 { Nimzo-Indian Defense: Three Knights Variation } 4...
+c5 5. g3 ( 5. e3 O-O 6. Bd3 d5
+{ Nimzo-Indian Defense: Normal Variation, Gligoric System } 7. O-O dxc4 ) 5...
+cxd4 6. Nxd4 O-O 7. Bg2 d5 8. cxd5 Nxd5
+{ Nimzo-Indian Defense: Romanishin Variation, English Hybrid } ) ( 4. a3
+{ Nimzo-Indian Defense: Sämisch Variation } 4... Bxc3+ 5. bxc3 c5 6. f3 ( 6. e3
+Nc6 7. Bd3 O-O 8. Ne2 b6 ) 6... d5 7. cxd5 Nxd5 8. dxc5
+{ Nimzo-Indian Defense: Sämisch Variation, Keres Variation } 8... f5
+{ Nimzo-Indian Defense: Sämisch Variation, Romanovsky Variation } ) ( 4. Bg5
+{ Nimzo-Indian Defense: Leningrad Variation } 4... h6 5. Bh4 c5 6. d5 d6
+{ Nimzo-Indian Defense: Leningrad Variation, Benoni Defense } 7. e3 exd5 8.
+cxd5 Nbd7 ) ( 4. g3 { Nimzo-Indian Defense: Romanishin Variation } 4... O-O 5.
+Bg2 d5 6. Nf3 dxc4 7. O-O Nc6 ) ( 4. Qb3
+{ Nimzo-Indian Defense: Spielmann Variation } 4... c5 5. dxc5 Nc6
+{ Nimzo-Indian Defense: Spielmann Variation, Romanovsky Gambit } 6. Nf3 Ne4 )
+4... O-O { Nimzo-Indian Defense: Normal Variation } 5. Bd3 ( 5. Nf3 d5
+{ Nimzo-Indian Defense: Normal Variation, Ragozin Variation } 6. Bd3 c5
+{ Nimzo-Indian Defense: Normal Variation, Gligoric System } 7. O-O dxc4 ) ( 5.
+Ne2 { Nimzo-Indian Defense: Reshevsky Variation } 5... d5 6. a3 Be7 ) 5... d5
+{ Nimzo-Indian Defense: Normal Variation, Classical Defense } 6. Nf3 c5
+{ Nimzo-Indian Defense: Normal Variation, Gligoric System } 7. O-O dxc4 8. Bxc4
+{ Nimzo-Indian Defense: Normal Variation, Gligoric System, Exchange Variation }
+8... cxd4 9. exd4 b6 10. Bg5 Bb7 11. Re1 Nbd7 12. Rc1 Rc8 ) ( 1. c4
+{ English Opening } 1... Nf6 { English Opening: Anglo-Indian Defense } 2. Nc3
+{ English Opening: Anglo-Indian Defense, Queen's Knight Variation } ( 2. Nf3
+{ English Opening: Anglo-Indian Defense, King's Knight Variation } 2... e6 3.
+g3 ( 3. Nc3 Bb4 { English Opening: Anglo-Indian Defense, Nimzo-English } ) ( 3.
+d4 { Indian Defense: Anti-Nimzo-Indian } 3... b6 { Queen's Indian Defense } )
+3... b6 4. Bg2 Bb7
+{ English Opening: Anglo-Indian Defense, Queen's Indian Formation } 5. O-O Be7
+6. Nc3 O-O ) ( 2. g3 e6 3. Bg2 d5 4. Nf3 Be7
+{ English Opening: Neo-Catalan Declined } 5. O-O
+{ English Opening: Agincourt Defense, Neo-Catalan Declined } 5... O-O ) 2... e6
+{ English Opening: Anglo-Indian Defense, Hedgehog System } 3. e4
+{ English Opening: Mikenas-Carls Variation } ( 3. Nf3 Bb4
+{ English Opening: Anglo-Indian Defense, Nimzo-English } 4. Qc2 ( 4. g3 O-O 5.
+Bg2 d5 ) 4... O-O 5. a3 Bxc3 ) ( 3. d4 Bb4 { Nimzo-Indian Defense } ) ( 3. g3
+d5 4. Bg2 Be7 5. Nf3 O-O ) 3... d5 4. e5 d4 5. exf6 dxc3 6. bxc3 Qxf6 7. d4 c5
+) ( 1. Nf3 { Zukertort Opening } 1... Nf6 2. c4
+{ English Opening: Anglo-Indian Defense, King's Knight Variation } ( 2. d4
+{ Indian Defense: Knights Variation } 2... e6 ) ( 2. g3 b6 3. Bg2 Bb7 4. O-O e6
+5. d3 d5 ) 2... e6 ) 1... e6 { French Defense } 2. d4
+{ French Defense: Normal Variation } ( 2. d3
+{ French Defense: King's Indian Attack } 2... d5 3. Nd2 Nf6 4. Ngf3 c5 5. g3
+Nc6 6. Bg2 Be7 7. O-O O-O 8. Re1 { King's Indian Attack: Sicilian Variation }
+8... b5 ) ( 2. Nf3 { French Defense: Knight Variation } 2... d5 3. Nc3
+{ French Defense: Two Knights Variation } ( 3. exd5 exd5 4. d4
+{ French Defense: Exchange Variation } 4... Nf6 ) ( 3. e5 c5 ) 3... Nf6 4. e5
+Nfd7 5. d4 c5 ) ( 2. f4 { French Defense: La Bourdonnais Variation } 2... d5 3.
+e5 c5 ) ( 2. Qe2 { French Defense: Chigorin Variation } 2... c5 3. Nf3 Nc6 4.
+g3 Be7 ) ( 2. Nc3 { French Defense: Queen's Knight } 2... d5 3. d4
+{ French Defense: Paulsen Variation } 3... Bb4
+{ French Defense: Winawer Variation } ) ( 2. c4
+{ French Defense: Steiner Variation } 2... d5 3. exd5 exd5 4. cxd5 Nf6 ) 2...
+d5 3. Nc3 { French Defense: Paulsen Variation } ( 3. Nd2
+{ French Defense: Tarrasch Variation } 3... dxe4 4. Nxe4 Nd7
+{ French Defense: Rubinstein Variation, Blackburne Defense } 5. Nf3 ( 5. Bd3
+Ngf6 6. Nxf6+ Nxf6 7. Nf3 c5 ) 5... Ngf6 6. Nxf6+ ( 6. Ng3 c5 ) 6... Nxf6 7.
+Bd3 ( 7. c3 { French Defense: Rubinstein Variation, Kasparov Attack } 7... c5 )
+( 7. Bg5 h6 ) 7... c5 8. dxc5 Bxc5 9. O-O O-O 10. Qe2 b6 ) ( 3. e5
+{ French Defense: Advance Variation } 3... c5 4. c3 ( 4. Nf3
+{ French Defense: Advance Variation, Nimzowitsch System } 4... cxd4 5. Bd3
+{ French Defense: Advance Variation, Ruisdonk Gambit } 5... Nc6 ) ( 4. dxc5
+{ French Defense: Advance Variation, Steinitz Variation } 4... Nc6 5. Nf3 Bxc5
+) 4... Nc6 5. Nf3 { French Defense: Advance Variation, Paulsen Attack } 5...
+Qb6 6. a3 { French Defense: Advance Variation, Main Line } ( 6. Bd3
+{ French Defense: Advance Variation, Milner-Barry Gambit } 6... cxd4 7. cxd4
+Bd7 8. O-O
+{ French Defense: Advance Variation, Milner-Barry Gambit, Main Line } 8... Nxd4
+9. Nxd4 Qxd4 10. Nc3 a6 ) ( 6. Be2 cxd4 7. cxd4 Nh6 ) 6... c4 7. Nbd2 Na5 8.
+Be2 Bd7 9. O-O Ne7 ) ( 3. exd5 { French Defense: Exchange Variation } 3... exd5
+4. Nf3 ( 4. Bd3 Nc6 ) ( 4. c4
+{ French Defense: Exchange Variation, Monte Carlo Variation } 4... Nf6 5. Nc3
+Bb4 ) 4... Nf6 5. Bd3 Bd6 6. O-O O-O 7. Bg5 Bg4 8. Nbd2 Nbd7 ) 3... Bb4
+{ French Defense: Winawer Variation } 4. e5
+{ French Defense: Winawer Variation, Advance Variation } ( 4. exd5
+{ French Defense: Winawer Variation, Delayed Exchange Variation } 4... exd5 5.
+Bd3 Nc6 ) ( 4. a3 Bxc3+ 5. bxc3 dxe4 6. Qg4 Nf6 ) ( 4. Bd2
+{ French Defense: Winawer Variation, Fingerslip Variation } 4... dxe4 5. Qg4
+Nf6 ) ( 4. Ne2 { French Defense: Winawer Variation, Alekhine-Maróczy Gambit }
+4... dxe4 5. a3 Be7 ) ( 4. Qg4 Nf6 ) ( 4. Bd3 c5 ) 4... c5 5. a3 ( 5. Bd2
+{ French Defense: Winawer Variation, Bogoljubow Variation } 5... Ne7 6. Nb5
+Bxd2+ 7. Qxd2 O-O ) ( 5. dxc5 Nc6 ) ( 5. Qg4
+{ French Defense: Winawer Variation, Advance Variation, Moscow Variation } 5...
+Ne7 ) 5... Bxc3+ 6. bxc3 Ne7 7. Qg4 ( 7. Nf3
+{ French Defense: Winawer Variation, Positional Variation } 7... Qc7 8. a4 b6 )
+( 7. a4
+{ French Defense: Winawer Variation, Advance Variation, Smyslov Variation }
+7... Nbc6 8. Nf3 { French Defense: Winawer Variation, Positional Variation }
+8... Bd7 ) ( 7. h4
+{ French Defense: Winawer Variation, Advance Variation, with h4 } 7... Nbc6 )
+7... Qc7 { French Defense: Winawer Variation, Poisoned Pawn Variation } 8. Qxg7
+Rg8 9. Qxh7 cxd4 10. Ne2
+{ French Defense: Winawer Variation, Poisoned Pawn Variation, Main Line } 10...
+Nbc6 11. f4 dxc3 12. Qd3 d4 13. Ng3 Bd7 14. Be2 O-O-O *

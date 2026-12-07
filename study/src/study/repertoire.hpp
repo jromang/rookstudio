@@ -84,6 +84,9 @@ class Repertoire {
     std::unordered_map<uint64_t, RepertoirePosition> positions_;
 };
 
+// A chess.hpp move as the fast board takes it (ScanBoard::encode): a castling goes from the king to its rook in both.
+[[nodiscard]] CodedMove codedMove(chess::Move move);
+
 // Adds `move`, played from the position after `path` (moves from the start of `lines`), to the repertoire's lines:
 // where they reach that position already, by any move order, else as a variation where `path` leaves them, with the
 // rest of `path`. False, and the lines unchanged, when a move is not legal.

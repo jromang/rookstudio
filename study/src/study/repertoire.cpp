@@ -27,8 +27,22 @@ bool legal(const chess::Board& board, chess::Move move) {
     return std::find(list.begin(), list.end(), move) != list.end();
 }
 
-// A chess.hpp move as the fast board takes it: a castling goes from the king to its rook in both.
-CodedMove coded(chess::Move m) {
+// The legal move of `board` that a code of the same position names, in SAN; empty when none.
+std::string sanOf(const chess::Board& board, const ScanBoard& scan, int code) {
+    const auto wanted = scan.decode(code);
+    chess::Movelist list;
+    chess::movegen::legalmoves(list, board);
+    for (const auto& m : list) {
+        const auto c = codedMove(m);
+        if (c.from == wanted.from && c.to == wanted.to && c.promotion == wanted.promotion)
+            return chess::uci::moveToSan(board, m);
+    }
+    return {};
+}
+
+}  // namespace
+
+CodedMove codedMove(chess::Move m) {
     CodedMove c;
     c.from = static_cast<uint8_t>(m.from().index());
     c.to   = static_cast<uint8_t>(m.to().index());
@@ -40,21 +54,6 @@ CodedMove coded(chess::Move m) {
         c.promotion = static_cast<uint8_t>(static_cast<int>(m.promotionType()));
     return c;
 }
-
-// The legal move of `board` that a code of the same position names, in SAN; empty when none.
-std::string sanOf(const chess::Board& board, const ScanBoard& scan, int code) {
-    const auto wanted = scan.decode(code);
-    chess::Movelist list;
-    chess::movegen::legalmoves(list, board);
-    for (const auto& m : list) {
-        const auto c = coded(m);
-        if (c.from == wanted.from && c.to == wanted.to && c.promotion == wanted.promotion)
-            return chess::uci::moveToSan(board, m);
-    }
-    return {};
-}
-
-}  // namespace
 
 Repertoire::Repertoire(const GameTree& lines, chess::Color side, bool chess960) : side_(side), chess960_(chess960) {
     // Every line from the start, the game's and each variation's: a variation's moves before its own are its
@@ -88,7 +87,7 @@ Repertoire::Repertoire(const GameTree& lines, chess::Color side, bool chess960) 
             if (ply == game.moves.size()) break;
             const auto move = game.moves[ply].move;
             if (move == chess::Move(chess::Move::NULL_MOVE) || !legal(board, move)) break;
-            const auto c   = coded(move);
+            const auto c   = codedMove(move);
             const int code = scan.encode(c);
             via            = chess::uci::moveToSan(board, move);
             board.makeMove<false>(move);

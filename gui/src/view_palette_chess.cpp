@@ -269,6 +269,23 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         go();
         openings_part_ = OpeningsPart::Repertoires;
     });
+    // A new repertoire (#177): the sheet, or one of its ways at once.
+    add(TR("New repertoire…"), where(Page::Openings), [this, go = page(Page::Openings)] {
+        go();
+        openNewRepertoire();
+    });
+    add(TR("New repertoire: proposed from my databases"), where(Page::Openings), [this, go = page(Page::Openings)] {
+        go();
+        openNewRepertoire(0);
+    });
+    add(TR("New repertoire: read from my games"), where(Page::Openings), [this, go = page(Page::Openings)] {
+        go();
+        openNewRepertoire(1);
+    });
+    add(TR("New repertoire: a starter one"), where(Page::Openings), [this, go = page(Page::Openings)] {
+        go();
+        openNewRepertoire(2);
+    });
     // The theory studies (#77): their part of the Openings page, a PGN added, what they say at the board's position.
     add(TR("Openings: theory studies"), where(Page::Openings), [this, go = page(Page::Openings)] {
         go();

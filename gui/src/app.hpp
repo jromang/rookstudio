@@ -43,6 +43,7 @@
 #include <study/opening_catalogue.hpp>
 #include <study/problems.hpp>
 #include <study/query.hpp>
+#include <study/repertoire_make.hpp>
 #include <study/search.hpp>
 #include <tour/polyglot.hpp>
 #include "assistant_notes.hpp"
@@ -1167,9 +1168,69 @@ class App {
     int coverage_database_ = -1;   // the database whose tree could not be read, by the shelf's index; -1: not known
     int coverage_depth_ = 0;  // 0 the ends of the lines, 1 move 10, 2 move 15
     std::set<std::filesystem::path> coverage_left_;  // the databases the coverage is not measured on (folders)
-    bool rep_naming_    = false;
     std::array<char, 64> rep_name_{};
     int rep_side_ = 0;  // the new repertoire's colour: 0 White, 1 Black
+    // A new repertoire (#177, mockup M23, board 3; view_new_repertoire.cpp, study/repertoire_make.hpp): a sheet in the
+    // Openings page's place, four ways: proposed from the databases (a side, a style, a depth, the trees and Lichess's
+    // masters when the account is linked), read from the user's games (their databases, Settings › Your names), a
+    // starter one (six, embedded), or empty. Enter makes it, Escape goes back, Ctrl+Z on the page undoes it.
+    struct NewRepertoire {
+        bool open = false;
+        int way   = 0;  // 0 proposed, 1 read from the user's games, 2 a starter one, 3 empty
+        std::array<char, 64> name{};
+        std::string name_of;  // the name proposed for what the sheet shows: replaced while the user has not typed one
+        bool focus_name = false;
+        int opened      = 0;  // the frame it was opened at: the Enter that chose it in Ctrl+K makes nothing
+        // Proposed.
+        int side = 0, style = 2, from = 0;  // White; RepertoireStyle::Main; the style's choice of first moves
+        int last_move = 8, least_games = 200;
+        bool masters = false;  // Lichess's masters too
+        std::string asked;     // what the proposal shown or being made is for
+        std::optional<study::Proposal> proposal;
+        std::string masters_said;  // why the masters' games were left out of some positions
+        // Read from the user's games.
+        int own_side = 1, own_last_move = 8, own_least = 5;
+        std::set<std::filesystem::path> own_left;  // the databases not read (folders)
+        std::string own_counted_of, own_counting;  // what the counts are of, and what is being counted
+        std::vector<std::pair<std::size_t, study::OwnGames>> own_counts;  // by the shelf's index
+        std::string own_asked;
+        std::optional<study::OwnRepertoire> own;
+        // A starter one.
+        int starter = 0;
+        // Made: the file of the repertoire made, Ctrl+Z on the page takes it away; what was said.
+        std::filesystem::path made;
+        std::string said;
+        double said_at = -100;
+    };
+    NewRepertoire new_rep_;
+    // The Lichess masters' moves asked for proposals this session, by position (FEN); `paused` once Lichess refused one
+    // (a pause asked, no answer): the rest of that proposal goes without them.
+    struct MastersCache {
+        std::mutex mutex;
+        std::map<std::string, std::vector<study::ExtraMove>> moves;
+    };
+    std::shared_ptr<MastersCache> masters_cache_ = std::make_shared<MastersCache>();
+    struct ProposalProgress {
+        std::atomic<uint64_t> asked{0};
+        std::atomic<uint64_t> masters_asked{0};
+        std::atomic<bool> masters_failed{false};
+        lichess::Failure masters_error;  // the task's, read once it ended
+    };
+    Job<study::Proposal, ProposalProgress> rep_proposal_job_{jobs_};
+    Job<study::OwnRepertoire, study::JobProgress> rep_own_job_{jobs_};
+    Job<std::vector<std::pair<std::size_t, study::OwnGames>>> rep_own_count_job_{jobs_};
+    void openNewRepertoire(int way = -1);  // the sheet, on the Openings page; a way chosen (-1: as it was)
+    void drawNewRepertoire();
+    void drawNewProposed(bool wide);
+    void drawNewOwn(bool wide);
+    void drawNewStarter();
+    void drawNewEmpty();
+    // Its name, proposed until the user types one, and the button that makes it (Enter in the field too).
+    void drawNewName(const std::string& proposed, const char* button, bool can, bool& make);
+    void pollNewRepertoire();  // each frame the sheet is shown: its jobs, started again when what they are for changed
+    void makeNewRepertoire();  // Enter, "Create it": the way shown's repertoire made and shown on the page
+    void undoNewRepertoire();  // Ctrl+Z: the repertoire made taken away, its file deleted
+    void repertoireRemoved(std::size_t index);  // the undos that name repertoires by their index, moved or dropped
     // The Board page's line to a position: from the start (the repertoires' start), none when it starts elsewhere.
     [[nodiscard]] std::optional<std::vector<chess::Move>> boardPath() const;
     // A line of moves from the start (SAN) shown on the board, at its end, the tree beside it.

@@ -74,7 +74,9 @@ void RepertoireShelf::setActive(int index) {
     tour::replaceFile(dir_ / "active", entries_[static_cast<std::size_t>(index)].name);
 }
 
-std::size_t RepertoireShelf::create(const std::string& wanted, chess::Color side) {
+std::size_t RepertoireShelf::create(const std::string& wanted, chess::Color side) { return create(wanted, side, {}); }
+
+std::size_t RepertoireShelf::create(const std::string& wanted, chess::Color side, GameTree lines) {
     auto base = wanted.empty() ? std::string(side == chess::Color::WHITE ? "White" : "Black") : wanted;
     for (auto& c : base)
         if (c == '/' || c == '\\' || c == ':') c = '_';
@@ -83,12 +85,17 @@ std::size_t RepertoireShelf::create(const std::string& wanted, chess::Color side
          std::any_of(entries_.begin(), entries_.end(), [&](const RepertoireFile& e) { return e.name == name; }); ++n)
         name = base + " (" + std::to_string(n) + ")";
     RepertoireFile entry;
-    entry.name               = name;
-    entry.file               = dir_ / (name + ".pgn");
-    entry.side               = side;
-    entry.lines.main.headers = {{"Event", "Repertoire"},
-                                {"RepertoireSide", side == chess::Color::WHITE ? "White" : "Black"}};
-    entry.lines.main.result  = "*";
+    entry.name  = name;
+    entry.file  = dir_ / (name + ".pgn");
+    entry.side  = side;
+    entry.lines = std::move(lines);
+    // Its tags: the repertoire's side, an event when it has none.
+    auto& headers = entry.lines.main.headers;
+    std::erase_if(headers, [](const auto& h) { return h.first == "RepertoireSide" || h.first == "Result"; });
+    if (std::none_of(headers.begin(), headers.end(), [](const auto& h) { return h.first == "Event"; }))
+        headers.insert(headers.begin(), {"Event", "Repertoire"});
+    headers.emplace_back("RepertoireSide", side == chess::Color::WHITE ? "White" : "Black");
+    entry.lines.main.result = "*";
     std::error_code ec;
     fs::create_directories(dir_, ec);
     entries_.push_back(std::move(entry));
@@ -96,6 +103,24 @@ std::size_t RepertoireShelf::create(const std::string& wanted, chess::Color side
     save(entries_.size() - 1);
     setActive(static_cast<int>(entries_.size()) - 1);
     return entries_.size() - 1;
+}
+
+bool RepertoireShelf::remove(std::size_t index) {
+    if (index >= entries_.size()) return false;
+    std::error_code ec;
+    fs::remove(entries_[index].file, ec);
+    if (ec && fs::exists(entries_[index].file)) return false;
+    entries_.erase(entries_.begin() + static_cast<std::ptrdiff_t>(index));
+    maps_.erase(maps_.begin() + static_cast<std::ptrdiff_t>(index));
+    if (active_ == static_cast<int>(index))
+        active_ = -1;
+    else if (active_ > static_cast<int>(index))
+        --active_;
+    if (active_ < 0 && !entries_.empty())
+        setActive(0);
+    else if (active_ < 0)
+        fs::remove(dir_ / "active", ec);
+    return true;
 }
 
 std::size_t RepertoireShelf::activeOrNew(chess::Color side) {

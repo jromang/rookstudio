@@ -41,6 +41,12 @@ class RepertoireShelf {
     void setActive(int index);
     // A new repertoire of `side`, named `name` (made unique), active: its index. Throws std::runtime_error.
     std::size_t create(const std::string& name, chess::Color side);
+    // The same with `lines` (#177: proposed, read from the user's games, a starter one), its tags set to the
+    // repertoire's: its index.
+    std::size_t create(const std::string& name, chess::Color side, GameTree lines);
+    // Out of the shelf, its file deleted (#177: a new repertoire undone): the repertoires after it come one place up;
+    // the active one stays, or none is when it was this one (the first then, if any). False when the file stays.
+    bool remove(std::size_t index);
     // The active repertoire, made when there is none: "White" or "Black" for `side`.
     std::size_t activeOrNew(chess::Color side);
 

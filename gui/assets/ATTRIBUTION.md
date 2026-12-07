@@ -177,6 +177,12 @@ project (`public/piece/celtic/`, `public/piece/fantasy/`), under the **MIT licen
 
 The move sounds are made by the program as it runs (`gui/src/sound.cpp`): no sound file is shipped.
 
+## Starter repertoires (`repertoires/*.pgn`)
+
+Written for RookStudio from the lines of Lichess's chess-openings (https://github.com/lichess-org/chess-openings,
+CC0-1.0), whose names they carry as comments, with the moves a repertoire needs after them; under the program's
+license.
+
 ## Fonts (fetched at build time and embedded)
 
 - **Inter** 4.1 by Rasmus Andersson (https://rsms.me/inter/), the text and titles (Regular, SemiBold, and Italic

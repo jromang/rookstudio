@@ -13,6 +13,7 @@
 
 #include "app.hpp"
 #include "i18n.hpp"
+#include "keyboard.hpp"
 #include "repairs.hpp"
 #include "repertoire_training_page.hpp"
 #include "ui.hpp"
@@ -61,41 +62,40 @@ void App::drawOpeningsPage() {
         drawCataloguePart();  // the named openings (#176)
         return;
     }
+    // A new repertoire (#177): a sheet in the page's place, Escape back.
+    if (new_rep_.open) {
+        drawNewRepertoire();
+        return;
+    }
     // At the right, as wide as its label in the language of the interface.
-    const char* new_label = TR("New repertoire");
+    const char* new_label = TR("New repertoire…");
     const auto& style     = ImGui::GetStyle();
     const float new_w     = style.FramePadding.x * 2 + ImGui::GetFrameHeight() * 0.42f + style.ItemInnerSpacing.x +
                             ImGui::CalcTextSize(new_label).x;
     ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(20), ImGui::GetContentRegionMax().x - new_w));
-    if (ui::iconButton("rep_new", ui::Icon::Plus, new_label)) {
-        rep_naming_ = true;
-        rep_name_.fill(0);
-    }
+    if (ui::iconButton("rep_new", ui::Icon::Plus, new_label)) openNewRepertoire();
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("Proposed from your databases, read from your games, a starter one or empty "
+                                   "(Ctrl+K: New repertoire…)"));
     ImGui::TextDisabled("%s", TR("Your lines, each repertoire a PGN the Board page edits like a game. The star of the "
                                  "Board page's Tree tab adds a move to the active one."));
-    if (rep_naming_) {
-        ImGui::SetNextItemWidth(px(260));
-        if (!ImGui::IsAnyItemActive()) ImGui::SetKeyboardFocusHere();
-        const bool done = ImGui::InputTextWithHint("##rep_name", TR("Its name"), rep_name_.data(), rep_name_.size(),
-                                                   ImGuiInputTextFlags_EnterReturnsTrue);
-        ImGui::SameLine();
-        ImGui::SetNextItemWidth(px(110));
-        const char* sides[] = {TR("White"), TR("Black")};
-        ImGui::Combo("##rep_side", &rep_side_, sides, 2);
-        ImGui::SameLine();
-        if (done || ImGui::Button(TR("Make"))) {
-            r.create(rep_name_.data(), rep_side_ == 1 ? chess::Color::BLACK : chess::Color::WHITE);
-            rep_naming_ = false;
-            coverage_of_.clear();
+    // The repertoire just made (#177), Ctrl+Z takes it away.
+    if (!new_rep_.made.empty()) {
+        if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_Z)) undoNewRepertoire();
+        if (!new_rep_.made.empty()) {
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", new_rep_.said.c_str());
+            ImGui::SameLine();
+            if (ImGui::SmallButton(TR("Undo"))) undoNewRepertoire();
         }
-        ImGui::SameLine();
-        if (ImGui::Button(TR("Cancel"))) rep_naming_ = false;
+    } else if (!new_rep_.said.empty() && ImGui::GetTime() - new_rep_.said_at < 6) {
+        ImGui::TextDisabled("%s", new_rep_.said.c_str());
     }
     ImGui::Dummy(ImVec2(0, px(6)));
     if (r.entries().empty()) {
         ui::beginCard("rep_empty");
         ImGui::TextUnformatted(TR("No repertoire yet."));
-        ImGui::TextDisabled("%s", TR("A star in the Board page's Tree tab starts one; or make one here."));
+        ImGui::TextDisabled("%s", TR("A star in the Board page's Tree tab starts one; or make one here: proposed from "
+                                     "your databases, read from your games, or a starter one."));
         ui::endCard();
         return;
     }

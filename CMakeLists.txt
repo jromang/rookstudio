@@ -870,12 +870,29 @@ if(FCG_BUILD_GUI)
         COMMENT "Embedding the engine catalogue"
         VERBATIM)
 
+    # The starter repertoires (gui/assets/repertoires, #177): six PGN files written from Lichess's named openings
+    # (CC0), embedded.
+    set(FCG_STARTER_CPPS)
+    foreach(starter IN ITEMS white-beginner white-club white-tournament black-beginner black-club black-tournament)
+        string(REPLACE "-" "_" symbol "starter_${starter}")
+        set(file ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/repertoires/${starter}.pgn)
+        set(cpp ${CMAKE_CURRENT_BINARY_DIR}/generated/${symbol}.cpp)
+        add_custom_command(
+            OUTPUT ${cpp}
+            COMMAND ${CMAKE_COMMAND} -DIN=${file} -DOUT=${cpp} -DSYMBOL=${symbol}
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+            DEPENDS ${file} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+            COMMENT "Embedding ${symbol}"
+            VERBATIM)
+        list(APPEND FCG_STARTER_CPPS ${cpp})
+    endforeach()
+
     file(GLOB FCG_GUI_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/*.cpp)
     list(REMOVE_ITEM FCG_GUI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/main.cpp)
 
     # Everything except main(), so the unit tests can link it too.
     add_library(fcg_lib STATIC ${FCG_GUI_SOURCES} ${FCG_BOARD3D_SOURCES} ${FCG_ASSET_CPP} ${FCG_FONT_CPPS}
-                ${FCG_BOARD3D_CPPS} ${FCG_PO_CPP} ${FCG_DOC_CPP} ${FCG_ENGINES_CPP}
+                ${FCG_BOARD3D_CPPS} ${FCG_PO_CPP} ${FCG_DOC_CPP} ${FCG_ENGINES_CPP} ${FCG_STARTER_CPPS}
                 ${qrcodegen_SOURCE_DIR}/cpp/qrcodegen.cpp)
     target_compile_features(fcg_lib PUBLIC cxx_std_20)
     target_include_directories(fcg_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/gui/src)

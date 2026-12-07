@@ -276,6 +276,7 @@ struct BoardPage {
     std::string trails_key;
     Analyser threat;         // the opponent's best move were it to move again (X), on an engine of its own
     bool threat_on = false;
+    bool overlay_bar = false;  // the overlays' bar over the board, open (Alt+O, #194)
     bool new_game  = true;   // another game came: the engine gets ucinewgame
 
     std::optional<PgnSource> pgn;          // the games of a file or a paste

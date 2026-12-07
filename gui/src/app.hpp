@@ -2775,6 +2775,12 @@ class App {
     void setBoardLayoutShare(bool split, float value);
     void setBoardLayout(views::BoardLayout layout);
     void drawLayoutPopup();
+    // The study Board's overlays (#194): their bar over the board (Alt+O), and their marks on its decor; off during an
+    // online game (fair play).
+    [[nodiscard]] bool overlaysLocked() const;
+    void drawOverlayBar();
+    void boardOverlays(const chess::Board& board, BoardDecor& decor, const std::vector<AnalysisLine>& lines,
+                       bool fresh);
     views::BoardLayout board_layout_shown_ = views::BoardLayout::Tabs;
     bool board_layout_narrowed_            = false;
     // The sounds of a game (#193): where the Board page's game is heard (a game against an engine, on Lichess, a

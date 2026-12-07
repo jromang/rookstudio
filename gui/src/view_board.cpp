@@ -26,6 +26,7 @@
 #include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_notes.hpp"
+#include "board_overlays.hpp"
 #include "board_text.hpp"
 #include "board_tournament.hpp"
 #include "collections_page.hpp"
@@ -913,6 +914,127 @@ void App::boardSlide(const chess::Board& board, BoardDecor& decor) {
     decor.slide = BoardDecor::Slide{b.slide->first, b.slide->second, t};
 }
 
+bool App::overlaysLocked() const { return liveGameOn() != nullptr || aidsLocked() || onlineShown(); }
+
+void App::drawOverlayBar() {
+    auto& b = board_;
+    if (keyboard::shortcut(ImGuiMod_Alt | ImGuiKey_O)) b.overlay_bar = !b.overlay_bar;
+    if (!b.overlay_bar) return;
+    const char* names[] = {TR("Attacked"),     TR("Undefended"), TR("Control"), TR("Mobility"),
+                           TR("Weak squares"), TR("Pawns"),      TR("Path"),    TR("Picked piece")};
+    const char* tips[]  = {
+        TR("The pieces an opponent attacks: orange when defended, red when en prise (undefended, or attacked by a "
+           "piece worth less)."),
+        TR("The pieces nothing of theirs defends, attacked or not: a grey disc in their corner."),
+        TR("Each square in the colour of the side that holds it, stronger the more it holds it: blue for White, "
+           "orange for Black."),
+        TR("How many moves each piece has, in its corner."),
+        TR("The holes: the squares in front of each camp that none of its pawns can defend any more."),
+        TR("Isolated, doubled and passed pawns."),
+        TR("The squares the piece under the mouse stood on in the game, from where it started."),
+        TR("A piece picked up: each square it may go to tinted by the analysis running, green good, yellow "
+           "playable, red bad."),
+    };
+    const bool locked  = overlaysLocked();
+    const bool verdict = !locked && !engine_game_ && !sessionGuideTopic();
+    unsigned on        = view().overlays;
+    const bool keys    = keyboard::plain() && !locked;
+    for (int i = 0; i < overlays::LAYERS; ++i) {
+        const unsigned bit = 1u << i;
+        if (i > 0) ImGui::SameLine(0, px(4));
+        const bool enabled = !locked && (bit != overlays::Verdict || verdict);
+        const bool lit     = (on & bit) && enabled;
+        ImGui::BeginDisabled(!enabled);
+        if (lit) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+        const auto label = fmt::format("{} {}##overlay{}", i + 1, names[i], i);
+        const bool key   = keys && enabled && ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_1 + i), false);
+        if (ImGui::SmallButton(label.c_str()) || key) on ^= bit;
+        if (lit) ImGui::PopStyleColor();
+        ImGui::EndDisabled();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", locked     ? TR("Off while one of your games is played online (fair play).")
+                                    : !enabled ? TR("Off during a game against an engine or an exercise.")
+                                               : tips[i]);
+    }
+    if (on != view().overlays) {
+        auto v     = view();
+        v.overlays = on;
+        replaceView(v);
+    }
+}
+
+void App::boardOverlays(const chess::Board& board, BoardDecor& decor, const std::vector<AnalysisLine>& lines,
+                        bool fresh) {
+    auto& b           = board_;
+    const unsigned on = view().overlays;
+    if (on == 0 || overlaysLocked()) return;
+    using namespace overlays;
+    if (on & Control) {
+        const auto held = overlays::control(board);
+        for (int i = 0; i < 64; ++i) {
+            const int n = held[static_cast<std::size_t>(i)];
+            if (n == 0) continue;
+            const int alpha = 30 + 22 * std::min(std::abs(n), 4);
+            decor.under.push_back(
+                {chess::Square(i), n > 0 ? IM_COL32(47, 111, 222, alpha) : IM_COL32(217, 119, 6, alpha)});
+        }
+    }
+    if (on & Weak) {
+        for (const auto c : {chess::Color::WHITE, chess::Color::BLACK})
+            for (const auto sq : overlays::weak(board, c)) decor.under.push_back({sq, IM_COL32(124, 58, 237, 70)});
+    }
+    if (on & Pawns) {
+        for (const auto& p : overlays::pawns(board)) {
+            const ImU32 colour = p.kind == PawnKind::Passed    ? IM_COL32(22, 163, 74, 95)
+                                 : p.kind == PawnKind::Doubled ? IM_COL32(217, 119, 6, 95)
+                                                               : IM_COL32(15, 118, 110, 95);
+            decor.under.push_back({p.square, colour});
+        }
+    }
+    if (on & Attacked) {
+        for (const auto& a : overlays::attacked(board))
+            decor.under.push_back({a.square, a.hanging ? IM_COL32(220, 38, 38, 120) : IM_COL32(245, 158, 11, 110)});
+    }
+    if (on & Loose) {
+        for (const auto sq : overlays::loose(board)) decor.dots.push_back({sq, IM_COL32(107, 114, 128, 255)});
+    }
+    if (on & Mobility) {
+        const auto moves = overlays::mobility(board);
+        for (int i = 0; i < 64; ++i)
+            if (moves[static_cast<std::size_t>(i)] >= 0)
+                decor.counts.emplace_back(chess::Square(i), moves[static_cast<std::size_t>(i)]);
+    }
+    // The path of the piece under the mouse through the game, to the move shown.
+    if ((on & Path) && board_hover_ && board.at(*board_hover_) != chess::Piece::NONE) {
+        std::vector<chess::Move> moves;
+        for (int i = 0; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
+            moves.push_back(b.game.moves[static_cast<std::size_t>(i)].move);
+        const auto squares = overlays::path(boardAt(b.game, b.chess960, 0), moves, *board_hover_);
+        for (std::size_t i = 1; i < squares.size(); ++i)
+            decor.arrows.push_back(
+                {chess::Move::make<chess::Move::NORMAL>(squares[i - 1], squares[i]), IM_COL32(245, 158, 11, 150)});
+    }
+    // The piece picked up: where it may go, judged by the analysis running (its lines' first moves).
+    if ((on & Verdict) && b.selected && fresh && !engine_game_ && !sessionGuideTopic() && !lines.empty() &&
+        lines.front().score) {
+        const auto cp = [](const fastchess::Score& s) -> int64_t {
+            if (s.type == fastchess::ScoreType::MATE) return s.value > 0 ? 100000 - s.value : -100000 - s.value;
+            return s.value;
+        };
+        const int64_t best = cp(*lines.front().score);
+        for (const auto& l : lines) {
+            if (!l.score || l.pv.empty()) continue;
+            const auto moves = legalPrefix(board, {l.pv.front()}, 1);
+            if (moves.empty() || moves.front().from() != *b.selected) continue;
+            const auto v     = verdictOf(static_cast<int>(std::clamp<int64_t>(best - cp(*l.score), 0, 100000)));
+            const ImU32 tint = v == MoveVerdict::Good       ? IM_COL32(22, 163, 74, 120)
+                               : v == MoveVerdict::Playable ? IM_COL32(202, 138, 4, 120)
+                                                            : IM_COL32(220, 38, 38, 120);
+            decor.under.push_back({displayedTarget(moves.front()), tint});
+        }
+    }
+}
+
 appearance::SoundPlace App::boardSoundPlace() const {
     if (engine_game_) return appearance::SoundPlace::Engine;
     if (online_game_ || botShown() || tvOnBoard()) return appearance::SoundPlace::Lichess;
@@ -1262,7 +1384,8 @@ void App::drawBoardPage() {
     }
     board_layout_shown_ = layout;
     const float under   = ImGui::GetTextLineHeightWithSpacing() * 2 + ImGui::GetFrameHeightWithSpacing() * 2 +
-                          (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f);
+                          (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f) +
+                          (chessBoard() && b.overlay_bar ? ImGui::GetFrameHeightWithSpacing() : 0.0f);
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
@@ -2052,6 +2175,11 @@ void App::drawBoardColumn(float size) {
         decor.frame = ui::ACCENT;
     }
     const chess::Board& shown = line_board ? *line_board : board;
+
+    if (chessBoard()) {
+        drawOverlayBar();
+        if (!line_board) boardOverlays(board, decor, lines, fresh);
+    }
 
     const bool strips = boardStrips() && !line_board;
     std::vector<std::optional<int64_t>> clocks;

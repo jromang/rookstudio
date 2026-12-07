@@ -156,6 +156,7 @@ nlohmann::json toJson(const std::vector<View>& views) {
         if (v.board_layout != BoardLayout::Default) out.back()["board_layout"] = std::string(idOf(v.board_layout));
         if (v.board_split != 0.5f) out.back()["board_split"] = v.board_split;
         if (v.board_side != 0.0f) out.back()["board_side"] = v.board_side;
+        if (v.overlays != 0) out.back()["overlays"] = v.overlays;
     }
     return out;
 }
@@ -180,6 +181,8 @@ std::optional<std::vector<View>> fromJson(const nlohmann::json& json) {
             v.board_layout = layoutOf(it->get<std::string>());
         if (const auto it = j.find("board_split"); it != j.end() && it->is_number()) v.board_split = it->get<float>();
         if (const auto it = j.find("board_side"); it != j.end() && it->is_number()) v.board_side = it->get<float>();
+        if (const auto it = j.find("overlays"); it != j.end() && it->is_number_unsigned())
+            v.overlays = it->get<unsigned>() & 0xFFu;
         tidy(v);
         out.push_back(std::move(v));
         if (static_cast<int>(out.size()) == MAX_VIEWS) break;

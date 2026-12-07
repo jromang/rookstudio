@@ -85,7 +85,9 @@ TEST_CASE("views: the study Board's layout and its shares, kept per view (#191)"
     views[1].board_split  = 0.3f;
     views[1].board_side   = 0.45f;
     views[2].board_layout = BoardLayout::Side;
+    views[2].overlays     = 0b101;  // the overlays on (#194)
     json                  = toJson(views);
+    CHECK(json[2]["overlays"] == 5);
     CHECK(json[1]["board_layout"] == "middle");
     const auto back = fromJson(json);
     REQUIRE(back);

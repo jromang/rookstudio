@@ -11,6 +11,7 @@
 
 #include "analysis_projects_page.hpp"
 #include "app.hpp"
+#include "board_overlays.hpp"
 #include "board_text.hpp"
 #include "board_tournament.hpp"
 #include "i18n.hpp"
@@ -585,6 +586,26 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
                 setBoardLayout(l);
                 page_ = Page::Board;
             });
+        }
+        // The overlays (#194): their bar, and each, as their buttons allow them.
+        add(board_.overlay_bar ? TR("Hide the overlays' bar") : TR("Show the overlays' bar"), TR("Board"), [this] {
+            board_.overlay_bar = !board_.overlay_bar;
+            page_              = Page::Board;
+        });
+        if (!overlaysLocked()) {
+            const char* names[] = {TR("Attacked"),     TR("Undefended"), TR("Control"), TR("Mobility"),
+                                   TR("Weak squares"), TR("Pawns"),      TR("Path"),    TR("Picked piece")};
+            for (int i = 0; i < overlays::LAYERS; ++i) {
+                const unsigned bit = 1u << i;
+                if (bit == overlays::Verdict && (engine_game_ || sessionGuideTopic())) continue;
+                const bool on = view().overlays & bit;
+                add(on ? trf("Overlay off: {}", names[i]) : trf("Overlay: {}", names[i]), TR("Board"), [this, bit] {
+                    auto v = view();
+                    v.overlays ^= bit;
+                    replaceView(v);
+                    page_ = Page::Board;
+                });
+            }
         }
     }
     if (live_slot_ >= 0 && live_slot_ < static_cast<int>(slot_views_.size()) &&

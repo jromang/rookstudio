@@ -121,6 +121,11 @@ struct BoardDecor {
         float t = 1.0f;
     };
     std::optional<Slide> slide;
+    // The overlays (#194): squares tinted under the pieces (`tints` are over the last move's), a small disc in a
+    // square's lower right corner, a number in its upper left.
+    std::vector<BoardTint> under;
+    std::vector<BoardTint> dots;
+    std::vector<std::pair<chess::Square, int>> counts;
 };
 
 // The room the letters and figures take around a board `size` wide, when they are outside it.

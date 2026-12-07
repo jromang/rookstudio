@@ -72,6 +72,7 @@ struct View {
     BoardLayout board_layout           = BoardLayout::Default;
     float board_split                  = 0.5f;
     float board_side                   = 0.0f;
+    unsigned overlays                  = 0;  // the study Board's overlays on (overlays::Layer bits, #194)
     bool operator==(const View&) const = default;
 
     [[nodiscard]] bool holds(PageId page) const;

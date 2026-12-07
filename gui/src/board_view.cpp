@@ -262,6 +262,8 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
 
             dl->AddRectFilled(p0, p1, light ? colours.light : colours.dark);
             drawGrain(dl, p0, sq, square.index(), light, colours.texture);
+            for (const auto& tint : decor.under)
+                if (tint.square == square) dl->AddRectFilled(p0, p1, tint.colour);
             if ((from && *from == square) || (to && *to == square)) {
                 dl->AddRectFilled(p0, p1, colours.highlight);
                 if (decor.last_move_frame > 0) {
@@ -311,6 +313,22 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
                 ImVec2 uv0, uv1;
                 atlas.uv(piece, uv0, uv1);
                 dl->AddImage(atlas.texture(sq * ImGui::GetIO().DisplayFramebufferScale.x), p0, p1, uv0, uv1);
+            }
+            // The overlays' marks on the piece (#194): a disc in its lower right corner, a number in its upper left.
+            for (const auto& dot : decor.dots) {
+                if (dot.square != square) continue;
+                const float r = sq * 0.09f;
+                dl->AddCircleFilled(ImVec2(p1.x - r * 1.6f, p1.y - r * 1.6f), r, dot.colour, 16);
+                dl->AddCircle(ImVec2(p1.x - r * 1.6f, p1.y - r * 1.6f), r, IM_COL32(255, 255, 255, 200), 16, 1.0f);
+            }
+            for (const auto& [at, n] : decor.counts) {
+                if (at != square) continue;
+                const auto text = std::to_string(n);
+                const float fs  = std::max(9.0f, sq * 0.22f);
+                const ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.0f, text.c_str());
+                const ImVec2 c0(p0.x + 2.0f, p0.y + 2.0f);
+                dl->AddRectFilled(c0, ImVec2(c0.x + ts.x + 4.0f, c0.y + ts.y), IM_COL32(20, 24, 32, 190), 3.0f);
+                dl->AddText(font, fs, ImVec2(c0.x + 2.0f, c0.y), IM_COL32(245, 247, 250, 255), text.c_str());
             }
             // Where the piece picked up may go: a dot, a ring around a piece it would take.
             if (std::find(decor.targets.begin(), decor.targets.end(), square) != decor.targets.end()) {

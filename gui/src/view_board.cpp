@@ -33,6 +33,7 @@
 #include "collections_page.hpp"
 #include "console.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "notation_view.hpp"
 #include "piece_letters.hpp"
@@ -183,6 +184,12 @@ void App::saveBoardSettings() { (void)writeJson(storage_.root() / "board.json", 
 
 bool App::boardKey() {
     if (board_key_taken_) return false;
+    // In the Chess space, the key given to the analysis (#226): Alt+A at first.
+    if (chessBoard()) {
+        if (ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId) || !keys::pressed("analyse")) return false;
+        board_key_taken_ = true;
+        return true;
+    }
     const auto& io = ImGui::GetIO();
     // A, or Alt+A in the Chess space, where A begins a move.
     if (io.WantTextInput || io.KeyCtrl || io.KeySuper || io.KeyAlt != chessBoard()) return false;
@@ -919,7 +926,7 @@ bool App::overlaysLocked() const { return liveGameOn() != nullptr || aidsLocked(
 
 void App::drawOverlayBar() {
     auto& b = board_;
-    if (keyboard::shortcut(ImGuiMod_Alt | ImGuiKey_O)) b.overlay_bar = !b.overlay_bar;
+    if (keys::pressed("overlays")) b.overlay_bar = !b.overlay_bar;
     if (!b.overlay_bar) return;
     const char* names[] = {TR("Attacked"),     TR("Undefended"), TR("Control"), TR("Mobility"),
                            TR("Weak squares"), TR("Pawns"),      TR("Path"),    TR("Picked piece")};
@@ -1174,8 +1181,10 @@ void App::drawBoardPage() {
         const char* review  = b.reviewing() ? TR("Stop the game's analysis") : TR("Analyse the game");
         // Their keys: G and A, under Alt in the Chess space, where letters begin typed moves (g3, a4).
         const bool alt          = chessBoard();
-        const char* review_key  = alt ? "Alt+G" : "G";
-        const char* analyse_key = alt ? "Alt+A" : "A";
+        const std::string review_keys  = alt ? keys::name("review") : "G";  // your keys in the Chess space (#226)
+        const std::string analyse_keys = alt ? keys::name("analyse") : "A";
+        const char* review_key         = review_keys.c_str();
+        const char* analyse_key        = analyse_keys.c_str();
         float width             = 0;
         for (const char* label : {open, paste, edit, play, review, analyse})
             width += ImGui::CalcTextSize(label).x + px(44);
@@ -1291,7 +1300,7 @@ void App::drawBoardPage() {
         }
         const int before = b.ply;
         b.ply            = stepPly(navKeys(b.flip, !chessBoard()), b.ply, total);
-        if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_F)) b.flip = !b.flip;
+        if (chessBoard() && keys::pressedAnywhere("flip")) b.flip = !b.flip;
         if (b.ply != before) b.preview.reset();
         if (ImGui::IsKeyPressed(ImGuiKey_Escape)) {
             if (b.preview)
@@ -1306,21 +1315,24 @@ void App::drawBoardPage() {
             if (const int to = judgedPly(ImGui::GetIO().KeyShift ? -1 : 1); to >= 0) showBoardLine(-1, to);
         }
         if (ImGui::IsKeyChordPressed(keyboard::PASTE)) pasteOnBoard();
-        if (ImGui::IsKeyChordPressed(keyboard::SAVE)) boardSave();
-        if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_S)) boardSaveMenu(true);
+        if (keys::pressedAnywhere("save")) boardSave();
+        if (chessBoard() && keys::pressedAnywhere("save_copy")) boardSaveMenu(true);
         // The position's diagram into the clipboard, from anywhere on the page (#93).
-        if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_C)) copyDiagram();
+        if (chessBoard() && keys::pressedAnywhere("copy_diagram")) copyDiagram();
         if (chessBoard()) boardEditKeys();
     }
     if (keys && boardKey()) setBoardAnalysis(!b.analysing);
     // The letters are the Engines space's keys; the Chess space's under Alt, its letters beginning moves.
     const bool letter_keys = !ImGui::GetIO().KeyCtrl && ImGui::GetIO().KeyAlt == chessBoard();
-    if (keys && !b.editor && ImGui::IsKeyPressed(ImGuiKey_X, false) && letter_keys) setBoardThreat(!b.threat_on);
+    // In the Chess space, the keys given to the threat and the game's analysis (#226).
+    const auto letter = [&](ImGuiKey key, const char* id) {
+        return chessBoard() ? keys::pressed(id) : ImGui::IsKeyPressed(key, false) && letter_keys;
+    };
+    if (keys && !b.editor && letter(ImGuiKey_X, "threat")) setBoardThreat(!b.threat_on);
     // Space: the game replayed by itself, or stopped (#196); the keyboard's navigation keeps it on a focused button.
-    if (keys && chessBoard() && keyboard::plain() && !ImGui::GetIO().NavVisible &&
-        ImGui::IsKeyPressed(ImGuiKey_Space, false))
+    if (keys && chessBoard() && keyboard::available() && !ImGui::GetIO().NavVisible && keys::pressed("replay"))
         setReplay(!b.replaying);
-    if (keys && !b.editor && ImGui::IsKeyPressed(ImGuiKey_G, false) && letter_keys) {
+    if (keys && !b.editor && letter(ImGuiKey_G, "review")) {
         if (b.reviewing())
             cancelGameReview();
         else

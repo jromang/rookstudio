@@ -15,6 +15,7 @@
 #include "board_text.hpp"
 #include "board_tournament.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "layout.hpp"
 #include "machines.hpp"
@@ -811,7 +812,7 @@ void App::drawPalette() {
 
     // Ctrl+K, but not while a text field has the keys, nor over another popup or dialog: opening this one would close
     // it.
-    const bool ctrl_k = ImGui::IsKeyChordPressed(keyboard::PALETTE);
+    const bool ctrl_k = keys::pressedAnywhere("palette");
     if (ctrl_k && keyboard::available()) {
         palette_query_.clear();
         palette_request_ = true;
@@ -879,8 +880,18 @@ void App::drawPalette() {
         if (ImGui::IsKeyPressed(ImGuiKey_PageUp)) palette_selected_ -= 10, moved = true;
     }
     palette_selected_ = std::clamp(palette_selected_, 0, std::max(0, matches - 1));
-    if (matches > 0 && keyboard::enterPressed())
+    // Alt+Enter: a key for the command chosen (#226), on Settings > Keys.
+    if (matches > 0 && ImGui::GetIO().KeyAlt && keyboard::enterPressed()) {
+        const auto& e = entries[static_cast<std::size_t>(order[static_cast<std::size_t>(palette_selected_)])];
+        if (!e.fallback) {
+            keys_capture_   = KeyCapture{{}, true, e.label, e.where, {}, {}};
+            scroll_to_keys_ = true;
+            page_           = Page::Settings;
+            close           = true;
+        }
+    } else if (matches > 0 && keyboard::enterPressed()) {
         chosen = entries[static_cast<std::size_t>(order[static_cast<std::size_t>(palette_selected_)])].run;
+    }
 
     ImGui::Spacing();
     if (matches == 0) {
@@ -908,8 +919,13 @@ void App::drawPalette() {
                 // The name on the left, where it belongs on the right; a long name stops before it.
                 const ImVec2 min = ImGui::GetItemRectMin(), max = ImGui::GetItemRectMax();
                 const float pad   = ImGui::GetStyle().FramePadding.x * 0.5f;
-                const float where = e.where.empty() ? 0.0f : ImGui::CalcTextSize(e.where.c_str()).x;
-                if (where > 0) dl->AddText(ImVec2(max.x - pad - where, min.y), muted, e.where.c_str());
+                // The key you gave it (#226), before where it belongs.
+                std::string right = e.where;
+                for (const auto& k : keys::current().palette)
+                    if (k.label == e.label && k.where == e.where)
+                        right = keyboard::name(k.chord) + (right.empty() ? "" : "  ·  " + right);
+                const float where = right.empty() ? 0.0f : ImGui::CalcTextSize(right.c_str()).x;
+                if (where > 0) dl->AddText(ImVec2(max.x - pad - where, min.y), muted, right.c_str());
                 const ImVec4 clip(min.x, min.y, max.x - pad - where - (where > 0 ? gap : 0.0f), max.y);
                 dl->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(min.x + pad, min.y), text, e.label.c_str(),
                             nullptr, 0.0f, &clip);

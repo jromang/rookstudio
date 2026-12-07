@@ -25,6 +25,7 @@
 #include "board_text.hpp"
 #include "console.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "notation_view.hpp"
 #include "portable.hpp"
@@ -457,8 +458,8 @@ void App::drawBoardStrip() {
         return ImGui::CalcTextSize(s, nullptr, true).x + style.FramePadding.x * 2;
     };
     const float gap    = px(10);
-    const float keys_w = px(4) + ImGui::CalcTextSize("Ctrl+Tab").x + px(4) +
-                         ImGui::CalcTextSize(keyboard::name(keyboard::SAVE).c_str()).x;
+    const float keys_w =
+        px(4) + ImGui::CalcTextSize("Ctrl+Tab").x + px(4) + ImGui::CalcTextSize(keys::name("save").c_str()).x;
     const float bare  = button(layout) + gap + button(recent) + gap +
                         (status.empty() ? 0 : ImGui::CalcTextSize(status.c_str()).x + gap) + button(save);
     const float right = ImGui::GetContentRegionMax().x;
@@ -501,7 +502,7 @@ void App::drawBoardStrip() {
                       : TR("Into a database, its PGN file or another: a menu · Ctrl+S"));
     if (show_keys) {
         ImGui::SameLine(0, px(4));
-        ImGui::TextDisabled("%s", keyboard::name(keyboard::SAVE).c_str());
+        ImGui::TextDisabled("%s", keys::name("save").c_str());
     }
     if (ImGui::IsPopupOpen("##layout_popup")) ImGui::SetNextWindowPos(layout_under, ImGuiCond_Appearing, ImVec2(1, 0));
     drawLayoutPopup();

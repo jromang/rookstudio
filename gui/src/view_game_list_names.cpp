@@ -12,6 +12,7 @@
 
 #include "app.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
@@ -99,7 +100,7 @@ void App::drawNameTab(std::size_t index) {
 
     // The filter, the count.
     ImGui::SetNextItemWidth(px(260));
-    if (ImGui::IsKeyChordPressed(keyboard::FILTER)) ImGui::SetKeyboardFocusHere();
+    if (keys::pressedAnywhere("list_filter")) ImGui::SetKeyboardFocusHere();
     ImGui::InputTextWithHint("##names_filter", TR("Filter the names"), db_name_filter_.data(), db_name_filter_.size());
     const std::string filter = study::foldText(db_name_filter_.data());
     std::vector<std::size_t> rows;

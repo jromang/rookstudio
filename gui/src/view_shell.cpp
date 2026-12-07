@@ -22,6 +22,7 @@
 #include "gl.hpp"
 #include "home.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "logo.hpp"
 #include "memory.hpp"
@@ -188,9 +189,9 @@ void App::drawShell() {
     ImGui::PopStyleVar(2);
 
     // Ctrl+1 to Ctrl+3: the views. The view follows the page a command or a notice showed.
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_1)) switchView(0);
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_2)) switchView(1);
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_3)) switchView(2);
+    if (keys::pressedAnywhere("view1")) switchView(0);
+    if (keys::pressedAnywhere("view2")) switchView(1);
+    if (keys::pressedAnywhere("view3")) switchView(2);
     followPage();
     // A page shown anew: ImGui's keyboard cursor, shown by the arrows of the page before, is hidden, so that Enter
     // or Space press no button of that page or of the rail in place of the new page's own keys.
@@ -201,8 +202,8 @@ void App::drawShell() {
     if (chessBoard()) {
         drawRecentGames();  // Ctrl+Tab, on any of its pages
         if (keyboard::available()) {
-            if (ImGui::IsKeyChordPressed(keyboard::OPEN_PGN)) openBoardPgnDialog();
-            if (ImGui::IsKeyChordPressed(keyboard::NEW_GAME)) newBoardGame();
+            if (keys::pressedAnywhere("open_pgn")) openBoardPgnDialog();
+            if (keys::pressedAnywhere("new_game")) newBoardGame();
         }
     }
 
@@ -888,6 +889,12 @@ void App::drawSettings() {
     bool changed      = false;
     const float label = px(220);
 
+    // Every setting back to its default (#226), what changes shown first: the Chess space's.
+    if (chessBoard()) {
+        drawDefaultsCard(DefaultsScope::All);
+        ImGui::Spacing();
+    }
+
     // The view's settings first: with the study's Board, the assistant's (M5, board 5).
     if (chessBoard()) {
         drawAssistantSettings(label);
@@ -1028,6 +1035,9 @@ void App::drawSettings() {
 
     // The boards' colours, the pieces, the move sounds.
     section(board, [&] { drawAppearanceSettings(label); });
+
+    // Your keys (#226): the Chess space's Settings (the Engines space's do not change).
+    if (chessBoard()) section(true, [&] { drawKeysSettings(label); });
 
     // The names the user plays under: their games, whose mistakes become exercises (#81).
     section(v.holds(views::PageId::Training) || v.holds(views::PageId::Databases), [&] {

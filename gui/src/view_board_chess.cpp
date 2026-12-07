@@ -25,6 +25,7 @@
 #include "board_text.hpp"
 #include "clean_labels.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "notation_view.hpp"
 #include "piece_letters.hpp"
@@ -334,9 +335,9 @@ void App::boardEditKeys() {
         keyboard::enterPressed())
         boardComment(io.KeyShift);
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) boardUndo(false);
-    if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_C)) commentBoardMove();  // M5, board 3
-    if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_Q)) whyNotHere();        // #94
-    if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_K)) boardToggleCritical();  // #161
+    if (chessBoard() && keys::pressedAnywhere("comment")) commentBoardMove();      // M5, board 3
+    if (chessBoard() && keys::pressedAnywhere("why_not")) whyNotHere();            // #94
+    if (chessBoard() && keys::pressedAnywhere("critical")) boardToggleCritical();  // #161
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Y) ||
         ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z))
         boardUndo(true);
@@ -374,14 +375,14 @@ void App::boardEditKeys() {
     if (plain && !tree_chosen && ImGui::IsKeyPressed(ImGuiKey_UpArrow)) {
         if (const auto out = leaveVariation(b.tree, b.line, b.ply)) showBoardLine(out->first, out->second);
     }
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_G)) {
+    if (keys::pressedAnywhere("go_to_move")) {
         b.go_open    = true;
         b.find_open  = false;
         b.find_focus = true;
         b.go_text.fill(0);
         b.go_error.clear();
     }
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_F)) {
+    if (keys::pressedAnywhere("find")) {
         b.find_open  = true;
         b.go_open    = false;
         b.find_focus = true;

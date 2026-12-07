@@ -177,6 +177,10 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
                                    "set chosen above, or letters, those of another language than the interface's to "
                                    "read a book written in it. The PGN keeps the English letters."));
     ImGui::EndGroup();
+    // The section back to its defaults (#226).
+    ImGui::Spacing();
+    ui::label("", label);
+    drawDefaultsCard(DefaultsScope::Appearance);
     return changed;
 }
 

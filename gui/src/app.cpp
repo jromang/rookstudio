@@ -83,6 +83,7 @@ App::App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions o
     recognizeProfiles(setup_, profiles_);
     i18n::setLanguage(i18n::resolve(setup_.language));
     loadAppearance();
+    loadKeys();  // your keys (#226)
     // The views and the one shown last, on its first page; a profile of the spaces read as two views, and kept so
     // (M6, board 4).
     if (auto kept = views::fromJson(storage_.viewsJson())) {
@@ -492,8 +493,11 @@ void App::frame() {
         else if (w == "appearance") {  // its section of Settings
             page_                 = Page::Settings;
             scroll_to_appearance_ = true;
-        }
-        else if (w == "machines" || w == "machines-test" || w == "machines-files") {
+        } else if (w == "keys" || w == "keys-capture") {  // Settings > Keys (#226); a key being captured for Flip
+            page_           = Page::Settings;
+            scroll_to_keys_ = true;
+            if (w == "keys-capture") keys_capture_ = KeyCapture{"flip", false, {}, {}, {}, {}};
+        } else if (w == "machines" || w == "machines-test" || w == "machines-files") {
             // The first machine's card in Settings; tested, or the setup's books and tablebases compared with its.
             page_               = Page::Settings;
             scroll_to_machines_ = true;
@@ -659,6 +663,8 @@ void App::frame() {
     drawRatingImport();
     drawPgnPlayers();
     drawPalette();
+    runPaletteKeys();  // the keys given to commands of Ctrl+K (#226)
+    drawKeyToast();
 
     // The window title tells how the run is going, also when the window is in the background.
     {

@@ -33,6 +33,7 @@
 #include "dossier.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "machines.hpp"
 #include "ui.hpp"
@@ -699,7 +700,7 @@ void App::drawDatabases() {
         const char* find    = TR("Find databases…");
         float width         = px(36);
         for (const char* label : {make, import, sources, add, find}) width += ImGui::CalcTextSize(label).x + px(44);
-        width += ImGui::CalcTextSize(keyboard::name(keyboard::IMPORT).c_str()).x + px(8);
+        width += ImGui::CalcTextSize(keys::name("import").c_str()).x + px(8);
         ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(20), ImGui::GetContentRegionMax().x - width));
         if (ui::iconButton("db_new", ui::Icon::Plus, make)) {
             db_naming_ = true;
@@ -707,12 +708,11 @@ void App::drawDatabases() {
         }
         ImGui::SameLine();
         ImGui::BeginDisabled(s.import() != nullptr);
-        if (ui::iconButton("db_import", ui::Icon::Folder, import) ||
-            (!s.import() && ImGui::IsKeyChordPressed(keyboard::IMPORT)))
+        if (ui::iconButton("db_import", ui::Icon::Folder, import) || (!s.import() && keys::pressedAnywhere("import")))
             openGamesImport(gameFiles());
         ImGui::EndDisabled();
         ImGui::SameLine(0, px(4));
-        ImGui::TextDisabled("%s", keyboard::name(keyboard::IMPORT).c_str());
+        ImGui::TextDisabled("%s", keys::name("import").c_str());
         ImGui::SameLine();
         // The sources of games (#70, mockup M10): each with what it brings, its terms, the database it goes into.
         if (ui::iconButton("db_sources", ui::Icon::Globe, sources) || std::exchange(db_sources_open_, false))
@@ -992,13 +992,13 @@ void App::drawDatabases() {
     // Ctrl+F as its hint says, the search of the database chosen: no text field having the keys, nor the guide's
     // panel (its own search).
     if (ui::iconButton("db_search_here", ui::Icon::Search, TR("Search")) ||
-        (facts.error.empty() && !guide_.focused() && keyboard::shortcut(keyboard::SEARCH))) {
+        (facts.error.empty() && !guide_.focused() && keys::pressed("db_search"))) {
         db_list_        = true;
         db_row_         = 0;
         db_search_open_ = true;
     }
     ImGui::SameLine(0, px(4));
-    ImGui::TextDisabled("%s", keyboard::name(keyboard::SEARCH).c_str());
+    ImGui::TextDisabled("%s", keys::name("db_search").c_str());
     ImGui::EndDisabled();
     if (linked) {
         // A PGN file read without a copy (one given by the file manager, #227): its games copied into a database of
@@ -1283,19 +1283,19 @@ void App::drawGameList() {
 
     // The quick filter.
     ImGui::SetNextItemWidth(std::min(px(460), ImGui::GetContentRegionAvail().x));
-    if (ImGui::IsKeyChordPressed(keyboard::FILTER)) ImGui::SetKeyboardFocusHere();
+    if (keys::pressedAnywhere("list_filter")) ImGui::SetKeyboardFocusHere();
     ImGui::InputTextWithHint("##db_filter", TR("Quick filter: players, event, year, ECO, result"), db_filter_.data(),
                              db_filter_.size());
     // The list's keys work while the quick filter is typed, not while another field is (the search panel's).
     const bool list_keys = !ImGui::GetIO().WantTextInput || ImGui::IsItemActive();
     ImGui::SameLine(0, px(4));
-    ImGui::TextDisabled("%s", keyboard::name(keyboard::FILTER).c_str());
+    ImGui::TextDisabled("%s", keys::name("list_filter").c_str());
     ImGui::SameLine();
     if (ui::iconButton("db_search", ui::Icon::Search, db_search_open_ ? TR("Close the search") : TR("Search")) ||
-        (!guide_.focused() && ImGui::IsKeyChordPressed(keyboard::SEARCH)))
+        (!guide_.focused() && keys::pressedAnywhere("db_search")))
         db_search_open_ = !db_search_open_;
     ImGui::SameLine(0, px(4));
-    ImGui::TextDisabled("%s", keyboard::name(keyboard::SEARCH).c_str());
+    ImGui::TextDisabled("%s", keys::name("db_search").c_str());
     // The report on what the list shows (#165): its filter's games, else the whole database.
     ImGui::SameLine();
     if (ui::iconButton("db_report", ui::Icon::Chart, db_filter_[0] ? TR("Report on this filter") : TR("Report")))

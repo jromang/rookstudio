@@ -73,6 +73,7 @@
 #include "home.hpp"
 #include "https.hpp"
 #include "jobs.hpp"
+#include "key_bindings.hpp"
 #include "layout.hpp"
 #include "lichess_account.hpp"
 #include "lichess_board.hpp"
@@ -2775,6 +2776,46 @@ class App {
     void setBoardLayoutShare(bool split, float value);
     void setBoardLayout(views::BoardLayout layout);
     void drawLayoutPopup();
+    // Your keys (#226, view_keys.cpp): keys.json read and written, the keys given to commands of Ctrl+K run, a line at
+    // the bottom of the window for what a key could not do, Settings > Keys; every setting or a section's back to its
+    // default with what changes shown first, and yours given back once after.
+    void loadKeys();
+    void saveKeys();
+    void keyToast(std::string text);
+    void runPaletteKeys();
+    void drawKeyToast();
+    void drawKeysSettings(float label);
+    struct KeyCapture {
+        std::string id;  // a command's
+        bool palette = false;
+        std::string label, where;              // a command of Ctrl+K's
+        std::optional<ImGuiKeyChord> pending;  // pressed, waiting for its conflict to be settled
+        std::string said;                      // why the key pressed cannot be taken
+    };
+    std::optional<KeyCapture> keys_capture_;
+    std::array<char, 64> keys_search_{};
+    std::array<char, 96> keys_pick_{};
+    bool keys_pick_open_ = false;
+    bool scroll_to_keys_ = false;
+    std::string keys_said_;
+    std::string key_toast_;
+    double key_toast_time_ = 0;
+    enum class DefaultsScope { Appearance, Keys, All };
+    struct SettingChange {
+        std::string what, from, to;
+    };
+    [[nodiscard]] std::vector<SettingChange> defaultChanges(DefaultsScope scope) const;
+    void resetToDefaults(DefaultsScope scope);
+    void undoDefaults();
+    void drawDefaultsCard(DefaultsScope scope);
+    struct DefaultsUndo {
+        appearance::Settings appearance;
+        keys::Bindings keys;
+        MatchSetup setup;
+        BoardSettings board;
+    };
+    std::optional<DefaultsUndo> defaults_undo_;
+    std::optional<DefaultsScope> defaults_open_;
     // A game replayed by itself and the display of a list (#196, view_board_replay.cpp).
     struct Display {
         std::vector<std::size_t> rows;  // the list's rows replayed, in their order

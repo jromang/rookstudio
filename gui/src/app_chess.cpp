@@ -646,6 +646,8 @@ class App::ModulesContext final : public AppContext {
 
     // The Syzygy tables of the disk, and their download.
     std::string diskTablesPaths() override { return app_.endgameTablesPaths(); }
+    std::vector<QueueEntry> gameQueueEntries() override { return app_.gameQueueEntries(); }
+    void drawGameQueue(const std::string& id) override { app_.drawGameQueue(id); }
     std::string tablesSetting() const override { return app_.setup_.tb_paths; }
     int diskTablesPieces() override { return app_.diskTablesPieces(); }
     bool diskTablesLocked() const override { return app_.diskTablesLocked(); }

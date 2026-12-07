@@ -44,6 +44,7 @@
 #include <chess.hpp>
 
 #include "board_session.hpp"
+#include "game_queue.hpp"
 #include "syzygy_download.hpp"
 
 namespace fcg {
@@ -675,6 +676,11 @@ class OfflineScores {
 class ProjectsHost {
    public:
     virtual ~ProjectsHost() = default;
+
+    // The queues of games (#199, view_game_queue.cpp): listed beside the projects, one drawn in the page's middle.
+    using QueueEntry                                                 = GameQueueEntry;
+    [[nodiscard]] virtual std::vector<QueueEntry> gameQueueEntries() = 0;
+    virtual void drawGameQueue(const std::string& id)                = 0;
 
     [[nodiscard]] virtual std::string diskTablesPaths()                    = 0;
     [[nodiscard]] virtual int diskTablesPieces()                           = 0;

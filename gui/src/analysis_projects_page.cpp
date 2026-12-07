@@ -387,8 +387,9 @@ void AnalysisProjectsPage::draw() {
         for (const auto& p : projects_->projects())
             if (any ? p.running : p.id == chosen_) projects_->setRunning(p.id, !any);
     }
-    const auto all = projects_->projects();
-    if (all.empty()) {
+    const auto all    = projects_->projects();
+    const auto queues = app_.gameQueueEntries();  // the queues of games (#199)
+    if (all.empty() && queues.empty()) {
         ImGui::Dummy(ImVec2(0, px(8)));
         ui::emptyState(
             TR("No project yet. A project lets your engines dig into a position for hours or days, and keeps "
@@ -402,8 +403,9 @@ void AnalysisProjectsPage::draw() {
         }
         return;
     }
-    if (std::none_of(all.begin(), all.end(), [&](const AnalysisProject& p) { return p.id == chosen_; }))
-        chosen_ = all.front().id;
+    if (std::none_of(all.begin(), all.end(), [&](const AnalysisProject& p) { return p.id == chosen_; }) &&
+        std::none_of(queues.begin(), queues.end(), [&](const auto& q) { return q.id == chosen_; }))
+        chosen_ = all.empty() ? queues.front().id : all.front().id;
 
     const float list_w  = px(250);
     const float queue_w = px(300);
@@ -419,7 +421,14 @@ void AnalysisProjectsPage::draw() {
         const ui::Child middle("##project", ImVec2(wide ? avail - list_w - ImGui::GetStyle().ItemSpacing.x : 0, 0));
         drawProject(p);
     }
+    for (const auto& q : queues) {
+        if (q.id != chosen_) continue;
+        const ui::Child middle("##queue", ImVec2(wide ? avail - list_w - ImGui::GetStyle().ItemSpacing.x : 0, 0));
+        app_.drawGameQueue(q.id);
+    }
 }
+
+void AnalysisProjectsPage::show(const std::string& id) { chosen_ = id; }
 
 void AnalysisProjectsPage::drawList() {
     ImGui::TextUnformatted(TR("Projects"));
@@ -443,6 +452,19 @@ void AnalysisProjectsPage::drawList() {
         dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2)), ImGui::GetColorU32(ImGuiCol_Text), p.name.c_str());
         dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2) + ImGui::GetTextLineHeightWithSpacing()),
                     ImGui::GetColorU32(ImGuiCol_TextDisabled), sub.c_str());
+    }
+    // The queues of games (#199), each a project of games.
+    for (const auto& q : app_.gameQueueEntries()) {
+        const ui::Id id(q.id.c_str());
+        const bool chosen = q.id == chosen_;
+        const float h     = ImGui::GetTextLineHeightWithSpacing() * 2 + px(6);
+        const auto p0     = ImGui::GetCursorScreenPos();
+        if (ImGui::Selectable("##queue", chosen, ImGuiSelectableFlags_None, ImVec2(0, h)) && !chosen) chosen_ = q.id;
+        auto* dl = ImGui::GetWindowDrawList();
+        dl->AddCircleFilled(ImVec2(p0.x + px(8), p0.y + px(10)), px(4), q.running ? ui::ACCENT : ui::MUTED);
+        dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2)), ImGui::GetColorU32(ImGuiCol_Text), q.name.c_str());
+        dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2) + ImGui::GetTextLineHeightWithSpacing()),
+                    ImGui::GetColorU32(ImGuiCol_TextDisabled), q.sub.c_str());
     }
     ImGui::Separator();
     if (const auto* store = projects_->store()) {

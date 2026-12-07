@@ -99,6 +99,8 @@ class FakeApp final : public AnalysisProjectsContext {
     int diskTablesPieces() override { return 0; }
     bool diskTablesLocked() const override { return false; }
     std::vector<std::string> gamesInProgress() const override { return in_progress; }
+    std::vector<QueueEntry> gameQueueEntries() override { return {}; }
+    void drawGameQueue(const std::string&) override {}
     // context::ExerciseFiles, context::FairPlay, context::Palette
     void chooseExerciseFile(std::function<void(const std::string&)>) override {}
     void saveExerciseFile(const std::string& name, const char*, std::string text) override {

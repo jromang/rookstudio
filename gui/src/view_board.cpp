@@ -462,6 +462,7 @@ void App::pollBoard() {
     auto& b = board_;
     pollGameReview();
     pollGameDifficulty();
+    pollGameQueues();  // the queues of games (#199)
     // The analysis follows the board while the page is shown, and waits meanwhile.
     // A question of the repertoire's training hides the engines: they wait for the answer (#76).
     const bool shown    = b.analysing && page_ == Page::Board && !b.editor && !trainingHidesAids();

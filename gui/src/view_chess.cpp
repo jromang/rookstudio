@@ -23,6 +23,7 @@
 #include "lichess_bot_page.hpp"
 #include "training_page.hpp"
 #include "ui.hpp"
+#include "widgets.hpp"
 
 namespace fcg {
 
@@ -279,8 +280,11 @@ void App::drawChessHome() {
     const bool bot            = bot_->running();     // the Lichess bot online, its game (#85)
     const bool engine_offered = !services_.empty();  // an engine of the user's serving lichess.org (#96)
     const bool projects       = analysis_projects_->running();  // an analysis project running (#200)
+    bool queues               = false;                          // a queue of games running (#199)
+    if (game_queues_)
+        for (const auto& e : gameQueueEntries()) queues = queues || e.running;
     if (b.reviewing() || b.analysing || importing || !assistant.empty() || training || online || bot ||
-        engine_offered || projects) {
+        engine_offered || projects || queues) {
         ImGui::Dummy(ImVec2(0, px(6)));
         ui::beginCard("chess_running");
         ImGui::TextUnformatted(TR("In progress"));
@@ -289,6 +293,18 @@ void App::drawChessHome() {
         if (engine_offered) drawLichessEngineRunning(true);
         if (training) training_->drawHome();
         if (projects) analysis_projects_->drawHome();
+        if (queues)
+            for (const auto& e : gameQueueEntries()) {
+                if (!e.running) continue;
+                ImGui::TextUnformatted(trf("{} · {}", e.name, e.sub).c_str());
+                ImGui::SameLine();
+                const ui::Id id(e.id.c_str());
+                if (ImGui::SmallButton(TR("Open"))) {
+                    analysis_projects_->show(e.id);
+                    page_ = Page::Analysis;
+                    followPage();
+                }
+            }
         for (const auto& task : b.review_tasks) {
             const auto& done  = task.state.done;
             const auto count  = std::count(done.begin(), done.end(), true);

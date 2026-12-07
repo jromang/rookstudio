@@ -48,6 +48,8 @@ class AnalysisProjectsPage {
     void addCommands(const PaletteAdd& add, const std::string& where);
     void addFocusWords(FocusWords& words, const std::string& w);
 
+    // A project, or a queue of games (#199), shown.
+    void show(const std::string& id);
     // A new project from a position (the Board's, Ctrl+K), its sheet opened.
     void newProjectFrom(const std::string& start_fen, const std::vector<chess::Move>& moves);
 

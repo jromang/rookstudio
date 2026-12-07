@@ -70,6 +70,7 @@
 #include "fide_cards.hpp"
 #include "fide_rating_list.hpp"
 #include "game_graph.hpp"
+#include "game_queue.hpp"
 #include "guide_view.hpp"
 #include "home.hpp"
 #include "https.hpp"
@@ -1195,6 +1196,29 @@ class App {
     std::unique_ptr<PuzzlesPage> puzzles_;
     std::unique_ptr<CollectionsPage> collections_;  // its collections are the puzzles' (#128): gone first
     std::unique_ptr<AnalysisProjectsPage> analysis_projects_;  // #200
+    // Queues of games left to the engines for a night (#199, mockup M22, board 3; view_game_queue.cpp): kept in the
+    // profile, one more kind of analysis project; each game's review on threads of its own, a few games at once.
+    std::unique_ptr<GameQueues> game_queues_;
+    struct QueueRun {
+        std::string queue;
+        std::string folder, pgn;  // the game it reviews, as its queue holds it
+        uint32_t id = 0;
+        ReplayGame game;
+        std::unique_ptr<ReviewRunner> runner;
+        ReviewRunner::State state;
+        uint64_t version = 0;
+    };
+    std::vector<QueueRun> queue_runs_;
+    std::string queue_preview_said_;
+    [[nodiscard]] GameQueues& gameQueues();
+    void queueGames(std::string name, std::vector<QueueGame> games);  // a new queue, shown, to be started
+    void queueListGames();                                            // the list's chosen games, else its filter
+    void queueBoardGame();  // the Board's game, added to the last queue not done
+    void pollGameQueues();
+    void writeQueueGames(GameQueue& q);  // its games reviewed, into their database
+    [[nodiscard]] std::vector<GameQueueEntry> gameQueueEntries();
+    void drawGameQueue(const std::string& id);
+    [[nodiscard]] std::pair<int, int> queueCores() const;  // games at once, engine processes each
 
     // Your mistakes as exercises and guessing the moves (#81, mockup M12, board 2), each a module of its own
     // (mistakes_page.hpp, guess_page.hpp, #107), made by initChessModules(): the exercises the user's reviewed games

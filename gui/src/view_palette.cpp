@@ -542,6 +542,11 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             });
         if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
             add(TR("Replay these games as a display"), TR("Databases"), [this] { startDisplay(); });
+        // A queue of games for the engines (#199): the chosen ones, else the list as filtered; the Board's game.
+        if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
+            add(TR("Analyse these games…"), TR("Databases"), [this] { queueListGames(); });
+        if (!board_.tree.main.moves.empty())
+            add(TR("Add the game to the analysis queue"), TR("Board"), [this] { queueBoardGame(); });
         // The sacrifices and combinations of the list (#170), and the Board's game's marked.
         if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
             add(striking_ ? TR("Show the search for sacrifices") : TR("Find the sacrifices and combinations…"),

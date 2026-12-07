@@ -29,6 +29,7 @@
 #include "board_text.hpp"
 #include "engine_oracle.hpp"
 #include "game_graph.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "review_bridge.hpp"
 #include "ui.hpp"
@@ -570,6 +571,7 @@ void App::pollAnnotate() {
 }
 
 void App::drawAnnotateSettings() {
+    const ui::TopicRegion topic(guide::topics::Annotation);
     auto& b        = board_;
     auto& s        = b.settings.annotate;
     const auto was = s;

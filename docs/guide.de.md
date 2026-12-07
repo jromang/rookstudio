@@ -395,7 +395,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts a1954e69 -->
+<!-- en: keyboard-shortcuts 78f27de0 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -420,6 +420,8 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>V</kbd> | Die Seite Brett | Eine FEN, eine EPD-Zeile, ein PGN oder eine Zugliste einfügen |
 | <kbd>G</kbd> | Die Seite Brett | Die Partie analysieren, Durchgang um Durchgang; noch einmal: anhalten |
 | <kbd>X</kbd> | Die Seite Brett | Die Drohung zeigen oder ausblenden |
+| <kbd>Alt</kbd>+<kbd>P</kbd> | Das Brett fürs Studium | Die erste Engine auf der gezeigten Stellung festhalten; noch einmal: Sie folgt dem Brett (in einer Arena auf Lichess: die Pause der Arena) |
+| <kbd>Alt</kbd>+<kbd>E</kbd> | Das Brett fürs Studium | Alle legalen Züge von der ersten Engine bewertet; noch einmal: die Tabelle geschlossen |
 | <kbd>N</kbd>, <kbd>Umschalt</kbd>+<kbd>N</kbd> | Die Seite Brett | Der nächste, der vorherige von der Analyse markierte Zug |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | Das Brett fürs Studium | In die Variante des nächsten Zugs (noch einmal: in die nächste), wieder aus ihr heraus |
 | <kbd>Strg</kbd>+<kbd>G</kbd> | Das Brett fürs Studium | Zu einem Zug nach seiner Nummer gehen |
@@ -1431,6 +1433,41 @@ keinen ihrer Pfeile (siehe [Fairplay](#fairplay)). *Engines der Analyse entladen
 Befehlspalette, beendet ihre Prozesse. Jede Geste des Tabs steht in der Befehlspalette (Strg+K): eine Engine
 hinzugefügt, zur ersten gemacht oder entfernt, ihre Einstellungen, die Threads der Analyse.
 
+### Eine auf einer Stellung festgehaltene Engine, der nächste Zug, alle Züge
+<!-- en: an-engine-kept-on-a-position-the-next-move-every-move fa85c1b2 -->
+
+Die Karte jeder Engine im Tab Analyse des Bretts fürs Studium hat drei weitere Gesten. **Hier festhalten** (Alt+P für
+die erste Engine) lässt die Engine auf der gezeigten Stellung, während Sie die Partie durchgehen: Die Karte der Engine
+sagt, wo sie ist (*Festgehalten: nach 7…Sfd7, Weiß am Zug · das Brett ist anderswo*), ihre Linien bleiben die dieser
+Stellung, und **Zurückkehren** bringt das Brett dorthin, wo sie wieder dem Brett folgt; die anderen Engines folgen dem
+Brett. Während Sie in einer Arena auf Lichess sitzen, bleibt Alt+P die Pause der Arena.
+
+**Ohne diesen Zug**, unter der besten Linie, nimmt diesen Zug aus der Suche der Engine heraus (das UCI-*searchmoves*):
+Die Karte der Engine zeigt den nächsten Zug und seine Linie und wie weit er hinter dem besten liegt. Mehrere Züge lassen
+sich nacheinander ausschließen; jeder kommt über seinen Chip zurück (*ohne 8.h4 ×*). Eine Suche mit ausgeschlossenen
+Zügen ist nicht der Wert der Stellung: Die Bewertungsleiste, die Urteile der Engines, die Grafik und die gespeicherten
+Analysen lassen sie beiseite.
+
+**Alle Züge** (Alt+E) durchsucht alle legalen Züge auf einmal, eine Viertelsekunde pro Zug (3 bis 20 Sekunden), und
+kehrt dann zu den Linien der Analyse zurück. Es bleibt eine Tabelle der Züge, der beste zuerst, jeder mit seiner
+Bewertung (aus Sicht von Weiß) und dem, was er bewirkt: ein Schlagzug, ein Schach, die Rochade, eine Drohung, die er
+aufstellt (*droht 9.Lxh7+*), eine Figur, die er einstellt (*stellt den Springer ein (8…Lxg5)*), oder die Antwort, die
+ihn widerlegt. Ein Klick spielt einen Zug. Alt+E schließt die Tabelle wieder.
+
+**Linien kopieren** legt die Linien der Engine in die Zwischenablage, mit Engine, Tiefe und FEN, in den
+Figurenbuchstaben der Oberfläche; *Linien auf Englisch kopieren*, im Menü der Engine, für ein Forum, das überall gelesen
+wird. Jede Geste steht auch in Strg+K.
+
+### Wie scharf eine Stellung ist
+<!-- en: how-sharp-a-position-is 306d629e -->
+
+Neben den Linien jeder Engine sagt ein Wort, wie schwer die Stellung für die Seite am Zug zu spielen ist: **ruhig** (vier
+Züge oder mehr halten, die Bewertung ist stabil), **technisch** (zwei oder drei halten), **scharf** (nur einer hält, oder
+die Bewertung bewegt sich von einer Tiefe zur nächsten um 0,75 oder mehr), **sehr scharf** (beides). Ein Zug hält, wenn
+er innerhalb von 0,50 vom besten bleibt, eine Gewinnbewertung behält oder das Urteil der Tablebases bewahrt. Die Worte
+danach sagen, wie viele Züge gezählt wurden und welche: die gezeigten Linien (mindestens drei sind nötig, um sie zu
+zählen) oder alle legalen Züge, sobald *Alle Züge* sie bewertet hat.
+
 ### Praktische Züge
 <!-- en: practical-moves 26da3fb5 -->
 
@@ -1873,6 +1910,49 @@ Fassung der Vorlagen* zeigt an ihrer Stelle die Geschichte der Vorlagen, *Neu sc
 erzählen (auch in Strg+K), *Kopieren* kopiert die gezeigte Geschichte. Ohne das Modell (nicht heruntergeladen, oder eine
 andere GGUF-Datei, die die Kommentare von RookStudio nicht gelernt hat) oder während ein Turnier auf diesem Computer den
 Prozessor belegt, ist die Geschichte die der Vorlagen, wie sie selbst sagt. Nichts verlässt den Computer.
+
+### Wie schwer die Partie zu spielen war
+<!-- en: how-hard-the-game-was-to-play b5a22f0d -->
+
+Sobald eine Partie im Bereich Schach analysiert ist (Alt+G), durchsucht ein kurzer Durchgang im Hintergrund jede
+Stellung außerhalb der Theorie erneut: fünf Linien, 200.000 Knoten, ein Thread, mit leerem Hash, damit das Ergebnis von
+einer Maschine zur nächsten dasselbe ist. Er wartet, solange die Analyse des Bretts läuft, wird mit der Partie im Profil
+gespeichert und neu gemacht, wenn sich die Partie ändert.
+
+Unter der Kurve der Auswertung zeigt ein Streifen für jede Seite, wie schwer jede ihrer Stellungen war (Theorie
+schraffiert, dann ruhig, technisch, scharf und sehr scharf); der Tooltip einer Zelle sagt, wie viele Züge dort hielten,
+ein Klick springt dorthin. Der Tab Auswertung fügt für jede Seite ihre scharfen Stellungen hinzu, ihre Genauigkeit darin,
+die Züge, die dort hielten, ihre längste schwierige Phase und ob ihre Partie *leicht zu spielen* war (weniger als ein
+Drittel ihrer Stellungen scharf) oder *anspruchsvoll*, dann einen Satz dazu, wer die schwerere Partie hatte. Jeder
+Schlüsselmoment sagt, wie viele Züge dort hielten und ob einer davon gespielt wurde. Das Dossier eines Spielers fügt
+seine Genauigkeit in seinen scharfen Stellungen hinzu, aus denjenigen seiner Partien, deren Schwierigkeit bekannt ist.
+
+### Was die Annotation schreibt
+<!-- en: what-the-annotation-writes f27f84d4 -->
+
+*Partie annotieren* schreibt die Auswertung in die Notation, jedes Wort an die Zahlen der Analyse gebunden:
+
+- die Bewertung nach jedem Zug und die Symbole ?!, ? und ??, □ für einen einzigen Zug, N für eine Neuerung;
+- nach einem Fehler die Variante, die hätte gespielt werden sollen, mit ihrer Bewertung am Ende;
+- **!** für einen schwer zu findenden besten Zug (der erste Durchgang der Auswertung zog einen anderen vor, und er liegt
+  10 Punkte Gewinnerwartung vor dem nächsten), **!!** für ein korrektes Opfer oder den einzigen Gewinnzug, **!?** für
+  einen riskanten Versuch, der aufgeht (ein Opfer oder ein Schach, nicht der beste, weniger als eine Ungenauigkeit
+  dahinter, und die gespielte Antwort verliert);
+- nach einem guten Zug ein anderer, der gleich viel wert ist (*oder 9…Kh8 …*);
+- an den Schlüsselmomenten der zu Recht vermiedene verlockende Zug – ein Schlagzug, ein Schach oder die Wahl des ersten
+  Durchgangs –, der mindestens so viel kostet wie ein Fehler, mit der Antwort, die ihn widerlegt (*Nicht 8.Lxh7+? Kxh7
+  9.Sg5+ Lxg5*): Die Analyse-Engine prüft höchstens drei davon pro Zug;
+- die neue Drohung eines Zugs, auf Matt oder auf eine Figur (*mit der Drohung 13.Dh7#*);
+- ein Wort am Anfang der Partie für eine Seite, die mit 90 % oder mehr ohne Fehler gespielt hat.
+
+Was sie schreibt, wird unter ihrem Knopf (▾) gewählt und für das nächste Mal gespeichert: der Verlust, ab dem eine
+bessere Variante beginnt (die Ungenauigkeit, der Fehler oder der grobe Fehler), und ihre Länge, die Bewertungen, die
+Alternativen, die Zeichen, die verlockenden Züge, die Drohungen, das Lob und acht Arten von Hervorhebungen, mit einem
+Wort dort genannt, wo jede zuerst auftritt (hängende Figuren, nicht genommenes Material, gefangene und gefesselte
+Figuren, scharfe Stellungen, Mattdrohungen, Freibauern, Doppelangriffe, starke Figuren), bis zu einem Zug. Eine Zeile
+unter dem Knopf fasst sie zusammen; *Die ursprünglichen Einstellungen* stellt sie wieder her. Die Annotation läuft im
+Hintergrund; was ein Kommentator geschrieben hat, bleibt (ein von ihm bewerteter Zug behält sein Symbol), und Strg+Z
+nimmt die ganze Annotation zurück.
 
 ### Jeder Zug erklärt
 <!-- en: every-move-explained 5f600fec -->
@@ -2495,6 +2575,41 @@ haben: Ein Klick öffnet eine, *Als Liste öffnen* öffnet sie alle als Liste (S
 jede bei ihrem Moment. Wenn sich nach einer Ähnlichkeit nicht fragen lässt (kein Angriff auf dem Brett, Spieler
 unbekannt, zu wenige Bewertungen), sagt der Bereich, was zu tun ist. Esc holt die Tabs zurück.
 
+### Schnelle Partien ab einer Stellung
+<!-- en: fast-games-from-a-position 6fcc936b -->
+
+Strg+K *Die Stellung mit schnellen Partien beurteilen* (oder das Menü einer Engine im Tab Analyse) zeigt anstelle der
+Tabs des Bretts Partien, die eine Engine der Bibliothek ab der gezeigten Stellung gegen sich selbst spielt: 20 bis 500
+Partien, mit 0,5 s bis 10 s pro Partie plus Inkrement, einige gleichzeitig (je ein Thread, die Hälfte der Kerne, die ein
+Turnier übrig lässt). Die ersten 8 Halbzüge werden unter den Zügen ausgelost, die innerhalb von 0,30 vom besten von vier
+Linien liegen, damit sich die Partien unterscheiden; danach spielt die Engine ihren Zug nach der Uhr. Die Analyse des
+Bretts hält solange an.
+
+Während die Partien eintreffen: der Anteil der Siege, Remisen und Niederlagen, das Ergebnis von Weiß und seine Spanne
+bei 95 %, wie oft ein Endspiel erreicht wird und welcher Art, die Länge der Partien, der Zug, bei dem die Siege von Weiß
+fallen, und das Ergebnis nach den ersten beiden Zügen. *Stopp* beendet sie: Die beendeten Partien zählen, die laufenden
+werden verworfen. *Als Liste öffnen* öffnet sie auf dem Brett, *In einer Datenbank behalten* legt sie in *Testpartien*
+ab, *Ergebnis kopieren* kopiert die Zahlen. Esc holt die Tabs zurück.
+
+### Mattaufgaben und Probleme
+<!-- en: mates-and-problems d40f5799 -->
+
+Strg+K *Als Problem lösen* zeigt anstelle der Tabs des Bretts die Stellung, gelöst durch eine eigene, erschöpfende Suche
+von RookStudio, nicht durch die Analyse-Engine: Eine Engine findet ein Matt, ein Problem verlangt alle. Die Forderung
+wird eingetippt (*#2*, *h#3*, *s#4*) oder gewählt: ein **direktes Matt** (#N: Die Seite am Zug setzt in N Zügen matt,
+was die andere auch tut), ein **Hilfsmatt** (h#N: Die Seite am Zug beginnt, und beide Seiten wirken zusammen, sodass sie
+mit dem N-ten Zug der anderen mattgesetzt wird) oder ein **Selbstmatt** (s#N: Die Seite am Zug zwingt die andere, sie in
+N Zügen mattzusetzen).
+
+Ein direktes Matt liefert jeden Schlüsselzug (mehr als einer: Das Problem ist *nebenlösig*), ob er still ist, seine
+Drohung, falls der Verteidiger passen dürfte (keine: ein Zugzwang), jede Verteidigung mit den Matts, die sie
+beantworten (mehr als eines: ein *Dual*), die Verteidigungen, die wie die Drohung beantwortet werden, zusammengefasst,
+und die *Verführungen*, die eine oder zwei Verteidigungen widerlegen (*1.Dxg6+? Kxg6!*). Ein Hilfsmatt liefert seine
+Lösungen, gezählt; viele deuten eher auf die Stellung einer Partie als auf ein Problem. Ein Selbstmatt liefert seine
+Schlüsselzüge. Die Suche läuft im Hintergrund, mit ihrem Fortschritt und *Abbrechen*. Ein Klick auf den Schlüsselzug
+zeigt ihn auf dem Brett; *Die Lösung in die Partie schreiben* fügt den Schlüsselzug und jede Verteidigung mit ihrem Matt
+als Varianten hinzu, die Drohung beim Schlüsselzug genannt (Strg+Z nimmt sie zurück); *Kopieren* kopiert die Lösung.
+
 ### Opfer und Kombinationen
 <!-- en: sacrifices-and-combinations 2045d69b -->
 
@@ -2922,6 +3037,29 @@ Profils.
 Fairplay: Ein Projekt, dessen Baum die Stellung einer Ihrer laufenden Partien auf Lichess erreicht, wartet bis zum Ende
 dieser Partie, sein Baum bis dahin ausgeblendet; während Sie eine Live-Partie spielen, warten alle Projekte und keines
 zeigt seinen Baum.
+### Eine Warteschlange von Partien
+<!-- en: a-queue-of-games 742b360f -->
+
+Eine Warteschlange überlässt Ihren Engines Partien für eine Nacht, als eine weitere Art von Analyseprojekt. In einer
+Partienliste nimmt Strg+K *Diese Partien analysieren…* die gewählten Partien, sonst die Liste, wie sie gefiltert ist;
+auf dem Brett fügt *Die Partie zur Analyse-Warteschlange hinzufügen* die gezeigte Partie hinzu. Die Warteschlange öffnet
+sich auf der Seite Analyseprojekte, pausiert: Wählen Sie, wie lange jede Stellung durchsucht wird, dann *Starten*
+(Enter).
+
+Jede Partie bekommt die Auswertung, die das Brett ihr von Hand gibt (Alt+G): dieselben Durchgänge in Knoten, auf je
+einem Thread, mit leerem Hash, bis zu den gewählten Knoten des letzten Durchgangs (320.000, 1,28 Mio., 5,12 Mio. oder
+20,5 Mio. pro Stellung, jeweils mit der geschätzten Zeit). Einige Partien werden gleichzeitig ausgewertet, je nach den
+Kernen. Die Tabelle zeigt den Zustand jeder Partie (wartet, ihr laufender Durchgang, erledigt mit der Genauigkeit jeder
+Seite, übersprungen, fehlgeschlagen), *Überspringen* und *Neu starten*; ein Doppelklick öffnet eine Partie mit ihrer
+Auswertung auf dem Brett. Jeder erledigte Durchgang wird im Profil gespeichert, sodass eine Warteschlange nach einem
+Neustart dort weitermacht, wo sie war. Sie wartet, solange die Analyse des Bretts läuft, lässt einem Turnier zuerst
+seine Kerne und hält während einer Live-Partie an; die Startseite zeigt sie unter *Laufend*.
+
+Wenn angehakt, schreibt *In die Partien der Datenbank* die Bewertungen ([%eval]) und die Annotation, mit den
+Einstellungen von *Partie annotieren*, in die Partien ihrer Datenbank, sobald sie erledigt sind; vor der ersten wird
+eine Version der Datenbank angelegt (Datenbanken › Versionen gibt sie zurück). *Vorschau* öffnet die erste erledigte
+Partie annotiert auf dem Brett, ohne etwas zu schreiben.
+
 ## Die Seite Training
 <!-- en: the-training-page 843dc935 -->
 

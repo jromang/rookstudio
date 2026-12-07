@@ -11,6 +11,7 @@
 
 #include "app.hpp"
 #include "engine_lines.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "review_bridge.hpp"
 #include "ui.hpp"
@@ -185,6 +186,7 @@ void App::drawGameDifficulty() {
     auto& b          = board_;
     const auto& main = b.tree.main;
     if (!board_difficulty_ || b.reviews.empty()) return;
+    const ui::TopicRegion topic(guide::topics::GameDifficulty);
     const auto sides = sideDifficulty(main, b.chess960, *board_difficulty_, b.reviews.front());
     if (sides[0].positions == 0 && sides[1].positions == 0) return;
     ImGui::Spacing();

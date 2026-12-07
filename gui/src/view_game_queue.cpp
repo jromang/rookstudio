@@ -19,6 +19,7 @@
 #include "app.hpp"
 #include "board_text.hpp"
 #include "engine_oracle.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "review_bridge.hpp"
 #include "review_stats.hpp"
@@ -308,6 +309,7 @@ void App::drawGameQueue(const std::string& id) {
     auto& queues = gameQueues();
     auto* q      = queues.find(id);
     if (!q) return;
+    const ui::TopicRegion topic(guide::topics::GameQueue);
     const auto c                    = queueCounts(*q);
     const auto [at_once, processes] = queueCores();
     const int total                 = static_cast<int>(q->games.size());
@@ -400,7 +402,7 @@ void App::drawGameQueue(const std::string& id) {
                         break;
                     }
                     case QueueGame::State::Done:
-                        ImGui::TextDisabled("%s", g.written ? TR("done, written") : TR("done"));
+                        ImGui::TextDisabled("%s", g.written ? TR("reviewed, written") : TR("reviewed"));
                         break;
                     case QueueGame::State::Skipped:
                     case QueueGame::State::Failed:

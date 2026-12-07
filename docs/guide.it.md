@@ -386,7 +386,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts a1954e69 -->
+<!-- en: keyboard-shortcuts 78f27de0 -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -411,6 +411,8 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>V</kbd> | La pagina Scacchiera | Incolla un FEN, una riga EPD, un PGN o un elenco di mosse |
 | <kbd>G</kbd> | La pagina Scacchiera | Analizza la partita, passaggio dopo passaggio; di nuovo: la ferma |
 | <kbd>X</kbd> | La pagina Scacchiera | Mostra o nasconde la minaccia |
+| <kbd>Alt</kbd>+<kbd>P</kbd> | La Scacchiera per lo studio | Fissa il primo motore sulla posizione mostrata; di nuovo: segue la scacchiera (in un'arena Lichess: la pausa dell'arena) |
+| <kbd>Alt</kbd>+<kbd>E</kbd> | La Scacchiera per lo studio | Ogni mossa legale valutata dal primo motore; di nuovo: la tabella chiusa |
 | <kbd>N</kbd>, <kbd>Maiusc</kbd>+<kbd>N</kbd> | La pagina Scacchiera | La mossa successiva, la precedente segnata dall'analisi |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | La Scacchiera per lo studio | Entra nella variante della mossa successiva (di nuovo: nella successiva), ne esce |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | La Scacchiera per lo studio | Va a una mossa dal suo numero |
@@ -1391,6 +1393,40 @@ mostra nessuna delle loro frecce (si veda [Fair play](#fair-play)). *Scarica dal
 menu di un motore o nella tavolozza dei comandi, ne termina i processi. Ogni gesto della scheda è nella tavolozza dei
 comandi (Ctrl+K): un motore aggiunto, reso il primo o rimosso, le sue impostazioni, i thread dell'analisi.
 
+### Un motore fissato su una posizione, la mossa successiva, ogni mossa
+<!-- en: an-engine-kept-on-a-position-the-next-move-every-move fa85c1b2 -->
+
+Ogni scheda di motore nella scheda Analisi della Scacchiera per lo studio ha altri tre gesti. **Fissa qui** (Alt+P per
+il primo motore) lascia il motore sulla posizione mostrata mentre lei scorre la partita: la sua scheda dice dov'è
+(*Fissato: dopo 7…Cfd7, muove il Bianco · la scacchiera è altrove*), le sue linee restano quelle di quella posizione, e
+**Ritorna** riporta lì la scacchiera, dove il motore segue di nuovo la scacchiera; gli altri motori seguono la
+scacchiera. Mentre lei è in un'arena Lichess, Alt+P resta la pausa dell'arena.
+
+**Senza questa mossa**, sotto la linea migliore, esclude quella mossa dalla ricerca del motore (il *searchmoves* UCI):
+la sua scheda mostra la mossa successiva e la sua linea, e quanto è dietro la migliore. Si possono escludere più mosse di
+fila; ognuna torna dal suo chip (*senza 8.h4 ×*). Una ricerca con mosse escluse non è il valore della posizione: la barra
+di valutazione, i verdetti dei motori, il grafico e le analisi conservate la lasciano da parte.
+
+**Ogni mossa** (Alt+E) cerca tutte le mosse legali insieme, un quarto di secondo ciascuna (da 3 a 20 secondi), poi torna
+alle linee dell'analisi. Lascia una tabella delle mosse, la migliore per prima, ciascuna con la sua valutazione (dal
+punto di vista del Bianco) e ciò che fa: una cattura, uno scacco, l'arrocco, una minaccia che crea (*minaccia 9.Axh7+*),
+un pezzo che mette in presa (*mette il cavallo in presa (8…Axg5)*) o la risposta che la confuta. Un clic gioca una
+mossa. Alt+E di nuovo chiude la tabella.
+
+**Copia le linee** mette negli appunti le linee del motore, con il motore, la profondità e il FEN, nelle lettere dei
+pezzi dell'interfaccia; *Copia le linee in inglese*, nel menu del motore, per un forum letto ovunque. Ogni gesto è anche
+in Ctrl+K.
+
+### Quanto è tagliente una posizione
+<!-- en: how-sharp-a-position-is 306d629e -->
+
+Accanto alle linee di ogni motore, una parola dice quanto la posizione è difficile da giocare per il lato al tratto:
+**tranquilla** (reggono quattro mosse o più, la valutazione è ferma), **tecnica** (ne reggono due o tre), **tagliente**
+(ne regge una sola, o la valutazione si sposta di 0,75 o più da una profondità alla successiva), **molto tagliente**
+(entrambe le cose). Una mossa regge quando resta entro 0,50 dalla migliore, mantiene una valutazione vincente o mantiene
+il verdetto delle tablebase. Le parole che seguono dicono quante mosse sono state contate e quali: le linee mostrate (ne
+servono almeno tre per contarle), o tutte le mosse legali una volta che *Ogni mossa* le ha valutate.
+
 ### Mosse pratiche
 <!-- en: practical-moves 26da3fb5 -->
 
@@ -1819,6 +1855,48 @@ mostra al suo posto la storia dei testi predefiniti, *Riscrivila* la fa racconta
 Ctrl+K), *Copiala* copia la storia mostrata. Senza il modello (non scaricato, o un altro file GGUF che non ha imparato
 i commenti di RookStudio), o mentre un torneo su questa macchina occupa il processore, la storia è quella dei testi
 predefiniti, come indica. Niente esce dalla macchina.
+
+### Quanto era difficile giocare la partita
+<!-- en: how-hard-the-game-was-to-play b5a22f0d -->
+
+Una volta analizzata una partita nello spazio Scacchi (Alt+G), un breve passaggio cerca di nuovo ogni posizione fuori
+dalla teoria, in background: cinque linee, 200.000 nodi, un thread, con una tabella hash vuota, così che il risultato sia
+lo stesso da una macchina all'altra. Attende mentre è in corso l'analisi della Scacchiera, viene conservato con la
+partita nel profilo, e viene rifatto quando la partita cambia.
+
+Sotto la curva del resoconto, una striscia per ogni lato mostra quanto è stata difficile ciascuna delle sue posizioni
+(la teoria tratteggiata, poi tranquilla, tecnica, tagliente e molto tagliente); il tooltip di una cella dice quante mosse
+vi reggevano, un clic vi porta. La scheda Resoconto aggiunge, per ogni lato, le sue posizioni taglienti, la sua
+precisione in esse, le mosse che vi reggevano, il suo tratto difficile più lungo, e se la sua partita è stata *facile da
+giocare* (meno di un terzo delle sue posizioni taglienti) o *impegnativa*, poi una frase su chi ha avuto la partita più
+difficile. Ogni momento chiave dice quante mosse vi reggevano e se ne è stata giocata una. Il dossier di un giocatore
+aggiunge la sua precisione nelle sue posizioni taglienti, dalle sue partite di cui si conosce la difficoltà.
+
+### Cosa scrive l'annotazione
+<!-- en: what-the-annotation-writes f27f84d4 -->
+
+*Annota la partita* scrive il resoconto nella notazione, ogni parola vincolata alle cifre dell'analisi:
+
+- la valutazione dopo ogni mossa, e i simboli ?!, ? e ??, □ per una mossa unica, N per una novità;
+- dopo un errore, la linea che si sarebbe dovuta giocare, che termina con la sua valutazione;
+- **!** per la mossa migliore difficile da trovare (il primo passaggio del resoconto ne preferiva un'altra, ed essa
+  precede la successiva di 10 punti di punteggio atteso), **!!** per un sacrificio corretto o l'unica mossa vincente,
+  **!?** per un tentativo rischioso che funziona (un sacrificio o uno scacco, non la migliore, meno di un'imprecisione
+  dietro, e la risposta giocata perde);
+- dopo una buona mossa, un'altra che vale altrettanto (*o 9…Rh8 …*);
+- nei momenti chiave, la mossa tentatrice giustamente evitata, una cattura, uno scacco o la scelta del primo passaggio
+  che perde almeno quanto un errore, con la risposta che la confuta (*Non 8.Axh7+? Rxh7 9.Cg5+ Axg5*): il motore
+  dell'analisi ne valuta al massimo tre per mossa;
+- la nuova minaccia di matto o di un pezzo creata da una mossa (*minacciando 13.Dh7#*);
+- una parola in testa alla partita per un lato che ha giocato al 90 % o più senza errori.
+
+Ciò che scrive si sceglie sotto il suo pulsante (▾), e viene conservato per la volta successiva: la perdita da cui parte
+una linea migliore (l'imprecisione, l'errore o lo svarione) e la sua lunghezza, le valutazioni, le alternative, i segni,
+le mosse tentatrici, le minacce, l'elogio, e otto tipi di evidenziazioni dette con una parola dove ciascuna compare per
+la prima volta (pezzi in presa, materiale non preso, pezzi intrappolati e inchiodati, posizioni taglienti, minacce di
+matto, pedoni passati, attacchi doppi, pezzi forti), fino a una mossa. Una riga sotto il pulsante le riassume; *Le
+impostazioni originali* le ripristina. L'annotazione si svolge in background; ciò che ha scritto un annotatore resta (una
+mossa che ha giudicato mantiene il suo simbolo), e Ctrl+Z annulla l'intera annotazione.
 
 ### Ogni mossa spiegata
 <!-- en: every-move-explained 5f600fec -->
@@ -2427,6 +2505,40 @@ apre una, *Aprile come lista* le apre tutte come lista (Ctrl+← e Ctrl+→ pass
 momento. Quando una somiglianza non si può chiedere (nessun attacco sulla scacchiera, giocatori non noti, troppo poche
 valutazioni), il pannello dice cosa fare. Esc riporta le schede.
 
+### Partite veloci da una posizione
+<!-- en: fast-games-from-a-position 6fcc936b -->
+
+Ctrl+K *Giudica la posizione con partite veloci* (o il menu di un motore nella scheda Analisi) mostra, al posto delle
+schede della Scacchiera, le partite che un motore della libreria gioca contro sé stesso dalla posizione mostrata: da 20 a
+500 partite, da 0,5 s a 10 s a partita più un incremento, alcune alla volta (un thread ciascuna, la metà dei core che
+lascia un torneo). Le prime 8 semimosse vengono estratte a sorte tra le mosse entro 0,30 dalla migliore di quattro
+linee, così che le partite siano diverse; poi il motore gioca la sua mossa con l'orologio. L'analisi della Scacchiera si
+ferma nel frattempo.
+
+Man mano che arrivano le partite: la quota di vittorie, patte e sconfitte, il punteggio del Bianco e il suo margine al
+95 %, quanto spesso si raggiunge un finale e di quale tipo, la lunghezza delle partite, la mossa a cui arrivano le
+vittorie del Bianco, e il punteggio secondo le prime due mosse. *Ferma* le termina: le partite finite contano, quelle in
+corso vengono scartate. *Aprile come lista* le apre sulla Scacchiera, *Conservale in un database* le mette in *Partite
+di prova*, *Copia il risultato* copia le cifre. Esc riporta le schede.
+
+### Matti e problemi
+<!-- en: mates-and-problems d40f5799 -->
+
+Ctrl+K *Risolvi come problema* mostra, al posto delle schede della Scacchiera, la posizione risolta da una ricerca
+propria di RookStudio, esaustiva, non dal motore dell'analisi: un motore trova un matto, un problema li chiede tutti. La
+stipulazione si digita (*#2*, *h#3*, *s#4*) o si sceglie: un **matto diretto** (#N: il lato al tratto dà matto in N
+mosse qualunque cosa faccia l'altro), un **aiutomatto** (h#N: il lato al tratto inizia, ed entrambi i lati cooperano
+perché riceva matto con l'N-esima mossa dell'altro) o un **automatto** (s#N: il lato al tratto costringe l'altro a
+dargli matto in N mosse).
+
+Un matto diretto dà ogni chiave (più di una: il problema è *demolito*), se è tranquilla, la sua minaccia se il
+difensore passasse (nessuna: uno zugzwang), ogni difesa con i matti che le rispondono (più di uno: un *duale*), le
+difese a cui si risponde con la minaccia raggruppate, e i *tentativi* che una o due difese confutano (*1.Dxg6+? Rxg6!*).
+Un aiutomatto dà le sue soluzioni, contate; se sono molte, indicano una posizione di partita piuttosto che un problema.
+Un automatto dà le sue chiavi. La ricerca si svolge in background, con il suo avanzamento e *Annulla*. Un clic sulla
+chiave la mostra sulla scacchiera; *Scrivi la soluzione nella partita* aggiunge la chiave e ogni difesa con il suo matto
+come varianti, la minaccia indicata accanto alla chiave (Ctrl+Z le toglie); *Copia* copia la soluzione.
+
 ### Sacrifici e combinazioni
 <!-- en: sacrifices-and-combinations 2045d69b -->
 
@@ -2839,6 +2951,29 @@ cartella `kept-analyses` del profilo.
 Fair play: un progetto il cui albero raggiunge la posizione di una sua partita in corso su Lichess attende la fine di
 quella partita, con l'albero nascosto nel frattempo; mentre gioca una partita dal vivo, tutti i progetti attendono
 e nessuno mostra il proprio albero.
+
+### Una coda di partite
+<!-- en: a-queue-of-games 742b360f -->
+
+Una coda affida delle partite ai suoi motori per una notte, come un altro tipo di progetto di analisi. In una lista di
+partite, Ctrl+K *Analizza queste partite…* prende le partite scelte, altrimenti la lista così come è filtrata; sulla
+Scacchiera, *Aggiungi la partita alla coda di analisi* aggiunge la partita mostrata. La coda si apre nella pagina
+Progetti di analisi, in pausa: scelga per quanto tempo cercare ogni posizione, poi *Inizia* (Invio).
+
+Ogni partita riceve il resoconto che la Scacchiera le dà a mano (Alt+G): gli stessi passaggi in nodi, su un thread
+ciascuno, con una tabella hash vuota, fino ai nodi scelti per l'ultimo passaggio (320.000, 1,28 M, 5,12 M o 20,5 M per
+posizione, ciascuno con il suo tempo stimato). Alcune partite vengono esaminate insieme, secondo i core. La tabella
+mostra lo stato di ogni partita (in attesa, il suo passaggio in corso, fatta con la precisione di ciascun lato, saltata,
+non riuscita), *Salta* e *Riavvia*; un doppio clic apre una partita sulla Scacchiera con il suo resoconto. Ogni
+passaggio finito viene conservato nel profilo, così che una coda riprenda da dove era dopo un riavvio. Attende mentre è
+in corso l'analisi della Scacchiera, lascia prima i core a un torneo, e si ferma durante una partita dal vivo; la pagina
+Home la mostra in *In corso*.
+
+Quando è spuntata, *Nelle partite del database* scrive le valutazioni ([%eval]) e l'annotazione, con le impostazioni di
+*Annota la partita*, nelle partite del loro database man mano che sono finite, dopo aver preso una versione del database
+prima della prima (Database › Versioni la restituisce). *Anteprima* apre sulla Scacchiera la prima partita finita,
+annotata, senza scrivere nulla.
+
 ## La pagina Allenamento
 <!-- en: the-training-page 843dc935 -->
 

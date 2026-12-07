@@ -15,6 +15,7 @@
 
 #include "app.hpp"
 #include "board_text.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "ui.hpp"
@@ -111,6 +112,7 @@ void App::writeProblem() {
 }
 
 void App::drawProblemsPanel() {
+    const ui::TopicRegion topic(guide::topics::Problems);
     auto& b = board_;
     ImGui::TextUnformatted(TR("Solve as a problem"));
     ImGui::SameLine();

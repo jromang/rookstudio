@@ -386,7 +386,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts a1954e69 -->
+<!-- en: keyboard-shortcuts 78f27de0 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -411,6 +411,8 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>V</kbd> | La página Tablero | Pegar una FEN, una línea EPD, un PGN o una lista de jugadas |
 | <kbd>G</kbd> | La página Tablero | Analizar la partida, pasada tras pasada; otra vez: detenerlo |
 | <kbd>X</kbd> | La página Tablero | Mostrar u ocultar la amenaza |
+| <kbd>Alt</kbd>+<kbd>P</kbd> | El Tablero de estudio | Fijar el primer motor en la posición mostrada; otra vez: vuelve a seguir el tablero (en una arena de Lichess: la pausa de la arena) |
+| <kbd>Alt</kbd>+<kbd>E</kbd> | El Tablero de estudio | Todas las jugadas legales sopesadas por el primer motor; otra vez: la tabla se cierra |
 | <kbd>N</kbd>, <kbd>Mayús</kbd>+<kbd>N</kbd> | La página Tablero | La jugada siguiente, la anterior que marcó el análisis |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | El Tablero de estudio | Entrar en la variante de la jugada siguiente (otra vez: en la siguiente), volver a salir de ella |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | El Tablero de estudio | Ir a una jugada por su número |
@@ -1393,6 +1395,42 @@ muestra ninguna de sus flechas (consulte [Juego limpio](#juego-limpio)). *Libera
 menú de un motor o en la paleta de comandos, termina sus procesos. Cada gesto de la pestaña está en la paleta de
 comandos (Ctrl+K): un motor añadido, hecho el primero o quitado, sus ajustes, los hilos del análisis.
 
+### Un motor fijado en una posición, la siguiente jugada, todas las jugadas
+<!-- en: an-engine-kept-on-a-position-the-next-move-every-move fa85c1b2 -->
+
+La tarjeta de cada motor, en la pestaña Análisis del Tablero de estudio, tiene tres gestos más. **Fijar aquí** (Alt+P
+para el primer motor) deja el motor en la posición mostrada mientras usted recorre la partida: su tarjeta dice dónde
+está (*Fijado: tras 7…Cfd7, juegan las blancas · el tablero está en otra parte*), sus líneas siguen siendo las de esa
+posición, y **Volver** lleva allí el tablero, donde el motor vuelve a seguirlo; los demás motores siguen el tablero.
+Mientras usted está en una arena de Lichess, Alt+P sigue siendo la pausa de la arena.
+
+**Sin esta jugada**, bajo la mejor línea, deja esa jugada fuera de la búsqueda del motor (el *searchmoves* de UCI): su
+tarjeta muestra la siguiente jugada y su línea, y cuánto queda por detrás de la mejor. Se pueden dejar fuera varias
+jugadas seguidas; cada una vuelve desde su etiqueta (*sin 8.h4 ×*). Una búsqueda con jugadas excluidas no es el valor de
+la posición: la barra de evaluación, los veredictos de los motores, el gráfico y los análisis guardados la dejan de
+lado.
+
+**Todas las jugadas** (Alt+E) busca todas las jugadas legales a la vez, un cuarto de segundo cada una (de 3 a 20
+segundos), y luego vuelve a las líneas del análisis. Deja una tabla de las jugadas, la mejor primero, cada una con su
+evaluación (la de las blancas) y lo que hace: una captura, un jaque, el enroque, una amenaza que crea (*amenaza
+9.Axh7+*), una pieza que deja colgada (*deja el caballo colgado (8…Axg5)*) o la respuesta que la refuta. Un clic juega
+una jugada. Alt+E otra vez la cierra.
+
+**Copiar las líneas** pone las líneas del motor en el portapapeles, con el motor, la profundidad y la FEN, con las
+letras de las piezas de la interfaz; *Copiar las líneas en inglés*, en el menú del motor, para un foro que se lee en
+todas partes. Cada gesto está también en Ctrl+K.
+
+### Lo aguda que es una posición
+<!-- en: how-sharp-a-position-is 306d629e -->
+
+Junto a las líneas de cada motor, una palabra dice lo difícil que es la posición de jugar para el bando al que le toca:
+**tranquila** (aguantan cuatro jugadas o más, y la evaluación no se mueve), **técnica** (aguantan dos o tres),
+**aguda** (solo aguanta una, o la evaluación se mueve 0,75 o más de una profundidad a la siguiente), **muy aguda**
+(ambas cosas). Una jugada aguanta cuando queda a menos de 0,50 de la mejor, mantiene una evaluación ganadora o mantiene
+el veredicto de las tablas. Las palabras que siguen dicen cuántas jugadas se contaron y cuáles: las líneas mostradas
+(hacen falta al menos tres para contarlas), o todas las jugadas legales una vez que *Todas las jugadas* las ha
+sopesado.
+
 ### Jugadas prácticas
 <!-- en: practical-moves 26da3fb5 -->
 
@@ -1823,6 +1861,48 @@ historia de las plantillas, *Escribirla de nuevo* hace que el modelo la cuente d
 *Copiarla* copia la historia mostrada. Sin el modelo (no descargado, u otro archivo GGUF que no ha aprendido los
 comentarios de RookStudio), o mientras un torneo en esta máquina ocupa el procesador, la historia es la de las
 plantillas, como ella misma indica. Nada sale de la máquina.
+
+### Lo difícil que fue jugar la partida
+<!-- en: how-hard-the-game-was-to-play b5a22f0d -->
+
+Una vez analizada una partida en el espacio Ajedrez (Alt+G), una pasada corta vuelve a buscar cada posición fuera de la
+teoría, en segundo plano: cinco líneas, 200.000 nodos, un hilo, con la tabla hash vacía, para que el resultado sea el
+mismo de una máquina a otra. Espera mientras el análisis del Tablero está en marcha, se guarda con la partida en el
+perfil, y se vuelve a hacer cuando la partida cambia.
+
+Bajo la curva de la revisión, una franja para cada bando muestra lo difícil que fue cada una de sus posiciones (la
+teoría rayada, luego tranquila, técnica, aguda y muy aguda); la descripción emergente de una celda dice cuántas jugadas
+aguantaban allí, y un clic lleva a ella. La pestaña Revisión añade, para cada bando, sus posiciones agudas, su precisión
+en ellas, las jugadas que aguantaron allí, su tramo difícil más largo, y si su partida fue *fácil de jugar* (menos de un
+tercio de sus posiciones agudas) o *exigente*, y luego una frase sobre quién tuvo la partida más difícil. Cada momento
+clave dice cuántas jugadas aguantaban allí y si se jugó una de ellas. El dosier de un jugador añade su precisión en sus
+posiciones agudas, a partir de sus partidas cuya dificultad se conoce.
+
+### Lo que escribe la anotación
+<!-- en: what-the-annotation-writes f27f84d4 -->
+
+*Anotar la partida* escribe la revisión en la notación, cada palabra ceñida a las cifras del análisis:
+
+- la evaluación tras cada jugada, y los símbolos ?!, ? y ??, □ para una jugada única, N para una novedad;
+- tras un error, la línea que debió jugarse, terminada con su evaluación;
+- **!** para una mejor jugada difícil de encontrar (la primera pasada de la revisión prefería otra, y supera a la
+  siguiente en 10 puntos de puntuación esperada), **!!** para un sacrificio correcto o la única jugada ganadora, **!?**
+  para un intento arriesgado que funciona (un sacrificio o un jaque, que no es la mejor, a menos de una imprecisión de
+  ella, y cuya respuesta jugada pierde);
+- tras una buena jugada, otra que vale lo mismo (*o 9…Rh8 …*);
+- en los momentos clave, la jugada tentadora que con razón se evitó, una captura, un jaque o la elección de la primera
+  pasada que pierde al menos lo que un error, con la respuesta que la refuta (*No 8.Axh7+? Rxh7 9.Cg5+ Axg5*): el motor
+  del análisis sopesa como máximo tres por jugada;
+- la nueva amenaza de una jugada, de mate o sobre una pieza (*amenazando 13.Dh7#*);
+- unas palabras al principio de la partida para un bando que jugó al 90 % o más sin ningún error.
+
+Lo que escribe se elige bajo su botón (▾), y se conserva para la próxima vez: la pérdida desde la que empieza una mejor
+línea (la imprecisión, el error o el error grave) y su longitud, las evaluaciones, las alternativas, las marcas, las
+jugadas tentadoras, las amenazas, el elogio, y ocho tipos de rasgos destacados, dichos en una palabra donde cada uno
+aparece por primera vez (piezas colgadas, material no capturado, piezas atrapadas y clavadas, posiciones agudas,
+amenazas de mate, peones pasados, ataques dobles, piezas fuertes), hasta una jugada. Una línea bajo el botón los
+resume; *Los ajustes tal como venían* los restablece. La anotación se ejecuta en segundo plano; lo que escribió un
+comentarista se queda (una jugada que juzgó conserva su símbolo), y Ctrl+Z deshace toda la anotación.
 
 ### Cada jugada explicada
 <!-- en: every-move-explained 5f600fec -->
@@ -2434,6 +2514,41 @@ y *Abrirlas como una lista* las abre todas como una lista (Ctrl+← y Ctrl+→ p
 momento. Cuando no se puede pedir un parecido (ningún ataque en el tablero, jugadores desconocidos, muy pocas
 evaluaciones), el panel dice qué hacer. Esc devuelve las pestañas.
 
+### Partidas rápidas desde una posición
+<!-- en: fast-games-from-a-position 6fcc936b -->
+
+Ctrl+K *Juzgar la posición con partidas rápidas* (o el menú de un motor en la pestaña Análisis) muestra, en lugar de
+las pestañas del Tablero, partidas que un motor de la biblioteca juega contra sí mismo desde la posición mostrada: de 20
+a 500 partidas, de 0,5 s a 10 s por partida más un incremento, unas cuantas a la vez (un hilo cada una, la mitad de los
+núcleos que deja un torneo). Las 8 primeras medias jugadas se sortean entre las jugadas a menos de 0,30 de la mejor de
+cuatro líneas, para que las partidas difieran; luego el motor juega su jugada con el reloj. El análisis del Tablero se
+detiene mientras tanto.
+
+A medida que llegan las partidas: la proporción de victorias, tablas y derrotas, la puntuación de las blancas y su
+margen al 95 %, con qué frecuencia se alcanza un final y de qué tipo, la duración de las partidas, la jugada en la que
+llegan las victorias de las blancas, y la puntuación según las dos primeras jugadas. *Detener* las termina: las
+partidas terminadas cuentan, las que están en curso se descartan. *Abrirlas como una lista* las abre en el Tablero,
+*Guardarlas en una base de datos* las pone en *Partidas de prueba*, *Copiar el resultado* copia las cifras. Esc
+devuelve las pestañas.
+
+### Mates y problemas
+<!-- en: mates-and-problems d40f5799 -->
+
+Ctrl+K *Resolver como problema* muestra, en lugar de las pestañas del Tablero, la posición resuelta por una búsqueda
+propia de RookStudio, exhaustiva, no por el motor del análisis: un motor encuentra un mate, un problema los pide todos.
+El enunciado se escribe (*#2*, *h#3*, *s#4*) o se elige: un **mate directo** (#N: el bando que juega da mate en N
+jugadas haga lo que haga el otro), un **mate ayudado** (h#N: el bando que juega empieza, y ambos bandos cooperan para
+que reciba mate con la N-ésima jugada del otro) o un **mate inverso** (s#N: el bando que juega obliga al otro a darle
+mate en N jugadas).
+
+Un mate directo da todas las claves (más de una: el problema está *demolido*), si es tranquila, su amenaza si el
+defensor pasara (ninguna: un zugzwang), cada defensa con los mates que la contestan (más de uno: un *dual*), las
+defensas contestadas como la amenaza, agrupadas, y los *intentos* que una o dos defensas refutan (*1.Dxg6+? Rxg6!*). Un
+mate ayudado da sus soluciones, contadas; muchas indican la posición de una partida más que un problema. Un mate
+inverso da sus claves. La búsqueda se ejecuta en segundo plano, con su progreso y *Cancelar*. Un clic en la clave la
+muestra en el tablero; *Escribir la solución en la partida* añade la clave y cada defensa con su mate como variantes,
+con la amenaza indicada junto a la clave (Ctrl+Z las quita); *Copiar* copia la solución.
+
 ### Sacrificios y combinaciones
 <!-- en: sacrifices-and-combinations 2045d69b -->
 
@@ -2847,6 +2962,29 @@ gana una columna *Las suyas* con lo que vale cada jugada en sus análisis guarda
 Juego limpio: un proyecto cuyo árbol llega a la posición de una de sus partidas en curso en Lichess espera a que esa
 partida termine, con su árbol oculto mientras tanto; mientras usted juega una partida en directo, todos los proyectos
 esperan y ninguno muestra su árbol.
+
+### Una cola de partidas
+<!-- en: a-queue-of-games 742b360f -->
+
+Una cola deja partidas a sus motores durante una noche, como un tipo más de proyecto de análisis. En una lista de
+partidas, Ctrl+K *Analizar estas partidas…* toma las partidas elegidas, o si no la lista tal como está filtrada; en el
+Tablero, *Añadir la partida a la cola de análisis* añade la partida mostrada. La cola se abre en la página Proyectos de
+análisis, en pausa: elija cuánto tiempo se busca cada posición, y luego *Empezar* (Intro).
+
+Cada partida recibe la revisión que le da a mano el Tablero (Alt+G): las mismas pasadas en nodos, en un hilo cada una,
+con la tabla hash vacía, hasta los nodos elegidos para la última pasada (320.000, 1,28 M, 5,12 M o 20,5 M por
+posición, cada uno con su tiempo estimado). Se revisan unas cuantas partidas a la vez, según los núcleos. La tabla
+muestra el estado de cada partida (en espera, su pasada en curso, hecha con la precisión de cada bando, saltada,
+fallida), *Saltar* y *Reiniciar*; un doble clic abre una partida en el Tablero con su revisión. Cada pasada hecha se
+guarda en el perfil, para que una cola siga donde estaba tras un reinicio. Espera mientras el análisis del Tablero está
+en marcha, cede primero sus núcleos a un torneo, y se detiene durante una partida en directo; la página Inicio la
+muestra en *En curso*.
+
+Cuando está marcado, *En las partidas de la base de datos* escribe las evaluaciones ([%eval]) y la anotación, con los
+ajustes de *Anotar la partida*, en las partidas de su base de datos a medida que se terminan, con una versión de la
+base de datos tomada antes de la primera (Bases de datos › Versiones la devuelve). *Vista previa* abre en el Tablero la
+primera partida hecha, anotada, sin escribir nada.
+
 ## La página Entrenamiento
 <!-- en: the-training-page 843dc935 -->
 

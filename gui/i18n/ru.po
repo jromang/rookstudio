@@ -65,6 +65,9 @@ msgstr " · решено {}, верно {} %"
 msgid " — not a UCI engine? For a WinBoard engine, choose the WinBoard protocol."
 msgstr " — не UCI-движок? Для движка WinBoard выберите протокол WinBoard."
 
+msgid "! a best move hard to find: the first pass of the analysis preferred another, and it leads the next by 10 points of expected score. !! a sound sacrifice or the only winning move. !? a risky try that works: not the best, less than an inaccuracy behind, and the reply played loses."
+msgstr "! — лучший ход, который трудно найти: первый проход анализа предпочёл другой, а этот опережает следующий на 10 пунктов ожидаемого результата. !! — корректная жертва или единственный выигрывающий ход. !? — рискованная попытка, которая удаётся: не лучший ход, отстаёт меньше чем на неточность, а сыгранный ответ проигрывает."
+
 msgid "! {} pair with one game only"
 msgid_plural "! {} pairs with one game only"
 msgstr[0] "! {} пара только с одной партией"
@@ -73,6 +76,9 @@ msgstr[2] "! {} пар только с одной партией"
 
 msgid "! {} wrong PVs, on the moves in this colour"
 msgstr "! неверных PV: {}, в ходах этого цвета"
+
+msgid "#N, direct mate"
+msgstr "#N, прямой мат"
 
 msgid "%.1f pawns"
 msgstr "%.1f пешки"
@@ -140,6 +146,9 @@ msgstr "(по языку системы)"
 msgid "(choose)"
 msgstr "(выбрать)"
 
+msgid "(dual)"
+msgstr "(дуаль)"
+
 msgid "(left out: {} voided, {} duplicates, {} crashes)"
 msgstr "(исключены: аннулированных {}, дубликатов {}, вылетов {})"
 
@@ -169,6 +178,9 @@ msgstr "(у вас: пока без рейтинга)"
 
 msgid "(you: {})"
 msgstr "(у вас: {})"
+
+msgid "({} behind the best)"
+msgstr "(на {} хуже лучшего)"
 
 msgid "({} does not know it)"
 msgstr "({} его не поддерживает)"
@@ -229,6 +241,12 @@ msgstr[2] "+{} очков"
 
 msgid ", CPU affinity"
 msgstr ", привязка к CPU"
+
+msgid ", and it was missed"
+msgstr ", и такой ход упущен"
+
+msgid ", and it was played"
+msgstr ", и такой ход сыгран"
 
 msgid ", and {} tournament of unknown length"
 msgid_plural ", and {} tournaments of unknown length"
@@ -313,6 +331,9 @@ msgstr "1 нелегальный ход"
 
 msgid "1 loss on time"
 msgstr "1 поражение по времени"
+
+msgid "1 move, {}"
+msgstr "1 ход, {}"
 
 msgid "1 point"
 msgstr "1 очко"
@@ -509,6 +530,9 @@ msgstr "Щелчок выбирает его для следующей сери�
 msgid "A click chooses the game; a double click follows it on the board."
 msgstr "Щелчок выбирает партию; двойной щелчок — следить за ней на доске."
 
+msgid "A click goes back to the position kept and plays it. Scores are White's."
+msgstr "Щелчок возвращает к закреплённой позиции и делает этот ход. Оценки — с точки зрения белых."
+
 msgid "A click goes to the move"
 msgstr "Щелчок — переход к ходу"
 
@@ -563,8 +587,14 @@ msgstr "Щелчок запускает эндшпиль; затем ↑ ↓ в�
 msgid "A click plays it on the Board page"
 msgstr "Щелчок делает этот ход на странице «Доска»"
 
+msgid "A click plays it. Scores are White's."
+msgstr "Щелчок делает этот ход. Оценки — с точки зрения белых."
+
 msgid "A click plays the move on the Board page; ↑ ↓ and Enter as in the Tree tab; the evaluation's source and depth at the cursor."
 msgstr "Щелчок делает ход на странице «Доска»; ↑ ↓ и Enter — как на вкладке «Дерево»; источник и глубина оценки — под курсором."
+
+msgid "A click puts it back in the search."
+msgstr "Щелчок возвращает его в расчёт."
 
 msgid "A click puts it first, moves, replaces or removes it."
 msgstr "Щелчок ставит его первым, перемещает, заменяет или удаляет."
@@ -574,6 +604,9 @@ msgstr "Щелчок ставит выбранную фигуру (повтор�
 
 msgid "A click sets its criteria · the right button: rename, delete · in Ctrl+K too"
 msgstr "Щелчок задаёт его условия · правая кнопка: переименовать, удалить · также в Ctrl+K"
+
+msgid "A click shows it on the board; Escape hides it."
+msgstr "Щелчок показывает его на доске; Esc скрывает."
 
 msgid "A click shows its {} game in the list"
 msgid_plural "A click shows its {} games in the list"
@@ -679,6 +712,9 @@ msgstr "Двойной щелчок по такому файлу открыва�
 
 msgid "A double click on such a file opens RookStudio: one game on the Board, several on the Databases page. On Windows, RookStudio becomes the program of the types no other program has, and is offered by Open with for the others; on Linux, the file manager offers it, and you choose it."
 msgstr "Двойной щелчок по такому файлу открывает RookStudio: одну партию — на странице «Доска», несколько — на странице «Базы». В Windows RookStudio становится программой для тех типов, у которых нет другой программы, а для остальных предлагается в меню «Открыть с помощью»; в Linux его предлагает файловый менеджер, а выбираете его вы."
+
+msgid "A double click opens it on the Board, with its review."
+msgstr "Двойной щелчок открывает её на странице «Доска», с её разбором."
 
 msgid "A double click opens it on the Board."
 msgstr "Двойной щелчок открывает её на странице «Доска»."
@@ -1025,6 +1061,9 @@ msgstr "Невозможная позиция, сохранена как диа�
 msgid "A position the tablebases win only past the 50-move rule (a cursed win) is adjudicated a win rather than a draw (-tbignore50)."
 msgstr "Позиция, которую таблицы выигрывают лишь за пределами правила 50 ходов («проклятый выигрыш»), присуждается как выигрыш, а не ничья (-tbignore50)."
 
+msgid "A position, at the last pass"
+msgstr "Узлов на позицию в последнем проходе"
+
 msgid "A preset of the program."
 msgstr "Готовый профиль программы."
 
@@ -1033,6 +1072,9 @@ msgstr "Готовый профиль с этим именем: ваш займ�
 
 msgid "A private key file, RSA or Ed25519 (~/.ssh/id_ed25519): its passphrase, if it has one, is asked once a session and never saved."
 msgstr "Файл закрытого ключа, RSA или Ed25519 (~/.ssh/id_ed25519): его парольная фраза, если она есть, запрашивается один раз за сеанс и никогда не сохраняется."
+
+msgid "A problem has one or two: this is likely a game's position, not a helpmate. The others would be cooks."
+msgstr "У задачи их одно или два: скорее всего, это позиция из партии, а не кооперативный мат. Остальные были бы побочными решениями."
 
 msgid "A profile of this name: it is replaced."
 msgstr "Профиль с этим именем: он будет заменён."
@@ -1063,6 +1105,9 @@ msgstr "Проекту нужен движок: добавьте его из б�
 
 msgid "A puzzle"
 msgstr "Задача"
+
+msgid "A queue takes {} games at most: choose fewer, or filter the list."
+msgstr "Очередь вмещает не больше {} партий: выберите меньше или отфильтруйте список."
 
 msgid "A quick look"
 msgstr "Беглый взгляд"
@@ -1099,6 +1144,9 @@ msgstr "Результат, которому противоречит конеч
 
 msgid "A right click: their dossier, or their FIDE card asked of Lichess (the name only, without an account)."
 msgstr "Правый щелчок: досье игрока или его карточка ФИДЕ, запрошенная у Lichess (только имя, без учётной записи)."
+
+msgid "A risky try: the reply played loses."
+msgstr "Рискованная попытка: сыгранный ответ проигрывает."
 
 msgid "A root added: the project's time is shared between its roots"
 msgstr "Корень добавлен: время проекта делится между его корнями"
@@ -1151,11 +1199,17 @@ msgstr "Пешки одной стороны"
 msgid "A single player of that name on the list."
 msgstr "В списке единственный игрок с таким именем."
 
+msgid "A skipped game stays in the list; Restart puts it at the head. Each pass done is written to the disk: a power cut loses nothing, the queue goes on where it was."
+msgstr "Пропущенная партия остаётся в списке; «Перезапустить» ставит её в начало. Каждый выполненный проход записывается на диск: при отключении питания ничего не теряется, и очередь продолжает с того места, где была."
+
 msgid "A small request to theweekinchess.com while RookStudio is open; the new issue is offered on the Home page, never added without you."
 msgstr "Небольшой запрос к theweekinchess.com, пока RookStudio открыт; новый выпуск предлагается на странице «Главная» и никогда не добавляется без вас."
 
 msgid "A sound for each move"
 msgstr "Звук на каждый ход"
+
+msgid "A sound sacrifice."
+msgstr "Корректная жертва."
 
 msgid "A sound when the analysis swings"
 msgstr "Звук при резкой смене оценки"
@@ -1174,6 +1228,9 @@ msgstr "Начальная позиция от 0 до 959; 518 — обычна�
 
 msgid "A step says a move (“the bishop takes on h7 with check”) or a position (“the queen on h5”). A move is also set by playing it on the small board."
 msgstr "Шаг задаёт ход («слон берёт на h7 с шахом») или позицию («ферзь на h5»). Ход можно задать и сыграв его на маленькой доске."
+
+msgid "A stipulation as #2, h#3 or s#4"
+msgstr "Задание вида #2, h#3 или s#4"
 
 msgid "A study"
 msgstr "Исследование"
@@ -1247,6 +1304,9 @@ msgstr "Турнир — это партии одного соревновани
 msgid "A variation"
 msgstr "Вариант"
 
+msgid "A version of the database is taken before the first game written (Databases › Versions gives it back). What an annotator wrote stays: a move they judged keeps its symbol."
+msgstr "Перед записью первой партии создаётся версия базы (Базы › Версии возвращает её). Написанное комментатором остаётся: ход, который он оценил, сохраняет свой знак."
+
 msgid "A web page"
 msgstr "Веб-страница"
 
@@ -1258,6 +1318,9 @@ msgstr "Победа присуждена {} там, где по таблица�
 
 msgid "A win is worth 2 points, a draw 1. After two wins in a row, the next ones count double."
 msgstr "Победа приносит 2 очка, ничья — 1. После двух побед подряд следующие считаются вдвойне."
+
+msgid "A word at the head for a game well played"
+msgstr "Похвала в начале партии за хорошую игру"
 
 msgid "A year ago"
 msgstr "За последний год"
@@ -1316,6 +1379,9 @@ msgstr "Около {}, на {} выше вашего рейтинга"
 msgid "About {}, {} below your rating"
 msgstr "Около {}, на {} ниже вашего рейтинга"
 
+msgid "Above, White's positions; below, Black's. A click shows the move."
+msgstr "Сверху — позиции белых, снизу — чёрных. Щелчок показывает ход."
+
 msgid "Accept"
 msgstr "Принять"
 
@@ -1340,8 +1406,14 @@ msgstr[0] "По её индексу (.{}), без открытия ходов: �
 msgstr[1] "По её индексу (.{}), без открытия ходов: партий — {} (включая удалённые, если они есть)"
 msgstr[2] "По её индексу (.{}), без открытия ходов: партий — {} (включая удалённые, если они есть)"
 
+msgid "Accuracy"
+msgstr "Точность"
+
 msgid "Accuracy by each analysis: {}"
 msgstr "Точность по каждому анализу: {}"
+
+msgid "Accuracy in them"
+msgstr "Точность в них"
 
 msgid "Accuracy: opening {}, middlegame {}, endgame {}."
 msgstr "Точность: дебют {}, миттельшпиль {}, эндшпиль {}."
@@ -1409,6 +1481,9 @@ msgstr "Добавить в «{}»"
 msgid "Add the engine to test first: it is the first participant."
 msgstr "Сначала добавьте тестируемый движок: это первый участник."
 
+msgid "Add the game to the analysis queue"
+msgstr "Добавить партию в очередь анализа"
+
 msgid "Add the programs of this folder"
 msgstr "Добавить программы из этой папки"
 
@@ -1459,6 +1534,9 @@ msgstr "Добавить {} в репертуар"
 
 msgid "Added to elo0 and elo1, for a test against a version known to be stronger or weaker by that much: the SPRT is given [elo0 + bias, elo1 + bias]."
 msgstr "Прибавляется к elo0 и elo1 — для теста против версии, которая заведомо сильнее или слабее на столько: SPRT получает [elo0 + сдвиг, elo1 + сдвиг]."
+
+msgid "Added to the queue “{}”"
+msgstr "Добавлено в очередь «{}»"
 
 msgid "Added together"
 msgstr "Объединяются"
@@ -1519,6 +1597,9 @@ msgstr "Привязка к CPU не применяется: движок исп
 
 msgid "After"
 msgstr "После"
+
+msgid "After a good move, another one worth as much"
+msgstr "После хорошего хода — другой, не хуже"
 
 msgid "After a hint: missed. Your rating {}"
 msgstr "После подсказки: не решено. Ваш рейтинг {}"
@@ -1847,6 +1928,9 @@ msgstr "Арена"
 msgid "An assistant that comments on your games and answers your questions, on your machine"
 msgstr "Ассистент, который комментирует ваши партии и отвечает на ваши вопросы, — прямо на вашем компьютере"
 
+msgid "An endgame reached"
+msgstr "Достигнут эндшпиль"
+
 msgid "An engine"
 msgstr "Движок"
 
@@ -1934,6 +2018,9 @@ msgstr "Анализировать отслеживаемую партию"
 msgid "Analyse the game shown"
 msgstr "Анализировать показанную партию"
 
+msgid "Analyse these games…"
+msgstr "Анализировать эти партии…"
+
 msgid "Analyse these positions · Enter"
 msgstr "Анализировать эти позиции · Enter"
 
@@ -1999,6 +2086,12 @@ msgstr "Аннотировать партию"
 
 msgid "Annotated PGN files and Lichess studies, their notes in the Tree tab"
 msgstr "Аннотированные файлы PGN и исследования Lichess, их заметки — на вкладке «Дерево»"
+
+msgid "Annotating…"
+msgstr "Аннотирование…"
+
+msgid "Annotation: {}"
+msgstr "Аннотация: {}"
 
 msgid "Annotator"
 msgstr "Комментатор"
@@ -2372,6 +2465,9 @@ msgstr "С первой попытки"
 msgid "At the import, a game already there from another source is told in its report, with “Merge them”: never merged without your click."
 msgstr "При импорте партия, уже имеющаяся из другого источника, указывается в отчёте с кнопкой «Слить их»: без вашего щелчка ничего не сливается."
 
+msgid "At the key moments, a capture, a check or the first pass's choice that loses a mistake at least, with the reply that refutes it; the analysis's engine weighs them, three at most a move."
+msgstr "В ключевые моменты — взятие, шах или выбор первого прохода, которые проигрывают не меньше ошибки, с опровергающим ответом; движок анализа проверяет их, не больше трёх на ход."
+
 msgid "At the next launch, a game still being played comes back on the Board."
 msgstr "При следующем запуске ещё идущая партия вернётся на доску."
 
@@ -2561,6 +2657,9 @@ msgstr "Вернуться к мозаике"
 msgid "Back to the mosaic · Esc"
 msgstr "Вернуться к мозаике · Esc"
 
+msgid "Back to the position {} is kept on"
+msgstr "Вернуться к позиции, на которой закреплён {}"
+
 msgid "Back to the report"
 msgstr "Назад к отчёту"
 
@@ -2699,6 +2798,9 @@ msgstr "Лучший: {} ({})"
 msgid "Better is"
 msgstr "Лучше было"
 
+msgid "Better lines"
+msgstr "Лучшие варианты"
+
 msgid "Between moves"
 msgstr "Между ходами"
 
@@ -2737,6 +2839,12 @@ msgstr "Чёрные внизу, когда ход чёрных"
 
 msgid "Black disconnects"
 msgstr "Чёрные отключились"
+
+msgid "Black had the harder game to play: {} sharp position"
+msgid_plural "Black had the harder game to play: {} sharp positions"
+msgstr[0] "Чёрным было играть труднее: {} острая позиция"
+msgstr[1] "Чёрным было играть труднее: {} острые позиции"
+msgstr[2] "Чёрным было играть труднее: {} острых позиций"
 
 msgid "Black has compensation for the material"
 msgstr "У чёрных компенсация за материал"
@@ -2809,6 +2917,9 @@ msgstr "Победа чёрных по присуждению: Syzygy"
 
 msgid "Black wins without it"
 msgstr "без него чёрные выигрывают"
+
+msgid "Black {} %"
+msgstr "Чёрные {} %"
 
 msgid "Black ×2"
 msgstr "Чёрные ×2"
@@ -3107,6 +3218,9 @@ msgstr "По дебютам"
 msgid "By score"
 msgstr "По очкам"
 
+msgid "By the first moves"
+msgstr "По первым ходам"
+
 msgid "By theme"
 msgstr "По темам"
 
@@ -3142,6 +3256,12 @@ msgstr "Отозвать вызов"
 
 msgid "Call the seek back"
 msgstr "Отозвать заявку"
+
+msgid "Calm"
+msgstr "Спокойная"
+
+msgid "Calm: four moves or more hold, the evaluation still. Technical: two or three hold. Sharp: one only, or the evaluation moves 0.75 or more from one depth to the next. Very sharp: both. A move holds within 0.50 of the best, or keeping a win or the tables' verdict."
+msgstr "Спокойная: держатся четыре хода или больше, оценка стабильна. Техническая: держатся два или три. Острая: только один, или оценка сдвигается на 0.75 и больше от одной глубины к следующей. Очень острая: и то и другое. Ход держится, если он в пределах 0.50 от лучшего или сохраняет выигрыш либо вердикт таблиц."
 
 msgid "Cancel"
 msgstr "Отмена"
@@ -3674,6 +3794,9 @@ msgstr "Щелчок — сортировка; правый щелчок — в�
 msgid "Click to take this name away."
 msgstr "Щёлкните, чтобы убрать это имя."
 
+msgid "Click: back to the position kept, the line played up to this move."
+msgstr "Щелчок: вернуться к закреплённой позиции и сыграть вариант до этого хода."
+
 msgid "Click: hide it."
 msgstr "Щелчок: скрыть."
 
@@ -3709,6 +3832,12 @@ msgstr "Закрыть RookStudio?"
 
 msgid "Close anyway"
 msgstr "Всё равно закрыть"
+
+msgid "Close every move"
+msgstr "Закрыть «Все ходы»"
+
+msgid "Close every move · Alt+E"
+msgstr "Закрыть «Все ходы» · Alt+E"
 
 msgid "Close it"
 msgstr "Закрыть её"
@@ -3902,6 +4031,9 @@ msgstr "Контроль"
 msgid "Converting an advantage"
 msgstr "Реализация преимущества"
 
+msgid "Cooks"
+msgstr "Побочные решения"
+
 msgid "Coordinates"
 msgstr "Координаты"
 
@@ -3983,11 +4115,20 @@ msgstr "Копировать диаграмму"
 msgid "Copy the image"
 msgstr "Копировать изображение"
 
+msgid "Copy the lines"
+msgstr "Копировать линии"
+
+msgid "Copy the lines in English"
+msgstr "Копировать линии на английском"
+
 msgid "Copy the list"
 msgstr "Копировать список"
 
 msgid "Copy the report"
 msgstr "Копировать отчёт"
+
+msgid "Copy the result"
+msgstr "Копировать результат"
 
 msgid "Copy the story of the game"
 msgstr "Копировать историю партии"
@@ -4289,6 +4430,9 @@ msgstr "По умолчанию"
 msgid "Default layout"
 msgstr "Раскладка по умолчанию"
 
+msgid "Defence"
+msgstr "Защита"
+
 msgid "Defenders drawn away"
 msgstr "Отвлечение защитников"
 
@@ -4321,6 +4465,9 @@ msgstr "Удалить профиль {}?"
 
 msgid "Delete the project"
 msgstr "Удалить проект"
+
+msgid "Delete the queue"
+msgstr "Удалить очередь"
 
 msgid "Delete the set “{}” and its {} cycle."
 msgid_plural "Delete the set “{}” and its {} cycles."
@@ -4465,6 +4612,9 @@ msgstr "Досье «{}»: в ваших базах нет партий"
 
 msgid "Dossier: {}"
 msgstr "Досье: {}"
+
+msgid "Double attacks"
+msgstr "Двойные удары"
 
 msgid "Double bishop mate"
 msgstr "Мат двумя слонами"
@@ -4727,6 +4877,9 @@ msgstr "Последний выпуск каждого движка запраш
 msgid "Each engine's own"
 msgstr "Свои у каждого движка"
 
+msgid "Each game's review, kept with it in the profile: opening the game shows it at once"
+msgstr "Разбор каждой партии хранится вместе с ней в профиле: при открытии партии он виден сразу"
+
 msgid "Each group merged into one game, the fullest of each field; the others marked deleted. The results that differ are left to you."
 msgstr "Каждая группа сливается в одну партию с самыми полными значениями полей; остальные помечаются удалёнными. Разные результаты остаются на ваше решение."
 
@@ -4759,6 +4912,9 @@ msgstr "Каждая пара — две партии одним дебютом 
 
 msgid "Each plays on in its own process. The window shows them again at its next launch; rookstudio --attach <folder> talks with one from a terminal."
 msgstr "Каждый продолжает играть в своём процессе. Окно снова покажет их при следующем запуске; rookstudio --attach <папка> связывается с одним из них из терминала."
+
+msgid "Each position out of theory searched again with {} lines, {} nodes, on one thread: how many moves held (within 0.50 of the best), how far the evaluation moved from one depth to the next. Sharp: one move only held, or the evaluation swung."
+msgstr "Каждая позиция вне теории рассчитывается заново: линий — {}, узлов — {}, в один поток; сколько ходов держалось (в пределах 0.50 от лучшего) и насколько оценка сдвигалась от одной глубины к следующей. Острая: держался только один ход, или оценка колебалась."
 
 msgid "Each round is two games, colours reversed, against an engine with a similar score."
 msgstr "Каждый тур — две партии с переменой цветов против движка с близким результатом."
@@ -5219,6 +5375,12 @@ msgstr "У каждого ключевого момента уже есть ко
 msgid "Every kind {}"
 msgstr "Все виды {}"
 
+msgid "Every legal move evaluated"
+msgstr "Оценка всех легальных ходов"
+
+msgid "Every legal move searched at once, a little less deep than the analysis, with what each does; then the engine goes back to its lines."
+msgstr "Все легальные ходы рассчитываются сразу, чуть менее глубоко, чем в анализе, с тем, что делает каждый; затем движок возвращается к своим линиям."
+
 msgid "Every line exchanged with the engines during this game:\n{}"
 msgstr "Все строки обмена с движками за эту партию:\n{}"
 
@@ -5248,6 +5410,9 @@ msgstr "Все ходы книги удалось декодировать в и
 
 msgid "Every move searches this many nodes: the same moves however fast the machine, and as many games at once as it has hardware threads."
 msgstr "Каждый ход ищет столько узлов: те же ходы при любой скорости машины, и столько партий одновременно, сколько у неё аппаратных потоков."
+
+msgid "Every move · Alt+E"
+msgstr "Все ходы · Alt+E"
 
 msgid "Every move, evaluation and name it quotes comes from the review."
 msgstr "Каждый ход, каждая оценка и каждое имя, которые она приводит, взяты из разбора."
@@ -5726,11 +5891,17 @@ msgstr "В течение"
 msgid "For Black"
 msgstr "Для чёрных"
 
+msgid "For Black, to move:"
+msgstr "Ход чёрных:"
+
 msgid "For TLCV, node-tlcv and Livius: one game at a time, with the engines' searches, and the crosstable after every game."
 msgstr "Для TLCV, node-tlcv и Livius: по одной партии, с поиском движков и перекрёстной таблицей после каждой партии."
 
 msgid "For White"
 msgstr "Для белых"
+
+msgid "For White, to move:"
+msgstr "Ход белых:"
 
 msgid "For a PGN book: number of plies kept. -1 = all."
 msgstr "Для книги PGN: число сохраняемых полуходов. -1 = все."
@@ -5891,6 +6062,9 @@ msgstr "Только по партиям, с соответствующим Draw
 msgid "From the moves: {} · {}"
 msgstr "По ходам: {} · {}"
 
+msgid "From the position on the Board. The Board's analysis stops meanwhile; a tournament that starts keeps its cores first."
+msgstr "С позиции на Доске. Анализ Доски на это время останавливается; начавшийся турнир первым забирает свои ядра."
+
 msgid "From the position on the board"
 msgstr "Из позиции на доске"
 
@@ -5948,14 +6122,14 @@ msgstr "Партия отменена"
 msgid "Game aborted: a first move did not come in time"
 msgstr "Партия отменена: первый ход не был сделан вовремя"
 
-msgid "Game annotated: evaluations and symbols · Ctrl+Z takes it back"
-msgstr "Партия аннотирована: оценки и знаки · Ctrl+Z — отменить"
+msgid "Game annotated · Ctrl+Z takes it back"
+msgstr "Партия аннотирована · Ctrl+Z — отменить"
 
-msgid "Game annotated: evaluations, symbols and {} better line · Ctrl+Z takes it back"
-msgid_plural "Game annotated: evaluations, symbols and {} better lines · Ctrl+Z takes it back"
-msgstr[0] "Партия аннотирована: оценки, знаки и {} лучший вариант · Ctrl+Z — отменить"
-msgstr[1] "Партия аннотирована: оценки, знаки и {} лучших варианта · Ctrl+Z — отменить"
-msgstr[2] "Партия аннотирована: оценки, знаки и {} лучших вариантов · Ctrl+Z — отменить"
+msgid "Game annotated, {} line added · Ctrl+Z takes it all back"
+msgid_plural "Game annotated, {} lines added · Ctrl+Z takes it all back"
+msgstr[0] "Партия аннотирована, добавлен {} вариант · Ctrl+Z — отменить всё"
+msgstr[1] "Партия аннотирована, добавлено {} варианта · Ctrl+Z — отменить всё"
+msgstr[2] "Партия аннотирована, добавлено {} вариантов · Ctrl+Z — отменить всё"
 
 msgid "Game interrupted"
 msgstr "Партия прервана"
@@ -6137,6 +6311,9 @@ msgstr "Glicko-2, как Lichess оценивает задачи: задача, 
 msgid "Gloss %.0f %%"
 msgstr "Глянец %.0f %%"
 
+msgid "Go back"
+msgstr "Вернуться"
+
 msgid "Go on"
 msgstr "Продолжить"
 
@@ -6244,6 +6421,9 @@ msgstr "H0 принята"
 
 msgid "H1 accepted"
 msgstr "H1 принята"
+
+msgid "HOW HARD IT WAS TO PLAY"
+msgstr "НАСКОЛЬКО ТРУДНО БЫЛО ИГРАТЬ"
 
 msgid "HTML page"
 msgstr "Страница HTML"
@@ -6404,6 +6584,9 @@ msgstr "Скрыть угрозу"
 msgid "High key"
 msgstr "Высокий ключ"
 
+msgid "Highlight, in a word at the move"
+msgstr "Отмечать словом у хода"
+
 msgid "Hint · Alt+H ({} left)"
 msgstr "Подсказка · Alt+H (осталось: {})"
 
@@ -6442,6 +6625,9 @@ msgstr "Насколько глубоко идёт анализ партии."
 
 msgid "How games ended"
 msgstr "Как заканчивались партии"
+
+msgid "How hard each position was: {} of {} searched…"
+msgstr "Трудность каждой позиции: рассчитано {} из {}…"
 
 msgid "How long the engine may take to answer uciok when started and isready at the start of each game: more for an engine that loads a large network or hash table. Usually {} s."
 msgstr "Сколько времени движок может отвечать на uciok при запуске и на isready в начале каждой партии: больше для движка, который загружает большую сеть или хеш-таблицу. Обычно {} с."
@@ -6683,6 +6869,9 @@ msgstr "В порядке коллекции, серия из 20, с того м
 msgid "In the database"
 msgstr "В базе"
 
+msgid "In the database's games: the evaluations ([%eval]) and the annotation, with your settings of “Annotate the game”"
+msgstr "В партиях базы: оценки ([%eval]) и аннотация, с вашими настройками «Аннотировать партию»"
+
 msgid "In the database's table of names: the games stay as they are written."
 msgstr "В таблице имён базы: партии остаются в том виде, в каком записаны."
 
@@ -6709,6 +6898,12 @@ msgstr "В теории ›"
 
 msgid "In the variations too"
 msgstr "И в вариантах"
+
+msgid "In their {} sharp position: {}."
+msgid_plural "In their {} sharp positions: {}."
+msgstr[0] "В их {} острой позиции: {}."
+msgstr[1] "В их {} острых позициях: {}."
+msgstr[2] "В их {} острых позициях: {}."
 
 msgid "In {} game. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
 msgid_plural "In {} games. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
@@ -7124,6 +7319,9 @@ msgstr "Его папка {} содержит больше {} файлов: пр
 msgid "Its former path there, {}, is left as it was."
 msgstr "Его прежний путь там, {}, остаётся как был."
 
+msgid "Its game"
+msgstr "Партия"
+
 msgid "Its game is over."
 msgstr "Его партия окончена."
 
@@ -7189,6 +7387,12 @@ msgstr "Его партии, каждая со своим туром, и таб�
 
 msgid "Its hash checked, it answered uci: {} is in the library."
 msgstr "Хеш проверен, движок ответил на uci: {} в библиотеке."
+
+msgid "Its lines as text in English piece letters, for a forum read everywhere."
+msgstr "Его линии текстом с английскими буквами фигур — для форума, который читают по всему миру."
+
+msgid "Its lines as text, with the engine, the depth and the FEN, in the interface's piece letters; in English from its menu."
+msgstr "Его линии текстом, с движком, глубиной и FEN, буквами фигур интерфейса; на английском — из его меню."
 
 msgid "Its logs folder keeps the engine log of every game that ended badly."
 msgstr "Его папка logs хранит журнал движка каждой партии, закончившейся неудачно."
@@ -7382,6 +7586,9 @@ msgstr "Снова вступает в арену: Lichess подбирает в
 msgid "Judge the moves with it"
 msgstr "Оценивать ходы по нему"
 
+msgid "Judge the position by fast games"
+msgstr "Оценить позицию быстрыми партиями"
+
 msgid "Judged by {}: {}, the engine of the review, is no longer in the library."
 msgstr "Оценено движком {}: {}, движка разбора, больше нет в библиотеке."
 
@@ -7418,6 +7625,12 @@ msgstr "Оставить как диаграмму"
 msgid "Keep both"
 msgstr "Оставить обе"
 
+msgid "Keep here"
+msgstr "Закрепить здесь"
+
+msgid "Keep here · Alt+P"
+msgstr "Закрепить здесь · Alt+P"
+
 msgid "Keep it"
 msgstr "Оставить"
 
@@ -7447,6 +7660,9 @@ msgstr "Сохранить ничью"
 
 msgid "Keep the engine log of every game"
 msgstr "Сохранять журнал движков для каждой партии"
+
+msgid "Keep the engine on this position"
+msgstr "Закрепить движок на этой позиции"
 
 msgid "Keep the game in"
 msgstr "Сохранить партию в"
@@ -7478,6 +7694,9 @@ msgstr "Сохранить выигрыш"
 msgid "Keep them"
 msgstr "Оставить"
 
+msgid "Keep them in a database (“Test games”)"
+msgstr "Сохранить их в базе («Тестовые партии»)"
+
 msgid "Keep them running and quit"
 msgstr "Оставить играть и выйти"
 
@@ -7492,6 +7711,9 @@ msgstr "Сохранить этот поиск…"
 
 msgid "Keep what can be read"
 msgstr "Сохранить то, что читается"
+
+msgid "Keep {} on this position"
+msgstr "Закрепить {} на этой позиции"
 
 msgid "Keep {} too"
 msgstr "Оставить и {}"
@@ -7532,6 +7754,9 @@ msgstr "Сохранено в «{}»: его партии и таблица, п�
 msgid "Kept on purpose (“Keep … too”): never deleted."
 msgstr "Сохранена намеренно («Оставить и …»): никогда не удаляется."
 
+msgid "Kept on {}"
+msgstr "Закреплён: {}"
+
 msgid "Kept searches"
 msgstr "Сохранённые поиски"
 
@@ -7562,8 +7787,17 @@ msgstr "Хранятся вместе с разбором, рядом с ход�
 msgid "Kept with this tournament in your profile; the database is unchanged."
 msgstr "Хранится с этим турниром в вашем профиле; база не меняется."
 
+msgid "Kept · Alt+P lets it go"
+msgstr "Закреплён · Alt+P — отпустить"
+
+msgid "Kept · let go"
+msgstr "Закреплён · отпустить"
+
 msgid "Kept: {}"
 msgstr "Хранится список за {}"
+
+msgid "Key"
+msgstr "Ключ"
 
 msgid "Key file"
 msgstr "Файл ключа"
@@ -7706,8 +7940,14 @@ msgstr "Выйти · Esc"
 msgid "Left out, the comments the assistant wrote stay here only."
 msgstr "Если не отмечено, комментарии ассистента остаются только здесь."
 
+msgid "Length"
+msgstr "Длина"
+
 msgid "Less"
 msgstr "Меньше"
+
+msgid "Let {} follow the board again"
+msgstr "Отпустить {}: снова следовать за доской"
 
 msgid "Letter case and spaces aside."
 msgstr "Без учёта регистра и пробелов."
@@ -8465,6 +8705,15 @@ msgstr "Строка {}: «{}» здесь лишнее."
 msgid "Lines"
 msgstr "Линии"
 
+msgid "Lines from the blunder ??"
+msgstr "Варианты с грубой ошибки ??"
+
+msgid "Lines from the inaccuracy ?!"
+msgstr "Варианты с неточности ?!"
+
+msgid "Lines from the mistake ?"
+msgstr "Варианты с ошибки ?"
+
 msgid "Lines kept above (centipawns, White)"
 msgstr "Варианты выше (сантипешки, белые)"
 
@@ -8572,6 +8821,9 @@ msgstr "Лондонская система"
 
 msgid "Long puzzle"
 msgstr "Длинная задача"
+
+msgid "Longest difficult stretch"
+msgstr "Самый длинный трудный отрезок"
 
 msgid "Longest winning streak"
 msgstr "Самая длинная серия побед"
@@ -8897,6 +9149,9 @@ msgstr "Матч, 1000 партий"
 msgid "Matches in a bracket, the winner goes through; tiebreak pairs of games when a match is tied. The list order is the seeding."
 msgstr "Матчи по сетке, победитель проходит дальше; при равном счёте — тай-брейк из пар партий. Порядок списка задаёт посев."
 
+msgid "Mate"
+msgstr "Мат"
+
 msgid "Mate in 1"
 msgstr "Мат в 1 ход"
 
@@ -8921,11 +9176,17 @@ msgstr[0] "Мат в {} ход (таблицы: {})"
 msgstr[1] "Мат в {} хода (таблицы: {})"
 msgstr[2] "Мат в {} ходов (таблицы: {})"
 
+msgid "Mate threats"
+msgstr "Угрозы мата"
+
 msgid "Material"
 msgstr "Материал"
 
 msgid "Material difference, in pawns, from White's side."
 msgstr "Разница в материале, в пешках, с точки зрения белых."
+
+msgid "Material not taken"
+msgstr "Невзятый материал"
 
 msgid "Mates"
 msgstr "Маты"
@@ -9166,6 +9427,9 @@ msgstr "Ходы удалены · Ctrl+Z — вернуть"
 
 msgid "Moves in a row…"
 msgstr "Ходов подряд…"
+
+msgid "Moves that held in them"
+msgstr "Державшиеся ходы в них"
 
 msgid "Moves you played, not in the tree yet: Enter sends them to the head of the queue."
 msgstr "Ваши ходы, ещё не в дереве: Enter ставит их в начало очереди."
@@ -9452,6 +9716,9 @@ msgstr "Нет повторяющихся партий"
 msgid "No endgame table knows this position."
 msgstr "Эта позиция не известна ни одной эндшпильной таблице."
 
+msgid "No engine"
+msgstr "Нет движка"
+
 msgid "No engine and rating found in this text."
 msgstr "В этом тексте не найдено ни движков, ни рейтингов."
 
@@ -9487,6 +9754,9 @@ msgstr "Нет движка для разбора: добавьте его на 
 
 msgid "No engine to score with: add one on the Engines page."
 msgstr "Нет движка для оценки: добавьте его на странице «Движки»."
+
+msgid "No engine yet"
+msgstr "Движка пока нет"
 
 msgid "No engine yet. Click Add."
 msgstr "Движков пока нет. Нажмите «Добавить»."
@@ -9637,6 +9907,12 @@ msgstr "Для {} не выбран файл ключа: выберите его
 
 msgid "No legal move begins so"
 msgstr "Ни один легальный ход так не начинается"
+
+msgid "No legal move here"
+msgstr "Здесь нет легальных ходов"
+
+msgid "No line yet: Alt+A first"
+msgstr "Линий пока нет: сначала Alt+A"
 
 msgid "No longer a critical position · Ctrl+Z brings it back"
 msgstr "Больше не критическая позиция · Ctrl+Z — вернуть"
@@ -9857,6 +10133,12 @@ msgstr "По мнению движка, в этой партии нет ни ж�
 msgid "No section matches."
 msgstr "Подходящих разделов нет."
 
+msgid "No solution."
+msgstr "Решения нет."
+
+msgid "No solution: no first move mates in time whatever the defence."
+msgstr "Решения нет: ни один первый ход не ведёт к мату в срок при любой защите."
+
 msgid "No sound device could be opened: the log says why."
 msgstr "Не удалось открыть звуковое устройство: причина в журнале."
 
@@ -10033,6 +10315,9 @@ msgstr "Обычно"
 
 msgid "Normalized Elo (fishtest, OpenBench), with its 95 % interval."
 msgstr "Elo в нормализованной шкале (fishtest, OpenBench), с интервалом 95 %."
+
+msgid "Not"
+msgstr "Плохо"
 
 msgid "Not (the contrary)"
 msgstr "Не (наоборот)"
@@ -10216,6 +10501,9 @@ msgstr "В партии нечего показывать: ни ключевых
 
 msgid "Nothing leaves the machine."
 msgstr "Ничего не уходит с компьютера."
+
+msgid "Nothing leaves the machine. The queue shows in “In progress” on the Home page too."
+msgstr "Ничего не уходит с компьютера. Очередь видна и в разделе «Выполняется» на странице «Главная»."
 
 msgid "Nothing leaves the machine: Lichess's games need a linked account."
 msgstr "Ничего не уходит с компьютера: для партий Lichess нужна привязанная учётная запись."
@@ -10486,6 +10774,9 @@ msgstr "Когда партия закончится."
 
 msgid "Once the game played on the board is over."
 msgstr "Когда партия на доске закончится."
+
+msgid "Once they are done: Ctrl+← and Ctrl+→ from one game to the next."
+msgstr "Когда они закончатся: Ctrl+← и Ctrl+→ — от одной партии к другой."
 
 msgid "Once your live game is over."
 msgstr "Когда закончится ваша партия в реальном времени."
@@ -10940,6 +11231,9 @@ msgstr "Исходная"
 msgid "Other computers to run tournaments on, reached with SSH."
 msgstr "Другие компьютеры для турниров, доступные по SSH."
 
+msgid "Other endgames"
+msgstr "Прочие эндшпили"
+
 msgid "Other moves between"
 msgstr "Другие ходы между ними"
 
@@ -11078,6 +11372,9 @@ msgstr "Часть FEN или ходы книги PGN (e4 e5 Nf3)."
 msgid "Participants"
 msgstr "Участники"
 
+msgid "Passed pawns"
+msgstr "Проходные пешки"
+
 msgid "Paste"
 msgstr "Вставить"
 
@@ -11201,6 +11498,9 @@ msgstr "Фигуры"
 msgid "Pieces and queen"
 msgstr "Фигуры и ферзь"
 
+msgid "Pieces en prise"
+msgstr "Фигуры под боем"
+
 msgid "Pieces in the notation"
 msgstr "Фигуры в нотации"
 
@@ -11315,6 +11615,9 @@ msgstr "Сделайте ход шага: щелчок по фигуре, зат
 msgid "Play the two games"
 msgstr "Сыграть две партии"
 
+msgid "Play them · Enter"
+msgstr "Сыграть · Enter"
+
 msgid "Play this engine instead"
 msgstr "Играть этим движком вместо него"
 
@@ -11350,6 +11653,9 @@ msgstr "Сыгран по системе"
 
 msgid "Played as a {}, as you chose."
 msgstr "Вы выбрали: {}."
+
+msgid "Played by RookStudio's engine client, beside any tournament: a tournament that starts keeps its cores. Stopped, the games finished count; those under way are dropped."
+msgstr "Партии играет клиент движков RookStudio, параллельно с любым турниром: начавшийся турнир сохраняет свои ядра. При остановке законченные партии учитываются, а незаконченные отбрасываются."
 
 msgid "Played by nothing: being deleted."
 msgstr "Нигде не играется: удаляется."
@@ -11489,6 +11795,9 @@ msgstr "Практические ходы против человека зада
 msgid "Practical moves: off"
 msgstr "Практические ходы: выключены"
 
+msgid "Praise and explain"
+msgstr "Хвалить и объяснять"
+
 msgid "Preferred side"
 msgstr "Предпочитаемая сторона"
 
@@ -11539,6 +11848,12 @@ msgstr "Предпросмотр · {}: содержимое в раскладк
 
 msgid "Preview · {}: its first game"
 msgstr "Предпросмотр · {}: первая партия"
+
+msgid "Preview: the first game done, annotated"
+msgstr "Предпросмотр: первая готовая партия, с аннотацией"
+
+msgid "Preview: {}"
+msgstr "Предпросмотр: {}"
 
 msgid "Previous marked move"
 msgstr "Предыдущий отмеченный ход"
@@ -12269,6 +12584,9 @@ msgstr "Отчёт по базе «{}»"
 msgid "Report on “{}”, filtered by “{}”"
 msgstr "Отчёт по базе «{}», фильтр «{}»"
 
+msgid "Res."
+msgstr "Рез."
+
 msgid "Reset its results"
 msgstr "Сбросить результаты"
 
@@ -12553,6 +12871,9 @@ msgstr "RookStudio нет в {}: «Установить» поместит ег�
 
 msgid "RookStudio is not installed on {}: Install it from Settings > Machines."
 msgstr "RookStudio не установлен на {}: установите его в разделе Параметры > Машины."
+
+msgid "RookStudio itself searches, not the analysis's engine: an exhaustive search that finds every key (so the cooks), every defence and every mate. An engine finds one mate, not the others."
+msgstr "Ищет сам RookStudio, а не движок анализа: полный перебор находит каждый ключ (а значит, и побочные решения), каждую защиту и каждый мат. Движок находит один мат, но не остальные."
 
 msgid "RookStudio listens to the starts and ends of your Lichess games while it is open, to lock its aids while one is played. It does not read your moves during a game, and plays none. One more permission: reading your challenges."
 msgstr "Пока RookStudio открыт, он следит за началом и концом ваших партий на Lichess, чтобы блокировать средства анализа, пока идёт партия. Он не читает ваши ходы во время партии и сам не делает ни одного. Ещё одно разрешение: чтение ваших вызовов."
@@ -12929,6 +13250,9 @@ msgstr "Поиск"
 msgid "Searches at a time"
 msgstr "Одновременных поисков"
 
+msgid "Searching every line… {} positions"
+msgstr "Перебор всех вариантов… позиций: {}"
+
 msgid "Searching…"
 msgstr "Поиск…"
 
@@ -13244,6 +13568,15 @@ msgstr "Делятся поровну между его движками, кро
 msgid "Shared with your other running projects; a tournament that starts comes first, the project goes on after."
 msgstr "Делится с другими идущими проектами; начавшийся турнир идёт первым, проект продолжится после."
 
+msgid "Sharp"
+msgstr "Острая"
+
+msgid "Sharp positions"
+msgstr "Острые позиции"
+
+msgid "Sharp positions to move"
+msgstr "Острые позиции на своём ходу"
+
 msgid "Shift held shows the pieces 2 s · {} more time"
 msgid_plural "Shift held shows the pieces 2 s · {} more times"
 msgstr[0] "Удержание Shift показывает фигуры на 2 с · ещё {} раз"
@@ -13388,6 +13721,9 @@ msgstr "Сквозной удар"
 msgid "Skewers"
 msgstr "Сквозные удары"
 
+msgid "Skip"
+msgstr "Пропустить"
+
 msgid "Skip this one · Space"
 msgstr "Пропустить задачу · Пробел"
 
@@ -13415,8 +13751,17 @@ msgstr "Решение"
 msgid "Solve"
 msgstr "Решать"
 
+msgid "Solve as a problem"
+msgstr "Решить как задачу"
+
+msgid "Solve as a problem (#2, h#3, s#4)"
+msgstr "Решить как задачу (#2, h#3, s#4)"
+
 msgid "Solve in a series"
 msgstr "Решать серией"
+
+msgid "Solve · Enter"
+msgstr "Решить · Enter"
 
 msgid "Some engines take every core by default. Games played at the same time then slow each other down, and the engines lose on time or play weaker than they are."
 msgstr "Некоторые движки по умолчанию занимают все ядра. Тогда одновременные партии замедляют друг друга, и движки проигрывают по времени или играют слабее, чем могут."
@@ -13649,6 +13994,9 @@ msgstr "Пропущено: {}."
 msgid "Stays out, counted at the end"
 msgstr "Не переносится, подсчитывается в конце"
 
+msgid "Stipulation"
+msgstr "Задание"
+
 msgid "Stonewall"
 msgstr "Стонуолл"
 
@@ -13783,6 +14131,9 @@ msgstr "Эффектность"
 
 msgid "Strong games on Lichess"
 msgstr "Сильные партии на Lichess"
+
+msgid "Strong pieces"
+msgstr "Сильные фигуры"
 
 msgid "Structure"
 msgstr "Структура"
@@ -14069,6 +14420,9 @@ msgstr "Командный матч"
 msgid "Teams"
 msgstr "Команды"
 
+msgid "Technical"
+msgstr "Техническая"
+
 msgid "Tell me when a new version is out"
 msgstr "Сообщать о выходе новой версии"
 
@@ -14086,6 +14440,9 @@ msgstr "Запрошено десять ходов"
 
 msgid "Test"
 msgstr "Проверить"
+
+msgid "Test games"
+msgstr "Тестовые партии"
 
 msgid "Test suite finished; its results are kept in suites/ in the profile."
 msgstr "Тестовый набор пройден; его результаты хранятся в папке suites/ профиля."
@@ -14176,6 +14533,12 @@ msgid_plural "The Board page: {} cores for its analysis and its games"
 msgstr[0] "Страница «Доска»: {} ядро для анализа и партий"
 msgstr[1] "Страница «Доска»: {} ядра для анализа и партий"
 msgstr[2] "Страница «Доска»: {} ядер для анализа и партий"
+
+msgid "The Board shows another position now: solve it again"
+msgstr "Доска теперь показывает другую позицию: решите её снова"
+
+msgid "The Board's games"
+msgstr "Партии Доски"
 
 msgid "The Board, Training and Play pages, the Lichess bot, the engine console and the suites. An engine already running keeps its cores."
 msgstr "Страницы «Доска», «Тренировка» и «Играть», бот Lichess, консоль движков и наборы. Уже запущенный движок сохраняет свои ядра."
@@ -14323,6 +14686,9 @@ msgstr "В анализе должен остаться хотя бы один �
 
 msgid "The analysis of the board's position is running."
 msgstr "Идёт анализ позиции на доске."
+
+msgid "The analysis of “{}” written into its games"
+msgstr "Анализ «{}» записан в её партии"
 
 msgid "The analysis's arrows on the Board page"
 msgstr "Стрелки анализа на странице «Доска»"
@@ -14500,6 +14866,9 @@ msgstr "Партия вслепую остановлена: на Lichess идё�
 
 msgid "The board"
 msgstr "Доска"
+
+msgid "The board back on the position it is kept on; there it follows the board again."
+msgstr "Доска возвращается к позиции, на которой он закреплён; там он снова следует за доской."
 
 msgid "The board follows the game again (End)."
 msgstr "Доска снова следует за партией (End)."
@@ -14918,6 +15287,9 @@ msgstr "Эндшпили играются против таблиц: табли�
 msgid "The endgames of {} pieces or fewer are ready; the others come as their files arrive."
 msgstr "Эндшпили не более чем с {} фигурами готовы; остальные появятся по мере загрузки их файлов."
 
+msgid "The endgames reached"
+msgstr "Достигнутые эндшпили"
+
 msgid "The endgames' results could not be kept in {}"
 msgstr "Не удалось сохранить результаты эндшпилей в {}"
 
@@ -14947,6 +15319,15 @@ msgstr "Движок смотрит ваш ход {}…"
 
 msgid "The engine of the library that searches the position shown. Its options other than those beside are the library's, sent as a game sends them."
 msgstr "Движок из библиотеки, который анализирует показанную позицию. Его параметры, кроме тех, что рядом, берутся из библиотеки и отправляются так же, как в партии."
+
+msgid "The engine plays many fast games against itself from here: the score, the endgames reached."
+msgstr "Движок играет отсюда много быстрых партий против себя: результат, достигнутые эндшпили."
+
+msgid "The engine searches every other move: the next one and its line. Several in a row; each comes back from its chip."
+msgstr "Движок рассчитывает все остальные ходы: следующий лучший и его линию. Можно исключить несколько подряд; каждый возвращается щелчком по своей плашке."
+
+msgid "The engine stays on this position while you go through the game; its card says where it is, Go back brings the board there. The other engines follow the board."
+msgstr "Движок остаётся на этой позиции, пока вы просматриваете партию; его карточка говорит, где он, а «Вернуться» возвращает туда доску. Остальные движки следуют за доской."
 
 msgid "The engine stopped answering once its options were sent."
 msgstr "Движок перестал отвечать после отправки параметров."
@@ -15050,8 +15431,17 @@ msgstr "Собственные книги движков выключены"
 msgid "The engines' scores in this tab: from the side to move's point of view, as fastchess writes them in the PGN, or from White's. The evaluation bar and the big screen are always from White's side."
 msgstr "Оценки движков на этой вкладке: с точки зрения стороны, чей ход, как fastchess пишет их в PGN, или с точки зрения белых. Шкала оценки и большой экран всегда показывают её с точки зрения белых."
 
+msgid "The evaluation after each move"
+msgstr "Оценка после каждого хода"
+
 msgid "The evaluation curve is left out: the window is too low for it."
 msgstr "Кривая оценки скрыта: окно слишком низкое для неё."
+
+msgid "The evaluation steady ({} between depths {} and {})."
+msgstr "Оценка устойчива ({} между глубинами {} и {})."
+
+msgid "The evaluation swings ({} between depths {} and {})."
+msgstr "Оценка колеблется ({} между глубинами {} и {})."
 
 msgid "The evaluations"
 msgstr "Оценки"
@@ -15068,8 +15458,8 @@ msgstr "Сохранённые оценки остаются: {}."
 msgid "The evaluations, beside the moves"
 msgstr "Оценки рядом с ходами"
 
-msgid "The evaluations, the symbols and the better lines written into the notation; Ctrl+Z takes them back"
-msgstr "Оценки, знаки и лучшие варианты вносятся в нотацию; Ctrl+Z отменяет"
+msgid "The evaluations, the symbols, the better lines, the good moves and the tempting ones, as its settings (▾) say, written into the notation; Ctrl+Z takes them back"
+msgstr "Оценки, знаки, лучшие варианты, хорошие и соблазнительные ходы — как указано в настройках (▾) — вносятся в нотацию; Ctrl+Z отменяет"
 
 msgid "The exercises of your mistakes could not be kept in {}"
 msgstr "Не удалось сохранить упражнения по вашим ошибкам в {}"
@@ -15082,6 +15472,9 @@ msgstr "Экспозиция, качество, лак и глянец как в
 
 msgid "The far passed pawn draws the king away; your king takes what it leaves."
 msgstr "Отдалённая проходная отвлекает короля; ваш король забирает то, что тот оставил."
+
+msgid "The fast games need an engine: add one on the Engines page"
+msgstr "Для быстрых партий нужен движок: добавьте его на странице «Движки»"
 
 msgid "The featured game on the Board, which follows it; when it ends, the channel goes on to the next one."
 msgstr "Главная партия на доске, которая следит за ней; когда партия закончится, канал перейдёт к следующей."
@@ -15160,6 +15553,9 @@ msgstr "Первые — сеяные, тестируемые движки: он
 
 msgid "The first participant, {}, has no reference Elo."
 msgstr "У первого участника, {}, нет опорного рейтинга Elo."
+
+msgid "The first pass preferred {}."
+msgstr "Первый проход предпочёл {}."
 
 msgid "The first ten"
 msgstr "Первая десятка"
@@ -15265,6 +15661,9 @@ msgstr "Партия продолжается ходом {}; чёрные отв
 
 msgid "The game goes on with {}; White answers {}."
 msgstr "Партия продолжается ходом {}; белые отвечают {}."
+
+msgid "The game has changed meanwhile: annotate it again"
+msgstr "Партия тем временем изменилась: аннотируйте её снова"
 
 msgid "The game has changed meanwhile: the comments have no move to go on"
 msgstr "Партия тем временем изменилась: комментариям не к чему привязаться"
@@ -15506,6 +15905,9 @@ msgstr "Снова доски партий (Esc)."
 msgid "The gaps of your repertoires against them"
 msgstr "Пробелы ваших репертуаров против игрока"
 
+msgid "The good moves: !, !! and !?"
+msgstr "Хорошие ходы: !, !! и !?"
+
 msgid "The graphics driver cannot draw the 3D board ({}): the boards stay flat."
 msgstr "Графический драйвер не может нарисовать 3D-доску ({}): доски остаются плоскими."
 
@@ -15575,6 +15977,9 @@ msgstr "Продвижение изолированной ферзевой пе�
 msgid "The kept search's position"
 msgstr "Позиция сохранённого поиска"
 
+msgid "The key and each defence with its mate as variations, the threat said beside the key; Ctrl+Z takes it back."
+msgstr "Ключ и каждая защита с её матом — вариантами, угроза указана рядом с ключом; Ctrl+Z отменяет."
+
 msgid "The key file {} cannot be read."
 msgstr "Файл ключа {} нельзя прочитать."
 
@@ -15643,6 +16048,9 @@ msgstr "Последняя — в {} г., «{}» (Параметры › Ваш�
 
 msgid "The last lost, {}: {}."
 msgstr "Последняя проигранная, {}: {}."
+
+msgid "The last move left cannot be left out"
+msgstr "Последний оставшийся ход нельзя исключить"
 
 msgid "The last move marked"
 msgstr "Последний ход выделен"
@@ -16013,6 +16421,9 @@ msgstr "Следующий уровень выбирается здесь; са�
 msgid "The next move (→)"
 msgstr "Следующий ход (→)"
 
+msgid "The next move: {}"
+msgstr "Следующий ход: {}"
+
 msgid "The next tournament starts beside those running as soon as the cores of the budget (Settings) are more than they can take, each at its concurrency."
 msgstr "Следующий турнир запускается рядом с идущими, как только ядер в бюджете (настройки) больше, чем они могут взять, каждый со своей параллельностью."
 
@@ -16036,6 +16447,9 @@ msgstr "Выбранный игрок сохраняется для этого �
 
 msgid "The only move within 0.3 pawn of the engine's best: {}."
 msgstr "Единственный ход в пределах 0.3 пешки от лучшего хода движка: {}."
+
+msgid "The only winning move."
+msgstr "Единственный выигрывающий ход."
 
 msgid "The opening"
 msgstr "Дебют"
@@ -16304,6 +16718,9 @@ msgstr "Найденная позиция: партия открывается �
 msgid "The position given (the Board's)"
 msgstr "Заданная позиция (с Доски)"
 
+msgid "The position kept"
+msgstr "Закреплённая позиция"
+
 msgid "The position of the question, the Tree tab beside it."
 msgstr "Позиция вопроса, рядом — вкладка «Дерево»."
 
@@ -16466,6 +16883,9 @@ msgstr "Очередь"
 msgid "The queue ends about {} (in {})"
 msgstr "Очередь закончится около {} (через {})"
 
+msgid "The queue goes; the reviews it made stay with their games."
+msgstr "Очередь удаляется; сделанные ею разборы остаются со своими партиями."
+
 msgid "The queue waits for Resume all."
 msgstr "Очередь ждёт «Продолжить всё»."
 
@@ -16556,6 +16976,9 @@ msgstr "Запросы остаются без ответа; работа воз
 msgid "The restore is cancelled: nothing kept."
 msgstr "Восстановление отменено: ничего не сохранено."
 
+msgid "The result copied"
+msgstr "Результат скопирован"
+
 msgid "The results of “{}” reset."
 msgstr "Результаты «{}» сброшены."
 
@@ -16573,6 +16996,9 @@ msgstr "Ход разбора — зелёная стрелка, ваш — ор
 
 msgid "The review's move: {}"
 msgstr "Ход разбора: {}"
+
+msgid "The review's passes, as the Board's (20,000 nodes, then four times more at each), on one thread, from an empty hash: a game's review is the same as by hand. {}, the analysis's first engine."
+msgstr "Проходы разбора, как на Доске (20 000 узлов, затем вчетверо больше на каждом), в один поток, с пустым хешем: разбор партии тот же, что и вручную. {} — первый движок анализа."
 
 msgid "The review: {}, {}."
 msgstr "Разбор: {}, {}."
@@ -16718,6 +17144,9 @@ msgstr "Черновая база сеанса"
 msgid "The set is done: a cycle held its target with {} % right or more. It stays with its cycles on the Collections part."
 msgstr "Набор пройден: цикл уложился в цель с {} % верных или больше. Набор остаётся со своими циклами в разделе «Коллекции»."
 
+msgid "The settings as they came"
+msgstr "Исходные настройки"
+
 msgid "The setup and the templates that use it keep its values."
 msgstr "Настройка и шаблоны, которые его используют, сохраняют его значения."
 
@@ -16733,6 +17162,9 @@ msgstr "Ожидаемая доля ничьих между двумя движ�
 msgid "The side that is not to move is in check."
 msgstr "Сторона, не имеющая хода, под шахом."
 
+msgid "The side to move forces the other to mate it in N moves, whatever the other does."
+msgstr "Сторона, чей ход, вынуждает соперника дать ей мат в N ходов, что бы он ни делал."
+
 msgid "The side to move is in check"
 msgstr "Сторона, чей ход, под шахом"
 
@@ -16744,6 +17176,12 @@ msgstr "Сторона, чей ход, под шахом: угрозы, кром
 
 msgid "The side to move is not in check"
 msgstr "Сторона, чей ход, не под шахом"
+
+msgid "The side to move mates in N moves, whatever the other does."
+msgstr "Сторона, чей ход, ставит мат в N ходов, что бы ни делал соперник."
+
+msgid "The side to move starts, and both sides cooperate so that it is mated by the other's N-th move."
+msgstr "Начинает сторона, чей ход, и обе стороны действуют сообща, чтобы она получила мат N-м ходом соперника."
 
 msgid "The side to move, a dot beside its edge"
 msgstr "Очередь хода — точка у её края"
@@ -16760,8 +17198,14 @@ msgstr "Программный рендерер недоступен ({}): ок�
 msgid "The solution"
 msgstr "Решение"
 
+msgid "The solution copied"
+msgstr "Решение скопировано"
+
 msgid "The solution move by move · →"
 msgstr "Решение ход за ходом · →"
+
+msgid "The solution written as variations · Ctrl+Z takes it back"
+msgstr "Решение записано вариантами · Ctrl+Z — отменить"
 
 msgid "The solution, in green: {}"
 msgstr "Решение, зелёным: {}"
@@ -16964,6 +17408,9 @@ msgstr "Версия шаблонов"
 msgid "The templates' version, written from the same facts"
 msgstr "Версия шаблонов, написанная по тем же фактам"
 
+msgid "The tempting moves, refuted (“Not 8.Bxh7+? …”)"
+msgstr "Соблазнительные ходы с опровержением («Плохо 8.Сxh7+? …»)"
+
 msgid "The test suite is not started: a tournament is running."
 msgstr "Тестовый набор не запущен: идёт турнир."
 
@@ -16993,6 +17440,9 @@ msgstr "Потоки, которые сейчас используют анал�
 
 msgid "The threat"
 msgstr "Угроза"
+
+msgid "The threats (“threatening 13.Qh7#”)"
+msgstr "Угрозы («с угрозой 13.Фh7#»)"
 
 msgid "The time control needs a base time or an increment."
 msgstr "Контролю времени нужно базовое время или добавление."
@@ -17227,6 +17677,12 @@ msgstr "Уже записанные партии ({}) остаются; прод
 
 msgid "The {} games looked at in {}. A database made of one source has none: the duplicates of one file do not come in at the import."
 msgstr "Просмотрено партий: {} за {}. В базе из одного источника их нет: дубликаты одного файла не попадают в неё при импорте."
+
+msgid "The {} legal move"
+msgid_plural "The {} legal moves"
+msgstr[0] "{} легальный ход"
+msgstr[1] "{} легальных хода"
+msgstr[2] "{} легальных ходов"
 
 msgid "The {} puzzle of the period"
 msgid_plural "The {} puzzles of the period"
@@ -17798,6 +18254,9 @@ msgstr "Тренировка: следующая позиция сама пос�
 msgid "Transform"
 msgstr "Преобразовать"
 
+msgid "Trapped and pinned pieces"
+msgstr "Пойманные и связанные фигуры"
+
 msgid "Trapped piece"
 msgstr "Пойманная фигура"
 
@@ -17818,6 +18277,12 @@ msgstr "Новая попытка через {}."
 
 msgid "Tried with \"uci\" before it is added to the library, with its name, author, licence and version."
 msgstr "Проверяется командой \"uci\" перед добавлением в библиотеку — с именем, автором, лицензией и версией."
+
+msgid "Tries"
+msgstr "Ложные следы"
+
+msgid "Tries: {}"
+msgstr "Ложные следы: {}"
 
 msgid "Trust the new key"
 msgstr "Доверять новому ключу"
@@ -18149,6 +18614,9 @@ msgstr "Варианты как отдельные линии"
 msgid "Variations follow a click; the arrows and squares show at their move; ← and → on the keyboard."
 msgstr "Варианты открываются щелчком; стрелки и поля показываются на своём ходу; ← и → на клавиатуре."
 
+msgid "Variety: the first 8 plies drawn among the moves within 0.30 of the best (4 lines), then the engine plays its move on the clock."
+msgstr "Разнообразие: первые 8 полуходов выбираются случайно среди ходов в пределах 0.30 от лучшего (4 линии), затем движок играет свой ход по часам."
+
 msgid "Varnish %.0f %%"
 msgstr "Лак %.0f %%"
 
@@ -18169,6 +18637,9 @@ msgstr "Очень широко: {} ({} %)"
 
 msgid "Very long puzzle"
 msgstr "Очень длинная задача"
+
+msgid "Very sharp"
+msgstr "Очень острая"
 
 msgid "View"
 msgstr "Вид"
@@ -18335,6 +18806,9 @@ msgstr "Что это за дебют?"
 msgid "What it can do: explain a move, the best move, the threat, try a move, compare two; the reference games and the moves played in a database; the opening's name; what the endgame tables say. A question beyond them gets an “I cannot tell” and what it can show instead."
 msgstr "Что он умеет: объяснить ход, лучший ход, угрозу, попробовать ход, сравнить два хода; эталонные партии и ходы, сыгранные в базе; название дебюта; что говорят эндшпильные таблицы. На вопрос за этими пределами он ответит «Не могу сказать» и покажет то, что может."
 
+msgid "What it does"
+msgstr "Что делает"
+
 msgid "What it holds"
 msgstr "Что в нём"
 
@@ -18358,6 +18832,9 @@ msgstr "Что он показывал в момент хода; решение 
 
 msgid "What it shares"
 msgstr "Что общего"
+
+msgid "What it writes"
+msgstr "Что записывается"
 
 msgid "What leaves the machine"
 msgstr "Что уходит с компьютера"
@@ -18418,6 +18895,9 @@ msgstr[2] "Что говорят здесь мои исследования · {
 
 msgid "What stays on the machine"
 msgstr "Что остаётся на компьютере"
+
+msgid "What the annotation writes: kept for the next time"
+msgstr "Что пишет аннотация: сохраняется до следующего раза"
 
 msgid "What the answer rests on"
 msgstr "На чём основан ответ"
@@ -18566,6 +19046,12 @@ msgstr "Белые впереди: {}"
 msgid "White disconnects"
 msgstr "Белые отключились"
 
+msgid "White had the harder game to play: {} sharp position"
+msgid_plural "White had the harder game to play: {} sharp positions"
+msgstr[0] "Белым было играть труднее: {} острая позиция"
+msgstr[1] "Белым было играть труднее: {} острые позиции"
+msgstr[2] "Белым было играть труднее: {} острых позиций"
+
 msgid "White has compensation for the material"
 msgstr "У белых компенсация за материал"
 
@@ -18647,11 +19133,20 @@ msgstr "без него белые выигрывают"
 msgid "White wins {} %, draws {} %, loses {} %"
 msgstr "Белые выигрывают {} %, ничья {} %, проигрывают {} %"
 
+msgid "White {:.0f} %"
+msgstr "Белые {:.0f} %"
+
+msgid "White {} %"
+msgstr "Белые {} %"
+
 msgid "White {} % · draws {} % · Black {} %"
 msgstr "Белые {} % · ничьи {} % · чёрные {} %"
 
 msgid "White {} %, draws {} %, Black {} %"
 msgstr "Белые {} %, ничьи {} %, чёрные {} %"
+
+msgid "White {} · draws {} · Black {} · White's score {:.1f} % ± {:.0f}"
+msgstr "Белые {} · ничьи {} · чёрные {} · результат белых {:.1f} % ± {:.0f}"
 
 msgid "White · draws · Black"
 msgstr "Белые · ничьи · чёрные"
@@ -18688,6 +19183,9 @@ msgstr "Команда белых"
 
 msgid "White's winning chances: from the engine's WDL when it gives it, from its score otherwise (lichess's formula). Engines' scores compare better here."
 msgstr "Шансы белых на выигрыш: из WDL движка, если он его даёт, иначе из его оценки (формула lichess). Оценки движков здесь сравниваются лучше."
+
+msgid "White's wins"
+msgstr "Победы белых"
 
 msgid "Who played this position?"
 msgstr "Кто играл эту позицию?"
@@ -18887,6 +19385,9 @@ msgstr "Без остановки: текущие партии продолжа�
 msgid "Without tables, the endgames that need them are greyed, each with what it needs; the other exercises work. Online, a cut makes the endgame wait: your moves are kept, the judging goes on when the network comes back."
 msgstr "Без таблиц эндшпили, которым они нужны, затенены, и у каждого указано, что ему нужно; остальные упражнения работают. Онлайн обрыв связи заставляет эндшпиль ждать: ваши ходы сохраняются, оценка продолжится, когда вернётся сеть."
 
+msgid "Without the best move"
+msgstr "Без лучшего хода"
+
 msgid "Without the database on the disk, your answers from before this version stay without their opening and position."
 msgstr "Без базы на диске ваши ответы до этой версии останутся без дебюта и позиции."
 
@@ -18895,6 +19396,9 @@ msgstr "Без модели: {}."
 
 msgid "Without the unbalanced"
 msgstr "Без неравных"
+
+msgid "Without this move"
+msgstr "Без этого хода"
 
 msgid "Won"
 msgstr "Выиграно"
@@ -18970,6 +19474,9 @@ msgstr "Записывать файлы трансляции"
 
 msgid "Write the names in the games"
 msgstr "Записать имена в партии"
+
+msgid "Write the solution into the game"
+msgstr "Записать решение в партию"
 
 msgid "Write the story of the game again"
 msgstr "Написать историю партии заново"
@@ -19784,6 +20291,12 @@ msgstr "ход или слово"
 msgid "a move played on the small board"
 msgstr "ход, сыгранный на маленькой доске"
 
+msgid "a move that held was found {} time."
+msgid_plural "a move that held was found {} times."
+msgstr[0] "державшийся ход найден {} раз."
+msgstr[1] "державшийся ход найден {} раза."
+msgstr[2] "державшийся ход найден {} раз."
+
 msgid "a new file"
 msgstr "новый файл"
 
@@ -19831,6 +20344,12 @@ msgstr "скрипт"
 
 msgid "a script for {}"
 msgstr "скрипт для {}"
+
+msgid "a single legal move"
+msgstr "единственный легальный ход"
+
+msgid "a single legal move."
+msgstr "единственный легальный ход."
 
 msgid "a strength in nodes a move"
 msgstr "сила в узлах на ход"
@@ -19952,6 +20471,9 @@ msgstr "также в {}"
 msgid "also: {}"
 msgstr "также: {}"
 
+msgid "alternatives"
+msgstr "альтернативы"
+
 msgid "an Elo from {} to {}"
 msgstr "Elo от {} до {}"
 
@@ -19993,6 +20515,9 @@ msgstr "и ставит мат"
 
 msgid "and the time"
 msgstr "и время"
+
+msgid "and {}"
+msgstr "и {}"
 
 msgid "and {} game with no year"
 msgid_plural "and {} games with no year"
@@ -20077,6 +20602,9 @@ msgstr "не более {} ходов"
 
 msgid "at move 20 of game {}"
 msgstr "на 20-м ходу партии {}"
+
+msgid "at move {:.0f}"
+msgstr "на {:.0f}-м ходу"
 
 msgid "at the end"
 msgstr "в конце"
@@ -20189,11 +20717,20 @@ msgstr "— автор: {}, лицензия {}."
 msgid "bye"
 msgstr "без пары"
 
+msgid "calm"
+msgstr "спокойная"
+
 msgid "cancelled"
 msgstr "отменено"
 
 msgid "cannot be opened"
 msgstr "не открывается"
+
+msgid "capture"
+msgstr "взятие"
+
+msgid "castles"
+msgstr "рокировка"
 
 msgid "casual"
 msgstr "без рейтинга"
@@ -20221,6 +20758,9 @@ msgstr "изменена {}"
 
 msgid "changed, not saved yet"
 msgstr "изменена, ещё не сохранена"
+
+msgid "check"
+msgstr "шах"
 
 msgid "checked, then started…"
 msgstr "проверка, затем запуск…"
@@ -20348,6 +20888,9 @@ msgstr "защищает…"
 msgid "deleted · {}"
 msgstr "удалена · {}"
 
+msgid "demanding"
+msgstr "трудная"
+
 msgid "depth {}"
 msgstr "глубина {}"
 
@@ -20381,6 +20924,12 @@ msgstr[0] "пройден · {} цикл"
 msgstr[1] "пройден · {} цикла"
 msgstr[2] "пройден · {} циклов"
 
+msgid "double attack"
+msgstr "двойной удар"
+
+msgid "double attacks"
+msgstr "двойные удары"
+
 msgid "double round robin"
 msgstr "двухкруговой турнир"
 
@@ -20408,8 +20957,14 @@ msgstr "ничья"
 msgid "draws"
 msgstr "ничьи"
 
+msgid "draws {} %"
+msgstr "ничьи {} %"
+
 msgid "dt=: when, during its search, the engine settled on the move it played. The Games tab draws these fields, move by move, for both engines. With none ticked, a move's comment keeps its score, depth and time only."
 msgstr "dt=: момент поиска, когда движок остановился на сыгранном ходе. Вкладка «Партии» строит графики этих полей ход за ходом для обоих движков. Если ни одно не отмечено, в комментарии к ходу остаются только оценка, глубина и время."
+
+msgid "dual"
+msgstr "дуаль"
 
 msgid "due today"
 msgstr "повторить сегодня"
@@ -20429,11 +20984,20 @@ msgstr "собственные настройки каждого движка"
 msgid "each game keeps its own"
 msgstr "каждая партия сохраняет своё значение"
 
+msgid "each of the {} move shown holds"
+msgid_plural "each of the {} moves shown holds"
+msgstr[0] "каждый из {} показанного хода держится"
+msgstr[1] "каждый из {} показанных ходов держится"
+msgstr[2] "каждый из {} показанных ходов держится"
+
 msgid "each player's rating at the game's date, from the FIDE list the database's names were matched with (Players' names)"
 msgstr "рейтинг каждого игрока на дату партии — из списка ФИДЕ, с которым сопоставлены имена базы («Имена игроков»)"
 
 msgid "each step at the next ply"
 msgstr "каждый шаг на следующем полуходе"
+
+msgid "easy to play"
+msgstr "лёгкая для игры"
 
 msgid "elo1 must be larger than elo0."
 msgstr "elo1 должен быть больше elo0."
@@ -20570,6 +21134,15 @@ msgstr "с lichess.org"
 msgid "from opening {}"
 msgstr "с дебюта {}"
 
+msgid "from the blunder ??"
+msgstr "с грубой ошибки ??"
+
+msgid "from the inaccuracy ?!"
+msgstr "с неточности ?!"
+
+msgid "from the mistake ?"
+msgstr "с ошибки ?"
+
 msgid "from {} game"
 msgid_plural "from {} games"
 msgstr[0] "из {} партии"
@@ -20612,6 +21185,9 @@ msgstr "партии ждут памяти"
 msgid "games wait for {}"
 msgstr "партии ждут машину {}"
 
+msgid "games · {} of {} done"
+msgstr "партии · готово {} из {}"
+
 msgid "gives check"
 msgstr "даёт шах"
 
@@ -20629,6 +21205,9 @@ msgstr "зелёный"
 
 msgid "group {} of {}"
 msgstr "группа {} из {}"
+
+msgid "h#N, helpmate"
+msgstr "h#N, кооперативный мат"
 
 msgid "hash of the engine"
 msgstr "хеш движка"
@@ -20882,6 +21461,9 @@ msgstr "в её французском тексте пропущена элиз�
 msgid "its choices are {}"
 msgstr "допустимые значения: {}"
 
+msgid "its database is no longer on the Databases page"
+msgstr "её базы больше нет на странице «Базы»"
+
 msgid "its default"
 msgstr "по умолчанию"
 
@@ -20953,6 +21535,9 @@ msgstr "судья"
 
 msgid "just now"
 msgstr "только что"
+
+msgid "key"
+msgstr "ключ"
 
 msgid "king (English)"
 msgstr "король (по-английски)"
@@ -21065,6 +21650,15 @@ msgstr[0] "мат в {} ход при лучшей игре"
 msgstr[1] "мат в {} хода при лучшей игре"
 msgstr[2] "мат в {} ходов при лучшей игре"
 
+msgid "mate threat"
+msgstr "угроза мата"
+
+msgid "mate threats"
+msgstr "угрозы мата"
+
+msgid "material not taken"
+msgstr "невзятый материал"
+
 msgid "mates"
 msgstr "ставит мат"
 
@@ -21128,6 +21722,9 @@ msgstr "ходы"
 msgid "moves by their weights"
 msgstr "ходы по их весу"
 
+msgid "moves from the position, on average"
+msgstr "ходов от позиции, в среднем"
+
 msgid "moves of {} game or more"
 msgid_plural "moves of {} games or more"
 msgstr[0] "ходы, сыгранные в {} партии и более"
@@ -21185,6 +21782,9 @@ msgstr "без движка"
 msgid "no engine has a SyzygyPath"
 msgstr "ни у одного движка нет SyzygyPath"
 
+msgid "no evaluation after the moves"
+msgstr "без оценок после ходов"
+
 msgid "no fewer than"
 msgstr "не менее"
 
@@ -21203,6 +21803,9 @@ msgstr "ещё не добавлено ни одного месяца"
 msgid "no more than"
 msgstr "не более"
 
+msgid "no move"
+msgstr "нет ходов"
+
 msgid "no move of yours here"
 msgstr "здесь нет вашего хода"
 
@@ -21217,6 +21820,9 @@ msgstr "без сигнатур (база первого формата)"
 
 msgid "no takeback"
 msgstr "без возврата ходов"
+
+msgid "no threat: a zugzwang"
+msgstr "угрозы нет: цугцванг"
 
 msgid "no token: link the account with the permission to create broadcasts, or paste one in the Broadcast tab"
 msgstr "нет токена: привяжите учётную запись с разрешением создавать трансляции или вставьте токен на вкладке «Трансляция»"
@@ -21241,6 +21847,9 @@ msgstr "нет: каждая партия доигрывается до конц
 
 msgid "none: every game starts from the initial position"
 msgstr "нет: каждая партия начинается с начальной позиции"
+
+msgid "none: the key is unique."
+msgstr "нет: ключ единственный."
 
 msgid "normalized: bounds in nElo (fishtest, OpenBench). logistic: classic Elo. bayesian: BayesElo, without pentanomial."
 msgstr "normalized: границы в nElo (fishtest, OpenBench). logistic: классическая шкала Elo. bayesian: BayesElo, без пентаномиальной модели."
@@ -21335,6 +21944,9 @@ msgstr "из коллекции"
 msgid "of the database"
 msgstr "из базы"
 
+msgid "of the games"
+msgstr "партий"
+
 msgid "of the games along the repertoire find an answer to the end of its lines"
 msgstr "партий, идущих по репертуару, находят в нём ответ до конца вариантов"
 
@@ -21368,6 +21980,9 @@ msgstr "во вторник"
 msgid "on Wednesday"
 msgstr "в среду"
 
+msgid "on average"
+msgstr "в среднем"
+
 msgid "on average per move, book moves left out"
 msgstr "в среднем за ход, без ходов из книги"
 
@@ -21397,6 +22012,9 @@ msgstr "на {} в {} % этих партий"
 
 msgid "one is shorter (a broadcast cut short)"
 msgstr "одна короче (оборванная трансляция)"
+
+msgid "one line shown: more lines (its menu) tell how many moves hold."
+msgstr "показана одна линия: больше линий (в его меню) покажут, сколько ходов держится."
 
 msgid "one of them"
 msgstr "одно из них"
@@ -21482,8 +22100,17 @@ msgstr "проход {} · {} на позицию · {}/{}"
 msgid "pass {} · {} · {}/{}"
 msgstr "проход {} · {} · {}/{}"
 
+msgid "pass {}, {} %"
+msgstr "проход {}, {} %"
+
 msgid "passed"
 msgstr "проходные"
+
+msgid "passed pawn"
+msgstr "проходная пешка"
+
+msgid "passed pawns"
+msgstr "проходные пешки"
 
 msgid "paused"
 msgstr "на паузе"
@@ -21526,6 +22153,12 @@ msgstr "перфоманс {}"
 
 msgid "physical cores − 1, for a clock"
 msgstr "физические ядра − 1, для часов"
+
+msgid "piece en prise"
+msgstr "фигура под боем"
+
+msgid "pieces en prise"
+msgstr "фигуры под боем"
 
 msgid "pins"
 msgstr "связывает:"
@@ -21578,6 +22211,9 @@ msgstr "полуходов"
 msgid "plies at least"
 msgstr "полуходов, не меньше"
 
+msgid "plies at most"
+msgstr "полуходов, не больше"
+
 msgid "points at least"
 msgstr "пунктов и более"
 
@@ -21599,6 +22235,9 @@ msgstr "позиций, распределённых по кодам ECO"
 msgid "practical"
 msgstr "практический"
 
+msgid "praise"
+msgstr "похвала"
+
 msgid "preset"
 msgstr "готовый"
 
@@ -21610,6 +22249,9 @@ msgstr "номера процессоров, как их пишет taskset -c"
 
 msgid "processors {}"
 msgstr "процессоры {}"
+
+msgid "promotes"
+msgstr "превращение"
 
 msgid "proposed from its themes"
 msgstr "предлагается по его темам"
@@ -21628,6 +22270,21 @@ msgstr "предварительный рейтинг"
 
 msgid "public"
 msgstr "публичное"
+
+msgid "puts the bishop en prise ({})"
+msgstr "подставляет слона ({})"
+
+msgid "puts the knight en prise ({})"
+msgstr "подставляет коня ({})"
+
+msgid "puts the pawn en prise ({})"
+msgstr "подставляет пешку ({})"
+
+msgid "puts the queen en prise ({})"
+msgstr "подставляет ферзя ({})"
+
+msgid "puts the rook en prise ({})"
+msgstr "подставляет ладью ({})"
 
 msgid "puzzle in {} days"
 msgid_plural "puzzles in {} days"
@@ -21728,6 +22385,9 @@ msgstr[2] "рекорд: {} полей за 30 с"
 msgid "red"
 msgstr "красный"
 
+msgid "refuted by {}"
+msgstr "опровержение: {}"
+
 msgid "removing {}"
 msgstr "удаление {}"
 
@@ -21766,6 +22426,12 @@ msgstr "разные результаты: просмотреть по одно�
 
 msgid "results {}: to see"
 msgstr "результаты {}: просмотреть"
+
+msgid "reviewed"
+msgstr "разобрана"
+
+msgid "reviewed, written"
+msgstr "разобрана, записана"
 
 msgid "reviewed: its marks are in the notation"
 msgstr "разобрана: пометки разбора — в нотации"
@@ -21818,6 +22484,9 @@ msgstr "выполнение {}"
 msgid "s"
 msgstr "с"
 
+msgid "s#N, selfmate"
+msgstr "s#N, обратный мат"
+
 msgid "sac."
 msgstr "жертва"
 
@@ -21860,6 +22529,12 @@ msgstr "расставленная вручную"
 msgid "setting the permissions of {}"
 msgstr "установка прав для {}"
 
+msgid "sharp"
+msgstr "острая"
+
+msgid "sharp positions"
+msgstr "острые позиции"
+
 msgid "short: it is written under the switch"
 msgstr "короткое: оно отображается под переключателем"
 
@@ -21868,6 +22543,9 @@ msgstr "место"
 
 msgid "skip used"
 msgstr "пропуск использован"
+
+msgid "skipped"
+msgstr "пропущена"
 
 msgid "skipped ({}, {})"
 msgstr "пропуск ({}, {})"
@@ -21929,6 +22607,12 @@ msgstr "остановлено: движок не смог работать"
 msgid "streak: the next win counts double"
 msgstr "серия: следующая победа считается вдвойне"
 
+msgid "strong piece"
+msgstr "сильная фигура"
+
+msgid "strong pieces"
+msgstr "сильные фигуры"
+
 msgid "structure {}"
 msgstr "структура {}"
 
@@ -21962,11 +22646,17 @@ msgstr "tb {}"
 msgid "team event"
 msgstr "командное соревнование"
 
+msgid "technical"
+msgstr "техническая"
+
 msgid "template"
 msgstr "шаблон"
 
 msgid "template: the checker refused the model's sentence"
 msgstr "шаблон: проверка отклонила фразу модели"
+
+msgid "tempting moves"
+msgstr "соблазнительные ходы"
 
 msgid "the Board page's position"
 msgstr "позиции страницы «Доска»"
@@ -22060,6 +22750,9 @@ msgstr "движок, предлагаемый по умолчанию"
 
 msgid "the engines rest during your game on Lichess"
 msgstr "движки отдыхают во время вашей партии на Lichess"
+
+msgid "the evaluation at the end"
+msgstr "оценка в конце"
 
 msgid "the evaluations"
 msgstr "оценки"
@@ -22211,6 +22904,9 @@ msgstr "новый турнир"
 msgid "the next one ends it"
 msgstr "следующая завершит забег"
 
+msgid "the next one gives back {} ({})"
+msgstr "следующий уступает {} ({})"
+
 msgid "the novelties"
 msgstr "новинки"
 
@@ -22346,6 +23042,12 @@ msgstr "начальной позиции"
 msgid "the starting position"
 msgstr "исходная позиция"
 
+msgid "the starting position, Black to move"
+msgstr "начальная позиция, ход чёрных"
+
+msgid "the starting position, White to move"
+msgstr "начальная позиция, ход белых"
+
 msgid "the streak starts"
 msgstr "серия начинается"
 
@@ -22427,6 +23129,12 @@ msgstr[0] "{} партия фильтра"
 msgstr[1] "{} партии фильтра"
 msgstr[2] "{} партий фильтра"
 
+msgid "the {} other"
+msgid_plural "the {} others"
+msgstr[0] "ещё {} защита"
+msgstr[1] "ещё {} защиты"
+msgstr[2] "ещё {} защит"
+
 msgid "their evaluations within {}"
 msgstr "оценки в пределах {}"
 
@@ -22505,6 +23213,21 @@ msgstr[2] "потоков на партию"
 msgid "threads each"
 msgstr "потоков каждая"
 
+msgid "threat {}"
+msgstr "угроза {}"
+
+msgid "threatening {}"
+msgstr "с угрозой {}"
+
+msgid "threatens mate ({})"
+msgstr "угрожает матом ({})"
+
+msgid "threatens {}"
+msgstr "угрожает {}"
+
+msgid "threats"
+msgstr "угрозы"
+
 msgid "three at most"
 msgstr "не больше трёх"
 
@@ -22553,6 +23276,9 @@ msgstr "повторить сегодня"
 msgid "to review tomorrow"
 msgstr "повторить завтра"
 
+msgid "to the end"
+msgstr "до конца"
+
 msgid "today"
 msgstr "сегодня"
 
@@ -22583,6 +23309,12 @@ msgstr "турнир на {}"
 msgid "tournament:write, to join, pause and leave a tournament. board:play, to play, is given already. Lichess's page opens; your account stays linked, the token it replaces is revoked."
 msgstr "tournament:write — чтобы вступать в турнир, ставить паузу и выходить из него. board:play, чтобы играть, уже выдано. Открывается страница Lichess; учётная запись остаётся привязанной, заменяемый токен отзывается."
 
+msgid "trapped and pinned pieces"
+msgstr "пойманные и связанные фигуры"
+
+msgid "trapped or pinned piece"
+msgstr "пойманная или связанная фигура"
+
 msgid "tree up to date"
 msgstr "дерево актуально"
 
@@ -22610,6 +23342,9 @@ msgstr[0] "неравные дебюты заменяются (±{} cp в теч
 msgstr[1] "неравные дебюты заменяются (±{} cp в течение {} ходов)"
 msgstr[2] "неравные дебюты заменяются (±{} cp в течение {} ходов)"
 
+msgid "under way"
+msgstr "идёт"
+
 msgid "under your rating"
 msgstr "ниже вашего рейтинга"
 
@@ -22628,6 +23363,12 @@ msgstr "до начала следующей партии"
 msgid "up to date"
 msgstr "актуально"
 
+msgid "up to move (0: the end)"
+msgstr "до хода (0: до конца)"
+
+msgid "up to move {}"
+msgstr "до хода {}"
+
 msgid "uses {:.0f} % of a core while its opponent thinks"
 msgstr "использует {:.0f} % ядра, пока думает соперник"
 
@@ -22643,8 +23384,14 @@ msgstr "варианты как линии"
 msgid "variations not played"
 msgstr "несыгранные варианты"
 
+msgid "very sharp"
+msgstr "очень острая"
+
 msgid "voided"
 msgstr "аннулирована"
+
+msgid "waiting"
+msgstr "ожидает"
 
 msgid "waiting for Analyse"
 msgstr "ждёт «Анализировать»"
@@ -22715,6 +23462,9 @@ msgstr "с комментариями ассистента"
 msgid "with the assistant's comments ({})"
 msgstr "с комментариями ассистента ({})"
 
+msgid "with the evaluation"
+msgstr "с оценкой"
+
 msgid "with {}"
 msgstr "с {}"
 
@@ -22738,6 +23488,12 @@ msgstr "без чёрной пешки «{}»"
 
 msgid "without the white {}-pawn"
 msgstr "без белой пешки «{}»"
+
+msgid "without {}"
+msgstr "без {}"
+
+msgid "without {} ×"
+msgstr "без {} ×"
 
 msgid "won"
 msgstr "победа"
@@ -22973,6 +23729,12 @@ msgstr "{} после {}"
 msgid "{} against each opponent"
 msgstr "{} против каждого соперника"
 
+msgid "{} against itself"
+msgstr "{} против себя"
+
+msgid "{} against itself, {} games at {} from {}"
+msgstr "{} против себя, партий: {}, контроль {}, с позиции {}"
+
 msgid "{} against {}"
 msgstr "{} против {}"
 
@@ -23074,6 +23836,9 @@ msgstr "{} не удаётся прочитать."
 
 msgid "{} cannot be run on {}: make it executable there (chmod +x)."
 msgstr "{} нельзя запустить на {}: сделайте его исполняемым (chmod +x)."
+
+msgid "{} cannot be started: {}"
+msgstr "Не удаётся запустить {}: {}"
 
 msgid "{} cannot be written."
 msgstr "{} нельзя записать."
@@ -23336,6 +24101,9 @@ msgstr "{} не ответил вовремя (этап: {}): машина пе�
 msgid "{} did not answer {} within {} s; it printed: {}"
 msgstr "{} не ответил на {} за {} с; вывод: {}"
 
+msgid "{} did not end its search."
+msgstr "{} не завершил расчёт."
+
 msgid "{} did not give its move in time."
 msgstr "{} не дал свой ход вовремя."
 
@@ -23492,6 +24260,12 @@ msgstr[2] "{} упражнений за {}"
 msgid "{} expected {}"
 msgstr "{} ожидал {}"
 
+msgid "{} failed"
+msgid_plural "{} failed"
+msgstr[0] "{} не удалась"
+msgstr[1] "{} не удались"
+msgstr[2] "{} не удалось"
+
 msgid "{} fault"
 msgid_plural "{} faults"
 msgstr[0] "{} ошибка"
@@ -23515,6 +24289,9 @@ msgstr "Прочитано папок: {} за {} с, в фоне · включ�
 
 msgid "{} folders read, in the background · its subfolders included"
 msgstr "Прочитано папок: {}, в фоне · включая вложенные"
+
+msgid "{} follows the board again"
+msgstr "{} снова следует за доской"
 
 msgid "{} for White"
 msgstr "{} для белых"
@@ -23969,6 +24746,18 @@ msgstr[2] "{} партий: выиграно {}, вничью {}, проигра
 msgid "{} games +{} ={} -{} · {} lost on time, {} crashes, {} illegal moves · {:.0f} % of its clock used"
 msgstr "партий: {} +{} ={} -{} · поражений по времени: {}, вылетов: {}, нелегальных ходов: {} · использовано времени: {:.0f} %"
 
+msgid "{} games at once, 1 thread each"
+msgstr "Одновременно партий: {}, по 1 потоку на каждую"
+
+msgid "{} games at once, {} engine processes each. A tournament that starts goes first; the Board's analysis (Alt+A) too, the queue goes on after."
+msgstr "Одновременно партий: {}, процессов движка на каждую: {}. Начавшийся турнир идёт первым, как и анализ Доски (Alt+A); очередь продолжается после."
+
+msgid "{} games going into “{}”"
+msgstr "Партии ({}) добавляются в «{}»"
+
+msgid "{} games of {}"
+msgstr "Партии: {} из {}"
+
 msgid "{} games of {} · {} found"
 msgstr "Партий: {} из {} · найдено: {}"
 
@@ -23992,6 +24781,9 @@ msgid_plural "{} gaps"
 msgstr[0] "{} пробел"
 msgstr[1] "{} пробела"
 msgstr[2] "{} пробелов"
+
+msgid "{} gives one line only: it cannot weigh every move at once"
+msgstr "{} даёт только одну линию: он не может оценить все ходы сразу"
 
 msgid "{} going offline"
 msgstr "{} переходит в офлайн"
@@ -24050,6 +24842,9 @@ msgstr "У {} нет общих алгоритмов с RookStudio (нужны c
 msgid "{} has no algorithm in common with RookStudio (it needs curve25519-sha256, an RSA or Ed25519 host key and AES): add a host key to its SSH server (ssh-keygen -A)."
 msgstr "У {} нет общих алгоритмов с RookStudio (нужны curve25519-sha256, ключ хоста RSA или Ed25519 и AES): добавьте ключ хоста на его сервер SSH (ssh-keygen -A)."
 
+msgid "{} has no lines here yet: Alt+A first"
+msgstr "У {} здесь ещё нет линий: сначала Alt+A"
+
 msgid "{} has no option {} (any more): its value {} is not sent."
 msgstr "У {} нет (больше) опции {}: её значение {} не отправляется."
 
@@ -24088,6 +24883,9 @@ msgstr[2] "{} нелегальных ходов"
 
 msgid "{} illegal moves"
 msgstr "нелегальных ходов: {}"
+
+msgid "{} in a row from {}"
+msgstr "{} подряд, начиная с {}"
 
 msgid "{} in the analysis: lines, threads, hash…"
 msgstr "{} в анализе: линии, потоки, хеш…"
@@ -24263,6 +25061,12 @@ msgstr[2] "{} партий сохранено в «Трансляциях»"
 msgid "{} kept in “{}”"
 msgstr "Партия {} сохранена в «{}»"
 
+msgid "{} key: the problem is cooked"
+msgid_plural "{} keys: the problem is cooked"
+msgstr[0] "{} ключ: у задачи побочное решение"
+msgstr[1] "{} ключа: у задачи побочное решение"
+msgstr[2] "{} ключей: у задачи побочное решение"
+
 msgid "{} leaves the library, and the version's folder is deleted once no tournament that is not over plays it ({}). A second click does it."
 msgstr "{} уходит из библиотеки, а папка версии удаляется, как только её не будет играть ни один незаконченный турнир ({}). Это делает второй щелчок."
 
@@ -24422,6 +25226,12 @@ msgstr[0] "не больше {} хода до взятия или хода пе�
 msgstr[1] "не больше {} ходов до взятия или хода пешкой"
 msgstr[2] "не больше {} ходов до взятия или хода пешкой"
 
+msgid "{} move holds of the {} shown"
+msgid_plural "{} moves hold of the {} shown"
+msgstr[0] "{} ход из {} показанных держится"
+msgstr[1] "{} хода из {} показанных держатся"
+msgstr[2] "{} ходов из {} показанных держатся"
+
 msgid "{} move in the book"
 msgid_plural "{} moves in the book"
 msgstr[0] "{} ход в книге"
@@ -24452,6 +25262,24 @@ msgstr[0] "{} ход книги не удалось декодировать в 
 msgstr[1] "{} хода книги не удалось декодировать в их позициях."
 msgstr[2] "{} ходов книги не удалось декодировать в их позициях."
 
+msgid "{} move of the {} searched held"
+msgid_plural "{} moves of the {} searched held"
+msgstr[0] "{} ход из {} рассчитанных держался"
+msgstr[1] "{} хода из {} рассчитанных держались"
+msgstr[2] "{} ходов из {} рассчитанных держались"
+
+msgid "{} move of {} held"
+msgid_plural "{} moves of {} held"
+msgstr[0] "{} ход из {} держался"
+msgstr[1] "{} хода из {} держались"
+msgstr[2] "{} ходов из {} держались"
+
+msgid "{} move of {} holds"
+msgid_plural "{} moves of {} hold"
+msgstr[0] "{} ход из {} держится"
+msgstr[1] "{} хода из {} держатся"
+msgstr[2] "{} ходов из {} держатся"
+
 msgid "{} move to a capture or a pawn move"
 msgid_plural "{} moves to a capture or a pawn move"
 msgstr[0] "{} ход до взятия или хода пешкой"
@@ -24469,6 +25297,9 @@ msgstr "{} ходов за {}, с повтором"
 
 msgid "{} moves · depth {:.1f} · {:.0f} ms per move{}"
 msgstr "ходов: {} · глубина {:.1f} · {:.0f} мс на ход{}"
+
+msgid "{} moves, from {} to {}"
+msgstr "ходов: {}, с {} по {}"
 
 msgid "{} moves: {} by the model, {} by the templates, {} of theory in {} lines, {} too simple for more than a word"
 msgstr "Ходов: {} · модель: {}, шаблоны: {}, теория: {} (строк: {}), слишком простые: {}"
@@ -25232,8 +26063,20 @@ msgstr[2] "{} общих на все турниры"
 msgid "{} shown"
 msgstr "показано: {}"
 
+msgid "{} skipped"
+msgid_plural "{} skipped"
+msgstr[0] "{} пропущена"
+msgstr[1] "{} пропущены"
+msgstr[2] "{} пропущено"
+
 msgid "{} so far"
 msgstr "прошло {}"
+
+msgid "{} solution"
+msgid_plural "{} solutions"
+msgstr[0] "{} решение"
+msgstr[1] "{} решения"
+msgstr[2] "{} решений"
 
 msgid "{} spelling brought together (the tables of names)"
 msgid_plural "{} spellings brought together (the tables of names)"
@@ -25261,6 +26104,15 @@ msgstr "{} остаётся отдельным движком в библиот�
 
 msgid "{} stays at {}."
 msgstr "{} остаётся {}."
+
+msgid "{} stays on this position · Alt+P lets it go"
+msgstr "{} остаётся на этой позиции · Alt+P — отпустить"
+
+msgid "{} stays on this position · its card lets it go"
+msgstr "{} остаётся на этой позиции · отпустить можно в его карточке"
+
+msgid "{} stopped answering during a game."
+msgstr "{} перестал отвечать во время партии."
 
 msgid "{} stopped answering."
 msgstr "{} перестал отвечать."
@@ -25403,6 +26255,12 @@ msgstr[0] "{} неравный дебют: его пара партий пере
 msgstr[1] "{} неравных дебюта: их пары партий переигрываются из других."
 msgstr[2] "{} неравных дебютов: их пары партий переигрываются из других."
 
+msgid "{} under way"
+msgid_plural "{} under way"
+msgstr[0] "{} идёт"
+msgstr[1] "{} идут"
+msgstr[2] "{} идут"
+
 msgid "{} variation"
 msgid_plural "{} variations"
 msgstr[0] "{} вариант"
@@ -25459,6 +26317,12 @@ msgid_plural "{} web links"
 msgstr[0] "{} веб-ссылка"
 msgstr[1] "{} веб-ссылки"
 msgstr[2] "{} веб-ссылок"
+
+msgid "{} weighs the {} legal move…"
+msgid_plural "{} weighs the {} legal moves…"
+msgstr[0] "{} оценивает {} легальный ход…"
+msgstr[1] "{} оценивает {} легальных хода…"
+msgstr[2] "{} оценивает {} легальных ходов…"
 
 msgid "{} went berserk: half their clock."
 msgstr "{}: берсерк — половина времени."
@@ -25718,6 +26582,9 @@ msgstr "{} · из них в базах: {} · {}"
 msgid "{} · {} ms"
 msgstr "{} · {} мс"
 
+msgid "{} · {} positions · {:.1f} s{}"
+msgstr "{} · позиций: {} · {:.1f} с{}"
+
 msgid "{} · {} thread"
 msgid_plural "{} · {} threads"
 msgstr[0] "{} · {} поток"
@@ -25793,6 +26660,12 @@ msgstr "Оценка {} после {}, глубина {}, миллион узл�
 msgid "{}'s games"
 msgstr "Партии {}"
 
+msgid "{}'s lines copied"
+msgstr "Линии {} скопированы"
+
+msgid "{}'s lines copied, in English"
+msgstr "Линии {} скопированы, на английском"
+
 msgid "{}'s program is missing: locate it above first."
 msgstr "Программа {} отсутствует: сначала укажите её выше."
 
@@ -25864,6 +26737,9 @@ msgstr "{}, движка разбора, больше нет в библиоте
 
 msgid "{}, the main line until {}, overtaken since by {}, which scores {} % against {} %."
 msgstr "{} — главный ход до {} года, с тех пор его опередил {}, который набирает {} % против {} %."
+
+msgid "{}, the threat"
+msgstr "{}, угроза"
 
 msgid "{}, their opponent's, with Black"
 msgstr "{}, у соперника, чёрными"
@@ -26015,6 +26891,9 @@ msgstr "{}: партии нет, очки из файла TRF Lichess"
 msgid "{}: no game, its points set by hand"
 msgstr "{}: партии нет, очки заданы вручную"
 
+msgid "{}: no solution"
+msgstr "{}: решения нет"
+
 msgid "{}: not admitted"
 msgstr "{}: не принят"
 
@@ -26126,6 +27005,9 @@ msgstr "{}: {}"
 msgid "{}: {} %"
 msgstr "{}: {} %"
 
+msgid "{}: {} % accuracy, without a mistake."
+msgstr "{}: точность {} %, без ошибок."
+
 msgid "{}: {} GPU in use"
 msgid_plural "{}: {} GPUs in use"
 msgstr[0] "{}: занята {} GPU"
@@ -26183,6 +27065,9 @@ msgstr "{}: партий за последние полгода — {}, за п�
 msgid "{}: {} games received"
 msgstr "{} — получено партий: {}"
 
+msgid "{}: {} games, White {:.0f} %"
+msgstr "{} — партий: {}, белые {:.0f} %"
+
 msgid "{}: {} is a file, not a folder."
 msgstr "{}: {} — это файл, а не папка."
 
@@ -26237,6 +27122,9 @@ msgstr "{}б{}"
 msgid "{}…"
 msgstr "{}…"
 
+msgid "± {:.0f} (95 %)"
+msgstr "± {:.0f} (95 %)"
+
 msgid "± {}"
 msgstr "± {}"
 
@@ -26270,11 +27158,20 @@ msgstr "· начинается партия"
 msgid "· a piece named, its square asked"
 msgstr "· называется фигура, спрашивается её поле"
 
+msgid "· a quiet key: neither a capture nor a check"
+msgstr "· тихий ключ: ни взятия, ни шаха"
+
 msgid "· about {}"
 msgstr "· около {}"
 
+msgid "· about {} left · {} nodes a position"
+msgstr "· осталось около {} · {} узлов на позицию"
+
 msgid "· after round {}"
 msgstr "· после тура {}"
+
+msgid "· all done"
+msgstr "· всё готово"
 
 msgid "· around your rating"
 msgstr "· вокруг вашего рейтинга"
@@ -26290,6 +27187,9 @@ msgstr "· до первого тура"
 
 msgid "· depth {} · already computed by its servers"
 msgstr "· глубина {} · уже просчитано его серверами"
+
+msgid "· done"
+msgstr "· готово"
 
 msgid "· downloaded when you ask, never shipped with RookStudio"
 msgstr "· загружается по вашему запросу, никогда не поставляется с RookStudio"
@@ -26360,6 +27260,9 @@ msgstr "· по одной на папку профиля"
 msgid "· pairs [0-2]: %d  %d  %d  %d  %d"
 msgstr "· пары [0-2]: %d  %d  %d  %d  %d"
 
+msgid "· paused: the engines are stopped, nothing is lost"
+msgstr "· на паузе: движки остановлены, ничего не потеряно"
+
 msgid "· published on {} · {} players, {} rated · {} in your profile"
 msgstr "· опубликован {} · игроков: {}, с рейтингом: {} · {} в вашем профиле"
 
@@ -26368,6 +27271,12 @@ msgstr "· team:read, запрашивается один раз для чтен
 
 msgid "· the bar: the time; the number: the right ones"
 msgstr "· полоса: время; число: верно решённые"
+
+msgid "· the board is elsewhere"
+msgstr "· доска в другом месте"
+
+msgid "· the board is elsewhere; the other engines follow it"
+msgstr "· доска в другом месте; остальные движки следуют за ней"
 
 msgid "· the continuations played most, as far as they stay common"
 msgstr "· самые частые продолжения, пока они остаются общими"
@@ -26456,8 +27365,14 @@ msgstr[2] "· {} задач"
 msgid "· {} puzzles, {} % right at the first try · by theme, read with puzzle:read"
 msgstr "· задач: {}, верно с первой попытки: {} % · по темам, прочитано с правом puzzle:read"
 
+msgid "· {} under way · Escape closes, Stop ends them"
+msgstr "· идут: {} · Esc закрывает, «Остановить» завершает их"
+
 msgid "· {} · {} · received at {}"
 msgstr "· {} · {} · получен в {}"
+
+msgid "· {}, depth {} · {} s · then back to its lines"
+msgstr "· {}, глубина {} · {} с · затем обратно к своим линиям"
 
 msgid "½ point"
 msgstr "½ очка"

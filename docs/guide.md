@@ -366,6 +366,8 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>V</kbd> | The Board page | Paste a FEN, an EPD line, a PGN or a list of moves |
 | <kbd>G</kbd> | The Board page | Analyse the game, pass after pass; again: stop |
 | <kbd>X</kbd> | The Board page | Show or hide the threat |
+| <kbd>Alt</kbd>+<kbd>P</kbd> | The study Board | Keep the first engine on the position shown; again: it follows the board (in a Lichess arena: the arena's pause) |
+| <kbd>Alt</kbd>+<kbd>E</kbd> | The study Board | Every legal move weighed by the first engine; again: the table closed |
 | <kbd>N</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> | The Board page | The next, the previous move the analysis marked |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | The study Board | Into the variation of the next move (again: the next one), back out of it |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | The study Board | Go to a move by its number |
@@ -1251,6 +1253,36 @@ While one of your games is played on Lichess, every engine stops at once, and th
 processes. Every gesture of the tab is in the command palette (Ctrl+K): an engine added, made first or removed, its
 settings, the analysis's threads.
 
+### An engine kept on a position, the next move, every move
+
+Each engine's card in the study Board's Analysis tab has three more gestures. **Keep here** (Alt+P for the first
+engine) leaves the engine on the position shown while you go through the game: its card says where it is (*Kept on
+after 7…Nfd7, White to move · the board is elsewhere*), its lines stay those of that position, and **Go back** brings
+the board there, where it follows the board again; the other engines follow the board. While you sit in a Lichess arena,
+Alt+P stays the arena's pause.
+
+**Without this move**, under the best line, leaves that move out of the engine's search (the UCI *searchmoves*): its
+card shows the next move and its line, and how far it is behind the best. Several moves can be left out in a row; each
+comes back from its chip (*without 8.h4 ×*). A search with moves left out is not the position's value: the evaluation
+bar, the engines' verdicts, the graph and the analyses kept leave it aside.
+
+**Every move** (Alt+E) searches all the legal moves at once, a quarter of a second each (3 to 20 seconds), then goes back
+to the analysis's lines. It leaves a table of the moves, the best first, each with its evaluation (White's) and what it
+does: a capture, a check, castling, a threat it makes (*threatens 9.Bxh7+*), a piece it puts en prise (*puts the knight
+en prise (8…Bxg5)*) or the reply that refutes it. A click plays a move. Alt+E again closes it.
+
+**Copy the lines** puts the engine's lines on the clipboard, with the engine, the depth and the FEN, in the interface's
+piece letters; *Copy the lines in English*, in the engine's menu, for a forum read everywhere. Each gesture is also in
+Ctrl+K.
+
+### How sharp a position is
+
+Beside each engine's lines, one word says how hard the position is to play for the side to move: **calm** (four moves
+or more hold, the evaluation still), **technical** (two or three hold), **sharp** (one only holds, or the evaluation
+moves 0.75 or more from one depth to the next), **very sharp** (both). A move holds when it stays within 0.50 of the best,
+keeps a winning evaluation, or keeps the tables' verdict. The words after it say how many moves were counted and which:
+the lines shown (three at least are needed to count them), or every legal move once *Every move* has weighed them.
+
 ### Practical moves
 
 Under the engines, *Against a human of 1500, rapid* (the level and the speed kept from one time to the next) looks for
@@ -1630,6 +1662,44 @@ the checker refused. *The template version* shows the templates' story in its pl
 it otherwise (Ctrl+K too), *Copy it* copies the story shown. Without the model (not downloaded, or another GGUF file
 that has not learnt RookStudio's comments), or while a tournament on this machine has the processor, the story is the
 templates', as it says. Nothing leaves the machine.
+
+### How hard the game was to play
+
+Once a game is analysed in the Chess space (Alt+G), a short pass searches each position out of theory again, in the
+background: five lines, 200,000 nodes, one thread, from an empty hash, so that the result is the same from one machine
+to the next. It waits while the Board's analysis runs, is kept with the game in the profile, and is done again when the
+game changes.
+
+Under the review's curve, a strip for each side shows how hard each of its positions was (theory hatched, then calm,
+technical, sharp and very sharp); a cell's tooltip says how many moves held there, a click goes to it. The Review tab
+adds, for each side, its sharp positions, its accuracy in them, the moves that held there, its longest difficult stretch,
+and whether its game was *easy to play* (fewer than a third of its positions sharp) or *demanding*, then a sentence on
+who had the harder game. Each key moment says how many moves held there and whether one was played. A player's file
+adds their accuracy in their sharp positions, from the games of theirs whose difficulty is known.
+
+### What the annotation writes
+
+*Annotate the game* writes the review into the notation, each word held to the analysis's figures:
+
+- the evaluation after each move, and the symbols ?!, ? and ??, □ for an only move, N for a novelty;
+- after a mistake, the line that should have been played, ending with its evaluation;
+- **!** for a best move hard to find (the review's first pass preferred another, and it leads the next by 10 points of
+  expected score), **!!** for a sound sacrifice or the only winning move, **!?** for a risky try that works (a sacrifice
+  or a check, not the best, less than an inaccuracy behind, and the reply played loses);
+- after a good move, another one worth as much (*or 9…Kh8 …*);
+- at the key moments, the tempting move rightly avoided, a capture, a check or the first pass's choice that loses a
+  mistake at least, with the reply that refutes it (*Not 8.Bxh7+? Kxh7 9.Ng5+ Bxg5*): the analysis's engine weighs
+  three of them at most a move;
+- a move's new threat of mate or of a piece (*threatening 13.Qh7#*);
+- a word at the head of the game for a side that played at 90 % or more without a mistake.
+
+What it writes is chosen under its button (▾), and kept for the next time: the loss a better line starts from (the
+inaccuracy, the mistake or the blunder) and its length, the evaluations, the alternatives, the marks, the tempting
+moves, the threats, the praise, and eight kinds of highlights said in a word where each first appears (pieces en prise,
+material not taken, trapped and pinned pieces, sharp positions, mate threats, passed pawns, double attacks, strong
+pieces), up to a move. A line under the button sums them up; *The settings as they came* puts them back. The annotation
+runs in the background; what an annotator wrote stays (a move they judged keeps its symbol), and Ctrl+Z takes the
+whole annotation back.
 
 ### Every move explained
 
@@ -2164,6 +2234,35 @@ Each database is searched in the background; the games found are listed with wha
 likeness cannot be asked (no attack on the board, players not known, too few evaluations), the panel says what to
 do. Escape brings the tabs back.
 
+### Fast games from a position
+
+Ctrl+K *Judge the position by fast games* (or an engine's menu in the Analysis tab) shows, in place of the Board's tabs,
+games an engine of the library plays against itself from the position shown: 20 to 500 games, at 0.5 s to 10 s a game
+plus an increment, a few at once (one thread each, half the cores a tournament leaves). The first 8 plies are drawn among
+the moves within 0.30 of the best of four lines, so that the games differ; then the engine plays its move on the clock.
+The Board's analysis stops meanwhile.
+
+As the games come in: the share of wins, draws and losses, White's score and its 95 % margin, how often an endgame is
+reached and of which kind, the games' length, the move White's wins come at, and the score by the first two moves.
+*Stop* ends them: the games finished count, those under way are dropped. *Open them as a list* opens them on the Board,
+*Keep them in a database* puts them into *Test games*, *Copy the result* copies the figures. Escape brings the tabs back.
+
+### Mates and problems
+
+Ctrl+K *Solve as a problem* shows, in place of the Board's tabs, the position solved by a search of RookStudio's own,
+exhaustive, not by the analysis's engine: an engine finds a mate, a problem asks for all of them. The stipulation is
+typed (*#2*, *h#3*, *s#4*) or chosen: a **direct mate** (#N: the side to move mates in N moves whatever the other
+does), a **helpmate** (h#N: the side to move starts, and both sides cooperate so that it is mated by the other's N-th
+move) or a **selfmate** (s#N: the side to move forces the other to mate it in N moves).
+
+A direct mate gives every key (more than one: the problem is *cooked*), whether it is quiet, its threat were the
+defender to pass (none: a zugzwang), each defence with the mates that answer it (more than one: a *dual*), the
+defences answered as the threat is grouped, and the *tries* one or two defences refute (*1.Qxg6+? Kxg6!*). A helpmate
+gives its solutions, counted; many say a game's position rather than a problem. A selfmate gives its keys. The search
+runs in the background, with its progress and *Cancel*. A click on the key shows it on the board; *Write the solution
+into the game* adds the key and each defence with its mate as variations, the threat said beside the key (Ctrl+Z takes
+them back); *Copy* copies the solution.
+
 ### Sacrifices and combinations
 
 On the Databases page, Ctrl+K *Find the sacrifices and combinations…* goes through the list's chosen games, else its
@@ -2524,6 +2623,26 @@ move is worth in your kept analyses. They are kept in the profile's `kept-analys
 
 Fair play: a project whose tree reaches the position of one of your games in progress on Lichess waits until that game
 ends, its tree hidden meanwhile; while you play a live game, every project waits and none shows its tree.
+### A queue of games
+
+A queue leaves games to your engines for a night, as one more kind of analysis project. In a game list, Ctrl+K *Analyse
+these games…* takes the games chosen, else the list as filtered; on the Board, *Add the game to the analysis queue*
+adds the game shown. The queue opens in the Analysis projects page, paused: choose how long each position is searched,
+then *Start* (Enter).
+
+Each game gets the review the Board gives it by hand (Alt+G): the same passes in nodes, on one thread each, from an empty
+hash, up to the last pass's nodes chosen (320,000, 1.28 M, 5.12 M or 20.5 M a position, each with its estimated time). A
+few games are reviewed at once, by the cores. The table shows each game's state (waiting, its pass under way, done with
+each side's accuracy, skipped, failed), *Skip* and *Restart*; a double click opens a game on the Board with its review.
+Each pass done is kept in the profile, so that a queue goes on where it was after a restart. It waits while the Board's
+analysis runs, gives a tournament its cores first, and stops during a live game; the Home page shows it in *In
+progress*.
+
+When ticked, *In the database's games* writes the evaluations ([%eval]) and the annotation, with the settings of
+*Annotate the game*, into the games of their database as they are done, a version of the database taken before the
+first one (Databases › Versions gives it back). *Preview* opens the first game done, annotated, on the Board without
+writing anything.
+
 ## The Training page
 
 The **Training** page gathers what comes back today, then the exercises by kind. It is in the rail between the

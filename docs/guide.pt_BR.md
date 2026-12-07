@@ -377,7 +377,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts a1954e69 -->
+<!-- en: keyboard-shortcuts 78f27de0 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -402,6 +402,8 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Ctrl</kbd>+<kbd>V</kbd> | A página Tabuleiro | Colar um FEN, uma linha EPD, um PGN ou uma lista de lances |
 | <kbd>G</kbd> | A página Tabuleiro | Analisar a partida, passada após passada; de novo: parar |
 | <kbd>X</kbd> | A página Tabuleiro | Mostrar ou ocultar a ameaça |
+| <kbd>Alt</kbd>+<kbd>P</kbd> | O Tabuleiro de estudo | Manter o primeiro engine na posição mostrada; de novo: ele volta a acompanhar o tabuleiro (numa arena do Lichess: a pausa da arena) |
+| <kbd>Alt</kbd>+<kbd>E</kbd> | O Tabuleiro de estudo | Todos os lances legais avaliados pelo primeiro engine; de novo: a tabela fechada |
 | <kbd>N</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> | A página Tabuleiro | O próximo, o anterior lance marcado pela análise |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | O Tabuleiro de estudo | Entrar na variante do próximo lance (de novo: na seguinte), sair dela |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | O Tabuleiro de estudo | Ir a um lance pelo número |
@@ -1366,6 +1368,40 @@ nenhuma das setas deles (veja [Jogo limpo](#jogo-limpo)). *Descarregar os engine
 na paleta de comandos, encerra os processos deles. Cada gesto da aba está na paleta de comandos (Ctrl+K): um engine
 adicionado, tornado o primeiro ou removido, as configurações dele, as threads da análise.
 
+### Um engine mantido numa posição, o lance seguinte, todos os lances
+<!-- en: an-engine-kept-on-a-position-the-next-move-every-move fa85c1b2 -->
+
+O cartão de cada engine na aba Análise do Tabuleiro de estudo tem mais três gestos. **Manter aqui** (Alt+P para o
+primeiro engine) deixa o engine na posição mostrada enquanto você percorre a partida: o cartão dele diz onde ele está
+(*Mantido em: após 7…Cfd7, as brancas jogam · o tabuleiro está em outro lugar*), as linhas dele continuam sendo as
+dessa posição, e **Voltar** leva o tabuleiro até lá, onde ele volta a acompanhar o tabuleiro; os outros engines
+acompanham o tabuleiro. Enquanto você está numa arena do Lichess, Alt+P continua sendo a pausa da arena.
+
+**Sem este lance**, sob a melhor linha, deixa esse lance fora da busca do engine (o *searchmoves* do UCI): o cartão
+dele mostra o lance seguinte e a linha dele, e quanto ele fica atrás do melhor. Vários lances podem ser deixados de
+fora seguidos; cada um volta pelo seu chip (*sem 8.h4 ×*). Uma busca com lances deixados de fora não é o valor da
+posição: a barra de avaliação, os veredictos dos engines, o gráfico e as análises guardadas a deixam de lado.
+
+**Todos os lances** (Alt+E) busca todos os lances legais de uma vez, um quarto de segundo cada (de 3 a 20 segundos), e
+depois volta às linhas da análise. Ele deixa uma tabela dos lances, o melhor primeiro, cada um com a avaliação dele (do
+ponto de vista das Brancas) e o que ele faz: uma captura, um xeque, o roque, uma ameaça que ele cria
+(*ameaça 9.Bxh7+*), uma peça que ele deixa pendurada (*deixa o cavalo pendurado (8…Bxg5)*) ou a resposta que o
+refuta. Um clique joga um lance. Alt+E de novo fecha a tabela.
+
+**Copiar as linhas** coloca as linhas do engine na área de transferência, com o engine, a profundidade e o FEN, nas
+letras das peças da interface; *Copiar as linhas em inglês*, no menu do engine, para um fórum lido no mundo todo. Cada
+gesto também está no Ctrl+K.
+
+### Quão aguda é uma posição
+<!-- en: how-sharp-a-position-is 306d629e -->
+
+Ao lado das linhas de cada engine, uma palavra diz quão difícil a posição é de jogar para o lado que tem a vez:
+**calma** (quatro lances ou mais resistem, a avaliação estável), **técnica** (dois ou três resistem), **aguda** (só um
+resiste, ou a avaliação muda 0.75 ou mais de uma profundidade para a seguinte), **muito aguda** (as duas coisas). Um
+lance resiste quando fica a até 0.50 do melhor, mantém uma avaliação vencedora ou mantém o veredicto das tablebases. As
+palavras depois dela dizem quantos lances foram contados e quais: as linhas mostradas (são precisas pelo menos três
+para contá-los), ou todos os lances legais depois que *Todos os lances* os avaliou.
+
 ### Lances práticos
 <!-- en: practical-moves 26da3fb5 -->
 
@@ -1782,6 +1818,48 @@ padronizados, *Escrever de novo* faz o modelo contá-la de outro jeito (também 
 mostrada. Sem o modelo (não baixado, ou outro arquivo GGUF que não aprendeu os comentários do RookStudio), ou enquanto
 um torneio nesta máquina está usando o processador, a história é a padronizada, como ela mesma diz. Nada sai da
 máquina.
+
+### Quão difícil foi jogar a partida
+<!-- en: how-hard-the-game-was-to-play b5a22f0d -->
+
+Depois que uma partida é analisada no espaço Xadrez (Alt+G), uma passada curta busca de novo cada posição fora da
+teoria, em segundo plano: cinco linhas, 200.000 nós, uma thread, a partir de um hash vazio, para que o resultado seja o
+mesmo de uma máquina para outra. Ela espera enquanto a análise do Tabuleiro está rodando, é guardada com a partida no
+perfil, e é refeita quando a partida muda.
+
+Sob a curva da revisão, uma faixa para cada lado mostra quão difícil foi cada uma das posições dele (a teoria
+hachurada, depois calma, técnica, aguda e muito aguda); a dica de uma célula diz quantos lances resistiam ali, e um
+clique vai até ela. A aba Revisão acrescenta, para cada lado, as posições agudas dele, a precisão dele nelas, os lances
+que resistiram ali, o maior trecho difícil dele, e se o jogo dele foi *fácil de jogar* (menos de um terço das posições
+dele agudas) ou *exigente*, depois uma frase sobre quem teve o jogo mais difícil. Cada momento-chave diz quantos lances
+resistiam ali e se um deles foi jogado. O dossiê de um jogador acrescenta a precisão dele nas posições agudas, a partir
+das partidas dele cuja dificuldade é conhecida.
+
+### O que a anotação escreve
+<!-- en: what-the-annotation-writes f27f84d4 -->
+
+*Anotar a partida* escreve a revisão na notação, cada palavra fiel aos números da análise:
+
+- a avaliação após cada lance, e os símbolos ?!, ? e ??, □ para um lance único, N para uma novidade;
+- após um erro, a linha que deveria ter sido jogada, terminando com a avaliação dela;
+- **!** para um melhor lance difícil de achar (a primeira passada da revisão preferia outro, e ele supera o seguinte em
+  10 pontos de pontuação esperada), **!!** para um sacrifício correto ou o único lance que ganha, **!?** para uma
+  tentativa arriscada que funciona (um sacrifício ou um xeque, não o melhor, menos de uma imprecisão atrás, e a
+  resposta jogada perde);
+- após um bom lance, outro que vale o mesmo (*ou 9…Rh8 …*);
+- nos momentos-chave, o lance tentador evitado com razão, uma captura, um xeque ou a escolha da primeira passada que
+  custa pelo menos um erro, com a resposta que o refuta (*Não 8.Bxh7+? Rxh7 9.Cg5+ Bxg5*): o engine da análise avalia
+  no máximo três deles por lance;
+- a nova ameaça de um lance, de mate ou contra uma peça (*ameaçando 13.Dh7#*);
+- uma palavra no início da partida para um lado que jogou com 90 % ou mais de precisão sem nenhum erro.
+
+O que ela escreve é escolhido sob o botão dela (▾), e guardado para a próxima vez: a perda a partir da qual uma linha
+melhor é dada (a imprecisão, o erro ou o erro grave) e o comprimento dela, as avaliações, as alternativas, as marcas, os
+lances tentadores, as ameaças, o elogio, e oito tipos de destaques ditos numa palavra onde cada um aparece pela
+primeira vez (peças penduradas, material não capturado, peças presas e cravadas, posições agudas, ameaças de mate,
+peões passados, ataques duplos, peças fortes), até um lance. Uma linha sob o botão os resume; *As configurações
+originais* as restabelecem. A anotação roda em segundo plano; o que um anotador escreveu fica (um lance que ele julgou
+mantém o seu símbolo), e Ctrl+Z desfaz a anotação inteira.
 
 ### Cada lance explicado
 <!-- en: every-move-explained 5f600fec -->
@@ -2373,6 +2451,40 @@ e *Abri-las como uma lista* abre todas como uma lista (Ctrl+← e Ctrl+→ passa
 momento. Quando uma semelhança não pode ser pedida (nenhum ataque no tabuleiro, jogadores desconhecidos, poucas
 avaliações), o painel diz o que fazer. Esc traz as abas de volta.
 
+### Partidas rápidas a partir de uma posição
+<!-- en: fast-games-from-a-position 6fcc936b -->
+
+Ctrl+K *Julgar a posição por partidas rápidas* (ou o menu de um engine na aba Análise) mostra, no lugar das abas do
+Tabuleiro, partidas que um engine da biblioteca joga contra si mesmo a partir da posição mostrada: de 20 a 500
+partidas, de 0,5 s a 10 s por partida mais um incremento, algumas ao mesmo tempo (uma thread cada, metade dos núcleos
+que um torneio deixa). Os 8 primeiros meios-lances são sorteados entre os lances a até 0.30 do melhor de quatro linhas,
+para que as partidas sejam diferentes; depois o engine joga o seu lance no relógio. A análise do Tabuleiro para
+enquanto isso.
+
+À medida que as partidas chegam: a parcela de vitórias, empates e derrotas, a pontuação das Brancas e a margem de 95 %
+dela, com que frequência um final é alcançado e de que tipo, a duração das partidas, o lance em que chegam as vitórias
+das Brancas, e a pontuação segundo os dois primeiros lances. *Parar* as encerra: as partidas terminadas contam, as em
+andamento são descartadas. *Abri-las como uma lista* as abre no Tabuleiro, *Guardá-las numa base* as coloca em
+*Partidas de teste*, *Copiar o resultado* copia os números. Esc traz as abas de volta.
+
+### Mates e problemas
+<!-- en: mates-and-problems d40f5799 -->
+
+Ctrl+K *Resolver como problema* mostra, no lugar das abas do Tabuleiro, a posição resolvida por uma busca do próprio
+RookStudio, exaustiva, e não pelo engine da análise: um engine encontra um mate, um problema pede todos. A estipulação
+é digitada (*#2*, *h#3*, *s#4*) ou escolhida: um **mate direto** (#N: o lado que tem a vez dá mate em N lances, faça o
+outro o que fizer), um **mate de ajuda** (h#N: o lado que tem a vez começa, e os dois lados cooperam para que ele leve
+mate no N-ésimo lance do outro) ou um **automate** (s#N: o lado que tem a vez obriga o outro a lhe dar mate em N
+lances).
+
+Um mate direto dá todas as chaves (mais de uma: o problema está *demolido*), se ela é tranquila, a ameaça dela caso o
+defensor passasse a vez (nenhuma: um zugzwang), cada defesa com os mates que a respondem (mais de um: um *dual*), as
+defesas respondidas como a ameaça agrupadas, e as *tentativas* que uma ou duas defesas refutam (*1.Dxg6+? Rxg6!*). Um
+mate de ajuda dá as soluções dele, contadas; muitas indicam a posição de uma partida em vez de um problema. Um automate
+dá as chaves dele. A busca roda em segundo plano, com o progresso e *Cancelar*. Um clique na chave a mostra no
+tabuleiro; *Escrever a solução na partida* acrescenta a chave e cada defesa com o seu mate como variantes, a ameaça
+indicada ao lado da chave (Ctrl+Z as remove); *Copiar* copia a solução.
+
 ### Sacrifícios e combinações
 <!-- en: sacrifices-and-combinations 2045d69b -->
 
@@ -2775,6 +2887,28 @@ analisada* quando uma posição volta por qualquer ordem de lances, com *Inserir
 Jogo limpo: um projeto cuja árvore chega à posição de uma de suas partidas em andamento no Lichess espera essa partida
 terminar, com a árvore oculta enquanto isso; enquanto você joga uma partida ao vivo, todos os projetos esperam e nenhum
 mostra sua árvore.
+
+### Uma fila de partidas
+<!-- en: a-queue-of-games 742b360f -->
+
+Uma fila deixa partidas para os seus engines durante uma noite, como mais um tipo de projeto de análise. Numa lista de
+partidas, Ctrl+K *Analisar estas partidas…* pega as partidas escolhidas, senão a lista como está filtrada; no
+Tabuleiro, *Adicionar a partida à fila de análise* adiciona a partida mostrada. A fila abre na página Projetos de
+análise, em pausa: escolha por quanto tempo cada posição é buscada, depois *Começar* (Enter).
+
+Cada partida recebe a revisão que o Tabuleiro lhe dá à mão (Alt+G): as mesmas passadas em nós, numa thread cada, a
+partir de um hash vazio, até os nós escolhidos para a última passada (320.000, 1.28 M, 5.12 M ou 20.5 M por posição,
+cada um com o tempo estimado). Algumas partidas são revisadas ao mesmo tempo, conforme os núcleos. A tabela mostra o
+estado de cada partida (aguardando, a passada em andamento, feita com a precisão de cada lado, pulada, falhou), *Pular*
+e *Reiniciar*; um duplo clique abre uma partida no Tabuleiro com a revisão dela. Cada passada feita é guardada no
+perfil, para que uma fila continue de onde estava depois de reiniciar o programa. Ela espera enquanto a análise do
+Tabuleiro roda, dá primeiro os núcleos a um torneio, e para durante uma partida ao vivo; a página Início a mostra em
+*Em andamento*.
+
+Quando marcada, *Nas partidas da base* grava as avaliações ([%eval]) e a anotação, com as configurações de *Anotar a
+partida*, nas partidas da base delas à medida que ficam prontas, com uma versão da base guardada antes da primeira
+(Bases › Versões a devolve). *Pré-visualização* abre a primeira partida feita, anotada, no Tabuleiro sem gravar nada.
+
 ## A página Treino
 <!-- en: the-training-page 843dc935 -->
 

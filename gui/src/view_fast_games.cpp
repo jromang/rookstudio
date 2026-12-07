@@ -16,6 +16,7 @@
 #include "databases.hpp"
 #include "engine_lines.hpp"
 #include "fast_games.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "ui.hpp"
@@ -91,6 +92,7 @@ void App::startFastGames() {
 }
 
 void App::drawFastGamesPanel() {
+    const ui::TopicRegion topic(guide::topics::FastGames);
     ImGui::TextUnformatted(TR("Judge the position by fast games"));
     ImGui::SameLine();
     ImGui::TextDisabled("%s", TR("Escape: the tabs again"));

@@ -387,7 +387,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts a1954e69 -->
+<!-- en: keyboard-shortcuts 78f27de0 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -412,6 +412,8 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>V</kbd> | La page Échiquier | Coller un FEN, une ligne EPD, un PGN ou une liste de coups |
 | <kbd>G</kbd> | La page Échiquier | Analyser la partie, passe après passe ; une seconde fois : l'arrêter |
 | <kbd>X</kbd> | La page Échiquier | Afficher ou masquer la menace |
+| <kbd>Alt</kbd>+<kbd>P</kbd> | L'Échiquier d'étude | Garder le premier moteur sur la position affichée ; une seconde fois : il suit l'échiquier (dans une arène Lichess : la pause de l'arène) |
+| <kbd>Alt</kbd>+<kbd>E</kbd> | L'Échiquier d'étude | Chaque coup légal pesé par le premier moteur ; une seconde fois : le tableau fermé |
 | <kbd>N</kbd>, <kbd>Maj</kbd>+<kbd>N</kbd> | La page Échiquier | Le coup suivant, le coup précédent marqué par l'analyse |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | L'Échiquier d'étude | Entrer dans la variante du coup suivant (une seconde fois : la suivante), en ressortir |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | L'Échiquier d'étude | Aller à un coup par son numéro |
@@ -1411,6 +1413,40 @@ montre aucune de leurs flèches (voir [Fair-play](#fair-play)). *Décharger les 
 moteur ou dans la palette de commandes, termine leurs processus. Chaque geste de l'onglet est dans la palette de
 commandes (Ctrl+K) : un moteur ajouté, mis en premier ou retiré, ses réglages, les threads de l'analyse.
 
+### Un moteur gardé sur une position, le coup suivant, tous les coups
+<!-- en: an-engine-kept-on-a-position-the-next-move-every-move fa85c1b2 -->
+
+La carte de chaque moteur dans l'onglet Analyse de l'Échiquier d'étude a trois gestes de plus. **Garder ici** (Alt+P
+pour le premier moteur) laisse le moteur sur la position affichée pendant que vous parcourez la partie : sa carte dit
+où il est (*Gardé : après 7…Cfd7, trait aux Blancs · l'échiquier est ailleurs*), ses lignes restent celles de cette
+position, et **Y revenir** y ramène l'échiquier, où le moteur suit de nouveau l'échiquier ; les autres moteurs
+suivent l'échiquier. Pendant que vous êtes dans une arène Lichess, Alt+P reste la pause de l'arène.
+
+**Sans ce coup**, sous la meilleure ligne, écarte ce coup de la recherche du moteur (le *searchmoves* de l'UCI) : sa
+carte montre le coup suivant et sa ligne, et son retard sur le meilleur. Plusieurs coups peuvent être écartés à la
+suite ; chacun revient depuis sa pastille (*sans 8.h4 ×*). Une recherche avec des coups écartés n'est pas la valeur de
+la position : la barre d'évaluation, les verdicts des moteurs, le graphe et les analyses gardées la laissent de côté.
+
+**Tous les coups** (Alt+E) cherche tous les coups légaux à la fois, un quart de seconde chacun (3 à 20 secondes), puis
+revient aux lignes de l'analyse. Il laisse un tableau des coups, le meilleur d'abord, chacun avec son évaluation (celle
+des Blancs) et ce qu'il fait : une prise, un échec, un roque, une menace qu'il crée (*menace 9.Fxh7+*), une pièce qu'il
+met en prise (*met le cavalier en prise (8…Fxg5)*) ou la réponse qui le réfute. Un clic joue un coup. Alt+E une seconde
+fois le ferme.
+
+**Copier les lignes** met les lignes du moteur dans le presse-papiers, avec le moteur, la profondeur et le FEN, avec
+les lettres de pièces de l'interface ; *Copier les lignes en anglais*, dans le menu du moteur, pour un forum lu partout.
+Chaque geste est aussi dans Ctrl+K.
+
+### À quel point une position est tranchante
+<!-- en: how-sharp-a-position-is 306d629e -->
+
+À côté des lignes de chaque moteur, un mot dit à quel point la position est difficile à jouer pour le camp au trait :
+**calme** (quatre coups ou plus tiennent, l'évaluation stable), **technique** (deux ou trois tiennent), **tranchant**
+(un seul tient, ou l'évaluation bouge de 0,75 ou plus d'une profondeur à la suivante), **très tranchant** (les deux).
+Un coup tient quand il reste à moins de 0,50 du meilleur, garde une évaluation gagnante, ou garde le verdict des
+tables. Les mots qui suivent disent combien de coups ont été comptés et lesquels : les lignes affichées (il en faut au
+moins trois pour les compter), ou tous les coups légaux une fois que *Tous les coups* les a pesés.
+
 ### Coups pratiques
 <!-- en: practical-moves 26da3fb5 -->
 
@@ -1842,6 +1878,48 @@ l'histoire écrite par les commentaires types, *La réécrire* la fait raconter 
 *La copier* copie l'histoire affichée. Sans le modèle (pas téléchargé, ou un autre fichier GGUF qui n'a pas appris les
 commentaires de RookStudio), ou pendant qu'un tournoi occupe le processeur de cette machine, l'histoire est la version
 type, comme elle le dit. Rien ne quitte la machine.
+
+### La difficulté de jeu d'une partie
+<!-- en: how-hard-the-game-was-to-play b5a22f0d -->
+
+Une fois une partie analysée dans l'espace Échecs (Alt+G), une courte passe cherche de nouveau chaque position hors
+théorie, en arrière-plan : cinq lignes, 200 000 nœuds, un thread, depuis un hash vide, pour que le résultat soit le
+même d'une machine à l'autre. Elle attend pendant que l'analyse de l'Échiquier tourne, est gardée avec la partie dans
+le profil, et refaite quand la partie change.
+
+Sous la courbe du bilan, une bande pour chaque camp montre la difficulté de chacune de ses positions (la théorie
+hachurée, puis calme, technique, tranchant et très tranchant) ; l'infobulle d'une case dit combien de coups y tenaient,
+un clic y va. L'onglet Bilan ajoute, pour chaque camp, ses positions tranchantes, sa précision dans celles-ci, les
+coups qui y ont tenu, sa plus longue série difficile, et si sa partie était *facile à jouer* (moins d'un tiers de ses
+positions tranchantes) ou *exigeante*, puis une phrase sur qui a eu la partie la plus difficile. Chaque moment clé dit
+combien de coups y tenaient et si l'un d'eux a été joué. Le dossier d'un joueur ajoute sa précision dans ses positions
+tranchantes, d'après celles de ses parties dont la difficulté est connue.
+
+### Ce qu'écrit l'annotation
+<!-- en: what-the-annotation-writes f27f84d4 -->
+
+*Annoter la partie* écrit le bilan dans la notation, chaque mot tenu aux chiffres de l'analyse :
+
+- l'évaluation après chaque coup, et les symboles ?!, ? et ??, □ pour un seul coup, N pour une nouveauté ;
+- après une erreur, la ligne qu'il fallait jouer, terminée par son évaluation ;
+- **!** pour un meilleur coup difficile à trouver (la première passe du bilan en préférait un autre, et il devance le
+  suivant de 10 points de score attendu), **!!** pour un sacrifice correct ou le seul coup gagnant, **!?** pour une
+  tentative risquée qui réussit (un sacrifice ou un échec, pas le meilleur, à moins d'une imprécision derrière, et la
+  réponse jouée perd) ;
+- après un bon coup, un autre qui vaut autant (*ou 9…Rh8 …*) ;
+- aux moments clés, le coup tentant évité à juste titre, une prise, un échec ou le choix de la première passe qui perd
+  au moins autant qu'une erreur, avec la réponse qui le réfute (*Pas 8.Fxh7+? Rxh7 9.Cg5+ Fxg5*) : le moteur d'analyse
+  en pèse trois au plus par coup ;
+- la nouvelle menace d'un coup, de mat ou sur une pièce (*avec la menace 13.Dh7#*) ;
+- un mot en tête de la partie pour un camp qui a joué à 90 % ou plus sans erreur.
+
+Ce qu'elle écrit se choisit sous son bouton (▾), et est gardé pour la prochaine fois : la perte dès laquelle part une
+meilleure ligne (l'imprécision, l'erreur ou la gaffe) et sa longueur, les évaluations, les alternatives, les marques,
+les coups tentants, les menaces, l'éloge, et huit sortes de signalements dits d'un mot là où chacun apparaît pour la
+première fois (pièces en prise, matériel non pris, pièces enfermées et clouées, positions tranchantes, menaces de mat,
+pions passés, attaques doubles, pièces fortes), jusqu'à un coup donné. Une ligne sous le bouton les résume ; *Les
+réglages d'origine* les remettent. L'annotation tourne en arrière-plan ; ce qu'un annotateur a écrit reste (un coup
+qu'il a jugé garde son symbole), et Ctrl+Z retire toute l'annotation.
 
 ### Chaque coup expliqué
 <!-- en: every-move-explained 5f600fec -->
@@ -2455,6 +2533,40 @@ ouvrant une, *Les ouvrir en liste* les ouvrant toutes comme une liste (Ctrl+← 
 chacune à son moment. Quand une ressemblance ne peut pas être demandée (pas d'attaque sur l'échiquier, des joueurs
 inconnus, trop peu d'évaluations), le panneau dit quoi faire. Échap ramène les onglets.
 
+### Des parties rapides depuis une position
+<!-- en: fast-games-from-a-position 6fcc936b -->
+
+Ctrl+K *Juger la position par des parties rapides* (ou le menu d'un moteur dans l'onglet Analyse) montre, à la place
+des onglets de l'Échiquier, des parties qu'un moteur de la bibliothèque joue contre lui-même depuis la position
+affichée : 20 à 500 parties, de 0,5 s à 10 s par partie plus un incrément, quelques-unes à la fois (un thread chacune,
+la moitié des cœurs que laisse un tournoi). Les 8 premiers demi-coups sont tirés au sort parmi les coups à moins de
+0,30 du meilleur de quatre lignes, pour que les parties diffèrent ; puis le moteur joue son coup à la pendule.
+L'analyse de l'Échiquier s'arrête pendant ce temps.
+
+À mesure que les parties arrivent : la part de gains, de nulles et de pertes, le score des Blancs et sa marge à 95 %,
+la fréquence à laquelle une finale est atteinte et de quel type, la longueur des parties, le coup auquel viennent les
+gains des Blancs, et le score selon les deux premiers coups. *Arrêter* les termine : les parties finies comptent,
+celles en cours sont écartées. *Les ouvrir en liste* les ouvre sur l'Échiquier, *Les garder dans une base* les met dans
+*Parties de test*, *Copier le résultat* copie les chiffres. Échap ramène les onglets.
+
+### Mats et problèmes
+<!-- en: mates-and-problems d40f5799 -->
+
+Ctrl+K *Résoudre comme un problème* montre, à la place des onglets de l'Échiquier, la position résolue par une
+recherche propre à RookStudio, exhaustive, et non par le moteur d'analyse : un moteur trouve un mat, un problème les
+demande tous. L'énoncé est tapé (*#2*, *h#3*, *s#4*) ou choisi : un **mat direct** (#N : le camp au trait mate en N
+coups quoi que fasse l'autre), un **mat aidé** (h#N : le camp au trait commence, et les deux camps coopèrent pour qu'il
+soit maté par le N-ième coup de l'autre) ou un **mat inverse** (s#N : le camp au trait force l'autre à le mater en N
+coups).
+
+Un mat direct donne chaque clé (plus d'une : le problème est *démoli*), si elle est tranquille, sa menace si le
+défenseur passait son tour (aucune : un zugzwang), chaque défense avec les mats qui y répondent (plus d'un : un
+*dual*), les défenses auxquelles la menace répond, regroupées, et les *essais* qu'une ou deux défenses réfutent
+(*1.Dxg6+? Rxg6!*). Un mat aidé donne ses solutions, comptées ; beaucoup de solutions disent une position de partie
+plutôt qu'un problème. Un mat inverse donne ses clés. La recherche tourne en arrière-plan, avec sa progression et
+*Annuler*. Un clic sur la clé la montre sur l'échiquier ; *Écrire la solution dans la partie* ajoute la clé et chaque
+défense avec son mat en variantes, la menace dite à côté de la clé (Ctrl+Z les retire) ; *Copier* copie la solution.
+
 ### Sacrifices et combinaisons
 <!-- en: sacrifices-and-combinations 2045d69b -->
 
@@ -2872,6 +2984,28 @@ dossier `kept-analyses` du profil.
 Fair-play : un projet dont l'arbre atteint la position d'une de vos parties en cours sur Lichess attend la fin de cette
 partie, son arbre masqué en attendant ; pendant que vous jouez une partie en direct, tous les projets attendent et aucun
 ne montre son arbre.
+### Une file de parties
+<!-- en: a-queue-of-games 742b360f -->
+
+Une file confie des parties à vos moteurs pour une nuit, comme un type de plus de projet d'analyse. Dans une liste de
+parties, Ctrl+K *Analyser ces parties…* prend les parties choisies, sinon la liste telle que filtrée ; sur l'Échiquier,
+*Ajouter la partie à la file d'analyse* ajoute la partie affichée. La file s'ouvre dans la page Projets d'analyse, en
+pause : choisissez combien de temps chaque position est cherchée, puis *Commencer* (Entrée).
+
+Chaque partie reçoit le bilan que l'Échiquier lui donne à la main (Alt+G) : les mêmes passes en nœuds, sur un thread
+chacune, depuis un hash vide, jusqu'aux nœuds choisis pour la dernière passe (320 000, 1,28 M, 5,12 M ou 20,5 M par
+position, chacun avec son temps estimé). Quelques parties sont analysées à la fois, selon les cœurs. Le tableau montre
+l'état de chaque partie (en attente, sa passe en cours, faite avec la précision de chaque camp, sautée, échouée),
+*Sauter* et *Redémarrer* ; un double clic ouvre une partie sur l'Échiquier avec son bilan. Chaque passe faite est
+gardée dans le profil, pour qu'une file reprenne où elle en était après un redémarrage. Elle attend pendant que
+l'analyse de l'Échiquier tourne, laisse d'abord ses cœurs à un tournoi, et s'arrête pendant une partie en direct ; la
+page Accueil la montre dans *En cours*.
+
+Quand elle est cochée, *Dans les parties de la base* écrit les évaluations ([%eval]) et l'annotation, avec les réglages
+d'*Annoter la partie*, dans les parties de leur base à mesure qu'elles sont faites, une version de la base étant prise
+avant la première (Bases › Versions la rend). *Aperçu* ouvre la première partie faite, annotée, sur l'Échiquier sans
+rien écrire.
+
 ## La page Entraînement
 <!-- en: the-training-page 843dc935 -->
 

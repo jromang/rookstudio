@@ -12,6 +12,7 @@
 #include "app.hpp"
 #include "board_text.hpp"
 #include "engine_lines.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "practical.hpp"
 #include "ui.hpp"
@@ -252,6 +253,7 @@ void App::drawEngineHold(std::size_t index, const chess::Board& board, const Ana
 
     // Its three gestures.
     {
+        const ui::TopicRegion topic(guide::topics::KeepNextEvery);
         const auto keep = h.kept
                               ? (first ? std::string(TR("Kept · Alt+P lets it go")) : std::string(TR("Kept · let go")))
                               : (first ? std::string(TR("Keep here · Alt+P")) : std::string(TR("Keep here")));
@@ -342,6 +344,7 @@ void App::drawEngineHold(std::size_t index, const chess::Board& board, const Ana
         every = static_cast<int>(a->lines().size()) >= legalCount(board);
     }
     if (d && lines) {
+        const ui::TopicRegion topic(guide::topics::Sharpness);
         const bool sharp = d->level == commentary::Sharpness::Sharp || d->level == commentary::Sharpness::VerySharp;
         const std::string label = sharpnessLabel(d->level);
         ImGui::PushStyleColor(ImGuiCol_Text,

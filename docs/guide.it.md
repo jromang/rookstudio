@@ -340,7 +340,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts 149fc0ee -->
+<!-- en: keyboard-shortcuts 8a3188db -->
 
 | Tasti | Dove | Cosa fanno |
 |---|---|---|
@@ -363,6 +363,11 @@ collegamento.
 | <kbd>G</kbd> | La pagina Scacchiera | Analizza la partita, passaggio dopo passaggio; di nuovo: la ferma |
 | <kbd>X</kbd> | La pagina Scacchiera | Mostra o nasconde la minaccia |
 | <kbd>N</kbd>, <kbd>Maiusc</kbd>+<kbd>N</kbd> | La pagina Scacchiera | La mossa successiva, la precedente segnata dall'analisi |
+| <kbd>↓</kbd>, <kbd>↑</kbd> | La Scacchiera per lo studio | Entra nella variante della mossa successiva (di nuovo: nella successiva), ne esce |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> | La Scacchiera per lo studio | Va a una mossa dal suo numero |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | La Scacchiera per lo studio | Cerca una mossa o una parola dei commenti; <kbd>Invio</kbd>, <kbd>Maiusc</kbd>+<kbd>Invio</kbd>: la successiva, la precedente |
+| <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | La Scacchiera per lo studio | Il simbolo della posizione dopo la mossa: `=`, `+=`, `+/-`, `+-` e quelli del Nero, `~` poco chiara |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un commento che si sta scrivendo | Un link: una partita da citare, o una pagina web |
 | <kbd>Esc</kbd> | La pagina Scacchiera | Riporta la partita dopo che è stata mostrata una linea; posa il pezzo preso; una partita seguita da un mosaico: torna al mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista per lo studio | Apre un file PGN nella pagina Scacchiera; lì una nuova partita |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>Tab</kbd> | Una vista per lo studio | Le partite recenti; rilasciando Ctrl si apre quella scelta |
@@ -1333,21 +1338,42 @@ collegato, la posizione e il livello, all'esploratore di Lichess; senza, niente.
 una delle sue partite si gioca su Lichess.
 
 ### Notazione
-<!-- en: notation 5147406e -->
+<!-- en: notation f6d73b96 -->
 
 La notazione si scrive direttamente, senza finestre di dialogo:
 
 - **Commenti**: Invio scrive un commento dopo la mossa mostrata, Maiusc+Invio uno prima di essa; Invio lo conferma, Esc
   lo abbandona. Un clic su un commento va alla sua mossa, un doppio clic lo corregge.
 - **Simboli**: `!` e `?` digitati mettono il simbolo della mossa, e un secondo segno subito dopo forma la coppia (`!!`,
-  `??`, `!?`, `?!`). I pulsanti sotto la notazione mettono gli altri: unica mossa, novità, e la valutazione della
-  posizione (=, ∞, e il vantaggio del Bianco o del Nero, leggero, netto o decisivo). Un simbolo messo di nuovo viene
-  tolto.
+  `??`, `!?`, `?!`); `=`, `~` e coppie come `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` mettono quello della posizione (pari,
+  poco chiara, vantaggio del Bianco o del Nero, leggero, netto o decisivo). La barra sopra le mosse ha tutti i simboli
+  standard in tre gruppi: la mossa (anche unica mossa e novità), la posizione (anche con compenso) e il gioco, compresso
+  sotto *Altro…*: l'iniziativa, l'attacco, il controgioco, il vantaggio di spazio, il vantaggio di sviluppo, lo
+  zugzwang, lo zeitnot, con l'idea, diretto contro, meglio era, peggio era. Il simbolo di un lato va al lato che ha
+  appena mosso (zugzwang: al lato al tratto), Maiusc+clic all'altro; il tooltip di ciascuno dà il suo nome e il suo
+  numero standard, e Ctrl+K lo trova dal suo nome (*Simbolo: con iniziativa*). *Meglio era*, *con l'idea* e i loro
+  simili compaiono davanti alla loro mossa, come li stampano i libri, e sono scritti dopo di essa nel PGN. Un simbolo
+  messo di nuovo viene tolto; passando il mouse su una mossa se ne leggono i nomi dei simboli.
+- **Link**: Ctrl+L mentre si scrive un commento apre un riquadro sotto di esso: una partita da citare (quella scelta
+  nella lista di un database, o una recente) o, dopo →, una pagina web con le sue parole e il suo indirizzo. Nella
+  notazione una partita citata è un'etichetta con i suoi giocatori, l'evento e l'anno: al passaggio del mouse dice la
+  data, il turno e il database, e un clic la apre sulla Scacchiera alla sua mossa, con Ctrl+Tab per tornare; una
+  partita che il suo database non ha più con il suo numero viene cercata per giocatori, data e turno nei suoi database.
+  Una pagina web è un'etichetta con il suo sito, il cui indirizzo si legge passando il mouse prima che un clic la apra
+  nel suo browser. Nel PGN, una pagina web è scritta come le sue parole seguite dall'indirizzo tra parentesi angolari, e
+  una partita citata come le sue parole con un comando `[%rs game …]`, leggibile in qualsiasi programma.
 - **Varianti**: una mossa diversa da quella della partita, giocata sulla scacchiera o digitata, apre una variante.
   Tenuto premuto mentre si fa la mossa, Maiusc sostituisce le mosse successive, e Ctrl chiede: una variante, una nuova
   linea principale, o le mosse successive sostituite (Esc non gioca niente). *Chiedi cosa fare di una mossa che si
   discosta dalla partita* (*Impostazioni* > *Aspetto*) chiede ogni volta.
 - **Canc** elimina le mosse da quella mostrata; **Alt+↑** fa salire la variante, fino alla linea principale.
+- **In una partita lunga**: ↓ entra nella variante che sostituisce la mossa successiva, ↓ di nuovo nella successiva
+  accanto a essa, e ↑ torna alla linea da cui esce (la linea scelta della scheda Albero conserva ↑ ↓). **Ctrl+G** va a
+  una mossa dal suo numero: `34` quella del Bianco, `34…` o `34b` (anche 34n) quella del Nero, nella linea mostrata.
+  **Ctrl+F** trova una mossa come la scrive la notazione (`Qc2`, nelle lettere inglesi o in quelle della sua lingua,
+  Dc2) o una parola dei commenti, anche nelle varianti: Invio la successiva, Maiusc+Invio la precedente, Esc chiude.
+  *La rotellina del mouse sulla scacchiera scorre le mosse* (*Impostazioni* > *Aspetto*) fa scorrere le mosse alla
+  rotellina.
 - **Ctrl+Z** annulla ogni modifica (una mossa, un commento, un simbolo, una freccia o una casa, un'intestazione) e
   **Ctrl+Y** la ripristina; una riga sotto la notazione dice cosa è stato fatto e come annullarlo.
 
@@ -1369,6 +1395,22 @@ dal punto in cui la partita l'ha lasciata (Ctrl+Z la toglie), o copia il comment
 le mosse sceglie cosa compare accanto a esse: la valutazione e la profondità, anche il tempo, o niente (anche con
 Ctrl+K). Il PGN non cambia: Ctrl+S e *Copia PGN* riscrivono il commento di ogni motore come è stato letto, con ogni
 campo conservato, finché i dati della mossa restano gli stessi.
+
+### Ripulire una partita
+<!-- en: cleaning-a-game 9405eb35 -->
+
+*Ripulisci la partita…* (Ctrl+K) mostra un pannello al posto delle mosse: tutta la partita, o ciò che viene dopo la
+mossa mostrata, e una casella per ogni parte con quante ne ha la partita: i suoi commenti, quelli dell'assistente, le
+varianti, i simboli, le frecce e le case, le valutazioni, i tempi dell'orologio, le domande di allenamento, le
+posizioni critiche. Ciò che viene tolto è indicato prima che Invio lo tolga; Ctrl+Z lo rimette. Le caselle ricordano
+la sua ultima scelta.
+
+Le partite di un database si ripuliscono allo stesso modo: **N** nella barra delle partite scelte (o Ctrl+K,
+*Ripulisci le partite scelte…*) mostra il pannello al posto della lista, per le partite scelte, quelle del filtro o
+quelle di tutto il database. Ciò che contengono viene contato in background, e anche la ripulitura avviene in
+background, con il suo avanzamento e *Annulla*; Ctrl+Z la annulla, e oltre 1.000 partite viene prima conservata una
+versione del database (si veda [Backup e versioni](#backup-e-versioni)). L'esportazione PGN ha le stesse parti sotto
+*Cosa conserva*, con il database invariato.
 
 ### Frecce e case
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1683,7 +1725,7 @@ l'assistente risponde ciò che stabiliscono il motore, i suoi database e i fatti
 delle sue partite si gioca su Lichess, e nascoste durante una partita contro un motore fino alla sua fine.
 
 ### Esportare e stampare
-<!-- en: exporting-and-printing 33db051f -->
+<!-- en: exporting-and-printing b05606e8 -->
 
 *Esporta…* sotto la Scacchiera per lo studio, accanto a *Copia FEN* e *lichess.org…*, apre il pannello Esporta al posto
 della pagina; Esc vi torna. I suoi formati sono dei chip in cima, con quello scelto l'ultima volta già scelto
@@ -1727,7 +1769,9 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
 - **PGN**, dalla pagina Database: la partita scelta o le partite del filtro. *Scrivi i nomi nelle partite*
   (disattivato all'inizio, le partite come sono state lette) scrive il Bianco e il Nero come li ha la tabella dei nomi
   del database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)), con gli ID FIDE e i titoli dei giocatori quando li
-  conosce; il database stesso non cambia.
+  conosce; il database stesso non cambia. *Cosa conserva* lascia fuori i commenti, le varianti, i simboli, le frecce e
+  le case, le valutazioni e i tempi dell'orologio o le domande di allenamento (si veda [Ripulire una
+  partita](#ripulire-una-partita)).
 
 Ciò che un'esportazione mostra nomina i giocatori come fa la tabella dei nomi, come li mostra la lista delle partite.
 Le pagine HTML e i PDF finiscono con l'avviso dei pezzi disegnati (*Cburnett*, licenza BSD 3-clause; *Chessnut*,
@@ -1851,7 +1895,7 @@ rigiocare, una GIF animata, un PDF o un file PGN, con i nomi dei giocatori della
 se richiesto (si veda [Esportare e stampare](#esportare-e-stampare)).
 
 ### Scegliere partite
-<!-- en: choosing-games 8f352ea5 -->
+<!-- en: choosing-games 91cb8433 -->
 
 Ctrl+clic aggiunge una partita a quelle scelte o la toglie, Maiusc+clic sceglie tutte le partite a partire dall'ultima
 cliccata, Spazio la partita sotto il cursore, Ctrl+A tutte le partite del filtro; una barra sopra la lista dice quante
@@ -1859,8 +1903,9 @@ sono scelte. Ciò che segue agisce sulle partite scelte, altrimenti sulla partit
 altro database (o in *Provvisorio*), **D** le sposta, in background con il loro avanzamento. **Canc** le elimina: una
 partita eliminata resta nel database, in grigio sotto il chip *Eliminate* della barra (che le mostra o le nasconde), e
 Invio su di essa la ripristina; *Compatta il database* rimuove definitivamente le partite eliminate (si veda
-[Manutenzione](#manutenzione)). **K** le contrassegna, **E** ne modifica le intestazioni. Ctrl+Z annulla l'ultima di
-queste modifiche, e le partite copiate vengono tolte dal loro nuovo database.
+[Manutenzione](#manutenzione)). **K** le contrassegna, **E** ne modifica le intestazioni, **N** le ripulisce (si veda
+[Ripulire una partita](#ripulire-una-partita)). Ctrl+Z annulla l'ultima di queste modifiche, e le partite copiate
+vengono tolte dal loro nuovo database.
 
 ### Colonne della lista
 <!-- en: columns-of-the-list bfa8be06 -->

@@ -325,6 +325,11 @@ them.
 | <kbd>G</kbd> | The Board page | Analyse the game, pass after pass; again: stop |
 | <kbd>X</kbd> | The Board page | Show or hide the threat |
 | <kbd>N</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> | The Board page | The next, the previous move the analysis marked |
+| <kbd>↓</kbd>, <kbd>↑</kbd> | The study Board | Into the variation of the next move (again: the next one), back out of it |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> | The study Board | Go to a move by its number |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | The study Board | Find a move or a word of the comments; <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd>: the next, the one before |
+| <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | The study Board | The position's symbol after the move: `=`, `+=`, `+/-`, `+-` and Black's, `~` unclear |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | A comment being written | A link: a game to quote, or a web page |
 | <kbd>Escape</kbd> | The Board page | The game back after a line was shown; put down the piece picked up; a game followed from a mosaic: back to the mosaic |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | A view for study | Open a PGN file on the Board page; a new game there |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | A view for study | The recent games; letting Ctrl go opens the one chosen |
@@ -1207,13 +1212,33 @@ The notation is written in place, without a dialog:
 - **Comments**: Enter writes a comment after the move shown, Shift+Enter one before it; Enter keeps it, Escape leaves
   it. A click on a comment goes to its move, a double click corrects it.
 - **Symbols**: `!` and `?` typed put the move's symbol, and a second sign right after makes the pair (`!!`, `??`,
-  `!?`, `?!`). The buttons under the notation put the others: only move, novelty, and the evaluation of the position
-  (=, ∞, and White's or Black's advantage, slight, clear or winning). A symbol put again is taken away.
+  `!?`, `?!`); `=`, `~` and pairs such as `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` put the position's (equal, unclear,
+  White's or Black's advantage, slight, clear or winning). The bar above the moves has every standard symbol in three
+  groups: the move (only move, novelty too), the position (with compensation too) and the play, folded under *More…*:
+  the initiative, the attack, counterplay, more space, a lead in development, zugzwang, time trouble, with the idea,
+  aimed against, better is, worse is. A symbol of a side goes to the side that just moved (zugzwang: the side to move),
+  Shift+click to the other; each one's tooltip gives its name and standard number, and Ctrl+K finds it by its name
+  (*Symbol: with the initiative*). *Better is*, *with the idea* and their kin show in front of their move, as books
+  print them, and are written after it in the PGN. A symbol put again is taken away; hovering a move names its
+  symbols.
+- **Links**: Ctrl+L while a comment is typed opens a card under it: a game to quote (the one chosen in a database's
+  list, or a recent one) or, after →, a web page with its words and its address. In the notation a quoted game is a
+  pill with its players, event and year: hovered it says its date, round and database, and a click opens it on the
+  Board at its move, Ctrl+Tab coming back; a game its database no longer has under its number is looked for by its
+  players, date and round in your databases. A web page is a pill with its site, its address read on hovering before a
+  click opens it in your browser. In the PGN, a web page is its words followed by the address in angle brackets, and a
+  quoted game its words with a `[%rs game …]` command, readable in any program.
 - **Variations**: a move other than the game's, played on the board or typed, starts a variation. Held while the move
   is made, Shift replaces the moves after it, and Ctrl asks: a variation, a new main line, or the moves after replaced
   (Escape plays nothing). *Ask what to do with a move that leaves the game* (*Settings* > *Appearance*) asks each
   time.
 - **Delete** deletes the moves from the one shown; **Alt+↑** moves the variation up, to the main line at last.
+- **Through a long game**: ↓ goes into the variation that replaces the next move, ↓ again to the next one beside it,
+  and ↑ back to the line it leaves (the Tree tab's chosen line keeps ↑ ↓). **Ctrl+G** goes to a move by its number:
+  `34` White's, `34…` or `34b` Black's, in the line shown. **Ctrl+F** finds a move as the notation writes it (`Qc2`,
+  in your language's letters or in English ones) or a word of the comments, through the variations too: Enter the
+  next, Shift+Enter the one before, Esc closes it. *The mouse wheel over the board goes through the moves* (*Settings*
+  > *Appearance*) makes the wheel do so.
 - **Ctrl+Z** undoes each change (a move, a comment, a symbol, a mark, a header) and **Ctrl+Y** makes it again; a line
   under the notation says what was done and how to undo it.
 
@@ -1234,6 +1259,19 @@ it a variation from where the game left it (Ctrl+Z takes it away), or copies the
 under the moves chooses what shows beside them: the evaluation and the depth, the time too, or nothing (Ctrl+K as
 well). The PGN does not change: Ctrl+S and *Copy PGN* write each engine's comment back as it was read, every field
 kept, as long as the move's data is the same.
+
+### Cleaning a game
+
+*Clean the game…* (Ctrl+K) shows a sheet in place of the moves: the whole game, or what comes after the move shown,
+and a box for each part with how many the game has: your comments, the assistant's, the variations, the symbols, the
+arrows and squares, the evaluations, the clock times, the training questions, the critical positions. What goes is
+said before Enter takes it out; Ctrl+Z brings it back. The boxes keep your last choice.
+
+The games of a database are cleaned the same way: **N** in the chosen games' bar (or Ctrl+K, *Clean the chosen
+games…*) shows the sheet in place of the list, for the chosen games, the filter's or the whole database's. What they
+hold is counted in the background, and the cleaning runs in the background too, with its progress and *Cancel*;
+Ctrl+Z undoes it, and a version of the database is kept first over 1,000 games (see [Backups and
+versions](#backups-and-versions)). The PGN export has the same parts under *What it keeps*, the database unchanged.
 
 ### Arrows and squares
 
@@ -1551,7 +1589,8 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
 - **PGN**, from the Databases page: the chosen game or the filter's games. *Write the names in the games* (off at
   first, the games as they were read) writes White and Black as the database's table of names has them (see
   [Players' names](#players-names)), with the players' FIDE ids and titles when it knows them; the database itself
-  does not change.
+  does not change. *What it keeps* leaves out the comments, the variations, the symbols, the arrows and squares, the
+  evaluations and clock times or the training questions (see [Cleaning a game](#cleaning-a-game)).
 
 What an export shows names the players as the table of names does, as the game list shows them. The HTML pages and the
 PDFs end with the notice of the pieces drawn (*Cburnett*, BSD 3-clause license; *Chessnut*, Apache 2.0; *Celtic* and
@@ -1667,7 +1706,7 @@ follows acts on the games chosen, else on the game under the cursor. **C** copie
 *Scratch*), **D** moves them, in the background with their progress. **Del** deletes them: a deleted game stays in the
 database, greyed under the *Deleted* chip of the bar (which shows or hides them), and Enter on it brings it back;
 *Compact the database* removes the deleted games for good (see [Maintenance](#maintenance)). **K** marks them,
-**E** edits their headers. Ctrl+Z undoes the last of these changes, and the copied games are taken out of their new
+**E** edits their headers, **N** cleans them (see [Cleaning a game](#cleaning-a-game)). Ctrl+Z undoes the last of these changes, and the copied games are taken out of their new
 database.
 
 ### Columns of the list

@@ -334,7 +334,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts 149fc0ee -->
+<!-- en: keyboard-shortcuts 8a3188db -->
 
 | Teclas | Onde | O que fazem |
 |---|---|---|
@@ -357,6 +357,11 @@ MIT; *Aparência* tem o link para elas.
 | <kbd>G</kbd> | A página Tabuleiro | Analisar a partida, passada após passada; de novo: parar |
 | <kbd>X</kbd> | A página Tabuleiro | Mostrar ou ocultar a ameaça |
 | <kbd>N</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> | A página Tabuleiro | O próximo, o anterior lance marcado pela análise |
+| <kbd>↓</kbd>, <kbd>↑</kbd> | O Tabuleiro de estudo | Entrar na variante do próximo lance (de novo: na seguinte), sair dela |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> | O Tabuleiro de estudo | Ir a um lance pelo número |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | O Tabuleiro de estudo | Procurar um lance ou uma palavra dos comentários; <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd>: o próximo, o anterior |
+| <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | O Tabuleiro de estudo | O símbolo da posição depois do lance: `=`, `+=`, `+/-`, `+-` e os das pretas, `~` incerta |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Um comentário sendo escrito | Um link: uma partida a citar, ou uma página web |
 | <kbd>Esc</kbd> | A página Tabuleiro | A partida de volta depois que uma linha foi mostrada; soltar a peça levantada; uma partida acompanhada a partir de um mosaico: voltar ao mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Uma visão para estudo | Abrir um arquivo PGN na página Tabuleiro; uma nova partida nela |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | Uma visão para estudo | As partidas recentes; soltar o Ctrl abre a escolhida |
@@ -1310,20 +1315,41 @@ andamento (Alt+A). O que sai da máquina: com uma conta vinculada, a posição e
 ela, nada. Bloqueado com a aba Análise enquanto uma das suas partidas é jogada no Lichess.
 
 ### Notação
-<!-- en: notation 5147406e -->
+<!-- en: notation f6d73b96 -->
 
 A notação é escrita no lugar, sem caixa de diálogo:
 
 - **Comentários**: Enter escreve um comentário após o lance mostrado, Shift+Enter um antes dele; Enter o confirma,
   Esc o descarta. Um clique num comentário vai ao lance dele, um duplo clique o corrige.
 - **Símbolos**: `!` e `?` digitados põem o símbolo do lance, e um segundo sinal logo depois forma o par (`!!`, `??`,
-  `!?`, `?!`). Os botões sob a notação põem os outros: lance único, novidade, e a avaliação da posição (=, ∞, e a
-  vantagem das brancas ou das pretas, ligeira, clara ou decisiva). Um símbolo posto de novo é retirado.
+  `!?`, `?!`); `=`, `~` e pares como `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` põem o da posição (igual, incerta, vantagem
+  das brancas ou das pretas, ligeira, clara ou decisiva). A barra acima dos lances tem todos os símbolos padrão em três
+  grupos: o lance (também lance único, novidade), a posição (também com compensação) e o jogo, recolhido sob *Mais…*:
+  a iniciativa, o ataque, o contrajogo, a vantagem de espaço, a vantagem de desenvolvimento, o zugzwang, o apuro de
+  tempo, com a ideia, dirigido contra, melhor é, pior é. Um símbolo de um lado vai para o lado que acabou de jogar
+  (zugzwang: o lado que tem a vez), Shift+clique para o outro; a dica de cada um dá o nome e o número padrão dele, e
+  Ctrl+K o encontra pelo nome (*Símbolo: com iniciativa*). *Melhor é*, *com a ideia* e os seus parentes aparecem na
+  frente do lance deles, como os livros os imprimem, e são escritos depois dele no PGN. Um símbolo posto de novo é
+  retirado; passar o mouse sobre um lance nomeia os símbolos dele.
+- **Links**: Ctrl+L enquanto um comentário é digitado abre um cartão sob ele: uma partida a citar (a escolhida na lista
+  de uma base, ou uma recente) ou, depois de →, uma página web com as palavras e o endereço dela. Na notação, uma
+  partida citada é uma etiqueta com os jogadores, o evento e o ano: com o mouse sobre ela, ela diz a data, a rodada e a
+  base, e um clique a abre no Tabuleiro no lance dela, com Ctrl+Tab para voltar; uma partida que a base dela não tem
+  mais sob o número dela é procurada nas suas bases pelos jogadores, pela data e pela rodada. Uma página web é uma
+  etiqueta com o site dela, e o endereço é lido ao passar o mouse antes que um clique a abra no seu navegador. No PGN,
+  uma página web são as palavras dela seguidas do endereço entre colchetes angulares, e uma partida citada as palavras
+  dela com um comando `[%rs game …]`, legível em qualquer programa.
 - **Variantes**: um lance diferente do da partida, jogado no tabuleiro ou digitado, inicia uma variante. Mantido
   pressionado enquanto o lance é feito, Shift substitui os lances seguintes, e Ctrl pergunta: uma variante, uma nova
   linha principal, ou os lances seguintes substituídos (Esc não joga nada). *Perguntar o que fazer com um lance que se
   desvia da partida* (*Preferências* > *Aparência*) pergunta a cada vez.
 - **Delete** apaga os lances a partir do mostrado; **Alt+↑** sobe a variante, até chegar à linha principal.
+- **Numa partida longa**: ↓ entra na variante que substitui o próximo lance, ↓ de novo na seguinte ao lado dela, e ↑
+  volta à linha que ela deixa (a linha escolhida da aba Árvore mantém ↑ ↓). **Ctrl+G** vai a um lance pelo número:
+  `34` o das brancas, `34…` ou `34b` o das pretas, na linha mostrada. **Ctrl+F** procura um lance como a notação o
+  escreve (`Qc2`, nas letras do seu idioma ou nas inglesas) ou uma palavra dos comentários, também nas variantes: Enter
+  o próximo, Shift+Enter o anterior, Esc fecha a busca. *A roda do mouse sobre o tabuleiro percorre os lances*
+  (*Preferências* > *Aparência*) faz a roda percorrê-los.
 - **Ctrl+Z** desfaz cada alteração (um lance, um comentário, um símbolo, uma marca, um cabeçalho) e **Ctrl+Y** a
   refaz; uma linha sob a notação diz o que foi feito e como desfazê-lo.
 
@@ -1344,6 +1370,20 @@ direito no lance mostra essa linha no tabuleiro, a transforma numa variante a pa
 a remove), ou copia o comentário do engine como está. A linha sob os lances escolhe o que aparece ao lado deles: a
 avaliação e a profundidade, também o tempo, ou nada (também no Ctrl+K). O PGN não muda: Ctrl+S e *Copiar PGN* gravam de
 volta o comentário de cada engine como foi lido, com todos os campos, desde que os dados do lance sejam os mesmos.
+
+### Limpar uma partida
+<!-- en: cleaning-a-game 9405eb35 -->
+
+*Limpar a partida…* (Ctrl+K) mostra uma tela no lugar dos lances: a partida inteira, ou o que vem depois do lance
+mostrado, e uma caixa para cada parte com quantas a partida tem: os seus comentários, os do assistente, as variantes,
+os símbolos, as setas e casas, as avaliações, os tempos de relógio, as perguntas de treino, as posições críticas. O que
+sai é dito antes que Enter o retire; Ctrl+Z o traz de volta. As caixas guardam a sua última escolha.
+
+As partidas de uma base são limpas da mesma forma: **N** na barra das partidas escolhidas (ou Ctrl+K, *Limpar as
+partidas escolhidas…*) mostra a tela no lugar da lista, para as partidas escolhidas, as do filtro ou as da base
+inteira. O que elas contêm é contado em segundo plano, e a limpeza também roda em segundo plano, com o progresso e
+*Cancelar*; Ctrl+Z a desfaz, e acima de 1.000 partidas uma versão da base é guardada antes (veja [Backups e
+versões](#backups-e-versões)). A exportação PGN tem as mesmas partes sob *O que ele mantém*, sem alterar a base.
 
 ### Setas e casas
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1650,7 +1690,7 @@ bloqueados enquanto uma das suas partidas é jogada no Lichess, e ocultos durant
 fim dela.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing 33db051f -->
+<!-- en: exporting-and-printing b05606e8 -->
 
 *Exportar…* sob o Tabuleiro de estudo, ao lado de *Copiar FEN* e *lichess.org…*, abre a tela Exportar no lugar da
 página; Esc volta a ela. Os formatos dela são chips no alto, com o escolhido da última vez já escolhido
@@ -1693,7 +1733,8 @@ para o Lichess](#posições-e-partidas-para-o-lichess)).
 - **PGN**, da página Bases: a partida escolhida ou as partidas do filtro. *Escrever os nomes nas partidas* (desligado no
   início, com as partidas como foram lidas) escreve Brancas e Pretas como a tabela de nomes da base os tem (veja [Nomes
   dos jogadores](#nomes-dos-jogadores)), com os ids FIDE e os títulos dos jogadores quando ela os conhece; a própria
-  base não muda.
+  base não muda. *O que ele mantém* deixa de fora os comentários, as variantes, os símbolos, as setas e casas, as
+  avaliações e os tempos de relógio ou as perguntas de treino (veja [Limpar uma partida](#limpar-uma-partida)).
 
 O que uma exportação mostra nomeia os jogadores como a tabela de nomes faz, como a lista de partidas os mostra. As
 páginas HTML e os PDFs terminam com o aviso das peças desenhadas (*Cburnett*, licença BSD 3-clause; *Chessnut*, Apache
@@ -1813,7 +1854,7 @@ reproduzir, um GIF animado, um PDF ou um arquivo PGN, com os nomes dos jogadores
 pedido (veja [Exportar e imprimir](#exportar-e-imprimir)).
 
 ### Escolher partidas
-<!-- en: choosing-games 8f352ea5 -->
+<!-- en: choosing-games 91cb8433 -->
 
 Ctrl+clique adiciona uma partida às escolhidas ou a retira, Shift+clique escolhe todas as partidas desde a última
 clicada, Espaço a partida sob o cursor, Ctrl+A todas as partidas do filtro; uma barra acima da lista diz quantas estão
@@ -1821,7 +1862,8 @@ escolhidas. O que segue age sobre as partidas escolhidas, senão sobre a partida
 base (ou *Rascunho*), **D** as move, em segundo plano com o progresso. **Del** as exclui: uma partida excluída fica na
 base, em cinza, sob o chip *Excluídas* da barra (que as mostra ou oculta), e Enter nela a traz de volta; *Compactar a
 base* remove definitivamente as partidas excluídas (veja [Manutenção](#manutenção)). **K** as marca, **E** edita os
-cabeçalhos delas. Ctrl+Z desfaz a última dessas alterações, e as partidas copiadas são retiradas da nova base delas.
+cabeçalhos delas, **N** as limpa (veja [Limpar uma partida](#limpar-uma-partida)). Ctrl+Z desfaz a última dessas
+alterações, e as partidas copiadas são retiradas da nova base delas.
 
 ### Colunas da lista
 <!-- en: columns-of-the-list bfa8be06 -->

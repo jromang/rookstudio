@@ -350,7 +350,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts 149fc0ee -->
+<!-- en: keyboard-shortcuts 8a3188db -->
 
 | Tasten | Wo | Was sie tun |
 |---|---|---|
@@ -373,6 +373,11 @@ der MIT-Lizenz; die *Darstellung* verlinkt sie.
 | <kbd>G</kbd> | Die Seite Brett | Die Partie analysieren, Durchgang um Durchgang; noch einmal: anhalten |
 | <kbd>X</kbd> | Die Seite Brett | Die Drohung zeigen oder ausblenden |
 | <kbd>N</kbd>, <kbd>Umschalt</kbd>+<kbd>N</kbd> | Die Seite Brett | Der nächste, der vorherige von der Analyse markierte Zug |
+| <kbd>↓</kbd>, <kbd>↑</kbd> | Das Brett fürs Studium | In die Variante des nächsten Zugs (noch einmal: in die nächste), wieder aus ihr heraus |
+| <kbd>Strg</kbd>+<kbd>G</kbd> | Das Brett fürs Studium | Zu einem Zug nach seiner Nummer gehen |
+| <kbd>Strg</kbd>+<kbd>F</kbd> | Das Brett fürs Studium | Einen Zug oder ein Wort der Kommentare suchen; <kbd>Enter</kbd>, <kbd>Umschalt</kbd>+<kbd>Enter</kbd>: der nächste, der vorige |
+| <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | Das Brett fürs Studium | Das Symbol der Stellung nach dem Zug: `=`, `+=`, `+/-`, `+-` und die von Schwarz, `~` unklar |
+| <kbd>Strg</kbd>+<kbd>L</kbd> | Ein Kommentar, der gerade geschrieben wird | Ein Link: eine zu zitierende Partie oder eine Webseite |
 | <kbd>Esc</kbd> | Die Seite Brett | Die Partie zurückholen, nachdem eine Linie gezeigt wurde; die aufgenommene Figur wieder ablegen; eine aus einem Mosaik verfolgte Partie: zurück zum Mosaik |
 | <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Strg</kbd>+<kbd>N</kbd> | Eine Ansicht fürs Studium | Eine PGN-Datei auf der Seite Brett öffnen; dort eine neue Partie |
 | <kbd>Strg</kbd>+<kbd>Tab</kbd>, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Tab</kbd> | Eine Ansicht fürs Studium | Die letzten Partien; Loslassen von Strg öffnet die gewählte |
@@ -1375,21 +1380,44 @@ Computer verlässt: mit einem verknüpften Konto die Stellung und das Niveau, an
 nichts. Gesperrt mit dem Tab Analyse, solange eine Ihrer Partien auf Lichess gespielt wird.
 
 ### Notation
-<!-- en: notation 5147406e -->
+<!-- en: notation f6d73b96 -->
 
 Die Notation wird direkt bearbeitet, ohne Dialog:
 
 - **Kommentare**: Enter schreibt einen Kommentar nach dem gezeigten Zug, Umschalt+Enter einen davor; Enter übernimmt
   ihn, Esc verwirft ihn. Ein Klick auf einen Kommentar geht zu seinem Zug, ein Doppelklick korrigiert ihn.
 - **Symbole**: Ein getipptes `!` oder `?` setzt das Symbol des Zugs, und ein zweites Zeichen direkt danach bildet das
-  Paar (`!!`, `??`, `!?`, `?!`). Die Knöpfe unter der Notation setzen die anderen: einziger Zug, Neuerung und die
-  Bewertung der Stellung (=, ∞ und der Vorteil von Weiß oder Schwarz, leicht, klar oder entscheidend). Ein erneut
-  gesetztes Symbol wird entfernt.
+  Paar (`!!`, `??`, `!?`, `?!`); `=`, `~` und Paare wie `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` setzen das der Stellung
+  (ausgeglichen, unklar, Vorteil von Weiß oder Schwarz, leicht, klar oder entscheidend). Die Leiste über den Zügen hat
+  jedes Standardsymbol, in drei Gruppen: der Zug (auch einziger Zug und Neuerung), die Stellung (auch mit Kompensation)
+  und das Spiel, unter *Mehr…* eingeklappt: mit Initiative, mit Angriff, mit Gegenspiel, Raumvorteil,
+  Entwicklungsvorsprung, Zugzwang, Zeitnot, mit der Idee, gerichtet gegen, besser ist, schlechter ist. Das Symbol einer
+  Seite geht an die Seite, die gerade gezogen hat (Zugzwang: an die Seite am Zug), mit Umschalt+Klick an die andere;
+  der Tooltip jedes Symbols nennt seinen Namen und seine Standardnummer, und Strg+K findet es über seinen Namen
+  (*Symbol: Mit Initiative*). *Besser ist*, *Mit der Idee* und ihresgleichen erscheinen vor ihrem Zug, wie Bücher sie
+  drucken, und werden im PGN nach ihm geschrieben. Ein erneut gesetztes Symbol wird entfernt; steht die Maus über einem
+  Zug, nennt er seine Symbole.
+- **Links**: Strg+L beim Schreiben eines Kommentars öffnet darunter eine Karte: eine zu zitierende Partie (die in der
+  Liste einer Datenbank gewählte oder eine zuletzt geöffnete) oder, nach →, eine Webseite mit ihrem Text und ihrer
+  Adresse. In der Notation ist eine zitierte Partie eine Plakette mit ihren Spielern, ihrer Veranstaltung und ihrem
+  Jahr: Steht die Maus darüber, nennt sie Datum, Runde und Datenbank, und ein Klick öffnet sie auf dem Brett bei ihrem
+  Zug, Strg+Tab führt zurück; eine Partie, die ihre Datenbank nicht mehr unter ihrer Nummer hat, wird über ihre
+  Spieler, ihr Datum und ihre Runde in Ihren Datenbanken gesucht. Eine Webseite ist eine Plakette mit ihrer Website;
+  steht die Maus darüber, ist ihre Adresse zu lesen, bevor ein Klick sie in Ihrem Browser öffnet. Im PGN ist eine
+  Webseite ihr Text, gefolgt von der Adresse in spitzen Klammern, und eine zitierte Partie ihr Text mit einem Befehl
+  `[%rs game …]`, in jedem Programm lesbar.
 - **Varianten**: Ein anderer Zug als der der Partie, auf dem Brett gespielt oder getippt, beginnt eine Variante. Wird
   beim Ziehen Umschalt gehalten, ersetzt er die Folgezüge, und Strg fragt nach: eine Variante, eine neue
   Hauptvariante oder die Folgezüge ersetzt (Esc spielt nichts). *Fragen, was mit einem abweichenden Zug geschehen
   soll* (*Einstellungen* > *Darstellung*) fragt jedes Mal.
 - **Entf** löscht die Züge ab dem gezeigten; **Alt+↑** verschiebt die Variante nach oben, zuletzt zur Hauptvariante.
+- **Durch eine lange Partie**: ↓ geht in die Variante, die den nächsten Zug ersetzt, ↓ noch einmal in die nächste
+  daneben, und ↑ zurück zur Linie, von der sie abzweigt (die gewählte Zeile des Tabs Baum behält ↑ ↓). **Strg+G** geht
+  zu einem Zug nach seiner Nummer: `34` der von Weiß, `34…` oder `34b` der von Schwarz, in der gezeigten Linie.
+  **Strg+F** findet einen Zug so, wie die Notation ihn schreibt (`Qc2`, in den Buchstaben Ihrer Sprache oder in
+  englischen), oder ein Wort der Kommentare, auch in den Varianten: Enter der nächste, Umschalt+Enter der vorige, Esc
+  schließt die Suche. *Das Mausrad über dem Brett geht durch die Züge* (*Einstellungen* > *Darstellung*) lässt das
+  Mausrad das tun.
 - **Strg+Z** macht jede Änderung rückgängig (einen Zug, einen Kommentar, ein Symbol, eine Markierung, ein Feld der
   Kopfdaten) und **Strg+Y** stellt sie wieder her; eine Zeile unter der Notation sagt, was getan wurde und wie es sich
   rückgängig machen lässt.
@@ -1412,6 +1440,22 @@ Brett, macht sie zu einer Variante ab der Stelle, an der die Partie sie verließ
 den Kommentar der Engine unverändert. Die Zeile unter den Zügen wählt, was neben ihnen erscheint: die Bewertung und die
 Tiefe, auch die Zeit, oder nichts (ebenso in Strg+K). Das PGN ändert sich nicht: Strg+S und *PGN kopieren* schreiben den
 Kommentar jeder Engine so zurück, wie er gelesen wurde, jedes Feld erhalten, solange die Daten des Zugs dieselben sind.
+
+### Eine Partie bereinigen
+<!-- en: cleaning-a-game 9405eb35 -->
+
+*Die Partie bereinigen…* (Strg+K) zeigt anstelle der Züge ein Blatt: die ganze Partie oder das, was nach dem gezeigten
+Zug kommt, und ein Kästchen für jeden Teil, mit der Anzahl, die die Partie davon hat: Ihre Kommentare, die des
+Assistenten, die Varianten, die Symbole, die Pfeile und Felder, die Bewertungen, die Restzeiten der Uhr, die
+Trainingsfragen, die kritischen Stellungen. Was entfernt wird, steht da, bevor Enter es herausnimmt; Strg+Z holt es
+zurück. Die Kästchen behalten Ihre letzte Wahl.
+
+Die Partien einer Datenbank werden genauso bereinigt: **N** in der Leiste der gewählten Partien (oder Strg+K, *Die
+gewählten Partien bereinigen…*) zeigt das Blatt anstelle der Liste, für die gewählten Partien, die des Filters oder die
+der ganzen Datenbank. Was sie enthalten, wird im Hintergrund gezählt, und das Bereinigen läuft ebenfalls im
+Hintergrund, mit Fortschritt und *Abbrechen*; Strg+Z macht es rückgängig, und bei mehr als 1.000 Partien wird vorher
+eine Version der Datenbank gespeichert (siehe [Sicherungen und Versionen](#sicherungen-und-versionen)). Der PGN-Export
+hat dieselben Teile unter *Was sie behält*, die Datenbank bleibt unverändert.
 
 ### Pfeile und Felder
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1733,7 +1777,7 @@ Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine Ihrer Part
 während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Exportieren und drucken
-<!-- en: exporting-and-printing 33db051f -->
+<!-- en: exporting-and-printing b05606e8 -->
 
 *Exportieren…* unter dem Brett fürs Studium, neben *FEN kopieren* und *lichess.org…*, öffnet anstelle der Seite den
 Bereich Exportieren; Esc geht zurück zur Seite. Seine Formate sind Chips oben, das zuletzt gewählte schon gewählt
@@ -1779,7 +1823,9 @@ Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu tei
 - **PGN**, von der Seite Datenbanken aus: die gewählte Partie oder die Partien des Filters. *Die Namen in die Partien
   schreiben* (zu Beginn aus, die Partien wie gelesen) schreibt Weiß und Schwarz so, wie die Namenstabelle der
   Datenbank sie hat (siehe [Spielernamen](#spielernamen)), mit den FIDE-IDs und Titeln der Spieler, wenn sie sie kennt;
-  die Datenbank selbst ändert sich nicht.
+  die Datenbank selbst ändert sich nicht. *Was sie behält* lässt die Kommentare, die Varianten, die Symbole, die Pfeile
+  und Felder, die Bewertungen und Restzeiten oder die Trainingsfragen weg (siehe [Eine Partie
+  bereinigen](#eine-partie-bereinigen)).
 
 Was ein Export zeigt, nennt die Spieler so, wie die Namenstabelle es tut, so wie die Partieliste sie zeigt. Die
 HTML-Seiten und die PDFs enden mit dem Hinweis zu den gezeichneten Figuren (*Cburnett*, BSD-3-Clause-Lizenz;
@@ -1906,7 +1952,7 @@ PGN-Datei, auf Wunsch mit den Spielernamen aus der Namenstabelle (siehe [Exporti
 und drucken](#exportieren-und-drucken)).
 
 ### Partien wählen
-<!-- en: choosing-games 8f352ea5 -->
+<!-- en: choosing-games 91cb8433 -->
 
 Strg+Klick fügt eine Partie zu den gewählten hinzu oder nimmt sie heraus, Umschalt+Klick wählt alle Partien ab der
 zuletzt angeklickten, die Leertaste die Partie unter dem Cursor, Strg+A jede Partie des Filters; eine Leiste über der
@@ -1914,8 +1960,9 @@ Liste sagt, wie viele gewählt sind. Was folgt, wirkt auf die gewählten Partien
 **C** kopiert sie in eine andere Datenbank (oder *Ablage*), **D** verschiebt sie, im Hintergrund mit ihrem Fortschritt.
 **Entf** löscht sie: Eine gelöschte Partie bleibt in der Datenbank, ausgegraut unter dem Chip *Gelöscht* der Leiste (der
 sie zeigt oder ausblendet), und Enter auf ihr holt sie zurück; *Datenbank komprimieren* entfernt die gelöschten Partien
-endgültig (siehe [Wartung](#wartung)). **K** markiert sie, **E** bearbeitet ihre Kopfdaten. Strg+Z macht die letzte
-dieser Änderungen rückgängig, und die kopierten Partien werden aus ihrer neuen Datenbank herausgenommen.
+endgültig (siehe [Wartung](#wartung)). **K** markiert sie, **E** bearbeitet ihre Kopfdaten, **N** bereinigt sie (siehe
+[Eine Partie bereinigen](#eine-partie-bereinigen)). Strg+Z macht die letzte dieser Änderungen rückgängig, und die
+kopierten Partien werden aus ihrer neuen Datenbank herausgenommen.
 
 ### Spalten der Liste
 <!-- en: columns-of-the-list bfa8be06 -->

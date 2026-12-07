@@ -341,7 +341,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts 149fc0ee -->
+<!-- en: keyboard-shortcuts 8a3188db -->
 
 | Teclas | Dónde | Qué hacen |
 |---|---|---|
@@ -364,6 +364,11 @@ licencia MIT; *Apariencia* enlaza con ellas.
 | <kbd>G</kbd> | La página Tablero | Analizar la partida, pasada tras pasada; otra vez: detenerlo |
 | <kbd>X</kbd> | La página Tablero | Mostrar u ocultar la amenaza |
 | <kbd>N</kbd>, <kbd>Mayús</kbd>+<kbd>N</kbd> | La página Tablero | La jugada siguiente, la anterior que marcó el análisis |
+| <kbd>↓</kbd>, <kbd>↑</kbd> | El Tablero de estudio | Entrar en la variante de la jugada siguiente (otra vez: en la siguiente), volver a salir de ella |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> | El Tablero de estudio | Ir a una jugada por su número |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | El Tablero de estudio | Buscar una jugada o una palabra de los comentarios; <kbd>Intro</kbd>, <kbd>Mayús</kbd>+<kbd>Intro</kbd>: la siguiente, la anterior |
+| <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | El Tablero de estudio | El símbolo de la posición tras la jugada: `=`, `+=`, `+/-`, `+-` y los de las negras, `~` poco clara |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un comentario que se está escribiendo | Un enlace: una partida que citar, o una página web |
 | <kbd>Esc</kbd> | La página Tablero | Devolver la partida tras mostrar una línea; soltar la pieza cogida; una partida seguida desde un mosaico: volver al mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista para estudiar | Abrir un archivo PGN en la página Tablero; una partida nueva allí |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Tab</kbd> | Una vista para estudiar | Las partidas recientes; al soltar Ctrl se abre la elegida |
@@ -1336,21 +1341,43 @@ posición y el nivel, al explorador de Lichess; sin ella, nada. Se bloquea con l
 Lichess una de sus partidas.
 
 ### Notación
-<!-- en: notation 5147406e -->
+<!-- en: notation f6d73b96 -->
 
 La notación se escribe en su sitio, sin ningún cuadro de diálogo:
 
 - **Comentarios**: Intro escribe un comentario tras la jugada mostrada, Mayús+Intro uno antes de ella; Intro lo guarda,
   Esc lo descarta. Un clic en un comentario lleva a su jugada, un doble clic lo corrige.
 - **Símbolos**: `!` y `?` escritos ponen el símbolo de la jugada, y un segundo signo justo después forma el par (`!!`,
-  `??`, `!?`, `?!`). Los botones bajo la notación ponen los demás: jugada única, novedad, y la evaluación de la posición
-  (=, ∞, y la ventaja de las blancas o de las negras, ligera, clara o decisiva). Un símbolo puesto otra vez se quita.
+  `??`, `!?`, `?!`); `=`, `~` y pares como `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` ponen el de la posición (igualada, poco
+  clara, ventaja de las blancas o de las negras, ligera, clara o decisiva). La barra sobre las jugadas tiene todos los
+  símbolos estándar en tres grupos: la jugada (también jugada única y novedad), la posición (también con compensación)
+  y el juego, plegado bajo *Más…*: la iniciativa, el ataque, el contrajuego, la ventaja de espacio, la ventaja de
+  desarrollo, el zugzwang, los apuros de tiempo, con la idea, dirigido contra, mejor es, peor es. Un símbolo de un bando
+  va al bando que acaba de jugar (el zugzwang: al bando que juega), y Mayús+clic al otro; la descripción emergente de
+  cada uno da su nombre y su número estándar, y Ctrl+K lo encuentra por su nombre (*Símbolo: con iniciativa*). *Mejor
+  es*, *con la idea* y los de su clase se muestran delante de su jugada, como los imprimen los libros, y se escriben
+  tras ella en el PGN. Un símbolo puesto otra vez se quita; al pasar el ratón por una jugada se nombran sus símbolos.
+- **Enlaces**: Ctrl+L mientras se escribe un comentario abre una tarjeta debajo: una partida que citar (la elegida en la
+  lista de una base de datos, o una reciente) o, tras →, una página web con su texto y su dirección. En la notación, una
+  partida citada es una pastilla con sus jugadores, su evento y su año: al pasar el ratón dice su fecha, su ronda y su
+  base de datos, y un clic la abre en el Tablero en su jugada, y Ctrl+Tab vuelve; una partida que su base de datos ya no
+  tiene con su número se busca por sus jugadores, su fecha y su ronda en sus bases de datos. Una página web es una
+  pastilla con su sitio, cuya dirección se lee al pasar el ratón antes de que un clic la abra en su navegador. En el
+  PGN, una página web es su texto seguido de la dirección entre corchetes angulares, y una partida citada su texto con
+  un comando `[%rs game …]`, legible en cualquier programa.
 - **Variantes**: una jugada distinta de la de la partida, hecha en el tablero o escrita, abre una variante. Con Mayús
   pulsada al hacer la jugada se reemplazan las jugadas siguientes, y con Ctrl se pregunta: una variante, una nueva línea
   principal, o las jugadas siguientes reemplazadas (Esc no juega nada). *Preguntar qué hacer con una jugada que se
   aparta de la partida* (*Ajustes* > *Apariencia*) pregunta cada vez.
 - **Supr** borra las jugadas desde la mostrada; **Alt+↑** promueve la variante un nivel, hasta llegar a la línea
   principal.
+- **Por una partida larga**: ↓ entra en la variante que reemplaza a la jugada siguiente, ↓ otra vez en la siguiente
+  junto a ella, y ↑ vuelve a la línea de la que sale (la línea elegida de la pestaña Árbol conserva ↑ ↓). **Ctrl+G** va
+  a una jugada por su número: `34` la de las blancas, `34…` o `34b` la de las negras, en la línea mostrada. **Ctrl+F**
+  busca una jugada tal como la escribe la notación (con las letras de su idioma, Dc2, o con las inglesas, `Qc2`) o una
+  palabra de los comentarios, también en las variantes: Intro la siguiente, Mayús+Intro la anterior, Esc cierra la
+  búsqueda. *La rueda del ratón sobre el tablero recorre las jugadas* (*Ajustes* > *Apariencia*) hace que la rueda las
+  recorra.
 - **Ctrl+Z** deshace cada cambio (una jugada, un comentario, un símbolo, una marca, una cabecera) y **Ctrl+Y** lo
   rehace; una línea bajo la notación dice qué se hizo y cómo deshacerlo.
 
@@ -1372,6 +1399,22 @@ tablero, la convierte en variante desde donde la partida la dejó (Ctrl+Z la qui
 cual. La línea bajo las jugadas elige lo que se muestra junto a ellas: la evaluación y la profundidad, también el
 tiempo, o nada (también con Ctrl+K). El PGN no cambia: Ctrl+S y *Copiar PGN* vuelven a escribir el comentario de cada
 motor tal como se leyó, con todos sus campos, mientras los datos de la jugada sigan siendo los mismos.
+
+### Limpiar una partida
+<!-- en: cleaning-a-game 9405eb35 -->
+
+*Limpiar la partida…* (Ctrl+K) muestra una hoja en lugar de las jugadas: toda la partida, o lo que viene tras la
+jugada mostrada, y una casilla de verificación por cada parte con cuántas tiene la partida: sus comentarios, los del
+asistente, las variantes, los símbolos, las flechas y casillas, las evaluaciones, los tiempos de reloj, las preguntas
+de entrenamiento, las posiciones críticas. Lo que se quita se dice antes de que Intro lo quite; Ctrl+Z lo recupera.
+Las casillas de verificación recuerdan su última elección.
+
+Las partidas de una base de datos se limpian de la misma manera: **N** en la barra de las partidas elegidas (o Ctrl+K,
+*Limpiar las partidas elegidas…*) muestra la hoja en lugar de la lista, para las partidas elegidas, las del filtro o
+las de toda la base de datos. Lo que contienen se cuenta en segundo plano, y la limpieza también se hace en segundo
+plano, con su progreso y *Cancelar*; Ctrl+Z la deshace, y por encima de 1.000 partidas antes se guarda una versión de
+la base de datos (consulte [Copias de seguridad y versiones](#copias-de-seguridad-y-versiones)). La exportación PGN
+tiene las mismas partes bajo *Qué conserva*, sin cambiar la base de datos.
 
 ### Flechas y casillas
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1684,7 +1727,7 @@ responde lo que establecen el motor, sus bases de datos y los hechos. Ambas se b
 de sus partidas, y se ocultan durante una partida contra un motor hasta que termina.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing 33db051f -->
+<!-- en: exporting-and-printing b05606e8 -->
 
 *Exportar…* bajo el Tablero de estudio, junto a *Copiar FEN* y *lichess.org…*, abre la hoja Exportar en lugar de la
 página; Esc vuelve a ella. Sus formatos son botones en lo alto, con el elegido la última vez ya seleccionado
@@ -1729,7 +1772,9 @@ Lichess](#posiciones-y-partidas-a-lichess)).
 - **PGN**, desde la página Bases de datos: la partida elegida o las partidas del filtro. *Escribir los nombres en las
   partidas* (desactivado al principio, las partidas tal como se leyeron) escribe blancas y negras como los tiene la
   tabla de nombres de la base de datos (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)), con los id FIDE
-  y los títulos de los jugadores cuando los conoce; la base de datos misma no cambia.
+  y los títulos de los jugadores cuando los conoce; la base de datos misma no cambia. *Qué conserva* deja fuera los
+  comentarios, las variantes, los símbolos, las flechas y casillas, las evaluaciones y los tiempos de reloj o las
+  preguntas de entrenamiento (consulte [Limpiar una partida](#limpiar-una-partida)).
 
 Lo que muestra una exportación nombra a los jugadores como lo hace la tabla de nombres, como los muestra la lista de
 partidas. Las páginas HTML y los PDF terminan con el aviso de las piezas dibujadas (*Cburnett*, licencia BSD de 3
@@ -1853,7 +1898,7 @@ partidas del filtro en una página para reproducir, un GIF animado, un PDF o un 
 jugadores de la tabla de nombres escritos en ella si se pide (consulte [Exportar e imprimir](#exportar-e-imprimir)).
 
 ### Elegir partidas
-<!-- en: choosing-games 8f352ea5 -->
+<!-- en: choosing-games 91cb8433 -->
 
 Ctrl+clic añade una partida a las elegidas o la quita, Mayús+clic elige todas las partidas desde la última en la que se
 hizo clic, Espacio la partida bajo el cursor, Ctrl+A todas las partidas del filtro; una barra sobre la lista dice
@@ -1861,8 +1906,9 @@ cuántas hay elegidas. Lo que sigue actúa sobre las partidas elegidas, y si no 
 copia a otra base de datos (o a *Borrador*), **D** las mueve, en segundo plano con su progreso. **Supr** las borra: una
 partida borrada se queda en la base de datos, en gris bajo el botón *Borradas* de la barra (que las muestra u oculta),
 e Intro sobre ella la recupera; *Compactar la base de datos* elimina definitivamente las partidas borradas (consulte
-[Mantenimiento](#mantenimiento)). **K** las marca, **E** edita sus cabeceras. Ctrl+Z deshace el último de estos
-cambios, y las partidas copiadas se sacan de su nueva base de datos.
+[Mantenimiento](#mantenimiento)). **K** las marca, **E** edita sus cabeceras, **N** las limpia (consulte [Limpiar una
+partida](#limpiar-una-partida)). Ctrl+Z deshace el último de estos cambios, y las partidas copiadas se sacan de su nueva
+base de datos.
 
 ### Columnas de la lista
 <!-- en: columns-of-the-list bfa8be06 -->

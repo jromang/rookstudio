@@ -343,7 +343,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 149fc0ee -->
+<!-- en: keyboard-shortcuts 8a3188db -->
 
 | Touches | Où | Ce qu'elles font |
 |---|---|---|
@@ -366,6 +366,11 @@ licence MIT ; *Apparence* donne le lien vers elles.
 | <kbd>G</kbd> | La page Échiquier | Analyser la partie, passe après passe ; une seconde fois : l'arrêter |
 | <kbd>X</kbd> | La page Échiquier | Afficher ou masquer la menace |
 | <kbd>N</kbd>, <kbd>Maj</kbd>+<kbd>N</kbd> | La page Échiquier | Le coup suivant, le coup précédent marqué par l'analyse |
+| <kbd>↓</kbd>, <kbd>↑</kbd> | L'Échiquier d'étude | Entrer dans la variante du coup suivant (une seconde fois : la suivante), en ressortir |
+| <kbd>Ctrl</kbd>+<kbd>G</kbd> | L'Échiquier d'étude | Aller à un coup par son numéro |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | L'Échiquier d'étude | Chercher un coup ou un mot des commentaires ; <kbd>Entrée</kbd>, <kbd>Maj</kbd>+<kbd>Entrée</kbd> : le suivant, le précédent |
+| <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | L'Échiquier d'étude | Le symbole de la position après le coup : `=`, `+=`, `+/-`, `+-` et ceux des Noirs, `~` position peu claire |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un commentaire en cours d'écriture | Un lien : une partie à citer, ou une page web |
 | <kbd>Échap</kbd> | La page Échiquier | Rétablir la partie après qu'une ligne a été montrée ; reposer la pièce prise en main ; une partie suivie depuis une mosaïque : retour à la mosaïque |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Une vue pour l'étude | Ouvrir un fichier PGN sur la page Échiquier ; y commencer une nouvelle partie |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Tab</kbd> | Une vue pour l'étude | Les parties récentes ; relâcher Ctrl ouvre celle choisie |
@@ -1355,20 +1360,42 @@ niveau, vers l'explorateur de Lichess ; sans compte, rien. Verrouillé avec l'on
 parties se joue sur Lichess.
 
 ### Notation
-<!-- en: notation 5147406e -->
+<!-- en: notation f6d73b96 -->
 
 La notation s'écrit sur place, sans boîte de dialogue :
 
 - **Commentaires** : Entrée écrit un commentaire après le coup affiché, Maj+Entrée un commentaire avant lui ; Entrée le
   garde, Échap l'abandonne. Un clic sur un commentaire va à son coup, un double clic le corrige.
 - **Symboles** : `!` et `?` tapés posent le symbole du coup, et un second signe juste après forme la paire (`!!`, `??`,
-  `!?`, `?!`). Les boutons sous la notation posent les autres : seul coup, nouveauté, et l'évaluation de la position
-  (=, ∞, et l'avantage des Blancs ou des Noirs, léger, net ou décisif). Un symbole posé de nouveau est retiré.
+  `!?`, `?!`) ; `=`, `~` et des paires comme `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` posent celui de la position (égale,
+  peu claire, avantage des Blancs ou des Noirs, léger, net ou décisif). La barre au-dessus des coups a tous les
+  symboles standard en trois groupes : le coup (seul coup, nouveauté aussi), la position (avec compensation aussi) et le
+  jeu, replié sous *Plus…* : l'initiative, l'attaque, le contre-jeu, l'avantage d'espace, l'avance de développement, le
+  zugzwang, le zeitnot, avec l'idée, dirigé contre, mieux était, moins bon était. Le symbole d'un camp va au camp qui
+  vient de jouer (zugzwang : au camp au trait), Maj+clic à l'autre ; l'infobulle de chacun donne son nom et son numéro
+  standard, et Ctrl+K le trouve par son nom (*Symbole : avec l'initiative*). *Mieux était*, *avec l'idée* et leurs
+  semblables s'affichent devant leur coup, comme les livres les impriment, et s'écrivent après lui dans le PGN. Un
+  symbole posé de nouveau est retiré ; survoler un coup nomme ses symboles.
+- **Liens** : Ctrl+L pendant qu'un commentaire est tapé ouvre une carte sous lui : une partie à citer (celle choisie
+  dans la liste d'une base, ou une partie récente) ou, après →, une page web avec ses mots et son adresse. Dans la
+  notation, une partie citée est une pastille avec ses joueurs, son événement et son année : survolée, elle dit sa date,
+  sa ronde et sa base, et un clic l'ouvre sur l'Échiquier à son coup, Ctrl+Tab ramenant ici ; une partie que sa base
+  n'a plus sous son numéro est cherchée par ses joueurs, sa date et sa ronde dans vos bases. Une page web est une
+  pastille avec son site, son adresse lue au survol avant qu'un clic l'ouvre dans votre navigateur. Dans le PGN, une
+  page web s'écrit avec ses mots suivis de l'adresse entre chevrons, et une partie citée avec ses mots et une commande
+  `[%rs game …]`, lisible par n'importe quel programme.
 - **Variantes** : un coup autre que celui de la partie, joué sur l'échiquier ou tapé, commence une variante. Avec Maj
   enfoncée pendant le coup, les coups qui le suivent sont remplacés ; avec Ctrl, une question : une variante, une
   nouvelle ligne principale, ou les coups suivants remplacés (Échap ne joue rien). *Demander quoi faire d'un coup qui
   s'écarte de la partie* (*Réglages* > *Apparence*) pose la question à chaque fois.
 - **Suppr** supprime les coups à partir de celui affiché ; **Alt+↑** remonte la variante, jusqu'à la ligne principale.
+- **Dans une longue partie** : ↓ entre dans la variante qui remplace le coup suivant, ↓ de nouveau dans la suivante à
+  côté d'elle, et ↑ revient à la ligne qu'elle quitte (la ligne choisie de l'onglet Arbre garde ↑ ↓). **Ctrl+G** va à
+  un coup par son numéro : `34` celui des Blancs, `34…` ou `34b` (34n aussi) celui des Noirs, dans la ligne affichée.
+  **Ctrl+F** trouve un coup tel que la notation l'écrit (Dc2 dans les lettres de votre langue, `Qc2` dans les lettres
+  anglaises) ou un mot des commentaires, dans les variantes aussi : Entrée le suivant, Maj+Entrée le précédent, Échap
+  ferme la recherche. *La molette sur l'échiquier parcourt les coups* (*Réglages* > *Apparence*) fait parcourir les
+  coups à la molette.
 - **Ctrl+Z** annule chaque modification (un coup, un commentaire, un symbole, une flèche ou une case, un en-tête) et
   **Ctrl+Y** la rétablit ; une ligne sous la notation dit ce qui a été fait et comment l'annuler.
 
@@ -1390,6 +1417,22 @@ l'endroit où la partie l'a quittée (Ctrl+Z la retire), ou copie le commentaire
 coups choisit ce qui s'affiche à côté d'eux : l'évaluation et la profondeur, le temps aussi, ou rien (Ctrl+K aussi). Le
 PGN ne change pas : Ctrl+S et *Copier le PGN* réécrivent le commentaire de chaque moteur tel qu'il a été lu, chaque
 champ gardé, tant que les données du coup sont les mêmes.
+
+### Nettoyer une partie
+<!-- en: cleaning-a-game 9405eb35 -->
+
+*Nettoyer la partie…* (Ctrl+K) affiche une feuille à la place des coups : toute la partie, ou ce qui vient après le
+coup affiché, et une case à cocher pour chaque élément avec le nombre qu'en a la partie : vos commentaires, ceux de
+l'assistant, les variantes, les symboles, les flèches et les cases, les évaluations, les temps de pendule, les
+questions d'entraînement, les positions critiques. Ce qui sera retiré est dit avant qu'Entrée ne le retire ; Ctrl+Z le
+rétablit. Les cases gardent votre dernier choix.
+
+Les parties d'une base se nettoient de la même façon : **N** dans la barre des parties choisies (ou Ctrl+K, *Nettoyer
+les parties choisies…*) affiche la feuille à la place de la liste, pour les parties choisies, celles du filtre ou
+toute la base. Ce qu'elles contiennent est compté en arrière-plan, et le nettoyage se fait en arrière-plan aussi, avec
+sa progression et *Annuler* ; Ctrl+Z l'annule, et une version de la base est gardée d'abord au-delà de 1 000 parties
+(voir [Sauvegardes et versions](#sauvegardes-et-versions)). L'export PGN a les mêmes éléments sous *Ce qu'il garde*, la
+base inchangée.
 
 ### Flèches et cases
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1703,7 +1746,7 @@ qu'établissent le moteur, vos bases et les faits. Les deux sont verrouillés pe
 Lichess, et masqués pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Exporter et imprimer
-<!-- en: exporting-and-printing 33db051f -->
+<!-- en: exporting-and-printing b05606e8 -->
 
 *Exporter…* sous l'Échiquier d'étude, à côté de *Copier le FEN* et de *lichess.org…*, ouvre la feuille Export à la
 place de la page ; Échap y revient. Ses formats sont des pastilles en haut, celui choisi la dernière fois déjà choisi
@@ -1748,7 +1791,9 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
 - **PGN**, depuis la page Bases : la partie choisie ou les parties du filtre. *Écrire les noms dans les parties*
   (désactivé au départ, les parties telles qu'elles ont été lues) écrit White et Black comme les a la table des noms de
   la base (voir [Noms des joueurs](#noms-des-joueurs)), avec les identifiants FIDE et les titres des joueurs quand elle
-  les connaît ; la base elle-même ne change pas.
+  les connaît ; la base elle-même ne change pas. *Ce qu'il garde* laisse de côté les commentaires, les variantes, les
+  symboles, les flèches et les cases, les évaluations et les temps de pendule ou les questions d'entraînement (voir
+  [Nettoyer une partie](#nettoyer-une-partie)).
 
 Ce qu'un export montre nomme les joueurs comme le fait la table des noms, comme les montre la liste des parties. Les
 pages HTML et les PDF se terminent par la mention des pièces dessinées (*Cburnett*, licence BSD 3-clause ;
@@ -1873,7 +1918,7 @@ parties du filtre une page à rejouer, un GIF animé, un PDF ou un fichier PGN, 
 écrits dedans si on le demande (voir [Exporter et imprimer](#exporter-et-imprimer)).
 
 ### Choisir des parties
-<!-- en: choosing-games 8f352ea5 -->
+<!-- en: choosing-games 91cb8433 -->
 
 Ctrl+clic ajoute une partie à celles choisies ou l'en retire, Maj+clic choisit toutes les parties depuis la dernière
 cliquée, Espace la partie sous le curseur, Ctrl+A toutes les parties du filtre ; une barre au-dessus de la liste dit
@@ -1881,8 +1926,9 @@ combien sont choisies. Ce qui suit agit sur les parties choisies, sinon sur la p
 dans une autre base (ou *Brouillon*), **D** les déplace, en arrière-plan avec leur progression. **Suppr** les
 supprime : une partie supprimée reste dans la base, grisée sous la pastille *Supprimées* de la barre (qui les affiche ou
 les masque), et Entrée sur elle la rétablit ; *Compacter la base* retire définitivement les parties supprimées (voir
-[Maintenance](#maintenance)). **K** les marque, **E** modifie leurs en-têtes. Ctrl+Z annule la dernière de ces
-modifications, et les parties copiées sont retirées de leur nouvelle base.
+[Maintenance](#maintenance)). **K** les marque, **E** modifie leurs en-têtes, **N** les nettoie (voir [Nettoyer une
+partie](#nettoyer-une-partie)). Ctrl+Z annule la dernière de ces modifications, et les parties copiées sont retirées
+de leur nouvelle base.
 
 ### Les colonnes de la liste
 <!-- en: columns-of-the-list bfa8be06 -->

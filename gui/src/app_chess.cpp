@@ -1322,7 +1322,7 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"opening-report", "opening-report=*"}, [&] {
         // opening-report[=FILE@PLY[@TAB]]: the report of the Board page's position (#91); FILE on the board first,
-        // at PLY once read, the report then at TAB (lines, plans, games, novelties, summary).
+        // at PLY once read, the report then at TAB (lines, plans, games, novelties, character, summary).
         toStudyBoard();
         if (const auto eq = w.find('='); eq != std::string::npos) {
             auto spec         = w.substr(eq + 1);
@@ -1331,7 +1331,12 @@ bool App::applyChessFocusWord(const std::string& w) {
             if (tab_at != std::string::npos && tab_at + 1 < spec.size() &&
                 !std::isdigit(static_cast<unsigned char>(spec[tab_at + 1]))) {
                 const auto name = spec.substr(tab_at + 1);
-                tab  = name == "plans" ? 1 : name == "games" ? 2 : name == "novelties" ? 3 : name == "summary" ? 4 : 0;
+                tab             = name == "plans"       ? 1
+                                  : name == "games"     ? 2
+                                  : name == "novelties" ? 3
+                                  : name == "character" ? 4
+                                  : name == "summary"   ? 5
+                                                        : 0;
                 spec = spec.substr(0, tab_at);
             }
             if (const auto at = spec.rfind('@'); at != std::string::npos && at > 1) {

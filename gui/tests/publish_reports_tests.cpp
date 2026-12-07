@@ -19,6 +19,7 @@
 #include <study/crosstable.hpp>
 #include <study/import.hpp>
 #include <study/pgn_reader.hpp>
+#include <study/scan_board.hpp>
 #include <study/store.hpp>
 #include <study/tree.hpp>
 #include <tour/files.hpp>
@@ -348,4 +349,58 @@ TEST_CASE("publish: an opening report printed: its position, moves, lines, key g
     const auto html = documentHtml(doc);
     CHECK(html.find("class=\"as\"") != std::string::npos);  // the summary marked as the assistant's
     CHECK(html.find("http") == std::string::npos);
+    CHECK(text.find("Character") == std::string::npos);  // 16 games: no character
+
+    // A report with a character (#173): its figures printed after the plans.
+    auto with         = report;
+    auto& c           = with.character;
+    c.games           = 60;
+    c.stats.games     = 60;
+    c.stats.white     = 30;
+    c.stats.draws     = 6;
+    c.stats.black     = 24;
+    c.moves           = 34.2;
+    c.median          = 32;
+    c.reach_early     = 50;
+    c.reach_late      = 30;
+    c.queens_off      = 12;
+    c.exchanges       = {29, 33, 8, 13};
+    c.open_files[2]   = 21;
+    c.usual           = 60;
+    c.first_games[6]  = 60;
+    c.first_sum[6]    = 372;  // g1's knight at move 6.2
+    c.stand[0][0][21] = 14;   // a white knight on f3
+    c.left[0]         = {30, 15, 36, 12};
+    study::ReportBreak lever;
+    lever.side = 1;
+    lever.file = 2;
+    lever.to   = 34;  // c5
+    lever.games.assign(52, study::ReportGame{});
+    c.breaks.push_back(lever);
+    study::ReportOrder order;
+    study::ScanBoard scan;
+    REQUIRE(scan.setFen(chess::constants::STARTPOS, false));
+    for (const auto* san : {"e4", "e6", "d4", "d5", "e5"}) {
+        const auto m = scan.parseSan(san);
+        REQUIRE(m);
+        order.codes.push_back(scan.encode(*m));
+        scan.play(*m);
+    }
+    order.games.assign(40, study::ReportGame{});
+    c.orders.push_back(order);
+    view.report           = &with;
+    const auto with_doc   = openingReportDocument(view, bases, &summary, false, look());
+    const auto with_pages = layOut(with_doc);
+    const auto with_text  = pageText(with_pages);
+    CHECK(with_text.find("Character") != std::string::npos);
+    CHECK(with_text.find("Decisive games") != std::string::npos);
+    CHECK(with_text.find("90.0 %") != std::string::npos);  // 54 of the 60 decided
+    CHECK(with_text.find("Queens off by move 20") != std::string::npos);
+    CHECK(with_text.find("1.e4 e6 2.d4 d5 3.e5") != std::string::npos);
+    CHECK(with_text.find("Bishops 0.55 a game") != std::string::npos);
+    CHECK(with_text.find("c 42 %") != std::string::npos);
+    CHECK(with_text.find("f3 28 %") != std::string::npos);
+    CHECK(with_text.find("Ng1 at move 6.2") != std::string::npos);
+    CHECK(with_text.find("86.7 %") != std::string::npos);  // ...c5 in 52 of the 60 games
+    checkPdf(with_pages, with_doc.title);
 }

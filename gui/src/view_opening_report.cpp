@@ -1,8 +1,9 @@
 // The opening report of a position (#91, mockup M13, board 4), in place of the Board page (Esc goes back to the
 // position): opened from the Tree tab ("Report on this position"), a line of the Openings page and Ctrl+K. At its top
 // the position, its opening and its moves, and what it is made of (the Tree tab's sources: the user's databases, and
-// Lichess's masters and players when ticked; the evaluations' sources); then five tabs: the moves with their figures
-// and the main lines, the structures and plans, the key games, the novelties, the assistant's summary. Made again in
+// Lichess's masters and players when ticked; the evaluations' sources); then six tabs: the moves with their figures
+// and the main lines, the structures and plans, the key games, the novelties, the opening's character (#173, mockup
+// M23, board 2), the assistant's summary. Made again in
 // the background at each opening (opening_report.hpp), section by section, with its progress and Cancel (R18); locked
 // during a live game on Lichess, without evaluations nor summary on a correspondence game's position (R17).
 
@@ -284,6 +285,127 @@ std::string dateOf(int64_t seconds) {
     char text[16];
     std::strftime(text, sizeof(text), "%Y-%m-%d", &tm);
     return text;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The character's words (#173), on the page and in the document alike
+
+double ratio(uint64_t part, uint64_t whole) {
+    return whole ? static_cast<double>(part) / static_cast<double>(whole) : 0.0;
+}
+
+// A share with a decimal: "96.6 %".
+std::string tenths(uint64_t part, uint64_t whole) { return fmt::format("{:.1f} %", 100 * ratio(part, whole)); }
+
+// A pawn break as it is written: "c5", "cxd4", Black's after "…".
+std::string breakLabel(const study::ReportBreak& b) {
+    const auto to   = squareName(b.to);
+    const auto move = b.takes ? fmt::format("{}x{}", static_cast<char>('a' + b.file), to) : to;
+    return b.side == 0 ? move : "…" + move;
+}
+
+// The games of the decided ones won by either side, White's, the draws', Black's.
+std::string decisiveShares(const study::TreeStats& s) {
+    const auto decided = s.white + s.draws + s.black;
+    return trf("White {} · draws {} · Black {}", tenths(s.white, decided), tenths(s.draws, decided),
+               tenths(s.black, decided));
+}
+
+// The exchanges a game, the most first: "Bishops 0.55 a game · knights 0.48 · queens 0.22 · rooks 0.13".
+std::string exchangesText(const study::ReportCharacter& c) {
+    std::array<std::size_t, 4> order{0, 1, 2, 3};
+    std::stable_sort(order.begin(), order.end(),
+                     [&](std::size_t a, std::size_t b) { return c.exchanges[a] > c.exchanges[b]; });
+    std::string out;
+    for (const auto k : order) {
+        const auto v = fmt::format("{:.2f}", ratio(c.exchanges[k], c.games));
+        std::string item;
+        if (out.empty()) {
+            item = k == 0   ? trf("Knights {} a game", v)
+                   : k == 1 ? trf("Bishops {} a game", v)
+                   : k == 2 ? trf("Rooks {} a game", v)
+                            : trf("Queens {} a game", v);
+        } else {
+            item = k == 0   ? trf("knights {}", v)
+                   : k == 1 ? trf("bishops {}", v)
+                   : k == 2 ? trf("rooks {}", v)
+                            : trf("queens {}", v);
+        }
+        out += (out.empty() ? "" : " · ") + item;
+    }
+    return out;
+}
+
+// The files open at the middle game's move, the most first, those of a hundredth of the games: "c 42 % · d 15 %".
+std::string openFilesText(const study::ReportCharacter& c) {
+    std::array<std::size_t, 8> order{0, 1, 2, 3, 4, 5, 6, 7};
+    std::stable_sort(order.begin(), order.end(),
+                     [&](std::size_t a, std::size_t b) { return c.open_files[a] > c.open_files[b]; });
+    std::string out;
+    for (std::size_t i = 0; i < 5; ++i) {
+        const auto f = order[i];
+        if (c.open_files[f] * 100 < c.reach_early || c.open_files[f] == 0) break;
+        out += fmt::format("{}{} {} %", out.empty() ? "" : " · ", static_cast<char>('a' + f),
+                           percent(c.open_files[f], c.reach_early));
+    }
+    return out;
+}
+
+// A move order from the usual start: "1.e4 e6 2.d4 d5 3.e5".
+std::string orderText(const study::ReportOrder& o) {
+    const chess::Board start;
+    return lineText(start, movesOfCodes(start, o.codes));
+}
+
+// The pieces of a side's back rank as the character counts them (index 0 … 7 for a1 … h1, 8 … 15 for a8 … h8):
+// "Ng1", in the notation's letters.
+std::string homePiece(std::size_t i) {
+    static constexpr char LETTERS[] = "RNBQKBNR";
+    const auto sq                   = static_cast<uint8_t>(i < 8 ? i : i + 48);
+    return localSan(fmt::format("{}{}", LETTERS[i % 8], squareName(sq)));
+}
+
+// When a side's pieces first move, the earliest first: "Ng1 at move 6.2 · Bf1 8.2 · …", in the games where they do.
+std::string firstMovesText(const study::ReportCharacter& c, int side) {
+    std::vector<std::pair<double, std::size_t>> each;
+    for (std::size_t k = 0; k < 8; ++k) {
+        const auto i = static_cast<std::size_t>(side * 8) + k;
+        if (c.first_games[i] == 0) continue;
+        each.emplace_back(ratio(c.first_sum[i], c.first_games[i]), i);
+    }
+    std::stable_sort(each.begin(), each.end());
+    std::string out;
+    for (const auto& [mean, i] : each) {
+        const auto m = fmt::format("{:.1f}", mean);
+        out += out.empty() ? trf("{} at move {}", homePiece(i), m) : fmt::format(" · {} {}", homePiece(i), m);
+    }
+    return out;
+}
+
+// The squares a kind of piece of a side stands on most at the middle game's move, with their share of the games that
+// get there.
+std::vector<std::pair<uint8_t, uint64_t>> standing(const study::ReportCharacter& c, int map, std::size_t most) {
+    const auto& counts = c.stand[static_cast<std::size_t>(map / 2)][static_cast<std::size_t>(map % 2)];
+    std::vector<std::pair<uint8_t, uint64_t>> out;
+    for (uint8_t sq = 0; sq < 64; ++sq)
+        if (counts[sq]) out.emplace_back(sq, counts[sq]);
+    std::stable_sort(out.begin(), out.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+    if (out.size() > most) out.resize(most);
+    return out;
+}
+
+// The maps' names: White's knights, White's bishops, Black's knights, Black's bishops.
+std::string mapName(int map) {
+    switch (map) {
+        case 0:
+            return TR("White's knights");
+        case 1:
+            return TR("White's bishops");
+        case 2:
+            return TR("Black's knights");
+        default:
+            return TR("Black's bishops");
+    }
 }
 
 }  // namespace
@@ -835,7 +957,7 @@ void App::drawOpeningReport() {
                     break;
                 case study::ReportSection::Shapes:
                 case study::ReportSection::KeyGames:
-                    section = TR("the structures, the plans and the key games");
+                    section = TR("the structures, the plans, the character and the key games");
                     break;
                 default:
                     section = TR("the novelties");
@@ -871,8 +993,9 @@ void App::drawOpeningReport() {
     drawReportStates();
 
     // Its sections (Ctrl+Page Down, Ctrl+Page Up).
-    const char* tabs[]  = {TR("Lines"), TR("Plans and structures"), TR("Key games"), TR("Novelties"), TR("Summary")};
-    constexpr int count = 5;
+    const char* tabs[]  = {TR("Lines"),  TR("Plans and structures"), TR("Key games"), TR("Novelties"), TR("Character"),
+                           TR("Summary")};
+    constexpr int count = 6;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageDown)) r.tab = (r.tab + 1) % count;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageUp)) r.tab = (r.tab + count - 1) % count;
     r.tab = std::clamp(r.tab, 0, count - 1);
@@ -900,6 +1023,9 @@ void App::drawOpeningReport() {
             break;
         case 3:
             drawReportNovelties();
+            break;
+        case 4:
+            drawReportCharacter();
             break;
         default:
             drawReportSummary();
@@ -1429,6 +1555,338 @@ void App::drawReportNovelties() {
     ImGui::PopTextWrapPos();
 }
 
+void App::drawReportCharacter() {
+    auto& r = *opening_report_;
+    if (!r.report || r.report->made < study::ReportSection::Novelties) {
+        ImGui::TextDisabled("%s", TR("Counting what the position's games are like…"));
+        return;
+    }
+    const auto& c = r.report->character;
+    if (c.games == 0) {
+        ImGui::PushTextWrapPos();
+        ImGui::TextDisabled("%s", TR("No character under 50 games: a frequency needs them."));
+        ImGui::PopTextWrapPos();
+        return;
+    }
+    const int middle = static_cast<int>(c.early_ply / 2), late = static_cast<int>(c.late_ply / 2);
+    // The games a click shows in the list, once the page is drawn.
+    const std::vector<study::ReportGame>* show = nullptr;
+    std::string show_said;
+    // A line of figures, its note after it in grey when the two fit, else under it.
+    const auto figures = [](const std::string& text, const std::string& note) {
+        ImGui::PushTextWrapPos();
+        ImGui::TextUnformatted(text.c_str());
+        if (!note.empty()) {
+            const float room = ImGui::GetContentRegionAvail().x;
+            if (ImGui::CalcTextSize(text.c_str()).x + ImGui::CalcTextSize(note.c_str()).x + px(8) <= room)
+                ImGui::SameLine();
+            ImGui::TextDisabled("%s", note.c_str());
+        }
+        ImGui::PopTextWrapPos();
+    };
+    const auto title = [](const std::string& text, const char* tip) {
+        ImGui::Dummy(ImVec2(0, px(2)));
+        ImGui::PushFont(ui::titleFont(), 0.0f);
+        ImGui::TextUnformatted(text.c_str());
+        ImGui::PopFont();
+        if (tip && ImGui::IsItemHovered()) {
+            ImGui::BeginTooltip();
+            ImGui::PushTextWrapPos(px(420));
+            ImGui::TextUnformatted(tip);
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
+        }
+    };
+
+    // The tiles: how decisive, the queens, the length, how far the games go.
+    struct Tile {
+        std::string title, figure, under, tip;
+    };
+    const auto decided = c.stats.white + c.stats.draws + c.stats.black;
+    const auto mean    = static_cast<int>(std::lround(c.moves));
+    const std::array<Tile, 4> tiles{{
+        {TR("Decisive games"), tenths(c.stats.white + c.stats.black, decided), decisiveShares(c.stats),
+         TR("The games won by either side, of those with a result.")},
+        {trf("Queens off by move {}", middle), tenths(c.queens_off, c.games),
+         trf("{} of {} games", ui::exactCount(c.queens_off), ui::exactCount(c.games)),
+         trf("The games in which both queens are off the board by move {}, however they left it.", middle)},
+        {TR("Length"), trn("{} move", "{} moves", mean, mean), trf("on average; half in {} or fewer", c.median),
+         TR("A game's moves, White's last move alone counting as one.")},
+        {trf("Reach move {} · move {}", middle, late),
+         fmt::format("{} % · {} %", percent(c.reach_early, c.games), percent(c.reach_late, c.games)),
+         trf("{} and {} games", ui::exactCount(c.reach_early), ui::exactCount(c.reach_late)),
+         trf("The games still going on after move {}, and after move {}.", middle, late)},
+    }};
+    if (const ui::Table table("##character_tiles", 4, ImGuiTableFlags_SizingStretchSame); table) {
+        ImGui::TableNextRow();
+        for (std::size_t i = 0; i < tiles.size(); ++i) {
+            ImGui::TableSetColumnIndex(static_cast<int>(i));
+            // Its texts cut to the tile, whole with what they mean under the mouse.
+            std::string tip = tiles[i].tip;
+            {
+                const ui::Card card(fmt::format("character_tile{}", i).c_str());
+                const float room = ImGui::GetContentRegionAvail().x;
+                for (const auto* text : {&tiles[i].title, &tiles[i].under}) {
+                    const auto shown = fitted(*text, room);
+                    if (shown != *text) tip = *text + "\n" + tip;
+                    if (text == &tiles[i].under) {
+                        ImGui::PushFont(ui::titleFont(), ImGui::GetFontSize() * 1.4f);
+                        ImGui::TextUnformatted(tiles[i].figure.c_str());
+                        ImGui::PopFont();
+                    }
+                    ImGui::TextDisabled("%s", shown.c_str());
+                }
+            }
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByActiveItem))
+                ImGui::SetTooltip("%s", tip.c_str());
+        }
+    }
+    ImGui::Dummy(ImVec2(0, px(4)));
+
+    // The pawn breaks, the exchanges, the open files and the move orders.
+    const auto games_part = [&] {
+        title(TR("Pawn breaks in the 15 moves after the position"),
+              TR("A pawn break: a pawn that takes a pawn, or a push that comes to attack one. Its share of the games "
+                 "that play it in the fifteen moves after the position, those of a hundredth of the games at least; "
+                 "a click shows them in the list."));
+        if (c.breaks.empty()) {
+            ImGui::TextDisabled("%s", TR("No pawn break is played in a hundredth of the games."));
+        } else if (const ui::Table table("##character_breaks", 3, ImGuiTableFlags_SizingFixedFit); table) {
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, px(90));
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, px(60));
+            for (std::size_t i = 0; i < c.breaks.size(); ++i) {
+                const auto& b = c.breaks[i];
+                const ui::Id id(static_cast<int>(i));
+                ImGui::TableNextRow();
+                ImGui::TableSetColumnIndex(0);
+                const auto label = breakLabel(b);
+                if (ImGui::Selectable(fmt::format("{}##break", label).c_str(), false,
+                                      ImGuiSelectableFlags_SpanAllColumns)) {
+                    show      = &b.games;
+                    show_said = trf("the games of the report with the break {}", label);
+                }
+                if (ImGui::IsItemHovered()) {
+                    const int score = whiteScore(b.stats);
+                    auto tip = trn("A click shows its {} game in the list", "A click shows its {} games in the list",
+                                   static_cast<int>(b.games.size()), ui::exactCount(b.games.size()));
+                    if (score >= 0) tip = trf("White's score {} %", score) + "\n" + tip;
+                    ImGui::SetTooltip("%s", tip.c_str());
+                }
+                // Its share as a bar.
+                ImGui::TableNextColumn();
+                const auto pos   = ImGui::GetCursorScreenPos();
+                const float w    = ImGui::GetContentRegionAvail().x;
+                const float h    = px(8);
+                const float y    = pos.y + (ImGui::GetTextLineHeight() - h) / 2;
+                const auto share = static_cast<float>(ratio(b.games.size(), c.games));
+                auto* dl         = ImGui::GetWindowDrawList();
+                dl->AddRectFilled(ImVec2(pos.x, y), ImVec2(pos.x + w, y + h), ImGui::GetColorU32(ImGuiCol_FrameBg),
+                                  h / 2);
+                if (share > 0)
+                    dl->AddRectFilled(ImVec2(pos.x, y), ImVec2(pos.x + std::max(h, w * share), y + h), ui::ACCENT,
+                                      h / 2);
+                ImGui::Dummy(ImVec2(w, ImGui::GetTextLineHeight()));
+                ImGui::TableNextColumn();
+                const auto text = tenths(b.games.size(), c.games);
+                ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x -
+                                     ImGui::CalcTextSize(text.c_str()).x);
+                ImGui::TextUnformatted(text.c_str());
+            }
+        }
+        title(trf("Exchanges in the first {} moves", middle),
+              TR("A piece taken by a piece of the same kind, counted in each game and divided by the games: 0.50 is "
+                 "one such capture every other game."));
+        figures(exchangesText(c), TR("(a piece taken by a piece of the same kind)"));
+        title(trf("Open files at move {}", middle), TR("A file without a pawn of either side."));
+        const auto files = openFilesText(c);
+        if (c.reach_early == 0)
+            ImGui::TextDisabled("%s", trf("No game reaches move {}.", middle).c_str());
+        else
+            figures(files.empty() ? std::string(TR("None in a hundredth of the games")) : files,
+                    trf("(no pawn on the file, of the {} games that get there)", ui::exactCount(c.reach_early)));
+        // The move orders: none to tell at the start.
+        if (!c.orders.empty() && !(c.orders.size() == 1 && c.orders.front().codes.empty())) {
+            title(TR("The move orders that reach it"),
+                  TR("The moves from the usual start by which the games reach the position, another first move "
+                     "included."));
+            uint64_t listed_games = 0;
+            if (const ui::Table table("##character_orders", 3, ImGuiTableFlags_SizingFixedFit); table) {
+                ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
+                ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, px(70));
+                ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, px(60));
+                for (std::size_t i = 0; i < c.orders.size(); ++i) {
+                    const auto& o = c.orders[i];
+                    listed_games += o.games.size();
+                    const ui::Id id(static_cast<int>(100 + i));
+                    ImGui::TableNextRow();
+                    ImGui::TableSetColumnIndex(0);
+                    const auto text  = orderText(o);
+                    const auto shown = fitted(text, ImGui::GetContentRegionAvail().x);
+                    if (ImGui::Selectable(fmt::format("{}##order", shown).c_str(), false,
+                                          ImGuiSelectableFlags_SpanAllColumns)) {
+                        show      = &o.games;
+                        show_said = trf("the games of the report that reach it by {}", text);
+                    }
+                    if (ImGui::IsItemHovered()) {
+                        const auto tip =
+                            trn("A click shows its {} game in the list", "A click shows its {} games in the list",
+                                static_cast<int>(o.games.size()), ui::exactCount(o.games.size()));
+                        ImGui::SetTooltip("%s", (shown != text ? text + "\n" + tip : tip).c_str());
+                    }
+                    ImGui::TableNextColumn();
+                    const auto count = ui::exactCount(o.games.size());
+                    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x -
+                                         ImGui::CalcTextSize(count.c_str()).x);
+                    ImGui::TextUnformatted(count.c_str());
+                    ImGui::TableNextColumn();
+                    const auto share = fmt::format("{} %", percent(o.games.size(), c.games));
+                    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x -
+                                         ImGui::CalcTextSize(share.c_str()).x);
+                    ImGui::TextUnformatted(share.c_str());
+                }
+            }
+            if (c.games > listed_games) {
+                const auto rest = c.games - listed_games;
+                ImGui::TextDisabled("%s",
+                                    trn("{} game by another order, or from another start",
+                                        "{} games by other orders, or from another start",
+                                        static_cast<int>(std::min<uint64_t>(rest, 1000000000)), ui::exactCount(rest))
+                                        .c_str());
+            }
+        }
+        ImGui::Dummy(ImVec2(0, px(2)));
+        ui::wrapped(TR("A click on a break or a move order shows those games in the list."), true);
+    };
+
+    // Where the pieces stand, when they first move, what is left.
+    const auto pieces_part = [&] {
+        title(trf("Where the pieces stand at move {}", middle), nullptr);
+        // The maps' chips, on a second line when they do not hold on one.
+        for (int m = 0; m < 4; ++m) {
+            const auto name = mapName(m);
+            if (m > 0) {
+                ImGui::SameLine();
+                if (ImGui::CalcTextSize(name.c_str()).x + ImGui::GetStyle().FramePadding.x * 4 >
+                    ImGui::GetContentRegionAvail().x)
+                    ImGui::NewLine();
+            }
+            if (ui::chip(name.c_str(), r.pieces_map == m, fmt::format("##character_map{}", m).c_str()))
+                r.pieces_map = m;
+        }
+        r.pieces_map   = std::clamp(r.pieces_map, 0, 3);
+        const auto top = standing(c, r.pieces_map, 6);
+        if (c.reach_early == 0) {
+            ImGui::TextDisabled("%s", trf("No game reaches move {}.", middle).c_str());
+        } else {
+            const auto& counts =
+                c.stand[static_cast<std::size_t>(r.pieces_map / 2)][static_cast<std::size_t>(r.pieces_map % 2)];
+            // A map: a pale board, its squares tinted by the share of the games with such a piece there.
+            BoardDecor decor;
+            decor.eval_white = -1;
+            appearance::BoardColours pale;
+            pale.light    = IM_COL32(243, 244, 247, 255);
+            pale.dark     = IM_COL32(222, 226, 232, 255);
+            decor.colours = pale;
+            for (uint8_t sq = 0; sq < 64; ++sq) {
+                const double pct = 100 * ratio(counts[sq], c.reach_early);
+                if (pct < 1) continue;
+                const auto alpha = static_cast<int>(255 * std::min(0.85, 0.15 + pct / 30));
+                decor.under.push_back({chess::Square(static_cast<int>(sq)), IM_COL32(47, 111, 222, alpha)});
+            }
+            for (const auto& [sq, n] : top)
+                decor.counts.emplace_back(chess::Square(static_cast<int>(sq)), percent(n, c.reach_early));
+            std::array<chess::Piece, 64> empty;
+            empty.fill(chess::Piece::NONE);
+            const float size  = std::floor(std::min(px(280), ImGui::GetContentRegionAvail().x * 0.55f));
+            const auto corner = ImGui::GetCursorScreenPos();
+            drawBoard(atlas_, empty, size, decor);
+            if (ImGui::IsItemHovered())
+                if (const auto sq = boardSquareAt(ImGui::GetMousePos(), corner, size, decor))
+                    ImGui::SetTooltip("%s", trf("{}: {} of the games", squareName(static_cast<uint8_t>(sq->index())),
+                                                tenths(counts[static_cast<std::size_t>(sq->index())], c.reach_early))
+                                                .c_str());
+            ImGui::SameLine(0, px(14));
+            ImGui::BeginGroup();
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextDisabled("%s",
+                                trf("At move {}, of the {} games", middle, ui::exactCount(c.reach_early)).c_str());
+            ImGui::PopTextWrapPos();
+            for (const auto& [sq, n] : top)
+                ImGui::TextUnformatted(fmt::format("{} · {}", squareName(sq), tenths(n, c.reach_early)).c_str());
+            ImGui::EndGroup();
+        }
+        title(TR("When each piece first moves"),
+              TR("The average move a piece first moves at, by the square it starts on, in the games where it moves "
+                 "(castling moves the king and its rook); the games from the usual start."));
+        if (c.usual == 0) {
+            ImGui::TextDisabled("%s", TR("No game from the usual start."));
+        } else {
+            figures(trf("White: {}", firstMovesText(c, 0)), {});
+            figures(trf("Black: {}", firstMovesText(c, 1)), {});
+        }
+        title(trf("What is left at move {}", late), nullptr);
+        if (c.reach_late == 0) {
+            ImGui::TextDisabled("%s", trf("No game reaches move {}.", late).c_str());
+        } else {
+            if (const ui::Table table("##character_left", 5, ImGuiTableFlags_SizingStretchSame); table) {
+                ImGui::TableNextRow();
+                for (const char* head : {"", TR("Knights"), TR("Bishops"), TR("Rooks"), TR("Queens")}) {
+                    ImGui::TableNextColumn();
+                    ImGui::TextDisabled("%s", head);
+                }
+                for (std::size_t side = 0; side < 2; ++side) {
+                    ImGui::TableNextRow();
+                    ImGui::TableNextColumn();
+                    ImGui::TextUnformatted(side == 0 ? TR("White") : TR("Black"));
+                    for (std::size_t k = 0; k < 4; ++k) {
+                        ImGui::TableNextColumn();
+                        ImGui::Text("%.2f", ratio(c.left[side][k], c.reach_late));
+                    }
+                }
+            }
+            ui::wrapped(trf("On average, of the {} games that get there. A map for each kind: the squares where it "
+                            "stands at move {}, darker where it stands most often.",
+                            ui::exactCount(c.reach_late), middle),
+                        true);
+        }
+    };
+
+    if (ImGui::GetContentRegionAvail().x >= px(1100)) {  // side by side, else one under the other
+        if (const ui::Table table("##character_parts", 2, ImGuiTableFlags_SizingStretchProp); table) {
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+            ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 0.8f);
+            ImGui::TableNextRow();
+            ImGui::TableSetColumnIndex(0);
+            {
+                const ui::Card card("character_games");
+                games_part();
+            }
+            ImGui::TableNextColumn();
+            {
+                const ui::Card card("character_pieces");
+                pieces_part();
+            }
+        }
+    } else {
+        {
+            const ui::Card card("character_games");
+            games_part();
+        }
+        {
+            const ui::Card card("character_pieces");
+            pieces_part();
+        }
+    }
+    std::string note = TR("Figures of the position's games, never advice.");
+    const auto total = r.report->moves.total.games;
+    if (c.games < total)
+        note +=
+            " " + trf("Counted in {} of the {} games, evenly spread.", ui::exactCount(c.games), ui::exactCount(total));
+    ui::wrapped(note, true);
+    if (show) reportGamesInList(*show, show_said);
+}
+
 void App::drawReportSummary() {
     auto& r = *opening_report_;
     if (aidsLocked()) {
@@ -1704,6 +2162,87 @@ publish::Document openingReportDocument(const ReportView& view, const std::vecto
         d.blocks.push_back(
             publish::note(TR("Frequencies, not advice: the pawn pushes and the pieces' routes counted in "
                              "the position's games.")));
+    }
+    // The opening's character (#173).
+    const auto& ch = report->character;
+    if (report->made >= study::ReportSection::Novelties && ch.games > 0) {
+        const int middle = static_cast<int>(ch.early_ply / 2), late = static_cast<int>(ch.late_ply / 2);
+        d.blocks.push_back(publish::heading(TR("Character")));
+        Block t;
+        t.kind          = Block::Kind::Table;
+        t.table.head    = {trn("{} game", "{} games", static_cast<int>(std::min<uint64_t>(ch.games, 1000000000)),
+                               ui::exactCount(ch.games)),
+                           ""};
+        t.table.align   = {0, 0};
+        const auto mean = static_cast<int>(std::lround(ch.moves));
+        t.table.rows.push_back(
+            {{TR("Decisive games")},
+             {trf("{} ({})", tenths(ch.stats.white + ch.stats.black, ch.stats.white + ch.stats.draws + ch.stats.black),
+                  decisiveShares(ch.stats))}});
+        t.table.rows.push_back({{trf("Queens off by move {}", middle)},
+                                {trf("{} ({} of {} games)", tenths(ch.queens_off, ch.games),
+                                     ui::exactCount(ch.queens_off), ui::exactCount(ch.games))}});
+        t.table.rows.push_back(
+            {{TR("Length")}, {trf("{}; half in {} or fewer", trn("{} move", "{} moves", mean, mean), ch.median)}});
+        t.table.rows.push_back(
+            {{trf("Reach move {} · move {}", middle, late)},
+             {fmt::format("{} % · {} %", percent(ch.reach_early, ch.games), percent(ch.reach_late, ch.games))}});
+        d.blocks.push_back(std::move(t));
+        if (!ch.breaks.empty()) {
+            Block b;
+            b.kind        = Block::Kind::Table;
+            b.table.head  = {TR("Pawn breaks in the 15 moves after the position"), TR("In")};
+            b.table.align = {0, 1};
+            for (const auto& br : ch.breaks)
+                b.table.rows.push_back({{breakLabel(br)}, {tenths(br.games.size(), ch.games)}});
+            d.blocks.push_back(std::move(b));
+        }
+        d.blocks.push_back(publish::paragraph(trf("Exchanges in the first {} moves", middle) + ": " +
+                                              exchangesText(ch) + " " +
+                                              TR("(a piece taken by a piece of the same kind)")));
+        if (const auto files = openFilesText(ch); !files.empty())
+            d.blocks.push_back(publish::paragraph(trf("Open files at move {}", middle) + ": " + files));
+        if (!ch.orders.empty() && !(ch.orders.size() == 1 && ch.orders.front().codes.empty())) {
+            Block o;
+            o.kind        = Block::Kind::Table;
+            o.table.head  = {TR("The move orders that reach it"), TR("Games"), TR("In")};
+            o.table.align = {0, 1, 1};
+            for (const auto& order : ch.orders)
+                o.table.rows.push_back({{orderText(order)},
+                                        {ui::exactCount(order.games.size())},
+                                        {fmt::format("{} %", percent(order.games.size(), ch.games))}});
+            d.blocks.push_back(std::move(o));
+        }
+        if (ch.reach_early > 0)
+            for (int m = 0; m < 4; ++m) {
+                std::string squares;
+                for (const auto& [sq, n] : standing(ch, m, 6))
+                    squares += (squares.empty() ? "" : " · ") +
+                               fmt::format("{} {} %", squareName(sq), percent(n, ch.reach_early));
+                if (!squares.empty())
+                    d.blocks.push_back(publish::paragraph(trf("{} at move {}: {}", mapName(m), middle, squares)));
+            }
+        if (ch.usual > 0) {
+            d.blocks.push_back(
+                publish::paragraph(trf("When each piece first moves. White: {}", firstMovesText(ch, 0))));
+            d.blocks.push_back(
+                publish::paragraph(trf("When each piece first moves. Black: {}", firstMovesText(ch, 1))));
+        }
+        if (ch.reach_late > 0) {
+            Block l;
+            l.kind        = Block::Kind::Table;
+            l.table.head  = {trf("What is left at move {}", late), TR("Knights"), TR("Bishops"), TR("Rooks"),
+                             TR("Queens")};
+            l.table.align = {0, 1, 1, 1, 1};
+            for (std::size_t side = 0; side < 2; ++side) {
+                std::vector<Cell> row{{side == 0 ? std::string(TR("White")) : std::string(TR("Black"))}};
+                for (std::size_t k = 0; k < 4; ++k)
+                    row.push_back({fmt::format("{:.2f}", ratio(ch.left[side][k], ch.reach_late))});
+                l.table.rows.push_back(std::move(row));
+            }
+            d.blocks.push_back(std::move(l));
+        }
+        d.blocks.push_back(publish::note(TR("Figures of the position's games, never advice.")));
     }
     // The key games.
     if (!report->key_games.empty()) {

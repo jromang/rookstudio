@@ -2288,6 +2288,7 @@ class App {
         bool locked      = false;  // stopped by a live game on Lichess: made again at its end (R17)
         bool engine_card = false;  // the first-need card for an engine, opened from the state that lacks one
         bool drawn       = false;  // drawn since it was shown: the keyboard cursor of the page before hidden first
+        int pieces_map   = 0;      // the Character tab's map: White's knights, bishops, then Black's (#173)
     };
     std::optional<OpeningReportState> opening_report_;
     int tree_online_source_ = -1;  // the Tree tab's Lichess source shown (0 the masters, 1 Lichess's players), -1 none
@@ -2300,6 +2301,7 @@ class App {
     void drawReportShapes();
     void drawReportKeyGames();
     void drawReportNovelties();
+    void drawReportCharacter();
     void drawReportSummary();
     void drawReportStates();  // what the report lacks, and what fixes it
     // The report's Lichess source (0 the masters, 1 Lichess's players): its answer asked as the Tree tab asks it.

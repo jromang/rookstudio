@@ -1,6 +1,8 @@
 #include "opening_report.hpp"
 
 #include <algorithm>
+#include <array>
+#include <bit>
 #include <chrono>
 #include <cmath>
 #include <map>
@@ -98,7 +100,7 @@ std::optional<std::vector<SearchHit>> searchPosition(const std::shared_ptr<const
     return search.hits();
 }
 
-// What a replayed game did after the position.
+// What a replayed game did after the position, and the character's facts (#173), from its start.
 struct Replayed {
     ReportGame game;
     HeaderNumbers numbers;
@@ -107,6 +109,17 @@ struct Replayed {
     // Each side's pawn pushes in their order (from << 6 | to), and its men's routes (routeKey()).
     std::array<std::vector<uint16_t>, 2> pushes;
     std::array<std::vector<uint32_t>, 2> routes;
+    uint32_t plies = 0;                  // the plies read
+    bool usual     = false;              // from the usual start
+    bool early = false, late = false;    // the character's plies reached
+    bool queens_off = false;             // both queens off the board by the early ply
+    std::array<uint8_t, 4> exchanges{};  // the pieces taken by a piece of their kind before it: knights … queens
+    uint8_t open_files = 0;              // at the early ply, a bit by file without a pawn
+    std::array<std::array<uint64_t, 2>, 2> stand{};  // at the early ply: each side's knights, bishops
+    std::array<std::array<uint8_t, 4>, 2> left{};    // at the late ply: each side's knights … queens
+    std::array<uint16_t, 16> first{};                // the move each piece of the back ranks first moved at, 0 for none
+    std::vector<int> order;                          // the codes before the position, from the usual start
+    std::vector<uint16_t> breaks;                    // breakKey(), each once
 };
 
 // A man's route: its kind, its squares (two or three; NO_SQUARE for none).
@@ -120,21 +133,60 @@ std::vector<uint8_t> routeSquares(uint32_t key) {
     return out;
 }
 
+// A pawn break: its side, whether it takes, the pawn's file and the square it goes to.
+uint16_t breakKey(int side, bool takes, int file, int to) {
+    return static_cast<uint16_t>(side << 10 | static_cast<int>(takes) << 9 | file << 6 | to);
+}
+
 // The plies after the position at which the structure is read: move 20, or ten moves on for a later position.
 uint32_t structureOffset(const ScanBoard& position, uint32_t structure_ply) {
     const uint32_t ply = static_cast<uint32_t>(std::max(0, (position.fullMove() - 1) * 2 + position.sideToMove()));
     return ply + 10 <= structure_ply ? structure_ply - ply : 10;
 }
 
-// Replays a game: the structure at `structure_at` plies after the position, the pushes and routes of its `plan_plies`.
+// The ply from a game's start the character reads the middle game at: move 20, or ten moves after a later position
+// (after Black's move).
+uint32_t characterPly(const ScanBoard& position, uint32_t structure_ply) {
+    const uint32_t ply = static_cast<uint32_t>(std::max(0, (position.fullMove() - 1) * 2 + position.sideToMove()));
+    return ply + 10 <= structure_ply ? structure_ply : (ply + 11) / 2 * 2;
+}
+
+// The usual start's key.
+uint64_t usualStart() {
+    static const uint64_t key = [] {
+        ScanBoard board;
+        (void)board.setFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", false);
+        return board.key();
+    }();
+    return key;
+}
+
+// Replays a game from its start: the moves that reach the position, then the structure at `structure_at` plies after
+// it and the pushes and routes of its `plan_plies`, its pawn breaks there; and to its end, the character's facts read
+// at `early_ply` and `late_ply` from its start.
 bool replayGame(const Snapshot& snap, const ReportGame& g, uint32_t plan_plies, uint32_t structure_at,
-                const StructureNamer& namer, Replayed& out) {
+                uint32_t early_ply, uint32_t late_ply, const StructureNamer& namer, Replayed& out) {
+    const auto moves = snap.gameMoves(g.id);
     ScanBoard board;
-    std::optional<Cursor> cursor;
-    if (!replayTo(snap, g, board, cursor)) return false;
+    if (!startOf(snap, g.id, moves.flags, board)) return false;
+    Cursor cursor(moves.codes, moves.plies);
     out.game    = g;
     out.numbers = snap.numbers(g.id);
-    // The men followed: knights, bishops, rooks and queens, from where they stand.
+    // Plies as the game's first position numbers them.
+    const uint32_t start = static_cast<uint32_t>(std::max(0, (board.fullMove() - 1) * 2 + board.sideToMove()));
+    out.usual            = start == 0 && board.key() == usualStart();
+    // The back ranks' pieces that have not moved yet: the usual start's.
+    std::array<bool, 16> unmoved{};
+    if (out.usual) unmoved.fill(true);
+    const auto home  = [](int sq) { return sq < 8 ? sq : sq >= 56 ? sq - 48 : -1; };
+    const auto moved = [&](int sq, uint32_t ply, bool record) {
+        const int i = home(sq);
+        if (i < 0 || !unmoved[static_cast<std::size_t>(i)]) return;
+        unmoved[static_cast<std::size_t>(i)] = false;
+        if (record)
+            out.first[static_cast<std::size_t>(i)] = static_cast<uint16_t>(std::min<uint32_t>(ply / 2 + 1, 0xFFFF));
+    };
+    // The men followed after the position: knights, bishops, rooks and queens, from where they stand.
     struct Man {
         uint8_t kind = 0, side = 0, length = 0;
         std::array<uint8_t, 3> squares{};
@@ -143,18 +195,43 @@ bool replayGame(const Snapshot& snap, const ReportGame& g, uint32_t plan_plies, 
     std::vector<Man> men;
     std::array<uint8_t, 64> at;
     at.fill(255);
-    for (int sq = 0; sq < 64; ++sq) {
-        const auto p = board.on(sq);
-        if (!p) continue;
-        const int kind = (p - 1) % 6;
-        if (kind == PAWN || kind == KING) continue;
-        at[sq] = static_cast<uint8_t>(men.size());
-        men.push_back({static_cast<uint8_t>(kind), static_cast<uint8_t>((p - 1) / 6), 1, {static_cast<uint8_t>(sq)}});
-    }
-    std::vector<std::pair<int, uint16_t>> seen;
-    const uint32_t end = std::max(plan_plies, structure_at);
-    for (uint32_t step = 0; step <= end; ++step) {
-        if (step == structure_at) {
+    uint32_t ply = 0;  // the plies read
+    for (;; ++ply) {
+        const uint32_t whole = start + ply;
+        // The character's: the queens, the board at its plies.
+        if (whole <= early_ply && !out.queens_off && !board.pieces(WHITE_SIDE, QUEEN) &&
+            !board.pieces(BLACK_SIDE, QUEEN))
+            out.queens_off = true;
+        if (whole == early_ply) {
+            out.early            = true;
+            const uint64_t pawns = board.pieces(WHITE_SIDE, PAWN) | board.pieces(BLACK_SIDE, PAWN);
+            for (int f = 0; f < 8; ++f)
+                if (!(pawns & (0x0101010101010101ULL << f))) out.open_files |= static_cast<uint8_t>(1 << f);
+            for (int side = 0; side < 2; ++side) {
+                out.stand[side][0] = board.pieces(side, KNIGHT);
+                out.stand[side][1] = board.pieces(side, BISHOP);
+            }
+        }
+        if (whole == late_ply) {
+            out.late = true;
+            for (int side = 0; side < 2; ++side)
+                for (int kind = KNIGHT; kind <= QUEEN; ++kind)
+                    out.left[side][kind - KNIGHT] = static_cast<uint8_t>(std::popcount(board.pieces(side, kind)));
+        }
+        const bool after    = ply >= g.ply;
+        const uint32_t step = after ? ply - g.ply : 0;
+        if (after && step == 0) {
+            for (int sq = 0; sq < 64; ++sq) {
+                const auto p = board.on(sq);
+                if (!p) continue;
+                const int kind = (p - 1) % 6;
+                if (kind == PAWN || kind == KING) continue;
+                at[sq] = static_cast<uint8_t>(men.size());
+                men.push_back(
+                    {static_cast<uint8_t>(kind), static_cast<uint8_t>((p - 1) / 6), 1, {static_cast<uint8_t>(sq)}});
+            }
+        }
+        if (after && step == structure_at) {
             out.reached = true;
             std::vector<std::pair<int, int>> shapes;
             if (namer) namer(board.pieces(WHITE_SIDE, PAWN), board.pieces(BLACK_SIDE, PAWN), shapes);
@@ -163,22 +240,53 @@ bool replayGame(const Snapshot& snap, const ReportGame& g, uint32_t plan_plies, 
                 out.owner     = shapes.front().second;
             }
         }
-        if (step == end) break;
-        const int code = cursor->next(board);
+        const int code = cursor.next(board);
         if (code == Cursor::END) break;
         const auto move = board.decode(code);
-        if (step < plan_plies && !(move.flags & MOVE_NULL)) {
-            const int side     = board.sideToMove();
-            const auto mover   = board.on(move.from);
-            const bool castles = (move.flags & (MOVE_SHORT_CASTLE | MOVE_LONG_CASTLE)) != 0;
+        if (!after && out.usual) out.order.push_back(code);
+        if (move.flags & MOVE_NULL) {
+            board.play(move);
+            continue;
+        }
+        const int side       = board.sideToMove();
+        const auto mover     = board.on(move.from);
+        const int kind       = mover ? (mover - 1) % 6 : NO_KIND;
+        const bool castles   = (move.flags & (MOVE_SHORT_CASTLE | MOVE_LONG_CASTLE)) != 0;
+        const bool passant   = (move.flags & MOVE_EN_PASSANT) != 0;
+        const auto taken     = castles ? uint8_t{0} : board.on(move.to);
+        const int taken_kind = taken ? (taken - 1) % 6 : passant ? PAWN : NO_KIND;
+        // The character's: exchanges before the early ply, each piece's first move.
+        if (whole < early_ply && taken && kind == taken_kind && kind >= KNIGHT && kind <= QUEEN)
+            ++out.exchanges[static_cast<std::size_t>(kind - KNIGHT)];
+        if (out.usual) {
+            moved(move.from, whole, true);
+            moved(move.to, whole, castles);  // the rook castling moves; a piece taken on its square never did
+        }
+        if (after && step < plan_plies) {
             if (castles) {
                 // The rook castling ends its route: castling is no manoeuvre.
                 if (at[move.to] != 255) men[at[move.to]].alive = false;
             } else {
-                const bool takes = board.on(move.to) != 0 || (move.flags & MOVE_EN_PASSANT);
-                if (mover && (mover - 1) % 6 == PAWN && !takes)
-                    out.pushes[side].push_back(static_cast<uint16_t>(move.from << 6 | move.to));
-                if (board.on(move.to) && at[move.to] != 255) men[at[move.to]].alive = false;  // taken
+                const bool takes = taken != 0 || passant;
+                if (kind == PAWN && !takes) out.pushes[side].push_back(static_cast<uint16_t>(move.from << 6 | move.to));
+                // A pawn break: a pawn taken by a pawn, or a push that comes to attack one.
+                if (kind == PAWN && move.promotion == NO_KIND) {
+                    const int file = move.to % 8;
+                    bool lever     = takes && taken_kind == PAWN;
+                    if (!takes) {
+                        uint64_t attacks = 0;
+                        if (side == WHITE_SIDE) {
+                            if (file > 0) attacks |= 1ULL << (move.to + 7);
+                            if (file < 7) attacks |= 1ULL << (move.to + 9);
+                        } else {
+                            if (file > 0) attacks |= 1ULL << (move.to - 9);
+                            if (file < 7) attacks |= 1ULL << (move.to - 7);
+                        }
+                        lever = (attacks & board.pieces(1 - side, PAWN)) != 0;
+                    }
+                    if (lever) out.breaks.push_back(breakKey(side, takes, move.from % 8, move.to));
+                }
+                if (taken && at[move.to] != 255) men[at[move.to]].alive = false;  // taken
                 if (at[move.from] != 255) {
                     auto& m = men[at[move.from]];
                     if (m.alive && m.length < 3) m.squares[m.length++] = move.to;
@@ -192,12 +300,16 @@ bool replayGame(const Snapshot& snap, const ReportGame& g, uint32_t plan_plies, 
         }
         board.play(move);
     }
+    if (ply < g.ply) return false;  // ended before the position: a record cut short
+    out.plies = ply;
     for (const auto& m : men) {
         if (m.length < 2) continue;
         auto& r = out.routes[m.side];
         r.push_back(routeKey(m.kind, m.squares[0], m.squares[1], NO_SQUARE));
         if (m.length >= 3) r.push_back(routeKey(m.kind, m.squares[0], m.squares[1], m.squares[2]));
     }
+    std::sort(out.breaks.begin(), out.breaks.end());
+    out.breaks.erase(std::unique(out.breaks.begin(), out.breaks.end()), out.breaks.end());
     return true;
 }
 
@@ -350,6 +462,92 @@ int namedPlan(std::span<const ReportSource> sources, const ReportPlan& plan, con
     return 0;
 }
 
+// The character of the games replayed (#173): their results, length, queens, exchanges, files, pieces, breaks and move
+// orders, the most played breaks (a hundredth of the games at least) and orders with their games.
+ReportCharacter characterOf(const std::vector<Replayed>& games, uint32_t early_ply, const ReportOptions& options) {
+    ReportCharacter c;
+    c.early_ply = early_ply;
+    c.late_ply  = early_ply + 20;
+    c.games     = games.size();
+    if (games.empty()) return c;
+    std::vector<uint32_t> lengths;
+    lengths.reserve(games.size());
+    uint64_t moves = 0;
+    std::unordered_map<uint16_t, uint64_t> breaks;
+    std::map<std::vector<int>, uint64_t> orders;
+    for (const auto& g : games) {
+        c.stats.add(g.numbers);
+        lengths.push_back((g.plies + 1) / 2);
+        moves += lengths.back();
+        if (g.queens_off) ++c.queens_off;
+        for (std::size_t k = 0; k < 4; ++k) c.exchanges[k] += g.exchanges[k];
+        if (g.early) {
+            ++c.reach_early;
+            for (std::size_t f = 0; f < 8; ++f)
+                if (g.open_files >> f & 1) ++c.open_files[f];
+            for (std::size_t side = 0; side < 2; ++side)
+                for (std::size_t kind = 0; kind < 2; ++kind)
+                    for (uint64_t b = g.stand[side][kind]; b; b &= b - 1)
+                        ++c.stand[side][kind][static_cast<std::size_t>(std::countr_zero(b))];
+        }
+        if (g.late) {
+            ++c.reach_late;
+            for (std::size_t side = 0; side < 2; ++side)
+                for (std::size_t kind = 0; kind < 4; ++kind) c.left[side][kind] += g.left[side][kind];
+        }
+        if (g.usual) {
+            ++c.usual;
+            for (std::size_t i = 0; i < 16; ++i)
+                if (g.first[i]) {
+                    ++c.first_games[i];
+                    c.first_sum[i] += g.first[i];
+                }
+            ++orders[g.order];
+        }
+        for (const auto k : g.breaks) ++breaks[k];
+    }
+    c.moves = static_cast<double>(moves) / static_cast<double>(games.size());
+    std::nth_element(lengths.begin(), lengths.begin() + static_cast<std::ptrdiff_t>(lengths.size() / 2), lengths.end());
+    c.median = lengths[lengths.size() / 2];
+    // The breaks played most, then their games.
+    std::vector<std::pair<uint16_t, uint64_t>> ranked(breaks.begin(), breaks.end());
+    std::sort(ranked.begin(), ranked.end(), [](const auto& a, const auto& b) {
+        return a.second != b.second ? a.second > b.second : a.first < b.first;
+    });
+    std::vector<uint16_t> kept;
+    for (const auto& [key, n] : ranked) {
+        if (kept.size() >= options.breaks || n * 100 < c.games) break;
+        kept.push_back(key);
+        ReportBreak b;
+        b.side  = key >> 10 & 1;
+        b.takes = (key >> 9 & 1) != 0;
+        b.file  = static_cast<uint8_t>(key >> 6 & 7);
+        b.to    = static_cast<uint8_t>(key & 63);
+        c.breaks.push_back(std::move(b));
+    }
+    // The orders played most, then their games.
+    std::vector<std::pair<const std::vector<int>*, uint64_t>> by;
+    for (const auto& [codes, n] : orders) by.emplace_back(&codes, n);
+    std::stable_sort(by.begin(), by.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+    for (std::size_t i = 0; i < by.size() && i < options.orders; ++i) c.orders.push_back({*by[i].first, {}, {}});
+    for (const auto& g : games) {
+        for (const auto k : g.breaks)
+            if (const auto at = std::find(kept.begin(), kept.end(), k); at != kept.end()) {
+                auto& b = c.breaks[static_cast<std::size_t>(at - kept.begin())];
+                b.stats.add(g.numbers);
+                b.games.push_back(g.game);
+            }
+        if (!g.usual) continue;
+        for (auto& o : c.orders)
+            if (o.codes == g.order) {
+                o.stats.add(g.numbers);
+                o.games.push_back(g.game);
+                break;
+            }
+    }
+    return c;
+}
+
 }  // namespace
 
 namespace report_detail {
@@ -476,7 +674,7 @@ OpeningReport makeOpeningReport(std::span<const ReportSource> sources, const Sca
     finish(ReportSection::Shapes);
 
     // The position's games: each read for its rating and date (the key games) and its players (the user's), an even
-    // sample replayed for its structure and plans.
+    // sample replayed whole for its structure and plans, and the opening's character.
     progress.section      = static_cast<int>(ReportSection::Shapes);
     const uint64_t total  = out.moves.total.games;
     const uint64_t replay = std::min<uint64_t>(total, options.replayed);
@@ -554,8 +752,9 @@ OpeningReport makeOpeningReport(std::span<const ReportSource> sources, const Sca
     }
 
     // The structures and the plans, from 50 games on.
-    auto& shapes    = out.shapes;
-    shapes.ply      = structureOffset(position, options.structure_ply);
+    auto& shapes      = out.shapes;
+    shapes.ply        = structureOffset(position, options.structure_ply);
+    const auto middle = characterPly(position, options.structure_ply);
     shapes.replayed = sample.size();
     shapes.enough   = sample.size() >= options.least_games;
     if (shapes.enough) {
@@ -569,8 +768,8 @@ OpeningReport makeOpeningReport(std::span<const ReportSource> sources, const Sca
                 const auto to = std::min(sample.size(), from + REPLAY_PART);
                 for (std::size_t i = from; i < to; ++i) {
                     const auto& g = sample[i];
-                    ok[i]         = replayGame(*sources[g.source].snapshot, g, options.plan_plies, shapes.ply,
-                                               options.structures, replayed[i]);
+                    ok[i]         = replayGame(*sources[g.source].snapshot, g, options.plan_plies, shapes.ply, middle,
+                                               middle + 20, options.structures, replayed[i]);
                 }
                 progress.done += to - from;
             }
@@ -609,6 +808,7 @@ OpeningReport makeOpeningReport(std::span<const ReportSource> sources, const Sca
             for (int side = 0; side < 2; ++side)
                 for (auto& p : sidePlans(games, side, options)) shapes.plans.push_back(std::move(p));
             for (auto& p : shapes.plans) p.named = namedPlan(sources, p, options.plans_named, cancel);
+            out.character = characterOf(games, middle, options);
         } else {
             shapes.structures.clear();
         }

@@ -542,6 +542,14 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             });
         if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
             add(TR("Replay these games as a display"), TR("Databases"), [this] { startDisplay(); });
+        // The tree of the list shown, a filter or a search's (#172), in the Board's Tree tab.
+        if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty() &&
+            db_view_->ids.size() < db_view_->snapshot->games())
+            add(TR("The tree of this list"), TR("Databases"), [this] {
+                toStudyBoard();
+                board_side_tab_      = 2;
+                tree_filter_request_ = true;
+            });
         if (display_) add(TR("End the display"), TR("Board"), [this] { endDisplay(); });
         if (display_ || page_ == Page::Databases)
             add(board_.settings.display_loop ? TR("The display: stop after the last game")

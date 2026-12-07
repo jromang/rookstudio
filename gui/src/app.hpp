@@ -34,6 +34,7 @@
 #include <study/duplicates.hpp>
 #include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
+#include <study/filter_tree.hpp>
 #include <study/game_checks.hpp>
 #include <study/game_clean.hpp>
 #include <study/game_report.hpp>
@@ -3308,6 +3309,10 @@ class App {
         int book           = 0;  // a CTG book's colour (#68): 1 its main move (green), -1 not for a tournament (red)
         uint8_t symbol     = 0;  // a CTG book's symbol of the move, and its evaluation of the position after it
         uint8_t evaluation = 0;
+        // The list's tree (#172): its games year by year from the tree's first year, and its trend (study::Trend).
+        std::vector<uint32_t> years;
+        uint16_t first_year = 0;
+        int trend           = 0;
     };
     std::vector<TreeRow> tree_rows_;
     std::string tree_rows_of_;  // the position and the source the rows are of
@@ -3316,6 +3321,25 @@ class App {
     int tree_row_     = -1;     // the row chosen with Up and Down: Enter plays it, * stars it; -1 none
     bool tree_scroll_ = false;  // the row chosen brought into view
     void drawTreeNovelty(std::size_t index);
+    // The tree of the list shown on the Databases page (#172): made in the background, its rows in the band chosen.
+    struct FilterTreeJob {
+        std::string of;
+        std::future<study::FilterTree> result;
+        std::shared_ptr<std::atomic<bool>> cancel;
+        std::shared_ptr<std::atomic<uint64_t>> done;
+        uint64_t total = 0;
+    };
+    std::optional<FilterTreeJob> filter_tree_job_;
+    std::optional<study::FilterTree> filter_tree_;
+    std::string filter_tree_of_;        // what filter_tree_ is of
+    std::string filter_rows_of_;        // and the rows made of it, with the band
+    std::string filter_tree_said_;      // the main line overtaken, said
+    int tree_band_            = -1;     // -1 every band, else study::ratingBand()'s
+    bool tree_filter_request_ = false;  // the list's tree asked for from the Databases page
+    void filterTreeRows(const std::string& fen);
+    void drawFilterTreeHead();
+    void drawFilterTreeOrders();
+    void drawTreeYears(const TreeRow& row);
     void drawTreeBookMark(const TreeRow& row);  // a CTG book's colour and symbols of a move (#68)  // where the game's
                                                 // line leaves the database, under the tree's summary
     // The tree's move under the mouse or chosen, an arrow on the board the next frame, with the position it is of.

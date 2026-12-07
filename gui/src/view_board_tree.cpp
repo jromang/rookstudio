@@ -709,8 +709,14 @@ void App::drawBoardTree() {
     const auto* dossier =
         dossier_ && dossier_->report && dossier_->report->dossier ? dossier_->report->dossier.get() : nullptr;
     const int dossier_sources = dossier ? 2 : 0;
-    const int count = together + static_cast<int>(databases.size() + books.size()) + lichess_sources + dossier_sources;
-    if (count == lichess_sources + dossier_sources) {
+    // The list shown on the Databases page, filtered or searched (#172): its games' tree, made on the fly.
+    const bool filtered      = db_view_ && db_view_->snapshot && !db_view_->ids.empty() &&
+                               db_view_->ids.size() < db_view_->snapshot->games() && db_selected_ >= 0 &&
+                               static_cast<std::size_t>(db_selected_) < s.entries().size();
+    const int filter_sources = filtered ? 1 : 0;
+    const int count = together + static_cast<int>(databases.size() + books.size()) + lichess_sources + dossier_sources +
+                      filter_sources;
+    if (count == lichess_sources + dossier_sources + filter_sources) {
         ImGui::PushTextWrapPos();
         ImGui::TextDisabled("%s", TR("No database with its opening tree, nor book: import games on the Databases "
                                      "page (the tree is built after the import), or add a Polyglot or CTG book on the "
@@ -720,6 +726,9 @@ void App::drawBoardTree() {
     const int books_at   = together + static_cast<int>(databases.size());
     const int lichess_at = books_at + static_cast<int>(books.size());
     const int dossier_at = lichess_at + lichess_sources;
+    const int filter_at  = dossier_at + dossier_sources;
+    if (tree_filter_request_ && filtered) tree_source_ = filter_at;
+    tree_filter_request_ = false;
     if (tree_dossier_request_ >= 0 && dossier) tree_source_ = dossier_at + tree_dossier_request_;
     tree_dossier_request_ = -1;
     tree_source_          = std::clamp(tree_source_, 0, count - 1);
@@ -745,8 +754,11 @@ void App::drawBoardTree() {
                            : i == lichess_at     ? std::string(TR("Masters (Lichess)"))
                            : i == lichess_at + 1 ? "Lichess" + ratings_label
                            : i < dossier_at      ? player_label
-                           : i == dossier_at     ? trf("{} with White", dossier_->subject.name)
-                                                 : trf("{} with Black", dossier_->subject.name);
+                           : i == filter_at && filtered
+                               ? trf("The list of “{}” · {}", s.entries()[static_cast<std::size_t>(db_selected_)].name,
+                                     ui::exactCount(db_view_->ids.size()))
+                           : i == dossier_at ? trf("{} with White", dossier_->subject.name)
+                                             : trf("{} with Black", dossier_->subject.name);
         // On as many lines as they need: the user's databases, the books, then Lichess's three.
         if (i > 0) ui::sameLineOrWrap(ImGui::CalcTextSize(label.c_str()).x + ImGui::GetStyle().FramePadding.x * 2);
         const bool on = tree_source_ == i;
@@ -831,14 +843,15 @@ void App::drawBoardTree() {
 
     // The rows of the position shown, made again when it or the source changes.
     const auto fen            = boardFen();
-    const bool dossier_source = dossier && tree_source_ >= dossier_at;
-    const bool online         = tree_source_ >= lichess_at && !dossier_source;
+    const bool filter_source  = filtered && tree_source_ == filter_at;
+    const bool dossier_source = dossier && tree_source_ >= dossier_at && !filter_source;
+    const bool online         = tree_source_ >= lichess_at && !dossier_source && !filter_source;
     tree_online_source_       = online ? tree_source_ - lichess_at : -1;  // what the opening report ticks (#91)
     if (online && !lichessTreeRows(tree_source_ - lichess_at, fen)) {
         drawTreeTheory(ImGui::GetContentRegionAvail().y);  // the studies' notes, whatever the source (#77)
         return;                                            // the card it needs instead
     }
-    const bool book     = tree_source_ >= books_at && !dossier_source;
+    const bool book     = tree_source_ >= books_at && !dossier_source && !filter_source;
     const bool combined = tree_source_ < together;
     tree_db_            = !book && !combined && !dossier_source
                               ? static_cast<int>(databases[static_cast<std::size_t>(tree_source_ - together)].second)
@@ -850,7 +863,8 @@ void App::drawBoardTree() {
         counts =
             fmt::format("dossier{}|{}|{}", static_cast<const void*>(dossier), dossier->games.size(), dossier_->lichess);
     const auto of = fmt::format("{}|{}|{}", fen, tree_source_, book ? std::string() : counts);
-    if (!online && of != tree_rows_of_) {
+    if (filter_source) filterTreeRows(fen);  // the list's tree, in the background (#172)
+    if (!online && !filter_source && of != tree_rows_of_) {
         tree_unread_  = {};
         tree_rows_of_ = of;
         tree_rows_.clear();
@@ -1116,6 +1130,7 @@ void App::drawBoardTree() {
         const float room    = ImGui::GetContentRegionAvail().y - toast_h;
         table_h             = std::min(natural, std::max(room * 0.5f, std::min(natural, px(140))));
     }
+    if (filter_source) drawFilterTreeHead();  // the bands of rating, what the tree tells (#172)
     if (!tree_rows_.empty() && ImGui::BeginTable("##tree_rows", columns, flags, ImVec2(0, table_h))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFrameHeight());
@@ -1131,7 +1146,9 @@ void App::drawBoardTree() {
             ImGui::TableSetupColumn(TR("Avg. Elo"));
             ImGui::TableSetupColumn(TR("Perf."));
             ImGui::TableSetupColumn(tree_ctg_ ? TR("Book") : TR("Last"));
-            ImGui::TableSetupColumn(lichess_players && lichess_.explorer_months ? TR("By month") : "");
+            ImGui::TableSetupColumn(filter_source                                 ? TR("By year")
+                                    : lichess_players && lichess_.explorer_months ? TR("By month")
+                                                                                  : "");
         }
         if (theory_col) ImGui::TableSetupColumn(TR("Theory"));
         ImGui::TableHeadersRow();
@@ -1245,6 +1262,7 @@ void App::drawBoardTree() {
             }
             ImGui::TableNextColumn();
             if (!row.months.empty()) drawTreeMonths(row.months);
+            if (!row.years.empty()) drawTreeYears(row);  // the list's tree (#172)
             if (theory_col) {
                 ImGui::TableNextColumn();
                 drawTreeTheoryCell(row.san);
@@ -1253,6 +1271,7 @@ void App::drawBoardTree() {
         ImGui::EndTable();
     }
     if (online) drawTreeGames();
+    if (filter_source) drawFilterTreeOrders();  // the move orders into the position (#172)
     // What the studies say here (#77): a note on a move under the mouse shows the move as the arrow.
     if (const auto on = drawTreeTheory(ImGui::GetContentRegionAvail().y - under_h)) hovered = on;
     if (star && path) {

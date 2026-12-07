@@ -999,6 +999,11 @@ bool App::applyChessFocusWord(const std::string& w) {
         db_list_     = true;
         if (w.size() > 15) std::snprintf(db_filter_.data(), db_filter_.size(), "%s", w.substr(15).c_str());
     });
+    words.on({"board-tree-list"}, [&] {  // the Tree tab on the list shown by the Databases page (#172)
+        toStudyBoard();
+        board_side_tab_      = 2;
+        tree_filter_request_ = true;
+    });
     words.on({"databases-search", "databases-search-position", "databases-search-character"}, [&] {
         // The first database's games with the search panel; its position searched.
         page_               = Page::Databases;

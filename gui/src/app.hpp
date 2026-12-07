@@ -2764,6 +2764,8 @@ class App {
     void boardCommentDone();
     void boardToast(std::string text);
     void drawBoardNagBar();
+    void drawBoardFindBar();  // above the moves: Ctrl+G's move number, Ctrl+F's search (#187)
+    void boardFindHits();
     void drawMoveField();  // the move being typed, played by Enter (the Chess space)
     // The Chess space's column beside the board (mockups M2 and M3, view_board_tree.cpp): its tabs (Alt+1 to Alt+4),
     // the opening tree of the databases and books, the reference games of the position.

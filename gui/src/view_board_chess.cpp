@@ -15,8 +15,10 @@
 
 #include <study/game_marks.hpp>
 #include <study/nags.hpp>
+#include <study/query.hpp>
 
 #include "app.hpp"
+#include "board_nav.hpp"
 #include "board_text.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
@@ -355,7 +357,137 @@ void App::boardEditKeys() {
     }
     for (const ImWchar c : io.InputQueueCharacters)
         if (study::nagSignChar(static_cast<char32_t>(c))) boardTypeNag(c);
+    // Through a long game (#187): ↓ into the variation of the next move (again: the next one), ↑ out of it; Ctrl+G a
+    // move by its number, Ctrl+F a move or a word. The Tree tab's chosen line keeps ↑ ↓.
+    const bool plain = !io.KeyCtrl && !io.KeyAlt && !io.KeyShift;
+    if (plain && !tree_chosen && ImGui::IsKeyPressed(ImGuiKey_DownArrow)) {
+        if (const auto into = enterVariation(b.tree, b.line, b.ply))
+            showBoardLine(into->first, into->second);
+        else
+            boardToast(TR("No variation replaces the next move"));
+    }
+    if (plain && !tree_chosen && ImGui::IsKeyPressed(ImGuiKey_UpArrow)) {
+        if (const auto out = leaveVariation(b.tree, b.line, b.ply)) showBoardLine(out->first, out->second);
+    }
+    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_G)) {
+        b.go_open    = true;
+        b.find_open  = false;
+        b.find_focus = true;
+        b.go_text.fill(0);
+        b.go_error.clear();
+    }
+    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_F)) {
+        b.find_open  = true;
+        b.go_open    = false;
+        b.find_focus = true;
+    }
     boardMoveKeys();
+}
+
+void App::boardFindHits() {
+    auto& b   = board_;
+    b.find_of = b.find_text.data();
+    b.find_hits.clear();
+    std::string query = b.find_of;
+    while (!query.empty() && query.back() == ' ') query.pop_back();
+    while (!query.empty() && query.front() == ' ') query.erase(0, 1);
+    if (query.empty()) return;
+    // A move as the notation writes it, in the language's letters or in English ones, its check sign aside; a word of
+    // the comments, case and accents aside.
+    const auto bare = [](std::string text) {
+        std::erase_if(text, [](char c) { return c == '+' || c == '#' || c == '!' || c == '?'; });
+        for (auto& c : text) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        return text;
+    };
+    const auto move_q = bare(query);
+    const auto word_q = study::foldText(query);
+    for (const auto& [line, ply] : treeOrder(b.tree)) {
+        const auto& moves = line < 0 ? b.tree.main.moves : b.tree.variations[static_cast<std::size_t>(line)].moves;
+        const int base    = line < 0 ? 0 : b.tree.variations[static_cast<std::size_t>(line)].from;
+        const auto& m     = moves[static_cast<std::size_t>(ply - base - 1)];
+        const bool move   = !m.san.empty() && (bare(m.san) == move_q || bare(localSan(m.san)) == move_q);
+        const bool word =
+            word_q.size() >= 2 &&
+            study::foldText(m.notes.before + " " + m.notes.after + " " + m.notes.assistant).find(word_q) !=
+                std::string::npos;
+        if (move || word) b.find_hits.emplace_back(line, ply);
+    }
+}
+
+void App::drawBoardFindBar() {
+    auto& b = board_;
+    if (!b.go_open && !b.find_open) return;
+    const bool focus = std::exchange(b.find_focus, false);
+    if (b.go_open) {
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(TR("Go to move"));
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(px(90));
+        if (focus) ImGui::SetKeyboardFocusHere();
+        const bool enter  = ImGui::InputTextWithHint("##go_move", "34…", b.go_text.data(), b.go_text.size(),
+                                                     ImGuiInputTextFlags_EnterReturnsTrue);
+        const bool escape = ImGui::IsItemActive() && ImGui::IsKeyPressed(ImGuiKey_Escape);
+        ImGui::SameLine();
+        if (!b.go_error.empty())
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", b.go_error.c_str());
+        else
+            ImGui::TextDisabled("%s", TR("34: White's move · 34… or 34b: Black's · in the line shown · Enter · Esc"));
+        if (enter) {
+            const auto asked = moveNumber(b.go_text.data());
+            const auto start = boardAt(b.game, b.chess960, 0);
+            const int ply    = asked ? plyOfMove(start.fullMoveNumber(), start.sideToMove() == chess::Color::BLACK,
+                                                 asked->first, asked->second)
+                                     : 0;
+            if (ply >= 1 && ply <= static_cast<int>(b.game.moves.size())) {
+                b.ply = ply;
+                b.preview.reset();
+                b.go_open = false;
+                b.go_error.clear();
+            } else {
+                b.go_error   = asked ? trf("No move {}{} in the line shown", asked->first, asked->second ? "…" : ".")
+                                     : std::string(TR("A move's number: 34, or 34… for Black's"));
+                b.find_focus = true;
+            }
+        }
+        if (escape) {
+            b.go_open = false;
+            b.go_error.clear();
+        }
+        return;
+    }
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(TR("Find in the game"));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(px(180));
+    if (focus) ImGui::SetKeyboardFocusHere();
+    const bool enter   = ImGui::InputTextWithHint("##find_game", TR("a move or a word"), b.find_text.data(),
+                                                  b.find_text.size(), ImGuiInputTextFlags_EnterReturnsTrue);
+    const bool active  = ImGui::IsItemActive() || enter;
+    const bool escape  = ImGui::IsItemActive() && ImGui::IsKeyPressed(ImGuiKey_Escape);
+    const bool changed = b.find_of != b.find_text.data();
+    if (changed) {
+        boardFindHits();
+        b.find_at = b.find_hits.empty() ? -1 : 0;
+    }
+    if (enter && !b.find_hits.empty()) {
+        const int n  = static_cast<int>(b.find_hits.size());
+        b.find_at    = ((ImGui::GetIO().KeyShift ? b.find_at - 1 : b.find_at + 1) % n + n) % n;
+        b.find_focus = true;  // Enter leaves the field: it is given the keys back for the next one
+    }
+    if ((changed || enter) && b.find_at >= 0) {
+        const auto [line, ply] = b.find_hits[static_cast<std::size_t>(b.find_at)];
+        showBoardLine(line, ply);
+    }
+    ImGui::SameLine();
+    if (b.find_of.empty())
+        ImGui::TextDisabled("%s", TR("a move (Qc2) or a word of the comments · Enter: the next · Shift+Enter: the "
+                                     "one before · Esc"));
+    else if (b.find_hits.empty())
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", TR("Not in this game"));
+    else
+        ImGui::TextUnformatted(trf("{} of {}", b.find_at + 1, b.find_hits.size()).c_str());
+    (void)active;
+    if (escape) b.find_open = false;
 }
 
 void App::boardMoveKeys() {
@@ -565,6 +697,7 @@ void App::drawBoardNagBar() {
     ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetColorU32(ImGuiCol_TextDisabled));
     ImGui::TextWrapped("%s", TR("Enter: a comment after the move · Shift+Enter: before it · ! and ?: the move's "
                                 "symbols, = + - ~: the position's (+=, +/-, +-…), the others from the bar or Ctrl+K · "
+                                "↓ ↑: into and out of the variations · Ctrl+G: a move by its number · Ctrl+F: find · "
                                 "Del: the moves from here · Alt+↑: the variation up · Ctrl+Z, Ctrl+Y · another move: "
                                 "a variation, with Shift it replaces the moves after, with Ctrl a choice · the right "
                                 "button on the board: arrows and squares (Shift red, Alt blue, both yellow)"));

@@ -1,6 +1,7 @@
 #include "game_tree.hpp"
 
 #include <algorithm>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -76,6 +77,51 @@ int branchPly(const GameTree& tree, int line, int ply) {
         line          = v.parent;
     }
     return ply;
+}
+
+std::vector<int> variationsAt(const GameTree& tree, int line, int ply) {
+    std::vector<int> out;
+    const int owner = ownerOf(tree, line, ply);
+    for (std::size_t v = 0; v < tree.variations.size(); ++v)
+        if (tree.variations[v].parent == owner && tree.variations[v].from == ply) out.push_back(static_cast<int>(v));
+    return out;
+}
+
+std::optional<std::pair<int, int>> enterVariation(const GameTree& tree, int line, int ply) {
+    // On a variation's first move: the next variation beside it.
+    if (line >= 0 && line < static_cast<int>(tree.variations.size())) {
+        const auto& v = tree.variations[static_cast<std::size_t>(line)];
+        if (ply == v.from + 1) {
+            const auto beside = variationsAt(tree, v.parent, v.from);
+            const auto it     = std::find(beside.begin(), beside.end(), line);
+            if (it != beside.end() && it + 1 != beside.end()) return std::pair{*(it + 1), ply};
+        }
+    }
+    const auto here = variationsAt(tree, line, ply);
+    if (here.empty()) return std::nullopt;
+    return std::pair{here.front(), ply + 1};
+}
+
+std::optional<std::pair<int, int>> leaveVariation(const GameTree& tree, int line, int ply) {
+    if (line < 0 || line >= static_cast<int>(tree.variations.size())) return std::nullopt;
+    const auto& v = tree.variations[static_cast<std::size_t>(line)];
+    return std::pair{v.parent, std::min(ply, v.from)};
+}
+
+std::vector<std::pair<int, int>> treeOrder(const GameTree& tree) {
+    std::vector<std::pair<int, int>> out;
+    const std::function<void(int)> walk = [&](int line) {
+        const auto& moves = line < 0 ? tree.main.moves : tree.variations[static_cast<std::size_t>(line)].moves;
+        const int base    = line < 0 ? 0 : tree.variations[static_cast<std::size_t>(line)].from;
+        for (int k = 0; k < static_cast<int>(moves.size()); ++k) {
+            const int ply = base + k + 1;
+            out.emplace_back(line, ply);
+            for (std::size_t v = 0; v < tree.variations.size(); ++v)
+                if (tree.variations[v].parent == line && tree.variations[v].from == ply - 1) walk(static_cast<int>(v));
+        }
+    };
+    walk(-1);
+    return out;
 }
 
 std::pair<int, int> playInTree(GameTree& tree, bool chess960, int line, int ply, chess::Move move) {

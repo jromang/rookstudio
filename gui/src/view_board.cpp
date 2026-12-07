@@ -1821,6 +1821,13 @@ void App::drawBoardColumn(float size) {
         drawBoard(atlas_, shown, size, decor);
         const auto hover = boardSquareAt(ImGui::GetMousePos(), top, size, decor);
         board_hover_     = line_board || !ImGui::IsItemHovered() ? std::nullopt : hover;  // Ctrl+K "This manoeuvre"
+        // The wheel through the moves, when asked (#187): taken from the page, which no longer scrolls under it.
+        if (chessBoard() && b.settings.wheel_moves && !line_board && ImGui::IsItemHovered()) {
+            ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelY);
+            if (const float wheel = ImGui::GetIO().MouseWheel; wheel != 0)
+                b.ply = stepPly(wheel < 0 ? NavStep::Next : NavStep::Previous, b.ply,
+                                static_cast<int>(b.game.moves.size()));
+        }
         const bool left  = ImGui::IsItemClicked(ImGuiMouseButton_Left),
                    right = ImGui::IsItemClicked(ImGuiMouseButton_Right);
         // The right button: a square's mark where it is released on the square it pressed, an arrow elsewhere.
@@ -2456,6 +2463,7 @@ void App::drawBoardMoves(float height) {
     const float chips =
         chessBoard() && b.game_tab == 0 && hasPlayerEvaluations(main) ? ImGui::GetFrameHeightWithSpacing() : 0.0f;
     if (chessBoard() && b.game_tab == 0) drawBoardNagBar();  // the move field is the column's, above its tabs
+    if (chessBoard() && b.game_tab == 0) drawBoardFindBar();
     ImGui::BeginChild("##board_moves", ImVec2(0, -(strip + chips)), ImGuiChildFlags_Borders);
     std::optional<ui::TopicRegion> moves_region(
         std::in_place, b.tree.variations.empty() ? guide::topics::BoardMoves : guide::topics::Variations);

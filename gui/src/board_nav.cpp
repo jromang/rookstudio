@@ -42,6 +42,27 @@ void FollowedPly::step(NavStep step, int total) noexcept {
     if (step != NavStep::None) show(stepPly(step, shown(total), total), total);
 }
 
+std::optional<std::pair<int, bool>> moveNumber(std::string_view text) {
+    while (!text.empty() && text.front() == ' ') text.remove_prefix(1);
+    while (!text.empty() && text.back() == ' ') text.remove_suffix(1);
+    int number    = 0;
+    std::size_t i = 0;
+    for (; i < text.size() && text[i] >= '0' && text[i] <= '9'; ++i) {
+        number = number * 10 + (text[i] - '0');
+        if (number > 100000) return std::nullopt;
+    }
+    if (i == 0 || number == 0) return std::nullopt;
+    const auto rest = text.substr(i);
+    if (rest.empty() || rest == "." || rest == "w" || rest == "W") return std::pair{number, false};
+    return std::pair{number, true};  // "…", "...", "b", "n", "s", "ч"...: Black's
+}
+
+int plyOfMove(int first, bool black_first, int number, bool black) noexcept {
+    // The plies before a move, counted from White's move of the line's first number.
+    const int offset = (number - first) * 2 + (black ? 1 : 0);
+    return offset - (black_first ? 1 : 0) + 1;
+}
+
 NavStep navKeys(bool& flip, bool flip_key) {
     const auto& io = ImGui::GetIO();
     if (io.WantTextInput || io.KeyCtrl || io.KeyAlt || io.KeySuper) return NavStep::None;

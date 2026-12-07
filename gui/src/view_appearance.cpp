@@ -253,6 +253,15 @@ void App::drawAppearanceSettings(float label) {
                                    "that show a game: Games, Live, the detached boards and the Board page. Without "
                                    "them, the keys do the same: the left and right arrows, Home, End, and F to flip."));
     }
+    // The wheel over the study Board's board (#187): a setting of the Chess space, the Engines space's unchanged.
+    if (chessBoard()) {
+        loadBoardSettings();
+        if (ImGui::Checkbox(TR("The mouse wheel over the board goes through the moves"), &board_.settings.wheel_moves))
+            saveBoardSettings();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", TR("Down: the next move, up: the move before, on the Board page. Unticked, the "
+                                       "wheel scrolls the page."));
+    }
     // The analysis's lines on the Board page as arrows, or not: some find them distracting.
     if (ImGui::Checkbox(TR("The analysis's arrows on the Board page"), &board_.settings.arrows)) saveBoardSettings();
     ImGui::SetItemTooltip("%s", TR("The first move of each line of the Board page's analysis drawn as an arrow on the "

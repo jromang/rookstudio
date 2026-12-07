@@ -4,6 +4,7 @@
 // move played into the tree, a variation removed or promoted. The Board page edits games with them, and a repertoire
 // (repertoire.hpp) is a game and its variations too.
 
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -42,6 +43,17 @@ int removeVariation(GameTree& tree, int line);
 // The variation becomes the line it branches from, whose moves after it become the variation: those branching from
 // either follow their moves. Returns that line.
 int promoteVariation(GameTree& tree, int line);
+
+// The variations that branch at position `ply` of `line` (#187): alternatives to the move after it, in their order.
+[[nodiscard]] std::vector<int> variationsAt(const GameTree& tree, int line, int ply);
+// Into a variation from position `ply` of `line` (↓): the first that replaces the next move, or from a variation's
+// first move the next of those beside it; its line and ply then. None where no variation branches.
+[[nodiscard]] std::optional<std::pair<int, int>> enterVariation(const GameTree& tree, int line, int ply);
+// Out of the variation (↑): the line it branches from, at the position it leaves it. None in the game itself.
+[[nodiscard]] std::optional<std::pair<int, int>> leaveVariation(const GameTree& tree, int line, int ply);
+// Every move of the tree as the notation writes it: the game's moves, each followed by the variations that replace it
+// (theirs in turn): each as its line and the position it leads to.
+[[nodiscard]] std::vector<std::pair<int, int>> treeOrder(const GameTree& tree);
 
 // The notes of the move that leads to position `ply` of `line`; none at the start.
 [[nodiscard]] MoveNotes* notesAt(GameTree& tree, int line, int ply);

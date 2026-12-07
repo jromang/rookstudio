@@ -92,3 +92,23 @@ TEST_CASE("board navigation: the start of a game, and a held position the game h
     nav.step(NavStep::None, 6);
     CHECK(nav.shown(6) == 6);
 }
+
+TEST_CASE("board navigation: a move asked for by its number, White's or Black's, and the position after it (#187)") {
+    CHECK(moveNumber("34") == std::pair{34, false});
+    CHECK(moveNumber(" 34. ") == std::pair{34, false});
+    CHECK(moveNumber("34…") == std::pair{34, true});
+    CHECK(moveNumber("34...") == std::pair{34, true});
+    CHECK(moveNumber("34b") == std::pair{34, true});
+    CHECK(moveNumber("34n") == std::pair{34, true});
+    CHECK_FALSE(moveNumber("").has_value());
+    CHECK_FALSE(moveNumber("b34").has_value());
+    CHECK_FALSE(moveNumber("0").has_value());
+    // From the start: 1.e4 is ply 1, 1...e5 ply 2, 34...Rd8 ply 68.
+    CHECK(plyOfMove(1, false, 1, false) == 1);
+    CHECK(plyOfMove(1, false, 1, true) == 2);
+    CHECK(plyOfMove(1, false, 34, true) == 68);
+    // A position with Black to move at its move 20: 20... is its first ply, 21. its second.
+    CHECK(plyOfMove(20, true, 20, true) == 1);
+    CHECK(plyOfMove(20, true, 21, false) == 2);
+    CHECK(plyOfMove(20, true, 20, false) <= 0);  // before it
+}

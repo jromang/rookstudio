@@ -202,6 +202,24 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     }
     add(TR("Put this game into the scratch database"), where(Page::Board), [this] { boardToScratch(); });
     add(TR("Mark this position critical · Alt+K"), where(Page::Board), [this] { boardToggleCritical(); });
+    // Through a long game (#187).
+    if (page_ == Page::Board && chessBoard()) {
+        add(TR("Go to a move… · Ctrl+G"), TR("Board"), [this] {
+            board_.go_open    = true;
+            board_.find_open  = false;
+            board_.find_focus = true;
+            board_.go_text.fill(0);
+        });
+        add(TR("Find in the game… · Ctrl+F"), TR("Board"), [this] {
+            board_.find_open  = true;
+            board_.go_open    = false;
+            board_.find_focus = true;
+        });
+        add(TR("Into the variation · ↓"), TR("Board"), [this] {
+            if (const auto into = enterVariation(board_.tree, board_.line, board_.ply))
+                showBoardLine(into->first, into->second);
+        });
+    }
     // Each symbol of the bar by its name, on the move shown (#182).
     if (page_ == Page::Board && chessBoard() && board_.ply > 0)
         for (const auto& symbol : barSymbols())

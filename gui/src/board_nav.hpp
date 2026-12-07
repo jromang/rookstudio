@@ -5,6 +5,8 @@
 // stepped back in it.
 
 #include <optional>
+#include <string_view>
+#include <utility>
 
 namespace fcg {
 
@@ -13,6 +15,13 @@ enum class NavStep { None, First, Previous, Next, Last };
 
 // The ply a step leads to from `ply`, within [0, total].
 [[nodiscard]] int stepPly(NavStep step, int ply, int total) noexcept;
+
+// A move asked for by its number (Ctrl+G, #187): "34" or "34." White's; "34…", "34...", "34b" or any letter after the
+// number Black's. None for a text that is not one.
+[[nodiscard]] std::optional<std::pair<int, bool>> moveNumber(std::string_view text);
+// The position after that move in a line whose first move is White's or Black's (`black_first`) move `first`: its ply,
+// counted from the line's start; 0 or less for a move before it.
+[[nodiscard]] int plyOfMove(int first, bool black_first, int number, bool black) noexcept;
 
 // A board that follows a game being played, unless the user stepped back in it: it then stays on the position chosen
 // while the game goes on, and follows the game again once brought back to its last move.

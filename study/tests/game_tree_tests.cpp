@@ -64,3 +64,30 @@ TEST_CASE("game tree: the moves played from a position, the game's first, then i
     // The initial position: the first move.
     CHECK(uci(movesFrom(tree, -1, 0)) == std::vector<std::string>{"e2e4"});
 }
+
+TEST_CASE("game tree: into the variations from the keyboard, out of them, and the notation's order (#187)") {
+    // 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6, with 3...Nf6 (3...Nf6 4.O-O) and 3...d6 from position 5, and 2.Nc3 from position 2.
+    GameTree tree;
+    tree.main.moves      = movesOf({"e2e4", "e7e5", "g1f3", "b8c6", "f1b5", "a7a6"});
+    const auto after_bb5 = std::string("r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3");
+    tree.variations.push_back({-1, 5, movesOf({"g8f6", "e1g1"}, after_bb5)});
+    tree.variations.push_back({-1, 5, movesOf({"d7d6"}, after_bb5)});
+    tree.variations.push_back(
+        {-1, 2, movesOf({"b1c3"}, "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2")});
+
+    CHECK(variationsAt(tree, -1, 5) == std::vector<int>{0, 1});
+    CHECK(variationsAt(tree, -1, 4).empty());
+    // ↓ after 3.Bb5: into 3...Nf6; ↓ again: 3...d6 beside it; ↓ on its first move: none after it, it stays.
+    CHECK(enterVariation(tree, -1, 5) == std::pair{0, 6});
+    CHECK(enterVariation(tree, 0, 6) == std::pair{1, 6});
+    CHECK_FALSE(enterVariation(tree, 1, 6).has_value());
+    CHECK_FALSE(enterVariation(tree, -1, 3).has_value());
+    // ↑ from 4.O-O of the variation: the game at 3.Bb5; from the game: none.
+    CHECK(leaveVariation(tree, 0, 7) == std::pair{-1, 5});
+    CHECK_FALSE(leaveVariation(tree, -1, 5).has_value());
+    // The notation's order: each move, then the variations that replace it.
+    const auto order = treeOrder(tree);
+    const std::vector<std::pair<int, int>> expected{{-1, 1}, {-1, 2}, {-1, 3}, {2, 3}, {-1, 4},
+                                                    {-1, 5}, {-1, 6}, {0, 6},  {0, 7}, {1, 6}};
+    CHECK(order == expected);
+}

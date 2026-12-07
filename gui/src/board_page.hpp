@@ -83,6 +83,7 @@ struct BoardSettings {
     int practical_level         = 1500;
     std::string practical_speed = "rapid";
     bool nag_more               = true;  // the bar's third group of symbols, the play's, unfolded (#182)
+    bool wheel_moves            = false;  // the mouse wheel over the board goes through the moves (#187)
 };
 // GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
 // destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
@@ -93,7 +94,8 @@ struct BoardSettings {
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_threads, side_engines, arrows,
                                                 review_ceiling_ms, game_first, game_second, first_clock, second_clock,
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
-                                                engine_tags, practical, practical_level, practical_speed, nag_more)
+                                                engine_tags, practical, practical_level, practical_speed, nag_more,
+                                                wheel_moves)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif
@@ -329,6 +331,15 @@ struct BoardPage {
     std::string nag_typed;             // the signs typed in a row on a move (! ?, = + - / ~)
     double nag_time     = 0;           // when the last of them was
     uint8_t nag_applied = 0;           // the symbol they made last, replaced by the next sign's in the same change
+    // Above the moves (#187): a move asked for by its number (Ctrl+G), a move or a word found in the game (Ctrl+F),
+    // its matches in the notation's order, the one shown.
+    bool go_open = false, find_open = false, find_focus = false;
+    std::array<char, 24> go_text{};
+    std::array<char, 96> find_text{};
+    std::string find_of;
+    std::vector<std::pair<int, int>> find_hits;
+    int find_at = -1;
+    std::string go_error;
     std::string toast;                 // a change said for a moment over the moves
     double toast_time = -100;
     // The move being typed (the Chess space): opened by its first letter, played by Enter, Escape closing it; the legal

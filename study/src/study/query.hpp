@@ -16,7 +16,22 @@
 
 namespace fcg::study {
 
-enum class SortBy : uint8_t { Number, White, Black, Event, Site, Round, Date, WhiteElo, BlackElo, Eco, Plies, Result };
+// Interest: striking.hpp's interestOf(), from the headers (#170).
+enum class SortBy : uint8_t {
+    Number,
+    White,
+    Black,
+    Event,
+    Site,
+    Round,
+    Date,
+    WhiteElo,
+    BlackElo,
+    Eco,
+    Plies,
+    Result,
+    Interest
+};
 
 struct Filter {
     std::string words;       // each word in a player's name, the event or the site

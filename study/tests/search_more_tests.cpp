@@ -82,6 +82,8 @@ TEST_CASE("filter: annotator, round, length, average rating and upsets") {
     f.upset = 301;
     CHECK(ids(f).empty());
     CHECK_FALSE(f.empty());
+    // Sorted by interest (#170): the upset between strong players first, the draw-less quiet one last.
+    CHECK(makeView(snap, {}, SortBy::Interest, true).ids == std::vector<GameId>{2, 0, 1});
 }
 
 TEST_CASE("search: words in the comments, comments, variations and a symbol") {

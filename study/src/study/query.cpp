@@ -1,6 +1,7 @@
 #include "query.hpp"
 
 #include "parallel.hpp"
+#include "striking.hpp"
 
 #include <algorithm>
 #include <map>
@@ -270,6 +271,9 @@ View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& fil
                         break;
                     case SortBy::Plies:
                         key = row.plies;
+                        break;
+                    case SortBy::Interest:
+                        key = static_cast<uint32_t>(interestOf(row));
                         break;
                     default:
                         key = static_cast<unsigned char>(row.result);

@@ -54,6 +54,9 @@ struct BoardText {
 [[nodiscard]] std::string localLine(const std::string& line);
 // The same with its variations, each in brackets after the move it replaces.
 [[nodiscard]] std::string gamePgn(const GameTree& tree, bool chess960);
+// A game's PGN with the parts `parts` taken out (a bit each, by CleanPart: #184), over the whole game; the PGN as it
+// was when it does not read, or when there was nothing to take out (`taken` false then).
+[[nodiscard]] std::string cleanedPgn(const std::string& pgn, unsigned parts, bool chess960, bool* taken = nullptr);
 // The same, `annotate` adding what it returns after each move of the game (its ply: the position after it).
 [[nodiscard]] std::string gamePgn(const GameTree& tree, bool chess960, const std::function<std::string(int)>& annotate);
 // The variations of a PGN game whose main line is `main` (as readPgnGame() read it): those it can play, each from

@@ -182,6 +182,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Delete the chosen games"), TR("Databases"), [this] { db_delete_asked_ = true; });
         add(TR("Mark the chosen games…"), TR("Databases"), [this] { db_mark_asked_ = true; });
         add(TR("Edit the headers of the chosen games…"), TR("Databases"), [this] { db_headers_asked_ = true; });
+        add(TR("Clean the chosen games… · N"), TR("Databases"), [this] { db_clean_asked_ = true; });
         add(TR("The database's players"), TR("Databases"), [this] {
             db_names_tab_   = 2;
             db_tournaments_ = false;
@@ -214,6 +215,10 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             board_.find_open  = true;
             board_.go_open    = false;
             board_.find_focus = true;
+        });
+        add(TR("Clean the game…"), TR("Board"), [this] {
+            board_.clean_open = true;
+            board_.game_tab   = 0;
         });
         add(TR("Into the variation · ↓"), TR("Board"), [this] {
             if (const auto into = enterVariation(board_.tree, board_.line, board_.ply))

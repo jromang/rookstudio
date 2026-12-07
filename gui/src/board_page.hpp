@@ -84,6 +84,7 @@ struct BoardSettings {
     std::string practical_speed = "rapid";
     bool nag_more               = true;  // the bar's third group of symbols, the play's, unfolded (#182)
     bool wheel_moves            = false;  // the mouse wheel over the board goes through the moves (#187)
+    unsigned clean_parts        = 0;      // what the last cleaning took out (a bit each, by CleanPart: #184)
 };
 // GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
 // destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
@@ -95,7 +96,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_t
                                                 review_ceiling_ms, game_first, game_second, first_clock, second_clock,
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed, nag_more,
-                                                wheel_moves)
+                                                wheel_moves, clean_parts)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif
@@ -340,6 +341,9 @@ struct BoardPage {
     std::vector<std::pair<int, int>> find_hits;
     int find_at = -1;
     std::string go_error;
+    // The cleaning's sheet in place of the moves (#184): over the whole game or after the move shown.
+    bool clean_open  = false;
+    bool clean_after = false;
     std::string toast;                 // a change said for a moment over the moves
     double toast_time = -100;
     // The move being typed (the Chess space): opened by its first letter, played by Enter, Escape closing it; the legal

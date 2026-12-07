@@ -12,6 +12,7 @@
 #include "analysis.hpp"
 #include "board_page.hpp"
 #include "board_text.hpp"
+#include "clean_labels.hpp"
 #include "engine_client.hpp"
 #include "mock_engines.hpp"
 #include "run.hpp"
@@ -463,4 +464,22 @@ TEST_CASE("board: the position editor's FEN, castling and en passant") {
     CHECK(e.castle[1]);
     CHECK(e.castle[2]);
     CHECK(e.castle[3]);
+}
+
+TEST_CASE("board: a game's PGN cleaned of the parts asked, its tags and the rest kept (#184)") {
+    const std::string pgn =
+        "[Event \"Club\"]\n[White \"A\"]\n[Black \"B\"]\n[Result \"*\"]\n\n"
+        "1. e4 { mine } e5 $1 { [%clk 0:59:00] } 2. Nf3 (2. Nc3 Nc6) Nc6 *\n";
+    bool taken         = false;
+    const auto cleaned = cleanedPgn(pgn, cleanBit(CleanPart::Variations) | cleanBit(CleanPart::Clocks), false, &taken);
+    CHECK(taken);
+    CHECK(cleaned.find("[Event \"Club\"]") != std::string::npos);
+    CHECK(cleaned.find("Nc3") == std::string::npos);
+    CHECK(cleaned.find("%clk") == std::string::npos);
+    CHECK(cleaned.find("mine") != std::string::npos);
+    CHECK(cleaned.find("e5!") != std::string::npos);  // the symbol kept
+    // Nothing of those parts: the PGN as it was.
+    const auto again = cleanedPgn(cleaned, cleanBit(CleanPart::Variations), false, &taken);
+    CHECK_FALSE(taken);
+    CHECK(again == cleaned);
 }

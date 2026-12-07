@@ -14,6 +14,7 @@
 #include <fmt/include/fmt/format.h>
 #include <imgui.h>
 
+#include <study/game_clean.hpp>
 #include <study/game_tree.hpp>
 #include <study/pgn_export.hpp>
 #include <study/pgn_reader.hpp>
@@ -779,7 +780,9 @@ void App::exportTo(const fs::path& chosen) {
         case ExportFormat::Pgn: {
             if (!e.snapshot) break;
             if (!e.all) {
-                done(writeFile(path, study::exportedPgn(*e.snapshot, e.chosen, st.write_names) + "\n"), path);
+                auto pgn = study::exportedPgn(*e.snapshot, e.chosen, st.write_names);
+                if (st.pgn_drop) pgn = cleanedPgn(pgn, st.pgn_drop, e.snapshot->game(e.chosen).chess960);
+                done(writeFile(path, pgn + "\n"), path);
                 break;
             }
             e.cancel = std::make_shared<std::atomic<bool>>(false);
@@ -787,13 +790,15 @@ void App::exportTo(const fs::path& chosen) {
             e.total  = std::make_shared<std::atomic<int>>(static_cast<int>(e.ids.size()));
             e.saving = path;
             e.job    = std::async(std::launch::async,
-                                  [snap = e.snapshot, ids = e.ids, names = st.write_names, path, cancel = e.cancel,
-                                   count = e.done]() -> std::string {
+                                  [snap = e.snapshot, ids = e.ids, names = st.write_names, drop = st.pgn_drop, path,
+                                   cancel = e.cancel, count = e.done]() -> std::string {
                                    std::ofstream out(path, std::ios::binary | std::ios::trunc);
                                    if (!out) return unwrittenSaid(path);
                                    for (const auto id : ids) {
                                        if (*cancel) return TR("Cancelled.");
-                                       out << study::exportedPgn(*snap, id, names) << "\n";
+                                       auto pgn = study::exportedPgn(*snap, id, names);
+                                       if (drop) pgn = cleanedPgn(pgn, drop, snap->game(id).chess960);
+                                       out << pgn << "\n";
                                        ++*count;
                                    }
                                    return out ? std::string() : unwrittenSaid(path);
@@ -1209,9 +1214,10 @@ void App::drawExportPreview(float width) {
         }
         case ExportFormat::Pgn: {
             if (!e.snapshot) break;
-            const auto of = fmt::format("{}|{}", e.chosen, st.write_names);
+            const auto of = fmt::format("{}|{}|{}", e.chosen, st.write_names, st.pgn_drop);
             if (of != e.text_of) {
-                const auto pgn = study::exportedPgn(*e.snapshot, e.chosen, st.write_names);
+                auto pgn = study::exportedPgn(*e.snapshot, e.chosen, st.write_names);
+                if (st.pgn_drop) pgn = cleanedPgn(pgn, st.pgn_drop, e.snapshot->game(e.chosen).chess960);
                 std::string lines;
                 int n = 0;
                 for (std::size_t at = 0; at < pgn.size() && n < 22; ++n) {
@@ -1529,6 +1535,24 @@ void App::drawExportOptions() {
             note(TR(
                 "Off, the games as they were read. On, White and Black as the table of names writes them, with their "
                 "FIDE ids and titles when it knows them."));
+            // What the PGN keeps (#184): the database unchanged.
+            ImGui::TextUnformatted(TR("What it keeps"));
+            {
+                const auto bit  = [](CleanPart p) { return 1U << static_cast<unsigned>(p); };
+                const auto kept = [&](const char* label, unsigned parts) {
+                    bool on = (st.pgn_drop & parts) == 0;
+                    if (ImGui::Checkbox(label, &on)) {
+                        st.pgn_drop = on ? st.pgn_drop & ~parts : st.pgn_drop | parts;
+                        keepExportSettings();
+                    }
+                };
+                kept(TR("The comments"), bit(CleanPart::Comments) | bit(CleanPart::Assistant));
+                kept(TR("The variations"), bit(CleanPart::Variations));
+                kept(TR("The symbols"), bit(CleanPart::Symbols));
+                kept(TR("The arrows and squares"), bit(CleanPart::Marks));
+                kept(TR("The evaluations and clock times"), bit(CleanPart::Evals) | bit(CleanPart::Clocks));
+                kept(TR("The training questions"), bit(CleanPart::Questions));
+            }
             progress();
             save(TR("Save…"));
             break;

@@ -35,6 +35,7 @@
 #include <study/edit_games.hpp>
 #include <study/fide_list.hpp>
 #include <study/game_checks.hpp>
+#include <study/game_clean.hpp>
 #include <study/game_report.hpp>
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
@@ -1010,6 +1011,21 @@ class App {
         std::vector<std::tuple<study::GameId, std::string, std::string, std::string>> preview;
     };
     std::optional<HeadersSheet> db_headers_;
+    // Games of a database cleaned (#184, mockup M19, board 2): the chosen ones, the filter's or the whole database's;
+    // what they hold counted in the background, the parts ticked taken out by startListEdit (Ctrl+Z).
+    struct CleanSheet {
+        std::filesystem::path folder;
+        std::vector<study::GameId> chosen, filter;
+        int scope         = 0;  // 0 the chosen games, 1 the filter, 2 the whole database
+        int counted_scope = -1;
+    };
+    std::optional<CleanSheet> db_clean_;
+    struct CleanCountState : study::JobProgress {};
+    Job<CleanCount, CleanCountState> db_clean_job_{jobs_};
+    std::optional<CleanCount> db_clean_count_;
+    void openCleanSheet(std::size_t index, std::vector<study::GameId> chosen);
+    bool drawCleanSheet(std::size_t index);  // true while it is shown
+    bool db_clean_asked_ = false;            // Ctrl+K asked it
     void openHeadersSheet(std::size_t index, std::vector<study::GameId> ids, std::string scope);
     bool drawHeadersSheet(std::size_t index);  // true while it is shown
     int db_copy_asked_    = 0;      // Ctrl+K asked the copy menu: 1 to copy, 2 to move
@@ -2765,6 +2781,7 @@ class App {
     void boardToast(std::string text);
     void drawBoardNagBar();
     void drawBoardFindBar();  // above the moves: Ctrl+G's move number, Ctrl+F's search (#187)
+    void drawBoardClean();    // the cleaning's sheet in place of the moves (#184)
     void boardFindHits();
     void drawMoveField();  // the move being typed, played by Enter (the Chess space)
     // The Chess space's column beside the board (mockups M2 and M3, view_board_tree.cpp): its tabs (Alt+1 to Alt+4),

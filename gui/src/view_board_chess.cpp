@@ -13,6 +13,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/game_clean.hpp>
 #include <study/game_marks.hpp>
 #include <study/nags.hpp>
 #include <study/query.hpp>
@@ -20,6 +21,7 @@
 #include "app.hpp"
 #include "board_nav.hpp"
 #include "board_text.hpp"
+#include "clean_labels.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "notation_view.hpp"
@@ -326,7 +328,8 @@ void App::boardEditKeys() {
     if (onlineGameKeys()) return;
     // Enter writes a comment, unless a move of the tree is chosen (Up, Down): it plays it then.
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
-    if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !linkCardTakesKeys() && keyboard::enterPressed())
+    if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !linkCardTakesKeys() &&
+        keyboard::enterPressed())
         boardComment(io.KeyShift);
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) boardUndo(false);
     if (chessBoard() && ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_C)) commentBoardMove();  // M5, board 3
@@ -488,6 +491,74 @@ void App::drawBoardFindBar() {
         ImGui::TextUnformatted(trf("{} of {}", b.find_at + 1, b.find_hits.size()).c_str());
     (void)active;
     if (escape) b.find_open = false;
+}
+
+void App::drawBoardClean() {
+    auto& b = board_;
+    loadBoardSettings();
+    auto& parts = b.settings.clean_parts;
+    ImGui::TextUnformatted(TR("Clean the game"));
+    ImGui::SameLine();
+    ImGui::TextDisabled("%s", TR("in place of the moves · Esc: back to them"));
+    // The scope: the whole game, or after the move shown.
+    if (b.ply <= 0) b.clean_after = false;
+    if (ImGui::RadioButton(TR("The whole game"), !b.clean_after)) b.clean_after = false;
+    ImGui::SameLine();
+    ImGui::BeginDisabled(b.ply <= 0);
+    const auto shown =
+        b.ply > 0 && b.ply <= static_cast<int>(b.game.moves.size())
+            ? fmt::format("{}{}{}", boardAt(b.game, b.chess960, b.ply - 1).fullMoveNumber(),
+                          b.game.moves[static_cast<std::size_t>(b.ply - 1)].mover == chess::Color::WHITE ? "." : "…",
+                          localSan(b.game.moves[static_cast<std::size_t>(b.ply - 1)].san))
+            : std::string();
+    if (ImGui::RadioButton(trf("After the move shown ({})", shown).c_str(), b.clean_after)) b.clean_after = true;
+    ImGui::EndDisabled();
+    const CleanScope scope = b.clean_after ? CleanScope{b.line, b.ply} : CleanScope{};
+    const auto count       = cleanCount(b.tree, scope);
+    if (ImGui::BeginTable("##clean_parts", 2, ImGuiTableFlags_SizingStretchSame)) {
+        for (std::size_t p = 0; p < CLEAN_PARTS; ++p) {
+            const auto part = static_cast<CleanPart>(p);
+            ImGui::TableNextColumn();
+            bool on = (parts & cleanBit(part)) != 0;
+            if (ImGui::Checkbox(fmt::format("{}##clean{}", cleanPartLabel(part), p).c_str(), &on)) {
+                parts = on ? parts | cleanBit(part) : parts & ~cleanBit(part);
+                saveBoardSettings();
+            }
+            ImGui::SameLine();
+            ImGui::TextDisabled("%d", count[part]);
+        }
+        ImGui::EndTable();
+    }
+    const auto going = cleanSummary(count, parts);
+    ImGui::PushTextWrapPos();
+    if (going.empty())
+        ImGui::TextUnformatted(TR("Nothing ticked here: nothing goes."));
+    else
+        ImGui::TextUnformatted(trf("Going: {}", going).c_str());
+    ImGui::TextDisabled("%s", TR("The game keeps its moves, its headers and its database; the assistant's comments "
+                                 "are written again in one gesture."));
+    ImGui::PopTextWrapPos();
+    ImGui::BeginDisabled(going.empty());
+    const bool go = ImGui::Button(fmt::format("{} · {}", TR("Clean"), TR("Enter")).c_str()) ||
+                    (!going.empty() && !ImGui::GetIO().WantTextInput && keyboard::enterPressed());
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(fmt::format("{} · {}", TR("Cancel"), TR("Esc")).c_str()) || ImGui::IsKeyPressed(ImGuiKey_Escape))
+        b.clean_open = false;
+    if (go) {
+        auto before      = boardSnapshot();
+        const int line   = cleanedLine(b.tree, parts, scope, b.line);
+        const int branch = line < 0 && b.line >= 0 ? branchPly(b.tree, b.line, b.ply) : b.ply;  // the line goes
+        cleanTree(b.tree, parts, scope);
+        boardChanged(std::move(before));
+        b.ply  = branch;
+        b.line = line;
+        b.game = lineOf(b.tree, b.line);
+        b.ply  = std::clamp(b.ply, 0, static_cast<int>(b.game.moves.size()));
+        b.selected.reset();
+        b.clean_open = false;
+        boardToast(trf("Cleaned: {} · Ctrl+Z brings them back", going));
+    }
 }
 
 void App::boardMoveKeys() {

@@ -396,6 +396,13 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
                                  trn("{} chosen", "{} chosen", targets.size(), ui::exactCount(targets.size())));
             ImGui::SameLine();
         }
+        if (!linked) {
+            if (ui::iconButton("db_clean", ui::Icon::Edit, TR("Clean… · N"))) openCleanSheet(index, targets);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", TR("Their comments, variations, symbols, arrows, evaluations or clock times "
+                                           "taken out, with a preview of what goes."));
+            ImGui::SameLine();
+        }
         if (ui::iconButton("db_copy", ui::Icon::Copy, TR("Copy or move… · C · D"))) copy_menu = true;
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", TR("To another database, a new one or the session's scratch database: C copies, "
@@ -428,8 +435,10 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
                              db_chosen_.empty()
                                  ? std::string(TR("the game at the cursor"))
                                  : trn("{} chosen", "{} chosen", targets.size(), ui::exactCount(targets.size())));
+        if (!linked && ImGui::IsKeyPressed(ImGuiKey_N, false)) openCleanSheet(index, targets);
         if (!db_chosen_.empty() && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) db_chosen_.clear();
     }
+    if (std::exchange(db_clean_asked_, false) && !linked) openCleanSheet(index, targets);
     if (db_copy_asked_ && !targets.empty()) {
         db_copy_moves_ = db_copy_asked_ == 2 && !linked;
         copy_menu      = true;

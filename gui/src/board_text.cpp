@@ -10,6 +10,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/game_clean.hpp>
 #include <study/pgn_reader.hpp>
 #include <study/pgn_writer.hpp>
 #include <tour/chess_text.hpp>
@@ -248,6 +249,18 @@ BoardText readBoardText(std::string_view text) {
 std::string gamePgn(const ReplayGame& game, bool chess960) { return gamePgn(GameTree{game, {}}, chess960); }
 
 std::string gamePgn(const GameTree& tree, bool chess960) { return gamePgn(tree, chess960, nullptr); }
+
+std::string cleanedPgn(const std::string& pgn, unsigned parts, bool chess960, bool* taken) {
+    if (taken) *taken = false;
+    auto read = study::readPgnGame(pgn);
+    if (!read.tree) return pgn;
+    const auto went = cleanTree(*read.tree, parts, {});
+    int any         = went.variation_moves;
+    for (const int n : went.of) any += n;
+    if (any == 0) return pgn;
+    if (taken) *taken = true;
+    return gamePgn(*read.tree, chess960);
+}
 
 std::string frenchSan(std::string san) {
     constexpr std::string_view english = "KQRBN", french = "RDTFC";

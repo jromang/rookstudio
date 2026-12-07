@@ -1248,6 +1248,7 @@ void App::drawGameList() {
         return;
     }
     if (drawHeadersSheet(index)) return;
+    if (drawCleanSheet(index)) return;  // #184
 
     // Where it is: Databases › Name · N games.
     const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup) &&

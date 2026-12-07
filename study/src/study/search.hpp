@@ -132,8 +132,35 @@ struct CharacterQuery {
     uint32_t ply        = 0;  // AtPly: that ply; Run: plies in a row
 };
 
+// A position like another (#169): the same endgame (the same men, the pawns at most `pawns_apart` squares apart in
+// all), or the same attack (the kings on opposite wings, `attacker`'s pawns gone up on the wing of the other king).
+// Its ply: the first such position.
+struct LikeQuery {
+    enum class Kind : uint8_t { Endgame, Attack };
+    Kind kind = Kind::Endgame;
+    std::array<uint8_t, 10> material{};  // Endgame: White then Black, pawns, knights, bishops, rooks, queens
+    std::array<uint64_t, 2> pawns{};     // Endgame: White's, Black's
+    int pawns_apart = 4;
+    int attacker    = WHITE_SIDE;  // Attack
+};
+
+// A game whose evaluations ([%eval]) follow a curve like another's (#169): ten points along the game, centipawns for
+// White (clamped to ±5 pawns), at most `apart` from those asked on average.
+struct CurveQuery {
+    std::array<int, 10> curve{};
+    int apart = 60;
+};
+
 using SearchQuery = std::variant<PositionQuery, MaterialQuery, PatternQuery, RelationQuery, ManoeuvreQuery,
-                                 StructureQuery, TextQuery, CharacterQuery>;
+                                 StructureQuery, TextQuery, CharacterQuery, LikeQuery, CurveQuery>;
+
+// The endgame and the attack of a position, as LikeQuery asks for them; none for an attack when its kings are not on
+// opposite wings or no side's pawns go up on the other king's wing.
+[[nodiscard]] LikeQuery endgameOf(const ScanBoard& board);
+[[nodiscard]] std::optional<LikeQuery> attackOf(const ScanBoard& board);
+[[nodiscard]] bool isLike(const ScanBoard& board, const LikeQuery& query) noexcept;
+// A game's evaluations as ten points, as CurveQuery has them; none with fewer than ten evaluations.
+[[nodiscard]] std::optional<std::array<int, 10>> curveOf(const std::vector<int>& evals_white);
 
 // Whether a position has the character asked, its moment aside (#168).
 [[nodiscard]] bool hasCharacter(const ScanBoard& board, const CharacterQuery& query) noexcept;

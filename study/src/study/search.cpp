@@ -892,6 +892,54 @@ std::optional<uint32_t> findCharacter(const Snapshot& snap, GameId id, const Cha
     return hit;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Games like another (#169)
+
+// The files of a king's wing: a to c, or f to h; -1 for the centre.
+int kingWing(uint64_t king) noexcept {
+    if (!king) return -1;
+    const int file = std::countr_zero(king) % 8;
+    return file <= 2 ? 0 : file >= 5 ? 1 : -1;
+}
+
+// `side`'s pawns gone up on `wing` (its fourth rank and beyond).
+int stormers(const ScanBoard& b, int side, int wing) noexcept {
+    const uint64_t files = wing == 0 ? 0x0707070707070707ULL : 0xE0E0E0E0E0E0E0E0ULL;
+    int n                = 0;
+    for (uint64_t p = b.pieces(side, PAWN) & files; p; p &= p - 1) {
+        const int rank = std::countr_zero(p) / 8;
+        if (side == WHITE_SIDE ? rank >= 3 : rank <= 4) ++n;
+    }
+    return n;
+}
+
+std::optional<uint32_t> findLike(const Snapshot& snap, GameId id, const LikeQuery& q) {
+    const auto m = snap.gameMoves(id);
+    ScanBoard board;
+    if (!startOf(snap, id, m.flags, board)) return std::nullopt;
+    std::optional<uint32_t> hit;
+    replay(m.codes, m.plies, m.plies, board, [&](uint32_t ply, const ScanBoard& b) {
+        if (!isLike(b, q)) return false;
+        hit = ply;
+        return true;
+    });
+    return hit;
+}
+
+std::optional<uint32_t> findCurve(const Snapshot& snap, GameId id, const CurveQuery& q) {
+    if (!(snap.gameMoves(id).flags & GAME_EVALS)) return std::nullopt;
+    const auto game = snap.game(id);
+    std::vector<int> evals;
+    for (const auto e : game.evals)
+        if (e != ImportedGame::NO_EVAL) evals.push_back(e);
+    const auto curve = curveOf(evals);
+    if (!curve) return std::nullopt;
+    int sum = 0;
+    for (std::size_t i = 0; i < 10; ++i) sum += std::abs((*curve)[i] - q.curve[i]);
+    if (sum / 10 > q.apart) return std::nullopt;
+    return 0u;
+}
+
 Found find(const Snapshot& snapshot, GameId id, const SearchQuery& query, bool use_signature, bool stats) {
     Found f;
     if (const auto* p = std::get_if<PositionQuery>(&query))
@@ -908,6 +956,10 @@ Found find(const Snapshot& snapshot, GameId id, const SearchQuery& query, bool u
         f.ply = findText(snapshot, id, *text);
     else if (const auto* character = std::get_if<CharacterQuery>(&query))
         f.ply = findCharacter(snapshot, id, *character);
+    else if (const auto* like = std::get_if<LikeQuery>(&query))
+        f.ply = findLike(snapshot, id, *like);
+    else if (const auto* curve = std::get_if<CurveQuery>(&query))
+        f.ply = findCurve(snapshot, id, *curve);
     else
         f = findStructure(snapshot, id, std::get<StructureQuery>(query), use_signature, stats);
     return f;
@@ -1074,6 +1126,55 @@ std::vector<SearchHit> searchAll(std::shared_ptr<const Snapshot> snapshot, const
     search.wait();
     if (const auto error = search.error()) std::rethrow_exception(error);
     return search.hits();
+}
+
+LikeQuery endgameOf(const ScanBoard& b) {
+    LikeQuery q;
+    q.kind = LikeQuery::Kind::Endgame;
+    for (int side = 0; side < 2; ++side) {
+        for (int kind = PAWN; kind <= QUEEN; ++kind)
+            q.material[static_cast<std::size_t>(side * 5 + kind)] =
+                static_cast<uint8_t>(std::popcount(b.pieces(side, kind)));
+        q.pawns[static_cast<std::size_t>(side)] = b.pieces(side, PAWN);
+    }
+    return q;
+}
+
+std::optional<LikeQuery> attackOf(const ScanBoard& b) {
+    const int white = kingWing(b.pieces(WHITE_SIDE, KING)), black = kingWing(b.pieces(BLACK_SIDE, KING));
+    if (white < 0 || black < 0 || white == black) return std::nullopt;
+    // The side whose pawns go up the more on the other king's wing.
+    const int w = stormers(b, WHITE_SIDE, black), k = stormers(b, BLACK_SIDE, white);
+    if (w == 0 && k == 0) return std::nullopt;
+    LikeQuery q;
+    q.kind     = LikeQuery::Kind::Attack;
+    q.attacker = w >= k ? WHITE_SIDE : BLACK_SIDE;
+    return q;
+}
+
+bool isLike(const ScanBoard& b, const LikeQuery& q) noexcept {
+    if (q.kind == LikeQuery::Kind::Attack) {
+        const int defender = 1 - q.attacker;
+        const int wing = kingWing(b.pieces(defender, KING)), own = kingWing(b.pieces(q.attacker, KING));
+        return wing >= 0 && own >= 0 && wing != own && stormers(b, q.attacker, wing) > 0;
+    }
+    for (int side = 0; side < 2; ++side)
+        for (int kind = PAWN; kind <= QUEEN; ++kind)
+            if (std::popcount(b.pieces(side, kind)) != q.material[static_cast<std::size_t>(side * 5 + kind)])
+                return false;
+    const int apart =
+        std::popcount(b.pieces(WHITE_SIDE, PAWN) ^ q.pawns[0]) + std::popcount(b.pieces(BLACK_SIDE, PAWN) ^ q.pawns[1]);
+    return apart <= q.pawns_apart;
+}
+
+std::optional<std::array<int, 10>> curveOf(const std::vector<int>& evals) {
+    if (evals.size() < 10) return std::nullopt;
+    std::array<int, 10> out{};
+    for (std::size_t i = 0; i < 10; ++i) {
+        const auto at = std::min(evals.size() - 1, (evals.size() - 1) * i / 9);
+        out[i]        = std::clamp(evals[at], -500, 500);
+    }
+    return out;
 }
 
 }  // namespace fcg::study

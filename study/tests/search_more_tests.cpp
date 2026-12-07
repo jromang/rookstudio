@@ -257,3 +257,35 @@ TEST_CASE("character: at a ply, at the end, held for plies in a row") {
     q.ply = 2;
     CHECK(searchGame(*snap, 0, q) == 2u);
 }
+
+TEST_CASE("like: the same endgame, the same attack, a like evaluation curve (#169)") {
+    // The endgame of the Board: a rook and three pawns each.
+    const auto rooks = fen("8/5pk1/6p1/3r3p/7P/6P1/1R3PK1/8 w - - 0 41");
+    const auto q     = endgameOf(rooks);
+    CHECK(isLike(rooks, q));
+    CHECK(isLike(fen("8/5pk1/6p1/2r4p/7P/6P1/R4PK1/8 w - - 0 50"), q));           // the rooks elsewhere
+    CHECK(isLike(fen("8/6k1/5pp1/3r3p/7P/6P1/1R3PK1/8 w - - 0 41"), q));          // a pawn one square on
+    CHECK_FALSE(isLike(fen("8/5pk1/6p1/3r3p/7P/6P1/1R3PK1/3B4 w - - 0 41"), q));  // a bishop more
+    CHECK_FALSE(isLike(fen("8/5pk1/6p1/3r3p/8/8/1R2PPK1/8 w - - 0 41"), q));      // the pawns far apart
+
+    // An attack: kings on opposite wings, White's g and h pawns gone up.
+    const auto storm = fen("2kr3r/ppp2ppp/2n5/8/6PP/2N5/PPP2P2/2KR3R w - - 0 15");
+    CHECK_FALSE(attackOf(storm));  // the kings: c1 and c8, the same wing
+    const auto opposite = fen("2kr3r/ppp2ppp/2n5/8/6PP/2N5/PPP2P2/R5K1 w - - 0 15");
+    const auto attack   = fen("r4rk1/ppp2ppp/2n5/8/6PP/2N5/PPP2P2/2KR3R w - - 0 15");
+    const auto a        = attackOf(attack);
+    REQUIRE(a);
+    CHECK(a->attacker == WHITE_SIDE);
+    CHECK(isLike(attack, *a));
+    CHECK_FALSE(isLike(opposite, *a));
+    CHECK_FALSE(attackOf(fen("r4rk1/ppp2ppp/2n5/8/8/2N5/PPP2PPP/2KR3R w - - 0 15")));  // no pawn gone up
+
+    // A curve: ten points along the evaluations; too few, none.
+    CHECK_FALSE(curveOf({0, 10, 20}));
+    std::vector<int> rising;
+    for (int i = 0; i < 40; ++i) rising.push_back(i * 20);
+    const auto curve = curveOf(rising);
+    REQUIRE(curve);
+    CHECK(curve->front() == 0);
+    CHECK(curve->back() == 500);  // clamped
+}

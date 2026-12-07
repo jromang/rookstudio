@@ -172,6 +172,9 @@ void setFonts(ImFont* text, ImFont* titles, ImFont* icons);
 void setGuideFonts(ImFont* italic, ImFont* mono);
 [[nodiscard]] ImFont* italicFont();
 [[nodiscard]] ImFont* monoFont();
+// A font with serifs found on the system for the Chess space's notation (#192); null when none was found.
+void setSerifFont(ImFont* serif);
+[[nodiscard]] ImFont* serifFont();
 
 // Chinese needs a system font: requestCjkFont() when Chinese text is to be shown, and it is merged in by
 // loadRequestedFonts(), called between frames.

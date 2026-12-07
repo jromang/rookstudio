@@ -2,7 +2,9 @@
 
 #include <algorithm>
 #include <array>
+#include <cfloat>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <string>
 #include <string_view>
@@ -129,12 +131,67 @@ namespace {
 float evalBarWidth(float size) { return std::max(6.0f, size * 0.03f); }
 constexpr float EVAL_BAR_GAP = 4.0f;
 
-// Where the squares start, right of the eval bar when it is shown.
-ImVec2 boardOrigin(ImVec2 top, float size, bool bar) {
-    return ImVec2(top.x + (bar ? evalBarSpace(size) : 0.0f), top.y);
+// Where the squares start, right of the eval bar when it is shown, and of the figures when they are outside.
+ImVec2 boardOrigin(ImVec2 top, float size, bool bar, bool outside = false) {
+    return ImVec2(top.x + (bar ? evalBarSpace(size) : 0.0f) + (outside ? coordinatesMargin(size) : 0.0f), top.y);
+}
+
+// A number from 0 to 1 for a square and a stroke, the same each frame: where its grain goes.
+float grainNoise(int square, int stroke) {
+    auto h = static_cast<std::uint32_t>(square * 2654435761u) ^ static_cast<std::uint32_t>(stroke * 40503u + 977u);
+    h ^= h >> 15;
+    h *= 2246822519u;
+    h ^= h >> 13;
+    return static_cast<float>(h & 0xFFFFu) / 65535.0f;
+}
+
+// The grain of a texture over one square (#192): wood's lines along the square, the way of the square's colour
+// changing from one to the next as the boards are glued; marble's veins across it.
+void drawGrain(ImDrawList* dl, ImVec2 p0, float sq, int square, bool light, appearance::Texture texture) {
+    using appearance::Texture;
+    if (texture == Texture::Flat) return;
+    const ImVec2 p1(p0.x + sq, p0.y + sq);
+    dl->PushClipRect(p0, p1, true);
+    if (texture == Texture::Marble) {
+        // Two veins, darker on the light squares and lighter on the dark.
+        for (int v = 0; v < 2; ++v) {
+            ImVec2 points[5];
+            const float start = grainNoise(square, v * 7);
+            for (int i = 0; i < 5; ++i) {
+                const float along = static_cast<float>(i) / 4.0f;
+                const float off   = (grainNoise(square, v * 7 + i + 1) - 0.5f) * 0.35f;
+                points[i] =
+                    ImVec2(p0.x + sq * along, p0.y + sq * std::clamp(start + (along - 0.5f) * 0.8f + off, -0.2f, 1.2f));
+            }
+            dl->AddPolyline(points, 5, light ? IM_COL32(90, 90, 96, 46) : IM_COL32(245, 245, 240, 52), 0,
+                            std::max(1.0f, sq * (v == 0 ? 0.025f : 0.012f)));
+        }
+    } else {
+        const bool along_x = (square / 8 + square % 8) % 2 == 0;
+        const int strokes  = 9;
+        const ImU32 ink =
+            texture == Texture::Walnut ? IM_COL32(40, 20, 8, light ? 34 : 52) : IM_COL32(110, 64, 24, light ? 30 : 44);
+        for (int i = 0; i < strokes; ++i) {
+            const float at   = (static_cast<float>(i) + grainNoise(square, i)) / static_cast<float>(strokes);
+            const float bend = (grainNoise(square, i + 31) - 0.5f) * sq * 0.12f;
+            const float w    = std::max(1.0f, sq * (0.006f + 0.02f * grainNoise(square, i + 61)));
+            if (along_x) {
+                const float y = p0.y + sq * at;
+                dl->AddBezierQuadratic(ImVec2(p0.x, y), ImVec2(p0.x + sq / 2, y + bend), ImVec2(p1.x, y - bend / 2),
+                                       ink, w, 8);
+            } else {
+                const float x = p0.x + sq * at;
+                dl->AddBezierQuadratic(ImVec2(x, p0.y), ImVec2(x + bend, p0.y + sq / 2), ImVec2(x - bend / 2, p1.y),
+                                       ink, w, 8);
+            }
+        }
+    }
+    dl->PopClipRect();
 }
 
 }  // namespace
+
+float coordinatesMargin(float size) { return std::floor(std::max(11.0f, size * 0.035f)); }
 
 float evalBarSpace(float size) { return evalBarWidth(size) + EVAL_BAR_GAP; }
 
@@ -151,7 +208,8 @@ void drawEvalBar(ImDrawList* dl, ImVec2 top, float size, float eval_white, bool 
 }
 
 std::optional<chess::Square> boardSquareAt(ImVec2 point, ImVec2 top, float size, const BoardDecor& decor) {
-    const ImVec2 origin = boardOrigin(top, size, decor.eval_white >= 0.0f);
+    const ImVec2 origin =
+        boardOrigin(top, size, decor.eval_white >= 0.0f, decor.coordinates && decor.coordinates_outside);
     const float sq      = size / 8.0f;
     const int col       = static_cast<int>(std::floor((point.x - origin.x) / sq));
     const int row       = static_cast<int>(std::floor((point.y - origin.y) / sq));
@@ -175,7 +233,8 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
     const ImVec2 top = ImGui::GetCursorScreenPos();
 
     const bool bar      = decor.eval_white >= 0.0f;
-    const ImVec2 origin = boardOrigin(top, size, bar);
+    const bool outside  = decor.coordinates && decor.coordinates_outside;
+    const ImVec2 origin = boardOrigin(top, size, bar, outside);
     const float sq      = size / 8.0f;
 
     if (bar) drawEvalBar(dl, top, size, decor.eval_white, decor.flipped);
@@ -202,6 +261,7 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
             const bool light = (file + rank) % 2 == 1;
 
             dl->AddRectFilled(p0, p1, light ? colours.light : colours.dark);
+            drawGrain(dl, p0, sq, square.index(), light, colours.texture);
             if ((from && *from == square) || (to && *to == square)) {
                 dl->AddRectFilled(p0, p1, colours.highlight);
                 if (decor.last_move_frame > 0) {
@@ -218,19 +278,36 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
                 dl->AddCircleFilled(ImVec2(p0.x + sq / 2, p0.y + sq / 2), sq * 0.48f, CHECK, 24);
             }
 
-            // Coordinates along the bottom and left edges, in the opposite square colour.
+            // Coordinates along the bottom and left edges, in the opposite square colour; or around the board, in
+            // the text's.
             const ImU32 coord = light ? colours.dark : colours.light;
-            if (row == 7 && decor.coordinates) {
+            if (outside) {
+                const ImU32 ink    = ImGui::GetColorU32(ImGuiCol_TextDisabled);
+                const float margin = coordinatesMargin(size);
+                const float fs     = std::min(font_size, margin * 0.95f);
+                if (row == 7) {
+                    const char label[2] = {static_cast<char>('a' + file), 0};
+                    const float w       = font->CalcTextSizeA(fs, FLT_MAX, 0.0f, label).x;
+                    dl->AddText(font, fs, ImVec2(p0.x + (sq - w) / 2, p1.y + (margin - fs) / 2), ink, label);
+                }
+                if (col == 0) {
+                    const char label[2] = {static_cast<char>('1' + rank), 0};
+                    const float w       = font->CalcTextSizeA(fs, FLT_MAX, 0.0f, label).x;
+                    dl->AddText(font, fs, ImVec2(p0.x - margin + (margin - w) / 2, p0.y + (sq - fs) / 2), ink, label);
+                }
+            } else if (row == 7 && decor.coordinates) {
                 const char label[2] = {static_cast<char>('a' + file), 0};
                 dl->AddText(font, font_size, ImVec2(p1.x - font_size * 0.6f, p1.y - font_size * 1.05f), coord, label);
             }
-            if (col == 0 && decor.coordinates) {
+            if (col == 0 && decor.coordinates && !outside) {
                 const char label[2] = {static_cast<char>('1' + rank), 0};
                 dl->AddText(font, font_size, ImVec2(p0.x + 2.0f, p0.y + 1.0f), coord, label);
             }
 
             const auto piece = pieces[static_cast<std::size_t>(square.index())];
-            if (piece != chess::Piece::NONE && atlas.ready() && !(decor.lifted && *decor.lifted == square)) {
+            const bool sliding = decor.slide && decor.slide->to == square;
+            if (piece != chess::Piece::NONE && atlas.ready() && !(decor.lifted && *decor.lifted == square) &&
+                !sliding) {
                 ImVec2 uv0, uv1;
                 atlas.uv(piece, uv0, uv1);
                 dl->AddImage(atlas.texture(sq * ImGui::GetIO().DisplayFramebufferScale.x), p0, p1, uv0, uv1);
@@ -243,6 +320,22 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
                 else
                     dl->AddCircleFilled(c, sq * 0.15f, TARGET, 24);
             }
+        }
+    }
+
+    // The piece sliding, over the others: eased in and out.
+    if (decor.slide && atlas.ready()) {
+        const auto piece = pieces[static_cast<std::size_t>(decor.slide->to.index())];
+        if (piece != chess::Piece::NONE) {
+            const float t  = std::clamp(decor.slide->t, 0.0f, 1.0f);
+            const float e  = t * t * (3.0f - 2.0f * t);
+            const ImVec2 a = squareCentre(decor.slide->from, origin, size, decor.flipped);
+            const ImVec2 b = squareCentre(decor.slide->to, origin, size, decor.flipped);
+            const ImVec2 c(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e);
+            ImVec2 uv0, uv1;
+            atlas.uv(piece, uv0, uv1);
+            dl->AddImage(atlas.texture(sq * ImGui::GetIO().DisplayFramebufferScale.x),
+                         ImVec2(c.x - sq / 2, c.y - sq / 2), ImVec2(c.x + sq / 2, c.y + sq / 2), uv0, uv1);
         }
     }
 
@@ -280,7 +373,8 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
         dl->AddRect(ImVec2(origin.x - 2, origin.y - 2), ImVec2(origin.x + size + 2, origin.y + size + 2), *decor.frame,
                     0, 0, 3.0f);
 
-    ImGui::Dummy(ImVec2(size + (bar ? evalBarSpace(size) : 0.0f), size));
+    const float margin = outside ? coordinatesMargin(size) : 0.0f;
+    ImGui::Dummy(ImVec2(size + (bar ? evalBarSpace(size) : 0.0f) + margin, size + margin));
 }
 
 ImU32 markColour(char colour, bool square) {

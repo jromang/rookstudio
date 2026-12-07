@@ -2755,6 +2755,26 @@ class App {
     // under the pointer; `right`, a right click. A press acts as a click (boardClick); a piece picked up and dragged
     // lands where it is released when it may go there, and else stays picked up; one pressed again without moving is
     // put down.
+    // The Chess space's coordinates on the board's decor (#192).
+    void chessBoardDisplay(BoardDecor& decor) const;
+    // Settings > Appearance, the Chess space's boards and notation (#192): whether a value changed.
+    bool drawChessDisplaySettings(appearance::Settings& s, float label);
+    // Settings > Appearance, the Chess space's sounds (#193): whether a value changed.
+    bool drawSoundTable(appearance::Settings& s, float label);
+    // The move between the position shown last frame and `board`, sliding (#192): on `decor` while it slides.
+    void boardSlide(const chess::Board& board, BoardDecor& decor);
+    // The sounds of a game (#193): where the Board page's game is heard (a game against an engine, on Lichess, a
+    // training session, the study); a move's, from the position after it; the clock running low and the end of a game
+    // without a move; the study Board's analysis swinging.
+    [[nodiscard]] appearance::SoundPlace boardSoundPlace() const;
+    void playGameSound(appearance::SoundPlace place, const chess::Board& after, bool capture);
+    void pollBoardSounds();
+    void evalSwingSound(const std::vector<AnalysisLine>& lines, uint64_t position);
+    std::string sounds_game_;
+    bool low_heard_          = false;
+    bool over_heard_         = false;
+    uint64_t swing_position_ = 0;
+    fastchess::Score swing_score_{};
     void boardPointer(const chess::Board& board, std::optional<chess::Square> press, std::optional<chess::Square> hover,
                       bool right);
     // The Board page as the Chess space has it (mockup M2): the notation written in place, the symbols typed, the

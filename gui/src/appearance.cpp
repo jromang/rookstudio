@@ -26,7 +26,38 @@ constexpr BoardPreset PRESETS[] = {
     {"blue", N_("Blue"), {IM_COL32(232, 238, 245, 255), IM_COL32(120, 150, 189, 255), IM_COL32(246, 212, 60, 130)}},
     {"green", N_("Green"), {IM_COL32(238, 238, 210, 255), IM_COL32(118, 150, 86, 255), IM_COL32(255, 255, 51, 120)}},
     {"grey", N_("Grey"), {IM_COL32(226, 226, 226, 255), IM_COL32(158, 158, 158, 255), IM_COL32(95, 160, 235, 110)}},
+    // The grains drawn over their colours (#192).
+    {"wood",
+     N_("Light wood"),
+     {IM_COL32(233, 201, 154, 255), IM_COL32(186, 135, 89, 255), IM_COL32(155, 199, 0, 105), Texture::Wood}},
+    {"walnut",
+     N_("Walnut"),
+     {IM_COL32(205, 160, 112, 255), IM_COL32(122, 77, 49, 255), IM_COL32(246, 212, 60, 120), Texture::Walnut}},
+    {"marble",
+     N_("Marble"),
+     {IM_COL32(236, 236, 232, 255), IM_COL32(158, 160, 158, 255), IM_COL32(95, 160, 235, 110), Texture::Marble}},
 };
+
+const char* textureId(Texture t) {
+    switch (t) {
+        case Texture::Wood:
+            return "wood";
+        case Texture::Walnut:
+            return "walnut";
+        case Texture::Marble:
+            return "marble";
+        case Texture::Flat:
+            break;
+    }
+    return "flat";
+}
+
+Texture textureOf(std::string_view id) {
+    if (id == "wood") return Texture::Wood;
+    if (id == "walnut") return Texture::Walnut;
+    if (id == "marble") return Texture::Marble;
+    return Texture::Flat;
+}
 
 // In the order of the sets embedded (CMakeLists.txt, FCG_PIECE_SETS); a test checks that they agree.
 constexpr PieceSetInfo SETS[] = {
@@ -58,7 +89,8 @@ nlohmann::json boardJson(const Board& b) {
     return {{"preset", b.preset},
             {"light", hexColour(b.custom.light)},
             {"dark", hexColour(b.custom.dark)},
-            {"highlight", hexColour(b.custom.highlight)}};
+            {"highlight", hexColour(b.custom.highlight)},
+            {"texture", textureId(b.custom.texture)}};
 }
 
 Board boardFrom(const nlohmann::json& j) {
@@ -71,6 +103,7 @@ Board boardFrom(const nlohmann::json& j) {
     colour("light", b.custom.light);
     colour("dark", b.custom.dark);
     colour("highlight", b.custom.highlight);
+    b.custom.texture = textureOf(value(j, "texture", std::string{}));
     return b;
 }
 
@@ -108,6 +141,19 @@ void to_json(nlohmann::json& j, const Settings& s) {
          {"sounds", s.sounds},
          {"volume", s.volume},
          {"figurines", s.figurines},
+         {"letters", s.letters},
+         {"sound_table", s.sound_table.on},
+         {"eval_swing_sound", s.eval_swing_sound},
+         {"coordinates", s.coordinates == Coordinates::None      ? "none"
+                         : s.coordinates == Coordinates::Outside ? "outside"
+                                                                 : "inside"},
+         {"animation_ms", s.animation_ms},
+         {"one_click", s.one_click},
+         {"auto_queen", s.auto_queen},
+         {"notation_font", s.notation_font == NotationFont::Serif  ? "serif"
+                           : s.notation_font == NotationFont::Mono ? "mono"
+                                                                   : "interface"},
+         {"notation_size", s.notation_size},
          {"engine_logos", s.engine_logos},
          {"board3d",
           {{"on", s.board3d.on},
@@ -128,6 +174,26 @@ void from_json(const nlohmann::json& j, Settings& s) {
     s.sounds       = value(j, "sounds", s.sounds);
     s.volume       = std::clamp(value(j, "volume", s.volume), 0, 100);
     s.figurines    = value(j, "figurines", s.figurines);
+    s.letters          = value(j, "letters", s.letters);
+    s.sound_table.on   = value(j, "sound_table", s.sound_table.on);
+    s.eval_swing_sound = value(j, "eval_swing_sound", s.eval_swing_sound);
+    {
+        const auto c    = value(j, "coordinates", std::string("inside"));
+        s.coordinates   = c == "none" ? Coordinates::None : c == "outside" ? Coordinates::Outside : Coordinates::Inside;
+        const auto f    = value(j, "notation_font", std::string("interface"));
+        s.notation_font = f == "serif"  ? NotationFont::Serif
+                          : f == "mono" ? NotationFont::Mono
+                                        : NotationFont::Interface;
+    }
+    // The four speeds offered, the nearest kept.
+    {
+        const int ms    = value(j, "animation_ms", s.animation_ms);
+        s.animation_ms  = ms <= 40 ? 0 : ms <= 120 ? 80 : ms <= 230 ? 160 : 300;
+        const int size  = value(j, "notation_size", s.notation_size);
+        s.notation_size = size <= 95 ? 90 : size <= 107 ? 100 : size <= 122 ? 115 : 130;
+    }
+    s.one_click    = value(j, "one_click", s.one_click);
+    s.auto_queen   = value(j, "auto_queen", s.auto_queen);
     s.engine_logos = value(j, "engine_logos", s.engine_logos);
     if (j.contains("board3d") && j["board3d"].is_object()) {
         const auto& b      = j["board3d"];

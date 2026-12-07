@@ -1,6 +1,7 @@
 #pragma once
 
-// The move sounds: a short knock for a move, a heavier double knock for a capture, two soft bell tones for what wants
+// The move sounds: a short knock for a move, a heavier double knock for a capture, a sharp one for a check, two ticks
+// for a clock running low, two soft falling notes for a game's end (#193), two soft rising bell tones for what wants
 // an answer (a challenge received on Lichess, #84), made here as samples (no sound file, so no license to track) and
 // played through SDL's audio. Off by default: SDL's audio is started only when they are switched on, and stopped when
 // they are switched off. Without a sound device, a line in the log says so and the program stays silent. One window:
@@ -10,7 +11,8 @@
 
 namespace fcg::sound {
 
-enum class Kind { Move, Capture, Notify };
+enum class Kind { Move, Capture, Notify, Check, LowClock, End };
+inline constexpr int KINDS = 6;
 
 inline constexpr int RATE = 44100;  // samples per second
 

@@ -28,6 +28,14 @@ inline constexpr const char* Report             = "reporting-a-problem";
 inline constexpr const char* Drawing            = "drawing-the-window";
 inline constexpr const char* Appearance         = "appearance";
 inline constexpr const char* Board3d            = "the-3d-board";
+// Batch 3 of #232 (mockup M20): the board and its display.
+inline constexpr const char* BoardDisplay       = "the-boards-display-and-input";
+inline constexpr const char* Sounds             = "sounds-in-your-games";
+inline constexpr const char* BoardLayout        = "the-board-pages-layout";
+inline constexpr const char* Overlays           = "overlays-what-attacks-and-defends";
+inline constexpr const char* FreeBoard          = "a-free-board-chess960-mirror-and-colours";
+inline constexpr const char* Replay             = "replaying-a-game-by-itself";
+inline constexpr const char* YourKeys           = "your-keys-and-settings-back-to-their-defaults";
 inline constexpr const char* Shortcuts          = "keyboard-shortcuts";
 inline constexpr const char* Home               = "the-home-page";  // a view's Home page
 inline constexpr const char* TournamentsPage    = "the-tournaments-page";

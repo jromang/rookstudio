@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 
+#include "i18n.hpp"
 #include "pgn_store.hpp"
 
 namespace fcg {
@@ -51,6 +52,9 @@ struct BoardText {
 // A SAN as the interface writes it: in the piece letters of its language (piece_letters.hpp, #66: "Cf3" and "e8=D" in
 // French, "Sf3" in German, "Кf3" in Russian); a line of them, its numbers kept.
 [[nodiscard]] std::string localSan(std::string san);
+// The language whose piece letters the notation is written in (#192): the one chosen in the settings, else the
+// interface's.
+[[nodiscard]] i18n::Language notationLanguage();
 [[nodiscard]] std::string localLine(const std::string& line);
 // The same with its variations, each in brackets after the move it replaces.
 [[nodiscard]] std::string gamePgn(const GameTree& tree, bool chess960);

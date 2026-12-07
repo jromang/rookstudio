@@ -21,10 +21,14 @@
 
 namespace fcg::appearance {
 
+// A grain drawn by the program over the squares' colours (#192): no picture, so no licence to track.
+enum class Texture { Flat, Wood, Walnut, Marble };
+
 struct BoardColours {
     ImU32 light     = IM_COL32(222, 227, 230, 255);
     ImU32 dark      = IM_COL32(140, 162, 173, 255);
     ImU32 highlight = IM_COL32(155, 199, 0, 105);  // over the two squares of the last move, with its transparency
+    Texture texture = Texture::Flat;
 
     bool operator==(const BoardColours&) const = default;
 };
@@ -79,14 +83,53 @@ struct Board3d {
     bool operator==(const Board3d&) const = default;
 };
 
+// Where a board's letters and figures go (#192): none, in the squares of the edges (as before), or around the board.
+enum class Coordinates { None, Inside, Outside };
+
+// The fonts the Chess space's notation can be written in (#192): the interface's, one with serifs, one of fixed width.
+enum class NotationFont { Interface, Serif, Mono };
+
+// The sounds of a game (#193), and the places they are heard: a table of booleans, kind by place.
+enum class SoundKind { Move, Capture, Check, LowClock, End };
+enum class SoundPlace { Live, Study, Engine, Lichess, Training };
+inline constexpr int SOUND_KINDS  = 5;
+inline constexpr int SOUND_PLACES = 5;
+struct SoundTable {
+    // Each place's kinds, a bit each (1 << SoundKind). By default every kind everywhere but on the study Board, and
+    // the clock nowhere it does not run (Live's games have their own clocks, which the program does not watch).
+    std::array<unsigned, SOUND_PLACES> on = {0b10111u, 0u, 0b11111u, 0b11111u, 0b10111u};
+
+    [[nodiscard]] bool has(SoundKind kind, SoundPlace place) const {
+        return (on[static_cast<std::size_t>(place)] >> static_cast<unsigned>(kind)) & 1u;
+    }
+    void set(SoundKind kind, SoundPlace place, bool value) {
+        auto& bits = on[static_cast<std::size_t>(place)];
+        bits       = value ? bits | (1u << static_cast<unsigned>(kind)) : bits & ~(1u << static_cast<unsigned>(kind));
+    }
+    bool operator==(const SoundTable&) const = default;
+};
+
 struct Settings {
     Board light_board;                // with the light theme
     Board dark_board;                 // with the dark theme
     std::string pieces = "cburnett";  // a built-in set's id, or FOLDER
     std::string piece_folder;         // with FOLDER: 12 SVG files named wK.svg ... bP.svg
-    bool sounds = false;              // a sound for each move of the game followed
+    bool sounds = false;              // the sounds of the games, where `sound_table` has them
     int volume  = 70;                 // percent
+    SoundTable sound_table;           // which sound where (#193)
+    bool eval_swing_sound = false;    // the study Board's analysis swinging by a pawn or more, or finding a mate
     bool figurines = true;               // the pieces of the set in the notation, instead of letters
+    // The letters of the notation without figurines (#192): those of the interface's language (empty), or of another
+    // language, by its id ("en", "de"...): a book read in another language.
+    std::string letters;
+    // The Chess space's boards and notation (#192); the Engines space's boards keep their coordinates in the squares,
+    // without animation, and their input.
+    Coordinates coordinates    = Coordinates::Inside;
+    int animation_ms           = 160;    // a move slides this long: 0, 80, 160 or 300
+    bool one_click             = false;  // a piece with one move, or a square one piece reaches, played on one click
+    bool auto_queen            = false;  // a pawn reaching the end becomes a queen; Alt held offers the others
+    NotationFont notation_font = NotationFont::Interface;
+    int notation_size          = 100;                // percent of the interface's size: 90, 100, 115 or 130
     bool engine_logos = false;              // each engine's logo beside its name in Live and on the big screen
     Board3d board3d;
 

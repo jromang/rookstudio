@@ -20,7 +20,7 @@ namespace {
 SDL_AudioStream* g_stream = nullptr;
 bool g_tried              = false;  // the device was asked for since sounds were switched on
 int g_volume              = 70;
-std::array<std::vector<float>, 3> g_sounds;  // by Kind, made once
+std::array<std::vector<float>, KINDS> g_sounds;  // by Kind, made once
 
 // A wooden piece put down: a click of noise for the contact, a short ring for the wood, a low thump for the board.
 void knock(std::vector<float>& out, int rate, double at, double ring_hz, double thump_hz, double gain, uint32_t& seed) {
@@ -51,14 +51,28 @@ void bell(std::vector<float>& out, int rate, double at, double hz, double gain) 
 }  // namespace
 
 std::vector<float> synthesize(Kind kind, int rate) {
-    const bool capture = kind == Kind::Capture;
-    const double length = kind == Kind::Notify ? 0.6 : capture ? 0.17 : 0.1;
+    const bool capture  = kind == Kind::Capture;
+    const double length = kind == Kind::Notify || kind == Kind::End ? 0.6
+                          : kind == Kind::LowClock                  ? 0.3
+                          : capture                                 ? 0.17
+                                                                    : 0.1;
     std::vector<float> out(static_cast<std::size_t>(rate * length), 0.0f);
     uint32_t seed = 0x2545F491u;
     if (kind == Kind::Notify) {
         // Two tones a fourth apart, rising: something waits for an answer.
         bell(out, rate, 0.0, 880.0, 1.0);
         bell(out, rate, 0.16, 1174.7, 0.9);
+    } else if (kind == Kind::End) {
+        // Two tones a fourth apart, falling: it is over.
+        bell(out, rate, 0.0, 784.0, 1.0);
+        bell(out, rate, 0.18, 587.3, 0.9);
+    } else if (kind == Kind::LowClock) {
+        // Two dry ticks: time is short.
+        knock(out, rate, 0.0, 2600.0, 900.0, 0.8, seed);
+        knock(out, rate, 0.15, 2600.0, 900.0, 0.8, seed);
+    } else if (kind == Kind::Check) {
+        // A sharper, higher knock.
+        knock(out, rate, 0.0, 1650.0, 260.0, 1.0, seed);
     } else if (capture) {
         // Heavier and lower, then the piece taken knocked aside.
         knock(out, rate, 0.0, 780.0, 130.0, 1.0, seed);
@@ -99,11 +113,8 @@ void configure(bool on, int volume) {
         return;
     }
     SDL_ResumeAudioStreamDevice(g_stream);
-    if (g_sounds[0].empty()) {
-        g_sounds[0] = synthesize(Kind::Move);
-        g_sounds[1] = synthesize(Kind::Capture);
-        g_sounds[2] = synthesize(Kind::Notify);
-    }
+    if (g_sounds[0].empty())
+        for (int k = 0; k < KINDS; ++k) g_sounds[static_cast<std::size_t>(k)] = synthesize(static_cast<Kind>(k));
 }
 
 bool ready() { return g_stream != nullptr; }
@@ -112,7 +123,7 @@ void play(Kind kind) {
     if (!g_stream || g_volume == 0) return;
     // The loudness heard grows about as the square of the amplitude.
     const float gain = static_cast<float>(g_volume * g_volume) / 10000.0f;
-    auto samples     = g_sounds[kind == Kind::Notify ? 2 : kind == Kind::Capture ? 1 : 0];
+    auto samples     = g_sounds[static_cast<std::size_t>(kind)];
     for (auto& v : samples) v *= gain;
     SDL_ClearAudioStream(g_stream);
     SDL_PutAudioStreamData(g_stream, samples.data(), static_cast<int>(samples.size() * sizeof(float)));

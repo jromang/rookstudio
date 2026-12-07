@@ -234,6 +234,67 @@ TEST_CASE("sound: the move and capture sounds, made the same each time, without 
     sound::play(sound::Kind::Move);
 }
 
+TEST_CASE("sound: a check, a clock running low and a game's end, each its own (#193)") {
+    const auto move  = sound::synthesize(sound::Kind::Move);
+    const auto check = sound::synthesize(sound::Kind::Check);
+    const auto low   = sound::synthesize(sound::Kind::LowClock);
+    const auto end   = sound::synthesize(sound::Kind::End);
+    CHECK(check != move);
+    CHECK(low.size() > move.size());
+    CHECK(end != sound::synthesize(sound::Kind::Notify));
+    for (const auto* samples : {&check, &low, &end}) {
+        float peak = 0.0f;
+        for (const float v : *samples) peak = std::max(peak, std::abs(v));
+        CHECK(peak == doctest::Approx(0.9f).epsilon(0.001));
+        CHECK(std::abs(samples->back()) < 0.01f);
+    }
+}
+
+TEST_CASE("appearance: the Chess space's display, input and sounds read back from settings.json (#192, #193)") {
+    appearance::Settings s;
+    // The defaults: the coordinates in the squares as before, no sound on the study Board, the clock where it runs.
+    CHECK(s.coordinates == appearance::Coordinates::Inside);
+    CHECK(s.animation_ms == 160);
+    CHECK_FALSE(s.one_click);
+    CHECK_FALSE(s.auto_queen);
+    CHECK_FALSE(s.sound_table.has(appearance::SoundKind::Move, appearance::SoundPlace::Study));
+    CHECK(s.sound_table.has(appearance::SoundKind::LowClock, appearance::SoundPlace::Lichess));
+    CHECK_FALSE(s.sound_table.has(appearance::SoundKind::LowClock, appearance::SoundPlace::Live));
+
+    s.coordinates   = appearance::Coordinates::Outside;
+    s.animation_ms  = 300;
+    s.one_click     = true;
+    s.auto_queen    = true;
+    s.notation_font = appearance::NotationFont::Serif;
+    s.notation_size = 130;
+    s.figurines     = false;
+    s.letters       = "de";
+    s.sound_table.set(appearance::SoundKind::Capture, appearance::SoundPlace::Study, true);
+    s.sound_table.set(appearance::SoundKind::Move, appearance::SoundPlace::Engine, false);
+    s.eval_swing_sound          = true;
+    s.light_board.preset        = "marble";
+    s.light_board.custom        = appearance::boardPreset("marble")->colours;
+    s.dark_board.preset         = appearance::CUSTOM;
+    s.dark_board.custom.texture = appearance::Texture::Walnut;
+    nlohmann::json j            = s;
+    CHECK(j["coordinates"] == "outside");
+    CHECK(j["board_dark"]["texture"] == "walnut");
+    appearance::Settings back = j.get<appearance::Settings>();
+    CHECK(back == s);
+    CHECK(appearance::colours(back.light_board).texture == appearance::Texture::Marble);
+
+    // Values of another kind keep their defaults; speeds and sizes between the four offered become the nearest.
+    j["coordinates"]   = 12;
+    j["animation_ms"]  = 100;
+    j["notation_size"] = 120;
+    j["sound_table"]   = "loud";
+    back               = j.get<appearance::Settings>();
+    CHECK(back.coordinates == appearance::Coordinates::Inside);
+    CHECK(back.animation_ms == 80);
+    CHECK(back.notation_size == 115);
+    CHECK(back.sound_table == appearance::SoundTable{});
+}
+
 TEST_CASE("logos: pictures decoded and shrunk, their proportions kept; others refused with a reason") {
     std::string error;
     const auto png = logos::png(picture(400, 200));

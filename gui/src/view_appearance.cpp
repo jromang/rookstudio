@@ -15,6 +15,7 @@
 #include "console.hpp"
 #include "engine_logos.hpp"
 #include "i18n.hpp"
+#include "piece_letters.hpp"
 #include "renderer.hpp"
 #include "sound.hpp"
 #include "ui.hpp"
@@ -78,12 +79,171 @@ void App::drawBoardPreview(ui::Theme theme, float size) {
     decor.last_move  = chess::Move::make<chess::Move::NORMAL>(chess::Square(chess::File(0), chess::Rank(6)),
                                                               chess::Square(chess::File(0), chess::Rank(5)));
     decor.colours    = appearance::boardColours(theme);
+    if (chessBoard()) chessBoardDisplay(decor);  // its coordinates (#192)
     // The 3D board when it is on: its light, varnish and exposure seen as they are changed.
     if (appearance::current().board3d.on && board3d_.available()) {
         (void)board3d_.draw(previewBoard(), size, decor);
         return;
     }
     drawBoard(atlas_, previewBoard(), size, decor);
+}
+
+bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
+    bool changed = false;
+    // One choice among a few, as radio buttons side by side.
+    const auto choices = [&](const char* id, auto& value,
+                             std::initializer_list<std::pair<std::decay_t<decltype(value)>, const char*>> items) {
+        ImGui::PushID(id);
+        bool first = true;
+        for (const auto& [v, name] : items) {
+            if (!first) ImGui::SameLine();
+            first = false;
+            if (ImGui::RadioButton(name, value == v) && value != v) {
+                value   = v;
+                changed = true;
+            }
+        }
+        ImGui::PopID();
+    };
+
+    ImGui::Spacing();
+    ui::label(TR("Coordinates"), label);
+    choices("coordinates", s.coordinates,
+            {{appearance::Coordinates::None, TR("None")},
+             {appearance::Coordinates::Inside, TR("In the squares")},
+             {appearance::Coordinates::Outside, TR("Around the board")}});
+    ui::topic(guide::topics::BoardDisplay);
+
+    ImGui::Spacing();
+    ui::label(TR("Moves"), label);
+    choices("animation", s.animation_ms,
+            {{0, TR("Not animated")}, {80, TR("Fast")}, {160, TR("Normal")}, {300, TR("Slow")}});
+    ImGui::SetItemTooltip("%s", TR("A piece slides to its square: the moves played, those gone through, the "
+                                   "opponent's."));
+
+    ImGui::Spacing();
+    ui::label(TR("Input"), label);
+    ImGui::BeginGroup();
+    changed |= ImGui::Checkbox(TR("One click is enough"), &s.one_click);
+    ImGui::SetItemTooltip("%s", TR("A piece that has a single legal move plays it on a click; a square that a single "
+                                   "piece can reach receives it on a click."));
+    changed |= ImGui::Checkbox(TR("Always promote to a queen"), &s.auto_queen);
+    ImGui::SetItemTooltip("%s", TR("A pawn reaching the last rank becomes a queen. Hold Alt as it lands to choose "
+                                   "another piece."));
+    ImGui::EndGroup();
+
+    ImGui::Spacing();
+    ui::label(TR("Notation"), label);
+    ImGui::BeginGroup();
+    choices("font", s.notation_font,
+            {{appearance::NotationFont::Interface, TR("The interface's font")},
+             {appearance::NotationFont::Serif, TR("With serifs")},
+             {appearance::NotationFont::Mono, TR("Fixed width")}});
+    if (s.notation_font == appearance::NotationFont::Serif && !ui::serifFont()) {
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("(no such font on this system: the interface's is used)"));
+    }
+    choices("size", s.notation_size, {{90, "90 %"}, {100, "100 %"}, {115, "115 %"}, {130, "130 %"}});
+    // The pieces: the set's figurines, or the letters of a language.
+    std::string current = s.figurines ? TR("Figurines") : TR("The interface's letters");
+    if (!s.figurines && !s.letters.empty())
+        for (const auto& l : i18n::languages())
+            if (s.letters == l.code) current = l.name;
+    ImGui::SetNextItemWidth(px(220));
+    if (ImGui::BeginCombo(TR("Pieces##notation_letters"), current.c_str())) {
+        if (ImGui::Selectable(TR("Figurines"), s.figurines)) {
+            s.figurines = true;
+            changed     = true;
+        }
+        if (ImGui::Selectable(TR("The interface's letters"), !s.figurines && s.letters.empty())) {
+            s.figurines = false;
+            s.letters.clear();
+            changed = true;
+        }
+        for (const auto& l : i18n::languages()) {
+            if (l.language == i18n::Language::Chinese) continue;  // no letters of its own in use
+            const auto& letters = pieceLetters(l.language);
+            const auto row      = fmt::format("{} ({} {} {} {} {})##{}", l.name, letters[0], letters[1], letters[2],
+                                              letters[3], letters[4], l.code);
+            if (ImGui::Selectable(row.c_str(), !s.figurines && s.letters == l.code)) {
+                s.figurines = false;
+                s.letters   = l.code;
+                changed     = true;
+            }
+        }
+        ImGui::EndCombo();
+    }
+    ImGui::SetItemTooltip("%s", TR("The pieces in the moves of the notation and of the analysis: the figurines of the "
+                                   "set chosen above, or letters, those of another language than the interface's to "
+                                   "read a book written in it. The PGN keeps the English letters."));
+    ImGui::EndGroup();
+    return changed;
+}
+
+bool App::drawSoundTable(appearance::Settings& s, float label) {
+    using appearance::SoundKind;
+    using appearance::SoundPlace;
+    bool changed = false;
+    ImGui::Spacing();
+    ui::label(TR("Sounds"), label);
+    ImGui::BeginGroup();
+    changed |= ImGui::Checkbox(TR("Sounds in your games"), &s.sounds);
+    ImGui::SetItemTooltip("%s", TR("Made by the program, without a sound file: a knock for a move, a heavier one for a "
+                                   "capture, a sharp one for a check, two ticks when your clock runs low, two soft "
+                                   "notes at the end of a game. Where each is heard is chosen below."));
+    ui::topic(guide::topics::Sounds);
+    if (s.sounds) {
+        ImGui::SameLine(0, px(16));
+        ImGui::SetNextItemWidth(px(150));
+        changed |= ImGui::SliderInt("##volume", &s.volume, 0, 100, TR("Volume %d %%"));
+        if (!sound::ready() && appearance::current().sounds && !options_.scripted) {
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                               TR("No sound device could be opened: the log says why."));
+        }
+        const char* places[] = {TR("Live, big screen"), TR("Study Board"), TR("Against an engine"), TR("On Lichess"),
+                                TR("Training")};
+        const char* kinds[]  = {TR("A move"), TR("A capture"), TR("A check"), TR("The clock running low"),
+                                TR("The end of the game")};
+        const sound::Kind heard[] = {sound::Kind::Move, sound::Kind::Capture, sound::Kind::Check, sound::Kind::LowClock,
+                                     sound::Kind::End};
+        constexpr auto flags      = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg;
+        if (ImGui::BeginTable("##sound_table", 1 + appearance::SOUND_PLACES, flags)) {
+            ImGui::TableSetupColumn("##kind");
+            for (const char* p : places) ImGui::TableSetupColumn(p);
+            ImGui::TableHeadersRow();
+            for (int k = 0; k < appearance::SOUND_KINDS; ++k) {
+                ImGui::PushID(k);
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::AlignTextToFramePadding();
+                ImGui::TextUnformatted(kinds[k]);
+                ImGui::SameLine();
+                ImGui::BeginDisabled(!sound::ready());
+                if (ImGui::SmallButton(TR("Try"))) sound::play(heard[k]);
+                ImGui::EndDisabled();
+                for (int p = 0; p < appearance::SOUND_PLACES; ++p) {
+                    ImGui::TableNextColumn();
+                    ImGui::PushID(p);
+                    const auto kind  = static_cast<SoundKind>(k);
+                    const auto place = static_cast<SoundPlace>(p);
+                    bool on          = s.sound_table.has(kind, place);
+                    if (ImGui::Checkbox("##on", &on)) {
+                        s.sound_table.set(kind, place, on);
+                        changed = true;
+                    }
+                    ImGui::SetItemTooltip("%s · %s", kinds[k], places[p]);
+                    ImGui::PopID();
+                }
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        changed |= ImGui::Checkbox(TR("A sound when the analysis swings"), &s.eval_swing_sound);
+        ImGui::SetItemTooltip("%s", TR("On the study Board: the evaluation moving by a pawn or more, or a mate found, "
+                                       "to look up in time. Never during a game."));
+    }
+    ImGui::EndGroup();
+    return changed;
 }
 
 void App::drawAppearanceSettings(float label) {
@@ -124,6 +284,8 @@ void App::drawAppearanceSettings(float label) {
                                                 ? TR("Custom")
                                                 : TR(preset ? preset->name : presets.front().name))) {
         for (const auto& p : presets) {
+            // The grains are the Chess space's (#192): the Engines space's list is as it was.
+            if (p.colours.texture != appearance::Texture::Flat && !chessBoard() && board.preset != p.id) continue;
             // Each preset with its two squares, at the right of its row.
             const ImVec2 at   = ImGui::GetCursorScreenPos();
             const float sq    = ImGui::GetTextLineHeight();
@@ -219,29 +381,36 @@ void App::drawAppearanceSettings(float label) {
     }
     ImGui::EndGroup();
 
+    if (chessBoard()) changed |= drawChessDisplaySettings(s, label);
+
+    // The sounds: in the Chess space, the table of which sound where (#193); the Engines space's line as it was.
+    if (chessBoard()) changed |= drawSoundTable(s, label);
     // The move sounds.
-    ImGui::Spacing();
-    ui::label(TR("Move sounds"), label);
-    ImGui::BeginGroup();
-    changed |= ImGui::Checkbox(TR("A sound for each move"), &s.sounds);
-    ImGui::SetItemTooltip("%s", TR("A short knock for each move of the game followed, in Live and on the big screen, "
-                                   "a heavier one for a capture; not for every game of the mosaic."));
-    if (s.sounds) {
-        ImGui::SameLine(0, px(16));
-        ImGui::SetNextItemWidth(px(150));
-        changed |= ImGui::SliderInt("##volume", &s.volume, 0, 100, TR("Volume %d %%"));
-        ImGui::SameLine();
-        ImGui::BeginDisabled(!sound::ready());
-        if (ImGui::SmallButton(TR("Try a move"))) sound::play(sound::Kind::Move);
-        ImGui::SameLine();
-        if (ImGui::SmallButton(TR("Try a capture"))) sound::play(sound::Kind::Capture);
-        ImGui::EndDisabled();
-        if (!sound::ready() && appearance::current().sounds && !options_.scripted) {
-            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
-                               TR("No sound device could be opened: the log says why."));
+    if (!chessBoard()) {
+        ImGui::Spacing();
+        ui::label(TR("Move sounds"), label);
+        ImGui::BeginGroup();
+        changed |= ImGui::Checkbox(TR("A sound for each move"), &s.sounds);
+        ImGui::SetItemTooltip("%s",
+                              TR("A short knock for each move of the game followed, in Live and on the big screen, "
+                                 "a heavier one for a capture; not for every game of the mosaic."));
+        if (s.sounds) {
+            ImGui::SameLine(0, px(16));
+            ImGui::SetNextItemWidth(px(150));
+            changed |= ImGui::SliderInt("##volume", &s.volume, 0, 100, TR("Volume %d %%"));
+            ImGui::SameLine();
+            ImGui::BeginDisabled(!sound::ready());
+            if (ImGui::SmallButton(TR("Try a move"))) sound::play(sound::Kind::Move);
+            ImGui::SameLine();
+            if (ImGui::SmallButton(TR("Try a capture"))) sound::play(sound::Kind::Capture);
+            ImGui::EndDisabled();
+            if (!sound::ready() && appearance::current().sounds && !options_.scripted) {
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                                   TR("No sound device could be opened: the log says why."));
+            }
         }
+        ImGui::EndGroup();
     }
-    ImGui::EndGroup();
 
     // The buttons under the boards that show a game.
     ImGui::Spacing();
@@ -274,9 +443,11 @@ void App::drawAppearanceSettings(float label) {
                                    "chosen each time. Without it, such a move starts a variation (Ctrl+Z takes it "
                                    "away); held while the move is made, Ctrl asks all the same and Shift replaces "
                                    "the moves after."));
-    changed |= ImGui::Checkbox(TR("Figurines in the notation"), &s.figurines);
-    ImGui::SetItemTooltip("%s", TR("The moves of the Board page written with the pieces of the set chosen above "
-                                   "(Nf3 becomes a knight and f3), in its moves and its analysis's lines."));
+    if (!chessBoard()) {  // the Chess space's choice is with its notation's (#192)
+        changed |= ImGui::Checkbox(TR("Figurines in the notation"), &s.figurines);
+        ImGui::SetItemTooltip("%s", TR("The moves of the Board page written with the pieces of the set chosen above "
+                                       "(Nf3 becomes a knight and f3), in its moves and its analysis's lines."));
+    }
     ImGui::EndGroup();
 
     // The engines' logos beside their names, off unless asked for.
@@ -394,6 +565,22 @@ void App::drawAppearanceSettings(float label) {
     if (changed) applyAppearance(s);
 }
 
+void App::playGameSound(appearance::SoundPlace place, const chess::Board& after, bool capture) {
+    if (!sound::ready()) return;
+    using appearance::SoundKind;
+    const auto& table = appearance::current().sound_table;
+    // The strongest of what the move did, among the sounds wanted here: the end, a check, a capture, a move.
+    if (table.has(SoundKind::End, place) && after.isGameOver().second != chess::GameResult::NONE) {
+        sound::play(sound::Kind::End);
+    } else if (table.has(SoundKind::Check, place) && after.inCheck()) {
+        sound::play(sound::Kind::Check);
+    } else if (capture) {
+        if (table.has(SoundKind::Capture, place)) sound::play(sound::Kind::Capture);
+    } else if (table.has(SoundKind::Move, place)) {
+        sound::play(sound::Kind::Move);
+    }
+}
+
 void App::hearMoves(int slot) {
     if (slot < 0 || slot >= static_cast<int>(slot_views_.size())) return;
     const auto& v      = slot_views_[static_cast<std::size_t>(slot)];
@@ -402,7 +589,7 @@ void App::hearMoves(int slot) {
     auto& heard        = heard_[slot];
     const bool follows = heard.frame >= frame - 1 && heard.game == v.state.game_id;
     if (follows && plies > heard.plies && heard_frame_ != frame && sound::ready()) {
-        sound::play(v.last_capture ? sound::Kind::Capture : sound::Kind::Move);
+        playGameSound(appearance::SoundPlace::Live, v.board, v.last_capture);
         heard_frame_ = frame;
     }
     heard = {v.state.game_id, plies, frame};

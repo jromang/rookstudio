@@ -252,6 +252,11 @@ struct BoardPage {
     std::optional<Drag> drag;
     std::optional<chess::Square> drag_over;  // the square under it, as the last frame saw it
     std::optional<chess::Move> promotion;   // a pawn's move waiting for the piece it becomes
+    // A move sliding on the board (#192): the position shown before, the move between the two, when it started.
+    std::optional<chess::Board> slide_from;
+    std::optional<std::pair<chess::Square, chess::Square>> slide;  // from, to
+    double slide_start = 0;
+    bool slide_skip    = false;             // the next move is a piece dropped by the mouse: it does not slide
     std::optional<BoardPreview> preview;    // a line shown on the board instead of the game
     bool preview_hovered = false;           // a hovered line asked for it this frame
     std::string message;                    // what the last paste or file gave, or why it gave nothing

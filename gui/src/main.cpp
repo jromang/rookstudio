@@ -250,6 +250,30 @@ void loadFonts(float size) {
     mono_config.SizePixels = size;
     ImFont* mono           = ImGui::GetIO().Fonts->AddFontDefaultVector(&mono_config);
     fcg::ui::setGuideFonts(italic, mono);
+    // A font with serifs for the notation, if the system has one (#192): none is shipped.
+#ifdef _WIN32
+    const char* serif_fonts[] = {"C:\\Windows\\Fonts\\georgia.ttf", "C:\\Windows\\Fonts\\times.ttf"};
+#elif defined(__APPLE__)
+    const char* serif_fonts[] = {"/System/Library/Fonts/Supplemental/Georgia.ttf",
+                                 "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+                                 "/Library/Fonts/Georgia.ttf"};
+#else
+    const char* serif_fonts[] = {"/usr/share/fonts/TTF/DejaVuSerif.ttf",
+                                 "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+                                 "/usr/share/fonts/noto/NotoSerif-Regular.ttf",
+                                 "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf",
+                                 "/usr/share/fonts/liberation/LiberationSerif-Regular.ttf",
+                                 "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"};
+#endif
+    for (const char* path : serif_fonts) {
+        std::error_code ec;
+        if (!fs::is_regular_file(path, ec)) continue;
+        if (ImFont* serif = ImGui::GetIO().Fonts->AddFontFromFileTTF(path, size)) {
+            add_symbols();
+            fcg::ui::setSerifFont(serif);
+            break;
+        }
+    }
 }
 
 // Startup failures are reported in a message box too: a Windows GUI program has no console. `what` is followed by

@@ -37,6 +37,7 @@
 #include "review_bridge.hpp"
 #include "review_stats.hpp"
 #include "run.hpp"
+#include "sound.hpp"
 #include "storage.hpp"
 #include "ui.hpp"
 
@@ -134,7 +135,15 @@ struct LineBoard final : chess::Board {
 
 }  // namespace
 
-std::string localSan(std::string san) { return sanIn(san, i18n::language()); }
+i18n::Language notationLanguage() {
+    const auto& letters = appearance::current().letters;
+    if (!letters.empty())
+        for (const auto& l : i18n::languages())
+            if (letters == l.code) return l.language;
+    return i18n::language();
+}
+
+std::string localSan(std::string san) { return sanIn(san, notationLanguage()); }
 
 std::string localLine(const std::string& line) {
     // Each move of "12.Nf3 Nc6 13.Be2", its number kept.
@@ -797,6 +806,19 @@ void App::boardClick(const chess::Board& board, chess::Square square) {
         b.selected.reset();
         return;
     }
+    // A pawn's promotions: a queen at once when asked (#192), unless Alt is held; else the piece is chosen.
+    const auto promote = [&](const std::vector<chess::Move>& moves) {
+        if (chessBoard() && appearance::current().auto_queen && !ImGui::GetIO().KeyAlt) {
+            for (const auto& m : moves) {
+                if (m.typeOf() == chess::Move::PROMOTION && m.promotionType() == chess::PieceType::QUEEN) {
+                    boardMove(m);
+                    return;
+                }
+            }
+        }
+        board_.promotion = moves.front();
+        ImGui::OpenPopup("##promotion");
+    };
     if (board_.selected) {
         std::vector<chess::Move> moves;
         for (const auto& m : movesFrom(board, *board_.selected)) {
@@ -806,20 +828,163 @@ void App::boardClick(const chess::Board& board, chess::Square square) {
             boardMove(moves.front());
             return;
         }
-        if (moves.size() > 1) {  // a promotion: the piece is chosen
-            board_.promotion = moves.front();
-            ImGui::OpenPopup("##promotion");
+        if (moves.size() > 1) {  // a promotion
+            promote(moves);
             return;
         }
     }
     const auto piece = board.at(square);
     const bool theirs =
         onlineShown() && piece != chess::Piece::NONE && (piece.color() == chess::Color::WHITE) != online_game_->white;
+    // One click (#192): a piece with a single move plays it, a square that one piece alone reaches receives it (its
+    // promotions counted as one move).
+    if (chessBoard() && appearance::current().one_click && !theirs) {
+        std::vector<chess::Move> moves;
+        if (piece != chess::Piece::NONE && piece.color() == board.sideToMove()) {
+            if (board_.selected != square) moves = movesFrom(board, square);
+        } else if (!board_.selected) {
+            chess::Movelist all;
+            chess::movegen::legalmoves(all, board);
+            for (const auto& m : all)
+                if (shownTarget(m) == square) moves.push_back(m);
+        }
+        const bool one_piece = !moves.empty() && std::all_of(moves.begin(), moves.end(), [&](const chess::Move& m) {
+            return m.from() == moves.front().from() && shownTarget(m) == shownTarget(moves.front());
+        });
+        if (one_piece) {
+            board_.selected.reset();
+            if (moves.size() == 1)
+                boardMove(moves.front());
+            else
+                promote(moves);
+            return;
+        }
+    }
     if (piece != chess::Piece::NONE && piece.color() == board.sideToMove() && board_.selected != square &&
         !movesFrom(board, square).empty() && !theirs) {
         board_.selected = square;
     } else {
         board_.selected.reset();
+    }
+}
+
+void App::chessBoardDisplay(BoardDecor& decor) const {
+    const auto& s             = appearance::current();
+    decor.coordinates         = s.coordinates != appearance::Coordinates::None;
+    decor.coordinates_outside = s.coordinates == appearance::Coordinates::Outside;
+}
+
+void App::boardSlide(const chess::Board& board, BoardDecor& decor) {
+    auto& b       = board_;
+    const int ms  = appearance::current().animation_ms;
+    const auto at = ImGui::GetTime();
+    if (!b.slide_from || b.slide_from->hash() != board.hash()) {
+        b.slide.reset();
+        const bool dropped = std::exchange(b.slide_skip, false);
+        // One move forward or back from the position shown before: its piece slides, and a move forward sounds.
+        if (b.slide_from) {
+            const auto find = [](chess::Board from, const chess::Board& to) -> std::optional<chess::Move> {
+                chess::Movelist moves;
+                chess::movegen::legalmoves(moves, from);
+                for (const auto& m : moves) {
+                    from.makeMove(m);
+                    const bool same = from.hash() == to.hash();
+                    from.unmakeMove(m);
+                    if (same) return m;
+                }
+                return std::nullopt;
+            };
+            if (const auto m = find(*b.slide_from, board)) {
+                if (ms > 0 && !dropped) b.slide = std::pair{m->from(), displayedTarget(*m)};
+                playGameSound(boardSoundPlace(), board, b.slide_from->isCapture(*m));
+            } else if (const auto back = find(board, *b.slide_from); back && ms > 0) {
+                b.slide = std::pair{displayedTarget(*back), back->from()};
+            }
+            b.slide_start = at;
+        }
+        b.slide_from = board;
+    }
+    if (!b.slide) return;
+    const float t = ms > 0 ? static_cast<float>((at - b.slide_start) * 1000.0 / ms) : 1.0f;
+    if (t >= 1.0f) {
+        b.slide.reset();
+        return;
+    }
+    decor.slide = BoardDecor::Slide{b.slide->first, b.slide->second, t};
+}
+
+appearance::SoundPlace App::boardSoundPlace() const {
+    if (engine_game_) return appearance::SoundPlace::Engine;
+    if (online_game_ || botShown() || tvOnBoard()) return appearance::SoundPlace::Lichess;
+    if (sessionGuideTopic()) return appearance::SoundPlace::Training;
+    return appearance::SoundPlace::Study;
+}
+
+void App::pollBoardSounds() {
+    auto& b = board_;
+    using appearance::SoundKind;
+    using appearance::SoundPlace;
+    const auto& table = appearance::current().sound_table;
+    // The user's clock running low, once a game (#193): under a tenth of its time, or ten seconds when that is more.
+    const auto low = [&](int64_t ms, int64_t base_ms) {
+        return ms >= 0 && ms < std::max<int64_t>(10000, base_ms / 10);
+    };
+    std::string game;
+    bool low_now = false, over_now = false;
+    SoundPlace place = SoundPlace::Engine;
+    if (engine_game_) {
+        game          = fmt::format("engine:{}", engine_game_->kept.engine);
+        const int you = engine_game_->kept.white ? 0 : 1;
+        if (b.match && b.match_state.running) {
+            const auto& st = b.match_state;
+            auto ms        = st.clock_ms[static_cast<std::size_t>(you)];
+            if (st.thinking == (you == 0 ? chess::Color::WHITE : chess::Color::BLACK))
+                ms -= std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() -
+                                                                            st.think_start)
+                          .count();
+            low_now =
+                low(ms, static_cast<int64_t>(engine_game_->kept.clocks[static_cast<std::size_t>(you)].base_s * 1000));
+        }
+        over_now = engine_game_->over;
+    } else if (online_game_ && online_game_->state.full) {
+        const auto& s = online_game_->state;
+        game          = "lichess:" + online_game_->id;
+        place         = SoundPlace::Lichess;
+        if (s.live() && s.clock_ms > 0 && !s.over())
+            low_now = low(s.clockNow(online_game_->white, std::chrono::steady_clock::now()), s.clock_ms);
+        over_now = s.over();
+    }
+    if (game != sounds_game_) {  // another game: nothing heard of it yet
+        sounds_game_ = game;
+        low_heard_   = low_now;  // a game already short of time when it is shown says nothing
+        over_heard_  = over_now;
+        return;
+    }
+    if (low_now && !low_heard_ && sound::ready() && table.has(SoundKind::LowClock, place))
+        sound::play(sound::Kind::LowClock);
+    low_heard_ = low_heard_ || low_now;
+    // A game over without a move: resigned, out of time, agreed, adjudicated.
+    if (over_now && !over_heard_ && sound::ready() && table.has(SoundKind::End, place)) sound::play(sound::Kind::End);
+    over_heard_ = over_now;
+}
+
+void App::evalSwingSound(const std::vector<AnalysisLine>& lines, uint64_t position) {
+    // The study Board's analysis only, never while a game is played (#193).
+    if (!appearance::current().eval_swing_sound || !sound::ready() || engine_game_ || online_game_ || liveGameOn() ||
+        lines.empty() || !lines.front().score || lines.front().depth < 12)
+        return;
+    const auto& score = *lines.front().score;
+    if (swing_position_ != position) {
+        swing_position_ = position;
+        swing_score_    = score;
+        return;
+    }
+    const bool mate_found = score.type == fastchess::ScoreType::MATE && swing_score_.type != fastchess::ScoreType::MATE;
+    const bool swung      = score.type == fastchess::ScoreType::CP && swing_score_.type == fastchess::ScoreType::CP &&
+                            std::abs(score.value - swing_score_.value) >= 100;
+    if (mate_found || swung) {
+        sound::play(sound::Kind::Notify);
+        swing_score_ = score;
     }
 }
 
@@ -853,8 +1018,10 @@ void App::boardPointer(const chess::Board& board, std::optional<chess::Square> p
     if (drag.moved) {
         if (!hover || *hover == drag.from || b.selected != drag.from) return;
         const auto moves = movesFrom(board, drag.from);
-        if (std::any_of(moves.begin(), moves.end(), [&](const chess::Move& m) { return shownTarget(m) == *hover; }))
+        if (std::any_of(moves.begin(), moves.end(), [&](const chess::Move& m) { return shownTarget(m) == *hover; })) {
+            b.slide_skip = true;  // the piece is where it was dropped: it does not slide there again
             boardClick(board, *hover);
+        }
     } else if (drag.picked_before) {
         b.selected.reset();
     }
@@ -1076,8 +1243,11 @@ void App::drawBoardPage() {
     const float side   = std::clamp(avail.x * 0.42f, px(340), px(620));
     const float under  = ImGui::GetTextLineHeightWithSpacing() * 2 + ImGui::GetFrameHeightWithSpacing() * 2 +
                          (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f);
-    const float size   = std::floor(
+    float size = std::floor(
         std::max(px(200), std::min(avail.x - side - ImGui::GetStyle().ItemSpacing.x - px(20), avail.y - under)));
+    // The letters and figures around the board take their room from it (#192).
+    if (chessBoard() && appearance::current().coordinates == appearance::Coordinates::Outside)
+        size = std::floor(size - coordinatesMargin(size));
 
     if (b.editor) {
         drawPositionEditor(size);
@@ -1637,6 +1807,10 @@ void App::drawBoardColumn(float size) {
     BoardDecor decor;
     decor.flipped = b.flip;
     if (b.ply > 0) decor.last_move = b.game.moves[static_cast<std::size_t>(b.ply - 1)].move;
+    if (chessBoard()) {
+        chessBoardDisplay(decor);
+        boardSlide(board, decor);
+    }
     // The bar: the analysis of this position, else the score of the move that led to it.
     decor.eval_white    = 0.5f;
     const auto& lines   = b.analyser->lines();
@@ -1646,6 +1820,10 @@ void App::drawBoardColumn(float size) {
     const bool hidden = engineGameHidesAids();  // a game against an engine (#83)
     const bool aids   = searchShown(chessBoard(), aidsLocked() || hidden, liveGameOn() != nullptr || hidden);
     const bool fresh = aids && b.analyser->active() && b.analyser->position() == position;
+    if (chessBoard()) {
+        pollBoardSounds();
+        if (fresh) evalSwingSound(lines, board.hash());
+    }
     // The study Board's engines side by side (#78): one arrow per move, in the colour of the first engine that plays
     // it, how many play it beside its start.
     const bool side_by_side = aids && chessBoard() && analysisEngines(b.settings).size() > 1;
@@ -2745,8 +2923,19 @@ void App::drawBoardMoves(float height) {
         }
         const bool follow = b.ply != b.followed || b.line != b.followed_line;
         if (follow && b.ply == 0) ImGui::SetScrollY(0);
-        const auto ev = drawNotation("##moves", items, ImGui::GetContentRegionAvail().x,
-                                     appearance::current().figurines ? &atlas_ : nullptr);
+        // The Chess space's notation in the font and size chosen (#192).
+        const auto& look    = appearance::current();
+        ImFont* font        = !chessBoard()                                           ? nullptr
+                              : look.notation_font == appearance::NotationFont::Serif ? ui::serifFont()
+                              : look.notation_font == appearance::NotationFont::Mono  ? ui::monoFont()
+                                                                                      : nullptr;
+        const bool restyled = chessBoard() && (font || look.notation_size != 100);
+        if (restyled)
+            ImGui::PushFont(font ? font : ImGui::GetFont(),
+                            ImGui::GetStyle().FontSizeBase * static_cast<float>(look.notation_size) / 100.0f);
+        const auto ev =
+            drawNotation("##moves", items, ImGui::GetContentRegionAvail().x, look.figurines ? &atlas_ : nullptr);
+        if (restyled) ImGui::PopFont();
         if (follow && ev.current_min) {
             const float top = ImGui::GetWindowPos().y, bottom = top + ImGui::GetWindowHeight();
             if (ev.current_min->y < top || ev.current_max->y > bottom)

@@ -285,6 +285,7 @@ namespace {
 ImFont* g_title_font  = nullptr;
 ImFont* g_icon_font   = nullptr;
 ImFont* g_italic_font = nullptr;
+ImFont* g_serif_font  = nullptr;
 ImFont* g_mono_font   = nullptr;
 
 // Lucide 1.59 code points (font/codepoints.json).
@@ -459,6 +460,9 @@ const char* glyph(Icon icon) {
 ImFont* titleFont() { return g_title_font; }
 ImFont* italicFont() { return g_italic_font ? g_italic_font : ImGui::GetIO().FontDefault; }
 ImFont* monoFont() { return g_mono_font ? g_mono_font : ImGui::GetIO().FontDefault; }
+
+void setSerifFont(ImFont* serif) { g_serif_font = serif; }
+ImFont* serifFont() { return g_serif_font; }
 
 void setGuideFonts(ImFont* italic, ImFont* mono) {
     g_italic_font = italic;

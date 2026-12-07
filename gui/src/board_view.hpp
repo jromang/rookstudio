@@ -111,7 +111,20 @@ struct BoardDecor {
     // The squares' colours; by default those of the theme in use (appearance::boardColours()), as on every board.
     std::optional<appearance::BoardColours> colours;
     bool coordinates = true;  // the letters and figures along the edges (board vision hides them, #82)
+    // Those letters and figures around the board rather than in its squares (#192): the board then takes
+    // coordinatesMargin() more on its left and below.
+    bool coordinates_outside = false;
+    // A move sliding (#192): the piece on `to` drawn from `from`'s centre towards its own, `t` of the way (0 to 1),
+    // over the other pieces.
+    struct Slide {
+        chess::Square from, to;
+        float t = 1.0f;
+    };
+    std::optional<Slide> slide;
 };
+
+// The room the letters and figures take around a board `size` wide, when they are outside it.
+[[nodiscard]] float coordinatesMargin(float size);
 
 // A move's judgement as a disc with its mark, centred on `centre`, `radius` wide; the 2D board puts it on the corner
 // of the square, the 3D board over it.

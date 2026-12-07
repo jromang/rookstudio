@@ -109,7 +109,7 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
     ImGui::Spacing();
     ui::label(TR("Coordinates"), label);
     choices("coordinates", s.coordinates,
-            {{appearance::Coordinates::None, TR("None")},
+            {{appearance::Coordinates::None, TR("No coordinates")},
              {appearance::Coordinates::Inside, TR("In the squares")},
              {appearance::Coordinates::Outside, TR("Around the board")}});
     ui::topic(guide::topics::BoardDisplay);

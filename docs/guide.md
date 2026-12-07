@@ -253,7 +253,8 @@ a small board beside the choices showing them:
 - **Move sounds** (off by default): *A sound for each move* plays a short knock for each move of the game followed,
   in *Live* and on the big screen, and a heavier one for a capture; not for every game of the mosaic. *Volume*, and
   *Try a move* / *Try a capture* to hear them. The sounds are made by the program (no sound file); the sound device
-  is opened only while they are on, and when there is none the log says why and the program stays silent.
+  is opened only while they are on, and when there is none the log says why and the program stays silent. In a view
+  for study, a table of sounds and places takes its place (see [Sounds in your games](#sounds-in-your-games)).
 
 - **Figurines in the notation** (on by default): the moves of the Board page, in its moves and its analysis's lines,
   are written with the pieces of the set chosen above (Nf3 becomes a knight and f3); off, with letters.
@@ -271,6 +272,44 @@ is on (above), and on the broadcast web page. The picture is copied into the fol
 original can be moved or deleted and the profile moved whole; *Remove* takes it away (and its copy, unless another
 engine has it). The logo can be changed while the engine plays. While the logos are off, the card says so, with *Show
 the logos*.
+
+### The board's display and input
+
+In a view for study, *Appearance* has the Chess space's own choices for its boards (the study Board, the games played
+there, the display of a list); the Engines space's boards keep their coordinates in the squares, and their input:
+
+- **Coordinates**: *None*, *In the squares* (as before), or *Around the board*, the letters below it and the figures
+  on its left, the board a little smaller for them.
+- **Moves**: a piece slides to its square, *Not animated*, *Fast*, *Normal* (the default) or *Slow*: the moves played,
+  the moves gone through with the arrows, the opponent's. A piece dropped with the mouse does not slide again.
+- **Input**: *One click is enough* plays a piece that has a single legal move on a click on it, and moves a piece to
+  a square that a single piece can reach on a click on the square. *Always promote to a queen* makes a pawn that
+  reaches the last rank a queen; Alt held as it lands offers the other pieces. Both are off at first.
+- **Board**: three boards with a grain beside the flat colours, *Light wood*, *Walnut* and *Marble*; the grain is
+  drawn by the program, so no picture comes with it.
+- **Notation**: the moves in *The interface's font*, *With serifs* (a serif font of the system: DejaVu Serif, Noto
+  Serif or Liberation Serif on Linux, Georgia or Times on Windows and macOS; without one, the interface's font is used,
+  and the page says so) or *Fixed width*; at 90, 100, 115 or 130 % of the interface's size; and its pieces as the
+  set's *Figurines*, *The interface's letters*, or the letters of another language (English K Q R B N, German K D T L
+  S, French R D T F C…), to read a book written in it. The PGN keeps the English letters.
+
+Each choice is seen at once on the small board beside them and on the Board page.
+
+### Sounds in your games
+
+In a view for study, *Appearance* > *Sounds* replaces the move sounds' line with a table. *Sounds in your games*
+turns them on (off at first), with their *Volume*; then each sound is ticked where it is heard:
+
+- the sounds: *A move* (a knock), *A capture* (heavier), *A check* (sharper), *The clock running low* (two ticks,
+  once a game, under a tenth of your time or ten seconds) and *The end of the game* (two soft falling notes); *Try*
+  plays each;
+- the places: *Live, big screen* (the game followed, as before), *Study Board* (the moves played and gone through
+  forward; off at first), *Against an engine*, *On Lichess* and *Training*.
+
+A move plays the strongest of its sounds that is ticked: the end, a check, a capture, a move. *A sound when the
+analysis swings* plays two rising notes when the study Board's analysis moves by a pawn or more, or finds a mate, so
+that you look up in time; never during a game. The sounds are made by the program; without a sound device the log
+says why and the program stays silent.
 
 ### The 3D board
 
@@ -303,6 +342,9 @@ The 3D board needs OpenGL 3.3. Where the window is drawn without it (the softwar
 them.
 
 ## Keyboard shortcuts
+
+These are the keys of origin; in a view for study, *Settings* > *Keys* changes them (see [Your keys, and settings back
+to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 
 | Keys | Where | What they do |
 |---|---|---|
@@ -346,6 +388,10 @@ them.
 | <kbd>Alt</kbd>+<kbd>H</kbd> | The study Board | Unfold the game's headers (a hint during a game against an engine) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | The study Board | The Notation, Analysis, Tree, References, Questions and Endgames tabs |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | The study Board | The assistant comments the move |
+| <kbd>Alt</kbd>+<kbd>O</kbd>, then <kbd>1</kbd> … <kbd>8</kbd> | The study Board | The overlays' bar; each overlay on or off |
+| <kbd>Space</kbd> | The study Board | Replay the game by itself; again: stop |
+| <kbd>Space</kbd>, <kbd>→</kbd>, <kbd>Escape</kbd> | The display of a list | Pause, the next game, end of the display |
+| <kbd>Alt</kbd>+<kbd>Enter</kbd> | The command palette | A key of your own for the command chosen |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | The study Board | Why not? The move tried against the game's, or the game's move against the review's best |
 | <kbd>Space</kbd>, <kbd>Enter</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Escape</kbd> | The guided visit | "I don't know", the next moment, why not another move, stop |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | The study Board | What F, A, X, G, N and Shift+N do on the engines' Board (on the study Board, the letters type moves) |
@@ -406,6 +452,25 @@ them.
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | Making an account a Lichess bot, its name typed | Make it a bot; cancel |
 | <kbd>Enter</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | An engine's console | Send the line; bring the earlier lines back |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | The headless mode | Stop after the games being played |
+
+### Your keys, and settings back to their defaults
+
+In a view for study, **Settings** > *Keys* lists the commands whose key can be changed, by where they act
+(*Everywhere*, *The Board*, *The game list*), with a search by name or key. *Change* then a key gives it to the
+command; Escape leaves it as it was. A key of the system (copy, paste, cut, select all, undo, redo, Escape, Enter, Tab,
+the arrows) is refused, and so is a letter or a figure alone for the Board, where it begins a typed move: hold Alt or
+Ctrl with it, or take a function key. When the key is already another command's, in the same place or everywhere,
+the page says whose before anything changes: *Take it from it*, or *Cancel*. *Origin* gives a command its key of
+origin back, *No key* takes it away. The table above is that of the keys of origin.
+
+Any command of Ctrl+K can be given a key too: *A key for a command of Ctrl+K…* finds it by a few letters, or Alt+Enter
+in Ctrl+K on the command chosen; Ctrl+K then shows its key. Such a key on a page where its command cannot act says so at
+the bottom of the window. *Copy the list* puts every key in the clipboard, *Save the list as a page…* writes a page to
+print. The keys are kept in `keys.json` in the profile.
+
+*Every setting back to its default…* at the top of **Settings**, *Appearance back to its defaults…* and *Every key back
+to its origin…* first list what changes, from what to what; nothing changes before *Back*. Engines, databases, views
+and tournaments are never touched. *Give mine back* (or Ctrl+Z on the Settings page) restores your settings once.
 
 ## The Home page
 
@@ -1205,6 +1270,21 @@ at 1500 is 5…Nxd5? (46 % for Black), which 6.Nxf7 punishes.* The practical mov
 What leaves the machine: with a linked account, the position and the level, to Lichess's explorer; without one,
 nothing. Locked with the Analysis tab while one of your games is played on Lichess.
 
+### The Board page's layout
+
+*Layout*, beside *Recent* above the tabs (and in Ctrl+K, *Layout: …*), arranges the study Board:
+
+- *One tab at a time*: the notation is the first of the six tabs, as before;
+- *Notation above the analysis*: the notation on top of the other five tabs, both in sight;
+- *Side by side*: the notation and the other tabs side by side, right of the board;
+- *The board in the middle*: the notation left of the board, the other tabs right of it.
+
+The handles between the board and the panels, and between the notation and the other tabs, are dragged: the board
+grows or shrinks, the notation takes more or less room. The layout and its shares are kept in the view, so each view
+keeps its own; a view with the Analysis page starts with the notation above the analysis, the others with tabs. A
+window too narrow for two panels beside the board goes back to one tab at a time, and says so, until it is wider. No
+panel ever floats apart.
+
 ### Notation
 
 The notation is written in place, without a dialog:
@@ -1280,6 +1360,57 @@ and the same again takes it away. Green by default, red with Shift, blue with Al
 empty square clears the marks of the move. The marks belong to the move shown and are saved with the game (as `[%cal]`
 and `[%csl]` in the PGN). On the 3D board, the right button draws on the board, and turns the camera when dragged beside
 it; the middle button turns it too.
+
+### Overlays: what attacks and defends
+
+Alt+O opens a bar of overlays above the study Board; each is a button and a digit, 1 to 8, while the bar is open, and
+several can be on at once:
+
+1. *Attacked*: the pieces an opponent attacks, orange when defended, red when en prise (undefended, or attacked by a
+   piece worth less);
+2. *Undefended*: the pieces nothing of theirs defends, attacked or not, a grey disc in their corner;
+3. *Control*: each square in the colour of the side that holds it, blue for White and orange for Black, stronger the
+   more it holds it;
+4. *Mobility*: how many moves each piece has, in its corner;
+5. *Weak squares*: the holes in front of each camp, squares that none of its pawns can defend any more;
+6. *Pawns*: the isolated, doubled and passed pawns;
+7. *Path*: the squares the piece under the mouse stood on in the game, from where it started;
+8. *Picked piece*: a piece picked up, each square it may go to tinted by the analysis running, green good, yellow
+   playable, red bad (the moves of its lines; nothing without an analysis).
+
+The overlays on are kept in the view. During a game played online the bar is greyed and nothing is drawn (fair play);
+during a game against an engine or an exercise, the picked piece's verdict is off. Each is in Ctrl+K too.
+
+### A free board, Chess960, mirror and colours
+
+The position editor (*Edit the position*) has, in a view for study:
+
+- *Transform*: *Mirror left to right* (the a-file becomes the h-file), *Top to bottom, colours swapped* (the same
+  position seen from the other side, the side to move with it) and *Colours swapped* (each man changes colour where it
+  stands). Castling and en passant follow, or are dropped when they no longer fit, and the editor says so;
+- *Chess960*: a start by its number, 0 to 959 (518 is the usual position), with *Place*, or *At random*; castling is
+  then as in Chess960;
+- *Free board*: *Done* then takes the placement as it is, even one that cannot occur (*Keep as a diagram*), onto the
+  Board page.
+
+On a free board (Ctrl+K *Free board* opens one on the position shown) the men are moved by hand without turns or
+rules: a click takes one up and another puts it down, taking what stands there; a man dragged off the board, or
+right-clicked, goes. Nothing is written in the notation, which keeps the game. *Copy the diagram* (Ctrl+Shift+C) puts
+the placement in the clipboard as a picture; *Edit the position* takes it back to the editor; *Play from this position*
+starts a game from it once it can occur (the editor's check says why not otherwise); *Back to the game* leaves it.
+*Mirror*, *Top to bottom*, *Colours swapped* and *Chess960 start at random* are in Ctrl+K too.
+
+### Replaying a game by itself
+
+On the study Board, Space or the play button beside the navigation buttons replays the game from the move shown, a
+move every 1, 2, 4 or 8 seconds (chosen beside the button, and kept); a commented move stays twice as long. Escape, a
+move key or a click on the board stops it, and it stops at the end of the line.
+
+The games of a database's list replay one after the other as a display: in the list, Ctrl+K *Replay these games as a
+display* takes the games chosen, else the list as filtered. The board fills the page with the players above and below
+it, the move and the game's place in the list; nothing is to be clicked. Space pauses, the right arrow goes to the next
+game, Escape ends the display; after the last game it starts again, unless Ctrl+K *The display: stop after the last
+game* was chosen. Neither starts during a game played online or against an engine.
 
 ### Headers
 

@@ -261,7 +261,7 @@ grafico; se non ce n'è uno, avvii il programma con `SDL_VIDEODRIVER=x11`. Quand
 un messaggio lo dice prima che il programma termini.
 
 ### Aspetto
-<!-- en: appearance 312266af -->
+<!-- en: appearance 909dfb19 -->
 
 **Impostazioni** > *Aspetto* sceglie l'aspetto di tutte le scacchiere del programma (il mosaico in diretta e la
 partita seguita, le scacchiere staccate, lo schermo grande, una partita rivista in *Partite*, la scheda *Aperture*,
@@ -286,7 +286,8 @@ le aperture di un libro), con una piccola scacchiera accanto alle scelte che le 
   per ogni mossa della partita seguita, in *Diretta* e sullo schermo grande, e uno più pesante per una cattura; non
   per ogni partita del mosaico. *Volume*, e *Prova una mossa* / *Prova una cattura* per sentirli. I suoni sono generati
   dal programma (nessun file audio); il dispositivo audio viene aperto solo mentre sono attivi, e quando non ce n'è uno
-  il log dice perché e il programma resta in silenzio.
+  il log dice perché e il programma resta in silenzio. In una vista per lo studio, al loro posto c'è una tabella di
+  suoni e di luoghi (si veda [Suoni nelle sue partite](#suoni-nelle-sue-partite)).
 
 - **Figurine nella notazione** (attive per impostazione predefinita): le mosse della pagina Scacchiera, nelle sue mosse
   e nelle linee della sua analisi, sono scritte con i pezzi del set scelto sopra (Nf3 diventa un cavallo e f3);
@@ -305,6 +306,51 @@ grande quando i *Loghi* sono attivi (sopra), e sulla pagina web della trasmissio
 cartella `logos` del profilo, quindi l'originale può essere spostato o cancellato e il profilo spostato per intero;
 *Rimuovi* la toglie (con la sua copia, a meno che un altro motore non la usi). Il logo si può cambiare mentre il motore
 gioca. Finché i loghi sono disattivati, la scheda lo dice, con *Mostra i loghi*.
+
+### Visualizzazione della scacchiera e inserimento delle mosse
+<!-- en: the-boards-display-and-input c34d5a8a -->
+
+In una vista per lo studio, *Aspetto* ha le scelte proprie dello spazio Scacchi per le sue scacchiere (la Scacchiera
+per lo studio, le partite giocate lì, la presentazione di una lista); le scacchiere dello spazio Motori mantengono le
+coordinate nelle case, e il loro modo di inserire le mosse:
+
+- **Coordinate**: *Nessuna*, *Nelle case* (come prima) o *Intorno alla scacchiera*, le lettere sotto di essa e le
+  cifre alla sua sinistra, con la scacchiera un po' più piccola per far loro posto.
+- **Mosse**: un pezzo scivola sulla sua casa, *Senza animazione*, *Veloce*, *Normale* (il valore predefinito) o
+  *Lenta*: le mosse giocate, le mosse ripercorse con le frecce, quelle dell'avversario. Un pezzo posato con il mouse
+  non scivola una seconda volta.
+- **Inserimento**: *Basta un clic* gioca con un clic un pezzo che ha una sola mossa legale, e con un clic su una casa
+  vi porta il solo pezzo che può raggiungerla. *Promuovi sempre a donna* fa diventare donna un pedone che raggiunge
+  l'ultima traversa; tenendo premuto Alt mentre lo si posa vengono proposti gli altri pezzi. Entrambe le scelte sono
+  disattivate all'inizio.
+- **Scacchiera**: tre scacchiere con una venatura accanto ai colori piatti, *Legno chiaro*, *Noce* e *Marmo*; la
+  venatura è disegnata dal programma, quindi nessuna immagine la accompagna.
+- **Notazione**: le mosse con *Il carattere dell'interfaccia*, *Con grazie* (un carattere con grazie del sistema:
+  DejaVu Serif, Noto Serif o Liberation Serif su Linux, Georgia o Times su Windows e macOS; senza, si usa il carattere
+  dell'interfaccia, e la pagina lo dice) o *A larghezza fissa*; al 90, 100, 115 o 130 % della dimensione
+  dell'interfaccia; e i suoi pezzi come *Figurine* del set, *Le lettere dell'interfaccia* o le lettere di un'altra
+  lingua (inglese K Q R B N, tedesco K D T L S, francese R D T F C…), per leggere un libro scritto in quella lingua.
+  Il PGN mantiene le lettere inglesi.
+
+Ogni scelta si vede subito sulla piccola scacchiera accanto alle scelte e sulla pagina Scacchiera.
+
+### Suoni nelle sue partite
+<!-- en: sounds-in-your-games 1d26c43c -->
+
+In una vista per lo studio, *Aspetto* > *Suoni* sostituisce la riga dei suoni delle mosse con una tabella. *Suoni
+nelle sue partite* li attiva (disattivati all'inizio), con il loro *Volume*; poi ogni suono si spunta dove lo si
+sente:
+
+- i suoni: *Una mossa* (un colpo), *Una cattura* (più pesante), *Uno scacco* (più secco), *Il tempo che sta per
+  finire* (due tic, una volta per partita, sotto un decimo del suo tempo o dieci secondi) e *La fine della partita*
+  (due note morbide discendenti); *Prova* fa sentire ciascuno;
+- i luoghi: *Diretta, schermo grande* (la partita seguita, come prima), *Scacchiera per lo studio* (le mosse giocate e
+  quelle ripercorse in avanti; disattivato all'inizio), *Contro un motore*, *Su Lichess* e *Allenamento*.
+
+Una mossa fa sentire il più forte dei suoi suoni spuntati: la fine, uno scacco, una cattura, una mossa. *Un suono
+quando l'analisi cambia di colpo* emette due note ascendenti quando l'analisi della Scacchiera per lo studio si sposta
+di un pedone o più, o trova un matto, perché lei alzi lo sguardo in tempo; mai durante una partita. I suoni sono
+generati dal programma; senza un dispositivo audio il log dice perché e il programma resta in silenzio.
 
 ### La scacchiera 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -340,7 +386,10 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts 8a3188db -->
+<!-- en: keyboard-shortcuts d61977b3 -->
+
+Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
+e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
 
 | Tasti | Dove | Cosa fanno |
 |---|---|---|
@@ -384,6 +433,10 @@ collegamento.
 | <kbd>Alt</kbd>+<kbd>H</kbd> | La Scacchiera per lo studio | Espande le intestazioni della partita (un suggerimento durante una partita contro un motore) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | La Scacchiera per lo studio | Le schede Notazione, Analisi, Albero, Riferimenti, Domande e Finali |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | La Scacchiera per lo studio | L'assistente commenta la mossa |
+| <kbd>Alt</kbd>+<kbd>O</kbd>, poi <kbd>1</kbd> … <kbd>8</kbd> | La Scacchiera per lo studio | La barra delle sovrapposizioni; ogni sovrapposizione attivata o disattivata |
+| <kbd>Spazio</kbd> | La Scacchiera per lo studio | Riproduce la partita in automatico; di nuovo: la ferma |
+| <kbd>Spazio</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | La presentazione di una lista | Pausa, la partita successiva, fine della presentazione |
+| <kbd>Alt</kbd>+<kbd>Invio</kbd> | La tavolozza dei comandi | Un tasto tutto suo per il comando scelto |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | La Scacchiera per lo studio | Perché no? La mossa provata contro quella della partita, o la mossa della partita contro la migliore del resoconto |
 | <kbd>Spazio</kbd>, <kbd>Invio</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | La visita guidata | «Non lo so», il momento successivo, perché non un'altra mossa, ferma |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Maiusc</kbd>+<kbd>N</kbd> | La Scacchiera per lo studio | Ciò che fanno F, A, X, G, N e Maiusc+N sulla Scacchiera dei motori (qui le lettere servono a digitare mosse) |
@@ -444,6 +497,29 @@ collegamento.
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Rendere un account un bot Lichess, con il suo nome digitato | Lo rende un bot; annulla |
 | <kbd>Invio</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | La console di un motore | Invia la riga; richiamano le righe precedenti |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | La modalità headless | Ferma dopo le partite in corso |
+
+### I suoi tasti, e le impostazioni ai valori predefiniti
+<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+
+In una vista per lo studio, **Impostazioni** > *Tasti* elenca i comandi il cui tasto si può cambiare, secondo dove
+agiscono (*Ovunque*, *La Scacchiera*, *La lista delle partite*), con una ricerca per nome o per tasto. *Cambia* e poi un
+tasto lo assegna al comando; Esc lo lascia com'era. Un tasto del sistema (copia, incolla, taglia, seleziona tutto,
+annulla, ripristina, Esc, Invio, Tab, le frecce) viene rifiutato, e così una lettera o una cifra da sola per la
+Scacchiera, dove inizia una mossa digitata: tenga premuto Alt o Ctrl insieme, o scelga un tasto funzione. Quando il
+tasto è già di un altro comando, nello stesso luogo od ovunque, la pagina dice di quale prima che qualcosa cambi:
+*Toglilo all'altro*, o *Annulla*. *Originale* restituisce a un comando il suo tasto d'origine, *Nessun tasto* glielo
+toglie. La tabella qui sopra è quella dei tasti d'origine.
+
+Anche a qualsiasi comando di Ctrl+K si può dare un tasto: *Un tasto per un comando di Ctrl+K…* lo trova da poche
+lettere, oppure Alt+Invio in Ctrl+K sul comando scelto; Ctrl+K mostra poi il suo tasto. Un tasto del genere, su una
+pagina dove il suo comando non può agire, lo dice in fondo alla finestra. *Copia la lista* mette tutti i tasti negli
+appunti, *Salva la lista come pagina…* scrive una pagina da stampare. I tasti sono conservati in `keys.json` nel
+profilo.
+
+*Tutte le impostazioni ai valori predefiniti…* in cima a **Impostazioni**, *Aspetto ai valori predefiniti…* e *Tutti
+i tasti come in origine…* elencano prima ciò che cambia, da cosa a cosa; nulla cambia prima di *Ripristina*. Motori,
+database, viste e tornei non vengono mai toccati. *Rimetti le mie* (o Ctrl+Z nella pagina Impostazioni) ripristina una
+volta le sue impostazioni.
 
 ## La pagina Home
 <!-- en: the-home-page 827b3d01 -->
@@ -1337,6 +1413,22 @@ la risposta del motore: *Dopo 4…d5 5.exd5, la risposta più giocata al livello
 collegato, la posizione e il livello, all'esploratore di Lichess; senza, niente. Bloccate con la scheda Analisi mentre
 una delle sue partite si gioca su Lichess.
 
+### Il layout della pagina Scacchiera
+<!-- en: the-board-pages-layout d2c56acd -->
+
+*Layout*, accanto a *Recenti* sopra le schede (e in Ctrl+K, *Layout: …*), dispone la Scacchiera per lo studio:
+
+- *Una scheda alla volta*: la notazione è la prima delle sei schede, come prima;
+- *Notazione sopra l'analisi*: la notazione sopra le altre cinque schede, entrambe in vista;
+- *Fianco a fianco*: la notazione e le altre schede una accanto all'altra, a destra della scacchiera;
+- *La scacchiera al centro*: la notazione a sinistra della scacchiera, le altre schede alla sua destra.
+
+Le maniglie tra la scacchiera e i pannelli, e tra la notazione e le altre schede, si trascinano: la scacchiera si
+ingrandisce o si rimpicciolisce, la notazione prende più o meno spazio. Il layout e le sue proporzioni sono conservati
+nella vista, quindi ogni vista ha il proprio; una vista con la pagina Analisi parte con la notazione sopra l'analisi,
+le altre con le schede. Una finestra troppo stretta per due pannelli accanto alla scacchiera torna a una scheda alla
+volta, e lo dice, finché non è più larga. Nessun pannello si stacca mai per fluttuare a parte.
+
 ### Notazione
 <!-- en: notation f6d73b96 -->
 
@@ -1420,6 +1512,64 @@ disegna una freccia, e lo stesso gesto ripetuto la toglie. Verde per impostazion
 con Alt, giallo con entrambi. Un clic sinistro su una casa vuota cancella i segni della mossa. I segni appartengono
 alla mossa mostrata e vengono salvati con la partita (come `[%cal]` e `[%csl]` nel PGN). Sulla scacchiera 3D, il tasto
 destro disegna sulla scacchiera e ruota la telecamera accanto a essa; anche il tasto centrale la ruota.
+
+### Sovrapposizioni: cosa attacca e cosa difende
+<!-- en: overlays-what-attacks-and-defends e519e88e -->
+
+Alt+O apre una barra di sovrapposizioni sopra la Scacchiera per lo studio; ognuna è un pulsante e una cifra, da 1 a 8,
+mentre la barra è aperta, e se ne possono attivare diverse insieme:
+
+1. *Attaccati*: i pezzi che un avversario attacca, arancione se difesi, rosso se in presa (indifesi, o attaccati da un
+   pezzo di valore minore);
+2. *Indifesi*: i pezzi che nulla del loro campo difende, attaccati o no, con un disco grigio nel loro angolo;
+3. *Controllo*: ogni casa nel colore del lato che la controlla, blu per il Bianco e arancione per il Nero, più intenso
+   quanto più la controlla;
+4. *Mobilità*: quante mosse ha ogni pezzo, nel suo angolo;
+5. *Case deboli*: i buchi davanti a ogni campo, case che nessuno dei suoi pedoni può più difendere;
+6. *Pedoni*: i pedoni isolati, doppiati e passati;
+7. *Percorso*: le case in cui è stato nella partita il pezzo sotto il mouse, da dove è partito;
+8. *Pezzo preso*: un pezzo preso, ogni casa in cui può andare colorata secondo l'analisi in corso, verde buona, gialla
+   giocabile, rossa cattiva (le mosse delle sue linee; nulla senza un'analisi).
+
+Le sovrapposizioni attive sono conservate nella vista. Durante una partita giocata online la barra è grigia e non viene
+disegnato nulla (fair play); durante una partita contro un motore o un esercizio, il giudizio sul pezzo preso è
+disattivato. Ognuna è anche in Ctrl+K.
+
+### Scacchiera libera, Chess960, specchio e colori
+<!-- en: a-free-board-chess960-mirror-and-colours 4b6ba736 -->
+
+L'editor di posizione (*Modifica la posizione*) ha, in una vista per lo studio:
+
+- *Trasforma*: *Specchia da sinistra a destra* (la colonna a diventa la colonna h), *Dall'alto in basso, colori
+  scambiati* (la stessa posizione vista dall'altro lato, e con essa il tratto) e *Colori scambiati* (ogni pezzo cambia
+  colore dove si trova). L'arrocco e l'en passant seguono, o vengono tolti quando non valgono più, e l'editor lo dice;
+- *Chess960*: una posizione di partenza dal suo numero, da 0 a 959 (518 è quella abituale), con *Disponi*, oppure *A
+  caso*; l'arrocco è allora come in Chess960;
+- *Scacchiera libera*: *Fatto* porta allora la disposizione così com'è, anche una impossibile (*Tieni come
+  diagramma*), sulla pagina Scacchiera.
+
+Su una scacchiera libera (Ctrl+K *Scacchiera libera* ne apre una sulla posizione mostrata) i pezzi si spostano a mano
+senza turni né regole: un clic ne prende uno e un altro lo posa, prendendo ciò che si trova lì; un pezzo trascinato
+fuori dalla scacchiera, o cliccato con il tasto destro, se ne va. Nulla viene scritto nella notazione, che conserva la
+partita. *Copia il diagramma* (Ctrl+Maiusc+C) mette la disposizione negli appunti come immagine; *Modifica la
+posizione* la riporta nell'editor; *Gioca da questa posizione* avvia una partita da essa quando è possibile
+(altrimenti il controllo dell'editor dice perché no); *Torna alla partita* la lascia. *Specchia*, *Dall'alto in
+basso*, *Colori scambiati* e *Partenza Chess960 a caso* sono anche in Ctrl+K.
+
+### Riprodurre una partita in automatico
+<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+
+Sulla Scacchiera per lo studio, Spazio o il pulsante di riproduzione accanto ai pulsanti di navigazione riproducono la
+partita dalla mossa mostrata, una mossa ogni 1, 2, 4 o 8 secondi (da scegliere accanto al pulsante, e conservato); una
+mossa commentata resta il doppio. Esc, un tasto di navigazione o un clic sulla scacchiera la ferma, e si ferma alla
+fine della linea.
+
+Le partite della lista di un database si riproducono una dopo l'altra come presentazione: nella lista, Ctrl+K
+*Riproduci queste partite come presentazione* prende le partite scelte, altrimenti la lista così come è filtrata. La
+scacchiera riempie la pagina con i giocatori sopra e sotto di essa, la mossa e il posto della partita nella lista; non
+c'è niente da cliccare. Spazio mette in pausa, la freccia destra passa alla partita successiva, Esc termina la
+presentazione; dopo l'ultima partita ricomincia, a meno che non sia stato scelto Ctrl+K *La presentazione: fermarsi
+dopo l'ultima partita*. Nessuna delle due parte durante una partita giocata online o contro un motore.
 
 ### Intestazioni
 <!-- en: headers 4e8fbaae -->

@@ -354,7 +354,7 @@ std::vector<App::SettingChange> App::defaultChanges(DefaultsScope scope) const {
         };
         add(TR("Pieces in the notation"), letters(s), letters(d));
         const auto coords = [](appearance::Coordinates c) -> std::string {
-            return c == appearance::Coordinates::None      ? TR("None")
+            return c == appearance::Coordinates::None      ? TR("No coordinates")
                    : c == appearance::Coordinates::Outside ? TR("Around the board")
                                                            : TR("In the squares");
         };

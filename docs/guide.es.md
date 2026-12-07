@@ -261,7 +261,7 @@ gráfico; si no lo hay, inicie el programa con `SDL_VIDEODRIVER=x11`. Cuando nin
 mensaje lo indica antes de que el programa termine.
 
 ### Apariencia
-<!-- en: appearance 312266af -->
+<!-- en: appearance 909dfb19 -->
 
 **Ajustes** > *Apariencia* elige el aspecto de todos los tableros del programa (el mosaico en directo y la partida
 seguida, los tableros separados, la pantalla grande, una partida reproducida en *Partidas*, la pestaña *Aperturas*,
@@ -287,7 +287,8 @@ las aperturas de un libro), con un pequeño tablero junto a las opciones que las
   jugada de la partida seguida, en *Directo* y en la pantalla grande, y uno más pesado en una captura; no en todas
   las partidas del mosaico. *Volumen*, y *Probar una jugada* / *Probar una captura* para oírlos. Los sonidos los
   genera el programa (ningún archivo de sonido); el dispositivo de sonido solo se abre mientras están activados, y
-  cuando no hay ninguno el registro dice por qué y el programa permanece en silencio.
+  cuando no hay ninguno el registro dice por qué y el programa permanece en silencio. En una vista para estudiar, una
+  tabla de sonidos y lugares ocupa su lugar (consulte [Sonidos en sus partidas](#sonidos-en-sus-partidas)).
 
 - **Figuras en la notación** (activado por defecto): las jugadas de la página Tablero, en su lista de jugadas y en las
   líneas de su análisis, se escriben con las piezas del juego elegido arriba (Nf3 pasa a ser un caballo y f3);
@@ -306,6 +307,50 @@ pantalla grande cuando *Logotipos* está activado (arriba), y en la página web 
 la carpeta `logos` del perfil, así que el original puede moverse o borrarse y el perfil trasladarse entero; *Quitar* la
 retira (y su copia, salvo que otro motor la tenga). El logo puede cambiarse mientras el motor juega. Mientras los
 logotipos estén desactivados, la ficha lo dice, con *Mostrar los logotipos*.
+
+### El aspecto del tablero y la entrada de jugadas
+<!-- en: the-boards-display-and-input c34d5a8a -->
+
+En una vista para estudiar, *Apariencia* tiene las opciones propias del espacio Ajedrez para sus tableros (el Tablero
+de estudio, las partidas jugadas en él, la presentación de una lista); los tableros del espacio Motores conservan sus
+coordenadas en las casillas, y su entrada:
+
+- **Coordenadas**: *Ninguna*, *En las casillas* (como antes) o *Alrededor del tablero*, las letras debajo de él y las
+  cifras a su izquierda, con el tablero un poco más pequeño para dejarles sitio.
+- **Jugadas**: una pieza se desliza hasta su casilla, *Sin animación*, *Rápido*, *Normal* (por defecto) o *Lento*: las
+  jugadas hechas, las jugadas recorridas con las flechas, las del rival. Una pieza soltada con el ratón no vuelve a
+  deslizarse.
+- **Entrada**: *Basta un clic* juega, con un clic sobre ella, una pieza que tiene una sola jugada legal, y lleva a una
+  casilla, con un clic sobre la casilla, la única pieza que puede llegar a ella. *Promover siempre a dama* convierte en
+  dama un peón que llega a la última fila; con Alt pulsada al soltarlo se ofrecen las demás piezas. Ambas están
+  desactivadas al principio.
+- **Tablero**: tres tableros con veta junto a los colores lisos, *Madera clara*, *Nogal* y *Mármol*; la veta la dibuja
+  el programa, así que no lleva ninguna imagen.
+- **Notación**: las jugadas en *La fuente de la interfaz*, *Con serifas* (una fuente con serifas del sistema: DejaVu
+  Serif, Noto Serif o Liberation Serif en Linux, Georgia o Times en Windows y macOS; sin ninguna, se usa la fuente de la
+  interfaz, y la página lo dice) o *Ancho fijo*; al 90, 100, 115 o 130 % del tamaño de la interfaz; y sus piezas como
+  las *Figuras* del juego, *Las letras de la interfaz*, o las letras de otro idioma (inglés K Q R B N, alemán K D T L
+  S, francés R D T F C…), para leer un libro escrito en él. El PGN conserva las letras inglesas.
+
+Cada opción se ve enseguida en el pequeño tablero de al lado y en la página Tablero.
+
+### Sonidos en sus partidas
+<!-- en: sounds-in-your-games 1d26c43c -->
+
+En una vista para estudiar, *Apariencia* > *Sonidos* reemplaza la línea de los sonidos de las jugadas por una tabla.
+*Sonidos en sus partidas* los activa (desactivados al principio), con su *Volumen*; luego cada sonido se marca donde se
+oye:
+
+- los sonidos: *Una jugada* (un golpe), *Una captura* (más pesado), *Un jaque* (más seco), *El reloj con poco tiempo*
+  (dos tics, una vez por partida, por debajo de una décima parte de su tiempo o de diez segundos) y *El final de la
+  partida* (dos notas suaves descendentes); *Probar* reproduce cada uno;
+- los lugares: *Directo, pantalla grande* (la partida seguida, como antes), *Tablero de estudio* (las jugadas hechas y
+  las recorridas hacia delante; desactivado al principio), *Contra un motor*, *En Lichess* y *Entrenamiento*.
+
+Una jugada reproduce el más fuerte de sus sonidos que esté marcado: el final, un jaque, una captura, una jugada. *Un
+sonido cuando el análisis da un vuelco* reproduce dos notas ascendentes cuando el análisis del Tablero de estudio cambia
+un peón o más, o encuentra un mate, para que usted levante la vista a tiempo; nunca durante una partida. Los sonidos los
+genera el programa; sin dispositivo de sonido, el registro dice por qué y el programa permanece en silencio.
 
 ### El tablero 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -341,7 +386,10 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts 8a3188db -->
+<!-- en: keyboard-shortcuts d61977b3 -->
+
+Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
+restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 
 | Teclas | Dónde | Qué hacen |
 |---|---|---|
@@ -385,6 +433,10 @@ licencia MIT; *Apariencia* enlaza con ellas.
 | <kbd>Alt</kbd>+<kbd>H</kbd> | El Tablero de estudio | Desplegar las cabeceras de la partida (una pista durante una partida contra un motor) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | El Tablero de estudio | Las pestañas Notación, Análisis, Árbol, Referencias, Preguntas y Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | El Tablero de estudio | El asistente comenta la jugada |
+| <kbd>Alt</kbd>+<kbd>O</kbd>, luego <kbd>1</kbd> … <kbd>8</kbd> | El Tablero de estudio | La barra de capas; activar o desactivar cada capa |
+| <kbd>Espacio</kbd> | El Tablero de estudio | Reproducir la partida automáticamente; otra vez: detenerla |
+| <kbd>Espacio</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | La presentación de una lista | Pausa, la partida siguiente, fin de la presentación |
+| <kbd>Alt</kbd>+<kbd>Intro</kbd> | La paleta de comandos | Una tecla propia para el comando elegido |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | El Tablero de estudio | ¿Por qué no? La jugada probada frente a la de la partida, o la de la partida frente a la mejor de la revisión |
 | <kbd>Espacio</kbd>, <kbd>Intro</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | La visita guiada | «No lo sé», el siguiente momento, por qué no otra jugada, detener |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Mayús</kbd>+<kbd>N</kbd> | El Tablero de estudio | Lo que hacen F, A, X, G, N y Mayús+N en el Tablero de los motores (aquí las letras escriben jugadas) |
@@ -445,6 +497,29 @@ licencia MIT; *Apariencia* enlaza con ellas.
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Convertir una cuenta en bot de Lichess, con su nombre escrito | Convertirla en bot; cancelar |
 | <kbd>Intro</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | La consola de un motor | Enviar la línea; recuperar las líneas anteriores |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | El modo sin interfaz gráfica | Detenerse tras las partidas en juego |
+
+### Sus teclas, y restablecer los ajustes
+<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+
+En una vista para estudiar, **Ajustes** > *Teclas* enumera los comandos cuya tecla se puede cambiar, según dónde actúan
+(*En todas partes*, *El Tablero*, *La lista de partidas*), con una búsqueda por nombre o por tecla. *Cambiar* y luego
+una tecla se la da al comando; Esc la deja como estaba. Una tecla del sistema (copiar, pegar, cortar, seleccionar todo,
+deshacer, rehacer, Esc, Intro, Tab, las flechas) se rechaza, y también una letra o una cifra sola para el Tablero, donde
+empieza una jugada escrita: mantenga pulsada Alt o Ctrl con ella, o elija una tecla de función. Cuando la tecla ya es de
+otro comando, en el mismo lugar o en todas partes, la página dice de cuál antes de que nada cambie: *Quitársela*, o
+*Cancelar*. *Original* devuelve a un comando su tecla original, *Sin tecla* se la quita. La tabla de arriba es la de las
+teclas originales.
+
+A cualquier comando de Ctrl+K también se le puede dar una tecla: *Una tecla para un comando de Ctrl+K…* lo encuentra
+por unas pocas letras, o Alt+Intro en Ctrl+K sobre el comando elegido; Ctrl+K muestra entonces su tecla. Una tecla así,
+en una página donde su comando no puede actuar, lo dice en la parte inferior de la ventana. *Copiar la lista* pone todas
+las teclas en el portapapeles, *Guardar la lista como página…* escribe una página para imprimir. Las teclas se guardan
+en `keys.json`, en el perfil.
+
+*Restablecer todos los ajustes por defecto…* arriba de **Ajustes**, *Restablecer la apariencia por defecto…* y
+*Restablecer las teclas originales…* enumeran primero lo que cambia, de qué a qué; nada cambia antes de *Restablecer*.
+Los motores, las bases de datos, las vistas y los torneos nunca se tocan. *Recuperar los míos* (o Ctrl+Z en la página
+Ajustes) devuelve sus ajustes una vez.
 
 ## La página Inicio
 <!-- en: the-home-page 827b3d01 -->
@@ -1340,6 +1415,23 @@ jugadas prácticas necesitan el análisis en marcha (Alt+A). Lo que sale de la m
 posición y el nivel, al explorador de Lichess; sin ella, nada. Se bloquea con la pestaña Análisis mientras se juega en
 Lichess una de sus partidas.
 
+### La disposición de la página Tablero
+<!-- en: the-board-pages-layout d2c56acd -->
+
+*Disposición*, junto a *Recientes* encima de las pestañas (y en Ctrl+K, *Disposición: …*), organiza el Tablero de
+estudio:
+
+- *Una pestaña cada vez*: la notación es la primera de las seis pestañas, como antes;
+- *Notación sobre el análisis*: la notación encima de las otras cinco pestañas, ambas a la vista;
+- *Lado a lado*: la notación y las otras pestañas una junto a otra, a la derecha del tablero;
+- *El tablero en el centro*: la notación a la izquierda del tablero, las otras pestañas a su derecha.
+
+Los tiradores entre el tablero y los paneles, y entre la notación y las otras pestañas, se arrastran: el tablero crece o
+se encoge, la notación ocupa más o menos sitio. La disposición y sus proporciones se guardan en la vista, así que cada
+vista conserva la suya; una vista con la página Análisis empieza con la notación sobre el análisis, las demás con
+pestañas. Una ventana demasiado estrecha para dos paneles junto al tablero vuelve a una pestaña cada vez, y lo dice,
+hasta que sea más ancha. Ningún panel flota nunca aparte.
+
 ### Notación
 <!-- en: notation f6d73b96 -->
 
@@ -1424,6 +1516,65 @@ una flecha, y lo mismo otra vez la quita. Verde por defecto, rojo con Mayús, az
 con el botón izquierdo en una casilla vacía borra las marcas de la jugada. Las marcas pertenecen a la jugada mostrada y
 se guardan con la partida (como `[%cal]` y `[%csl]` en el PGN). En el tablero 3D, el botón derecho dibuja sobre el
 tablero y, fuera de él, gira la cámara; el botón central también la gira.
+
+### Capas: lo que ataca y lo que defiende
+<!-- en: overlays-what-attacks-and-defends e519e88e -->
+
+Alt+O abre una barra de capas encima del Tablero de estudio; cada capa es un botón y una cifra, del 1 al 8, mientras la
+barra está abierta, y pueden estar activadas varias a la vez:
+
+1. *Atacadas*: las piezas que ataca un rival, en naranja cuando están defendidas, en rojo cuando están colgadas (sin
+   defensa, o atacadas por una pieza de menor valor);
+2. *Indefensas*: las piezas que nada de su bando defiende, atacadas o no, con un disco gris en su esquina;
+3. *Control*: cada casilla del color del bando que la controla, azul para las blancas y naranja para las negras, más
+   intenso cuanto más la controla;
+4. *Movilidad*: cuántas jugadas tiene cada pieza, en su esquina;
+5. *Casillas débiles*: los agujeros delante de cada campo, casillas que ya ningún peón propio puede defender;
+6. *Peones*: los peones aislados, doblados y pasados;
+7. *Recorrido*: las casillas por las que pasó en la partida la pieza bajo el ratón, desde donde empezó;
+8. *Pieza tomada*: una pieza tomada, cada casilla a la que puede ir teñida según el análisis en marcha, verde buena,
+   amarillo jugable, rojo mala (las jugadas de sus líneas; nada sin análisis).
+
+Las capas activadas se guardan en la vista. Durante una partida jugada en línea la barra aparece en gris y no se dibuja
+nada (juego limpio); durante una partida contra un motor o un ejercicio, el veredicto de la pieza tomada está
+desactivado. Cada capa está también en Ctrl+K.
+
+### Un tablero libre, Chess960, espejo y colores
+<!-- en: a-free-board-chess960-mirror-and-colours 4b6ba736 -->
+
+El editor de posiciones (*Editar la posición*) tiene, en una vista para estudiar:
+
+- *Transformar*: *Reflejar de izquierda a derecha* (la columna a pasa a ser la columna h), *De arriba abajo, colores
+  invertidos* (la misma posición vista desde el otro lado, y con ella el bando que juega) y *Colores invertidos* (cada
+  pieza cambia de color donde está). El enroque y la captura al paso siguen, o se quitan cuando ya no encajan, y el
+  editor lo dice;
+- *Chess960*: una posición inicial por su número, de 0 a 959 (518 es la posición habitual), con *Colocar*, o *Al
+  azar*; el enroque es entonces como en Chess960;
+- *Tablero libre*: *Listo* lleva entonces la colocación tal como está, incluso una imposible (*Conservar como
+  diagrama*), a la página Tablero.
+
+En un tablero libre (Ctrl+K *Tablero libre* abre uno con la posición mostrada) las piezas se mueven a mano sin turnos ni
+reglas: un clic toma una y otro la deja, capturando lo que haya allí; una pieza arrastrada fuera del tablero, o con un
+clic derecho, desaparece. Nada se escribe en la notación, que conserva la partida. *Copiar el diagrama* (Ctrl+Mayús+C)
+pone la colocación en el portapapeles como imagen; *Editar la posición* la devuelve al editor; *Jugar desde esta
+posición* empieza una partida desde ella una vez que es posible (si no, la comprobación del editor dice por qué);
+*Volver a la partida* sale del tablero libre. *Reflejar*, *De arriba abajo*, *Colores invertidos* y *Posición inicial
+de Chess960 al azar* también están en Ctrl+K.
+
+### Reproducir una partida automáticamente
+<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+
+En el Tablero de estudio, Espacio o el botón de reproducción junto a los botones de navegación reproduce la partida
+desde la jugada mostrada, una jugada cada 1, 2, 4 u 8 segundos (se elige junto al botón, y se conserva); una jugada
+comentada se queda el doble. Esc, una tecla de jugada o un clic en el tablero la detienen, y se detiene al final de la
+línea.
+
+Las partidas de la lista de una base de datos se reproducen una tras otra como presentación: en la lista, Ctrl+K
+*Reproducir estas partidas como presentación* toma las partidas elegidas, si no la lista tal como está filtrada. El
+tablero llena la página con los jugadores encima y debajo de él, la jugada y el lugar de la partida en la lista; no hay
+nada que pulsar. Espacio pone en pausa, la flecha derecha pasa a la partida siguiente, Esc termina la presentación; tras
+la última partida vuelve a empezar, salvo que se haya elegido Ctrl+K *La presentación: detenerse tras la última
+partida*. Ni la reproducción ni la presentación empiezan durante una partida jugada en línea o contra un motor.
 
 ### Cabeceras
 <!-- en: headers 4e8fbaae -->

@@ -271,7 +271,7 @@ es keinen, starten Sie das Programm mit `SDL_VIDEODRIVER=x11`. Funktioniert kein
 das, bevor das Programm endet.
 
 ### Darstellung
-<!-- en: appearance 312266af -->
+<!-- en: appearance 909dfb19 -->
 
 **Einstellungen** > *Darstellung* legt fest, wie jedes Brett des Programms aussieht (das Live-Mosaik und die
 verfolgte Partie, die abgetrennten Bretter, das Großbild, eine in *Partien* nachgespielte Partie, der Tab
@@ -296,7 +296,8 @@ verfolgte Partie, die abgetrennten Bretter, das Großbild, eine in *Partien* nac
   Partie, in *Live* und auf dem Großbild, und ein schwereres für ein Schlagen; nicht für jede Partie des Mosaiks.
   *Lautstärke*, und *Zug anhören* / *Schlagen anhören*, um sie zu hören. Die Töne erzeugt das Programm selbst (keine
   Tondatei); das Audiogerät wird nur geöffnet, solange sie eingeschaltet sind, und gibt es keines, sagt das Protokoll,
-  warum, und das Programm bleibt stumm.
+  warum, und das Programm bleibt stumm. In einer Ansicht fürs Studium tritt eine Tabelle der Töne und Orte an ihre
+  Stelle (siehe [Töne in Ihren Partien](#töne-in-ihren-partien)).
 
 - **Figurinen in der Notation** (standardmäßig an): Die Züge der Seite Brett, in ihren Zügen und in den Linien ihrer
   Analyse, werden mit den Figuren des oben gewählten Satzes geschrieben (aus Nf3 werden ein Springer und f3); aus, mit Buchstaben.
@@ -314,6 +315,50 @@ Großbild, wenn *Logos* eingeschaltet ist (oben), und auf der Webseite der Über
 `logos` des Profils kopiert, so dass das Original verschoben oder gelöscht und das Profil als Ganzes verschoben werden
 kann; *Entfernen* nimmt es weg (und seine Kopie, sofern keine andere Engine sie hat). Das Logo lässt sich ändern,
 während die Engine spielt. Solange die Logos aus sind, sagt die Karte es, mit *Logos anzeigen*.
+
+### Anzeige und Eingabe des Bretts
+<!-- en: the-boards-display-and-input c34d5a8a -->
+
+In einer Ansicht fürs Studium hat die *Darstellung* eigene Einstellungen des Bereichs Schach für seine Bretter (das
+Brett fürs Studium, die dort gespielten Partien, die Vorführung einer Liste); die Bretter des Bereichs Engines behalten
+ihre Koordinaten in den Feldern und ihre Eingabe:
+
+- **Koordinaten**: *Keine*, *In den Feldern* (wie bisher) oder *Um das Brett*, die Buchstaben darunter und die Ziffern
+  links davon, das Brett dafür etwas kleiner.
+- **Züge**: Eine Figur gleitet auf ihr Feld, *Nicht animiert*, *Schnell*, *Normal* (der Standard) oder *Langsam*: die
+  gespielten Züge, die mit den Pfeiltasten durchgegangenen, die des Gegners. Eine mit der Maus abgesetzte Figur gleitet
+  nicht noch einmal.
+- **Eingabe**: *Ein Klick genügt* spielt eine Figur, die einen einzigen legalen Zug hat, mit einem Klick auf sie, und
+  zieht eine Figur auf ein Feld, das eine einzige Figur erreichen kann, mit einem Klick auf das Feld. *Immer in eine
+  Dame umwandeln* macht einen Bauern, der die letzte Reihe erreicht, zur Dame; wird beim Absetzen Alt gehalten, werden
+  die anderen Figuren angeboten. Beide sind anfangs aus.
+- **Brett**: drei Bretter mit Maserung neben den flachen Farben, *Helles Holz*, *Nussbaum* und *Marmor*; die Maserung
+  zeichnet das Programm selbst, es kommt also kein Bild dazu.
+- **Notation**: die Züge in *Die Schrift der Oberfläche*, *Mit Serifen* (eine Serifenschrift des Systems: DejaVu Serif,
+  Noto Serif oder Liberation Serif unter Linux, Georgia oder Times unter Windows und macOS; ohne eine solche wird die
+  Schrift der Oberfläche verwendet, und die Seite sagt es) oder *Feste Breite*; mit 90, 100, 115 oder 130 % der Größe
+  der Oberfläche; und ihre Figuren als *Figurinen* des Satzes, *Die Buchstaben der Oberfläche* oder die Buchstaben
+  einer anderen Sprache (Englisch K Q R B N, Deutsch K D T L S, Französisch R D T F C…), um ein in ihr geschriebenes
+  Buch zu lesen. Das PGN behält die englischen Buchstaben.
+
+Jede Wahl ist sofort auf dem kleinen Brett daneben und auf der Seite Brett zu sehen.
+
+### Töne in Ihren Partien
+<!-- en: sounds-in-your-games 1d26c43c -->
+
+In einer Ansicht fürs Studium ersetzt *Darstellung* > *Töne* die Zeile der Zugtöne durch eine Tabelle. *Töne in Ihren
+Partien* schaltet sie ein (anfangs aus), mit ihrer *Lautstärke*; dann wird jeder Ton dort angehakt, wo er zu hören ist:
+
+- die Töne: *Ein Zug* (ein Klopfen), *Ein Schlagzug* (schwerer), *Ein Schachgebot* (schärfer), *Knappe Zeit auf der
+  Uhr* (zwei Ticks, einmal pro Partie, unter einem Zehntel Ihrer Zeit oder zehn Sekunden) und *Das Ende der Partie*
+  (zwei sanfte, fallende Töne); *Anhören* spielt jeden ab;
+- die Orte: *Live, Großbild* (die verfolgte Partie, wie bisher), *Brett fürs Studium* (die gespielten und die vorwärts
+  durchgegangenen Züge; anfangs aus), *Gegen eine Engine*, *Auf Lichess* und *Training*.
+
+Ein Zug spielt den stärksten seiner angehakten Töne: das Ende, ein Schachgebot, ein Schlagzug, ein Zug. *Ein Ton, wenn
+die Analyse umschlägt* spielt zwei steigende Töne, wenn sich die Analyse des Bretts fürs Studium um einen Bauern oder
+mehr bewegt oder ein Matt findet, damit Sie rechtzeitig aufschauen; nie während einer Partie. Die Töne erzeugt das
+Programm selbst; ohne Audiogerät sagt das Protokoll, warum, und das Programm bleibt stumm.
 
 ### Das 3D-Brett
 <!-- en: the-3d-board cc0dd596 -->
@@ -350,7 +395,10 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts 8a3188db -->
+<!-- en: keyboard-shortcuts d61977b3 -->
+
+Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
+Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
 
 | Tasten | Wo | Was sie tun |
 |---|---|---|
@@ -394,6 +442,10 @@ der MIT-Lizenz; die *Darstellung* verlinkt sie.
 | <kbd>Alt</kbd>+<kbd>H</kbd> | Das Brett fürs Studium | Die Kopfdaten der Partie aufklappen (ein Hinweis während einer Partie gegen eine Engine) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | Das Brett fürs Studium | Die Tabs Notation, Analyse, Baum, Referenzen, Fragen und Endspiele |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Das Brett fürs Studium | Der Assistent kommentiert den Zug |
+| <kbd>Alt</kbd>+<kbd>O</kbd>, dann <kbd>1</kbd> … <kbd>8</kbd> | Das Brett fürs Studium | Die Leiste der Einblendungen; jede Einblendung an oder aus |
+| <kbd>Leertaste</kbd> | Das Brett fürs Studium | Die Partie automatisch nachspielen; noch einmal: anhalten |
+| <kbd>Leertaste</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | Die Vorführung einer Liste | Pause, die nächste Partie, Ende der Vorführung |
+| <kbd>Alt</kbd>+<kbd>Enter</kbd> | Die Befehlspalette | Eine eigene Taste für den gewählten Befehl |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | Das Brett fürs Studium | Warum nicht? Der probierte Zug gegen den der Partie oder der Zug der Partie gegen den besten der Auswertung |
 | <kbd>Leertaste</kbd>, <kbd>Enter</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | Der geführte Rundgang | „Ich weiß es nicht“, der nächste Moment, warum nicht ein anderer Zug, anhalten |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd> | Das Brett fürs Studium | Was F, A, X, G, N und Umschalt+N auf dem Brett für die Engine-Analyse tun (auf diesem Brett tippen die Buchstaben Züge) |
@@ -454,6 +506,29 @@ der MIT-Lizenz; die *Darstellung* verlinkt sie.
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Ein Konto zum Lichess-Bot machen, sein Name eingetippt | Zum Bot machen; abbrechen |
 | <kbd>Enter</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Die Konsole einer Engine | Die Zeile senden; die früheren Zeilen zurückholen |
 | <kbd>Strg</kbd>+<kbd>C</kbd> | Der Headless-Modus | Nach den laufenden Partien anhalten |
+
+### Ihre Tasten und die Einstellungen zurück auf Standard
+<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+
+In einer Ansicht fürs Studium listet **Einstellungen** > *Tasten* die Befehle auf, deren Taste sich ändern lässt, nach
+dem Ort, an dem sie wirken (*Überall*, *Brett*, *Die Partieliste*), mit einer Suche nach Name oder Taste. *Ändern*,
+dann eine Taste, gibt sie dem Befehl; Esc lässt sie, wie sie war. Eine Taste des Systems (Kopieren, Einfügen,
+Ausschneiden, Alles auswählen, Rückgängig, Wiederherstellen, Esc, Enter, Tab, die Pfeiltasten) wird abgelehnt, ebenso
+ein Buchstabe oder eine Ziffer allein für das Brett, wo er einen getippten Zug beginnt: Halten Sie Alt oder Strg dazu
+gedrückt, oder nehmen Sie eine Funktionstaste. Gehört die Taste schon einem anderen Befehl, am selben Ort oder überall,
+sagt die Seite, wem, bevor sich etwas ändert: *Dort wegnehmen* oder *Abbrechen*. *Ursprünglich* gibt einem Befehl seine
+ursprüngliche Taste zurück, *Keine Taste* nimmt sie weg. Die Tabelle oben ist die der ursprünglichen Tasten.
+
+Auch jeder Befehl von Strg+K kann eine Taste bekommen: *Eine Taste für einen Befehl von Strg+K…* findet ihn über einige
+Buchstaben, oder Alt+Enter in Strg+K auf dem gewählten Befehl; Strg+K zeigt dann seine Taste. Auf einer Seite, auf der
+ihr Befehl nicht wirken kann, sagt eine solche Taste das unten im Fenster. *Liste kopieren* legt alle Tasten in die
+Zwischenablage, *Liste als Seite speichern…* schreibt eine Seite zum Drucken. Die Tasten werden in `keys.json` im
+Profil gespeichert.
+
+*Alle Einstellungen auf Standard zurücksetzen…* oben in den **Einstellungen**, *Darstellung auf Standard zurücksetzen…*
+und *Alle Tasten auf die ursprünglichen zurücksetzen…* listen zuerst auf, was sich ändert, von was zu was; nichts
+ändert sich vor *Zurücksetzen*. Engines, Datenbanken, Ansichten und Turniere werden nie angetastet. *Meine zurückholen*
+(oder Strg+Z auf der Seite Einstellungen) stellt Ihre Einstellungen einmal wieder her.
 
 ## Die Startseite
 <!-- en: the-home-page 827b3d01 -->
@@ -1379,6 +1454,22 @@ für Schwarz), die von 6.Sxf7 bestraft wird.* Die praktischen Züge brauchen die
 Computer verlässt: mit einem verknüpften Konto die Stellung und das Niveau, an den Explorer von Lichess; ohne Konto
 nichts. Gesperrt mit dem Tab Analyse, solange eine Ihrer Partien auf Lichess gespielt wird.
 
+### Das Layout der Seite Brett
+<!-- en: the-board-pages-layout d2c56acd -->
+
+*Layout*, neben *Zuletzt* über den Tabs (und in Strg+K, *Layout: …*), ordnet das Brett fürs Studium an:
+
+- *Jeweils ein Tab*: Die Notation ist der erste der sechs Tabs, wie bisher;
+- *Notation über der Analyse*: die Notation über den fünf anderen Tabs, beide im Blick;
+- *Nebeneinander*: die Notation und die anderen Tabs nebeneinander, rechts vom Brett;
+- *Das Brett in der Mitte*: die Notation links vom Brett, die anderen Tabs rechts davon.
+
+Die Griffe zwischen dem Brett und den Bereichen und zwischen der Notation und den anderen Tabs lassen sich ziehen: Das
+Brett wächst oder schrumpft, die Notation nimmt mehr oder weniger Platz ein. Das Layout und seine Anteile werden in der
+Ansicht gespeichert, so dass jede Ansicht ihr eigenes behält; eine Ansicht mit der Seite Analyse beginnt mit der
+Notation über der Analyse, die anderen mit Tabs. Ein Fenster, das für zwei Bereiche neben dem Brett zu schmal ist,
+kehrt zu jeweils einem Tab zurück und sagt es, bis es breiter ist. Kein Bereich schwebt je für sich.
+
 ### Notation
 <!-- en: notation f6d73b96 -->
 
@@ -1465,6 +1556,67 @@ anderen zeichnet einen Pfeil, und dasselbe noch einmal entfernt ihn. Standardmä
 Alt, gelb mit beiden. Ein Linksklick auf ein leeres Feld löscht die Markierungen des Zugs. Die Markierungen gehören zum
 gezeigten Zug und werden mit der Partie gespeichert (als `[%cal]` und `[%csl]` im PGN). Auf dem 3D-Brett zeichnet die
 rechte Maustaste auf dem Brett und dreht daneben die Kamera; die mittlere Maustaste dreht sie ebenfalls.
+
+### Einblendungen: was angreift und deckt
+<!-- en: overlays-what-attacks-and-defends e519e88e -->
+
+Alt+O öffnet über dem Brett fürs Studium eine Leiste mit Einblendungen; jede ist ein Knopf und, solange die Leiste offen
+ist, eine Ziffer von 1 bis 8, und mehrere können zugleich an sein:
+
+1. *Angegriffen*: die Figuren, die ein Gegner angreift, orange, wenn sie gedeckt sind, rot, wenn sie hängen (ungedeckt
+   oder von einer geringerwertigen Figur angegriffen);
+2. *Ungedeckt*: die Figuren, die nichts von ihrer eigenen Seite deckt, angegriffen oder nicht, eine graue Scheibe in
+   ihrer Ecke;
+3. *Kontrolle*: jedes Feld in der Farbe der Seite, die es beherrscht, blau für Weiß und orange für Schwarz, umso
+   kräftiger, je stärker sie es beherrscht;
+4. *Mobilität*: wie viele Züge jede Figur hat, in ihrer Ecke;
+5. *Schwache Felder*: die Löcher vor jedem Lager, Felder, die keiner seiner Bauern mehr decken kann;
+6. *Bauern*: die isolierten Bauern, die Doppelbauern und die Freibauern;
+7. *Weg*: die Felder, auf denen die Figur unter der Maus in der Partie stand, von ihrem Ausgangsfeld an;
+8. *Aufgenommene Figur*: eine aufgenommene Figur, jedes Feld, auf das sie ziehen kann, von der laufenden Analyse
+   eingefärbt, grün gut, gelb spielbar, rot schlecht (die Züge ihrer Linien; ohne Analyse nichts).
+
+Die eingeschalteten Einblendungen werden in der Ansicht gespeichert. Während einer online gespielten Partie ist die
+Leiste ausgegraut, und nichts wird gezeichnet (Fairplay); während einer Partie gegen eine Engine oder einer Übung ist das
+Urteil der aufgenommenen Figur aus. Jede steht auch in Strg+K.
+
+### Ein freies Brett, Chess960, Spiegel und Farben
+<!-- en: a-free-board-chess960-mirror-and-colours 4b6ba736 -->
+
+Der Stellungseditor (*Stellung bearbeiten*) hat in einer Ansicht fürs Studium:
+
+- *Transformieren*: *Links-rechts spiegeln* (aus der a-Linie wird die h-Linie), *Oben nach unten, Farben getauscht*
+  (dieselbe Stellung von der anderen Seite gesehen, die Seite am Zug mit ihr) und *Farben getauscht* (jeder Stein
+  wechselt an seinem Platz die Farbe). Rochade und en passant folgen oder entfallen, wenn sie nicht mehr passen, und der
+  Editor sagt es;
+- *Chess960*: eine Ausgangsstellung nach ihrer Nummer, 0 bis 959 (518 ist die übliche Stellung), mit *Aufstellen*,
+  oder *Zufällig*; die Rochade ist dann wie in Chess960;
+- *Freies Brett*: *Fertig* übernimmt dann die Aufstellung, wie sie ist, auch eine, die nicht vorkommen kann (*Als
+  Diagramm behalten*), auf die Seite Brett.
+
+Auf einem freien Brett (Strg+K *Freies Brett* öffnet eines mit der gezeigten Stellung) werden die Steine von Hand
+gezogen, ohne abwechselnde Züge und ohne Regeln: Ein Klick nimmt einen auf, ein weiterer setzt ihn ab und nimmt, was
+dort steht; ein vom Brett gezogener oder mit der rechten Maustaste angeklickter Stein verschwindet. Nichts wird in die
+Notation geschrieben, die die Partie behält. *Diagramm kopieren* (Strg+Umschalt+C) legt die Aufstellung als Bild in die
+Zwischenablage; *Stellung bearbeiten* bringt sie zurück in den Editor; *Von dieser Stellung aus spielen* startet eine
+Partie von ihr aus, sobald sie vorkommen kann (sonst sagt die Prüfung des Editors, warum nicht); *Zurück zur Partie*
+verlässt das freie Brett. *Links-rechts spiegeln*, *Oben nach unten*, *Farben getauscht* und *Zufällige
+Chess960-Ausgangsstellung* stehen auch in Strg+K.
+
+### Eine Partie automatisch nachspielen
+<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+
+Auf dem Brett fürs Studium spielt die Leertaste oder der Abspielknopf neben den Navigationsknöpfen die Partie ab dem
+gezeigten Zug nach, ein Zug alle 1, 2, 4 oder 8 Sekunden (neben dem Knopf gewählt und gespeichert); ein kommentierter
+Zug bleibt doppelt so lange stehen. Esc, eine Zugtaste oder ein Klick auf das Brett beendet das Nachspielen, und am Ende
+der Linie hält es an.
+
+Die Partien der Liste einer Datenbank werden als Vorführung nacheinander nachgespielt: In der Liste nimmt Strg+K *Diese
+Partien als Vorführung nachspielen* die gewählten Partien, sonst die Liste, wie sie gefiltert ist. Das Brett füllt die
+Seite, mit den Spielern darüber und darunter, dem Zug und dem Platz der Partie in der Liste; nichts muss angeklickt
+werden. Die Leertaste pausiert, die Pfeiltaste nach rechts geht zur nächsten Partie, Esc beendet die Vorführung; nach
+der letzten Partie beginnt sie von vorn, es sei denn, Strg+K *Die Vorführung: nach der letzten Partie anhalten* wurde
+gewählt. Keines von beiden startet während einer online oder gegen eine Engine gespielten Partie.
 
 ### Kopfdaten
 <!-- en: headers 4e8fbaae -->

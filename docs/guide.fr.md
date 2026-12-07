@@ -264,7 +264,7 @@ graphique ; s'il n'y en a pas, lancez le programme avec `SDL_VIDEODRIVER=x11`. Q
 fonctionne, un message le dit avant que le programme se termine.
 
 ### Apparence
-<!-- en: appearance 312266af -->
+<!-- en: appearance 909dfb19 -->
 
 **Réglages** > *Apparence* choisit l'aspect de chaque échiquier du programme (la mosaïque en direct et la partie
 suivie, les échiquiers détachés, le grand écran, une partie rejouée dans *Parties*, l'onglet *Ouvertures*, les
@@ -289,7 +289,8 @@ ouvertures d'un livre), avec, à côté des choix, un petit échiquier qui les m
   partie suivie, dans *Direct* et sur le grand écran, et un plus lourd pour une prise ; pas pour chaque partie de la
   mosaïque. *Volume*, et *Essayer un coup* / *Essayer une prise* pour les entendre. Les sons sont produits par le
   programme (aucun fichier son) ; le périphérique audio n'est ouvert que lorsqu'ils sont activés, et quand il n'y en a
-  pas, le journal dit pourquoi et le programme reste muet.
+  pas, le journal dit pourquoi et le programme reste muet. Dans une vue pour l'étude, un tableau des sons et des lieux
+  prend sa place (voir [Les sons dans vos parties](#les-sons-dans-vos-parties)).
 
 - **Figurines dans la notation** (activées par défaut) : les coups de la page Échiquier, dans ses coups et dans les
   lignes de son analyse, sont écrits avec les pièces du jeu choisi plus haut (Nf3 devient un cavalier et f3) ;
@@ -308,6 +309,49 @@ grand écran quand les *Logos* sont activés (plus haut), et sur la page web de 
 dossier `logos` du profil : l'original peut donc être déplacé ou supprimé, et le profil déplacé en entier ; *Retirer*
 l'enlève (avec sa copie, à moins qu'un autre moteur ne l'ait). Le logo peut être changé pendant que le moteur joue. Tant
 que les logos sont désactivés, la fiche le dit, avec *Afficher les logos*.
+
+### L'affichage et la saisie de l'échiquier
+<!-- en: the-boards-display-and-input c34d5a8a -->
+
+Dans une vue pour l'étude, *Apparence* a les choix propres à l'espace Échecs pour ses échiquiers (l'Échiquier d'étude,
+les parties qui s'y jouent, la vitrine d'une liste) ; les échiquiers de l'espace Moteurs gardent leurs coordonnées dans
+les cases, et leur saisie :
+
+- **Coordonnées** : *Aucune*, *Dans les cases* (comme avant) ou *Autour de l'échiquier*, les lettres en dessous et les
+  chiffres à sa gauche, l'échiquier un peu plus petit pour leur faire place.
+- **Coups** : une pièce glisse jusqu'à sa case, *Sans*, *Rapide*, *Normale* (par défaut) ou *Lente* : les coups joués,
+  les coups parcourus avec les flèches, ceux de l'adversaire. Une pièce lâchée avec la souris ne glisse pas une seconde
+  fois.
+- **Saisie** : *Un clic suffit* joue d'un clic sur elle une pièce qui n'a qu'un coup légal, et amène d'un clic sur une
+  case la seule pièce qui peut l'atteindre. *Toujours promouvoir en dame* fait une dame d'un pion qui atteint la
+  dernière rangée ; Alt maintenue quand il s'y pose propose les autres pièces. Les deux sont désactivés au départ.
+- **Échiquier** : trois échiquiers avec un grain à côté des couleurs unies, *Bois clair*, *Noyer* et *Marbre* ; le
+  grain est dessiné par le programme, aucune image ne l'accompagne donc.
+- **Notation** : les coups dans *La police de l'interface*, *Avec empattements* (une police à empattements du
+  système : DejaVu Serif, Noto Serif ou Liberation Serif sous Linux, Georgia ou Times sous Windows et macOS ; sans elle,
+  la police de l'interface est utilisée, et la page le dit) ou *Chasse fixe* ; à 90, 100, 115 ou 130 % de la taille de
+  l'interface ; et ses pièces en *Figurines* du jeu, avec *Les lettres de l'interface*, ou avec les lettres d'une autre
+  langue (anglais K Q R B N, allemand K D T L S, français R D T F C…), pour lire un livre écrit dans cette langue. Le
+  PGN garde les lettres anglaises.
+
+Chaque choix se voit aussitôt sur le petit échiquier à côté d'eux et sur la page Échiquier.
+
+### Les sons dans vos parties
+<!-- en: sounds-in-your-games 1d26c43c -->
+
+Dans une vue pour l'étude, *Apparence* > *Sons* remplace la ligne des sons des coups par un tableau. *Les sons dans vos
+parties* les active (désactivés au départ), avec leur *Volume* ; puis chaque son est coché là où il s'entend :
+
+- les sons : *Un coup* (un claquement), *Une prise* (plus lourd), *Un échec* (plus sec), *La pendule basse* (deux tics,
+  une fois par partie, sous un dixième de votre temps ou dix secondes) et *La fin de la partie* (deux notes douces qui
+  descendent) ; *Essayer* joue chacun ;
+- les lieux : *Direct, grand écran* (la partie suivie, comme avant), *Échiquier d'étude* (les coups joués et ceux
+  parcourus en avant ; désactivé au départ), *Contre un moteur*, *Sur Lichess* et *Entraînement*.
+
+Un coup joue le plus fort de ses sons qui est coché : la fin, un échec, une prise, un coup. *Un son quand l'analyse
+bascule* joue deux notes qui montent quand l'analyse de l'Échiquier d'étude bouge d'un pion ou plus, ou trouve un mat,
+pour que vous leviez les yeux à temps ; jamais pendant une partie. Les sons sont produits par le programme ; sans
+périphérique audio, le journal dit pourquoi et le programme reste muet.
 
 ### L'échiquier 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -343,7 +387,10 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 8a3188db -->
+<!-- en: keyboard-shortcuts d61977b3 -->
+
+Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
+réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
 
 | Touches | Où | Ce qu'elles font |
 |---|---|---|
@@ -387,6 +434,10 @@ licence MIT ; *Apparence* donne le lien vers elles.
 | <kbd>Alt</kbd>+<kbd>H</kbd> | L'Échiquier d'étude | Déplier les en-têtes de la partie (un indice pendant une partie contre un moteur) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | L'Échiquier d'étude | Les onglets Notation, Analyse, Arbre, Références, Questions et Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | L'Échiquier d'étude | L'assistant commente le coup |
+| <kbd>Alt</kbd>+<kbd>O</kbd>, puis <kbd>1</kbd> … <kbd>8</kbd> | L'Échiquier d'étude | La barre des calques ; chaque calque activé ou désactivé |
+| <kbd>Espace</kbd> | L'Échiquier d'étude | Rejouer la partie automatiquement ; une seconde fois : arrêter |
+| <kbd>Espace</kbd>, <kbd>→</kbd>, <kbd>Échap</kbd> | La vitrine d'une liste | Pause, la partie suivante, fin de la vitrine |
+| <kbd>Alt</kbd>+<kbd>Entrée</kbd> | La palette de commandes | Une touche à vous pour la commande choisie |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | L'Échiquier d'étude | Pourquoi pas ? Le coup essayé contre celui de la partie, ou le coup de la partie contre le meilleur du bilan |
 | <kbd>Espace</kbd>, <kbd>Entrée</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Échap</kbd> | La visite guidée | « Je ne sais pas », le moment suivant, pourquoi pas un autre coup, arrêter |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>N</kbd> | L'Échiquier d'étude | Ce que font F, A, X, G, N et Maj+N sur l'Échiquier des moteurs (ici, les lettres tapent des coups) |
@@ -447,6 +498,29 @@ licence MIT ; *Apparence* donne le lien vers elles.
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Faire d'un compte un bot Lichess, son nom tapé | En faire un bot ; annuler |
 | <kbd>Entrée</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | La console d'un moteur | Envoyer la ligne ; faire revenir les lignes précédentes |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Le mode sans interface | S'arrêter après les parties en cours |
+
+### Vos touches, et les réglages aux valeurs d'origine
+<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+
+Dans une vue pour l'étude, **Réglages** > *Touches* liste les commandes dont la touche peut être changée, selon l'endroit
+où elles agissent (*Partout*, *L'Échiquier*, *La liste des parties*), avec une recherche par nom ou par touche.
+*Modifier* puis une touche la donne à la commande ; Échap laisse la touche comme elle était. Une touche du système (copier,
+coller, couper, tout sélectionner, annuler, rétablir, Échap, Entrée, Tab, les flèches) est refusée, de même qu'une
+lettre ou un chiffre seul pour l'Échiquier, où il commence un coup tapé : maintenez Alt ou Ctrl avec, ou prenez une
+touche de fonction. Quand la touche est déjà celle d'une autre commande, au même endroit ou partout, la page dit
+laquelle avant que rien ne change : *La lui prendre*, ou *Annuler*. *Origine* rend à une commande sa touche d'origine,
+*Aucune touche* la lui retire. Le tableau ci-dessus est celui des touches d'origine.
+
+Toute commande de Ctrl+K peut aussi recevoir une touche : *Une touche pour une commande de Ctrl+K…* la trouve par
+quelques lettres, ou Alt+Entrée dans Ctrl+K sur la commande choisie ; Ctrl+K montre ensuite sa touche. Une telle touche,
+sur une page où sa commande ne peut pas agir, le dit en bas de la fenêtre. *Copier la liste* met toutes les touches
+dans le presse-papiers, *Enregistrer la liste comme page…* écrit une page à imprimer. Les touches sont gardées dans
+`keys.json`, dans le profil.
+
+*Tous les réglages aux valeurs d'origine…* en haut des **Réglages**, *L'apparence aux valeurs d'origine…* et *Toutes
+les touches à leur origine…* listent d'abord ce qui change, de quoi à quoi ; rien ne change avant *Revenir aux valeurs
+d'origine*. Les moteurs, les bases, les vues et les tournois ne sont jamais touchés. *Rendre les miens* (ou Ctrl+Z sur
+la page Réglages) rétablit vos réglages, une fois.
 
 ## La page Accueil
 <!-- en: the-home-page 827b3d01 -->
@@ -1359,6 +1433,23 @@ pratiques demandent l'analyse en cours (Alt+A). Ce qui quitte la machine : avec 
 niveau, vers l'explorateur de Lichess ; sans compte, rien. Verrouillé avec l'onglet Analyse pendant qu'une de vos
 parties se joue sur Lichess.
 
+### La disposition de la page Échiquier
+<!-- en: the-board-pages-layout d2c56acd -->
+
+*Disposition*, à côté de *Récentes* au-dessus des onglets (et dans Ctrl+K, *Disposition : …*), agence l'Échiquier
+d'étude :
+
+- *Un onglet à la fois* : la notation est le premier des six onglets, comme avant ;
+- *Coups sur analyse* : la notation au-dessus des cinq autres onglets, les deux en vue ;
+- *Côte à côte* : la notation et les autres onglets côte à côte, à droite de l'échiquier ;
+- *L'échiquier au milieu* : la notation à gauche de l'échiquier, les autres onglets à sa droite.
+
+Les poignées entre l'échiquier et les panneaux, et entre la notation et les autres onglets, se glissent : l'échiquier
+grandit ou rapetisse, la notation prend plus ou moins de place. La disposition et ses parts sont gardées dans la vue, si
+bien que chaque vue garde les siennes ; une vue qui a la page Analyse commence avec *Coups sur analyse*, les autres avec
+des onglets. Une fenêtre trop étroite pour deux panneaux à côté de l'échiquier revient à un onglet à la fois, et le dit,
+jusqu'à ce qu'elle soit plus large. Aucun panneau ne flotte jamais à part.
+
 ### Notation
 <!-- en: notation f6d73b96 -->
 
@@ -1442,6 +1533,65 @@ dessine une flèche, et le même geste de nouveau l'efface. Vert par défaut, ro
 les deux. Un clic gauche sur une case vide efface les flèches et les cases du coup. Elles appartiennent au coup affiché
 et sont enregistrées avec la partie (en `[%cal]` et `[%csl]` dans le PGN). Sur l'échiquier 3D, le bouton droit dessine
 sur l'échiquier et fait tourner la caméra à côté de lui ; le bouton du milieu la fait tourner aussi.
+
+### Calques : ce qui attaque et ce qui défend
+<!-- en: overlays-what-attacks-and-defends e519e88e -->
+
+Alt+O ouvre une barre de calques au-dessus de l'Échiquier d'étude ; chacun est un bouton et un chiffre, de 1 à 8, tant
+que la barre est ouverte, et plusieurs peuvent être activés à la fois :
+
+1. *Attaquées* : les pièces qu'un adversaire attaque, orange quand elles sont défendues, rouge quand elles sont en prise
+   (non défendues, ou attaquées par une pièce de moindre valeur) ;
+2. *Sans défense* : les pièces que rien de leur camp ne défend, attaquées ou non, un disque gris dans leur coin ;
+3. *Contrôle* : chaque case dans la couleur du camp qui la tient, bleu pour les Blancs et orange pour les Noirs,
+   d'autant plus forte qu'il la tient davantage ;
+4. *Mobilité* : combien de coups a chaque pièce, dans son coin ;
+5. *Cases faibles* : les trous devant chaque camp, des cases qu'aucun de ses pions ne peut plus défendre ;
+6. *Pions* : les pions isolés, doublés et passés ;
+7. *Chemin* : les cases où la pièce sous la souris s'est tenue pendant la partie, depuis son départ ;
+8. *Pièce levée* : une pièce prise en main, chaque case où elle peut aller teintée par l'analyse en cours, vert bon,
+   jaune jouable, rouge mauvais (les coups de ses lignes ; rien sans analyse).
+
+Les calques activés sont gardés dans la vue. Pendant une partie jouée en ligne, la barre est grisée et rien n'est
+dessiné (fair-play) ; pendant une partie contre un moteur ou un exercice, le verdict de la pièce levée est désactivé.
+Chacun est aussi dans Ctrl+K.
+
+### Un échiquier libre, Chess960, miroir et couleurs
+<!-- en: a-free-board-chess960-mirror-and-colours 4b6ba736 -->
+
+L'éditeur de position (*Éditer la position*) a, dans une vue pour l'étude :
+
+- *Transformer* : *Miroir gauche-droite* (la colonne a devient la colonne h), *Haut en bas, couleurs échangées* (la
+  même position vue de l'autre côté, le trait avec elle) et *Couleurs seules échangées* (chaque pièce change de couleur
+  là où elle se tient). Le roque et la prise en passant suivent, ou sont retirés quand ils ne conviennent plus, et
+  l'éditeur le dit ;
+- *Chess960* : un départ par son numéro, de 0 à 959 (518 est la position habituelle), avec *Placer*, ou *Au hasard* ;
+  le roque est alors comme en Chess960 ;
+- *Échiquier libre* : *Terminé* emmène alors le placement tel qu'il est, même un placement impossible (*Garder comme
+  diagramme*), sur la page Échiquier.
+
+Sur un échiquier libre (Ctrl+K *Échiquier libre* en ouvre un sur la position affichée), les pièces se déplacent à la
+main, sans trait ni règles : un clic en prend une et un autre la pose, prenant ce qui se trouve là ; une pièce
+glissée hors de l'échiquier, ou cliquée du bouton droit, s'en va. Rien ne s'écrit dans la notation, qui garde la
+partie. *Copier le diagramme* (Ctrl+Maj+C) met le placement dans le presse-papiers en image ; *Éditer la position* le
+ramène dans l'éditeur ; *Jouer depuis cette position* commence une partie à partir de lui dès qu'il est possible (la
+vérification de l'éditeur dit sinon pourquoi) ; *Revenir à la partie* le quitte. *Miroir*, *Haut en bas*, *Couleurs
+seules échangées* et *Départ Chess960 au hasard* sont aussi dans Ctrl+K.
+
+### Rejouer une partie automatiquement
+<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+
+Sur l'Échiquier d'étude, Espace ou le bouton de lecture à côté des boutons de navigation rejoue la partie à partir du
+coup affiché, un coup toutes les 1, 2, 4 ou 8 secondes (choisi à côté du bouton, et gardé) ; un coup commenté reste
+deux fois plus longtemps. Échap, une touche de navigation ou un clic sur l'échiquier l'arrête, et elle s'arrête à la
+fin de la ligne.
+
+Les parties de la liste d'une base se rejouent l'une après l'autre en vitrine : dans la liste, Ctrl+K *Rejouer ces
+parties en vitrine* prend les parties choisies, sinon la liste telle qu'elle est filtrée. L'échiquier remplit la page,
+avec les joueurs au-dessus et en dessous de lui, le coup et la place de la partie dans la liste ; il n'y a rien à
+cliquer. Espace met en pause, la flèche droite passe à la partie suivante, Échap termine la vitrine ; après la dernière
+partie, elle recommence, à moins que Ctrl+K *La vitrine : s'arrêter après la dernière partie* n'ait été choisi. Ni
+l'une ni l'autre ne démarre pendant une partie jouée en ligne ou contre un moteur.
 
 ### En-têtes
 <!-- en: headers 4e8fbaae -->

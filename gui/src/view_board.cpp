@@ -1120,6 +1120,7 @@ void App::boardPointer(const chess::Board& board, std::optional<chess::Square> p
         return;
     }
     if (press) {
+        b.replaying = false;  // a click on the board stops a replay (#196)
         if (b.selected == *press) {
             b.drag = BoardPage::Drag{*press, false, true};
         } else {
@@ -1151,6 +1152,12 @@ void App::boardPointer(const chess::Board& board, std::optional<chess::Square> p
 }
 
 void App::drawBoardPage() {
+    // The display of a list (#196): the board large, nothing else; a game replayed by itself moves on.
+    if (chessBoard()) pollReplay();
+    if (display_ && chessBoard()) {
+        drawDisplay();
+        return;
+    }
     loadBoardSettings();
     if (drawBoardSession()) return;      // a training session holds the Board: the page is its (#76, #80–#82)
     if (visit_) return drawVisitPage();  // the guided visit of the key moments (#94)
@@ -1309,6 +1316,10 @@ void App::drawBoardPage() {
     // The letters are the Engines space's keys; the Chess space's under Alt, its letters beginning moves.
     const bool letter_keys = !ImGui::GetIO().KeyCtrl && ImGui::GetIO().KeyAlt == chessBoard();
     if (keys && !b.editor && ImGui::IsKeyPressed(ImGuiKey_X, false) && letter_keys) setBoardThreat(!b.threat_on);
+    // Space: the game replayed by itself, or stopped (#196); the keyboard's navigation keeps it on a focused button.
+    if (keys && chessBoard() && keyboard::plain() && !ImGui::GetIO().NavVisible &&
+        ImGui::IsKeyPressed(ImGuiKey_Space, false))
+        setReplay(!b.replaying);
     if (keys && !b.editor && ImGui::IsKeyPressed(ImGuiKey_G, false) && letter_keys) {
         if (b.reviewing())
             cancelGameReview();
@@ -2448,6 +2459,7 @@ void App::drawBoardColumn(float size) {
         }
         ImGui::SameLine();
     }
+    if (chessBoard() && !live) drawReplayControls();  // the game replayed by itself (#196)
     // From one judged move to the next.
     if (std::any_of(b.judged.begin(), b.judged.end(), [](const auto& j) { return j.judgement != Judgement::None; })) {
         const int prev = judgedPly(-1), next = judgedPly(1);

@@ -2775,6 +2775,22 @@ class App {
     void setBoardLayoutShare(bool split, float value);
     void setBoardLayout(views::BoardLayout layout);
     void drawLayoutPopup();
+    // A game replayed by itself and the display of a list (#196, view_board_replay.cpp).
+    struct Display {
+        std::vector<std::size_t> rows;  // the list's rows replayed, in their order
+        std::size_t at  = 0;
+        bool paused     = false;
+        double game_end = -1;  // when the game shown reached its end, -1 before
+    };
+    std::optional<Display> display_;
+    [[nodiscard]] bool replayAllowed() const;
+    void setReplay(bool on);
+    void pollReplay();
+    void startDisplay();
+    void nextDisplayGame();
+    void endDisplay();
+    void drawReplayControls();
+    void drawDisplay();
     // The position editor's transformations and Chess960 starts (#197), the editor opened on the position when it is
     // not; n < 0: a start at random. The free board (#195): opened on the position shown, drawn in place of the game,
     // its placement as a FEN (White to move).

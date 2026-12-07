@@ -86,6 +86,8 @@ struct BoardSettings {
     bool nag_more               = true;  // the bar's third group of symbols, the play's, unfolded (#182)
     bool wheel_moves            = false;  // the mouse wheel over the board goes through the moves (#187)
     unsigned clean_parts        = 0;      // what the last cleaning took out (a bit each, by CleanPart: #184)
+    int replay_pace             = 2;      // a game replayed by itself (#196): seconds a move, 1, 2, 4 or 8
+    bool display_loop           = true;   // the display of a list starting again after its last game
 };
 // GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
 // destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
@@ -97,7 +99,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_t
                                                 review_ceiling_ms, game_first, game_second, first_clock, second_clock,
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed, nag_more,
-                                                wheel_moves, clean_parts)
+                                                wheel_moves, clean_parts, replay_pace, display_loop)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif
@@ -286,6 +288,9 @@ struct BoardPage {
     Analyser threat;         // the opponent's best move were it to move again (X), on an engine of its own
     bool threat_on = false;
     bool overlay_bar = false;  // the overlays' bar over the board, open (Alt+O, #194)
+    // The game replayed by itself (#196): on, and when the next move comes.
+    bool replaying     = false;
+    double replay_next = 0;
     // A free board (#195): its men in place of the game's, the one taken up, held by the mouse.
     std::optional<std::array<chess::Piece, 64>> free_board;
     std::optional<chess::Square> free_pick;

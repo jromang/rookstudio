@@ -533,6 +533,22 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             page_ = Page::Board;
             editorChess960(-1);
         });
+        // A game replayed by itself, the display of a list (#196).
+        if (replayAllowed())
+            add(board_.replaying ? TR("Stop the replay") : TR("Replay the game by itself"), TR("Board"), [this] {
+                page_ = Page::Board;
+                setReplay(!board_.replaying);
+            });
+        if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
+            add(TR("Replay these games as a display"), TR("Databases"), [this] { startDisplay(); });
+        if (display_) add(TR("End the display"), TR("Board"), [this] { endDisplay(); });
+        if (display_ || page_ == Page::Databases)
+            add(board_.settings.display_loop ? TR("The display: stop after the last game")
+                                             : TR("The display: start again after the last game"),
+                TR("Databases"), [this] {
+                    board_.settings.display_loop = !board_.settings.display_loop;
+                    saveBoardSettings();
+                });
         if (board_.free_board)
             add(TR("Leave the free board"), TR("Board"), [this] { board_.free_board.reset(); });
         else

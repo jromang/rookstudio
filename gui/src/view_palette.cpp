@@ -547,6 +547,10 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             add(TR("Analyse these games…"), TR("Databases"), [this] { queueListGames(); });
         if (!board_.tree.main.moves.empty())
             add(TR("Add the game to the analysis queue"), TR("Board"), [this] { queueBoardGame(); });
+        add(TR("Solve as a problem (#2, h#3, s#4)"), TR("Board"), [this] {
+            page_ = Page::Board;
+            openProblems();
+        });
         add(TR("Judge the position by fast games"), TR("Board"), [this] {
             page_ = Page::Board;
             openFastGames();

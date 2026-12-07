@@ -40,6 +40,7 @@
 #include <study/game_report.hpp>
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
+#include <study/problems.hpp>
 #include <study/query.hpp>
 #include <study/search.hpp>
 #include <tour/polyglot.hpp>
@@ -1216,6 +1217,34 @@ class App {
     std::string fast_engine_;  // the engine against itself; empty: the analysis's first
     int fast_count_ = 2;       // 100 games
     int fast_time_  = 1;       // 1 s + 0.1 s
+    // Mates and problems solved (#203, view_problems.cpp), in place of the Board's tabs too.
+    struct ProblemResult {
+        std::optional<study::DirectMate> direct;
+        std::optional<study::LineSolutions> lines;
+        bool cancelled = false;
+    };
+    struct ProblemJob {
+        study::Stipulation stipulation;
+        chess::Board board;
+        std::shared_ptr<study::SolveProgress> progress;
+        std::future<ProblemResult> result;
+        double started = 0;
+    };
+    struct ProblemDone {
+        study::Stipulation stipulation;
+        chess::Board board;
+        ProblemResult result;
+        uint64_t nodes = 0;
+        double seconds = 0;
+    };
+    std::optional<ProblemJob> problem_job_;
+    std::optional<ProblemDone> problem_done_;
+    bool problem_open_        = false;
+    std::string problem_text_ = "#2";
+    void openProblems();
+    void solveProblem();
+    void writeProblem();
+    void drawProblemsPanel();
     void openFastGames();
     void startFastGames();
     void drawFastGamesPanel();

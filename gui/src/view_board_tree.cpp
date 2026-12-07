@@ -610,6 +610,11 @@ void App::drawChessTabs(bool notation) {
         drawFastGamesPanel();
         return;
     }
+    // Mates and problems solved (#203).
+    if (problem_open_) {
+        drawProblemsPanel();
+        return;
+    }
     // The tabs, in the order of the mockups; Alt+1 to Alt+6. Without the notation (shown beside them, #191), the
     // Analysis tab stands for it.
     const char* names[] = {TR("Notation"),   TR("Analysis"),  TR("Tree"),

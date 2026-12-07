@@ -59,8 +59,9 @@ void App::openFastGames() {
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;
     }
-    fast_open_  = true;
-    alike_open_ = false;
+    fast_open_    = true;
+    alike_open_   = false;
+    problem_open_ = false;
 }
 
 void App::startFastGames() {

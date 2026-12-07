@@ -8,6 +8,8 @@
 #include <matchmaking/syzygy.hpp>
 #include <tour/pgn_file.hpp>
 
+#include <study/comment_links.hpp>
+
 #include "assistant_notes.hpp"
 #include "tablebases.hpp"
 
@@ -324,8 +326,21 @@ bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string
         correctAssistant(*notes, text);
         return true;
     }
+    // A quoted game's command typed with its words (#185): kept with the move's commands, the words in the comment; a
+    // quoted game whose words the comment no longer has goes.
+    std::vector<std::string> links;
+    text                    = study::takeGameLinks(text, links);
     auto& slot = edit.before ? notes->before : notes->after;
-    if (slot == text) return false;
+    const auto before_links = notes->commands;
+    std::erase_if(notes->commands, [&](const std::string& c) {
+        const auto link = study::readGameLink(c);
+        return link && text.find(link->label) == std::string::npos &&
+               (edit.before ? notes->after : notes->before).find(link->label) == std::string::npos;
+    });
+    for (auto& l : links)
+        if (std::find(notes->commands.begin(), notes->commands.end(), l) == notes->commands.end())
+            notes->commands.push_back(std::move(l));
+    if (slot == text && notes->commands == before_links) return false;
     slot = std::move(text);
     return true;
 }

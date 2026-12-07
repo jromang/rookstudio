@@ -17,6 +17,7 @@
 #include <json.hpp>
 #include <types/score.hpp>
 
+#include <study/comment_links.hpp>
 #include <study/game_tree.hpp>
 #include <tour/pgn_index.hpp>
 
@@ -221,6 +222,13 @@ struct BoardPreview {
     bool hover = false;              // shown while the mouse is on it: gone when it leaves
 };
 
+// A link of a comment as the notation shows it (#185): a web address, or a quoted game.
+struct CommentLink {
+    bool web = false;
+    std::string url;
+    study::GameLink game;
+};
+
 struct BoardPage {
     ReplayGame game;
     bool chess960 = false;
@@ -316,6 +324,7 @@ struct BoardPage {
         bool assistant = false;  // the assistant's after it (#60): corrected, it becomes the user's
         std::array<char, 2048> text{};
         bool focus = true;  // the field takes the keys on its first frame
+        bool end   = false;  // its cursor at the end then (back from a link's card, #185)
     };
     std::optional<CommentEdit> comment_edit;
     struct Snapshot {
@@ -344,6 +353,11 @@ struct BoardPage {
     // The cleaning's sheet in place of the moves (#184): over the whole game or after the move shown.
     bool clean_open  = false;
     bool clean_after = false;
+    // Ctrl+L in a comment (#185): the card that inserts a link, its tab (0 a game, 1 a web page), the game picked.
+    bool link_card = false;
+    int link_tab   = 0;
+    int link_pick  = 0;
+    std::array<char, 256> link_text{}, link_url{};
     std::string toast;                 // a change said for a moment over the moves
     double toast_time = -100;
     // The move being typed (the Chess space): opened by its first letter, played by Enter, Escape closing it; the legal

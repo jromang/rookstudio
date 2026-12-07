@@ -11,8 +11,10 @@
 #include <imgui.h>
 #include <imgui_internal.h>  // ImTextCharToUtf8
 
+#include <SDL3/SDL.h>
 #include <fmt/include/fmt/format.h>
 
+#include <study/comment_links.hpp>
 #include <study/game_clean.hpp>
 #include <study/game_marks.hpp>
 #include <study/nags.hpp>
@@ -559,6 +561,174 @@ void App::drawBoardClean() {
         b.clean_open = false;
         boardToast(trf("Cleaned: {} · Ctrl+Z brings them back", going));
     }
+}
+
+void App::openCommentLink(const CommentLink& link) {
+    if (link.web) {
+        SDL_OpenURL(link.url.c_str());
+        return;
+    }
+    const auto& g   = link.game;
+    auto& s         = shelf();
+    const auto same = [&](const study::Snapshot& snap, study::GameId id) {
+        if (id >= snap.games() || snap.deleted(id)) return false;
+        const auto row = snap.row(id);
+        return row.white == g.white && row.black == g.black && study::dateText(row.date) == g.date &&
+               row.round == g.round;
+    };
+    const auto open = [&](std::size_t index, const std::shared_ptr<const study::Snapshot>& snap, study::GameId id) {
+        readOnBoard(study::importedPgn(snap->game(id)), g.label);
+        board_.ply = std::clamp(g.ply, 0, static_cast<int>(board_.game.moves.size()));
+        BoardOrigin origin;
+        origin.folder = s.entries()[index].folder;
+        origin.name   = s.entries()[index].name;
+        origin.id     = id;
+        board_origin_ = std::move(origin);
+        page_         = Page::Board;
+    };
+    // Its database, under its number.
+    for (std::size_t i = 0; i < s.entries().size(); ++i) {
+        if (s.entries()[i].source || s.entries()[i].name != g.database) continue;
+        if (const auto db = s.open(i)) {
+            const auto snap = db->snapshot();
+            if (same(*snap, g.number)) {
+                open(i, snap, g.number);
+                return;
+            }
+        }
+    }
+    // Else by its headers, in every database of the user's.
+    for (std::size_t i = 0; i < s.entries().size(); ++i) {
+        if (s.entries()[i].source) continue;
+        const auto db = s.open(i);
+        if (!db) continue;
+        const auto snap = db->snapshot();
+        for (study::GameId id = 0; id < snap->games(); ++id)
+            if (same(*snap, id)) {
+                const auto where = s.entries()[i].name;
+                open(i, snap, id);
+                boardToast(trf("Not under its number in “{}”: found in “{}”", g.database, where));
+                return;
+            }
+    }
+    boardToast(trf("The game quoted is in none of your databases: {} – {}, {}", g.white, g.black, g.date));
+}
+
+void App::drawCommentLinkCard() {
+    auto& b = board_;
+    if (!b.link_card) return;
+    if (!ImGui::BeginPopup("##comment_link")) {
+        // Closed by a click elsewhere: back to the comment.
+        b.link_card = false;
+        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = true;
+        return;
+    }
+    // The games it may quote: the one chosen in the Databases page's list, then the recent ones from a database.
+    struct Pick {
+        study::GameLink link;
+        std::string where;
+    };
+    std::vector<Pick> picks;
+    const auto& s     = shelf();
+    const auto linkOf = [&](std::size_t index, const study::Snapshot& snap, study::GameId id, int ply) {
+        study::GameLink l;
+        const auto row  = snap.row(id);
+        l.database      = s.entries()[index].name;
+        l.number        = id;
+        l.white         = std::string(row.white);
+        l.black         = std::string(row.black);
+        l.date          = study::dateText(row.date);
+        l.round         = std::string(row.round);
+        l.ply           = ply;
+        const auto year = row.date >> 9;
+        l.label         = year ? fmt::format("{} – {}, {} {}", row.white, row.black, row.event, year)
+                               : fmt::format("{} – {}, {}", row.white, row.black, row.event);
+        return l;
+    };
+    if (db_selected_ >= 0 && db_selected_ < static_cast<int>(s.entries().size()) && db_view_ && db_view_->snapshot &&
+        db_row_ < db_view_->ids.size() && !s.entries()[static_cast<std::size_t>(db_selected_)].source)
+        picks.push_back({linkOf(static_cast<std::size_t>(db_selected_), *db_view_->snapshot, db_view_->ids[db_row_], 0),
+                         TR("chosen in the list")});
+    for (const auto& r : recent_games_) {
+        if (!r.origin || r.origin->linked || picks.size() >= 6) continue;
+        for (std::size_t i = 0; i < s.entries().size(); ++i)
+            if (s.entries()[i].folder == r.origin->folder)
+                if (const auto db = shelf().open(i)) {
+                    const auto snap = db->snapshot();
+                    if (r.origin->id < snap->games())
+                        picks.push_back({linkOf(i, *snap, r.origin->id, r.ply), TR("recent")});
+                }
+    }
+    ImGui::TextUnformatted(TR("A link in the comment"));
+    const int was_tab = b.link_tab;
+    if (ImGui::RadioButton(TR("A game"), b.link_tab == 0)) b.link_tab = 0;
+    ImGui::SameLine();
+    if (ImGui::RadioButton(TR("A web page"), b.link_tab == 1)) b.link_tab = 1;
+    ImGui::SameLine();
+    ImGui::TextDisabled("%s", TR("← →"));
+    // ← → from one to the other, no field having the keys.
+    if (!ImGui::GetIO().WantTextInput) {
+        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow)) b.link_tab = 0;
+        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow)) b.link_tab = 1;
+    }
+    const bool tab_changed = b.link_tab != was_tab;
+    bool insert            = false;
+    std::string text;
+    if (b.link_tab == 0) {
+        if (picks.empty())
+            ImGui::TextDisabled("%s", TR("No game to quote: choose one in a database's list, or open one first."));
+        b.link_pick = std::clamp(b.link_pick, 0, std::max(0, static_cast<int>(picks.size()) - 1));
+        if (ImGui::IsKeyPressed(ImGuiKey_DownArrow))
+            b.link_pick = std::min(b.link_pick + 1, static_cast<int>(picks.size()) - 1);
+        if (ImGui::IsKeyPressed(ImGuiKey_UpArrow)) b.link_pick = std::max(b.link_pick - 1, 0);
+        for (int i = 0; i < static_cast<int>(picks.size()); ++i) {
+            const auto& p = picks[static_cast<std::size_t>(i)];
+            if (ImGui::Selectable(fmt::format("{}  ·  {}##pick{}", p.link.label, p.where, i).c_str(), i == b.link_pick,
+                                  0, ImVec2(ImGui::GetFontSize() * 30, 0))) {
+                b.link_pick = i;
+                insert      = true;
+            }
+        }
+        if (!picks.empty() && keyboard::enterPressed()) insert = true;
+        if (insert && !picks.empty()) {
+            const auto& l = picks[static_cast<std::size_t>(b.link_pick)].link;
+            text          = l.label + " " + study::gameLinkCommand(l);
+        }
+    } else {
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 24);
+        if (ImGui::IsWindowAppearing() || tab_changed) ImGui::SetKeyboardFocusHere();
+        ImGui::InputTextWithHint("##link_text", TR("The link's words"), b.link_text.data(), b.link_text.size());
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 24);
+        const bool enter = ImGui::InputTextWithHint("##link_url", "https://…", b.link_url.data(), b.link_url.size(),
+                                                    ImGuiInputTextFlags_EnterReturnsTrue);
+        std::string url  = b.link_url.data();
+        const bool good  = url.rfind("https://", 0) == 0 || url.rfind("http://", 0) == 0;
+        if (!url.empty() && !good)
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                               TR("The address begins with https:// (or http://)"));
+        if (ImGui::Button(TR("Insert")) || enter) insert = good;
+        if (insert) {
+            const std::string words = b.link_text.data();
+            text                    = (words.empty() ? "" : words + " ") + "<" + url + ">";
+        }
+    }
+    ImGui::TextDisabled("%s", TR("Enter: inserted at the end of the comment · Esc: back to it"));
+    const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape);
+    if ((insert && !text.empty()) || escape) {
+        if (insert && b.comment_edit) {
+            auto& buffer    = b.comment_edit->text;
+            std::string now = buffer.data();
+            now += (now.empty() || now.back() == ' ' ? "" : " ") + text;
+            if (now.size() < buffer.size()) {
+                buffer.fill(0);
+                std::copy(now.begin(), now.end(), buffer.begin());
+            }
+        }
+        b.link_card = false;
+        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = true;
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
 }
 
 void App::boardMoveKeys() {

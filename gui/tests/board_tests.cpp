@@ -8,6 +8,8 @@
 #include <thread>
 
 #include <engine/uci_engine.hpp>
+#include <study/comment_links.hpp>
+#include <study/pgn_reader.hpp>
 
 #include "analysis.hpp"
 #include "board_page.hpp"
@@ -482,4 +484,45 @@ TEST_CASE("board: a game's PGN cleaned of the parts asked, its tags and the rest
     const auto again = cleanedPgn(cleaned, cleanBit(CleanPart::Variations), false, &taken);
     CHECK_FALSE(taken);
     CHECK(again == cleaned);
+}
+
+TEST_CASE("board: a comment quoting a game keeps its command with the move, which goes with its words (#185)") {
+    GameTree tree;
+    tree.main.moves.resize(1);
+    tree.main.moves[0].san = "e4";
+    study::GameLink link;
+    link.label         = "Lindqvist – Rossi, Gand 2019";
+    link.database      = "Club";
+    link.number        = 12;
+    link.white         = "Lindqvist, E.";
+    link.black         = "Rossi, A.";
+    const auto command = study::gameLinkCommand(link);
+    BoardPage::CommentEdit edit;
+    edit.line = -1;
+    edit.ply  = 1;
+    CHECK(editComment(tree, edit, "As in " + link.label + " " + command + " and later"));
+    const auto& notes = tree.main.moves[0].notes;
+    CHECK(notes.after == "As in Lindqvist – Rossi, Gand 2019 and later");
+    REQUIRE(notes.commands.size() == 1);
+    CHECK(notes.commands[0] == command);
+    // Its words taken out of the comment: the quoted game goes too.
+    CHECK(editComment(tree, edit, "As in another game"));
+    CHECK(tree.main.moves[0].notes.commands.empty());
+}
+
+TEST_CASE("board: a quoted game's command and a web address read from PGN and written back as they were (#185)") {
+    const std::string pgn =
+        "[White \"A\"]\n[Black \"B\"]\n[Result \"*\"]\n\n"
+        "1. e4 { As in Lindqvist – Rossi, Gand 2019 [%rs game \"Lindqvist – Rossi, Gand 2019\" "
+        "\"Club\" 12 \"Lindqvist, E.\" \"Rossi, A.\" \"2019.05.21\" \"5\" 41] , see the guide "
+        "<https://rookstudio.eu/guide/> } *\n";
+    const auto read = study::readPgnGame(pgn);
+    REQUIRE(read.tree);
+    const auto& notes = read.tree->main.moves[0].notes;
+    REQUIRE(notes.commands.size() == 1);
+    CHECK(study::readGameLink(notes.commands[0]).has_value());
+    CHECK(notes.after.find("<https://rookstudio.eu/guide/>") != std::string::npos);
+    const auto written = gamePgn(*read.tree, false);
+    CHECK(written.find("[%rs game \"Lindqvist – Rossi, Gand 2019\"") != std::string::npos);
+    CHECK(written.find("<https://rookstudio.eu/guide/>") != std::string::npos);
 }

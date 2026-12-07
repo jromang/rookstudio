@@ -47,6 +47,7 @@ struct NotationItem {
     char* field            = nullptr;
     std::size_t field_size = 0;
     bool field_focus       = false;  // the keys go to the field
+    bool field_end         = false;  // given the keys, its cursor at its end rather than its text selected
 };
 
 struct NotationEvents {

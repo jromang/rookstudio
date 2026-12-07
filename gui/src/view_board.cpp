@@ -17,6 +17,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <matchmaking/syzygy.hpp>
+#include <study/comment_links.hpp>
 #include <study/nags.hpp>
 #include <study/pgn_writer.hpp>
 #include <study/scid.hpp>
@@ -52,6 +53,7 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
 // The ids of the notation's comments, above those of its moves ((line + 1) * 100000 + ply).
 constexpr int kCommentIds = 1 << 30;
+constexpr int kLinkIds    = kCommentIds + (1 << 29);  // the links of the comments (#185)
 
 // The best line's first move strong, the others lighter.
 ImU32 arrowColour(int rank) {
@@ -2495,6 +2497,7 @@ void App::drawBoardMoves(float height) {
             bool assistant;
         };
         std::vector<CommentAt> comments;
+        std::vector<CommentLink> links;  // the comments' links, by their notation id past kLinkIds (#185)
         const auto words = [&](const std::string& text, float indent, int line, int ply, bool before, bool assistant) {
             const int id = ply > 0 ? kCommentIds + static_cast<int>(comments.size()) : -1;  // the game's own: none
             if (ply > 0) comments.push_back({line, ply, before, assistant});
@@ -2507,17 +2510,51 @@ void App::drawBoardMoves(float height) {
                 bubble.id     = id;
                 items.push_back(std::move(bubble));
             }
-            std::istringstream in(text);
-            for (std::string word; in >> word;) {
-                NotationItem w;
-                w.kind   = NotationItem::Kind::Text;
-                w.text   = std::move(word);
-                w.colour = assistant ? assistant_col : comment_col;
-                w.italic = assistant;
-                w.indent = indent;
-                w.id     = id;
-                items.push_back(std::move(w));
+            // Its links (#185): a quoted game's words and a web address, each a pill of its own; the rest word by word.
+            struct Span {
+                std::size_t begin, end;
+                CommentLink link;
+            };
+            std::vector<Span> spans;
+            if (!assistant && ply > 0)
+                if (const MoveNotes* notes = notesAt(b.tree, line, ply)) {
+                    for (const auto& c : notes->commands)
+                        if (auto quoted = study::readGameLink(c); quoted && !quoted->label.empty())
+                            if (const auto at = text.find(quoted->label); at != std::string::npos)
+                                spans.push_back({at, at + quoted->label.size(), {false, {}, std::move(*quoted)}});
+                }
+            for (auto& web : study::webLinks(text))
+                spans.push_back({web.begin, web.end, {true, std::move(web.url), {}}});
+            std::sort(spans.begin(), spans.end(), [](const Span& a, const Span& c) { return a.begin < c.begin; });
+            const auto plain = [&](std::string_view part) {
+                std::istringstream in{std::string(part)};
+                for (std::string word; in >> word;) {
+                    NotationItem w;
+                    w.kind   = NotationItem::Kind::Text;
+                    w.text   = std::move(word);
+                    w.colour = assistant ? assistant_col : comment_col;
+                    w.italic = assistant;
+                    w.indent = indent;
+                    w.id     = id;
+                    items.push_back(std::move(w));
+                }
+            };
+            std::size_t at = 0;
+            for (auto& span : spans) {
+                if (span.begin < at) continue;  // overlapping: the first kept
+                plain(std::string_view(text).substr(at, span.begin - at));
+                NotationItem pill;
+                pill.kind   = NotationItem::Kind::Text;
+                pill.chip   = true;
+                pill.text   = span.link.web ? "↗ " + study::linkHost(span.link.url) : "♟ " + span.link.game.label;
+                pill.colour = ui::ACCENT;
+                pill.indent = indent;
+                pill.id     = kLinkIds + static_cast<int>(links.size());
+                items.push_back(std::move(pill));
+                links.push_back(std::move(span.link));
+                at = span.end;
             }
+            plain(std::string_view(text).substr(std::min(at, text.size())));
         };
         // The assistant's comment beside another (#60, mockup M11, board 5): apart, in a box of its colour, under its
         // name; what can be done with it said in the box of the move shown.
@@ -2543,10 +2580,12 @@ void App::drawBoardMoves(float height) {
             f.field       = e.text.data();
             f.field_size  = e.text.size();
             f.field_focus = e.focus;
-            f.text        = e.before      ? TR("A comment before the move · Enter keeps it, Esc leaves it")
+            f.field_end   = e.end;
+            f.text        = e.before ? TR("A comment before the move · Enter keeps it, Esc leaves it · Ctrl+L: a link")
                             : e.assistant ? TR("The assistant's comment · Enter keeps it, and it becomes yours; Esc "
                                                "leaves it")
-                                          : TR("A comment after the move · Enter keeps it, Esc leaves it");
+                                          : TR("A comment after the move · Enter keeps it, Esc leaves it · Ctrl+L: a "
+                                               "link");
             f.colour      = e.assistant ? assistant_col : comment_col;
             f.indent      = indent;
             items.push_back(std::move(f));
@@ -2713,15 +2752,43 @@ void App::drawBoardMoves(float height) {
             if (ev.current_min->y < top || ev.current_max->y > bottom)
                 ImGui::SetScrollY(ImGui::GetScrollY() + ev.current_min->y - top - ImGui::GetWindowHeight() * 0.35f);
         }
-        if (ev.field_done) boardCommentDone();
-        if (ev.field_cancelled) b.comment_edit.reset();
-        if (b.comment_edit) b.comment_edit->focus = false;
+        // Ctrl+L in a comment (#185): the card that inserts a link; the field, left for it, stays open.
+        if (b.comment_edit && !b.comment_edit->assistant && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_L)) {
+            b.link_card = true;
+            b.link_tab  = 0;  // a game first, its list taking ↑ ↓ and → leading to a web page
+            b.link_pick = 0;
+            b.link_text.fill(0);
+            b.link_url.fill(0);
+            ImGui::OpenPopup("##comment_link");
+        }
+        if (ev.field_done && !b.link_card) boardCommentDone();
+        if (ev.field_cancelled && !b.link_card) b.comment_edit.reset();
+        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = false;
+        drawCommentLinkCard();
         const auto comment = [&](int id) -> const CommentAt* {
             return id >= kCommentIds && id - kCommentIds < static_cast<int>(comments.size())
                        ? &comments[static_cast<std::size_t>(id - kCommentIds)]
                        : nullptr;
         };
-        if (const auto* c = comment(ev.double_clicked)) {
+        const auto link = [&](int id) -> const CommentLink* {
+            return id >= kLinkIds && id - kLinkIds < static_cast<int>(links.size())
+                       ? &links[static_cast<std::size_t>(id - kLinkIds)]
+                       : nullptr;
+        };
+        if (const auto* l = link(ev.hovered)) {
+            if (l->web)
+                ImGui::SetTooltip("%s\n%s", l->url.c_str(), TR("A click opens it in your browser"));
+            else
+                ImGui::SetTooltip("%s", trf("{} – {}, {}, round {}\nIn “{}”, game {} · a click opens it on the Board; "
+                                            "Ctrl+Tab comes back here",
+                                            l->game.white, l->game.black, l->game.date, l->game.round, l->game.database,
+                                            l->game.number + 1)
+                                            .c_str());
+        }
+        if (const auto* l = link(ev.clicked)) {
+            const auto opened = *l;  // the notation is made again by what it opens
+            openCommentLink(opened);
+        } else if (const auto* c = comment(ev.double_clicked)) {
             showBoardLine(c->line, c->ply);
             boardComment(c->before, c->assistant);
         } else if (const auto* at = comment(ev.clicked)) {
@@ -2959,8 +3026,10 @@ int App::judgedPly(int direction) const {
 
 void App::drawThisMove() {
     const ui::TopicRegion region(guide::topics::ThisMove);
-    auto& b          = board_;
-    const int ply    = b.ply;
+    auto& b       = board_;
+    const int ply = b.ply;
+    // Another game opened during the frame (a quoted game clicked, #185): its room was made for the game before.
+    if (ply <= 0 || ply > static_cast<int>(b.game.moves.size())) return;
     const auto& m    = b.game.moves[static_cast<std::size_t>(ply - 1)];
     const auto prior = boardAt(b.game, b.chess960, ply - 1);
     const auto after = boardAt(b.game, b.chess960, ply);

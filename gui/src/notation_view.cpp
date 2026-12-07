@@ -118,7 +118,20 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             ImGui::SetNextItemWidth(std::max(px(80), o.x + room - fx));
             if (it.field_focus) ImGui::SetKeyboardFocusHere();
             if (it.colour) ImGui::PushStyleColor(ImGuiCol_Text, it.colour);
-            ImGui::InputTextWithHint("##field", it.text.c_str(), it.field, it.field_size);
+            // Its cursor put at its end on the frames it is given the keys, when asked (back from a link's card).
+            static int end_frames = 0;
+            if (it.field_focus && it.field_end) end_frames = 2;
+            ImGui::InputTextWithHint(
+                "##field", it.text.c_str(), it.field, it.field_size, ImGuiInputTextFlags_CallbackAlways,
+                [](ImGuiInputTextCallbackData* data) {
+                    auto* frames = static_cast<int*>(data->UserData);
+                    if (*frames > 0) {
+                        data->CursorPos = data->SelectionStart = data->SelectionEnd = data->BufTextLen;
+                        --*frames;
+                    }
+                    return 0;
+                },
+                &end_frames);
             if (it.colour) ImGui::PopStyleColor();
             if (ImGui::IsItemDeactivated()) {
                 if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))

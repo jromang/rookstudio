@@ -2782,6 +2782,10 @@ class App {
     void drawBoardNagBar();
     void drawBoardFindBar();  // above the moves: Ctrl+G's move number, Ctrl+F's search (#187)
     void drawBoardClean();    // the cleaning's sheet in place of the moves (#184)
+    // A link of a comment (#185): a web page opened in the browser, a quoted game on the Board (the game shown kept in
+    // the recent ones), found again by its headers when its database no longer has it under its number.
+    void openCommentLink(const CommentLink& link);
+    void drawCommentLinkCard();  // Ctrl+L in a comment: a game or a web page to insert
     void boardFindHits();
     void drawMoveField();  // the move being typed, played by Enter (the Chess space)
     // The Chess space's column beside the board (mockups M2 and M3, view_board_tree.cpp): its tabs (Alt+1 to Alt+4),

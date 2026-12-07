@@ -345,4 +345,36 @@ bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string
     return true;
 }
 
+void editorMirror(PositionEditor& e) {
+    auto squares = e.squares;
+    for (int i = 0; i < 64; ++i)
+        squares[static_cast<std::size_t>((i / 8) * 8 + 7 - i % 8)] = e.squares[static_cast<std::size_t>(i)];
+    e.squares = squares;
+    std::swap(e.castle[0], e.castle[1]);
+    std::swap(e.castle[2], e.castle[3]);
+    if (e.ep_file >= 0) e.ep_file = 7 - e.ep_file;
+}
+
+void editorFlip(PositionEditor& e) {
+    auto squares = e.squares;
+    for (int i = 0; i < 64; ++i) {
+        const auto piece = e.squares[static_cast<std::size_t>(i)];
+        squares[static_cast<std::size_t>((7 - i / 8) * 8 + i % 8)] =
+            piece == chess::Piece::NONE ? piece : chess::Piece(piece.type(), ~piece.color());
+    }
+    e.squares = squares;
+    e.stm     = ~e.stm;
+    std::swap(e.castle[0], e.castle[2]);
+    std::swap(e.castle[1], e.castle[3]);
+}
+
+void editorSwapColours(PositionEditor& e) {
+    for (auto& piece : e.squares)
+        if (piece != chess::Piece::NONE) piece = chess::Piece(piece.type(), ~piece.color());
+    e.stm = ~e.stm;
+    std::swap(e.castle[0], e.castle[2]);
+    std::swap(e.castle[1], e.castle[3]);
+    e.ep_file = -1;
+}
+
 }  // namespace fcg

@@ -200,6 +200,9 @@ struct PositionEditor {
     chess::Piece brush = chess::Piece(chess::PieceType::QUEEN, chess::Color::WHITE);
     bool erase         = false;
     std::string fen_text;  // as typed in its field
+    bool free      = false;  // a free board (#195): Done keeps any placement, as a diagram when it cannot occur
+    int chess960_n = 518;    // the Chess960 start typed (#197)
+    std::string said;        // what the last transformation did
 };
 
 // The editor's position as a FEN: the castling rights its kings and rooks allow, the en passant square only when a
@@ -210,6 +213,12 @@ bool editorLoad(PositionEditor& editor, const std::string& fen);
 // Whether the castling right (0 K, 1 Q, 2 k, 3 q) is possible: the king, and a rook on that side, on their first
 // rank (where they start in Chess960; on e1 and h1 or a1 otherwise).
 [[nodiscard]] bool editorCanCastle(const PositionEditor& editor, int right);
+// The editor's transformations (#197): the position mirrored left to right (castling sides and the en passant file
+// with it), turned top to bottom with the colours swapped (the side to move with them), or its colours alone swapped
+// (no en passant left: its pawn now goes the other way).
+void editorMirror(PositionEditor& editor);
+void editorFlip(PositionEditor& editor);
+void editorSwapColours(PositionEditor& editor);
 
 // The game and the position of the Board page, and its analysis.
 // A line laid on the board without touching the game (Show, a line hovered): the position `ply` of the game, then
@@ -277,6 +286,10 @@ struct BoardPage {
     Analyser threat;         // the opponent's best move were it to move again (X), on an engine of its own
     bool threat_on = false;
     bool overlay_bar = false;  // the overlays' bar over the board, open (Alt+O, #194)
+    // A free board (#195): its men in place of the game's, the one taken up, held by the mouse.
+    std::optional<std::array<chess::Piece, 64>> free_board;
+    std::optional<chess::Square> free_pick;
+    bool free_drag = false;
     bool new_game  = true;   // another game came: the engine gets ucinewgame
 
     std::optional<PgnSource> pgn;          // the games of a file or a paste

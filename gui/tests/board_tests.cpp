@@ -429,6 +429,28 @@ TEST_CASE("board text: lichess evaluations, a FEN that cannot be played, a game 
     CHECK(again->moves[0].time_ms == 1250);
 }
 
+TEST_CASE("board: the position editor mirrored, turned with the colours swapped, its colours swapped (#197)") {
+    PositionEditor e;
+    REQUIRE(editorLoad(e, "r3k2r/pp3ppp/8/3pP3/8/8/PP3PPP/R3K2R w KQkq d6 0 15"));
+    // Mirrored: the king on d1, castling sides exchanged (and no longer possible), the en passant file with it.
+    editorMirror(e);
+    CHECK(editorFen(e) == "r2k3r/ppp3pp/8/3Pp3/8/8/PPP3PP/R2K3R w - e6 0 15");
+    editorMirror(e);
+    CHECK(editorFen(e) == "r3k2r/pp3ppp/8/3pP3/8/8/PP3PPP/R3K2R w KQkq d6 0 15");
+
+    // Turned top to bottom with the colours swapped: the same position from the other side, Black to move.
+    editorFlip(e);
+    CHECK(editorFen(e) == "r3k2r/pp3ppp/8/8/3Pp3/8/PP3PPP/R3K2R b KQkq d3 0 15");
+    editorFlip(e);
+    CHECK(editorFen(e) == "r3k2r/pp3ppp/8/3pP3/8/8/PP3PPP/R3K2R w KQkq d6 0 15");
+
+    // The colours alone: the side to move with them, no en passant left, castling where the men allow it.
+    editorSwapColours(e);
+    CHECK(e.stm == chess::Color::BLACK);
+    CHECK(e.ep_file == -1);
+    CHECK(editorFen(e) == "R3K2R/PP3PPP/8/3Pp3/8/8/pp3ppp/r3k2r b - - 0 15");
+}
+
 TEST_CASE("board: the position editor's FEN, castling and en passant") {
     PositionEditor e;
     REQUIRE(editorLoad(e, std::string(chess::constants::STARTPOS)));

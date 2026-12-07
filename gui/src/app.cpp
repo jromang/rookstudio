@@ -455,6 +455,8 @@ void App::frame() {
         } else if (w == "board-edit") {  // the position editor
             page_ = Page::Board;
             openPositionEditor();
+        } else if (w == "board-free") {  // a free board on the position shown (#195)
+            openFreeBoard();
         } else if (w == "board-play" || w == "board-play-start") {  // a game from the board: its settings; started
             page_             = Page::Board;
             board_.play_open  = true;

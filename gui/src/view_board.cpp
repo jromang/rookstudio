@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <fstream>
 #include <functional>
+#include <random>
 #include <sstream>
 
 #include <SDL3/SDL.h>
@@ -1409,7 +1410,10 @@ void App::drawBoardPage() {
         ImGui::SameLine();
     }
     ImGui::BeginGroup();
-    drawBoardColumn(size);
+    if (b.free_board)
+        drawFreeBoardColumn(size);  // a free board (#195) in place of the game's
+    else
+        drawBoardColumn(size);
     ImGui::EndGroup();
     const float board_w = ImGui::GetItemRectSize().x;
     ImGui::SameLine();
@@ -1986,19 +1990,189 @@ void App::drawPositionEditor(float size) {
     ImGui::SameLine();
     if (ImGui::Button(TR("Copy FEN"))) ImGui::SetClipboardText(fen.c_str());
 
+    // The transformations and the Chess960 starts (#197), each in Ctrl+K too.
+    if (chessBoard()) {
+        ImGui::Spacing();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(TR("Transform"));
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Mirror left to right"))) editorTransform(EditorTransform::Mirror);
+        ImGui::SetItemTooltip("%s", TR("The position seen in a mirror: the a-file becomes the h-file. Castling usually "
+                                       "goes with it."));
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Top to bottom, colours swapped"))) editorTransform(EditorTransform::Flip);
+        ImGui::SetItemTooltip("%s", TR("The same position seen from the other side: White's men become Black's, the "
+                                       "side to move with them."));
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Colours swapped"))) editorTransform(EditorTransform::Swap);
+        ImGui::SetItemTooltip("%s", TR("Each man changes colour where it stands, the side to move with them: often a "
+                                       "position that cannot occur, said below."));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted("Chess960");
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(px(80));
+        if (ui::inputInt("##chess960_n", &e.chess960_n)) e.chess960_n = std::clamp(e.chess960_n, 0, 959);
+        ImGui::SetItemTooltip("%s", TR("A start from 0 to 959; 518 is the usual position."));
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Place##chess960"))) editorChess960(e.chess960_n);
+        ImGui::SameLine();
+        if (ImGui::Button(TR("At random##chess960"))) editorChess960(-1);
+        if (!e.said.empty()) ImGui::TextDisabled("%s", e.said.c_str());
+        // A free board (#195): any placement kept, as a diagram when it cannot occur.
+        ImGui::Spacing();
+        ImGui::Checkbox(TR("Free board"), &e.free);
+        ImGui::SetItemTooltip("%s", TR("For a lesson, a composition, a diagram: Done keeps any placement on the Board, "
+                                       "where the men are moved by hand without rules and nothing is written in the "
+                                       "notation."));
+        ui::topic(guide::topics::FreeBoard);
+    }
+
     ImGui::Spacing();
-    ImGui::BeginDisabled(!problem.empty());
-    if (ImGui::Button(TR("Done"))) {
-        const bool chess960 = e.chess960;
-        b.editor.reset();
-        openPositionOnBoard(fen, chess960, TR("Position set up"), false);
-        b.pgn.reset();
+    ImGui::BeginDisabled(!problem.empty() && !e.free);
+    if (ImGui::Button(e.free && !problem.empty() ? TR("Keep as a diagram") : TR("Done"))) {
+        if (e.free) {
+            b.free_board = e.squares;
+            b.free_pick.reset();
+            b.editor.reset();
+        } else {
+            const bool chess960 = e.chess960;
+            b.editor.reset();
+            openPositionOnBoard(fen, chess960, TR("Position set up"), false);
+            b.pgn.reset();
+        }
     }
     ImGui::EndDisabled();
     ImGui::SameLine();
     if (ImGui::Button(TR("Cancel"))) b.editor.reset();
     ui::endCard();
     ImGui::EndChild();
+}
+
+void App::editorTransform(EditorTransform t) {
+    auto& b = board_;
+    if (!b.editor) openPositionEditor();
+    auto& e = *b.editor;
+    switch (t) {
+        case EditorTransform::Mirror:
+            editorMirror(e);
+            e.said = TR("Mirrored: the castling rights that no longer fit are dropped.");
+            break;
+        case EditorTransform::Flip:
+            editorFlip(e);
+            e.said = TR("Turned top to bottom, the colours swapped: the side to move with them.");
+            break;
+        case EditorTransform::Swap:
+            editorSwapColours(e);
+            e.said = TR("The colours swapped where the men stand: no en passant left.");
+            break;
+    }
+    e.fen_text = editorFen(e);
+}
+
+void App::editorChess960(int n) {
+    auto& b = board_;
+    if (!b.editor) openPositionEditor();
+    auto& e = *b.editor;
+    if (n < 0) n = static_cast<int>(std::random_device{}() % 960);
+    e.chess960_n = n;
+    (void)editorLoad(e, chess960Fen(n));
+    e.chess960 = true;
+    e.fen_text = editorFen(e);
+    e.said     = trf("Chess960 start {}: castling as in Chess960.", n);
+}
+
+std::string App::freeBoardFen() const {
+    PositionEditor e;
+    if (board_.free_board) e.squares = *board_.free_board;
+    return editorFen(e);
+}
+
+void App::openFreeBoard() {
+    auto& b          = board_;
+    const auto board = boardAt(b.game, b.chess960, b.ply);
+    std::array<chess::Piece, 64> pieces{};
+    for (int i = 0; i < 64; ++i) pieces[static_cast<std::size_t>(i)] = board.at(chess::Square(i));
+    b.free_board = pieces;
+    b.free_pick.reset();
+    b.editor.reset();
+    page_ = Page::Board;
+}
+
+void App::drawFreeBoardColumn(float size) {
+    auto& b      = board_;
+    auto& pieces = *b.free_board;
+    ImGui::TextDisabled("%s", TR("Free board: the men go anywhere, by hand; nothing is written in the notation."));
+    BoardDecor decor;
+    decor.flipped    = b.flip;
+    decor.eval_white = -1.0f;
+    chessBoardDisplay(decor);
+    decor.selected      = b.free_pick;
+    const bool dragging = b.free_drag && b.free_pick && ImGui::IsMouseDragging(ImGuiMouseButton_Left);
+    if (dragging) decor.lifted = b.free_pick;
+    const ImVec2 top = ImGui::GetCursorScreenPos();
+    drawBoard(atlas_, pieces, size, decor);
+    const bool hovered = ImGui::IsItemHovered();
+    const auto hover   = boardSquareAt(ImGui::GetMousePos(), top, size, decor);
+    const auto at = [&](chess::Square sq) -> chess::Piece& { return pieces[static_cast<std::size_t>(sq.index())]; };
+    // A man taken up and put down anywhere, taking what stands there; dragged off the board, it goes.
+    if (hovered && hover && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+        if (b.free_pick && *b.free_pick != *hover) {
+            at(*hover) = std::exchange(at(*b.free_pick), chess::Piece(chess::Piece::NONE));
+            b.free_pick.reset();
+        } else if (at(*hover) != chess::Piece::NONE) {
+            b.free_pick = *hover;
+            b.free_drag = true;
+        }
+    }
+    if (b.free_drag && ImGui::IsMouseReleased(ImGuiMouseButton_Left)) {
+        b.free_drag = false;
+        if (b.free_pick) {
+            if (!hover) {
+                at(*b.free_pick) = chess::Piece::NONE;
+                b.free_pick.reset();
+            } else if (*hover != *b.free_pick) {
+                at(*hover) = std::exchange(at(*b.free_pick), chess::Piece(chess::Piece::NONE));
+                b.free_pick.reset();
+            }
+        }
+    }
+    if (hovered && hover && ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+        at(*hover) = chess::Piece::NONE;
+        b.free_pick.reset();
+    }
+    if (dragging && b.free_pick) drawDraggedPiece(atlas_, at(*b.free_pick), size);
+
+    // What can be done with it: a diagram, the editor, a game from it if it can occur, the game back.
+    const auto fen     = freeBoardFen();
+    const auto problem = positionProblem(fen, false);
+    if (ImGui::Button(TR("Copy the diagram"))) copyDiagram();
+    ImGui::SetItemTooltip("%s", TR("The position as a picture in the clipboard · Ctrl+Shift+C"));
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Edit the position##free"))) {
+        PositionEditor e;
+        e.squares  = pieces;
+        e.free     = true;
+        e.fen_text = editorFen(e);
+        b.editor   = e;
+        b.free_board.reset();
+    }
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!problem.empty());
+    if (ImGui::Button(TR("Play from this position"))) {
+        b.free_board.reset();
+        openPositionOnBoard(fen, false, TR("Position set up"), false);
+        b.pgn.reset();
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Back to the game##free"))) b.free_board.reset();
+    if (!problem.empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + size);
+        ImGui::TextUnformatted(trf("A position that cannot occur, kept as a diagram: {}", problem).c_str());
+        ImGui::PopTextWrapPos();
+        ImGui::PopStyleColor();
+    }
 }
 
 void App::drawBoardColumn(float size) {

@@ -523,6 +523,15 @@ publish::DiagramSpec App::exportDiagramSpec() const {
     }
     if (!st.last_move) spec.last_move.reset();
     if (export_) spec.caption = export_->caption.data();
+    // A free board's placement (#195), whatever it is: no move led to it.
+    if (!g && board_.free_board) {
+        spec.pieces = *board_.free_board;
+        spec.last_move.reset();
+        spec.check.reset();
+        spec.arrows.clear();
+        spec.squares.clear();
+        spec.side = chess::Color::WHITE;
+    }
     return spec;
 }
 

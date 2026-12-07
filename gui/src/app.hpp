@@ -2775,6 +2775,15 @@ class App {
     void setBoardLayoutShare(bool split, float value);
     void setBoardLayout(views::BoardLayout layout);
     void drawLayoutPopup();
+    // The position editor's transformations and Chess960 starts (#197), the editor opened on the position when it is
+    // not; n < 0: a start at random. The free board (#195): opened on the position shown, drawn in place of the game,
+    // its placement as a FEN (White to move).
+    enum class EditorTransform { Mirror, Flip, Swap };
+    void editorTransform(EditorTransform t);
+    void editorChess960(int n);
+    void openFreeBoard();
+    void drawFreeBoardColumn(float size);
+    [[nodiscard]] std::string freeBoardFen() const;
     // The study Board's overlays (#194): their bar over the board (Alt+O), and their marks on its decor; off during an
     // online game (fair play).
     [[nodiscard]] bool overlaysLocked() const;

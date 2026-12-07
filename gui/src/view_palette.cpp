@@ -518,6 +518,26 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
         page_ = Page::Board;
         openPositionEditor();
     });
+    // The editor's transformations and Chess960 starts (#197), the free board (#195): the Chess space's.
+    if (chessBoard()) {
+        const auto transform = [this](EditorTransform t) {
+            return [this, t] {
+                page_ = Page::Board;
+                editorTransform(t);
+            };
+        };
+        add(TR("Position: mirror left to right"), TR("Board"), transform(EditorTransform::Mirror));
+        add(TR("Position: top to bottom, colours swapped"), TR("Board"), transform(EditorTransform::Flip));
+        add(TR("Position: colours swapped"), TR("Board"), transform(EditorTransform::Swap));
+        add(TR("Chess960 start at random"), TR("Board"), [this] {
+            page_ = Page::Board;
+            editorChess960(-1);
+        });
+        if (board_.free_board)
+            add(TR("Leave the free board"), TR("Board"), [this] { board_.free_board.reset(); });
+        else
+            add(TR("Free board"), TR("Board"), [this] { openFreeBoard(); });
+    }
     if (board_.match && board_.match_state.running) {
         add(TR("Stop the game"), TR("Board"), [this] { board_.match->stop(); });
     } else {

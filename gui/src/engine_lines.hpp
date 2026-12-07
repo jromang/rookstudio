@@ -43,8 +43,9 @@ namespace fcg {
     const chess::Board& board, const std::vector<AnalysisLine>& lines,
     const std::vector<std::pair<int, fastchess::Score>>& depths, bool every);
 
-// The level's word: "calm", "technical", "sharp", "very sharp" (translated).
+// The level's word: "calm", "technical", "sharp", "very sharp" (translated); as a label, "Calm"…
 [[nodiscard]] const char* sharpnessWord(commentary::Sharpness level);
+[[nodiscard]] const char* sharpnessLabel(commentary::Sharpness level);
 // The words that explain it, for the side to move: "For White, to move: one of the 3 moves shown holds, 8.h4; the
 // next gives back 1.07. The evaluation steady (0.40 between depths 6 and 24)." `lines` as given to linesDifficulty.
 [[nodiscard]] std::string difficultySaid(const chess::Board& board, const std::vector<AnalysisLine>& lines,

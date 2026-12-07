@@ -201,6 +201,20 @@ const char* sharpnessWord(commentary::Sharpness level) {
     return "";
 }
 
+const char* sharpnessLabel(commentary::Sharpness level) {
+    switch (level) {
+        case commentary::Sharpness::Calm:
+            return TR("Calm");
+        case commentary::Sharpness::Technical:
+            return TR("Technical");
+        case commentary::Sharpness::Sharp:
+            return TR("Sharp");
+        case commentary::Sharpness::VerySharp:
+            return TR("Very sharp");
+    }
+    return "";
+}
+
 std::string difficultySaid(const chess::Board& board, const std::vector<AnalysisLine>& lines,
                            const commentary::Difficulty& d, bool every) {
     const bool white = board.sideToMove() == chess::Color::WHITE;

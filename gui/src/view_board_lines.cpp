@@ -343,9 +343,7 @@ void App::drawEngineHold(std::size_t index, const chess::Board& board, const Ana
     }
     if (d && lines) {
         const bool sharp = d->level == commentary::Sharpness::Sharp || d->level == commentary::Sharpness::VerySharp;
-        const auto word  = std::string(sharpnessWord(d->level));
-        auto label       = word;
-        if (!label.empty()) label[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(label[0])));
+        const std::string label = sharpnessLabel(d->level);
         ImGui::PushStyleColor(ImGuiCol_Text,
                               sharp ? ImVec4(0.6f, 0.29f, 0.02f, 1.0f) : ImGui::GetStyleColorVec4(ImGuiCol_Text));
         ImGui::TextUnformatted(label.c_str());

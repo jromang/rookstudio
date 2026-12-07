@@ -464,6 +464,7 @@ void App::drawGameCurve(const EngineCurves* engines) {
         }
     }
     if (!curve.x.empty() && !engines) {  // with the engines', said under their legend
+        if (chessBoard()) drawDifficultyStrips();  // how hard each position was, under the curve (#202)
         ImGui::PushTextWrapPos();
         ImGui::TextDisabled("%s", TR("A click on the curve goes to the move. The dots are the key moments: dark for a "
                                      "good move, orange for a mistake."));

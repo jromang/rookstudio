@@ -21,6 +21,7 @@
 
 #include "board_text.hpp"
 #include "game_analysis.hpp"
+#include "game_difficulty.hpp"
 #include "game_graph.hpp"
 #include "mistakes.hpp"
 #include "review_stats.hpp"
@@ -98,6 +99,7 @@ DossierReviews dossierReviews(const study::Dossier& dossier, const fs::path& ana
     if (reviewed.empty()) return out;
     std::array<double, 3> sums{};
     std::array<uint32_t, 3> counts{};
+    double sharp_sum = 0;
     std::unordered_set<std::string> seen;  // a game in two databases counted once
     for (const auto& g : dossier.games) {
         if (cancel.load(std::memory_order_relaxed)) break;
@@ -119,6 +121,15 @@ DossierReviews dossierReviews(const study::Dossier& dossier, const fs::path& ana
                 sums[p] += *mine.phase_accuracy[p];
                 ++counts[p];
             }
+        // Their accuracy in the sharp positions, where the game's difficulty is known (#202).
+        if (const auto d = loadDifficulty(analyses.parent_path() / "difficulty", *game);
+            d && d->complete(game->moves.size())) {
+            const auto side = sideDifficulty(*game, false, *d, *review)[g.white ? 0 : 1];
+            if (side.accuracy && side.sharp > 0) {
+                sharp_sum += *side.accuracy * side.sharp;
+                out.sharp += static_cast<uint32_t>(side.sharp);
+            }
+        }
         const auto colour = g.white ? chess::Color::WHITE : chess::Color::BLACK;
         for (std::size_t i = 0; i < judged.size() && i < game->moves.size(); ++i)
             if (game->moves[i].mover == colour &&
@@ -127,6 +138,7 @@ DossierReviews dossierReviews(const study::Dossier& dossier, const fs::path& ana
     }
     for (std::size_t p = 0; p < 3; ++p)
         if (counts[p]) out.accuracy[p] = sums[p] / counts[p];
+    if (out.sharp > 0) out.sharp_accuracy = sharp_sum / out.sharp;
     return out;
 }
 

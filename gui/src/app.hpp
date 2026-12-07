@@ -3505,6 +3505,18 @@ class App {
     void startGameReview();
     void cancelGameReview();
     void pollGameReview();
+    // How hard the game shown was to play (#202, mockup M22, board 2; view_board_difficulty.cpp): its short pass once
+    // the game is analysed, in the background; the strips under the review's curve, the Review tab's figures.
+    void pollGameDifficulty();
+    void drawDifficultyStrips();
+    void drawGameDifficulty();
+    // A position's difficulty in words for a key moment ("very sharp: 1 move of 38 held"), empty when not known.
+    [[nodiscard]] std::string momentDifficulty(int ply);
+    std::unique_ptr<DifficultyRunner> difficulty_runner_;
+    ReplayGame difficulty_game_;                      // the game it searches
+    std::optional<GameDifficulty> board_difficulty_;  // the game shown's, once known
+    std::string board_difficulty_key_;                // its reviewKey()
+    bool difficulty_asked_ = false;                   // its pass started once for the game shown
     // The analysis shown with the board's game: the one running for it (its latest values), else the first kept.
     [[nodiscard]] const GameReview* shownReview() const;
     // Every analysis of the board's game, the judging one first: those running with their latest values.

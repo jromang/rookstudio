@@ -25,6 +25,7 @@
 #include "board_game.hpp"
 #include "engine_client.hpp"
 #include "game_analysis.hpp"
+#include "game_difficulty.hpp"
 #include "game_graph.hpp"
 #include "lichess_studies.hpp"
 #include "pgn_store.hpp"

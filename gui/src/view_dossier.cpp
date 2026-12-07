@@ -1211,6 +1211,10 @@ void App::drawDossierRating() {
         };
         std::string text = trf("Accuracy: opening {}, middlegame {}, endgame {}.", acc(v.accuracy[0]),
                                acc(v.accuracy[1]), acc(v.accuracy[2]));
+        // In the sharp positions where they had the move (#202).
+        if (v.sharp_accuracy)
+            text += " " + trn("In their {} sharp position: {}.", "In their {} sharp positions: {}.", v.sharp, v.sharp,
+                              acc(v.sharp_accuracy));
         const auto total = v.mistakes[0] + v.mistakes[1] + v.mistakes[2];
         if (total > 0) {
             const auto most =

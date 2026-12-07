@@ -38,6 +38,10 @@ struct DossierReviews {
     uint32_t games = 0;
     std::array<std::optional<double>, 3> accuracy{};  // opening, middlegame, endgame
     std::array<uint32_t, 3> mistakes{};
+    // Their accuracy in the sharp positions where they had the move (#202), from the games whose difficulty is known
+    // (difficulty/ beside `analyses`), and how many such positions.
+    std::optional<double> sharp_accuracy;
+    uint32_t sharp = 0;
 };
 [[nodiscard]] DossierReviews dossierReviews(const study::Dossier& dossier, const std::filesystem::path& analyses,
                                             const std::atomic<bool>& cancel);

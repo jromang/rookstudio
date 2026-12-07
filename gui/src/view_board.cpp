@@ -461,6 +461,7 @@ void App::pollBoard() {
     // A game analysed in passes runs on its own thread; the board's analysis (A) pauses it.
     auto& b = board_;
     pollGameReview();
+    pollGameDifficulty();
     // The analysis follows the board while the page is shown, and waits meanwhile.
     // A question of the repertoire's training hides the engines: they wait for the answer (#76).
     const bool shown    = b.analysing && page_ == Page::Board && !b.editor && !trainingHidesAids();
@@ -4111,6 +4112,9 @@ void App::drawBoardReview() {
         }
     }
 
+    // How hard the game was to play for each side (#202).
+    if (chessBoard()) drawGameDifficulty();
+
     // Several analyses: each one's accuracies.
     if (b.reviews.size() > 1) {
         std::string line;
@@ -4187,6 +4191,9 @@ void App::drawBoardReview() {
         auto label = boardMoveLabel(m.ply);
         if (m.judgement != Judgement::None) label += judgementMark(m.judgement);
         ImGui::TextUnformatted(label.c_str());
+        // How hard the position was (#202): "very sharp: 1 move of 38 held, and it was played".
+        if (chessBoard())
+            if (const auto hard = momentDifficulty(m.ply); !hard.empty()) what += " " + hard + ".";
         ImGui::SameLine(move_w);
         ImGui::TextWrapped("%s", what.c_str());
         ImGui::PopID();

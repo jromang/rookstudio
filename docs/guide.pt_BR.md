@@ -377,7 +377,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts d61977b3 -->
+<!-- en: keyboard-shortcuts a1954e69 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -425,6 +425,7 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | O Tabuleiro de estudo | As abas Notação, Análise, Árvore, Referências, Perguntas e Finais |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | O Tabuleiro de estudo | O assistente comenta o lance |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, depois <kbd>1</kbd> … <kbd>8</kbd> | O Tabuleiro de estudo | A barra de sobreposições; cada sobreposição ligada ou desligada |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | O Tabuleiro de estudo | Partidas parecidas com esta, no lugar das abas; de novo, ou Esc: as abas |
 | <kbd>Espaço</kbd> | O Tabuleiro de estudo | Reproduzir a partida automaticamente; de novo: parar |
 | <kbd>Espaço</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | A apresentação de uma lista | Pausa, a próxima partida, fim da apresentação |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | A paleta de comandos | Uma tecla sua para o comando escolhido |
@@ -2213,16 +2214,21 @@ ultrapassado no total das partidas dele. Um torneio rápido ou blitz segue as re
 conta só nos pontos.
 
 ### Buscar
-<!-- en: searching fda4d044 -->
+<!-- en: searching 085ab265 -->
 
-*Buscar* (Ctrl+F) abre o painel de busca ao lado da lista, em seis abas (Ctrl+Page Down e Ctrl+Page Up passam de uma à
-outra); a lista acompanha cada critério enquanto ele é digitado:
+*Buscar* (Ctrl+F) abre o painel de busca ao lado da lista, em sete abas (Ctrl+Page Down e Ctrl+Page Up passam de uma
+à outra); a lista acompanha cada critério enquanto ele é digitado:
 
 - **Cabeçalhos**: um jogador e a cor dele, o adversário, o evento, os anos, os códigos ECO, o Elo mínimo dos dois
-  jogadores, o resultado; *Só partidas danificadas*;
+  jogadores, o resultado; as palavras dos comentários (*todas as palavras* ou *uma delas*, *Palavras inteiras* ou não,
+  sem contar acentos e maiúsculas), partidas *Com* comentários, variantes ou um símbolo escolhido na lista, o anotador
+  e a rodada, o número mínimo e máximo de lances, o *Elo médio* mínimo dos dois jogadores, as *Surpresas* (o jogador de
+  Elo mais baixo venceu por pelo menos tantos pontos, 200 de início), e o material *No fim* (um final de torres, de
+  damas, de peças menores ou de peões, bispos de cores opostas); *Só partidas danificadas*;
 - **Posição**: a posição da página Tabuleiro, ou uma montada (*Posicionar as peças…*): as partidas dela são
   encontradas em segundo plano, e as que não podem chegar a ela (pelos peões, pelo material) ficam de fora sem ser
-  reproduzidas;
+  reproduzidas; *Entre os lances* e *Nas variantes também* (as escritas nas partidas anotadas, uma partida encontrada
+  ali abrindo no ponto onde a sua variante se separa da partida), como para as peças de um padrão;
 - **Material**: uma predefinição (finais de torre, sem damas, o par de bispos contra bispo e cavalo, uma dama contra
   duas torres) ou as peças de cada lado contadas (`2`, ou `0-2`), por um número mínimo de meios-lances;
 - **Padrão**: peças colocadas no tabuleiro com o mouse (um clique coloca a peça escolhida, outro clique a retira;
@@ -2230,7 +2236,9 @@ outra); a lista acompanha cada critério enquanto ele é digitado:
   e condições além deles: o que ataca, defende ou crava o quê, uma linha de lances (veja [Padrões](#padrões));
 - **Manobra**: a rota de uma peça, como um cavalo que passa por b1, d2, f1, g3 (veja [Manobras](#manobras));
 - **Estrutura**: os peões da página Tabuleiro, exatamente ou a um ou dois peões de diferença (veja [Estruturas de
-  peões](#estruturas-de-peões)).
+  peões](#estruturas-de-peões));
+- **Caráter**: os peões e os bispos de uma posição, num momento da partida (veja [O caráter dos peões e dos
+  bispos](#o-caráter-dos-peões-e-dos-bispos)).
 
 Cada busca dá suas partidas e seu tempo; *Adicionar ao filtro* e *Tirar do filtro* as combinam, *Ver na lista*
 (Enter) mostra o resultado, *Limpar tudo* recomeça. As buscas definidas se somam: um padrão, e um material, e
@@ -2333,6 +2341,68 @@ Os resultados dão as partidas que a mantêm exatamente e as próximas, as abert
 variantes a um peão de diferença com as partidas delas e a pontuação das Brancas ("o peão branco da coluna b em b4",
 "sem o peão preto da coluna a"); um clique define uma. Da página Tabuleiro, Ctrl+K *Partidas com esta estrutura* busca
 os peões dela na hora.
+
+### O caráter dos peões e dos bispos
+<!-- en: the-character-of-the-pawns-and-bishops c087d202 -->
+
+A aba **Caráter** procura um tipo de posição em vez de uma posição: os peões *Numa só ala*, *Nas duas alas* ou
+*Simétricos*; o centro *Bloqueado* (um peão d ou e diante de outro logo à sua frente), *Aberto* (nenhum peão d ou e) ou
+*Em tensão* (peões que podem capturar um ao outro); para as Brancas ou as Pretas, peões *dobrados*, *isolados* ou
+*passados*, um *peão isolado da dama*, uma maioria na ala da dama ou na do rei; os bispos *De cores opostas*, *O par
+contra cavalos*, *Um bispo bom* ou *Um bispo mau* (mau quando mais da metade dos seus próprios peões está na cor dele,
+um deles bloqueado; bom com um terço no máximo); e *Quando*: *Em algum momento*, *No lance…*, *No fim*, ou durante
+tantos *Lances seguidos*. Ela roda em segundo plano como as outras abas e se combina com elas ("o peão isolado da dama
+das Pretas, bispos de cores opostas no fim"); cada partida encontrada abre na primeira posição que tem esse caráter.
+
+### Partidas parecidas com a do Tabuleiro
+<!-- en: games-like-the-one-on-the-board 68a40446 -->
+
+Alt+L no Tabuleiro de estudo (ou Ctrl+K *Partidas parecidas com esta*) mostra, no lugar das abas dele, as partidas das
+suas bases parecidas com a do tabuleiro, por uma semelhança escolhida com um clique:
+
+- *O mesmo final*: as mesmas peças da posição mostrada, os peões a poucas casas de distância no máximo;
+- *O mesmo ataque*: os reis em alas opostas e os peões do mesmo lado avançando contra o outro rei;
+- *Os mesmos jogadores, esta abertura*: um dos jogadores da partida, passando pela posição dela depois de doze
+  meios-lances;
+- *A mesma estrutura depois da abertura*: os peões depois de quinze lances, a um peão de diferença no máximo;
+- *Uma curva de avaliação parecida*: as avaliações da partida (as de uma partida analisada) e as das partidas, em dez
+  pontos.
+
+Cada base é buscada em segundo plano; as partidas encontradas são listadas com o que têm em comum, um clique abre uma,
+e *Abri-las como uma lista* abre todas como uma lista (Ctrl+← e Ctrl+→ passam de uma à outra), cada uma no seu
+momento. Quando uma semelhança não pode ser pedida (nenhum ataque no tabuleiro, jogadores desconhecidos, poucas
+avaliações), o painel diz o que fazer. Esc traz as abas de volta.
+
+### Sacrifícios e combinações
+<!-- en: sacrifices-and-combinations 2045d69b -->
+
+Na página Bases, Ctrl+K *Encontrar os sacrifícios e as combinações…* percorre as partidas escolhidas da lista, senão o
+filtro dela: os candidatos de cada partida são encontrados nos lances dela (um lado com dois peões ou mais a menos
+durante pelo menos duas respostas, sem recuperá-los logo em seguida; xeques e capturas seguidos que ganham material ou
+dão mate), depois o engine da análise examina cada um por dois segundos e mantém os que ele confirma (um sacrifício que
+não perde, uma combinação que ganha). Isso roda em segundo plano com o progresso e *Cancelar*, e a página continua
+livre. Um painel sobre a lista classifica o que foi encontrado pelo quanto é marcante (o material entregue, por quanto
+tempo, quão forçado, o que o engine encontrou), os sacrifícios, as combinações ou ambos; um clique abre a partida no
+lance. O que foi encontrado fica guardado para a base (na pasta `striking` do perfil).
+
+A lista tem mais duas colunas para mostrar (*Colunas…*): *Interesse*, de 0 a 100 só pelos cabeçalhos (uma partida
+decidida, jogadores fortes, uma surpresa, comentários, uma duração razoável), para ordenar a lista, e *Marcante*, o
+lance mais marcante encontrado na partida. No Tabuleiro, Ctrl+K *Marcar os sacrifícios da partida* faz uma passada
+rápida (um segundo por candidato) e marca cada lance que ela confirma com uma etiqueta *sac.* na notação e com o seu
+símbolo quando ele não tem nenhum (!! para o mais marcante); Ctrl+Z remove as marcas.
+
+### A árvore de um filtro, por ano e por Elo
+<!-- en: the-tree-of-a-filter-by-year-and-rating 97ba1ac1 -->
+
+Quando a lista da página Bases está filtrada ou buscada, a aba Árvore tem mais uma fonte: *A lista de …*, a árvore das
+partidas dela pela posição do Tabuleiro, feita em segundo plano (com o progresso indicado enquanto isso) e de novo
+quando a lista ou a posição muda. Acima da tabela, o Elo médio dos jogadores escolhe uma faixa (*Todos os Elos*,
+*Abaixo de 2200*, *2200 a 2400*, *2400 a 2600*, *2600 ou mais*); a coluna *Por ano* tem uma barra por ano (o último
+terço em azul) e a tendência do lance, *em alta*, *em queda* ou *estável*. Quando a linha principal foi superada, uma
+frase diz por qual lance, desde quando, e quanto cada um faz ("8...Be7, a linha principal até 2015, superada desde
+então por 8...h5"). Sob a tabela, *Os lances que levam até aqui* lista as ordens de lances que chegam à posição, com as
+partidas delas; um clique mostra uma no tabuleiro como uma linha. Ctrl+K *A árvore desta lista* a abre a partir da
+página Bases.
 
 ### Torneios e arquivos PGN
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->

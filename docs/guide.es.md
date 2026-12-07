@@ -386,7 +386,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts d61977b3 -->
+<!-- en: keyboard-shortcuts a1954e69 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -434,6 +434,7 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | El Tablero de estudio | Las pestañas Notación, Análisis, Árbol, Referencias, Preguntas y Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | El Tablero de estudio | El asistente comenta la jugada |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, luego <kbd>1</kbd> … <kbd>8</kbd> | El Tablero de estudio | La barra de capas; activar o desactivar cada capa |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | El Tablero de estudio | Partidas como esta, en lugar de las pestañas; otra vez, o Esc: las pestañas |
 | <kbd>Espacio</kbd> | El Tablero de estudio | Reproducir la partida automáticamente; otra vez: detenerla |
 | <kbd>Espacio</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | La presentación de una lista | Pausa, la partida siguiente, fin de la presentación |
 | <kbd>Alt</kbd>+<kbd>Intro</kbd> | La paleta de comandos | Una tecla propia para el comando elegido |
@@ -2268,15 +2269,22 @@ superarían 700 sobre todas sus partidas. Un torneo de rápidas o de blitz sigue
 Una incomparecencia solo cuenta en los puntos.
 
 ### Buscar
-<!-- en: searching fda4d044 -->
+<!-- en: searching 085ab265 -->
 
-*Buscar* (Ctrl+F) abre el panel de búsqueda junto a la lista, en seis pestañas (Ctrl+Av Pág y Ctrl+Re Pág pasan de
+*Buscar* (Ctrl+F) abre el panel de búsqueda junto a la lista, en siete pestañas (Ctrl+Av Pág y Ctrl+Re Pág pasan de
 una a otra); la lista sigue cada criterio a medida que se escribe:
 
 - **Cabeceras**: un jugador y su color, el rival, el evento, los años, los códigos ECO, el Elo mínimo de ambos
-  jugadores, el resultado; *Solo partidas dañadas*;
+  jugadores, el resultado; las palabras de los comentarios (*todas las palabras* o *una de ellas*, *Palabras completas*
+  o no, sin contar acentos ni mayúsculas), las partidas *Con* comentarios, variantes o un símbolo elegido en la lista,
+  el comentarista y la ronda, el mínimo y el máximo de jugadas, el *Elo medio* mínimo de los dos jugadores,
+  *Sorpresas* (ganó el jugador de menor Elo, con al menos tantos puntos menos, 200 al principio), y el material *Al
+  final* (un final de torres, de damas, de piezas menores o de peones, alfiles de distinto color); *Solo partidas
+  dañadas*;
 - **Posición**: la posición de la página Tablero, o una preparada (*Colocar las piezas…*): sus partidas se encuentran en
-  segundo plano, y las que no pueden llegar a ella (por sus peones, su material) se descartan sin reproducirlas;
+  segundo plano, y las que no pueden llegar a ella (por sus peones, su material) se descartan sin reproducirlas; *Entre
+  las jugadas* y *También en las variantes* (las escritas en las partidas comentadas; una partida encontrada en ellas
+  se abre en la jugada de la que sale su variante), como para las piezas de un patrón;
 - **Material**: uno predefinido (finales de torres, sin damas, la pareja de alfiles contra alfil y caballo, una dama
   contra dos torres) o las piezas de cada bando contadas (`2`, o `0-2`), durante un número mínimo de medias jugadas;
 - **Patrón**: piezas colocadas en el tablero con el ratón (un clic pone la pieza elegida, otro clic la quita; Mayús y un
@@ -2286,7 +2294,9 @@ una a otra); la lista sigue cada criterio a medida que se escribe:
 - **Maniobra**: el recorrido de una pieza, como un caballo que va por b1, d2, f1, g3 (consulte
   [Maniobras](#maniobras));
 - **Estructura**: los peones de la página Tablero, exactamente o a uno o dos peones (consulte [Estructuras de
-  peones](#estructuras-de-peones)).
+  peones](#estructuras-de-peones));
+- **Carácter**: los peones y los alfiles de una posición, en un momento de la partida (consulte [El carácter de los
+  peones y los alfiles](#el-carácter-de-los-peones-y-los-alfiles)).
 
 Cada búsqueda da sus partidas y su tiempo; *Añadir al filtro* y *Quitar del filtro* las combinan, *Ver en la lista*
 (Intro) muestra el resultado, *Borrar todo* vuelve a empezar. Las búsquedas fijadas se suman: un patrón, y un material,
@@ -2390,6 +2400,70 @@ Stonewall, las cadenas de peones, Benoni, peón de dama aislado).
 Los resultados dan las partidas que la mantienen exactamente y las cercanas, las aperturas que más llegan a ella, y las
 variantes a un peón con sus partidas y la puntuación de las blancas («el peón b blanco en b4», «sin el peón a negro»);
 un clic fija una. Desde la página Tablero, Ctrl+K *Partidas con esta estructura* busca sus peones de inmediato.
+
+### El carácter de los peones y los alfiles
+<!-- en: the-character-of-the-pawns-and-bishops c087d202 -->
+
+La pestaña **Carácter** busca un tipo de posición más que una posición: los peones *En un flanco*, *En ambos flancos* o
+*Simétricos*; el centro *Bloqueado* (un peón d o e frente a otro justo delante), *Abierto* (sin peón d ni e) o *En
+tensión* (peones que pueden capturarse entre sí); para las blancas o las negras, peones *doblados*, *aislados* o
+*pasados*, un *peón d aislado*, una mayoría en el flanco de dama o en el de rey; los alfiles *De distinto color*, *La
+pareja contra caballos*, *Un alfil bueno* o *Un alfil malo* (malo cuando más de la mitad de sus propios peones están en
+su color, uno de ellos bloqueado; bueno con un tercio como máximo); y *Cuándo*: *En algún momento*, *En la jugada…*, *Al
+final*, o durante un número de *Jugadas seguidas*. Se ejecuta en segundo plano como las demás pestañas y se combina con
+ellas («el peón d aislado de las negras, alfiles de distinto color al final»); cada partida encontrada se abre en la
+primera posición que lo tiene.
+
+### Partidas como la del Tablero
+<!-- en: games-like-the-one-on-the-board 68a40446 -->
+
+Alt+L en el Tablero de estudio (o Ctrl+K *Partidas como esta*) muestra, en lugar de sus pestañas, las partidas de sus
+bases de datos parecidas a la del tablero, según un parecido elegido con un clic:
+
+- *El mismo final*: las mismas piezas que en la posición mostrada, los peones a unas pocas casillas de distancia como
+  máximo;
+- *El mismo ataque*: los reyes en flancos opuestos y los peones del mismo bando avanzando contra el otro rey;
+- *Los mismos jugadores, esta apertura*: uno de los jugadores de la partida, pasando por su posición tras doce medias
+  jugadas;
+- *La misma estructura tras la apertura*: los peones de la jugada quince, a un peón como máximo;
+- *Una curva de evaluación parecida*: las evaluaciones de la partida (las de una partida analizada) y las de las
+  partidas, en diez puntos.
+
+Cada base de datos se busca en segundo plano; las partidas encontradas se listan con lo que comparten, un clic abre una,
+y *Abrirlas como una lista* las abre todas como una lista (Ctrl+← y Ctrl+→ pasan de una a la siguiente), cada una en su
+momento. Cuando no se puede pedir un parecido (ningún ataque en el tablero, jugadores desconocidos, muy pocas
+evaluaciones), el panel dice qué hacer. Esc devuelve las pestañas.
+
+### Sacrificios y combinaciones
+<!-- en: sacrifices-and-combinations 2045d69b -->
+
+En la página Bases de datos, Ctrl+K *Buscar los sacrificios y las combinaciones…* recorre las partidas elegidas de la
+lista, si no su filtro: los candidatos de cada partida se encuentran en sus jugadas (un bando con dos peones o más de
+desventaja durante al menos dos respuestas, sin recuperarlos enseguida; jaques y capturas seguidos que ganan material o
+dan mate), y luego el motor del análisis examina cada uno durante dos segundos y conserva los que confirma (un
+sacrificio que no pierde, una combinación que gana). Se ejecuta en segundo plano con su progreso y *Cancelar*, y la
+página sigue libre. Un panel sobre la lista ordena lo encontrado según su impacto (el material entregado, durante
+cuánto tiempo, cuán forzado, lo que encontró el motor): los sacrificios, las combinaciones o ambos; un clic abre la
+partida en la jugada. Lo encontrado se guarda para la base de datos (en la carpeta `striking` del perfil).
+
+La lista tiene dos columnas más que mostrar (*Columnas…*): *Interés*, de 0 a 100 a partir solo de las cabeceras (una
+partida decidida, jugadores fuertes, una sorpresa, comentarios, una longitud razonable), para ordenar la lista por él, e
+*Impacto*, la jugada de mayor impacto encontrada en la partida. En el Tablero, Ctrl+K *Marcar los sacrificios de la
+partida* hace una pasada rápida (un segundo por candidato) y marca cada jugada que confirma con una etiqueta *sac.* en
+la notación y con su símbolo cuando no tiene ninguno (!! para las de mayor impacto); Ctrl+Z quita las marcas.
+
+### El árbol de un filtro, por año y por Elo
+<!-- en: the-tree-of-a-filter-by-year-and-rating 97ba1ac1 -->
+
+Cuando la lista de la página Bases de datos está filtrada o es el resultado de una búsqueda, la pestaña Árbol tiene una
+fuente más: *La lista de …*, el árbol de sus partidas a través de la posición del Tablero, hecho en segundo plano
+(indicando mientras tanto su progreso) y de nuevo cuando cambian la lista o la posición. Sobre la tabla, el Elo medio
+de los jugadores elige una franja (*Cualquier Elo*, *Menos de 2200*, *De 2200 a 2400*, *De 2400 a 2600*, *2600 o
+más*); la columna *Por año* tiene una barra por año (el último tercio en azul) y la tendencia de la jugada, *en alza*,
+*en declive* o *estable*. Cuando la línea principal fue superada, una frase dice por qué jugada, desde cuándo y cuánto
+puntúa cada una («8...Ae7, la línea principal hasta 2015, superada desde entonces por 8...h5»). Bajo la tabla, *Las
+jugadas que llevan aquí* lista los órdenes de jugadas que llegan a la posición con sus partidas; un clic muestra uno en
+el tablero como una línea. Ctrl+K *El árbol de esta lista* lo abre desde la página Bases de datos.
 
 ### Torneos y archivos PGN
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->

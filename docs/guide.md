@@ -389,6 +389,7 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | The study Board | The Notation, Analysis, Tree, References, Questions and Endgames tabs |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | The study Board | The assistant comments the move |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, then <kbd>1</kbd> … <kbd>8</kbd> | The study Board | The overlays' bar; each overlay on or off |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | The study Board | Games like this one, in place of the tabs; again, or Escape: the tabs |
 | <kbd>Space</kbd> | The study Board | Replay the game by itself; again: stop |
 | <kbd>Space</kbd>, <kbd>→</kbd>, <kbd>Escape</kbd> | The display of a list | Pause, the next game, end of the display |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | The command palette | A key of your own for the command chosen |
@@ -2021,20 +2022,28 @@ or blitz tournament follows FIDE's rapid and blitz rules. A forfeit counts in th
 
 ### Searching
 
-*Search* (Ctrl+F) opens the search panel beside the list, in six tabs (Ctrl+Page Down and Ctrl+Page Up go from one to
-the next); the list follows each criterion as it is typed:
+*Search* (Ctrl+F) opens the search panel beside the list, in seven tabs (Ctrl+Page Down and Ctrl+Page Up go from one
+to the next); the list follows each criterion as it is typed:
 
 - **Headers**: a player and their colour, the opponent, the event, the years, the ECO codes, the Elo of both players
-  at least, the result; *Damaged games only*;
+  at least, the result; the words of the comments (*every word* or *one of them*, *Whole words* or not, accents and
+  capitals aside), games *With* comments, variations or a symbol chosen in the list, the annotator and the round, the
+  moves at least and at most, the *Average Elo* of the two players at least, *Upsets* (the lower-rated player won by
+  at least so many points, 200 at first), and the material *At the end* (a rook, queen, minor-piece or pawn endgame,
+  opposite-coloured bishops); *Damaged games only*;
 - **Position**: the Board page's position, or one set up (*Set up the pieces…*): its games are found in the
-  background, those that cannot reach it (their pawns, their material) left out without being replayed;
+  background, those that cannot reach it (their pawns, their material) left out without being replayed; *Between
+  moves* and *In the variations too* (those written in annotated games, a game found there opening where its variation
+  leaves it), as for the men of a pattern;
 - **Material**: a preset (rook endings, no queens, the bishop pair against bishop and knight, a queen against two
   rooks) or the men of each side counted (`2`, or `0-2`), for so many plies at least;
 - **Pattern**: men put on the board with the mouse (a click puts the man chosen, a click again takes it away; Shift
   and a click, an empty square; the other squares, anything), *White has only these pawns*, three examples, and
   conditions beyond them: what attacks, defends or pins what, a line of moves (see [Patterns](#patterns));
 - **Manoeuvre**: a man's route, such as a knight going b1, d2, f1, g3 (see [Manoeuvres](#manoeuvres));
-- **Structure**: the pawns of the Board page, exactly or one or two pawns away (see [Pawn structures](#pawn-structures)).
+- **Structure**: the pawns of the Board page, exactly or one or two pawns away (see [Pawn structures](#pawn-structures));
+- **Character**: the pawns and the bishops of a position, at a moment of the game (see [The character of the pawns and
+  bishops](#the-character-of-the-pawns-and-bishops)).
 
 Each search gives its games and its time; *Add to the filter* and *Take out of the filter* combine them, *See in the
 list* (Enter) shows the result, *Clear everything* starts again. The searches set add up: a pattern, and a material,
@@ -2127,6 +2136,61 @@ assistant's facts know it (Carlsbad, Maroczy, hedgehog, Stonewall, the pawn chai
 The results give the games held exactly and those near, the openings that reach it most, and the variants one pawn
 away with their games and White's score ("the white b-pawn on b4", "without the black a-pawn"); a click sets one.
 From the Board page, Ctrl+K *Games at this structure* searches its pawns at once.
+
+### The character of the pawns and bishops
+
+The **Character** tab looks for a kind of position rather than a position: the pawns *On one wing*, *On both wings* or
+*Symmetric*; the centre *Blocked* (a d- or e-pawn against one just in front), *Open* (no d or e pawn) or *In tension*
+(pawns that can take each other); for White or Black, *doubled*, *isolated* or *passed* pawns, an *isolated d-pawn*, a
+majority on the queen's or the king's wing; the bishops *Of opposite colours*, *The pair against knights*, *A good
+bishop* or *A bad bishop* (bad when more than half its own pawns stand on its colour, one of them blocked; good with a
+third at most); and *When*: *At some moment*, *At move…*, *At the end*, or for so many *Moves in a row*. It runs in the
+background as the other tabs do and combines with them ("Black's isolated d-pawn, opposite-coloured bishops at the
+end"); each game found opens at the first position that has it.
+
+### Games like the one on the Board
+
+Alt+L on the study Board (or Ctrl+K *Games like this one*) shows, in place of its tabs, the games of your databases
+like the one on the board, by one likeness chosen in one click:
+
+- *The same endgame*: the same men as the position shown, the pawns a few squares apart at most;
+- *The same attack*: the kings on opposite wings and the same side's pawns going up against the other king;
+- *The same players, this opening*: one of the game's players, through its position twelve plies in;
+- *The same structure after the opening*: the pawns of fifteen moves in, one pawn away at most;
+- *A like evaluation curve*: the game's evaluations (an analysed game's) and those of the games, at ten points.
+
+Each database is searched in the background; the games found are listed with what they share, a click opening one,
+*Open them as a list* opening them all as a list (Ctrl+← and Ctrl+→ from one to the next), each at its moment. When a
+likeness cannot be asked (no attack on the board, players not known, too few evaluations), the panel says what to
+do. Escape brings the tabs back.
+
+### Sacrifices and combinations
+
+On the Databases page, Ctrl+K *Find the sacrifices and combinations…* goes through the list's chosen games, else its
+filter: each game's candidates are found on its moves (a side two pawns or more behind for two replies at least, not
+taken back at once; checks and captures in a row that win material or mate), then the analysis's engine looks at
+each for two seconds and keeps those it confirms (a sacrifice that does not lose, a combination that wins). It runs in
+the background with its progress and *Cancel*, the page staying free. A panel over the list ranks what was found by
+how striking it is (the material given, how long, how forced, what the engine found), the sacrifices, the
+combinations or both; a click opens the game at the move. What was found is kept for the database (in the profile's
+`striking` folder).
+
+The list has two more columns to show (*Columns…*): *Interest*, from 0 to 100 from the headers alone (a decided game,
+strong players, an upset, comments, a fair length), to sort the list by, and *Striking*, the game's most striking move
+found. On the Board, Ctrl+K *Mark the sacrifices of the game* makes a quick pass (a second a candidate) and marks each
+move it confirms with a *sac.* pill in the notation and its symbol when it has none (!! for the most striking);
+Ctrl+Z takes the marks off.
+
+### The tree of a filter, by year and rating
+
+When the Databases page's list is filtered or searched, the Tree tab has one more source: *The list of …*, the tree of
+its games through the Board's position, made in the background (its progress said meanwhile) and again when the list
+or the position changes. Above the table, the players' average rating chooses a band (*Every rating*, *Under 2200*,
+*2200 to 2400*, *2400 to 2600*, *2600 and more*); the *By year* column has a bar a year (the last third in blue) and the
+move's trend, *rising*, *fading* or *steady*. When the main line was overtaken, a sentence says by which move, since
+when, and what each scores ("8...Be7, the main line until 2015, overtaken since by 8...h5"). Under the table, *The
+moves that lead here* lists the move orders into the position with their games; a click shows one on the board as a
+line. Ctrl+K *The tree of this list* opens it from the Databases page.
 
 ### Tournaments and PGN files
 

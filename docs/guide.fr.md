@@ -387,7 +387,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts d61977b3 -->
+<!-- en: keyboard-shortcuts a1954e69 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -435,6 +435,7 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | L'Échiquier d'étude | Les onglets Notation, Analyse, Arbre, Références, Questions et Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | L'Échiquier d'étude | L'assistant commente le coup |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, puis <kbd>1</kbd> … <kbd>8</kbd> | L'Échiquier d'étude | La barre des calques ; chaque calque activé ou désactivé |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | L'Échiquier d'étude | Des parties comme celle-ci, à la place des onglets ; une seconde fois, ou Échap : les onglets |
 | <kbd>Espace</kbd> | L'Échiquier d'étude | Rejouer la partie automatiquement ; une seconde fois : arrêter |
 | <kbd>Espace</kbd>, <kbd>→</kbd>, <kbd>Échap</kbd> | La vitrine d'une liste | Pause, la partie suivante, fin de la vitrine |
 | <kbd>Alt</kbd>+<kbd>Entrée</kbd> | La palette de commandes | Une touche à vous pour la commande choisie |
@@ -2289,16 +2290,22 @@ partir de 2400, 20 sinon, moins quand 700 serait dépassé sur l'ensemble de ses
 les règles rapide et blitz de la FIDE. Un forfait ne compte que dans les points.
 
 ### Rechercher
-<!-- en: searching fda4d044 -->
+<!-- en: searching 085ab265 -->
 
-*Rechercher* (Ctrl+F) ouvre le panneau de recherche à côté de la liste, en six onglets (Ctrl+Page suiv. et Ctrl+Page
+*Rechercher* (Ctrl+F) ouvre le panneau de recherche à côté de la liste, en sept onglets (Ctrl+Page suiv. et Ctrl+Page
 préc. passent de l'un à l'autre) ; la liste suit chaque critère à mesure qu'il est tapé :
 
 - **En-têtes** : un joueur et sa couleur, l'adversaire, l'événement, les années, les codes ECO, l'Elo minimal des deux
-  joueurs, le résultat ; *Parties endommagées seulement* ;
+  joueurs, le résultat ; les mots des commentaires (*tous les mots* ou *l'un d'eux*, *Mots entiers* ou non, sans tenir
+  compte des accents ni des majuscules), les parties *Avec* des commentaires, des variantes ou un symbole choisi dans la
+  liste, l'annotateur et la ronde, les coups au moins et au plus, l'*Elo moyen* des deux joueurs au moins, les
+  *Surprises* (le moins bien classé a gagné, d'au moins tant de points, 200 au départ), et le matériel *À la fin* (une
+  finale de tours, de dames, de pièces mineures ou de pions, des fous de couleurs opposées) ; *Parties endommagées
+  seulement* ;
 - **Position** : la position de la page Échiquier, ou une position mise en place (*Placer les pièces…*) : ses parties
   sont trouvées en arrière-plan, celles qui ne peuvent pas l'atteindre (leurs pions, leur matériel) étant écartées sans
-  être rejouées ;
+  être rejouées ; *Entre le coup … et le coup …* et *Aussi dans les variantes* (celles écrites dans les parties
+  annotées, une partie trouvée là s'ouvrant au coup où sa variante la quitte), comme pour les pièces d'un motif ;
 - **Matériel** : un préréglage (finales de tours, sans dames, la paire de fous contre fou et cavalier, une dame contre
   deux tours) ou les pièces de chaque camp comptées (`2`, ou `0-2`), pendant au moins tant de demi-coups ;
 - **Motif** : des pièces posées sur l'échiquier à la souris (un clic pose la pièce choisie, un nouveau clic l'enlève ;
@@ -2306,7 +2313,9 @@ préc. passent de l'un à l'autre) ; la liste suit chaque critère à mesure qu'
   et des conditions au-delà : ce qui attaque, défend ou cloue quoi, une ligne de coups (voir [Motifs](#motifs)) ;
 - **Manœuvre** : le trajet d'une pièce, comme un cavalier qui va en b1, d2, f1, g3 (voir [Manœuvres](#manœuvres)) ;
 - **Structure** : les pions de la page Échiquier, exactement ou à un ou deux pions près (voir [Structures de
-  pions](#structures-de-pions)).
+  pions](#structures-de-pions)) ;
+- **Caractère** : les pions et les fous d'une position, à un moment de la partie (voir [Le caractère des pions et des
+  fous](#le-caractère-des-pions-et-des-fous)).
 
 Chaque recherche donne ses parties et son temps ; *Ajouter au filtre* et *Retirer du filtre* les combinent, *Voir dans
 la liste* (Entrée) montre le résultat, *Tout effacer* recommence. Les recherches réglées s'additionnent : un motif, et
@@ -2413,6 +2422,70 @@ Les résultats donnent les parties qui la tiennent exactement et celles qui en s
 mènent le plus, et les variantes à un pion près avec leurs parties et le score des Blancs (« le pion b blanc en b4 »,
 « sans le pion a noir ») ; un clic en applique une. Depuis la page Échiquier, Ctrl+K *Parties avec cette structure*
 cherche aussitôt ses pions.
+
+### Le caractère des pions et des fous
+<!-- en: the-character-of-the-pawns-and-bishops c087d202 -->
+
+L'onglet **Caractère** cherche un genre de position plutôt qu'une position : les pions *Sur une aile*, *Sur les deux
+ailes* ou *Symétriques* ; le centre *Bloqué* (un pion d ou e contre un pion juste devant lui), *Ouvert* (sans pion d
+ni e) ou *En tension* (des pions qui peuvent se prendre) ; pour les Blancs ou les Noirs, des pions *doublés*, un pion
+*isolé* ou *passé*, un *pion dame isolé*, une majorité à l'aile dame ou à l'aile roi ; les fous *De couleurs
+opposées*, *La paire contre les cavaliers*, *Un bon fou* ou *Un mauvais fou* (mauvais quand plus de la moitié de ses
+propres pions sont sur sa couleur, l'un d'eux bloqué ; bon avec un tiers au plus) ; et *Quand* : *À un moment*, *Au
+coup…*, *À la fin*, ou pendant *N coups d'affilée*. La recherche tourne en arrière-plan comme celle des autres onglets
+et se combine avec eux (« le pion dame isolé des Noirs, des fous de couleurs opposées à la fin ») ; chaque partie
+trouvée s'ouvre à la première position qui l'a.
+
+### Des parties comme celle de l'Échiquier
+<!-- en: games-like-the-one-on-the-board 68a40446 -->
+
+Alt+L sur l'Échiquier d'étude (ou Ctrl+K *Des parties comme celle-ci*) montre, à la place de ses onglets, les parties
+de vos bases qui ressemblent à celle de l'échiquier, selon une ressemblance choisie d'un clic :
+
+- *La même finale* : les mêmes pièces que la position affichée, les pions à quelques cases d'écart au plus ;
+- *La même attaque* : les rois sur des ailes opposées et les pions du même camp qui montent contre l'autre roi ;
+- *Les mêmes joueurs, cette ouverture* : l'un des joueurs de la partie, passant par sa position au douzième
+  demi-coup ;
+- *La même structure après l'ouverture* : les pions du quinzième coup, à un pion près au plus ;
+- *Une courbe d'évaluation semblable* : les évaluations de la partie (celles d'une partie analysée) et celles des
+  parties, comparées en dix points.
+
+Chaque base est cherchée en arrière-plan ; les parties trouvées sont listées avec ce qu'elles partagent, un clic en
+ouvrant une, *Les ouvrir en liste* les ouvrant toutes comme une liste (Ctrl+← et Ctrl+→ de l'une à la suivante),
+chacune à son moment. Quand une ressemblance ne peut pas être demandée (pas d'attaque sur l'échiquier, des joueurs
+inconnus, trop peu d'évaluations), le panneau dit quoi faire. Échap ramène les onglets.
+
+### Sacrifices et combinaisons
+<!-- en: sacrifices-and-combinations 2045d69b -->
+
+Sur la page Bases, Ctrl+K *Chercher les sacrifices et les combinaisons…* parcourt les parties choisies de la liste,
+sinon son filtre : les candidats de chaque partie sont trouvés sur ses coups (un camp en retard de deux pions ou plus
+pendant au moins deux réponses, sans reprise immédiate ; des échecs et des prises à la suite qui gagnent du matériel
+ou matent), puis le moteur d'analyse examine chacun pendant deux secondes et garde ceux qu'il confirme (un sacrifice
+qui ne perd pas, une combinaison qui gagne). La recherche tourne en arrière-plan avec sa progression et *Annuler*, la
+page restant libre. Un panneau au-dessus de la liste classe ce qui a été trouvé par éclat (le matériel donné, pendant
+combien de temps, à quel point c'était forcé, ce que le moteur a trouvé), les sacrifices, les combinaisons ou les
+deux ; un clic ouvre la partie au coup. Ce qui a été trouvé est gardé pour la base (dans le dossier `striking` du
+profil).
+
+La liste a deux colonnes de plus à afficher (*Colonnes…*) : *Intérêt*, de 0 à 100 d'après les seuls en-têtes (une
+partie décisive, des joueurs forts, une surprise, des commentaires, une longueur raisonnable), pour trier la liste, et
+*Éclat*, le coup le plus éclatant trouvé dans la partie. Sur l'Échiquier, Ctrl+K *Marquer les sacrifices de la
+partie* fait une passe rapide (une seconde par candidat) et marque chaque coup confirmé d'une pastille *sac.* dans la
+notation, et de son symbole quand il n'en a pas (!! pour le plus éclatant) ; Ctrl+Z retire les marques.
+
+### L'arbre d'un filtre, par année et par Elo
+<!-- en: the-tree-of-a-filter-by-year-and-rating 97ba1ac1 -->
+
+Quand la liste de la page Bases est filtrée ou cherchée, l'onglet Arbre a une source de plus : *La liste de …*,
+l'arbre de ses parties passant par la position de l'Échiquier, fait en arrière-plan (sa progression dite pendant ce
+temps) et refait quand la liste ou la position change. Au-dessus du tableau, l'Elo moyen des joueurs choisit une
+tranche (*Tous les Elo*, *Moins de 2200*, *2200 à 2400*, *2400 à 2600*, *2600 et plus*) ; la colonne *Par année* a
+une barre par année (le dernier tiers en bleu) et la tendance du coup, *en hausse*, *en recul* ou *stable*. Quand la
+ligne principale a été dépassée, une phrase dit par quel coup, depuis quand, et ce que chacun marque (« 8…Fe7, la
+ligne principale jusqu'en 2015, dépassée depuis par 8…h5 »). Sous le tableau, *Les coups qui mènent ici* liste les
+ordres de coups vers la position avec leurs parties ; un clic en montre un sur l'échiquier comme une ligne. Ctrl+K
+*L'arbre de cette liste* l'ouvre depuis la page Bases.
 
 ### Tournois et fichiers PGN
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->

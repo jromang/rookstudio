@@ -386,7 +386,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts d61977b3 -->
+<!-- en: keyboard-shortcuts a1954e69 -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -434,6 +434,7 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | La Scacchiera per lo studio | Le schede Notazione, Analisi, Albero, Riferimenti, Domande e Finali |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | La Scacchiera per lo studio | L'assistente commenta la mossa |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, poi <kbd>1</kbd> … <kbd>8</kbd> | La Scacchiera per lo studio | La barra delle sovrapposizioni; ogni sovrapposizione attivata o disattivata |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | La Scacchiera per lo studio | Partite simili a questa, al posto delle schede; di nuovo, o Esc: le schede |
 | <kbd>Spazio</kbd> | La Scacchiera per lo studio | Riproduce la partita in automatico; di nuovo: la ferma |
 | <kbd>Spazio</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | La presentazione di una lista | Pausa, la partita successiva, fine della presentazione |
 | <kbd>Alt</kbd>+<kbd>Invio</kbd> | La tavolozza dei comandi | Un tasto tutto suo per il comando scelto |
@@ -2263,16 +2264,21 @@ piccolo quando si supererebbero i 700 su tutte le sue partite. Un torneo rapid o
 della FIDE. Un forfait conta solo nei punti.
 
 ### Cercare
-<!-- en: searching fda4d044 -->
+<!-- en: searching 085ab265 -->
 
-*Cerca* (Ctrl+F) apre il pannello di ricerca accanto alla lista, in sei schede (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
-all'altra); la lista segue ogni criterio man mano che viene digitato:
+*Cerca* (Ctrl+F) apre il pannello di ricerca accanto alla lista, in sette schede (Ctrl+Pag↓ e Ctrl+Pag↑ passano
+dall'una all'altra); la lista segue ogni criterio man mano che viene digitato:
 
 - **Intestazioni**: un giocatore e il suo colore, l'avversario, l'evento, gli anni, i codici ECO, l'Elo minimo di
-  entrambi i giocatori, il risultato; *Solo partite danneggiate*;
+  entrambi i giocatori, il risultato; le parole dei commenti (*ogni parola* o *una di esse*, *Parole intere* o no, a
+  prescindere da accenti e maiuscole), le partite *Con* commenti, varianti o un simbolo scelto nell'elenco, l'annotatore
+  e il turno, le mosse come minimo e al massimo, l'*Elo medio* minimo dei due giocatori, le *Sorprese* (ha vinto il
+  giocatore con l'Elo più basso, con uno scarto di almeno tanti punti, 200 all'inizio), e il materiale *Alla fine* (un
+  finale di torre, di donna, di pezzi minori o di pedoni, alfieri di colore contrario); *Solo partite danneggiate*;
 - **Posizione**: la posizione della pagina Scacchiera, o una impostata a mano (*Disponi i pezzi…*): le sue partite
   vengono trovate in background, e quelle che non possono raggiungerla (per i pedoni, per il materiale) vengono escluse
-  senza essere rigiocate;
+  senza essere rigiocate; *Tra le mosse* e *Anche nelle varianti* (quelle scritte nelle partite annotate: una partita
+  trovata lì si apre dove la sua variante se ne stacca), come per i pezzi di uno schema;
 - **Materiale**: una scelta predefinita (finali di torre, senza donne, la coppia degli alfieri contro alfiere e
   cavallo, una donna contro due torri) o i pezzi e pedoni di ciascun lato contati (`2`, o `0-2`), per almeno un certo
   numero di semimosse;
@@ -2282,7 +2288,9 @@ all'altra); la lista segue ogni criterio man mano che viene digitato:
   [Schemi](#schemi));
 - **Manovra**: il percorso di un pezzo, come un cavallo che va in b1, d2, f1, g3 (si veda [Manovre](#manovre));
 - **Struttura**: i pedoni della pagina Scacchiera, esattamente o a uno o due pedoni di distanza (si veda [Strutture
-  pedonali](#strutture-pedonali)).
+  pedonali](#strutture-pedonali));
+- **Carattere**: i pedoni e gli alfieri di una posizione, in un momento della partita (si veda [Il carattere dei pedoni
+  e degli alfieri](#il-carattere-dei-pedoni-e-degli-alfieri)).
 
 Ogni ricerca dà le sue partite e il suo tempo; *Aggiungi al filtro* e *Togli dal filtro* le combinano, *Vedi nella
 lista* (Invio) mostra il risultato, *Cancella tutto* ricomincia. Le ricerche impostate si sommano: uno schema, e un
@@ -2386,6 +2394,69 @@ I risultati danno le partite che la mantengono esattamente e quelle vicine, le a
 varianti a un pedone di distanza con le loro partite e il punteggio del Bianco ("il pedone bianco della colonna b in
 b4", "senza il pedone nero della colonna a"); un clic ne imposta una. Dalla pagina Scacchiera, Ctrl+K *Partite con
 questa struttura* ne cerca subito i pedoni.
+
+### Il carattere dei pedoni e degli alfieri
+<!-- en: the-character-of-the-pawns-and-bishops c087d202 -->
+
+La scheda **Carattere** cerca un tipo di posizione piuttosto che una posizione: i pedoni *Su un'ala*, *Su entrambe le
+ali* o *Simmetrici*; il centro *Bloccato* (un pedone d o e contro uno che gli sta subito davanti), *Aperto* (nessun
+pedone d o e) o *In tensione* (pedoni che possono catturarsi a vicenda); per il Bianco o il Nero, pedoni *doppiati*,
+*isolati* o *passati*, un *pedone di donna isolato*, una maggioranza sull'ala di donna o sull'ala di re; gli alfieri *Di
+colore contrario*, *La coppia contro i cavalli*, *Un alfiere buono* o *Un alfiere cattivo* (cattivo quando più della
+metà dei suoi pedoni sta sul suo colore, uno dei quali bloccato; buono con un terzo al massimo); e *Quando*: *A un
+certo punto*, *Alla mossa…*, *Alla fine*, o per un certo numero di *Mosse di fila*. Gira in background come le altre
+schede e si combina con esse ("il pedone di donna isolato del Nero, alfieri di colore contrario alla fine"); ogni
+partita trovata si apre alla prima posizione che ha quel carattere.
+
+### Partite simili a quella sulla Scacchiera
+<!-- en: games-like-the-one-on-the-board 68a40446 -->
+
+Alt+L sulla Scacchiera per lo studio (o Ctrl+K *Partite simili a questa*) mostra, al posto delle sue schede, le partite
+dei suoi database simili a quella sulla scacchiera, secondo una somiglianza scelta con un clic:
+
+- *Lo stesso finale*: gli stessi pezzi e pedoni della posizione mostrata, i pedoni al massimo a poche case di distanza;
+- *Lo stesso attacco*: i re su ali opposte e i pedoni dello stesso lato che avanzano contro l'altro re;
+- *Gli stessi giocatori, questa apertura*: uno dei giocatori della partita, passando per la sua posizione dopo dodici
+  semimosse;
+- *La stessa struttura dopo l'apertura*: i pedoni dopo quindici mosse, al massimo a un pedone di distanza;
+- *Una curva di valutazione simile*: le valutazioni della partita (quelle di una partita analizzata) e quelle delle
+  partite, in dieci punti.
+
+Ogni database viene esaminato in background; le partite trovate sono elencate con ciò che hanno in comune, un clic ne
+apre una, *Aprile come lista* le apre tutte come lista (Ctrl+← e Ctrl+→ passano dall'una all'altra), ciascuna al suo
+momento. Quando una somiglianza non si può chiedere (nessun attacco sulla scacchiera, giocatori non noti, troppo poche
+valutazioni), il pannello dice cosa fare. Esc riporta le schede.
+
+### Sacrifici e combinazioni
+<!-- en: sacrifices-and-combinations 2045d69b -->
+
+Nella pagina Database, Ctrl+K *Trova i sacrifici e le combinazioni…* esamina le partite scelte della lista, altrimenti
+il suo filtro: i candidati di ogni partita vengono trovati sulle sue mosse (un lato indietro di due pedoni o più per
+almeno due risposte, senza riprendere subito il materiale; scacchi e catture di fila che vincono materiale o danno
+matto), poi il motore dell'analisi esamina ciascuno per due secondi e tiene quelli che conferma (un sacrificio che non
+perde, una combinazione che vince). Gira in background con il suo avanzamento e *Annulla*, e la pagina resta libera.
+Un pannello sopra la lista ordina ciò che è stato trovato da quanto è spettacolare (il materiale ceduto, per quanto
+tempo, quanto è forzato, cosa ha trovato il motore), i sacrifici, le combinazioni o entrambi; un clic apre la partita
+alla mossa. Ciò che è stato trovato viene conservato per il database (nella cartella `striking` del profilo).
+
+La lista ha altre due colonne da mostrare (*Colonne…*): *Interesse*, da 0 a 100 dalle sole intestazioni (una partita
+decisa, giocatori forti, una sorpresa, dei commenti, una lunghezza giusta), per ordinare la lista, e *Spettacolare*, la
+mossa più spettacolare trovata nella partita. Sulla Scacchiera, Ctrl+K *Segna i sacrifici della partita* fa un
+passaggio rapido (un secondo per candidato) e segna ogni mossa che conferma con un'etichetta *sacr.* nella notazione, e
+con il suo simbolo quando non ne ha uno (!! per le più spettacolari); Ctrl+Z toglie i segni.
+
+### L'albero di un filtro, per anno e per Elo
+<!-- en: the-tree-of-a-filter-by-year-and-rating 97ba1ac1 -->
+
+Quando la lista della pagina Database è filtrata o frutto di una ricerca, la scheda Albero ha una fonte in più: *La
+lista di …*, l'albero delle sue partite attraverso la posizione della Scacchiera, costruito in background (il suo
+avanzamento indicato nel frattempo) e di nuovo quando la lista o la posizione cambia. Sopra la tabella, l'Elo medio dei
+giocatori sceglie una fascia (*Tutti gli Elo*, *Sotto i 2200*, *Da 2200 a 2400*, *Da 2400 a 2600*, *2600 e oltre*);
+la colonna *Per anno* ha una barra per anno (l'ultimo terzo in blu) e la tendenza della mossa, *in crescita*, *in calo*
+o *stabile*. Quando la linea principale è stata superata, una frase dice da quale mossa, da quando, e quanto ottiene
+ciascuna ("8...Ae7, linea principale fino al 2015, da allora superata da 8...h5"). Sotto la tabella, *Le mosse che
+portano qui* elenca gli ordini di mosse che portano alla posizione con le loro partite; un clic ne mostra uno sulla
+scacchiera come linea. Ctrl+K *L'albero di questa lista* lo apre dalla pagina Database.
 
 ### Tornei e file PGN
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->

@@ -2765,11 +2765,11 @@ void App::drawHeadersMore(float label_w) {
     ImGui::InputTextWithHint("##s_round", TR("round"), o.round.data(), o.round.size());
     // The length, the average rating, an upset.
     label(TR("Moves"));
-    ImGui::TextUnformatted(TR("at least"));
+    ImGui::TextUnformatted(TR("no fewer than"));
     ImGui::SameLine();
     number("##s_moves_min", o.moves_min);
     ImGui::SameLine();
-    ImGui::TextUnformatted(TR("at most"));
+    ImGui::TextUnformatted(TR("no more than"));
     ImGui::SameLine();
     number("##s_moves_max", o.moves_max);
     label(TR("Average Elo"));
@@ -2811,7 +2811,7 @@ void App::drawCharacterTab() {
         ImGui::PopID();
     };
     ImGui::SeparatorText(TR("The pawns"));
-    ImGui::TextDisabled("%s", TR("Where"));
+    ImGui::TextDisabled("%s", TR("Where the pawns stand"));
     radio("wings", c.wings, {TR("Anywhere"), TR("On one wing"), TR("On both wings"), TR("Symmetric")});
     ImGui::TextDisabled("%s", TR("The centre"));
     radio("centre", c.centre, {TR("Any##centre"), TR("Blocked"), TR("Open, no d or e pawn"), TR("In tension")});

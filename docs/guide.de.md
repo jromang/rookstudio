@@ -395,7 +395,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts d61977b3 -->
+<!-- en: keyboard-shortcuts a1954e69 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -443,6 +443,7 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | Das Brett fürs Studium | Die Tabs Notation, Analyse, Baum, Referenzen, Fragen und Endspiele |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Das Brett fürs Studium | Der Assistent kommentiert den Zug |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, dann <kbd>1</kbd> … <kbd>8</kbd> | Das Brett fürs Studium | Die Leiste der Einblendungen; jede Einblendung an oder aus |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | Das Brett fürs Studium | Partien wie diese, anstelle der Tabs; noch einmal oder Esc: die Tabs |
 | <kbd>Leertaste</kbd> | Das Brett fürs Studium | Die Partie automatisch nachspielen; noch einmal: anhalten |
 | <kbd>Leertaste</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | Die Vorführung einer Liste | Pause, die nächste Partie, Ende der Vorführung |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Die Befehlspalette | Eine eigene Taste für den gewählten Befehl |
@@ -2328,16 +2329,22 @@ würden. Ein Schnellschach- oder Blitzturnier folgt den Schnellschach- und Blitz
 zählt nur bei den Punkten.
 
 ### Suchen
-<!-- en: searching fda4d044 -->
+<!-- en: searching 085ab265 -->
 
-*Suche* (Strg+F) öffnet den Suchbereich neben der Liste, in sechs Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
+*Suche* (Strg+F) öffnet den Suchbereich neben der Liste, in sieben Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
 nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
 
 - **Kopfdaten**: ein Spieler und seine Farbe, der Gegner, die Veranstaltung, die Jahre, die ECO-Codes, die Elo beider
-  Spieler mindestens, das Ergebnis; *Nur beschädigte Partien*;
+  Spieler mindestens, das Ergebnis; die Wörter der Kommentare (*jedes Wort* oder *eines davon*, *Ganze Wörter* oder
+  nicht, Akzente und Großbuchstaben beiseite), Partien *Mit* Kommentaren, Varianten oder einem in der Liste gewählten
+  Symbol, der Kommentator und die Runde, die Züge mindestens und höchstens, der *Elo-Schnitt* der beiden Spieler
+  mindestens, *Überraschungen* (der niedriger bewertete Spieler gewann mit mindestens so vielen Punkten Unterschied,
+  anfangs 200) und das Material *Am Ende* (ein Turm-, Damen-, Leichtfiguren- oder Bauernendspiel, ungleichfarbige
+  Läufer); *Nur beschädigte Partien*;
 - **Stellung**: die Stellung der Seite Brett oder eine aufgebaute (*Figuren aufstellen…*): Die Partien werden im
   Hintergrund gefunden, die, die sie nicht erreichen können (ihre Bauern, ihr Material), ausgelassen, ohne nachgespielt
-  zu werden;
+  zu werden; *Zwischen Zug* und *Auch in den Varianten* (die in kommentierten Partien notierten; eine dort gefundene
+  Partie öffnet sich dort, wo ihre Variante abzweigt), wie bei den Steinen eines Musters;
 - **Material**: eine Voreinstellung (Turmendspiele, ohne Damen, das Läuferpaar gegen Läufer und Springer, eine Dame
   gegen zwei Türme) oder die Steine jeder Seite gezählt (`2` oder `0-2`), für mindestens so viele Halbzüge;
 - **Muster**: mit der Maus aufs Brett gestellte Steine (ein Klick setzt den gewählten Stein, ein weiterer Klick
@@ -2346,7 +2353,9 @@ nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
   [Muster](#muster));
 - **Manöver**: die Route eines Steins, etwa ein Springer, der b1, d2, f1, g3 durchläuft (siehe [Manöver](#manöver));
 - **Struktur**: die Bauern der Seite Brett, genau oder mit einem oder zwei Bauern Abstand (siehe
-  [Bauernstrukturen](#bauernstrukturen)).
+  [Bauernstrukturen](#bauernstrukturen));
+- **Charakter**: die Bauern und die Läufer einer Stellung, zu einem Moment der Partie (siehe [Der Charakter der Bauern
+  und Läufer](#der-charakter-der-bauern-und-läufer)).
 
 Jede Suche liefert ihre Partien und ihre Zeit; *Zum Filter hinzufügen* und *Aus dem Filter nehmen* kombinieren sie,
 *In der Liste zeigen* (Enter) zeigt das Ergebnis, *Alles leeren* fängt neu an. Die gesetzten Suchen addieren sich: ein
@@ -2452,6 +2461,72 @@ Die Ergebnisse geben die genau gehaltenen Partien und die nahen an, die Eröffnu
 und die Varianten mit einem Bauern Abstand, mit ihren Partien und dem Ergebnis von Weiß („der weiße b-Bauer auf b4“,
 „ohne den schwarzen a-Bauern“); ein Klick setzt eine. Von der Seite Brett aus sucht Strg+K *Partien mit dieser Struktur*
 sofort nach ihren Bauern.
+
+### Der Charakter der Bauern und Läufer
+<!-- en: the-character-of-the-pawns-and-bishops c087d202 -->
+
+Der Tab **Charakter** sucht eine Art von Stellung statt einer Stellung: die Bauern *Auf einem Flügel*, *Auf beiden
+Flügeln* oder *Symmetrisch*; das Zentrum *Blockiert* (ein d- oder e-Bauer, dem ein Bauer direkt gegenübersteht),
+*Offen* (kein d- oder e-Bauer) oder *Unter Spannung* (Bauern, die einander schlagen können); für Weiß oder Schwarz
+*Doppelbauern*, *isolierte Bauern* oder *Freibauern*, ein *isolierter d-Bauer*, eine Mehrheit am Damen- oder am
+Königsflügel; die Läufer *Ungleichfarbig*, *Das Läuferpaar gegen Springer*, *Ein guter Läufer* oder *Ein schlechter
+Läufer* (schlecht, wenn mehr als die Hälfte der eigenen Bauern auf seiner Farbe steht, einer davon blockiert; gut bei
+höchstens einem Drittel); und *Wann*: *Irgendwann*, *Bei Zug…*, *Am Ende* oder für so viele *Züge in Folge*. Er läuft
+im Hintergrund wie die anderen Tabs und lässt sich mit ihnen kombinieren („der isolierte d-Bauer von Schwarz,
+ungleichfarbige Läufer am Ende“); jede gefundene Partie öffnet sich bei der ersten Stellung, die diesen Charakter hat.
+
+### Partien wie die auf dem Brett
+<!-- en: games-like-the-one-on-the-board 68a40446 -->
+
+Alt+L auf dem Brett fürs Studium (oder Strg+K *Partien wie diese*) zeigt anstelle seiner Tabs die Partien Ihrer
+Datenbanken, die der auf dem Brett ähneln, nach einer Ähnlichkeit, die mit einem Klick gewählt wird:
+
+- *Dasselbe Endspiel*: dieselben Steine wie in der gezeigten Stellung, die Bauern höchstens ein paar Felder
+  voneinander entfernt;
+- *Derselbe Angriff*: die Könige auf entgegengesetzten Flügeln und die Bauern derselben Seite, die gegen den anderen
+  König vorrücken;
+- *Dieselben Spieler, diese Eröffnung*: einer der Spieler der Partie, über ihre Stellung nach zwölf Halbzügen;
+- *Dieselbe Struktur nach der Eröffnung*: die Bauern nach fünfzehn Zügen, höchstens einen Bauern Abstand;
+- *Eine ähnliche Bewertungskurve*: die Bewertungen der Partie (die einer analysierten Partie) und die der Partien, an
+  zehn Punkten verglichen.
+
+Jede Datenbank wird im Hintergrund durchsucht; die gefundenen Partien werden mit dem aufgelistet, was sie gemeinsam
+haben: Ein Klick öffnet eine, *Als Liste öffnen* öffnet sie alle als Liste (Strg+← und Strg+→ von einer zur nächsten),
+jede bei ihrem Moment. Wenn sich nach einer Ähnlichkeit nicht fragen lässt (kein Angriff auf dem Brett, Spieler
+unbekannt, zu wenige Bewertungen), sagt der Bereich, was zu tun ist. Esc holt die Tabs zurück.
+
+### Opfer und Kombinationen
+<!-- en: sacrifices-and-combinations 2045d69b -->
+
+Auf der Seite Datenbanken geht Strg+K *Die Opfer und Kombinationen finden…* die gewählten Partien der Liste durch,
+sonst ihren Filter: Die Kandidaten jeder Partie werden an ihren Zügen gefunden (eine Seite, die mindestens zwei
+Antworten lang zwei Bauern oder mehr zurückliegt, ohne dass das Material sofort zurückgewonnen wird; Schachs und
+Schlagzüge hintereinander, die Material gewinnen oder mattsetzen), dann sieht sich die Analyse-Engine jeden zwei
+Sekunden lang an und behält die, die sie bestätigt (ein Opfer, das nicht verliert, eine Kombination, die gewinnt). Die
+Suche läuft im Hintergrund mit ihrem Fortschritt und *Abbrechen*, und die Seite bleibt frei. Ein Bereich über der
+Liste ordnet das Gefundene danach, wie spektakulär es ist (das gegebene Material, wie lange, wie erzwungen, was die
+Engine fand): *Die Opfer*, *Die Kombinationen* oder *Beide*; ein Klick öffnet die Partie bei dem Zug. Das Gefundene
+wird für die Datenbank aufbewahrt (im Ordner `striking` des Profils).
+
+Die Liste hat zwei weitere Spalten zum Einblenden (*Spalten…*): *Interesse*, von 0 bis 100 allein aus den Kopfdaten
+(eine entschiedene Partie, starke Spieler, eine Überraschung, Kommentare, eine ordentliche Länge), um die Liste danach
+zu sortieren, und *Spektakulär*, der spektakulärste gefundene Zug der Partie. Auf der Seite Brett macht Strg+K *Die
+Opfer der Partie markieren* einen schnellen Durchgang (eine Sekunde pro Kandidat) und markiert jeden bestätigten Zug
+mit einer Plakette *Opfer* in der Notation und mit seinem Symbol, wenn er keines hat (!! für die spektakulärsten);
+Strg+Z nimmt die Markierungen zurück.
+
+### Der Baum eines Filters, nach Jahr und Wertung
+<!-- en: the-tree-of-a-filter-by-year-and-rating 97ba1ac1 -->
+
+Wenn die Liste der Seite Datenbanken gefiltert oder durchsucht ist, hat der Tab Baum eine Quelle mehr: *Die Liste von
+…*, der Baum ihrer Partien durch die Stellung der Seite Brett, im Hintergrund erstellt (sein Fortschritt wird
+währenddessen angezeigt) und neu, wenn sich die Liste oder die Stellung ändert. Über der Tabelle wählt die
+durchschnittliche Wertung der Spieler einen Bereich (*Alle Wertungen*, *Unter 2200*, *2200 bis 2400*, *2400 bis 2600*,
+*2600 und mehr*); die Spalte *Pro Jahr* hat einen Balken pro Jahr (das letzte Drittel in Blau) und die Tendenz des
+Zugs, *steigend*, *rückläufig* oder *gleichbleibend*. Wurde die Hauptvariante überholt, sagt ein Satz, von welchem Zug,
+seit wann und was jeder erzielt („8...Le7, die Hauptvariante bis 2015, seither von 8...h5 überholt“). Unter der
+Tabelle listet *Die Züge, die hierher führen* die Zugfolgen in die Stellung mit ihren Partien auf; ein Klick zeigt eine
+davon als Linie auf dem Brett. Strg+K *Der Baum dieser Liste* öffnet ihn von der Seite Datenbanken aus.
 
 ### Turniere und PGN-Dateien
 <!-- en: tournaments-and-pgn-files 688ddcc2 -->

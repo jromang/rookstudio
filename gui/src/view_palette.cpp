@@ -881,7 +881,7 @@ void App::drawPalette() {
     }
     palette_selected_ = std::clamp(palette_selected_, 0, std::max(0, matches - 1));
     // Alt+Enter: a key for the command chosen (#226), on Settings > Keys.
-    if (matches > 0 && ImGui::GetIO().KeyAlt && keyboard::enterPressed()) {
+    if (matches > 0 && chessBoard() && ImGui::GetIO().KeyAlt && keyboard::enterPressed()) {
         const auto& e = entries[static_cast<std::size_t>(order[static_cast<std::size_t>(palette_selected_)])];
         if (!e.fallback) {
             keys_capture_   = KeyCapture{{}, true, e.label, e.where, {}, {}};

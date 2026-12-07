@@ -58,6 +58,9 @@ void App::keyToast(std::string text) {
 }
 
 void App::runPaletteKeys() {
+    // A key being captured is the Keys page's: left for another page, it is dropped and the keys answer again.
+    if (keys_capture_ && (page_ != Page::Settings || !chessBoard())) keys_capture_.reset();
+    keys::setCapturing(keys_capture_.has_value());
     if (keys::capturing() || keys::current().palette.empty() || ImGui::IsPopupOpen("##palette")) return;
     for (const auto& k : keys::current().palette) {
         if (!keyboard::shortcut(k.chord)) continue;

@@ -45,6 +45,7 @@
 #include "board_3d.hpp"
 #include "board_nav.hpp"
 #include "board_page.hpp"
+#include "board_symbols.hpp"
 #include "board_view.hpp"
 #include "book_jobs.hpp"
 #include "broadcaster.hpp"
@@ -2751,9 +2752,13 @@ class App {
     void boardClearMarks();
     void boardEditKeys();
     void boardMoveKeys();  // a letter that begins a move opens the move field
-    void boardTypeNag(char sign);
+    // A sign typed after the move shown (! ?, = + - / ~ ± ∓ ∞): its symbol set once the signs make one (#182).
+    void boardTypeNag(unsigned int sign);
     void boardToggleCritical();  // Alt+K: the position marked critical, or no longer (#161)
     void boardSetNag(uint8_t nag);
+    // A symbol of the bar on the move shown: a side's for the side that just moved (zugzwang: the side to move), the
+    // other side's with `other` (Shift).
+    void boardSetSymbol(const BarSymbol& symbol, bool other);
     // The field opened on the move shown: its comment before it, after it, or the assistant's after it (#60).
     void boardComment(bool before, bool assistant = false);
     void boardCommentDone();

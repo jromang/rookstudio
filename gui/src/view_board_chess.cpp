@@ -14,6 +14,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/game_marks.hpp>
+#include <study/nags.hpp>
 
 #include "app.hpp"
 #include "board_text.hpp"
@@ -139,53 +140,20 @@ void App::drawNewMoveQuestion() {
     if (as) boardPlayAs(move, *as);  // once the popup is ended
 }
 
-namespace {
-
-bool moveNag(uint8_t nag) { return nag >= 1 && nag <= 9; }
-
-}  // namespace
 
 std::string nagText(uint8_t nag) {
-    switch (nag) {
-        case 1:
-            return "!";
-        case 2:
-            return "?";
-        case 3:
-            return "!!";
-        case 4:
-            return "??";
-        case 5:
-            return "!?";
-        case 6:
-            return "?!";
-        case 7:
-        case 8:
-            return "□";
-        case 10:
-            return "=";
-        case 13:
-            return "∞";
-        case 14:  // the font may not have it
-            return ImGui::GetFont()->IsGlyphInFont(0x2A72) ? "⩲" : "+=";
-        case 15:
-            return ImGui::GetFont()->IsGlyphInFont(0x2A71) ? "⩱" : "=+";
-        case 16:
-            return "±";
-        case 17:
-            return "∓";
-        case 18:
-            return "+−";
-        case 19:
-            return "−+";
-        case 22:
-        case 23:
-            return "⨀";
-        case 146:
-            return "N";
-        default:
-            return fmt::format("${}", nag);
-    }
+    const auto sign = study::nagSign(nag);
+    if (sign.empty()) return fmt::format("${}", nag);
+    // A sign the font lacks: written as in plain text.
+    static const std::pair<std::string_view, const char*> plain[] = {
+        {"⩲", "+="},  {"⩱", "=+"},  {"⨀", "(.)"}, {"⟳", "@"},   {"⇆", "<=>"}, {"⨁", "(+)"}, {"⌓", ">="},
+        {"∆", "/\\"}, {"∇", "\\/"}, {"≅", "=/∞"}, {"⟷", "<->"}, {"⇗", "/^"},  {"⊥", "_|_"}};
+    unsigned int c = 0;
+    ImTextCharFromUtf8(&c, sign.data(), sign.data() + sign.size());
+    if (c >= 0x80 && !ImGui::GetFont()->IsGlyphInFont(static_cast<ImWchar>(c)))
+        for (const auto& [from, to] : plain)
+            if (from == sign) return to;
+    return std::string(sign);
 }
 
 ImU32 nagColour(uint8_t nag) {
@@ -295,31 +263,54 @@ void App::boardToggleCritical() {
                   : TR("No longer a critical position · Ctrl+Z brings it back"));
 }
 
-void App::boardTypeNag(char sign) {
+void App::boardTypeNag(unsigned int sign) {
     auto& b = board_;
     if (b.ply <= 0) return;
-    const double now                                              = ImGui::GetTime();
-    const bool pair                                               = b.nag_typed.size() == 1 && now - b.nag_time < 0.8;
-    b.nag_typed                                                   = pair ? b.nag_typed + sign : std::string(1, sign);
-    b.nag_time                                                    = now;
-    static constexpr std::pair<std::string_view, uint8_t> signs[] = {{"!", 1},  {"?", 2},  {"!!", 3},
-                                                                     {"??", 4}, {"!?", 5}, {"?!", 6}};
-    uint8_t nag                                                   = 0;
-    for (const auto& [text, n] : signs)
-        if (text == b.nag_typed) nag = n;
-    if (nag == 0) return;
+    char utf8[8]{};
+    ImTextCharToUtf8(utf8, sign);
+    const double now     = ImGui::GetTime();
+    const bool following = !b.nag_typed.empty() && now - b.nag_time < 0.8;
+    auto typed           = following ? b.nag_typed + utf8 : std::string(utf8);
+    auto made            = study::nagTyped(typed);
+    if (!made.nag && !made.prefix) {  // not one with those before: a new start
+        typed = utf8;
+        made  = study::nagTyped(typed);
+    }
+    const bool continued = typed.size() > std::string_view(utf8).size() && b.nag_applied != 0;
+    b.nag_typed          = typed;
+    b.nag_time           = now;
+    if (!made.nag) {
+        if (!continued) b.nag_applied = 0;
+        return;  // the next sign says which
+    }
     auto before      = boardSnapshot();
     MoveNotes* notes = notesAt(b.tree, b.line, b.ply);
     if (!notes) return;
-    if (pair) {
-        // The second sign of a pair: the pair's symbol for the first's, in the same change.
-        std::erase_if(notes->nags, moveNag);
-        toggleNag(notes->nags, nag);
+    if (continued) {
+        // The second sign of "!!", "=+", "+/-": its symbol in place of the first's, in the same change.
+        std::erase(notes->nags, b.nag_applied);
+        if (std::find(notes->nags.begin(), notes->nags.end(), *made.nag) == notes->nags.end())
+            toggleNag(notes->nags, *made.nag);
     } else {
-        toggleNag(notes->nags, nag);
+        toggleNag(notes->nags, *made.nag);
         boardChanged(std::move(before));
     }
-    b.game = lineOf(b.tree, b.line);
+    b.nag_applied = *made.nag;
+    b.game        = lineOf(b.tree, b.line);
+}
+
+void App::boardSetSymbol(const BarSymbol& symbol, bool other) {
+    auto& b = board_;
+    if (b.ply <= 0) return;
+    uint8_t nag = symbol.nag;
+    if (symbol.white) {
+        // The side that played the move shown; the side to move for zugzwang; Shift: the other.
+        const bool mover_black = boardAt(b.game, b.chess960, b.ply - 1).sideToMove() == chess::Color::BLACK;
+        bool black             = symbol.to_move ? !mover_black : mover_black;
+        if (other) black = !black;
+        nag = study::nagOfSide(symbol.nag, black);
+    }
+    boardSetNag(nag);
 }
 
 void App::boardEditKeys() {
@@ -363,7 +354,7 @@ void App::boardEditKeys() {
         boardToast(line < 0 ? TR("The main line now · Ctrl+Z undoes it") : TR("Variation moved up · Ctrl+Z undoes it"));
     }
     for (const ImWchar c : io.InputQueueCharacters)
-        if (c == '!' || c == '?') boardTypeNag(static_cast<char>(c));
+        if (study::nagSignChar(static_cast<char32_t>(c))) boardTypeNag(c);
     boardMoveKeys();
 }
 
@@ -524,44 +515,58 @@ void App::drawBoardNagBar() {
     const MoveNotes* notes = b.ply > 0 && b.ply <= static_cast<int>(b.game.moves.size())
                                  ? &b.game.moves[static_cast<std::size_t>(b.ply - 1)].notes
                                  : nullptr;
-    struct Sign {
-        uint8_t nag;
-        const char* tip;
+    // In three groups: the move, the position, the play; the third folded under More… (#182, mockup M19, board 1).
+    static const char* const groups[] = {N_("The move"), N_("The position"), N_("The play")};
+    const auto has                    = [&](uint8_t nag) {
+        return notes && std::find(notes->nags.begin(), notes->nags.end(), nag) != notes->nags.end();
     };
-    static const Sign signs[] = {{1, N_("Good move")},
-                                 {2, N_("Mistake")},
-                                 {3, N_("Brilliant move")},
-                                 {4, N_("Blunder")},
-                                 {5, N_("Interesting move")},
-                                 {6, N_("Dubious move")},
-                                 {7, N_("Only move")},
-                                 {146, N_("Novelty")},
-                                 {10, N_("Equal position")},
-                                 {13, N_("Unclear position")},
-                                 {14, N_("White is slightly better")},
-                                 {16, N_("White is better")},
-                                 {18, N_("White is winning")},
-                                 {15, N_("Black is slightly better")},
-                                 {17, N_("Black is better")},
-                                 {19, N_("Black is winning")}};
     ImGui::BeginDisabled(!notes);
-    for (std::size_t i = 0; i < std::size(signs); ++i) {
-        const auto& s = signs[i];
-        const bool on = notes && std::find(notes->nags.begin(), notes->nags.end(), s.nag) != notes->nags.end();
-        if (i > 0) ImGui::SameLine(0, i == 8 ? px(12) : px(2));
-        if (on) ImGui::PushStyleColor(ImGuiCol_Button, ui::ACCENT);
-        ImGui::PushID(static_cast<int>(i));
-        if (ImGui::Button(nagText(s.nag).c_str(), ImVec2(px(30), 0))) boardSetNag(s.nag);
-        ImGui::PopID();
-        if (on) ImGui::PopStyleColor();
-        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", TR(s.tip));
+    for (int g = 0; g < 3; ++g) {
+        if (g == 2 && !b.settings.nag_more) break;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", TR(groups[g]));
+        ImGui::SameLine(px(100));
+        bool first = true;
+        for (const auto& s : barSymbols()) {
+            if (s.group != g) continue;
+            const bool on = has(s.nag) || (s.white && has(static_cast<uint8_t>(s.nag + 1)));
+            if (!first) ui::sameLineOrWrap(px(30), px(2));
+            first = false;
+            if (on) ImGui::PushStyleColor(ImGuiCol_Button, ui::ACCENT);
+            ImGui::PushID(s.nag);
+            if (ImGui::Button(nagText(s.nag).c_str(), ImVec2(px(30), 0))) boardSetSymbol(s, ImGui::GetIO().KeyShift);
+            ImGui::PopID();
+            if (on) ImGui::PopStyleColor();
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+                std::string tip = TR(s.name);
+                if (s.white)
+                    tip += "\n" + std::string(s.to_move ? TR("For the side to move; Shift+click: the other side")
+                                                        : TR("For the side that just moved; Shift+click: the other "
+                                                             "side"));
+                if (study::nagBefore(s.nag)) tip += "\n" + std::string(TR("Shown before the move"));
+                tip += "\n" + (s.white ? trf("Standard numbers ${} and ${}", s.nag, s.nag + 1)
+                                       : trf("Standard number ${}", s.nag));
+                ImGui::SetTooltip("%s", tip.c_str());
+            }
+        }
+        if (g == 1 || g == 2) {
+            if (g == 1 && b.settings.nag_more) continue;
+            ImGui::SameLine(0, px(10));
+            ImGui::EndDisabled();
+            if (ImGui::SmallButton(b.settings.nag_more ? TR("Less") : TR("More…"))) {
+                b.settings.nag_more = !b.settings.nag_more;
+                saveBoardSettings();
+            }
+            ImGui::BeginDisabled(!notes);
+        }
     }
     ImGui::EndDisabled();
     drawTheoryChip();  // what the theory studies say here: the Tree tab (#77)
     ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetColorU32(ImGuiCol_TextDisabled));
-    ImGui::TextWrapped("%s", TR("Enter: a comment after the move · Shift+Enter: before it · ! and ?: symbols · Del: "
-                                "the moves from here · Alt+↑: the variation up · Ctrl+Z, Ctrl+Y · another move: a "
-                                "variation, with Shift it replaces the moves after, with Ctrl a choice · the right "
+    ImGui::TextWrapped("%s", TR("Enter: a comment after the move · Shift+Enter: before it · ! and ?: the move's "
+                                "symbols, = + - ~: the position's (+=, +/-, +-…), the others from the bar or Ctrl+K · "
+                                "Del: the moves from here · Alt+↑: the variation up · Ctrl+Z, Ctrl+Y · another move: "
+                                "a variation, with Shift it replaces the moves after, with Ctrl a choice · the right "
                                 "button on the board: arrows and squares (Shift red, Alt blue, both yellow)"));
     ImGui::PopStyleColor();
     if (ImGui::GetTime() - b.toast_time < 4.0)

@@ -57,9 +57,36 @@ Block space(float points) {
 
 std::string printable(const std::string& text) {
     const auto& fonts                                    = Fonts::get();
-    static const std::map<char32_t, const char*> instead = {{U'⩲', "+="}, {U'⩱', "=+"}, {U'⨀', "(.)"}, {U'□', "[]"},
-                                                            {U'∞', "oo"}, {U'−', "-"},  {U'…', "..."}, {U'⇅', "^v"},
-                                                            {U'‹', "<"},  {U'›', ">"},  {U'●', "*"},   {U'·', "."}};
+    static const std::map<char32_t, const char*> instead = {{U'⩲', "+="},
+                                                            {U'⩱', "=+"},
+                                                            {U'⨀', "(.)"},
+                                                            {U'□', "[]"},
+                                                            {U'∞', "oo"},
+                                                            {U'−', "-"},
+                                                            {U'…', "..."},
+                                                            {U'⇅', "^v"},
+                                                            {U'‹', "<"},
+                                                            {U'›', ">"},
+                                                            {U'●', "*"},
+                                                            {U'·', "."},
+                                                            // the annotation symbols (#182)
+                                                            {U'○', "()"},
+                                                            {U'⟳', "@"},
+                                                            {U'↑', "^"},
+                                                            {U'→', "->"},
+                                                            {U'≅', "=/oo"},
+                                                            {U'⇆', "<=>"},
+                                                            {U'⨁', "(+)"},
+                                                            {U'∆', "/\\"},
+                                                            {U'∇', "\\/"},
+                                                            {U'⌓', ">="},
+                                                            {U'≤', "<="},
+                                                            {U'×', "x"},
+                                                            {U'⊥', "_|_"},
+                                                            {U'⟷', "<->"},
+                                                            {U'⇗', "/^"},
+                                                            {U'±', "+/-"},
+                                                            {U'∓', "-/+"}};
     std::u32string out;
     bool changed = false;
     for (const char32_t c : utf32(text)) {

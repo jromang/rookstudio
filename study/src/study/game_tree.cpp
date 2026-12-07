@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 
+#include "nags.hpp"
+
 namespace fcg {
 
 chess::Board boardAt(const ReplayGame& game, bool chess960, int ply) {
@@ -207,14 +209,16 @@ std::pair<int, int> truncateAt(GameTree& tree, int line, int ply) {
 }
 
 void toggleNag(std::vector<uint8_t>& nags, uint8_t nag) {
-    const auto move_nag     = [](uint8_t n) { return n >= 1 && n <= 9; };
-    const auto position_nag = [](uint8_t n) { return n >= 10 && n <= 19; };
+    const auto move_nag     = [](uint8_t n) { return study::nagJudgesMove(n); };
+    const auto position_nag = [](uint8_t n) { return study::nagJudgesPosition(n); };
     if (const auto it = std::find(nags.begin(), nags.end(), nag); it != nags.end()) {
         nags.erase(it);
         return;
     }
     if (move_nag(nag)) std::erase_if(nags, move_nag);
     if (position_nag(nag)) std::erase_if(nags, position_nag);
+    // A side's symbol takes the other side's place (the initiative is one side's).
+    if (const auto other = study::nagOtherSide(nag)) std::erase(nags, *other);
     nags.push_back(nag);
     std::stable_sort(nags.begin(), nags.end(), [&](uint8_t a, uint8_t b) {
         const auto rank = [&](uint8_t n) { return move_nag(n) ? 0 : position_nag(n) ? 1 : 2; };

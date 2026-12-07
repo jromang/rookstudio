@@ -4,52 +4,16 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/nags.hpp>
+
 #include "appearance.hpp"
 #include "i18n.hpp"
 
 namespace fcg::publish {
 
 std::string nagSign(uint8_t nag) {
-    switch (nag) {
-        case 1:
-            return "!";
-        case 2:
-            return "?";
-        case 3:
-            return "!!";
-        case 4:
-            return "??";
-        case 5:
-            return "!?";
-        case 6:
-            return "?!";
-        case 7:
-        case 8:
-            return "□";
-        case 10:
-            return "=";
-        case 13:
-            return "∞";
-        case 14:
-            return "⩲";
-        case 15:
-            return "⩱";
-        case 16:
-            return "±";
-        case 17:
-            return "∓";
-        case 18:
-            return "+−";
-        case 19:
-            return "−+";
-        case 22:
-        case 23:
-            return "⨀";
-        case 146:
-            return "N";
-        default:
-            return fmt::format("${}", nag);
-    }
+    const auto sign = study::nagSign(nag);
+    return sign.empty() ? fmt::format("${}", nag) : std::string(sign);
 }
 
 std::string evalText(const fastchess::Score& score, chess::Color mover) {

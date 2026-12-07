@@ -50,7 +50,7 @@ int promoteVariation(GameTree& tree, int line);
 // the line on. The line and ply shown after.
 std::pair<int, int> truncateAt(GameTree& tree, int line, int ply);
 // A symbol on a move, or off it when it has it: one judgement of the move (!, ?, ...: $1 to $9) and one of the
-// position ($10 to $19) at most.
+// position ($10 to $21) at most, and a side's symbol in place of the other side's (nags.hpp).
 void toggleNag(std::vector<uint8_t>& nags, uint8_t nag);
 // An arrow (from != to) or a square's mark in a colour (G, R, Y, B) on a move: off when it has the same, recoloured
 // when it has it in another colour.

@@ -8,6 +8,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/game_tree.hpp>
+#include <study/nags.hpp>
 
 #include "board_text.hpp"
 #include "i18n.hpp"
@@ -129,6 +130,12 @@ struct Movetext {
                 add(m.notes.before + " ", COMMENT_COLOUR, FontId::Regular, 1, "cm");
                 need_number = true;
             }
+            // A symbol of before the move (better is, with the idea) in front of it, its number written then.
+            for (const auto nag : m.notes.nags)
+                if (study::nagBefore(nag)) {
+                    add(nagSign(nag) + " ", colour);
+                    need_number = true;
+                }
             if (white(ply))
                 add(fmt::format("{}.", number(ply)), MUTED_COLOUR, FontId::Regular, 1, "num");
             else if (need_number)
@@ -139,7 +146,7 @@ struct Movetext {
                 if (nag <= 9) san += nagSign(nag);
             add(san + " ", colour, depth == 0 && options ? FontId::SemiBold : FontId::Regular);
             for (const auto nag : m.notes.nags)
-                if (nag > 9) add(nagSign(nag) + " ", colour);
+                if (nag > 9 && !study::nagBefore(nag)) add(nagSign(nag) + " ", colour);
             if (options && options->evals && m.score)
                 add(evalText(*m.score, m.mover) + " ", MUTED_COLOUR, FontId::Regular, 0.85f, "ev");
             if (!m.notes.after.empty()) {

@@ -9,6 +9,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/game_tree.hpp>
+#include <study/nags.hpp>
 
 #include "board_page.hpp"
 #include "board_text.hpp"
@@ -477,6 +478,11 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
                 comment(m.notes.before, "cm");
                 need_number = true;
             }
+            for (const auto nag : m.notes.nags)
+                if (study::nagBefore(nag)) {
+                    out += "<span class=\"nag\">" + htmlText(nagSign(nag)) + "</span> ";
+                    need_number = true;
+                }
             if (white_moves(ply))
                 out += fmt::format("<span class=\"num\">{}.</span>", number(ply));
             else if (need_number)
@@ -488,7 +494,8 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
                 if (nag <= 9) out += "<span class=\"nag\">" + htmlText(nagSign(nag)) + "</span>";
             out += "</span>";
             for (const auto nag : m.notes.nags)
-                if (nag > 9) out += " <span class=\"nag\">" + htmlText(nagSign(nag)) + "</span>";
+                if (nag > 9 && !study::nagBefore(nag))
+                    out += " <span class=\"nag\">" + htmlText(nagSign(nag)) + "</span>";
             if (options.evals && m.score)
                 out += " <span class=\"ev\">" + htmlText(evalText(*m.score, m.mover)) + "</span>";
             if (options.clocks && m.clock_ms)

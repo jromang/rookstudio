@@ -20,6 +20,7 @@
 #include "lichess_bot_page.hpp"
 #include "lichess_months.hpp"
 #include "lichess_tv_page.hpp"
+#include "notation_view.hpp"
 #include "repertoire_training_page.hpp"
 #include "training_page.hpp"
 #include "ui.hpp"
@@ -201,6 +202,11 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     }
     add(TR("Put this game into the scratch database"), where(Page::Board), [this] { boardToScratch(); });
     add(TR("Mark this position critical · Alt+K"), where(Page::Board), [this] { boardToggleCritical(); });
+    // Each symbol of the bar by its name, on the move shown (#182).
+    if (page_ == Page::Board && chessBoard() && board_.ply > 0)
+        for (const auto& symbol : barSymbols())
+            add(trf("Symbol: {} {}", TR(symbol.name), nagText(symbol.nag)), TR("Board"),
+                [this, &symbol] { boardSetSymbol(symbol, false); });
     add(TR("Openings: repertoires"), where(Page::Openings), [this, go = page(Page::Openings)] {
         go();
         openings_theory_ = false;

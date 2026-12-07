@@ -17,6 +17,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <matchmaking/syzygy.hpp>
+#include <study/nags.hpp>
 #include <study/pgn_writer.hpp>
 #include <study/scid.hpp>
 #include <tour/chess_text.hpp>
@@ -2573,6 +2574,18 @@ void App::drawBoardMoves(float height) {
                     words(m.notes.before, px(10) * static_cast<float>(depth), line, ply + 1, true, false);
                     number = true;
                 }
+                // A symbol of before the move (better is, with the idea: #182) in front of it, its number then.
+                if (proto)
+                    for (const uint8_t nag : m.notes.nags) {
+                        if (!study::nagBefore(nag)) continue;
+                        NotationItem sign;
+                        sign.kind   = NotationItem::Kind::Text;
+                        sign.text   = nagText(nag);
+                        sign.id     = id_of(line, ply + 1);
+                        sign.indent = px(10) * static_cast<float>(depth);
+                        items.push_back(std::move(sign));
+                        number = true;
+                    }
                 if (at.sideToMove() == chess::Color::WHITE || number) {
                     NotationItem n;
                     n.kind = NotationItem::Kind::Number;
@@ -2606,10 +2619,11 @@ void App::drawBoardMoves(float height) {
                 items.push_back(std::move(item));
                 if (proto) {
                     for (const uint8_t nag : m.notes.nags) {
-                        if (nag >= 1 && nag <= 6) continue;
+                        if ((nag >= 1 && nag <= 6) || study::nagBefore(nag)) continue;
                         NotationItem sign;
                         sign.kind = NotationItem::Kind::Text;
                         sign.text = nagText(nag);
+                        sign.id   = id_of(line, ply + 1);  // its move's: a click shows it, hovered it is named
                         items.push_back(std::move(sign));
                     }
                     // A tournament engine's evaluation (White's) and depth beside its move, the rest on hovering it
@@ -2725,6 +2739,13 @@ void App::drawBoardMoves(float height) {
                 ImGui::EndTooltip();
             }
         }
+        // The symbols of a hovered move, named (#182): beside what the main line's move says, alone for a variation's.
+        std::string symbols;
+        if (proto && ev.hovered >= 0 && ev.hovered < kCommentIds)
+            if (const MoveNotes* notes = notesAt(b.tree, ev.hovered / 100000 - 1, ev.hovered % 100000))
+                for (const uint8_t nag : notes->nags)
+                    symbols += (symbols.empty() ? "" : "\n") + nagText(nag) + "  " + nagName(nag);
+        if (!symbols.empty() && ev.hovered / 100000 > 0) ImGui::SetTooltip("%s", symbols.c_str());
         // A move of the game: what its engine said and its judgement; in the Chess space, a tournament engine's every
         // field (#87).
         if (ev.hovered >= 0 && ev.hovered < kCommentIds && ev.hovered / 100000 == 0) {
@@ -2745,6 +2766,7 @@ void App::drawBoardMoves(float height) {
                                         ? b.judged[static_cast<std::size_t>(i)]
                                         : MoveReview{};
                 if (judged.judgement != Judgement::None) tip += (tip.empty() ? "" : "\n") + judgementTip(i, judged);
+                if (!symbols.empty()) tip += (tip.empty() ? "" : "\n") + symbols;
                 if (!tip.empty()) ImGui::SetTooltip("%s", tip.c_str());
             }
         }

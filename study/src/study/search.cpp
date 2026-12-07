@@ -119,6 +119,9 @@ std::optional<uint32_t> findPosition(const Snapshot& snap, GameId id, const Posi
 }
 
 bool materialFits(const ScanBoard& b, const MaterialQuery& q) noexcept {
+    if (q.minors)
+        for (int side = 0; side < 2; ++side)
+            if (!(b.pieces(side, KNIGHT) | b.pieces(side, BISHOP))) return false;
     for (int side = 0; side < 2; ++side) {
         for (int kind = PAWN; kind <= QUEEN; ++kind) {
             const int count = std::popcount(b.pieces(side, kind));
@@ -137,6 +140,10 @@ std::optional<uint32_t> findMaterial(const Snapshot& snap, GameId id, const Mate
             if (const auto signature = snap.signature(id)) {
                 for (std::size_t i = 0; i < 10; ++i)
                     if (signature->material[i] < q.low[i] || signature->material[i] > q.high[i]) return std::nullopt;
+                if (q.minors)
+                    for (std::size_t side = 0; side < 2; ++side)
+                        if (signature->material[side * 5 + KNIGHT] + signature->material[side * 5 + BISHOP] == 0)
+                            return std::nullopt;
                 return m.plies;
             }
         }

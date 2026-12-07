@@ -15,6 +15,7 @@
 
 #include <SDL3/SDL.h>
 #include <fmt/include/fmt/format.h>
+#include <fmt/include/fmt/ranges.h>
 #include <imgui.h>
 #include <imgui_internal.h>  // SetKeyOwner
 
@@ -22,6 +23,7 @@
 #include <study/db_versions.hpp>
 #include <study/game_marks.hpp>
 #include <study/import.hpp>
+#include <study/nags.hpp>
 #include <study/pgn_reader.hpp>
 #include <study/scid.hpp>
 #include <tour/files.hpp>
@@ -1311,17 +1313,22 @@ void App::drawGameList() {
     if (!db_pattern_job_.of.empty()) narrowing_jobs.push_back(&db_pattern_job_);
     if (!db_route_job_.of.empty()) narrowing_jobs.push_back(&db_route_job_);
     if (p.structure.set && !db_structure_job_.of.empty()) narrowing_jobs.push_back(&db_structure_job_);
+    if (!db_text_job_.of.empty()) narrowing_jobs.push_back(&db_text_job_);  // #167
+    if (!db_end_job_.of.empty()) narrowing_jobs.push_back(&db_end_job_);
+    if (p.character.set && !db_character_job_.of.empty()) narrowing_jobs.push_back(&db_character_job_);  // #168
     // A search still going narrows the list to the games it found so far (R18): the list follows as they come.
     std::string narrowing;
     for (const auto* job : narrowing_jobs)
         narrowing += job->of + (job->ready ? "+" : "-" + std::to_string(job->ids.size()));
-    const auto of =
-        fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", s.entries()[index].folder.string(),
-                    snapshot->generation(), db_filter_.data(), static_cast<int>(db_sort_), db_descending_,
-                    p.player.data(), p.opponent.data(), p.event.data(), p.side, p.year_from.data(), p.year_to.data(),
-                    p.eco_from.data(), p.eco_to.data(), p.elo_min.data(), static_cast<int>(p.result),
-                    narrowing + (p.damaged ? "|damaged" : "") + (db_show_deleted_ ? "|deleted" : "") +
-                        (db_only_ ? "|only" + std::to_string(db_only_->size()) : ""));
+    const auto of = fmt::format(
+        "{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", s.entries()[index].folder.string(), snapshot->generation(),
+        db_filter_.data(), static_cast<int>(db_sort_), db_descending_, p.player.data(), p.opponent.data(),
+        p.event.data(), p.side, p.year_from.data(), p.year_to.data(), p.eco_from.data(), p.eco_to.data(),
+        p.elo_min.data(), static_cast<int>(p.result),
+        narrowing + (p.damaged ? "|damaged" : "") + (db_show_deleted_ ? "|deleted" : "") +
+            (db_only_ ? "|only" + std::to_string(db_only_->size()) : "") +
+            fmt::format("|{}|{}|{}|{}|{}|{}{}", p.more.annotator.data(), p.more.round.data(), p.more.moves_min.data(),
+                        p.more.moves_max.data(), p.more.elo_average.data(), p.more.upset, p.more.upset_gap.data()));
     if (db_view_of_ != of && (!db_view_job_ || db_view_job_->of != of)) {
         if (db_view_job_) *db_view_job_->cancel = true;
         ViewJob job;
@@ -1923,6 +1930,14 @@ study::Filter App::listFilter() const {
     if (const int elo = std::atoi(p.elo_min.data()); elo > 0) f.elo_min = static_cast<uint16_t>(std::min(elo, 4000));
     if (p.result) f.result = p.result;
     f.damaged = p.damaged;
+    // The headers beyond (#167): the annotator, the round, the length in moves, the average rating, an upset.
+    const auto& o = p.more;
+    f.annotator   = o.annotator.data();
+    f.round       = o.round.data();
+    if (const int n = std::atoi(o.moves_min.data()); n > 0) f.plies_min = static_cast<uint32_t>(2 * n - 1);
+    if (const int n = std::atoi(o.moves_max.data()); n > 0) f.plies_max = static_cast<uint32_t>(2 * n);
+    if (const int n = std::atoi(o.elo_average.data()); n > 0) f.elo_average = static_cast<uint16_t>(std::min(n, 4000));
+    if (o.upset) f.upset = static_cast<uint16_t>(std::clamp(std::atoi(o.upset_gap.data()), 1, 2000));
     return f;
 }
 
@@ -2043,8 +2058,9 @@ void App::pollSearches(const std::shared_ptr<const study::Snapshot>& snapshot, c
         study::ScanBoard board;
         const auto fen = db_search_.position_fen.empty() ? boardFen() : db_search_.position_fen;
         if (board.setFen(fen, board_.chess960)) {
-            position    = study::PositionQuery{board};
-            position_of = base + "|" + fen;
+            const auto range = searchRange(false);
+            position         = study::PositionQuery{board, range};
+            position_of      = base + "|" + fen + fmt::format("|{}-{}{}", range.from, range.to, range.variations);
         }
     }
     poll(db_position_job_, position_of, std::move(position));
@@ -2066,9 +2082,11 @@ void App::pollSearches(const std::shared_ptr<const study::Snapshot>& snapshot, c
         if (language) {
             pattern_of = base + "|L|" + study::writePattern(full);
             if (pattern_of != db_pattern_job_.of) pattern = languageQuery();  // its matcher made once
-        } else if (const auto men = patternQuery()) {
+        } else if (auto men = patternQuery()) {
+            men->range = searchRange(true);  // between two moves, in the variations (#167)
             pattern    = *men;
-            pattern_of = base + fmt::format("|M|{}{}|", db_search_.only_pawns[0], db_search_.only_pawns[1]);
+            pattern_of = base + fmt::format("|M|{}{}|{}-{}{}|", db_search_.only_pawns[0], db_search_.only_pawns[1],
+                                            men->range.from, men->range.to, men->range.variations);
             for (const auto v : db_search_.pattern) pattern_of += fmt::format("{},", v);
         }
     }
@@ -2092,6 +2110,129 @@ void App::pollSearches(const std::shared_ptr<const study::Snapshot>& snapshot, c
                                           structure->distance, structure->both_sides, structure->side,
                                           structure->reversed, structure->plies);
     poll(db_structure_job_, structure_of, structure ? std::optional<study::SearchQuery>(*structure) : std::nullopt);
+    // The comments' words and what a game holds (#167).
+    std::string text_of;
+    const auto text = textQuery();
+    if (text) {
+        text_of = base + fmt::format("|T|{}|{}{}{}{}|{}", fmt::join(text->words, " "), text->any, text->whole,
+                                     text->comments, text->variations, text->nag);
+    }
+    poll(db_text_job_, text_of, text ? std::optional<study::SearchQuery>(*text) : std::nullopt);
+    // The final material (#167).
+    const auto end = endQuery();
+    poll(db_end_job_, end ? base + fmt::format("|E|{}", db_search_.more.end) : std::string(), end);
+    // The character (#168), when its tab shows or the filter has it.
+    std::string character_of;
+    std::optional<study::SearchQuery> character;
+    const auto& c = db_search_.character;
+    if (c.set || (db_search_open_ && search_tab_ == TabCharacter)) {
+        const auto q = characterQuery();
+        character    = q;
+        character_of =
+            base + fmt::format("|C|{}{}{}|{}{}{}{}{}{}|{}|{}|{}", c.wings, c.centre, c.side, c.doubled, c.isolated,
+                               c.iqp, c.passed, c.queen_majority, c.king_majority, c.bishops, c.when, q.ply);
+        // A character that asks nothing finds every game: no search.
+        const bool nothing = q.wings == study::CharacterQuery::Wings::Any &&
+                             q.centre == study::CharacterQuery::Centre::Any && !c.doubled && !c.isolated && !c.iqp &&
+                             !c.passed && !c.queen_majority && !c.king_majority &&
+                             q.bishops == study::CharacterQuery::Bishops::Any;
+        if (nothing) {
+            character.reset();
+            character_of.clear();
+        }
+    }
+    poll(db_character_job_, character_of, std::move(character));
+}
+
+std::optional<study::TextQuery> App::textQuery() const {
+    const auto& o = db_search_.more;
+    study::TextQuery q;
+    std::string word;
+    for (const char c : study::foldText(o.words.data()) + " ") {
+        if (c == ' ' || c == ',' || c == ';') {
+            if (!word.empty()) q.words.push_back(std::move(word));
+            word.clear();
+        } else {
+            word += c;
+        }
+    }
+    q.any        = o.any;
+    q.whole      = o.whole;
+    q.comments   = o.comments;
+    q.variations = o.variations;
+    q.nag        = o.symbol ? static_cast<uint8_t>(std::clamp(o.nag, 1, 255)) : uint8_t{0};
+    if (q.words.empty() && !q.comments && !q.variations && !q.nag) return std::nullopt;
+    return q;
+}
+
+std::optional<study::SearchQuery> App::endQuery() const {
+    const int end = db_search_.more.end;
+    if (end <= 0) return std::nullopt;
+    if (end == 5) {  // bishops of opposite colours at the end: a character
+        study::CharacterQuery q;
+        q.bishops = study::CharacterQuery::Bishops::Opposite;
+        q.when    = study::CharacterQuery::When::End;
+        return q;
+    }
+    // For each side: pawns, knights, bishops, rooks, queens.
+    study::MaterialQuery q;
+    q.at_end = true;
+    for (int side = 0; side < 2; ++side) {
+        const auto at = [&](int kind) { return static_cast<std::size_t>(side * 5 + kind); };
+        q.low[at(0)] = 0, q.high[at(0)] = 8;
+        switch (end) {
+            case 1:  // rooks, without queens or minor pieces
+                q.high[at(1)] = q.high[at(2)] = q.high[at(4)] = 0;
+                q.low[at(3)] = 1, q.high[at(3)] = 2;
+                break;
+            case 2:  // queens alone
+                q.high[at(1)] = q.high[at(2)] = q.high[at(3)] = 0;
+                q.low[at(4)] = 1, q.high[at(4)] = 2;
+                break;
+            case 3:  // minor pieces alone
+                q.high[at(3)] = q.high[at(4)] = 0;
+                q.high[at(1)] = q.high[at(2)] = 2;
+                q.minors                      = true;
+                break;
+            default:  // pawns alone
+                q.high[at(1)] = q.high[at(2)] = q.high[at(3)] = q.high[at(4)] = 0;
+                break;
+        }
+    }
+    return q;
+}
+
+study::CharacterQuery App::characterQuery() const {
+    const auto& c = db_search_.character;
+    study::CharacterQuery q;
+    q.wings          = static_cast<study::CharacterQuery::Wings>(std::clamp(c.wings, 0, 3));
+    q.centre         = static_cast<study::CharacterQuery::Centre>(std::clamp(c.centre, 0, 3));
+    q.side           = c.side == 1 ? study::BLACK_SIDE : study::WHITE_SIDE;
+    q.doubled        = c.doubled;
+    q.isolated       = c.isolated;
+    q.iqp            = c.iqp;
+    q.passed         = c.passed;
+    q.queen_majority = c.queen_majority;
+    q.king_majority  = c.king_majority;
+    q.bishops        = static_cast<study::CharacterQuery::Bishops>(std::clamp(c.bishops, 0, 4));
+    q.when           = static_cast<study::CharacterQuery::When>(std::clamp(c.when, 0, 3));
+    const int n      = std::max(1, std::atoi(c.moment.data()));
+    // At move N: the position before White's Nth move; N moves in a row: 2N plies.
+    q.ply = q.when == study::CharacterQuery::When::AtPly ? static_cast<uint32_t>(2 * (n - 1))
+                                                         : static_cast<uint32_t>(2 * n);
+    return q;
+}
+
+study::PlyRange App::searchRange(bool pattern) const {
+    const auto& o = db_search_.more;
+    study::PlyRange r;
+    const int from = std::atoi((pattern ? o.pattern_from : o.position_from).data());
+    const int to   = std::atoi((pattern ? o.pattern_to : o.position_to).data());
+    // Move N: from the position before White's Nth move to the one after Black's.
+    if (from > 0) r.from = static_cast<uint32_t>(2 * (from - 1));
+    if (to > 0) r.to = static_cast<uint32_t>(2 * to);
+    r.variations = pattern ? o.pattern_variations : o.position_variations;
+    return r;
 }
 
 void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot) {
@@ -2157,8 +2298,8 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
         pattern_text_open_ = search_tab_ != TabPattern || !pattern_text_open_;
         search_select_     = TabPattern;
     }
-    const char* tabs[] = {TR("Headers"), TR("Position"),  TR("Material"),
-                          TR("Pattern"), TR("Manoeuvre"), TR("Structure")};
+    const char* tabs[] = {TR("Headers"),   TR("Position"),  TR("Material"), TR("Pattern"),
+                          TR("Manoeuvre"), TR("Structure"), TR("Character")};
     if (ImGui::BeginTabBar("##search_tabs")) {
         for (int i = 0; i < SearchTabs; ++i) {
             const auto flags = search_select_ == i ? ImGuiTabItemFlags_SetSelected : ImGuiTabItemFlags_None;
@@ -2247,6 +2388,7 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
             if (i > 0) ImGui::SameLine(0, px(2));
             if (ImGui::RadioButton(results[i], result == i)) p.result = values[i];
         }
+        drawHeadersMore(label_w);  // #167
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + label_w);
         ImGui::Checkbox(TR("Damaged games only"), &p.damaged);
         if (ImGui::IsItemHovered())
@@ -2291,6 +2433,8 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
         ImGui::TextDisabled("%s", TR("The games that cannot reach it (their pawns, their material) are left out "
                                      "without being replayed."));
         ImGui::PopTextWrapPos();
+        // Between two moves, and in the variations (#167).
+        drawRangeRow("position", p.more.position_from, p.more.position_to, p.more.position_variations);
         if (ImGui::Button(p.position ? TR("Take out of the filter") : TR("Add to the filter")))
             p.position = !p.position;
     } else if (search_tab_ == 2) {
@@ -2351,9 +2495,12 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
     } else if (search_tab_ == TabRoute) {
         ui::TopicRegion topic(guide::topics::Manoeuvres);
         drawRouteTab();
-    } else {
+    } else if (search_tab_ == TabStructure) {
         ui::TopicRegion topic(guide::topics::PawnStructures);
         drawStructureTab();
+    } else {
+        ui::TopicRegion topic(guide::topics::Character);
+        drawCharacterTab();
     }
 
     ImGui::Separator();
@@ -2361,6 +2508,7 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
         (ImGui::IsKeyPressed(ImGuiKey_Enter, false) && !ImGui::GetIO().WantTextInput)) {
         // The structure shown goes into the filter, as the route and the pattern are.
         if (search_tab_ == TabStructure) p.structure.set = true;
+        if (search_tab_ == TabCharacter) p.character.set = true;
         db_search_open_ = false;
     }
     ImGui::SameLine(0, px(4));
@@ -2527,6 +2675,169 @@ void App::drawChessBaseAsk() {
     } else if (later) {
         db_chessbase_.reset();
     }
+}
+
+void App::drawRangeRow(const char* id, std::array<char, 4>& from, std::array<char, 4>& to, bool& variations) {
+    ImGui::PushID(id);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(TR("Between moves"));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(px(44));
+    ImGui::InputText("##from", from.data(), from.size(), ImGuiInputTextFlags_CharsDecimal);
+    ImGui::SameLine();
+    ImGui::TextUnformatted(TR("and"));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(px(44));
+    ImGui::InputText("##to", to.data(), to.size(), ImGuiInputTextFlags_CharsDecimal);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("In the variations too"), &variations);
+    ImGui::SetItemTooltip("%s", TR("The variations written in annotated games: a game found there opens where its "
+                                   "variation leaves it."));
+    ImGui::PopID();
+}
+
+void App::drawHeadersMore(float label_w) {
+    auto& o          = db_search_.more;
+    const auto label = [&](const char* text) {
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(text);
+        ImGui::SameLine(label_w);
+    };
+    const auto number = [&](const char* id, auto& buffer) {
+        ImGui::SetNextItemWidth(px(56));
+        ImGui::InputText(id, buffer.data(), buffer.size(), ImGuiInputTextFlags_CharsDecimal);
+    };
+    // The comments: their words, all or any, whole words.
+    label(TR("Comments"));
+    ImGui::SetNextItemWidth(std::max(px(120), ImGui::GetContentRegionAvail().x - px(170)));
+    ImGui::InputTextWithHint("##s_words", TR("words in the comments"), o.words.data(), o.words.size());
+    ImGui::SameLine();
+    if (ImGui::RadioButton(TR("every word"), !o.any)) o.any = false;
+    ImGui::SameLine();
+    if (ImGui::RadioButton(TR("one of them"), o.any)) o.any = true;
+    ImGui::SetItemTooltip("%s", TR("Each word somewhere in the game's comments, or one of them is enough."));
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + label_w);
+    ImGui::Checkbox(TR("Whole words"), &o.whole);
+    ImGui::SetItemTooltip("%s", TR("Whole words: \"sac\" does not find \"sacrifice\". Accents and capitals never "
+                                   "count."));
+    // What the game holds.
+    label(TR("With"));
+    ImGui::Checkbox(TR("comments"), &o.comments);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("variations"), &o.variations);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("the symbol"), &o.symbol);
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(px(64));
+    // The symbols most written: the move's, the position's, the play's.
+    static constexpr uint8_t SYMBOLS[] = {1, 2, 3, 4, 5, 6, 7, 10, 13, 14, 15, 16, 17, 18, 19, 36, 40, 132, 146};
+    const auto sign                    = [](int n) {
+        const auto s = study::nagSign(static_cast<uint8_t>(n));
+        return s.empty() ? fmt::format("${}", n) : std::string(s);
+    };
+    if (ImGui::BeginCombo("##s_nag", sign(o.nag).c_str())) {
+        for (const auto n : SYMBOLS) {
+            if (ImGui::Selectable(fmt::format("{}##nag{}", sign(n), n).c_str(), o.nag == n)) {
+                o.nag    = n;
+                o.symbol = true;
+            }
+        }
+        ImGui::EndCombo();
+    }
+    // The annotator and the round.
+    label(TR("Annotator"));
+    ImGui::SetNextItemWidth(std::max(px(120), ImGui::GetContentRegionAvail().x * 0.55f));
+    ImGui::InputText("##s_annotator", o.annotator.data(), o.annotator.size());
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(-1);
+    ImGui::InputTextWithHint("##s_round", TR("round"), o.round.data(), o.round.size());
+    // The length, the average rating, an upset.
+    label(TR("Moves"));
+    ImGui::TextUnformatted(TR("at least"));
+    ImGui::SameLine();
+    number("##s_moves_min", o.moves_min);
+    ImGui::SameLine();
+    ImGui::TextUnformatted(TR("at most"));
+    ImGui::SameLine();
+    number("##s_moves_max", o.moves_max);
+    label(TR("Average Elo"));
+    number("##s_elo_average", o.elo_average);
+    ImGui::SameLine();
+    ImGui::TextDisabled("%s", TR("at least, the two players' average"));
+    label(TR("Upsets"));
+    ImGui::Checkbox(TR("the lower-rated player won, by##upset"), &o.upset);
+    ImGui::SameLine();
+    number("##s_upset", o.upset_gap);
+    ImGui::SameLine();
+    ImGui::TextUnformatted(TR("points at least"));
+    // The final material: presets.
+    label(TR("At the end"));
+    ImGui::BeginGroup();
+    const char* ends[] = {TR("Any"),          TR("Rook endgame"), TR("Queen endgame"),
+                          TR("Minor pieces"), TR("Pawn endgame"), TR("Opposite-coloured bishops")};
+    for (int i = 0; i < 6; ++i) {
+        if (i > 0) ui::sameLineOrWrap(ImGui::CalcTextSize(ends[i]).x + ImGui::GetFrameHeight() + px(8));
+        if (ImGui::RadioButton(ends[i], o.end == i)) o.end = i;
+    }
+    ImGui::TextDisabled("%s", TR("the material of the last position; the Material tab for any moment"));
+    ImGui::EndGroup();
+    // What these searches found so far, as the other tabs say it.
+    if (!db_text_job_.of.empty()) drawSearchState(db_text_job_, "", TR("The comments, the symbol, the variations"));
+    if (!db_end_job_.of.empty()) drawSearchState(db_end_job_, "", TR("The material at the end"));
+}
+
+void App::drawCharacterTab() {
+    auto& c          = db_search_.character;
+    const auto radio = [](const char* id, int& value, std::initializer_list<const char*> names) {
+        ImGui::PushID(id);
+        int i = 0;
+        for (const char* name : names) {
+            if (i > 0) ui::sameLineOrWrap(ImGui::CalcTextSize(name).x + ImGui::GetFrameHeight() + 8.0f);
+            if (ImGui::RadioButton(name, value == i)) value = i;
+            ++i;
+        }
+        ImGui::PopID();
+    };
+    ImGui::SeparatorText(TR("The pawns"));
+    ImGui::TextDisabled("%s", TR("Where"));
+    radio("wings", c.wings, {TR("Anywhere"), TR("On one wing"), TR("On both wings"), TR("Symmetric")});
+    ImGui::TextDisabled("%s", TR("The centre"));
+    radio("centre", c.centre, {TR("Any##centre"), TR("Blocked"), TR("Open, no d or e pawn"), TR("In tension")});
+    ImGui::TextDisabled("%s", TR("A side's pawns"));
+    radio("side", c.side, {TR("White"), TR("Black")});
+    ImGui::Checkbox(TR("doubled"), &c.doubled);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("isolated"), &c.isolated);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("isolated d-pawn"), &c.iqp);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("passed"), &c.passed);
+    ImGui::Checkbox(TR("a majority on the queen's wing"), &c.queen_majority);
+    ImGui::SameLine();
+    ImGui::Checkbox(TR("on the king's wing"), &c.king_majority);
+    ImGui::SeparatorText(TR("The bishops"));
+    radio("bishops", c.bishops,
+          {TR("Any##bishops"), TR("Of opposite colours"), TR("The pair against knights"), TR("A good bishop"),
+           TR("A bad bishop")});
+    ImGui::PushTextWrapPos();
+    ImGui::TextDisabled("%s",
+                        TR("The pair, a good or a bad bishop: the side chosen above. A bishop is bad when more than "
+                           "half its own pawns stand on its colour, one of them blocked; good with a third at "
+                           "most."));
+    ImGui::PopTextWrapPos();
+    ImGui::SeparatorText(TR("When"));
+    radio("when", c.when, {TR("At some moment"), TR("At move…"), TR("At the end"), TR("Moves in a row…")});
+    if (c.when == 1 || c.when == 3) {
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(px(48));
+        ImGui::InputText("##moment", c.moment.data(), c.moment.size(), ImGuiInputTextFlags_CharsDecimal);
+    }
+    drawSearchState(db_character_job_, TR("A character: tick what the position must have."), "");
+    ImGui::PushTextWrapPos();
+    ImGui::TextDisabled("%s", TR("Combined with the other tabs: a game must pass each of those filled in."));
+    ImGui::PopTextWrapPos();
+    if (ImGui::Button(c.set ? TR("Take out of the filter##character") : TR("Add to the filter##character")))
+        c.set = !c.set;
 }
 
 }  // namespace fcg

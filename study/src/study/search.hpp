@@ -57,6 +57,7 @@ struct MaterialQuery {
     std::array<uint8_t, 10> high{8, 10, 10, 10, 9, 8, 10, 10, 10, 9};
     uint32_t plies = 1;
     bool at_end    = false;  // the material of the game's last position (#167): its ply, the last
+    bool minors    = false;  // each side has a bishop or a knight besides (a minor-piece endgame)
 };
 
 // A pattern: men on given squares, empty squares, and when asked a side's pawns exactly those given.

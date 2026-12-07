@@ -36,6 +36,11 @@ inline constexpr const char* Overlays           = "overlays-what-attacks-and-def
 inline constexpr const char* FreeBoard          = "a-free-board-chess960-mirror-and-colours";
 inline constexpr const char* Replay             = "replaying-a-game-by-itself";
 inline constexpr const char* YourKeys           = "your-keys-and-settings-back-to-their-defaults";
+// Batch 4 of #232 (mockup M21): the search.
+inline constexpr const char* Character          = "the-character-of-the-pawns-and-bishops";
+inline constexpr const char* AlikeGames         = "games-like-the-one-on-the-board";
+inline constexpr const char* Sacrifices         = "sacrifices-and-combinations";
+inline constexpr const char* FilterTree         = "the-tree-of-a-filter-by-year-and-rating";
 inline constexpr const char* Shortcuts          = "keyboard-shortcuts";
 inline constexpr const char* Home               = "the-home-page";  // a view's Home page
 inline constexpr const char* TournamentsPage    = "the-tournaments-page";

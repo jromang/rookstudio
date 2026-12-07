@@ -64,6 +64,39 @@ struct SearchFields {
         int plies       = 6;  // held that long at least
         std::string said;     // where it was taken: "after 10…Nf8"
     } structure;
+    // The Headers tab beyond its first fields, and where the Position and Pattern tabs look (#167, mockup M21, board
+    // 1): the comments' words and what the game holds, the annotator, the round, its length, the average rating, an
+    // upset, the final material; the moves between which, and the variations.
+    struct More {
+        std::array<char, 96> words{};
+        bool any        = false;  // one of the words is enough
+        bool whole      = true;
+        bool comments   = false;
+        bool variations = false;
+        bool symbol     = false;
+        int nag         = 3;  // the symbol asked: $3 !! at first
+        std::array<char, 48> annotator{}, round{};
+        std::array<char, 5> moves_min{}, moves_max{}, elo_average{};
+        bool upset = false;
+        std::array<char, 5> upset_gap{'2', '0', '0'};
+        // The final material: 0 any, 1 a rook endgame, 2 a queen endgame, 3 minor pieces, 4 pawns, 5 bishops of
+        // opposite colours.
+        int end                  = 0;
+        bool position_variations = false, pattern_variations = false;
+        std::array<char, 4> position_from{}, position_to{}, pattern_from{}, pattern_to{};  // move numbers
+    } more;
+    // The Character tab (#168, board 2): the pawns, a side's weaknesses, the bishops, when.
+    struct Character {
+        bool set     = false;  // in the filter
+        int wings    = 0;      // study::CharacterQuery::Wings
+        int centre   = 0;
+        int side     = 0;
+        bool doubled = false, isolated = false, iqp = false, passed = false, queen_majority = false,
+             king_majority = false;
+        int bishops        = 0;
+        int when           = 0;
+        std::array<char, 4> moment{'2', '0'};  // the move number (at a ply), the moves in a row (a run)
+    } character;
 };
 // The searches kept (M1, board 6): their criteria, for every database, in the profile's searches.json.
 struct KeptSearch {

@@ -1431,6 +1431,8 @@ void App::drawPatternTab() {
         }
         ImGui::NewLine();
     } else {
+        // Between two moves, and in the variations (#167): the men on squares'.
+        drawRangeRow("pattern", p.more.pattern_from, p.more.pattern_to, p.more.pattern_variations);
         drawSearchState(db_pattern_job_, TR("Put men on the board, or add a condition: the games where they hold."),
                         TR("The pattern is not there. Fewer conditions, or a line with more plies between its steps."));
         if (!db_pattern_job_.of.empty()) {

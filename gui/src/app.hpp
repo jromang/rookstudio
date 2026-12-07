@@ -1050,7 +1050,16 @@ class App {
     [[nodiscard]] std::string keptSearchName(const SearchFields& fields) const;  // made of its criteria
     void applyKeptSearch(std::size_t index);
     SearchFields db_search_;
-    enum SearchTab { TabHeaders, TabPosition, TabMaterial, TabPattern, TabRoute, TabStructure, SearchTabs };
+    enum SearchTab {
+        TabHeaders,
+        TabPosition,
+        TabMaterial,
+        TabPattern,
+        TabRoute,
+        TabStructure,
+        TabCharacter,  // #168
+        SearchTabs
+    };
     int search_tab_    = 0;   // a SearchTab
     int search_select_ = -1;  // a tab to select at the next frame (Ctrl+PageDown, a command)
     int pattern_brush_ = 5;  // the man a click puts on the pattern: a white king
@@ -1071,6 +1080,15 @@ class App {
         bool broad_kept   = false;  // "Keep it as it is": the broad search no longer said
     };
     SearchJob db_position_job_, db_material_job_, db_pattern_job_, db_route_job_, db_structure_job_;
+    // Batch 4 (#167, #168): the comments' words and what a game holds, the final material, the character.
+    SearchJob db_text_job_, db_end_job_, db_character_job_;
+    [[nodiscard]] std::optional<study::TextQuery> textQuery() const;
+    [[nodiscard]] std::optional<study::SearchQuery> endQuery() const;
+    [[nodiscard]] study::CharacterQuery characterQuery() const;
+    [[nodiscard]] study::PlyRange searchRange(bool pattern) const;
+    void drawHeadersMore(float label_w);
+    void drawRangeRow(const char* id, std::array<char, 4>& from, std::array<char, 4>& to, bool& variations);
+    void drawCharacterTab();
     // The searches made again when what they search changed: the position when the panel shows it or the filter has
     // it, the material and the pattern when they ask for something, the route once it has a move, the structure when
     // its tab shows or the filter has it. While the database is imported into, a search keeps the games of when it

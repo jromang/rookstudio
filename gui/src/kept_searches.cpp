@@ -72,7 +72,44 @@ nlohmann::json keptSearchJson(const KeptSearch& k) {
               {"side", f.structure.side},
               {"reversed", f.structure.reversed},
               {"plies", f.structure.plies},
-              {"said", f.structure.said}}}};
+              {"said", f.structure.said}}},
+            // Batch 4 (#167, #168): the headers beyond, the moves between which, the character.
+            {"more",
+             {{"words", text(f.more.words)},
+              {"any", f.more.any},
+              {"whole", f.more.whole},
+              {"comments", f.more.comments},
+              {"variations", f.more.variations},
+              {"symbol", f.more.symbol},
+              {"nag", f.more.nag},
+              {"annotator", text(f.more.annotator)},
+              {"round", text(f.more.round)},
+              {"moves_min", text(f.more.moves_min)},
+              {"moves_max", text(f.more.moves_max)},
+              {"elo_average", text(f.more.elo_average)},
+              {"upset", f.more.upset},
+              {"upset_gap", text(f.more.upset_gap)},
+              {"end", f.more.end},
+              {"position_variations", f.more.position_variations},
+              {"pattern_variations", f.more.pattern_variations},
+              {"position_from", text(f.more.position_from)},
+              {"position_to", text(f.more.position_to)},
+              {"pattern_from", text(f.more.pattern_from)},
+              {"pattern_to", text(f.more.pattern_to)}}},
+            {"character",
+             {{"set", f.character.set},
+              {"wings", f.character.wings},
+              {"centre", f.character.centre},
+              {"side", f.character.side},
+              {"doubled", f.character.doubled},
+              {"isolated", f.character.isolated},
+              {"iqp", f.character.iqp},
+              {"passed", f.character.passed},
+              {"queen_majority", f.character.queen_majority},
+              {"king_majority", f.character.king_majority},
+              {"bishops", f.character.bishops},
+              {"when", f.character.when},
+              {"moment", text(f.character.moment)}}}};
 }
 
 KeptSearch keptSearchFrom(const nlohmann::json& j) {
@@ -131,6 +168,66 @@ KeptSearch keptSearchFrom(const nlohmann::json& j) {
             f.structure.pawns = {(*q)[0].get<uint64_t>(), (*q)[1].get<uint64_t>()};
             f.structure.taken = true;
         }
+    }
+    if (const auto m = j.find("more"); m != j.end() && m->is_object()) {
+        auto& o        = f.more;
+        const auto str = [&](const char* key) {
+            const auto it = m->find(key);
+            return it != m->end() && it->is_string() ? it->get<std::string>() : std::string();
+        };
+        const auto flag = [&](const char* key, bool fallback) {
+            const auto it = m->find(key);
+            return it != m->end() && it->is_boolean() ? it->get<bool>() : fallback;
+        };
+        const auto number = [&](const char* key, int fallback, int low, int high) {
+            const auto it = m->find(key);
+            return std::clamp(it != m->end() && it->is_number_integer() ? it->get<int>() : fallback, low, high);
+        };
+        set(o.words, str("words"));
+        o.any        = flag("any", false);
+        o.whole      = flag("whole", true);
+        o.comments   = flag("comments", false);
+        o.variations = flag("variations", false);
+        o.symbol     = flag("symbol", false);
+        o.nag        = number("nag", 3, 1, 255);
+        set(o.annotator, str("annotator"));
+        set(o.round, str("round"));
+        set(o.moves_min, str("moves_min"));
+        set(o.moves_max, str("moves_max"));
+        set(o.elo_average, str("elo_average"));
+        o.upset = flag("upset", false);
+        set(o.upset_gap, str("upset_gap"));
+        o.end                 = number("end", 0, 0, 5);
+        o.position_variations = flag("position_variations", false);
+        o.pattern_variations  = flag("pattern_variations", false);
+        set(o.position_from, str("position_from"));
+        set(o.position_to, str("position_to"));
+        set(o.pattern_from, str("pattern_from"));
+        set(o.pattern_to, str("pattern_to"));
+    }
+    if (const auto c = j.find("character"); c != j.end() && c->is_object()) {
+        auto& o           = f.character;
+        const auto number = [&](const char* key, int high) {
+            const auto it = c->find(key);
+            return std::clamp(it != c->end() && it->is_number_integer() ? it->get<int>() : 0, 0, high);
+        };
+        const auto flag = [&](const char* key) {
+            const auto it = c->find(key);
+            return it != c->end() && it->is_boolean() && it->get<bool>();
+        };
+        o.set            = flag("set");
+        o.wings          = number("wings", 3);
+        o.centre         = number("centre", 3);
+        o.side           = number("side", 1);
+        o.doubled        = flag("doubled");
+        o.isolated       = flag("isolated");
+        o.iqp            = flag("iqp");
+        o.passed         = flag("passed");
+        o.queen_majority = flag("queen_majority");
+        o.king_majority  = flag("king_majority");
+        o.bishops        = number("bishops", 4);
+        o.when           = number("when", 3);
+        if (const auto it = c->find("moment"); it != c->end() && it->is_string()) set(o.moment, it->get<std::string>());
     }
     return k;
 }

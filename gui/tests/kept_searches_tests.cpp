@@ -144,3 +144,64 @@ TEST_CASE("kept searches: a search of the wrong type set aside, the others kept,
     CHECK(said[0].find("could not be read: kept as") != std::string::npos);
     CHECK(fs::exists(fs::path(file).concat(".unreadable2")));
 }
+
+TEST_CASE("kept searches: the headers beyond, the moves between which and the character read back (#167, #168)") {
+    KeptSearch k;
+    k.name  = "Upsets with a sacrifice";
+    auto& o = k.fields.more;
+    std::snprintf(o.words.data(), o.words.size(), "%s", "sacrifice qualité");
+    o.any        = true;
+    o.whole      = false;
+    o.variations = true;
+    o.symbol     = true;
+    o.nag        = 3;
+    std::snprintf(o.annotator.data(), o.annotator.size(), "%s", "Lindqvist");
+    std::snprintf(o.moves_min.data(), o.moves_min.size(), "%s", "30");
+    o.upset = true;
+    std::snprintf(o.upset_gap.data(), o.upset_gap.size(), "%s", "250");
+    o.end                = 5;
+    o.pattern_variations = true;
+    std::snprintf(o.pattern_to.data(), o.pattern_to.size(), "%s", "20");
+    auto& c   = k.fields.character;
+    c.set     = true;
+    c.wings   = 2;
+    c.side    = 1;
+    c.iqp     = true;
+    c.bishops = 4;
+    c.when    = 3;
+    std::snprintf(c.moment.data(), c.moment.size(), "%s", "10");
+
+    const auto back = keptSearchFrom(keptSearchJson(k));
+    const auto& b   = back.fields.more;
+    CHECK(std::string(b.words.data()) == "sacrifice qualité");
+    CHECK(b.any);
+    CHECK_FALSE(b.whole);
+    CHECK(b.variations);
+    CHECK(b.symbol);
+    CHECK(b.nag == 3);
+    CHECK(std::string(b.annotator.data()) == "Lindqvist");
+    CHECK(std::string(b.moves_min.data()) == "30");
+    CHECK(b.upset);
+    CHECK(std::string(b.upset_gap.data()) == "250");
+    CHECK(b.end == 5);
+    CHECK(b.pattern_variations);
+    CHECK(std::string(b.pattern_to.data()) == "20");
+    const auto& d = back.fields.character;
+    CHECK(d.set);
+    CHECK(d.wings == 2);
+    CHECK(d.side == 1);
+    CHECK(d.iqp);
+    CHECK(d.bishops == 4);
+    CHECK(d.when == 3);
+    CHECK(std::string(d.moment.data()) == "10");
+
+    // Out of range or of another kind: the defaults.
+    auto j                  = keptSearchJson(k);
+    j["more"]["end"]        = 12;
+    j["more"]["whole"]      = "yes";
+    j["character"]["wings"] = -3;
+    const auto bad          = keptSearchFrom(j);
+    CHECK(bad.fields.more.end == 5);
+    CHECK(bad.fields.more.whole);
+    CHECK(bad.fields.character.wings == 0);
+}

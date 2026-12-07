@@ -999,13 +999,14 @@ bool App::applyChessFocusWord(const std::string& w) {
         db_list_     = true;
         if (w.size() > 15) std::snprintf(db_filter_.data(), db_filter_.size(), "%s", w.substr(15).c_str());
     });
-    words.on({"databases-search", "databases-search-position"}, [&] {
+    words.on({"databases-search", "databases-search-position", "databases-search-character"}, [&] {
         // The first database's games with the search panel; its position searched.
         page_               = Page::Databases;
         db_selected_        = 0;
         db_list_            = true;
         db_search_open_     = true;
         db_search_.position = w == "databases-search-position";
+        if (w == "databases-search-character") search_select_ = TabCharacter;  // #168
         std::snprintf(db_search_.year_from.data(), db_search_.year_from.size(), "2020");
     });
     words.on({"databases-search-pattern*", "databases-search-text*"}, [&] {

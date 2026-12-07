@@ -32,6 +32,15 @@ struct Filter {
     bool annotated     = false;  // only games with comments, symbols or variations
     bool damaged       = false;  // only games a move of which could not be read (kept up to it), or found damaged since
     bool with_deleted  = false;  // the deleted games too
+    // The headers beyond the list's (#167): words of the annotator's name and of the round, the game's length in plies
+    // (0: no bound), the players' average rating at least (both known), and an upset: the lower-rated player won by
+    // at least this many points.
+    std::string annotator;
+    std::string round;
+    uint32_t plies_min   = 0;
+    uint32_t plies_max   = 0;
+    uint16_t elo_average = 0;
+    uint16_t upset       = 0;
 
     [[nodiscard]] bool empty() const noexcept;
 };

@@ -2,10 +2,14 @@
 
 #include <algorithm>
 #include <bit>
+#include <cctype>
 
 #include <chess.hpp>
 
+#include "game_tree.hpp"
 #include "parallel.hpp"
+#include "pgn_reader.hpp"
+#include "query.hpp"
 #include "signature.hpp"
 
 namespace fcg::study {
@@ -28,6 +32,48 @@ bool replay(std::span<const uint8_t> codes, uint32_t plies, uint32_t last, ScanB
     }
 }
 
+// An annotated game read again with its variations and comments; none for a game without text, or one that does not
+// read.
+std::optional<GameTree> annotatedTree(const Snapshot& snap, GameId id, uint16_t flags) {
+    if (!(flags & GAME_ANNOTATED)) return std::nullopt;
+    try {
+        auto read = readPgnGame(importedPgn(snap.game(id)));
+        return std::move(read.tree);
+    } catch (...) {
+        return std::nullopt;  // a text that does not read is no hit: never an exception on a search's thread
+    }
+}
+
+// The ply of the game a variation leaves it at: its first ancestor's.
+uint32_t leavesAt(const GameTree& tree, int line) {
+    while (tree.variations[static_cast<std::size_t>(line)].parent >= 0)
+        line = tree.variations[static_cast<std::size_t>(line)].parent;
+    return static_cast<uint32_t>(std::max(0, tree.variations[static_cast<std::size_t>(line)].from));
+}
+
+// Calls at(ply, board) for each position of an annotated game's variations, the ply of the game where its variation
+// leaves it, until it returns true: true then.
+template <typename At>
+bool inVariations(const Snapshot& snap, GameId id, uint16_t flags, At&& at) {
+    const auto tree = annotatedTree(snap, id, flags);
+    if (!tree) return false;
+    const bool chess960 = (flags & GAME_CHESS960) != 0;
+    for (int v = 0; v < static_cast<int>(tree->variations.size()); ++v) {
+        const auto line   = lineOf(*tree, v);
+        const auto& own   = tree->variations[static_cast<std::size_t>(v)].moves;
+        const auto before = static_cast<int>(line.moves.size() - std::min(line.moves.size(), own.size()));
+        auto board        = boardAt(line, chess960, before);
+        const auto ply    = leavesAt(*tree, v);
+        for (std::size_t i = static_cast<std::size_t>(before); i < line.moves.size(); ++i) {
+            board.makeMove(line.moves[i].move);
+            ScanBoard scan;
+            if (!scan.set(board)) break;
+            if (at(ply, static_cast<const ScanBoard&>(scan))) return true;
+        }
+    }
+    return false;
+}
+
 bool samePosition(const ScanBoard& a, const ScanBoard& b) noexcept {
     if (a.key() != b.key() || a.sideToMove() != b.sideToMove()) return false;
     for (int side = 0; side < 2; ++side)
@@ -36,26 +82,39 @@ bool samePosition(const ScanBoard& a, const ScanBoard& b) noexcept {
     return true;  // castling and en passant are in the key
 }
 
-std::optional<uint32_t> findPosition(const Snapshot& snap, GameId id, const ScanBoard& target, bool use_signature) {
-    const auto m  = snap.gameMoves(id);
-    uint32_t from = 0, to = m.plies;
-    if (use_signature) {
+std::optional<uint32_t> findPosition(const Snapshot& snap, GameId id, const PositionQuery& q, bool use_signature) {
+    const auto& target = q.position;
+    const auto m       = snap.gameMoves(id);
+    uint32_t from = q.range.from, to = std::min(m.plies, q.range.to);
+    bool main = from <= to;
+    if (use_signature && main) {
         if (const auto signature = snap.signature(id)) {
             const auto window = plyWindow(*signature, m.plies, target);
-            if (!window) return std::nullopt;
-            from = window->from;
-            to   = std::min(window->to, m.plies);
+            if (!window) {
+                main = false;  // the variations may still have it
+            } else {
+                from = std::max(from, window->from);
+                to   = std::min({window->to, m.plies, to});
+            }
         }
     }
-    ScanBoard board;
-    if (!startOf(snap, id, m.flags, board)) return std::nullopt;
-    const uint32_t parity = static_cast<uint32_t>((target.sideToMove() + 2 - board.sideToMove()) % 2);
     std::optional<uint32_t> hit;
-    replay(m.codes, m.plies, to, board, [&](uint32_t ply, const ScanBoard& b) {
-        if (ply < from || ply % 2 != parity || !samePosition(b, target)) return false;
-        hit = ply;
-        return true;
-    });
+    if (main) {
+        ScanBoard board;
+        if (!startOf(snap, id, m.flags, board)) return std::nullopt;
+        const uint32_t parity = static_cast<uint32_t>((target.sideToMove() + 2 - board.sideToMove()) % 2);
+        replay(m.codes, m.plies, to, board, [&](uint32_t ply, const ScanBoard& b) {
+            if (ply < from || ply % 2 != parity || !samePosition(b, target)) return false;
+            hit = ply;
+            return true;
+        });
+    }
+    if (!hit && q.range.variations)
+        inVariations(snap, id, m.flags, [&](uint32_t ply, const ScanBoard& b) {
+            if (ply < q.range.from || ply > q.range.to || !samePosition(b, target)) return false;
+            hit = ply;
+            return true;
+        });
     return hit;
 }
 
@@ -72,6 +131,26 @@ bool materialFits(const ScanBoard& b, const MaterialQuery& q) noexcept {
 
 std::optional<uint32_t> findMaterial(const Snapshot& snap, GameId id, const MaterialQuery& q, bool use_signature) {
     const auto m = snap.gameMoves(id);
+    // The last position's material: the signature has it, else the game is replayed to its end.
+    if (q.at_end) {
+        if (use_signature) {
+            if (const auto signature = snap.signature(id)) {
+                for (std::size_t i = 0; i < 10; ++i)
+                    if (signature->material[i] < q.low[i] || signature->material[i] > q.high[i]) return std::nullopt;
+                return m.plies;
+            }
+        }
+        ScanBoard board;
+        if (!startOf(snap, id, m.flags, board)) return std::nullopt;
+        uint32_t last = 0;
+        ScanBoard end = board;
+        replay(m.codes, m.plies, m.plies, board, [&](uint32_t ply, const ScanBoard& b) {
+            last = ply;
+            end  = b;
+            return false;
+        });
+        return materialFits(end, q) ? std::optional<uint32_t>(last) : std::nullopt;
+    }
     if (use_signature) {
         if (const auto signature = snap.signature(id)) {
             // A side's pawns and men all told, and without promotions each kind, never go below the end's.
@@ -148,23 +227,35 @@ std::optional<PlyWindow> patternWindow(const GameSignature& game, uint32_t plies
 
 std::optional<uint32_t> findPattern(const Snapshot& snap, GameId id, const PatternQuery& q, bool use_signature) {
     const auto m  = snap.gameMoves(id);
-    uint32_t from = 0, to = m.plies;
-    if (use_signature) {
+    uint32_t from = q.range.from, to = std::min(m.plies, q.range.to);
+    bool main = from <= to;
+    if (use_signature && main) {
         if (const auto signature = snap.signature(id)) {
             const auto window = patternWindow(*signature, m.plies, q);
-            if (!window) return std::nullopt;
-            from = window->from;
-            to   = std::min(window->to, m.plies);
+            if (!window) {
+                main = false;  // the variations may still have it
+            } else {
+                from = std::max(from, window->from);
+                to   = std::min({window->to, m.plies, to});
+            }
         }
     }
-    ScanBoard board;
-    if (!startOf(snap, id, m.flags, board)) return std::nullopt;
     std::optional<uint32_t> hit;
-    replay(m.codes, m.plies, to, board, [&](uint32_t ply, const ScanBoard& b) {
-        if (ply < from || !patternFits(b, q)) return false;
-        hit = ply;
-        return true;
-    });
+    if (main) {
+        ScanBoard board;
+        if (!startOf(snap, id, m.flags, board)) return std::nullopt;
+        replay(m.codes, m.plies, to, board, [&](uint32_t ply, const ScanBoard& b) {
+            if (ply < from || !patternFits(b, q)) return false;
+            hit = ply;
+            return true;
+        });
+    }
+    if (!hit && q.range.variations)
+        inVariations(snap, id, m.flags, [&](uint32_t ply, const ScanBoard& b) {
+            if (ply < q.range.from || ply > q.range.to || !patternFits(b, q)) return false;
+            hit = ply;
+            return true;
+        });
     return hit;
 }
 
@@ -332,7 +423,7 @@ Found findManoeuvre(const Snapshot& snap, GameId id, const ManoeuvreQuery& q, bo
     const auto g   = snap.gameMoves(id);
     uint32_t start = 0;
     if (q.from) {
-        const auto at = findPosition(snap, id, *q.from, use_signature);
+        const auto at = findPosition(snap, id, PositionQuery{*q.from, {}}, use_signature);
         if (!at) return found;
         start = *at;
     }
@@ -566,10 +657,238 @@ Found findStructure(const Snapshot& snap, GameId id, const StructureQuery& q, bo
     return found;
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// The text of a game (#167)
+
+// Whether `word` is in `text` (both folded), as a whole word when asked: no letter or figure on either side.
+bool hasWord(std::string_view text, std::string_view word, bool whole) {
+    if (word.empty()) return true;
+    const auto letter = [](char c) {
+        const auto u = static_cast<unsigned char>(c);
+        return u >= 0x80 || std::isalnum(u);
+    };
+    for (std::size_t at = text.find(word); at != std::string_view::npos; at = text.find(word, at + 1)) {
+        if (!whole) return true;
+        const bool before = at > 0 && letter(text[at - 1]);
+        const bool after  = at + word.size() < text.size() && letter(text[at + word.size()]);
+        if (!before && !after) return true;
+    }
+    return false;
+}
+
+std::optional<uint32_t> findText(const Snapshot& snap, GameId id, const TextQuery& q) {
+    const auto m    = snap.gameMoves(id);
+    const auto tree = annotatedTree(snap, id, m.flags);
+    if (!tree) return std::nullopt;
+    if (q.variations && tree->variations.empty()) return std::nullopt;
+    // The comments and the symbols, by the ply of the game they belong to.
+    std::vector<std::pair<uint32_t, std::string>> comments;
+    std::vector<std::pair<uint32_t, uint8_t>> nags;
+    const auto take = [&](uint32_t ply, const MoveNotes& notes) {
+        for (const auto* text : {&notes.before, &notes.after, &notes.assistant})
+            if (!text->empty()) comments.emplace_back(ply, foldText(*text));
+        for (const auto n : notes.nags) nags.emplace_back(ply, n);
+    };
+    if (!tree->main.pre_comment.empty()) comments.emplace_back(0, foldText(tree->main.pre_comment));
+    for (std::size_t i = 0; i < tree->main.moves.size(); ++i)
+        take(static_cast<uint32_t>(i + 1), tree->main.moves[i].notes);
+    for (int v = 0; v < static_cast<int>(tree->variations.size()); ++v)
+        for (const auto& move : tree->variations[static_cast<std::size_t>(v)].moves)
+            take(leavesAt(*tree, v), move.notes);
+    if (q.comments && comments.empty()) return std::nullopt;
+    std::optional<uint32_t> first;
+    const auto earliest = [&](uint32_t ply) { first = first ? std::min(*first, ply) : ply; };
+    if (q.nag) {
+        bool found = false;
+        for (const auto& [ply, n] : nags)
+            if (n == q.nag) {
+                earliest(ply);
+                found = true;
+            }
+        if (!found) return std::nullopt;
+    }
+    if (!q.words.empty()) {
+        std::size_t found = 0;
+        for (const auto& word : q.words) {
+            std::optional<uint32_t> at;
+            for (const auto& [ply, text] : comments)
+                if (hasWord(text, word, q.whole) && (!at || ply < *at)) at = ply;
+            if (at) {
+                ++found;
+                earliest(*at);
+            }
+        }
+        if (q.any ? found == 0 : found < q.words.size()) return std::nullopt;
+    }
+    return first.value_or(0);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The character of a position (#168)
+
+constexpr uint64_t FILE_A = 0x0101010101010101ULL;
+inline uint64_t fileMask(int file) noexcept { return FILE_A << file; }
+constexpr uint64_t QUEEN_WING = 0x0F0F0F0F0F0F0F0FULL;  // files a to d
+constexpr uint64_t KING_WING  = ~QUEEN_WING;            // e to h
+constexpr uint64_t FAR_QUEEN  = 0x0707070707070707ULL;  // a to c
+constexpr uint64_t FAR_KING   = 0xE0E0E0E0E0E0E0E0ULL;  // f to h
+constexpr uint64_t LIGHT      = 0x55AA55AA55AA55AAULL;  // the light squares (a1 is dark)
+
+// The squares in front of a pawn of `side` on `square`, on its file and the files beside (where it is passed).
+uint64_t frontSpan(int side, int square) noexcept {
+    const int file = square % 8, rank = square / 8;
+    uint64_t files = fileMask(file);
+    if (file > 0) files |= fileMask(file - 1);
+    if (file < 7) files |= fileMask(file + 1);
+    uint64_t ahead = 0;
+    for (int r = 0; r < 8; ++r)
+        if (side == WHITE_SIDE ? r > rank : r < rank) ahead |= 0xFFULL << (8 * r);
+    return files & ahead;
+}
+
+bool sideWeakness(const ScanBoard& b, const CharacterQuery& q) noexcept {
+    const int s = q.side, o = 1 - q.side;
+    const uint64_t own = b.pieces(s, PAWN), theirs = b.pieces(o, PAWN);
+    const auto isolatedOn = [&](int file) {
+        if (!(own & fileMask(file))) return false;
+        uint64_t beside = 0;
+        if (file > 0) beside |= fileMask(file - 1);
+        if (file < 7) beside |= fileMask(file + 1);
+        return !(own & beside);
+    };
+    if (q.doubled) {
+        bool any = false;
+        for (int f = 0; f < 8; ++f) any = any || std::popcount(own & fileMask(f)) >= 2;
+        if (!any) return false;
+    }
+    if (q.isolated) {
+        bool any = false;
+        for (int f = 0; f < 8; ++f) any = any || isolatedOn(f);
+        if (!any) return false;
+    }
+    if (q.iqp && !isolatedOn(3)) return false;
+    if (q.passed) {
+        bool any = false;
+        for (uint64_t p = own; p; p &= p - 1) any = any || !(theirs & frontSpan(s, std::countr_zero(p)));
+        if (!any) return false;
+    }
+    if (q.queen_majority && std::popcount(own & QUEEN_WING) <= std::popcount(theirs & QUEEN_WING)) return false;
+    if (q.king_majority && std::popcount(own & KING_WING) <= std::popcount(theirs & KING_WING)) return false;
+    return true;
+}
+
+bool bishopsFit(const ScanBoard& b, const CharacterQuery& q) noexcept {
+    using B              = CharacterQuery::Bishops;
+    const uint64_t white = b.pieces(WHITE_SIDE, BISHOP), black = b.pieces(BLACK_SIDE, BISHOP);
+    switch (q.bishops) {
+        case B::Any:
+            return true;
+        case B::Opposite:
+            return std::popcount(white) == 1 && std::popcount(black) == 1 &&
+                   static_cast<bool>(white & LIGHT) != static_cast<bool>(black & LIGHT);
+        case B::Pair: {
+            const uint64_t pair = b.pieces(q.side, BISHOP);
+            return (pair & LIGHT) && (pair & ~LIGHT) && b.pieces(1 - q.side, BISHOP) == 0 &&
+                   b.pieces(1 - q.side, KNIGHT) != 0;
+        }
+        case B::Good:
+        case B::Bad: {
+            // One bishop; its own pawns on its colour: more than half, one of them blocked, a bad bishop; a third
+            // at most, a good one.
+            const uint64_t bishop = b.pieces(q.side, BISHOP);
+            if (std::popcount(bishop) != 1) return false;
+            const uint64_t colour = (bishop & LIGHT) ? LIGHT : ~LIGHT;
+            const uint64_t pawns  = b.pieces(q.side, PAWN);
+            const int all = std::popcount(pawns), on = std::popcount(pawns & colour);
+            if (all == 0) return false;
+            if (q.bishops == B::Good) return on * 3 <= all;
+            const uint64_t in_front = q.side == WHITE_SIDE ? (pawns & colour) << 8 : (pawns & colour) >> 8;
+            return on * 2 > all && (in_front & b.occupied());
+        }
+    }
+    return true;
+}
+
+}  // namespace
+
+bool hasCharacter(const ScanBoard& b, const CharacterQuery& q) noexcept {
+    using W              = CharacterQuery::Wings;
+    using C              = CharacterQuery::Centre;
+    const uint64_t white = b.pieces(WHITE_SIDE, PAWN), black = b.pieces(BLACK_SIDE, PAWN), pawns = white | black;
+    switch (q.wings) {
+        case W::Any:
+            break;
+        case W::One:
+            if (!pawns || ((pawns & QUEEN_WING) && (pawns & KING_WING))) return false;
+            break;
+        case W::Both:
+            if (!(pawns & FAR_QUEEN) || !(pawns & FAR_KING)) return false;
+            break;
+        case W::Symmetric:
+            if (!white || __builtin_bswap64(white) != black) return false;
+            break;
+    }
+    const uint64_t centre_files = fileMask(3) | fileMask(4);
+    switch (q.centre) {
+        case C::Any:
+            break;
+        case C::Open:
+            if (pawns & centre_files) return false;
+            break;
+        case C::Blocked:
+        case C::Tension: {
+            // Blocked: a white pawn of the d or e file with a black one just in front; tension: pawns of the c to f
+            // files that can take each other.
+            const uint64_t wide  = centre_files | fileMask(2) | fileMask(5);
+            const uint64_t w     = white & wide;
+            const uint64_t takes = ((w & ~fileMask(0)) << 7 | (w & ~fileMask(7)) << 9) & black;
+            const bool blocked   = ((white & centre_files) << 8) & black;
+            if (q.centre == C::Blocked && (!blocked || takes)) return false;
+            if (q.centre == C::Tension && !takes) return false;
+            break;
+        }
+    }
+    const bool weakness = q.doubled || q.isolated || q.iqp || q.passed || q.queen_majority || q.king_majority;
+    if (weakness && !sideWeakness(b, q)) return false;
+    return bishopsFit(b, q);
+}
+
+namespace {
+
+std::optional<uint32_t> findCharacter(const Snapshot& snap, GameId id, const CharacterQuery& q) {
+    using When   = CharacterQuery::When;
+    const auto m = snap.gameMoves(id);
+    ScanBoard board;
+    if (!startOf(snap, id, m.flags, board)) return std::nullopt;
+    const uint32_t needed = q.when == When::Run ? std::max<uint32_t>(1, q.ply) : 1;
+    uint32_t run = 0, first = 0, last = 0;
+    std::optional<uint32_t> hit;
+    bool end_fits = false;
+    replay(m.codes, m.plies, m.plies, board, [&](uint32_t ply, const ScanBoard& b) {
+        last = ply;
+        if (q.when == When::AtPly && ply != q.ply) return ply > q.ply;
+        const bool fits = hasCharacter(b, q);
+        if (q.when == When::End) {
+            end_fits = fits;
+            return false;
+        }
+        if (!fits) {
+            run = 0;
+            return q.when == When::AtPly;
+        }
+        if (run++ == 0) first = ply;
+        if (run < needed) return false;
+        hit = first;
+        return true;
+    });
+    if (q.when == When::End && end_fits) return last;
+    return hit;
+}
+
 Found find(const Snapshot& snapshot, GameId id, const SearchQuery& query, bool use_signature, bool stats) {
     Found f;
     if (const auto* p = std::get_if<PositionQuery>(&query))
-        f.ply = findPosition(snapshot, id, p->position, use_signature);
+        f.ply = findPosition(snapshot, id, *p, use_signature);
     else if (const auto* m = std::get_if<MaterialQuery>(&query))
         f.ply = findMaterial(snapshot, id, *m, use_signature);
     else if (const auto* t = std::get_if<PatternQuery>(&query))
@@ -578,6 +897,10 @@ Found find(const Snapshot& snapshot, GameId id, const SearchQuery& query, bool u
         f.ply = r->matcher ? findRelation(snapshot, id, *r->matcher, use_signature) : std::nullopt;
     else if (const auto* route = std::get_if<ManoeuvreQuery>(&query))
         f = findManoeuvre(snapshot, id, *route, use_signature, stats);
+    else if (const auto* text = std::get_if<TextQuery>(&query))
+        f.ply = findText(snapshot, id, *text);
+    else if (const auto* character = std::get_if<CharacterQuery>(&query))
+        f.ply = findCharacter(snapshot, id, *character);
     else
         f = findStructure(snapshot, id, std::get<StructureQuery>(query), use_signature, stats);
     return f;

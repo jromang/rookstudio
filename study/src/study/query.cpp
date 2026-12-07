@@ -143,7 +143,8 @@ std::string foldText(std::string_view text) {
 
 bool Filter::empty() const noexcept {
     return words.empty() && white.empty() && black.empty() && player.empty() && date_from == 0 && date_to == 0 &&
-           elo_min == 0 && eco_from == 0 && eco_to == 0 && result == 0 && !annotated && !damaged;
+           elo_min == 0 && eco_from == 0 && eco_to == 0 && result == 0 && !annotated && !damaged && annotator.empty() &&
+           round.empty() && plies_min == 0 && plies_max == 0 && elo_average == 0 && upset == 0;
 }
 
 View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& filter, SortBy sort, bool descending,
@@ -153,7 +154,7 @@ View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& fil
     threads        = threadCount(threads);
     const auto n   = static_cast<std::size_t>(snapshot->games());
     const auto all = words(filter.words), white = words(filter.white), black = words(filter.black),
-               player       = words(filter.player);
+               player = words(filter.player), annotator = words(filter.annotator), round = words(filter.round);
     const bool names_needed = !all.empty() || !white.empty() || !black.empty() || !player.empty() ||
                               (sort >= SortBy::White && sort <= SortBy::Round);
     const auto names        = names_needed ? nameIndex(*snapshot) : nullptr;
@@ -195,6 +196,27 @@ View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& fil
             if ((filter.eco_from || filter.eco_to) && (row.eco == 0 || (filter.eco_from && row.eco < filter.eco_from) ||
                                                        (filter.eco_to && row.eco > filter.eco_to)))
                 continue;
+            if (filter.plies_min && row.plies < filter.plies_min) continue;
+            if (filter.plies_max && row.plies > filter.plies_max) continue;
+            // Both ratings known for an average or an upset.
+            const bool rated = row.white_elo && row.black_elo;
+            if (filter.elo_average && (!rated || (row.white_elo + row.black_elo) / 2 < filter.elo_average)) continue;
+            if (filter.upset) {
+                const bool white_won = row.result == '1' && row.white_elo + filter.upset <= row.black_elo;
+                const bool black_won = row.result == '0' && row.black_elo + filter.upset <= row.white_elo;
+                if (!rated || (!white_won && !black_won)) continue;
+            }
+            // The annotator and the round, each of their words in it.
+            if (!annotator.empty() || !round.empty()) {
+                const auto r       = snapshot->row(id);
+                const auto has_all = [](std::string_view text, const std::vector<std::string>& list) {
+                    const auto folded = foldText(text);
+                    return std::all_of(list.begin(), list.end(),
+                                       [&](const std::string& w) { return folded.find(w) != std::string::npos; });
+                };
+                if (!annotator.empty() && !has_all(r.annotator, annotator)) continue;
+                if (!round.empty() && !has_all(r.round, round)) continue;
+            }
             if (names) {
                 const auto ids = snapshot->rowIds(id);
                 if (!all.empty() &&

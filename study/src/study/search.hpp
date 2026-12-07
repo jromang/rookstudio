@@ -36,9 +36,18 @@ struct SearchHit {
     bool operator==(const SearchHit&) const = default;
 };
 
+// Where in a game a position or a pattern is looked for (#167): between two plies of the game, and in the variations
+// of an annotated game too (a hit there has the ply of the game where its variation leaves it).
+struct PlyRange {
+    uint32_t from   = 0;
+    uint32_t to     = UINT32_MAX;
+    bool variations = false;
+};
+
 // A position exactly: the same men on the same squares, the same side to move, castling rights and en passant.
 struct PositionQuery {
     ScanBoard position;
+    PlyRange range;
 };
 
 // Material: for White then Black, pawns, knights, bishops, rooks and queens, each within [low, high], for `plies`
@@ -47,6 +56,7 @@ struct MaterialQuery {
     std::array<uint8_t, 10> low{};
     std::array<uint8_t, 10> high{8, 10, 10, 10, 9, 8, 10, 10, 10, 9};
     uint32_t plies = 1;
+    bool at_end    = false;  // the material of the game's last position (#167): its ply, the last
 };
 
 // A pattern: men on given squares, empty squares, and when asked a side's pawns exactly those given.
@@ -55,6 +65,7 @@ struct PatternQuery {
     uint64_t empty = 0;                            // squares nothing stands on
     std::array<bool, 2> only_these_pawns{};        // a side has no other pawns
     int side_to_move = -1;                         // WHITE_SIDE, BLACK_SIDE, or -1 for either
+    PlyRange range;
 };
 
 // A pattern of the language: conditions in one position, then a line of moves (patterns.hpp). Its ply: the first
@@ -87,8 +98,44 @@ struct StructureQuery {
     uint32_t plies  = 1;
 };
 
-using SearchQuery =
-    std::variant<PositionQuery, MaterialQuery, PatternQuery, RelationQuery, ManoeuvreQuery, StructureQuery>;
+// What an annotated game's text holds (#167): words in its comments (each of them, or one; whole words or not), and
+// comments, variations or a symbol at all. A game without text matches none. Its ply: the first one whose comment or
+// symbol answers, 0 when only the game as a whole does.
+struct TextQuery {
+    std::vector<std::string> words;  // foldText()'s, one word each
+    bool any        = false;         // one of the words is enough
+    bool whole      = true;          // whole words: "sac" does not find "sacrifice"
+    bool comments   = false;         // the game has comments
+    bool variations = false;         // the game has variations
+    uint8_t nag     = 0;             // a move has this symbol ($1 !, $3 !!...); 0 none asked
+};
+
+// The character of a position (#168): its pawns, the weaknesses of a side, its bishops; at a ply of the game, at its
+// end, held for some plies in a row, or at any moment. Its ply: the first position (of the run) that has it.
+struct CharacterQuery {
+    enum class Wings : uint8_t { Any, One, Both, Symmetric };
+    enum class Centre : uint8_t { Any, Blocked, Open, Tension };
+    enum class Bishops : uint8_t { Any, Opposite, Pair, Good, Bad };
+    enum class When : uint8_t { Any, AtPly, End, Run };
+    Wings wings         = Wings::Any;
+    Centre centre       = Centre::Any;
+    int side            = WHITE_SIDE;  // whose pawns, pair or bishop
+    bool doubled        = false;       // the side has doubled pawns
+    bool isolated       = false;       // an isolated pawn
+    bool iqp            = false;       // an isolated d-pawn
+    bool passed         = false;       // a passed pawn
+    bool queen_majority = false;       // more pawns than the other side on files a to d
+    bool king_majority  = false;       // on files e to h
+    Bishops bishops     = Bishops::Any;
+    When when           = When::Any;
+    uint32_t ply        = 0;  // AtPly: that ply; Run: plies in a row
+};
+
+using SearchQuery = std::variant<PositionQuery, MaterialQuery, PatternQuery, RelationQuery, ManoeuvreQuery,
+                                 StructureQuery, TextQuery, CharacterQuery>;
+
+// Whether a position has the character asked, its moment aside (#168).
+[[nodiscard]] bool hasCharacter(const ScanBoard& board, const CharacterQuery& query) noexcept;
 
 // Routes (their squares) in std::less's order, written out: GCC 13 and 14 take the memcmp std::less inlines for vectors
 // of bytes for one past any object's size (-Wstringop-overread, a false positive).

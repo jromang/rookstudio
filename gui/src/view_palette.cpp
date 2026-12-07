@@ -542,6 +542,18 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             });
         if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
             add(TR("Replay these games as a display"), TR("Databases"), [this] { startDisplay(); });
+        // The sacrifices and combinations of the list (#170), and the Board's game's marked.
+        if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty())
+            add(striking_ ? TR("Show the search for sacrifices") : TR("Find the sacrifices and combinations…"),
+                TR("Databases"), [this] {
+                    if (!striking_) startStrikingHunt();
+                    striking_open_ = true;
+                });
+        if (!board_.game.moves.empty() && !board_striking_)
+            add(TR("Mark the sacrifices of the game"), TR("Board"), [this] {
+                page_ = Page::Board;
+                markBoardSacrifices();
+            });
         // The tree of the list shown, a filter or a search's (#172), in the Board's Tree tab.
         if (page_ == Page::Databases && db_view_ && db_view_->snapshot && !db_view_->ids.empty() &&
             db_view_->ids.size() < db_view_->snapshot->games())

@@ -24,6 +24,8 @@
 #include <study/scid.hpp>
 #include <tour/chess_text.hpp>
 
+#include <study/game_marks.hpp>
+
 #include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_notes.hpp"
@@ -3206,6 +3208,19 @@ void App::drawBoardMoves(float height) {
                     number = true;
                 } else if (proto && !m.notes.before.empty()) {
                     words(m.notes.before, px(10) * static_cast<float>(depth), line, ply + 1, true, false);
+                    number = true;
+                }
+                // A sacrifice or a combination marked (#170): a pill in front of the move.
+                if (proto && std::find(m.notes.commands.begin(), m.notes.commands.end(),
+                                       std::string(study::SACRIFICE_MARK)) != m.notes.commands.end()) {
+                    NotationItem sac;
+                    sac.kind   = NotationItem::Kind::Text;
+                    sac.chip   = true;
+                    sac.text   = TR("sac.");
+                    sac.colour = IM_COL32(214, 106, 40, 255);
+                    sac.id     = id_of(line, ply + 1);
+                    sac.indent = px(10) * static_cast<float>(depth);
+                    items.push_back(std::move(sac));
                     number = true;
                 }
                 // A symbol of before the move (better is, with the idea: #182) in front of it, its number then.

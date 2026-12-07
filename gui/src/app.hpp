@@ -114,6 +114,7 @@
 #include "search_fields.hpp"
 #include "stats.hpp"
 #include "storage.hpp"
+#include "striking_hunt.hpp"
 #include "suite_run.hpp"
 #include "syzygy_download.hpp"
 #include "tablebases.hpp"
@@ -3340,6 +3341,22 @@ class App {
     void drawFilterTreeHead();
     void drawFilterTreeOrders();
     void drawTreeYears(const TreeRow& row);
+    // Striking games (#170, view_striking.cpp): the hunt over a list's games, its panel over the list, what it found
+    // kept in the profile by database (striking/); the Board's game's sacrifices marked.
+    std::unique_ptr<StrikingHunt> striking_;
+    std::string striking_folder_;  // the database the hunt is of
+    bool striking_open_ = false;
+    int striking_kind_  = 0;  // 0 both, 1 sacrifices, 2 combinations
+    std::string striking_said_;
+    std::map<std::string, std::map<study::GameId, StrikingHunt::Found>> striking_kept_;  // by folder
+    std::unique_ptr<StrikingHunt> board_striking_;
+    int board_striking_line_ = -1;
+    void startStrikingHunt();
+    void pollStriking();
+    void drawStrikingPanel();
+    [[nodiscard]] const std::map<study::GameId, StrikingHunt::Found>& strikingOf(const std::string& folder);
+    void saveStriking(const std::string& folder);
+    void markBoardSacrifices();
     void drawTreeBookMark(const TreeRow& row);  // a CTG book's colour and symbols of a move (#68)  // where the game's
                                                 // line leaves the database, under the tree's summary
     // The tree's move under the mouse or chosen, an arrow on the board the next frame, with the position it is of.

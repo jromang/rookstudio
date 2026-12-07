@@ -338,6 +338,7 @@ void App::frame() {
         views_save_due_.reset();
         saveViews();
     }
+    pollStriking();  // the sacrifices found (#170)
     pollRun();
     pollProbe();
     pollCheck();

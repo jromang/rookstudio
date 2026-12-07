@@ -26,6 +26,7 @@
 #include <study/nags.hpp>
 #include <study/pgn_reader.hpp>
 #include <study/scid.hpp>
+#include <study/striking.hpp>
 #include <tour/files.hpp>
 
 #include "app.hpp"
@@ -94,7 +95,7 @@ std::string criticalPositions(const study::Snapshot& snap, study::GameId id) {
 }
 
 // The game list's columns shown on demand (#158): site, round, annotator, opening, time control, notes, average Elo.
-constexpr std::size_t OPTIONAL_COLUMNS = 7;
+constexpr std::size_t OPTIONAL_COLUMNS = 9;
 
 const std::vector<std::pair<std::string, std::string>>& gameFiles() {
     static const std::vector<std::pair<std::string, std::string>> filters = {
@@ -1427,8 +1428,9 @@ void App::drawGameList() {
     if (ui::iconButton("db_columns", ui::Icon::Layout, TR("Columns…"))) ImGui::OpenPopup("##db_columns_menu");
     if (ImGui::BeginPopup("##db_columns_menu")) {
         ImGui::TextDisabled("%s", TR("The columns of this database"));
-        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),         TR("Round"), TR("Annotator"),  TR("Opening"),
-                                               TR("Time control"), TR("Notes"), TR("Average Elo")};
+        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),        TR("Round"),        TR("Annotator"),
+                                               TR("Opening"),     TR("Time control"), TR("Notes"),
+                                               TR("Average Elo"), TR("Interest"),     TR("Striking")};
         for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c) {
             bool on = db_columns_on_ & (uint64_t{1} << c);
             if (ImGui::Checkbox(names[c], &on)) db_column_toggle_ = c;
@@ -1457,6 +1459,7 @@ void App::drawGameList() {
     if (drawListChosen(index, ids)) return;
     drawListNotice();
 
+    drawStrikingPanel();  // the sacrifices and combinations found (#170)
     // The list and, beside it, the game chosen.
     // The search panel as wide for each of its tabs, so that the tabs stay where they are when one is chosen: the
     // advanced searches' builder, board and results want the room.
@@ -1514,6 +1517,9 @@ void App::drawGameList() {
         ImGui::TableSetupColumn(TR("Time control"), hidden | ImGuiTableColumnFlags_NoSort, px(80));
         ImGui::TableSetupColumn(TR("Notes"), hidden | ImGuiTableColumnFlags_NoSort, px(48));
         ImGui::TableSetupColumn(TR("Average Elo"), hidden | ImGuiTableColumnFlags_NoSort, px(70));
+        // #170: the game's interest from its headers (sorted by it), its most striking sacrifice once searched.
+        ImGui::TableSetupColumn(TR("Interest"), hidden, px(56), static_cast<ImGuiID>(study::SortBy::Interest));
+        ImGui::TableSetupColumn(TR("Striking"), hidden | ImGuiTableColumnFlags_NoSort, px(90));
         ImGui::TableHeadersRow();
         // The Columns… menu's choices, applied here; what is shown, kept for it.
         if (db_column_toggle_ >= 0) {
@@ -1768,6 +1774,12 @@ void App::drawGameList() {
                 }
                 if (ImGui::TableNextColumn() && row.white_elo && row.black_elo)
                     ImGui::Text("%u", (row.white_elo + row.black_elo) / 2u);
+                if (ImGui::TableNextColumn()) ImGui::Text("%d", study::interestOf(snapshot->numbers(id)));
+                if (ImGui::TableNextColumn()) {
+                    const auto& found = strikingOf(s.entries()[index].folder.string());
+                    if (const auto it = found.find(id); it != found.end())
+                        ImGui::TextUnformatted(fmt::format("{} · {}", it->second.score, it->second.move).c_str());
+                }
                 if (gone) ImGui::PopStyleColor();
             }
         }

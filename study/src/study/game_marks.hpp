@@ -36,6 +36,8 @@ inline constexpr std::array<std::string_view, MARK_COUNT> MARK_WORDS{
 
 // The command a critical position's move carries in its comment.
 inline constexpr std::string_view CRITICAL_MARK = "[%rs critical]";
+// The command a sacrifice's or a combination's first move carries, once marked (#170).
+inline constexpr std::string_view SACRIFICE_MARK = "[%rs sacrifice]";
 
 // The marks a tag's words name (others passed over), and the words of marks.
 [[nodiscard]] uint16_t marksOfText(std::string_view words);

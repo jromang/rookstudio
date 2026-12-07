@@ -52,15 +52,31 @@ struct Colour {
 
 inline constexpr int MAX_VIEWS = 3;
 
+// How the study Board shows its notation and its other tabs (#191). Default: Stack for a view holding the Analysis
+// page, Tabs for the others (layoutOf()).
+enum class BoardLayout { Default, Tabs, Stack, Side, Middle };
+[[nodiscard]] std::string_view idOf(BoardLayout layout);
+[[nodiscard]] BoardLayout layoutOf(std::string_view id);
+// Its name in the language of the interface, as the Board page and Ctrl+K offer it.
+[[nodiscard]] const char* layoutName(BoardLayout layout);
+
 struct View {
     std::string name;
     std::string icon = "flask";
     int colour       = 0;
     std::vector<PageId> pages;                  // in the rail's order; Settings among them, always
     bool study_board                   = true;  // the study's Board, else the engines' analysis
+    // The study Board's layout (#191, mockup M20, board 1): the notation and the other tabs as tabs, the notation above
+    // them, beside them, or left of the board; the notation's share of their room, the panels' share of the page's
+    // width (0: as the page sizes them).
+    BoardLayout board_layout           = BoardLayout::Default;
+    float board_split                  = 0.5f;
+    float board_side                   = 0.0f;
     bool operator==(const View&) const = default;
 
     [[nodiscard]] bool holds(PageId page) const;
+    // Its layout, Default made what it stands for.
+    [[nodiscard]] BoardLayout layout() const;
 };
 
 // The three views offered at the first start (mockup M6, board 4): Tests (the Engines space's pages, its Board),

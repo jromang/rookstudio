@@ -353,6 +353,11 @@ class App {
     [[nodiscard]] bool viewHolds(Page page) const;                        // the view shown holds it
     void switchView(int index);                                           // to another view, on the page it showed last
     void saveViews();
+    // The view shown changed in place (its study Board's layout, #191): saved a second later, as a drag goes on.
+    void replaceView(const views::View& v) {
+        views_[static_cast<std::size_t>(view_)] = v;
+        views_save_due_                         = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+    }
     // A page shown by a command or a notice that the view does not hold: the first view that holds it, else it stays
     // in the view shown (drawPageInNoView offers to add it).
     void followPage();
@@ -2763,6 +2768,15 @@ class App {
     bool drawSoundTable(appearance::Settings& s, float label);
     // The move between the position shown last frame and `board`, sliding (#192): on `decor` while it slides.
     void boardSlide(const chess::Board& board, BoardDecor& decor);
+    // The study Board's layout (#191): a handle dragged (the mouse's move along it this frame, 0 when not held), the
+    // notation's share (split) or the panels' (else) set for the view, the layout chosen; what the page shows this
+    // frame (Tabs when the window is too narrow for the one chosen, narrowed then).
+    float layoutHandle(const char* id, ImVec2 size, bool vertical);
+    void setBoardLayoutShare(bool split, float value);
+    void setBoardLayout(views::BoardLayout layout);
+    void drawLayoutPopup();
+    views::BoardLayout board_layout_shown_ = views::BoardLayout::Tabs;
+    bool board_layout_narrowed_            = false;
     // The sounds of a game (#193): where the Board page's game is heard (a game against an engine, on Lichess, a
     // training session, the study); a move's, from the position after it; the clock running low and the end of a game
     // without a move; the study Board's analysis swinging.
@@ -2811,7 +2825,7 @@ class App {
     // The Chess space's column beside the board (mockups M2 and M3, view_board_tree.cpp): its tabs (Alt+1 to Alt+4),
     // the opening tree of the databases and books, the reference games of the position.
     void drawChessColumn();
-    void drawChessTabs();  // the tabs and the one chosen
+    void drawChessTabs(bool notation = true);  // the tabs and the one chosen
     void drawBoardTree();
     // The Questions tab (Alt+5, mockup M5, board 2; view_board_questions.cpp): questions about the position, answered
     // by the assistant from what the engine, the databases and the tables establish; the first time, the card that
@@ -4415,6 +4429,7 @@ class App {
     std::string pieces_error_;  // why the folder's pieces are not those drawn, empty when they are
     // settings.json written a moment after the last change: not at every step of a colour dragged in its picker.
     std::optional<std::chrono::steady_clock::time_point> appearance_save_due_;
+    std::optional<std::chrono::steady_clock::time_point> views_save_due_;  // a layout dragged (#191): saved after
     ui::Theme appearance_theme_ = ui::Theme::Light;  // the theme whose board the Settings page edits
     bool appearance_theme_set_  = false;             // chosen once, then left as the user put it
     bool scroll_to_appearance_  = false;             // asked from the command palette

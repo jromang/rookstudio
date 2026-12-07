@@ -1240,11 +1240,32 @@ void App::drawBoardPage() {
     }
 
     const ImVec2 avail = ImGui::GetContentRegionAvail();
-    const float side   = std::clamp(avail.x * 0.42f, px(340), px(620));
-    const float under  = ImGui::GetTextLineHeightWithSpacing() * 2 + ImGui::GetFrameHeightWithSpacing() * 2 +
-                         (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f);
-    float size = std::floor(
-        std::max(px(200), std::min(avail.x - side - ImGui::GetStyle().ItemSpacing.x - px(20), avail.y - under)));
+    // The study Board's layout (#191): the panels' width as dragged, else as the page sizes them; two panels beside
+    // the board need room, a window too narrow goes back to one tab at a time and says so.
+    using views::BoardLayout;
+    auto layout        = chessBoard() ? view().layout() : BoardLayout::Tabs;
+    const float handle = px(8);
+    float side         = chessBoard() && view().board_side > 0.0f
+                             ? std::clamp(avail.x * view().board_side, px(300), std::max(px(300), avail.x - px(320)))
+                             : std::clamp(avail.x * 0.42f, px(340), px(620));
+    board_layout_narrowed_ = false;
+    if (layout == BoardLayout::Side || layout == BoardLayout::Middle) {
+        const float two = px(560);
+        if (side < two && view().board_side <= 0.0f) side = std::min(two, avail.x - px(320));
+        if (side < two) {
+            layout                 = BoardLayout::Tabs;
+            board_layout_narrowed_ = true;
+        }
+    } else if (layout == BoardLayout::Stack && avail.y < px(420)) {
+        layout                 = BoardLayout::Tabs;
+        board_layout_narrowed_ = true;
+    }
+    board_layout_shown_ = layout;
+    const float under   = ImGui::GetTextLineHeightWithSpacing() * 2 + ImGui::GetFrameHeightWithSpacing() * 2 +
+                          (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f);
+    const float spacing = ImGui::GetStyle().ItemSpacing.x;
+    float size          = std::floor(std::max(
+        px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
     // The letters and figures around the board take their room from it (#192).
     if (chessBoard() && appearance::current().coordinates == appearance::Coordinates::Outside)
         size = std::floor(size - coordinatesMargin(size));
@@ -1253,10 +1274,30 @@ void App::drawBoardPage() {
         drawPositionEditor(size);
         return;
     }
+    // The board in the middle: the notation on its left, a share of the panels' room.
+    if (layout == BoardLayout::Middle) {
+        const float left = std::floor((side - handle - spacing) * view().board_split);
+        ImGui::BeginChild("##board_left", ImVec2(left, avail.y));
+        drawBoardMoves(ImGui::GetContentRegionAvail().y);
+        ImGui::EndChild();
+        ImGui::SameLine();
+        if (const float d = layoutHandle("##split_left", ImVec2(handle, avail.y), true); d != 0.0f)
+            setBoardLayoutShare(true, view().board_split + d / std::max(1.0f, side - handle - spacing));
+        ImGui::SameLine();
+    }
     ImGui::BeginGroup();
     drawBoardColumn(size);
     ImGui::EndGroup();
+    const float board_w = ImGui::GetItemRectSize().x;
     ImGui::SameLine();
+    // The handle between the board and the panels: the board's size, kept for the view.
+    if (chessBoard()) {
+        if (const float d = layoutHandle("##split_board", ImVec2(handle, avail.y), true); d != 0.0f) {
+            const float panels = avail.x - board_w - handle - 2 * spacing;
+            setBoardLayoutShare(false, (panels - d) / avail.x);
+        }
+        ImGui::SameLine();
+    }
     ImGui::BeginChild("##board_side", ImVec2(0, 0));
     drawLinkCard();             // a Lichess link pasted (#47)
     drawStudySendCard();        // the game sent to a Lichess study (#79)
@@ -1279,6 +1320,46 @@ void App::drawBoardPage() {
         drawBoardGraph(graph);
     }
     ImGui::EndChild();
+}
+
+float App::layoutHandle(const char* id, ImVec2 size, bool vertical) {
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    ImGui::InvisibleButton(id, size);
+    const bool hot = ImGui::IsItemHovered() || ImGui::IsItemActive();
+    if (hot) ImGui::SetMouseCursor(vertical ? ImGuiMouseCursor_ResizeEW : ImGuiMouseCursor_ResizeNS);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("Drag: the share of each side, kept for the view."));
+    // A bar in the middle of the handle, stronger while it is held or under the mouse.
+    auto* dl          = ImGui::GetWindowDrawList();
+    const float thick = std::max(2.0f, std::floor(px(3)));
+    const ImU32 ink   = ImGui::GetColorU32(hot ? ImGuiCol_SeparatorHovered : ImGuiCol_Separator);
+    if (vertical) {
+        const float x = std::floor(at.x + size.x / 2 - thick / 2);
+        dl->AddRectFilled(ImVec2(x, at.y + size.y * 0.3f), ImVec2(x + thick, at.y + size.y * 0.7f), ink, thick);
+    } else {
+        const float y = std::floor(at.y + size.y / 2 - thick / 2);
+        dl->AddRectFilled(ImVec2(at.x + size.x * 0.3f, y), ImVec2(at.x + size.x * 0.7f, y + thick), ink, thick);
+    }
+    if (!ImGui::IsItemActive()) return 0.0f;
+    const auto delta = ImGui::GetIO().MouseDelta;
+    return vertical ? delta.x : delta.y;
+}
+
+void App::setBoardLayoutShare(bool split, float value) {
+    auto v = view();
+    if (split)
+        v.board_split = value;
+    else
+        v.board_side = value;
+    views::tidy(v);
+    if (v == view()) return;
+    replaceView(v);
+}
+
+void App::setBoardLayout(views::BoardLayout layout) {
+    auto v         = view();
+    v.board_layout = layout;
+    if (v == view()) return;
+    replaceView(v);
 }
 
 // ---------------------------------------------------------------------------

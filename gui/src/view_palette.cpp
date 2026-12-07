@@ -576,6 +576,17 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
     if (board_.line >= 0) {
         add(TR("Back to the game"), TR("Board"), [this] { showBoardLine(-1, boardMainPly()); });
     }
+    // The study Board's layout (#191): the others than the one in use.
+    if (chessBoard()) {
+        using views::BoardLayout;
+        for (const auto l : {BoardLayout::Tabs, BoardLayout::Stack, BoardLayout::Side, BoardLayout::Middle}) {
+            if (l == view().layout()) continue;
+            add(trf("Layout: {}", views::layoutName(l)), TR("Board"), [this, l] {
+                setBoardLayout(l);
+                page_ = Page::Board;
+            });
+        }
+    }
     if (live_slot_ >= 0 && live_slot_ < static_cast<int>(slot_views_.size()) &&
         slot_views_[static_cast<std::size_t>(live_slot_)].state.has_game) {
         add(TR("Analyse the game followed"), name, [this] { analyseLiveGame(live_slot_); });

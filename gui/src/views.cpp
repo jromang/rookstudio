@@ -58,6 +58,9 @@ void tidy(View& view) {
     if (std::find(ICONS.begin(), ICONS.end(), view.icon) == ICONS.end()) view.icon = ICONS.front();
     view.colour = std::clamp(view.colour, 0, static_cast<int>(COLOURS.size()) - 1);
     if (view.name.empty()) view.name = TR("View");
+    // The layout's shares, within what leaves each panel room (a share never saved as NaN).
+    view.board_split = view.board_split == view.board_split ? std::clamp(view.board_split, 0.15f, 0.85f) : 0.5f;
+    view.board_side  = view.board_side > 0.0f ? std::clamp(view.board_side, 0.2f, 0.8f) : 0.0f;
 }
 
 std::vector<View> proposed() {
@@ -99,6 +102,46 @@ std::vector<View> fromSpaces() {
     return out;
 }
 
+std::string_view idOf(BoardLayout layout) {
+    switch (layout) {
+        case BoardLayout::Tabs:
+            return "tabs";
+        case BoardLayout::Stack:
+            return "stack";
+        case BoardLayout::Side:
+            return "side";
+        case BoardLayout::Middle:
+            return "middle";
+        case BoardLayout::Default:
+            break;
+    }
+    return "";
+}
+
+BoardLayout layoutOf(std::string_view id) {
+    for (const auto l : {BoardLayout::Tabs, BoardLayout::Stack, BoardLayout::Side, BoardLayout::Middle})
+        if (id == idOf(l)) return l;
+    return BoardLayout::Default;
+}
+
+const char* layoutName(BoardLayout layout) {
+    switch (layout) {
+        case BoardLayout::Stack:
+            return TR("Notation above the analysis");
+        case BoardLayout::Side:
+            return TR("Side by side");
+        case BoardLayout::Middle:
+            return TR("The board in the middle");
+        default:
+            return TR("One tab at a time");
+    }
+}
+
+BoardLayout View::layout() const {
+    if (board_layout != BoardLayout::Default) return board_layout;
+    return holds(PageId::Analysis) ? BoardLayout::Stack : BoardLayout::Tabs;
+}
+
 nlohmann::json toJson(const std::vector<View>& views) {
     auto out = nlohmann::json::array();
     for (const auto& v : views) {
@@ -109,6 +152,10 @@ nlohmann::json toJson(const std::vector<View>& views) {
                        {"colour", v.colour},
                        {"pages", std::move(pages)},
                        {"board", v.study_board ? "study" : "engines"}});
+        // The study Board's layout (#191), once it is chosen or dragged.
+        if (v.board_layout != BoardLayout::Default) out.back()["board_layout"] = std::string(idOf(v.board_layout));
+        if (v.board_split != 0.5f) out.back()["board_split"] = v.board_split;
+        if (v.board_side != 0.0f) out.back()["board_side"] = v.board_side;
     }
     return out;
 }
@@ -129,6 +176,10 @@ std::optional<std::vector<View>> fromJson(const nlohmann::json& json) {
             }
         }
         if (const auto it = j.find("board"); it != j.end() && it->is_string()) v.study_board = *it != "engines";
+        if (const auto it = j.find("board_layout"); it != j.end() && it->is_string())
+            v.board_layout = layoutOf(it->get<std::string>());
+        if (const auto it = j.find("board_split"); it != j.end() && it->is_number()) v.board_split = it->get<float>();
+        if (const auto it = j.find("board_side"); it != j.end() && it->is_number()) v.board_side = it->get<float>();
         tidy(v);
         out.push_back(std::move(v));
         if (static_cast<int>(out.size()) == MAX_VIEWS) break;

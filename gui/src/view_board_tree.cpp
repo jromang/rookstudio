@@ -449,6 +449,7 @@ void App::drawBoardStrip() {
 
     // At the right: the recent games, the game's state, Save; their keys said when there is room.
     const auto status  = changesText(b.changes);
+    const char* layout = TR("Layout");
     const char* recent = TR("Recent");
     const char* save   = TR("Save");
     const auto& style  = ImGui::GetStyle();
@@ -458,8 +459,8 @@ void App::drawBoardStrip() {
     const float gap    = px(10);
     const float keys_w = px(4) + ImGui::CalcTextSize("Ctrl+Tab").x + px(4) +
                          ImGui::CalcTextSize(keyboard::name(keyboard::SAVE).c_str()).x;
-    const float bare =
-        button(recent) + gap + (status.empty() ? 0 : ImGui::CalcTextSize(status.c_str()).x + gap) + button(save);
+    const float bare  = button(layout) + gap + button(recent) + gap +
+                        (status.empty() ? 0 : ImGui::CalcTextSize(status.c_str()).x + gap) + button(save);
     const float right = ImGui::GetContentRegionMax().x;
     float x           = ImGui::GetCursorPosX();
     if (left) {
@@ -470,6 +471,12 @@ void App::drawBoardStrip() {
     const float width    = bare + (show_keys ? keys_w : 0);
     if (left && x + width > right) ImGui::NewLine();
     ImGui::SetCursorPosX(std::max(ImGui::GetCursorPosX(), right - width));
+    // The layout of the page (#191): the four, each with its little picture.
+    if (ImGui::SmallButton(layout)) ImGui::OpenPopup("##layout_popup");
+    ImGui::SetItemTooltip("%s", TR("The notation and the analysis at once, or one tab at a time: kept for the view. "
+                                   "Also in Ctrl+K."));
+    const ImVec2 layout_under(ImGui::GetItemRectMax().x, ImGui::GetItemRectMax().y + px(4));
+    ImGui::SameLine(0, gap);
     if (ImGui::SmallButton(recent)) ImGui::OpenPopup("##recent_popup");
     const ImVec2 under(ImGui::GetItemRectMax().x, ImGui::GetItemRectMax().y + px(4));  // the list's top right
     if (show_keys) {
@@ -496,26 +503,108 @@ void App::drawBoardStrip() {
         ImGui::SameLine(0, px(4));
         ImGui::TextDisabled("%s", keyboard::name(keyboard::SAVE).c_str());
     }
+    if (ImGui::IsPopupOpen("##layout_popup")) ImGui::SetNextWindowPos(layout_under, ImGuiCond_Appearing, ImVec2(1, 0));
+    drawLayoutPopup();
     if (ImGui::IsPopupOpen("##recent_popup")) ImGui::SetNextWindowPos(under, ImGuiCond_Appearing, ImVec2(1, 0));
     drawRecentPopup();
     drawSaveMenu(save_under);
     if (go) openListRow(*go);
 }
 
+void App::drawLayoutPopup() {
+    if (!ImGui::BeginPopup("##layout_popup")) return;
+    using views::BoardLayout;
+    const auto current = view().layout();
+    for (const auto l : {BoardLayout::Tabs, BoardLayout::Stack, BoardLayout::Side, BoardLayout::Middle}) {
+        const ImVec2 at = ImGui::GetCursorScreenPos();
+        const float h   = ImGui::GetTextLineHeight();
+        const float w   = h * 2.0f;
+        ImGui::PushID(static_cast<int>(l));
+        if (ImGui::Selectable(fmt::format("      {}", views::layoutName(l)).c_str(), l == current)) setBoardLayout(l);
+        ImGui::PopID();
+        // Its picture: the board darker, the notation and the other tabs lighter.
+        auto* dl         = ImGui::GetWindowDrawList();
+        const ImU32 dark = IM_COL32(120, 140, 165, 255), mid = IM_COL32(170, 186, 206, 255),
+                    light = IM_COL32(205, 214, 228, 255);
+        const auto box    = [&](float x0, float x1, float y0, float y1, ImU32 c) {
+            dl->AddRectFilled(ImVec2(at.x + w * x0, at.y + h * y0), ImVec2(at.x + w * x1 - 1, at.y + h * y1 - 1), c,
+                              2.0f);
+        };
+        switch (l) {
+            case BoardLayout::Stack:
+                box(0, 0.55f, 0, 1, dark), box(0.6f, 1, 0, 0.5f, mid), box(0.6f, 1, 0.55f, 1, light);
+                break;
+            case BoardLayout::Side:
+                box(0, 0.5f, 0, 1, dark), box(0.55f, 0.77f, 0, 1, mid), box(0.8f, 1, 0, 1, light);
+                break;
+            case BoardLayout::Middle:
+                box(0, 0.22f, 0, 1, mid), box(0.26f, 0.74f, 0, 1, dark), box(0.78f, 1, 0, 1, light);
+                break;
+            default:
+                box(0, 0.55f, 0, 1, dark), box(0.6f, 1, 0, 1, mid);
+                break;
+        }
+    }
+    ImGui::EndPopup();
+}
+
 void App::drawChessColumn() {
+    if (board_layout_narrowed_) {  // the layout chosen needs a wider window (#191)
+        ImGui::PushTextWrapPos();
+        ImGui::TextDisabled("%s", TR("The window is too narrow for the layout chosen: one tab at a time until it is "
+                                     "wider."));
+        ImGui::PopTextWrapPos();
+    }
     drawNewMoveQuestion();  // a move where the game went another way, asked about
     drawBoardStrip();
     drawSentLine();         // sent to a Lichess study: the changes since (#79)
     drawMoveField();        // while a move is typed, whatever the tab
     drawCommentProgress();  // the key moments being commented, whatever the tab
-    drawChessTabs();
+    // The notation and the other tabs as the layout has them (#191): one above the other, side by side, the notation
+    // left of the board (drawn there), or tabs.
+    using views::BoardLayout;
+    const float handle   = px(8);
+    const ImVec2 spacing = ImGui::GetStyle().ItemSpacing;
+    const ImVec2 avail   = ImGui::GetContentRegionAvail();
+    switch (board_layout_shown_) {
+        case BoardLayout::Stack: {
+            const float room = avail.y - handle - 2 * spacing.y;
+            drawBoardMoves(std::floor(room * view().board_split));
+            if (const float d = layoutHandle("##split_stack", ImVec2(avail.x, handle), false); d != 0.0f)
+                setBoardLayoutShare(true, view().board_split + d / std::max(1.0f, room));
+            drawChessTabs(false);
+            break;
+        }
+        case BoardLayout::Side: {
+            const float room = avail.x - handle - 2 * spacing.x;
+            ImGui::BeginChild("##side_notation", ImVec2(std::floor(room * view().board_split), avail.y));
+            drawBoardMoves(ImGui::GetContentRegionAvail().y);
+            ImGui::EndChild();
+            ImGui::SameLine();
+            if (const float d = layoutHandle("##split_side", ImVec2(handle, avail.y), true); d != 0.0f)
+                setBoardLayoutShare(true, view().board_split + d / std::max(1.0f, room));
+            ImGui::SameLine();
+            ImGui::BeginChild("##side_tabs", ImVec2(0, avail.y));
+            drawChessTabs(false);
+            ImGui::EndChild();
+            break;
+        }
+        case BoardLayout::Middle:
+            drawChessTabs(false);
+            break;
+        default:
+            drawChessTabs(true);
+            break;
+    }
 }
 
-void App::drawChessTabs() {
-    // The tabs, in the order of the mockups; Alt+1 to Alt+6.
+void App::drawChessTabs(bool notation) {
+    // The tabs, in the order of the mockups; Alt+1 to Alt+6. Without the notation (shown beside them, #191), the
+    // Analysis tab stands for it.
     const char* names[] = {TR("Notation"),   TR("Analysis"),  TR("Tree"),
                            TR("References"), TR("Questions"), TR("Endgames")};
     constexpr int TABS  = 6;
+    const int first     = notation ? 0 : 1;
     for (int i = 0; i < TABS; ++i) {
         if (!ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + i))) continue;
         board_side_tab_ = i;
@@ -534,8 +623,9 @@ void App::drawChessTabs() {
     };
     // The Endgames tab is dimmed beyond seven pieces (#42): it says so when chosen all the same.
     const bool tables = boardTablesReach();
+    if (board_side_tab_ < first) board_side_tab_ = first;
     if (ImGui::BeginTabBar("##chess_column")) {
-        for (int i = 0; i < TABS; ++i) {
+        for (int i = first; i < TABS; ++i) {
             const auto label = fmt::format("{}###chess_tab{}", names[i], i);
             const bool dim   = locked(i) || (i == 5 && !tables);
             if (dim) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));

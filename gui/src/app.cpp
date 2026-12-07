@@ -218,6 +218,7 @@ App::~App() {
     saveRecentGames();     // the board's game and the recent ones, for the next session
     saveLichessToken();  // a token still being typed when the program quits
     if (appearance_save_due_) storage_.setAppearance(appearance::current());
+    if (views_save_due_) saveViews();
     for (const auto& [file, logo] : logo_textures_) {
         render::destroyTexture(logo.large);
         render::destroyTexture(logo.small);
@@ -331,6 +332,10 @@ void App::frame() {
     if (appearance_save_due_ && std::chrono::steady_clock::now() >= *appearance_save_due_) {
         appearance_save_due_.reset();
         storage_.setAppearance(appearance::current());
+    }
+    if (views_save_due_ && std::chrono::steady_clock::now() >= *views_save_due_) {
+        views_save_due_.reset();
+        saveViews();
     }
     pollRun();
     pollProbe();

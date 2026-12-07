@@ -70,3 +70,39 @@ TEST_CASE("views: kept in settings.json and read back, made sound") {
     CHECK_FALSE(fromJson(nlohmann::json::object()));
     CHECK_FALSE(fromJson(nlohmann::json::array()));
 }
+
+TEST_CASE("views: the study Board's layout and its shares, kept per view (#191)") {
+    auto views = proposed();
+    // By default: one tab at a time, the notation above the analysis in a view with the Analysis page.
+    CHECK(views[1].layout() == BoardLayout::Tabs);
+    CHECK(analysisView().layout() == BoardLayout::Stack);
+    // Nothing is written for a view that kept its defaults: a profile of before reads as it was.
+    auto json = toJson(views);
+    CHECK_FALSE(json[1].contains("board_layout"));
+    CHECK_FALSE(json[1].contains("board_split"));
+
+    views[1].board_layout = BoardLayout::Middle;
+    views[1].board_split  = 0.3f;
+    views[1].board_side   = 0.45f;
+    views[2].board_layout = BoardLayout::Side;
+    json                  = toJson(views);
+    CHECK(json[1]["board_layout"] == "middle");
+    const auto back = fromJson(json);
+    REQUIRE(back);
+    CHECK(*back == views);
+    CHECK((*back)[0].layout() == BoardLayout::Tabs);
+
+    // Shares beyond what leaves each panel room, or of another kind, made sound; an unknown layout is the default.
+    json[1]["board_split"]  = 2.0;
+    json[1]["board_side"]   = -1;
+    json[2]["board_layout"] = "sideways";
+    json[2]["board_split"]  = "half";
+    const auto sound        = fromJson(json);
+    REQUIRE(sound);
+    CHECK((*sound)[1].board_split == doctest::Approx(0.85f));
+    CHECK((*sound)[1].board_side == 0.0f);
+    CHECK((*sound)[2].board_layout == BoardLayout::Default);
+    CHECK((*sound)[2].board_split == 0.5f);
+    for (const auto l : {BoardLayout::Tabs, BoardLayout::Stack, BoardLayout::Side, BoardLayout::Middle})
+        CHECK(layoutOf(idOf(l)) == l);
+}

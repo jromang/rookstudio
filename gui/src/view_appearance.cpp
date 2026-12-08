@@ -196,10 +196,87 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
     return changed;
 }
 
+bool App::drawMicrophoneSetting(appearance::Settings& s, float label) {
+    bool changed     = false;
+    mic_meter_drawn_ = ImGui::GetFrameCount();  // the test stops once the page is left
+    ImGui::Spacing();
+    ui::label(TR("Microphone"), label);
+    ImGui::BeginGroup();
+    if (!mic_listed_) {
+        mic_list_   = lesson::microphones();
+        mic_listed_ = true;
+    }
+    const std::string current = s.microphone.empty() ? std::string(TR("The system's default")) : s.microphone;
+    ImGui::SetNextItemWidth(px(280));
+    if (ImGui::BeginCombo("##microphone", current.c_str())) {
+        if (ImGui::Selectable(TR("The system's default"), s.microphone.empty())) {
+            s.microphone.clear();
+            changed = true;
+        }
+        for (const auto& m : mic_list_)
+            if (ImGui::Selectable(m.c_str(), s.microphone == m)) {
+                s.microphone = m;
+                changed      = true;
+            }
+        if (!s.microphone.empty() && std::find(mic_list_.begin(), mic_list_.end(), s.microphone) == mic_list_.end()) {
+            ImGui::BeginDisabled();
+            ImGui::Selectable(trf("{} (not connected)", s.microphone).c_str(), true);
+            ImGui::EndDisabled();
+        }
+        ImGui::EndCombo();
+    }
+    if (ImGui::IsItemHovered()) {
+        ImGui::BeginTooltip();
+        ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28);
+        ImGui::TextUnformatted(
+            TR("The microphone a lesson recorded on the Board listens to (Ctrl+R there). Its voice "
+               "stays on this computer, in the game's media folder. Other programs call this the "
+               "recording device, for a voice-over or an audio commentary."));
+        ImGui::PopTextWrapPos();
+        ImGui::EndTooltip();
+    }
+    ImGui::SameLine();
+    if (ImGui::SmallButton("↻##microphones")) mic_listed_ = false;
+    ImGui::SetItemTooltip("%s", TR("The microphones looked for again, one just connected among them"));
+    ImGui::SameLine();
+    if (ImGui::Button(mic_meter_.on() ? TR("Stop the test") : TR("Test the microphone"))) {
+        mic_error_.clear();
+        if (mic_meter_.on())
+            mic_meter_.stop();
+        else if (!mic_meter_.start(s.microphone, mic_error_))
+            mic_meter_.stop();
+    }
+    ImGui::SetItemTooltip("%s", TR("Its level shown while you speak; nothing is recorded. The test stops when you "
+                                   "leave this page."));
+    if (changed && mic_meter_.on() && !mic_meter_.start(s.microphone, mic_error_)) mic_meter_.stop();
+    if (mic_meter_.on()) {
+        const float level = mic_meter_.level();
+        ImGui::PushStyleColor(ImGuiCol_PlotHistogram, IM_COL32(46, 125, 79, 255));
+        ImGui::ProgressBar(level, ImVec2(px(280), px(10)), "");
+        ImGui::PopStyleColor();
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("Speak: the bar follows your voice"));
+    }
+    if (!mic_error_.empty()) {
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + px(520));
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", mic_error_.c_str());
+        ImGui::PopTextWrapPos();
+    } else if (mic_list_.empty()) {
+        ImGui::TextDisabled("%s", TR("No microphone was found: connect one, then ↻."));
+    }
+    ImGui::EndGroup();
+    return changed;
+}
+
 bool App::drawSoundTable(appearance::Settings& s, float label) {
     using appearance::SoundKind;
     using appearance::SoundPlace;
     bool changed = false;
+    // Asked from a lesson's card (#186): this section brought into sight.
+    if (scroll_to_sounds_) {
+        ImGui::SetScrollHereY(0.15f);
+        scroll_to_sounds_ = false;
+    }
     ImGui::Spacing();
     ui::label(TR("Sounds"), label);
     ImGui::BeginGroup();
@@ -259,6 +336,7 @@ bool App::drawSoundTable(appearance::Settings& s, float label) {
                                        "to look up in time. Never during a game."));
     }
     ImGui::EndGroup();
+    changed |= drawMicrophoneSetting(s, label);  // a lesson's voice (#186)
     return changed;
 }
 

@@ -32,6 +32,7 @@ struct HtmlOptions {
     bool assistant  = false;  // the assistant's comments, marked
     bool evals      = false;  // the evaluations beside the moves, and their curve
     bool clocks     = false;
+    bool pictures   = false;  // the comments' pictures (#186), relative to the page: a page in a folder with them
 };
 
 // A game as the page shows it: its tree, and its headers as the table of names writes the players.
@@ -65,14 +66,35 @@ struct HtmlVideo {
     std::vector<std::pair<int, double>> marks;
 };
 
+// A lesson recorded on the board on its page (#186): its voice beside the page, its chapters (as listed, seconds), and
+// its steps as the page's board takes them: each a time, a node of the game (-1 the start) and its arrows and squares
+// (an index in `marks`, as the page's data writes a move's); the nodes marked "▶ 6:40" (`shown`, sparse: each
+// chapter's first move, the moves it stays on), every node it shows a click away.
+struct HtmlLesson {
+    std::string voice;  // relative to the page
+    std::vector<std::pair<std::string, double>> chapters;
+    std::vector<int> shown;
+    struct Step {
+        double time = 0;
+        int node    = -1;
+        int marks   = 0;
+    };
+    std::vector<Step> steps;
+    std::vector<std::string> marks;  // "{q:[...],r:[...]}"
+};
+
 // The page of `games` (one or several, chosen in a list at its top); with `video`, one game and its video above its
 // moves, synced by the page's script as on the Board: the board follows the marks passed while it plays, a click on a
-// marked move (or on its "▶ 6:40") goes to its time.
+// marked move (or on its "▶ 6:40") goes to its time. With `lesson`, its voice and chapters above the moves: the board
+// follows its steps (positions, arrows and squares), a click on a move goes to the first moment it was shown, a
+// chapter is a click away; Space plays and pauses, Shift+← and Shift+→ ten seconds.
 [[nodiscard]] std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& options,
-                                    const HtmlLook& look, const std::string& title, const HtmlVideo* video = nullptr);
-// A game with a video attached (#186): a folder `folder` (made when missing) with index.html, the game's media folder's
-// files (`media`), and its video copied in when it was linked. The error, empty when written; `unwritten` set to what
-// could not be written.
+                                    const HtmlLook& look, const std::string& title, const HtmlVideo* video = nullptr,
+                                    const HtmlLesson* lesson = nullptr);
+// A game with a video attached, a lesson recorded or pictures in its comments (#186): a folder `folder` (made when
+// missing) with index.html, the game's media folder's files (`media`: the lesson's voice, the pictures; a recording
+// under way left out), and its video copied in when it was linked. The error, empty when written; `unwritten` set to
+// what could not be written.
 [[nodiscard]] std::string writeMediaPage(const std::filesystem::path& folder, const HtmlGame& game,
                                          const std::filesystem::path& media, const HtmlOptions& options,
                                          const HtmlLook& look, const std::string& title,

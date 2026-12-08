@@ -675,7 +675,7 @@
             "name": "FFmpeg",
             "version": "9.1",
             "description":
-                "Decoding of the videos attached to games: libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil reduced to the MP4/MOV, MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio filters and the file protocol; built from its release sources by cmake/ffmpeg.cmake, static, without --enable-gpl or --enable-nonfree: LGPL 2.1 or later.",
+                "Decoding of the videos attached to games: libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil reduced to the MP4/MOV, MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio filters and the file protocol, and the libopus encoder and Ogg muxer that write a lesson's voice; built from its release sources by cmake/ffmpeg.cmake, static, without --enable-gpl or --enable-nonfree: LGPL 2.1 or later.",
             "purl": "pkg:github/FFmpeg/FFmpeg@n9.1",
             "licenses": [
                 {
@@ -746,6 +746,44 @@
                 {
                     "name": "fastchess-gui:commit",
                     "value": "6c7bee685677fd997a431302be4fea8ea4017606"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "fetchcontent:opus",
+            "name": "libopus",
+            "version": "1.6.1",
+            "description":
+                "The voice of a lesson recorded on the board, encoded in Opus through FFmpeg's libopus encoder; built from its release sources by its CMake (cmake/ffmpeg.cmake), static.",
+            "purl": "pkg:generic/opus@1.6.1?vcs_url=https://gitlab.xiph.org/xiph/opus.git",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "BSD-3-Clause"
+                    }
+                }
+            ],
+            "hashes": [
+                {
+                    "alg": "SHA-256",
+                    "content": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://gitlab.xiph.org/xiph/opus.git"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "fastchess-gui:pin",
+                    "value": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz"
                 }
             ]
         },

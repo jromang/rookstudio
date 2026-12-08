@@ -121,6 +121,7 @@ struct Settings {
     int volume  = 70;                 // percent
     SoundTable sound_table;           // which sound where (#193)
     bool eval_swing_sound = false;    // the study Board's analysis swinging by a pawn or more, or finding a mate
+    std::string microphone;           // a lesson's voice (#186): a recording device by name, empty for the default
     bool figurines = true;               // the pieces of the set in the notation, instead of letters
     // The letters of the notation without figurines (#192): those of the interface's language (empty), or of another
     // language, by its id ("en", "de"...): a book read in another language.

@@ -468,6 +468,8 @@ inline constexpr int PENDING_IDS = (1 << 30) + (1 << 29) + (1 << 28);
 inline constexpr int FOLD_IDS = PENDING_IDS + (1 << 27) + (1 << 26) + (1 << 25);
 // The ids of the video's marks before their moves (#186), by their index; past the fold marks.
 inline constexpr int VIDEO_MARK_IDS = FOLD_IDS + (1 << 24);
+// The ids of the comments' pictures (#186), by their number in the notation; past the video's marks.
+inline constexpr int PICTURE_IDS = VIDEO_MARK_IDS + (1 << 23);
 
 // The board's game before a change, which Ctrl+Z brings back.
 [[nodiscard]] BoardPage::Snapshot boardSnapshot(const BoardPage& b);

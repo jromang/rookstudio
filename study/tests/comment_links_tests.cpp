@@ -1,5 +1,5 @@
 // Links in comments (#185): a quoted game's command written and read back, taken out of a typed comment; web
-// addresses in angle brackets found, with their host.
+// addresses in angle brackets found, with their host; a picture's command (#186), through PGN too.
 
 #include <doctest/doctest.hpp>
 
@@ -7,6 +7,8 @@
 #include <vector>
 
 #include <study/comment_links.hpp>
+#include <study/pgn_reader.hpp>
+#include <study/pgn_writer.hpp>
 
 using namespace fcg::study;
 
@@ -48,4 +50,32 @@ TEST_CASE("comment links: web addresses in angle brackets, the others left as wo
     CHECK(links[1].url == "http://www.example.org/a?b");
     CHECK(linkHost(links[0].url) == "rookstudio.eu");
     CHECK(linkHost(links[1].url) == "example.org");
+}
+
+TEST_CASE("comment links: a picture's command written, read back, taken out of a comment, and through PGN") {
+    const CommentPicture p{"pictures/round3.jpg", "Martin thinks of \"f5\""};
+    const auto command = pictureCommand(p);
+    CHECK(command == R"([%rs picture "pictures/round3.jpg" "Martin thinks of \"f5\""])");
+    CHECK(readPicture(command) == p);
+    CHECK(readPicture(R"([%rs picture "pictures/a.png"])") == CommentPicture{"pictures/a.png", ""});
+    CHECK_FALSE(readPicture("[%rs critical]"));
+    CHECK_FALSE(readPicture(R"([%rs picture "../outside.jpg" ""])"));  // never outside the media folder
+    CHECK_FALSE(readPicture(R"([%rs picture "/etc/x.png" ""])"));
+    std::vector<std::string> commands;
+    CHECK(takePictures("The club's photo: " + command, commands) == "The club's photo:");
+    REQUIRE(commands.size() == 1);
+    CHECK(picturesOf(commands) == std::vector<CommentPicture>{p});
+
+    // Through PGN: written beside the comment, read back to the same tree, written again unchanged.
+    const std::string pgn = "[Event \"Club\"]\n\n1. e4 e6 2. d4 {The club's photo: " + command + "} d5 *\n";
+    const auto read       = readPgnGame(pgn);
+    REQUIRE(read.tree);
+    const auto& notes = read.tree->main.moves[2].notes;
+    CHECK(notes.after == "The club's photo:");
+    CHECK(picturesOf(notes.commands) == std::vector<CommentPicture>{p});
+    const auto written = writePgnGame(*read.tree);
+    const auto again   = readPgnGame(written);
+    REQUIRE(again.tree);
+    CHECK(again.tree->main.moves[2].notes == notes);
+    CHECK(writePgnGame(*again.tree) == written);
 }

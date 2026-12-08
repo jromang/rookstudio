@@ -8,6 +8,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/comment_langs.hpp>
+#include <study/comment_links.hpp>
 #include <study/game_tree.hpp>
 #include <study/nags.hpp>
 
@@ -82,6 +83,7 @@ struct Movetext {
     int start_number       = 1;
     bool follow_variations = true;
     std::string reader     = "en";  // the language a comment in several is read in (#190)
+    std::filesystem::path media;    // the game's media folder: its comments' pictures (#186)
 
     Movetext(const GameTree& t, bool c960) : tree(t), chess960(c960) {
         for (std::size_t v = 0; v < tree.variations.size(); ++v)
@@ -179,6 +181,19 @@ struct Movetext {
                 comment(m.notes.assistant, m.notes.assistant_langs, ASSISTANT_COLOUR, FontId::Italic, "as");
                 need_number = true;
             }
+            // The pictures of its comments (#186), under them.
+            if (!media.empty())
+                for (const auto& p : study::picturesOf(m.notes.commands))
+                    if (auto picture =
+                            readPicture(media / std::filesystem::path(std::u8string(p.file.begin(), p.file.end())))) {
+                        flush();
+                        Block b;
+                        b.kind    = Block::Kind::Picture;
+                        b.picture = std::move(picture);
+                        b.caption = p.caption;
+                        out->push_back(std::move(b));
+                        need_number = true;
+                    }
             if (follow_variations)
                 if (const auto v = leaving.find({which, ply}); v != leaving.end()) {
                     for (const int var : v->second) {
@@ -234,6 +249,7 @@ Document gameDocument(const PrintGame& game, const GamePrintOptions& options, co
     m.diagram_size = d.columns == 2 ? 150.0f : 200.0f;
     m.out          = &d.blocks;
     m.reader       = look.lang;
+    m.media        = game.media;
     m.comment(game.tree.main.pre_comment, game.tree.main.pre_langs, COMMENT_COLOUR, FontId::Regular, "");
     m.line(-1, 0);
     m.add(resultText(game.tree.main.result), TEXT_COLOUR, FontId::SemiBold);

@@ -20,8 +20,9 @@
 
 namespace fcg::keys {
 
-// Where a command acts: its key may serve again elsewhere.
-enum class Scope { Everywhere, Board, GameList };
+// Where a command acts: its key may serve again elsewhere. A lesson being recorded on the Board (#186) has keys of its
+// own, which take the place of the Board's while it records.
+enum class Scope { Everywhere, Board, GameList, Lesson };
 
 struct Command {
     const char* id;     // as keys.json keeps it

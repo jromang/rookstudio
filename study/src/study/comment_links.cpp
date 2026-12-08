@@ -70,10 +70,13 @@ std::optional<GameLink> readGameLink(std::string_view command) {
     return l;
 }
 
-std::string takeGameLinks(std::string_view text, std::vector<std::string>& links) {
+namespace {
+
+// The commands that begin with `head` taken out of a text.
+std::string takeCommands(std::string_view text, std::string_view head, std::vector<std::string>& links) {
     std::string out;
     for (std::size_t at = 0;;) {
-        const auto start = text.find("[%rs game ", at);
+        const auto start = text.find(head, at);
         if (start == std::string_view::npos) {
             out += text.substr(at);
             break;
@@ -107,6 +110,41 @@ std::string takeGameLinks(std::string_view text, std::vector<std::string>& links
     while (!tidy.empty() && tidy.back() == ' ') tidy.pop_back();
     while (!tidy.empty() && tidy.front() == ' ') tidy.erase(0, 1);
     return tidy;
+}
+
+}  // namespace
+
+std::string takeGameLinks(std::string_view text, std::vector<std::string>& links) {
+    return takeCommands(text, "[%rs game ", links);
+}
+
+std::string pictureCommand(const CommentPicture& p) {
+    return "[%rs picture " + quoted(p.file) + " " + quoted(p.caption) + "]";
+}
+
+std::optional<CommentPicture> readPicture(std::string_view command) {
+    constexpr std::string_view head = "[%rs picture ";
+    if (command.substr(0, head.size()) != head || command.back() != ']') return std::nullopt;
+    auto rest          = command.substr(head.size(), command.size() - head.size() - 1);
+    const auto file    = field(rest);
+    const auto caption = field(rest);
+    if (!file || file->empty()) return std::nullopt;
+    // In the folder: neither absolute nor going up.
+    if (file->front() == '/' || file->front() == '\\' || file->find("..") != std::string::npos ||
+        file->find(':') != std::string::npos)
+        return std::nullopt;
+    return CommentPicture{*file, caption.value_or(std::string())};
+}
+
+std::string takePictures(std::string_view text, std::vector<std::string>& commands) {
+    return takeCommands(text, "[%rs picture ", commands);
+}
+
+std::vector<CommentPicture> picturesOf(const std::vector<std::string>& commands) {
+    std::vector<CommentPicture> out;
+    for (const auto& c : commands)
+        if (auto p = readPicture(c)) out.push_back(std::move(*p));
+    return out;
 }
 
 std::vector<WebLink> webLinks(std::string_view text) {

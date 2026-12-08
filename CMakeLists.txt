@@ -580,9 +580,12 @@ if(FCG_BUILD_GUI)
     # Direct3D 11 on Windows, the one a remote desktop session has. The audio plays the move sounds, started only when
     # they are on; its Linux backends (PipeWire, PulseAudio, ALSA) are loaded when used, found when their headers are.
     foreach(sdl_off SDL_GPU SDL_CAMERA SDL_HAPTIC SDL_SENSOR SDL_POWER SDL_VULKAN SDL_HIDAPI SDL_RENDER_D3D
-                    SDL_RENDER_D3D12 SDL_RENDER_METAL SDL_DISKAUDIO SDL_DUMMYAUDIO)
+                    SDL_RENDER_D3D12 SDL_RENDER_METAL SDL_DUMMYAUDIO)
         set(${sdl_off} OFF CACHE BOOL "" FORCE)
     endforeach()
+    # SDL's disk audio driver, a few kilobytes, used only when SDL_AUDIO_DRIVER=disk asks for it: a lesson's recording
+    # checked with a file in place of a microphone (#186), never this machine's own.
+    set(SDL_DISKAUDIO ON CACHE BOOL "" FORCE)
     set(SDL_RENDER ON CACHE BOOL "" FORCE)
     set(SDL_AUDIO ON CACHE BOOL "" FORCE)
 
@@ -706,10 +709,11 @@ if(FCG_BUILD_GUI)
     set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(tinygettext)
 
-    # A video made elsewhere, attached to a game and played beside the board (#186): FFmpeg 9.1 reduced to decoding
-    # (LGPL-2.1-or-later, never its GPL or non-free parts) and dav1d 1.5.5 for AV1 (BSD-2-Clause), static, built from
-    # their release sources by cmake/ffmpeg.cmake (their own configure and meson; nasm for the x86 assembly, meson and
-    # pkg-config for dav1d). Off, the player says the build has no decoder.
+    # A video made elsewhere, attached to a game and played beside the board (#186): FFmpeg 9.1 reduced to decoding,
+    # and to writing a lesson's voice in Ogg Opus (LGPL-2.1-or-later, never its GPL or non-free parts), dav1d 1.5.5 for
+    # AV1 (BSD-2-Clause) and libopus 1.6.1 (BSD-3-Clause), static, built from their release sources by
+    # cmake/ffmpeg.cmake (their own configure, meson and CMake; nasm for the x86 assembly, meson and pkg-config for
+    # dav1d, pkg-config for libopus). Off, the player says the build has no decoder, and a lesson cannot be recorded.
     option(FCG_VIDEO "Decode the videos attached to games (a minimal FFmpeg and dav1d, built from their sources)" ON)
     if(FCG_VIDEO)
         FetchContent_Declare(ffmpeg
@@ -720,7 +724,13 @@ if(FCG_BUILD_GUI)
             URL https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz
             URL_HASH SHA256=76ad07ab121d68407b64a6f50f540c90ca0b066d178bdc9adbea14acf4ce25a9
             SOURCE_SUBDIR fcg-no-cmake)
-        FetchContent_MakeAvailable(ffmpeg dav1d)
+        # The voice of a lesson recorded on the board, encoded in Opus through FFmpeg's libopus encoder (#186): libopus
+        # 1.6.1 (BSD-3-Clause), static, built by its own CMake (cmake/ffmpeg.cmake).
+        FetchContent_Declare(opus
+            URL https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+            URL_HASH SHA256=6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+            SOURCE_SUBDIR fcg-no-cmake)
+        FetchContent_MakeAvailable(ffmpeg dav1d opus)
         include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ffmpeg.cmake)
     endif()
 

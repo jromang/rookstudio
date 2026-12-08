@@ -1,16 +1,22 @@
 # The videos attached to games (#186): FFmpeg reduced to decoding, and dav1d for AV1, built from their release sources
-# (fetched in CMakeLists.txt: ffmpeg_SOURCE_DIR, dav1d_SOURCE_DIR) into prefixes of the build tree, static, LGPL only.
-# FFmpeg by its own configure and make, dav1d by meson, each a step of this build (ExternalProject) whose jobs follow
-# the build's (cmake/run_jobs.cmake), their output in log files shown when they fail. They are imported as static
-# libraries (fcg::avformat, ...); fcg_ffmpeg links them in their order, with the system's libraries they need.
+# (fetched in CMakeLists.txt: ffmpeg_SOURCE_DIR, dav1d_SOURCE_DIR, opus_SOURCE_DIR) into prefixes of the build tree,
+# static, LGPL only. FFmpeg by its own configure and make, dav1d by meson, libopus by its CMake, each a step of this
+# build (ExternalProject) whose jobs follow the build's (cmake/run_jobs.cmake), their output in log files shown when
+# they fail. They are imported as static libraries (fcg::avformat, ...); fcg_ffmpeg links them in their order, with the
+# system's libraries they need.
 #
 # What it decodes, decided on 8 December (PLAN.md, M24 point 16): MP4/MOV, MKV/WebM, Ogg, MP3 and WAV files from the
 # disk only (no network, no other protocol); H.264, HEVC, VP8, VP9 and AV1 (dav1d) pictures, AAC, MP3, Opus, Vorbis,
 # FLAC and PCM sound; swscale for RGBA pictures, swresample and four audio filters (atempo for 1.5x at the voice's
 # pitch). Neither --enable-gpl nor --enable-nonfree: LGPL-2.1-or-later.
 #
+# A lesson recorded on the board (#186, part 2): its voice encoded by libopus (FFmpeg's libopus encoder, about 24 kbit/s
+# for a voice) and written as it comes by FFmpeg's Ogg muxer, a page every second: Ogg Opus, which every current
+# browser plays (Safari since 18.4), and whose pages read back up to the last one written when a recording is cut short.
+#
 # - x86 assembly needs nasm: without it, slower C code (said at configure time). Arm's needs only the compiler.
 # - AV1 needs meson and ninja for dav1d, and pkg-config for FFmpeg to find it: without them, no AV1 (said too).
+# - The lessons' voice needs pkg-config for FFmpeg to find libopus: without it, no recording (said too).
 # - Cross-built for Windows: mingw's prefix taken from the compiler's name, a meson cross file written for dav1d.
 # - macOS with several architectures (CMAKE_OSX_ARCHITECTURES "arm64;x86_64"): one build of each per architecture,
 #   joined by lipo.
@@ -34,6 +40,19 @@ set(FCG_DAV1D ON)
 if(NOT FCG_MESON OR NOT FCG_MESON_NINJA OR NOT FCG_PKG_CONFIG)
     set(FCG_DAV1D OFF)
     message(WARNING "FCG_VIDEO: meson, ninja or pkg-config is missing: built without dav1d, AV1 videos will not play")
+endif()
+set(FCG_OPUS ON)
+if(NOT FCG_PKG_CONFIG)
+    set(FCG_OPUS OFF)
+    message(WARNING "FCG_VIDEO: pkg-config is missing: built without libopus, lessons cannot be recorded")
+endif()
+# libopus's CMake: with ninja when there is one (dav1d's), else with make.
+if(FCG_MESON_NINJA)
+    set(FCG_OPUS_GENERATOR Ninja)
+    set(FCG_OPUS_TOOL ${FCG_MESON_NINJA})
+else()
+    set(FCG_OPUS_GENERATOR "Unix Makefiles")
+    set(FCG_OPUS_TOOL ${FCG_MAKE_PROGRAM})
 endif()
 
 # The architectures built: the target's own, or each of a universal macOS build.
@@ -117,6 +136,50 @@ function(fcg_ffmpeg_build suffix arch)
         set(cross --enable-cross-compile --target-os=darwin --arch=${ffarch})
     endif()
 
+    # libopus, by its CMake, with the same compiler and flags; cross-built for Windows by naming the system and mingw's
+    # tools, for another macOS architecture by naming it.
+    set(opus_step "")
+    if(FCG_OPUS)
+        list(JOIN cflags " " opus_cflags)
+        set(opus_args -G ${FCG_OPUS_GENERATOR} -DCMAKE_MAKE_PROGRAM=${FCG_OPUS_TOOL} -DCMAKE_BUILD_TYPE=Release
+                      -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR> -DCMAKE_INSTALL_LIBDIR=lib
+                      -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF
+                      -DOPUS_BUILD_SHARED_LIBRARY=OFF -DOPUS_BUILD_TESTING=OFF -DOPUS_BUILD_PROGRAMS=OFF
+                      -DOPUS_INSTALL_PKG_CONFIG_MODULE=ON -DOPUS_INSTALL_CMAKE_CONFIG_MODULE=OFF -DOPUS_DRED=OFF
+                      -DOPUS_DEEP_PLC=OFF -DOPUS_OSCE=OFF -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                      "-DCMAKE_C_FLAGS=${opus_cflags}")
+        if(CMAKE_C_COMPILER_LAUNCHER AND FCG_CCACHE_PROGRAM)
+            list(APPEND opus_args -DCMAKE_C_COMPILER_LAUNCHER=${FCG_CCACHE_PROGRAM})
+        endif()
+        if(mingw_prefix)
+            list(APPEND opus_args -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=x86_64 -DCMAKE_AR=${CMAKE_AR}
+                                  -DCMAKE_RANLIB=${CMAKE_RANLIB} -DCMAKE_RC_COMPILER=${CMAKE_RC_COMPILER})
+        elseif(APPLE)
+            list(APPEND opus_args -DCMAKE_OSX_DEPLOYMENT_TARGET=${CMAKE_OSX_DEPLOYMENT_TARGET})
+            if(arch)
+                # One architecture of a universal build, named as a cross build: libopus picks its x86 or Arm
+                # intrinsics by the processor, which would otherwise be the machine's.
+                list(APPEND opus_args -DCMAKE_OSX_ARCHITECTURES=${arch} -DCMAKE_SYSTEM_NAME=Darwin
+                                      -DCMAKE_SYSTEM_PROCESSOR=${arch})
+            elseif(CMAKE_OSX_ARCHITECTURES)
+                list(APPEND opus_args -DCMAKE_OSX_ARCHITECTURES=${CMAKE_OSX_ARCHITECTURES})
+            endif()
+        endif()
+        ExternalProject_Add(fcg_opus_build${suffix}
+            SOURCE_DIR ${opus_SOURCE_DIR}
+            BINARY_DIR ${CMAKE_BINARY_DIR}/opus-build${suffix}
+            INSTALL_DIR ${prefix}
+            DOWNLOAD_COMMAND ""
+            CONFIGURE_COMMAND ${FCG_FFMPEG_ENV} ${CMAKE_COMMAND} -S <SOURCE_DIR> -B <BINARY_DIR> ${opus_args}
+            BUILD_COMMAND ${FCG_FFMPEG_ENV} ${CMAKE_COMMAND} -DTOOL=${FCG_OPUS_TOOL} -DDIR=<BINARY_DIR>
+                          -P ${CMAKE_SOURCE_DIR}/cmake/run_jobs.cmake
+            INSTALL_COMMAND ${CMAKE_COMMAND} --install <BINARY_DIR>
+            BUILD_BYPRODUCTS ${prefix}/lib/libopus.a
+            LOG_CONFIGURE TRUE LOG_BUILD TRUE LOG_INSTALL TRUE LOG_OUTPUT_ON_FAILURE TRUE
+            USES_TERMINAL_BUILD FALSE)
+        set(opus_step fcg_opus_build${suffix})
+    endif()
+
     set(dav1d_step "")
     if(FCG_DAV1D)
         # A meson machine file: the compiler (through ccache), the flags, and for a cross build the target.
@@ -181,9 +244,17 @@ function(fcg_ffmpeg_build suffix arch)
 
     set(decoders h264,hevc,vp8,vp9,aac,mp3,opus,vorbis,flac,pcm_s16le)
     set(dav1d_args "")
+    if(FCG_DAV1D OR FCG_OPUS)
+        set(dav1d_args --pkg-config=${FCG_PKG_CONFIG} --pkg-config-flags=--static)
+    endif()
     if(FCG_DAV1D)
         string(APPEND decoders ",libdav1d")
-        set(dav1d_args --enable-libdav1d --pkg-config=${FCG_PKG_CONFIG} --pkg-config-flags=--static)
+        list(APPEND dav1d_args --enable-libdav1d)
+    endif()
+    # The lessons' voice: libopus's encoder, and the Ogg muxer that writes it.
+    set(encoder_args "")
+    if(FCG_OPUS)
+        set(encoder_args --enable-libopus --enable-encoder=libopus --enable-muxer=ogg)
     endif()
     set(asm_args "")
     if(NOT asm)
@@ -203,7 +274,7 @@ function(fcg_ffmpeg_build suffix arch)
         BINARY_DIR ${CMAKE_BINARY_DIR}/ffmpeg-build${suffix}
         INSTALL_DIR ${prefix}
         DOWNLOAD_COMMAND ""
-        DEPENDS ${dav1d_step}
+        DEPENDS ${dav1d_step} ${opus_step}
         # pkg-config sees dav1d's prefix only: nothing of the system's (nor of the host's, cross-built).
         CONFIGURE_COMMAND ${FCG_FFMPEG_ENV} PKG_CONFIG_LIBDIR=<INSTALL_DIR>/lib/pkgconfig PKG_CONFIG_PATH=
                           <SOURCE_DIR>/configure --prefix=<INSTALL_DIR> "--cc=${cc_text}" ${cross}
@@ -214,7 +285,7 @@ function(fcg_ffmpeg_build suffix arch)
                           --enable-avfilter --enable-filter=atempo,aresample,aformat,abuffer,abuffersink
                           --enable-protocol=file --enable-demuxer=mov,matroska,ogg,mp3,wav
                           --enable-parser=h264,hevc,vp8,vp9,av1,aac,mpegaudio,opus,vorbis,flac
-                          --enable-decoder=${decoders} ${dav1d_args}
+                          --enable-decoder=${decoders} ${dav1d_args} ${encoder_args}
                           --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,vp9_superframe_split,av1_frame_split
         BUILD_COMMAND ${FCG_FFMPEG_ENV} ${CMAKE_COMMAND} -DTOOL=${FCG_MAKE_PROGRAM} -DDIR=<BINARY_DIR>
                       -P ${CMAKE_SOURCE_DIR}/cmake/run_jobs.cmake
@@ -229,10 +300,13 @@ set(FCG_FFMPEG_ALL_LIBS ${FCG_FFMPEG_LIBS})
 if(FCG_DAV1D)
     list(APPEND FCG_FFMPEG_ALL_LIBS dav1d)
 endif()
+if(FCG_OPUS)
+    list(APPEND FCG_FFMPEG_ALL_LIBS opus)
+endif()
 
 if(FCG_FFMPEG_ARCHS)
     # A build per architecture, then each library joined by lipo into ${CMAKE_BINARY_DIR}/ffmpeg, with the first
-    # build's headers (FFmpeg's and dav1d's say nothing of the architecture: little-endian both).
+    # build's headers (FFmpeg's, dav1d's and libopus's say nothing of the architecture: little-endian both).
     set(steps "")
     set(joined "")
     set(commands "")
@@ -255,7 +329,7 @@ if(FCG_FFMPEG_ARCHS)
                                ${FCG_FFMPEG_PREFIX}/include
                        ${commands}
                        DEPENDS ${steps}
-                       COMMENT "FFmpeg and dav1d joined for ${CMAKE_OSX_ARCHITECTURES}"
+                       COMMENT "FFmpeg, dav1d and libopus joined for ${CMAKE_OSX_ARCHITECTURES}"
                        VERBATIM)
     add_custom_target(fcg_ffmpeg_libraries DEPENDS ${joined})
 else()
@@ -286,6 +360,10 @@ endif()
 target_compile_definitions(fcg_ffmpeg INTERFACE FCG_VIDEO=1)
 if(FCG_DAV1D)
     target_compile_definitions(fcg_ffmpeg INTERFACE FCG_VIDEO_AV1=1)
+endif()
+if(FCG_OPUS)
+    # A lesson's voice recorded (lesson_recorder.cpp).
+    target_compile_definitions(fcg_ffmpeg INTERFACE FCG_LESSON_RECORD=1)
 endif()
 
 fcg_ffmpeg_x86("" target_x86)

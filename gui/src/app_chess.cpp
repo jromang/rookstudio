@@ -969,6 +969,7 @@ void App::pollChess() {
     pollOpeningReport();       // an opening report: its sections, evaluations, summary, Lichess's answers (#91)
     pollExport();              // the Export sheet: a file written in the background, its weight estimated (#93)
     pollVideo();               // the Board game's video: its media folder followed, the board following it (#186)
+    pollLesson();              // a lesson recorded: the board's changes as its steps (#186)
     pollEvalsReading();        // Lichess's evaluations database read for a book (#53)
     pollOfflineEvals();        // Lichess's evaluations kept offline: a preparation's runs, its end (#58)
     pollToLichess();           // a game shared, a position played out, a game bookmarked on Lichess (#54)

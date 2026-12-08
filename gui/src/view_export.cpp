@@ -15,6 +15,7 @@
 #include <imgui.h>
 
 #include <study/comment_langs.hpp>
+#include <study/comment_links.hpp>
 #include <study/game_clean.hpp>
 #include <study/game_tree.hpp>
 #include <study/pgn_export.hpp>
@@ -327,10 +328,18 @@ void App::closeExport() {
     export_.reset();
 }
 
-bool App::mediaHasVideo(const fs::path& folder) {
+bool App::mediaHasVideo(const fs::path& folder, const GameTree& tree) {
     if (folder.empty()) return false;
     const auto media = study::readMedia(folder);
-    return media && media->video;
+    if (media && (media->video || media->lesson)) return true;
+    // The comments' pictures (#186): the page in a folder with them.
+    const auto has = [](const std::vector<ReplayMove>& moves) {
+        return std::any_of(moves.begin(), moves.end(),
+                           [](const ReplayMove& m) { return !study::picturesOf(m.notes.commands).empty(); });
+    };
+    if (has(tree.main.moves)) return true;
+    return std::any_of(tree.variations.begin(), tree.variations.end(),
+                       [&](const Variation& v) { return has(v.moves); });
 }
 
 void App::openBoardExport(int format) {
@@ -343,7 +352,7 @@ void App::openBoardExport(int format) {
     s.game.line        = b.line;
     s.game.ply         = b.ply;
     s.media_folder     = boardMediaFolder();  // #186
-    s.video            = mediaHasVideo(s.media_folder);
+    s.video            = mediaHasVideo(s.media_folder, b.tree);
     // Its players as the table of names writes them, when it is a database's game.
     if (board_origin_ && board_origin_->view && board_origin_->view->snapshot) {
         const auto& snap = *board_origin_->view->snapshot;
@@ -426,7 +435,7 @@ void App::openDatabaseExport(bool all, int format) {
     }
     if (const auto media = snap.tag(e.chosen, study::MEDIA_TAG); study::validMediaId(media))  // #186
         e.media_folder = study::mediaFolder(study::mediaRoot(e.folder), media);
-    e.video        = mediaHasVideo(e.media_folder);
+    e.video        = mediaHasVideo(e.media_folder, e.game.tree);
     const auto ids = snap.rowIds(e.chosen);
     e.game.white   = std::string(snap.shownName(ids.white));
     e.game.black   = std::string(snap.shownName(ids.black));
@@ -587,6 +596,7 @@ publish::Document App::exportDocument() {
     g.white       = e.game.white;
     g.black       = e.game.black;
     g.key_plies   = e.key_plies;
+    g.media       = e.media_folder;  // the comments' pictures (#186)
     publish::GamePrintOptions o;
     o.letter    = letter;
     o.columns   = st.columns;
@@ -1323,11 +1333,13 @@ void App::drawExportOptions() {
         case ExportFormat::Html: {
             if (e.document) {
                 ImGui::TextUnformatted(TR("A page of its own"));
-                note(exportHasVideo(e) && !e.all
-                         ? TR("A folder: the page, which replays the game in step with its video, and the video beside "
-                              "it. It opens without the Internet.")
-                         : TR("One file with everything in it, its lines replayable on a board: it opens without the "
-                              "Internet, on a phone too."));
+                note(
+                    exportHasVideo(e) && !e.all
+                        ? TR("A folder: the page, which replays the game in step with its video or its lesson, and "
+                             "beside it the video, the lesson's voice and the comments' pictures. It opens without the "
+                             "Internet.")
+                        : TR("One file with everything in it, its lines replayable on a board: it opens without the "
+                             "Internet, on a phone too."));
                 save(TR("Save…"));
                 break;
             }

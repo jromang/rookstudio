@@ -343,24 +343,31 @@ void App::boardEditKeys() {
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
     if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !b.earlier_open && !b.merge_open &&
         !b.compare_open && !linkCardTakesKeys() && !toRepertoireKeys() && !repairing && !spellHoldsKeys() &&
-        !video_attach_ && keyboard::enterPressed())  // the video's card has Enter while it shows (#186)
+        !video_attach_ && !lesson_card_ && keyboard::enterPressed())  // a video's or a lesson's card has Enter (#186)
         boardComment(io.KeyShift);
     // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
+    // While a lesson records (#186), the game's edits are not undone: the steps already said would point elsewhere.
+    const auto refused = [&] {
+        if (!lesson_rec_) return false;
+        boardToast(TR("Not while recording: it would rewrite what the lesson has said"));
+        return true;
+    };
+    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z) && !refused()) {
         if (to_rep_.open && to_rep_.undo)
             undoToRepertoire();
         else
             boardUndo(false);
     }
     if (chessBoard() && keys::pressedAnywhere("to_repertoire")) openToRepertoire();  // #178
-    if (chessBoard() && keys::pressedAnywhere("comment")) commentBoardMove();      // M5, board 3
+    if (chessBoard() && !lesson_rec_ && keys::pressedAnywhere("comment")) commentBoardMove();  // M5, board 3
     if (chessBoard() && keys::pressedAnywhere("why_not")) whyNotHere();            // #94
     if (chessBoard() && keys::pressedAnywhere("critical")) boardToggleCritical();  // #161
     if (chessBoard()) annotatorKeys();  // folds, a diagram, a null move (#183)
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Y) ||
-        ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z))
+    if ((ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Y) ||
+         ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z)) &&
+        !refused())
         boardUndo(true);
-    if (b.ply > 0 && ImGui::IsKeyPressed(ImGuiKey_Delete, false)) {
+    if (b.ply > 0 && ImGui::IsKeyPressed(ImGuiKey_Delete, false) && !refused()) {
         auto before            = boardSnapshot();
         const auto [line, ply] = truncateAt(b.tree, b.line, b.ply);
         boardChanged(std::move(before));
@@ -709,11 +716,17 @@ void App::drawCommentLinkCard() {
     ImGui::SameLine();
     if (ImGui::RadioButton(TR("A web page"), b.link_tab == 1)) b.link_tab = 1;
     ImGui::SameLine();
+    // A picture (#186): copied into the game's media folder, shown under the comment.
+    if (ImGui::RadioButton(TR("A picture…"), b.link_tab == 2)) b.link_tab = 2;
+    ImGui::SetItemTooltip("%s", TR("A JPEG or PNG picture, copied into the game's media folder and shown under the "
+                                   "comment; a click on it enlarges it. Other programs call this an image in a "
+                                   "comment."));
+    ImGui::SameLine();
     ImGui::TextDisabled("%s", TR("← →"));
     // ← → from one to the other, no field having the keys.
     if (!ImGui::GetIO().WantTextInput) {
-        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow)) b.link_tab = 0;
-        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow)) b.link_tab = 1;
+        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow)) b.link_tab = std::max(0, b.link_tab - 1);
+        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow)) b.link_tab = std::min(2, b.link_tab + 1);
     }
     const bool tab_changed = b.link_tab != was_tab;
     bool insert            = false;
@@ -738,6 +751,21 @@ void App::drawCommentLinkCard() {
             const auto& l = picks[static_cast<std::size_t>(b.link_pick)].link;
             text          = l.label + " " + study::gameLinkCommand(l);
         }
+    } else if (b.link_tab == 2) {
+        // Its caption, then the system's file dialog; the command goes in the comment once the file is copied.
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 24);
+        if (ImGui::IsWindowAppearing() || tab_changed) ImGui::SetKeyboardFocusHere();
+        const bool enter =
+            ImGui::InputTextWithHint("##picture_caption", TR("Its caption (none is fine)"), b.link_text.data(),
+                                     b.link_text.size(), ImGuiInputTextFlags_EnterReturnsTrue);
+        if (ImGui::Button(TR("Choose the picture…")) || enter) {
+            b.link_card = false;
+            ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+            askCommentPicture();
+            return;
+        }
+        ImGui::TextDisabled("%s", TR("JPEG or PNG, copied into the game's media folder"));
     } else {
         ImGui::SetNextItemWidth(ImGui::GetFontSize() * 24);
         if (ImGui::IsWindowAppearing() || tab_changed) ImGui::SetKeyboardFocusHere();

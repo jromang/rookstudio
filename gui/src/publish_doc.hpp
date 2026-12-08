@@ -5,6 +5,7 @@
 // PDF is written from (publish_pdf.hpp) and the preview of the Export sheet draws, the same. The same document is also
 // a page of HTML (the reports' "HTML page"), its lines replayable on a board when it has some.
 
+#include <filesystem>
 #include <memory>
 #include <optional>
 #include <string>
@@ -52,8 +53,31 @@ struct Table {
     float size = 8.5f;  // its text, in points
 };
 
+// A comment's picture (#186): its file's bytes and its size in pixels; a JPEG goes into a PDF as it is, a PNG decoded.
+struct Picture {
+    std::string bytes;
+    int width = 0, height = 0;
+    int components = 3;  // a JPEG's: 1 grey, 3 colour (a CMYK one is decoded, as a PNG)
+    bool jpeg      = false;
+};
+// A picture read for a document; none when the file is not a JPEG or PNG picture.
+[[nodiscard]] std::shared_ptr<const Picture> readPicture(const std::filesystem::path& file);
+
 struct Block {
-    enum class Kind { Title, Subtitle, Heading, Paragraph, Note, Table, Diagram, Bars, Rule, Space, PageBreak };
+    enum class Kind {
+        Title,
+        Subtitle,
+        Heading,
+        Paragraph,
+        Note,
+        Table,
+        Diagram,
+        Bars,
+        Rule,
+        Space,
+        PageBreak,
+        Picture
+    };
     Kind kind = Kind::Paragraph;
     std::vector<Span> spans;
     Table table;
@@ -65,6 +89,7 @@ struct Block {
         float length = 0;  // 0 to 1
     };
     std::vector<Bar> bars;
+    std::shared_ptr<const Picture> picture;  // a Picture's, `caption` under it
     float space         = 6;      // a Space's height
     bool keep_with_next = false;  // a heading: never alone at the bottom of a column
 };
@@ -113,11 +138,16 @@ struct PageDiagram {
     float x = 0, y = 0, board = 0;  // its top left corner, its board's width
     DiagramSpec spec;
 };
+struct PageImage {
+    float x = 0, y = 0, w = 0, h = 0;  // its top left corner, its size
+    std::shared_ptr<const Picture> picture;
+};
 struct Page {
     float width = 0, height = 0;
     std::vector<PageRect> rects;
     std::vector<PageLine> lines;
     std::vector<PageDiagram> diagrams;
+    std::vector<PageImage> images;  // the comments' pictures (#186)
     std::vector<PageText> texts;
 };
 

@@ -9,6 +9,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/comment_langs.hpp>
+#include <study/comment_links.hpp>
 #include <study/game_media.hpp>
 #include <study/game_tree.hpp>
 #include <study/nags.hpp>
@@ -17,6 +18,7 @@
 #include "board_text.hpp"
 #include "board_view.hpp"
 #include "i18n.hpp"
+#include "lesson_recorder.hpp"
 #include "publish_text.hpp"
 #include "ui.hpp"
 
@@ -338,7 +340,7 @@ function draw(){
  var g=GAMES[G],n=N<0?null:g.n[N],s="",i,p;
  for(i=0;i<64;i++)s+=rect(i,'class="'+((i%8+(i>>3))%2?"l":"d")+'"');
  if(n&&n.m)for(i=0;i<2;i++)s+=rect(n.m[i],'class="h"');
- var q=n?n.q:g.q0,r=n?n.r:g.r0,k=n?n.k:g.k0;
+ var o=window.RSO,q=o?o.q:n?n.q:g.q0,r=o?o.r:n?n.r:g.r0,k=n?n.k:g.k0;
  if(MARKS&&q)q.forEach(function(m){s+=rect(m[0],'fill="'+m[1]+'" fill-opacity="'+m[2]+'"')});
  if(k!==undefined){p=xy(k);s+='<circle cx="'+(p[0]+50)+'" cy="'+(p[1]+50)+'" r="48" fill="#dc2828" fill-opacity="0.59"/>'}
  for(i=0;i<8;i++){
@@ -540,6 +542,16 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
                        "</span> ";
                 need_number = true;
             }
+            // The pictures of its comments (#186): beside the page, a click enlarging them.
+            if (options.pictures && options.comments)
+                for (const auto& p : study::picturesOf(m.notes.commands)) {
+                    out +=
+                        "<span class=\"pic\"><img src=\"" + htmlText(p.file) + "\" alt=\"" + htmlText(p.caption) +
+                        "\" title=\"" + htmlText(TR("A click enlarges it")) + "\" loading=\"lazy\">" +
+                        (p.caption.empty() ? std::string() : "<span class=\"cap\">" + htmlText(p.caption) + "</span>") +
+                        "</span> ";
+                    need_number = true;
+                }
             if (const auto v = leaving.find({which, ply}); v != leaving.end()) {
                 for (const int var : v->second) {
                     out += "<span class=\"var\">( ";
@@ -598,15 +610,95 @@ document.addEventListener("keydown",function(ev){
 )JS";
 }
 
+// A lesson recorded on the board, replayed in step with its voice (#186): the board at the step of the voice's time
+// (its position clicked, its arrows and squares laid over it through RSO, which the board's script reads), each move's
+// first moment marked "▶ 6:40" before it and a click away, the chapters listed, the current one highlighted. The page's
+// own clicks (isTrusted false) never seek; the reader's own moves through the game pause it, as on the Board.
+std::string lessonScript() {
+    return R"JS(
+(function(){
+"use strict";
+var a=document.getElementById("voice");if(!a||typeof LESSON==="undefined")return;
+var S=LESSON.steps,C=LESSON.chapters,K=LESSON.marks,last=-1,first={},box=document.getElementById("chapters");
+var SHOWN={};LESSON.shown.forEach(function(n){SHOWN[n]=1});
+function clock(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+C.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="ch";b.textContent=c[0]+" ("+clock(c[1])+")";b.dataset.t=c[1];box.appendChild(b)});
+S.forEach(function(s){if(s[1]>=0&&!(s[1] in first))first[s[1]]=s[0]});
+Object.keys(first).forEach(function(n){var e=document.getElementById("m0-"+n);if(!e)return;e.title="▶ "+clock(first[n])+" · "+LESSON.tip;if(!SHOWN[n])return;var p=e.previousElementSibling;if(p&&p.className==="num")e=p;var t=document.createElement("span");t.className="vm";t.textContent="▶ "+clock(first[n]);t.dataset.t=first[n];t.title=LESSON.tip;e.parentNode.insertBefore(t,e)});
+function apply(i){var s=S[i];window.RSO=K[s[2]]||{};if(s[1]<0){var f=document.querySelector('[data-go="first"]');if(f)f.click()}else{var e=document.getElementById("m0-"+s[1]);if(e)e.click()}}
+function follow(){
+ var t=a.currentTime,lo=0,hi=S.length-1,i=-1;
+ while(lo<=hi){var m=(lo+hi)>>1;if(S[m][0]<=t+0.001){i=m;lo=m+1}else hi=m-1}
+ if(i!==last){last=i;if(i>=0)apply(i)}
+ var c=-1;for(var j=0;j<C.length;j++)if(C[j][1]<=t+0.001)c=j;
+ box.querySelectorAll(".ch").forEach(function(b,k){b.classList.toggle("on",k===c)});
+}
+a.addEventListener("timeupdate",follow);
+a.addEventListener("seeked",follow);
+document.addEventListener("click",function(ev){
+ if(!ev.isTrusted)return;
+ var ch=ev.target.closest(".ch");if(ch){last=-2;a.currentTime=+ch.dataset.t;return}
+ var t=ev.target.closest(".vm");if(t){last=-2;a.currentTime=+t.dataset.t;return}
+ var m=ev.target.closest(".mv");if(m){window.RSO=null;var n=+m.dataset.n;if(n in first){last=-2;a.currentTime=first[n]}else if(!a.paused)a.pause();return}
+ if(ev.target.closest("[data-go]")){window.RSO=null;if(!a.paused)a.pause()}
+},true);
+document.addEventListener("keydown",function(ev){
+ var t=ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||t==="AUDIO"||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+ if(ev.key===" "){if(a.paused)a.play();else a.pause();ev.preventDefault()}
+ else if(ev.shiftKey&&ev.key==="ArrowLeft"){a.currentTime=Math.max(0,a.currentTime-10);ev.preventDefault();ev.stopImmediatePropagation()}
+ else if(ev.shiftKey&&ev.key==="ArrowRight"){a.currentTime=a.currentTime+10;ev.preventDefault();ev.stopImmediatePropagation()}
+ else if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"||ev.key==="Home"||ev.key==="End"){window.RSO=null;if(!a.paused)a.pause()}
+},true);
+follow();
+})();
+)JS";
+}
+
+// The comments' pictures enlarged in the page (#186): a click on one shows it over the page, a click or Escape closes
+// it.
+std::string pictureScript() {
+    return R"JS(
+(function(){
+"use strict";
+var z=null;
+function close(){if(z){z.remove();z=null}}
+document.addEventListener("click",function(ev){
+ if(z){close();return}
+ var img=ev.target.closest(".pic img");if(!img)return;
+ z=document.createElement("div");z.id="zoom";var big=document.createElement("img");big.src=img.src;big.alt=img.alt;z.appendChild(big);
+ if(img.alt){var c=document.createElement("div");c.textContent=img.alt;z.appendChild(c)}
+ document.body.appendChild(z);ev.stopPropagation();
+},true);
+document.addEventListener("keydown",function(ev){if(z&&ev.key==="Escape"){close();ev.preventDefault()}});
+})();
+)JS";
+}
+
 }  // namespace
 
 std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& options, const HtmlLook& look,
-                      const std::string& title, const HtmlVideo* video) {
+                      const std::string& title, const HtmlVideo* video, const HtmlLesson* lesson) {
     std::string styles = boardStyles(look.colours);
-    if (video)
+    if (video || lesson)
         styles +=
             "\n#video{display:block;width:100%;max-height:40vh;background:#000;border-radius:10px;margin:0 0 10px}"
             "\n.vm{color:#2f6fde;font-size:.78em;cursor:pointer;margin:0 .25em 0 .1em;white-space:nowrap}";
+    if (lesson)
+        styles +=
+            "\n.lesson{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 "
+            "10px}"
+            "\n#voice{width:100%}"
+            "\n.chapters{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}"
+            "\n.ch{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer}"
+            "\n.ch.on{color:#1f55b5;font-weight:600}";
+    if (options.pictures)
+        styles +=
+            "\n.pic{display:block;margin:6px 0}"
+            "\n.pic img{height:96px;max-width:100%;border-radius:6px;cursor:zoom-in;display:block}"
+            "\n.pic .cap{display:block;color:var(--muted);font-size:.85em}"
+            "\n#zoom{position:fixed;inset:0;background:rgba(20,24,31,.86);display:flex;flex-direction:column;"
+            "align-items:center;justify-content:center;gap:8px;z-index:10;cursor:zoom-out;color:#fff;padding:16px}"
+            "\n#zoom img{max-width:100%;max-height:88vh;border-radius:8px}";
     std::string out = pageStart(title, look.lang, styles);
     out += "<header><h1 id=\"title\"></h1><div id=\"sub\" class=\"sub\"></div>";
     if (games.size() > 1) {
@@ -622,12 +714,21 @@ std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& opt
            "</section>\n<section class=\"movescol\">" +
            (video ? "<video id=\"video\" controls preload=\"metadata\" src=\"" + htmlText(video->file) + "\"></video>"
                   : std::string()) +
+           (lesson ? "<div class=\"lesson\"><audio id=\"voice\" controls preload=\"metadata\"><source src=\"" +
+                         htmlText(lesson->voice) +
+                         "\" type=\"audio/ogg; codecs=opus\"></audio><div id=\"chapters\" "
+                         "class=\"chapters\"></div></div>"
+                   : std::string()) +
            "<div id=\"moves\" class=\"moves\"></div><p class=\"hint\">" +
            htmlText(TR("A click on a move shows it, in a variation too; ← and → go through the moves, F turns the "
                        "board over.")) +
            (video ? " " + htmlText(TR("The board follows the video; a click on a marked move goes to its moment. "
                                       "Space plays and pauses, Shift+← and Shift+→ ten seconds."))
                   : std::string()) +
+           (lesson ? " " + htmlText(TR("The board follows the lesson's voice; a click on a move goes to the moment it "
+                                       "was shown, a chapter's name to its start. Space plays and pauses, Shift+← and "
+                                       "Shift+→ ten seconds."))
+                   : std::string()) +
            "</p></section></main>\n";
     out += noticeHtml(look);
     if (look.pieces) out += pieceSymbols(*look.pieces);
@@ -644,7 +745,24 @@ std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& opt
             out += fmt::format("{}[{},{:.3f}]", i ? "," : "", video->marks[i].first, video->marks[i].second);
         out += "],tip:" + json(TR("A click goes to this moment of the video")) + "};\n";
     }
-    out += boardScript() + (video ? videoScript() : std::string()) + "</script>\n</body>\n</html>\n";
+    if (lesson) {
+        out += "var LESSON={chapters:[";
+        for (std::size_t i = 0; i < lesson->chapters.size(); ++i)
+            out +=
+                fmt::format("{}[{},{:.3f}]", i ? "," : "", json(lesson->chapters[i].first), lesson->chapters[i].second);
+        out += "],\nsteps:[";
+        for (std::size_t i = 0; i < lesson->steps.size(); ++i)
+            out += fmt::format("{}[{:.3f},{},{}]", i ? "," : "", lesson->steps[i].time, lesson->steps[i].node,
+                               lesson->steps[i].marks);
+        out += "],\nmarks:[";
+        for (std::size_t i = 0; i < lesson->marks.size(); ++i) out += (i ? "," : "") + lesson->marks[i];
+        out += "],\nshown:[";
+        for (std::size_t i = 0; i < lesson->shown.size(); ++i)
+            out += fmt::format("{}{}", i ? "," : "", lesson->shown[i]);
+        out += "],tip:" + json(TR("a click goes there")) + "};\n";
+    }
+    out += boardScript() + (video ? videoScript() : std::string()) + (lesson ? lessonScript() : std::string()) +
+           (options.pictures ? pictureScript() : std::string()) + "</script>\n</body>\n</html>\n";
     return out;
 }
 
@@ -662,28 +780,84 @@ std::string writeMediaPage(const std::filesystem::path& folder, const HtmlGame& 
     };
     std::error_code ec;
     fs::create_directories(folder, ec);
-    const auto read = study::readMedia(media);
-    if (!read || !read->video) return trf("The game's media folder has no video: {}", text(media));
-    // The media folder's files (the video when it was copied there, what a lesson keeps), then a linked video.
-    fs::copy(media, folder, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+    const auto read = study::readMedia(media).value_or(study::GameMedia{});
+    if (!read.video && !read.lesson && !fs::is_directory(media / study::PICTURES, ec))
+        return trf("The game's media folder has nothing to show: {}", text(media));
+    // The media folder's files (the video when it was copied there, the lesson's voice, the pictures), a recording
+    // under way left out; then a linked video.
+    for (auto it = fs::recursive_directory_iterator(media, ec); !ec && it != fs::recursive_directory_iterator();
+         it.increment(ec)) {
+        const auto name = it->path().filename();
+        if (name == study::LESSON_JOURNAL || name == study::LESSON_GROWING) continue;
+        const auto to = folder / fs::relative(it->path(), media, ec);
+        if (it->is_directory(ec)) {
+            fs::create_directories(to, ec);
+        } else if (!fs::copy_file(it->path(), to, fs::copy_options::overwrite_existing, ec)) {
+            return failed(to);
+        }
+    }
     if (ec) return failed(folder);
-    const auto source = study::videoPath(media, *read->video);
-    const auto name   = source.filename();
-    if (read->video->linked) {
-        fs::copy_file(source, folder / name, fs::copy_options::overwrite_existing, ec);
-        if (ec) return failed(folder / name);
+    std::optional<HtmlVideo> video;
+    const auto nodes = nodesOf(game.tree);
+    if (read.video) {
+        const auto source = study::videoPath(media, *read.video);
+        const auto name   = source.filename();
+        if (read.video->linked) {
+            fs::copy_file(source, folder / name, fs::copy_options::overwrite_existing, ec);
+            if (ec) return failed(folder / name);
+        }
+        video.emplace();
+        video->file       = text(name);
+        const auto places = study::markPlaces(game.tree, read.marks);
+        for (std::size_t i = 0; i < places.size(); ++i) {
+            if (!places[i]) continue;
+            if (const auto it = nodes.at.find(*places[i]); it != nodes.at.end())
+                video->marks.emplace_back(it->second, read.marks[i].time);
+        }
     }
-    HtmlVideo video;
-    video.file        = text(name);
-    const auto nodes  = nodesOf(game.tree);
-    const auto places = study::markPlaces(game.tree, read->marks);
-    for (std::size_t i = 0; i < places.size(); ++i) {
-        if (!places[i]) continue;
-        if (const auto it = nodes.at.find(*places[i]); it != nodes.at.end())
-            video.marks.emplace_back(it->second, read->marks[i].time);
+    // A lesson: its steps as the page's nodes and mark sets, those of moves the game no longer has left out.
+    std::optional<HtmlLesson> lesson;
+    if (read.lesson &&
+        fs::is_regular_file(folder / fs::path(std::u8string(read.lesson->voice.begin(), read.lesson->voice.end())),
+                            ec)) {
+        lesson.emplace();
+        lesson->voice = read.lesson->voice;
+        for (std::size_t i = 0; i < read.lesson->chapters.size(); ++i)
+            lesson->chapters.emplace_back(lesson::chapterName(i, read.lesson->chapters[i].title),
+                                          read.lesson->chapters[i].time);
+        // The moves marked "▶ 6:40", sparsely, as on the Board.
+        const auto marks = study::lessonMarks(*read.lesson);
+        const auto shown = study::lessonMarksShown(*read.lesson, marks);
+        for (std::size_t i = 0; i < marks.size(); ++i) {
+            if (!shown[i]) continue;
+            const auto place = study::pathPlace(game.tree, marks[i].path);
+            if (!place) continue;
+            if (const auto it = nodes.at.find(*place); it != nodes.at.end()) lesson->shown.push_back(it->second);
+        }
+        std::map<std::string, int> sets;
+        for (const auto& step : read.lesson->steps) {
+            int node = -1;
+            if (!step.path.empty()) {
+                const auto place = study::pathPlace(game.tree, step.path);
+                if (!place) continue;
+                const auto it = nodes.at.find(*place);
+                if (it == nodes.at.end()) continue;
+                node = it->second;
+            }
+            MoveNotes marks;
+            marks.arrows   = step.arrows;
+            marks.squares  = step.squares;
+            auto data      = marksData(marks, "");
+            data           = "{" + (data.empty() ? std::string() : data.substr(1)) + "}";
+            const auto set = sets.emplace(data, static_cast<int>(sets.size())).first->second;
+            if (set == static_cast<int>(lesson->marks.size())) lesson->marks.push_back(data);
+            lesson->steps.push_back({step.time, node, set});
+        }
     }
+    auto o     = options;
+    o.pictures = true;
     std::ofstream out(folder / "index.html", std::ios::binary | std::ios::trunc);
-    out << gamesHtml({game}, options, look, title, &video);
+    out << gamesHtml({game}, o, look, title, video ? &*video : nullptr, lesson ? &*lesson : nullptr);
     out.close();
     if (!out) return failed(folder / "index.html");
     return {};

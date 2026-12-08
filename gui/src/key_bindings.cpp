@@ -49,6 +49,11 @@ constexpr Command COMMANDS[] = {
     {"video_forward", N_("A video attached to the game: ten seconds on"), Scope::Board, SHIFT | ImGuiKey_RightArrow},
     {"next_difference", N_("The next difference of two games compared"), Scope::Board, ImGuiKey_F3},
     {"previous_difference", N_("The previous difference of two games compared"), Scope::Board, SHIFT | ImGuiKey_F3},
+    // A lesson recorded on the board (#186): recorded, and its chapters played back; a new chapter while it records.
+    {"lesson_record", N_("Record a lesson, or stop recording it"), Scope::Board, CTRL | ImGuiKey_R},
+    {"next_chapter", N_("A lesson played back: the next chapter"), Scope::Board, ALT | ImGuiKey_RightArrow},
+    {"previous_chapter", N_("A lesson played back: the chapter before"), Scope::Board, ALT | ImGuiKey_LeftArrow},
+    {"lesson_chapter", N_("A new chapter of the lesson"), Scope::Lesson, ALT | ImGuiKey_C},
     {"list_filter", N_("The list's quick filter"), Scope::GameList, CTRL | ImGuiKey_L},
     {"db_search", N_("Search the database"), Scope::GameList, CTRL | ImGuiKey_F},
     {"import", N_("Import a file of games"), Scope::GameList, CTRL | ImGuiKey_I},
@@ -76,6 +81,8 @@ const char* scopeName(Scope scope) {
             return N_("The Board");
         case Scope::GameList:
             return N_("The game list");
+        case Scope::Lesson:
+            return N_("While a lesson is recorded");
         case Scope::Everywhere:
             break;
     }

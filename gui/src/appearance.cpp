@@ -144,6 +144,7 @@ void to_json(nlohmann::json& j, const Settings& s) {
          {"letters", s.letters},
          {"sound_table", s.sound_table.on},
          {"eval_swing_sound", s.eval_swing_sound},
+         {"microphone", s.microphone},
          {"coordinates", s.coordinates == Coordinates::None      ? "none"
                          : s.coordinates == Coordinates::Outside ? "outside"
                                                                  : "inside"},
@@ -180,6 +181,7 @@ void from_json(const nlohmann::json& j, Settings& s) {
     s.letters          = value(j, "letters", s.letters);
     s.sound_table.on   = value(j, "sound_table", s.sound_table.on);
     s.eval_swing_sound = value(j, "eval_swing_sound", s.eval_swing_sound);
+    s.microphone       = value(j, "microphone", s.microphone);
     {
         const auto c    = value(j, "coordinates", std::string("inside"));
         s.coordinates   = c == "none" ? Coordinates::None : c == "outside" ? Coordinates::Outside : Coordinates::Inside;

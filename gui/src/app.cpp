@@ -218,6 +218,8 @@ App::~App() {
     if (offers_dirty_) saveOffers();
     services_.clear();
     keepEngineGame(true);  // a game against an engine being played, for the next launch (#83)
+    if (lesson_rec_) stopLessonRecording();  // a lesson being recorded kept whole, its moves in the game (#186)
+    mic_meter_.stop();
     saveRecentGames();     // the board's game and the recent ones, for the next session
     saveLichessToken();  // a token still being typed when the program quits
     if (appearance_save_due_) storage_.setAppearance(appearance::current());
@@ -227,6 +229,8 @@ App::~App() {
         render::destroyTexture(logo.small);
     }
     for (const auto texture : stale_textures_) render::destroyTexture(texture);
+    for (auto& [file, view] : picture_views_)  // the comments' pictures (#186)
+        if (view.texture != ImTextureID_Invalid) render::destroyTexture(view.texture);
     sound::shutdown();
     // The tasks parked (a token being revoked among them) waited for, before App's members go; those of the jobs App's
     // members still hold are parked as they go, and jobs_ waits for them last.
@@ -502,6 +506,11 @@ void App::frame() {
         else if (w == "appearance") {  // its section of Settings
             page_                 = Page::Settings;
             scroll_to_appearance_ = true;
+        } else if (w == "sounds" || w == "sounds-test") {  // Settings › Sounds, its microphone tested (#186)
+            page_             = Page::Settings;
+            scroll_to_sounds_ = true;
+            if (w == "sounds-test" && !mic_meter_.start(appearance::current().microphone, mic_error_))
+                mic_meter_.stop();
         } else if (w == "keys" || w == "keys-capture") {  // Settings > Keys (#226); a key being captured for Flip
             page_           = Page::Settings;
             scroll_to_keys_ = true;

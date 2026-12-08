@@ -121,6 +121,10 @@
     <true/>
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
+    <!-- A lesson recorded on the Board (#186): macOS asks once, with this sentence. Signed ad hoc without the hardened
+         runtime, no entitlement is needed; with it (notarized), com.apple.security.device.audio-input would be. -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>RookStudio listens to the microphone only while you record a lesson on the Board. Your voice stays on this computer, in the game's media folder.</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>RookStudio shows the games being played to the programs and browsers of your local network that ask for them (the TLCS broadcast, the web page).</string>
 </dict>

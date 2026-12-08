@@ -38,6 +38,8 @@
 #include <study/game_media.hpp>
 #include <study/pgn_reader.hpp>
 
+#include "publish_game.hpp"
+
 #include "board_view.hpp"
 #include "publish_doc.hpp"
 #include "publish_draw.hpp"
@@ -46,6 +48,8 @@
 #include "publish_pdf.hpp"
 #include "publish_text.hpp"
 #include "renderer.hpp"
+
+#include "test_support.hpp"
 
 using namespace fcg;
 using namespace fcg::publish;
@@ -622,6 +626,142 @@ TEST_CASE("publish: a game with a video as a folder: the page, its video beside 
     REQUIRE(study::writeMedia(media, m));
     CHECK_FALSE(writeMediaPage(folder / "none", g, media, HtmlOptions{}, look, "").empty());
     fs::remove_all(folder);
+}
+
+TEST_CASE("publish: a lesson and pictures as a folder: the voice, the pictures, the steps and chapters replayed") {
+    // The pictures (#186): tiny ones of our own, made by the system's ffmpeg (testsrc, 48x32, bitexact):
+    //   ffmpeg -f lavfi -i testsrc=size=48x32:rate=1:duration=1 -frames:v 1 -map_metadata -1 -fflags +bitexact
+    //     -flags +bitexact picture-test.png (and -q:v 5 -pix_fmt yuvj420p picture-test.jpg)
+    const auto data   = test::sourcePath() / "gui" / "tests" / "data";
+    const auto folder = fs::temp_directory_path() / "publish-lesson";
+    fs::remove_all(folder);
+    const auto media = folder / "Club.fcgdb.media" / "k3v9x2qd";
+    fs::create_directories(media / "pictures");
+    fs::copy_file(data / "picture-test.png", media / "pictures" / "club.png");
+    {
+        std::ofstream(media / "voice.ogg", std::ios::binary) << "not really a voice";
+        std::ofstream(media / "lesson.journal", std::ios::binary) << "a recording under way";
+    }
+    HtmlGame g;
+    g.tree = game();
+    // A picture under 2...d6's comment.
+    g.tree.main.moves[3].notes.after = "The club's photo:";
+    g.tree.main.moves[3].notes.commands.push_back(R"([%rs picture "pictures/club.png" "Martin thinks of f5"])");
+    study::GameMedia m;
+    study::MediaLesson l;
+    l.duration = 95;
+    l.chapters = {{"The Najdorf", 0}, {"Black's plan", 40}, {"", 60}};  // the third keeps its default name
+    l.steps    = {{0, study::StepKind::Show, {}, {}, {}},
+                  {3.5, study::StepKind::Move, {"e4"}, {}, {}},
+                  {7.25, study::StepKind::Marks, {"e4"}, {{'G', 6, 21}}, {{'R', 36, -1}}},
+                  {12, study::StepKind::Move, {"e4", "c5", "Nf3", "d6"}, {}, {}},
+                  {20, study::StepKind::Show, {"e4", "e5"}, {}, {}}};  // a move the game does not have: left out
+    m.lesson   = l;
+    REQUIRE(study::writeMedia(media, m));
+    HtmlLook look;
+    look.pieces            = pieces();
+    const auto page_folder = folder / "lesson";
+    REQUIRE(writeMediaPage(page_folder, g, media, HtmlOptions{}, look, gameTitle(g)).empty());
+    for (const char* f : {"index.html", "voice.ogg", "media.json", "pictures/club.png"})
+        CHECK_MESSAGE(fs::is_regular_file(page_folder / f), f);
+    CHECK_FALSE(fs::exists(page_folder / "lesson.journal"));  // a recording under way stays behind
+    std::ifstream in(page_folder / "index.html");
+    const std::string page((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    CHECK(
+        page.find(
+            R"(<audio id="voice" controls preload="metadata"><source src="voice.ogg" type="audio/ogg; codecs=opus">)") !=
+        std::string::npos);
+    // The chapters as listed: a named one with its number, one keeping its default name by that name alone.
+    CHECK(page.find(
+              R"(var LESSON={chapters:[["1 · The Najdorf",0.000],["2 · Black's plan",40.000],["Chapter 3",60.000]])") !=
+          std::string::npos);
+    // The steps as the page's nodes (the start -1, 1.e4 node 0, 2...d6 node 3), each with its mark set; the move the
+    // game does not have left out.
+    CHECK(page.find("steps:[[0.000,-1,0],[3.500,0,0],[7.250,0,1],[12.000,3,0]]") != std::string::npos);
+    CHECK(page.find("marks:[{},{q:[[36,") != std::string::npos);
+    // "▶" before 1.e4 alone (the first move of chapter 1); 2...d6 is shown for 8 s, a click away without a mark.
+    CHECK(page.find("shown:[0],tip:") != std::string::npos);
+    CHECK(page.find("if(!SHOWN[n])return") != std::string::npos);
+    for (const char* s : {"timeupdate", "seeked", "currentTime", "isTrusted", "window.RSO", "className=\"ch\"",
+                          "ArrowLeft", "o=window.RSO"})
+        CHECK_MESSAGE(page.find(s) != std::string::npos, s);
+    // The picture under its comment, a click enlarging it in the page (the overlay made by the script).
+    HtmlOptions with;
+    with.pictures = true;
+    CHECK(
+        movetextHtml(g, with, 0).find(R"(<span class="pic"><img src="pictures/club.png" alt="Martin thinks of f5")") !=
+        std::string::npos);
+    CHECK(movetextHtml(g, HtmlOptions{}, 0).find("pictures/club.png") == std::string::npos);  // one file: none
+    CHECK(page.find("pictures/club.png") != std::string::npos);
+    CHECK(page.find("z.id=\"zoom\"") != std::string::npos);
+    CHECK(page.find("http") == std::string::npos);
+    // Pictures alone make a folder too; nothing to show is said.
+    m.lesson.reset();
+    REQUIRE(study::writeMedia(media, m));
+    REQUIRE(writeMediaPage(folder / "pictures-only", g, media, HtmlOptions{}, look, gameTitle(g)).empty());
+    CHECK(fs::is_regular_file(folder / "pictures-only" / "pictures" / "club.png"));
+    fs::remove_all(media / "pictures");
+    CHECK_FALSE(writeMediaPage(folder / "nothing", g, media, HtmlOptions{}, look, "").empty());
+    fs::remove_all(folder);
+}
+
+TEST_CASE("publish: a PDF with the comments' pictures: a JPEG as it is, a PNG deflated, shared by the pages") {
+    const auto data = test::sourcePath() / "gui" / "tests" / "data";
+    const auto jpeg = readPicture(data / "picture-test.jpg");
+    const auto png  = readPicture(data / "picture-test.png");
+    REQUIRE(jpeg);
+    REQUIRE(png);
+    CHECK(jpeg->jpeg);
+    CHECK_FALSE(png->jpeg);
+    CHECK(jpeg->width == 48);
+    CHECK(png->height == 32);
+    CHECK_FALSE(readPicture(data / "video-h264-aac.mp4"));  // not a picture
+    // A game's comments with pictures, printed: each under its comment.
+    PrintGame pg;
+    pg.tree                              = game();
+    pg.tree.main.moves[3].notes.commands = {R"([%rs picture "pictures/a.jpg" "The club"])"};
+    pg.tree.main.moves[7].notes.commands = {R"([%rs picture "pictures/b.png" ""])"};
+    pg.tree.main.moves[9].notes.commands = {R"([%rs picture "pictures/missing.png" ""])"};
+    const auto media                     = fs::temp_directory_path() / "publish-pdf-pictures";
+    fs::remove_all(media);
+    fs::create_directories(media / "pictures");
+    fs::copy_file(data / "picture-test.jpg", media / "pictures" / "a.jpg");
+    fs::copy_file(data / "picture-test.png", media / "pictures" / "b.png");
+    pg.media = media;
+    GamePrintOptions o;
+    o.diagrams = DiagramsAt::None;
+    DocumentLook look;
+    look.pieces    = pieces();
+    const auto doc = gameDocument(pg, o, look);
+    int pictures   = 0;
+    for (const auto& b : doc.blocks)
+        if (b.kind == Block::Kind::Picture) ++pictures;
+    CHECK(pictures == 2);  // the missing one left out
+    auto pages = layOut(doc);
+    REQUIRE(!pages.empty());
+    std::size_t images = 0;
+    for (const auto& p : pages) images += p.images.size();
+    CHECK(images == 2);
+    // The same picture on a second page: one image object.
+    pages.push_back(pages.front());
+    const auto pdf = pdfBytes(pages, pieces().get(), {doc.title, "en", ""});
+    dump("pictures.pdf", pdf);
+    CHECK(pdf.find(
+              "/Subtype /Image /Width 48 /Height 32 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode") !=
+          std::string::npos);
+    CHECK(
+        pdf.find("/Type /XObject /Subtype /Image /Width 48 /Height 32 /ColorSpace /DeviceRGB /BitsPerComponent 8 >>") !=
+        std::string::npos);
+    std::size_t count = 0;
+    for (std::size_t at = 0; (at = pdf.find("/Subtype /Image", at)) != std::string::npos; ++at) ++count;
+    CHECK(count == 2);
+    CHECK(pdf.find("/XObject << /Im0 ") != std::string::npos);
+    CHECK(pdf.find("/Im1 ") != std::string::npos);
+    CHECK(pdf.find("/ProcSet [/PDF /Text /ImageC]") != std::string::npos);
+    // The JPEG's bytes as they are.
+    const std::string bytes = jpeg->bytes;
+    CHECK(pdf.find(bytes) != std::string::npos);
+    fs::remove_all(media);
 }
 
 TEST_CASE("publish: beyond a page's games, a page per game in a folder, and their list") {

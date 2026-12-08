@@ -8,6 +8,11 @@
 // or → marks it at the video's time ("▶ 6:40" before it in the notation, a right click takes it off); off and playing,
 // the board goes to the latest mark passed, and a click on a marked move goes to its time. Closed during the user's own
 // online game (R17), paused when the Board is not shown.
+//
+// A lesson recorded on the board (#186, part 2; view_board_lesson.cpp) plays in the same panel with the same controls:
+// its voice, the chapters in place of the picture (the current one highlighted, each a click away), the board following
+// its steps (positions, arrows and squares); a click on a move goes to the first moment the lesson showed it, "▶ 6:40"
+// before it. A game with a video and a lesson plays one at a time, "Lesson · Video" in the panel's title.
 
 #include <algorithm>
 #include <cmath>
@@ -209,8 +214,9 @@ bool App::videoShown() const {
 }
 
 std::optional<std::size_t> App::videoMarkAt(int line, int ply) const {
-    if (video_.key.empty() || video_.closed) return std::nullopt;
-    for (std::size_t i = 0; i < video_.places.size() && i < video_.media.marks.size(); ++i)
+    // None while a lesson is recorded: the panel's player is closed meanwhile (#186).
+    if (video_.key.empty() || video_.closed || lesson_rec_) return std::nullopt;
+    for (std::size_t i = 0; i < video_.places.size() && i < video_.shown_marks.size(); ++i)
         if (video_.places[i] && video_.places[i]->first == line && video_.places[i]->second == ply) return i;
     return std::nullopt;
 }
@@ -426,9 +432,24 @@ void App::openVideoPanel(bool reopen) {
     v.serial   = 0;
     v.frame    = {};
     v.followed = -1;
-    if (v.key.empty() || v.closed || !v.media.video) return;
-    v.file = study::videoPath(v.folder, *v.media.video);
+    v.applied  = -1;
+    v.resume   = false;
+    if (v.key.empty() || v.closed) return;
     std::error_code ec;
+    // A lesson's voice (#186): in the folder.
+    if (v.lesson_mode && v.media.lesson) {
+        v.file = v.folder / utf8Path(v.media.lesson->voice).filename();
+        if (!fs::is_regular_file(v.file, ec)) {
+            v.error = trf("The lesson's voice “{}” is no longer in the game's media folder ({}).",
+                          pathText(v.file.filename()), pathText(v.folder));
+            return;
+        }
+        v.player = std::make_unique<video::Player>();
+        if (!v.player->open(v.file, v.error)) v.player.reset();
+        return;
+    }
+    if (!v.media.video) return;
+    v.file = study::videoPath(v.folder, *v.media.video);
     if (!fs::is_regular_file(v.file, ec)) {
         v.missing = true;
         v.error = v.media.video->linked
@@ -471,14 +492,21 @@ void App::pollVideo() {
         v.error.clear();
         v.missing = false;
         v.forced  = false;
+        v.skipped_said = false;
         if (!key.empty()) {
+            std::error_code ec;
             if (auto read = study::readMedia(folder)) {
                 v.media = std::move(*read);
+                // The lesson first when there is one (#186), unless the video was chosen; the video when it is alone.
+                if (!v.media.lesson) v.lesson_mode = false;
+                if (!v.media.video && v.media.lesson) v.lesson_mode = true;
                 rememberMediaFolder(study::mediaId(board_.tree.main), folder);
                 openVideoPanel(false);
-            } else {
+            } else if (!fs::exists(folder / study::LESSON_JOURNAL, ec)) {
                 v.error = trf("The game's media folder is not here: {}.", key);
             }
+            // A recording cut short there (#186): offered to keep or remove.
+            if (!lesson_rec_ && fs::exists(folder / study::LESSON_JOURNAL, ec)) offerInterruptedLesson(folder);
         }
     }
     if (v.key.empty()) return;
@@ -487,11 +515,19 @@ void App::pollVideo() {
         if (v.player) closeVideoPanel();
         return;
     }
-    if (!v.player && !v.closed && !v.missing && v.media.video && v.error.empty()) openVideoPanel(false);
-    // The marks' moves, found again when the game's moves changed.
-    if (const auto k = treeKey(board_.tree) ^ (v.media.marks.size() * 0x9E3779B97F4A7C15ULL); k != v.places_key) {
-        v.places     = study::markPlaces(board_.tree, v.media.marks);
-        v.places_key = k;
+    if (!v.player && !v.closed && !v.missing && (v.media.video || v.media.lesson) && v.error.empty() && !lesson_rec_)
+        openVideoPanel(false);
+    // The marks' moves, found again when the game's moves changed: the video's, or each move's first moment in the
+    // lesson.
+    const std::size_t shown =
+        v.lesson_mode && v.media.lesson ? v.media.lesson->steps.size() * 31 + 7 : v.media.marks.size();
+    if (const auto k = treeKey(board_.tree) ^ (shown * 0x9E3779B97F4A7C15ULL); k != v.places_key) {
+        v.shown_marks = v.lesson_mode && v.media.lesson ? study::lessonMarks(*v.media.lesson) : v.media.marks;
+        // A lesson's marks shown sparsely (each chapter's first move, the moves it stays on), the others a click away.
+        v.marks_shown = v.lesson_mode && v.media.lesson ? study::lessonMarksShown(*v.media.lesson, v.shown_marks)
+                                                        : std::vector<bool>(v.shown_marks.size(), true);
+        v.places      = study::markPlaces(board_.tree, v.shown_marks);
+        v.places_key  = k;
     }
     if (!v.player) return;
     // Paused when the panel is not drawn (another page, a training session).
@@ -504,6 +540,11 @@ void App::pollVideo() {
             if (option == "play") v.player->play();
             if (option.rfind("at", 0) == 0) videoSeek(std::atof(option.c_str() + 2));
         }
+    }
+    // A lesson (#186): the board at the step of its time.
+    if (v.lesson_mode) {
+        followLesson();
+        return;
     }
     // Played, not syncing: the board at the latest mark passed.
     if (!v.sync && (v.player->playing() || v.followed < -1)) {
@@ -526,6 +567,7 @@ void App::videoSeek(double seconds) {
     if (!video_.player) return;
     video_.player->seek(seconds);
     video_.followed = -2;  // the board goes to the mark before, played or not
+    video_.applied  = -1;  // a lesson's step found again at the new time, the board's own move no gesture (#186)
 }
 
 void App::saveVideoMedia() {
@@ -552,6 +594,11 @@ void App::videoMarkMove(int line, int ply) {
 
 bool App::videoMoveClicked(int line, int ply) {
     if (!videoShown()) return false;
+    // A lesson (#186): the first moment it showed the move; a move it never showed does nothing.
+    if (video_.lesson_mode) {
+        if (const auto mark = videoMarkAt(line, ply)) videoSeek(video_.shown_marks[*mark].time);
+        return true;
+    }
     if (video_.sync) {
         videoMarkMove(line, ply);
         return true;
@@ -591,8 +638,42 @@ void App::findVideoFile() {
 
 void App::drawVideoPanel() {
     auto& v = video_;
-    if (v.key.empty() || v.closed || !videoAllowed()) return;
-    if (!v.media.video && v.error.empty()) return;  // a folder without a video (a lesson's, later)
+    if (!videoAllowed()) return;
+    // A lesson's room (#186): as under a video (layoutVideo()), the notation's help and symbol bars give way, then the
+    // chapters fold to their title, when the moves would have less than about 8 lines; `content` is what the panel
+    // shows under its title (the chapters, or nothing).
+    const auto lessonRoom = [&](float content) {
+        v.height      = 0;
+        v.compact     = false;
+        v.auto_folded = false;
+        if (v.folded) content = 0;  // folded by its arrow: its title alone
+        if (board_layout_shown_ == views::BoardLayout::Middle || v.card_h <= 0 ||
+            (v.chrome[0] <= 0 && v.chrome[1] <= 0))
+            return;
+        const float need =
+            std::max(8.0f * ImGui::GetTextLineHeightWithSpacing() * 1.15f, ImGui::GetIO().DisplaySize.y * 0.25f);
+        const float k =
+            board_layout_shown_ == views::BoardLayout::Stack ? std::clamp(view().board_split, 0.1f, 0.9f) : 1.0f;
+        const float bar_full = v.bar_h[0] > 0 ? v.bar_h[0] : 3 * ImGui::GetFrameHeightWithSpacing();
+        const float bar_one  = v.bar_h[1] > 0 ? v.bar_h[1] : ImGui::GetFrameHeightWithSpacing();
+        const float full     = v.chrome[0] > 0 ? v.chrome[0] : v.chrome[1] - bar_one + bar_full;
+        const float compact  = v.chrome[1] > 0 ? v.chrome[1] : v.chrome[0] - bar_full + bar_one;
+        const float rest     = ImGui::GetContentRegionAvail().y;
+        const auto room      = [&](float chrome) { return rest - v.card_below + (v.card_h - chrome - need) / k; };
+        if (room(full) >= content) return;
+        v.compact = true;
+        if (room(compact) >= content || content <= 0 || v.forced) return;
+        v.auto_folded = true;
+    };
+    // A lesson recorded on a game whose panel shows nothing yet: the notation keeps its room all the same.
+    const bool bare = v.key.empty() || v.closed || (!v.media.video && !v.media.lesson && v.error.empty());
+    if (bare && lesson_rec_) {
+        v.drawn = ImGui::GetFrameCount();
+        lessonRoom(0.0f);
+        v.below = ImGui::GetContentRegionAvail().y;
+        return;
+    }
+    if (bare) return;  // a folder of pictures only
     v.drawn           = ImGui::GetFrameCount();
     const float width = ImGui::GetContentRegionAvail().x;
     // The title: folded or not, the file, the sync toggle, ×.
@@ -607,27 +688,61 @@ void App::drawVideoPanel() {
             v.forced = false;
         }
     }
-    ImGui::SetItemTooltip("%s", shut ? TR("Show the video") : TR("Fold the video: its sound plays on"));
+    const bool recording = lesson_rec_.has_value();
+    const bool lesson    = (v.lesson_mode && v.media.lesson) || recording;  // the lesson while one is recorded
+    ImGui::SetItemTooltip(
+        "%s", lesson ? (shut ? TR("Show the lesson's chapters") : TR("Fold the lesson's chapters: its voice plays on"))
+                     : (shut ? TR("Show the video") : TR("Fold the video: its sound plays on")));
     ImGui::SameLine();
     ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted(TR("Video"));
+    // A video and a lesson (#186): one at a time, "Lesson · Video"; the video waits for the end of a recording.
+    if (v.media.video && (v.media.lesson || recording)) {
+        for (const bool which : {true, false}) {
+            if (!which) {
+                ImGui::SameLine(0, px(4));
+                ImGui::TextDisabled("·");
+                ImGui::SameLine(0, px(4));
+            }
+            ImGui::PushStyleColor(ImGuiCol_Text,
+                                  which == lesson ? ui::ACCENT : ImGui::GetColorU32(ImGuiCol_TextDisabled));
+            ImGui::TextUnformatted(which ? TR("Lesson") : TR("Video"));
+            ImGui::PopStyleColor();
+            if (ImGui::IsItemClicked() && which != lesson && !recording) setLessonMode(which);
+            ImGui::SetItemTooltip("%s", which       ? TR("The lesson recorded on the board")
+                                        : recording ? TR("The video attached: it plays again once the recording stops")
+                                                    : TR("The video attached"));
+        }
+    } else {
+        ImGui::TextUnformatted(lesson ? TR("Lesson") : TR("Video"));
+    }
     ImGui::SameLine();
-    ImGui::TextDisabled("%s", name.c_str());
-    if (!name.empty() && ImGui::IsItemHovered())
+    if (lesson) {
+        // While it is recorded: its length so far, its chapters with those recorded.
+        const auto length = recording ? lesson_rec_->recorder->time() : v.media.lesson->duration;
+        const auto count =
+            (v.media.lesson ? v.media.lesson->chapters.size() : 0) + (recording ? lesson_rec_->chapters.size() : 0);
+        ImGui::TextDisabled(
+            "%s", trf("{} · {}", video::clockText(length), trn("{} chapter", "{} chapters", count, count)).c_str());
+        ImGui::SetItemTooltip("%s", TR("Recorded on the board: the voice, and the board following it step by step. "
+                                       "Other programs call this a voice-over or an audio commentary."));
+    } else {
+        ImGui::TextDisabled("%s", name.c_str());
+    }
+    if (!lesson && !name.empty() && ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", (pathText(v.file) + "\n" +
                                  (v.media.video->linked ? std::string(TR("Linked where it is"))
                                                         : std::string(TR("Copied into the game's media folder"))))
                                     .c_str());
     const char* sync_label = TR("Sync to the moves");
-    const float right      = ImGui::GetFrameHeight() + ImGui::CalcTextSize(sync_label).x + px(40);
+    const float right      = ImGui::GetFrameHeight() + (lesson ? 0.0f : ImGui::CalcTextSize(sync_label).x) + px(40);
     ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(8), width - right));
     ImGui::BeginDisabled(!videoShown());
     bool sync = v.sync;
     if (sync) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::ColorConvertU32ToFloat4(ui::ACCENT));
-    if (ImGui::Button(sync_label)) setVideoSync(!v.sync);
+    if (!lesson && ImGui::Button(sync_label)) setVideoSync(!v.sync);
     if (sync) ImGui::PopStyleColor();
     ImGui::EndDisabled();
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+    if (!lesson && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
         ImGui::BeginTooltip();
         ImGui::PushTextWrapPos(ImGui::GetFontSize() * 26);
         ImGui::TextUnformatted(
@@ -650,14 +765,34 @@ void App::drawVideoPanel() {
                            trf("Syncing · a click on a move, or →, marks it at {}",
                                video::clockText(v.player ? v.player->time() : 0.0))
                                .c_str());
-    layoutVideo(width, ImGui::GetContentRegionAvail().y);
-    if (!v.folded && v.auto_folded) {
+    if (lesson)
+        lessonRoom(v.lesson_h > 0 ? v.lesson_h : ImGui::GetTextLineHeightWithSpacing());
+    else
+        layoutVideo(width, ImGui::GetContentRegionAvail().y);
+    if (!lesson && !v.folded && v.auto_folded) {
         ImGui::PushTextWrapPos();
         ImGui::TextDisabled("%s", TR("Folded: the window leaves the moves no room for it. The arrow shows it small."));
         ImGui::PopTextWrapPos();
     }
 
-    if (!v.folded && !v.auto_folded) {
+    if (lesson && !v.folded && !v.auto_folded) {
+        // A lesson has no picture: its chapters in its place, the current one highlighted, each a click away (#186).
+        const float top = ImGui::GetCursorPosY();
+        drawLessonChapters(width);
+        if (v.player && !v.player->problem().empty()) {
+            ImGui::PushTextWrapPos();
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", v.player->problem().c_str());
+            ImGui::PopTextWrapPos();
+        }
+        if (!v.player && !v.error.empty()) {
+            ImGui::PushTextWrapPos();
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", v.error.c_str());
+            ImGui::PopTextWrapPos();
+        }
+        v.lesson_h = ImGui::GetCursorPosY() - top;  // the room it takes, for the next frame's
+    } else if (lesson) {
+        if (v.player) v.player->frame(v.frame, v.serial);
+    } else if (!v.folded && !v.auto_folded) {
         const float height = v.height;
         const ImVec2 at    = ImGui::GetCursorScreenPos();
         auto* dl           = ImGui::GetWindowDrawList();
@@ -716,6 +851,65 @@ void App::drawVideoPanel() {
     ImGui::PopID();
 }
 
+void App::setLessonMode(bool lesson) {
+    auto& v = video_;
+    if (v.lesson_mode == lesson) return;
+    v.lesson_mode = lesson && v.media.lesson;
+    v.sync        = false;
+    v.places_key  = 0;  // its marks found again
+    openVideoPanel(true);
+}
+
+void App::drawLessonChapters(float width) {
+    auto& v = video_;
+    if (!v.media.lesson && !lesson_rec_) return;
+    // The lesson's chapters; while one is recorded, those recorded so far after them, the last one current.
+    std::vector<study::LessonChapter> chapters;
+    if (v.media.lesson) chapters = v.media.lesson->chapters;
+    std::optional<std::size_t> now;
+    if (lesson_rec_) {
+        chapters.insert(chapters.end(), lesson_rec_->chapters.begin(), lesson_rec_->chapters.end());
+        if (!chapters.empty()) now = chapters.size() - 1;
+    } else {
+        now = study::chapterAt(*v.media.lesson, v.player ? v.player->time() : 0.0);
+    }
+    if (chapters.empty()) {
+        const auto steps = v.media.lesson ? v.media.lesson->steps.size() : 0;
+        ImGui::TextDisabled("%s",
+                            trn("{} board change, no chapter", "{} board changes, no chapter", steps, steps).c_str());
+        return;
+    }
+    // Wrapped as words: "1 · The French advance (0:00)", each a click away; never the keyboard's focus, so that Space
+    // stays the lesson's play and pause.
+    ImGui::PushItemFlag(ImGuiItemFlags_NoNav, true);
+    float x = 0;
+    for (std::size_t i = 0; i < chapters.size(); ++i) {
+        const auto& c = chapters[i];
+        // "2 · Black's plan (0:54)" once named, "Chapter 2 (0:54)" while it keeps its default name.
+        const auto label =
+            fmt::format("{} ({})###chapter{}", lesson::chapterName(i, c.title), video::clockText(c.time), i);
+        const auto shown = label.substr(0, label.find("###"));
+        const float w    = ImGui::CalcTextSize(shown.c_str()).x;
+        if (i > 0) {
+            if (x + px(12) + w <= width)
+                ImGui::SameLine(0, px(12));
+            else
+                x = 0;
+        }
+        const bool current = now && *now == i;
+        ImGui::PushStyleColor(ImGuiCol_Text, current ? ui::ACCENT : ImGui::GetColorU32(ImGuiCol_TextDisabled));
+        if (current) ImGui::PushFont(ui::titleFont(), 0.0f);
+        if (ImGui::Selectable(label.c_str(), false, 0, ImVec2(w, 0)) && v.player) videoSeek(c.time);
+        if (current) ImGui::PopFont();
+        ImGui::PopStyleColor();
+        ImGui::SetItemTooltip("%s", trf("Chapter {} · {} · {} and {} go from one to the next", i + 1,
+                                        video::clockText(c.time), keyText("previous_chapter"), keyText("next_chapter"))
+                                        .c_str());
+        x += w + px(12);
+    }
+    ImGui::PopItemFlag();
+}
+
 void App::layoutVideo(float width, float rest) {
     auto& v           = video_;
     const float H     = ImGui::GetIO().DisplaySize.y;
@@ -762,7 +956,7 @@ bool App::videoCompact() const { return video_.compact && video_.drawn == ImGui:
 // The controls, under the board
 
 float App::videoControlsHeight() const {
-    if (!videoShown()) return 0.0f;
+    if (!videoShown() || lesson_rec_) return 0.0f;  // a lesson recorded: its bar instead (#186)
     // The buttons, the timeline, and the keys' line (two when the board is narrow).
     return ImGui::GetFrameHeightWithSpacing() + std::floor(ImGui::GetFontSize() * 1.4f) +
            ImGui::GetStyle().ItemSpacing.y + 2 * ImGui::GetTextLineHeightWithSpacing();
@@ -823,14 +1017,27 @@ void App::drawVideoControls(float width) {
                       ImGui::GetColorU32(ImGuiCol_FrameBg), track / 2);
     const float done = d > 0 ? static_cast<float>(std::clamp(t / d, 0.0, 1.0)) * width : 0.0f;
     dl->AddRectFilled(ImVec2(at.x, mid - track / 2), ImVec2(at.x + done, mid + track / 2), ui::ACCENT, track / 2);
-    for (std::size_t i = 0; i < v.media.marks.size(); ++i) {
+    const bool lesson = v.lesson_mode && v.media.lesson;
+    // A tick at each mark; a lesson's at each chapter (#186).
+    for (std::size_t i = 0; !lesson && i < v.media.marks.size(); ++i) {
         if (d <= 0) break;
         const float x    = at.x + static_cast<float>(std::clamp(v.media.marks[i].time / d, 0.0, 1.0)) * width;
         const bool found = i < v.places.size() && v.places[i];
         dl->AddRectFilled(ImVec2(x - 1, at.y + px(2)), ImVec2(x + 1, at.y + h - px(2)),
                           found ? ImGui::GetColorU32(ImGuiCol_Text) : ImGui::GetColorU32(ImGuiCol_TextDisabled));
     }
-    if (hover) {
+    for (std::size_t i = 0; lesson && i < v.media.lesson->chapters.size() && d > 0; ++i) {
+        const float x = at.x + static_cast<float>(std::clamp(v.media.lesson->chapters[i].time / d, 0.0, 1.0)) * width;
+        dl->AddRectFilled(ImVec2(x - 1, at.y + px(1)), ImVec2(x + 1, at.y + h - px(1)),
+                          ImGui::GetColorU32(ImGuiCol_Text));
+    }
+    if (hover && lesson) {
+        const double at_mouse = toTime(ImGui::GetIO().MousePos.x);
+        std::string tip       = controlTime(at_mouse);
+        if (const auto c = study::chapterAt(*v.media.lesson, at_mouse))
+            tip += " · " + lesson::chapterName(*c, v.media.lesson->chapters[*c].title);
+        ImGui::SetTooltip("%s", tip.c_str());
+    } else if (hover) {
         const double at_mouse = toTime(ImGui::GetIO().MousePos.x);
         std::string tip       = controlTime(at_mouse);
         for (std::size_t i = 0; i < v.media.marks.size() && i < v.places.size(); ++i) {
@@ -844,25 +1051,32 @@ void App::drawVideoControls(float width) {
     }
     // Wrapped at the board's width: the column is the board's.
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
-    ImGui::TextDisabled("%s",
-                        trf("{}: play and pause · {} {}: ten seconds · a click on a marked move goes to its moment",
-                            keys::name("replay"), keyText("video_back"), keyText("video_forward"))
-                            .c_str());
+    ImGui::TextDisabled("%s", (lesson ? trf("{}: play and pause · {} {}: ten seconds · a click on a move goes to its "
+                                            "moment · {} {}: the chapters",
+                                            keys::name("replay"), keyText("video_back"), keyText("video_forward"),
+                                            keyText("previous_chapter"), keyText("next_chapter"))
+                                      : trf("{}: play and pause · {} {}: ten seconds · a click on a marked move goes "
+                                            "to its moment",
+                                            keys::name("replay"), keyText("video_back"), keyText("video_forward")))
+                                  .c_str());
     ImGui::PopTextWrapPos();
     ImGui::PopID();
 }
 
 void App::videoKeys() {
-    if (!videoShown() || !keyboard::available()) return;
+    if (!videoShown() || !keyboard::available() || lesson_rec_) return;
     auto& p = *video_.player;
     if (keys::pressed("video_back")) videoSeek(std::max(0.0, p.time() - 10));
     if (keys::pressed("video_forward")) videoSeek(std::min(p.duration(), p.time() + 10));
+    if (video_.lesson_mode && keys::pressed("next_chapter")) lessonChapterStep(1);  // #186
+    if (video_.lesson_mode && keys::pressed("previous_chapter")) lessonChapterStep(-1);
 }
 
 // ---------------------------------------------------------------------------
 // Saving the game: its media taken along
 
 std::string App::carryBoardMedia(const fs::path& root, bool move) {
+    if (lesson_rec_) stopLessonRecording();  // its files written whole before the folder goes (#186)
     const auto id = study::mediaId(board_.tree.main);
     if (id.empty()) return id;
     const auto from = boardMediaFolder();

@@ -6,6 +6,7 @@
 // replayable lines of a page of HTML. The documents of the other printables (a repertoire, a dossier, an opening
 // report, a crosstable) are made where their views are, from the same blocks (publish_doc.hpp).
 
+#include <filesystem>
 #include <memory>
 #include <optional>
 #include <string>
@@ -24,6 +25,7 @@ struct PrintGame {
     MoveNotes start_notes;
     std::string white, black;    // as shown
     std::vector<int> key_plies;  // its key moments, plies of the game: the review's mistakes when it has one
+    std::filesystem::path media;  // its media folder (#186): the comments' pictures printed under them; none: left out
 };
 
 enum class DiagramsAt : int { KeyMoments = 0, MarkedComments, EveryTenMoves, None };

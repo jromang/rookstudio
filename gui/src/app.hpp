@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <deque>
 #include <filesystem>
+#include <fstream>
 #include <functional>
 #include <future>
 #include <map>
@@ -90,6 +91,7 @@
 #include "jobs.hpp"
 #include "key_bindings.hpp"
 #include "layout.hpp"
+#include "lesson_recorder.hpp"
 #include "lichess_account.hpp"
 #include "lichess_board.hpp"
 #include "lichess_broadcasts.hpp"
@@ -2799,8 +2801,9 @@ class App {
     std::shared_ptr<const publish::PieceShapes> exportPieces();
     publish::DocumentLook exportLook();
     void openBoardExport(int format = -1);
-    [[nodiscard]] static bool exportHasVideo(const ExportSheet& e) { return e.video; }  // its game's video (#186)
-    [[nodiscard]] static bool mediaHasVideo(const std::filesystem::path& folder);
+    // Its game's video, lesson or pictures (#186): its page is a folder.
+    [[nodiscard]] static bool exportHasVideo(const ExportSheet& e) { return e.video; }
+    [[nodiscard]] static bool mediaHasVideo(const std::filesystem::path& folder, const GameTree& tree);
     void openDatabaseExport(bool all, int format = -1);  // the Databases page's chosen game, or its filter's games
     void openRepertoirePrint(std::size_t index);
     void openDossierExport(bool html);
@@ -3643,6 +3646,18 @@ class App {
         double dragging        = -1;                             // the time the timeline is dragged to
         int drawn              = -10;                            // the frame it was drawn last: paused when it is not
         std::vector<std::string> asked;  // --focus board-video's options, done once its video is open
+        // A lesson recorded on the board (#186, part 2): the panel plays its voice, its picture area the chapters, the
+        // board following its steps. With a video too, one at a time ("Lesson · Video").
+        bool lesson_mode = false;
+        std::vector<study::MediaMark> shown_marks;  // the video's marks, or each move's first time in the lesson
+        int applied      = -1;                      // the lesson's step the board was put at last
+        int applied_line = -1, applied_ply = 0;     // where it put it
+        std::size_t applied_tree = 0;               // the game's moves then: a move played pauses it
+        bool resume              = false;           // paused by a gesture: ▶ puts the board back at its step
+        bool skipped_said        = false;           // a step's move no longer in the game, said once
+        std::vector<bool>
+            marks_shown;     // a lesson's: which of shown_marks the notation marks "▶ 6:40" (the others seek)
+        float lesson_h = 0;  // the height its chapters took, as the last frame drew them
         // Its room in the column (layoutVideo()): the picture's height; the notation's help and symbol bars giving
         // way (compact), shown all the same (bars); folded by itself when even that leaves the moves too little
         // (auto_folded), shown at its smallest when unfolded then (forced). What the last frames measured: the
@@ -3701,6 +3716,110 @@ class App {
     [[nodiscard]] std::string carryBoardMedia(const std::filesystem::path& root, bool move);
     [[nodiscard]] bool boardMediaUnsaved() const;  // the game's media in the profile, the game saved nowhere yet
     [[nodiscard]] std::string boardPgnFor(const std::filesystem::path& file);  // its media copied beside `file`
+    // A lesson recorded on the board (#186, part 2, mockup M24, board "Lesson"; view_board_lesson.cpp): Ctrl+R records
+    // the voice (the microphone of Settings › Sounds), the moves played (into the game), the arrows and squares drawn
+    // and the going back and forth, each a step at its time of the voice, into the game's media folder; the recording
+    // bar under the board; Alt+C a new chapter, typed in place. Played back in the video's panel, the board following.
+    struct LessonRecording {
+        std::unique_ptr<lesson::Recorder> recorder;
+        std::filesystem::path folder;
+        study::LessonJournal journal;            // its head: the voice written, what it becomes, its start
+        std::ofstream out;                       // the journal, written as it goes
+        std::optional<study::BoardShown> shown;  // the board as last recorded
+        std::size_t moves = 0;                   // the game's moves then: more, a move was played
+        std::string game;                        // attachKey(): another game on the Board ends it
+        bool continuing = false;
+        int chapter     = 1;  // its number, its title, its time
+        std::string title;
+        double chapter_at = 0;
+        bool naming       = false;  // a new chapter's title typed in place
+        bool name_focus   = false;
+        std::array<char, 128> name{};
+        int steps = 0;
+        BoardPage::Snapshot before;  // the game when it started: Ctrl+Z after it brings it back in one step
+        int changes = 0;             // its changes counted then
+        std::vector<study::LessonChapter> chapters;  // those recorded so far, listed in the panel meanwhile
+        bool video_before = false;                   // the panel showed the video: it shows it again after
+    };
+    std::optional<LessonRecording> lesson_rec_;
+    // A card in the column: no microphone (R6), a recording cut short (keep or remove, what goes said), a lesson's
+    // removal previewed.
+    struct LessonCard {
+        enum class Kind { NoMicrophone, Interrupted, Remove } kind = Kind::NoMicrophone;
+        std::string text;
+        std::filesystem::path folder;
+        study::LessonJournal journal;  // a recording cut short
+        double cut = 0;                // where its voice ends
+        study::GameMedia media;        // a lesson removed
+        std::vector<std::filesystem::path> files;
+        uint64_t bytes = 0;
+    };
+    std::optional<LessonCard> lesson_card_;
+    // Settings › Sounds: the microphones found, the one tested and its level (stopped once the page is left).
+    lesson::Meter mic_meter_;
+    int mic_meter_drawn_ = -10;
+    std::string mic_error_;
+    std::vector<std::string> mic_list_;
+    bool mic_listed_       = false;
+    bool scroll_to_sounds_ = false;
+    [[nodiscard]] bool lessonRecording() const { return lesson_rec_.has_value(); }
+    void toggleLessonRecording();  // Ctrl+R
+    void startLessonRecording();
+    void stopLessonRecording();
+    void pauseLessonRecording();
+    void newLessonChapter();   // Alt+C while recording
+    void nameLessonChapter();  // the title typed kept
+    void pollLesson();         // each frame: the board's changes recorded, Settings' meter stopped off its page
+    void drawLessonBar(float width);
+    [[nodiscard]] float lessonBarHeight() const;
+    void drawLessonCard();
+    void offerInterruptedLesson(const std::filesystem::path& folder);
+    void keepInterruptedLesson();
+    void dropInterruptedLesson();
+    // A journal's steps merged into media.json, the voice put in place, the journal removed; `recorded` the length when
+    // the voice cannot be read.
+    bool finishLessonJournal(const std::filesystem::path& folder, double recorded, std::string& error);
+    void askRemoveLesson();
+    void removeLesson();
+    void openSoundsSettings();
+    void applyLessonStep(std::size_t index);
+    void followLesson();  // played back: the board at the step of the voice's time
+    [[nodiscard]] const study::LessonStep* lessonStepShown() const;  // its arrows and squares on the board
+    void lessonChapterStep(int delta);                               // Alt+→ Alt+←
+    void setLessonMode(bool lesson);                                 // the panel's "Lesson · Video"
+    void drawLessonChapters(float width);                            // in the panel, in place of a picture
+    bool drawMicrophoneSetting(appearance::Settings& s, float label);
+    // A picture in a comment (#186): Ctrl+L's "A picture…" copies a JPEG or PNG file into the game's media folder
+    // ("pictures/"), the comment's command naming it; a thumbnail under the comment, decoded in the background and
+    // kept; a click enlarges it over the notation, Escape or a click closing it; a missing file offers "Find it…".
+    struct PictureDecoded {
+        std::vector<uint8_t> rgba;
+        int width = 0, height = 0;
+        std::string error;
+    };
+    struct PictureView {
+        ImTextureID texture = ImTextureID_Invalid;
+        int width = 0, height = 0;
+        bool missing = false;
+        std::string error;
+        std::shared_ptr<std::future<PictureDecoded>> job;
+    };
+    std::map<std::string, PictureView> picture_views_;  // by the file's absolute path
+    struct PictureZoom {
+        std::filesystem::path file;
+        std::string caption;
+    };
+    std::optional<PictureZoom> picture_zoom_;
+    std::pair<int, int> picture_menu_{-1, 0};  // the move whose picture a right click opened its menu for
+    std::string picture_menu_file_;
+    void askCommentPicture();  // the file dialog, from Ctrl+L's card
+    // The file copied into "pictures/", its command in the comment; a picture missing, the file chosen put where the
+    // comment names it.
+    void insertCommentPicture(const std::filesystem::path& file);
+    void findCommentPicture(const std::filesystem::path& wanted);
+    [[nodiscard]] const PictureView& pictureView(const std::filesystem::path& file);
+    // The picture enlarged over the notation; true while it is shown.
+    bool drawPictureZoom();
     void focusMerge(const std::string& word, const std::string& file);  // --focus board-merge=FILE and the others
     // A link of a comment (#185): a web page opened in the browser, a quoted game on the Board (the game shown kept in
     // the recent ones), found again by its headers when its database no longer has it under its number.

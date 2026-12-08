@@ -1333,6 +1333,9 @@ void App::drawBoardPage() {
             if (step == NavStep::Next && b.ply == before + 1 && video_.sync) videoMarkMove(b.line, b.ply);
         }
         videoKeys();
+        // A lesson recorded (#186): Ctrl+R starts and stops it, Alt+C a new chapter while it records.
+        if (chessBoard() && keys::pressedAnywhere("lesson_record")) toggleLessonRecording();
+        if (lesson_rec_ && keys::pressed("lesson_chapter")) newLessonChapter();
         if (chessBoard() && keys::pressedAnywhere("flip")) b.flip = !b.flip;
         if (b.ply != before) b.preview.reset();
         if (ImGui::IsKeyPressed(ImGuiKey_Escape)) {
@@ -1365,7 +1368,8 @@ void App::drawBoardPage() {
     if (keys && !b.editor && letter(ImGuiKey_X, "threat")) setBoardThreat(!b.threat_on);
     // Space: the game replayed by itself, or stopped (#196); the keyboard's navigation keeps it on a focused button.
     // While a video is there (#186), Space plays and pauses it.
-    if (keys && chessBoard() && keyboard::available() && !ImGui::GetIO().NavVisible && keys::pressed("replay")) {
+    if (keys && chessBoard() && keyboard::available() && !ImGui::GetIO().NavVisible && keys::pressed("replay") &&
+        !lesson_rec_) {  // the microphone listening: nothing played over it
         if (videoShown()) {
             auto& player = *video_.player;
             player.playing() ? player.pause() : player.play();
@@ -1472,7 +1476,8 @@ void App::drawBoardPage() {
     const float under   = ImGui::GetTextLineHeightWithSpacing() * 2 + ImGui::GetFrameHeightWithSpacing() * 2 +
                           (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f) +
                           (chessBoard() && b.overlay_bar ? ImGui::GetFrameHeightWithSpacing() : 0.0f) +
-                          videoControlsHeight();  // a video's controls under the board (#186)
+                          videoControlsHeight() +  // a video's controls under the board (#186)
+                          lessonBarHeight();       // a lesson's recording bar (#186)
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
@@ -2395,12 +2400,19 @@ void App::drawBoardColumn(float size) {
     // The marks of the move shown, and the arrow being drawn (the Chess space).
     if (chessBoard()) {
         const MoveNotes& notes = b.ply > 0 ? b.game.moves[static_cast<std::size_t>(b.ply - 1)].notes : b.start_notes;
-        for (const auto& a : notes.arrows)
+        const auto* arrows     = &notes.arrows;
+        const auto* squares    = &notes.squares;
+        // A lesson played back (#186): the arrows and squares of its step, as they were drawn then.
+        if (const auto* step = lessonStepShown()) {
+            arrows  = &step->arrows;
+            squares = &step->squares;
+        }
+        for (const auto& a : *arrows)
             if (a.from >= 0 && a.to >= 0)
                 decor.arrows.push_back(
                     {chess::Move::make<chess::Move::NORMAL>(chess::Square(a.from), chess::Square(a.to)),
                      markColour(a.colour, false)});
-        for (const auto& s : notes.squares)
+        for (const auto& s : *squares)
             if (s.from >= 0) decor.tints.push_back({chess::Square(s.from), markColour(s.colour, true)});
         if (b.mark_from && b.mark_hover && *b.mark_hover != *b.mark_from)
             decor.arrows.push_back({chess::Move::make<chess::Move::NORMAL>(*b.mark_from, *b.mark_hover),
@@ -2618,7 +2630,10 @@ void App::drawBoardColumn(float size) {
         }
     }
     drawToLichessResult(size);  // a game shared, a position played out (#54)
-    if (chessBoard()) drawVideoControls(size);  // a video attached to the game (#186)
+    if (chessBoard()) {
+        drawLessonBar(size);                        // a lesson being recorded (#186)
+        if (!lesson_rec_) drawVideoControls(size);  // a video attached to the game, or a lesson played back (#186)
+    }
 }
 
 void App::drawPromotionPopup(const chess::Board& board) {
@@ -3156,6 +3171,8 @@ void App::drawBoardMoves(float height) {
         drawBoardEarlier();  // in place of the moves (#188)
     } else if (b.clean_open && chessBoard() && b.game_tab == 0) {
         drawBoardClean();  // in place of the moves (#184)
+    } else if (picture_zoom_ && chessBoard() && b.game_tab == 0 && drawPictureZoom()) {
+        // A comment's picture enlarged over the notation (#186): Escape or a click closes it.
     } else if (total == 0 && main.moves.empty() && main.pending.empty()) {
         ImGui::TextDisabled("%s", TR("Play a move on the board, or open a game."));
     } else {
@@ -3182,6 +3199,41 @@ void App::drawBoardMoves(float height) {
         };
         std::vector<CommentAt> comments;
         std::vector<CommentLink> links;  // the comments' links, by their notation id past kLinkIds (#185)
+        // The comments' pictures (#186), by their notation id past PICTURE_IDS: a thumbnail under the comment.
+        struct PictureAt {
+            std::filesystem::path file;
+            std::string name, caption;
+            int line = -1, ply = 0;
+            bool missing = false;
+        };
+        std::vector<PictureAt> pictures;
+        std::optional<std::filesystem::path> media_folder;  // found once, when a picture asks for it
+        const auto picture_items = [&](const MoveNotes& notes, int line, int ply, float indent) {
+            for (const auto& p : study::picturesOf(notes.commands)) {
+                if (!media_folder) media_folder = boardMediaFolder();
+                PictureAt at;
+                at.file = *media_folder / std::filesystem::path(std::u8string(p.file.begin(), p.file.end()));
+                const auto name =
+                    std::filesystem::path(std::u8string(p.file.begin(), p.file.end())).filename().u8string();
+                at.name          = std::string(name.begin(), name.end());
+                at.caption       = p.caption;
+                at.line          = line;
+                at.ply           = ply;
+                const auto& view = pictureView(at.file);
+                at.missing       = view.missing;
+                NotationItem item;
+                item.kind            = NotationItem::Kind::Picture;
+                item.picture         = view.texture;
+                item.picture_aspect  = view.height > 0 ? static_cast<float>(view.width) / view.height : 0.0f;
+                item.picture_missing = view.missing;
+                item.text            = view.error.empty() ? at.name : at.name + " · " + view.error;
+                item.title           = p.caption;
+                item.indent          = indent;
+                item.id              = PICTURE_IDS + static_cast<int>(pictures.size());
+                items.push_back(std::move(item));
+                pictures.push_back(std::move(at));
+            }
+        };
         // A comment in several languages (#190, mockup M24, board "Languages"): the text in the interface's language,
         // else English, else the first, a pill clicked showing another; the untagged text before it.
         const char* ui_lang = i18n::languageCode();
@@ -3414,12 +3466,15 @@ void App::drawBoardMoves(float height) {
                     langPills(m.notes.before_langs, shown, indent_of(depth));
                     number = true;
                 }
-                // The video's time at the move (#186, M24 board "Lesson"): "▶ 6:40", small, before it.
+                // The video's time at the move (#186, M24 board "Lesson"): "▶ 6:40", small, before it; a lesson's
+                // sparsely (each chapter's first move, the moves it stays on), its other moves a click away all the
+                // same.
                 if (proto)
-                    if (const auto mark = videoMarkAt(line, ply + 1)) {
+                    if (const auto mark = videoMarkAt(line, ply + 1);
+                        mark && *mark < video_.marks_shown.size() && video_.marks_shown[*mark]) {
                         NotationItem t;
                         t.kind   = NotationItem::Kind::Tag;
-                        t.text   = "▶ " + video::clockText(video_.media.marks[*mark].time);
+                        t.text   = "▶ " + video::clockText(video_.shown_marks[*mark].time);
                         t.colour = ui::ACCENT;
                         t.id     = VIDEO_MARK_IDS + static_cast<int>(*mark);
                         items.push_back(std::move(t));
@@ -3541,6 +3596,12 @@ void App::drawBoardMoves(float height) {
                             block(shown.text, indent, line, ply + 1);
                         langPills(m.notes.assistant_langs, shown, indent);
                         number = true;
+                    }
+                    // The pictures of its comments (#186), under them.
+                    if (!m.notes.commands.empty()) {
+                        const auto before = items.size();
+                        picture_items(m.notes, line, ply + 1, indent);
+                        if (items.size() > before) number = true;
                     }
                 }
                 // A diagram after the move, marked or a key moment of the review (#183).
@@ -3732,21 +3793,25 @@ void App::drawBoardMoves(float height) {
             ev.clicked >= FOLD_IDS && ev.clicked - FOLD_IDS < static_cast<int>(b.tree.variations.size());
         // A video's mark (#186): a click goes to its time, a right click offers to take it off.
         const auto video_mark = [&](int id) -> std::optional<std::size_t> {
-            if (id < VIDEO_MARK_IDS || id - VIDEO_MARK_IDS >= static_cast<int>(video_.media.marks.size()))
+            if (id < VIDEO_MARK_IDS || id - VIDEO_MARK_IDS >= static_cast<int>(video_.shown_marks.size()))
                 return std::nullopt;
             return static_cast<std::size_t>(id - VIDEO_MARK_IDS);
         };
         if (const auto m = video_mark(ev.hovered); m && *m < video_.places.size() && video_.places[*m])
-            ImGui::SetTooltip("%s", trf("At {} in the video · a click goes there; a right click takes the time off",
-                                        video::clockText(video_.media.marks[*m].time))
-                                        .c_str());
-        if (const auto m = video_mark(ev.right_clicked)) {
+            ImGui::SetTooltip(
+                "%s",
+                (video_.lesson_mode ? trf("At {} in the lesson, the first time it shows this move · a click goes there",
+                                          video::clockText(video_.shown_marks[*m].time))
+                                    : trf("At {} in the video · a click goes there; a right click takes the time off",
+                                          video::clockText(video_.shown_marks[*m].time)))
+                    .c_str());
+        if (const auto m = video_mark(ev.right_clicked); m && !video_.lesson_mode) {
             video_.menu_mark = static_cast<int>(*m);
             ImGui::OpenPopup("##video_mark_menu");
         }
         if (ImGui::BeginPopup("##video_mark_menu")) {
             const int m = video_.menu_mark;
-            if (m >= 0 && m < static_cast<int>(video_.media.marks.size())) {
+            if (m >= 0 && m < static_cast<int>(video_.media.marks.size()) && !video_.lesson_mode) {
                 ImGui::TextDisabled(
                     "%s", ("▶ " + video::clockText(video_.media.marks[static_cast<std::size_t>(m)].time)).c_str());
                 if (ImGui::MenuItem(TR("Remove its time"))) {
@@ -3760,12 +3825,54 @@ void App::drawBoardMoves(float height) {
             }
             ImGui::EndPopup();
         }
-        if (const auto m = video_mark(ev.clicked)) {
-            const auto mark = video_.media.marks[*m];
+        // A comment's picture (#186): a click enlarges it, or finds it when it is missing; a right click offers to take
+        // it out of the comment.
+        const auto picture_at = [&](int id) -> const PictureAt* {
+            if (id < PICTURE_IDS || id - PICTURE_IDS >= static_cast<int>(pictures.size())) return nullptr;
+            return &pictures[static_cast<std::size_t>(id - PICTURE_IDS)];
+        };
+        if (const auto* p = picture_at(ev.hovered))
+            ImGui::SetTooltip(
+                "%s", p->missing ? trf("“{}” is not in the game's media folder · a click finds it", p->name).c_str()
+                                 : TR("A click enlarges it · a right click takes it out of the comment"));
+        if (const auto* p = picture_at(ev.right_clicked)) {
+            picture_menu_      = std::make_pair(p->line, p->ply);
+            picture_menu_file_ = p->name;
+            ImGui::OpenPopup("##picture_menu");
+        }
+        if (ImGui::BeginPopup("##picture_menu")) {
+            ImGui::TextDisabled("%s", picture_menu_file_.c_str());
+            if (ImGui::MenuItem(TR("Take the picture out of the comment"))) {
+                auto before = boardSnapshot();
+                if (MoveNotes* notes = notesAt(b.tree, picture_menu_.first, picture_menu_.second)) {
+                    const auto n = std::erase_if(notes->commands, [&](const std::string& c) {
+                        const auto p = study::readPicture(c);
+                        if (!p) return false;
+                        const auto name =
+                            std::filesystem::path(std::u8string(p->file.begin(), p->file.end())).filename().u8string();
+                        return std::string(name.begin(), name.end()) == picture_menu_file_;
+                    });
+                    if (n > 0) {
+                        boardChanged(std::move(before));
+                        b.game = lineOf(b.tree, b.line);
+                        boardToast(
+                            TR("The picture taken out of the comment; its file stays in the game's media folder"));
+                    }
+                }
+            }
+            ImGui::EndPopup();
+        }
+        if (const auto* p = picture_at(ev.clicked)) {
+            if (p->missing)
+                findCommentPicture(p->file);
+            else
+                picture_zoom_ = PictureZoom{p->file, p->caption};
+        } else if (const auto m = video_mark(ev.clicked)) {
+            const auto mark = video_.shown_marks[*m];
             if (*m < video_.places.size() && video_.places[*m])
                 showBoardLine(video_.places[*m]->first, video_.places[*m]->second);
             videoSeek(mark.time);
-            video_.followed = static_cast<int>(*m);
+            if (!video_.lesson_mode) video_.followed = static_cast<int>(*m);  // a lesson: its step found at the time
         } else if (fold_mark) {  // a variation's ▸ ▾, or what a folded one hides (#183)
             const int v = ev.clicked - FOLD_IDS;
             boardFoldVariation(v, !b.tree.variations[static_cast<std::size_t>(v)].folded);
@@ -3866,6 +3973,14 @@ void App::drawBoardMoves(float height) {
                 if (!tip.empty()) ImGui::SetTooltip("%s", tip.c_str());
             }
         }
+        // A move a lesson showed (#186): its moment, whether marked or not, after what the move's own tooltip says.
+        if (proto && video_.lesson_mode && ev.hovered > 0 && ev.hovered < kCommentIds)
+            if (const auto m = videoMarkAt(ev.hovered / 100000 - 1, ev.hovered % 100000)) {
+                ImGui::BeginTooltip();
+                ImGui::TextUnformatted(
+                    trf("▶ {} · a click goes there", video::clockText(video_.shown_marks[*m].time)).c_str());
+                ImGui::EndTooltip();
+            }
         // A null move (#183): what it is.
         if (proto && ev.hovered > 0 && ev.hovered < kCommentIds) {
             const auto hovered = lineOf(b.tree, ev.hovered / 100000 - 1);
@@ -3911,7 +4026,8 @@ void App::drawBoardMoves(float height) {
         const auto video_items = [&](int line, int ply) {
             if (!proto) return;
             ImGui::Separator();
-            if (const auto m = videoMarkAt(line, ply); m && ImGui::MenuItem(TR("Remove its time"))) {
+            if (const auto m = videoMarkAt(line, ply);
+                m && !video_.lesson_mode && ImGui::MenuItem(TR("Remove its time"))) {
                 study::removeMark(video_.media, video_.media.marks[*m].path);
                 saveVideoMedia();
             }
@@ -3920,6 +4036,14 @@ void App::drawBoardMoves(float height) {
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", TR("A video made elsewhere, played beside the board and synced to the moves. "
                                            "Other programs call this attaching media."));
+            // A lesson recorded on the board (#186): recorded, or continued; removed, its files shown first.
+            if (ImGui::MenuItem(lesson_rec_ ? TR("Stop recording the lesson") : TR("Record a lesson"),
+                                keys::name("lesson_record").c_str()))
+                toggleLessonRecording();
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", TR("The voice, the moves, the arrows and the going back and forth, each at its "
+                                           "time. Other programs call this a voice-over or an audio commentary."));
+            if (video_.media.lesson && !lesson_rec_ && ImGui::MenuItem(TR("Remove the lesson…"))) askRemoveLesson();
         };
         if (ImGui::BeginPopup("##move_menu")) {
             ImGui::TextDisabled("%s", boardMoveLabel(move_menu_ply_).c_str());

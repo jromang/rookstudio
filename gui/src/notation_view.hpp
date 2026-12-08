@@ -32,8 +32,10 @@ struct NotationItem {
     // `text` wrapped under them, and `hint` under it when there is one (the assistant's comment beside another, mockup
     // M11, board 5). Tag: a small text that stays on the line of the move before it, its id the move's (an engine's
     // evaluation and depth, mockup M12, board 8). Diagram: a small board on a line of its own (#183), `diagram`'s
-    // position drawn with `diagram_atlas`, only while it is in sight; a click on it is its id's.
-    enum class Kind { Move, Number, Text, Break, Field, Block, Tag, Diagram };
+    // position drawn with `diagram_atlas`, only while it is in sight; a click on it is its id's. Picture: a comment's
+    // picture on a line of its own (#186), about 96 pixels high, `picture` drawn in it (none: a box with its name in
+    // `text`, and "Find it…" when it is missing), its caption (`title`) under it; a click on it is its id's.
+    enum class Kind { Move, Number, Text, Break, Field, Block, Tag, Diagram, Picture };
     Kind kind = Kind::Move;
     std::string text;  // a move's SAN, a number ("12.", "12…"), a text
     ImU32 colour = 0;  // 0: the text's
@@ -62,6 +64,10 @@ struct NotationItem {
     std::string diagram;  // FEN
     BoardDecor diagram_decor;
     const PieceAtlas* diagram_atlas = nullptr;
+    // A picture (#186): its texture and its width for a height of 1, or missing.
+    ImTextureID picture  = ImTextureID_Invalid;
+    float picture_aspect = 0;
+    bool picture_missing = false;
 };
 
 struct NotationEvents {

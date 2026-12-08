@@ -359,6 +359,9 @@ bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string
     // quoted game whose words the comment no longer has, in none of its languages, goes.
     std::vector<std::string> links;
     for (auto& t : tabs) t.text = study::takeGameLinks(t.text, links);
+    // A picture inserted (#186): its command kept with the move's, the picture shown under the comment.
+    std::vector<std::string> pictures;
+    for (auto& t : tabs) t.text = study::takePictures(t.text, pictures);
     const auto place = edit.before ? study::CommentPlace::Before : study::CommentPlace::After;
     const auto other = edit.before ? study::CommentPlace::After : study::CommentPlace::Before;
     // An emptied tab removes its language; the one left when one was emptied, if it is the interface's, is untagged.
@@ -385,6 +388,9 @@ bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string
     for (auto& l : links)
         if (std::find(notes->commands.begin(), notes->commands.end(), l) == notes->commands.end())
             notes->commands.push_back(std::move(l));
+    for (auto& p : pictures)
+        if (std::find(notes->commands.begin(), notes->commands.end(), p) == notes->commands.end())
+            notes->commands.push_back(std::move(p));
     auto& slot       = study::untaggedOf(*notes, place);
     auto& slot_langs = study::langsOf(*notes, place);
     if (slot == untagged && slot_langs == langs && notes->commands == before_links) return false;

@@ -6,6 +6,7 @@
 
 #include <imgui_internal.h>  // the field's scroll: GetInputTextState
 
+#include "i18n.hpp"
 #include "ui.hpp"
 
 namespace fcg {
@@ -245,6 +246,45 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) ev.right_clicked = it.id;
             }
             y = d1.y + px(8), x = o.x, ++line, line_started = false;
+            continue;
+        }
+        if (it.kind == NotationItem::Kind::Picture) {
+            // A comment's picture on a line of its own (#186): a thumbnail, its caption under it; a click is its id's.
+            if (line_started) y += lh, ++line;
+            const float h  = px(96);
+            const float bx = o.x + it.indent + px(4);
+            const float w  = it.picture != ImTextureID_Invalid && it.picture_aspect > 0
+                                 ? std::min(h * it.picture_aspect, std::max(px(60), o.x + room - bx - px(4)))
+                                 : px(150);
+            const float ih = it.picture != ImTextureID_Invalid && it.picture_aspect > 0 ? w / it.picture_aspect : h;
+            const ImVec2 p0(bx, y + px(4)), p1(bx + w, y + px(4) + ih);
+            if (it.picture != ImTextureID_Invalid) {
+                dl->AddImageRounded(ImTextureRef(it.picture), p0, p1, ImVec2(0, 0), ImVec2(1, 1), IM_COL32_WHITE,
+                                    px(6));
+            } else {
+                dl->AddRectFilled(p0, p1, ImGui::GetColorU32(ImGuiCol_FrameBg), px(6));
+                dl->AddRect(p0, p1, ui::MUTED, px(6));
+                const std::string name =
+                    it.picture_missing ? it.text + "\n" + std::string(TR("missing · Find it…")) : it.text;
+                dl->AddText(font, fs * 0.85f, ImVec2(p0.x + px(8), p0.y + px(8)),
+                            it.picture_missing ? ui::WARN : ui::MUTED, name.c_str(), nullptr, w - px(16));
+            }
+            float bottom = p1.y;
+            if (!it.title.empty()) {
+                const float cs  = fs * 0.85f;
+                const auto size = font->CalcTextSizeA(cs, FLT_MAX, std::max(w, px(200)), it.title.c_str());
+                dl->AddText(font, cs, ImVec2(p0.x, p1.y + px(3)), ui::MUTED, it.title.c_str(), nullptr,
+                            std::max(w, px(200)));
+                bottom = p1.y + px(3) + size.y;
+            }
+            if (it.id >= 0 && window_hovered && mouse.x >= p0.x && mouse.x < p1.x && mouse.y >= p0.y &&
+                mouse.y < p1.y) {
+                ev.hovered = it.id;
+                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+                if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) ev.clicked = it.id;
+                if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) ev.right_clicked = it.id;
+            }
+            y = bottom + px(8), x = o.x, ++line, line_started = false;
             continue;
         }
         if (it.kind == NotationItem::Kind::Block) {

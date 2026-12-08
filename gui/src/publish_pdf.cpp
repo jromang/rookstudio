@@ -9,6 +9,8 @@
 #include <map>
 #include <set>
 
+#include <stb_image.h>  // compiled in engine_logos.cpp: a PNG decoded for its image (#186)
+
 #include <fmt/include/fmt/format.h>
 
 // stb_image_write's deflate, compiled with its PNG writer (screenshot.cpp); not declared in its header.
@@ -334,6 +336,51 @@ std::string drawingOps(const Drawing& d, double x, double y, Paints& paints) {
     return out;
 }
 
+// The comments' pictures (#186), each an image XObject once however many pages show it: a JPEG as it is (DCTDecode), a
+// PNG decoded, its transparency laid on white, deflated.
+class Images {
+   public:
+    explicit Images(Writer& w) : w_(w) {}
+    // The picture's name in the pages' resources; empty when it cannot be put in.
+    std::string name(const std::shared_ptr<const Picture>& p) {
+        if (!p) return {};
+        if (const auto it = names_.find(p.get()); it != names_.end()) return it->second;
+        int n = 0;
+        if (p->jpeg) {
+            n = w_.add(fmt::format("<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /{} "
+                                   "/BitsPerComponent 8 /Filter /DCTDecode /Length {} >>\nstream\n",
+                                   p->width, p->height, p->components == 1 ? "DeviceGray" : "DeviceRGB",
+                                   p->bytes.size()) +
+                       p->bytes + "\nendstream");
+        } else {
+            int w = 0, h = 0, channels = 0;
+            stbi_uc* rgba = stbi_load_from_memory(reinterpret_cast<const stbi_uc*>(p->bytes.data()),
+                                                  static_cast<int>(p->bytes.size()), &w, &h, &channels, 4);
+            if (!rgba) return names_[p.get()] = std::string();
+            std::string rgb(static_cast<std::size_t>(w) * h * 3, '\0');
+            for (std::size_t i = 0; i < static_cast<std::size_t>(w) * h; ++i) {
+                const unsigned a = rgba[i * 4 + 3];
+                for (int k = 0; k < 3; ++k)
+                    rgb[i * 3 + k] = static_cast<char>((rgba[i * 4 + k] * a + 255 * (255 - a)) / 255);
+            }
+            stbi_image_free(rgba);
+            n = w_.stream(rgb,
+                          fmt::format(" /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceRGB "
+                                      "/BitsPerComponent 8",
+                                      w, h));
+        }
+        const auto name = fmt::format("Im{}", names_.size());
+        resources_ += fmt::format("/{} {} 0 R ", name, n);
+        return names_[p.get()] = name;
+    }
+    [[nodiscard]] const std::string& resources() const noexcept { return resources_; }
+
+   private:
+    Writer& w_;
+    std::map<const Picture*, std::string> names_;
+    std::string resources_;
+};
+
 // What a page's content needs beside the page: the pieces, the fonts and how they were embedded, the shared paints.
 struct PageInk {
     const PieceShapes* pieces;
@@ -341,6 +388,7 @@ struct PageInk {
     const FontUses& uses;
     const EmbeddedFonts& embedded;
     Paints& paints;
+    Images& images;
 };
 
 // A page's content stream: its rectangles, its lines, its diagrams, then its texts.
@@ -356,6 +404,11 @@ std::string pageContent(const Page& page, const PageInk& ink) {
              " " + num(l.y1) + " l S Q\n";
     for (const auto& d : page.diagrams)
         if (ink.pieces) c += drawingOps(diagramDrawing(d.spec, *ink.pieces, d.board), d.x, d.y, ink.paints);
+    // The pictures, upright in the page's flipped space.
+    for (const auto& im : page.images)
+        if (const auto name = ink.images.name(im.picture); !name.empty())
+            c += "q " + num(im.w) + " 0 0 " + num(-im.h) + " " + num(im.x) + " " + num(im.y + im.h) + " cm /" + name +
+                 " Do Q\n";
     for (const auto& t : page.texts) {
         float x = t.x;
         for (const auto& run : shapeText(t.text, t.font)) {
@@ -416,7 +469,8 @@ std::string pdfBytes(const std::vector<Page>& pages, const PieceShapes* pieces, 
     auto uses           = fontUses(pages, fonts);
     const auto embedded = embedFonts(w, fonts, uses);
     Paints paints(w);
-    const PageInk ink{pieces, fonts, uses, embedded, paints};
+    Images images(w);
+    const PageInk ink{pieces, fonts, uses, embedded, paints, images};
 
     // The pages: each one's content made first, the shared paints it needs made with it.
     std::vector<int> page_ns;
@@ -430,8 +484,9 @@ std::string pdfBytes(const std::vector<Page>& pages, const PieceShapes* pieces, 
     std::string kids;
     for (const int n : page_ns) kids += fmt::format("{} 0 R ", n);
     w.set(pages_n, fmt::format("<< /Type /Pages /Kids [{}] /Count {} >>", kids, page_ns.size()));
-    w.set(resources_n, fmt::format("<< /ProcSet [/PDF /Text] /Font << {}>> /ExtGState << {}>> /Shading << {}>> >>",
-                                   embedded.resources, paints.gsResources(), paints.shResources()));
+    w.set(resources_n, fmt::format("<< /ProcSet [/PDF /Text /ImageC] /Font << {}>> /ExtGState << {}>> /Shading << {}>> "
+                                   "/XObject << {}>> >>",
+                                   embedded.resources, paints.gsResources(), paints.shResources(), images.resources()));
     std::string lang;
     for (const char ch : info.lang)
         if (std::isalnum(static_cast<unsigned char>(ch)) || ch == '-') lang += ch;

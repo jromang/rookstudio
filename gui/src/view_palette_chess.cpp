@@ -297,7 +297,26 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
                 if (video_.closed) openVideoPanel(true);
                 video_.folded = false;
             });
-        if (videoShown()) {
+        // A lesson recorded on the board (#186): recorded, paused, its chapters; played back chapter by chapter.
+        add(lesson_rec_ ? TR("Stop recording the lesson") : TR("Record a lesson"), TR("Board"),
+            [this] { toggleLessonRecording(); });
+        if (lesson_rec_) {
+            add(lesson_rec_->recorder->paused() ? TR("Resume the recording") : TR("Pause the recording"), TR("Board"),
+                [this] { pauseLessonRecording(); });
+            add(TR("A new chapter of the lesson"), TR("Board"), [this] { newLessonChapter(); });
+        }
+        if (videoShown() && video_.lesson_mode) {
+            add(TR("Next chapter"), TR("Board"), [this] { lessonChapterStep(1); });
+            add(TR("Previous chapter"), TR("Board"), [this] { lessonChapterStep(-1); });
+        }
+        if (video_.media.lesson && !lesson_rec_) {
+            add(TR("Remove the lesson…"), TR("Board"), [this] { askRemoveLesson(); });
+            if (video_.media.video)
+                add(video_.lesson_mode ? TR("Play the video instead of the lesson")
+                                       : TR("Play the lesson instead of the video"),
+                    TR("Board"), [this] { setLessonMode(!video_.lesson_mode); });
+        }
+        if (videoShown() && !video_.lesson_mode) {
             add(video_.sync ? TR("Stop syncing the video to the moves") : TR("Sync the video to the moves"),
                 TR("Board"), [this] { setVideoSync(!video_.sync); });
             add(TR("Play or pause the video · Space"), TR("Board"), [this] {

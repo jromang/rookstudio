@@ -2,16 +2,35 @@
 
 #include <algorithm>
 #include <cmath>
+#include <fstream>
+#include <iterator>
 #include <map>
 
 #include <SDL3/SDL_locale.h>
 #include <SDL3/SDL_stdinc.h>
+
+#include <stb_image.h>  // compiled in engine_logos.cpp: PNG and JPEG, from memory
 
 #include <fmt/include/fmt/format.h>
 
 #include "i18n.hpp"
 
 namespace fcg::publish {
+
+std::shared_ptr<const Picture> readPicture(const std::filesystem::path& file) {
+    std::ifstream in(file, std::ios::binary);
+    if (!in) return nullptr;
+    auto p       = std::make_shared<Picture>();
+    p->bytes     = std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    int channels = 0;
+    if (p->bytes.empty() || !stbi_info_from_memory(reinterpret_cast<const stbi_uc*>(p->bytes.data()),
+                                                   static_cast<int>(p->bytes.size()), &p->width, &p->height, &channels))
+        return nullptr;
+    p->jpeg       = p->bytes.size() > 2 && static_cast<unsigned char>(p->bytes[0]) == 0xFF &&
+                    static_cast<unsigned char>(p->bytes[1]) == 0xD8 && (channels == 1 || channels == 3);
+    p->components = channels;
+    return p;
+}
 
 Block title(std::string text) {
     Block b;
@@ -373,6 +392,25 @@ struct Layout {
         y += 4;
     }
 
+    // A comment's picture (#186): as wide as the column allows, 140 points high at most, its caption under it.
+    void picture(const Block& b) {
+        if (!b.picture || b.picture->width <= 0 || b.picture->height <= 0) return;
+        const float px_pt = 0.75f;  // a pixel at 96 per inch
+        const float s     = std::min({colWidth() / b.picture->width, 140.0f / b.picture->height, px_pt});
+        const float w = b.picture->width * s, h = b.picture->height * s;
+        const float caption = b.caption.empty() ? 0 : doc.size * 1.6f;
+        need(h + caption + 8);
+        page().images.push_back({colLeft(), y + 2, w, h, b.picture});
+        y += h + 4;
+        if (!b.caption.empty()) {
+            const float size = doc.size * 0.88f;
+            const auto t     = fitted(b.caption, FontId::Regular, size, colWidth());
+            text(colLeft(), y + size, {"", FontId::Regular, MUTED_COLOUR}, size, t);
+            y += caption;
+        }
+        y += 4;
+    }
+
     void bars(const Block& b) {
         const float size = doc.size * 0.9f, row_h = size * 1.6f;
         float label_w = 0;
@@ -436,6 +474,9 @@ struct Layout {
                 break;
             case Block::Kind::Diagram:
                 diagram(b);
+                break;
+            case Block::Kind::Picture:
+                picture(b);
                 break;
             case Block::Kind::Bars:
                 bars(b);
@@ -630,6 +671,7 @@ std::string documentHtml(const Document& doc) {
                 break;
             case Block::Kind::Space:
             case Block::Kind::PageBreak:
+            case Block::Kind::Picture:  // a document's page of HTML has no folder for it
                 break;
         }
     }

@@ -17,6 +17,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <tour/book_adapter.hpp>
+#include <tour/book_learning.hpp>
 #include <tour/pgn_book.hpp>
 #include <tour/runner.hpp>
 
@@ -24,6 +25,7 @@
 #include "own_temp.hpp"
 #include "polyglot_writer.hpp"
 #include "self_path.hpp"
+#include "test_support.hpp"
 
 #ifdef _WIN32
 #    include <windows.h>
@@ -144,7 +146,7 @@ struct AdapterProcess {
 // A match of the random mover with `book` of its own, up to `depth` plies, against itself without one; with
 // `restart`, both engines started again for every game.
 std::unique_ptr<TournamentState> ownBookMatch(const std::string& name, uint64_t games, const fs::path& book, int depth,
-                                              bool restart = false) {
+                                              bool restart = false, const fs::path& learning = {}) {
     const auto dir = fs::temp_directory_path() / name;
     fcg::test::removeAll(dir);
     TournamentSpec s;
@@ -162,8 +164,9 @@ std::unique_ptr<TournamentState> ownBookMatch(const std::string& name, uint64_t 
         p.engine.limit.nodes = 1;
         s.participants.push_back(p);
     }
-    s.participants[0].book       = book.string();
-    s.participants[0].book_depth = depth;
+    s.participants[0].book          = book.string();
+    s.participants[0].book_depth    = depth;
+    s.participants[0].book_learning = learning.string();
     return TournamentState::create(dir, s);
 }
 
@@ -522,7 +525,104 @@ TEST_CASE("own book: the configuration through the adapter, a WinBoard engine be
     CHECK(config.args ==
           "--book-adapter --book \"/books/a.bin\" --depth 0 --seed 5 --chess960 -- "
           "\"/opt/fastchess-gui\" --wb2uci \"/engines/alpha 2\" --uci -t 1");
+    // A book that learns: the record of what it learnt too.
+    engine.protocol = "uci";
+    engine.variant  = fastchess::VariantType::STANDARD;
+    config          = throughBookAdapter(engine, "/books/a.bin", 8, 5, 0, "/profile/book-learning/a-1.json");
+    CHECK(config.args ==
+          "--book-adapter --book \"/books/a.bin\" --depth 8 --seed 5 --learning \"/profile/book-learning/a-1.json\" "
+          "-- \"/engines/alpha 2\" --uci -t 1");
     book_adapter = previous;
+}
+
+TEST_CASE("own book adapter: a book that learns plays what it learnt, read again at the next game when it changed") {
+    const fcg::test::ScratchDir dir("adapter-learning");
+    const auto book = dir / "book.bin";
+    writePolyglot(book, {{polyglotKey(""), "e2e4", 10}, {polyglotKey(""), "d2d4", 10}});
+    const auto record = dir / "record.json";
+    BookLearning learnt;
+    learnt.book  = book.string();
+    learnt.moves = {{polyglotKey(""), fcg::test::polyglotMove("d2d4"), 10, 500, 3, 0, 0, "", ""}};
+    writeBookLearning(record, learnt);
+
+    // The best move only: what it learnt decides.
+    std::vector<std::string> gui;
+    BookAdapter adapter([&](const std::string& l) { gui.push_back(l); }, [](const std::string&) {},
+                        std::make_unique<PolyglotBook>(book), 0, 1, false, -RANDOMNESS_LIMIT, record);
+    const auto game = [&] {
+        gui.clear();
+        adapter.fromGui("ucinewgame");
+        adapter.fromGui("position startpos");
+        adapter.fromGui("go wtime 1000 btime 1000");
+        return gui.empty() ? std::string() : gui.back();
+    };
+    CHECK(game() == "bestmove d2d4");
+    CHECK(game() == "bestmove d2d4");
+
+    // Taught otherwise since (by the tournament, at the end of a game): read again at the next ucinewgame.
+    learnt.moves = {{polyglotKey(""), fcg::test::polyglotMove("e2e4"), 10, 800, 5, 0, 0, "", ""},
+                    {polyglotKey(""), fcg::test::polyglotMove("d2d4"), 10, 9, 0, 0, 1, "", ""}};
+    writeBookLearning(record, learnt);
+    gui.clear();
+    adapter.fromGui("position startpos");
+    adapter.fromGui("go wtime 1000 btime 1000");
+    CHECK(gui.back() == "bestmove d2d4");  // not within a game
+    CHECK(game() == "bestmove e2e4");
+
+    // Forgotten: the file's weights again, the two moves alike.
+    fs::remove(record);
+    std::set<std::string> played;
+    for (int i = 0; i < 40; ++i) played.insert(game());
+    CHECK(played == std::set<std::string>{"bestmove e2e4", "bestmove d2d4"});
+}
+
+TEST_CASE("own book: in a tournament, a book that learns is taught by each game through its adapter") {
+    const auto previous = book_adapter;
+    book_adapter        = self().string();
+    const fcg::test::ScratchDir dir("own-book-learning");
+
+    // Within its 2 plies, the book plays one move a game: White's first, or Black's answer to any first move.
+    const auto book                                             = dir / "learns.bin";
+    std::vector<std::tuple<uint64_t, std::string, int>> entries = {{polyglotKey(""), "e2e4", 10},
+                                                                   {polyglotKey(""), "d2d4", 10}};
+    chess::Movelist firsts;
+    chess::movegen::legalmoves(firsts, chess::Board());
+    for (const auto& m : firsts) entries.emplace_back(polyglotKey(chess::uci::moveToUci(m)), "g8f6", 10);
+    writePolyglot(book, entries);
+    const auto record = dir / "learns.json";
+
+    auto state = ownBookMatch("fcg-tour-own-book-learning", 4, book, 2, false, record);
+    CHECK(play(*state).empty());
+    book_adapter = previous;
+    const auto results = state->results();
+    REQUIRE(results.size() == 4);
+
+    // Each game counted once, with its result for the book's side.
+    uint32_t wins = 0, draws = 0, losses = 0;
+    for (const auto& r : results) {
+        const bool white = r.white == 0;
+        if (r.result == "1/2-1/2")
+            ++draws;
+        else if ((r.result == "1-0") == white)
+            ++wins;
+        else
+            ++losses;
+    }
+    const auto learnt = readBookLearning(record);
+    REQUIRE(learnt);
+    uint32_t w = 0, d = 0, l = 0;
+    for (const auto& m : learnt->moves) {
+        w += m.wins;
+        d += m.draws;
+        l += m.losses;
+        CHECK(m.before == 10);
+        CHECK(m.now != doctest::Approx(10));
+    }
+    CHECK(w == wins);
+    CHECK(d == draws);
+    CHECK(l == losses);
+    // Its moves are book moves in the games, with what it learnt played.
+    for (const auto& game : pgnGames(*state)) CHECK(game.find("{book}") != std::string::npos);
 }
 
 TEST_CASE("own book: the moves the book played are marked as book moves, within the depth, for its side only") {

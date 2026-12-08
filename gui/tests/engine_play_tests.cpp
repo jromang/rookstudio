@@ -9,6 +9,9 @@
 #include <map>
 #include <random>
 
+#include <tour/pgn_book.hpp>
+#include <tour/polyglot.hpp>
+
 #include "engine_play.hpp"
 #include "i18n.hpp"
 #include "test_support.hpp"
@@ -334,4 +337,64 @@ TEST_CASE("play: the Play page's choice kept") {
     std::ofstream(dir / "play.json") << "[1, 2";
     CHECK(readPlaySettings(dir).engine.empty());
     fs::remove_all(dir);
+}
+
+TEST_CASE("play: the engine's book that learns, taught by a game against it, plays what it learnt in the next") {
+    const ScratchDir dir("play-book-learning");
+    const auto book = dir / "book.bin";
+    // White: 1. e4 or 1. d4 (10 each); after 1. e4 e5, 2. Nf3 (10).
+    {
+        std::vector<tour::PolyglotEntry> entries;
+        chess::Board start;
+        const auto e4 = chess::uci::uciToMove(start, "e2e4");
+        const auto d4 = chess::uci::uciToMove(start, "d2d4");
+        entries.push_back({start.hash(), tour::polyglotMove(e4), 10});
+        entries.push_back({start.hash(), tour::polyglotMove(d4), 10});
+        chess::Board after = start;
+        after.makeMove(e4);
+        after.makeMove(chess::uci::uciToMove(after, "e7e5"));
+        entries.push_back({after.hash(), tour::polyglotMove(chess::uci::uciToMove(after, "g1f3")), 10});
+        tour::writePolyglotBook(book, entries);
+    }
+    // The engine had White and its openings gave 1. e4 and 2. Nf3 (its last book move at ply 2); the user won.
+    ReplayGame game;
+    game.start_fen = std::string(chess::constants::STARTPOS);
+    chess::Board board;
+    for (const auto* uci : {"e2e4", "e7e5", "g1f3", "b8c6", "f1c4"}) {
+        ReplayMove m;
+        m.move  = chess::uci::uciToMove(board, uci);
+        m.mover = board.sideToMove();
+        game.moves.push_back(m);
+        board.makeMove(m.move);
+    }
+    game.result       = "0-1";
+    const auto learnt = bookGameOf(game, true, 2, false);
+    REQUIRE(learnt);
+    CHECK(learnt->score == -1);
+    CHECK(learnt->by_book == std::vector<bool>{true, false, true, false, false});
+    CHECK(learnt->moves.front() == "e2e4");
+    // The same game seen from Black, an engine with no book move, a game without a result: nothing to learn.
+    CHECK(bookGameOf(game, false, 2, false)->by_book == std::vector<bool>{false, true, false, false, false});
+    CHECK_FALSE(bookGameOf(game, true, -1, false));
+    game.result = "*";
+    CHECK_FALSE(bookGameOf(game, true, 2, false));
+
+    const auto record = dir / "book.json";
+    CHECK(tour::learnFromGame(record, book, *learnt) == 2);
+    const auto read = tour::readBookLearning(record);
+    REQUIRE(read);
+    CHECK(read->moves.size() == 2);
+    for (const auto& m : read->moves) {
+        CHECK(m.losses == 1);
+        CHECK(tour::playedWeight(m.now) == 9);
+    }
+    // In the next game the openings play the weights it learnt: 1. d4 (10) over 1. e4 (9), the most played.
+    tour::PolyglotBook polyglot(book);
+    polyglot.setLearnt(tour::learntWeights(record));
+    std::vector<OpeningChoice> choices;
+    for (const auto& c : polyglot.moves(chess::Board())) choices.push_back({c.move, c.weight, false});
+    std::mt19937 rng(1);
+    const auto picked = pickOpening(choices, false, 1, rng);
+    REQUIRE(picked);
+    CHECK(chess::uci::moveToUci(*picked) == "d2d4");
 }

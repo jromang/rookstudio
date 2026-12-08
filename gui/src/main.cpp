@@ -40,6 +40,7 @@
 #include <core/config/config.hpp>
 #include <engine/uci_engine.hpp>
 #include <tour/book_adapter.hpp>
+#include <tour/book_learning.hpp>
 #include <tour/pgn_book.hpp>
 #include <tour/state.hpp>
 
@@ -557,9 +558,11 @@ int attachTo(const std::string& folder) {
     return 0;
 }
 
-// The PGN books turned into Polyglot books are kept in the profile; those not used for a month are removed.
+// The PGN books turned into Polyglot books are kept in the profile; those not used for a month are removed. What the
+// books that learn learnt is kept there too (#181).
 void useBookCache(const fcg::Storage& storage) {
-    fcg::tour::book_cache_dir = storage.root() / "book-cache";
+    fcg::tour::book_cache_dir    = storage.root() / "book-cache";
+    fcg::tour::book_learning_dir = storage.root() / "book-learning";
     (void)fcg::tour::pruneBookCache(30);
 }
 

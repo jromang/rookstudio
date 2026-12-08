@@ -214,6 +214,9 @@ struct BookEntry {
     std::string description;
     int plies = -1;  // PGN: plies kept, -1 all; Polyglot: depth, -1 the default
     bool variations = false;  // PGN: each variation of its games an opening of its own too (#154)
+    // A Polyglot book that learns from its games, as a tournament participant's own book or as the Play page's
+    // opponent's (#181, tour/book_learning.hpp). Off: it stays as it is.
+    bool learns = false;
 
     // What the last reading found; positions is 0 until the book has been read.
     tour::FileFingerprint file;
@@ -221,8 +224,8 @@ struct BookEntry {
     uint64_t problems  = 0;  // illegal, duplicate, mirrored or finished positions
     bool chess960      = false;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BookEntry, name, path, description, plies, variations, file, positions,
-                                                problems, chess960)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BookEntry, name, path, description, plies, variations, learns, file,
+                                                positions, problems, chess960)
 
 enum class MatchMode { Fixed = 0, Infinite = 1, Sprt = 2 };
 enum class TournamentFormat { Match = 0, RoundRobin = 1, Gauntlet = 2, Swiss = 3, Knockout = 4, TeamMatch = 5 };

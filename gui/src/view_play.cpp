@@ -268,6 +268,8 @@ OpeningBook::Source App::openingSource(const PlaySettings& s, chess::Color engin
                     };
                 }
                 auto book = std::make_shared<tour::PolyglotBook>(fs::path(it->path));
+                // A book that learns plays what it learnt (#181).
+                if (it->learns) book->setLearnt(tour::learntWeights(tour::learningRecordFile(it->path)));
                 return [book](const chess::Board& board) {
                     std::vector<OpeningChoice> out;
                     for (const auto& c : book->moves(board)) out.push_back({c.move, c.weight, false});
@@ -618,6 +620,21 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
 
 void App::finishEngineGame() {
     const auto& st = board_.match_state;
+    // A book of the library that learns, the engine's openings: the moves it played learn from the result (#181).
+    if (const auto& g = *engine_game_;
+        g.kept.settings.openings == Openings::Book && tour::isPolyglot(g.kept.settings.book)) {
+        for (const auto& b : books_) {
+            if (b.path != g.kept.settings.book || !b.learns) continue;
+            const auto game = bookGameOf(st.finished.back(), !g.kept.white, st.last_book, g.kept.chess960);
+            if (!game) break;
+            try {
+                (void)tour::learnFromGame(tour::learningRecordFile(b.path), b.path, *game);
+            } catch (const std::exception& e) {
+                Console::instance().add(trf("What “{}” learnt from the game is not kept: {}", b.name, e.what()), true);
+            }
+            break;
+        }
+    }
     endEngineGame(st.finished.back(), st.takebacks);
 }
 

@@ -308,7 +308,7 @@ void writePolyglotBook(const fs::path& file, std::vector<PolyglotEntry> entries)
             put(e.key, 8);
             put(e.move, 2);
             put(e.weight, 2);
-            put(0, 4);  // learn: unused
+            put(e.learn, 4);
             if (chunk.size() >= 16 * 4096) flush();
         }
         flush();

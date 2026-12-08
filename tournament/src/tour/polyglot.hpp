@@ -12,6 +12,8 @@
 #include <random>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
+#include <utility>
 #include <vector>
 
 #include <chess.hpp>
@@ -25,6 +27,19 @@ namespace fcg::tour {
 // of the side to move stands beside the pawn that just stepped two squares, which makeMove<false> does, whereas
 // makeMove<true> hashes it only when the capture is legal (not when the capturing pawn is pinned).
 inline void playForBook(chess::Board& board, chess::Move move) { board.makeMove<false>(move); }
+
+// The legal move of `board` a book's move stands for (from, to, the promotion's piece; castling as the king taking its
+// rook, which is also how chess-library holds it); NO_MOVE when none is.
+[[nodiscard]] chess::Move polyglotMoveOf(const chess::Board& board, uint16_t move);
+
+// What a book learnt of a move from its games (book_learning.hpp): the file's weight it began from, and its weight
+// now. Played where the file still has that weight: a weight changed by hand since replaces what was learnt.
+struct LearntWeight {
+    uint16_t before = 0;
+    uint16_t now    = 0;
+};
+// By position key, each move as the format writes it.
+using LearntWeights = std::unordered_map<uint64_t, std::vector<std::pair<uint16_t, LearntWeight>>>;
 
 // How a Polyglot book's moves are chosen: from -RANDOMNESS_LIMIT, the best move only (those of the largest weight),
 // through 0, in proportion to their weights (as Polyglot and Cute Chess choose), to RANDOMNESS_LIMIT, every move
@@ -113,16 +128,22 @@ class PolyglotBook {
     struct Choice {
         chess::Move move;  // castling as the king taking its rook, as chess-library and the format write it
         uint16_t weight = 0;
+        uint16_t file   = 0;  // the file's weight: `weight` is what the book learnt instead, when it learnt
     };
 
     // Throws std::runtime_error with a readable message when the file cannot be read or is no Polyglot book, and
     // UnsortedPolyglotBook when it is not sorted and too large to be sorted in memory.
     explicit PolyglotBook(const std::filesystem::path& file);
 
-    // The legal moves the book gives `board`, in the book's order, those that weigh nothing left out. The moves that
-    // led to `board` are played with playForBook(). (A position set from a FEN keeps its en passant square only when
-    // the capture is legal: when it is not, the key differs from the format's, which rarely matters.)
+    // The legal moves the book gives `board`, in the book's order, those that weigh nothing left out, with what it
+    // learnt in place of the file's weights (setLearnt()). The moves that led to `board` are played with
+    // playForBook(). (A position set from a FEN keeps its en passant square only when the capture is legal: when it
+    // is not, the key differs from the format's, which rarely matters.)
     [[nodiscard]] std::vector<Choice> moves(const chess::Board& board);
+
+    // The weights the book learnt from its games, played in place of the file's (a move the file says weighs nothing
+    // stays out); none, the file's.
+    void setLearnt(LearntWeights learnt) { learnt_ = std::move(learnt); }
 
     // One of them, at random in proportion to their weights as `randomness` makes them (choiceWeights(); 0: as
     // Polyglot and Cute Chess choose); NO_MOVE when the position is not in the book.
@@ -140,6 +161,7 @@ class PolyglotBook {
     std::ifstream in_;
     uint64_t count_ = 0;         // entries
     std::vector<Entry> memory_;  // an unsorted book, sorted; empty: the entries are read from the file
+    LearntWeights learnt_;
 };
 
 // Whether a participant's own book still plays at `ply` (0: the first move of the game, counted from the position

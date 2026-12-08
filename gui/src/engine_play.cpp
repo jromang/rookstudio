@@ -259,6 +259,26 @@ std::optional<std::string> OpeningBook::move(const chess::Board& board) {
     return chess::uci::moveToUci(*move, board.chess960());
 }
 
+std::optional<tour::BookGame> bookGameOf(const ReplayGame& game, bool engine_white, int last_book, bool chess960) {
+    const int white = game.result == "1-0" ? 1 : game.result == "0-1" ? -1 : game.result == "1/2-1/2" ? 0 : 2;
+    if (white == 2 || last_book < 0) return std::nullopt;
+    tour::BookGame out;
+    out.fen           = game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen;
+    out.score         = engine_white ? white : -white;
+    out.chess960      = chess960;
+    const auto engine = engine_white ? chess::Color::WHITE : chess::Color::BLACK;
+    bool any          = false;
+    for (std::size_t ply = 0; ply < game.moves.size(); ++ply) {
+        const auto& m = game.moves[ply];
+        out.moves.push_back(chess::uci::moveToUci(m.move, chess960));
+        const bool book = m.mover == engine && static_cast<int>(ply) <= last_book;
+        out.by_book.push_back(book);
+        any = any || book;
+    }
+    if (!any) return std::nullopt;
+    return out;
+}
+
 void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
     std::error_code ec;
     fs::create_directories(folder, ec);

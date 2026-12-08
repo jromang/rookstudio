@@ -23,6 +23,7 @@
 #include "app.hpp"
 #include "board_session.hpp"
 #include "board_text.hpp"
+#include "book_editor.hpp"
 #include "console.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
@@ -787,6 +788,14 @@ void App::drawBoardTree() {
         }
         if (ImGui::Button(fmt::format("{}##tree_source{}", label, i).c_str())) tree_source_ = i;
         if (on) ImGui::PopStyleColor(4);
+        // A Polyglot book of the library: the right button edits it, at this position (#181).
+        if (i >= books_at && i < lichess_at && tour::isPolyglot(books[static_cast<std::size_t>(i - books_at)]->path)) {
+            if (ImGui::BeginPopupContextItem(fmt::format("##tree_book_menu{}", i).c_str())) {
+                if (ImGui::MenuItem(TR("Edit this book…")))
+                    book_editor_->openAtBoard(books[static_cast<std::size_t>(i - books_at)]->path);
+                ImGui::EndPopup();
+            }
+        }
         // Lichess's players: the right button chooses the speeds and the ratings.
         if (i == lichess_at + 1) {
             if (ImGui::IsItemHovered())
@@ -893,6 +902,7 @@ void App::drawBoardTree() {
                                                   : static_cast<const BookEntry*>(nullptr);
         tree_ctg_               = chosen_book && study::isCtg(chosen_book->path);
         tree_book_              = book && !tree_ctg_;  // a Polyglot book's weights; a CTG book has its games
+        tree_book_path_         = tree_book_ ? chosen_book->path : std::string();
         const auto board = boardAt(b.game, b.chess960, b.ply);
         const auto mover = board.sideToMove();
         study::ScanBoard scan;

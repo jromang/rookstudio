@@ -4,6 +4,7 @@
 #include "app_context.hpp"
 #include "assistant_service.hpp"
 #include "board_session.hpp"
+#include "book_editor.hpp"
 #include "collections_page.hpp"
 #include "cores.hpp"
 #include "endgames_page.hpp"
@@ -77,6 +78,7 @@ App::App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions o
     lichess_token_       = storage_.lichessToken();
     lichess_token_saved_ = lichess_token_;
     if (!books_.empty()) selected_book_ = 0;
+    book_editor_ = std::make_unique<BookEditor>(*this);
     setup_ = storage_.loadSetup();
     profiles_.fromJson(storage_.loadProfiles());
     // A setup saved before there were profiles: its sections get those they play like.
@@ -345,6 +347,7 @@ void App::frame() {
     pollStart();
     pollOwnBooks();
     pollBookBuild();
+    book_editor_->poll();  // the books being edited: read, worked on, written once a tournament using them ended
     pollUpdateCheck();
     pollEngineConsole();
     pollBoard();
@@ -537,6 +540,10 @@ void App::frame() {
                 book_build_form_.pgn = arg.substr(0, gt);
                 if (gt != std::string::npos) startBookBuild(arg.substr(gt + 1));
             }
+        } else if (w.rfind("books-edit", 0) == 0) {
+            // books-edit=NAME[@SAN,SAN,…]: the editor of that Polyglot book of the library, at that line (#181);
+            // books-edit-prune=NAME, books-edit-merge=NAME: with that sheet open.
+            book_editor_->focus(w);
         } else if (w == "home")
             page_ = Page::Home;
         else if (w == "home-resume" || w == "setup-start") {
@@ -843,7 +850,15 @@ void App::startRun() {
                          : storage_.runsDir() /
                                makeTournamentDirName(setup_.name.empty() ? defaultTournamentName(setup_) : setup_.name);
     try {
-        const auto built = buildRun(setup_, engines_, topology, dir);
+        auto built = buildRun(setup_, engines_, topology, dir);
+        // The participants' own books ticked to learn learn from its games (#181); not on another machine, which has
+        // neither the book where the library has it nor the profile's record.
+        if (setup_.machine.empty()) {
+            tour::markLearningBooks(built.spec, [this](const std::string& book) {
+                return std::any_of(books_.begin(), books_.end(),
+                                   [&](const BookEntry& b) { return b.learns && b.path == book; });
+            });
+        }
         (void)tour::TournamentState::create(dir, built.spec);  // closed at once: the process opens it
         // Kept for Clone and Relaunch with…; without it they are only unavailable.
         clone_sources_[dir.string()] = writeTournamentSetup(dir, setup_);

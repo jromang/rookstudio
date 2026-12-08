@@ -13,6 +13,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include "book_adapter.hpp"
+#include "book_learning.hpp"
 #include "engine_text.hpp"
 #include "journal_events.hpp"
 #include "pgn_book.hpp"
@@ -867,7 +868,8 @@ GameTask TournamentState::makeTask(uint32_t encounter, int game) {
     const auto own_book = [&](fastchess::EngineConfiguration& config, const Participant& p) {
         if (p.book.empty()) return;
         const auto seed = spec_.conditions.seed ^ (0x9e3779b97f4a7c15ULL * static_cast<uint64_t>(p.id + 1));
-        config = throughBookAdapter(std::move(config), ownBookFileOf(p), p.book_depth, seed, spec_.book_randomness);
+        config = throughBookAdapter(std::move(config), ownBookFileOf(p), p.book_depth, seed, spec_.book_randomness,
+                                    p.book_learning);
     };
     own_book(task.white, first_white ? *first : *second);
     own_book(task.black, first_white ? *second : *first);
@@ -983,7 +985,7 @@ Recorded TournamentState::complete(const GameTask& task, const fastchess::MatchD
     // White, the variant, the rule of unbalanced openings, the participants' own books. The moves those books played
     // are book moves in the PGN, as those of the opening are: those of the Polyglot books their adapters read (a PGN
     // book's conversion). The books are read without the lock.
-    std::vector<std::tuple<chess::Color, std::string, int>> books;
+    std::vector<std::tuple<chess::Color, std::string, int, std::string>> books;
     bool chess960 = false;
     UnbalancedRule unbalanced;
     {
@@ -996,13 +998,15 @@ Recorded TournamentState::complete(const GameTask& task, const fastchess::MatchD
         for (const auto& [id, side] :
              {std::pair{result.white, chess::Color::WHITE}, std::pair{result.black, chess::Color::BLACK}}) {
             const auto* p = spec_.participant(id);
-            if (p && !p->book.empty()) books.emplace_back(side, ownBookFileOf(*p), p->book_depth);
+            if (p && !p->book.empty())
+                books.emplace_back(side, ownBookFileOf(*p), p->book_depth, isPolyglot(p->book) ? p->book_learning : "");
         }
     }
     std::optional<fastchess::MatchData> marked;
-    for (const auto& [side, file, depth] : books) {
+    for (const auto& [side, file, depth, learning] : books) {
         try {
             PolyglotBook book(file);
+            book.setLearnt(learntWeights(learning));  // the weights the adapter played
             if (!marked) marked = data;
             markOwnBookMoves(*marked, side, book, depth, chess960);
         } catch (const std::exception&) {
@@ -1010,6 +1014,30 @@ Recorded TournamentState::complete(const GameTask& task, const fastchess::MatchD
         }
     }
     const auto& game = marked ? *marked : data;
+    // A book that learns (book_learning.hpp): the moves it played, those it marked that the tournament's opening had
+    // not, lose or gain weight by the result for its side. A game without a result teaches nothing.
+    for (const auto& [side, file, depth, learning] : books) {
+        const int white_score = result.result == "1-0" ? 1 : result.result == "0-1" ? -1 : 0;
+        if (learning.empty() || !marked || (white_score == 0 && result.result != "1/2-1/2")) continue;
+        BookGame learnt;
+        learnt.fen      = data.fen;
+        learnt.score    = side == chess::Color::WHITE ? white_score : -white_score;
+        learnt.chess960 = chess960;
+        chess::Board board;
+        board.set960(chess960);
+        if (!board.setFen(data.fen)) continue;
+        auto mover = board.sideToMove();
+        for (std::size_t ply = 0; ply < data.moves.size(); ++ply) {
+            learnt.moves.push_back(data.moves[ply].move);
+            learnt.by_book.push_back(mover == side && marked->moves[ply].book && !data.moves[ply].book);
+            mover = ~mover;
+        }
+        try {
+            (void)learnFromGame(learning, file, learnt);
+        } catch (const std::exception& e) {
+            std::fprintf(stderr, "%s: what the book learnt from this game is not kept (%s)\n", file.c_str(), e.what());
+        }
+    }
     // An opening that decided the game by itself, from the evaluations after the book (the own books' moves are book
     // moves by now). The result is not changed.
     if (unbalanced.score_cp > 0) result.unbalanced = unbalancedOpening(game, unbalanced);

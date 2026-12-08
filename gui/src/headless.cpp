@@ -18,6 +18,7 @@
 #include <core/globals/globals.hpp>
 #include <matchmaking/elo/elo_pentanomial.hpp>
 #include <matchmaking/sprt/sprt.hpp>
+#include <tour/book_learning.hpp>
 #include <tour/files.hpp>
 #include <tour/pgn_book.hpp>
 #include <tour/sprt_rules.hpp>
@@ -358,7 +359,12 @@ std::unique_ptr<tour::TournamentState> createTournament(const MatchSetup& setup,
                                  ? makeRunDirName(setup.engine_a, setup.engine_b)
                                  : makeTournamentDirName(setup.name.empty() ? defaultTournamentName(setup) : setup.name));
     if (!preparePgnBooks(pgnBookNeeds(setup))) return nullptr;
-    const auto run = buildRun(setup, engines, topology, dir);
+    auto run = buildRun(setup, engines, topology, dir);
+    // The participants' own books ticked in the library to learn learn from its games (#181).
+    const auto books = storage.loadBooks();
+    tour::markLearningBooks(run.spec, [&](const std::string& book) {
+        return std::any_of(books.begin(), books.end(), [&](const BookEntry& b) { return b.learns && b.path == book; });
+    });
     if (!memoryFits(run.spec, engines)) return nullptr;
     auto state = tour::TournamentState::create(dir, run.spec);
     (void)writeTournamentSetup(dir, setup);  // for the window's Clone and Relaunch with…

@@ -14,6 +14,7 @@
 #include "board_overlays.hpp"
 #include "board_text.hpp"
 #include "board_tournament.hpp"
+#include "book_editor.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
 #include "keyboard.hpp"
@@ -491,6 +492,7 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
         add(TR("Cancel the Polyglot book being built"), std::filesystem::path(book_build_.bin()).filename().string(),
             [this] { book_build_.cancel(); });
     }
+    book_editor_->addCommands(add);  // a Polyglot book edited by hand (#181)
     add(TR("Board"), "", page(Page::Board));
     add(board_.analysing ? TR("Stop the analysis") : TR("Analyse"), TR("Board"), [this] {
         page_ = Page::Board;

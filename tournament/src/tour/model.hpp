@@ -81,6 +81,11 @@ struct Participant {
     // of version 3, which versions up to 0.5.3 (that would play the engine alone) refuse.
     std::string book;
     int book_depth = 0;
+    // The record of what that book learns from its games (book_learning.hpp), when it was ticked to learn as the
+    // tournament was made: the adapter plays what it learnt, and each game teaches it. Empty: the book stays as it
+    // is (a tournament's openings never learn). Saved only when set; a version that does not know it plays the book
+    // as it is.
+    std::string book_learning;
 
     // Its engine uses a GPU (a network engine such as Lc0): no more such engines play at once than the machine has
     // GPUs (budget.hpp). From the engine library; saved only when set.

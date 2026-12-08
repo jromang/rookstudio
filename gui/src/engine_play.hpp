@@ -22,6 +22,7 @@
 
 #include <chess.hpp>
 #include <json.hpp>
+#include <tour/book_learning.hpp>
 #include <types/score.hpp>
 
 #include "board_game.hpp"
@@ -142,6 +143,13 @@ class OpeningBook {
     uint64_t least_ = 1;
     std::mt19937 rng_;
 };
+
+// What the engine's book played in a game against it, for the book that learns (#181, tour/book_learning.hpp): its
+// moves up to `last_book`, the ply of the last move its openings gave (each one before it came from them too: once out
+// of them the engine plays on), and the game's result for its side. None for a game without a result, or without a
+// move from the book.
+[[nodiscard]] std::optional<tour::BookGame> bookGameOf(const ReplayGame& game, bool engine_white, int last_book,
+                                                       bool chess960);
 
 // A game played against an engine, as play/games.jsonl keeps it: a line a game.
 struct PlayedGame {

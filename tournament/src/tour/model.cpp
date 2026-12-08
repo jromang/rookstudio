@@ -20,6 +20,7 @@ void to_json(nlohmann::json& j, const Participant& p) {
     if (!p.book.empty()) {
         j["book"] = p.book;
         if (p.book_depth > 0) j["book_depth"] = p.book_depth;
+        if (!p.book_learning.empty()) j["book_learning"] = p.book_learning;
     }
     if (p.gpu) j["gpu"] = true;
     if (p.team != 0) j["team"] = p.team;
@@ -34,8 +35,9 @@ void from_json(const nlohmann::json& j, Participant& p) {
     if (j.contains("program")) j.at("program").get_to(p.program);
     p.elo        = j.value("elo", 0);
     p.book       = j.value("book", std::string());
-    p.book_depth = j.value("book_depth", 0);
-    p.gpu        = j.value("gpu", false);
+    p.book_depth    = j.value("book_depth", 0);
+    p.book_learning = p.book.empty() ? std::string() : j.value("book_learning", std::string());
+    p.gpu           = j.value("gpu", false);
     p.team       = j.value("team", 0) == 1 ? 1 : 0;
     if (const auto it = j.find("remote"); it != j.end() && it->is_object()) {
         auto r = it->get<RemoteEngine>();

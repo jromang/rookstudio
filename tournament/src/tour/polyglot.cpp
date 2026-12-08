@@ -74,6 +74,8 @@ chess::Move decode(const chess::Board& board, uint16_t move) {
 
 }  // namespace
 
+chess::Move polyglotMoveOf(const chess::Board& board, uint16_t move) { return decode(board, move); }
+
 std::vector<uint64_t> choiceWeights(const std::vector<uint16_t>& weights, int randomness) {
     randomness = std::clamp(randomness, -RANDOMNESS_LIMIT, RANDOMNESS_LIMIT);
     std::vector<uint64_t> out(weights.begin(), weights.end());
@@ -199,13 +201,21 @@ std::vector<PolyglotBook::Choice> PolyglotBook::moves(const chess::Board& board)
         }
     }
 
+    const auto learnt = learnt_.find(key);
     std::vector<Choice> out;
     for (auto i = lo; i < count_; ++i) {
         const auto e = at(i);
         if (e.key != key) break;
         if (e.weight == 0) continue;
         const auto move = decode(board, e.move);
-        if (move != chess::Move::NO_MOVE) out.push_back({move, e.weight});
+        if (move == chess::Move::NO_MOVE) continue;
+        auto weight = e.weight;
+        if (learnt != learnt_.end()) {
+            for (const auto& [m, w] : learnt->second) {
+                if (m == e.move && w.before == e.weight && w.now > 0) weight = w.now;
+            }
+        }
+        out.push_back({move, weight, e.weight});
     }
     return out;
 }

@@ -15,6 +15,7 @@
 #include <tour/polyglot.hpp>
 
 #include "app.hpp"
+#include "book_editor.hpp"
 #include "console.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
@@ -551,6 +552,7 @@ void App::drawBooks() {
         if (ImGui::Selectable(fmt::format("{}##book{}", b.name, i).c_str(), selected_book_ == i && !book_build_shown_ &&
                                                                                 !opening_suite_shown_ &&
                                                                                 !evaluated_suite_shown_)) {
+            if (selected_book_ != i) book_editor_->close();  // another book: its detail
             selected_book_         = i;
             book_item_             = -1;
             book_build_shown_      = false;
@@ -562,6 +564,15 @@ void App::drawBooks() {
         if (b.positions > 0) {
             ImGui::SameLine();
             ImGui::TextDisabled("%s", ui::formatCount(b.positions).c_str());
+        }
+        // Edited, its changes not written yet (#181).
+        if (const auto n = book_editor_->unwritten(b.path)) {
+            ImGui::SameLine();
+            ui::inlineIcon(ui::Icon::Pencil, ui::ACCENT);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", trn("{} change not written: Ctrl+S in its editor",
+                                            "{} changes not written: Ctrl+S in its editor", static_cast<int>(n), n)
+                                            .c_str());
         }
     }
     // The book being built, until it joins the library.
@@ -593,6 +604,8 @@ void App::drawBooks() {
         drawBookBuild();
     } else if (selected_book_ < 0 || selected_book_ >= static_cast<int>(books_.size())) {
         ui::emptyState(TR("Choose a book in the list."));
+    } else if (book_editor_->shown(books_[selected_book_].path)) {
+        book_editor_->draw(books_[selected_book_]);  // Books › NAME › Edit (#181)
     } else {
         drawBookDetail(books_[selected_book_]);
     }
@@ -644,6 +657,11 @@ void App::drawBookDetail(BookEntry& book) {
         if (ImGui::IsItemDeactivatedAfterEdit()) startBookScan(selected_book_);  // other openings
         ui::help(polyglot ? trf("How deep the lines of the book are followed; -1 = {}.", POLYGLOT_PLIES).c_str()
                           : TR("For a PGN book: number of plies kept. -1 = all."));
+    }
+    if (polyglot) {
+        // Its moves edited by hand, and the book that learns (#181).
+        ui::label("", label);
+        book_editor_->drawDetailControls(book);
     }
     if (tour::isPgnBook(book.path)) {
         ui::label("", label);

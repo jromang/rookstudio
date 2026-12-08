@@ -32,15 +32,16 @@ struct PolyglotEntry {
     uint64_t key    = 0;
     uint16_t move   = 0;
     uint16_t weight = 0;
+    uint32_t learn  = 0;  // the format's learn field, which RookStudio does not read: written back as it was read
 };
 
 // A move as the format writes it: from, to, the promotion's piece; castling as the king taking its rook (which is
 // also how chess-library holds it).
 [[nodiscard]] uint16_t polyglotMove(chess::Move move);
 
-// Writes `entries` as a Polyglot book: sorted by key, the moves of a position by weight, the heaviest first. Written
-// to a temporary file renamed at the end, so that a book being read is never seen half written. Throws
-// std::runtime_error with the reason.
+// Writes `entries` as a Polyglot book: sorted by key, the moves of a position by weight, the heaviest first, each with
+// its learn field. Written to a temporary file renamed at the end, so that a book being read is never seen half
+// written. Throws std::runtime_error with the reason.
 void writePolyglotBook(const std::filesystem::path& file, std::vector<PolyglotEntry> entries);
 
 struct PgnBookStats {

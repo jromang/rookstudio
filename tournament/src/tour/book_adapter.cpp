@@ -14,6 +14,8 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include "book_learning.hpp"
+
 #ifdef _WIN64
 #    include <engine/process/process_win.hpp>
 #else
@@ -76,7 +78,8 @@ uint64_t processEntropy() {
 }  // namespace
 
 fastchess::EngineConfiguration throughBookAdapter(fastchess::EngineConfiguration engine, const std::string& book,
-                                                  int depth, uint64_t seed, int randomness) {
+                                                  int depth, uint64_t seed, int randomness,
+                                                  const std::string& learning) {
     if (book_adapter.empty())
         throw std::runtime_error("an engine's own book needs " FCG_PRODUCT_NAME "'s book adapter");
 
@@ -86,8 +89,9 @@ fastchess::EngineConfiguration throughBookAdapter(fastchess::EngineConfiguration
 
     randomness = std::clamp(randomness, -RANDOMNESS_LIMIT, RANDOMNESS_LIMIT);
     engine.args =
-        fmt::format("--book-adapter --book {} --depth {} --seed {}{}{} -- {}", inQuotes(book), std::max(0, depth), seed,
-                    randomness != 0 ? fmt::format(" --randomness {}", randomness) : "",
+        fmt::format("--book-adapter --book {} --depth {} --seed {}{}{}{} -- {}", inQuotes(book), std::max(0, depth),
+                    seed, randomness != 0 ? fmt::format(" --randomness {}", randomness) : "",
+                    learning.empty() ? "" : " --learning " + inQuotes(learning),
                     engine.variant == fastchess::VariantType::FRC ? " --chess960" : "", child);
     engine.cmd      = book_adapter;
     engine.protocol = "uci";
@@ -113,14 +117,32 @@ void markOwnBookMoves(fastchess::MatchData& data, chess::Color side, PolyglotBoo
 // The translation
 
 BookAdapter::BookAdapter(Sink to_gui, Sink to_engine, std::unique_ptr<PolyglotBook> book, int depth, uint64_t seed,
-                         bool chess960, int randomness)
+                         bool chess960, int randomness, std::filesystem::path learning)
     : to_gui_(std::move(to_gui)),
       to_engine_(std::move(to_engine)),
       book_(std::move(book)),
       depth_(depth),
       seed_(seed),
       randomness_(randomness),
-      chess960_(chess960) {}
+      chess960_(chess960),
+      learning_(std::move(learning)) {
+    readLearning();
+}
+
+void BookAdapter::readLearning() {
+    if (learning_.empty() || !book_) return;
+    // Read again only when it changed: the tournament writes it at the end of a game, and forgetting what the book
+    // learnt removes it.
+    std::error_code ec;
+    const auto time     = std::filesystem::last_write_time(learning_, ec);
+    std::uintmax_t size = 0;
+    if (!ec) size = std::filesystem::file_size(learning_, ec);
+    const auto stamp = ec ? std::nullopt : std::optional(std::pair(time, size));
+    if (learning_read_ && stamp == learning_stamp_) return;
+    learning_read_  = true;
+    learning_stamp_ = stamp;
+    book_->setLearnt(stamp ? learntWeights(learning_) : LearntWeights{});
+}
 
 void BookAdapter::fromGui(const std::string& line) {
     const auto tokens = split(line);
@@ -139,6 +161,7 @@ void BookAdapter::fromGui(const std::string& line) {
     } else if (command == "ucinewgame") {
         ++games_;
         reseed_ = true;
+        readLearning();  // what the last game taught it
     } else if (command == "setoption" && line.find("UCI_Chess960") != std::string::npos) {
         chess960_ = line.find("true") != std::string::npos;
     } else if (command == "quit") {
@@ -204,6 +227,7 @@ bool BookAdapter::answerFromBook(const std::vector<std::string>& tokens) {
 
 int runBookAdapter(const std::vector<std::string>& args) {
     std::string book;
+    std::string learning;
     int depth      = 0;
     uint64_t seed  = 0;
     int randomness = 0;
@@ -220,6 +244,8 @@ int runBookAdapter(const std::vector<std::string>& args) {
                 seed = std::stoull(args[++i]);
             } else if (args[i] == "--randomness" && more) {
                 randomness = std::clamp(std::stoi(args[++i]), -RANDOMNESS_LIMIT, RANDOMNESS_LIMIT);
+            } else if (args[i] == "--learning" && more) {
+                learning = args[++i];
             } else if (args[i] == "--chess960") {
                 chess960 = true;
             }
@@ -229,7 +255,7 @@ int runBookAdapter(const std::vector<std::string>& args) {
     if (book.empty() || i + 1 >= args.size()) {
         std::fprintf(stderr, "usage: " FCG_PROGRAM_NAME
                              " --book-adapter --book FILE [--depth PLIES] [--seed N] [--randomness R] "
-                             "[--chess960] -- ENGINE [ARGS...]\n");
+                             "[--learning RECORD] [--chess960] -- ENGINE [ARGS...]\n");
         return 2;
     }
 
@@ -264,7 +290,7 @@ int runBookAdapter(const std::vector<std::string>& args) {
     process.setRealtimeLogging(false);
     BookAdapter adapter(
         to_gui, [&](const std::string& line) { (void)process.writeInput(line + "\n"); }, std::move(polyglot), depth,
-        mix(seed) ^ processEntropy(), chess960, randomness);
+        mix(seed) ^ processEntropy(), chess960, randomness, learning);
 
     // The lines read, which the reads collect besides passing each to the callbacks: emptied at each, so that they
     // do not pile up for the life of the engine (see the reading below). Only the reading thread touches them.

@@ -234,7 +234,12 @@ struct AppOptions {
 [[nodiscard]] const char* markName(std::size_t mark);
 [[nodiscard]] ImU32 markColour(std::size_t mark);
 
+class BookEditor;
+
 class App {
+    // Books › NAME › Edit (#181): the Books page's detail of a Polyglot book edited by hand (book_editor.hpp).
+    friend class BookEditor;
+
    public:
     App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions options);
     ~App();
@@ -3907,6 +3912,7 @@ class App {
     // looked for.
     StoreFailure tree_unread_;
     bool tree_book_  = false;  // the rows are a book's weights
+    std::string tree_book_path_;  // that book's file, for Ctrl+K "Edit the book…" (#181)
     int tree_source_ = 0;      // the databases with a tree, the library's Polyglot books, then Lichess's explorer
     // Lichess's explorer in the Tree tab (M3, board 2; M4): its answers this session, by position and source.
     std::map<std::string, lichess::Answer<lichess::Explorer>> explorer_answers_;
@@ -5300,6 +5306,10 @@ class App {
     void chooseRemote(const std::string& path);
     bool scroll_to_machines_    = false;  // asked from the command palette
     int machines_scroll_frames_ = 0;      // the frames it was asked on
+
+    // The editor of the library's Polyglot books, and their learning (#181). Last, so that it goes first: what it
+    // still runs is left to jobs_.
+    std::unique_ptr<BookEditor> book_editor_;
 };
 
 }  // namespace fcg

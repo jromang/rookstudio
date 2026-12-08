@@ -1,7 +1,8 @@
 #pragma once
 
 // A participant's own opening book, without changing fastchess: the engine is started through an adapter,
-// `fastchess-gui --book-adapter --book FILE --depth N --seed S [--randomness R] -- ENGINE [ARGS...]`, that speaks UCI
+// `fastchess-gui --book-adapter --book FILE --depth N --seed S [--randomness R] [--learning RECORD] -- ENGINE
+// [ARGS...]`, that speaks UCI
 // to both sides and passes everything on, except that it answers a go itself, at once, with a move of the book while
 // the game is in it (within the depth): the engine never searches a book move. The tournament's opening is played
 // first, as for every engine; the book takes over from there.
@@ -12,12 +13,18 @@
 // processes of an engine (one per concurrent game, a new one after each restart, crash or resume, or for every game
 // when the engine is restarted for each) do not replay the same lines. The adapter cannot know a game's number in
 // the tournament, so the choices are not reproducible, even with the tournament's seed set.
+//
+// A book that learns (book_learning.hpp) is given the record of what it learnt: its weights replace the file's, read
+// again at each ucinewgame when the record changed (the tournament writes it at the end of each game).
 
 #include <cstdint>
+#include <filesystem>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <random>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <chess.hpp>
@@ -35,11 +42,11 @@ inline std::string book_adapter;
 
 // The configuration that starts `engine` through the adapter with `book`: the same name, options and limits, the
 // program and its arguments those of the adapter. A WinBoard engine goes on through the WinBoard adapter, behind
-// the book adapter. `randomness`: how its moves are chosen (choiceWeights()), not written when 0. Throws
-// std::runtime_error when book_adapter is not set.
+// the book adapter. `randomness`: how its moves are chosen (choiceWeights()), not written when 0. `learning`: the
+// record of what the book learnt, when it learns. Throws std::runtime_error when book_adapter is not set.
 [[nodiscard]] fastchess::EngineConfiguration throughBookAdapter(fastchess::EngineConfiguration engine,
                                                                 const std::string& book, int depth, uint64_t seed,
-                                                                int randomness = 0);
+                                                                int randomness = 0, const std::string& learning = {});
 
 // Marks as book moves (PGN comment "book") the moves of `side` that its adapter played from `book`: those of the
 // positions the book has a move for, within `depth`. The adapter answers exactly these, so no other trace is needed.
@@ -52,9 +59,10 @@ class BookAdapter {
 
     // `chess960`: castling moves are written as the king taking its rook (also set by UCI_Chess960). `seed` is used
     // as given, so that the tests get the same choices from the same seed; runBookAdapter() mixes its random number
-    // into it first. `randomness`: how the book's moves are chosen (choiceWeights()).
+    // into it first. `randomness`: how the book's moves are chosen (choiceWeights()). `learning`: the record of what
+    // the book learnt (book_learning.hpp), read now and again at each ucinewgame when it changed; empty, none.
     BookAdapter(Sink to_gui, Sink to_engine, std::unique_ptr<PolyglotBook> book, int depth, uint64_t seed,
-                bool chess960 = false, int randomness = 0);
+                bool chess960 = false, int randomness = 0, std::filesystem::path learning = {});
 
     // A UCI command from the GUI.
     void fromGui(const std::string& line);
@@ -67,6 +75,7 @@ class BookAdapter {
    private:
     void position(const std::vector<std::string>& tokens);
     [[nodiscard]] bool answerFromBook(const std::vector<std::string>& tokens);
+    void readLearning();  // the record again, when its size or time changed
 
     Sink to_gui_;
     Sink to_engine_;
@@ -84,6 +93,10 @@ class BookAdapter {
     std::mt19937_64 rng_;
     bool searching_ = false;  // the engine has a go it has not answered yet
     bool quitting_  = false;
+
+    std::filesystem::path learning_;
+    std::optional<std::pair<std::filesystem::file_time_type, std::uintmax_t>> learning_stamp_;  // as read last
+    bool learning_read_ = false;  // read once, found or not
 };
 
 // The --book-adapter mode: `args` as above, after "--book-adapter". Returns the exit code.

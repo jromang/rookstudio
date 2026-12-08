@@ -386,7 +386,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts 78f27de0 -->
+<!-- en: keyboard-shortcuts e47f50f2 -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -444,7 +444,16 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Spazio</kbd>, <kbd>Invio</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | La visita guidata | «Non lo so», il momento successivo, perché non un'altra mossa, ferma |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Maiusc</kbd>+<kbd>N</kbd> | La Scacchiera per lo studio | Ciò che fanno F, A, X, G, N e Maiusc+N sulla Scacchiera dei motori (qui le lettere servono a digitare mosse) |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd>, <kbd>*</kbd> | La scheda Albero | Sceglie una mossa, la gioca, la segna nel repertorio attivo |
-| <kbd>Invio</kbd> | La pagina Aperture | Avvia l'allenamento del repertorio mostrato |
+| <kbd>Alt</kbd>+<kbd>R</kbd> | La Scacchiera per lo studio | Mette la partita in un repertorio, in un pannello sopra le schede |
+| <kbd>-</kbd> <kbd>+</kbd>, <kbd>Invio</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | Il pannello *Al repertorio* | Una mossa in meno o in più; la aggiunge; la ritira; chiude il pannello |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd>, frecce | Il foglio *Nuovo repertorio…* | Lo crea, o adotta il repertorio di partenza scelto; torna alla pagina; sceglie un repertorio di partenza |
+| <kbd>Ctrl</kbd>+<kbd>Pag↓</kbd>, <kbd>Ctrl</kbd>+<kbd>Pag↑</kbd> | Un repertorio nella pagina Aperture | La scheda successiva, la precedente |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Invio</kbd>, <kbd>I</kbd> | L'albero di un repertorio | Sceglie una riga, chiude o apre il suo ramo, la mostra nella pagina Scacchiera, segna la sua mossa come importante |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La pagina Aperture | Ritira l'ultimo segno di una mossa importante, altrimenti il repertorio appena creato |
+| <kbd>Tab</kbd>, poi <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Invio</kbd>, <kbd>Esc</kbd> | *Allena da qui* | I tasti al pannello: il modo, le volte, avvia; i tasti di nuovo all'albero |
+| <kbd>Invio</kbd> | La scheda *Allenamento* di un repertorio | Avvia l'allenamento del repertorio mostrato |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Invio</kbd> | Il catalogo delle aperture | Sceglie una famiglia o una variante; apre la famiglia, torna alle famiglie; mostra la variante nella pagina Scacchiera |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Il catalogo delle aperture | Cerca un nome o delle mosse; toglie le mosse aggiunte al repertorio |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Una sessione di allenamento | Un suggerimento, «Non lo so», ferma |
 | <kbd>Invio</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Una sessione di allenamento | La posizione successiva, o di nuovo dopo una risposta sbagliata; toglie una mossa aggiunta al repertorio |
 | <kbd>Invio</kbd> | La pagina Allenamento | Ripassa tutto; oppure avvia i problemi dopo un clic su una delle loro scelte |
@@ -478,6 +487,9 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>Pag↓</kbd>, <kbd>Ctrl</kbd>+<kbd>Pag↑</kbd> | Un rapporto sull'apertura | La sezione successiva, la precedente |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd> | Le mosse di un rapporto sull'apertura | Sceglie una mossa, la gioca nella pagina Scacchiera |
 | <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Un rapporto sull'apertura | Torna alla posizione; toglie le mosse aggiunte al repertorio |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il foglio *Novità* | Il tempo; avvia la ricerca; indietro |
+| <kbd>Spazio</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Una ricerca di novità | La mette in pausa o la riprende; sceglie un candidato |
+| <kbd>Invio</kbd>, <kbd>R</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Una ricerca di novità | Il candidato nella pagina Scacchiera, nel repertorio, cercato più a fondo; lo ritira dal repertorio |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il pannello Esporta | Salva il file (un PDF: lo apre per stamparlo); torna alla pagina |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Il pannello Esporta, un PDF | Lo apre nel lettore del sistema, per stamparlo |
 | <kbd>Ctrl</kbd>+<kbd>Pag↓</kbd>, <kbd>Ctrl</kbd>+<kbd>Pag↑</kbd> | Il pannello Esporta | Il formato successivo, il precedente |
@@ -495,6 +507,9 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | La libreria della configurazione | Seleziona tutti i motori mostrati |
 | <kbd>Ctrl</kbd>+clic, <kbd>Maiusc</kbd>+clic | Elenchi | Selezionano più elementi |
 | <kbd>Canc</kbd> | La pagina Motori | Rimuove il motore selezionato (dopo una conferma) |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Backspace</kbd> | L'editor di un libro | Sceglie una mossa, vi entra; lungo la linea; indietro |
+| <kbd>M</kbd>, <kbd>N</kbd>, <kbd>Canc</kbd>, un numero poi <kbd>Invio</kbd>, <kbd>+</kbd> | L'editor di un libro | La mossa scelta principale, mai giocata, rimossa con il suo ramo; il suo peso; una mossa da aggiungere |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | L'editor di un libro | Scrive il libro; annulla l'ultima modifica; torna ai suoi dettagli |
 | <kbd>Invio</kbd> | La scheda di un motore, con il suo bot Lichess pronto | Mette online il bot |
 | <kbd>Invio</kbd> | La scheda di un motore, con *Su lichess.org, per l'analisi* aperto | Lo offre a Lichess (la prima volta: va autorizzato su Lichess); *Riprendi* il servizio fermato |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Rendere un account un bot Lichess, con il suo nome digitato | Lo rende un bot; annulla |
@@ -942,13 +957,15 @@ La tavolozza dei comandi ha *Offri … a lichess.org…* nella pagina Motori, *F
 *Riprendi il servizio di … su lichess.org*.
 
 ## Libri
-<!-- en: books 2043b6fe -->
+<!-- en: books 7b74b24e -->
 
 **Aggiungi…** registra un libro di aperture (EPD, PGN o Polyglot `.bin`) con un nome e una descrizione; per un libro
 PGN il numero di semimosse tenute e *Varianti come linee a sé* (si veda [Aperture](#aperture)), per un libro Polyglot la
 profondità fino a cui vengono seguite le sue linee. La
 sezione *Aperture* della configurazione propone poi i libri della libreria per nome, con il loro numero di aperture
-(si può comunque scegliere qualsiasi altro file). *Rimuovi* toglie un libro dalla libreria e lascia stare il file.
+(si può comunque scegliere qualsiasi altro file). *Rimuovi* toglie un libro dalla libreria e lascia stare il file. Un
+libro Polyglot della libreria si può modificare a mano, e può imparare dalle sue partite (si veda [Modificare un libro,
+e un libro che impara](#modificare-un-libro-e-un-libro-che-impara)).
 
 ### Verificare un libro
 <!-- en: checking-a-book 8d3b230e -->
@@ -1039,10 +1056,79 @@ quante posizioni e aperture conterrebbe e la loro valutazione media; *Crea il li
 posizione con il suo numero di mossa, la sua valutazione per il lato al tratto e la sua profondità (`ce`, `acd`) e la
 sua apertura (`c0`), e lo aggiunge alla libreria. *Rileggi* rilegge il database per le sue valutazioni più recenti.
 
-### Libri CTG
-<!-- en: ctg-books a908f007 -->
+### Modificare un libro, e un libro che impara
+<!-- en: editing-a-book-and-a-book-that-learns 85b7e316 -->
 
-**Aggiungi…** accetta anche un libro in formato CTG, i libri di aperture di ChessBase e Fritz: un `.ctg` con accanto
+Un libro Polyglot della libreria si può modificare a mano. *Modifica…*, nei suoi dettagli, apre
+**Libri › NAME › Modifica** al loro posto (anche Ctrl+K *Modifica il libro…*, per il libro scelto nella libreria, o per
+il libro che mostra la scheda Albero della Scacchiera, alla sua posizione; il tasto destro sul nome di un libro tra le
+fonti della scheda Albero ha anche *Modifica questo libro…*).
+
+A sinistra, una scacchiera mostra la posizione, e sotto di essa la linea che vi porta: ← e → si spostano lungo la linea,
+Backspace torna indietro, un clic su una mossa va lì. Una mossa giocata sulla scacchiera porta alla posizione dopo di
+essa, e viene aggiunta al libro quando il libro non la contiene.
+
+*Le mosse del libro qui* elenca le mosse della posizione, comprese quelle che non pesano niente:
+
+- **Peso**: quanto spesso un motore gioca la mossa rispetto alle altre (altri programmi la chiamano priorità o valore
+  della mossa), da 0 a 65.535. Un clic su di esso, o delle cifre digitate mentre la sua mossa è scelta, poi Invio, gli
+  danno un nuovo peso.
+- **Quota**: la quota del suo peso su quello della posizione, cioè quanto spesso un motore la estrae.
+- **Partite**: le partite dei suoi database con un albero delle aperture che la giocano, come le conta la scheda Albero.
+- **Principale** (M) dà alla mossa il doppio del peso della successiva, così che un motore la giochi più spesso.
+  **Mai** (N) lo porta a 0: un motore non la gioca più, e resta nel libro come riferimento.
+- **+ una mossa**, sotto la lista (il tasto + porta lì), aggiunge una mossa digitata in SAN, con il peso più basso tra
+  le altre mosse della posizione.
+
+↑ e ↓ scelgono una mossa, Invio vi entra, Canc rimuove il suo ramo, Esc torna ai dettagli del libro.
+
+Sotto la lista:
+
+- *+ La linea della Scacchiera* aggiunge ogni mossa della partita della Scacchiera che manca al libro, per entrambe le
+  parti, ciascuna con il peso più basso tra le altre mosse della sua posizione (1 quando non ne ha).
+- *Rimuovi questo ramo* rimuove la mossa scelta e ogni posizione raggiunta solo attraverso di essa. Una posizione che
+  un'altra linea del libro raggiunge resta.
+- *Sfoltisci…* apre un foglio: le mosse che pesano meno di un numero, o giocate in meno partite dei suoi database di un
+  numero, se ne vanno con ogni posizione raggiunta solo attraverso di esse. Le mosse impostate a Mai restano: sono
+  tenute apposta. *Conta cosa rimuove* dice quante voci e posizioni se ne andrebbero prima che *Sfoltisci* lo faccia.
+- *Fondi…* apre un foglio: le partite di un file PGN o di uno dei suoi database, fino a una profondità, le mosse giocate
+  da abbastanza partite, pesate per numero o per punti come le pesa *Costruisci un libro Polyglot…*; oppure un altro
+  libro Polyglot della libreria. Una mossa presente in entrambi i libri pesa la somma dei suoi due pesi (al massimo
+  65.535); le altre arrivano con il proprio. *Conta cosa aggiunge* dice quante mosse aggiunge e ripesa prima che
+  *Fondi* lo faccia.
+
+Niente viene scritto subito. Ogni modifica aspetta nella lista delle modifiche da scrivere, sotto i pulsanti; Ctrl+Z
+(*Annulla l'ultima*) ritira l'ultima, uno sfoltimento o una fusione per intero. Ctrl+S (*Scrivi il libro*) scrive il
+libro con esse; il libro com'era viene conservato accanto, come `NAME.bin.1`, e *Torna alla versione precedente* lo
+rimette al suo posto (quello che ha sostituito viene allora conservato a sua volta come `NAME.bin.1`). Le modifiche non
+scritte aspettano finché RookStudio è in esecuzione: uscire dall'editor le conserva, e la libreria segna il libro con
+una matita. Un libro usato da un torneo in corso, come libro proprio di un partecipante o come sue aperture, o dalla
+partita contro il motore nella pagina Gioca, non viene scritto mentre giocano: Ctrl+S lo dice, e il libro viene scritto
+appena finiscono.
+
+**Un libro che impara.** Se spuntato (*Impara dalle sue partite*, nei dettagli del libro e accanto all'editor), un libro
+Polyglot impara dalle partite che gioca come libro proprio di un partecipante a un torneo o come aperture del motore
+nella pagina Gioca; altri programmi lo chiamano libro ad apprendimento. Dopo ogni partita, ogni mossa che ha giocato
+perde il 10 % del suo peso per una sconfitta e il 2 % per una patta, e guadagna il 5 % per una vittoria; una mossa non
+scende mai sotto 1, e una mossa impostata a Mai resta a 0. Un peso piccolo conserva la sua frazione, così che impari
+anch'esso. Ciò che ha imparato viene conservato a parte dal libro, nel profilo (`book-learning/`), e giocato al posto
+dei pesi propri del libro ovunque RookStudio lo giochi: il file del libro stesso non viene mai riscritto
+dall'apprendimento. L'editor mostra il peso appreso nella colonna *Peso*, quello proprio del libro nel suo tooltip, ed
+elenca ciò che ha imparato mossa per mossa («4.Nf3: 165 → 150, 3 sconfitte»), prima i cambiamenti più grandi. Un peso
+cambiato a mano sostituisce ciò che è stato imparato di quella mossa. *Dimentica ciò che ha imparato* restituisce al
+libro i suoi pesi propri; Ctrl+Z lo annulla finché la pagina è aperta.
+
+Un torneo impara con i libri che erano spuntati quando è stato creato. Un libro lasciato non spuntato, il libro di un
+test rapido e le aperture di un torneo restano come sono; un torneo giocato su un'altra macchina non insegna niente al
+libro. Niente esce dalla macchina.
+
+I libri CTG restano in sola lettura: *Per i motori: crea un libro Polyglot…*, nei loro dettagli, dà una copia Polyglot
+che si può modificare.
+
+### Libri CTG
+<!-- en: ctg-books 38d39a96 -->
+
+**Aggiungi…** accetta anche un libro in formato CTG: un `.ctg` con accanto
 il suo `.ctb` e il suo `.cto`, scegliendo uno qualsiasi dei tre. Viene solo letto, mai scritto. La sua pagina dice
 quante posizioni e mosse contiene, e quante mosse il suo autore ha segnato in verde (da giocare) e in rosso (da
 evitare). Per ogni posizione il libro ha le sue mosse, ciascuna con il suo simbolo (!, ?, !?, unica mossa…), il suo
@@ -1660,7 +1746,7 @@ Una partita aperta dalla lista di un database ne conserva il posto: Ctrl+← e C
 successiva della lista, o del suo filtro, alla stessa mossa quando la partita passa per la posizione mostrata.
 
 ### La scheda Albero
-<!-- en: the-tree-tab 184526b8 -->
+<!-- en: the-tree-tab 33be3133 -->
 
 La scheda Albero dà le mosse giocate dalla posizione mostrata: le loro partite, le quote di vittorie del Bianco, patte e
 vittorie del Nero, il punteggio, l'Elo medio, la performance del lato al tratto (dalla tabella FIDE) e l'ultimo anno in
@@ -1680,7 +1766,10 @@ per posizione (*Vedi l'ultima posizione nota*). L'albero di un database viene co
 nuovo in background dopo che vi è stata salvata una partita, con il suo avanzamento e *Annulla*. Le note dei suoi studi
 di teoria accompagnano le mosse, qualunque sia la fonte: una colonna *Teoria*, e *Cosa dicono i suoi studi* sotto le
 mosse (si veda [Studi di teoria](#studi-di-teoria)). *Rapporto su questa posizione*, a destra delle partite, apre il suo
-rapporto sull'apertura (si veda [Il rapporto sull'apertura](#il-rapporto-sullapertura)).
+rapporto sull'apertura (si veda [Il rapporto sull'apertura](#il-rapporto-sullapertura)); la campanella accanto segue la
+posizione (si veda [Nelle sue linee e posizioni seguite](#nelle-sue-linee-e-posizioni-seguite)). L'apertura della
+posizione, secondo i nomi di Lichess, compare sopra le mosse qualunque sia la fonte, e sotto la scacchiera; un clic la
+mostra nel catalogo (si veda [Il catalogo delle aperture](#il-catalogo-delle-aperture)).
 
 ### Partite di riferimento
 <!-- en: reference-games c45f1d18 -->
@@ -1731,14 +1820,14 @@ precedenti. Il riepilogo dice lo stesso della posizione. Costa una richiesta per
 non lo chiede; l'esploratore dei maestri non ha i mesi.
 
 ### Il rapporto sull'apertura
-<!-- en: the-opening-report 4d6f6a24 -->
+<!-- en: the-opening-report afcea637 -->
 
 Il **rapporto sull'apertura** di una posizione riunisce ciò che ne sanno i suoi database. Si apre da *Rapporto su questa
 posizione* della scheda Albero, da una linea della pagina Aperture (il tasto destro su una lacuna: *Rapporto
-sull'apertura*) e da Ctrl+K, *Rapporto sull'apertura*; compare al posto della pagina Scacchiera, ed Esc torna alla
-posizione. Viene rifatto ogni volta che si apre, in background a bassa priorità, sezione per sezione con il suo
-avanzamento e *Annulla*: una frazione di secondo per la maggior parte delle posizioni, circa un secondo per una con
-milioni di partite.
+sull'apertura*), dal catalogo (*Il suo rapporto sull'apertura*) e da Ctrl+K, *Rapporto sull'apertura*; compare al posto
+della pagina Scacchiera, ed Esc torna alla posizione. Viene rifatto ogni volta che si apre, in background a bassa
+priorità, sezione per sezione con il suo avanzamento e *Annulla*: una frazione di secondo per la maggior parte delle
+posizioni, circa un secondo per una con milioni di partite.
 
 In cima: la posizione, la sua apertura (le aperture con nome di Lichess) e le mosse che vi portano; poi le sue fonti,
 quelle della scheda Albero: i suoi database il cui albero delle aperture è costruito (quelli che *I miei database*
@@ -1747,7 +1836,7 @@ spuntati quando la scheda Albero li mostra, o con un clic (chiedono la posizione
 scheda Albero, e richiedono un account collegato); e da dove vengono le valutazioni. *Al repertorio* aggiunge la prima
 linea principale al repertorio attivo (Ctrl+Z la toglie); *Stampa…* trasforma il rapporto in un PDF, con il riepilogo
 segnato come dell'assistente, e *Pagina HTML* in una pagina a sé le cui linee principali si rigiocano su una scacchiera
-(si veda [Esportare e stampare](#esportare-e-stampare)). Seguono cinque sezioni (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
+(si veda [Esportare e stampare](#esportare-e-stampare)). Seguono sei sezioni (Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
 all'altra):
 
 - **Linee**: le mosse giocate dalla posizione con i numeri della scheda Albero (partite, vittorie del Bianco, patte e
@@ -1772,6 +1861,8 @@ all'altra):
   che lì ha lasciato i suoi database (i suoi nomi sono quelli di *Impostazioni › I suoi nomi*). Il primo anno di una
   mossa viene dagli alberi, che contengono ogni partita che raggiunge la sua posizione nelle loro prime 60 semimosse; la
   sua partita viene confermata da una ricerca della posizione, come la scheda Albero conferma una novità;
+- **Carattere**: che tipo di partite dà la posizione, in numeri delle sue partite (si veda [Il carattere di
+  un'apertura](#il-carattere-di-unapertura));
 - **Riepilogo**: il riepilogo del rapporto fatto dall'assistente, scritto dal suo modello solo a partire dai numeri e
   dai fatti del rapporto (si veda [Il riepilogo del rapporto](#il-riepilogo-del-rapporto)).
 
@@ -1784,6 +1875,43 @@ riepilogo non ne dice niente (*Scarica Gaia…*). Mentre una delle sue partite s
 è bloccato, e torna da solo alla sua fine; sulla posizione di una partita per corrispondenza, le linee e i numeri dei
 suoi database restano (Lichess permette un libro e un database), mentre le valutazioni, l'esploratore di Lichess e il
 riepilogo aspettano. Non esce niente dalla macchina tranne ciò che invia la scheda Albero: le fonti Lichess spuntate.
+
+### Il carattere di un'apertura
+<!-- en: an-openings-character cb3e97a6 -->
+
+La scheda **Carattere** del rapporto sull'apertura dice a che tipo di partite porta la posizione, con i numeri delle sue
+partite, mai come consiglio. Conta le partite in cui vengono contati i piani e le strutture (tutte, o un campione
+uniforme di 20.000), a partire da 50 partite. Le mosse sono numerate dall'inizio di ogni partita; per una posizione dopo
+la mossa 15, i numeri vengono letti dieci mosse dopo di essa, e di nuovo dieci mosse più avanti, e i titoli dicono quali
+mosse.
+
+- **Partite decisive**: le partite vinte da una delle due parti, tra quelle con un risultato, con le vittorie del
+  Bianco, le patte e le vittorie del Nero;
+- **Senza donne entro la mossa 20**: le partite in cui entrambe le donne hanno lasciato la scacchiera entro la mossa 20,
+  in qualunque modo;
+- **Lunghezza**: la lunghezza media delle partite in mosse (l'ultima mossa del Bianco da sola conta come una), e la
+  lunghezza che metà di esse non supera;
+- **Arrivano alla mossa 20 · alla mossa 30**: le partite ancora in corso a quelle mosse;
+- **Rotture di pedone**: nelle quindici mosse dopo la posizione, le mosse di pedone che catturano un pedone o vanno ad
+  attaccarne uno (una leva: *…c5* contro d4, *cxd4*), ciascuna con la quota delle partite che la giocano come barra; le
+  otto più giocate, in almeno un centesimo delle partite;
+- **Cambi nelle prime 20 mosse**: un pezzo catturato da un pezzo dello stesso tipo (un alfiere da un alfiere…), contato
+  in ogni partita e diviso per le partite;
+- **Colonne aperte alla mossa 20**: le colonne senza pedoni di nessuna delle due parti, con la loro quota delle partite
+  che ci arrivano;
+- **Gli ordini di mosse che la raggiungono**: le mosse dall'inizio abituale con cui le partite raggiungono la posizione,
+  compresa un'altra prima mossa, con le loro partite e la loro quota; le partite di altri ordini, o da una posizione
+  impostata, sono contate sotto di esse;
+- **Dove stanno i pezzi alla mossa 20**: per i cavalli del Bianco, gli alfieri del Bianco, i cavalli del Nero o gli
+  alfieri del Nero, una scacchiera le cui case sono più scure dove un tale pezzo si trova in più partite, la quota di una
+  casa sotto il cursore, e le sei case in cui si trova più spesso;
+- **Quando ogni pezzo si muove per la prima volta**: la mossa media in cui ogni pezzo si muove per la prima volta,
+  secondo la casa da cui parte, nelle partite in cui si muove (l'arrocco muove il re e la sua torre);
+- **Cosa resta alla mossa 30**: i cavalli, gli alfieri, le torri e le donne di ciascuna parte in media, nelle partite
+  che ci arrivano.
+
+Un clic su una rottura di pedone o su un ordine di mosse mostra quelle partite nella lista del loro database, come fa un
+piano. I numeri vengono stampati con il rapporto, e nella sua pagina HTML, dopo i piani e le strutture.
 
 ### Il riepilogo del rapporto
 <!-- en: the-reports-summary a859f9a6 -->
@@ -2794,34 +2922,163 @@ ha abbastanza spazio per la copia, *Compatta segmento per segmento* richiede lo 
 può annullare.
 
 ## La pagina Aperture
-<!-- en: the-openings-page 296260e5 -->
+<!-- en: the-openings-page 2a41e6b8 -->
 
 I suoi repertori: ciascuno un file PGN del profilo (una partita e le sue varianti, per il Bianco o per il Nero), che la
 pagina Scacchiera apre e modifica come una partita (*Apri il suo file sulla scacchiera*), e che *Stampa…* stampa (si veda
 [Esportare e stampare](#esportare-e-stampare)). Uno è attivo: la stella della
 scheda Albero vi aggiunge la mossa mostrata, o la toglie, qualunque sia il lato al tratto; la prima stella crea un
-repertorio quando non ce n'è nessuno. *Nuovo repertorio* ne crea uno dal suo nome e dal suo lato.
+repertorio quando non ce n'è nessuno. *Nuovo repertorio…* ne crea uno in quattro modi (si veda [Un nuovo
+repertorio](#un-nuovo-repertorio)).
 
-La **copertura** del repertorio attivo si misura sui suoi database il cui albero delle aperture è costruito (*Misurata
-su*: un chip per ciascuno, un clic lo toglie o lo rimette), in background: la quota delle partite lungo il repertorio
-che trovano una risposta fino alla fine delle sue linee, o fino alla mossa 10 o 15. Seguono le sue **lacune**, le più
-frequenti per prime: una mossa dell'avversario giocata abbastanza spesso senza una risposta del repertorio, o una linea
-che finisce su una mossa dell'avversario. Un clic mostra la posizione, con l'albero accanto; il tasto destro propone anche
-il suo rapporto sull'apertura (si veda [Il rapporto sull'apertura](#il-rapporto-sullapertura)).
+La **copertura** del repertorio attivo, nella sua scheda *Copertura*, si misura sui suoi database il cui albero delle
+aperture è costruito (*Misurata su*: un chip per ciascuno, un clic lo toglie o lo rimette), in background: la quota
+delle partite lungo il repertorio che trovano una risposta fino alla fine delle sue linee, o fino alla mossa 10 o 15.
+Seguono le sue **lacune**, le più frequenti per prime: una mossa dell'avversario giocata abbastanza spesso senza una
+risposta del repertorio, o una linea che finisce su una mossa dell'avversario. Un clic mostra la posizione, con l'albero
+accanto; il tasto destro propone anche il suo rapporto sull'apertura (si veda [Il rapporto
+sull'apertura](#il-rapporto-sullapertura)).
+
+### Un nuovo repertorio
+<!-- en: a-new-repertoire 631f2fe0 -->
+
+*Nuovo repertorio…* in alto a destra della pagina Aperture (Ctrl+K: *Nuovo repertorio…*) apre un foglio al posto della
+pagina, con quattro modi per crearne uno: *Proposto dai suoi database*, *Letto dalle sue partite*, *Un repertorio di
+partenza* e *Vuoto, come prima*. Esc torna alla pagina. *Crealo* (Invio) crea il repertorio con il nome mostrato, che
+può cambiare: diventa quello attivo, e la pagina lo mostra subito nella sua scheda *Copertura*, con la sua copertura e le
+sue lacune. *Annulla* sotto il titolo della pagina, o Ctrl+Z, lo elimina e cancella il suo file. Ctrl+K ha anche *Nuovo
+repertorio: proposto dai miei database*, *… letto dalle mie partite* e *… uno di partenza*.
+
+**Proposto dai suoi database.** Scelga il lato; le sue prime mosse (la scelta dello stile, o 1.e4, 1.d4, 1.c4, 1.Nf3;
+con il Nero, contro tutto o contro una prima mossa); lo stile; *Fino alla mossa*, l'ultima mossa sua (8 all'inizio); e
+*Almeno … partite per mossa* (200 all'inizio). RookStudio segue gli alberi delle aperture dei database sotto *Misurata
+su*, gli stessi chip della copertura. Ovunque muova il suo avversario, ogni risposta giocata nel 5 % delle partite o più
+riceve una risposta; ovunque muova lei, viene scelta una mossa tra quelle giocate in abbastanza partite, secondo la
+regola dello stile:
+
+- *Solido*: della metà di quelle mosse le cui partite sono le meno decisive (le meno vinte da una delle due parti),
+  quella con il punteggio migliore;
+- *Tagliente*: della metà le cui partite sono le più decisive, quella con il punteggio migliore;
+- *Linee principali*: la più giocata, a meno che non ottenga 4 punti o più sotto la migliore di esse: allora la
+  successiva più giocata che non è così indietro;
+- *Linee secondarie*: quella con il punteggio migliore tra quelle giocate nel 2-20 % delle partite della posizione; se
+  non ce n'è, la regola delle linee principali.
+
+Un punteggio è quello della sua parte: una vittoria conta 1, una patta ½. Dove nessuna delle sue mosse è giocata in
+abbastanza partite, la più giocata, quando ha 10 partite o più, termina la linea: così ogni linea finisce su una sua
+mossa, la copertura alla fine delle linee è alta, e *Mossa 10* o *Mossa 15* mostra cosa c'è oltre. Una risposta dopo la
+quale nessuna delle sue mosse ha nemmeno 10 partite è una lacuna: la linea finisce lì, e la pagina la elenca con le altre
+lacune. Una posizione che un altro ordine di mosse raggiunge riceve risposta una volta sola. L'anteprima dà le sue mosse
+linea per linea, ciascuna con le sue partite, il suo punteggio e il perché della scelta (*la più giocata; Nc3: punteggio
+52 %*, o *la più giocata, in 37 partite (meno di 200): la linea finisce qui*); sopra, le posizioni, le linee che
+finiscono su una mossa con meno partite, e le lacune, che sono in arancione. Un clic su una riga mostra la sua linea
+sulla Scacchiera, con l'albero accanto. *Maestri (Lichess)* aggiunge le partite dei maestri dell'esploratore di Lichess
+quando il suo account Lichess è collegato: una richiesta per ogni posizione, con il suo FEN e il suo token, niente dei
+suoi database. Le risposte vengono conservate per la sessione; quando Lichess chiede una pausa, il resto della proposta
+va avanti senza di esse.
+
+**Letto dalle sue partite.** Un chip per ogni database che contiene partite giocate da lei con i suoi nomi (Impostazioni
+› I suoi nomi), con quante; le partite in cui entrambi i giocatori sono lei vengono escluse, e non serve alcun albero
+delle aperture. Scelga il lato, *Fino alla mossa* e *Almeno … delle sue partite in una posizione* (5 all'inizio). In ogni
+posizione, la sua mossa più giocata; un'altra che gioca in un quarto delle sue partite lì viene tenuta come variante; le
+mosse dei suoi avversari incontrate nel 5 % delle sue partite lì vengono seguite. Niente viene inventato: una posizione
+che le sue partite non raggiungono abbastanza spesso resta una lacuna. L'anteprima dà le mosse che ha giocato, quanto
+spesso e il suo punteggio; le posizioni in cui esita (nessuna mossa con tre quarti delle sue partite) sono in arancione,
+*da decidere*.
+
+**Un repertorio di partenza.** Sei repertori scritti per RookStudio dalle aperture con nome di Lichess e inclusi nel
+programma: Bianco e Nero, per un principiante (fino alla mossa 6 o 7), un giocatore di circolo (fino alla mossa 10) e un
+giocatore di torneo (fino alla mossa 14). Ogni scheda dice cosa gioca e la sua dimensione; le frecce ne scelgono una.
+*Adottalo* (Invio, o un doppio clic) ne fa una copia sua, che modifica come qualsiasi repertorio. Le loro mosse portano
+i nomi delle aperture come commenti, che l'allenamento mostra dopo una risposta giusta.
+
+**Vuoto, come prima.** Un nome e un lato; le mosse vengono dalla stella della scheda Albero, dal rapporto sull'apertura
+e dal catalogo (*Al repertorio*).
+
+### L'albero del repertorio e le mosse importanti
+<!-- en: the-repertoires-tree-and-important-moves 6a946da2 -->
+
+Il repertorio scelto ha quattro schede: *Albero*, *Copertura* (la sua copertura e le sue lacune, sopra), *Allenamento*
+(il riquadro *Allenamento*, si veda [Allenare un repertorio](#allenare-un-repertorio)) e *Nelle sue linee* (si veda
+[Nelle sue linee e posizioni seguite](#nelle-sue-linee-e-posizioni-seguite)). Ctrl+Pag↓ e Ctrl+Pag↑ passano dall'una
+all'altra.
+
+La scheda **Albero** mostra le linee del repertorio come righe, *Linea · la sua mossa per ultima*. Una riga parte da una
+posizione in cui il suo avversario ha più risposte pronte, segue le mosse che si susseguono da sole, e finisce sulla sua
+mossa: «4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7». Le righe di quelle risposte sono sotto, rientrate. Dove lei stessa ha due mosse
+pronte, ciascuna ha la sua riga, con le stesse mosse prima. Una riga che arriva a una posizione che l'albero mostra
+altrove, con un altro ordine di mosse, dice dove prosegue il suo ramo (*→ come 3.exd5 exd5 4.Nf3*); una linea che
+finisce su una mossa del suo avversario è in arancione (*nessuna sua mossa*). *Posizioni* conta le sue posizioni nel
+ramo, ciascuna una volta; *Allenamento* dice cosa ha da ripassare oggi (*2 da ripassare*), mai allenato (*3 nuovi*), o
+*aggiornato*.
+
+- **↑ ↓**: scelgono una riga; **← →** chiudono e aprono il suo ramo.
+- **Invio**, o un doppio clic: la riga nella pagina Scacchiera, con l'albero accanto.
+- **I**, o la stella della riga: la sua mossa segnata come importante, o non più. Ctrl+Z ritira il segno.
+
+Una **mossa importante** ritorna più spesso nell'allenamento: la sua posizione viene programmata per il 95 % di
+probabilità di ricordarla invece del 90 %, e un errore su di essa la fa richiedere di nuovo lo stesso giorno, due ore
+dopo che l'ha di nuovo indovinata nella sessione. Il segno viene scritto nel PGN del repertorio come comando del
+commento della mossa, `[%imp]`, che gli altri programmi ignorano e RookStudio rilegge. La stella di una riga segna la
+sua ultima mossa sua; una mossa precedente segnata come importante ha una ★ dopo di sé. Nella pagina Scacchiera, Ctrl+K
+*Segna la mia mossa come importante* segna la mossa che porta alla posizione mostrata quando è sua nel repertorio attivo
+(*La mia mossa non è più importante* toglie il segno).
+
+**Allena da qui**, accanto all'albero (sotto di esso in una finestra stretta, e nella scheda *Allenamento*), allena
+dalla riga scelta:
+
+- *Questa variante, 5 volte*: le sue mosse lungo la variante attraverso la riga, la prima scelta del suo repertorio dove
+  il suo avversario ha più risposte, cinque volte di fila (*Volte* lo cambia);
+- *Tutto il ramo, una volta*: ciascuna delle sue posizioni nel ramo, una volta;
+- *Prima le sue mosse importanti*: lo stesso, prima quelle con la stella.
+
+*Inizia · Invio · 25 domande* lo avvia nella pagina Scacchiera come una sessione dell'allenamento del repertorio: le
+viene chiesta la sua mossa, le mosse del suo avversario vengono giocate lungo l'albero, Alt+H un suggerimento, Spazio
+«Non lo so». Le sue risposte contano nella ripetizione dilazionata come le altre. Tab dà i tasti al pannello (↑ ↓ il
+modo, ← → le volte, Invio avvia), Esc li restituisce all'albero; una cornice blu mostra quale parte li ha.
+
+Dalla pagina Scacchiera, Ctrl+K *Allena la linea da qui* su una posizione di uno dei suoi repertori apre lì il suo
+albero, con *Questa variante, 5 volte* pronto: Invio lo avvia (*Allena tutto il ramo da qui* e *Allena prima le mosse
+importanti, da qui* scelgono gli altri modi). Dopo che la stella della scheda Albero ha aggiunto una mossa, *Allena da
+qui* accanto al suo *Annulla* fa lo stesso.
+
+### Una partita nel repertorio
+<!-- en: a-game-into-the-repertoire c3151ba8 -->
+
+**Alt+R** nella pagina Scacchiera mette la partita mostrata in un repertorio, in un pannello sopra le schede.
+*Repertorio* indica il repertorio in cui va: quello attivo, o il suo primo della parte che ha giocato nella partita
+(Impostazioni › *I suoi nomi*), o *Un nuovo repertorio per il Bianco* o *per il Nero*. *fino a* è la sua ultima mossa:
+all'inizio la mossa in cui la partita esce dalla teoria dei suoi database, la prima mossa giocata in meno di 10 partite
+dei loro alberi delle aperture (quelli di *Misurata su* della copertura); senza un albero, la mossa 10. **−** e **+**, i
+pulsanti o i tasti, tolgono una mossa o ne aggiungono una.
+
+L'*Anteprima* dice cosa aggiunge prima che cambi qualcosa: «6…cxd4 7.cxd4 Nh6 8.Nc3: 4 posizioni in più, le sue mosse
+6…cxd4 e 7…Nh6, 2 risposte preparate». Le mosse della parte del repertorio diventano sue; quelle del suo avversario,
+risposte che prepara, accanto a quelle che ha. Dove il suo repertorio ha già un'altra mossa sua, la sua resta: la mossa
+della partita e quelle dopo non vengono prese, e l'anteprima lo dice in arancione («A 7…Nge7, lei gioca 7…Nh6»). Una
+linea che finisce su una mossa del suo avversario è una lacuna, e anche questo l'anteprima lo dice.
+
+*Aggiungi · Invio* la aggiunge al PGN del repertorio, ogni mossa dove le sue linee raggiungono la sua posizione,
+qualunque sia l'ordine di mosse. **Ctrl+Z**, o *Annulla*, la ritira finché il pannello è visibile (un repertorio creato
+per essa viene eliminato); **Esc** chiude il pannello. Il tasto destro su una mossa della notazione, *Al repertorio fino
+a qui*, lo apre fino a quella mossa; anche Ctrl+K *Aggiungi la partita al repertorio*. Solo una partita dalla posizione
+iniziale standard va in un repertorio.
 
 ### Allenare un repertorio
-<!-- en: training-a-repertoire 6b0acafe -->
+<!-- en: training-a-repertoire f4b1cac5 -->
 
 Ogni posizione di un repertorio in cui tocca a lei, e in cui il repertorio ha la sua mossa, è una posizione da allenare.
 RookStudio gliele chiede ancora e ancora, a intervalli sempre più lunghi ogni volta che le sa, con FSRS, la
 ripetizione dilazionata usata da Anki: una posizione a cui risponde giusto ritorna dopo qualche giorno, poi dopo
-settimane; una che sbaglia ritorna più avanti nella sessione, poi il giorno dopo.
+settimane; una che sbaglia ritorna più avanti nella sessione, poi il giorno dopo (una mossa importante lo stesso giorno).
 
-La scheda **Allenamento** della pagina Aperture conta le posizioni da ripassare oggi, le nuove di oggi e quelle che
-sa, da ripassare più avanti. *Inizia · N posizioni* (Invio) chiede le posizioni da ripassare, poi le nuove di oggi;
-*Solo le nuove* chiede soltanto quelle nuove. Le nuove posizioni arrivano nell'ordine in cui i suoi database le incontrano
-più spesso, prima le più giocate, al massimo 20 al giorno (il pulsante accanto, *20 al giorno*, cambia il limite). Sotto:
-ciò che torna domani, entro tre giorni ed entro una settimana.
+Il riquadro **Allenamento**, nella scheda *Allenamento* di un repertorio della pagina Aperture, conta le posizioni da
+ripassare oggi, le nuove di oggi e quelle che sa, da ripassare più avanti. *Inizia · N posizioni* (Invio) chiede le
+posizioni da ripassare, poi le nuove di oggi; *Solo le nuove* chiede soltanto quelle nuove. Le nuove posizioni arrivano
+nell'ordine in cui i suoi database le incontrano più spesso, prima le più giocate, al massimo 20 al giorno (il pulsante
+accanto, *20 al giorno*, cambia il limite). Sotto: ciò che torna domani, entro tre giorni ed entro una settimana.
+*Allena da qui*, sotto il riquadro, allena una variante o un ramo dell'albero del repertorio (si veda [L'albero del
+repertorio e le mosse importanti](#lalbero-del-repertorio-e-le-mosse-importanti)).
 
 Una sessione occupa la pagina Scacchiera, la cui colonna diventa quella dell'allenamento; la partita che era sulla
 scacchiera aspetta tra le partite recenti e torna dopo. RookStudio gioca le mosse del suo avversario lungo il
@@ -2851,6 +3108,37 @@ Niente esce dalla macchina. Le posizioni da ripassare contano nel ripasso del gi
 ripasso del giorno](#il-ripasso-del-giorno)); anche Ctrl+K *Allena il repertorio*. Mentre una delle sue partite si gioca
 in diretta su Lichess, l'allenamento aspetta; le posizioni sulla linea di una delle sue partite per corrispondenza sono
 escluse finché non finisce.
+
+### Nelle sue linee e posizioni seguite
+<!-- en: in-your-lines-and-followed-positions e76e07aa -->
+
+La scheda *Nelle sue linee* di un repertorio, accanto ad *Albero*, *Copertura* e *Allenamento*, elenca le partite
+arrivate dalla sua ultima visita che sono passate attraverso le sue linee, cioè che vi hanno giocato una delle sue mosse:
+un database importato, le sue partite Lichess, un turno conservato in *Trasmissioni*. La sua etichetta le conta. Sono
+raggruppate secondo la linea dell'albero in cui lasciano le sue linee, con *Partite* e *Dove la lasciano*:
+
+- *una lacuna*, in arancione: una mossa del suo avversario a cui non ha risposta, o dopo la quale la sua linea finisce
+  senza la sua mossa;
+- *preparata*: la mossa del suo avversario era nelle sue linee, e il giocatore della sua parte nella partita è poi
+  andato per un'altra strada;
+- *nelle sue linee fino alla fine*: le partite hanno seguito la linea fino alla sua fine; *fino alla sua ultima mossa*:
+  sono finite in essa.
+
+I chip scelgono la fonte: *Tutte*, ogni database con nuove partite, e *Diretta*, le partite dei turni trasmessi che
+segue, mentre vengono giocate. Un clic su una linea apre le sue partite nella lista del loro database; un clic su *Dove
+la lasciano* mostra la posizione sulla Scacchiera, con l'Albero. Le partite vengono misurate in background dopo ogni
+importazione, senza alcuna rete; *Annulla* ferma una misura lunga. Una visita di due secondi o più segna le partite come
+viste; *Mostra di nuovo le ultime* mostra quelle dalla visita precedente. Un database che nessuna visita ha visto conta
+come nuovo quando è stato importato nelle ultime due settimane.
+
+**Posizioni seguite.** La campanella della scheda Albero della pagina Scacchiera, o Ctrl+K *Segui questa posizione*,
+segue la posizione mostrata; il suo tasto destro, o *Ogni posizione di …* nella scheda, segue un intero repertorio.
+Quando una partita di un turno trasmesso che segue raggiunge una posizione seguita, o lascia le linee di un repertorio
+che segue, un avviso nell'angolo della finestra lo dice («Lindqvist – Rossi ha appena giocato 6.Be2, una posizione che
+segue (Turno 4)»): *Vedila* apre la partita sulla Scacchiera a quella mossa, seguita in diretta; con *Più tardi*, il
+mosaico delle trasmissioni tiene la partita segnata con una campanella. Vengono lette solo le mosse dei turni che segue:
+a Lichess non si chiede niente di più. Durante una delle sue partite in diretta su Lichess gli avvisi aspettano la sua
+fine, e non ne viene dato nessuno sulla posizione di una delle sue partite in corso (fair play).
 
 ### Studi di teoria
 <!-- en: theory-studies 8ba97ca4 -->
@@ -2886,14 +3174,56 @@ frecce e case sulla scacchiera. Nella scheda **Notazione**, *Teoria · 3* sopra 
 posizione, e porta alla scheda Albero (Alt+3). Mentre una delle sue partite si gioca in diretta su Lichess, le note
 sono nascoste insieme all'albero.
 
+### Il catalogo delle aperture
+<!-- en: the-openings-catalogue 72f9fd45 -->
+
+La parte **Catalogo** della pagina Aperture (accanto a *Repertori* e *Teoria*, nella riga del suo titolo; Ctrl+K *Il
+catalogo delle aperture*) elenca le 3.865 aperture a cui Lichess dà un nome (la sua tabella, CC0), per famiglia, con i
+loro nomi in inglese come li scrivono le intestazioni delle partite.
+
+A sinistra, le famiglie, prima quelle con più varianti con nome, ciascuna con il suo numero di varianti. I chip
+*Tutte*, *A* … *E* tengono le famiglie con una linea di quella lettera ECO. La ricerca sopra di esse (Ctrl+F) accetta
+parole di un nome (*french milner*, senza accenti e apostrofi se preferisce), mosse dall'inizio (*e4 e6 d4 d5*,
+numerate o no), mosse dove le mette il loro numero (*3…c5 4.Nf3*), un codice ECO o il suo inizio (*C02*, *B9*), o più
+di questi insieme (*Sicilian Bb5*: le linee della Siciliana che giocano Bb5). Le famiglie elencano allora quelle che
+trova, prima le più numerose, ciascuna con quante; Invio o ↓ va alle varianti trovate, Esc la cancella.
+
+Al centro, le varianti della famiglia scelta ad albero: ciascuna sotto la variante da cui vengono le sue mosse (il
+Milner-Barry Gambit sotto il Paulsen Attack, sotto l'Advance Variation), nell'ordine dei loro codici ECO, poi delle loro
+mosse. Una riga dà il suo codice ECO, il suo nome sotto quello della variante madre, le sue mosse dopo quelle della
+variante madre, e le sue **partite**: quelle dei suoi database il cui albero delle aperture è costruito (quelli che *I
+miei database* somma nella scheda Albero) che raggiungono la posizione, con qualsiasi ordine di mosse, contate in
+background. Senza un tale database la colonna non viene mostrata, e la parte lo dice con ciò che ne costruisce uno. La
+tabella nomina alcune posizioni secondo la variante in cui si trovano (l'Advance Variation a 3.e5, 3…c5, 4.c3 e 4…Nc6):
+sono una variante, una riga. Durante una ricerca, le varianti trovate compaiono con quelle sotto cui stanno, in grigio.
+
+A destra, la variante scelta: il suo nome, le sue mosse e la sua posizione, e
+
+- *Sulla Scacchiera* (Invio, o un doppio clic sulla sua riga): la posizione e le sue mosse nella notazione, con la
+  scheda Albero aperta su di essa; *Indietro* torna al catalogo;
+- *Le sue partite (…) nella lista*: le partite dei suoi database che la raggiungono, nella lista della pagina Database
+  (il database scelto quando più di uno ne ha);
+- *Il suo rapporto sull'apertura* (si veda [Il rapporto sull'apertura](#il-rapporto-sullapertura));
+- *Al repertorio*: le sue mosse aggiunte al repertorio attivo, o, se non ce n'è, a uno nuovo della parte che gioca la
+  sua ultima mossa; Ctrl+Z le toglie.
+
+I tasti: ↑ ↓ scelgono una famiglia, → (o Invio) la apre; ↑ ↓ scelgono poi una variante, ← torna alle famiglie, Invio
+mostra la variante sulla Scacchiera. In Ctrl+K, *Apertura: …* trova ogni apertura con nome dalle sue parole, prima i
+nomi più corti (*Milner*, poi Invio: il gambetto della Francese sulla Scacchiera).
+
+Il nome dell'apertura della pagina Scacchiera compare sotto la scacchiera, a destra, e nella scheda Albero sopra le
+mosse, qualunque sia la fonte dell'albero: l'ultima posizione delle mosse della partita a cui la tabella dà un nome
+(anche una trasposizione trova il suo nome). Un clic lo mostra nel catalogo.
+
 ## Progetti di analisi
-<!-- en: analysis-projects 6f727597 -->
+<!-- en: analysis-projects 38f83982 -->
 
 Un progetto di analisi affida una o più posizioni ai suoi motori per ore o giorni. Fanno crescere un albero di analisi
 di mosse candidate e risposte, approfondiscono le linee che contano e conservano tutto ciò che trovano; lei percorre
 l'albero e lo guidi mentre cresce. La pagina **Progetti di analisi** è nella vista già pronta *Analisi* (Ctrl+3 quando
 la aggiunge: la Home la propone una volta, *Non ora* lascia le sue viste come sono), in *Tutto* e in Ctrl+K *Progetti di
-analisi*.
+analisi*. Una coda di partite e una ricerca di novità sono altri due tipi (si veda [Una coda di
+partite](#una-coda-di-partite) e [Novità lungo una linea](#novità-lungo-una-linea)).
 
 - **Un nuovo progetto**: *Nuovo progetto…*, o Ctrl+K *Analizza questa posizione a fondo* dalla Scacchiera, apre il
   foglio del progetto nella pagina. Parte dalla posizione che mostra la Scacchiera, o da posizioni incollate o lette da
@@ -2973,6 +3303,53 @@ Quando è spuntata, *Nelle partite del database* scrive le valutazioni ([%eval])
 *Annota la partita*, nelle partite del loro database man mano che sono finite, dopo aver preso una versione del database
 prima della prima (Database › Versioni la restituisce). *Anteprima* apre sulla Scacchiera la prima partita finita,
 annotata, senza scrivere nulla.
+
+### Novità lungo una linea
+<!-- en: novelties-along-a-line 7332ef18 -->
+
+Una novità è una buona mossa che i suoi database hanno visto raramente o mai; altri programmi la chiamano TN, novità
+teorica. Cercarle è un altro tipo di progetto di analisi. Ctrl+K *Cerca novità lungo questa linea* prende la linea della
+Scacchiera fino alla posizione che mostra; nella pagina Aperture, il tasto destro su una riga dell'albero di un
+repertorio (*Cerca novità in questo ramo*, anche in Ctrl+K) prende ciascuna delle sue posizioni nel suo ramo; anche la
+pagina Progetti di analisi ha *Cerca novità…*. Si apre un foglio nella pagina:
+
+- *La linea*, o *Il ramo*: le posizioni in cui muove la sua parte lungo di essa, dalla mossa 4 all'inizio (ogni buona
+  mossa prima è già stata giocata; − e + spostano la prima), e *Il suo lato* per una linea della Scacchiera.
+- *Una buona mossa*: entro 0.30 dalla migliore. Un motore della sua libreria cerca insieme le sei mosse migliori di
+  ogni posizione (MultiPV 6).
+- *Rara*: giocata in 5 partite al massimo nei suoi database con un albero delle aperture. Se spuntato, *E l'esploratore
+  di Lichess* conta anche le partite dei giocatori di Lichess con rating 2000 e più: richiede il suo account collegato,
+  ogni posizione viene chiesta una volta e la risposta conservata sul disco.
+- *Il tempo*: *profondità 24 · ~1 min a posizione*, o *una notte, il ramo*: otto ore divise tra le posizioni, da un
+  minuto a mezz'ora ciascuna. Alla fine della notte la ricerca va in pausa; *Riprendi* prosegue.
+
+← → scelgono il tempo, Invio avvia, Esc torna indietro. Senza un motore, il foglio lo dice e *Motori popolari…* apre la
+lista della pagina Motori; il foglio resta aperto nel frattempo.
+
+La ricerca procede in background, sui core dei progetti di analisi (una ricerca in corso conta come un progetto in
+più); la pagina Home la mostra in *In corso* con il suo avanzamento e *Pausa*. Ogni posizione cercata viene conservata
+subito, nel profilo, così che una ricerca riprenda da dove era dopo un riavvio, e nelle sue analisi conservate: la
+scheda Albero della Scacchiera mostra quanto vale ogni mossa nella sua colonna *I suoi*. Non si cerca nulla mentre gioca
+una partita in diretta, né mentre una delle sue partite in corso è in una delle sue posizioni. Niente esce dalla
+macchina a meno che *E l'esploratore di Lichess* sia spuntato.
+
+Ogni posizione diventa una scheda quando la sua ricerca finisce: *Dopo 3…c5, mossa 4 del Bianco*, e la mossa delle
+partite con il suo valore e le sue partite (*la mossa delle partite: 4.c3, +0.27, 466 partite*). Quando due posizioni si
+leggerebbero allo stesso modo, i loro titoli danno le loro ultime mosse finché differiscono (*Dopo 6.Bd3 cxd4 7.cxd4*),
+e il tooltip di un titolo dà l'intera linea. Sotto, i candidati: il loro valore (per il Bianco, chiunque muova), le loro
+partite (*mai giocata*, o quante) e quanto distano dalla migliore (*a 0.22 dalla migliore*). Anche una mossa rara fino al
+doppio di quella distanza viene elencata, *fuori dalla finestra, tenuta come riferimento*. ↑ ↓ scelgono un candidato,
+poi:
+
+- *Sulla Scacchiera* (Invio): la posizione con la mossa e la linea del motore dopo di essa, in una partita a sé, con
+  l'Albero accanto.
+- *Al repertorio, come variante* (R): nel repertorio del ramo, altrimenti in quello attivo della sua parte, altrimenti
+  nel primo della sua parte (uno nuovo quando non ce n'è), dove le sue linee raggiungono la posizione con qualsiasi
+  ordine di mosse, altrimenti con le mosse prima di essa. Ctrl+Z la ritira.
+- *Approfondisci questo candidato* (D): la mossa cercata da sola, sei semimosse più a fondo, con la sua continuazione,
+  prima delle posizioni rimaste; la scheda dice allora *cercata più a lungo: +0.05 a profondità 30* e la linea.
+
+Spazio mette in pausa e riprende la ricerca; *Elimina…* la rimuove, e le analisi che ha fatto restano conservate.
 
 ## La pagina Allenamento
 <!-- en: the-training-page 843dc935 -->

@@ -395,7 +395,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts 78f27de0 -->
+<!-- en: keyboard-shortcuts e47f50f2 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -453,7 +453,16 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Leertaste</kbd>, <kbd>Enter</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | Der geführte Rundgang | „Ich weiß es nicht“, der nächste Moment, warum nicht ein anderer Zug, anhalten |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>N</kbd> | Das Brett fürs Studium | Was F, A, X, G, N und Umschalt+N auf dem Brett für die Engine-Analyse tun (auf diesem Brett tippen die Buchstaben Züge) |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>*</kbd> | Der Tab Baum | Einen Zug wählen, ihn spielen, ihn im aktiven Repertoire markieren |
-| <kbd>Enter</kbd> | Die Seite Eröffnungen | Das Training des gezeigten Repertoires starten |
+| <kbd>Alt</kbd>+<kbd>R</kbd> | Das Brett fürs Studium | Die Partie in ein Repertoire übernehmen, in einem Bereich über den Tabs |
+| <kbd>-</kbd> <kbd>+</kbd>, <kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | Der Bereich *Ins Repertoire* | Ein Zug weniger oder mehr; hinzufügen; zurücknehmen; den Bereich schließen |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd>, Pfeiltasten | Das Formular *Neues Repertoire…* | Erstellen oder das gewählte Startrepertoire übernehmen; zurück zur Seite; ein Startrepertoire wählen |
+| <kbd>Strg</kbd>+<kbd>Bild↓</kbd>, <kbd>Strg</kbd>+<kbd>Bild↑</kbd> | Ein Repertoire auf der Seite Eröffnungen | Der nächste Tab, der vorige |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>I</kbd> | Der Baum eines Repertoires | Eine Zeile wählen, ihren Zweig zu- oder aufklappen, sie auf der Seite Brett zeigen, Ihren Zug als wichtig markieren |
+| <kbd>Strg</kbd>+<kbd>Z</kbd> | Die Seite Eröffnungen | Die letzte Markierung eines wichtigen Zugs zurücknehmen, sonst das gerade erstellte Repertoire |
+| <kbd>Tab</kbd>, dann <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | *Von hier trainieren* | Die Tasten an den Bereich: die Art, wie oft, starten; die Tasten zurück an den Baum |
+| <kbd>Enter</kbd> | Der Tab *Training* eines Repertoires | Das Training des gezeigten Repertoires starten |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Enter</kbd> | Der Eröffnungskatalog | Eine Familie oder eine Variante wählen; die Familie öffnen, zurück zu den Familien; die Variante auf der Seite Brett zeigen |
+| <kbd>Strg</kbd>+<kbd>F</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Der Eröffnungskatalog | Einen Namen oder Züge suchen; die zum Repertoire hinzugefügten Züge wieder herausnehmen |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Trainingssitzung | Ein Hinweis, „Ich weiß es nicht“, anhalten |
 | <kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Eine Trainingssitzung | Die nächste Stellung oder noch einmal nach einer falschen Antwort; einen zum Repertoire hinzugefügten Zug zurücknehmen |
 | <kbd>Enter</kbd> | Die Seite Training | Alles wiederholen; oder die Aufgaben starten, sobald eine ihrer Auswahlen angeklickt wurde |
@@ -487,6 +496,9 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>Bild↓</kbd>, <kbd>Strg</kbd>+<kbd>Bild↑</kbd> | Ein Eröffnungsbericht | Der nächste Abschnitt, der vorige |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Die Züge eines Eröffnungsberichts | Einen Zug wählen, ihn auf der Seite Brett spielen |
 | <kbd>Esc</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Ein Eröffnungsbericht | Zurück zur Stellung; die zum Repertoire hinzugefügten Züge wieder herausnehmen |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | Das Formular *Neuerungen* | Die Zeit; die Suche starten; zurück |
+| <kbd>Leertaste</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Eine Suche nach Neuerungen | Sie pausieren oder fortsetzen; einen Kandidaten wählen |
+| <kbd>Enter</kbd>, <kbd>R</kbd>, <kbd>D</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Eine Suche nach Neuerungen | Der Kandidat auf der Seite Brett, ins Repertoire, tiefer gesucht; ihn wieder aus dem Repertoire nehmen |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Der Bereich Exportieren | Die Datei speichern (ein PDF: es zum Drucken öffnen); zurück zur Seite |
 | <kbd>Strg</kbd>+<kbd>P</kbd> | Der Bereich Exportieren, ein PDF | Es im Anzeigeprogramm des Systems öffnen, zum Drucken |
 | <kbd>Strg</kbd>+<kbd>Bild↓</kbd>, <kbd>Strg</kbd>+<kbd>Bild↑</kbd> | Der Bereich Exportieren | Das nächste Format, das vorige |
@@ -504,6 +516,9 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>A</kbd> | Die Bibliothek der Einrichtung | Alle angezeigten Engines auswählen |
 | <kbd>Strg</kbd>+Klick, <kbd>Umschalt</kbd>+Klick | Listen | Mehrere auswählen |
 | <kbd>Entf</kbd> | Die Seite Engines | Die ausgewählte Engine entfernen (nach einer Bestätigung) |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Rücktaste</kbd> | Der Editor eines Buchs | Einen Zug wählen, in ihn hineingehen; entlang der Variante; zurück |
+| <kbd>M</kbd>, <kbd>N</kbd>, <kbd>Entf</kbd>, eine Zahl, dann <kbd>Enter</kbd>, <kbd>+</kbd> | Der Editor eines Buchs | Der gewählte Zug als Hauptzug, nie gespielt, mit seinem Zweig entfernt; sein Gewicht; ein Zug zum Hinzufügen |
+| <kbd>Strg</kbd>+<kbd>S</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | Der Editor eines Buchs | Das Buch speichern; die letzte Änderung rückgängig machen; zurück zu seinen Details |
 | <kbd>Enter</kbd> | Die Karte einer Engine, ihr Lichess-Bot bereit | Den Bot online schalten |
 | <kbd>Enter</kbd> | Die Karte einer Engine, *Auf lichess.org, für die Analyse* offen | Sie Lichess anbieten (beim ersten Mal: auf Lichess erlauben); den gestoppten Dienst *Fortsetzen* |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Ein Konto zum Lichess-Bot machen, sein Name eingetippt | Zum Bot machen; abbrechen |
@@ -974,13 +989,15 @@ Die Befehlspalette hat *… lichess.org anbieten…* auf der Seite Engines, *Den
 *Den Dienst von … auf lichess.org fortsetzen*.
 
 ## Bücher
-<!-- en: books 2043b6fe -->
+<!-- en: books 7b74b24e -->
 
-**Hinzufügen…** nimmt ein Eröffnungsbuch (EPD, PGN oder Polyglot `.bin`) unter einem Namen auf, mit einer
-Beschreibung; bei einem PGN-Buch die Zahl der übernommenen Halbzüge und *Varianten als eigene Linien* (siehe
-[Eröffnungen](#eröffnungen)), bei einem Polyglot-Buch die Tiefe, bis zu der seinen Linien gefolgt wird. Der Abschnitt *Eröffnungen* der Einrichtung bietet dann die Bücher der Bibliothek nach Namen
-an, mit ihrer Zahl an Eröffnungen (jede andere Datei lässt sich weiterhin wählen). *Entfernen* nimmt ein Buch aus der
-Bibliothek und lässt die Datei unberührt.
+**Hinzufügen…** nimmt ein Eröffnungsbuch (EPD, PGN oder Polyglot `.bin`) unter einem Namen auf, mit einer Beschreibung;
+bei einem PGN-Buch die Zahl der übernommenen Halbzüge und *Varianten als eigene Linien* (siehe
+[Eröffnungen](#eröffnungen)), bei einem Polyglot-Buch die Tiefe, bis zu der seinen Linien gefolgt wird. Der Abschnitt
+*Eröffnungen* der Einrichtung bietet dann die Bücher der Bibliothek nach Namen an, mit ihrer Zahl an Eröffnungen (jede
+andere Datei lässt sich weiterhin wählen). *Entfernen* nimmt ein Buch aus der Bibliothek und lässt die Datei unberührt.
+Ein Polyglot-Buch der Bibliothek lässt sich von Hand bearbeiten und kann aus seinen Partien lernen (siehe [Ein Buch
+bearbeiten und ein lernendes Buch](#ein-buch-bearbeiten-und-ein-lernendes-buch)).
 
 ### Ein Buch prüfen
 <!-- en: checking-a-book 8d3b230e -->
@@ -1075,10 +1092,80 @@ Eröffnungen es enthalten würde, und ihre mittlere Bewertung; *Buch erstellen�
 ihrer Zugnummer, ihrer Bewertung für die Seite am Zug und deren Tiefe (`ce`, `acd`) und ihrer Eröffnung (`c0`), und fügt
 sie zur Bibliothek hinzu. *Neu einlesen* liest die Datenbank erneut, für ihre neueren Bewertungen.
 
-### CTG-Bücher
-<!-- en: ctg-books a908f007 -->
+### Ein Buch bearbeiten und ein lernendes Buch
+<!-- en: editing-a-book-and-a-book-that-learns 85b7e316 -->
 
-**Hinzufügen…** nimmt auch ein Buch im Format CTG auf, dem der Eröffnungsbücher von ChessBase und Fritz: eine `.ctg` mit
+Ein Polyglot-Buch der Bibliothek lässt sich von Hand ändern. *Bearbeiten…*, in seinen Details, öffnet **Bücher › NAME ›
+Bearbeiten** an deren Stelle (auch Strg+K *Das Buch bearbeiten…*, für das in der Bibliothek gewählte Buch oder für das
+Buch, das der Tab Baum der Seite Brett zeigt, bei dessen Stellung; die rechte Maustaste auf dem Namen eines Buchs unter
+den Quellen des Tabs Baum bietet ebenfalls *Dieses Buch bearbeiten…*).
+
+Links zeigt ein Brett die Stellung und darunter die Variante, die dorthin führt: ← und → bewegen sich auf ihr entlang,
+die Rücktaste geht zurück, ein Klick auf einen Zug geht dorthin. Ein auf dem Brett gespielter Zug geht zur Stellung
+danach und wird dem Buch hinzugefügt, wenn das Buch ihn nicht hat.
+
+*Die Züge des Buchs hier* listet die Züge der Stellung auf, auch die ohne Gewicht:
+
+- **Gewicht**: wie oft eine Engine den Zug gegenüber den anderen spielt (andere Programme nennen es Priorität oder Wert
+  des Zugs), 0 bis 65.535. Ein Klick darauf, oder Ziffern, getippt, während sein Zug gewählt ist, dann Enter, geben ihm
+  ein neues Gewicht.
+- **Anteil**: der Anteil seines Gewichts an dem der Stellung, also wie oft eine Engine ihn auswählt.
+- **Partien**: die Partien Ihrer Datenbanken mit einem Eröffnungsbaum, die ihn spielen, so wie der Tab Baum sie zählt.
+- **Hauptzug** (M) gibt dem Zug das doppelte Gewicht des nächsten, sodass eine Engine ihn am meisten spielt. **Nie**
+  (N) setzt es auf 0: Eine Engine spielt ihn nicht mehr, und er bleibt zur Referenz im Buch.
+- **+ ein Zug**, unter der Liste (die Taste + springt dorthin), fügt einen in SAN getippten Zug hinzu, mit dem kleinsten
+  Gewicht der anderen Züge der Stellung.
+
+↑ und ↓ wählen einen Zug, Enter geht hinein, Entf entfernt seinen Zweig, Esc geht zurück zu den Details des Buchs.
+
+Unter der Liste:
+
+- *+ Die Variante vom Brett* fügt jeden Zug der Partie auf dem Brett hinzu, der dem Buch fehlt, für beide Seiten, jeden
+  mit dem kleinsten Gewicht der anderen Züge seiner Stellung (1, wenn sie keine hat).
+- *Diesen Zweig entfernen* entfernt den gewählten Zug und jede Stellung, die nur über ihn erreicht wird. Eine Stellung,
+  die eine andere Variante des Buchs erreicht, bleibt.
+- *Ausdünnen…* öffnet ein Formular: Die Züge mit einem Gewicht unter einer Zahl, oder in weniger Partien Ihrer
+  Datenbanken gespielt als eine Zahl, gehen mit jeder Stellung, die nur über sie erreicht wird. Die auf Nie gesetzten
+  Züge bleiben, denn sie werden absichtlich behalten. *Zählen, was es entfernt* sagt, wie viele Einträge und Stellungen
+  wegfallen würden, bevor *Ausdünnen* es tut.
+- *Zusammenführen…* öffnet ein Formular: die Partien einer PGN-Datei oder einer Ihrer Datenbanken, bis zu einer Tiefe,
+  die von genug Partien gespielten Züge, nach Anzahl oder nach Punkten gewichtet, wie *Polyglot-Buch erstellen…* sie
+  gewichtet; oder ein anderes Polyglot-Buch der Bibliothek. Ein Zug, der in beiden Büchern vorkommt, wiegt die Summe
+  seiner beiden Gewichte (höchstens 65.535); die anderen kommen mit ihrem eigenen. *Zählen, was es hinzufügt* sagt, wie
+  viele Züge es hinzufügt und neu gewichtet, bevor *Zusammenführen* es tut.
+
+Nichts wird sofort gespeichert. Jede Änderung wartet in der Liste der zu speichernden Änderungen, unter den Knöpfen;
+Strg+Z (*Die letzte rückgängig machen*) nimmt die letzte zurück, ein Ausdünnen oder ein Zusammenführen als Ganzes.
+Strg+S (*Das Buch speichern*) speichert das Buch mit ihnen; das Buch, wie es war, wird daneben aufbewahrt, als
+`NAME.bin.1`, und *Zurück zur vorigen Version* setzt es wieder an seine Stelle (das ersetzte wird dann seinerseits als
+`NAME.bin.1` aufbewahrt). Die nicht gespeicherten Änderungen warten, solange RookStudio läuft: Das Verlassen des Editors
+behält sie, und die Bibliothek markiert das Buch mit einem Stift. Ein Buch, das ein laufendes Turnier benutzt, als
+eigenes Buch eines Teilnehmers oder als seine Eröffnungen, oder das die Partie gegen die Engine auf der Seite Spielen
+benutzt, wird nicht gespeichert, solange sie spielen: Strg+S sagt es, und das Buch wird gespeichert, sobald sie enden.
+
+**Ein lernendes Buch.** Angehakt (*Es lernt aus seinen Partien*, in den Details des Buchs und neben dem Editor), lernt
+ein Polyglot-Buch aus den Partien, die es als eigenes Buch eines Turnierteilnehmers oder als Eröffnungen der Engine auf
+der Seite Spielen spielt; andere Programme nennen es ein Lernbuch. Nach jeder Partie verliert jeder Zug, den es gespielt
+hat, 10 % seines Gewichts bei einer Niederlage und 2 % bei einem Remis und gewinnt 5 % bei einem Sieg; ein Zug fällt nie
+unter 1, und ein auf Nie gesetzter Zug bleibt bei 0. Ein kleines Gewicht behält seinen Bruchteil, damit auch es lernt.
+Was es gelernt hat, wird getrennt vom Buch aufbewahrt, im Profil (`book-learning/`), und anstelle der eigenen Gewichte
+des Buchs gespielt, wo immer RookStudio es spielt: Die Buchdatei selbst wird durch das Lernen nie neu geschrieben. Der
+Editor zeigt das gelernte Gewicht in der Spalte *Gewicht*, das eigene des Buchs in ihrem Tooltip, und listet Zug für Zug
+auf, was es gelernt hat („4.Nf3: 165 → 150, 3 Niederlagen“), die größten Änderungen zuerst. Ein von Hand geändertes
+Gewicht ersetzt, was bei diesem Zug gelernt wurde. *Vergessen, was es gelernt hat* gibt dem Buch seine eigenen Gewichte
+zurück; Strg+Z macht es rückgängig, solange die Seite offen ist.
+
+Ein Turnier lernt mit den Büchern, die bei seiner Erstellung angehakt waren. Ein nicht angehaktes Buch, das Buch eines
+Schnelltests und die Eröffnungen eines Turniers bleiben, wie sie sind; ein auf einem anderen Computer gespieltes Turnier
+lehrt das Buch nichts. Nichts verlässt den Computer.
+
+CTG-Bücher bleiben schreibgeschützt: *Für Engines: ein Polyglot-Buch erstellen…*, in ihren Details, liefert eine
+Polyglot-Kopie, die sich bearbeiten lässt.
+
+### CTG-Bücher
+<!-- en: ctg-books 38d39a96 -->
+
+**Hinzufügen…** nimmt auch ein Buch im Format CTG auf: eine `.ctg` mit
 ihrer `.ctb` und ihrer `.cto` daneben, eine beliebige der drei gewählt. Es wird nur gelesen, nie geschrieben. Seine
 Seite sagt, wie viele Stellungen und Züge es enthält und wie viele Züge sein Autor grün (zu spielen) und rot (zu
 vermeiden) markiert hat. Für jede Stellung hat das Buch seine Züge, jeden mit seinem Symbol (!, ?, !?, einziger Zug…),
@@ -1710,7 +1797,7 @@ Eine aus der Liste einer Datenbank geöffnete Partie behält ihren Platz darin: 
 die nächste Partie der Liste oder ihres Filters, beim selben Zug, wenn die Partie durch die gezeigte Stellung geht.
 
 ### Der Tab Baum
-<!-- en: the-tree-tab 184526b8 -->
+<!-- en: the-tree-tab 33be3133 -->
 
 Der Tab Baum zeigt die von der gezeigten Stellung aus gespielten Züge: ihre Partien, die Anteile der Siege von Weiß,
 der Remis und der Siege von Schwarz, die Punktzahl, die durchschnittliche Elo, die Performance der Seite am Zug (nach
@@ -1730,7 +1817,11 @@ wie eine Stellungssuche bestätigt (*Letzte bekannte Stellung zeigen*). Der Baum
 erstellt, und erneut im Hintergrund, nachdem eine Partie in sie gespeichert wurde, mit seinem Fortschritt und
 *Abbrechen*. Die Notizen Ihrer Theoriestudien kommen mit den Zügen, egal aus welcher Quelle: eine Spalte *Theorie* und
 *Was Ihre Studien sagen* unter den Zügen (siehe [Theoriestudien](#theoriestudien)). *Bericht zu dieser Stellung*, rechts
-neben den Partien, öffnet ihren Eröffnungsbericht (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)).
+neben den Partien, öffnet ihren Eröffnungsbericht (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)); die Glocke
+daneben verfolgt die Stellung (siehe [In Ihren Varianten und verfolgte
+Stellungen](#in-ihren-varianten-und-verfolgte-stellungen)). Die Eröffnung der Stellung, mit den Namen von Lichess,
+erscheint über den Zügen, egal aus welcher Quelle, und unter dem Brett; ein Klick zeigt sie im Katalog (siehe [Der
+Eröffnungskatalog](#der-eröffnungskatalog)).
 
 ### Referenzpartien
 <!-- en: reference-games c45f1d18 -->
@@ -1782,14 +1873,14 @@ gegenüber den sechs davor. Die Zusammenfassung sagt dasselbe über die Stellung
 bleibt es aus, bis es verlangt wird; der Explorer der Meister hat keine Monate.
 
 ### Der Eröffnungsbericht
-<!-- en: the-opening-report 4d6f6a24 -->
+<!-- en: the-opening-report afcea637 -->
 
 Der **Eröffnungsbericht** einer Stellung stellt zusammen, was Ihre Datenbanken über sie wissen. Er öffnet sich über
 *Bericht zu dieser Stellung* im Tab Baum, über eine Variante der Seite Eröffnungen (die rechte Maustaste auf einer
-Lücke: *Eröffnungsbericht*) und über Strg+K, *Eröffnungsbericht*; er erscheint anstelle der Seite Brett, und Esc geht
-zurück zur Stellung. Er wird bei jedem Öffnen neu erstellt, im Hintergrund mit niedriger Priorität, Abschnitt für
-Abschnitt mit seinem Fortschritt und *Abbrechen*: ein Bruchteil einer Sekunde für die meisten Stellungen, etwa eine
-Sekunde für eine mit Millionen von Partien.
+Lücke: *Eröffnungsbericht*), über den Katalog (*Der Eröffnungsbericht*) und über Strg+K, *Eröffnungsbericht*; er
+erscheint anstelle der Seite Brett, und Esc geht zurück zur Stellung. Er wird bei jedem Öffnen neu erstellt, im
+Hintergrund mit niedriger Priorität, Abschnitt für Abschnitt mit seinem Fortschritt und *Abbrechen*: ein Bruchteil einer
+Sekunde für die meisten Stellungen, etwa eine Sekunde für eine mit Millionen von Partien.
 
 Oben: die Stellung, ihre Eröffnung (die benannten Eröffnungen von Lichess) und die Züge, die dorthin führen; dann ihre
 Quellen, die des Tabs Baum: Ihre Datenbanken, deren Eröffnungsbaum erstellt ist (die, die *Meine Datenbanken*
@@ -1798,7 +1889,7 @@ Baum, angehakt, wenn der Tab Baum sie zeigt, oder per Klick (sie fragen den Expl
 der Tab Baum, und brauchen ein verknüpftes Konto); und woher die Bewertungen stammen. *Ins Repertoire* fügt die erste
 Hauptvariante dem aktiven Repertoire hinzu (Strg+Z nimmt sie wieder heraus); *Drucken…* macht aus dem Bericht ein PDF,
 seine Zusammenfassung als die des Assistenten markiert, und *HTML-Seite* eine eigene Seite, deren Hauptvarianten sich
-auf einem Brett nachspielen lassen (siehe [Exportieren und drucken](#exportieren-und-drucken)). Fünf Abschnitte folgen
+auf einem Brett nachspielen lassen (siehe [Exportieren und drucken](#exportieren-und-drucken)). Sechs Abschnitte folgen
 (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum nächsten):
 
 - **Linien**: die von der Stellung aus gespielten Züge mit den Zahlen des Tabs Baum (Partien, Gewinne von Weiß, Remis
@@ -1826,6 +1917,8 @@ auf einem Brett nachspielen lassen (siehe [Exportieren und drucken](#exportieren
   Das erste Jahr eines Zugs stammt aus den Bäumen, die jede Partie enthalten, die seine Stellung in ihren ersten 60
   Halbzügen erreicht; Ihre Partie wird durch eine Suche der Stellung bestätigt, so wie der Tab Baum eine Neuerung
   bestätigt;
+- **Charakter**: welche Art von Partien die Stellung ergibt, in Zahlen aus ihren Partien (siehe [Der Charakter einer
+  Eröffnung](#der-charakter-einer-eröffnung));
 - **Zusammenfassung**: die Zusammenfassung des Berichts durch den Assistenten, von seinem Modell nur aus den Zahlen
   und Fakten des Berichts geschrieben (siehe [Die Zusammenfassung des Berichts](#die-zusammenfassung-des-berichts)).
 
@@ -1839,6 +1932,43 @@ auf Lichess gespielt wird, ist der Bericht gesperrt und kommt an ihrem Ende von 
 Fernpartie bleiben die Varianten und Zahlen Ihrer Datenbanken (Lichess erlaubt ein Buch und eine Datenbank), die
 Bewertungen, der Explorer von Lichess und die Zusammenfassung warten. Nichts verlässt den Computer außer dem, was der
 Tab Baum sendet: die angehakten Lichess-Quellen.
+
+### Der Charakter einer Eröffnung
+<!-- en: an-openings-character cb3e97a6 -->
+
+Der Tab **Charakter** des Eröffnungsberichts sagt, zu welcher Art von Partien die Stellung führt, als Zahlen aus ihren
+Partien, nie als Ratschlag. Er zählt die Partien, in denen auch die Pläne und Strukturen gezählt werden (alle oder eine
+gleichmäßig verteilte Stichprobe von 20.000), ab 50 Partien. Die Züge werden ab dem Anfang jeder Partie gezählt; bei
+einer Stellung nach dem 15. Zug werden die Zahlen zehn Züge danach abgelesen, und noch einmal zehn Züge später, und die
+Titel sagen, bei welchen Zügen.
+
+- **Entschiedene Partien**: die von einer der beiden Seiten gewonnenen Partien, von denen mit einem Ergebnis, mit den
+  Siegen von Weiß, den Remis und den Siegen von Schwarz;
+- **Damen vom Brett bis Zug 20**: die Partien, in denen beide Damen bis Zug 20 vom Brett sind, egal wie sie es verlassen
+  haben;
+- **Länge**: die mittlere Länge der Partien in Zügen (der letzte Zug von Weiß allein zählt als einer) und die Länge, die
+  die Hälfte von ihnen nicht überschreitet;
+- **Erreichen Zug 20 · Zug 30**: die Partien, die bei diesen Zügen noch laufen;
+- **Bauernhebel**: in den fünfzehn Zügen nach der Stellung die Bauernzüge, die einen Bauern schlagen oder einen
+  angreifen (ein Hebel: *…c5* gegen d4, *cxd4*), jeder mit dem Anteil der Partien, die ihn spielen, als Balken; die acht
+  meistgespielten, in mindestens einem Hundertstel der Partien;
+- **Abtausche in den ersten 20 Zügen**: eine Figur, die von einer gleichartigen geschlagen wird (ein Läufer von einem
+  Läufer…), in jeder Partie gezählt und durch die Partien geteilt;
+- **Offene Linien bei Zug 20**: die Linien ohne Bauern beider Seiten, mit ihrem Anteil an den Partien, die so weit
+  kommen;
+- **Die Zugfolgen, die sie erreichen**: die Züge aus der üblichen Anfangsstellung, über die die Partien die Stellung
+  erreichen, einschließlich eines anderen ersten Zugs, mit ihren Partien und ihrem Anteil; die Partien anderer
+  Zugfolgen, oder aus einer aufgebauten Stellung, werden darunter gezählt;
+- **Wo die Figuren bei Zug 20 stehen**: für die weißen Springer, die weißen Läufer, die schwarzen Springer oder die
+  schwarzen Läufer ein Brett, dessen Felder dunkler sind, wo eine solche Figur in mehr Partien steht, der Anteil eines
+  Felds unter dem Mauszeiger und die sechs Felder, auf denen sie am häufigsten steht;
+- **Wann jede Figur zum ersten Mal zieht**: der durchschnittliche Zug, bei dem jede Figur zum ersten Mal zieht, nach
+  ihrem Ausgangsfeld, in den Partien, in denen sie zieht (die Rochade bewegt den König und seinen Turm);
+- **Was bei Zug 30 übrig ist**: die Springer, Läufer, Türme und Damen jeder Seite im Durchschnitt, in den Partien, die
+  so weit kommen.
+
+Ein Klick auf einen Bauernhebel oder eine Zugfolge zeigt diese Partien in der Liste ihrer Datenbank, wie bei einem Plan.
+Die Zahlen werden mit dem Bericht gedruckt, und in seiner HTML-Seite, nach den Plänen und Strukturen.
 
 ### Die Zusammenfassung des Berichts
 <!-- en: the-reports-summary a859f9a6 -->
@@ -2878,34 +3008,164 @@ funktionieren. Hat die Festplatte nicht genug Platz für die Kopie, braucht *Seg
 Platz eines Segments, lässt sich aber nicht rückgängig machen.
 
 ## Die Seite Eröffnungen
-<!-- en: the-openings-page 296260e5 -->
+<!-- en: the-openings-page 2a41e6b8 -->
 
 Ihre Repertoires: jedes eine PGN-Datei des Profils (eine Partie und ihre Varianten, für Weiß oder für Schwarz), die die
 Seite Brett wie eine Partie öffnet und bearbeitet (*Seine Datei auf dem Brett öffnen*) und *Drucken…* druckt (siehe
 [Exportieren und drucken](#exportieren-und-drucken)). Eines ist aktiv: Der Stern des Tabs Baum fügt ihm den gezeigten
 Zug hinzu oder nimmt ihn heraus, egal welche Seite am Zug ist; der erste Stern legt ein Repertoire an, wenn es keines
-gibt. *Neues Repertoire* erstellt eines mit seinem Namen und seiner Seite.
+gibt. *Neues Repertoire…* erstellt eines auf vier Arten (siehe [Ein neues Repertoire](#ein-neues-repertoire)).
 
-Die **Abdeckung** des aktiven Repertoires wird im Hintergrund an Ihren Datenbanken gemessen, deren Eröffnungsbaum
-erstellt ist (*Gemessen an*: ein Chip für jede, ein Klick nimmt sie heraus oder wieder hinein): der Anteil der Partien
-entlang des Repertoires, die bis zum Ende seiner Varianten eine Antwort finden, oder bis Zug 10 oder 15. Seine
-**Lücken** folgen, die häufigsten zuerst: ein Zug des Gegners, der oft genug ohne Ihre Antwort gespielt wurde, oder eine
-Variante, die mit einem Zug des Gegners endet. Ein Klick zeigt die Stellung, mit dem Baum daneben; die rechte Maustaste
-bietet auch ihren Eröffnungsbericht an (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)).
+Die **Abdeckung** des aktiven Repertoires, in seinem Tab *Abdeckung*, wird im Hintergrund an Ihren Datenbanken gemessen,
+deren Eröffnungsbaum erstellt ist (*Gemessen an*: ein Chip für jede, ein Klick nimmt sie heraus oder wieder hinein): der
+Anteil der Partien entlang des Repertoires, die bis zum Ende seiner Varianten eine Antwort finden, oder bis Zug 10
+oder 15. Seine **Lücken** folgen, die häufigsten zuerst: ein Zug des Gegners, der oft genug ohne Ihre Antwort gespielt
+wurde, oder eine Variante, die mit einem Zug des Gegners endet. Ein Klick zeigt die Stellung, mit dem Baum daneben; die
+rechte Maustaste bietet auch ihren Eröffnungsbericht an (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht)).
+
+### Ein neues Repertoire
+<!-- en: a-new-repertoire 631f2fe0 -->
+
+*Neues Repertoire…* oben rechts auf der Seite Eröffnungen (Strg+K: *Neues Repertoire…*) öffnet ein Formular anstelle der
+Seite, mit vier Arten, eines zu erstellen: *Aus Ihren Datenbanken vorgeschlagen*, *Aus Ihren Partien gelesen*, *Ein
+Startrepertoire* und *Leer, wie bisher*. Esc geht zurück zur Seite. *Erstellen* (Enter) erstellt das Repertoire unter
+dem gezeigten Namen, den Sie ändern können: Es wird das aktive, und die Seite zeigt es sofort in seinem Tab *Abdeckung*,
+mit seiner Abdeckung und seinen Lücken. *Rückgängig* unter dem Titel der Seite, oder Strg+Z, nimmt es wieder weg und
+löscht seine Datei. Strg+K hat außerdem *Neues Repertoire: aus meinen Datenbanken vorgeschlagen*, *… aus meinen Partien
+gelesen* und *… ein Startrepertoire*.
+
+**Aus Ihren Datenbanken vorgeschlagen.** Wählen Sie die Seite; die ersten Züge (die Wahl des Stils, oder 1.e4, 1.d4,
+1.c4, 1.Nf3; mit Schwarz gegen alles oder gegen einen ersten Zug); den Stil; *Bis Zug*, Ihren letzten Zug (anfangs 8);
+und *Mindestens … Partien pro Zug* (anfangs 200). RookStudio folgt den Eröffnungsbäumen der Datenbanken unter *Gemessen
+an*, denselben Chips wie bei der Abdeckung. Wo Ihr Gegner zieht, bekommt jede Antwort, die in 5 % der Partien oder mehr
+gespielt wird, eine Erwiderung; wo Sie ziehen, wird ein Zug unter denen gewählt, die in genug Partien gespielt werden,
+nach der Regel des Stils:
+
+- *Solide*: von der Hälfte dieser Züge, deren Partien am wenigsten entschieden sind (die wenigsten von einer der beiden
+  Seiten gewonnen), der punktbeste;
+- *Scharf*: von der Hälfte, deren Partien am häufigsten entschieden sind, der punktbeste;
+- *Hauptvarianten*: der meistgespielte, außer er erzielt 4 Punkte oder mehr weniger als der beste von ihnen: dann der
+  nächstmeistgespielte, bei dem das nicht so ist;
+- *Nebenvarianten*: der punktbeste unter denen, die in 2 bis 20 % der Partien der Stellung gespielt werden; ohne einen
+  solchen die Regel der Hauptvarianten.
+
+Eine Punktzahl ist die Ihrer Seite: Ein Sieg zählt 1, ein Remis ½. Wo keiner Ihrer Züge in genug Partien gespielt wird,
+beendet der meistgespielte die Variante, wenn er 10 Partien oder mehr hat: So endet jede Variante mit einem Zug von
+Ihnen, die Abdeckung am Ende der Varianten ist hoch, und *Zug 10* oder *Zug 15* zeigt, was dahinter liegt. Eine Antwort,
+nach der keiner Ihrer Züge auch nur 10 Partien hat, ist eine Lücke: Die Variante endet mit ihr, und die Seite listet sie
+mit den anderen Lücken auf. Eine Stellung, die eine andere Zugfolge erreicht, wird einmal beantwortet. Die Vorschau gibt
+Ihre Züge Variante für Variante an, jeden mit seinen Partien, seiner Punktzahl und dem Grund seiner Wahl (*der
+meistgespielte; Nc3 erzielt 52 %* oder *der meistgespielte, in 37 Partien (weniger als 200): Die Variante endet hier*);
+darüber die Stellungen, die Varianten, die mit einem Zug mit weniger Partien enden, und die Lücken, die in Orange sind.
+Ein Klick auf eine Zeile zeigt ihre Variante auf dem Brett, den Baum daneben. *Meister (Lichess)* fügt die
+Meisterpartien des Explorers von Lichess hinzu, wenn Ihr Lichess-Konto verknüpft ist: eine Anfrage pro Stellung, mit
+ihrem FEN und Ihrem Token, nichts aus Ihren Datenbanken. Die Antworten werden für die Sitzung aufbewahrt; wenn Lichess
+um eine Pause bittet, geht der Rest des Vorschlags ohne sie weiter.
+
+**Aus Ihren Partien gelesen.** Ein Chip für jede Datenbank, die Partien enthält, die Sie unter Ihren Namen gespielt
+haben (Einstellungen › Ihre Namen), mit ihrer Anzahl; die Partien, in denen beide Spieler Sie sind, bleiben außen vor,
+und kein Eröffnungsbaum ist nötig. Wählen Sie die Seite, *Bis Zug* und *Mindestens … Ihrer Partien pro Stellung*
+(anfangs 5). In jeder Stellung Ihr meistgespielter Zug; ein anderer, den Sie in einem Viertel Ihrer Partien dort
+spielen, wird als Variante behalten; die Züge Ihrer Gegner, die in 5 % Ihrer Partien dort vorkommen, werden verfolgt.
+Nichts wird erfunden: Eine Stellung, die Ihre Partien nicht oft genug erreichen, bleibt eine Lücke. Die Vorschau gibt
+die Züge an, die Sie gespielt haben, wie oft und Ihr Ergebnis; die Stellungen, in denen Sie zögern (kein Zug mit drei
+Vierteln Ihrer Partien), sind in Orange, *festzulegen*.
+
+**Ein Startrepertoire.** Sechs Repertoires, für RookStudio aus den benannten Eröffnungen von Lichess geschrieben und im
+Programm enthalten: Weiß und Schwarz, für einen Anfänger (bis Zug 6 oder 7), einen Vereinsspieler (bis Zug 10) und
+einen Turnierspieler (bis Zug 14). Jede Karte sagt, was es spielt, und seine Größe; die Pfeiltasten wählen eines.
+*Übernehmen* (Enter oder ein Doppelklick) erstellt eine eigene Kopie, die Sie wie jedes Repertoire bearbeiten. Ihre Züge
+tragen die Namen der Eröffnungen als Kommentare, die das Training nach einer richtigen Antwort zeigt.
+
+**Leer, wie bisher.** Ein Name und eine Seite; die Züge kommen vom Stern des Tabs Baum, aus dem Eröffnungsbericht und
+aus dem Katalog (*Ins Repertoire*).
+
+### Der Baum des Repertoires und wichtige Züge
+<!-- en: the-repertoires-tree-and-important-moves 6a946da2 -->
+
+Das gewählte Repertoire hat vier Tabs: *Baum*, *Abdeckung* (seine Abdeckung und seine Lücken, siehe oben), *Training*
+(die Karte *Trainieren*, siehe [Ein Repertoire trainieren](#ein-repertoire-trainieren)) und *In Ihren Varianten* (siehe
+[In Ihren Varianten und verfolgte Stellungen](#in-ihren-varianten-und-verfolgte-stellungen)). Strg+Bild↓ und
+Strg+Bild↑ gehen von einem zum nächsten.
+
+Der Tab **Baum** zeigt die Varianten des Repertoires als Zeilen, *Variante · Ihr Zug zuletzt*. Eine Zeile reicht von
+einer Stellung, in der Ihr Gegner mehrere Antworten vorbereitet hat, entlang der Züge, die allein aufeinander folgen,
+und endet mit Ihrem Zug: „4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7“. Die Zeilen dieser Antworten stehen eingerückt darunter. Wo
+Sie selbst zwei Züge vorbereitet haben, hat jeder seine Zeile, mit denselben Zügen davor. Eine Zeile, die zu einer
+Stellung kommt, die der Baum anderswo über eine andere Zugfolge zeigt, sagt, wo ihr Zweig weitergeht (*→ wie 3.exd5 exd5
+4.Nf3*); eine Variante, die mit einem Zug Ihres Gegners endet, ist in Orange (*kein Zug von Ihnen*). *Stellungen* zählt
+Ihre Stellungen im Zweig, jede einmal; *Training* sagt, was heute fällig ist (*2 zu wiederholen*), was nie trainiert
+wurde (*3 neu*), oder *aktuell*.
+
+- **↑ ↓**: eine Zeile wählen; **← →** ihren Zweig zu- und aufklappen.
+- **Enter** oder ein Doppelklick: die Zeile auf der Seite Brett, den Baum daneben.
+- **I** oder der Stern der Zeile: Ihr Zug als wichtig markiert, oder nicht mehr. Strg+Z nimmt die Markierung zurück.
+
+Ein **wichtiger Zug** kommt im Training öfter wieder: Seine Stellung wird für eine Chance von 95 % statt 90 %
+eingeplant, ihn zu behalten, und ein Fehler bei ihm fragt ihn am selben Tag erneut ab, zwei Stunden nachdem Sie ihn in
+der Sitzung wieder richtig hatten. Die Markierung wird im PGN des Repertoires als Befehl im Kommentar des Zugs
+geschrieben, `[%imp]`, den andere Programme übergehen und RookStudio wieder einliest. Der Stern einer Zeile markiert
+ihren letzten Zug von Ihnen; ein als wichtig markierter Zug davor hat ein ★ nach sich. Auf der Seite Brett markiert
+Strg+K *Meinen Zug als wichtig markieren* den Zug, der zur gezeigten Stellung führt, wenn er im aktiven Repertoire Ihrer
+ist (*Mein Zug ist nicht mehr wichtig* nimmt die Markierung weg).
+
+**Von hier trainieren**, neben dem Baum (darunter bei einem schmalen Fenster, und im Tab *Training*), trainiert ab der
+gewählten Zeile:
+
+- *Diese Variante, 5-mal*: Ihre Züge entlang der Variante durch die Zeile, die erste Wahl Ihres Repertoires, wo Ihr
+  Gegner mehrere Antworten hat, fünfmal hintereinander (*Wie oft* ändert das);
+- *Der ganze Zweig, einmal*: jede Ihrer Stellungen im Zweig, einmal;
+- *Seine wichtigen Züge zuerst*: dasselbe, die mit Stern zuerst.
+
+*Start · Enter · 25 Fragen* beginnt es auf der Seite Brett als Sitzung des Trainings des Repertoires: Ihr Zug wird
+abgefragt, die Züge Ihres Gegners werden entlang des Baums gespielt, Alt+H ein Hinweis, Leertaste „Ich weiß es nicht“.
+Seine Antworten zählen in der verteilten Wiederholung wie die anderen. Tab gibt dem Bereich die Tasten (↑ ↓ die Art, ← →
+wie oft, Enter startet), Esc gibt sie dem Baum zurück; ein blauer Rahmen zeigt, welcher Teil sie hat.
+
+Von der Seite Brett aus öffnet Strg+K *Die Variante von hier trainieren* auf einer Stellung eines Ihrer Repertoires
+dessen Baum dort, *Diese Variante, 5-mal* bereit: Enter startet es (*Den ganzen Zweig von hier trainieren* und *Von hier
+trainieren, die wichtigen Züge zuerst* wählen die anderen Arten). Nachdem der Stern des Tabs Baum einen Zug hinzugefügt
+hat, tut *Von hier trainieren* neben seinem *Rückgängig* dasselbe.
+
+### Eine Partie ins Repertoire
+<!-- en: a-game-into-the-repertoire c3151ba8 -->
+
+**Alt+R** auf der Seite Brett übernimmt die gezeigte Partie in ein Repertoire, in einem Bereich über den Tabs. Das
+Repertoire, in das sie kommt, ist das aktive oder Ihr erstes der Seite, die Sie in der Partie gespielt haben
+(Einstellungen › *Ihre Namen*), oder *Ein neues Repertoire für Weiß* oder *für Schwarz*. *bis* ist ihr letzter Zug:
+zunächst der Zug, an dem die Partie die Theorie Ihrer Datenbanken verlässt, der erste Zug, der in weniger als 10 Partien
+ihrer Eröffnungsbäume gespielt wurde (denen unter *Gemessen an* der Abdeckung); ohne Baum Zug 10. **−** und **+**, die
+Knöpfe oder die Tasten, nehmen einen Zug weg oder fügen einen hinzu.
+
+Die *Vorschau* sagt, was hinzukommt, bevor sich etwas ändert: „6…cxd4 7.cxd4 Nh6 8.Nc3: 4 Stellungen mehr, Ihre Züge
+6…cxd4 und 7…Nh6, 2 Antworten vorbereitet“. Die Züge der Seite des Repertoires werden zu Ihren; die Ihres Gegners zu
+Antworten, die Sie vorbereiten, neben denen, die Sie schon haben. Wo Ihr Repertoire schon einen anderen Zug von Ihnen
+hat, bleibt Ihrer: Der Zug der Partie und die danach werden nicht übernommen, und die Vorschau sagt es in Orange („Bei
+7…Nge7 spielen Sie 7…Nh6“). Eine Variante, die mit dem Zug Ihres Gegners endet, ist eine Lücke, und auch das sagt die
+Vorschau.
+
+*Hinzufügen · Enter* fügt sie dem PGN des Repertoires hinzu, jeden Zug dort, wo Ihre Varianten seine Stellung
+erreichen, egal über welche Zugfolge. **Strg+Z** oder *Rückgängig* nimmt das zurück, solange der Bereich zu sehen ist
+(ein dafür erstelltes Repertoire wird wieder entfernt); **Esc** schließt den Bereich. Die rechte Maustaste auf einem Zug
+der Notation, *Ins Repertoire bis hier*, öffnet ihn bis zu diesem Zug; ebenso Strg+K *Die Partie zum Repertoire
+hinzufügen*. Nur eine Partie aus der Grundstellung kommt in ein Repertoire.
 
 ### Ein Repertoire trainieren
-<!-- en: training-a-repertoire 6b0acafe -->
+<!-- en: training-a-repertoire f4b1cac5 -->
 
 Jede Stellung eines Repertoires, in der Sie am Zug sind und für die das Repertoire Ihren Zug hat, ist eine
 Trainingsstellung. RookStudio fragt sie immer wieder ab, in immer größeren Abständen, je öfter Sie sie wissen, mit FSRS,
 der verteilten Wiederholung, die Anki verwendet: Eine richtig beantwortete Stellung kommt nach ein paar Tagen wieder,
-dann nach Wochen; eine, die Sie verfehlen, kommt später in der Sitzung wieder, dann am nächsten Tag.
+dann nach Wochen; eine, die Sie verfehlen, kommt später in der Sitzung wieder, dann am nächsten Tag (ein wichtiger Zug
+am selben Tag).
 
-Die Karte **Trainieren** der Seite Eröffnungen zählt die heute fälligen Stellungen, die neuen von heute und die, die Sie
-wissen und die später fällig sind. *Start · N Stellungen* (Enter) fragt die fälligen Stellungen ab, dann die neuen von
-heute; *Nur die neuen* fragt nur die neuen ab. Neue Stellungen kommen in der Reihenfolge, in der Ihre Datenbanken sie am
-häufigsten antreffen, die meistgespielten zuerst, höchstens 20 pro Tag (der Knopf daneben, *20 pro Tag*, ändert das).
-Darunter: was morgen, innerhalb von drei Tagen und innerhalb einer Woche wiederkommt.
+Die Karte **Trainieren**, im Tab *Training* eines Repertoires auf der Seite Eröffnungen, zählt die heute fälligen
+Stellungen, die neuen von heute und die, die Sie wissen und die später fällig sind. *Start · N Stellungen* (Enter) fragt
+die fälligen Stellungen ab, dann die neuen von heute; *Nur die neuen* fragt nur die neuen ab. Neue Stellungen kommen in
+der Reihenfolge, in der Ihre Datenbanken sie am häufigsten antreffen, die meistgespielten zuerst, höchstens 20 pro Tag
+(der Knopf daneben, *20 pro Tag*, ändert das). Darunter: was morgen, innerhalb von drei Tagen und innerhalb einer Woche
+wiederkommt. *Von hier trainieren*, unter der Karte, trainiert eine Variante oder einen Zweig des Baums des Repertoires
+(siehe [Der Baum des Repertoires und wichtige Züge](#der-baum-des-repertoires-und-wichtige-züge)).
 
 Eine Sitzung nimmt die Seite Brett ein, deren Spalte zu der des Trainings wird; die Partie, die auf dem Brett war,
 wartet unter den letzten Partien und kommt danach zurück. RookStudio spielt die Züge Ihres Gegners entlang des
@@ -2935,6 +3195,39 @@ seine Stellung wieder neu. Nichts verlässt den Computer. Die fälligen Stellung
 Wiederholung des Tages (siehe [Die Wiederholung des Tages](#die-wiederholung-des-tages)); dazu *Das Repertoire …
 trainieren* in Strg+K. Während eine Ihrer Partien live auf Lichess gespielt wird, wartet das Training; die Stellungen
 auf der Variante einer Ihrer Fernpartien werden ausgelassen, bis sie endet.
+
+### In Ihren Varianten und verfolgte Stellungen
+<!-- en: in-your-lines-and-followed-positions e76e07aa -->
+
+Der Tab *In Ihren Varianten* eines Repertoires, neben *Baum*, *Abdeckung* und *Training*, listet die seit Ihrem letzten
+Besuch eingetroffenen Partien auf, die durch Ihre Varianten gingen, das heißt dort einen Ihrer Züge spielten: eine
+importierte Datenbank, Ihre Lichess-Partien, eine in *Übertragungen* aufbewahrte Runde. Seine Beschriftung zählt sie.
+Sie sind nach der Variante des Baums gruppiert, an der sie Ihre Varianten verlassen, mit *Partien* und *Wo sie sie
+verlassen*:
+
+- *eine Lücke*, in Orange: ein Zug Ihres Gegners, auf den Sie keine Antwort haben oder nach dem Ihre Variante ohne
+  Ihren Zug endet;
+- *vorbereitet*: Der Zug Ihres Gegners war in Ihren Varianten, und der Spieler Ihrer Seite ging in der Partie dann
+  einen anderen Weg;
+- *in Ihren Varianten bis zum Ende*: Die Partien folgten der Variante bis zu ihrem Ende; *bis zu ihrem letzten Zug*:
+  Diese Partien endeten in ihr.
+
+Die Chips wählen die Quelle: *Alle*, jede Datenbank mit neuen Partien, und *Live*, die Partien der Übertragungsrunden,
+die Sie verfolgen, während sie gespielt werden. Ein Klick auf eine Variante öffnet ihre Partien in der Liste ihrer
+Datenbank; ein Klick auf *Wo sie sie verlassen* zeigt die Stellung auf dem Brett, mit dem Baum. Die Partien werden nach
+jedem Import im Hintergrund gemessen, ganz ohne Netz; *Abbrechen* hält eine lange Messung an. Ein Besuch von zwei
+Sekunden oder mehr markiert die Partien als gesehen; *Die letzten erneut zeigen* zeigt die seit dem vorletzten Besuch.
+Eine Datenbank, die noch kein Besuch gesehen hat, zählt als neu, wenn sie in den letzten zwei Wochen importiert wurde.
+
+**Verfolgte Stellungen.** Die Glocke des Tabs Baum der Seite Brett, oder Strg+K *Diese Stellung verfolgen*, verfolgt
+die gezeigte Stellung; die rechte Maustaste darauf, oder *Jede Stellung von …* auf dem Tab, verfolgt ein ganzes
+Repertoire. Erreicht eine Partie einer Übertragungsrunde, die Sie verfolgen, eine verfolgte Stellung, oder verlässt sie
+die Varianten eines Repertoires, das Sie verfolgen, sagt es ein Hinweis in der Fensterecke („Lindqvist – Rossi hat
+gerade 6.Be2 gespielt, eine Stellung, die Sie verfolgen (Runde 4)“): *Ansehen* öffnet die Partie auf dem Brett bei
+diesem Zug, live verfolgt; mit *Später* behält das Übertragungsmosaik die Partie mit einer Glocke markiert. Nur die Züge
+der Runden, die Sie verfolgen, werden gelesen: Von Lichess wird nichts weiter abgefragt. Während einer Ihrer
+Live-Partien auf Lichess warten die Hinweise auf deren Ende, und keiner wird zur Stellung einer Ihrer laufenden Partien
+gegeben (Fairplay).
 
 ### Theoriestudien
 <!-- en: theory-studies 8ba97ca4 -->
@@ -2971,14 +3264,58 @@ dem Brett bei ihrem Zug öffnet. Steht die Maus über einer Notiz zu einem Zug, 
 Zügen, wie viele Notizen die Stellung hat, und führt zum Tab Baum (Alt+3). Während eine Ihrer Partien live auf Lichess
 gespielt wird, sind die Notizen mit dem Baum ausgeblendet.
 
+### Der Eröffnungskatalog
+<!-- en: the-openings-catalogue 72f9fd45 -->
+
+Der Teil **Katalog** der Seite Eröffnungen (neben *Repertoires* und *Theorie*, in der Zeile ihres Titels; Strg+K *Der
+Eröffnungskatalog*) listet die 3.865 Eröffnungen auf, die Lichess benennt (seine Tabelle, CC0), nach Familie, unter
+ihren englischen Namen, wie die Kopfdaten der Partien sie schreiben.
+
+Links die Familien, die mit den meisten benannten Varianten zuerst, jede mit ihrer Zahl an Varianten. Die Chips *Alle*,
+*A* … *E* behalten die Familien mit einer Variante dieses ECO-Buchstabens. Die Suche darüber (Strg+F) nimmt Wörter
+eines Namens (*french milner*, Akzente und Apostrophe nach Belieben weggelassen), Züge ab dem Anfang (*e4 e6 d4 d5*,
+nummeriert oder nicht), Züge dort, wo ihre Nummer sie hinstellt (*3…c5 4.Nf3*), einen ECO-Code oder seinen Anfang
+(*C02*, *B9*) oder mehreres davon (*Sicilian Bb5*: die Varianten des Sizilianers, die Bb5 spielen). Die Familien listen
+dann die gefundenen auf, die meisten zuerst, jede mit ihrer Anzahl; Enter oder ↓ geht zu den gefundenen Varianten, Esc
+leert die Suche.
+
+In der Mitte die Varianten der gewählten Familie als Baum: jede unter der Variante, von der ihre Züge stammen
+(Milner-Barry Gambit unter Paulsen Attack, unter Advance Variation), in der Reihenfolge ihrer ECO-Codes, dann ihrer
+Züge. Eine Zeile gibt ihren ECO-Code an, ihren Namen unter dem der übergeordneten Variante, ihre Züge nach deren Zügen
+und ihre **Partien**: die Ihrer Datenbanken, deren Eröffnungsbaum erstellt ist (die, die *Meine Datenbanken* im Tab Baum
+zusammenzählt), die die Stellung erreichen, über jede Zugfolge, im Hintergrund gezählt. Ohne eine solche Datenbank wird
+die Spalte nicht gezeigt, und der Teil sagt es, mit dem, was eine erstellt. Die Tabelle benennt manche Stellungen nach
+der Variante, in der sie liegen (Advance Variation bei 3.e5, 3…c5, 4.c3 und 4…Nc6): eine Variante, eine Zeile. Während
+der Suche erscheinen die gefundenen Varianten mit denen, unter denen sie stehen, ausgegraut.
+
+Rechts die gewählte Variante: ihr Name, ihre Züge und ihre Stellung, und
+
+- *Aufs Brett* (Enter oder ein Doppelklick auf ihre Zeile): die Stellung und ihre Züge in der Notation, der Tab Baum
+  darauf geöffnet; *Zurück* kehrt zum Katalog zurück;
+- *Die Partien (…) in der Liste*: die Partien Ihrer Datenbanken, die sie erreichen, in der Liste der Seite Datenbanken
+  (die Datenbank wird gewählt, wenn mehrere welche haben);
+- *Der Eröffnungsbericht* (siehe [Der Eröffnungsbericht](#der-eröffnungsbericht));
+- *Ins Repertoire*: ihre Züge zum aktiven Repertoire hinzugefügt oder, ohne ein solches, zu einem neuen der Seite, die
+  ihren letzten Zug spielt; Strg+Z nimmt sie wieder heraus.
+
+Die Tasten: ↑ ↓ wählen eine Familie, → (oder Enter) öffnet sie; ↑ ↓ wählen dann eine Variante, ← geht zurück zu den
+Familien, Enter zeigt die Variante auf dem Brett. In Strg+K findet *Eröffnung: …* jede benannte Eröffnung nach ihren
+Wörtern, die kürzesten Namen zuerst (*Milner*, dann Enter: das Gambit der Französischen Verteidigung auf dem Brett).
+
+Der Name der Eröffnung der Seite Brett erscheint unter dem Brett, rechts, und im Tab Baum über den Zügen, egal welche
+Quelle der Baum hat: die letzte Stellung der Züge der Partie, die die Tabelle benennt (auch eine Zugumstellung findet
+ihren Namen). Ein Klick zeigt sie im Katalog.
+
 ## Analyseprojekte
-<!-- en: analysis-projects 6f727597 -->
+<!-- en: analysis-projects 38f83982 -->
 
 Ein Analyseprojekt überlässt Ihren Engines eine oder mehrere Stellungen für Stunden oder Tage. Diese lassen einen
 Analysebaum aus Kandidatenzügen und Antworten wachsen, vertiefen die Varianten, auf die es ankommt, und behalten alles,
 was sie finden; Sie durchsuchen den Baum und lenken ihn, während er wächst. Die Seite **Analyseprojekte** ist in der
 fertigen Ansicht *Analyse* (Strg+3, wenn Sie sie hinzufügen: die Startseite bietet sie einmal an, *Nicht jetzt* lässt
-Ihre Ansichten, wie sie sind), in *Alles* und in Strg+K *Analyseprojekte*.
+Ihre Ansichten, wie sie sind), in *Alles* und in Strg+K *Analyseprojekte*. Eine Warteschlange von Partien und eine
+Suche nach Neuerungen sind zwei weitere Arten (siehe [Eine Warteschlange von Partien](#eine-warteschlange-von-partien)
+und [Neuerungen entlang einer Variante](#neuerungen-entlang-einer-variante)).
 
 - **Ein neues Projekt**: *Neues Projekt…* oder Strg+K *Diese Stellung gründlich analysieren* vom Brett öffnet sein Blatt
   auf der Seite. Es beginnt in der Stellung, die das Brett zeigt, oder mit eingefügten oder aus einer Datei gelesenen
@@ -3037,6 +3374,7 @@ Profils.
 Fairplay: Ein Projekt, dessen Baum die Stellung einer Ihrer laufenden Partien auf Lichess erreicht, wartet bis zum Ende
 dieser Partie, sein Baum bis dahin ausgeblendet; während Sie eine Live-Partie spielen, warten alle Projekte und keines
 zeigt seinen Baum.
+
 ### Eine Warteschlange von Partien
 <!-- en: a-queue-of-games 742b360f -->
 
@@ -3059,6 +3397,55 @@ Wenn angehakt, schreibt *In die Partien der Datenbank* die Bewertungen ([%eval])
 Einstellungen von *Partie annotieren*, in die Partien ihrer Datenbank, sobald sie erledigt sind; vor der ersten wird
 eine Version der Datenbank angelegt (Datenbanken › Versionen gibt sie zurück). *Vorschau* öffnet die erste erledigte
 Partie annotiert auf dem Brett, ohne etwas zu schreiben.
+
+### Neuerungen entlang einer Variante
+<!-- en: novelties-along-a-line 7332ef18 -->
+
+Eine Neuerung ist ein guter Zug, den Ihre Datenbanken selten oder nie gesehen haben; andere Programme nennen sie TN,
+eine theoretische Neuerung. Sie zu suchen ist eine weitere Art von Analyseprojekt. Strg+K *Neuerungen entlang dieser
+Variante suchen* nimmt die Variante auf dem Brett bis zu der Stellung, die es zeigt; auf der Seite Eröffnungen nimmt die
+rechte Maustaste auf einer Zeile des Baums eines Repertoires (*Neuerungen in diesem Zweig suchen*, auch in Strg+K) jede
+Ihrer Stellungen in ihrem Zweig; die Seite Analyseprojekte hat ebenfalls *Neuerungen suchen…*. Ein Formular öffnet sich
+in der Seite:
+
+- *Variante* oder *Der Zweig*: die Stellungen, in denen Ihre Seite entlang davon zieht, anfangs ab Zug 4 (jeder gute
+  Zug davor wurde schon gespielt; − und + verschieben den ersten), und *Ihre Seite* bei einer Variante des Bretts.
+- *Ein guter Zug*: innerhalb von 0.30 vom besten. Eine Engine Ihrer Bibliothek sucht die sechs besten Züge jeder
+  Stellung zusammen (MultiPV 6).
+- *Selten*: in höchstens 5 Partien in Ihren Datenbanken mit einem Eröffnungsbaum gespielt. Angehakt zählt *Und der
+  Explorer von Lichess* auch die Partien der Lichess-Spieler mit einer Wertung ab 2000: Das braucht Ihr verknüpftes
+  Konto, jede Stellung wird einmal abgefragt und die Antwort auf der Festplatte aufbewahrt.
+- *Die Zeit*: *Tiefe 24 · ~1 Min. pro Stellung* oder *eine Nacht, der Zweig*: acht Stunden, auf die Stellungen
+  aufgeteilt, eine Minute bis eine halbe Stunde jede. Am Ende der Nacht pausiert die Suche; *Fortsetzen* macht weiter.
+
+← → wählen die Zeit, Enter startet, Esc geht zurück. Ohne Engine sagt das Formular es, und *Beliebte Engines…* öffnet
+die Liste der Seite Engines; das Formular bleibt so lange offen.
+
+Die Suche läuft im Hintergrund, auf den Kernen der Analyseprojekte (eine laufende Suche zählt als ein Projekt mehr); die
+Startseite zeigt sie unter *Laufend* mit ihrem Fortschritt und *Pause*. Jede gesuchte Stellung wird sofort aufbewahrt,
+im Profil, sodass eine Suche nach einem Neustart dort weitergeht, wo sie war, und in Ihren gespeicherten Analysen: Der
+Tab Baum des Bretts zeigt in seiner Spalte *Ihre*, was jeder Zug wert ist. Nichts wird gesucht, während Sie eine
+Live-Partie spielen oder während eine Ihrer laufenden Partien bei einer ihrer Stellungen steht. Nichts verlässt den
+Computer, außer *Und der Explorer von Lichess* ist angehakt.
+
+Jede Stellung wird zu einer Karte, sobald ihre Suche endet: *Nach 3…c5, Zug 4 von Weiß*, und der Zug der Partien mit
+seinem Wert und seinen Partien (*der Zug der Partien: 4.c3, +0.27, 466 Partien*). Wenn zwei Stellungen gleich lauten
+würden, geben ihre Titel ihre letzten Züge an, bis sie sich unterscheiden (*Nach 6.Bd3 cxd4 7.cxd4*), und der Tooltip
+eines Titels gibt die ganze Variante. Darunter die Kandidaten: ihr Wert (aus Sicht von Weiß, egal wer zieht), ihre
+Partien (*nie gespielt* oder wie viele) und wie weit sie vom besten entfernt sind (*0.22 vom besten*). Ein seltener Zug
+bis doppelt so weit entfernt wird auch aufgeführt, *außerhalb des Fensters, zur Referenz behalten*. ↑ ↓ wählen einen
+Kandidaten, dann:
+
+- *Aufs Brett* (Enter): die Stellung mit dem Zug und der Variante der Engine danach, in einer eigenen Partie, der Baum
+  daneben.
+- *Ins Repertoire, als Variante* (R): ins Repertoire des Zweigs, sonst ins aktive Ihrer Seite, sonst ins erste Ihrer
+  Seite (ein neues, wenn es keines gibt), dort, wo seine Varianten die Stellung über jede Zugfolge erreichen, sonst mit
+  den Zügen davor. Strg+Z nimmt es zurück.
+- *Diesen Kandidaten vertiefen* (D): der Zug allein gesucht, sechs Halbzüge tiefer, mit seiner Fortsetzung, vor den
+  verbleibenden Stellungen; die Karte sagt dann *länger gesucht: +0.05 bei Tiefe 30* und die Variante.
+
+Die Leertaste pausiert die Suche und setzt sie fort; *Löschen…* entfernt sie, und die Analysen, die sie gemacht hat,
+bleiben aufbewahrt.
 
 ## Die Seite Training
 <!-- en: the-training-page 843dc935 -->

@@ -387,7 +387,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 78f27de0 -->
+<!-- en: keyboard-shortcuts e47f50f2 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -445,7 +445,16 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Espace</kbd>, <kbd>Entrée</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Échap</kbd> | La visite guidée | « Je ne sais pas », le moment suivant, pourquoi pas un autre coup, arrêter |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>N</kbd> | L'Échiquier d'étude | Ce que font F, A, X, G, N et Maj+N sur l'Échiquier des moteurs (ici, les lettres tapent des coups) |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>*</kbd> | L'onglet Arbre | Choisir un coup, le jouer, le marquer dans le répertoire actif |
-| <kbd>Entrée</kbd> | La page Ouvertures | Commencer l'entraînement sur le répertoire affiché |
+| <kbd>Alt</kbd>+<kbd>R</kbd> | L'Échiquier d'étude | Mettre la partie dans un répertoire, dans un panneau au-dessus des onglets |
+| <kbd>-</kbd> <kbd>+</kbd>, <kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Échap</kbd> | Le panneau *Au répertoire* | Un coup de moins ou de plus ; l'ajouter ; le reprendre ; fermer le panneau |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd>, flèches | La feuille *Nouveau répertoire…* | Le créer, ou adopter le répertoire tout fait choisi ; revenir à la page ; choisir un répertoire tout fait |
+| <kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd>, <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> | Un répertoire de la page Ouvertures | L'onglet suivant, le précédent |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Entrée</kbd>, <kbd>I</kbd> | L'arbre d'un répertoire | Choisir une ligne, replier ou déplier sa branche, la montrer sur la page Échiquier, marquer votre coup comme important |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La page Ouvertures | Reprendre la dernière marque d'un coup important, sinon le répertoire qui vient d'être créé |
+| <kbd>Tab</kbd>, puis <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | *S'entraîner à partir d'ici* | Les touches au panneau : la façon, le nombre de fois, commencer ; les touches rendues à l'arbre |
+| <kbd>Entrée</kbd> | L'onglet *Entraînement* d'un répertoire | Commencer l'entraînement sur le répertoire affiché |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Entrée</kbd> | Le catalogue des ouvertures | Choisir une famille ou une variante ; ouvrir la famille, revenir aux familles ; montrer la variante sur la page Échiquier |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le catalogue des ouvertures | Chercher un nom ou des coups ; retirer les coups ajoutés au répertoire |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Une séance d'entraînement | Un indice, « Je ne sais pas », arrêter |
 | <kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Une séance d'entraînement | La position suivante, ou de nouveau après une mauvaise réponse ; retirer un coup ajouté au répertoire |
 | <kbd>Entrée</kbd> | La page Entraînement | Tout réviser ; ou lancer les problèmes une fois l'un de leurs choix cliqué |
@@ -479,6 +488,9 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd>, <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> | Un rapport d'ouverture | La section suivante, la précédente |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Les coups d'un rapport d'ouverture | Choisir un coup, le jouer sur la page Échiquier |
 | <kbd>Échap</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Un rapport d'ouverture | Revenir à la position ; retirer les coups ajoutés au répertoire |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La feuille *Nouveautés* | Le temps ; lancer la recherche ; revenir |
+| <kbd>Espace</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Une recherche de nouveautés | La mettre en pause ou la reprendre ; choisir un candidat |
+| <kbd>Entrée</kbd>, <kbd>R</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Une recherche de nouveautés | Le candidat sur la page Échiquier, dans le répertoire, cherché plus profondément ; le retirer du répertoire |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La feuille Export | Enregistrer le fichier (un PDF : l'ouvrir pour l'imprimer) ; revenir à la page |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | La feuille Export, un PDF | L'ouvrir dans le lecteur du système, pour l'imprimer |
 | <kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd>, <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> | La feuille Export | Le format suivant, le précédent |
@@ -496,6 +508,9 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | La bibliothèque de la configuration | Sélectionner tous les moteurs affichés |
 | <kbd>Ctrl</kbd>+clic, <kbd>Maj</kbd>+clic | Listes | En sélectionner plusieurs |
 | <kbd>Suppr</kbd> | La page Moteurs | Retirer le moteur sélectionné (après confirmation) |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Retour arrière</kbd> | L'éditeur d'un livre | Choisir un coup, y entrer ; le long de la ligne ; revenir |
+| <kbd>M</kbd>, <kbd>N</kbd>, <kbd>Suppr</kbd>, un nombre puis <kbd>Entrée</kbd>, <kbd>+</kbd> | L'éditeur d'un livre | Le coup choisi principal, jamais joué, retiré avec sa branche ; son poids ; un coup à ajouter |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Échap</kbd> | L'éditeur d'un livre | Écrire le livre ; annuler la dernière modification ; revenir à ses détails |
 | <kbd>Entrée</kbd> | La fiche d'un moteur, son bot Lichess prêt | Mettre le bot en ligne |
 | <kbd>Entrée</kbd> | La fiche d'un moteur, *Sur lichess.org, pour l'analyse* ouvert | Le proposer à Lichess (la première fois : l'autoriser sur Lichess) ; *Reprendre* le service arrêté |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Faire d'un compte un bot Lichess, son nom tapé | En faire un bot ; annuler |
@@ -957,13 +972,14 @@ La palette de commandes a *Proposer … à lichess.org…* sur la page Moteurs, 
 et *Reprendre le service de … sur lichess.org*.
 
 ## Livres
-<!-- en: books 2043b6fe -->
+<!-- en: books 7b74b24e -->
 
 **Ajouter…** enregistre un livre d'ouvertures (EPD, PGN ou Polyglot `.bin`) sous un nom, avec une description ; pour
 un livre PGN, le nombre de demi-coups gardés et *Variantes comme lignes à part entière* (voir
 [Ouvertures](#ouvertures)), pour un livre Polyglot, la profondeur jusqu'à laquelle ses lignes sont suivies. La section *Ouvertures* de la configuration propose ensuite les livres de la bibliothèque par leur nom, avec
 leur nombre d'ouvertures (tout autre fichier peut encore être choisi). *Retirer* sort un livre de la bibliothèque et
-laisse le fichier tranquille.
+laisse le fichier tranquille. Un livre Polyglot de la bibliothèque peut être modifié à la main, et peut apprendre de ses
+parties (voir [Modifier un livre, et un livre qui apprend](#modifier-un-livre-et-un-livre-qui-apprend)).
 
 ### Vérifier un livre
 <!-- en: checking-a-book 8d3b230e -->
@@ -1056,10 +1072,80 @@ fichier EPD, chaque position avec son numéro de coup, son évaluation pour le c
 `acd`) et son ouverture (`c0`), et l'ajoute à la bibliothèque. *Relire* relit la base pour ses évaluations plus
 récentes.
 
-### Livres CTG
-<!-- en: ctg-books a908f007 -->
+### Modifier un livre, et un livre qui apprend
+<!-- en: editing-a-book-and-a-book-that-learns 85b7e316 -->
 
-**Ajouter…** prend aussi un livre au format CTG, les livres d'ouvertures de ChessBase et de Fritz : un `.ctg` avec ses
+Un livre Polyglot de la bibliothèque peut être changé à la main. *Modifier…*, dans ses détails, ouvre **Livres › NAME ›
+Modifier** à leur place (aussi Ctrl+K *Modifier le livre…*, pour le livre choisi dans la bibliothèque, ou pour le livre
+que montre l'onglet Arbre de l'Échiquier, à sa position ; le bouton droit sur le nom d'un livre parmi les sources de
+l'onglet Arbre a aussi *Modifier ce livre…*).
+
+À gauche, un échiquier montre la position, et en dessous la ligne qui y mène : ← et → la parcourent, Retour arrière
+revient en arrière, un clic sur un coup y va. Un coup joué sur l'échiquier mène à la position qui le suit, et est
+ajouté au livre quand le livre ne l'a pas.
+
+*Les coups du livre ici* liste les coups de la position, ceux qui ne pèsent rien compris :
+
+- **Poids** : la fréquence à laquelle un moteur joue le coup face aux autres (d'autres programmes l'appellent la
+  priorité ou la valeur du coup), de 0 à 65 535. Un clic dessus, ou des chiffres tapés pendant que son coup est
+  choisi, puis Entrée, lui donnent un nouveau poids.
+- **Part** : la part de son poids dans celui de la position, c'est-à-dire la fréquence à laquelle un moteur le tire.
+- **Parties** : les parties de vos bases avec un arbre d'ouvertures qui le jouent, comme les compte l'onglet Arbre.
+- **Principal** (M) donne au coup deux fois le poids du suivant, pour qu'un moteur le joue le plus. **Jamais** (N) le
+  met à 0 : un moteur ne le joue plus, et il reste dans le livre pour mémoire.
+- **+ un coup**, sous la liste (la touche + y mène), ajoute un coup tapé en SAN, avec le plus petit poids des autres
+  coups de la position.
+
+↑ et ↓ choisissent un coup, Entrée y entre, Suppr retire sa branche, Échap revient aux détails du livre.
+
+Sous la liste :
+
+- *+ La ligne de l'Échiquier* ajoute chaque coup de la partie de l'Échiquier qui manque au livre, pour les deux camps,
+  chacun avec le plus petit poids des autres coups de sa position (1 quand elle n'en a aucun).
+- *Retirer cette branche* retire le coup choisi et chaque position atteinte seulement par lui. Une position qu'atteint
+  une autre ligne du livre reste.
+- *Élaguer…* ouvre une feuille : les coups pesant moins d'un nombre donné, ou joués dans moins de parties de vos bases
+  qu'un nombre donné, partent avec chaque position atteinte seulement par eux. Les coups mis à Jamais restent : ils
+  sont gardés exprès. *Compter ce qu'il retire* dit combien d'entrées et de positions partiraient avant qu'*Élaguer* le
+  fasse.
+- *Fusionner…* ouvre une feuille : les parties d'un fichier PGN ou d'une de vos bases, jusqu'à une profondeur, les
+  coups joués par assez de parties, pesés au nombre ou au score comme les pèse *Construire un livre Polyglot…* ; ou un
+  autre livre Polyglot de la bibliothèque. Un coup trouvé dans les deux livres pèse la somme de ses deux poids (65 535
+  au plus) ; les autres viennent avec le leur. *Compter ce qu'elle ajoute* dit combien de coups elle ajoute et repèse
+  avant que *Fusionner* le fasse.
+
+Rien n'est écrit tout de suite. Chaque modification attend dans la liste des modifications à écrire, sous les boutons ;
+Ctrl+Z (*Annuler la dernière*) reprend la dernière, un élagage ou une fusion en entier. Ctrl+S (*Écrire le livre*)
+écrit le livre avec elles ; le livre tel qu'il était est gardé à côté, sous le nom `NAME.bin.1`, et *Revenir à la
+version d'avant* le remet en place (celui qu'il a remplacé est alors gardé à son tour sous le nom `NAME.bin.1`). Les
+modifications non écrites attendent tant que RookStudio tourne : quitter l'éditeur les garde, et la bibliothèque marque
+le livre d'un crayon. Un livre utilisé par un tournoi en cours, comme livre propre d'un participant ou comme ses
+ouvertures, ou par la partie contre le moteur de la page Jouer, n'est pas écrit pendant qu'ils jouent : Ctrl+S le dit,
+et le livre est écrit dès qu'ils se terminent.
+
+**Un livre qui apprend.** Coché (*Il apprend de ses parties*, dans les détails du livre et à côté de l'éditeur), un
+livre Polyglot apprend des parties qu'il joue comme livre propre d'un participant de tournoi ou comme ouvertures du
+moteur de la page Jouer ; d'autres programmes l'appellent un livre d'apprentissage. Après chaque partie, chaque coup
+qu'il a joué perd 10 % de son poids pour une défaite et 2 % pour une nulle, et gagne 5 % pour une victoire ; un coup ne
+descend jamais sous 1, et un coup mis à Jamais reste à 0. Un petit poids garde sa fraction, pour qu'il apprenne aussi.
+Ce qu'il a appris est gardé à part du livre, dans le profil (`book-learning/`), et joué à la place des poids propres du
+livre partout où RookStudio le joue : le fichier du livre lui-même n'est jamais réécrit par l'apprentissage. L'éditeur
+montre le poids appris dans la colonne *Poids*, celui du livre dans son infobulle, et liste ce qu'il a appris coup par
+coup (« 4.Nf3 : 165 → 150, 3 défaites »), les plus grands changements d'abord. Un poids changé à la main remplace ce
+qui a été appris de ce coup. *Oublier ce qu'il a appris* rend au livre ses propres poids ; Ctrl+Z l'annule tant que la
+page est ouverte.
+
+Un tournoi apprend avec les livres qui étaient cochés quand il a été créé. Un livre laissé décoché, le livre d'un test
+rapide et les ouvertures d'un tournoi restent tels quels ; un tournoi joué sur une autre machine n'apprend rien au
+livre. Rien ne quitte la machine.
+
+Les livres CTG restent en lecture seule : *Pour les moteurs : créer un livre Polyglot…*, dans leurs détails, en donne
+une copie Polyglot qui peut être modifiée.
+
+### Livres CTG
+<!-- en: ctg-books 38d39a96 -->
+
+**Ajouter…** prend aussi un livre au format CTG : un `.ctg` avec ses
 `.ctb` et `.cto` à côté, n'importe lequel des trois étant choisi. Il est seulement lu, jamais écrit. Sa page dit
 combien de positions et de coups il contient, et combien de coups son auteur a marqués en vert (à jouer) et en rouge
 (à éviter). Pour chaque position, le livre a ses coups, chacun avec son symbole (!, ?, !?, seul coup…), sa couleur,
@@ -1683,7 +1769,7 @@ Une partie ouverte depuis la liste d'une base y garde sa place : Ctrl+← et Ctr
 suivante de la liste, ou de son filtre, au même coup quand la partie passe par la position affichée.
 
 ### L'onglet Arbre
-<!-- en: the-tree-tab 184526b8 -->
+<!-- en: the-tree-tab 33be3133 -->
 
 L'onglet Arbre donne les coups joués depuis la position affichée : leurs parties, les parts des victoires des Blancs,
 des nulles et des victoires des Noirs, le score, l'Elo moyen, la performance du camp au trait (d'après la table de la
@@ -1703,7 +1789,10 @@ recherche de position (*Voir la dernière position connue*). L'arbre d'une base 
 de nouveau en arrière-plan après qu'une partie y a été enregistrée, sa progression affichée avec *Annuler*. Les notes
 de vos études de théorie accompagnent les coups, quelle que soit la source : une colonne *Théorie*, et *Ce que disent
 vos études* sous les coups (voir [Études de théorie](#études-de-théorie)). *Rapport sur cette position*, à droite des
-parties, ouvre son rapport d'ouverture (voir [Le rapport d'ouverture](#le-rapport-douverture)).
+parties, ouvre son rapport d'ouverture (voir [Le rapport d'ouverture](#le-rapport-douverture)) ; la cloche à côté suit la
+position (voir [Dans vos lignes, et les positions suivies](#dans-vos-lignes-et-les-positions-suivies)). L'ouverture de
+la position, sous les noms de Lichess, s'affiche au-dessus des coups quelle que soit la source, et sous l'échiquier ; un
+clic la montre dans le catalogue (voir [Le catalogue des ouvertures](#le-catalogue-des-ouvertures)).
 
 ### Parties de référence
 <!-- en: reference-games c45f1d18 -->
@@ -1754,11 +1843,11 @@ mois contre celles des six mois d'avant. Le résumé dit la même chose de la po
 aussi l'option reste-t-elle désactivée tant que vous ne la demandez pas ; l'explorateur des maîtres n'a pas de mois.
 
 ### Le rapport d'ouverture
-<!-- en: the-opening-report 4d6f6a24 -->
+<!-- en: the-opening-report afcea637 -->
 
 Le **rapport d'ouverture** d'une position rassemble ce que vos bases en savent. Il s'ouvre depuis *Rapport sur cette
 position* de l'onglet Arbre, depuis une ligne de la page Ouvertures (le bouton droit sur une lacune : *Rapport
-d'ouverture*) et depuis Ctrl+K, *Rapport d'ouverture* ; il s'affiche à la place de la page Échiquier, Échap revenant à
+d'ouverture*), depuis le catalogue (*Son rapport d'ouverture*) et depuis Ctrl+K, *Rapport d'ouverture* ; il s'affiche à la place de la page Échiquier, Échap revenant à
 la position. Il est refait à chaque ouverture, en arrière-plan à basse priorité, section par section avec sa
 progression et *Annuler* : une fraction de seconde pour la plupart des positions, une seconde environ pour une position
 de millions de parties.
@@ -1770,7 +1859,7 @@ quand l'onglet Arbre les montre, ou d'un clic (elles demandent la position à l'
 l'onglet Arbre, et demandent un compte associé) ; et d'où viennent les évaluations. *Au répertoire* ajoute la première
 ligne principale au répertoire actif (Ctrl+Z la retire) ; *Imprimer…* fait du rapport un PDF, son résumé marqué comme
 celui de l'assistant, et *Page HTML* une page à part dont les lignes principales se rejouent sur un échiquier (voir
-[Exporter et imprimer](#exporter-et-imprimer)). Cinq sections suivent (Ctrl+Page suiv. et Ctrl+Page préc. passent de
+[Exporter et imprimer](#exporter-et-imprimer)). Six sections suivent (Ctrl+Page suiv. et Ctrl+Page préc. passent de
 l'une à l'autre) :
 
 - **Lignes** : les coups joués depuis la position avec les chiffres de l'onglet Arbre (parties, gains des Blancs,
@@ -1796,6 +1885,8 @@ l'une à l'autre) :
   propre partie qui a quitté vos bases là (vos noms sont ceux de *Réglages › Vos noms*). La première année d'un coup
   vient des arbres, qui contiennent toutes les parties qui atteignent sa position dans leurs 60 premiers demi-coups ;
   votre partie est confirmée par une recherche de la position, comme l'onglet Arbre confirme une nouveauté ;
+- **Caractère** : le genre de parties que donne la position, en chiffres de ses parties (voir [Le caractère d'une
+  ouverture](#le-caractère-dune-ouverture)) ;
 - **Résumé** : le résumé du rapport par l'assistant, écrit par son modèle d'après les seuls chiffres et faits du
   rapport (voir [Le résumé du rapport](#le-résumé-du-rapport)).
 
@@ -1808,6 +1899,42 @@ rien (*Télécharger Gaia…*). Pendant qu'une de vos parties se joue en direct 
 revient de lui-même à sa fin ; sur la position d'une partie par correspondance, les lignes et les chiffres de vos bases
 restent (Lichess autorise un livre et une base), les évaluations, l'explorateur de Lichess et le résumé attendent. Rien
 ne quitte la machine sinon ce qu'envoie l'onglet Arbre : les sources Lichess cochées.
+
+### Le caractère d'une ouverture
+<!-- en: an-openings-character cb3e97a6 -->
+
+L'onglet **Caractère** du rapport d'ouverture dit à quel genre de parties mène la position, en chiffres de ses parties,
+jamais en conseils. Il compte les parties où sont comptés les plans et les structures (toutes, ou un échantillon
+régulier de 20 000), à partir de 50 parties. Les coups sont numérotés depuis le début de chaque partie ; pour une
+position après le coup 15, les chiffres sont lus dix coups après elle, puis encore dix coups plus tard, et les titres
+disent à quels coups.
+
+- **Parties décisives** : les parties gagnées par l'un ou l'autre camp, parmi celles qui ont un résultat, avec les gains
+  des Blancs, les nulles et les gains des Noirs ;
+- **Plus de dames au coup 20** : les parties dans lesquelles les deux dames ont quitté l'échiquier au coup 20, de
+  quelque façon que ce soit ;
+- **Longueur** : la longueur moyenne des parties en coups (le dernier coup des Blancs compte seul pour un), et la
+  longueur que la moitié d'entre elles ne dépasse pas ;
+- **Atteignent le coup 20 · le coup 30** : les parties encore en cours à ces coups ;
+- **Ruptures de pions** : dans les quinze coups après la position, les coups de pion qui prennent un pion ou viennent en
+  attaquer un (un levier : *…c5* contre d4, *cxd4*), chacun avec la part des parties qui le jouent en barre ; les huit
+  les plus joués, dans un centième des parties au moins ;
+- **Échanges dans les 20 premiers coups** : une pièce prise par une pièce de même nature (un fou par un fou…), comptée
+  dans chaque partie et divisée par le nombre de parties ;
+- **Colonnes ouvertes au coup 20** : les colonnes sans pion d'aucun camp, avec leur part des parties qui y arrivent ;
+- **Les ordres de coups qui y mènent** : les coups depuis le départ habituel par lesquels les parties atteignent la
+  position, un autre premier coup compris, avec leurs parties et leur part ; les parties d'autres ordres, ou partant
+  d'une position mise en place, sont comptées en dessous ;
+- **Où sont les pièces au coup 20** : pour les cavaliers blancs, les fous blancs, les cavaliers noirs ou les fous noirs,
+  un échiquier dont les cases sont plus sombres là où une telle pièce se trouve dans plus de parties, la part d'une case
+  au curseur, et les six cases où elle se trouve le plus ;
+- **Quand chaque pièce bouge pour la première fois** : le coup moyen auquel chaque pièce bouge pour la première fois,
+  selon la case d'où elle part, dans les parties où elle bouge (le roque déplace le roi et sa tour) ;
+- **Ce qui reste au coup 30** : les cavaliers, fous, tours et dames de chaque camp en moyenne, dans les parties qui y
+  arrivent.
+
+Un clic sur une rupture de pions ou un ordre de coups montre ces parties dans la liste de leur base, comme le fait un
+plan. Les chiffres sont imprimés avec le rapport, et dans sa page HTML, après les plans et les structures.
 
 ### Le résumé du rapport
 <!-- en: the-reports-summary a859f9a6 -->
@@ -2827,34 +2954,165 @@ assez de place pour la copie, *Compacter segment par segment* ne demande que la 
 être annulé.
 
 ## La page Ouvertures
-<!-- en: the-openings-page 296260e5 -->
+<!-- en: the-openings-page 2a41e6b8 -->
 
 Vos répertoires : chacun un fichier PGN du profil (une partie et ses variantes, pour les Blancs ou pour les Noirs), que
 la page Échiquier ouvre et modifie comme une partie (*Ouvrir son fichier sur l'échiquier*), et qu'*Imprimer…* imprime
 (voir [Exporter et imprimer](#exporter-et-imprimer)). L'un d'eux est actif :
 l'étoile de l'onglet Arbre y ajoute le coup affiché, ou l'en retire, quel que soit le camp au trait ; la première
-étoile crée un répertoire quand il n'y en a aucun. *Nouveau répertoire* en crée un d'après son nom et son camp.
+étoile crée un répertoire quand il n'y en a aucun. *Nouveau répertoire…* en crée un de quatre façons (voir [Un nouveau
+répertoire](#un-nouveau-répertoire)).
 
-La **couverture** du répertoire actif se mesure sur vos bases dont l'arbre d'ouvertures est construit (*Mesurée sur* :
-un bouton pour chacune, un clic la retire ou la remet), en arrière-plan : la part des parties le long du répertoire
-qui trouvent une réponse jusqu'au bout de ses lignes, ou jusqu'au coup 10 ou 15. Ses **lacunes** suivent, les plus
-fréquentes d'abord : un coup de l'adversaire joué assez souvent sans votre réponse, ou une ligne qui se termine sur un
-coup de l'adversaire. Un clic montre la position, avec l'arbre à côté ; le bouton droit propose aussi son rapport
-d'ouverture (voir [Le rapport d'ouverture](#le-rapport-douverture)).
+La **couverture** du répertoire actif, dans son onglet *Couverture*, se mesure sur vos bases dont l'arbre d'ouvertures
+est construit (*Mesurée sur* : un bouton pour chacune, un clic la retire ou la remet), en arrière-plan : la part des
+parties le long du répertoire qui trouvent une réponse jusqu'au bout de ses lignes, ou jusqu'au coup 10 ou 15. Ses
+**lacunes** suivent, les plus fréquentes d'abord : un coup de l'adversaire joué assez souvent sans votre réponse, ou une
+ligne qui se termine sur un coup de l'adversaire. Un clic montre la position, avec l'arbre à côté ; le bouton droit
+propose aussi son rapport d'ouverture (voir [Le rapport d'ouverture](#le-rapport-douverture)).
+
+### Un nouveau répertoire
+<!-- en: a-new-repertoire 631f2fe0 -->
+
+*Nouveau répertoire…*, en haut à droite de la page Ouvertures (Ctrl+K : *Nouveau répertoire…*), ouvre une feuille à la
+place de la page, avec quatre façons d'en créer un : *Proposé d'après vos bases*, *Lu dans vos parties*, *Un répertoire
+tout fait* et *Vide, comme avant*. Échap revient à la page. *Le créer* (Entrée) crée le répertoire sous le nom affiché,
+que vous pouvez changer : il devient le répertoire actif, et la page le montre aussitôt dans son onglet *Couverture*,
+avec sa couverture et ses lacunes. *Annuler* sous le titre de la page, ou Ctrl+Z, le retire et supprime son fichier.
+Ctrl+K a aussi *Nouveau répertoire : proposé d'après mes bases*, *… lu dans mes parties* et *… un tout fait*.
+
+**Proposé d'après vos bases.** Choisissez le camp ; ses premiers coups (le choix du style, ou 1.e4, 1.d4, 1.c4, 1.Nf3 ;
+avec les Noirs, contre tout ou contre un premier coup) ; le style ; *Jusqu'au coup*, votre dernier coup (8 par défaut) ;
+et *Au moins … parties par coup* (200 par défaut). RookStudio suit les arbres d'ouvertures des bases sous *Mesurée sur*,
+les mêmes boutons que ceux de la couverture. Partout où votre adversaire joue, chaque réponse jouée dans 5 % des parties
+ou plus reçoit une réponse ; partout où vous jouez, un coup est choisi parmi ceux joués dans assez de parties, selon la
+règle du style :
+
+- *Solide* : parmi la moitié de ces coups dont les parties sont les moins décisives (le moins gagnées par l'un ou
+  l'autre camp), celui qui marque le plus ;
+- *Tranchant* : parmi la moitié dont les parties sont les plus décisives, celui qui marque le plus ;
+- *Lignes principales* : le plus joué, sauf s'il marque 4 points ou plus de moins que le meilleur d'entre eux : alors
+  le plus joué suivant qui ne le fait pas ;
+- *Lignes secondaires* : celui qui marque le plus parmi ceux joués dans 2 à 20 % des parties de la position ; s'il n'y
+  en a pas, la règle des lignes principales.
+
+Un score est celui de votre camp : une victoire compte 1, une nulle ½. Là où aucun de vos coups n'est joué dans assez de
+parties, le plus joué, s'il a 10 parties ou plus, termine la ligne : ainsi chaque ligne se termine sur un coup à vous, la
+couverture au bout des lignes est élevée, et *Coup 10* ou *Coup 15* montre ce qu'il y a au-delà. Une réponse après
+laquelle aucun de vos coups n'a même 10 parties est une lacune : la ligne se termine sur elle, et la page la liste avec
+les autres lacunes. Une position qu'atteint un autre ordre de coups ne reçoit qu'une réponse. L'aperçu donne vos coups
+ligne par ligne, chacun avec ses parties, son score et la raison de son choix (*le plus joué ; Nc3 marque 52 %*, ou *le
+plus joué, dans 37 parties (moins de 200) : la ligne s'arrête ici*) ; au-dessus, les positions, les lignes qui se
+terminent sur un coup de moins de parties, et les lacunes, qui sont en orange. Un clic sur une ligne de l'aperçu la
+montre sur l'Échiquier, l'arbre à côté. *Maîtres (Lichess)* ajoute les parties de maîtres de l'explorateur de Lichess
+quand votre compte Lichess est associé : une requête par position, avec son FEN et votre jeton, rien de vos bases. Les
+réponses sont gardées le temps de la session ; quand Lichess demande une pause, le reste de la proposition se fait sans
+elles.
+
+**Lu dans vos parties.** Un bouton pour chaque base qui contient des parties que vous avez jouées sous vos noms
+(Réglages › Vos noms), avec leur nombre ; les parties où les deux joueurs sont vous sont laissées de côté, et aucun
+arbre d'ouvertures n'est nécessaire. Choisissez le camp, *Jusqu'au coup* et *Au moins … de vos parties à une position*
+(5 par défaut). À chaque position, votre coup le plus joué ; un autre que vous jouez dans un quart de vos parties là est
+gardé en variante ; les coups de vos adversaires rencontrés dans 5 % de vos parties là sont suivis. Rien n'est
+inventé : une position que vos parties n'atteignent pas assez souvent reste une lacune. L'aperçu donne les coups que
+vous avez joués, combien de fois et votre score ; les positions où vous hésitez (aucun coup avec les trois quarts de vos
+parties) sont en orange, *à trancher*.
+
+**Un répertoire tout fait.** Six répertoires écrits pour RookStudio à partir des ouvertures nommées de Lichess et
+gardés dans le programme : Blancs et Noirs, pour un débutant (jusqu'au coup 6 ou 7), un joueur de club (jusqu'au
+coup 10) et un joueur de tournoi (jusqu'au coup 14). Chaque carte dit ce qu'il joue et sa taille ; les flèches en
+choisissent un. *L'adopter* (Entrée, ou un double clic) en fait une copie à vous, que vous modifiez comme n'importe quel
+répertoire. Leurs coups portent les noms des ouvertures en commentaires, que l'entraînement montre après une bonne
+réponse.
+
+**Vide, comme avant.** Un nom et un camp ; les coups viennent de l'étoile de l'onglet Arbre, du rapport d'ouverture et
+du catalogue (*Au répertoire*).
+
+### L'arbre du répertoire et les coups importants
+<!-- en: the-repertoires-tree-and-important-moves 6a946da2 -->
+
+Le répertoire choisi a quatre onglets : *Arbre*, *Couverture* (sa couverture et ses lacunes, ci-dessus),
+*Entraînement* (la carte *Entraînement*, voir [S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)) et *Dans
+vos lignes* (voir [Dans vos lignes, et les positions suivies](#dans-vos-lignes-et-les-positions-suivies)). Ctrl+Page
+suiv. et Ctrl+Page préc. passent de l'un à l'autre.
+
+L'onglet **Arbre** montre les lignes du répertoire dans un tableau, *Ligne · votre coup en dernier*. Chaque ligne du
+tableau va d'une position où votre adversaire a plusieurs réponses prêtes, le long des coups qui se suivent seuls, et se
+termine sur votre coup : « 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 ». Les lignes de ces réponses sont en dessous, en retrait. Là
+où vous avez vous-même deux coups prêts, chacun a sa ligne, avec les mêmes coups avant lui. Une ligne qui arrive à une
+position que l'arbre montre ailleurs, par un autre ordre de coups, dit où sa branche continue (*→ comme 3.exd5 exd5
+4.Nf3*) ; une ligne qui se termine sur le coup de votre adversaire est en orange (*aucun coup à vous*). *Positions*
+compte vos positions dans la branche, chacune une fois ; *Entraînement* dit ce qu'elle a à revoir aujourd'hui (*2 à
+réviser*), jamais travaillé (*3 nouveaux*), ou *à jour*.
+
+- **↑ ↓** : choisir une ligne ; **← →** replier et déplier sa branche.
+- **Entrée**, ou un double clic : la ligne sur la page Échiquier, l'arbre à côté.
+- **I**, ou l'étoile de la ligne : votre coup marqué comme important, ou plus. Ctrl+Z reprend la marque.
+
+Un **coup important** revient plus souvent dans l'entraînement : sa position est programmée pour 95 % de chances de s'en
+souvenir au lieu de 90 %, et une erreur dessus le redemande le jour même, deux heures après que vous l'avez de nouveau
+réussi dans la séance. La marque est écrite dans le PGN du répertoire comme une commande du commentaire du coup,
+`[%imp]`, que les autres programmes ignorent et que RookStudio relit. L'étoile d'une ligne marque son dernier coup à
+vous ; un coup avant lui marqué comme important a un ★ après lui. Sur la page Échiquier, Ctrl+K *Marquer mon coup comme
+important* marque le coup qui mène à la position affichée quand il est à vous dans le répertoire actif (*Mon coup n'est
+plus important* retire la marque).
+
+**S'entraîner à partir d'ici**, à côté de l'arbre (en dessous dans une fenêtre étroite, et dans l'onglet
+*Entraînement*), entraîne à partir de la ligne choisie :
+
+- *Cette variante, 5 fois* : vos coups le long de la variante qui passe par la ligne, le premier choix de votre
+  répertoire là où votre adversaire a plusieurs réponses, cinq fois d'affilée (*Fois* le change) ;
+- *Toute la branche, une fois* : chacune de vos positions dans la branche, une fois ;
+- *Ses coups importants d'abord* : de même, ceux qui ont une étoile d'abord.
+
+*Commencer · Entrée · 25 questions* le lance sur la page Échiquier comme une séance de l'entraînement du répertoire :
+votre coup demandé, les coups de votre adversaire joués le long de l'arbre, Alt+H un indice, Espace « Je ne sais pas ».
+Ses réponses comptent dans la répétition espacée comme les autres. Tab donne les touches au panneau (↑ ↓ la façon, ← →
+le nombre de fois, Entrée commence), Échap les rend à l'arbre ; un cadre bleu montre quelle partie les a.
+
+Depuis la page Échiquier, Ctrl+K *S'entraîner sur la ligne à partir d'ici* sur une position d'un de vos répertoires
+ouvre son arbre là, *Cette variante, 5 fois* prêt : Entrée le lance (*S'entraîner sur toute la branche à partir d'ici*
+et *S'entraîner d'abord sur les coups importants, à partir d'ici* choisissent les autres façons). Après que l'étoile de
+l'onglet Arbre a ajouté un coup, *S'entraîner à partir d'ici* à côté de son *Annuler* fait de même.
+
+### Une partie dans le répertoire
+<!-- en: a-game-into-the-repertoire c3151ba8 -->
+
+**Alt+R** sur la page Échiquier met la partie affichée dans un répertoire, dans un panneau au-dessus des onglets.
+*Répertoire* est celui où elle va : l'actif, ou votre premier répertoire du camp que vous avez joué dans la partie
+(Réglages › *Vos noms*), ou *Un nouveau répertoire pour les Blancs* ou *pour les Noirs*. *jusqu'à* est son dernier
+coup : d'abord le coup où la partie quitte la théorie de vos bases, le premier coup joué dans moins de 10 parties de
+leurs arbres d'ouvertures (les bases sous *Mesurée sur*, comme pour la couverture) ; sans arbre, le coup 10. **−** et
+**+**, les boutons ou les touches, retirent un coup ou en ajoutent un.
+
+L'*Aperçu* dit ce qu'elle ajoute avant que rien ne change : « 6…cxd4 7.cxd4 Nh6 8.Nc3 : 4 positions de plus, vos coups
+6…cxd4 et 7…Nh6, 2 réponses préparées ». Les coups du camp du répertoire deviennent les vôtres ; ceux de votre
+adversaire, des réponses que vous préparez, à côté de celles que vous avez. Là où votre répertoire a déjà un autre coup
+à vous, le vôtre reste : le coup de la partie et ceux d'après ne sont pas pris, et l'aperçu le dit en orange (« À
+7…Nge7, vous jouez 7…Nh6 »). Une ligne qui se termine sur le coup de votre adversaire est une lacune, et l'aperçu le dit
+aussi.
+
+*Ajouter · Entrée* l'ajoute au PGN du répertoire, chaque coup là où vos lignes atteignent sa position, quel que soit
+l'ordre de coups. **Ctrl+Z**, ou *Annuler*, la reprend tant que le panneau est affiché (un répertoire créé pour elle est
+retiré) ; **Échap** ferme le panneau. Le bouton droit sur un coup de la notation, *Au répertoire jusqu'ici*, l'ouvre
+jusqu'à ce coup ; Ctrl+K *Ajouter la partie au répertoire* aussi. Seule une partie depuis la position initiale va dans
+un répertoire.
 
 ### S'entraîner sur un répertoire
-<!-- en: training-a-repertoire 6b0acafe -->
+<!-- en: training-a-repertoire f4b1cac5 -->
 
 Chaque position d'un répertoire où c'est à vous de jouer, et où le répertoire a votre coup, est une position à
 travailler. RookStudio vous les redemande encore et encore, à intervalles plus longs chaque fois que vous les savez,
 avec FSRS, la répétition espacée qu'utilise Anki : une position bien répondue revient dans quelques jours, puis dans
-quelques semaines ; une position que vous manquez revient plus tard dans la séance, puis le lendemain.
+quelques semaines ; une position que vous manquez revient plus tard dans la séance, puis le lendemain (un coup
+important, le jour même).
 
-La carte **Entraînement** de la page Ouvertures compte les positions à revoir aujourd'hui, les nouvelles du jour, et
-celles que vous savez, à revoir plus tard. *Commencer · N positions* (Entrée) demande les positions à revoir, puis les
-nouvelles du jour ; *Seulement les nouvelles* ne demande que les nouvelles. Les nouvelles positions viennent dans
-l'ordre où vos bases les rencontrent le plus, les plus jouées d'abord, 20 par jour au plus (le bouton à côté, *20 par
-jour*, le change). En dessous : ce qui revient demain, d'ici trois jours et d'ici une semaine.
+La carte **Entraînement**, dans l'onglet *Entraînement* d'un répertoire sur la page Ouvertures, compte les positions à
+revoir aujourd'hui, les nouvelles du jour, et celles que vous savez, à revoir plus tard. *Commencer · N positions*
+(Entrée) demande les positions à revoir, puis les nouvelles du jour ; *Seulement les nouvelles* ne demande que les
+nouvelles. Les nouvelles positions viennent dans l'ordre où vos bases les rencontrent le plus, les plus jouées d'abord,
+20 par jour au plus (le bouton à côté, *20 par jour*, le change). En dessous : ce qui revient demain, d'ici trois jours
+et d'ici une semaine. *S'entraîner à partir d'ici*, sous la carte, entraîne une variante ou une branche de l'arbre du
+répertoire (voir [L'arbre du répertoire et les coups importants](#larbre-du-répertoire-et-les-coups-importants)).
 
 Une séance prend la page Échiquier, dont la colonne devient celle de l'entraînement ; la partie qui était sur
 l'échiquier attend parmi les parties récentes et revient après. RookStudio joue les coups de votre adversaire en suivant
@@ -2883,6 +3141,37 @@ nouvelle. Rien ne quitte la machine. Les positions à revoir comptent dans la r�
 (voir [La révision du jour](#la-révision-du-jour)) ; Ctrl+K *S'entraîner sur le répertoire* aussi. Pendant qu'une de
 vos parties se joue en direct sur Lichess, l'entraînement attend ; les positions sur la ligne d'une de vos parties par
 correspondance sont laissées de côté jusqu'à ce qu'elle se termine.
+
+### Dans vos lignes, et les positions suivies
+<!-- en: in-your-lines-and-followed-positions e76e07aa -->
+
+L'onglet *Dans vos lignes* d'un répertoire, à côté d'*Arbre*, *Couverture* et *Entraînement*, liste les parties
+arrivées depuis votre dernière visite qui sont passées par vos lignes, c'est-à-dire qui y ont joué un de vos coups : une
+base importée, vos parties Lichess, une ronde gardée dans *Diffusions*. Son libellé les compte. Elles sont groupées
+selon la ligne de l'arbre où elles quittent vos lignes, avec *Parties* et *Où elles la quittent* :
+
+- *une lacune*, en orange : un coup de votre adversaire auquel vous n'avez pas de réponse, ou après lequel votre ligne
+  se termine sans votre coup ;
+- *préparé* : le coup de votre adversaire était dans vos lignes, et le joueur de votre camp dans la partie est ensuite
+  parti ailleurs ;
+- *dans vos lignes jusqu'au bout* : les parties ont suivi la ligne jusqu'à sa fin ; *jusqu'à son dernier coup* : elles
+  s'y sont terminées.
+
+Les boutons choisissent la source : *Toutes*, chaque base qui a de nouvelles parties, et *Direct*, les parties des
+rondes diffusées que vous suivez, à mesure qu'elles se jouent. Un clic sur une ligne ouvre ses parties dans la liste de
+leur base ; un clic sur *Où elles la quittent* montre la position sur l'Échiquier, avec l'Arbre. Les parties sont
+mesurées en arrière-plan après chaque import, sans aucun réseau ; *Annuler* arrête une longue mesure. Une visite de deux
+secondes ou plus marque les parties comme vues ; *Remontrer les dernières* montre celles depuis la visite d'avant. Une
+base qu'aucune visite n'a vue compte comme nouvelle quand elle a été importée dans les deux dernières semaines.
+
+**Les positions suivies.** La cloche de l'onglet Arbre de la page Échiquier, ou Ctrl+K *Suivre cette position*, suit la
+position affichée ; son bouton droit, ou *Chaque position de …* sur l'onglet, suit tout un répertoire. Quand une partie
+d'une ronde diffusée que vous suivez atteint une position suivie, ou quitte les lignes d'un répertoire que vous suivez,
+un avis dans le coin de la fenêtre le dit (« Lindqvist – Rossi vient de jouer 6.Be2, une position que vous suivez
+(Ronde 4) ») : *Le voir* ouvre la partie sur l'Échiquier à ce coup, suivie en direct ; avec *Plus tard*, la mosaïque des
+diffusions garde la partie marquée d'une cloche. Seuls les coups des rondes que vous suivez sont lus : rien de plus
+n'est demandé à Lichess. Pendant une de vos parties en direct sur Lichess, les avis attendent sa fin, et aucun n'est
+donné sur la position d'une de vos parties en cours (fair-play).
 
 ### Études de théorie
 <!-- en: theory-studies 8ba97ca4 -->
@@ -2919,14 +3208,59 @@ note portant sur la position, ses flèches et ses cases sur l'échiquier. Dans l
 au-dessus des coups dit combien de notes a la position, et mène à l'onglet Arbre (Alt+3). Pendant qu'une de vos
 parties se joue en direct sur Lichess, les notes sont masquées avec l'arbre.
 
+### Le catalogue des ouvertures
+<!-- en: the-openings-catalogue 72f9fd45 -->
+
+La section **Catalogue** de la page Ouvertures (à côté de *Répertoires* et *Théorie*, sur la ligne de son titre ; Ctrl+K
+*Le catalogue des ouvertures*) liste les 3 865 ouvertures que nomme Lichess (sa table, CC0), par famille, sous leurs
+noms en anglais tels que les écrivent les en-têtes des parties.
+
+À gauche, les familles, celles qui ont le plus de variantes nommées d'abord, chacune avec son nombre de variantes. Les
+boutons *Toutes*, *A* … *E* gardent les familles ayant une ligne de cette lettre ECO. La recherche au-dessus d'elles
+(Ctrl+F) prend des mots d'un nom (*french milner*, sans accents ni apostrophes si vous voulez), des coups depuis le
+départ (*e4 e6 d4 d5*, numérotés ou non), des coups là où leur numéro les place (*3…c5 4.Nf3*), un code ECO ou son début
+(*C02*, *B9*), ou plusieurs de ceux-ci (*Sicilian Bb5* : les lignes de la Sicilienne qui jouent Bb5). La liste des
+familles montre alors celles où elle trouve des variantes, celles qui en ont le plus d'abord, chacune avec leur nombre ;
+Entrée ou ↓ va aux variantes trouvées, Échap l'efface.
+
+Au milieu, les variantes de la famille choisie en arbre : chacune sous la variante dont viennent ses coups (le
+Milner-Barry Gambit sous la Paulsen Attack, sous l'Advance Variation), dans l'ordre de leurs codes ECO, puis de leurs
+coups. Une ligne donne son code ECO, son nom sous celui de son parent, ses coups après ceux de son parent, et ses
+**parties** : celles de vos bases dont l'arbre d'ouvertures est construit (celles qu'additionne *Mes bases* dans
+l'onglet Arbre) qui atteignent la position, par n'importe quel ordre de coups, comptées en arrière-plan. Sans une telle
+base, la colonne n'est pas affichée, et la section le dit avec ce qui en construit une. La table nomme certaines
+positions d'après la variante où elles se trouvent (l'Advance Variation à 3.e5, 3…c5, 4.c3 et 4…Nc6) : elles forment
+une seule variante, une seule ligne. Pendant une recherche, les variantes trouvées s'affichent avec celles sous
+lesquelles elles se trouvent, grisées.
+
+À droite, la variante choisie : son nom, ses coups et sa position, et
+
+- *Sur l'Échiquier* (Entrée, ou un double clic sur sa ligne) : la position et ses coups dans la notation, l'onglet
+  Arbre ouvert dessus ; *Retour* revient au catalogue ;
+- *Ses parties (…) dans la liste* : les parties de vos bases qui l'atteignent, dans la liste de la page Bases (la base
+  choisie quand plusieurs en ont) ;
+- *Son rapport d'ouverture* (voir [Le rapport d'ouverture](#le-rapport-douverture)) ;
+- *Au répertoire* : ses coups ajoutés au répertoire actif, ou, sans répertoire actif, à un nouveau répertoire du camp
+  qui joue son dernier coup ; Ctrl+Z les retire.
+
+Les touches : ↑ ↓ choisissent une famille, → (ou Entrée) l'ouvre ; ↑ ↓ choisissent ensuite une variante, ← revient aux
+familles, Entrée montre la variante sur l'Échiquier. Dans Ctrl+K, *Ouverture : …* trouve chaque ouverture nommée par
+ses mots, les noms les plus courts d'abord (*Milner*, puis Entrée : le gambit de la Française sur l'Échiquier).
+
+Le nom de l'ouverture de la page Échiquier s'affiche sous l'échiquier, à droite, et dans l'onglet Arbre au-dessus des
+coups, quelle que soit la source de l'arbre : la dernière position des coups de la partie que nomme la table (une
+transposition trouve aussi son nom). Un clic la montre dans le catalogue.
+
 ## Projets d'analyse
-<!-- en: analysis-projects 6f727597 -->
+<!-- en: analysis-projects 38f83982 -->
 
 Un projet d'analyse confie une ou plusieurs positions à vos moteurs pendant des heures ou des jours. Ils font grandir un
 arbre d'analyse de coups candidats et de réponses, creusent les lignes qui comptent et gardent tout ce qu'ils trouvent ;
 vous parcourez l'arbre et vous le dirigez pendant qu'il grandit. La page **Projets d'analyse** est dans la vue toute
 faite *Analyse* (Ctrl+3 quand vous l'ajoutez : l'Accueil la propose une fois, *Pas maintenant* garde vos vues telles
-quelles), dans *Tout*, et dans Ctrl+K *Projets d'analyse*.
+quelles), dans *Tout*, et dans Ctrl+K *Projets d'analyse*. Une file de parties et une recherche de nouveautés en sont
+deux types de plus (voir [Une file de parties](#une-file-de-parties) et [Des nouveautés le long d'une
+ligne](#des-nouveautés-le-long-dune-ligne)).
 
 - **Un nouveau projet** : *Nouveau projet…*, ou Ctrl+K *Analyser cette position en profondeur* depuis l'Échiquier, ouvre
   sa feuille dans la page. Il part de la position que montre l'Échiquier, ou de positions collées ou lues dans un
@@ -2984,6 +3318,7 @@ dossier `kept-analyses` du profil.
 Fair-play : un projet dont l'arbre atteint la position d'une de vos parties en cours sur Lichess attend la fin de cette
 partie, son arbre masqué en attendant ; pendant que vous jouez une partie en direct, tous les projets attendent et aucun
 ne montre son arbre.
+
 ### Une file de parties
 <!-- en: a-queue-of-games 742b360f -->
 
@@ -3005,6 +3340,55 @@ Quand elle est cochée, *Dans les parties de la base* écrit les évaluations ([
 d'*Annoter la partie*, dans les parties de leur base à mesure qu'elles sont faites, une version de la base étant prise
 avant la première (Bases › Versions la rend). *Aperçu* ouvre la première partie faite, annotée, sur l'Échiquier sans
 rien écrire.
+
+### Des nouveautés le long d'une ligne
+<!-- en: novelties-along-a-line 7332ef18 -->
+
+Une nouveauté est un bon coup que vos bases ont rarement ou jamais vu ; d'autres programmes l'appellent une NT, une
+nouveauté théorique. Les chercher est un type de plus de projet d'analyse. Ctrl+K *Chercher des nouveautés le long de
+cette ligne* prend la ligne de l'Échiquier jusqu'à la position qu'il montre ; sur la page Ouvertures, le bouton droit
+sur une ligne de l'arbre d'un répertoire (*Chercher des nouveautés dans cette branche*, aussi dans Ctrl+K) prend
+chacune de vos positions dans sa branche ; la page Projets d'analyse a aussi *Chercher des nouveautés…*. Une feuille
+s'ouvre dans la page :
+
+- *La ligne*, ou *La branche* : les positions où votre camp joue le long de celle-ci, à partir du coup 4 par défaut
+  (tout bon coup avant a été joué ; − et + déplacent le premier), et *Votre camp* pour une ligne de l'Échiquier.
+- *Un bon coup* : à moins de 0,30 du meilleur. Un moteur de votre bibliothèque cherche ensemble les six meilleurs coups
+  de chaque position (MultiPV 6).
+- *Rare* : joué dans 5 parties au plus dans vos bases avec un arbre d'ouvertures. Coché, *Et l'explorateur de Lichess*
+  compte aussi les parties des joueurs de Lichess classés 2000 et plus : il faut votre compte associé, chaque position
+  est demandée une fois et la réponse gardée sur le disque.
+- *Le temps* : *profondeur 24 · ~1 min par position*, ou *une nuit, la branche* : huit heures partagées entre les
+  positions, d'une minute à une demi-heure chacune. À la fin de la nuit, la recherche se met en pause ; *Reprendre*
+  continue.
+
+← → choisissent le temps, Entrée commence, Échap revient. Sans moteur, la feuille le dit et *Moteurs populaires…* ouvre
+la liste de la page Moteurs ; la feuille reste ouverte en attendant.
+
+La recherche tourne en arrière-plan, sur les cœurs qu'ont les projets d'analyse (une recherche en cours compte comme un
+projet de plus) ; la page Accueil la montre dans *En cours* avec sa progression et *Pause*. Chaque position cherchée est
+gardée aussitôt, dans le profil, pour qu'une recherche reprenne où elle en était après un redémarrage, et dans vos
+analyses gardées : l'onglet Arbre de l'Échiquier montre ce que vaut chaque coup dans sa colonne *Les vôtres*. Rien n'est
+cherché pendant que vous jouez une partie en direct, ni pendant qu'une de vos parties en cours est à l'une de ses
+positions. Rien ne quitte la machine sauf si *Et l'explorateur de Lichess* est coché.
+
+Chaque position devient une carte quand sa recherche se termine : *Après 3…c5, coup 4 des Blancs*, et le coup des
+parties avec sa valeur et ses parties (*le coup des parties : 4.c3, +0.27, 466 parties*). Quand deux positions se
+liraient de la même façon, leurs titres donnent leurs derniers coups jusqu'à ce qu'ils diffèrent (*Après 6.Bd3 cxd4
+7.cxd4*), et l'infobulle d'un titre donne la ligne entière. En dessous, les candidats : leur valeur (pour les Blancs,
+quel que soit le camp au trait), leurs parties (*jamais joué*, ou combien) et leur écart avec le meilleur (*0.22 du
+meilleur*). Un coup rare jusqu'à deux fois plus loin est listé aussi, *hors de la fenêtre, gardé pour mémoire*. ↑ ↓
+choisissent un candidat, puis :
+
+- *Sur l'Échiquier* (Entrée) : la position avec le coup et la ligne du moteur après lui, dans une partie à part,
+  l'Arbre à côté.
+- *Au répertoire, en variante* (R) : dans le répertoire de la branche, sinon l'actif de votre camp, sinon le premier de
+  votre camp (un nouveau quand il n'y en a aucun), là où ses lignes atteignent la position par n'importe quel ordre de
+  coups, sinon avec les coups d'avant. Ctrl+Z le reprend.
+- *Approfondir ce candidat* (D) : le coup cherché seul, six demi-coups plus loin, avec sa suite, avant les positions
+  restantes ; la carte dit ensuite *cherché plus longtemps : +0.05 à la profondeur 30* et la ligne.
+
+Espace met en pause et reprend la recherche ; *Supprimer…* la retire, et les analyses qu'elle a faites restent gardées.
 
 ## La page Entraînement
 <!-- en: the-training-page 843dc935 -->

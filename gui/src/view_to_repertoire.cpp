@@ -288,9 +288,10 @@ void App::drawToRepertoire() {
                       .c_str());
     }
 
-    // In: the repertoire; up to: the move, − +.
+    // Repertoire: the one it goes into (not "In": the opening report's share columns have that word); up to: the
+    // move, − +.
     ImGui::AlignTextToFramePadding();
-    ImGui::TextDisabled("%s", TR("In"));
+    ImGui::TextDisabled("%s", TR("Repertoire"));
     ImGui::SameLine();
     const auto name_of = [&](int i) -> std::string {
         if (i == NEW_WHITE) return TR("A new repertoire for White");

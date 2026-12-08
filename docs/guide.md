@@ -1021,7 +1021,7 @@ edited.
 
 ### CTG books
 
-**Add…** also takes a book in the CTG format, the opening books of ChessBase and Fritz: a `.ctg` with its `.ctb` and
+**Add…** also takes a book in the CTG format: a `.ctg` with its `.ctb` and
 `.cto` beside it, any of the three chosen. It is only read, never written. Its page says how many positions and moves
 it holds, and how many moves its author marked green (to play) and red (to avoid). For each position the book has
 its moves, each with its symbol (!, ?, !?, only move…), its colour, the evaluation of the position it leads to, and
@@ -2710,8 +2710,8 @@ does the same.
 
 ### A game into the repertoire
 
-**Alt+R** on the Board page puts the game shown into a repertoire, in a panel above the tabs. *In* is the repertoire it
-goes in: the active one, or your first one of the side you played in the game (Settings › *Your names*), or *A new
+**Alt+R** on the Board page puts the game shown into a repertoire, in a panel above the tabs. *Repertoire* is the one it
+goes into: the active one, or your first one of the side you played in the game (Settings › *Your names*), or *A new
 repertoire for White* or *for Black*. *up to* is its last move: at first the move where the game leaves your databases'
 theory, the first move played in fewer than 10 games of their opening trees (those the coverage is *Measured on*);
 without a tree, move 10. **−** and **+**, the buttons or the keys, take a move off or add one.

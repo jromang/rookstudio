@@ -386,7 +386,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts 78f27de0 -->
+<!-- en: keyboard-shortcuts e47f50f2 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -444,7 +444,16 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Espacio</kbd>, <kbd>Intro</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | La visita guiada | «No lo sé», el siguiente momento, por qué no otra jugada, detener |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Mayús</kbd>+<kbd>N</kbd> | El Tablero de estudio | Lo que hacen F, A, X, G, N y Mayús+N en el Tablero de los motores (aquí las letras escriben jugadas) |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>*</kbd> | La pestaña Árbol | Elegir una jugada, jugarla, marcarla en el repertorio activo |
-| <kbd>Intro</kbd> | La página Aperturas | Iniciar el entrenamiento del repertorio mostrado |
+| <kbd>Alt</kbd>+<kbd>R</kbd> | El Tablero de estudio | Poner la partida en un repertorio, en un panel sobre las pestañas |
+| <kbd>-</kbd> <kbd>+</kbd>, <kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | El panel *Al repertorio* | Una jugada menos o más; añadirla; revertirla; cerrar el panel |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd>, flechas | La hoja *Nuevo repertorio…* | Crearlo, o adoptar el repertorio para empezar elegido; volver a la página; elegir un repertorio para empezar |
+| <kbd>Ctrl</kbd>+<kbd>Av Pág</kbd>, <kbd>Ctrl</kbd>+<kbd>Re Pág</kbd> | Un repertorio en la página Aperturas | La pestaña siguiente, la anterior |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Intro</kbd>, <kbd>I</kbd> | El árbol de un repertorio | Elegir una fila, plegar o desplegar su rama, mostrarla en la página Tablero, marcar su jugada como importante |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La página Aperturas | Revertir la última marca de una jugada importante, o si no el repertorio recién creado |
+| <kbd>Tab</kbd>, luego <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | *Entrenar desde aquí* | Las teclas al panel: el modo, las veces, empezar; las teclas de vuelta al árbol |
+| <kbd>Intro</kbd> | La pestaña *Entrenamiento* de un repertorio | Iniciar el entrenamiento del repertorio mostrado |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Intro</kbd> | El catálogo de aperturas | Elegir una familia o una variante; abrir la familia, volver a las familias; mostrar la variante en la página Tablero |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | El catálogo de aperturas | Buscar un nombre o jugadas; quitar las jugadas añadidas al repertorio |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Una sesión de entrenamiento | Una pista, «No lo sé», detener |
 | <kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Una sesión de entrenamiento | La siguiente posición, o de nuevo tras una respuesta equivocada; quitar una jugada añadida al repertorio |
 | <kbd>Intro</kbd> | La página Entrenamiento | Repasar todo; o iniciar los ejercicios una vez que se ha hecho clic en una de sus opciones |
@@ -478,6 +487,9 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>Av Pág</kbd>, <kbd>Ctrl</kbd>+<kbd>Re Pág</kbd> | Un informe de apertura | La sección siguiente, la anterior |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd> | Las jugadas de un informe de apertura | Elegir una jugada, jugarla en la página Tablero |
 | <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Un informe de apertura | Volver a la posición; quitar las jugadas añadidas al repertorio |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | La hoja *Novedades* | El tiempo; iniciar la búsqueda; volver |
+| <kbd>Espacio</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Una búsqueda de novedades | Pausarla o reanudarla; elegir una candidata |
+| <kbd>Intro</kbd>, <kbd>R</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Una búsqueda de novedades | La candidata en la página Tablero, al repertorio, buscada más a fondo; sacarla de nuevo del repertorio |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | La hoja Exportar | Guardar el archivo (un PDF: abrirlo para imprimir); volver a la página |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | La hoja Exportar, un PDF | Abrirlo en el lector del sistema, para imprimir |
 | <kbd>Ctrl</kbd>+<kbd>Av Pág</kbd>, <kbd>Ctrl</kbd>+<kbd>Re Pág</kbd> | La hoja Exportar | El formato siguiente, el anterior |
@@ -495,6 +507,9 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | La biblioteca de la configuración | Seleccionar todos los motores mostrados |
 | <kbd>Ctrl</kbd>+clic, <kbd>Mayús</kbd>+clic | Listas | Seleccionar varios |
 | <kbd>Supr</kbd> | La página Motores | Quitar el motor seleccionado (tras una confirmación) |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Retroceso</kbd> | El editor de un libro | Elegir una jugada, entrar en ella; a lo largo de la línea; volver |
+| <kbd>M</kbd>, <kbd>N</kbd>, <kbd>Supr</kbd>, un número y luego <kbd>Intro</kbd>, <kbd>+</kbd> | El editor de un libro | La jugada elegida principal, nunca jugada, quitada con su rama; su peso; una jugada que añadir |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | El editor de un libro | Escribir el libro; deshacer el último cambio; volver a sus detalles |
 | <kbd>Intro</kbd> | La ficha de un motor, con su bot de Lichess listo | Conectar el bot |
 | <kbd>Intro</kbd> | La ficha de un motor, con *En lichess.org, para el análisis* abierto | Ofrecerlo a Lichess (la primera vez: autorizarlo en Lichess); *Reanudar* el servicio detenido |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Convertir una cuenta en bot de Lichess, con su nombre escrito | Convertirla en bot; cancelar |
@@ -946,13 +961,14 @@ La paleta de comandos tiene *Ofrecer … a lichess.org…* en la página Motores
 *Reanudar el servicio de … en lichess.org*.
 
 ## Libros
-<!-- en: books 2043b6fe -->
+<!-- en: books 7b74b24e -->
 
 **Añadir…** registra un libro de aperturas (EPD, PGN o Polyglot `.bin`) con un nombre y una descripción; para un
 libro PGN, el número de medias jugadas que se conservan y *Variantes como líneas propias* (consulte
 [Aperturas](#aperturas)); para un libro Polyglot, la profundidad hasta la que se siguen sus líneas. La sección *Aperturas* de la configuración ofrece entonces los libros de la biblioteca por su nombre, con
 su número de aperturas (aún se puede elegir cualquier otro archivo). *Quitar* saca un libro de la biblioteca y deja
-el archivo intacto.
+el archivo intacto. Un libro Polyglot de la biblioteca se puede editar a mano, y puede aprender de sus partidas
+(consulte [Editar un libro, y un libro que aprende](#editar-un-libro-y-un-libro-que-aprende)).
 
 ### Comprobar un libro
 <!-- en: checking-a-book 8d3b230e -->
@@ -1045,10 +1061,80 @@ EPD, cada posición con su número de jugada, su evaluación para el bando que j
 apertura (`c0`), y lo añade a la biblioteca. *Volver a leer* lee de nuevo la base de datos para sus evaluaciones más
 recientes.
 
-### Libros CTG
-<!-- en: ctg-books a908f007 -->
+### Editar un libro, y un libro que aprende
+<!-- en: editing-a-book-and-a-book-that-learns 85b7e316 -->
 
-**Añadir…** también acepta un libro en formato CTG, los libros de aperturas de ChessBase y Fritz: un `.ctg` con su
+Un libro Polyglot de la biblioteca se puede cambiar a mano. *Editar…*, en sus detalles, abre **Libros › NOMBRE ›
+Editar** en su lugar (también Ctrl+K *Editar el libro…*, para el libro elegido en la biblioteca, o para el libro que
+muestra la pestaña Árbol del Tablero, en su posición; el botón derecho sobre el nombre de un libro entre las fuentes de
+la pestaña Árbol también tiene *Editar este libro…*).
+
+A la izquierda, un tablero muestra la posición, y debajo la línea que lleva a ella: ← y → se mueven a lo largo de ella,
+Retroceso vuelve atrás, un clic en una jugada lleva a ella. Una jugada hecha en el tablero lleva a la posición
+siguiente, y se añade al libro cuando el libro no la tiene.
+
+*Las jugadas del libro aquí* lista las jugadas de la posición, incluidas las que no pesan nada:
+
+- **Peso**: con qué frecuencia un motor juega la jugada frente a las demás (otros programas lo llaman la prioridad o el
+  valor de la jugada), de 0 a 65.535. Un clic en él, o cifras escritas mientras su jugada está elegida, y luego Intro,
+  le dan un peso nuevo.
+- **Proporción**: la parte de su peso en el de la posición, que es la frecuencia con la que un motor la elige al azar.
+- **Partidas**: las partidas de sus bases de datos con árbol de aperturas que la juegan, como las cuenta la pestaña
+  Árbol.
+- **Principal** (M) da a la jugada el doble del peso de la siguiente, para que un motor la juegue más. **Nunca** (N) lo
+  pone a 0: un motor ya no la juega, y se queda en el libro como referencia.
+- **+ una jugada**, bajo la lista (la tecla + lleva ahí), añade una jugada escrita en SAN, con el menor peso de las
+  demás jugadas de la posición.
+
+↑ y ↓ eligen una jugada, Intro entra en ella, Supr quita su rama, Esc vuelve a los detalles del libro.
+
+Bajo la lista:
+
+- *+ La línea del Tablero* añade cada jugada de la partida del Tablero que le falta al libro, para los dos bandos, cada
+  una con el menor peso de las demás jugadas de su posición (1 cuando no tiene ninguna).
+- *Quitar esta rama* quita la jugada elegida y todas las posiciones a las que solo se llega por ella. Una posición a la
+  que llega otra línea del libro se queda.
+- *Podar…* abre una hoja: las jugadas que pesan menos de un número, o jugadas en menos partidas de sus bases de datos
+  que un número, se van con todas las posiciones a las que solo se llega por ellas. Las jugadas puestas a Nunca se
+  quedan: se conservan a propósito. *Contar lo que quita* dice cuántas entradas y posiciones se irían antes de que
+  *Podar* lo haga.
+- *Incorporar…* abre una hoja: las partidas de un archivo PGN o de una de sus bases de datos, hasta una profundidad, las
+  jugadas hechas por suficientes partidas, ponderadas por número o por puntos como las pondera *Construir un libro
+  Polyglot…*; u otro libro Polyglot de la biblioteca. Una jugada presente en los dos libros pesa la suma de sus dos
+  pesos (65.535 como máximo); las demás llegan con el suyo. *Contar lo que añade* dice cuántas jugadas añade y
+  repondera antes de que *Incorporar* lo haga.
+
+No se escribe nada enseguida. Cada cambio espera en la lista de cambios por escribir, bajo los botones; Ctrl+Z
+(*Deshacer el último*) revierte el último, una poda o una incorporación entera. Ctrl+S (*Escribir el libro*) escribe el
+libro con ellos; el libro tal como era se conserva a su lado, como `NAME.bin.1`, y *Volver a la versión anterior* lo
+vuelve a poner en su sitio (el que reemplazó se conserva entonces a su vez como `NAME.bin.1`). Los cambios sin escribir
+esperan mientras RookStudio funciona: salir del editor los conserva, y la biblioteca marca el libro con un lápiz. Un
+libro que usa un torneo en curso, como libro propio de un participante o como sus aperturas, o la partida contra el
+motor de la página Jugar, no se escribe mientras juegan: Ctrl+S lo dice, y el libro se escribe en cuanto terminan.
+
+**Un libro que aprende.** Marcado (*Aprende de sus partidas*, en los detalles del libro y junto al editor), un libro
+Polyglot aprende de las partidas que juega como libro propio de un participante de un torneo o como las aperturas del
+motor en la página Jugar; otros programas lo llaman libro de aprendizaje. Tras cada partida, cada jugada que jugó
+pierde un 10 % de su peso por una derrota y un 2 % por unas tablas, y gana un 5 % por una victoria; una jugada nunca
+baja de 1, y una jugada puesta a Nunca se queda en 0. Un peso pequeño conserva su fracción, para que también aprenda.
+Lo que aprendió se guarda aparte del libro, en el perfil (`book-learning/`), y se juega en lugar de los pesos propios
+del libro dondequiera que RookStudio lo juegue: el propio archivo del libro nunca se reescribe al aprender. El editor
+muestra el peso aprendido en la columna *Peso*, el propio del libro en su descripción emergente, y lista lo que aprendió
+jugada a jugada («4.Nf3: 165 → 150, 3 derrotas»), primero los cambios más grandes. Un peso cambiado a mano reemplaza lo
+que se aprendió de esa jugada. *Olvidar lo que aprendió* devuelve al libro sus propios pesos; Ctrl+Z lo deshace mientras
+la página esté abierta.
+
+Un torneo aprende con los libros que estaban marcados cuando se creó. Un libro sin marcar, el libro de una prueba
+rápida y las aperturas de un torneo se quedan como están; un torneo jugado en otra máquina no enseña al libro. Nada sale
+de la máquina.
+
+Los libros CTG siguen siendo de solo lectura: *Para motores: crear un libro Polyglot…*, en sus detalles, da una copia
+Polyglot que se puede editar.
+
+### Libros CTG
+<!-- en: ctg-books 38d39a96 -->
+
+**Añadir…** también acepta un libro en formato CTG: un `.ctg` con su
 `.ctb` y su `.cto` al lado, eligiendo cualquiera de los tres. Solo se lee, nunca se escribe. Su página dice cuántas
 posiciones y jugadas contiene, y cuántas jugadas marcó su autor en verde (para jugar) y en rojo (para evitar). Para cada
 posición, el libro tiene sus jugadas, cada una con su símbolo (!, ?, !?, jugada única…), su color, la evaluación de la
@@ -1667,7 +1753,7 @@ Una partida abierta desde la lista de una base de datos conserva su lugar en ell
 anterior y la siguiente de la lista, o de su filtro, en la misma jugada cuando la partida pasa por la posición mostrada.
 
 ### La pestaña Árbol
-<!-- en: the-tree-tab 184526b8 -->
+<!-- en: the-tree-tab 33be3133 -->
 
 La pestaña Árbol da las jugadas hechas desde la posición mostrada: sus partidas, las proporciones de victorias de las
 blancas, tablas y victorias de las negras, la puntuación, el Elo medio, el rendimiento del bando que juega (según la
@@ -1687,7 +1773,11 @@ confirma una búsqueda por posición (*Ver la última posición conocida*). El �
 cada importación, y de nuevo en segundo plano después de guardar en ella una partida, con su progreso y *Cancelar*. Las
 notas de sus estudios de teoría acompañan a las jugadas, sea cual sea la fuente: una columna *Teoría*, y *Lo que dicen
 sus estudios* bajo las jugadas (consulte [Estudios de teoría](#estudios-de-teoría)). *Informe sobre esta posición*, a
-la derecha de las partidas, abre su informe de apertura (consulte [El informe de apertura](#el-informe-de-apertura)).
+la derecha de las partidas, abre su informe de apertura (consulte [El informe de apertura](#el-informe-de-apertura)); la
+campana a su lado sigue la posición (consulte [En sus líneas y posiciones
+seguidas](#en-sus-líneas-y-posiciones-seguidas)). La apertura de la posición, con los nombres de Lichess, se muestra
+sobre las jugadas sea cual sea la fuente, y bajo el tablero; un clic la muestra en el catálogo (consulte [El catálogo de
+aperturas](#el-catálogo-de-aperturas)).
 
 ### Partidas de referencia
 <!-- en: reference-games c45f1d18 -->
@@ -1738,11 +1828,12 @@ anteriores. El resumen dice lo mismo de la posición. Cuesta una petición por j
 lo pide; el explorador de los maestros no tiene meses.
 
 ### El informe de apertura
-<!-- en: the-opening-report 4d6f6a24 -->
+<!-- en: the-opening-report afcea637 -->
 
 El **informe de apertura** de una posición reúne lo que sus bases de datos saben de ella. Se abre desde *Informe sobre
 esta posición* de la pestaña Árbol, desde una línea de la página Aperturas (el botón derecho sobre un hueco: *Informe de
-apertura*) y desde Ctrl+K, *Informe de apertura*; se muestra en lugar de la página Tablero, y Esc vuelve a la posición.
+apertura*), desde el catálogo (*Su informe de apertura*) y desde Ctrl+K, *Informe de apertura*; se muestra en lugar de
+la página Tablero, y Esc vuelve a la posición.
 Se rehace cada vez que se abre, en segundo plano y con prioridad baja, sección a sección con su progreso y *Cancelar*:
 una fracción de segundo para la mayoría de las posiciones, alrededor de un segundo para una de millones de partidas.
 
@@ -1753,7 +1844,7 @@ cuando la pestaña Árbol las muestra, o con un clic (piden la posición al expl
 Árbol, y necesitan una cuenta vinculada); y de dónde vienen las evaluaciones. *Al repertorio* añade la primera línea
 principal al repertorio activo (Ctrl+Z la quita); *Imprimir…* convierte el informe en un PDF, con su resumen marcado
 como del asistente, y *Página HTML* en una página propia cuyas líneas principales se reproducen en un tablero (consulte
-[Exportar e imprimir](#exportar-e-imprimir)). Siguen cinco secciones (Ctrl+Av Pág y Ctrl+Re Pág pasan de una a otra):
+[Exportar e imprimir](#exportar-e-imprimir)). Siguen seis secciones (Ctrl+Av Pág y Ctrl+Re Pág pasan de una a otra):
 
 - **Líneas**: las jugadas hechas desde la posición con las cifras de la pestaña Árbol (partidas, victorias de las
   blancas, tablas y victorias de las negras, puntuación, Elo medio, rendimiento, último año) y una evaluación: la de
@@ -1779,6 +1870,8 @@ como del asistente, y *Página HTML* en una página propia cuyas líneas princip
   propia partida que salió de sus bases de datos ahí (sus nombres son los de *Ajustes › Sus nombres*). El primer año de
   una jugada sale de los árboles, que contienen todas las partidas que llegan a su posición en sus primeras 60 medias
   jugadas; su partida se confirma con una búsqueda de la posición, como confirma una novedad la pestaña Árbol;
+- **Carácter**: qué tipo de partidas da la posición, en cifras de sus partidas (consulte [El carácter de una
+  apertura](#el-carácter-de-una-apertura));
 - **Resumen**: el resumen del informe que hace el asistente, escrito por su modelo solo a partir de las cifras y los
   hechos del informe (consulte [El resumen del informe](#el-resumen-del-informe)).
 
@@ -1792,6 +1885,43 @@ Lichess una de sus partidas, el informe se bloquea, y vuelve solo al final; en l
 correspondencia, las líneas y cifras de sus bases de datos se quedan (Lichess permite un libro y una base de datos), y
 las evaluaciones, el explorador de Lichess y el resumen esperan. No sale nada de la máquina salvo lo que envía la
 pestaña Árbol: las fuentes de Lichess marcadas.
+
+### El carácter de una apertura
+<!-- en: an-openings-character cb3e97a6 -->
+
+La pestaña **Carácter** del informe de apertura dice a qué tipo de partidas lleva la posición, como cifras de sus
+partidas, nunca como consejos. Cuenta las partidas en las que se cuentan los planes y las estructuras (todas, o una
+muestra uniforme de 20.000), a partir de 50 partidas. Las jugadas se numeran desde el inicio de cada partida; para una
+posición posterior a la jugada 15, las cifras se leen diez jugadas después de ella, y otras diez jugadas más tarde, y
+los títulos dicen qué jugadas.
+
+- **Partidas decisivas**: las partidas ganadas por cualquiera de los dos bandos, de las que tienen un resultado, con
+  las victorias de las blancas, las tablas y las victorias de las negras;
+- **Sin damas en la jugada 20**: las partidas en las que las dos damas han salido del tablero en la jugada 20, como sea
+  que hayan salido;
+- **Duración**: la duración media de las partidas en jugadas (la última jugada de las blancas, sola, cuenta como una),
+  y la duración que no supera la mitad de ellas;
+- **Llegan a la jugada 20 · jugada 30**: las partidas que siguen en juego en esas jugadas;
+- **Rupturas de peones**: en las quince jugadas siguientes a la posición, las jugadas de peón que capturan un peón o
+  vienen a atacar uno (una palanca: *…c5* contra d4, *cxd4*), cada una con la parte de las partidas que la juegan como
+  una barra; las ocho más jugadas, en al menos una centésima parte de las partidas;
+- **Intercambios en las primeras 20 jugadas**: una pieza tomada por una pieza del mismo tipo (un alfil por un
+  alfil…), contada en cada partida y dividida entre las partidas;
+- **Columnas abiertas en la jugada 20**: las columnas sin ningún peón de ninguno de los dos bandos, con su parte de las
+  partidas que llegan ahí;
+- **Los órdenes de jugadas que llegan a ella**: las jugadas desde el inicio habitual por las que las partidas llegan a
+  la posición, incluida otra primera jugada, con sus partidas y su parte; las partidas de otros órdenes, o desde una
+  posición preparada, se cuentan debajo;
+- **Dónde están las piezas en la jugada 20**: para los caballos blancos, los alfiles blancos, los caballos negros o los
+  alfiles negros, un tablero cuyas casillas son más oscuras donde está una pieza así en más partidas, la parte de una
+  casilla bajo el cursor, y las seis casillas en las que está más a menudo;
+- **Cuándo se mueve cada pieza por primera vez**: la jugada media en la que cada pieza se mueve por primera vez, según
+  la casilla de la que parte, en las partidas en las que se mueve (el enroque mueve el rey y su torre);
+- **Lo que queda en la jugada 30**: los caballos, alfiles, torres y damas de cada bando de media, en las partidas que
+  llegan ahí.
+
+Un clic en una ruptura de peones o en un orden de jugadas muestra esas partidas en la lista de su base de datos, como
+hace un plan. Las cifras se imprimen con el informe, y en su página HTML, después de los planes y las estructuras.
 
 ### El resumen del informe
 <!-- en: the-reports-summary a859f9a6 -->
@@ -2807,34 +2937,163 @@ disco no tiene espacio suficiente para la copia, *Compactar segmento a segmento*
 segmento, pero no se puede deshacer.
 
 ## La página Aperturas
-<!-- en: the-openings-page 296260e5 -->
+<!-- en: the-openings-page 2a41e6b8 -->
 
 Sus repertorios: cada uno es un archivo PGN del perfil (una partida y sus variantes, para las blancas o para las
 negras), que la página Tablero abre y edita como una partida (*Abrir su archivo en el tablero*), e *Imprimir…* imprime
 (consulte [Exportar e imprimir](#exportar-e-imprimir)). Uno está activo: la
 estrella de la pestaña Árbol le añade la jugada mostrada, o se la quita, sea cual sea el bando que juega; la primera
-estrella crea un repertorio cuando no hay ninguno. *Nuevo repertorio* crea uno con su nombre y su bando.
+estrella crea un repertorio cuando no hay ninguno. *Nuevo repertorio…* crea uno de cuatro maneras (consulte [Un
+repertorio nuevo](#un-repertorio-nuevo)).
 
-La **cobertura** del repertorio activo se mide en sus bases de datos cuyo árbol de aperturas está construido (*Medida
-en*: un botón para cada una; un clic la quita o la vuelve a poner), en segundo plano: la proporción de las partidas que
-siguen el repertorio que encuentran respuesta hasta el final de sus líneas, o hasta la jugada 10 o 15. Siguen sus
-**huecos**, los más frecuentes primero: una jugada del rival hecha con suficiente frecuencia sin su respuesta, o una
-línea que termina en una jugada del rival. Un clic muestra la posición, con el árbol al lado; el botón derecho también
-ofrece su informe de apertura (consulte [El informe de apertura](#el-informe-de-apertura)).
+La **cobertura** del repertorio activo, en su pestaña *Cobertura*, se mide en sus bases de datos cuyo árbol de aperturas
+está construido (*Medida en*: un botón para cada una; un clic la quita o la vuelve a poner), en segundo plano: la
+proporción de las partidas que siguen el repertorio que encuentran respuesta hasta el final de sus líneas, o hasta la
+jugada 10 o 15. Siguen sus **huecos**, los más frecuentes primero: una jugada del rival hecha con suficiente frecuencia
+sin su respuesta, o una línea que termina en una jugada del rival. Un clic muestra la posición, con el árbol al lado; el
+botón derecho también ofrece su informe de apertura (consulte [El informe de apertura](#el-informe-de-apertura)).
+
+### Un repertorio nuevo
+<!-- en: a-new-repertoire 631f2fe0 -->
+
+*Nuevo repertorio…*, arriba a la derecha de la página Aperturas (Ctrl+K: *Nuevo repertorio…*), abre una hoja en lugar de
+la página, con cuatro maneras de crear uno: *Propuesto a partir de sus bases de datos*, *Leído de sus partidas*, *Un
+repertorio para empezar* y *Vacío, como antes*. Esc vuelve a la página. *Crearlo* (Intro) crea el repertorio con el
+nombre mostrado, que puede cambiar: pasa a ser el activo, y la página lo muestra enseguida en su pestaña *Cobertura*,
+con su cobertura y sus huecos. *Deshacer* bajo el título de la página, o Ctrl+Z, lo quita y borra su archivo. Ctrl+K
+también tiene *Nuevo repertorio: propuesto a partir de mis bases de datos*, *… leído de mis partidas* y *… uno para
+empezar*.
+
+**Propuesto a partir de sus bases de datos.** Elija el bando; sus primeras jugadas (la elección del estilo, o 1.e4,
+1.d4, 1.c4, 1.Nf3; con negras, contra todo o contra una primera jugada); el estilo; *Hasta la jugada*, la última jugada
+suya (8 al principio); y *Al menos … partidas por jugada* (200 al principio). RookStudio sigue los árboles de aperturas
+de las bases de datos bajo *Medida en*, los mismos botones que los de la cobertura. Dondequiera que juegue su rival,
+cada respuesta jugada en el 5 % de las partidas o más recibe una respuesta; dondequiera que juegue usted, se elige una
+jugada entre las jugadas en suficientes partidas, según la regla del estilo:
+
+- *Sólida*: de la mitad de esas jugadas cuyas partidas son las menos decisivas (las menos ganadas por cualquiera de los
+  dos bandos), la que mejor puntúa;
+- *Aguda*: de la mitad cuyas partidas son las más decisivas, la que mejor puntúa;
+- *Líneas principales*: la más jugada, salvo si puntúa 4 puntos o más por debajo de la mejor de ellas: entonces la
+  siguiente más jugada que no lo haga;
+- *Líneas secundarias*: la que mejor puntúa de las jugadas en un 2 a un 20 % de las partidas de la posición; si no hay
+  ninguna, la regla de las líneas principales.
+
+Una puntuación es la de su bando: una victoria cuenta 1, unas tablas ½. Donde ninguna de sus jugadas se juega en
+suficientes partidas, la más jugada, cuando tiene 10 partidas o más, termina la línea: así cada línea termina en una
+jugada suya, la cobertura al final de las líneas es alta, y *Jugada 10* o *Jugada 15* muestra lo que hay más allá. Una
+respuesta tras la cual ninguna de sus jugadas tiene siquiera 10 partidas es un hueco: la línea termina en ella, y la
+página la lista con los demás huecos. Una posición a la que llega otro orden de jugadas se responde una vez. La vista
+previa da sus jugadas línea a línea, cada una con sus partidas, su puntuación y por qué se eligió (*la más jugada; Nc3
+puntúa 52 %*, o *la más jugada, en 37 partidas (menos de 200): la línea termina aquí*); encima, las posiciones, las
+líneas que terminan en una jugada de menos partidas, y los huecos, que están en naranja. Un clic en una fila muestra su
+línea en el Tablero, con el árbol al lado. *Maestros (Lichess)* añade las partidas de maestros del explorador de Lichess
+cuando su cuenta de Lichess está vinculada: una petición por posición, con su FEN y su token, nada de sus bases de
+datos. Las respuestas se guardan durante la sesión; cuando Lichess pide una pausa, el resto de la propuesta sigue sin
+ellas.
+
+**Leído de sus partidas.** Un botón por cada base de datos que contiene partidas que usted jugó con sus nombres
+(Ajustes › Sus nombres), con cuántas; las partidas en las que los dos jugadores son usted quedan fuera, y no hace falta
+ningún árbol de aperturas. Elija el bando, *Hasta la jugada* y *Al menos … de sus partidas en una posición* (5 al
+principio). En cada posición, su jugada más jugada; otra que juegue en una cuarta parte de sus partidas ahí se conserva
+como variante; se siguen las jugadas de sus rivales encontradas en el 5 % de sus partidas ahí. No se inventa nada: una
+posición a la que sus partidas no llegan con suficiente frecuencia sigue siendo un hueco. La vista previa da las
+jugadas que hizo, con qué frecuencia y su puntuación; las posiciones en las que duda (ninguna jugada con tres cuartas
+partes de sus partidas) están en naranja, *por decidir*.
+
+**Un repertorio para empezar.** Seis repertorios escritos para RookStudio a partir de las aperturas con nombre de
+Lichess y guardados en el programa: blancas y negras, para un principiante (hasta la jugada 6 o 7), un jugador de club
+(hasta la jugada 10) y un jugador de torneo (hasta la jugada 14). Cada tarjeta dice lo que juega y su tamaño; las
+flechas eligen uno. *Adoptarlo* (Intro, o un doble clic) crea una copia propia, que usted edita como cualquier
+repertorio. Sus jugadas llevan los nombres de las aperturas como comentarios, que el entrenamiento muestra tras una
+respuesta correcta.
+
+**Vacío, como antes.** Un nombre y un bando; las jugadas vienen de la estrella de la pestaña Árbol, del informe de
+apertura y del catálogo (*Al repertorio*).
+
+### El árbol del repertorio y las jugadas importantes
+<!-- en: the-repertoires-tree-and-important-moves 6a946da2 -->
+
+El repertorio elegido tiene cuatro pestañas: *Árbol*, *Cobertura* (su cobertura y sus huecos, arriba), *Entrenamiento*
+(la tarjeta *Entrenar*, consulte [Entrenar un repertorio](#entrenar-un-repertorio)) y *En sus líneas* (consulte [En sus
+líneas y posiciones seguidas](#en-sus-líneas-y-posiciones-seguidas)). Ctrl+Av Pág y Ctrl+Re Pág pasan de una a otra.
+
+La pestaña **Árbol** muestra las líneas del repertorio como filas, *Línea · su jugada al final*. Una fila va desde una
+posición en la que su rival tiene varias respuestas preparadas, a lo largo de las jugadas que se siguen solas, y
+termina en su jugada: «4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7». Las filas de esas respuestas están debajo, sangradas. Donde
+usted mismo tiene dos jugadas preparadas, cada una tiene su fila, con las mismas jugadas antes. Una fila que llega a
+una posición que el árbol muestra en otro sitio, por otro orden de jugadas, dice dónde sigue su rama (*→ como 3.exd5
+exd5 4.Nf3*); una línea que termina en la jugada de su rival está en naranja (*ninguna jugada suya*). *Posiciones*
+cuenta sus posiciones en la rama, cada una una vez; *Entrenamiento* dice lo que tiene pendiente hoy (*2 por repasar*),
+nunca entrenado (*3 nuevos*), o *al día*.
+
+- **↑ ↓**: eligen una fila; **← →** pliegan y despliegan su rama.
+- **Intro**, o un doble clic: la fila en la página Tablero, con el árbol al lado.
+- **I**, o la estrella de la fila: su jugada marcada como importante, o ya no. Ctrl+Z revierte la marca.
+
+Una **jugada importante** vuelve más a menudo en el entrenamiento: su posición se programa para un 95 % de
+probabilidades de recordarla en lugar de un 90 %, y un error en ella la vuelve a preguntar el mismo día, dos horas
+después de que la vuelva a acertar en la sesión. La marca se escribe en el PGN del repertorio como un comando del
+comentario de la jugada, `[%imp]`, que otros programas pasan por alto y que RookStudio vuelve a leer. La estrella de
+una fila marca su última jugada suya; una jugada anterior marcada como importante lleva una ★ detrás. En la página
+Tablero, Ctrl+K *Marcar mi jugada como importante* marca la jugada que lleva a la posición mostrada cuando es suya en el
+repertorio activo (*Mi jugada ya no es importante* le quita la marca).
+
+**Entrenar desde aquí**, junto al árbol (debajo en una ventana estrecha, y en la pestaña *Entrenamiento*), entrena
+desde la fila elegida:
+
+- *Esta variante, 5 veces*: sus jugadas a lo largo de la variante que pasa por la fila, la primera elección de su
+  repertorio donde su rival tiene varias respuestas, cinco veces seguidas (*Veces* lo cambia);
+- *Toda la rama, una vez*: cada una de sus posiciones en la rama, una vez;
+- *Primero sus jugadas importantes*: lo mismo, primero las marcadas con estrella.
+
+*Iniciar · Intro · 25 preguntas* lo empieza en la página Tablero como una sesión del entrenamiento del repertorio: se le
+pregunta su jugada, las jugadas de su rival se juegan siguiendo el árbol, Alt+H una pista, Espacio «No lo sé». Sus
+respuestas cuentan en la repetición espaciada como las demás. Tab da al panel las teclas (↑ ↓ el modo, ← → las veces,
+Intro empieza), Esc se las devuelve al árbol; un marco azul muestra qué parte las tiene.
+
+Desde la página Tablero, Ctrl+K *Entrenar la línea desde aquí* en una posición de uno de sus repertorios abre su árbol
+ahí, con *Esta variante, 5 veces* lista: Intro la empieza (*Entrenar toda la rama desde aquí* y *Entrenar primero las
+jugadas importantes, desde aquí* eligen los otros modos). Después de que la estrella de la pestaña Árbol añada una
+jugada, *Entrenar desde aquí* junto a su *Deshacer* hace lo mismo.
+
+### Una partida al repertorio
+<!-- en: a-game-into-the-repertoire c3151ba8 -->
+
+**Alt+R** en la página Tablero pone la partida mostrada en un repertorio, en un panel sobre las pestañas. *Repertorio*
+indica el repertorio en el que entra: el activo, o el primero suyo del bando con el que jugó en la partida (Ajustes ›
+*Sus nombres*), o *Un repertorio nuevo para las blancas* o *para las negras*. *hasta* es su última jugada: al principio
+la jugada en la que la partida deja la teoría de sus bases de datos, la primera jugada hecha en menos de 10 partidas de
+sus árboles de aperturas (aquellos en los que se mide la cobertura, *Medida en*); sin árbol, la jugada 10. **−** y
+**+**, los botones o las teclas, quitan una jugada o añaden una.
+
+La *Vista previa* dice lo que añade antes de que cambie nada: «6…cxd4 7.cxd4 Nh6 8.Nc3: 4 posiciones más, sus jugadas
+6…cxd4 y 7…Nh6, 2 respuestas preparadas». Las jugadas del bando del repertorio pasan a ser las suyas; las de su rival,
+respuestas que prepara, junto a las que ya tiene. Donde su repertorio ya tiene otra jugada suya, la suya se queda: no se
+toman la jugada de la partida ni las siguientes, y la vista previa lo dice en naranja («En 7…Nge7, usted juega
+7…Nh6»). Una línea que termina en la jugada de su rival es un hueco, y la vista previa también lo dice.
+
+*Añadir · Intro* lo añade al PGN del repertorio, cada jugada donde sus líneas llegan a su posición, sea cual sea el
+orden de jugadas. **Ctrl+Z**, o *Deshacer*, lo revierte mientras se muestra el panel (un repertorio creado para ello se
+quita); **Esc** cierra el panel. El botón derecho sobre una jugada de la notación, *Al repertorio hasta aquí*, lo abre
+hasta esa jugada; también Ctrl+K *Añadir la partida al repertorio*. Solo una partida desde la posición inicial estándar
+entra en un repertorio.
 
 ### Entrenar un repertorio
-<!-- en: training-a-repertoire 6b0acafe -->
+<!-- en: training-a-repertoire f4b1cac5 -->
 
 Cada posición de un repertorio en la que le toca jugar, y en la que el repertorio tiene su jugada, es una posición que
 entrenar. RookStudio se las pregunta una y otra vez, cada vez más espaciadas a medida que las sabe, con FSRS, la
 repetición espaciada que usa Anki: una posición bien respondida vuelve a los pocos días, luego al cabo de semanas; una
-que falla vuelve más tarde en la sesión, y luego al día siguiente.
+que falla vuelve más tarde en la sesión, y luego al día siguiente (una jugada importante, el mismo día).
 
-La tarjeta **Entrenar** de la página Aperturas cuenta las posiciones previstas para hoy, las nuevas de hoy, y las que
-sabe, previstas para más tarde. *Iniciar · N posiciones* (Intro) pregunta las posiciones previstas y luego las nuevas
-de hoy; *Solo las nuevas* pregunta solo las nuevas. Las posiciones nuevas llegan en el orden en que más las encuentran
-sus bases de datos, las más jugadas primero, 20 al día como máximo (el botón de al lado, *20 al día*, lo cambia).
-Debajo: lo que vuelve mañana, en tres días y en una semana.
+La tarjeta **Entrenar**, en la pestaña *Entrenamiento* de un repertorio en la página Aperturas, cuenta las posiciones
+previstas para hoy, las nuevas de hoy, y las que sabe, previstas para más tarde. *Iniciar · N posiciones* (Intro)
+pregunta las posiciones previstas y luego las nuevas de hoy; *Solo las nuevas* pregunta solo las nuevas. Las posiciones
+nuevas llegan en el orden en que más las encuentran sus bases de datos, las más jugadas primero, 20 al día como máximo
+(el botón de al lado, *20 al día*, lo cambia). Debajo: lo que vuelve mañana, en tres días y en una semana. *Entrenar
+desde aquí*, bajo la tarjeta, entrena una variante o una rama del árbol del repertorio (consulte [El árbol del
+repertorio y las jugadas importantes](#el-árbol-del-repertorio-y-las-jugadas-importantes)).
 
 Una sesión ocupa la página Tablero, cuya columna pasa a ser la del entrenamiento; la partida que estaba en el tablero
 espera entre las partidas recientes y vuelve después. RookStudio juega las jugadas de su rival siguiendo el repertorio
@@ -2863,6 +3122,37 @@ máquina. Las posiciones pendientes cuentan en el repaso del día con los demás
 día](#el-repaso-del-día)); también Ctrl+K *Entrenar el repertorio*. Mientras se juega en directo en Lichess una de sus
 partidas, el entrenamiento espera; las posiciones de la línea de una de sus partidas por correspondencia quedan fuera
 hasta que termine.
+
+### En sus líneas y posiciones seguidas
+<!-- en: in-your-lines-and-followed-positions e76e07aa -->
+
+La pestaña *En sus líneas* de un repertorio, junto a *Árbol*, *Cobertura* y *Entrenamiento*, lista las partidas
+llegadas desde su última visita que pasaron por sus líneas, es decir, que jugaron ahí una de sus jugadas: una base de
+datos importada, sus partidas de Lichess, una ronda guardada en *Retransmisiones*. Su etiqueta las cuenta. Se agrupan
+por la línea del árbol en la que dejan sus líneas, con *Partidas* y *Dónde la dejan*:
+
+- *un hueco*, en naranja: una jugada de su rival a la que no tiene respuesta, o tras la cual su línea termina sin su
+  jugada;
+- *preparada*: la jugada de su rival estaba en sus líneas, y el jugador de la partida de su bando tomó luego otro
+  camino;
+- *en sus líneas hasta el final*: las partidas siguieron la línea hasta su final; *hasta su última jugada*: terminaron
+  en ella.
+
+Los botones eligen la fuente: *Todas*, cada base de datos con partidas nuevas, y *Directo*, las partidas de las rondas
+retransmitidas que sigue, a medida que se juegan. Un clic en una línea abre sus partidas en la lista de su base de
+datos; un clic en *Dónde la dejan* muestra la posición en el Tablero, con el Árbol. Las partidas se miden en segundo
+plano tras cada importación, sin ninguna red; *Cancelar* detiene una medición larga. Una visita de dos segundos o más
+marca las partidas como vistas; *Volver a mostrar las últimas* muestra las llegadas desde la visita anterior. Una base
+de datos que ninguna visita ha visto cuenta como nueva cuando se importó en las dos últimas semanas.
+
+**Posiciones seguidas.** La campana de la pestaña Árbol de la página Tablero, o Ctrl+K *Seguir esta posición*, sigue la
+posición mostrada; su botón derecho, o *Todas las posiciones de …* en la pestaña, sigue un repertorio entero. Cuando una
+partida de una ronda retransmitida que sigue llega a una posición seguida, o deja las líneas de un repertorio que sigue,
+un aviso en la esquina de la ventana lo dice («Lindqvist – Rossi acaba de jugar 6.Be2, una posición que sigue (Ronda
+4)»): *Verlo* abre la partida en el Tablero en esa jugada, seguida en directo; con *Más tarde*, el mosaico de la
+retransmisión conserva la partida marcada con una campana. Solo se leen las jugadas de las rondas que sigue: no se pide
+nada más a Lichess. Durante una de sus partidas en directo en Lichess los avisos esperan a que termine, y no se da
+ninguno sobre la posición de una de sus partidas en curso (juego limpio).
 
 ### Estudios de teoría
 <!-- en: theory-studies 8ba97ca4 -->
@@ -2898,14 +3188,56 @@ flechas y casillas en el tablero. En la pestaña **Notación**, *Teoría · 3* s
 la posición, y lleva a la pestaña Árbol (Alt+3). Mientras se juega en directo en Lichess una de sus partidas, las notas
 se ocultan con el árbol.
 
+### El catálogo de aperturas
+<!-- en: the-openings-catalogue 72f9fd45 -->
+
+La parte **Catálogo** de la página Aperturas (junto a *Repertorios* y *Teoría*, en la línea de su título; Ctrl+K *El
+catálogo de aperturas*) lista las 3.865 aperturas que nombra Lichess (su tabla, CC0), por familia, con sus nombres en
+inglés tal como los escriben las cabeceras de las partidas.
+
+A la izquierda, las familias, primero las que tienen más variantes con nombre, cada una con su número de variantes. Los
+botones *Todas*, *A* … *E* conservan las familias con una línea de esa letra ECO. La búsqueda encima de ellas (Ctrl+F)
+acepta palabras de un nombre (*french milner*, sin acentos ni apóstrofos si quiere), jugadas desde el inicio (*e4 e6 d4
+d5*, numeradas o no), jugadas donde las pone su número (*3…c5 4.Nf3*), un código ECO o su comienzo (*C02*, *B9*), o
+varias de estas cosas (*Sicilian Bb5*: las líneas de la Siciliana que juegan Bb5). Las familias listan entonces las que
+encuentra, primero las que más, cada una con cuántas; Intro o ↓ va a las variantes encontradas, Esc la borra.
+
+En el centro, las variantes de la familia elegida como un árbol: cada una bajo la variante de la que vienen sus jugadas
+(Milner-Barry Gambit bajo Paulsen Attack, bajo Advance Variation), en el orden de sus códigos ECO, luego de sus jugadas.
+Una fila da su código ECO, su nombre bajo el de su madre, sus jugadas tras las de su madre, y sus **partidas**: las de
+sus bases de datos cuyo árbol de aperturas está construido (las que suma *Mis bases de datos* en la pestaña Árbol) que
+llegan a la posición, por cualquier orden de jugadas, contadas en segundo plano. Sin una base de datos así la columna no
+se muestra, y la parte lo dice con lo que construye una. La tabla nombra algunas posiciones según la variante en la que
+están (Advance Variation en 3.e5, 3…c5, 4.c3 y 4…Nc6): son una variante, una fila. Durante una búsqueda, las variantes
+encontradas se muestran con aquellas bajo las que están, en gris.
+
+A la derecha, la variante elegida: su nombre, sus jugadas y su posición, y
+
+- *En el Tablero* (Intro, o un doble clic en su fila): la posición y sus jugadas en la notación, con la pestaña Árbol
+  abierta en ella; *Volver* regresa al catálogo;
+- *Sus partidas (…) en la lista*: las partidas de sus bases de datos que llegan a ella, en la lista de la página Bases
+  de datos (la base de datos elegida cuando varias tienen alguna);
+- *Su informe de apertura* (consulte [El informe de apertura](#el-informe-de-apertura));
+- *Al repertorio*: sus jugadas añadidas al repertorio activo, o, si no hay ninguno, a uno nuevo del bando que hace su
+  última jugada; Ctrl+Z las quita.
+
+Las teclas: ↑ ↓ eligen una familia, → (o Intro) la abre; ↑ ↓ eligen luego una variante, ← vuelve a las familias, Intro
+muestra la variante en el Tablero. En Ctrl+K, *Apertura: …* encuentra cualquier apertura con nombre por sus palabras,
+primero los nombres más cortos (*Milner*, luego Intro: el gambito de la Francesa en el Tablero).
+
+El nombre de la apertura de la página Tablero se muestra bajo el tablero, a la derecha, y en la pestaña Árbol sobre las
+jugadas, sea cual sea la fuente del árbol: la última posición de las jugadas de la partida que nombra la tabla (una
+transposición también encuentra su nombre). Un clic la muestra en el catálogo.
+
 ## Proyectos de análisis
-<!-- en: analysis-projects 6f727597 -->
+<!-- en: analysis-projects 38f83982 -->
 
 Un proyecto de análisis deja una o varias posiciones a sus motores durante horas o días. Hacen crecer un árbol de
 análisis de jugadas candidatas y respuestas, profundizan en las líneas que importan y guardan todo lo que encuentran; usted
 recorre el árbol y lo dirige mientras crece. La página **Proyectos de análisis** está en la vista ya hecha *Análisis*
 (Ctrl+3 cuando la añade: el Inicio la ofrece una vez, *Ahora no* deja sus vistas como están), en *Todo* y en Ctrl+K
-*Proyectos de análisis*.
+*Proyectos de análisis*. Una cola de partidas y una búsqueda de novedades son dos tipos más (consulte [Una cola de
+partidas](#una-cola-de-partidas) y [Novedades a lo largo de una línea](#novedades-a-lo-largo-de-una-línea)).
 
 - **Un proyecto nuevo**: *Proyecto nuevo…*, o Ctrl+K *Analizar esta posición a fondo* desde el Tablero, abre su hoja en
   la página. Parte de la posición que muestra el Tablero, o de posiciones pegadas o leídas de un archivo (EPD o FEN, una
@@ -2984,6 +3316,55 @@ Cuando está marcado, *En las partidas de la base de datos* escribe las evaluaci
 ajustes de *Anotar la partida*, en las partidas de su base de datos a medida que se terminan, con una versión de la
 base de datos tomada antes de la primera (Bases de datos › Versiones la devuelve). *Vista previa* abre en el Tablero la
 primera partida hecha, anotada, sin escribir nada.
+
+### Novedades a lo largo de una línea
+<!-- en: novelties-along-a-line 7332ef18 -->
+
+Una novedad es una buena jugada que sus bases de datos han visto rara vez o nunca; otros programas la llaman TN, una
+novedad teórica. Buscarlas es un tipo más de proyecto de análisis. Ctrl+K *Buscar novedades a lo largo de esta línea*
+toma la línea del Tablero hasta la posición que muestra; en la página Aperturas, el botón derecho sobre una fila del
+árbol de un repertorio (*Buscar novedades en esta rama*, también en Ctrl+K) toma cada una de sus posiciones en su rama;
+la página Proyectos de análisis también tiene *Buscar novedades…*. Se abre una hoja en la página:
+
+- *La línea*, o *La rama*: las posiciones en las que juega su bando a lo largo de ella, desde la jugada 4 al principio
+  (todas las buenas jugadas anteriores se han jugado; − y + mueven la primera), y *Su bando* para una línea del
+  Tablero.
+- *Una buena jugada*: a menos de 0,30 de la mejor. Un motor de su biblioteca busca juntas las seis mejores jugadas de
+  cada posición (MultiPV 6).
+- *Rara*: jugada en 5 partidas como máximo en sus bases de datos con árbol de aperturas. Marcado, *Y el explorador de
+  Lichess* cuenta también las partidas de los jugadores de Lichess con 2000 o más: necesita su cuenta vinculada, cada
+  posición se pide una vez y la respuesta se guarda en el disco.
+- *El tiempo*: *profundidad 24 · ~1 min por posición*, o *una noche, la rama*: ocho horas repartidas entre las
+  posiciones, de un minuto a media hora cada una. Al final de la noche la búsqueda se pone en pausa; *Reanudar*
+  continúa.
+
+← → eligen el tiempo, Intro empieza, Esc vuelve. Sin motor, la hoja lo dice y *Motores populares…* abre la lista de la
+página Motores; la hoja sigue abierta mientras tanto.
+
+La búsqueda funciona en segundo plano, en los núcleos que tienen los proyectos de análisis (una búsqueda en marcha
+cuenta como un proyecto más); la página Inicio la muestra en *En curso* con su progreso y *Pausa*. Cada posición buscada
+se guarda enseguida, en el perfil, para que una búsqueda siga donde estaba tras un reinicio, y en sus análisis
+guardados: la pestaña Árbol del Tablero muestra lo que vale cada jugada en su columna *Las suyas*. No se busca nada
+mientras usted juega una partida en directo, ni mientras una de sus partidas en curso está en una de sus posiciones.
+Nada sale de la máquina salvo si *Y el explorador de Lichess* está marcado.
+
+Cada posición se convierte en una tarjeta cuando termina su búsqueda: *Tras 3…c5, jugada 4 de las blancas*, y la jugada
+de las partidas con su valor y sus partidas (*la jugada de las partidas: 4.c3, +0.27, 466 partidas*). Cuando dos
+posiciones se leerían igual, sus títulos dan sus últimas jugadas hasta que difieren (*Tras 6.Bd3 cxd4 7.cxd4*), y la
+descripción emergente de un título da la línea entera. Debajo, las candidatas: su valor (el de las blancas, juegue quien
+juegue), sus partidas (*nunca jugada*, o cuántas) y a qué distancia están de la mejor (*a 0.22 de la mejor*). También
+se lista una jugada rara hasta el doble de lejos, *fuera de la ventana, se conserva como referencia*. ↑ ↓ eligen una
+candidata, y luego:
+
+- *En el Tablero* (Intro): la posición con la jugada y la línea del motor tras ella, en una partida propia, con el
+  Árbol al lado.
+- *Al repertorio, como variante* (R): al repertorio de la rama, si no al activo de su bando, si no al primero de su
+  bando (uno nuevo cuando no hay ninguno), donde sus líneas llegan a la posición por cualquier orden de jugadas, o si no
+  con las jugadas anteriores. Ctrl+Z la revierte.
+- *Profundizar esta candidata* (D): la jugada buscada sola, seis medias jugadas más a fondo, con su continuación, antes
+  que las posiciones que quedan; la tarjeta dice entonces *buscada más tiempo: +0.05 a profundidad 30* y la línea.
+
+Espacio pone en pausa y reanuda la búsqueda; *Eliminar…* la quita, y los análisis que hizo siguen guardados.
 
 ## La página Entrenamiento
 <!-- en: the-training-page 843dc935 -->

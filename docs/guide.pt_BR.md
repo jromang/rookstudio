@@ -377,7 +377,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts 78f27de0 -->
+<!-- en: keyboard-shortcuts e47f50f2 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -435,7 +435,16 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Espaço</kbd>, <kbd>Enter</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Esc</kbd> | A visita guiada | "Não sei", o próximo momento, por que não outro lance, parar |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | O Tabuleiro de estudo | O que F, A, X, G, N e Shift+N fazem no Tabuleiro dos engines (aqui, as letras digitam lances) |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>*</kbd> | A aba Árvore | Escolher um lance, jogá-lo, marcá-lo no repertório ativo |
-| <kbd>Enter</kbd> | A página Aberturas | Iniciar o treino do repertório mostrado |
+| <kbd>Alt</kbd>+<kbd>R</kbd> | O Tabuleiro de estudo | Pôr a partida num repertório, num painel acima das abas |
+| <kbd>-</kbd> <kbd>+</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | O painel *Para o repertório* | Um lance a menos ou a mais; adicioná-lo; desfazê-lo; fechar o painel |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd>, setas | A tela *Novo repertório…* | Criá-lo, ou adotar o repertório inicial escolhido; voltar à página; escolher um repertório inicial |
+| <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Um repertório na página Aberturas | A próxima aba, a anterior |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>I</kbd> | A árvore de um repertório | Escolher uma linha, recolher ou expandir o ramo dela, mostrá-la na página Tabuleiro, marcar o seu lance como importante |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A página Aberturas | Desfazer a última marca de um lance importante, senão o repertório que acabou de ser criado |
+| <kbd>Tab</kbd>, depois <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | *Treinar a partir daqui* | As teclas para o painel: o modo, as vezes, iniciar; as teclas de volta para a árvore |
+| <kbd>Enter</kbd> | A aba *Treino* de um repertório | Iniciar o treino do repertório mostrado |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Enter</kbd> | O catálogo de aberturas | Escolher uma família ou uma variante; abrir a família, voltar às famílias; mostrar a variante na página Tabuleiro |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | O catálogo de aberturas | Buscar um nome ou lances; retirar os lances adicionados ao repertório |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Uma sessão de treino | Uma dica, "Não sei", parar |
 | <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Uma sessão de treino | A próxima posição, ou de novo após uma resposta errada; desfazer um lance adicionado ao repertório |
 | <kbd>Enter</kbd> | A página Treino | Revisar tudo; ou iniciar os problemas depois de clicar numa das escolhas deles |
@@ -469,6 +478,9 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Um relatório de abertura | A próxima seção, a anterior |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Os lances de um relatório de abertura | Escolher um lance, jogá-lo na página Tabuleiro |
 | <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Um relatório de abertura | Voltar à posição; retirar os lances adicionados ao repertório |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | A tela *Novidades* | O tempo; iniciar a busca; voltar |
+| <kbd>Espaço</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Uma busca de novidades | Pausá-la ou retomá-la; escolher um candidato |
+| <kbd>Enter</kbd>, <kbd>R</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Uma busca de novidades | O candidato na página Tabuleiro, no repertório, buscado mais fundo; retirá-lo do repertório |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | A tela Exportar | Salvar o arquivo (um PDF: abri-lo para imprimir); voltar à página |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | A tela Exportar, um PDF | Abri-lo no leitor do sistema, para imprimir |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | A tela Exportar | O próximo formato, o anterior |
@@ -486,6 +498,9 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | A biblioteca da configuração | Selecionar todos os engines mostrados |
 | <kbd>Ctrl</kbd>+clique, <kbd>Shift</kbd>+clique | Listas | Selecionar vários |
 | <kbd>Delete</kbd> | A página Engines | Remover o engine selecionado (após uma confirmação) |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Backspace</kbd> | O editor de um livro | Escolher um lance, entrar nele; ao longo da linha; voltar |
+| <kbd>M</kbd>, <kbd>N</kbd>, <kbd>Delete</kbd>, um número e depois <kbd>Enter</kbd>, <kbd>+</kbd> | O editor de um livro | O lance escolhido como principal, nunca jogado, removido com o ramo dele; o peso dele; um lance a adicionar |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | O editor de um livro | Gravar o livro; desfazer a última alteração; voltar aos detalhes dele |
 | <kbd>Enter</kbd> | A ficha de um engine, com o bot do Lichess pronto | Deixar o bot online |
 | <kbd>Enter</kbd> | A ficha de um engine, com *No lichess.org, para a análise* aberto | Oferecê-lo ao Lichess (na primeira vez: autorizar no Lichess); *Retomar* o serviço parado |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Tornar uma conta um bot do Lichess, com o nome dela digitado | Torná-la um bot; cancelar |
@@ -933,13 +948,14 @@ A paleta de comandos tem *Oferecer … ao lichess.org…* na página Engines, *P
 *Retomar o serviço de … no lichess.org*.
 
 ## Livros
-<!-- en: books 2043b6fe -->
+<!-- en: books 7b74b24e -->
 
 **Adicionar…** registra um livro de aberturas (EPD, PGN ou Polyglot `.bin`) com um nome e uma descrição; para um
 livro PGN, o número de meios-lances mantidos e *Variantes como linhas próprias* (veja [Aberturas](#aberturas)), para
 um livro Polyglot, a profundidade até a qual as linhas dele são seguidas. A seção *Aberturas* da configuração passa então a oferecer os livros da biblioteca pelo nome, com o número
 de aberturas (qualquer outro arquivo ainda pode ser escolhido). *Remover* tira um livro da biblioteca e não mexe no
-arquivo.
+arquivo. Um livro Polyglot da biblioteca pode ser editado à mão, e pode aprender com as próprias partidas (veja
+[Editar um livro, e um livro que aprende](#editar-um-livro-e-um-livro-que-aprende)).
 
 ### Verificar um livro
 <!-- en: checking-a-book 8d3b230e -->
@@ -1027,10 +1043,77 @@ posições e aberturas o livro teria e a avaliação média delas; *Criar o livr
 número do lance, a avaliação para o lado que joga, a profundidade (`ce`, `acd`) e a abertura (`c0`), e o adiciona à
 biblioteca. *Ler de novo* lê a base outra vez, para as avaliações mais recentes.
 
-### Livros CTG
-<!-- en: ctg-books a908f007 -->
+### Editar um livro, e um livro que aprende
+<!-- en: editing-a-book-and-a-book-that-learns 85b7e316 -->
 
-**Adicionar…** também aceita um livro no formato CTG, os livros de aberturas do ChessBase e do Fritz: um `.ctg` com o
+Um livro Polyglot da biblioteca pode ser alterado à mão. *Editar…*, nos detalhes dele, abre **Livros › NOME › Editar**
+no lugar deles (também Ctrl+K *Editar o livro…*, para o livro escolhido na biblioteca, ou para o livro que a aba Árvore
+do Tabuleiro mostra, na posição dela; o botão direito no nome de um livro entre as fontes da aba Árvore também tem
+*Editar este livro…*).
+
+À esquerda, um tabuleiro mostra a posição e, abaixo dele, a linha que leva até lá: ← e → percorrem essa linha,
+Backspace volta, um clique num lance vai até ele. Um lance jogado no tabuleiro vai para a posição depois dele, e é
+adicionado ao livro quando o livro não o tem.
+
+*Os lances do livro aqui* lista os lances da posição, inclusive os que não pesam nada:
+
+- **Peso**: com que frequência um engine joga o lance frente aos outros (outros programas chamam isso de prioridade ou
+  valor do lance), de 0 a 65.535. Um clique nele, ou algarismos digitados enquanto o lance dele está escolhido, e
+  depois Enter, dão a ele um novo peso.
+- **Parcela**: a parcela do peso dele no da posição, que é a frequência com que um engine o sorteia.
+- **Partidas**: as partidas das suas bases com árvore de aberturas que o jogam, como a aba Árvore as conta.
+- **Principal** (M) dá ao lance o dobro do peso do seguinte, para que um engine o jogue mais. **Nunca** (N) o põe em
+  0: um engine não o joga mais, e ele fica no livro como referência.
+- **+ um lance**, sob a lista (a tecla + vai até lá), adiciona um lance digitado em SAN, com o menor peso dos outros
+  lances da posição.
+
+↑ e ↓ escolhem um lance, Enter entra nele, Delete remove o ramo dele, Esc volta aos detalhes do livro.
+
+Sob a lista:
+
+- *+ A linha do Tabuleiro* adiciona cada lance da partida do Tabuleiro que falta no livro, dos dois lados, cada um com
+  o menor peso dos outros lances da posição dele (1 quando ela não tem nenhum).
+- *Remover este ramo* remove o lance escolhido e toda posição alcançada só por meio dele. Uma posição a que outra
+  linha do livro chega fica.
+- *Podar…* abre uma tela: os lances com peso menor que um número, ou jogados em menos partidas das suas bases que um
+  número, saem junto com toda posição alcançada só por meio deles. Os lances postos em Nunca ficam: são mantidos de
+  propósito. *Contar o que remove* diz quantas entradas e posições sairiam antes que *Podar* o faça.
+- *Mesclar…* abre uma tela: as partidas de um arquivo PGN ou de uma das suas bases, até uma profundidade, os lances
+  jogados por partidas suficientes, pesados por número ou por pontos como *Construir um livro Polyglot…* os pesa; ou
+  outro livro Polyglot da biblioteca. Um lance encontrado nos dois livros pesa a soma dos seus dois pesos (no máximo
+  65.535); os outros vêm com o próprio peso. *Contar o que adiciona* diz quantos lances são adicionados e quantos
+  mudam de peso antes que *Mesclar* o faça.
+
+Nada é gravado na hora. Cada alteração espera na lista de alterações a gravar, sob os botões; Ctrl+Z (*Desfazer a
+última*) desfaz a última, uma poda ou uma mesclagem inteira. Ctrl+S (*Gravar o livro*) grava o livro com elas; o livro
+como era fica guardado ao lado, como `NAME.bin.1`, e *Voltar à versão anterior* o põe de volta no lugar (aquele que ele
+substituiu fica então guardado como `NAME.bin.1`, por sua vez). As alterações não gravadas esperam enquanto o
+RookStudio roda: sair do editor as mantém, e a biblioteca marca o livro com um lápis. Um livro usado por um torneio em
+andamento, como livro próprio de um participante ou como as aberturas dele, ou pela partida contra o engine da página
+Jogar, não é gravado enquanto eles jogam: Ctrl+S diz isso, e o livro é gravado assim que terminam.
+
+**Um livro que aprende.** Marcado (*Aprende com as próprias partidas*, nos detalhes do livro e ao lado do editor), um
+livro Polyglot aprende com as partidas que joga como livro próprio de um participante de torneio ou como as aberturas
+do engine na página Jogar; outros programas o chamam de livro de aprendizado. Depois de cada partida, cada lance que
+ele jogou perde 10 % do peso numa derrota e 2 % num empate, e ganha 5 % numa vitória; um lance nunca fica abaixo de 1,
+e um lance posto em Nunca fica em 0. Um peso pequeno mantém a fração, para que ele também aprenda. O que ele aprendeu
+fica guardado à parte do livro, no perfil (`book-learning/`), e é jogado no lugar dos pesos do próprio livro onde quer
+que o RookStudio o jogue: o arquivo do livro em si nunca é reescrito pelo aprendizado. O editor mostra o peso aprendido
+na coluna *Peso*, o do próprio livro na dica dela, e lista o que ele aprendeu lance a lance ("4.Nf3: 165 → 150, 3
+derrotas"), as maiores alterações primeiro. Um peso alterado à mão substitui o que foi aprendido desse lance.
+*Esquecer o que aprendeu* devolve ao livro os pesos dele; Ctrl+Z desfaz isso enquanto a página estiver aberta.
+
+Um torneio aprende com os livros que estavam marcados quando ele foi criado. Um livro deixado sem marca, o livro de um
+teste rápido e as aberturas de um torneio ficam como estão; um torneio jogado em outra máquina não ensina o livro. Nada
+sai da máquina.
+
+Os livros CTG continuam só para leitura: *Para engines: criar um livro Polyglot…*, nos detalhes deles, dá uma cópia
+Polyglot que pode ser editada.
+
+### Livros CTG
+<!-- en: ctg-books 38d39a96 -->
+
+**Adicionar…** também aceita um livro no formato CTG: um `.ctg` com o
 `.ctb` e o `.cto` ao lado, qualquer um dos três escolhido. Ele é apenas lido, nunca gravado. A página dele diz quantas
 posições e lances ele contém, e quantos lances o autor marcou em verde (para jogar) e em vermelho (para evitar). Para
 cada posição, o livro tem os seus lances, cada um com o símbolo (!, ?, !?, lance único…), a cor, a avaliação da posição
@@ -1629,7 +1712,7 @@ Uma partida aberta da lista de uma base guarda o lugar dela na lista: Ctrl+← e
 seguinte da lista, ou do filtro dela, no mesmo lance quando a partida passa pela posição mostrada.
 
 ### A aba Árvore
-<!-- en: the-tree-tab 184526b8 -->
+<!-- en: the-tree-tab 33be3133 -->
 
 A aba Árvore dá os lances jogados a partir da posição mostrada: as partidas de cada um, as parcelas de vitórias das
 brancas, empates e vitórias das pretas, a pontuação, o Elo médio, a performance do lado a jogar (pela tabela da FIDE)
@@ -1649,7 +1732,10 @@ partida sai da base, a aba diz em que lance, e se esse lance é uma **novidade**
 depois que uma partida é salva nela, com o progresso mostrado e *Cancelar*. As notas dos seus estudos de teoria
 acompanham os lances, seja qual for a fonte: uma coluna *Teoria*, e *O que seus estudos dizem* sob os lances (veja
 [Estudos de teoria](#estudos-de-teoria)). *Relatório sobre esta posição*, à direita das partidas, abre o relatório de
-abertura dela (veja [O relatório de abertura](#o-relatório-de-abertura)).
+abertura dela (veja [O relatório de abertura](#o-relatório-de-abertura)); o sino ao lado acompanha a posição (veja
+[Nas suas linhas e posições acompanhadas](#nas-suas-linhas-e-posições-acompanhadas)). A abertura da posição, pelos
+nomes do Lichess, aparece acima dos lances seja qual for a fonte, e sob o tabuleiro; um clique a mostra no catálogo
+(veja [O catálogo de aberturas](#o-catálogo-de-aberturas)).
 
 ### Partidas de referência
 <!-- en: reference-games c45f1d18 -->
@@ -1700,13 +1786,14 @@ anteriores. O resumo diz o mesmo da posição. Isso custa um pedido por lance, e
 explorador dos mestres não tem meses.
 
 ### O relatório de abertura
-<!-- en: the-opening-report 4d6f6a24 -->
+<!-- en: the-opening-report afcea637 -->
 
 O **relatório de abertura** de uma posição reúne o que as suas bases sabem dela. Ele abre a partir de *Relatório sobre
-esta posição* da aba Árvore, de uma linha da página Aberturas (o botão direito numa lacuna: *Relatório de abertura*) e
-de Ctrl+K, *Relatório de abertura*; ele aparece no lugar da página Tabuleiro, e Esc volta à posição. Ele é refeito a
-cada vez que abre, em segundo plano com baixa prioridade, seção por seção com o progresso e *Cancelar*: uma fração de
-segundo para a maioria das posições, cerca de um segundo para uma de milhões de partidas.
+esta posição* da aba Árvore, de uma linha da página Aberturas (o botão direito numa lacuna: *Relatório de abertura*),
+do catálogo (*O relatório de abertura dela*) e de Ctrl+K, *Relatório de abertura*; ele aparece no lugar da página
+Tabuleiro, e Esc volta à posição. Ele é refeito a cada vez que abre, em segundo plano com baixa prioridade, seção por
+seção com o progresso e *Cancelar*: uma fração de segundo para a maioria das posições, cerca de um segundo para uma de
+milhões de partidas.
 
 No alto: a posição, a abertura dela (as aberturas nomeadas do Lichess) e os lances que levam até lá; depois as fontes,
 as da aba Árvore: as suas bases cuja árvore de aberturas está construída (as que *Minhas bases* soma), com as partidas
@@ -1715,7 +1802,7 @@ os mostra, ou com um clique (eles pedem a posição ao explorador do Lichess, co
 conta vinculada); e de onde vêm as avaliações. *Para o repertório* adiciona a primeira linha principal ao repertório
 ativo (Ctrl+Z a retira); *Imprimir…* faz do relatório um PDF, com o resumo marcado como do assistente, e *Página HTML*
 uma página própria cujas linhas principais se reproduzem num tabuleiro (veja [Exportar e
-imprimir](#exportar-e-imprimir)). Seguem-se cinco seções (Ctrl+Page Down e Ctrl+Page Up passam de uma à outra):
+imprimir](#exportar-e-imprimir)). Seguem-se seis seções (Ctrl+Page Down e Ctrl+Page Up passam de uma à outra):
 
 - **Linhas**: os lances jogados a partir da posição com os números da aba Árvore (partidas, vitórias das Brancas,
   empates e vitórias das Pretas, pontuação, Elo médio, performance, último ano) e uma avaliação: a do Lichess, guardada
@@ -1739,6 +1826,8 @@ imprimir](#exportar-e-imprimir)). Seguem-se cinco seções (Ctrl+Page Down e Ctr
   partida que deixou as suas bases ali (os seus nomes são os de *Preferências › Seus nomes*). O primeiro ano de um
   lance vem das árvores, que contêm todas as partidas que chegam à posição dele nos seus primeiros 60 meios-lances; a
   sua partida é confirmada por uma busca da posição, como a aba Árvore confirma uma novidade;
+- **Caráter**: que tipo de partidas a posição dá, em números das partidas dela (veja [O caráter de uma
+  abertura](#o-caráter-de-uma-abertura));
 - **Resumo**: o resumo do relatório pelo assistente, escrito pelo modelo dele só a partir dos números e dos fatos do
   relatório (veja [O resumo do relatório](#o-resumo-do-relatório)).
 
@@ -1751,6 +1840,40 @@ Sem engine nem avaliações do Lichess guardadas offline, as avaliações ficam 
 sozinho no fim dela; na posição de uma partida por correspondência, as linhas e os números das suas bases ficam (o
 Lichess permite um livro e uma base de dados), e as avaliações, o explorador do Lichess e o resumo esperam. Nada sai da
 máquina além do que a aba Árvore envia: as fontes do Lichess marcadas.
+
+### O caráter de uma abertura
+<!-- en: an-openings-character cb3e97a6 -->
+
+A aba **Caráter** do relatório de abertura diz a que tipo de partidas a posição leva, em números das partidas dela,
+nunca como conselho. Ela conta as partidas em que os planos e as estruturas são contados (todas, ou uma amostra
+uniforme de 20.000), a partir de 50 partidas. Os lances são numerados a partir do início de cada partida; para uma
+posição depois do lance 15, os números são lidos dez lances depois dela, e outra vez dez lances mais tarde, e os
+títulos dizem quais lances.
+
+- **Partidas decisivas**: as partidas vencidas por um dos lados, entre as que têm resultado, com as vitórias das
+  brancas, os empates e as vitórias das pretas;
+- **Damas fora até o lance 20**: as partidas em que as duas damas saíram do tabuleiro até o lance 20, seja como for;
+- **Duração**: a duração média das partidas em lances (o último lance das brancas sozinho conta como um), e a duração
+  que metade delas não ultrapassa;
+- **Chegam ao lance 20 · lance 30**: as partidas que ainda continuam nesses lances;
+- **Rupturas de peões**: nos quinze lances depois da posição, os lances de peão que capturam um peão ou vêm atacar um
+  (uma alavanca: *…c5* contra d4, *cxd4*), cada um com a parcela das partidas que o jogam, como uma barra; os oito
+  mais jogados, em pelo menos um centésimo das partidas;
+- **Trocas nos primeiros 20 lances**: uma peça capturada por uma peça do mesmo tipo (um bispo por um bispo…), contada
+  em cada partida e dividida pelas partidas;
+- **Colunas abertas no lance 20**: as colunas sem peão de nenhum dos lados, com a parcela das partidas que chegam lá;
+- **As ordens de lances que chegam a ela**: os lances a partir do início habitual pelos quais as partidas chegam à
+  posição, inclusive com outro primeiro lance, com as partidas e a parcela delas; as partidas de outras ordens, ou a
+  partir de uma posição montada, são contadas abaixo delas;
+- **Onde as peças estão no lance 20**: para os cavalos das brancas, os bispos das brancas, os cavalos das pretas ou os
+  bispos das pretas, um tabuleiro cujas casas são mais escuras onde uma peça assim está em mais partidas, a parcela de
+  uma casa sob o cursor, e as seis casas em que ela mais está;
+- **Quando cada peça se move pela primeira vez**: o lance médio em que cada peça se move pela primeira vez, pela casa
+  em que começa, nas partidas em que ela se move (o roque move o rei e a torre dele);
+- **O que resta no lance 30**: os cavalos, bispos, torres e damas de cada lado, em média, nas partidas que chegam lá.
+
+Um clique numa ruptura de peões ou numa ordem de lances mostra essas partidas na lista da base delas, como faz um
+plano. Os números são impressos com o relatório, e na página HTML dele, depois dos planos e das estruturas.
 
 ### O resumo do relatório
 <!-- en: the-reports-summary a859f9a6 -->
@@ -2738,34 +2861,161 @@ compactada; a lista, a árvore e as buscas funcionam. Quando o disco não tem es
 segmento por segmento* só precisa do espaço de um segmento, mas não pode ser desfeito.
 
 ## A página Aberturas
-<!-- en: the-openings-page 296260e5 -->
+<!-- en: the-openings-page 2a41e6b8 -->
 
 Seus repertórios: cada um é um arquivo PGN do perfil (uma partida e suas variantes, para as brancas ou para as
 pretas), que a página Tabuleiro abre e edita como uma partida (*Abrir o arquivo dele no tabuleiro*), e que *Imprimir…*
 imprime (veja [Exportar e imprimir](#exportar-e-imprimir)). Um deles está ativo: a estrela da aba Árvore adiciona a
 ele o lance mostrado, ou o retira, seja qual for o lado a jogar; a primeira estrela cria um repertório quando não há
-nenhum. *Novo repertório* cria um pelo nome e pelo lado.
+nenhum. *Novo repertório…* cria um de quatro maneiras (veja [Um novo repertório](#um-novo-repertório)).
 
-A **cobertura** do repertório ativo é medida nas suas bases cuja árvore de aberturas está construída (*Medida em*: um
-botão para cada uma, um clique a retira ou a traz de volta), em segundo plano: a parcela das partidas ao longo do
-repertório que encontram resposta até o fim das linhas dele, ou até o lance 10 ou 15. As **lacunas** dele vêm em
-seguida, as mais frequentes primeiro: um lance do adversário jogado com frequência suficiente sem resposta sua, ou uma
-linha que termina num lance do adversário. Um clique mostra a posição, com a árvore ao lado; o botão direito também
+A **cobertura** do repertório ativo, na aba *Cobertura* dele, é medida nas suas bases cuja árvore de aberturas está
+construída (*Medida em*: um botão para cada uma, um clique a retira ou a traz de volta), em segundo plano: a parcela
+das partidas ao longo do repertório que encontram resposta até o fim das linhas dele, ou até o lance 10 ou 15. As
+**lacunas** dele vêm em seguida, as mais frequentes primeiro: um lance do adversário jogado com frequência suficiente
+sem resposta sua, ou uma linha que termina num lance do adversário. Um clique mostra a posição, com a árvore ao lado; o botão direito também
 oferece o relatório de abertura dela (veja [O relatório de abertura](#o-relatório-de-abertura)).
 
+### Um novo repertório
+<!-- en: a-new-repertoire 631f2fe0 -->
+
+*Novo repertório…*, no alto à direita da página Aberturas (Ctrl+K: *Novo repertório…*), abre uma tela no lugar da
+página, com quatro maneiras de criar um: *Proposto a partir das suas bases*, *Lido das suas partidas*, *Um repertório
+inicial* e *Vazio, como antes*. Esc volta à página. *Criar* (Enter) cria o repertório com o nome mostrado, que você
+pode alterar: ele passa a ser o ativo, e a página o mostra na hora na aba *Cobertura* dele, com a cobertura e as
+lacunas. *Desfazer*, sob o título da página, ou Ctrl+Z, o remove e apaga o arquivo dele. O Ctrl+K também tem *Novo
+repertório: proposto a partir das minhas bases*, *… lido das minhas partidas* e *… um inicial*.
+
+**Proposto a partir das suas bases.** Escolha o lado; os primeiros lances dele (a escolha do estilo, ou 1.e4, 1.d4,
+1.c4, 1.Nf3; com as pretas, contra tudo ou contra um primeiro lance); o estilo; *Até o lance*, o seu último lance (8 no
+início); e *Pelo menos … partidas por lance* (200 no início). O RookStudio segue as árvores de aberturas das bases em
+*Medida em*, os mesmos botões da cobertura. Onde o seu adversário joga, toda resposta jogada em 5 % das partidas ou
+mais recebe uma resposta; onde você joga, um lance é escolhido entre os jogados em partidas suficientes, pela regra do
+estilo:
+
+- *Sólida*: da metade desses lances cujas partidas são as menos decisivas (as menos vencidas por um dos lados), o de
+  melhor pontuação;
+- *Aguda*: da metade cujas partidas são as mais decisivas, o de melhor pontuação;
+- *Linhas principais*: o mais jogado, a menos que pontue 4 pontos ou mais abaixo do melhor deles: então o seguinte
+  mais jogado que não fique tão abaixo;
+- *Linhas secundárias*: o de melhor pontuação entre os jogados em 2 a 20 % das partidas da posição; sem nenhum, a
+  regra das linhas principais.
+
+Uma pontuação é a do seu lado: uma vitória conta 1, um empate ½. Onde nenhum dos seus lances é jogado em partidas
+suficientes, o mais jogado, quando tem 10 partidas ou mais, termina a linha: assim toda linha termina num lance seu, a
+cobertura no fim das linhas é alta, e *Lance 10* ou *Lance 15* mostra o que fica além. Uma resposta depois da qual
+nenhum dos seus lances tem nem 10 partidas é uma lacuna: a linha termina nela, e a página a lista com as outras
+lacunas. Uma posição a que outra ordem de lances chega é respondida uma vez. A pré-visualização dá os seus lances
+linha a linha, cada um com as partidas, a pontuação e o porquê da escolha (*o mais jogado; Nc3 pontua 52 %*, ou *o
+mais jogado, em 37 partidas (menos de 200): a linha termina aqui*); acima dela, as posições, as linhas que terminam
+num lance de menos partidas, e as lacunas, que ficam em laranja. Um clique numa linha mostra a linha dela no
+Tabuleiro, com a árvore ao lado. *Mestres (Lichess)* adiciona as partidas de mestres do explorador do Lichess quando a
+sua conta do Lichess está vinculada: um pedido para cada posição, com o FEN dela e o seu token, nada das suas bases. As
+respostas ficam guardadas durante a sessão; quando o Lichess pede uma pausa, o resto da proposta segue sem elas.
+
+**Lido das suas partidas.** Um botão para cada base que tem partidas jogadas por você com os seus nomes (Preferências
+› Seus nomes), com quantas; as partidas em que os dois jogadores são você ficam de fora, e nenhuma árvore de aberturas
+é necessária. Escolha o lado, *Até o lance* e *Pelo menos … das suas partidas numa posição* (5 no início). Em cada
+posição, o seu lance mais jogado; outro que você joga em um quarto das suas partidas ali é mantido como variante; os
+lances dos seus adversários encontrados em 5 % das suas partidas ali são seguidos. Nada é inventado: uma posição a que
+as suas partidas não chegam com frequência suficiente continua uma lacuna. A pré-visualização dá os lances que você
+jogou, quantas vezes e a sua pontuação; as posições em que você hesita (nenhum lance com três quartos das suas
+partidas) ficam em laranja, *a decidir*.
+
+**Um repertório inicial.** Seis repertórios escritos para o RookStudio a partir das aberturas nomeadas do Lichess e
+guardados no programa: brancas e pretas, para um iniciante (até o lance 6 ou 7), um jogador de clube (até o lance 10) e
+um jogador de torneio (até o lance 14). Cada cartão diz o que ele joga e o tamanho dele; as setas escolhem um.
+*Adotar* (Enter, ou um duplo clique) faz uma cópia sua, que você edita como qualquer repertório. Os lances deles
+trazem os nomes das aberturas como comentários, que o treino mostra depois de uma resposta certa.
+
+**Vazio, como antes.** Um nome e um lado; os lances vêm da estrela da aba Árvore, do relatório de abertura e do
+catálogo (*Para o repertório*).
+
+### A árvore do repertório e os lances importantes
+<!-- en: the-repertoires-tree-and-important-moves 6a946da2 -->
+
+O repertório escolhido tem quatro abas: *Árvore*, *Cobertura* (a cobertura e as lacunas dele, acima), *Treino* (o
+cartão *Treino*, veja [Treinar um repertório](#treinar-um-repertório)) e *Nas suas linhas* (veja [Nas suas linhas e
+posições acompanhadas](#nas-suas-linhas-e-posições-acompanhadas)). Ctrl+Page Down e Ctrl+Page Up passam de uma à
+outra.
+
+A aba **Árvore** mostra as linhas do repertório como linhas de uma tabela, *Linha · o seu lance por último*. Uma linha
+vai de uma posição em que o seu adversário tem várias respostas preparadas, ao longo dos lances que se seguem
+sozinhos, e termina no seu lance: "4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7". As linhas dessas respostas ficam abaixo dela,
+recuadas. Onde você mesmo tem dois lances preparados, cada um tem a sua linha, com os mesmos lances antes dele. Uma
+linha que chega a uma posição que a árvore mostra em outro lugar, por outra ordem de lances, diz onde o ramo dela
+continua (*→ como 3.exd5 exd5 4.Nf3*); uma linha que termina num lance do seu adversário fica em laranja (*nenhum
+lance seu*). *Posições* conta as suas posições no ramo, cada uma uma vez; *Treino* diz o que ele tem pendente hoje (*2
+para revisar*), nunca treinado (*3 novos*), ou *atualizado*.
+
+- **↑ ↓**: escolher uma linha; **← →** recolher e expandir o ramo dela.
+- **Enter**, ou um duplo clique: a linha na página Tabuleiro, com a árvore ao lado.
+- **I**, ou a estrela da linha: o seu lance marcado como importante, ou não mais. Ctrl+Z desfaz a marca.
+
+Um **lance importante** volta mais vezes no treino: a posição dele é agendada para 95 % de chance de lembrá-lo em vez
+de 90 %, e um erro nele faz com que seja perguntado de novo no mesmo dia, duas horas depois de você acertá-lo de novo
+na sessão. A marca é gravada no PGN do repertório como um comando do comentário do lance, `[%imp]`, que outros
+programas ignoram e o RookStudio lê de volta. A estrela de uma linha marca o último lance seu nela; um lance anterior
+marcado como importante tem um ★ depois dele. Na página Tabuleiro, Ctrl+K *Marcar meu lance como importante* marca o
+lance que leva à posição mostrada quando ele é seu no repertório ativo (*Meu lance não é mais importante* tira a
+marca).
+
+**Treinar a partir daqui**, ao lado da árvore (abaixo dela numa janela estreita, e na aba *Treino*), treina a partir da
+linha escolhida:
+
+- *Esta variante, 5 vezes*: os seus lances ao longo da variante que passa pela linha, a primeira escolha do seu
+  repertório onde o seu adversário tem várias respostas, cinco vezes seguidas (*Vezes* muda isso);
+- *O ramo inteiro, uma vez*: cada uma das suas posições no ramo, uma vez;
+- *Os lances importantes primeiro*: o mesmo, os marcados com estrela primeiro.
+
+*Começar · Enter · 25 perguntas* o inicia na página Tabuleiro como uma sessão do treino do repertório: o seu lance é
+perguntado, os lances do seu adversário são jogados seguindo a árvore, Alt+H uma dica, Espaço "Não sei". As respostas
+contam na repetição espaçada como as outras. Tab dá as teclas ao painel (↑ ↓ o modo, ← → as vezes, Enter inicia), Esc
+as devolve à árvore; uma moldura azul mostra qual parte as tem.
+
+Na página Tabuleiro, Ctrl+K *Treinar a linha a partir daqui* numa posição de um dos seus repertórios abre a árvore dele
+ali, com *Esta variante, 5 vezes* pronta: Enter a inicia (*Treinar o ramo inteiro a partir daqui* e *Treinar primeiro
+os lances importantes, a partir daqui* escolhem as outras maneiras). Depois que a estrela da aba Árvore adiciona um
+lance, *Treinar a partir daqui*, ao lado do *Desfazer* dela, faz o mesmo.
+
+### Uma partida no repertório
+<!-- en: a-game-into-the-repertoire c3151ba8 -->
+
+**Alt+R** na página Tabuleiro põe a partida mostrada num repertório, num painel acima das abas. *Repertório* indica o
+repertório em que ela entra: o ativo, ou o seu primeiro do lado que você jogou na partida (Preferências › *Seus nomes*),
+ou *Um novo repertório para as brancas* ou *para as pretas*. *até* é o último lance dela: no início o lance em que a
+partida sai da teoria das suas bases, o primeiro lance jogado em menos de 10 partidas das árvores de aberturas delas
+(aquelas em que a cobertura é *Medida em*); sem árvore, o lance 10. **−** e **+**, os botões ou as teclas, tiram um
+lance ou adicionam um.
+
+A *Pré-visualização* diz o que ela adiciona antes que qualquer coisa mude: "6…cxd4 7.cxd4 Nh6 8.Nc3: mais 4 posições,
+os seus lances 6…cxd4 e 7…Nh6, 2 respostas preparadas". Os lances do lado do repertório viram seus; os do seu
+adversário, respostas que você prepara, ao lado das que você já tem. Onde o seu repertório já tem outro lance seu, o
+seu fica: o lance da partida e os seguintes não são aproveitados, e a pré-visualização diz isso em laranja ("Em
+7…Nge7, você joga 7…Nh6"). Uma linha que termina num lance do seu adversário é uma lacuna, e a pré-visualização também
+diz isso.
+
+*Adicionar · Enter* a adiciona ao PGN do repertório, cada lance onde as suas linhas chegam à posição dele, seja qual
+for a ordem de lances. **Ctrl+Z**, ou *Desfazer*, a desfaz enquanto o painel está aberto (um repertório criado para
+ela é removido); **Esc** fecha o painel. O botão direito num lance da notação, *Para o repertório até aqui*, o abre até
+esse lance; o Ctrl+K *Adicionar a partida ao repertório* também. Só uma partida a partir do início padrão entra num
+repertório.
+
 ### Treinar um repertório
-<!-- en: training-a-repertoire 6b0acafe -->
+<!-- en: training-a-repertoire f4b1cac5 -->
 
 Cada posição de um repertório em que é a sua vez, e em que o repertório tem o seu lance, é uma posição a treinar. O
 RookStudio as pergunta de novo e de novo, com intervalos maiores a cada vez que você as sabe, com o FSRS, a repetição
 espaçada que o Anki usa: uma posição respondida certo volta em alguns dias, depois em semanas; uma que você erra volta
-mais tarde na sessão, depois no dia seguinte.
+mais tarde na sessão, depois no dia seguinte (um lance importante, no mesmo dia).
 
-O cartão **Treino** da página Aberturas conta as posições para hoje, as novas de hoje e as que você sabe, para mais
-tarde. *Começar · N posições* (Enter) pergunta as posições pendentes, depois as novas de hoje; *Só as novas* pergunta
-apenas as novas. As posições novas vêm na ordem em que suas bases mais as encontram, as mais jogadas primeiro, no
-máximo 20 por dia (o botão ao lado, *20 por dia*, muda isso). Abaixo delas: o que volta amanhã, em até três dias e em
-até uma semana.
+O cartão **Treino**, na aba *Treino* de um repertório na página Aberturas, conta as posições para hoje, as novas de
+hoje e as que você sabe, para mais tarde. *Começar · N posições* (Enter) pergunta as posições pendentes, depois as
+novas de hoje; *Só as novas* pergunta apenas as novas. As posições novas vêm na ordem em que suas bases mais as
+encontram, as mais jogadas primeiro, no máximo 20 por dia (o botão ao lado, *20 por dia*, muda isso). Abaixo delas: o
+que volta amanhã, em até três dias e em até uma semana. *Treinar a partir daqui*, sob o cartão, treina uma variante ou
+um ramo da árvore do repertório (veja [A árvore do repertório e os lances
+importantes](#a-árvore-do-repertório-e-os-lances-importantes)).
 
 Uma sessão ocupa a página Tabuleiro, cuja coluna passa a ser a do treino; a partida que estava no tabuleiro espera entre
 as partidas recentes e volta depois. O RookStudio joga os lances do seu adversário seguindo o repertório até cada
@@ -2792,6 +3042,36 @@ linha por resposta): o PGN dele não muda. Um lance alterado no repertório torn
 máquina. As posições pendentes contam na revisão do dia com os outros tipos (veja [A revisão do
 dia](#a-revisão-do-dia)); o Ctrl+K *Treinar o repertório* também. Enquanto uma das suas partidas é jogada ao vivo no Lichess, o treino espera; as posições
 na linha de uma das suas partidas por correspondência ficam de fora até ela terminar.
+
+### Nas suas linhas e posições acompanhadas
+<!-- en: in-your-lines-and-followed-positions e76e07aa -->
+
+A aba *Nas suas linhas* de um repertório, ao lado de *Árvore*, *Cobertura* e *Treino*, lista as partidas chegadas
+desde a sua última visita que passaram pelas suas linhas, isto é, que jogaram ali um dos seus lances: uma base
+importada, as suas partidas do Lichess, uma rodada guardada em *Transmissões*. O rótulo dela as conta. Elas são
+agrupadas pela linha da árvore em que deixam as suas linhas, com *Partidas* e *Onde elas a deixam*:
+
+- *uma lacuna*, em laranja: um lance do seu adversário para o qual você não tem resposta, ou depois do qual a sua
+  linha termina sem o seu lance;
+- *preparado*: o lance do seu adversário estava nas suas linhas, e o jogador da partida do seu lado seguiu então outro
+  caminho;
+- *nas suas linhas até o fim*: as partidas seguiram a linha até o fim dela; *até o último lance*: elas terminaram nela.
+
+Os botões escolhem a fonte: *Todas*, cada base com partidas novas, e *Ao vivo*, as partidas das rodadas de transmissão
+que você acompanha, à medida que são jogadas. Um clique numa linha abre as partidas dela na lista da base delas; um
+clique em *Onde elas a deixam* mostra a posição no Tabuleiro, com a Árvore. As partidas são medidas em segundo plano
+depois de cada importação, sem nenhuma rede; *Cancelar* para uma medição longa. Uma visita de dois segundos ou mais
+marca as partidas como vistas; *Mostrar de novo as últimas* mostra as chegadas desde a visita anterior. Uma base que
+nenhuma visita viu conta como nova quando foi importada nas duas últimas semanas.
+
+**Posições acompanhadas.** O sino da aba Árvore da página Tabuleiro, ou Ctrl+K *Acompanhar esta posição*, acompanha a
+posição mostrada; o botão direito dele, ou *Todas as posições de …* na aba, acompanha um repertório inteiro. Quando
+uma partida de uma rodada de transmissão que você acompanha chega a uma posição acompanhada, ou deixa as linhas de um
+repertório que você acompanha, um aviso no canto da janela diz isso ("Lindqvist – Rossi acaba de jogar 6.Be2, uma
+posição que você acompanha (Rodada 4)"): *Ver* abre a partida no Tabuleiro nesse lance, acompanhada ao vivo; com
+*Mais tarde*, o mosaico da transmissão mantém a partida marcada com um sino. Só os lances das rodadas que você
+acompanha são lidos: nada mais é pedido ao Lichess. Durante uma das suas partidas ao vivo no Lichess, os avisos esperam
+o fim dela, e nenhum é dado sobre a posição de uma das suas partidas em andamento (jogo limpo).
 
 ### Estudos de teoria
 <!-- en: theory-studies 8ba97ca4 -->
@@ -2826,14 +3106,56 @@ de um lance mostra o lance como a seta da árvore; sobre uma nota sobre a posiç
 Na aba **Notação**, *Teoria · 3* acima dos lances diz quantas notas a posição tem, e leva à aba Árvore (Alt+3).
 Enquanto uma das suas partidas é jogada ao vivo no Lichess, as notas ficam ocultas junto com a árvore.
 
+### O catálogo de aberturas
+<!-- en: the-openings-catalogue 72f9fd45 -->
+
+A parte **Catálogo** da página Aberturas (ao lado de *Repertórios* e *Teoria*, na linha do título dela; Ctrl+K *O
+catálogo de aberturas*) lista as 3.865 aberturas que o Lichess nomeia (a tabela dele, CC0), por família, com os nomes
+em inglês como os cabeçalhos das partidas os escrevem.
+
+À esquerda, as famílias, primeiro as que têm mais variantes nomeadas, cada uma com o número de variantes. Os botões
+*Todas*, *A* … *E* mantêm as famílias com uma linha dessa letra ECO. A busca acima delas (Ctrl+F) aceita palavras de
+um nome (*french milner*, sem acentos e apóstrofos se quiser), lances a partir do início (*e4 e6 d4 d5*, numerados ou
+não), lances onde o número deles os coloca (*3…c5 4.Nf3*), um código ECO ou o início dele (*C02*, *B9*), ou vários
+desses (*Sicilian Bb5*: as linhas da Siciliana que jogam Bb5). As famílias listam então as que ela encontra, as que
+têm mais primeiro, cada uma com quantas; Enter ou ↓ vai para as variantes encontradas, Esc a limpa.
+
+No meio, as variantes da família escolhida em árvore: cada uma sob a variante de onde vêm os seus lances (o
+Milner-Barry Gambit sob o Paulsen Attack, sob a Advance Variation), na ordem dos códigos ECO, depois dos lances. Uma
+linha dá o código ECO, o nome dela sob o do pai, os lances depois dos do pai, e as **partidas** dela: as das suas bases
+cuja árvore de aberturas está construída (as que *Minhas bases* soma na aba Árvore) que chegam à posição, por qualquer
+ordem de lances, contadas em segundo plano. Sem uma base assim a coluna não é mostrada, e a parte diz isso, com o que
+constrói uma. A tabela dá a algumas posições o nome da variante em que estão (a Advance Variation em 3.e5, 3…c5, 4.c3
+e 4…Nc6): elas são uma variante, uma linha. Durante uma busca, as variantes encontradas aparecem com aquelas sob as
+quais estão, em cinza.
+
+À direita, a variante escolhida: o nome, os lances e a posição dela, e
+
+- *No Tabuleiro* (Enter, ou um duplo clique na linha dela): a posição e os lances dela na notação, com a aba Árvore
+  aberta nela; *Voltar* retorna ao catálogo;
+- *As partidas dela (…) na lista*: as partidas das suas bases que chegam a ela, na lista da página Bases (a base
+  escolhida quando várias têm algumas);
+- *O relatório de abertura dela* (veja [O relatório de abertura](#o-relatório-de-abertura));
+- *Para o repertório*: os lances dela adicionados ao repertório ativo, ou, sem ele, a um novo do lado que joga o último
+  lance dela; Ctrl+Z os retira.
+
+As teclas: ↑ ↓ escolhem uma família, → (ou Enter) a abre; ↑ ↓ escolhem então uma variante, ← volta às famílias, Enter
+mostra a variante no Tabuleiro. No Ctrl+K, *Abertura: …* encontra toda abertura nomeada pelas palavras dela, os nomes
+mais curtos primeiro (*Milner*, depois Enter: o gambito da Francesa no Tabuleiro).
+
+O nome da abertura da página Tabuleiro aparece sob o tabuleiro, à direita, e na aba Árvore acima dos lances, seja qual
+for a fonte da árvore: a última posição dos lances da partida que a tabela nomeia (uma transposição também encontra o
+nome dela). Um clique a mostra no catálogo.
+
 ## Projetos de análise
-<!-- en: analysis-projects 6f727597 -->
+<!-- en: analysis-projects 38f83982 -->
 
 Um projeto de análise deixa uma ou mais posições com seus motores por horas ou dias. Eles fazem crescer uma árvore de
 análise de lances candidatos e respostas, aprofundam as linhas que importam e guardam tudo o que encontram; você
 percorre a árvore e a conduz enquanto ela cresce. A página **Projetos de análise** está na visão pronta *Análise*
 (Ctrl+3 quando você a adiciona: o Início a oferece uma vez, *Agora não* mantém suas visões como estão), em *Tudo* e em
-Ctrl+K *Projetos de análise*.
+Ctrl+K *Projetos de análise*. Uma fila de partidas e uma busca de novidades são mais dois tipos (veja [Uma fila de
+partidas](#uma-fila-de-partidas) e [Novidades ao longo de uma linha](#novidades-ao-longo-de-uma-linha)).
 
 - **Um novo projeto**: *Novo projeto…*, ou Ctrl+K *Analisar esta posição a fundo* a partir do Tabuleiro, abre a folha
   dele na página. Ele parte da posição que o Tabuleiro mostra, ou de posições coladas ou lidas de um arquivo (EPD ou
@@ -2882,7 +3204,7 @@ A página mostra os projetos à esquerda, a árvore do escolhido no meio e a fil
 
 Toda busca profunda o bastante é guardada, inclusive a do Tabuleiro (20 meios-lances ou mais): a aba Análise diz *Já
 analisada* quando uma posição volta por qualquer ordem de lances, com *Inserir a linha*, e a aba Árvore ganha uma coluna
-*Suas* com quanto vale cada lance nas suas análises guardadas. Elas ficam na pasta `kept-analyses` do perfil.
+*Os seus* com quanto vale cada lance nas suas análises guardadas. Elas ficam na pasta `kept-analyses` do perfil.
 
 Jogo limpo: um projeto cuja árvore chega à posição de uma de suas partidas em andamento no Lichess espera essa partida
 terminar, com a árvore oculta enquanto isso; enquanto você joga uma partida ao vivo, todos os projetos esperam e nenhum
@@ -2908,6 +3230,53 @@ Tabuleiro roda, dá primeiro os núcleos a um torneio, e para durante uma partid
 Quando marcada, *Nas partidas da base* grava as avaliações ([%eval]) e a anotação, com as configurações de *Anotar a
 partida*, nas partidas da base delas à medida que ficam prontas, com uma versão da base guardada antes da primeira
 (Bases › Versões a devolve). *Pré-visualização* abre a primeira partida feita, anotada, no Tabuleiro sem gravar nada.
+
+### Novidades ao longo de uma linha
+<!-- en: novelties-along-a-line 7332ef18 -->
+
+Uma novidade é um bom lance que as suas bases raramente ou nunca viram; outros programas a chamam de TN, uma novidade
+teórica. Procurá-las é mais um tipo de projeto de análise. Ctrl+K *Procurar novidades ao longo desta linha* pega a
+linha do Tabuleiro até a posição que ele mostra; na página Aberturas, o botão direito numa linha da árvore de um
+repertório (*Procurar novidades neste ramo*, também no Ctrl+K) pega cada uma das suas posições no ramo dela; a página
+Projetos de análise também tem *Procurar novidades…*. Uma tela abre na página:
+
+- *A linha*, ou *O ramo*: as posições em que o seu lado joga ao longo dela, a partir do lance 4 no início (todo bom
+  lance antes dele já foi jogado; − e + mudam o primeiro), e *Seu lado* para uma linha do Tabuleiro.
+- *Um bom lance*: a até 0.30 do melhor. Um engine da sua biblioteca busca juntos os seis melhores lances de cada
+  posição (MultiPV 6).
+- *Raro*: jogado em no máximo 5 partidas nas suas bases com árvore de aberturas. Marcado, *E o explorador do Lichess*
+  também conta as partidas dos jogadores do Lichess com 2000 ou mais: ele precisa da sua conta vinculada, cada posição
+  é pedida uma vez e a resposta fica guardada no disco.
+- *O tempo*: *profundidade 24 · ~1 min por posição*, ou *uma noite, o ramo*: oito horas divididas entre as posições,
+  de um minuto a meia hora cada. No fim da noite a busca entra em pausa; *Retomar* continua.
+
+← → escolhem o tempo, Enter inicia, Esc volta. Sem engine, a tela diz isso e *Engines populares…* abre a lista da
+página Engines; a tela fica aberta enquanto isso.
+
+A busca roda em segundo plano, nos núcleos que os projetos de análise têm (uma busca em andamento conta como mais um
+projeto); a página Início a mostra em *Em andamento* com o progresso e *Pausar*. Cada posição buscada é guardada na
+hora, no perfil, para que uma busca continue de onde estava depois de reiniciar, e nas suas análises guardadas: a aba
+Árvore do Tabuleiro mostra quanto vale cada lance na coluna *Os seus*. Nada é buscado enquanto você joga uma partida ao
+vivo, nem enquanto uma das suas partidas em andamento está numa das posições dela. Nada sai da máquina, a não ser que
+*E o explorador do Lichess* esteja marcado.
+
+Cada posição vira um cartão quando a busca dela termina: *Depois de 3…c5, lance 4 das brancas*, e o lance das partidas
+com o valor e as partidas dele (*o lance das partidas: 4.c3, +0.27, 466 partidas*). Quando duas posições ficariam com o
+mesmo título, os títulos dão os últimos lances delas até que se distingam (*Depois de 6.Bd3 cxd4 7.cxd4*), e a dica de
+um título dá a linha inteira. Abaixo dele, os candidatos: o valor deles (do ponto de vista das brancas, seja quem for
+que jogue), as partidas deles (*nunca jogado*, ou quantas) e a distância até o melhor (*a 0.22 do melhor*). Um lance
+raro até duas vezes mais longe também é listado, *fora da janela, mantido como referência*. ↑ ↓ escolhem um
+candidato, e depois:
+
+- *No Tabuleiro* (Enter): a posição com o lance e a linha do engine depois dele, numa partida própria, com a Árvore ao
+  lado.
+- *Para o repertório, como variante* (R): no repertório do ramo, senão no ativo do seu lado, senão no primeiro do seu
+  lado (um novo quando não há nenhum), onde as linhas dele chegam à posição por qualquer ordem de lances, senão com os
+  lances anteriores. Ctrl+Z o desfaz.
+- *Aprofundar este candidato* (D): o lance buscado sozinho, seis meios-lances mais fundo, com a continuação, antes das
+  posições restantes; o cartão diz então *buscado por mais tempo: +0.05 na profundidade 30* e a linha.
+
+Espaço pausa e retoma a busca; *Excluir…* a remove, e as análises que ela fez continuam guardadas.
 
 ## A página Treino
 <!-- en: the-training-page 843dc935 -->

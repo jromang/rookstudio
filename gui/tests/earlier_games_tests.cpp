@@ -148,6 +148,13 @@ TEST_CASE("earlier games: the first comment and the sheet's button in words") {
     f.book_plies = 0;
     f.novelty    = 0;
     CHECK(earlierHead(f, game, false, "“Club”") == "Earlier games of “Club”: none played 1.e4.");
+    // The first move played by fewer earlier games than theory takes, the novelty later.
+    f.novelty      = 2;
+    f.theory_games = 5;
+    CHECK(earlierHead(f, game, false, "“Club”") ==
+          "Earlier games of “Club”: fewer than 5 games played 1.e4; its novelty is 2.Nf3.");
+    f.theory_games = 1;
+    CHECK(earlierHead(f, game, false, "“Club”") == "Earlier games of “Club”: none played 1.e4; its novelty is 2.Nf3.");
 
     commentary::EarlierWritten w;
     w.references = 4;

@@ -284,6 +284,7 @@ void Walk::movesOf(EarlierGame& g, const Pick& pick, const chess::Board& board, 
 
 EarlierFindings Walk::run() {
     EarlierFindings out;
+    out.theory_games = o_.book_games;
     const auto n = game_.moves.size();
     auto board   = boardAt(game_, chess960_, 0);
     study::ScanBoard scan;

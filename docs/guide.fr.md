@@ -311,7 +311,7 @@ l'enlève (avec sa copie, à moins qu'un autre moteur ne l'ait). Le logo peut ê
 que les logos sont désactivés, la fiche le dit, avec *Afficher les logos*.
 
 ### L'affichage et la saisie de l'échiquier
-<!-- en: the-boards-display-and-input c34d5a8a -->
+<!-- en: the-boards-display-and-input 7607688d -->
 
 Dans une vue pour l'étude, *Apparence* a les choix propres à l'espace Échecs pour ses échiquiers (l'Échiquier d'étude,
 les parties qui s'y jouent, la vitrine d'une liste) ; les échiquiers de l'espace Moteurs gardent leurs coordonnées dans
@@ -332,12 +332,15 @@ les cases, et leur saisie :
   la police de l'interface est utilisée, et la page le dit) ou *Chasse fixe* ; à 90, 100, 115 ou 130 % de la taille de
   l'interface ; et ses pièces en *Figurines* du jeu, avec *Les lettres de l'interface*, ou avec les lettres d'une autre
   langue (anglais K Q R B N, allemand K D T L S, français R D T F C…), pour lire un livre écrit dans cette langue. Le
-  PGN garde les lettres anglaises.
+  PGN garde les lettres anglaises. *Diagrammes* : les petits échiquiers dans la notation, après *Les marqués*, après
+  ceux-ci et les moments clés du bilan, ou *Aucun* (voir [Les outils de l'annotateur](#les-outils-de-lannotateur)).
+- **Orthographe** : les dictionnaires des langues des commentaires, chacun avec sa taille et sa licence, téléchargés ou
+  retirés ici (voir [Les outils de l'annotateur](#les-outils-de-lannotateur)).
 
 Chaque choix se voit aussitôt sur le petit échiquier à côté d'eux et sur la page Échiquier.
 
 ### Les sons dans vos parties
-<!-- en: sounds-in-your-games 1d26c43c -->
+<!-- en: sounds-in-your-games f2122b48 -->
 
 Dans une vue pour l'étude, *Apparence* > *Sons* remplace la ligne des sons des coups par un tableau. *Les sons dans vos
 parties* les active (désactivés au départ), avec leur *Volume* ; puis chaque son est coché là où il s'entend :
@@ -351,7 +354,9 @@ parties* les active (désactivés au départ), avec leur *Volume* ; puis chaque 
 Un coup joue le plus fort de ses sons qui est coché : la fin, un échec, une prise, un coup. *Un son quand l'analyse
 bascule* joue deux notes qui montent quand l'analyse de l'Échiquier d'étude bouge d'un pion ou plus, ou trouve un mat,
 pour que vous leviez les yeux à temps ; jamais pendant une partie. Les sons sont produits par le programme ; sans
-périphérique audio, le journal dit pourquoi et le programme reste muet.
+périphérique audio, le journal dit pourquoi et le programme reste muet. Le microphone qu'écoute une leçon se choisit là
+aussi, sur la ligne *Microphone* sous le tableau : voir [Une leçon enregistrée sur
+l'échiquier](#une-leçon-enregistrée-sur-léchiquier).
 
 ### L'échiquier 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -387,7 +392,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts e47f50f2 -->
+<!-- en: keyboard-shortcuts 24264afa -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -419,26 +424,46 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | L'Échiquier d'étude | Aller à un coup par son numéro |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | L'Échiquier d'étude | Chercher un coup ou un mot des commentaires ; <kbd>Entrée</kbd>, <kbd>Maj</kbd>+<kbd>Entrée</kbd> : le suivant, le précédent |
 | <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | L'Échiquier d'étude | Le symbole de la position après le coup : `=`, `+=`, `+/-`, `+-` et ceux des Noirs, `~` position peu claire |
-| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un commentaire en cours d'écriture | Un lien : une partie à citer, ou une page web |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un commentaire en cours d'écriture | Un lien : une partie à citer, une page web ou une image ; <kbd>←</kbd> <kbd>→</kbd> de l'un à l'autre |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | Un commentaire en cours d'écriture | La langue suivante du commentaire ; sur la dernière : l'anglais, sinon la liste des langues |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La liste des langues d'un commentaire | Choisir une langue ; l'ajouter (ou le code tapé) ; retour au commentaire |
 | <kbd>Échap</kbd> | La page Échiquier | Rétablir la partie après qu'une ligne a été montrée ; reposer la pièce prise en main ; une partie suivie depuis une mosaïque : retour à la mosaïque |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Une vue pour l'étude | Ouvrir un fichier PGN sur la page Échiquier ; y commencer une nouvelle partie |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Tab</kbd> | Une vue pour l'étude | Les parties récentes ; relâcher Ctrl ouvre celle choisie |
 | <kbd>Entrée</kbd> | La page Accueil | Reprendre la partie sur l'échiquier |
 | Une lettre d'un coup | L'Échiquier d'étude | Taper le coup : les coups légaux qui commencent ainsi sont proposés, dans les lettres de la langue de l'interface ou dans les lettres anglaises ; <kbd>↑</kbd> <kbd>↓</kbd> choisissent, Entrée le joue |
+| Un chiffre | L'Échiquier d'étude | Le champ de saisie, pour un temps de pendule après le coup (`1:12`, `+3:40`) ou le résultat (`1-0`, `0-1`, `1/2`) |
+| <kbd>Tab</kbd> | Le champ de saisie, *Pas un coup légal ici* | Garder le coup tel qu'écrit, à la fin d'une ligne : il reste en attente en orange, à réparer |
+| <kbd>Entrée</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Échap</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le panneau de réparation des coups en attente | Prendre le coup choisi ; en choisir un ; les laisser en attente ; reprendre la réparation |
 | <kbd>Entrée</kbd>, <kbd>Maj</kbd>+<kbd>Entrée</kbd> | L'Échiquier d'étude | Un commentaire après le coup, avant lui |
 | <kbd>!</kbd> <kbd>?</kbd> | L'Échiquier d'étude | Le symbole du coup ; deux signes à la suite : `!!`, `??`, `!?`, `?!` |
 | <kbd>Suppr</kbd> | L'Échiquier d'étude | Supprimer les coups à partir de celui affiché |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> | L'Échiquier d'étude | Remonter la variante, jusqu'à la ligne principale |
+| <kbd>Alt</kbd>+<kbd>V</kbd>, <kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>V</kbd> | L'Échiquier d'étude | Replier ou déplier la variante où vous êtes ; replier toutes les variantes sauf la ligne où vous êtes |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd> | L'Échiquier d'étude | Marquer un diagramme après le coup affiché ; une seconde fois : le retirer |
+| <kbd>Alt</kbd>+<kbd>0</kbd> | L'Échiquier d'étude | Un coup nul : le camp au trait passe |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> | L'Échiquier d'étude | Annuler, rétablir |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>S</kbd> | L'Échiquier d'étude | Enregistrer la partie ; en enregistrer une copie ailleurs |
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | L'Échiquier d'étude | La partie précédente, la suivante de la liste d'où elle vient |
+| <kbd>Ctrl</kbd>+<kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | La partie d'un événement sur l'Échiquier d'étude | L'enregistrer et ouvrir la suivante à saisir ; la partie précédente, la suivante, dans l'ordre des rondes et des échiquiers |
 | <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>C</kbd> | L'Échiquier d'étude | Le diagramme de la position dans le presse-papiers, en image |
 | <kbd>Alt</kbd>+<kbd>H</kbd> | L'Échiquier d'étude | Déplier les en-têtes de la partie (un indice pendant une partie contre un moteur) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | L'Échiquier d'étude | Les onglets Notation, Analyse, Arbre, Références, Questions et Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | L'Échiquier d'étude | L'assistant commente le coup |
+| <kbd>Alt</kbd>+<kbd>C</kbd> | Pendant l'enregistrement d'une leçon | Un nouveau chapitre ; <kbd>Entrée</kbd> garde son titre, <kbd>Échap</kbd> son nom par défaut |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, puis <kbd>1</kbd> … <kbd>8</kbd> | L'Échiquier d'étude | La barre des calques ; chaque calque activé ou désactivé |
 | <kbd>Alt</kbd>+<kbd>L</kbd> | L'Échiquier d'étude | Des parties comme celle-ci, à la place des onglets ; une seconde fois, ou Échap : les onglets |
-| <kbd>Espace</kbd> | L'Échiquier d'étude | Rejouer la partie automatiquement ; une seconde fois : arrêter |
+| <kbd>Espace</kbd> | L'Échiquier d'étude | Rejouer la partie automatiquement ; une seconde fois : arrêter (une vidéo ou une leçon à côté de la partie : la lire ou la mettre en pause) |
+| <kbd>Espace</kbd>, <kbd>Maj</kbd>+<kbd>←</kbd>, <kbd>Maj</kbd>+<kbd>→</kbd> | Une vidéo ou une leçon à côté de la partie | Lecture ou pause ; dix secondes en arrière, en avant |
+| <kbd>→</kbd> | Une vidéo synchronisée avec les coups | Aller au coup suivant et le marquer au temps de la vidéo |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La carte d'une vidéo à joindre | La joindre ; annuler, ou arrêter la copie |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | L'Échiquier d'étude | Enregistrer une leçon, ou continuer celle de la partie ; une seconde fois : arrêter |
+| <kbd>Alt</kbd>+<kbd>←</kbd>, <kbd>Alt</kbd>+<kbd>→</kbd> | Une leçon rejouée | Le chapitre précédent, le suivant |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La carte d'une leçon | Ouvrir les réglages du son, garder l'enregistrement interrompu, retirer la leçon ; fermer, plus tard, annuler |
+| <kbd>Échap</kbd> | L'image d'un commentaire, agrandie | Retour aux coups |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La feuille *Fusionner une partie…* | Choisir une partie ; fusionner ; retour aux coups (pendant la fusion : annuler) |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>F3</kbd>, <kbd>Maj</kbd>+<kbd>F3</kbd>, <kbd>Échap</kbd> | Deux parties comparées | Parcourir la colonne choisie ; la différence suivante, la précédente ; A de retour, puis la fin de la comparaison |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La feuille *Annoter avec les parties antérieures…* | Tout écrire ; retour aux coups (pendant la lecture des parties : annuler) |
 | <kbd>Espace</kbd>, <kbd>→</kbd>, <kbd>Échap</kbd> | La vitrine d'une liste | Pause, la partie suivante, fin de la vitrine |
 | <kbd>Alt</kbd>+<kbd>Entrée</kbd> | La palette de commandes | Une touche à vous pour la commande choisie |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | L'Échiquier d'étude | Pourquoi pas ? Le coup essayé contre celui de la partie, ou le coup de la partie contre le meilleur du bilan |
@@ -480,6 +505,7 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Une liste de parties | Parcourir la liste, ouvrir la partie |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | La page Bases | Le panneau de recherche |
 | <kbd>Échap</kbd> | La page Bases | Fermer le panneau de recherche, puis la liste |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd>, <kbd>Tab</kbd> | La feuille des parties d'un événement | Créer les parties (<kbd>Ctrl</kbd>+<kbd>Z</kbd> les reprend tant qu'aucune n'a de coups) ; quitter la feuille ; compléter le nom d'un joueur |
 | <kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd>, <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> | Le dossier d'un joueur | L'onglet suivant, le précédent |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le dossier d'un joueur | Choisir parmi les homonymes, garder le choix ; l'annuler |
 | <kbd>Échap</kbd> | Le dossier d'un joueur | Revenir à la page d'où il a été ouvert |
@@ -518,11 +544,13 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Le mode sans interface | S'arrêter après les parties en cours |
 
 ### Vos touches, et les réglages aux valeurs d'origine
-<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+<!-- en: your-keys-and-settings-back-to-their-defaults 9478624c -->
 
 Dans une vue pour l'étude, **Réglages** > *Touches* liste les commandes dont la touche peut être changée, selon l'endroit
-où elles agissent (*Partout*, *L'Échiquier*, *La liste des parties*), avec une recherche par nom ou par touche.
-*Modifier* puis une touche la donne à la commande ; Échap laisse la touche comme elle était. Une touche du système (copier,
+où elles agissent (*Partout*, *L'Échiquier*, *La liste des parties*, *Pendant l'enregistrement d'une leçon*), avec une
+recherche par nom ou par touche. Les touches de *Pendant l'enregistrement d'une leçon* prennent la place de celles de
+l'Échiquier pendant qu'une leçon s'enregistre : Alt+C y commence un nouveau chapitre, et commente le coup sur
+l'Échiquier le reste du temps. *Modifier* puis une touche la donne à la commande ; Échap laisse la touche comme elle était. Une touche du système (copier,
 coller, couper, tout sélectionner, annuler, rétablir, Échap, Entrée, Tab, les flèches) est refusée, de même qu'une
 lettre ou un chiffre seul pour l'Échiquier, où il commence un coup tapé : maintenez Alt ou Ctrl avec, ou prenez une
 touche de fonction. Quand la touche est déjà celle d'une autre commande, au même endroit ou partout, la page dit
@@ -1328,7 +1356,7 @@ l'échiquier, le jugement du coup est un badge sur sa case, et la réponse que s
 pointillés.
 
 ### Variantes
-<!-- en: variations f4e65c3b -->
+<!-- en: variations 9c7bf428 -->
 
 Un coup joué sur l'échiquier là où la partie a pris un autre chemin commence une variante : la partie reste telle
 qu'elle était, avec ses analyses et son graphe. Les coups montrent les variantes entre parenthèses après le coup
@@ -1337,7 +1365,10 @@ position que la variante quitte. Un clic droit sur un coup d'une variante la pro
 part, dont les coups après elle deviennent la variante), la supprime avec celles qui en partent, ou la copie.
 *Copier le PGN* écrit les variantes, et celles d'un fichier PGN ouvert sont lues, imbriquées à n'importe quelle
 profondeur, avec leurs commentaires et leurs symboles (un coup qui ne peut pas être joué ne termine que sa variante). Le graphe, les analyses et les
-jugements sont ceux de la partie ; sur une variante, le graphe marque où elle quitte la partie.
+jugements sont ceux de la partie ; sur une variante, le graphe marque où elle quitte la partie. Sur l'Échiquier d'étude,
+chaque variante commence sur une ligne à elle, dans la couleur de sa profondeur, et se replie (voir [Les outils de
+l'annotateur](#les-outils-de-lannotateur)). D'autres parties peuvent devenir des variantes de celle-ci, ou être lues à
+côté d'elle : voir [Fusionner et comparer des parties](#fusionner-et-comparer-des-parties).
 
 ### Les coups, le tableau et le bilan
 <!-- en: the-moves-the-table-and-the-review 7880f8d8 -->
@@ -1574,12 +1605,13 @@ des onglets. Une fenêtre trop étroite pour deux panneaux à côté de l'échiq
 jusqu'à ce qu'elle soit plus large. Aucun panneau ne flotte jamais à part.
 
 ### Notation
-<!-- en: notation f6d73b96 -->
+<!-- en: notation 18ec258b -->
 
 La notation s'écrit sur place, sans boîte de dialogue :
 
 - **Commentaires** : Entrée écrit un commentaire après le coup affiché, Maj+Entrée un commentaire avant lui ; Entrée le
-  garde, Échap l'abandonne. Un clic sur un commentaire va à son coup, un double clic le corrige.
+  garde, Échap l'abandonne. Un clic sur un commentaire va à son coup, un double clic le corrige. Un commentaire peut
+  s'écrire en plusieurs langues (voir [Un commentaire en plusieurs langues](#un-commentaire-en-plusieurs-langues)).
 - **Symboles** : `!` et `?` tapés posent le symbole du coup, et un second signe juste après forme la paire (`!!`, `??`,
   `!?`, `?!`) ; `=`, `~` et des paires comme `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` posent celui de la position (égale,
   peu claire, avantage des Blancs ou des Noirs, léger, net ou décisif). La barre au-dessus des coups a tous les
@@ -1591,8 +1623,9 @@ La notation s'écrit sur place, sans boîte de dialogue :
   semblables s'affichent devant leur coup, comme les livres les impriment, et s'écrivent après lui dans le PGN. Un
   symbole posé de nouveau est retiré ; survoler un coup nomme ses symboles.
 - **Liens** : Ctrl+L pendant qu'un commentaire est tapé ouvre une carte sous lui : une partie à citer (celle choisie
-  dans la liste d'une base, ou une partie récente) ou, après →, une page web avec ses mots et son adresse. Dans la
-  notation, une partie citée est une pastille avec ses joueurs, son événement et son année : survolée, elle dit sa date,
+  dans la liste d'une base, ou une partie récente), une page web avec ses mots et son adresse, ou une image (voir [Une
+  image dans un commentaire](#une-image-dans-un-commentaire)), ← → passant de l'un à l'autre. Dans la notation, une
+  partie citée est une pastille avec ses joueurs, son événement et son année : survolée, elle dit sa date,
   sa ronde et sa base, et un clic l'ouvre sur l'Échiquier à son coup, Ctrl+Tab ramenant ici ; une partie que sa base
   n'a plus sous son numéro est cherchée par ses joueurs, sa date et sa ronde dans vos bases. Une page web est une
   pastille avec son site, son adresse lue au survol avant qu'un clic l'ouvre dans votre navigateur. Dans le PGN, une
@@ -1603,6 +1636,12 @@ La notation s'écrit sur place, sans boîte de dialogue :
   nouvelle ligne principale, ou les coups suivants remplacés (Échap ne joue rien). *Demander quoi faire d'un coup qui
   s'écarte de la partie* (*Réglages* > *Apparence*) pose la question à chaque fois.
 - **Suppr** supprime les coups à partir de celui affiché ; **Alt+↑** remonte la variante, jusqu'à la ligne principale.
+- **Une feuille de partie** : un coup tapé qui ne peut pas être joué est gardé tel qu'écrit avec Tab, et reste en attente
+  en orange avec ceux d'après jusqu'à ce qu'il soit réparé (voir [Une feuille de partie saisie, et les parties d'un
+  événement](#une-feuille-de-partie-saisie-et-les-parties-dun-événement)).
+- **Les longues parties annotées** : les variantes dans une couleur par profondeur et repliées, les diagrammes (Ctrl+D),
+  les coups nuls (Alt+0), la partie commencée à un coup plus tardif et l'orthographe des commentaires (voir [Les outils
+  de l'annotateur](#les-outils-de-lannotateur)).
 - **Dans une longue partie** : ↓ entre dans la variante qui remplace le coup suivant, ↓ de nouveau dans la suivante à
   côté d'elle, et ↑ revient à la ligne qu'elle quitte (la ligne choisie de l'onglet Arbre garde ↑ ↓). **Ctrl+G** va à
   un coup par son numéro : `34` celui des Blancs, `34…` ou `34b` (34n aussi) celui des Noirs, dans la ligne affichée.
@@ -1632,13 +1671,53 @@ coups choisit ce qui s'affiche à côté d'eux : l'évaluation et la profondeur,
 PGN ne change pas : Ctrl+S et *Copier le PGN* réécrivent le commentaire de chaque moteur tel qu'il a été lu, chaque
 champ gardé, tant que les données du coup sont les mêmes.
 
+### Un commentaire en plusieurs langues
+<!-- en: a-comment-in-several-languages d057e37d -->
+
+Un commentaire peut s'écrire en plusieurs langues, pour les lecteurs de chacune (d'autres programmes appellent cela des
+commentaires multilingues). Rien n'est traduit : chaque texte est celui que quelqu'un a écrit.
+
+- **La lecture.** La notation montre le commentaire dans la langue de l'interface, sinon en anglais, sinon dans la
+  première langue où il a été écrit ; un texte écrit sans langue s'affiche pour tout lecteur, avant lui. De petites
+  pastilles après le commentaire (*EN FR DE*) nomment ses langues, celle affichée encadrée : un clic sur une autre
+  l'affiche, pour ce commentaire, jusqu'à la fermeture de RookStudio. Survoler une pastille nomme sa langue.
+- **L'écriture.** Entrée sur le coup ouvre le commentaire comme avant, avec *+ une langue* au-dessus de son champ : le
+  commentaire a alors un onglet par langue à cet endroit, celui où vous écrivez encadré, un clic sur un autre y allant.
+  **Alt+L** va à l'onglet suivant ; sur le dernier, il ajoute l'anglais quand le commentaire n'en a pas, sinon il ouvre
+  la liste des langues : les huit du programme sous leur propre nom, et toute autre par son code (`nl`, `pl`, `pt-br`),
+  ↑ ↓ et Entrée, Échap pour revenir au commentaire. Quand une deuxième langue rejoint un commentaire écrit sans onglet,
+  ce texte prend la langue de l'interface. Ctrl+K *Commenter dans une autre langue…* ouvre le commentaire du coup
+  affiché avec la liste. Un onglet vidé retire sa langue quand Entrée garde le commentaire ; si la seule langue restante
+  est celle de l'interface, le commentaire redevient un commentaire simple. En dehors du commentaire, Alt+L reste *Des
+  parties comme celle-ci*.
+- **Dans le PGN**, chaque langue est un commentaire à part, ouvert par sa marque :
+  `18. Rxf2! {[%lang en] The only move…} {[%lang fr] Le seul coup…} 18... Qxf2`. Un autre programme les montre l'un
+  après l'autre ; RookStudio les relit tels qu'ils étaient, et réécrire ce qui a été lu ne change rien. Un commentaire
+  écrit dans une seule langue sans onglet reste un commentaire simple.
+- **Les commentaires de l'assistant** sont marqués de la langue dans laquelle ils sont écrits (français ou anglais).
+  Corrigé, le commentaire de l'assistant devient le vôtre, dans la même langue. *Annoter la partie* ajoute ses phrases
+  à un commentaire simple en texte simple, et à un commentaire en plusieurs langues dans celle de l'interface.
+- **Un texte simple à côté de la langue de l'interface.** Un commentaire venu d'ailleurs peut contenir un texte sans
+  marque à côté d'un texte dans la langue de l'interface : son onglet s'appelle *Aucune marque*, et tout lecteur le
+  voit. Quand une autre langue est ajoutée, il rejoint le texte de l'interface, avant lui.
+- **Les imports.** Une base CBH ou 2CBH importée garde les langues de ses textes, chacun dans la sienne ; un texte
+  marqué pour toutes les langues reste simple.
+- **La recherche** dans une base et **Ctrl+F** dans la partie cherchent dans toutes les langues. Les notes de théorie
+  de l'onglet Arbre et les cartes d'entraînement du répertoire montrent celle de l'interface.
+- **Les exports.** La page HTML d'une partie montre la langue du navigateur du lecteur, les autres à un clic sur leurs
+  pastilles. Le PDF imprime les commentaires dans la langue de l'interface, ou dans toutes, chacune après son code :
+  *Commentaires en* sur la feuille Export, affiché quand la partie a des commentaires en plusieurs langues. Les fichiers
+  PGN, *Copier le PGN* et Ctrl+S gardent chaque langue. Une étude Lichess reçoit chaque langue, un commentaire pour
+  chacune ; Lichess montre leurs textes sans les marques.
+
 ### Nettoyer une partie
-<!-- en: cleaning-a-game 9405eb35 -->
+<!-- en: cleaning-a-game b53bc027 -->
 
 *Nettoyer la partie…* (Ctrl+K) affiche une feuille à la place des coups : toute la partie, ou ce qui vient après le
 coup affiché, et une case à cocher pour chaque élément avec le nombre qu'en a la partie : vos commentaires, ceux de
 l'assistant, les variantes, les symboles, les flèches et les cases, les évaluations, les temps de pendule, les
-questions d'entraînement, les positions critiques. Ce qui sera retiré est dit avant qu'Entrée ne le retire ; Ctrl+Z le
+questions d'entraînement, les positions critiques, et une ligne qui coupe les variantes à une longueur (voir [Les outils
+de l'annotateur](#les-outils-de-lannotateur)). Ce qui sera retiré est dit avant qu'Entrée ne le retire ; Ctrl+Z le
 rétablit. Les cases gardent votre dernier choix.
 
 Les parties d'une base se nettoient de la même façon : **N** dans la barre des parties choisies (ou Ctrl+K, *Nettoyer
@@ -1647,6 +1726,200 @@ toute la base. Ce qu'elles contiennent est compté en arrière-plan, et le netto
 sa progression et *Annuler* ; Ctrl+Z l'annule, et une version de la base est gardée d'abord au-delà de 1 000 parties
 (voir [Sauvegardes et versions](#sauvegardes-et-versions)). L'export PGN a les mêmes éléments sous *Ce qu'il garde*, la
 base inchangée.
+
+### Les outils de l'annotateur
+<!-- en: the-annotators-tools 1f6ff6a1 -->
+
+Les longues parties annotées ont leurs propres outils sur l'Échiquier d'étude. Chaque modification qu'ils font s'annule
+avec Ctrl+Z ; replier ne change rien à la partie.
+
+- **Les variantes repliées.** Chaque profondeur de variante a sa couleur et son retrait : bleu, vert, violet, puis bleu
+  de nouveau ; chacune commence sur une ligne à elle, et la ligne qu'elle quitte continue sous elle. Un clic sur **▾**
+  replie une variante, sur **▸** la déplie. Repliée, elle montre son premier coup et ce qu'elle cache : *18.Kg1? … (13
+  coups, 2 variantes incluses)*. **Alt+V** replie ou déplie la variante où vous êtes (sur les coups de la partie, la
+  première après le coup affiché) ; **Alt+Maj+V** replie toutes les variantes sauf la ligne où vous êtes. *Tout
+  replier*, *Tout sauf cette ligne* et *Tout déplier* sont au-dessus de la notation, à côté de *Variantes*, et dans
+  Ctrl+K (*Replier toutes les variantes*, *Tout replier sauf cette ligne*, *Déplier toutes les variantes*). Entrer dans
+  une variante repliée (un clic, les flèches, Ctrl+G, Ctrl+F) la déplie. Le repli est gardé avec la partie tant que
+  RookStudio est ouvert (Ctrl+Tab, les parties récentes), et jamais écrit dans le PGN. D'autres programmes appellent
+  cela réduire et développer les variantes.
+- **Les longues analyses coupées.** *Nettoyer la partie…* a une ligne de plus : *Variantes coupées à [6] demi-coups*.
+  Une variante plus longue est coupée après cette longueur, les variantes qui la quittent après la coupe partant avec
+  elle ; les commentaires et les symboles des coups gardés restent. La feuille le compte d'abord (*1 ligne coupée, 2
+  coups retirés (18.Kg1… se termine à 20…Nfxd3+)*), sur toute la partie ou après le coup affiché, et sur les parties
+  d'une base en arrière-plan comme les autres éléments.
+- **Un diagramme.** **Ctrl+D**, ou **⊞** au bout de la première rangée de symboles, marque un diagramme après le coup
+  affiché, et le retire de nouveau. Il s'écrit `$220` dans le PGN, que le PDF dessine comme un diagramme. La notation
+  dessine un petit échiquier après le coup, du côté où l'échiquier est montré, avec le coup et ses flèches ; un clic
+  dessus va au coup. *Réglages* > *Apparence* > *Notation* > *Diagrammes* choisit lesquels : les marqués, les marqués et
+  les moments clés du bilan (ses erreurs et ses gaffes), ou aucun. Seuls les diagrammes visibles sont dessinés.
+- **Un coup nul.** **Alt+0** (ou Ctrl+K *Jouer un coup nul*, ou `--` tapé dans le champ de saisie) fait passer le camp
+  au trait, pour que l'autre camp joue deux fois et montre sa menace. Il s'affiche **—** dans la notation et s'écrit
+  `--` dans le PGN, comme d'autres programmes le lisent (`Z0` est lu aussi). Il est refusé en échec : le camp au trait
+  doit d'abord répondre à l'échec.
+- **La partie commence ici.** Le bouton droit sur un coup de la partie : *La partie commence ici* retire les coups avant
+  lui et le coup lui-même ; la position après lui devient le départ de la partie (les étiquettes SetUp et FEN), le
+  commentaire du coup devient le premier de la partie, et ses flèches celles de la position de départ. Les variantes
+  qui quittaient la partie avant lui partent, les coups suivants gardent leurs notes. Seulement sur les coups de la
+  partie, pas à l'intérieur d'une variante.
+- **Les coups d'une variante dans la partie.** Le bouton droit sur une variante : *Insérer ses coups dans la partie*
+  (*Insérer ses coups dans la ligne qu'elle quitte* pour une variante à l'intérieur d'une autre) place ses coups avant
+  ceux de la ligne qu'elle quitte, qui sont rejoués après eux. Un coup qui ne convient plus reste en attente en orange
+  avec ceux qui le suivent, le panneau de réparation proposant ce qui était le plus probablement voulu (voir [Une
+  feuille de partie saisie, et les parties d'un
+  événement](#une-feuille-de-partie-saisie-et-les-parties-dun-événement)) ; une ligne sous la notation dit combien de
+  coups sont entrés et combien attendent. Les variantes propres à la variante suivent leurs coups. *Promouvoir la
+  variante* est toujours là quand les coups qu'elle remplace doivent rester, en variante.
+- **L'orthographe.** Pendant l'écriture d'un commentaire, les mots que le dictionnaire de sa langue ne connaît pas sont
+  soulignés d'une vague rouge : la langue de l'onglet où vous écrivez (voir [Un commentaire en plusieurs
+  langues](#un-commentaire-en-plusieurs-langues)), celle de l'interface pour un commentaire simple. Les coups et leurs
+  numéros, les cases, les nombres, les symboles, les adresses web, les commandes `[%…]`, les mots en capitales et les
+  noms des joueurs ne sont jamais soulignés. Le bouton droit sur un mot souligné propose les mots les plus proches (un
+  clic en met un à sa place), *Ajouter au dictionnaire* (gardé dans votre profil, pour cette langue) et *Ignorer ici*
+  (jusqu'à la fermeture de RookStudio). Chaque langue a un dictionnaire libre d'environ 1 Mo (plus pour le russe et le
+  portugais), téléchargé seulement à votre demande : la première fois que vous écrivez dans une langue qui n'en a pas,
+  une ligne sous le champ le propose, et un clic montre sa licence et sa taille avant *Télécharger*. L'anglais, le
+  français, l'allemand, l'espagnol, l'italien, le portugais (Brésil) et le russe en ont un ; le chinois, qui ne s'écrit
+  pas en mots séparés par des espaces, n'en a pas. *Réglages* > *Apparence* > *Orthographe* liste les dictionnaires,
+  avec un bouton pour télécharger ou retirer chacun.
+
+### Fusionner et comparer des parties
+<!-- en: merging-and-comparing-games cb42492c -->
+
+D'autres parties de la même ouverture, ou deux copies annotées d'une même partie, peuvent être mises dans la partie de
+l'Échiquier d'étude, ou lues à côté d'elle.
+
+**Fusionner.** Ctrl+K *Fusionner une partie…* affiche une feuille à la place des coups, *Fusionner des parties dans
+celle-ci* : les parties récentes (celles de Ctrl+Tab) et le presse-papiers, quand il contient le PGN d'une partie ou de
+plusieurs, à choisir avec ↑ ↓. Dans la liste de la page Bases, choisissez des parties et utilisez Ctrl+K *Fusionner
+dans la partie de l'Échiquier* ; quand l'Échiquier n'a pas de partie, la première choisie s'y ouvre et les autres
+fusionnent dans celle-ci. Ce qui est ajouté s'affiche en bleu dans un aperçu de la notation, un résumé dessous : *3
+parties : 2 nouvelles variantes et 1 sous-variante, 129 coups ajoutés*, et ce qu'il est advenu de chaque partie.
+**Entrée** fusionne, **Échap** revient. Ctrl+Z reprend tout d'un coup, et la partie n'est écrite dans sa base qu'avec
+Ctrl+S, comme toujours.
+
+- **Chaque partie devient une variante là où elle quitte la ligne**, en entier, ses joueurs, son année et son résultat
+  dans un commentaire à sa fin : *(6.Be2 cxd4 7.cxd4 Nh6 … 15.Na4 Qa5 Sorel – Vidal, 2019, ½-½)*. Ses propres
+  commentaires, symboles et flèches sur ces coups sont gardés, ainsi que ses variantes qui en partent, en
+  sous-variantes. Cochez *chaque variante coupée 10 demi-coups après l'écart* pour ne garder que les dix premiers
+  demi-coups après qu'elle a quitté la ligne, *…* avant ses joueurs ; la case dit combien de coups cela ajoute.
+- **Une partie qui suit une variante et la quitte** devient une sous-variante de cette variante : les parties déjà dans
+  l'arbre comptent, celles fusionnées avant elle comprises, et une partie va là où elle quitte la ligne la plus profonde
+  qu'elle a suivie.
+- **Une partie qui ne quitte jamais la ligne** n'ajoute rien, et le résumé le dit. Celle qui suit une ligne jusqu'à sa
+  fin et continue est ajoutée après le dernier coup de cette ligne.
+- **Les parties sont suivies par leurs coups, pas par leurs positions.** Une partie qui atteint une position de la
+  ligne par un autre ordre de coups (une transposition) est fusionnée là où ses coups quittent la ligne.
+- **Une partie qui part d'une autre position** n'est pas fusionnée, et le résumé le dit.
+
+**Deux copies d'une même partie.** Une partie aux mêmes coups (ou aux premiers coups de l'autre), ou aux mêmes joueurs
+et à la même date dont les coups ne diffèrent que vers la fin, est une copie : les notes des deux sont gardées sur les
+coups qu'elles partagent. Les symboles, les flèches et les cases sont réunis, sans le même deux fois. Un commentaire
+qu'une seule copie a est gardé tel quel ; deux commentaires différents sur un même coup restent l'un après l'autre, le
+second après le nom de son annotateur (*Prépare b4. Moreau: En vue de b4.*) ; un commentaire identique est gardé une
+fois. Un commentaire en plusieurs langues suit la même règle dans chaque langue (voir [Un commentaire en plusieurs
+langues](#un-commentaire-en-plusieurs-langues)). L'annotateur est l'en-tête Annotator de la copie, sinon sa base et son
+numéro, sinon *Copie 2*. Les variantes de la copie sont fusionnées là où elles partent, et une fin différente devient
+une variante. Les en-têtes de la partie restent les siens.
+
+Plus de 50 parties sont lues et fusionnées en arrière-plan, avec leur progression ; Échap annule. D'autres programmes
+appellent cela fusionner ou joindre des parties.
+
+**Comparer.** Ctrl+K *Comparer avec…* propose les parties récentes, la partie choisie dans la liste de la page Bases et
+la partie du presse-papiers ; dans la liste de la page Bases, Ctrl+K *Comparer avec la partie de l'Échiquier* prend
+celle choisie. L'onglet Coups montre alors les deux parties côte à côte, alignées coup par coup : les numéros des
+coups, A (la partie de l'Échiquier) et B. Les coups où les positions diffèrent sont en orange. Un bandeau dit où elles
+se séparent : *Elles se séparent à 11.Bh3 (A) / 11.h5 (B), et ne se rejoignent plus. B joue Bh3 1 coup plus tard.*
+Quand B atteint une position ultérieure de A par un autre ordre de coups, il dit où elles se rejoignent. Survoler un
+coup montre son commentaire et ses symboles.
+
+L'Échiquier continue de montrer A, une partie à la fois. Un clic sur un coup de B montre la position de B, *B* dans la
+ligne au-dessus de l'échiquier, A inchangée ; un clic sur l'échiquier ou Échap rend A. ← → parcourent la colonne
+choisie ; **F3** va à la différence suivante (là où elles se séparent, là où l'une continue seule, un coup où l'une a
+des notes que l'autre n'a pas), **Maj+F3** à la précédente. L'analyse reste sur la position de A : *Échanger A et B*
+fait de B la partie de l'Échiquier, et A va dans les parties récentes. *Prendre B ici comme variante* ajoute les coups
+de B depuis l'endroit où elle quitte A comme variante de A, comme le ferait une fusion. Pour deux copies, le bandeau dit
+ce que chacune a que l'autre n'a pas (*Les mêmes coups : B a 4 commentaires, 2 variantes et 3 symboles que A n'a pas*),
+un point bleu marque ces coups, et *Fusionner* joint les notes de B à celles de A. *Fermer* ou Échap termine la
+comparaison. D'autres programmes appellent cela comparer des parties.
+
+Ni la fusion ni la comparaison ne sont possibles pendant votre propre partie sur Lichess : chacune attend sa fin.
+
+### Une feuille de partie saisie, et les parties d'un événement
+<!-- en: a-score-sheet-typed-and-an-events-games 6343c533 -->
+
+Une partie recopiée d'une feuille de partie en papier se tape coup après coup dans le champ de saisie (une lettre ou un
+chiffre l'ouvre, Entrée joue le coup). Une feuille a ses erreurs d'écriture, et un coup qui ne peut pas être joué
+n'arrête plus la saisie :
+
+- **Un coup gardé tel qu'écrit.** Quand le champ de saisie dit *Pas un coup légal ici*, **Tab** garde le coup tel qu'il
+  est écrit, à la fin d'une ligne, et la feuille continue. Il reste en attente en orange après le dernier coup de la
+  ligne, encadré, avec chaque coup tapé après lui : dès qu'un coup est en attente, ceux qui le suivent le sont aussi,
+  jusqu'à ce qu'il soit réparé. Une ligne sous la notation dit combien sont en attente. Rien n'est perdu : ils sont
+  enregistrés avec la partie (Ctrl+S, et dans son PGN en une seule commande `[%rs pending "…"]` après le dernier coup
+  de la ligne, relue telle quelle), gardés parmi les parties récentes (Ctrl+Tab) et dans chaque annulation.
+- **Le panneau de réparation**, sous le champ de saisie, dit pourquoi le premier coup en attente ne peut pas être joué
+  (*14.Nd3 ne peut pas être joué : pas de cavalier qui aille en d3*, une pièce clouée, un échec à parer, deux pièces
+  qui y vont, un signe de prise sans rien à prendre…) et propose les coups les plus probablement voulus : une lettre
+  mal lue (*la lettre B lue N*), une case mal lue (*la case d2 lue d3*), le signe de prise écrit ou oublié, une autre
+  pièce du même type, le coup interverti avec le suivant du même camp, ou une paire de coups oubliée avant lui. Chacun
+  dit jusqu'où les coups en attente se jouent alors : *tous les 46, jusqu'à 37.c7* ou *11 coups, s'arrête à 20.Qh5*,
+  avec une barre. Ils sont classés selon ce nombre ; à nombre égal, la ligne qui coûte le moins juste après la
+  réparation passe d'abord (le matériel deux demi-coups après elle : un coup qui donne la dame pour rien passe après),
+  puis une lettre ou une case avant le signe de prise, une autre pièce ou une interversion, et une paire en dernier.
+  Une paire n'est proposée que quand elle laisse la feuille se jouer au moins aussi loin que la meilleure des autres,
+  pour les trois coups de l'autre camp au plus qui la font aller le plus loin. Le coup choisi s'affiche en flèche sur
+  l'échiquier, et la souris sur un candidat montre ses coups.
+- **Ses touches** : **Entrée** prend le coup choisi (un champ de saisie vide le prend aussi), **1** à **4**
+  choisissent, *Corriger à la main* met le premier coup en attente dans le champ de saisie pour l'écrire comme il
+  devrait se lire, **Échap** laisse les coups en attente pour plus tard (*Réparer* ou Ctrl+K *Réparer les coups en
+  attente* fait revenir le panneau), **Ctrl+Z** reprend une réparation. Après une réparation, les coups en attente sont
+  rejoués : ceux qui se jouent deviennent des coups, et si un autre ne peut pas être joué, le panneau revient pour lui.
+- **Une paire oubliée.** Quand un seul coup de l'autre camp permet au coup en attente de se jouer, le panneau le dit :
+  *21…Qh4 est le seul coup après lequel Qxh4 se joue aussi loin*. Quand les coups oubliés sont joués sur l'échiquier
+  avant lui, les coups en attente se jouent aussitôt. Les coups du camp au trait qui conviennent avant lui sont ordonnés
+  par votre moteur d'analyse (une courte recherche de quelques secondes en arrière-plan, jamais pendant l'une de vos
+  parties jouées en ligne), sinon par les parties des arbres de vos bases, sinon par ordre alphabétique ; le premier est
+  proposé, et *Un autre coup avant lui…* prend celui de votre feuille.
+- **Ctrl+V** d'une feuille entière qui s'arrête à un coup joue les coups jusqu'à lui ; la suite reste en attente en
+  orange, réparée de la même façon. Ouvrir un fichier PGN le lit comme avant : une ligne s'arrête à son premier coup
+  illégal.
+- **Une paire insérée ou retirée.** Le bouton droit sur un coup de la notation propose *Insérer deux coups avant…* (le
+  champ de saisie prend les deux coups, un de chaque camp : `Rf1 Qh4`) et *Retirer ce coup et sa réponse*. Dans les
+  deux cas, le reste de la ligne est rejoué, ses commentaires et ses temps gardés ; un coup qui ne convient plus reste en
+  attente en orange, avec le même panneau, et une variante d'un coup qui ne se joue plus part. *Retaper ce coup…* (ou un
+  double clic sur un coup) ouvre le champ de saisie sur lui : un autre coup prend sa place et le reste est rejoué.
+  Ctrl+Z annule chacun d'eux.
+
+**Les temps de pendule.** Un temps tapé après le coup, dans le même champ, s'écrit avec lui : `Bd3 1:12` est le temps
+restant après le coup (`[%clk]` dans le PGN), `Bd3 +3:40` le temps qu'il a pris (`[%emt]`). `1:12` se lit en heures et
+minutes quand l'en-tête TimeControl de la partie donne une heure ou plus, ou aucune, et en minutes et secondes en
+dessous d'une heure ; `1:12:30` est toujours en heures, minutes et secondes, et le temps passé s'écrit `+m:ss` ou
+`+h:mm:ss`. Un temps seul (`1:12`) va sur le coup affiché. Un temps qui n'en est pas un (`1:72`) est signalé dans le
+champ, et rien n'est joué. Quand la partie a des temps, tapés ou lus, ils s'affichent en petit et en gris après chaque
+coup (pas à côté de l'évaluation d'un moteur de tournoi, qui dit son propre temps), et dans les barres des joueurs comme
+pour les parties jouées en ligne. `1-0`, `0-1` ou `1/2` tapé dans le champ de saisie, puis Entrée, donne le résultat de
+la partie.
+
+**Les parties d'un événement.** Ctrl+K *Préparer les parties d'un événement…* affiche une feuille à la place de la liste
+de la base choisie : l'événement, son lieu, la date de la première ronde et l'intervalle des rondes (toutes le même
+jour, chaque jour, chaque semaine), la cadence comme les joueurs l'écrivent (`90 min + 30 s`, `90+30`) ou comme le PGN
+l'écrit (`5400+30`), et les joueurs, un par ligne avec leur Elo (`Martin, Paul 1920` ; Tab complète un nom d'après ceux
+de la base). Les appariements sont un toutes rondes, selon les tables de Berger de la FIDE (avec un nombre impair de
+joueurs, l'un est exempt à chaque ronde ; toutes les parties sont créées d'un coup), ou ronde par ronde, comme un
+suisse : la ronde 1 proposée par Elo (la moitié haute contre la moitié basse) ou dans l'ordre de la liste (le premier
+contre le deuxième…), un clic sur deux joueurs les échangeant et ⇄ les couleurs d'un échiquier ; Ctrl+K *Ajouter une
+ronde à …* ajoute la ronde suivante, proposée selon les points, modifiable de la même façon. L'aperçu montre les
+échiquiers d'une ronde et combien de parties seront créées. **Entrée** les crée, vides, chacune avec ses en-têtes :
+Event, Site, la Date de sa ronde, Round, Board, White, Black, leurs Elo, TimeControl et Result `*`, en une seule
+écriture dans la base ; **Ctrl+Z** les reprend tant qu'aucune n'a de coups ; **Échap** quitte la feuille.
+
+Ctrl+K *Saisir la partie suivante de …* ouvre sur l'Échiquier la première partie sans coups. Un bandeau au-dessus de la
+notation dit où elle se trouve : *Championnat du club 2024 · ronde 3, échiquier 2 · Garcia – Martin · 9 sur 28
+saisies*. **Ctrl+Entrée** (*Enregistrer et suivante*) enregistre la partie dans la base et ouvre la suivante sans
+coups, dans l'ordre des rondes et des échiquiers ; **Ctrl+←** et **Ctrl+→** vont à la partie précédente et à la
+suivante. *Rondes* déplie la grille des rondes et des échiquiers sous le bandeau : en gris une partie saisie, en
+surbrillance celle de l'Échiquier, simple une partie à saisir ; un clic l'ouvre.
 
 ### Flèches et cases
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1702,12 +1975,13 @@ vérification de l'éditeur dit sinon pourquoi) ; *Revenir à la partie* le quit
 seules échangées* et *Départ Chess960 au hasard* sont aussi dans Ctrl+K.
 
 ### Rejouer une partie automatiquement
-<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+<!-- en: replaying-a-game-by-itself 6418a088 -->
 
 Sur l'Échiquier d'étude, Espace ou le bouton de lecture à côté des boutons de navigation rejoue la partie à partir du
 coup affiché, un coup toutes les 1, 2, 4 ou 8 secondes (choisi à côté du bouton, et gardé) ; un coup commenté reste
 deux fois plus longtemps. Échap, une touche de navigation ou un clic sur l'échiquier l'arrête, et elle s'arrête à la
-fin de la ligne.
+fin de la ligne. Quand une vidéo ou une leçon est à côté de la partie, Espace la lit et la met en pause à la place (voir
+[Une vidéo à côté de la partie](#une-vidéo-à-côté-de-la-partie)).
 
 Les parties de la liste d'une base se rejouent l'une après l'autre en vitrine : dans la liste, Ctrl+K *Rejouer ces
 parties en vitrine* prend les parties choisies, sinon la liste telle qu'elle est filtrée. L'échiquier remplit la page,
@@ -1715,6 +1989,166 @@ avec les joueurs au-dessus et en dessous de lui, le coup et la place de la parti
 cliquer. Espace met en pause, la flèche droite passe à la partie suivante, Échap termine la vitrine ; après la dernière
 partie, elle recommence, à moins que Ctrl+K *La vitrine : s'arrêter après la dernière partie* n'ait été choisi. Ni
 l'une ni l'autre ne démarre pendant une partie jouée en ligne ou contre un moteur.
+
+### Une vidéo à côté de la partie
+<!-- en: a-video-beside-the-game 170d4ac4 -->
+
+Une vidéo faite ailleurs (une leçon filmée au club, un direct, un commentaire enregistré avec un autre programme) peut
+être jointe à la partie de l'Échiquier d'étude et lue à côté d'elle, au rythme de ses coups.
+
+**La joindre.** Ctrl+K *Joindre une vidéo…*, ou *Joindre une vidéo…* dans le menu d'un coup (clic droit dans la
+notation), ouvre la boîte de dialogue de fichiers du système. RookStudio lit les fichiers MP4, MOV, MKV, WebM et Ogg
+dont les images sont en H.264, HEVC, VP8, VP9 ou AV1 et le son en AAC, MP3, Opus, Vorbis ou FLAC ; un autre fichier est
+refusé avec ce qu'il contient. Une carte dans la page montre alors son nom, sa taille et sa durée, et deux choix :
+
+- *La copier à côté de la base* (par défaut) : le dossier des médias de la partie garde sa propre copie, qui suit la
+  base. Un gros fichier est copié en arrière-plan, avec sa progression ; Échap arrête la copie.
+- *La laisser où elle est* : rien n'est copié, et la partie renvoie au fichier là où il est. Si le fichier est déplacé
+  ou supprimé, le panneau vidéo le dit et propose *Le retrouver…*.
+
+Entrée la joint, Échap annule. La partie a alors un en-tête `[Media "…"]`, que les autres programmes ignorent ; Ctrl+S
+l'enregistre avec la partie, comme toute modification.
+
+**Où elle est gardée.** À côté de la base, dans un dossier à part : *Club 2024.fcgdb.media/k3v9x2qd/* (les lettres sont
+celles de la partie, choisies une fois). Une partie d'un fichier PGN garde ses médias à côté du fichier
+(*games.pgn.media/…*). Une partie encore enregistrée nulle part les garde dans votre profil jusqu'à son enregistrement
+dans une base, où ils la suivent ; un fichier PGN où elle est enregistrée en reçoit une copie à côté de lui. Le dossier
+contient la vidéo (quand elle est copiée) et `media.json`, qui dit où est la vidéo et quand chaque coup est atteint.
+
+**La regarder.** La vidéo se place au-dessus des onglets de la colonne, à la largeur de la colonne, pas plus haute
+qu'environ 40 % de la fenêtre, et moins haute quand les coups ont besoin de la place : sous elle, la notation garde
+environ huit lignes de coups, un quart de la fenêtre sur une plus grande. Quand la vidéo ferait moins de 120 pixels, les
+barres de symboles de l'onglet Coups et son paragraphe de touches laissent la place aux coups : *Symboles ▸* fait
+revenir les barres, et les touches sont dans l'infobulle de *(?)* à côté, et sous F1. Dans une fenêtre trop petite même
+pour cela, la vidéo se replie d'elle-même sur son titre, le son et le suivi de l'échiquier continuant ; sa flèche
+l'affiche quand même à 120 pixels. La flèche à sa gauche la replie (le son continue) et × la ferme (Ctrl+K *Afficher la
+vidéo* la rouvre). L'échiquier reste où il est : une partie à la fois. Sous l'échiquier :
+
+- *−10 s*, *▶ 06:40 / 18:05* (lecture ou pause), *+10 s*, et *1× · 1.5×* : à 1.5×, la voix garde sa hauteur ;
+- la ligne de temps : un clic ou un glissement y va ; une marque signale chaque coup synchronisé avec elle.
+
+<kbd>Espace</kbd> lit et met en pause tant que la vidéo est là (sinon, elle rejoue la partie automatiquement),
+<kbd>Maj</kbd>+<kbd>←</kbd> et <kbd>Maj</kbd>+<kbd>→</kbd> reculent et avancent de dix secondes ; ces touches peuvent
+être changées (voir [Vos touches, et les réglages aux valeurs
+d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)). La vidéo se met en pause quand vous quittez l'Échiquier.
+
+**La synchroniser avec les coups.** Activez *Synchroniser avec les coups* au-dessus de la vidéo, et lancez-la : quand un
+coup est atteint dans la vidéo, cliquez dessus dans la notation, ou appuyez sur <kbd>→</kbd> pour aller au coup
+suivant. Le coup est marqué au temps de la vidéo : *▶ 6:40* en petit et en bleu devant lui. Un clic droit sur le
+repère, ou sur le coup, propose *Retirer son temps*. Désactivez *Synchroniser avec les coups* pour regarder.
+
+**La relire.** La synchronisation désactivée et la vidéo en lecture, l'échiquier va au dernier coup marqué dont le temps
+est passé, et la notation le montre. Un clic sur un coup marqué, ou sur son *▶ 6:40*, va à son moment dans la vidéo ;
+un coup sans repère ne fait rien à la vidéo. Un repère reste sur son coup quoi que vous ajoutiez, supprimiez ou
+commentiez ailleurs dans la partie ; il n'est perdu que quand un coup qui y mène est modifié.
+
+**Copies et suppressions.** Une partie enregistrée en copie dans une autre base (Ctrl+Maj+S), ou copiée là depuis la
+page Bases, emporte une copie de son dossier des médias : les deux parties ne partagent rien. Une copie dans la même
+base reçoit un dossier à elle. Supprimer une partie laisse son dossier des médias à côté de la base, même après le
+compactage de la base : supprimez le dossier vous-même quand vous n'en voulez plus.
+
+**La page de la partie.** *Exporter…*, *Page HTML* : une partie avec une vidéo s'enregistre en dossier, `index.html` et
+la vidéo à côté (copiée, même quand elle était liée). Dans le navigateur, l'échiquier suit la vidéo comme dans
+RookStudio, et un clic sur un coup marqué va à son moment ; Espace lit et met en pause. Une partie sans vidéo reste un
+seul fichier. Le PDF imprime la partie, sans la vidéo.
+
+Pendant votre propre partie sur Lichess, le panneau vidéo reste fermé. D'autres programmes appellent cela joindre un
+média à une partie, ou la synchronisation vidéo.
+
+### Une leçon enregistrée sur l'échiquier
+<!-- en: a-lesson-recorded-on-the-board f8c28c33 -->
+
+Un entraîneur explique une partie à voix haute. Sur l'Échiquier d'étude, RookStudio enregistre ensemble la voix et
+l'échiquier : les coups joués, les flèches et les cases dessinées, et les allers-retours dans la partie, chacun à son
+moment. À la relecture, l'échiquier suit la voix, et un clic sur un coup va au moment où il a été montré. Rien ne quitte
+l'ordinateur.
+
+**Le microphone.** *Réglages* > *Apparence* > *Microphone*, sous les sons : celui par défaut du système, ou un
+microphone par son nom (↻ cherche celui qui vient d'être branché). *Tester le microphone* montre son niveau pendant que
+vous parlez ; rien n'est enregistré, et le test s'arrête quand vous quittez la page. Sous macOS, le système demande une
+fois si RookStudio peut utiliser le microphone ; sous Windows, un microphone refusé aux applications de bureau
+s'autorise dans *Paramètres › Confidentialité et sécurité › Microphone* de Windows. Si le microphone ne peut pas être
+trouvé ou ouvert, Ctrl+R affiche une carte qui dit lequel et où il se choisit, et *Ouvrir le réglage Microphone* y
+mène.
+
+**L'enregistrement.** <kbd>Ctrl</kbd>+<kbd>R</kbd> sur l'Échiquier le lance. Sous l'échiquier, la barre
+d'enregistrement : un point rouge pendant que le microphone écoute, *Enregistrement 04:12*, le chapitre (*chapitre 2 ·
+Le plan des Noirs*), le nom du microphone et son niveau. Pendant ce temps, sur une partie qui a déjà une vidéo ou une
+leçon, le panneau au-dessus des onglets de la colonne liste les chapitres de la leçon jusqu'ici ; la vidéo attend la fin
+de l'enregistrement. Ensuite, expliquez, et utilisez l'échiquier comme d'habitude :
+
+- les coups que vous jouez entrent dans la partie là où vous les jouez, en variantes quand ils la quittent ;
+- les flèches et les cases que vous dessinez (bouton droit : Maj rouge, Alt bleu, les deux jaune) sont enregistrées à
+  mesure que vous les dessinez ;
+- les allers-retours (les flèches, un clic sur un coup) sont enregistrés aussi : la relecture les suit.
+
+*Pause* arrête la voix et son horloge ; *Reprendre* continue. *Nouveau chapitre* (<kbd>Alt</kbd>+<kbd>C</kbd> pendant
+l'enregistrement) commence un chapitre à ce moment : son titre se tape sur place et Entrée le garde ; Échap garde son
+nom par défaut, *Chapitre 3*, que la barre montre alors seul (*chapitre 3*, et *chapitre 2 · Le plan des Noirs* une
+fois nommé). Vous pouvez écrire des commentaires pendant ce temps ; ils sont gardés, pas enregistrés. Annuler et
+supprimer des coups sont refusés pendant l'enregistrement, puisque cela réécrirait ce que la leçon a déjà dit.
+<kbd>Ctrl</kbd>+<kbd>R</kbd> de nouveau (ou *Arrêter*) termine l'enregistrement ; le panneau le relit ensuite, ou
+montre de nouveau la vidéo s'il en montrait une avant, la leçon à un clic sur *Leçon · Vidéo*. Après lui,
+<kbd>Ctrl</kbd>+<kbd>Z</kbd> reprend tous les coups que l'enregistrement a ajoutés, en une étape ; la voix et ce qu'elle
+a montré sur l'échiquier restent, et les moments qui montrent un coup qui n'est plus dans la partie sont sautés à la
+lecture, ce que la leçon dit une fois.
+
+Une partie a une seule leçon. <kbd>Ctrl</kbd>+<kbd>R</kbd> sur une partie qui en a une la continue à sa fin, dans un
+nouveau chapitre, et la barre le dit.
+
+**Où elle est gardée.** Dans le dossier des médias de la partie, à côté de sa base (voir [Une vidéo à côté de la
+partie](#une-vidéo-à-côté-de-la-partie)) : la voix (Ogg Opus, environ 11 Mo par heure), et ce qu'elle a montré sur
+l'échiquier, moment par moment, avec ses chapitres dans `media.json`. La partie nomme son dossier dans son en-tête
+`[Media "…"]` ; enregistrez la partie (Ctrl+S) comme pour toute modification. La voix et les changements de l'échiquier
+sont écrits à mesure : si RookStudio ou l'ordinateur s'arrête pendant un enregistrement, quelques secondes au plus sont
+perdues, et la prochaine fois que la partie est sur l'Échiquier, une carte annonce *Une séance d'enregistrement a été
+interrompue à 12:40* : *La garder* (ses coups reviennent dans la partie) ou *La retirer*, les fichiers qui partent
+nommés d'abord.
+
+**La relire.** Le panneau lit la leçon avec les commandes de la vidéo : *−10 s*, *▶ 06:40 / 18:05*, *+10 s*, *1× ·
+1.5×*, et la ligne de temps, une marque à chaque chapitre. À la place d'une image, les chapitres : *1 · La française,
+variante d'avance (0:00)*, *Chapitre 2 (4:00)* pour un chapitre qui a gardé son nom par défaut…, celui en cours en
+bleu, chacun à un clic. L'échiquier suit la voix : ses positions, flèches et cases telles qu'elles étaient. Un clic sur
+un coup va au premier moment où la leçon l'a montré (son infobulle dit quand) ; un coup qu'elle n'a jamais montré ne
+fait rien. *▶ 6:40* devant un coup marque, avec parcimonie, le premier coup de chaque chapitre et les coups sur lesquels
+la leçon reste dix secondes ou plus la première fois qu'elle les montre, là où la voix en parle. <kbd>Espace</kbd> lit
+et met en pause, <kbd>Maj</kbd>+<kbd>←</kbd> et <kbd>Maj</kbd>+<kbd>→</kbd> reculent et avancent de dix secondes,
+<kbd>Alt</kbd>+<kbd>←</kbd> et <kbd>Alt</kbd>+<kbd>→</kbd> vont au chapitre précédent et au suivant (aussi dans
+Ctrl+K). Vos propres gestes sur l'échiquier mettent la leçon en pause et agissent comme d'habitude ; ▶ reprend là où
+elle en était. Une partie avec une vidéo et une leçon lit l'une à la fois : *Leçon · Vidéo* dans le titre du panneau,
+un clic sur l'autre la choisissant.
+
+**La retirer.** Ctrl+K *Retirer la leçon…*, ou la même ligne dans le menu d'un coup : une carte montre sa durée, ses
+chapitres, combien de changements d'échiquier elle contient, et les fichiers qui partent ; Entrée les retire. Les coups
+qu'elle a ajoutés restent dans la partie, et une vidéo jointe reste.
+
+**La page de la partie.** *Exporter…*, *Page HTML* : une partie avec une leçon s'enregistre en dossier, `index.html`, la
+voix et les images à côté. Dans le navigateur, la leçon se rejoue comme dans RookStudio : l'échiquier suit la voix
+(coups, flèches, cases), les chapitres sont listés, un clic sur un coup va à son moment, Espace et Maj+flèches
+fonctionnent. Le PDF imprime la partie et ses images, pas la leçon.
+
+Il n'y a ni enregistrement ni panneau de relecture pendant votre propre partie sur Lichess. D'autres programmes appellent
+cela un enregistrement d'écran, une voix off ou un commentaire audio.
+
+### Une image dans un commentaire
+<!-- en: a-picture-in-a-comment a019012d -->
+
+Une photo de la salle du tournoi, le scan d'une feuille de partie, un dessin : un commentaire peut montrer une image sous
+lui.
+
+Pendant l'écriture d'un commentaire, <kbd>Ctrl</kbd>+<kbd>L</kbd> ouvre la carte des liens : choisissez *Une image…*,
+tapez sa légende si vous le souhaitez (elle est facultative), puis *Choisir l'image…* : la boîte de dialogue de fichiers
+du système prend un fichier JPEG ou PNG. RookStudio le copie dans le dossier des médias de la partie (*pictures/*), et
+le commentaire garde une commande qui le nomme, `[%rs picture "pictures/round3.jpg" "caption"]`, que les autres
+programmes ignorent. Entrée garde le commentaire.
+
+L'image s'affiche sous le commentaire dans la notation, haute d'environ 96 pixels, sa légende dessous. Un clic
+l'agrandit par-dessus la notation ; un clic ou Échap ramène les coups. Un clic droit propose *Retirer l'image du
+commentaire* (son fichier reste dans le dossier). Une image dont le fichier manque montre son nom et *Le retrouver…*,
+qui met le fichier que vous choisissez là où le commentaire l'attend.
+
+La page de la partie (*Exporter…*, *Page HTML*) devient un dossier avec ses images, un clic les agrandissant dans la
+page ; le PDF les imprime sous leurs commentaires.
 
 ### En-têtes
 <!-- en: headers 4e8fbaae -->
@@ -1728,13 +2162,15 @@ s'ajoute par son nom. Chaque champ changé est une modification (Ctrl+Z) ; Entr�
 champ sa valeur.
 
 ### Enregistrer une partie
-<!-- en: saving-a-game ca08879e -->
+<!-- en: saving-a-game d955858a -->
 
 Ctrl+S enregistre la partie là où elle doit aller : une partie ouverte depuis une base y retourne, sous son numéro ;
 une partie d'un fichier PGN retourne dans le fichier, à sa place (le fichier est réécrit aussitôt, ses autres parties
 telles quelles). Toute autre partie ouvre un menu sous *Enregistrer*, où Entrée prend la première ligne : l'une de vos
 bases (celle de la dernière fois en premier), un nouveau fichier PGN, ou la fin d'un fichier PGN. Ctrl+Maj+S
-enregistre une copie de n'importe quelle partie ailleurs. Une partie sans joueurs ouvre d'abord ses en-têtes.
+enregistre une copie de n'importe quelle partie ailleurs. Une partie sans joueurs ouvre d'abord ses en-têtes. Les
+médias d'une partie (sa vidéo, sa leçon, les images de ses commentaires) partent avec elle, une copie emportant une copie
+d'eux : voir [Une vidéo à côté de la partie](#une-vidéo-à-côté-de-la-partie).
 
 Une base dans laquelle un autre programme écrit est en lecture seule pendant ce temps : la partie reste modifiée ici
 jusqu'à ce qu'elle puisse être enregistrée.
@@ -1795,12 +2231,13 @@ la position, sous les noms de Lichess, s'affiche au-dessus des coups quelle que 
 clic la montre dans le catalogue (voir [Le catalogue des ouvertures](#le-catalogue-des-ouvertures)).
 
 ### Parties de référence
-<!-- en: reference-games c45f1d18 -->
+<!-- en: reference-games 28f65a51 -->
 
 L'onglet Références cherche les parties les plus fortes de la position dans vos bases, en arrière-plan : les plus
 fortes d'abord (selon le classement moyen des joueurs), puis les plus récentes ; un clic en ouvre une. Tôt dans
 l'ouverture, trop de parties atteignent la position pour chercher les plus fortes : l'onglet Arbre en dit plus.
-*Toutes les parties de la position dans « … »* les liste dans la base.
+*Toutes les parties de la position dans « … »* les liste dans la base. Pour les écrire dans la partie, voir [Une partie
+annotée avec les parties antérieures](#une-partie-annotée-avec-les-parties-antérieures).
 
 ### L'onglet Finales
 <!-- en: the-endgames-tab 330bcfca -->
@@ -2048,6 +2485,64 @@ pions passés, attaques doubles, pièces fortes), jusqu'à un coup donné. Une l
 réglages d'origine* les remettent. L'annotation tourne en arrière-plan ; ce qu'un annotateur a écrit reste (un coup
 qu'il a jugé garde son symbole), et Ctrl+Z retire toute l'annotation.
 
+### Une partie annotée avec les parties antérieures
+<!-- en: a-game-annotated-with-earlier-games 6a909a6f -->
+
+Ctrl+K *Annoter avec les parties antérieures…* sur l'Échiquier d'étude écrit dans la partie ce qu'ont joué les parties
+antérieures de sa ligne. Une feuille prend la place des coups : ce qui sera écrit s'affiche en bleu dans un aperçu de la
+notation, les réglages à côté (dessous quand la colonne est étroite), et une ligne dit ce qui est lu (*Lu dans Mes
+bases : 3 bases, 2 400 000 parties*). Les bases sont lues en arrière-plan, avec les positions lues jusqu'ici ; Échap
+annule. **Entrée** écrit tout, **Échap** revient. Ctrl+Z reprend tout d'un coup, et *Nettoyer la partie…* retire plus
+tard les variantes et les commentaires.
+
+- **Les écarts, en courtes variantes** (proposé). La ligne de la partie est parcourue de son premier coup à sa
+  nouveauté. À chaque coup où les parties antérieures ont joué un autre coup plus souvent que celui de la partie (une
+  égalité laisse la partie sur la voie principale : rien n'est écrit), la partie la plus forte d'un autre coup (le
+  classement moyen des joueurs, puis la plus récente, comme le dit l'onglet Références), quand elle est classée
+  au-dessus des joueurs de la partie (n'importe quelle partie quand la partie n'a pas de classements), voit ses coups
+  suivants écrits en variante, six demi-coups par défaut, terminée par ses joueurs, son année et son résultat :
+  *(6.Be2 cxd4 7.cxd4 Nh6 8.b3 Nf5 Sorel – Vidal, 2019, ½-½)*. Les coups sont comptés dans toutes les sources, les
+  maîtres de Lichess aussi. Une variante par coup au plus. À la nouveauté, la partie la plus récente qui avait atteint
+  la position, quelle que soit sa force, *la dernière partie connue ici*. Une variante que la partie a déjà, commençant
+  par le même coup, est laissée telle quelle.
+- **Les parties suivies, en commentaires.** Plus court à lire : là où la partie la plus forte qui avait suivi la ligne
+  jusque-là cesse de la suivre, son nom après le dernier coup qu'elles avaient en commun, *jusqu'ici : Kovacs – Ibarra,
+  2022, 1-0* ; puis la plus forte suivante qui la suit encore, jusqu'à la nouveauté.
+
+Dans les deux cas, la nouveauté reçoit **N** : le premier coup qu'aucune partie antérieure n'avait joué, à moins qu'une
+partie antérieure n'ait atteint la position d'après par d'autres coups, comme le dit la théorie du bilan ; un coup qui a
+déjà N n'en garde qu'un. Un commentaire avant le premier coup dit jusqu'où allait la théorie : *Parties antérieures (Mes
+bases) : 1 860 parties jusqu'à 10…Kb8 ; la partie quitte la théorie à 11.Bh3.* Un coup de théorie est un coup qu'au
+moins cinq parties antérieures ont joué (un réglage, de 1 à 100). Les commentaires sont écrits en texte simple, ou dans
+la langue de l'interface là où le commentaire a déjà des langues marquées (voir [Un commentaire en plusieurs
+langues](#un-commentaire-en-plusieurs-langues)). Un clic sur les joueurs d'une référence ouvre leur partie, quand elle
+vient d'une de vos bases.
+
+**Antérieure** veut dire jouée avant la date de la partie, comparée sur ce que disent les deux dates : une partie de la
+même année sans son mois n'est pas comptée ; une partie sans date compte comme antérieure, et une partie à annoter sans
+date prend toutes les parties. La partie elle-même et ses copies ne comptent jamais : sa propre fiche dans la base, une
+partie de son année qui seule a joué sa nouveauté et, pour une partie sans date, une partie des mêmes joueurs et de la
+même longueur. Tôt dans l'ouverture, les positions qu'atteignent plus d'un dixième des parties (ou plus de 50 000)
+n'ont pas de référence : la partie la plus forte y a joué une autre ouverture, et l'onglet Arbre en dit plus.
+
+**Lire dans.** *Mes bases* (chacune de vos bases de la page Bases), *Une base choisie…* (une de plus, ou seule : celle
+d'un tournoi, un fichier ouvert, l'une des vôtres), et *Lichess · Masters* une fois votre compte Lichess associé,
+décoché par défaut. Les maîtres sont interrogés avec une requête pour chaque position de la ligne et une de plus pour
+chaque référence écrite, une à la fois, et la feuille les compte (*Lichess Masters : 23 requêtes*). Seul le FEN de la
+position part vers Lichess, avec votre jeton, et rien de vos bases ; les parties des maîtres des années antérieures à
+celle de la partie sont comptées. Si Lichess cesse de répondre, la feuille dit où et pourquoi, et vos bases continuent
+seules. La commande est refusée pendant qu'une de vos parties se joue sur Lichess. Sans base, la feuille le dit et
+propose d'en choisir une. Les réglages sont gardés pour la fois suivante ; *Les réglages d'origine* les rétablit.
+
+**De nombreuses parties.** Dans la liste de la page Bases, Ctrl+K *Annoter avec les parties antérieures…* fait de même
+pour les parties choisies, celles du filtre ou toute la base, avec les mêmes réglages, en arrière-plan avec sa
+progression et *Annuler*. Au-delà de 1 000 parties, une version de la base est gardée d'abord ; Ctrl+Z l'annule d'un
+seul geste. Lichess n'y est pas proposé : une requête pour chaque position de chaque partie, ce serait trop. Quand la
+base annotée est l'une de celles lues, chaque partie compte les autres selon leur date, jamais elle-même.
+
+D'autres programmes appellent ces parties des parties de référence, et le premier coup qu'aucune partie antérieure
+n'avait joué une nouveauté (NT).
+
 ### Chaque coup expliqué
 <!-- en: every-move-explained 5f600fec -->
 
@@ -2102,7 +2597,7 @@ qu'établissent le moteur, vos bases et les faits. Les deux sont verrouillés pe
 Lichess, et masqués pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Exporter et imprimer
-<!-- en: exporting-and-printing b05606e8 -->
+<!-- en: exporting-and-printing bcdeab8f -->
 
 *Exporter…* sous l'Échiquier d'étude, à côté de *Copier le FEN* et de *lichess.org…*, ouvre la feuille Export à la
 place de la page ; Échap y revient. Ses formats sont des pastilles en haut, celui choisi la dernière fois déjà choisi
@@ -2121,7 +2616,12 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   l'enregistrement. Depuis la page Bases, ou depuis la page Échiquier quand sa partie a été ouverte depuis la liste
   d'une base, la page contient cette partie ou les parties du filtre, choisies dans une liste en haut
   (<kbd>Page préc.</kbd>, <kbd>Page suiv.</kbd>) ; au-delà de 200 parties elle serait trop lourde à ouvrir, et la
-  feuille demande : une page par partie dans un dossier, avec leur liste (`index.html`), ou les 200 premières.
+  feuille demande : une page par partie dans un dossier, avec leur liste (`index.html`), ou les 200 premières. Une
+  partie avec une vidéo, une leçon ou des images dans ses commentaires s'enregistre en dossier : la page, `index.html`,
+  qui rejoue la partie au rythme de sa vidéo ou de sa leçon, et ses médias à côté d'elle (voir [Une vidéo à côté de la
+  partie](#une-vidéo-à-côté-de-la-partie), [Une leçon enregistrée sur
+  l'échiquier](#une-leçon-enregistrée-sur-léchiquier)). Une partie aux commentaires en plusieurs langues montre la
+  langue du navigateur du lecteur.
 - **Diagramme, PNG ou SVG** : la position affichée, avec les flèches et les cases dessinées à ce coup (le bouton
   droit), les coordonnées, un point près du bord du camp au trait, les Noirs en bas quand c'est aux Noirs de jouer (si
   coché), le dernier coup (si coché) et une légende sous l'échiquier, qui commence par *Trait aux Blancs* et s'écrit
@@ -2140,8 +2640,10 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   *Enregistrer le PDF…* le garde là où vous le choisissez. Le papier est A4 ou Letter, selon la langue et le pays du
   système, ou comme choisi. Une partie s'imprime sur une ou deux colonnes, ses en-têtes en haut de la page, avec des
   diagrammes à ses moments clés (les erreurs du bilan, sinon les coups marqués !!, ??, ? et !), à chaque commentaire
-  avec des flèches ou des cases (ou `[#]`), tous les 10 coups, ou aucun ; les commentaires de l'assistant et les
-  évaluations à côté des coups quand c'est coché. Son texte peut être sélectionné et copié : ses polices sont
+  avec des flèches ou des cases (ou `[#]`, ou un diagramme marqué avec Ctrl+D), tous les 10 coups, ou aucun ; les
+  commentaires de l'assistant et les évaluations à côté des coups quand c'est coché ; les images des commentaires sous
+  eux ; un commentaire écrit en plusieurs langues dans la langue de l'interface ou dans toutes (*Commentaires en*). Son
+  texte peut être sélectionné et copié : ses polices sont
   incorporées, Inter, et la police chinoise du système quand la page a des caractères chinois. Quand le système n'a pas
   de lecteur de fichiers PDF, le PDF est enregistré et son dossier s'ouvre.
 - **PGN**, depuis la page Bases : la partie choisie ou les parties du filtre. *Écrire les noms dans les parties*
@@ -2734,7 +3236,7 @@ bases : leurs parties listées et cherchées comme celles d'une base, mises à j
 parties qu'un tournoi termine, un fichier qui a grandi ou changé). Ils ne sont ni importés ni supprimés.
 
 ### Bases ChessBase
-<!-- en: chessbase-databases 3da99106 -->
+<!-- en: chessbase-databases 969d4ed7 -->
 
 Une base ChessBase déposée sur la page Bases, ou choisie avec *Importer un fichier…*, est copiée dans une base
 RookStudio : son .cbh ou son .2cbh (ou n'importe lequel de ses fichiers), ou une archive qui en contient une, .cbv ou
@@ -2745,13 +3247,14 @@ archive est décompressée pendant sa lecture. Le mot de passe d'un .cbz ou d'un
 le champ lance la copie) et n'est pas gardé ; un mauvais mot de passe y est signalé aussitôt, pour être retapé, avant
 que rien ne soit copié.
 
-La copie garde les coups et leurs variantes, les commentaires avant et après les coups (un texte en plusieurs
-langues : l'anglais d'abord, les autres après lui), les symboles, les cases et flèches colorées, les pendules et le
-temps passé, les évaluations des moteurs, les médailles (une balise *Medals*), les positions critiques et les cadences.
-Les questions d'entraînement, les images, sons et vidéos, les liens web, les parties citées, les structures de pions
-et trajets de pièces, les couleurs de variantes et les textes (articles) restent dehors : le rapport de fin les compte
-par type. Importée de nouveau (après l'ajout de nouvelles parties dans ChessBase), la base n'apporte que ses nouvelles
-parties. Les noms des joueurs sont écrits comme la base les écrit, « Nom, Prénom ».
+La copie garde les coups et leurs variantes, les commentaires avant et après les coups (un texte en plusieurs langues
+garde chacune à part, voir [Un commentaire en plusieurs langues](#un-commentaire-en-plusieurs-langues)), les symboles,
+les cases et flèches colorées, les pendules et le temps passé, les évaluations des moteurs, les médailles (une balise
+*Medals*), les positions critiques et les cadences. Les questions d'entraînement, les images, sons et vidéos, les liens
+web, les parties citées, les structures de pions et trajets de pièces, les couleurs de variantes et les textes
+(articles) restent dehors : le rapport de fin les compte par type. Importée de nouveau (après l'ajout de nouvelles
+parties à la base), elle n'apporte que ses nouvelles parties. Les noms des joueurs sont écrits comme la base les écrit,
+« Nom, Prénom ».
 
 ### Bases Scid
 <!-- en: scid-databases dabf9889 -->

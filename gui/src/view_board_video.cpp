@@ -777,7 +777,8 @@ void App::drawVideoPanel() {
         layoutVideo(width, ImGui::GetContentRegionAvail().y);
     if (!lesson && !v.folded && v.auto_folded) {
         ImGui::PushTextWrapPos();
-        ImGui::TextDisabled("%s", TR("Folded: the window leaves the moves no room for it. The arrow shows it small."));
+        ImGui::TextDisabled("%s", TR("Folded: the window has no room for the video and the moves together. The arrow "
+                                     "shows it anyway, small."));
         ImGui::PopTextWrapPos();
     }
 

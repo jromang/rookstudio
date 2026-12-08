@@ -625,7 +625,7 @@ void App::drawRepairPanel() {
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(waitingColour()), "%s",
                            (n_after > 0 ? trn("{} waits, with {} move after it", "{} waits, with {} moves after it",
                                               n_after, first, n_after)
-                                        : trf("{} waits", first))
+                                        : trf("{} waits, with no move after it", first))
                                .c_str());
         ImGui::SameLine();
         if (ImGui::SmallButton(TR("Repair"))) b.repair_hidden = false;
@@ -671,7 +671,7 @@ void App::drawRepairPanel() {
             std::string from;
             for (std::size_t i = 0; i < fault.pieces.size(); ++i)
                 from += (i == 0 ? "" : i + 1 == fault.pieces.size() ? TR(" and ") : ", ") + squareName(fault.pieces[i]);
-            why = trf("{} cannot be played: the pieces on {} both go to {}; the move must say which.", first, from,
+            why = trf("{} cannot be played: the pieces on {} can each go to {}; the move must say which.", first, from,
                       squareName(fault.square));
             break;
         }
@@ -795,9 +795,9 @@ void App::drawRepairPanel() {
             ImGui::TextUnformatted(reason.c_str());
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_NoNavOverride))
                 ImGui::SetTooltip("%s",
-                                  TR("What the sheet's writing would have misled: a letter, a square, the capture "
-                                     "sign, another piece of the same kind, two moves swapped, a pair of moves "
-                                     "forgotten."));
+                                  TR("What this move supposes was misread or miswritten on the sheet: a letter, a "
+                                     "square, the capture sign, another piece of the same kind, two moves swapped, a "
+                                     "pair of moves forgotten."));
             if (!narrow) ImGui::TableNextColumn();
             const int total = static_cast<int>(n_after);
             const auto goes =

@@ -74,9 +74,13 @@ std::string earlierHead(const commentary::EarlierFindings& f, const ReplayGame& 
         const auto nov = move(*f.novelty);
         if (f.book_plies == 0) {
             if (*f.novelty == 0) return trf("Earlier games of {}: none played {}.", sources, nov);
+            // Its first move played by fewer earlier games than theory takes (fewer than one: none).
+            const auto least = f.theory_games;
+            if (least <= 1)
+                return trf("Earlier games of {}: none played {}; its novelty is {}.", sources, move(0), nov);
             return trn("Earlier games of {}: fewer than {} game played {}; its novelty is {}.",
-                       "Earlier games of {}: fewer than {} games played {}; its novelty is {}.",
-                       std::max<uint64_t>(book, 1), sources, ui::exactCount(std::max<uint64_t>(book, 1)), move(0), nov);
+                       "Earlier games of {}: fewer than {} games played {}; its novelty is {}.", least, sources,
+                       ui::exactCount(least), move(0), nov);
         }
         const auto last = move(f.book_plies - 1);
         if (*f.novelty == f.book_plies)

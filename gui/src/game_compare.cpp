@@ -143,7 +143,7 @@ std::string mergeHeadline(const study::MergeResult& r) {
     if (r.comments > 0) notes.push_back(trn("{} comment", "{} comments", r.comments, r.comments));
     if (r.symbols > 0) notes.push_back(trn("{} symbol", "{} symbols", r.symbols, r.symbols));
     if (r.marks > 0) notes.push_back(trn("{} arrow or square", "{} arrows or squares", r.marks, r.marks));
-    if (!notes.empty()) parts.push_back(trf("{} joined", listed(notes)));
+    if (!notes.empty()) parts.push_back(trf("{} joined to the game's moves", listed(notes)));
     std::string body;
     for (std::size_t i = 0; i < parts.size(); ++i) body += (i == 0 ? "" : ", ") + parts[i];
     if (body.empty()) body = TR("nothing to add");

@@ -5690,6 +5690,9 @@ msgstr[1] ""
 msgid "Earlier games of {}: none played {}."
 msgstr ""
 
+msgid "Earlier games of {}: none played {}; its novelty is {}."
+msgstr ""
+
 msgid "Earlier games of {}: the game follows them to its end ({} game)."
 msgid_plural "Earlier games of {}: the game follows them to its end ({} games)."
 msgstr[0] ""
@@ -6691,7 +6694,7 @@ msgstr ""
 msgid "Fold the video: its sound plays on"
 msgstr ""
 
-msgid "Folded: the window leaves the moves no room for it. The arrow shows it small."
+msgid "Folded: the window has no room for the video and the moves together. The arrow shows it anyway, small."
 msgstr ""
 
 msgid "Folder"
@@ -21574,9 +21577,6 @@ msgstr ""
 msgid "What the players do in the next 15 moves"
 msgstr ""
 
-msgid "What the sheet's writing would have misled: a letter, a square, the capture sign, another piece of the same kind, two moves swapped, a pair of moves forgotten."
-msgstr ""
-
 msgid "What the tables say"
 msgstr ""
 
@@ -21590,6 +21590,9 @@ msgid "What the two engines thought"
 msgstr ""
 
 msgid "What they play"
+msgstr ""
+
+msgid "What this move supposes was misread or miswritten on the sheet: a letter, a square, the capture sign, another piece of the same kind, two moves swapped, a pair of moves forgotten."
 msgstr ""
 
 msgid "What was sent to the engines of its last try and what they answered, their error output included:\n{}"
@@ -27077,7 +27080,7 @@ msgstr ""
 msgid "{} cannot be played: the pawn reaches the last rank without saying what it becomes."
 msgstr ""
 
-msgid "{} cannot be played: the pieces on {} both go to {}; the move must say which."
+msgid "{} cannot be played: the pieces on {} can each go to {}; the move must say which."
 msgstr ""
 
 msgid "{} cannot be played: the {} on {} is pinned to its king."
@@ -28331,6 +28334,9 @@ msgid "{} joined"
 msgid_plural "{} joined"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "{} joined to the game's moves"
+msgstr ""
 
 msgid "{} kept in “Broadcasts”"
 msgid_plural "{} kept in “Broadcasts”"
@@ -29639,6 +29645,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "{} waits for your turn · Esc takes it back"
+msgstr ""
+
+msgid "{} waits, with no move after it"
 msgstr ""
 
 msgid "{} waits, with {} move after it"

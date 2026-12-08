@@ -166,7 +166,7 @@ msgid "(the same)"
 msgstr "（相同）"
 
 msgid "(there already)"
-msgstr ""
+msgstr "（已存在）"
 
 msgid "(twice: give it another book)"
 msgstr "（重复：请给它另一个开局库）"
@@ -221,7 +221,7 @@ msgid "+ The Board's line"
 msgstr "+ 棋盘上的变化"
 
 msgid "+ a language"
-msgstr ""
+msgstr "+ 语言"
 
 msgid "+ a move (SAN), Enter"
 msgstr "+ 着法（SAN），Enter"
@@ -256,7 +256,7 @@ msgid ", and it was played"
 msgstr "，实战走出了它"
 
 msgid ", and the same notes."
-msgstr ""
+msgstr "，注释也相同。"
 
 msgid ", and {} tournament of unknown length"
 msgid_plural ", and {} tournaments of unknown length"
@@ -347,7 +347,7 @@ msgid "1 request in progress"
 msgstr "1 个请求进行中"
 
 msgid "1 to 4 choose · Ctrl+Z takes it back"
-msgstr ""
+msgstr "1 到 4 选择 · Ctrl+Z 撤回"
 
 msgid "1. RookStudio registers the engine with your account (one request, with the token)."
 msgstr "1. RookStudio 为您的账户注册引擎（一次请求，附带令牌）。"
@@ -450,7 +450,7 @@ msgid_plural "A GIF of {} plies: {}"
 msgstr[0] "{} 个半回合的 GIF：{}"
 
 msgid "A JPEG or PNG picture, copied into the game's media folder and shown under the comment; a click on it enlarges it. Other programs call this an image in a comment."
-msgstr ""
+msgstr "一张 JPEG 或 PNG 图片，复制到对局的媒体文件夹中，显示在注释下方；单击即可放大。其他程序称之为注释中的图像。"
 
 msgid "A Lichess name"
 msgstr "Lichess 用户名"
@@ -495,7 +495,7 @@ msgid "A always White"
 msgstr "A 始终执白"
 
 msgid "A and B swapped: B is the Board's game now, A among the recent games"
-msgstr ""
+msgstr "A 和 B 已交换：B 现在是棋盘上的对局，A 移入最近的对局"
 
 msgid "A backup (.zip)…"
 msgstr "备份（.zip）…"
@@ -552,7 +552,7 @@ msgid "A chapter of one of your studies, or of a new one; its link to open or co
 msgstr "成为您的某个研究或新研究中的一章；可打开或复制其链接。"
 
 msgid "A chapter starts here, its title typed in place; the chapters are a click away when the lesson is played back"
-msgstr ""
+msgstr "从此处开始一个章节，就地输入其标题；回放课程时，单击即可转到各章节"
 
 msgid "A character: tick what the position must have."
 msgstr "特征：勾选局面必须具备的内容。"
@@ -561,7 +561,7 @@ msgid "A check"
 msgstr "将军"
 
 msgid "A chosen database…"
-msgstr ""
+msgstr "选择一个数据库…"
 
 msgid "A click adds it to the active repertoire"
 msgstr "单击可加入当前开局体系"
@@ -579,16 +579,16 @@ msgid "A click chooses it, a double click shows it on the Board."
 msgstr "单击选中，双击在棋盘上显示。"
 
 msgid "A click chooses it; Enter takes the one chosen · 1 to 4 choose too"
-msgstr ""
+msgstr "单击选择；Enter 采用所选的一项 · 也可按 1 到 4 选择"
 
 msgid "A click chooses the game; a double click follows it on the board."
 msgstr "单击选择对局；双击在棋盘上跟随它。"
 
 msgid "A click enlarges it"
-msgstr ""
+msgstr "单击即可放大"
 
 msgid "A click enlarges it · a right click takes it out of the comment"
-msgstr ""
+msgstr "单击即可放大 · 右键单击将其从注释中移出"
 
 msgid "A click goes back to the position kept and plays it. Scores are White's."
 msgstr "单击即回到所固定的局面并走出该着法。分数以白方计。"
@@ -603,7 +603,7 @@ msgid "A click goes to the move · the right button: the line it expected, on th
 msgstr "单击转到该着法 · 右键：它预期的变化（在棋盘上显示或作为变化加入），以及按原样复制其注释"
 
 msgid "A click goes to this moment of the video"
-msgstr ""
+msgstr "单击转到视频的这一时刻"
 
 msgid "A click on a break or a move order shows those games in the list."
 msgstr "单击某个兵的突破或着法次序，即可在列表中显示这些对局。"
@@ -651,10 +651,10 @@ msgid "A click opens their dossier."
 msgstr "单击打开其档案。"
 
 msgid "A click or Escape: back to the moves"
-msgstr ""
+msgstr "单击或按 Esc：返回着法"
 
 msgid "A click picks the player; a click on another swaps the two"
-msgstr ""
+msgstr "单击选中棋手；再单击另一位即交换两人"
 
 msgid "A click plays an endgame; then ↑ ↓ choose another and Enter plays it."
 msgstr "单击即可下一个残局；之后用 ↑ ↓ 选择另一个，按 Enter 开始。"
@@ -666,7 +666,7 @@ msgid "A click plays it. Scores are White's."
 msgstr "单击即走出该着法。分数以白方计。"
 
 msgid "A click plays or pauses · {}"
-msgstr ""
+msgstr "单击播放或暂停 · {}"
 
 msgid "A click plays the move on the Board page; ↑ ↓ and Enter as in the Tree tab; the evaluation's source and depth at the cursor."
 msgstr "单击可在棋盘页面走出该着法；↑ ↓ 和 Enter 的用法与“开局树”标签页相同；悬停可查看评估的来源和深度。"
@@ -690,7 +690,7 @@ msgid "A click shows it on the board; Escape hides it."
 msgstr "单击即在棋盘上显示；Esc 隐藏。"
 
 msgid "A click shows it, for this session"
-msgstr ""
+msgstr "单击即显示此语言，直到关闭 RookStudio"
 
 msgid "A click shows its {} game in the list"
 msgid_plural "A click shows its {} games in the list"
@@ -760,7 +760,7 @@ msgid "A comment by the assistant on each, in the background, beside the comment
 msgstr "助手在后台为每个关键时刻写一条注释，放在着法已有的注释旁边（已有的注释从不替换）；Ctrl+Z 可全部撤回"
 
 msgid "A comment written in several languages: the interface's (else English, else the first), or each one after the other, after its code"
-msgstr ""
+msgstr "以多种语言书写的注释：使用界面语言（否则英语，再否则第一种语言），或依次列出每种语言，各自前面标明其代码"
 
 msgid "A condition is missing: Lichess would refuse the join."
 msgstr "有一项条件不满足：Lichess 会拒绝加入。"
@@ -805,19 +805,19 @@ msgid "A decisive result without moves is read as a forfeit (+ and −): in the 
 msgstr "没有着法的胜负结果视为弃权（+ 和 −）：计入积分，不计入表现分和等级分变化。"
 
 msgid "A diagram after the move"
-msgstr ""
+msgstr "着法后的局面图"
 
 msgid "A diagram after the move · {}"
-msgstr ""
+msgstr "着法后的局面图 · {}"
 
 msgid "A diagram after this move ($220 in the PGN) · the same key takes it off"
-msgstr ""
+msgstr "在此着法后加局面图（PGN 中为 $220）· 再按同一键取消"
 
 msgid "A diagram after this move, for the PDF ($220); the notation draws none (Settings › Appearance) · Ctrl+Z"
-msgstr ""
+msgstr "此着法后的局面图，用于 PDF（$220）；棋谱中不绘制（设置 › 外观）· Ctrl+Z"
 
 msgid "A diagram goes after a move: go to one first"
-msgstr ""
+msgstr "局面图要加在着法之后：请先转到一步着法"
 
 msgid "A double click corrects the comment"
 msgstr "双击可修改注释"
@@ -835,7 +835,7 @@ msgid "A double click opens it on the Board."
 msgstr "双击可在棋盘上打开。"
 
 msgid "A double click opens the move field on it: its time (1:12, or +3:40 the time spent), or another move in its place"
-msgstr ""
+msgstr "双击即在此着法上打开着法输入框：输入其时间（1:12，或 +3:40 表示用时），或输入另一步着法取代它"
 
 msgid "A draw"
 msgstr "和棋"
@@ -880,13 +880,13 @@ msgid "A folder of tables already on the disk…"
 msgstr "磁盘上已有的残局库文件夹…"
 
 msgid "A folder: the page, which replays the game in step with its video or its lesson, and beside it the video, the lesson's voice and the comments' pictures. It opens without the Internet."
-msgstr ""
+msgstr "一个文件夹：其中的网页会与视频或课程同步重放对局，旁边是视频、课程的语音和注释中的图片。无需互联网即可打开。"
 
 msgid "A format, a time control and the participants."
 msgstr "格式、时限和参赛者。"
 
 msgid "A free dictionary of the comment's language: its license and size show before anything is downloaded. Other programs call it the spelling checker."
-msgstr ""
+msgstr "注释所用语言的免费词典：下载任何内容之前，会先显示其许可证和大小。其他程序称之为拼写检查器。"
 
 msgid "A game"
 msgstr "一局对局"
@@ -962,13 +962,13 @@ msgid "A guessed fix (a date, a rating, a result against the material) is never 
 msgstr "推测的修正（日期、等级分、与子力相悖的结果）绝不会自动勾选。修正在后台应用，可用 Ctrl+Z 撤销。"
 
 msgid "A has no moves"
-msgstr ""
+msgstr "A 没有着法"
 
 msgid "A has {} that B lacks here."
-msgstr ""
+msgstr "A 在此处有 B 所没有的 {}。"
 
 msgid "A has {} that B lacks."
-msgstr ""
+msgstr "A 有 B 所没有的 {}。"
 
 msgid "A header"
 msgstr "头信息名称"
@@ -1004,16 +1004,16 @@ msgid "A knockout: its crosstable comes later."
 msgstr "淘汰赛：其交叉表以后支持。"
 
 msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
-msgstr ""
+msgstr "语言代码为两个或三个字母，地区写在连字符之后：nl、pl、pt-br"
 
 msgid "A lesson played back: the chapter before"
-msgstr ""
+msgstr "回放中的课程：上一章节"
 
 msgid "A lesson played back: the next chapter"
-msgstr ""
+msgstr "回放中的课程：下一章节"
 
 msgid "A lesson recorded on the board: the voice, the moves played, the arrows and squares drawn and the going back and forth, each at its time. Other programs call this a screen recording, a voice-over or an audio commentary. Nothing leaves the computer."
-msgstr ""
+msgstr "在棋盘上录制的课程：语音、走出的着法、画出的箭头和格子标记，以及在对局中的来回浏览，各按其时刻记录。其他程序称之为录屏、配音或音频解说。不会有任何内容离开本机。"
 
 msgid "A letter or a figure alone begins a move typed on the Board: hold Alt or Ctrl with it, or take a function key."
 msgstr "在棋盘上，单独一个字母或数字用于开始输入着法：请同时按住 Alt 或 Ctrl，或改用功能键。"
@@ -1079,7 +1079,7 @@ msgid "A move hovered shows its main line on the board; a click plays it. The di
 msgstr "悬停在着法上会在棋盘上显示其主线；单击即可走出。六子及以下给出距将杀的步数；七子给出距吃子或兵步的步数；八子且有对顶兵（op1）时给出距下一次吃子、升变或将杀的步数。因五十步规则而成和的胜局，需要超过五十步不吃子也不动兵。"
 
 msgid "A move is kept as written only at the end of a line"
-msgstr ""
+msgstr "只有在一条变化的末尾才能按原文保留着法"
 
 msgid "A move is kept when at least this many games play it in its position; the others are left out as played too rarely (Polyglot's -min-game)."
 msgstr "当至少有这么多局对局在该局面下走出某着法时，该着法才被保留；其余着法因走得太少而被排除（即 Polyglot 的 -min-game）。"
@@ -1115,7 +1115,7 @@ msgid "A move's number: 34, or 34… for Black's"
 msgstr "着法的回合数：34，黑方的着法写作 34…"
 
 msgid "A move, then its time if the sheet has one: “Bd3 1:12” the time left, “Bd3 +3:40” the time spent. A time alone goes on the move shown; “1-0”, “0-1” or “1/2” is the result. Tab keeps a move that cannot be played as written."
-msgstr ""
+msgstr "输入着法，记谱纸上记有时间时再输入时间：“Bd3 1:12”为剩余时间，“Bd3 +3:40”为用时。单独输入的时间记在所显示的着法上；“1-0”、“0-1”或“1/2”为结果。无法走出的着法可按 Tab 按原文保留。"
 
 msgid "A move:"
 msgstr "每步："
@@ -1133,7 +1133,7 @@ msgid "A new Woodpecker set"
 msgstr "新的 Woodpecker 题组"
 
 msgid "A new chapter of the lesson"
-msgstr ""
+msgstr "课程的新章节"
 
 msgid "A new cycle 1 of the same puzzles, its cycles kept with the set as it was."
 msgstr "用同样的谜题重新开始第 1 轮，原有的各轮随原题组保留。"
@@ -1190,7 +1190,7 @@ msgid "A novelty: a good move your databases have rarely or never seen, to surpr
 msgstr "新着：您的数据库中很少或从未出现过的好着，可用来出其不意。其他程序称之为 TN（理论新着）。"
 
 msgid "A null move: the side to move passes, to show what the other threatens ({}). Written -- in the PGN."
-msgstr ""
+msgstr "空着：走棋方放弃一步，以显示对方的威胁（{}）。在 PGN 中写作 --。"
 
 msgid "A or B of the match."
 msgstr "比赛的 A 或 B。"
@@ -1214,10 +1214,10 @@ msgid "A page, an engine, a tournament, an action…"
 msgstr "页面、引擎、锦标赛、操作…"
 
 msgid "A pair forgotten on the sheet: type its two moves; the rest of the line is replayed, a move that no longer fits waits in orange · Ctrl+Z undoes it"
-msgstr ""
+msgstr "记谱纸上漏记的一对着法：输入这两步；该变化的其余着法会重放，不再适合的着法以橙色待定 · Ctrl+Z 撤销"
 
 msgid "A pair written twice on the sheet: the rest of the line is replayed, a move that no longer fits waits in orange · Ctrl+Z undoes it"
-msgstr ""
+msgstr "记谱纸上重复记了一对着法：该变化的其余着法会重放，不再适合的着法以橙色待定 · Ctrl+Z 撤销"
 
 msgid "A participant already."
 msgstr "已是参赛者。"
@@ -1238,7 +1238,7 @@ msgid "A pawn reaching the last rank becomes a queen. Hold Alt as it lands to ch
 msgstr "到达底线的兵升变为后。落子时按住 Alt 可选择其他棋子。"
 
 msgid "A picture…"
-msgstr ""
+msgstr "图片…"
 
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "拿起一个棋子：它可以去的每个格子按正在运行的分析着色，绿色为好，黄色为可行，红色为差。"
@@ -1259,7 +1259,7 @@ msgid "A player's games"
 msgstr "某位棋手的对局"
 
 msgid "A plays {} {}."
-msgstr ""
+msgstr "A 走 {}，{}。"
 
 msgid "A position analysed"
 msgstr "分析一个局面"
@@ -1343,13 +1343,13 @@ msgid "A record for each theme and each clock."
 msgstr "每个主题和每种计时各有一项纪录。"
 
 msgid "A recording was interrupted at {}"
-msgstr ""
+msgstr "有一次录制在 {} 处中断"
 
 msgid "A reference stops after"
-msgstr ""
+msgstr "参考变化最多延续"
 
 msgid "A reference: only where the game's move is not the most played; the strongest game of another move (mean rating, then newest), when stronger than the game."
-msgstr ""
+msgstr "参考：只出现在对局的着法不是最常走的着法之处；取另一步着法中最强的对局（按平均等级分，其次按最新），且须强于本局。"
 
 msgid "A remote machine of the Tests view (Settings > Machines, by SSH) can serve instead of this computer, with its own threads; the engine must have its path there."
 msgstr "“测试”视图中的远程机器（设置 > 机器，通过 SSH）可以代替这台电脑提供服务，使用其自己的线程；引擎在那台机器上必须有路径。"
@@ -1433,7 +1433,7 @@ msgid "A skipped game stays in the list; Restart puts it at the head. Each pass 
 msgstr "跳过的对局留在列表中；“重新启动”把它放到最前面。每完成一轮都会写入磁盘：断电也不会丢失任何内容，队列会从中断处继续。"
 
 msgid "A small board after a move marked with Ctrl+D (or ⊞ in the symbols' bar), as the PDF draws one; with the review's key moments, after its mistakes and blunders too. A click on a diagram goes to its move."
-msgstr ""
+msgstr "在用 Ctrl+D（或符号栏中的 ⊞）标记的着法后绘制一个小棋盘，与 PDF 中的一样；选择复盘的关键时刻时，也绘制在其错着和败着之后。单击局面图即可转到其着法。"
 
 msgid "A small request to theweekinchess.com while RookStudio is open; the new issue is offered on the Home page, never added without you."
 msgstr "RookStudio 打开期间向 theweekinchess.com 发送一个小请求；新的一期会在主页上提供，绝不会未经您同意就添加。"
@@ -1463,7 +1463,7 @@ msgid "A starter repertoire"
 msgstr "现成的开局体系"
 
 msgid "A stays the Board's game"
-msgstr ""
+msgstr "A 仍是棋盘上的对局"
 
 msgid "A step says a move (“the bishop takes on h7 with check”) or a position (“the queen on h5”). A move is also set by playing it on the small board."
 msgstr "一个步骤表示一步着法（“象吃 h7 并将军”）或一个局面（“后在 h5”）。也可以在小棋盘上走出着法来设定。"
@@ -1478,7 +1478,7 @@ msgid "A study's name has 2 to 100 characters."
 msgstr "研究名称为 2 到 100 个字符。"
 
 msgid "A tab each: nothing is translated, the texts are yours"
-msgstr ""
+msgstr "每种语言一个标签页：不会翻译任何内容，文字都由您书写"
 
 msgid "A table that GitHub and forums show as one, with the same header as the HTML page."
 msgstr "GitHub 和论坛会显示为表格，页眉与 HTML 页面相同。"
@@ -1502,13 +1502,13 @@ msgid "A test box, a server or a second PC with an SSH server (on Windows, its b
 msgstr "一台测试机、服务器或第二台电脑，需运行 SSH 服务器（在 Windows 上为其内置的 OpenSSH Server）：窗口会用您的 SSH 代理或密钥文件登录，识别该机器，在其上安装 RookStudio 并复制开局库和残局库。不保存任何机密信息：密钥的口令每次会话询问一次。"
 
 msgid "A text without a language mark: every reader sees it"
-msgstr ""
+msgstr "没有语言标记的文字：每位读者都能看到"
 
 msgid "A theme or an opening"
 msgstr "主题或开局"
 
 msgid "A theory move: played in at least"
-msgstr ""
+msgstr "理论着法：至少出现在"
 
 msgid "A tournament from the Board's position…"
 msgstr "从棋盘上的局面开始一场锦标赛…"
@@ -1549,22 +1549,22 @@ msgid "A variation"
 msgstr "作为变化"
 
 msgid "A variation longer than this is cut after it; the variations that leave it after the cut go with it. The comments and symbols of the moves kept stay. Other programs call it pruning the analysis."
-msgstr ""
+msgstr "比此长度更长的变化会在此处截断；在截断处之后从它分出的变化也随之移除。保留的着法上的注释和符号保持不变。其他程序称之为修剪分析。"
 
 msgid "A variation only where another move was played more often than the game's, from a game stronger than this one; a click on its players opens their game."
-msgstr ""
+msgstr "只在另一步着法比对局中的着法走得更多之处加入变化，取自比本局更强的对局；单击其棋手即可打开该对局。"
 
 msgid "A version of the database is taken before the first game written (Databases › Versions gives it back). What an annotator wrote stays: a move they judged keeps its symbol."
 msgstr "写入第一局对局之前，会保存数据库的一个版本（“数据库 › 版本”可以恢复它）。评注者写下的内容会保留：他们评判过的着法保留其符号。"
 
 msgid "A video attached to the game: ten seconds back"
-msgstr ""
+msgstr "附加到对局的视频：后退十秒"
 
 msgid "A video attached to the game: ten seconds on"
-msgstr ""
+msgstr "附加到对局的视频：前进十秒"
 
 msgid "A video made elsewhere, played beside the board and synced to the moves. Other programs call this attaching media."
-msgstr ""
+msgstr "在别处制作的视频，在棋盘旁播放并与着法同步。其他程序称之为附加媒体。"
 
 msgid "A web page"
 msgstr "一个网页"
@@ -1600,7 +1600,7 @@ msgid "A: analyse it on the Board page"
 msgstr "A：在“棋盘”页面分析"
 
 msgid "A: {} (on the Board) · B: {}"
-msgstr ""
+msgstr "A：{}（在棋盘上）· B：{}"
 
 msgid "API token (with the study:write scope)"
 msgstr "API 令牌（需要 study:write 权限）"
@@ -1708,10 +1708,10 @@ msgid "Add a popular engine"
 msgstr "添加热门引擎"
 
 msgid "Add a round to {}…"
-msgstr ""
+msgstr "为 {} 添加一轮…"
 
 msgid "Add a round to “{}”"
-msgstr ""
+msgstr "为“{}”添加一轮"
 
 msgid "Add a tie-break"
 msgstr "添加破同分规则"
@@ -1769,7 +1769,7 @@ msgid "Add to a group…"
 msgstr "添加到分组…"
 
 msgid "Add to the dictionary"
-msgstr ""
+msgstr "加入词典"
 
 msgid "Add to the filter"
 msgstr "加入筛选"
@@ -1886,13 +1886,13 @@ msgid "After each game, the moves it played: a loss takes 10 % off their weight,
 msgstr "每局对局之后，它走出的着法：负一局权重减少 10%，和棋减少 2%，胜一局增加 5%。着法的权重不会低于 1。测试用锦标赛的开局库保持不变：只有勾选的开局库才会学习。"
 
 msgid "After it, the pair's other move or the move waiting no longer plays"
-msgstr ""
+msgstr "此后，这对着法中的另一步或待定着法将无法走出"
 
 msgid "After the folder's files were changed."
 msgstr "在文件夹中的文件被修改之后。"
 
 msgid "After the move shown"
-msgstr ""
+msgstr "所显示的着法之后"
 
 msgid "After the move shown ({})"
 msgstr "所显示的着法之后（{}）"
@@ -2013,7 +2013,7 @@ msgid "All but the pawns"
 msgstr "除兵以外全部隐藏"
 
 msgid "All but this line"
-msgstr ""
+msgstr "除此变化外全部折叠"
 
 msgid "All cores"
 msgstr "所有核心"
@@ -2154,10 +2154,10 @@ msgid "Alt+G: the analysis engine goes through every position of the game, in th
 msgstr "Alt+G：分析引擎在后台逐一分析这盘棋的每个局面，之后每一轮更深入地再分析一遍：图表立即出现并逐渐精确。不精确、错误和大错都会被标出，每次标出的都相同。"
 
 msgid "Alt+L: another language"
-msgstr ""
+msgstr "Alt+L：另一种语言"
 
 msgid "Alt+L: the next tab"
-msgstr ""
+msgstr "Alt+L：下一个标签页"
 
 msgid "Alt+N: the next move the analysis marked (?!, ?, ??)."
 msgstr "Alt+N：下一个被分析标出的着法（?!、?、??）。"
@@ -2284,7 +2284,7 @@ msgid "An evaluation swings"
 msgstr "评估出现大幅波动"
 
 msgid "An event's games go into one of your databases: make one first (New database)."
-msgstr ""
+msgstr "赛事的对局要放入您的某个数据库：请先新建一个（新建数据库）。"
 
 msgid "An exchange under way is not a material balance. A count: 2, or 0-2."
 msgstr "正在进行的兑换不算作子力配置。数量：2，或 0-2。"
@@ -2421,32 +2421,32 @@ msgstr "且低于"
 
 msgid "And {} more game."
 msgid_plural "And {} more games."
-msgstr[0] ""
+msgstr[0] "以及另外 {} 局对局。"
 
 msgid "Animated GIF"
 msgstr "GIF 动画"
 
 msgid "Annotate games with earlier games"
-msgstr ""
+msgstr "用先前的对局评注对局"
 
 msgid "Annotate the game"
 msgstr "评注对局"
 
 msgid "Annotate the {} game"
 msgid_plural "Annotate the {} games"
-msgstr[0] ""
+msgstr[0] "评注这 {} 局对局"
 
 msgid "Annotate with earlier games"
-msgstr ""
+msgstr "用先前的对局评注"
 
 msgid "Annotate with earlier games…"
-msgstr ""
+msgstr "用先前的对局评注…"
 
 msgid "Annotated PGN files and Lichess studies, their notes in the Tree tab"
 msgstr "带注解的 PGN 文件和 Lichess 研究，其注解显示在“开局树”标签页中"
 
 msgid "Annotated with earlier games"
-msgstr ""
+msgstr "已用先前的对局评注"
 
 msgid "Annotating…"
 msgstr "正在评注…"
@@ -2494,13 +2494,13 @@ msgid "Another game"
 msgstr "另一局"
 
 msgid "Another game came on the Board meanwhile: the video was not attached."
-msgstr ""
+msgstr "在此期间棋盘上换成了另一局对局：视频未附加。"
 
 msgid "Another game · {}"
 msgstr "再来一局 · {}"
 
 msgid "Another move before it…"
-msgstr ""
+msgstr "它之前的另一步着法…"
 
 msgid "Another move than yours."
 msgstr "与您的着法不同的着法。"
@@ -2527,7 +2527,7 @@ msgid "Another's study comes by its link: Ctrl+V on the Board or on the Database
 msgstr "他人的研究可通过其链接获取：在棋盘或“数据库”页面上按 Ctrl+V。"
 
 msgid "Another, by its code:"
-msgstr ""
+msgstr "其他语言，按代码："
 
 msgid "Answer added to the notation · Ctrl+Z takes it back"
 msgstr "回答已加入棋谱 · Ctrl+Z 撤回"
@@ -2631,7 +2631,7 @@ msgid "As guessed: {}"
 msgstr "按推测：{}"
 
 msgid "As players write it (90 min + 30 s, 90+30) or as the PGN does (5400+30): the TimeControl header"
-msgstr ""
+msgstr "按棋手的写法（90 min + 30 s、90+30）或 PGN 的写法（5400+30）：即 TimeControl 头信息"
 
 msgid "As text"
 msgstr "文本格式"
@@ -2683,7 +2683,7 @@ msgid "Asked again in {} s."
 msgstr "{} 秒后重新请求。"
 
 msgid "Asked again the next time this game comes on the Board"
-msgstr ""
+msgstr "下次这局对局出现在棋盘上时会再次询问"
 
 msgid "Asked of Lichess without an account: the channels, and the games you follow. Nothing is kept unless you keep it."
 msgstr "向 Lichess 请求的内容（无需账户）：频道以及您跟随的对局。除非您保存，否则不会保留任何内容。"
@@ -2812,7 +2812,7 @@ msgid "Assistant:"
 msgstr "助手："
 
 msgid "At its own speed"
-msgstr ""
+msgstr "原速"
 
 msgid "At launch, at most once a day, the program asks GitHub for its latest release; the home page tells when there is a newer one, with its notes and a link to its page. Nothing is downloaded nor installed."
 msgstr "启动时（每天最多一次），程序向 GitHub 查询其最新发布版本；有更新的版本时，主页会提示，并显示其说明和页面链接。不会下载或安装任何东西。"
@@ -2869,10 +2869,10 @@ msgid "At the start"
 msgstr "开始时"
 
 msgid "At {} in the lesson, the first time it shows this move · a click goes there"
-msgstr ""
+msgstr "课程中的 {}，即首次显示此着法的时刻 · 单击即可转到那里"
 
 msgid "At {} in the video · a click goes there; a right click takes the time off"
-msgstr ""
+msgstr "视频中的 {} · 单击即可转到那里；右键单击去掉该时间"
 
 msgid "At {}, the most played reply is {} ({:.0f} % for {}), which {} punishes."
 msgstr "在 {} 水平下，最常见的应着是 {}（{:.0f} % 为{}得分），而 {} 可以惩罚它。"
@@ -2881,13 +2881,13 @@ msgid "At {}, you play {}: yours stays, and the game's move and those after it a
 msgstr "在 {} 处，您走 {}：保留您的着法，不采用对局中的着法及其后的着法。"
 
 msgid "Attach"
-msgstr ""
+msgstr "附加"
 
 msgid "Attach a video"
-msgstr ""
+msgstr "附加视频"
 
 msgid "Attach a video…"
-msgstr ""
+msgstr "附加视频…"
 
 msgid "Attacked"
 msgstr "受攻击"
@@ -2963,37 +2963,37 @@ msgid "B always White"
 msgstr "B 始终执白"
 
 msgid "B becomes the Board's game; A goes to the recent games (Ctrl+Tab)."
-msgstr ""
+msgstr "B 成为棋盘上的对局；A 移入最近的对局（Ctrl+Tab）。"
 
 msgid "B has no moves"
-msgstr ""
+msgstr "B 没有着法"
 
 msgid "B has {} that A lacks here."
-msgstr ""
+msgstr "B 在此处有 A 所没有的 {}。"
 
 msgid "B has {} that A lacks."
-msgstr ""
+msgstr "B 有 A 所没有的 {}。"
 
 msgid "B has {} that A lacks; A has {} that B lacks."
-msgstr ""
+msgstr "B 有 A 所没有的 {}；A 有 B 所没有的 {}。"
 
 msgid "B plays {} {}."
-msgstr ""
+msgstr "B 走 {}，{}。"
 
 msgid "B · the start"
-msgstr ""
+msgstr "B · 初始局面"
 
 msgid "B · {}"
-msgstr ""
+msgstr "B · {}"
 
 msgid "B's comments, symbols, arrows and variations joined to A's, as Merge games does: the second of two different comments after its annotator's name."
-msgstr ""
+msgstr "把 B 的注释、符号、箭头和变化并入 A，与合并对局的方式相同：两条不同的注释中，第二条放在其评注者的名字之后。"
 
 msgid "B's moves from where it leaves A, as a variation of A, its players at its end: the merge's rule for one game, cut or not as the merge's box says."
-msgstr ""
+msgstr "把 B 从偏离 A 之处起的着法作为 A 的一个变化加入，末尾附上其棋手：即合并单局对局的规则，是否截短取决于合并表单中的复选框。"
 
 msgid "B: {}"
-msgstr ""
+msgstr "B：{}"
 
 msgid "BH"
 msgstr "BH"
@@ -3201,7 +3201,7 @@ msgid "Benoni"
 msgstr "别诺尼结构"
 
 msgid "Berger tables: {}, {}, all made at once"
-msgstr ""
+msgstr "Berger 表：{}，{}，一次全部生成"
 
 msgid "Berserk"
 msgstr "狂暴"
@@ -3484,7 +3484,7 @@ msgid "Board vision"
 msgstr "棋盘视觉"
 
 msgid "Board {}"
-msgstr ""
+msgstr "第 {} 台"
 
 msgid "Board {} of {}"
 msgstr "棋盘 {} / {}"
@@ -3809,7 +3809,7 @@ msgid "Cancelled."
 msgstr "已取消。"
 
 msgid "Cancelled: nothing was attached."
-msgstr ""
+msgstr "已取消：未附加任何内容。"
 
 msgid "Cancelled: the games changed before stay."
 msgstr "已取消：此前已修改的对局保持修改后的样子。"
@@ -3818,7 +3818,7 @@ msgid "Cancelled: the games copied before stay."
 msgstr "已取消：此前已复制的对局保留。"
 
 msgid "Cancelled: the games merged so far only."
-msgstr ""
+msgstr "已取消：只保留了此前已合并的对局。"
 
 msgid "Cancelled: what was read is in the database."
 msgstr "已取消：已读取的内容在数据库中。"
@@ -3965,7 +3965,7 @@ msgid "Changed for this tournament only. Its list, or ✎, saves it as a profile
 msgstr "仅为本次比赛修改。在其列表或 ✎ 中可另存为配置、更新配置或恢复。"
 
 msgid "Changed · Ctrl+Z undoes it"
-msgstr ""
+msgstr "已修改 · Ctrl+Z 撤销"
 
 msgid "Changed: {} change"
 msgid_plural "Changed: {} changes"
@@ -3981,10 +3981,10 @@ msgid "Change…"
 msgstr "更改…"
 
 msgid "Chapter {}"
-msgstr ""
+msgstr "第 {} 章"
 
 msgid "Chapter {} · {} · {} and {} go from one to the next"
-msgstr ""
+msgstr "第 {} 章 · {} · {} 和 {} 在章节之间切换"
 
 msgid "Character"
 msgstr "特征"
@@ -4035,7 +4035,7 @@ msgid "Check the mate PVs"
 msgstr "检查将杀 PV"
 
 msgid "Check the spelling: download the {} dictionary ({})…"
-msgstr ""
+msgstr "检查拼写：下载{}词典（{}）…"
 
 msgid "Check those not checked ({})"
 msgstr "检查尚未检查的（{}）"
@@ -4134,7 +4134,7 @@ msgid "ChessGUI (ChsGUI_Eng.TXT), cutechess or Banksia (engines.json), Arena…"
 msgstr "ChessGUI (ChsGUI_Eng.TXT)、cutechess 或 Banksia (engines.json)、Arena…"
 
 msgid "Chinese"
-msgstr ""
+msgstr "中文"
 
 msgid "Choose"
 msgstr "选择"
@@ -4152,7 +4152,7 @@ msgid "Choose a database with its opening tree first."
 msgstr "请先选择一个已构建开局树的数据库。"
 
 msgid "Choose a database…"
-msgstr ""
+msgstr "选择数据库…"
 
 msgid "Choose a logo for {}…"
 msgstr "为 {} 选择标志…"
@@ -4188,7 +4188,7 @@ msgid "Choose engines A and B."
 msgstr "请选择引擎 A 和 B。"
 
 msgid "Choose one game to compare with the Board's game."
-msgstr ""
+msgstr "请选择一局对局，与棋盘上的对局比较。"
 
 msgid "Choose one of your studies, or a new one."
 msgstr "请选择您的一个研究，或新建一个。"
@@ -4209,7 +4209,7 @@ msgid "Choose the opening book"
 msgstr "选择开局库"
 
 msgid "Choose the picture…"
-msgstr ""
+msgstr "选择图片…"
 
 msgid "Choose the program of {}"
 msgstr "选择 {} 的程序"
@@ -4251,7 +4251,7 @@ msgid "Chosen by you: a click changes it."
 msgstr "由您选择：单击可更改。"
 
 msgid "Chosen in Settings › Appearance › Microphone"
-msgstr ""
+msgstr "在“设置 › 外观 › 麦克风”中选择"
 
 msgid "Chosen…"
 msgstr "指定…"
@@ -4400,7 +4400,7 @@ msgid "Close the search"
 msgstr "关闭搜索"
 
 msgid "Close the video; Ctrl+K, “Show the video”, opens it again"
-msgstr ""
+msgstr "关闭视频；Ctrl+K 中的“显示视频”可重新打开"
 
 msgid "Close · Esc"
 msgstr "关闭 · Esc"
@@ -4412,7 +4412,7 @@ msgid "Closing RookStudio does not end the game: it comes back at the next launc
 msgstr "关闭 RookStudio 不会结束对局：下次启动时它会回来。"
 
 msgid "Club championship 2024"
-msgstr ""
+msgstr "2024 年俱乐部锦标赛"
 
 msgid "Collection"
 msgstr "题集"
@@ -4463,7 +4463,7 @@ msgid "Comment added · Ctrl+Z takes it back"
 msgstr "已添加注释 · Ctrl+Z 撤回"
 
 msgid "Comment in another language…"
-msgstr ""
+msgstr "用另一种语言注释…"
 
 msgid "Comment the key moments"
 msgstr "注释关键时刻"
@@ -4475,7 +4475,7 @@ msgid "Comments"
 msgstr "注释"
 
 msgid "Comments in:"
-msgstr ""
+msgstr "注释语言："
 
 msgid "Comments, symbols or variations"
 msgstr "注释、符号或变化"
@@ -4520,10 +4520,10 @@ msgid "Compare with a saved run…"
 msgstr "与已保存的运行结果比较…"
 
 msgid "Compare with the Board's game"
-msgstr ""
+msgstr "与棋盘上的对局比较"
 
 msgid "Compare with…"
-msgstr ""
+msgstr "比较…"
 
 msgid "Compares the SHA-256 of each engine's program there with this computer's."
 msgstr "将每个引擎在那里的程序的 SHA-256 与本机的进行比较。"
@@ -4625,7 +4625,7 @@ msgid "Copied from “{}” into this tournament, its event, site and players wr
 msgstr "已从“{}”复制到此锦标赛，其赛事、地点和棋手按此处的写法填写。Ctrl+Z 可撤销。"
 
 msgid "Copied into the game's media folder"
-msgstr ""
+msgstr "已复制到对局的媒体文件夹"
 
 msgid "Copies RookStudio {} to {} on the machine (resumed if the copy is cut), then checks it starts there."
 msgstr "将 RookStudio {} 复制到该机器上的 {}（复制中断时会续传），然后检查它能否在那里启动。"
@@ -4664,16 +4664,16 @@ msgid "Copy it"
 msgstr "复制"
 
 msgid "Copy it beside the PGN file ({})"
-msgstr ""
+msgstr "复制到 PGN 文件旁（{}）"
 
 msgid "Copy it beside the database ({})"
-msgstr ""
+msgstr "复制到数据库旁（{}）"
 
 msgid "Copy it into this tournament"
 msgstr "复制到此锦标赛"
 
 msgid "Copy it with the game, in your profile until it is saved ({})"
-msgstr ""
+msgstr "随对局复制，在保存之前存放在您的配置文件夹中（{}）"
 
 msgid "Copy its comment as it is"
 msgstr "按原样复制其注释"
@@ -4727,7 +4727,7 @@ msgid "Copy to the machine: this computer's program of {} goes to {} on {} (with
 msgstr "复制到机器：本机的 {} 程序复制到 {}（位于 {}，可连同其文件夹），然后在那里设置并检查其路径。"
 
 msgid "Copy {}"
-msgstr ""
+msgstr "副本 {}"
 
 msgid "Copy {} game to"
 msgid_plural "Copy {} games to"
@@ -4758,7 +4758,7 @@ msgid "Copying {} to {}…"
 msgstr "正在复制 {} 到 {}…"
 
 msgid "Copying… {} of {}"
-msgstr ""
+msgstr "正在复制… {} / {}"
 
 msgid "Copy…"
 msgstr "复制…"
@@ -4785,7 +4785,7 @@ msgid "Corner mate"
 msgstr "角落杀"
 
 msgid "Correct by hand"
-msgstr ""
+msgstr "手动更正"
 
 msgid "Correct the lines in the file, then import it again: only the new positions enter."
 msgstr "在文件中修正这些行，然后重新导入：只有新的局面会加入。"
@@ -4882,11 +4882,11 @@ msgstr "创建直播"
 
 msgid "Create the {} game"
 msgid_plural "Create the {} games"
-msgstr[0] ""
+msgstr[0] "创建这 {} 局对局"
 
 msgid "Create the {} game of round {}"
 msgid_plural "Create the {} games of round {}"
-msgstr[0] ""
+msgstr[0] "创建这 {} 局对局（第 {} 轮）"
 
 msgid "Created on lichess.org, with a name of its own, without playing a single game there. RookStudio does not create accounts."
 msgstr "在 lichess.org 上创建，有自己的名称，且在那里一局棋都没有下过。RookStudio 不会创建账户。"
@@ -4937,7 +4937,7 @@ msgid "Ctrl+Tab forward, Ctrl+Shift+Tab back; letting Ctrl go opens the game cho
 msgstr "Ctrl+Tab 向前，Ctrl+Shift+Tab 向后；松开 Ctrl 即打开所选对局"
 
 msgid "Ctrl+Z takes it all back at once; “Clean the game…” removes references later."
-msgstr ""
+msgstr "Ctrl+Z 一次全部撤回；之后可用“清理对局…”移除参考。"
 
 msgid "Ctrl+Z takes it back · a double click corrects it, and it then becomes yours"
 msgstr "Ctrl+Z 撤回 · 双击可修改，修改后即归您所有"
@@ -4946,7 +4946,7 @@ msgid "Ctrl+Z takes it back · at first up to the move where the game leaves you
 msgstr "Ctrl+Z 可撤回 · 默认截至对局离开您数据库中理论的那一步：{}"
 
 msgid "Ctrl+Z takes the games back while none has moves"
-msgstr ""
+msgstr "只要这些对局都还没有着法，Ctrl+Z 就可以撤回它们"
 
 msgid "Ctrl+Z undoes"
 msgstr "Ctrl+Z 可撤销"
@@ -4955,7 +4955,7 @@ msgid "Ctrl+Z undoes each change while this page is open."
 msgstr "此页面打开期间，Ctrl+Z 可撤销每项更改。"
 
 msgid "Ctrl+Z undoes it"
-msgstr ""
+msgstr "Ctrl+Z 撤销"
 
 msgid "Ctrl+click (or Space) a second line to merge two spellings of one name."
 msgstr "Ctrl+单击（或按空格键）第二行，即可合并同一名称的两种拼写。"
@@ -5179,7 +5179,7 @@ msgid "Diagram, PNG or SVG"
 msgstr "局面图，PNG 或 SVG"
 
 msgid "Diagrams in the notation"
-msgstr ""
+msgstr "棋谱中的局面图"
 
 msgid "Diagrams:"
 msgstr "局面图："
@@ -5353,7 +5353,7 @@ msgid "Downloaded again from its engine's card, its hash checked, if a tournamen
 msgstr "如果有锦标赛再次需要它，会按其引擎卡片重新下载，并校验哈希。"
 
 msgid "Downloaded from GitHub (the wooorm/dictionaries collection, at a fixed version, checked) into your profile; nothing else leaves the machine. Settings › Appearance › Spelling removes it."
-msgstr ""
+msgstr "从 GitHub（wooorm/dictionaries 词典集，固定版本，经过校验）下载到您的配置文件夹；没有其他任何内容离开本机。可在“设置 › 外观 › 拼写”中移除。"
 
 msgid "Downloaded from its author's release, its SHA-256 hash checked, into the engines folder of the profile."
 msgstr "从作者的发布版本下载，校验 SHA-256 哈希值后，存入配置文件夹中的引擎文件夹。"
@@ -5365,10 +5365,10 @@ msgid "Downloading the model"
 msgstr "正在下载模型"
 
 msgid "Downloading the {} dictionary… {} %"
-msgstr ""
+msgstr "正在下载{}词典… {} %"
 
 msgid "Downloading the {} spelling dictionary ({}) from GitHub"
-msgstr ""
+msgstr "正在从 GitHub 下载{}拼写词典（{}）"
 
 msgid "Downloading: {}"
 msgstr "正在下载：{}"
@@ -5456,7 +5456,7 @@ msgid_plural "Drawn in {} moves"
 msgstr[0] "{} 步和棋"
 
 msgid "Drawn small in the notation and in the PDF; a click on it goes to its move. Other programs call it a diagram mark."
-msgstr ""
+msgstr "以小图绘制在棋谱和 PDF 中；单击即可转到其着法。其他程序称之为局面图标记。"
 
 msgid "Drawn twice"
 msgstr "两局皆和"
@@ -5480,7 +5480,7 @@ msgid "Drop an annotated PGN here: its notes will show in the Tree tab, at each 
 msgstr "把带注解的 PGN 拖放到这里：其注解会显示在“开局树”标签页中，位于它所注解的每个局面。"
 
 msgid "Drop {} {}"
-msgstr ""
+msgstr "删去 {} {}"
 
 msgid "Dropped from the library with the option: the engine no longer has it. Set it again on the option that replaces it, if one does."
 msgstr "已随该选项从引擎库中移除：引擎已不再有此选项。如有替代它的选项，请在那里重新设置。"
@@ -5501,7 +5501,7 @@ msgid "Duration"
 msgstr "时长"
 
 msgid "Dutch"
-msgstr ""
+msgstr "荷兰语"
 
 msgid "E-cores"
 msgstr "E 核"
@@ -5540,13 +5540,13 @@ msgid "Each engine's own"
 msgstr "各引擎自己的设置"
 
 msgid "Each game becomes a variation where it leaves the line, its players at its end; two copies of one game keep the notes of both. Other programs call it merging or joining games."
-msgstr ""
+msgstr "每局对局在偏离该变化之处成为一个变化，末尾附上其棋手；同一局对局的两个副本会保留双方的注解。其他程序称之为合并或拼接对局。"
 
 msgid "Each game gets its headers: Event, Site, Date (its round's), Round, Board, White, Black, their Elo, TimeControl, Result “*”. They are added to the database, empty, ready to type."
-msgstr ""
+msgstr "每局对局都会带有头信息：Event、Site、Date（其所在轮次的日期）、Round、Board、White、Black、双方的 Elo、TimeControl、Result “*”。它们以空对局的形式加入数据库，等待录入。"
 
 msgid "Each game of the event by round and board: a click opens it"
-msgstr ""
+msgstr "按轮次和台次列出赛事的每局对局：单击即可打开"
 
 msgid "Each game's review, kept with it in the profile: opening the game shows it at once"
 msgstr "每局对局的复盘，随对局保存在配置文件中：打开对局即可立即显示"
@@ -5585,7 +5585,7 @@ msgid "Each pair is two games on the same opening, colours reversed."
 msgstr "每一对是同一开局上交换颜色的两局对局。"
 
 msgid "Each player meets each other once, as FIDE's Berger tables pair them; with an odd number, one player rests each round. Called an all-play-all elsewhere."
-msgstr ""
+msgstr "每位棋手与其他每位棋手相遇一次，按 FIDE 的 Berger 表配对；人数为奇数时，每轮有一位棋手轮空。其他地方称之为单循环赛。"
 
 msgid "Each plays on in its own process. The window shows them again at its next launch; rookstudio --attach <folder> talks with one from a terminal."
 msgstr "每个锦标赛都在各自的进程中继续进行。窗口下次启动时会重新显示它们；在终端中可用 rookstudio --attach <folder> 与其中一个交互。"
@@ -5627,7 +5627,7 @@ msgid "Each variation of the book's games is an opening too: the moves before it
 msgstr "开局库对局中的每个变化也成为一个开局：先是变化之前的着法，然后是变化自己的着法，排在该对局主线之后。不勾选时，每局对局只下主线。写成同一局对局变化的候选着法，每一步都会和其他各步下得一样多。参赛者的专属 PGN 开局库也会计入其变化中的着法，与对局中的着法一样。"
 
 msgid "Each variation shows its first move and what it hides. Other programs call it collapsing the variations."
-msgstr ""
+msgstr "每个变化只显示其第一步着法以及它所隐藏的内容。其他程序称之为收起变化。"
 
 msgid "Each variation under the one its moves come from, in the order of their codes and moves; a position without a name of its own keeps the one of the variation it is in. The names are Lichess's, in English, as in the games' headers."
 msgstr "每个变化都位于其着法所来自的变化之下，按其代码和着法排序；没有自己名称的局面沿用其所在变化的名称。名称取自 Lichess，为英文，与对局头信息中的写法相同。"
@@ -5637,25 +5637,28 @@ msgstr "每个词都须出现在对局注释的某处，或者其中一个出现
 
 msgid "Earlier games of {}: fewer than {} game played {}; its novelty is {}."
 msgid_plural "Earlier games of {}: fewer than {} games played {}; its novelty is {}."
-msgstr[0] ""
+msgstr[0] "{}中先前的对局：不足 {} 局对局走过 {}；其新着为 {}。"
 
 msgid "Earlier games of {}: none played {}."
-msgstr ""
+msgstr "{}中先前的对局：没有对局走过 {}。"
+
+msgid "Earlier games of {}: none played {}; its novelty is {}."
+msgstr "{}中先前的对局：没有对局走过 {}；其新着为 {}。"
 
 msgid "Earlier games of {}: the game follows them to its end ({} game)."
 msgid_plural "Earlier games of {}: the game follows them to its end ({} games)."
-msgstr[0] ""
+msgstr[0] "{}中先前的对局：本局一直沿着它们走到结束（{} 局对局）。"
 
 msgid "Earlier games of {}: {} game up to {}; the game leaves theory at {}, its novelty is {}."
 msgid_plural "Earlier games of {}: {} games up to {}; the game leaves theory at {}, its novelty is {}."
-msgstr[0] ""
+msgstr[0] "{}中先前的对局：{} 局对局，直到 {}；本局在 {} 离开理论，其新着为 {}。"
 
 msgid "Earlier games of {}: {} game up to {}; the game leaves theory at {}."
 msgid_plural "Earlier games of {}: {} games up to {}; the game leaves theory at {}."
-msgstr[0] ""
+msgstr[0] "{}中先前的对局：{} 局对局，直到 {}；本局在 {} 离开理论。"
 
 msgid "Earlier than the game: before its date; a game without a date takes them all."
-msgstr ""
+msgstr "早于本局：即在其日期之前；没有日期的对局会采用所有对局。"
 
 msgid "Easier"
 msgstr "更容易"
@@ -5883,7 +5886,7 @@ msgid "Engines' own books off"
 msgstr "关闭引擎自带开局库"
 
 msgid "English"
-msgstr ""
+msgstr "英语"
 
 msgid "English Opening"
 msgstr "英国式开局"
@@ -5895,7 +5898,7 @@ msgid "Enter it now…"
 msgstr "立即输入…"
 
 msgid "Enter keeps it · Esc keeps “{}”"
-msgstr ""
+msgstr "Enter 保存 · Esc 保留“{}”"
 
 msgid "Enter keeps the choice in the tables of names: the dossier then takes only that player's games."
 msgstr "Enter 将该选择保存到名字表：之后档案只采用这位棋手的对局。"
@@ -5982,13 +5985,13 @@ msgid "Enter: review them · Esc: back"
 msgstr "Enter：复习它们 · Esc：返回"
 
 msgid "Enter: the result, {}"
-msgstr ""
+msgstr "Enter：结果，{}"
 
 msgid "Enter: the time left on {}, {}"
-msgstr ""
+msgstr "Enter：{} 后的剩余时间，{}"
 
 msgid "Enter: the time spent on {}, {}"
-msgstr ""
+msgstr "Enter：{} 的用时，{}"
 
 msgid "Epaulette mate"
 msgstr "肩章杀"
@@ -6060,7 +6063,7 @@ msgid "Every core, as macOS chooses."
 msgstr "所有核心，由 macOS 安排。"
 
 msgid "Every database of yours on the Databases page, as the References tab reads them"
-msgstr ""
+msgstr "“数据库”页面上您的所有数据库，与“参考对局”标签页读取的相同"
 
 msgid "Every engine again"
 msgstr "重新显示所有引擎"
@@ -6108,7 +6111,7 @@ msgid "Every game of every tournament, and of the PGN files imported, engines kn
 msgstr "所有锦标赛以及已导入 PGN 文件中的所有对局，按名称识别引擎；最大似然等级分及其 95 % 区间。"
 
 msgid "Every game of “{}” has its moves"
-msgstr ""
+msgstr "“{}”中的每局对局都已有着法"
 
 msgid "Every game pair of a round plays the same opening, the next of the book for each round: no engine gets easier openings than the others of its round. Otherwise each pair takes the next one."
 msgstr "同一轮中的每一对对局都使用同一个开局，每轮取开局库中的下一个：同一轮中没有引擎能得到比别人更容易的开局。否则每一对各取下一个开局。"
@@ -6237,10 +6240,10 @@ msgid "Every tournament is a folder: it resumes exactly where it stopped, even a
 msgstr "每个锦标赛都是一个文件夹：即使断电，也能从中断处准确继续。"
 
 msgid "Every variation folded but the line you are on, and those it is in."
-msgstr ""
+msgstr "折叠所有变化，只保留您所在的变化及包含它的各层变化。"
 
 msgid "Every variation shown whole. Other programs call it expanding them."
-msgstr ""
+msgstr "完整显示每个变化。其他程序称之为展开变化。"
 
 msgid "Everyone against everyone"
 msgstr "全员交叉对抗"
@@ -6258,7 +6261,7 @@ msgid "Everything here is optional: RookStudio works without an account and with
 msgstr "这里的一切都是可选的：RookStudio 无需账户、无需联网也能使用。发送给 Lichess 的内容会在您做决定的地方说明。"
 
 msgid "Everything is undone with Ctrl+Z; the game is written to its database only with Ctrl+S, as always."
-msgstr ""
+msgstr "所有更改都可用 Ctrl+Z 撤销；与往常一样，只有按 Ctrl+S 才会把对局写入其数据库。"
 
 msgid "Everything paused: no new game pair starts, and the queue waits for Resume all."
 msgstr "已全部暂停：不再开始新的对局对，队列等待“全部继续”。"
@@ -6550,7 +6553,7 @@ msgid_plural "First played in {}, repeated {} times since; White scores {} % wit
 msgstr[0] "首次出现于 {} 年，此后重复了 {} 次；走这步棋时白方得分 {} %。"
 
 msgid "First round"
-msgstr ""
+msgstr "第一轮"
 
 msgid "First: {} {}/{}"
 msgstr "第一：{} {}/{}"
@@ -6592,22 +6595,22 @@ msgid "Flip the board (F)"
 msgstr "翻转棋盘 (F)"
 
 msgid "Fold all"
-msgstr ""
+msgstr "全部折叠"
 
 msgid "Fold all but the line you are on"
-msgstr ""
+msgstr "折叠除您所在变化以外的全部变化"
 
 msgid "Fold all but this line"
-msgstr ""
+msgstr "折叠除此变化以外的全部变化"
 
 msgid "Fold all variations"
-msgstr ""
+msgstr "折叠全部变化"
 
 msgid "Fold or unfold the variation"
-msgstr ""
+msgstr "折叠或展开变化"
 
 msgid "Fold or unfold this variation"
-msgstr ""
+msgstr "折叠或展开此变化"
 
 msgid "Fold the branch (←)"
 msgstr "折叠分支（←）"
@@ -6619,22 +6622,22 @@ msgid "Fold the graph"
 msgstr "折叠图表"
 
 msgid "Fold the lesson's chapters: its voice plays on"
-msgstr ""
+msgstr "收起课程的章节：语音继续播放"
 
 msgid "Fold the other lines"
 msgstr "折叠其他变化"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
-msgstr ""
+msgstr "收起符号栏，在视频下方为着法留出空间"
 
 msgid "Fold the variation{} · {}: all but the line you are on\nOther programs call it collapsing it"
-msgstr ""
+msgstr "折叠变化{} · {}：折叠除您所在变化以外的全部变化\n其他程序称之为收起变化"
 
 msgid "Fold the video: its sound plays on"
-msgstr ""
+msgstr "收起视频：声音继续播放"
 
-msgid "Folded: the window leaves the moves no room for it. The arrow shows it small."
-msgstr ""
+msgid "Folded: the window has no room for the video and the moves together. The arrow shows it anyway, small."
+msgstr "已收起：窗口没有足够空间同时容纳视频和着法。点击箭头仍可以小尺寸显示视频。"
 
 msgid "Folder"
 msgstr "文件夹"
@@ -6832,7 +6835,7 @@ msgid "Free, without an account: its addresses change now and then, and its spee
 msgstr "免费，无需账户：其地址会不时变化，速度受限。"
 
 msgid "French"
-msgstr ""
+msgstr "法语"
 
 msgid "French, Milner, 1.e4 e6 2.d4, C02…"
 msgstr "French, Milner, 1.e4 e6 2.d4, C02…"
@@ -7103,7 +7106,7 @@ msgid "Generate Chess324 book"
 msgstr "生成 Chess324 开局库"
 
 msgid "German"
-msgstr ""
+msgstr "德语"
 
 msgid "Get a batch · {} puzzle"
 msgid_plural "Get a batch · {} puzzles"
@@ -7170,7 +7173,7 @@ msgid "Go to a move… · Ctrl+G"
 msgstr "转到着法… · Ctrl+G"
 
 msgid "Go to its time"
-msgstr ""
+msgstr "转到其时间"
 
 msgid "Go to move"
 msgstr "转到着法"
@@ -7200,7 +7203,7 @@ msgid "Good move"
 msgstr "好着"
 
 msgid "Greek"
-msgstr ""
+msgstr "希腊语"
 
 msgid "Green"
 msgstr "绿色"
@@ -7209,7 +7212,7 @@ msgid "Grey"
 msgstr "灰色"
 
 msgid "Grey: typed · highlighted: on the Board · plain: to type"
-msgstr ""
+msgstr "灰色：已录入 · 高亮：在棋盘上 · 普通：待录入"
 
 msgid "Greyed: fewer than {} puzzles in the period, no performance. A click on a row chooses it, as in the lists."
 msgstr "灰色：本时段少于 {} 道谜题，没有表现分。单击一行即选定它，与列表中相同。"
@@ -7287,7 +7290,7 @@ msgid "HTML page…"
 msgstr "HTML 页面…"
 
 msgid "Half as fast again, the voice at its pitch"
-msgstr ""
+msgstr "1.5 倍速，语音保持原有音调"
 
 msgid "Half your clock, a point more if you win: before your first move only."
 msgstr "用时减半，获胜时多得 1 分：只能在您走第一步之前开启。"
@@ -7551,7 +7554,7 @@ msgid "If the trash refuses (a network drive, a USB stick), you are told, and th
 msgstr "如果回收站拒绝接收（网络驱动器、U 盘），会告知您，并且只有在第二次确认后才会永久删除数据库。"
 
 msgid "Ignore here"
-msgstr ""
+msgstr "在此忽略"
 
 msgid "Ignore the 50-move rule"
 msgstr "忽略 50 步规则"
@@ -7708,7 +7711,7 @@ msgid "In the background, with its progress and Cancel; Ctrl+Z undoes it in one 
 msgstr "在后台进行，显示进度并可“取消”；Ctrl+Z 一步即可撤销。超过 1,000 局对局时，会先保留数据库的一个版本。"
 
 msgid "In the background, with its progress and Cancel; Ctrl+Z undoes it in one gesture. Over 1,000 games, a version of the database is kept before. A game is earlier than another by its date, and never its own reference; a reference only where the game's move is not the most played."
-msgstr ""
+msgstr "在后台进行，显示进度并可取消；Ctrl+Z 一步全部撤销。超过 1,000 局对局时，会先保留数据库的一个版本。对局按日期判断先后，对局永远不会成为自己的参考；只在对局的着法不是最常走的着法之处加入参考。"
 
 msgid "In the background, with its progress and Pause, on the cores the projects have; each search kept in your analyses (the Board's Tree tab shows it, column Yours). During one of your online games, nothing is searched."
 msgstr "在后台进行，显示进度并可“暂停”，使用项目所拥有的核心；每次搜索都保存在您的分析中（棋盘的“开局树”标签页在“您的”列中显示）。您下在线对局期间不进行任何搜索。"
@@ -7828,28 +7831,28 @@ msgid "Insert"
 msgstr "插入"
 
 msgid "Insert its moves into the game"
-msgstr ""
+msgstr "把其着法插入对局"
 
 msgid "Insert its moves into the line it leaves"
-msgstr ""
+msgstr "把其着法插入它所离开的变化"
 
 msgid "Insert the line"
 msgstr "插入变着"
 
 msgid "Insert this variation's moves into the line it leaves"
-msgstr ""
+msgstr "把此变化的着法插入它所离开的变化"
 
 msgid "Insert two moves before this one"
-msgstr ""
+msgstr "在此着法之前插入两步着法"
 
 msgid "Insert two moves before…"
-msgstr ""
+msgstr "在之前插入两步着法…"
 
 msgid "Install RookStudio"
 msgstr "安装 RookStudio"
 
 msgid "Installed"
-msgstr ""
+msgstr "已安装"
 
 msgid "Installed: {}. Version {} is out."
 msgstr "已安装：{}。版本 {} 已发布。"
@@ -8012,7 +8015,7 @@ msgid "It ended: {}. The channel's next game comes…"
 msgstr "已结束：{}。该频道的下一局即将到来…"
 
 msgid "It ends differently, at {}: added there as a variation, its players at its end."
-msgstr ""
+msgstr "它的结尾不同，从 {} 开始：在那里作为变化加入，末尾附上其棋手。"
 
 msgid "It expected"
 msgstr "预期"
@@ -8103,7 +8106,7 @@ msgid_plural "It removes {} entries, of {} positions."
 msgstr[0] "将移除 {} 个条目，涉及 {} 个局面。"
 
 msgid "It replaces “{}”; the marks on the moves stay."
-msgstr ""
+msgstr "它将取代“{}”；着法上的时间标记保留。"
 
 msgid "It resumes by itself once threads are free again; Lichess waits. The tournament first, as for the bot."
 msgstr "一旦有空闲线程就会自动恢复；Lichess 会等待。锦标赛优先，与机器人相同。"
@@ -8139,7 +8142,7 @@ msgid "It waits for their answer while you stay; Esc calls it back."
 msgstr "在您停留期间等待对方答复；Esc 撤回。"
 
 msgid "Italian"
-msgstr ""
+msgstr "意大利语"
 
 msgid "Italian Game"
 msgstr "意大利开局"
@@ -8172,7 +8175,7 @@ msgid "Its book moves are played at once, without a search."
 msgstr "其开局库着法会立即走出，不经搜索。"
 
 msgid "Its caption (none is fine)"
-msgstr ""
+msgstr "说明文字（可以不填）"
 
 msgid "Its card"
 msgstr "其信息卡"
@@ -8220,7 +8223,7 @@ msgid "Its exercises mixed, one after the other."
 msgstr "打乱其练习，一道接一道。"
 
 msgid "Its files leave your profile; the words you added stay, for a later download."
-msgstr ""
+msgstr "其文件将从您的配置文件夹中删除；您添加的词会保留，供以后再次下载时使用。"
 
 msgid "Its files stay where they are: Add a database… lists it again."
 msgstr "其文件保留在原处：“添加数据库…”可重新列出。"
@@ -8320,7 +8323,7 @@ msgid "Its important moves first"
 msgstr "重要着法优先"
 
 msgid "Its level shown while you speak; nothing is recorded. The test stops when you leave this page."
-msgstr ""
+msgstr "在您说话时显示其音量；不会录下任何内容。离开此页面时测试即停止。"
 
 msgid "Its lines as a tree: each row a branch, your move last; ★ an important move"
 msgstr "以树形显示其变化：每行一个分支，以您的着法结束；★ 表示重要着法"
@@ -8365,7 +8368,7 @@ msgid "Its moves and lines with their figures, its structures and plans, key gam
 msgstr "其着法和变化及相关数据、兵型与计划、关键对局、新着和助手的摘要，在本页面位置显示（Ctrl+K：开局报告）"
 
 msgid "Its moves come before those of the line it leaves, which are replayed after them: a move that no longer fits waits in orange, to be repaired · Ctrl+Z undoes it. Promote keeps the moves it replaces as a variation instead."
-msgstr ""
+msgstr "其着法放在它所离开的变化的着法之前，后者随后重放：不再适合的着法以橙色待定，等待修复 · Ctrl+Z 撤销。“提升此变化”则会把被取代的着法保留为变化。"
 
 msgid "Its moves come from the star of the Board page's Tree tab, or from the opening report and the catalogue (To the repertoire)."
 msgstr "其着法来自棋盘页面“开局树”标签页的星标，或来自开局报告和开局目录（加入开局体系）。"
@@ -8437,7 +8440,7 @@ msgid "Its players rated 2000 and more: each position searched is asked once, wi
 msgstr "其等级分 2000 及以上的棋手：每个搜索的局面只查询一次，附带您账户的令牌，回答保存在磁盘上。"
 
 msgid "Its players, year and result; once written, a click on them opens the game, when it comes from one of your databases. Other programs call these games reference games."
-msgstr ""
+msgstr "其棋手、年份和结果；写入之后，如果该对局来自您的某个数据库，单击它们即可打开该对局。其他程序称这些对局为参考对局。"
 
 msgid "Its position was not kept: answered before this version, and the database does not hold it."
 msgstr "未保存其局面：在此版本之前作答，且数据库中没有它。"
@@ -8491,10 +8494,10 @@ msgid "Its size is not known: {}"
 msgstr "无法得知其大小：{}"
 
 msgid "Its sound ({}) cannot be decoded: the pictures play without it."
-msgstr ""
+msgstr "无法解码其声音（{}）：画面将无声播放。"
 
 msgid "Its sound is in {}, which RookStudio does not decode (it plays AAC, MP3, Opus, Vorbis and FLAC): the pictures play without it."
-msgstr ""
+msgstr "其声音为 {} 格式，RookStudio 无法解码（它能播放 AAC、MP3、Opus、Vorbis 和 FLAC）：画面将无声播放。"
 
 msgid "Its sources"
 msgstr "来源"
@@ -8515,10 +8518,10 @@ msgid "Its threads first; the service makes do with the rest."
 msgstr "它的线程优先；服务使用剩余的线程。"
 
 msgid "Its time after it (1:12, +3:40 the time spent), or another move in its place, the rest replayed · a double click on the move does the same"
-msgstr ""
+msgstr "在其后输入时间（1:12，+3:40 表示用时），或输入另一步着法取代它，其余着法重放 · 双击该着法效果相同"
 
 msgid "Its time removed from the video's marks"
-msgstr ""
+msgstr "已从视频的时间标记中去掉其时间"
 
 msgid "Its token is revoked at Lichess and deleted here."
 msgstr "其令牌会在 Lichess 吊销并在本地删除。"
@@ -8543,7 +8546,7 @@ msgid_plural "Its {} games and its {} go to the system's trash, from where you c
 msgstr[0] "其 {} 局对局及其占用的 {} 会移到系统回收站，您可以从那里恢复；它会离开列表，其各个版本会被移除。已复制到其他数据库的对局仍保留在那里。"
 
 msgid "JPEG or PNG, copied into the game's media folder"
-msgstr ""
+msgstr "JPEG 或 PNG，复制到对局的媒体文件夹中"
 
 msgid "Jan"
 msgstr "1月"
@@ -8624,7 +8627,7 @@ msgid "Keep it in a database…"
 msgstr "保存到数据库…"
 
 msgid "Keep it: its voice up to {}, its {} and {} join the lesson; the moves it played come back into the game."
-msgstr ""
+msgstr "保留：其截至 {} 的语音、{} 和 {} 并入课程；它走出的着法回到对局中。"
 
 msgid "Keep my value"
 msgstr "保留我的值"
@@ -8732,7 +8735,7 @@ msgid "Kept in the tables of names: {}. Ctrl+Z undoes."
 msgstr "已保存到名字表：{}。Ctrl+Z 可撤销。"
 
 msgid "Kept in your profile, for every comment in {}"
-msgstr ""
+msgstr "保存在您的配置文件夹中，用于所有{}注释"
 
 msgid "Kept in “{}”"
 msgstr "已保存到“{}”"
@@ -8916,7 +8919,7 @@ msgid "Leave it"
 msgstr "退出"
 
 msgid "Leave it where it is (the link breaks if it moves)"
-msgstr ""
+msgstr "保留在原处（文件移动后链接会失效）"
 
 msgid "Leave out bullet"
 msgstr "排除子弹棋"
@@ -8931,7 +8934,7 @@ msgid "Leave the free board"
 msgstr "离开自由棋盘"
 
 msgid "Leave them waiting"
-msgstr ""
+msgstr "保持待定"
 
 msgid "Leave · Escape"
 msgstr "放弃 · Esc"
@@ -8946,16 +8949,16 @@ msgid "Less"
 msgstr "收起"
 
 msgid "Lesson"
-msgstr ""
+msgstr "课程"
 
 msgid "Lesson recorded: {}"
-msgstr ""
+msgstr "课程已录制：{}"
 
 msgid "Lesson recorded: {} · Ctrl+Z takes back its moves, the voice stays"
-msgstr ""
+msgstr "课程已录制：{} · Ctrl+Z 撤回其着法，语音保留"
 
 msgid "Lessons are recorded on the Chess space's Board."
-msgstr ""
+msgstr "课程在研究用棋盘上录制。"
 
 msgid "Let {} follow the board again"
 msgstr "让 {} 重新跟随棋盘"
@@ -8976,7 +8979,7 @@ msgid "Library engine"
 msgstr "库引擎"
 
 msgid "License: {} · {}"
-msgstr ""
+msgstr "许可证：{} · {}"
 
 msgid "Lichess"
 msgstr "Lichess"
@@ -8985,11 +8988,11 @@ msgid "Lichess AI, level {}"
 msgstr "Lichess AI，{} 级"
 
 msgid "Lichess Masters"
-msgstr ""
+msgstr "Lichess 大师"
 
 msgid "Lichess Masters: {} request"
 msgid_plural "Lichess Masters: {} requests"
-msgstr[0] ""
+msgstr[0] "Lichess 大师：{} 次请求"
 
 msgid "Lichess TV"
 msgstr "Lichess TV"
@@ -9302,7 +9305,7 @@ msgid "Lichess shows its moves three moves late, to anyone."
 msgstr "Lichess 向所有人显示其着法时会延迟三步。"
 
 msgid "Lichess stopped answering at {}: {}. From there, your databases alone."
-msgstr ""
+msgstr "Lichess 在 {} 处停止响应：{}。此后只使用您的数据库。"
 
 msgid "Lichess studies"
 msgstr "Lichess 研究"
@@ -9341,13 +9344,13 @@ msgid "Lichess {}–{}, {} (linked account)"
 msgstr "Lichess {}–{}，{}（已关联账户）"
 
 msgid "Lichess · Masters"
-msgstr ""
+msgstr "Lichess · 大师"
 
 msgid "Lichess · Masters: link your account on the Lichess page first."
-msgstr ""
+msgstr "Lichess · 大师：请先在 Lichess 页面上关联您的账户。"
 
 msgid "Lichess · Masters: the explorer is turned off on the Lichess page."
-msgstr ""
+msgstr "Lichess · 大师：开局浏览器已在 Lichess 页面上关闭。"
 
 msgid "Lichess · {}"
 msgstr "Lichess · {}"
@@ -9368,7 +9371,7 @@ msgid "Lichess · {}: {} games received"
 msgstr "Lichess · {}：已收到 {} 局"
 
 msgid "Lichess ›"
-msgstr ""
+msgstr "Lichess ›"
 
 msgid "Lichess's 7-piece tables (none on your disk)"
 msgstr "Lichess 七子残局库（您的磁盘上没有残局库）"
@@ -9533,13 +9536,13 @@ msgid "Lichess's masters are left out: their explorer needs your Lichess account
 msgstr "不包括 Lichess 大师对局：其开局浏览器需要关联您的 Lichess 账户（见 Lichess 页面）。"
 
 msgid "Lichess's masters are not offered for many games: a request for each position of each game would be too many. The Board offers them for one game."
-msgstr ""
+msgstr "多局对局不提供 Lichess 大师对局：为每局对局的每个局面各发一次请求，数量太多。棋盘页面可为单局对局提供。"
 
 msgid "Lichess's masters left out of part of it: {}."
 msgstr "部分内容未包括 Lichess 大师对局：{}。"
 
 msgid "Lichess's masters' games of the years before the game's, asked with your linked account: one request for each position of the line, one more for each reference written. Each position's FEN goes to Lichess with your token, nothing of your databases."
-msgstr ""
+msgstr "Lichess 上早于本局年份的大师对局，通过您关联的账户查询：变化的每个局面一次请求，每写入一条参考再多一次。每个局面的 FEN 连同您的令牌发送给 Lichess，不发送您数据库中的任何内容。"
 
 msgid "Lichess's mate puzzles, in 1 to 5 moves, and by pattern: back rank, smothered, Anastasia's, Arabian, Boden's… And the elementary mates above, counted against the tables."
 msgstr "Lichess 的将杀谜题，1 至 5 步杀，以及按杀型分类：底线杀、闷杀、阿纳斯塔西娅杀、阿拉伯杀、博登杀……还有上面的基本杀法，与残局库的步数比较计分。"
@@ -9807,7 +9810,7 @@ msgid "Linked as {}"
 msgstr "已关联为 {}"
 
 msgid "Linked where it is"
-msgstr ""
+msgstr "链接到原位置"
 
 msgid "Listed among lichess' broadcasts"
 msgstr "列入 lichess 的直播列表"
@@ -9948,7 +9951,7 @@ msgid "Looking for the game's theory in “{}”…"
 msgstr "正在“{}”中查找对局的理论…"
 
 msgid "Looking for the moves meant…"
-msgstr ""
+msgstr "正在查找原本想走的着法…"
 
 msgid "Looking for the novelties along the main lines…"
 msgstr "正在沿主线查找新着…"
@@ -9969,7 +9972,7 @@ msgid "Looking for {} on {}…"
 msgstr "正在查找 {}（在 {} 上）…"
 
 msgid "Looking through the earlier games… Escape cancels."
-msgstr ""
+msgstr "正在查阅先前的对局… Esc 取消。"
 
 msgid "Looking…"
 msgstr "正在查找…"
@@ -10037,7 +10040,7 @@ msgid "Lumbra's Gigabase (.7z, .pgn)"
 msgstr "Lumbra's Gigabase（.7z、.pgn）"
 
 msgid "Lyon"
-msgstr ""
+msgstr "里昂"
 
 msgid "M: twice the weight of the next move, so that an engine plays it most (65,535 at most)."
 msgstr "M：权重设为下一着法的两倍，使引擎最常走它（最多 65,535）。"
@@ -10169,10 +10172,10 @@ msgid "Margin (ms)"
 msgstr "余量 (ms)"
 
 msgid "Mark a diagram after the move"
-msgstr ""
+msgstr "在着法后标记局面图"
 
 msgid "Mark a diagram after this move"
-msgstr ""
+msgstr "在此着法后标记局面图"
 
 msgid "Mark my move important"
 msgstr "把我的着法标为重要"
@@ -10206,7 +10209,7 @@ msgid "Marked “{}”"
 msgstr "已标记“{}”"
 
 msgid "Marked, and the review's key moments"
-msgstr ""
+msgstr "已标记的，以及复盘的关键时刻"
 
 msgid "Marked: the line of “{}”."
 msgstr "已标记：“{}”所在的行。"
@@ -10372,22 +10375,22 @@ msgid "Men in FEN letters (K Q R B N P, lower case for Black; A and a: any man),
 msgstr "棋子用 FEN 字母表示（K Q R B N P，小写为黑方；A 和 a：任意棋子），字母后接格子（Nf3），_ 表示空格；attacks、defends、pin from … through … to、en prise、passed、check、mate、stalemate、move from … to …（capture、promote），line --> 表示一串着法（.{0,2} 表示任意半回合），wtm 和 btm 表示走棋方，not、or、only P，piece $c in N 用于给棋子命名。CQL 的其余部分不会读取：会指出其所在行。"
 
 msgid "Merge"
-msgstr ""
+msgstr "合并"
 
 msgid "Merge a game…"
-msgstr ""
+msgstr "合并对局…"
 
 msgid "Merge all · {}"
 msgstr "全部合并 · {}"
 
 msgid "Merge games into this one"
-msgstr ""
+msgstr "把对局合并到本局"
 
 msgid "Merge in"
 msgstr "并入"
 
 msgid "Merge into the Board's game"
-msgstr ""
+msgstr "合并到棋盘上的对局"
 
 msgid "Merge in… (games, a database, another book)"
 msgstr "并入…（对局、数据库、另一个开局库）"
@@ -10409,16 +10412,16 @@ msgid_plural "Merged: {} games kept, their duplicates marked deleted. Ctrl+Z und
 msgstr[0] "已合并：保留 {} 局对局，其重复对局标记为已删除。Ctrl+Z 可撤销。"
 
 msgid "Merged: {} · Ctrl+Z takes it all back"
-msgstr ""
+msgstr "已合并：{} · Ctrl+Z 全部撤回"
 
 msgid "Merged: {} · Ctrl+Z takes it back"
-msgstr ""
+msgstr "已合并：{} · Ctrl+Z 撤回"
 
 msgid "Merging in the background… Escape cancels."
-msgstr ""
+msgstr "正在后台合并… Esc 取消。"
 
 msgid "Microphone"
-msgstr ""
+msgstr "麦克风"
 
 msgid "Middlegame"
 msgstr "中局"
@@ -10545,7 +10548,7 @@ msgstr "回合数"
 
 msgid "Move replaced · the rest replayed: {} move waits · Ctrl+Z undoes it"
 msgid_plural "Move replaced · the rest replayed: {} moves wait · Ctrl+Z undoes it"
-msgstr[0] ""
+msgstr[0] "着法已替换 · 其余着法已重放：{} 步待定 · Ctrl+Z 撤销"
 
 msgid "Move sounds"
 msgstr "走棋声音"
@@ -10609,7 +10612,7 @@ msgid "My databases"
 msgstr "我的数据库"
 
 msgid "My databases and “{}”"
-msgstr ""
+msgstr "我的数据库和“{}”"
 
 msgid "My databases · {}"
 msgstr "我的数据库 · {}"
@@ -10633,7 +10636,7 @@ msgid "My move is no longer important · I"
 msgstr "我的着法不再重要 · I"
 
 msgid "N, the novelty: the first move no earlier game had played (theory: a move {} earlier games played at least). Other programs call it a novelty, or TN."
-msgstr ""
+msgstr "N，即新着：没有任何先前的对局走过的第一步着法（理论：至少有 {} 局先前的对局走过的着法）。其他程序称之为新着或 TN。"
 
 msgid "N: a weight of 0. An engine no longer plays it; it stays in the book for reference (other programs call it a move marked not to play)."
 msgstr "N：权重设为 0。引擎不再走它；它保留在开局库中仅供参考（其他程序称之为标记为不走的着法）。"
@@ -10678,7 +10681,7 @@ msgid "Never"
 msgstr "不走"
 
 msgid "New chapter"
-msgstr ""
+msgstr "新章节"
 
 msgid "New database"
 msgstr "新建数据库"
@@ -10741,7 +10744,7 @@ msgid "Next"
 msgstr "下一个"
 
 msgid "Next chapter"
-msgstr ""
+msgstr "下一章节"
 
 msgid "Next group · ↓"
 msgstr "下一组 · ↓"
@@ -10853,7 +10856,7 @@ msgid "No clock: take your time. The first mistake ends the race; a puzzle can b
 msgstr "不计时：慢慢想。第一次失误即结束竞速；可以跳过一道谜题，仅限一次。"
 
 msgid "No close word"
-msgstr ""
+msgstr "没有相近的词"
 
 msgid "No collection yet. Import a file of exercises: an EPD suite, a PGN of positions with their solution, a list of FEN."
 msgstr "还没有题集。导入一个练习文件：EPD 测试集、带解答的局面 PGN、FEN 列表。"
@@ -10868,13 +10871,13 @@ msgid "No crashes, time losses or illegal moves"
 msgstr "没有崩溃、超时判负或非法着法"
 
 msgid "No database chosen to read the earlier games in: tick My databases, or choose one."
-msgstr ""
+msgstr "没有选择用于读取先前对局的数据库：请勾选“我的数据库”，或选择一个数据库。"
 
 msgid "No database chosen: a click on one measures the coverage on it."
 msgstr "未选择数据库：单击某个数据库即可在其上测量覆盖率。"
 
 msgid "No database chosen: tick My databases, or choose one."
-msgstr ""
+msgstr "没有选择数据库：请勾选“我的数据库”，或选择一个数据库。"
 
 msgid "No database has an opening tree: every move counts as never played. The Databases page builds a database's tree (its menu, Build the opening tree)."
 msgstr "没有数据库具有开局树：每步着法都算作从未下过。“数据库”页面可以构建数据库的开局树（其菜单中的“构建开局树”）。"
@@ -10898,7 +10901,7 @@ msgid "No database to look in: import games first."
 msgstr "没有可查询的数据库：请先导入对局。"
 
 msgid "No database to read the earlier games in. Import games on the Databases page, or choose a database."
-msgstr ""
+msgstr "没有可读取先前对局的数据库。请在“数据库”页面上导入对局，或选择一个数据库。"
 
 msgid "No database whose opening tree is built."
 msgstr "没有已构建开局树的数据库。"
@@ -10934,13 +10937,13 @@ msgid "No description."
 msgstr "无描述。"
 
 msgid "No diagram after this move · Ctrl+Z brings it back"
-msgstr ""
+msgstr "此着法后不再有局面图 · Ctrl+Z 恢复"
 
 msgid "No dictionary: Chinese is not written in words between spaces"
-msgstr ""
+msgstr "没有词典：中文不以空格分词书写"
 
 msgid "No difference: the same moves and the same notes"
-msgstr ""
+msgstr "没有差异：着法相同，注解也相同"
 
 msgid "No duplicate from another source"
 msgstr "没有来自其他来源的重复对局"
@@ -10949,7 +10952,7 @@ msgid "No duplicate games"
 msgstr "没有重复对局"
 
 msgid "No earlier game of {} reaches the game's first position: nothing to write."
-msgstr ""
+msgstr "{}中没有先前的对局到达本局的初始局面：没有可写入的内容。"
 
 msgid "No endgame table knows this position."
 msgstr "没有残局库收录这个局面。"
@@ -11189,10 +11192,10 @@ msgid "No match yet. Choose two engines, then click Start."
 msgstr "还没有比赛。选择两个引擎，然后点击“开始”。"
 
 msgid "No microphone was found. Connect one, then choose it in Settings › Appearance › Microphone."
-msgstr ""
+msgstr "未找到麦克风。请连接一个，然后在“设置 › 外观 › 麦克风”中选择它。"
 
 msgid "No microphone was found: connect one, then ↻."
-msgstr ""
+msgstr "未找到麦克风：请连接一个，然后点击 ↻。"
 
 msgid "No mistake: the game was lost little by little, or not at all."
 msgstr "没有错误：这盘棋是一点点输掉的，或根本没输。"
@@ -11216,7 +11219,7 @@ msgid "No move along the main lines was first played in the last five years of y
 msgstr "沿主线没有一步棋是在您的数据库中最近五年内首次出现的，您的对局也没有在主线上脱离您的数据库。"
 
 msgid "No move close to it lets the sheet play: correct it by hand."
-msgstr ""
+msgstr "没有相近的着法能让记谱纸上的着法继续走下去：请手动更正。"
 
 msgid "No move is left: {} game of {} is left out by the rating, or by its missing result with weights by score. Lower the rating, or weigh the moves by count."
 msgid_plural "No move is left: {} games of {} are left out by the rating, or by their missing result with weights by score. Lower the rating, or weigh the moves by count."
@@ -11247,7 +11250,7 @@ msgid "No move of {} is played by {} games or more: lower the minimum."
 msgstr "{} 中没有任何着法被 {} 局或更多对局走出：请降低最少对局数。"
 
 msgid "No move shown to put the time on"
-msgstr ""
+msgstr "没有显示可记录时间的着法"
 
 msgid "No move sounds: no sound device ({})."
 msgstr "没有走棋声音：没有音频设备（{}）。"
@@ -11292,7 +11295,7 @@ msgid "No notes in it: its games have no comment, symbol, written evaluation, ar
 msgstr "其中没有注解：其对局没有注释、符号、写明的评估、箭头或格子标记。"
 
 msgid "No null move in check: the side to move must answer the check"
-msgstr ""
+msgstr "被将军时不能走空着：走棋方必须应将"
 
 msgid "No official broadcast now."
 msgstr "目前没有官方直播。"
@@ -11310,13 +11313,13 @@ msgid "No other Polyglot book in the library."
 msgstr "库中没有其他 Polyglot 开局库。"
 
 msgid "No other difference"
-msgstr ""
+msgstr "没有其他差异"
 
 msgid "No other game to compare with: open one (it joins the recent games, Ctrl+Tab), choose one in the Databases list, or copy a PGN."
-msgstr ""
+msgstr "没有可比较的其他对局：请打开一局（它会加入最近的对局，Ctrl+Tab），在数据库列表中选择一局，或复制一段 PGN。"
 
 msgid "No other game to merge: open one (it joins the recent games, Ctrl+Tab), copy a PGN, or choose games in the Databases list and use Ctrl+K “Merge into the Board's game”."
-msgstr ""
+msgstr "没有可合并的其他对局：请打开一局（它会加入最近的对局，Ctrl+Tab），复制一段 PGN，或在数据库列表中选择对局，然后使用 Ctrl+K 中的“合并到棋盘上的对局”。"
 
 msgid "No pawn break is played in a hundredth of the games."
 msgstr "没有兵的突破在百分之一的对局中出现。"
@@ -11460,7 +11463,7 @@ msgid "No source answers for this position yet."
 msgstr "目前还没有来源对此局面作答。"
 
 msgid "No spelling dictionary for {}"
-msgstr ""
+msgstr "没有{}拼写词典"
 
 msgid "No study on this account yet: a game sent from the Board makes one."
 msgstr "此账户还没有研究：从棋盘发送一局对局即可创建一个。"
@@ -11535,7 +11538,7 @@ msgid "No variation replaces the next move"
 msgstr "没有替代下一步着法的变化"
 
 msgid "No variation to fold here"
-msgstr ""
+msgstr "此处没有可折叠的变化"
 
 msgid "No version yet: one is made before the next big change."
 msgstr "尚无版本：下一次重大更改之前会生成一个。"
@@ -11659,7 +11662,7 @@ msgid "Not a legal move here"
 msgstr "此处不是合法着法"
 
 msgid "Not a legal move here · Tab keeps it as written"
-msgstr ""
+msgstr "此处不是合法着法 · Tab 按原文保留"
 
 msgid "Not a legal move in this position: an engine never plays it."
 msgstr "在此局面中不是合法着法：引擎永远不会走它。"
@@ -11707,16 +11710,16 @@ msgid "Not done: {}. What was done before stays."
 msgstr "未完成：{}。此前已完成的部分保留。"
 
 msgid "Not downloaded"
-msgstr ""
+msgstr "未下载"
 
 msgid "Not during your game on Lichess: merging waits for its end"
-msgstr ""
+msgstr "您在 Lichess 上对局期间不可用：合并要等对局结束"
 
 msgid "Not during your game on Lichess: the comparison waits for its end"
-msgstr ""
+msgstr "您在 Lichess 上对局期间不可用：比较要等对局结束"
 
 msgid "Not during your game on Lichess: the earlier games wait for its end"
-msgstr ""
+msgstr "您在 Lichess 上对局期间不可用：先前的对局要等对局结束"
 
 msgid "Not during your live game on Lichess"
 msgstr "在您于 Lichess 上下实时对局期间不可用"
@@ -11725,7 +11728,7 @@ msgid "Not enough memory to draw it."
 msgstr "内存不足，无法绘制。"
 
 msgid "Not enough memory to record."
-msgstr ""
+msgstr "内存不足，无法录制。"
 
 msgid "Not found in your other databases."
 msgstr "在您的其他数据库中未找到。"
@@ -11761,7 +11764,7 @@ msgid "Not now"
 msgstr "暂不"
 
 msgid "Not offered again until RookStudio is closed; Settings › Appearance › Spelling downloads it at any time."
-msgstr ""
+msgstr "在关闭 RookStudio 之前不再提示；随时可在“设置 › 外观 › 拼写”中下载。"
 
 msgid "Not on FIDE's list, or not a person's name: kept as it is."
 msgstr "不在 FIDE 名单中，或不是人名：保持原样。"
@@ -11815,23 +11818,23 @@ msgid "Not under its number in “{}”: found in “{}”"
 msgstr "在“{}”中已不在原编号下：在“{}”中找到"
 
 msgid "Not underlined again until RookStudio is closed"
-msgstr ""
+msgstr "在关闭 RookStudio 之前不再标出下划线"
 
 msgid "Not undone in “{}”: {}."
 msgstr "未能在“{}”中撤销：{}。"
 
 msgid "Not undone: {} of these games has moves now. Delete them from the list if they must go."
 msgid_plural "Not undone: {} of these games have moves now. Delete them from the list if they must go."
-msgstr[0] ""
+msgstr[0] "未撤销：这些对局中已有 {} 局有了着法。如果要去掉它们，请在列表中删除。"
 
 msgid "Not while one of your games is played on Lichess."
-msgstr ""
+msgstr "您有对局正在 Lichess 上进行时不可用。"
 
 msgid "Not while one of your games is played."
 msgstr "您的对局进行期间不可用。"
 
 msgid "Not while recording: it would rewrite what the lesson has said"
-msgstr ""
+msgstr "录制期间不可用：这会改写课程已经讲过的内容"
 
 msgid "Notation"
 msgstr "棋谱"
@@ -11885,10 +11888,10 @@ msgid "Nothing in the game calls for a visit: no key moment, no mistake"
 msgstr "这盘棋没有需要导览的内容：没有关键时刻，也没有错误"
 
 msgid "Nothing is copied: media.json names the file where it is now."
-msgstr ""
+msgstr "不复制任何内容：media.json 记录该文件当前所在的位置。"
 
 msgid "Nothing is heard from “{}”: is it muted, or kept from RookStudio by the system's privacy settings? Settings › Appearance › Microphone tests it."
-msgstr ""
+msgstr "“{}”没有声音：它是否被静音，或被系统的隐私设置禁止 RookStudio 使用？可在“设置 › 外观 › 麦克风”中测试它。"
 
 msgid "Nothing learnt yet: its first games will tell."
 msgstr "尚未学到任何内容：最初几局对局之后就会有结果。"
@@ -11963,7 +11966,7 @@ msgid "Nothing to say: the results, dates, rounds and ratings agree."
 msgstr "没有问题：结果、日期、轮次和等级分都一致。"
 
 msgid "Nothing to take: A has B's moves and notes already"
-msgstr ""
+msgstr "没有可采用的内容：A 已经有 B 的着法和注解"
 
 msgid "Nothing to train from yet: the repertoire has no line."
 msgstr "还没有可训练的内容：开局体系中没有变化。"
@@ -12029,7 +12032,7 @@ msgid "Now {}. Only cycles not started can be removed."
 msgstr "当前为 {}。只能移除尚未开始的循环。"
 
 msgid "Null move: the side to move passes, the other plays again to show its threat · Ctrl+Z takes it back"
-msgstr ""
+msgstr "空着：走棋方放弃一步，对方再走一步以显示其威胁 · Ctrl+Z 撤回"
 
 msgid "Number of cycles"
 msgstr "循环数"
@@ -12216,7 +12219,7 @@ msgid "On {}"
 msgstr "在 {} 上"
 
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
-msgstr ""
+msgstr "开启时：单击一步着法或按 →，即在视频的当前时间标记该着法；之后棋盘会跟随视频，单击已标记的着法即可转到其时刻。其他程序称之为视频同步。"
 
 msgid "Once downloaded, it becomes the engine of the analysis and of the assistant; the page goes on where it was."
 msgstr "下载后，它将成为分析和助手使用的引擎；页面会从原处继续。"
@@ -12261,7 +12264,7 @@ msgid "One clock for both engines. Untick it to give each its own, for time odds
 msgstr "双方引擎共用一个棋钟。取消勾选可为各自设置棋钟，用于时间让步。"
 
 msgid "One database besides yours, or alone: a tournament's, a file opened, one of yours"
-msgstr ""
+msgstr "在您的数据库之外再加一个数据库，或单独使用它：锦标赛的数据库、打开的文件、您的某个数据库"
 
 msgid "One file with everything in it, its lines replayable on a board: it opens without the Internet, on a phone too."
 msgstr "一个文件包含全部内容，其变化可在棋盘上重放：无需互联网即可打开，手机上也可以。"
@@ -12399,7 +12402,7 @@ msgid "Only my mistakes"
 msgstr "只复习我的错误"
 
 msgid "Only on the game's moves"
-msgstr ""
+msgstr "只能用于对局本身的着法"
 
 msgid "Only the 18 symmetrical ones…"
 msgstr "仅 18 个对称局面…"
@@ -12464,7 +12467,7 @@ msgid "Open a folder…"
 msgstr "打开文件夹…"
 
 msgid "Open a game on the Board first: the chosen game is compared with it."
-msgstr ""
+msgstr "请先在棋盘上打开一局对局：所选对局将与它比较。"
 
 msgid "Open files at move {}"
 msgstr "第 {} 回合时的开放列"
@@ -12503,7 +12506,7 @@ msgid "Open read-only: the list, the tree and the searches work; the maintenance
 msgstr "以只读方式打开：列表、开局树和搜索可用；维护功能会等到该程序释放它为止（每 2 秒重新读取一次）。"
 
 msgid "Open the Microphone setting"
-msgstr ""
+msgstr "打开麦克风设置"
 
 msgid "Open the chapter on lichess.org"
 msgstr "在 lichess.org 上打开这一章"
@@ -12740,7 +12743,7 @@ msgid "Other programs call it concurrency too: the games played at the same time
 msgstr "其他程序也称之为 concurrency：同时进行的对局数（-concurrency）。"
 
 msgid "Other programs call this attaching media to a game."
-msgstr ""
+msgstr "其他程序称之为为对局附加媒体。"
 
 msgid "Other settings"
 msgstr "其他设置"
@@ -12894,10 +12897,10 @@ msgstr "粘贴对局"
 
 msgid "Pasted up to {}: it waits in orange with {} move after it, to be repaired."
 msgid_plural "Pasted up to {}: it waits in orange with {} moves after it, to be repaired."
-msgstr[0] ""
+msgstr[0] "已粘贴到 {}：它及其后的 {} 步着法以橙色待定，等待修复。"
 
 msgid "Pasted up to {}: it waits in orange, to be repaired."
-msgstr ""
+msgstr "已粘贴到 {}：它以橙色待定，等待修复。"
 
 msgid "Path"
 msgstr "路径"
@@ -12924,7 +12927,7 @@ msgid "Pause in the arena"
 msgstr "在竞技场中暂停"
 
 msgid "Pause the recording"
-msgstr ""
+msgstr "暂停录制"
 
 msgid "Pause them all"
 msgstr "全部暂停"
@@ -12952,7 +12955,7 @@ msgid "Paused in the arena: {}"
 msgstr "在竞技场中暂停：{}"
 
 msgid "Paused {}"
-msgstr ""
+msgstr "已暂停 {}"
 
 msgid "Paused: Lichess pairs you no more, your points stay. The aids are back. Back in the arena: Alt+P, or the button."
 msgstr "已暂停：Lichess 不再为您配对，您的积分保留。辅助功能已恢复。重返竞技场：Alt+P 或按钮。"
@@ -13006,13 +13009,13 @@ msgid "Picked piece"
 msgstr "拿起的棋子"
 
 msgid "Picture added under the move's comment"
-msgstr ""
+msgstr "图片已加在着法注释的下方"
 
 msgid "Picture copied into the game's media folder · Enter keeps the comment with it"
-msgstr ""
+msgstr "图片已复制到对局的媒体文件夹 · Enter 保存附带图片的注释"
 
 msgid "Pictures (JPEG, PNG)"
-msgstr ""
+msgstr "图片（JPEG、PNG）"
 
 msgid "Pictures (PNG, JPEG, SVG)"
 msgstr "图片（PNG、JPEG、SVG）"
@@ -13093,7 +13096,7 @@ msgid "Play a move on the board, or open a game."
 msgstr "在棋盘上走一步，或打开一局对局。"
 
 msgid "Play a null move"
-msgstr ""
+msgstr "走空着"
 
 msgid "Play against an engine"
 msgstr "与引擎对弈"
@@ -13138,13 +13141,13 @@ msgid "Play one game at a time"
 msgstr "一次只下一局"
 
 msgid "Play or pause the video · Space"
-msgstr ""
+msgstr "播放或暂停视频 · 空格键"
 
 msgid "Play or pause · {}"
-msgstr ""
+msgstr "播放或暂停 · {}"
 
 msgid "Play the lesson instead of the video"
-msgstr ""
+msgstr "播放课程而不是视频"
 
 msgid "Play the pair again from another opening"
 msgstr "用另一个开局重下这一对"
@@ -13156,7 +13159,7 @@ msgid "Play the two games"
 msgstr "下这两局"
 
 msgid "Play the video instead of the lesson"
-msgstr ""
+msgstr "播放视频而不是课程"
 
 msgid "Play them · Enter"
 msgstr "开始对局 · Enter"
@@ -13277,7 +13280,7 @@ msgid "Points"
 msgstr "积分"
 
 msgid "Polish"
-msgstr ""
+msgstr "波兰语"
 
 msgid "Polyglot book"
 msgstr "Polyglot 开局库"
@@ -13313,7 +13316,7 @@ msgid "Portable mode: off"
 msgstr "便携模式：关闭"
 
 msgid "Portuguese"
-msgstr ""
+msgstr "葡萄牙语"
 
 msgid "Position"
 msgstr "局面"
@@ -13364,10 +13367,10 @@ msgid "Prepare a game against…"
 msgstr "备战对手…"
 
 msgid "Prepare an event's games"
-msgstr ""
+msgstr "准备赛事的对局"
 
 msgid "Prepare an event's games…"
-msgstr ""
+msgstr "准备赛事的对局…"
 
 msgid "Prepared from {} game: {} positions."
 msgid_plural "Prepared from {} games: {} positions."
@@ -13407,10 +13410,10 @@ msgid "Preview · {}: its first game"
 msgstr "预览 · {}：第一局"
 
 msgid "Preview: round {} of {}"
-msgstr ""
+msgstr "预览：第 {} 轮，共 {} 轮"
 
 msgid "Preview: round {}, {} · a click on two players swaps them"
-msgstr ""
+msgstr "预览：第 {} 轮，{} · 先后单击两位棋手即可交换他们"
 
 msgid "Preview: the first game done, annotated"
 msgstr "预览：第一局已完成的对局，附评注"
@@ -13419,7 +13422,7 @@ msgid "Preview: {}"
 msgstr "预览：{}"
 
 msgid "Previous chapter"
-msgstr ""
+msgstr "上一章节"
 
 msgid "Previous marked move"
 msgstr "上一个标记着法"
@@ -13846,14 +13849,14 @@ msgid "Read from {} without a copy, brought up to date when shown."
 msgstr "直接从 {} 读取，不复制，显示时更新。"
 
 msgid "Read in"
-msgstr ""
+msgstr "读取来源"
 
 msgid "Read in {}"
-msgstr ""
+msgstr "读取来源：{}"
 
 msgid "Read in {}: {} database, {} games"
 msgid_plural "Read in {}: {} databases, {} games"
-msgstr[0] ""
+msgstr[0] "读取来源：{}，{} 个数据库，{} 局对局"
 
 msgid "Read it"
 msgstr "读取"
@@ -13922,7 +13925,7 @@ msgid "Reading the options of an engine…"
 msgstr "正在读取某个引擎的选项…"
 
 msgid "Reading the picture…"
-msgstr ""
+msgstr "正在读取图片…"
 
 msgid "Reading the players' names…"
 msgstr "正在读取棋手姓名…"
@@ -13986,10 +13989,10 @@ msgid "Recently"
 msgstr "最近"
 
 msgid "Record a lesson"
-msgstr ""
+msgstr "录制课程"
 
 msgid "Record a lesson, or stop recording it"
-msgstr ""
+msgstr "录制课程，或停止录制"
 
 msgid "Record of {} with it: {}"
 msgstr "{} · 此题集的纪录：{}"
@@ -13998,16 +14001,16 @@ msgid "Record of {}: {} · today {} · this week {}"
 msgstr "{} · 纪录：{} · 今天 {} · 本周 {}"
 
 msgid "Recorded on the board: the voice, and the board following it step by step. Other programs call this a voice-over or an audio commentary."
-msgstr ""
+msgstr "在棋盘上录制：语音，以及一步步跟随语音的棋盘。其他程序称之为配音或音频解说。"
 
 msgid "Recording {}"
-msgstr ""
+msgstr "正在录制 {}"
 
 msgid "Recording: the lesson goes on at {}, chapter {}"
-msgstr ""
+msgstr "正在录制：课程从 {} 处继续，第 {} 章"
 
 msgid "Recording: the microphone listens. Ctrl+R stops"
-msgstr ""
+msgstr "正在录制：麦克风正在收音。Ctrl+R 停止"
 
 msgid "Reference Elo"
 msgstr "参考 Elo"
@@ -14076,19 +14079,19 @@ msgid "Remove it from the theory"
 msgstr "从理论中移除"
 
 msgid "Remove it: {} ({}) go; the lesson stays as it was before it."
-msgstr ""
+msgstr "移除：删除 {}（{}）；课程保持该次录制之前的样子。"
 
 msgid "Remove its time"
-msgstr ""
+msgstr "去掉其时间"
 
 msgid "Remove the engine?"
 msgstr "移除引擎？"
 
 msgid "Remove the lesson"
-msgstr ""
+msgstr "移除课程"
 
 msgid "Remove the lesson…"
-msgstr ""
+msgstr "移除课程…"
 
 msgid "Remove the missing programs ({})…"
 msgstr "移除缺失的程序（{}）…"
@@ -14121,7 +14124,7 @@ msgid "Remove this machine"
 msgstr "移除此机器"
 
 msgid "Remove this move and its reply"
-msgstr ""
+msgstr "移除此着法及其应着"
 
 msgid "Remove {} engine from the list? The files are not deleted."
 msgid_plural "Remove {} engines from the list? The files are not deleted."
@@ -14170,10 +14173,10 @@ msgid "Renew…"
 msgstr "续期…"
 
 msgid "Repair"
-msgstr ""
+msgstr "修复"
 
 msgid "Repair the waiting moves"
-msgstr ""
+msgstr "修复待定着法"
 
 msgid "Repertoire"
 msgstr "开局体系"
@@ -14314,7 +14317,7 @@ msgid "Result set by hand. As played: {} ({})"
 msgstr "结果为手动设定。实际下出：{}（{}）"
 
 msgid "Result: {} · Ctrl+Z undoes it"
-msgstr ""
+msgstr "结果：{} · Ctrl+Z 撤销"
 
 msgid "Results"
 msgstr "战绩"
@@ -14356,7 +14359,7 @@ msgid "Resume the last"
 msgstr "继续上一个"
 
 msgid "Resume the recording"
-msgstr ""
+msgstr "继续录制"
 
 msgid "Resume the service of {} on lichess.org"
 msgstr "恢复 {} 在 lichess.org 上的服务"
@@ -14381,7 +14384,7 @@ msgid "Retry · Enter"
 msgstr "重试 · Enter"
 
 msgid "Retype this move…"
-msgstr ""
+msgstr "重新输入此着法…"
 
 msgid "Revert"
 msgstr "恢复"
@@ -14602,10 +14605,10 @@ msgid "Round (its URL or id; empty: a new broadcast named after the tournament)"
 msgstr "轮次（其 URL 或 id；留空：以锦标赛名称新建直播）"
 
 msgid "Round 1 by Elo: the top half against the bottom half"
-msgstr ""
+msgstr "第 1 轮按 Elo 配对：上半区对下半区"
 
 msgid "Round by round (a Swiss)"
-msgstr ""
+msgstr "逐轮配对（瑞士制）"
 
 msgid "Round not known"
 msgstr "轮次未知"
@@ -14632,7 +14635,7 @@ msgid "Round {} · {} / {} games"
 msgstr "第 {} 轮 · {} / {} 局"
 
 msgid "Round {}, board {} of “{}” is no longer in “{}”"
-msgstr ""
+msgstr "第 {} 轮第 {} 台（“{}”）的对局已不在“{}”中"
 
 msgid "Round {}: {}"
 msgstr "第 {} 轮：{}"
@@ -14656,10 +14659,10 @@ msgid "Rounds that do not follow"
 msgstr "不合逻辑的轮次"
 
 msgid "Rounds ▸"
-msgstr ""
+msgstr "轮次 ▸"
 
 msgid "Rounds ▾"
-msgstr ""
+msgstr "轮次 ▾"
 
 msgid "Run as a test suite…"
 msgstr "作为测试集运行…"
@@ -14686,7 +14689,7 @@ msgid "Runs on {}: {}"
 msgstr "运行于 {}：{}"
 
 msgid "Russian"
-msgstr ""
+msgstr "俄语"
 
 msgid "Ruy Lopez"
 msgstr "西班牙开局"
@@ -14791,7 +14794,7 @@ msgid "Save a copy of the game elsewhere"
 msgstr "将对局的副本保存到别处"
 
 msgid "Save and next"
-msgstr ""
+msgstr "保存并转到下一局"
 
 msgid "Save as profile…"
 msgstr "另存为配置…"
@@ -14839,7 +14842,7 @@ msgid "Saved: {}"
 msgstr "已保存：{}"
 
 msgid "Saves the game into the database and opens the next one without moves, in round and board order · the result: 1-0, 0-1 or 1/2 typed in the move field · Ctrl+← Ctrl+→ the game before, after"
-msgstr ""
+msgstr "把对局保存到数据库，并按轮次和台次顺序打开下一局还没有着法的对局 · 结果：在着法输入框中输入 1-0、0-1 或 1/2 · Ctrl+← Ctrl+→：上一局、下一局"
 
 msgid "Save…"
 msgstr "保存…"
@@ -15285,7 +15288,7 @@ msgid "Short puzzle"
 msgstr "短谜题"
 
 msgid "Shorter to read, without the other moves: who followed the line, not what else was played."
-msgstr ""
+msgstr "读起来更简短，不含其他着法：说明谁走过这条变化，而不是还走过哪些其他着法。"
 
 msgid "Show"
 msgstr "显示"
@@ -15321,7 +15324,7 @@ msgid "Show the last ones again"
 msgstr "再次显示上一批"
 
 msgid "Show the lesson's chapters"
-msgstr ""
+msgstr "显示课程的章节"
 
 msgid "Show the line in preview"
 msgstr "预览该变化"
@@ -15345,7 +15348,7 @@ msgid "Show the unbalanced openings"
 msgstr "显示失衡的开局"
 
 msgid "Show the video"
-msgstr ""
+msgstr "显示视频"
 
 msgid "Show them"
 msgstr "显示辅助"
@@ -15366,7 +15369,7 @@ msgid "Shown only when games of theirs were reviewed; nothing is analysed for th
 msgstr "只有在其对局已复盘时才显示；不会为档案进行任何分析。"
 
 msgid "Shown: the others are a click away"
-msgstr ""
+msgstr "当前显示：单击即可查看其他语言"
 
 msgid "Showroom"
 msgstr "展厅"
@@ -15513,13 +15516,13 @@ msgid "Spaced repetition: FSRS, the scheduler Anki uses. Each position where it 
 msgstr "间隔重复：FSRS，即 Anki 使用的调度算法。每个轮到您走棋的局面，您每答对一次，再次出现的间隔就更长。"
 
 msgid "Spanish"
-msgstr ""
+msgstr "西班牙语"
 
 msgid "Speak UCI to it through the translation a tournament uses, rather than its own protocol. The engine starts again."
 msgstr "通过锦标赛使用的转换以 UCI 与其通信，而不是用它自己的协议。引擎会重新启动。"
 
 msgid "Speak: the bar follows your voice"
-msgstr ""
+msgstr "请说话：音量条会跟随您的声音"
 
 msgid "Speed"
 msgstr "速度"
@@ -15528,7 +15531,7 @@ msgid "Speeds"
 msgstr "棋速"
 
 msgid "Spelling"
-msgstr ""
+msgstr "拼写"
 
 msgid "Squares as a1, a-h2, f3, g3"
 msgstr "格子，例如 a1, a-h2, f3, g3"
@@ -15756,16 +15759,16 @@ msgid "Stop now (running games are lost)"
 msgstr "立即停止（进行中的对局将丢失）"
 
 msgid "Stop recording the lesson"
-msgstr ""
+msgstr "停止录制课程"
 
 msgid "Stop syncing the video to the moves"
-msgstr ""
+msgstr "停止视频与着法的同步"
 
 msgid "Stop the analysis"
 msgstr "停止分析"
 
 msgid "Stop the copy"
-msgstr ""
+msgstr "停止复制"
 
 msgid "Stop the game"
 msgstr "停止对局"
@@ -15783,7 +15786,7 @@ msgid "Stop the service of {} on lichess.org"
 msgstr "停止 {} 在 lichess.org 上的服务"
 
 msgid "Stop the test"
-msgstr ""
+msgstr "停止测试"
 
 msgid "Stop the tournament when an engine cannot start"
 msgstr "引擎无法启动时停止锦标赛"
@@ -15942,10 +15945,10 @@ msgid "Symbol: {} {}"
 msgstr "符号：{} {}"
 
 msgid "Symbols ▸"
-msgstr ""
+msgstr "符号 ▸"
 
 msgid "Symbols ▾"
-msgstr ""
+msgstr "符号 ▾"
 
 msgid "Symmetric"
 msgstr "对称"
@@ -15954,16 +15957,16 @@ msgid "Sync"
 msgstr "同步"
 
 msgid "Sync the video to the moves"
-msgstr ""
+msgstr "使视频与着法同步"
 
 msgid "Sync to the moves"
-msgstr ""
+msgstr "与着法同步"
 
 msgid "Syncing · a click on a move, or →, marks it at {}"
-msgstr ""
+msgstr "同步中 · 单击一步着法或按 →，即把它标记在 {}"
 
 msgid "Syncing: a click on a move, or →, marks it at the video's time"
-msgstr ""
+msgstr "同步中：单击一步着法或按 →，即在视频的当前时间标记该着法"
 
 msgid "System"
 msgstr "赛制"
@@ -16043,7 +16046,7 @@ msgid "TWIC, every Monday"
 msgstr "TWIC，每周一"
 
 msgid "Tab keeps it as written"
-msgstr ""
+msgstr "Tab 按原文保留"
 
 msgid "Tab:"
 msgstr "Tab："
@@ -16098,7 +16101,7 @@ msgid "Tactics"
 msgstr "战术"
 
 msgid "Take B here as a variation"
-msgstr ""
+msgstr "在此处把 B 作为变化加入"
 
 msgid "Take a move back"
 msgstr "悔一步棋"
@@ -16131,7 +16134,7 @@ msgid "Take the GPU anyway"
 msgstr "仍然占用 GPU"
 
 msgid "Take the picture out of the comment"
-msgstr ""
+msgstr "将图片从注释中移出"
 
 msgid "Take the squares around the king: once Black has to move, the rook leaves its king and falls."
 msgstr "控制王周围的格子：一旦黑方不得不走棋，车就会离开它的王而被吃掉。"
@@ -16143,7 +16146,7 @@ msgid "Take this step away"
 msgstr "移除此步骤"
 
 msgid "Take {}"
-msgstr ""
+msgstr "采用 {}"
 
 msgid "Take “{}” away"
 msgstr "移除“{}”"
@@ -16209,10 +16212,10 @@ msgid "Ten moves asked"
 msgstr "已请求十步"
 
 msgid "Ten seconds back · {}"
-msgstr ""
+msgstr "后退十秒 · {}"
 
 msgid "Ten seconds on · {}"
-msgstr ""
+msgstr "前进十秒 · {}"
 
 msgid "Test"
 msgstr "测试"
@@ -16248,7 +16251,7 @@ msgid "Test the connection to {} first: it tells the system the program must sui
 msgstr "请先测试与 {} 的连接：它会告诉程序必须适配的系统。"
 
 msgid "Test the microphone"
-msgstr ""
+msgstr "测试麦克风"
 
 msgid "Test {}"
 msgstr "测试 {}"
@@ -16290,7 +16293,7 @@ msgid "The Board"
 msgstr "棋盘"
 
 msgid "The Board had no game: {} is opened as the base, the others merge into it."
-msgstr ""
+msgstr "棋盘上没有对局：打开 {} 作为基础，其他对局合并到其中。"
 
 msgid "The Board has no game: play or open one there first."
 msgstr "棋盘上没有对局：请先在那里下一局或打开一局。"
@@ -16318,10 +16321,10 @@ msgid_plural "The Board page: {} cores for its analysis and its games"
 msgstr[0] "棋盘页面：{} 个核心用于其分析和对局"
 
 msgid "The Board shows A, at the move chosen; a click on a move of B shows B's position."
-msgstr ""
+msgstr "棋盘显示 A 在所选着法处的局面；单击 B 的着法即显示 B 的局面。"
 
 msgid "The Board shows B at the move chosen (“B” in its banner); A stays the Board's game, and the analysis stays on A."
-msgstr ""
+msgstr "棋盘显示 B 在所选着法处的局面（横幅中标有“B”）；A 仍是棋盘上的对局，分析也仍针对 A。"
 
 msgid "The Board shows another position now: solve it again"
 msgstr "棋盘现在显示的是另一个局面：请重新求解"
@@ -16349,7 +16352,7 @@ msgid "The ChessBase files are only read: nothing is written beside them. Import
 msgstr "ChessBase 文件只读取：不会在其旁边写入任何内容。再次导入时，只导入其新对局。加密归档文件（.cbz、.2cbz）的密码在此询问，不会保存。"
 
 msgid "The Databases page ›"
-msgstr ""
+msgstr "“数据库”页面 ›"
 
 msgid "The E-cores, processors {}: slower, cooler, all at the same speed."
 msgstr "E 核，处理器 {}：较慢、发热少，速度都相同。"
@@ -16364,7 +16367,7 @@ msgid "The Eval. column stays empty, and the summary says nothing of the engine.
 msgstr "“评估”列保持为空，摘要中也不会提及引擎。"
 
 msgid "The Event header of every game"
-msgstr ""
+msgstr "每局对局的 Event 头信息"
 
 msgid "The French against 1.e4 (the Winawer, the Rubinstein against the Tarrasch); the Nimzo-Indian and the Queen's Indian against 1.d4."
 msgstr "对 1.e4 走法兰西防御（温纳威尔变化，对塔拉什变化走鲁宾斯坦变化）；对 1.d4 走尼姆佐-印度防御和后翼印度防御。"
@@ -16447,7 +16450,7 @@ msgid "The Scid files are only read: nothing is written beside them. Imported ag
 msgstr "Scid 文件只读取：不会在其旁边写入任何内容。再次导入时，只导入其新对局。"
 
 msgid "The Site header of every game"
-msgstr ""
+msgstr "每局对局的 Site 头信息"
 
 msgid "The Swiss is over"
 msgstr "瑞士制锦标赛已结束"
@@ -16688,10 +16691,10 @@ msgid "The board follows the game again (End)."
 msgstr "棋盘重新跟随对局 (End)。"
 
 msgid "The board follows the lesson's voice; a click on a move goes to the moment it was shown, a chapter's name to its start. Space plays and pauses, Shift+← and Shift+→ ten seconds."
-msgstr ""
+msgstr "棋盘跟随课程的语音；单击着法即转到显示它的时刻，单击章节名称即转到该章节的开头。空格键播放和暂停，Shift+← 和 Shift+→ 后退和前进十秒。"
 
 msgid "The board follows the video; a click on a marked move goes to its moment. Space plays and pauses, Shift+← and Shift+→ ten seconds."
-msgstr ""
+msgstr "棋盘跟随视频；单击已标记的着法即转到其时刻。空格键播放和暂停，Shift+← 和 Shift+→ 后退和前进十秒。"
 
 msgid "The board in the middle"
 msgstr "棋盘居中"
@@ -16832,7 +16835,7 @@ msgid "The chapter's moves, variations and notes replaced on Lichess by the game
 msgstr "用对局的着法、变化和注解替换 Lichess 上这一章的内容，不含助手的注释，标签有更改时也一并替换。绝不会自动进行。"
 
 msgid "The chapter's title"
-msgstr ""
+msgstr "章节标题"
 
 msgid "The charts appear with the first results."
 msgstr "图表会随第一批结果出现。"
@@ -16860,17 +16863,17 @@ msgid "The chosen game, or the filter's games, as a page to replay, an animated 
 msgstr "将所选对局或筛选出的对局导出为可重放的网页、GIF 动画、PDF 或 PGN。"
 
 msgid "The clipboard"
-msgstr ""
+msgstr "剪贴板"
 
 msgid "The clipboard refused the image: {}"
 msgstr "剪贴板拒绝了该图像：{}"
 
 msgid "The clipboard, game {}"
-msgstr ""
+msgstr "剪贴板，第 {} 局"
 
 msgid "The clipboard: {} game"
 msgid_plural "The clipboard: {} games"
-msgstr[0] ""
+msgstr[0] "剪贴板：{} 局对局"
 
 msgid "The clock"
 msgstr "棋钟"
@@ -16906,7 +16909,7 @@ msgid "The colours reversed too"
 msgstr "也包括颜色互换的情况"
 
 msgid "The colours swapped on this board"
-msgstr ""
+msgstr "交换此台双方的执色"
 
 msgid "The colours swapped where the men stand: no en passant left."
 msgstr "已在原位交换棋子颜色：不再有吃过路兵。"
@@ -16921,10 +16924,10 @@ msgid "The command palette"
 msgstr "命令面板"
 
 msgid "The comment in another language"
-msgstr ""
+msgstr "用另一种语言写的注释"
 
 msgid "The comment in {} · Alt+L: the next tab"
-msgstr ""
+msgstr "{}注释 · Alt+L：下一个标签页"
 
 msgid "The comments"
 msgstr "注释"
@@ -16933,7 +16936,7 @@ msgid "The comments of your repertoires show in the Tree tab the same way, under
 msgstr "您的开局体系的注释以同样的方式显示在“开局树”标签页中，并标注其名称。"
 
 msgid "The comments' words checked as you write them, in their language: a free dictionary for each, downloaded only when you ask. Moves, squares and the players' names are never underlined."
-msgstr ""
+msgstr "在您书写注释时按其语言检查其中的词：每种语言一部免费词典，只在您要求时才下载。着法、格子和棋手姓名从不标出下划线。"
 
 msgid "The comments, the symbol, the variations"
 msgstr "注释、符号、变化"
@@ -17080,7 +17083,7 @@ msgid "The defender plays the move that resists the longest. Each move is judged
 msgstr "防守方走能坚持最久的着法。每步棋都会立即得到评判：结论保持不变或发生改变，您在继续之前就会知道。"
 
 msgid "The departures, as short variations (proposed)"
-msgstr ""
+msgstr "偏离之处，作为简短变化（推荐）"
 
 msgid "The depth must be positive."
 msgstr "深度必须为正数。"
@@ -17092,10 +17095,10 @@ msgid "The diagram is in the clipboard"
 msgstr "局面图已复制到剪贴板"
 
 msgid "The dictionary could not be downloaded: {}"
-msgstr ""
+msgstr "无法下载词典：{}"
 
 msgid "The dictionary could not be downloaded: {} · try again…"
-msgstr ""
+msgstr "无法下载词典：{} · 重试…"
 
 msgid "The directories are this computer's: no profile holds them."
 msgstr "这些目录属于本机：没有配置包含它们。"
@@ -17146,10 +17149,10 @@ msgid "The draw counts after {} moves held, or when a rule draws the game (stale
 msgstr "坚持 {} 步后，或规则判和时（逼和、子力不足、重复局面、五十步规则），即算守和。"
 
 msgid "The earlier game's moves from where it left the line, at most: other programs call these games reference games"
-msgstr ""
+msgstr "先前的对局从偏离该变化之处起的着法，最多这么多：其他程序称这些对局为参考对局"
 
 msgid "The earlier games could not be read: {}."
-msgstr ""
+msgstr "无法读取先前的对局：{}。"
 
 msgid "The end"
 msgstr "结束"
@@ -17357,7 +17360,7 @@ msgid "The evaluations, the symbols, the better lines, the good moves and the te
 msgstr "按其设置（▾）把评估、符号、更好的变化、好着和诱人的着法写入棋谱；Ctrl+Z 撤回"
 
 msgid "The event's name, for the Event header."
-msgstr ""
+msgstr "赛事名称，用于 Event 头信息。"
 
 msgid "The exercises of your mistakes could not be kept in {}"
 msgstr "无法将您的错误练习保存到 {}"
@@ -17399,7 +17402,7 @@ msgid "The file stays where it is · Del"
 msgstr "文件保留在原处 · Del"
 
 msgid "The file where it is now: the game links to it there."
-msgstr ""
+msgstr "文件保留在当前位置：对局链接到那里的文件。"
 
 msgid "The file: about {}, read while it downloads, never kept · on the disk: about {}"
 msgstr "文件：约 {}，边下载边读取，从不保存 · 磁盘占用：约 {}"
@@ -17408,7 +17411,7 @@ msgid "The files missing, one after the other; a file cut short goes on from whe
 msgstr "依次下载缺少的文件；中断的文件从中断处继续。"
 
 msgid "The files that go: {} ({})."
-msgstr ""
+msgstr "将删除的文件：{}（{}）。"
 
 msgid "The filter · {}"
 msgstr "筛选结果 · {}"
@@ -17451,10 +17454,10 @@ msgid "The first move of each line of the Board page's analysis drawn as an arro
 msgstr "棋盘页面分析中每条线路的第一步以箭头画在棋盘上，2D 和 3D 都是如此。关闭后，线路仍会显示着法。"
 
 msgid "The first move waiting in the move field, to write as it should read"
-msgstr ""
+msgstr "把第一步待定着法放入着法输入框，按其应有的写法改写"
 
 msgid "The first move waiting, as it should read · Enter plays it and replays the rest · Tab keeps it as typed · Esc"
-msgstr ""
+msgstr "第一步待定着法应有的写法 · Enter 走出它并重放其余着法 · Tab 按输入的原样保留 · Esc"
 
 msgid "The first moves are left out: every good move there has been played. − and + move the first."
 msgstr "不包括最初的几步：那里的每步好着都已有人下过。− 和 + 调整起始回合。"
@@ -17472,7 +17475,7 @@ msgid "The first pass preferred {}."
 msgstr "第一轮分析更倾向于 {}。"
 
 msgid "The first round's date, YYYY.MM.DD: each game's Date is its round's"
-msgstr ""
+msgstr "第一轮的日期，YYYY.MM.DD：每局对局的 Date 为其所在轮次的日期"
 
 msgid "The first ten"
 msgstr "前十名"
@@ -17592,13 +17595,13 @@ msgid "The game has no comment of the assistant's."
 msgstr "这局对局没有助手的注释。"
 
 msgid "The game has no lesson."
-msgstr ""
+msgstr "这局对局没有课程。"
 
 msgid "The game has no move yet, and every game passes through the start position: that position alone is locked. From the game's first move on, the engine, the cloud, the tables and the assistant look at no position of it."
 msgstr "该对局还没有着法，而每局棋都会经过初始局面：因此只锁定这一个局面。从对局的第一步起，引擎、云端、残局库和助手都不会查看它的任何局面。"
 
 msgid "The game has no moves yet: play or open one first."
-msgstr ""
+msgstr "这局对局还没有着法：请先走棋或打开一局对局。"
 
 msgid "The game has too few evaluations: analyse it first (Analyse the game)."
 msgstr "本局的评估太少：请先分析它（分析对局）。"
@@ -17637,7 +17640,7 @@ msgid "The game is stopped; its pieces are shown, its moves kept in games/blindf
 msgstr "对局已停止；已显示其棋子，其着法保存在 games/blindfold.pgn 中。"
 
 msgid "The game itself and its copies do not count. Positions more than a tenth of the games reach, early in the opening, have no reference."
-msgstr ""
+msgstr "对局本身及其副本不计入。在开局早期，超过十分之一的对局都会到达的局面不加参考。"
 
 msgid "The game keeps its moves, its headers and its database; the assistant's comments are written again in one gesture."
 msgstr "对局保留其着法、头信息和所属数据库；助手的注释可一步重新写出。"
@@ -17673,11 +17676,11 @@ msgid "The game shown: {}"
 msgstr "所显示的对局：{}"
 
 msgid "The game starts here"
-msgstr ""
+msgstr "对局从此处开始"
 
 msgid "The game starts here: {} move before it taken away · Ctrl+Z brings it back"
 msgid_plural "The game starts here: {} moves before it taken away · Ctrl+Z brings them back"
-msgstr[0] ""
+msgstr[0] "对局从此处开始：已去掉之前的 {} 步着法 · Ctrl+Z 恢复"
 
 msgid "The game starts: the moves come here as they are played."
 msgstr "对局开始：着法会在走出时显示在这里。"
@@ -17689,7 +17692,7 @@ msgid "The game stays on the board as any game; it comes into your Lichess datab
 msgstr "对局会像其他对局一样留在棋盘上；它会像您已结束的其他对局一样存入您的 Lichess 数据库。"
 
 msgid "The game to merge: a recent one (Ctrl+Tab's), or the clipboard's · ↑ ↓"
-msgstr ""
+msgstr "要合并的对局：最近的对局（Ctrl+Tab 中的），或剪贴板中的对局 · ↑ ↓"
 
 msgid "The game waits: Resume it first (Enter)"
 msgstr "对局在等待：请先继续对局（Enter）"
@@ -17725,19 +17728,19 @@ msgid "The game's line leaves “{}” at move {}: looking whether a game reache
 msgstr "对局脱离“{}”，在第 {} 回合：正在查找是否有对局到达过该局面…"
 
 msgid "The game's media folder has nothing to show: {}"
-msgstr ""
+msgstr "对局的媒体文件夹中没有可显示的内容：{}"
 
 msgid "The game's media folder is not here: {}."
-msgstr ""
+msgstr "对局的媒体文件夹不在这里：{}。"
 
 msgid "The game's media folder keeps its own copy: the video stays with the game when the folder moves with the database."
-msgstr ""
+msgstr "对局的媒体文件夹保存一份自己的副本：文件夹随数据库移动时，视频仍跟随对局。"
 
 msgid "The game's media stays where it was: {}."
-msgstr ""
+msgstr "对局的媒体保留在原处：{}。"
 
 msgid "The game's media was not copied: {}."
-msgstr ""
+msgstr "对局的媒体未复制：{}。"
 
 msgid "The game's moves up to this one into a repertoire: what it adds is shown first, Enter adds it"
 msgstr "把对局到此为止的着法加入开局体系：先显示将加入的内容，按 Enter 加入"
@@ -17788,7 +17791,7 @@ msgid "The games committed stay if the import stops: every 262,144 games, and at
 msgstr "导入中止时，已提交的对局会保留：每 262,144 局提交一次，结束时再提交一次。之后会重新构建开局树。"
 
 msgid "The games could not be added to “{}”: {}."
-msgstr ""
+msgstr "无法把对局加入“{}”：{}。"
 
 msgid "The games could not be added: {}"
 msgstr "无法添加这些对局：{}"
@@ -17809,7 +17812,7 @@ msgid "The games deleted stay in the database, greyed, until Compact (in the mai
 msgstr "已删除的对局以灰色显示，仍留在数据库中，直到“压缩”（在维护中）将其永久移除；在其中一局上按 Enter 可将其恢复。"
 
 msgid "The games followed, as comments"
-msgstr ""
+msgstr "沿用该变化的对局，作为注释"
 
 msgid "The games in progress are lost; each tournament resumes exactly where it stopped."
 msgstr "进行中的对局会丢失；每个锦标赛都会从停止处准确继续。"
@@ -17980,7 +17983,7 @@ msgid "The interface's letters"
 msgstr "界面语言的字母"
 
 msgid "The interrupted recording was removed; the lesson is as it was before it"
-msgstr ""
+msgstr "中断的录制已移除；课程恢复为该次录制之前的样子"
 
 msgid "The isolated queen's pawn's advance"
 msgstr "孤立后兵的推进"
@@ -18100,31 +18103,31 @@ msgid "The last: {} points of {} · {}"
 msgstr "上一次：{} / {} 分 · {}"
 
 msgid "The lesson cannot be recorded"
-msgstr ""
+msgstr "无法录制课程"
 
 msgid "The lesson could not be removed: {}"
-msgstr ""
+msgstr "无法移除课程：{}"
 
 msgid "The lesson recorded on the board"
-msgstr ""
+msgstr "在棋盘上录制的课程"
 
 msgid "The lesson shows a move no longer in the game: that moment is skipped"
-msgstr ""
+msgstr "课程显示的某步着法已不在对局中：将跳过该时刻"
 
 msgid "The lesson was removed; the moves it added stay in the game"
-msgstr ""
+msgstr "课程已移除；它加入的着法保留在对局中"
 
 msgid "The lesson's voice could not be copied into {}: the disk may be full."
-msgstr ""
+msgstr "无法把课程的语音复制到 {}：磁盘可能已满。"
 
 msgid "The lesson's voice could not be put in place in {}."
-msgstr ""
+msgstr "无法把课程的语音放到 {} 中的位置。"
 
 msgid "The lesson's voice “{}” cannot be read: it cannot be continued."
-msgstr ""
+msgstr "无法读取课程的语音“{}”：无法继续录制。"
 
 msgid "The lesson's voice “{}” is no longer in the game's media folder ({})."
-msgstr ""
+msgstr "课程的语音“{}”已不在对局的媒体文件夹中（{}）。"
 
 msgid "The library"
 msgstr "引擎库"
@@ -18277,10 +18280,10 @@ msgid "The mark is taken back."
 msgstr "已撤回标记。"
 
 msgid "The marked ones"
-msgstr ""
+msgstr "已标记的"
 
 msgid "The marks were not saved: {}."
-msgstr ""
+msgstr "时间标记未保存：{}。"
 
 msgid "The mate comes in a corner of your bishop's colour: drive the king there with the knight and your king."
 msgstr "将杀发生在与您的象同色的角落：用马和您的王把对方的王赶到那里。"
@@ -18304,19 +18307,19 @@ msgid "The merged game"
 msgstr "合并后的对局"
 
 msgid "The microphone a lesson recorded on the Board listens to (Ctrl+R there). Its voice stays on this computer, in the game's media folder. Other programs call this the recording device, for a voice-over or an audio commentary."
-msgstr ""
+msgstr "在棋盘上录制课程（在那里按 Ctrl+R）时使用的麦克风。语音保存在本机，位于对局的媒体文件夹中。其他程序称之为录音设备，用于配音或音频解说。"
 
 msgid "The microphone “{}” cannot be opened."
-msgstr ""
+msgstr "无法打开麦克风“{}”。"
 
 msgid "The microphone “{}” chosen in Settings › Appearance › Microphone is not connected: connect it, or choose another there."
-msgstr ""
+msgstr "在“设置 › 外观 › 麦克风”中选择的麦克风“{}”未连接：请连接它，或在那里选择另一个。"
 
 msgid "The microphone's level"
-msgstr ""
+msgstr "麦克风的音量"
 
 msgid "The microphones looked for again, one just connected among them"
-msgstr ""
+msgstr "重新查找麦克风，包括刚连接的"
 
 msgid "The minority attack"
 msgstr "少数派进攻"
@@ -18373,13 +18376,13 @@ msgid "The move"
 msgstr "着法"
 
 msgid "The move as it should read"
-msgstr ""
+msgstr "着法应有的写法"
 
 msgid "The move before (←)"
 msgstr "上一步（←）"
 
 msgid "The move forgotten before the other side's: Enter inserts the pair · Esc"
-msgstr ""
+msgstr "在对方着法之前漏记的着法：Enter 插入这对着法 · Esc"
 
 msgid "The move made in advance is taken back"
 msgstr "预走着法已撤回"
@@ -18395,13 +18398,13 @@ msgstr "试走的着法"
 
 msgid "The move waiting plays now: {} move played"
 msgid_plural "The moves waiting play now: {} moves played"
-msgstr[0] ""
+msgstr[0] "待定着法现在可以走出了：已走出 {} 步"
 
 msgid "The move your databases' games play most here, its value, and the engine's best move played when it is another."
 msgstr "您数据库的对局在此最常走的着法及其价值；与之不同时，还有引擎认为最佳、且有人下过的着法。"
 
 msgid "The move, then its time: Bd3 1:12"
-msgstr ""
+msgstr "着法，然后是其时间：Bd3 1:12"
 
 msgid "The moves"
 msgstr "着法"
@@ -18419,7 +18422,7 @@ msgid "The moves and their variations, the comments before and after the moves, 
 msgstr "着法及其变化、着法前后的注释、符号、彩色格子和箭头、棋钟和用时、引擎的评估、奖章、关键局面、时限。"
 
 msgid "The moves before it are taken away: the position after it becomes the game's start (SetUp and FEN tags) · Ctrl+Z undoes it"
-msgstr ""
+msgstr "去掉此前的着法：此着法之后的局面成为对局的初始局面（SetUp 和 FEN 标签）· Ctrl+Z 撤销"
 
 msgid "The moves come from Lichess's stream, opened again after a break."
 msgstr "着法来自 Lichess 的数据流，中断后会重新连接。"
@@ -18437,16 +18440,16 @@ msgid "The moves from the usual start by which the games reach the position, ano
 msgstr "对局从通常初始局面到达该局面所经由的着法，包括不同的第一步。"
 
 msgid "The moves it added stay in the game; a video attached stays too."
-msgstr ""
+msgstr "它加入的着法保留在对局中；已附加的视频也会保留。"
 
 msgid "The moves missed"
 msgstr "答错的着法"
 
 msgid "The moves most likely meant, with how far the sheet then plays · Ctrl+K “Repair the waiting moves”"
-msgstr ""
+msgstr "最可能想走的着法，以及记谱纸随后能走多远 · Ctrl+K 中的“修复待定着法”"
 
 msgid "The moves most likely meant, with how far the sheet then plays:"
-msgstr ""
+msgstr "最可能想走的着法，以及记谱纸随后能走多远："
 
 msgid "The moves of a PGN file's games, of a database, or of another book of the library added to this one, weighed as Build a Polyglot book weighs them: counted first, then one change."
 msgstr "把 PGN 文件的对局、数据库或库中另一个开局库的着法加入此开局库，权重按“生成 Polyglot 开局库”的方式计算：先统计，然后作为一项修改。"
@@ -18491,7 +18494,7 @@ msgid "The moves they played with the engine's colour, then the engine."
 msgstr "先走他们执引擎这一方时走过的着法，之后由引擎下棋。"
 
 msgid "The moves waiting after it that then play, one after the other, and where they stop. Ties go to the line that costs less right after it (the material two plies on), then to a letter or a square before the capture sign, a swap or a pair."
-msgstr ""
+msgstr "此后依次能走出的待定着法，以及它们停在哪里。步数相同时，修复后代价较小的一项排在前面（看两个半回合之后的子力），然后依次是字母或格子、吃子符号、颠倒顺序、一对着法。"
 
 msgid "The moves weighing less than"
 msgstr "着法权重低于"
@@ -18530,7 +18533,7 @@ msgid "The new version for the engine, and the one before as an engine of its ow
 msgstr "引擎改用新版本，旧版本作为单独的引擎保留：便于两者对战。"
 
 msgid "The next difference of two games compared"
-msgstr ""
+msgstr "两局比较的对局中的下一处差异"
 
 msgid "The next game (Page Down)"
 msgstr "下一局（Page Down）"
@@ -18688,7 +18691,7 @@ msgid "The pair, a good or a bad bishop: the side chosen above. A bishop is bad 
 msgstr "双象、好象或坏象：指上面所选的一方。己方的兵有一半以上位于象所走颜色的格子上、且其中一个被挡住时，该象为坏象；至多三分之一时为好象。"
 
 msgid "The pairings"
-msgstr ""
+msgstr "配对"
 
 msgid "The panels and where they are, under a name of yours."
 msgstr "以您选择的名称保存面板及其位置。"
@@ -18733,19 +18736,19 @@ msgid "The picture chosen on an engine's card (Engines page) beside its name: in
 msgstr "在引擎信息卡（引擎页）上选择的图片，显示在其名称旁边：实时页、其卡片和大屏幕上。关闭后只显示名称；直播网页仍保留标志。"
 
 msgid "The picture could not be copied into {}."
-msgstr ""
+msgstr "无法把图片复制到 {}。"
 
 msgid "The picture could not be made a texture."
 msgstr "无法将图片转换为纹理。"
 
 msgid "The picture taken out of the comment; its file stays in the game's media folder"
-msgstr ""
+msgstr "图片已从注释中移出；其文件保留在对局的媒体文件夹中"
 
 msgid "The pictures of “{}” are in {}, which RookStudio does not decode: it plays H.264, HEVC, VP8, VP9 and AV1. A video converter can make another copy in one of them."
-msgstr ""
+msgstr "“{}”的画面为 {} 格式，RookStudio 无法解码：它能播放 H.264、HEVC、VP8、VP9 和 AV1。可以用视频转换工具另存一份这些格式之一的副本。"
 
 msgid "The pictures of “{}” cannot be decoded ({})."
-msgstr ""
+msgstr "无法解码“{}”的画面（{}）。"
 
 msgid "The piece to play is on the square in blue."
 msgstr "要走的棋子在蓝色格子上。"
@@ -18806,10 +18809,10 @@ msgstr "随它首次导入的棋手、赛事和地点也已丢失：其他对局
 
 msgid "The players, one per line, with their Elo (Tab completes a name from the database's) · {} player"
 msgid_plural "The players, one per line, with their Elo (Tab completes a name from the database's) · {} players"
-msgstr[0] ""
+msgstr[0] "棋手，每行一位，附其 Elo（Tab 根据数据库中的名称补全）· {} 位棋手"
 
 msgid "The players: {}"
-msgstr ""
+msgstr "棋手：{}"
 
 msgid "The points scored against the players who scored half the points or more."
 msgstr "对得分达到总分一半及以上的棋手所得的分数。"
@@ -18937,7 +18940,7 @@ msgid "The preparation stopped at {}: {} positions kept so far, {} of them answe
 msgstr "准备在 {} 处中止：目前已保留 {} 个局面，其中 {} 个已可使用。"
 
 msgid "The previous difference of two games compared"
-msgstr ""
+msgstr "两局比较的对局中的上一处差异"
 
 msgid "The previous game of the list · Ctrl+←"
 msgstr "列表中的上一局 · Ctrl+←"
@@ -19086,13 +19089,13 @@ msgid "The recent games could not be kept: {}"
 msgstr "无法保存最近的对局：{}"
 
 msgid "The recording could not be kept: {}"
-msgstr ""
+msgstr "无法保存录制：{}"
 
 msgid "The recording stopped and kept with the game; the panel then plays it back"
-msgstr ""
+msgstr "停止录制并随对局保存；之后面板会回放它"
 
 msgid "The recording was kept up to {}"
-msgstr ""
+msgstr "录制已保存到 {}"
 
 msgid "The reference games"
 msgstr "参考对局"
@@ -19101,7 +19104,7 @@ msgid "The reference games could not be read: {}."
 msgstr "无法读取参考对局：{}。"
 
 msgid "The references"
-msgstr ""
+msgstr "参考"
 
 msgid "The registration is deleted at Lichess (one request) and the secret is no longer used. “Offer to Lichess…” makes it again."
 msgstr "Lichess 上的注册会被删除（一次请求），密钥不再使用。“提供给 Lichess…”可重新注册。"
@@ -19230,7 +19233,7 @@ msgid "The rounds"
 msgstr "轮次"
 
 msgid "The rounds after the first: the same day, the next days, or a week apart"
-msgstr ""
+msgstr "第一轮之后的各轮：同一天、之后每天，或每隔一周"
 
 msgid "The rounds won, over the board or not: forfeits and byes worth a win count."
 msgstr "获胜的轮次，无论是否实际对弈：对手弃权和计为胜的轮空都算在内。"
@@ -19257,7 +19260,7 @@ msgid "The same attack"
 msgstr "相同的攻击"
 
 msgid "The same comment in another language, in a tab of its own: one of the program's eight, or any by its code. Nothing is translated. Other programs call these multilingual comments."
-msgstr ""
+msgstr "同一条注释的另一种语言版本，各占一个标签页：本程序的八种语言之一，或按代码指定的任何语言。不会翻译任何内容。其他程序称之为多语言注释。"
 
 msgid "The same endgame"
 msgstr "相同的残局"
@@ -19284,13 +19287,13 @@ msgid "The same match with a new engine A in place of {}, e.g. its next version.
 msgstr "同样的比赛，用新引擎 A 替换 {}，例如它的下一版本。"
 
 msgid "The same moves"
-msgstr ""
+msgstr "着法相同"
 
 msgid "The same moves up to {}, where A ends"
-msgstr ""
+msgstr "直到 {} 着法都相同，A 在此结束"
 
 msgid "The same moves up to {}, where B ends"
-msgstr ""
+msgstr "直到 {} 着法都相同，B 在此结束"
 
 msgid "The same opening for every pair of a round"
 msgstr "同一轮中所有对局对使用同一开局"
@@ -19377,7 +19380,7 @@ msgid "The share of drawn games expected between the two engines, at this time c
 msgstr "在此时限下，两个引擎之间预期的和棋比例。"
 
 msgid "The sheet then plays"
-msgstr ""
+msgstr "记谱纸随后能走到"
 
 msgid "The side"
 msgstr "执子方"
@@ -19547,7 +19550,7 @@ msgid "The symbols"
 msgstr "符号"
 
 msgid "The symbols' bar, folded while the video takes the room"
-msgstr ""
+msgstr "符号栏，在视频占用空间时收起"
 
 msgid "The system could not open:"
 msgstr "系统无法打开："
@@ -19559,10 +19562,10 @@ msgid "The system is uncertain while the tournament is played:"
 msgstr "锦标赛进行期间赛制不确定："
 
 msgid "The system's default"
-msgstr ""
+msgstr "系统默认"
 
 msgid "The system's sound settings say whether PipeWire or PulseAudio sees it."
-msgstr ""
+msgstr "系统的声音设置会显示 PipeWire 或 PulseAudio 是否识别到它。"
 
 msgid "The system's trash refused “{}”: {}"
 msgstr "系统回收站拒绝接收“{}”：{}"
@@ -19695,7 +19698,7 @@ msgid "The time"
 msgstr "时间"
 
 msgid "The time control is not read: write 90 min + 30 s, or 5400+30."
-msgstr ""
+msgstr "无法识别时限：请写成 90 min + 30 s，或 5400+30。"
 
 msgid "The time control needs a base time or an increment."
 msgstr "时限需要基本时间或加秒。"
@@ -19827,10 +19830,10 @@ msgid "The tree's shape"
 msgstr "树的形状"
 
 msgid "The two games side by side, aligned move by move. Other programs call it comparing games."
-msgstr ""
+msgstr "两局对局并排显示，逐步对齐。其他程序称之为比较对局。"
 
 msgid "The two games start from different positions: nothing to compare move by move."
-msgstr ""
+msgstr "两局对局从不同的局面开始：无法逐步比较。"
 
 msgid "The two players' average rating; games without both ratings count in Every rating only."
 msgstr "双方棋手的平均等级分；缺少任一方等级分的对局只计入“所有等级分”。"
@@ -19857,40 +19860,40 @@ msgid "The version and the system, for a bug report."
 msgstr "版本和系统信息，用于错误报告。"
 
 msgid "The video attached"
-msgstr ""
+msgstr "已附加的视频"
 
 msgid "The video attached: it plays again once the recording stops"
-msgstr ""
+msgstr "已附加的视频：录制停止后会重新播放"
 
 msgid "The video could not be attached: {}."
-msgstr ""
+msgstr "无法附加视频：{}。"
 
 msgid "The video is no longer at {}: it was moved or deleted."
-msgstr ""
+msgstr "视频已不在 {}：它已被移动或删除。"
 
 msgid "The video “{}” is no longer in the game's media folder ({})."
-msgstr ""
+msgstr "视频“{}”已不在对局的媒体文件夹中（{}）。"
 
 msgid "The video “{}” is not there."
-msgstr ""
+msgstr "视频“{}”不在那里。"
 
 msgid "The video's sound cannot be played: the pictures play without it."
-msgstr ""
+msgstr "无法播放视频的声音：画面将无声播放。"
 
 msgid "The visit is over: {} of {} moments found."
 msgstr "导览结束：找对了 {} 个时刻（共 {} 个）。"
 
 msgid "The voice and its clock stop, then go on"
-msgstr ""
+msgstr "语音及其计时暂停，之后继续"
 
 msgid "The voice could not be written into {}: the disk may be full."
-msgstr ""
+msgstr "无法把语音写入 {}：磁盘可能已满。"
 
 msgid "The voice's encoder cannot start ({})."
-msgstr ""
+msgstr "语音编码器无法启动（{}）。"
 
 msgid "The voice, the moves, the arrows and the going back and forth, each at its time. Other programs call this a voice-over or an audio commentary."
-msgstr ""
+msgstr "语音、着法、箭头以及来回浏览，各按其时刻记录。其他程序称之为配音或音频解说。"
 
 msgid "The whole branch, once"
 msgstr "整个分支，一次"
@@ -19952,7 +19955,7 @@ msgid_plural "The {} chosen"
 msgstr[0] "所选的 {} 局"
 
 msgid "The {} dictionary"
-msgstr ""
+msgstr "{}词典"
 
 msgid "The {} game of the filter"
 msgid_plural "The {} games of the filter"
@@ -20122,16 +20125,16 @@ msgid "They have not played each other."
 msgstr "它们之间没有对弈过。"
 
 msgid "They part at {}, and do not meet again."
-msgstr ""
+msgstr "两局在 {} 分开，之后不再相遇。"
 
 msgid "They part at {}, and meet again after {} (A) / {} (B): the same position by another order of moves."
-msgstr ""
+msgstr "两局在 {} 分开，在 {} (A) / {} (B) 之后再次相遇：以不同的着法次序到达同一局面。"
 
 msgid "They see different games: {} for {}; {} for {}."
 msgstr "两者对局势看法不同：{}（{}）；{}（{}）。"
 
 msgid "They stay in orange, kept with the game (and in its PGN) until they are repaired"
-msgstr ""
+msgstr "它们保持橙色，随对局保存（也保存在其 PGN 中），直到被修复"
 
 msgid "This analysis's own threads, hash and lines: they change neither the engine in the library nor a tournament."
 msgstr "本分析自己的线程、哈希和变化数：既不改变库中的引擎，也不影响比赛。"
@@ -20140,13 +20143,13 @@ msgid "This book cannot play for an engine: {}"
 msgstr "此开局库不能代替引擎走棋：{}"
 
 msgid "This build of RookStudio cannot encode a voice (its libopus is missing)."
-msgstr ""
+msgstr "此版本的 RookStudio 无法编码语音（缺少 libopus）。"
 
 msgid "This build of RookStudio cannot record a lesson (built without FCG_VIDEO)."
-msgstr ""
+msgstr "此版本的 RookStudio 无法录制课程（构建时未启用 FCG_VIDEO）。"
 
 msgid "This build of RookStudio has no video decoder (built without FCG_VIDEO)."
-msgstr ""
+msgstr "此版本的 RookStudio 没有视频解码器（构建时未启用 FCG_VIDEO）。"
 
 msgid "This computer"
 msgstr "本机"
@@ -20240,7 +20243,7 @@ msgid "This project has no position to start from: add one in its settings."
 msgstr "这个项目没有起始局面：请在设置中添加一个。"
 
 msgid "This repair no longer plays here"
-msgstr ""
+msgstr "此修复在这里已无法走出"
 
 msgid "This section changed after it was translated; here it is in English."
 msgstr "本节在翻译后有过改动，以下为英文原文。"
@@ -20369,7 +20372,7 @@ msgid "Time control"
 msgstr "时限"
 
 msgid "Time left after it: {}"
-msgstr ""
+msgstr "此着法后的剩余时间：{}"
 
 msgid "Time odds: its share of the time control, 100 = the same clock as the others."
 msgstr "时间让步：它占时限的比例，100 = 与其他引擎相同。"
@@ -20381,7 +20384,7 @@ msgid "Time played"
 msgstr "下棋时长"
 
 msgid "Time put on the move shown · Ctrl+Z undoes it"
-msgstr ""
+msgstr "时间已记在所显示的着法上 · Ctrl+Z 撤销"
 
 msgid "Time taken"
 msgstr "用时"
@@ -20393,7 +20396,7 @@ msgid "Time used"
 msgstr "用时"
 
 msgid "TimeControl “{}”"
-msgstr ""
+msgstr "TimeControl “{}”"
 
 msgid "Timed"
 msgstr "限时"
@@ -20489,7 +20492,7 @@ msgid "To the repertoire, as a variation · R"
 msgstr "作为变化加入开局体系 · R"
 
 msgid "To type · a click opens it"
-msgstr ""
+msgstr "待录入 · 单击即可打开"
 
 msgid "To work on"
 msgstr "待加强"
@@ -20736,39 +20739,39 @@ msgid "Two games, not one: never offered as duplicates again."
 msgstr "是两局对局，而不是一局：不会再作为重复对局提示。"
 
 msgid "Two moves inserted before {}: one of each side (Rf1 Qh4), Enter · Esc"
-msgstr ""
+msgstr "在 {} 之前插入两步着法：双方各一步（Rf1 Qh4），Enter · Esc"
 
 msgid "Two moves inserted · the rest replayed · Ctrl+Z undoes it"
-msgstr ""
+msgstr "已插入两步着法 · 其余着法已重放 · Ctrl+Z 撤销"
 
 msgid "Two moves inserted · the rest replayed: {} move waits · Ctrl+Z undoes it"
 msgid_plural "Two moves inserted · the rest replayed: {} moves wait · Ctrl+Z undoes it"
-msgstr[0] ""
+msgstr[0] "已插入两步着法 · 其余着法已重放：{} 步待定 · Ctrl+Z 撤销"
 
 msgid "Two moves taken out · the rest replayed · Ctrl+Z undoes it"
-msgstr ""
+msgstr "已移除两步着法 · 其余着法已重放 · Ctrl+Z 撤销"
 
 msgid "Two moves taken out · the rest replayed: {} move waits · Ctrl+Z undoes it"
 msgid_plural "Two moves taken out · the rest replayed: {} moves wait · Ctrl+Z undoes it"
-msgstr[0] ""
+msgstr[0] "已移除两步着法 · 其余着法已重放：{} 步待定 · Ctrl+Z 撤销"
 
 msgid "Two moves, one of each side: Rf1 Qh4"
-msgstr ""
+msgstr "两步着法，双方各一步：Rf1 Qh4"
 
 msgid "Two pawns away"
 msgstr "相差两个兵"
 
 msgid "Two players at least, one per line."
-msgstr ""
+msgstr "至少两位棋手，每行一位。"
 
 msgid "Two teams of engines, one family or version against another: every engine of a team meets every engine of the other, or board by board. The teams are scored as a whole, and each engine too."
 msgstr "两队引擎，一个系列或版本对另一个：一队的每个引擎与另一队的每个引擎对局，或逐台对抗。既计算两队的总分，也计算每个引擎的得分。"
 
 msgid "Type the move of the sheet that was forgotten: the pair is inserted with it"
-msgstr ""
+msgstr "输入记谱纸上漏记的着法：这对着法将随之插入"
 
 msgid "Type the next game of {}"
-msgstr ""
+msgstr "录入 {} 的下一局对局"
 
 msgid "Type the square marked: its letter, then its figure."
 msgstr "输入所标记的格子：先输入字母，再输入数字。"
@@ -20777,7 +20780,7 @@ msgid "Type your move (Nf3, Enter) or play it on the board. The engine shows not
 msgstr "输入您的着法（Nf3，Enter）或在棋盘上走出。对局期间引擎不显示任何搜索信息；“认输…”需要再按一次 Enter 确认。"
 
 msgid "Typed · a click opens it"
-msgstr ""
+msgstr "已录入 · 单击即可打开"
 
 msgid "UCI compliance report"
 msgstr "UCI 合规性报告"
@@ -20848,16 +20851,16 @@ msgid "Unequal time is a handicap too. Everything is written in the game: its st
 msgstr "时间不等也是一种让子。一切都会写入对局：其起始局面、悔棋、提示。"
 
 msgid "Unfold all"
-msgstr ""
+msgstr "全部展开"
 
 msgid "Unfold all variations"
-msgstr ""
+msgstr "展开全部变化"
 
 msgid "Unfold the branch (→)"
 msgstr "展开分支（→）"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
-msgstr ""
+msgstr "展开变化{}\n其他程序称之为展开变化"
 
 msgid "Unknown engine: {}"
 msgstr "未知引擎：{}"
@@ -20917,7 +20920,7 @@ msgid "Unticked, the board goes on to the channel's next featured game when this
 msgstr "不勾选时，这局结束后棋盘会转到该频道的下一局焦点对局；离开的对局仍可用 Ctrl+Tab 找回。"
 
 msgid "Unticked, the games are merged whole. Ticked, each keeps its first ten plies after it leaves the line, “…” before its players."
-msgstr ""
+msgstr "不勾选时，对局完整合并。勾选时，每局只保留偏离该变化之后的前十个半回合，在其棋手之前加“…”。"
 
 msgid "Unticked: the move played most, a book's main move first, every time. A book or a repertoire offers each of its moves; your databases and a player's games those played at least {} times."
 msgstr "不勾选时：每次都走下得最多的着法，开局库的主着法优先。开局库或开局体系提供其每个着法；您的数据库和棋手的对局则提供至少下过 {} 次的着法。"
@@ -21025,13 +21028,13 @@ msgid "Variation moved up · Ctrl+Z undoes it"
 msgstr "变化已上移 · Ctrl+Z 撤销"
 
 msgid "Variations"
-msgstr ""
+msgstr "变化"
 
 msgid "Variations as lines of their own"
 msgstr "变化作为独立的开局"
 
 msgid "Variations cut to"
-msgstr ""
+msgstr "变化截短至"
 
 msgid "Variations follow a click; the arrows and squares show at their move; ← and → on the keyboard."
 msgstr "单击即可进入变化；箭头和格子标记显示在相应着法处；也可用键盘的 ← 和 →。"
@@ -21064,19 +21067,19 @@ msgid "Very sharp"
 msgstr "非常尖锐"
 
 msgid "Video"
-msgstr ""
+msgstr "视频"
 
 msgid "Video attached"
-msgstr ""
+msgstr "视频已附加"
 
 msgid "Video attached · Ctrl+S saves the game with it"
-msgstr ""
+msgstr "视频已附加 · Ctrl+S 保存对局及视频"
 
 msgid "Videos (MP4, MOV, MKV, WebM, Ogg)"
-msgstr ""
+msgstr "视频（MP4、MOV、MKV、WebM、Ogg）"
 
 msgid "Videos are attached to games on the Chess space's Board."
-msgstr ""
+msgstr "视频在研究用棋盘上附加到对局。"
 
 msgid "View"
 msgstr "视图"
@@ -21158,13 +21161,13 @@ msgstr "等待读取 · 下一个读取"
 
 msgid "Waiting, as typed: {} and {} move after it. Nothing is lost; Escape leaves them waiting for later."
 msgid_plural "Waiting, as typed: {} and {} moves after it. Nothing is lost; Escape leaves them waiting for later."
-msgstr[0] ""
+msgstr[0] "按输入的原样待定：{} 及其后的 {} 步着法。不会丢失任何内容；Esc 让它们保持待定，稍后再处理。"
 
 msgid "Waiting, as typed: {}. Nothing is lost; Escape leaves it waiting for later."
-msgstr ""
+msgstr "按输入的原样待定：{}。不会丢失任何内容；Esc 让它保持待定，稍后再处理。"
 
 msgid "Waits after the moves waiting, as typed · Enter"
-msgstr ""
+msgstr "按输入的原样排在待定着法之后 · Enter"
 
 msgid "Walnut"
 msgstr "胡桃木"
@@ -21236,7 +21239,7 @@ msgid "What happens"
 msgstr "具体过程"
 
 msgid "What is added, in blue:"
-msgstr ""
+msgstr "加入的内容，以蓝色显示："
 
 msgid "What is asked"
 msgstr "请求的内容"
@@ -21402,9 +21405,6 @@ msgstr "棋谱中锦标赛引擎着法旁显示的内容：它们给出的评估
 msgid "What the players do in the next 15 moves"
 msgstr "棋手在接下来 15 步中的做法"
 
-msgid "What the sheet's writing would have misled: a letter, a square, the capture sign, another piece of the same kind, two moves swapped, a pair of moves forgotten."
-msgstr ""
-
 msgid "What the tables say"
 msgstr "残局库的结论"
 
@@ -21420,11 +21420,14 @@ msgstr "两个引擎的看法"
 msgid "What they play"
 msgstr "他们走什么"
 
+msgid "What this move supposes was misread or miswritten on the sheet: a letter, a square, the capture sign, another piece of the same kind, two moves swapped, a pair of moves forgotten."
+msgstr "采用此着法即假定记谱纸上有误读或误写之处：字母、格子、吃子符号、同类的另一个棋子、两步着法顺序颠倒、漏记一对着法。"
+
 msgid "What was sent to the engines of its last try and what they answered, their error output included:\n{}"
 msgstr "上次尝试时发送给引擎的内容以及它们的回复，包括错误输出：\n{}"
 
 msgid "What will be written, in blue:"
-msgstr ""
+msgstr "将写入的内容，以蓝色显示："
 
 msgid "What you actually play: at each position, your most played move; another you play in a quarter of your games there is kept as a variation. The opponent's moves met in 5 % of your games or more are followed. Nothing is invented: a gap stays a gap."
 msgstr "您实际下的着法：在每个局面，取您最常走的着法；您在那里四分之一的对局中走的另一步着法作为变化保留。在您 5% 或以上对局中遇到的对手着法会被跟进。不会凭空编造：漏洞仍是漏洞。"
@@ -21503,7 +21506,7 @@ msgid "Where the engine runs when it plays from this computer: here, or on a mac
 msgstr "引擎从本机下棋时在哪里运行：本机，或 设置 > 机器 中的一台机器（通过 SSH 连接）。"
 
 msgid "Where the first comment says theory ends. N, the novelty, is the first move no earlier game had played, as the review's theory says: other programs call it a novelty, or TN"
-msgstr ""
+msgstr "第一条注释据此说明理论在何处结束。N，即新着，是没有任何先前的对局走过的第一步着法，与复盘中的理论判断一致：其他程序称之为新着或 TN"
 
 msgid "Where the game's line leaves “{}” could not be read: {}."
 msgstr "无法读取对局在何处脱离“{}”：{}。"
@@ -21545,7 +21548,7 @@ msgid "Which processors the engines may use, as taskset -c (Linux) or start /aff
 msgstr "引擎可以使用哪些处理器，与 taskset -c（Linux）或 start /affinity（Windows）的设置相同。P 核和 E 核：Intel 和 Apple 的性能核与能效核。启用 CPU 亲和性时，每局对局还会在其中独占一个核心。"
 
 msgid "While a lesson is recorded"
-msgstr ""
+msgstr "录制课程期间"
 
 msgid "While a tournament runs, an SSH tunnel built into RookStudio gives the page a public https address, without opening a port in the router or installing anything. Only the page is reachable that way, read-only."
 msgstr "锦标赛进行期间，RookStudio 内置的 SSH 隧道会为该页面提供一个公开的 https 地址，无需在路由器上开放端口，也无需安装任何东西。通过这种方式只能访问该页面，且为只读。"
@@ -21765,7 +21768,7 @@ msgid "Why {}?"
 msgstr "为什么走 {}？"
 
 msgid "Why, and how far the sheet then plays"
-msgstr ""
+msgstr "原因，以及记谱纸随后能走多远"
 
 msgid "Why: {}"
 msgstr "原因：{}"
@@ -21798,7 +21801,7 @@ msgid "Windows keeps a program within one group of 64 processors: the engines us
 msgstr "Windows 只能把程序限制在一个 64 处理器的组内：引擎只使用第 {} 组的处理器。"
 
 msgid "Windows may keep it from RookStudio: Settings › Privacy & security › Microphone lets desktop apps use it."
-msgstr ""
+msgstr "Windows 可能禁止 RookStudio 使用它：在 Windows 的“设置 › 隐私和安全性 › 麦克风”中允许桌面应用使用麦克风。"
 
 msgid "Winner: {}"
 msgstr "冠军：{}"
@@ -21856,10 +21859,10 @@ msgid "With a time: physical cores − 1, divided by the engines' threads; with 
 msgstr "按时间：物理核心数 − 1，再除以引擎的线程数；按节点或深度：所有硬件线程。当“设置 › 锦标赛之外使用的核心”选择了部分核心时：每个所选核心一个，或每个线程一个。"
 
 msgid "With an odd number of players, one rests each round: no game for them."
-msgstr ""
+msgstr "棋手人数为奇数时，每轮有一位轮空：该棋手没有对局。"
 
 msgid "With an odd number of players, the last one has no game this round."
-msgstr ""
+msgstr "棋手人数为奇数时，最后一位本轮没有对局。"
 
 msgid "With compensation"
 msgstr "有补偿"
@@ -22023,10 +22026,10 @@ msgid "Worse is"
 msgstr "更差的是"
 
 msgid "Write"
-msgstr ""
+msgstr "写入"
 
 msgid "Write N"
-msgstr ""
+msgstr "写入 N"
 
 msgid "Write error in {}"
 msgstr "写入 {} 时出错"
@@ -22041,7 +22044,7 @@ msgid "Write the book · Ctrl+S"
 msgstr "写入开局库 · Ctrl+S"
 
 msgid "Write the first comment"
-msgstr ""
+msgstr "写入第一条注释"
 
 msgid "Write the live files"
 msgstr "写入实时文件"
@@ -22060,19 +22063,19 @@ msgstr "写入棋谱"
 
 msgid "Write {} comment"
 msgid_plural "Write {} comments"
-msgstr[0] ""
+msgstr[0] "写入 {} 条注释"
 
 msgid "Write {} comment and N"
 msgid_plural "Write {} comments and N"
-msgstr[0] ""
+msgstr[0] "写入 {} 条注释和 N"
 
 msgid "Write {} reference"
 msgid_plural "Write {} references"
-msgstr[0] ""
+msgstr[0] "写入 {} 条参考"
 
 msgid "Write {} reference and N"
 msgid_plural "Write {} references and N"
-msgstr[0] ""
+msgstr[0] "写入 {} 条参考和 N"
 
 msgid "Writing in the database…"
 msgstr "正在写入数据库…"
@@ -22148,7 +22151,7 @@ msgid "Written “{}” in this game."
 msgstr "此对局中写作“{}”。"
 
 msgid "Written: {} · Ctrl+Z takes it all back"
-msgstr ""
+msgstr "已写入：{} · Ctrl+Z 全部撤回"
 
 msgid "Wrong PVs"
 msgstr "错误 PV"
@@ -22808,7 +22811,7 @@ msgid "a click filters the list"
 msgstr "单击可筛选列表"
 
 msgid "a click goes there"
-msgstr ""
+msgstr "单击即可转到那里"
 
 msgid "a click on a heading sorts"
 msgstr "单击列标题可排序"
@@ -22914,7 +22917,7 @@ msgid "a night, the branch"
 msgstr "一夜，整个分支"
 
 msgid "a pair forgotten before it"
-msgstr ""
+msgstr "之前漏记了一对着法"
 
 msgid "a pattern"
 msgstr "棋型"
@@ -22932,7 +22935,7 @@ msgid "a pawn structure"
 msgstr "某种兵型"
 
 msgid "a pawn's move, the letter {} read in it"
-msgstr ""
+msgstr "兵的着法，误读出字母 {}"
 
 msgid "a player's games"
 msgstr "某位棋手的对局"
@@ -22950,7 +22953,7 @@ msgid "a queen endgame"
 msgstr "后残局"
 
 msgid "a recent game, the one chosen in the list, or a copied one · ↑ ↓ Enter · Escape"
-msgstr ""
+msgstr "最近的对局、列表中所选的对局或复制的对局 · ↑ ↓ Enter · Esc"
 
 msgid "a result is 1-0, 0-1 or 1/2-1/2"
 msgstr "结果只能是 1-0、0-1 或 1/2-1/2"
@@ -23086,20 +23089,20 @@ msgid "all"
 msgstr "全部"
 
 msgid "all languages"
-msgstr ""
+msgstr "所有语言"
 
 msgid "all of them"
 msgstr "全部"
 
 msgid "all on one day"
-msgstr ""
+msgstr "全部在同一天"
 
 msgid "all {}, to {}"
 msgid_plural "all {}, to {}"
-msgstr[0] ""
+msgstr[0] "全部 {} 步，到 {}"
 
 msgid "already played: both dropped"
-msgstr ""
+msgstr "已经走过：两步都删去"
 
 msgid "already there"
 msgstr "已存在"
@@ -23213,10 +23216,10 @@ msgid "as at first"
 msgstr "初始状态"
 
 msgid "as listed"
-msgstr ""
+msgstr "按列表顺序"
 
 msgid "as listed: 1–2, 3–4…"
-msgstr ""
+msgstr "按列表顺序：1–2、3–4…"
 
 msgid "as the game"
 msgstr "与对局相同"
@@ -23317,7 +23320,7 @@ msgid "best {}"
 msgstr "最佳 {}"
 
 msgid "bishop"
-msgstr ""
+msgstr "象"
 
 msgid "bishop (English)"
 msgstr "象（英文）"
@@ -23422,10 +23425,10 @@ msgid "changed, not saved yet"
 msgstr "已修改，尚未保存"
 
 msgid "chapter {}"
-msgstr ""
+msgstr "第 {} 章"
 
 msgid "chapter {} · {}"
-msgstr ""
+msgstr "第 {} 章 · {}"
 
 msgid "check"
 msgstr "将军"
@@ -23663,10 +23666,10 @@ msgstr "每个步骤都在下一个半回合"
 
 msgid "each variation cut {} plies after the departure ({} move added)"
 msgid_plural "each variation cut {} plies after the departure ({} moves added)"
-msgstr[0] ""
+msgstr[0] "每个变化在偏离点之后 {} 个半回合处截断（加入 {} 步着法）"
 
 msgid "earlier games"
-msgstr ""
+msgstr "局先前的对局中"
 
 msgid "easy to play"
 msgstr "容易下"
@@ -23963,10 +23966,10 @@ msgid "in place of the moves · Esc: back to them"
 msgstr "显示在着法的位置 · Esc：返回着法"
 
 msgid "in place of the moves · nothing changes before Enter · Escape goes back"
-msgstr ""
+msgstr "显示在着法的位置 · 按 Enter 之前不做任何更改 · Esc 返回"
 
 msgid "in place of the moves · nothing is written before Enter · Escape goes back"
-msgstr ""
+msgstr "显示在着法的位置 · 按 Enter 之前不写入任何内容 · Esc 返回"
 
 msgid "in progress"
 msgstr "进行中"
@@ -24013,7 +24016,7 @@ msgid "insufficient material"
 msgstr "子力不足"
 
 msgid "into “{}” · nothing is written before Create · Escape goes back"
-msgstr ""
+msgstr "写入“{}” · 点击“创建”之前不写入任何内容 · Esc 返回"
 
 msgid "is en prise"
 msgstr "是悬子"
@@ -24064,7 +24067,7 @@ msgid "issue {} expected on {}"
 msgstr "第 {} 期预计于 {} 发布"
 
 msgid "it cannot be read"
-msgstr ""
+msgstr "无法读取"
 
 msgid "it cannot be read."
 msgstr "无法读取。"
@@ -24245,13 +24248,13 @@ msgid "key"
 msgstr "钥着"
 
 msgid "king"
-msgstr ""
+msgstr "王"
 
 msgid "king (English)"
 msgstr "王（英文）"
 
 msgid "knight"
-msgstr ""
+msgstr "马"
 
 msgid "knight (English)"
 msgstr "马（英文）"
@@ -24335,7 +24338,7 @@ msgid "lost"
 msgstr "告负"
 
 msgid "macOS asks once: System Settings › Privacy & Security › Microphone lets RookStudio use it."
-msgstr ""
+msgstr "macOS 会询问一次：在“系统设置 › 隐私与安全性 › 麦克风”中允许 RookStudio 使用它。"
 
 msgid "main"
 msgstr "主着"
@@ -24388,7 +24391,7 @@ msgid "mean Elo {}"
 msgstr "平均 Elo {}"
 
 msgid "microphone: {}"
-msgstr ""
+msgstr "麦克风：{}"
 
 msgid "millions of games, over-the-board and online, CC BY-NC 4.0"
 msgstr "数百万局对局，包括线下和在线对局，CC BY-NC 4.0"
@@ -24420,7 +24423,7 @@ msgid "missed, to review tomorrow"
 msgstr "答错，明天复习"
 
 msgid "missing · Find it…"
-msgstr ""
+msgstr "缺失 · 查找…"
 
 msgid "mistake of your games"
 msgid_plural "mistakes of your games"
@@ -24597,7 +24600,7 @@ msgid "normalized: bounds in nElo (fishtest, OpenBench). logistic: classic Elo. 
 msgstr "normalized：以 nElo 为边界（fishtest、OpenBench）。logistic：经典 Elo。bayesian：BayesElo，不使用五项分布。"
 
 msgid "not a JPEG or PNG picture"
-msgstr ""
+msgstr "不是 JPEG 或 PNG 图片"
 
 msgid "not a bot yet ✓"
 msgstr "尚未成为机器人 ✓"
@@ -24645,7 +24648,7 @@ msgid "not read yet"
 msgstr "尚未读取"
 
 msgid "not read: 90 min + 30 s, 90+30 or 5400+30"
-msgstr ""
+msgstr "无法识别：请写成 90 min + 30 s、90+30 或 5400+30"
 
 msgid "not tested"
 msgstr "未测试"
@@ -24681,13 +24684,13 @@ msgid "nothing changes before Clean · Escape goes back"
 msgstr "点击“清理”之前不会有任何改变 · Esc 返回"
 
 msgid "nothing changes before Enter · Escape goes back"
-msgstr ""
+msgstr "按 Enter 之前不做任何更改 · Esc 返回"
 
 msgid "nothing to add"
-msgstr ""
+msgstr "没有可加入的内容"
 
 msgid "nothing to cut"
-msgstr ""
+msgstr "没有需要截断的内容"
 
 msgid "nothing to review"
 msgstr "没有待复习的内容"
@@ -24906,7 +24909,7 @@ msgid "paused: a tournament takes the threads"
 msgstr "已暂停：锦标赛占用了线程"
 
 msgid "pawn"
-msgstr ""
+msgstr "兵"
 
 msgid "pawn chains"
 msgstr "兵链"
@@ -24989,7 +24992,7 @@ msgid "plies at most"
 msgstr "个半回合以内"
 
 msgid "plies:"
-msgstr ""
+msgstr "个半回合："
 
 msgid "points at least"
 msgstr "分及以上"
@@ -25029,10 +25032,10 @@ msgid "promotes"
 msgstr "升变"
 
 msgid "proposed by Elo"
-msgstr ""
+msgstr "按 Elo 推荐"
 
 msgid "proposed by score"
-msgstr ""
+msgstr "按积分推荐"
 
 msgid "proposed from its themes"
 msgstr "默认按主题命名"
@@ -25086,7 +25089,7 @@ msgid "puzzle {}"
 msgstr "第 {} 道"
 
 msgid "queen"
-msgstr ""
+msgstr "后"
 
 msgid "queen (English)"
 msgstr "后（英文）"
@@ -25225,7 +25228,7 @@ msgid "rising"
 msgstr "上升"
 
 msgid "rook"
-msgstr ""
+msgstr "车"
 
 msgid "rook (English)"
 msgstr "车（英文）"
@@ -25237,7 +25240,7 @@ msgid "round"
 msgstr "轮次"
 
 msgid "round 1 now; the next ones added when they are known (Ctrl+K “Add a round…”)"
-msgstr ""
+msgstr "现在只生成第 1 轮；之后各轮在确定后再添加（Ctrl+K 中的“添加一轮…”）"
 
 msgid "round robin"
 msgstr "循环赛"
@@ -25340,7 +25343,7 @@ msgid "skipped ({}, {})"
 msgstr "已跳过（{}，{}）"
 
 msgid "so far: {}"
-msgstr ""
+msgstr "至此：{}"
 
 msgid "solid"
 msgstr "稳健"
@@ -25410,7 +25413,7 @@ msgid "structure {}"
 msgstr "兵型 {}"
 
 msgid "swapped with the next move"
-msgstr ""
+msgstr "与下一步着法顺序颠倒"
 
 msgid "symbol"
 msgid_plural "symbols"
@@ -25507,10 +25510,10 @@ msgid "the book “{}”"
 msgstr "开局库“{}”"
 
 msgid "the capture sign forgotten"
-msgstr ""
+msgstr "漏写了吃子符号"
 
 msgid "the capture sign, nothing taken"
-msgstr ""
+msgstr "写了吃子符号，但并未吃子"
 
 msgid "the challenges you choose, while RookStudio is open"
 msgstr "在 RookStudio 打开期间接受您选择的挑战"
@@ -25601,7 +25604,7 @@ msgid "the file's games kept, this one after them"
 msgstr "保留文件中的对局，这局添加在其后"
 
 msgid "the first comment"
-msgstr ""
+msgstr "第一条注释"
 
 msgid "the first move played in fewer than {} games of {}"
 msgstr "第一步出现少于 {} 局的着法（依据 {}）"
@@ -25613,7 +25616,7 @@ msgid "the folder holds no database"
 msgstr "该文件夹中没有数据库"
 
 msgid "the game"
-msgstr ""
+msgstr "对局"
 
 msgid "the game already has this result"
 msgstr "该对局已是这个结果"
@@ -25694,10 +25697,10 @@ msgid "the last: {} points of {}"
 msgstr "上一次：{} / {} 分"
 
 msgid "the letter {} forgotten"
-msgstr ""
+msgstr "漏写了字母 {}"
 
 msgid "the letter {} read {}"
-msgstr ""
+msgstr "字母 {} 被误读为 {}"
 
 msgid "the link was refused on Lichess"
 msgstr "关联在 Lichess 上被拒绝"
@@ -25832,7 +25835,7 @@ msgid "the program was built without the assistant"
 msgstr "程序构建时未包含助手"
 
 msgid "the promotion, to a queen"
-msgstr ""
+msgstr "升变，升为后"
 
 msgid "the queen"
 msgstr "后"
@@ -25844,11 +25847,11 @@ msgid "the quick test of {}"
 msgstr "{} 的快速测试"
 
 msgid "the rest replayed"
-msgstr ""
+msgstr "其余着法已重放"
 
 msgid "the rest replayed: {} move waits"
 msgid_plural "the rest replayed: {} moves wait"
-msgstr[0] ""
+msgstr[0] "其余着法已重放：{} 步待定"
 
 msgid "the resume of the interrupted tournament"
 msgstr "恢复被中断的锦标赛"
@@ -25908,7 +25911,7 @@ msgid "the square {}"
 msgstr "格子 {}"
 
 msgid "the square {} read {}"
-msgstr ""
+msgstr "格子 {} 被误读为 {}"
 
 msgid "the squares {}"
 msgstr "格子 {}"
@@ -25938,7 +25941,7 @@ msgid "the strongest engines, from their authors' GitHub releases"
 msgstr "最强的引擎，来自其作者的 GitHub 发布"
 
 msgid "the strongest game that had followed the line so far, named where it stops following, up to the novelty"
-msgstr ""
+msgstr "至此一直沿用该变化的最强对局，在它不再沿用之处注明其名称，直到新着为止"
 
 msgid "the structures, the plans, the character and the key games"
 msgstr "兵型、计划、特征和关键对局"
@@ -25950,7 +25953,7 @@ msgid "the symbol"
 msgstr "符号"
 
 msgid "the system's default"
-msgstr ""
+msgstr "系统默认"
 
 msgid "the tables of {} pieces"
 msgstr "{} 子残局库"
@@ -25977,10 +25980,10 @@ msgid "the tournaments' tables"
 msgstr "锦标赛的残局库"
 
 msgid "the variation of {}"
-msgstr ""
+msgstr "{} 的变化"
 
 msgid "the variation {}"
-msgstr ""
+msgstr "变化 {}"
 
 msgid "the week's games, every Monday"
 msgstr "每周的对局，每周一发布"
@@ -26019,7 +26022,7 @@ msgid "the whole tournament"
 msgstr "整个赛事"
 
 msgid "the {} from {}"
-msgstr ""
+msgstr "{}（从 {} 出发）"
 
 msgid "the {} game of the filter"
 msgid_plural "the {} games of the filter"
@@ -26054,10 +26057,10 @@ msgid "then as after {}"
 msgstr "之后与 {} 之后相同"
 
 msgid "then every day"
-msgstr ""
+msgstr "之后每天一轮"
 
 msgid "then every week"
-msgstr ""
+msgstr "之后每周一轮"
 
 msgid "then… (a line)"
 msgstr "然后…（一条变化）"
@@ -26145,7 +26148,7 @@ msgid "time per move · White up, Black down"
 msgstr "每步用时 · 白方在上，黑方在下"
 
 msgid "time spent on it: {}"
-msgstr ""
+msgstr "此着法用时：{}"
 
 msgid "to"
 msgstr "至"
@@ -26343,7 +26346,7 @@ msgid "what Ctrl+S does"
 msgstr "即 Ctrl+S 的操作"
 
 msgid "where earlier games played another move more often than the game's: the strongest game of another move, its next moves, players, year and result; at the novelty, the last game known there"
-msgstr ""
+msgstr "在先前的对局走另一步着法比对局中的着法更多之处：取另一步着法中最强的对局，写出其后续着法、棋手、年份和结果；在新着处，写出那里已知的最后一局"
 
 msgid "where you kept the last one"
 msgstr "上次保存的位置"
@@ -26578,7 +26581,7 @@ msgid "{} % · {} done"
 msgstr "{} % · 已做 {} 道"
 
 msgid "{} (A) / {} (B)"
-msgstr ""
+msgstr "{} (A) / {} (B)"
 
 msgid "{} (Lichess)"
 msgstr "{}（Lichess）"
@@ -26590,7 +26593,7 @@ msgid "{} (from Lichess's TRF file)"
 msgstr "{}（来自 Lichess 的 TRF 文件）"
 
 msgid "{} (not connected)"
-msgstr ""
+msgstr "{}（未连接）"
 
 msgid "{} (preparing the book: {} %)"
 msgstr "{}（正在准备开局库：{} %）"
@@ -26710,7 +26713,7 @@ msgid "{} allowed by the memory"
 msgstr "内存允许 {} 局"
 
 msgid "{} and Lichess Masters"
-msgstr ""
+msgstr "{}和 Lichess 大师"
 
 msgid "{} and {}"
 msgstr "{} 和 {}"
@@ -26766,11 +26769,11 @@ msgstr[0] "{} 局超快棋"
 
 msgid "{} board change"
 msgid_plural "{} board changes"
-msgstr[0] ""
+msgstr[0] "{} 次棋盘改动"
 
 msgid "{} board change, no chapter"
 msgid_plural "{} board changes, no chapter"
-msgstr[0] ""
+msgstr[0] "{} 次棋盘改动，没有章节"
 
 msgid "{} boards × 2 games × {} cycles"
 msgstr "{} 台 × 2 局 × {} 个循环"
@@ -26799,43 +26802,43 @@ msgid "{} cannot be named in a Windows command: leave out quotes and %."
 msgstr "{} 不能用在 Windows 命令中：请去掉引号和 %。"
 
 msgid "{} cannot be played after it"
-msgstr ""
+msgstr "{} 无法在它之后走出"
 
 msgid "{} cannot be played there"
-msgstr ""
+msgstr "{} 无法在那里走出"
 
 msgid "{} cannot be played: castling is not possible here."
-msgstr ""
+msgstr "{} 无法走出：此处不能易位。"
 
 msgid "{} cannot be played: it is no move as written."
-msgstr ""
+msgstr "{} 无法走出：按其写法不是一步着法。"
 
 msgid "{} cannot be played: it takes on {}, and no capture sign is written."
-msgstr ""
+msgstr "{} 无法走出：它在 {} 吃子，但没有写吃子符号。"
 
 msgid "{} cannot be played: no {} goes to {}."
-msgstr ""
+msgstr "{} 无法走出：没有{}能走到 {}。"
 
 msgid "{} cannot be played: the pawn reaches the last rank without saying what it becomes."
-msgstr ""
+msgstr "{} 无法走出：兵到达底线，但没有写明升变为什么。"
 
-msgid "{} cannot be played: the pieces on {} both go to {}; the move must say which."
-msgstr ""
+msgid "{} cannot be played: the pieces on {} can each go to {}; the move must say which."
+msgstr "{} 无法走出：{} 上的每个棋子都能走到 {}；着法必须写明是哪一个。"
 
 msgid "{} cannot be played: the {} on {} is pinned to its king."
-msgstr ""
+msgstr "{} 无法走出：{}（在 {}）被牵制在己方王前。"
 
 msgid "{} cannot be played: there is nothing to take on {}."
-msgstr ""
+msgstr "{} 无法走出：{} 上没有可吃的棋子。"
 
 msgid "{} cannot be played: {} has no {}."
-msgstr ""
+msgstr "{} 无法走出：{}没有{}。"
 
 msgid "{} cannot be played: {} holds a piece of its own side."
-msgstr ""
+msgstr "{} 无法走出：{} 上是己方的棋子。"
 
 msgid "{} cannot be played: {} is in check and must answer it."
-msgstr ""
+msgstr "{} 无法走出：{}正被将军，必须应将。"
 
 msgid "{} cannot be reached from here"
 msgstr "无法从这里连接 {}"
@@ -27140,10 +27143,10 @@ msgid_plural "{} draws let slip ({})"
 msgstr[0] "{} 次和局溜走（{}）"
 
 msgid "{} dropped, played already: {} · Ctrl+Z takes it back"
-msgstr ""
+msgstr "已删去 {}（已经走过）：{} · Ctrl+Z 撤回"
 
 msgid "{} dropped, played already: {} · {} · Ctrl+Z takes it back"
-msgstr ""
+msgstr "已删去 {}（已经走过）：{} · {} · Ctrl+Z 撤回"
 
 msgid "{} earlier match imported."
 msgid_plural "{} earlier matches imported."
@@ -27233,11 +27236,11 @@ msgstr[0] "{} 个文件已在那里且相同：保持不变。"
 
 msgid "{} first among the {} move that fits before it, by the games of your databases."
 msgid_plural "{} first among the {} moves that fit before it, by the games of your databases."
-msgstr[0] ""
+msgstr[0] "按您数据库中的对局排序，{} 在能放在它之前的 {} 步着法中排第一。"
 
 msgid "{} first among the {} move that fits before it, in alphabetical order (no analysis engine to order them)."
 msgid_plural "{} first among the {} moves that fit before it, in alphabetical order (no analysis engine to order them)."
-msgstr[0] ""
+msgstr[0] "按字母顺序（没有分析引擎来排序），{} 在能放在它之前的 {} 步着法中排第一。"
 
 msgid "{} fix of what the games say"
 msgid_plural "{} fixes of what the games say"
@@ -27254,16 +27257,16 @@ msgstr "{} 重新跟随棋盘"
 
 msgid "{} follows {} to its end and goes on: its {} move is added after it."
 msgid_plural "{} follows {} to its end and goes on: its {} moves are added after it."
-msgstr[0] ""
+msgstr[0] "{} 沿着{}走到末尾并继续：其 {} 步着法加在后面。"
 
 msgid "{} follows {} to its end: it adds nothing."
-msgstr ""
+msgstr "{} 沿着{}走到末尾：没有加入任何内容。"
 
 msgid "{} follows {} up to {} and stops there: it adds nothing."
-msgstr ""
+msgstr "{} 沿着{}走到 {} 并在那里结束：没有加入任何内容。"
 
 msgid "{} follows {} up to {}, then leaves it: it is added there as a sub-variation, its players at its end."
-msgstr ""
+msgstr "{} 沿着{}走到 {}，然后偏离：在那里作为子变化加入，末尾附上其棋手。"
 
 msgid "{} for White"
 msgstr "{}（白方视角）"
@@ -27485,11 +27488,11 @@ msgstr[0] "您数据库中的 {} 盘对局"
 
 msgid "{} game of {} merged"
 msgid_plural "{} games of {} merged"
-msgstr[0] ""
+msgstr[0] "已合并 {} / {} 局对局"
 
 msgid "{} game of “{}” made"
 msgid_plural "{} games of “{}” made"
-msgstr[0] ""
+msgstr[0] "已生成 {} 局“{}”的对局"
 
 msgid "{} game on Lichess"
 msgid_plural "{} games on Lichess"
@@ -27593,7 +27596,7 @@ msgstr[0] "{} 局对局：只是线索，不是趋势"
 
 msgid "{} game: {}"
 msgid_plural "{} games: {}"
-msgstr[0] ""
+msgstr[0] "{} 局对局：{}"
 
 msgid "{} game: {} won, {} drawn, {} lost."
 msgid_plural "{} games: {} won, {} drawn, {} lost."
@@ -27753,10 +27756,10 @@ msgid "{} is a Windows program; {} runs {}: choose the {} build of {}."
 msgstr "{} 是 Windows 程序；{} 运行的是 {}：请选择 {} 构建版本（{}）。"
 
 msgid "{} is a copy of the game, annotated by {}: {} joined, the second of two different comments after “{}:”."
-msgstr ""
+msgstr "{} 是本局的副本，由 {} 评注：已并入 {}，两条不同的注释中，第二条放在“{}:”之后。"
 
 msgid "{} is a copy of the game: it has no note the game lacks."
-msgstr ""
+msgstr "{} 是本局的副本：它没有本局所缺少的注解。"
 
 msgid "{} is a folder: give the engine's program in it."
 msgstr "{} 是一个文件夹：请指定其中的引擎程序。"
@@ -27897,7 +27900,7 @@ msgid "{} is open in another program: it is only shown here, as it was when open
 msgstr "{} 已在另一个程序中打开：此处仅按打开时的状态显示。"
 
 msgid "{} is ordering the {} moves that fit before it…"
-msgstr ""
+msgstr "{} 正在为能放在它之前的 {} 步着法排序…"
 
 msgid "{} is outside the folder of {} there: not copied."
 msgstr "{} 不在 {} 上的文件夹内：未复制。"
@@ -27912,7 +27915,7 @@ msgid "{} is set to {}, its old default, as it played before."
 msgstr "{} 设为 {}，即其旧的默认值，与之前一样。"
 
 msgid "{} is the only move after which {} plays as far."
-msgstr ""
+msgstr "只有走 {} 之后，{} 才能走到同样远。"
 
 msgid "{} is the tournament's own PGN file: choose another one."
 msgstr "{} 是锦标赛自己的 PGN 文件：请另选一个。"
@@ -27934,6 +27937,9 @@ msgid "{} joined"
 msgid_plural "{} joined"
 msgstr[0] "已有 {} 人加入"
 
+msgid "{} joined to the game's moves"
+msgstr "在对局的着法中并入 {}"
+
 msgid "{} kept in “Broadcasts”"
 msgid_plural "{} kept in “Broadcasts”"
 msgstr[0] "{} 局保存在“直播”中"
@@ -27946,7 +27952,7 @@ msgid_plural "{} keys: the problem is cooked"
 msgstr[0] "{} 个钥着：此排局有多解"
 
 msgid "{} leaves the game at {}: a new variation there, its players at its end."
-msgstr ""
+msgstr "{} 在 {} 偏离对局：在那里成为一个新变化，末尾附上其棋手。"
 
 msgid "{} leaves the library, and the version's folder is deleted once no tournament that is not over plays it ({}). A second click does it."
 msgstr "{} 离开引擎库；一旦没有未结束的锦标赛使用它，该版本的文件夹就会被删除（{}）。需再点击一次。"
@@ -27979,7 +27985,7 @@ msgstr[0] "{} 条变化"
 
 msgid "{} line cut"
 msgid_plural "{} lines cut"
-msgstr[0] ""
+msgstr[0] "截断 {} 条变化"
 
 msgid "{} line ends on a move of fewer games"
 msgid_plural "{} lines end on a move of fewer games"
@@ -28015,7 +28021,7 @@ msgid_plural "{} lost positions held"
 msgstr[0] "{} 次守住败局"
 
 msgid "{} marked at {}"
-msgstr ""
+msgstr "{} 已标记在 {}"
 
 msgid "{} marked green"
 msgid_plural "{} marked green"
@@ -28080,7 +28086,7 @@ msgstr[0] "{} 个着法"
 
 msgid "{} move added"
 msgid_plural "{} moves added"
-msgstr[0] ""
+msgstr[0] "加入 {} 步着法"
 
 msgid "{} move added to the repertoire"
 msgid_plural "{} moves added to the repertoire"
@@ -28104,11 +28110,11 @@ msgstr[0] "开局库中有 {} 个着法"
 
 msgid "{} move inserted"
 msgid_plural "{} moves inserted"
-msgstr[0] ""
+msgstr[0] "插入 {} 步着法"
 
 msgid "{} move later"
 msgid_plural "{} moves later"
-msgstr[0] ""
+msgstr[0] "晚 {} 步"
 
 msgid "{} move leads past the depth the book was made to."
 msgid_plural "{} moves lead past the depth the book was made to."
@@ -28144,15 +28150,15 @@ msgstr[0] "{} 步守得住（共 {} 步）"
 
 msgid "{} move played"
 msgid_plural "{} moves played"
-msgstr[0] ""
+msgstr[0] "已走出 {} 步"
 
 msgid "{} move played · nothing waits now"
 msgid_plural "{} moves played · nothing waits now"
-msgstr[0] ""
+msgstr[0] "已走出 {} 步 · 现在没有待定着法"
 
 msgid "{} move removed"
 msgid_plural "{} moves removed"
-msgstr[0] ""
+msgstr[0] "移除 {} 步着法"
 
 msgid "{} move to a capture or a pawn move"
 msgid_plural "{} moves to a capture or a pawn move"
@@ -28168,7 +28174,7 @@ msgstr[0] "{} 步着法，均未确定"
 
 msgid "{} move, stops at {}"
 msgid_plural "{} moves, stops at {}"
-msgstr[0] ""
+msgstr[0] "{} 步，停在 {}"
 
 msgid "{} moves in {}, repeated"
 msgstr "{} 步 {}，重复"
@@ -28224,7 +28230,7 @@ msgstr[0] "{} 个新局面（按在您的数据库中出现的频率排序）"
 
 msgid "{} new variation"
 msgid_plural "{} new variations"
-msgstr[0] ""
+msgstr[0] "{} 个新变化"
 
 msgid "{} new version"
 msgid_plural "{} new versions"
@@ -28257,7 +28263,7 @@ msgstr[0] "{} 条注解"
 
 msgid "{} note joined"
 msgid_plural "{} notes joined"
-msgstr[0] ""
+msgstr[0] "并入 {} 条注解"
 
 msgid "{} of memory free of {}"
 msgstr "可用内存 {}，共 {}"
@@ -28267,7 +28273,7 @@ msgstr "占对局的 {}，{}"
 
 msgid "{} of them the game has already: left as they are."
 msgid_plural "{} of them the game has already: left as they are."
-msgstr[0] ""
+msgstr[0] "其中 {} 项对局中已有：保持原样。"
 
 msgid "{} of your latest games has no review."
 msgid_plural "{} of your latest games have no review."
@@ -28311,7 +28317,7 @@ msgid "{} of {} positions · {}"
 msgstr "{} / {} 个局面 · {}"
 
 msgid "{} of {} typed"
-msgstr ""
+msgstr "已录入 {} / {}"
 
 msgid "{} of {} · {} files of {}"
 msgstr "{} / {} · {} / {} 个文件"
@@ -28382,7 +28388,7 @@ msgstr[0] "其他 {} 条变化：{}"
 
 msgid "{} other move lets the sheet play less far"
 msgid_plural "{} other moves let the sheet play less far"
-msgstr[0] ""
+msgstr[0] "另有 {} 步着法能让记谱纸走得较近"
 
 msgid "{} page"
 msgid_plural "{} pages"
@@ -28497,7 +28503,7 @@ msgid_plural "{} play now"
 msgstr[0] "{} 位正在下棋"
 
 msgid "{} plays now: Enter replays the moves waiting."
-msgstr ""
+msgstr "{} 现在可以走出：Enter 重放待定着法。"
 
 msgid "{} plays on {} (Check measures the round trip)"
 msgstr "{} 在 {} 上运行（“检查”会测量往返时间）"
@@ -28621,7 +28627,7 @@ msgstr[0] "{} 个待复习局面"
 
 msgid "{} position too common for a reference, early in the opening."
 msgid_plural "{} positions too common for a reference, early in the opening."
-msgstr[0] ""
+msgstr[0] "开局早期有 {} 个局面太常见，不加参考。"
 
 msgid "{} position where it is your move"
 msgid_plural "{} positions where it is your move"
@@ -28641,7 +28647,7 @@ msgid "{} positions in the book · {} here"
 msgstr "开局库中有 {} 个局面 · 此处 {}"
 
 msgid "{} positions of the line read"
-msgstr ""
+msgstr "已读取该变化的 {} 个局面"
 
 msgid "{} positions read · {} kept"
 msgstr "已读取 {} 个局面 · 保留 {} 个"
@@ -28657,7 +28663,7 @@ msgstr "{} 个局面 · {} 个开局 · 从 {} 到 {}"
 
 msgid "{} puts {} first among the {} move that fits before it."
 msgid_plural "{} puts {} first among the {} moves that fit before it."
-msgstr[0] ""
+msgstr[0] "{} 把 {} 排在能放在它之前的 {} 步着法中的第一位。"
 
 msgid "{} puzzle in {}"
 msgid_plural "{} puzzles in {}"
@@ -28729,7 +28735,7 @@ msgstr[0] "{} 个红色"
 
 msgid "{} reference"
 msgid_plural "{} references"
-msgstr[0] ""
+msgstr[0] "{} 条参考"
 
 msgid "{} reference Elo set from the rating list."
 msgid_plural "{} reference Elo set from the rating list."
@@ -28893,7 +28899,7 @@ msgid "{} started again: its games are played again."
 msgstr "{} 已重新启动：它的对局重新开始。"
 
 msgid "{} starts from another position: it is not merged."
-msgstr ""
+msgstr "{} 从另一个局面开始：不予合并。"
 
 msgid "{} stays as an engine of its own in the library, for a match against the new version: never deleted."
 msgstr "{} 作为独立引擎保留在引擎库中，用于与新版本对战：绝不删除。"
@@ -28925,7 +28931,7 @@ msgstr[0] "更新了 {} 个研究"
 
 msgid "{} sub-variation"
 msgid_plural "{} sub-variations"
-msgstr[0] ""
+msgstr[0] "{} 个子变化"
 
 msgid "{} symbol"
 msgid_plural "{} symbols"
@@ -28939,10 +28945,10 @@ msgid "{} taken out of “{}”"
 msgstr "{} 已从“{}”中移除"
 
 msgid "{} taken: {} · Ctrl+Z takes it back"
-msgstr ""
+msgstr "已采用 {}：{} · Ctrl+Z 撤回"
 
 msgid "{} taken: {} · {} · Ctrl+Z takes it back"
-msgstr ""
+msgstr "已采用 {}：{} · {} · Ctrl+Z 撤回"
 
 msgid "{} takes these settings, for every tournament and template that uses it."
 msgstr "{} 采用这些设置，所有使用它的比赛和模板都会随之改变。"
@@ -28963,7 +28969,7 @@ msgid_plural "{} that two library engines may be"
 msgstr[0] "{} 个有歧义"
 
 msgid "{} the next difference, {} the one before: where the games part, where one goes on alone, a move where one has notes the other lacks."
-msgstr ""
+msgstr "{} 转到下一处差异，{} 转到上一处：两局分开之处、一局单独继续之处、一局有而另一局没有注解的着法。"
 
 msgid "{} then {}"
 msgstr "{}，然后 {}"
@@ -29049,11 +29055,11 @@ msgstr[0] "{} 个变化颜色"
 
 msgid "{} variation inside"
 msgid_plural "{} variations inside"
-msgstr[0] ""
+msgstr[0] "内含 {} 个变化"
 
 msgid "{} variation of its own is added at its branch point."
 msgid_plural "{} variations of its own are added at their branch points."
-msgstr[0] ""
+msgstr[0] "它自己的 {} 个变化加在各自的分支点上。"
 
 msgid "{} variation of the book is not played (in {} of its games): only the main line of each game is."
 msgid_plural "{} variations of the book are not played (in {} of its games): only the main line of each game is."
@@ -29071,14 +29077,17 @@ msgstr "{} 对 {}"
 
 msgid "{} waits"
 msgid_plural "{} wait"
-msgstr[0] ""
+msgstr[0] "{} 步待定"
 
 msgid "{} waits for your turn · Esc takes it back"
 msgstr "{} 等待轮到您时走出 · Esc 撤回"
 
+msgid "{} waits, with no move after it"
+msgstr "{} 待定，其后没有着法"
+
 msgid "{} waits, with {} move after it"
 msgid_plural "{} waits, with {} moves after it"
-msgstr[0] ""
+msgstr[0] "{} 待定，其后还有 {} 步着法"
 
 msgid "{} was copied to {}, but it does not run there: {}"
 msgstr "{} 已复制到 {}，但在那里无法运行：{}"
@@ -29212,7 +29221,7 @@ msgid "{} · Black to play"
 msgstr "{} · 黑方走棋"
 
 msgid "{} · Ctrl+Enter"
-msgstr ""
+msgstr "{} · Ctrl+Enter"
 
 msgid "{} · Ctrl+{}"
 msgstr "{} · Ctrl+{}"
@@ -29233,7 +29242,7 @@ msgid "{} · White {} %"
 msgstr "{} · 白方 {} %"
 
 msgid "{} · a click or Escape: back to the moves"
-msgstr ""
+msgstr "{} · 单击或按 Esc：返回着法"
 
 msgid "{} · active · {}"
 msgstr "{} · 当前 · {}"
@@ -29284,7 +29293,7 @@ msgid "{} · live"
 msgstr "{} · 直播中"
 
 msgid "{} · marked at {}"
-msgstr ""
+msgstr "{} · 标记在 {}"
 
 msgid "{} · missed"
 msgstr "{} · 答错"
@@ -29320,10 +29329,10 @@ msgid "{} · round {} of {}"
 msgstr "{} · 第 {} / {} 轮"
 
 msgid "{} · round {}, board {}"
-msgstr ""
+msgstr "{} · 第 {} 轮，第 {} 台"
 
 msgid "{} · round {}, board {} · {} – {}"
-msgstr ""
+msgstr "{} · 第 {} 轮，第 {} 台 · {} – {}"
 
 msgid "{} · skipped"
 msgstr "{} · 已跳过"
@@ -29585,7 +29594,7 @@ msgid "{}, then {}"
 msgstr "{}，然后是 {}"
 
 msgid "{}, then {}."
-msgstr ""
+msgstr "{}，然后 {}。"
 
 msgid "{}, twice"
 msgstr "{}，两次"
@@ -29625,7 +29634,7 @@ msgid "{}:"
 msgstr "{}："
 
 msgid "{}: Ctrl+Z takes them back while none has moves. Ctrl+K “Type the next game of {}” opens the first on the Board."
-msgstr ""
+msgstr "{}：只要这些对局都还没有着法，Ctrl+Z 就可以撤回它们。Ctrl+K 中的“录入 {} 的下一局对局”会在棋盘上打开第一局。"
 
 msgid "{}: Lichess's Board API does not play it in a tournament"
 msgstr "{}：Lichess 的 Board API 不能在锦标赛中下"
@@ -29707,7 +29716,7 @@ msgid "{}: its lines, threads and hash; make it first, remove it"
 msgstr "{}：其变化数、线程和哈希；设为第一个、移除"
 
 msgid "{}: its time after it (1:12, or +3:40 the time spent), or another move in its place, the rest replayed · Enter · Esc"
-msgstr ""
+msgstr "{}：在其后输入时间（1:12，或 +3:40 表示用时），或输入另一步着法取代它，其余着法重放 · Enter · Esc"
 
 msgid "{}: kept, judged when the tables answer."
 msgstr "{}：已保留，残局库作答后再评判。"
@@ -29773,10 +29782,10 @@ msgid "{}: permission denied while {}: the user {} may not write there."
 msgstr "{}：权限被拒绝（步骤：{}）：用户 {} 无权在那里写入。"
 
 msgid "{}: play and pause · {} {}: ten seconds · a click on a marked move goes to its moment"
-msgstr ""
+msgstr "{}：播放和暂停 · {} {}：后退、前进十秒 · 单击已标记的着法即转到其时刻"
 
 msgid "{}: play and pause · {} {}: ten seconds · a click on a move goes to its moment · {} {}: the chapters"
-msgstr ""
+msgstr "{}：播放和暂停 · {} {}：后退、前进十秒 · 单击着法即转到其时刻 · {} {}：切换章节"
 
 msgid "{}: program not found ({})"
 msgstr "{}：找不到程序（{}）"
@@ -29824,10 +29833,10 @@ msgid "{}: the host key's signature is not valid"
 msgstr "{}：主机密钥的签名无效"
 
 msgid "{}: the last game known here"
-msgstr ""
+msgstr "{}：此处已知的最后一局"
 
 msgid "{}: the next difference"
-msgstr ""
+msgstr "{}：下一处差异"
 
 msgid "{}: the search is paused. Check the engine on the Engines page, then Resume; or delete this search and start one with another engine."
 msgstr "{}：搜索已暂停。请在“引擎”页面检查该引擎，然后点“继续”；或删除此搜索，用另一个引擎重新开始。"
@@ -29839,13 +29848,13 @@ msgid "{}: the server refused while {} (SFTP error {})."
 msgstr "{}：服务器拒绝（步骤：{}）（SFTP 错误 {}）。"
 
 msgid "{}: the variation you are in · a click on ▸ ▾"
-msgstr ""
+msgstr "{}：您所在的变化 · 或单击 ▸ ▾"
 
 msgid "{}: the whole folder copied beside the program, for an engine that needs files beside it (its networks, a book): in its copy there, the engine finds them as here. Files there already the same are not sent again."
 msgstr "{}：整个文件夹复制到程序旁，适用于需要旁边文件（其网络、开局库）的引擎：在那里的副本中，引擎能像在本机一样找到它们。那里已有且相同的文件不会重新发送。"
 
 msgid "{}: this comment in {}"
-msgstr ""
+msgstr "{}：此注释的{}版本"
 
 msgid "{}: trying to start it again."
 msgstr "{}：再次尝试启动。"
@@ -30010,7 +30019,7 @@ msgid "{}\nA new build, or another program: its results may not be those of the 
 msgstr "{}\n新版本或另一个程序：其成绩可能与参加“{}”的引擎不同。"
 
 msgid "{}\nLicense: {} · from GitHub (wooorm/dictionaries), checked"
-msgstr ""
+msgstr "{}\n许可证：{} · 来自 GitHub（wooorm/dictionaries），经过校验"
 
 msgid "{}\n{}\n{}"
 msgstr "{}\n{}\n{}"
@@ -30025,7 +30034,7 @@ msgid "{}…"
 msgstr "{}…"
 
 msgid "{}… ends at {}"
-msgstr ""
+msgstr "{}…，止于 {}"
 
 msgid "± {:.0f} (95 %)"
 msgstr "± {:.0f}（95%）"
@@ -30199,7 +30208,7 @@ msgid "· the token lasts until {}"
 msgstr "· 令牌有效期至 {}"
 
 msgid "· the variations go whole: nothing to cut"
-msgstr ""
+msgstr "· 变化完整保留：没有需要截断的内容"
 
 msgid "· to confirm: {} player of that name on the list"
 msgid_plural "· to confirm: {} players of that name on the list"
@@ -30299,7 +30308,7 @@ msgid "“Always” can be changed on the Lichess page, under Online for the ana
 msgstr "“始终”可在 Lichess 页面的“分析中的在线服务”中更改，那里也说明了会发送哪些内容。"
 
 msgid "“Martin, Paul 1920”: a name, then its Elo when it has one. A number in front of a line is passed over. Tab completes the name from those of the database."
-msgstr ""
+msgstr "“Martin, Paul 1920”：先写姓名，有 Elo 时再写 Elo。行首的编号会被忽略。Tab 根据数据库中的名称补全姓名。"
 
 msgid "“Not now” was chosen for Lichess's tables."
 msgstr "Lichess 残局库已选择“暂不”。"
@@ -30360,10 +30369,10 @@ msgid "“{}” cannot be read ({}): the engine plays from the first move."
 msgstr "无法读取“{}”（{}）：引擎从第一步起自己下。"
 
 msgid "“{}” cannot be read as a video ({})."
-msgstr ""
+msgstr "无法将“{}”作为视频读取（{}）。"
 
 msgid "“{}” cannot be read as a video ({}). RookStudio reads MP4, MOV, MKV, WebM and Ogg files."
-msgstr ""
+msgstr "无法将“{}”作为视频读取（{}）。RookStudio 可读取 MP4、MOV、MKV、WebM 和 Ogg 文件。"
 
 msgid "“{}” cannot be read now: the changes stay."
 msgstr "暂时无法读取“{}”：修改仍保留。"
@@ -30372,7 +30381,7 @@ msgid "“{}” cannot be read now: {}"
 msgstr "现在无法读取“{}”：{}"
 
 msgid "“{}” cannot be read."
-msgstr ""
+msgstr "无法读取“{}”。"
 
 msgid "“{}” cannot be read: the game stays changed here."
 msgstr "无法读取“{}”：对局在这里保持已修改状态。"
@@ -30381,10 +30390,10 @@ msgid "“{}” cannot be written"
 msgstr "无法写入“{}”"
 
 msgid "“{}” cannot be written ({})."
-msgstr ""
+msgstr "无法写入“{}”（{}）。"
 
 msgid "“{}” cannot be written."
-msgstr ""
+msgstr "无法写入“{}”。"
 
 msgid "“{}” cannot be written: it is read-only, or full."
 msgstr "无法写入“{}”：它是只读的，或已满。"
@@ -30414,10 +30423,10 @@ msgid "“{}” could not be taken away: its file stays ({})."
 msgstr "无法移除“{}”：其文件保留（{}）。"
 
 msgid "“{}” could not be written whole."
-msgstr ""
+msgstr "“{}”未能完整写入。"
 
 msgid "“{}” could not be written whole: the disk may be full."
-msgstr ""
+msgstr "“{}”未能完整写入：磁盘可能已满。"
 
 msgid "“{}” could not take the chapters: {}."
 msgstr "“{}”无法存入这些章：{}。"
@@ -30441,7 +30450,7 @@ msgid "“{}” has these moves already."
 msgstr "“{}”中已有这些着法。"
 
 msgid "“{}” holds neither pictures nor sound that RookStudio can find."
-msgstr ""
+msgstr "RookStudio 在“{}”中既找不到画面，也找不到声音。"
 
 msgid "“{}” is a theory study already."
 msgstr "“{}”已经是理论研究。"
@@ -30465,7 +30474,7 @@ msgid "“{}” is deleted."
 msgstr "“{}”已删除。"
 
 msgid "“{}” is in the game's media folder again"
-msgstr ""
+msgstr "“{}”已重新放回对局的媒体文件夹"
 
 msgid "“{}” is in the system's trash: bring it back from there, then list it again with Add a database…."
 msgstr "“{}”已在系统回收站中：请从那里恢复，然后用“添加数据库…”重新列出。"
@@ -30480,10 +30489,10 @@ msgid "“{}” is made, active, its coverage measured below · Ctrl+Z takes it 
 msgstr "已创建“{}”并设为当前开局体系，其覆盖率显示在下方 · Ctrl+Z 可将其移除"
 
 msgid "“{}” is no move as written"
-msgstr ""
+msgstr "按其写法，“{}”不是一步着法"
 
 msgid "“{}” is not a JPEG or PNG picture."
-msgstr ""
+msgstr "“{}”不是 JPEG 或 PNG 图片。"
 
 msgid "“{}” is not a date: YYYY.MM.DD, with ?? for what is not known (2024.??.??)"
 msgstr "“{}”不是日期：格式为 YYYY.MM.DD，未知部分用 ?? 表示（2024.??.??）"
@@ -30492,13 +30501,13 @@ msgid "“{}” is not a processor number or a range (0-7): the engines use ever
 msgstr "“{}”不是处理器编号，也不是范围（0-7）：引擎会使用所有核心。"
 
 msgid "“{}” is not a time"
-msgstr ""
+msgstr "“{}”不是时间"
 
 msgid "“{}” is not a time: 1:12, 1:12:30, or +3:40 for the time spent"
-msgstr ""
+msgstr "“{}”不是时间：应写成 1:12、1:12:30，或用 +3:40 表示用时"
 
 msgid "“{}” is not in the game's media folder · a click finds it"
-msgstr ""
+msgstr "“{}”不在对局的媒体文件夹中 · 单击即可查找"
 
 msgid "“{}” is now under “{}”."
 msgstr "“{}”现在位于“{}”下。"
@@ -30522,7 +30531,7 @@ msgid "“{}” is written by another program"
 msgstr "“{}”正被另一个程序写入"
 
 msgid "“{}” is written by another program: no game made in it."
-msgstr ""
+msgstr "另一个程序正在写入“{}”：没有在其中生成对局。"
 
 msgid "“{}” is written by another program: nothing changed in it."
 msgstr "另一个程序正在写入“{}”：其中未作任何更改。"
@@ -30613,7 +30622,7 @@ msgid "↑ ↓ and Enter · large ones go in the background"
 msgstr "↑ ↓ 和 Enter · 大量对局在后台处理"
 
 msgid "↑ ↓ and Enter: a language · a code and Enter: another · Esc: back to the comment"
-msgstr ""
+msgstr "↑ ↓ 和 Enter：选择语言 · 输入代码后按 Enter：其他语言 · Esc：返回注释"
 
 msgid "↑ ↓ choose a move · Enter plays it · * marks it in the repertoire · Alt+3 this tab"
 msgstr "↑ ↓ 选择着法 · Enter 走出 · * 在开局体系中标记 · Alt+3 切换到此标签页"
@@ -30640,7 +30649,7 @@ msgid "−{} under your rating"
 msgstr "低于您的等级分 {}"
 
 msgid "▶ {} · a click goes there"
-msgstr ""
+msgstr "▶ {} · 单击即可转到那里"
 
 msgid "● Connecting again… ({})"
 msgstr "● 正在重新连接…（{}）"

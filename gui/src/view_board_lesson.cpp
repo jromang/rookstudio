@@ -547,7 +547,7 @@ void App::drawLessonCard() {
             ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", c.text.c_str());
             // The place in full in the text above; the button short enough for a narrow column.
             enter = ImGui::Button(fmt::format("{} · {}", TR("Open the Microphone setting"), TR("Enter")).c_str());
-            const auto close = fmt::format("{} · Esc", TR("Close"));
+            const auto close = fmt::format("{} · {}", TR("Close"), TR("Esc"));
             ui::sameLineOrWrap(close.c_str());  // beside it when the column has the room
             escape = ImGui::Button(close.c_str());
             break;
@@ -573,7 +573,7 @@ void App::drawLessonCard() {
             ImGui::SameLine();
             other = ImGui::Button(TR("Remove it"));
             ImGui::SameLine();
-            escape = ImGui::Button(fmt::format("{} · Esc", TR("Later")).c_str());
+            escape = ImGui::Button(fmt::format("{} · {}", TR("Later"), TR("Esc")).c_str());
             ImGui::SetItemTooltip("%s", TR("Asked again the next time this game comes on the Board"));
             break;
         }
@@ -592,7 +592,7 @@ void App::drawLessonCard() {
             ImGui::TextDisabled("%s", TR("The moves it added stay in the game; a video attached stays too."));
             enter = ImGui::Button(fmt::format("{} · {}", TR("Remove"), TR("Enter")).c_str());
             ImGui::SameLine();
-            escape = ImGui::Button(fmt::format("{} · Esc", TR("Cancel")).c_str());
+            escape = ImGui::Button(fmt::format("{} · {}", TR("Cancel"), TR("Esc")).c_str());
             break;
         }
     }

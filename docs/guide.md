@@ -2226,8 +2226,8 @@ comments later.
   tab says), when rated above the game's players (any game when the game has no ratings), has its next moves written as
   a variation, six plies by default, ending with its players, year and result: *(6.Be2 cxd4 7.cxd4 Nh6 8.b3 Nf5 Sorel –
   Vidal, 2019, ½-½)*. The moves are counted in every source, Lichess's masters too. One a move at most. At the novelty,
-  the newest game that had reached the position, whatever its strength, *the last game known here*. A variation the game
-  already starts with the same move is left as it is.
+  the newest game that had reached the position, whatever its strength, *the last game known here*. A variation that
+  the game already has, starting with the same move, is left as it is.
 - **The games followed, as comments.** Shorter to read: where the strongest game that had followed the line so far stops
   following it, its name after the last move they shared, *so far: Kovacs – Ibarra, 2022, 1-0*; then the next strongest
   that still follows, up to the novelty.
@@ -2877,12 +2877,12 @@ typed on the card (Enter in the field starts the copy) and not kept; a wrong one
 again, before anything is copied.
 
 The copy keeps the moves and their variations, the comments before and after the moves (a text in several languages
-keeps each in its own, see [A comment in several languages](#a-comment-in-several-languages)), the symbols, the
-coloured squares and arrows, the clocks and the time spent, the
-engines' evaluations, the medals (a *Medals* tag), the critical positions and the time controls. Training questions,
-pictures, sounds and videos, web links, games quoted, pawn structures and piece paths, variation colours and the
-texts (articles) stay out: the report at the end counts them by kind. Imported again (new games added in ChessBase
-since), only the new games come in. Players' names are written as the database writes them, "Last, First".
+keeps each in its own, see [A comment in several languages](#a-comment-in-several-languages)), the symbols, the coloured
+squares and arrows, the clocks and the time spent, the engines' evaluations, the medals (a *Medals* tag), the critical
+positions and the time controls. Training questions, pictures, sounds and videos, web links, games quoted, pawn
+structures and piece paths, variation colours and the texts (articles) stay out: the report at the end counts them by
+kind. Imported again (new games added to the database since), only the new games come in. Players' names are written as
+the database writes them, "Last, First".
 
 ### Scid databases
 

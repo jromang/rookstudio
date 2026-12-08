@@ -113,6 +113,7 @@ struct EarlierFindings {
     bool reached           = false;      // an earlier game reached the game's first position
     std::size_t book_plies = 0;          // the main line's first plies are theory
     uint64_t book_games    = 0;          // the earlier games that played the last of them
+    uint64_t theory_games  = 0;          // the options' book_games: what theory took here
     std::optional<std::size_t> novelty;  // the ply of the first move no earlier game had played
     bool to_end         = false;         // earlier games reached the game's last position
     uint64_t at_end     = 0;             // how many

@@ -308,7 +308,7 @@ cartella `logos` del profilo, quindi l'originale può essere spostato o cancella
 gioca. Finché i loghi sono disattivati, la scheda lo dice, con *Mostra i loghi*.
 
 ### Visualizzazione della scacchiera e inserimento delle mosse
-<!-- en: the-boards-display-and-input c34d5a8a -->
+<!-- en: the-boards-display-and-input 7607688d -->
 
 In una vista per lo studio, *Aspetto* ha le scelte proprie dello spazio Scacchi per le sue scacchiere (la Scacchiera
 per lo studio, le partite giocate lì, la presentazione di una lista); le scacchiere dello spazio Motori mantengono le
@@ -330,12 +330,16 @@ coordinate nelle case, e il loro modo di inserire le mosse:
   dell'interfaccia, e la pagina lo dice) o *A larghezza fissa*; al 90, 100, 115 o 130 % della dimensione
   dell'interfaccia; e i suoi pezzi come *Figurine* del set, *Le lettere dell'interfaccia* o le lettere di un'altra
   lingua (inglese K Q R B N, tedesco K D T L S, francese R D T F C…), per leggere un libro scritto in quella lingua.
-  Il PGN mantiene le lettere inglesi.
+  Il PGN mantiene le lettere inglesi. *Diagrammi*: le piccole scacchiere nella notazione, dopo *Quelli segnati*, dopo
+  questi e i momenti chiave del resoconto, o *Nessuno* (si veda [Gli strumenti
+  dell'annotatore](#gli-strumenti-dellannotatore)).
+- **Ortografia**: i dizionari delle lingue dei commenti, ciascuno con la sua dimensione e la sua licenza, scaricati o
+  rimossi qui (si veda [Gli strumenti dell'annotatore](#gli-strumenti-dellannotatore)).
 
 Ogni scelta si vede subito sulla piccola scacchiera accanto alle scelte e sulla pagina Scacchiera.
 
 ### Suoni nelle sue partite
-<!-- en: sounds-in-your-games 1d26c43c -->
+<!-- en: sounds-in-your-games f2122b48 -->
 
 In una vista per lo studio, *Aspetto* > *Suoni* sostituisce la riga dei suoni delle mosse con una tabella. *Suoni
 nelle sue partite* li attiva (disattivati all'inizio), con il loro *Volume*; poi ogni suono si spunta dove lo si
@@ -350,7 +354,9 @@ sente:
 Una mossa fa sentire il più forte dei suoi suoni spuntati: la fine, uno scacco, una cattura, una mossa. *Un suono
 quando l'analisi cambia di colpo* emette due note ascendenti quando l'analisi della Scacchiera per lo studio si sposta
 di un pedone o più, o trova un matto, perché lei alzi lo sguardo in tempo; mai durante una partita. I suoni sono
-generati dal programma; senza un dispositivo audio il log dice perché e il programma resta in silenzio.
+generati dal programma; senza un dispositivo audio il log dice perché e il programma resta in silenzio. Anche il
+microfono che una lezione ascolta si sceglie lì, nella riga *Microfono* sotto la tabella: si veda [Una lezione
+registrata sulla scacchiera](#una-lezione-registrata-sulla-scacchiera).
 
 ### La scacchiera 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -386,7 +392,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts e47f50f2 -->
+<!-- en: keyboard-shortcuts 24264afa -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -418,26 +424,46 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | La Scacchiera per lo studio | Va a una mossa dal suo numero |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | La Scacchiera per lo studio | Cerca una mossa o una parola dei commenti; <kbd>Invio</kbd>, <kbd>Maiusc</kbd>+<kbd>Invio</kbd>: la successiva, la precedente |
 | <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | La Scacchiera per lo studio | Il simbolo della posizione dopo la mossa: `=`, `+=`, `+/-`, `+-` e quelli del Nero, `~` poco chiara |
-| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un commento che si sta scrivendo | Un link: una partita da citare, o una pagina web |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un commento che si sta scrivendo | Un link: una partita da citare, una pagina web o un'immagine; <kbd>←</kbd> <kbd>→</kbd> dall'uno all'altro |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | Un commento che si sta scrivendo | La lingua successiva del commento; sull'ultima: l'inglese, altrimenti l'elenco delle lingue |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd>, <kbd>Esc</kbd> | L'elenco delle lingue di un commento | Sceglie una lingua; la aggiunge (o il codice digitato); torna al commento |
 | <kbd>Esc</kbd> | La pagina Scacchiera | Riporta la partita dopo che è stata mostrata una linea; posa il pezzo preso; una partita seguita da un mosaico: torna al mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista per lo studio | Apre un file PGN nella pagina Scacchiera; lì una nuova partita |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>Tab</kbd> | Una vista per lo studio | Le partite recenti; rilasciando Ctrl si apre quella scelta |
 | <kbd>Invio</kbd> | La pagina Home | Riprende la partita sulla scacchiera |
 | Una lettera di una mossa | La Scacchiera per lo studio | Digita la mossa: vengono proposte le mosse legali che iniziano così, nelle lettere della lingua dell'interfaccia o in quelle inglesi; <kbd>↑</kbd> <kbd>↓</kbd> scelgono, Invio la gioca |
+| Una cifra | La Scacchiera per lo studio | Il campo della mossa, per un tempo dell'orologio dopo la mossa (`1:12`, `+3:40`) o il risultato (`1-0`, `0-1`, `1/2`) |
+| <kbd>Tab</kbd> | Il campo della mossa, *Mossa non legale qui* | Tiene la mossa così com'è scritta, alla fine di una linea: resta in attesa in arancione per essere riparata |
+| <kbd>Invio</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Il pannello di riparazione delle mosse in attesa | Usa la mossa scelta; ne sceglie una; le lascia in attesa; annulla la riparazione |
 | <kbd>Invio</kbd>, <kbd>Maiusc</kbd>+<kbd>Invio</kbd> | La Scacchiera per lo studio | Un commento dopo la mossa, prima di essa |
 | <kbd>!</kbd> <kbd>?</kbd> | La Scacchiera per lo studio | Il simbolo della mossa; due segni di fila: `!!`, `??`, `!?`, `?!` |
 | <kbd>Canc</kbd> | La Scacchiera per lo studio | Elimina le mosse da quella mostrata |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> | La Scacchiera per lo studio | Fa salire la variante, fino alla linea principale |
+| <kbd>Alt</kbd>+<kbd>V</kbd>, <kbd>Alt</kbd>+<kbd>Maiusc</kbd>+<kbd>V</kbd> | La Scacchiera per lo studio | Comprime o espande la variante in cui si trova; comprime tutte le varianti tranne la linea in cui si trova |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd> | La Scacchiera per lo studio | Segna un diagramma dopo la mossa mostrata; di nuovo: lo toglie |
+| <kbd>Alt</kbd>+<kbd>0</kbd> | La Scacchiera per lo studio | Una mossa nulla: il lato al tratto passa |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> | La Scacchiera per lo studio | Annulla, ripristina |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>S</kbd> | La Scacchiera per lo studio | Salva la partita; ne salva una copia altrove |
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | La Scacchiera per lo studio | La partita precedente, la successiva della lista da cui viene |
+| <kbd>Ctrl</kbd>+<kbd>Invio</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | La partita di un evento sulla Scacchiera per lo studio | La salva e apre la successiva da digitare; la partita precedente, la successiva, in ordine di turno e scacchiera |
 | <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> | La Scacchiera per lo studio | Il diagramma della posizione negli appunti, come immagine |
 | <kbd>Alt</kbd>+<kbd>H</kbd> | La Scacchiera per lo studio | Espande le intestazioni della partita (un suggerimento durante una partita contro un motore) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | La Scacchiera per lo studio | Le schede Notazione, Analisi, Albero, Riferimenti, Domande e Finali |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | La Scacchiera per lo studio | L'assistente commenta la mossa |
+| <kbd>Alt</kbd>+<kbd>C</kbd> | Durante la registrazione di una lezione | Un nuovo capitolo; <kbd>Invio</kbd> ne conferma il titolo, <kbd>Esc</kbd> il suo nome predefinito |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, poi <kbd>1</kbd> … <kbd>8</kbd> | La Scacchiera per lo studio | La barra delle sovrapposizioni; ogni sovrapposizione attivata o disattivata |
 | <kbd>Alt</kbd>+<kbd>L</kbd> | La Scacchiera per lo studio | Partite simili a questa, al posto delle schede; di nuovo, o Esc: le schede |
-| <kbd>Spazio</kbd> | La Scacchiera per lo studio | Riproduce la partita in automatico; di nuovo: la ferma |
+| <kbd>Spazio</kbd> | La Scacchiera per lo studio | Riproduce la partita in automatico; di nuovo: la ferma (un video o una lezione accanto alla partita: lo avvia o lo mette in pausa) |
+| <kbd>Spazio</kbd>, <kbd>Maiusc</kbd>+<kbd>←</kbd>, <kbd>Maiusc</kbd>+<kbd>→</kbd> | Un video o una lezione accanto alla partita | Avvia o mette in pausa; dieci secondi indietro, avanti |
+| <kbd>→</kbd> | Un video sincronizzato con le mosse | Va alla mossa successiva e la segna al tempo del video |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il riquadro di un video da allegare | Lo allega; annulla, o ferma la copia |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | La Scacchiera per lo studio | Registra una lezione, o continua quella della partita; di nuovo: ferma |
+| <kbd>Alt</kbd>+<kbd>←</kbd>, <kbd>Alt</kbd>+<kbd>→</kbd> | Una lezione riprodotta | Il capitolo precedente, il successivo |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il riquadro di una lezione | Apre le impostazioni audio, tiene la registrazione interrotta, rimuove la lezione; chiude, più tardi, annulla |
+| <kbd>Esc</kbd> | L'immagine di un commento ingrandita | Torna alle mosse |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il foglio *Fondi una partita…* | Sceglie una partita; la fonde; torna alle mosse (durante la fusione delle partite: annulla) |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>F3</kbd>, <kbd>Maiusc</kbd>+<kbd>F3</kbd>, <kbd>Esc</kbd> | Due partite confrontate | Percorre la colonna scelta; la differenza successiva, la precedente; di nuovo A, poi la fine del confronto |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il foglio *Annota con le partite precedenti…* | Scrive tutto; torna alle mosse (durante la lettura delle partite: annulla) |
 | <kbd>Spazio</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | La presentazione di una lista | Pausa, la partita successiva, fine della presentazione |
 | <kbd>Alt</kbd>+<kbd>Invio</kbd> | La tavolozza dei comandi | Un tasto tutto suo per il comando scelto |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | La Scacchiera per lo studio | Perché no? La mossa provata contro quella della partita, o la mossa della partita contro la migliore del resoconto |
@@ -479,6 +505,7 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd> | Una lista di partite | Scorre la lista, apre la partita |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | La pagina Database | Il pannello di ricerca |
 | <kbd>Esc</kbd> | La pagina Database | Chiude il pannello di ricerca, poi la lista |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> | Il foglio delle partite di un evento | Crea le partite (<kbd>Ctrl</kbd>+<kbd>Z</kbd> le ritira finché nessuna ha mosse); lascia il foglio; completa il nome di un giocatore |
 | <kbd>Ctrl</kbd>+<kbd>Pag↓</kbd>, <kbd>Ctrl</kbd>+<kbd>Pag↑</kbd> | Il dossier di un giocatore | La scheda successiva, la precedente |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Il dossier di un giocatore | Sceglie tra gli omonimi, conserva la scelta; la annulla |
 | <kbd>Esc</kbd> | Il dossier di un giocatore | Torna alla pagina da cui è stato aperto |
@@ -517,16 +544,18 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | La modalità headless | Ferma dopo le partite in corso |
 
 ### I suoi tasti, e le impostazioni ai valori predefiniti
-<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+<!-- en: your-keys-and-settings-back-to-their-defaults 9478624c -->
 
 In una vista per lo studio, **Impostazioni** > *Tasti* elenca i comandi il cui tasto si può cambiare, secondo dove
-agiscono (*Ovunque*, *La Scacchiera*, *La lista delle partite*), con una ricerca per nome o per tasto. *Cambia* e poi un
-tasto lo assegna al comando; Esc lo lascia com'era. Un tasto del sistema (copia, incolla, taglia, seleziona tutto,
-annulla, ripristina, Esc, Invio, Tab, le frecce) viene rifiutato, e così una lettera o una cifra da sola per la
-Scacchiera, dove inizia una mossa digitata: tenga premuto Alt o Ctrl insieme, o scelga un tasto funzione. Quando il
-tasto è già di un altro comando, nello stesso luogo od ovunque, la pagina dice di quale prima che qualcosa cambi:
-*Toglilo all'altro*, o *Annulla*. *Originale* restituisce a un comando il suo tasto d'origine, *Nessun tasto* glielo
-toglie. La tabella qui sopra è quella dei tasti d'origine.
+agiscono (*Ovunque*, *La Scacchiera*, *La lista delle partite*, *Durante la registrazione di una lezione*), con una
+ricerca per nome o per tasto. I tasti di *Durante la registrazione di una lezione* prendono il posto di quelli della
+Scacchiera mentre si registra una lezione: lì Alt+C inizia un nuovo capitolo, e altrimenti sulla Scacchiera commenta la
+mossa. *Cambia* e poi un tasto lo assegna al comando; Esc lo lascia com'era. Un tasto del sistema (copia, incolla,
+taglia, seleziona tutto, annulla, ripristina, Esc, Invio, Tab, le frecce) viene rifiutato, e così una lettera o una
+cifra da sola per la Scacchiera, dove inizia una mossa digitata: tenga premuto Alt o Ctrl insieme, o scelga un tasto
+funzione. Quando il tasto è già di un altro comando, nello stesso luogo od ovunque, la pagina dice di quale prima che
+qualcosa cambi: *Toglilo all'altro*, o *Annulla*. *Originale* restituisce a un comando il suo tasto d'origine, *Nessun
+tasto* glielo toglie. La tabella qui sopra è quella dei tasti d'origine.
 
 Anche a qualsiasi comando di Ctrl+K si può dare un tasto: *Un tasto per un comando di Ctrl+K…* lo trova da poche
 lettere, oppure Alt+Invio in Ctrl+K sul comando scelto; Ctrl+K mostra poi il suo tasto. Un tasto del genere, su una
@@ -1308,7 +1337,7 @@ scacchiera, il giudizio della mossa è un distintivo sulla sua casa, e la rispos
 freccia tratteggiata.
 
 ### Varianti
-<!-- en: variations f4e65c3b -->
+<!-- en: variations 9c7bf428 -->
 
 Una mossa giocata sulla scacchiera dove la partita è andata diversamente apre una variante: la partita resta com'era,
 con le sue analisi e il suo grafico. Le mosse mostrano le varianti tra parentesi dopo la mossa che sostituiscono,
@@ -1317,7 +1346,10 @@ variante. Un clic destro su una mossa di una variante la promuove (diventa la li
 essa diventano la variante), la elimina con quelle che partono da essa, o la copia. *Copia PGN* scrive le varianti, e
 quelle di un file PGN aperto vengono lette, annidate a qualsiasi profondità, con i loro commenti e simboli (una mossa
 che non si può giocare termina solo la sua variante). Il grafico, le analisi e i giudizi sono quelli della partita; su
-una variante, il grafico segna dove essa lascia la partita.
+una variante, il grafico segna dove essa lascia la partita. Sulla Scacchiera per lo studio ogni variante inizia su una
+riga propria, nel colore della sua profondità, e si comprime (si veda [Gli strumenti
+dell'annotatore](#gli-strumenti-dellannotatore)). Altre partite possono diventare varianti di questa, o essere lette
+accanto a essa: si veda [Fondere e confrontare partite](#fondere-e-confrontare-partite).
 
 ### Le mosse, la tabella e il resoconto
 <!-- en: the-moves-the-table-and-the-review 7880f8d8 -->
@@ -1553,12 +1585,13 @@ le altre con le schede. Una finestra troppo stretta per due pannelli accanto all
 volta, e lo dice, finché non è più larga. Nessun pannello si stacca mai per fluttuare a parte.
 
 ### Notazione
-<!-- en: notation f6d73b96 -->
+<!-- en: notation 18ec258b -->
 
 La notazione si scrive direttamente, senza finestre di dialogo:
 
 - **Commenti**: Invio scrive un commento dopo la mossa mostrata, Maiusc+Invio uno prima di essa; Invio lo conferma, Esc
-  lo abbandona. Un clic su un commento va alla sua mossa, un doppio clic lo corregge.
+  lo abbandona. Un clic su un commento va alla sua mossa, un doppio clic lo corregge. Un commento si può scrivere in
+  più lingue (si veda [Un commento in più lingue](#un-commento-in-più-lingue)).
 - **Simboli**: `!` e `?` digitati mettono il simbolo della mossa, e un secondo segno subito dopo forma la coppia (`!!`,
   `??`, `!?`, `?!`); `=`, `~` e coppie come `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` mettono quello della posizione (pari,
   poco chiara, vantaggio del Bianco o del Nero, leggero, netto o decisivo). La barra sopra le mosse ha tutti i simboli
@@ -1570,7 +1603,8 @@ La notazione si scrive direttamente, senza finestre di dialogo:
   simili compaiono davanti alla loro mossa, come li stampano i libri, e sono scritti dopo di essa nel PGN. Un simbolo
   messo di nuovo viene tolto; passando il mouse su una mossa se ne leggono i nomi dei simboli.
 - **Link**: Ctrl+L mentre si scrive un commento apre un riquadro sotto di esso: una partita da citare (quella scelta
-  nella lista di un database, o una recente) o, dopo →, una pagina web con le sue parole e il suo indirizzo. Nella
+  nella lista di un database, o una recente), una pagina web con le sue parole e il suo indirizzo, o un'immagine (si
+  veda [Un'immagine in un commento](#unimmagine-in-un-commento)), con ← → per passare dall'una all'altra. Nella
   notazione una partita citata è un'etichetta con i suoi giocatori, l'evento e l'anno: al passaggio del mouse dice la
   data, il turno e il database, e un clic la apre sulla Scacchiera alla sua mossa, con Ctrl+Tab per tornare; una
   partita che il suo database non ha più con il suo numero viene cercata per giocatori, data e turno nei suoi database.
@@ -1582,6 +1616,12 @@ La notazione si scrive direttamente, senza finestre di dialogo:
   linea principale, o le mosse successive sostituite (Esc non gioca niente). *Chiedi cosa fare di una mossa che si
   discosta dalla partita* (*Impostazioni* > *Aspetto*) chiede ogni volta.
 - **Canc** elimina le mosse da quella mostrata; **Alt+↑** fa salire la variante, fino alla linea principale.
+- **Un formulario**: una mossa digitata che non si può giocare si tiene così com'è scritta con Tab, e resta in attesa in
+  arancione con quelle successive finché non viene riparata (si veda [Un formulario digitato, e le partite di un
+  evento](#un-formulario-digitato-e-le-partite-di-un-evento)).
+- **Partite lunghe e annotate**: le varianti in un colore per ogni profondità e compresse, i diagrammi (Ctrl+D), le
+  mosse nulle (Alt+0), la partita che inizia da una mossa successiva e l'ortografia dei commenti (si veda [Gli strumenti
+  dell'annotatore](#gli-strumenti-dellannotatore)).
 - **In una partita lunga**: ↓ entra nella variante che sostituisce la mossa successiva, ↓ di nuovo nella successiva
   accanto a essa, e ↑ torna alla linea da cui esce (la linea scelta della scheda Albero conserva ↑ ↓). **Ctrl+G** va a
   una mossa dal suo numero: `34` quella del Bianco, `34…` o `34b` (anche 34n) quella del Nero, nella linea mostrata.
@@ -1611,14 +1651,54 @@ le mosse sceglie cosa compare accanto a esse: la valutazione e la profondità, a
 Ctrl+K). Il PGN non cambia: Ctrl+S e *Copia PGN* riscrivono il commento di ogni motore come è stato letto, con ogni
 campo conservato, finché i dati della mossa restano gli stessi.
 
+### Un commento in più lingue
+<!-- en: a-comment-in-several-languages d057e37d -->
+
+Un commento si può scrivere in più lingue, per i lettori di ciascuna (altri programmi li chiamano commenti multilingue).
+Niente viene tradotto: ogni testo è quello che qualcuno ha scritto.
+
+- **Lettura.** La notazione mostra il commento nella lingua dell'interfaccia, altrimenti in inglese, altrimenti nella
+  prima lingua in cui è stato scritto; un testo scritto senza lingua compare a ogni lettore, prima di esso. Piccole
+  etichette dopo il commento (*EN FR DE*) ne nominano le lingue, quella mostrata incorniciata: un clic su un'altra la
+  mostra, per quel commento, finché RookStudio non viene chiuso. Passando il mouse su un'etichetta se ne legge la lingua.
+- **Scrittura.** Invio sulla mossa apre il commento come prima, con *+ una lingua* sopra il suo campo: il commento ha
+  allora lì una scheda per lingua, quella in cui si scrive incorniciata, e un clic su un'altra porta a quella. **Alt+L**
+  va alla scheda successiva; sull'ultima aggiunge l'inglese quando il commento non ce l'ha, altrimenti apre l'elenco
+  delle lingue: le otto del programma con il loro nome, e qualsiasi altra con il suo codice (`nl`, `pl`, `pt-br`), ↑ ↓
+  e Invio, Esc per tornare al commento. Quando una seconda lingua si aggiunge a un commento scritto senza scheda, quel
+  testo prende la lingua dell'interfaccia. Ctrl+K *Commenta in un'altra lingua…* apre il commento della mossa mostrata
+  con l'elenco. Una scheda svuotata rimuove la sua lingua quando Invio conferma il commento; se l'unica lingua rimasta è
+  quella dell'interfaccia, il commento torna a essere un commento semplice. Fuori dal commento, Alt+L resta *Partite
+  simili a questa*.
+- **Nel PGN** ogni lingua è un commento a sé, aperto dal suo segno:
+  `18. Rxf2! {[%lang en] The only move…} {[%lang fr] Le seul coup…} 18... Qxf2`. Un altro programma li mostra uno dopo
+  l'altro; RookStudio li rilegge come erano, e scrivere ciò che è stato letto non cambia niente. Un commento scritto in
+  una sola lingua senza scheda resta un commento semplice.
+- **I commenti dell'assistente** sono segnati con la lingua in cui sono scritti (francese o inglese). Una volta
+  corretto, il commento dell'assistente diventa suo, nella stessa lingua. *Annota la partita* aggiunge le sue frasi a
+  un commento semplice come testo semplice, e a un commento in più lingue in quella dell'interfaccia.
+- **Un testo semplice accanto alla lingua dell'interfaccia.** Un commento venuto da altrove può contenere un testo senza
+  segno accanto a un testo nella lingua dell'interfaccia: la sua scheda si chiama *Nessun segno*, e ogni lettore lo
+  vede. Quando si aggiunge un'altra lingua, quel testo si unisce a quello dell'interfaccia, prima di esso.
+- **Importazioni.** Un database CBH o 2CBH importato conserva le lingue dei suoi testi, ciascuno nella propria; un testo
+  di qualsiasi lingua resta semplice.
+- **La ricerca** in un database e **Ctrl+F** nella partita cercano in ogni lingua. Le note di teoria della scheda Albero
+  e le schede dell'allenamento del repertorio mostrano quella dell'interfaccia.
+- **Esportazioni.** La pagina HTML di una partita mostra la lingua del browser del lettore, le altre a un clic sulle
+  loro etichette. Il PDF stampa i commenti nella lingua dell'interfaccia, o in tutte, ciascuna dopo il suo codice:
+  *Commenti in* nel pannello Esporta, mostrato quando la partita ha commenti in più lingue. I file PGN, *Copia PGN* e
+  Ctrl+S conservano ogni lingua. Uno studio Lichess riceve ogni lingua, un commento per ciascuna; Lichess ne mostra i
+  testi senza i segni.
+
 ### Ripulire una partita
-<!-- en: cleaning-a-game 9405eb35 -->
+<!-- en: cleaning-a-game b53bc027 -->
 
 *Ripulisci la partita…* (Ctrl+K) mostra un pannello al posto delle mosse: tutta la partita, o ciò che viene dopo la
 mossa mostrata, e una casella per ogni parte con quante ne ha la partita: i suoi commenti, quelli dell'assistente, le
-varianti, i simboli, le frecce e le case, le valutazioni, i tempi dell'orologio, le domande di allenamento, le
-posizioni critiche. Ciò che viene tolto è indicato prima che Invio lo tolga; Ctrl+Z lo rimette. Le caselle ricordano
-la sua ultima scelta.
+varianti, i simboli, le frecce e le case, le valutazioni, i tempi dell'orologio, le domande di allenamento, le posizioni
+critiche, e una riga che taglia le varianti a una lunghezza (si veda [Gli strumenti
+dell'annotatore](#gli-strumenti-dellannotatore)). Ciò che viene tolto è indicato prima che Invio lo tolga; Ctrl+Z lo
+rimette. Le caselle ricordano la sua ultima scelta.
 
 Le partite di un database si ripuliscono allo stesso modo: **N** nella barra delle partite scelte (o Ctrl+K,
 *Ripulisci le partite scelte…*) mostra il pannello al posto della lista, per le partite scelte, quelle del filtro o
@@ -1626,6 +1706,197 @@ quelle di tutto il database. Ciò che contengono viene contato in background, e 
 background, con il suo avanzamento e *Annulla*; Ctrl+Z la annulla, e oltre 1.000 partite viene prima conservata una
 versione del database (si veda [Backup e versioni](#backup-e-versioni)). L'esportazione PGN ha le stesse parti sotto
 *Cosa conserva*, con il database invariato.
+
+### Gli strumenti dell'annotatore
+<!-- en: the-annotators-tools 1f6ff6a1 -->
+
+Le partite lunghe e annotate hanno i loro strumenti sulla Scacchiera per lo studio. Ogni modifica che fanno si annulla
+con Ctrl+Z; comprimere non cambia niente nella partita.
+
+- **Varianti compresse.** Ogni profondità di variante ha il suo colore e il suo rientro: blu, verde, viola, poi di nuovo
+  blu; ciascuna inizia su una riga propria, e la linea che lascia prosegue sotto di essa. Un clic su **▾** comprime una
+  variante, su **▸** la espande. Compressa, mostra la sua prima mossa e ciò che nasconde: *18.Kg1? … (13 mosse, 2
+  varianti all'interno)*. **Alt+V** comprime o espande la variante in cui si trova (sulle mosse della partita, la prima
+  dopo la mossa mostrata); **Alt+Maiusc+V** comprime tutte le varianti tranne la linea in cui si trova. *Comprimi
+  tutte*, *Tutte tranne questa linea* ed *Espandi tutte* sono sopra la notazione, accanto a *Varianti*, e in Ctrl+K
+  (*Comprimi tutte le varianti*, *Comprimi tutte tranne questa linea*, *Espandi tutte le varianti*). Entrare in una
+  variante compressa (un clic, le frecce, Ctrl+G, Ctrl+F) la espande. La compressione resta con la partita finché
+  RookStudio è aperto (Ctrl+Tab, le partite recenti), e non viene mai scritta nel PGN. Altri programmi lo chiamano
+  collassare e aprire le varianti.
+- **Analisi lunghe tagliate.** *Ripulisci la partita…* ha una riga in più: *Varianti tagliate a [6] semimosse*. Una
+  variante più lunga viene tagliata dopo questo limite, e le varianti che ne escono dopo il taglio se ne vanno con essa;
+  i commenti e i simboli delle mosse conservate restano. Il pannello lo conta prima (*1 linea tagliata, 2 mosse rimosse
+  (18.Kg1… finisce a 20…Nfxd3+)*), su tutta la partita o dopo la mossa mostrata, e sulle partite di un database in
+  background come le altre parti.
+- **Un diagramma.** **Ctrl+D**, o **⊞** alla fine della prima riga dei simboli, segna un diagramma dopo la mossa
+  mostrata, e lo toglie di nuovo. È scritto `$220` nel PGN, che il PDF disegna come diagramma. La notazione disegna una
+  piccola scacchiera dopo la mossa, dal lato da cui è mostrata la scacchiera, con la mossa e le sue frecce; un clic su di
+  essa va alla mossa. *Impostazioni* > *Aspetto* > *Notazione* > *Diagrammi* sceglie quali: quelli segnati, quelli
+  segnati e i momenti chiave del resoconto (i suoi errori e svarioni), o nessuno. Vengono disegnati solo i diagrammi
+  visibili.
+- **Una mossa nulla.** **Alt+0** (o Ctrl+K *Gioca una mossa nulla*, o `--` digitato nel campo della mossa) fa passare il
+  lato al tratto, così che l'altro lato giochi due volte e mostri la sua minaccia. Compare come **—** nella notazione ed
+  è scritta `--` nel PGN, come la leggono altri programmi (viene letto anche `Z0`). È rifiutata sotto scacco: il lato al
+  tratto deve prima rispondere allo scacco.
+- **La partita inizia qui.** Il tasto destro su una mossa della partita: *La partita inizia qui* toglie le mosse
+  precedenti e la mossa stessa; la posizione dopo di essa diventa l'inizio della partita (i tag SetUp e FEN), il
+  commento della mossa diventa il primo della partita, e le sue frecce quelle della posizione iniziale. Le varianti che
+  lasciavano la partita prima di essa se ne vanno, le mosse successive conservano le loro note. Solo sulle mosse della
+  partita, non dentro una variante.
+- **Le mosse di una variante nella partita.** Il tasto destro su una variante: *Inserisci le sue mosse nella partita*
+  (*Inserisci le sue mosse nella linea da cui esce* per una variante dentro un'altra) mette le sue mosse prima di quelle
+  della linea da cui esce, che vengono rigiocate dopo di esse. Una mossa che non va più resta in attesa in arancione con
+  quelle successive, e il pannello di riparazione propone ciò che più probabilmente si intendeva (si veda [Un formulario
+  digitato, e le partite di un evento](#un-formulario-digitato-e-le-partite-di-un-evento)); una riga sotto la notazione
+  dice quante mosse sono entrate e quante sono in attesa. Le varianti della variante stessa seguono le loro mosse.
+  *Promuovi la variante* c'è ancora quando le mosse che sostituisce devono restare, come variante.
+- **Ortografia.** Mentre si scrive un commento, le parole che il dizionario della sua lingua non conosce sono
+  sottolineate con un'onda rossa: la lingua della scheda in cui si scrive (si veda [Un commento in più
+  lingue](#un-commento-in-più-lingue)), quella dell'interfaccia per un commento semplice. Le mosse e i loro numeri, le
+  case, i numeri, i simboli, gli indirizzi web, i comandi `[%…]`, le parole in maiuscolo e i nomi dei giocatori non
+  vengono mai sottolineati. Il tasto destro su una parola sottolineata propone le parole più vicine (un clic ne mette una
+  al suo posto), *Aggiungi al dizionario* (conservato nel suo profilo, per quella lingua) e *Ignora qui* (finché
+  RookStudio non viene chiuso). Ogni lingua ha un dizionario libero di circa 1 MB (il russo e il portoghese di più),
+  scaricato solo quando lo chiede: la prima volta che scrive in una lingua che non ne ha uno, una riga sotto il campo lo
+  propone, e un clic ne mostra la licenza e la dimensione prima di *Scarica*. Inglese, francese, tedesco, spagnolo,
+  italiano, portoghese (Brasile) e russo ne hanno uno; il cinese, che non si scrive in parole separate da spazi, non ne
+  ha. *Impostazioni* > *Aspetto* > *Ortografia* elenca i dizionari, con un pulsante per scaricare o rimuovere ciascuno.
+
+### Fondere e confrontare partite
+<!-- en: merging-and-comparing-games cb42492c -->
+
+Altre partite della stessa apertura, o due copie annotate di una stessa partita, si possono inserire nella partita sulla
+Scacchiera per lo studio, o leggere accanto a essa.
+
+**Fondere.** Ctrl+K *Fondi una partita…* mostra un foglio al posto delle mosse, *Fondi partite in questa*: le partite
+recenti (quelle di Ctrl+Tab) e gli appunti, quando contengono il PGN di una partita o di più partite, da scegliere con
+↑ ↓. Nella lista Database, scelga delle partite e usi Ctrl+K *Fondi nella partita della Scacchiera*; quando la
+Scacchiera non ha una partita, la prima scelta si apre lì e le altre si fondono in essa. Ciò che viene aggiunto compare
+in blu in un'anteprima della notazione, con un riepilogo sotto: *3 partite: 2 nuove varianti e 1 sottovariante, 129
+mosse aggiunte*, e cosa è successo a ogni partita. **Invio** fonde, **Esc** torna indietro. Ctrl+Z annulla tutto in una
+volta, e la partita viene scritta nel suo database solo con Ctrl+S, come sempre.
+
+- **Ogni partita diventa una variante dove lascia la linea**, per intero, con i suoi giocatori, l'anno e il risultato in
+  un commento alla fine: *(6.Be2 cxd4 7.cxd4 Nh6 … 15.Na4 Qa5 Sorel – Vidal, 2019, ½-½)*. I suoi commenti, simboli e
+  frecce su quelle mosse vengono conservati, e le sue varianti che partono da esse, come sottovarianti. Spunti *ogni
+  variante tagliata 10 semimosse dopo la deviazione* per conservare solo le prime dieci semimosse dopo che lascia la
+  linea, con *…* prima dei suoi giocatori; la casella dice quante mosse aggiunge.
+- **Una partita che segue una variante e la lascia** diventa una sottovariante di quella variante: contano le partite
+  già nell'albero, comprese quelle fuse prima di essa, e una partita va dove lascia la linea più profonda che ha
+  seguito.
+- **Una partita che non lascia mai la linea** non aggiunge niente, e il riepilogo lo dice. Una che segue una linea fino
+  alla fine e prosegue viene aggiunta dopo l'ultima mossa di quella linea.
+- **Le partite si seguono per le loro mosse, non per le loro posizioni.** Una partita che raggiunge una posizione della
+  linea con un altro ordine di mosse (una trasposizione) viene fusa dove le sue mosse lasciano la linea.
+- **Una partita che parte da un'altra posizione** non viene fusa, e il riepilogo lo dice.
+
+**Due copie di una stessa partita.** Una partita con le stesse mosse (o le prime mosse dell'altra), o con gli stessi
+giocatori e la stessa data e mosse che differiscono solo verso la fine, è una copia: le note di entrambe vengono
+conservate sulle mosse che hanno in comune. Simboli, frecce e case vengono uniti, senza doppioni. Un commento che ha
+solo una copia viene conservato com'è; due commenti diversi sulla stessa mossa restano uno dopo l'altro, il secondo dopo
+il nome del suo annotatore (*Pianifica b4. Moreau: Prepara b4.*); un commento identico viene conservato una volta sola.
+Un commento in più lingue segue la stessa regola in ogni lingua (si veda [Un commento in più
+lingue](#un-commento-in-più-lingue)). L'annotatore è l'intestazione Annotator della copia, altrimenti il suo database e
+il suo numero, altrimenti *Copia 2*. Le varianti della copia vengono fuse dove si diramano, e un finale diverso diventa
+una variante. Le intestazioni della partita restano le sue.
+
+Più di 50 partite vengono lette e fuse in background, con il loro avanzamento; Esc annulla. Altri programmi lo chiamano
+fondere o unire partite.
+
+**Confrontare.** Ctrl+K *Confronta con…* propone le partite recenti, la partita scelta nella lista Database e la
+partita degli appunti; nella lista Database, Ctrl+K *Confronta con la partita della Scacchiera* prende quella scelta. La
+scheda Mosse mostra allora le due partite affiancate, allineate mossa per mossa: i numeri delle mosse, A (la partita
+della Scacchiera) e B. Le mosse in cui le posizioni differiscono sono in arancione. Una fascia dice dove si separano:
+*Si separano a 11.Bh3 (A) / 11.h5 (B), e non si ritrovano più. B gioca Bh3 1 mossa dopo.* Quando B raggiunge una
+posizione successiva di A con un altro ordine di mosse, dice dove si ritrovano. Passando il mouse su una mossa se ne
+vedono il commento e i simboli.
+
+La Scacchiera continua a mostrare A, una partita alla volta. Un clic su una mossa di B mostra la posizione di B, con *B*
+nella riga sopra la scacchiera, e A invariata; un clic sulla scacchiera o Esc riporta A. ← → percorrono la colonna
+scelta; **F3** va alla differenza successiva (dove si separano, dove una prosegue da sola, una mossa in cui una ha note
+che l'altra non ha), **Maiusc+F3** a quella precedente. L'analisi resta sulla posizione di A: *Scambia A e B* rende B la
+partita della Scacchiera, e A va tra le partite recenti. *Prendi B qui come variante* aggiunge le mosse di B da dove
+lascia A come variante di A, come farebbe una fusione. Per due copie, la fascia dice cosa ha ciascuna che manca
+all'altra (*Le stesse mosse: B ha 4 commenti, 2 varianti e 3 simboli che A non ha*), un punto blu segna quelle mosse, e
+*Fondi* unisce le note di B a quelle di A. *Chiudi* o Esc termina il confronto. Altri programmi lo chiamano confrontare
+partite.
+
+Né la fusione né il confronto sono possibili durante una sua partita su Lichess: ciascuno aspetta la sua fine.
+
+### Un formulario digitato, e le partite di un evento
+<!-- en: a-score-sheet-typed-and-an-events-games 6343c533 -->
+
+Una partita copiata da un formulario cartaceo si digita mossa dopo mossa nel campo della mossa (una lettera o una cifra
+lo apre, Invio gioca la mossa). Un formulario ha i suoi errori, e una mossa che non si può giocare non ferma più la
+digitazione:
+
+- **Una mossa tenuta così com'è scritta.** Quando il campo della mossa dice *Mossa non legale qui*, **Tab** tiene la
+  mossa così come è scritta, alla fine di una linea, e il formulario prosegue. Resta in attesa in arancione dopo l'ultima
+  mossa della linea, incorniciata, con ogni mossa digitata dopo di essa: una volta che una mossa è in attesa, anche
+  quelle dopo di essa lo sono, finché non viene riparata. Una riga sotto la notazione dice quante sono in attesa. Non si
+  perde niente: vengono salvate con la partita (Ctrl+S, e nel suo PGN come un comando `[%rs pending "…"]` dopo l'ultima
+  mossa della linea, riletto così com'era), conservate tra le partite recenti (Ctrl+Tab) e in ogni annullamento.
+- **Il pannello di riparazione**, sotto il campo della mossa, dice perché la prima mossa in attesa non si può giocare
+  (*14.Nd3 non si può giocare: non c'è cavallo che vada in d3*, un pezzo inchiodato, uno scacco a cui rispondere, due
+  pezzi che vanno lì, un segno di cattura senza niente da catturare…) e propone le mosse intese più probabili: una
+  lettera letta male (*la lettera B letta N*), una casa letta male (*la casa d2 letta d3*), il segno di cattura scritto o
+  dimenticato, un altro pezzo dello stesso tipo, la mossa scambiata con la successiva dello stesso lato, o una coppia di
+  mosse dimenticata prima di essa. Ciascuna dice fin dove le mosse in attesa si giocano allora: *tutte: 46, fino a
+  37.c7* o *11 mosse, si ferma a 20.Qh5*, con una barra. Sono ordinate per quel conteggio; a parità di conteggio, viene
+  prima la linea che costa meno subito dopo la riparazione (il materiale due semimosse dopo: una mossa che regala la
+  donna per niente viene dopo), poi una lettera o una casa prima del segno di cattura, un altro pezzo o uno scambio, e
+  una coppia per ultima. Una coppia viene proposta solo quando fa proseguire il formulario almeno quanto la migliore
+  delle altre, per al massimo le tre mosse dell'altro lato che lo fanno proseguire più lontano. La mossa scelta compare
+  come freccia sulla scacchiera, e il mouse su un candidato ne mostra le mosse.
+- **I suoi tasti**: **Invio** usa la mossa scelta (anche un campo della mossa vuoto la usa), da **1** a **4** scelgono,
+  *Correggi a mano* mette la prima mossa in attesa nel campo della mossa per scriverla come dovrebbe essere, **Esc**
+  lascia le mosse in attesa per dopo (*Ripara* o Ctrl+K *Ripara le mosse in attesa* riporta il pannello), **Ctrl+Z**
+  annulla una riparazione. Dopo una riparazione le mosse in attesa vengono rigiocate: quelle che si giocano diventano
+  mosse, e se un'altra non si può giocare il pannello ricompare per essa.
+- **Una coppia dimenticata.** Quando una sola mossa dell'altro lato permette di giocare la mossa in attesa, il pannello
+  lo dice: *21…Qh4 è l'unica mossa dopo la quale Qxh4 si gioca fino allo stesso punto*. Quando le mosse dimenticate
+  vengono giocate sulla scacchiera prima di essa, le mosse in attesa si giocano subito. Le mosse del lato al tratto che
+  vanno prima di essa sono ordinate dal suo motore di analisi (una breve ricerca di pochi secondi in background, mai
+  durante una delle sue partite giocate online), altrimenti dalle partite degli alberi dei suoi database, altrimenti in
+  ordine alfabetico; la prima viene proposta, e *Un'altra mossa prima di essa…* prende quella del suo formulario.
+- **Ctrl+V** di un intero formulario che si ferma a una mossa gioca le mosse fino a essa; il resto resta in attesa in
+  arancione, riparato allo stesso modo. Aprire un file PGN lo legge come prima: una linea si ferma alla sua prima mossa
+  illegale.
+- **Una coppia inserita o rimossa.** Il tasto destro su una mossa della notazione propone *Inserisci due mosse prima…*
+  (il campo della mossa prende le due mosse, una per lato: `Rf1 Qh4`) e *Rimuovi questa mossa e la sua risposta*. In
+  entrambi i casi il resto della linea viene rigiocato, con i suoi commenti e i suoi tempi; una mossa che non va più
+  resta in attesa in arancione, con lo stesso pannello, e una variante di una mossa che non si gioca più se ne va.
+  *Ridigita questa mossa…* (o un doppio clic su una mossa) apre il campo della mossa su di essa: un'altra mossa prende
+  il suo posto e il resto viene rigiocato. Ctrl+Z annulla ciascuna di queste operazioni.
+
+**Tempi dell'orologio.** Un tempo digitato dopo la mossa, nello stesso campo, viene scritto con essa: `Bd3 1:12` è il
+tempo rimasto dopo la mossa (`[%clk]` nel PGN), `Bd3 +3:40` il tempo che ha richiesto (`[%emt]`). `1:12` si legge come
+ore e minuti quando il TimeControl della partita dà un'ora o più, o nessuno, e come minuti e secondi sotto l'ora;
+`1:12:30` è sempre ore, minuti e secondi, e il tempo impiegato è `+m:ss` o `+h:mm:ss`. Un tempo da solo (`1:12`) va
+sulla mossa mostrata. Un tempo che non esiste (`1:72`) viene segnalato nel campo, e non si gioca niente. Quando la
+partita ha dei tempi, digitati o letti, compaiono piccoli e grigi dopo ogni mossa (non accanto alla valutazione di un
+motore da torneo, che dice il proprio tempo), e nelle barre dei giocatori come per le partite giocate online. `1-0`,
+`0-1` o `1/2` digitato nel campo della mossa, seguito da Invio, è il risultato della partita.
+
+**Le partite di un evento.** Ctrl+K *Prepara le partite di un evento…* mostra un foglio al posto della lista del
+database scelto: l'evento, il suo luogo, la data del primo turno e l'intervallo tra i turni (tutti in un giorno, ogni
+giorno, ogni settimana), la cadenza come la scrivono i giocatori (`90 min + 30 s`, `90+30`) o come fa il PGN
+(`5400+30`), e i giocatori, uno per riga con il loro Elo (`Martin, Paul 1920`; Tab completa un nome da quelli del
+database). Gli abbinamenti sono un girone all'italiana, secondo le tabelle Berger della FIDE (con un numero dispari di
+giocatori, uno riposa a ogni turno; tutte le partite vengono create in una volta), o turno per turno, come uno svizzero:
+il turno 1 proposto per Elo (la metà superiore contro la metà inferiore) o nell'ordine della lista (il primo contro il
+secondo…), un clic su due giocatori per scambiarli e ⇄ per i colori di una scacchiera; Ctrl+K *Aggiungi un turno a …*
+aggiunge il turno successivo, proposto per punteggio, modificabile allo stesso modo. L'anteprima mostra le scacchiere di
+un turno e quante partite verranno create. **Invio** le crea, vuote, ciascuna con le sue intestazioni: Evento, Luogo, la
+Data del suo turno, Turno, Scacchiera, Bianco, Nero, i loro Elo, TimeControl e Risultato `*`, in un'unica registrazione
+nel database; **Ctrl+Z** le ritira finché nessuna ha mosse; **Esc** lascia il foglio.
+
+Ctrl+K *Digita la prossima partita di …* apre sulla Scacchiera la prima partita senza mosse. Una striscia sopra la
+notazione dice dov'è: *Campionato sociale 2024 · turno 3, scacchiera 2 · Garcia – Martin · 9 di 28 digitate*.
+**Ctrl+Invio** (*Salva e successiva*) salva la partita nel database e apre la successiva senza mosse, in ordine di turno
+e scacchiera; **Ctrl+←** e **Ctrl+→** vanno alla partita precedente e alla successiva. *Turni* espande la griglia dei
+turni e delle scacchiere sotto la striscia: in grigio una partita digitata, evidenziata quella sulla Scacchiera, normale
+una da digitare; un clic la apre.
 
 ### Frecce e case
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1680,12 +1951,13 @@ posizione* la riporta nell'editor; *Gioca da questa posizione* avvia una partita
 basso*, *Colori scambiati* e *Partenza Chess960 a caso* sono anche in Ctrl+K.
 
 ### Riprodurre una partita in automatico
-<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+<!-- en: replaying-a-game-by-itself 6418a088 -->
 
 Sulla Scacchiera per lo studio, Spazio o il pulsante di riproduzione accanto ai pulsanti di navigazione riproducono la
 partita dalla mossa mostrata, una mossa ogni 1, 2, 4 o 8 secondi (da scegliere accanto al pulsante, e conservato); una
 mossa commentata resta il doppio. Esc, un tasto di navigazione o un clic sulla scacchiera la ferma, e si ferma alla
-fine della linea.
+fine della linea. Quando accanto alla partita c'è un video o una lezione, Spazio invece lo avvia e lo mette in pausa (si
+veda [Un video accanto alla partita](#un-video-accanto-alla-partita)).
 
 Le partite della lista di un database si riproducono una dopo l'altra come presentazione: nella lista, Ctrl+K
 *Riproduci queste partite come presentazione* prende le partite scelte, altrimenti la lista così come è filtrata. La
@@ -1693,6 +1965,169 @@ scacchiera riempie la pagina con i giocatori sopra e sotto di essa, la mossa e i
 c'è niente da cliccare. Spazio mette in pausa, la freccia destra passa alla partita successiva, Esc termina la
 presentazione; dopo l'ultima partita ricomincia, a meno che non sia stato scelto Ctrl+K *La presentazione: fermarsi
 dopo l'ultima partita*. Nessuna delle due parte durante una partita giocata online o contro un motore.
+
+### Un video accanto alla partita
+<!-- en: a-video-beside-the-game 170d4ac4 -->
+
+Un video fatto altrove (una lezione filmata al circolo, una diretta, un commento registrato con un altro programma) si
+può allegare alla partita sulla Scacchiera per lo studio e riprodurre accanto a essa, al passo con le sue mosse.
+
+**Allegarlo.** Ctrl+K *Allega un video…*, o *Allega un video…* nel menu di una mossa (clic destro nella notazione), apre
+la finestra dei file del sistema. RookStudio riproduce i file MP4, MOV, MKV, WebM e Ogg le cui immagini sono in H.264,
+HEVC, VP8, VP9 o AV1 e il cui audio è in AAC, MP3, Opus, Vorbis o FLAC; un altro file viene rifiutato, dicendo in che
+formato è. Un riquadro nella pagina mostra poi il suo nome, la sua dimensione e la sua durata, e due scelte:
+
+- *Copialo accanto al database* (il valore predefinito): la cartella dei media della partita ne conserva una copia
+  propria, che si sposta con il database. Un file grande viene copiato in background, con il suo avanzamento; Esc ferma
+  la copia.
+- *Lascialo dov'è*: non viene copiato niente, e la partita si collega al file dov'è. Se il file viene spostato o
+  eliminato, il pannello video lo dice e propone *Trovalo…*.
+
+Invio lo allega, Esc annulla. La partita ha allora un'intestazione `[Media "…"]`, che gli altri programmi ignorano;
+Ctrl+S la salva con la partita, come ogni modifica.
+
+**Dove viene conservato.** Accanto al database, in una cartella propria: *Club 2024.fcgdb.media/k3v9x2qd/* (le lettere
+sono quelle della partita, scelte una volta). Una partita di un file PGN conserva i suoi media accanto al file
+(*games.pgn.media/…*). Una partita non ancora salvata da nessuna parte li conserva nel suo profilo finché non viene
+salvata in un database, dove si spostano; un file PGN in cui viene salvata ne riceve una copia accanto. La cartella
+contiene il video (quando è copiato) e `media.json`, che dice dov'è il video e quando viene raggiunta ogni mossa.
+
+**Guardarlo.** Il video sta sopra le schede della colonna, alla larghezza della colonna, non più alto di circa il 40 %
+della finestra, e più basso quando le mosse hanno bisogno di spazio: sotto di esso la notazione conserva circa otto
+righe di mosse, un quarto della finestra in una finestra più grande. Quando il video sarebbe più piccolo di 120 pixel, le
+barre dei simboli della scheda Mosse e il suo paragrafo dei tasti lasciano il posto alle mosse: *Simboli ▸* riporta le
+barre, e i tasti sono nel tooltip di *(?)* lì accanto, e in F1. In una finestra troppo piccola anche per questo, il
+video si comprime da sé al suo titolo, mentre il suo audio e la scacchiera che lo segue continuano; la sua freccia lo
+mostra comunque a 120 pixel. La freccia alla sua sinistra lo comprime (il suo audio continua) e × lo chiude (Ctrl+K
+*Mostra il video* lo riapre). La scacchiera resta dov'è: una partita alla volta. Sotto la scacchiera:
+
+- *−10 s*, *▶ 06:40 / 18:05* (avvia o mette in pausa), *+10 s*, e *1× · 1.5×*: a 1.5× la voce mantiene la sua
+  intonazione;
+- la linea del tempo: un clic o un trascinamento porta lì; una tacca segna ogni mossa sincronizzata con essa.
+
+<kbd>Spazio</kbd> avvia e mette in pausa mentre il video è lì (altrimenti riproduce la partita in automatico),
+<kbd>Maiusc</kbd>+<kbd>←</kbd> e <kbd>Maiusc</kbd>+<kbd>→</kbd> vanno dieci secondi indietro e avanti; questi tasti si
+possono cambiare (si veda [I suoi tasti, e le impostazioni ai valori
+predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)). Il video si mette in pausa quando si lascia la
+Scacchiera.
+
+**Sincronizzarlo con le mosse.** Attivi *Sincronizza con le mosse* sopra il video, e lo avvii: quando sul video si
+arriva a una mossa, la clicchi nella notazione, o prema <kbd>→</kbd> per andare alla mossa successiva. La mossa viene
+segnata al tempo del video: *▶ 6:40* in piccolo e in blu prima di essa. Un clic destro sul marcatore, o sulla mossa,
+propone *Rimuovi il suo tempo*. Disattivi *Sincronizza con le mosse* per guardare.
+
+**Riprodurlo.** Con la sincronizzazione disattivata e il video in riproduzione, la scacchiera va all'ultima mossa
+segnata il cui tempo è passato, e la notazione la mostra. Un clic su una mossa segnata, o sul suo *▶ 6:40*, va al suo
+momento nel video; una mossa senza marcatore non fa niente al video. Un marcatore resta sulla sua mossa qualunque cosa
+si aggiunga, si elimini o si commenti altrove nella partita; si perde solo quando cambia una mossa che porta a esso.
+
+**Copie ed eliminazioni.** Una partita salvata come copia in un altro database (Ctrl+Maiusc+S), o copiata lì dalla
+pagina Database, si porta dietro una copia della sua cartella dei media: le due partite non condividono niente. Una copia
+nello stesso database riceve una cartella propria. Eliminare una partita lascia la sua cartella dei media accanto al
+database, anche dopo la compattazione del database: elimini lei la cartella quando non le serve più.
+
+**La pagina della partita.** *Esporta…*, *Pagina HTML*: una partita con un video viene salvata come cartella,
+`index.html` e accanto il video (copiato dentro, anche quando era collegato). Nel browser, la scacchiera segue il video
+come in RookStudio, e un clic su una mossa segnata va al suo momento; Spazio avvia e mette in pausa. Una partita senza
+video resta un solo file. Il PDF stampa la partita, senza il video.
+
+Durante una sua partita su Lichess il pannello video resta chiuso. Altri programmi lo chiamano allegare file
+multimediali a una partita, o sincronizzazione video.
+
+### Una lezione registrata sulla scacchiera
+<!-- en: a-lesson-recorded-on-the-board f8c28c33 -->
+
+Un allenatore spiega una partita a voce. Sulla Scacchiera per lo studio, RookStudio registra insieme la voce e la
+scacchiera: le mosse giocate, le frecce e le case disegnate, e gli spostamenti avanti e indietro nella partita, ciascuno
+al suo momento. In riproduzione, la scacchiera segue la voce, e un clic su una mossa va al momento in cui è stata
+mostrata. Niente lascia il computer.
+
+**Il microfono.** *Impostazioni* > *Aspetto* > *Microfono*, sotto i suoni: quello predefinito del sistema, o un
+microfono per nome (↻ cerca uno appena collegato). *Prova il microfono* ne mostra il livello mentre parla; non viene
+registrato niente, e la prova si ferma quando lascia la pagina. Su macOS il sistema chiede una volta se RookStudio può
+usare il microfono; su Windows, un microfono negato alle app desktop si consente in *Impostazioni › Privacy e sicurezza ›
+Microfono* di Windows. Se il microfono non si trova o non si può aprire, Ctrl+R mostra un riquadro che dice quale e dove
+si sceglie, e *Apri l'impostazione Microfono* porta lì.
+
+**Registrare.** <kbd>Ctrl</kbd>+<kbd>R</kbd> sulla Scacchiera avvia la registrazione. Sotto la scacchiera, la barra di
+registrazione: un punto rosso mentre il microfono ascolta, *Registrazione 04:12*, il capitolo (*capitolo 2 · Il piano
+del Nero*), il nome del microfono e il suo livello. Nel frattempo, su una partita che ha già un video o una lezione, il
+pannello sopra le schede della colonna elenca i capitoli della lezione fin qui; il video aspetta la fine della
+registrazione. Poi spieghi, e usi la scacchiera come al solito:
+
+- le mosse che gioca entrano nella partita dove le gioca, come varianti quando la lasciano;
+- le frecce e le case che disegna (tasto destro: Maiusc rosso, Alt blu, entrambi giallo) vengono registrate mentre le
+  disegna;
+- anche gli spostamenti avanti e indietro (le frecce, un clic su una mossa) vengono registrati: la riproduzione li
+  segue.
+
+*Pausa* ferma la voce e il suo orologio; *Riprendi* continua. *Nuovo capitolo* (<kbd>Alt</kbd>+<kbd>C</kbd> durante la
+registrazione) inizia un capitolo in quel momento: il suo titolo si digita sul posto e Invio lo conferma; Esc tiene il
+nome predefinito, *Capitolo 3*, che la barra mostra allora da solo (*capitolo 3*, e *capitolo 2 · Il piano del Nero*
+una volta nominato). Nel frattempo può scrivere commenti; vengono conservati, non registrati. Annullare ed eliminare
+mosse è rifiutato durante la registrazione, perché riscriverebbe ciò che la lezione ha già detto.
+<kbd>Ctrl</kbd>+<kbd>R</kbd> di nuovo (o *Ferma*) termina la registrazione; il pannello allora la riproduce, o mostra di
+nuovo il video se prima ne mostrava uno, con la lezione a un clic su *Lezione · Video*. Dopo,
+<kbd>Ctrl</kbd>+<kbd>Z</kbd> ritira tutte le mosse che la registrazione ha aggiunto, in un solo passo; la voce e ciò che
+ha mostrato sulla scacchiera restano, e i momenti che mostrano una mossa non più nella partita vengono saltati in
+riproduzione, cosa che viene detta una volta.
+
+Una partita ha una sola lezione. <kbd>Ctrl</kbd>+<kbd>R</kbd> su una partita che ne ha già una la continua dalla fine,
+in un nuovo capitolo, e la barra lo dice.
+
+**Dove viene conservata.** Nella cartella dei media della partita, accanto al suo database (si veda [Un video accanto
+alla partita](#un-video-accanto-alla-partita)): la voce (Ogg Opus, circa 11 MB all'ora), e ciò che ha mostrato sulla
+scacchiera, momento per momento, con i suoi capitoli in `media.json`. La partita nomina la sua cartella nella sua
+intestazione `[Media "…"]`; salvi la partita (Ctrl+S) come per ogni modifica. La voce e i cambiamenti della scacchiera
+vengono scritti man mano: se RookStudio o il computer si fermano durante una registrazione, si perdono al massimo pochi
+secondi, e la volta successiva che la partita è sulla Scacchiera un riquadro propone *Una registrazione è stata
+interrotta a 12:40*: *Tienilo* (le sue mosse tornano nella partita) o *Rimuovila*, con i file che vengono eliminati
+nominati prima.
+
+**Riprodurla.** Il pannello riproduce la lezione con i controlli del video: *−10 s*, *▶ 06:40 / 18:05*, *+10 s*, *1× ·
+1.5×*, e la linea del tempo, con una tacca a ogni capitolo. Al posto di un'immagine, i capitoli: *1 · La Francese,
+variante di spinta (0:00)*, *Capitolo 2 (4:00)* per uno che ha mantenuto il nome predefinito…, quello attuale in blu,
+ciascuno a un clic. La scacchiera segue la voce: le sue posizioni, frecce e case com'erano. Un clic su una mossa va al
+primo momento in cui la lezione l'ha mostrata (il suo tooltip dice quando); una mossa che non ha mai mostrato non fa
+niente. *▶ 6:40* prima di una mossa segna, con parsimonia, la prima mossa di ogni capitolo e le mosse su cui la lezione
+si sofferma dieci secondi o più la prima volta che le mostra, dove la voce ne parla. <kbd>Spazio</kbd> avvia e mette in
+pausa, <kbd>Maiusc</kbd>+<kbd>←</kbd> e <kbd>Maiusc</kbd>+<kbd>→</kbd> vanno dieci secondi indietro e avanti,
+<kbd>Alt</kbd>+<kbd>←</kbd> e <kbd>Alt</kbd>+<kbd>→</kbd> vanno al capitolo precedente e al successivo (anche in
+Ctrl+K). I suoi gesti sulla scacchiera mettono in pausa la lezione e agiscono come al solito; ▶ riprende da dove era.
+Una partita con un video e una lezione ne riproduce uno alla volta: *Lezione · Video* nel titolo del pannello, un clic
+sull'altro per sceglierlo.
+
+**Rimuoverla.** Ctrl+K *Rimuovi la lezione…*, o la stessa riga nel menu di una mossa: un riquadro mostra la sua durata,
+i suoi capitoli, quanti cambiamenti della scacchiera contiene, e i file che vengono eliminati; Invio li rimuove. Le mosse
+che ha aggiunto restano nella partita, e un video allegato resta.
+
+**La pagina della partita.** *Esporta…*, *Pagina HTML*: una partita con una lezione viene salvata come cartella,
+`index.html`, e accanto la voce e le immagini. Nel browser la lezione si riproduce come in RookStudio: la scacchiera
+segue la voce (mosse, frecce, case), i capitoli sono elencati, un clic su una mossa va al suo momento, Spazio e
+Maiusc+frecce funzionano. Il PDF stampa la partita e le sue immagini, non la lezione.
+
+Non c'è registrazione, né pannello di riproduzione, durante una sua partita su Lichess. Altri programmi la chiamano
+registrazione dello schermo, voce fuori campo o commento audio.
+
+### Un'immagine in un commento
+<!-- en: a-picture-in-a-comment a019012d -->
+
+Una foto della sala del torneo, la scansione di un formulario, un disegno: un commento può mostrare un'immagine sotto di
+sé.
+
+Mentre scrive un commento, <kbd>Ctrl</kbd>+<kbd>L</kbd> apre il riquadro dei link: scelga *Un'immagine…*, digiti la sua
+didascalia se vuole (anche nessuna va bene), poi *Scegli l'immagine…*: la finestra dei file del sistema prende un file
+JPEG o PNG. RookStudio lo copia nella cartella dei media della partita (*pictures/*), e il commento conserva un comando
+che lo nomina, `[%rs picture "pictures/round3.jpg" "caption"]`, che gli altri programmi scartano. Invio conferma il
+commento.
+
+L'immagine compare sotto il commento nella notazione, alta circa 96 pixel, con la sua didascalia sotto. Un clic la
+ingrandisce sopra la notazione; un clic o Esc riporta le mosse. Un clic destro propone *Togli l'immagine dal commento*
+(il suo file resta nella cartella). Un'immagine il cui file manca mostra il suo nome e *Trovala…*, che mette il file
+scelto dove il commento lo aspetta.
+
+La pagina della partita (*Esporta…*, *Pagina HTML*) diventa una cartella con le sue immagini, e un clic le ingrandisce
+nella pagina; il PDF le stampa sotto i loro commenti.
 
 ### Intestazioni
 <!-- en: headers 4e8fbaae -->
@@ -1705,13 +2140,15 @@ salvataggio quando manca. Le altre intestazioni compaiono come le ha la partita,
 Ogni campo cambiato è una modifica (Ctrl+Z); Invio comprime le intestazioni, Esc riporta il campo al suo valore.
 
 ### Salvare una partita
-<!-- en: saving-a-game ca08879e -->
+<!-- en: saving-a-game d955858a -->
 
 Ctrl+S salva la partita dove deve stare: una partita aperta da un database vi ritorna, con il suo numero; una partita
 di un file PGN ritorna nel file, al suo posto (il file viene riscritto subito, con le altre partite com'erano).
 Qualsiasi altra partita apre un menu sotto *Salva*, dove Invio prende la prima riga: uno dei suoi database (prima
 quello dell'ultima volta), un nuovo file PGN, o la fine di un file PGN. Ctrl+Maiusc+S salva una copia di qualsiasi
-partita altrove. Una partita senza giocatori apre prima le sue intestazioni.
+partita altrove. Una partita senza giocatori apre prima le sue intestazioni. I media di una partita (il suo video, la
+sua lezione, le immagini dei suoi commenti) vanno con essa, e una copia ne prende una copia: si veda [Un video accanto
+alla partita](#un-video-accanto-alla-partita).
 
 Un database in cui un altro programma sta scrivendo è nel frattempo in sola lettura: la partita resta modificata qui
 finché non si può salvare.
@@ -1772,12 +2209,13 @@ posizione, secondo i nomi di Lichess, compare sopra le mosse qualunque sia la fo
 mostra nel catalogo (si veda [Il catalogo delle aperture](#il-catalogo-delle-aperture)).
 
 ### Partite di riferimento
-<!-- en: reference-games c45f1d18 -->
+<!-- en: reference-games 28f65a51 -->
 
 La scheda Riferimenti cerca le partite più forti della posizione nei suoi database, in background: prima le più forti
 (secondo l'Elo medio dei giocatori), poi le più recenti; un clic ne apre una. All'inizio dell'apertura, troppe partite
 raggiungono la posizione per cercare le più forti: la scheda Albero dice di più. *Tutte le partite della posizione in
-«…»* le elenca nel database.
+«…»* le elenca nel database. Per scriverle nella partita, si veda [Una partita annotata con le partite
+precedenti](#una-partita-annotata-con-le-partite-precedenti).
 
 ### La scheda Finali
 <!-- en: the-endgames-tab 330bcfca -->
@@ -2026,6 +2464,66 @@ matto, pedoni passati, attacchi doppi, pezzi forti), fino a una mossa. Una riga 
 impostazioni originali* le ripristina. L'annotazione si svolge in background; ciò che ha scritto un annotatore resta (una
 mossa che ha giudicato mantiene il suo simbolo), e Ctrl+Z annulla l'intera annotazione.
 
+### Una partita annotata con le partite precedenti
+<!-- en: a-game-annotated-with-earlier-games 6a909a6f -->
+
+Ctrl+K *Annota con le partite precedenti…* sulla Scacchiera per lo studio scrive nella partita ciò che hanno giocato le
+partite precedenti della sua linea. Un foglio prende il posto delle mosse: ciò che verrà scritto compare in blu in
+un'anteprima della notazione, con le impostazioni accanto (sotto quando la colonna è stretta), e una riga dice cosa
+viene letto (*Cerca in I miei database: 3 database, 2.400.000 partite*). I database vengono letti in background, con le
+posizioni lette finora; Esc annulla. **Invio** scrive tutto, **Esc** torna indietro. Ctrl+Z annulla tutto in una volta,
+e *Ripulisci la partita…* rimuove in seguito le varianti e i commenti.
+
+- **Le deviazioni, come brevi varianti** (proposto). La linea della partita viene percorsa dalla sua prima mossa fino
+  alla sua novità. A ogni mossa in cui le partite precedenti hanno giocato un'altra mossa più spesso di quella della
+  partita (a parità la partita resta sulla strada maestra: non viene scritto niente), la partita più forte di un'altra
+  mossa (l'Elo medio dei giocatori, poi la più recente, come dice la scheda Riferimenti), quando ha un Elo superiore a
+  quello dei giocatori della partita (qualsiasi partita quando la partita non ha Elo), ha le sue mosse successive
+  scritte come variante, sei semimosse per impostazione predefinita, che termina con i suoi giocatori, l'anno e il
+  risultato: *(6.Be2 cxd4 7.cxd4 Nh6 8.b3 Nf5 Sorel – Vidal, 2019, ½-½)*. Le mosse sono contate in ogni fonte, anche
+  nei maestri di Lichess. Al massimo una per mossa. Alla novità, la partita più recente che aveva raggiunto la
+  posizione, qualunque sia la sua forza, *l'ultima partita nota qui*. Una variante che la partita ha già, con la stessa
+  prima mossa, viene lasciata com'è.
+- **Le partite seguite, come commenti.** Più breve da leggere: dove la partita più forte che aveva seguito la linea fino
+  a quel punto smette di seguirla, il suo nome dopo l'ultima mossa che avevano in comune, *finora: Kovacs – Ibarra,
+  2022, 1-0*; poi la successiva più forte che la segue ancora, fino alla novità.
+
+In entrambi i casi, la novità riceve **N**: la prima mossa che nessuna partita precedente aveva giocato, a meno che una
+partita precedente non abbia raggiunto la posizione dopo di essa con altre mosse, come dice la teoria del resoconto; una
+mossa che ha già N ne conserva una sola. Un commento prima della prima mossa dice fin dove è arrivata la teoria:
+*Partite precedenti (I miei database): 1.860 partite fino a 10…Kb8; la partita esce dalla teoria a 11.Bh3.* Una mossa di
+teoria è una mossa giocata da almeno cinque partite precedenti (un'impostazione, da 1 a 100). I commenti sono scritti
+come testo semplice, o nella lingua dell'interfaccia dove il commento ha già lingue segnate (si veda [Un commento in più
+lingue](#un-commento-in-più-lingue)). Un clic sui giocatori di un riferimento apre la loro partita, quando viene da uno
+dei suoi database.
+
+**Precedenti** significa giocate prima della data della partita, confrontando ciò che dicono entrambe le date: una
+partita dello stesso anno senza il mese non viene contata; una partita senza data conta come precedente, e una partita
+da annotare senza data prende ogni partita. La partita stessa e le sue copie non contano mai: il suo stesso record, una
+partita del suo anno che da sola ha giocato la sua novità e, per una partita senza data, una partita degli stessi
+giocatori e della stessa lunghezza. All'inizio dell'apertura, le posizioni raggiunte da più di un decimo delle partite
+(o da più di 50.000) non hanno riferimenti: la partita più forte lì ha giocato un'altra apertura, e la scheda Albero
+dice di più.
+
+**Cerca in.** *I miei database* (ognuno dei suoi database della pagina Database), *Un database scelto…* (uno in più, o
+da solo: quello di un torneo, un file aperto, uno dei suoi), e *Lichess · Masters* una volta collegato il suo account
+Lichess, senza spunta per impostazione predefinita. Ai maestri si chiede con una richiesta per ogni posizione della
+linea e una in più per ogni riferimento scritto, una alla volta, e il foglio le conta (*Lichess Masters: 23
+richieste*). A Lichess va solo il FEN della posizione, con il suo token, e niente dei suoi database; vengono contate le
+partite dei maestri degli anni precedenti a quello della partita. Se Lichess smette di rispondere, il foglio dice dove
+e perché, e i suoi database proseguono da soli. Il comando viene rifiutato mentre una delle sue partite è in corso su
+Lichess. Senza database, il foglio lo dice e propone di sceglierne uno. Le impostazioni vengono conservate per la volta
+successiva; *Le impostazioni originali* le rimette.
+
+**Molte partite.** Nella lista Database, Ctrl+K *Annota con le partite precedenti…* fa lo stesso per le partite scelte,
+il filtro o l'intero database, con le stesse impostazioni, in background con il suo avanzamento e *Annulla*. Oltre
+1.000 partite viene prima conservata una versione del database; Ctrl+Z la annulla in un solo gesto. Lichess non viene
+proposto lì: una richiesta per ogni posizione di ogni partita sarebbero troppe. Quando il database annotato è uno di
+quelli letti, ogni partita conta le altre secondo la loro data, mai se stessa.
+
+Altri programmi chiamano queste partite partite di riferimento, e la prima mossa che nessuna partita precedente aveva
+giocato una novità (TN).
+
 ### Ogni mossa spiegata
 <!-- en: every-move-explained 5f600fec -->
 
@@ -2082,7 +2580,7 @@ l'assistente risponde ciò che stabiliscono il motore, i suoi database e i fatti
 delle sue partite si gioca su Lichess, e nascoste durante una partita contro un motore fino alla sua fine.
 
 ### Esportare e stampare
-<!-- en: exporting-and-printing b05606e8 -->
+<!-- en: exporting-and-printing bcdeab8f -->
 
 *Esporta…* sotto la Scacchiera per lo studio, accanto a *Copia FEN* e *lichess.org…*, apre il pannello Esporta al posto
 della pagina; Esc vi torna. I suoi formati sono dei chip in cima, con quello scelto l'ultima volta già scelto
@@ -2101,7 +2599,11 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   Scacchiera quando la sua partita è stata aperta dalla lista di un database, la pagina contiene questa partita o le
   partite del filtro, scelte in un elenco in cima (<kbd>Pag↑</kbd>, <kbd>Pag↓</kbd>); oltre 200 partite sarebbe troppo
   pesante da aprire, e il pannello chiede: una pagina per partita in una cartella, con il loro elenco (`index.html`), o
-  le prime 200.
+  le prime 200. Una partita con un video, una lezione o immagini nei suoi commenti viene salvata come cartella: la
+  pagina, `index.html`, che riproduce la partita al passo con il suo video o la sua lezione, e accanto i suoi media (si
+  veda [Un video accanto alla partita](#un-video-accanto-alla-partita), [Una lezione registrata sulla
+  scacchiera](#una-lezione-registrata-sulla-scacchiera)). Una partita con commenti in più lingue mostra la lingua del
+  browser del lettore.
 - **Diagramma, PNG o SVG**: la posizione mostrata, con le frecce e le case disegnate a quella mossa (il tasto destro),
   le coordinate, un punto accanto al bordo del lato al tratto, il Nero in basso quando tocca al Nero (se spuntato),
   l'ultima mossa (se spuntato) e una didascalia sotto la scacchiera, che inizia come *Muove il Bianco* e si scrive come
@@ -2114,15 +2616,16 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   fascia, la mossa sotto la scacchiera, l'ultima mossa evidenziata e le frecce della partita, come spuntato. Viene
   creata in background, con il suo avanzamento e *Annulla*, e il suo peso stimato prima: sopra i 2 MB, il pannello dice
   che è pesante per un messaggio o un forum, e propone un tratto o una dimensione più piccola.
-- **Stampa · PDF**: un PDF creato da RookStudio, identico su ogni sistema, con l'anteprima che è la pagina esatta.
-  *Apri per stampare* (Invio, <kbd>Ctrl</kbd>+<kbd>P</kbd>) lo passa al lettore del sistema, che stampa; *Salva il
-  PDF…* lo conserva dove sceglie. La carta è A4 o Letter, secondo la lingua e il paese del sistema, o come scelto. Una
-  partita si stampa su una o due colonne, con le intestazioni in cima alla pagina, con diagrammi ai suoi momenti chiave
-  (gli errori del resoconto, altrimenti le mosse segnate !!, ??, ? e !), a ogni commento con frecce o case (o `[#]`),
-  ogni 10 mosse, o nessuno; i commenti dell'assistente e le valutazioni accanto alle mosse quando spuntati. Il suo testo
-  si può selezionare e copiare: i suoi caratteri sono incorporati, Inter, e il carattere cinese del sistema quando la
-  pagina ha caratteri cinesi. Quando il sistema non ha un lettore di file PDF, il PDF viene salvato e si apre la sua
-  cartella.
+- **Stampa · PDF**: un PDF creato da RookStudio, identico su ogni sistema, con l'anteprima che è la pagina esatta. *Apri
+  per stampare* (Invio, <kbd>Ctrl</kbd>+<kbd>P</kbd>) lo passa al lettore del sistema, che stampa; *Salva il PDF…* lo
+  conserva dove sceglie. La carta è A4 o Letter, secondo la lingua e il paese del sistema, o come scelto. Una partita si
+  stampa su una o due colonne, con le intestazioni in cima alla pagina, con diagrammi ai suoi momenti chiave (gli errori
+  del resoconto, altrimenti le mosse segnate !!, ??, ? e !), a ogni commento con frecce o case (o `[#]`, o un diagramma
+  segnato con Ctrl+D), ogni 10 mosse, o nessuno; i commenti dell'assistente e le valutazioni accanto alle mosse quando
+  spuntati; le immagini dei commenti sotto di essi; un commento scritto in più lingue nella lingua dell'interfaccia o in
+  tutte (*Commenti in*). Il suo testo si può selezionare e copiare: i suoi caratteri sono incorporati, Inter, e il
+  carattere cinese del sistema quando la pagina ha caratteri cinesi. Quando il sistema non ha un lettore di file PDF, il
+  PDF viene salvato e si apre la sua cartella.
 - **PGN**, dalla pagina Database: la partita scelta o le partite del filtro. *Scrivi i nomi nelle partite*
   (disattivato all'inizio, le partite come sono state lette) scrive il Bianco e il Nero come li ha la tabella dei nomi
   del database (si veda [Nomi dei giocatori](#nomi-dei-giocatori)), con gli ID FIDE e i titoli dei giocatori quando li
@@ -2706,7 +3209,7 @@ database: le loro partite si elencano e si cercano come quelle di un database, a
 mostrate (le partite che un torneo termina, un file che è cresciuto o cambiato). Non vengono né importati né rimossi.
 
 ### Database ChessBase
-<!-- en: chessbase-databases 3da99106 -->
+<!-- en: chessbase-databases 969d4ed7 -->
 
 Un database ChessBase trascinato sulla pagina Database, o scelto con *Importa un file…*, viene copiato in un database
 RookStudio: il suo .cbh o .2cbh (o uno qualsiasi dei suoi file), o un suo archivio, .cbv o .cbz per un .cbh, .2cbv o
@@ -2716,13 +3219,13 @@ ChessBase vengono solo letti, e accanto a loro non viene scritto niente; un arch
 La password di un .cbz o di un .2cbz si scrive sulla scheda (Invio nel campo avvia la copia) e non viene conservata;
 una password sbagliata viene segnalata lì subito, da riscrivere, prima che venga copiato qualsiasi cosa.
 
-La copia conserva le mosse e le loro varianti, i commenti prima e dopo le mosse (un testo in più lingue: prima
-l'inglese, poi le altre), i simboli, le case e le frecce colorate, gli orologi e il tempo impiegato, le valutazioni dei
-motori, le medaglie (un tag *Medals*), le posizioni critiche e le cadenze. Domande di allenamento, immagini, suoni e
-video, link web, partite citate, strutture pedonali e percorsi dei pezzi, colori delle varianti e i testi (articoli)
-restano fuori: il rapporto alla fine li conta per tipo. Se lo importa di nuovo (con nuove partite aggiunte in
-ChessBase nel frattempo), entrano solo le nuove partite. I nomi dei giocatori vengono scritti come li scrive il
-database, «Cognome, Nome».
+La copia conserva le mosse e le loro varianti, i commenti prima e dopo le mosse (un testo in più lingue mantiene
+ciascuna lingua a sé, si veda [Un commento in più lingue](#un-commento-in-più-lingue)), i simboli, le case e le frecce
+colorate, gli orologi e il tempo impiegato, le valutazioni dei motori, le medaglie (un tag *Medals*), le posizioni
+critiche e le cadenze. Domande di allenamento, immagini, suoni e video, link web, partite citate, strutture pedonali e
+percorsi dei pezzi, colori delle varianti e i testi (articoli) restano fuori: il rapporto alla fine li conta per tipo.
+Se lo importa di nuovo (con nuove partite aggiunte al database nel frattempo), entrano solo le nuove partite. I nomi dei
+giocatori vengono scritti come li scrive il database, «Cognome, Nome».
 
 ### Database Scid
 <!-- en: scid-databases dabf9889 -->

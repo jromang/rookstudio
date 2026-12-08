@@ -149,6 +149,7 @@ TEST_CASE("earlier games: the strongest game's departure as a short variation, t
     CHECK(f.reached);
     CHECK(f.book_plies == 12);
     CHECK(f.book_games == 5);
+    CHECK(f.theory_games == 5);  // the options', for the first comment's words
     REQUIRE(f.novelty);
     CHECK(*f.novelty == 13);
     REQUIRE(f.notes.size() == 2);

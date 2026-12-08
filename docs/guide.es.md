@@ -309,7 +309,7 @@ retira (y su copia, salvo que otro motor la tenga). El logo puede cambiarse mien
 logotipos estén desactivados, la ficha lo dice, con *Mostrar los logotipos*.
 
 ### El aspecto del tablero y la entrada de jugadas
-<!-- en: the-boards-display-and-input c34d5a8a -->
+<!-- en: the-boards-display-and-input 7607688d -->
 
 En una vista para estudiar, *Apariencia* tiene las opciones propias del espacio Ajedrez para sus tableros (el Tablero
 de estudio, las partidas jugadas en él, la presentación de una lista); los tableros del espacio Motores conservan sus
@@ -330,12 +330,16 @@ coordenadas en las casillas, y su entrada:
   Serif, Noto Serif o Liberation Serif en Linux, Georgia o Times en Windows y macOS; sin ninguna, se usa la fuente de la
   interfaz, y la página lo dice) o *Ancho fijo*; al 90, 100, 115 o 130 % del tamaño de la interfaz; y sus piezas como
   las *Figuras* del juego, *Las letras de la interfaz*, o las letras de otro idioma (inglés K Q R B N, alemán K D T L
-  S, francés R D T F C…), para leer un libro escrito en él. El PGN conserva las letras inglesas.
+  S, francés R D T F C…), para leer un libro escrito en él. El PGN conserva las letras inglesas. *Diagramas*: los
+  pequeños tableros en la notación, después de *Las marcadas*, después de estas y de los momentos clave de la revisión,
+  o *Ninguno* (consulte [Las herramientas del comentarista](#las-herramientas-del-comentarista)).
+- **Ortografía**: los diccionarios de los idiomas de los comentarios, cada uno con su tamaño y su licencia, que se
+  descargan o se quitan aquí (consulte [Las herramientas del comentarista](#las-herramientas-del-comentarista)).
 
 Cada opción se ve enseguida en el pequeño tablero de al lado y en la página Tablero.
 
 ### Sonidos en sus partidas
-<!-- en: sounds-in-your-games 1d26c43c -->
+<!-- en: sounds-in-your-games f2122b48 -->
 
 En una vista para estudiar, *Apariencia* > *Sonidos* reemplaza la línea de los sonidos de las jugadas por una tabla.
 *Sonidos en sus partidas* los activa (desactivados al principio), con su *Volumen*; luego cada sonido se marca donde se
@@ -350,7 +354,9 @@ oye:
 Una jugada reproduce el más fuerte de sus sonidos que esté marcado: el final, un jaque, una captura, una jugada. *Un
 sonido cuando el análisis da un vuelco* reproduce dos notas ascendentes cuando el análisis del Tablero de estudio cambia
 un peón o más, o encuentra un mate, para que usted levante la vista a tiempo; nunca durante una partida. Los sonidos los
-genera el programa; sin dispositivo de sonido, el registro dice por qué y el programa permanece en silencio.
+genera el programa; sin dispositivo de sonido, el registro dice por qué y el programa permanece en silencio. El
+micrófono que escucha una lección también se elige ahí, en la fila *Micrófono* bajo la tabla: consulte [Una lección
+grabada en el tablero](#una-lección-grabada-en-el-tablero).
 
 ### El tablero 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -386,7 +392,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts e47f50f2 -->
+<!-- en: keyboard-shortcuts 24264afa -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -418,26 +424,46 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | El Tablero de estudio | Ir a una jugada por su número |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | El Tablero de estudio | Buscar una jugada o una palabra de los comentarios; <kbd>Intro</kbd>, <kbd>Mayús</kbd>+<kbd>Intro</kbd>: la siguiente, la anterior |
 | <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | El Tablero de estudio | El símbolo de la posición tras la jugada: `=`, `+=`, `+/-`, `+-` y los de las negras, `~` poco clara |
-| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un comentario que se está escribiendo | Un enlace: una partida que citar, o una página web |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un comentario que se está escribiendo | Un enlace: una partida que citar, una página web o una imagen; <kbd>←</kbd> <kbd>→</kbd> de uno a otro |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | Un comentario que se está escribiendo | El idioma siguiente del comentario; en el último: el inglés, o si no la lista de idiomas |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | La lista de idiomas de un comentario | Elegir un idioma; añadirlo (o el código escrito); volver al comentario |
 | <kbd>Esc</kbd> | La página Tablero | Devolver la partida tras mostrar una línea; soltar la pieza cogida; una partida seguida desde un mosaico: volver al mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista para estudiar | Abrir un archivo PGN en la página Tablero; una partida nueva allí |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Tab</kbd> | Una vista para estudiar | Las partidas recientes; al soltar Ctrl se abre la elegida |
 | <kbd>Intro</kbd> | La página Inicio | Retomar la partida en el tablero |
 | Una letra de una jugada | El Tablero de estudio | Escribir la jugada: se ofrecen las jugadas legales que empiezan así, con las letras del idioma de la interfaz o con las inglesas; <kbd>↑</kbd> <kbd>↓</kbd> eligen, Intro la juega |
+| Una cifra | El Tablero de estudio | El campo de jugada, para un tiempo de reloj tras la jugada (`1:12`, `+3:40`) o el resultado (`1-0`, `0-1`, `1/2`) |
+| <kbd>Tab</kbd> | El campo de jugada, *No es una jugada legal aquí* | Conservar la jugada tal como está escrita, al final de una línea: queda en espera en naranja para repararla |
+| <kbd>Intro</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | El panel de reparación de las jugadas en espera | Aceptar la jugada elegida; elegir una; dejarlas en espera; revertir la reparación |
 | <kbd>Intro</kbd>, <kbd>Mayús</kbd>+<kbd>Intro</kbd> | El Tablero de estudio | Un comentario tras la jugada, antes de ella |
 | <kbd>!</kbd> <kbd>?</kbd> | El Tablero de estudio | El símbolo de la jugada; dos signos seguidos: `!!`, `??`, `!?`, `?!` |
 | <kbd>Supr</kbd> | El Tablero de estudio | Borrar las jugadas desde la mostrada |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> | El Tablero de estudio | Promover la variante un nivel, hasta la línea principal |
+| <kbd>Alt</kbd>+<kbd>V</kbd>, <kbd>Alt</kbd>+<kbd>Mayús</kbd>+<kbd>V</kbd> | El Tablero de estudio | Plegar o desplegar la variante en la que está; plegar todas las variantes salvo la línea en la que está |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd> | El Tablero de estudio | Marcar un diagrama después de la jugada mostrada; otra vez: quitarlo |
+| <kbd>Alt</kbd>+<kbd>0</kbd> | El Tablero de estudio | Una jugada nula: el bando al que le toca pasa |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> | El Tablero de estudio | Deshacer, rehacer |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>S</kbd> | El Tablero de estudio | Guardar la partida; guardar una copia en otro sitio |
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | El Tablero de estudio | La partida anterior, la siguiente de la lista de la que vino |
+| <kbd>Ctrl</kbd>+<kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | Una partida de un evento en el Tablero de estudio | Guardarla y abrir la siguiente por escribir; la partida anterior, la siguiente, por orden de ronda y tablero |
 | <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>C</kbd> | El Tablero de estudio | El diagrama de la posición al portapapeles, como imagen |
 | <kbd>Alt</kbd>+<kbd>H</kbd> | El Tablero de estudio | Desplegar las cabeceras de la partida (una pista durante una partida contra un motor) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | El Tablero de estudio | Las pestañas Notación, Análisis, Árbol, Referencias, Preguntas y Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | El Tablero de estudio | El asistente comenta la jugada |
+| <kbd>Alt</kbd>+<kbd>C</kbd> | Mientras se graba una lección | Un capítulo nuevo; <kbd>Intro</kbd> conserva su título, <kbd>Esc</kbd> su nombre por defecto |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, luego <kbd>1</kbd> … <kbd>8</kbd> | El Tablero de estudio | La barra de capas; activar o desactivar cada capa |
 | <kbd>Alt</kbd>+<kbd>L</kbd> | El Tablero de estudio | Partidas como esta, en lugar de las pestañas; otra vez, o Esc: las pestañas |
-| <kbd>Espacio</kbd> | El Tablero de estudio | Reproducir la partida automáticamente; otra vez: detenerla |
+| <kbd>Espacio</kbd> | El Tablero de estudio | Reproducir la partida automáticamente; otra vez: detenerla (con un vídeo o una lección junto a la partida: reproducirlo o pausarlo) |
+| <kbd>Espacio</kbd>, <kbd>Mayús</kbd>+<kbd>←</kbd>, <kbd>Mayús</kbd>+<kbd>→</kbd> | Un vídeo o una lección junto a la partida | Reproducir o pausar; diez segundos atrás, adelante |
+| <kbd>→</kbd> | Un vídeo sincronizado con las jugadas | Ir a la jugada siguiente y marcarla en el tiempo del vídeo |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | La tarjeta de un vídeo que adjuntar | Adjuntarlo; cancelar, o detener la copia |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | El Tablero de estudio | Grabar una lección, o continuar la de la partida; otra vez: detener |
+| <kbd>Alt</kbd>+<kbd>←</kbd>, <kbd>Alt</kbd>+<kbd>→</kbd> | Una lección reproducida | El capítulo anterior, el siguiente |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | La tarjeta de una lección | Abrir los ajustes de sonido, conservar la grabación interrumpida, quitar la lección; cerrar, más tarde, cancelar |
+| <kbd>Esc</kbd> | La imagen ampliada de un comentario | De vuelta a las jugadas |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | La hoja *Fusionar una partida…* | Elegir una partida; fusionar; de vuelta a las jugadas (mientras se fusionan partidas: cancelar) |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>F3</kbd>, <kbd>Mayús</kbd>+<kbd>F3</kbd>, <kbd>Esc</kbd> | Dos partidas comparadas | Recorrer la columna elegida; la diferencia siguiente, la anterior; de vuelta a A, luego el fin de la comparación |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | La hoja *Anotar con partidas anteriores…* | Escribirlo todo; de vuelta a las jugadas (mientras se leen las partidas: cancelar) |
 | <kbd>Espacio</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | La presentación de una lista | Pausa, la partida siguiente, fin de la presentación |
 | <kbd>Alt</kbd>+<kbd>Intro</kbd> | La paleta de comandos | Una tecla propia para el comando elegido |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | El Tablero de estudio | ¿Por qué no? La jugada probada frente a la de la partida, o la de la partida frente a la mejor de la revisión |
@@ -479,6 +505,7 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd> | Una lista de partidas | Recorrer la lista, abrir la partida |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | La página Bases de datos | El panel de búsqueda |
 | <kbd>Esc</kbd> | La página Bases de datos | Cerrar el panel de búsqueda, luego la lista |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> | La hoja de las partidas de un evento | Crear las partidas (<kbd>Ctrl</kbd>+<kbd>Z</kbd> las revierte mientras ninguna tenga jugadas); salir de la hoja; completar el nombre de un jugador |
 | <kbd>Ctrl</kbd>+<kbd>Av Pág</kbd>, <kbd>Ctrl</kbd>+<kbd>Re Pág</kbd> | El dosier de un jugador | La pestaña siguiente, la anterior |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | El dosier de un jugador | Elegir entre homónimos, guardar la elección; deshacerla |
 | <kbd>Esc</kbd> | El dosier de un jugador | Volver a la página desde la que se abrió |
@@ -517,11 +544,13 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | El modo sin interfaz gráfica | Detenerse tras las partidas en juego |
 
 ### Sus teclas, y restablecer los ajustes
-<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+<!-- en: your-keys-and-settings-back-to-their-defaults 9478624c -->
 
 En una vista para estudiar, **Ajustes** > *Teclas* enumera los comandos cuya tecla se puede cambiar, según dónde actúan
-(*En todas partes*, *El Tablero*, *La lista de partidas*), con una búsqueda por nombre o por tecla. *Cambiar* y luego
-una tecla se la da al comando; Esc la deja como estaba. Una tecla del sistema (copiar, pegar, cortar, seleccionar todo,
+(*En todas partes*, *El Tablero*, *La lista de partidas*, *Mientras se graba una lección*), con una búsqueda por nombre
+o por tecla. Las teclas de *Mientras se graba una lección* sustituyen a las del Tablero mientras se graba una lección:
+Alt+C empieza ahí un capítulo nuevo, y en otro caso comenta la jugada en el Tablero. *Cambiar* y luego una tecla se la
+da al comando; Esc la deja como estaba. Una tecla del sistema (copiar, pegar, cortar, seleccionar todo,
 deshacer, rehacer, Esc, Intro, Tab, las flechas) se rechaza, y también una letra o una cifra sola para el Tablero, donde
 empieza una jugada escrita: mantenga pulsada Alt o Ctrl con ella, o elija una tecla de función. Cuando la tecla ya es de
 otro comando, en el mismo lugar o en todas partes, la página dice de cuál antes de que nada cambie: *Quitársela*, o
@@ -1312,7 +1341,7 @@ encima; Esc, un clic en el tablero o un paso por la partida devuelven la partida
 es una insignia en su casilla, y la respuesta que esperaba su motor, una flecha discontinua.
 
 ### Variantes
-<!-- en: variations f4e65c3b -->
+<!-- en: variations 9c7bf428 -->
 
 Una jugada hecha en el tablero donde la partida siguió otro camino empieza una variante: la partida se queda como llegó,
 con sus análisis y su gráfico. Las jugadas muestran las variantes entre paréntesis tras la jugada que reemplazan,
@@ -1321,7 +1350,10 @@ variante. Un clic derecho en una jugada de una variante la promueve (pasa a ser 
 a partir de ahí pasan a ser la variante), la borra junto con las que parten de ella, o la copia. *Copiar PGN* escribe
 las variantes, y se leen las de un archivo PGN abierto, anidadas a cualquier profundidad, con sus comentarios y símbolos
 (una jugada que no se puede jugar solo termina su variante). El gráfico, los análisis y los juicios son los de la
-partida; en una variante, el gráfico marca dónde sale de la partida.
+partida; en una variante, el gráfico marca dónde sale de la partida. En el Tablero de estudio, cada variante empieza en
+una línea propia, en el color de su profundidad, y se pliega (consulte [Las herramientas del
+comentarista](#las-herramientas-del-comentarista)). Otras partidas pueden pasar a ser variantes de esta, o leerse junto
+a ella: consulte [Fusionar y comparar partidas](#fusionar-y-comparar-partidas).
 
 ### Las jugadas, la tabla y la revisión
 <!-- en: the-moves-the-table-and-the-review 7880f8d8 -->
@@ -1558,12 +1590,13 @@ pestañas. Una ventana demasiado estrecha para dos paneles junto al tablero vuel
 hasta que sea más ancha. Ningún panel flota nunca aparte.
 
 ### Notación
-<!-- en: notation f6d73b96 -->
+<!-- en: notation 18ec258b -->
 
 La notación se escribe en su sitio, sin ningún cuadro de diálogo:
 
 - **Comentarios**: Intro escribe un comentario tras la jugada mostrada, Mayús+Intro uno antes de ella; Intro lo guarda,
-  Esc lo descarta. Un clic en un comentario lleva a su jugada, un doble clic lo corrige.
+  Esc lo descarta. Un clic en un comentario lleva a su jugada, un doble clic lo corrige. Un comentario se puede escribir
+  en varios idiomas (consulte [Un comentario en varios idiomas](#un-comentario-en-varios-idiomas)).
 - **Símbolos**: `!` y `?` escritos ponen el símbolo de la jugada, y un segundo signo justo después forma el par (`!!`,
   `??`, `!?`, `?!`); `=`, `~` y pares como `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` ponen el de la posición (igualada, poco
   clara, ventaja de las blancas o de las negras, ligera, clara o decisiva). La barra sobre las jugadas tiene todos los
@@ -1575,7 +1608,8 @@ La notación se escribe en su sitio, sin ningún cuadro de diálogo:
   es*, *con la idea* y los de su clase se muestran delante de su jugada, como los imprimen los libros, y se escriben
   tras ella en el PGN. Un símbolo puesto otra vez se quita; al pasar el ratón por una jugada se nombran sus símbolos.
 - **Enlaces**: Ctrl+L mientras se escribe un comentario abre una tarjeta debajo: una partida que citar (la elegida en la
-  lista de una base de datos, o una reciente) o, tras →, una página web con su texto y su dirección. En la notación, una
+  lista de una base de datos, o una reciente), una página web con su texto y su dirección, o una imagen (consulte [Una
+  imagen en un comentario](#una-imagen-en-un-comentario)), con ← → para pasar de una a otra. En la notación, una
   partida citada es una pastilla con sus jugadores, su evento y su año: al pasar el ratón dice su fecha, su ronda y su
   base de datos, y un clic la abre en el Tablero en su jugada, y Ctrl+Tab vuelve; una partida que su base de datos ya no
   tiene con su número se busca por sus jugadores, su fecha y su ronda en sus bases de datos. Una página web es una
@@ -1588,6 +1622,12 @@ La notación se escribe en su sitio, sin ningún cuadro de diálogo:
   aparta de la partida* (*Ajustes* > *Apariencia*) pregunta cada vez.
 - **Supr** borra las jugadas desde la mostrada; **Alt+↑** promueve la variante un nivel, hasta llegar a la línea
   principal.
+- **Una planilla**: una jugada escrita que no se puede hacer se conserva tal como está escrita con Tab, y queda en
+  espera en naranja con las siguientes hasta que se repara (consulte [Una planilla transcrita, y las partidas de un
+  evento](#una-planilla-transcrita-y-las-partidas-de-un-evento)).
+- **Partidas largas comentadas**: las variantes en un color por profundidad y plegadas, los diagramas (Ctrl+D), las
+  jugadas nulas (Alt+0), la partida que empieza en una jugada posterior y la ortografía de los comentarios (consulte
+  [Las herramientas del comentarista](#las-herramientas-del-comentarista)).
 - **Por una partida larga**: ↓ entra en la variante que reemplaza a la jugada siguiente, ↓ otra vez en la siguiente
   junto a ella, y ↑ vuelve a la línea de la que sale (la línea elegida de la pestaña Árbol conserva ↑ ↓). **Ctrl+G** va
   a una jugada por su número: `34` la de las blancas, `34…` o `34b` la de las negras, en la línea mostrada. **Ctrl+F**
@@ -1617,14 +1657,54 @@ cual. La línea bajo las jugadas elige lo que se muestra junto a ellas: la evalu
 tiempo, o nada (también con Ctrl+K). El PGN no cambia: Ctrl+S y *Copiar PGN* vuelven a escribir el comentario de cada
 motor tal como se leyó, con todos sus campos, mientras los datos de la jugada sigan siendo los mismos.
 
+### Un comentario en varios idiomas
+<!-- en: a-comment-in-several-languages d057e37d -->
+
+Un comentario se puede escribir en varios idiomas, para los lectores de cada uno (otros programas los llaman comentarios
+multilingües). No se traduce nada: cada texto es el que alguien escribió.
+
+- **Lectura.** La notación muestra el comentario en el idioma de la interfaz, o si no en inglés, o si no en el primer
+  idioma en que se escribió; un texto escrito sin idioma se muestra a todos los lectores, antes que él. Unas pequeñas
+  pastillas tras el comentario (*EN FR DE*) nombran sus idiomas, con el mostrado enmarcado: un clic en otro lo muestra,
+  para ese comentario, hasta que se cierre RookStudio. Al pasar el ratón por una pastilla se nombra su idioma.
+- **Escritura.** Intro sobre la jugada abre el comentario como antes, con *+ un idioma* sobre su campo: el comentario
+  tiene entonces ahí una pestaña por idioma, con la del idioma en que se escribe enmarcada, y un clic en otra lleva a
+  ella. **Alt+L** pasa a la pestaña siguiente; en la última añade el inglés cuando el comentario no lo tiene, y si no
+  abre la lista de idiomas: los ocho del programa por sus propios nombres, y cualquier otro por su código (`nl`, `pl`,
+  `pt-br`), ↑ ↓ e Intro, Esc de vuelta al comentario. Cuando un segundo idioma se une a un comentario escrito sin
+  pestaña, ese texto toma el idioma de la interfaz. Ctrl+K *Comentario en otro idioma…* abre el comentario de la jugada
+  mostrada con la lista. Una pestaña vaciada quita su idioma cuando Intro guarda el comentario; si el único idioma que
+  queda es el de la interfaz, el comentario vuelve a ser uno normal. Fuera del comentario, Alt+L sigue siendo *Partidas
+  como esta*.
+- **En el PGN**, cada idioma es un comentario propio, abierto por su marca:
+  `18. Rxf2! {[%lang en] The only move…} {[%lang fr] Le seul coup…} 18... Qxf2`. Otro programa los muestra uno tras
+  otro; RookStudio los vuelve a leer tal como estaban, y escribir lo que se leyó no cambia nada. Un comentario escrito
+  en un solo idioma sin pestaña sigue siendo un comentario normal.
+- **Los comentarios del asistente** se marcan con el idioma en que están escritos (francés o inglés). Una vez corregido,
+  el comentario del asistente pasa a ser suyo, en el mismo idioma. *Anotar la partida* añade sus frases a un comentario
+  normal como texto normal, y a un comentario en varios idiomas en el de la interfaz.
+- **Un texto normal junto al idioma de la interfaz.** Un comentario de otra procedencia puede contener un texto sin
+  marca junto a un texto en el idioma de la interfaz: su pestaña se llama *Sin marca*, y todos los lectores lo ven.
+  Cuando se añade otro idioma, se une al texto de la interfaz, delante de él.
+- **Importaciones.** Una base de datos CBH o 2CBH importada conserva los idiomas de sus textos, cada uno en el suyo; un
+  texto de cualquier idioma queda como texto normal.
+- **La búsqueda** en una base de datos y **Ctrl+F** en la partida buscan en todos los idiomas. Las notas de teoría de la
+  pestaña Árbol y las tarjetas de entrenamiento del repertorio muestran el de la interfaz.
+- **Exportaciones.** La página HTML de una partida muestra el idioma del navegador del lector, y los demás a un clic en
+  sus pastillas. El PDF imprime los comentarios en el idioma de la interfaz, o en todos, cada uno tras su código:
+  *Comentarios en* en la hoja Exportar, que se muestra cuando la partida tiene comentarios en varios idiomas. Los
+  archivos PGN, *Copiar PGN* y Ctrl+S conservan todos los idiomas. Un estudio de Lichess recibe todos los idiomas, un
+  comentario por cada uno; Lichess muestra sus textos sin las marcas.
+
 ### Limpiar una partida
-<!-- en: cleaning-a-game 9405eb35 -->
+<!-- en: cleaning-a-game b53bc027 -->
 
 *Limpiar la partida…* (Ctrl+K) muestra una hoja en lugar de las jugadas: toda la partida, o lo que viene tras la
 jugada mostrada, y una casilla de verificación por cada parte con cuántas tiene la partida: sus comentarios, los del
 asistente, las variantes, los símbolos, las flechas y casillas, las evaluaciones, los tiempos de reloj, las preguntas
-de entrenamiento, las posiciones críticas. Lo que se quita se dice antes de que Intro lo quite; Ctrl+Z lo recupera.
-Las casillas de verificación recuerdan su última elección.
+de entrenamiento, las posiciones críticas, y una línea que corta las variantes a una longitud (consulte [Las
+herramientas del comentarista](#las-herramientas-del-comentarista)). Lo que se quita se dice antes de que Intro lo
+quite; Ctrl+Z lo recupera. Las casillas de verificación recuerdan su última elección.
 
 Las partidas de una base de datos se limpian de la misma manera: **N** en la barra de las partidas elegidas (o Ctrl+K,
 *Limpiar las partidas elegidas…*) muestra la hoja en lugar de la lista, para las partidas elegidas, las del filtro o
@@ -1632,6 +1712,200 @@ las de toda la base de datos. Lo que contienen se cuenta en segundo plano, y la 
 plano, con su progreso y *Cancelar*; Ctrl+Z la deshace, y por encima de 1.000 partidas antes se guarda una versión de
 la base de datos (consulte [Copias de seguridad y versiones](#copias-de-seguridad-y-versiones)). La exportación PGN
 tiene las mismas partes bajo *Qué conserva*, sin cambiar la base de datos.
+
+### Las herramientas del comentarista
+<!-- en: the-annotators-tools 1f6ff6a1 -->
+
+Las partidas largas comentadas tienen sus propias herramientas en el Tablero de estudio. Cada cambio que hacen se
+deshace con Ctrl+Z; plegar no cambia nada en la partida.
+
+- **Variantes plegadas.** Cada profundidad de variante tiene su color y su sangría: azul, verde, violeta, y otra vez
+  azul; cada una empieza en una línea propia, y la línea de la que sale continúa debajo. Un clic en **▾** pliega una
+  variante, en **▸** la despliega. Plegada, muestra su primera jugada y lo que oculta: *18.Kg1? … (13 jugadas, 2
+  variantes dentro)*. **Alt+V** pliega o despliega la variante en la que está (en las jugadas de la partida, la primera
+  tras la jugada mostrada); **Alt+Mayús+V** pliega todas las variantes salvo la línea en la que está. *Plegar todo*,
+  *Todo salvo esta línea* y *Desplegar todo* están sobre la notación, junto a *Variantes*, y en Ctrl+K (*Plegar todas
+  las variantes*, *Plegar todo salvo esta línea*, *Desplegar todas las variantes*). Entrar en una variante plegada (un
+  clic, las flechas, Ctrl+G, Ctrl+F) la despliega. El plegado se guarda con la partida mientras RookStudio está abierto
+  (Ctrl+Tab, las partidas recientes), y nunca se escribe en el PGN. Otros programas lo llaman contraer y expandir las
+  variantes.
+- **Análisis largos cortados.** *Limpiar la partida…* tiene una línea más: *Variantes cortadas a [6] medias jugadas*.
+  Una variante más larga se corta tras ellas, y las variantes que salen de ella después del corte se van con ella; los
+  comentarios y símbolos de las jugadas conservadas se quedan. La hoja lo cuenta primero (*1 línea cortada, 2 jugadas
+  quitadas (18.Kg1… termina en 20…Nfxd3+)*), en toda la partida o tras la jugada mostrada, y en las partidas de una base
+  de datos en segundo plano, como las demás partes.
+- **Un diagrama.** **Ctrl+D**, o **⊞** al final de la primera fila de símbolos, marca un diagrama después de la jugada
+  mostrada, y lo vuelve a quitar. Se escribe `$220` en el PGN, que el PDF dibuja como un diagrama. La notación dibuja un
+  pequeño tablero después de la jugada, desde el lado desde el que se muestra el tablero, con la jugada y sus flechas;
+  un clic sobre él lleva a la jugada. *Ajustes* > *Apariencia* > *Notación* > *Diagramas* elige cuáles: las marcadas,
+  las marcadas y los momentos clave de la revisión (sus errores y errores graves), o ninguno. Solo se dibujan los
+  diagramas a la vista.
+- **Una jugada nula.** **Alt+0** (o Ctrl+K *Hacer una jugada nula*, o `--` escrito en el campo de jugada) deja pasar al
+  bando al que le toca, para que el otro bando juegue dos veces y muestre su amenaza. Se muestra como **—** en la
+  notación y se escribe `--` en el PGN, como lo leen otros programas (también se lee `Z0`). Se rechaza en jaque: el
+  bando al que le toca debe responder primero al jaque.
+- **La partida empieza aquí.** El botón derecho sobre una jugada de la partida: *La partida empieza aquí* quita las
+  jugadas anteriores a ella y la propia jugada; la posición después de ella pasa a ser el inicio de la partida (las
+  etiquetas SetUp y FEN), el comentario de la jugada pasa a ser el primero de la partida, y sus flechas las de la
+  posición inicial. Las variantes que dejaban la partida antes de ella se van, y las jugadas posteriores conservan sus
+  notas. Solo en las jugadas de la partida, no dentro de una variante.
+- **Las jugadas de una variante en la partida.** El botón derecho sobre una variante: *Insertar sus jugadas en la
+  partida* (*Insertar sus jugadas en la línea que deja* para una variante dentro de otra) pone sus jugadas antes que las
+  de la línea que deja, que se vuelven a jugar después de ellas. Una jugada que ya no encaja queda en espera en naranja
+  con las siguientes, y el panel de reparación ofrece lo que más probablemente se quería escribir (consulte [Una
+  planilla transcrita, y las partidas de un evento](#una-planilla-transcrita-y-las-partidas-de-un-evento)); una línea
+  bajo la notación dice cuántas jugadas entraron y cuántas quedan en espera. Las variantes propias de la variante siguen
+  a sus jugadas. *Promover la variante* sigue ahí cuando las jugadas que reemplaza deben quedarse, como variante.
+- **Ortografía.** Mientras se escribe un comentario, las palabras que el diccionario de su idioma no conoce se subrayan
+  con una onda roja: el idioma de la pestaña en la que escribe (consulte [Un comentario en varios
+  idiomas](#un-comentario-en-varios-idiomas)), el de la interfaz para un comentario normal. Las jugadas y sus números,
+  las casillas, los números, los símbolos, las direcciones web, los comandos `[%…]`, las palabras en mayúsculas y los
+  nombres de los jugadores nunca se subrayan. El botón derecho sobre una palabra subrayada ofrece las palabras más
+  cercanas (un clic pone una en su lugar), *Añadir al diccionario* (guardado en su perfil, para ese idioma) e *Ignorar
+  aquí* (hasta que se cierre RookStudio). Cada idioma tiene un diccionario libre de alrededor de 1 MB (el ruso y el
+  portugués, más), que solo se descarga cuando usted lo pide: la primera vez que escribe en un idioma que no lo tiene,
+  una línea bajo el campo lo ofrece, y un clic muestra su licencia y su tamaño antes de *Descargar*. El inglés, el
+  francés, el alemán, el español, el italiano, el portugués (Brasil) y el ruso tienen uno; el chino, que no se escribe
+  en palabras separadas por espacios, no tiene ninguno. *Ajustes* > *Apariencia* > *Ortografía* lista los diccionarios,
+  con un botón para descargar o quitar cada uno.
+
+### Fusionar y comparar partidas
+<!-- en: merging-and-comparing-games cb42492c -->
+
+Otras partidas de la misma apertura, o dos copias comentadas de una misma partida, se pueden poner en la partida del
+Tablero de estudio, o leer junto a ella.
+
+**Fusionar.** Ctrl+K *Fusionar una partida…* muestra una hoja en lugar de las jugadas, *Fusionar partidas en esta*: las
+partidas recientes (las de Ctrl+Tab) y el portapapeles, cuando contiene un PGN de una partida o de varias, para elegir
+con ↑ ↓. En la lista de Bases de datos, elija partidas y use Ctrl+K *Fusionar en la partida del Tablero*; cuando el
+Tablero no tiene partida, la primera elegida se abre allí y las demás se fusionan en ella. Lo que se añade se muestra en
+azul en una vista previa de la notación, con un resumen debajo: *3 partidas: 2 variantes nuevas y 1 subvariante, 129
+jugadas añadidas*, y lo que pasó con cada partida. **Intro** fusiona, **Esc** vuelve atrás. Ctrl+Z lo revierte todo de
+una vez, y la partida solo se escribe en su base de datos con Ctrl+S, como siempre.
+
+- **Cada partida pasa a ser una variante donde deja la línea**, entera, con sus jugadores, su año y su resultado en un
+  comentario al final: *(6.Be2 cxd4 7.cxd4 Nh6 … 15.Na4 Qa5 Sorel – Vidal, 2019, ½-½)*. Sus propios comentarios,
+  símbolos y flechas en esas jugadas se conservan, y sus variantes que parten de ellas, como subvariantes. Marque *cada
+  variante cortada 10 medias jugadas después de la desviación* para conservar solo las diez primeras medias jugadas
+  después de que deje la línea, con *…* antes de sus jugadores; la casilla dice cuántas jugadas añade eso.
+- **Una partida que sigue una variante y la deja** pasa a ser una subvariante de esa variante: cuentan las partidas que
+  ya están en el árbol, incluidas las fusionadas antes que ella, y una partida va donde deja la línea más profunda que
+  siguió.
+- **Una partida que nunca deja la línea** no añade nada, y el resumen lo dice. Una que sigue una línea hasta su final y
+  continúa se añade tras la última jugada de esa línea.
+- **Las partidas se siguen por sus jugadas, no por sus posiciones.** Una partida que llega a una posición de la línea
+  por otro orden de jugadas (una transposición) se fusiona donde sus jugadas dejan la línea.
+- **Una partida que empieza desde otra posición** no se fusiona, y el resumen lo dice.
+
+**Dos copias de una misma partida.** Una partida con las mismas jugadas (o las primeras jugadas de la otra), o con los
+mismos jugadores y la misma fecha y cuyas jugadas solo difieren cerca del final, es una copia: las notas de ambas se
+conservan en las jugadas que comparten. Los símbolos, las flechas y las casillas se unen, sin repetir los mismos. Un
+comentario que solo tiene una copia se conserva tal cual; dos comentarios distintos en una misma jugada quedan uno tras
+otro, el segundo tras el nombre de su comentarista (*Prepara b4. Moreau: Preparando b4.*); un comentario idéntico se
+conserva una sola vez. Un comentario en varios idiomas sigue la misma regla en cada idioma (consulte [Un comentario en
+varios idiomas](#un-comentario-en-varios-idiomas)). El comentarista es la etiqueta Annotator de la copia, o si no su
+base de datos y su número, o si no *Copia 2*. Las variantes de la copia se fusionan donde parten, y un final distinto
+pasa a ser una variante. Las cabeceras de la partida siguen siendo las suyas.
+
+Más de 50 partidas se leen y se fusionan en segundo plano, con su progreso; Esc cancela. Otros programas lo llaman
+fusionar o unir partidas.
+
+**Comparar.** Ctrl+K *Comparar con…* ofrece las partidas recientes, la partida elegida en la lista de Bases de datos y
+la partida del portapapeles; en la lista de Bases de datos, Ctrl+K *Comparar con la partida del Tablero* toma la
+elegida. La pestaña Jugadas muestra entonces las dos partidas una junto a otra, alineadas jugada a jugada: los números
+de jugada, A (la partida del Tablero) y B. Las jugadas en las que las posiciones difieren están en naranja. Una banda
+dice dónde se separan: *Se separan en 11.Bh3 (A) / 11.h5 (B), y no vuelven a encontrarse. B juega Bh3 1 jugada después.*
+Cuando B llega a una posición posterior de A por otro orden de jugadas, dice dónde vuelven a encontrarse. Al pasar el
+ratón por una jugada se ven su comentario y sus símbolos.
+
+El Tablero sigue mostrando A, una partida a la vez. Un clic en una jugada de B muestra la posición de B, con *B* en la
+línea sobre el tablero, y A sin cambios; un clic en el tablero o Esc devuelve A. ← → recorren la columna elegida; **F3**
+va a la diferencia siguiente (donde se separan, donde una sigue sola, una jugada en la que una tiene notas que a la otra
+le faltan), **Mayús+F3** a la anterior. El análisis se queda en la posición de A: *Intercambiar A y B* hace de B la
+partida del Tablero, y A pasa a las partidas recientes. *Tomar B aquí como variante* añade las jugadas de B desde donde
+deja A como una variante de A, como lo haría una fusión. Para dos copias, la banda dice lo que cada una tiene que a la
+otra le falta (*Las mismas jugadas: B tiene 4 comentarios, 2 variantes y 3 símbolos que A no tiene*), un punto azul
+marca esas jugadas, y *Fusionar* une las notas de B a las de A. *Cerrar* o Esc termina la comparación. Otros programas
+lo llaman comparar partidas.
+
+Ni la fusión ni la comparación son posibles durante su propia partida en Lichess: cada una espera a su final.
+
+### Una planilla transcrita, y las partidas de un evento
+<!-- en: a-score-sheet-typed-and-an-events-games 6343c533 -->
+
+Una partida copiada de una planilla de papel se escribe jugada tras jugada en el campo de jugada (una letra o una cifra
+lo abre, Intro hace la jugada). Una planilla tiene sus despistes, y una jugada que no se puede hacer ya no detiene la
+escritura:
+
+- **Una jugada conservada tal como está escrita.** Cuando el campo de jugada dice *No es una jugada legal aquí*, **Tab**
+  conserva la jugada tal como está escrita, al final de una línea, y la planilla sigue. Queda en espera en naranja tras
+  la última jugada de la línea, enmarcada, con todas las jugadas escritas después de ella: en cuanto una jugada queda en
+  espera, las siguientes también, hasta que se repara. Una línea bajo la notación dice cuántas quedan en espera. No se
+  pierde nada: se guardan con la partida (Ctrl+S, y en su PGN como un comando `[%rs pending "…"]` tras la última jugada
+  de la línea, que se vuelve a leer tal como estaba), se conservan entre las partidas recientes (Ctrl+Tab) y en cada
+  deshacer.
+- **El panel de reparación**, bajo el campo de jugada, dice por qué no se puede hacer la primera jugada en espera
+  (*14.Nd3 no se puede jugar: no hay caballo que vaya a d3*, una pieza clavada, un jaque al que responder, dos piezas
+  que van allí, un signo de captura sin nada que tomar…) y ofrece las jugadas que más probablemente se querían escribir:
+  una letra mal leída (*la letra B leída como N*), una casilla mal leída (*la casilla d2 leída como d3*), el signo de
+  captura escrito u olvidado, otra pieza del mismo tipo, la jugada intercambiada con la siguiente del mismo bando, o un
+  par de jugadas olvidado antes de ella. Cada una dice hasta dónde se pueden hacer entonces las jugadas en espera:
+  *todas las 46, hasta 37.c7* u *11 jugadas, se detiene en 20.Qh5*, con una barra. Se ordenan por esa cuenta; a
+  igualdad, va primero la línea que menos cuesta justo después de la reparación (el material dos medias jugadas después:
+  una jugada que regala la dama a cambio de nada va detrás), luego una letra o una casilla antes que el signo de
+  captura, otra pieza o un intercambio de jugadas, y un par al final. Un par solo se ofrece cuando permite seguir con la
+  planilla al menos tan lejos como la mejor de las demás, para las tres jugadas del otro bando, como máximo, que
+  permiten llegar más lejos. La jugada elegida se muestra como una flecha en el tablero, y el ratón sobre una candidata
+  muestra sus jugadas.
+- **Sus teclas**: **Intro** acepta la jugada elegida (un campo de jugada vacío también la acepta), **1** a **4** eligen,
+  *Corregir a mano* pone la primera jugada en espera en el campo de jugada para escribirla como debería leerse, **Esc**
+  deja las jugadas en espera para más tarde (*Reparar* o Ctrl+K *Reparar las jugadas en espera* vuelve a mostrar el
+  panel), **Ctrl+Z** revierte una reparación. Tras una reparación, las jugadas en espera se vuelven a jugar: las que se
+  pueden hacer pasan a ser jugadas, y si otra no se puede hacer, el panel vuelve a mostrarse para ella.
+- **Un par olvidado.** Cuando solo una jugada del otro bando permite hacer la jugada en espera, el panel lo dice:
+  *21…Qh4 es la única jugada tras la cual Qxh4 sigue hasta tan lejos*. Cuando las jugadas olvidadas se hacen en el
+  tablero antes de ella, las jugadas en espera se hacen enseguida. Las jugadas del bando al que le toca que encajan
+  antes de ella las ordena su motor de análisis (una búsqueda corta de unos segundos en segundo plano, nunca durante una
+  de sus partidas jugadas en línea), o si no las partidas de los árboles de sus bases de datos, o si no el orden
+  alfabético; se ofrece la primera, y *Otra jugada antes de ella…* toma la que tiene su planilla.
+- **Ctrl+V** de una planilla entera que se detiene en una jugada hace las jugadas hasta ella; el resto queda en espera
+  en naranja, y se repara de la misma manera. Abrir un archivo PGN lo lee como antes: una línea se detiene en su primera
+  jugada ilegal.
+- **Un par insertado o quitado.** El botón derecho sobre una jugada de la notación ofrece *Insertar dos jugadas antes
+  de…* (el campo de jugada recibe las dos jugadas, una de cada bando: `Rf1 Qh4`) y *Quitar esta jugada y su respuesta*.
+  En ambos casos el resto de la línea se vuelve a jugar, con sus comentarios y sus tiempos; una jugada que ya no encaja
+  queda en espera en naranja, con el mismo panel, y una variante de una jugada que ya no se puede hacer se va.
+  *Reescribir esta jugada…* (o un doble clic en una jugada) abre el campo de jugada sobre ella: otra jugada ocupa su
+  lugar y el resto se vuelve a jugar. Ctrl+Z deshace cada una de estas acciones.
+
+**Tiempos de reloj.** Un tiempo escrito tras la jugada, en el mismo campo, se escribe con ella: `Bd3 1:12` es el tiempo
+restante después de la jugada (`[%clk]` en el PGN), `Bd3 +3:40` el tiempo que le llevó (`[%emt]`). `1:12` se lee como
+horas y minutos cuando el TimeControl de la partida da una hora o más, o ninguno, y como minutos y segundos por debajo
+de una hora; `1:12:30` son siempre horas, minutos y segundos, y el tiempo empleado es `+m:ss` o `+h:mm:ss`. Un tiempo
+solo (`1:12`) va a la jugada mostrada. Un tiempo imposible (`1:72`) se indica en el campo, y no se juega nada.
+Cuando la partida tiene tiempos, escritos o leídos, se muestran en pequeño y en gris tras cada jugada (no junto a la
+evaluación del motor de un torneo, que dice su propio tiempo), y en las barras de los jugadores como en las partidas
+jugadas en línea. `1-0`, `0-1` o `1/2` escrito en el campo de jugada, e Intro, es el resultado de la partida.
+
+**Las partidas de un evento.** Ctrl+K *Preparar las partidas de un evento…* muestra una hoja en lugar de la lista de la
+base de datos elegida: el evento, su lugar, la fecha de la primera ronda y el intervalo entre rondas (todas en un día,
+cada día, cada semana), el control de tiempo como lo escriben los jugadores (`90 min + 30 s`, `90+30`) o como lo hace el
+PGN (`5400+30`), y los jugadores, uno por línea con su Elo (`Martin, Paul 1920`; Tab completa un nombre con los de la
+base de datos). Los emparejamientos son un todos contra todos, según las tablas de Berger de la FIDE (con un número
+impar de jugadores, uno descansa en cada ronda; todas las partidas se crean a la vez), o ronda a ronda, como un suizo:
+la ronda 1 propuesta por Elo (la mitad superior contra la mitad inferior) o según el orden de la lista de jugadores (el
+primero contra el segundo…), con un clic en dos jugadores para intercambiarlos y ⇄ para los colores de un tablero;
+Ctrl+K *Añadir una ronda a …* añade la ronda siguiente, propuesta por puntuación, que se cambia de la misma manera. La
+vista previa muestra los tableros de una ronda y cuántas partidas se crearán. **Intro** las crea, vacías, cada una con
+sus cabeceras: Event, Site, la Date de su ronda, Round, Board, White, Black, sus Elo, TimeControl y Result `*`, en una
+sola escritura en la base de datos; **Ctrl+Z** las revierte mientras ninguna tenga jugadas; **Esc** sale de la hoja.
+
+Ctrl+K *Escribir la siguiente partida de …* abre en el Tablero la primera partida sin jugadas. Una franja sobre la
+notación dice dónde está: *Campeonato del club 2024 · ronda 3, tablero 2 · Garcia – Martin · 9 de 28 escritas*.
+**Ctrl+Intro** (*Guardar y siguiente*) guarda la partida en la base de datos y abre la siguiente sin jugadas, por orden
+de ronda y tablero; **Ctrl+←** y **Ctrl+→** van a la partida anterior y a la siguiente. *Rondas* despliega bajo la
+franja la cuadrícula de rondas y tableros: en gris una partida escrita, resaltada la que está en el Tablero, normal una
+por escribir; un clic la abre.
 
 ### Flechas y casillas
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1687,12 +1961,13 @@ posición* empieza una partida desde ella una vez que es posible (si no, la comp
 de Chess960 al azar* también están en Ctrl+K.
 
 ### Reproducir una partida automáticamente
-<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+<!-- en: replaying-a-game-by-itself 6418a088 -->
 
 En el Tablero de estudio, Espacio o el botón de reproducción junto a los botones de navegación reproduce la partida
 desde la jugada mostrada, una jugada cada 1, 2, 4 u 8 segundos (se elige junto al botón, y se conserva); una jugada
 comentada se queda el doble. Esc, una tecla de jugada o un clic en el tablero la detienen, y se detiene al final de la
-línea.
+línea. Mientras hay un vídeo o una lección junto a la partida, Espacio lo reproduce y lo pausa en su lugar (consulte [Un
+vídeo junto a la partida](#un-vídeo-junto-a-la-partida)).
 
 Las partidas de la lista de una base de datos se reproducen una tras otra como presentación: en la lista, Ctrl+K
 *Reproducir estas partidas como presentación* toma las partidas elegidas, si no la lista tal como está filtrada. El
@@ -1700,6 +1975,164 @@ tablero llena la página con los jugadores encima y debajo de él, la jugada y e
 nada que pulsar. Espacio pone en pausa, la flecha derecha pasa a la partida siguiente, Esc termina la presentación; tras
 la última partida vuelve a empezar, salvo que se haya elegido Ctrl+K *La presentación: detenerse tras la última
 partida*. Ni la reproducción ni la presentación empiezan durante una partida jugada en línea o contra un motor.
+
+### Un vídeo junto a la partida
+<!-- en: a-video-beside-the-game 170d4ac4 -->
+
+Un vídeo hecho en otro sitio (una lección filmada en el club, una retransmisión, un comentario grabado con otro
+programa) se puede adjuntar a la partida del Tablero de estudio y reproducir junto a ella, al compás de sus jugadas.
+
+**Adjuntarlo.** Ctrl+K *Adjuntar un vídeo…*, o *Adjuntar un vídeo…* en el menú de una jugada (clic derecho en la
+notación), abre el diálogo de archivos del sistema. RookStudio reproduce archivos MP4, MOV, MKV, WebM y Ogg cuyas
+imágenes están en H.264, HEVC, VP8, VP9 o AV1 y cuyo sonido está en AAC, MP3, Opus, Vorbis o FLAC; otro archivo se
+rechaza indicando en qué está. Una tarjeta en la página muestra entonces su nombre, su tamaño y su duración, y dos
+opciones:
+
+- *Copiarlo junto a la base de datos* (por defecto): la carpeta multimedia de la partida guarda una copia propia, que se
+  mueve con la base de datos. Un archivo grande se copia en segundo plano, con su progreso; Esc detiene la copia.
+- *Dejarlo donde está*: no se copia nada, y la partida enlaza con el archivo donde está. Si el archivo se mueve o se
+  borra, el panel del vídeo lo dice y ofrece *Buscarlo…*.
+
+Intro lo adjunta, Esc cancela. La partida tiene entonces una etiqueta `[Media "…"]`, que otros programas ignoran; Ctrl+S
+la guarda con la partida, como cualquier cambio.
+
+**Dónde se guarda.** Junto a la base de datos, en una carpeta propia: *Club 2024.fcgdb.media/k3v9x2qd/* (las letras son
+las de la partida, elegidas una vez). Una partida de un archivo PGN guarda sus archivos multimedia junto al archivo
+(*games.pgn.media/…*). Una partida que aún no está guardada en ningún sitio los guarda en su perfil hasta que se guarda
+en una base de datos, adonde se mueven; un archivo PGN en el que se guarda recibe una copia junto a él. La carpeta
+contiene el vídeo (cuando se copia) y `media.json`, que dice dónde está el vídeo y cuándo se llega a cada jugada.
+
+**Verlo.** El vídeo se sitúa sobre las pestañas de la columna, al ancho de la columna, sin superar alrededor del 40 % de
+la altura de la ventana, y más bajo cuando las jugadas necesitan el sitio: debajo, la notación conserva unas ocho líneas
+de jugadas, una cuarta parte de la ventana en una más grande. Cuando el vídeo quedaría por debajo de 120 píxeles, las
+barras de símbolos de la pestaña Jugadas y su párrafo de teclas dejan sitio a las jugadas: *Símbolos ▸* vuelve a mostrar
+las barras, y las teclas están en la descripción emergente de *(?)* a su lado, y con F1. En una ventana demasiado
+pequeña incluso para eso, el vídeo se pliega solo hasta su título, mientras su sonido y el seguimiento del tablero
+continúan; su flecha lo muestra igualmente a 120 píxeles. La flecha a su izquierda lo pliega (su sonido continúa) y × lo
+cierra (Ctrl+K *Mostrar el vídeo* lo vuelve a abrir). El tablero se queda donde está: una partida a la vez. Bajo el
+tablero:
+
+- *−10 s*, *▶ 06:40 / 18:05* (reproducir o pausar), *+10 s*, y *1× · 1.5×*: a 1.5× la voz conserva su tono;
+- la línea de tiempo: un clic o un arrastre lleva allí; una marca señala cada jugada sincronizada con él.
+
+<kbd>Espacio</kbd> reproduce y pausa mientras el vídeo está ahí (si no, reproduce la partida automáticamente),
+<kbd>Mayús</kbd>+<kbd>←</kbd> y <kbd>Mayús</kbd>+<kbd>→</kbd> van diez segundos atrás y adelante; estas teclas se pueden
+cambiar (consulte [Sus teclas, y restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)). El vídeo se pausa al
+salir del Tablero.
+
+**Sincronizarlo con las jugadas.** Active *Sincronizar con las jugadas* sobre el vídeo, y reprodúzcalo: cuando se llega
+a una jugada en el vídeo, haga clic en ella en la notación, o pulse <kbd>→</kbd> para ir a la jugada siguiente. La
+jugada se marca en el tiempo del vídeo: *▶ 6:40* en azul y en pequeño delante de ella. Un clic derecho en la marca, o en
+la jugada, ofrece *Quitar su tiempo*. Desactive *Sincronizar con las jugadas* para mirar.
+
+**Reproducirlo.** Con la sincronización desactivada y el vídeo en marcha, el tablero va a la última jugada marcada cuyo
+tiempo ya ha pasado, y la notación la muestra. Un clic en una jugada marcada, o en su *▶ 6:40*, lleva a su momento en el
+vídeo; una jugada sin marca no le hace nada al vídeo. Una marca se queda en su jugada sea lo que sea lo que se añada, se
+borre o se comente en otro lugar de la partida; solo se pierde cuando cambia una jugada que lleva a ella.
+
+**Copias y borrados.** Una partida guardada como copia en otra base de datos (Ctrl+Mayús+S), o copiada allí desde la
+página Bases de datos, se lleva una copia de su carpeta multimedia: las dos partidas no comparten nada. Una copia en la
+misma base de datos recibe una carpeta propia. Borrar una partida deja su carpeta multimedia junto a la base de datos,
+incluso después de compactar la base de datos: borre usted mismo la carpeta cuando ya no la quiera.
+
+**La página de la partida.** *Exportar…*, *Página HTML*: una partida con un vídeo se guarda como una carpeta,
+`index.html` y el vídeo junto a ella (copiado, aunque estuviera enlazado). En el navegador, el tablero sigue el vídeo
+como en RookStudio, y un clic en una jugada marcada lleva a su momento; Espacio reproduce y pausa. Una partida sin vídeo
+sigue siendo un solo archivo. El PDF imprime la partida, sin el vídeo.
+
+Durante su propia partida en Lichess, el panel del vídeo permanece cerrado. Otros programas lo llaman adjuntar
+multimedia a una partida, o sincronización de vídeo.
+
+### Una lección grabada en el tablero
+<!-- en: a-lesson-recorded-on-the-board f8c28c33 -->
+
+Un entrenador explica una partida en voz alta. En el Tablero de estudio, RookStudio graba la voz y el tablero a la vez:
+las jugadas hechas, las flechas y casillas dibujadas, y las idas y venidas por la partida, cada cosa en su momento. Al
+reproducirla, el tablero sigue la voz, y un clic en una jugada lleva al momento en que se mostró. Nada sale del
+ordenador.
+
+**El micrófono.** *Ajustes* > *Apariencia* > *Micrófono*, bajo los sonidos: el predeterminado del sistema, o un
+micrófono por su nombre (↻ busca uno recién conectado). *Probar el micrófono* muestra su nivel mientras habla; no se
+graba nada, y la prueba se detiene cuando sale de la página. En macOS, el sistema pregunta una vez si RookStudio puede
+usar el micrófono; en Windows, un micrófono vedado a las aplicaciones de escritorio se permite en *Configuración ›
+Privacidad y seguridad › Micrófono* de Windows. Si el micrófono no se encuentra o no se puede abrir, Ctrl+R muestra una
+tarjeta que dice cuál y dónde se elige, y *Abrir el ajuste Micrófono* lleva allí.
+
+**Grabar.** <kbd>Ctrl</kbd>+<kbd>R</kbd> en el Tablero empieza. Bajo el tablero, la barra de grabación: un punto rojo
+mientras el micrófono escucha, *Grabando 04:12*, el capítulo (*capítulo 2 · El plan de las negras*), el nombre del
+micrófono y su nivel. Mientras tanto, en una partida que ya tiene un vídeo o una lección, el panel sobre las pestañas de
+la columna lista los capítulos de la lección hasta ahora; el vídeo espera al final de la grabación. Luego explique, y
+use el tablero como siempre:
+
+- las jugadas que hace entran en la partida donde las hace, como variantes cuando se apartan de ella;
+- las flechas y casillas que dibuja (botón derecho: Mayús rojo, Alt azul, ambas amarillo) se graban a medida que las
+  dibuja;
+- las idas y venidas (las flechas, un clic en una jugada) también se graban: la reproducción las sigue.
+
+*Pausa* detiene la voz y su reloj; *Reanudar* continúa. *Capítulo nuevo* (<kbd>Alt</kbd>+<kbd>C</kbd> mientras se graba)
+empieza un capítulo en ese momento: su título se escribe en el sitio e Intro lo conserva; Esc conserva su nombre por
+defecto, *Capítulo 3*, que la barra muestra entonces solo (*capítulo 3*, y *capítulo 2 · El plan de las negras* una vez
+nombrado). Puede escribir comentarios mientras tanto; se conservan, pero no se graban. Deshacer y borrar jugadas se
+rechazan durante la grabación, porque reescribirían lo que la lección ya ha dicho. <kbd>Ctrl</kbd>+<kbd>R</kbd> otra vez
+(o *Detener*) termina la grabación; el panel la reproduce entonces, o vuelve a mostrar el vídeo si antes mostraba uno,
+con la lección a un clic en *Lección · Vídeo*. Después, <kbd>Ctrl</kbd>+<kbd>Z</kbd> revierte de una vez todas las
+jugadas que añadió la grabación; la voz y lo que mostró en el tablero se quedan, y los momentos que muestran una jugada
+que ya no está en la partida se saltan al reproducirla, lo que se dice una vez.
+
+Una partida tiene una sola lección. <kbd>Ctrl</kbd>+<kbd>R</kbd> en una partida que ya tiene una la continúa por su
+final, en un capítulo nuevo, y la barra lo dice.
+
+**Dónde se guarda.** En la carpeta multimedia de la partida, junto a su base de datos (consulte [Un vídeo junto a la
+partida](#un-vídeo-junto-a-la-partida)): la voz (Ogg Opus, unos 11 MB por hora), y lo que mostró en el tablero, momento
+a momento, con sus capítulos en `media.json`. La partida nombra su carpeta en su etiqueta `[Media "…"]`; guarde la
+partida (Ctrl+S) como con cualquier cambio. La voz y los cambios del tablero se escriben a medida que llegan: si
+RookStudio o el ordenador se detienen durante una grabación, se pierden como mucho unos segundos, y la próxima vez que
+la partida está en el Tablero una tarjeta ofrece *Una grabación se interrumpió en 12:40*: *Conservarla* (sus jugadas
+vuelven a la partida) o *Quitarla*, con los archivos que se borran nombrados antes.
+
+**Reproducirla.** El panel reproduce la lección con los controles del vídeo: *−10 s*, *▶ 06:40 / 18:05*, *+10 s*, *1× ·
+1.5×*, y la línea de tiempo, con una marca en cada capítulo. En lugar de una imagen, los capítulos: *1 · El avance en la
+Francesa (0:00)*, *Capítulo 2 (4:00)* para uno que conservó su nombre por defecto…, el actual en azul, cada uno a un
+clic. El tablero sigue la voz: sus posiciones, flechas y casillas tal como estaban. Un clic en una jugada lleva al
+primer momento en que la lección la mostró (su descripción emergente dice cuándo); una jugada que nunca mostró no hace
+nada. *▶ 6:40* delante de una jugada marca, con moderación, la primera jugada de cada capítulo y las jugadas en las que
+la lección se detiene diez segundos o más la primera vez que las muestra, donde la voz habla de ellas.
+<kbd>Espacio</kbd> reproduce y pausa, <kbd>Mayús</kbd>+<kbd>←</kbd> y <kbd>Mayús</kbd>+<kbd>→</kbd> van diez segundos
+atrás y adelante, <kbd>Alt</kbd>+<kbd>←</kbd> y <kbd>Alt</kbd>+<kbd>→</kbd> van al capítulo anterior y al siguiente
+(también en Ctrl+K). Sus propios gestos en el tablero pausan la lección y actúan como siempre; ▶ continúa desde donde
+estaba. Una partida con un vídeo y una lección los reproduce de uno en uno: *Lección · Vídeo* en el título del panel, y
+un clic en el otro lo elige.
+
+**Quitarla.** Ctrl+K *Quitar la lección…*, o la misma línea en el menú de una jugada: una tarjeta muestra su duración,
+sus capítulos, cuántos cambios en el tablero contiene, y los archivos que se borran; Intro los quita. Las jugadas que
+añadió se quedan en la partida, y un vídeo adjunto también se queda.
+
+**La página de la partida.** *Exportar…*, *Página HTML*: una partida con una lección se guarda como una carpeta,
+`index.html`, la voz y las imágenes junto a ella. En el navegador la lección se reproduce como en RookStudio: el tablero
+sigue la voz (jugadas, flechas, casillas), los capítulos se listan, un clic en una jugada lleva a su momento, y Espacio
+y Mayús+flechas funcionan. El PDF imprime la partida y sus imágenes, no la lección.
+
+No hay grabación, ni panel de reproducción, durante su propia partida en Lichess. Otros programas lo llaman una
+grabación de pantalla, una voz en off o un comentario de audio.
+
+### Una imagen en un comentario
+<!-- en: a-picture-in-a-comment a019012d -->
+
+Una foto de la sala del torneo, un escaneo de una planilla, un dibujo: un comentario puede mostrar una imagen debajo.
+
+Mientras escribe un comentario, <kbd>Ctrl</kbd>+<kbd>L</kbd> abre la tarjeta de los enlaces: elija *Una imagen…*,
+escriba su leyenda si quiere (puede no tener ninguna), y luego *Elegir la imagen…*: el diálogo de archivos del sistema
+toma un archivo JPEG o PNG. RookStudio la copia en la carpeta multimedia de la partida (*pictures/*), y el comentario
+conserva un comando que la nombra, `[%rs picture "pictures/round3.jpg" "caption"]`, que otros programas descartan. Intro
+guarda el comentario.
+
+La imagen se muestra bajo el comentario en la notación, de unos 96 píxeles de alto, con su leyenda debajo. Un clic la
+amplía sobre la notación; un clic o Esc devuelve las jugadas. Un clic derecho ofrece *Sacar la imagen del comentario*
+(su archivo se queda en la carpeta). Una imagen cuyo archivo falta muestra su nombre y *Buscarlo…*, que pone el archivo
+que usted elija donde el comentario lo espera.
+
+La página de la partida (*Exportar…*, *Página HTML*) pasa a ser una carpeta con sus imágenes, y un clic las amplía en la
+página; el PDF las imprime bajo sus comentarios.
 
 ### Cabeceras
 <!-- en: headers 4e8fbaae -->
@@ -1712,13 +2145,15 @@ solo al guardar cuando falta. Las demás cabeceras se muestran tal como las tien
 nombre. Cada campo modificado es un cambio (Ctrl+Z); Intro pliega las cabeceras, Esc devuelve al campo su valor.
 
 ### Guardar una partida
-<!-- en: saving-a-game ca08879e -->
+<!-- en: saving-a-game d955858a -->
 
 Ctrl+S guarda la partida donde le corresponde: una partida abierta desde una base de datos vuelve a ella, con su número;
 una partida de un archivo PGN vuelve al archivo, en su sitio (el archivo se reescribe al momento, con sus otras partidas
 tal como están). Cualquier otra partida abre un menú bajo *Guardar*, donde Intro toma la primera línea: una de sus bases
 de datos (primero la de la última vez), un archivo PGN nuevo, o el final de un archivo PGN. Ctrl+Mayús+S guarda una
-copia de cualquier partida en otro sitio. Una partida sin jugadores abre primero sus cabeceras.
+copia de cualquier partida en otro sitio. Una partida sin jugadores abre primero sus cabeceras. Los archivos multimedia
+de una partida (su vídeo, su lección, las imágenes de sus comentarios) van con ella, y una copia se lleva una copia de
+ellos: consulte [Un vídeo junto a la partida](#un-vídeo-junto-a-la-partida).
 
 Una base de datos en la que escribe otro programa queda mientras tanto en solo lectura: la partida sigue modificada aquí
 hasta que se pueda guardar.
@@ -1780,12 +2215,13 @@ sobre las jugadas sea cual sea la fuente, y bajo el tablero; un clic la muestra 
 aperturas](#el-catálogo-de-aperturas)).
 
 ### Partidas de referencia
-<!-- en: reference-games c45f1d18 -->
+<!-- en: reference-games 28f65a51 -->
 
 La pestaña Referencias busca las partidas más fuertes de la posición en sus bases de datos, en segundo plano: primero
 las más fuertes (según el rating medio de los jugadores), luego las más recientes; un clic abre una. Al principio de la
 apertura, demasiadas partidas llegan a la posición para buscar las más fuertes: la pestaña Árbol dice más. *Todas las
-partidas de la posición en «…»* las lista en la base de datos.
+partidas de la posición en «…»* las lista en la base de datos. Para escribirlas en la partida, consulte [Una partida
+anotada con partidas anteriores](#una-partida-anotada-con-partidas-anteriores).
 
 ### La pestaña Finales
 <!-- en: the-endgames-tab 330bcfca -->
@@ -2034,6 +2470,65 @@ amenazas de mate, peones pasados, ataques dobles, piezas fuertes), hasta una jug
 resume; *Los ajustes tal como venían* los restablece. La anotación se ejecuta en segundo plano; lo que escribió un
 comentarista se queda (una jugada que juzgó conserva su símbolo), y Ctrl+Z deshace toda la anotación.
 
+### Una partida anotada con partidas anteriores
+<!-- en: a-game-annotated-with-earlier-games 6a909a6f -->
+
+Ctrl+K *Anotar con partidas anteriores…* en el Tablero de estudio escribe en la partida lo que jugaron las partidas
+anteriores de su línea. Una hoja ocupa el lugar de las jugadas: lo que se escribirá se muestra en azul en una vista
+previa de la notación, con los ajustes al lado (debajo cuando la columna es estrecha), y una línea dice lo que se lee
+(*Se lee en Mis bases de datos: 3 bases de datos, 2.400.000 partidas*). Las bases de datos se leen en segundo plano, con
+las posiciones leídas hasta ahora; Esc cancela. **Intro** lo escribe todo, **Esc** vuelve atrás. Ctrl+Z lo revierte todo
+de una vez, y *Limpiar la partida…* quita las variantes y los comentarios más tarde.
+
+- **Las desviaciones, como variantes cortas** (propuesto). La línea de la partida se recorre desde su primera jugada
+  hasta su novedad. En cada jugada en la que las partidas anteriores jugaron otra jugada más a menudo que la de la
+  partida (un empate deja la partida en el camino principal: no se escribe nada), la partida más fuerte de otra jugada
+  (el rating medio de los jugadores, luego la más reciente, como dice la pestaña Referencias), cuando su rating es
+  superior al de los jugadores de la partida (cualquier partida cuando la partida no tiene ratings), tiene sus jugadas
+  siguientes escritas como variante, seis medias jugadas por defecto, que terminan con sus jugadores, su año y su
+  resultado: *(6.Be2 cxd4 7.cxd4 Nh6 8.b3 Nf5 Sorel – Vidal, 2019, ½-½)*. Las jugadas se cuentan en todas las fuentes,
+  también los maestros de Lichess. Una por jugada como máximo. En la novedad, la partida más reciente que había llegado
+  a la posición, sea cual sea su fuerza, *la última partida conocida aquí*. Una variante que la partida ya tiene,
+  empezando por la misma jugada, se deja como está.
+- **Las partidas seguidas, como comentarios.** Más corto de leer: donde la partida más fuerte que había seguido la línea
+  hasta ahí deja de seguirla, su nombre tras la última jugada que compartían, *hasta aquí: Kovacs – Ibarra, 2022, 1-0*;
+  luego la siguiente más fuerte que aún la sigue, hasta la novedad.
+
+En ambos casos, la novedad recibe **N**: la primera jugada que ninguna partida anterior había jugado, salvo que una
+partida anterior llegara a la posición posterior por otras jugadas, como dice la teoría de la revisión; una jugada que
+ya tiene N conserva una. Un comentario antes de la primera jugada dice hasta dónde llegó la teoría: *Partidas anteriores
+de Mis bases de datos: 1.860 partidas hasta 10…Kb8; la partida deja la teoría en 11.Bh3.* Una jugada de teoría es una
+que jugaron al menos cinco partidas anteriores (un ajuste, de 1 a 100). Los comentarios se escriben como texto normal, o
+en el idioma de la interfaz cuando el comentario ya tiene idiomas marcados (consulte [Un comentario en varios
+idiomas](#un-comentario-en-varios-idiomas)). Un clic en los jugadores de una referencia abre su partida, cuando viene de
+una de sus bases de datos.
+
+**Anterior** significa jugada antes de la fecha de la partida, comparando lo que dicen ambas fechas: una partida del
+mismo año sin su mes no se cuenta; una partida sin fecha cuenta como anterior, y una partida que anotar sin fecha toma
+todas las partidas. La propia partida y sus copias nunca cuentan: su propio registro, una partida de su año que fue la
+única en jugar su novedad y, para una partida sin fecha, una partida de los mismos jugadores y de la misma longitud. Al
+principio de la apertura, las posiciones a las que llegan más de una décima parte de las partidas (o más de 50.000) no
+tienen referencia: la partida más fuerte ahí jugó otra apertura, y la pestaña Árbol dice más.
+
+**Leer en.** *Mis bases de datos* (cada una de sus bases de datos de la página Bases de datos), *Una base de datos
+elegida…* (una más, o sola: la de un torneo, un archivo abierto, una de las suyas), y *Lichess · Maestros* una vez
+vinculada su cuenta de Lichess, sin marcar por defecto. A los maestros se les pregunta con una petición por cada
+posición de la línea y una más por cada referencia escrita, de una en una, y la hoja las cuenta (*Maestros de Lichess:
+23 peticiones*). Solo el FEN de la posición va a Lichess, con su token, y nada de sus bases de datos; se cuentan las
+partidas de maestros de los años anteriores al de la partida. Si Lichess deja de responder, la hoja dice dónde y por
+qué, y sus bases de datos siguen solas. El comando se rechaza mientras se juega una de sus partidas en Lichess. Sin base
+de datos, la hoja lo dice y ofrece elegir una. Los ajustes se guardan para la próxima vez; *Los ajustes tal como venían*
+los restablece.
+
+**Muchas partidas.** En la lista de Bases de datos, Ctrl+K *Anotar con partidas anteriores…* hace lo mismo para las
+partidas elegidas, las del filtro o toda la base de datos, con los mismos ajustes, en segundo plano con su progreso y
+*Cancelar*. Por encima de 1.000 partidas, antes se guarda una versión de la base de datos; Ctrl+Z lo deshace de una sola
+vez. Lichess no se ofrece ahí: una petición por cada posición de cada partida serían demasiadas. Cuando la base de datos
+anotada es una de las que se leen, cada partida cuenta las demás por su fecha, nunca a sí misma.
+
+Otros programas llaman a estas partidas partidas de referencia, y a la primera jugada que ninguna partida anterior jugó,
+novedad (TN).
+
 ### Cada jugada explicada
 <!-- en: every-move-explained 5f600fec -->
 
@@ -2089,7 +2584,7 @@ responde lo que establecen el motor, sus bases de datos y los hechos. Ambas se b
 de sus partidas, y se ocultan durante una partida contra un motor hasta que termina.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing b05606e8 -->
+<!-- en: exporting-and-printing bcdeab8f -->
 
 *Exportar…* bajo el Tablero de estudio, junto a *Copiar FEN* y *lichess.org…*, abre la hoja Exportar en lugar de la
 página; Esc vuelve a ella. Sus formatos son botones en lo alto, con el elegido la última vez ya seleccionado
@@ -2108,7 +2603,11 @@ Lichess](#posiciones-y-partidas-a-lichess)).
   página Tablero cuando su partida se abrió desde la lista de una base de datos, la página contiene esta partida o las
   partidas del filtro, elegidas en una lista en lo alto (<kbd>Re Pág</kbd>, <kbd>Av Pág</kbd>); más allá de 200
   partidas sería demasiado pesada para abrirse, y la hoja pregunta: una página por partida en una carpeta, con su lista
-  (`index.html`), o las 200 primeras.
+  (`index.html`), o las 200 primeras. Una partida con un vídeo, una lección o imágenes en sus comentarios se guarda como
+  una carpeta: la página, `index.html`, que reproduce la partida al compás de su vídeo o de su lección, y sus archivos
+  multimedia junto a ella (consulte [Un vídeo junto a la partida](#un-vídeo-junto-a-la-partida), [Una lección grabada en
+  el tablero](#una-lección-grabada-en-el-tablero)). Una partida con comentarios en varios idiomas muestra el idioma del
+  navegador del lector.
 - **Diagrama, PNG o SVG**: la posición mostrada, con las flechas y casillas dibujadas en esa jugada (el botón derecho),
   las coordenadas, un punto junto al borde del bando que juega, las negras abajo cuando les toca a las negras (si está
   marcado), la última jugada (si está marcado) y una leyenda bajo el tablero, que empieza como *Juegan las blancas* y se
@@ -2127,10 +2626,11 @@ Lichess](#posiciones-y-partidas-a-lichess)).
   *Guardar el PDF…* lo guarda donde elija. El papel es A4 o Letter, según el idioma y el país del sistema, o según lo
   elegido. Una partida se imprime en una o dos columnas, con sus cabeceras en lo alto de la página, con diagramas en sus
   momentos clave (los errores de la revisión, si no las jugadas marcadas !!, ??, ? y !), en cada comentario con flechas
-  o casillas (o `[#]`), cada 10 jugadas, o ninguno; los comentarios del asistente y las evaluaciones junto a las
-  jugadas, si están marcados. Su texto se puede seleccionar y copiar: sus fuentes van incrustadas, Inter, y la fuente
-  china del sistema cuando la página tiene caracteres chinos. Cuando el sistema no tiene lector de archivos PDF, el PDF
-  se guarda y se abre su carpeta.
+  o casillas (o `[#]`, o un diagrama marcado con Ctrl+D), cada 10 jugadas, o ninguno; los comentarios del asistente y
+  las evaluaciones junto a las jugadas, si están marcados; las imágenes de los comentarios debajo de ellos; un
+  comentario escrito en varios idiomas, en el idioma de la interfaz o en todos ellos (*Comentarios en*). Su texto se
+  puede seleccionar y copiar: sus fuentes van incrustadas, Inter, y la fuente china del sistema cuando la página tiene
+  caracteres chinos. Cuando el sistema no tiene lector de archivos PDF, el PDF se guarda y se abre su carpeta.
 - **PGN**, desde la página Bases de datos: la partida elegida o las partidas del filtro. *Escribir los nombres en las
   partidas* (desactivado al principio, las partidas tal como se leyeron) escribe blancas y negras como los tiene la
   tabla de nombres de la base de datos (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)), con los id FIDE
@@ -2718,7 +3218,7 @@ bases de datos: sus partidas se listan y se buscan como las de una base de datos
 mostrarse (las partidas que termina un torneo, un archivo que creció o cambió). No se importan ni se eliminan.
 
 ### Bases de datos ChessBase
-<!-- en: chessbase-databases 3da99106 -->
+<!-- en: chessbase-databases 969d4ed7 -->
 
 Una base de datos ChessBase soltada en la página Bases de datos, o elegida con *Importar un archivo…*, se copia en una
 base de datos de RookStudio: su .cbh o .2cbh (o cualquiera de sus archivos), o un archivo comprimido que la contenga,
@@ -2729,13 +3229,13 @@ descomprime mientras se lee. La contraseña de un .cbz o un .2cbz se escribe en 
 copia) y no se guarda; una incorrecta se indica allí al momento, para escribirla de nuevo, antes de copiar nada.
 
 La copia conserva las jugadas y sus variantes, los comentarios antes y después de las jugadas (un texto en varios
-idiomas: primero el inglés, los demás después), los símbolos, las casillas y flechas de colores, los relojes y el
-tiempo empleado, las evaluaciones de los motores, las medallas (una etiqueta *Medals*), las posiciones críticas y los
-controles de tiempo. Las preguntas de entrenamiento, las imágenes, sonidos y vídeos, los enlaces web, las partidas
-citadas, las estructuras de peones y los recorridos de piezas, los colores de variante y los textos (artículos) quedan
-fuera: el informe del final los cuenta por tipo. Si se importa de nuevo (con partidas nuevas añadidas en ChessBase desde
-entonces), solo entran las partidas nuevas. Los nombres de los jugadores se escriben como los escribe la base de datos,
-«Apellido, Nombre».
+idiomas conserva cada uno en el suyo, consulte [Un comentario en varios idiomas](#un-comentario-en-varios-idiomas)), los
+símbolos, las casillas y flechas de colores, los relojes y el tiempo empleado, las evaluaciones de los motores, las
+medallas (una etiqueta *Medals*), las posiciones críticas y los controles de tiempo. Las preguntas de entrenamiento, las
+imágenes, sonidos y vídeos, los enlaces web, las partidas citadas, las estructuras de peones y los recorridos de piezas,
+los colores de variante y los textos (artículos) quedan fuera: el informe del final los cuenta por tipo. Si se importa
+de nuevo (con partidas nuevas añadidas a la base de datos desde entonces), solo entran las partidas nuevas. Los nombres
+de los jugadores se escriben como los escribe la base de datos, «Apellido, Nombre».
 
 ### Bases de datos Scid
 <!-- en: scid-databases dabf9889 -->

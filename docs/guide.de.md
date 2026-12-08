@@ -317,7 +317,7 @@ kann; *Entfernen* nimmt es weg (und seine Kopie, sofern keine andere Engine sie 
 während die Engine spielt. Solange die Logos aus sind, sagt die Karte es, mit *Logos anzeigen*.
 
 ### Anzeige und Eingabe des Bretts
-<!-- en: the-boards-display-and-input c34d5a8a -->
+<!-- en: the-boards-display-and-input 7607688d -->
 
 In einer Ansicht fürs Studium hat die *Darstellung* eigene Einstellungen des Bereichs Schach für seine Bretter (das
 Brett fürs Studium, die dort gespielten Partien, die Vorführung einer Liste); die Bretter des Bereichs Engines behalten
@@ -339,12 +339,16 @@ ihre Koordinaten in den Feldern und ihre Eingabe:
   Schrift der Oberfläche verwendet, und die Seite sagt es) oder *Feste Breite*; mit 90, 100, 115 oder 130 % der Größe
   der Oberfläche; und ihre Figuren als *Figurinen* des Satzes, *Die Buchstaben der Oberfläche* oder die Buchstaben
   einer anderen Sprache (Englisch K Q R B N, Deutsch K D T L S, Französisch R D T F C…), um ein in ihr geschriebenes
-  Buch zu lesen. Das PGN behält die englischen Buchstaben.
+  Buch zu lesen. Das PGN behält die englischen Buchstaben. *Diagramme*: die kleinen Bretter in der Notation, nach *Die
+  markierten*, nach diesen und den Schlüsselmomenten der Auswertung oder *Keine* (siehe [Die Werkzeuge des
+  Kommentators](#die-werkzeuge-des-kommentators)).
+- **Rechtschreibung**: die Wörterbücher der Sprachen der Kommentare, jedes mit seiner Größe und Lizenz, hier
+  heruntergeladen oder entfernt (siehe [Die Werkzeuge des Kommentators](#die-werkzeuge-des-kommentators)).
 
 Jede Wahl ist sofort auf dem kleinen Brett daneben und auf der Seite Brett zu sehen.
 
 ### Töne in Ihren Partien
-<!-- en: sounds-in-your-games 1d26c43c -->
+<!-- en: sounds-in-your-games f2122b48 -->
 
 In einer Ansicht fürs Studium ersetzt *Darstellung* > *Töne* die Zeile der Zugtöne durch eine Tabelle. *Töne in Ihren
 Partien* schaltet sie ein (anfangs aus), mit ihrer *Lautstärke*; dann wird jeder Ton dort angehakt, wo er zu hören ist:
@@ -358,7 +362,9 @@ Partien* schaltet sie ein (anfangs aus), mit ihrer *Lautstärke*; dann wird jede
 Ein Zug spielt den stärksten seiner angehakten Töne: das Ende, ein Schachgebot, ein Schlagzug, ein Zug. *Ein Ton, wenn
 die Analyse umschlägt* spielt zwei steigende Töne, wenn sich die Analyse des Bretts fürs Studium um einen Bauern oder
 mehr bewegt oder ein Matt findet, damit Sie rechtzeitig aufschauen; nie während einer Partie. Die Töne erzeugt das
-Programm selbst; ohne Audiogerät sagt das Protokoll, warum, und das Programm bleibt stumm.
+Programm selbst; ohne Audiogerät sagt das Protokoll, warum, und das Programm bleibt stumm. Das Mikrofon, dem eine
+Lektion zuhört, wird ebenfalls dort gewählt, in der Zeile *Mikrofon* unter der Tabelle: siehe [Eine auf dem Brett
+aufgenommene Lektion](#eine-auf-dem-brett-aufgenommene-lektion).
 
 ### Das 3D-Brett
 <!-- en: the-3d-board cc0dd596 -->
@@ -395,7 +401,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts e47f50f2 -->
+<!-- en: keyboard-shortcuts 24264afa -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -427,26 +433,46 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>G</kbd> | Das Brett fürs Studium | Zu einem Zug nach seiner Nummer gehen |
 | <kbd>Strg</kbd>+<kbd>F</kbd> | Das Brett fürs Studium | Einen Zug oder ein Wort der Kommentare suchen; <kbd>Enter</kbd>, <kbd>Umschalt</kbd>+<kbd>Enter</kbd>: der nächste, der vorige |
 | <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | Das Brett fürs Studium | Das Symbol der Stellung nach dem Zug: `=`, `+=`, `+/-`, `+-` und die von Schwarz, `~` unklar |
-| <kbd>Strg</kbd>+<kbd>L</kbd> | Ein Kommentar, der gerade geschrieben wird | Ein Link: eine zu zitierende Partie oder eine Webseite |
+| <kbd>Strg</kbd>+<kbd>L</kbd> | Ein Kommentar, der gerade geschrieben wird | Ein Link: eine zu zitierende Partie, eine Webseite oder ein Bild; <kbd>←</kbd> <kbd>→</kbd> von einem zum anderen |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | Ein Kommentar, der gerade geschrieben wird | Die nächste Sprache des Kommentars; auf der letzten: Englisch, sonst die Liste der Sprachen |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Liste der Sprachen eines Kommentars | Eine Sprache wählen; sie hinzufügen (oder den getippten Code); zurück zum Kommentar |
 | <kbd>Esc</kbd> | Die Seite Brett | Die Partie zurückholen, nachdem eine Linie gezeigt wurde; die aufgenommene Figur wieder ablegen; eine aus einem Mosaik verfolgte Partie: zurück zum Mosaik |
 | <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Strg</kbd>+<kbd>N</kbd> | Eine Ansicht fürs Studium | Eine PGN-Datei auf der Seite Brett öffnen; dort eine neue Partie |
 | <kbd>Strg</kbd>+<kbd>Tab</kbd>, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Tab</kbd> | Eine Ansicht fürs Studium | Die letzten Partien; Loslassen von Strg öffnet die gewählte |
 | <kbd>Enter</kbd> | Die Startseite | Die Partie auf dem Brett fortsetzen |
 | Ein Buchstabe eines Zugs | Das Brett fürs Studium | Den Zug tippen: Die legalen Züge, die so beginnen, werden angeboten, in den Buchstaben der Sprache der Oberfläche oder in englischen; <kbd>↑</kbd> <kbd>↓</kbd> wählen, Enter spielt ihn |
+| Eine Ziffer | Das Brett fürs Studium | Das Zugfeld, für eine Uhrzeit nach dem Zug (`1:12`, `+3:40`) oder das Ergebnis (`1-0`, `0-1`, `1/2`) |
+| <kbd>Tab</kbd> | Das Zugfeld, *Hier kein legaler Zug* | Den Zug wie geschrieben behalten, am Ende einer Linie: Er wartet in Orange, um repariert zu werden |
+| <kbd>Enter</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Der Reparaturbereich der wartenden Züge | Den gewählten Zug übernehmen; einen wählen; sie warten lassen; die Reparatur zurücknehmen |
 | <kbd>Enter</kbd>, <kbd>Umschalt</kbd>+<kbd>Enter</kbd> | Das Brett fürs Studium | Ein Kommentar nach dem Zug, davor |
 | <kbd>!</kbd> <kbd>?</kbd> | Das Brett fürs Studium | Das Symbol des Zugs; zwei Zeichen hintereinander: `!!`, `??`, `!?`, `?!` |
 | <kbd>Entf</kbd> | Das Brett fürs Studium | Die Züge ab dem gezeigten löschen |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> | Das Brett fürs Studium | Die Variante nach oben verschieben, zuletzt zur Hauptvariante |
+| <kbd>Alt</kbd>+<kbd>V</kbd>, <kbd>Alt</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> | Das Brett fürs Studium | Die Variante, in der Sie sind, zu- oder aufklappen; jede Variante außer der Linie, auf der Sie sind, zuklappen |
+| <kbd>Strg</kbd>+<kbd>D</kbd> | Das Brett fürs Studium | Ein Diagramm nach dem gezeigten Zug markieren; noch einmal: es entfernen |
+| <kbd>Alt</kbd>+<kbd>0</kbd> | Das Brett fürs Studium | Ein Nullzug: Die Seite am Zug setzt aus |
 | <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Strg</kbd>+<kbd>Y</kbd> | Das Brett fürs Studium | Rückgängig, wiederherstellen |
 | <kbd>Strg</kbd>+<kbd>S</kbd>, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd> | Das Brett fürs Studium | Die Partie speichern; eine Kopie anderswo speichern |
 | <kbd>Strg</kbd>+<kbd>←</kbd>, <kbd>Strg</kbd>+<kbd>→</kbd> | Das Brett fürs Studium | Die vorige, die nächste Partie der Liste, aus der sie kam |
+| <kbd>Strg</kbd>+<kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>←</kbd>, <kbd>Strg</kbd>+<kbd>→</kbd> | Die Partie einer Veranstaltung auf dem Brett fürs Studium | Sie speichern und die nächste zum Eintippen öffnen; die Partie davor, danach, in der Reihenfolge von Runde und Brett |
 | <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>C</kbd> | Das Brett fürs Studium | Das Diagramm der Stellung als Bild in die Zwischenablage |
 | <kbd>Alt</kbd>+<kbd>H</kbd> | Das Brett fürs Studium | Die Kopfdaten der Partie aufklappen (ein Hinweis während einer Partie gegen eine Engine) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | Das Brett fürs Studium | Die Tabs Notation, Analyse, Baum, Referenzen, Fragen und Endspiele |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Das Brett fürs Studium | Der Assistent kommentiert den Zug |
+| <kbd>Alt</kbd>+<kbd>C</kbd> | Während eine Lektion aufgenommen wird | Ein neues Kapitel; <kbd>Enter</kbd> behält seinen Titel, <kbd>Esc</kbd> seinen Standardnamen |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, dann <kbd>1</kbd> … <kbd>8</kbd> | Das Brett fürs Studium | Die Leiste der Einblendungen; jede Einblendung an oder aus |
 | <kbd>Alt</kbd>+<kbd>L</kbd> | Das Brett fürs Studium | Partien wie diese, anstelle der Tabs; noch einmal oder Esc: die Tabs |
-| <kbd>Leertaste</kbd> | Das Brett fürs Studium | Die Partie automatisch nachspielen; noch einmal: anhalten |
+| <kbd>Leertaste</kbd> | Das Brett fürs Studium | Die Partie automatisch nachspielen; noch einmal: anhalten (ein Video oder eine Lektion neben der Partie: abspielen oder pausieren) |
+| <kbd>Leertaste</kbd>, <kbd>Umschalt</kbd>+<kbd>←</kbd>, <kbd>Umschalt</kbd>+<kbd>→</kbd> | Ein Video oder eine Lektion neben der Partie | Abspielen oder pausieren; zehn Sekunden zurück, vor |
+| <kbd>→</kbd> | Ein mit den Zügen synchronisiertes Video | Zum nächsten Zug gehen und ihn bei der Zeit des Videos markieren |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Karte eines anzuhängenden Videos | Es anhängen; abbrechen oder das Kopieren abbrechen |
+| <kbd>Strg</kbd>+<kbd>R</kbd> | Das Brett fürs Studium | Eine Lektion aufnehmen oder die der Partie fortsetzen; noch einmal: beenden |
+| <kbd>Alt</kbd>+<kbd>←</kbd>, <kbd>Alt</kbd>+<kbd>→</kbd> | Eine abgespielte Lektion | Das vorige Kapitel, das nächste |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Karte einer Lektion | Die Toneinstellungen öffnen, die unterbrochene Aufnahme behalten, die Lektion entfernen; schließen, später, abbrechen |
+| <kbd>Esc</kbd> | Ein vergrößertes Bild eines Kommentars | Zurück zu den Zügen |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | Das Blatt *Eine Partie zusammenführen…* | Eine Partie wählen; zusammenführen; zurück zu den Zügen (während Partien zusammengeführt werden: abbrechen) |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>F3</kbd>, <kbd>Umschalt</kbd>+<kbd>F3</kbd>, <kbd>Esc</kbd> | Zwei verglichene Partien | Durch die gewählte Spalte; der nächste Unterschied, der vorige; A zurück, dann das Ende des Vergleichs |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Das Blatt *Mit früheren Partien annotieren…* | Alles schreiben; zurück zu den Zügen (während die Partien gelesen werden: abbrechen) |
 | <kbd>Leertaste</kbd>, <kbd>→</kbd>, <kbd>Esc</kbd> | Die Vorführung einer Liste | Pause, die nächste Partie, Ende der Vorführung |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | Die Befehlspalette | Eine eigene Taste für den gewählten Befehl |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | Das Brett fürs Studium | Warum nicht? Der probierte Zug gegen den der Partie oder der Zug der Partie gegen den besten der Auswertung |
@@ -488,6 +514,7 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Eine Partieliste | Durch die Liste gehen, die Partie öffnen |
 | <kbd>Strg</kbd>+<kbd>F</kbd> | Die Seite Datenbanken | Der Suchbereich |
 | <kbd>Esc</kbd> | Die Seite Datenbanken | Den Suchbereich schließen, dann die Liste |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> | Das Blatt der Partien einer Veranstaltung | Die Partien erstellen (<kbd>Strg</kbd>+<kbd>Z</kbd> nimmt sie zurück, solange keine Züge hat); das Blatt verlassen; den Namen eines Spielers ergänzen |
 | <kbd>Strg</kbd>+<kbd>Bild↓</kbd>, <kbd>Strg</kbd>+<kbd>Bild↑</kbd> | Das Dossier eines Spielers | Der nächste Tab, der vorige |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Das Dossier eines Spielers | Unter Namensvettern wählen, die Wahl behalten; sie rückgängig machen |
 | <kbd>Esc</kbd> | Das Dossier eines Spielers | Zurück zur Seite, von der aus es geöffnet wurde |
@@ -526,10 +553,13 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>C</kbd> | Der Headless-Modus | Nach den laufenden Partien anhalten |
 
 ### Ihre Tasten und die Einstellungen zurück auf Standard
-<!-- en: your-keys-and-settings-back-to-their-defaults 068459b4 -->
+<!-- en: your-keys-and-settings-back-to-their-defaults 9478624c -->
 
 In einer Ansicht fürs Studium listet **Einstellungen** > *Tasten* die Befehle auf, deren Taste sich ändern lässt, nach
-dem Ort, an dem sie wirken (*Überall*, *Brett*, *Die Partieliste*), mit einer Suche nach Name oder Taste. *Ändern*,
+dem Ort, an dem sie wirken (*Überall*, *Brett*, *Die Partieliste*, *Während eine Lektion aufgenommen wird*), mit einer
+Suche nach Name oder Taste. Die Tasten von *Während eine Lektion aufgenommen wird* treten an die Stelle derer des
+Bretts, solange eine Lektion aufgenommen wird: Alt+C beginnt dort ein neues Kapitel und kommentiert sonst auf dem Brett
+den Zug. *Ändern*,
 dann eine Taste, gibt sie dem Befehl; Esc lässt sie, wie sie war. Eine Taste des Systems (Kopieren, Einfügen,
 Ausschneiden, Alles auswählen, Rückgängig, Wiederherstellen, Esc, Enter, Tab, die Pfeiltasten) wird abgelehnt, ebenso
 ein Buchstabe oder eine Ziffer allein für das Brett, wo er einen getippten Zug beginnt: Halten Sie Alt oder Strg dazu
@@ -1346,7 +1376,7 @@ Klick auf das Brett oder ein Schritt durch die Partie holt die Partie zurück. A
 Zug ein Abzeichen auf seinem Feld, und die Antwort, die seine Engine erwartete, ein gestrichelter Pfeil.
 
 ### Varianten
-<!-- en: variations f4e65c3b -->
+<!-- en: variations 9c7bf428 -->
 
 Ein Zug, der auf dem Brett gespielt wird, wo die Partie anders weiterging, beginnt eine Variante: Die Partie bleibt,
 wie sie war, mit ihren Analysen und ihrer Grafik. Die Züge zeigen die Varianten in Klammern nach dem Zug, den sie
@@ -1356,7 +1386,10 @@ zur Linie, von der sie abzweigt, deren Züge danach zur Variante werden), lösch
 oder kopiert sie. *PGN kopieren* schreibt die Varianten, und die einer geöffneten PGN-Datei werden gelesen, beliebig
 tief verschachtelt, mit ihren Kommentaren und Symbolen (ein Zug, der sich nicht spielen lässt, beendet nur seine
 Variante). Die Grafik, die Analysen und die Urteile gehören zur Partie; auf einer Variante markiert die Grafik,
-wo sie die Partie verlässt.
+wo sie die Partie verlässt. Auf dem Brett fürs Studium beginnt jede Variante auf einer eigenen Zeile, in der Farbe
+ihrer Tiefe, und lässt sich zuklappen (siehe [Die Werkzeuge des Kommentators](#die-werkzeuge-des-kommentators)).
+Andere Partien können zu Varianten dieser werden oder neben ihr gelesen werden: siehe [Partien zusammenführen und
+vergleichen](#partien-zusammenführen-und-vergleichen).
 
 ### Die Züge, die Tabelle und die Auswertung
 <!-- en: the-moves-the-table-and-the-review 7880f8d8 -->
@@ -1596,12 +1629,14 @@ Notation über der Analyse, die anderen mit Tabs. Ein Fenster, das für zwei Ber
 kehrt zu jeweils einem Tab zurück und sagt es, bis es breiter ist. Kein Bereich schwebt je für sich.
 
 ### Notation
-<!-- en: notation f6d73b96 -->
+<!-- en: notation 18ec258b -->
 
 Die Notation wird direkt bearbeitet, ohne Dialog:
 
 - **Kommentare**: Enter schreibt einen Kommentar nach dem gezeigten Zug, Umschalt+Enter einen davor; Enter übernimmt
-  ihn, Esc verwirft ihn. Ein Klick auf einen Kommentar geht zu seinem Zug, ein Doppelklick korrigiert ihn.
+  ihn, Esc verwirft ihn. Ein Klick auf einen Kommentar geht zu seinem Zug, ein Doppelklick korrigiert ihn. Ein
+  Kommentar lässt sich in mehreren Sprachen schreiben (siehe [Ein Kommentar in mehreren
+  Sprachen](#ein-kommentar-in-mehreren-sprachen)).
 - **Symbole**: Ein getipptes `!` oder `?` setzt das Symbol des Zugs, und ein zweites Zeichen direkt danach bildet das
   Paar (`!!`, `??`, `!?`, `?!`); `=`, `~` und Paare wie `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` setzen das der Stellung
   (ausgeglichen, unklar, Vorteil von Weiß oder Schwarz, leicht, klar oder entscheidend). Die Leiste über den Zügen hat
@@ -1614,8 +1649,9 @@ Die Notation wird direkt bearbeitet, ohne Dialog:
   drucken, und werden im PGN nach ihm geschrieben. Ein erneut gesetztes Symbol wird entfernt; steht die Maus über einem
   Zug, nennt er seine Symbole.
 - **Links**: Strg+L beim Schreiben eines Kommentars öffnet darunter eine Karte: eine zu zitierende Partie (die in der
-  Liste einer Datenbank gewählte oder eine zuletzt geöffnete) oder, nach →, eine Webseite mit ihrem Text und ihrer
-  Adresse. In der Notation ist eine zitierte Partie eine Plakette mit ihren Spielern, ihrer Veranstaltung und ihrem
+  Liste einer Datenbank gewählte oder eine zuletzt geöffnete), eine Webseite mit ihrem Text und ihrer Adresse oder ein
+  Bild (siehe [Ein Bild in einem Kommentar](#ein-bild-in-einem-kommentar)), wobei ← → von einem zum nächsten gehen. In
+  der Notation ist eine zitierte Partie eine Plakette mit ihren Spielern, ihrer Veranstaltung und ihrem
   Jahr: Steht die Maus darüber, nennt sie Datum, Runde und Datenbank, und ein Klick öffnet sie auf dem Brett bei ihrem
   Zug, Strg+Tab führt zurück; eine Partie, die ihre Datenbank nicht mehr unter ihrer Nummer hat, wird über ihre
   Spieler, ihr Datum und ihre Runde in Ihren Datenbanken gesucht. Eine Webseite ist eine Plakette mit ihrer Website;
@@ -1627,6 +1663,12 @@ Die Notation wird direkt bearbeitet, ohne Dialog:
   Hauptvariante oder die Folgezüge ersetzt (Esc spielt nichts). *Fragen, was mit einem abweichenden Zug geschehen
   soll* (*Einstellungen* > *Darstellung*) fragt jedes Mal.
 - **Entf** löscht die Züge ab dem gezeigten; **Alt+↑** verschiebt die Variante nach oben, zuletzt zur Hauptvariante.
+- **Ein Partieformular**: Ein getippter Zug, der sich nicht spielen lässt, wird mit Tab wie geschrieben behalten und
+  wartet mit den folgenden in Orange, bis er repariert ist (siehe [Ein getipptes Partieformular und die Partien einer
+  Veranstaltung](#ein-getipptes-partieformular-und-die-partien-einer-veranstaltung)).
+- **Lange kommentierte Partien**: die Varianten in einer Farbe für jede Tiefe und zugeklappt, Diagramme (Strg+D),
+  Nullzüge (Alt+0), die Partie ab einem späteren Zug begonnen und die Rechtschreibung der Kommentare (siehe [Die
+  Werkzeuge des Kommentators](#die-werkzeuge-des-kommentators)).
 - **Durch eine lange Partie**: ↓ geht in die Variante, die den nächsten Zug ersetzt, ↓ noch einmal in die nächste
   daneben, und ↑ zurück zur Linie, von der sie abzweigt (die gewählte Zeile des Tabs Baum behält ↑ ↓). **Strg+G** geht
   zu einem Zug nach seiner Nummer: `34` der von Weiß, `34…` oder `34b` der von Schwarz, in der gezeigten Linie.
@@ -1657,14 +1699,56 @@ den Kommentar der Engine unverändert. Die Zeile unter den Zügen wählt, was ne
 Tiefe, auch die Zeit, oder nichts (ebenso in Strg+K). Das PGN ändert sich nicht: Strg+S und *PGN kopieren* schreiben den
 Kommentar jeder Engine so zurück, wie er gelesen wurde, jedes Feld erhalten, solange die Daten des Zugs dieselben sind.
 
+### Ein Kommentar in mehreren Sprachen
+<!-- en: a-comment-in-several-languages d057e37d -->
+
+Ein Kommentar lässt sich in mehreren Sprachen schreiben, für Leser jeder dieser Sprachen (andere Programme nennen das
+mehrsprachige Kommentare). Nichts wird übersetzt: Jeder Text ist der, den jemand geschrieben hat.
+
+- **Lesen.** Die Notation zeigt den Kommentar in der Sprache der Oberfläche, sonst auf Englisch, sonst in der ersten
+  Sprache, in der er geschrieben wurde; ein ohne Sprache geschriebener Text erscheint für jeden Leser, davor. Kleine
+  Plaketten nach dem Kommentar (*EN FR DE*) nennen seine Sprachen, die gezeigte umrahmt: Ein Klick auf eine andere
+  zeigt sie, für diesen Kommentar, bis RookStudio geschlossen wird. Steht die Maus über einer Plakette, nennt sie ihre
+  Sprache.
+- **Schreiben.** Enter auf dem Zug öffnet den Kommentar wie bisher, mit *+ eine Sprache* über seinem Feld: Der
+  Kommentar hat dann dort einen Tab pro Sprache, der Tab, in dem geschrieben wird, umrahmt, und ein Klick auf einen
+  anderen geht zu ihm. **Alt+L** geht zum nächsten Tab; auf dem letzten fügt es Englisch hinzu, wenn der Kommentar keines
+  hat, sonst öffnet es die Liste der Sprachen: die acht des Programms mit ihren eigenen Namen und jede andere über ihren
+  Code (`nl`, `pl`, `pt-br`), ↑ ↓ und Enter, Esc zurück zum Kommentar. Kommt eine zweite Sprache zu einem ohne Tab
+  geschriebenen Kommentar hinzu, erhält dieser Text die Sprache der Oberfläche. Strg+K *In einer anderen Sprache
+  kommentieren…* öffnet den Kommentar des gezeigten Zugs mit der Liste. Ein geleerter Tab entfernt seine Sprache, wenn
+  Enter den Kommentar übernimmt; ist die einzige verbleibende Sprache die der Oberfläche, ist der Kommentar wieder ein
+  einfacher. Außerhalb des Kommentars bleibt Alt+L *Partien wie diese*.
+- **Im PGN** ist jede Sprache ein eigener Kommentar, eröffnet von ihrer Markierung:
+  `18. Rxf2! {[%lang en] The only move…} {[%lang fr] Le seul coup…} 18... Qxf2`. Ein anderes Programm zeigt sie
+  nacheinander; RookStudio liest sie so zurück, wie sie waren, und das Schreiben des Gelesenen ändert nichts. Ein in
+  einer Sprache ohne Tab geschriebener Kommentar bleibt ein einfacher Kommentar.
+- **Die Kommentare des Assistenten** sind mit der Sprache markiert, in der sie geschrieben sind (Französisch oder
+  Englisch). Korrigiert wird der Kommentar des Assistenten zu Ihrem, in derselben Sprache. *Partie annotieren* fügt
+  seine Sätze einem einfachen Kommentar als einfachen Text hinzu und einem Kommentar in mehreren Sprachen in der Sprache
+  der Oberfläche.
+- **Ein einfacher Text neben der Sprache der Oberfläche.** Ein Kommentar von anderswo kann einen Text ohne Markierung
+  neben einem Text in der Sprache der Oberfläche enthalten: Sein Tab heißt *Keine Markierung*, und jeder Leser sieht
+  ihn. Wird eine andere Sprache hinzugefügt, kommt er zum Text in der Sprache der Oberfläche, vor diesen.
+- **Importe.** Eine importierte CBH- oder 2CBH-Datenbank behält die Sprachen ihrer Texte, jede in ihrer eigenen; ein
+  Text in einer beliebigen Sprache bleibt einfach.
+- Die **Suche** in einer Datenbank und **Strg+F** in der Partie suchen in jeder Sprache. Die Theorienotizen des Tabs
+  Baum und die Trainingskarten des Repertoires zeigen die der Oberfläche.
+- **Exporte.** Die HTML-Seite einer Partie zeigt die Sprache des Browsers des Lesers, die anderen einen Klick entfernt
+  auf ihren Plaketten. Das PDF druckt die Kommentare in der Sprache der Oberfläche oder in allen, jede nach ihrem Code:
+  *Sprache der Kommentare* im Bereich Exportieren, gezeigt, wenn die Partie Kommentare in mehreren Sprachen hat.
+  PGN-Dateien, *PGN kopieren* und Strg+S behalten jede Sprache. Eine Lichess-Studie erhält jede Sprache, einen
+  Kommentar für jede; Lichess zeigt ihre Texte ohne die Markierungen.
+
 ### Eine Partie bereinigen
-<!-- en: cleaning-a-game 9405eb35 -->
+<!-- en: cleaning-a-game b53bc027 -->
 
 *Die Partie bereinigen…* (Strg+K) zeigt anstelle der Züge ein Blatt: die ganze Partie oder das, was nach dem gezeigten
 Zug kommt, und ein Kästchen für jeden Teil, mit der Anzahl, die die Partie davon hat: Ihre Kommentare, die des
 Assistenten, die Varianten, die Symbole, die Pfeile und Felder, die Bewertungen, die Restzeiten der Uhr, die
-Trainingsfragen, die kritischen Stellungen. Was entfernt wird, steht da, bevor Enter es herausnimmt; Strg+Z holt es
-zurück. Die Kästchen behalten Ihre letzte Wahl.
+Trainingsfragen, die kritischen Stellungen und eine Zeile, die die Varianten auf eine Länge kürzt (siehe [Die Werkzeuge
+des Kommentators](#die-werkzeuge-des-kommentators)). Was entfernt wird, steht da, bevor Enter es herausnimmt; Strg+Z
+holt es zurück. Die Kästchen behalten Ihre letzte Wahl.
 
 Die Partien einer Datenbank werden genauso bereinigt: **N** in der Leiste der gewählten Partien (oder Strg+K, *Die
 gewählten Partien bereinigen…*) zeigt das Blatt anstelle der Liste, für die gewählten Partien, die des Filters oder die
@@ -1672,6 +1756,205 @@ der ganzen Datenbank. Was sie enthalten, wird im Hintergrund gezählt, und das B
 Hintergrund, mit Fortschritt und *Abbrechen*; Strg+Z macht es rückgängig, und bei mehr als 1.000 Partien wird vorher
 eine Version der Datenbank gespeichert (siehe [Sicherungen und Versionen](#sicherungen-und-versionen)). Der PGN-Export
 hat dieselben Teile unter *Was sie behält*, die Datenbank bleibt unverändert.
+
+### Die Werkzeuge des Kommentators
+<!-- en: the-annotators-tools 1f6ff6a1 -->
+
+Lange kommentierte Partien haben auf dem Brett fürs Studium ihre eigenen Werkzeuge. Jede Änderung, die sie vornehmen,
+macht Strg+Z rückgängig; das Zuklappen ändert nichts an der Partie.
+
+- **Zugeklappte Varianten.** Jede Tiefe einer Variante hat ihre Farbe und ihre Einrückung: blau, grün, violett, dann
+  wieder blau; jede beginnt auf einer eigenen Zeile, und die Linie, die sie verlässt, geht darunter weiter. Ein Klick
+  auf **▾** klappt eine Variante zu, auf **▸** klappt sie auf. Zugeklappt zeigt sie ihren ersten Zug und was sie
+  verbirgt: *18.Kg1? … (13 Züge, 2 Varianten darin)*. **Alt+V** klappt die Variante, in der Sie sind, zu oder auf (auf
+  den Zügen der Partie die erste nach dem gezeigten Zug); **Alt+Umschalt+V** klappt jede Variante außer der Linie zu,
+  auf der Sie sind. *Alle zuklappen*, *Alle außer dieser Linie* und *Alle aufklappen* stehen über der Notation, neben
+  *Varianten*, und in Strg+K (*Alle Varianten zuklappen*, *Alle außer dieser Linie zuklappen*, *Alle Varianten
+  aufklappen*). Wer in eine zugeklappte Variante geht (ein Klick, die Pfeiltasten, Strg+G, Strg+F), klappt sie auf. Das
+  Zuklappen bleibt bei der Partie, solange RookStudio offen ist (Strg+Tab, die letzten Partien), und wird nie ins PGN
+  geschrieben. Andere Programme nennen das Ein- und Ausklappen der Varianten.
+- **Lange Analysen gekürzt.** *Die Partie bereinigen…* hat eine Zeile mehr: *Varianten gekürzt auf [6] Halbzüge*. Eine
+  längere Variante wird danach gekürzt, und die Varianten, die sie nach dem Schnitt verlassen, fallen mit weg; die
+  Kommentare und Symbole der behaltenen Züge bleiben. Das Blatt zählt es zuerst (*1 Linie gekürzt, 2 Züge entfernt
+  (18.Kg1… endet bei 20…Sfxd3+)*), auf der ganzen Partie oder nach dem gezeigten Zug, und auf den Partien einer
+  Datenbank im Hintergrund wie die anderen Teile.
+- **Ein Diagramm.** **Strg+D** oder **⊞** am Ende der ersten Reihe der Symbole markiert ein Diagramm nach dem gezeigten
+  Zug und entfernt es wieder. Es wird im PGN als `$220` geschrieben, was das PDF als Diagramm zeichnet. Die Notation
+  zeichnet nach dem Zug ein kleines Brett, von der Seite aus, von der das Brett gezeigt wird, mit dem Zug und seinen
+  Pfeilen; ein Klick darauf springt zum Zug. *Einstellungen* > *Darstellung* > *Notation* > *Diagramme* wählt, welche:
+  die markierten, die markierten und die Schlüsselmomente der Auswertung (ihre Fehler und groben Fehler) oder keine.
+  Nur die sichtbaren Diagramme werden gezeichnet.
+- **Ein Nullzug.** **Alt+0** (oder Strg+K *Einen Nullzug spielen* oder `--` im Zugfeld getippt) lässt die Seite am Zug
+  aussetzen, sodass die andere Seite zweimal zieht und ihre Drohung zeigt. Er erscheint als **—** in der Notation und
+  wird im PGN als `--` geschrieben, wie andere Programme ihn lesen (`Z0` wird ebenfalls gelesen). Im Schach wird er
+  abgelehnt: Die Seite am Zug muss zuerst das Schach abwehren.
+- **Die Partie beginnt hier.** Die rechte Maustaste auf einem Zug der Partie: *Die Partie beginnt hier* entfernt die
+  Züge davor und den Zug selbst; die Stellung danach wird zum Anfang der Partie (die Tags SetUp und FEN), der Kommentar
+  des Zugs wird zum ersten der Partie und seine Pfeile zu denen der Anfangsstellung. Die Varianten, die die Partie
+  davor verlassen haben, fallen weg, die späteren Züge behalten ihre Anmerkungen. Nur auf den Zügen der Partie, nicht
+  innerhalb einer Variante.
+- **Die Züge einer Variante in die Partie.** Die rechte Maustaste auf einer Variante: *Die Züge der Variante in die
+  Partie einfügen* (*Die Züge der Variante in die Linie einfügen, die sie verlässt* bei einer Variante innerhalb einer
+  anderen) setzt ihre Züge vor die der Linie, die sie verlässt, und diese werden danach nachgespielt. Ein Zug, der nicht
+  mehr passt, wartet mit den folgenden in Orange, und der Reparaturbereich bietet an, was wahrscheinlich gemeint war
+  (siehe [Ein getipptes Partieformular und die Partien einer
+  Veranstaltung](#ein-getipptes-partieformular-und-die-partien-einer-veranstaltung)); eine Zeile unter der Notation
+  sagt, wie viele Züge hineinkamen und wie viele warten. Die eigenen Varianten der Variante folgen ihren Zügen.
+  *Variante hochstufen* gibt es weiterhin, wenn die ersetzten Züge als Variante bleiben sollen.
+- **Rechtschreibung.** Beim Schreiben eines Kommentars werden die Wörter, die das Wörterbuch seiner Sprache nicht kennt,
+  mit einer roten Wellenlinie unterstrichen: in der Sprache des Tabs, in dem Sie schreiben (siehe [Ein Kommentar in
+  mehreren Sprachen](#ein-kommentar-in-mehreren-sprachen)), in der der Oberfläche bei einem einfachen Kommentar. Züge
+  und ihre Nummern, Felder, Zahlen, Symbole, Webadressen, Befehle `[%…]`, Wörter in Großbuchstaben und die Namen der
+  Spieler werden nie unterstrichen. Die rechte Maustaste auf einem unterstrichenen Wort bietet die ähnlichsten Wörter an
+  (ein Klick setzt eines an seine Stelle), *Zum Wörterbuch hinzufügen* (in Ihrem Profil gespeichert, für diese
+  Sprache) und *Hier ignorieren* (bis RookStudio geschlossen wird). Jede Sprache hat ein freies Wörterbuch von etwa
+  1 MB (Russisch und Portugiesisch mehr), nur auf Ihren Wunsch heruntergeladen: Wenn Sie zum ersten Mal in einer Sprache
+  ohne Wörterbuch schreiben, bietet eine Zeile unter dem Feld es an, und ein Klick zeigt seine Lizenz und Größe vor
+  *Herunterladen*. Englisch, Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch (Brasilien) und Russisch haben
+  eines; Chinesisch, das nicht in Wörtern zwischen Leerzeichen geschrieben wird, hat keines. *Einstellungen* >
+  *Darstellung* > *Rechtschreibung* listet die Wörterbücher auf, mit einem Knopf zum Herunterladen oder Entfernen für
+  jedes.
+
+### Partien zusammenführen und vergleichen
+<!-- en: merging-and-comparing-games cb42492c -->
+
+Andere Partien derselben Eröffnung oder zwei kommentierte Kopien einer Partie lassen sich in die Partie auf dem Brett
+fürs Studium übernehmen oder neben ihr lesen.
+
+**Zusammenführen.** Strg+K *Eine Partie zusammenführen…* zeigt anstelle der Züge ein Blatt, *Partien mit dieser
+zusammenführen*: die letzten Partien (die von Strg+Tab) und die Zwischenablage, wenn sie ein PGN einer oder mehrerer
+Partien enthält, zur Wahl mit ↑ ↓. In der Liste der Datenbanken wählen Sie Partien und nutzen Strg+K *Mit der Partie
+auf dem Brett zusammenführen*; hat das Brett keine Partie, öffnet sich die erste gewählte dort, und die anderen werden
+mit ihr zusammengeführt. Was hinzukommt, erscheint in Blau in einer Vorschau der Notation, eine Zusammenfassung
+darunter: *3 Partien: 2 neue Varianten und 1 Untervariante, 129 Züge hinzugefügt*, und was aus jeder Partie wurde.
+**Enter** führt zusammen, **Esc** geht zurück. Strg+Z nimmt alles auf einmal zurück, und die Partie wird wie immer erst
+mit Strg+S in ihre Datenbank geschrieben.
+
+- **Jede Partie wird zu einer Variante, wo sie die Linie verlässt**, ganz, ihre Spieler, ihr Jahr und ihr Ergebnis in
+  einem Kommentar an ihrem Ende: *(6.Le2 cxd4 7.cxd4 Sh6 … 15.Sa4 Da5 Sorel – Vidal, 2019, ½-½)*. Die eigenen
+  Kommentare, Symbole und Pfeile der Partie auf diesen Zügen bleiben erhalten, ebenso ihre Varianten, die von ihnen
+  abzweigen, als Untervarianten. Haken Sie *jede Variante 10 Halbzüge nach der Abweichung gekürzt* an, um nur die ersten zehn
+  Halbzüge zu behalten, nachdem sie die Linie verlässt, *…* vor ihren Spielern; das Kästchen sagt, wie viele Züge das
+  hinzufügt.
+- **Eine Partie, die einer Variante folgt und sie verlässt**, wird zu einer Untervariante dieser Variante: Die schon im
+  Baum stehenden Partien zählen, die vorher zusammengeführten eingeschlossen, und eine Partie kommt dorthin, wo sie die
+  tiefste Linie verlässt, der sie gefolgt ist.
+- **Eine Partie, die die Linie nie verlässt**, fügt nichts hinzu, und die Zusammenfassung sagt es. Eine, die einer
+  Linie bis zu ihrem Ende folgt und weitergeht, wird nach dem letzten Zug dieser Linie hinzugefügt.
+- **Partien werden über ihre Züge verfolgt, nicht über ihre Stellungen.** Eine Partie, die eine Stellung der Linie über
+  eine andere Zugfolge erreicht (eine Zugumstellung), wird dort zusammengeführt, wo ihre Züge die Linie verlassen.
+- **Eine Partie, die in einer anderen Stellung beginnt**, wird nicht zusammengeführt, und die Zusammenfassung sagt es.
+
+**Zwei Kopien einer Partie.** Eine Partie mit denselben Zügen (oder den ersten Zügen der anderen) oder mit denselben
+Spielern und demselben Datum, deren Züge sich nur gegen Ende unterscheiden, ist eine Kopie: Die Anmerkungen beider
+bleiben auf den gemeinsamen Zügen erhalten. Symbole, Pfeile und Felder werden vereinigt, ohne dasselbe doppelt. Ein
+Kommentar, den nur eine Kopie hat, bleibt, wie er ist; zwei verschiedene Kommentare zu einem Zug stehen nacheinander,
+der zweite nach dem Namen seines Kommentators (*Plant b4. Moreau: Bereitet b4 vor.*); ein gleicher Kommentar wird
+einmal behalten. Ein Kommentar in mehreren Sprachen folgt derselben Regel in jeder Sprache (siehe [Ein Kommentar in
+mehreren Sprachen](#ein-kommentar-in-mehreren-sprachen)). Der Kommentator ist der Eintrag Annotator in den Kopfdaten
+der Kopie, sonst ihre Datenbank und Nummer, sonst *Kopie 2*. Die Varianten der Kopie werden dort zusammengeführt, wo
+sie abzweigen, und ein anderes Ende wird zu einer Variante. Die Kopfdaten der Partie bleiben ihre eigenen.
+
+Mehr als 50 Partien werden im Hintergrund gelesen und zusammengeführt, mit ihrem Fortschritt; Esc bricht ab. Andere
+Programme nennen das Partien zusammenführen oder vereinigen.
+
+**Vergleichen.** Strg+K *Vergleichen mit…* bietet die letzten Partien an, die in der Liste der Datenbanken gewählte
+Partie und die Partie der Zwischenablage; in der Liste der Datenbanken nimmt Strg+K *Mit der Partie auf dem Brett
+vergleichen* die gewählte. Der Tab Züge zeigt dann die beiden Partien nebeneinander, Zug für Zug ausgerichtet: die
+Zugnummern, A (die Partie auf dem Brett) und B. Die Züge, bei denen sich die Stellungen unterscheiden, sind orange. Ein
+Banner sagt, wo sie sich trennen: *Sie trennen sich bei 11.Lh3 (A) / 11.h5 (B) und treffen sich nicht wieder. B spielt
+Lh3 1 Zug später.* Erreicht B eine spätere Stellung von A über eine andere Zugfolge, sagt es, wo sie sich wieder
+treffen. Steht die Maus über einem Zug, zeigt er seinen Kommentar und seine Symbole.
+
+Das Brett zeigt weiter A, immer nur eine Partie. Ein Klick auf einen Zug von B zeigt die Stellung von B, *B* in der
+Zeile über dem Brett, A unverändert; ein Klick auf das Brett oder Esc gibt A zurück. ← → gehen durch die gewählte
+Spalte; **F3** geht zum nächsten Unterschied (wo sie sich trennen, wo eine allein weitergeht, ein Zug, bei dem eine
+Anmerkungen hat, die der anderen fehlen), **Umschalt+F3** zum vorigen. Die Analyse bleibt auf der Stellung von A: *A
+und B tauschen* macht B zur Partie auf dem Brett, und A kommt zu den letzten Partien. *B hier als Variante übernehmen*
+fügt die Züge von B ab der Stelle, an der es A verlässt, als Variante von A hinzu, wie es ein Zusammenführen täte. Bei
+zwei Kopien sagt das Banner, was jede mehr hat als die andere (*Dieselben Züge: B hat 4 Kommentare, 2 Varianten und
+3 Symbole mehr als A*), ein blauer Punkt markiert diese Züge, und *Zusammenführen* fügt die Anmerkungen von B zu denen
+von A hinzu. *Schließen* oder Esc beendet den Vergleich. Andere Programme nennen das Partien vergleichen.
+
+Weder Zusammenführen noch Vergleichen ist während Ihrer eigenen Partie auf Lichess möglich: Beides wartet auf ihr Ende.
+
+### Ein getipptes Partieformular und die Partien einer Veranstaltung
+<!-- en: a-score-sheet-typed-and-an-events-games 6343c533 -->
+
+Eine von einem Partieformular auf Papier abgeschriebene Partie wird Zug für Zug im Zugfeld eingetippt (ein Buchstabe
+oder eine Ziffer öffnet es, Enter spielt den Zug). Ein Formular hat seine Schreibfehler, und ein Zug, der sich nicht
+spielen lässt, hält das Eintippen nicht mehr auf:
+
+- **Ein Zug, wie geschrieben behalten.** Wenn das Zugfeld *Hier kein legaler Zug* sagt, behält **Tab** den Zug so, wie
+  er geschrieben ist, am Ende einer Linie, und das Formular geht weiter. Er wartet in Orange nach dem letzten Zug der
+  Linie, umrahmt, mit jedem danach getippten Zug: Sobald ein Zug wartet, warten auch die folgenden, bis er repariert
+  ist. Eine Zeile unter der Notation sagt, wie viele warten. Nichts geht verloren: Sie werden mit der Partie gespeichert
+  (Strg+S, und in ihrem PGN als ein einziger Befehl `[%rs pending "…"]` nach dem letzten Zug der Linie, so
+  zurückgelesen, wie sie waren), unter den letzten Partien (Strg+Tab) und in jedem Rückgängig-Schritt behalten.
+- **Der Reparaturbereich**, unter dem Zugfeld, sagt, warum der erste wartende Zug nicht spielbar ist (*14.Sd3 ist
+  nicht spielbar: Keine Figur (Springer) zieht nach d3*, eine gefesselte Figur, ein abzuwehrendes Schach, zwei Figuren,
+  die dorthin ziehen, ein Schlagzeichen ohne etwas zu schlagen…), und bietet die wahrscheinlich gemeinten Züge an: ein
+  falsch gelesener Buchstabe (*der Buchstabe L als S gelesen*), ein falsch gelesenes Feld (*das Feld d2 als d3
+  gelesen*), das geschriebene oder vergessene Schlagzeichen, eine andere Figur derselben Art, der Zug mit dem nächsten
+  derselben Seite vertauscht oder ein davor vergessenes Zugpaar. Jeder sagt, wie weit sich die wartenden Züge dann
+  spielen lassen: *alle 46, bis 37.c7* oder *11 Züge, endet bei 20.Dh5*, mit einem Balken. Sie sind nach dieser Zahl
+  geordnet; bei gleicher Zahl kommt zuerst die Linie, die direkt nach der Reparatur weniger kostet (das Material zwei
+  Halbzüge danach: Ein Zug, der die Dame umsonst hergibt, kommt später), dann ein Buchstabe oder ein Feld vor dem
+  Schlagzeichen, einer anderen Figur oder einem Tausch, und ein Paar zuletzt. Ein Paar wird nur angeboten, wenn es das
+  Formular mindestens so weit spielen lässt wie das beste der anderen, für höchstens die drei Züge der anderen Seite,
+  die es am weitesten spielen lassen. Der gewählte Zug erscheint als Pfeil auf dem Brett, und die Maus über einem
+  Kandidaten zeigt seine Züge.
+- **Seine Tasten**: **Enter** übernimmt den gewählten Zug (ein leeres Zugfeld übernimmt ihn ebenfalls), **1** bis **4**
+  wählen, *Von Hand korrigieren* setzt den ersten wartenden Zug ins Zugfeld, um ihn so zu schreiben, wie er lauten
+  soll, **Esc** lässt die wartenden Züge für später warten (*Reparieren* oder Strg+K *Die wartenden Züge reparieren*
+  bringt den Bereich zurück), **Strg+Z** nimmt eine Reparatur zurück. Nach einer Reparatur werden die wartenden Züge
+  nachgespielt: Die spielbaren werden zu Zügen, und wenn sich ein weiterer nicht spielen lässt, erscheint der Bereich
+  wieder für ihn.
+- **Ein vergessenes Paar.** Wenn nur ein Zug der anderen Seite den wartenden Zug spielbar macht, sagt der Bereich es:
+  *21…Dh4 ist der einzige Zug, nach dem sich Dxh4 so weit spielen lässt*. Werden die vergessenen Züge vorher auf dem
+  Brett gespielt, spielen sich die wartenden Züge sofort. Die Züge der Seite am Zug, die davor passen, ordnet Ihre
+  Analyse-Engine (eine kurze Suche von einigen Sekunden im Hintergrund, nie während einer Ihrer online gespielten
+  Partien), sonst die Partien der Bäume Ihrer Datenbanken, sonst das Alphabet; der erste wird angeboten, und *Ein
+  anderer Zug davor…* nimmt den, den Ihr Formular hat.
+- **Strg+V** eines ganzen Formulars, das bei einem Zug anhält, spielt die Züge bis dorthin; der Rest wartet in Orange
+  und wird ebenso repariert. Das Öffnen einer PGN-Datei liest sie wie bisher: Eine Linie endet bei ihrem ersten
+  illegalen Zug.
+- **Ein Paar eingefügt oder entfernt.** Die rechte Maustaste auf einem Zug der Notation bietet *Zwei Züge davor
+  einfügen…* (das Zugfeld nimmt die zwei Züge, je einen pro Seite: `Rf1 Qh4`) und *Diesen Zug und seine Antwort
+  entfernen* an. In beiden Fällen wird der Rest der Linie nachgespielt, seine Kommentare und Zeiten behalten; ein Zug,
+  der nicht mehr passt, wartet in Orange, mit demselben Bereich, und eine Variante eines Zugs, der sich nicht mehr
+  spielen lässt, fällt weg. *Diesen Zug neu eintippen…* (oder ein Doppelklick auf einen Zug) öffnet darauf das Zugfeld:
+  Ein anderer Zug tritt an seine Stelle, und der Rest wird nachgespielt. Strg+Z macht jeden dieser Schritte rückgängig.
+
+**Uhrzeiten.** Eine nach dem Zug im selben Feld getippte Zeit wird mit ihm geschrieben: `Bd3 1:12` ist die Restzeit
+nach dem Zug (`[%clk]` im PGN), `Bd3 +3:40` die Zeit, die er gebraucht hat (`[%emt]`). `1:12` wird als Stunden und
+Minuten gelesen, wenn das TimeControl der Partie eine Stunde oder mehr angibt oder keines hat, und als Minuten und
+Sekunden unter einer Stunde; `1:12:30` ist immer Stunden, Minuten und Sekunden, und die verbrauchte Zeit ist `+m:ss`
+oder `+h:mm:ss`. Eine Zeit allein (`1:12`) kommt zum gezeigten Zug. Eine Zeit, die keine ist (`1:72`), wird im Feld
+gemeldet, und nichts wird gespielt. Hat die Partie Zeiten, getippt oder gelesen, erscheinen sie klein und grau nach
+jedem Zug (nicht neben der Bewertung einer Turnier-Engine, die ihre eigene Zeit nennt) und in den Spielerleisten wie
+bei online gespielten Partien. `1-0`, `0-1` oder `1/2` im Zugfeld getippt und Enter ist das Ergebnis der Partie.
+
+**Die Partien einer Veranstaltung.** Strg+K *Die Partien einer Veranstaltung vorbereiten…* zeigt anstelle der Liste
+der gewählten Datenbank ein Blatt: die Veranstaltung, ihr Ort, das Datum der ersten Runde und der Abstand der Runden
+(alle an einem Tag, jeden Tag, jede Woche), die Bedenkzeit, wie Spieler sie schreiben (`90 min + 30 s`, `90+30`) oder
+wie das PGN (`5400+30`), und die Spieler, einer pro Zeile mit ihrer Elo (`Martin, Paul 1920`; Tab ergänzt einen Namen
+aus denen der Datenbank). Die Paarungen sind ein Rundenturnier, nach den Berger-Tabellen der FIDE (bei ungerader
+Spielerzahl ist in jeder Runde einer spielfrei; alle Partien werden auf einmal erstellt), oder Runde für Runde, wie im
+Schweizer System: Runde 1 nach Elo vorgeschlagen (die obere Hälfte gegen die untere) oder so, wie die Spieler
+aufgelistet sind (der erste gegen den zweiten…), wobei ein Klick auf zwei Spieler sie tauscht und ⇄ die Farben eines
+Bretts; Strg+K *Eine Runde zu … hinzufügen* fügt die nächste Runde hinzu, nach Punkten vorgeschlagen und ebenso
+änderbar. Die Vorschau zeigt die Bretter einer Runde und wie viele Partien erstellt werden. **Enter** erstellt sie,
+leer, jede mit ihren Kopfdaten: Event, Site, Date ihrer Runde, Round, Board, White, Black, ihre Elo, TimeControl und
+Result `*`, auf einmal in die Datenbank geschrieben; **Strg+Z** nimmt sie zurück, solange keine Züge hat; **Esc**
+verlässt das Blatt.
+
+Strg+K *Die nächste Partie von … eintippen* öffnet die erste Partie ohne Züge auf dem Brett. Ein Streifen über der
+Notation sagt, wo sie steht: *Vereinsmeisterschaft 2024 · Runde 3, Brett 2 · Garcia – Martin · 9 von 28 eingetippt*.
+**Strg+Enter** (*Speichern und weiter*) speichert die Partie in der Datenbank und öffnet die nächste ohne Züge, in der
+Reihenfolge von Runde und Brett; **Strg+←** und **Strg+→** gehen zur Partie davor und danach. *Runden* klappt das
+Raster der Runden und Bretter unter dem Streifen auf: grau eine eingetippte Partie, hervorgehoben die auf dem Brett,
+normal eine einzutippende; ein Klick öffnet sie.
 
 ### Pfeile und Felder
 <!-- en: arrows-and-squares a46e6347 -->
@@ -1729,12 +2012,13 @@ verlässt das freie Brett. *Links-rechts spiegeln*, *Oben nach unten*, *Farben g
 Chess960-Ausgangsstellung* stehen auch in Strg+K.
 
 ### Eine Partie automatisch nachspielen
-<!-- en: replaying-a-game-by-itself 4f8642e2 -->
+<!-- en: replaying-a-game-by-itself 6418a088 -->
 
 Auf dem Brett fürs Studium spielt die Leertaste oder der Abspielknopf neben den Navigationsknöpfen die Partie ab dem
 gezeigten Zug nach, ein Zug alle 1, 2, 4 oder 8 Sekunden (neben dem Knopf gewählt und gespeichert); ein kommentierter
 Zug bleibt doppelt so lange stehen. Esc, eine Zugtaste oder ein Klick auf das Brett beendet das Nachspielen, und am Ende
-der Linie hält es an.
+der Linie hält es an. Solange ein Video oder eine Lektion neben der Partie ist, spielt die Leertaste stattdessen dieses
+ab oder pausiert es (siehe [Ein Video neben der Partie](#ein-video-neben-der-partie)).
 
 Die Partien der Liste einer Datenbank werden als Vorführung nacheinander nachgespielt: In der Liste nimmt Strg+K *Diese
 Partien als Vorführung nachspielen* die gewählten Partien, sonst die Liste, wie sie gefiltert ist. Das Brett füllt die
@@ -1742,6 +2026,173 @@ Seite, mit den Spielern darüber und darunter, dem Zug und dem Platz der Partie 
 werden. Die Leertaste pausiert, die Pfeiltaste nach rechts geht zur nächsten Partie, Esc beendet die Vorführung; nach
 der letzten Partie beginnt sie von vorn, es sei denn, Strg+K *Die Vorführung: nach der letzten Partie anhalten* wurde
 gewählt. Keines von beiden startet während einer online oder gegen eine Engine gespielten Partie.
+
+### Ein Video neben der Partie
+<!-- en: a-video-beside-the-game 170d4ac4 -->
+
+Ein anderswo erstelltes Video (eine im Verein gefilmte Lektion, ein Stream, ein mit einem anderen Programm
+aufgenommener Kommentar) lässt sich an die Partie auf dem Brett fürs Studium anhängen und neben ihr abspielen, im Takt
+ihrer Züge.
+
+**Anhängen.** Strg+K *Ein Video anhängen…* oder *Ein Video anhängen…* im Menü eines Zugs (Rechtsklick in der Notation)
+öffnet den Dateidialog des Systems. RookStudio spielt MP4-, MOV-, MKV-, WebM- und Ogg-Dateien, deren Bild in H.264,
+HEVC, VP8, VP9 oder AV1 und deren Ton in AAC, MP3, Opus, Vorbis oder FLAC vorliegt; eine andere Datei wird abgelehnt,
+mit der Angabe, worin sie vorliegt. Eine Karte auf der Seite zeigt dann ihren Namen, ihre Größe und ihre Länge und
+zwei Möglichkeiten:
+
+- *Neben die Datenbank kopieren* (der Standard): Der Medienordner der Partie behält eine eigene Kopie, die mit der
+  Datenbank verschoben wird. Eine große Datei wird im Hintergrund kopiert, mit ihrem Fortschritt; Esc bricht das
+  Kopieren ab.
+- *Lassen, wo es ist*: Nichts wird kopiert, und die Partie verweist auf die Datei dort, wo sie liegt. Wird die Datei
+  verschoben oder gelöscht, sagt es der Videobereich und bietet *Suchen…* an.
+
+Enter hängt es an, Esc bricht ab. Die Partie hat dann einen Kopfdateneintrag `[Media "…"]`, den andere Programme
+ignorieren; Strg+S speichert ihn mit der Partie, wie jede Änderung.
+
+**Wo es liegt.** Neben der Datenbank, in einem eigenen Ordner: *Club 2024.fcgdb.media/k3v9x2qd/* (die Buchstaben sind
+die der Partie, einmal gewählt). Eine Partie einer PGN-Datei behält ihre Medien neben der Datei (*games.pgn.media/…*).
+Eine noch nirgends gespeicherte Partie behält sie in Ihrem Profil, bis sie in einer Datenbank gespeichert wird, wohin
+die Medien mitgehen; eine PGN-Datei, in der sie gespeichert wird, bekommt eine Kopie daneben. Der Ordner enthält das
+Video (wenn kopiert) und `media.json`, das sagt, wo das Video liegt und wann jeder Zug erreicht wird.
+
+**Ansehen.** Das Video sitzt über den Tabs der Spalte, in der Breite der Spalte, nicht höher als etwa 40 % des
+Fensters, und niedriger, wenn die Züge den Platz brauchen: Darunter behält die Notation etwa acht Zeilen Züge, auf
+einem größeren Fenster ein Viertel des Fensters. Wäre das Video kleiner als 120 Pixel, machen die Symbolleisten des Tabs
+Züge und sein Absatz mit den Tasten den Zügen Platz: *Symbole ▸* bringt die Leisten zurück, und die Tasten stehen im
+Tooltip von *(?)* daneben und unter F1. In einem Fenster, das selbst dafür zu klein ist, klappt sich das Video von
+selbst auf seinen Titel zu, während sein Ton und das Mitgehen des Bretts weiterlaufen; sein Pfeil zeigt es trotzdem mit
+120 Pixeln. Der Pfeil links davon klappt es zu (sein Ton läuft weiter), und × schließt es (Strg+K *Das Video zeigen*
+öffnet es wieder). Das Brett bleibt, wo es ist: immer nur eine Partie. Unter dem Brett:
+
+- *−10 s*, *▶ 06:40 / 18:05* (abspielen oder pausieren), *+10 s* und *1× · 1.5×*: Bei 1.5× behält die Stimme ihre
+  Tonhöhe;
+- die Zeitleiste: Ein Klick oder ein Ziehen springt dorthin; ein Strich markiert jeden damit synchronisierten Zug.
+
+<kbd>Leertaste</kbd> spielt ab und pausiert, solange das Video da ist (sonst spielt sie die Partie automatisch nach),
+<kbd>Umschalt</kbd>+<kbd>←</kbd> und <kbd>Umschalt</kbd>+<kbd>→</kbd> gehen zehn Sekunden zurück und vor; diese Tasten
+lassen sich ändern (siehe [Ihre Tasten und die Einstellungen zurück auf
+Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)). Das Video pausiert, wenn das Brett verlassen wird.
+
+**Mit den Zügen synchronisieren.** Schalten Sie *Mit den Zügen synchronisieren* über dem Video ein und spielen Sie es
+ab: Wenn im Video ein Zug erreicht ist, klicken Sie ihn in der Notation an oder drücken Sie <kbd>→</kbd>, um zum
+nächsten Zug zu gehen. Der Zug wird bei der Zeit des Videos markiert: *▶ 6:40* klein und blau davor. Ein Rechtsklick
+auf die Zeitmarke oder auf den Zug bietet *Seine Zeit entfernen* an. Schalten Sie *Mit den Zügen synchronisieren* zum
+Ansehen aus.
+
+**Abspielen.** Ist die Synchronisation aus und läuft das Video, geht das Brett zum letzten markierten Zug, dessen Zeit
+vergangen ist, und die Notation zeigt ihn. Ein Klick auf einen markierten Zug oder auf sein *▶ 6:40* springt zu seinem
+Moment im Video; ein Zug ohne Zeitmarke tut nichts am Video. Eine Zeitmarke bleibt auf ihrem Zug, was auch immer
+anderswo in der Partie hinzugefügt, gelöscht oder kommentiert wird; sie geht nur verloren, wenn ein Zug geändert wird,
+der zu ihr führt.
+
+**Kopien und Löschungen.** Eine als Kopie in einer anderen Datenbank gespeicherte Partie (Strg+Umschalt+S) oder eine von
+der Seite Datenbanken dorthin kopierte nimmt eine Kopie ihres Medienordners mit: Die beiden Partien teilen nichts. Eine
+Kopie in derselben Datenbank bekommt einen eigenen Ordner. Das Löschen einer Partie lässt ihren Medienordner neben der
+Datenbank, auch nachdem die Datenbank komprimiert wurde: Löschen Sie den Ordner selbst, wenn Sie ihn nicht mehr
+brauchen.
+
+**Die Seite der Partie.** *Exportieren…*, *HTML-Seite*: Eine Partie mit einem Video wird als Ordner gespeichert,
+`index.html` und das Video daneben (hineinkopiert, auch wenn es verknüpft war). Im Browser folgt das Brett dem Video
+wie in RookStudio, und ein Klick auf einen markierten Zug springt zu seinem Moment; die Leertaste spielt ab und
+pausiert. Eine Partie ohne Video bleibt eine einzige Datei. Das PDF druckt die Partie ohne das Video.
+
+Während Ihrer eigenen Partie auf Lichess bleibt der Videobereich geschlossen. Andere Programme nennen das Medien an eine
+Partie anhängen oder Videosynchronisation.
+
+### Eine auf dem Brett aufgenommene Lektion
+<!-- en: a-lesson-recorded-on-the-board f8c28c33 -->
+
+Ein Trainer erklärt eine Partie laut. Auf dem Brett fürs Studium nimmt RookStudio die Stimme und das Brett zusammen auf:
+die gespielten Züge, die gezeichneten Pfeile und Felder und das Vor- und Zurückgehen durch die Partie, jeweils in seinem
+Moment. Beim Abspielen folgt das Brett der Stimme, und ein Klick auf einen Zug springt zu dem Moment, in dem er gezeigt
+wurde. Nichts verlässt den Computer.
+
+**Das Mikrofon.** *Einstellungen* > *Darstellung* > *Mikrofon*, unter den Tönen: der Standard des Systems oder ein
+Mikrofon nach seinem Namen (↻ sucht ein gerade angeschlossenes). *Das Mikrofon testen* zeigt seinen Pegel, während Sie
+sprechen; nichts wird aufgenommen, und der Test endet, wenn Sie die Seite verlassen. Unter macOS fragt das System
+einmal, ob RookStudio das Mikrofon verwenden darf; unter Windows wird ein für Desktop-Apps gesperrtes Mikrofon in
+Windows unter *Einstellungen › Datenschutz und Sicherheit › Mikrofon* erlaubt. Lässt sich das Mikrofon nicht finden
+oder öffnen, zeigt Strg+R eine Karte, die sagt, welches und wo es gewählt wird, und *Die Einstellung Mikrofon öffnen*
+führt dorthin.
+
+**Aufnehmen.** <kbd>Strg</kbd>+<kbd>R</kbd> auf dem Brett startet. Unter dem Brett die Aufnahmeleiste: ein roter Punkt,
+solange das Mikrofon zuhört, *Aufnahme 04:12*, das Kapitel (*Kapitel 2 · Der Plan von Schwarz*), der Name des Mikrofons
+und sein Pegel. Bei einer Partie, die schon ein Video oder eine Lektion hat, listet der Bereich über den Tabs der Spalte
+währenddessen die bisherigen Kapitel der Lektion auf; das Video wartet auf das Ende der Aufnahme. Dann erklären Sie und
+benutzen das Brett wie gewohnt:
+
+- die Züge, die Sie spielen, kommen in die Partie, wo Sie sie spielen, als Varianten, wenn sie sie verlassen;
+- die Pfeile und Felder, die Sie zeichnen (rechte Maustaste: Umschalt rot, Alt blau, beide gelb), werden aufgenommen,
+  während Sie sie zeichnen;
+- das Vor- und Zurückgehen (die Pfeiltasten, ein Klick auf einen Zug) wird ebenfalls aufgenommen: Das Abspielen folgt
+  ihm.
+
+*Pause* hält die Stimme und ihre Uhr an; *Fortsetzen* macht weiter. *Neues Kapitel* (<kbd>Alt</kbd>+<kbd>C</kbd>
+während der Aufnahme) beginnt in diesem Moment ein Kapitel: Sein Titel wird direkt eingetippt, und Enter übernimmt ihn;
+Esc behält seinen Standardnamen, *Kapitel 3*, den die Leiste dann allein zeigt (*Kapitel 3*, und *Kapitel 2 · Der Plan
+von Schwarz*, sobald benannt). Sie können währenddessen Kommentare schreiben; sie werden behalten, nicht aufgenommen.
+Das Rückgängigmachen und Löschen von Zügen wird während der Aufnahme abgelehnt, da es umschreiben würde, was die
+Lektion schon gesagt hat. Noch einmal <kbd>Strg</kbd>+<kbd>R</kbd> (oder *Stopp*) beendet die Aufnahme; der Bereich
+spielt sie dann ab oder zeigt wieder das Video, wenn er vorher eines zeigte, die Lektion einen Klick entfernt auf
+*Lektion · Video*. Danach nimmt <kbd>Strg</kbd>+<kbd>Z</kbd> alle von der Aufnahme hinzugefügten Züge in einem Schritt
+zurück; die Stimme und was sie auf dem Brett zeigte, bleiben, und die Momente, die einen nicht mehr in der Partie
+stehenden Zug zeigen, werden beim Abspielen übersprungen, was einmal gesagt wird.
+
+Eine Partie hat eine Lektion. <kbd>Strg</kbd>+<kbd>R</kbd> auf einer Partie, die schon eine hat, setzt sie an ihrem
+Ende fort, in einem neuen Kapitel, und die Leiste sagt es.
+
+**Wo sie liegt.** Im Medienordner der Partie, neben ihrer Datenbank (siehe [Ein Video neben der
+Partie](#ein-video-neben-der-partie)): die Stimme (Ogg Opus, etwa 11 MB pro Stunde) und was sie auf dem Brett zeigte,
+Moment für Moment, mit ihren Kapiteln in `media.json`. Die Partie nennt ihren Ordner in ihrem Kopfdateneintrag
+`[Media "…"]`; speichern Sie die Partie (Strg+S) wie bei jeder Änderung. Die Stimme und die Änderungen des Bretts werden
+geschrieben, wie sie kommen: Hält RookStudio oder der Computer während einer Aufnahme an, gehen höchstens einige
+Sekunden verloren, und wenn die Partie das nächste Mal auf dem Brett ist, bietet eine Karte *Eine Aufnahme wurde bei
+12:40 unterbrochen* an: *Behalten* (ihre Züge kehren in die Partie zurück) oder *Entfernen*, wobei die zu löschenden
+Dateien zuerst genannt werden.
+
+**Abspielen.** Der Bereich spielt die Lektion mit den Steuerelementen des Videos ab: *−10 s*, *▶ 06:40 / 18:05*,
+*+10 s*, *1× · 1.5×* und die Zeitleiste, ein Strich bei jedem Kapitel. Statt eines Bildes die Kapitel: *1 ·
+Französisch, Vorstoßvariante (0:00)*, *Kapitel 2 (4:00)* für eines, das seinen Standardnamen behalten hat…, das
+aktuelle in Blau, jedes einen Klick entfernt. Das Brett folgt der Stimme: seine Stellungen, Pfeile und Felder, wie sie
+waren. Ein Klick auf einen Zug springt zum ersten Moment, in dem die Lektion ihn zeigte (sein Tooltip sagt, wann); ein
+Zug, den sie nie zeigte, tut nichts. *▶ 6:40* vor einem Zug markiert sparsam den ersten Zug jedes Kapitels und die
+Züge, bei denen die Lektion beim ersten Zeigen zehn Sekunden oder länger verweilt, wo die Stimme über sie spricht.
+<kbd>Leertaste</kbd> spielt ab und pausiert, <kbd>Umschalt</kbd>+<kbd>←</kbd> und <kbd>Umschalt</kbd>+<kbd>→</kbd> gehen
+zehn Sekunden zurück und vor, <kbd>Alt</kbd>+<kbd>←</kbd> und <kbd>Alt</kbd>+<kbd>→</kbd> gehen zum vorigen und zum
+nächsten Kapitel (auch in Strg+K). Ihre eigenen Gesten auf dem Brett pausieren die Lektion und wirken wie gewohnt; ▶
+macht dort weiter, wo sie war. Eine Partie mit einem Video und einer Lektion spielt eines nach dem anderen: *Lektion ·
+Video* im Titel des Bereichs, ein Klick auf das andere wählt es.
+
+**Entfernen.** Strg+K *Die Lektion entfernen…* oder dieselbe Zeile im Menü eines Zugs: Eine Karte zeigt ihre Länge,
+ihre Kapitel, wie viele Brettänderungen sie enthält, und die zu löschenden Dateien; Enter entfernt sie. Die von ihr
+hinzugefügten Züge bleiben in der Partie, und ein angehängtes Video bleibt.
+
+**Die Seite der Partie.** *Exportieren…*, *HTML-Seite*: Eine Partie mit einer Lektion wird als Ordner gespeichert,
+`index.html`, die Stimme und die Bilder daneben. Im Browser wird die Lektion wie in RookStudio abgespielt: Das Brett
+folgt der Stimme (Züge, Pfeile, Felder), die Kapitel werden aufgelistet, ein Klick auf einen Zug springt zu seinem
+Moment, Leertaste und Umschalt+Pfeiltasten funktionieren. Das PDF druckt die Partie und ihre Bilder, nicht die Lektion.
+
+Während Ihrer eigenen Partie auf Lichess gibt es keine Aufnahme und keinen Abspielbereich. Andere Programme nennen das
+eine Bildschirmaufnahme, ein Voice-over oder einen Audiokommentar.
+
+### Ein Bild in einem Kommentar
+<!-- en: a-picture-in-a-comment a019012d -->
+
+Ein Foto des Turniersaals, ein Scan eines Partieformulars, eine Zeichnung: Ein Kommentar kann darunter ein Bild zeigen.
+
+Beim Schreiben eines Kommentars öffnet <kbd>Strg</kbd>+<kbd>L</kbd> die Karte der Links: Wählen Sie *Ein Bild…*, tippen
+Sie seine Bildunterschrift ein, wenn Sie möchten (keine geht auch), dann *Das Bild wählen…*: Der Dateidialog des
+Systems nimmt eine JPEG- oder PNG-Datei. RookStudio kopiert sie in den Medienordner der Partie (*pictures/*), und der
+Kommentar behält einen Befehl, der sie nennt, `[%rs picture "pictures/round3.jpg" "caption"]`, den andere Programme
+weglassen. Enter übernimmt den Kommentar.
+
+Das Bild erscheint unter dem Kommentar in der Notation, etwa 96 Pixel hoch, seine Bildunterschrift darunter. Ein Klick
+vergrößert es über der Notation; ein Klick oder Esc bringt die Züge zurück. Ein Rechtsklick bietet *Das Bild aus dem
+Kommentar nehmen* an (seine Datei bleibt im Ordner). Ein Bild, dessen Datei fehlt, zeigt seinen Namen und *Suchen…*,
+was die von Ihnen gewählte Datei dorthin legt, wo der Kommentar sie erwartet.
+
+Die Seite der Partie (*Exportieren…*, *HTML-Seite*) wird zu einem Ordner mit ihren Bildern, ein Klick vergrößert sie
+auf der Seite; das PDF druckt sie unter ihren Kommentaren.
 
 ### Kopfdaten
 <!-- en: headers 4e8fbaae -->
@@ -1755,14 +2206,15 @@ wie die Partie sie hat, und ein weiteres Feld wird über seinen Namen hinzugefü
 Änderung (Strg+Z); Enter klappt die Kopfdaten zu, Esc gibt dem Feld seinen Wert zurück.
 
 ### Eine Partie speichern
-<!-- en: saving-a-game ca08879e -->
+<!-- en: saving-a-game d955858a -->
 
 Strg+S speichert die Partie dort, wo sie hingehört: Eine aus einer Datenbank geöffnete Partie geht unter ihrer Nummer
 dorthin zurück; eine Partie einer PGN-Datei geht an ihrer Stelle in die Datei zurück (die Datei wird sofort neu
 geschrieben, ihre anderen Partien unverändert). Jede andere Partie öffnet unter *Speichern* ein Menü, in dem Enter die
 erste Zeile nimmt: eine Ihrer Datenbanken (die vom letzten Mal zuerst), eine neue PGN-Datei oder das Ende einer
 PGN-Datei. Strg+Umschalt+S speichert eine Kopie jeder Partie anderswo. Eine Partie ohne Spieler öffnet zuerst ihre
-Kopfdaten.
+Kopfdaten. Die Medien einer Partie (ihr Video, ihre Lektion, die Bilder ihrer Kommentare) gehen mit ihr, und eine
+Kopie nimmt eine Kopie davon mit: siehe [Ein Video neben der Partie](#ein-video-neben-der-partie).
 
 Eine Datenbank, in die ein anderes Programm schreibt, ist währenddessen schreibgeschützt: Die Partie bleibt hier
 geändert, bis sie gespeichert werden kann.
@@ -1824,12 +2276,13 @@ erscheint über den Zügen, egal aus welcher Quelle, und unter dem Brett; ein Kl
 Eröffnungskatalog](#der-eröffnungskatalog)).
 
 ### Referenzpartien
-<!-- en: reference-games c45f1d18 -->
+<!-- en: reference-games 28f65a51 -->
 
 Der Tab Referenzen sucht im Hintergrund die stärksten Partien der Stellung in Ihren Datenbanken: die stärksten zuerst
 (nach der mittleren Wertung der Spieler), dann die neuesten; ein Klick öffnet eine. Früh in der Eröffnung erreichen zu
 viele Partien die Stellung, um nach den stärksten zu suchen: Der Tab Baum sagt mehr. *Alle Partien der Stellung in „…“*
-listet sie in der Datenbank auf.
+listet sie in der Datenbank auf. Um sie in die Partie zu schreiben, siehe [Eine mit früheren Partien annotierte
+Partie](#eine-mit-früheren-partien-annotierte-partie).
 
 ### Der Tab Endspiele
 <!-- en: the-endgames-tab 330bcfca -->
@@ -2084,6 +2537,65 @@ unter dem Knopf fasst sie zusammen; *Die ursprünglichen Einstellungen* stellt s
 Hintergrund; was ein Kommentator geschrieben hat, bleibt (ein von ihm bewerteter Zug behält sein Symbol), und Strg+Z
 nimmt die ganze Annotation zurück.
 
+### Eine mit früheren Partien annotierte Partie
+<!-- en: a-game-annotated-with-earlier-games 6a909a6f -->
+
+Strg+K *Mit früheren Partien annotieren…* auf dem Brett fürs Studium schreibt in die Partie, was die früheren Partien
+ihrer Linie gespielt haben. Ein Blatt tritt an die Stelle der Züge: Was geschrieben wird, erscheint in Blau in einer
+Vorschau der Notation, die Einstellungen daneben (darunter, wenn die Spalte schmal ist), und eine Zeile sagt, was
+gelesen wird (*Gelesen in Meine Datenbanken: 3 Datenbanken, 2.400.000 Partien*). Die Datenbanken werden im Hintergrund
+gelesen, mit den bisher gelesenen Stellungen; Esc bricht ab. **Enter** schreibt alles, **Esc** geht zurück. Strg+Z
+nimmt alles auf einmal zurück, und *Die Partie bereinigen…* entfernt die Varianten und Kommentare später.
+
+- **Die Abweichungen als kurze Varianten** (vorgeschlagen). Die Linie der Partie wird von ihrem ersten Zug bis zu ihrer
+  Neuerung durchgegangen. Bei jedem Zug, bei dem frühere Partien öfter einen anderen Zug spielten als den der Partie
+  (ein Gleichstand lässt die Partie auf dem Hauptweg: Nichts wird geschrieben), bekommt die stärkste Partie mit einem
+  anderen Zug (die mittlere Wertung der Spieler, dann die neueste, wie der Tab Referenzen sagt), wenn sie höher
+  gewertet ist als die Spieler der Partie (jede Partie, wenn die Partie keine Wertungen hat), ihre nächsten Züge als
+  Variante geschrieben, standardmäßig sechs Halbzüge, am Ende ihre Spieler, ihr Jahr und ihr Ergebnis: *(6.Le2 cxd4
+  7.cxd4 Sh6 8.b3 Sf5 Sorel – Vidal, 2019, ½-½)*. Die Züge werden in jeder Quelle gezählt, auch bei den Meistern von
+  Lichess. Höchstens eine pro Zug. Bei der Neuerung die neueste Partie, die die Stellung erreicht hatte, unabhängig von
+  ihrer Stärke, *die letzte hier bekannte Partie*. Hat die Partie dort schon eine Variante mit demselben Zug, bleibt
+  diese, wie sie ist.
+- **Die Partien, die der Linie folgten, als Kommentare.** Kürzer zu lesen: Wo die stärkste Partie, die der Linie bis
+  dahin gefolgt war, ihr nicht mehr folgt, steht ihr Name nach dem letzten gemeinsamen Zug, *bis hierher: Kovacs –
+  Ibarra, 2022, 1-0*; dann die nächststärkere, die noch folgt, bis zur Neuerung.
+
+In beiden Fällen bekommt die Neuerung **N**: der erste Zug, den keine frühere Partie gespielt hatte, es sei denn, eine
+frühere Partie erreichte die Stellung danach über andere Züge, wie es die Theorie der Auswertung sagt; ein Zug, der
+schon ein N hat, behält eines. Ein Kommentar vor dem ersten Zug sagt, wie weit die Theorie ging: *Frühere Partien
+(Meine Datenbanken): 1.860 Partien bis 10…Kb8; die Partie verlässt die Theorie bei 11.Lh3.* Ein Theoriezug ist einer,
+den mindestens fünf frühere Partien gespielt haben (eine Einstellung, 1 bis 100). Die Kommentare werden einfach
+geschrieben oder in der Sprache der Oberfläche, wo der Kommentar schon markierte Sprachen hat (siehe [Ein Kommentar in
+mehreren Sprachen](#ein-kommentar-in-mehreren-sprachen)). Ein Klick auf die Spieler einer Referenz öffnet ihre Partie,
+wenn sie aus einer Ihrer Datenbanken stammt.
+
+**Früher** heißt vor dem Datum der Partie gespielt, verglichen anhand dessen, was beide Daten angeben: Eine Partie
+desselben Jahres ohne Monat wird nicht gezählt; eine Partie ohne Datum zählt als früher, und eine zu annotierende
+Partie ohne Datum nimmt jede Partie. Die Partie selbst und ihre Kopien zählen nie: ihr eigener Datensatz, eine Partie
+ihres Jahres, die als einzige ihre Neuerung gespielt hat, und bei einer Partie ohne Datum eine Partie derselben Spieler
+und Länge. Früh in der Eröffnung haben Stellungen, die mehr als ein Zehntel der Partien erreichen (oder mehr als
+50.000), keine Referenz: Die stärkste Partie dort spielte eine andere Eröffnung, und der Tab Baum sagt mehr.
+
+**Gelesen in.** *Meine Datenbanken* (jede Ihrer Datenbanken auf der Seite Datenbanken), *Eine gewählte Datenbank…*
+(eine weitere oder allein: die eines Turniers, eine geöffnete Datei, eine Ihrer) und *Lichess · Masters*, sobald Ihr
+Lichess-Konto verknüpft ist, standardmäßig nicht angehakt. Die Meister werden mit einer Anfrage für jede Stellung der
+Linie und einer weiteren für jede geschriebene Referenz abgefragt, eine nach der anderen, und das Blatt zählt sie
+(*Lichess Masters: 23 Anfragen*). Nur das FEN der Stellung geht an Lichess, mit Ihrem Token, und nichts aus Ihren
+Datenbanken; die Meisterpartien der Jahre vor der Partie werden gezählt. Antwortet Lichess nicht mehr, sagt das Blatt,
+wo und warum, und Ihre Datenbanken machen allein weiter. Der Befehl wird abgelehnt, solange eine Ihrer Partien auf
+Lichess gespielt wird. Ohne Datenbank sagt das Blatt es und bietet an, eine zu wählen. Die Einstellungen werden für das
+nächste Mal gespeichert; *Die ursprünglichen Einstellungen* stellt sie wieder her.
+
+**Viele Partien.** In der Liste der Datenbanken tut Strg+K *Mit früheren Partien annotieren…* dasselbe für die
+gewählten Partien, den Filter oder die ganze Datenbank, mit denselben Einstellungen, im Hintergrund mit Fortschritt und
+*Abbrechen*. Bei mehr als 1.000 Partien wird vorher eine Version der Datenbank gespeichert; Strg+Z macht es in einem
+Schritt rückgängig. Lichess wird dort nicht angeboten: Eine Anfrage für jede Stellung jeder Partie wäre zu viel. Ist
+die annotierte Datenbank eine der gelesenen, zählt jede Partie die anderen nach ihrem Datum, nie sich selbst.
+
+Andere Programme nennen diese Partien Referenzpartien und den ersten Zug, den keine frühere Partie spielte, eine
+Neuerung (TN).
+
 ### Jeder Zug erklärt
 <!-- en: every-move-explained 5f600fec -->
 
@@ -2140,7 +2652,7 @@ Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine Ihrer Part
 während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Exportieren und drucken
-<!-- en: exporting-and-printing b05606e8 -->
+<!-- en: exporting-and-printing bcdeab8f -->
 
 *Exportieren…* unter dem Brett fürs Studium, neben *FEN kopieren* und *lichess.org…*, öffnet anstelle der Seite den
 Bereich Exportieren; Esc geht zurück zur Seite. Seine Formate sind Chips oben, das zuletzt gewählte schon gewählt
@@ -2159,7 +2671,12 @@ Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu tei
   Von der Seite Datenbanken aus, oder von der Seite Brett, wenn ihre Partie aus der Liste einer Datenbank geöffnet
   wurde, enthält die Seite diese Partie oder die Partien des Filters, oben in einer Liste gewählt (<kbd>Bild↑</kbd>,
   <kbd>Bild↓</kbd>); bei mehr als 200 Partien wäre sie zu schwer zum Öffnen, und der Bereich fragt: eine Seite pro
-  Partie in einem Ordner, mit ihrer Liste (`index.html`), oder die ersten 200.
+  Partie in einem Ordner, mit ihrer Liste (`index.html`), oder die ersten 200. Eine Partie mit einem Video, einer
+  Lektion oder Bildern in ihren Kommentaren wird als Ordner gespeichert: die Seite, `index.html`, die die Partie im Takt
+  ihres Videos oder ihrer Lektion nachspielt, und ihre Medien daneben (siehe [Ein Video neben der
+  Partie](#ein-video-neben-der-partie), [Eine auf dem Brett aufgenommene
+  Lektion](#eine-auf-dem-brett-aufgenommene-lektion)). Eine Partie mit Kommentaren in mehreren Sprachen zeigt die
+  Sprache des Browsers des Lesers.
 - **Diagramm, PNG oder SVG**: die gezeigte Stellung, mit den bei diesem Zug gezeichneten Pfeilen und Feldern (die
   rechte Maustaste), den Koordinaten, einem Punkt am Rand der Seite am Zug, Schwarz unten, wenn Schwarz am Zug ist
   (falls angehakt), dem letzten Zug (falls angehakt) und einer Bildunterschrift unter dem Brett, die mit *Weiß am Zug*
@@ -2179,8 +2696,10 @@ Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu tei
   speichern…* bewahrt es dort auf, wo Sie wollen. Das Papier ist A4 oder Letter, wie es Sprache und Land des Systems
   vorsehen, oder wie gewählt. Eine Partie wird in einer oder zwei Spalten gedruckt, ihre Kopfdaten oben auf der Seite,
   mit Diagrammen bei ihren Schlüsselmomenten (den Fehlern der Auswertung, sonst den mit !!, ??, ? und ! markierten
-  Zügen), bei jedem Kommentar mit Pfeilen oder Feldern (oder `[#]`), alle 10 Züge oder keinen; die Kommentare des
-  Assistenten und die Bewertungen neben den Zügen, wenn angehakt. Der Text lässt sich markieren und kopieren: Die
+  Zügen), bei jedem Kommentar mit Pfeilen oder Feldern (oder `[#]` oder einem mit Strg+D markierten Diagramm), alle
+  10 Züge oder keinen; die Kommentare des Assistenten und die Bewertungen neben den Zügen, wenn angehakt; die Bilder der
+  Kommentare darunter; ein in mehreren Sprachen geschriebener Kommentar in der Sprache der Oberfläche oder in allen
+  (*Sprache der Kommentare*). Der Text lässt sich markieren und kopieren: Die
   Schriften sind eingebettet, Inter und die chinesische Schrift des Systems, wenn die Seite chinesische Zeichen hat. Hat
   das System kein Anzeigeprogramm für PDF-Dateien, wird das PDF gespeichert, und sein Ordner öffnet sich.
 - **PGN**, von der Seite Datenbanken aus: die gewählte Partie oder die Partien des Filters. *Die Namen in die Partien
@@ -2782,7 +3301,7 @@ Hintergrund aktualisiert (die Partien, die ein Turnier beendet, eine Datei, die 
 Diese werden weder importiert noch entfernt.
 
 ### ChessBase-Datenbanken
-<!-- en: chessbase-databases 3da99106 -->
+<!-- en: chessbase-databases 969d4ed7 -->
 
 Eine ChessBase-Datenbank, auf die Seite Datenbanken gezogen oder mit *Datei importieren…* gewählt, wird in eine
 RookStudio-Datenbank kopiert: ihre .cbh oder .2cbh (oder eine beliebige ihrer Dateien) oder ein Archiv davon, .cbv oder
@@ -2793,13 +3312,14 @@ geschrieben; ein Archiv wird beim Lesen entpackt. Das Passwort einer .cbz oder e
 (Enter im Feld startet die Kopie) und nicht gespeichert; ein falsches wird dort sofort gemeldet, um es erneut
 einzutippen, bevor irgendetwas kopiert wird.
 
-Die Kopie behält die Züge und ihre Varianten, die Kommentare vor und nach den Zügen (ein Text in mehreren Sprachen:
-Englisch zuerst, die anderen danach), die Symbole, die farbigen Felder und Pfeile, die Uhren und die verbrauchte Zeit,
-die Bewertungen der Engines, die Medaillen (ein Tag *Medals*), die kritischen Stellungen und die Bedenkzeiten.
-Trainingsfragen, Bilder, Töne und Videos, Weblinks, zitierte Partien, Bauernstrukturen und Figurenwege, Variantenfarben
-und die Texte (Artikel) werden ausgelassen: Der Bericht am Ende zählt sie nach Art. Bei einem erneuten Import (seither
-in ChessBase hinzugefügte Partien) kommen nur die neuen Partien hinzu. Die Namen der Spieler werden so geschrieben, wie
-die Datenbank sie schreibt, „Nachname, Vorname“.
+Die Kopie behält die Züge und ihre Varianten, die Kommentare vor und nach den Zügen (ein Text in mehreren Sprachen
+behält jede in ihrer eigenen, siehe [Ein Kommentar in mehreren Sprachen](#ein-kommentar-in-mehreren-sprachen)), die
+Symbole, die farbigen Felder und Pfeile, die Uhren und die verbrauchte Zeit, die Bewertungen der Engines, die Medaillen
+(ein Tag *Medals*), die kritischen Stellungen und die Bedenkzeiten. Trainingsfragen, Bilder, Töne und Videos, Weblinks,
+zitierte Partien, Bauernstrukturen und Figurenwege, Variantenfarben und die Texte (Artikel) werden ausgelassen: Der
+Bericht am Ende zählt sie nach Art. Bei einem erneuten Import (seither der Datenbank hinzugefügte Partien) kommen nur
+die neuen Partien hinzu. Die Namen der Spieler werden so geschrieben, wie die Datenbank sie schreibt, „Nachname,
+Vorname“.
 
 ### Scid-Datenbanken
 <!-- en: scid-databases dabf9889 -->

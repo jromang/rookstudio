@@ -147,12 +147,23 @@ void App::drawOpeningsPage() {
                                       ui::exactCount(cards)))
                                   .c_str());
 
-    // Its tabs (#180, M23, board 4): its tree, its coverage, its training (Ctrl+Page Down, Ctrl+Page Up).
-    const char* tabs[]  = {TR("Tree"), TR("Coverage"), TR("Training")};
+    // Its tabs (#180, M23, board 4): its tree, its coverage, its training (Ctrl+Page Down, Ctrl+Page Up); the new
+    // games through its lines (#178, board 5), how many said in its label.
+    std::string lines_tab = TR("In your lines");
+    if (lines_ && lines_->repertoire == e.file && !lines_->measure.cancelled) {
+        uint64_t games = 0;
+        for (const auto& g : lines_->measure.all) games += g.games;
+        for (const auto& g : lines_live_groups_) games += g.games;
+        if (games > 0) lines_tab += " · " + ui::exactCount(games);
+    }
+    lines_tab += "###rep_lines";
+    const char* tabs[]  = {TR("Tree"), TR("Coverage"), TR("Training"), lines_tab.c_str()};
     const char* tips[]  = {TR("Its lines as a tree: each row a branch, your move last; ★ an important move"),
                            TR("What it answers of your databases' games, and its gaps"),
-                           TR("Spaced repetition (SRS): the positions due, the new ones, and Train from here")};
-    constexpr int count = 3;
+                           TR("Spaced repetition (SRS): the positions due, the new ones, and Train from here"),
+                           TR("The games arrived since your last visit that passed through your lines, by line, and "
+                              "where they leave them; the live games of the rounds you follow")};
+    constexpr int count = 4;
     auto tab            = static_cast<int>(rep_tab_);
     if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_PageDown)) tab = (tab + 1) % count;
     if (keyboard::shortcut(ImGuiMod_Ctrl | ImGuiKey_PageUp)) tab = (tab + count - 1) % count;
@@ -179,6 +190,9 @@ void App::drawOpeningsPage() {
             break;
         case RepertoireTab::Training:
             drawRepertoireTraining(index);
+            break;
+        case RepertoireTab::Lines:
+            drawYourLines(index);
             break;
     }
     ImGui::EndChild();

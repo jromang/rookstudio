@@ -14,6 +14,7 @@
 #include <chess.hpp>
 #include <study/game.hpp>
 #include <study/repertoire.hpp>
+#include <study/repertoire_games.hpp>
 
 namespace fcg {
 
@@ -65,6 +66,9 @@ class RepertoireShelf {
     // The moves of `line`, played one after the other from the position after `path`, added where the lines do not
     // have them yet (study::addMove), the file written once: the opening report's main moves (#91). The moves added.
     std::size_t addLine(std::size_t index, std::span<const chess::Move> path, std::span<const chess::Move> line);
+    // A game's first moves added as `plan` planned them on the repertoire's map (#178, study::applyAddition()), the
+    // file written once: the moves added.
+    std::size_t addGame(std::size_t index, std::span<const chess::Move> game, const study::Addition& plan);
 
    private:
     void save(std::size_t index) const;

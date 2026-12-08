@@ -967,6 +967,7 @@ void App::pollChess() {
     pollToLichess();           // a game shared, a position played out, a game bookmarked on Lichess (#54)
     pollStudies();             // the user's Lichess studies: read, imported, followed, a game sent (#79)
     pollTheory();              // the theory studies: read, read again when their files change (#77)
+    pollRepertoireGames();     // In your lines, the live games through them, the positions followed (#178)
     rep_training_->poll();     // a repertoire's training: a session's cards prepared, its first question (#76)
     puzzles_->poll();
     collections_->poll();  // a file of exercises read (#128)          // Lichess's puzzles: a preparation's end, the
@@ -1182,13 +1183,32 @@ bool App::applyChessFocusWord(const std::string& w) {
                          : w == "openings-catalogue" ? OpeningsPart::Catalogue
                                                      : OpeningsPart::Repertoires;
     });
-    words.on({"openings-tree", "openings-coverage", "openings-training"}, [&] {
-        // The repertoire's tabs (#180).
+    words.on({"openings-tree", "openings-coverage", "openings-training", "openings-lines"}, [&] {
+        // The repertoire's tabs (#180); In your lines (#178).
         page_          = Page::Openings;
         openings_part_ = OpeningsPart::Repertoires;
         rep_tab_       = w == "openings-coverage"   ? RepertoireTab::Coverage
                          : w == "openings-training" ? RepertoireTab::Training
+                         : w == "openings-lines"    ? RepertoireTab::Lines
                                                     : RepertoireTab::Tree;
+    });
+    words.on({"board-to-repertoire*"}, [&] {
+        // board-to-repertoire[=FILE[@PLY]]: FILE on the study Board (at that ply once read), the panel that puts it
+        // into a repertoire open (#178); board-to-repertoire-up=N: up to its move N (a move's right button).
+        toStudyBoard();
+        auto rest = w.size() > 20 ? w.substr(20) : std::string();
+        if (w.rfind("board-to-repertoire-up=", 0) == 0) {
+            openToRepertoire(static_cast<std::size_t>(std::atoi(w.c_str() + 23)));
+            return;
+        }
+        if (!rest.empty()) {
+            if (const auto at = rest.rfind('@'); at != std::string::npos && at > 1) {
+                ply_when_read_ = std::atoi(rest.c_str() + at + 1);
+                rest           = rest.substr(0, at);
+            }
+            dropFile(rest);
+        }
+        to_rep_open_asked_ = true;  // once the file is read, at the next frames
     });
     words.on({"openings-tree=*", "openings-drill=*"}, [&] {
         // openings-tree=e4,e6,d4[@WAY]: the active repertoire's tree at the position after those moves, Train from

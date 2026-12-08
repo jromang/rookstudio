@@ -315,6 +315,12 @@ void App::repertoireRemoved(std::size_t index) {
     if (rep_tree_.undo && !fix(rep_tree_.undo->first)) rep_tree_.undo.reset();
     if (catalogue_.undo && !fix(catalogue_.undo->first)) catalogue_.undo.reset();
     if (opening_report_ && opening_report_->undo && !fix(opening_report_->undo->first)) opening_report_->undo.reset();
+    if (to_rep_.undo && !fix(to_rep_.undo->index)) to_rep_.undo.reset();  // #178
+    if (to_rep_.repertoire >= 0) {
+        auto chosen        = static_cast<std::size_t>(to_rep_.repertoire);
+        to_rep_.repertoire = fix(chosen) ? static_cast<int>(chosen) : repertoires().active();
+        to_rep_.plan_of.clear();
+    }
     coverage_of_.clear();
 }
 

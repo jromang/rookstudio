@@ -43,6 +43,7 @@
 #include <study/opening_catalogue.hpp>
 #include <study/problems.hpp>
 #include <study/query.hpp>
+#include <study/repertoire_games.hpp>
 #include <study/repertoire_make.hpp>
 #include <study/repertoire_tree.hpp>
 #include <study/search.hpp>
@@ -115,6 +116,7 @@
 #include "refreshing.hpp"
 #include "remote_run.hpp"
 #include "repairs.hpp"
+#include "repertoire_watch.hpp"
 #include "repertoires.hpp"
 #include "review_tables.hpp"
 #include "run.hpp"
@@ -1235,7 +1237,7 @@ class App {
     void undoNewRepertoire();  // Ctrl+Z: the repertoire made taken away, its file deleted
     void repertoireRemoved(std::size_t index);  // the undos that name repertoires by their index, moved or dropped
     // The chosen repertoire's tabs (#180, mockup M23, board 4): its tree, its coverage, its training.
-    enum class RepertoireTab { Tree, Coverage, Training };
+    enum class RepertoireTab { Tree, Coverage, Training, Lines };
     RepertoireTab rep_tab_ = RepertoireTab::Tree;
     int rep_tab_shown_     = -1;  // the tab bar's, to select the one asked for (Ctrl+K, Ctrl+Page Down)
     void drawRepertoireCoverage(std::size_t index);  // the coverage of the databases' games, its gaps
@@ -1300,6 +1302,133 @@ class App {
     [[nodiscard]] std::optional<std::vector<chess::Move>> boardPath() const;
     // A line of moves from the start (SAN) shown on the board, at its end, the tree beside it.
     void showLineOnBoard(const std::vector<std::string>& line, const std::string& title);
+
+    // A game into a repertoire in one gesture (#178, mockup M23, board 5; view_to_repertoire.cpp,
+    // study/repertoire_games.hpp): Alt+R on the Board page opens a panel above its tabs: the repertoire it goes in (the
+    // active one, or another), up to which move (− and +; at first the move where the game leaves the databases'
+    // theory), and what it adds. Enter adds it, the side's moves the user's, the opponent's prepared replies; a move of
+    // the user's that differs stays, and the panel says so. Ctrl+Z (or Undo) takes it back while the panel shows;
+    // Escape closes it. Also a notation move's right button ("To the repertoire up to here") and Ctrl+K.
+    struct ToRepertoire {
+        bool open  = false;
+        int opened = -10;               // the frame it was opened at: the Enter that chose it in Ctrl+K adds nothing
+        std::vector<chess::Move> game;  // the line shown, from the standard start
+        std::vector<std::string> sans;
+        std::string title;      // "Kowalski – Haddad"; empty for a game without its players
+        int repertoire   = -1;  // the shelf's index; NEW_WHITE, NEW_BLACK: one made for that side
+        std::size_t upto = 0;
+        bool upto_chosen = false;  // by the user (− +, a move's right button): the theory's end does not move it
+        std::optional<std::size_t> theory;  // the index of the move that leaves the theory, once measured
+        bool theory_known = false;
+        std::string theory_of;    // the trees and the game it was measured for
+        std::string theory_said;  // the databases it read
+        std::string plan_of;      // what the plan is of: the repertoire, its revision, the moves
+        study::Addition plan;
+        // The last addition: the repertoire's lines before it, which Ctrl+Z puts back while the panel shows; the
+        // repertoire taken away when it was made for it.
+        struct Undo {
+            std::size_t index = 0;
+            GameTree lines;
+            bool made = false;
+        };
+        std::optional<Undo> undo;
+        std::string said;
+    };
+    static constexpr int NEW_WHITE = -2, NEW_BLACK = -3;
+    ToRepertoire to_rep_;
+    bool to_rep_open_asked_ = false;  // a focus word's: the panel opened once the game is on the board
+    Job<std::optional<std::size_t>> to_rep_theory_job_{jobs_};
+    // The panel for the line the Board shows: up to its first `upto` moves (a move's right button), else up to where
+    // it leaves theory.
+    void openToRepertoire(std::optional<std::size_t> upto = std::nullopt);
+    void drawToRepertoire();                                              // the panel, above the Board column's tabs
+    void addToRepertoire();                                               // Enter, "Add"
+    void undoToRepertoire();                                              // Ctrl+Z, "Undo"
+    [[nodiscard]] bool toRepertoireKeys() const { return to_rep_.open; }  // the panel has Enter and Escape
+
+    // In your lines (#178, mockup M23, board 5; view_in_your_lines.cpp): the Openings page's fourth tab, for the active
+    // repertoire: the games arrived since the user's last visit (repertoire_watch.hpp) that passed through its lines,
+    // by the line they leave it in, and where they leave it (a gap in orange, prepared, to the end of the lines). Its
+    // sources as chips: each database with new games (an import, the user's Lichess games, a round kept in
+    // "Broadcasts"), and Live, the followed rounds' games. Measured in the background whenever a database grew and no
+    // import runs, and at each visit; without any network.
+    struct LinesSourceInfo {
+        std::filesystem::path folder;
+        std::string name;
+        std::time_t changed = 0;
+        uint64_t from = 0, games = 0;  // its new games, by their numbers
+    };
+    struct LinesResult {
+        std::string of;
+        std::filesystem::path repertoire;
+        std::vector<LinesSourceInfo> sources;
+        study::LinesMeasure measure;
+        double ms = 0;
+    };
+    Job<LinesResult, study::JobProgress> lines_job_{jobs_};
+    std::string lines_job_of_;
+    std::string lines_cancelled_;  // what the measure cancelled was of: not started again by itself
+    std::optional<LinesResult> lines_;
+    struct LinesVisit {
+        bool on       = false;
+        double since  = 0;
+        int frame     = -10;    // the frame the tab was drawn last
+        bool previous = false;  // the last ones again: the games since the visit before
+    };
+    LinesVisit lines_visit_;
+    std::optional<LinesSeen> lines_seen_;
+    double lines_checked_ = -100;  // when the databases were last looked at for new games
+    int lines_source_     = 0;     // the chip: 0 all, then each source, then Live
+    // The followed rounds' games along the active repertoire's lines: the Live source.
+    struct LiveLine {
+        std::string round;       // its followed round's key
+        std::string round_name;  // "Round 4"
+        std::string white, black;
+        uint64_t version = 0;
+        std::vector<chess::Move> moves;
+        study::Passage passage;
+    };
+    std::map<std::string, LiveLine> live_lines_;  // by the game's address
+    std::filesystem::path live_lines_of_;         // the repertoire they are measured on, and its revision
+    uint64_t live_lines_revision_ = UINT64_MAX;
+    std::map<std::string, uint64_t> live_round_changes_;  // each followed round's changes looked at
+    uint64_t live_lines_changes_ = 0;                     // grows when a passage changes
+    std::vector<std::string> live_order_;                 // the Live games' addresses, by their GameRef id
+    std::vector<study::LineGroup> lines_live_groups_, lines_all_groups_;  // Live's, and All with Live
+    std::string lines_groups_of_;
+    void pollRepertoireGames();  // each frame: the measure, the live games, the followed positions
+    // The databases' new games measured for the active repertoire when what they are changed; now when `visit`.
+    void startLinesMeasure(bool visit);
+    void endLinesVisit();
+    void drawYourLines(std::size_t index);  // the tab
+    // The games of a line in the list of the database holding most of them; Live's in the broadcast mosaic.
+    void openLineGames(const study::LineGroup& group);
+    // A position followed (#178): the Tree tab's bell, Ctrl+K "Follow this position", or every position of a
+    // repertoire; a notice at the window's corner when a game of a followed round reaches one, or leaves a followed
+    // repertoire's lines, with "See it"; the mosaic marks the game. During one of the user's live games on Lichess,
+    // the notices wait (fair play), and those of a position of the user's game in progress are dropped.
+    std::optional<FollowedPositions> followed_;
+    FollowedPositions& followed();
+    void saveFollowed();
+    std::unique_ptr<study::PositionWatch> follow_watch_;  // the positions followed, made again when they change
+    struct FollowedRepertoire {
+        uint64_t revision = 0;
+        std::unique_ptr<study::PositionWatch> watch;
+    };
+    std::map<std::string, FollowedRepertoire> follow_reps_;  // the repertoires followed whole, by name
+    struct FollowNotice {
+        std::string url, round;  // the game, its followed round's key
+        std::string text, detail;
+        std::vector<std::string> line;  // to the position it is about
+    };
+    std::vector<FollowNotice> follow_notices_;          // waiting, the oldest first
+    std::map<std::string, std::string> follow_marked_;  // the games marked in the mosaic: what they did
+    [[nodiscard]] std::optional<std::vector<std::string>> boardLine() const;  // the Board's line, in SAN
+    [[nodiscard]] bool boardFollowed();                                       // the Board's position followed
+    void toggleFollowBoard();
+    void followRepertoire(const std::string& name, bool on);
+    void drawFollowBell();    // in the Tree tab's line of the summary
+    void drawFollowNotice();  // at the window's corner, wherever the user is
 
     // The Training page (#80, mockup M12, boards 1 to 3): a module of its own (training_page.hpp, #107), made by
     // initChessModules() with the kinds of training below, which plug into it (training_kind.hpp): its parts, the day's
@@ -3584,6 +3713,7 @@ class App {
     // 0 the notation, 1 the analysis, 2 the opening tree, 3 the reference games, 4 questions, 5 the endgames (#42)
     int board_side_tab_  = 0;
     int engine_menu_ply_ = -1;  // the tournament engine's move whose menu is open in the notation (#87)
+    int move_menu_ply_   = -1;  // the move whose menu is open in the notation: its ply in its line (#178)
     struct TreeRow {
         std::string shares;  // My databases: each database's games, said over the Games column
         std::string san;
@@ -3606,6 +3736,10 @@ class App {
     std::set<std::filesystem::path> tree_left_;  // the databases My databases leaves out (folders), by its menu
     int tree_row_     = -1;     // the row chosen with Up and Down: Enter plays it, * stars it; -1 none
     bool tree_scroll_ = false;  // the row chosen brought into view
+    // A move to choose once the rows of the position `tree_pick_at_` (chess.hpp's key) are there: the gap a line of In
+    // your lines is left by (#178).
+    std::string tree_pick_;
+    uint64_t tree_pick_at_ = 0;
     void drawTreeNovelty(std::size_t index);
     // The tree of the list shown on the Databases page (#172): made in the background, its rows in the band chosen.
     struct FilterTreeJob {
@@ -3828,6 +3962,8 @@ class App {
     void addChessCommands(const PaletteAdd& add, const PalettePage& page);
     void addCatalogueCommands(const PaletteAdd& add);  // the catalogue's, and each named opening by its words (#176)
     void addRepertoireTreeCommands(const PaletteAdd& add);  // the repertoire's tree and Train from here (#180)
+    // A game into the repertoire, In your lines, a position followed (#178).
+    void addRepertoireGamesCommands(const PaletteAdd& add);
     [[nodiscard]] const char* guideSection() const;  // the guide's topic of the page and tab shown
     void toggleGuide();                              // F1
     bool palette_request_ = false;                   // opens on the next frame (Ctrl+K, --focus palette)

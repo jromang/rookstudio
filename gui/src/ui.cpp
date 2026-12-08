@@ -451,6 +451,8 @@ const char* glyph(Icon icon) {
             return "\uE17D";  // table
         case Icon::Tree:
             return "\uE125";  // network
+        case Icon::Bell:
+            return "\uE059";  // bell
     }
     return "";
 }

@@ -823,7 +823,12 @@ void App::drawBroadcastMosaic() {
         auto& b = broadcast_boards_[cards[k]];
         if (k % static_cast<std::size_t>(cols) != 0) ImGui::SameLine(0, px(8));
         const bool selected = b.url == broadcast_selected_;
-        ImGui::PushStyleColor(ImGuiCol_Border, ImGui::ColorConvertU32ToFloat4(selected ? ui::ACCENT : ui::CARD_BD));
+        // A game that reached a followed position, or left the lines of a repertoire followed (#178): marked.
+        const auto marked = follow_marked_.find(b.url);
+        const bool mark   = marked != follow_marked_.end();
+        ImGui::PushStyleColor(ImGuiCol_Border, ImGui::ColorConvertU32ToFloat4(selected ? ui::ACCENT
+                                                                              : mark   ? ui::WARN
+                                                                                       : ui::CARD_BD));
         ImGui::PushStyleColor(ImGuiCol_ChildBg, ImGui::ColorConvertU32ToFloat4(ui::CARD_BG));
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(px(6), px(5)));
         const float inner = card - px(12);
@@ -852,7 +857,14 @@ void App::drawBroadcastMosaic() {
         BoardDecor decor;
         decor.eval_white = -1.0f;
         if (!b.game.moves.empty()) decor.last_move = b.game.moves.back().move;
+        const auto board_at = ImGui::GetCursorScreenPos();
         drawBoard(atlas_, b.board, inner, decor);
+        if (mark) {
+            const float r = px(11);
+            const ImVec2 c(board_at.x + inner - r - px(3), board_at.y + r + px(3));
+            ImGui::GetWindowDrawList()->AddCircleFilled(c, r, ui::CARD_BG);
+            ui::drawIcon(ImGui::GetWindowDrawList(), ui::Icon::Bell, c, r * 1.3f, ui::WARN);
+        }
         name_row(chess::Color::WHITE);
         // The engine's view: a thin bar, its score and line; the result once the game ended.
         const auto seen = seenBy(b.analyser.get(), b.board);
@@ -891,7 +903,11 @@ void App::drawBroadcastMosaic() {
         if (ImGui::IsItemClicked()) broadcast_selected_ = b.url;
         if (ImGui::IsItemHovered() && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) followBroadcastOnBoard(b);
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", TR("A click chooses the game; a double click follows it on the board."));
+            ImGui::SetTooltip("%s", mark ? fmt::format("{}\n{}", marked->second,
+                                                       TR("A click chooses the game; a double click follows it on "
+                                                          "the board."))
+                                               .c_str()
+                                         : TR("A click chooses the game; a double click follows it on the board."));
     }
     ImGui::EndChild();
     ImGui::SameLine(0, px(12));

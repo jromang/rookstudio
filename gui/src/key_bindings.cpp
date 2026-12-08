@@ -34,6 +34,7 @@ constexpr Command COMMANDS[] = {
     {"comment", N_("The assistant's comment on the move"), Scope::Board, ALT | ImGuiKey_C},
     {"why_not", N_("Why not this move?"), Scope::Board, ALT | ImGuiKey_Q},
     {"critical", N_("Mark the position critical"), Scope::Board, ALT | ImGuiKey_K},
+    {"to_repertoire", N_("Add the game to the repertoire"), Scope::Board, ALT | ImGuiKey_R},
     {"overlays", N_("The overlays' bar"), Scope::Board, ALT | ImGuiKey_O},
     {"alike", N_("Games like this one"), Scope::Board, ALT | ImGuiKey_L},
     {"keep_position", N_("Keep the engine on this position"), Scope::Board, ALT | ImGuiKey_P},

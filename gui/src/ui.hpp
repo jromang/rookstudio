@@ -149,7 +149,8 @@ enum class Icon {
     Printer,      // printed: a PDF
     FileText,     // a text file: PGN
     Table,        // a crosstable
-    Tree          // an analysis project's tree (#200)
+    Tree,         // an analysis project's tree (#200)
+    Bell          // a position followed in the broadcasts (#178)
 };
 
 // The icon of a view, by the name views.hpp gives it ("flask", "cap"…).

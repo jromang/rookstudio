@@ -561,6 +561,7 @@ void App::drawChessColumn() {
     drawSentLine();         // sent to a Lichess study: the changes since (#79)
     drawMoveField();        // while a move is typed, whatever the tab
     drawCommentProgress();  // the key moments being commented, whatever the tab
+    drawToRepertoire();     // Alt+R: the game into a repertoire (#178)
     // The notation and the other tabs as the layout has them (#191): one above the other, side by side, the notation
     // left of the board (drawn there), or tabs.
     using views::BoardLayout;
@@ -1051,12 +1052,16 @@ void App::drawBoardTree() {
     // The opening report of the position (#91, mockup M13, board 4), at the right of the summary.
     if (!b.chess960) {
         const char* report = TR("Report on this position");
-        const float w      = ImGui::CalcTextSize(report).x + ImGui::GetStyle().FramePadding.x * 2 + px(20);
-        const float room   = ImGui::GetContentRegionAvail().x;
+        // The bell that follows the position (#178), then the report.
+        const float bell = ImGui::GetFrameHeight() + ImGui::GetStyle().ItemSpacing.x;
+        const float w    = ImGui::CalcTextSize(report).x + ImGui::GetStyle().FramePadding.x * 2 + px(20) + bell;
+        const float room = ImGui::GetContentRegionAvail().x;
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + std::max(px(120), room - w - px(8)));
         ImGui::TextUnformatted(tree_summary_.c_str());
         ImGui::PopTextWrapPos();
         ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(8), ImGui::GetContentRegionMax().x - w));
+        drawFollowBell();
+        ImGui::SameLine();
         if (ui::iconButton("tree_report", ui::Icon::File, report)) {
             openOpeningReport(Page::Board);
             return;
@@ -1103,6 +1108,18 @@ void App::drawBoardTree() {
     const auto now   = ImGui::GetTime();
     std::optional<chess::Move> star;
 
+    // A move asked to be chosen (#178: the gap where games leave a line of In your lines), once its row is there; asked
+    // for another position, forgotten.
+    if (!tree_pick_.empty()) {
+        if (tree_pick_at_ != boardAt(b.game, b.chess960, b.ply).hash()) tree_pick_.clear();
+        for (std::size_t r = 0; r < tree_rows_.size() && !tree_pick_.empty(); ++r)
+            if (tree_rows_[r].san == tree_pick_) {
+                tree_row_    = static_cast<int>(r);
+                tree_scroll_ = true;
+                tree_pick_.clear();
+            }
+    }
+
     // The keys (M3): Up and Down choose a move, Enter plays it, * stars it in the active repertoire.
     std::optional<chess::Move> play, hovered;
     const auto& io  = ImGui::GetIO();
@@ -1113,7 +1130,7 @@ void App::drawBoardTree() {
         if (ImGui::IsKeyPressed(ImGuiKey_UpArrow)) tree_row_ = std::max(tree_row_ - 1, -1), tree_scroll_ = true;
         if (tree_row_ > last) tree_row_ = last;
         if (tree_row_ >= 0) {
-            if (!linkCardTakesKeys() && keyboard::enterPressed())
+            if (!linkCardTakesKeys() && !toRepertoireKeys() && keyboard::enterPressed())
                 play = tree_rows_[static_cast<std::size_t>(tree_row_)].move;
             for (const auto c : io.InputQueueCharacters)
                 if (c == '*' && path) star = tree_rows_[static_cast<std::size_t>(tree_row_)].move;

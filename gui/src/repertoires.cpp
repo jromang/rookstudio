@@ -192,6 +192,14 @@ std::size_t RepertoireShelf::addLine(std::size_t index, std::span<const chess::M
     return added;
 }
 
+std::size_t RepertoireShelf::addGame(std::size_t index, std::span<const chess::Move> game,
+                                     const study::Addition& plan) {
+    if (index >= entries_.size()) return 0;
+    const auto added = study::applyAddition(entries_[index].lines, game, plan);
+    if (added) changed(index);
+    return added;
+}
+
 bool RepertoireShelf::setImportant(std::size_t index, uint64_t key, const std::string& san, bool important) {
     if (index >= entries_.size()) return false;
     if (!study::markImportant(entries_[index].lines, false, key, san, important)) return false;

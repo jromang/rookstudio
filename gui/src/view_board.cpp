@@ -3491,7 +3491,8 @@ void App::drawBoardMoves(float height) {
         }
         // A variation's move: promote it, remove it.
         if (ev.right_clicked >= 0 && ev.right_clicked < kCommentIds && ev.right_clicked / 100000 > 0) {
-            b.menu_line = ev.right_clicked / 100000 - 1;
+            b.menu_line    = ev.right_clicked / 100000 - 1;
+            move_menu_ply_ = ev.right_clicked % 100000;
             ImGui::OpenPopup("##variation_menu");
         }
         // A tournament engine's move, in the Chess space: the line it expected on the board or as a variation, its
@@ -3501,6 +3502,27 @@ void App::drawBoardMoves(float height) {
             playerEvaluation(main.moves[static_cast<std::size_t>(ev.right_clicked - 1)])) {
             engine_menu_ply_ = ev.right_clicked;
             ImGui::OpenPopup("##engine_move_menu");
+        } else if (proto && ev.right_clicked > 0 && ev.right_clicked < kCommentIds && ev.right_clicked / 100000 == 0 &&
+                   ev.right_clicked <= static_cast<int>(main.moves.size())) {
+            // Another move of the main line: the game into the repertoire up to it (#178).
+            move_menu_ply_ = ev.right_clicked;
+            ImGui::OpenPopup("##move_menu");
+        }
+        // The game, its main line or a variation, into the repertoire up to the move (#178): the line shown there.
+        const auto to_repertoire_item = [&](int line, int ply) {
+            if (!proto || ply < 1) return;
+            if (ImGui::MenuItem(TR("To the repertoire up to here"), keys::name("to_repertoire").c_str())) {
+                showBoardLine(line, ply);
+                openToRepertoire(static_cast<std::size_t>(ply));
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", TR("The game's moves up to this one into a repertoire: what it adds is shown "
+                                           "first, Enter adds it"));
+        };
+        if (ImGui::BeginPopup("##move_menu")) {
+            ImGui::TextDisabled("%s", boardMoveLabel(move_menu_ply_).c_str());
+            to_repertoire_item(-1, move_menu_ply_);
+            ImGui::EndPopup();
         }
         if (ImGui::BeginPopup("##engine_move_menu")) {
             const int ply = engine_menu_ply_;
@@ -3526,6 +3548,7 @@ void App::drawBoardMoves(float height) {
                 if (ImGui::IsItemHovered())
                     ImGui::SetTooltip("%s", TR("The engine's comment as the PGN has it: every field the tournament "
                                                "wrote."));
+                to_repertoire_item(-1, ply);
             }
             ImGui::EndPopup();
         }
@@ -3555,6 +3578,7 @@ void App::drawBoardMoves(float height) {
                 const std::vector<std::string> own(uci.begin() + var.from, uci.end());
                 ImGui::SetClipboardText(pvToSan(boardAt(line, b.chess960, var.from), own, own.size()).c_str());
             }
+            to_repertoire_item(b.menu_line, move_menu_ply_);
             ImGui::EndPopup();
         }
     }

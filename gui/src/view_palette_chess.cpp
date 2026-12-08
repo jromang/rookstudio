@@ -314,6 +314,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     rep_training_->addOpeningsCommands(add);
     // The repertoire's tree and Train from here (#180): from the Board's position, or the tree's row chosen.
     addRepertoireTreeCommands(add);
+    addRepertoireGamesCommands(add);  // a game into the repertoire, In your lines, a position followed (#178)
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
     if (engine_game_ && !engine_game_->over && !engine_game_->waiting && board_.match && board_.match_state.running) {

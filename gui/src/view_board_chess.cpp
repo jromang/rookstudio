@@ -332,9 +332,16 @@ void App::boardEditKeys() {
     // Enter writes a comment, unless a move of the tree is chosen (Up, Down): it plays it then.
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
     if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !linkCardTakesKeys() &&
-        keyboard::enterPressed())
+        !toRepertoireKeys() && keyboard::enterPressed())
         boardComment(io.KeyShift);
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) boardUndo(false);
+    // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
+    if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
+        if (to_rep_.open && to_rep_.undo)
+            undoToRepertoire();
+        else
+            boardUndo(false);
+    }
+    if (chessBoard() && keys::pressedAnywhere("to_repertoire")) openToRepertoire();  // #178
     if (chessBoard() && keys::pressedAnywhere("comment")) commentBoardMove();      // M5, board 3
     if (chessBoard() && keys::pressedAnywhere("why_not")) whyNotHere();            // #94
     if (chessBoard() && keys::pressedAnywhere("critical")) boardToggleCritical();  // #161
@@ -361,8 +368,9 @@ void App::boardEditKeys() {
         b.ply  = std::clamp(b.ply, 0, static_cast<int>(b.game.moves.size()));
         boardToast(line < 0 ? TR("The main line now · Ctrl+Z undoes it") : TR("Variation moved up · Ctrl+Z undoes it"));
     }
-    for (const ImWchar c : io.InputQueueCharacters)
-        if (study::nagSignChar(static_cast<char32_t>(c))) boardTypeNag(c);
+    for (const ImWchar c : io.InputQueueCharacters)  // − and + are the repertoire panel's while it shows (#178)
+        if (study::nagSignChar(static_cast<char32_t>(c)) && !(toRepertoireKeys() && (c == '-' || c == '+')))
+            boardTypeNag(c);
     // Through a long game (#187): ↓ into the variation of the next move (again: the next one), ↑ out of it; Ctrl+G a
     // move by its number, Ctrl+F a move or a word. The Tree tab's chosen line keeps ↑ ↓.
     const bool plain = !io.KeyCtrl && !io.KeyAlt && !io.KeyShift;

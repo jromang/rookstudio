@@ -779,7 +779,7 @@ void App::addRepertoireTreeCommands(const PaletteAdd& add) {
     if (rows.empty()) return;
     const auto ways = [this](int way) {
         return [this, way] {
-            if (rep_tab_ == RepertoireTab::Coverage) rep_tab_ = RepertoireTab::Tree;
+            if (rep_tab_ == RepertoireTab::Coverage || rep_tab_ == RepertoireTab::Lines) rep_tab_ = RepertoireTab::Tree;
             rep_tree_.way        = way;
             rep_tree_.panel_keys = true;
             rep_tree_.keys_from  = ImGui::GetFrameCount();

@@ -169,6 +169,9 @@ msgstr "(absent de la liste des moteurs)"
 msgid "(the same)"
 msgstr "(identique)"
 
+msgid "(there already)"
+msgstr ""
+
 msgid "(twice: give it another book)"
 msgstr "(deux fois : donnez-lui un autre livre)"
 
@@ -222,6 +225,9 @@ msgstr "+ Lichess… (son compte)"
 msgid "+ The Board's line"
 msgstr "+ La ligne de l'Échiquier"
 
+msgid "+ a language"
+msgstr ""
+
 msgid "+ a move (SAN), Enter"
 msgstr "+ un coup (SAN), Entrée"
 
@@ -255,6 +261,9 @@ msgstr ", et il a été manqué"
 
 msgid ", and it was played"
 msgstr ", et il a été joué"
+
+msgid ", and the same notes."
+msgstr ""
 
 msgid ", and {} tournament of unknown length"
 msgid_plural ", and {} tournaments of unknown length"
@@ -347,6 +356,9 @@ msgstr "1 point"
 
 msgid "1 request in progress"
 msgstr "1 requête en cours"
+
+msgid "1 to 4 choose · Ctrl+Z takes it back"
+msgstr ""
 
 msgid "1. RookStudio registers the engine with your account (one request, with the token)."
 msgstr "1. RookStudio enregistre le moteur sur votre compte (une requête, avec le jeton)."
@@ -449,6 +461,9 @@ msgid_plural "A GIF of {} plies: {}"
 msgstr[0] "Un GIF de {} demi-coup : {}"
 msgstr[1] "Un GIF de {} demi-coups : {}"
 
+msgid "A JPEG or PNG picture, copied into the game's media folder and shown under the comment; a click on it enlarges it. Other programs call this an image in a comment."
+msgstr ""
+
 msgid "A Lichess name"
 msgstr "Un nom Lichess"
 
@@ -490,6 +505,9 @@ msgstr "Un moteur WinBoard."
 
 msgid "A always White"
 msgstr "A toujours avec les Blancs"
+
+msgid "A and B swapped: B is the Board's game now, A among the recent games"
+msgstr ""
 
 msgid "A backup (.zip)…"
 msgstr "Une sauvegarde (.zip)…"
@@ -545,11 +563,17 @@ msgstr "Un chapitre d'étude"
 msgid "A chapter of one of your studies, or of a new one; its link to open or copy."
 msgstr "Un chapitre d'une de vos études, ou d'une nouvelle ; son lien à ouvrir ou copier."
 
+msgid "A chapter starts here, its title typed in place; the chapters are a click away when the lesson is played back"
+msgstr ""
+
 msgid "A character: tick what the position must have."
 msgstr "Un caractère : cochez ce que la position doit avoir."
 
 msgid "A check"
 msgstr "Un échec"
+
+msgid "A chosen database…"
+msgstr ""
 
 msgid "A click adds it to the active repertoire"
 msgstr "Un clic l'ajoute au répertoire actif"
@@ -566,8 +590,17 @@ msgstr "Un clic le choisit pour la prochaine série, dans le bloc au-dessus."
 msgid "A click chooses it, a double click shows it on the Board."
 msgstr "Un clic le choisit, un double clic le montre sur l'Échiquier."
 
+msgid "A click chooses it; Enter takes the one chosen · 1 to 4 choose too"
+msgstr ""
+
 msgid "A click chooses the game; a double click follows it on the board."
 msgstr "Un clic choisit la partie ; un double clic la suit sur l'échiquier."
+
+msgid "A click enlarges it"
+msgstr ""
+
+msgid "A click enlarges it · a right click takes it out of the comment"
+msgstr ""
 
 msgid "A click goes back to the position kept and plays it. Scores are White's."
 msgstr "Un clic revient à la position gardée et le joue. Les scores sont ceux des Blancs."
@@ -580,6 +613,9 @@ msgstr "Un clic va au coup dont il s'agit"
 
 msgid "A click goes to the move · the right button: the line it expected, on the board or as a variation, and its comment as it is"
 msgstr "Un clic va au coup · le bouton droit : la ligne qu'il attendait, sur l'échiquier ou en variante, et son commentaire tel quel"
+
+msgid "A click goes to this moment of the video"
+msgstr ""
 
 msgid "A click on a break or a move order shows those games in the list."
 msgstr "Un clic sur une rupture ou un ordre de coups montre ces parties dans la liste."
@@ -626,6 +662,12 @@ msgstr "Un clic en ouvre une, le bouton droit sur une partie modifiée abandonne
 msgid "A click opens their dossier."
 msgstr "Un clic ouvre son dossier."
 
+msgid "A click or Escape: back to the moves"
+msgstr ""
+
+msgid "A click picks the player; a click on another swaps the two"
+msgstr ""
+
 msgid "A click plays an endgame; then ↑ ↓ choose another and Enter plays it."
 msgstr "Un clic joue une finale ; ensuite ↑ ↓ en choisissent une autre et Entrée la joue."
 
@@ -634,6 +676,9 @@ msgstr "Un clic le joue sur la page Échiquier"
 
 msgid "A click plays it. Scores are White's."
 msgstr "Un clic le joue. Les scores sont ceux des Blancs."
+
+msgid "A click plays or pauses · {}"
+msgstr ""
 
 msgid "A click plays the move on the Board page; ↑ ↓ and Enter as in the Tree tab; the evaluation's source and depth at the cursor."
 msgstr "Un clic joue le coup sur la page Échiquier ; ↑ ↓ et Entrée comme dans l'onglet Arbre ; la source et la profondeur de l'évaluation sous le curseur."
@@ -655,6 +700,9 @@ msgstr "Un clic la montre sur l'Échiquier, avec l'Arbre"
 
 msgid "A click shows it on the board; Escape hides it."
 msgstr "Un clic la montre sur l'échiquier ; Échap la masque."
+
+msgid "A click shows it, for this session"
+msgstr ""
 
 msgid "A click shows its {} game in the list"
 msgid_plural "A click shows its {} games in the list"
@@ -724,6 +772,9 @@ msgstr "Un commentaire avant le coup · Entrée le garde, Échap l'abandonne · 
 msgid "A comment by the assistant on each, in the background, beside the comment a move has already, which is never replaced; Ctrl+Z takes them all back"
 msgstr "Un commentaire de l'assistant sur chacun, en arrière-plan, à côté du commentaire qu'un coup a déjà, qui n'est jamais remplacé ; Ctrl+Z les retire tous"
 
+msgid "A comment written in several languages: the interface's (else English, else the first), or each one after the other, after its code"
+msgstr ""
+
 msgid "A condition is missing: Lichess would refuse the join."
 msgstr "Une condition manque : Lichess refuserait l'inscription."
 
@@ -766,6 +817,21 @@ msgstr "Une date"
 msgid "A decisive result without moves is read as a forfeit (+ and −): in the points, not in the performance nor the rating change."
 msgstr "Un résultat décisif sans coups est lu comme un forfait (+ et −) : dans les points, ni dans la performance ni dans la variation de classement."
 
+msgid "A diagram after the move"
+msgstr ""
+
+msgid "A diagram after the move · {}"
+msgstr ""
+
+msgid "A diagram after this move ($220 in the PGN) · the same key takes it off"
+msgstr ""
+
+msgid "A diagram after this move, for the PDF ($220); the notation draws none (Settings › Appearance) · Ctrl+Z"
+msgstr ""
+
+msgid "A diagram goes after a move: go to one first"
+msgstr ""
+
 msgid "A double click corrects the comment"
 msgstr "Un double clic corrige le commentaire"
 
@@ -780,6 +846,9 @@ msgstr "Un double clic l'ouvre sur l'Échiquier, avec son bilan."
 
 msgid "A double click opens it on the Board."
 msgstr "Un double clic l'ouvre sur l'Échiquier."
+
+msgid "A double click opens the move field on it: its time (1:12, or +3:40 the time spent), or another move in its place"
+msgstr ""
 
 msgid "A draw"
 msgstr "Nulle"
@@ -823,8 +892,14 @@ msgstr "Un dossier de moteurs sur {}"
 msgid "A folder of tables already on the disk…"
 msgstr "Un dossier de tables déjà sur le disque…"
 
+msgid "A folder: the page, which replays the game in step with its video or its lesson, and beside it the video, the lesson's voice and the comments' pictures. It opens without the Internet."
+msgstr ""
+
 msgid "A format, a time control and the participants."
 msgstr "Un format, une cadence et les participants."
+
+msgid "A free dictionary of the comment's language: its license and size show before anything is downloaded. Other programs call it the spelling checker."
+msgstr ""
 
 msgid "A game"
 msgstr "Une partie"
@@ -900,6 +975,15 @@ msgstr "Un bon coup"
 msgid "A guessed fix (a date, a rating, a result against the material) is never ticked by itself. Applied in the background, undone by Ctrl+Z."
 msgstr "Une correction devinée (une date, un classement, un résultat contraire au matériel) n'est jamais cochée d'elle-même. Les corrections s'appliquent en arrière-plan, et Ctrl+Z les annule."
 
+msgid "A has no moves"
+msgstr ""
+
+msgid "A has {} that B lacks here."
+msgstr ""
+
+msgid "A has {} that B lacks."
+msgstr ""
+
 msgid "A header"
 msgstr "Un en-tête"
 
@@ -932,6 +1016,18 @@ msgstr "Une touche que le programme garde : Échap, Entrée, Tab, les flèches, 
 
 msgid "A knockout: its crosstable comes later."
 msgstr "Une élimination directe : son tableau croisé viendra plus tard."
+
+msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
+msgstr ""
+
+msgid "A lesson played back: the chapter before"
+msgstr ""
+
+msgid "A lesson played back: the next chapter"
+msgstr ""
+
+msgid "A lesson recorded on the board: the voice, the moves played, the arrows and squares drawn and the going back and forth, each at its time. Other programs call this a screen recording, a voice-over or an audio commentary. Nothing leaves the computer."
+msgstr ""
 
 msgid "A letter or a figure alone begins a move typed on the Board: hold Alt or Ctrl with it, or take a function key."
 msgstr "Une lettre ou un chiffre seul commence un coup tapé sur l'Échiquier : maintenez Alt ou Ctrl avec, ou prenez une touche de fonction."
@@ -996,6 +1092,9 @@ msgstr "Un coup trouvé dans les deux pèse la somme de ses deux poids (65 535 a
 msgid "A move hovered shows its main line on the board; a click plays it. The distance to mate up to six pieces; at seven, the moves to a capture or a pawn move; at eight with opposing pawns (op1), the moves to the next capture, promotion or mate. A win drawn by the fifty-move rule takes more than fifty moves without a capture or a pawn move."
 msgstr "Un coup survolé montre sa ligne principale sur l'échiquier ; un clic le joue. La distance au mat jusqu'à six pièces ; à sept, les coups jusqu'à une prise ou un coup de pion ; à huit avec des pions qui se font face (op1), les coups jusqu'à la prochaine prise, promotion ou mat. Un gain annulé par la règle des 50 coups demande plus de cinquante coups sans prise ni coup de pion."
 
+msgid "A move is kept as written only at the end of a line"
+msgstr ""
+
 msgid "A move is kept when at least this many games play it in its position; the others are left out as played too rarely (Polyglot's -min-game)."
 msgstr "Un coup est gardé quand au moins ce nombre de parties le jouent dans sa position ; les autres sont écartés, joués trop rarement (-min-game de Polyglot)."
 
@@ -1029,6 +1128,9 @@ msgstr "La première année d'un coup vient des arbres de vos bases, qui contien
 msgid "A move's number: 34, or 34… for Black's"
 msgstr "Le numéro d'un coup : 34, ou 34… pour celui des Noirs"
 
+msgid "A move, then its time if the sheet has one: “Bd3 1:12” the time left, “Bd3 +3:40” the time spent. A time alone goes on the move shown; “1-0”, “0-1” or “1/2” is the result. Tab keeps a move that cannot be played as written."
+msgstr ""
+
 msgid "A move:"
 msgstr "Par coup :"
 
@@ -1043,6 +1145,9 @@ msgstr "Un moteur à réseau qui joue sur une carte graphique (Lc0…) : pas plu
 
 msgid "A new Woodpecker set"
 msgstr "Un nouveau jeu Woodpecker"
+
+msgid "A new chapter of the lesson"
+msgstr ""
 
 msgid "A new cycle 1 of the same puzzles, its cycles kept with the set as it was."
 msgstr "Un nouveau cycle 1 des mêmes problèmes, ses cycles gardés avec le jeu tel qu'il était."
@@ -1098,6 +1203,9 @@ msgstr "Un avis quand une partie d'une ronde que vous suivez quitte vos lignes :
 msgid "A novelty: a good move your databases have rarely or never seen, to surprise an opponent with. Other programs call it a TN, a theoretical novelty."
 msgstr "Une nouveauté : un bon coup que vos bases ont rarement ou jamais vu, pour surprendre un adversaire. D'autres programmes l'appellent une NT, une nouveauté théorique."
 
+msgid "A null move: the side to move passes, to show what the other threatens ({}). Written -- in the PGN."
+msgstr ""
+
 msgid "A or B of the match."
 msgstr "A ou B du match."
 
@@ -1119,6 +1227,12 @@ msgstr "Une page que votre navigateur imprime."
 msgid "A page, an engine, a tournament, an action…"
 msgstr "Une page, un moteur, un tournoi, une action…"
 
+msgid "A pair forgotten on the sheet: type its two moves; the rest of the line is replayed, a move that no longer fits waits in orange · Ctrl+Z undoes it"
+msgstr ""
+
+msgid "A pair written twice on the sheet: the rest of the line is replayed, a move that no longer fits waits in orange · Ctrl+Z undoes it"
+msgstr ""
+
 msgid "A participant already."
 msgstr "Déjà participant."
 
@@ -1137,6 +1251,9 @@ msgstr "Un pion est sur la première ou la dernière rangée."
 msgid "A pawn reaching the last rank becomes a queen. Hold Alt as it lands to choose another piece."
 msgstr "Un pion qui atteint la dernière rangée devient une dame. Maintenez Alt quand il s'y pose pour choisir une autre pièce."
 
+msgid "A picture…"
+msgstr ""
+
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "Une pièce prise en main : chaque case où elle peut aller teintée par l'analyse en cours, vert bon, jaune jouable, rouge mauvais."
 
@@ -1154,6 +1271,9 @@ msgstr "Un joueur sous deux noms ?"
 
 msgid "A player's games"
 msgstr "Les parties d'un joueur"
+
+msgid "A plays {} {}."
+msgstr ""
 
 msgid "A position analysed"
 msgstr "Une position analysée"
@@ -1236,6 +1356,15 @@ msgstr "Une liste de classement, pour l'Elo de référence…"
 msgid "A record for each theme and each clock."
 msgstr "Un record pour chaque thème et chaque pendule."
 
+msgid "A recording was interrupted at {}"
+msgstr ""
+
+msgid "A reference stops after"
+msgstr ""
+
+msgid "A reference: only where the game's move is not the most played; the strongest game of another move (mean rating, then newest), when stronger than the game."
+msgstr ""
+
 msgid "A remote machine of the Tests view (Settings > Machines, by SSH) can serve instead of this computer, with its own threads; the engine must have its path there."
 msgstr "Une machine distante de la vue Tests (Réglages > Machines, par SSH) peut servir à la place de cet ordinateur, avec ses propres threads ; le moteur doit y avoir son chemin."
 
@@ -1317,6 +1446,9 @@ msgstr "Un seul joueur de ce nom sur la liste."
 msgid "A skipped game stays in the list; Restart puts it at the head. Each pass done is written to the disk: a power cut loses nothing, the queue goes on where it was."
 msgstr "Une partie sautée reste dans la liste ; Redémarrer la remet en tête. Chaque passe faite est écrite sur le disque : une coupure de courant ne fait rien perdre, la file reprend où elle en était."
 
+msgid "A small board after a move marked with Ctrl+D (or ⊞ in the symbols' bar), as the PDF draws one; with the review's key moments, after its mistakes and blunders too. A click on a diagram goes to its move."
+msgstr ""
+
 msgid "A small request to theweekinchess.com while RookStudio is open; the new issue is offered on the Home page, never added without you."
 msgstr "Une petite requête à theweekinchess.com pendant que RookStudio est ouvert ; le nouveau numéro est proposé sur la page Accueil, jamais ajouté sans vous."
 
@@ -1344,6 +1476,9 @@ msgstr "Un départ de 0 à 959 ; 518 est la position habituelle."
 msgid "A starter repertoire"
 msgstr "Un répertoire tout fait"
 
+msgid "A stays the Board's game"
+msgstr ""
+
 msgid "A step says a move (“the bishop takes on h7 with check”) or a position (“the queen on h5”). A move is also set by playing it on the small board."
 msgstr "Une étape dit un coup (« le fou prend en h7 avec échec ») ou une position (« la dame sur h5 »). Un coup se fixe aussi en le jouant sur le petit échiquier."
 
@@ -1355,6 +1490,9 @@ msgstr "Une étude"
 
 msgid "A study's name has 2 to 100 characters."
 msgstr "Le nom d'une étude a de 2 à 100 caractères."
+
+msgid "A tab each: nothing is translated, the texts are yours"
+msgstr ""
 
 msgid "A table that GitHub and forums show as one, with the same header as the HTML page."
 msgstr "Un tableau que GitHub et les forums affichent comme tel, avec le même en-tête que la page HTML."
@@ -1377,8 +1515,14 @@ msgstr "Un modèle est le réglage entier : un profil pour chaque section, et ce
 msgid "A test box, a server or a second PC with an SSH server (on Windows, its built-in OpenSSH Server): the window logs in with your SSH agent or a key file, finds out the machine, installs RookStudio there and copies the books and tablebases. Nothing secret is saved: the key's passphrase is asked once a session."
 msgstr "Une machine de test, un serveur ou un second PC avec un serveur SSH (sous Windows, son OpenSSH Server intégré) : la fenêtre se connecte avec votre agent SSH ou un fichier de clé, identifie la machine, y installe RookStudio et copie les livres et les tables de finales. Rien de secret n'est enregistré : la phrase de passe de la clé est demandée une fois par session."
 
+msgid "A text without a language mark: every reader sees it"
+msgstr ""
+
 msgid "A theme or an opening"
 msgstr "Un thème ou une ouverture"
+
+msgid "A theory move: played in at least"
+msgstr ""
 
 msgid "A tournament from the Board's position…"
 msgstr "Un tournoi depuis la position de l'échiquier…"
@@ -1420,8 +1564,23 @@ msgstr "Un tournoi : les parties d'un même événement, de son lieu et de son a
 msgid "A variation"
 msgstr "Une variante"
 
+msgid "A variation longer than this is cut after it; the variations that leave it after the cut go with it. The comments and symbols of the moves kept stay. Other programs call it pruning the analysis."
+msgstr ""
+
+msgid "A variation only where another move was played more often than the game's, from a game stronger than this one; a click on its players opens their game."
+msgstr ""
+
 msgid "A version of the database is taken before the first game written (Databases › Versions gives it back). What an annotator wrote stays: a move they judged keeps its symbol."
 msgstr "Une version de la base est prise avant la première partie écrite (Bases › Versions la rend). Ce qu'un annotateur a écrit reste : un coup qu'il a jugé garde son symbole."
+
+msgid "A video attached to the game: ten seconds back"
+msgstr ""
+
+msgid "A video attached to the game: ten seconds on"
+msgstr ""
+
+msgid "A video made elsewhere, played beside the board and synced to the moves. Other programs call this attaching media."
+msgstr ""
 
 msgid "A web page"
 msgstr "Une page web"
@@ -1455,6 +1614,9 @@ msgstr "A : un moteur de la bibliothèque analyse la position."
 
 msgid "A: analyse it on the Board page"
 msgstr "A : l'analyser dans la page Échiquier"
+
+msgid "A: {} (on the Board) · B: {}"
+msgstr ""
 
 msgid "API token (with the study:write scope)"
 msgstr "Jeton d'API (avec la permission study:write)"
@@ -1564,6 +1726,12 @@ msgstr "Ajouter une machine…"
 msgid "Add a popular engine"
 msgstr "Ajouter un moteur populaire"
 
+msgid "Add a round to {}…"
+msgstr ""
+
+msgid "Add a round to “{}”"
+msgstr ""
+
 msgid "Add a tie-break"
 msgstr "Ajouter un départage"
 
@@ -1619,6 +1787,9 @@ msgstr[1] "Ajouter les {} bases choisies"
 
 msgid "Add to a group…"
 msgstr "Ajouter à un groupe…"
+
+msgid "Add to the dictionary"
+msgstr ""
 
 msgid "Add to the filter"
 msgstr "Ajouter au filtre"
@@ -1737,8 +1908,14 @@ msgstr "Après une bonne réponse, la position suivante"
 msgid "After each game, the moves it played: a loss takes 10 % off their weight, a draw 2 %, a win adds 5 %. A move does not go below 1. A test tournament's book stays fixed: only a ticked book learns."
 msgstr "Après chaque partie, les coups qu'il a joués : une défaite ôte 10 % de leur poids, une nulle 2 %, une victoire ajoute 5 %. Un coup ne descend pas sous 1. Le livre d'un tournoi de test reste fixe : seul un livre coché apprend."
 
+msgid "After it, the pair's other move or the move waiting no longer plays"
+msgstr ""
+
 msgid "After the folder's files were changed."
 msgstr "Après une modification des fichiers du dossier."
+
+msgid "After the move shown"
+msgstr ""
 
 msgid "After the move shown ({})"
 msgstr "Après le coup affiché ({})"
@@ -1858,6 +2035,9 @@ msgstr "Les 324 positions…"
 
 msgid "All but the pawns"
 msgstr "Toutes sauf les pions"
+
+msgid "All but this line"
+msgstr ""
 
 msgid "All cores"
 msgstr "Tous les cœurs"
@@ -1997,6 +2177,12 @@ msgstr "Alt+G : le moteur d'analyse parcourt chaque position de la partie, en ar
 msgid "Alt+G: the analysis engine goes through every position of the game, in the background, then again further at each pass: the graph comes at once and sharpens. Its inaccuracies, mistakes and blunders are marked, the same ones each time."
 msgstr "Alt+G : le moteur d'analyse parcourt chaque position de la partie, en arrière-plan, puis recommence plus en profondeur à chaque passe : le graphe vient tout de suite et s'affine. Ses imprécisions, erreurs et gaffes sont marquées, les mêmes à chaque fois."
 
+msgid "Alt+L: another language"
+msgstr ""
+
+msgid "Alt+L: the next tab"
+msgstr ""
+
 msgid "Alt+N: the next move the analysis marked (?!, ?, ??)."
 msgstr "Alt+N : le prochain coup marqué par l'analyse (?!, ?, ??)."
 
@@ -2121,6 +2307,9 @@ msgstr "Le programme d'un moteur, UCI ou WinBoard : il est lancé une fois pour 
 
 msgid "An evaluation swings"
 msgstr "Une évaluation bascule"
+
+msgid "An event's games go into one of your databases: make one first (New database)."
+msgstr ""
 
 msgid "An exchange under way is not a material balance. A count: 2, or 0-2."
 msgstr "Un échange en cours n'est pas une répartition du matériel. Un nombre : 2, ou 0-2."
@@ -2256,14 +2445,36 @@ msgstr "Et l'explorateur de Lichess"
 msgid "And below"
 msgstr "Et sous"
 
+msgid "And {} more game."
+msgid_plural "And {} more games."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Animated GIF"
 msgstr "GIF animé"
+
+msgid "Annotate games with earlier games"
+msgstr ""
 
 msgid "Annotate the game"
 msgstr "Annoter la partie"
 
+msgid "Annotate the {} game"
+msgid_plural "Annotate the {} games"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Annotate with earlier games"
+msgstr ""
+
+msgid "Annotate with earlier games…"
+msgstr ""
+
 msgid "Annotated PGN files and Lichess studies, their notes in the Tree tab"
 msgstr "Fichiers PGN annotés et études Lichess, leurs notes dans l'onglet Arbre"
+
+msgid "Annotated with earlier games"
+msgstr ""
 
 msgid "Annotating…"
 msgstr "Annotation en cours…"
@@ -2310,8 +2521,14 @@ msgstr "Un autre dossier…"
 msgid "Another game"
 msgstr "Une autre partie"
 
+msgid "Another game came on the Board meanwhile: the video was not attached."
+msgstr ""
+
 msgid "Another game · {}"
 msgstr "Une autre partie · {}"
+
+msgid "Another move before it…"
+msgstr ""
 
 msgid "Another move than yours."
 msgstr "Un autre coup que le vôtre."
@@ -2336,6 +2553,9 @@ msgstr "Une autre · Entrée"
 
 msgid "Another's study comes by its link: Ctrl+V on the Board or on the Databases page."
 msgstr "L'étude d'un autre vient par son lien : Ctrl+V sur l'Échiquier ou sur la page Bases."
+
+msgid "Another, by its code:"
+msgstr ""
 
 msgid "Answer added to the notation · Ctrl+Z takes it back"
 msgstr "Réponse ajoutée à la notation · Ctrl+Z la retire"
@@ -2440,6 +2660,9 @@ msgstr "Aussi bon selon le moteur ({} contre {}) : {}."
 msgid "As guessed: {}"
 msgstr "Comme deviné : {}"
 
+msgid "As players write it (90 min + 30 s, 90+30) or as the PGN does (5400+30): the TimeControl header"
+msgstr ""
+
 msgid "As text"
 msgstr "En texte"
 
@@ -2489,6 +2712,9 @@ msgstr "Redemandé dans cette séance, puis à son jour."
 
 msgid "Asked again in {} s."
 msgstr "Redemandé dans {} s."
+
+msgid "Asked again the next time this game comes on the Board"
+msgstr ""
 
 msgid "Asked of Lichess without an account: the channels, and the games you follow. Nothing is kept unless you keep it."
 msgstr "Demandé à Lichess sans compte : les chaînes, et les parties que vous suivez. Rien n'est gardé sauf si vous le gardez."
@@ -2616,6 +2842,9 @@ msgstr "Assistant"
 msgid "Assistant:"
 msgstr "Assistant :"
 
+msgid "At its own speed"
+msgstr ""
+
 msgid "At launch, at most once a day, the program asks GitHub for its latest release; the home page tells when there is a newer one, with its notes and a link to its page. Nothing is downloaded nor installed."
 msgstr "Au lancement, au plus une fois par jour, le programme demande à GitHub sa dernière version publiée ; la page d'accueil vous dit quand il y en a une plus récente, avec ses notes et un lien vers sa page. Rien n'est téléchargé ni installé."
 
@@ -2670,11 +2899,26 @@ msgstr "Au prochain lancement, une partie encore en cours revient sur l'Échiqui
 msgid "At the start"
 msgstr "Au départ"
 
+msgid "At {} in the lesson, the first time it shows this move · a click goes there"
+msgstr ""
+
+msgid "At {} in the video · a click goes there; a right click takes the time off"
+msgstr ""
+
 msgid "At {}, the most played reply is {} ({:.0f} % for {}), which {} punishes."
 msgstr "À {}, la réponse la plus jouée est {} ({:.0f} % pour les {}), que {} punit."
 
 msgid "At {}, you play {}: yours stays, and the game's move and those after it are not taken."
 msgstr "À {}, vous jouez {} : le vôtre reste, et le coup de la partie et ceux d'après ne sont pas pris."
+
+msgid "Attach"
+msgstr ""
+
+msgid "Attach a video"
+msgstr ""
+
+msgid "Attach a video…"
+msgstr ""
 
 msgid "Attacked"
 msgstr "Attaquées"
@@ -2749,6 +2993,39 @@ msgstr "B (référence)"
 
 msgid "B always White"
 msgstr "B toujours avec les Blancs"
+
+msgid "B becomes the Board's game; A goes to the recent games (Ctrl+Tab)."
+msgstr ""
+
+msgid "B has no moves"
+msgstr ""
+
+msgid "B has {} that A lacks here."
+msgstr ""
+
+msgid "B has {} that A lacks."
+msgstr ""
+
+msgid "B has {} that A lacks; A has {} that B lacks."
+msgstr ""
+
+msgid "B plays {} {}."
+msgstr ""
+
+msgid "B · the start"
+msgstr ""
+
+msgid "B · {}"
+msgstr ""
+
+msgid "B's comments, symbols, arrows and variations joined to A's, as Merge games does: the second of two different comments after its annotator's name."
+msgstr ""
+
+msgid "B's moves from where it leaves A, as a variation of A, its players at its end: the merge's rule for one game, cut or not as the merge's box says."
+msgstr ""
+
+msgid "B: {}"
+msgstr ""
 
 msgid "BH"
 msgstr "BH"
@@ -2955,6 +3232,9 @@ msgstr "Ci-dessous, les points et les parties de chaque joueur, ronde par ronde.
 
 msgid "Benoni"
 msgstr "Benoni"
+
+msgid "Berger tables: {}, {}, all made at once"
+msgstr ""
 
 msgid "Berserk"
 msgstr "Berserk"
@@ -3236,6 +3516,9 @@ msgstr "Position de l'échiquier"
 
 msgid "Board vision"
 msgstr "Vision de l'échiquier"
+
+msgid "Board {}"
+msgstr ""
 
 msgid "Board {} of {}"
 msgstr "Échiquier {} sur {}"
@@ -3560,11 +3843,17 @@ msgstr "Annulée après avoir examiné {}"
 msgid "Cancelled."
 msgstr "Annulé."
 
+msgid "Cancelled: nothing was attached."
+msgstr ""
+
 msgid "Cancelled: the games changed before stay."
 msgstr "Annulé : les parties modifiées avant restent."
 
 msgid "Cancelled: the games copied before stay."
 msgstr "Annulé : les parties copiées avant restent."
+
+msgid "Cancelled: the games merged so far only."
+msgstr ""
 
 msgid "Cancelled: what was read is in the database."
 msgstr "Annulé : ce qui a été lu est dans la base."
@@ -3710,6 +3999,9 @@ msgstr "Modifié pour ce tournoi seulement."
 msgid "Changed for this tournament only. Its list, or ✎, saves it as a profile, updates the profile or reverts to it."
 msgstr "Modifié pour ce tournoi seulement. Sa liste, ou ✎, l'enregistre comme profil, met le profil à jour ou y revient."
 
+msgid "Changed · Ctrl+Z undoes it"
+msgstr ""
+
 msgid "Changed: {} change"
 msgid_plural "Changed: {} changes"
 msgstr[0] "Modifiée : {} modification"
@@ -3723,6 +4015,12 @@ msgstr "Modifications abandonnées · Ctrl+Y les rétablit"
 
 msgid "Change…"
 msgstr "Changer…"
+
+msgid "Chapter {}"
+msgstr ""
+
+msgid "Chapter {} · {} · {} and {} go from one to the next"
+msgstr ""
 
 msgid "Character"
 msgstr "Caractère"
@@ -3771,6 +4069,9 @@ msgstr "Vérifier les moteurs sur {}"
 
 msgid "Check the mate PVs"
 msgstr "Vérifier les PV de mat"
+
+msgid "Check the spelling: download the {} dictionary ({})…"
+msgstr ""
 
 msgid "Check those not checked ({})"
 msgstr "Vérifier ceux qui ne l'ont pas été ({})"
@@ -3868,6 +4169,9 @@ msgstr "Base ChessBase · {} · seulement lue"
 msgid "ChessGUI (ChsGUI_Eng.TXT), cutechess or Banksia (engines.json), Arena…"
 msgstr "ChessGUI (ChsGUI_Eng.TXT), cutechess ou Banksia (engines.json), Arena…"
 
+msgid "Chinese"
+msgstr ""
+
 msgid "Choose"
 msgstr "Choisir"
 
@@ -3882,6 +4186,9 @@ msgstr "Choisissez une collection ci-dessus, ou importez-en une dans la section 
 
 msgid "Choose a database with its opening tree first."
 msgstr "Choisissez d'abord une base avec son arbre d'ouvertures."
+
+msgid "Choose a database…"
+msgstr ""
 
 msgid "Choose a logo for {}…"
 msgstr "Choisir un logo pour {}…"
@@ -3916,6 +4223,9 @@ msgstr "Choisissez au moins deux moteurs."
 msgid "Choose engines A and B."
 msgstr "Choisissez les moteurs A et B."
 
+msgid "Choose one game to compare with the Board's game."
+msgstr ""
+
 msgid "Choose one of your studies, or a new one."
 msgstr "Choisissez une de vos études, ou une nouvelle."
 
@@ -3933,6 +4243,9 @@ msgstr "Choisissez le fichier de clé, ou connectez-vous avec l'agent SSH."
 
 msgid "Choose the opening book"
 msgstr "Choisir le livre d'ouvertures"
+
+msgid "Choose the picture…"
+msgstr ""
 
 msgid "Choose the program of {}"
 msgstr "Choisir le programme de {}"
@@ -3972,6 +4285,9 @@ msgstr "Choisir…"
 
 msgid "Chosen by you: a click changes it."
 msgstr "Choisi par vous : un clic le change."
+
+msgid "Chosen in Settings › Appearance › Microphone"
+msgstr ""
 
 msgid "Chosen…"
 msgstr "Choisis…"
@@ -4121,6 +4437,9 @@ msgstr "Fermer la console"
 msgid "Close the search"
 msgstr "Fermer la recherche"
 
+msgid "Close the video; Ctrl+K, “Show the video”, opens it again"
+msgstr ""
+
 msgid "Close · Esc"
 msgstr "Fermer · Échap"
 
@@ -4129,6 +4448,9 @@ msgstr "Ferme cet avis. Les options gardent les valeurs qu'elles ont maintenant.
 
 msgid "Closing RookStudio does not end the game: it comes back at the next launch."
 msgstr "Fermer RookStudio ne termine pas la partie : elle revient au prochain lancement."
+
+msgid "Club championship 2024"
+msgstr ""
 
 msgid "Collection"
 msgstr "Collection"
@@ -4178,6 +4500,9 @@ msgstr "Commandes de Ctrl+K"
 msgid "Comment added · Ctrl+Z takes it back"
 msgstr "Commentaire ajouté · Ctrl+Z le retire"
 
+msgid "Comment in another language…"
+msgstr ""
+
 msgid "Comment the key moments"
 msgstr "Commenter les moments clés"
 
@@ -4186,6 +4511,9 @@ msgstr "Commenter ce coup"
 
 msgid "Comments"
 msgstr "Commentaires"
+
+msgid "Comments in:"
+msgstr ""
 
 msgid "Comments, symbols or variations"
 msgstr "Commentaires, symboles ou variantes"
@@ -4228,6 +4556,12 @@ msgstr "Comparer"
 
 msgid "Compare with a saved run…"
 msgstr "Comparer avec un passage enregistré…"
+
+msgid "Compare with the Board's game"
+msgstr ""
+
+msgid "Compare with…"
+msgstr ""
 
 msgid "Compares the SHA-256 of each engine's program there with this computer's."
 msgstr "Compare le SHA-256 du programme de chaque moteur là-bas avec celui de cet ordinateur."
@@ -4328,6 +4662,9 @@ msgstr "Coordonnées : nommer la case"
 msgid "Copied from “{}” into this tournament, its event, site and players written as here. Ctrl+Z undoes."
 msgstr "Copiée de « {} » dans ce tournoi, son événement, son lieu et ses joueurs écrits comme ici. Ctrl+Z annule."
 
+msgid "Copied into the game's media folder"
+msgstr ""
+
 msgid "Copies RookStudio {} to {} on the machine (resumed if the copy is cut), then checks it starts there."
 msgstr "Copie RookStudio {} dans {} sur la machine (reprise si la copie est coupée), puis vérifie qu'il y démarre."
 
@@ -4364,8 +4701,17 @@ msgstr "Copier dans une autre base"
 msgid "Copy it"
 msgstr "La copier"
 
+msgid "Copy it beside the PGN file ({})"
+msgstr ""
+
+msgid "Copy it beside the database ({})"
+msgstr ""
+
 msgid "Copy it into this tournament"
 msgstr "La copier dans ce tournoi"
+
+msgid "Copy it with the game, in your profile until it is saved ({})"
+msgstr ""
 
 msgid "Copy its comment as it is"
 msgstr "Copier son commentaire tel quel"
@@ -4418,6 +4764,9 @@ msgstr "Copier la version"
 msgid "Copy to the machine: this computer's program of {} goes to {} on {} (with its folder if you want), then its path is set there and checked."
 msgstr "Copier sur la machine : le programme de {} de cet ordinateur va dans {} sur {} (avec son dossier si vous voulez), puis son chemin là-bas est réglé et vérifié."
 
+msgid "Copy {}"
+msgstr ""
+
 msgid "Copy {} game to"
 msgid_plural "Copy {} games to"
 msgstr[0] "Copier {} partie vers"
@@ -4447,6 +4796,9 @@ msgstr "Copie de {} ({})…"
 msgid "Copying {} to {}…"
 msgstr "Copie de {} vers {}…"
 
+msgid "Copying… {} of {}"
+msgstr ""
+
 msgid "Copy…"
 msgstr "Copier…"
 
@@ -4470,6 +4822,9 @@ msgstr "Cœurs : {}"
 
 msgid "Corner mate"
 msgstr "Mat du coin"
+
+msgid "Correct by hand"
+msgstr ""
 
 msgid "Correct the lines in the file, then import it again: only the new positions enter."
 msgstr "Corrigez les lignes dans le fichier, puis importez-le de nouveau : seules les nouvelles positions entrent."
@@ -4564,6 +4919,16 @@ msgstr "Créer le compte sur lichess.org"
 msgid "Create the broadcast"
 msgstr "Créer la diffusion"
 
+msgid "Create the {} game"
+msgid_plural "Create the {} games"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Create the {} game of round {}"
+msgid_plural "Create the {} games of round {}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Created on lichess.org, with a name of its own, without playing a single game there. RookStudio does not create accounts."
 msgstr "Créé sur lichess.org, avec un nom à lui, sans y jouer une seule partie. RookStudio ne crée pas de comptes."
 
@@ -4612,17 +4977,26 @@ msgstr "Ctrl+Maj+C, de n'importe où sur la page Échiquier"
 msgid "Ctrl+Tab forward, Ctrl+Shift+Tab back; letting Ctrl go opens the game chosen"
 msgstr "Ctrl+Tab en avant, Ctrl+Maj+Tab en arrière ; relâcher Ctrl ouvre la partie choisie"
 
+msgid "Ctrl+Z takes it all back at once; “Clean the game…” removes references later."
+msgstr ""
+
 msgid "Ctrl+Z takes it back · a double click corrects it, and it then becomes yours"
 msgstr "Ctrl+Z le retire · un double clic le corrige, et il devient alors le vôtre"
 
 msgid "Ctrl+Z takes it back · at first up to the move where the game leaves your databases' theory: {}"
 msgstr "Ctrl+Z le reprend · d'abord jusqu'au coup où la partie quitte la théorie de vos bases : {}"
 
+msgid "Ctrl+Z takes the games back while none has moves"
+msgstr ""
+
 msgid "Ctrl+Z undoes"
 msgstr "Ctrl+Z annule"
 
 msgid "Ctrl+Z undoes each change while this page is open."
 msgstr "Ctrl+Z annule chaque modification tant que cette page est ouverte."
+
+msgid "Ctrl+Z undoes it"
+msgstr ""
 
 msgid "Ctrl+click (or Space) a second line to merge two spellings of one name."
 msgstr "Ctrl+clic (ou Espace) sur une seconde ligne pour fusionner deux graphies d'un même nom."
@@ -4847,6 +5221,9 @@ msgstr "Détails sous les échiquiers"
 msgid "Diagram, PNG or SVG"
 msgstr "Diagramme, PNG ou SVG"
 
+msgid "Diagrams in the notation"
+msgstr ""
+
 msgid "Diagrams:"
 msgstr "Diagrammes :"
 
@@ -5021,6 +5398,9 @@ msgstr "Télécharger · {}"
 msgid "Downloaded again from its engine's card, its hash checked, if a tournament asks for it again."
 msgstr "Téléchargée à nouveau depuis la fiche de son moteur, son empreinte vérifiée, si un tournoi la redemande."
 
+msgid "Downloaded from GitHub (the wooorm/dictionaries collection, at a fixed version, checked) into your profile; nothing else leaves the machine. Settings › Appearance › Spelling removes it."
+msgstr ""
+
 msgid "Downloaded from its author's release, its SHA-256 hash checked, into the engines folder of the profile."
 msgstr "Téléchargé depuis la version publiée par son auteur, son empreinte SHA-256 vérifiée, dans le dossier des moteurs du profil."
 
@@ -5029,6 +5409,12 @@ msgstr "Téléchargement du modèle de l'assistant : {} %"
 
 msgid "Downloading the model"
 msgstr "Téléchargement du modèle"
+
+msgid "Downloading the {} dictionary… {} %"
+msgstr ""
+
+msgid "Downloading the {} spelling dictionary ({}) from GitHub"
+msgstr ""
 
 msgid "Downloading: {}"
 msgstr "Téléchargement : {}"
@@ -5116,6 +5502,9 @@ msgid_plural "Drawn in {} moves"
 msgstr[0] "Nulle en {} coup"
 msgstr[1] "Nulle en {} coups"
 
+msgid "Drawn small in the notation and in the PDF; a click on it goes to its move. Other programs call it a diagram mark."
+msgstr ""
+
 msgid "Drawn twice"
 msgstr "Nulle deux fois"
 
@@ -5137,6 +5526,9 @@ msgstr "Déposez ici un fichier PGN, .zst, .gz, .zip ou .7z, ou une base ou une 
 msgid "Drop an annotated PGN here: its notes will show in the Tree tab, at each position it comments."
 msgstr "Déposez ici un PGN annoté : ses notes s'afficheront dans l'onglet Arbre, à chaque position qu'il commente."
 
+msgid "Drop {} {}"
+msgstr ""
+
 msgid "Dropped from the library with the option: the engine no longer has it. Set it again on the option that replaces it, if one does."
 msgstr "Retirée de la bibliothèque avec l'option : le moteur ne l'a plus. Donnez-la de nouveau à l'option qui la remplace, s'il y en a une."
 
@@ -5154,6 +5546,9 @@ msgstr "Parties en double"
 
 msgid "Duration"
 msgstr "Durée"
+
+msgid "Dutch"
+msgstr ""
 
 msgid "E-cores"
 msgstr "Cœurs E"
@@ -5191,6 +5586,15 @@ msgstr "La dernière version publiée de chaque moteur est demandée à GitHub ;
 msgid "Each engine's own"
 msgstr "Ceux de chaque moteur"
 
+msgid "Each game becomes a variation where it leaves the line, its players at its end; two copies of one game keep the notes of both. Other programs call it merging or joining games."
+msgstr ""
+
+msgid "Each game gets its headers: Event, Site, Date (its round's), Round, Board, White, Black, their Elo, TimeControl, Result “*”. They are added to the database, empty, ready to type."
+msgstr ""
+
+msgid "Each game of the event by round and board: a click opens it"
+msgstr ""
+
 msgid "Each game's review, kept with it in the profile: opening the game shows it at once"
 msgstr "Le bilan de chaque partie, gardé avec elle dans le profil : ouvrir la partie le montre aussitôt"
 
@@ -5226,6 +5630,9 @@ msgstr "Le score de chaque adversaire multiplié par les points marqués contre 
 
 msgid "Each pair is two games on the same opening, colours reversed."
 msgstr "Chaque paire, ce sont deux parties sur la même ouverture, couleurs inversées."
+
+msgid "Each player meets each other once, as FIDE's Berger tables pair them; with an odd number, one player rests each round. Called an all-play-all elsewhere."
+msgstr ""
 
 msgid "Each plays on in its own process. The window shows them again at its next launch; rookstudio --attach <folder> talks with one from a terminal."
 msgstr "Chacun continue dans son propre processus. La fenêtre les montre de nouveau à son prochain lancement ; rookstudio --attach <dossier> dialogue avec l'un d'eux depuis un terminal."
@@ -5266,11 +5673,40 @@ msgstr "Chaque variante des parties du livre est aussi une ouverture : les coups
 msgid "Each variation of the book's games is an opening too: the moves before it, then its own, after the game's main line. Without it, only the main line of each game is played. Candidate moves written as variations of one game are each played as often as the others. The participants' own PGN books count the moves of their variations too, as those of their games."
 msgstr "Chaque variante des parties du livre est aussi une ouverture : les coups qui la précèdent, puis les siens, après la ligne principale de la partie. Sans cela, seule la ligne principale de chaque partie est jouée. Des coups candidats écrits comme variantes d'une seule partie sont chacun joués aussi souvent que les autres. Les livres PGN propres aux participants comptent aussi les coups de leurs variantes, comme ceux de leurs parties."
 
+msgid "Each variation shows its first move and what it hides. Other programs call it collapsing the variations."
+msgstr ""
+
 msgid "Each variation under the one its moves come from, in the order of their codes and moves; a position without a name of its own keeps the one of the variation it is in. The names are Lichess's, in English, as in the games' headers."
 msgstr "Chaque variante sous celle dont viennent ses coups, dans l'ordre de leurs codes et de leurs coups ; une position sans nom propre garde celui de la variante où elle se trouve. Les noms sont ceux de Lichess, en anglais, comme dans les en-têtes des parties."
 
 msgid "Each word somewhere in the game's comments, or one of them is enough."
 msgstr "Chaque mot quelque part dans les commentaires de la partie, ou l'un d'eux suffit."
+
+msgid "Earlier games of {}: fewer than {} game played {}; its novelty is {}."
+msgid_plural "Earlier games of {}: fewer than {} games played {}; its novelty is {}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Earlier games of {}: none played {}."
+msgstr ""
+
+msgid "Earlier games of {}: the game follows them to its end ({} game)."
+msgid_plural "Earlier games of {}: the game follows them to its end ({} games)."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Earlier games of {}: {} game up to {}; the game leaves theory at {}, its novelty is {}."
+msgid_plural "Earlier games of {}: {} games up to {}; the game leaves theory at {}, its novelty is {}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Earlier games of {}: {} game up to {}; the game leaves theory at {}."
+msgid_plural "Earlier games of {}: {} games up to {}; the game leaves theory at {}."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Earlier than the game: before its date; a game without a date takes them all."
+msgstr ""
 
 msgid "Easier"
 msgstr "Plus facile"
@@ -5497,6 +5933,9 @@ msgstr "Moteurs sur cette machine ({})"
 msgid "Engines' own books off"
 msgstr "Livres propres des moteurs désactivés"
 
+msgid "English"
+msgstr ""
+
 msgid "English Opening"
 msgstr "Ouverture anglaise"
 
@@ -5505,6 +5944,9 @@ msgstr "Entrée"
 
 msgid "Enter it now…"
 msgstr "La saisir maintenant…"
+
+msgid "Enter keeps it · Esc keeps “{}”"
+msgstr ""
 
 msgid "Enter keeps the choice in the tables of names: the dossier then takes only that player's games."
 msgstr "Entrée garde le choix dans les tables des noms : le dossier ne prend alors que les parties de ce joueur."
@@ -5593,6 +6035,15 @@ msgstr "Entrée : son dossier renommé aussi ; Échap garde le nom"
 msgid "Enter: review them · Esc: back"
 msgstr "Entrée : les réviser · Échap : retour"
 
+msgid "Enter: the result, {}"
+msgstr ""
+
+msgid "Enter: the time left on {}, {}"
+msgstr ""
+
+msgid "Enter: the time spent on {}, {}"
+msgstr ""
+
 msgid "Epaulette mate"
 msgstr "Mat des épaulettes"
 
@@ -5662,6 +6113,9 @@ msgstr "Chaque partie simultanée sur son propre port : la partie #1 de l'onglet
 msgid "Every core, as macOS chooses."
 msgstr "Tous les cœurs, comme macOS le décide."
 
+msgid "Every database of yours on the Databases page, as the References tab reads them"
+msgstr ""
+
 msgid "Every engine again"
 msgstr "Tous les moteurs à nouveau"
 
@@ -5706,6 +6160,9 @@ msgstr "Toutes les parties d'un moteur"
 
 msgid "Every game of every tournament, and of the PGN files imported, engines known by name; maximum likelihood ratings with 95 % intervals."
 msgstr "Toutes les parties de tous les tournois, et des fichiers PGN importés, moteurs identifiés par leur nom ; classement Elo au maximum de vraisemblance avec intervalles à 95 %."
+
+msgid "Every game of “{}” has its moves"
+msgstr ""
 
 msgid "Every game pair of a round plays the same opening, the next of the book for each round: no engine gets easier openings than the others of its round. Otherwise each pair takes the next one."
 msgstr "Toutes les paires de parties d'une ronde jouent la même ouverture, la suivante du livre à chaque ronde : aucun moteur n'a d'ouvertures plus faciles que les autres de sa ronde. Sinon chaque paire prend la suivante."
@@ -5833,6 +6290,12 @@ msgstr "Toutes les cadences"
 msgid "Every tournament is a folder: it resumes exactly where it stopped, even after a power cut."
 msgstr "Chaque tournoi est un dossier : il reprend exactement où il s'est arrêté, même après une coupure de courant."
 
+msgid "Every variation folded but the line you are on, and those it is in."
+msgstr ""
+
+msgid "Every variation shown whole. Other programs call it expanding them."
+msgstr ""
+
 msgid "Everyone against everyone"
 msgstr "Tous contre tous"
 
@@ -5847,6 +6310,9 @@ msgstr "Tout ici est déjà comme à l'origine."
 
 msgid "Everything here is optional: RookStudio works without an account and without the Internet. What goes to Lichess is said where you decide it."
 msgstr "Tout ici est facultatif : RookStudio fonctionne sans compte et sans Internet. Ce qui part chez Lichess est indiqué là où vous le décidez."
+
+msgid "Everything is undone with Ctrl+Z; the game is written to its database only with Ctrl+S, as always."
+msgstr ""
 
 msgid "Everything paused: no new game pair starts, and the queue waits for Resume all."
 msgstr "Tout est en pause : aucune nouvelle paire de parties ne commence, et la file d'attente attend Tout reprendre."
@@ -6141,6 +6607,9 @@ msgid_plural "First played in {}, repeated {} times since; White scores {} % wit
 msgstr[0] "Joué pour la première fois en {}, répété {} fois depuis ; les Blancs y marquent {} %."
 msgstr[1] "Joué pour la première fois en {}, répété {} fois depuis ; les Blancs y marquent {} %."
 
+msgid "First round"
+msgstr ""
+
 msgid "First: {} {}/{}"
 msgstr "Premier : {} {}/{}"
 
@@ -6180,6 +6649,24 @@ msgstr "Retourner l'échiquier (Alt+F)"
 msgid "Flip the board (F)"
 msgstr "Retourner l'échiquier (F)"
 
+msgid "Fold all"
+msgstr ""
+
+msgid "Fold all but the line you are on"
+msgstr ""
+
+msgid "Fold all but this line"
+msgstr ""
+
+msgid "Fold all variations"
+msgstr ""
+
+msgid "Fold or unfold the variation"
+msgstr ""
+
+msgid "Fold or unfold this variation"
+msgstr ""
+
 msgid "Fold the branch (←)"
 msgstr "Replier la branche (←)"
 
@@ -6189,8 +6676,23 @@ msgstr "Replier les détails"
 msgid "Fold the graph"
 msgstr "Replier le graphe"
 
+msgid "Fold the lesson's chapters: its voice plays on"
+msgstr ""
+
 msgid "Fold the other lines"
 msgstr "Replier les autres lignes"
+
+msgid "Fold the symbols' bar, to give the moves room under the video"
+msgstr ""
+
+msgid "Fold the variation{} · {}: all but the line you are on\nOther programs call it collapsing it"
+msgstr ""
+
+msgid "Fold the video: its sound plays on"
+msgstr ""
+
+msgid "Folded: the window leaves the moves no room for it. The arrow shows it small."
+msgstr ""
 
 msgid "Folder"
 msgstr "Dossier"
@@ -6386,6 +6888,9 @@ msgstr "Libérer de la place"
 
 msgid "Free, without an account: its addresses change now and then, and its speed is limited."
 msgstr "Gratuit, sans compte : ses adresses changent de temps en temps, et son débit est limité."
+
+msgid "French"
+msgstr ""
 
 msgid "French, Milner, 1.e4 e6 2.d4, C02…"
 msgstr "Française, Milner, 1.e4 e6 2.d4, C02…"
@@ -6656,6 +7161,9 @@ msgstr "Gauntlet {} contre {} moteurs"
 msgid "Generate Chess324 book"
 msgstr "Générer un livre Chess324"
 
+msgid "German"
+msgstr ""
+
 msgid "Get a batch · {} puzzle"
 msgid_plural "Get a batch · {} puzzles"
 msgstr[0] "Obtenir un lot · {} problème"
@@ -6721,6 +7229,9 @@ msgstr "Aller à un coup par son numéro"
 msgid "Go to a move… · Ctrl+G"
 msgstr "Aller à un coup… · Ctrl+G"
 
+msgid "Go to its time"
+msgstr ""
+
 msgid "Go to move"
 msgstr "Aller au coup"
 
@@ -6748,11 +7259,17 @@ msgstr "Bonne"
 msgid "Good move"
 msgstr "Bon coup"
 
+msgid "Greek"
+msgstr ""
+
 msgid "Green"
 msgstr "Vert"
 
 msgid "Grey"
 msgstr "Gris"
+
+msgid "Grey: typed · highlighted: on the Board · plain: to type"
+msgstr ""
 
 msgid "Greyed: fewer than {} puzzles in the period, no performance. A click on a row chooses it, as in the lists."
 msgstr "En gris : moins de {} problèmes sur la période, pas de performance. Un clic sur une ligne le choisit, comme dans les listes."
@@ -6828,6 +7345,9 @@ msgstr "Page HTML"
 
 msgid "HTML page…"
 msgstr "Page HTML…"
+
+msgid "Half as fast again, the voice at its pitch"
+msgstr ""
 
 msgid "Half your clock, a point more if you win: before your first move only."
 msgstr "La moitié de votre pendule, un point de plus si vous gagnez : avant votre premier coup seulement."
@@ -7093,6 +7613,9 @@ msgstr "S'il n'en reste aucun, il se met en pause et le dit ici ; Lichess attend
 msgid "If the trash refuses (a network drive, a USB stick), you are told, and the database is deleted for good only after a second confirmation."
 msgstr "Si la corbeille refuse (un lecteur réseau, une clé USB), on vous le dit, et la base n'est supprimée définitivement qu'après une seconde confirmation."
 
+msgid "Ignore here"
+msgstr ""
+
 msgid "Ignore the 50-move rule"
 msgstr "Ignorer la règle des 50 coups"
 
@@ -7251,6 +7774,9 @@ msgstr "En arrière-plan, le moteur d'analyse deux secondes par candidat : la pa
 msgid "In the background, with its progress and Cancel; Ctrl+Z undoes it in one gesture. Over 1,000 games, a version of the database is kept before."
 msgstr "En arrière-plan, avec sa progression et Annuler ; Ctrl+Z l'annule d'un seul geste. Au-delà de 1 000 parties, une version de la base est gardée avant."
 
+msgid "In the background, with its progress and Cancel; Ctrl+Z undoes it in one gesture. Over 1,000 games, a version of the database is kept before. A game is earlier than another by its date, and never its own reference; a reference only where the game's move is not the most played."
+msgstr ""
+
 msgid "In the background, with its progress and Pause, on the cores the projects have; each search kept in your analyses (the Board's Tree tab shows it, column Yours). During one of your online games, nothing is searched."
 msgstr "En arrière-plan, avec sa progression et Pause, sur les cœurs qu'ont les projets ; chaque recherche gardée dans vos analyses (l'onglet Arbre de l'Échiquier la montre, colonne Les vôtres). Pendant une de vos parties en ligne, rien n'est cherché."
 
@@ -7371,11 +7897,29 @@ msgstr "Saisie"
 msgid "Insert"
 msgstr "Insérer"
 
+msgid "Insert its moves into the game"
+msgstr ""
+
+msgid "Insert its moves into the line it leaves"
+msgstr ""
+
 msgid "Insert the line"
 msgstr "Insérer la ligne"
 
+msgid "Insert this variation's moves into the line it leaves"
+msgstr ""
+
+msgid "Insert two moves before this one"
+msgstr ""
+
+msgid "Insert two moves before…"
+msgstr ""
+
 msgid "Install RookStudio"
 msgstr "Installer RookStudio"
+
+msgid "Installed"
+msgstr ""
 
 msgid "Installed: {}. Version {} is out."
 msgstr "Installée : {}. La version {} est disponible."
@@ -7538,6 +8082,9 @@ msgstr "Elle s'est terminée : {}. La partie suivante de la chaîne arrive dans 
 msgid "It ended: {}. The channel's next game comes…"
 msgstr "Elle s'est terminée : {}. La partie suivante de la chaîne arrive…"
 
+msgid "It ends differently, at {}: added there as a variation, its players at its end."
+msgstr ""
+
 msgid "It expected"
 msgstr "Il attendait"
 
@@ -7627,6 +8174,9 @@ msgid_plural "It removes {} entries, of {} positions."
 msgstr[0] "Il retire {} entrée, sur {} position."
 msgstr[1] "Il retire {} entrées, sur {} positions."
 
+msgid "It replaces “{}”; the marks on the moves stay."
+msgstr ""
+
 msgid "It resumes by itself once threads are free again; Lichess waits. The tournament first, as for the bot."
 msgstr "Il reprend de lui-même dès que des threads se libèrent ; Lichess attend. Le tournoi d'abord, comme pour le bot."
 
@@ -7660,6 +8210,9 @@ msgstr "Il attend sa réponse sur Lichess ; la partie s'ouvre sur l'Échiquier q
 msgid "It waits for their answer while you stay; Esc calls it back."
 msgstr "Il attend sa réponse tant que vous restez ; Échap le retire."
 
+msgid "Italian"
+msgstr ""
+
 msgid "Italian Game"
 msgstr "Partie italienne"
 
@@ -7689,6 +8242,9 @@ msgstr "Sa meilleure ligne seulement."
 
 msgid "Its book moves are played at once, without a search."
 msgstr "Ses coups de livre sont joués aussitôt, sans recherche."
+
+msgid "Its caption (none is fine)"
+msgstr ""
 
 msgid "Its card"
 msgstr "Sa fiche"
@@ -7734,6 +8290,9 @@ msgstr "Son évaluation, celle des Blancs."
 
 msgid "Its exercises mixed, one after the other."
 msgstr "Ses exercices mélangés, l'un après l'autre."
+
+msgid "Its files leave your profile; the words you added stay, for a later download."
+msgstr ""
 
 msgid "Its files stay where they are: Add a database… lists it again."
 msgstr "Ses fichiers restent où ils sont : Ajouter une base… la remet dans la liste."
@@ -7833,6 +8392,9 @@ msgstr "Son empreinte vérifiée, il a répondu à uci : {} est dans la biblioth
 msgid "Its important moves first"
 msgstr "Ses coups importants d'abord"
 
+msgid "Its level shown while you speak; nothing is recorded. The test stops when you leave this page."
+msgstr ""
+
 msgid "Its lines as a tree: each row a branch, your move last; ★ an important move"
 msgstr "Ses lignes en arbre : chaque ligne une branche, votre coup en dernier ; ★ un coup important"
 
@@ -7874,6 +8436,9 @@ msgstr "Ses coups et ses lignes avec leurs chiffres, ses structures et ses plans
 
 msgid "Its moves and lines with their figures, its structures and plans, key games, novelties and the assistant's summary, in place of the page (Ctrl+K: Opening report)"
 msgstr "Ses coups et ses lignes avec leurs chiffres, ses structures et ses plans, les parties clés, les nouveautés et le résumé de l'assistant, à la place de la page (Ctrl+K : Rapport d'ouverture)"
+
+msgid "Its moves come before those of the line it leaves, which are replayed after them: a move that no longer fits waits in orange, to be repaired · Ctrl+Z undoes it. Promote keeps the moves it replaces as a variation instead."
+msgstr ""
 
 msgid "Its moves come from the star of the Board page's Tree tab, or from the opening report and the catalogue (To the repertoire)."
 msgstr "Ses coups viennent de l'étoile de l'onglet Arbre de la page Échiquier, ou du rapport d'ouverture et du catalogue (Au répertoire)."
@@ -7944,6 +8509,9 @@ msgstr "Son jeu"
 msgid "Its players rated 2000 and more: each position searched is asked once, with your account's token, and the answer kept on the disk."
 msgstr "Ses joueurs classés 2000 et plus : chaque position cherchée est demandée une fois, avec le jeton de votre compte, et la réponse gardée sur le disque."
 
+msgid "Its players, year and result; once written, a click on them opens the game, when it comes from one of your databases. Other programs call these games reference games."
+msgstr ""
+
 msgid "Its position was not kept: answered before this version, and the database does not hold it."
 msgstr "Sa position n'a pas été gardée : répondu avant cette version, et la base ne l'a pas."
 
@@ -7995,6 +8563,12 @@ msgstr "Son site vous demande d'accepter sa licence et de montrer que vous n'êt
 msgid "Its size is not known: {}"
 msgstr "Sa taille n'est pas connue : {}"
 
+msgid "Its sound ({}) cannot be decoded: the pictures play without it."
+msgstr ""
+
+msgid "Its sound is in {}, which RookStudio does not decode (it plays AAC, MP3, Opus, Vorbis and FLAC): the pictures play without it."
+msgstr ""
+
 msgid "Its sources"
 msgstr "Ses sources"
 
@@ -8012,6 +8586,12 @@ msgstr "Son style : ses ouvertures"
 
 msgid "Its threads first; the service makes do with the rest."
 msgstr "Ses threads d'abord ; le service se contente du reste."
+
+msgid "Its time after it (1:12, +3:40 the time spent), or another move in its place, the rest replayed · a double click on the move does the same"
+msgstr ""
+
+msgid "Its time removed from the video's marks"
+msgstr ""
 
 msgid "Its token is revoked at Lichess and deleted here."
 msgstr "Son jeton est révoqué chez Lichess et supprimé ici."
@@ -8035,6 +8615,9 @@ msgid "Its {} game and its {} go to the system's trash, from where you can bring
 msgid_plural "Its {} games and its {} go to the system's trash, from where you can bring it back; it leaves the list, and its versions are removed. Games copied into other databases stay there."
 msgstr[0] "{} partie et {} sur le disque vont dans la corbeille du système, d'où vous pouvez récupérer la base ; elle quitte la liste, et ses versions sont supprimées. Les parties copiées dans d'autres bases y restent."
 msgstr[1] "{} parties et {} sur le disque vont dans la corbeille du système, d'où vous pouvez récupérer la base ; elle quitte la liste, et ses versions sont supprimées. Les parties copiées dans d'autres bases y restent."
+
+msgid "JPEG or PNG, copied into the game's media folder"
+msgstr ""
 
 msgid "Jan"
 msgstr "janv."
@@ -8113,6 +8696,9 @@ msgstr "La garder telle quelle"
 
 msgid "Keep it in a database…"
 msgstr "Le garder dans une base…"
+
+msgid "Keep it: its voice up to {}, its {} and {} join the lesson; the moves it played come back into the game."
+msgstr ""
 
 msgid "Keep my value"
 msgstr "Garder ma valeur"
@@ -8218,6 +8804,9 @@ msgstr "Gardées dans le profil : une version avant chaque grand changement (un 
 
 msgid "Kept in the tables of names: {}. Ctrl+Z undoes."
 msgstr "Gardé dans les tables des noms : {}. Ctrl+Z annule."
+
+msgid "Kept in your profile, for every comment in {}"
+msgstr ""
 
 msgid "Kept in “{}”"
 msgstr "Gardée dans « {} »"
@@ -8401,6 +8990,9 @@ msgstr "Confiez une position à vos moteurs pendant des heures ou des jours : so
 msgid "Leave it"
 msgstr "Le quitter"
 
+msgid "Leave it where it is (the link breaks if it moves)"
+msgstr ""
+
 msgid "Leave out bullet"
 msgstr "Écarter le bullet"
 
@@ -8413,6 +9005,9 @@ msgstr "Quitter le grand écran"
 msgid "Leave the free board"
 msgstr "Quitter l'échiquier libre"
 
+msgid "Leave them waiting"
+msgstr ""
+
 msgid "Leave · Escape"
 msgstr "Quitter · Échap"
 
@@ -8424,6 +9019,18 @@ msgstr "Longueur"
 
 msgid "Less"
 msgstr "Moins"
+
+msgid "Lesson"
+msgstr ""
+
+msgid "Lesson recorded: {}"
+msgstr ""
+
+msgid "Lesson recorded: {} · Ctrl+Z takes back its moves, the voice stays"
+msgstr ""
+
+msgid "Lessons are recorded on the Chess space's Board."
+msgstr ""
 
 msgid "Let {} follow the board again"
 msgstr "Laisser {} suivre de nouveau l'échiquier"
@@ -8443,11 +9050,22 @@ msgstr "Bibliothèque"
 msgid "Library engine"
 msgstr "Moteur de la bibliothèque"
 
+msgid "License: {} · {}"
+msgstr ""
+
 msgid "Lichess"
 msgstr "Lichess"
 
 msgid "Lichess AI, level {}"
 msgstr "IA de Lichess, niveau {}"
+
+msgid "Lichess Masters"
+msgstr ""
+
+msgid "Lichess Masters: {} request"
+msgid_plural "Lichess Masters: {} requests"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Lichess TV"
 msgstr "Lichess TV"
@@ -8760,6 +9378,9 @@ msgstr "Lichess renvoie le navigateur vers 127.0.0.1, sur un port que seul RookS
 msgid "Lichess shows its moves three moves late, to anyone."
 msgstr "Lichess montre ses coups avec trois coups de retard, à tout le monde."
 
+msgid "Lichess stopped answering at {}: {}. From there, your databases alone."
+msgstr ""
+
 msgid "Lichess studies"
 msgstr "Études Lichess"
 
@@ -8796,6 +9417,15 @@ msgstr "Lichess {}, les deux joueurs à {} et plus"
 msgid "Lichess {}–{}, {} (linked account)"
 msgstr "Lichess {}–{}, {} (compte associé)"
 
+msgid "Lichess · Masters"
+msgstr ""
+
+msgid "Lichess · Masters: link your account on the Lichess page first."
+msgstr ""
+
+msgid "Lichess · Masters: the explorer is turned off on the Lichess page."
+msgstr ""
+
 msgid "Lichess · {}"
 msgstr "Lichess · {}"
 
@@ -8813,6 +9443,9 @@ msgstr "Lichess · {} : {}"
 
 msgid "Lichess · {}: {} games received"
 msgstr "Lichess · {} : {} parties reçues"
+
+msgid "Lichess ›"
+msgstr ""
 
 msgid "Lichess's 7-piece tables (none on your disk)"
 msgstr "Les tables à 7 pièces de Lichess (aucune sur votre disque)"
@@ -8976,8 +9609,14 @@ msgstr "les maîtres de Lichess"
 msgid "Lichess's masters are left out: their explorer needs your Lichess account linked (the Lichess page)."
 msgstr "Les maîtres de Lichess sont laissés de côté : leur explorateur demande votre compte Lichess associé (la page Lichess)."
 
+msgid "Lichess's masters are not offered for many games: a request for each position of each game would be too many. The Board offers them for one game."
+msgstr ""
+
 msgid "Lichess's masters left out of part of it: {}."
 msgstr "Les maîtres de Lichess laissés de côté pour une part de la proposition : {}."
+
+msgid "Lichess's masters' games of the years before the game's, asked with your linked account: one request for each position of the line, one more for each reference written. Each position's FEN goes to Lichess with your token, nothing of your databases."
+msgstr ""
 
 msgid "Lichess's mate puzzles, in 1 to 5 moves, and by pattern: back rank, smothered, Anastasia's, Arabian, Boden's… And the elementary mates above, counted against the tables."
 msgstr "Les problèmes de mat de Lichess, en 1 à 5 coups, et par motif : du couloir, de l'étouffé, d'Anastasia, arabe, de Boden… Et les mats élémentaires ci-dessus, comptés contre les tables."
@@ -9245,6 +9884,9 @@ msgstr "Liez d'abord votre compte Lichess sur la page Lichess."
 msgid "Linked as {}"
 msgstr "Associé en tant que {}"
 
+msgid "Linked where it is"
+msgstr ""
+
 msgid "Listed among lichess' broadcasts"
 msgstr "Listée parmi les diffusions de lichess"
 
@@ -9383,6 +10025,9 @@ msgstr "Recherche de la théorie de la partie dans vos bases…"
 msgid "Looking for the game's theory in “{}”…"
 msgstr "Recherche de la théorie de la partie dans « {} »…"
 
+msgid "Looking for the moves meant…"
+msgstr ""
+
 msgid "Looking for the novelties along the main lines…"
 msgstr "Recherche des nouveautés le long des lignes principales…"
 
@@ -9400,6 +10045,9 @@ msgstr "Recherche de vos parties…"
 
 msgid "Looking for {} on {}…"
 msgstr "Recherche de {} sur {}…"
+
+msgid "Looking through the earlier games… Escape cancels."
+msgstr ""
 
 msgid "Looking…"
 msgstr "Recherche…"
@@ -9467,6 +10115,9 @@ msgstr "Lucena"
 
 msgid "Lumbra's Gigabase (.7z, .pgn)"
 msgstr "Lumbra's Gigabase (.7z, .pgn)"
+
+msgid "Lyon"
+msgstr ""
 
 msgid "M: twice the weight of the next move, so that an engine plays it most (65,535 at most)."
 msgstr "M : deux fois le poids du coup suivant, pour qu'un moteur le joue le plus (65 535 au plus)."
@@ -9597,6 +10248,12 @@ msgstr "mars {}"
 msgid "Margin (ms)"
 msgstr "Marge (ms)"
 
+msgid "Mark a diagram after the move"
+msgstr ""
+
+msgid "Mark a diagram after this move"
+msgstr ""
+
 msgid "Mark my move important"
 msgstr "Marquer mon coup comme important"
 
@@ -9628,6 +10285,9 @@ msgstr "Markdown…"
 
 msgid "Marked “{}”"
 msgstr "Marque « {} » posée"
+
+msgid "Marked, and the review's key moments"
+msgstr ""
 
 msgid "Marked: the line of “{}”."
 msgstr "Marquée : la ligne de « {} »."
@@ -9793,11 +10453,23 @@ msgstr "Mémoire pour les moteurs"
 msgid "Men in FEN letters (K Q R B N P, lower case for Black; A and a: any man), a square after the letter (Nf3), _ for an empty square; attacks, defends, pin from … through … to, en prise, passed, check, mate, stalemate, move from … to … (capture, promote), line --> for a line of moves (.{0,2} for plies of anything), wtm and btm for the side to move, not, or, only P, piece $c in N to name a man. The rest of CQL is not read: its line is told."
 msgstr "Les pièces en lettres FEN (K Q R B N P, en minuscules pour les Noirs ; A et a : n'importe quelle pièce), une case après la lettre (Nf3), _ pour une case vide ; attacks, defends, pin from … through … to, en prise, passed, check, mate, stalemate, move from … to … (capture, promote), line --> pour une ligne de coups (.{0,2} pour des demi-coups quelconques), wtm et btm pour le camp au trait, not, or, only P, piece $c in N pour nommer une pièce. Le reste du CQL n'est pas lu : sa ligne est signalée."
 
+msgid "Merge"
+msgstr ""
+
+msgid "Merge a game…"
+msgstr ""
+
 msgid "Merge all · {}"
 msgstr "Tout fusionner · {}"
 
+msgid "Merge games into this one"
+msgstr ""
+
 msgid "Merge in"
 msgstr "Fusionner"
+
+msgid "Merge into the Board's game"
+msgstr ""
 
 msgid "Merge in… (games, a database, another book)"
 msgstr "Fusionner… (des parties, une base, un autre livre)"
@@ -9818,6 +10490,18 @@ msgid "Merged: {} game kept, its duplicate marked deleted. Ctrl+Z undoes."
 msgid_plural "Merged: {} games kept, their duplicates marked deleted. Ctrl+Z undoes."
 msgstr[0] "Fusion : {} partie gardée, son doublon marqué supprimé. Ctrl+Z annule."
 msgstr[1] "Fusion : {} parties gardées, leurs doublons marqués supprimés. Ctrl+Z annule."
+
+msgid "Merged: {} · Ctrl+Z takes it all back"
+msgstr ""
+
+msgid "Merged: {} · Ctrl+Z takes it back"
+msgstr ""
+
+msgid "Merging in the background… Escape cancels."
+msgstr ""
+
+msgid "Microphone"
+msgstr ""
 
 msgid "Middlegame"
 msgstr "Milieu de partie"
@@ -9942,6 +10626,11 @@ msgstr "Mettre en premier"
 msgid "Move number"
 msgstr "Numéro du coup"
 
+msgid "Move replaced · the rest replayed: {} move waits · Ctrl+Z undoes it"
+msgid_plural "Move replaced · the rest replayed: {} moves wait · Ctrl+Z undoes it"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Move sounds"
 msgstr "Sons des coups"
 
@@ -10004,6 +10693,9 @@ msgstr "MultiPV {}"
 msgid "My databases"
 msgstr "Mes bases"
 
+msgid "My databases and “{}”"
+msgstr ""
+
 msgid "My databases · {}"
 msgstr "Mes bases · {}"
 
@@ -10024,6 +10716,9 @@ msgstr "Mon coup n'est plus important"
 
 msgid "My move is no longer important · I"
 msgstr "Mon coup n'est plus important · I"
+
+msgid "N, the novelty: the first move no earlier game had played (theory: a move {} earlier games played at least). Other programs call it a novelty, or TN."
+msgstr ""
 
 msgid "N: a weight of 0. An engine no longer plays it; it stays in the book for reference (other programs call it a move marked not to play)."
 msgstr "N : un poids de 0. Un moteur ne le joue plus ; il reste dans le livre pour mémoire (d'autres programmes l'appellent un coup marqué à ne pas jouer)."
@@ -10066,6 +10761,9 @@ msgstr "Ni moteur ni évaluations hors ligne"
 
 msgid "Never"
 msgstr "Jamais"
+
+msgid "New chapter"
+msgstr ""
 
 msgid "New database"
 msgstr "Nouvelle base"
@@ -10126,6 +10824,9 @@ msgstr "Nouveau : la page Entraînement"
 
 msgid "Next"
 msgstr "Suivant"
+
+msgid "Next chapter"
+msgstr ""
 
 msgid "Next group · ↓"
 msgstr "Groupe suivant · ↓"
@@ -10240,6 +10941,9 @@ msgstr "Sans pendule"
 msgid "No clock: take your time. The first mistake ends the race; a puzzle can be skipped, once."
 msgstr "Sans pendule : prenez votre temps. La première erreur arrête la course ; un problème peut être passé, une fois."
 
+msgid "No close word"
+msgstr ""
+
 msgid "No collection yet. Import a file of exercises: an EPD suite, a PGN of positions with their solution, a list of FEN."
 msgstr "Aucune collection pour l'instant. Importez un fichier d'exercices : une suite EPD, un PGN de positions avec leur solution, une liste de FEN."
 
@@ -10252,8 +10956,14 @@ msgstr "Aucune"
 msgid "No crashes, time losses or illegal moves"
 msgstr "Pas de crash, de perte au temps ni de coup illégal"
 
+msgid "No database chosen to read the earlier games in: tick My databases, or choose one."
+msgstr ""
+
 msgid "No database chosen: a click on one measures the coverage on it."
 msgstr "Aucune base choisie : un clic sur l'une d'elles y mesure la couverture."
+
+msgid "No database chosen: tick My databases, or choose one."
+msgstr ""
 
 msgid "No database has an opening tree: every move counts as never played. The Databases page builds a database's tree (its menu, Build the opening tree)."
 msgstr "Aucune base n'a d'arbre d'ouvertures : chaque coup compte comme jamais joué. La page Bases construit l'arbre d'une base (son menu, Construire l'arbre d'ouvertures)."
@@ -10275,6 +10985,9 @@ msgstr "Aucune base à vous pour l'instant : créez-en une, ou importez d'abord 
 
 msgid "No database to look in: import games first."
 msgstr "Aucune base où chercher : importez d'abord des parties."
+
+msgid "No database to read the earlier games in. Import games on the Databases page, or choose a database."
+msgstr ""
 
 msgid "No database whose opening tree is built."
 msgstr "Aucune base dont l'arbre d'ouvertures est construit."
@@ -10309,11 +11022,23 @@ msgstr "Pas de décision avant ce nombre de parties, le LLR toujours affiché : 
 msgid "No description."
 msgstr "Aucune description."
 
+msgid "No diagram after this move · Ctrl+Z brings it back"
+msgstr ""
+
+msgid "No dictionary: Chinese is not written in words between spaces"
+msgstr ""
+
+msgid "No difference: the same moves and the same notes"
+msgstr ""
+
 msgid "No duplicate from another source"
 msgstr "Aucun doublon venu d'une autre source"
 
 msgid "No duplicate games"
 msgstr "Pas de parties en double"
+
+msgid "No earlier game of {} reaches the game's first position: nothing to write."
+msgstr ""
 
 msgid "No endgame table knows this position."
 msgstr "Aucune table de finales ne connaît cette position."
@@ -10552,6 +11277,12 @@ msgstr "Aucun match"
 msgid "No match yet. Choose two engines, then click Start."
 msgstr "Aucun match. Choisissez deux moteurs, puis cliquez sur Lancer."
 
+msgid "No microphone was found. Connect one, then choose it in Settings › Appearance › Microphone."
+msgstr ""
+
+msgid "No microphone was found: connect one, then ↻."
+msgstr ""
+
 msgid "No mistake: the game was lost little by little, or not at all."
 msgstr "Aucune erreur : la partie a été perdue peu à peu, ou pas du tout."
 
@@ -10572,6 +11303,9 @@ msgstr "Aucun coup après 10 secondes pour une recherche de 0,3 s."
 
 msgid "No move along the main lines was first played in the last five years of your databases, nor left them in a game of yours."
 msgstr "Aucun coup le long des lignes principales n'a été joué pour la première fois dans les cinq dernières années de vos bases, ni ne s'en est écarté dans une de vos parties."
+
+msgid "No move close to it lets the sheet play: correct it by hand."
+msgstr ""
 
 msgid "No move is left: {} game of {} is left out by the rating, or by its missing result with weights by score. Lower the rating, or weigh the moves by count."
 msgid_plural "No move is left: {} games of {} are left out by the rating, or by their missing result with weights by score. Lower the rating, or weigh the moves by count."
@@ -10601,6 +11335,9 @@ msgstr "Aucun coup de {} ne reste avec ces options."
 
 msgid "No move of {} is played by {} games or more: lower the minimum."
 msgstr "Aucun coup de {} n'est joué par {} parties ou plus : baissez le minimum."
+
+msgid "No move shown to put the time on"
+msgstr ""
 
 msgid "No move sounds: no sound device ({})."
 msgstr "Pas de sons des coups : aucun périphérique audio ({})."
@@ -10644,6 +11381,9 @@ msgstr "Aucune nouvelle partie depuis : les parties que vous importez, vos parti
 msgid "No notes in it: its games have no comment, symbol, written evaluation, arrow or square."
 msgstr "Aucune note dedans : ses parties n'ont ni commentaire, ni symbole, ni évaluation écrite, ni flèche, ni case."
 
+msgid "No null move in check: the side to move must answer the check"
+msgstr ""
+
 msgid "No official broadcast now."
 msgstr "Aucune diffusion officielle en ce moment."
 
@@ -10658,6 +11398,15 @@ msgstr "Pas encore d'options : cliquez sur Relire les options UCI."
 
 msgid "No other Polyglot book in the library."
 msgstr "Aucun autre livre Polyglot dans la bibliothèque."
+
+msgid "No other difference"
+msgstr ""
+
+msgid "No other game to compare with: open one (it joins the recent games, Ctrl+Tab), choose one in the Databases list, or copy a PGN."
+msgstr ""
+
+msgid "No other game to merge: open one (it joins the recent games, Ctrl+Tab), copy a PGN, or choose games in the Databases list and use Ctrl+K “Merge into the Board's game”."
+msgstr ""
 
 msgid "No pawn break is played in a hundredth of the games."
 msgstr "Aucune rupture de pions n'est jouée dans un centième des parties."
@@ -10800,6 +11549,9 @@ msgstr "Aucun périphérique audio n'a pu être ouvert : le journal dit pourquoi
 msgid "No source answers for this position yet."
 msgstr "Aucune source ne répond encore pour cette position."
 
+msgid "No spelling dictionary for {}"
+msgstr ""
+
 msgid "No study on this account yet: a game sent from the Board makes one."
 msgstr "Aucune étude sur ce compte pour l'instant : une partie envoyée depuis l'Échiquier en crée une."
 
@@ -10871,6 +11623,9 @@ msgstr "Pas même deux parties de vos bases ne l'atteignent."
 
 msgid "No variation replaces the next move"
 msgstr "Aucune variante ne remplace le coup suivant"
+
+msgid "No variation to fold here"
+msgstr ""
 
 msgid "No version yet: one is made before the next big change."
 msgstr "Aucune version pour l'instant : une version est faite avant le prochain grand changement."
@@ -10994,6 +11749,9 @@ msgstr "Non (le contraire)"
 msgid "Not a legal move here"
 msgstr "Pas un coup légal ici"
 
+msgid "Not a legal move here · Tab keeps it as written"
+msgstr ""
+
 msgid "Not a legal move in this position: an engine never plays it."
 msgstr "Pas un coup légal dans cette position : un moteur ne le joue jamais."
 
@@ -11039,11 +11797,26 @@ msgstr "Non fait : {}."
 msgid "Not done: {}. What was done before stays."
 msgstr "Non fait : {}. Ce qui a été fait avant reste."
 
+msgid "Not downloaded"
+msgstr ""
+
+msgid "Not during your game on Lichess: merging waits for its end"
+msgstr ""
+
+msgid "Not during your game on Lichess: the comparison waits for its end"
+msgstr ""
+
+msgid "Not during your game on Lichess: the earlier games wait for its end"
+msgstr ""
+
 msgid "Not during your live game on Lichess"
 msgstr "Pas pendant votre partie en direct sur Lichess"
 
 msgid "Not enough memory to draw it."
 msgstr "Pas assez de mémoire pour la dessiner."
+
+msgid "Not enough memory to record."
+msgstr ""
 
 msgid "Not found in your other databases."
 msgstr "Introuvable dans vos autres bases."
@@ -11077,6 +11850,9 @@ msgstr "Pas créé : {}."
 
 msgid "Not now"
 msgstr "Pas maintenant"
+
+msgid "Not offered again until RookStudio is closed; Settings › Appearance › Spelling downloads it at any time."
+msgstr ""
 
 msgid "Not on FIDE's list, or not a person's name: kept as it is."
 msgstr "Absent de la liste FIDE, ou pas un nom de personne : gardé tel quel."
@@ -11129,11 +11905,25 @@ msgstr "À ne pas jouer en tournoi"
 msgid "Not under its number in “{}”: found in “{}”"
 msgstr "Pas sous son numéro dans « {} » : trouvée dans « {} »"
 
+msgid "Not underlined again until RookStudio is closed"
+msgstr ""
+
 msgid "Not undone in “{}”: {}."
 msgstr "Non annulé dans « {} » : {}."
 
+msgid "Not undone: {} of these games has moves now. Delete them from the list if they must go."
+msgid_plural "Not undone: {} of these games have moves now. Delete them from the list if they must go."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Not while one of your games is played on Lichess."
+msgstr ""
+
 msgid "Not while one of your games is played."
 msgstr "Pas pendant qu'une de vos parties se joue."
+
+msgid "Not while recording: it would rewrite what the lesson has said"
+msgstr ""
 
 msgid "Notation"
 msgstr "Notation"
@@ -11185,6 +11975,12 @@ msgstr "Rien dans la partie n'appelle de commentaire"
 
 msgid "Nothing in the game calls for a visit: no key moment, no mistake"
 msgstr "Rien dans la partie n'appelle de visite : aucun moment clé, aucune erreur"
+
+msgid "Nothing is copied: media.json names the file where it is now."
+msgstr ""
+
+msgid "Nothing is heard from “{}”: is it muted, or kept from RookStudio by the system's privacy settings? Settings › Appearance › Microphone tests it."
+msgstr ""
 
 msgid "Nothing learnt yet: its first games will tell."
 msgstr "Rien d'appris pour l'instant : ses premières parties le diront."
@@ -11258,6 +12054,9 @@ msgstr "Rien à réviser aujourd'hui."
 msgid "Nothing to say: the results, dates, rounds and ratings agree."
 msgstr "Rien à signaler : les résultats, les dates, les rondes et les classements concordent."
 
+msgid "Nothing to take: A has B's moves and notes already"
+msgstr ""
+
 msgid "Nothing to train from yet: the repertoire has no line."
 msgstr "Rien sur quoi s'entraîner pour l'instant : le répertoire n'a aucune ligne."
 
@@ -11320,6 +12119,9 @@ msgstr "Utilisés en ce moment par la page Échiquier : {}."
 
 msgid "Now {}. Only cycles not started can be removed."
 msgstr "Actuellement {}. Seuls les cycles non commencés peuvent être retirés."
+
+msgid "Null move: the side to move passes, the other plays again to show its threat · Ctrl+Z takes it back"
+msgstr ""
 
 msgid "Number of cycles"
 msgstr "Nombre de cycles"
@@ -11506,6 +12308,9 @@ msgstr "Sur votre disque ({}), proposées aux tournois : {}"
 msgid "On {}"
 msgstr "Sur {}"
 
+msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
+msgstr ""
+
 msgid "Once downloaded, it becomes the engine of the analysis and of the assistant; the page goes on where it was."
 msgstr "Une fois téléchargé, il devient le moteur de l'analyse et de l'assistant ; la page reprend où elle en était."
 
@@ -11547,6 +12352,9 @@ msgstr "Un clic suffit"
 
 msgid "One clock for both engines. Untick it to give each its own, for time odds."
 msgstr "Une pendule pour les deux moteurs. Décochez la case pour donner à chacun la sienne, pour un handicap de temps."
+
+msgid "One database besides yours, or alone: a tournament's, a file opened, one of yours"
+msgstr ""
 
 msgid "One file with everything in it, its lines replayable on a board: it opens without the Internet, on a phone too."
 msgstr "Un seul fichier qui contient tout, ses lignes rejouables sur un échiquier : il s'ouvre sans Internet, sur un téléphone aussi."
@@ -11683,6 +12491,9 @@ msgstr "Seul coup. {} : {}, le suivant {}."
 msgid "Only my mistakes"
 msgstr "Seulement mes erreurs"
 
+msgid "Only on the game's moves"
+msgstr ""
+
 msgid "Only the 18 symmetrical ones…"
 msgstr "Seulement les 18 symétriques…"
 
@@ -11747,6 +12558,9 @@ msgstr "Ouvrir un fichier…"
 msgid "Open a folder…"
 msgstr "Ouvrir un dossier…"
 
+msgid "Open a game on the Board first: the chosen game is compared with it."
+msgstr ""
+
 msgid "Open files at move {}"
 msgstr "Colonnes ouvertes au coup {}"
 
@@ -11782,6 +12596,9 @@ msgstr "Ouvrir sur lichess.org"
 
 msgid "Open read-only: the list, the tree and the searches work; the maintenance waits until that program lets it go (read again every 2 s)."
 msgstr "Ouverte en lecture seule : la liste, l'arbre et les recherches fonctionnent ; la maintenance attend que ce programme la libère (relue toutes les 2 s)."
+
+msgid "Open the Microphone setting"
+msgstr ""
 
 msgid "Open the chapter on lichess.org"
 msgstr "Ouvrir le chapitre sur lichess.org"
@@ -12017,6 +12834,9 @@ msgstr "D'autres programmes l'appellent un livre d'apprentissage. Un tournoi app
 msgid "Other programs call it concurrency too: the games played at the same time (-concurrency)."
 msgstr "D'autres programmes l'appellent concurrency : les parties jouées en même temps (-concurrency)."
 
+msgid "Other programs call this attaching media to a game."
+msgstr ""
+
 msgid "Other settings"
 msgstr "Autres réglages"
 
@@ -12167,6 +12987,14 @@ msgstr "Collez une liste de classement, ou ouvrez son fichier : la version texte
 msgid "Paste games"
 msgstr "Coller des parties"
 
+msgid "Pasted up to {}: it waits in orange with {} move after it, to be repaired."
+msgid_plural "Pasted up to {}: it waits in orange with {} moves after it, to be repaired."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Pasted up to {}: it waits in orange, to be repaired."
+msgstr ""
+
 msgid "Path"
 msgstr "Chemin"
 
@@ -12190,6 +13018,9 @@ msgstr "Mettre en pause et fermer"
 
 msgid "Pause in the arena"
 msgstr "Pause dans l'arène"
+
+msgid "Pause the recording"
+msgstr ""
 
 msgid "Pause them all"
 msgstr "Tout mettre en pause"
@@ -12216,6 +13047,9 @@ msgstr[1] "En pause ({} parties se terminent)"
 
 msgid "Paused in the arena: {}"
 msgstr "En pause dans l'arène : {}"
+
+msgid "Paused {}"
+msgstr ""
 
 msgid "Paused: Lichess pairs you no more, your points stay. The aids are back. Back in the arena: Alt+P, or the button."
 msgstr "En pause : Lichess ne vous apparie plus, vos points restent. Les aides sont revenues. Retour dans l'arène : Alt+P, ou le bouton."
@@ -12267,6 +13101,15 @@ msgstr "Cœurs physiques − 1 ({} cœurs physiques sur cette machine) : avec un
 
 msgid "Picked piece"
 msgstr "Pièce levée"
+
+msgid "Picture added under the move's comment"
+msgstr ""
+
+msgid "Picture copied into the game's media folder · Enter keeps the comment with it"
+msgstr ""
+
+msgid "Pictures (JPEG, PNG)"
+msgstr ""
 
 msgid "Pictures (PNG, JPEG, SVG)"
 msgstr "Images (PNG, JPEG, SVG)"
@@ -12346,6 +13189,9 @@ msgstr "Jouer une partie…"
 msgid "Play a move on the board, or open a game."
 msgstr "Jouez un coup sur l'échiquier, ou ouvrez une partie."
 
+msgid "Play a null move"
+msgstr ""
+
 msgid "Play against an engine"
 msgstr "Jouer contre un moteur"
 
@@ -12388,6 +13234,15 @@ msgstr "Jouez sur l'échiquier, ou tapez le coup et appuyez sur Entrée. Le coup
 msgid "Play one game at a time"
 msgstr "Jouer une partie à la fois"
 
+msgid "Play or pause the video · Space"
+msgstr ""
+
+msgid "Play or pause · {}"
+msgstr ""
+
+msgid "Play the lesson instead of the video"
+msgstr ""
+
 msgid "Play the pair again from another opening"
 msgstr "Rejouer la paire depuis une autre ouverture"
 
@@ -12396,6 +13251,9 @@ msgstr "Jouez le coup de l'étape : un clic sur la pièce, puis sur sa case."
 
 msgid "Play the two games"
 msgstr "Jouer les deux parties"
+
+msgid "Play the video instead of the lesson"
+msgstr ""
 
 msgid "Play them · Enter"
 msgstr "Les jouer · Entrée"
@@ -12516,6 +13374,9 @@ msgstr "Pointez une pièce sur l'échiquier, puis Ctrl+K « Cette manœuvre »."
 msgid "Points"
 msgstr "Points"
 
+msgid "Polish"
+msgstr ""
+
 msgid "Polyglot book"
 msgstr "Livre Polyglot"
 
@@ -12548,6 +13409,9 @@ msgstr "Mode portable"
 
 msgid "Portable mode: off"
 msgstr "Mode portable : désactivé"
+
+msgid "Portuguese"
+msgstr ""
 
 msgid "Position"
 msgstr "Position"
@@ -12597,6 +13461,12 @@ msgstr "Préparez d'abord une partie contre un joueur, sur la page Lichess : ses
 msgid "Prepare a game against…"
 msgstr "Préparer une partie contre…"
 
+msgid "Prepare an event's games"
+msgstr ""
+
+msgid "Prepare an event's games…"
+msgstr ""
+
 msgid "Prepared from {} game: {} positions."
 msgid_plural "Prepared from {} games: {} positions."
 msgstr[0] "Préparé à partir de {} partie : {} positions."
@@ -12635,11 +13505,20 @@ msgstr "Aperçu · {} : son contenu, tel que la page le met en forme"
 msgid "Preview · {}: its first game"
 msgstr "Aperçu · {} : sa première partie"
 
+msgid "Preview: round {} of {}"
+msgstr ""
+
+msgid "Preview: round {}, {} · a click on two players swaps them"
+msgstr ""
+
 msgid "Preview: the first game done, annotated"
 msgstr "Aperçu : la première partie faite, annotée"
 
 msgid "Preview: {}"
 msgstr "Aperçu : {}"
+
+msgid "Previous chapter"
+msgstr ""
 
 msgid "Previous marked move"
 msgstr "Coup marqué précédent"
@@ -13069,6 +13948,17 @@ msgstr[1] "Lu dans vos parties : {} parties."
 msgid "Read from {} without a copy, brought up to date when shown."
 msgstr "Lu depuis {} sans copie, mis à jour à l'affichage."
 
+msgid "Read in"
+msgstr ""
+
+msgid "Read in {}"
+msgstr ""
+
+msgid "Read in {}: {} database, {} games"
+msgid_plural "Read in {}: {} databases, {} games"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Read it"
 msgstr "La lire"
 
@@ -13135,6 +14025,9 @@ msgstr "Lecture de la liste dans votre profil…"
 msgid "Reading the options of an engine…"
 msgstr "Lecture des options d'un moteur en cours…"
 
+msgid "Reading the picture…"
+msgstr ""
+
 msgid "Reading the players' names…"
 msgstr "Lecture des noms des joueurs…"
 
@@ -13197,11 +14090,29 @@ msgstr "Parties récentes"
 msgid "Recently"
 msgstr "Récemment"
 
+msgid "Record a lesson"
+msgstr ""
+
+msgid "Record a lesson, or stop recording it"
+msgstr ""
+
 msgid "Record of {} with it: {}"
 msgstr "Record en {} avec cette collection : {}"
 
 msgid "Record of {}: {} · today {} · this week {}"
 msgstr "Record en {} : {} · aujourd'hui {} · cette semaine {}"
+
+msgid "Recorded on the board: the voice, and the board following it step by step. Other programs call this a voice-over or an audio commentary."
+msgstr ""
+
+msgid "Recording {}"
+msgstr ""
+
+msgid "Recording: the lesson goes on at {}, chapter {}"
+msgstr ""
+
+msgid "Recording: the microphone listens. Ctrl+R stops"
+msgstr ""
 
 msgid "Reference Elo"
 msgstr "Elo de référence"
@@ -13269,8 +14180,20 @@ msgstr "La retirer"
 msgid "Remove it from the theory"
 msgstr "La retirer de la théorie"
 
+msgid "Remove it: {} ({}) go; the lesson stays as it was before it."
+msgstr ""
+
+msgid "Remove its time"
+msgstr ""
+
 msgid "Remove the engine?"
 msgstr "Retirer le moteur ?"
+
+msgid "Remove the lesson"
+msgstr ""
+
+msgid "Remove the lesson…"
+msgstr ""
 
 msgid "Remove the missing programs ({})…"
 msgstr "Retirer les programmes manquants ({})…"
@@ -13301,6 +14224,9 @@ msgstr "Retirer cette branche"
 
 msgid "Remove this machine"
 msgstr "Retirer cette machine"
+
+msgid "Remove this move and its reply"
+msgstr ""
 
 msgid "Remove {} engine from the list? The files are not deleted."
 msgid_plural "Remove {} engines from the list? The files are not deleted."
@@ -13348,6 +14274,12 @@ msgstr "Rendu"
 
 msgid "Renew…"
 msgstr "Renouveler…"
+
+msgid "Repair"
+msgstr ""
+
+msgid "Repair the waiting moves"
+msgstr ""
 
 msgid "Repertoire"
 msgstr "Répertoire"
@@ -13487,6 +14419,9 @@ msgstr "Résultat fixé à la main. Joué : {}"
 msgid "Result set by hand. As played: {} ({})"
 msgstr "Résultat fixé à la main. Joué : {} ({})"
 
+msgid "Result: {} · Ctrl+Z undoes it"
+msgstr ""
+
 msgid "Results"
 msgstr "Résultats"
 
@@ -13526,6 +14461,9 @@ msgstr "Reprendre l'import"
 msgid "Resume the last"
 msgstr "Reprendre le dernier"
 
+msgid "Resume the recording"
+msgstr ""
+
 msgid "Resume the service of {} on lichess.org"
 msgstr "Reprendre le service de {} sur lichess.org"
 
@@ -13548,6 +14486,9 @@ msgstr "Le reprendre n'ajoute que les parties manquantes."
 
 msgid "Retry · Enter"
 msgstr "Réessayer · Entrée"
+
+msgid "Retype this move…"
+msgstr ""
 
 msgid "Revert"
 msgstr "Revenir"
@@ -13775,6 +14716,12 @@ msgstr "Ronde"
 msgid "Round (its URL or id; empty: a new broadcast named after the tournament)"
 msgstr "Ronde (son URL ou son id ; vide : une nouvelle diffusion au nom du tournoi)"
 
+msgid "Round 1 by Elo: the top half against the bottom half"
+msgstr ""
+
+msgid "Round by round (a Swiss)"
+msgstr ""
+
 msgid "Round not known"
 msgstr "Ronde inconnue"
 
@@ -13799,6 +14746,9 @@ msgstr "Ronde {} de « {} » dans {}:{:02}"
 msgid "Round {} · {} / {} games"
 msgstr "Ronde {} · {} / {} parties"
 
+msgid "Round {}, board {} of “{}” is no longer in “{}”"
+msgstr ""
+
 msgid "Round {}: {}"
 msgstr "Ronde {} : {}"
 
@@ -13819,6 +14769,12 @@ msgstr "Rondes suivies"
 
 msgid "Rounds that do not follow"
 msgstr "Des rondes incohérentes"
+
+msgid "Rounds ▸"
+msgstr ""
+
+msgid "Rounds ▾"
+msgstr ""
 
 msgid "Run as a test suite…"
 msgstr "Lancer comme suite de tests…"
@@ -13843,6 +14799,9 @@ msgstr "Tourne sur"
 
 msgid "Runs on {}: {}"
 msgstr "Tourne sur {} : {}"
+
+msgid "Russian"
+msgstr ""
 
 msgid "Ruy Lopez"
 msgstr "Partie espagnole"
@@ -13946,6 +14905,9 @@ msgstr "Enregistrer une copie de la partie"
 msgid "Save a copy of the game elsewhere"
 msgstr "Enregistrer une copie de la partie ailleurs"
 
+msgid "Save and next"
+msgstr ""
+
 msgid "Save as profile…"
 msgstr "Enregistrer comme profil…"
 
@@ -13990,6 +14952,9 @@ msgstr "Enregistrée dans « {} », ses réglages dans ses balises : force, ouve
 
 msgid "Saved: {}"
 msgstr "Enregistré : {}"
+
+msgid "Saves the game into the database and opens the next one without moves, in round and board order · the result: 1-0, 0-1 or 1/2 typed in the move field · Ctrl+← Ctrl+→ the game before, after"
+msgstr ""
 
 msgid "Save…"
 msgstr "Enregistrer…"
@@ -14436,6 +15401,9 @@ msgstr "Petit roque, pions intacts"
 msgid "Short puzzle"
 msgstr "Problème court"
 
+msgid "Shorter to read, without the other moves: who followed the line, not what else was played."
+msgstr ""
+
 msgid "Show"
 msgstr "Afficher"
 
@@ -14469,6 +15437,9 @@ msgstr "Afficher le graphe"
 msgid "Show the last ones again"
 msgstr "Remontrer les dernières"
 
+msgid "Show the lesson's chapters"
+msgstr ""
+
 msgid "Show the line in preview"
 msgstr "Montrer la ligne en aperçu"
 
@@ -14490,6 +15461,9 @@ msgstr "Afficher la menace"
 msgid "Show the unbalanced openings"
 msgstr "Afficher les ouvertures déséquilibrées"
 
+msgid "Show the video"
+msgstr ""
+
 msgid "Show them"
 msgstr "Les montrer"
 
@@ -14507,6 +15481,9 @@ msgstr "Affichées ici pendant qu'elles se jouent, et enregistrées en PGN dans 
 
 msgid "Shown only when games of theirs were reviewed; nothing is analysed for the dossier."
 msgstr "Affiché seulement quand certaines de ses parties ont eu leur bilan ; rien n'est analysé pour le dossier."
+
+msgid "Shown: the others are a click away"
+msgstr ""
 
 msgid "Showroom"
 msgstr "Salle d'exposition"
@@ -14655,14 +15632,23 @@ msgstr "Répétition espacée (SRS) : les positions de la branche à revoir aujo
 msgid "Spaced repetition: FSRS, the scheduler Anki uses. Each position where it is your move comes back further apart each time you know it."
 msgstr "Répétition espacée : FSRS, le planificateur qu'utilise Anki. Chaque position où c'est à vous de jouer revient à intervalles plus longs chaque fois que vous la savez."
 
+msgid "Spanish"
+msgstr ""
+
 msgid "Speak UCI to it through the translation a tournament uses, rather than its own protocol. The engine starts again."
 msgstr "Lui parler en UCI à travers la traduction qu'utilise un tournoi, plutôt que dans son propre protocole. Le moteur redémarre."
+
+msgid "Speak: the bar follows your voice"
+msgstr ""
 
 msgid "Speed"
 msgstr "Vitesse"
 
 msgid "Speeds"
 msgstr "Cadences"
+
+msgid "Spelling"
+msgstr ""
 
 msgid "Squares as a1, a-h2, f3, g3"
 msgstr "Des cases comme a1, a-h2, f3, g3"
@@ -14895,8 +15881,17 @@ msgstr "Ne plus la garder : cliquez encore"
 msgid "Stop now (running games are lost)"
 msgstr "Arrêter maintenant (les parties en cours sont perdues)"
 
+msgid "Stop recording the lesson"
+msgstr ""
+
+msgid "Stop syncing the video to the moves"
+msgstr ""
+
 msgid "Stop the analysis"
 msgstr "Arrêter l'analyse"
+
+msgid "Stop the copy"
+msgstr ""
 
 msgid "Stop the game"
 msgstr "Arrêter la partie"
@@ -14912,6 +15907,9 @@ msgstr "Arrêter le service"
 
 msgid "Stop the service of {} on lichess.org"
 msgstr "Arrêter le service de {} sur lichess.org"
+
+msgid "Stop the test"
+msgstr ""
 
 msgid "Stop the tournament when an engine cannot start"
 msgstr "Arrêter le tournoi quand un moteur ne démarre pas"
@@ -15072,11 +16070,29 @@ msgstr "Symbole ${}"
 msgid "Symbol: {} {}"
 msgstr "Symbole : {} {}"
 
+msgid "Symbols ▸"
+msgstr ""
+
+msgid "Symbols ▾"
+msgstr ""
+
 msgid "Symmetric"
 msgstr "Symétriques"
 
 msgid "Sync"
 msgstr "Synchroniser"
+
+msgid "Sync the video to the moves"
+msgstr ""
+
+msgid "Sync to the moves"
+msgstr ""
+
+msgid "Syncing · a click on a move, or →, marks it at {}"
+msgstr ""
+
+msgid "Syncing: a click on a move, or →, marks it at the video's time"
+msgstr ""
 
 msgid "System"
 msgstr "Système"
@@ -15160,6 +16176,9 @@ msgstr "TWIC {} est paru : {} parties"
 msgid "TWIC, every Monday"
 msgstr "TWIC, chaque lundi"
 
+msgid "Tab keeps it as written"
+msgstr ""
+
 msgid "Tab:"
 msgstr "Tab :"
 
@@ -15213,6 +16232,9 @@ msgstr "Onglets"
 msgid "Tactics"
 msgstr "Tactique"
 
+msgid "Take B here as a variation"
+msgstr ""
+
 msgid "Take a move back"
 msgstr "Reprendre un coup"
 
@@ -15243,6 +16265,9 @@ msgstr "Reprendre les pions de la page Échiquier"
 msgid "Take the GPU anyway"
 msgstr "Prendre le GPU quand même"
 
+msgid "Take the picture out of the comment"
+msgstr ""
+
 msgid "Take the squares around the king: once Black has to move, the rook leaves its king and falls."
 msgstr "Prenez les cases autour du roi : dès que les Noirs doivent jouer, la tour quitte son roi et tombe."
 
@@ -15251,6 +16276,9 @@ msgstr "Retirer cette condition"
 
 msgid "Take this step away"
 msgstr "Retirer cette étape"
+
+msgid "Take {}"
+msgstr ""
 
 msgid "Take “{}” away"
 msgstr "Retirer « {} »"
@@ -15315,6 +16343,12 @@ msgstr "Nom du modèle"
 msgid "Ten moves asked"
 msgstr "Dix coups demandés"
 
+msgid "Ten seconds back · {}"
+msgstr ""
+
+msgid "Ten seconds on · {}"
+msgstr ""
+
 msgid "Test"
 msgstr "Tester"
 
@@ -15347,6 +16381,9 @@ msgstr "Testez d'abord la connexion à {} (Réglages > Machines) : elle identifi
 
 msgid "Test the connection to {} first: it tells the system the program must suit."
 msgstr "Testez d'abord la connexion à {} : elle indique le système auquel le programme doit convenir."
+
+msgid "Test the microphone"
+msgstr ""
 
 msgid "Test {}"
 msgstr "Tester {}"
@@ -15387,6 +16424,9 @@ msgstr "L'API a changé chez Lichess (elle est en alpha)"
 msgid "The Board"
 msgstr "L'Échiquier"
 
+msgid "The Board had no game: {} is opened as the base, the others merge into it."
+msgstr ""
+
 msgid "The Board has no game: play or open one there first."
 msgstr "L'Échiquier n'a pas de partie : jouez-en ou ouvrez-en une là d'abord."
 
@@ -15412,6 +16452,12 @@ msgid "The Board page: {} core for its analysis and its games"
 msgid_plural "The Board page: {} cores for its analysis and its games"
 msgstr[0] "La page Échiquier : {} cœur pour son analyse et ses parties"
 msgstr[1] "La page Échiquier : {} cœurs pour son analyse et ses parties"
+
+msgid "The Board shows A, at the move chosen; a click on a move of B shows B's position."
+msgstr ""
+
+msgid "The Board shows B at the move chosen (“B” in its banner); A stays the Board's game, and the analysis stays on A."
+msgstr ""
 
 msgid "The Board shows another position now: solve it again"
 msgstr "L'Échiquier montre maintenant une autre position : résolvez-la de nouveau"
@@ -15439,6 +16485,9 @@ msgstr "La Caro-Kann contre 1.e4 ; la Slave contre 1.d4 ; 1…Nf6 et …d5 contr
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
 msgstr "Les fichiers ChessBase sont seulement lus : rien n'est écrit à côté d'eux. Si elle est importée de nouveau, seules ses nouvelles parties entrent. Le mot de passe d'une archive chiffrée (.cbz, .2cbz) est demandé ici et n'est pas gardé."
 
+msgid "The Databases page ›"
+msgstr ""
+
 msgid "The E-cores, processors {}: slower, cooler, all at the same speed."
 msgstr "Les cœurs E, processeurs {} : plus lents, moins chauds, tous à la même vitesse."
 
@@ -15450,6 +16499,9 @@ msgstr "L'Elo que vise {} (UCI_Elo), sur sa propre échelle : une indication, pa
 
 msgid "The Eval. column stays empty, and the summary says nothing of the engine."
 msgstr "La colonne Éval. reste vide, et le résumé ne dit rien du moteur."
+
+msgid "The Event header of every game"
+msgstr ""
 
 msgid "The French against 1.e4 (the Winawer, the Rubinstein against the Tarrasch); the Nimzo-Indian and the Queen's Indian against 1.d4."
 msgstr "La Française contre 1.e4 (la Winawer, la Rubinstein contre la Tarrasch) ; la Nimzo-indienne et l'Ouest-indienne contre 1.d4."
@@ -15532,6 +16584,9 @@ msgstr "L'onglet Calendrier montre l'impact avant que rien ne change."
 
 msgid "The Scid files are only read: nothing is written beside them. Imported again, only its new games come in."
 msgstr "Les fichiers Scid sont seulement lus : rien n'est écrit à côté d'eux. Si elle est importée de nouveau, seules ses nouvelles parties entrent."
+
+msgid "The Site header of every game"
+msgstr ""
 
 msgid "The Swiss is over"
 msgstr "Le suisse est terminé"
@@ -15772,6 +16827,12 @@ msgstr "L'échiquier ramené à la position où le moteur est gardé ; là, le m
 msgid "The board follows the game again (End)."
 msgstr "L'échiquier suit de nouveau la partie (Fin)."
 
+msgid "The board follows the lesson's voice; a click on a move goes to the moment it was shown, a chapter's name to its start. Space plays and pauses, Shift+← and Shift+→ ten seconds."
+msgstr ""
+
+msgid "The board follows the video; a click on a marked move goes to its moment. Space plays and pauses, Shift+← and Shift+→ ten seconds."
+msgstr ""
+
 msgid "The board in the middle"
 msgstr "L'échiquier au milieu"
 
@@ -15910,6 +16971,9 @@ msgstr "Les coups, variantes et notes du chapitre remplacés sur Lichess par ceu
 msgid "The chapter's moves, variations and notes replaced on Lichess by the game's, without the assistant's comments, and its tags when they changed. Never on its own."
 msgstr "Les coups, variantes et notes du chapitre remplacés sur Lichess par ceux de la partie, sans les commentaires de l'assistant, et ses balises quand elles ont changé. Jamais de lui-même."
 
+msgid "The chapter's title"
+msgstr ""
+
 msgid "The charts appear with the first results."
 msgstr "Les graphiques apparaissent avec les premiers résultats."
 
@@ -15936,8 +17000,19 @@ msgstr[1] "Le vérificateur a refusé {} phrases"
 msgid "The chosen game, or the filter's games, as a page to replay, an animated GIF, a PDF or PGN."
 msgstr "La partie choisie, ou les parties du filtre, en page à rejouer, en GIF animé, en PDF ou en PGN."
 
+msgid "The clipboard"
+msgstr ""
+
 msgid "The clipboard refused the image: {}"
 msgstr "Le presse-papiers a refusé l'image : {}"
+
+msgid "The clipboard, game {}"
+msgstr ""
+
+msgid "The clipboard: {} game"
+msgid_plural "The clipboard: {} games"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "The clock"
 msgstr "La pendule"
@@ -15972,6 +17047,9 @@ msgstr "Les couleurs des cases de tous les échiquiers du programme, pour le th�
 msgid "The colours reversed too"
 msgstr "Les couleurs inversées aussi"
 
+msgid "The colours swapped on this board"
+msgstr ""
+
 msgid "The colours swapped where the men stand: no en passant left."
 msgstr "Les couleurs échangées là où sont les pièces : plus de prise en passant."
 
@@ -15984,11 +17062,20 @@ msgstr "Les combinaisons"
 msgid "The command palette"
 msgstr "La palette de commandes"
 
+msgid "The comment in another language"
+msgstr ""
+
+msgid "The comment in {} · Alt+L: the next tab"
+msgstr ""
+
 msgid "The comments"
 msgstr "Les commentaires"
 
 msgid "The comments of your repertoires show in the Tree tab the same way, under their names."
 msgstr "Les commentaires de vos répertoires s'affichent de la même façon dans l'onglet Arbre, sous leurs noms."
+
+msgid "The comments' words checked as you write them, in their language: a free dictionary for each, downloaded only when you ask. Moves, squares and the players' names are never underlined."
+msgstr ""
 
 msgid "The comments, the symbol, the variations"
 msgstr "Les commentaires, le symbole, les variantes"
@@ -16134,6 +17221,9 @@ msgstr "Version du jour, {}"
 msgid "The defender plays the move that resists the longest. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
 msgstr "Le défenseur joue le coup qui résiste le plus longtemps. Chaque coup est jugé aussitôt : le verdict reste, ou il change, et vous le savez avant de continuer."
 
+msgid "The departures, as short variations (proposed)"
+msgstr ""
+
 msgid "The depth must be positive."
 msgstr "La profondeur doit être positive."
 
@@ -16142,6 +17232,12 @@ msgstr "La profondeur de chaque coup, avec la seldepth."
 
 msgid "The diagram is in the clipboard"
 msgstr "Le diagramme est dans le presse-papiers"
+
+msgid "The dictionary could not be downloaded: {}"
+msgstr ""
+
+msgid "The dictionary could not be downloaded: {} · try again…"
+msgstr ""
 
 msgid "The directories are this computer's: no profile holds them."
 msgstr "Les dossiers sont ceux de cet ordinateur : aucun profil ne les contient."
@@ -16190,6 +17286,12 @@ msgstr "La nulle"
 
 msgid "The draw counts after {} moves held, or when a rule draws the game (stalemate, too little material, the repetition, the fifty moves)."
 msgstr "La nulle compte après {} coups tenus, ou quand une règle annule la partie (pat, matériel insuffisant, la répétition, les cinquante coups)."
+
+msgid "The earlier game's moves from where it left the line, at most: other programs call these games reference games"
+msgstr ""
+
+msgid "The earlier games could not be read: {}."
+msgstr ""
 
 msgid "The end"
 msgstr "Fin"
@@ -16397,6 +17499,9 @@ msgstr "Les évaluations, à côté des coups"
 msgid "The evaluations, the symbols, the better lines, the good moves and the tempting ones, as its settings (▾) say, written into the notation; Ctrl+Z takes them back"
 msgstr "Les évaluations, les symboles, les meilleures lignes, les bons coups et les coups tentants, comme le disent ses réglages (▾), écrits dans la notation ; Ctrl+Z les retire"
 
+msgid "The event's name, for the Event header."
+msgstr ""
+
 msgid "The exercises of your mistakes could not be kept in {}"
 msgstr "Les exercices de vos erreurs n'ont pas pu être gardés dans {}"
 
@@ -16436,11 +17541,17 @@ msgstr "La colonne d'un pion qui vient d'avancer de deux cases, à prendre en pa
 msgid "The file stays where it is · Del"
 msgstr "Le fichier reste où il est · Suppr"
 
+msgid "The file where it is now: the game links to it there."
+msgstr ""
+
 msgid "The file: about {}, read while it downloads, never kept · on the disk: about {}"
 msgstr "Le fichier : environ {}, lu pendant son téléchargement, jamais gardé · sur le disque : environ {}"
 
 msgid "The files missing, one after the other; a file cut short goes on from where it stopped."
 msgstr "Les fichiers manquants, l'un après l'autre ; un fichier interrompu reprend là où il s'était arrêté."
+
+msgid "The files that go: {} ({})."
+msgstr ""
 
 msgid "The filter · {}"
 msgstr "Le filtre · {}"
@@ -16483,6 +17594,12 @@ msgstr "La course s'est arrêtée à la première erreur."
 msgid "The first move of each line of the Board page's analysis drawn as an arrow on the board, in 2D as in 3D. Without them the lines still show the moves."
 msgstr "Le premier coup de chaque ligne de l'analyse de la page Échiquier dessiné en flèche sur l'échiquier, en 2D comme en 3D. Sans elles, les lignes montrent toujours les coups."
 
+msgid "The first move waiting in the move field, to write as it should read"
+msgstr ""
+
+msgid "The first move waiting, as it should read · Enter plays it and replays the rest · Tab keeps it as typed · Esc"
+msgstr ""
+
 msgid "The first moves are left out: every good move there has been played. − and + move the first."
 msgstr "Les premiers coups sont laissés de côté : tout bon coup y a été joué. − et + déplacent le premier."
 
@@ -16497,6 +17614,9 @@ msgstr "Le premier participant, {}, n'a pas d'Elo de référence."
 
 msgid "The first pass preferred {}."
 msgstr "La première passe préférait {}."
+
+msgid "The first round's date, YYYY.MM.DD: each game's Date is its round's"
+msgstr ""
 
 msgid "The first ten"
 msgstr "Les dix premiers"
@@ -16615,8 +17735,14 @@ msgstr "La partie a changé depuis la question : la réponse n'a plus de coup au
 msgid "The game has no comment of the assistant's."
 msgstr "La partie n'a aucun commentaire de l'assistant."
 
+msgid "The game has no lesson."
+msgstr ""
+
 msgid "The game has no move yet, and every game passes through the start position: that position alone is locked. From the game's first move on, the engine, the cloud, the tables and the assistant look at no position of it."
 msgstr "La partie n'a pas encore de coup, et toute partie passe par la position de départ : seule cette position est verrouillée. Dès le premier coup de la partie, le moteur, le cloud, les tables et l'assistant ne regardent aucune de ses positions."
+
+msgid "The game has no moves yet: play or open one first."
+msgstr ""
 
 msgid "The game has too few evaluations: analyse it first (Analyse the game)."
 msgstr "La partie a trop peu d'évaluations : analysez-la d'abord (Analyser la partie)."
@@ -16654,6 +17780,9 @@ msgstr "La partie est terminée : {}. Ses pièces sont montrées, ses coups gard
 msgid "The game is stopped; its pieces are shown, its moves kept in games/blindfold.pgn."
 msgstr "La partie est arrêtée ; ses pièces sont montrées, ses coups gardés dans games/blindfold.pgn."
 
+msgid "The game itself and its copies do not count. Positions more than a tenth of the games reach, early in the opening, have no reference."
+msgstr ""
+
 msgid "The game keeps its moves, its headers and its database; the assistant's comments are written again in one gesture."
 msgstr "La partie garde ses coups, ses en-têtes et sa base ; les commentaires de l'assistant se réécrivent d'un seul geste."
 
@@ -16687,6 +17816,14 @@ msgstr "La partie affichée"
 msgid "The game shown: {}"
 msgstr "La partie affichée : {}"
 
+msgid "The game starts here"
+msgstr ""
+
+msgid "The game starts here: {} move before it taken away · Ctrl+Z brings it back"
+msgid_plural "The game starts here: {} moves before it taken away · Ctrl+Z brings them back"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "The game starts: the moves come here as they are played."
 msgstr "La partie commence : les coups arrivent ici à mesure qu'ils sont joués."
 
@@ -16695,6 +17832,9 @@ msgstr "La partie reste sur l'échiquier comme n'importe quelle partie."
 
 msgid "The game stays on the board as any game; it comes into your Lichess database as your finished games do."
 msgstr "La partie reste sur l'échiquier comme n'importe quelle partie ; elle arrive dans votre base Lichess comme vos parties terminées."
+
+msgid "The game to merge: a recent one (Ctrl+Tab's), or the clipboard's · ↑ ↓"
+msgstr ""
 
 msgid "The game waits: Resume it first (Enter)"
 msgstr "La partie attend : reprenez-la d'abord (Entrée)"
@@ -16728,6 +17868,21 @@ msgstr "La ligne de la partie quitte « {} » au coup {} :"
 
 msgid "The game's line leaves “{}” at move {}: looking whether a game reached its position…"
 msgstr "La ligne de la partie quitte « {} » au coup {} : recherche d'une partie ayant atteint sa position…"
+
+msgid "The game's media folder has nothing to show: {}"
+msgstr ""
+
+msgid "The game's media folder is not here: {}."
+msgstr ""
+
+msgid "The game's media folder keeps its own copy: the video stays with the game when the folder moves with the database."
+msgstr ""
+
+msgid "The game's media stays where it was: {}."
+msgstr ""
+
+msgid "The game's media was not copied: {}."
+msgstr ""
 
 msgid "The game's moves up to this one into a repertoire: what it adds is shown first, Enter adds it"
 msgstr "Les coups de la partie jusqu'à celui-ci dans un répertoire : ce qu'elle ajoute est montré d'abord, Entrée l'ajoute"
@@ -16777,6 +17932,9 @@ msgstr "Les parties arrivent par lots, les plus anciennes d'abord ; ce qui est r
 msgid "The games committed stay if the import stops: every 262,144 games, and at the end. The opening tree is built again afterwards."
 msgstr "Les parties enregistrées restent si l'import s'arrête : toutes les 262 144 parties, et à la fin. L'arbre d'ouvertures est reconstruit ensuite."
 
+msgid "The games could not be added to “{}”: {}."
+msgstr ""
+
 msgid "The games could not be added: {}"
 msgstr "Les parties n'ont pas pu être ajoutées : {}"
 
@@ -16794,6 +17952,9 @@ msgstr "Les parties comptées, en PGN d'en-têtes, que lisent Ordo et BayesElo :
 
 msgid "The games deleted stay in the database, greyed, until Compact (in the maintenance) removes them for good; Enter on one brings it back."
 msgstr "Les parties supprimées restent dans la base, grisées, jusqu'à ce que Compacter (dans la maintenance) les retire définitivement ; Entrée sur l'une d'elles la rétablit."
+
+msgid "The games followed, as comments"
+msgstr ""
 
 msgid "The games in progress are lost; each tournament resumes exactly where it stopped."
 msgstr "Les parties en cours sont perdues ; chaque tournoi reprend exactement là où il s'est arrêté."
@@ -16963,6 +18124,9 @@ msgstr "La police de l'interface"
 msgid "The interface's letters"
 msgstr "Les lettres de l'interface"
 
+msgid "The interrupted recording was removed; the lesson is as it was before it"
+msgstr ""
+
 msgid "The isolated queen's pawn's advance"
 msgstr "L'avance du pion dame isolé"
 
@@ -17079,6 +18243,33 @@ msgstr "Les derniers résultats envoyés : {}, {} réponses."
 
 msgid "The last: {} points of {} · {}"
 msgstr "La dernière : {} points sur {} · {}"
+
+msgid "The lesson cannot be recorded"
+msgstr ""
+
+msgid "The lesson could not be removed: {}"
+msgstr ""
+
+msgid "The lesson recorded on the board"
+msgstr ""
+
+msgid "The lesson shows a move no longer in the game: that moment is skipped"
+msgstr ""
+
+msgid "The lesson was removed; the moves it added stay in the game"
+msgstr ""
+
+msgid "The lesson's voice could not be copied into {}: the disk may be full."
+msgstr ""
+
+msgid "The lesson's voice could not be put in place in {}."
+msgstr ""
+
+msgid "The lesson's voice “{}” cannot be read: it cannot be continued."
+msgstr ""
+
+msgid "The lesson's voice “{}” is no longer in the game's media folder ({})."
+msgstr ""
 
 msgid "The library"
 msgstr "La bibliothèque"
@@ -17230,6 +18421,12 @@ msgstr "La pièce"
 msgid "The mark is taken back."
 msgstr "La marque est reprise."
 
+msgid "The marked ones"
+msgstr ""
+
+msgid "The marks were not saved: {}."
+msgstr ""
+
 msgid "The mate comes in a corner of your bishop's colour: drive the king there with the knight and your king."
 msgstr "Le mat se donne dans un coin de la couleur de votre fou : poussez le roi jusque-là avec le cavalier et votre roi."
 
@@ -17250,6 +18447,21 @@ msgstr "Le budget de mémoire, {}, permet de jouer {} des {} parties à la fois 
 
 msgid "The merged game"
 msgstr "La partie fusionnée"
+
+msgid "The microphone a lesson recorded on the Board listens to (Ctrl+R there). Its voice stays on this computer, in the game's media folder. Other programs call this the recording device, for a voice-over or an audio commentary."
+msgstr ""
+
+msgid "The microphone “{}” cannot be opened."
+msgstr ""
+
+msgid "The microphone “{}” chosen in Settings › Appearance › Microphone is not connected: connect it, or choose another there."
+msgstr ""
+
+msgid "The microphone's level"
+msgstr ""
+
+msgid "The microphones looked for again, one just connected among them"
+msgstr ""
 
 msgid "The minority attack"
 msgstr "L'attaque de minorité"
@@ -17305,8 +18517,14 @@ msgstr "La molette sur l'échiquier parcourt les coups"
 msgid "The move"
 msgstr "Le coup"
 
+msgid "The move as it should read"
+msgstr ""
+
 msgid "The move before (←)"
 msgstr "Le coup précédent (←)"
+
+msgid "The move forgotten before the other side's: Enter inserts the pair · Esc"
+msgstr ""
 
 msgid "The move made in advance is taken back"
 msgstr "Le coup joué à l'avance est retiré"
@@ -17320,8 +18538,16 @@ msgstr "Le coup auquel pense le camp au trait, et la réponse qu'il attend, aux 
 msgid "The move tried"
 msgstr "Le coup essayé"
 
+msgid "The move waiting plays now: {} move played"
+msgid_plural "The moves waiting play now: {} moves played"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "The move your databases' games play most here, its value, and the engine's best move played when it is another."
 msgstr "Le coup que les parties de vos bases jouent le plus ici, sa valeur, et le meilleur coup du moteur quand c'est un autre."
+
+msgid "The move, then its time: Bd3 1:12"
+msgstr ""
 
 msgid "The moves"
 msgstr "Les coups"
@@ -17338,6 +18564,9 @@ msgstr "Les coups et leurs variantes, les commentaires avant et après les coups
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "Les coups et leurs variantes, les commentaires avant et après les coups, les symboles, les cases et flèches colorées, les pendules et le temps passé, les évaluations des moteurs, les médailles, les positions critiques, les cadences."
 
+msgid "The moves before it are taken away: the position after it becomes the game's start (SetUp and FEN tags) · Ctrl+Z undoes it"
+msgstr ""
+
 msgid "The moves come from Lichess's stream, opened again after a break."
 msgstr "Les coups viennent du flux de Lichess, rouvert après une coupure."
 
@@ -17353,8 +18582,17 @@ msgstr "Les coups arrivent avec trois coups de retard : la règle de Lichess pou
 msgid "The moves from the usual start by which the games reach the position, another first move included."
 msgstr "Les coups depuis le départ habituel par lesquels les parties atteignent la position, un autre premier coup compris."
 
+msgid "The moves it added stay in the game; a video attached stays too."
+msgstr ""
+
 msgid "The moves missed"
 msgstr "Les coups manqués"
+
+msgid "The moves most likely meant, with how far the sheet then plays · Ctrl+K “Repair the waiting moves”"
+msgstr ""
+
+msgid "The moves most likely meant, with how far the sheet then plays:"
+msgstr ""
 
 msgid "The moves of a PGN file's games, of a database, or of another book of the library added to this one, weighed as Build a Polyglot book weighs them: counted first, then one change."
 msgstr "Les coups des parties d'un fichier PGN, d'une base, ou d'un autre livre de la bibliothèque ajoutés à celui-ci, pesés comme Construire un livre Polyglot les pèse : comptés d'abord, puis une seule modification."
@@ -17398,6 +18636,9 @@ msgstr "Les coups qui comptent"
 msgid "The moves they played with the engine's colour, then the engine."
 msgstr "Les coups qu'il a joués avec la couleur du moteur, puis le moteur."
 
+msgid "The moves waiting after it that then play, one after the other, and where they stop. Ties go to the line that costs less right after it (the material two plies on), then to a letter or a square before the capture sign, a swap or a pair."
+msgstr ""
+
 msgid "The moves weighing less than"
 msgstr "Les coups pesant moins de"
 
@@ -17433,6 +18674,9 @@ msgstr "Les nouvelles positions viennent dans l'ordre du répertoire : {}."
 
 msgid "The new version for the engine, and the one before as an engine of its own: for a match between them."
 msgstr "La nouvelle version pour le moteur, et la précédente comme moteur à part : pour un match entre elles."
+
+msgid "The next difference of two games compared"
+msgstr ""
 
 msgid "The next game (Page Down)"
 msgstr "La partie suivante (Page suiv.)"
@@ -17591,6 +18835,9 @@ msgstr "La paire contre les cavaliers"
 msgid "The pair, a good or a bad bishop: the side chosen above. A bishop is bad when more than half its own pawns stand on its colour, one of them blocked; good with a third at most."
 msgstr "La paire, un bon ou un mauvais fou : le camp choisi plus haut. Un fou est mauvais quand plus de la moitié de ses propres pions sont sur sa couleur, l'un d'eux bloqué ; bon avec un tiers au plus."
 
+msgid "The pairings"
+msgstr ""
+
 msgid "The panels and where they are, under a name of yours."
 msgstr "Les panneaux et leur place, sous le nom de votre choix."
 
@@ -17633,8 +18880,20 @@ msgstr "La permission laisse RookStudio lire vos études et les diffusions ; il 
 msgid "The picture chosen on an engine's card (Engines page) beside its name: in Live, on its cards, and on the big screen. Without them, the names alone; the broadcast web page keeps its logos."
 msgstr "L'image choisie sur la fiche d'un moteur (page Moteurs), à côté de son nom : dans Direct, sur ses cartes, et sur le grand écran. Sans eux, les noms seuls ; la page web de la diffusion garde ses logos."
 
+msgid "The picture could not be copied into {}."
+msgstr ""
+
 msgid "The picture could not be made a texture."
 msgstr "L'image n'a pas pu devenir une texture."
+
+msgid "The picture taken out of the comment; its file stays in the game's media folder"
+msgstr ""
+
+msgid "The pictures of “{}” are in {}, which RookStudio does not decode: it plays H.264, HEVC, VP8, VP9 and AV1. A video converter can make another copy in one of them."
+msgstr ""
+
+msgid "The pictures of “{}” cannot be decoded ({})."
+msgstr ""
 
 msgid "The piece to play is on the square in blue."
 msgstr "La pièce à jouer est sur la case en bleu."
@@ -17692,6 +18951,14 @@ msgstr "Les joueurs des fichiers PGN qui ne sont pas un moteur de la bibliothèq
 
 msgid "The players, events and sites first imported with it are lost too: other games show “?” in their place."
 msgstr "Les joueurs, événements et lieux importés pour la première fois avec lui sont perdus aussi : d'autres parties montrent « ? » à leur place."
+
+msgid "The players, one per line, with their Elo (Tab completes a name from the database's) · {} player"
+msgid_plural "The players, one per line, with their Elo (Tab completes a name from the database's) · {} players"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The players: {}"
+msgstr ""
 
 msgid "The points scored against the players who scored half the points or more."
 msgstr "Les points marqués contre les joueurs qui ont marqué la moitié des points ou plus."
@@ -17819,6 +19086,9 @@ msgstr "La préparation s'est arrêtée à {} sur {} : {} positions gardées jus
 
 msgid "The preparation stopped at {}: {} positions kept so far, {} of them answering already."
 msgstr "La préparation s'est arrêtée à {} : {} positions gardées jusqu'ici, dont {} qui répondent déjà."
+
+msgid "The previous difference of two games compared"
+msgstr ""
 
 msgid "The previous game of the list · Ctrl+←"
 msgstr "La partie précédente de la liste · Ctrl+←"
@@ -17968,11 +19238,23 @@ msgstr "La lecture s'est arrêtée avant la fin du fichier : {}"
 msgid "The recent games could not be kept: {}"
 msgstr "Les parties récentes n'ont pas pu être gardées : {}"
 
+msgid "The recording could not be kept: {}"
+msgstr ""
+
+msgid "The recording stopped and kept with the game; the panel then plays it back"
+msgstr ""
+
+msgid "The recording was kept up to {}"
+msgstr ""
+
 msgid "The reference games"
 msgstr "Les parties de référence"
 
 msgid "The reference games could not be read: {}."
 msgstr "Les parties de référence n'ont pas pu être lues : {}."
+
+msgid "The references"
+msgstr ""
 
 msgid "The registration is deleted at Lichess (one request) and the secret is no longer used. “Offer to Lichess…” makes it again."
 msgstr "L'enregistrement est supprimé chez Lichess (une requête) et le secret n'est plus utilisé. « Proposer à Lichess… » le refait."
@@ -18100,6 +19382,9 @@ msgstr "Le flux de la ronde s'est coupé ({}) : il se rouvre tout seul."
 msgid "The rounds"
 msgstr "Les rondes"
 
+msgid "The rounds after the first: the same day, the next days, or a week apart"
+msgstr ""
+
 msgid "The rounds won, over the board or not: forfeits and byes worth a win count."
 msgstr "Les rondes gagnées, sur l'échiquier ou non : les forfaits et les exemptions qui valent un gain comptent."
 
@@ -18124,6 +19409,9 @@ msgstr "Les sacrifices"
 msgid "The same attack"
 msgstr "La même attaque"
 
+msgid "The same comment in another language, in a tab of its own: one of the program's eight, or any by its code. Nothing is translated. Other programs call these multilingual comments."
+msgstr ""
+
 msgid "The same endgame"
 msgstr "La même finale"
 
@@ -18147,6 +19435,15 @@ msgstr "La même pièce qu'à la ligne {}"
 
 msgid "The same match with a new engine A in place of {}, e.g. its next version."
 msgstr "Le même match avec un nouveau moteur A à la place de {}, par exemple sa version suivante."
+
+msgid "The same moves"
+msgstr ""
+
+msgid "The same moves up to {}, where A ends"
+msgstr ""
+
+msgid "The same moves up to {}, where B ends"
+msgstr ""
 
 msgid "The same opening for every pair of a round"
 msgstr "La même ouverture pour toutes les paires d'une ronde"
@@ -18231,6 +19528,9 @@ msgstr "Le livre d'ouvertures de la configuration et les livres propres des part
 
 msgid "The share of drawn games expected between the two engines, at this time control."
 msgstr "La part de parties nulles attendue entre les deux moteurs, à cette cadence."
+
+msgid "The sheet then plays"
+msgstr ""
 
 msgid "The side"
 msgstr "Le camp"
@@ -18401,6 +19701,9 @@ msgstr "Le résumé attend la fin de votre partie par correspondance."
 msgid "The symbols"
 msgstr "Les symboles"
 
+msgid "The symbols' bar, folded while the video takes the room"
+msgstr ""
+
 msgid "The system could not open:"
 msgstr "Le système n'a pas pu ouvrir :"
 
@@ -18409,6 +19712,12 @@ msgstr "Le système est incertain"
 
 msgid "The system is uncertain while the tournament is played:"
 msgstr "Le système reste incertain tant que le tournoi se joue :"
+
+msgid "The system's default"
+msgstr ""
+
+msgid "The system's sound settings say whether PipeWire or PulseAudio sees it."
+msgstr ""
 
 msgid "The system's trash refused “{}”: {}"
 msgstr "La corbeille du système a refusé « {} » : {}"
@@ -18541,6 +19850,9 @@ msgstr "Les menaces (« avec la menace 13.Dh7# »)"
 msgid "The time"
 msgstr "Le temps"
 
+msgid "The time control is not read: write 90 min + 30 s, or 5400+30."
+msgstr ""
+
 msgid "The time control needs a base time or an increment."
 msgstr "La cadence doit avoir un temps de base ou un incrément."
 
@@ -18670,6 +19982,12 @@ msgstr "L'arbre de « {} » est en cours de construction : le rapport est refait
 msgid "The tree's shape"
 msgstr "La forme de l'arbre"
 
+msgid "The two games side by side, aligned move by move. Other programs call it comparing games."
+msgstr ""
+
+msgid "The two games start from different positions: nothing to compare move by move."
+msgstr ""
+
 msgid "The two players' average rating; games without both ratings count in Every rating only."
 msgstr "L'Elo moyen des deux joueurs ; les parties sans les deux Elo ne comptent que dans Tous les Elo."
 
@@ -18694,8 +20012,41 @@ msgstr "Les variantes écrites dans les parties annotées : une partie trouvée 
 msgid "The version and the system, for a bug report."
 msgstr "La version et le système, pour un rapport de bug."
 
+msgid "The video attached"
+msgstr ""
+
+msgid "The video attached: it plays again once the recording stops"
+msgstr ""
+
+msgid "The video could not be attached: {}."
+msgstr ""
+
+msgid "The video is no longer at {}: it was moved or deleted."
+msgstr ""
+
+msgid "The video “{}” is no longer in the game's media folder ({})."
+msgstr ""
+
+msgid "The video “{}” is not there."
+msgstr ""
+
+msgid "The video's sound cannot be played: the pictures play without it."
+msgstr ""
+
 msgid "The visit is over: {} of {} moments found."
 msgstr "La visite est terminée : {} sur {} moments trouvés."
+
+msgid "The voice and its clock stop, then go on"
+msgstr ""
+
+msgid "The voice could not be written into {}: the disk may be full."
+msgstr ""
+
+msgid "The voice's encoder cannot start ({})."
+msgstr ""
+
+msgid "The voice, the moves, the arrows and the going back and forth, each at its time. Other programs call this a voice-over or an audio commentary."
+msgstr ""
 
 msgid "The whole branch, once"
 msgstr "Toute la branche, une fois"
@@ -18757,6 +20108,9 @@ msgid "The {} chosen"
 msgid_plural "The {} chosen"
 msgstr[0] "{} choisie"
 msgstr[1] "Les {} choisies"
+
+msgid "The {} dictionary"
+msgstr ""
 
 msgid "The {} game of the filter"
 msgid_plural "The {} games of the filter"
@@ -18930,14 +20284,32 @@ msgstr "Ils s'arrêtent et libèrent leur mémoire ; Analyser les relance."
 msgid "They have not played each other."
 msgstr "Ils ne se sont pas rencontrés."
 
+msgid "They part at {}, and do not meet again."
+msgstr ""
+
+msgid "They part at {}, and meet again after {} (A) / {} (B): the same position by another order of moves."
+msgstr ""
+
 msgid "They see different games: {} for {}; {} for {}."
 msgstr "Ils voient des parties différentes : {} pour {} ; {} pour {}."
+
+msgid "They stay in orange, kept with the game (and in its PGN) until they are repaired"
+msgstr ""
 
 msgid "This analysis's own threads, hash and lines: they change neither the engine in the library nor a tournament."
 msgstr "Les threads, le hash et les lignes propres à cette analyse : ils ne changent ni le moteur de la bibliothèque ni un tournoi."
 
 msgid "This book cannot play for an engine: {}"
 msgstr "Ce livre ne peut pas jouer pour un moteur : {}"
+
+msgid "This build of RookStudio cannot encode a voice (its libopus is missing)."
+msgstr ""
+
+msgid "This build of RookStudio cannot record a lesson (built without FCG_VIDEO)."
+msgstr ""
+
+msgid "This build of RookStudio has no video decoder (built without FCG_VIDEO)."
+msgstr ""
 
 msgid "This computer"
 msgstr "Cet ordinateur"
@@ -19030,6 +20402,9 @@ msgstr "Ce programme ne trouve pas son propre fichier pour lancer un tournoi."
 
 msgid "This project has no position to start from: add one in its settings."
 msgstr "Ce projet n'a pas de position de départ : ajoutez-en une dans ses réglages."
+
+msgid "This repair no longer plays here"
+msgstr ""
 
 msgid "This section changed after it was translated; here it is in English."
 msgstr "Cette section a changé depuis sa traduction ; la voici en anglais."
@@ -19157,6 +20532,9 @@ msgstr "Temps / coup"
 msgid "Time control"
 msgstr "Cadence"
 
+msgid "Time left after it: {}"
+msgstr ""
+
 msgid "Time odds: its share of the time control, 100 = the same clock as the others."
 msgstr "Handicap de temps : sa part de la cadence, 100 = la même pendule que les autres."
 
@@ -19166,6 +20544,9 @@ msgstr "Temps par coup"
 msgid "Time played"
 msgstr "Temps de jeu"
 
+msgid "Time put on the move shown · Ctrl+Z undoes it"
+msgstr ""
+
 msgid "Time taken"
 msgstr "Temps"
 
@@ -19174,6 +20555,9 @@ msgstr "Zeitnot"
 
 msgid "Time used"
 msgstr "Temps utilisé"
+
+msgid "TimeControl “{}”"
+msgstr ""
 
 msgid "Timed"
 msgstr "Contre la montre"
@@ -19267,6 +20651,9 @@ msgstr "Au répertoire · {}"
 
 msgid "To the repertoire, as a variation · R"
 msgstr "Au répertoire, en variante · R"
+
+msgid "To type · a click opens it"
+msgstr ""
 
 msgid "To work on"
 msgstr "À travailler"
@@ -19513,17 +20900,51 @@ msgstr "Deux moteurs : la nouvelle version est-elle plus forte ? Statistiques du
 msgid "Two games, not one: never offered as duplicates again."
 msgstr "Deux parties, pas une : plus jamais proposées comme doublons."
 
+msgid "Two moves inserted before {}: one of each side (Rf1 Qh4), Enter · Esc"
+msgstr ""
+
+msgid "Two moves inserted · the rest replayed · Ctrl+Z undoes it"
+msgstr ""
+
+msgid "Two moves inserted · the rest replayed: {} move waits · Ctrl+Z undoes it"
+msgid_plural "Two moves inserted · the rest replayed: {} moves wait · Ctrl+Z undoes it"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Two moves taken out · the rest replayed · Ctrl+Z undoes it"
+msgstr ""
+
+msgid "Two moves taken out · the rest replayed: {} move waits · Ctrl+Z undoes it"
+msgid_plural "Two moves taken out · the rest replayed: {} moves wait · Ctrl+Z undoes it"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Two moves, one of each side: Rf1 Qh4"
+msgstr ""
+
 msgid "Two pawns away"
 msgstr "À deux pions près"
 
+msgid "Two players at least, one per line."
+msgstr ""
+
 msgid "Two teams of engines, one family or version against another: every engine of a team meets every engine of the other, or board by board. The teams are scored as a whole, and each engine too."
 msgstr "Deux équipes de moteurs, une famille ou une version contre une autre : chaque moteur d'une équipe rencontre chaque moteur de l'autre, ou échiquier par échiquier. Les équipes sont classées dans leur ensemble, et chaque moteur aussi."
+
+msgid "Type the move of the sheet that was forgotten: the pair is inserted with it"
+msgstr ""
+
+msgid "Type the next game of {}"
+msgstr ""
 
 msgid "Type the square marked: its letter, then its figure."
 msgstr "Tapez la case marquée : sa lettre, puis son chiffre."
 
 msgid "Type your move (Nf3, Enter) or play it on the board. The engine shows nothing of its search during the game; “Resign…” asks for Enter a second time."
 msgstr "Tapez votre coup (Cf3, Entrée) ou jouez-le sur l'échiquier. Le moteur ne montre rien de sa recherche pendant la partie ; « Abandonner… » demande Entrée une seconde fois."
+
+msgid "Typed · a click opens it"
+msgstr ""
 
 msgid "UCI compliance report"
 msgstr "Rapport de conformité UCI"
@@ -19595,8 +21016,17 @@ msgstr "Annulé : {}."
 msgid "Unequal time is a handicap too. Everything is written in the game: its start, the takebacks, the hints."
 msgstr "Un temps inégal est aussi un handicap. Tout est écrit dans la partie : son départ, les reprises, les indices."
 
+msgid "Unfold all"
+msgstr ""
+
+msgid "Unfold all variations"
+msgstr ""
+
 msgid "Unfold the branch (→)"
 msgstr "Déplier la branche (→)"
+
+msgid "Unfold the variation{}\nOther programs call it expanding it"
+msgstr ""
 
 msgid "Unknown engine: {}"
 msgstr "Moteur inconnu : {}"
@@ -19654,6 +21084,9 @@ msgstr "Décoché, il prend sa part des threads de l'analyse ; coché, les threa
 
 msgid "Unticked, the board goes on to the channel's next featured game when this one ends; the game left stays a Ctrl+Tab away."
 msgstr "Décoché, l'échiquier passe à la partie à la une suivante de la chaîne quand celle-ci se termine ; la partie quittée reste à un Ctrl+Tab."
+
+msgid "Unticked, the games are merged whole. Ticked, each keeps its first ten plies after it leaves the line, “…” before its players."
+msgstr ""
 
 msgid "Unticked: the move played most, a book's main move first, every time. A book or a repertoire offers each of its moves; your databases and a player's games those played at least {} times."
 msgstr "Décoché : le coup le plus joué, le coup principal d'un livre d'abord, à chaque fois. Un livre ou un répertoire propose chacun de ses coups ; vos bases et les parties d'un joueur ceux joués au moins {} fois."
@@ -19760,8 +21193,14 @@ msgstr "Variante ajoutée · Ctrl+Z la retire · Alt+↑ en fait la ligne princi
 msgid "Variation moved up · Ctrl+Z undoes it"
 msgstr "Variante remontée · Ctrl+Z l'annule"
 
+msgid "Variations"
+msgstr ""
+
 msgid "Variations as lines of their own"
 msgstr "Variantes comme lignes à part entière"
+
+msgid "Variations cut to"
+msgstr ""
 
 msgid "Variations follow a click; the arrows and squares show at their move; ← and → on the keyboard."
 msgstr "Les variantes suivent un clic ; les flèches et les cases s'affichent à leur coup ; ← et → au clavier."
@@ -19792,6 +21231,21 @@ msgstr "Problème très long"
 
 msgid "Very sharp"
 msgstr "Très tranchant"
+
+msgid "Video"
+msgstr ""
+
+msgid "Video attached"
+msgstr ""
+
+msgid "Video attached · Ctrl+S saves the game with it"
+msgstr ""
+
+msgid "Videos (MP4, MOV, MKV, WebM, Ogg)"
+msgstr ""
+
+msgid "Videos are attached to games on the Chess space's Board."
+msgstr ""
 
 msgid "View"
 msgstr "Vue"
@@ -19871,6 +21325,17 @@ msgstr "En attente de {}…"
 msgid "Waiting to be read · read it next"
 msgstr "En attente de lecture · le lire ensuite"
 
+msgid "Waiting, as typed: {} and {} move after it. Nothing is lost; Escape leaves them waiting for later."
+msgid_plural "Waiting, as typed: {} and {} moves after it. Nothing is lost; Escape leaves them waiting for later."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Waiting, as typed: {}. Nothing is lost; Escape leaves it waiting for later."
+msgstr ""
+
+msgid "Waits after the moves waiting, as typed · Enter"
+msgstr ""
+
 msgid "Walnut"
 msgstr "Noyer"
 
@@ -19939,6 +21404,9 @@ msgstr "Ce qui part sur lichess.org"
 
 msgid "What happens"
 msgstr "Ce qui se passe"
+
+msgid "What is added, in blue:"
+msgstr ""
 
 msgid "What is asked"
 msgstr "Ce qui est demandé"
@@ -20106,6 +21574,9 @@ msgstr "Ce que la notation montre à côté des coups des moteurs d'un tournoi :
 msgid "What the players do in the next 15 moves"
 msgstr "Ce que font les joueurs dans les 15 coups suivants"
 
+msgid "What the sheet's writing would have misled: a letter, a square, the capture sign, another piece of the same kind, two moves swapped, a pair of moves forgotten."
+msgstr ""
+
 msgid "What the tables say"
 msgstr "Ce que disent les tables"
 
@@ -20123,6 +21594,9 @@ msgstr "Ce qu'il joue"
 
 msgid "What was sent to the engines of its last try and what they answered, their error output included:\n{}"
 msgstr "Ce qui a été envoyé aux moteurs de son dernier essai et ce qu'ils ont répondu, leur sortie d'erreur comprise :\n{}"
+
+msgid "What will be written, in blue:"
+msgstr ""
 
 msgid "What you actually play: at each position, your most played move; another you play in a quarter of your games there is kept as a variation. The opponent's moves met in 5 % of your games or more are followed. Nothing is invented: a gap stays a gap."
 msgstr "Ce que vous jouez vraiment : à chaque position, votre coup le plus joué ; un autre que vous jouez dans un quart de vos parties là est gardé en variante. Les coups de l'adversaire rencontrés dans 5 % de vos parties ou plus sont suivis. Rien n'est inventé : une lacune reste une lacune."
@@ -20201,6 +21675,9 @@ msgstr "Où vont les fichiers Syzygy sur la machine, le SyzygyPath des moteurs l
 msgid "Where the engine runs when it plays from this computer: here, or on a machine of Settings > Machines, reached with SSH."
 msgstr "Où le moteur tourne quand il joue depuis cet ordinateur : ici, ou sur une machine de Réglages > Machines, jointe par SSH."
 
+msgid "Where the first comment says theory ends. N, the novelty, is the first move no earlier game had played, as the review's theory says: other programs call it a novelty, or TN"
+msgstr ""
+
 msgid "Where the game's line leaves “{}” could not be read: {}."
 msgstr "L'endroit où la ligne de la partie quitte « {} » n'a pas pu être lu : {}."
 
@@ -20239,6 +21716,9 @@ msgstr "Quelle pièce est en {} maintenant ?"
 
 msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
 msgstr "Les processeurs que les moteurs peuvent utiliser, comme les fixent taskset -c (Linux) ou start /affinity (Windows). Cœurs P et cœurs E : les cœurs de performance et à haute efficacité énergétique d'Intel et d'Apple. Avec l'affinité CPU, chaque partie reçoit en plus un cœur à elle parmi eux."
+
+msgid "While a lesson is recorded"
+msgstr ""
 
 msgid "While a tournament runs, an SSH tunnel built into RookStudio gives the page a public https address, without opening a port in the router or installing anything. Only the page is reachable that way, read-only."
 msgstr "Pendant un tournoi, un tunnel SSH intégré à RookStudio donne à la page une adresse https publique, sans ouvrir de port sur la box ni rien installer. Seule la page est accessible ainsi, en lecture seule."
@@ -20458,6 +21938,9 @@ msgstr "Pourquoi ce coup"
 msgid "Why {}?"
 msgstr "Pourquoi {} ?"
 
+msgid "Why, and how far the sheet then plays"
+msgstr ""
+
 msgid "Why: {}"
 msgstr "Pourquoi : {}"
 
@@ -20487,6 +21970,9 @@ msgstr "Lumière de fenêtre"
 
 msgid "Windows keeps a program within one group of 64 processors: the engines use those of group {} only."
 msgstr "Windows garde un programme dans un seul groupe de 64 processeurs : les moteurs n'utilisent que ceux du groupe {}."
+
+msgid "Windows may keep it from RookStudio: Settings › Privacy & security › Microphone lets desktop apps use it."
+msgstr ""
 
 msgid "Winner: {}"
 msgstr "Vainqueur : {}"
@@ -20546,6 +22032,12 @@ msgstr "Avec une pièce donnée, les ouvertures rencontrent des positions qu'ell
 
 msgid "With a time: physical cores − 1, divided by the engines' threads; with nodes or a depth, every hardware thread. When Settings › Cores outside tournaments chooses some cores: one per core chosen, or per thread."
 msgstr "Au temps : cœurs physiques − 1, divisés par les threads des moteurs ; aux nœuds ou à la profondeur, tous les threads. Quand Réglages › Cœurs hors tournoi choisit des cœurs : un par cœur choisi, ou par thread."
+
+msgid "With an odd number of players, one rests each round: no game for them."
+msgstr ""
+
+msgid "With an odd number of players, the last one has no game this round."
+msgstr ""
 
 msgid "With compensation"
 msgstr "Avec compensation"
@@ -20710,6 +22202,12 @@ msgstr "Moins bon selon le moteur ({} contre {}) : aucun point."
 msgid "Worse is"
 msgstr "Moins bon était"
 
+msgid "Write"
+msgstr ""
+
+msgid "Write N"
+msgstr ""
+
 msgid "Write error in {}"
 msgstr "Erreur d'écriture dans {}"
 
@@ -20721,6 +22219,9 @@ msgstr "Écrivez ou annulez d'abord les modifications."
 
 msgid "Write the book · Ctrl+S"
 msgstr "Écrire le livre · Ctrl+S"
+
+msgid "Write the first comment"
+msgstr ""
 
 msgid "Write the live files"
 msgstr "Écrire les fichiers en direct"
@@ -20736,6 +22237,26 @@ msgstr "Réécrire l'histoire de la partie"
 
 msgid "Write them into the game"
 msgstr "Les écrire dans la partie"
+
+msgid "Write {} comment"
+msgid_plural "Write {} comments"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Write {} comment and N"
+msgid_plural "Write {} comments and N"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Write {} reference"
+msgid_plural "Write {} references"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Write {} reference and N"
+msgid_plural "Write {} references and N"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Writing in the database…"
 msgstr "Écriture dans la base…"
@@ -20810,6 +22331,9 @@ msgstr[1] "Écrit {} : les {} ont {} pions d'avance à la fin. Une perte au temp
 
 msgid "Written “{}” in this game."
 msgstr "Écrit « {} » dans cette partie."
+
+msgid "Written: {} · Ctrl+Z takes it all back"
+msgstr ""
 
 msgid "Wrong PVs"
 msgstr "PV fausses"
@@ -21477,6 +23001,9 @@ msgstr "un bot depuis {}"
 msgid "a click filters the list"
 msgstr "un clic filtre la liste"
 
+msgid "a click goes there"
+msgstr ""
+
 msgid "a click on a heading sorts"
 msgstr "un clic sur un en-tête trie"
 
@@ -21581,6 +23108,9 @@ msgstr "un nouveau fichier"
 msgid "a night, the branch"
 msgstr "une nuit, la branche"
 
+msgid "a pair forgotten before it"
+msgstr ""
+
 msgid "a pattern"
 msgstr "un motif"
 
@@ -21596,6 +23126,9 @@ msgstr "un pion est sur la première ou la dernière rangée"
 msgid "a pawn structure"
 msgstr "une structure de pions"
 
+msgid "a pawn's move, the letter {} read in it"
+msgstr ""
+
 msgid "a player's games"
 msgstr "les parties d'un joueur"
 
@@ -21610,6 +23143,9 @@ msgstr "un programme d'un format que RookStudio ne connaît pas"
 
 msgid "a queen endgame"
 msgstr "une finale de dames"
+
+msgid "a recent game, the one chosen in the list, or a copied one · ↑ ↓ Enter · Escape"
+msgstr ""
 
 msgid "a result is 1-0, 0-1 or 1/2-1/2"
 msgstr "un résultat est 1-0, 0-1 ou 1/2-1/2"
@@ -21745,8 +23281,22 @@ msgstr "contre {}"
 msgid "all"
 msgstr "tout"
 
+msgid "all languages"
+msgstr ""
+
 msgid "all of them"
 msgstr "toutes"
+
+msgid "all on one day"
+msgstr ""
+
+msgid "all {}, to {}"
+msgid_plural "all {}, to {}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "already played: both dropped"
+msgstr ""
 
 msgid "already there"
 msgstr "déjà là"
@@ -21862,6 +23412,12 @@ msgstr "n'importe où"
 msgid "as at first"
 msgstr "comme à l'origine"
 
+msgid "as listed"
+msgstr ""
+
+msgid "as listed: 1–2, 3–4…"
+msgstr ""
+
 msgid "as the game"
 msgstr "comme la partie"
 
@@ -21961,6 +23517,9 @@ msgstr "meilleur"
 
 msgid "best {}"
 msgstr "meilleur {}"
+
+msgid "bishop"
+msgstr ""
 
 msgid "bishop (English)"
 msgstr "fou (en anglais)"
@@ -22063,6 +23622,12 @@ msgstr "modifiée {}"
 
 msgid "changed, not saved yet"
 msgstr "modifiée, pas encore enregistrée"
+
+msgid "chapter {}"
+msgstr ""
+
+msgid "chapter {} · {}"
+msgstr ""
 
 msgid "check"
 msgstr "échec"
@@ -22303,6 +23868,14 @@ msgstr "le classement de chaque joueur à la date de la partie, d'après la list
 
 msgid "each step at the next ply"
 msgstr "chaque étape au demi-coup suivant"
+
+msgid "each variation cut {} plies after the departure ({} move added)"
+msgid_plural "each variation cut {} plies after the departure ({} moves added)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "earlier games"
+msgstr ""
 
 msgid "easy to play"
 msgstr "facile à jouer"
@@ -22601,6 +24174,12 @@ msgstr "dans l'ordre"
 msgid "in place of the moves · Esc: back to them"
 msgstr "à la place des coups · Échap : y revenir"
 
+msgid "in place of the moves · nothing changes before Enter · Escape goes back"
+msgstr ""
+
+msgid "in place of the moves · nothing is written before Enter · Escape goes back"
+msgstr ""
+
 msgid "in progress"
 msgstr "en cours"
 
@@ -22646,6 +24225,9 @@ msgstr "installé {}"
 
 msgid "insufficient material"
 msgstr "matériel insuffisant"
+
+msgid "into “{}” · nothing is written before Create · Escape goes back"
+msgstr ""
 
 msgid "is en prise"
 msgstr "est en prise"
@@ -22694,6 +24276,9 @@ msgstr "pion dame isolé (des Blancs)"
 
 msgid "issue {} expected on {}"
 msgstr "numéro {} attendu le {}"
+
+msgid "it cannot be read"
+msgstr ""
 
 msgid "it cannot be read."
 msgstr "elle ne peut pas être lue."
@@ -22874,8 +24459,14 @@ msgstr "à l'instant"
 msgid "key"
 msgstr "clé"
 
+msgid "king"
+msgstr ""
+
 msgid "king (English)"
 msgstr "roi (en anglais)"
+
+msgid "knight"
+msgstr ""
 
 msgid "knight (English)"
 msgstr "cavalier (en anglais)"
@@ -22958,6 +24549,9 @@ msgstr "pertes"
 msgid "lost"
 msgstr "perdue"
 
+msgid "macOS asks once: System Settings › Privacy & Security › Microphone lets RookStudio use it."
+msgstr ""
+
 msgid "main"
 msgstr "principal"
 
@@ -23010,6 +24604,9 @@ msgstr "mats en 1 à 5 coups, par motif"
 msgid "mean Elo {}"
 msgstr "Elo moyen {}"
 
+msgid "microphone: {}"
+msgstr ""
+
 msgid "millions of games, over-the-board and online, CC BY-NC 4.0"
 msgstr "des millions de parties, sur échiquier et en ligne, CC BY-NC 4.0"
 
@@ -23040,6 +24637,9 @@ msgstr "manqués, de retour demain"
 
 msgid "missed, to review tomorrow"
 msgstr "manqués, à revoir demain"
+
+msgid "missing · Find it…"
+msgstr ""
 
 msgid "mistake of your games"
 msgid_plural "mistakes of your games"
@@ -23218,6 +24818,9 @@ msgstr "aucune : la clé est unique."
 msgid "normalized: bounds in nElo (fishtest, OpenBench). logistic: classic Elo. bayesian: BayesElo, without pentanomial."
 msgstr "normalized : bornes en nElo (fishtest, OpenBench). logistic : Elo classique. bayesian : BayesElo, sans pentanomial."
 
+msgid "not a JPEG or PNG picture"
+msgstr ""
+
 msgid "not a bot yet ✓"
 msgstr "pas encore un bot ✓"
 
@@ -23263,6 +24866,9 @@ msgstr "pas encore sur ce disque"
 msgid "not read yet"
 msgstr "pas encore lue"
 
+msgid "not read: 90 min + 30 s, 90+30 or 5400+30"
+msgstr ""
+
 msgid "not tested"
 msgstr "pas testée"
 
@@ -23295,6 +24901,15 @@ msgstr "rien"
 
 msgid "nothing changes before Clean · Escape goes back"
 msgstr "rien ne change avant Nettoyer · Échap revient en arrière"
+
+msgid "nothing changes before Enter · Escape goes back"
+msgstr ""
+
+msgid "nothing to add"
+msgstr ""
+
+msgid "nothing to cut"
+msgstr ""
 
 msgid "nothing to review"
 msgstr "rien à réviser"
@@ -23515,6 +25130,9 @@ msgstr[1] "en pause, {} parties jouées"
 msgid "paused: a tournament takes the threads"
 msgstr "en pause : un tournoi prend les threads"
 
+msgid "pawn"
+msgstr ""
+
 msgid "pawn chains"
 msgstr "chaînes de pions"
 
@@ -23597,6 +25215,9 @@ msgstr "demi-coups au moins"
 msgid "plies at most"
 msgstr "demi-coups au plus"
 
+msgid "plies:"
+msgstr ""
+
 msgid "points at least"
 msgstr "points au moins"
 
@@ -23634,6 +25255,12 @@ msgstr "processeurs {}"
 
 msgid "promotes"
 msgstr "promotion"
+
+msgid "proposed by Elo"
+msgstr ""
+
+msgid "proposed by score"
+msgstr ""
 
 msgid "proposed from its themes"
 msgstr "proposé d'après ses thèmes"
@@ -23688,6 +25315,9 @@ msgstr[1] "problèmes aujourd'hui"
 
 msgid "puzzle {}"
 msgstr "problème {}"
+
+msgid "queen"
+msgstr ""
 
 msgid "queen (English)"
 msgstr "dame (en anglais)"
@@ -23829,6 +25459,9 @@ msgstr "justes · record {}"
 msgid "rising"
 msgstr "en hausse"
 
+msgid "rook"
+msgstr ""
+
 msgid "rook (English)"
 msgstr "tour (en anglais)"
 
@@ -23837,6 +25470,9 @@ msgstr "tours {}"
 
 msgid "round"
 msgstr "ronde"
+
+msgid "round 1 now; the next ones added when they are known (Ctrl+K “Add a round…”)"
+msgstr ""
 
 msgid "round robin"
 msgstr "toutes rondes"
@@ -23939,6 +25575,9 @@ msgstr "sautée"
 msgid "skipped ({}, {})"
 msgstr "passé ({}, {})"
 
+msgid "so far: {}"
+msgstr ""
+
 msgid "solid"
 msgstr "solide"
 
@@ -24006,6 +25645,9 @@ msgstr "pièces fortes"
 
 msgid "structure {}"
 msgstr "structure {}"
+
+msgid "swapped with the next move"
+msgstr ""
 
 msgid "symbol"
 msgid_plural "symbols"
@@ -24102,6 +25744,12 @@ msgstr "le pion {} noir en {}"
 msgid "the book “{}”"
 msgstr "le livre « {} »"
 
+msgid "the capture sign forgotten"
+msgstr ""
+
+msgid "the capture sign, nothing taken"
+msgstr ""
+
 msgid "the challenges you choose, while RookStudio is open"
 msgstr "les défis que vous choisissez, pendant que RookStudio est ouvert"
 
@@ -24191,6 +25839,9 @@ msgstr "le fichier réécrit aussitôt, ses autres parties telles quelles"
 msgid "the file's games kept, this one after them"
 msgstr "les parties du fichier gardées, celle-ci après elles"
 
+msgid "the first comment"
+msgstr ""
+
 msgid "the first move played in fewer than {} games of {}"
 msgstr "le premier coup joué dans moins de {} parties de {}"
 
@@ -24199,6 +25850,9 @@ msgstr "les dix premiers"
 
 msgid "the folder holds no database"
 msgstr "le dossier ne contient aucune base"
+
+msgid "the game"
+msgstr ""
 
 msgid "the game already has this result"
 msgstr "la partie a déjà ce résultat"
@@ -24277,6 +25931,12 @@ msgstr "le dernier : {} %"
 
 msgid "the last: {} points of {}"
 msgstr "la dernière : {} points sur {}"
+
+msgid "the letter {} forgotten"
+msgstr ""
+
+msgid "the letter {} read {}"
+msgstr ""
 
 msgid "the link was refused on Lichess"
 msgstr "l'association a été refusée sur Lichess"
@@ -24410,6 +26070,9 @@ msgstr "la position, dans l'adresse ; rien d'autre."
 msgid "the program was built without the assistant"
 msgstr "le programme a été compilé sans l'assistant"
 
+msgid "the promotion, to a queen"
+msgstr ""
+
 msgid "the queen"
 msgstr "la dame"
 
@@ -24418,6 +26081,14 @@ msgstr "la file d'attente"
 
 msgid "the quick test of {}"
 msgstr "le test rapide de {}"
+
+msgid "the rest replayed"
+msgstr ""
+
+msgid "the rest replayed: {} move waits"
+msgid_plural "the rest replayed: {} moves wait"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "the resume of the interrupted tournament"
 msgstr "la reprise du tournoi interrompu"
@@ -24476,6 +26147,9 @@ msgstr "les signatures présentes"
 msgid "the square {}"
 msgstr "la case {}"
 
+msgid "the square {} read {}"
+msgstr ""
+
 msgid "the squares {}"
 msgstr "les cases {}"
 
@@ -24503,6 +26177,9 @@ msgstr "le flux s'est interrompu ({}) : il se rouvre tout seul"
 msgid "the strongest engines, from their authors' GitHub releases"
 msgstr "les moteurs les plus forts, depuis les versions publiées par leurs auteurs sur GitHub"
 
+msgid "the strongest game that had followed the line so far, named where it stops following, up to the novelty"
+msgstr ""
+
 msgid "the structures, the plans, the character and the key games"
 msgstr "les structures, les plans, le caractère et les parties clés"
 
@@ -24511,6 +26188,9 @@ msgstr "le résumé"
 
 msgid "the symbol"
 msgstr "le symbole"
+
+msgid "the system's default"
+msgstr ""
 
 msgid "the tables of {} pieces"
 msgstr "les tables à {} pièces"
@@ -24535,6 +26215,12 @@ msgstr "le tournoi « {} » occupe le processeur"
 
 msgid "the tournaments' tables"
 msgstr "les tables des tournois"
+
+msgid "the variation of {}"
+msgstr ""
+
+msgid "the variation {}"
+msgstr ""
 
 msgid "the week's games, every Monday"
 msgstr "les parties de la semaine, chaque lundi"
@@ -24572,6 +26258,9 @@ msgstr "toute la branche, une fois"
 msgid "the whole tournament"
 msgstr "tout le tournoi"
 
+msgid "the {} from {}"
+msgstr ""
+
 msgid "the {} game of the filter"
 msgid_plural "the {} games of the filter"
 msgstr[0] "la {} partie du filtre"
@@ -24605,6 +26294,12 @@ msgstr "puis"
 
 msgid "then as after {}"
 msgstr "puis comme après {}"
+
+msgid "then every day"
+msgstr ""
+
+msgid "then every week"
+msgstr ""
 
 msgid "then… (a line)"
 msgstr "puis… (une ligne)"
@@ -24691,6 +26386,9 @@ msgstr "cochées dans l'ordre de la barre · une page peut être dans plusieurs 
 
 msgid "time per move · White up, Black down"
 msgstr "temps par coup · Blancs en haut, Noirs en bas"
+
+msgid "time spent on it: {}"
+msgstr ""
 
 msgid "to"
 msgstr "à"
@@ -24889,6 +26587,9 @@ msgstr "pondéré par le score"
 
 msgid "what Ctrl+S does"
 msgstr "ce que fait Ctrl+S"
+
+msgid "where earlier games played another move more often than the game's: the strongest game of another move, its next moves, players, year and result; at the novelty, the last game known there"
+msgstr ""
 
 msgid "where you kept the last one"
 msgstr "là où vous avez gardé la dernière"
@@ -25123,6 +26824,9 @@ msgstr "{} % · {} % · {} %"
 msgid "{} % · {} done"
 msgstr "{} % · {} faits"
 
+msgid "{} (A) / {} (B)"
+msgstr ""
+
 msgid "{} (Lichess)"
 msgstr "{} (Lichess)"
 
@@ -25131,6 +26835,9 @@ msgstr "{} (analyse)"
 
 msgid "{} (from Lichess's TRF file)"
 msgstr "{} (d'après le fichier TRF de Lichess)"
+
+msgid "{} (not connected)"
+msgstr ""
 
 msgid "{} (preparing the book: {} %)"
 msgstr "{} (préparation du livre : {} %)"
@@ -25252,6 +26959,9 @@ msgstr "{} sont d'accord sur {}"
 msgid "{} allowed by the memory"
 msgstr "{} permises par la mémoire"
 
+msgid "{} and Lichess Masters"
+msgstr ""
+
 msgid "{} and {}"
 msgstr "{} et {}"
 
@@ -25308,6 +27018,16 @@ msgid_plural "{} blitz games"
 msgstr[0] "{} partie de blitz"
 msgstr[1] "{} parties de blitz"
 
+msgid "{} board change"
+msgid_plural "{} board changes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} board change, no chapter"
+msgid_plural "{} board changes, no chapter"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} boards × 2 games × {} cycles"
 msgstr "{} échiquiers × 2 parties × {} cycles"
 
@@ -25335,6 +27055,45 @@ msgstr "{} ne peut pas être fusionné : {}"
 
 msgid "{} cannot be named in a Windows command: leave out quotes and %."
 msgstr "{} ne peut pas figurer dans une commande Windows : évitez les guillemets et %."
+
+msgid "{} cannot be played after it"
+msgstr ""
+
+msgid "{} cannot be played there"
+msgstr ""
+
+msgid "{} cannot be played: castling is not possible here."
+msgstr ""
+
+msgid "{} cannot be played: it is no move as written."
+msgstr ""
+
+msgid "{} cannot be played: it takes on {}, and no capture sign is written."
+msgstr ""
+
+msgid "{} cannot be played: no {} goes to {}."
+msgstr ""
+
+msgid "{} cannot be played: the pawn reaches the last rank without saying what it becomes."
+msgstr ""
+
+msgid "{} cannot be played: the pieces on {} both go to {}; the move must say which."
+msgstr ""
+
+msgid "{} cannot be played: the {} on {} is pinned to its king."
+msgstr ""
+
+msgid "{} cannot be played: there is nothing to take on {}."
+msgstr ""
+
+msgid "{} cannot be played: {} has no {}."
+msgstr ""
+
+msgid "{} cannot be played: {} holds a piece of its own side."
+msgstr ""
+
+msgid "{} cannot be played: {} is in check and must answer it."
+msgstr ""
 
 msgid "{} cannot be reached from here"
 msgstr "{} est injoignable d'ici"
@@ -25673,6 +27432,12 @@ msgid_plural "{} draws let slip ({})"
 msgstr[0] "{} nulle gâchée ({})"
 msgstr[1] "{} nulles gâchées ({})"
 
+msgid "{} dropped, played already: {} · Ctrl+Z takes it back"
+msgstr ""
+
+msgid "{} dropped, played already: {} · {} · Ctrl+Z takes it back"
+msgstr ""
+
 msgid "{} earlier match imported."
 msgid_plural "{} earlier matches imported."
 msgstr[0] "{} match d'une version précédente importé."
@@ -25776,6 +27541,16 @@ msgid_plural "{} files were there already, the same: left as they were."
 msgstr[0] "{} fichier était déjà là, identique : laissé tel quel."
 msgstr[1] "{} fichiers étaient déjà là, identiques : laissés tels quels."
 
+msgid "{} first among the {} move that fits before it, by the games of your databases."
+msgid_plural "{} first among the {} moves that fit before it, by the games of your databases."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} first among the {} move that fits before it, in alphabetical order (no analysis engine to order them)."
+msgid_plural "{} first among the {} moves that fit before it, in alphabetical order (no analysis engine to order them)."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} fix of what the games say"
 msgid_plural "{} fixes of what the games say"
 msgstr[0] "{} correction de ce que disent les parties"
@@ -25789,6 +27564,20 @@ msgstr "{} dossiers lus, en arrière-plan · ses sous-dossiers compris"
 
 msgid "{} follows the board again"
 msgstr "{} suit de nouveau l'échiquier"
+
+msgid "{} follows {} to its end and goes on: its {} move is added after it."
+msgid_plural "{} follows {} to its end and goes on: its {} moves are added after it."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} follows {} to its end: it adds nothing."
+msgstr ""
+
+msgid "{} follows {} up to {} and stops there: it adds nothing."
+msgstr ""
+
+msgid "{} follows {} up to {}, then leaves it: it is added there as a sub-variation, its players at its end."
+msgstr ""
 
 msgid "{} for White"
 msgstr "{} pour les Blancs"
@@ -26055,6 +27844,16 @@ msgid_plural "{} games of your databases"
 msgstr[0] "{} partie de vos bases"
 msgstr[1] "{} parties de vos bases"
 
+msgid "{} game of {} merged"
+msgid_plural "{} games of {} merged"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} game of “{}” made"
+msgid_plural "{} games of “{}” made"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} game on Lichess"
 msgid_plural "{} games on Lichess"
 msgstr[0] "{} partie sur Lichess"
@@ -26179,6 +27978,11 @@ msgid "{} game: hints, not trends"
 msgid_plural "{} games: hints, not trends"
 msgstr[0] "{} partie : des indices, pas des tendances"
 msgstr[1] "{} parties : des indices, pas des tendances"
+
+msgid "{} game: {}"
+msgid_plural "{} games: {}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} game: {} won, {} drawn, {} lost."
 msgid_plural "{} games: {} won, {} drawn, {} lost."
@@ -26344,6 +28148,12 @@ msgstr "{} est un programme 32 bits : {} ne le fait tourner qu'avec les biblioth
 msgid "{} is a Windows program; {} runs {}: choose the {} build of {}."
 msgstr "{} est un programme Windows ; {} tourne sous {} : choisissez la compilation {} de {}."
 
+msgid "{} is a copy of the game, annotated by {}: {} joined, the second of two different comments after “{}:”."
+msgstr ""
+
+msgid "{} is a copy of the game: it has no note the game lacks."
+msgstr ""
+
 msgid "{} is a folder: give the engine's program in it."
 msgstr "{} est un dossier : indiquez le programme du moteur dedans."
 
@@ -26482,6 +28292,9 @@ msgstr "{} n'est pas là : choisissez à nouveau le RookStudio pour {} {}."
 msgid "{} is open in another program: it is only shown here, as it was when opened."
 msgstr "{} est ouvert dans un autre programme : il est seulement affiché ici, tel qu'il était à l'ouverture."
 
+msgid "{} is ordering the {} moves that fit before it…"
+msgstr ""
+
 msgid "{} is outside the folder of {} there: not copied."
 msgstr "{} est en dehors du dossier de {} là-bas : pas copié."
 
@@ -26493,6 +28306,9 @@ msgstr "{} se joue dans une autre fenêtre : il ne reprend pas ici."
 
 msgid "{} is set to {}, its old default, as it played before."
 msgstr "{} prend la valeur {}, son ancien défaut, comme il jouait avant."
+
+msgid "{} is the only move after which {} plays as far."
+msgstr ""
 
 msgid "{} is the tournament's own PGN file: choose another one."
 msgstr "{} est le fichier PGN du tournoi lui-même : choisissez-en un autre."
@@ -26529,6 +28345,9 @@ msgid_plural "{} keys: the problem is cooked"
 msgstr[0] "{} clé : le problème est démoli"
 msgstr[1] "{} clés : le problème est démoli"
 
+msgid "{} leaves the game at {}: a new variation there, its players at its end."
+msgstr ""
+
 msgid "{} leaves the library, and the version's folder is deleted once no tournament that is not over plays it ({}). A second click does it."
 msgstr "{} quitte la bibliothèque, et le dossier de la version est supprimé dès qu'aucun tournoi non terminé ne la joue ({}). Un second clic le fait."
 
@@ -26559,6 +28378,11 @@ msgid "{} line"
 msgid_plural "{} lines"
 msgstr[0] "{} ligne"
 msgstr[1] "{} lignes"
+
+msgid "{} line cut"
+msgid_plural "{} lines cut"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} line ends on a move of fewer games"
 msgid_plural "{} lines end on a move of fewer games"
@@ -26598,6 +28422,9 @@ msgid "{} lost position held"
 msgid_plural "{} lost positions held"
 msgstr[0] "{} position perdue sauvée"
 msgstr[1] "{} positions perdues sauvées"
+
+msgid "{} marked at {}"
+msgstr ""
 
 msgid "{} marked green"
 msgid_plural "{} marked green"
@@ -26670,6 +28497,11 @@ msgid_plural "{} moves"
 msgstr[0] "{} coup"
 msgstr[1] "{} coups"
 
+msgid "{} move added"
+msgid_plural "{} moves added"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} move added to the repertoire"
 msgid_plural "{} moves added to the repertoire"
 msgstr[0] "{} coup ajouté au répertoire"
@@ -26694,6 +28526,16 @@ msgid "{} move in the book"
 msgid_plural "{} moves in the book"
 msgstr[0] "{} coup dans le livre"
 msgstr[1] "{} coups dans le livre"
+
+msgid "{} move inserted"
+msgid_plural "{} moves inserted"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} move later"
+msgid_plural "{} moves later"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} move leads past the depth the book was made to."
 msgid_plural "{} moves lead past the depth the book was made to."
@@ -26735,6 +28577,21 @@ msgid_plural "{} moves of {} hold"
 msgstr[0] "{} coup sur {} tient"
 msgstr[1] "{} coups sur {} tiennent"
 
+msgid "{} move played"
+msgid_plural "{} moves played"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} move played · nothing waits now"
+msgid_plural "{} moves played · nothing waits now"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} move removed"
+msgid_plural "{} moves removed"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} move to a capture or a pawn move"
 msgid_plural "{} moves to a capture or a pawn move"
 msgstr[0] "{} coup jusqu'à une prise ou un coup de pion"
@@ -26749,6 +28606,11 @@ msgid "{} move, none settled"
 msgid_plural "{} moves, none settled"
 msgstr[0] "{} coup, aucun tranché"
 msgstr[1] "{} coups, aucun tranché"
+
+msgid "{} move, stops at {}"
+msgid_plural "{} moves, stops at {}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} moves in {}, repeated"
 msgstr "{} coups en {}, répétée"
@@ -26809,6 +28671,11 @@ msgid_plural "{} new positions, the most met in your databases first"
 msgstr[0] "{} nouvelle position"
 msgstr[1] "{} nouvelles positions, les plus rencontrées dans vos bases d'abord"
 
+msgid "{} new variation"
+msgid_plural "{} new variations"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} new version"
 msgid_plural "{} new versions"
 msgstr[0] "{} nouvelle version"
@@ -26843,11 +28710,21 @@ msgid_plural "{} notes"
 msgstr[0] "{} note"
 msgstr[1] "{} notes"
 
+msgid "{} note joined"
+msgid_plural "{} notes joined"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} of memory free of {}"
 msgstr "{} de mémoire libre sur {}"
 
 msgid "{} of the games, {}"
 msgstr "{} des parties, {}"
+
+msgid "{} of them the game has already: left as they are."
+msgid_plural "{} of them the game has already: left as they are."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} of your latest games has no review."
 msgid_plural "{} of your latest games have no review."
@@ -26891,6 +28768,9 @@ msgstr "{} sur {} positions"
 
 msgid "{} of {} positions · {}"
 msgstr "{} sur {} positions · {}"
+
+msgid "{} of {} typed"
+msgstr ""
 
 msgid "{} of {} · {} files of {}"
 msgstr "{} sur {} · {} fichiers sur {}"
@@ -26968,6 +28848,11 @@ msgid "{} other line: {}"
 msgid_plural "{} other lines: {}"
 msgstr[0] "{} autre ligne : {}"
 msgstr[1] "{} autres lignes : {}"
+
+msgid "{} other move lets the sheet play less far"
+msgid_plural "{} other moves let the sheet play less far"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} page"
 msgid_plural "{} pages"
@@ -27099,6 +28984,9 @@ msgid "{} plays now"
 msgid_plural "{} play now"
 msgstr[0] "{} joue en ce moment"
 msgstr[1] "{} jouent en ce moment"
+
+msgid "{} plays now: Enter replays the moves waiting."
+msgstr ""
 
 msgid "{} plays on {} (Check measures the round trip)"
 msgstr "{} joue sur {} (Vérifier mesure l'aller-retour)"
@@ -27235,6 +29123,11 @@ msgid_plural "{} positions to review"
 msgstr[0] "{} position à réviser"
 msgstr[1] "{} positions à réviser"
 
+msgid "{} position too common for a reference, early in the opening."
+msgid_plural "{} positions too common for a reference, early in the opening."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} position where it is your move"
 msgid_plural "{} positions where it is your move"
 msgstr[0] "{} position où c'est à vous de jouer"
@@ -27254,6 +29147,9 @@ msgstr "{} positions trouvées parmi les {} des évaluations de Lichess."
 msgid "{} positions in the book · {} here"
 msgstr "{} positions dans le livre · {} ici"
 
+msgid "{} positions of the line read"
+msgstr ""
+
 msgid "{} positions read · {} kept"
 msgstr "{} positions lues · {} gardées"
 
@@ -27265,6 +29161,11 @@ msgstr "{} positions · {} ouvertures · évaluation moyenne {:+.2f}"
 
 msgid "{} positions · {} openings · from {} to {}"
 msgstr "{} positions · {} ouvertures · de {} à {}"
+
+msgid "{} puts {} first among the {} move that fits before it."
+msgid_plural "{} puts {} first among the {} moves that fit before it."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} puzzle in {}"
 msgid_plural "{} puzzles in {}"
@@ -27344,6 +29245,11 @@ msgid "{} red"
 msgid_plural "{} red"
 msgstr[0] "{} en rouge"
 msgstr[1] "{} en rouge"
+
+msgid "{} reference"
+msgid_plural "{} references"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} reference Elo set from the rating list."
 msgid_plural "{} reference Elo set from the rating list."
@@ -27526,6 +29432,9 @@ msgstr[1] "{} cases en 30 s"
 msgid "{} started again: its games are played again."
 msgstr "{} a redémarré : ses parties sont de nouveau jouées."
 
+msgid "{} starts from another position: it is not merged."
+msgstr ""
+
 msgid "{} stays as an engine of its own in the library, for a match against the new version: never deleted."
 msgstr "{} reste un moteur à part entière dans la bibliothèque, pour un match contre la nouvelle version : jamais supprimé."
 
@@ -27555,6 +29464,11 @@ msgid_plural "{} studies updated"
 msgstr[0] "{} étude mise à jour"
 msgstr[1] "{} études mises à jour"
 
+msgid "{} sub-variation"
+msgid_plural "{} sub-variations"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} symbol"
 msgid_plural "{} symbols"
 msgstr[0] "{} symbole"
@@ -27567,6 +29481,12 @@ msgstr[1] "{} reprises"
 
 msgid "{} taken out of “{}”"
 msgstr "{} retiré de « {} »"
+
+msgid "{} taken: {} · Ctrl+Z takes it back"
+msgstr ""
+
+msgid "{} taken: {} · {} · Ctrl+Z takes it back"
+msgstr ""
 
 msgid "{} takes these settings, for every tournament and template that uses it."
 msgstr "{} prend ces réglages, pour chaque tournoi et modèle qui l'utilise."
@@ -27588,6 +29508,9 @@ msgid "{} that two library engines may be"
 msgid_plural "{} that two library engines may be"
 msgstr[0] "{} ambigu"
 msgstr[1] "{} ambigus"
+
+msgid "{} the next difference, {} the one before: where the games part, where one goes on alone, a move where one has notes the other lacks."
+msgstr ""
 
 msgid "{} then {}"
 msgstr "{} puis {}"
@@ -27684,6 +29607,16 @@ msgid_plural "{} variation colours"
 msgstr[0] "{} couleur de variante"
 msgstr[1] "{} couleurs de variantes"
 
+msgid "{} variation inside"
+msgid_plural "{} variations inside"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{} variation of its own is added at its branch point."
+msgid_plural "{} variations of its own are added at their branch points."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} variation of the book is not played (in {} of its games): only the main line of each game is."
 msgid_plural "{} variations of the book are not played (in {} of its games): only the main line of each game is."
 msgstr[0] "{} variante du livre n'est pas jouée (parties concernées : {}) : seule la ligne principale de chaque partie l'est."
@@ -27700,8 +29633,18 @@ msgstr[1] "{} parties annulées, écartées"
 msgid "{} vs {}"
 msgstr "{} vs {}"
 
+msgid "{} waits"
+msgid_plural "{} wait"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{} waits for your turn · Esc takes it back"
 msgstr "{} attend votre tour · Échap le retire"
+
+msgid "{} waits, with {} move after it"
+msgid_plural "{} waits, with {} moves after it"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{} was copied to {}, but it does not run there: {}"
 msgstr "{} a été copié sur {}, mais il ne tourne pas là-bas : {}"
@@ -27842,6 +29785,9 @@ msgstr "{} {}\n{}\nUn double clic ou Entrée : sur l'Échiquier"
 msgid "{} · Black to play"
 msgstr "{} · trait aux Noirs"
 
+msgid "{} · Ctrl+Enter"
+msgstr ""
+
 msgid "{} · Ctrl+{}"
 msgstr "{} · Ctrl+{}"
 
@@ -27859,6 +29805,9 @@ msgstr "{} · trait aux Blancs"
 
 msgid "{} · White {} %"
 msgstr "{} · Blancs {} %"
+
+msgid "{} · a click or Escape: back to the moves"
+msgstr ""
 
 msgid "{} · active · {}"
 msgstr "{} · actif · {}"
@@ -27908,6 +29857,9 @@ msgstr "{} · ses chiffres"
 msgid "{} · live"
 msgstr "{} · en direct"
 
+msgid "{} · marked at {}"
+msgstr ""
+
 msgid "{} · missed"
 msgstr "{} · manqué"
 
@@ -27940,6 +29892,12 @@ msgstr "{} · juste en {:.1f} s"
 
 msgid "{} · round {} of {}"
 msgstr "{} · ronde {} sur {}"
+
+msgid "{} · round {}, board {}"
+msgstr ""
+
+msgid "{} · round {}, board {} · {} – {}"
+msgstr ""
 
 msgid "{} · skipped"
 msgstr "{} · passé"
@@ -28204,6 +30162,9 @@ msgstr "{}, de son côté, avec les Blancs"
 msgid "{}, then {}"
 msgstr "{}, puis {}"
 
+msgid "{}, then {}."
+msgstr ""
+
 msgid "{}, twice"
 msgstr "{}, deux fois"
 
@@ -28241,6 +30202,9 @@ msgstr "{}. Score {} %."
 
 msgid "{}:"
 msgstr "{} :"
+
+msgid "{}: Ctrl+Z takes them back while none has moves. Ctrl+K “Type the next game of {}” opens the first on the Board."
+msgstr ""
 
 msgid "{}: Lichess's Board API does not play it in a tournament"
 msgstr "{} : la Board API de Lichess ne le joue pas en tournoi"
@@ -28322,6 +30286,9 @@ msgstr "{} : ses chiffres"
 msgid "{}: its lines, threads and hash; make it first, remove it"
 msgstr "{} : ses lignes, ses threads et son hash ; en faire le premier, le retirer"
 
+msgid "{}: its time after it (1:12, or +3:40 the time spent), or another move in its place, the rest replayed · Enter · Esc"
+msgstr ""
+
 msgid "{}: kept, judged when the tables answer."
 msgstr "{} : gardé, jugé quand les tables répondront."
 
@@ -28385,6 +30352,12 @@ msgstr "{} : seuls des fichiers PGN et des positions FEN ou EPD peuvent être d�
 msgid "{}: permission denied while {}: the user {} may not write there."
 msgstr "{} : permission refusée (étape : {}) : l'utilisateur {} ne peut pas écrire là."
 
+msgid "{}: play and pause · {} {}: ten seconds · a click on a marked move goes to its moment"
+msgstr ""
+
+msgid "{}: play and pause · {} {}: ten seconds · a click on a move goes to its moment · {} {}: the chapters"
+msgstr ""
+
 msgid "{}: program not found ({})"
 msgstr "{} : programme introuvable ({})"
 
@@ -28430,6 +30403,12 @@ msgstr "{} : la clé d'hôte n'est pas utilisable (clés RSA de 2048 à 4096 bit
 msgid "{}: the host key's signature is not valid"
 msgstr "{} : la signature de la clé d'hôte n'est pas valide"
 
+msgid "{}: the last game known here"
+msgstr ""
+
+msgid "{}: the next difference"
+msgstr ""
+
 msgid "{}: the search is paused. Check the engine on the Engines page, then Resume; or delete this search and start one with another engine."
 msgstr "{} : la recherche est en pause. Vérifiez le moteur sur la page Moteurs, puis Reprendre ; ou supprimez cette recherche et lancez-en une avec un autre moteur."
 
@@ -28439,8 +30418,14 @@ msgstr "{} : la recherche de la position, l'arbre pour les scores"
 msgid "{}: the server refused while {} (SFTP error {})."
 msgstr "{} : le serveur a refusé (étape : {}) (erreur SFTP {})."
 
+msgid "{}: the variation you are in · a click on ▸ ▾"
+msgstr ""
+
 msgid "{}: the whole folder copied beside the program, for an engine that needs files beside it (its networks, a book): in its copy there, the engine finds them as here. Files there already the same are not sent again."
 msgstr "{} : le dossier entier copié à côté du programme, pour un moteur qui a besoin de fichiers à côté de lui (ses réseaux, un livre) : dans sa copie là-bas, le moteur les trouve comme ici. Les fichiers déjà là-bas et identiques ne sont pas renvoyés."
+
+msgid "{}: this comment in {}"
+msgstr ""
 
 msgid "{}: trying to start it again."
 msgstr "{} : nouvel essai de démarrage."
@@ -28616,6 +30601,9 @@ msgstr "{}\nUn clic : la voir dans le catalogue des ouvertures"
 msgid "{}\nA new build, or another program: its results may not be those of the engine that played {}."
 msgstr "{}\nUne nouvelle version, ou un autre programme : ses résultats peuvent ne pas être ceux du moteur qui a joué {}."
 
+msgid "{}\nLicense: {} · from GitHub (wooorm/dictionaries), checked"
+msgstr ""
+
 msgid "{}\n{}\n{}"
 msgstr "{}\n{}\n{}"
 
@@ -28627,6 +30615,9 @@ msgstr "{}b{}"
 
 msgid "{}…"
 msgstr "{}…"
+
+msgid "{}… ends at {}"
+msgstr ""
 
 msgid "± {:.0f} (95 %)"
 msgstr "± {:.0f} (95 %)"
@@ -28799,6 +30790,9 @@ msgstr "· les requêtes restent sans réponse en attendant"
 msgid "· the token lasts until {}"
 msgstr "· le jeton est valable jusqu'au {}"
 
+msgid "· the variations go whole: nothing to cut"
+msgstr ""
+
 msgid "· to confirm: {} player of that name on the list"
 msgid_plural "· to confirm: {} players of that name on the list"
 msgstr[0] "· à confirmer : {} joueur de ce nom sur la liste"
@@ -28903,6 +30897,9 @@ msgstr "« 4n½ » : contre le n° 4, avec les Noirs, nulle ; « + » et « − 
 msgid "“Always” can be changed on the Lichess page, under Online for the analysis, which also says what is sent."
 msgstr "« Toujours » peut se changer sur la page Lichess, sous En ligne pour l'analyse, qui dit aussi ce qui est envoyé."
 
+msgid "“Martin, Paul 1920”: a name, then its Elo when it has one. A number in front of a line is passed over. Tab completes the name from those of the database."
+msgstr ""
+
 msgid "“Not now” was chosen for Lichess's tables."
 msgstr "« Pas maintenant » a été choisi pour les tables de Lichess."
 
@@ -28962,17 +30959,32 @@ msgstr "« {} » ne peut pas être ouverte : {}"
 msgid "“{}” cannot be read ({}): the engine plays from the first move."
 msgstr "« {} » est illisible ({}) : le moteur joue dès le premier coup."
 
+msgid "“{}” cannot be read as a video ({})."
+msgstr ""
+
+msgid "“{}” cannot be read as a video ({}). RookStudio reads MP4, MOV, MKV, WebM and Ogg files."
+msgstr ""
+
 msgid "“{}” cannot be read now: the changes stay."
 msgstr "Impossible de lire « {} » maintenant : les modifications restent."
 
 msgid "“{}” cannot be read now: {}"
 msgstr "« {} » ne peut pas être lu maintenant : {}"
 
+msgid "“{}” cannot be read."
+msgstr ""
+
 msgid "“{}” cannot be read: the game stays changed here."
 msgstr "Impossible de lire « {} » : la partie reste modifiée ici."
 
 msgid "“{}” cannot be written"
 msgstr "Impossible d'écrire dans « {} »"
+
+msgid "“{}” cannot be written ({})."
+msgstr ""
+
+msgid "“{}” cannot be written."
+msgstr ""
 
 msgid "“{}” cannot be written: it is read-only, or full."
 msgstr "« {} » ne peut pas être écrit : il est en lecture seule, ou plein."
@@ -29001,6 +31013,12 @@ msgstr "« {} » n'a pas pu être enregistré : {}."
 msgid "“{}” could not be taken away: its file stays ({})."
 msgstr "« {} » n'a pas pu être retiré : son fichier reste ({})."
 
+msgid "“{}” could not be written whole."
+msgstr ""
+
+msgid "“{}” could not be written whole: the disk may be full."
+msgstr ""
+
 msgid "“{}” could not take the chapters: {}."
 msgstr "« {} » n'a pas pu prendre les chapitres : {}."
 
@@ -29021,6 +31039,9 @@ msgstr "« {} » n'a encore aucune partie"
 
 msgid "“{}” has these moves already."
 msgstr "« {} » a déjà ces coups."
+
+msgid "“{}” holds neither pictures nor sound that RookStudio can find."
+msgstr ""
 
 msgid "“{}” is a theory study already."
 msgstr "« {} » est déjà une étude de théorie."
@@ -29043,6 +31064,9 @@ msgstr "« {} » est en cours d'import"
 msgid "“{}” is deleted."
 msgstr "« {} » est supprimée."
 
+msgid "“{}” is in the game's media folder again"
+msgstr ""
+
 msgid "“{}” is in the system's trash: bring it back from there, then list it again with Add a database…."
 msgstr "« {} » est dans la corbeille du système : récupérez-la de là, puis remettez-la dans la liste avec Ajouter une base…."
 
@@ -29055,11 +31079,26 @@ msgstr "« {} » est ajoutée à la liste, la base elle-même intacte."
 msgid "“{}” is made, active, its coverage measured below · Ctrl+Z takes it away"
 msgstr "« {} » est créé, actif, sa couverture mesurée ci-dessous · Ctrl+Z le retire"
 
+msgid "“{}” is no move as written"
+msgstr ""
+
+msgid "“{}” is not a JPEG or PNG picture."
+msgstr ""
+
 msgid "“{}” is not a date: YYYY.MM.DD, with ?? for what is not known (2024.??.??)"
 msgstr "« {} » n'est pas une date : YYYY.MM.DD, avec ?? pour ce qui n'est pas connu (2024.??.??)"
 
 msgid "“{}” is not a processor number or a range (0-7): the engines use every core."
 msgstr "« {} » n'est ni un numéro de processeur ni une plage (0-7) : les moteurs utilisent tous les cœurs."
+
+msgid "“{}” is not a time"
+msgstr ""
+
+msgid "“{}” is not a time: 1:12, 1:12:30, or +3:40 for the time spent"
+msgstr ""
+
+msgid "“{}” is not in the game's media folder · a click finds it"
+msgstr ""
 
 msgid "“{}” is now under “{}”."
 msgstr "« {} » est maintenant sous « {} »."
@@ -29081,6 +31120,9 @@ msgstr "« {} » est retiré."
 
 msgid "“{}” is written by another program"
 msgstr "« {} » est en cours d'écriture par un autre programme"
+
+msgid "“{}” is written by another program: no game made in it."
+msgstr ""
 
 msgid "“{}” is written by another program: nothing changed in it."
 msgstr "Un autre programme écrit dans « {} » : rien n'y est modifié."
@@ -29174,6 +31216,9 @@ msgstr "← → le temps · Entrée commence"
 msgid "↑ ↓ and Enter · large ones go in the background"
 msgstr "↑ ↓ et Entrée · les grosses copies passent en arrière-plan"
 
+msgid "↑ ↓ and Enter: a language · a code and Enter: another · Esc: back to the comment"
+msgstr ""
+
 msgid "↑ ↓ choose a move · Enter plays it · * marks it in the repertoire · Alt+3 this tab"
 msgstr "↑ ↓ choisir un coup · Entrée le joue · * le marque dans le répertoire · Alt+3 cet onglet"
 
@@ -29197,6 +31242,9 @@ msgstr "→ comme {}"
 
 msgid "−{} under your rating"
 msgstr "−{} sous votre classement"
+
+msgid "▶ {} · a click goes there"
+msgstr ""
 
 msgid "● Connecting again… ({})"
 msgstr "● Nouvelle connexion… ({})"

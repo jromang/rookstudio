@@ -3717,9 +3717,10 @@ class App {
     [[nodiscard]] bool boardMediaUnsaved() const;  // the game's media in the profile, the game saved nowhere yet
     [[nodiscard]] std::string boardPgnFor(const std::filesystem::path& file);  // its media copied beside `file`
     // A lesson recorded on the board (#186, part 2, mockup M24, board "Lesson"; view_board_lesson.cpp): Ctrl+R records
-    // the voice (the microphone of Settings › Sounds), the moves played (into the game), the arrows and squares drawn
-    // and the going back and forth, each a step at its time of the voice, into the game's media folder; the recording
-    // bar under the board; Alt+C a new chapter, typed in place. Played back in the video's panel, the board following.
+    // the voice (the microphone of Settings › Appearance › Microphone), the moves played (into the game), the arrows
+    // and squares drawn and the going back and forth, each a step at its time of the voice, into the game's media
+    // folder; the recording bar under the board; Alt+C a new chapter, typed in place. Played back in the video's panel,
+    // the board following.
     struct LessonRecording {
         std::unique_ptr<lesson::Recorder> recorder;
         std::filesystem::path folder;
@@ -3755,7 +3756,8 @@ class App {
         uint64_t bytes = 0;
     };
     std::optional<LessonCard> lesson_card_;
-    // Settings › Sounds: the microphones found, the one tested and its level (stopped once the page is left).
+    // Settings › Appearance › Microphone: the microphones found, the one tested and its level (stopped once the page is
+    // left).
     lesson::Meter mic_meter_;
     int mic_meter_drawn_ = -10;
     std::string mic_error_;

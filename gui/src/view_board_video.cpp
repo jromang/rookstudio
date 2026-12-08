@@ -35,6 +35,7 @@
 #include "app.hpp"
 #include "board_text.hpp"
 #include "game_compare.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
 #include "keyboard.hpp"
@@ -271,6 +272,7 @@ void App::drawVideoAttachCard() {
         }
     }
     const bool reading = !c.info && c.error.empty();
+    const ui::TopicRegion topic(guide::topics::VideoBesideGame);
     ImGui::PushStyleColor(ImGuiCol_Border, ImGui::ColorConvertU32ToFloat4(ui::ACCENT));
     ImGui::BeginChild("##video_attach", ImVec2(0, 0),
                       ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysUseWindowPadding);
@@ -674,6 +676,10 @@ void App::drawVideoPanel() {
         return;
     }
     if (bare) return;  // a folder of pictures only
+    // F1: the lesson's section while it is the one played or recorded (its title, its chapters), else the video's.
+    std::optional<ui::TopicRegion> topic(std::in_place, (v.lesson_mode && v.media.lesson) || lesson_rec_
+                                                            ? guide::topics::LessonRecorded
+                                                            : guide::topics::VideoBesideGame);
     v.drawn           = ImGui::GetFrameCount();
     const float width = ImGui::GetContentRegionAvail().x;
     // The title: folded or not, the file, the sync toggle, ×.
@@ -841,6 +847,7 @@ void App::drawVideoPanel() {
             if (v.missing) ImGui::SetItemTooltip("%s", TR("The file where it is now: the game links to it there."));
             if (!v.missing && ImGui::Button(TR("Attach a video…"))) askAttachVideo();
             ImGui::EndGroup();
+            topic.reset();  // its group ends on an item, before the cursor goes under the picture
             ImGui::SetCursorScreenPos(ImVec2(at.x, at.y + height + ImGui::GetStyle().ItemSpacing.y));
         }
     } else if (v.player) {
@@ -964,6 +971,8 @@ float App::videoControlsHeight() const {
 
 void App::drawVideoControls(float width) {
     if (!videoShown()) return;
+    const ui::TopicRegion topic(video_.lesson_mode && video_.media.lesson ? guide::topics::LessonRecorded
+                                                                          : guide::topics::VideoBesideGame);
     auto& v        = video_;
     auto& p        = *v.player;
     const double t = v.dragging >= 0 ? v.dragging : p.time();

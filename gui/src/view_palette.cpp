@@ -82,8 +82,12 @@ const char* App::guideSection() const {
             if (engine_game_) return guide::topics::EngineGame;
             if (const char* topic = sessionGuideTopic()) return topic;  // a training session (#76, #80–#82)
             if (!chessBoard()) return Board;
+            if (lesson_rec_) return guide::topics::LessonRecorded;  // a lesson being recorded (#186)
             switch (board_side_tab_) {
                 case 0:
+                    // A sheet in place of the moves: the earlier games (#188), a merge or a comparison (#189).
+                    if (board_.earlier_open) return guide::topics::EarlierGames;
+                    if (board_.merge_open || board_.compare_open) return guide::topics::MergeCompare;
                     return Notation;
                 case 1:
                     return SideBySide;

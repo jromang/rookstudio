@@ -3153,10 +3153,13 @@ void App::drawBoardMoves(float height) {
             video_.card_below = video_.below;
         }
     }
-    // The comment editor, its languages' tabs too (#190): the notation's topic, where comments are told.
-    std::optional<ui::TopicRegion> moves_region(std::in_place, b.comment_edit              ? guide::topics::Notation
-                                                               : b.tree.variations.empty() ? guide::topics::BoardMoves
-                                                                                           : guide::topics::Variations);
+    // The comment editor: the notation's topic, where comments are told; once it has tabs, a comment in several
+    // languages (#190).
+    std::optional<ui::TopicRegion> moves_region(
+        std::in_place, b.comment_edit
+                           ? (b.comment_edit->tabbed ? guide::topics::CommentLanguages : guide::topics::Notation)
+                       : b.tree.variations.empty() ? guide::topics::BoardMoves
+                                                   : guide::topics::Variations);
     if (b.game_tab == 3) {
         drawBoardReview();
     } else if (b.game_tab == 4) {

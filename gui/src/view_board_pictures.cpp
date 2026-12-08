@@ -23,6 +23,7 @@
 #include <study/game_tree.hpp>
 
 #include "app.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "renderer.hpp"
@@ -228,6 +229,7 @@ bool App::drawPictureZoom() {
         picture_zoom_.reset();
         return false;
     }
+    const ui::TopicRegion topic(guide::topics::CommentPicture);
     const ImVec2 avail  = ImGui::GetContentRegionAvail();
     const float caption = (picture_zoom_->caption.empty() ? 0.0f : ImGui::GetTextLineHeightWithSpacing()) +
                           ImGui::GetTextLineHeightWithSpacing();

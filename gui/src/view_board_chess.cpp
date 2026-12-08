@@ -26,6 +26,7 @@
 #include "board_nav.hpp"
 #include "board_text.hpp"
 #include "clean_labels.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
 #include "keyboard.hpp"
@@ -721,6 +722,7 @@ void App::drawCommentLinkCard() {
     ImGui::SetItemTooltip("%s", TR("A JPEG or PNG picture, copied into the game's media folder and shown under the "
                                    "comment; a click on it enlarges it. Other programs call this an image in a "
                                    "comment."));
+    ui::topic(guide::topics::CommentPicture);
     ImGui::SameLine();
     ImGui::TextDisabled("%s", TR("← →"));
     // ← → from one to the other, no field having the keys.
@@ -765,7 +767,9 @@ void App::drawCommentLinkCard() {
             askCommentPicture();
             return;
         }
+        ui::topic(guide::topics::CommentPicture);
         ImGui::TextDisabled("%s", TR("JPEG or PNG, copied into the game's media folder"));
+        ui::topic(guide::topics::CommentPicture);
     } else {
         ImGui::SetNextItemWidth(ImGui::GetFontSize() * 24);
         if (ImGui::IsWindowAppearing() || tab_changed) ImGui::SetKeyboardFocusHere();
@@ -842,6 +846,7 @@ void App::drawCommentLangCard(std::optional<ImVec2> at) {
         return;
     }
     ui::requestCjkFont();  // 中文 among the names
+    std::optional<ui::TopicRegion> topic(std::in_place, guide::topics::CommentLanguages);
     const auto& langs = i18n::languages();
     const int count   = static_cast<int>(langs.size());
     ImGui::TextUnformatted(TR("The comment in another language"));
@@ -886,6 +891,7 @@ void App::drawCommentLangCard(std::optional<ImVec2> at) {
         if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = true;
         ImGui::CloseCurrentPopup();
     }
+    topic.reset();  // its group ends inside the popup
     ImGui::EndPopup();
 }
 
@@ -1204,6 +1210,7 @@ void App::drawBoardNagBar() {
                                             "move. Other programs call it a diagram mark.") +
                                          "\n" + trf("Standard number ${}", static_cast<int>(study::DIAGRAM_NAG)))
                                             .c_str());
+            ui::topic(guide::topics::AnnotatorTools);
         }
         if (g == 1 || g == 2) {
             if (g == 1 && b.settings.nag_more) continue;

@@ -506,7 +506,7 @@ void App::frame() {
         else if (w == "appearance") {  // its section of Settings
             page_                 = Page::Settings;
             scroll_to_appearance_ = true;
-        } else if (w == "sounds" || w == "sounds-test") {  // Settings › Sounds, its microphone tested (#186)
+        } else if (w == "sounds" || w == "sounds-test") {  // Settings › Appearance › Microphone, tested (#186)
             page_             = Page::Settings;
             scroll_to_sounds_ = true;
             if (w == "sounds-test" && !mic_meter_.start(appearance::current().microphone, mic_error_))

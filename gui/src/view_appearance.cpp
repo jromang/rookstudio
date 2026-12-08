@@ -155,6 +155,7 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
     ImGui::SetItemTooltip("%s", TR("A small board after a move marked with Ctrl+D (or ⊞ in the symbols' bar), as the "
                                    "PDF draws one; with the review's key moments, after its mistakes and blunders too. "
                                    "A click on a diagram goes to its move."));
+    ui::topic(guide::topics::AnnotatorTools);
     // The pieces: the set's figurines, or the letters of a language.
     std::string current = s.figurines ? TR("Figurines") : TR("The interface's letters");
     if (!s.figurines && !s.letters.empty())
@@ -235,6 +236,7 @@ bool App::drawMicrophoneSetting(appearance::Settings& s, float label) {
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
     }
+    ui::topic(guide::topics::LessonRecorded);
     ImGui::SameLine();
     if (ImGui::SmallButton("↻##microphones")) mic_listed_ = false;
     ImGui::SetItemTooltip("%s", TR("The microphones looked for again, one just connected among them"));
@@ -248,6 +250,7 @@ bool App::drawMicrophoneSetting(appearance::Settings& s, float label) {
     }
     ImGui::SetItemTooltip("%s", TR("Its level shown while you speak; nothing is recorded. The test stops when you "
                                    "leave this page."));
+    ui::topic(guide::topics::LessonRecorded);
     if (changed && mic_meter_.on() && !mic_meter_.start(s.microphone, mic_error_)) mic_meter_.stop();
     if (mic_meter_.on()) {
         const float level = mic_meter_.level();

@@ -117,6 +117,6 @@ TEST_CASE("lesson: a level from samples, and the microphone's errors name the de
     CHECK(lesson::level(loud, 4) == doctest::Approx(1.0f));
     const auto missing = lesson::microphoneError("USB headset", true);
     CHECK(missing.find("USB headset") != std::string::npos);
-    CHECK(missing.find("Settings › Sounds") != std::string::npos);
-    CHECK(lesson::microphoneError("", true).find("Settings › Sounds") != std::string::npos);
+    CHECK(missing.find("Settings › Appearance › Microphone") != std::string::npos);
+    CHECK(lesson::microphoneError("", true).find("Settings › Appearance › Microphone") != std::string::npos);
 }

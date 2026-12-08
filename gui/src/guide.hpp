@@ -114,6 +114,15 @@ inline constexpr const char* ToRepertoire       = "a-game-into-the-repertoire";
 inline constexpr const char* InYourLines        = "in-your-lines-and-followed-positions";
 inline constexpr const char* Novelties          = "novelties-along-a-line";
 inline constexpr const char* BookEditing        = "editing-a-book-and-a-book-that-learns";
+// Batch 7 (mockup M24): the notation, further.
+inline constexpr const char* CommentLanguages   = "a-comment-in-several-languages";
+inline constexpr const char* AnnotatorTools     = "the-annotators-tools";
+inline constexpr const char* MergeCompare       = "merging-and-comparing-games";
+inline constexpr const char* ScoreSheets        = "a-score-sheet-typed-and-an-events-games";
+inline constexpr const char* VideoBesideGame    = "a-video-beside-the-game";
+inline constexpr const char* LessonRecorded     = "a-lesson-recorded-on-the-board";
+inline constexpr const char* CommentPicture     = "a-picture-in-a-comment";
+inline constexpr const char* EarlierGames       = "a-game-annotated-with-earlier-games";
 inline constexpr const char* TrainingPage       = "the-training-page";
 inline constexpr const char* DayReview          = "the-days-review";
 inline constexpr const char* Puzzles            = "puzzles";

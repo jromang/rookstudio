@@ -240,7 +240,15 @@ const std::vector<const char*>& allTopics() {
                                               ToRepertoire,
                                               InYourLines,
                                               Novelties,
-                                              BookEditing};
+                                              BookEditing,
+                                              CommentLanguages,
+                                              AnnotatorTools,
+                                              MergeCompare,
+                                              ScoreSheets,
+                                              VideoBesideGame,
+                                              LessonRecorded,
+                                              CommentPicture,
+                                              EarlierGames};
     return all;
 }
 

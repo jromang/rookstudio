@@ -250,6 +250,18 @@ void loadFonts(float size) {
     ImFontConfig mono_config;
     mono_config.SizePixels = size;
     ImFont* mono           = ImGui::GetIO().Fonts->AddFontDefaultVector(&mono_config);
+    // What the vector font lacks, as the guide's code spans write it (`[Media "…"]`): Inter's punctuation, then the
+    // system's signs (⋯), each only where the font has no glyph of its own.
+    {
+        static const ImWchar punctuation[] = {0x2000, 0x206F, 0};
+        ImFontConfig config;
+        config.FontDataOwnedByAtlas = false;
+        config.MergeMode            = true;
+        config.GlyphRanges          = punctuation;
+        ImGui::GetIO().Fonts->AddFontFromMemoryTTF(const_cast<unsigned char*>(inter_regular),
+                                                   static_cast<int>(inter_regular_size), size, &config);
+    }
+    add_symbols();
     fcg::ui::setGuideFonts(italic, mono);
     // A font with serifs for the notation, if the system has one (#192): none is shipped.
 #ifdef _WIN32

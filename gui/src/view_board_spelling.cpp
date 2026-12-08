@@ -2,7 +2,7 @@
 // know in the comment's language underlined while it is written (the tab's language, the interface's for a plain
 // comment), a right click's close words, "Add to the dictionary" (a file per language in the profile) and "Ignore here"
 // (the session); without a dictionary, a line under the field offers it, downloaded only when asked, its license and
-// size shown first. Settings › Appearance › Notation lists the dictionaries, each with its remove button.
+// size shown first. Settings › Appearance › Spelling lists the dictionaries, each with its remove button.
 
 #include <algorithm>
 #include <chrono>
@@ -14,6 +14,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include "app.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "notation_view.hpp"
@@ -149,7 +150,7 @@ bool App::spellEvents(int clicked, int hovered, std::optional<std::size_t> right
         ImGui::SetTooltip("%s", TR("A free dictionary of the comment's language: its license and size show before "
                                    "anything is downloaded. Other programs call it the spelling checker."));
     else if (hovered == SPELL_LATER_ID)
-        ImGui::SetTooltip("%s", TR("Not offered again until RookStudio is closed; Settings › Appearance › Notation "
+        ImGui::SetTooltip("%s", TR("Not offered again until RookStudio is closed; Settings › Appearance › Spelling "
                                    "downloads it at any time."));
     if (clicked == SPELL_OFFER_ID) {
         if (const auto* info = spelling::dictionaryFor(lang)) {
@@ -207,12 +208,14 @@ void App::drawSpellPopups() {
             }
             ImGui::SetItemTooltip("%s",
                                   trf("Kept in your profile, for every comment in {}", i18n::nameOf(m.lang)).c_str());
+            ui::topic(guide::topics::AnnotatorTools);
             if (ImGui::MenuItem(TR("Ignore here"))) {
                 s.ignored.insert(m.word);
                 ++s.generation;
                 done = true;
             }
             ImGui::SetItemTooltip("%s", TR("Not underlined again until RookStudio is closed"));
+            ui::topic(guide::topics::AnnotatorTools);
             if (replace && b.comment_edit) {
                 std::string text = b.comment_edit->text.data();
                 if (m.end <= text.size() && text.substr(m.begin, m.end - m.begin) == m.word) {
@@ -245,9 +248,10 @@ void App::drawSpellPopups() {
                 ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28);
                 ImGui::TextDisabled("%s", std::string(info->source).c_str());
                 ImGui::TextUnformatted(trf("License: {} · {}", info->licence, megabytes(info->size())).c_str());
+                ui::topic(guide::topics::AnnotatorTools);
                 ImGui::TextDisabled("%s", TR("Downloaded from GitHub (the wooorm/dictionaries collection, at a fixed "
                                              "version, checked) into your profile; nothing else leaves the "
-                                             "machine. Settings › Appearance › Notation removes it."));
+                                             "machine. Settings › Appearance › Spelling removes it."));
                 ImGui::PopTextWrapPos();
                 if (ImGui::Button(fmt::format("{} · {}", TR("Download"), TR("Enter")).c_str()) ||
                     keyboard::enterPressed()) {
@@ -311,6 +315,7 @@ void App::drawSpellingSettings(float label) {
     ImGui::TextDisabled("%s", TR("The comments' words checked as you write them, in their language: a free dictionary "
                                  "for each, downloaded only when you ask. Moves, squares and the players' names are "
                                  "never underlined."));
+    ui::topic(guide::topics::AnnotatorTools);
     ImGui::PopTextWrapPos();
     if (ImGui::BeginTable("##spell_dictionaries", 4, ImGuiTableFlags_SizingFixedFit)) {
         for (const auto& info : spelling::dictionaries()) {

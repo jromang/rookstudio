@@ -182,11 +182,12 @@ float level(const float* samples, int count) {
 
 std::string microphoneError(const std::string& device, bool missing) {
     if (missing && device.empty())
-        return TR("No microphone was found. Connect one, then choose it in Settings › Sounds.") + std::string(" ") +
-               privacyHint();
+        return TR("No microphone was found. Connect one, then choose it in Settings › Appearance › Microphone.") +
+               std::string(" ") + privacyHint();
     if (missing)
         return trf(
-            "The microphone “{}” chosen in Settings › Sounds is not connected: connect it, or choose another "
+            "The microphone “{}” chosen in Settings › Appearance › Microphone is not connected: connect it, or choose "
+            "another "
             "there.",
             device);
     return trf("The microphone “{}” cannot be opened.", device.empty() ? TR("the system's default") : device) +

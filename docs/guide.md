@@ -291,7 +291,11 @@ there, the display of a list); the Engines space's boards keep their coordinates
   Serif or Liberation Serif on Linux, Georgia or Times on Windows and macOS; without one, the interface's font is used,
   and the page says so) or *Fixed width*; at 90, 100, 115 or 130 % of the interface's size; and its pieces as the
   set's *Figurines*, *The interface's letters*, or the letters of another language (English K Q R B N, German K D T L
-  S, French R D T F C…), to read a book written in it. The PGN keeps the English letters.
+  S, French R D T F C…), to read a book written in it. The PGN keeps the English letters. *Diagrams*: the small boards
+  in the notation, after *The marked ones*, after those and the review's key moments, or *None* (see [The annotator's
+  tools](#the-annotators-tools)).
+- **Spelling**: the dictionaries of the comments' languages, each with its size and license, downloaded or removed
+  here (see [The annotator's tools](#the-annotators-tools)).
 
 Each choice is seen at once on the small board beside them and on the Board page.
 
@@ -309,7 +313,8 @@ turns them on (off at first), with their *Volume*; then each sound is ticked whe
 A move plays the strongest of its sounds that is ticked: the end, a check, a capture, a move. *A sound when the
 analysis swings* plays two rising notes when the study Board's analysis moves by a pawn or more, or finds a mate, so
 that you look up in time; never during a game. The sounds are made by the program; without a sound device the log
-says why and the program stays silent.
+says why and the program stays silent. The microphone a lesson listens to is chosen there too, on the *Microphone*
+row under the table: see [A lesson recorded on the board](#a-lesson-recorded-on-the-board).
 
 ### The 3D board
 
@@ -373,26 +378,46 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | The study Board | Go to a move by its number |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | The study Board | Find a move or a word of the comments; <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd>: the next, the one before |
 | <kbd>=</kbd> <kbd>+</kbd> <kbd>-</kbd> <kbd>~</kbd> | The study Board | The position's symbol after the move: `=`, `+=`, `+/-`, `+-` and Black's, `~` unclear |
-| <kbd>Ctrl</kbd>+<kbd>L</kbd> | A comment being written | A link: a game to quote, or a web page |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | A comment being written | A link: a game to quote, a web page or a picture; <kbd>←</kbd> <kbd>→</kbd> from one to the other |
+| <kbd>Alt</kbd>+<kbd>L</kbd> | A comment being written | The comment's next language; on the last one: English, else the list of languages |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The list of a comment's languages | Choose a language; add it (or the code typed); back to the comment |
 | <kbd>Escape</kbd> | The Board page | The game back after a line was shown; put down the piece picked up; a game followed from a mosaic: back to the mosaic |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | A view for study | Open a PGN file on the Board page; a new game there |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | A view for study | The recent games; letting Ctrl go opens the one chosen |
 | <kbd>Enter</kbd> | The Home page | Resume the game on the board |
 | A letter of a move | The study Board | Type the move: the legal moves that begin so are offered, in the letters of the interface's language or in English ones; <kbd>↑</kbd> <kbd>↓</kbd> choose, Enter plays it |
+| A figure | The study Board | The move field, for a clock time after the move (`1:12`, `+3:40`) or the result (`1-0`, `0-1`, `1/2`) |
+| <kbd>Tab</kbd> | The move field, *Not a legal move here* | Keep the move as written, at the end of a line: it waits in orange to be repaired |
+| <kbd>Enter</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Escape</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | The repair panel of the moves waiting | Take the move chosen; choose one; leave them waiting; take the repair back |
 | <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd> | The study Board | A comment after the move, before it |
 | <kbd>!</kbd> <kbd>?</kbd> | The study Board | The move's symbol; two signs in a row: `!!`, `??`, `!?`, `?!` |
 | <kbd>Delete</kbd> | The study Board | Delete the moves from the one shown |
 | <kbd>Alt</kbd>+<kbd>↑</kbd> | The study Board | Move the variation up, to the main line at last |
+| <kbd>Alt</kbd>+<kbd>V</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | The study Board | Fold or unfold the variation you are in; fold every variation but the line you are on |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd> | The study Board | Mark a diagram after the move shown; again: take it off |
+| <kbd>Alt</kbd>+<kbd>0</kbd> | The study Board | A null move: the side to move passes |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> | The study Board | Undo, redo |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | The study Board | Save the game; save a copy elsewhere |
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | The study Board | The previous, the next game of the list it came from |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | An event's game on the study Board | Save it and open the next one to type; the game before, after, in round and board order |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | The study Board | The position's diagram into the clipboard, as an image |
 | <kbd>Alt</kbd>+<kbd>H</kbd> | The study Board | Unfold the game's headers (a hint during a game against an engine) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | The study Board | The Notation, Analysis, Tree, References, Questions and Endgames tabs |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | The study Board | The assistant comments the move |
+| <kbd>Alt</kbd>+<kbd>C</kbd> | While a lesson is recorded | A new chapter; <kbd>Enter</kbd> keeps its title, <kbd>Escape</kbd> its default name |
 | <kbd>Alt</kbd>+<kbd>O</kbd>, then <kbd>1</kbd> … <kbd>8</kbd> | The study Board | The overlays' bar; each overlay on or off |
 | <kbd>Alt</kbd>+<kbd>L</kbd> | The study Board | Games like this one, in place of the tabs; again, or Escape: the tabs |
-| <kbd>Space</kbd> | The study Board | Replay the game by itself; again: stop |
+| <kbd>Space</kbd> | The study Board | Replay the game by itself; again: stop (a video or a lesson beside the game: play or pause it) |
+| <kbd>Space</kbd>, <kbd>Shift</kbd>+<kbd>←</kbd>, <kbd>Shift</kbd>+<kbd>→</kbd> | A video or a lesson beside the game | Play or pause; ten seconds back, on |
+| <kbd>→</kbd> | A video synced to the moves | Go to the next move and mark it at the video's time |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | The card of a video to attach | Attach it; cancel, or stop the copy |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd> | The study Board | Record a lesson, or continue the game's; again: stop |
+| <kbd>Alt</kbd>+<kbd>←</kbd>, <kbd>Alt</kbd>+<kbd>→</kbd> | A lesson played back | The chapter before, the next |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | A lesson's card | Open the sound settings, keep the recording interrupted, remove the lesson; close, later, cancel |
+| <kbd>Escape</kbd> | A comment's picture enlarged | Back to the moves |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The *Merge a game…* sheet | Choose a game; merge; back to the moves (while games are merged: cancel) |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>F3</kbd>, <kbd>Shift</kbd>+<kbd>F3</kbd>, <kbd>Escape</kbd> | Two games compared | Through the column chosen; the next difference, the one before; A back, then the end of the comparison |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | The *Annotate with earlier games…* sheet | Write it all; back to the moves (while the games are read: cancel) |
 | <kbd>Space</kbd>, <kbd>→</kbd>, <kbd>Escape</kbd> | The display of a list | Pause, the next game, end of the display |
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | The command palette | A key of your own for the command chosen |
 | <kbd>Alt</kbd>+<kbd>Q</kbd> | The study Board | Why not? The move tried against the game's, or the game's move against the review's best |
@@ -434,6 +459,7 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | A game list | Go through the list, open the game |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | The Databases page | The search panel |
 | <kbd>Escape</kbd> | The Databases page | Close the search panel, then the list |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd>, <kbd>Tab</kbd> | The sheet of an event's games | Make the games (<kbd>Ctrl</kbd>+<kbd>Z</kbd> takes them back while none has moves); leave the sheet; complete a player's name |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | A player's dossier | The next tab, the previous one |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A player's dossier | Choose among namesakes, keep the choice; undo it |
 | <kbd>Escape</kbd> | A player's dossier | Back to the page it was opened from |
@@ -474,8 +500,10 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 ### Your keys, and settings back to their defaults
 
 In a view for study, **Settings** > *Keys* lists the commands whose key can be changed, by where they act
-(*Everywhere*, *The Board*, *The game list*), with a search by name or key. *Change* then a key gives it to the
-command; Escape leaves it as it was. A key of the system (copy, paste, cut, select all, undo, redo, Escape, Enter, Tab,
+(*Everywhere*, *The Board*, *The game list*, *While a lesson is recorded*), with a search by name or key. The keys of
+*While a lesson is recorded* take the place of the Board's while a lesson is recorded: Alt+C starts a new chapter
+there, and comments the move on the Board otherwise. *Change* then a key gives it to the command; Escape leaves it as
+it was. A key of the system (copy, paste, cut, select all, undo, redo, Escape, Enter, Tab,
 the arrows) is refused, and so is a letter or a figure alone for the Board, where it begins a typed move: hold Alt or
 Ctrl with it, or take a function key. When the key is already another command's, in the same place or everywhere,
 the page says whose before anything changes: *Take it from it*, or *Cancel*. *Origin* gives a command its key of
@@ -1189,7 +1217,9 @@ variation's move promotes it (it becomes the line it branches from, whose moves 
 deletes it with those branching from it, or copies it. *Copy PGN* writes the variations, and those of an opened PGN
 file are read, nested to any depth, with their comments and symbols (a move that cannot be played ends its variation
 only). The graph, the analyses and the judgements are the game's; on a variation, the graph marks where it leaves the
-game.
+game. On the study Board each variation starts on a line of its own, in the colour of its depth, and folds (see [The
+annotator's tools](#the-annotators-tools)). Other games can become variations of this one, or be read beside it: see
+[Merging and comparing games](#merging-and-comparing-games).
 
 ### The moves, the table and the review
 
@@ -1402,7 +1432,8 @@ panel ever floats apart.
 The notation is written in place, without a dialog:
 
 - **Comments**: Enter writes a comment after the move shown, Shift+Enter one before it; Enter keeps it, Escape leaves
-  it. A click on a comment goes to its move, a double click corrects it.
+  it. A click on a comment goes to its move, a double click corrects it. A comment can be written in several languages
+  (see [A comment in several languages](#a-comment-in-several-languages)).
 - **Symbols**: `!` and `?` typed put the move's symbol, and a second sign right after makes the pair (`!!`, `??`,
   `!?`, `?!`); `=`, `~` and pairs such as `+=`, `=+`, `+/-`, `-/+`, `+-`, `-+` put the position's (equal, unclear,
   White's or Black's advantage, slight, clear or winning). The bar above the moves has every standard symbol in three
@@ -1414,7 +1445,8 @@ The notation is written in place, without a dialog:
   print them, and are written after it in the PGN. A symbol put again is taken away; hovering a move names its
   symbols.
 - **Links**: Ctrl+L while a comment is typed opens a card under it: a game to quote (the one chosen in a database's
-  list, or a recent one) or, after →, a web page with its words and its address. In the notation a quoted game is a
+  list, or a recent one), a web page with its words and its address, or a picture (see [A picture in a
+  comment](#a-picture-in-a-comment)), ← → going from one to the next. In the notation a quoted game is a
   pill with its players, event and year: hovered it says its date, round and database, and a click opens it on the
   Board at its move, Ctrl+Tab coming back; a game its database no longer has under its number is looked for by its
   players, date and round in your databases. A web page is a pill with its site, its address read on hovering before a
@@ -1425,6 +1457,11 @@ The notation is written in place, without a dialog:
   (Escape plays nothing). *Ask what to do with a move that leaves the game* (*Settings* > *Appearance*) asks each
   time.
 - **Delete** deletes the moves from the one shown; **Alt+↑** moves the variation up, to the main line at last.
+- **A score sheet**: a move typed that cannot be played is kept as written with Tab, and waits in orange with those
+  after it until it is repaired (see [A score sheet typed, and an event's
+  games](#a-score-sheet-typed-and-an-events-games)).
+- **Long annotated games**: the variations in a colour for each depth and folded, diagrams (Ctrl+D), null moves (Alt+0),
+  the game started at a later move and the comments' spelling (see [The annotator's tools](#the-annotators-tools)).
 - **Through a long game**: ↓ goes into the variation that replaces the next move, ↓ again to the next one beside it,
   and ↑ back to the line it leaves (the Tree tab's chosen line keeps ↑ ↓). **Ctrl+G** goes to a move by its number:
   `34` White's, `34…` or `34b` Black's, in the line shown. **Ctrl+F** finds a move as the notation writes it (`Qc2`,
@@ -1452,18 +1489,226 @@ under the moves chooses what shows beside them: the evaluation and the depth, th
 well). The PGN does not change: Ctrl+S and *Copy PGN* write each engine's comment back as it was read, every field
 kept, as long as the move's data is the same.
 
+### A comment in several languages
+
+A comment can be written in several languages, for readers of each (other programs call these multilingual comments).
+Nothing is translated: each text is the one someone wrote.
+
+- **Reading.** The notation shows the comment in the interface's language, else in English, else in the first language
+  it was written in; a text written without a language shows to every reader, before it. Small pills after the comment
+  (*EN FR DE*) name its languages, the one shown framed: a click on another shows it, for that comment, until RookStudio
+  is closed. Hovering a pill names its language.
+- **Writing.** Enter on the move opens the comment as before, with *+ a language* above its field: the comment then has
+  a tab per language there, the one written in framed, a click on another going to it. **Alt+L** goes to the next tab;
+  on the last one it adds English when the comment has none, else it opens the list of languages: the program's eight by
+  their own names, and any other by its code (`nl`, `pl`, `pt-br`), ↑ ↓ and Enter, Esc back to the comment. When a
+  second language joins a comment written without a tab, that text takes the interface's language. Ctrl+K *Comment in
+  another language…* opens the comment of the move shown with the list. A tab emptied removes its language when Enter
+  keeps the comment; if the one language left is the interface's, the comment is a plain one again. Outside the comment,
+  Alt+L stays *Games like this one*.
+- **In the PGN** each language is a comment of its own, opened by its mark:
+  `18. Rxf2! {[%lang en] The only move…} {[%lang fr] Le seul coup…} 18... Qxf2`. Another program shows them one after
+  the other; RookStudio reads them back as they were, and writing what was read changes nothing. A comment written in
+  one language without a tab stays a plain comment.
+- **The assistant's comments** are marked with the language they are written in (French or English). Corrected, the
+  assistant's comment becomes yours, in the same language. *Annotate the game* adds its sentences to a plain comment as
+  plain text, and to a comment in several languages in the interface's.
+- **A plain text beside the interface's language.** A comment from elsewhere may hold a text without a mark beside a
+  text in the interface's language: its tab is named *No mark*, and every reader sees it. When another language is
+  added, it joins the interface's text, before it.
+- **Imports.** A CBH or 2CBH database imported keeps the languages of its texts, each in its own; a text of any language
+  stays plain.
+- **Search** in a database and **Ctrl+F** in the game look in every language. The theory notes of the Tree tab and the
+  repertoire's training cards show the interface's.
+- **Exports.** A game's HTML page shows the language of the reader's browser, the others a click away on their pills.
+  The PDF prints the comments in the interface's language, or in all of them, each after its code: *Comments in* on the
+  Export sheet, shown when the game has comments in several languages. PGN files, *Copy PGN* and Ctrl+S keep every
+  language. A Lichess study receives every language, a comment each; Lichess shows their texts without the marks.
+
 ### Cleaning a game
 
 *Clean the game…* (Ctrl+K) shows a sheet in place of the moves: the whole game, or what comes after the move shown,
 and a box for each part with how many the game has: your comments, the assistant's, the variations, the symbols, the
-arrows and squares, the evaluations, the clock times, the training questions, the critical positions. What goes is
-said before Enter takes it out; Ctrl+Z brings it back. The boxes keep your last choice.
+arrows and squares, the evaluations, the clock times, the training questions, the critical positions, and a line that
+cuts the variations to a length (see [The annotator's tools](#the-annotators-tools)). What goes is said before Enter
+takes it out; Ctrl+Z brings it back. The boxes keep your last choice.
 
 The games of a database are cleaned the same way: **N** in the chosen games' bar (or Ctrl+K, *Clean the chosen
 games…*) shows the sheet in place of the list, for the chosen games, the filter's or the whole database's. What they
 hold is counted in the background, and the cleaning runs in the background too, with its progress and *Cancel*;
 Ctrl+Z undoes it, and a version of the database is kept first over 1,000 games (see [Backups and
 versions](#backups-and-versions)). The PGN export has the same parts under *What it keeps*, the database unchanged.
+
+### The annotator's tools
+
+Long annotated games have their own tools on the study Board. Each change they make is undone by Ctrl+Z; folding changes
+nothing in the game.
+
+- **Variations folded.** Each depth of variation has its colour and its step in: blue, green, violet, then blue again;
+  each starts on a line of its own, and the line it leaves goes on under it. A click on **▾** folds a variation, on
+  **▸** unfolds it. Folded, it shows its first move and what it hides: *18.Kg1? … (13 moves, 2 variations inside)*.
+  **Alt+V** folds or unfolds the variation you are in (on the game's moves, the first one after the move shown);
+  **Alt+Shift+V** folds every variation but the line you are on. *Fold all*, *All but this line* and *Unfold all* are
+  above the notation, beside *Variations*, and in Ctrl+K (*Fold all variations*, *Fold all but this line*, *Unfold all
+  variations*). Going into a folded variation (a click, the arrows, Ctrl+G, Ctrl+F) unfolds it. Folding is kept with the
+  game while RookStudio is open (Ctrl+Tab, the recent games), and never written in the PGN. Other programs call it
+  collapsing and expanding the variations.
+- **Long analyses cut.** *Clean the game…* has one more line: *Variations cut to [6] plies*. A variation longer than
+  that is cut after it, the variations that leave it after the cut going with it; the comments and symbols of the moves
+  kept stay. The sheet counts it first (*1 line cut, 2 moves removed (18.Kg1… ends at 20…Nfxd3+)*), on the whole game or
+  after the move shown, and on the games of a database in the background as the other parts are.
+- **A diagram.** **Ctrl+D**, or **⊞** at the end of the symbols' first row, marks a diagram after the move shown, and
+  takes it off again. It is written `$220` in the PGN, which the PDF draws as a diagram. The notation draws a small
+  board after the move, from the side the board is shown, with the move and its arrows; a click on it goes to the move.
+  *Settings* > *Appearance* > *Notation* > *Diagrams* chooses which: the marked ones, the marked ones and the review's
+  key moments (its mistakes and blunders), or none. Only the diagrams in sight are drawn.
+- **A null move.** **Alt+0** (or Ctrl+K *Play a null move*, or `--` typed in the move field) lets the side to move pass,
+  so that the other side plays twice and shows its threat. It shows as **—** in the notation and is written `--` in the
+  PGN, as other programs read it (`Z0` is read too). It is refused in check: the side to move must answer the check
+  first.
+- **The game starts here.** The right button on a move of the game: *The game starts here* takes away the moves before
+  it and the move itself; the position after it becomes the game's start (the SetUp and FEN tags), the move's comment
+  becomes the game's first, and its arrows the start position's. The variations that left the game before it go, the
+  later moves keep their notes. Only on the game's moves, not inside a variation.
+- **A variation's moves into the game.** The right button on a variation: *Insert its moves into the game* (*Insert its
+  moves into the line it leaves* for a variation inside another) puts its moves before those of the line it leaves,
+  which are replayed after them. A move that no longer fits waits in orange with those after it, the repair panel
+  offering what was most likely meant (see [A score sheet typed, and an event's
+  games](#a-score-sheet-typed-and-an-events-games)); a line under the notation says how many moves went in and how many
+  wait. The variation's own variations follow their moves. *Promote the variation* is still there when the moves it
+  replaces should stay, as a variation.
+- **Spelling.** While a comment is written, the words its language's dictionary does not know are underlined with a red
+  wave: the language of the tab you write in (see [A comment in several languages](#a-comment-in-several-languages)),
+  the interface's for a plain comment. Moves and their numbers, squares, numbers, symbols, web addresses, `[%…]`
+  commands, words in capitals and the players' names are never underlined. The right button on an underlined word offers
+  the closest words (a click puts one in its place), *Add to the dictionary* (kept in your profile, for that language)
+  and *Ignore here* (until RookStudio is closed). Each language has a free dictionary of about 1 MB (Russian and
+  Portuguese more), downloaded only when you ask: the first time you write in a language without one, a line under the
+  field offers it, and a click shows its license and size before *Download*. English, French, German, Spanish, Italian,
+  Portuguese (Brazil) and Russian have one; Chinese, not written in words between spaces, has none. *Settings* >
+  *Appearance* > *Spelling* lists the dictionaries, with a button to download or remove each.
+
+### Merging and comparing games
+
+Other games of the same opening, or two annotated copies of one game, can be put into the game on the study Board, or
+read beside it.
+
+**Merging.** Ctrl+K *Merge a game…* shows a sheet in place of the moves, *Merge games into this one*: the recent games
+(those of Ctrl+Tab) and the clipboard, when it holds a PGN of one game or several, to choose from with ↑ ↓. In the
+Databases list, choose games and use Ctrl+K *Merge into the Board's game*; when the Board has no game, the first chosen
+opens there and the others merge into it. What is added shows in blue in a preview of the notation, a summary under it:
+*3 games: 2 new variations and 1 sub-variation, 129 moves added*, and what became of each game. **Enter** merges,
+**Escape** goes back. Ctrl+Z takes it all back at once, and the game is written to its database only with Ctrl+S, as
+always.
+
+- **Each game becomes a variation where it leaves the line**, whole, its players, year and result in a comment at its
+  end: *(6.Be2 cxd4 7.cxd4 Nh6 … 15.Na4 Qa5 Sorel – Vidal, 2019, ½-½)*. Its own comments, symbols and arrows on those
+  moves are kept, and its variations that branch from them, as sub-variations. Tick *each variation cut 10 plies after
+  the departure* to keep only the first ten plies after it leaves the line, *…* before its players; the box says how
+  many moves that adds.
+- **A game that follows a variation and leaves it** becomes a sub-variation of that variation: the games already in the
+  tree count, those merged before it included, and a game goes where it leaves the deepest line it followed.
+- **A game that never leaves the line** adds nothing, and the summary says so. One that follows a line to its end and
+  goes on is added after that line's last move.
+- **Games are followed by their moves, not their positions.** A game that reaches a position of the line by another
+  order of moves (a transposition) is merged where its moves leave the line.
+- **A game that starts from another position** is not merged, and the summary says so.
+
+**Two copies of one game.** A game with the same moves (or the first moves of the other), or the same players and date
+whose moves differ only near the end, is a copy: the notes of both are kept on the moves they share. Symbols, arrows and
+squares are joined, without the same twice. A comment only one copy has is kept as it is; two different comments on one
+move stay one after the other, the second after its annotator's name (*Planning b4. Moreau: Preparing b4.*); an
+identical comment is kept once. A comment in several languages follows the same rule in each language (see [A comment in
+several languages](#a-comment-in-several-languages)). The annotator is the copy's Annotator header, else its database
+and number, else *Copy 2*. The copy's variations are merged where they branch, and a different ending becomes a
+variation. The game's headers stay its own.
+
+More than 50 games are read and merged in the background, with their progress; Escape cancels. Other programs call this
+merging or joining games.
+
+**Comparing.** Ctrl+K *Compare with…* offers the recent games, the game chosen in the Databases list and the clipboard's
+game; in the Databases list, Ctrl+K *Compare with the Board's game* takes the one chosen. The Moves tab then shows the
+two games side by side, aligned move by move: the move numbers, A (the Board's game) and B. The moves where the
+positions differ are in orange. A banner says where they part: *They part at 11.Bh3 (A) / 11.h5 (B), and do not meet
+again. B plays Bh3 1 move later.* When B reaches a later position of A by another order of moves, it says where they
+meet again. Hovering a move shows its comment and symbols.
+
+The Board keeps showing A, one game at a time. A click on a move of B shows B's position, *B* in the line above the
+board, A unchanged; a click on the board or Escape gives A back. ← → go through the column chosen; **F3** goes to the
+next difference (where they part, where one goes on alone, a move where one has notes the other lacks), **Shift+F3** to
+the one before. The analysis stays on A's position: *Swap A and B* makes B the Board's game, and A goes to the recent
+games. *Take B here as a variation* adds B's moves from where it leaves A as a variation of A, as a merge would. For two
+copies, the banner says what each has that the other lacks (*The same moves: B has 4 comments, 2 variations and 3
+symbols that A lacks*), a blue dot marks those moves, and *Merge* joins B's notes to A's. *Close* or Escape ends the
+comparison. Other programs call this comparing games.
+
+Neither merging nor comparing is possible during your own game on Lichess: each waits for its end.
+
+### A score sheet typed, and an event's games
+
+A game copied from a paper score sheet is typed move after move in the move field (a letter or a digit opens it, Enter
+plays the move). A sheet has its slips, and a move that cannot be played no longer stops the typing:
+
+- **A move kept as written.** When the move field says *Not a legal move here*, **Tab** keeps the move as it is written,
+  at the end of a line, and the sheet goes on. It waits in orange after the line's last move, framed, with every move
+  typed after it: once one move waits, those after it wait too, until it is repaired. A line under the notation says how
+  many wait. Nothing is lost: they are saved with the game (Ctrl+S, and in its PGN as one `[%rs pending "…"]` command
+  after the line's last move, read back as they were), kept among the recent games (Ctrl+Tab) and in every undo.
+- **The repair panel**, under the move field, says why the first move waiting cannot be played (*14.Nd3 cannot be
+  played: no knight goes to d3*, a piece pinned, a check to answer, two pieces that go there, a capture sign with
+  nothing to take…) and offers the moves most likely meant: a letter misread (*the letter B read N*), a square misread
+  (*the square d2 read d3*), the capture sign written or forgotten, another piece of the same kind, the move swapped
+  with the side's next one, or a pair of moves forgotten before it. Each says how far the moves waiting then play: *all
+  46, to 37.c7* or *11 moves, stops at 20.Qh5*, with a bar. They are ranked by that count; at an equal count, the line
+  that costs less right after the repair comes first (the material two plies after it: a move that gives the queen away
+  for nothing comes after), then a letter or a square before the capture sign, another piece or a swap, and a pair last.
+  A pair is offered only when it lets the sheet play at least as far as the best of the others, for the three moves of
+  the other side at most that let it play furthest. The move chosen shows as an arrow on the board, and the mouse on a
+  candidate shows its moves.
+- **Its keys**: **Enter** takes the move chosen (an empty move field takes it too), **1** to **4** choose, *Correct by
+  hand* puts the first move waiting in the move field to be written as it should read, **Escape** leaves the moves
+  waiting for later (*Repair* or Ctrl+K *Repair the waiting moves* brings the panel back), **Ctrl+Z** takes a repair
+  back. After a repair the moves waiting are replayed: those that play become moves, and if another one cannot be played
+  the panel shows again for it.
+- **A pair forgotten.** When only one move of the other side lets the move waiting play, the panel says so: *21…Qh4 is
+  the only move after which Qxh4 plays as far*. When the moves forgotten are played on the board before it, the moves
+  waiting play at once. The moves of the side to move that fit before it are ordered by your analysis engine (a short
+  search of a few seconds in the background, never during one of your games played online), else by the games of your
+  databases' trees, else alphabetically; the first one is offered, and *Another move before it…* takes the one your
+  sheet has.
+- **Ctrl+V** of a whole sheet that stops at a move plays the moves up to it; the rest waits in orange, repaired the same
+  way. Opening a PGN file reads it as before: a line stops at its first illegal move.
+- **A pair inserted or removed.** The right button on a move of the notation offers *Insert two moves before…* (the move
+  field takes the two moves, one of each side: `Rf1 Qh4`) and *Remove this move and its reply*. Either way the rest of
+  the line is replayed, its comments and times kept; a move that no longer fits waits in orange, with the same panel,
+  and a variation of a move that no longer plays goes. *Retype this move…* (or a double click on a move) opens the move
+  field on it: another move takes its place and the rest is replayed. Ctrl+Z undoes each of them.
+
+**Clock times.** A time typed after the move, in the same field, is written with it: `Bd3 1:12` is the time left after
+the move (`[%clk]` in the PGN), `Bd3 +3:40` the time it took (`[%emt]`). `1:12` reads as hours and minutes when the
+game's TimeControl gives an hour or more, or none, and as minutes and seconds under an hour; `1:12:30` is always hours,
+minutes and seconds, and the time spent is `+m:ss` or `+h:mm:ss`. A time alone (`1:12`) goes on the move shown. A time
+that is none (`1:72`) is said in the field, and nothing is played. When the game has times, typed or read, they show
+small and grey after each move (not beside a tournament engine's evaluation, which says its own time), and in the player
+bars as for games played online. `1-0`, `0-1` or `1/2` typed in the move field and Enter is the game's result.
+
+**An event's games.** Ctrl+K *Prepare an event's games…* shows a sheet in place of the chosen database's list: the
+event, its site, the first round's date and the rounds' interval (all on one day, every day, every week), the time
+control as players write it (`90 min + 30 s`, `90+30`) or as the PGN does (`5400+30`), and the players, one per line
+with their Elo (`Martin, Paul 1920`; Tab completes a name from the database's). The pairings are a round robin, by
+FIDE's Berger tables (with an odd number of players, one rests each round; all the games are made at once), or round by
+round, as a Swiss: round 1 proposed by Elo (the top half against the bottom half) or as the players are listed (the
+first against the second…), a click on two players swapping them and ⇄ the colours of a board; Ctrl+K *Add a round to …*
+adds the next round, proposed by score, changed the same way. The preview shows a round's boards and how many games will
+be made. **Enter** makes them, empty, each with its headers: Event, Site, its round's Date, Round, Board, White, Black,
+their Elo, TimeControl and Result `*`, in one commit to the database; **Ctrl+Z** takes them back while none has moves;
+**Escape** leaves the sheet.
+
+Ctrl+K *Type the next game of …* opens the first game without moves on the Board. A strip above the notation says where
+it is: *Club championship 2024 · round 3, board 2 · Garcia – Martin · 9 of 28 typed*. **Ctrl+Enter** (*Save and next*)
+saves the game into the database and opens the next one without moves, in round and board order; **Ctrl+←** and
+**Ctrl+→** go to the game before and after. *Rounds* unfolds the grid of rounds and boards under the strip: grey a game
+typed, highlighted the one on the Board, plain one to type; a click opens it.
 
 ### Arrows and squares
 
@@ -1516,13 +1761,160 @@ starts a game from it once it can occur (the editor's check says why not otherwi
 
 On the study Board, Space or the play button beside the navigation buttons replays the game from the move shown, a
 move every 1, 2, 4 or 8 seconds (chosen beside the button, and kept); a commented move stays twice as long. Escape, a
-move key or a click on the board stops it, and it stops at the end of the line.
+move key or a click on the board stops it, and it stops at the end of the line. While a video or a lesson is beside the
+game, Space plays and pauses it instead (see [A video beside the game](#a-video-beside-the-game)).
 
 The games of a database's list replay one after the other as a display: in the list, Ctrl+K *Replay these games as a
 display* takes the games chosen, else the list as filtered. The board fills the page with the players above and below
 it, the move and the game's place in the list; nothing is to be clicked. Space pauses, the right arrow goes to the next
 game, Escape ends the display; after the last game it starts again, unless Ctrl+K *The display: stop after the last
 game* was chosen. Neither starts during a game played online or against an engine.
+
+### A video beside the game
+
+A video made elsewhere (a lesson filmed in the club, a stream, a commentary recorded with another program) can be
+attached to the game on the study Board and played beside it, in step with its moves.
+
+**Attaching it.** Ctrl+K *Attach a video…*, or *Attach a video…* in the menu of a move (right click in the notation),
+opens the system's file dialog. RookStudio plays MP4, MOV, MKV, WebM and Ogg files whose pictures are in H.264, HEVC,
+VP8, VP9 or AV1 and whose sound is in AAC, MP3, Opus, Vorbis or FLAC; another file is refused with what it is in. A card
+in the page then shows its name, its size and its length, and two choices:
+
+- *Copy it beside the database* (the default): the game's media folder keeps a copy of its own, which moves with the
+  database. A large file is copied in the background, with its progress; Escape stops the copy.
+- *Leave it where it is*: nothing is copied, and the game links to the file where it is. If the file is moved or
+  deleted, the video panel says so and offers *Find it…*.
+
+Enter attaches it, Escape cancels. The game then has a `[Media "…"]` header, which other programs ignore; Ctrl+S saves
+it with the game, as any change.
+
+**Where it is kept.** Beside the database, in a folder of its own: *Club 2024.fcgdb.media/k3v9x2qd/* (the letters are
+the game's, chosen once). A game of a PGN file keeps its media beside the file (*games.pgn.media/…*). A game saved
+nowhere yet keeps it in your profile until it is saved in a database, where it moves; a PGN file it is saved in gets a
+copy beside it. The folder holds the video (when copied) and `media.json`, which says where the video is and when each
+move is reached.
+
+**Watching it.** The video sits above the column's tabs, at the column's width, no higher than about 40 % of the window,
+and lower when the moves need the room: under it the notation keeps about eight lines of moves, a quarter of the window
+on a larger one. When the video would be smaller than 120 pixels, the Moves tab's symbol bars and its paragraph of keys
+give way to the moves: *Symbols ▸* brings the bars back, and the keys are in the tooltip of *(?)* beside it, and at F1.
+In a window too small even for that, the video folds to its title by itself, its sound and the board's following going
+on; its arrow shows it at 120 pixels all the same. The arrow at its left folds it (its sound goes on) and × closes it
+(Ctrl+K *Show the video* opens it again). The board stays where it is: one game at a time. Under the board:
+
+- *−10 s*, *▶ 06:40 / 18:05* (play or pause), *+10 s*, and *1× · 1.5×*: at 1.5× the voice keeps its pitch;
+- the timeline: a click or a drag goes there; a tick marks each move synced to it.
+
+<kbd>Space</kbd> plays and pauses while the video is there (it replays the game by itself otherwise),
+<kbd>Shift</kbd>+<kbd>←</kbd> and <kbd>Shift</kbd>+<kbd>→</kbd> go ten seconds back and on; these keys can be changed
+(see [Your keys, and settings back to their defaults](#your-keys-and-settings-back-to-their-defaults)). The video pauses
+when the Board is left.
+
+**Syncing it to the moves.** Turn on *Sync to the moves* over the video, and play it: when a move is reached on the
+video, click it in the notation, or press <kbd>→</kbd> to go to the next move. The move is marked at the video's time:
+*▶ 6:40* in small blue before it. A right click on the mark, or on the move, offers *Remove its time*. Turn *Sync to the
+moves* off to watch.
+
+**Playing it back.** Sync off and the video playing, the board goes to the latest marked move whose time has passed, and
+the notation shows it. A click on a marked move, or on its *▶ 6:40*, goes to its moment in the video; a move without a
+mark does nothing to the video. A mark stays on its move whatever is added, deleted or commented elsewhere in the game;
+it is lost only when a move leading to it is changed.
+
+**Copies and deletions.** A game saved as a copy in another database (Ctrl+Shift+S), or copied there from the Databases
+page, takes a copy of its media folder along: the two games share nothing. A copy in the same database gets a folder of
+its own. Deleting a game leaves its media folder beside the database, even after the database is compacted: delete the
+folder yourself when you no longer want it.
+
+**The page of the game.** *Export…*, *HTML page*: a game with a video is saved as a folder, `index.html` and the video
+beside it (copied in, even when it was linked). In the browser, the board follows the video as in RookStudio, and a
+click on a marked move goes to its moment; Space plays and pauses. A game without a video stays one file. The PDF prints
+the game, without the video.
+
+During your own game on Lichess the video panel stays closed. Other programs call this attaching media to a game, or
+video sync.
+
+### A lesson recorded on the board
+
+A trainer explains a game aloud. On the study Board, RookStudio records the voice and the board together: the moves
+played, the arrows and squares drawn, and the going back and forth through the game, each at its moment. Played back,
+the board follows the voice, and a click on a move goes to the moment it was shown. Nothing leaves the computer.
+
+**The microphone.** *Settings* > *Appearance* > *Microphone*, under the sounds: the system's default, or a microphone by
+name (↻ looks for one just connected). *Test the microphone* shows its level while you speak; nothing is recorded, and
+the test stops when you leave the page. On macOS the system asks once whether RookStudio may use the microphone; on
+Windows, a microphone kept from desktop apps is allowed in Windows' *Settings › Privacy & security › Microphone*. If the
+microphone cannot be found or opened, Ctrl+R shows a card that says which one and where it is chosen, and *Open the
+Microphone setting* goes there.
+
+**Recording.** <kbd>Ctrl</kbd>+<kbd>R</kbd> on the Board starts. Under the board, the recording bar: a red dot while the
+microphone listens, *Recording 04:12*, the chapter (*chapter 2 · Black's plan*), the microphone's name and its level.
+Meanwhile, on a game with a video or a lesson already, the panel above the column's tabs lists the lesson's chapters so
+far; the video waits for the end of the recording. Then explain, and use the board as usual:
+
+- the moves you play enter the game where you play them, as variations when they leave it;
+- the arrows and squares you draw (right button: Shift red, Alt blue, both yellow) are recorded as you draw them;
+- going back and forth (the arrows, a click on a move) is recorded too: the playback follows it.
+
+*Pause* stops the voice and its clock; *Resume* goes on. *New chapter* (<kbd>Alt</kbd>+<kbd>C</kbd> while recording)
+starts a chapter at that moment: its title is typed in place and Enter keeps it; Escape keeps its default name, *Chapter
+3*, which the bar then shows alone (*chapter 3*, and *chapter 2 · Black's plan* once named). You may write comments
+meanwhile; they are kept, not recorded. Undoing and deleting moves are refused while recording, since they would rewrite
+what the lesson has already said. <kbd>Ctrl</kbd>+<kbd>R</kbd> again (or *Stop*) ends the recording; the panel then
+plays it back, or shows the video again if it showed one before, the lesson a click away on *Lesson · Video*. After it,
+<kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back all the moves the recording added, in one step; the voice and what it showed on
+the board stay, and the moments showing a move no longer in the game are skipped when it plays, which it says once.
+
+A game has one lesson. <kbd>Ctrl</kbd>+<kbd>R</kbd> on a game that has one continues it at its end, in a new chapter,
+and the bar says so.
+
+**Where it is kept.** In the game's media folder, beside its database (see [A video beside the
+game](#a-video-beside-the-game)): the voice (Ogg Opus, about 11 MB an hour), and what it showed on the board, moment by
+moment, with its chapters in `media.json`. The game names its folder in its `[Media "…"]` header; save the game (Ctrl+S)
+as for any change. The voice and the board's changes are written as they come: if RookStudio or the computer stops
+during a recording, at most a few seconds are lost, and the next time the game is on the Board a card offers *A
+recording was interrupted at 12:40*: *Keep it* (its moves come back into the game) or *Remove it*, the files that go
+named first.
+
+**Playing it back.** The panel plays the lesson with the video's controls: *−10 s*, *▶ 06:40 / 18:05*, *+10 s*, *1× ·
+1.5×*, and the timeline, a tick at each chapter. In place of a picture, the chapters: *1 · The French advance (0:00)*,
+*Chapter 2 (4:00)* for one that kept its default name…, the current one in blue, each a click away. The board follows
+the voice: its positions, arrows and squares as they were. A click on a move goes to the first moment the lesson showed
+it (its tooltip says when); a move it never showed does nothing. *▶ 6:40* before a move marks, sparsely, the first move
+of each chapter and the moves the lesson stays on ten seconds or more the first time it shows them, where the voice
+talks about them. <kbd>Space</kbd> plays and pauses, <kbd>Shift</kbd>+<kbd>←</kbd> and <kbd>Shift</kbd>+<kbd>→</kbd> go
+ten seconds back and on, <kbd>Alt</kbd>+<kbd>←</kbd> and <kbd>Alt</kbd>+<kbd>→</kbd> go to the chapter before and the
+next (also in Ctrl+K). Your own gestures on the board pause the lesson and act as usual; ▶ goes on from where it was. A
+game with a video and a lesson plays one at a time: *Lesson · Video* in the panel's title, a click on the other choosing
+it.
+
+**Removing it.** Ctrl+K *Remove the lesson…*, or the same line in a move's menu: a card shows its length, its chapters,
+how many board changes it holds, and the files that go; Enter removes them. The moves it added stay in the game, and a
+video attached stays.
+
+**The page of the game.** *Export…*, *HTML page*: a game with a lesson is saved as a folder, `index.html`, the voice and
+the pictures beside it. In the browser the lesson replays as in RookStudio: the board follows the voice (moves, arrows,
+squares), the chapters are listed, a click on a move goes to its moment, Space and Shift+arrows work. The PDF prints the
+game and its pictures, not the lesson.
+
+There is no recording, and no playback panel, during your own game on Lichess. Other programs call this a screen
+recording, a voice-over or an audio commentary.
+
+### A picture in a comment
+
+A photo of the tournament hall, a scan of a score sheet, a drawing: a comment can show a picture under it.
+
+While writing a comment, <kbd>Ctrl</kbd>+<kbd>L</kbd> opens the card of links: choose *A picture…*, type its caption if
+you like (none is fine), then *Choose the picture…*: the system's file dialog takes a JPEG or PNG file. RookStudio
+copies it into the game's media folder (*pictures/*), and the comment keeps a command that names it,
+`[%rs picture "pictures/round3.jpg" "caption"]`, which other programs drop. Enter keeps the comment.
+
+The picture shows under the comment in the notation, about 96 pixels high, its caption under it. A click enlarges it
+over the notation; a click or Escape brings the moves back. A right click offers *Take the picture out of the comment*
+(its file stays in the folder). A picture whose file is missing shows its name and *Find it…*, which puts the file you
+choose where the comment expects it.
+
+The page of the game (*Export…*, *HTML page*) becomes a folder with its pictures, a click enlarging them in the page;
+the PDF prints them under their comments.
 
 ### Headers
 
@@ -1539,7 +1931,8 @@ Ctrl+S saves the game where it belongs: a game opened from a database goes back 
 a PGN file goes back into the file, at its place (the file is written again at once, its other games as they are).
 Any other game opens a menu under *Save*, where Enter takes the first line: one of your databases (the one of last
 time first), a new PGN file, or the end of a PGN file. Ctrl+Shift+S saves a copy of any game elsewhere. A game without
-players opens its headers first.
+players opens its headers first. A game's media (its video, its lesson, its comments' pictures) go with it, a copy
+taking a copy of them: see [A video beside the game](#a-video-beside-the-game).
 
 A database that another program writes to is read-only meanwhile: the game stays changed here until it can be saved.
 
@@ -1597,7 +1990,8 @@ catalogue](#the-openings-catalogue)).
 The References tab looks for the strongest games of the position in your databases, in the background: the
 strongest first (by the players' mean rating), then the newest; a click opens one. Early in the opening, too many
 games reach the position to look for the strongest: the Tree tab tells more. *All the games of the position in “…”*
-lists them in the database.
+lists them in the database. To write them into the game, see [A game annotated with earlier
+games](#a-game-annotated-with-earlier-games).
 
 ### The Endgames tab
 
@@ -1817,6 +2211,59 @@ pieces), up to a move. A line under the button sums them up; *The settings as th
 runs in the background; what an annotator wrote stays (a move they judged keeps its symbol), and Ctrl+Z takes the
 whole annotation back.
 
+### A game annotated with earlier games
+
+Ctrl+K *Annotate with earlier games…* on the study Board writes into the game what the earlier games of its line played.
+A sheet takes the place of the moves: what will be written shows in blue in a preview of the notation, the settings
+beside it (under it when the column is narrow), and a line says what is read (*Read in My databases: 3 databases,
+2,400,000 games*). The databases are read in the background, with the positions read so far; Escape cancels. **Enter**
+writes it all, **Escape** goes back. Ctrl+Z takes it all back at once, and *Clean the game…* removes the variations and
+comments later.
+
+- **The departures, as short variations** (proposed). The game's line is walked from its first move to its novelty. At
+  each move where earlier games played another move more often than the game's (a tie leaves the game on the main road:
+  nothing is written), the strongest game of another move (the players' mean rating, then the newest, as the References
+  tab says), when rated above the game's players (any game when the game has no ratings), has its next moves written as
+  a variation, six plies by default, ending with its players, year and result: *(6.Be2 cxd4 7.cxd4 Nh6 8.b3 Nf5 Sorel –
+  Vidal, 2019, ½-½)*. The moves are counted in every source, Lichess's masters too. One a move at most. At the novelty,
+  the newest game that had reached the position, whatever its strength, *the last game known here*. A variation the game
+  already starts with the same move is left as it is.
+- **The games followed, as comments.** Shorter to read: where the strongest game that had followed the line so far stops
+  following it, its name after the last move they shared, *so far: Kovacs – Ibarra, 2022, 1-0*; then the next strongest
+  that still follows, up to the novelty.
+
+In both, the novelty gets **N**: the first move no earlier game had played, unless an earlier game reached the position
+after it by other moves, as the review's theory says; a move that has N already keeps one. A comment before the first
+move says how far theory went: *Earlier games of My databases: 1,860 games up to 10…Kb8; the game leaves theory at
+11.Bh3.* A theory move is one at least five earlier games played (a setting, 1 to 100). The comments are written plain,
+or in the interface's language where the comment has languages marked already (see [A comment in several
+languages](#a-comment-in-several-languages)). A click on a reference's players opens their game, when it comes from one
+of your databases.
+
+**Earlier** means played before the game's date, compared on what both dates tell: a game of the same year without its
+month is not counted; a game without a date counts as earlier, and a game to annotate without a date takes every game.
+The game itself and its copies never count: its own record, a game of its year that alone played its novelty, and, for a
+game without a date, a game of the same players and length. Early in the opening, positions that more than a tenth of
+the games reach (or more than 50,000) have no reference: the strongest game there played another opening, and the Tree
+tab tells more.
+
+**Read in.** *My databases* (every database of yours on the Databases page), *A chosen database…* (one more, or alone: a
+tournament's, a file opened, one of yours), and *Lichess · Masters* once your Lichess account is linked, unticked by
+default. The masters are asked with one request for each position of the line and one more for each reference written,
+one at a time, and the sheet counts them (*Lichess Masters: 23 requests*). Only the position's FEN goes to Lichess, with
+your token, and nothing of your databases; the masters' games of the years before the game's are counted. If Lichess
+stops answering, the sheet says where and why, and your databases go on alone. The command is refused while one of your
+games is played on Lichess. Without a database, the sheet says so and offers to choose one. The settings are kept for
+the next time; *The settings as they came* puts them back.
+
+**Many games.** In the Databases list, Ctrl+K *Annotate with earlier games…* does the same for the chosen games, the
+filter or the whole database, with the same settings, in the background with its progress and *Cancel*. Over 1,000 games
+a version of the database is kept first; Ctrl+Z undoes it in one gesture. Lichess is not offered there: a request for
+each position of each game would be too many. When the database annotated is one of those read, each game counts the
+others by their date, never itself.
+
+Other programs call these games reference games, and the first move no earlier game played a novelty (TN).
+
 ### Every move explained
 
 *Explain every move*, in the *Review* tab (or Ctrl+K), gives each move of the game a line, in the *Explained* tab beside
@@ -1883,7 +2330,11 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
   curve, the clocks. Its weight is estimated before it is saved. From the Databases page, or from the Board page when
   its game was opened from a database's list, the page holds this game or the filter's games, chosen in a list at its
   top (<kbd>Page Up</kbd>, <kbd>Page Down</kbd>); beyond 200 games it would be too heavy to open, and the sheet asks: a
-  page per game in a folder, with their list (`index.html`), or the first 200.
+  page per game in a folder, with their list (`index.html`), or the first 200. A game with a video, a lesson or
+  pictures in its comments is saved as a folder: the page, `index.html`, which replays the game in step with its video
+  or its lesson, and its media beside it (see [A video beside the game](#a-video-beside-the-game), [A lesson recorded on
+  the board](#a-lesson-recorded-on-the-board)). A game with comments in several languages shows the language of the
+  reader's browser.
 - **Diagram, PNG or SVG**: the position shown, with the arrows and squares drawn at that move (the right button), the
   coordinates, a dot beside the edge of the side to move, Black below when it is Black's move (if ticked), the last move
   (if ticked) and a caption under the board, which starts as *White to play* and is written as you like (*White to play
@@ -1900,10 +2351,12 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
   (Enter, <kbd>Ctrl</kbd>+<kbd>P</kbd>) gives it to the system's reader, which prints; *Save the PDF…* keeps it where
   you choose. The paper is A4 or Letter, as the system's language and country have it, or as chosen. A game is printed
   in one or two columns, its headers at the top of the page, with diagrams at its key moments (the review's mistakes,
-  else the moves marked !!, ??, ? and !), at each comment with arrows or squares (or `[#]`), every 10 moves, or none;
-  the assistant's comments and the evaluations beside the moves when ticked. Its text can be selected and copied: its
-  fonts are embedded, Inter, and the system's Chinese font when the page has Chinese characters. When the system has no
-  reader of PDF files, the PDF is saved and its folder opens.
+  else the moves marked !!, ??, ? and !), at each comment with arrows or squares (or `[#]`, or a diagram marked with
+  Ctrl+D), every 10 moves, or none; the assistant's comments and the evaluations beside the moves when ticked; the
+  comments' pictures under them; a comment written in several languages in the interface's language or in all of them
+  (*Comments in*). Its text can be selected and copied: its fonts are embedded, Inter, and the system's Chinese font
+  when the page has Chinese characters. When the system has no reader of PDF files, the PDF is saved and its folder
+  opens.
 - **PGN**, from the Databases page: the chosen game or the filter's games. *Write the names in the games* (off at
   first, the games as they were read) writes White and Black as the database's table of names has them (see
   [Players' names](#players-names)), with the players' FIDE ids and titles when it knows them; the database itself
@@ -2423,8 +2876,9 @@ read, nothing is written beside them; an archive is unpacked while it is read. T
 typed on the card (Enter in the field starts the copy) and not kept; a wrong one is said there at once, to be typed
 again, before anything is copied.
 
-The copy keeps the moves and their variations, the comments before and after the moves (a text in several languages:
-English first, the others after it), the symbols, the coloured squares and arrows, the clocks and the time spent, the
+The copy keeps the moves and their variations, the comments before and after the moves (a text in several languages
+keeps each in its own, see [A comment in several languages](#a-comment-in-several-languages)), the symbols, the
+coloured squares and arrows, the clocks and the time spent, the
 engines' evaluations, the medals (a *Medals* tag), the critical positions and the time controls. Training questions,
 pictures, sounds and videos, web links, games quoted, pawn structures and piece paths, variation colours and the
 texts (articles) stay out: the report at the end counts them by kind. Imported again (new games added in ChessBase

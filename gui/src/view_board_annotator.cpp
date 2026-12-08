@@ -16,6 +16,7 @@
 
 #include "app.hpp"
 #include "board_text.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
 #include "notation_view.hpp"
@@ -116,6 +117,7 @@ void App::drawFoldButtons() {
     if (row > ImGui::GetContentRegionAvail().x) {
         if (ImGui::SmallButton(fmt::format("{} ▾##fold_menu", label).c_str())) ImGui::OpenPopup("##fold_choices");
         if (!key_tip.empty()) ImGui::SetItemTooltip("%s", key_tip.c_str());
+        ui::topic(guide::topics::AnnotatorTools);
         if (ImGui::BeginPopup("##fold_choices")) {
             for (const auto& c : choices) {
                 if (ImGui::MenuItem(c.label.c_str())) act(c.what);
@@ -128,10 +130,12 @@ void App::drawFoldButtons() {
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("%s", label);
     if (!key_tip.empty()) ImGui::SetItemTooltip("%s", key_tip.c_str());
+    ui::topic(guide::topics::AnnotatorTools);
     for (const auto& c : choices) {
         ImGui::SameLine(0, px(4));
         if (ImGui::SmallButton(c.label.c_str())) act(c.what);
         ImGui::SetItemTooltip("%s", c.tip);
+        ui::topic(guide::topics::AnnotatorTools);
     }
 }
 

@@ -286,7 +286,7 @@ void App::drawEarlierSettings(EarlierSettings& s, bool board) {
                                        "reference written. Each position's FEN goes to Lichess with your token, "
                                        "nothing of your databases."));
         if (!linked) {
-            ImGui::TextDisabled("%s", TR("Lichess · Masters: link your account in Settings first."));
+            ImGui::TextDisabled("%s", TR("Lichess · Masters: link your account on the Lichess page first."));
             ImGui::SameLine();
             if (ImGui::SmallButton(TR("Lichess ›"))) page_ = Page::Lichess;
         } else if (!lichess_.explorer) {
@@ -335,8 +335,7 @@ void App::drawEarlierSettings(EarlierSettings& s, bool board) {
 }
 
 void App::drawBoardEarlier() {
-    // F1: the annotation's section of the guide, until the guide has this one's.
-    const ui::TopicRegion topic(guide::topics::Annotation);
+    const ui::TopicRegion topic(guide::topics::EarlierGames);
     auto& b = board_;
     loadBoardSettings();
     auto& s = b.settings.earlier;
@@ -607,7 +606,7 @@ bool App::drawEarlierListSheet(std::size_t index) {
     if (!db_earlier_) return false;
     auto& s = shelf();
     if (db_earlier_->folder != s.entries()[index].folder) return false;
-    const ui::TopicRegion topic(guide::topics::Annotation);
+    const ui::TopicRegion topic(guide::topics::EarlierGames);
     auto& c       = *db_earlier_;
     const auto db = s.open(index);
     if (!db) {

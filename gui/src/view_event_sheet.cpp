@@ -185,7 +185,7 @@ bool App::drawEventSheet(std::size_t index) {
     if (index >= s.entries().size() || event_sheet_->folder != s.entries()[index].folder) return false;
     auto& sh = *event_sheet_;
     loadEvents();
-    const ui::TopicRegion region(guide::topics::GameList);
+    const ui::TopicRegion region(guide::topics::ScoreSheets);
     const bool next_round     = sh.next_round_of && *sh.next_round_of < events_.size();
     const EventRecord* record = next_round ? &events_[*sh.next_round_of] : nullptr;
 
@@ -645,7 +645,7 @@ void App::drawEventStrip() {
         return p >= 0 && p < static_cast<int>(e.spec.players.size()) ? e.spec.players[static_cast<std::size_t>(p)].name
                                                                      : std::string("?");
     };
-    const ui::TopicRegion region(guide::topics::Notation);
+    const ui::TopicRegion region(guide::topics::ScoreSheets);
     ImGui::PushStyleColor(ImGuiCol_ChildBg, (ui::ACCENT & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 36));
     ImGui::BeginChild("##event_strip", ImVec2(0, 0),
                       ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysUseWindowPadding);

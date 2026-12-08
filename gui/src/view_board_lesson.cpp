@@ -1,15 +1,16 @@
 // A lesson recorded on the board (#186, mockup M24, board "Lesson"). Ctrl+R records together the voice (the microphone
-// chosen in Settings › Sounds), the moves played (they enter the game, variations included), the arrows and squares
-// drawn, and the board's going back and forth, each a step of the game's media folder's lesson at its time of the
-// voice; Ctrl+R again stops. Under the board, the recording bar: a red dot while the microphone listens, the time, the
-// chapter and the microphone, its level; Stop, Pause, New chapter (Alt+C, its title typed in place). Ctrl+Z is refused
-// while it records (it would rewrite what was said), and after it takes back the recording's edits of the game in one
-// step; the voice and its steps stay. A game that has a lesson continues it at its end, in a new chapter.
+// chosen in Settings › Appearance › Microphone), the moves played (they enter the game, variations included), the
+// arrows and squares drawn, and the board's going back and forth, each a step of the game's media folder's lesson at
+// its time of the voice; Ctrl+R again stops. Under the board, the recording bar: a red dot while the microphone
+// listens, the time, the chapter and the microphone, its level; Stop, Pause, New chapter (Alt+C, its title typed in
+// place). Ctrl+Z is refused while it records (it would rewrite what was said), and after it takes back the recording's
+// edits of the game in one step; the voice and its steps stay. A game that has a lesson continues it at its end, in a
+// new chapter.
 //
 // What it writes goes to the folder as it comes (the voice, flushed every two seconds; the steps, a line each in the
 // journal): a recording cut short is offered back on its game, to keep (its moves given back to the game) or remove,
-// with a preview of what goes. Without a microphone, a card says which one is missing and opens Settings › Sounds (R6).
-// Never during the user's own online game (R17). Nothing leaves the machine.
+// with a preview of what goes. Without a microphone, a card says which one is missing and opens Settings › Appearance ›
+// Microphone (R6). Never during the user's own online game (R17). Nothing leaves the machine.
 
 #include <algorithm>
 #include <cmath>
@@ -25,6 +26,7 @@
 #include <study/game_tree.hpp>
 
 #include "app.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
 #include "keyboard.hpp"
@@ -126,7 +128,7 @@ void App::startLessonRecording() {
     std::string error;
     if (!recorder->start(file, continuing ? folder / utf8Path(media.lesson->voice) : fs::path(), error)) {
         if (recorder->microphoneFailed()) {
-            // R6: which microphone, and Settings › Sounds a click away.
+            // R6: which microphone, and Settings › Appearance › Microphone a click away.
             LessonCard card;
             card.kind    = LessonCard::Kind::NoMicrophone;
             card.text    = error;
@@ -181,7 +183,7 @@ void App::startLessonRecording() {
 }
 
 void App::pollLesson() {
-    // Settings › Sounds' meter: stopped once its page is left.
+    // The meter of Settings › Appearance › Microphone: stopped once its page is left.
     if (mic_meter_.on() && ImGui::GetFrameCount() - mic_meter_drawn_ > 2) mic_meter_.stop();
     if (!lesson_rec_) return;
     auto& r = *lesson_rec_;
@@ -317,6 +319,7 @@ float App::lessonBarHeight() const {
 
 void App::drawLessonBar(float width) {
     if (!lesson_rec_) return;
+    const ui::TopicRegion topic(guide::topics::LessonRecorded);
     auto& r          = *lesson_rec_;
     auto& rec        = *r.recorder;
     const bool still = rec.paused();
@@ -356,7 +359,7 @@ void App::drawLessonBar(float width) {
                                   .c_str());
     ImGui::SameLine();
     ImGui::TextDisabled("%s", trf("microphone: {}", rec.sourceName()).c_str());
-    ImGui::SetItemTooltip("%s", TR("Chosen in Settings › Sounds"));
+    ImGui::SetItemTooltip("%s", TR("Chosen in Settings › Appearance › Microphone"));
     // The level: four bars.
     ImGui::SameLine();
     {
@@ -411,7 +414,7 @@ void App::drawLessonBar(float width) {
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
                            trf("Nothing is heard from “{}”: is it muted, or kept from RookStudio by the system's "
-                               "privacy settings? Settings › Sounds tests it.",
+                               "privacy settings? Settings › Appearance › Microphone tests it.",
                                rec.sourceName())
                                .c_str());
         ImGui::PopTextWrapPos();
@@ -527,6 +530,7 @@ void App::openSoundsSettings() {
 void App::drawLessonCard() {
     if (!lesson_card_) return;
     auto& c = *lesson_card_;
+    const ui::TopicRegion topic(guide::topics::LessonRecorded);
     ImGui::PushStyleColor(ImGuiCol_Border, ImGui::ColorConvertU32ToFloat4(
                                                c.kind == LessonCard::Kind::NoMicrophone ? ui::WARN : ui::ACCENT));
     ImGui::BeginChild("##lesson_card", ImVec2(0, 0),
@@ -541,9 +545,11 @@ void App::drawLessonCard() {
             ImGui::TextUnformatted(TR("The lesson cannot be recorded"));
             ImGui::PopFont();
             ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", c.text.c_str());
-            enter = ImGui::Button(fmt::format("{} · {}", TR("Open Settings › Sounds"), TR("Enter")).c_str());
-            ImGui::SameLine();
-            escape = ImGui::Button(fmt::format("{} · Esc", TR("Close")).c_str());
+            // The place in full in the text above; the button short enough for a narrow column.
+            enter = ImGui::Button(fmt::format("{} · {}", TR("Open the Microphone setting"), TR("Enter")).c_str());
+            const auto close = fmt::format("{} · Esc", TR("Close"));
+            ui::sameLineOrWrap(close.c_str());  // beside it when the column has the room
+            escape = ImGui::Button(close.c_str());
             break;
         }
         case LessonCard::Kind::Interrupted: {

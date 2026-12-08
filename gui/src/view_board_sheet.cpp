@@ -620,7 +620,7 @@ void App::drawRepairPanel() {
     const auto end      = study::lineEnd(b.tree, b.line, b.chess960);
     const auto first    = waitingLabel(end, pending->front().san);
     const auto n_after  = pending->size() - 1;
-    const ui::TopicRegion region(guide::topics::Notation);
+    const ui::TopicRegion region(guide::topics::ScoreSheets);
     if (b.repair_hidden) {
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(waitingColour()), "%s",
                            (n_after > 0 ? trn("{} waits, with {} move after it", "{} waits, with {} moves after it",

@@ -1,11 +1,11 @@
 #pragma once
 
-// A lesson's voice recorded on the board (#186, mockup M24, board "Lesson"): the microphone chosen in Settings › Sounds
-// (or the system's default), read through SDL3's recording, mono at 48 kHz, on a thread of its own; encoded in Opus by
-// libopus at about 24 kbit/s in its voice mode, and written as it comes by FFmpeg's Ogg muxer, a page each second, the
-// file flushed every two seconds: a recording cut short keeps what was said up to then. A lesson continued is written
-// into a new file that starts with the lesson's voice as it was, its new part after it. Nothing leaves the machine.
-// Without FFmpeg and libopus (FCG_VIDEO off), start() says the build cannot record.
+// A lesson's voice recorded on the board (#186, mockup M24, board "Lesson"): the microphone chosen in Settings ›
+// Appearance › Microphone (or the system's default), read through SDL3's recording, mono at 48 kHz, on a thread of its
+// own; encoded in Opus by libopus at about 24 kbit/s in its voice mode, and written as it comes by FFmpeg's Ogg muxer,
+// a page each second, the file flushed every two seconds: a recording cut short keeps what was said up to then. A
+// lesson continued is written into a new file that starts with the lesson's voice as it was, its new part after it.
+// Nothing leaves the machine. Without FFmpeg and libopus (FCG_VIDEO off), start() says the build cannot record.
 
 #include <filesystem>
 #include <memory>
@@ -53,7 +53,7 @@ class AudioSource {
 [[nodiscard]] bool chapterNamed(std::size_t index, const std::string& title);
 [[nodiscard]] std::string chapterName(std::size_t index, const std::string& title);
 
-// A microphone heard without recording: the level meter of Settings › Sounds, while it is tested.
+// A microphone heard without recording: the level meter of Settings › Appearance › Microphone, while it is tested.
 class Meter {
    public:
     Meter();

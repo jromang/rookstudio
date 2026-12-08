@@ -417,8 +417,7 @@ void App::closeBoardMerge() {
 }
 
 void App::drawBoardMerge() {
-    // F1: the variations' section of the guide, until the guide has this one's.
-    const ui::TopicRegion topic(guide::topics::Variations);
+    const ui::TopicRegion topic(guide::topics::MergeCompare);
     auto& b = board_;
     if (!merge_ || merge_->serial != board_game_serial_) {
         closeBoardMerge();
@@ -586,8 +585,9 @@ void App::drawBoardMerge() {
                                        "merging or joining games."));
         ImGui::SameLine();
         const bool back = ImGui::Button(TR("Esc"));
-        const auto box  = trf("each variation cut {} plies after the departure ({} moves added)", MERGE_CUT,
-                              ui::exactCount(found.cut.moves));
+        const auto box  = trn("each variation cut {} plies after the departure ({} move added)",
+                              "each variation cut {} plies after the departure ({} moves added)", found.cut.moves,
+                              MERGE_CUT, ui::exactCount(found.cut.moves));
         // The box, its words wrapped beside it, a click on them ticking it too.
         ui::sameLineOrWrap(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x +
                            std::min(ImGui::CalcTextSize(box.c_str()).x, px(220)));
@@ -816,7 +816,7 @@ void App::compareChosenGame(std::size_t index, const std::vector<study::GameId>&
 }
 
 void App::drawComparePick() {
-    const ui::TopicRegion topic(guide::topics::Variations);
+    const ui::TopicRegion topic(guide::topics::MergeCompare);
     auto& p = *compare_pick_;
     ImGui::TextUnformatted(TR("Compare with…"));
     ImGui::SameLine();
@@ -901,8 +901,7 @@ void App::drawBoardCompare() {
         drawComparePick();
         return;
     }
-    // F1: the variations' section of the guide, until the guide has this one's.
-    const ui::TopicRegion topic(guide::topics::Variations);
+    const ui::TopicRegion topic(guide::topics::MergeCompare);
     auto& b = board_;
     if (!compare_ || compare_->serial != board_game_serial_) {
         closeCompare();

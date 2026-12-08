@@ -437,6 +437,11 @@ void App::frame() {
         } else if (w.rfind("board-tab=", 0) == 0) {  // the Board page's moves card on a tab: moves, table, review
             const auto tab  = w.substr(10);
             board_.open_tab = tab == "table" ? 2 : tab == "review" ? 3 : tab == "games" ? 1 : 0;
+        } else if (w.rfind("board-merge", 0) == 0 || w.rfind("board-compare", 0) == 0) {
+            // A PGN file's first game on the Board, the others merged into it (#189): board-merge=FILE shows the merge,
+            // board-merge-cut=FILE with its box ticked, board-merged=FILE merged; board-compare=FILE compares it with
+            // the second, board-compare-b=FILE showing B's position.
+            if (const auto eq = w.find('='); eq != std::string::npos) focusMerge(w.substr(0, eq), w.substr(eq + 1));
         } else if (w.rfind("board-preview=", 0) == 0) {  // a line shown on the Board page: board-preview=e2e4,e7e5
             BoardPreview p;
             p.ply = p.at = board_.ply;

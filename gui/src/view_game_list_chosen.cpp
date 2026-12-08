@@ -462,6 +462,8 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
     }
     if (std::exchange(db_clean_asked_, false) && !linked) openCleanSheet(index, targets);
     if (std::exchange(db_earlier_asked_, false) && !linked) openEarlierListSheet(index, targets);
+    if (std::exchange(db_merge_asked_, false)) mergeChosenGames(index, targets);  // #189
+    if (std::exchange(db_compare_asked_, false)) compareChosenGame(index, targets);
     if (db_copy_asked_ && !targets.empty()) {
         db_copy_moves_ = db_copy_asked_ == 2 && !linked;
         copy_menu      = true;

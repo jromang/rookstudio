@@ -1325,7 +1325,9 @@ void App::drawBoardPage() {
             ImGui::SetKeyOwner(ImGuiKey_KeypadEnter, owner);
         }
         const int before = b.ply;
-        b.ply            = stepPly(navKeys(b.flip, !chessBoard()), b.ply, total);
+        // B's column of a comparison (#189): ← → are its own.
+        if (!(b.compare_open && compare_ && compare_->column == 1))
+            b.ply = stepPly(navKeys(b.flip, !chessBoard()), b.ply, total);
         if (chessBoard() && keys::pressedAnywhere("flip")) b.flip = !b.flip;
         if (b.ply != before) b.preview.reset();
         if (ImGui::IsKeyPressed(ImGuiKey_Escape)) {
@@ -1334,7 +1336,7 @@ void App::drawBoardPage() {
             else if (b.selected)
                 b.selected.reset();
             else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit &&
-                     !b.clean_open && !b.earlier_open && !repairShown())
+                     !b.clean_open && !b.earlier_open && !b.merge_open && !b.compare_open && !repairShown())
                 backToMosaic();  // a game followed from a mosaic: back to it (#86)
         }
         if (ImGui::IsKeyPressed(ImGuiKey_N, false) && !ImGui::GetIO().KeyCtrl &&
@@ -1398,7 +1400,17 @@ void App::drawBoardPage() {
         add(main.header("TimeControl"));
         add((main.header("ECO").empty() ? "" : main.header("ECO") + " ") + main.header("Opening"));
         if (!main.final_comment.empty() && main.final_comment.size() < 60) add(main.final_comment);
-        if (!line.empty()) ImGui::TextDisabled("%s", line.c_str());
+        if (compareShowsB()) {
+            // B's position on the board during a comparison (#189): its game named, A unchanged.
+            const auto& other = compare_->b;
+            line              = trf("B · {}", other.title);
+            if (compare_->b_ply > 0)
+                line += " · " + numberedPly(other.tree.main, b.chess960, static_cast<std::size_t>(compare_->b_ply));
+            line += "  ·  " + std::string(TR("A stays the Board's game"));
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", line.c_str());
+        } else if (!line.empty()) {
+            ImGui::TextDisabled("%s", line.c_str());
+        }
         if (board_broadcast_) {  // a broadcast's game, followed live (M4, board 4)
             if (!line.empty()) ImGui::SameLine();
             drawBoardBroadcastLine();
@@ -3098,8 +3110,10 @@ void App::drawBoardMoves(float height) {
     const float strip = b.ply > 0 && b.ply <= total && b.game_tab != 3 && b.game_tab != 4 ? thisMoveHeight() : 0.0f;
     const float chips =
         chessBoard() && b.game_tab == 0 && hasPlayerEvaluations(main) ? ImGui::GetFrameHeightWithSpacing() : 0.0f;
-    if (chessBoard() && b.game_tab == 0) drawBoardNagBar();  // the move field is the column's, above its tabs
-    if (chessBoard() && b.game_tab == 0) drawBoardFindBar();
+    // The symbols and the search are the moves': not over a sheet that takes their place (#189).
+    const bool sheet = b.merge_open || b.compare_open;
+    if (chessBoard() && b.game_tab == 0 && !sheet) drawBoardNagBar();  // the move field is the column's, above its tabs
+    if (chessBoard() && b.game_tab == 0 && !sheet) drawBoardFindBar();
     ImGui::BeginChild("##board_moves", ImVec2(0, -(strip + chips)), ImGuiChildFlags_Borders);
     // The comment editor, its languages' tabs too (#190): the notation's topic, where comments are told.
     std::optional<ui::TopicRegion> moves_region(std::in_place, b.comment_edit              ? guide::topics::Notation
@@ -3111,6 +3125,10 @@ void App::drawBoardMoves(float height) {
         drawBoardExplained();
     } else if (b.game_tab == 2) {
         drawBoardTable();
+    } else if (b.compare_open && chessBoard() && b.game_tab == 0) {
+        drawBoardCompare();  // in place of the moves (#189)
+    } else if (b.merge_open && chessBoard() && b.game_tab == 0) {
+        drawBoardMerge();  // in place of the moves (#189)
     } else if (b.earlier_open && chessBoard() && b.game_tab == 0) {
         drawBoardEarlier();  // in place of the moves (#188)
     } else if (b.clean_open && chessBoard() && b.game_tab == 0) {

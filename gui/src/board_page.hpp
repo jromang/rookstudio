@@ -432,6 +432,9 @@ struct BoardPage {
     bool clean_after = false;
     // The sheet that annotates the game with earlier games, in place of the moves (#188).
     bool earlier_open = false;
+    // Games merged into this one, two games compared, in place of the moves (#189).
+    bool merge_open   = false;
+    bool compare_open = false;
     // Ctrl+L in a comment (#185): the card that inserts a link, its tab (0 a game, 1 a web page), the game picked.
     bool link_card = false;
     int link_tab   = 0;

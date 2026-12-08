@@ -554,6 +554,7 @@ build/fcg-study-bench maintenance <database>                   # its check, dupl
 build/fcg-study-bench compact <database>                       # compacted in place: work on a copy
 build/fcg-study-bench fide <players_list.zip> <list.bin>       # FIDE's list read into RookStudio's file
 build/fcg-study-bench fide-names <database> <list.bin>         # the database's players matched with the list
+build/fcg-study-bench merge <database> [N]                     # N games of 80 moves or more merged into another
 ```
 
 ### Results
@@ -620,6 +621,12 @@ games is January 2013 (CC0, `lichess_db_standard_rated_2013-01.pgn.zst`, 121 332
   work (`fcg-study-bench dossier`): a player with 11 552 games in 116 ms on 32 threads (84 ms on one), one with 6 482
   games in 86 ms (160 ms), one with 1 740 in 20 ms (104 ms); their spellings found among the 561 343 names in 14 ms,
   the figures in 1.4 ms at most (see [A player's dossier](#a-players-dossier-90)).
+- Games merged into one (#189), measured on 2026-12-08 on the Lichess month of January 2013 (CC0), at the lowest
+  priority beside other work (`fcg-study-bench merge`): its first 100 games of 80 moves or more (17 760 plies, 88
+  moves on average) merged into the one before them in 4 to 8 ms whole (19 variations, 81 sub-variations, 17 517 moves
+  added), 0.6 ms cut ten plies after each departure (1 000 moves); reading the 101 games from the database took 36 to
+  41 ms. The program reads and merges more than 50 games in the background all the same, both ways at once for the
+  sheet's box.
 - Lichess's evaluations kept offline (#58), measured on 2026-11-20 on Lichess's file of 1 November 2026 (22.5 GB,
   417 862 375 positions): read and made into the index from the disk in 7 min 37 s, with other work beside; the index
   3.83 GB (9.16 bytes a position), 1.57 GB for the openings only; a lookup 118 µs cold, 0.39 µs warm (median). The

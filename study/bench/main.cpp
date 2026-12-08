@@ -46,6 +46,9 @@
 //   fcg-study-bench opening-report <database> [--threads N]   (the opening reports of a few positions, popular and
 //                                                 rare, timed section by section as the program makes them in the
 //                                                 background; only counts and times printed, never a name)
+//   fcg-study-bench merge <database> [N]          (N games of eighty moves or more (100 by default) merged into
+//                                                 another, whole and cut ten plies after their departure, timed; their
+//                                                 reading timed apart; only counts and times printed)
 //
 // <games>: PGN, .pgn.zst, .pgn.gz or .zip. A database that does not exist is made.
 
@@ -76,7 +79,9 @@
 #include <study/fide_list.hpp>
 #include <study/import.hpp>
 #include <study/import_into.hpp>
+#include <study/imported_game.hpp>
 #include <study/mapped_file.hpp>
+#include <study/merge_games.hpp>
 #include <study/names.hpp>
 #include <study/opening_report.hpp>
 #include <study/parallel.hpp>
@@ -1948,6 +1953,44 @@ int runPuzzlePicks(const Args& a) {
 }
 
 // A database's maintenance (#88): its check, its duplicates and its players' names, timed.
+// Games merged into one (#189): the database's first N games of eighty moves or more (after a first one, the base),
+// merged whole, then cut ten plies after their departure.
+int runMerge(const Args& a) {
+    if (a.words.size() < 2) return 2;
+    const std::size_t count = a.words.size() > 2 ? std::stoul(a.words[2]) : 100;
+    const auto db           = Database::openReadOnly(a.words[1]);
+    const auto snap         = db->snapshot();
+    std::vector<GameId> ids;
+    for (GameId id = 0; id < snap->games() && ids.size() < count + 1; ++id)
+        if (!snap->deleted(id) && snap->row(id).plies >= 160 && !(snap->row(id).flags & GAME_FEN)) ids.push_back(id);
+    if (ids.size() < 2) {
+        std::printf("fewer than two games of eighty moves or more\n");
+        return 1;
+    }
+    auto t = Clock::now();
+    std::vector<fcg::GameTree> games;
+    for (const auto id : ids)
+        if (const auto read = readPgnGame(importedPgn(snap->game(id))); read.tree) games.push_back(*read.tree);
+    const double reading = seconds(t);
+    const auto base      = games.front();
+    const std::vector<fcg::GameTree> others(games.begin() + 1, games.end());
+    std::size_t plies = 0;
+    for (const auto& g : others) plies += g.main.moves.size();
+    t                  = Clock::now();
+    const auto whole   = mergeGames(base, others);
+    const double first = seconds(t);
+    MergeOptions cut;
+    cut.cut             = 10;
+    t                   = Clock::now();
+    const auto short_   = mergeGames(base, others, cut);
+    const double second = seconds(t);
+    std::printf("%zu games (%zu plies) and the base read in %.1f ms\n", others.size(), plies, reading * 1000);
+    std::printf("whole: %.2f ms, %zu variations, %zu sub-variations, %zu moves added, %zu adding nothing\n",
+                first * 1000, whole.variations, whole.sub_variations, whole.moves, whole.nothing);
+    std::printf("cut after 10 plies: %.2f ms, %zu moves added\n", second * 1000, short_.moves);
+    return 0;
+}
+
 int runMaintenance(const Args& a) {
     if (a.words.size() < 2) return 2;
     const auto db   = Database::openReadOnly(a.words[1]);
@@ -2384,6 +2427,7 @@ int main(int argc, char** argv) {
         if (a.words[0] == "dossier") rc = runDossier(a);
         if (a.words[0] == "crosstables") rc = runCrosstables(a);
         if (a.words[0] == "opening-report") rc = runOpeningReport(a);
+        if (a.words[0] == "merge") rc = runMerge(a);
 #ifndef _WIN32
         if (a.words[0] == "crash") {
             // posix_spawn takes a path: the program's own, wherever it was started from.

@@ -203,6 +203,8 @@ void App::openBoardEarlier() {
         return;
     }
     loadBoardSettings();
+    closeBoardMerge();  // one sheet in place of the moves
+    closeCompare();
     board_.earlier_open = true;
     board_.clean_open   = false;
     board_.game_tab     = 0;

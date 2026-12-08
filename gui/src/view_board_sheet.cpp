@@ -146,7 +146,8 @@ bool App::repairShown() const {
 bool App::repairTakesKeys() const {
     const auto& b = board_;
     return repairShown() && !b.repair_hidden && !b.move_typed && !b.comment_edit && !b.clean_open && !b.earlier_open &&
-           !headers_open_ && !ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup);
+           !b.merge_open && !b.compare_open && !headers_open_ && !ImGui::GetIO().WantTextInput &&
+           !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup);
 }
 
 std::string App::typedMoveText() const {

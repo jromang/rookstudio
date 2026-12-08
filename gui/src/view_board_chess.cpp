@@ -341,8 +341,9 @@ void App::boardEditKeys() {
     eventKeys();
     // Enter writes a comment, unless a move of the tree is chosen (Up, Down): it plays it then.
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
-    if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !b.earlier_open &&
-        !linkCardTakesKeys() && !toRepertoireKeys() && !repairing && !spellHoldsKeys() && keyboard::enterPressed())
+    if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !b.earlier_open && !b.merge_open &&
+        !b.compare_open && !linkCardTakesKeys() && !toRepertoireKeys() && !repairing && !spellHoldsKeys() &&
+        keyboard::enterPressed())
         boardComment(io.KeyShift);
     // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
@@ -384,7 +385,8 @@ void App::boardEditKeys() {
             boardTypeNag(c);
     // Through a long game (#187): ↓ into the variation of the next move (again: the next one), ↑ out of it; Ctrl+G a
     // move by its number, Ctrl+F a move or a word. The Tree tab's chosen line keeps ↑ ↓.
-    const bool plain = !io.KeyCtrl && !io.KeyAlt && !io.KeyShift;
+    // A sheet's list of games keeps ↑ ↓ (#189).
+    const bool plain = !io.KeyCtrl && !io.KeyAlt && !io.KeyShift && !boardSheetTakesArrows();
     if (plain && !tree_chosen && ImGui::IsKeyPressed(ImGuiKey_DownArrow)) {
         if (const auto into = enterVariation(b.tree, b.line, b.ply))
             showBoardLine(into->first, into->second);

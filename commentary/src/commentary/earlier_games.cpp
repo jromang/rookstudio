@@ -11,6 +11,8 @@
 #include <study/comment_langs.hpp>
 #include <study/comment_links.hpp>
 #include <study/game_tree.hpp>
+#include <study/merge_games.hpp>
+#include <study/result_char.hpp>
 #include <study/scan_board.hpp>
 #include <study/search.hpp>
 #include <study/tree.hpp>
@@ -537,18 +539,9 @@ EarlierFindings findEarlierGames(const ReplayGame& game, bool chess960, std::spa
 }
 
 std::string earlierLabel(const EarlierGame& g) {
-    std::string out = g.white + " – " + g.black;
-    if (g.year > 0) out += ", " + std::to_string(g.year);
-    switch (g.result) {
-        case '1':
-            return out + ", 1-0";
-        case '0':
-            return out + ", 0-1";
-        case '=':
-            return out + ", ½-½";
-        default:
-            return out;
-    }
+    // Written as the games merged into one name theirs (#189); a game without players nor year still named.
+    if (auto out = study::gameLabel(g.white, g.black, g.year, g.result); !out.empty()) return out;
+    return g.result == '*' ? std::string("? – ?") : "? – ?, " + study::shownResult(g.result);
 }
 
 std::string numberedMove(const ReplayGame& game, bool chess960, std::size_t ply) {

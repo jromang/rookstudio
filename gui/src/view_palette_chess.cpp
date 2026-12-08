@@ -242,6 +242,9 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Clean the chosen games… · N"), TR("Databases"), [this] { db_clean_asked_ = true; });
         // The chosen games, else the filter, annotated with earlier games (#188).
         add(TR("Annotate with earlier games…"), TR("Databases"), [this] { db_earlier_asked_ = true; });
+        // The chosen games merged into the Board's game; the one chosen compared with it (#189).
+        add(TR("Merge into the Board's game"), TR("Databases"), [this] { db_merge_asked_ = true; });
+        add(TR("Compare with the Board's game"), TR("Databases"), [this] { db_compare_asked_ = true; });
         add(TR("The database's players"), TR("Databases"), [this] {
             db_names_tab_   = 2;
             db_tournaments_ = false;
@@ -276,12 +279,17 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             board_.find_focus = true;
         });
         add(TR("Clean the game…"), TR("Board"), [this] {
+            closeBoardMerge();
+            closeCompare();
             board_.clean_open   = true;
             board_.earlier_open = false;
             board_.game_tab     = 0;
         });
         // The strongest earlier games of its line written into it, its novelty marked (#188).
         add(TR("Annotate with earlier games…"), TR("Board"), [this] { openBoardEarlier(); });
+        // Other games merged into this one, or compared with it side by side (#189).
+        add(TR("Merge a game…"), TR("Board"), [this] { openBoardMerge(); });
+        add(TR("Compare with…"), TR("Board"), [this] { openComparePick(); });
         // A score sheet typed (#166, M24, board 1).
         if (repairShown()) add(TR("Repair the waiting moves"), TR("Board"), [this] { board_.repair_hidden = false; });
         if (board_.ply > 0) {

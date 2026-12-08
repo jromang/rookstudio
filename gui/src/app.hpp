@@ -80,6 +80,7 @@
 #include "fast_games.hpp"
 #include "fide_cards.hpp"
 #include "fide_rating_list.hpp"
+#include "game_compare.hpp"
 #include "game_graph.hpp"
 #include "game_queue.hpp"
 #include "guide_view.hpp"
@@ -1067,6 +1068,11 @@ class App {
     };
     std::optional<EarlierListSheet> db_earlier_;
     bool db_earlier_asked_ = false;  // Ctrl+K asked it
+    // The chosen games merged into the Board's game, the one chosen compared with it (#189): Ctrl+K asked it.
+    bool db_merge_asked_   = false;
+    bool db_compare_asked_ = false;
+    void mergeChosenGames(std::size_t index, const std::vector<study::GameId>& chosen);
+    void compareChosenGame(std::size_t index, const std::vector<study::GameId>& chosen);
     void openEarlierListSheet(std::size_t index, std::vector<study::GameId> chosen);
     bool drawEarlierListSheet(std::size_t index);  // true while it is shown
     // An event's games prepared, then typed one after the other (#166, mockup M24, board 2; view_event_sheet.cpp):
@@ -3498,6 +3504,85 @@ class App {
     void closeBoardEarlier();
     void drawBoardEarlier();
     void drawEarlierSettings(EarlierSettings& settings, bool board);  // true: the Board's (Lichess offered)
+    // Games merged into the Board's game, two games compared (#189, mockup M24, board "Merge", points 13 and 14;
+    // view_board_merge.cpp). A game given to merge or compare: a recent game's (Ctrl+Tab's), a database's, the
+    // clipboard's; the rows a sheet offers them in (the recent games, the game chosen in the list, the clipboard).
+    struct OtherGame {
+        std::string title, where;
+        GameTree tree;
+        bool chess960 = false;
+        std::optional<BoardOrigin> origin;
+        std::string database;        // its database's name, for a copy's annotator
+        std::optional<uint32_t> id;  // its number there
+        bool recent = false;         // one of the recent games
+    };
+    struct GameRow {
+        std::string label, where;
+        std::vector<OtherGame> games;  // the clipboard's may be several
+    };
+    [[nodiscard]] std::vector<GameRow> otherGameRows(bool chosen_one);  // the chosen game in the list too
+    // The merge's sheet in place of the moves: what is added in blue in the notation, the summary under it, Enter
+    // merging in one undo step; from the Board, the games to choose from above it. A merge of more than 50 games runs
+    // in the background, its progress shown, Escape cancelling.
+    struct MergeSheet {
+        std::vector<GameRow> rows;  // from the Board: the games to choose from; empty for games given
+        int row = 0;
+        std::vector<OtherGame> games;                     // given, or the row chosen's
+        std::shared_ptr<const study::Snapshot> snapshot;  // or many games of a database, read in the background
+        std::vector<study::GameId> ids;
+        std::string database;     // their database's name
+        std::string said;         // the first chosen game opened as the base, when the Board had none
+        uint64_t serial = 0;      // the Board's game it is for
+        bool cut        = false;  // each variation cut MERGE_CUT plies after its departure
+        std::string key;          // what the preview shown was made of
+    };
+    struct MergeFound {
+        study::MergeResult whole, cut;
+        std::vector<std::string> names;  // the games as the summary names them
+        std::string error;
+    };
+    struct MergeProgress {
+        std::atomic<std::size_t> done{0};
+        std::size_t total = 0;  // the owner's
+    };
+    std::optional<MergeSheet> merge_;
+    std::optional<MergeFound> merge_found_;
+    Job<MergeFound, MergeProgress> merge_job_{jobs_};
+    bool merge_cut_ = false;  // the box, as last left in this session
+    void openBoardMerge(std::vector<OtherGame> games = {}, std::string said = {});  // none given: the rows
+    void closeBoardMerge();
+    void drawBoardMerge();
+    // Two games compared in place of the moves (point 14): the Board's game A beside B, aligned move by move, the
+    // moves that differ in orange, a banner saying where they part; a click on B's move shows its position on the
+    // board ("B" in the banner), A unchanged; ← → in the column chosen, F3 and Shift+F3 the differences.
+    struct CompareView {
+        OtherGame b;
+        GameComparison cmp;
+        std::string cmp_key;
+        std::vector<std::size_t> stops;
+        int column    = 0;  // 0 A's, 1 B's: the column ← → follow
+        int b_ply     = 0;
+        int scroll_to = -1;  // the ply to bring into sight
+        std::string shown;   // the B position the board's preview was made for
+        uint64_t serial = 0;
+    };
+    std::optional<CompareView> compare_;
+    struct ComparePick {
+        std::vector<GameRow> rows;
+        int row         = 0;
+        uint64_t serial = 0;
+    };
+    std::optional<ComparePick> compare_pick_;
+    void openComparePick();
+    void openCompare(OtherGame b);
+    void closeCompare();
+    void drawBoardCompare();
+    void drawComparePick();
+    void compareSwap();
+    [[nodiscard]] bool compareShowsB() const;  // B's position on the board
+    // The board's ↑ ↓ are a sheet's: a list of games to choose from, B's column (← → too there).
+    [[nodiscard]] bool boardSheetTakesArrows() const;
+    void focusMerge(const std::string& word, const std::string& file);  // --focus board-merge=FILE and the others
     // A link of a comment (#185): a web page opened in the browser, a quoted game on the Board (the game shown kept in
     // the recent ones), found again by its headers when its database no longer has it under its number.
     void openCommentLink(const CommentLink& link);

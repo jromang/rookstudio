@@ -45,6 +45,8 @@ constexpr Command COMMANDS[] = {
     {"keep_position", N_("Keep the engine on this position"), Scope::Board, ALT | ImGuiKey_P},
     {"all_moves", N_("Every legal move evaluated"), Scope::Board, ALT | ImGuiKey_E},
     {"replay", N_("Replay the game by itself"), Scope::Board, ImGuiKey_Space},
+    {"video_back", N_("A video attached to the game: ten seconds back"), Scope::Board, SHIFT | ImGuiKey_LeftArrow},
+    {"video_forward", N_("A video attached to the game: ten seconds on"), Scope::Board, SHIFT | ImGuiKey_RightArrow},
     {"next_difference", N_("The next difference of two games compared"), Scope::Board, ImGuiKey_F3},
     {"previous_difference", N_("The previous difference of two games compared"), Scope::Board, SHIFT | ImGuiKey_F3},
     {"list_filter", N_("The list's quick filter"), Scope::GameList, CTRL | ImGuiKey_L},

@@ -35,6 +35,7 @@
 #define STB_TRUETYPE_IMPLEMENTATION
 #include <stb_truetype.h>
 
+#include <study/game_media.hpp>
 #include <study/pgn_reader.hpp>
 
 #include "board_view.hpp"
@@ -572,6 +573,55 @@ TEST_CASE("publish: a replayable HTML page read back: one file, its moves, varia
     const auto estimate = estimateHtml({g}, 2, options, look);
     CHECK(estimate > two.size() * 7 / 10);
     CHECK(estimate < two.size() * 13 / 10);
+}
+
+TEST_CASE("publish: a game with a video as a folder: the page, its video beside it, synced by the page's script") {
+    HtmlGame g;
+    g.tree = game();
+    HtmlLook look;
+    look.pieces       = pieces();
+    const auto folder = fs::temp_directory_path() / "publish-video";
+    fs::remove_all(folder);
+    // Its media folder: the video copied in, two marks (3.d4 and 4…Nf6), one on a move it no longer has.
+    const auto media = folder / "Club.fcgdb.media" / "k3v9x2qd";
+    study::GameMedia m;
+    m.video = study::MediaVideo{"lesson.mp4", false, 60};
+    study::setMark(m, study::movePath(g.tree, -1, 5), 12.5);
+    study::setMark(m, study::movePath(g.tree, -1, 8), 30);
+    study::setMark(m, {"h4", "h5"}, 40);
+    REQUIRE(study::writeMedia(media, m));
+    {
+        std::ofstream(media / "lesson.mp4", std::ios::binary) << "not really a video";
+    }
+    const auto page_folder = folder / "moreau-lindqvist";
+    REQUIRE(writeMediaPage(page_folder, g, media, HtmlOptions{}, look, gameTitle(g)).empty());
+    CHECK(fs::is_regular_file(page_folder / "index.html"));
+    CHECK(fs::is_regular_file(page_folder / "lesson.mp4"));
+    CHECK(fs::is_regular_file(page_folder / "media.json"));
+    std::ifstream in(page_folder / "index.html");
+    const std::string page((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    CHECK(page.find("<video id=\"video\" controls preload=\"metadata\" src=\"lesson.mp4\"></video>") !=
+          std::string::npos);
+    // The marks as the page's moves: nodes 4 and 7 of the game's line; the lost one left out.
+    CHECK(page.find("var VIDEO={marks:[[4,12.500],[7,30.000]]") != std::string::npos);
+    for (const char* s : {"timeupdate", "seeked", "currentTime", "isTrusted", "className=\"vm\""})
+        CHECK_MESSAGE(page.find(s) != std::string::npos, s);
+    CHECK(page.find("http") == std::string::npos);
+    // A linked video is copied in beside the page.
+    m.video = study::MediaVideo{(folder / "elsewhere.mp4").string(), true, 60};
+    REQUIRE(study::writeMedia(media, m));
+    {
+        std::ofstream(folder / "elsewhere.mp4", std::ios::binary) << "another";
+    }
+    REQUIRE(writeMediaPage(folder / "linked", g, media, HtmlOptions{}, look, gameTitle(g)).empty());
+    CHECK(fs::is_regular_file(folder / "linked" / "elsewhere.mp4"));
+    CHECK(fs::is_regular_file(folder / "linked" / "index.html"));
+    // A game without a video: one file, as before; a media folder without one, said.
+    CHECK(gamesHtml({g}, HtmlOptions{}, look, "").find("<video") == std::string::npos);
+    m.video.reset();
+    REQUIRE(study::writeMedia(media, m));
+    CHECK_FALSE(writeMediaPage(folder / "none", g, media, HtmlOptions{}, look, "").empty());
+    fs::remove_all(folder);
 }
 
 TEST_CASE("publish: beyond a page's games, a page per game in a folder, and their list") {

@@ -706,6 +706,24 @@ if(FCG_BUILD_GUI)
     set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(tinygettext)
 
+    # A video made elsewhere, attached to a game and played beside the board (#186): FFmpeg 9.1 reduced to decoding
+    # (LGPL-2.1-or-later, never its GPL or non-free parts) and dav1d 1.5.5 for AV1 (BSD-2-Clause), static, built from
+    # their release sources by cmake/ffmpeg.cmake (their own configure and meson; nasm for the x86 assembly, meson and
+    # pkg-config for dav1d). Off, the player says the build has no decoder.
+    option(FCG_VIDEO "Decode the videos attached to games (a minimal FFmpeg and dav1d, built from their sources)" ON)
+    if(FCG_VIDEO)
+        FetchContent_Declare(ffmpeg
+            URL https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+            URL_HASH SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+            SOURCE_SUBDIR fcg-no-cmake)
+        FetchContent_Declare(dav1d
+            URL https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz
+            URL_HASH SHA256=76ad07ab121d68407b64a6f50f540c90ca0b066d178bdc9adbea14acf4ce25a9
+            SOURCE_SUBDIR fcg-no-cmake)
+        FetchContent_MakeAvailable(ffmpeg dav1d)
+        include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/ffmpeg.cmake)
+    endif()
+
     add_library(imgui_lib STATIC
         ${imgui_SOURCE_DIR}/imgui.cpp
         ${imgui_SOURCE_DIR}/imgui_draw.cpp
@@ -926,6 +944,10 @@ if(FCG_BUILD_GUI)
     if(FCG_ASSISTANT)
         # The assistant's child process is this program too (--assistant), and the window talks with it.
         target_link_libraries(fcg_lib PUBLIC fcg_assistant)
+    endif()
+    if(FCG_VIDEO)
+        # The video player (video_player.cpp); FCG_VIDEO=1 for the tests too.
+        target_link_libraries(fcg_lib PUBLIC fcg_ffmpeg)
     endif()
     if(WIN32)
         # shell32: the Recycle Bin (trash.cpp).

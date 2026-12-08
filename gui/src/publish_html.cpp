@@ -9,6 +9,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include <study/comment_langs.hpp>
+#include <study/game_media.hpp>
 #include <study/game_tree.hpp>
 #include <study/nags.hpp>
 
@@ -565,9 +566,48 @@ std::string noticeHtml(const HtmlLook& look) {
     return out;
 }
 
+namespace {
+
+// The page's video synced to its moves (#186): its marks before their moves, the board at the latest mark passed as its
+// time goes (played or sought), a click on a marked move or on its mark going to its time. Clicks the page makes itself
+// (isTrusted false) never seek.
+std::string videoScript() {
+    return R"JS(
+(function(){
+"use strict";
+var v=document.getElementById("video");if(!v||typeof VIDEO==="undefined")return;
+var M=VIDEO.marks,last=-1;
+function clock(s){s=Math.floor(s);var h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+M.forEach(function(k){var e=document.getElementById("m0-"+k[0]);if(!e)return;var n=e.previousElementSibling;if(n&&n.className==="num")e=n;var t=document.createElement("span");t.className="vm";t.textContent="▶ "+clock(k[1]);t.dataset.t=k[1];t.title=VIDEO.tip;e.parentNode.insertBefore(t,e)});
+function follow(){var i=-1;for(var j=0;j<M.length&&M[j][1]<=v.currentTime+0.001;j++)i=j;if(i===last)return;last=i;if(i>=0){var e=document.getElementById("m0-"+M[i][0]);if(e)e.click()}}
+v.addEventListener("timeupdate",follow);
+v.addEventListener("seeked",follow);
+document.addEventListener("click",function(ev){
+ if(!ev.isTrusted)return;
+ var t=ev.target.closest(".vm");if(t){v.currentTime=+t.dataset.t;return}
+ var m=ev.target.closest(".mv");if(!m)return;
+ for(var j=0;j<M.length;j++)if(M[j][0]===+m.dataset.n){last=j;v.currentTime=M[j][1];break}
+},true);
+document.addEventListener("keydown",function(ev){
+ var t=ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||t==="VIDEO"||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+ if(ev.key===" "){if(v.paused)v.play();else v.pause();ev.preventDefault()}
+ else if(ev.shiftKey&&ev.key==="ArrowLeft"){v.currentTime=Math.max(0,v.currentTime-10);ev.preventDefault();ev.stopImmediatePropagation()}
+ else if(ev.shiftKey&&ev.key==="ArrowRight"){v.currentTime=v.currentTime+10;ev.preventDefault();ev.stopImmediatePropagation()}
+},true);
+})();
+)JS";
+}
+
+}  // namespace
+
 std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& options, const HtmlLook& look,
-                      const std::string& title) {
-    std::string out = pageStart(title, look.lang, boardStyles(look.colours));
+                      const std::string& title, const HtmlVideo* video) {
+    std::string styles = boardStyles(look.colours);
+    if (video)
+        styles +=
+            "\n#video{display:block;width:100%;max-height:40vh;background:#000;border-radius:10px;margin:0 0 10px}"
+            "\n.vm{color:#2f6fde;font-size:.78em;cursor:pointer;margin:0 .25em 0 .1em;white-space:nowrap}";
+    std::string out = pageStart(title, look.lang, styles);
     out += "<header><h1 id=\"title\"></h1><div id=\"sub\" class=\"sub\"></div>";
     if (games.size() > 1) {
         out += "<div class=\"games\"><button type=\"button\" data-go=\"game-\" title=\"" +
@@ -579,9 +619,15 @@ std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& opt
                htmlText(TR("The next game (Page Down)")) + "\">›</button></div>";
     }
     out += "</header>\n<main class=\"game\"><section class=\"boardcol\">" + boardWidget(options.evals) +
-           "</section>\n<section class=\"movescol\"><div id=\"moves\" class=\"moves\"></div><p class=\"hint\">" +
+           "</section>\n<section class=\"movescol\">" +
+           (video ? "<video id=\"video\" controls preload=\"metadata\" src=\"" + htmlText(video->file) + "\"></video>"
+                  : std::string()) +
+           "<div id=\"moves\" class=\"moves\"></div><p class=\"hint\">" +
            htmlText(TR("A click on a move shows it, in a variation too; ← and → go through the moves, F turns the "
                        "board over.")) +
+           (video ? " " + htmlText(TR("The board follows the video; a click on a marked move goes to its moment. "
+                                      "Space plays and pauses, Shift+← and Shift+→ ten seconds."))
+                  : std::string()) +
            "</p></section></main>\n";
     out += noticeHtml(look);
     if (look.pieces) out += pieceSymbols(*look.pieces);
@@ -591,8 +637,56 @@ std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& opt
         data.pop_back();  // its movetext too
         out += (i ? ",\n" : "") + data + ",t:" + json(movetextHtml(games[i], options, static_cast<int>(i))) + "}";
     }
-    out += "];\n" + boardScript() + "</script>\n</body>\n</html>\n";
+    out += "];\n";
+    if (video) {
+        out += "var VIDEO={marks:[";
+        for (std::size_t i = 0; i < video->marks.size(); ++i)
+            out += fmt::format("{}[{},{:.3f}]", i ? "," : "", video->marks[i].first, video->marks[i].second);
+        out += "],tip:" + json(TR("A click goes to this moment of the video")) + "};\n";
+    }
+    out += boardScript() + (video ? videoScript() : std::string()) + "</script>\n</body>\n</html>\n";
     return out;
+}
+
+std::string writeMediaPage(const std::filesystem::path& folder, const HtmlGame& game,
+                           const std::filesystem::path& media, const HtmlOptions& options, const HtmlLook& look,
+                           const std::string& title, std::filesystem::path* unwritten) {
+    namespace fs    = std::filesystem;
+    const auto text = [](const fs::path& path) {
+        const auto u8 = path.u8string();
+        return std::string(u8.begin(), u8.end());
+    };
+    const auto failed = [&](const fs::path& path) {
+        if (unwritten) *unwritten = path;
+        return trf("Cannot write {}", text(path));
+    };
+    std::error_code ec;
+    fs::create_directories(folder, ec);
+    const auto read = study::readMedia(media);
+    if (!read || !read->video) return trf("The game's media folder has no video: {}", text(media));
+    // The media folder's files (the video when it was copied there, what a lesson keeps), then a linked video.
+    fs::copy(media, folder, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+    if (ec) return failed(folder);
+    const auto source = study::videoPath(media, *read->video);
+    const auto name   = source.filename();
+    if (read->video->linked) {
+        fs::copy_file(source, folder / name, fs::copy_options::overwrite_existing, ec);
+        if (ec) return failed(folder / name);
+    }
+    HtmlVideo video;
+    video.file        = text(name);
+    const auto nodes  = nodesOf(game.tree);
+    const auto places = study::markPlaces(game.tree, read->marks);
+    for (std::size_t i = 0; i < places.size(); ++i) {
+        if (!places[i]) continue;
+        if (const auto it = nodes.at.find(*places[i]); it != nodes.at.end())
+            video.marks.emplace_back(it->second, read->marks[i].time);
+    }
+    std::ofstream out(folder / "index.html", std::ios::binary | std::ios::trunc);
+    out << gamesHtml({game}, options, look, title, &video);
+    out.close();
+    if (!out) return failed(folder / "index.html");
+    return {};
 }
 
 std::string gamesIndexHtml(const std::vector<IndexedPage>& pages, const HtmlLook& look, const std::string& title) {

@@ -67,6 +67,12 @@ void logPath();
 // sizes, SDL's renderer has none: see mipmapped().
 [[nodiscard]] ImTextureID createTexture(int width, int height, const unsigned char* rgba);
 void destroyTexture(ImTextureID texture);
+// A texture whose pixels are replaced in place (a video's pictures, #186): `width` x `height` RGBA pixels, black,
+// linear filtering and no mipmaps; ImTextureID_Invalid when it cannot be made. Destroyed by destroyTexture().
+[[nodiscard]] ImTextureID createStreamTexture(int width, int height);
+// Its pixels replaced by `rgba`, of the size it was made with (rows from the top, no padding); the next frame drawn
+// whatever it holds (forceDraw()).
+void updateTexture(ImTextureID texture, int width, int height, const unsigned char* rgba);
 // Whether a texture drawn much smaller than its size stays smooth. When not, smaller images look better made by the
 // caller.
 [[nodiscard]] bool mipmapped();

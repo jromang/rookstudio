@@ -22,6 +22,7 @@ bool load() {
     ok &= resolve(g_functions.BindTexture, "glBindTexture");
     ok &= resolve(g_functions.TexParameteri, "glTexParameteri");
     ok &= resolve(g_functions.TexImage2D, "glTexImage2D");
+    ok &= resolve(g_functions.TexSubImage2D, "glTexSubImage2D");
     ok &= resolve(g_functions.GenerateMipmap, "glGenerateMipmap");
     ok &= resolve(g_functions.PixelStorei, "glPixelStorei");
     ok &= resolve(g_functions.Viewport, "glViewport");

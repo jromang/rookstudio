@@ -466,6 +466,8 @@ struct BoardPage {
 inline constexpr int PENDING_IDS = (1 << 30) + (1 << 29) + (1 << 28);
 // The ids of the variations' fold marks (#183), by their number; past the comment editor's tabs (view_board.cpp).
 inline constexpr int FOLD_IDS = PENDING_IDS + (1 << 27) + (1 << 26) + (1 << 25);
+// The ids of the video's marks before their moves (#186), by their index; past the fold marks.
+inline constexpr int VIDEO_MARK_IDS = FOLD_IDS + (1 << 24);
 
 // The board's game before a change, which Ctrl+Z brings back.
 [[nodiscard]] BoardPage::Snapshot boardSnapshot(const BoardPage& b);

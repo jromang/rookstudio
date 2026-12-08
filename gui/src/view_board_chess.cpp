@@ -343,7 +343,7 @@ void App::boardEditKeys() {
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
     if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !b.earlier_open && !b.merge_open &&
         !b.compare_open && !linkCardTakesKeys() && !toRepertoireKeys() && !repairing && !spellHoldsKeys() &&
-        keyboard::enterPressed())
+        !video_attach_ && keyboard::enterPressed())  // the video's card has Enter while it shows (#186)
         boardComment(io.KeyShift);
     // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
@@ -1083,7 +1083,45 @@ void App::drawMoveField() {
     }
 }
 
+namespace {
+
+// The notation's keys, under the symbol bar; in a tooltip while a video takes the room (#186).
+const char* notationKeysHelp() {
+    return TR(
+        "Enter: a comment after the move · Shift+Enter: before it · ! and ?: the move's "
+        "symbols, = + - ~: the position's (+=, +/-, +-…), the others from the bar or Ctrl+K · "
+        "↓ ↑: into and out of the variations · Ctrl+G: a move by its number · Ctrl+F: find · "
+        "Del: the moves from here · Alt+↑: the variation up · Ctrl+Z, Ctrl+Y · another move: "
+        "a variation, with Shift it replaces the moves after, with Ctrl a choice · the right "
+        "button on the board: arrows and squares (Shift red, Alt blue, both yellow)");
+}
+
+}  // namespace
+
 void App::drawBoardNagBar() {
+    const float top     = ImGui::GetCursorPosY();
+    const bool compact  = videoCompact();
+    const auto measured = [&] { video_.bar_h[compact ? 1 : 0] = ImGui::GetCursorPosY() - top; };
+    // A video's panel above takes the room (#186): the symbols a click away, the keys in a tooltip and at F1.
+    if (compact) {
+        if (ImGui::SmallButton(video_.bars ? TR("Symbols ▾") : TR("Symbols ▸"))) video_.bars = !video_.bars;
+        ImGui::SetItemTooltip("%s", video_.bars ? TR("Fold the symbols' bar, to give the moves room under the video")
+                                                : TR("The symbols' bar, folded while the video takes the room"));
+        ImGui::SameLine();
+        ImGui::TextDisabled("(?)");
+        if (ImGui::IsItemHovered() && ImGui::BeginTooltip()) {
+            ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30);
+            ImGui::TextUnformatted(notationKeysHelp());
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
+        }
+        if (!video_.bars) {
+            drawTheoryChip();  // what the theory studies say here: the Tree tab (#77)
+            measured();
+            drawBoardToast();
+            return;
+        }
+    }
     auto& b                = board_;
     const MoveNotes* notes = b.ply > 0 && b.ply <= static_cast<int>(b.game.moves.size())
                                  ? &b.game.moves[static_cast<std::size_t>(b.ply - 1)].notes
@@ -1152,16 +1190,21 @@ void App::drawBoardNagBar() {
     }
     ImGui::EndDisabled();
     drawTheoryChip();  // what the theory studies say here: the Tree tab (#77)
-    ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetColorU32(ImGuiCol_TextDisabled));
-    ImGui::TextWrapped("%s", TR("Enter: a comment after the move · Shift+Enter: before it · ! and ?: the move's "
-                                "symbols, = + - ~: the position's (+=, +/-, +-…), the others from the bar or Ctrl+K · "
-                                "↓ ↑: into and out of the variations · Ctrl+G: a move by its number · Ctrl+F: find · "
-                                "Del: the moves from here · Alt+↑: the variation up · Ctrl+Z, Ctrl+Y · another move: "
-                                "a variation, with Shift it replaces the moves after, with Ctrl a choice · the right "
-                                "button on the board: arrows and squares (Shift red, Alt blue, both yellow)"));
-    ImGui::PopStyleColor();
-    if (ImGui::GetTime() - b.toast_time < 4.0)
-        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", b.toast.c_str());
+    if (!compact) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetColorU32(ImGuiCol_TextDisabled));
+        ImGui::TextWrapped("%s", notationKeysHelp());
+        ImGui::PopStyleColor();
+    }
+    measured();
+    drawBoardToast();
+}
+
+void App::drawBoardToast() {
+    // A change said for a moment; its line not counted in what surrounds the moves (layoutVideo(), #186).
+    const float top = ImGui::GetCursorPosY();
+    if (ImGui::GetTime() - board_.toast_time < 4.0)
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", board_.toast.c_str());
+    video_.toast_h = ImGui::GetCursorPosY() - top;
 }
 
 }  // namespace fcg

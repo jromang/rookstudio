@@ -75,10 +75,20 @@ bool App::saveBoardInto(std::size_t index, bool copy) {
         return false;
     }
     fillBoardEco();
+    // Its media folder (#186): moved beside the database from the profile, else copied there (the game stays where it
+    // came from too); the game written there names the folder it has there.
+    auto written       = board_.tree;
+    const auto unsaved = boardMediaUnsaved();
+    const auto media   = carryBoardMedia(study::mediaRoot(entry.folder), !copy && unsaved);
+    study::setMediaId(written.main, media);
     study::ImportedGame game;
-    if (!study::readImportedGame(gamePgn(board_.tree, board_.chess960), game)) {
+    if (!study::readImportedGame(gamePgn(written, board_.chess960), game)) {
         boardToast(TR("The game cannot be written as PGN."));
         return false;
+    }
+    if (!copy && media != study::mediaId(board_.tree.main)) {
+        study::setMediaId(board_.tree.main, media);  // the game is that database's now
+        board_.game = lineOf(board_.tree, board_.line);
     }
     study::GameId id = 0;
     try {

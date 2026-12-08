@@ -565,6 +565,8 @@ void App::drawChessColumn() {
     drawRepairPanel();      // a score sheet's moves waiting, and the moves most likely meant (#166)
     drawCommentProgress();  // the key moments being commented, whatever the tab
     drawToRepertoire();     // Alt+R: the game into a repertoire (#178)
+    drawVideoAttachCard();  // a video to attach to the game (#186)
+    drawVideoPanel();       // the game's video, above the tabs (#186)
     // The notation and the other tabs as the layout has them (#191): one above the other, side by side, the notation
     // left of the board (drawn there), or tabs.
     using views::BoardLayout;

@@ -671,6 +671,86 @@
         },
         {
             "type": "library",
+            "bom-ref": "fetchcontent:ffmpeg",
+            "name": "FFmpeg",
+            "version": "9.1",
+            "description":
+                "Decoding of the videos attached to games: libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil reduced to the MP4/MOV, MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio filters and the file protocol; built from its release sources by cmake/ffmpeg.cmake, static, without --enable-gpl or --enable-nonfree: LGPL 2.1 or later.",
+            "purl": "pkg:github/FFmpeg/FFmpeg@n9.1",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "LGPL-2.1-or-later"
+                    }
+                }
+            ],
+            "hashes": [
+                {
+                    "alg": "SHA-256",
+                    "content": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://git.ffmpeg.org/ffmpeg.git"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "fastchess-gui:pin",
+                    "value": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
+                }
+            ]
+        },
+        {
+            "type": "library",
+            "bom-ref": "fetchcontent:dav1d",
+            "name": "dav1d",
+            "version": "1.5.5",
+            "description":
+                "AV1 decoding of the videos attached to games, through FFmpeg's libdav1d decoder; built from its release sources by meson (cmake/ffmpeg.cmake), static.",
+            "purl": "pkg:generic/dav1d@1.5.5?vcs_url=https://code.videolan.org/videolan/dav1d.git",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "BSD-2-Clause"
+                    }
+                }
+            ],
+            "hashes": [
+                {
+                    "alg": "SHA-256",
+                    "content": "76ad07ab121d68407b64a6f50f540c90ca0b066d178bdc9adbea14acf4ce25a9"
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://code.videolan.org/videolan/dav1d.git"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "fastchess-gui:pin",
+                    "value": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz"
+                },
+                {
+                    "name": "fastchess-gui:commit",
+                    "value": "6c7bee685677fd997a431302be4fea8ea4017606"
+                }
+            ]
+        },
+        {
+            "type": "library",
             "bom-ref": "fetchcontent:mbedtls",
             "name": "Mbed TLS",
             "version": "4.1.2",

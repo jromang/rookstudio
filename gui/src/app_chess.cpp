@@ -13,6 +13,7 @@
 #include <future>
 #include <iterator>
 #include <optional>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -967,6 +968,7 @@ void App::pollChess() {
     pollDossier();             // a player's dossier: the job that ended, their Lichess games that came (#90)
     pollOpeningReport();       // an opening report: its sections, evaluations, summary, Lichess's answers (#91)
     pollExport();              // the Export sheet: a file written in the background, its weight estimated (#93)
+    pollVideo();               // the Board game's video: its media folder followed, the board following it (#186)
     pollEvalsReading();        // Lichess's evaluations database read for a book (#53)
     pollOfflineEvals();        // Lichess's evaluations kept offline: a preparation's runs, its end (#58)
     pollToLichess();           // a game shared, a position played out, a game bookmarked on Lichess (#54)
@@ -1008,6 +1010,23 @@ bool App::applyChessFocusWord(const std::string& w) {
         db_selected_ = 0;
         db_list_     = true;
         if (w.size() > 15) std::snprintf(db_filter_.data(), db_filter_.size(), "%s", w.substr(15).c_str());
+    });
+    // A video attached to a game (#186): board-attach=VIDEO, the card attaching it to the Board's game;
+    // board-video[-OPTIONS]=FILE, a PGN file's first game on the Board, its video then played (play), synced (sync),
+    // folded (fold) or at a time (atSECONDS), the options joined by '-' ("board-video-sync-at400=game.pgn").
+    words.on({"board-attach=*"}, [&] {
+        toStudyBoard();
+        const auto file = w.substr(13);
+        attachVideoFile(std::filesystem::path(std::u8string(file.begin(), file.end())));
+    });
+    words.on({"board-video=*", "board-video-*=*"}, [&] {
+        const auto eq = w.find('=');
+        dropFile(w.substr(eq + 1));
+        toStudyBoard();
+        video_.asked.clear();
+        std::istringstream in(eq > 12 ? w.substr(12, eq - 12) : std::string());
+        for (std::string option; std::getline(in, option, '-');)
+            if (!option.empty()) video_.asked.push_back(option);
     });
     words.on({"board-alike*"}, [&] {  // board-alike[=KIND]: games like the Board's (#169)
         toStudyBoard();
@@ -1661,10 +1680,17 @@ void App::openAssistantModel() {
         {{"GGUF", "gguf"}});
 }
 
+// The Board's game as a PGN file takes it, its media folder copied beside the file (#186).
+std::string App::boardPgnFor(const std::filesystem::path& file) {
+    auto tree = board_.tree;
+    study::setMediaId(tree.main, carryBoardMedia(study::mediaRoot(file), false));
+    return gamePgn(tree, board_.chess960);
+}
+
 void App::saveBoardPgnAs(const std::string& path) {
     try {
         if (chessBoard()) fillBoardEco();
-        tour::replaceFile(std::filesystem::path(path), gamePgn(board_.tree, board_.chess960));
+        tour::replaceFile(std::filesystem::path(path), boardPgnFor(std::filesystem::path(path)));
         board_.changes.saved(std::filesystem::path(path).filename().string());
         board_.message       = trf("Saved in {}", path);
         board_.message_error = false;
@@ -1684,7 +1710,7 @@ void App::appendBoardPgnTo(const std::string& path) {
         }
         while (!text.empty() && (text.back() == '\n' || text.back() == '\r' || text.back() == ' ')) text.pop_back();
         if (!text.empty()) text += "\n\n";
-        text += gamePgn(board_.tree, board_.chess960);
+        text += boardPgnFor(std::filesystem::path(path));
         tour::replaceFile(std::filesystem::path(path), text);
         board_.changes.saved(std::filesystem::path(path).filename().string());
         boardToast(trf("Saved at the end of “{}”", std::filesystem::path(path).filename().string()));

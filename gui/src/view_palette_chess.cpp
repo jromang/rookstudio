@@ -290,6 +290,21 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         // Other games merged into this one, or compared with it side by side (#189).
         add(TR("Merge a game…"), TR("Board"), [this] { openBoardMerge(); });
         add(TR("Compare with…"), TR("Board"), [this] { openComparePick(); });
+        // A video made elsewhere, attached to the game and synced to its moves (#186).
+        add(TR("Attach a video…"), TR("Board"), [this] { askAttachVideo(); });
+        if (!video_.key.empty() && (video_.closed || video_.folded))
+            add(TR("Show the video"), TR("Board"), [this] {
+                if (video_.closed) openVideoPanel(true);
+                video_.folded = false;
+            });
+        if (videoShown()) {
+            add(video_.sync ? TR("Stop syncing the video to the moves") : TR("Sync the video to the moves"),
+                TR("Board"), [this] { setVideoSync(!video_.sync); });
+            add(TR("Play or pause the video · Space"), TR("Board"), [this] {
+                auto& player = *video_.player;
+                player.playing() ? player.pause() : player.play();
+            });
+        }
         // A score sheet typed (#166, M24, board 1).
         if (repairShown()) add(TR("Repair the waiting moves"), TR("Board"), [this] { board_.repair_hidden = false; });
         if (board_.ply > 0) {

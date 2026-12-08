@@ -59,9 +59,24 @@ struct HtmlLook {
 // The result as the page writes it: "1-0", "½-½", "0-1", "*".
 [[nodiscard]] std::string resultText(const std::string& result);
 
-// The page of `games` (one or several, chosen in a list at its top).
+// A game's video on its page (#186): the file beside the page, and its marks as the page's moves (node, seconds).
+struct HtmlVideo {
+    std::string file;  // relative to the page
+    std::vector<std::pair<int, double>> marks;
+};
+
+// The page of `games` (one or several, chosen in a list at its top); with `video`, one game and its video above its
+// moves, synced by the page's script as on the Board: the board follows the marks passed while it plays, a click on a
+// marked move (or on its "▶ 6:40") goes to its time.
 [[nodiscard]] std::string gamesHtml(const std::vector<HtmlGame>& games, const HtmlOptions& options,
-                                    const HtmlLook& look, const std::string& title);
+                                    const HtmlLook& look, const std::string& title, const HtmlVideo* video = nullptr);
+// A game with a video attached (#186): a folder `folder` (made when missing) with index.html, the game's media folder's
+// files (`media`), and its video copied in when it was linked. The error, empty when written; `unwritten` set to what
+// could not be written.
+[[nodiscard]] std::string writeMediaPage(const std::filesystem::path& folder, const HtmlGame& game,
+                                         const std::filesystem::path& media, const HtmlOptions& options,
+                                         const HtmlLook& look, const std::string& title,
+                                         std::filesystem::path* unwritten = nullptr);
 // The list of a folder of pages, one a game: each line a link to its page, with the game's title and headers.
 struct IndexedPage {
     std::string file, title, subtitle;

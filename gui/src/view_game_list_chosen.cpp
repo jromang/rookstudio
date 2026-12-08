@@ -160,10 +160,25 @@ void App::startListCopy(std::size_t from, std::size_t to, std::vector<study::Gam
         return;
     }
     const auto snap = source->snapshot();
-    auto& state     = db_copy_job_.start([snap, target, ids](TaskState<ListCopyState>& job) {
-        study::enterBackground();
-        return study::copyGames(*snap, ids, *target, job, job.cancel);
-    });
+    // The games' media folders (#186) copied beside the other database under their ids, those it has already left.
+    auto& state =
+        db_copy_job_.start([snap, target, ids, from_root = study::mediaRoot(s.entries()[from].folder),
+                            to_root = study::mediaRoot(s.entries()[to].folder)](TaskState<ListCopyState>& job) {
+            study::enterBackground();
+            auto report = study::copyGames(*snap, ids, *target, job, job.cancel);
+            std::error_code ec;
+            if (std::filesystem::is_directory(from_root, ec))
+                for (const auto id : ids) {
+                    if (id >= snap->games()) continue;
+                    const auto media = snap->tag(id, study::MEDIA_TAG);
+                    if (!study::validMediaId(media)) continue;
+                    const auto folder = study::mediaFolder(from_root, media);
+                    if (std::filesystem::is_directory(folder, ec) &&
+                        !std::filesystem::exists(study::mediaFolder(to_root, media), ec))
+                        (void)study::copyMediaFolder(folder, study::mediaFolder(to_root, media));
+                }
+            return report;
+        });
     state.from      = s.entries()[from].folder;
     state.to        = s.entries()[to].folder;
     state.to_name   = s.entries()[to].name;

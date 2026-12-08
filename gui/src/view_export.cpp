@@ -327,6 +327,12 @@ void App::closeExport() {
     export_.reset();
 }
 
+bool App::mediaHasVideo(const fs::path& folder) {
+    if (folder.empty()) return false;
+    const auto media = study::readMedia(folder);
+    return media && media->video;
+}
+
 void App::openBoardExport(int format) {
     auto& b = board_;
     ExportSheet s;
@@ -336,6 +342,8 @@ void App::openBoardExport(int format) {
     s.game.start_notes = b.start_notes;
     s.game.line        = b.line;
     s.game.ply         = b.ply;
+    s.media_folder     = boardMediaFolder();  // #186
+    s.video            = mediaHasVideo(s.media_folder);
     // Its players as the table of names writes them, when it is a database's game.
     if (board_origin_ && board_origin_->view && board_origin_->view->snapshot) {
         const auto& snap = *board_origin_->view->snapshot;
@@ -416,6 +424,9 @@ void App::openDatabaseExport(bool all, int format) {
         e.game.tree     = std::move(*r.tree);
         e.game.chess960 = r.chess960;
     }
+    if (const auto media = snap.tag(e.chosen, study::MEDIA_TAG); study::validMediaId(media))  // #186
+        e.media_folder = study::mediaFolder(study::mediaRoot(e.folder), media);
+    e.video        = mediaHasVideo(e.media_folder);
     const auto ids = snap.rowIds(e.chosen);
     e.game.white   = std::string(snap.shownName(ids.white));
     e.game.black   = std::string(snap.shownName(ids.black));
@@ -696,6 +707,26 @@ void App::exportTo(const fs::path& chosen) {
             l.pieces         = look.pieces;
             l.pieces_notice  = look.notice.line;
             l.pieces_license = look.notice.license;
+            // A game with a video (#186): a folder, the page and the video beside it, written in the background.
+            if ((!e.all || !e.snapshot) && exportHasVideo(e)) {
+                auto target = path;
+                target.replace_extension();
+                e.cancel = std::make_shared<std::atomic<bool>>(false);
+                e.done   = std::make_shared<std::atomic<int>>(0);
+                e.total  = std::make_shared<std::atomic<int>>(1);
+                e.saving = target;
+                e.job    = std::async(std::launch::async, [game = e.game, media = e.media_folder, target, o, l]() {
+                    fs::path unwritten;
+                    auto error =
+                        publish::writeMediaPage(target, game, media, o, l, publish::gameTitle(game), &unwritten);
+                    if (!unwritten.empty()) {
+                        Console::instance().add(error, true);
+                        return unwrittenSaid(target);
+                    }
+                    return error;
+                });
+                break;
+            }
             if (!e.all || !e.snapshot) {
                 done(writeFile(path, publish::gamesHtml({e.game}, o, l, publish::gameTitle(e.game))), path);
                 break;
@@ -1292,9 +1323,11 @@ void App::drawExportOptions() {
         case ExportFormat::Html: {
             if (e.document) {
                 ImGui::TextUnformatted(TR("A page of its own"));
-                note(TR(
-                    "One file with everything in it, its lines replayable on a board: it opens without the Internet, "
-                    "on a phone too."));
+                note(exportHasVideo(e) && !e.all
+                         ? TR("A folder: the page, which replays the game in step with its video, and the video beside "
+                              "it. It opens without the Internet.")
+                         : TR("One file with everything in it, its lines replayable on a board: it opens without the "
+                              "Internet, on a phone too."));
                 save(TR("Save…"));
                 break;
             }

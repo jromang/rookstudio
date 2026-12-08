@@ -471,6 +471,53 @@ ImTextureID createTexture(int width, int height, const unsigned char* rgba) {
     return ImTextureID_Invalid;
 }
 
+ImTextureID createStreamTexture(int width, int height) {
+    if (width <= 0 || height <= 0) return ImTextureID_Invalid;
+    g.force = true;
+    const std::vector<unsigned char> black(static_cast<std::size_t>(width) * height * 4, 0);
+    if (g.path == Path::OpenGL) {
+        const auto& f      = gl::fn();
+        gl::GLuint texture = 0;
+        f.GenTextures(1, &texture);
+        if (texture == 0) return ImTextureID_Invalid;
+        f.BindTexture(gl::TEXTURE_2D, texture);
+        f.TexParameteri(gl::TEXTURE_2D, gl::TEXTURE_MIN_FILTER, gl::LINEAR);
+        f.TexParameteri(gl::TEXTURE_2D, gl::TEXTURE_MAG_FILTER, gl::LINEAR);
+        f.TexParameteri(gl::TEXTURE_2D, gl::TEXTURE_WRAP_S, gl::CLAMP_TO_EDGE);
+        f.TexParameteri(gl::TEXTURE_2D, gl::TEXTURE_WRAP_T, gl::CLAMP_TO_EDGE);
+        f.PixelStorei(gl::UNPACK_ALIGNMENT, 1);
+        f.TexImage2D(gl::TEXTURE_2D, 0, static_cast<gl::GLint>(gl::RGBA), width, height, 0, gl::RGBA, gl::UNSIGNED_BYTE,
+                     black.data());
+        f.BindTexture(gl::TEXTURE_2D, 0);
+        return static_cast<ImTextureID>(texture);
+    }
+    if (g.path == Path::Sdl) {
+        SDL_Texture* texture =
+            SDL_CreateTexture(g.renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STREAMING, width, height);
+        if (!texture) return ImTextureID_Invalid;
+        SDL_UpdateTexture(texture, nullptr, black.data(), width * 4);
+        SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_NONE);
+        SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_LINEAR);
+        return static_cast<ImTextureID>(reinterpret_cast<std::uintptr_t>(texture));
+    }
+    return ImTextureID_Invalid;
+}
+
+void updateTexture(ImTextureID texture, int width, int height, const unsigned char* rgba) {
+    if (texture == ImTextureID_Invalid || width <= 0 || height <= 0 || !rgba) return;
+    g.force = true;  // the same frame's draw lists, other pixels
+    if (g.path == Path::OpenGL && gl::fn().TexSubImage2D) {
+        const auto& f = gl::fn();
+        f.BindTexture(gl::TEXTURE_2D, static_cast<gl::GLuint>(texture));
+        f.PixelStorei(gl::UNPACK_ALIGNMENT, 1);
+        f.TexSubImage2D(gl::TEXTURE_2D, 0, 0, 0, width, height, gl::RGBA, gl::UNSIGNED_BYTE, rgba);
+        f.BindTexture(gl::TEXTURE_2D, 0);
+    } else if (g.path == Path::Sdl) {
+        SDL_UpdateTexture(reinterpret_cast<SDL_Texture*>(static_cast<std::uintptr_t>(texture)), nullptr, rgba,
+                          width * 4);
+    }
+}
+
 void destroyTexture(ImTextureID texture) {
     if (texture == ImTextureID_Invalid) return;
     if (g.path == Path::OpenGL && gl::fn().DeleteTextures) {

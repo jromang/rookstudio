@@ -36,11 +36,12 @@ jobs:
           compiler: g++-12
 
       - name: Configure
-        # Without ccache: CodeQL must see every compilation.
+        # Without ccache: CodeQL must see every compilation. Without the video decoder: FFmpeg's C, built by its own
+        # configure, is not ours to analyse.
         env:
           CC: gcc-12
           CXX: g++-12
-        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DFCG_CCACHE=OFF -DFCG_ASSISTANT=OFF -DFCG_BUILD_TESTS=OFF
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DFCG_CCACHE=OFF -DFCG_ASSISTANT=OFF -DFCG_VIDEO=OFF -DFCG_BUILD_TESTS=OFF
 
       - name: Build the dependencies
         # Before CodeQL watches the compiler: the FetchContent libraries are not analysed (their known

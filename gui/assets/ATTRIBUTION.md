@@ -213,6 +213,8 @@ pages of HTML draw the piece set in use and carry its notice.
 | QR Code generator 1.8.0 by Project Nayuki | MIT, below |
 | md4c 0.5.2 by Martin Mitáš (the guide's Markdown) | MIT, below |
 | hunspell 1.7.6 by Németh László and its contributors, after MySpell by Kevin Hendricks (the spelling of the comments) | Tri-licensed MPL 1.1 / GPL 2 / LGPL 2.1: used under the LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
+| FFmpeg 9.1 by the FFmpeg developers, reduced to decoding (the videos attached to games) | LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
+| dav1d 1.5.5 by VideoLAN and the dav1d authors (AV1 videos) | BSD-2-Clause, below |
 | tinygettext | zlib, below |
 | zstd 1.5.7 (the databases' compressed games; decompression only) | BSD-3-Clause, below |
 | zlib 1.3.2 (gzip and zip files read when importing games) | zlib, below |
@@ -296,6 +298,39 @@ wooorm/dictionaries collection at a fixed commit, into your profile, and keeps i
 download: English (SCOWL, MIT and BSD), French (Grammalecte, MPL-2.0), German (igerman98, GPL-2.0 or GPL-3.0), Spanish
 (RLA-ES, GPL-3.0, LGPL-3.0 or MPL-1.1), Italian (GPL-3.0), Portuguese of Brazil (VERO, LGPL-3.0 or MPL-2.0), Russian
 (BSD-3-Clause).
+
+FFmpeg's notice: FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project; its libraries are
+copyright their authors (see its sources' CREDITS). RookStudio compiles in, unchanged, the libraries of FFmpeg 9.1
+(libavformat, libavcodec, libavfilter, libswscale, libswresample, libavutil) configured for decoding only: the MP4/MOV,
+MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio
+filters (atempo, aresample, aformat and the buffers) and the file protocol, without its GPL or non-free parts. It uses
+them under the GNU Lesser General Public License version 2.1 or later. Their exact source is FFmpeg's release
+https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz (SHA-256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433),
+and the options it is built with are in cmake/ffmpeg.cmake of RookStudio's sources, which are public: the program can be
+rebuilt with another version of the libraries.
+
+dav1d's license (BSD-2-Clause), its release https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz
+compiled in unchanged:
+
+    Copyright © 2018-2025, VideoLAN and dav1d authors
+    All rights reserved.
+
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+    following conditions are met:
+
+    1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following
+       disclaimer.
+
+    2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+       following disclaimer in the documentation and/or other materials provided with the distribution.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+    SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+    WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 tinygettext's license (zlib):
 

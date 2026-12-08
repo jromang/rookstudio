@@ -39,6 +39,7 @@ struct Functions {
     void (*BindTexture)(GLenum, GLuint)                                                            = nullptr;
     void (*TexParameteri)(GLenum, GLenum, GLint)                                                   = nullptr;
     void (*TexImage2D)(GLenum, GLint, GLint, GLsizei, GLsizei, GLint, GLenum, GLenum, const void*) = nullptr;
+    void (*TexSubImage2D)(GLenum, GLint, GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, const void*) = nullptr;
     void (*GenerateMipmap)(GLenum)                                                                 = nullptr;
     void (*PixelStorei)(GLenum, GLint)                                                             = nullptr;
     void (*Viewport)(GLint, GLint, GLsizei, GLsizei)                                               = nullptr;

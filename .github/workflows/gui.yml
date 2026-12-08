@@ -339,12 +339,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Ninja and ccache
+      - name: Install Ninja, ccache and the video decoder's tools
+        # nasm, meson and pkg-config: FFmpeg and dav1d built from their sources for both architectures (#186).
         env:
           HOMEBREW_NO_AUTO_UPDATE: 1
         run: |
           command -v ninja || brew install ninja
           command -v ccache || brew install ccache
+          command -v nasm || brew install nasm
+          command -v meson || brew install meson
+          command -v pkg-config || brew install pkgconf
 
       - name: Compiler cache
         # What the last runs compiled (the dependencies above all): only what changed is compiled again.

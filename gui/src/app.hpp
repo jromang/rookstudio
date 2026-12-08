@@ -39,6 +39,7 @@
 #include <study/filter_tree.hpp>
 #include <study/game_checks.hpp>
 #include <study/game_clean.hpp>
+#include <study/game_media.hpp>
 #include <study/game_report.hpp>
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
@@ -139,6 +140,7 @@
 #include "twic.hpp"
 #include "ui.hpp"
 #include "variation_checks.hpp"
+#include "video_player.hpp"
 #include "views.hpp"
 #include "visit.hpp"
 
@@ -259,7 +261,10 @@ class App {
     void requestQuit();
     [[nodiscard]] bool shouldQuit() const noexcept { return quit_; }
     // Frames wanted at a steadier pace than the usual 30 a second: a 3D board's camera moving.
-    [[nodiscard]] bool wantsSmoothFrames() const { return board3d_.moving(); }
+    // 60 frames a second while a 3D board turns or a video plays (#186).
+    [[nodiscard]] bool wantsSmoothFrames() const {
+        return board3d_.moving() || (video_.player && video_.player->playing());
+    }
 
     // Quits without asking (--shot, --quit-after): what this window started stops, the tournaments found playing at
     // launch play on.
@@ -2741,6 +2746,9 @@ class App {
         std::vector<ExportFormat> formats;
         // A game: the Board page's, or the database's chosen one; the position the diagram and the GIF show.
         publish::HtmlGame game;
+        // Its media folder when it has a video (#186): its page is then a folder, the video beside it.
+        std::filesystem::path media_folder;
+        bool video = false;
         std::vector<int> key_plies;
         // A database's games: its filter's, and the one chosen.
         std::filesystem::path folder;
@@ -2791,6 +2799,8 @@ class App {
     std::shared_ptr<const publish::PieceShapes> exportPieces();
     publish::DocumentLook exportLook();
     void openBoardExport(int format = -1);
+    [[nodiscard]] static bool exportHasVideo(const ExportSheet& e) { return e.video; }  // its game's video (#186)
+    [[nodiscard]] static bool mediaHasVideo(const std::filesystem::path& folder);
     void openDatabaseExport(bool all, int format = -1);  // the Databases page's chosen game, or its filter's games
     void openRepertoirePrint(std::size_t index);
     void openDossierExport(bool html);
@@ -3582,6 +3592,115 @@ class App {
     [[nodiscard]] bool compareShowsB() const;  // B's position on the board
     // The board's ↑ ↓ are a sheet's: a list of games to choose from, B's column (← → too there).
     [[nodiscard]] bool boardSheetTakesArrows() const;
+    // A video made elsewhere, attached to the Board's game and played beside the board (#186, mockup M24, board
+    // "Lesson", point 16; view_board_video.cpp). The game's media folder (study/game_media.hpp) is beside its
+    // database, its PGN file's, or in the profile until the game is saved. "Attach a video…" (Ctrl+K, the notation's
+    // menu) opens the system's file dialog, then a card in the page: the file copied beside the database, or linked
+    // where it is. The panel above the column's tabs (16:9, about 40 % of the window at most, folded by its title), the
+    // controls under the board, the marks in the notation ("▶ 6:40" before a move). R17: closed during the user's own
+    // online game.
+    struct VideoAttach {
+        std::filesystem::path file;
+        uint64_t bytes = 0;
+        std::optional<video::Info> info;  // read in the background
+        std::string error;                // why it cannot be played
+        bool copy    = true;              // copied beside the database, else linked
+        bool copying = false;
+        std::filesystem::path folder;  // where it is copied
+        std::string id;                // the game's media id once attached
+        std::string game;              // the game it is for (attachKey())
+    };
+    struct VideoProbe {
+        std::optional<video::Info> info;
+        std::string error;
+    };
+    struct VideoCopying {
+        std::atomic<uint64_t> done{0};
+        uint64_t total = 0;  // the owner's
+    };
+    std::optional<VideoAttach> video_attach_;
+    Job<VideoProbe> video_probe_{jobs_};
+    Job<std::string, VideoCopying> video_copy_{jobs_};
+    struct VideoPanel {
+        std::string key;  // the media folder it shows (empty: the game has none)
+        std::filesystem::path folder;
+        study::GameMedia media;
+        std::filesystem::path file;  // the video's
+        std::unique_ptr<video::Player> player;
+        std::string error;            // why it does not play: the file gone, a codec it does not decode
+        bool missing        = false;  // its file is not where media.json says: "Find it…"
+        bool closed         = false;  // closed for this game (×): Ctrl+K shows it again
+        bool folded         = false;
+        bool sync           = false;  // a click on a move, or →, marks it at the video's time
+        ImTextureID texture = ImTextureID_Invalid;
+        int tex_w = 0, tex_h = 0;
+        uint64_t serial = 0;
+        video::Frame frame;                                      // the picture shown
+        std::vector<std::optional<std::pair<int, int>>> places;  // each mark's move in the game, as found
+        std::size_t places_key = 0;                              // the game's moves they were found in
+        int followed           = -1;                             // the mark the board went to last
+        int menu_mark          = -1;                             // the mark a right click opened its menu for
+        double dragging        = -1;                             // the time the timeline is dragged to
+        int drawn              = -10;                            // the frame it was drawn last: paused when it is not
+        std::vector<std::string> asked;  // --focus board-video's options, done once its video is open
+        // Its room in the column (layoutVideo()): the picture's height; the notation's help and symbol bars giving
+        // way (compact), shown all the same (bars); folded by itself when even that leaves the moves too little
+        // (auto_folded), shown at its smallest when unfolded then (forced). What the last frames measured: the
+        // height below the panel, the notation card's and its list's at the same time, and in each mode (full,
+        // compact) the card's height around its list and the symbol bar's.
+        float height     = 0;
+        bool compact     = false;
+        bool bars        = false;
+        bool auto_folded = false;
+        bool forced      = false;
+        float below      = 0;
+        float card_h     = 0;
+        float card_below = 0;
+        float chrome[2]  = {0, 0};
+        float bar_h[2]   = {0, 0};
+        float toast_h    = 0;  // the toast's line under the bar this frame
+        // Where each media folder was seen last, by its id (media/known.json in the profile): a game whose origin is
+        // not known any more (a PGN file's game reopened in another session) finds its folder there.
+        std::map<std::string, std::filesystem::path> known;
+        bool known_loaded = false;
+    };
+    VideoPanel video_;
+    [[nodiscard]] std::filesystem::path boardMediaRoot() const;
+    [[nodiscard]] std::filesystem::path boardMediaFolder();  // empty when the game has no [Media]
+    void rememberMediaFolder(const std::string& id, const std::filesystem::path& folder);
+    [[nodiscard]] bool videoAllowed() const;  // the study Board, none of the user's games played online (R17)
+    [[nodiscard]] bool videoShown() const;    // the panel is there, a video in it
+    void askAttachVideo();
+    void attachVideoFile(const std::filesystem::path& file);  // the card, the file read in the background
+    void drawVideoAttachCard();
+    void attachVideo();                           // the card's choice: copied (in the background) or linked
+    [[nodiscard]] std::string attachKey() const;  // the Board's game, by where its media goes and its headers
+    void pollVideo();  // each frame: the game's media followed, the board following the video
+    void openVideoPanel(bool reopen);
+    void closeVideoPanel();
+    void drawVideoPanel();
+    // The video's height in the column for the room left after its title (`rest`), and whether the notation's help and
+    // bars give way or the panel folds by itself: the moves keep room for about 8 lines, a quarter of the window.
+    void layoutVideo(float width, float rest);
+    [[nodiscard]] bool videoCompact() const;  // the panel drawn this frame takes the notation's help and bars
+    void drawBoardToast();                    // the toast under the symbol bar
+    void drawVideoControls(float width);
+    [[nodiscard]] float videoControlsHeight() const;
+    void videoKeys();
+    bool videoMoveClicked(int line, int ply);  // a move clicked: marked while syncing, its time sought when it has one
+    void videoMarkMove(int line, int ply);
+    void videoSeek(double seconds);
+    void saveVideoMedia();
+    void findVideoFile();  // a linked video moved: the file dialog, then linked where it is now
+    void setVideoSync(bool on);
+    [[nodiscard]] std::optional<std::size_t> videoMarkAt(int line, int ply) const;
+    // The game's media taken along when it is saved into `root` (a database's or a PGN file's): moved there (an
+    // unsaved game's, from the profile), or copied (a copy, which shares nothing; another id beside the same
+    // database). The id the game written there is to have: another when its own was taken there; empty when it has
+    // none. The Board's game is left as it is.
+    [[nodiscard]] std::string carryBoardMedia(const std::filesystem::path& root, bool move);
+    [[nodiscard]] bool boardMediaUnsaved() const;  // the game's media in the profile, the game saved nowhere yet
+    [[nodiscard]] std::string boardPgnFor(const std::filesystem::path& file);  // its media copied beside `file`
     void focusMerge(const std::string& word, const std::string& file);  // --focus board-merge=FILE and the others
     // A link of a comment (#185): a web page opened in the browser, a quoted game on the Board (the game shown kept in
     // the recent ones), found again by its headers when its database no longer has it under its number.

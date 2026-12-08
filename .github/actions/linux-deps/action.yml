@@ -1,6 +1,7 @@
 name: Linux build dependencies
 description: >-
-  Ninja, ccache, a compiler and the headers SDL builds the window and its audio with, from the main Ubuntu archive.
+  Ninja, ccache, a compiler, the tools the video decoder is built with (nasm, meson, pkg-config) and the headers SDL
+  builds the window and its audio with, from the main Ubuntu archive.
   One package list for every job, so that each builds the SDL the release has. The repository must be checked out
   before (a local action).
 
@@ -61,7 +62,9 @@ runs:
         COMPILER: ${{ inputs.compiler }}
         GUI_HEADERS: ${{ inputs.gui-headers }}
       run: |
-        packages=(ninja-build ccache "${COMPILER}")
+        # nasm, meson and pkg-config for the video decoder built from its sources (cmake/ffmpeg.cmake, #186): FFmpeg's
+        # and dav1d's x86 assembly, dav1d's build, and FFmpeg finding dav1d.
+        packages=(ninja-build ccache "${COMPILER}" nasm meson pkg-config)
         if [[ "${COMPILER}" =~ ^clang-([0-9]+)$ ]]; then
           # LLVM's own archive, for the runner's Ubuntu release.
           llvm="${BASH_REMATCH[1]}"

@@ -57,6 +57,7 @@ void App::openCleanSheet(std::size_t index, std::vector<study::GameId> chosen) {
     if (db_view_) sheet.filter = db_view_->ids;
     sheet.scope = sheet.chosen.empty() ? 1 : 0;
     db_clean_   = std::move(sheet);
+    db_earlier_.reset();  // one sheet in the list's place
     db_clean_count_.reset();
     loadBoardSettings();
 }

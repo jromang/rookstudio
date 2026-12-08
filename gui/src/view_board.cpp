@@ -1334,7 +1334,7 @@ void App::drawBoardPage() {
             else if (b.selected)
                 b.selected.reset();
             else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit &&
-                     !b.clean_open && !repairShown())
+                     !b.clean_open && !b.earlier_open && !repairShown())
                 backToMosaic();  // a game followed from a mosaic: back to it (#86)
         }
         if (ImGui::IsKeyPressed(ImGuiKey_N, false) && !ImGui::GetIO().KeyCtrl &&
@@ -3111,6 +3111,8 @@ void App::drawBoardMoves(float height) {
         drawBoardExplained();
     } else if (b.game_tab == 2) {
         drawBoardTable();
+    } else if (b.earlier_open && chessBoard() && b.game_tab == 0) {
+        drawBoardEarlier();  // in place of the moves (#188)
     } else if (b.clean_open && chessBoard() && b.game_tab == 0) {
         drawBoardClean();  // in place of the moves (#184)
     } else if (total == 0 && main.moves.empty() && main.pending.empty()) {

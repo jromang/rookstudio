@@ -1252,7 +1252,8 @@ void App::drawGameList() {
     }
     if (drawEventSheet(index)) return;  // an event's games prepared (#166)
     if (drawHeadersSheet(index)) return;
-    if (drawCleanSheet(index)) return;  // #184
+    if (drawCleanSheet(index)) return;        // #184
+    if (drawEarlierListSheet(index)) return;  // #188
 
     // Where it is: Databases › Name · N games.
     const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup) &&

@@ -240,6 +240,8 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Mark the chosen games…"), TR("Databases"), [this] { db_mark_asked_ = true; });
         add(TR("Edit the headers of the chosen games…"), TR("Databases"), [this] { db_headers_asked_ = true; });
         add(TR("Clean the chosen games… · N"), TR("Databases"), [this] { db_clean_asked_ = true; });
+        // The chosen games, else the filter, annotated with earlier games (#188).
+        add(TR("Annotate with earlier games…"), TR("Databases"), [this] { db_earlier_asked_ = true; });
         add(TR("The database's players"), TR("Databases"), [this] {
             db_names_tab_   = 2;
             db_tournaments_ = false;
@@ -274,9 +276,12 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             board_.find_focus = true;
         });
         add(TR("Clean the game…"), TR("Board"), [this] {
-            board_.clean_open = true;
-            board_.game_tab   = 0;
+            board_.clean_open   = true;
+            board_.earlier_open = false;
+            board_.game_tab     = 0;
         });
+        // The strongest earlier games of its line written into it, its novelty marked (#188).
+        add(TR("Annotate with earlier games…"), TR("Board"), [this] { openBoardEarlier(); });
         // A score sheet typed (#166, M24, board 1).
         if (repairShown()) add(TR("Repair the waiting moves"), TR("Board"), [this] { board_.repair_hidden = false; });
         if (board_.ply > 0) {

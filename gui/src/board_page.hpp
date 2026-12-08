@@ -27,6 +27,7 @@
 #include "analysis.hpp"
 #include "annotate_settings.hpp"
 #include "board_game.hpp"
+#include "earlier_settings.hpp"
 #include "engine_client.hpp"
 #include "game_analysis.hpp"
 #include "game_difficulty.hpp"
@@ -95,6 +96,7 @@ struct BoardSettings {
     int replay_pace             = 2;      // a game replayed by itself (#196): seconds a move, 1, 2, 4 or 8
     bool display_loop           = true;   // the display of a list starting again after its last game
     AnnotateSettings annotate;            // what "Annotate the game" writes (#205)
+    EarlierSettings earlier;              // what "Annotate with earlier games" writes (#188)
 };
 // GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
 // destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
@@ -107,7 +109,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_t
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed, nag_more,
                                                 wheel_moves, clean_parts, clean_plies, replay_pace, display_loop,
-                                                annotate)
+                                                annotate, earlier)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif
@@ -428,6 +430,8 @@ struct BoardPage {
     // The cleaning's sheet in place of the moves (#184): over the whole game or after the move shown.
     bool clean_open  = false;
     bool clean_after = false;
+    // The sheet that annotates the game with earlier games, in place of the moves (#188).
+    bool earlier_open = false;
     // Ctrl+L in a comment (#185): the card that inserts a link, its tab (0 a game, 1 a web page), the game picked.
     bool link_card = false;
     int link_tab   = 0;

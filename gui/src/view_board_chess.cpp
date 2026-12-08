@@ -341,8 +341,8 @@ void App::boardEditKeys() {
     eventKeys();
     // Enter writes a comment, unless a move of the tree is chosen (Up, Down): it plays it then.
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
-    if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !linkCardTakesKeys() &&
-        !toRepertoireKeys() && !repairing && !spellHoldsKeys() && keyboard::enterPressed())
+    if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !b.earlier_open &&
+        !linkCardTakesKeys() && !toRepertoireKeys() && !repairing && !spellHoldsKeys() && keyboard::enterPressed())
         boardComment(io.KeyShift);
     // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {

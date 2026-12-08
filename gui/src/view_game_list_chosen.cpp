@@ -461,6 +461,7 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
         if (!db_chosen_.empty() && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) db_chosen_.clear();
     }
     if (std::exchange(db_clean_asked_, false) && !linked) openCleanSheet(index, targets);
+    if (std::exchange(db_earlier_asked_, false) && !linked) openEarlierListSheet(index, targets);
     if (db_copy_asked_ && !targets.empty()) {
         db_copy_moves_ = db_copy_asked_ == 2 && !linked;
         copy_menu      = true;

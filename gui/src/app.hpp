@@ -21,6 +21,7 @@
 #include <matchmaking/sprt/sprt.hpp>
 #include <matchmaking/stats.hpp>
 
+#include <commentary/earlier_games.hpp>
 #include <commentary/openings.hpp>
 #include <commentary/question.hpp>
 #include <commentary/references.hpp>
@@ -65,6 +66,7 @@
 #include "databases.hpp"
 #include "dialogs.hpp"
 #include "dossier.hpp"
+#include "earlier_games.hpp"
 #include "endgame_check.hpp"
 #include "engine_changes.hpp"
 #include "engine_downloads.hpp"
@@ -1056,6 +1058,17 @@ class App {
     void openCleanSheet(std::size_t index, std::vector<study::GameId> chosen);
     bool drawCleanSheet(std::size_t index);  // true while it is shown
     bool db_clean_asked_ = false;            // Ctrl+K asked it
+    // Games of a database annotated with earlier games (#188, point 12), in the list's place: the chosen ones, the
+    // filter's or the whole database's, with the Board's settings (Lichess aside); startListEdit() writes them.
+    struct EarlierListSheet {
+        std::filesystem::path folder;
+        std::vector<study::GameId> chosen, filter;
+        int scope = 0;  // 0 the chosen games, 1 the filter, 2 the whole database
+    };
+    std::optional<EarlierListSheet> db_earlier_;
+    bool db_earlier_asked_ = false;  // Ctrl+K asked it
+    void openEarlierListSheet(std::size_t index, std::vector<study::GameId> chosen);
+    bool drawEarlierListSheet(std::size_t index);  // true while it is shown
     // An event's games prepared, then typed one after the other (#166, mockup M24, board 2; view_event_sheet.cpp):
     // the events made, kept in the profile (events.json) with their players, rounds and games' numbers; the sheet in
     // place of the list that makes them (or a Swiss's next round); the strip and the grid of rounds on the Board.
@@ -3453,6 +3466,38 @@ class App {
     void drawBoardNagBar();
     void drawBoardFindBar();  // above the moves: Ctrl+G's move number, Ctrl+F's search (#187)
     void drawBoardClean();    // the cleaning's sheet in place of the moves (#184)
+    // The game annotated with earlier games (#188, mockup M24, board "References", point 12; view_board_earlier.cpp):
+    // the sheet in place of the moves, its blue preview and its settings beside it; what the databases chosen (and
+    // Lichess's masters when asked) know of the game's line, looked for in the background, again when the game, the
+    // settings or the databases change; Enter writes it, one undo step.
+    struct EarlierSources {
+        std::vector<commentary::ReferenceBase> bases;
+        std::vector<std::filesystem::path> folders;  // by base
+        std::string label;                           // in the first comment: "My databases", a database's name
+        uint64_t games             = 0;
+        std::size_t user_databases = 0;  // the user's own, whether chosen or not
+    };
+    [[nodiscard]] EarlierSources earlierSources(const EarlierSettings& settings, bool with_masters);
+    struct EarlierState {
+        std::atomic<uint64_t> walked{0}, asked{0};
+        uint64_t positions = 0;  // the owner's: the game's
+    };
+    struct EarlierResult {
+        commentary::EarlierFindings findings;
+        std::string error;         // a database that could not be read
+        lichess::Failure masters;  // why Lichess stopped answering
+    };
+    Job<EarlierResult, EarlierState> earlier_job_{jobs_};
+    std::string earlier_asked_;  // what the job looks for, or looked for
+    std::optional<EarlierResult> earlier_found_;
+    std::vector<std::string> earlier_names_;  // the databases of the findings, for the links
+    std::string earlier_label_;
+    bool earlier_pick_    = false;  // the list of databases to choose one from, open
+    bool earlier_masters_ = false;  // Lichess's masters asked for the findings shown
+    void openBoardEarlier();
+    void closeBoardEarlier();
+    void drawBoardEarlier();
+    void drawEarlierSettings(EarlierSettings& settings, bool board);  // true: the Board's (Lichess offered)
     // A link of a comment (#185): a web page opened in the browser, a quoted game on the Board (the game shown kept in
     // the recent ones), found again by its headers when its database no longer has it under its number.
     void openCommentLink(const CommentLink& link);

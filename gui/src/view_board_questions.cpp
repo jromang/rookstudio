@@ -14,6 +14,7 @@
 
 #include <commentary/position.hpp>
 #include <commentary/question.hpp>
+#include <study/comment_langs.hpp>
 #include <study/game_tree.hpp>
 #include <study/import.hpp>
 
@@ -347,14 +348,18 @@ void App::addAssistantComment(const std::string& text, int line, int ply, const 
     auto before      = boardSnapshot();
     MoveNotes* notes = notesAt(b.tree, line, ply);
     if (!notes) return;
-    if (notes->after.find(text) != std::string::npos || notes->assistant.find(text) != std::string::npos) {
+    if (study::allText(notes->after, notes->after_langs).find(text) != std::string::npos ||
+        study::allText(notes->assistant, notes->assistant_langs).find(text) != std::string::npos) {
         boardToast(TR("The answer is in the notation already"));
         return;
     }
-    // The assistant's comment, beside the one the move may have, which stays as it is (#60); after its earlier one.
-    if (!notes->assistant.empty()) notes->assistant += ' ';
-    notes->assistant += text;
-    if (!basis.empty()) assistant_basis_[notes->assistant] = basis;
+    // The assistant's comment, beside the one the move may have, which stays as it is (#60); after its earlier one in
+    // the language it is written in (#190).
+    const std::string lang = french() ? "fr" : "en";
+    study::addLangText(notes->assistant_langs, lang, text);
+    if (!basis.empty())
+        for (const auto& l : notes->assistant_langs)
+            if (l.lang == lang) assistant_basis_[l.text] = basis;
     boardChanged(std::move(before));
     b.game = lineOf(b.tree, b.line);
     boardToast(TR("Answer added to the notation · Ctrl+Z takes it back"));

@@ -190,7 +190,7 @@ void App::writeExplainedIntoGame() {
         texts.push_back(l.text);
     }
     auto before      = boardSnapshot();
-    const auto put   = placeAssistantComments(b.tree, b.chess960, targets, texts);
+    const auto put   = placeAssistantComments(b.tree, b.chess960, targets, texts, explained_->lang);  // #190
     const auto added = static_cast<int>(put.size());
     if (added == 0) {
         boardToast(TR("Every move has the assistant's comment already"));

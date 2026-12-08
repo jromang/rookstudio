@@ -7,6 +7,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/comment_langs.hpp>
 #include <study/game_tree.hpp>
 #include <study/nags.hpp>
 
@@ -80,6 +81,7 @@ struct Movetext {
     bool black_first       = false;
     int start_number       = 1;
     bool follow_variations = true;
+    std::string reader     = "en";  // the language a comment in several is read in (#190)
 
     Movetext(const GameTree& t, bool c960) : tree(t), chess960(c960) {
         for (std::size_t v = 0; v < tree.variations.size(); ++v)
@@ -107,6 +109,30 @@ struct Movetext {
         out->push_back(std::move(b));
         cur.clear();
     }
+    // A comment's words, its diagram markers taken out (#190): its untagged text and the reader's language, or with
+    // `all_languages` each language one after the other after its code. Whether anything was written.
+    bool comment(const std::string& untagged, const LangTexts& langs, Rgba colour, FontId font, const char* cls) {
+        bool wrote     = false;
+        const auto put = [&](std::string text) {
+            for (std::size_t at; (at = text.find("[#]")) != std::string::npos;) text.erase(at, 3);
+            while (!text.empty() && text.back() == ' ') text.pop_back();
+            if (text.empty()) return;
+            add(text + " ", colour, font, 1, cls);
+            wrote = true;
+        };
+        if (!(options && options->all_languages) || langs.size() < 2) {
+            put(study::shownText(untagged, langs, reader));
+            return wrote;
+        }
+        put(untagged);
+        for (const auto& l : langs) {
+            std::string code = l.lang;
+            for (auto& c : code) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+            add(code + " ", MUTED_COLOUR, FontId::SemiBold, 0.75f, cls);
+            put(l.text);
+        }
+        return wrote;
+    }
     void trimSpace() {
         if (!cur.empty() && !cur.back().text.empty() && cur.back().text.back() == ' ') cur.back().text.pop_back();
     }
@@ -126,10 +152,8 @@ struct Movetext {
             const int ply = base + k + 1;
             if (ply <= from_ply) continue;
             const auto& m = moves[static_cast<std::size_t>(k)];
-            if (!m.notes.before.empty()) {
-                add(m.notes.before + " ", COMMENT_COLOUR, FontId::Regular, 1, "cm");
+            if (comment(m.notes.before, m.notes.before_langs, COMMENT_COLOUR, FontId::Regular, "cm"))
                 need_number = true;
-            }
             // A symbol of before the move (better is, with the idea) in front of it, its number written then.
             for (const auto nag : m.notes.nags)
                 if (study::nagBefore(nag)) {
@@ -149,18 +173,10 @@ struct Movetext {
                 if (nag > 9 && !study::nagBefore(nag)) add(nagSign(nag) + " ", colour);
             if (options && options->evals && m.score)
                 add(evalText(*m.score, m.mover) + " ", MUTED_COLOUR, FontId::Regular, 0.85f, "ev");
-            if (!m.notes.after.empty()) {
-                std::string comment = m.notes.after;
-                for (std::size_t at; (at = comment.find("[#]")) != std::string::npos;) comment.erase(at, 3);
-                while (!comment.empty() && comment.back() == ' ') comment.pop_back();
-                if (!comment.empty()) {
-                    add(comment + " ", COMMENT_COLOUR, FontId::Regular, 1, "cm");
-                    need_number = true;
-                }
-            }
-            if (options && options->assistant && !m.notes.assistant.empty()) {
+            if (comment(m.notes.after, m.notes.after_langs, COMMENT_COLOUR, FontId::Regular, "cm")) need_number = true;
+            if (options && options->assistant && study::hasText(m.notes.assistant, m.notes.assistant_langs)) {
                 add(std::string(TR("Assistant:")) + " ", ASSISTANT_COLOUR, FontId::SemiBold, 0.85f, "as");
-                add(m.notes.assistant + " ", ASSISTANT_COLOUR, FontId::Italic, 1, "as");
+                comment(m.notes.assistant, m.notes.assistant_langs, ASSISTANT_COLOUR, FontId::Italic, "as");
                 need_number = true;
             }
             if (follow_variations)
@@ -217,7 +233,8 @@ Document gameDocument(const PrintGame& game, const GamePrintOptions& options, co
     m.colours      = look.colours;
     m.diagram_size = d.columns == 2 ? 150.0f : 200.0f;
     m.out          = &d.blocks;
-    if (!game.tree.main.pre_comment.empty()) m.add(game.tree.main.pre_comment + " ", COMMENT_COLOUR);
+    m.reader       = look.lang;
+    m.comment(game.tree.main.pre_comment, game.tree.main.pre_langs, COMMENT_COLOUR, FontId::Regular, "");
     m.line(-1, 0);
     m.add(resultText(game.tree.main.result), TEXT_COLOUR, FontId::SemiBold);
     m.flush();
@@ -284,6 +301,7 @@ Document repertoireDocument(const std::string& name, chess::Color side, const Ga
     m.follow_variations = false;
     m.out               = &d.blocks;
     m.colours           = look.colours;
+    m.reader            = look.lang;
     // The main line, then each line under the one it leaves, in the order they leave it; a diagram at each branching.
     std::map<int, std::vector<int>> children;
     for (std::size_t v = 0; v < lines.variations.size(); ++v)

@@ -19,6 +19,7 @@
 #include <tour/util.hpp>
 
 #include "chessbase_detail.hpp"
+#include "comment_langs.hpp"
 #include "mapped_file.hpp"
 #include "pgn_reader.hpp"
 #include "pgn_writer.hpp"
@@ -808,35 +809,43 @@ void place(RawGame& raw, ChessBaseReport& report) {
         setTag(tree, "Medals", std::to_string(medals | (current.empty() ? 0 : std::stoul(current))));
     }
 
-    // A move's texts: English first, the others after.
-    const auto joined = [](std::vector<std::pair<uint16_t, std::string>>& list) {
-        std::stable_partition(list.begin(), list.end(), [](const auto& t) { return t.first == ENGLISH; });
-        std::string out;
-        for (const auto& t : list) join(out, t.second);
-        return out;
+    // A place's texts kept in their languages (#190): a text of a language the database names goes to that language,
+    // after what it says there already; a text of any language, or of one named by a nation only, to the untagged
+    // text, in their order. A move whose texts are all in one language keeps it: what the file says is kept.
+    const auto put = [](const std::vector<std::pair<uint16_t, std::string>>& list, std::string& untagged,
+                        LangTexts& langs) {
+        for (const auto& [language, text] : list) {
+            if (const auto code = languageCodeOf(language))
+                addLangText(langs, *code, text);
+            else
+                join(untagged, text);
+        }
     };
     std::string pre;
+    LangTexts pre_langs;
     for (const auto& m : game_marks) join(pre, m);
-    join(pre, joined(game_texts.before));
-    join(pre, joined(game_texts.after));
+    put(game_texts.before, pre, pre_langs);
+    put(game_texts.after, pre, pre_langs);
     for (auto& [where, t] : texts) {
-        auto& list = movesOf(tree, where.first);
-        join(list[static_cast<std::size_t>(where.second)].notes.after, joined(t.after));
+        auto& notes = movesOf(tree, where.first)[static_cast<std::size_t>(where.second)].notes;
+        put(t.after, notes.after, notes.after_langs);
     }
     // A text before a move: the game's comment before its first move, a variation's first move's own, else the
     // comment after the move before it.
     for (auto& [where, t] : texts) {
-        const auto text = joined(t.before);
-        if (text.empty()) continue;
+        if (t.before.empty()) continue;
         auto& list = movesOf(tree, where.first);
-        if (where.second > 0)
-            join(list[static_cast<std::size_t>(where.second) - 1].notes.after, text);
-        else if (where.first >= 0)
-            join(list.front().notes.before, text);
-        else
-            join(pre, text);
+        if (where.second > 0) {
+            auto& notes = list[static_cast<std::size_t>(where.second) - 1].notes;
+            put(t.before, notes.after, notes.after_langs);
+        } else if (where.first >= 0) {
+            put(t.before, list.front().notes.before, list.front().notes.before_langs);
+        } else {
+            put(t.before, pre, pre_langs);
+        }
     }
     tree.main.pre_comment = pre;
+    tree.main.pre_langs   = std::move(pre_langs);
 }
 
 }  // namespace
@@ -983,7 +992,7 @@ ImportedGame importedGame(const GameTree& tree, bool chess960, bool damaged) {
     out.start_fen       = standard ? std::string() : main.start_fen;
     out.result          = resultChar(main.result);
     out.damaged         = damaged;
-    out.annotated       = !tree.variations.empty() || !main.pre_comment.empty();
+    out.annotated       = !tree.variations.empty() || !main.pre_comment.empty() || !main.pre_langs.empty();
 
     ScanBoard board;
     if (!board.setFen(standard ? std::string_view(chess::constants::STARTPOS) : std::string_view(main.start_fen),

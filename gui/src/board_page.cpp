@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <functional>
 #include <sstream>
 
 #include <matchmaking/syzygy.hpp>
@@ -11,6 +12,7 @@
 #include <study/comment_links.hpp>
 
 #include "assistant_notes.hpp"
+#include "i18n.hpp"
 #include "tablebases.hpp"
 
 namespace fcg {
@@ -316,35 +318,196 @@ bool boardUndo(BoardPage& b, bool redo) {
     return true;
 }
 
-bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string text) {
+namespace {
+
+std::string trimmed(const std::string& text) {
     const auto first = text.find_first_not_of(" \t");
-    text             = first == std::string::npos ? "" : text.substr(first, text.find_last_not_of(" \t") - first + 1);
+    return first == std::string::npos ? "" : text.substr(first, text.find_last_not_of(" \t") - first + 1);
+}
+
+void putText(std::array<char, 2048>& buffer, const std::string& text) {
+    buffer.fill(0);
+    std::copy_n(text.begin(), std::min(text.size(), buffer.size() - 1), buffer.begin());
+}
+
+}  // namespace
+
+bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string text) {
+    text             = trimmed(text);
     MoveNotes* notes = notesAt(tree, edit.line, edit.ply);
     if (!notes) return false;
+    // The tabs, the one shown holding the field's text (#190); none given, one untagged text as before.
+    auto tabs = edit.tabs;
+    if (tabs.empty()) tabs.push_back({{}, text});
+    const auto shown = static_cast<std::size_t>(std::clamp(edit.tab, 0, static_cast<int>(tabs.size()) - 1));
+    tabs[shown].text = text;
+    for (auto& t : tabs) t.text = trimmed(t.text);
     if (edit.assistant) {
         // Corrected by the user, the assistant's comment becomes theirs: after the move's other comment, which stays as
-        // it was (#60).
-        if (notes->assistant == text) return false;
-        correctAssistant(*notes, text);
+        // it was (#60), in the language it was written in (#190).
+        const auto& t   = tabs[shown];
+        const auto& was = t.lang.empty() ? notes->assistant : [&]() -> const std::string& {
+            for (const auto& l : notes->assistant_langs)
+                if (l.lang == t.lang) return l.text;
+            return t.text;
+        }();
+        if (was == t.text) return false;
+        correctAssistant(*notes, t.text, t.lang, edit.ui_lang);
         return true;
     }
     // A quoted game's command typed with its words (#185): kept with the move's commands, the words in the comment; a
-    // quoted game whose words the comment no longer has goes.
+    // quoted game whose words the comment no longer has, in none of its languages, goes.
     std::vector<std::string> links;
-    text                    = study::takeGameLinks(text, links);
-    auto& slot = edit.before ? notes->before : notes->after;
+    for (auto& t : tabs) t.text = study::takeGameLinks(t.text, links);
+    const auto place = edit.before ? study::CommentPlace::Before : study::CommentPlace::After;
+    const auto other = edit.before ? study::CommentPlace::After : study::CommentPlace::Before;
+    // An emptied tab removes its language; the one left when one was emptied, if it is the interface's, is untagged.
+    std::vector<BoardPage::CommentEdit::Tab> kept;
+    for (const auto& t : tabs)
+        if (!t.text.empty()) kept.push_back(t);
+    if (kept.size() == 1 && kept.size() < tabs.size() && study::sameLanguage(kept[0].lang, edit.ui_lang))
+        kept[0].lang.clear();
+    std::string untagged;
+    LangTexts langs;
+    for (const auto& t : kept) {
+        if (t.lang.empty())
+            untagged += (untagged.empty() ? "" : " ") + t.text;
+        else
+            study::addLangText(langs, t.lang, t.text);
+    }
+    const auto words        = study::allText(untagged, langs) + " " +
+                              study::allText(study::untaggedOf(*notes, other), study::langsOf(*notes, other));
     const auto before_links = notes->commands;
     std::erase_if(notes->commands, [&](const std::string& c) {
         const auto link = study::readGameLink(c);
-        return link && text.find(link->label) == std::string::npos &&
-               (edit.before ? notes->after : notes->before).find(link->label) == std::string::npos;
+        return link && words.find(link->label) == std::string::npos;
     });
     for (auto& l : links)
         if (std::find(notes->commands.begin(), notes->commands.end(), l) == notes->commands.end())
             notes->commands.push_back(std::move(l));
-    if (slot == text && notes->commands == before_links) return false;
-    slot = std::move(text);
+    auto& slot       = study::untaggedOf(*notes, place);
+    auto& slot_langs = study::langsOf(*notes, place);
+    if (slot == untagged && slot_langs == langs && notes->commands == before_links) return false;
+    slot       = std::move(untagged);
+    slot_langs = std::move(langs);
     return true;
+}
+
+BoardPage::CommentEdit commentEditor(const MoveNotes& notes, bool before, bool assistant, std::string_view ui_lang,
+                                     std::string_view chosen) {
+    BoardPage::CommentEdit e;
+    e.before             = before;
+    e.assistant          = assistant && !before;
+    e.ui_lang            = std::string(ui_lang);
+    const auto place     = e.before      ? study::CommentPlace::Before
+                           : e.assistant ? study::CommentPlace::Assistant
+                                         : study::CommentPlace::After;
+    const auto& untagged = study::untaggedOf(notes, place);
+    const auto& langs    = study::langsOf(notes, place);
+    const int shown      = study::shownLanguage(langs, ui_lang, chosen);
+    if (e.assistant) {
+        // The assistant's: the text shown, corrected as one.
+        if (!untagged.empty() || shown < 0)
+            e.tabs.push_back({{}, untagged});
+        else
+            e.tabs.push_back(
+                {langs[static_cast<std::size_t>(shown)].lang, langs[static_cast<std::size_t>(shown)].text});
+    } else {
+        if (!untagged.empty() || langs.empty()) e.tabs.push_back({{}, untagged});
+        for (const auto& l : langs) e.tabs.push_back({l.lang, l.text});
+        e.tabbed = !(e.tabs.size() == 1 && e.tabs[0].lang.empty());
+        if (shown >= 0) e.tab = shown + (untagged.empty() ? 0 : 1);
+    }
+    putText(e.text, e.tabs[static_cast<std::size_t>(e.tab)].text);
+    return e;
+}
+
+std::string tabLanguage(const BoardPage::CommentEdit& edit, int tab) {
+    if (tab < 0 || tab >= static_cast<int>(edit.tabs.size())) return {};
+    const auto& lang = edit.tabs[static_cast<std::size_t>(tab)].lang;
+    return lang.empty() ? edit.ui_lang : lang;
+}
+
+std::size_t commentKey(const std::string& untagged, const LangTexts& langs) {
+    std::string all = untagged;
+    for (const auto& l : langs) all += "\x1f" + l.lang + "\x1f" + l.text;
+    return std::hash<std::string>{}(all);
+}
+
+void commentTab(BoardPage::CommentEdit& edit, int tab) {
+    if (tab < 0 || tab >= static_cast<int>(edit.tabs.size())) return;
+    if (edit.tab >= 0 && edit.tab < static_cast<int>(edit.tabs.size()))
+        edit.tabs[static_cast<std::size_t>(edit.tab)].text = edit.text.data();
+    edit.tab = tab;
+    putText(edit.text, edit.tabs[static_cast<std::size_t>(tab)].text);
+    edit.reload = edit.focus = edit.end = true;
+}
+
+bool commentLanguage(BoardPage::CommentEdit& edit, std::string_view code) {
+    auto lang = study::languageCode(code);
+    if (!lang || edit.assistant) return false;
+    for (auto& c : *lang) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (edit.tabs.empty()) edit.tabs.push_back({{}, edit.text.data()});
+    edit.tabbed = true;
+    // Its tab when it has one, the untagged text counting as the interface's language.
+    for (int i = 0; i < static_cast<int>(edit.tabs.size()); ++i)
+        if (study::sameLanguage(tabLanguage(edit, i), *lang)) {
+            commentTab(edit, i);
+            return true;
+        }
+    edit.tabs[static_cast<std::size_t>(edit.tab)].text = edit.text.data();
+    // Another language joins the untagged text: it is given the interface's; when that language has a text already,
+    // the two are joined, the untagged one first.
+    if (!edit.ui_lang.empty()) {
+        const auto plain =
+            std::find_if(edit.tabs.begin(), edit.tabs.end(), [](const auto& t) { return t.lang.empty(); });
+        const auto same = std::find_if(edit.tabs.begin(), edit.tabs.end(), [&](const auto& t) {
+            return !t.lang.empty() && study::sameLanguage(t.lang, edit.ui_lang);
+        });
+        if (plain != edit.tabs.end() && same == edit.tabs.end()) {
+            plain->lang = edit.ui_lang;
+        } else if (plain != edit.tabs.end()) {
+            same->text =
+                plain->text.empty() || same->text.empty() ? plain->text + same->text : plain->text + " " + same->text;
+            edit.tabs.erase(plain);
+        }
+    }
+    edit.tabs.push_back({*lang, {}});
+    edit.tab = -1;  // what the field holds is kept already
+    commentTab(edit, static_cast<int>(edit.tabs.size()) - 1);
+    return true;
+}
+
+bool noMarkTab(const BoardPage::CommentEdit& edit, int tab) {
+    if (tab < 0 || tab >= static_cast<int>(edit.tabs.size()) || !edit.tabs[static_cast<std::size_t>(tab)].lang.empty())
+        return false;
+    return std::any_of(edit.tabs.begin(), edit.tabs.end(),
+                       [&](const auto& t) { return !t.lang.empty() && study::sameLanguage(t.lang, edit.ui_lang); });
+}
+
+std::vector<std::string> tabNames(const BoardPage::CommentEdit& edit) {
+    std::vector<std::string> names;
+    for (int i = 0; i < static_cast<int>(edit.tabs.size()); ++i)
+        names.push_back(noMarkTab(edit, i) ? std::string(TR("No mark")) : i18n::ownName(tabLanguage(edit, i)));
+    // Two of one name (a code read in another case, a region): each with its code.
+    auto out = names;
+    for (std::size_t i = 0; i < names.size(); ++i) {
+        bool twice = false;
+        for (std::size_t j = 0; j < names.size(); ++j) twice = twice || (j != i && names[j] == names[i]);
+        if (twice && !edit.tabs[i].lang.empty()) out[i] += " (" + edit.tabs[i].lang + ")";
+    }
+    return out;
+}
+
+bool commentNextTab(BoardPage::CommentEdit& edit) {
+    if (edit.assistant) return false;
+    if (edit.tab + 1 < static_cast<int>(edit.tabs.size())) {
+        commentTab(edit, edit.tab + 1);
+        return true;
+    }
+    for (int i = 0; i < static_cast<int>(edit.tabs.size()); ++i)
+        if (study::sameLanguage(tabLanguage(edit, i), "en")) return false;
+    return commentLanguage(edit, "en");
 }
 
 void editorMirror(PositionEditor& e) {

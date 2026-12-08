@@ -6,6 +6,7 @@
 
 #include <functional>
 #include <string>
+#include <vector>
 
 #include "game.hpp"
 
@@ -26,8 +27,8 @@ struct PgnWriteOptions {
 // (ReplayMove::engine_comment) while the move's data is still what it says; else made from that data, in fastchess's
 // style ("book", "+0.35/18 1.234s, n=…, pv=\"…\""); empty when the move has none.
 [[nodiscard]] std::string engineComment(const ReplayMove& move);
-// The assistant's comment as the second comment after the move, marked: "[%rs assistant] The knight..." (#60); empty
-// when the move has none, or no other for it to follow (the move's one comment holds it then, marked).
-[[nodiscard]] std::string assistantComment(const ReplayMove& move, bool assistant_mark = true);
+// The comments after the move's first, each a comment of its own: its texts in their languages ("[%lang fr] Le seul
+// coup"), then the assistant's, marked (#60, #190).
+[[nodiscard]] std::vector<std::string> laterComments(const ReplayMove& move, bool assistant_mark = true);
 
 }  // namespace fcg::study

@@ -10,6 +10,8 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/comment_langs.hpp>
+
 #include "app.hpp"
 #include "board_nav.hpp"
 #include "board_text.hpp"
@@ -78,7 +80,7 @@ void App::pollReplay() {
     if (b.ply < total) {
         b.ply += 1;
         const auto& notes = b.game.moves[static_cast<std::size_t>(b.ply - 1)].notes;
-        b.replay_next     = now + pace * (notes.after.empty() ? 1.0 : 2.0);
+        b.replay_next     = now + pace * (study::hasText(notes.after, notes.after_langs) ? 2.0 : 1.0);
         if (display_) display_->game_end = -1;
         return;
     }

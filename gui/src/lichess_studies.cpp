@@ -384,7 +384,12 @@ GameTree studyGame(const GameTree& tree, bool assistant) {
             m.book   = false;
             m.engine_comment.clear();  // the tournament's comment as it was read (#87)
             auto& n  = m.notes;
-            if (!assistant) n.assistant.clear();  // with them, a comment after the move's, without the mark
+            // With them, a comment after the move's, without the mark. Each language is sent as a comment of its own:
+            // Lichess's PGN import drops every [%...] command, [%lang] too, and keeps the texts (#190).
+            if (!assistant) {
+                n.assistant.clear();
+                n.assistant_langs.clear();
+            }
             n.commands.clear();                   // other programs' commands
             n.eval_tag = false;
         }

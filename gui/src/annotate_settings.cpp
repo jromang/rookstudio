@@ -58,6 +58,7 @@ commentary::AnnotateOptions annotateOptions(const AnnotateSettings& s) {
                     TR("mate threat"),    TR("passed pawn"),        TR("double attack"),           TR("strong piece")};
     w.very_sharp = TR("very sharp");
     w.san        = [](const std::string& text) { return localLine(text); };
+    w.language        = i18n::languageCode();  // the sentences marked with the language they are in (#190)
     return o;
 }
 

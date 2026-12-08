@@ -10,6 +10,7 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -38,6 +39,14 @@ struct LanguageInfo {
 
 void setLanguage(Language language);
 [[nodiscard]] Language language();
+// The interface's language as a code: "fr", "pt", "zh".
+[[nodiscard]] const char* languageCode();
+
+// A comment's language by its ISO 639 code (#190): its own name ("Deutsch", and "Nederlands", "Polski", "Ελληνικά"
+// beside the interface's eight), and its name in the interface's language ("German"); the code in capitals for one
+// the program does not name.
+[[nodiscard]] std::string ownName(std::string_view code);
+[[nodiscard]] std::string nameOf(std::string_view code);
 
 // Translation of an English UI string. Anything after "##" (an ImGui id) is kept as is.
 // Unknown strings are returned unchanged. The pointer stays valid for the life of the program.

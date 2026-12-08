@@ -7,6 +7,7 @@
 
 #include <fmt/include/fmt/format.h>
 #include <chess.hpp>
+#include <study/comment_langs.hpp>
 #include <study/striking.hpp>
 
 #include "eval.hpp"
@@ -65,7 +66,7 @@ std::optional<int> betterLine(GameTree& game, const MainLine& line, std::size_t 
     if (variation.moves.empty()) return std::nullopt;
     if (before.empty())
         addIfMissing(variation.moves.front().notes.nags, NAG_BETTER_IS);
-    else
+    else  // a new line's comment: plain, as no language is marked there (#190)
         variation.moves.front().notes.before = before;
     addIfMissing(variation.moves.back().notes.nags, positionNag(best->whiteExpected()), isPositionAssessment);
     // How it leaves the game, as a figure too (#205).
@@ -94,9 +95,17 @@ std::string said(const std::string& pattern, const std::string& value) {
     }
 }
 
-// Adds `text` to a move's comment, after what is there, unless it says it already.
-void addWords(MoveNotes& notes, const std::string& text) {
+// Adds `text` to a move's comment, after what is there, unless it says it already. A plain comment stays plain
+// (#190): the words join its untagged text, unless the comment has languages marked already, when they go to their
+// own language `lang`.
+void addWords(MoveNotes& notes, const std::string& text, const std::string& lang = {}) {
     if (text.empty() || notes.after.find(text) != std::string::npos) return;
+    if (!lang.empty() && !notes.after_langs.empty()) {
+        for (const auto& l : notes.after_langs)
+            if (l.lang == lang && l.text.find(text) != std::string::npos) return;
+        study::addLangText(notes.after_langs, lang, text);
+        return;
+    }
     notes.after += (notes.after.empty() ? "" : " ") + text;
 }
 
@@ -266,7 +275,7 @@ std::vector<int> annotate(GameTree& game, const MainLine& line, const GameReport
                                                             : std::nullopt;
         if (symbol && std::none_of(move.notes.nags.begin(), move.notes.nags.end(), isMoveAssessment)) {
             toggleNag(move.notes.nags, *symbol);
-            if (mark) addWords(move.notes, why);
+            if (mark) addWords(move.notes, why, words.language);
         }
         if (m.judgment && *m.judgment >= options.variations_from)
             if (const auto v = betterLine(game, line, index, analyses, options.variation_plies, options.line_eval))
@@ -325,7 +334,7 @@ std::vector<int> annotate(GameTree& game, const MainLine& line, const GameReport
                 auto text = fmt::format("{}{}{}", before.fullmoves() + 1, m.mover == Color::White ? "." : "…",
                                         turned->sanPlus(threat->first));
                 if (words.san) text = words.san(text);
-                addWords(move.notes, said(words.threatening, text));
+                addWords(move.notes, said(words.threatening, text), words.language);
             }
         }
 
@@ -363,7 +372,7 @@ std::vector<int> annotate(GameTree& game, const MainLine& line, const GameReport
         if (!tags.empty()) {
             std::string text;
             for (const auto& t : tags) text += (text.empty() ? "" : " · ") + t;
-            addWords(move.notes, "[" + text + "]");
+            addWords(move.notes, "[" + text + "]", words.language);
         }
     }
 
@@ -382,8 +391,17 @@ std::vector<int> annotate(GameTree& game, const MainLine& line, const GameReport
             }
             head += (head.empty() ? "" : " ") + text;
         }
-        if (!head.empty() && game.main.pre_comment.find(head) == std::string::npos)
+        // In the words' language when the game's comment has languages marked already, else plain (#190).
+        if (!head.empty() && !words.language.empty() && !game.main.pre_langs.empty()) {
+            auto& langs = game.main.pre_langs;
+            auto it = std::find_if(langs.begin(), langs.end(), [&](const auto& l) { return l.lang == words.language; });
+            if (it == langs.end())
+                langs.push_back({words.language, head});
+            else if (it->text.find(head) == std::string::npos)
+                it->text = head + (it->text.empty() ? "" : " " + it->text);
+        } else if (!head.empty() && game.main.pre_comment.find(head) == std::string::npos) {
             game.main.pre_comment = head + (game.main.pre_comment.empty() ? "" : " " + game.main.pre_comment);
+        }
     }
     return added;
 }

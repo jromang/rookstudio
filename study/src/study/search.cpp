@@ -6,6 +6,7 @@
 
 #include <chess.hpp>
 
+#include "comment_langs.hpp"
 #include "game_tree.hpp"
 #include "parallel.hpp"
 #include "pgn_reader.hpp"
@@ -691,12 +692,15 @@ std::optional<uint32_t> findText(const Snapshot& snap, GameId id, const TextQuer
     // The comments and the symbols, by the ply of the game they belong to.
     std::vector<std::pair<uint32_t, std::string>> comments;
     std::vector<std::pair<uint32_t, uint8_t>> nags;
+    // Every language of a comment (#190): a word of one the reader does not see is found too.
     const auto take = [&](uint32_t ply, const MoveNotes& notes) {
-        for (const auto* text : {&notes.before, &notes.after, &notes.assistant})
-            if (!text->empty()) comments.emplace_back(ply, foldText(*text));
+        for (const auto place : {CommentPlace::Before, CommentPlace::After, CommentPlace::Assistant})
+            if (hasText(untaggedOf(notes, place), langsOf(notes, place)))
+                comments.emplace_back(ply, foldText(allText(untaggedOf(notes, place), langsOf(notes, place))));
         for (const auto n : notes.nags) nags.emplace_back(ply, n);
     };
-    if (!tree->main.pre_comment.empty()) comments.emplace_back(0, foldText(tree->main.pre_comment));
+    if (hasText(tree->main.pre_comment, tree->main.pre_langs))
+        comments.emplace_back(0, foldText(allText(tree->main.pre_comment, tree->main.pre_langs)));
     for (std::size_t i = 0; i < tree->main.moves.size(); ++i)
         take(static_cast<uint32_t>(i + 1), tree->main.moves[i].notes);
     for (int v = 0; v < static_cast<int>(tree->variations.size()); ++v)

@@ -116,6 +116,33 @@ void desBlocks(const std::string& password, std::span<uint8_t> data, bool decryp
 inline constexpr uint16_t ENGLISH      = 0;
 inline constexpr uint16_t ANY_LANGUAGE = 7;
 
+// A text's language number as its ISO 639 code (#190): 0 English, 1 German, 2 French, 3 Spanish, 4 Italian, 5 Dutch,
+// 6 Portuguese, 12 Polish, 18 Greek; nullopt for any language, and for one known by its nation only (0x100 + nation).
+[[nodiscard]] inline std::optional<std::string_view> languageCodeOf(uint16_t language) {
+    switch (language) {
+        case 0:
+            return "en";
+        case 1:
+            return "de";
+        case 2:
+            return "fr";
+        case 3:
+            return "es";
+        case 4:
+            return "it";
+        case 5:
+            return "nl";
+        case 6:
+            return "pt";
+        case 12:
+            return "pl";
+        case 18:
+            return "el";
+        default:
+            return std::nullopt;
+    }
+}
+
 // What an annotation is, by its type code.
 enum class NoteKind : uint8_t {
     Text,             // a comment after its move (02)

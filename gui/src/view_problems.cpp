@@ -11,6 +11,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/comment_langs.hpp>
 #include <study/game_tree.hpp>
 
 #include "app.hpp"
@@ -91,7 +92,7 @@ void App::writeProblem() {
         // The key, its threat said beside it, then each defence with its first mate.
         for (const auto& d : key.defences) {
             auto [l, p] = playInTree(b.tree, b.chess960, line, ply, key.move);
-            if (auto* notes = notesAt(b.tree, l, p); notes && notes->after.empty()) {
+            if (auto* notes = notesAt(b.tree, l, p); notes && !study::hasText(notes->after, notes->after_langs)) {
                 std::string said = TR("key");
                 if (!key.threats.empty())
                     said += ", " + trf("threat {}", threatText(problem_done_->board, key.move, key.threats.front()));
@@ -101,7 +102,8 @@ void App::writeProblem() {
             for (std::size_t i = 0; i < d.mates.size() && i < 1; ++i) {
                 std::tie(l, p) = playInTree(b.tree, b.chess960, l, p, d.mates[i]);
                 if (d.mates.size() > 1)
-                    if (auto* notes = notesAt(b.tree, l, p); notes && notes->after.empty()) notes->after = TR("dual");
+                    if (auto* notes = notesAt(b.tree, l, p); notes && !study::hasText(notes->after, notes->after_langs))
+                        notes->after = TR("dual");
             }
         }
     }

@@ -9,6 +9,7 @@
 
 #include <fmt/include/fmt/format.h>
 #include <json.hpp>
+#include <study/comment_langs.hpp>
 #include <study/fsrs_json.hpp>
 #include <study/pgn_reader.hpp>
 
@@ -199,7 +200,7 @@ void readPgnExercises(std::string_view text, ExerciseImport& out, const std::ato
         const auto round = game.header("Round");
         if (!event.empty() && event != "?") e.name = event;
         if (!round.empty() && round != "?" && round != "-") e.name += (e.name.empty() ? "" : " ") + round;
-        e.comment = game.pre_comment;
+        e.comment = study::shownText(game.pre_comment, game.pre_langs, i18n::languageCode());  // #190
         if (const auto problem = positionProblem(e.fen); !problem.empty()) {
             out.refused.push_back({line, problem});
         } else {

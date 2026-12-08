@@ -13,6 +13,7 @@
 #include <tour/util.hpp>
 
 #include "assistant_notes.hpp"
+#include "i18n.hpp"
 #include "jobs.hpp"
 #include "lichess_studies.hpp"
 #include "portable.hpp"
@@ -121,12 +122,14 @@ void TheoryShelf::read(TheorySource& s) {
     s.total         = s.job_size;
     s.done          = std::make_shared<std::atomic<uint64_t>>(0);
     s.cancel        = std::make_shared<std::atomic<bool>>(false);
-    s.job           = std::async(std::launch::async, [file = s.file, done = s.done, cancel = s.cancel] {
+    s.job           = std::async(std::launch::async, [file = s.file, done = s.done, cancel = s.cancel,
+                                                      reader = std::string(i18n::languageCode())] {
         std::ifstream in(file, std::ios::binary);
         if (!in) throw std::runtime_error("it cannot be opened");
         const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
         study::TheoryOptions options;
         options.left_out = ASSISTANT_MARK;  // the assistant's comments are no notes
+        options.reader   = reader;          // a comment in several languages in the interface's (#190)
         return study::readTheory(text, options, cancel.get(), done.get());
     });
 }

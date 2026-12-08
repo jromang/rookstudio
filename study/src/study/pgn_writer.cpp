@@ -11,6 +11,7 @@
 
 #include <tour/pgn_file.hpp>
 
+#include "comment_langs.hpp"
 #include "pgn_lexer.hpp"
 #include "pgn_reader.hpp"
 #include "score_sheet.hpp"
@@ -214,6 +215,25 @@ std::string engineText(const ReplayMove& m, bool held) {
     return out + engineFields(m);
 }
 
+// A place's texts as comments, the untagged one first, then each language's opened by its mark (#190).
+void placeComments(const std::string& untagged, const LangTexts& langs, std::vector<std::string>& out,
+                   const std::string& mark = {}) {
+    if (!untagged.empty()) out.push_back(mark + untagged);
+    for (const auto& l : langs)
+        if (!l.text.empty()) out.push_back(mark + langMark(l.lang) + " " + l.text);
+}
+
+// The comments after a move, in their order: its own, in each of its languages, then the assistant's, each a comment
+// of its own (#60, #190).
+std::vector<std::string> afterComments(const MoveNotes& n, bool assistant_mark) {
+    std::vector<std::string> out;
+    placeComments(n.after, n.after_langs, out);
+    placeComments(n.assistant, n.assistant_langs, out, assistant_mark ? std::string(ASSISTANT_MARK) + " " : "");
+    return out;
+}
+
+// The first comment after the move: its commands, then its first text (the assistant's alone, as the assistant's
+// were always written).
 std::string noteText(const ReplayMove& m, bool assistant_mark, const std::optional<HeldComment>& held) {
     std::vector<std::string> parts;
     if (m.clock_ms && !(held && held->clk)) parts.push_back("[%clk " + duration(*m.clock_ms) + "]");
@@ -222,13 +242,8 @@ std::string noteText(const ReplayMove& m, bool assistant_mark, const std::option
     if (!m.notes.arrows.empty()) parts.push_back("[%cal " + marks(m.notes.arrows, true) + "]");
     if (!m.notes.squares.empty()) parts.push_back("[%csl " + marks(m.notes.squares, false) + "]");
     for (const auto& c : m.notes.commands) parts.push_back(c);
-    if (!m.notes.after.empty()) {
-        parts.push_back(m.notes.after);
-    } else if (!m.notes.assistant.empty()) {
-        // The assistant's comment alone: one comment, as the assistant's were always written.
-        if (assistant_mark) parts.emplace_back(ASSISTANT_MARK);
-        parts.push_back(m.notes.assistant);
-    }
+    if (const auto comments = afterComments(m.notes, assistant_mark); !comments.empty())
+        parts.push_back(comments.front());
     return joined(parts);
 }
 
@@ -236,9 +251,10 @@ std::string noteText(const ReplayMove& m, bool assistant_mark, const std::option
 
 std::string engineComment(const ReplayMove& m) { return engineText(m, heldComment(m).has_value()); }
 
-std::string assistantComment(const ReplayMove& m, bool assistant_mark) {
-    if (m.notes.after.empty() || m.notes.assistant.empty()) return {};
-    return assistant_mark ? joined({std::string(ASSISTANT_MARK), m.notes.assistant}) : m.notes.assistant;
+std::vector<std::string> laterComments(const ReplayMove& m, bool assistant_mark) {
+    auto comments = afterComments(m.notes, assistant_mark);
+    if (!comments.empty()) comments.erase(comments.begin());
+    return comments;
 }
 
 std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
@@ -281,7 +297,11 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
     board.set960(chess960);
     board.setFen(start);
     Lines lines(out);
-    if (!game.pre_comment.empty()) lines.comment(game.pre_comment);
+    {
+        std::vector<std::string> pre;  // the game's comment, in each of its languages (#190)
+        placeComments(game.pre_comment, game.pre_langs, pre);
+        for (const auto& c : pre) lines.comment(c);
+    }
 
     // A line's moves from absolute ply `base`, each followed by the variations that replace it.
     const std::function<void(int, int, chess::Board)> write = [&](int which, int base, chess::Board at) {
@@ -290,8 +310,10 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
         for (std::size_t i = 0; i < moves.size(); ++i) {
             const auto& m = moves[i];
             const int ply = base + static_cast<int>(i);
-            if (!m.notes.before.empty()) {
-                lines.comment(m.notes.before);
+            std::vector<std::string> before;  // in each of its languages (#190)
+            placeComments(m.notes.before, m.notes.before_langs, before);
+            for (const auto& c : before) {
+                lines.comment(c);
                 number = true;
             }
             if (at.sideToMove() == chess::Color::WHITE)
@@ -339,8 +361,11 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
                 lines.comment(note);
                 number = true;
             }
-            // The assistant's beside it, a comment of its own (#60).
-            if (const auto said = assistantComment(m, options.assistant_mark); !said.empty()) lines.comment(said);
+            // Its other languages, then the assistant's beside it, each a comment of its own (#60, #190).
+            for (const auto& said : laterComments(m, options.assistant_mark)) {
+                lines.comment(said);
+                number = true;
+            }
             for (std::size_t v = 0; v < tree.variations.size(); ++v) {
                 const auto& var = tree.variations[v];
                 if (var.parent != which || var.from != ply || var.moves.empty()) continue;

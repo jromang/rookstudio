@@ -73,6 +73,9 @@ struct TheoryOptions {
     // are about one game's move, and the assistant comments any position on request). The move's symbols, evaluation
     // and marks stay notes.
     std::string_view left_out;
+    // The reader's language (#190): a comment in several languages gives its untagged text and the text in it, else
+    // in English, else its first.
+    std::string reader;
 };
 
 class TheoryNotes {

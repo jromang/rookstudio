@@ -14,6 +14,7 @@
 #include <SDL3/SDL.h>
 #include <fmt/include/fmt/format.h>
 
+#include <study/comment_langs.hpp>
 #include <study/comment_links.hpp>
 #include <study/game_clean.hpp>
 #include <study/game_marks.hpp>
@@ -219,14 +220,17 @@ void App::boardComment(bool before, bool assistant) {
     if (b.ply <= 0) return;
     const MoveNotes* notes = notesAt(b.tree, b.line, b.ply);
     if (!notes) return;
-    BoardPage::CommentEdit e;
-    e.line           = ownerOf(b.tree, b.line, b.ply - 1);
-    e.ply            = b.ply;
-    e.before         = before;
-    e.assistant      = assistant && !before;
-    const auto& text = e.before ? notes->before : e.assistant ? notes->assistant : notes->after;
-    std::snprintf(e.text.data(), e.text.size(), "%s", text.c_str());
-    b.comment_edit = e;
+    // On the language the notation shows, a pill's choice too (#190).
+    const auto place  = before      ? study::CommentPlace::Before
+                        : assistant ? study::CommentPlace::Assistant
+                                    : study::CommentPlace::After;
+    const auto chosen = b.lang_shown.find(commentKey(study::untaggedOf(*notes, place), study::langsOf(*notes, place)));
+    auto e = commentEditor(*notes, before, assistant, i18n::languageCode(),
+                           chosen == b.lang_shown.end() ? std::string_view{} : std::string_view(chosen->second));
+    e.line = ownerOf(b.tree, b.line, b.ply - 1);
+    e.ply  = b.ply;
+    b.comment_edit = std::move(e);
+    b.lang_card    = false;
 }
 
 void App::boardCommentDone() {
@@ -428,8 +432,10 @@ void App::boardFindHits() {
         const bool move   = !m.san.empty() && (bare(m.san) == move_q || bare(localSan(m.san)) == move_q);
         const bool word =
             word_q.size() >= 2 &&
-            study::foldText(m.notes.before + " " + m.notes.after + " " + m.notes.assistant).find(word_q) !=
-                std::string::npos;
+            study::foldText(study::allText(m.notes.before, m.notes.before_langs) + " " +  // every language (#190)
+                            study::allText(m.notes.after, m.notes.after_langs) + " " +
+                            study::allText(m.notes.assistant, m.notes.assistant_langs))
+                    .find(word_q) != std::string::npos;
         if (move || word) b.find_hits.emplace_back(line, ply);
     }
 }
@@ -740,6 +746,92 @@ void App::drawCommentLinkCard() {
             }
         }
         b.link_card = false;
+        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = true;
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
+}
+
+void App::openCommentLangCard() {
+    auto& b = board_;
+    if (!b.comment_edit || b.comment_edit->assistant) return;
+    b.lang_card       = true;
+    b.lang_card_asked = true;  // opened where the notation draws it
+    b.lang_code.fill(0);
+    b.lang_error.clear();
+    // The first of the program's languages the comment does not have, English first.
+    const auto& e  = *b.comment_edit;
+    const auto has = [&](const char* code) {
+        for (int i = 0; i < static_cast<int>(e.tabs.size()); ++i)
+            if (study::sameLanguage(tabLanguage(e, i), code)) return true;
+        return false;
+    };
+    const auto& langs = i18n::languages();
+    b.lang_pick       = 0;
+    for (int i = 0; i < static_cast<int>(langs.size()); ++i)
+        if (!has(langs[static_cast<std::size_t>(i)].code)) {
+            b.lang_pick = i;
+            break;
+        }
+    for (int i = 0; i < static_cast<int>(langs.size()); ++i)
+        if (std::string_view(langs[static_cast<std::size_t>(i)].code) == "en" && !has("en")) b.lang_pick = i;
+}
+
+void App::drawCommentLangCard(std::optional<ImVec2> at) {
+    auto& b = board_;
+    if (!b.lang_card) return;
+    if (std::exchange(b.lang_card_asked, false)) {
+        if (at) ImGui::SetNextWindowPos(*at);
+        ImGui::OpenPopup("##comment_lang");
+    }
+    if (!ImGui::BeginPopup("##comment_lang")) {
+        // Closed by a click elsewhere: back to the comment.
+        b.lang_card = false;
+        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = true;
+        return;
+    }
+    ui::requestCjkFont();  // 中文 among the names
+    const auto& langs = i18n::languages();
+    const int count   = static_cast<int>(langs.size());
+    ImGui::TextUnformatted(TR("The comment in another language"));
+    ImGui::TextDisabled("%s", TR("A tab each: nothing is translated, the texts are yours"));
+    if (ImGui::IsKeyPressed(ImGuiKey_DownArrow)) b.lang_pick = std::min(b.lang_pick + 1, count - 1);
+    if (ImGui::IsKeyPressed(ImGuiKey_UpArrow)) b.lang_pick = std::max(b.lang_pick - 1, 0);
+    std::string chosen;
+    for (int i = 0; i < count; ++i) {
+        const auto& l = langs[static_cast<std::size_t>(i)];
+        bool has      = false;  // a tab of it already: chosen, it is shown
+        if (b.comment_edit)
+            for (int t = 0; t < static_cast<int>(b.comment_edit->tabs.size()); ++t)
+                has = has || study::sameLanguage(tabLanguage(*b.comment_edit, t), l.code);
+        if (ImGui::Selectable(fmt::format("{}{}##lang{}", l.name, has ? "  ✓" : "", i).c_str(), i == b.lang_pick, 0,
+                              ImVec2(ImGui::GetFontSize() * 16, 0)))
+            chosen = l.code;
+    }
+    ImGui::Separator();
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(TR("Another, by its code:"));
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 7);
+    if (ImGui::IsWindowAppearing() || std::exchange(b.lang_code_focus, false)) ImGui::SetKeyboardFocusHere();
+    const bool typed = ImGui::InputTextWithHint("##lang_code", "nl, pl, el…", b.lang_code.data(), b.lang_code.size(),
+                                                ImGuiInputTextFlags_EnterReturnsTrue);
+    std::string code = b.lang_code.data();
+    while (!code.empty() && code.back() == ' ') code.pop_back();
+    while (!code.empty() && code.front() == ' ') code.erase(0, 1);
+    if (!b.lang_error.empty()) ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", b.lang_error.c_str());
+    ImGui::TextDisabled("%s", TR("↑ ↓ and Enter: a language · a code and Enter: another · Esc: back to the comment"));
+    if (chosen.empty() && (typed || keyboard::enterPressed()))
+        chosen = code.empty() ? langs[static_cast<std::size_t>(std::clamp(b.lang_pick, 0, count - 1))].code : code;
+    const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape);
+    if (!chosen.empty() && b.comment_edit && !commentLanguage(*b.comment_edit, chosen)) {
+        b.lang_error      = TR("A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br");
+        b.lang_code_focus = true;
+        chosen.clear();
+    }
+    if (!chosen.empty() || escape) {
+        b.lang_card = false;
+        b.lang_error.clear();
         if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = true;
         ImGui::CloseCurrentPopup();
     }

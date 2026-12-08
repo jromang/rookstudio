@@ -39,7 +39,7 @@ struct NotationItem {
     ImU32 frame       = 0;      // a move framed in this colour, on a tint of it (the first move waiting of a sheet)
     bool bold         = false;
     bool italic       = false;     // a text in italics (the assistant's comments)
-    bool chip         = false;     // a text in a pill of its own ("end of book")
+    bool chip         = false;     // a text in a pill of its own ("end of book"); framed in `frame` when it has one
     std::optional<ui::Icon> icon;  // a text that is an icon, as wide as the font is high
     int id                 = -1;  // what the mouse events give back (a text too when it has one: a comment)
     std::string title;            // a block's
@@ -49,6 +49,7 @@ struct NotationItem {
     std::size_t field_size = 0;
     bool field_focus       = false;  // the keys go to the field
     bool field_end         = false;  // given the keys, its cursor at its end rather than its text selected
+    bool field_reload      = false;  // its text replaced by what `field` holds, the field keeping the keys (#190)
 };
 
 struct NotationEvents {
@@ -59,6 +60,8 @@ struct NotationEvents {
     std::optional<ImVec2> current_min, current_max;  // where the current move is, to scroll to it
     bool field_done      = false;                    // the field left with Enter or a click elsewhere
     bool field_cancelled = false;                    // left with Escape
+    bool field_active    = false;                    // the field has the keys
+    std::optional<ImVec2> field_min, field_max;      // where the field is
 };
 
 // The items from the cursor, `width` wide (0: the room left), at most `max_lines` lines (0: all; the last one

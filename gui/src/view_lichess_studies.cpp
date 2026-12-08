@@ -17,6 +17,7 @@
 #include <fmt/include/fmt/format.h>
 #include <imgui.h>
 
+#include <study/comment_langs.hpp>
 #include <study/store.hpp>
 #include <tour/files.hpp>
 #include <tour/util.hpp>
@@ -93,7 +94,8 @@ std::string gameSummary(const GameTree& tree) {
     int comments = 0, marks = 0;
     const auto count = [&](const std::vector<ReplayMove>& moves) {
         for (const auto& m : moves) {
-            comments += (m.notes.after.empty() ? 0 : 1) + (m.notes.before.empty() ? 0 : 1);
+            comments += (study::hasText(m.notes.after, m.notes.after_langs) ? 1 : 0) +  // any language (#190)
+                        (study::hasText(m.notes.before, m.notes.before_langs) ? 1 : 0);
             marks += static_cast<int>(m.notes.arrows.size() + m.notes.squares.size());
         }
     };

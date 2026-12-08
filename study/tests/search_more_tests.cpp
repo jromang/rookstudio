@@ -125,6 +125,25 @@ TEST_CASE("search: words in the comments, comments, variations and a symbol") {
     CHECK(searchGame(*snap, 1, q) == 5u);
 }
 
+TEST_CASE("search: a word of a comment's language the reader does not see is found too (#190)") {
+    std::vector<ImportedGame> games;
+    games.push_back(raw("[Result \"*\"]",
+                        "1. e4 {[%lang en] The only move.} {[%lang fr] Le seul coup.} {[%lang de] Der einzige Zug.} "
+                        "e5 ({[%lang fr] Plus calme :} 1... c5) *"));
+    games.push_back(raw("[Result \"*\"]", "{[%lang de] Eine Partie.} 1. d4 d5 *"));
+    const auto db = database("fcg-search-more-languages", std::move(games));
+    TextQuery q;
+    q.words = {"einzige"};
+    CHECK(found(db, q) == std::vector<GameId>{0});
+    q.words = {"calme"};
+    CHECK(found(db, q) == std::vector<GameId>{0});
+    q.words = {"partie"};
+    CHECK(found(db, q) == std::vector<GameId>{1});
+    q          = {};
+    q.comments = true;
+    CHECK(found(db, q) == std::vector<GameId>{0, 1});
+}
+
 TEST_CASE("search: a position or a pattern in the variations, and between two plies") {
     std::vector<ImportedGame> games;
     games.push_back(raw("[Result \"*\"]", "1. e4 e5 (1... c5 2. Nf3) 2. Nf3 Nc6 *"));

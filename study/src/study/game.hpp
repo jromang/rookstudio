@@ -42,6 +42,15 @@ struct BoardMark {
 // the next reading; another program reads an ordinary comment.
 inline constexpr std::string_view ASSISTANT_MARK = "[%rs assistant]";
 
+// A comment's text in one language (#190, mockup M24, board "Languages"): a comment of its own in the PGN, opened by
+// [%lang xx], read back so. Its code is a lowercase ISO 639 code as written, a region kept ("en", "fr", "pt-br").
+struct LangText {
+    std::string lang;
+    std::string text;
+    bool operator==(const LangText&) const = default;
+};
+using LangTexts = std::vector<LangText>;
+
 // What a person, or a program other than a tournament's engines, wrote about a move. Kept as it was read, to be
 // written back.
 struct MoveNotes {
@@ -56,10 +65,14 @@ struct MoveNotes {
     // The assistant's comment after the move, apart from `after`, which it never changes (#60): written as a comment
     // of its own that follows it, marked ASSISTANT_MARK; read back here, beside another comment or alone.
     std::string assistant;
+    // The same three comments in their languages (#190), beside the untagged texts above, whose language is not known:
+    // each language's a comment of its own after the untagged one, in the order read (comment_langs.hpp).
+    LangTexts before_langs, after_langs, assistant_langs;
 
     [[nodiscard]] bool empty() const noexcept {
         return before.empty() && after.empty() && nags.empty() && arrows.empty() && squares.empty() && !emt_ms &&
-               commands.empty() && !eval_tag && assistant.empty();
+               commands.empty() && !eval_tag && assistant.empty() && before_langs.empty() && after_langs.empty() &&
+               assistant_langs.empty();
     }
     bool operator==(const MoveNotes&) const = default;
 };
@@ -108,6 +121,7 @@ struct ReplayGame {
     std::string result;
     std::string final_comment;  // how a tournament's game ended, from its last move's comment
     std::string pre_comment;    // a comment before the first move
+    LangTexts pre_langs;        // the same in its languages (#190)
     uint8_t fields = 0;         // the PgnField of any of its moves: those the tournament wrote
     std::vector<PendingMove> pending;  // the moves of a score sheet waiting after its last move (#166)
 

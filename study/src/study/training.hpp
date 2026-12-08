@@ -24,6 +24,7 @@
 #include <deque>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -66,9 +67,11 @@ struct TrainingPlan {
 [[nodiscard]] std::vector<const RepertoireMove*> opponentOrder(const RepertoirePosition& position,
                                                                const TrainingPlan& plan);
 
-// The cards of the repertoire `lines` of `side`, in the order the walk meets them, each with its line.
+// The cards of the repertoire `lines` of `side`, in the order the walk meets them, each with its line; a comment in
+// several languages in the reader's (#190).
 [[nodiscard]] std::vector<TrainingCard> trainingCards(const GameTree& lines, chess::Color side,
-                                                      const TrainingPlan& plan = {}, bool chess960 = false);
+                                                      const TrainingPlan& plan = {}, bool chess960 = false,
+                                                      std::string_view reader = {});
 
 // The grade of an answer: right at the first try Good; right after a hint, or after more than HARD_AFTER seconds,
 // Hard; wrong, or "I don't know", Again.

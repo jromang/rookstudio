@@ -11,12 +11,14 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <chess.hpp>
 #include <json.hpp>
 #include <types/score.hpp>
 
+#include <study/comment_langs.hpp>
 #include <study/comment_links.hpp>
 #include <study/game_tree.hpp>
 #include <tour/pgn_index.hpp>
@@ -375,8 +377,28 @@ struct BoardPage {
         std::array<char, 2048> text{};
         bool focus = true;  // the field takes the keys on its first frame
         bool end   = false;  // its cursor at the end then (back from a link's card, #185)
+        // A comment in several languages (#190, mockup M24, board "Languages"): a tab per language, the untagged
+        // text's code empty (it counts as the interface's), and the one written in, whose text is `text` meanwhile.
+        struct Tab {
+            std::string lang, text;
+        };
+        std::vector<Tab> tabs;
+        int tab = 0;
+        std::string ui_lang;  // the interface's language when it was opened ("fr")
+        bool tabbed = false;  // its tabs show: a language marked, or one added
+        bool reload = false;  // the field's text replaced by `text` on its next frame: another tab
     };
     std::optional<CommentEdit> comment_edit;
+    // The comment's language list (#190): "+ a language", Alt+L on the last tab, Ctrl+K; the language chosen in it, a
+    // code typed, why that code is none; asked from the palette, it opens on the next frame.
+    bool lang_card       = false;
+    bool lang_card_asked = false;
+    int lang_pick        = 0;
+    std::array<char, 16> lang_code{};
+    std::string lang_error;
+    bool lang_code_focus = false;  // the code field given the keys again, to correct what it holds
+    // A pill clicked (#190): the language a comment shows, by its texts, for the session (never written).
+    std::map<std::size_t, std::string> lang_shown;
     struct Snapshot {
         GameTree tree;
         MoveNotes start_notes;
@@ -442,7 +464,34 @@ void boardChanged(BoardPage& b, BoardPage::Snapshot before);
 // there is none.
 bool boardUndo(BoardPage& b, bool redo);
 // The comment field left with `text`, its spaces at either end taken off: the comment before the move, after it, or the
-// assistant's, which becomes the user's when it is corrected (#60). False when nothing changed.
+// assistant's, which becomes the user's when it is corrected (#60). With tabs (#190), `text` is the shown tab's: each
+// language's text goes to its slot, the untagged one to the untagged text; an emptied tab removes its language, and
+// the one language left when one was emptied, if it is the interface's, becomes untagged again. False when nothing
+// changed.
 bool editComment(GameTree& tree, const BoardPage::CommentEdit& edit, std::string text);
+
+// The comment editor opened on a move's comment (#190): a tab for its untagged text when it has one, then one per
+// language in their order, on the language shown (`chosen`: a pill clicked); the assistant's comment one tab, its
+// untagged text or the language shown. `ui_lang` is the interface's language.
+[[nodiscard]] BoardPage::CommentEdit commentEditor(const MoveNotes& notes, bool before, bool assistant,
+                                                   std::string_view ui_lang, std::string_view chosen = {});
+// The language a tab is written in: its code, the interface's for the untagged text.
+[[nodiscard]] std::string tabLanguage(const BoardPage::CommentEdit& edit, int tab);
+// A comment's key, made of its texts: what the language a pill chose for it is kept under.
+[[nodiscard]] std::size_t commentKey(const std::string& untagged, const LangTexts& langs);
+// Another tab written in: what was typed in the one left kept, the field given the new one's text.
+void commentTab(BoardPage::CommentEdit& edit, int tab);
+// A language added to the comment, or its tab shown when it has one: the untagged text is given the interface's
+// language when another joins it, and the tabs show. False when `code` is no language's code (two or three letters,
+// a region after a hyphen).
+bool commentLanguage(BoardPage::CommentEdit& edit, std::string_view code);
+// Alt+L: the next tab; on the last, English added when the comment has none. False when it has: the list opens.
+bool commentNextTab(BoardPage::CommentEdit& edit);
+// The untagged text's tab beside a text marked in the interface's language (a comment read from elsewhere): "No
+// mark", every reader sees it.
+[[nodiscard]] bool noMarkTab(const BoardPage::CommentEdit& edit, int tab);
+// The tabs' names: each language's own name ("Français"), the untagged text's the interface's or "No mark"; never two
+// alike (a code read in another case or with a region gets its code).
+[[nodiscard]] std::vector<std::string> tabNames(const BoardPage::CommentEdit& edit);
 
 }  // namespace fcg

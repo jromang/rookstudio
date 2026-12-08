@@ -168,7 +168,7 @@ const RepertoireTrainingPage::Summary& RepertoireTrainingPage::summary(std::size
     if (unread) s.kept = readTrainingFile(e.file);
     if (s.revision != e.revision) {
         s.revision = e.revision;
-        s.cards    = study::trainingCards(e.lines, e.side);
+        s.cards    = study::trainingCards(e.lines, e.side, {}, false, i18n::languageCode());  // #190
         s.counted  = 0;
     }
     const auto now  = app_.now();
@@ -210,7 +210,8 @@ const std::vector<study::TrainingCard>* RepertoireTrainingPage::plannedCards(std
             // corner and in the log; ordered again once the databases change.
             if (const auto planned = repertoireOf(planning_->file)) {
                 const auto& p             = app_.repertoires().entries()[*planned];
-                planned_[planning_->file] = {planning_->of, study::trainingCards(p.lines, p.side)};
+                planned_[planning_->file] = {planning_->of,
+                                             study::trainingCards(p.lines, p.side, {}, false, i18n::languageCode())};
             }
             app_.toast(
                 loggedStoreError(trf("The new positions come in the repertoire's order: {}.", storeErrorText(ex)), ex));
@@ -223,9 +224,11 @@ const std::vector<study::TrainingCard>* RepertoireTrainingPage::plannedCards(std
         Planning job;
         job.file  = e.file;
         job.of    = of;
-        job.cards = std::async(std::launch::async, [lines = e.lines, side = e.side, bases = std::move(bases)] {
+        job.cards = std::async(std::launch::async, [lines = e.lines, side = e.side, bases = std::move(bases),
+                                                    reader = std::string(i18n::languageCode())] {
             const study::Repertoire repertoire(lines, side);
-            return study::trainingCards(lines, side, study::trainingPlan(repertoire, study::treeMoves(bases)));
+            return study::trainingCards(lines, side, study::trainingPlan(repertoire, study::treeMoves(bases)), false,
+                                        reader);
         });
         planning_ = std::move(job);
     }

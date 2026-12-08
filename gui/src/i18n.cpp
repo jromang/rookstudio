@@ -1,6 +1,8 @@
 #include "i18n.hpp"
 
+#include <algorithm>
 #include <atomic>
+#include <cctype>
 #include <memory>
 #include <mutex>
 #include <sstream>
@@ -73,6 +75,55 @@ tinygettext::Dictionary& dictionary(Language language) {
 }  // namespace
 
 const std::vector<LanguageInfo>& languages() { return g_languages; }
+
+const char* languageCode() { return info(language()).code; }
+
+namespace {
+
+// A comment's languages the program names (#190): the interface's, then those a ChessBase database numbers too.
+struct LanguageName {
+    const char* code;
+    const char* own;
+    const char* english;  // N_(): translated where shown
+};
+constexpr LanguageName LANGUAGE_NAMES[] = {
+    {"de", "Deutsch", N_("German")},  {"en", "English", N_("English")},  {"es", "Español", N_("Spanish")},
+    {"fr", "Français", N_("French")}, {"it", "Italiano", N_("Italian")}, {"pt", "Português", N_("Portuguese")},
+    {"ru", "Русский", N_("Russian")}, {"zh", "中文", N_("Chinese")},     {"nl", "Nederlands", N_("Dutch")},
+    {"pl", "Polski", N_("Polish")},   {"el", "Ελληνικά", N_("Greek")},
+};
+
+const LanguageName* languageName(std::string_view code) {
+    const auto primary = code.substr(0, code.find_first_of("-_"));
+    for (const auto& n : LANGUAGE_NAMES) {
+        const std::string_view c(n.code);
+        if (c.size() == primary.size() &&
+            std::equal(c.begin(), c.end(), primary.begin(), [](char a, char b) { return a == std::tolower(b); }))
+            return &n;
+    }
+    return nullptr;
+}
+
+std::string capitals(std::string_view code) {
+    std::string out(code);
+    for (auto& c : out) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    return out;
+}
+
+}  // namespace
+
+std::string ownName(std::string_view code) {
+    // The interface's eight as the settings name them.
+    for (const auto& l : g_languages)
+        if (code == l.code) return l.name;
+    const auto* n = languageName(code);
+    return n ? std::string(n->own) : capitals(code);
+}
+
+std::string nameOf(std::string_view code) {
+    const auto* n = languageName(code);
+    return n ? std::string(tr(n->english)) : capitals(code);
+}
 
 const LanguageInfo& info(Language language) {
     for (const auto& l : g_languages) {

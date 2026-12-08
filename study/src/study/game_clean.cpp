@@ -4,6 +4,7 @@
 #include <string_view>
 #include <vector>
 
+#include "comment_langs.hpp"
 #include "game_marks.hpp"
 
 namespace fcg {
@@ -55,8 +56,10 @@ struct Scoped {
 
 void countMove(const ReplayMove& m, CleanCount& c) {
     const auto add = [&](CleanPart part, int n) { c.of[static_cast<std::size_t>(part)] += n; };
-    add(CleanPart::Comments, (m.notes.before.empty() ? 0 : 1) + (m.notes.after.empty() ? 0 : 1));
-    add(CleanPart::Assistant, m.notes.assistant.empty() ? 0 : 1);
+    // A comment counts once, whatever its languages (#190).
+    add(CleanPart::Comments, (study::hasText(m.notes.before, m.notes.before_langs) ? 1 : 0) +
+                                 (study::hasText(m.notes.after, m.notes.after_langs) ? 1 : 0));
+    add(CleanPart::Assistant, study::hasText(m.notes.assistant, m.notes.assistant_langs) ? 1 : 0);
     add(CleanPart::Symbols, static_cast<int>(m.notes.nags.size()));
     add(CleanPart::Marks, static_cast<int>(m.notes.arrows.size() + m.notes.squares.size()));
     add(CleanPart::Evals, m.score || !m.pv.empty() || !m.engine_comment.empty() ? 1 : 0);
@@ -73,8 +76,13 @@ void cleanMove(ReplayMove& m, unsigned parts) {
     if (has(parts, CleanPart::Comments)) {
         m.notes.before.clear();
         m.notes.after.clear();
+        m.notes.before_langs.clear();
+        m.notes.after_langs.clear();
     }
-    if (has(parts, CleanPart::Assistant)) m.notes.assistant.clear();
+    if (has(parts, CleanPart::Assistant)) {
+        m.notes.assistant.clear();
+        m.notes.assistant_langs.clear();
+    }
     if (has(parts, CleanPart::Symbols)) m.notes.nags.clear();
     if (has(parts, CleanPart::Marks)) {
         m.notes.arrows.clear();

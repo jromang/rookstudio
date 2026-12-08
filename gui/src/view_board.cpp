@@ -61,6 +61,18 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 // The ids of the notation's comments, above those of its moves ((line + 1) * 100000 + ply).
 constexpr int kCommentIds = 1 << 30;
 constexpr int kLinkIds    = kCommentIds + (1 << 29);  // the links of the comments (#185)
+// Past the moves waiting of a score sheet (PENDING_IDS): a comment's language pills, then the comment editor's tabs
+// and its "+ a language" (#190).
+constexpr int kLangPillIds = PENDING_IDS + (1 << 27);
+constexpr int kTabIds      = kLangPillIds + (1 << 26);
+constexpr int kAddLangId   = kTabIds + 4096;
+
+// A code as a pill writes it: "FR", "PT-BR".
+std::string pillCode(const std::string& code) {
+    std::string out = code;
+    for (auto& c : out) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    return out;
+}
 
 // The best line's first move strong, the others lighter.
 ImU32 arrowColour(int rank) {
@@ -3089,8 +3101,10 @@ void App::drawBoardMoves(float height) {
     if (chessBoard() && b.game_tab == 0) drawBoardNagBar();  // the move field is the column's, above its tabs
     if (chessBoard() && b.game_tab == 0) drawBoardFindBar();
     ImGui::BeginChild("##board_moves", ImVec2(0, -(strip + chips)), ImGuiChildFlags_Borders);
-    std::optional<ui::TopicRegion> moves_region(
-        std::in_place, b.tree.variations.empty() ? guide::topics::BoardMoves : guide::topics::Variations);
+    // The comment editor, its languages' tabs too (#190): the notation's topic, where comments are told.
+    std::optional<ui::TopicRegion> moves_region(std::in_place, b.comment_edit              ? guide::topics::Notation
+                                                               : b.tree.variations.empty() ? guide::topics::BoardMoves
+                                                                                           : guide::topics::Variations);
     if (b.game_tab == 3) {
         drawBoardReview();
     } else if (b.game_tab == 4) {
@@ -3120,6 +3134,47 @@ void App::drawBoardMoves(float height) {
         };
         std::vector<CommentAt> comments;
         std::vector<CommentLink> links;  // the comments' links, by their notation id past kLinkIds (#185)
+        // A comment in several languages (#190, mockup M24, board "Languages"): the text in the interface's language,
+        // else English, else the first, a pill clicked showing another; the untagged text before it.
+        const char* ui_lang = i18n::languageCode();
+        struct Shown {
+            std::string text;
+            std::size_t key = 0;
+            int index       = -1;
+        };
+        const auto shownOf = [&](const std::string& untagged, const LangTexts& langs) {
+            Shown out;
+            out.key           = commentKey(untagged, langs);
+            const auto it     = b.lang_shown.find(out.key);
+            const auto chosen = it == b.lang_shown.end() ? std::string_view{} : std::string_view(it->second);
+            out.text          = study::shownText(untagged, langs, ui_lang, chosen);
+            out.index         = study::shownLanguage(langs, ui_lang, chosen);
+            return out;
+        };
+        // The pills after a comment in two languages or more: their codes, the one shown framed; by their notation
+        // id past kLangPillIds, the comment's key and the language each shows.
+        struct LangPill {
+            std::size_t key;
+            std::string lang;
+            bool shown;
+        };
+        std::vector<LangPill> pills;
+        const auto langPills = [&](const LangTexts& langs, const Shown& shown, float indent) {
+            if (langs.size() < 2) return;
+            for (std::size_t i = 0; i < langs.size(); ++i) {
+                const bool on = static_cast<int>(i) == shown.index;
+                NotationItem p;
+                p.kind   = NotationItem::Kind::Text;
+                p.chip   = true;
+                p.text   = pillCode(langs[i].lang);
+                p.colour = on ? ui::ACCENT : ui::MUTED;
+                p.frame  = on ? ui::ACCENT : 0;
+                p.indent = indent;
+                p.id     = kLangPillIds + static_cast<int>(pills.size());
+                items.push_back(std::move(p));
+                pills.push_back({shown.key, langs[i].lang, on});
+            }
+        };
         const auto words = [&](const std::string& text, float indent, int line, int ply, bool before, bool assistant) {
             const int id = ply > 0 ? kCommentIds + static_cast<int>(comments.size()) : -1;  // the game's own: none
             if (ply > 0) comments.push_back({line, ply, before, assistant});
@@ -3197,12 +3252,48 @@ void App::drawBoardMoves(float height) {
         };
         const auto field = [&](float indent) {
             auto& e = *b.comment_edit;
+            // Its languages (#190): a tab each once one is marked, "+ a language", Alt+L the next; on a line of their
+            // own above the field. The assistant's comment is corrected in its language, without tabs.
+            if (!e.assistant) {
+                if (!items.empty() && items.back().kind != NotationItem::Kind::Block &&
+                    items.back().kind != NotationItem::Kind::Field) {
+                    NotationItem cut;
+                    cut.kind = NotationItem::Kind::Break;
+                    items.push_back(std::move(cut));
+                }
+                const auto names = tabNames(e);  // never two alike; the untagged text's "No mark" beside its language
+                for (int i = 0; e.tabbed && i < static_cast<int>(e.tabs.size()); ++i) {
+                    if (study::sameLanguage(tabLanguage(e, i), "zh")) ui::requestCjkFont();  // its name in its letters
+                    NotationItem t;
+                    t.kind   = NotationItem::Kind::Text;
+                    t.chip   = true;
+                    t.text   = names[static_cast<std::size_t>(i)];
+                    t.colour = i == e.tab ? ui::ACCENT : ui::MUTED;
+                    t.frame  = i == e.tab ? ui::ACCENT : 0;
+                    t.indent = indent;
+                    t.id     = kTabIds + i;
+                    items.push_back(std::move(t));
+                }
+                NotationItem add;
+                add.kind   = NotationItem::Kind::Text;
+                add.chip   = true;
+                add.text   = TR("+ a language");
+                add.colour = ui::ACCENT;
+                add.indent = indent;
+                add.id     = kAddLangId;
+                items.push_back(std::move(add));
+                NotationItem keys;
+                keys.kind = NotationItem::Kind::Tag;
+                keys.text = e.tabbed ? TR("Alt+L: the next tab") : TR("Alt+L: another language");
+                items.push_back(std::move(keys));
+            }
             NotationItem f;
-            f.kind        = NotationItem::Kind::Field;
-            f.field       = e.text.data();
-            f.field_size  = e.text.size();
-            f.field_focus = e.focus;
-            f.field_end   = e.end;
+            f.kind         = NotationItem::Kind::Field;
+            f.field        = e.text.data();
+            f.field_size   = e.text.size();
+            f.field_focus  = e.focus;
+            f.field_end    = e.end;
+            f.field_reload = e.reload;
             f.text        = e.before ? TR("A comment before the move · Enter keeps it, Esc leaves it · Ctrl+L: a link")
                             : e.assistant ? TR("The assistant's comment · Enter keeps it, and it becomes yours; Esc "
                                                "leaves it")
@@ -3242,8 +3333,10 @@ void App::drawBoardMoves(float height) {
                 if (proto && editing && b.comment_edit->before) {
                     field(px(10) * static_cast<float>(depth));
                     number = true;
-                } else if (proto && !m.notes.before.empty()) {
-                    words(m.notes.before, px(10) * static_cast<float>(depth), line, ply + 1, true, false);
+                } else if (proto && study::hasText(m.notes.before, m.notes.before_langs)) {
+                    const auto shown = shownOf(m.notes.before, m.notes.before_langs);
+                    words(shown.text, px(10) * static_cast<float>(depth), line, ply + 1, true, false);
+                    langPills(m.notes.before_langs, shown, px(10) * static_cast<float>(depth));
                     number = true;
                 }
                 // A sacrifice or a combination marked (#170): a pill in front of the move.
@@ -3336,8 +3429,10 @@ void App::drawBoardMoves(float height) {
                     if (editing && !b.comment_edit->before && !b.comment_edit->assistant) {
                         field(indent);
                         number = true;
-                    } else if (!m.notes.after.empty()) {
-                        words(m.notes.after, indent, line, ply + 1, false, false);
+                    } else if (study::hasText(m.notes.after, m.notes.after_langs)) {
+                        const auto shown = shownOf(m.notes.after, m.notes.after_langs);
+                        words(shown.text, indent, line, ply + 1, false, false);
+                        langPills(m.notes.after_langs, shown, indent);
                         number = true;
                     }
                     // The assistant's: inline after a bubble when the move has no other (M5, board 3), apart beside
@@ -3345,11 +3440,13 @@ void App::drawBoardMoves(float height) {
                     if (editing && b.comment_edit->assistant) {
                         field(indent);
                         number = true;
-                    } else if (!m.notes.assistant.empty()) {
-                        if (m.notes.after.empty())
-                            words(m.notes.assistant, indent, line, ply + 1, false, true);
+                    } else if (byAssistant(m.notes)) {
+                        const auto shown = shownOf(m.notes.assistant, m.notes.assistant_langs);
+                        if (!study::hasText(m.notes.after, m.notes.after_langs))
+                            words(shown.text, indent, line, ply + 1, false, true);
                         else
-                            block(m.notes.assistant, indent, line, ply + 1);
+                            block(shown.text, indent, line, ply + 1);
+                        langPills(m.notes.assistant_langs, shown, indent);
                         number = true;
                     }
                 }
@@ -3383,7 +3480,11 @@ void App::drawBoardMoves(float height) {
             // A score sheet's moves waiting after the line's last move, in orange (#166).
             if (proto) pendingItems(line, at, px(10) * static_cast<float>(depth), items, depth);
         };
-        if (proto && !main.pre_comment.empty()) words(main.pre_comment, 0, -1, 0, true, false);
+        if (proto && study::hasText(main.pre_comment, main.pre_langs)) {
+            const auto shown = shownOf(main.pre_comment, main.pre_langs);
+            words(shown.text, 0, -1, 0, true, false);
+            langPills(main.pre_langs, shown, 0);
+        }
         emit(-1, 0, boardAt(main, b.chess960, 0), 0);
         if (!main.result.empty() && main.result != "*") {
             NotationItem result;
@@ -3421,10 +3522,28 @@ void App::drawBoardMoves(float height) {
             b.link_url.fill(0);
             ImGui::OpenPopup("##comment_link");
         }
-        if (ev.field_done && !b.link_card) boardCommentDone();
-        if (ev.field_cancelled && !b.link_card) b.comment_edit.reset();
-        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = false;
+        // A tab of the comment's languages clicked, or "+ a language" (#190): the field, left for it, stays open.
+        const bool tab_clicked = b.comment_edit && ev.clicked >= kTabIds && ev.clicked <= kAddLangId;
+        if (ev.field_done && !b.link_card && !b.lang_card && !tab_clicked) boardCommentDone();
+        if (ev.field_cancelled && !b.link_card && !b.lang_card) b.comment_edit.reset();
+        if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = b.comment_edit->reload = false;
+        if (tab_clicked && ev.clicked == kAddLangId)
+            openCommentLangCard();
+        else if (tab_clicked)
+            commentTab(*b.comment_edit, ev.clicked - kTabIds);  // the field given the keys again
+        // Alt+L in the field: the next tab, English on the last when the comment has none, else the list. Elsewhere
+        // Alt+L stays Games like this one, which no field's keys reach.
+        if (b.comment_edit && !b.comment_edit->assistant && !b.link_card && !b.lang_card && ev.field_active &&
+            ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_L)) {
+            if (!commentNextTab(*b.comment_edit))
+                openCommentLangCard();
+            else  // the field keeps the keys, its text replaced: focused again, it would be left and kept
+                b.comment_edit->focus = b.comment_edit->end = false;
+        }
         drawCommentLinkCard();
+        drawCommentLangCard(ev.field_min && ev.field_max
+                                ? std::optional<ImVec2>(ImVec2(ev.field_min->x, ev.field_max->y))
+                                : std::nullopt);
         const auto comment = [&](int id) -> const CommentAt* {
             return id >= kCommentIds && id - kCommentIds < static_cast<int>(comments.size())
                        ? &comments[static_cast<std::size_t>(id - kCommentIds)]
@@ -3445,7 +3564,41 @@ void App::drawBoardMoves(float height) {
                                             l->game.number + 1)
                                             .c_str());
         }
-        if (const auto* l = link(ev.clicked)) {
+        const auto pill = [&](int id) -> const LangPill* {
+            return id >= kLangPillIds && id - kLangPillIds < static_cast<int>(pills.size())
+                       ? &pills[static_cast<std::size_t>(id - kLangPillIds)]
+                       : nullptr;
+        };
+        if (const auto* p = pill(ev.hovered)) {
+            ImGui::SetTooltip("%s",
+                              (trf("{}: this comment in {}", i18n::ownName(p->lang), i18n::nameOf(p->lang)) + "\n" +
+                               (p->shown ? std::string(TR("Shown: the others are a click away"))
+                                         : std::string(TR("A click shows it, for this session"))))
+                                  .c_str());
+        }
+        // The comment editor's tabs, and "+ a language" (#190).
+        if (b.comment_edit && ev.hovered >= kTabIds && ev.hovered < kAddLangId) {
+            const int tab = ev.hovered - kTabIds;
+            if (noMarkTab(*b.comment_edit, tab))
+                ImGui::SetTooltip("%s", TR("A text without a language mark: every reader sees it"));
+            else
+                ImGui::SetTooltip("%s", trf("The comment in {} · Alt+L: the next tab",
+                                            i18n::nameOf(tabLanguage(*b.comment_edit, tab)))
+                                            .c_str());
+        } else if (b.comment_edit && ev.hovered == kAddLangId && ImGui::BeginTooltip()) {
+            ImGui::PushTextWrapPos(ImGui::GetFontSize() * 26);
+            ImGui::TextUnformatted(
+                TR("The same comment in another language, in a tab of its own: one of the "
+                   "program's eight, or any by its code. Nothing is translated. Other programs "
+                   "call these multilingual comments."));
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
+        }
+        if (const auto* p = pill(ev.clicked)) {
+            b.lang_shown[p->key] = p->lang;  // never written: the reader's choice
+        } else if (ev.clicked >= kTabIds) {
+            // The comment editor's tabs: above.
+        } else if (const auto* l = link(ev.clicked)) {
             const auto opened = *l;  // the notation is made again by what it opens
             openCommentLink(opened);
         } else if (const auto* c = comment(ev.double_clicked)) {
@@ -3475,7 +3628,10 @@ void App::drawBoardMoves(float height) {
                                            : TR("A double click corrects the comment");
             // What it rests on, when it was written in this session (R9).
             if (const MoveNotes* notes = c->assistant ? notesAt(b.tree, c->line, c->ply) : nullptr) {
-                if (const auto it = assistant_basis_.find(notes->assistant); it != assistant_basis_.end()) {
+                auto it = assistant_basis_.find(notes->assistant);
+                for (const auto& l : notes->assistant_langs)  // put marked with its language (#190)
+                    if (it == assistant_basis_.end()) it = assistant_basis_.find(l.text);
+                if (it != assistant_basis_.end()) {
                     tip += "\n\n" + std::string(TR("What it rests on:"));
                     for (const auto& s : it->second) tip += "\n· " + s;
                 }

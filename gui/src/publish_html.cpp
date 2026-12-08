@@ -8,6 +8,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/comment_langs.hpp>
 #include <study/game_tree.hpp>
 #include <study/nags.hpp>
 
@@ -268,6 +269,8 @@ main.game{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .var{color:var(--muted)}
 .as{color:#54688a;font-style:italic}
 .asl{font-style:normal;font-size:.78em;font-weight:600;border:1px solid #9fb0cc;border-radius:4px;padding:0 4px;margin-right:4px}
+.lp{font:600 .72em system-ui,sans-serif;font-style:normal;margin-left:3px;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--muted);cursor:pointer;vertical-align:1px}
+.lp.on{border-color:var(--accent);background:var(--on);color:#1f55b5}
 .ev,.clk{color:#7a828e;font-size:.82em}
 .res{font-weight:600}
 .hint{color:var(--muted);font-size:.88em}
@@ -357,6 +360,18 @@ function drawCurve(){
  for(var i=0;i<e.length;i++)if(e[i][0]===N){var x=i*480/(e.length-1);s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="80" stroke="#1f2329" stroke-width="1.2"/>'}
  curve.innerHTML=s;
 }
+function base(l){return String(l).toLowerCase().split(/[-_]/)[0]}
+function showLang(c,l){[].forEach.call(c.children,function(e){if(e.dataset&&e.dataset.l)e.hidden=e.dataset.l!==l});c.querySelectorAll(".lp").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)})}
+function langs(root){
+ var want=(navigator.languages&&navigator.languages.length?[].slice.call(navigator.languages):[navigator.language||"en"]).map(base);want.push("en");
+ root.querySelectorAll(".ml").forEach(function(c){
+  var t=[].filter.call(c.children,function(e){return e.dataset&&e.dataset.l});if(t.length<2)return;
+  var pick=null;for(var i=0;i<want.length&&!pick;i++)for(var j=0;j<t.length&&!pick;j++)if(base(t[j].dataset.l)===want[i])pick=t[j];
+  pick=pick||t[0];
+  var bar=document.createElement("span");
+  t.forEach(function(e){var b=document.createElement("button");b.type="button";b.className="lp";b.textContent=e.dataset.l.toUpperCase();b.title=e.dataset.n||e.dataset.l;b.dataset.lang=e.dataset.l;bar.appendChild(b)});
+  c.appendChild(bar);showLang(c,pick.dataset.l)});
+}
 function go(n){N=n;draw()}
 function kids(n){return KIDS[G][n+1]||[]}
 function next(){var k=kids(N);if(k.length)go(k[0])}
@@ -365,10 +380,11 @@ function last(){var n=N;for(var k=kids(n);k.length;k=kids(n))n=k[0];go(n)}
 function choose(g,shown){
  G=g;N=GAMES[g].s;
  var moves=document.getElementById("moves");
- if(shown&&moves){moves.innerHTML=GAMES[g].t;document.getElementById("title").textContent=GAMES[g].h;document.getElementById("sub").textContent=GAMES[g].u;var sel=document.getElementById("games");if(sel)sel.value=g}
+ if(shown&&moves){moves.innerHTML=GAMES[g].t;langs(moves);document.getElementById("title").textContent=GAMES[g].h;document.getElementById("sub").textContent=GAMES[g].u;var sel=document.getElementById("games");if(sel)sel.value=g}
  draw();
 }
 document.addEventListener("click",function(ev){
+ var p=ev.target.closest(".lp");if(p){showLang(p.closest(".ml"),p.dataset.lang);return}
  var t=ev.target.closest(".mv");if(t){if(+t.dataset.g!==G)choose(+t.dataset.g,false);go(+t.dataset.n);return}
  var b=ev.target.closest("[data-go]");if(!b)return;var w=b.dataset.go;
  if(w==="first")go(-1);else if(w==="prev")prev();else if(w==="next")next();else if(w==="last")last();
@@ -460,9 +476,20 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
     const auto white_moves = [&](int ply) { return (ply - 1 + (black_first ? 1 : 0)) % 2 == 0; };
 
     std::string out;
-    const auto comment = [&](const std::string& text, const char* cls) {
-        if (text.empty()) return;
-        out += std::string("<span class=\"") + cls + "\">" + htmlText(text) + "</span> ";
+    // A comment's words (#190): in two languages or more, each in a span of its own, the page's script showing the
+    // reader's browser language with pills for the others; the untagged text before them.
+    const auto langWords = [](const std::string& untagged, const LangTexts& langs) {
+        if (langs.size() < 2) return htmlText(study::shownText(untagged, langs, "en"));
+        std::string words = untagged.empty() ? std::string() : htmlText(untagged) + " ";
+        for (const auto& l : langs)
+            words += "<span lang=\"" + htmlText(l.lang) + "\" data-l=\"" + htmlText(l.lang) + "\" data-n=\"" +
+                     htmlText(i18n::ownName(l.lang)) + "\">" + htmlText(l.text) + "</span> ";
+        return words;
+    };
+    const auto comment = [&](const std::string& untagged, const LangTexts& langs, const char* cls) {
+        if (!study::hasText(untagged, langs)) return;
+        out += std::string("<span class=\"") + cls + (langs.size() > 1 ? " ml" : "") + "\">" +
+               langWords(untagged, langs) + "</span> ";
     };
     const std::function<void(int, int)> line = [&](int which, int first_ply) {
         bool need_number  = true;
@@ -474,8 +501,8 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
             const auto& m = moves[static_cast<std::size_t>(k)];
             const auto it = nodes.at.find({which, ply});
             if (it == nodes.at.end()) continue;
-            if (options.comments && !m.notes.before.empty()) {
-                comment(m.notes.before, "cm");
+            if (options.comments && study::hasText(m.notes.before, m.notes.before_langs)) {
+                comment(m.notes.before, m.notes.before_langs, "cm");
                 need_number = true;
             }
             for (const auto nag : m.notes.nags)
@@ -501,13 +528,14 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
             if (options.clocks && m.clock_ms)
                 out += " <span class=\"clk\">" + htmlText(clockText(*m.clock_ms)) + "</span>";
             out += " ";
-            if (options.comments && !m.notes.after.empty()) {
-                comment(m.notes.after, "cm");
+            if (options.comments && study::hasText(m.notes.after, m.notes.after_langs)) {
+                comment(m.notes.after, m.notes.after_langs, "cm");
                 need_number = true;
             }
-            if (options.assistant && !m.notes.assistant.empty()) {
-                out += "<span class=\"as\" title=\"" + htmlText(TR("Written by RookStudio's assistant")) +
-                       "\"><span class=\"asl\">" + htmlText(TR("Assistant")) + "</span>" + htmlText(m.notes.assistant) +
+            if (options.assistant && study::hasText(m.notes.assistant, m.notes.assistant_langs)) {
+                out += std::string("<span class=\"as") + (m.notes.assistant_langs.size() > 1 ? " ml" : "") +
+                       "\" title=\"" + htmlText(TR("Written by RookStudio's assistant")) + "\"><span class=\"asl\">" +
+                       htmlText(TR("Assistant")) + "</span>" + langWords(m.notes.assistant, m.notes.assistant_langs) +
                        "</span> ";
                 need_number = true;
             }
@@ -521,7 +549,7 @@ std::string movetextHtml(const HtmlGame& game, const HtmlOptions& options, int i
             }
         }
     };
-    if (options.comments && !tree.main.pre_comment.empty()) comment(tree.main.pre_comment, "cm");
+    if (options.comments) comment(tree.main.pre_comment, tree.main.pre_langs, "cm");
     line(-1, 1);
     out += "<span class=\"res\">" + htmlText(resultText(tree.main.result)) + "</span>";
     return out;

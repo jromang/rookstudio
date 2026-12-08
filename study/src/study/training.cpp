@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <utility>
 
+#include "comment_langs.hpp"
 #include "game_tree.hpp"
 #include "scan_board.hpp"
 
@@ -22,7 +23,7 @@ bool legal(const chess::Board& board, chess::Move move) {
 // What the repertoire says after each of its side's moves, by the position and the move's SAN: the first met. A
 // variation's first move may carry its comment before it.
 std::map<std::pair<uint64_t, std::string>, std::string> commentsOf(const GameTree& lines, chess::Color side,
-                                                                   bool chess960) {
+                                                                   bool chess960, std::string_view reader) {
     std::map<std::pair<uint64_t, std::string>, std::string> out;
     for (int line = -1; line < static_cast<int>(lines.variations.size()); ++line) {
         const auto game = lineOf(lines, line);
@@ -31,7 +32,8 @@ std::map<std::pair<uint64_t, std::string>, std::string> commentsOf(const GameTre
         board.setFen(game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen);
         for (const auto& m : game.moves) {
             if (m.move == chess::Move(chess::Move::NULL_MOVE) || !legal(board, m.move)) break;
-            const auto& text = !m.notes.after.empty() ? m.notes.after : m.notes.before;
+            const auto after = shownText(m.notes.after, m.notes.after_langs, reader);
+            const auto text  = !after.empty() ? after : shownText(m.notes.before, m.notes.before_langs, reader);
             if (board.sideToMove() == side && !text.empty()) {
                 ScanBoard scan;
                 if (scan.set(board)) out.try_emplace({scan.key(), chess::uci::moveToSan(board, m.move)}, text);
@@ -77,9 +79,9 @@ std::vector<const RepertoireMove*> opponentOrder(const RepertoirePosition& posit
 }
 
 std::vector<TrainingCard> trainingCards(const GameTree& lines, chess::Color side, const TrainingPlan& plan,
-                                        bool chess960) {
+                                        bool chess960, std::string_view reader) {
     const Repertoire repertoire(lines, side, chess960);
-    const auto comments = commentsOf(lines, side, chess960);
+    const auto comments = commentsOf(lines, side, chess960, reader);
     std::vector<TrainingCard> cards;
     std::unordered_set<uint64_t> seen;
     std::vector<std::string> line;

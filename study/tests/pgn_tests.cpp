@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include <study/comment_langs.hpp>
 #include <study/pgn_lexer.hpp>
 #include <study/pgn_reader.hpp>
 #include <study/pgn_writer.hpp>
@@ -89,6 +90,16 @@ e6 {[%eval 0.19,18] [%clk 0:00:36.000] [%emt 0:00:00.423], n=519779, sd=35, nps=
 3. Nc3 {[%eval 0.00,44] [%clk 0:00:22.103] [%emt 0:00:01.708], n=1965029, sd=43, nps=1150485, tbhits=4, pv="b1c3", wdl=30/940/30, dt=0.001s, Draw by 3-fold repetition} 1/2-1/2
 )";
 
+// A game of our own commented in several languages (#190): the game's comment, before and after moves, the
+// assistant's, in a variation.
+const char* LANGUAGES = R"([Event "Languages"]
+[Result "*"]
+
+{Ours.} {[%lang en] For the tests.} {[%lang fr] Pour les tests.} 1. e4 {[%clk 0:03:00] Plain.} {[%lang en] The
+centre.} {[%lang fr] Le centre.} 1... e5 {[%lang de] Symmetrisch.} {[%rs assistant] [%lang fr] Les noirs.} 2. Nf3
+({[%lang fr] Calme :} {Quiet} 2. Nc3 {[%lang en] Also.}) 2... Nc6 {[%rs assistant] The knight.} *
+)";
+
 // The text of a PGN with its line ends as spaces: a comment reads the same however it is wrapped.
 std::string flat(std::string text) {
     for (auto& c : text) c = c == '\n' ? ' ' : c;
@@ -106,6 +117,7 @@ void sameTree(const GameTree& a, const GameTree& b) {
     REQUIRE(a.main.moves.size() == b.main.moves.size());
     REQUIRE(a.variations.size() == b.variations.size());
     CHECK(a.main.pre_comment == b.main.pre_comment);
+    CHECK(a.main.pre_langs == b.main.pre_langs);
     const auto sameMoves = [](const std::vector<ReplayMove>& x, const std::vector<ReplayMove>& y) {
         REQUIRE(x.size() == y.size());
         for (std::size_t i = 0; i < x.size(); ++i) {
@@ -471,6 +483,77 @@ TEST_CASE("PGN reader and writer: the assistant's comment beside another, two co
     CHECK(unmarked.find("Nxd4 was best.} {Black moves the knight") != std::string::npos);
 }
 
+TEST_CASE("PGN reader and writer: a comment in several languages, each marked [%lang], read back as it was (#190)") {
+    // Untagged, tagged and the assistant's comments, before a move and after it, the game's own, in variations.
+    const std::string pgn =
+        "[Event \"Languages\"]\n[Result \"*\"]\n\n"
+        "{A game of our own.} {[%lang en] For the tests.} {[%lang fr] Pour les tests.} "
+        "1. e4 {[%clk 0:03:00] Plain.} {[%lang en] The centre.} {[%lang fr] Le centre.} "
+        "1... e5 {[%lang de] Symmetrisch.} {[%rs assistant] [%lang fr] Les noirs repondent.} "
+        "2. Nf3 (2. f4 {[%lang en] The gambit.} {[%lang pt-br] O gambito.}) "
+        "({[%lang fr] Calme :} {Quiet} 2. Nc3 {[%lang en] Also.}) "
+        "2... Nc6 {[%rs assistant] The knight.} {[%rs assistant] [%lang en] The knight comes out.} {[%lang en] Twice} "
+        "{[%lang en] joined.} 3. Bb5 {[%lang english] Kept as it is.} *\n";
+    const auto read = readPgnGame(pgn);
+    REQUIRE(read.tree);
+    CHECK(read.error.empty());
+    const auto& tree = *read.tree;
+    CHECK(tree.main.pre_comment == "A game of our own.");
+    CHECK(tree.main.pre_langs == LangTexts{{"en", "For the tests."}, {"fr", "Pour les tests."}});
+    const auto& moves = tree.main.moves;
+    REQUIRE(moves.size() == 5);
+    CHECK(moves[0].notes.after == "Plain.");
+    CHECK(moves[0].notes.after_langs == LangTexts{{"en", "The centre."}, {"fr", "Le centre."}});
+    CHECK(moves[0].clock_ms == 180000);
+    CHECK(moves[0].notes.commands.empty());  // the marks are the slots, not commands kept
+    CHECK(moves[1].notes.after.empty());
+    CHECK(moves[1].notes.after_langs == LangTexts{{"de", "Symmetrisch."}});
+    CHECK(moves[1].notes.assistant_langs == LangTexts{{"fr", "Les noirs repondent."}});
+    CHECK(moves[3].notes.assistant == "The knight.");
+    CHECK(moves[3].notes.assistant_langs == LangTexts{{"en", "The knight comes out."}});
+    CHECK(moves[3].notes.after_langs == LangTexts{{"en", "Twice joined."}});  // one language's comments joined
+    // A code that is none: the command kept as it was, its words the comment's.
+    CHECK(moves[4].notes.after == "Kept as it is.");
+    CHECK(moves[4].notes.commands == std::vector<std::string>{"[%lang english]"});
+    REQUIRE(tree.variations.size() == 2);
+    CHECK(tree.variations[0].moves[0].notes.after_langs == LangTexts{{"en", "The gambit."}, {"pt-br", "O gambito."}});
+    CHECK(tree.variations[1].moves[0].notes.before == "Quiet");
+    CHECK(tree.variations[1].moves[0].notes.before_langs == LangTexts{{"fr", "Calme :"}});
+    CHECK(tree.variations[1].moves[0].notes.after_langs == LangTexts{{"en", "Also."}});
+    // Written: one comment per language, the untagged first, the move's commands in the first; the assistant's last.
+    const auto text = flat(writePgnGame(tree));
+    CHECK_MESSAGE(text.find("{A game of our own.} {[%lang en] For the tests.} {[%lang fr] Pour les tests.} 1. e4 "
+                            "{[%clk 0:03:00] Plain.} {[%lang en] The centre.} {[%lang fr] Le centre.} 1... e5") !=
+                      std::string::npos,
+                  text);
+    CHECK_MESSAGE(text.find("e5 {[%lang de] Symmetrisch.} {[%rs assistant] [%lang fr] Les noirs repondent.} 2. Nf3") !=
+                      std::string::npos,
+                  text);
+    CHECK_MESSAGE(text.find("({Quiet} {[%lang fr] Calme :} 2. Nc3 {[%lang en] Also.})") != std::string::npos, text);
+    CHECK_MESSAGE(text.find("Nc6 {[%lang en] Twice joined.} {[%rs assistant] The knight.} {[%rs assistant] [%lang en] "
+                            "The knight comes out.} 3. Bb5") != std::string::npos,
+                  text);
+    roundTrip(pgn.c_str());
+    // For another program, without the assistant's mark: the languages keep theirs.
+    PgnWriteOptions plain;
+    plain.assistant_mark = false;
+    const auto unmarked  = flat(writePgnGame(tree, plain));
+    CHECK(unmarked.find("[%rs") == std::string::npos);
+    CHECK(unmarked.find("{[%lang fr] Les noirs repondent.}") != std::string::npos);
+}
+
+TEST_CASE("PGN reader and writer: the mockup's comment in three languages, written as it was read (#190)") {
+    const std::string movetext =
+        "1. e4! {[%lang en] The only move: the exchange goes back.} {[%lang fr] Le seul coup "
+        ": la qualite est rendue.} {[%lang de] Der einzige Zug: die Qualitat geht zuruck.} "
+        "1... e5 *";
+    const auto read = readPgnGame("[Event \"?\"]\n\n" + movetext + "\n");
+    REQUIRE(read.tree);
+    CHECK(read.tree->main.moves[0].notes.after.empty());
+    CHECK(read.tree->main.moves[0].notes.after_langs.size() == 3);
+    CHECK(flat(writePgnGame(*read.tree)).find(movetext) != std::string::npos);
+}
+
 TEST_CASE("PGN writer: a long comment wraps between its words, and reads back whole") {
     std::string comment;
     for (int i = 0; i < 40; ++i) comment += "word" + std::to_string(i) + " ";
@@ -483,7 +566,7 @@ TEST_CASE("PGN writer: a long comment wraps between its words, and reads back wh
 
 TEST_CASE("PGN reader and writer: any text, the samples changed at random, written back to a fixpoint") {
     std::mt19937 random(20261117);
-    for (const char* sample : {LICHESS, ANNOTATED, TOURNAMENT, FIELDS, CHESSBASE_STYLE}) {
+    for (const char* sample : {LICHESS, ANNOTATED, TOURNAMENT, FIELDS, CHESSBASE_STYLE, LANGUAGES}) {
         const std::string base(sample);
         for (int round = 0; round < 1500; ++round) {
             auto text           = base;

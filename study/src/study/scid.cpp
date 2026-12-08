@@ -12,6 +12,7 @@
 
 #include "chessbase.hpp"
 #include "chessbase_detail.hpp"
+#include "comment_langs.hpp"
 #include "pgn_reader.hpp"
 #include "sevenzip.hpp"
 
@@ -475,14 +476,16 @@ class GameReader {
             case Slot::Game: {
                 auto said = tidy(text);
                 if (said.empty()) return;
-                if (!tree_.main.pre_comment.empty()) tree_.main.pre_comment += ' ';
-                tree_.main.pre_comment += said;
+                addReadComment(tree_.main.pre_comment, tree_.main.pre_langs, std::move(said));  // its language (#190)
                 return;
             }
             case Slot::Before: {
                 auto& list = line(slot.line);
                 if (list.empty()) return;
-                list.front().notes.before = tidy(scidMarksAsCommands(text));
+                auto& notes = list.front().notes;
+                notes.before.clear();
+                notes.before_langs.clear();
+                addReadComment(notes.before, notes.before_langs, tidy(scidMarksAsCommands(text)));
                 return;
             }
             case Slot::After: {

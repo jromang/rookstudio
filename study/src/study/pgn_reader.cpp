@@ -7,6 +7,7 @@
 
 #include <tour/chess_text.hpp>
 
+#include "comment_langs.hpp"
 #include "pgn_lexer.hpp"
 #include "score_sheet.hpp"
 
@@ -157,6 +158,7 @@ struct Line {
     chess::Board before;   // before its last move: where a variation of that move starts
     std::string pending;   // a comment met before its first move
     bool stopped = false;  // an illegal move: the rest of the line is left out
+    LangTexts pending_langs;  // the same in its languages (#190)
 };
 
 // The variations left with no move (a variation of an illegal move, or an empty "()") taken out, the others'
@@ -227,6 +229,7 @@ std::string applyMoveComment(std::string_view comment, ReplayMove& move) {
     std::string rest;
     std::size_t at = 0;
     bool assistant = false;  // the comment has the assistant's mark: its text goes to its own slot (#60)
+    std::optional<std::string> lang;  // [%lang xx]: the comment's language (#190)
     // What the commands were, for a tournament's comment in its ChessBase style: [%eval], [%clk] and [%emt] alone,
     // each read, and an [%emt] among them.
     bool engine_commands = true, emt = false;
@@ -253,6 +256,11 @@ std::string applyMoveComment(std::string_view comment, ReplayMove& move) {
         if (command == ASSISTANT_MARK) {
             assistant = true;
             taken     = true;
+        } else if (name == "lang") {
+            // A comment holds one language: a second mark in it is dropped, never kept to be read first next time.
+            const auto code = languageCode(args);
+            if (code && !lang) lang = code;
+            taken = code.has_value();
         } else if (name == "clk") {
             ReplayMove probe;
             parseClockTag(command, probe);
@@ -291,6 +299,11 @@ std::string applyMoveComment(std::string_view comment, ReplayMove& move) {
     // A "[%" left in the text has no end in this comment: kept as "[ %", it can never become a command when the
     // comment is joined to the next one, or written and read back.
     for (auto at = words.find("[%"); at != std::string::npos; at = words.find("[%", at + 3)) words.insert(at + 1, " ");
+    // A comment in a language, the user's or the assistant's: in that language's slot, never an engine's (#190).
+    if (lang) {
+        addLangText(assistant ? move.notes.assistant_langs : move.notes.after_langs, *lang, words);
+        return {};
+    }
     // The assistant's comment, beside another or alone: never an engine's, never joined to the other.
     if (assistant) {
         join(move.notes.assistant, words);
@@ -356,7 +369,7 @@ PgnRead readPgnGame(std::string_view text) {
     }
 
     std::vector<Line> lines;
-    lines.push_back(Line{-1, 0, 0, board, board, {}, false});
+    lines.push_back(Line{-1, 0, 0, board, board, {}, false, {}});
     std::string last_engine_comment;  // the game's last move's, for how it ended
     const auto movesOf = [&](const Line& line) -> std::vector<ReplayMove>& {
         return line.which < 0 ? game.moves : tree.variations[static_cast<std::size_t>(line.which)].moves;
@@ -379,7 +392,7 @@ PgnRead readPgnGame(std::string_view text) {
             case PgnToken::VariationStart: {
                 if (line.which == -2 || line.stopped || line.count == 0) {
                     // Nothing it could replace: left out whole.
-                    lines.push_back(Line{-2, 0, 0, line.board, line.board, {}, true});
+                    lines.push_back(Line{-2, 0, 0, line.board, line.board, {}, true, {}});
                     break;
                 }
                 Variation var;
@@ -387,7 +400,7 @@ PgnRead readPgnGame(std::string_view text) {
                 var.from   = line.base + line.count - 1;
                 tree.variations.push_back(std::move(var));
                 const int which = static_cast<int>(tree.variations.size()) - 1;
-                lines.push_back(Line{which, line.base + line.count - 1, 0, line.before, line.before, {}, false});
+                lines.push_back(Line{which, line.base + line.count - 1, 0, line.before, line.before, {}, false, {}});
                 break;
             }
             case PgnToken::VariationEnd:
@@ -400,7 +413,11 @@ PgnRead readPgnGame(std::string_view text) {
             case PgnToken::Comment: {
                 if (line.which == -2) break;
                 if (line.count == 0) {
-                    join(line.which < 0 ? game.pre_comment : line.pending, tidy(utf8Text(word.text)));
+                    // In its language when it has one (#190).
+                    if (line.which < 0)
+                        addReadComment(game.pre_comment, game.pre_langs, tidy(utf8Text(word.text)));
+                    else
+                        addReadComment(line.pending, line.pending_langs, tidy(utf8Text(word.text)));
                     break;
                 }
                 if (line.stopped) break;
@@ -436,8 +453,12 @@ PgnRead readPgnGame(std::string_view text) {
                     if (const int nag = glyphNag(word.value.substr(0, 2)); nag != 0)
                         move.notes.nags.push_back(static_cast<uint8_t>(nag));
                 }
-                if (line.count == 0 && line.which >= 0) move.notes.before = std::move(line.pending);
+                if (line.count == 0 && line.which >= 0) {
+                    move.notes.before       = std::move(line.pending);
+                    move.notes.before_langs = std::move(line.pending_langs);
+                }
                 line.pending.clear();
+                line.pending_langs.clear();
                 line.before = line.board;
                 if (move.move == chess::Move::NULL_MOVE)
                     line.board.makeNullMove();

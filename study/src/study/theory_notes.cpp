@@ -2,6 +2,7 @@
 
 #include <algorithm>
 
+#include "comment_langs.hpp"
 #include "game_tree.hpp"
 #include "import.hpp"
 #include "pgn_reader.hpp"
@@ -86,12 +87,12 @@ void TheoryNotes::add(const GameTree& tree, bool chess960, const TheoryOptions& 
     const auto start_key = theoryKey(start);
     if (start_key == 0) return;
     // The game's comment before its first move: about its start.
-    if (!tree.main.pre_comment.empty()) {
+    if (hasText(tree.main.pre_comment, tree.main.pre_langs)) {
         TheoryNote n;
         n.to     = start_key;
         n.number = static_cast<int>(start.fullMoveNumber());
         n.black  = start.sideToMove() == chess::Color::BLACK;
-        n.after  = tree.main.pre_comment;
+        n.after  = shownText(tree.main.pre_comment, tree.main.pre_langs, options.reader);
         n.game   = game;
         notes_.push_back(std::move(n));
         index(notes_.size() - 1);
@@ -117,21 +118,23 @@ void TheoryNotes::add(const GameTree& tree, bool chess960, const TheoryOptions& 
             const auto& m     = full.moves[ply];
             const auto& notes = m.notes;
             TheoryNote n;
-            n.before = notes.before;
-            if (!notes.after.empty()) {
+            // Each comment in the reader's language when it has several (#190).
+            n.before = shownText(notes.before, notes.before_langs, options.reader);
+            if (hasText(notes.after, notes.after_langs)) {
                 const bool marked = !options.left_out.empty() && std::find(notes.commands.begin(), notes.commands.end(),
                                                                            options.left_out) != notes.commands.end();
                 if (marked)
                     ++counts_.left_out;
                 else
-                    n.after = notes.after;
+                    n.after = shownText(notes.after, notes.after_langs, options.reader);
             }
             // The assistant's comment, in its own slot: a comment of its mark, left out with it, else a note like any.
-            if (!notes.assistant.empty()) {
+            if (hasText(notes.assistant, notes.assistant_langs)) {
                 if (options.left_out == ASSISTANT_MARK)
                     ++counts_.left_out;
                 else
-                    n.after += (n.after.empty() ? "" : " ") + notes.assistant;
+                    n.after += (n.after.empty() ? "" : " ") +
+                               shownText(notes.assistant, notes.assistant_langs, options.reader);
             }
             n.nags    = notes.nags;
             n.arrows  = notes.arrows;

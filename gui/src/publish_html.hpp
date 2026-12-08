@@ -3,7 +3,8 @@
 // A replayable HTML page of games in one file that works offline (#93, mockup M13, board 6, point 13): the board in
 // the app's theme and pieces (drawn as the diagrams are, publish_draw.hpp), the moves with their comments and
 // variations, a move or a variation followed with a click, the arrows and squares at their move, ← and → on the
-// keyboard; the assistant's comments marked as its own, the evaluations and their curve, the clocks, as asked. Nothing
+// keyboard; a comment in several languages in the reader's browser language, the others a click away (#190); the
+// assistant's comments marked as its own, the evaluations and their curve, the clocks, as asked. Nothing
 // in it is fetched from a network: its script, styles and pieces are in the file, and the only addresses in it are
 // those of the pieces' notice. Beyond MAX_GAMES_PER_PAGE games, one page per game in a folder with their list.
 

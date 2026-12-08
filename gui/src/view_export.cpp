@@ -14,6 +14,7 @@
 #include <fmt/include/fmt/format.h>
 #include <imgui.h>
 
+#include <study/comment_langs.hpp>
 #include <study/game_clean.hpp>
 #include <study/game_tree.hpp>
 #include <study/pgn_export.hpp>
@@ -581,7 +582,8 @@ publish::Document App::exportDocument() {
     o.diagrams  = static_cast<publish::DiagramsAt>(std::clamp(st.diagrams, 0, 3));
     o.assistant = st.pdf_assistant;
     o.evals     = st.pdf_evals;
-    o.headers   = st.pdf_headers;
+    o.headers       = st.pdf_headers;
+    o.all_languages = st.pdf_all_languages;
     return publish::gameDocument(g, o, exportLook());
 }
 
@@ -1027,9 +1029,9 @@ void App::drawExportPreview(float width) {
     };
     // A page of the document as its PDF will have it.
     const auto pages = [&] {
-        const auto key =
-            fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, st.columns, st.diagrams,
-                        st.pdf_assistant, st.pdf_evals, st.pdf_headers, e.repertoire, appearance::current().pieces);
+        const auto key = fmt::format("{}|{}|{}|{}|{}|{}|{}|{}|{}|{}", static_cast<int>(e.subject), st.paper, st.columns,
+                                     st.diagrams, st.pdf_assistant, st.pdf_evals, st.pdf_headers, st.pdf_all_languages,
+                                     e.repertoire, appearance::current().pieces);
         if (key != e.pages_of) {
             e.pages    = publish::layOut(exportDocument());
             e.pages_of = key;
@@ -1124,7 +1126,10 @@ void App::drawExportPreview(float width) {
             g.tree     = e.game.tree;
             g.chess960 = e.game.chess960;
             if (!st.html_comments)
-                for (auto& m : g.tree.main.moves) m.notes.after.clear();
+                for (auto& m : g.tree.main.moves) {
+                    m.notes.after.clear();
+                    m.notes.after_langs.clear();  // #190
+                }
             if (!st.html_variations) g.tree.variations.clear();
             publish::GamePrintOptions o;
             o.diagrams     = publish::DiagramsAt::None;
@@ -1518,6 +1523,21 @@ void App::drawExportOptions() {
                 keep(ImGui::Checkbox(TR("The assistant's comments, marked"), &st.pdf_assistant));
                 keep(ImGui::Checkbox(TR("The evaluations, beside the moves"), &st.pdf_evals));
                 keep(ImGui::Checkbox(TR("The headers at the top of the page"), &st.pdf_headers));
+                // A comment in several languages (#190): the interface's language, or all of them.
+                if (study::hasLanguages(e.game.tree)) {
+                    ImGui::AlignTextToFramePadding();
+                    ImGui::TextUnformatted(TR("Comments in:"));
+                    ImGui::SameLine();
+                    int all = st.pdf_all_languages ? 1 : 0;
+                    if (choice("pdf_languages", all, {i18n::ownName(i18n::languageCode()), TR("all languages")})) {
+                        st.pdf_all_languages = all == 1;
+                        keepExportSettings();
+                    }
+                    if (ImGui::IsItemHovered())
+                        ImGui::SetTooltip("%s", TR("A comment written in several languages: the interface's (else "
+                                                   "English, else the first), or each one after the other, after its "
+                                                   "code"));
+                }
             } else if (e.subject == ExportSheet::Subject::Crosstable) {
                 ImGui::TextDisabled("%s", TR("Landscape, every player listed."));
             }

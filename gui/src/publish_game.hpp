@@ -35,6 +35,9 @@ struct GamePrintOptions {
     bool assistant      = false;  // the assistant's comments, marked
     bool evals          = false;  // the evaluations beside the moves
     bool headers        = true;   // the game's headers at the top of the page
+    // A comment in several languages (#190): every language one after the other, each after its code; else the
+    // untagged text and the language the document is in (DocumentLook::lang), else English, else the first.
+    bool all_languages = false;
 };
 
 // The plies of the game that get a diagram: the key moments (the review's, else the moves marked !!, ??, ?, !), the

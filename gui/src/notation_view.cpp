@@ -118,20 +118,45 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             ImGui::SetNextItemWidth(std::max(px(80), o.x + room - fx));
             if (it.field_focus) ImGui::SetKeyboardFocusHere();
             if (it.colour) ImGui::PushStyleColor(ImGuiCol_Text, it.colour);
-            // Its cursor put at its end on the frames it is given the keys, when asked (back from a link's card).
-            static int end_frames = 0;
-            if (it.field_focus && it.field_end) end_frames = 2;
+            // Its cursor put at its end on the frames it is given the keys, when asked (back from a link's card); its
+            // text replaced while it keeps them (another language's tab, #190).
+            struct FieldState {
+                int end_frames     = 0;
+                const char* reload = nullptr;
+            };
+            static FieldState state;
+            if (it.field_focus && it.field_end) state.end_frames = 2;
+            state.reload = it.field_reload ? it.field : nullptr;
             ImGui::InputTextWithHint(
-                "##field", it.text.c_str(), it.field, it.field_size, ImGuiInputTextFlags_CallbackAlways,
+                "##field", it.text.c_str(), it.field, it.field_size,
+                ImGuiInputTextFlags_CallbackAlways | ImGuiInputTextFlags_CallbackCharFilter,
                 [](ImGuiInputTextCallbackData* data) {
-                    auto* frames = static_cast<int*>(data->UserData);
-                    if (*frames > 0) {
+                    auto* st = static_cast<FieldState*>(data->UserData);
+                    if (data->EventFlag == ImGuiInputTextFlags_CallbackCharFilter) {
+                        // Alt+L is the next language's tab (#190), never an "l" typed; AltGr (the right Alt) types.
+                        const auto& io = ImGui::GetIO();
+                        return io.KeyAlt && !io.KeyCtrl && !io.KeyShift && ImGui::IsKeyDown(ImGuiKey_LeftAlt) &&
+                                       ImGui::IsKeyDown(ImGuiKey_L)
+                                   ? 1
+                                   : 0;
+                    }
+                    if (st->reload) {
+                        const std::string text = st->reload;
+                        data->DeleteChars(0, data->BufTextLen);
+                        data->InsertChars(0, text.c_str());
+                        st->reload     = nullptr;
+                        st->end_frames = std::max(st->end_frames, 1);
+                    }
+                    if (st->end_frames > 0) {
                         data->CursorPos = data->SelectionStart = data->SelectionEnd = data->BufTextLen;
-                        --*frames;
+                        --st->end_frames;
                     }
                     return 0;
                 },
-                &end_frames);
+                &state);
+            ev.field_active = ImGui::IsItemActive();
+            ev.field_min    = ImGui::GetItemRectMin();
+            ev.field_max    = ImGui::GetItemRectMax();
             if (it.colour) ImGui::PopStyleColor();
             if (ImGui::IsItemDeactivated()) {
                 if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))
@@ -272,7 +297,7 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             if (it.id >= 0 && window_hovered && mouse.x >= x && mouse.x < x + w + gap && mouse.y >= y &&
                 mouse.y < y + lh - px(2)) {
                 ev.hovered = it.id;
-                ImGui::SetMouseCursor(ImGuiMouseCursor_TextInput);
+                ImGui::SetMouseCursor(it.chip ? ImGuiMouseCursor_Hand : ImGuiMouseCursor_TextInput);
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) ev.clicked = it.id;
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) ev.right_clicked = it.id;
                 if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) ev.double_clicked = it.id;
@@ -283,8 +308,13 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
                 ui::drawIcon(dl, *it.icon, ImVec2(x + w / 2, ty + ImGui::GetTextLineHeight() / 2), fs * 0.85f, col);
             } else if (it.chip) {
                 const float ts = fs * TAG_SCALE, th = ImGui::GetTextLineHeight();
-                dl->AddRectFilled(ImVec2(x, ty + px(1)), ImVec2(x + w, ty + th - px(1)),
-                                  ImGui::GetColorU32(ImGuiCol_FrameBg), px(6));
+                const ImVec2 c0(x, ty + px(1)), c1(x + w, ty + th - px(1));
+                if (it.frame) {  // the language shown, the tab written in (#190)
+                    dl->AddRectFilled(c0, c1, (it.frame & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 40), px(6));
+                    dl->AddRect(c0, c1, it.frame, px(6));
+                } else {
+                    dl->AddRectFilled(c0, c1, ImGui::GetColorU32(ImGuiCol_FrameBg), px(6));
+                }
                 dl->AddText(font, ts, ImVec2(x + px(6), ty + (th - ts) / 2), col, it.text.c_str());
             } else {
                 dl->AddText(it.italic ? ui::italicFont() : font, fs, ImVec2(x, ty), col, it.text.c_str());

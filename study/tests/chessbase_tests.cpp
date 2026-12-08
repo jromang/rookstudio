@@ -17,6 +17,7 @@
 #include <study/import.hpp>
 #include <study/import_into.hpp>
 #include <study/pgn_reader.hpp>
+#include <study/pgn_writer.hpp>
 
 #include "test_games.hpp"
 
@@ -444,6 +445,13 @@ std::string sized(const std::string& text) { return le32Of(static_cast<uint32_t>
 // A comment after a move (type 02) in any language.
 std::pair<uint16_t, std::string> comment(const std::string& text) {
     return {0x02, std::string(2, '\0') + std::string{static_cast<char>(chessbase::ANY_LANGUAGE), 0} + sized(text)};
+}
+
+// A text after its move (type 02) or before it (82) in a language: its number (0 English, 1 German, 2 French...).
+std::pair<uint16_t, std::string> textIn(uint16_t type, uint16_t language, const std::string& text) {
+    std::string data(2, '\0');
+    put16(data, language);
+    return {type, data + sized(text)};
 }
 
 // A list of a training question's: texts in languages 0, 1 ..., then arrows.
@@ -1271,6 +1279,45 @@ TEST_CASE("ChessBase 2CBH records: a Chess960 game, its start by its number, its
     });
     CHECK(read == 960);
     CHECK(all.read(519)->tree.main.start_fen == "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w HAha - 0 1");
+}
+
+TEST_CASE("ChessBase 2CBH records: each text keeps its language, a text of any language stays untagged (#190)") {
+    using chessbase::ANY_LANGUAGE;
+    TwoCbhNotes notes;
+    // The game's texts, in French and English; before 1.e4 in German; after it in three languages, in any language and
+    // in one known by its nation only; after 1...e5 twice in German, then before it in French.
+    notes.at(-1, {textIn(0x02, 2, "Notre partie."), textIn(0x02, 0, "A game of our own.")});
+    notes.at(0, {textIn(0x82, 1, "Vor dem ersten Zug."), textIn(0x02, 0, "The centre."), textIn(0x02, 2, "Le centre."),
+                 textIn(0x02, 1, "Das Zentrum."), textIn(0x02, ANY_LANGUAGE, "Plain."),
+                 textIn(0x02, 0x100 + 99, "A nation's.")});
+    notes.at(1, {textIn(0x02, 1, "Symmetrisch."), textIn(0x02, 1, "Wie immer."), textIn(0x82, 2, "Avant e5.")});
+    ChessBaseDatabase db(twoCbhDatabase("chessbase-2cbh-languages", {{1, {1, MOVES, E2E4, E7E5, END}, notes.done()}}));
+    const auto game = db.read(1);
+    REQUIRE(game);
+    const auto& main = game->tree.main;
+    CHECK(main.pre_comment.empty());
+    CHECK(main.pre_langs ==
+          LangTexts{{"fr", "Notre partie."}, {"en", "A game of our own."}, {"de", "Vor dem ersten Zug."}});
+    REQUIRE(main.moves.size() == 2);
+    CHECK(main.moves[0].notes.after == "Plain. A nation's.");
+    CHECK(main.moves[0].notes.after_langs ==
+          LangTexts{{"en", "The centre."}, {"fr", "Le centre. Avant e5."}, {"de", "Das Zentrum."}});
+    // A move whose texts are all in one language keeps it.
+    CHECK(main.moves[1].notes.after.empty());
+    CHECK(main.moves[1].notes.after_langs == LangTexts{{"de", "Symmetrisch. Wie immer."}});
+    // In the PGN, one comment per language, read back as they were.
+    const auto pgn = writePgnGame(game->tree);
+    auto flat      = pgn;
+    std::replace(flat.begin(), flat.end(), '\n', ' ');
+    CHECK_MESSAGE(
+        flat.find("1. e4 {Plain. A nation's.} {[%lang en] The centre.} {[%lang fr] Le centre. Avant e5.} "
+                  "{[%lang de] Das Zentrum.} 1... e5 {[%lang de] Symmetrisch. Wie immer.}") != std::string::npos,
+        flat);
+    const auto again = readPgnGame(pgn);
+    REQUIRE(again.tree);
+    CHECK(again.tree->main.pre_langs == main.pre_langs);
+    CHECK(again.tree->main.moves[0].notes == main.moves[0].notes);
+    CHECK(again.tree->main.moves[1].notes == main.moves[1].notes);
 }
 
 TEST_CASE("ChessBase 2CBH records: annotations of every type, those after each still read") {

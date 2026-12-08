@@ -48,6 +48,9 @@ struct AnnotateWords {
                                                    "sharp",          "mate threat",        "passed pawn",
                                                    "double attack",  "strong piece"};
     std::string very_sharp = "very sharp";
+    // The language these words are in, an ISO 639 code ("fr") (#190): a comment with languages marked gets the
+    // sentences in its text of that language; a plain one, and any when this is empty, in its untagged text.
+    std::string language;
     // A move as the interface writes it, numbered ("9.Bxh7+", "9…Kxh7"); the SAN as it is by default.
     std::function<std::string(const std::string& numbered_san)> san;
 };

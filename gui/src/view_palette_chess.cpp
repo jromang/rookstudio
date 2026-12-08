@@ -280,6 +280,11 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         if (repairShown()) add(TR("Repair the waiting moves"), TR("Board"), [this] { board_.repair_hidden = false; });
         if (board_.ply > 0) {
             const int owner = ownerOf(board_.tree, board_.line, board_.ply - 1);
+            // The move's comment in another language (#190): its editor, the language list open.
+            add(TR("Comment in another language…"), TR("Board"), [this] {
+                boardComment(false);
+                openCommentLangCard();
+            });
             add(TR("Insert two moves before this one"), TR("Board"), [this, owner] {
                 const int ply = board_.ply;
                 showBoardLine(board_.line, ply - 1);

@@ -373,6 +373,7 @@ void App::commentBoardMove() {
     else if (!oracle_ || oracle_->engine() != engine->name)
         oracle_ = std::make_shared<EngineOracle>(*engine);
     CommentJob job;
+    job.lang = lang() == commentary::Lang::Fr ? "fr" : "en";  // marked with it (#190)
     job.targets.push_back({b.line, b.ply, boardAt(b.game, b.chess960, b.ply).getFen()});
     job.total = 1;
     job.game  = board_game_serial_;
@@ -442,6 +443,7 @@ void App::commentKeyMoments() {
     const auto picked = commentary::heldTemplateComments(review->line, review->report, review->analyses, {},
                                                          reviewTables(), nullptr, lang(), letters());
     CommentJob job;
+    job.lang        = lang() == commentary::Lang::Fr ? "fr" : "en";  // marked with it (#190)
     job.key_moments = true;
     job.game        = board_game_serial_;
     std::vector<std::pair<std::size_t, std::string>> wanted;
@@ -494,7 +496,7 @@ void App::pollBoardComments() {
     // All of them in one change, on the moves that still lead where they did and have no comment of the assistant's
     // yet; a comment of another's stays as it is, the assistant's after it (#60).
     auto before      = boardSnapshot();
-    const auto put   = placeAssistantComments(b.tree, b.chess960, job.targets, texts);
+    const auto put   = placeAssistantComments(b.tree, b.chess960, job.targets, texts, job.lang);
     const auto added = static_cast<int>(put.size());
     for (const auto& text : put) assistant_basis_[text] = job.basis;
     if (added == 0) {

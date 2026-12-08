@@ -32,6 +32,7 @@ struct ExportSettings {
     int columns        = 2;
     int diagrams       = 0;  // publish::DiagramsAt
     bool pdf_assistant = false, pdf_evals = false, pdf_headers = true;
+    bool pdf_all_languages = false;  // a comment in several languages: all of them, else the interface's (#190)
     // PGN, from the Databases page.
     bool write_names = false;
     unsigned pgn_drop = 0;  // what a PGN leaves out (a bit each, by CleanPart: #184)
@@ -41,8 +42,8 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(ExportSettings, format, html_com
                                                 html_assistant, html_evals, html_clocks, svg, dense, coordinates,
                                                 diagram_marks, last_move, side_dot, black_below, grey, gif_size,
                                                 gif_delay, gif_last, gif_banner, gif_last_move, gif_arrows, paper,
-                                                columns, diagrams, pdf_assistant, pdf_evals, pdf_headers, write_names,
-                                                pgn_drop, folder)
+                                                columns, diagrams, pdf_assistant, pdf_evals, pdf_headers,
+                                                pdf_all_languages, write_names, pgn_drop, folder)
 
 // export.json of a profile: the defaults when it has none, or one that cannot be read.
 [[nodiscard]] ExportSettings loadExportSettings(const std::filesystem::path& profile);

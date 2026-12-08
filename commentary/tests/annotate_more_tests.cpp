@@ -188,3 +188,40 @@ TEST_CASE("annotate more: a new threat, the mate threat highlighted, praise at t
     CHECK(t3.main.moves[4].notes.after.empty());
     CHECK(t3.main.pre_comment.empty());
 }
+
+TEST_CASE("annotate more: a plain comment stays plain, a comment with languages gets the words' language (#190)") {
+    const auto g = game({"e2e4", "e7e5", "f1c4", "b8c6", "d1h5", "g8f6"});
+    Analyses a(g.positions().size());
+    for (std::size_t i = 0; i < a.size(); ++i) a[i] = analysis({}, 30);
+    GameReport report;
+    report.complete       = true;
+    report.white.accuracy = 96.4;
+    report.black.accuracy = 95.0;
+    report.black.mistakes = 1;
+    for (std::size_t ply = 1; ply <= 6; ++ply) report.moves.push_back(played(ply, 50, 50, true));
+    AnnotateOptions o;
+    o.words.language = "fr";
+    // A plain game, a plain comment on 3.Qh5: the words join them, untagged, as before.
+    auto plain = tree("{Ours.} 1. e4 e5 2. Bc4 Nc6 3. Qh5 {Early.} Nf6 *");
+    annotate(plain, g, report, a, o);
+    CHECK(plain.main.moves[4].notes.after == "Early. threatening 4.Qxf7# [mate threat]");
+    CHECK(plain.main.moves[4].notes.after_langs.empty());
+    CHECK(plain.main.pre_comment == "White: 96 % accuracy, without a mistake. Ours.");
+    CHECK(plain.main.pre_langs.empty());
+    // Comments with languages marked: the words in their language, the other languages as they were.
+    auto marked = tree(
+        "{[%lang en] Ours.} {[%lang fr] A nous.} 1. e4 e5 2. Bc4 Nc6 3. Qh5 {[%lang en] Early.} "
+        "{[%lang fr] Tot.} Nf6 *");
+    annotate(marked, g, report, a, o);
+    const auto& qh5 = marked.main.moves[4].notes;
+    CHECK(qh5.after.empty());
+    CHECK(qh5.after_langs == LangTexts{{"en", "Early."}, {"fr", "Tot. threatening 4.Qxf7# [mate threat]"}});
+    CHECK(marked.main.pre_comment.empty());
+    CHECK(marked.main.pre_langs ==
+          LangTexts{{"en", "Ours."}, {"fr", "White: 96 % accuracy, without a mistake. A nous."}});
+    // Again: said once.
+    const auto once = marked;
+    annotate(marked, g, report, a, o);
+    CHECK(marked.main.moves[4].notes == once.main.moves[4].notes);
+    CHECK(marked.main.pre_langs == once.main.pre_langs);
+}

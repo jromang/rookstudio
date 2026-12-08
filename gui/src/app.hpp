@@ -3455,6 +3455,9 @@ class App {
     // the recent ones), found again by its headers when its database no longer has it under its number.
     void openCommentLink(const CommentLink& link);
     void drawCommentLinkCard();  // Ctrl+L in a comment: a game or a web page to insert
+    // A comment's language list (#190): "+ a language", Alt+L on the last tab, Ctrl+K; under the field when known.
+    void openCommentLangCard();
+    void drawCommentLangCard(std::optional<ImVec2> at);
     void boardFindHits();
     void drawMoveField();  // the move being typed, played by Enter (the Chess space)
     // A score sheet typed (#166, mockup M24, board 1; view_board_sheet.cpp). A move that cannot be played waits as
@@ -3715,6 +3718,7 @@ class App {
         std::shared_ptr<std::atomic<bool>> cancel = std::make_shared<std::atomic<bool>>(false);
         std::future<std::vector<std::string>> texts;  // one per target, empty when none
         std::vector<std::string> basis;               // what they rest on (commentBasis())
+        std::string lang;                             // the language they are written in, marked so (#190)
     };
     std::optional<CommentJob> comment_job_;
     // Every move explained (#94, mockup M13, board 7, point 15): the board's game's explanations, kept with its review

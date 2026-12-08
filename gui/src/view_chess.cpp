@@ -9,6 +9,7 @@
 #include <fmt/include/fmt/format.h>
 #include <imgui.h>
 
+#include <study/comment_langs.hpp>
 #include <study/game_tree.hpp>
 #include <study/linked.hpp>
 
@@ -103,8 +104,9 @@ void App::drawChessHome() {
         std::size_t comments = 0;
         const auto count     = [&](const std::vector<ReplayMove>& moves) {
             for (const auto& m : moves)
-                comments += (m.notes.before.empty() ? 0 : 1) + (m.notes.after.empty() ? 0 : 1) +
-                            (m.notes.assistant.empty() ? 0 : 1);
+                comments += (study::hasText(m.notes.before, m.notes.before_langs) ? 1 : 0) +  // #190
+                            (study::hasText(m.notes.after, m.notes.after_langs) ? 1 : 0) +
+                            (study::hasText(m.notes.assistant, m.notes.assistant_langs) ? 1 : 0);
         };
         count(b.tree.main.moves);
         for (const auto& v : b.tree.variations) count(v.moves);

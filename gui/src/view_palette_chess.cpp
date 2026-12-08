@@ -15,6 +15,7 @@
 #include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_service.hpp"
+#include "board_text.hpp"
 #include "i18n.hpp"
 #include "lichess_arenas_page.hpp"
 #include "lichess_bot_page.hpp"
@@ -208,6 +209,26 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         db_list_ = false;
         startFindDatabases({});
     });
+    // An event's games prepared, then typed one after the other (#166, M24, board 2).
+    add(TR("Prepare an event's games…"), where(Page::Databases), [this, go = page(Page::Databases)] {
+        go();
+        openEventSheet();
+    });
+    loadEvents();
+    for (std::size_t e = 0; e < events_.size(); ++e) {
+        const bool present = std::any_of(shelf().entries().begin(), shelf().entries().end(),
+                                         [&](const auto& entry) { return entry.folder == events_[e].folder; });
+        if (!present) continue;
+        add(trf("Type the next game of {}", events_[e].spec.event), events_[e].database, [this, e] {
+            if (!typeNextEventGame(e, true)) boardToast(trf("Every game of “{}” has its moves", events_[e].spec.event));
+        });
+        if (events_[e].swiss)
+            add(trf("Add a round to {}…", events_[e].spec.event), events_[e].database,
+                [this, e, go = page(Page::Databases)] {
+                    go();
+                    openEventSheet(e);
+                });
+    }
     // The game list's chosen games (#156, M18, board 1), while a list is shown.
     if (page_ == Page::Databases && db_list_) {
         add(db_show_deleted_ ? TR("Hide the deleted games") : TR("Show the deleted games"), TR("Databases"),
@@ -255,6 +276,24 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             board_.clean_open = true;
             board_.game_tab   = 0;
         });
+        // A score sheet typed (#166, M24, board 1).
+        if (repairShown()) add(TR("Repair the waiting moves"), TR("Board"), [this] { board_.repair_hidden = false; });
+        if (board_.ply > 0) {
+            const int owner = ownerOf(board_.tree, board_.line, board_.ply - 1);
+            add(TR("Insert two moves before this one"), TR("Board"), [this, owner] {
+                const int ply = board_.ply;
+                showBoardLine(board_.line, ply - 1);
+                openMoveFieldFor(BoardPage::MoveFor::Insert, owner, ply - 1);
+            });
+            add(TR("Remove this move and its reply"), TR("Board"), [this, owner] { removePair(owner, board_.ply); });
+            add(TR("Retype this move…"), TR("Board"), [this, owner] {
+                const auto shown = lineOf(board_.tree, owner);
+                const int ply    = board_.ply;
+                if (ply >= 1 && ply <= static_cast<int>(shown.moves.size()))
+                    openMoveFieldFor(BoardPage::MoveFor::Retype, owner, ply - 1,
+                                     localSan(shown.moves[static_cast<std::size_t>(ply - 1)].san) + " ");
+            });
+        }
         add(TR("Into the variation · ↓"), TR("Board"), [this] {
             if (const auto into = enterVariation(board_.tree, board_.line, board_.ply))
                 showBoardLine(into->first, into->second);

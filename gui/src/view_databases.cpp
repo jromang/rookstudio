@@ -1250,6 +1250,7 @@ void App::drawGameList() {
         drawNameTab(index);
         return;
     }
+    if (drawEventSheet(index)) return;  // an event's games prepared (#166)
     if (drawHeadersSheet(index)) return;
     if (drawCleanSheet(index)) return;  // #184
 

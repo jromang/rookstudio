@@ -10,6 +10,7 @@
 #include <engine/uci_engine.hpp>
 #include <study/comment_links.hpp>
 #include <study/pgn_reader.hpp>
+#include <study/score_sheet.hpp>
 
 #include "analysis.hpp"
 #include "board_page.hpp"
@@ -547,4 +548,47 @@ TEST_CASE("board: a quoted game's command and a web address read from PGN and wr
     const auto written = gamePgn(*read.tree, false);
     CHECK(written.find("[%rs game \"Lindqvist – Rossi, Gand 2019\"") != std::string::npos);
     CHECK(written.find("<https://rookstudio.eu/guide/>") != std::string::npos);
+}
+
+TEST_CASE("board: a score sheet's moves waiting undone and redone with the game, the time spent typed on the clocks") {
+    BoardPage b;
+    b.tree.main.start_fen = std::string(chess::constants::STARTPOS);
+    (void)study::appendToLine(
+        b.tree, -1, false,
+        study::readSheetMoves("1.e4 e5 2.Nf3 Nc6 3.O-O Nf6 4.Bc4", study::ClockReading::HoursMinutes));
+    REQUIRE(b.tree.main.moves.size() == 4);
+    REQUIRE(b.tree.main.pending.size() == 3);
+    // A repair is a change of the game: Ctrl+Z brings the moves waiting back, Ctrl+Y the repair.
+    auto before      = boardSnapshot(b);
+    const auto board = study::lineEnd(b.tree, -1, false);
+    const auto found = study::findRepairs(board, b.tree.main.pending);
+    REQUIRE_FALSE(found.candidates.empty());
+    CHECK(found.candidates.front().kind == study::RepairKind::Swap);
+    CHECK(study::applyRepair(b.tree, -1, false, found.candidates.front()) == 3);
+    boardChanged(b, std::move(before));
+    CHECK(b.tree.main.pending.empty());
+    REQUIRE(boardUndo(b, false));
+    CHECK(b.tree.main.pending.size() == 3);
+    CHECK(b.tree.main.moves.size() == 4);
+    REQUIRE(boardUndo(b, true));
+    CHECK(b.tree.main.pending.empty());
+    CHECK(b.tree.main.moves.size() == 7);
+
+    // The time a move took, typed as [%emt], runs the clocks from the TimeControl as an engine's time does.
+    ReplayGame game;
+    game.start_fen = std::string(chess::constants::STARTPOS);
+    game.headers   = {{"TimeControl", "300+2"}};
+    chess::Board at;
+    for (const char* uci : {"e2e4", "e7e5"}) {
+        ReplayMove m;
+        m.move         = chess::uci::uciToMove(at, uci);
+        m.mover        = at.sideToMove();
+        m.notes.emt_ms = 10000;
+        at.makeMove(m.move);
+        game.moves.push_back(m);
+    }
+    const auto clocks = moveClocks(game);
+    REQUIRE(clocks.size() == 2);
+    CHECK(clocks[0] == 292000);
+    CHECK(clocks[1] == 292000);
 }

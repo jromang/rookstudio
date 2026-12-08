@@ -64,6 +64,16 @@ struct MoveNotes {
     bool operator==(const MoveNotes&) const = default;
 };
 
+// A move of a score sheet that could not be played where it was typed (#166, mockup M24, board 1): kept as written,
+// after the last move its line plays, with the moves typed after it, until it is repaired. Its clock times as typed.
+// Written in the PGN as one command after the line's last move ([%rs pending "14.Nd3 Nfg4 15.h3"], score_sheet.hpp).
+struct PendingMove {
+    std::string san;                  // as written, in English letters
+    std::optional<int64_t> clock_ms;  // the time left after it ([%clk])
+    std::optional<int64_t> emt_ms;    // the time it took ([%emt])
+    bool operator==(const PendingMove&) const = default;
+};
+
 // A game read back from a PGN written in the fastchess comment style, or in any other.
 struct ReplayMove {
     std::string san;
@@ -99,6 +109,7 @@ struct ReplayGame {
     std::string final_comment;  // how a tournament's game ended, from its last move's comment
     std::string pre_comment;    // a comment before the first move
     uint8_t fields = 0;         // the PgnField of any of its moves: those the tournament wrote
+    std::vector<PendingMove> pending;  // the moves of a score sheet waiting after its last move (#166)
 
     [[nodiscard]] std::string header(const std::string& key) const;
 };
@@ -108,6 +119,7 @@ struct Variation {
     int parent = -1;  // the line it branches from: -1 the game, else a variation
     int from   = 0;   // the position of that line it starts from: its first move instead of that line's move from+1
     std::vector<ReplayMove> moves;
+    std::vector<PendingMove> pending;  // the moves of a score sheet waiting after its last move (#166)
 };
 
 // A game and its variations.

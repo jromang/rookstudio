@@ -8,6 +8,7 @@
 #include <tour/chess_text.hpp>
 
 #include "pgn_lexer.hpp"
+#include "score_sheet.hpp"
 
 namespace fcg::study {
 
@@ -172,6 +173,35 @@ void dropEmptyVariations(GameTree& tree) {
         kept.push_back(std::move(var));
     }
     tree.variations = std::move(kept);
+}
+
+// The moves of a score sheet waiting after a line's end (#166), written as a command after its last move (or before
+// the game's first, when it has none): taken out of its notes into the line.
+void takePendingMoves(GameTree& tree) {
+    const auto take = [](std::vector<ReplayMove>& moves, std::vector<PendingMove>& pending) {
+        if (moves.empty()) return;
+        auto& commands = moves.back().notes.commands;
+        for (auto it = commands.begin(); it != commands.end(); ++it) {
+            if (auto read = readPendingCommand(*it)) {
+                pending = std::move(*read);
+                commands.erase(it);
+                return;
+            }
+        }
+    };
+    take(tree.main.moves, tree.main.pending);
+    for (auto& v : tree.variations) take(v.moves, v.pending);
+    if (!tree.main.moves.empty()) return;
+    auto& text = tree.main.pre_comment;
+    if (const auto at = text.find("[%rs pending \""); at != std::string::npos) {
+        const auto end = text.find("\"]", at);
+        if (end == std::string::npos) return;
+        if (auto read = readPendingCommand(std::string_view(text).substr(at, end + 2 - at))) {
+            tree.main.pending = std::move(*read);
+            text.erase(at, end + 2 - at);
+            text = tidy(text);
+        }
+    }
 }
 
 }  // namespace
@@ -433,6 +463,7 @@ PgnRead readPgnGame(std::string_view text) {
         }
     }
     dropEmptyVariations(tree);
+    takePendingMoves(tree);
     read.tree = std::move(tree);
     return read;
 }

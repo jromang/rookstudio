@@ -36,6 +36,7 @@ struct NotationItem {
     std::string mark;  // after a move: ?!, ?, ??
     ImU32 mark_colour = 0;
     bool current      = false;  // framed
+    ImU32 frame       = 0;      // a move framed in this colour, on a tint of it (the first move waiting of a sheet)
     bool bold         = false;
     bool italic       = false;     // a text in italics (the assistant's comments)
     bool chip         = false;     // a text in a pill of its own ("end of book")

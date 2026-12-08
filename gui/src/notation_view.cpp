@@ -212,6 +212,9 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
                 dl->AddRectFilled(p0, p1, ui::SELECT, px(4));
                 dl->AddRect(p0, p1, ui::ACCENT, px(4));
                 ev.current_min = p0, ev.current_max = p1;
+            } else if (it.frame) {
+                dl->AddRectFilled(p0, p1, (it.frame & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 40), px(4));
+                dl->AddRect(p0, p1, it.frame, px(4));
             } else if (hovered) {
                 dl->AddRectFilled(p0, p1, ui::SELECT, px(4));
             }

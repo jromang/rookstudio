@@ -235,13 +235,15 @@ std::vector<std::optional<int64_t>> moveClocks(const ReplayGame& game) {
         const auto& m  = game.moves[i];
         const int side = m.mover == chess::Color::WHITE ? 0 : 1;
         auto& clock    = left[static_cast<std::size_t>(side)];
+        // The time a move took: its engine's, else the [%emt] read or typed after it (#166).
+        const int64_t spent = m.time_ms >= 0 ? m.time_ms : m.notes.emt_ms.value_or(-1);
         if (m.clock_ms) {
             clock = static_cast<double>(*m.clock_ms);
         } else if (clock && !m.book) {
-            if (m.time_ms < 0) {
+            if (spent < 0) {
                 clock.reset();  // a move without its time: the clock is lost from here
             } else {
-                clock = std::max(0.0, *clock - static_cast<double>(m.time_ms)) + increment * 1000.0;
+                clock = std::max(0.0, *clock - static_cast<double>(spent)) + increment * 1000.0;
             }
         }
         if (clock) out[i] = static_cast<int64_t>(std::lround(*clock));

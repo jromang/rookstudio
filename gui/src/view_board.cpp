@@ -960,7 +960,7 @@ void App::drawOverlayBar() {
     const bool locked  = overlaysLocked();
     const bool verdict = !locked && !engine_game_ && !sessionGuideTopic();
     unsigned on        = view().overlays;
-    const bool keys    = keyboard::plain() && !locked;
+    const bool keys    = keyboard::plain() && !locked && !repairTakesKeys();  // 1 to 4: the repair panel's (#166)
     for (int i = 0; i < overlays::LAYERS; ++i) {
         const unsigned bit = 1u << i;
         if (i > 0) ImGui::SameLine(0, px(4));
@@ -1321,7 +1321,8 @@ void App::drawBoardPage() {
                 b.preview.reset();
             else if (b.selected)
                 b.selected.reset();
-            else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit && !b.clean_open)
+            else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit &&
+                     !b.clean_open && !repairShown())
                 backToMosaic();  // a game followed from a mosaic: back to it (#86)
         }
         if (ImGui::IsKeyPressed(ImGuiKey_N, false) && !ImGui::GetIO().KeyCtrl &&
@@ -1716,6 +1717,7 @@ void App::pasteOnBoard() {
         return;
     }
     readOnBoard(text, TR("From the clipboard"));
+    keepPastedRest(text);  // a score sheet that stops at a move: the rest waits (#166)
 }
 
 void App::openGivenFile(const std::string& path) {
@@ -2307,12 +2309,14 @@ void App::drawBoardColumn(float size) {
         for (const auto& m : movesFrom(pick, *b.selected)) decor.targets.push_back(shownTarget(m));
     } else if (b.move_typed && chessBoard()) {
         // A move being typed (#66): where the moves offered go, and the one Enter plays, in the accent's blue.
-        const auto typed = typedMoves(pick, b.move_typed->data(), i18n::language());
+        const auto typed = typedMoves(pick, typedMoveText(), i18n::language());  // its times aside (#166)
         for (const auto& m : typed) decor.targets.push_back(shownTarget(m.move));
         if (b.move_choice >= 0 && b.move_choice < static_cast<int>(typed.size()) &&
             b.move_choice_of == b.move_typed->data())
             decor.arrows.push_back({typed[static_cast<std::size_t>(b.move_choice)].move, IM_COL32(47, 111, 222, 190)});
     }
+    // The move the repair panel chose for a score sheet's first move waiting (#166), in the accent's blue.
+    if (const auto repair = repairArrow(board)) decor.arrows.push_back({*repair, IM_COL32(47, 111, 222, 190)});
     // A game on Lichess (#84): a move made in advance, dashed; by correspondence, the move waiting for Enter.
     if (onlineShown() && b.line < 0 && b.ply == static_cast<int>(b.game.moves.size())) {
         if (online_game_->premove) decor.arrows.push_back({*online_game_->premove, IM_COL32(47, 111, 222, 160), true});
@@ -3095,7 +3099,7 @@ void App::drawBoardMoves(float height) {
         drawBoardTable();
     } else if (b.clean_open && chessBoard() && b.game_tab == 0) {
         drawBoardClean();  // in place of the moves (#184)
-    } else if (total == 0 && main.moves.empty()) {
+    } else if (total == 0 && main.moves.empty() && main.pending.empty()) {
         ImGui::TextDisabled("%s", TR("Play a move on the board, or open a game."));
     } else {
         // The game and its variations as flowing text; each move a click away.
@@ -3221,6 +3225,7 @@ void App::drawBoardMoves(float height) {
                             : TR("end of its openings · then the engine");
         }
         const auto tags = engineTags();  // what shows beside a tournament engine's moves (#87)
+        const bool clocks = proto && notationClocks();  // the clock's times after the moves, typed or read (#166)
 
         // In the Chess space, letters rather than figurines are the language's (#66).
         const bool letters = chessBoard() && !appearance::current().figurines;
@@ -3317,6 +3322,16 @@ void App::drawBoardMoves(float height) {
                             items.push_back(std::move(t));
                         }
                     }
+                    // The clock's time after the move, small and grey, where no engine's tag says it (#166).
+                    if (clocks && (line >= 0 || engineTag(m, tags).empty())) {
+                        if (auto time = clockTag(m); !time.empty()) {
+                            NotationItem t;
+                            t.kind = NotationItem::Kind::Tag;
+                            t.text = std::move(time);
+                            t.id   = id_of(line, ply + 1);
+                            items.push_back(std::move(t));
+                        }
+                    }
                     const float indent = px(10) * static_cast<float>(depth);
                     if (editing && !b.comment_edit->before && !b.comment_edit->assistant) {
                         field(indent);
@@ -3365,6 +3380,8 @@ void App::drawBoardMoves(float height) {
                 }
                 at.makeMove<true>(m.move);
             }
+            // A score sheet's moves waiting after the line's last move, in orange (#166).
+            if (proto) pendingItems(line, at, px(10) * static_cast<float>(depth), items, depth);
         };
         if (proto && !main.pre_comment.empty()) words(main.pre_comment, 0, -1, 0, true, false);
         emit(-1, 0, boardAt(main, b.chess960, 0), 0);
@@ -3394,6 +3411,7 @@ void App::drawBoardMoves(float height) {
             if (ev.current_min->y < top || ev.current_max->y > bottom)
                 ImGui::SetScrollY(ImGui::GetScrollY() + ev.current_min->y - top - ImGui::GetWindowHeight() * 0.35f);
         }
+        if (proto) drawPendingNote();  // a score sheet's moves waiting, said under the notation (#166)
         // Ctrl+L in a comment (#185): the card that inserts a link; the field, left for it, stays open.
         if (b.comment_edit && !b.comment_edit->assistant && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_L)) {
             b.link_card = true;
@@ -3433,6 +3451,17 @@ void App::drawBoardMoves(float height) {
         } else if (const auto* c = comment(ev.double_clicked)) {
             showBoardLine(c->line, c->ply);
             boardComment(c->before, c->assistant);
+        } else if (ev.clicked >= PENDING_IDS) {
+            b.repair_hidden = false;  // a move waiting: its repair panel (#166)
+        } else if (sheetBoard() && ev.double_clicked > 0 && ev.double_clicked < kCommentIds) {
+            // A move retyped in place: its time, or another move, the rest replayed (#166).
+            const int line = ev.double_clicked / 100000 - 1, ply = ev.double_clicked % 100000;
+            showBoardLine(line, ply);
+            const int owner  = ownerOf(b.tree, line, ply - 1);
+            const auto shown = lineOf(b.tree, owner);
+            if (ply >= 1 && ply <= static_cast<int>(shown.moves.size()))
+                openMoveFieldFor(BoardPage::MoveFor::Retype, owner, ply - 1,
+                                 localSan(shown.moves[static_cast<std::size_t>(ply - 1)].san) + " ");
         } else if (const auto* at = comment(ev.clicked)) {
             showBoardLine(at->line, at->ply);
             b.preview.reset();
@@ -3486,6 +3515,7 @@ void App::drawBoardMoves(float height) {
                                         : MoveReview{};
                 if (judged.judgement != Judgement::None) tip += (tip.empty() ? "" : "\n") + judgementTip(i, judged);
                 if (!symbols.empty()) tip += (tip.empty() ? "" : "\n") + symbols;
+                if (clocks && (m.clock_ms || m.notes.emt_ms)) tip += (tip.empty() ? "" : "\n") + clockTip(m);  // #166
                 if (!tip.empty()) ImGui::SetTooltip("%s", tip.c_str());
             }
         }
@@ -3522,6 +3552,7 @@ void App::drawBoardMoves(float height) {
         if (ImGui::BeginPopup("##move_menu")) {
             ImGui::TextDisabled("%s", boardMoveLabel(move_menu_ply_).c_str());
             to_repertoire_item(-1, move_menu_ply_);
+            pairMenuItems(-1, move_menu_ply_);  // a score sheet's pair inserted or taken out (#166)
             ImGui::EndPopup();
         }
         if (ImGui::BeginPopup("##engine_move_menu")) {
@@ -3579,6 +3610,7 @@ void App::drawBoardMoves(float height) {
                 ImGui::SetClipboardText(pvToSan(boardAt(line, b.chess960, var.from), own, own.size()).c_str());
             }
             to_repertoire_item(b.menu_line, move_menu_ply_);
+            pairMenuItems(b.menu_line, move_menu_ply_);  // #166
             ImGui::EndPopup();
         }
     }

@@ -13,6 +13,7 @@
 
 #include "pgn_lexer.hpp"
 #include "pgn_reader.hpp"
+#include "score_sheet.hpp"
 
 namespace fcg::study {
 
@@ -353,6 +354,9 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
             else
                 at.makeMove<true>(m.move);
         }
+        // The moves of a score sheet waiting after the line's end (#166): one command, read back as they were.
+        const auto& pending = which < 0 ? game.pending : tree.variations[static_cast<std::size_t>(which)].pending;
+        if (!pending.empty()) lines.comment(pendingCommand(pending, at));
     };
     write(-1, 0, board);
     lines.put(result);

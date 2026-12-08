@@ -1,6 +1,8 @@
 #include <algorithm>
+#include <cstdlib>
 #include <string>
 
+#include <fmt/include/fmt/format.h>
 #include <chess.hpp>
 #include <tour/pgn_file.hpp>
 
@@ -24,6 +26,30 @@ chess::Move chessMove(const chess::Board& board, const CodedMove& wanted) {
             return m;
     }
     return chess::Move(chess::Move::NO_MOVE);
+}
+
+// The clock and the evaluation a game kept for a ply, as the comment they were read from: "{[%clk 1:12:00] [%eval
+// 0.35]} ", empty when it kept neither. A game kept without its text (nothing else in its comments) writes them back
+// so.
+std::string plyNotes(const ImportedGame& game, uint32_t ply) {
+    std::string out;
+    if (ply < game.clocks.size() && game.clocks[ply] >= 0) {
+        const int64_t ms = game.clocks[ply], s = ms / 1000;
+        out += fmt::format("[%clk {}:{:02}:{:02}", s / 3600, (s / 60) % 60, s % 60);
+        if (ms % 1000 != 0) out += fmt::format(".{:03}", ms % 1000);
+        out += "]";
+    }
+    if (ply < game.evals.size() && game.evals[ply] != ImportedGame::NO_EVAL) {
+        const int v = game.evals[ply];
+        if (!out.empty()) out += ' ';
+        if (v > 29000)
+            out += fmt::format("[%eval #{}]", 30000 - v);
+        else if (v < -29000)
+            out += fmt::format("[%eval #-{}]", 30000 + v);
+        else
+            out += fmt::format("[%eval {}{}.{:02}]", v < 0 ? "-" : "", std::abs(v) / 100, std::abs(v) % 100);
+    }
+    return out.empty() ? out : "{" + out + "} ";
 }
 
 }  // namespace
@@ -62,6 +88,7 @@ std::string importedPgn(const ImportedGame& game) {
             else if (ply == 0)
                 moves += std::to_string(board.fullMoveNumber()) + "... ";
             moves += chess::uci::moveToSan(board, move) + " ";
+            moves += plyNotes(game, ply);
             board.makeMove(move);
             scan.play(coded);
         }

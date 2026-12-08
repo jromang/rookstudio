@@ -280,6 +280,28 @@ void App::undoListChange() {
     db_undo_.reset();
     auto& s = shelf();
     bool ok = true;
+    // An event's games made empty (#166): taken back only while none has moves.
+    if (undo.while_empty) {
+        for (std::size_t i = 0; i < s.entries().size(); ++i) {
+            if (s.entries()[i].folder != undo.target) continue;
+            const auto db = s.open(i);
+            if (!db) continue;
+            const auto snap = db->snapshot();
+            uint64_t typed  = 0;
+            for (const auto& [a, b] : undo.added)
+                for (auto id = a; id < b && id < snap->games(); ++id)
+                    if (!snap->deleted(id) && snap->row(id).plies > 0) ++typed;
+            if (typed > 0) {
+                sayListChange(
+                    trn("Not undone: {} of these games has moves now. Delete them from the list if they "
+                        "must go.",
+                        "Not undone: {} of these games have moves now. Delete them from the list if they "
+                        "must go.",
+                        typed, ui::exactCount(typed)));
+                return;
+            }
+        }
+    }
     for (std::size_t i = 0; i < s.entries().size(); ++i) {
         const auto& folder = s.entries()[i].folder;
         if (!undo.states.empty() && folder == undo.folder) {

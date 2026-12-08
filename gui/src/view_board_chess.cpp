@@ -19,6 +19,7 @@
 #include <study/game_marks.hpp>
 #include <study/nags.hpp>
 #include <study/query.hpp>
+#include <study/score_sheet.hpp>
 
 #include "app.hpp"
 #include "board_nav.hpp"
@@ -329,10 +330,15 @@ void App::boardEditKeys() {
     if (engineGameKeys()) return;
     // A game on Lichess (#84): Enter sends the move waiting, Escape takes it back; the moves typed.
     if (onlineGameKeys()) return;
+    // The repair panel of a score sheet's moves waiting (#166) has Enter, 1 to 4 and Escape while it shows; an
+    // event's game, Ctrl+Enter and Ctrl+← Ctrl+→.
+    const bool repairing = repairTakesKeys();
+    if (repairing) repairKeys();
+    eventKeys();
     // Enter writes a comment, unless a move of the tree is chosen (Up, Down): it plays it then.
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
     if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !linkCardTakesKeys() &&
-        !toRepertoireKeys() && keyboard::enterPressed())
+        !toRepertoireKeys() && !repairing && keyboard::enterPressed())
         boardComment(io.KeyShift);
     // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
@@ -744,12 +750,18 @@ void App::boardMoveKeys() {
     auto& b        = board_;
     const auto& io = ImGui::GetIO();
     if (io.WantTextInput) return;
+    // On the study Board, a digit opens it too (#166): a time for the move shown ("1:12"), a result ("1-0"); not the
+    // digits the overlays' bar or the repair panel takes.
+    const bool sheet = sheetBoard() && !b.overlay_bar;
+    const bool panel = repairTakesKeys();
     for (const ImWchar c : io.InputQueueCharacters) {
-        if (!b.move_typed && !io.KeyCtrl && !io.KeyAlt && beginsMove(c, i18n::language())) {
+        const bool digit = sheet && c >= '0' && c <= '9' && !(panel && c >= '1' && c <= '4');
+        if (!b.move_typed && !io.KeyCtrl && !io.KeyAlt && (beginsMove(c, i18n::language()) || digit)) {
             // Its letter as UTF-8: the Russian letters are two bytes (#66).
             b.move_typed.emplace();
             ImTextCharToUtf8(b.move_typed->data(), c);
             b.move_focus = true;
+            b.move_for   = BoardPage::MoveFor::Play;
             b.move_error.clear();
         }
     }
@@ -759,29 +771,49 @@ void App::drawMoveField() {
     auto& b = board_;
     if (!b.move_typed) return;
     const auto language = i18n::language();
+    // The study Board's own game: a score sheet typed (#166), its times, its moves kept waiting (Tab), its repairs.
+    const bool sheet = sheetBoard();
+    if (!sheet) b.move_for = BoardPage::MoveFor::Play;
     // During the opponent's turn of a live game on Lichess, the user's moves, made in advance (#84).
     const auto board = boardForPicking(boardAt(b.game, b.chess960, b.ply));
     // Focused, the field would select its text, which the next letter would replace: the cursor after it instead. The
-    // arrows choose among the moves offered.
+    // arrows choose among the moves offered. On the study Board, Tab keeps a move waiting, and 1 to 4 in the empty
+    // field choose among the repair panel's moves.
     struct Keys {
         bool at_end = false;
         int step    = 0;
+        bool tab    = false;
+        bool choose = false;
+        int digit   = 0;
     };
     static Keys keys;
-    keys.step = 0;
+    keys.step   = 0;
+    keys.tab    = false;
+    keys.digit  = 0;
+    keys.choose = sheet && b.move_for == BoardPage::MoveFor::Play && b.move_typed->data()[0] == 0 && repairShown();
     if (b.move_focus) {
         ImGui::SetKeyboardFocusHere();
         b.move_focus = false;
         keys.at_end  = true;
     }
-    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 8);
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * (sheet ? 11 : 8));
+    const ImGuiInputTextFlags sheet_flags =
+        sheet ? ImGuiInputTextFlags_CallbackCompletion | ImGuiInputTextFlags_CallbackCharFilter : 0;
     const bool enter = ImGui::InputTextWithHint(
         "##move_typed", TR("A move"), b.move_typed->data(), b.move_typed->size(),
-        ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CallbackAlways | ImGuiInputTextFlags_CallbackHistory,
+        ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CallbackAlways |
+            ImGuiInputTextFlags_CallbackHistory | sheet_flags,
         [](ImGuiInputTextCallbackData* data) {
             auto* k = static_cast<Keys*>(data->UserData);
             if (data->EventFlag == ImGuiInputTextFlags_CallbackHistory) {
                 k->step += data->EventKey == ImGuiKey_UpArrow ? -1 : 1;
+            } else if (data->EventFlag == ImGuiInputTextFlags_CallbackCompletion) {
+                k->tab = true;
+            } else if (data->EventFlag == ImGuiInputTextFlags_CallbackCharFilter) {
+                if (k->choose && data->EventChar >= '1' && data->EventChar <= '4') {
+                    k->digit = static_cast<int>(data->EventChar - '0');
+                    return 1;
+                }
             } else if (k->at_end) {
                 data->CursorPos = data->SelectionStart = data->SelectionEnd = data->BufTextLen;
                 k->at_end                                                   = false;
@@ -789,29 +821,42 @@ void App::drawMoveField() {
             return 0;
         },
         &keys);
+    if (sheet && ImGui::IsItemHovered(ImGuiHoveredFlags_NoNavOverride))
+        ImGui::SetTooltip("%s", TR("A move, then its time if the sheet has one: “Bd3 1:12” the time left, “Bd3 "
+                                   "+3:40” the time spent. A time alone goes on the move shown; “1-0”, “0-1” or "
+                                   "“1/2” is the result. Tab keeps a move that cannot be played as written."));
+    if (keys.digit > 0) b.repair_choice = keys.digit - 1;
     if (ImGui::IsItemDeactivated() && !enter && ImGui::IsKeyPressed(ImGuiKey_Escape)) {
         b.move_typed.reset();
+        b.move_for = BoardPage::MoveFor::Play;
         return;
     }
     // The legal moves it may be, as the notation writes them: in the language's letters first, then those English
-    // letters find (#66).
-    const std::string typed = b.move_typed->data();
-    const auto matches      = typedMoves(board, typed, language);
+    // letters find (#66). On the study Board, the move without the times typed after it.
+    const std::string typed     = b.move_typed->data();
+    const std::string move_text = sheet ? typedMoveText() : typed;
+    const auto matches = sheet && b.move_for != BoardPage::MoveFor::Play ? std::vector<TypedMove>{}
+                                                                         : typedMoves(board, move_text, language);
     if (typed != b.move_choice_of) {
         b.move_choice    = 0;
         b.move_choice_of = typed;
+        if (sheet) b.move_error.clear();  // what was said of the text before (#166)
     }
     if (!matches.empty())
         b.move_choice = std::clamp(b.move_choice + keys.step, 0, static_cast<int>(matches.size()) - 1);
     std::optional<chess::Move> play;
-    if (enter) {
+    // The study Board's own: a result, a time, a move kept waiting, a repair, a pair inserted (#166).
+    bool handled = false;
+    if (sheet && (enter || keys.tab)) handled = sheetFieldEnter(typed, keys.tab && !enter, play);
+    if (!b.move_typed) return;  // closed by it
+    if (enter && !handled && !play) {
         // The move chosen with the arrows; else the text read as a whole move, in the language's letters, then in
         // English ones (a piece named on two files where one would do); else the first move offered.
         if (b.move_choice > 0 && b.move_choice < static_cast<int>(matches.size()))
             play = matches[static_cast<std::size_t>(b.move_choice)].move;
         for (const auto as : {language, i18n::Language::English}) {
             if (play) break;
-            auto san = englishTyped(typed, as);
+            auto san = englishTyped(move_text, as);
             std::erase_if(san, [](char c) { return c == '!' || c == '?'; });  // a symbol typed after it
             try {
                 const auto m = chess::uci::parseSan(board, san);
@@ -824,12 +869,17 @@ void App::drawMoveField() {
         if (!play && !matches.empty()) play = matches.front().move;
         if (!play) {
             b.move_error = TR("Not a legal move here");
+            // At the end of a line, a score sheet's move is kept as written and the sheet goes on (#166).
+            if (sheet && b.ply == static_cast<int>(b.game.moves.size()))
+                b.move_error += " · " + std::string(TR("Tab keeps it as written"));
             b.move_focus = true;
         }
     }
     ImGui::SameLine();
     if (!b.move_error.empty()) {
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::BAD), "%s", b.move_error.c_str());
+    } else if (sheet && drawSheetFieldHint(typed)) {
+        // what Enter does with a result, a time, a move kept waiting, or in the field's other uses
     } else if (matches.empty()) {
         ImGui::TextDisabled("%s", TR("No legal move begins so"));
     } else {
@@ -887,8 +937,22 @@ void App::drawMoveField() {
         ImGui::TextDisabled("%s", note.c_str());
     }
     if (play) {
+        // The times typed after it go on the move once it is played (#166).
+        std::optional<int64_t> clock, emt;
+        if (sheet) {
+            const auto entry = study::readTypedEntry(typed, study::clockReading(b.tree.main.header("TimeControl")));
+            clock            = entry.clock_ms;
+            emt              = entry.emt_ms;
+        }
+        auto before        = sheet && (clock || emt) ? boardSnapshot() : BoardPage::Snapshot{};
+        const auto undos   = b.undo.size();
+        const int was_line = b.line;
+        const int was_ply  = b.ply;
         b.move_typed.reset();
+        b.move_for = BoardPage::MoveFor::Play;
         boardPlayAsked(*play);
+        if (sheet && (clock || emt) && (b.ply != was_ply || b.line != was_line))
+            sheetMovePlayed(std::move(before), undos, clock, emt);
     }
 }
 

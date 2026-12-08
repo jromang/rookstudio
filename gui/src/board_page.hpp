@@ -413,12 +413,25 @@ struct BoardPage {
     // The move being typed (the Chess space): opened by its first letter, played by Enter, Escape closing it; the legal
     // moves it may be offered under it, in the letters of the interface's language and in English ones (#66), the one
     // chosen with the arrows (its index among them, for the text `move_choice_of`).
-    std::optional<std::array<char, 16>> move_typed;
+    std::optional<std::array<char, 40>> move_typed;  // room for its times too: "Bd3 1:12:30 +3:40"
     bool move_focus = false;  // the field takes the keys on its next frame
     std::string move_error;
     int move_choice = 0;
     std::string move_choice_of;
+    // A score sheet typed (#166, mockup M24, board 1): what the move field is for besides a move played (the first
+    // move waiting corrected by hand, the other side's move of a pair forgotten typed, two moves inserted before a
+    // move), the move it is about (its line, and the position before it), the repair panel left for later (Escape)
+    // or asked for (Ctrl+K), the candidate chosen in it.
+    enum class MoveFor : uint8_t { Play, Correct, PairFirst, Insert, Retype };
+    MoveFor move_for  = MoveFor::Play;
+    int move_for_line = -1, move_for_ply = 0;
+    bool repair_hidden = false;
+    int repair_choice  = 0;
 };
+
+// The notation's ids of the moves waiting of a score sheet (#166): from here, by their index; beyond those of the
+// moves, the comments and their links (view_board.cpp).
+inline constexpr int PENDING_IDS = (1 << 30) + (1 << 29) + (1 << 28);
 
 // The board's game before a change, which Ctrl+Z brings back.
 [[nodiscard]] BoardPage::Snapshot boardSnapshot(const BoardPage& b);

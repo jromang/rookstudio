@@ -43,6 +43,7 @@ ReplayGame lineOf(const GameTree& tree, int line) {
     game.moves.insert(game.moves.end(), v.moves.begin(), v.moves.end());
     game.result.clear();
     game.final_comment.clear();
+    game.pending = v.pending;  // the line's own moves waiting, not its parent's
     return game;
 }
 
@@ -150,7 +151,7 @@ std::pair<int, int> playInTree(GameTree& tree, bool chess960, int line, int ply,
         if (var.parent == owner && var.from == ply && !var.moves.empty() && var.moves.front().move == move)
             return {static_cast<int>(v), ply + 1};
     }
-    tree.variations.push_back({owner, ply, {std::move(played)}});
+    tree.variations.push_back({owner, ply, {std::move(played)}, {}});
     return {static_cast<int>(tree.variations.size()) - 1, ply + 1};
 }
 
@@ -192,6 +193,9 @@ int promoteVariation(GameTree& tree, int line) {
     parent_moves.resize(local);
     parent_moves.insert(parent_moves.end(), v.moves.begin(), v.moves.end());
     tree.variations[static_cast<std::size_t>(line)].moves = std::move(tail);
+    // The moves waiting after a line's end follow it (#166).
+    auto& parent_pending = parent < 0 ? tree.main.pending : tree.variations[static_cast<std::size_t>(parent)].pending;
+    std::swap(parent_pending, tree.variations[static_cast<std::size_t>(line)].pending);
     // Those branching from the moves that changed line follow them.
     for (std::size_t i = 0; i < tree.variations.size(); ++i) {
         auto& o = tree.variations[i];
@@ -222,6 +226,8 @@ std::pair<int, int> truncateAt(GameTree& tree, int line, int ply) {
     auto& moves = owner < 0 ? tree.main.moves : tree.variations[static_cast<std::size_t>(owner)].moves;
     if (local < 0 || local >= static_cast<int>(moves.size())) return {line, ply};
     moves.resize(static_cast<std::size_t>(local));
+    // The moves waiting after its end go with the moves after them (#166).
+    (owner < 0 ? tree.main.pending : tree.variations[static_cast<std::size_t>(owner)].pending).clear();
     // The variations branching from the moves taken away after the first, and theirs.
     std::vector<bool> gone(tree.variations.size(), false);
     for (std::size_t v = 0; v < tree.variations.size(); ++v)

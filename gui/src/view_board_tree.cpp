@@ -58,7 +58,7 @@ int ratingDifference(double score) {
 namespace {
 
 bool boardHasGame(const BoardPage& b) {
-    return !b.game.moves.empty() || !b.tree.variations.empty() || !b.title.empty();
+    return !b.game.moves.empty() || !b.tree.variations.empty() || !b.title.empty() || !b.tree.main.pending.empty();
 }
 
 // "Changed: 2 changes", or where it was saved while nothing changed since; empty for a game as it was opened.
@@ -560,7 +560,9 @@ void App::drawChessColumn() {
     drawNewMoveQuestion();  // a move where the game went another way, asked about
     drawBoardStrip();
     drawSentLine();         // sent to a Lichess study: the changes since (#79)
+    drawEventStrip();       // an event's game being typed: where it is in the event, its rounds (#166)
     drawMoveField();        // while a move is typed, whatever the tab
+    drawRepairPanel();      // a score sheet's moves waiting, and the moves most likely meant (#166)
     drawCommentProgress();  // the key moments being commented, whatever the tab
     drawToRepertoire();     // Alt+R: the game into a repertoire (#178)
     // The notation and the other tabs as the layout has them (#191): one above the other, side by side, the notation

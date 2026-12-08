@@ -33,6 +33,7 @@
 #include <study/db_versions.hpp>
 #include <study/duplicates.hpp>
 #include <study/edit_games.hpp>
+#include <study/event_games.hpp>
 #include <study/fide_list.hpp>
 #include <study/filter_tree.hpp>
 #include <study/game_checks.hpp>
@@ -46,6 +47,7 @@
 #include <study/repertoire_games.hpp>
 #include <study/repertoire_make.hpp>
 #include <study/repertoire_tree.hpp>
+#include <study/score_sheet.hpp>
 #include <study/search.hpp>
 #include <study/training.hpp>
 #include <tour/polyglot.hpp>
@@ -151,9 +153,11 @@ namespace fcg {
 
 class AppContext;
 class AssistantService;
+struct NotationItem;
 class BoardSession;
 class EndgamesPage;
 class EngineOracle;
+class EngineWorkers;
 class GuessPage;
 class LichessArenasPage;
 class LichessBotPage;
@@ -858,6 +862,7 @@ class App {
         std::filesystem::path target;
         std::vector<std::pair<study::GameId, study::GameId>> added;
         std::string what;
+        bool while_empty = false;  // games made empty (an event's, #166): taken back only while none has moves
     };
     std::optional<ListUndo> db_undo_;
     std::string db_notice_;  // what the last change did, said under the list for a while
@@ -1049,6 +1054,53 @@ class App {
     void openCleanSheet(std::size_t index, std::vector<study::GameId> chosen);
     bool drawCleanSheet(std::size_t index);  // true while it is shown
     bool db_clean_asked_ = false;            // Ctrl+K asked it
+    // An event's games prepared, then typed one after the other (#166, mockup M24, board 2; view_event_sheet.cpp):
+    // the events made, kept in the profile (events.json) with their players, rounds and games' numbers; the sheet in
+    // place of the list that makes them (or a Swiss's next round); the strip and the grid of rounds on the Board.
+    struct EventRecord {
+        std::filesystem::path folder;  // the database's
+        std::string database;          // its name when it was made
+        study::EventSpec spec;
+        bool swiss = false;
+        std::vector<study::EventRound> rounds;
+        std::vector<std::vector<study::GameId>> ids;  // each round's games, by board
+    };
+    std::vector<EventRecord> events_;
+    bool events_loaded_ = false;
+    void loadEvents();
+    void saveEvents() const;
+    struct EventSheet {
+        std::filesystem::path folder;
+        std::optional<std::size_t> next_round_of;  // a Swiss's next round: the event's index in events_
+        std::array<char, 128> event{}, site{}, date{}, time_control{};
+        int interval = 2;  // 0 all on one day, 1 every day, 2 every week
+        std::array<char, 4096> players{};
+        bool swiss  = false;
+        bool listed = false;      // a Swiss's round as the players are listed, else by Elo
+        study::EventRound round;  // a Swiss's round, its boards changed by clicks
+        std::string round_of;     // what it was made from: the players, the way
+        int picked        = -1;   // a player clicked (board × 2 + side), swapped with the next one clicked
+        int preview_round = 0;
+        bool focus        = true;
+        std::string suggest_base;  // the name being completed by Tab
+    };
+    std::optional<EventSheet> event_sheet_;
+    void openEventSheet(std::optional<std::size_t> next_round_of = std::nullopt);
+    bool drawEventSheet(std::size_t index);  // true while it is shown
+    void createEventGames(std::size_t index);
+    [[nodiscard]] std::vector<std::string> eventNameSuggestions(std::size_t index, std::string_view typed);
+    // The event and the place in it of the Board's game (round, board), when it is one of an event's.
+    struct EventPlace {
+        std::size_t event = 0;
+        std::size_t round = 0, board = 0;
+    };
+    [[nodiscard]] std::optional<EventPlace> boardEventPlace() const;
+    // An event's game on the Board: its database's, under its number; the strip says where it is in the event.
+    void openEventGame(std::size_t event, std::size_t round, std::size_t board);
+    bool typeNextEventGame(std::size_t event, bool after_board);  // the first game without moves; false: none left
+    void drawEventStrip();  // above the notation while an event's game is on the Board, its grid unfolded under it
+    bool event_grid_open_ = false;
+    void eventKeys();  // Ctrl+Enter, Ctrl+← Ctrl+→ while an event's game is on the Board
     void openHeadersSheet(std::size_t index, std::vector<study::GameId> ids, std::string scope);
     bool drawHeadersSheet(std::size_t index);  // true while it is shown
     int db_copy_asked_    = 0;      // Ctrl+K asked the copy menu: 1 to copy, 2 to move
@@ -3405,6 +3457,57 @@ class App {
     void drawCommentLinkCard();  // Ctrl+L in a comment: a game or a web page to insert
     void boardFindHits();
     void drawMoveField();  // the move being typed, played by Enter (the Chess space)
+    // A score sheet typed (#166, mockup M24, board 1; view_board_sheet.cpp). A move that cannot be played waits as
+    // written (Tab) with the moves typed after it; the repair panel under the move field offers the moves most likely
+    // meant for the first; times typed after a move ("Bd3 1:12", "+3:40"), a result typed ("1-0"); a pair inserted or
+    // removed from the notation's menu, the rest replayed.
+    [[nodiscard]] bool sheetBoard() const;  // the study Board with the user's own game (no session, no game played)
+    [[nodiscard]] std::vector<PendingMove>* boardPending();  // the moves waiting after the line shown, null when none
+    [[nodiscard]] bool repairShown() const;                  // the panel shows: the line has moves waiting
+    [[nodiscard]] bool repairTakesKeys() const;              // it has Enter, 1 to 4 and Escape: no field has the keys
+    [[nodiscard]] std::string typedMoveText() const;         // the move of the field, its times aside
+    // The field's Enter (or Tab, `keep`) on the study Board: the result or a time typed, a move kept waiting, the move
+    // for a repair or a pair inserted. True when it was taken here; the move to play in `play` otherwise.
+    bool sheetFieldEnter(const std::string& typed, bool keep, std::optional<chess::Move>& play);
+    // The times typed with the move just played put on it: one change with the move (`before`, the history's size
+    // then), or a change of their own when the move was the line's already.
+    void sheetMovePlayed(BoardPage::Snapshot before, std::size_t undos, std::optional<int64_t> clock,
+                         std::optional<int64_t> emt);
+    bool drawSheetFieldHint(const std::string& typed);  // beside the field: what Enter does with it; false: nothing
+    void drawRepairPanel();
+    void repairKeys();  // Enter, 1 to 4 and Escape, while the panel has them
+    void takeRepair(std::size_t choice, std::optional<chess::Move> first = std::nullopt);
+    void openMoveFieldFor(BoardPage::MoveFor what, int line, int ply, const std::string& text = {});
+    // The moves waiting of `line` in the notation, after its last move (at: the position after it).
+    void pendingItems(int line, chess::Board at, float indent, std::vector<NotationItem>& items, int depth);
+    void drawPendingNote();  // under the notation: "Waiting, as typed: 14.Nd3 and the 46 moves after it"
+    [[nodiscard]] std::optional<chess::Move> repairArrow(const chess::Board& board) const;
+    void pairMenuItems(int line, int ply);  // the notation's menu: a pair inserted before a move or taken out
+    void removePair(int line, int ply);
+    // The clock times of the game shown, small after each move, when it has some (typed or read).
+    [[nodiscard]] bool notationClocks() const;
+    [[nodiscard]] std::string clockTag(const ReplayMove& m) const;
+    [[nodiscard]] std::string clockTip(const ReplayMove& m) const;  // its times named, and how to type one
+    void keepPastedRest(const std::string& text);  // a pasted sheet that stops at a move: the rest waits
+    struct SheetRepair {
+        std::string key;  // what was searched: the line's end and its moves waiting
+        chess::Board board;
+        std::vector<PendingMove> pending;
+        std::shared_ptr<std::atomic<bool>> cancel;
+        std::future<study::RepairSearch> job;
+        std::optional<study::RepairSearch> found;
+        double ms = 0;  // how long it took
+        // A pair's moves of the side to move ordered: by the analysis engine (a short MultiPV search), else by the
+        // databases' trees, else in SAN order.
+        enum class Order : uint8_t { San, Trees, Engine, Searching };
+        Order order = Order::San;
+        std::shared_ptr<EngineWorkers> workers;
+        uint64_t task = 0;
+        std::string engine;  // its name
+        std::chrono::steady_clock::time_point started;
+    };
+    SheetRepair sheet_repair_;
+    void pollSheetRepair();  // the search done, the pair's order asked of the engine and read
     // The Chess space's column beside the board (mockups M2 and M3, view_board_tree.cpp): its tabs (Alt+1 to Alt+4),
     // the opening tree of the databases and books, the reference games of the position.
     void drawChessColumn();

@@ -12,6 +12,7 @@
 #include <imgui.h>
 
 #include "app.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "repairs.hpp"
@@ -50,7 +51,10 @@ void App::showLineOnBoard(const std::vector<std::string>& line, const std::strin
 
 void App::drawOpeningsPage() {
     auto& r = repertoires();
-    ui::pageTitle(TR("Openings"), guideSection());
+    // The `?` opens the part's section; F1 the sheet's or the tab's (guideSection()).
+    ui::pageTitle(TR("Openings"), openings_part_ == OpeningsPart::Theory      ? guide::topics::TheoryStudies
+                                  : openings_part_ == OpeningsPart::Catalogue ? guide::topics::OpeningsCatalogue
+                                                                              : guide::topics::OpeningsPage);
     // Its parts (M11, board 2; M23, board 1): the repertoires, the theory (view_theory.cpp), the catalogue of the named
     // openings (view_catalogue.cpp).
     drawOpeningsParts();
@@ -77,6 +81,7 @@ void App::drawOpeningsPage() {
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("Proposed from your databases, read from your games, a starter one or empty "
                                    "(Ctrl+K: New repertoire…)"));
+    ui::topic(guide::topics::NewRepertoire);
     ImGui::TextDisabled("%s", TR("Your lines, each repertoire a PGN the Board page edits like a game. The star of the "
                                  "Board page's Tree tab adds a move to the active one."));
     // Ctrl+Z: the last mark of an important move taken back (#180), else the repertoire just made taken away (#177).

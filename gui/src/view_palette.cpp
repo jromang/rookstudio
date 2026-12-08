@@ -75,9 +75,9 @@ const char* App::guideSection() const {
         case Page::Books:
             return Books;
         case Page::Board:
-            // The opening report in place of the page (#91).
+            // The opening report in place of the page (#91), its Character tab its own section (#173).
             if (opening_report_ && opening_report_->shown && opening_report_->over == Page::Board)
-                return guide::topics::OpeningReport;
+                return opening_report_->tab == 4 ? guide::topics::OpeningCharacter : guide::topics::OpeningReport;
             // A game against an engine (#83).
             if (engine_game_) return guide::topics::EngineGame;
             if (const char* topic = sessionGuideTopic()) return topic;  // a training session (#76, #80–#82)
@@ -101,7 +101,22 @@ const char* App::guideSection() const {
         case Page::Databases:
             return db_list_ && db_tournaments_ && !care_ ? Crosstables : Databases;
         case Page::Openings:
-            return openings_part_ == OpeningsPart::Theory ? TheoryStudies : OpeningsPage;
+            // Its parts (#176), a new repertoire's sheet in its place (#177), the chosen repertoire's tab (#180).
+            if (openings_part_ == OpeningsPart::Theory) return TheoryStudies;
+            if (openings_part_ == OpeningsPart::Catalogue) return guide::topics::OpeningsCatalogue;
+            if (new_rep_.open) return guide::topics::NewRepertoire;
+            if (!repertoires_ || repertoires_->entries().empty()) return OpeningsPage;
+            switch (rep_tab_) {
+                case RepertoireTab::Tree:
+                    return guide::topics::RepertoireTree;
+                case RepertoireTab::Coverage:
+                    return OpeningsPage;
+                case RepertoireTab::Training:
+                    return guide::topics::Training;
+                case RepertoireTab::Lines:
+                    return guide::topics::InYourLines;
+            }
+            return OpeningsPage;
         case Page::Lichess:
             return LichessPage;
         case Page::Training:

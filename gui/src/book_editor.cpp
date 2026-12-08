@@ -877,7 +877,7 @@ void BookEditor::draw(BookEntry& book) {
     auto& e = editOf(book.path);
     pollRead(e);
     pollJob(e);
-    const ui::TopicRegion topic(guide::topics::Books);
+    const ui::TopicRegion topic(guide::topics::BookEditing);
     drawHeader(e, book);
     if (!e.read) {
         ImGui::Spacing();
@@ -923,7 +923,7 @@ void BookEditor::drawHeader(Edit& e, const BookEntry& book) {
     ImGui::PushFont(ui::titleFont(), ImGui::GetFontSize() * 1.1f);
     ImGui::TextUnformatted(trf("Books › {} › Edit", name).c_str());
     ImGui::PopFont();
-    ui::topic(guide::topics::Books);
+    ui::topic(guide::topics::BookEditing);
     ImGui::SameLine();
     if (ImGui::SmallButton(TR("Back · Esc"))) close();
     tip(TR("The book's detail again; its changes wait here while the program runs, marked in the list."));

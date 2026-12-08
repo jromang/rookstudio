@@ -396,6 +396,7 @@ bool App::drawNoveltySheet() {
     if (!novelty_sheet_) return false;
     auto& sh = *novelty_sheet_;
     auto& s  = sh.search;
+    const ui::TopicRegion topic(guide::topics::Novelties);
     // Its keys: ← → the time, Enter starts, Escape goes back; not the Enter that chose the command.
     bool go = false;
     if (keyboard::plain()) {
@@ -767,7 +768,7 @@ void App::drawNoveltySearch(const std::string& id) {
     refreshNoveltyShown(id);
     auto& v = novelty_shown_;
     if (v.id != id) return;
-    const ui::TopicRegion topic(guide::topics::AnalysisProjects);
+    const ui::TopicRegion topic(guide::topics::Novelties);
     const auto& s   = v.search;
     const auto live = novelties().live(id);
     const auto& c   = v.counts;

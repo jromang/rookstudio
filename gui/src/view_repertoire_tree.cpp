@@ -22,6 +22,7 @@
 
 #include "app.hpp"
 #include "board_text.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "repertoire_training_page.hpp"
@@ -233,6 +234,7 @@ void App::drawTrainFromHere(std::size_t index, bool keys) {
     const auto& row = rows[t.row];
     const auto lock = training_->lock();
     bool start      = false;
+    const ui::TopicRegion topic(guide::topics::RepertoireTree);  // in the Training tab too
 
     // Its keys: ↑ ↓ the way, ← → the times, Enter starts, Escape or Tab back to the tree.
     if (keys && keyboard::plain()) {

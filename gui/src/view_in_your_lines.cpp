@@ -301,6 +301,7 @@ void App::drawFollowBell() {
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
     }
+    ui::topic(guide::topics::InYourLines);
     if (ImGui::BeginPopupContextItem("##follow_bell_menu")) {
         auto& r = repertoires();
         if (line && ImGui::MenuItem(on ? TR("Stop following this position") : TR("Follow this position")))
@@ -515,7 +516,7 @@ void App::drawYourLines(std::size_t index) {
         lines_checked_     = -100;  // looked at now
     }
     lines_visit_.frame = ImGui::GetFrameCount();
-    const ui::TopicRegion topic(guide::topics::OpeningsPage);
+    const ui::TopicRegion topic(guide::topics::InYourLines);
     ImGui::BeginChild("##rep_lines", ImVec2(0, 0));
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
 
@@ -790,7 +791,7 @@ void App::drawFollowNotice() {
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
                          ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
                          ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoDocking)) {
-        const ui::TopicRegion topic(guide::topics::OpeningsPage);
+        const ui::TopicRegion topic(guide::topics::InYourLines);
         ImGui::PushTextWrapPos(px(420));
         ui::inlineIcon(ui::Icon::Bell, ui::ACCENT);
         ImGui::SameLine();

@@ -1030,9 +1030,11 @@ void App::drawOpeningReport() {
         case 3:
             drawReportNovelties();
             break;
-        case 4:
+        case 4: {
+            const ui::TopicRegion topic(guide::topics::OpeningCharacter);  // #173
             drawReportCharacter();
             break;
+        }
         default:
             drawReportSummary();
             break;

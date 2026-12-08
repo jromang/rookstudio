@@ -399,7 +399,16 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Space</kbd>, <kbd>Enter</kbd>, <kbd>Alt</kbd>+<kbd>Q</kbd>, <kbd>Escape</kbd> | The guided visit | "I don't know", the next moment, why not another move, stop |
 | <kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>Alt</kbd>+<kbd>A</kbd>, <kbd>Alt</kbd>+<kbd>X</kbd>, <kbd>Alt</kbd>+<kbd>G</kbd>, <kbd>Alt</kbd>+<kbd>N</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | The study Board | What F, A, X, G, N and Shift+N do on the engines' Board (on the study Board, the letters type moves) |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>*</kbd> | The Tree tab | Choose a move, play it, mark it in the active repertoire |
-| <kbd>Enter</kbd> | The Openings page | Start the training of the repertoire shown |
+| <kbd>Alt</kbd>+<kbd>R</kbd> | The study Board | Put the game into a repertoire, in a panel above the tabs |
+| <kbd>-</kbd> <kbd>+</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Escape</kbd> | The *To the repertoire* panel | One move fewer or more; add it; take it back; close the panel |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd>, arrows | The *New repertoire…* sheet | Create it, or adopt the starter repertoire chosen; back to the page; choose a starter repertoire |
+| <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | A repertoire on the Openings page | The next tab, the previous one |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>I</kbd> | A repertoire's tree | Choose a row, fold or unfold its branch, show it on the Board page, mark your move important |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | The Openings page | Take back the last mark of an important move, else the repertoire just made |
+| <kbd>Tab</kbd>, then <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | *Train from here* | The keys to the panel: the way, the times, start; the keys back to the tree |
+| <kbd>Enter</kbd> | A repertoire's *Training* tab | Start the training of the repertoire shown |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Enter</kbd> | The openings catalogue | Choose a family or a variation; open the family, back to the families; show the variation on the Board page |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | The openings catalogue | Search a name or moves; take out the moves added to the repertoire |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | A training session | A hint, "I don't know", stop |
 | <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A training session | The next position, or again after a wrong answer; take back a move added to the repertoire |
 | <kbd>Enter</kbd> | The Training page | Review all; or start the puzzles once one of their choices was clicked |
@@ -433,6 +442,9 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | An opening report | The next section, the previous one |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | An opening report's moves | Choose a move, play it on the Board page |
 | <kbd>Escape</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | An opening report | Back to the position; take out the moves added to the repertoire |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The *Novelties* sheet | The time; start the search; back |
+| <kbd>Space</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | A search of novelties | Pause or resume it; choose a candidate |
+| <kbd>Enter</kbd>, <kbd>R</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A search of novelties | The candidate on the Board page, into the repertoire, searched deeper; take it back out of the repertoire |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | The Export sheet | Save the file (a PDF: open it to print); back to the page |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | The Export sheet, a PDF | Open it in the system's reader, to print |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | The Export sheet | The next format, the previous one |
@@ -450,6 +462,9 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | The library of the setup | Select every engine shown |
 | <kbd>Ctrl</kbd>+click, <kbd>Shift</kbd>+click | Lists | Select several |
 | <kbd>Delete</kbd> | The Engines page | Remove the engine selected (after a confirmation) |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Backspace</kbd> | A book's editor | Choose a move, go into it; along the line; back |
+| <kbd>M</kbd>, <kbd>N</kbd>, <kbd>Delete</kbd>, a number then <kbd>Enter</kbd>, <kbd>+</kbd> | A book's editor | The move chosen main, never played, removed with its branch; its weight; a move to add |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Escape</kbd> | A book's editor | Write the book; undo the last change; back to its details |
 | <kbd>Enter</kbd> | An engine's card, its Lichess bot ready | Put the bot online |
 | <kbd>Enter</kbd> | An engine's card, *On lichess.org, for the analysis* open | Offer it to Lichess (the first time: allow it on Lichess); *Resume* the service stopped |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | Making an account a Lichess bot, its name typed | Make it a bot; cancel |
@@ -858,7 +873,8 @@ The command palette has *Offer … to lichess.org…* on the Engines page, *Stop
 book the number of plies kept and *Variations as lines of their own* (see [Openings](#openings)), for a Polyglot
 book the depth its lines are followed to. The setup's *Openings* section then offers the books of the library by
 name, with their number of openings (any other file can still be chosen). *Remove* takes a book out of the library
-and leaves the file alone.
+and leaves the file alone. A Polyglot book of the library can be edited by hand, and can learn from its games (see
+[Editing a book, and a book that learns](#editing-a-book-and-a-book-that-learns)).
 
 ### Checking a book
 
@@ -939,6 +955,69 @@ the ECO codes when more qualify. It says how many positions and openings it woul
 *Make the book…* writes the EPD file, each position with its move number, its evaluation for the side to move and its
 depth (`ce`, `acd`) and its opening (`c0`), and adds it to the library. *Read again* reads the database again for its
 newer evaluations.
+
+### Editing a book, and a book that learns
+
+A Polyglot book of the library can be changed by hand. *Edit…*, in its details, opens **Books › NAME › Edit** in
+their place (also Ctrl+K *Edit the book…*, for the book chosen in the library, or for the book the Board's Tree tab
+shows, at its position; the right button of a book's name among the Tree tab's sources has *Edit this book…* too).
+
+On the left, a board shows the position, and under it the line that leads there: ← and → move along it, Backspace goes
+back, a click on a move goes there. A move played on the board goes to the position after it, and is added to the book
+when the book does not have it.
+
+*The book's moves here* lists the moves of the position, those that weigh nothing included:
+
+- **Weight**: how often an engine plays the move against the others (other programs call it the move's priority or
+  value), 0 to 65,535. A click on it, or digits typed while its move is chosen, then Enter, give it a new weight.
+- **Share**: its weight's share of the position's, which is how often an engine draws it.
+- **Games**: the games of your databases with an opening tree that play it, as the Tree tab counts them.
+- **Main** (M) gives the move twice the weight of the next one, so that an engine plays it most. **Never** (N) sets
+  it to 0: an engine no longer plays it, and it stays in the book for reference.
+- **+ a move**, under the list (the + key goes there), adds a move typed in SAN, with the least weight of the other
+  moves of the position.
+
+↑ and ↓ choose a move, Enter goes into it, Delete removes its branch, Esc goes back to the book's details.
+
+Under the list:
+
+- *+ The Board's line* adds each move of the Board's game that the book lacks, for both sides, each with the least
+  weight of the other moves of its position (1 when it has none).
+- *Remove this branch* removes the move chosen and every position only reached through it. A position that another
+  line of the book reaches stays.
+- *Prune…* opens a sheet: the moves weighing less than a number, or played in fewer games of your databases than a
+  number, go with every position only reached through them. The moves set to Never stay: they are kept on purpose.
+  *Count what it removes* says how many entries and positions would go before *Prune* does it.
+- *Merge in…* opens a sheet: the games of a PGN file or of one of your databases, up to a depth, the moves played by
+  enough games, weighed by count or by score as *Build a Polyglot book…* weighs them; or another Polyglot book of the
+  library. A move found in both books weighs the sum of its two weights (65,535 at most); the others come with their
+  own. *Count what it adds* says how many moves it adds and reweighs before *Merge* does it.
+
+Nothing is written at once. Each change waits in the list of changes to write, under the buttons; Ctrl+Z (*Undo the
+last*) takes the last one back, a prune or a merge whole. Ctrl+S (*Write the book*) writes the book with them; the
+book as it was is kept beside it, as `NAME.bin.1`, and *Back to the version before* puts it back in place (the one it
+replaced is then kept as `NAME.bin.1` in turn). The changes not written wait while RookStudio runs: leaving the editor
+keeps them, and the library marks the book with a pencil. A book used by a tournament running, as a participant's own
+book or as its openings, or by the game against the engine on the Play page, is not written while they play: Ctrl+S
+says so, and the book is written as soon as they end.
+
+**A book that learns.** Ticked (*It learns from its games*, in the book's details and beside the editor), a Polyglot
+book learns from the games it plays as a tournament participant's own book or as the engine's openings on the Play
+page; other programs call it a learning book. After each game, each move it played loses 10 % of its weight for a
+loss and 2 % for a draw, and gains 5 % for a win; a move never goes below 1, and a move set to Never stays at 0. A
+small weight keeps its fraction, so that it learns too. What it learnt is kept apart from the book, in the profile
+(`book-learning/`), and played in place of the book's own weights wherever RookStudio plays it: the book file itself
+is never rewritten by learning. The editor shows the learnt weight in the *Weight* column, the book's own in its
+tooltip, and lists what it learnt move by move ("4.Nf3: 165 → 150, 3 losses"), the largest changes first. A weight
+changed by hand replaces what was learnt of that move. *Forget what it learnt* gives the book its own weights back;
+Ctrl+Z undoes it while the page is open.
+
+A tournament learns with the books that were ticked when it was made. A book left unticked, the book of a quick test,
+and a tournament's openings stay as they are; a tournament played on another machine does not teach the book. Nothing
+leaves the machine.
+
+CTG books stay read only: *For engines: make a Polyglot book…*, in their details, gives a Polyglot copy that can be
+edited.
 
 ### CTG books
 
@@ -1508,7 +1587,10 @@ confirms (*See the last known position*). A database's tree is built after each 
 after a game is saved into it, its progress shown with *Cancel*. Your theory studies' notes come with the moves,
 whatever the source: a *Theory* column, and *What your studies say* under the moves (see [Theory
 studies](#theory-studies)). *Report on this position*, at the right of the games, opens its opening report (see [The
-opening report](#the-opening-report)).
+opening report](#the-opening-report)); the bell beside it follows the position (see [In your lines and followed
+positions](#in-your-lines-and-followed-positions)). The position's opening, by Lichess's names, shows above the moves
+whatever the source, and under the board; a click shows it in the catalogue (see [The openings
+catalogue](#the-openings-catalogue)).
 
 ### Reference games
 
@@ -1553,11 +1635,11 @@ It costs a request a move, so it stays off until asked for; the masters' explore
 
 ### The opening report
 
-The **opening report** of a position puts together what your databases know of it. It opens from the Tree tab's
-*Report on this position*, from a line of the Openings page (the right button on a gap: *Opening report*) and from
-Ctrl+K, *Opening report*; it shows in place of the Board page, Esc going back to the position. It is made again each
-time it opens, in the background at a low priority, section by section with its progress and *Cancel*: a fraction of a
-second for most positions, about a second for one of millions of games.
+The **opening report** of a position puts together what your databases know of it. It opens from the Tree tab's *Report
+on this position*, from a line of the Openings page (the right button on a gap: *Opening report*), from the catalogue
+(*Its opening report*) and from Ctrl+K, *Opening report*; it shows in place of the Board page, Esc going back to the
+position. It is made again each time it opens, in the background at a low priority, section by section with its progress
+and *Cancel*: a fraction of a second for most positions, about a second for one of millions of games.
 
 At its top: the position, its opening (Lichess's named openings) and the moves that lead there; then its sources, those
 of the Tree tab: your databases whose opening tree is built (those *My databases* adds together), with their games;
@@ -1565,7 +1647,7 @@ of the Tree tab: your databases whose opening tree is built (those *My databases
 a click (they ask Lichess's explorer for the position, as the Tree tab does, and need a linked account); and where the
 evaluations come from. *To the repertoire* adds the first main line to the active repertoire (Ctrl+Z takes it out);
 *Print…* makes the report a PDF, its summary marked as the assistant's, and *HTML page* a page of its own whose main
-lines replay on a board (see [Exporting and printing](#exporting-and-printing)). Five sections follow (Ctrl+Page Down and
+lines replay on a board (see [Exporting and printing](#exporting-and-printing)). Six sections follow (Ctrl+Page Down and
 Ctrl+Page Up go from one to the next):
 
 - **Lines**: the moves played from the position with the Tree tab's figures (games, White's wins, draws and Black's
@@ -1589,6 +1671,8 @@ Ctrl+Page Up go from one to the next):
   databases there (your names are those of *Settings › Your names*). A move's first year comes from the trees, which
   hold every game that reaches its position in their first 60 plies; your game is confirmed by a search of the position, as
   the Tree tab confirms a novelty;
+- **Character**: what kind of games the position gives, in figures of its games (see [An opening's
+  character](#an-openings-character));
 - **Summary**: the assistant's summary of the report, written by its model from the report's figures and facts alone
   (see [The report's summary](#the-reports-summary)).
 
@@ -1601,6 +1685,38 @@ of your games is played live on Lichess, the report is locked, and comes back by
 correspondence game, the lines and figures of your databases stay (Lichess allows a book and a database), the
 evaluations, Lichess's explorer and the summary wait. Nothing leaves the machine but what the Tree tab sends: the
 Lichess sources ticked.
+
+### An opening's character
+
+The **Character** tab of the opening report says what kind of games the position leads to, as figures of its games,
+never as advice. It counts the games the plans and structures are counted in (all of them, or an even sample of
+20,000), from 50 games. Moves are numbered from each game's start; for a position after move 15, the figures are read
+ten moves after it, and ten moves later again, and the titles say which moves.
+
+- **Decisive games**: the games won by either side, of those with a result, with White's wins, the draws and Black's
+  wins;
+- **Queens off by move 20**: the games in which both queens are off the board by move 20, however they left it;
+- **Length**: the games' mean length in moves (White's last move alone counts as one), and the length half of them do
+  not exceed;
+- **Reach move 20 · move 30**: the games still going on at those moves;
+- **Pawn breaks**: in the fifteen moves after the position, the pawn moves that take a pawn or come to attack one (a
+  lever: *…c5* against d4, *cxd4*), each with the share of the games that play it as a bar; the eight played most, in
+  a hundredth of the games at least;
+- **Exchanges in the first 20 moves**: a piece taken by a piece of the same kind (a bishop by a bishop…), counted in
+  each game and divided by the games;
+- **Open files at move 20**: the files without a pawn of either side, with their share of the games that get there;
+- **The move orders that reach it**: the moves from the usual start by which the games reach the position, another
+  first move included, with their games and share; the games of other orders, or from a position set up, are counted
+  under them;
+- **Where the pieces stand at move 20**: for White's knights, White's bishops, Black's knights or Black's bishops, a
+  board whose squares are darker where such a piece stands in more games, the share of a square at the cursor, and the
+  six squares it stands on most;
+- **When each piece first moves**: the average move each piece first moves at, by the square it starts on, in the
+  games where it moves (castling moves the king and its rook);
+- **What is left at move 30**: each side's knights, bishops, rooks and queens on average, in the games that get there.
+
+A click on a pawn break or a move order shows those games in the list of their database, as a plan does. The figures
+are printed with the report, and in its HTML page, after the plans and structures.
 
 ### The report's summary
 
@@ -2488,26 +2604,142 @@ Your repertoires: each a PGN file of the profile (one game and its variations, f
 Board page opens and edits like a game (*Open its file on the board*), and *Print…* prints (see [Exporting and
 printing](#exporting-and-printing)). One is active: the star of the Tree tab adds
 the move shown to it, or takes it out, whatever the side to move; the first star makes a repertoire when there is
-none. *New repertoire* makes one by its name and side.
+none. *New repertoire…* makes one in four ways (see [A new repertoire](#a-new-repertoire)).
 
-The active repertoire's **coverage** is measured on your databases whose opening tree is built (*Measured on*: a chip
-for each, a click takes it out or back), in the background: the share of the games along the repertoire that find an
-answer to the end of its lines, or up to move 10 or 15. Its **gaps** follow, the most often met first: an opponent's
-move played often enough without your answer, or a line ending on an opponent's move. A click shows the position,
-with the tree beside it; the right button also offers its opening report (see [The opening
+The active repertoire's **coverage**, in its *Coverage* tab, is measured on your databases whose opening tree is built
+(*Measured on*: a chip for each, a click takes it out or back), in the background: the share of the games along the
+repertoire that find an answer to the end of its lines, or up to move 10 or 15. Its **gaps** follow, the most often met
+first: an opponent's move played often enough without your answer, or a line ending on an opponent's move. A click shows
+the position, with the tree beside it; the right button also offers its opening report (see [The opening
 report](#the-opening-report)).
+
+### A new repertoire
+
+*New repertoire…* at the top right of the Openings page (Ctrl+K: *New repertoire…*) opens a sheet in the page's place,
+with four ways to make one: *Proposed from your databases*, *Read from your games*, *A starter repertoire* and *Empty,
+as before*. Escape goes back to the page. *Create it* (Enter) makes the repertoire under the name shown, which you may
+change: it becomes the active one, and the page shows it at once in its *Coverage* tab, with its coverage and its gaps.
+*Undo* under the page's title, or Ctrl+Z, takes it away and deletes its file. Ctrl+K also has *New repertoire: proposed
+from my databases*, *… read from my games* and *… a starter one*.
+
+**Proposed from your databases.** Choose the side; its first moves (the style's choice, or 1.e4, 1.d4, 1.c4, 1.Nf3;
+with Black, against everything or against one first move); the style; *Up to move*, the last move of yours (8 at
+first); and *At least … games a move* (200 at first). RookStudio follows the opening trees of the databases under
+*Measured on*, the same chips as the coverage's. Wherever your opponent moves, every reply played in 5 % of the games
+or more gets an answer; wherever you move, one move is chosen among those played in enough games, by the style's rule:
+
+- *Solid*: of the half of those moves whose games are the least decisive (the fewest won by either side), the
+  best-scoring;
+- *Sharp*: of the half whose games are the most decisive, the best-scoring;
+- *Main lines*: the most played, unless it scores 4 points or more under the best of them: then the next most played
+  that does not;
+- *Side lines*: the best-scoring of those played in 2 to 20 % of the position's games; without one, the rule of the
+  main lines.
+
+A score is your side's: a win counts 1, a draw ½. Where none of your moves is played in enough games, the most played
+one, when it has 10 games or more, ends the line: so every line ends on a move of yours, the coverage at the end of the
+lines is high, and *Move 10* or *Move 15* shows what lies beyond. A reply after which none of your moves has even 10
+games is a gap: the line ends on it, and the page lists it with the other gaps. A position that another move order
+reaches is answered once. The preview gives your moves line by line, each with its games, its score and why it was
+chosen (*the most played; Nc3 scores 52 %*, or *the most played, in 37 games (fewer than 200): the line ends here*);
+above it, the positions, the lines that end on a move of fewer games, and the gaps, which are in orange. A click on a
+row shows its line on the Board, the tree beside it. *Masters (Lichess)* adds the masters' games of Lichess's explorer
+when your Lichess account is linked: a request for each position, with its FEN and your token, nothing of your
+databases. The answers are kept for the session; when Lichess asks for a pause, the rest of the proposal goes without
+them.
+
+**Read from your games.** A chip for each database that holds games you played under your names (Settings › Your
+names), with how many; the games where both players are you are left out, and no opening tree is needed. Choose the
+side, *Up to move* and *At least … of your games at a position* (5 at first). At each position, your most played move;
+another you play in a quarter of your games there is kept as a variation; your opponents' moves met in 5 % of your
+games there are followed. Nothing is invented: a position your games do not reach often enough stays a gap. The
+preview gives the moves you played, how often and your score; the positions where you hesitate (no move with three
+quarters of your games) are in orange, *to settle*.
+
+**A starter repertoire.** Six repertoires written for RookStudio from Lichess's named openings and kept in the
+program: White and Black, for a beginner (to move 6 or 7), a club player (to move 10) and a tournament player (to move
+14). Each card says what it plays and its size; the arrows choose one. *Adopt it* (Enter, or a double click) makes a
+copy of your own, which you edit like any repertoire. Their moves carry the openings' names as comments, which the
+training shows after a right answer.
+
+**Empty, as before.** A name and a side; the moves come from the star of the Tree tab, the opening report and the
+catalogue (*To the repertoire*).
+
+### The repertoire's tree and important moves
+
+The chosen repertoire has four tabs: *Tree*, *Coverage* (its coverage and its gaps, above), *Training* (the *Train*
+card, see [Training a repertoire](#training-a-repertoire)) and *In your lines* (see [In your lines and followed
+positions](#in-your-lines-and-followed-positions)). Ctrl+Page Down and Ctrl+Page Up go from one to the next.
+
+The **Tree** tab shows the repertoire's lines as rows, *Line · your move last*. A row runs from a position where your
+opponent has several replies ready, along the moves that follow one another alone, and ends on your move:
+"4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7". The rows of those replies are under it, indented. Where you have two moves ready
+yourself, each has its row, with the same moves before it. A row that comes to a position the tree shows elsewhere, by
+another move order, says where its branch goes on (*→ as 3.exd5 exd5 4.Nf3*); a line that ends on your opponent's move
+is in orange (*no move of yours*). *Positions* counts your positions in the branch, each once; *Training* says what it
+has due today (*2 to review*), never trained (*3 new*), or *up to date*.
+
+- **↑ ↓**: choose a row; **← →** fold and unfold its branch.
+- **Enter**, or a double click: the row on the Board page, the tree beside it.
+- **I**, or the row's star: your move marked important, or no longer. Ctrl+Z takes the mark back.
+
+An **important move** comes back more often in the training: its position is scheduled for a 95 % chance of
+remembering it instead of 90 %, and a mistake on it asks it again the same day, two hours after you got it right again
+in the session. The mark is written in the repertoire's PGN as a command of the move's comment, `[%imp]`, which other
+programs pass over and RookStudio reads back. A row's star marks its last move of yours; a move before it marked
+important has a ★ after it. On the Board page, Ctrl+K *Mark my move important* marks the move that leads to the
+position shown when it is yours in the active repertoire (*My move is no longer important* takes it off).
+
+**Train from here**, beside the tree (under it on a narrow window, and in the *Training* tab), trains from the row
+chosen:
+
+- *This variation, 5 times*: your moves along the variation through the row, your repertoire's first choice where your
+  opponent has several replies, five times in a row (*Times* changes it);
+- *The whole branch, once*: each of your positions in the branch, once;
+- *Its important moves first*: the same, the starred ones first.
+
+*Start · Enter · 25 questions* begins it on the Board page as a session of the repertoire's training: your move asked,
+your opponent's moves played along the tree, Alt+H a hint, Space "I don't know". Its answers count in the spaced
+repetition like the others. Tab gives the panel the keys (↑ ↓ the way, ← → the times, Enter starts), Escape gives them
+back to the tree; a blue frame shows which part has them.
+
+From the Board page, Ctrl+K *Train the line from here* on a position of one of your repertoires opens its tree there,
+*This variation, 5 times* ready: Enter starts it (*Train the whole branch from here* and *Train the important moves
+first, from here* choose the other ways). After the Tree tab's star adds a move, *Train from here* beside its *Undo*
+does the same.
+
+### A game into the repertoire
+
+**Alt+R** on the Board page puts the game shown into a repertoire, in a panel above the tabs. *In* is the repertoire it
+goes in: the active one, or your first one of the side you played in the game (Settings › *Your names*), or *A new
+repertoire for White* or *for Black*. *up to* is its last move: at first the move where the game leaves your databases'
+theory, the first move played in fewer than 10 games of their opening trees (those the coverage is *Measured on*);
+without a tree, move 10. **−** and **+**, the buttons or the keys, take a move off or add one.
+
+The *Preview* says what it adds before anything changes: "6…cxd4 7.cxd4 Nh6 8.Nc3: 4 more positions, your moves 6…cxd4
+and 7…Nh6, 2 replies prepared". The moves of the repertoire's side become yours; your opponent's, replies you prepare,
+beside those you have. Where your repertoire already has another move of yours, yours stays: the game's move and those
+after it are not taken, and the preview says so in orange ("At 7…Nge7, you play 7…Nh6"). A line that ends on your
+opponent's move is a gap, and the preview says that too.
+
+*Add · Enter* adds it to the repertoire's PGN, each move where your lines reach its position, whatever the move order.
+**Ctrl+Z**, or *Undo*, takes it back while the panel shows (a repertoire made for it is taken away); **Escape** closes
+the panel. The right button on a move of the notation, *To the repertoire up to here*, opens it up to that move; Ctrl+K
+*Add the game to the repertoire* too. Only a game from the standard start goes into a repertoire.
 
 ### Training a repertoire
 
 Each position of a repertoire where it is your move, and where the repertoire has your move, is a position to train.
 RookStudio asks them again and again, further apart each time you know them, with FSRS, the spaced repetition Anki
 uses: a position answered right comes back in a few days, then in weeks; one you miss comes back later in the session,
-then the next day.
+then the next day (an important move the same day).
 
-The **Train** card of the Openings page counts the positions due today, today's new ones, and those you know, due later.
-*Start · N positions* (Enter) asks the positions due, then today's new ones; *Only the new ones* asks the new ones
-alone. New positions come in the order your databases meet them most, the most played first, 20 a day at most (the
-button beside, *20 a day*, changes it). Under them: what comes back tomorrow, within three days and within a week.
+The **Train** card, in a repertoire's *Training* tab on the Openings page, counts the positions due today, today's new
+ones, and those you know, due later. *Start · N positions* (Enter) asks the positions due, then today's new ones; *Only
+the new ones* asks the new ones alone. New positions come in the order your databases meet them most, the most played
+first, 20 a day at most (the button beside, *20 a day*, changes it). Under them: what comes back tomorrow, within three
+days and within a week. *Train from here*, under the card, trains a variation or a branch of the repertoire's tree (see
+[The repertoire's tree and important moves](#the-repertoires-tree-and-important-moves)).
 
 A session takes the Board page, its column becoming the training's; the game that was on the board waits among the
 recent games and comes back after it. RookStudio plays your opponent's moves along the repertoire up to each position,
@@ -2534,6 +2766,32 @@ per answer): its PGN does not change. A move changed in the repertoire makes its
 the machine. The positions due count in the day's review with the other kinds (see [The day's
 review](#the-days-review)); Ctrl+K *Train the repertoire* too. While one of your games is played live on Lichess, the training waits; the positions on the line of
 one of your correspondence games are left out until it ends.
+
+### In your lines and followed positions
+
+The *In your lines* tab of a repertoire, beside *Tree*, *Coverage* and *Training*, lists the games arrived since your
+last visit that passed through your lines, that is that played one of your moves there: a database imported, your
+Lichess games, a round kept in *Broadcasts*. Its label counts them. They are grouped by the line of the tree where they
+leave your lines, with *Games* and *Where they leave it*:
+
+- *a gap*, in orange: a move of your opponent's you have no answer to, or after which your line ends without your move;
+- *prepared*: your opponent's move was in your lines, and the game's player of your side then went another way;
+- *in your lines to the end*: the games followed the line to its end; *to its last move*: they ended in it.
+
+The chips choose the source: *All*, each database with new games, and *Live*, the games of the broadcast rounds you
+follow, as they are played. A click on a line opens its games in the list of their database; a click on *Where they
+leave it* shows the position on the Board, with the Tree. The games are measured in the background after each import,
+without any network; *Cancel* stops a long measure. A visit of two seconds or more marks the games as seen; *Show the
+last ones again* shows those since the visit before. A database no visit has seen counts as new when it was imported
+in the last two weeks.
+
+**Followed positions.** The bell of the Board page's Tree tab, or Ctrl+K *Follow this position*, follows the position
+shown; its right button, or *Every position of …* on the tab, follows a whole repertoire. When a game of a broadcast
+round you follow reaches a followed position, or leaves the lines of a repertoire you follow, a notice at the window's
+corner says so ("Lindqvist – Rossi has just played 6.Be2, a position you follow (Round 4)"): *See it* opens the game on
+the Board at that move, followed live; with *Later*, the broadcast mosaic keeps the game marked with a bell. Only the
+moves of the rounds you follow are read: nothing more is asked of Lichess. During one of your live games on Lichess the
+notices wait for its end, and none is given about the position of one of your games in progress (fair play).
 
 ### Theory studies
 
@@ -2566,13 +2824,54 @@ shows the move as the tree's arrow; over a note about the position, its arrows a
 **Notation** tab, *Theory · 3* above the moves says how many notes the position has, and leads to the Tree tab (Alt+3).
 While one of your games is played live on Lichess, the notes are hidden with the tree.
 
+### The openings catalogue
+
+The **Catalogue** part of the Openings page (beside *Repertoires* and *Theory*, in its title's line; Ctrl+K *The
+openings catalogue*) lists the 3,865 openings Lichess names (its table, CC0), by family, under their names in English as
+games' headers write them.
+
+At the left, the families, those with the most named variations first, each with its number of variations. The chips
+*All*, *A* … *E* keep the families with a line of that ECO letter. The search above them (Ctrl+F) takes words of a name
+(*french milner*, accents and apostrophes left out if you like), moves from the start (*e4 e6 d4 d5*, numbered or not),
+moves where their number puts them (*3…c5 4.Nf3*), an ECO code or its start (*C02*, *B9*), or several of these
+(*Sicilian Bb5*: the Sicilian's lines that play Bb5). The families then list those it finds, the most first, each with
+how many; Enter or ↓ goes to the variations found, Esc clears it.
+
+In the middle, the chosen family's variations as a tree: each under the variation its moves come from (the Milner-Barry
+Gambit under the Paulsen Attack, under the Advance Variation), in the order of their ECO codes, then of their moves. A
+row gives its ECO code, its name under its parent's, its moves after its parent's, and its **games**: those of your
+databases whose opening tree is built (the ones *My databases* adds together in the Tree tab) that reach the position,
+by any move order, counted in the background. Without such a database the column is not shown, and the part says so
+with what builds one. The table names some positions after the variation they are in (the Advance Variation at 3.e5,
+3…c5, 4.c3 and 4…Nc6): they are one variation, one row. While searching, the variations found show with those they are
+under, greyed.
+
+At the right, the variation chosen: its name, its moves and its position, and
+
+- *On the Board* (Enter, or a double click on its row): the position and its moves in the notation, the Tree tab open on
+  it; *Back* returns to the catalogue;
+- *Its games (…) in the list*: the games of your databases that reach it, in the Databases page's list (the database
+  chosen when several have some);
+- *Its opening report* (see [The opening report](#the-opening-report));
+- *To the repertoire*: its moves added to the active repertoire, or, without one, to a new one of the side that plays
+  its last move; Ctrl+Z takes them out.
+
+The keys: ↑ ↓ choose a family, → (or Enter) opens it; ↑ ↓ then choose a variation, ← goes back to the families, Enter
+shows the variation on the Board. In Ctrl+K, *Opening: …* finds every named opening by its words, the shortest names
+first (*Milner*, then Enter: the French's gambit on the Board).
+
+The name of the Board page's opening shows under the board, at the right, and in the Tree tab above the moves, whatever
+the tree's source: the last position of the game's moves that the table names (a transposition finds its name too). A
+click shows it in the catalogue.
+
 ## Analysis projects
 
 An analysis project leaves one or more positions to your engines for hours or days. They grow an analysis tree of
 candidate moves and replies, dig deeper into the lines that matter, and keep everything they find; you browse the tree
 and steer it while it grows. The **Analysis projects** page is in the ready-made view *Analysis* (Ctrl+3 when you add it:
 the Home page offers it once, *Not now* keeps your views as they are), in *Everything*, and in Ctrl+K *Analysis
-projects*.
+projects*. A queue of games and a search for novelties are two more kinds (see [A queue of games](#a-queue-of-games)
+and [Novelties along a line](#novelties-along-a-line)).
 
 - **A new project**: *New project…*, or Ctrl+K *Analyse this position in depth* from the Board, opens its sheet in the
   page. It starts from the position the Board shows, or from positions pasted or read from a file (EPD or FEN, one a
@@ -2623,6 +2922,7 @@ move is worth in your kept analyses. They are kept in the profile's `kept-analys
 
 Fair play: a project whose tree reaches the position of one of your games in progress on Lichess waits until that game
 ends, its tree hidden meanwhile; while you play a live game, every project waits and none shows its tree.
+
 ### A queue of games
 
 A queue leaves games to your engines for a night, as one more kind of analysis project. In a game list, Ctrl+K *Analyse
@@ -2642,6 +2942,50 @@ When ticked, *In the database's games* writes the evaluations ([%eval]) and the 
 *Annotate the game*, into the games of their database as they are done, a version of the database taken before the
 first one (Databases › Versions gives it back). *Preview* opens the first game done, annotated, on the Board without
 writing anything.
+
+### Novelties along a line
+
+A novelty is a good move your databases have rarely or never seen; other programs call it a TN, a theoretical novelty.
+Looking for them is one more kind of analysis project. Ctrl+K *Look for novelties along this line* takes the Board's
+line up to the position it shows; on the Openings page, the right button of a row of a repertoire's tree (*Look for
+novelties in this branch*, also in Ctrl+K) takes each of your positions in its branch; the Analysis projects page has
+*Look for novelties…* too. A sheet opens in the page:
+
+- *The line*, or *The branch*: the positions where your side moves along it, from move 4 at first (every good move
+  before has been played; − and + move the first), and *Your side* for a line of the Board.
+- *A good move*: within 0.30 of the best. An engine of your library searches each position's six best moves together
+  (MultiPV 6).
+- *Rare*: played in 5 games at most in your databases with an opening tree. Ticked, *And Lichess's explorer* counts the
+  games of Lichess's players rated 2000 and more too: it needs your linked account, each position is asked once and the
+  answer kept on the disk.
+- *The time*: *depth 24 · ~1 min a position*, or *a night, the branch*: eight hours shared between the positions, a
+  minute to half an hour each. At the night's end the search pauses; *Resume* goes on.
+
+← → choose the time, Enter starts, Escape goes back. Without an engine, the sheet says so and *Popular engines…* opens
+the Engines page's list; the sheet stays open meanwhile.
+
+The search runs in the background, on the cores the analysis projects have (a running search counts as one more
+project); the Home page shows it in *In progress* with its progress and *Pause*. Each position searched is kept at once,
+in the profile, so that a search goes on where it was after a restart, and in your kept analyses: the Board's Tree tab
+shows what each move is worth in its *Yours* column. Nothing is searched while you play a live game, nor while one of
+your games in progress is at one of its positions. Nothing leaves the machine unless *And Lichess's explorer* is ticked.
+
+Each position becomes a card as its search ends: *After 3…c5, White's move 4*, and the games' move with its value and
+its games (*the games' move: 4.c3, +0.27, 466 games*). When two positions would read the same, their titles give their
+last moves until they differ (*After 6.Bd3 cxd4 7.cxd4*), and a title's tooltip gives the whole line. Under it, the
+candidates: their value (White's, whoever moves), their games (*never played*, or how many) and how far they are from
+the best (*0.22 from the best*). A rare move up to twice as far is listed too, *outside the window, kept for reference*.
+↑ ↓ choose a candidate, then:
+
+- *On the Board* (Enter): the position with the move and the engine's line after it, in a game of its own, the Tree
+  beside it.
+- *To the repertoire, as a variation* (R): into the branch's repertoire, else the active one of your side, else the
+  first of your side (a new one when there is none), where its lines reach the position by any move order, else with the
+  moves before it. Ctrl+Z takes it back.
+- *Deepen this candidate* (D): the move searched alone, six plies deeper, with its continuation, before the positions
+  left; the card then says *searched longer: +0.05 at depth 30* and the line.
+
+Space pauses and resumes the search; *Delete…* removes it, and the analyses it made stay kept.
 
 ## The Training page
 

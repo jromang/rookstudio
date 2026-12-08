@@ -266,7 +266,7 @@ void App::drawToRepertoire() {
     const auto& plan = t.plan;
     if (own_keys && keyboard::enterPressed() && !plan.empty()) addToRepertoire();
 
-    const ui::TopicRegion topic(guide::topics::OpeningsPage);
+    const ui::TopicRegion topic(guide::topics::ToRepertoire);
     const ui::Card card("##to_repertoire");
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
     // Its title, and ✕ at the right.

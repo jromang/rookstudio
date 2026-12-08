@@ -24,6 +24,7 @@
 #include "app.hpp"
 #include "board_text.hpp"
 #include "dossier.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "repairs.hpp"
@@ -875,6 +876,7 @@ void App::drawBoardOpeningName(float width, bool right) {
         ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
         ImGui::SetTooltip("%s", trf("{}\nA click: it in the openings catalogue", whole).c_str());
     }
+    ui::topic(guide::topics::OpeningsCatalogue);
     if (ImGui::IsItemClicked()) showCatalogue(openingsCatalogue().place(*named));
 }
 

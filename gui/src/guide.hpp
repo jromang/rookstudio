@@ -105,6 +105,15 @@ inline constexpr const char* ReadWithoutCopy    = "tournaments-and-pgn-files";
 inline constexpr const char* OpeningsPage       = "the-openings-page";
 inline constexpr const char* TheoryStudies      = "theory-studies";
 inline constexpr const char* Training           = "training-a-repertoire";
+// Batch 6 (mockup M23): the openings.
+inline constexpr const char* OpeningsCatalogue  = "the-openings-catalogue";
+inline constexpr const char* OpeningCharacter   = "an-openings-character";
+inline constexpr const char* NewRepertoire      = "a-new-repertoire";
+inline constexpr const char* RepertoireTree     = "the-repertoires-tree-and-important-moves";
+inline constexpr const char* ToRepertoire       = "a-game-into-the-repertoire";
+inline constexpr const char* InYourLines        = "in-your-lines-and-followed-positions";
+inline constexpr const char* Novelties          = "novelties-along-a-line";
+inline constexpr const char* BookEditing        = "editing-a-book-and-a-book-that-learns";
 inline constexpr const char* TrainingPage       = "the-training-page";
 inline constexpr const char* DayReview          = "the-days-review";
 inline constexpr const char* Puzzles            = "puzzles";

@@ -96,7 +96,7 @@ board3d::Overlay overlayOf(const BoardDecor& decor, const std::array<chess::Piec
     board3d::Overlay o;
     o.markColour  = BOARD_TARGET;
     o.checkColour = BOARD_CHECK;
-    if (decor.last_move) {
+    if (decor.last_move && *decor.last_move != chess::Move::NULL_MOVE) {  // a null move (#183): none
         o.addTint(decor.last_move->from().index(), colours.highlight);
         o.addTint(displayedTarget(*decor.last_move).index(), colours.highlight);
     }

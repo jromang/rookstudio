@@ -229,6 +229,31 @@ TEST_CASE("score sheet: two moves swapped with the side's next one") {
     CHECK(tree.main.moves[6].san == "O-O");
 }
 
+TEST_CASE("score sheet: a pair written twice, dropped, the rest played (#183)") {
+    // 2.Nf3 Nc6 copied twice: the knights stand on f3 and c6 already, and without the copy the sheet plays on.
+    auto tree = typed(readSheetMoves("1.e4 e5 2.Nf3 Nc6 3.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6", ClockReading::HoursMinutes));
+    REQUIRE(tree.main.moves.size() == 4);
+    REQUIRE(tree.main.pending.size() == 6);
+    const auto search = findRepairs(lineEnd(tree, -1, false), tree.main.pending);
+    REQUIRE_FALSE(search.candidates.empty());
+    const auto& twice = search.candidates.front();
+    CHECK(twice.kind == RepairKind::Twice);
+    CHECK(twice.moves.empty());
+    CHECK(twice.consumed == 2);
+    CHECK(twice.plays == 5);
+    CHECK(twice.stop == -1);
+    CHECK(applyRepair(tree, -1, false, twice) == 4);
+    CHECK(tree.main.pending.empty());
+    std::string line;
+    for (const auto& m : tree.main.moves) line += (line.empty() ? "" : " ") + m.san;
+    CHECK(line == "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6");
+    // Not offered when nothing plays after the pair: dropping it would leave nothing to play.
+    auto other = typed(readSheetMoves("1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Nc3 Nf6", ClockReading::HoursMinutes));
+    REQUIRE(other.main.moves.size() == 6);
+    const auto found = findRepairs(lineEnd(other, -1, false), other.main.pending);
+    for (const auto& c : found.candidates) CHECK(c.kind != RepairKind::Twice);
+}
+
 TEST_CASE("score sheet: the capture sign, missing or written where nothing is taken") {
     auto tree = typed(readSheetMoves("1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bc6 dxc6 5.O-O", ClockReading::HoursMinutes));
     REQUIRE(tree.main.moves.size() == 6);

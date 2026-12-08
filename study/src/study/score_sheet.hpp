@@ -140,6 +140,18 @@ int replayPending(GameTree& tree, int line, bool chess960);
 std::pair<int, int> rewriteLine(GameTree& tree, int line, bool chess960, int ply, int remove,
                                 const std::vector<chess::Move>& insert);
 
+// A variation's moves inserted into the line it branches from (#183, mockup M24, board "Annotator", point 8), at the
+// position where it leaves it: they come before that line's moves, which are replayed after them as rewriteLine()
+// replays them (the first that no longer plays waits, with those after it). The variation goes, its moves now the
+// line's, their notes with them (a comment before its first move joins the comment after the move before); the
+// variations branching from its moves follow them, its moves waiting go. `line` none when `variation` is no variation.
+struct Inserted {
+    std::optional<int> line;  // the line the moves went into, as numbered after
+    int moves   = 0;          // inserted
+    int waiting = 0;          // the line's moves waiting now
+};
+Inserted insertVariation(GameTree& tree, int variation, bool chess960);
+
 // --- The moves most likely meant ---
 
 // What a candidate changes of the sheet, the order of the tie-break after the moves it lets play and the material
@@ -153,14 +165,18 @@ enum class RepairKind : uint8_t {
     Piece,    // another piece of the same kind: the knight from f3, not from b1
     Swap,     // the move swapped with the side's next one
     Pair,     // a move of each side forgotten before it
+    // The move and the next one played already (#183): each takes a piece to a square where a piece of its kind and
+    // side stands, and dropped, they let the rest play (a pair written twice, a variation's moves inserted before
+    // the same moves). It plays no move: first among those that let the sheet play as far, as it changes none typed.
+    Twice,
 };
 
 struct RepairCandidate {
     RepairKind kind = RepairKind::Letter;
     // The moves played in place of the first move waiting: one move; a swap's three (the side's next move, the reply,
-    // then the first); a pair's two moves, then the first move waiting itself.
+    // then the first); a pair's two moves, then the first move waiting itself; none for a pair played twice.
     std::vector<chess::Move> moves;
-    int consumed = 1;   // the moves waiting they stand for: 1, a swap's 3
+    int consumed = 1;   // the moves waiting they stand for: 1, a swap's 3, a pair played twice's 2
     int plays    = 0;   // the moves waiting after the first that then play
     int stop     = -1;  // the index among the moves waiting of the first that does not (-1: all play)
     std::string reach;  // the move they stop at ("20.Qh5"), or the last one when all play ("37.c7"), numbered
@@ -196,7 +212,8 @@ void orderPairFirsts(RepairCandidate& pair, const std::vector<chess::Move>& orde
 
 // The candidate applied to `line`, whose moves waiting it repairs: its moves played after the line's end (a pair's
 // first move `first`, one of `firsts`, when given), the moves waiting they stand for taken away with their times on
-// the moves that take their place, the others replayed. Returns the moves played.
+// the moves that take their place, the others replayed (a pair played twice: dropped, the others replayed). Returns
+// the moves played.
 int applyRepair(GameTree& tree, int line, bool chess960, const RepairCandidate& candidate,
                 std::optional<chess::Move> first = std::nullopt);
 

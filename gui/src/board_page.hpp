@@ -20,6 +20,7 @@
 
 #include <study/comment_langs.hpp>
 #include <study/comment_links.hpp>
+#include <study/game_clean.hpp>
 #include <study/game_tree.hpp>
 #include <tour/pgn_index.hpp>
 
@@ -90,6 +91,7 @@ struct BoardSettings {
     bool nag_more               = true;  // the bar's third group of symbols, the play's, unfolded (#182)
     bool wheel_moves            = false;  // the mouse wheel over the board goes through the moves (#187)
     unsigned clean_parts        = 0;      // what the last cleaning took out (a bit each, by CleanPart: #184)
+    int clean_plies             = CUT_PLIES;  // the length its long variations were cut to (#183)
     int replay_pace             = 2;      // a game replayed by itself (#196): seconds a move, 1, 2, 4 or 8
     bool display_loop           = true;   // the display of a list starting again after its last game
     AnnotateSettings annotate;            // what "Annotate the game" writes (#205)
@@ -104,7 +106,8 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_t
                                                 review_ceiling_ms, game_first, game_second, first_clock, second_clock,
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed, nag_more,
-                                                wheel_moves, clean_parts, replay_pace, display_loop, annotate)
+                                                wheel_moves, clean_parts, clean_plies, replay_pace, display_loop,
+                                                annotate)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif
@@ -454,6 +457,8 @@ struct BoardPage {
 // The notation's ids of the moves waiting of a score sheet (#166): from here, by their index; beyond those of the
 // moves, the comments and their links (view_board.cpp).
 inline constexpr int PENDING_IDS = (1 << 30) + (1 << 29) + (1 << 28);
+// The ids of the variations' fold marks (#183), by their number; past the comment editor's tabs (view_board.cpp).
+inline constexpr int FOLD_IDS = PENDING_IDS + (1 << 27) + (1 << 26) + (1 << 25);
 
 // The board's game before a change, which Ctrl+Z brings back.
 [[nodiscard]] BoardPage::Snapshot boardSnapshot(const BoardPage& b);

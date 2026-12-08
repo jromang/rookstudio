@@ -3120,6 +3120,11 @@ void App::drawBoardMoves(float height) {
         const auto id_of    = [](int line, int ply) { return (line + 1) * 100000 + ply; };
         const int owner     = b.ply > 0 ? ownerOf(b.tree, b.line, b.ply - 1) : -2;
         const ImU32 var_col = ImGui::GetColorU32(ImGuiCol_Text, 0.62f);
+        // The cursor gone into a folded variation (a click, the arrows, a search, Ctrl+G) unfolds it (#183).
+        if (chessBoard()) {
+            if (owner >= 0) unfoldTo(b.tree, owner);
+            drawFoldButtons();
+        }
         std::vector<NotationItem> items;
         // In the Chess space: the comments, word by word, and the field where one is written.
         const bool proto        = chessBoard();
@@ -3301,7 +3306,15 @@ void App::drawBoardMoves(float height) {
                                                "link");
             f.colour      = e.assistant ? assistant_col : comment_col;
             f.indent      = indent;
+            std::vector<NotationItem> under;  // its spelling (#183): the words unknown underlined, a dictionary offered
+            spellField(f, under, indent);
             items.push_back(std::move(f));
+            for (auto& u : under) items.push_back(std::move(u));
+            if (!under.empty()) {  // a line of their own
+                NotationItem cut;
+                cut.kind = NotationItem::Kind::Break;
+                items.push_back(std::move(cut));
+            }
         };
         int last_book = -1;
         for (int i = 0; i < static_cast<int>(main.moves.size()) && main.moves[static_cast<std::size_t>(i)].book; ++i)
@@ -3320,6 +3333,24 @@ void App::drawBoardMoves(float height) {
 
         // In the Chess space, letters rather than figurines are the language's (#66).
         const bool letters = chessBoard() && !appearance::current().figurines;
+        // In the Chess space, each variation on a line of its own, a step further in and in its depth's colour, folded
+        // or not (#183); the line it leaves goes on under it.
+        const float step = proto ? px(16) : px(10);
+        // A variation's moves start after its fold mark, on its lines that wrap too.
+        const auto indent_of = [&](int depth) {
+            return step * static_cast<float>(depth) + (proto && depth > 0 ? px(14) : 0.0f);
+        };
+        bool after_var    = false;
+        const auto resume = [&] {
+            if (!std::exchange(after_var, false) || items.empty()) return;
+            const auto last = items.back().kind;
+            if (last == NotationItem::Kind::Diagram || last == NotationItem::Kind::Block ||
+                last == NotationItem::Kind::Field)
+                return;  // a line of its own already ends there
+            NotationItem cut;
+            cut.kind = NotationItem::Kind::Break;
+            items.push_back(std::move(cut));
+        };
 
         const std::function<void(int, int, chess::Board, int)> emit = [&](int line, int base, chess::Board at,
                                                                           int depth) {
@@ -3328,15 +3359,16 @@ void App::drawBoardMoves(float height) {
             for (std::size_t i = 0; i < moves.size(); ++i) {
                 const auto& m = moves[i];
                 const int ply = base + static_cast<int>(i);  // the position before it
+                resume();
                 const bool editing =
                     proto && b.comment_edit && b.comment_edit->line == line && b.comment_edit->ply == ply + 1;
                 if (proto && editing && b.comment_edit->before) {
-                    field(px(10) * static_cast<float>(depth));
+                    field(indent_of(depth));
                     number = true;
                 } else if (proto && study::hasText(m.notes.before, m.notes.before_langs)) {
                     const auto shown = shownOf(m.notes.before, m.notes.before_langs);
-                    words(shown.text, px(10) * static_cast<float>(depth), line, ply + 1, true, false);
-                    langPills(m.notes.before_langs, shown, px(10) * static_cast<float>(depth));
+                    words(shown.text, indent_of(depth), line, ply + 1, true, false);
+                    langPills(m.notes.before_langs, shown, indent_of(depth));
                     number = true;
                 }
                 // A sacrifice or a combination marked (#170): a pill in front of the move.
@@ -3348,7 +3380,7 @@ void App::drawBoardMoves(float height) {
                     sac.text   = TR("sac.");
                     sac.colour = IM_COL32(214, 106, 40, 255);
                     sac.id     = id_of(line, ply + 1);
-                    sac.indent = px(10) * static_cast<float>(depth);
+                    sac.indent = indent_of(depth);
                     items.push_back(std::move(sac));
                     number = true;
                 }
@@ -3360,7 +3392,7 @@ void App::drawBoardMoves(float height) {
                         sign.kind   = NotationItem::Kind::Text;
                         sign.text   = nagText(nag);
                         sign.id     = id_of(line, ply + 1);
-                        sign.indent = px(10) * static_cast<float>(depth);
+                        sign.indent = indent_of(depth);
                         items.push_back(std::move(sign));
                         number = true;
                     }
@@ -3368,17 +3400,19 @@ void App::drawBoardMoves(float height) {
                     NotationItem n;
                     n.kind = NotationItem::Kind::Number;
                     n.text = std::to_string(at.fullMoveNumber()) + (at.sideToMove() == chess::Color::WHITE ? "." : "…");
-                    n.indent = px(10) * static_cast<float>(depth);
+                    n.indent = indent_of(depth);
+                    if (proto && line >= 0) n.colour = variationColour(depth);
                     items.push_back(std::move(n));
                 }
                 number = false;
                 NotationItem item;
-                item.text = m.san.empty() ? chess::uci::moveToSan(at, m.move) : m.san;
+                item.text = m.san.empty() ? moveSan(at, m.move) : m.san;
                 if (letters) item.text = localSan(item.text);
+                if (proto && isNullMove(m.move)) item.text = "—";  // a null move (#183), "--" in the PGN
                 item.id      = id_of(line, ply + 1);
                 item.current = line == owner && ply + 1 == b.ply;
-                item.indent  = px(10) * static_cast<float>(depth);
-                if (line >= 0) item.colour = var_col;
+                item.indent  = indent_of(depth);
+                if (line >= 0) item.colour = proto ? variationColour(depth) : var_col;
                 if (line < 0 && m.book) item.colour = ImGui::GetColorU32(ImGuiCol_TextDisabled);
                 if (line < 0 && static_cast<std::size_t>(ply) < b.judged.size()) {
                     const auto j = b.judged[static_cast<std::size_t>(ply)].judgement;
@@ -3402,6 +3436,11 @@ void App::drawBoardMoves(float height) {
                         sign.kind = NotationItem::Kind::Text;
                         sign.text = nagText(nag);
                         sign.id   = id_of(line, ply + 1);  // its move's: a click shows it, hovered it is named
+                        if (nag == study::DIAGRAM_NAG) {   // a diagram marked (#183): ⊞, drawn
+                            sign.text.clear();
+                            sign.icon   = ui::Icon::Grid;
+                            sign.colour = ui::ACCENT;
+                        }
                         items.push_back(std::move(sign));
                     }
                     // A tournament engine's evaluation (White's) and depth beside its move, the rest on hovering it
@@ -3425,7 +3464,7 @@ void App::drawBoardMoves(float height) {
                             items.push_back(std::move(t));
                         }
                     }
-                    const float indent = px(10) * static_cast<float>(depth);
+                    const float indent = indent_of(depth);
                     if (editing && !b.comment_edit->before && !b.comment_edit->assistant) {
                         field(indent);
                         number = true;
@@ -3450,6 +3489,15 @@ void App::drawBoardMoves(float height) {
                         number = true;
                     }
                 }
+                // A diagram after the move, marked or a key moment of the review (#183).
+                if (proto) {
+                    auto after = at;
+                    playMove(after, m.move);
+                    const bool key = line < 0 && static_cast<std::size_t>(ply) < b.judged.size() &&
+                                     (b.judged[static_cast<std::size_t>(ply)].judgement == Judgement::Mistake ||
+                                      b.judged[static_cast<std::size_t>(ply)].judgement == Judgement::Blunder);
+                    if (diagramAfter(items, after, m, key, id_of(line, ply + 1), indent_of(depth))) number = true;
+                }
                 if (line < 0 && ply == last_book && last_book + 1 < static_cast<int>(main.moves.size())) {
                     NotationItem book;
                     book.kind   = NotationItem::Kind::Text;
@@ -3461,6 +3509,31 @@ void App::drawBoardMoves(float height) {
                 for (std::size_t v = 0; v < b.tree.variations.size(); ++v) {
                     const auto& var = b.tree.variations[v];
                     if (var.parent != line || var.from != ply || var.moves.empty()) continue;
+                    if (proto) {                  // #183
+                        after_var       = false;  // its head starts a line of its own already
+                        const float in  = indent_of(depth + 1);
+                        const ImU32 col = variationColour(depth + 1);
+                        if (!variationHead(items, static_cast<int>(v), at, depth + 1,
+                                           step * static_cast<float>(depth + 1), letters)) {
+                            NotationItem open;
+                            open.kind   = NotationItem::Kind::Text;
+                            open.text   = "(";
+                            open.colour = col;
+                            open.indent = in;
+                            items.push_back(std::move(open));
+                            emit(static_cast<int>(v), ply, at, depth + 1);
+                            NotationItem close;
+                            close.kind   = NotationItem::Kind::Text;
+                            close.text   = ")";
+                            close.colour = col;
+                            close.indent = in;
+                            close.glue   = true;  // never alone on a line
+                            items.push_back(std::move(close));
+                        }
+                        after_var = true;
+                        number    = true;
+                        continue;
+                    }
                     NotationItem open;
                     open.kind   = NotationItem::Kind::Text;
                     open.text   = "(";
@@ -3475,10 +3548,12 @@ void App::drawBoardMoves(float height) {
                     items.push_back(std::move(close));
                     number = true;
                 }
-                at.makeMove<true>(m.move);
+                playMove(at, m.move);
             }
             // A score sheet's moves waiting after the line's last move, in orange (#166).
-            if (proto) pendingItems(line, at, px(10) * static_cast<float>(depth), items, depth);
+            if (proto && !(line < 0 ? main.pending : b.tree.variations[static_cast<std::size_t>(line)].pending).empty())
+                resume();
+            if (proto) pendingItems(line, at, indent_of(depth), items, depth);
         };
         if (proto && study::hasText(main.pre_comment, main.pre_langs)) {
             const auto shown = shownOf(main.pre_comment, main.pre_langs);
@@ -3486,6 +3561,7 @@ void App::drawBoardMoves(float height) {
             langPills(main.pre_langs, shown, 0);
         }
         emit(-1, 0, boardAt(main, b.chess960, 0), 0);
+        resume();
         if (!main.result.empty() && main.result != "*") {
             NotationItem result;
             result.kind = NotationItem::Kind::Text;
@@ -3524,9 +3600,13 @@ void App::drawBoardMoves(float height) {
         }
         // A tab of the comment's languages clicked, or "+ a language" (#190): the field, left for it, stays open.
         const bool tab_clicked = b.comment_edit && ev.clicked >= kTabIds && ev.clicked <= kAddLangId;
-        if (ev.field_done && !b.link_card && !b.lang_card && !tab_clicked) boardCommentDone();
-        if (ev.field_cancelled && !b.link_card && !b.lang_card) b.comment_edit.reset();
+        // Its spelling's menu on a word, or the card of a dictionary (#183): the field, left for them, stays open.
+        const bool spelling = spellEvents(ev.clicked, ev.hovered, ev.field_right_click);
+        if (ev.field_done && !b.link_card && !b.lang_card && !tab_clicked && !spelling) boardCommentDone();
+        if (ev.field_cancelled && !b.link_card && !b.lang_card && !spelling) b.comment_edit.reset();
         if (b.comment_edit) b.comment_edit->focus = b.comment_edit->end = b.comment_edit->reload = false;
+        drawSpellPopups();
+        if (b.comment_edit && std::exchange(spell_.refocus, false)) b.comment_edit->focus = b.comment_edit->end = true;
         if (tab_clicked && ev.clicked == kAddLangId)
             openCommentLangCard();
         else if (tab_clicked)
@@ -3594,7 +3674,14 @@ void App::drawBoardMoves(float height) {
             ImGui::PopTextWrapPos();
             ImGui::EndTooltip();
         }
-        if (const auto* p = pill(ev.clicked)) {
+        const bool fold_mark =
+            ev.clicked >= FOLD_IDS && ev.clicked - FOLD_IDS < static_cast<int>(b.tree.variations.size());
+        if (fold_mark) {  // a variation's ▸ ▾, or what a folded one hides (#183)
+            const int v = ev.clicked - FOLD_IDS;
+            boardFoldVariation(v, !b.tree.variations[static_cast<std::size_t>(v)].folded);
+        } else if (ev.clicked >= FOLD_IDS) {
+            // The spelling's offer under the comment field: spellEvents() above.
+        } else if (const auto* p = pill(ev.clicked)) {
             b.lang_shown[p->key] = p->lang;  // never written: the reader's choice
         } else if (ev.clicked >= kTabIds) {
             // The comment editor's tabs: above.
@@ -3643,6 +3730,18 @@ void App::drawBoardMoves(float height) {
                 ImGui::EndTooltip();
             }
         }
+        // A variation's fold mark (#183).
+        if (ev.hovered >= FOLD_IDS && ev.hovered - FOLD_IDS < static_cast<int>(b.tree.variations.size())) {
+            const bool folded = b.tree.variations[static_cast<std::size_t>(ev.hovered - FOLD_IDS)].folded;
+            const auto key    = keys::name("fold_variation");
+            ImGui::SetTooltip("%s", folded ? trf("Unfold the variation{}\nOther programs call it expanding it",
+                                                 key.empty() ? std::string() : " · " + key)
+                                                 .c_str()
+                                           : trf("Fold the variation{} · {}: all but the line you are on\nOther "
+                                                 "programs call it collapsing it",
+                                                 key.empty() ? std::string() : " · " + key, keys::name("fold_others"))
+                                                 .c_str());
+        }
         // The symbols of a hovered move, named (#182): beside what the main line's move says, alone for a variation's.
         std::string symbols;
         if (proto && ev.hovered >= 0 && ev.hovered < kCommentIds)
@@ -3674,6 +3773,17 @@ void App::drawBoardMoves(float height) {
                 if (clocks && (m.clock_ms || m.notes.emt_ms)) tip += (tip.empty() ? "" : "\n") + clockTip(m);  // #166
                 if (!tip.empty()) ImGui::SetTooltip("%s", tip.c_str());
             }
+        }
+        // A null move (#183): what it is.
+        if (proto && ev.hovered > 0 && ev.hovered < kCommentIds) {
+            const auto hovered = lineOf(b.tree, ev.hovered / 100000 - 1);
+            const int i        = ev.hovered % 100000 - 1;
+            if (i >= 0 && i < static_cast<int>(hovered.moves.size()) &&
+                isNullMove(hovered.moves[static_cast<std::size_t>(i)].move))
+                ImGui::SetTooltip("%s", trf("A null move: the side to move passes, to show what the other threatens "
+                                            "({}). Written -- in the PGN.",
+                                            keys::name("null_move"))
+                                            .c_str());
         }
         // A variation's move: promote it, remove it.
         if (ev.right_clicked >= 0 && ev.right_clicked < kCommentIds && ev.right_clicked / 100000 > 0) {
@@ -3708,7 +3818,8 @@ void App::drawBoardMoves(float height) {
         if (ImGui::BeginPopup("##move_menu")) {
             ImGui::TextDisabled("%s", boardMoveLabel(move_menu_ply_).c_str());
             to_repertoire_item(-1, move_menu_ply_);
-            pairMenuItems(-1, move_menu_ply_);  // a score sheet's pair inserted or taken out (#166)
+            pairMenuItems(-1, move_menu_ply_);       // a score sheet's pair inserted or taken out (#166)
+            annotatorMenuItems(-1, move_menu_ply_);  // the game starts here (#183)
             ImGui::EndPopup();
         }
         if (ImGui::BeginPopup("##engine_move_menu")) {
@@ -3736,6 +3847,7 @@ void App::drawBoardMoves(float height) {
                     ImGui::SetTooltip("%s", TR("The engine's comment as the PGN has it: every field the tournament "
                                                "wrote."));
                 to_repertoire_item(-1, ply);
+                annotatorMenuItems(-1, ply);  // #183
             }
             ImGui::EndPopup();
         }
@@ -3766,7 +3878,8 @@ void App::drawBoardMoves(float height) {
                 ImGui::SetClipboardText(pvToSan(boardAt(line, b.chess960, var.from), own, own.size()).c_str());
             }
             to_repertoire_item(b.menu_line, move_menu_ply_);
-            pairMenuItems(b.menu_line, move_menu_ply_);  // #166
+            pairMenuItems(b.menu_line, move_menu_ply_);       // #166
+            annotatorMenuItems(b.menu_line, move_menu_ply_);  // its moves inserted (#183)
             ImGui::EndPopup();
         }
     }

@@ -9,6 +9,7 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include "comment_langs.hpp"
 #include "game_tree.hpp"
 #include "pgn_lexer.hpp"
 #include "pgn_reader.hpp"
@@ -182,7 +183,7 @@ std::vector<PendingMove>& pendingOf(GameTree& tree, int line) {
 ReplayMove replayed(const chess::Board& board, const chess::Move& m, const PendingMove* times) {
     ReplayMove rm;
     rm.move  = m;
-    rm.san   = chess::uci::moveToSan(board, m);
+    rm.san   = moveSan(board, m);
     rm.mover = board.sideToMove();
     if (times) {
         rm.clock_ms     = times->clock_ms;
@@ -207,9 +208,9 @@ std::size_t replayKept(std::vector<ReplayMove>& moves, chess::Board board) {
         }
         if (!now) break;
         m.move  = *now;
-        m.san   = chess::uci::moveToSan(board, *now);
+        m.san   = moveSan(board, *now);
         m.mover = board.sideToMove();
-        board.makeMove<true>(*now);
+        playMove(board, *now);
     }
     moves.resize(k);
     return k;
@@ -299,6 +300,9 @@ SanParts sanParts(std::string_view written) {
 }
 
 std::optional<chess::Move> sheetMove(const chess::Board& board, std::string_view san) {
+    // A null move (#183) passes, but never in check.
+    if (san == NULL_MOVE_SAN || san == "Z0")
+        return board.inCheck() ? std::nullopt : std::optional<chess::Move>(chess::Move(chess::Move::NULL_MOVE));
     return matchParts(board, sanParts(san));
 }
 
@@ -675,7 +679,7 @@ SheetReplay replaySheet(chess::Board board, const std::vector<PendingMove>& move
             break;
         }
         r.played.push_back(replayed(board, *m, &moves[i]));
-        board.makeMove<true>(*m);
+        playMove(board, *m);
     }
     return r;
 }
@@ -722,7 +726,7 @@ std::pair<int, int> rewriteLine(GameTree& tree, int line, bool chess960, int ply
     auto board = boardAt(lineOf(tree, line), chess960, ply);
     for (const auto& m : insert) {
         list.push_back(replayed(board, m, nullptr));
-        board.makeMove<true>(m);
+        playMove(board, m);
     }
     const int shift = static_cast<int>(insert.size()) - remove;
     // The rest replayed by its SANs, its notes kept.
@@ -781,6 +785,67 @@ std::pair<int, int> rewriteLine(GameTree& tree, int line, bool chess960, int ply
             if (gone[static_cast<std::size_t>(v)]) --now;
     dropVariations(tree, gone);
     return {now, waiting};
+}
+
+Inserted insertVariation(GameTree& tree, int variation, bool chess960) {
+    Inserted out;
+    if (variation < 0 || variation >= static_cast<int>(tree.variations.size())) return out;
+    // Set aside while the line is rewritten: the variation, and those branching from it straight off. rewriteLine()
+    // leaves lines whose parent is none of the tree's.
+    constexpr int ITSELF = -100, ITS_OWN = -101;
+    auto& var                           = tree.variations[static_cast<std::size_t>(variation)];
+    const int parent                    = var.parent;
+    const int from                      = var.from;
+    const std::vector<ReplayMove> moves = var.moves;
+    var.parent                          = ITSELF;
+    for (auto& v : tree.variations)
+        if (v.parent == variation) v.parent = ITS_OWN;
+    std::vector<chess::Move> insert;
+    insert.reserve(moves.size());
+    for (const auto& m : moves) insert.push_back(m.move);
+    const auto [now, waiting] = rewriteLine(tree, parent, chess960, from, 0, insert);
+    // Its moves' notes and data, the same moves from the same positions.
+    auto& list     = movesOf(tree, now);
+    const int base = now < 0 ? 0 : tree.variations[static_cast<std::size_t>(now)].from;
+    const int at   = from - base;
+    const bool put = at >= 0 && static_cast<std::size_t>(at) + moves.size() <= list.size();
+    for (std::size_t i = 0; put && i < moves.size(); ++i) list[static_cast<std::size_t>(at) + i] = moves[i];
+    // A comment before its first move: only a line's first move keeps one; else it joins the move before's after it.
+    if (put && at > 0 && !moves.empty() && hasText(moves.front().notes.before, moves.front().notes.before_langs)) {
+        auto& first = list[static_cast<std::size_t>(at)].notes;
+        auto& prev  = list[static_cast<std::size_t>(at - 1)].notes;
+        if (!first.before.empty()) prev.after = prev.after.empty() ? first.before : prev.after + " " + first.before;
+        for (auto& l : first.before_langs) {
+            const auto same = std::find_if(prev.after_langs.begin(), prev.after_langs.end(),
+                                           [&](const LangText& p) { return p.lang == l.lang; });
+            if (same == prev.after_langs.end())
+                prev.after_langs.push_back(std::move(l));
+            else
+                same->text += " " + l.text;
+        }
+        first.before.clear();
+        first.before_langs.clear();
+    }
+    // The variation itself goes; those of its moves branch from the line now.
+    std::vector<int> index(tree.variations.size(), -1);
+    std::vector<Variation> kept;
+    for (std::size_t v = 0; v < tree.variations.size(); ++v) {
+        if (tree.variations[v].parent == ITSELF) continue;
+        index[v] = static_cast<int>(kept.size());
+        kept.push_back(std::move(tree.variations[v]));
+    }
+    const int line = now < 0 ? -1 : index[static_cast<std::size_t>(now)];
+    for (auto& v : kept) {
+        if (v.parent == ITS_OWN)
+            v.parent = line;
+        else if (v.parent >= 0)
+            v.parent = index[static_cast<std::size_t>(v.parent)];
+    }
+    tree.variations = std::move(kept);
+    out.line        = line;
+    out.moves       = put ? static_cast<int>(moves.size()) : 0;
+    out.waiting     = waiting;
+    return out;
 }
 
 // --- The moves most likely meant ---
@@ -861,6 +926,24 @@ RepairSearch findRepairs(const chess::Board& board, const std::vector<PendingMov
                     out.candidates.push_back(std::move(c));
                 }
             }
+        }
+    }
+    // The move and the next one played already (#183): each to a square that holds a piece of its kind and side.
+    if (parts.size() >= 3 && t.ok && !t.castle_short && !t.castle_long && t.to >= 0 && parts[1].ok &&
+        !parts[1].castle_short && !parts[1].castle_long && parts[1].to >= 0 &&
+        board.at(chess::Square(t.to)) == chess::Piece(t.piece, side) &&
+        board.at(chess::Square(parts[1].to)) == chess::Piece(parts[1].piece, ~side)) {
+        const auto tail = playsFrom(board, parts, pending, 2);
+        if (tail.n > 0) {
+            RepairCandidate c;
+            c.kind             = RepairKind::Twice;
+            c.consumed         = 2;
+            c.plays            = 1 + tail.n;
+            const auto stopped = 2 + static_cast<std::size_t>(tail.n);
+            c.stop             = stopped < parts.size() ? static_cast<int>(stopped) : -1;
+            c.reach            = tail.reach;
+            c.material         = materialAfter(board, board, parts, 2, side);
+            out.candidates.push_back(std::move(c));
         }
     }
     int best_single = -1;
@@ -960,8 +1043,12 @@ void rankRepairs(std::vector<RepairCandidate>& candidates, const chess::Board& b
     };
     std::stable_sort(candidates.begin(), candidates.end(), [&](const RepairCandidate& a, const RepairCandidate& b) {
         if (a.plays != b.plays) return a.plays > b.plays;
+        // A pair played twice changes no move typed: first among those that let the sheet play as far.
+        const bool a_twice = a.kind == RepairKind::Twice, b_twice = b.kind == RepairKind::Twice;
+        if (a_twice != b_twice) return a_twice;
         if (a.material != b.material) return a.material > b.material;
         if (place(a) != place(b)) return place(a) < place(b);
+        if (a.moves.empty() || b.moves.empty()) return a.moves.size() < b.moves.size();
         return chess::uci::moveToSan(board, a.moves.front()) < chess::uci::moveToSan(board, b.moves.front());
     });
 }
@@ -981,8 +1068,12 @@ void orderPairFirsts(RepairCandidate& pair, const std::vector<chess::Move>& orde
 int applyRepair(GameTree& tree, int line, bool chess960, const RepairCandidate& candidate,
                 std::optional<chess::Move> first) {
     auto& pending = pendingOf(tree, line);
-    if (pending.empty() || candidate.moves.empty() || static_cast<std::size_t>(candidate.consumed) > pending.size())
-        return 0;
+    if (pending.empty() || static_cast<std::size_t>(candidate.consumed) > pending.size()) return 0;
+    if (candidate.kind == RepairKind::Twice) {  // dropped, the rest replayed
+        pending.erase(pending.begin(), pending.begin() + candidate.consumed);
+        return replayPending(tree, line, chess960);
+    }
+    if (candidate.moves.empty()) return 0;
     auto board = lineEnd(tree, line, chess960);
     std::vector<std::pair<chess::Move, const PendingMove*>> plays;
     if (candidate.kind == RepairKind::Pair) {

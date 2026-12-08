@@ -17,6 +17,7 @@
 #include "assistant_service.hpp"
 #include "board_text.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "lichess_arenas_page.hpp"
 #include "lichess_bot_page.hpp"
 #include "lichess_months.hpp"
@@ -303,6 +304,27 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             if (const auto into = enterVariation(board_.tree, board_.line, board_.ply))
                 showBoardLine(into->first, into->second);
         });
+        // The annotator's tools (#183, M24, board "Annotator").
+        const auto key = [](const char* id) {
+            const auto k = keys::name(id);
+            return k.empty() ? std::string() : " · " + k;
+        };
+        if (!board_.tree.variations.empty()) {
+            add(TR("Fold all variations"), TR("Board"), [this] { boardFoldAll(true); });
+            add(TR("Fold all but this line") + key("fold_others"), TR("Board"), [this] { boardFoldOthers(); });
+            add(TR("Unfold all variations"), TR("Board"), [this] { boardFoldAll(false); });
+            add(TR("Fold or unfold this variation") + key("fold_variation"), TR("Board"), [this] { boardFoldHere(); });
+        }
+        if (sheetBoard()) add(TR("Play a null move") + key("null_move"), TR("Board"), [this] { boardNullMove(); });
+        if (board_.ply > 0) {
+            add(TR("Mark a diagram after this move") + key("diagram"), TR("Board"), [this] { boardToggleDiagram(); });
+            const int owner = ownerOf(board_.tree, board_.line, board_.ply - 1);
+            if (sheetBoard() && owner < 0)
+                add(TR("The game starts here"), TR("Board"), [this] { boardStartHere(board_.ply); });
+            if (sheetBoard() && owner >= 0)
+                add(TR("Insert this variation's moves into the line it leaves"), TR("Board"),
+                    [this, owner] { boardInsertVariation(owner); });
+        }
     }
     // Each symbol of the bar by its name, on the move shown (#182).
     if (page_ == Page::Board && chessBoard() && board_.ply > 0)

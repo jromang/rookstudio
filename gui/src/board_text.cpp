@@ -250,12 +250,12 @@ std::string gamePgn(const ReplayGame& game, bool chess960) { return gamePgn(Game
 
 std::string gamePgn(const GameTree& tree, bool chess960) { return gamePgn(tree, chess960, nullptr); }
 
-std::string cleanedPgn(const std::string& pgn, unsigned parts, bool chess960, bool* taken) {
+std::string cleanedPgn(const std::string& pgn, unsigned parts, bool chess960, bool* taken, int cut_plies) {
     if (taken) *taken = false;
     auto read = study::readPgnGame(pgn);
     if (!read.tree) return pgn;
-    const auto went = cleanTree(*read.tree, parts, {});
-    int any         = went.variation_moves;
+    const auto went = cleanTree(*read.tree, parts, CleanScope{-1, -1, cut_plies});
+    int any         = went.variation_moves + went.cut_moves;
     for (const int n : went.of) any += n;
     if (any == 0) return pgn;
     if (taken) *taken = true;

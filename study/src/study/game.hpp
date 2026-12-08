@@ -134,6 +134,9 @@ struct Variation {
     int from   = 0;   // the position of that line it starts from: its first move instead of that line's move from+1
     std::vector<ReplayMove> moves;
     std::vector<PendingMove> pending;  // the moves of a score sheet waiting after its last move (#166)
+    // Shown folded in the Board's notation (#183): its first move and what it hides. Kept with the game while the
+    // program runs (Ctrl+Tab, the recent games), never written.
+    bool folded = false;
 };
 
 // A game and its variations.

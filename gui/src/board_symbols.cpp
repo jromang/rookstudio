@@ -5,6 +5,7 @@
 #include <study/nags.hpp>
 
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 
 namespace fcg {
 
@@ -44,6 +45,10 @@ std::span<const BarSymbol> barSymbols() {
 }
 
 std::string nagName(uint8_t nag) {
+    if (nag == study::DIAGRAM_NAG) {  // #183
+        const auto key = keys::name("diagram");
+        return key.empty() ? std::string(TR("A diagram after the move")) : trf("A diagram after the move · {}", key);
+    }
     for (const auto& s : barSymbols()) {
         if (s.nag == nag) return s.white ? TR(s.white) : TR(s.name);
         if (s.white && s.nag + 1 == nag) return TR(s.black);

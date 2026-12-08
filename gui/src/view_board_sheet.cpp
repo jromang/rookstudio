@@ -566,7 +566,10 @@ void App::takeRepair(std::size_t choice, std::optional<chess::Move> first) {
     if (!found || choice >= found->candidates.size() || !boardPending()) return;
     const auto candidate = found->candidates[choice];  // the search is made again by what it changes
     const auto end       = study::lineEnd(b.tree, b.line, b.chess960);
-    const auto label     = waitingLabel(end, chess::uci::moveToSan(end, first ? *first : candidate.moves.front()));
+    // A pair played twice (#183) plays no move: the two it drops name it.
+    const bool twice = candidate.kind == study::RepairKind::Twice && boardPending()->size() >= 2;
+    const auto label = twice ? waitingLabel(end, (*boardPending())[0].san) + " " + localSan((*boardPending())[1].san)
+                             : waitingLabel(end, chess::uci::moveToSan(end, first ? *first : candidate.moves.front()));
     auto before          = boardSnapshot();
     const int played     = study::applyRepair(b.tree, b.line, b.chess960, candidate, first);
     if (played == 0) {
@@ -580,6 +583,14 @@ void App::takeRepair(std::size_t choice, std::optional<chess::Move> first) {
     b.repair_hidden = false;
     b.message.clear();  // what the paste said is done
     const auto left = boardPending() ? boardPending()->size() : 0;
+    if (twice) {
+        boardToast(left > 0 ? trf("{} dropped, played already: {} · {} · Ctrl+Z takes it back", label,
+                                  trn("{} move played", "{} moves played", played, played),
+                                  trn("{} waits", "{} wait", left, left))
+                            : trf("{} dropped, played already: {} · Ctrl+Z takes it back", label,
+                                  trn("{} move played", "{} moves played", played, played)));
+        return;
+    }
     boardToast(left > 0 ? trf("{} taken: {} · {} · Ctrl+Z takes it back", label,
                               trn("{} move played", "{} moves played", played, played),
                               trn("{} waits", "{} wait", left, left))
@@ -719,6 +730,8 @@ void App::drawRepairPanel() {
             std::string label;
             auto at                 = end;
             const std::size_t count = c.kind == study::RepairKind::Pair ? 2 : 1;
+            if (c.kind == study::RepairKind::Twice && pending->size() >= 2)  // the two it drops (#183)
+                label = waitingLabel(end, (*pending)[0].san) + " " + localSan((*pending)[1].san);
             for (std::size_t k = 0; k < count && k < c.moves.size(); ++k) {
                 label += (k == 0 ? waitingLabel(at, chess::uci::moveToSan(at, c.moves[k]))
                                  : " " + localSan(chess::uci::moveToSan(at, c.moves[k])));
@@ -730,6 +743,8 @@ void App::drawRepairPanel() {
             if (chosen) ImGui::PopStyleColor();
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_NoNavOverride)) {
                 ImGui::SetTooltip("%s", TR("A click chooses it; Enter takes the one chosen · 1 to 4 choose too"));
+            }
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_NoNavOverride) && !c.moves.empty()) {
                 // Its moves shown on the board while the mouse is on it.
                 std::vector<std::string> uci;
                 for (const auto& m : c.moves) uci.push_back(chess::uci::moveToUci(m, b.chess960));
@@ -739,7 +754,7 @@ void App::drawRepairPanel() {
             ImGui::TableNextColumn();
             // Why it was offered.
             std::string reason;
-            const auto& m0 = c.moves.front();
+            const auto m0 = c.moves.empty() ? chess::Move() : c.moves.front();
             switch (c.kind) {
                 case study::RepairKind::Letter: {
                     const auto actual = end.at(m0.from()).type();
@@ -769,6 +784,9 @@ void App::drawRepairPanel() {
                     break;
                 case study::RepairKind::Pair:
                     reason = TR("a pair forgotten before it");
+                    break;
+                case study::RepairKind::Twice:
+                    reason = TR("already played: both dropped");
                     break;
             }
             // Wrapped in their cells, whatever their width: never cut.
@@ -865,7 +883,9 @@ void App::drawRepairPanel() {
     // The gestures: taking a candidate only when there is one.
     if (shown > 0) {
         const auto& c   = candidates[static_cast<std::size_t>(b.repair_choice)];
-        const auto take = trf("Take {}", waitingLabel(end, chess::uci::moveToSan(end, c.moves.front())));
+        const auto take = c.moves.empty() && pending->size() >= 2
+                              ? trf("Drop {} {}", waitingLabel(end, (*pending)[0].san), localSan((*pending)[1].san))
+                              : trf("Take {}", waitingLabel(end, chess::uci::moveToSan(end, c.moves.front())));
         ImGui::PushStyleColor(ImGuiCol_Button, ui::ACCENT);
         if (ImGui::Button(fmt::format("{} · {}", take, TR("Enter")).c_str()))
             takeRepair(static_cast<std::size_t>(b.repair_choice));
@@ -954,6 +974,7 @@ std::optional<chess::Move> App::repairArrow(const chess::Board& board) const {
     if (board.hash() != r.board.hash()) return std::nullopt;
     const auto choice =
         static_cast<std::size_t>(std::clamp(board_.repair_choice, 0, static_cast<int>(r.found->candidates.size()) - 1));
+    if (r.found->candidates[choice].moves.empty()) return std::nullopt;  // a pair played twice: nothing to play
     return r.found->candidates[choice].moves.front();
 }
 

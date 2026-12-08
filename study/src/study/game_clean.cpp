@@ -6,6 +6,7 @@
 
 #include "comment_langs.hpp"
 #include "game_marks.hpp"
+#include "game_tree.hpp"
 
 namespace fcg {
 
@@ -133,6 +134,56 @@ std::vector<bool> goingVariations(const GameTree& tree, const Scoped& scoped) {
     return going;
 }
 
+// The long variations' cut (#183): those of the scope longer than its length cut after it, and those that leave them
+// after the cut gone (with theirs).
+struct Cut {
+    std::vector<bool> cut, gone;
+};
+
+Cut longVariations(const GameTree& tree, const Scoped& scoped) {
+    const auto n      = tree.variations.size();
+    const int plies   = std::clamp(scoped.scope.cut_plies, CUT_PLIES_MIN, CUT_PLIES_MAX);
+    const auto inside = goingVariations(tree, scoped);
+    Cut out{std::vector<bool>(n, false), std::vector<bool>(n, false)};
+    for (std::size_t v = 0; v < n; ++v)
+        out.cut[v] = inside[v] && static_cast<int>(tree.variations[v].moves.size()) > plies;
+    for (bool more = true; more;) {
+        more = false;
+        for (std::size_t v = 0; v < n; ++v) {
+            const int p = tree.variations[v].parent;
+            if (out.gone[v] || p < 0) continue;
+            const auto& parent = tree.variations[static_cast<std::size_t>(p)];
+            if (out.gone[static_cast<std::size_t>(p)] ||
+                (out.cut[static_cast<std::size_t>(p)] && tree.variations[v].from >= parent.from + plies))
+                out.gone[v] = more = true;
+        }
+    }
+    for (std::size_t v = 0; v < n; ++v)
+        if (out.gone[v]) out.cut[v] = false;
+    return out;
+}
+
+// The variations a cleaning takes away: those of the scope with the variations, those after a cut with the long ones.
+std::vector<bool> removed(const GameTree& tree, unsigned parts, const Scoped& scoped) {
+    if (has(parts, CleanPart::Variations)) return goingVariations(tree, scoped);
+    if (has(parts, CleanPart::LongVariations)) return longVariations(tree, scoped).gone;
+    return std::vector<bool>(tree.variations.size(), false);
+}
+
+// The variations not marked gone kept, renumbered.
+void keepVariations(GameTree& tree, const std::vector<bool>& going) {
+    std::vector<int> number(tree.variations.size(), -1);
+    std::vector<Variation> kept;
+    for (std::size_t v = 0; v < tree.variations.size(); ++v)
+        if (!going[v]) {
+            number[v] = static_cast<int>(kept.size());
+            kept.push_back(std::move(tree.variations[v]));
+        }
+    for (auto& v : kept)
+        if (v.parent >= 0) v.parent = number[static_cast<std::size_t>(v.parent)];
+    tree.variations = std::move(kept);
+}
+
 }  // namespace
 
 CleanCount cleanCount(const GameTree& tree, CleanScope scope) {
@@ -147,13 +198,31 @@ CleanCount cleanCount(const GameTree& tree, CleanScope scope) {
             if (scoped.variation(static_cast<int>(v))) c.of[static_cast<std::size_t>(CleanPart::Variations)] += 1;
             c.variation_moves += static_cast<int>(tree.variations[v].moves.size());
         }
+    // The long ones cut, and the first of them in the notation's order.
+    const auto cut  = longVariations(tree, scoped);
+    const int plies = std::clamp(scope.cut_plies, CUT_PLIES_MIN, CUT_PLIES_MAX);
+    for (std::size_t v = 0; v < tree.variations.size(); ++v) {
+        const int size = static_cast<int>(tree.variations[v].moves.size());
+        if (cut.gone[v]) {
+            c.cut_moves += size;
+        } else if (cut.cut[v]) {
+            c.of[static_cast<std::size_t>(CleanPart::LongVariations)] += 1;
+            c.cut_moves += size - plies;
+        }
+    }
+    if (c[CleanPart::LongVariations] > 0)
+        for (const auto& [line, ply] : treeOrder(tree))
+            if (line >= 0 && cut.cut[static_cast<std::size_t>(line)]) {
+                c.cut_example = line;
+                break;
+            }
     return c;
 }
 
 int cleanedLine(const GameTree& before, unsigned parts, CleanScope scope, int line) {
-    if (line < 0 || !has(parts, CleanPart::Variations)) return line;
+    if (line < 0) return line;
     const Scoped scoped(before, scope);
-    const auto going = goingVariations(before, scoped);
+    const auto going = removed(before, parts, scoped);
     if (going[static_cast<std::size_t>(line)]) return -1;
     int n = 0;
     for (int v = 0; v < line; ++v) n += going[static_cast<std::size_t>(v)] ? 0 : 1;
@@ -166,6 +235,14 @@ CleanCount cleanTree(GameTree& tree, unsigned parts, CleanScope scope) {
     for (std::size_t p = 0; p < CLEAN_PARTS; ++p)
         if (has(parts, static_cast<CleanPart>(p))) went.of[p] = counted.of[p];
     if (has(parts, CleanPart::Variations)) went.variation_moves = counted.variation_moves;
+    // The variations gone whole leave nothing to cut.
+    const bool cutting = has(parts, CleanPart::LongVariations) && !has(parts, CleanPart::Variations);
+    if (cutting) {
+        went.cut_moves   = counted.cut_moves;
+        went.cut_example = counted.cut_example;
+    } else {
+        went.of[static_cast<std::size_t>(CleanPart::LongVariations)] = 0;
+    }
     {
         const Scoped scoped(tree, scope);
         eachMove(tree, [&](int line, int ply, ReplayMove& m) {
@@ -174,17 +251,17 @@ CleanCount cleanTree(GameTree& tree, unsigned parts, CleanScope scope) {
     }
     if (has(parts, CleanPart::Variations)) {
         const Scoped scoped(tree, scope);
-        const auto going = goingVariations(tree, scoped);
-        std::vector<int> number(tree.variations.size(), -1);
-        std::vector<Variation> kept;
+        keepVariations(tree, goingVariations(tree, scoped));
+    } else if (cutting) {
+        const Scoped scoped(tree, scope);
+        const auto cut  = longVariations(tree, scoped);
+        const int plies = std::clamp(scope.cut_plies, CUT_PLIES_MIN, CUT_PLIES_MAX);
         for (std::size_t v = 0; v < tree.variations.size(); ++v)
-            if (!going[v]) {
-                number[v] = static_cast<int>(kept.size());
-                kept.push_back(std::move(tree.variations[v]));
+            if (cut.cut[v]) {
+                tree.variations[v].moves.resize(static_cast<std::size_t>(plies));
+                tree.variations[v].pending.clear();  // they waited after moves now gone
             }
-        for (auto& v : kept)
-            if (v.parent >= 0) v.parent = number[static_cast<std::size_t>(v.parent)];
-        tree.variations = std::move(kept);
+        keepVariations(tree, cut.gone);
     }
     return went;
 }

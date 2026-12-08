@@ -369,6 +369,12 @@ std::vector<App::SettingChange> App::defaultChanges(DefaultsScope scope) const {
         };
         add(TR("Notation font"), font(s.notation_font), font(d.notation_font));
         add(TR("Notation size"), fmt::format("{} %", s.notation_size), fmt::format("{} %", d.notation_size));
+        const auto diagrams = [](appearance::NotationDiagrams n) -> std::string {
+            return n == appearance::NotationDiagrams::KeyMoments ? TR("Marked, and the review's key moments")
+                   : n == appearance::NotationDiagrams::None     ? TR("None")
+                                                                 : TR("The marked ones");
+        };
+        add(TR("Diagrams in the notation"), diagrams(s.notation_diagrams), diagrams(d.notation_diagrams));
         add(TR("The engines' logos"), onOff(s.engine_logos), onOff(d.engine_logos));
         add(TR("3D board"), onOff(s.board3d.on), onOff(d.board3d.on));
         if (s.board3d != d.board3d && s.board3d.on == d.board3d.on)

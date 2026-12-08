@@ -2,6 +2,9 @@
 
 #include <algorithm>
 #include <cfloat>
+#include <cstring>
+
+#include <imgui_internal.h>  // the field's scroll: GetInputTextState
 
 #include "ui.hpp"
 
@@ -15,6 +18,18 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 constexpr float TAG_SCALE = 0.8f;
 
 }  // namespace
+
+ImU32 variationColour(int depth) {
+    const bool light = ui::currentTheme() == ui::Theme::Light;
+    switch ((std::max(depth, 1) - 1) % 3) {
+        case 0:
+            return light ? IM_COL32(31, 85, 181, 255) : IM_COL32(122, 170, 255, 255);  // blue
+        case 1:
+            return light ? IM_COL32(46, 125, 79, 255) : IM_COL32(95, 200, 140, 255);  // green
+        default:
+            return light ? IM_COL32(122, 62, 157, 255) : IM_COL32(196, 148, 240, 255);  // violet
+    }
+}
 
 std::optional<Figurine> figurineOf(const std::string& san) {
     if (san.empty()) return std::nullopt;
@@ -87,6 +102,8 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             w = font->CalcTextSizeA(fs * TAG_SCALE, FLT_MAX, 0.0f, it.text.c_str()).x;
         } else if (it.icon) {
             w = fs;
+        } else if (it.fold) {
+            w = fs * 0.9f;
         } else if (it.chip) {
             w = font->CalcTextSizeA(fs * TAG_SCALE, FLT_MAX, 0.0f, it.text.c_str()).x + px(12);
         } else if (it.italic) {
@@ -157,6 +174,45 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             ev.field_active = ImGui::IsItemActive();
             ev.field_min    = ImGui::GetItemRectMin();
             ev.field_max    = ImGui::GetItemRectMax();
+            // The spelling's words (#183): where a byte of the text is drawn, the field's scroll aside (a field that
+            // does not have the keys shows its text from its start).
+            {
+                const auto& style = ImGui::GetStyle();
+                const ImVec2 f0 = *ev.field_min, f1 = *ev.field_max;
+                const auto* state   = ImGui::GetInputTextState(ImGui::GetItemID());
+                const float text_x  = f0.x + style.FramePadding.x - (state ? state->Scroll.x : 0.0f);
+                const std::size_t n = std::strlen(it.field);
+                const auto x_at     = [&](std::size_t byte) {
+                    return text_x + font->CalcTextSizeA(fs, FLT_MAX, 0.0f, it.field, it.field + std::min(byte, n)).x;
+                };
+                if (!it.underlines.empty()) {
+                    dl->PushClipRect(ImVec2(f0.x + style.FramePadding.x * 0.5f, f0.y),
+                                     ImVec2(f1.x - style.FramePadding.x * 0.5f, f1.y), true);
+                    const float base = f0.y + style.FramePadding.y + fs + px(0.5f);
+                    const float step = px(2), amp = px(1.2f);
+                    for (const auto& [a, z] : it.underlines) {
+                        if (a >= z || z > n) continue;
+                        const float xa = x_at(a), xz = x_at(z);
+                        ImVector<ImVec2> wave;
+                        bool up = true;
+                        for (float x = xa; x < xz; x += step, up = !up)
+                            wave.push_back(ImVec2(x, base + (up ? -amp : amp)));
+                        wave.push_back(ImVec2(xz, base + (up ? -amp : amp)));
+                        if (wave.Size >= 2) dl->AddPolyline(wave.Data, wave.Size, ui::BAD, ImDrawFlags_None, px(1));
+                    }
+                    dl->PopClipRect();
+                }
+                if (ImGui::IsItemHovered() && ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+                    std::size_t at = 0;
+                    while (at < n) {
+                        std::size_t next = at + 1;
+                        while (next < n && (static_cast<unsigned char>(it.field[next]) & 0xC0) == 0x80) ++next;
+                        if (x_at(next) > mouse.x) break;
+                        at = next;
+                    }
+                    ev.field_right_click = at;
+                }
+            }
             if (it.colour) ImGui::PopStyleColor();
             if (ImGui::IsItemDeactivated()) {
                 if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))
@@ -166,6 +222,29 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             }
             y += std::max(lh, ImGui::GetFrameHeight() + px(4));
             x = o.x, ++line, line_started = false;
+            continue;
+        }
+        if (it.kind == NotationItem::Kind::Diagram) {
+            // A small board on a line of its own (#183), drawn only while in sight; a click goes to its move.
+            if (line_started) y += lh, ++line;
+            const float size = px(150);
+            const ImVec2 d0(o.x + it.indent + px(4), y + px(4)), d1(d0.x + size, d0.y + size);
+            if (it.diagram_atlas && it.diagram_atlas->ready() && ImGui::IsRectVisible(d0, d1)) {
+                chess::Board board;
+                board.setFen(it.diagram);
+                ImGui::SetCursorScreenPos(d0);
+                drawBoard(*it.diagram_atlas, board, size, it.diagram_decor);
+            } else {
+                dl->AddRect(d0, d1, ui::MUTED);
+            }
+            if (it.id >= 0 && window_hovered && mouse.x >= d0.x && mouse.x < d1.x && mouse.y >= d0.y &&
+                mouse.y < d1.y) {
+                ev.hovered = it.id;
+                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+                if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) ev.clicked = it.id;
+                if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) ev.right_clicked = it.id;
+            }
+            y = d1.y + px(8), x = o.x, ++line, line_started = false;
             continue;
         }
         if (it.kind == NotationItem::Kind::Block) {
@@ -215,11 +294,11 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             keep += measure(items[next], next_fig);
             ++next;
         }
-        for (; next < items.size() && items[next].kind == NotationItem::Kind::Tag; ++next) {
+        for (; next < items.size() && (items[next].kind == NotationItem::Kind::Tag || items[next].glue); ++next) {
             std::optional<Figurine> tag_fig;
             keep += gap + measure(items[next], tag_fig);
         }
-        if (line_started && x + keep > o.x + room && it.kind != NotationItem::Kind::Tag) {
+        if (line_started && x + keep > o.x + room && it.kind != NotationItem::Kind::Tag && !it.glue) {
             if (max_lines > 0 && line >= max_lines) {
                 cut = true;
                 break;
@@ -297,7 +376,7 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             if (it.id >= 0 && window_hovered && mouse.x >= x && mouse.x < x + w + gap && mouse.y >= y &&
                 mouse.y < y + lh - px(2)) {
                 ev.hovered = it.id;
-                ImGui::SetMouseCursor(it.chip ? ImGuiMouseCursor_Hand : ImGuiMouseCursor_TextInput);
+                ImGui::SetMouseCursor(it.chip || it.fold ? ImGuiMouseCursor_Hand : ImGuiMouseCursor_TextInput);
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) ev.clicked = it.id;
                 if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) ev.right_clicked = it.id;
                 if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) ev.double_clicked = it.id;
@@ -306,6 +385,16 @@ NotationEvents drawNotation(const char* id, const std::vector<NotationItem>& ite
             const float ty  = y + (lh - px(2) - ImGui::GetTextLineHeight()) / 2;
             if (it.icon) {
                 ui::drawIcon(dl, *it.icon, ImVec2(x + w / 2, ty + ImGui::GetTextLineHeight() / 2), fs * 0.85f, col);
+            } else if (it.fold) {
+                // ▸ folded, ▾ open: drawn, whatever the font has.
+                const ImVec2 c(x + w / 2, ty + ImGui::GetTextLineHeight() / 2);
+                const float r = fs * 0.28f;
+                if (*it.fold)
+                    dl->AddTriangleFilled(ImVec2(c.x - r * 0.6f, c.y - r), ImVec2(c.x - r * 0.6f, c.y + r),
+                                          ImVec2(c.x + r * 0.9f, c.y), col);
+                else
+                    dl->AddTriangleFilled(ImVec2(c.x - r, c.y - r * 0.6f), ImVec2(c.x + r, c.y - r * 0.6f),
+                                          ImVec2(c.x, c.y + r * 0.9f), col);
             } else if (it.chip) {
                 const float ts = fs * TAG_SCALE, th = ImGui::GetTextLineHeight();
                 const ImVec2 c0(x, ty + px(1)), c1(x + w, ty + th - px(1));

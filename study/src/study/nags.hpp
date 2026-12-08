@@ -11,6 +11,9 @@
 
 namespace fcg::study {
 
+// A diagram after the move (#183): the PDF draws one there, and the Board's notation a small one.
+inline constexpr uint8_t DIAGRAM_NAG = 220;
+
 // Its sign ("!", "⩲", "↑", "⌓"), empty for a number without one.
 [[nodiscard]] std::string_view nagSign(uint8_t nag) noexcept;
 // Shown before the move it is written after in PGN: with the idea, aimed against, better is, worse is, equivalent is,

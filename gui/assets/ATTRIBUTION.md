@@ -212,6 +212,7 @@ pages of HTML draw the piece set in use and carry its notice.
 | SQLite 3.54.1 (the analyses kept on the machine) | Public domain |
 | QR Code generator 1.8.0 by Project Nayuki | MIT, below |
 | md4c 0.5.2 by Martin Mitáš (the guide's Markdown) | MIT, below |
+| hunspell 1.7.6 by Németh László and its contributors, after MySpell by Kevin Hendricks (the spelling of the comments) | Tri-licensed MPL 1.1 / GPL 2 / LGPL 2.1: used under the LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
 | tinygettext | zlib, below |
 | zstd 1.5.7 (the databases' compressed games; decompression only) | BSD-3-Clause, below |
 | zlib 1.3.2 (gzip and zip files read when importing games) | zlib, below |
@@ -284,6 +285,17 @@ md4c's license:
     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
     CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
     DEALINGS IN THE SOFTWARE.
+
+hunspell's notice: Copyright (C) 2002-2022 Németh László, after MySpell, Copyright (C) 2002 Kevin Hendricks. Its
+library is compiled into RookStudio unchanged, from its 1.7.6 release (https://github.com/hunspell/hunspell); RookStudio
+uses it under the GNU Lesser General Public License version 2.1 or later. RookStudio's own sources, which build it, are
+public: the program can be rebuilt with another version of the library.
+
+The spelling dictionaries are not part of RookStudio: each is downloaded only when you ask for it, from the
+wooorm/dictionaries collection at a fixed commit, into your profile, and keeps its own license, shown before the
+download: English (SCOWL, MIT and BSD), French (Grammalecte, MPL-2.0), German (igerman98, GPL-2.0 or GPL-3.0), Spanish
+(RLA-ES, GPL-3.0, LGPL-3.0 or MPL-1.1), Italian (GPL-3.0), Portuguese of Brazil (VERO, LGPL-3.0 or MPL-2.0), Russian
+(BSD-3-Clause).
 
 tinygettext's license (zlib):
 

@@ -88,6 +88,9 @@ enum class Coordinates { None, Inside, Outside };
 
 // The fonts the Chess space's notation can be written in (#192): the interface's, one with serifs, one of fixed width.
 enum class NotationFont { Interface, Serif, Mono };
+// The small diagrams drawn in the Chess space's notation (#183): after the moves marked $220, those and after the
+// review's key moments (its mistakes and blunders), or none.
+enum class NotationDiagrams { Marked, KeyMoments, None };
 
 // The sounds of a game (#193), and the places they are heard: a table of booleans, kind by place.
 enum class SoundKind { Move, Capture, Check, LowClock, End };
@@ -130,6 +133,7 @@ struct Settings {
     bool auto_queen            = false;  // a pawn reaching the end becomes a queen; Alt held offers the others
     NotationFont notation_font = NotationFont::Interface;
     int notation_size          = 100;                // percent of the interface's size: 90, 100, 115 or 130
+    NotationDiagrams notation_diagrams = NotationDiagrams::Marked;
     bool engine_logos = false;              // each engine's logo beside its name in Live and on the big screen
     Board3d board3d;
 

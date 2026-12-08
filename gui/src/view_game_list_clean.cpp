@@ -28,14 +28,16 @@ namespace {
 
 float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
-// What a database's game holds: from its text when it kept one, else its clock times and evaluations.
-void countGame(const study::ImportedGame& g, CleanCount& c) {
+// What a database's game holds: from its text when it kept one, else its clock times and evaluations. Its long
+// variations as cut after `plies` (#183).
+void countGame(const study::ImportedGame& g, CleanCount& c, int plies) {
     if (g.annotated && !g.text.empty()) {
         const auto read = study::readPgnGame(study::importedPgn(g));
         if (!read.tree) return;
-        const auto one = cleanCount(*read.tree, {});
+        const auto one = cleanCount(*read.tree, CleanScope{-1, -1, plies});
         for (std::size_t p = 0; p < CLEAN_PARTS; ++p) c.of[p] += one.of[p];
         c.variation_moves += one.variation_moves;
+        c.cut_moves += one.cut_moves;
         return;
     }
     c.of[static_cast<std::size_t>(CleanPart::Clocks)] +=
@@ -95,28 +97,32 @@ bool App::drawCleanSheet(std::size_t index) {
     }
     const auto& ids = c.scope == 0 ? c.chosen : c.scope == 1 ? c.filter : all;
 
-    // What they hold, counted in the background.
-    if (c.counted_scope != c.scope) {
+    // What they hold, counted in the background; again when the length of the cut changes (#183).
+    loadBoardSettings();
+    auto& plies = board_.settings.clean_plies;
+    plies       = std::clamp(plies, CUT_PLIES_MIN, CUT_PLIES_MAX);
+    if (c.counted_scope != c.scope || c.counted_plies != plies) {
         c.counted_scope = c.scope;
+        c.counted_plies = plies;
         db_clean_count_.reset();
-        db_clean_job_.start([snap, list = ids](TaskState<CleanCountState>& job) {
+        db_clean_job_.start([snap, list = ids, plies](TaskState<CleanCountState>& job) {
             study::enterBackground();
             CleanCount count;
             job.total = list.size();
             for (const auto id : list) {
                 if (job.cancel) break;
-                countGame(snap->game(id), count);
+                countGame(snap->game(id), count, plies);
                 job.done.fetch_add(1);
             }
             return count;
         });
     }
     if (db_clean_job_.ready()) db_clean_count_ = db_clean_job_.take();
-    loadBoardSettings();
     auto& parts = board_.settings.clean_parts;
     if (ImGui::BeginTable("##clean_db_parts", 2, ImGuiTableFlags_SizingStretchSame)) {
         for (std::size_t p = 0; p < CLEAN_PARTS; ++p) {
             const auto part = static_cast<CleanPart>(p);
+            if (part == CleanPart::LongVariations) continue;  // a line of its own, under the others
             ImGui::TableNextColumn();
             bool on = (parts & cleanBit(part)) != 0;
             if (ImGui::Checkbox(fmt::format("{}##clean_db{}", cleanPartLabel(part), p).c_str(), &on)) {
@@ -130,6 +136,8 @@ bool App::drawCleanSheet(std::size_t index) {
         }
         ImGui::EndTable();
     }
+    if (drawCleanCut(parts, plies, db_clean_count_ ? &*db_clean_count_ : nullptr, {}, "##clean_db_cut"))
+        saveBoardSettings();
     std::string going;
     if (!db_clean_count_) {
         const auto& job  = db_clean_job_.state();
@@ -159,9 +167,10 @@ bool App::drawCleanSheet(std::size_t index) {
                       (!ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGuiKey_Escape));
     if (go) {
         const unsigned taken = parts;
+        const int cut        = plies;
         startListEdit(
             index, ids,
-            [taken](study::GameId, study::ImportedGame& g) {
+            [taken, cut](study::GameId, study::ImportedGame& g) {
                 if (!g.annotated || g.text.empty()) {
                     // No text kept: only its clock times and evaluations may go.
                     bool changed = false;
@@ -176,7 +185,7 @@ bool App::drawCleanSheet(std::size_t index) {
                     return changed;
                 }
                 bool any       = false;
-                const auto pgn = cleanedPgn(study::importedPgn(g), taken, g.chess960, &any);
+                const auto pgn = cleanedPgn(study::importedPgn(g), taken, g.chess960, &any, cut);
                 if (!any) return false;
                 study::ImportedGame fresh;
                 if (!study::readImportedGame(pgn, fresh)) return false;

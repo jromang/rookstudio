@@ -241,7 +241,7 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
 
     const auto colours = decor.colours ? *decor.colours : appearance::boardColours();
     std::optional<chess::Square> from, to;
-    if (decor.last_move) {
+    if (decor.last_move && *decor.last_move != chess::Move::NULL_MOVE) {  // a null move (#183) marks no square
         from = decor.last_move->from();
         to   = displayedTarget(*decor.last_move);
     }

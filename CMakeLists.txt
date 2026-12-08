@@ -626,9 +626,17 @@ if(FCG_BUILD_GUI)
         URL_HASH SHA256=55d0111d48fb11883aaee91465e642b8b640775a4d6993c2d0e7a8092758ef21
         SOURCE_SUBDIR fcg-no-cmake)
 
+    # The spelling of the comments (#183): hunspell (MPL 1.1 / GPL 2 / LGPL 2.1, used under the LGPL 2.1), its library
+    # compiled from its sources as our own static target (fcg_hunspell, below). The dictionaries are downloaded only
+    # when the user asks (gui/src/spelling.cpp).
+    FetchContent_Declare(hunspell
+        URL https://github.com/hunspell/hunspell/releases/download/v1.7.6/hunspell-1.7.6.tar.gz
+        URL_HASH SHA256=9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467
+        SOURCE_SUBDIR fcg-no-cmake)
+
     # SOURCE_SUBDIR points nowhere for the header/source-only dependencies,
     # so MakeAvailable only downloads them.
-    FetchContent_MakeAvailable(sdl3 imgui implot nanosvg stb inter lucide md4c)
+    FetchContent_MakeAvailable(sdl3 imgui implot nanosvg stb inter lucide md4c hunspell)
     # SDL's sources are not ours: the warnings a newer compiler finds in them (clang's unused-but-set-global) are left
     # out of the build's output.
     if(NOT MSVC)
@@ -737,6 +745,14 @@ if(FCG_BUILD_GUI)
 
     add_library(fcg_md4c STATIC ${md4c_SOURCE_DIR}/src/md4c.c)
     target_include_directories(fcg_md4c SYSTEM PUBLIC ${md4c_SOURCE_DIR}/src)
+
+    # hunspell's library, static: its release's sources (the generated hunvisapi.h and hunversion.h included), without
+    # its autotools or its own CMake project.
+    file(GLOB FCG_HUNSPELL_SOURCES ${hunspell_SOURCE_DIR}/src/hunspell/*.cxx)
+    add_library(fcg_hunspell STATIC ${FCG_HUNSPELL_SOURCES})
+    target_compile_features(fcg_hunspell PUBLIC cxx_std_17)
+    target_compile_definitions(fcg_hunspell PUBLIC HUNSPELL_STATIC PRIVATE BUILDING_LIBHUNSPELL)
+    target_include_directories(fcg_hunspell SYSTEM PUBLIC ${hunspell_SOURCE_DIR}/src/hunspell)
 
     # libssh2's sources, but its own cryptography backends: ours instead of its mbedtls.c (see libssh2_config.h).
     # The other backends' files compile to nothing without their define.
@@ -906,7 +922,7 @@ if(FCG_BUILD_GUI)
     target_compile_definitions(fcg_lib PUBLIC FCG_VERSION="${PROJECT_VERSION}${FCG_VERSION_SUFFIX}")
     # The commentary library too, without the assistant's runtime: the Board page's reference games read it.
     target_link_libraries(fcg_lib PUBLIC fcg_study fcg_commentary fcg_tournament imgui_lib PRIVATE mbedtls fcg_libssh2
-                                         tinygettext fcg_md4c)
+                                         tinygettext fcg_md4c fcg_hunspell)
     if(FCG_ASSISTANT)
         # The assistant's child process is this program too (--assistant), and the window talks with it.
         target_link_libraries(fcg_lib PUBLIC fcg_assistant)

@@ -34,6 +34,11 @@ constexpr Command COMMANDS[] = {
     {"comment", N_("The assistant's comment on the move"), Scope::Board, ALT | ImGuiKey_C},
     {"why_not", N_("Why not this move?"), Scope::Board, ALT | ImGuiKey_Q},
     {"critical", N_("Mark the position critical"), Scope::Board, ALT | ImGuiKey_K},
+    // The annotator's tools (#183).
+    {"fold_variation", N_("Fold or unfold the variation"), Scope::Board, ALT | ImGuiKey_V},
+    {"fold_others", N_("Fold all but the line you are on"), Scope::Board, ALT | SHIFT | ImGuiKey_V},
+    {"diagram", N_("Mark a diagram after the move"), Scope::Board, CTRL | ImGuiKey_D},
+    {"null_move", N_("Play a null move"), Scope::Board, ALT | ImGuiKey_0},
     {"to_repertoire", N_("Add the game to the repertoire"), Scope::Board, ALT | ImGuiKey_R},
     {"overlays", N_("The overlays' bar"), Scope::Board, ALT | ImGuiKey_O},
     {"alike", N_("Games like this one"), Scope::Board, ALT | ImGuiKey_L},

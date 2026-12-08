@@ -144,6 +144,17 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
         ImGui::TextDisabled("%s", TR("(no such font on this system: the interface's is used)"));
     }
     choices("size", s.notation_size, {{90, "90 %"}, {100, "100 %"}, {115, "115 %"}, {130, "130 %"}});
+    // Small diagrams in the notation (#183): after the moves marked with Ctrl+D, and the review's key moments.
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(TR("Diagrams:"));
+    ImGui::SameLine();
+    choices("diagrams", s.notation_diagrams,
+            {{appearance::NotationDiagrams::Marked, TR("The marked ones")},
+             {appearance::NotationDiagrams::KeyMoments, TR("Marked, and the review's key moments")},
+             {appearance::NotationDiagrams::None, TR("None")}});
+    ImGui::SetItemTooltip("%s", TR("A small board after a move marked with Ctrl+D (or ⊞ in the symbols' bar), as the "
+                                   "PDF draws one; with the review's key moments, after its mistakes and blunders too. "
+                                   "A click on a diagram goes to its move."));
     // The pieces: the set's figurines, or the letters of a language.
     std::string current = s.figurines ? TR("Figurines") : TR("The interface's letters");
     if (!s.figurines && !s.letters.empty())
@@ -177,6 +188,7 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
                                    "set chosen above, or letters, those of another language than the interface's to "
                                    "read a book written in it. The PGN keeps the English letters."));
     ImGui::EndGroup();
+    drawSpellingSettings(label);  // the comments' dictionaries (#183)
     // The section back to its defaults (#226).
     ImGui::Spacing();
     ui::label("", label);

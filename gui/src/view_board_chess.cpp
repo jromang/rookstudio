@@ -151,12 +151,12 @@ void App::drawNewMoveQuestion() {
 
 
 std::string nagText(uint8_t nag) {
-    const auto sign = study::nagSign(nag);
+    const auto sign = nag == study::DIAGRAM_NAG ? std::string_view("⊞") : study::nagSign(nag);  // #183
     if (sign.empty()) return fmt::format("${}", nag);
     // A sign the font lacks: written as in plain text.
     static const std::pair<std::string_view, const char*> plain[] = {
         {"⩲", "+="},  {"⩱", "=+"},  {"⨀", "(.)"}, {"⟳", "@"},   {"⇆", "<=>"}, {"⨁", "(+)"}, {"⌓", ">="},
-        {"∆", "/\\"}, {"∇", "\\/"}, {"≅", "=/∞"}, {"⟷", "<->"}, {"⇗", "/^"},  {"⊥", "_|_"}};
+        {"∆", "/\\"}, {"∇", "\\/"}, {"≅", "=/∞"}, {"⟷", "<->"}, {"⇗", "/^"},  {"⊥", "_|_"}, {"⊞", "[#]"}};
     unsigned int c = 0;
     ImTextCharFromUtf8(&c, sign.data(), sign.data() + sign.size());
     if (c >= 0x80 && !ImGui::GetFont()->IsGlyphInFont(static_cast<ImWchar>(c)))
@@ -342,7 +342,7 @@ void App::boardEditKeys() {
     // Enter writes a comment, unless a move of the tree is chosen (Up, Down): it plays it then.
     const bool tree_chosen = board_side_tab_ == 2 && tree_row_ >= 0;
     if (b.ply > 0 && !io.KeyCtrl && !io.KeyAlt && !tree_chosen && !b.clean_open && !linkCardTakesKeys() &&
-        !toRepertoireKeys() && !repairing && keyboard::enterPressed())
+        !toRepertoireKeys() && !repairing && !spellHoldsKeys() && keyboard::enterPressed())
         boardComment(io.KeyShift);
     // Ctrl+Z: the game put into the repertoire taken back while its panel shows it (#178), else the game's last change.
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
@@ -355,6 +355,7 @@ void App::boardEditKeys() {
     if (chessBoard() && keys::pressedAnywhere("comment")) commentBoardMove();      // M5, board 3
     if (chessBoard() && keys::pressedAnywhere("why_not")) whyNotHere();            // #94
     if (chessBoard() && keys::pressedAnywhere("critical")) boardToggleCritical();  // #161
+    if (chessBoard()) annotatorKeys();  // folds, a diagram, a null move (#183)
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Y) ||
         ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z))
         boardUndo(true);
@@ -534,13 +535,19 @@ void App::drawBoardClean() {
                           b.game.moves[static_cast<std::size_t>(b.ply - 1)].mover == chess::Color::WHITE ? "." : "…",
                           localSan(b.game.moves[static_cast<std::size_t>(b.ply - 1)].san))
             : std::string();
-    if (ImGui::RadioButton(trf("After the move shown ({})", shown).c_str(), b.clean_after)) b.clean_after = true;
+    // At the start there is no move shown: the choice greyed, without its brackets.
+    if (ImGui::RadioButton(shown.empty() ? TR("After the move shown") : trf("After the move shown ({})", shown).c_str(),
+                           b.clean_after))
+        b.clean_after = true;
     ImGui::EndDisabled();
-    const CleanScope scope = b.clean_after ? CleanScope{b.line, b.ply} : CleanScope{};
+    auto& plies            = b.settings.clean_plies;
+    plies                  = std::clamp(plies, CUT_PLIES_MIN, CUT_PLIES_MAX);
+    const CleanScope scope = b.clean_after ? CleanScope{b.line, b.ply, plies} : CleanScope{-1, -1, plies};
     const auto count       = cleanCount(b.tree, scope);
     if (ImGui::BeginTable("##clean_parts", 2, ImGuiTableFlags_SizingStretchSame)) {
         for (std::size_t p = 0; p < CLEAN_PARTS; ++p) {
             const auto part = static_cast<CleanPart>(p);
+            if (part == CleanPart::LongVariations) continue;  // a line of its own, under the others
             ImGui::TableNextColumn();
             bool on = (parts & cleanBit(part)) != 0;
             if (ImGui::Checkbox(fmt::format("{}##clean{}", cleanPartLabel(part), p).c_str(), &on)) {
@@ -552,6 +559,20 @@ void App::drawBoardClean() {
         }
         ImGui::EndTable();
     }
+    // The long variations cut to a length (#183, mockup M24, board "Annotator", point 6), the first of them named.
+    std::string example;
+    if (count.cut_example >= 0) {
+        const auto& var  = b.tree.variations[static_cast<std::size_t>(count.cut_example)];
+        const auto line  = lineOf(b.tree, count.cut_example);
+        const auto named = [&](int ply) {
+            if (ply < 0 || ply >= static_cast<int>(line.moves.size())) return std::string();
+            const auto at = boardAt(line, b.chess960, ply);
+            return fmt::format("{}{}{}", at.fullMoveNumber(), at.sideToMove() == chess::Color::WHITE ? "." : "…",
+                               localSan(line.moves[static_cast<std::size_t>(ply)].san));
+        };
+        example = trf("{}… ends at {}", named(var.from), named(var.from + plies - 1));
+    }
+    if (drawCleanCut(parts, plies, &count, example, "##clean_cut")) saveBoardSettings();
     const auto going = cleanSummary(count, parts);
     ImGui::PushTextWrapPos();
     if (going.empty())
@@ -941,6 +962,18 @@ void App::drawMoveField() {
     bool handled = false;
     if (sheet && (enter || keys.tab)) handled = sheetFieldEnter(typed, keys.tab && !enter, play);
     if (!b.move_typed) return;  // closed by it
+    // A null move typed as the PGN writes it (#183), never in check.
+    if (enter && !handled && !play && sheet && (move_text == "--" || move_text == "Z0")) {
+        if (board.inCheck()) {
+            b.move_error = TR("No null move in check: the side to move must answer the check");
+            b.move_focus = true;
+            return;
+        }
+        b.move_typed.reset();
+        b.move_for = BoardPage::MoveFor::Play;
+        boardNullMove();
+        return;
+    }
     if (enter && !handled && !play) {
         // The move chosen with the arrows; else the text read as a whole move, in the language's letters, then in
         // English ones (a piece named on two files where one would do); else the first move offered.
@@ -1086,6 +1119,23 @@ void App::drawBoardNagBar() {
                                        : trf("Standard number ${}", s.nag));
                 ImGui::SetTooltip("%s", tip.c_str());
             }
+        }
+        if (g == 0) {
+            // A diagram after the move (#183): $220, drawn small in the notation and in the PDF.
+            const bool on = has(study::DIAGRAM_NAG);
+            ui::sameLineOrWrap(px(30), px(2));
+            if (on) ImGui::PushStyleColor(ImGuiCol_Button, ui::ACCENT);
+            if (ImGui::Button("##diagram_mark", ImVec2(px(30), 0))) boardToggleDiagram();
+            if (on) ImGui::PopStyleColor();
+            const ImVec2 a = ImGui::GetItemRectMin(), z = ImGui::GetItemRectMax();
+            ui::drawIcon(ImGui::GetWindowDrawList(), ui::Icon::Grid, ImVec2((a.x + z.x) / 2, (a.y + z.y) / 2),
+                         ImGui::GetFontSize() * 0.85f, ImGui::GetColorU32(ImGuiCol_Text));
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", (nagName(study::DIAGRAM_NAG) + "\n" +
+                                         TR("Drawn small in the notation and in the PDF; a click on it goes to its "
+                                            "move. Other programs call it a diagram mark.") +
+                                         "\n" + trf("Standard number ${}", static_cast<int>(study::DIAGRAM_NAG)))
+                                            .c_str());
         }
         if (g == 1 || g == 2) {
             if (g == 1 && b.settings.nag_more) continue;

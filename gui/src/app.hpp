@@ -124,6 +124,7 @@
 #include "review_tables.hpp"
 #include "run.hpp"
 #include "search_fields.hpp"
+#include "spelling.hpp"
 #include "stats.hpp"
 #include "storage.hpp"
 #include "striking_hunt.hpp"
@@ -1046,6 +1047,7 @@ class App {
         std::vector<study::GameId> chosen, filter;
         int scope         = 0;  // 0 the chosen games, 1 the filter, 2 the whole database
         int counted_scope = -1;
+        int counted_plies = -1;  // the length of the cut they were counted with (#183)
     };
     std::optional<CleanSheet> db_clean_;
     struct CleanCountState : study::JobProgress {};
@@ -3487,6 +3489,68 @@ class App {
     [[nodiscard]] std::optional<chess::Move> repairArrow(const chess::Board& board) const;
     void pairMenuItems(int line, int ply);  // the notation's menu: a pair inserted before a move or taken out
     void removePair(int line, int ply);
+    // The annotator's tools (#183, mockup M24, board "Annotator", points 5 to 8; view_board_annotator.cpp): the
+    // variations folded (a click on ▸ ▾, Alt+V, Alt+Shift+V, the buttons above the notation), a diagram marked (Ctrl+D,
+    // ⊞) and drawn in the notation, a null move (Alt+0), the game started at a move, a variation's moves inserted
+    // into the line it leaves.
+    void annotatorKeys();
+    void boardFoldVariation(int variation, bool folded);  // the cursor out of it when it was in it
+    void boardFoldHere();                                 // Alt+V: the variation the cursor is in, or its first
+    void boardFoldAll(bool folded);
+    void boardFoldOthers();  // Alt+Shift+V: all but the line the cursor is on
+    void drawFoldButtons();  // above the notation, when the game has variations
+    void boardToggleDiagram();
+    void boardNullMove();
+    void boardStartHere(int ply);
+    void boardInsertVariation(int variation);
+    void annotatorMenuItems(int line, int ply);  // the notation's menu: insert the variation, the game starts here
+    // A variation's head in the notation: on a line of its own, its fold mark, and folded its first move and what it
+    // hides ("18.Kg1? … (13 moves, 2 variations inside)"). True when it is folded: nothing more of it is shown.
+    bool variationHead(std::vector<NotationItem>& items, int variation, const chess::Board& at, int depth, float indent,
+                       bool letters);
+    // The small diagram after a move (`after`, the position it leads to) when the appearance asks for one there:
+    // marked $220, or a key moment of the review (`key`). True when one was added.
+    bool diagramAfter(std::vector<NotationItem>& items, const chess::Board& after, const ReplayMove& move, bool key,
+                      int id, float indent);
+    // Spelling in the comment field (#183, point 9; view_board_spelling.cpp): its unknown words underlined in the
+    // language of the tab written in (the interface's for a plain comment), a right click's close words, "Add to the
+    // dictionary" and "Ignore here"; without a dictionary, a line under the field that offers it, downloaded only
+    // when asked after its license and size are shown; Settings › Appearance › Notation lists them.
+    void spellField(NotationItem& field, std::vector<NotationItem>& after, float indent);
+    bool spellEvents(int clicked, int hovered, std::optional<std::size_t> right_click);  // true while they hold
+    void drawSpellPopups();
+    [[nodiscard]] bool spellHoldsKeys() const { return spell_.menu.has_value() || !spell_.card.empty(); }
+    void drawSpellingSettings(float label);
+    spelling::Dictionary* spellDictionary(const std::string& lang);  // loaded, or being loaded (null meanwhile)
+    void startSpellDownload(const spelling::DictionaryInfo& info);
+    void removeSpellDictionary(const spelling::DictionaryInfo& info);
+    struct SpellState {
+        std::map<std::string, std::shared_ptr<spelling::Dictionary>> loaded;  // by language
+        std::set<std::string> failed;                                         // could not be read
+        std::set<std::string> ignored;                                        // "Ignore here": this session
+        std::set<std::string> put_off;  // the offer put away for this session, by language
+        // The last check of the field: its language, text and the names skipped; what it found; how long it took.
+        std::string lang, text;
+        std::vector<std::string> skip;
+        std::size_t generation = 0, checked_generation = SIZE_MAX;  // the words known changed
+        std::vector<spelling::Word> unknown;
+        double ms = 0;
+        // A right click on an unknown word: its bytes in the field, the word, its language, the close words.
+        struct Menu {
+            std::size_t begin = 0, end = 0;
+            std::string word, lang;
+            std::vector<std::string> close;
+        };
+        std::optional<Menu> menu;
+        bool menu_asked = false;
+        std::string card;         // the language whose dictionary's card shows, before its download
+        std::string downloading;  // the language being downloaded
+        std::string download_error;
+        bool refocus = false;  // the field given the keys back, its menu or card closed
+    };
+    SpellState spell_;
+    Job<std::string, DownloadProgress> spell_job_{jobs_};
+    std::map<std::string, Job<std::shared_ptr<spelling::Dictionary>>> spell_loads_;
     // The clock times of the game shown, small after each move, when it has some (typed or read).
     [[nodiscard]] bool notationClocks() const;
     [[nodiscard]] std::string clockTag(const ReplayMove& m) const;

@@ -154,6 +154,9 @@ void to_json(nlohmann::json& j, const Settings& s) {
                            : s.notation_font == NotationFont::Mono ? "mono"
                                                                    : "interface"},
          {"notation_size", s.notation_size},
+         {"notation_diagrams", s.notation_diagrams == NotationDiagrams::KeyMoments ? "key_moments"
+                               : s.notation_diagrams == NotationDiagrams::None     ? "none"
+                                                                                   : "marked"},
          {"engine_logos", s.engine_logos},
          {"board3d",
           {{"on", s.board3d.on},
@@ -184,6 +187,10 @@ void from_json(const nlohmann::json& j, Settings& s) {
         s.notation_font = f == "serif"  ? NotationFont::Serif
                           : f == "mono" ? NotationFont::Mono
                                         : NotationFont::Interface;
+        const auto d        = value(j, "notation_diagrams", std::string("marked"));
+        s.notation_diagrams = d == "key_moments" ? NotationDiagrams::KeyMoments
+                              : d == "none"      ? NotationDiagrams::None
+                                                 : NotationDiagrams::Marked;
     }
     // The four speeds offered, the nearest kept.
     {

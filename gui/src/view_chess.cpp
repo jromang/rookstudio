@@ -283,8 +283,9 @@ void App::drawChessHome() {
     bool queues               = false;                          // a queue of games running (#199)
     if (game_queues_)
         for (const auto& e : gameQueueEntries()) queues = queues || e.running;
+    const bool novelties = novelties_ && novelties_->anyRunning();  // a search of novelties running (#179)
     if (b.reviewing() || b.analysing || importing || !assistant.empty() || training || online || bot ||
-        engine_offered || projects || queues) {
+        engine_offered || projects || queues || novelties) {
         ImGui::Dummy(ImVec2(0, px(6)));
         ui::beginCard("chess_running");
         ImGui::TextUnformatted(TR("In progress"));
@@ -293,6 +294,7 @@ void App::drawChessHome() {
         if (engine_offered) drawLichessEngineRunning(true);
         if (training) training_->drawHome();
         if (projects) analysis_projects_->drawHome();
+        if (novelties) drawNoveltiesHome();
         if (queues)
             for (const auto& e : gameQueueEntries()) {
                 if (!e.running) continue;

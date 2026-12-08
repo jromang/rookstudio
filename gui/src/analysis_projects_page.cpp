@@ -237,8 +237,10 @@ void AnalysisProjectsPage::poll() {
         started_ = true;
         projects_->start();
     }
-    // A game played live keeps every project waiting; the cores the tournaments and the Board leave are theirs.
-    projects_->setAllowance(app_.liveGameOn() || app_.scripted() ? 0 : std::max(0, app_.freeCores()));
+    // A game played live keeps every project waiting; the cores the tournaments and the Board leave are theirs, those
+    // the searches of novelties use (#179) aside.
+    projects_->setAllowance(
+        app_.liveGameOn() || app_.scripted() ? 0 : std::max(0, app_.freeCores() - app_.noveltyThreads()));
     std::vector<chess::Board> locked;
     for (const auto& fen : app_.gamesInProgress()) {
         try {
@@ -377,19 +379,26 @@ void AnalysisProjectsPage::draw() {
         drawSheet();
         return;
     }
+    if (app_.drawNoveltySheet()) return;  // novelties along a line (#179)
     ImGui::TextDisabled("%s",
                         TR("A project leaves positions to your engines for hours or days: its tree grows by itself, "
                            "and you steer it. Nothing leaves the machine, unless a project asks Lichess's explorer."));
     if (ui::primaryButton(TR("New project…"))) openSheet(std::nullopt);
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Look for novelties…"))) app_.openNoveltiesFromBoard();
+    tip(
+        TR("Along the Board's line, the good moves your databases have rarely or never seen: novelties (other "
+           "programs say TN, a theoretical novelty). Also Ctrl+K, and from a branch of a repertoire."));
     ImGui::SameLine();
     const bool any = projects_->anyRunning();
     if (ImGui::Button(any ? TR("Pause them all") : TR("Resume the last"))) {
         for (const auto& p : projects_->projects())
             if (any ? p.running : p.id == chosen_) projects_->setRunning(p.id, !any);
     }
-    const auto all    = projects_->projects();
-    const auto queues = app_.gameQueueEntries();  // the queues of games (#199)
-    if (all.empty() && queues.empty()) {
+    const auto all       = projects_->projects();
+    const auto queues    = app_.gameQueueEntries();  // the queues of games (#199)
+    const auto novelties = app_.noveltyEntries();    // the searches of novelties (#179)
+    if (all.empty() && queues.empty() && novelties.empty()) {
         ImGui::Dummy(ImVec2(0, px(8)));
         ui::emptyState(
             TR("No project yet. A project lets your engines dig into a position for hours or days, and keeps "
@@ -401,11 +410,14 @@ void AnalysisProjectsPage::draw() {
                 moves.push_back(shown.game.moves[static_cast<std::size_t>(i)].move);
             newProjectFrom(shown.game.start_fen, moves);
         }
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Look for novelties along the Board's line"))) app_.openNoveltiesFromBoard();
         return;
     }
     if (std::none_of(all.begin(), all.end(), [&](const AnalysisProject& p) { return p.id == chosen_; }) &&
-        std::none_of(queues.begin(), queues.end(), [&](const auto& q) { return q.id == chosen_; }))
-        chosen_ = all.empty() ? queues.front().id : all.front().id;
+        std::none_of(queues.begin(), queues.end(), [&](const auto& q) { return q.id == chosen_; }) &&
+        std::none_of(novelties.begin(), novelties.end(), [&](const auto& q) { return q.id == chosen_; }))
+        chosen_ = !all.empty() ? all.front().id : !queues.empty() ? queues.front().id : novelties.front().id;
 
     const float list_w  = px(250);
     const float queue_w = px(300);
@@ -425,6 +437,11 @@ void AnalysisProjectsPage::draw() {
         if (q.id != chosen_) continue;
         const ui::Child middle("##queue", ImVec2(wide ? avail - list_w - ImGui::GetStyle().ItemSpacing.x : 0, 0));
         app_.drawGameQueue(q.id);
+    }
+    for (const auto& q : novelties) {
+        if (q.id != chosen_) continue;
+        const ui::Child middle("##novelties", ImVec2(wide ? avail - list_w - ImGui::GetStyle().ItemSpacing.x : 0, 0));
+        app_.drawNoveltySearch(q.id);
     }
 }
 
@@ -465,6 +482,22 @@ void AnalysisProjectsPage::drawList() {
         dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2)), ImGui::GetColorU32(ImGuiCol_Text), q.name.c_str());
         dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2) + ImGui::GetTextLineHeightWithSpacing()),
                     ImGui::GetColorU32(ImGuiCol_TextDisabled), q.sub.c_str());
+    }
+    // The searches of novelties (#179), the same way.
+    for (const auto& q : app_.noveltyEntries()) {
+        const ui::Id id(q.id.c_str());
+        const bool chosen = q.id == chosen_;
+        const float h     = ImGui::GetTextLineHeightWithSpacing() * 2 + px(6);
+        const auto p0     = ImGui::GetCursorScreenPos();
+        if (ImGui::Selectable("##novelties", chosen, ImGuiSelectableFlags_None, ImVec2(0, h)) && !chosen)
+            chosen_ = q.id;
+        auto* dl = ImGui::GetWindowDrawList();
+        dl->AddCircleFilled(ImVec2(p0.x + px(8), p0.y + px(10)), px(4), q.running ? ui::ACCENT : ui::MUTED);
+        dl->PushClipRect(p0, ImVec2(p0.x + ImGui::GetContentRegionAvail().x, p0.y + h), true);
+        dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2)), ImGui::GetColorU32(ImGuiCol_Text), q.name.c_str());
+        dl->AddText(ImVec2(p0.x + px(18), p0.y + px(2) + ImGui::GetTextLineHeightWithSpacing()),
+                    ImGui::GetColorU32(ImGuiCol_TextDisabled), q.sub.c_str());
+        dl->PopClipRect();
     }
     ImGui::Separator();
     if (const auto* store = projects_->store()) {

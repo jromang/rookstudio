@@ -117,3 +117,35 @@ TEST_CASE("analysis projects' engines: a task for one engine, an infinite search
     workers.remove(3);
     CHECK(workers.queued() == 0);
 }
+
+TEST_CASE("analysis projects' engines: several best moves searched at once, each rank's line in the answer (#179)") {
+    ScopedEnv env("FCG_MOCK_ANALYSIS", "1");
+    EngineWorkers workers({mover("mover", 1)});
+    workers.setAllowance(1);
+    auto three    = task(1);
+    three.multipv = 3;
+    three.depth   = 8;
+    three.seconds = 0;
+    workers.submit(three);
+    auto got = answers(workers, 1);
+    REQUIRE(got.size() == 1);
+    REQUIRE(got[0].ok);
+    REQUIRE(got[0].lines.size() == 3);
+    for (std::size_t r = 0; r < 3; ++r) {
+        CAPTURE(r);
+        const auto& l = got[0].lines[r];
+        CHECK(l.multipv == static_cast<int>(r + 1));
+        CHECK(l.depth == 8);
+        REQUIRE(l.score);
+        CHECK(l.score->value == 48 - 15 * static_cast<int>(r));  // the mock's ranks, 15 centipawns apart
+        REQUIRE_FALSE(l.pv.empty());
+        if (r > 0) CHECK(l.pv.front() != got[0].lines[r - 1].pv.front());
+    }
+    CHECK(got[0].line.pv == got[0].lines[0].pv);
+    // The next task alone again: one line.
+    workers.submit(task(2));
+    got = answers(workers, 1);
+    REQUIRE(got.size() == 1);
+    CHECK(got[0].ok);
+    CHECK(got[0].lines.empty());
+}

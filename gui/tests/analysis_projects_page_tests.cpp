@@ -101,6 +101,11 @@ class FakeApp final : public AnalysisProjectsContext {
     std::vector<std::string> gamesInProgress() const override { return in_progress; }
     std::vector<QueueEntry> gameQueueEntries() override { return {}; }
     void drawGameQueue(const std::string&) override {}
+    std::vector<QueueEntry> noveltyEntries() override { return {}; }
+    void drawNoveltySearch(const std::string&) override {}
+    bool drawNoveltySheet() override { return false; }
+    void openNoveltiesFromBoard() override {}
+    int noveltyThreads() const override { return 0; }
     // context::ExerciseFiles, context::FairPlay, context::Palette
     void chooseExerciseFile(std::function<void(const std::string&)>) override {}
     void saveExerciseFile(const std::string& name, const char*, std::string text) override {

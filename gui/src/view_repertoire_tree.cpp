@@ -519,7 +519,7 @@ void App::drawRepertoireTree(std::size_t index, bool panel) {
                                (said ? ImGui::GetFrameHeightWithSpacing() : 0.0f);
         const float table_h  = std::max(px(120), ImGui::GetContentRegionAvail().y - under_h);
         constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit;
-        std::optional<std::size_t> clicked_star, double_clicked;
+        std::optional<std::size_t> clicked_star, double_clicked, novelties;
         if (const ui::Table table("##rep_tree_rows", 4, flags, ImVec2(0, table_h)); table) {
             ImGui::TableSetupScrollFreeze(0, 1);
             ImGui::TableSetupColumn("##star", ImGuiTableColumnFlags_WidthFixed, ImGui::GetFrameHeight());
@@ -564,9 +564,15 @@ void App::drawRepertoireTree(std::size_t index, bool panel) {
                         t.scroll = false;
                     }
                     if (ImGui::IsItemHovered() && !row.moves.empty())
-                        ImGui::SetTooltip("%s", trf("{}\n{}", movesText(lines[r], 0),
-                                                    TR("Enter or a double click shows it on the Board"))
+                        ImGui::SetTooltip("%s", trf("{}\n{}\n{}", movesText(lines[r], 0),
+                                                    TR("Enter or a double click shows it on the Board"),
+                                                    TR("The right button: look for novelties in its branch"))
                                                     .c_str());
+                    // Its branch's novelties (#179): the good moves your databases have rarely seen, searched.
+                    if (ImGui::BeginPopupContextItem("##row_menu")) {
+                        if (ImGui::MenuItem(TR("Look for novelties in this branch"))) novelties = r;
+                        ImGui::EndPopup();
+                    }
                     // Its indent, the arrow that folds it, its moves.
                     const auto min    = ImVec2(cell.x, ImGui::GetItemRectMin().y);
                     const float h     = ImGui::GetTextLineHeight();
@@ -652,6 +658,10 @@ void App::drawRepertoireTree(std::size_t index, bool panel) {
             markRepertoireRow(index);
         }
         if (double_clicked) to_board = true;
+        if (novelties) {
+            chooseRepertoireRow(*novelties);
+            (void)openNoveltiesFromBranch(index);
+        }
         // What was marked, Undo; the keys.
         ImGui::PushTextWrapPos();
         if (said) {

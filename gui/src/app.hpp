@@ -103,6 +103,7 @@
 #include "machine_run.hpp"
 #include "model.hpp"
 #include "notice.hpp"
+#include "novelty_searches.hpp"
 #include "offline_evals.hpp"
 #include "opening_report.hpp"
 #include "opening_suite.hpp"
@@ -1514,6 +1515,87 @@ class App {
     [[nodiscard]] std::vector<GameQueueEntry> gameQueueEntries();
     void drawGameQueue(const std::string& id);
     [[nodiscard]] std::pair<int, int> queueCores() const;  // games at once, engine processes each
+    // Novelties looked for along a line (#179, mockup M23, board 6; view_novelties.cpp, novelty_searches.hpp,
+    // study/novelties.hpp): one more kind of analysis project, listed beside the projects and the queues. Its sheet in
+    // the Analysis projects page's place (the Board's line, or a repertoire's branch: the side's positions, the
+    // engine, the sources of the games, the time); then each position's candidates, On the Board, To the repertoire
+    // as a variation (Ctrl+Z takes it back), Deepen. Its thread reads the program through copies made in
+    // pollNovelties(): the library's engines, the databases' trees, Lichess's token (novelties_ comes after them: its
+    // thread ends before they go).
+    struct NoveltySheet {
+        NoveltySearch search;  // its positions made again from what follows when the choices change
+        chess::Board start;
+        std::vector<chess::Move> line;      // the Board's line, to its position shown
+        std::optional<std::size_t> branch;  // the repertoire of a branch, its row and the row's move below
+        std::size_t row = 0, from = 0;
+        bool board_side = true;  // the side chosen (a line's), else the repertoire's
+        int opened_at   = 0;     // the frame it opened at: the Enter that chose the command starts nothing
+        std::string error;
+    };
+    std::optional<NoveltySheet> novelty_sheet_;
+    // What the page shows of a search, made again when it changes: a card for each position.
+    struct NoveltyRow {
+        std::string uci, san, eval, games, games_tip, note, deeper;
+        bool in_window = false, waiting_deeper = false;
+    };
+    struct NoveltyCard {
+        std::size_t position = 0;
+        std::string title, main;
+        std::string line;  // the moves from the start to it, its title's tooltip
+        NoveltyPosition::State state = NoveltyPosition::State::Waiting;
+        std::string error;
+        std::vector<NoveltyRow> rows;
+    };
+    struct NoveltyShown {
+        std::string id;
+        uint64_t version = 0;
+        NoveltySearch search;
+        NoveltyCounts counts;
+        double left = 0;
+        std::vector<NoveltyCard> cards;
+        std::size_t pick_position = SIZE_MAX;  // the candidate chosen: its position, its move
+        std::string pick_uci;
+        bool scroll = false;
+        // The last candidate put into a repertoire, which Ctrl+Z takes back: the repertoire's lines before, or it made.
+        struct Undo {
+            std::size_t index = 0;
+            GameTree lines;
+            bool made = false;
+        };
+        std::optional<Undo> undo;
+        std::string said;
+        double said_at = -100;
+    };
+    NoveltyShown novelty_shown_;
+    std::vector<GameQueueEntry> novelty_entries_;  // the list's, made again when the searches change
+    std::vector<float> novelty_progress_;          // each one's share of its positions searched
+    uint64_t novelty_entries_of_ = 0;
+    // What the searches' thread reads of the program, copied every few seconds.
+    std::mutex novelty_mutex_;
+    std::vector<EngineEntry> novelty_engines_;
+    study::MovesAt novelty_games_;
+    std::string novelty_token_;
+    std::atomic<bool> novelty_linked_{false};
+    double novelty_copied_at_  = -100;
+    std::size_t novelty_trees_ = 0;  // the databases with an opening tree, as last counted
+    std::unique_ptr<NoveltySearches> novelties_;
+    [[nodiscard]] NoveltySearches& novelties();
+    void pollNovelties();
+    [[nodiscard]] std::vector<GameQueueEntry> noveltyEntries();
+    [[nodiscard]] int noveltyThreads() const { return novelties_ ? novelties_->threadsUsed() : 0; }
+    void openNoveltiesFromBoard();                    // the sheet, from the Board's line to its position shown
+    bool openNoveltiesFromBranch(std::size_t index);  // the sheet, from the row chosen in the repertoire's tree
+    void makeNoveltyPositions();                      // the sheet's positions, from its choices
+    bool drawNoveltySheet();                          // the sheet, in the page's place; false when none is open
+    void drawNoveltySearch(const std::string& id);    // a search, in the page's middle
+    void drawNoveltySettings(const NoveltySearch& s, bool sheet);
+    void drawNoveltyCandidates(const std::string& id, float height);
+    void refreshNoveltyShown(const std::string& id);
+    void noveltyOnBoard();       // the candidate chosen, on the Board
+    void noveltyToRepertoire();  // as a variation
+    void undoNoveltyToRepertoire();
+    void deepenNovelty();
+    void drawNoveltiesHome();  // the running searches, in the Home page's In progress
 
     // Your mistakes as exercises and guessing the moves (#81, mockup M12, board 2), each a module of its own
     // (mistakes_page.hpp, guess_page.hpp, #107), made by initChessModules(): the exercises the user's reviewed games
@@ -3962,6 +4044,7 @@ class App {
     void addChessCommands(const PaletteAdd& add, const PalettePage& page);
     void addCatalogueCommands(const PaletteAdd& add);  // the catalogue's, and each named opening by its words (#176)
     void addRepertoireTreeCommands(const PaletteAdd& add);  // the repertoire's tree and Train from here (#180)
+    void addNoveltyCommands(const PaletteAdd& add);         // novelties along a line, in a branch (#179)
     // A game into the repertoire, In your lines, a position followed (#178).
     void addRepertoireGamesCommands(const PaletteAdd& add);
     [[nodiscard]] const char* guideSection() const;  // the guide's topic of the page and tab shown

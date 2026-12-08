@@ -681,6 +681,13 @@ class ProjectsHost {
     using QueueEntry                                                 = GameQueueEntry;
     [[nodiscard]] virtual std::vector<QueueEntry> gameQueueEntries() = 0;
     virtual void drawGameQueue(const std::string& id)                = 0;
+    // The searches of novelties (#179, view_novelties.cpp) the same way; their sheet in the page's place (false when
+    // none is open), opened from the Board's line; the threads they use, which the projects leave them.
+    [[nodiscard]] virtual std::vector<QueueEntry> noveltyEntries() = 0;
+    virtual void drawNoveltySearch(const std::string& id)          = 0;
+    virtual bool drawNoveltySheet()                                = 0;
+    virtual void openNoveltiesFromBoard()                          = 0;
+    [[nodiscard]] virtual int noveltyThreads() const               = 0;
 
     [[nodiscard]] virtual std::string diskTablesPaths()                    = 0;
     [[nodiscard]] virtual int diskTablesPieces()                           = 0;

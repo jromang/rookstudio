@@ -649,6 +649,11 @@ class App::ModulesContext final : public AppContext {
     std::string diskTablesPaths() override { return app_.endgameTablesPaths(); }
     std::vector<QueueEntry> gameQueueEntries() override { return app_.gameQueueEntries(); }
     void drawGameQueue(const std::string& id) override { app_.drawGameQueue(id); }
+    std::vector<QueueEntry> noveltyEntries() override { return app_.noveltyEntries(); }
+    void drawNoveltySearch(const std::string& id) override { app_.drawNoveltySearch(id); }
+    bool drawNoveltySheet() override { return app_.drawNoveltySheet(); }
+    void openNoveltiesFromBoard() override { app_.openNoveltiesFromBoard(); }
+    int noveltyThreads() const override { return app_.noveltyThreads(); }
     std::string tablesSetting() const override { return app_.setup_.tb_paths; }
     int diskTablesPieces() override { return app_.diskTablesPieces(); }
     bool diskTablesLocked() const override { return app_.diskTablesLocked(); }
@@ -988,6 +993,7 @@ void App::pollChess() {
     pollEngineVersions();  // an engine's old versions deleted once the tournaments that play them are over (#65)
     pollQuestions();       // the answers, the assistant's download, its model unloaded when unused
     analysis_projects_->poll();  // the analysis projects: their cores, the games in progress they keep away from (#200)
+    pollNovelties();             // the searches of novelties, one more kind of them (#179)
 }
 
 bool App::applyChessFocusWord(const std::string& w) {
@@ -1240,6 +1246,27 @@ bool App::applyChessFocusWord(const std::string& w) {
         const auto index = static_cast<std::size_t>(r.active());
         if (!showRepertoireTreeAt(index, scan.key(), drill ? std::optional(way.value_or(0)) : way)) return;
         if (drill) startTrainFromHere(index);
+    });
+    words.on({"novelties", "novelties-night", "novelties-branch", "novelties=*"}, [&] {
+        // novelties: the sheet that looks for novelties along the Board's line (#179); novelties-night, its night
+        // chosen; novelties-branch: in the branch of the row chosen in the active repertoire's tree (its first row,
+        // the whole repertoire, unless a word chose another); novelties=N: the Nth search shown (from 1).
+        if (w == "novelties" || w == "novelties-night") {
+            openNoveltiesFromBoard();
+            if (novelty_sheet_ && w == "novelties-night") novelty_sheet_->search.night = true;
+            return;
+        }
+        if (w == "novelties-branch") {
+            if (repertoires().active() >= 0)
+                (void)openNoveltiesFromBranch(static_cast<std::size_t>(repertoires().active()));
+            return;
+        }
+        const int n    = std::atoi(w.c_str() + 10);
+        const auto all = novelties().all();
+        if (n < 1 || n > static_cast<int>(all.size())) return;
+        analysis_projects_->show(all[static_cast<std::size_t>(n - 1)].id);
+        page_ = Page::Analysis;
+        followPage();
     });
     words.on({"openings-catalogue=*"}, [&] {
         // openings-catalogue=TEXT: the Catalogue searching TEXT, its first variation found chosen.

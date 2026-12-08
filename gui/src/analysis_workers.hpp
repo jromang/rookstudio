@@ -39,7 +39,8 @@ struct EngineTask {
     std::string fen;                       // the position
     bool chess960 = false;
     std::vector<std::string> searchmoves;  // UCI; empty: every move
-    int spec = -1;                         // a given engine (index of its spec), -1 for any
+    int multipv = 1;                       // the best moves searched together (#179: a position's novelties)
+    int spec    = -1;                      // a given engine (index of its spec), -1 for any
     double cost = 0;                       // the cheapest first
     // How long: `seconds` or `depth`, whichever first (0: not that one); with `next_depth`, once the time is out the
     // depth the engine is at is finished, within `max_seconds`. `infinite`: until finish().
@@ -55,8 +56,9 @@ struct EngineAnswer {
     std::string engine;           // its name
     bool ok = false;              // a search with a line; else `error` (the engine failed, or no legal move)
     std::string error;
-    AnalysisLine line;            // its last exact line
-    std::string bestmove;         // UCI, "(none)" when the position has no move
+    AnalysisLine line;                // its last exact line
+    std::vector<AnalysisLine> lines;  // with a MultiPV, each rank's last exact line, the best first
+    std::string bestmove;             // UCI, "(none)" when the position has no move
     int64_t millis = 0;
 };
 

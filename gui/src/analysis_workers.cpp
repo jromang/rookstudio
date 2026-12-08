@@ -144,6 +144,7 @@ void EngineWorkers::run(Worker& w) {
     EngineProcess process;
     bool started   = false;
     bool chess960  = false;
+    int multipv    = 1;  // the MultiPV set
     std::vector<UciOptionInfo> options;
     const auto startup = spec.entry.start_timeout > 0
                              ? std::chrono::milliseconds(spec.entry.start_timeout * 1000LL)
@@ -238,6 +239,7 @@ void EngineWorkers::run(Worker& w) {
             std::string error;
             options.clear();
             chess960 = false;
+            multipv  = 1;
             if (!start(error)) {
                 process.stop(std::chrono::milliseconds(200));
                 started = false;
@@ -250,6 +252,11 @@ void EngineWorkers::run(Worker& w) {
         if (task.chess960 != chess960 && has("UCI_Chess960")) {
             set("UCI_Chess960", task.chess960 ? "true" : "false");
             chess960 = task.chess960;
+        }
+        const int ranks = std::max(1, task.multipv);
+        if (ranks != multipv) {
+            set("MultiPV", std::to_string(ranks));
+            multipv = ranks;
         }
         (void)process.send("position fen " + task.fen);
         std::string go;
@@ -271,6 +278,7 @@ void EngineWorkers::run(Worker& w) {
         const auto begun = Clock::now();
         std::vector<AnalysisLine> seen;
         AnalysisLine exact;
+        std::vector<AnalysisLine> exacts;  // each rank's
         int64_t reached   = 0;   // the deepest depth with an exact line
         int64_t at_time   = -1;  // the depth when the time ran out (next_depth)
         bool stopped      = false, interrupted = false, discard = false, got = false;
@@ -286,7 +294,13 @@ void EngineWorkers::run(Worker& w) {
             got = wait_for(
                 "bestmove", Clock::now() + std::chrono::milliseconds(50),
                 [&](const std::string& line) {
-                    if (!takeInfoLine(seen, line, 1) || seen.empty()) return;
+                    if (!takeInfoLine(seen, line, ranks) || seen.empty()) return;
+                    for (std::size_t r = 0; r < seen.size(); ++r) {
+                        const auto& l = seen[r];
+                        if (!l.score || l.pv.empty() || l.lowerbound || l.upperbound) continue;
+                        if (exacts.size() <= r) exacts.resize(r + 1);
+                        exacts[r] = l;
+                    }
                     const auto& l = seen.front();
                     if (l.score && !l.pv.empty() && !l.lowerbound && !l.upperbound) {
                         exact   = l;
@@ -344,6 +358,9 @@ void EngineWorkers::run(Worker& w) {
         answer.engine   = spec.entry.name;
         answer.bestmove = rest.substr(0, rest.find(' '));
         answer.millis   = millis;
+        if (ranks > 1)
+            for (const auto& l : exacts)
+                if (l.score && !l.pv.empty()) answer.lines.push_back(l);
         if (exact.score && !exact.pv.empty()) {
             answer.ok   = true;
             answer.line = exact;

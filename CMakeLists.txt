@@ -344,6 +344,24 @@ if(FCG_STUDY_BENCH)
 endif()
 
 # ---------------------------------------------------------------------------
+# Electronic boards: DGT's protocol, serial ports, the board's pieces read as moves (#132, no UI)
+# ---------------------------------------------------------------------------
+
+file(GLOB FCG_EBOARD_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/eboard/src/eboard/*.cpp)
+add_library(fcg_eboard STATIC ${FCG_EBOARD_SOURCES})
+target_compile_features(fcg_eboard PUBLIC cxx_std_20)
+target_include_directories(fcg_eboard PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/eboard/src)
+target_link_libraries(fcg_eboard PRIVATE fcg_warnings)
+target_link_libraries(fcg_eboard PUBLIC fcg_tournament Threads::Threads)
+
+if(FCG_BUILD_TESTS)
+    file(GLOB FCG_EBOARD_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/eboard/tests/*.cpp)
+    fcg_add_test_program(fcg-eboard-tests ${FCG_EBOARD_TEST_SOURCES} LIBRARIES fcg_eboard)
+    # A board tried by hand: its ports, its firmware and battery, its squares and the moves made on it.
+    fcg_add_program(fcg-eboard-probe WARNINGS ${CMAKE_CURRENT_SOURCE_DIR}/eboard/probe/main.cpp LIBRARIES fcg_eboard)
+endif()
+
+# ---------------------------------------------------------------------------
 # Commentary: the assistant's facts, comments and review, ported from the Rust prototype (no UI)
 # ---------------------------------------------------------------------------
 
@@ -1067,7 +1085,7 @@ endif()
 # runs them, as the check target and the workflows do. The fuzz target builds the fuzz targets, fuzz_targets.txt names
 # them (fuzz_<name>: <name>), which fuzz.yml runs.
 if(FCG_BUILD_TESTS)
-    set(FCG_TEST_PROGRAMS fcg-tournament-tests fcg-study-tests fcg-commentary-tests)
+    set(FCG_TEST_PROGRAMS fcg-tournament-tests fcg-study-tests fcg-commentary-tests fcg-eboard-tests)
     if(FCG_BUILD_GUI)
         list(PREPEND FCG_TEST_PROGRAMS fastchess-gui-tests)
     endif()

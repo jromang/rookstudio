@@ -36,3 +36,7 @@ reason = "7-Zip for Windows: the Mark-of-the-Web lost when it extracts a crafted
 [[IgnoredVulns]]
 id = "CVE-2026-119586"
 reason = "SQLite: the command-line shell's .recover writes dot-commands planted in a database's schema verbatim, which run when its output is piped into sqlite3. Only the library is compiled in (fcg_sqlite: the amalgamation's sqlite3.c, no shell.c): no shell is built, and RookStudio opens only the databases it writes itself (kept-analyses/analyses.db, lichess-cache/answers.db)."
+
+[[IgnoredVulns]]
+id = "OSV-2022-882"
+reason = "hunspell: a use of an uninitialised value in SfxEntry::test_condition while a crafted affix file's root words are expanded, found by OSS-Fuzz, with no fixed release. fcg_hunspell reads only the dictionaries RookStudio downloads when asked, from wooorm/dictionaries at one pinned commit, each .aff and .dic checked against its sha256 before it is kept (gui/src/spelling.cpp, view_board_spelling.cpp): never an affix file from elsewhere."

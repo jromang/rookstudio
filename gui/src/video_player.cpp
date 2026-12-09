@@ -331,9 +331,9 @@ struct Player::Impl {
             AVPacket* p = queue.front();
             // Decoding forward to a time sought: the pictures nothing refers to, well before it, are not decoded.
             if (dec == vdec) {
-                const bool far  = skip_until >= 0 && p->pts != AV_NOPTS_VALUE &&
+                const bool skip = skip_until >= 0 && p->pts != AV_NOPTS_VALUE &&
                                   p->pts * av_q2d(fmt->streams[vs]->time_base) - start < skip_until - 0.3;
-                dec->skip_frame = far ? AVDISCARD_NONREF : AVDISCARD_DEFAULT;
+                dec->skip_frame = skip ? AVDISCARD_NONREF : AVDISCARD_DEFAULT;
             }
             const int r = avcodec_send_packet(dec, p);
             if (r == AVERROR(EAGAIN)) return;  // frames to take first

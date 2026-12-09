@@ -33,7 +33,7 @@ GameTree treeOf(const std::string& pgn) {
     return *read.tree;
 }
 
-const char* const LONG =
+const char* const LONG_GAME =
     "[Event \"Club\"]\n[White \"A\"]\n[Black \"B\"]\n[Result \"*\"]\n\n"
     "1. e4 e5 2. Nf3 (2. Bc4 { the bishop } Nf6 3. d3 c6 4. Nf3 d5 5. Bb3 dxe4 6. Ng5) 2... Nc6 *\n";
 
@@ -48,7 +48,7 @@ std::vector<std::string> wordsOf(std::string_view text, const std::vector<spelli
 TEST_CASE("annotator: long variations cut on the games of a database, and the line that says so") {
     bool taken = false;
     // The many-games path's function: a game's PGN cleaned of what is asked, here its long variations cut after 4.
-    const auto cut = cleanedPgn(LONG, cleanBit(CleanPart::LongVariations), false, &taken, 4);
+    const auto cut = cleanedPgn(LONG_GAME, cleanBit(CleanPart::LongVariations), false, &taken, 4);
     CHECK(taken);
     CHECK(cut.find("(2. Bc4 {the bishop} 2... Nf6 3. d3 c6) 2... Nc6") != std::string::npos);
     CHECK(cut.find("Ng5") == std::string::npos);
@@ -58,13 +58,13 @@ TEST_CASE("annotator: long variations cut on the games of a database, and the li
     CHECK_FALSE(taken);
     CHECK(again == cut);
     // The preview's words: what the cut takes.
-    const auto count = cleanCount(treeOf(LONG), CleanScope{-1, -1, 4});
+    const auto count = cleanCount(treeOf(LONG_GAME), CleanScope{-1, -1, 4});
     CHECK(cutSummary(count) == "1 line cut, 5 moves removed");
     CHECK(cleanSummary(count, cleanBit(CleanPart::LongVariations)) == "1 line cut, 5 moves removed");
     // The variations taken whole: nothing said of the cut.
     CHECK(cleanSummary(count, cleanBit(CleanPart::LongVariations) | cleanBit(CleanPart::Variations)) ==
           "1 variation (9 moves)");
-    CHECK(cutSummary(cleanCount(treeOf(LONG), CleanScope{-1, -1, 9})) == "nothing to cut");
+    CHECK(cutSummary(cleanCount(treeOf(LONG_GAME), CleanScope{-1, -1, 9})) == "nothing to cut");
 }
 
 TEST_CASE("annotator: the Board's saved settings of an older version load, the cut's length by default") {

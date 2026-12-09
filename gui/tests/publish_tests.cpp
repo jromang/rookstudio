@@ -602,8 +602,11 @@ TEST_CASE("publish: a game with a video as a folder: the page, its video beside 
     CHECK(fs::is_regular_file(page_folder / "index.html"));
     CHECK(fs::is_regular_file(page_folder / "lesson.mp4"));
     CHECK(fs::is_regular_file(page_folder / "media.json"));
-    std::ifstream in(page_folder / "index.html");
-    const std::string page((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    // Read and closed at once: Windows removes no file still open, and the test removes its folder at the end.
+    const std::string page = [&] {
+        std::ifstream in(page_folder / "index.html");
+        return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    }();
     CHECK(page.find("<video id=\"video\" controls preload=\"metadata\" src=\"lesson.mp4\"></video>") !=
           std::string::npos);
     // The marks as the page's moves: nodes 4 and 7 of the game's line; the lost one left out.
@@ -665,8 +668,11 @@ TEST_CASE("publish: a lesson and pictures as a folder: the voice, the pictures, 
     for (const char* f : {"index.html", "voice.ogg", "media.json", "pictures/club.png"})
         CHECK_MESSAGE(fs::is_regular_file(page_folder / f), f);
     CHECK_FALSE(fs::exists(page_folder / "lesson.journal"));  // a recording under way stays behind
-    std::ifstream in(page_folder / "index.html");
-    const std::string page((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    // Read and closed at once: Windows removes no file still open, and the test removes its folder at the end.
+    const std::string page = [&] {
+        std::ifstream in(page_folder / "index.html");
+        return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    }();
     CHECK(
         page.find(
             R"(<audio id="voice" controls preload="metadata"><source src="voice.ogg" type="audio/ogg; codecs=opus">)") !=

@@ -54,6 +54,12 @@ std::string trimmed(const std::string& text) {
 
 }  // namespace
 
+std::string playersAndYear(std::string_view white, std::string_view black, uint32_t date) {
+    std::string line = std::string(white) + " – " + std::string(black);
+    if (const auto year = date >> 9) line += ", " + std::to_string(year);
+    return line;
+}
+
 study::Filter quickFilter(std::string_view text) {
     study::Filter filter;
     std::string words;

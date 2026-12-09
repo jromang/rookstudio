@@ -17,6 +17,7 @@
 #include "board_text.hpp"
 #include "clean_labels.hpp"
 #include "engine_client.hpp"
+#include "i18n.hpp"
 #include "mock_engines.hpp"
 #include "run.hpp"
 #include "test_support.hpp"
@@ -428,6 +429,32 @@ TEST_CASE("board text: lichess evaluations, a FEN that cannot be played, a game 
     CHECK(again->moves[1].score->type == fastchess::ScoreType::MATE);
     CHECK(again->moves[1].score->value == game->moves[1].score->value);
     CHECK(again->moves[0].time_ms == 1250);
+}
+
+TEST_CASE("board text: a problem's key and tries, their symbols after the moves as the notation writes them (#203)") {
+    i18n::setLanguage(i18n::Language::English);
+    // Morphy's mate in two: 1.Ra6!, and the tries refuted.
+    const chess::Board board("kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1");
+    CHECK(problemKeyText(board, chess::uci::uciToMove(board, "a1a6")) == "1.Ra6!");
+    const auto ra5 = chess::uci::uciToMove(board, "a1a5");
+    auto after     = board;
+    after.makeMove(ra5);
+    CHECK(problemTryText(board, ra5, {chess::uci::uciToMove(after, "a7a6")}) == "1.Ra5? 1…a6!");
+    const auto ra2 = chess::uci::uciToMove(board, "a1a2");
+    after          = board;
+    after.makeMove(ra2);
+    CHECK(problemTryText(board, ra2, {chess::uci::uciToMove(after, "a7a6"), chess::uci::uciToMove(after, "a7a5")}) ==
+          "1.Ra2? 1…a6! (and 1…a5!)");
+}
+
+TEST_CASE("board text: what a game like the Board's shares with it, a sentence each likeness (#169)") {
+    i18n::setLanguage(i18n::Language::English);
+    CHECK(alikeSharedText(0, 40) == "the same men, the pawns near, at move 21");
+    CHECK(alikeSharedText(2, 0, "Sorel") == "Sorel, in this opening");
+    CHECK(alikeSharedText(2, 0) == "this opening");
+    // The structure after the opening: the pawns of the Board's game there, found at a move of the other.
+    CHECK(alikeSharedText(3, 15) == "the pawns of this game after the opening, at move 8");
+    CHECK(alikeSharedText(4, 0) == "a like evaluation curve");
 }
 
 TEST_CASE("board: the position editor mirrored, turned with the colours swapped, its colours swapped (#197)") {

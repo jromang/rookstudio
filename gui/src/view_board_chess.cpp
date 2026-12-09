@@ -854,6 +854,8 @@ void App::drawCommentLangCard(std::optional<ImVec2> at) {
     if (ImGui::IsKeyPressed(ImGuiKey_DownArrow)) b.lang_pick = std::min(b.lang_pick + 1, count - 1);
     if (ImGui::IsKeyPressed(ImGuiKey_UpArrow)) b.lang_pick = std::max(b.lang_pick - 1, 0);
     std::string chosen;
+    // The row highlighted is the one Enter takes: never the keyboard navigation's, which would frame another.
+    ImGui::PushItemFlag(ImGuiItemFlags_NoNav, true);
     for (int i = 0; i < count; ++i) {
         const auto& l = langs[static_cast<std::size_t>(i)];
         bool has      = false;  // a tab of it already: chosen, it is shown
@@ -864,14 +866,18 @@ void App::drawCommentLangCard(std::optional<ImVec2> at) {
                               ImVec2(ImGui::GetFontSize() * 16, 0)))
             chosen = l.code;
     }
+    ImGui::PopItemFlag();
     ImGui::Separator();
     ImGui::AlignTextToFramePadding();
     ImGui::TextUnformatted(TR("Another, by its code:"));
     ImGui::SameLine();
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 7);
     if (ImGui::IsWindowAppearing() || std::exchange(b.lang_code_focus, false)) ImGui::SetKeyboardFocusHere();
-    const bool typed = ImGui::InputTextWithHint("##lang_code", "nl, pl, el…", b.lang_code.data(), b.lang_code.size(),
-                                                ImGuiInputTextFlags_EnterReturnsTrue);
+    // The field keeps ↑ and ↓ from the navigation (the history callback), for the list above.
+    const bool typed =
+        ImGui::InputTextWithHint("##lang_code", "nl, pl, el…", b.lang_code.data(), b.lang_code.size(),
+                                 ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CallbackHistory,
+                                 [](ImGuiInputTextCallbackData*) { return 0; });
     std::string code = b.lang_code.data();
     while (!code.empty() && code.back() == ' ') code.pop_back();
     while (!code.empty() && code.front() == ' ') code.erase(0, 1);

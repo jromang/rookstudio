@@ -522,7 +522,10 @@ void App::drawLayoutPopup() {
         const float h   = ImGui::GetTextLineHeight();
         const float w   = h * 2.0f;
         ImGui::PushID(static_cast<int>(l));
-        if (ImGui::Selectable(fmt::format("      {}", views::layoutName(l)).c_str(), l == current)) setBoardLayout(l);
+        if (ImGui::Selectable("##layout", l == current)) setBoardLayout(l);
+        // Its name after the picture, whatever the width of a space in the font.
+        ImGui::SameLine(at.x - ImGui::GetWindowPos().x + w + px(8));
+        ImGui::TextUnformatted(views::layoutName(l));
         ImGui::PopID();
         // Its picture: the board darker, the notation and the other tabs lighter.
         auto* dl         = ImGui::GetWindowDrawList();

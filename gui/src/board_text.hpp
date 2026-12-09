@@ -71,4 +71,16 @@ struct BoardText {
 // the position it starts in. Comments, numbers, annotations and results are skipped.
 [[nodiscard]] std::vector<Variation> readVariations(const std::string& pgn, const ReplayGame& main, bool chess960);
 
+// What a game found by "Games like this one" (#169, view_alike.cpp) shares with the Board's, by the likeness `kind`
+// (0 the endgame, 1 the attack, 2 the players in this opening, 3 the structure after the opening, 4 the evaluation
+// curve), found at `ply`; for the players' likeness, `player` the Board's player it has (none: the opening alone).
+[[nodiscard]] std::string alikeSharedText(int kind, uint32_t ply, std::string_view player = {});
+
+// A direct mate's key as the problem panel writes it (#203, view_problems.cpp), numbered with its "!" ("1.Ra6!"); a
+// try with the defences that refute it, one or two ("1.Ra2? 1…a6! (and 1…a5!)"). The symbols follow the moves, as the
+// notation writes them.
+[[nodiscard]] std::string problemKeyText(const chess::Board& board, chess::Move key);
+[[nodiscard]] std::string problemTryText(const chess::Board& board, chess::Move move,
+                                         const std::vector<chess::Move>& refutations);
+
 }  // namespace fcg

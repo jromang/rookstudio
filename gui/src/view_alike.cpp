@@ -106,25 +106,28 @@ void App::openAlike(int kind) {
     if (alike_jobs_.empty()) alike_said_ = TR("No database of yours to look in: import games on the Databases page.");
 }
 
-std::string App::alikeShared(const study::HeaderRow& row, uint32_t ply) const {
+std::string alikeSharedText(int kind, uint32_t ply, std::string_view player) {
     const auto move = (ply + 2) / 2;
-    switch (alike_kind_) {
+    switch (kind) {
         case 0:
             return trf("the same men, the pawns near, at move {}", move);
         case 1:
             return trf("the kings on opposite wings, the pawns going up, at move {}", move);
-        case 2: {
-            for (const auto& name : {row.white, row.black})
-                for (const auto& p : alike_players_)
-                    if (study::foldText(name).find(p) != std::string::npos)
-                        return trf("{}, in this opening", std::string(name));
-            return TR("this opening");
-        }
+        case 2:
+            return player.empty() ? std::string(TR("this opening")) : trf("{}, in this opening", std::string(player));
         case 3:
-            return trf("the pawns of after the opening, at move {}", move);
+            return trf("the pawns of this game after the opening, at move {}", move);
         default:
             return TR("a like evaluation curve");
     }
+}
+
+std::string App::alikeShared(const study::HeaderRow& row, uint32_t ply) const {
+    if (alike_kind_ == 2)
+        for (const auto& name : {row.white, row.black})
+            for (const auto& p : alike_players_)
+                if (study::foldText(name).find(p) != std::string::npos) return alikeSharedText(2, ply, name);
+    return alikeSharedText(alike_kind_, ply);
 }
 
 void App::drawAlikePanel() {

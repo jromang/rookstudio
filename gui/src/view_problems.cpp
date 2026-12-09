@@ -43,6 +43,16 @@ std::string threatText(chess::Board board, chess::Move key, chess::Move threat) 
 
 }  // namespace
 
+std::string problemKeyText(const chess::Board& board, chess::Move key) { return moveText(board, {}, key) + "!"; }
+
+std::string problemTryText(const chess::Board& board, chess::Move move, const std::vector<chess::Move>& refutations) {
+    std::string text = moveText(board, {}, move) + "?";
+    if (refutations.empty()) return text;
+    text += " " + moveText(board, {move}, refutations.front()) + "!";
+    if (refutations.size() > 1) text += " (" + trf("and {}", moveText(board, {move}, refutations[1]) + "!") + ")";
+    return text;
+}
+
 void App::openProblems() {
     problem_open_ = true;
     fast_open_    = false;
@@ -138,12 +148,13 @@ void App::drawProblemsPanel() {
         const int n            = stip ? stip->moves : 2;
         const char* kinds[]    = {TR("#N, direct mate"), TR("h#N, helpmate"), TR("s#N, selfmate")};
         const char* prefixes[] = {"#", "h#", "s#"};
+        // Wrapped where the column is narrow (the layout side by side).
         for (int i = 0; i < 3; ++i) {
-            ImGui::SameLine();
+            ui::sameLineOrWrap(ImGui::CalcTextSize(kinds[i]).x + ImGui::GetFrameHeight() + px(8));
             const bool on = stip && static_cast<int>(stip->kind) == i;
             if (ImGui::RadioButton(kinds[i], on)) problem_text_ = prefixes[i] + std::to_string(n);
         }
-        ImGui::SameLine();
+        ui::sameLineOrWrap(TR("Solve · Enter"));
         if (ui::primaryButton(TR("Solve · Enter")) || enter) solveProblem();
         ImGui::PushTextWrapPos(0);
         if (stip && stip->kind == study::ProblemKind::Help)
@@ -155,6 +166,13 @@ void App::drawProblemsPanel() {
         else
             ImGui::TextDisabled("%s", TR("The side to move mates in N moves, whatever the other does."));
         ImGui::PopTextWrapPos();
+    }
+    // A solve is for its position: the Board on another (another game, another move), one under way there is
+    // cancelled and one done is not shown, until the Board is back on its position.
+    const auto here = boardAt(b.game, b.chess960, b.ply).getFen();
+    if (problem_job_ && problem_job_->board.getFen() != here) {
+        problem_job_->progress->cancel = true;
+        problem_job_.reset();
     }
     // Under way: its progress, Cancel.
     if (problem_job_) {
@@ -176,7 +194,7 @@ void App::drawProblemsPanel() {
             return;
         }
     }
-    if (!problem_done_) {
+    if (!problem_done_ || problem_done_->board.getFen() != here) {
         ImGui::PushTextWrapPos(0);
         ImGui::TextDisabled("%s", TR("RookStudio itself searches, not the analysis's engine: an exhaustive search "
                                      "that finds every key (so the cooks), every defence and every mate. An engine "
@@ -199,7 +217,7 @@ void App::drawProblemsPanel() {
         }
         for (const auto& key : r.keys) {
             ImGui::PushID(static_cast<int>(&key - r.keys.data()));
-            const auto key_text = moveText(from, {}, key.move) + " !";
+            const auto key_text = problemKeyText(from, key.move);
             ImGui::AlignTextToFramePadding();
             ImGui::TextDisabled("%s", TR("Key"));
             ImGui::SameLine();
@@ -214,15 +232,15 @@ void App::drawProblemsPanel() {
             copy += key_text;
             if (!key.threats.empty()) {
                 const auto threat = trf("threatens {}", threatText(from, key.move, key.threats.front()));
-                ImGui::SameLine();
+                ui::sameLineOrWrap(threat.c_str());
                 ImGui::TextUnformatted(threat.c_str());
                 copy += " " + threat;
             } else if (d.stipulation.moves > 1) {
-                ImGui::SameLine();
+                ui::sameLineOrWrap(TR("no threat: a zugzwang"));
                 ImGui::TextUnformatted(TR("no threat: a zugzwang"));
             }
             if (key.quiet) {
-                ImGui::SameLine();
+                ui::sameLineOrWrap(TR("· a quiet key: neither a capture nor a check"));
                 ImGui::TextDisabled("%s", TR("· a quiet key: neither a capture nor a check"));
             }
             copy += "\n";
@@ -283,13 +301,8 @@ void App::drawProblemsPanel() {
                     .c_str());
         if (!r.tries.empty()) {
             std::string tries;
-            for (std::size_t i = 0; i < r.tries.size() && i < 5; ++i) {
-                const auto& t = r.tries[i];
-                tries += (tries.empty() ? "" : " · ") + moveText(from, {}, t.move) + " ? " +
-                         moveText(from, {t.move}, t.refutations.front()) + " !";
-                if (t.refutations.size() > 1)
-                    tries += " (" + trf("and {}", moveText(from, {t.move}, t.refutations[1]) + " !") + ")";
-            }
+            for (std::size_t i = 0; i < r.tries.size() && i < 5; ++i)
+                tries += (tries.empty() ? "" : " · ") + problemTryText(from, r.tries[i].move, r.tries[i].refutations);
             ImGui::TextUnformatted(TR("Tries"));
             ImGui::SameLine();
             ImGui::PushTextWrapPos(0);

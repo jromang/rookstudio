@@ -26034,8 +26034,8 @@ msgstr "l'arbre d'ouvertures à jour"
 msgid "the opening's name (Lichess's named openings, public domain)"
 msgstr "le nom de l'ouverture (les ouvertures nommées de Lichess, domaine public)"
 
-msgid "the pawns of after the opening, at move {}"
-msgstr "les pions d'après l'ouverture, au coup {}"
+msgid "the pawns of this game after the opening, at move {}"
+msgstr "les pions de cette partie après l'ouverture, au coup {}"
 
 msgid "the position"
 msgstr "la position"

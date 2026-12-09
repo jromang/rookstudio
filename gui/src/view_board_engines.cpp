@@ -398,9 +398,12 @@ void App::drawSideBySide() {
         // The engines, each a card.
         for (std::size_t i = 0; i < list.size(); ++i) drawSideEngineCard(i, list, threads, board, position, gesture);
         drawAllMoves(position);  // every legal move, when one engine weighs them (#198)
-        if (!b.analysing)
+        if (!b.analysing) {
+            ImGui::PushTextWrapPos(0);
             ImGui::TextDisabled("%s", TR("Alt+A, or Analyse, for the engines' best moves here; + An engine sets "
                                          "another beside them."));
+            ImGui::PopTextWrapPos();
+        }
 
         // The threat, the first engine's.
         if (b.threat_on) {

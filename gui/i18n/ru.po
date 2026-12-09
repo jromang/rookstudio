@@ -26273,8 +26273,8 @@ msgstr "дебютное дерево актуально"
 msgid "the opening's name (Lichess's named openings, public domain)"
 msgstr "название дебюта (названия дебютов Lichess, общественное достояние)"
 
-msgid "the pawns of after the opening, at move {}"
-msgstr "пешки после дебюта, на ходу {}"
+msgid "the pawns of this game after the opening, at move {}"
+msgstr "пешки этой партии после дебюта, на ходу {}"
 
 msgid "the position"
 msgstr "позиция"

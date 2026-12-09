@@ -1339,9 +1339,11 @@ void App::drawBoardPage() {
         if (chessBoard() && keys::pressedAnywhere("flip")) b.flip = !b.flip;
         if (b.ply != before) b.preview.reset();
         if (ImGui::IsKeyPressed(ImGuiKey_Escape)) {
-            if (b.preview)
+            if (b.preview) {
                 b.preview.reset();
-            else if (b.selected)
+                // That Escape is the line's alone: not also the panel's in place of the tabs, read later.
+                if (chessBoard()) ImGui::SetKeyOwner(ImGuiKey_Escape, owner, ImGuiInputFlags_LockThisFrame);
+            } else if (b.selected)
                 b.selected.reset();
             else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit &&
                      !b.clean_open && !b.earlier_open && !b.merge_open && !b.compare_open && !repairShown())
@@ -2460,6 +2462,7 @@ void App::drawBoardColumn(float size) {
 
     const bool strips = boardStrips() && !line_board;
     std::vector<std::optional<int64_t>> clocks;
+    const ImVec2 above = ImGui::GetCursorScreenPos();  // the room of the player strip over the board
     if (strips) {
         clocks = moveClocks(b.game);
         drawPlayerStrip(b.flip ? chess::Color::WHITE : chess::Color::BLACK, size, clocks);
@@ -2517,17 +2520,6 @@ void App::drawBoardColumn(float size) {
         // The piece dragged, at the pointer.
         if (dragging && b.drag) drawDraggedPiece(atlas_, board.at(b.drag->from), size);
     }
-    // What the line is, over the board.
-    if (line_board && b.preview) {
-        auto* dl = ImGui::GetWindowDrawList();
-        const auto label =
-            b.preview->label + (b.preview->hover ? "" : "  ·  " + std::string(TR("Esc or a click: the game")));
-        const ImVec2 ts = ImGui::CalcTextSize(label.c_str());
-        const ImVec2 p0(top.x + evalBarSpace(size) + px(8), top.y + px(8));
-        dl->AddRectFilled(p0, ImVec2(p0.x + ts.x + px(16), p0.y + ts.y + px(8)), IM_COL32(20, 24, 32, 215), px(6));
-        dl->AddText(ImVec2(p0.x + px(8), p0.y + px(4)), IM_COL32(240, 243, 248, 255), label.c_str());
-    }
-
     drawPromotionPopup(pick);  // the piece a pawn becomes
 
     if (strips)
@@ -2535,11 +2527,43 @@ void App::drawBoardColumn(float size) {
     else if (boardStrips())
         ImGui::Dummy(ImVec2(size, ImGui::GetFrameHeight()));
     const float info_left = ImGui::GetCursorPosX();
+    const ImVec2 info_at  = ImGui::GetCursorScreenPos();
     drawBoardInfo(atlas_, board, size, 0);
     // The name of the game's opening at the right of the line, whatever the Tree tab's source (#176).
     if (chessBoard() && boardOpeningNamed()) {
         ImGui::SameLine(0, px(16));
         drawBoardOpeningName(std::max(px(40), size - (ImGui::GetCursorPosX() - info_left)), true);
+    }
+
+    // What the line is: over the board's corner in the Engines space; in the Chess space beside the board, where it
+    // hides no square, in the room of the player strip over it (left empty while a line is shown) or, without the
+    // strips, over the line under it (the game's position, not the line's).
+    if (line_board && b.preview) {
+        auto* dl   = ImGui::GetWindowDrawList();
+        auto label = b.preview->label + (b.preview->hover ? "" : "  ·  " + std::string(TR("Esc or a click: the game")));
+        ImVec2 ts  = ImGui::CalcTextSize(label.c_str());
+        ImVec2 p0(top.x + evalBarSpace(size) + px(8), top.y + px(8));
+        float h = ts.y + px(8), w = ts.x + px(16);
+        int alpha = 215;
+        if (chessBoard()) {
+            const float room = size - evalBarSpace(size) - px(16);  // as wide as the board at most, then "…"
+            if (ts.x > room) {
+                while (!label.empty() && ImGui::CalcTextSize((label + "…").c_str()).x > room) {
+                    while (!label.empty() && (static_cast<unsigned char>(label.back()) & 0xC0) == 0x80)
+                        label.pop_back();
+                    if (!label.empty()) label.pop_back();
+                }
+                label += "…";
+                ts = ImGui::CalcTextSize(label.c_str());
+            }
+            const bool over_strip = boardStrips();  // else over the whole line
+            p0    = over_strip ? ImVec2(top.x + evalBarSpace(size), above.y) : ImVec2(info_at.x, info_at.y - px(2));
+            h     = over_strip ? ImGui::GetFrameHeight() : ImGui::GetTextLineHeight() + px(4);
+            w     = over_strip ? ts.x + px(16) : size;
+            alpha = over_strip ? 215 : 255;
+        }
+        dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + h), IM_COL32(20, 24, 32, alpha), px(6));
+        dl->AddText(ImVec2(p0.x + px(8), p0.y + (h - ts.y) / 2), IM_COL32(240, 243, 248, 255), label.c_str());
     }
 
     // Through the moves, back to the move being played while a game from here goes on, and the position as text.

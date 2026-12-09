@@ -405,6 +405,14 @@ TEST_CASE("databases: the quick filter's words, a year, an ECO code and a result
     CHECK(quickFilter("").empty());
 }
 
+TEST_CASE("databases: a game of a list in one line, its year only when its date has one (#170)") {
+    CHECK(playersAndYear("Sorel", "Vidal", study::packDate("2019.05.12")) == "Sorel – Vidal, 2019");
+    CHECK(playersAndYear("Sorel", "Vidal", study::packDate("2019.??.??")) == "Sorel – Vidal, 2019");
+    // Undated: the players alone, not "Sorel – Vidal, 0".
+    CHECK(playersAndYear("Sorel", "Vidal", 0) == "Sorel – Vidal");
+    CHECK(playersAndYear("Sorel", "Vidal", study::packDate("????.??.??")) == "Sorel – Vidal");
+}
+
 TEST_CASE("databases: a PGN file read as a database without a copy, after the user's own") {
     const ScratchDir profile("shelf-linked");
     const auto file = pgnFile(profile, 25);

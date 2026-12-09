@@ -26034,7 +26034,7 @@ msgstr ""
 msgid "the opening's name (Lichess's named openings, public domain)"
 msgstr ""
 
-msgid "the pawns of after the opening, at move {}"
+msgid "the pawns of this game after the opening, at move {}"
 msgstr ""
 
 msgid "the position"

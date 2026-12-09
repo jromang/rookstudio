@@ -98,6 +98,10 @@ std::string loggedStoreError(std::string said, const std::exception& e);
 // result (1-0, 0-1, 1/2 or ½) are told apart, the other words are looked for in the players, the event and the site.
 [[nodiscard]] study::Filter quickFilter(std::string_view text);
 
+// A game of a list in one line, as a panel over the list names it: its players and its year ("Sorel – Vidal, 2019"),
+// the players alone when its date (a store's, year << 9 | month << 5 | day) has no year.
+[[nodiscard]] std::string playersAndYear(std::string_view white, std::string_view black, uint32_t date);
+
 class DatabaseShelf {
    public:
     // The databases listed in `profile`'s databases.json; new ones go in its databases folder. Its jobs (the import,

@@ -212,7 +212,7 @@ void App::drawStrikingPanel() {
                 }
                 ImGui::PopID();
                 ImGui::TableNextColumn();
-                ImGui::TextUnformatted(fmt::format("{} – {}, {}", row.white, row.black, row.date >> 9).c_str());
+                ImGui::TextUnformatted(playersAndYear(row.white, row.black, row.date).c_str());
                 ImGui::TableNextColumn();
                 ImGui::TextUnformatted(f.move.c_str());
                 ImGui::TableNextColumn();

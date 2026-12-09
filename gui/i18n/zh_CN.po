@@ -25795,8 +25795,8 @@ msgstr "开局树为最新"
 msgid "the opening's name (Lichess's named openings, public domain)"
 msgstr "开局名称（Lichess 的开局命名，公有领域）"
 
-msgid "the pawns of after the opening, at move {}"
-msgstr "开局后的兵型，第 {} 步"
+msgid "the pawns of this game after the opening, at move {}"
+msgstr "本局开局后的兵型，第 {} 步"
 
 msgid "the position"
 msgstr "局面"

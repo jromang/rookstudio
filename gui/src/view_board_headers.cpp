@@ -155,13 +155,25 @@ void App::drawGameHeaders() {
     add(value("Event") + (value("Round").empty() || value("Round") == "-" ? "" : " (" + value("Round") + ")"));
     add(value("Date"));
     if (!main.result.empty() && main.result != "*") add(main.result);
-    const auto label   = fmt::format("{}  {}###game_title", players, where);
-    const auto edit    = std::string("✎ ") + TR("Headers");
-    const float edit_w = ImGui::CalcTextSize(edit.c_str()).x + ImGui::CalcTextSize("Alt+H").x + px(16);
-    const float avail  = ImGui::GetContentRegionAvail().x;
-    if (ImGui::Selectable(label.c_str(), headers_open_, 0, ImVec2(std::max(px(80), avail - edit_w), 0)))
+    const auto title    = fmt::format("{}  {}", players, where);
+    const auto edit     = std::string("✎ ") + TR("Headers");
+    const float edit_w  = ImGui::CalcTextSize(edit.c_str()).x + ImGui::CalcTextSize("Alt+H").x + px(16);
+    const float title_w = std::max(px(80), ImGui::GetContentRegionAvail().x - edit_w);
+    // Wider than its room (the notation beside the board): it ends in "…", whole under the mouse.
+    std::string cut = title;
+    if (ImGui::CalcTextSize(title.c_str()).x > title_w) {
+        while (!cut.empty() && ImGui::CalcTextSize((cut + "…").c_str()).x > title_w) {
+            while (!cut.empty() && (static_cast<unsigned char>(cut.back()) & 0xC0) == 0x80) cut.pop_back();
+            if (!cut.empty()) cut.pop_back();
+        }
+        cut += "…";
+    }
+    if (ImGui::Selectable((cut + "###game_title").c_str(), headers_open_, 0, ImVec2(title_w, 0)))
         headers_open_ = !headers_open_;
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("The game's headers: a click unfolds them · Alt+H"));
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", cut == title
+                                    ? TR("The game's headers: a click unfolds them · Alt+H")
+                                    : (title + "\n" + TR("The game's headers: a click unfolds them · Alt+H")).c_str());
     ImGui::SameLine();
     ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", edit.c_str());
     ImGui::SameLine(0, px(4));

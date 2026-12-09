@@ -61,9 +61,18 @@ your Lichess account and your games in progress there, and what the day's traini
 - The search panel (Ctrl+F) finds games by their headers, a position, a material balance, a pattern of men (built on a
   small board with conditions, or written in the words of CQL), a piece's manoeuvre or a pawn structure; long searches
   run in the background, the first games found listed at once. A search is kept by its name, for any database.
+- The search also reads the words of the comments, the annotator, the round, upsets and the final material, and a
+  game's character: its pawns, its centre, its bishops, at a move, at the end or at any moment. The sacrifices and
+  combinations of a list are found, confirmed by the engine and ranked; Alt+L finds the games like the one on the Board
+  (the same endgame, the same attack, the same structure, a like evaluation curve); the Tree tab shows the tree of the
+  list's games by year and by rating band.
+- Many games chosen at once (Ctrl+click, Shift+click, Ctrl+A), copied, moved, deleted or marked (best game, novelty,
+  tactics, endgame…); the headers of many games edited with a preview; a database's players, tournaments, annotators,
+  sources and teams beside its games; a report on a database or on the list's filter, printed as a PDF.
 - Maintenance: the games that came twice from two sources, compared field by field and merged; a player's spellings
-  brought together, with FIDE's rating list downloaded on a click; a database checked and compacted. Ctrl+Z undoes
-  each.
+  brought together, with FIDE's rating list downloaded on a click; what the games say against themselves (a result
+  the final position contradicts, a date that cannot be); a database checked and compacted. Ctrl+Z undoes each. A
+  database is renamed, backed up in one `.zip`, and kept as a version before an import or a compaction.
 - The tournaments of the profile and the PGN file on the Board are read as databases, without a copy.
 
 ![The search panel on 121,228 online games of invented players: the sacrifice on h7, found in 29 games, each listed at
@@ -77,6 +86,19 @@ the position found](docs/screenshots/search.png)
   interface's language or the English ones.
 - The right button draws arrows and squares in four colours, on the flat board and on the 3D one; they are saved in
   the PGN as other programs write them.
+- An annotator's tools: every standard symbol in three groups; variations coloured by depth and folded (Alt+V); long
+  variations cut in one gesture, or the comments, arrows, evaluations or clocks taken out; diagrams in the notation; a
+  comment in several languages, each a pill; links to another game or to a web page; the spelling checked in the
+  comment's language; ↓ and ↑ through the variations, Ctrl+G to a move by its number, Ctrl+F to a move or a word.
+- A score sheet typed as it is written: a move that cannot be played waits with the moves after it, and the likeliest
+  repairs are offered; clock times are typed after the moves; an event's games are entered one after the other.
+- Games merged into one, each a variation where it leaves the line, or two games compared side by side; a game
+  annotated with the earlier games of its line, its departures as short variations and its novelty marked.
+- A video attached to the game and synced to its moves; a lesson recorded on the board, your voice with the moves and
+  the arrows, played back in step; pictures in the comments. The game's HTML page replays them in a browser.
+- Four layouts, the notation and the analysis at once; eight overlays of what attacks and defends (Alt+O); a free board
+  and Chess960 starts by number; a game replayed by itself, or a list of games as a display; every key your own
+  (Settings › Keys), and every setting back to its default.
 - The headers unfold in place (Alt+H); Ctrl+S saves the game where it came from, its database or its PGN file; Ctrl+Tab
   goes back to the recent games, Ctrl+← and Ctrl+→ to the previous and the next game of the list.
 - Six tabs beside the board (Alt+1 to Alt+6): the notation; the analysis, up to four engines side by side, each with
@@ -98,6 +120,13 @@ the position found](docs/screenshots/search.png)
   spaced repetition (FSRS): each answer graded by itself, the positions you know coming back further apart.
 - Theory studies, annotated PGN files and Lichess studies, show their notes in the Tree tab at each position they
   comment, reached by transposition too.
+- A catalogue of the 3,865 named openings, browsed by family, each with its games in your databases; the opening
+  report gives an opening's character as figures of its games (decisive games, pawn breaks, where the pieces stand).
+- A repertoire proposed from your databases (solid, sharp, main lines or side lines), read from your own games or
+  started from one of six; its tree, its important moves trained more often, and a line trained from the position
+  shown. Alt+R puts a game into it up to where it leaves theory; the new games that went through your lines are
+  listed with where they left them, and a followed position is told when a broadcast game reaches it.
+- Polyglot books edited by hand, and a book that learns from the games it plays.
 
 | The Tree tab: your databases added together, your repertoire's note under the moves | A repertoire: its positions to train today, its coverage on your databases, its gaps |
 |---|---|
@@ -166,9 +195,25 @@ Everything here is optional, and each request is said where you choose it.
 - It runs on your machine, with a model downloaded once, when you ask (see [The assistant's
   model](#the-assistants-model)); without it, templates write the comments from the same facts, and everything else
   works.
+- After a game's analysis, how hard it was to play for each side. Annotate the game marks the good moves (!, !!, !?),
+  shows the tempting moves avoided refuted, and says the threats; you choose what it writes.
 
 ![The review of Morphy's game: the key moments in words, then the story of the game, written by the assistant's model
 and checked against the review's facts](docs/screenshots/study-review.png)
+
+### Analysis
+
+- Each engine of the Analysis tab can stay on a position while you go through the game, leave the best move out to
+  see the next, weigh every legal move at once with what each does, and copy its lines.
+- Analysis projects let your engines think for hours, an evening or a night: they grow a tree of candidate moves and
+  replies from a position, dig into the lines that matter and keep what they find, while you browse the tree and steer
+  it. A queue of games is reviewed overnight and written into their database when you ask; novelties are looked for
+  along a line or a repertoire's branch.
+- A position judged by fast games an engine plays against itself; mates in N, helpmates and selfmates solved
+  exhaustively, with every key, defence, dual and try.
+
+![The Analysis projects page: a project, its tree of moves and its best line, grown by Gaia from the starting
+position](docs/screenshots/analysis-projects.png)
 
 ### Reports and publishing
 
@@ -455,12 +500,21 @@ RookStudio comes in previews, each a step of the plan:
   a game alone on every hardware thread, a light window without a graphics card).
 - Preview 9: races of puzzles, your own collections of exercises, Woodpecker sets, and what fastchess-gui 0.6.14 and
   0.6.15 brought (machines with an Ed25519 host key, a tournament deleted to the system's trash).
+- Preview 10: analysis projects, a tree of candidate moves grown by your engines for hours; a card of your puzzle
+  results; the polite form in every language; the website, rookstudio.eu, and its forum.
+- Preview 11: managing databases: many games chosen, marked, copied or moved, headers edited over many games, the
+  players and tournaments of a database, its report, its backups and versions; files opened from the file manager.
+- Preview 12: the annotator's tools (score sheets, comments in several languages, folded variations, games merged and
+  compared, earlier games, videos and recorded lessons), the Board's layouts, overlays and keys, the search by
+  character and the games like this one, the analysis's new gestures and the problems, the openings' catalogue,
+  repertoires proposed from your games and the book editor.
 
-Next, more feedback and finishing touches: what testers report; DGT boards and voice input, to be decided after trying
-them on real hardware; the assistant's comments in the six other languages of the interface, which needs phrasebooks for
-each and a new training of its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on
-players). Then 1.0, when RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its
-repository archived.
+Next, the Chess space's other batches of features, a preview every few batches: training (courses from annotated
+games, hints in words, calculation), play (human-like opponents, variants, classical time controls), reports and
+players, export, the assistant, then events, electronic boards and moves said aloud. Alongside, what testers report;
+the assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new
+training of its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then
+1.0, when RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its repository archived.
 
 ## Licence and credits
 

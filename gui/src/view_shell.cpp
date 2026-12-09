@@ -307,6 +307,7 @@ void App::drawShell() {
     drawSwissNotice();   // a Swiss's next round, two minutes before it, there too (#95)
     drawVersionNotice();  // an engine's old version deleted once its tournaments are over (#65)
     drawFollowNotice();   // a followed position reached in a broadcast round (#178)
+    drawEboardNotice();   // a DGT board plugged in, unplugged during a game, its battery (#132)
 }
 
 int App::gamesPlaying(bool all) const {
@@ -1039,6 +1040,9 @@ void App::drawSettings() {
 
     // Your keys (#226): the Chess space's Settings (the Engines space's do not change).
     if (chessBoard()) section(true, [&] { drawKeysSettings(label); });
+
+    // An electronic board (#132, M25 board 7): the Chess space's Settings.
+    if (chessBoard()) section(true, [&] { drawEboardSettings(label); });
 
     // The names the user plays under: their games, whose mistakes become exercises (#81).
     section(v.holds(views::PageId::Training) || v.holds(views::PageId::Databases), [&] {

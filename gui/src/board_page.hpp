@@ -59,6 +59,25 @@ struct EngineConsole {
 // The quick commands of the console, as typed: UCI's, or WinBoard's when spoken to in its own protocol.
 [[nodiscard]] const std::vector<const char*>& consoleCommands(bool winboard);
 
+// An electronic board (#132, mockup M25, board 7): Settings › Electronic board.
+struct EboardSettings {
+    std::string port;  // the port last used: connected again whenever it is there, unless `reconnect` is off
+    bool reconnect   = true;
+    int orientation  = 0;     // which way round the board lies: 0 read by itself, 1 normal, 2 turned round
+    int delay_ms     = 300;   // how long the pieces stand still before a move is taken: 0, 300 or 1000
+    bool agree_sound = true;  // a short sound when the two boards agree again
+    int battery_warn = 0;     // 0 at 20 % and 10 %, 1 at 10 %, 2 never
+    // A DGT clock plugged into the board: the game's clocks shown on it (against an engine, on Lichess), White's on
+    // its left side or its right; the opponent's move shown on it; its times written into a game entered on the board
+    // ([%clk]) at each press of its lever.
+    bool clock_show       = true;
+    bool clock_white_left = true;
+    bool move_on_clock    = true;
+    bool clock_clk        = true;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(EboardSettings, port, reconnect, orientation, delay_ms, agree_sound,
+                                                battery_warn, clock_show, clock_white_left, move_on_clock, clock_clk)
+
 // What the Board page keeps between two launches (board.json in the profile): the analysis's own settings.
 struct BoardSettings {
     // The analysis's engine (the review's, the assistant's and the threat's too) and its settings; its threads are the
@@ -97,6 +116,7 @@ struct BoardSettings {
     bool display_loop           = true;   // the display of a list starting again after its last game
     AnnotateSettings annotate;            // what "Annotate the game" writes (#205)
     EarlierSettings earlier;              // what "Annotate with earlier games" writes (#188)
+    EboardSettings eboard;                // an electronic board (#132)
 };
 // GCC 15 at -O3 takes the macro's default copy of the settings for maybe uninitialised as it inlines its strings'
 // destructors (-Wmaybe-uninitialized): a false positive, the copy being value-initialised.
@@ -109,7 +129,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(BoardSettings, analysis, first_t
                                                 same_clock, game_pair, game_human, graph, ask_new_move, save_database,
                                                 engine_tags, practical, practical_level, practical_speed, nag_more,
                                                 wheel_moves, clean_parts, clean_plies, replay_pace, display_loop,
-                                                annotate, earlier)
+                                                annotate, earlier, eboard)
 #if defined(__GNUC__) && !defined(__clang__)
 #    pragma GCC diagnostic pop
 #endif

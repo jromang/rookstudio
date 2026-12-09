@@ -66,7 +66,8 @@ int promoteVariation(GameTree& tree, int line);
 // (theirs in turn): each as its line and the position it leads to.
 [[nodiscard]] std::vector<std::pair<int, int>> treeOrder(const GameTree& tree);
 
-// The notes of the move that leads to position `ply` of `line`; none at the start.
+// The move that leads to position `ply` of `line`, in the line that holds it, and its notes; none at the start.
+[[nodiscard]] ReplayMove* moveAt(GameTree& tree, int line, int ply);
 [[nodiscard]] MoveNotes* notesAt(GameTree& tree, int line, int ply);
 // Takes away the move that leads to position `ply` of `line` and those after it in its line, with the variations
 // branching from them; the whole variation for its first move. An alternative to the first move taken away carries

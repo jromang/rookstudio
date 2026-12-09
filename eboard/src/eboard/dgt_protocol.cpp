@@ -1,5 +1,7 @@
 #include "dgt_protocol.hpp"
 
+#include <algorithm>
+
 namespace fcg::eboard::dgt {
 
 namespace {
@@ -77,19 +79,82 @@ std::optional<Field> readFieldUpdate(const Message& message) {
     return Field{message.data[0], message.data[1] <= BQueen ? message.data[1] : std::uint8_t(Empty)};
 }
 
+namespace {
+
+bool isBcd(std::uint8_t byte, int max_tens) { return (byte >> 4) <= max_tens && (byte & 0x0f) <= 9; }
+
+bool isAck(const std::vector<std::uint8_t>& d) { return (d[0] & 0x0f) == 0x0a || (d[3] & 0x0f) == 0x0a; }
+
+std::vector<std::uint8_t> clockCommand(std::uint8_t command, std::span<const std::uint8_t> data) {
+    std::vector<std::uint8_t> bytes{ClockMessage, std::uint8_t(data.size() + 3), ClockStart, command};
+    bytes.insert(bytes.end(), data.begin(), data.end());
+    bytes.push_back(ClockStop);
+    return bytes;
+}
+
+}  // namespace
+
 std::optional<ClockReading> readClock(const Message& message) {
     if (message.id != ClockTimes || message.data.size() != 7) return std::nullopt;
     const auto& d = message.data;
     // The answer to a command sent to the clock: a hours nibble of 0x0a on either side.
-    if ((d[0] & 0x0f) == 0x0a || (d[3] & 0x0f) == 0x0a) return std::nullopt;
+    if (isAck(d)) return std::nullopt;
     ClockReading clock;
+    clock.connected = !(d[6] & 0x20);
+    if (!clock.connected) return clock;
+    if ((d[0] & 0xf0) || (d[0] & 0x0f) > 9 || !isBcd(d[1], 5) || !isBcd(d[2], 5) || (d[3] & 0xf0) ||
+        (d[3] & 0x0f) > 9 || !isBcd(d[4], 5) || !isBcd(d[5], 5))
+        return std::nullopt;
     clock.right_seconds = (d[0] & 0x0f) * 3600 + bcd(d[1]) * 60 + bcd(d[2]);
     clock.left_seconds  = (d[3] & 0x0f) * 3600 + bcd(d[4]) * 60 + bcd(d[5]);
     clock.running       = d[6] & 0x01;
-    clock.left_high     = !(d[6] & 0x02);
+    clock.lever         = d[6] & 0x02;
     clock.battery_low   = d[6] & 0x04;
-    clock.connected     = !(d[6] & 0x20);
     return clock;
+}
+
+std::vector<std::uint8_t> clockSetAndRun(int left_seconds, int right_seconds, ClockRun run) {
+    const auto hms = [](int s) {
+        s = std::clamp(s, 0, 9 * 3600 + 59 * 60 + 59);
+        return std::array<std::uint8_t, 3>{std::uint8_t(s / 3600), std::uint8_t(s / 60 % 60), std::uint8_t(s % 60)};
+    };
+    const auto l = hms(left_seconds), r = hms(right_seconds);
+    const std::uint8_t data[7] = {l[0], l[1], l[2], r[0], r[1], r[2], std::uint8_t(run)};
+    return clockCommand(ClockSetAndRun, data);
+}
+
+std::vector<std::uint8_t> clockText(std::string_view text, bool beep) {
+    std::uint8_t data[9];
+    for (std::size_t i = 0; i < 8; ++i) {
+        const char c = i < text.size() ? text[i] : ' ';
+        data[i]      = c >= 0x20 && c < 0x7f ? std::uint8_t(c) : std::uint8_t(' ');
+    }
+    data[8] = beep ? 0x03 : 0x00;
+    return clockCommand(ClockAscii, data);
+}
+
+std::vector<std::uint8_t> clockShowTimes() { return clockCommand(ClockShowTimes, {}); }
+
+std::vector<std::uint8_t> clockAskVersion() { return clockCommand(ClockVersion, {}); }
+
+std::uint8_t clockCommandOf(std::span<const std::uint8_t> bytes) {
+    return bytes.size() >= 4 && bytes[0] == ClockMessage && bytes[2] == ClockStart ? bytes[3] : 0;
+}
+
+std::optional<ClockAck> readClockAck(const Message& message) {
+    if (message.id != ClockTimes || message.data.size() != 7 || !isAck(message.data)) return std::nullopt;
+    const auto& d = message.data;
+    // Each byte's top bit is carried in the hours' bytes, as DGT's own drivers read it.
+    const std::uint8_t ack0 = (d[1] & 0x7f) | ((d[3] << 3) & 0x80);
+    const std::uint8_t ack1 = (d[2] & 0x7f) | ((d[3] << 2) & 0x80);
+    const std::uint8_t ack2 = (d[4] & 0x7f) | ((d[0] << 3) & 0x80);
+    const std::uint8_t ack3 = (d[5] & 0x7f) | ((d[0] << 2) & 0x80);
+    ClockAck ack;
+    ack.ok      = ack0 == 0x10;
+    ack.command = ack.ok ? ack1 : 0;
+    ack.data[0] = ack2;
+    ack.data[1] = ack3;
+    return ack;
 }
 
 }  // namespace fcg::eboard::dgt

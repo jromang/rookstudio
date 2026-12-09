@@ -1093,11 +1093,7 @@ void App::pollBoardSounds() {
         const int you = engine_game_->kept.white ? 0 : 1;
         if (b.match && b.match_state.running) {
             const auto& st = b.match_state;
-            auto ms        = st.clock_ms[static_cast<std::size_t>(you)];
-            if (st.thinking == (you == 0 ? chess::Color::WHITE : chess::Color::BLACK))
-                ms -= std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() -
-                                                                            st.think_start)
-                          .count();
+            const auto ms  = st.clockNow(you, std::chrono::steady_clock::now());
             low_now =
                 low(ms, static_cast<int64_t>(engine_game_->kept.clocks[static_cast<std::size_t>(you)].base_s * 1000));
         }
@@ -1218,6 +1214,7 @@ void App::drawBoardPage() {
                  (alt ? ImGui::CalcTextSize(review_key).x + ImGui::CalcTextSize(analyse_key).x
                       : ImGui::CalcTextSize("A").x * 2) +
                  ImGui::GetFrameHeight() + px(28);
+        if (chessBoard()) width += eboardPillWidth();
         ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(20), ImGui::GetContentRegionMax().x - width));
         ImGui::BeginDisabled(b.editor.has_value());
         if (ui::iconButton("board_open", ui::Icon::Folder, open)) {
@@ -1299,6 +1296,11 @@ void App::drawBoardPage() {
                                         : TR("A: an engine of the library analyses the position."));
         ImGui::SameLine(0, px(4));
         ImGui::TextDisabled("%s", analyse_key);
+        // An electronic board's state (#132, M25 board 1): a pill, its detail a click away.
+        if (chessBoard() && eboardShown()) {
+            ImGui::SameLine(0, px(12));
+            drawEboardPill();
+        }
     }
 
     // Keys, unless a text field has them.
@@ -1931,6 +1933,7 @@ void App::drawPositionEditor(float size) {
                 auto& at = e.squares[static_cast<std::size_t>(square->index())];
                 at       = right || e.erase || at == e.brush ? chess::Piece(chess::Piece::NONE) : e.brush;
                 changed  = true;
+                eboardEditorTouched();  // the mouse edits: the editor no longer follows an electronic board
             }
         }
     }
@@ -1941,6 +1944,7 @@ void App::drawPositionEditor(float size) {
     ui::beginCard("editor_tools");
     ImGui::TextUnformatted(TR("Edit the position"));
     ImGui::TextDisabled("%s", TR("Click: put the piece chosen (again: take it away). Right click: take it away."));
+    drawEboardEditorSource();  // an electronic board connected: the editor following its pieces (#132)
     // The pieces, white then black, and the eraser.
     const float button = px(40);
     for (const auto colour : {chess::Color::WHITE, chess::Color::BLACK}) {
@@ -2123,7 +2127,10 @@ void App::drawPositionEditor(float size) {
 
     ImGui::Spacing();
     ImGui::BeginDisabled(!problem.empty() && !e.free);
-    if (ImGui::Button(e.free && !problem.empty() ? TR("Keep as a diagram") : TR("Done"))) {
+    // Enter and Esc in the Chess space (M25, board 4), when no field has the keys.
+    const bool keys_free = chessBoard() && keyboard::available();
+    if (ImGui::Button(e.free && !problem.empty() ? TR("Keep as a diagram") : TR("Done")) ||
+        (keys_free && (problem.empty() || e.free) && ImGui::IsKeyPressed(ImGuiKey_Enter, false))) {
         if (e.free) {
             b.free_board = e.squares;
             b.free_pick.reset();
@@ -2136,8 +2143,17 @@ void App::drawPositionEditor(float size) {
         }
     }
     ImGui::EndDisabled();
+    if (keys_free) {
+        ImGui::SameLine(0, px(4));
+        ImGui::TextDisabled("%s", TR("Enter"));
+    }
     ImGui::SameLine();
-    if (ImGui::Button(TR("Cancel"))) b.editor.reset();
+    if (ImGui::Button(TR("Cancel")) || (keys_free && b.editor && ImGui::IsKeyPressed(ImGuiKey_Escape, false)))
+        b.editor.reset();
+    if (keys_free) {
+        ImGui::SameLine(0, px(4));
+        ImGui::TextDisabled("%s", TR("Esc"));
+    }
     ui::endCard();
     ImGui::EndChild();
 }
@@ -2458,6 +2474,7 @@ void App::drawBoardColumn(float size) {
     if (chessBoard()) {
         drawOverlayBar();
         if (!line_board) boardOverlays(board, decor, lines, fresh);
+        if (!line_board) eboardDecor(decor);  // the squares an electronic board differs on (#132)
     }
 
     const bool strips = boardStrips() && !line_board;
@@ -3059,12 +3076,8 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
     if (last >= 0 && static_cast<std::size_t>(last) < clocks.size()) clock = clocks[static_cast<std::size_t>(last)];
     if (playing) {
         const auto& st = b.match_state;
-        auto ms        = st.clock_ms[side == chess::Color::WHITE ? 0 : 1];
-        if (st.thinking == side)
-            ms -=
-                std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - st.think_start)
-                    .count();
-        clock = std::max<int64_t>(0, ms);
+        clock =
+            std::max<int64_t>(0, st.clockNow(side == chess::Color::WHITE ? 0 : 1, std::chrono::steady_clock::now()));
     } else if (engine_game && engine_game_->waiting && at_end) {
         clock = engine_game_->kept.clock_ms[side == chess::Color::WHITE ? 0 : 1];  // as they wait for Resume
     }
@@ -5047,9 +5060,8 @@ void App::drawBoardPlay() {
             const auto now = std::chrono::steady_clock::now();
             for (int side = 0; side < 2; ++side) {
                 const auto colour = side == 0 ? chess::Color::WHITE : chess::Color::BLACK;
-                auto ms           = st.clock_ms[static_cast<std::size_t>(side)];
-                const bool thinks = st.thinking == colour;
-                if (thinks) ms -= std::chrono::duration_cast<std::chrono::milliseconds>(now - st.think_start).count();
+                const auto ms     = st.clockNow(side, now);
+                const bool thinks = st.thinking == colour && !st.held;
                 if (side == 1) ImGui::SameLine(0, px(24));
                 const auto text = fmt::format("{} {}", g.header(side == 0 ? "White" : "Black"),
                                               ui::formatClock(std::max<int64_t>(0, ms)));

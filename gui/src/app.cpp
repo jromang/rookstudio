@@ -7,6 +7,7 @@
 #include "book_editor.hpp"
 #include "collections_page.hpp"
 #include "cores.hpp"
+#include "eboard_state.hpp"
 #include "endgames_page.hpp"
 #include "engine_hub.hpp"
 #include "guess_page.hpp"

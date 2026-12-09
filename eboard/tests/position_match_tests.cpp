@@ -9,15 +9,14 @@
 
 #include <eboard/position_match.hpp>
 
-#include "fake_dgt.hpp"
+#include <eboard/simulated_board.hpp>
 
 using namespace fcg::eboard;
-using namespace fcg::eboard::test;
 
 namespace {
 
 struct Game {
-    std::vector<chess::Board> before;
+    std::vector<std::string> before;  // FENs: chess::Board has no virtual destructor to be kept in a vector
     chess::Board board;
     std::array<std::uint8_t, 64> codes = startCodes();
 
@@ -25,7 +24,7 @@ struct Game {
         codes = toCodes(board);
     }
     void play(const std::string& uci) {
-        before.push_back(board);
+        before.push_back(board.getFen());
         board.makeMove(chess::uci::uciToMove(board, uci));
     }
     // The board's codes for a game position, as the hands will have left them.
@@ -47,7 +46,13 @@ struct Game {
         hand(from, dgt::Empty);
         hand(to, code);
     }
-    Reading read() const { return fcg::eboard::read(board, before, fromBoard(codes, Orientation::Normal)); }
+    Reading read() const {
+        std::vector<Squares> pieces;
+        for (const auto& fen : before) pieces.push_back(squaresOf(chess::Board(fen)));
+        const chess::Board previous(before.empty() ? board.getFen() : before.back());
+        return fcg::eboard::read(board, pieces, before.empty() ? nullptr : &previous,
+                                 fromBoard(codes, Orientation::Normal));
+    }
 };
 
 std::string uci(const Reading& r) {
@@ -173,4 +178,22 @@ TEST_CASE("eboard: two moves in quick succession, and a board half way through a
     CHECK(diff[0].square == chess::Square::SQ_G1);
     CHECK(diff[0].wanted == chess::Piece::WHITEKNIGHT);
     CHECK(diff[0].found == chess::Piece::NONE);
+}
+
+TEST_CASE("eboard: a move the rules forbid is named") {
+    Game game;
+    game.hand("a1", "a3");  // the rook through its own pawn
+    const auto r = game.read();
+    CHECK(r.kind == Reading::Kind::Unknown);
+    const auto diff       = differences(squaresOf(game.board), fromBoard(game.codes, Orientation::Normal));
+    const auto impossible = impossibleMove(game.board, diff);
+    REQUIRE(impossible);
+    CHECK(impossible->piece == chess::Piece::WHITEROOK);
+    CHECK(impossible->from == chess::Square::SQ_A1);
+    CHECK(impossible->to == chess::Square::SQ_A3);
+    // Black's piece moved while White is to move is no move of White's.
+    Game wrong_side;
+    wrong_side.hand("b8", "c6");
+    CHECK_FALSE(impossibleMove(
+        wrong_side.board, differences(squaresOf(wrong_side.board), fromBoard(wrong_side.codes, Orientation::Normal))));
 }

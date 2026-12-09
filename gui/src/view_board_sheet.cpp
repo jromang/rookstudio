@@ -46,16 +46,6 @@ std::vector<PendingMove>& pendingOf(GameTree& tree, int line) {
 
 int lineLength(const GameTree& tree, int line) { return static_cast<int>(lineOf(tree, line).moves.size()); }
 
-// The move that leads to position `ply` of `line`, in the line that holds it.
-ReplayMove* moveAt(GameTree& tree, int line, int ply) {
-    if (ply <= 0) return nullptr;
-    const int owner = ownerOf(tree, line, ply - 1);
-    auto& moves     = owner < 0 ? tree.main.moves : tree.variations[static_cast<std::size_t>(owner)].moves;
-    const int i     = ply - 1 - (owner < 0 ? 0 : tree.variations[static_cast<std::size_t>(owner)].from);
-    if (i < 0 || i >= static_cast<int>(moves.size())) return nullptr;
-    return &moves[static_cast<std::size_t>(i)];
-}
-
 const char* pieceName(chess::PieceType t) {
     switch (static_cast<int>(t)) {
         case static_cast<int>(chess::PieceType::KING):

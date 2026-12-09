@@ -158,6 +158,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(trf("View: {}", views_[static_cast<std::size_t>(i)].name), fmt::format("Ctrl+{}", i + 1),
             [this, i] { switchView(i); });
     add(TR("Edit the views…"), TR("Settings"), [this] { openViewsSheet(view_); });
+    addEboardCommands(add);  // an electronic board (#132)
     // Each with the view it opens in: the view shown when it holds the page, else the first that does.
     const auto where = [this](Page p) -> std::string {
         const auto root = rootOf(p);

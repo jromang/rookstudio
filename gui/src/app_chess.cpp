@@ -3,6 +3,7 @@
 // its --focus words, and what becomes of the files its dialogs chose.
 
 #include "app.hpp"
+#include "eboard_state.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -997,6 +998,7 @@ void App::pollChess() {
     pollQuestions();       // the answers, the assistant's download, its model unloaded when unused
     analysis_projects_->poll();  // the analysis projects: their cores, the games in progress they keep away from (#200)
     pollNovelties();             // the searches of novelties, one more kind of them (#179)
+    pollEboard();                // an electronic board: its ports, its events, the game following it (#132)
 }
 
 bool App::applyChessFocusWord(const std::string& w) {
@@ -1004,6 +1006,15 @@ bool App::applyChessFocusWord(const std::string& w) {
     // (focus_words.hpp).
     FocusWords words(w);
     words.on({"chess-home"}, [&] { page_ = Page::ChessHome; });
+    // An electronic board (#132): eboard, a simulated DGT board in the start position on the Board; eboard=SCENE:
+    // play (a game begun on it, a move taken back and another played), impossible (a rook moved through its pawn),
+    // knocked (pieces knocked over), detail (its detail open), editor (the position editor following it), game (a
+    // game against the Play page's engine, 1.e4 made on the board), denied (its port refused).
+    words.on({"eboard", "eboard=*"}, [&] {
+        toStudyBoard();
+        page_ = Page::Board;
+        connectSimulatedEboard(w.size() > 7 ? w.substr(7) : std::string());
+    });
     words.on({"databases"}, [&] { page_ = Page::Databases; });
     words.on({"databases-list", "databases-list=*"}, [&] {
         // The first database's games; databases-list=WORDS: through that quick filter.

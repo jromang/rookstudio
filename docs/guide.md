@@ -1427,6 +1427,52 @@ keeps its own; a view with the Analysis page starts with the notation above the 
 window too narrow for two panels beside the board goes back to one tab at a time, and says so, until it is wider. No
 panel ever floats apart.
 
+### Electronic boards
+
+A DGT board (also called an e-board) follows the study Board: the moves made with its pieces go into the game as the
+mouse's do, a move put back on the board goes back in the game, and another move played then makes a variation.
+
+- **Plugging it in.** A DGT board on USB is offered at the window's corner as soon as it is plugged in: *Use it*
+  (Enter). No other serial port is ever opened without your click: *Try* in *Settings › Electronic board* asks a
+  port whether it holds a DGT board. A Bluetooth DGT board is paired in the system's settings first; it then shows
+  as one more port (Linux: */dev/rfcomm…*; Windows: its COM port; macOS: */dev/cu.DGT…*).
+- **On Linux**, the board's port belongs to a group (*uucp* on Arch and Fedora, *dialout* on Debian and Ubuntu). If
+  the system refuses it, the Board says which group: add yourself to it (`sudo usermod -aG uucp $USER`), then log
+  out and in again. RookStudio never runs sudo itself.
+- **The pill** on the Board's title line says its state at a glance: *Connecting…*, *DGT · 99 %* (its battery), or
+  how many squares differ. A click opens its detail in the column: its number, firmware, port, battery, which way
+  round it lies, *Turn the board round* and *Disconnect*.
+- **When the two boards differ**, the screen shows the squares to set right: the piece to put down drawn faintly in
+  a dashed green ring, a red ring around a piece to take away, an orange one around another piece. No move is taken
+  from the board until its pieces stand as the screen's; when they do, a short sound and a green line say so. After
+  a click elsewhere in the game, a move gone back to or a new game, the board is set again first. *Take the board's
+  position…* opens the position editor with its pieces instead; *Hide* (Esc) puts the banner away in the pill.
+- **A move is taken** once the pieces have stood still for 0.3 s (*Settings › Electronic board*: at once, or after
+  1 s): a piece slid across the board or held over a square makes no move. Castling works king first or rook first,
+  a capture with the captured piece taken away before or after, and the piece put down on the last rank decides the
+  promotion. A move the rules forbid is named, and nothing goes into the game.
+- **Setting up a position.** While a DGT board is connected, the position editor (*Edit the position*) follows its
+  pieces: set them on the board and the screen shows them at once. The board does not know who is to move: N changes
+  it. A click on the editor's board takes it back to the mouse (*Source*: *The mouse*, *The electronic board*).
+  Enter is *Done*, Esc *Cancel*. *Take the board's position…*, in the banner of the differences, opens it too.
+- **Unplugged during a game**, the game goes on on the screen; the board is connected again by itself when it is
+  back, and its position is compared with the game's. The board used last is connected again whenever it is there
+  (unless *Connect this board again* is unticked). Its battery is warned about at 20 % and 10 %.
+
+- **Playing against an engine or on Lichess.** Your moves made on the board are played as a click plays them: to the
+  engine at your turn, to Lichess at once (a correspondence game still waits for Enter). The opponent's move is shown
+  large above the tabs, as a dashed arrow on the board and in the pill (*DGT · their move*), until you play it for
+  them on the board; another move made for them is named, and nothing is sent while the two boards differ. Against an
+  engine, your clock starts only once its move stands on the board. A move taken back on the board takes nothing back
+  in the game: *Take back* (Ctrl+Z) does, against an engine. The fair play's lock on Lichess does not change: the
+  board shows the game's position, nothing else.
+- **A DGT clock** (DGT 3000) plugged into the board shows the game's clocks against an engine or on Lichess, and the
+  opponent's move with a beep until you play it on the board. Put it in its option 25 first (switch it on, choose 25
+  with + and −, confirm with the middle button): out of it, it refuses the times, and the Board says so. White's time
+  is on its left (*Settings › Electronic board*, or Ctrl+K *DGT clock: swap White's and Black's sides*). In a game
+  entered on the board, the clock counting by itself (any option but 25), each press of its lever writes the time
+  left of the side that pressed into the move just made ([%clk]). The board's detail shows the clock's times.
+
 ### Notation
 
 The notation is written in place, without a dialog:

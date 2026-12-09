@@ -223,13 +223,18 @@ int promoteVariation(GameTree& tree, int line) {
     return parent;
 }
 
-MoveNotes* notesAt(GameTree& tree, int line, int ply) {
+ReplayMove* moveAt(GameTree& tree, int line, int ply) {
     if (ply <= 0) return nullptr;
     const int owner = ownerOf(tree, line, ply - 1);
     auto& moves     = owner < 0 ? tree.main.moves : tree.variations[static_cast<std::size_t>(owner)].moves;
     const int i     = ply - 1 - (owner < 0 ? 0 : tree.variations[static_cast<std::size_t>(owner)].from);
     if (i < 0 || i >= static_cast<int>(moves.size())) return nullptr;
-    return &moves[static_cast<std::size_t>(i)].notes;
+    return &moves[static_cast<std::size_t>(i)];
+}
+
+MoveNotes* notesAt(GameTree& tree, int line, int ply) {
+    auto* move = moveAt(tree, line, ply);
+    return move ? &move->notes : nullptr;
 }
 
 std::pair<int, int> truncateAt(GameTree& tree, int line, int ply) {

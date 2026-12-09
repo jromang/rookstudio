@@ -122,11 +122,15 @@ class EnginePlayer {
 
 // The user's side of a game, between the window and the game's thread: whether their move is awaited, and the move
 // given.
+// An electronic board following the game (#132, mockup M25) holds the user's clock at their turn until the engine's
+// move stands on it: `follow` says one follows, `released` the turn (the moves played before it) whose clock may run.
 struct BoardSeat {
     std::mutex mutex;
     std::condition_variable cv;
     bool turn = false;
     std::optional<std::string> move;
+    bool follow  = false;
+    int released = -1;
 };
 
 class BoardMatch {
@@ -142,6 +146,9 @@ class BoardMatch {
         // out of `current` and `info`, which would tell its plan; the finished game has them.
         std::optional<chess::Color> you;
         std::chrono::steady_clock::time_point think_start{};
+        // The user's turn, their clock held until the engine's move stands on the electronic board (#132): it does
+        // not run meanwhile.
+        bool held = false;
         std::string info;  // the last info line of the side thinking
         std::vector<ReplayGame> finished;
         bool running = false;
@@ -157,6 +164,9 @@ class BoardMatch {
         bool book_out     = false;
         bool draw_offered = false;
         int draw_declined = -1;
+
+        // White's (0) or Black's (1) clock now: the side thinking's running since think_start, unless held.
+        [[nodiscard]] int64_t clockNow(int side, std::chrono::steady_clock::time_point now) const;
     };
 
     BoardMatch() = default;
@@ -181,6 +191,10 @@ class BoardMatch {
     // The user offers a draw (#83): the engine answers when it next searches, by engineAcceptsDraw(); a move from its
     // openings declines it.
     void offerDraw();
+    // An electronic board follows the game, or no longer does (#132): the user's clock is then held at their turn
+    // until releaseClock() is given that turn, the moves played before it.
+    void followedByBoard(bool on);
+    void releaseClock(int ply);
     // Once the games are over: their thread joined, their threads no longer counted. From the thread that started
     // them, now and then.
     void reap();

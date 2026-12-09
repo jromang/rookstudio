@@ -562,6 +562,8 @@ void App::drawChessColumn() {
     }
     drawNewMoveQuestion();  // a move where the game went another way, asked about
     drawBoardStrip();
+    drawEboardBanner();     // an electronic board: what to set right, a port refused (#132)
+    drawEboardPanel();      // its detail, opened from its pill
     drawSentLine();         // sent to a Lichess study: the changes since (#79)
     drawEventStrip();       // an event's game being typed: where it is in the event, its rounds (#166)
     drawMoveField();        // while a move is typed, whatever the tab

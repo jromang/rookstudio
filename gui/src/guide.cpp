@@ -113,6 +113,7 @@ const std::vector<const char*>& allTopics() {
                                               Views,
                                               FirstStart,
                                               StudyBoard,
+                                              ElectronicBoards,
                                               SideBySide,
                                               PracticalMoves,
                                               Notation,

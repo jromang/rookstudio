@@ -29,6 +29,26 @@ std::vector<BoardEvent> DgtBoard::takeEvents() {
 
 void DgtBoard::askBattery() { battery_asked_ = true; }
 
+namespace {
+
+// The kind of a clock's command, for one waiting to replace another: the times, or what the display shows.
+int clockKind(std::span<const std::uint8_t> command) {
+    const auto what = dgt::clockCommandOf(command);
+    if (what == dgt::ClockSetAndRun) return 1;
+    if (what == dgt::ClockAscii || what == dgt::ClockShowTimes || what == dgt::ClockDisplay) return 2;
+    return 0;
+}
+
+}  // namespace
+
+void DgtBoard::sendClock(std::vector<std::uint8_t> command) {
+    std::lock_guard lock(mutex_);
+    if (!snapshot_.connected || !snapshot_.clock) return;
+    const int kind = clockKind(command);
+    if (kind) std::erase_if(clock_queue_, [&](const auto& queued) { return clockKind(queued) == kind; });
+    clock_queue_.push_back(std::move(command));
+}
+
 void DgtBoard::stop() {
     {
         std::lock_guard lock(mutex_);
@@ -81,13 +101,21 @@ void DgtBoard::run() {
 bool DgtBoard::session(ByteStream& stream) {
     const auto send = [&](std::uint8_t command) { return stream.write(std::span(&command, 1)); };
     // Its firmware, its serial number, all its squares, then every square that changes, and its battery.
-    for (const std::uint8_t command :
-         {dgt::SendVersion, dgt::SendSerialNumber, dgt::SendBoard, dgt::SendUpdateBoard, dgt::SendBatteryStatus})
+    for (const std::uint8_t command : {dgt::SendVersion, dgt::SendSerialNumber, dgt::SendBoard, dgt::SendClock,
+                                       dgt::SendUpdateNice, dgt::SendBatteryStatus})
         if (!send(command)) return false;
     {
-        // What stood on the board before the link was lost may have changed meanwhile: unknown until it says.
+        // What stood on the board before the link was lost may have changed meanwhile: unknown until it says. The
+        // clock too, and what it was told.
         std::lock_guard lock(mutex_);
         snapshot_.squares_known = false;
+        snapshot_.clock.reset();
+        snapshot_.clock_version.clear();
+        snapshot_.clock_refused = false;
+        clock_queue_.clear();
+        clock_sent_.clear();
+        clock_gone_at_.reset();
+        clock_asked_at_.reset();
     }
     dgt::Parser parser;
     bool answered      = false;
@@ -109,17 +137,49 @@ bool DgtBoard::session(ByteStream& stream) {
             snapshot_.error.reset();
             push(BoardEvent::Kind::Connected);
         }
-        for (const auto& message : messages) handle(message);
         const auto now = Clock::now();
+        for (const auto& message : messages) handle(message, now);
         if (!answered && now - opened > timing_.answer) return false;
         if (battery_asked_.exchange(false) || now - battery_asked > timing_.battery) {
             battery_asked = now;
             if (!send(dgt::SendBatteryStatus)) return answered;
         }
+        // The clock: a command not acknowledged in time is dropped; the next one sent once none is waiting.
+        // A reading said no clock: the board asked again, a moment later.
+        std::vector<std::uint8_t> next;
+        bool ask_clock = false;
+        {
+            std::lock_guard lock(mutex_);
+            if (clock_gone_at_ && !clock_asked_at_ && now - *clock_gone_at_ > timing_.clock_ask) {
+                clock_asked_at_ = now;
+                ask_clock       = true;
+            }
+            if (clock_asked_at_ && now - *clock_asked_at_ > timing_.clock_gone) clockGone();
+            if (!clock_sent_.empty() && now - clock_sent_at_ > timing_.clock_ack) clock_sent_.clear();
+            if (clock_sent_.empty() && !clock_queue_.empty()) {
+                next = clock_queue_.front();
+                clock_queue_.erase(clock_queue_.begin());
+                clock_sent_    = next;
+                clock_sent_at_ = now;
+            }
+        }
+        if (ask_clock && !send(dgt::SendClock)) return answered;
+        if (!next.empty() && !stream.write(next)) return answered;
     }
 }
 
-void DgtBoard::handle(const dgt::Message& message) {
+void DgtBoard::clockGone() {  // under the lock
+    clock_gone_at_.reset();
+    clock_asked_at_.reset();
+    if (!snapshot_.clock) return;
+    snapshot_.clock.reset();
+    snapshot_.clock_version.clear();
+    clock_queue_.clear();
+    clock_sent_.clear();
+    push(BoardEvent::Kind::Clock);
+}
+
+void DgtBoard::handle(const dgt::Message& message, Clock::time_point now) {
     std::lock_guard lock(mutex_);
     if (const auto codes = dgt::readBoardDump(message)) {
         snapshot_.codes         = *codes;
@@ -134,8 +194,35 @@ void DgtBoard::handle(const dgt::Message& message) {
         snapshot_.battery = *battery;
         push(BoardEvent::Kind::Battery);
     } else if (const auto clock = dgt::readClock(message)) {
-        snapshot_.clock = *clock;
-        push(BoardEvent::Kind::Clock);
+        if (!clock->connected) {
+            // One comes alone now and then: believed when the board, asked again, says it again.
+            if (!snapshot_.clock) return;
+            if (clock_asked_at_) {
+                clockGone();
+            } else if (!clock_gone_at_) {
+                clock_gone_at_ = now;
+            }
+            return;
+        }
+        clock_gone_at_.reset();
+        clock_asked_at_.reset();
+        const bool arrived = !snapshot_.clock;
+        const bool pressed = !arrived && snapshot_.clock->lever != clock->lever;
+        snapshot_.clock    = *clock;
+        if (arrived) {
+            ++snapshot_.clock_generation;
+            snapshot_.clock_refused = false;
+            clock_queue_.clear();
+            clock_queue_.push_back(dgt::clockAskVersion());
+        }
+        push(pressed ? BoardEvent::Kind::Lever : BoardEvent::Kind::Clock);
+    } else if (const auto ack = dgt::readClockAck(message)) {
+        if (ack->command & 0x80) return;  // something the clock says by itself (a button), not an answer
+        const auto sent = dgt::clockCommandOf(clock_sent_);
+        if (sent == dgt::ClockSetAndRun) snapshot_.clock_refused = !ack->ok;
+        if (ack->ok && ack->command == dgt::ClockVersion)
+            snapshot_.clock_version = std::to_string(ack->data[0] >> 4) + "." + std::to_string(ack->data[0] & 0x0f);
+        clock_sent_.clear();
     } else if (const auto version = dgt::readVersion(message)) {
         snapshot_.version = *version;
     } else if (const auto serial = dgt::readSerial(message)) {

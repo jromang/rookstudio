@@ -314,6 +314,23 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
                 atlas.uv(piece, uv0, uv1);
                 dl->AddImage(atlas.texture(sq * ImGui::GetIO().DisplayFramebufferScale.x), p0, p1, uv0, uv1);
             }
+            // The ring of a square to set right on an electronic board (#132).
+            for (const auto& ring : decor.rings) {
+                if (ring.square != square) continue;
+                const ImVec2 c(p0.x + sq / 2, p0.y + sq / 2);
+                const float r     = sq * 0.44f;
+                const float thick = std::max(2.0f, sq * 0.06f);
+                if (!ring.dashed) {
+                    dl->AddCircle(c, r, ring.colour, 40, thick);
+                } else {
+                    constexpr int DASHES = 12;
+                    for (int d = 0; d < DASHES; ++d) {
+                        const float a0 = 6.2831853f * float(d) / DASHES;
+                        dl->PathArcTo(c, r, a0, a0 + 3.1415927f / DASHES, 6);
+                        dl->PathStroke(ring.colour, 0, thick);
+                    }
+                }
+            }
             // The overlays' marks on the piece (#194): a disc in its lower right corner, a number in its upper left.
             for (const auto& dot : decor.dots) {
                 if (dot.square != square) continue;

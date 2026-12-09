@@ -87,14 +87,56 @@ TEST_CASE("dgt: special pieces read as empty squares, and a field past h1 is ref
 }
 
 TEST_CASE("dgt: a DGT clock's times, and the acknowledgement of a clock command") {
-    // Right 1:05:30, left 0:59:07, running, the left side's time running.
+    // Right 1:05:30, left 0:59:07, running, the lever's bit clear.
     const auto clock = readClock(Message{ClockTimes, {0x01, 0x05, 0x30, 0x00, 0x59, 0x07, 0x01}});
     REQUIRE(clock);
     CHECK(clock->right_seconds == 3600 + 5 * 60 + 30);
     CHECK(clock->left_seconds == 59 * 60 + 7);
     CHECK(clock->running);
-    CHECK(clock->left_high);
+    CHECK_FALSE(clock->lever);
     CHECK(clock->connected);
+    // As a DGT 3000 sent them: 0:03:00 and 0:04:51 running, the lever pressed.
+    const auto pressed = readClock(Message{ClockTimes, {0x00, 0x03, 0x00, 0x00, 0x04, 0x51, 0x13}});
+    REQUIRE(pressed);
+    CHECK(pressed->lever);
+    CHECK(pressed->left_seconds == 4 * 60 + 51);
     CHECK_FALSE(readClock(Message{ClockTimes, {0x0a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}}));
     CHECK_FALSE(readClock(Message{ClockTimes, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20}})->connected);
+    // Garbled readings, as the clock sent them once switched on and while a button was pressed: no times.
+    CHECK_FALSE(readClock(Message{ClockTimes, {0x0b, 0x3b, 0x3b, 0x0b, 0x3b, 0x3b, 0x10}}));
+    CHECK_FALSE(readClock(Message{ClockTimes, {0x0b, 0x06, 0x6c, 0x08, 0x04, 0x45, 0x10}}));
+}
+
+TEST_CASE("dgt: the clock's commands, and its acknowledgements as a DGT 3000 sent them") {
+    // Left 1:30:45, right 0:25:47, the left side running: plain numbers, not BCD.
+    CHECK(clockSetAndRun(5445, 1547, ClockRun::Left) ==
+          std::vector<std::uint8_t>{0x2b, 0x0a, 0x03, 0x0a, 0x01, 0x1e, 0x2d, 0x00, 0x19, 0x2f, 0x01, 0x00});
+    CHECK(clockSetAndRun(-5, 99999, ClockRun::None)[6] == 0);
+    CHECK(clockSetAndRun(-5, 99999, ClockRun::None)[7] == 9);
+    CHECK(clockText("Nf6", true) ==
+          std::vector<std::uint8_t>{0x2b, 0x0c, 0x03, 0x0c, 'N', 'f', '6', ' ', ' ', ' ', ' ', ' ', 0x03, 0x00});
+    CHECK(clockText("é9 longer than eight", false)[4] == ' ');
+    CHECK(clockShowTimes() == std::vector<std::uint8_t>{0x2b, 0x03, 0x03, 0x03, 0x00});
+    CHECK(clockAskVersion() == std::vector<std::uint8_t>{0x2b, 0x03, 0x03, 0x09, 0x00});
+    CHECK(clockCommandOf(clockShowTimes()) == ClockShowTimes);
+    CHECK(clockCommandOf(std::vector<std::uint8_t>{0x42}) == 0);
+
+    const auto version = readClockAck(Message{ClockTimes, {0x0a, 0x10, 0x09, 0x0a, 0x20, 0x00, 0x00}});
+    REQUIRE(version);
+    CHECK(version->ok);
+    CHECK(version->command == ClockVersion);
+    CHECK((version->data[0] >> 4) == 2);
+    const auto taken = readClockAck(Message{ClockTimes, {0x0a, 0x10, 0x0a, 0x0a, 0x00, 0x02, 0x00}});
+    REQUIRE(taken);
+    CHECK(taken->ok);
+    CHECK(taken->command == ClockSetAndRun);
+    // The times refused, out of option 25.
+    const auto refused = readClockAck(Message{ClockTimes, {0x0a, 0x40, 0x00, 0x0a, 0x00, 0x00, 0x00}});
+    REQUIRE(refused);
+    CHECK_FALSE(refused->ok);
+    // A button pressed: something the clock says by itself.
+    const auto button = readClockAck(Message{ClockTimes, {0x0a, 0x10, 0x08, 0x2a, 0x36, 0x33, 0x00}});
+    REQUIRE(button);
+    CHECK(button->command == (ClockButton | 0x80));
+    CHECK_FALSE(readClockAck(Message{ClockTimes, {0x00, 0x03, 0x00, 0x00, 0x04, 0x51, 0x13}}));
 }

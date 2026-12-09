@@ -160,6 +160,7 @@ struct SDL_Window;
 namespace fcg {
 
 class AppContext;
+struct EboardState;  // eboard_state.hpp
 class AssistantService;
 struct NotationItem;
 class BoardSession;
@@ -5011,6 +5012,38 @@ class App {
     void initChessModules();
     void pollChess();
     [[nodiscard]] bool applyChessFocusWord(const std::string& w);
+    // An electronic board (#132, mockup M25; view_eboard.cpp): the serial ports looked at while none is connected, a
+    // DGT board offered at the window's corner, the one connected and its events; the Board page's game following
+    // it; the pill on the Board's title line and its detail in the column, the banner of what to set right, the
+    // squares to set right on the board, the notices at the corner, Settings › Electronic board, Ctrl+K.
+    std::unique_ptr<EboardState> eboard_;
+    void pollEboard();
+    void connectEboard(const std::string& port);
+    void disconnectEboard();
+    void connectSimulatedEboard(const std::string& scene);  // --focus eboard, eboard=<scene>: the scripted captures
+    [[nodiscard]] bool eboardTakesMoves() const;
+    [[nodiscard]] bool eboardShown() const;
+    [[nodiscard]] bool eboardInGame() const;  // a game played against an engine or on Lichess follows the board
+    [[nodiscard]] std::optional<chess::Move> eboardMoveToPlay() const;  // the opponent's move, not yet on the board
+    [[nodiscard]] float eboardPillWidth();
+    void drawEboardPill();
+    void drawEboardBanner();
+    void drawEboardPanel();
+    void drawEboardNotice();
+    void drawEboardSettings(float label);
+    void eboardDecor(BoardDecor& decor);
+    void takeEboardPosition();
+    // The position editor following the board (M25, board 4): its source shown and chosen in the editor, the mouse
+    // taking it back from the board when it edits.
+    void drawEboardEditorSource();
+    void eboardEditorTouched();
+    void addEboardCommands(const PaletteAdd& add);
+    void driveEboardClock();  // the game's clocks and the opponent's move on the DGT clock
+    void eboardLever();       // its lever pressed: its time written into a game entered on the board
+    void eboardHoldClock();   // the user's clock held until the engine's move is on the board
+    // The time of the side the lever stopped (0 the clock's left, 1 its right, -1 not known: the mover's side then) on
+    // the board's last move, unless it has one; false when it could not.
+    bool eboardClockTimes(int left_s, int right_s, int side);
     // RookStudio's file dialogs opened from more than one place, or whose answer is long (app_chess.cpp): games
     // imported into the database selected; a GGUF file for the assistant; the Board page's game saved as a PGN file,
     // or after the games of one.

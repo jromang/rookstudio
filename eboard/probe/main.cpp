@@ -1,17 +1,20 @@
 // fcg-eboard-probe: a DGT board tried by hand (#132). Without an argument it lists the serial ports; given a port it
-// connects, prints the firmware, the battery and the pieces, then, once the pieces stand in the start position
-// (either way round), follows the game made on the board: each move, take-back and correction, and the squares that
-// differ while it matches nothing. Ctrl+C ends it.
+// connects, prints the firmware and the battery, then follows a game from the start position as the program does
+// (eboard::Follower): each move, take-back and correction, and the squares that differ while the pieces match
+// nothing. A DGT clock plugged into the board (in its option 25) keeps five minutes a side, White's on the left: each
+// move shown on it for a moment and its other side started; its lever presses are printed. Ctrl+C ends it.
 
 #include <atomic>
+#include <chrono>
 #include <csignal>
 #include <cstdio>
+#include <optional>
 #include <string>
 #include <thread>
 #include <vector>
 
 #include <eboard/dgt_board.hpp>
-#include <eboard/position_match.hpp>
+#include <eboard/follower.hpp>
 
 using namespace fcg::eboard;
 
@@ -49,16 +52,30 @@ int main(int argc, char** argv) {
     std::signal(SIGINT, [](int) { quit = true; });
     const auto board = DgtBoard::onPort(argv[1]);
 
-    std::optional<Orientation> orientation;
-    std::vector<chess::Board> before;
-    chess::Board game;
+    Follower follower;
+    std::vector<std::string> line{std::string(chess::constants::STARTPOS)};  // the game's positions, as FENs
     std::size_t shown_differences = 0;
+    // The clock's five minutes a side, counted here; the side to move runs once a move was made.
+    using Steady         = std::chrono::steady_clock;
+    int clock_generation = 0;
+    double left_s = 300, right_s = 300;
+    auto turn_start = Steady::now();
+    std::optional<Steady::time_point> text_until;
     while (!quit) {
+        if (const int g = board->snapshot().clock_generation; g != clock_generation) {
+            clock_generation = g;
+            board->sendClock(dgt::clockSetAndRun(300, 300, dgt::ClockRun::None));
+        }
+        if (text_until && Steady::now() > *text_until) {
+            text_until.reset();
+            board->sendClock(dgt::clockShowTimes());
+        }
         for (const auto& event : board->takeEvents()) {
             const auto s = board->snapshot();
             switch (event.kind) {
                 case BoardEvent::Kind::Connected:
                     std::printf("Connected: firmware %s, serial %s\n", s.version.c_str(), s.serial.c_str());
+                    follower.reset();
                     break;
                 case BoardEvent::Kind::Disconnected:
                     std::printf("Not connected: %s\n", s.error ? s.error->describe().c_str() : "");
@@ -67,58 +84,60 @@ int main(int argc, char** argv) {
                     std::printf("Battery: %d %%%s\n", s.battery->percent, s.battery->charging ? ", charging" : "");
                     break;
                 case BoardEvent::Kind::Clock:
-                    std::printf("Clock: left %d s, right %d s%s\n", s.clock->left_seconds, s.clock->right_seconds,
-                                s.clock->running ? ", running" : "");
-                    break;
-                case BoardEvent::Kind::Squares: {
-                    if (!s.squares_known) break;
-                    if (!orientation) {
-                        orientation = orientationOf(s.codes, squaresOf(chess::Board()));
-                        if (orientation) {
-                            std::printf("Start position, %s: the game begins.\n", *orientation == Orientation::Normal
-                                                                                      ? "White near the cable's side"
-                                                                                      : "the board turned round");
-                        } else if (event.kind == BoardEvent::Kind::Squares && shown_differences == 0) {
-                            std::printf("Waiting for the start position:\n");
-                            printBoard(fromBoard(s.codes, Orientation::Normal));
-                            shown_differences = 1;
-                        }
+                case BoardEvent::Kind::Lever:
+                    if (!s.clock) {
+                        std::printf("Clock: none\n");
                         break;
                     }
-                    const auto found   = fromBoard(s.codes, *orientation);
-                    const auto reading = read(game, before, found);
-                    using K            = Reading::Kind;
-                    if (reading.kind == K::TakeBack || reading.kind == K::Replaced) {
-                        for (int i = 0; i < reading.take_back; ++i) {
-                            game = before.back();
-                            before.pop_back();
-                        }
-                        std::printf("Taken back: %d move(s)\n", reading.take_back);
-                    }
-                    for (const auto move : reading.moves) {
-                        std::printf("%s%s\n", game.sideToMove() == chess::Color::WHITE ? "White: " : "Black: ",
-                                    chess::uci::moveToSan(game, move).c_str());
-                        before.push_back(game);
-                        game.makeMove(move);
-                    }
-                    if (reading.kind == K::Unknown) {
-                        const auto diff = differences(squaresOf(game), found);
-                        if (diff.size() != shown_differences) {
-                            std::printf("Differs on:");
-                            for (const auto& d : diff) std::printf(" %s", squareName(d.square).c_str());
-                            std::printf("\n");
-                        }
-                        shown_differences = diff.size();
-                    } else {
-                        shown_differences = 0;
-                    }
+                    std::printf("Clock%s: left %d s, right %d s%s%s%s\n",
+                                event.kind == BoardEvent::Kind::Lever ? " (lever pressed)" : "", s.clock->left_seconds,
+                                s.clock->right_seconds, s.clock->running ? ", running" : "",
+                                s.clock_version.empty() ? "" : (", version " + s.clock_version).c_str(),
+                                s.clock_refused ? ", times refused: put the clock in its option 25" : "");
                     break;
-                }
+                case BoardEvent::Kind::Squares:
+                    break;
             }
         }
+        const auto s = board->snapshot();
+        const chess::Board game(line.back());
+        std::vector<Squares> before;
+        for (std::size_t i = 0; i + 1 < line.size(); ++i) before.push_back(squaresOf(chess::Board(line[i])));
+        const chess::Board previous(line.size() > 1 ? line[line.size() - 2] : line.back());
+        const auto step =
+            follower.update(s, game, before, line.size() > 1 ? &previous : nullptr, Follower::Clock::now());
+        if (step.take_back) {
+            line.resize(line.size() - std::size_t(step.take_back));
+            std::printf("Taken back: %d move(s)\n", step.take_back);
+        }
+        for (const auto move : step.moves) {
+            chess::Board b(line.back());
+            std::printf("%s%s\n", b.sideToMove() == chess::Color::WHITE ? "White: " : "Black: ",
+                        chess::uci::moveToSan(b, move).c_str());
+            const auto san = chess::uci::moveToSan(b, move);
+            b.makeMove(move);
+            line.push_back(b.getFen());
+            const auto now   = Steady::now();
+            const double ran = std::chrono::duration<double>(now - turn_start).count();
+            if (line.size() > 2) (b.sideToMove() == chess::Color::WHITE ? right_s : left_s) -= ran;
+            turn_start = now;
+            board->sendClock(dgt::clockSetAndRun(
+                int(left_s), int(right_s),
+                b.sideToMove() == chess::Color::WHITE ? dgt::ClockRun::Left : dgt::ClockRun::Right));
+            board->sendClock(dgt::clockText(san, true));
+            text_until = now + std::chrono::milliseconds(1500);
+        }
+        const auto& state = follower.state();
+        if (state.known && state.settled && !state.in_step && state.differences.size() != shown_differences) {
+            std::printf("%sDiffers on:", state.waiting ? "Set the board as the game (no move taken until then). " : "");
+            for (const auto& d : state.differences) std::printf(" %s", squareName(d.square).c_str());
+            std::printf("\n");
+            printBoard(state.found);
+        }
+        shown_differences = state.in_step ? 0 : state.differences.size();
         std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
     board->stop();
-    std::printf("\n%s\n", game.getFen().c_str());
+    std::printf("\n%s\n", line.back().c_str());
     return 0;
 }

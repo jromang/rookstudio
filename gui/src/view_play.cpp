@@ -689,11 +689,9 @@ void App::keepEngineGame(bool closing) {
     k.clock_ms = st.clock_ms;
     // Closing while a side thinks: its clock as it is then.
     if (closing && st.thinking) {
-        const auto side = static_cast<std::size_t>(*st.thinking == chess::Color::WHITE ? 0 : 1);
-        const auto ran =
-            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - st.think_start)
-                .count();
-        k.clock_ms[side] = std::max<int64_t>(1, k.clock_ms[side] - ran);
+        const int side = *st.thinking == chess::Color::WHITE ? 0 : 1;
+        k.clock_ms[static_cast<std::size_t>(side)] =
+            std::max<int64_t>(1, st.clockNow(side, std::chrono::steady_clock::now()));
     }
     k.takebacks  = st.takebacks;
     k.hints_used = g.hints_used;

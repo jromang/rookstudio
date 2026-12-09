@@ -965,6 +965,7 @@ if(FCG_BUILD_GUI)
         ${qrcodegen_SOURCE_DIR}/cpp
     )
     target_link_libraries(fcg_lib PRIVATE fcg_warnings)
+    target_link_libraries(fcg_lib PUBLIC fcg_eboard)
     target_compile_definitions(fcg_lib PUBLIC FCG_VERSION="${PROJECT_VERSION}${FCG_VERSION_SUFFIX}")
     # The commentary library too, without the assistant's runtime: the Board page's reference games read it.
     target_link_libraries(fcg_lib PUBLIC fcg_study fcg_commentary fcg_tournament imgui_lib PRIVATE mbedtls fcg_libssh2

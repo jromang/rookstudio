@@ -126,6 +126,14 @@ struct BoardDecor {
     std::vector<BoardTint> under;
     std::vector<BoardTint> dots;
     std::vector<std::pair<chess::Square, int>> counts;
+    // An electronic board that differs from the game (#132, mockup M25): a ring around each square to set right
+    // (green, dashed: the piece shown to put down; red: one to take away; orange: another piece than the one there).
+    struct Ring {
+        chess::Square square;
+        ImU32 colour = 0;
+        bool dashed  = false;
+    };
+    std::vector<Ring> rings;
 };
 
 // The room the letters and figures take around a board `size` wide, when they are outside it.

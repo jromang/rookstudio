@@ -53,10 +53,21 @@ struct Reading {
     int take_back = 0;
 };
 
-// Reads the board against the game: `board` is the game's position, `before` the positions that led to it (the
-// game's start first, the position before the last move last), so that a move taken back on the board is seen.
-// Tried in this order, the first that fits: the same position; one legal move; a take-back of any length; the last
-// move replaced by another; two moves.
-Reading read(const chess::Board& board, std::span<const chess::Board> before, const Squares& found);
+// Reads the board against the game: `board` is the game's position, `before` the pieces of the positions that led
+// to it (the game's start first, the position before the last move last), so that a move taken back on the board is
+// seen, and `previous` the position before the last move (null at the start), so that a corrected move is. Tried in
+// this order, the first that fits: the same position; one legal move; a take-back of any length; the last move
+// replaced by another; two moves.
+Reading read(const chess::Board& board, std::span<const Squares> before, const chess::Board* previous,
+             const Squares& found);
+
+// A move the board shows that the rules do not allow: a piece of the side to move gone from one square and put on
+// another (taking what stood there, if anything), where no legal move goes.
+struct ImpossibleMove {
+    chess::Piece piece;
+    chess::Square from;
+    chess::Square to;
+};
+std::optional<ImpossibleMove> impossibleMove(const chess::Board& board, const std::vector<SquareDifference>& diff);
 
 }  // namespace fcg::eboard

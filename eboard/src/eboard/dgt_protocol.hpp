@@ -12,6 +12,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace fcg::eboard::dgt {
@@ -113,17 +114,57 @@ struct Field {
 };
 std::optional<Field> readFieldUpdate(const Message& message);
 
-// The times of a DGT clock connected to the board. The left and right sides are the clock's; which one is White's
-// depends on how the clock stands. An acknowledgement of a command sent to the clock comes as the same message: it
-// is not read as times.
+// The times of a DGT clock connected to the board, right side first in the message (the hours, then the minutes and
+// the seconds in BCD), then its state. The left and right sides are the clock's; which one is White's depends on
+// how the clock stands. Read from a DGT 3000 (version 2.0) on an e-Board: the board sends them when asked
+// (SendClock), and every second while the clock runs once updates are on (SendUpdateNice); a press of the lever
+// changes the state's bit 0x02 whichever side it goes down on (in option 25 the clock runs on as it was told); a
+// reading now and then comes garbled (a button pressed in option 25, the clock switched on), and one saying no clock
+// may come alone between two good ones. An acknowledgement of a command sent to the clock comes as the same
+// message: it is not read as times, nor is a reading whose digits cannot be a time.
 struct ClockReading {
     int left_seconds  = 0;
     int right_seconds = 0;
     bool running      = false;
-    bool left_high    = false;  // the lever is down on the right: the left side's time is running
+    bool lever        = false;  // the state's bit 0x02: it changes at each press of the lever
     bool battery_low  = false;
     bool connected    = true;  // false when the board says no clock is there
 };
 std::optional<ClockReading> readClock(const Message& message);
+
+// A DGT clock driven through the board (DGT 3000, DGT XL): a command is ClockMessage, the count of the bytes after
+// it, ClockStart, what the command is, its data, then ClockStop. The clock acknowledges each one in a ClockTimes
+// message and takes the next only then. Read from a DGT 3000: it sets and runs its times only in its option 25 (a
+// computer's clock: its lever and buttons then do nothing to the times) and refuses them otherwise with an
+// acknowledgement of error; it shows a text in any option. The times are plain numbers here, not BCD.
+enum ClockByte : std::uint8_t { ClockMessage = 0x2b, ClockStart = 0x03, ClockStop = 0x00 };
+enum ClockCommand : std::uint8_t {
+    ClockDisplay   = 0x01,  // a DGT XL's six segments
+    ClockShowTimes = 0x03,  // the text put away, the times shown again
+    ClockButton    = 0x08,  // in an acknowledgement (with its top bit): a button pressed
+    ClockVersion   = 0x09,
+    ClockSetAndRun = 0x0a,
+    ClockAscii     = 0x0c,  // a DGT 3000's eight characters
+};
+// Which side runs after a ClockSetAndRun.
+enum class ClockRun : std::uint8_t { Left = 0x01, Right = 0x02, None = 0x04 };
+
+// The commands' bytes. The times are cut at 9:59:59; the text at eight characters, those a DGT 3000 shows (ASCII).
+std::vector<std::uint8_t> clockSetAndRun(int left_seconds, int right_seconds, ClockRun run);
+std::vector<std::uint8_t> clockText(std::string_view text, bool beep);
+std::vector<std::uint8_t> clockShowTimes();
+std::vector<std::uint8_t> clockAskVersion();
+// What a command is (ClockSetAndRun...), from its bytes; 0 for none.
+std::uint8_t clockCommandOf(std::span<const std::uint8_t> bytes);
+
+// An acknowledgement from the clock: the command it answers (top bit set: something the clock says by itself, as
+// ClockButton | 0x80 for a button), whether it was taken, and its two bytes of data (a version: major in the high
+// nibble of the first). A refused command comes back with `ok` false and no command.
+struct ClockAck {
+    std::uint8_t command = 0;
+    bool ok              = false;
+    std::uint8_t data[2]{};
+};
+std::optional<ClockAck> readClockAck(const Message& message);
 
 }  // namespace fcg::eboard::dgt

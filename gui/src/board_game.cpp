@@ -40,9 +40,12 @@ class Player {
 
     // Its move for the position, within `budget` (its clock and the margin): the move in UCI, or nullopt (out of
     // time, stopped, resigned, a move taken back, or the engine ended). `info` gets each info line with a score.
+    // The user's turn is the moves played before it, `ply`: an electronic board following the game holds their
+    // clock (`held`, then `released` once it runs).
     std::optional<std::string> go(const std::string& position, const std::string& go, std::chrono::milliseconds budget,
-                                  const std::function<void(const std::string&)>& info) {
-        if (seat_) return userMove(budget);
+                                  const std::function<void(const std::string&)>& info, int ply = 0,
+                                  const std::function<void()>& held = {}, const std::function<void()>& released = {}) {
+        if (seat_) return userMove(budget, ply, held, released);
         return engine_.go(position, go, budget, info);
     }
 
@@ -54,11 +57,27 @@ class Player {
    private:
     // The user's move, given by the window while their turn lasts: nullopt when their clock ran out, the games were
     // stopped, they resigned or took a move back. A move given before their turn is not taken.
-    std::optional<std::string> userMove(std::chrono::milliseconds budget) {
+    // An electronic board following the game holds the clock first, until the engine's move stands on it (or a move
+    // is given meanwhile, taking no time).
+    std::optional<std::string> userMove(std::chrono::milliseconds budget, int ply, const std::function<void()>& held,
+                                        const std::function<void()>& released) {
         std::unique_lock lock(seat_->mutex);
         seat_->move.reset();
-        seat_->turn = true;
-        seat_->cv.wait_until(lock, Clock::now() + budget, [&] { return seat_->move || stop_ || resign_ || takeback_; });
+        seat_->turn     = true;
+        const auto done = [&] { return seat_->move || stop_ || resign_ || takeback_; };
+        // A release given for this turn before it began may be stale (a move taken back and made again): the window
+        // gives it again while the boards agree.
+        seat_->released = -1;
+        if (seat_->follow) {
+            lock.unlock();
+            if (held) held();
+            lock.lock();
+            seat_->cv.wait(lock, [&] { return done() || !seat_->follow || seat_->released == ply || stop_; });
+            lock.unlock();
+            if (released) released();
+            lock.lock();
+        }
+        seat_->cv.wait_until(lock, Clock::now() + budget, done);
         seat_->turn = false;
         return std::exchange(seat_->move, std::nullopt);
     }
@@ -282,6 +301,31 @@ void BoardMatch::play(const std::string& uci) {
     seat_.cv.notify_all();
 }
 
+void BoardMatch::followedByBoard(bool on) {
+    {
+        std::lock_guard lock(seat_.mutex);
+        if (seat_.follow == on) return;
+        seat_.follow = on;
+    }
+    seat_.cv.notify_all();
+}
+
+void BoardMatch::releaseClock(int ply) {
+    {
+        std::lock_guard lock(seat_.mutex);
+        if (seat_.released == ply) return;
+        seat_.released = ply;
+    }
+    seat_.cv.notify_all();
+}
+
+int64_t BoardMatch::State::clockNow(int side, std::chrono::steady_clock::time_point now) const {
+    auto ms = clock_ms[static_cast<std::size_t>(side)];
+    if (thinking == (side == 0 ? chess::Color::WHITE : chess::Color::BLACK) && !held)
+        ms -= std::chrono::duration_cast<std::chrono::milliseconds>(now - think_start).count();
+    return ms;
+}
+
 void BoardMatch::resign() {
     {
         std::lock_guard lock(mutex_);
@@ -424,6 +468,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.draw_offered  = false;
             s.draw_declined = -1;
             s.thinking.reset();
+            s.held = false;
             s.info.clear();
             s.you = you;
         });
@@ -475,21 +520,31 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                                   std::max<int64_t>(1, clock_ms[1]), inc_ms[0], inc_ms[1]);
             if (nodes[static_cast<std::size_t>(side)] > 0)
                 go += fmt::format(" nodes {}", nodes[static_cast<std::size_t>(side)]);
-            const auto start = Clock::now();
+            auto start = Clock::now();
             update([&](State& s) {
                 s.thinking    = stm;
                 s.think_start = start;
+                s.held        = false;
                 s.info.clear();
                 s.book_out = !book_on;
             });
             std::string last_info;
-            const auto move = book_move
-                                  ? book_move
-                                  : player.go(position, go, std::chrono::milliseconds(clock_ms[side]) + CLOCK_MARGIN,
-                                              [&](const std::string& line) {
-                                                  last_info = line;
-                                                  if (!hide) update([&](State& s) { s.info = line; });
-                                              });
+            const auto move =
+                book_move ? book_move
+                          : player.go(
+                                position, go, std::chrono::milliseconds(clock_ms[side]) + CLOCK_MARGIN,
+                                [&](const std::string& line) {
+                                    last_info = line;
+                                    if (!hide) update([&](State& s) { s.info = line; });
+                                },
+                                static_cast<int>(moves.size()), [&] { update([&](State& s) { s.held = true; }); },
+                                [&] {
+                                    start = Clock::now();
+                                    update([&](State& s) {
+                                        s.held        = false;
+                                        s.think_start = start;
+                                    });
+                                });
             const auto spent =
                 book_move ? int64_t{0}
                           : std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
@@ -534,6 +589,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     s.last_book     = last_book;
                     s.book_out      = !book_on;
                     s.thinking.reset();
+                    s.held = false;
                 });
                 continue;
             }
@@ -602,6 +658,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     s.draw_declined = declined;
                 }
                 s.thinking.reset();
+                s.held = false;
             });
         }
 
@@ -620,6 +677,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.current = game;
             s.finished.push_back(game);
             s.thinking.reset();
+            s.held          = false;
             s.clock_ms      = clock_ms;
             s.clocks_before = clocks_before;
             s.takebacks     = takebacks;

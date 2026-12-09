@@ -1,6 +1,7 @@
 // A game between two engines of the library from a position of the Board page, played outside fastchess, against
 // the mock engine: a pair with the colours reversed, a loss on time, a stop, the PGN file; the user against an
-// engine; and the Play page's game (#83): the engine's openings, moves taken back, a draw offered, a game resumed.
+// engine, their clock held while an electronic board follows the game (#132); and the Play page's game (#83): the
+// engine's openings, moves taken back, a draw offered, a game resumed.
 
 #include <doctest/doctest.hpp>
 
@@ -261,6 +262,56 @@ TEST_CASE("board game: the user against an engine, their moves at their turn onl
     CHECK(state.finished[0].result == "1-0");
     CHECK(state.finished[0].final_comment.find("on time") != std::string::npos);
     pair.stop();
+    fs::remove_all(dir);
+}
+
+TEST_CASE(
+    "board game: an electronic board following the game holds the user's clock until the engine's move is on it") {
+    const ScratchDir dir("fcg-board-game-held");
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    match.followedByBoard(true);
+    REQUIRE(match.start(you, engine("Bravo"), setup, dir / "held.pgn", error));
+
+    // The first turn: held, the clock not running, until the board says it stands as the game.
+    auto state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::WHITE && s.held; });
+    REQUIRE(state.held);
+    CHECK(state.clockNow(0, std::chrono::steady_clock::now() + 10s) == 60000);
+    match.releaseClock(0);
+    state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::WHITE && !s.held; });
+    REQUIRE_FALSE(state.held);
+    CHECK(state.clockNow(0, state.think_start + 1s) == 59000);
+    match.play("e2e4");
+    state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 2 && s.held; });
+    REQUIRE(state.held);
+    const auto after_first = state.clock_ms[0];
+    CHECK(after_first < 60000);
+
+    // A release for another turn frees nothing.
+    match.releaseClock(0);
+    std::this_thread::sleep_for(100ms);
+    state = waitFor(match, [](const auto&) { return true; });
+    CHECK(state.held);
+    // A move given while held (a click) takes no time.
+    match.play(anyMove(state, setup.fen));
+    state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 4 && s.held; });
+    REQUIRE(state.current.moves.size() == 4);
+    CHECK(state.clock_ms[0] == after_first);
+
+    // The board no longer following: the clock runs.
+    match.followedByBoard(false);
+    state = waitFor(match, [](const auto& s) { return !s.held && s.thinking == chess::Color::WHITE; });
+    CHECK_FALSE(state.held);
+    match.stop();
     fs::remove_all(dir);
 }
 

@@ -118,7 +118,8 @@ std::vector<SquareDifference> differences(const Squares& wanted, const Squares& 
     return list;
 }
 
-Reading read(const chess::Board& board, std::span<const chess::Board> before, const Squares& found) {
+Reading read(const chess::Board& board, std::span<const Squares> before, const chess::Board* previous,
+             const Squares& found) {
     Reading reading;
     if (squaresOf(board) == found) {
         reading.kind = Reading::Kind::InStep;
@@ -131,14 +132,14 @@ Reading read(const chess::Board& board, std::span<const chess::Board> before, co
     }
     // The latest position first: a piece put back where it came from takes back one move, not three.
     for (std::size_t back = 1; back <= before.size(); ++back) {
-        if (squaresOf(before[before.size() - back]) == found) {
+        if (before[before.size() - back] == found) {
             reading.kind      = Reading::Kind::TakeBack;
             reading.take_back = int(back);
             return reading;
         }
     }
-    if (!before.empty()) {
-        if (const auto move = oneMove(before.back(), found)) {
+    if (previous) {
+        if (const auto move = oneMove(*previous, found)) {
             reading.kind      = Reading::Kind::Replaced;
             reading.take_back = 1;
             reading.moves     = {*move};
@@ -151,6 +152,18 @@ Reading read(const chess::Board& board, std::span<const chess::Board> before, co
         return reading;
     }
     return reading;
+}
+
+std::optional<ImpossibleMove> impossibleMove(const chess::Board& board, const std::vector<SquareDifference>& diff) {
+    if (diff.size() != 2) return std::nullopt;
+    for (int i = 0; i < 2; ++i) {
+        const auto& from = diff[std::size_t(i)];
+        const auto& to   = diff[std::size_t(1 - i)];
+        if (from.wanted == chess::Piece::NONE || from.found != chess::Piece::NONE) continue;
+        if (to.found != from.wanted || from.wanted.color() != board.sideToMove()) continue;
+        return ImpossibleMove{from.wanted, from.square, to.square};
+    }
+    return std::nullopt;
 }
 
 }  // namespace fcg::eboard

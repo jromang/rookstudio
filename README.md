@@ -109,6 +109,13 @@ the position found](docs/screenshots/search.png)
 - A tournament's game shows its engines' evaluations and depths beside the moves, and the rest of what they said under
   the mouse.
 
+| The annotator's tools: variations coloured by depth, one folded, a diagram, a comment in two languages | A score sheet typed as written: a move kept, the repairs ranked by how far the sheet then plays |
+|---|---|
+| ![Morphy's game at the Paris Opera, 1858: variations in blue and green, one folded as "7 moves, 1 variation inside", a small diagram after 12...Rd8, and a comment with English and French pills](docs/screenshots/notation.png) | ![The Immortal Game typed with 16.Nd3 kept as written, the moves after it waiting in orange, and 16.Nc3 ranked first because the whole sheet then plays to 23.Be7#](docs/screenshots/score-sheet.png) |
+
+![The Evergreen game after 16...Qh5: the notation above the analysis, Gaia 4.5.1 at +6.38, and the Control overlay showing
+White's squares in blue and Black's in orange](docs/screenshots/overlays.png)
+
 ### The opening tree and repertoires
 
 - The Tree tab gives the moves played from the position in your databases added together, your Polyglot and CTG books
@@ -131,6 +138,9 @@ the position found](docs/screenshots/search.png)
 | The Tree tab: your databases added together, your repertoire's note under the moves | A repertoire: its positions to train today, its coverage on your databases, its gaps |
 |---|---|
 | ![The Tree tab after 1.e4 e5 2.Nf3 Nc6 3.Bc4: the moves of three databases with their games, scores, average ratings and performance](docs/screenshots/tree.png) | ![The Openings page: a White repertoire, its training and its gaps](docs/screenshots/openings.png) |
+
+![The openings catalogue: the French Defense's 180 named variations as a tree, the Milner-Barry Gambit chosen on its board,
+its games counted in Lichess games of January 2013](docs/screenshots/catalogue.png)
 
 ### Lichess
 
@@ -212,8 +222,9 @@ and checked against the review's facts](docs/screenshots/study-review.png)
 - A position judged by fast games an engine plays against itself; mates in N, helpmates and selfmates solved
   exhaustively, with every key, defence, dual and try.
 
-![The Analysis projects page: a project, its tree of moves and its best line, grown by Gaia from the starting
-position](docs/screenshots/analysis-projects.png)
+| An analysis project: its tree of moves grows while the engines work | Solve as a problem: every key, defence and try of a mate in two |
+|---|---|
+| ![The Analysis projects page: a project, its tree of moves and its best line, grown by Gaia from the starting position](docs/screenshots/analysis-projects.png) | ![Paul Morphy's mate in two solved by RookStudio's own search: the key 1.Ra6!, a zugzwang, every defence with its mate, no cooks, the tries with their refutations, and the solution written into the notation](docs/screenshots/problem.png) |
 
 ### Reports and publishing
 

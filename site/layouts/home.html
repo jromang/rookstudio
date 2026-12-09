@@ -29,6 +29,7 @@
     (dict "n" "5" "shot" "study-review" "keys" (slice (dict "k" (slice "Alt" "G") "t" "key_review")))
     (dict "n" "6" "shot" "lichess" "keys" slice)
     (dict "n" "7" "shot" "analysis-projects" "since" 10 "keys" (slice (dict "k" (slice "Ctrl" "3") "t" "key_analysis")))
+    (dict "n" "8" "shot" "notation" "since" 12 "keys" (slice (dict "k" (slice "Alt" "V") "t" "key_fold") (dict "k" (slice "Ctrl" "R") "t" "key_lesson")))
   }}
   {{- /* A feature shows once a release has it: "since" is the preview that brings it. */}}
   {{- $r := partialCached "release.html" . site.Language.Lang }}

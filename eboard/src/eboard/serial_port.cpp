@@ -25,6 +25,10 @@
 
 namespace fcg::eboard {
 
+#ifdef __linux__
+bool setLinuxSpeed(int fd, unsigned speed);  // serial_speed_linux.cpp
+#endif
+
 namespace fs = std::filesystem;
 
 std::string LinkError::describe() const {
@@ -276,8 +280,10 @@ std::unique_ptr<SerialPort> SerialPort::open(const std::string& port, LinkError&
         return nullptr;
     }
     ::cfmakeraw(&tty);
+#    ifndef __linux__
     ::cfsetispeed(&tty, B9600);
     ::cfsetospeed(&tty, B9600);
+#    endif
     tty.c_cflag |= CLOCAL | CREAD;
     tty.c_cflag &= ~tcflag_t(CSTOPB | PARENB);
 #    ifdef CRTSCTS
@@ -290,6 +296,14 @@ std::unique_ptr<SerialPort> SerialPort::open(const std::string& port, LinkError&
         ::close(fd);
         return nullptr;
     }
+#    ifdef __linux__
+    // 9600 baud (serial_speed_linux.cpp): a USB or Bluetooth board ignores it, a serial adapter's needs it.
+    if (!setLinuxSpeed(fd, 9600)) {
+        error = posixError(port, errno, true);
+        ::close(fd);
+        return nullptr;
+    }
+#    endif
     ::tcflush(fd, TCIOFLUSH);
     std::unique_ptr<SerialPort> serial(new SerialPort);
     serial->port_       = port;

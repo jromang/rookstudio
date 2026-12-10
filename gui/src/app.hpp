@@ -55,6 +55,7 @@
 #include <study/training.hpp>
 #include <tour/polyglot.hpp>
 #include "assistant_notes.hpp"
+#include "awake.hpp"
 #include "board_3d.hpp"
 #include "board_nav.hpp"
 #include "board_page.hpp"
@@ -5018,6 +5019,10 @@ class App {
     // squares to set right on the board, the notices at the corner, Settings › Electronic board, Ctrl+K.
     std::unique_ptr<EboardState> eboard_;
     void pollEboard();
+    // What must not sleep (#245, awake.hpp): the display while a video, a lesson or a live game goes on, the machine
+    // while the engines work through the night; followed once a frame (app_chess.cpp).
+    Awake awake_;
+    void pollAwake();
     void connectEboard(const std::string& port);
     void disconnectEboard();
     void connectSimulatedEboard(const std::string& scene);  // --focus eboard, eboard=<scene>: the scripted captures

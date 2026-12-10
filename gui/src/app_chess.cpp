@@ -999,6 +999,20 @@ void App::pollChess() {
     analysis_projects_->poll();  // the analysis projects: their cores, the games in progress they keep away from (#200)
     pollNovelties();             // the searches of novelties, one more kind of them (#179)
     pollEboard();                // an electronic board: its ports, its events, the game following it (#132)
+    pollAwake();                 // the display or the machine kept awake while it is needed (#245)
+}
+
+void App::pollAwake() {
+    Awake::Wants wants;
+    // Watched or played without the mouse or the keyboard: a video or a lesson playing (the panel plays a lesson's
+    // voice), a lesson recorded, a live game: on Lichess, against an engine (not one waiting for Resume), on an
+    // electronic board.
+    wants.display = (video_.player && video_.player->playing()) || lessonRecording() || liveGameOn() != nullptr ||
+                    (engine_game_ && !engine_game_->over && !engine_game_->waiting) || eboardInGame();
+    // The engines working through the night.
+    wants.machine =
+        analysis_projects_->projects().anyRunning() || !queue_runs_.empty() || (novelties_ && novelties_->anyRunning());
+    awake_.follow(wants);
 }
 
 bool App::applyChessFocusWord(const std::string& w) {

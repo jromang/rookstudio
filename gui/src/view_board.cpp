@@ -1296,8 +1296,10 @@ void App::drawBoardPage() {
                                         : TR("A: an engine of the library analyses the position."));
         ImGui::SameLine(0, px(4));
         ImGui::TextDisabled("%s", analyse_key);
-        // An electronic board's state (#132, M25 board 1): a pill, its detail a click away.
-        if (chessBoard() && eboardShown()) {
+        // An electronic board's state (#132, M25 board 1): a pill, its detail a click away. Only once a board is
+        // opened: a board offered and not yet opened has no pill, and a SameLine() without it would put the board
+        // itself on this line.
+        if (chessBoard() && eboardPillWidth() > 0.0f) {
             ImGui::SameLine(0, px(12));
             drawEboardPill();
         }

@@ -949,13 +949,52 @@ if(FCG_BUILD_GUI)
         list(APPEND FCG_STARTER_CPPS ${cpp})
     endforeach()
 
+    # The courses shipped with the program (gui/assets/courses, #130): each PGN file embedded, with the title the
+    # Courses part lists it under, in this order. Adding a course is adding its line here, its file there and its
+    # notice in gui/assets/ATTRIBUTION.md. The endgame lessons are ours; the books are in the public domain.
+    set(FCG_COURSES
+        "endgame-lessons|Endgame lessons"
+        "morphy-lowenthal|Morphy's Games of Chess, annotated by Löwenthal (1860)"
+        "capablanca-chess-fundamentals|Capablanca, Chess Fundamentals (1921)"
+        "lasker-common-sense|Lasker, Common Sense in Chess (1896)")
+    set(FCG_COURSE_CPPS)
+    set(FCG_COURSE_DECLS "")
+    set(FCG_COURSE_ROWS "")
+    foreach(course IN LISTS FCG_COURSES)
+        string(REPLACE "|" ";" course "${course}")
+        list(GET course 0 id)
+        list(GET course 1 title)
+        string(REPLACE "-" "_" symbol "course_${id}")
+        set(file ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/courses/${id}.pgn)
+        set(cpp ${CMAKE_CURRENT_BINARY_DIR}/generated/${symbol}.cpp)
+        add_custom_command(
+            OUTPUT ${cpp}
+            COMMAND ${CMAKE_COMMAND} -DIN=${file} -DOUT=${cpp} -DSYMBOL=${symbol}
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+            DEPENDS ${file} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+            COMMENT "Embedding ${symbol}"
+            VERBATIM)
+        list(APPEND FCG_COURSE_CPPS ${cpp})
+        string(APPEND FCG_COURSE_DECLS "extern const unsigned char ${symbol}[];\n")
+        string(APPEND FCG_COURSE_DECLS "extern const std::size_t ${symbol}_size;\n")
+        string(APPEND FCG_COURSE_ROWS "    {\"${id}\", \"${title}\", ${symbol}, &${symbol}_size},\n")
+    endforeach()
+    list(LENGTH FCG_COURSES FCG_COURSE_COUNT)
+    set(FCG_COURSE_TABLE ${CMAKE_CURRENT_BINARY_DIR}/generated/course_files.cpp)
+    file(WRITE ${FCG_COURSE_TABLE}.tmp
+         "// Generated from FCG_COURSES in CMakeLists.txt - do not edit.\n#include \"course_files.hpp\"\n\n"
+         "namespace fcg::assets {\n\n${FCG_COURSE_DECLS}\nconst CourseFile course_files[] = {\n${FCG_COURSE_ROWS}};\n"
+         "const std::size_t course_file_count = ${FCG_COURSE_COUNT};\n\n}  // namespace fcg::assets\n")
+    configure_file(${FCG_COURSE_TABLE}.tmp ${FCG_COURSE_TABLE} COPYONLY)
+    list(APPEND FCG_COURSE_CPPS ${FCG_COURSE_TABLE})
+
     file(GLOB FCG_GUI_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/*.cpp)
     list(REMOVE_ITEM FCG_GUI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/main.cpp)
 
     # Everything except main(), so the unit tests can link it too.
     add_library(fcg_lib STATIC ${FCG_GUI_SOURCES} ${FCG_BOARD3D_SOURCES} ${FCG_ASSET_CPP} ${FCG_FONT_CPPS}
                 ${FCG_BOARD3D_CPPS} ${FCG_PO_CPP} ${FCG_DOC_CPP} ${FCG_ENGINES_CPP} ${FCG_STARTER_CPPS}
-                ${qrcodegen_SOURCE_DIR}/cpp/qrcodegen.cpp)
+                ${FCG_COURSE_CPPS} ${qrcodegen_SOURCE_DIR}/cpp/qrcodegen.cpp)
     target_compile_features(fcg_lib PUBLIC cxx_std_20)
     target_include_directories(fcg_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/gui/src)
     # Header-only libraries compiled in our files: their warnings are not ours to fix.

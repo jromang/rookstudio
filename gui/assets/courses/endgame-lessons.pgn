@@ -1,0 +1,972 @@
+[Event "Endgame lessons: Queen"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen"]
+[SetUp "1"]
+[FEN "8/8/8/4k3/8/8/8/4K2Q w - - 0 1"]
+
+{The queen drives the king to the edge on its own. A good guide: keep the queen a knight's jump from the king, where it takes away the most squares without giving check, and follow the king each time it steps aside. The tables mate faster; this way is slower, but simple and sure.}
+1. Qh4 {The queen cuts the board along the fourth rank: Black's king is shut in above it.} 1... Ke6
+2. Qg5 {A knight's jump from e6: the king can no longer use the fifth rank.} 2... Kd6
+3. Qf5 {Again a knight's jump away. The queen follows the king, one step behind it.} 3... Ke7
+4. Qg6 Kd7 5. Qf6 Kc7 6. Qe6 Kb7
+7. Qd6 {The king is shut in near the corner, with only a7, a8 and c8 left. The queen cannot mate alone: now White's king comes up, as in the next game.} 1-0
+
+[Event "Endgame lessons: Queen"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen"]
+[SetUp "1"]
+[FEN "2k5/8/3Q4/8/8/8/8/4K3 w - - 0 1"]
+
+{The position the first game reached. The queen keeps Black's king on c8 and b7 by itself: White's king walks over.}
+1. Kd2 {No hurry: the queen holds the king, the king comes.} 1... Kb7 2. Kc3 Kc8 3. Kc4 Kb7 4. Kb5 Kc8
+5. Qe7 $1 {The queen steps back and leaves the king b8: White mates in 2.} (5. Kc6 $4 {Stalemate: Black's king has no square and is not in check.}) (5. Kb6 $4 {Stalemate as well.})
+5... Kb8 6. Kb6 {Black's king has to go to a8 or c8, in front of White's.} 6... Ka8
+7. Qa7# {Mate: the queen stands beside the king, guarded by its own. Qb7, Qd8, Qe8 and Qf8 mate as well.} 1-0
+
+[Event "Endgame lessons: Queen"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen"]
+[SetUp "1"]
+[FEN "k7/8/3Q4/8/2K5/8/8/8 w - - 0 1"]
+
+{White mates in 4, but mind the stalemate: with the king in the corner, the knight's jump squares b6 and c7 take its last squares.}
+1. Kb5 $1 {Bring the king first; the queen already keeps the box.} (1. Qc7 $4 {Stalemate: Black has no move and is not in check.}) (1. Qb6 $4 {Stalemate as well.})
+1... Ka7 2. Qd7+ {Black's king is left a8 and b8.} 2... Kb8
+3. Kb6 {Black's king has to go into the corner.} 3... Ka8
+4. Qa7# {Mate, the queen guarded by the king. Qb7, Qc8, Qd8 and Qe8 mate too.} 1-0
+
+[Event "Endgame lessons: Rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook"]
+[SetUp "1"]
+[FEN "8/8/8/4k3/8/8/8/R3K3 w - - 0 1"]
+
+{The rook cannot mate alone. It cuts the king off along a rank; White's king comes up; when the two kings face each other, a check from the rook pushes Black's king back one rank. The tables mate faster; this way is slower, but simple and sure.}
+1. Ra4 {The rook cuts the board on the fourth rank: Black's king stays above it.} 1... Kd5
+2. Kd2 Ke5 3. Ke3 Kd5 4. Kd3 Ke5
+5. Rb4 {A waiting move: the kings are a knight's jump apart, and the rook passes the move. Black's king has to move, and if it faces White's king, the rook checks.} 5... Kd5
+6. Rb5+ {The kings face each other: the check pushes Black's king back to the sixth rank. The box is one rank smaller; the same steps go on until the king stands on the edge.} 1-0
+
+[Event "Endgame lessons: Rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook"]
+[SetUp "1"]
+[FEN "3k4/R7/4K3/8/8/8/8/8 w - - 0 1"]
+
+{Black's king is on the edge, kept there by the rook on the seventh rank. White mates in 5.}
+1. Rh7 $1 {A waiting move, the rook far from the king. If 1...Ke8, the kings face each other and 2.Rh8 mates.} 1... Kc8
+2. Kd6 {White's king follows a knight's jump behind. If Black's king steps in front of it with 2...Kd8, 3.Rh8 mates.} 2... Kb8
+3. Kc6 Ka8 4. Kb6 {Black's king has only b8 left, in front of White's.} 4... Kb8
+5. Rh8# {Mate on the edge.} 1-0
+
+[Event "Endgame lessons: Rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/2K5/7R/k7 w - - 0 1"]
+
+{Black's king is in the corner. White mates in 2, but one natural move gives stalemate.}
+1. Kb3 $1 {Black's king has only b1 left, where the rook mates.} (1. Rb2 $4 {Stalemate: the rook, guarded by the king, takes a2 and b1, and Black has no move.})
+1... Kb1 2. Rh1# {Mate on the first rank.} 1-0
+
+[Event "Endgame lessons: Two bishops"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "two_bishops"]
+[SetUp "1"]
+[FEN "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1"]
+
+{Two bishops side by side make a wall the king cannot cross. With their own king beside them, they push Black's king to the edge, then into a corner. The tables mate faster; this way is slower, but simple and sure.}
+1. Bd3 Kd5 2. Be3 {Side by side, the bishops take c4, d4, e4 and f4: a wall in front of Black's king.} 2... Ke5
+3. Ke2 Kd5 4. Kf3 Ke5 5. Kg4 Kd5
+6. Kf5 {White's king joins the bishops. Black's king can only step back, to c6 or d6.} 6... Kd6
+7. Bf4+ Kd5 8. Be4+ Kc5
+9. Ke5 {The bishops and the king advance together. The same work goes on, rank after rank, until the king stands on the edge.} 1-0
+
+[Event "Endgame lessons: Two bishops"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "two_bishops"]
+[SetUp "1"]
+[FEN "5k2/8/5K2/8/8/3BB3/8/8 w - - 0 1"]
+
+{Black's king is on the edge. White drives it into the h8 corner and mates in 5.}
+1. Bb5 $1 {A quiet move: the bishop takes e8, and Black's king has only g8, toward the corner.} 1... Kg8
+2. Kg6 {White's king follows along the edge.} 2... Kf8
+3. Bc5+ Kg8 4. Bc4+ {The light-squared bishop takes f7 and g8 with check: the king has to go into the corner.} 4... Kh8
+5. Bd4# {Mate in the corner.} 1-0
+
+[Event "Endgame lessons: Two bishops"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "two_bishops"]
+[SetUp "1"]
+[FEN "7k/8/6KB/8/4B3/8/8/8 w - - 0 1"]
+
+{Black's king is in the corner with only g8 left. White mates in 2; two natural moves give stalemate.}
+1. Bg7+ $1 {Check first: the king has to go to g8.} (1. Bd5 $4 {Stalemate: the bishop takes g8, Black's last square.}) (1. Kf7 $4 {Stalemate too.})
+1... Kg8 2. Bd5# {Mate: the bishop on g7, guarded by the king, takes f8 and h8, and the other bishop checks.} 1-0
+
+[Event "Endgame lessons: Bishop and knight"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "bishop_knight"]
+[SetUp "1"]
+[FEN "k7/8/1K2B3/2N5/8/8/8/8 w - - 0 1"]
+
+{Against good defence, bishop and knight mate only in a corner of the bishop's colour: here a8, for the light-squared bishop. White mates in 3.}
+1. Bd7 $1 {A waiting move: the bishop keeps c8 and passes the move. Bf5, Bg4 and Bh3 do the same.} (1. Nd7 $4 {Stalemate: the knight takes b8, Black's last square.})
+1... Kb8 2. Na6+ Ka8 3. Bc6# {Mate in the bishop's corner.} 1-0
+
+[Event "Endgame lessons: Bishop and knight"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "bishop_knight"]
+[SetUp "1"]
+[FEN "6k1/5N2/5K2/8/8/3B4/8/8 w - - 0 1"]
+
+{Black's king sits near h8, a dark corner: no mate can be forced there with a light-squared bishop. White drives it along the eighth rank toward a8.}
+1. Bf5 {Black's king has only f8.} 1... Kf8
+2. Bh7 $1 {The bishop takes g8: the king cannot go back to the corner, and e8 is its only square.} 2... Ke8
+3. Ne5 $1 {The knight heads for d7. If 3...Kf8, 4.Nd7+ sends the king back.} 3... Kd8
+4. Ke6 Kc7
+5. Nd7 $1 {The knight takes b6 and b8.} 5... Kc6
+6. Bd3 $1 {The bishop takes b5: Black's king can only go back, to b7 or c7.} 6... Kc7
+7. Bb5 {The king is held on the queen's side, near a8. The mate in that corner is the next game.} 1-0
+
+[Event "Endgame lessons: Bishop and knight"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "bishop_knight"]
+[SetUp "1"]
+[FEN "3k4/3N4/4K3/1B6/8/8/8/8 w - - 0 1"]
+
+{The end of the drive: the tables' own way to the mate in a8, the knight coming round to d5 and White's king walking along the edge.}
+1. Nf6 Kc7 2. Nd5+ {The knight takes c7 and e7 with check.} 2... Kd8
+3. Kf7 Kc8 4. Ke8 Kb7
+5. Kd8 {White's king takes c7 and c8: Black's king is shut in near a8.} 5... Kb8
+6. Ba6 Ka7 7. Bc8 {The bishop takes b7.} 7... Kb8
+8. Ne7 Ka7 9. Kc7 Ka8
+10. Bb7+ Ka7 11. Nc8# {Mate in the bishop's corner.} 1-0
+
+[Event "Endgame lessons: The opposition"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "opposition"]
+[SetUp "1"]
+[FEN "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1"]
+
+{White's king stands in front of its pawn, on the sixth rank. That wins whoever is to move, as long as the king stays ahead of the pawn: the pawn goes forward only when the king guards the squares in front of it.}
+1. Kd6 $1 {The king steps beside the pawn's path and keeps hold of d7 and e7. 1.Kf6 wins the same way.} (1. Kd5 $2 Kd7 {The king gave up the sixth rank: Black's king takes the opposition, and the tables say draw.})
+1... Kd8 2. e6 {The pawn goes forward under its king's guard.} 2... Ke8
+3. e7 $1 {The only winning move: the pawn takes d8 and f8, and Black's king has to leave e8.} 3... Kf7
+4. Kd7 $1 {The only winning move: the king guards e8, and the pawn queens.} 1-0
+
+[Event "Endgame lessons: The opposition"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "opposition"]
+[SetUp "1"]
+[FEN "8/4k3/8/8/4K3/4P3/8/8 w - - 0 1"]
+
+{White's king is two squares in front of its pawn. When the kings face each other with one square between them, the side that has to move must give way: whoever is not to move has the opposition.}
+1. Ke5 $1 {The king takes the opposition: the kings face each other and Black has to move. 1.Kd5 and 1.Kf5 also win.} (1. Kd4 $2 Kd6 {Black's king takes the opposition with the only drawing reply, and the tables say draw.})
+1... Kd7 2. Kf6 {Black's king stepped aside; White's goes past it on the other side, toward the sixth rank.} 2... Ke8
+3. e4 {Now the pawn comes up behind its king.} 3... Kf8 4. e5 Ke8
+5. Ke6 $1 {The only winning move: the king stays in front of its pawn on the sixth rank, the winning position of the first game.} 1-0
+
+[Event "Endgame lessons: The opposition"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "opposition"]
+[SetUp "1"]
+[FEN "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1"]
+
+{The kings face each other and it is White's move: on its own, that hands Black the opposition. But the pawn has a step to spare, and a pawn move passes the move to Black.}
+1. e3 $1 {The spare step: now Black has to move and give way. 1.Kd4 and 1.Kf4 also win.} (1. Ke3 $2 Ke5 {Black's king takes the opposition with the only drawing reply, and the tables say draw.})
+1... Kd6 2. Kf5 {Black's king stepped aside; White's goes forward on the other side.} 2... Ke7
+3. Ke5 $1 {The only winning move: the opposition again.} 3... Kf7
+4. Kd6 Kf6 5. e4 Kf7 6. e5 Ke8
+7. Ke6 $1 {The only winning move: the king on the sixth rank, in front of its pawn.} 7... Kf8
+8. Kd7 {The king guards e8, and the pawn queens.} 1-0
+
+[Event "Endgame lessons: The rule of the square"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "square"]
+[SetUp "1"]
+[FEN "8/8/8/8/P4k2/8/8/7K w - - 0 1"]
+
+{Draw the pawn's square: from the pawn to its queening square, and as wide. A king that can step into the square catches the pawn; a king outside it cannot. White's own king is too far away to help.}
+1. a5 $1 {The only winning move: the square shrinks to a5-d8, and Black's king, on f4, cannot step into it.} (1. Kg2 $2 Ke5 {The king steps into the square of a4 and catches the pawn in time.} 2. a5 Kd6 3. a6 Kc7 4. a7 Kb7 {The tables say draw.})
+1... Ke5 2. a6 Kd6 3. a7 Kc7
+4. a8=Q {The pawn queens just ahead of the king.} 1-0
+
+[Event "Endgame lessons: The rule of the square"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "square"]
+[SetUp "1"]
+[FEN "8/8/8/7k/8/8/1P6/7K w - - 0 1"]
+
+{A pawn on its starting square can move two squares at once: count its square from b4. Black's king is on h5.}
+1. b4 $1 {The only winning move: the double step puts the pawn's square at b4-f8, out of the king's reach.} (1. b3 $2 Kg5 {From b3 the square reaches the g-file: the king steps into it.} 2. b4 Kf5 {The tables say draw.})
+1... Kg5 2. b5 Kf6 3. b6 Ke7 4. b7 Kd7
+5. b8=Q 1-0
+
+[Event "Endgame lessons: The rule of the square"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "square"]
+[SetUp "1"]
+[FEN "8/8/8/8/P7/5k2/8/7K b - - 0 1"]
+
+{Now the other side: Black is to move and must stop White's a-pawn. The square of a4 runs from a4 to e4 and up to e8.}
+1... Ke4 $1 {The only drawing move: the king steps into the square.} 2. a5
+2... Kd5 $1 {The square shrinks with each pawn step; the king stays inside it.} 3. a6
+3... Kc6 4. a7 Kb7 {The pawn is caught: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: The outside passed pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "outside_pawn"]
+[SetUp "1"]
+[FEN "8/8/3k4/6p1/P2K2P1/8/8/8 w - - 0 1"]
+
+{The g-pawns block each other; White also has a passed pawn far away on the a-file. Black's king must go and stop it, and while it does, White's king takes the g-pawn. Every first move wins here: what matters is the plan.}
+1. a5 {The outside pawn runs and draws Black's king away.} 1... Kc6
+2. Ke5 {White's king heads the other way, for the g-pawn.} 2... Kb5
+3. Kf5 Kxa5 4. Kxg5 {Black's king is far away on the a-file; the g-pawn walks in.} 4... Kb6
+5. Kf6 Kc7 6. g5 Kd7 7. g6 Ke8
+8. g7 {The pawn queens next move.} 1-0
+
+[Event "Endgame lessons: The outside passed pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "outside_pawn"]
+[SetUp "1"]
+[FEN "8/8/8/8/6p1/P5P1/7k/4K3 w - - 0 1"]
+
+{Black's king is attacking the g3 pawn. White's a-pawn is far from Black's king: it can win on its own, as long as Black's g-pawn does not run as fast.}
+1. Kf2 $1 {The only winning move: the king shuts Black's king in on the h-file before the race starts.} (1. a4 $2 Kxg3 {Black's king takes g3, and the g-pawn runs as fast as White's: the tables say draw.})
+1... Kh3 2. Kg1 {The king stands in front of Black's g-pawn; g3 can go.} 2... Kxg3
+3. a4 {Now the a-pawn runs. Black's king is outside its square, and White's king stops the g-pawn.} 3... Kf4
+4. a5 Ke5 5. a6 Kd6 6. a7 Kc7 7. a8=Q 1-0
+
+[Event "Endgame lessons: The outside passed pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "outside_pawn"]
+[SetUp "1"]
+[FEN "8/8/8/k6p/7P/P7/8/7K w - - 0 1"]
+
+{The outside pawn is a clock: while Black's king goes to take it, White's king goes to take the h-pawn. Here the clock is tight, because the h-pawn left over is a rook's pawn: Black's king must not get back to the corner h8.}
+1. Kg2 $1 {The king starts for the h-pawn at once. 1.Kh2 also wins.} (1. a4 $2 Kxa4 2. Kg2 Kb5 3. Kf3 Kc6 4. Kf4 Kd7 5. Kg5 Ke7 6. Kxh5 Kf7 {Pushed too early, the a-pawn gave Black's king a move: it is back in time for the corner, and the tables say draw.})
+1... Kb5 2. Kf3 Ka4 3. Kf4 Kxa3
+4. Kg5 {White's king takes the h-pawn while Black's king is still on the a-file.} 4... Kb4
+5. Kxh5 Kc5 6. Kg6 Kd6 7. h5 Ke7
+8. Kg7 {The king shuts Black's king out of the corner, and the pawn walks to h8.} 8... Ke6
+9. h6 Kf5 10. h7 1-0
+
+[Event "Endgame lessons: Réti's manoeuvre"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "reti"]
+[SetUp "1"]
+[FEN "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"]
+
+{White's king looks too far from the h-pawn, and Black's king is close to the c-pawn. But a king on a diagonal goes two ways at once: toward the h-pawn, and toward its own pawn.}
+1. Kg7 $1 {The only drawing move: the king walks the diagonal toward the h-pawn and toward c7 at the same time.} (1. Kh7 $2 h4 {Straight down the file the king never catches the pawn: the tables say Black wins.}) (1. c7 $2 Kb7 {Black's king stops the pawn, and the h-pawn queens.})
+1... h4 2. Kf6 $1 {The only drawing move: still on the diagonal. If 2...Kb6, the king goes on to e5 and into the h-pawn's square: the next game.} 2... h3
+3. Ke7 {The king has come to support its own pawn.} 3... h2
+4. c7 $1 {The only drawing move: the pawn queens at the same time as Black's.} 4... Kb7
+5. Kd7 h1=Q 6. c8=Q+ {Both sides have a queen: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Réti's manoeuvre"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "reti"]
+[SetUp "1"]
+[FEN "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"]
+
+{The same position. This time Black takes the c-pawn instead of running with the h-pawn.}
+1. Kg7 h4 2. Kf6 Kb6
+3. Ke5 $1 {The only drawing move: the king walks on down the diagonal. Black's king must spend a move on c6, and White's king steps into the h-pawn's square.} 3... Kxc6
+4. Kf4 {The h-pawn is caught: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Réti's manoeuvre"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "reti"]
+[SetUp "1"]
+[FEN "2k5/6K1/3P4/p7/8/8/8/8 w - - 0 1"]
+
+{The same idea in another position: White's king is outside the a-pawn's square, but on a diagonal toward both pawns.}
+1. Kf6 $1 {The only drawing move: the king heads for e7, beside its own pawn, and for the a-pawn's square. If 1...a4, 2.Ke7 and the d-pawn queens first: White even wins.} (1. Kf7 $2 Kd7 {Away from the diagonal: Black's king takes d6 next, and White's king is too slow for the a-pawn. The tables say Black wins.})
+1... Kd7 2. Ke5 $1 {The only drawing move: the king guards its pawn and steps toward the a-pawn.} 2... a4
+3. Kd4 $1 {The only drawing move: into the square.} 3... a3
+4. Kc3 {The a-pawn is caught. Black can take d6, and the tables say draw.} 4... Kxd6 1/2-1/2
+
+[Event "Endgame lessons: Lucena"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "lucena"]
+[SetUp "1"]
+[FEN "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1"]
+
+{White's king is shut in on b8, in front of its pawn, and Black's rook waits to check it from the side. The plan: drive Black's king a file further away, bring the king out, and use the rook as a shelter from the checks. White wins by building a bridge.}
+1. Rd1+ {First the check: Black's king is pushed off the d-file, and c7 becomes free for White's king.} 1... Ke7
+2. Rd4 $1 {The bridge: the rook goes to the fourth rank, ready to block the checks later.} 2... Ra1
+3. Kc7 {The king comes out.} 3... Rc1+ 4. Kb6 Rb1+
+5. Kc6 {The king walks toward its rook, staying next to its pawn.} (5. Kc5 $2 Rxb7 {The king left the pawn unguarded: the tables say draw.}) 5... Rc1+
+6. Kb5 Rb1+ 7. Rb4 {The bridge is built: the checks are over, and the pawn queens.} 1-0
+
+[Event "Endgame lessons: Lucena"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "lucena"]
+[SetUp "1"]
+[FEN "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1"]
+
+{The same position. This time Black's king tries to come back toward the pawn.}
+1. Rd1+ Ke7 2. Rd4 Ke6
+3. Kc7 {Black's king is too late: the king comes out at once.} 3... Rc2+
+4. Kb6 Rb2+ 5. Kc6 Rc2+ 6. Kb5 Rb2+
+7. Rb4 {The same bridge: no more checks.} 1-0
+
+[Event "Endgame lessons: Lucena"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "lucena"]
+[SetUp "1"]
+[FEN "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 0 1"]
+
+{The same plan with a centre pawn, the defending king on the other side.}
+1. Rf1+ {The check drives Black's king off the f-file and frees e7.} 1... Kg7
+2. Rf4 $1 {The bridge, on the fourth rank.} 2... Rc1
+3. Ke7 Re1+ 4. Kd6 Rd1+ 5. Ke6 Re1+ 6. Kd5 Rd1+
+7. Rd4 {The rook blocks the last check, and the pawn queens.} 1-0
+
+[Event "Endgame lessons: Philidor"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "philidor"]
+[SetUp "1"]
+[FEN "4k3/R7/1r6/4PK2/8/8/8/8 b - - 0 1"]
+
+{Black's king is in front of the pawn. Black holds by keeping the rook on its third rank, the sixth, so that White's king cannot come forward; once the pawn steps onto the sixth rank, the rook goes to the other end of the board and checks from behind.}
+1... Rc6 $1 {The rook stays on the sixth rank. Rh6 does the same.} (1... Rb8 $2 {A passive rook on the back rank.} 2. Kf6 $1 {White's king steps onto the sixth rank in front of its pawn, and Black's king is stuck on the back rank: the tables say White wins.})
+2. e6 2... Rc1 $1 {With the pawn on e6, White's king has no shelter left in front of it: the rook goes to the far end of the board, to check from behind.} (2... Kf8 $2 3. Kf6 {White's king hides beside its pawn, which blocks the rook's checks along the sixth rank: the tables say White wins.})
+3. Kf6 3... Rf1+ $1 {The only drawing move: the checks begin.} 4. Ke5 Re1+ 5. Kd6
+5... Rd1+ $1 {The only drawing move: White's king has nowhere to hide, and the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Philidor"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "philidor"]
+[SetUp "1"]
+[FEN "3k4/7R/1r6/3PK3/8/8/8/8 w - - 0 1"]
+
+{The same defence against a d-pawn: Black's rook waits on the sixth rank. White pushes the pawn onto it.}
+1. d6 1... Rb1 $1 {The pawn has stepped onto the sixth rank: the rook drops back at once, to check from behind.} (1... Rb8 $2 2. Ke6 {White's king stands beside its pawn, safe from the rook's checks along the sixth rank: the tables say White wins.})
+2. Ke6 2... Re1+ $1 {The only drawing move: check at once.} 3. Kd5 Rd1+ 4. Kc6
+4... Rc1+ $1 {The only drawing move: the checks go on, and the tables say draw.} 5. Kd5 Rd1+ 1/2-1/2
+
+[Event "Endgame lessons: Philidor"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "philidor"]
+[SetUp "1"]
+[FEN "5k2/R7/2r5/5PK1/8/8/8/8 b - - 0 1"]
+
+{The same defence with an f-pawn: the rook on the sixth rank, the king in front of the pawn.}
+1... Rb6 $1 {The rook waits along the sixth rank.} (1... Rc8 $2 2. Kg6 {White's king reaches the sixth rank beside its pawn: the tables say White wins.})
+2. f6 2... Rb1 $1 {The pawn is on the sixth: the rook goes behind.} 3. Kg6
+3... Rg1+ $1 {The only drawing move.} 4. Kf5 Rf1+ 5. Ke6 Re1+ 6. Kd6
+6... Rd1+ {The king cannot escape the checks: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Vancura"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "vancura"]
+[SetUp "1"]
+[FEN "R7/8/P4rk1/8/8/8/6K1/8 b - - 0 1"]
+
+{White's rook stands in front of the a-pawn. Black's rook attacks the pawn from the side, along the sixth rank, so that White's rook has to stay tied to it. Black's king belongs on g7 or h7, away from checks and skewers.}
+1... Kg7 $1 {The king goes to g7. Kh7 holds too.} (1... Kf7 $2 2. a7 Ra6 3. Rh8 Rxa7 4. Rh7+ {The skewer: the rook on a7 falls. With the king on f7, the tables say White wins.})
+2. a7 2... Ra6 $1 {The pawn has gone to a7: the rook goes behind it, and White's rook cannot leave a8.} (2... Kh7 $2 3. Rh8+ Kxh8 4. a8=Q+ {The pawn queens with check: the tables say White wins.})
+3. Kf3 3... Kh7 {Now the king waits between g7 and h7.} 4. Ke4 Kg7 5. Kd5 Kh7 6. Kc5 Kg7 7. Kb5
+7... Ra1 $1 {White's king attacks the rook: it drops back down the a-file, ready to check from behind.} 8. Kb6
+8... Rb1+ $1 {The only drawing move: the checks begin.} 9. Kc7 Rc1+ 10. Kd6
+10... Ra1 {The rook is back behind the pawn: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Vancura"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "vancura"]
+[SetUp "1"]
+[FEN "R7/8/P4rk1/8/8/8/6K1/8 b - - 0 1"]
+
+{The same position. This time White leaves the pawn on a6 and brings the king over to protect it.}
+1... Kg7 2. Kg3 2... Rb6 {The rook stays on the sixth rank, attacking the pawn.} 3. Kf4 Rf6+ 4. Ke5 Rb6 5. Kd5 Rf6 6. Kc5
+6... Rf5+ $1 {The king has come close: the rook checks from the side, from far away.} 7. Kb6
+7... Rf6+ $1 {The only drawing move.} (7... Kh7 $2 8. Rb8 {White's rook leaves a8 and the pawn walks up with its king: the tables say White wins.})
+8. Kb7 8... Rf7+ $1 {The only drawing move: White's king cannot get away from the checks, and the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Vancura"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "vancura"]
+[SetUp "1"]
+[FEN "R7/6k1/P7/8/2K5/8/5r2/8 b - - 0 1"]
+
+{White's king is on its way to b6. Black's rook must take up its post in time.}
+1... Rf6 $1 {The rook goes beside the pawn, on the sixth rank. 1...Rf4+ also holds.} (1... Ra2 $2 2. Kb5 Rb2+ 3. Kc6 Rc2+ 4. Kb7 Rb2+ 5. Ka7 {Behind the pawn the rook is passive: White's king hides on a7, and the tables say White wins.})
+2. Kb5 2... Rf5+ $1 {The only drawing move.} 3. Kb6
+3... Rf6+ $1 {The only drawing move.} 4. Kb7
+4... Rf7+ $1 {The only drawing move.} 5. Kb8 Rf8+ 6. Kc7 Rf7+ 7. Kd6
+7... Rf6+ {The checks from the side go on: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Rook against pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook_pawn"]
+[SetUp "1"]
+[FEN "8/8/K7/8/5k2/4p3/8/7R w - - 0 1"]
+
+{The pawn is far advanced, with its king beside it: White's rook alone cannot stop it. White's king must come back at once, by the shortest way.}
+1. Kb5 $1 {The only winning move: the king heads for the pawn along the diagonal.} (1. Kb6 $2 Kf3 {That step brings the king no closer to the pawn: the tables say draw.})
+1... Kf3 2. Kc4 {2.Kb4 also wins.} 2... e2
+3. Kd3 Kf2 4. Kd2 {The king is in time.} 4... e1=Q+
+5. Rxe1 {The pawn is gone: the rook mates as in the rook lessons.} 1-0
+
+[Event "Endgame lessons: Rook against pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook_pawn"]
+[SetUp "1"]
+[FEN "7K/8/3k4/3p4/8/8/7R/8 w - - 0 1"]
+
+{White's king is far away. Before it walks over, the rook cuts Black's king off from the squares in front of the pawn.}
+1. Rh5 $1 {The only winning move: the rook attacks the pawn and cuts Black's king off along the fifth rank.} (1. Kg7 $2 Ke5 {Black's king steps down beside its pawn with the only drawing reply: the tables say draw.})
+1... d4 2. Kg7 Ke6 3. Kg6 Kd6 4. Kf6 Kc6
+5. Ke5 {White's king has arrived: the pawn will not get through.} 5... d3
+6. Rh3 d2 7. Rd3 {The pawn falls.} 1-0
+
+[Event "Endgame lessons: Rook against pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook_pawn"]
+[SetUp "1"]
+[FEN "8/8/K7/8/3pk3/3R4/8/8 w - - 0 1"]
+
+{Black's king attacks the rook. Where it goes decides the game.}
+1. Rd1 $1 {The only winning move: the rook goes as far back as it can, in front of the pawn and out of the king's reach.} (1. Rd2 $2 Ke3 {The king attacks the rook again, and the pawn gets support: the tables say draw.})
+1... Ke5 2. Kb6 Kd5 3. Kb5 Ke5 4. Kc5 Ke4
+5. Kc4 {White's king has reached the pawn: it falls.} 1-0
+
+[Event "Endgame lessons: Rook and two pawns against rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook_two_pawns"]
+[SetUp "1"]
+[FEN "8/1R6/5k2/8/4KPP1/r7/8/8 w - - 0 1"]
+
+{Two connected pawns against a rook: they advance with their king close by, while White's rook keeps Black's king away from them.}
+1. Rb6+ {First the check: Black's king is pushed back from the pawns.} 1... Ke7
+2. g5 Ra5 3. g6 Ra4+
+4. Kf3 {The king stays beside its pawns.} (4. Kd5 $2 Rxf4 {The king walked away and the f-pawn falls: the tables say draw.})
+4... Ra3+ 5. Kg4 Ra1
+6. f5 {The f-pawn joins and guards the g-pawn.} 6... Rg1+
+7. Kf4 Rf1+ 8. Kg5 {The king steps forward, staying next to its pawns.} (8. Kg3 $2 Rxf5 {The king stepped away and the f-pawn falls: the tables say draw.})
+8... Rg1+ 9. Kh6 Kf8 10. Rb8+ Ke7 1-0
+
+[Event "Endgame lessons: Rook and two pawns against rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook_two_pawns"]
+[SetUp "1"]
+[FEN "6r1/8/8/3k4/5PP1/6K1/4R3/8 w - - 0 1"]
+
+{White's rook on the e-file cuts Black's king off from the pawns. They can walk up on their own, the king behind them.}
+1. f5 Rg7 2. f6 Ra7 3. g5 Rf7
+4. Kf4 {The king follows its pawns.} 4... Kd6 5. Kf5 Ra7
+6. g6 {Two pawns on the sixth rank, side by side, and Black's king still cut off: the tables say White wins.} 1-0
+
+[Event "Endgame lessons: Rook and two pawns against rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "rook_two_pawns"]
+[SetUp "1"]
+[FEN "1R6/4k3/6PK/5P2/8/8/8/6r1 w - - 0 1"]
+
+{The end of the first game: the pawns are on f5 and g6, White's king beside them. The last steps.}
+1. Kg7 {The king takes g7, next to both pawns.} 1... Rc1
+2. f6+ Ke6 3. f7 Rc7
+4. Kh6 $1 {The f-pawn is pinned against the king along the seventh rank: the king steps off it, and f8 is free for the pawn.} 4... Rc1
+5. f8=Q 1-0
+
+[Event "Endgame lessons: Queen against rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen_rook"]
+[SetUp "1"]
+[FEN "3k4/2r5/3K4/8/8/8/8/4Q3 w - - 0 1"]
+
+{Black's rook stands beside its king, guarding it. The queen's aim: make Black move, so that the rook has to leave its king and falls to a check or a fork.}
+1. Qa5 $1 {The queen pins the rook to its king: only king moves are left. If 1...Kc8, 2.Qa8 mates.} 1... Ke8
+2. Qa8+ {Check from the corner: the king has to step away from its rook, or the rook has to block on c8, as in the next game.} 2... Kf7
+3. Qd5+ {Another check: Black's king cannot get back to the rook in time, and White's king takes it.} 3... Kf6
+4. Kxc7 {The queen against the bare king: an elementary mate.} 1-0
+
+[Event "Endgame lessons: Queen against rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen_rook"]
+[SetUp "1"]
+[FEN "Q1r1k3/8/3K4/8/8/8/8/8 w - - 0 1"]
+
+{The first game, with 2...Rc8 instead of 2...Kf7: the rook blocks the check.}
+1. Qb7 $1 {Black has to move, and most rook moves allow Qe7 mate.} 1... Rd8+
+2. Ke6 $1 {The king steps out of the check: now every Black move allows mate or loses the rook.} 2... Rc8
+3. Qe7# 1-0
+
+[Event "Endgame lessons: Queen against rook"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen_rook"]
+[SetUp "1"]
+[FEN "k7/8/1r2Q3/1K6/8/8/8/8 w - - 0 1"]
+
+{Black's king has no move left in the corner, so the rook throws itself at White's king: if it is taken the wrong way, Black is stalemated. Taken the right way, White mates in 2.}
+1. Kxb6 $1 {The only winning move: take with the king, and mate follows.} (1. Qxb6 $4 {Stalemate: the queen on b6 takes the king's last squares.})
+1... Kb8 2. Qe8# 1-0
+
+[Event "Endgame lessons: Queen against pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen_pawn"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/8/3pk3/K6Q w - - 0 1"]
+
+{The pawn is one step from queening. The queen checks toward it until Black's king has to stand in front of its pawn, on d1: then the pawn cannot move, and White gains a move.}
+1. Qe4+ $1 {Only checks win here: Qg2+, Qh5+ and Qh2+ as well.} 1... Kf2
+2. Qd3 {The queen stops the pawn: d1 is guarded.} 2... Ke1
+3. Qe3+ {Black's king has to step in front of its pawn.} 3... Kd1
+4. Qe4 $1 {With White's king this close, there is a quick mate: Black's king has only c1, and Qb1 mates.} (4. Kb2 $4 {Stalemate: the king takes c1 and c2, and Black has no move.})
+4... Kc1 5. Qb1# 1-0
+
+[Event "Endgame lessons: Queen against pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "queen_pawn"]
+[SetUp "1"]
+[FEN "7K/8/8/8/8/8/2kp4/6Q1 w - - 0 1"]
+
+{White's king is far away. The method: checks that force Black's king in front of its pawn; each time it stands there, White's king takes a step closer.}
+1. Qc5+ Kb3 2. Qd5+ Kc2 3. Qc4+ Kb2
+4. Qd3 {The queen guards d1: the pawn cannot queen.} 4... Kc1
+5. Qc3+ Kd1 6. Kg7 {Black's king blocks its pawn: White's king takes a step.} 6... Ke2
+7. Qc4+ Ke1 8. Qe4+ Kf2 9. Qd3 Ke1 10. Qe3+ Kd1
+11. Kf6 {Another step. The same cycle goes on until White's king is close enough to help.} 1-0
+
+[Event "Endgame lessons: Queen against pawn"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "queen_pawn"]
+[SetUp "1"]
+[FEN "8/6K1/8/8/8/8/1kp5/6Q1 w - - 0 1"]
+
+{The exception: a bishop's pawn (or a rook's pawn) on the seventh rank, with its king beside it. When the king goes into the corner, taking the pawn is stalemate. With White's king far away, the tables say draw.}
+1. Qb6+ Ka2 2. Qa5+ Kb2 3. Qb4+ Ka2
+4. Qc3 {Black's king has to go to b1, in front of the pawn; any other move loses.} 4... Kb1
+5. Qb3+ {Now the trick: Black does not need to block the pawn.} 5... Ka1
+6. Qxc2 {Stalemate. Leaving the pawn alone lets it queen: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: The wrong bishop"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "wrong_bishop"]
+[SetUp "1"]
+[FEN "8/5k2/8/4K2P/2B5/8/8/8 b - - 0 1"]
+
+{White's bishop moves on light squares, but the h-pawn queens on h8, a dark square. If Black's king gets into the corner, nothing can drive it out: the draw is held.}
+1... Kg7 $1 {The only drawing move: the king heads for the corner.} (1... Kf8 $2 2. Kf6 Ke8 3. Kg7 {White's king takes the corner first, and the pawn walks up: the tables say White wins.})
+2. Ke6 2... Kh6 {The king attacks the pawn and stays near the corner.} 3. Be2 Kg7 4. Kf5 Kh6 5. Kg4 Kh7 6. Kg5 Kg7 7. h6+ Kh7 8. Bd3+
+8... Kh8 {Into the corner.} 9. Kg6 Kg8 10. h7+
+10... Kh8 {Black's king stays in the corner: White can only stalemate it or let it out, and the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: The wrong bishop"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "wrong_bishop"]
+[SetUp "1"]
+[FEN "8/8/8/7P/3k4/3B4/8/K7 b - - 0 1"]
+
+{The race to the corner: White's king is far away, and Black's king must reach h8, or catch the pawn, in time.}
+1... Ke5 $1 {The only drawing move: into the pawn's square, toward the corner.} 2. h6
+2... Kf6 $1 {The only drawing move.} 3. h7
+3... Kg7 $1 {The only drawing move: the king reaches the corner squares.} 4. h8=Q+ Kxh8 {Bishop and king cannot mate: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: The wrong bishop"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "wrong_bishop"]
+[SetUp "1"]
+[FEN "8/5k2/7K/8/7P/5B2/8/8 b - - 0 1"]
+
+{White's king is close to the corner too. Black's king has one way in.}
+1... Kg8 $1 {The only drawing move: the king steps toward h8 before White's king closes the door.} (1... Kf6 $2 2. Kh7 {White's king takes the corner: the pawn walks up under its guard, and the tables say White wins.})
+2. Kg6 Kh8 3. h5 Kg8 4. h6
+4... Kh8 {Black's king shuttles between g8 and h8, and White cannot drive it out: 5.Bd5, taking g8, is stalemate. The tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Rook against bishop"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "rook_bishop"]
+[SetUp "1"]
+[FEN "8/6k1/4K3/8/8/8/1R6/5b2 b - - 0 1"]
+
+{Black's bishop moves on light squares. The safe corner is the one of the other colour, h8: there the checks come on g8 and h7, light squares where the bishop can block them.}
+1... Kh8 $1 {Into the safe corner.} (1... Kf8 $2 2. Rf2+ {The king walked onto the bishop's file: the check wins the bishop, and the tables say White wins.})
+2. Kf6 2... Bc4 {The bishop takes the diagonal that leads to g8.} 3. Rb8+
+3... Bg8 {The bishop blocks the check, guarded by its king. Now 4.Kg6 would be stalemate.} 4. Rb7 Bd5 5. Kg6
+5... Bg8 {Back to g8: White makes no progress.} 6. Rh7+ Bxh7+ {The rook is gone: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Rook against bishop"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "rook_bishop"]
+[SetUp "1"]
+[FEN "7k/8/5K2/8/8/7b/1R6/8 b - - 0 1"]
+
+{Black's king is already in the safe corner, but the bishop on h3 stands on the king's file, where Rh2 would pin it.}
+1... Bf1 $1 {The only drawing move: the bishop leaves the h-file for a square the rook cannot attack.} (1... Kg8 $2 2. Rb3 Bd7 3. Rb8+ Kh7 4. Rb7 {The bishop is pinned to its king and falls: the tables say White wins.})
+2. Rh2+ Kg8 3. Kg6
+3... Bd3+ {The bishop checks White's king away from its own, and the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Rook against bishop"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[Annotator "RookStudio"]
+[EndgameId "rook_bishop"]
+[SetUp "1"]
+[FEN "3k4/8/3K4/8/2b5/8/8/7R b - - 0 1"]
+
+{Black's king is on the edge, facing White's. Which way: toward a8, or toward h8?}
+1... Ke8 $1 {The only drawing move: toward h8, the corner the bishop does not cover.} (1... Kc8 $2 2. Rc1 {The king and bishop stand on the same file: the rook wins the bishop, and the tables say White wins.})
+2. Rh8+ 2... Kf7 $1 {The only drawing move: the king walks on toward its corner.} (2... Bg8 $2 3. Rxg8+ {The bishop blocked the check but its king did not guard it.})
+3. Rh7+ Kg8 4. Rc7 Bd3 {King and bishop are home: the tables say draw.} 1/2-1/2
+
+[Event "Endgame lessons: Bishop against knight"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "1"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "bishop_knight_pawns"]
+[SetUp "1"]
+[FEN "8/4n3/3k4/1P6/2K2P2/3B4/8/8 w - - 0 1"]
+
+{White has a pawn on each wing. The bishop works on both wings at once; the knight has to choose. The plan: the pawns advance, Black's king is tied to one of them, and White's king wins on the other side.}
+1. f5 {The kingside pawn moves first.} (1. b6 $2 Kc6 {Pushed too early, the b-pawn falls to Black's king: the tables say draw.})
+1... Nd5 2. Kd4 Nf6 3. Bc4 Nd7 4. Bd5 Nc5
+5. b6 {Now the b-pawn goes, with the bishop watching b7.} 5... Nd7
+6. b7 $1 {The only winning move.} 6... Kc7 7. Bg2 Kb8
+8. Bc6 {The bishop guards b7. Black's king is tied to b8, and White's king goes over to the f-pawn.} 1-0
+
+[Event "Endgame lessons: Bishop against knight"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "2"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "bishop_knight_pawns"]
+[SetUp "1"]
+[FEN "1k6/1P6/2B2n2/5P2/3K4/8/8/8 w - - 0 1"]
+
+{The end of the first game: Black's king guards b8, the knight alone stands against the f-pawn and White's king.}
+1. Ke5 Nh7 2. f6 Ng5 3. Kd6 Nf7+ 4. Ke7 Ne5
+5. f7 {The knight cannot stop the pawn any more.} 5... Ng6+ 6. Ke8 Ne5
+7. f8=Q {The pawn queens: the tables say White wins.} 1-0
+
+[Event "Endgame lessons: Bishop against knight"]
+[Site "RookStudio"]
+[Date "????.??.??"]
+[Round "3"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[Annotator "RookStudio"]
+[EndgameId "bishop_knight_pawns"]
+[SetUp "1"]
+[FEN "1n6/4k3/1P6/1K6/8/8/8/B7 w - - 0 1"]
+
+{One pawn left. The knight stands in front of it, on the edge, where it has only three squares: a6, c6 and d7.}
+1. Be5 $1 {The only winning move: the bishop attacks the knight, and White's king covers a6 and c6.} (1. Kc5 $2 Nd7+ {The knight gets out with check: the tables say draw.})
+1... Nd7 2. b7 $1 {The only winning move: if the knight takes the bishop, the pawn queens.} 2... Nxe5
+3. b8=Q 1-0

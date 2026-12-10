@@ -199,6 +199,36 @@ Written for RookStudio from the lines of Lichess's chess-openings (https://githu
 CC0-1.0), whose names they carry as comments, with the moves a repertoire needs after them; under the program's
 license.
 
+## Courses (`courses/*.pgn`)
+
+`endgame-lessons.pgn`, the 18 endgame lessons, is written for RookStudio (its positions checked against the
+tablebases), under the program's license. The three books are in the public domain: their authors died more than
+70 years ago and they were published before 1931; all three were written in English, without a translator. Their
+moves were converted from descriptive notation to SAN and played on a board; the notes are the authors', their
+move references rewritten in SAN; the variations they propose became PGN variations; !, ?, !!, ??, !? and ?! became
+$1 to $6; the scans' and transcribers' texts are not reproduced.
+
+- `morphy-lowenthal.pgn`: J. Löwenthal, *Morphy's Games of Chess* (London, Henry G. Bohn, 1860; notes by Löwenthal,
+  some by Morphy). Transcribed from the George Bell and Sons issue, London, 1898, the 1860 text reissued
+  (https://archive.org/details/morphysgamesofch00morpiala), cross-checked with the New York edition of 1860
+  (D. Appleton and Co., https://archive.org/details/bub_gb_yCUCAAAAYAAJ). 57 of its 205 games, those whose moves
+  and notes could be made complete and proofread on the page images; misreadings of the scan corrected, a few
+  notes and variations moved to the move they discuss, the event names written by us. The games at odds start
+  from the book's position (SetUp and FEN headers). Löwenthal died in 1876, Morphy in 1884.
+- `capablanca-chess-fundamentals.pgn`: José Raúl Capablanca, *Chess Fundamentals* (New York, Harcourt, Brace and
+  Company, 1921). From Project Gutenberg's eBook #33870 (https://www.gutenberg.org/ebooks/33870), checked against
+  the 1921 first printing scanned by Cornell University Library
+  (https://archive.org/details/cu31924014756724): the 14 illustrative games and the five complete games of Part I,
+  with all their notes (Sir George Thomas's in brackets in Example 55); one move and one misprint of the book
+  corrected, footnotes put inline. Capablanca died in 1942.
+- `lasker-common-sense.pgn`: Emanuel Lasker, *Common Sense in Chess* (London, Bellairs & Co., 1896). Transcribed
+  from the 1896 first edition's page images (Biblioteka Uniwersytecka w Toruniu,
+  https://archive.org/details/kpbc.umk.pl.Magazyn_392_POWER_004_07_264926), the notes' wording taken from the
+  J. S. Ogilvie reprint of 1910 (https://archive.org/details/commonsenseinche00laskrich) put back into the 1896
+  spelling: its complete games, short games and opening analyses (the analyses one game each, Lasker's "let us
+  return to move N" as variations); misprints of both editions corrected where the position proves them, some
+  headers (places, years, a player) added by us. Lasker died in 1941.
+
 ## Fonts (fetched at build time and embedded)
 
 - **Inter** 4.1 by Rasmus Andersson (https://rsms.me/inter/), the text and titles (Regular, SemiBold, and Italic

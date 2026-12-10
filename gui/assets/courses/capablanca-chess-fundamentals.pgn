@@ -1,0 +1,819 @@
+[Event "Havana International Masters Tournament"]
+[Site "Havana"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Blanco, R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Chapter IV, section 22, Example 52 (French Defence)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Nf3 Ngf6 6. Nxf6+ Nxf6 7. Ne5
+{ This move was first shown to me by the talented Venezuelan amateur, M. Ayala. The object is to prevent the development of Black's Queen's Bishop via Q Kt 2, after b6, which is Black's usual development in this variation. Generally it is bad to move the same piece twice in an opening before the other pieces are out, and the violation of that principle is the only objection that can be made to this move, which otherwise has everything to recommend it. }
+7... Bd6 8. Qf3
+{ Bg5 might be better. The text move gives Black an opportunity of which he does not avail himself }
+( 8. Bg5 ) 8... c6
+{ c5 was the right move. It would have led to complications, in which Black might have held his own; at least, White's play would be very difficult. The text move accomplishes nothing, and puts Black in an altogether defensive position. The veiled threat Bxe5; followed by Qa5+; is easily met. }
+( 8... c5 ) 9. c3 O-O 10. Bg5 Be7
+{ The fact that Black has now to move his Bishop back clearly demonstrates that Black's plan of development is faulty. He has lost too much time, and White brings his pieces into their most attacking position without hindrance of any sort. }
+11. Bd3 Ne8
+{ The alternative was Nd5. Otherwise White would play Qh3, and Black would be forced to play g6 (not h6, because of the sacrifice Bxh6), seriously weakening his King's side. }
+( 11... Nd5 ) 12. Qh3 f5
+{ White has no longer an attack, but he has compelled Black to create a marked weakness. Now White's whole plan will be to exploit this weakness (the weak K P), and the student can now see how the principles expounded previously are applied in this game. Every move is directed to make the weak King's Pawn untenable, or to profit by the inactivity of the Black pieces defending the Pawn, in order to improve the position of White at other points. }
+( 12... g6 ) ( 12... h6 13. Bxh6 ) 13. Bxe7 Qxe7 14. O-O Rf6 15. Rfe1 Nd6 16.
+Re2 Bd7
+{ At last the Bishop comes out, not as an active attacking piece, but merely to make way for the Rook. }
+17. Rae1 Re8 18. c4 Nf7
+{ A very clever move, tending to prevent c5, and tempting White to play Nxd7, followed by Bxf5, which would be bad, as the following variation shows: 19 Nxd7, Qxd7; 20 Bxf5, Ng5; 21 Qg4, Rxf5; 22 h4, h5; 23 Qxf5, exf5; 24 Rxe8+, Kh7; 25 hxg5, Qxd4. But it always happens in such cases that, if one line of attack is anticipated, there is another; and this is no exception to the rule, as will be seen. }
+19. d5 $1 ( 19. Nxd7 Qxd7 20. Bxf5 Ng5 21. Qg4 Rxf5 22. h4 h5 23. Qxf5 exf5 24.
+Rxe8+ Kh7 25. hxg5 Qxd4 ) 19... Nxe5
+{ Apparently the best way to meet the manifold threats of White. cxd5 would make matters worse, as the White Bishop would finally bear on the weak King's Pawn via Q B 4. }
+( 19... cxd5 ) 20. Rxe5 g6 21. Qh4 Kg7 22. Qd4 c5
+{ Forced, as White threatened dxe6, and also Qxa7 } 23. Qc3 b6
+{ Qd6 was better. But Black wants to tempt White to play dxe6, thinking that he will soon after regain his Pawn with a safe position. Such, however, is not the case, as White quickly demonstrates. I must add that in any case Black's position is, in my opinion, untenable, since all his pieces are tied up for the defence of a Pawn, while White's pieces are free to act. }
+( 23... Qd6 ) 24. dxe6 Bc8 25. Be2 $1
+{ The deciding and timely manoeuvre. All the Black pieces are useless after this Bishop reaches Q 5. }
+25... Bxe6 26. Bf3 Kf7 27. Bd5 Qd6
+{ Now it is evident that all the Black pieces are tied up, and it only remains for White to find the quickest way to force the issue. White will now try to place his Queen at K R 6, and then advance the K R P to R 5 in order to break up the Black Pawns defending the King. }
+28. Qe3 Re7
+{ If 28...f4; 29 Qh3, h5; 30 Qh4, Re7; 31 Qg5, Kg7; 32 h4, Qd7; 33 g3, fxg3; 34 f4, and Black will soon be helpless, as he has to mark time with his pieces while White prepares to advance h5, and finally at the proper time to play Rxe6, winning. }
+( 28... f4 29. Qh3 h5 30. Qh4 Re7 31. Qg5 Kg7 32. h4 Qd7 33. g3 fxg3 34. f4 )
+29. Qh6 Kg8 30. h4 a6 31. h5 f4 32. hxg6 hxg6 33. Rxe6
+{ Commenting on White's play in this game, Dr. E. Lasker said at the time that if White's play were properly analysed it might be found that there was no way to improve upon it. These apparently simple games are often of the most difficult nature. Perfection in such cases is much more difficult to obtain than in those positions calling for a brilliant direct attack against the King, involving sacrifices of pieces. }
+1-0
+
+[Event "Havana International Masters Tournament"]
+[Site "Havana"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Janowski, D."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Chapter IV, section 23, Example 53 (Ruy Lopez)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O d6 5. Bxc6+ bxc6 6. d4 Be7 7. Nc3
+{ dxe5 might be better, but at the time I was not familiar with that variation, and therefore I played what I knew to be good. }
+( 7. dxe5 ) 7... Nd7 8. dxe5 dxe5 9. Qe2 O-O 10. Rd1 Bd6 11. Bg5 Qe8 12. Nh4 g6
+{ Black offers the exchange in order to gain time and to obtain an attack. Without considering at all whether or not such a course was justified on the part of Black, it is evident that as far as White is concerned there is only one thing to do, viz., to win the exchange and then prepare to weather the storm. Then, once it is passed, to act quickly with all forces to derive the benefit of numerical superiority. }
+13. Bh6 Nc5 14. Rd2 Rb8 15. Nd1 Rb4
+{ To force White to play c4, and thus create a hole at Q 5 for his Knight. (Footnote: A "hole" in chess parlance has come to mean a defect in Pawn formation which allows the opponent to establish his forces in wedge formation or otherwise without the possibility of dislodging him by Pawn moves.) Such grand tactics show the hand of a master. }
+16. c4 Ne6 17. Bxf8 Qxf8 18. Ne3 { Nf3 was better. } ( 18. Nf3 ) 18... Nd4 19.
+Qd1 c5
+{ In order to prevent Rxd4 giving back the exchange, but winning a Pawn and relieving the position. }
+20. b3 Rb8
+{ In order to play Bb7 without blocking his Rook. Black's manoeuvring for positional advantage is admirable throughout this game, and if he loses it is due entirely to the fact that the sacrifice of the exchange, without even a Pawn for it, could not succeed against sound defensive play. }
+21. Nf3 f5 22. exf5 gxf5
+{ The position begins to look really dangerous for White. In reality Black's attack is reaching its maximum force. Very soon it will reach the apex, and then White, who is well prepared, will begin his counter action, and through his superiority in material obtain an undoubted advantage. }
+23. Nf1 f4 24. Nxd4 cxd4 25. Qh5 Bb7 26. Re1 c5
+{ He could not play Re8 because of Rxd4. Besides, he wants to be ready to play e4. At present White cannot with safety play Rxe5, but he will soon prepare the way for it. Then, by giving up a Rook for a Bishop and a Pawn, he will completely upset Black's attack and come out a Pawn ahead. It is on this basis that White's whole defensive manoeuvre is founded. }
+( 26... Re8 27. Rxd4 ) 27. f3 Re8 28. Rde2 Re6
+{ Now the Black Rook enters into the game, but White is prepared. It is now time to give back the exchange. }
+29. Rxe5 Bxe5 30. Rxe5 Rh6 31. Qe8 Qxe8 32. Rxe8+ Kf7 33. Re5 Rc6 34. Nd2
+{ Rf5+ might have been better. The text move did not prove as strong as anticipated. }
+( 34. Rf5+ ) 34... Kf6 35. Rd5 Re6 36. Ne4+ Ke7 { Rxe4 would lose easily } (
+36... Rxe4 ) 37. Rxc5 d3 $1
+{ Very fine. White cannot play Rc7+ because of Kd8; Rxb7, Rxe4 winning. } 38.
+Kf2 ( 38. Rc7+ Kd8 39. Rxb7 Rxe4 ) 38... Bxe4 39. fxe4 Rxe4 40. Rd5 Re3
+{ The ending is very difficult to win. At this point White had to make the last move before the game was adjourned. }
+41. b4 $1 Re4 42. Rxd3 Rxc4 43. Rh3 Rxb4 44. Rxh7+ Kf6 45. Rxa7 Kf5 46. Kf3 Rb2
+47. Ra5+ Kf6 48. Ra4 Kg5 49. Rxf4 Rxa2 50. h4+ Kh5 51. Rf5+ Kh6 52. g4
+{ I have passed over the game lightly because of its difficult nature, and because we are at present concerned more with the opening and the middle-game than we are with the endings, which will be treated separately. }
+1-0
+
+[Event "Hastings Victory Tournament"]
+[Site "Hastings"]
+[Date "1919.??.??"]
+[Round "?"]
+[White "Winter, W."]
+[Black "Capablanca, J. R."]
+[Result "0-1"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Chapter IV, section 24, Example 54 (Four Knights)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Bb4 5. O-O O-O 6. Bxc6
+{ Niemzowitch's variation, which I have played successfully in many a game. It gives White a very solid game. Niemzowitch's idea is that White will in due time be able to play f4, opening a line for his Rooks, which, in combination with the posting of a Knight at K B 5, should be sufficient to win. He thinks that should Black attempt to stop the Knight from going to K B 5, he will have to weaken his game in some other way. Whether this is true or not remains to be proved, but in my opinion the move is perfectly good. On the other hand, there is no question that Black can easily develop his pieces. But it must be considered that in this variation White does not attempt to hinder Black's development, he simply attempts to build up a position which he considers impregnable and from which he can start an attack in due course. }
+6... dxc6
+{ The alternative, bxc6; gives White the best of the game, without doubt. (Footnote: See game Capablanca-Kupchick, from Havana International Masters Tournament Book, 1913, by J. R. Capablanca; or a game in the Carlsbad Tournament of 1911, Vidmar playing Black against Alechin.) }
+( 6... bxc6 ) 7. d3 Bd6 8. Bg5
+{ This move is not at all in accordance with the nature of this variation. The general strategical plan for White is to play h3, to be followed in time by the advance of the K Kt P to Kt 4, and the bringing of the Q Kt to K B 5 via K 2 and K Kt 3 or Q 1 and K 3. Then, if possible, the K Kt is linked with the other Kt by placing it at either K R 4, K Kt 3, or K 3 as the occasion demands. The White King sometimes remains at Kt 1, and other times it is placed at K Kt 2, but mostly at K R 1. Finally, in most cases comes f4, and then the real attack begins. Sometimes it is a direct assault against the King, (Footnote: See Niemzowitch's game in the All Russian Masters Tournament, 1914, at St. Petersburg, against Levitzki, I believe.) and at other times it comes simply to finessing for positional advantage in the end-game, after most of the pieces have been exchanged. (Footnote: See Capablanca-Janowski game, New York Masters Tournament, 1913.) }
+( 8. h3 ) 8... h6 9. Bh4 c5
+{ To prevent d4 and to draw White into playing Nd5, which would prove fatal. Black's plan is to play g5, as soon as the circumstances permit, in order to free his Queen and Knight from the pin by the Bishop. }
+10. Nd5
+{ White falls into the trap. Only lack of experience can account for this move. White should have considered that a player of my experience and strength could never allow such a move if it were good. }
+10... g5
+{ After this move White's game is lost. White cannot play Nxg5, because Nxd5 will win a piece. Therefore he must play Bg3, either before or after Nxf6+, with disastrous results in either case, as will be seen. }
+11. Nxf6+ ( 11. Nxg5 Nxd5 ) 11... Qxf6 12. Bg3 Bg4 13. h3 Bxf3 14. Qxf3 Qxf3
+15. gxf3 f6
+{ A simple examination will show that White is minus a Bishop for all practical purposes. He can only free it by sacrificing one Pawn, and possibly not even then. At least it would lose time besides the Pawn. Black now devotes all his energy to the Queen's side, and, having practically a Bishop more, the result cannot be in doubt. The rest of the game is given, so that the student may see how simple it is to win such a game. }
+16. Kg2 a5 17. a4 Kf7 18. Rh1 Ke6 19. h4 Rfb8
+{ There is no necessity to pay any attention to the King's side, because White gains nothing by exchanging Pawns and opening the King's Rook file. }
+20. hxg5 hxg5 21. b3 c6 22. Ra2 b5 23. Rha1 c4
+{ If White takes the proffered Pawn, Black regains it immediately by Rxb5, after cxb3. }
+24. axb5 cxb3 25. cxb3 Rxb5 26. Ra4 Rxb3 27. d4 Rb5 28. Rc4 Rb4 29. Rxc6 Rxd4
+0-1
+
+[Event "City of London Chess Club Championship 1919-20"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Alexander, F. F. L."]
+[Black "Thomas, George"]
+[Result "0-1"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Chapter IV, section 25, Example 55 (Queen's Gambit Declined)"]
+
+{ The notes within brackets by Sir George Thomas. } 1. d4 d5 2. Nf3 Nf6 3. c4
+e6 4. Nc3 Nbd7 5. Bg5 c6 6. e3 Qa5
+{ (One of the objects of Black's method of defence is to attack White's Q Kt doubly by Ne4, followed by dxc4. But 7 Nd2 is probably a strong way of meeting this threat.) There are, besides, two good reasons for this method of defence; first, that it is not as much played as some of the other defences and consequently not so well known, and second that it leaves Black with two Bishops against B and Kt, which, in a general way, constitutes an advantage. }
+7. Bxf6 ( 7. Nd2 ) 7... Nxf6 8. a3 Ne4 9. Qb3 Be7
+{ This is not the logical place for the B which should have been posted at Q 3. In the opening, time is of great importance, and therefore the player should be extremely careful in his development and make sure that he posts his pieces in the right places. }
+10. Bd3 Nxc3 11. bxc3 dxc4 12. Bxc4 Bf6
+{ (I did not want White's Kt to come to K 5, from where I could not dislodge it by f6 without weakening my K P.) The same result could be accomplished by playing Bd6. Incidentally it bears out my previous statement that the B should have been originally played to Q 3. }
+( 12... Bd6 ) 13. O-O
+{ The alternative was e4, followed by e5, and then O-O. White would thereby assume the initiative but would weaken his Pawn position considerably, and might be compelled to stake all on a violent attack against the King. This is a turning point in the game, and it is in such positions that the temperament and style of the player decide the course of the game. }
+( 13. e4 ) 13... O-O 14. e4 e5 15. d5
+{ (White might play 15 Rfd1, keeping the option of breaking up the centre later on. I wanted him to advance this P as there is now a fine post for my B at Q B 4.) By this move White shows that he does not understand the true value of his position. His only advantage consisted in the undeveloped condition of Black's Q B. He should therefore have made a plan to prevent the B from coming out, or if that were not possible, then he should try to force Black to weaken his Pawn position in order to come out with the B. There were three moves to consider: first, a4, in order to maintain the White B in the dominating position that it now occupies. This would have been met by Qc7; second, either of the Rooks to Q 1 in order to threaten 16 dxe5, Bxe5; 17 Nxe5, Qxe5; 18 Bxf7+. This would have been met by Bg4; and third, h3 to prevent Bg4 and by playing either R to Q 1, followed up as previously stated to force Black to play b5, which would weaken his Queen's side Pawns. Thus by playing h3 White would have attained the desired object. The text move blocks the action of the White B and facilitates Black's development. Hereafter White will act on the defensive, and the interest throughout the rest of the game will centre mainly on Black's play and the manner in which he carries out the attack. }
+( 15. Rfd1 Bg4 ) ( 15. a4 Qc7 ) ( 15. h3 ) 15... Qc7 16. Bd3
+{ (This seems wrong, as it makes the development of Black's Queen wing easier. At present he cannot play b6, because of the reply dxc6 followed by Bd5.) }
+16... b6 17. c4 Bb7 18. Rfc1
+{ (With the idea of Rab1 and c5. But it only compels Black to bring his B to Q B 4, which he would do in any case.) }
+18... Be7 19. Rc2 Bc5 20. Qb2 f6
+{ (It would have been better, probably, to play 20...Rfe8, with the idea of f5 presently.) Black's play hereabout is weak; it lacks force, and there seems to be no well-defined plan of attack. It is true that these are the most difficult positions to handle in a game. In such cases a player must conceive a plan on a large scale, which promises chances of success, and with it all, it must be a plan that can be carried out with the means at his disposal. From the look of the position it seems that Black's best chance would be to mass his forces for an attack against White's centre, to be followed by a direct attack against the King. He should, therefore, play Rae8, threatening f5. If White is able to defeat this plan, or rather to prevent it, then, once he has fixed some of the White pieces on the King's side, he should quickly shift his attack to the Queen's side, and open a line for his Rooks, which, once they enter in action, should produce an advantage on account of the great power of the two Bishops. }
+( 20... Rfe8 ) ( 20... Rae8 ) 21. Rb1 Rad8 22. a4 Ba6 23. Rd1
+{ (White has clearly lost time with his Rook's moves.) } 23... Rfe8 24. Qb3
+{ (To bring his Queen across after Nh4 and Be2.) } 24... Rd6 25. Nh4 g6 26. Be2
+cxd5
+{ (I thought this exchange necessary here, as White is threatening to play his Bishop via Kt 4 to K 6. If he retook with the Bishop's Pawn I intended to exchange Bishops and rely on the two Pawns to one on the Queen's wing. I did not expect him to retake it with the King's Pawn, which seemed to expose him to a violent King's side attack.) Black's judgment in this instance I believe to be faulty. Had White retaken with the B P, as he expected, he would have had the worst of the Pawn position, as White would have had a passed Pawn well supported on the Queen's side. His only advantage would lie in his having a very well posted Bishop against a badly posted Knight, and on the fact that in such positions as the above, the Bishop is invariably stronger than the Knight. He could and should have prevented all that, by playing Bc8, as, had White then replied with Qg3, he could then play cxd5, and White would not have been able to retake with the B P on account of Bxf2+ winning the exchange. }
+( 26... Bc8 27. Qg3 cxd5 28. cxd5 Bxf2+ ) 27. exd5 e4 28. g3 e3
+{ I do not like this move. It would have been better to hold it in reserve and to have played f5, to be followed in due time by g5 and f4, after having placed the Q at Q 2, K B 2, or some other square as the occasion demanded. The text move blocks the action of the powerful B at Q B 4, and tends to make White's position safer than it should have been. The move in itself is a very strong attacking move, but it is isolated, and there is no effective continuation. Such advances as a rule should only be made when they can be followed by a concerted action of the pieces. }
+( 28... f5 ) 29. f4 Bc8 30. Nf3 Bf5 31. Rb2 Re4 32. Kg2 Qc8 33. Ng1 g5
+{ (If now 34 Bf3, gxf4; 35 Bxe4, Bxe4+, with a winning attack.) } 34. fxg5 (
+34. Bf3 gxf4 35. Bxe4 Bxe4+ ) 34... fxg5 35. Rf1 g4
+{ Rh6 was the alternative. White's only move would have been Kh1. The position now is evidently won for Black, and it is only a question of finding the right course. The final attack is now carried on by Sir George Thomas in an irreproachable manner. }
+( 35... Rh6 36. Kh1 ) 36. Bd3 Rf6 37. Ne2 Qf8
+{ (Again preventing Bxe4, by the masked attack on White's Rook. White therefore protects his Rook.) If Nf4, e2 !; 39 Nxe2, Rxe2+; 40 Rxe2, Be4+ !!; 41 Bxe4, best, Rxf1 and White is lost. If, however, against 38 Nf4, Black plays Qh6, and White 39 Qc2, I take pleasure in offering the position to my readers as a most beautiful and extraordinary win for Black, beginning with 39...Qh3+ !!! I leave the variations for the student to work out. }
+38. Rbb1 ( 38. Nf4 e2 $1 ( 38... Qh6 39. Qc2 Qh3+ $3 ) 39. Nxe2 Rxe2+ 40. Rxe2
+Be4+ $3 41. Bxe4 Rxf1 ) 38... Qh6 39. Qc2
+{ (Making a double attack on the Rook--which still cannot be taken--and preparing to defend the K R P.) If either the Rook or Bishop are taken White would be mated in a few moves. }
+39... Qh3+ 40. Kh1 Rxc4 $3
+{ (If 40...Rh6; 41 Ng1, Qxg3; 42 Qg2. Black therefore tries to get the Queen away from the defence.) A very beautiful move, and the best way to carry on the attack. }
+( 40... Rh6 41. Ng1 Qxg3 42. Qg2 ) 41. Qxc4
+{ (The best defence was 41 Rxf5, but Black would emerge with Queen against Rook and Knight.) }
+( 41. Rxf5 ) 41... Bxd3 { (Again, not Rh6; because of d6+ dis. ch.) } ( 41...
+Rh6 42. d6+ ) 42. Rxf6 { (If 42 Qxd3, then, at last, Rh6 wins.) } ( 42. Qxd3
+Rh6 ) 42... Bxc4 43. Nf4 e2 $1
+{ (The Queen has no escape, but White has no time to take it.) } 44. Rg1 Qf1
+{ White resigns. A very fine finish. } 0-1
+
+[Event "Havana International Masters Tournament"]
+[Site "Havana"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Janowski, D."]
+[Black "Kupchick, A."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Chapter VI, section 33, Example 67 (Queen's Gambit Declined)"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 Nb6
+{ Of course the idea is to post a Knight at Q 4, but as it is the other Knight which will be posted there this manoeuvre does not seem logical. The Knight at Kt 3 does nothing except to prevent the development of his own Q B. The normal course O-O, followed by c5, is more reasonable. For a beautiful illustration of how to play White in that variation, see the Janowski-Rubinstein game of the St. Petersburg Tournament of 1914. }
+( 7... O-O ) 8. Bd3
+{ Bb3 has some points in its favour in this position, the most important being the possibility of advancing the King's Pawn immediately after 8. ... Nfd5; 9 Bxe7, Qxe7. }
+( 8. Bb3 Nfd5 9. Bxe7 Qxe7 ) 8... Nfd5 9. Bxe7 Qxe7 10. Nf3
+{ Had White's Bishop been at Q Kt 3 he could now play e4 as indicated in the previous note, a move which he cannot make in the present position, because of Nf4 threatening, not only the K Kt P, but also Nxd3+. As White's King's Bishop should never be exchanged in this opening without a very good reason White therefore cannot play e4. }
+( 10. e4 Nf4 ) 10... O-O 11. O-O Bd7 12. Rc1
+{ White is perfectly developed, and now threatens to win a Pawn as follows: Nxd5, Nxd5; e4, followed by Rxc7. }
+12... c6
+{ The fact that Black is practically forced to make this move in order to avoid the loss of a Pawn is sufficient reason in itself to condemn the whole system of development on Black's part. In effect, he plays Bd7 and now he has to shut off the action of his own Bishop, which thereby becomes little more than a Pawn for a while. In fact, it is hard to see how this Bishop will ever be able to attack anything. Besides, it can be easily seen that White will soon post his two Knights at K 5 and Q B 5 respectively, and that Black will not be able to dislodge them without seriously weakening his game, if he can do it at all. From all these reasons it can be gathered that it would probably have been better for Black to play Nxc3 and thus get rid of one of the two White Knights before assuming such a defensive position. In such cases, the less the number of pieces on the board, the better chances there are to escape. }
+( 12... Nxc3 ) 13. Ne4 f5
+{ This practically amounts to committing suicide, since it creates a hole at K 5 for White's Knight, from where it will be practically impossible to dislodge him. If Black intended to make such a move he should have done it before, when at least there would have been an object in preventing the White Knight from reaching B 5. }
+14. Nc5 Be8 15. Ne5
+{ The position of White's Knights, especially the one at K 5, might be said to be ideal, and a single glance shows how they dominate the position. The question henceforth will be how is White going to derive the full benefit from such an advantageous situation, This we shall soon see. }
+15... Rb8
+{ There is no object in this move, unless it is to be followed by Nd7. As that is not the case, he might have gone with the Rook to B 1, as he does later. }
+16. Re1 Rf6 17. Qf3 Rh6 18. Qg3 Rc8
+{ White threatened to win the exchange by playing either Nf7 or Ng4. } 19. f3
+Rc7 20. a3 Kh8 21. h3
+{ Perhaps all these precautions are unnecessary, but White feels that he has more than enough time to prepare his attack, and wants to be secure in every way before he begins. }
+21... g5 22. e4 f4 23. Qf2 Ne3
+{ He had better have played Nf6; and tried later on to get rid of White's Knights by means of Nd7. }
+( 23... Nf6 ) 24. Rxe3
+{ with this sacrifice of the Rook for a Knight and Pawn White obtains an overwhelming position. }
+24... fxe3 25. Qxe3 Nc8
+{ Nd7 was better in order to get rid of one of the two White Knights. There were, however, any number of good replies to it, among them the following: Ncxd7, Bxd7; Qxg5, Qxg5; Nf7+, Kg7; Nxg5, and with two Pawns for the exchange, and the position so much in his favour, White should have no trouble in winning. }
+( 25... Nd7 26. Ncxd7 Bxd7 27. Qxg5 Qxg5 28. Nf7+ Kg7 29. Nxg5 ) 26. Ng4 Rg6
+27. e5 Rg7 28. Bc4 Bf7
+{ All these moves are practically forced, and as it is easily seen they tie up Black's position more and more. White's manoeuvres from move 24 onwards are highly instructive. }
+29. Nf6 Nb6 { This wandering Knight has done nothing throughout the game. } 30.
+Nce4 h6 31. h4 Nd5 32. Qd2 Rg6 33. hxg5 Qf8
+{ If hxg5; Kf2, and Black would be helpless. } ( 33... hxg5 34. Kf2 ) 34. f4
+Ne7 35. g4 hxg5 36. fxg5
+{ There is nothing to be done. If Bg8; Qh2+, Kg7; Bxe6. The student should notice that, apart from other things, White throughout the game has had control of the Black squares, principally those at K 5 and Q B 5. From now on to the end of the book I shall give a collection of my games both lost and won, chosen so as to serve as illustrations of the general principles laid down in the foregoing pages. }
+1-0
+
+[Event "Match"]
+[Site "?"]
+[Date "1909.??.??"]
+[Round "?"]
+[White "Marshall, F. J."]
+[Black "Capablanca, J. R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 1 (Queen's Gambit Declined)"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 Ne4
+{ I had played this defence twice before in the match with good results, and although I lost this game I still played it until the very last game, when I changed my tactics. The reason was my total lack of knowledge of the different variations in this opening, coupled with the fact that I knew that Dr. E. Lasker had been successful with it against Marshall himself in 1907. I thought that since Dr. Lasker had played it so often, it should be good. The object is to exchange a couple of pieces and at the same time to bring about a position full of possibilities and with promising chances of success once the end-game stage is reached. On general principles it should be wrong, because the same Knight is moved three times in the opening, although it involves the exchange of two pieces. In reality the difficulty in this variation, as well as in nearly all the variations of the Queen's gambit, lies in the slow development of Black's Queen Bishop. However, whether this variation can or cannot be safely played is a question still to be decided, and it is outside the scope of this book. I may add that at present my preference is for a different system of development, but it is not unlikely that I should some time come back to this variation. }
+6. Bxe7 Qxe7 7. Bd3 { cxd5 is preferable for reasons that we shall soon see. }
+( 7. cxd5 ) 7... Nxc3 8. bxc3 Nd7
+{ Now dxc4 would be a better way to develop the game. The idea is that after 8...dxc4; 9 Bxc4, b6, followed by Bb7, would give Black's Bishop a powerful range. For this variation see the eleventh game of the match. }
+( 8... dxc4 9. Bxc4 b6 ) 9. Nf3 O-O
+{ No longer would 9...dxc4; 10 Bxc4, b6 be good, because 11 Bb5 would prevent Bb7 on account of Ne5. }
+( 9... dxc4 10. Bxc4 b6 11. Bb5 Bb7 12. Ne5 ) 10. cxd5 exd5 11. Qb3 Nf6 12. a4
+c5
+{ Played with the intention of obtaining the majority of Pawns on the Queen's side. Yet it is doubtful whether this move is good, since it leaves Black's Queen's-side Pawns disrupted in a way. The safer course would have been to play c6. }
+( 12... c6 ) 13. Qa3 b6
+{ This exposes Black to further attack by a5 without any compensation for it. If I had to play this position nowadays I would simply play 13...Re8. Then after 14 Qxc5, Qxc5 would follow, and I believe that Black would regain the Pawn. If, instead, White played 14 dxc5 then Bg4 would give Black an excellent game. }
+( 13... Re8 14. Qxc5 ( 14. dxc5 Bg4 ) 14... Qxc5 ) 14. a5 Bb7 15. O-O Qc7 16.
+Rfb1 Nd7
+{ Black's position was bad and perhaps lost in any case, but the text move makes matters worse. As a matter of fact I never saw White's reply Bf5. It never even passed through my mind that this was threatened. Black's best move would have been 16...Rfb8. If that loses, then any other move would lose as well. }
+( 16... Rfb8 ) 17. Bf5 Rfc8 { From bad to worse. Nf6 offered the only hope. } (
+17... Nf6 ) 18. Bxd7 Qxd7 19. a6 Bc6 20. dxc5 bxc5 21. Qxc5 Rab8
+{ The game was lost. One move was as good as another. } 22. Rxb8 Rxb8 23. Ne5
+Qf5 24. f4 Rb6 25. Qxb6 $1
+{ Of course, if 25 Nxc6, Rb1+ would have drawn. The text move is pretty and finishes quickly. A well-played game on Marshall's part. }
+( 25. Nxc6 Rb1+ ) 1-0
+
+[Event "San Sebastian"]
+[Site "San Sebastian"]
+[Date "1911.??.??"]
+[Round "?"]
+[White "Rubinstein, A. K."]
+[Black "Capablanca, J. R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 2 (Queen's Gambit Declined)"]
+
+1. d4 d5 2. Nf3 c5 3. c4 e6 4. cxd5 exd5 5. Nc3 Nc6 6. g3 Be6
+{ Nf6 is the normal move in this variation. White's development was first introduced by Schlechter and elaborated later on by Rubinstein. It aims at the isolation of Black's Q P, against which the White pieces are gradually concentrated. In making the text move I was trying to avoid the beaten track. Being a developing move there should be no objection to it in the way of general principles, except that the Knights ought to come out before the Bishops. }
+( 6... Nf6 ) 7. Bg2 Be7 8. O-O Rc8
+{ In pursuance of the idea of changing the normal course of this variation, but with very poor success. The move in theory ought to be unsound, since Black's K Kt is yet undeveloped. I had not yet learned of the attack founded on Ng5 and the exchange of the B at K 3. Either Nf6 or h6; to prevent either B or Ng5, was right. }
+( 8... Nf6 ) ( 8... h6 ) 9. dxc5 Bxc5 10. Ng5 Nf6 11. Nxe6 fxe6 12. Bh3 Qe7 13.
+Bg5 O-O
+{ This is a mistake. The right move was Rd8 in order to get the Rook away from the line of the Bishop at R 3 and at the same time to support the Q P. Incidentally it shows that White failed to take proper advantage of Black's weak opening moves. Against the text move White makes a very fine combination which I had seen, but which I thought could be defeated. }
+( 13... Rd8 ) 14. Bxf6 Qxf6
+{ I considered gxf6, which it seemed would give me a playable game, but I thought White's combination unsound and therefore let him play it, to my lasting regret. }
+( 14... gxf6 ) 15. Nxd5 $1 Qh6 16. Kg2 $1
+{ This is the move which I had not considered. I thought that Rubinstein would have to play Bg2, when I had in mind the following winning combination: 16 Bg2, Ne5 ! 17 Nf4 (if Rc1, Qxc1 !! Qxc1, Bxf2+ wins), Ng4; 18 h3 (if Nh3, Bxf2+ wins the exchange), Nxf2; 19 Rxf2, Bxf2+; 20 Kxf2, g5, and Black should win. It is curious that this combination has been overlooked. It has been taken for granted that I did not see the 17th move Qc1. }
+( 16. Bg2 Ne5 $1 17. Nf4 ( 17. Rc1 Qxc1 $3 18. Qxc1 Bxf2+ ) 17... Ng4 18. h3 (
+18. Nh3 Bxf2+ ) 18... Nxf2 19. Rxf2 Bxf2+ 20. Kxf2 g5 ) 16... Rcd8
+{ After White's last move there was nothing for me to do but submit to the inevitable. }
+17. Qc1 $1 exd5 18. Qxc5 Qd2 19. Qb5 Nd4 20. Qd3 Qxd3 21. exd3 Rfe8 22. Bg4
+{ This gives Black a chance. He should have played Rfe1. If then Nc2; Rxe8+, Rxe8; Rc1, Re2; Kf1, Nd4 (if Rd2; Be6+, Kf8; Bxd5 would win); Rc8+, Kf7; Rc7+, Re7; Rc5 wins. }
+( 22. Rfe1 Nc2 23. Rxe8+ Rxe8 24. Rc1 Re2 25. Kf1 Nd4 ( 25... Rd2 26. Be6+ Kf8
+27. Bxd5 ) 26. Rc8+ Kf7 27. Rc7+ Re7 28. Rc5 ) 22... Rd6 23. Rfe1 Rxe1 24. Rxe1
+Rb6 25. Re5 Rxb2 26. Rxd5 Nc6 27. Be6+ Kf8 28. Rf5+ Ke8 29. Bf7+ Kd7 30. Bc4 a6
+{ A bad move, which gives away any legitimate chance Black had to draw. It loses a very important move. In fact, as the course of the game will show, it loses several moves. The proper way was to play Kd6. If then Rb5, Rxb5; Bxb5, Nd4; followed by b5; and White would have an exceedingly difficult game to draw on account of the dominating position of the Knight at Q 5 in conjunction with the extra Pawn on the Queen's side and the awkward position of White's King. (See how this is so.) }
+( 30... Kd6 31. Rb5 Rxb5 32. Bxb5 Nd4 ) 31. Rf7+ Kd6 32. Rxg7 b5 33. Bg8 a5 34.
+Rxh7 a4 35. h4 b4 36. Rh6+ Kc5 37. Rh5+ Kb6 38. Bd5
+{ With these last three moves White again gives Black a chance. Even before the last move Bc4 would have won with comparative ease, but the text move is a downright blunder, of which, fortunately for him, Black does not avail himself. }
+( 38. Bc4 ) 38... b3
+{ Rxa2 would make it practically impossible for White to win, if he can win at all. White's best continuation then would have been: 39 Bc4, Rc2; 40 Rb5+, Kc7; 41 Bg8, a3; 42 h5, a2; 43 Bxa2, Rxa2, and if there is a win it is very difficult to find it, as against 44 h6, Ra6 ! offers excellent chances for a draw. }
+( 38... Rxa2 39. Bc4 Rc2 40. Rb5+ Kc7 41. Bg8 a3 42. h5 a2 43. Bxa2 Rxa2 44. h6
+Ra6 $1 ) 39. axb3 a3 40. Bxc6 Rxb3 { If 40...a2; 41 Rb5+, Ka6; 42 Rb8. } (
+40... a2 41. Rb5+ Ka6 42. Rb8 ) 41. Bd5 a2 42. Rh6+
+{ As an end game, this is rather a sad exhibition for two masters. The redeeming feature of the game is Rubinstein's fine combination in the middle game, beginning with 14 Bxf6. }
+1-0
+
+[Event "Havana"]
+[Site "Havana"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Janowski, D."]
+[Black "Capablanca, J. R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 3 (Irregular Defence)"]
+
+1. d4 Nf6 2. Nf3 d6 3. Bg5 Nbd7 4. e3 e5 5. Nc3 c6 6. Bd3 Be7 7. Qe2 Qa5 8. O-O
+Nf8 9. Rfd1 Bg4
+{ At last Black is on his way to obtain full development. The idea of this irregular opening is mainly to throw White on his own resources. At the time the game was played, the system of defence was not as well known as the regular forms of the Queen's Pawn openings. Whether it is sound or not remains yet to be proved. Its good features are that it keeps the centre intact without creating any particular weakness, and that it gives plenty of opportunity for deep and concealed manoeuvring. The drawback is the long time it takes Black to develop his game. It is natural to suppose that White will employ that time to prepare a well-conceived attack, or that he will use the advantage of his development actually to prevent Black's complete development, or failing that, to obtain some definite material advantage. }
+10. h3 Bh5 11. dxe5 dxe5 12. Ne4 Nxe4
+{ A very serious mistake. I considered castling, which was the right move, but desisted because I was afraid that by playing 13 Bxf6, gxf6; 14 Ng3, Bg6; 15 Nf5, White would obtain a winning position for the end game. Whether right or wrong this shows how closely related are all parts of the game, and consequently how one will influence the other. }
+( 12... O-O-O 13. Bxf6 gxf6 14. Ng3 Bg6 15. Nf5 ) 13. Bxe7 Kxe7 14. Bxe4 Bg6
+{ Not good. The natural and proper move would have been Ne6, in order to bring all the Black pieces into play. Bxf3 at once was also good, as it would have relieved the pressure against Black's King's Pawn, and at the same time have simplified the game. Here it is seen how failure to comply with the elementary logical reasons, that govern any given position, often brings the player into trouble. I was no doubt influenced in my choice of moves by the fear of Bf5, which was a very threatening move. }
+( 14... Ne6 ) ( 14... Bxf3 ) 15. Qc4 Ne6 16. b4 Qc7 17. Bxg6 hxg6 18. Qe4 Kf6
+19. Rd3
+{ h4, to be followed by g4, might have been a more vigorous way to carry on the attack. Black's weak point is unquestionably the Pawn at K 4, which he is compelled to defend with the King. The text move aims at doubling the Rooks, with the ultimate object of placing one of them at Q 6, supported by a Pawn at Q B 5, Black could only stop this by playing c5 which would create a "hole" at Q 5; or by playing b6, which would tie the Black Queen to the defence of the Q B P as well as the K P, which she already defends. Black, however, can meet all this by offering the exchange of Rooks, which destroys White's plans. For this reason h4 appears the proper way to carry on the attack. }
+( 19. h4 ) 19... Rad8 20. Rad1 g5
+{ This move is preparatory to g6, which would make Black's position secure. Unfortunately for Black, he did not carry out his original plan. }
+21. c4 Rxd3 { g6 would have left Black with a perfectly safe game. } ( 21... g6
+) 22. Rxd3 Rd8
+{ A very serious mistake, which loses a Pawn. g6 was the right move, and would have left Black with a very good game. In fact, if it should come to a simple ending, the position of the Black King would be an advantage. }
+( 22... g6 ) 23. Rxd8 Nxd8 24. h4
+{ This wins a Pawn, as will soon be seen. Black cannot reply 24...Ne6; because 25 hxg5+, Nxg5; 26 Qh4 wins the Knight. }
+24... gxh4 ( 24... Ne6 25. hxg5+ Nxg5 26. Qh4 ) 25. Qxh4+ Ke6 26. Qg4+ Kf6 27.
+Qg5+ Ke6 28. Qxg7 Qd6 29. c5 Qd5 30. e4 $1 Qd1+ 31. Kh2 f6 32. Qg4+ $1 Ke7 33.
+Nxe5 Qxg4 34. Nxg4 Ne6 35. e5 fxe5 36. Nxe5 Nd4
+{ The game went on for a few more moves, and, there being no way to counteract the advance of White's two passed Pawns, Black resigned. }
+1-0
+
+[Event "St. Petersburg"]
+[Site "St. Petersburg"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Snosko-Borovski, E. A."]
+[Result "0-1"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 4 (French Defence)"]
+
+1. d4 e6 2. e4 d5 3. Nc3 Nf6 4. Bg5 Bb4
+{ This constitutes the McCutcheon Variation. It aims at taking the initiative away from White. Instead of defending, Black makes a counter demonstration on the Queen's side. It leads to highly interesting games. }
+5. exd5
+{ At the time this game was played the variation 5 e5 was in vogue, but I considered then, as I do now, the text move to be the stronger. }
+( 5. e5 ) 5... Qxd5
+{ This is considered superior to exd5. It has for its object, as I said before, to take the initiative away from White by disrupting White's Queen's side. White, however, has more than ample compensation through his breaking up Black's King's side. It might be laid down as a principle of the opening that the breaking up of the King's side is of more importance than a similar occurrence on the Queen's side. }
+( 5... exd5 ) 6. Bxf6 Bxc3+ 7. bxc3 gxf6 8. Nf3 b6
+{ The plan of Black in this variation is to post his Bishop on the long diagonal so as to be able later on, in conjunction with the action of his Rooks along the open K Kt's file, to make a violent attack against White's King. It is, of course, expected that White will Castle on the King's side because of the broken-up condition of his Queen's side Pawns. }
+9. Qd2 Bb7 10. Be2 Nd7 11. c4 Qf5 12. O-O-O
+{ An original idea, I believe, played for the first time in a similar position in a game against Mr. Walter Penn Shipley, of Philadelphia. My idea is that as there is no Black Bishop and because Black's pieces have been developed with a view to an attack on the King's side, it will be impossible for Black to take advantage of the apparently unprotected position of White's King. Two possibilities must be considered. Firstly: If Black Castles on the Queen's side, as in this game, it is evident that there is no danger of an attack. Secondly: If Black Castles on the King's side, White begins the attack first, taking advantage of the awkward position of Black's Queen. In addition to the attacking probabilities of the text move, White in one move brings his King into safety and brings one of his Rooks into play. Thus he gains several moves, "tempi" as they are called, which will serve him to develop whatever plan he may wish to evolve. }
+12... O-O-O 13. Qe3 Rhg8 14. g3 Qa5
+{ Unquestionably a mistake, overlooking White's fine reply, but a careful examination will show that White already has the better position. }
+15. Rd3 $1 Kb8 16. Rhd1 Qf5 17. Nh4
+{ This move has been criticised because it puts the Knight out of the way for a few moves. But by forcing Qg5; White gains a very important move with f4, which not only consolidates his position, but also drives the Queen away, putting it out of the game for the moment. Certainly the Queen is far more valuable than the Knight, to say nothing of the time gained and the freedom of action obtained thereby for White's more important pieces. }
+17... Qg5 18. f4 Qg7 19. Bf3
+{ In such positions it is generally very advantageous to get rid of the Black Bishop controlling his Q R 3 and Q B 3, which form "holes" for White's pieces. The Bishop in such positions is of very great defensive value, hence the advantage of getting rid of it. }
+19... Rge8 20. Bxb7 Kxb7 21. c5 $1 c6 { White threatened c6+. } 22. Nf3 Qf8
+{ To prevent the Knight from moving to Q 6 via Q 2 and K 4 or Q B 4. It is self-evident that White has a great advantage of position. }
+23. Nd2 $2
+{ I had considered Rb3, which was the right move, but gave it up because it seemed too slow, and that in such a position there had to be some quicker way of winning. }
+( 23. Rb3 ) 23... bxc5 24. Nc4
+{ Ne4 or Nb3 would have brought about an ending advantageous to White. } ( 24.
+Ne4 ) ( 24. Nb3 ) 24... Nb6 25. Na5+ Ka8 26. dxc5 Nd5 27. Qd4 Rc8
+{ If Rb8; 28 Nxc6, Rbc8; 29 Nxa7 would win. } ( 27... Rb8 28. Nxc6 Rbc8 29.
+Nxa7 ) 28. c4
+{ Nc4 was the right move. I was, however, still looking for the "grand combination," and thought that the Pawn I would later on have at Q 6 would win the game. Black deserves great credit for the way in which he conducted this exceedingly difficult defence. He could easily have gone wrong any number of times, but from move 22 onwards he always played the best move. }
+( 28. Nc4 ) 28... e5 $1 29. Qg1 e4 30. cxd5 exd3 31. d6 Re2 32. d7 Rc2+ 33. Kb1
+Rb8+ 34. Nb3 Qe7 35. Rxd3
+{ The position is most interesting. I believe I lost here my last chance to win the game, and if that is true it would vindicate my judgment when, on move 28, I played c4. The student can find out what would happen if White plays Qd4 ! at once. I have gone over the following variations: 35 Qd4, Rxh2 (of course if Rxc5, d8=Q wins); 36 Qxd3 ! Rd8; 37 Qa6, Kb8 best (if Q - Q 5 ch; K - R 1, K - Kt 1; R - Q Kt 1 wins); 38 Qxc6 and White will at least have a draw. }
+( 35. Qd4 $1 Rxh2 ( 35... Rxc5 36. d8=Q ) 36. Qxd3 $1 Rd8 37. Qa6 Kb8 38. Qxc6
+) 35... Re2 36. Qd4 Rd8 37. Qa4 Qe4 38. Qa6 Kb8
+{ There is nothing to be done against this simple move, since White cannot play Nd4, because Qh1+ mates. }
+39. Kc1 ( 39. Nd4 Qh1+ ) 39... Rxd7 40. Nd4 Re1+ { A very interesting battle. }
+0-1
+
+[Event "St. Petersburg"]
+[Site "St. Petersburg"]
+[Date "1914.??.??"]
+[Round "?"]
+[White "Lasker, E."]
+[Black "Capablanca, J. R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 5 (Ruy Lopez)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6
+{ The object of this move is to bring about speedily a middle-game without Queens, in which White has four Pawns to three on the King's side, while Black's superiority of Pawns on the other side is somewhat balanced by the fact that one of Black's Pawns is doubled. On the other hand, Black has the advantage of remaining with two Bishops while White has only one. }
+4... dxc6 5. d4 exd4 6. Qxd4 Qxd4 7. Nxd4 Bd6
+{ Black's idea is to Castle on the King's side. His reason is that the King ought to remain on the weaker side to oppose later the advance of White's Pawns. Theoretically there is very much to be said in favour of this reasoning, but whether in practice that would be the best system would be rather difficult to prove. The student should notice that if now all the pieces were exchanged White would practically be a Pawn ahead, and would therefore have a won ending. }
+8. Nc3 Ne7
+{ A perfectly sound form of development. In any other form adopted the Black Kt could not be developed either as quickly or as well. K 2 is the natural position for the Black Kt in this variation, in order not to obstruct Black's Pawns, and also, in some eventualities, in order to go to K Kt 3. There is also the possibility of its going to Q 5 via Q B 3 after c5. }
+9. O-O O-O 10. f4
+{ This move I considered weak at the time, and I do still. It leaves the K P weak, unless it advances to K 5, and it also makes it possible for Black to pin the Kt by Bc5. }
+10... Re8
+{ Best. It threatens Bc5; Be3, Nd5. It also prevents Be3 because of Nd5 or Nf5. }
+11. Nb3 f6
+{ Preparatory to b6, followed by c5 and Bb7 in conjunction with Ng6, which would put White in great difficulties to meet the combined attack against the two centre Pawns. }
+12. f5
+{ It has been wrongly claimed that this wins the game, but I would like nothing better than to have such a position again. It required several mistakes on my part finally to obtain a lost position. }
+12... b6 13. Bf4 Bb7
+{ Played against my better judgment. The right move of course was Bxf4. Dr. Lasker gives the following variation: 13...Bxf4; 14 Rxf4, c5; 15 Rd1, Bb7; 16 Rf2, Rad8; 17 Rxd8, Rxd8; 18 Rd2, Rxd2; 19 Nxd2, and he claims that White has the best of it. But, as Niemzovitch pointed out immediately after the game, 16...Rad8 given in Dr. Lasker's variation, is not the best. If 16...Rac8 ! then White will have great difficulty in drawing the game, since there is no good way to stop Black from playing Nc6, followed by Ne5, threatening Nc4. And should White attempt to meet this manoeuvre by withdrawing the Kt at Kt 3; then the Black Knight can go to Q 5, and the White Pawn at K 4 will be the object of the attack. Taking Dr. Lasker's variation, however, whatever advantage there might be disappears at once if Black plays 19...Nc6, threatening Nb4 and also Nd4, neither of which can be stopped. If White answers 20 Nd5, Nd4 for Black will at least draw. In fact, after 19...Nc6 Black threatens so many things that it is difficult to see how White can prevent the loss of one or more Pawns. }
+( 13... Bxf4 14. Rxf4 c5 15. Rd1 Bb7 16. Rf2 Rad8 ( 16... Rac8 $1 ) 17. Rxd8
+Rxd8 18. Rd2 Rxd2 19. Nxd2 Nc6 20. Nd5 Nd4 ) 14. Bxd6 cxd6 15. Nd4
+{ It is a curious but true fact that I did not see this move when I played 13...Bb7, otherwise I would have played the right move 13...Bxf4. }
+15... Rad8
+{ The game is yet far from lost, as against the entry of the Knight, Black can later on play c5, followed by d5. }
+16. Ne6 Rd7 17. Rad1
+{ I now was on the point of playing c5, to be followed by d5, which I thought would give me a draw, but suddenly I became ambitious and thought that I could play the text move, 17...Nc8, and later on sacrifice the exchange for the Knight at K 6, winning a Pawn for it, and leaving White's K P still weaker. I intended to carry this plan either before or after playing g5 as the circumstances demanded. Now let us analyse: 17...c5. If 18 Nd5, Bxd5; 19 exd5, b5; and a careful analysis will show that Black has nothing to fear. Black's plan in this case would be to work his Kt around to K 4, via Q B 1, Q Kt 3, and Q B 5 or Q 2. Again, 17...c5; 18 Rf2, d5; 19 exd5, Bxd5; 20 Nxd5 (best, since if Rfd2, Bxe6 give Black the advantage), Rxd5; 21 Rxd5, Nxd5; and there is no good reason why Black should lose. }
+17... Nc8 ( 17... c5 18. Nd5 ( 18. Rf2 d5 19. exd5 Bxd5 20. Nxd5 ( 20. Rfd2
+Bxe6 ) 20... Rxd5 21. Rxd5 Nxd5 ) 18... Bxd5 19. exd5 b5 ) 18. Rf2 b5 19. Rfd2
+Rde7 20. b4 Kf7 21. a3 Ba8
+{ Once more changing my plan and this time without any good reason. Had I now played Rxe6; fxe6+, Rxe6; as I intended to do when I went back with the Knight to B 1, I doubt very much if White would have been able to win the game. At least it would have been extremely difficult. }
+( 21... Rxe6 22. fxe6+ Rxe6 ) 22. Kf2 Ra7 23. g4 h6 24. Rd3 a5 25. h4 axb4 26.
+axb4 Rae7
+{ This, of course, has no object now. Black, with a bad game, flounders around for a move. It would have been better to play Ra3 to keep the open file, and at the same time to threaten to come out with the Knight at Kt 3 and B 5. }
+( 26... Ra3 ) 27. Kf3 Rg8 28. Kf4 g6
+{ Again bad. White's last two moves were weak, since the White King does nothing here. He should have played his Rook to Kt 3 on the 27th move. Black now should have played g5+. After missing this chance White has it all his own way, and finishes the game most accurately, and Black becomes more helpless with each move. The game needs no further comment, excepting that my play throughout was of an altogether irresolute character. When a plan is made, it must be carried out if at all possible. Regarding the play of White, I consider his 10th and 12th moves were very weak; he played well after that up to the 27th move, which was bad, as well as his 28th move. The rest of his play was good, probably perfect. }
+( 28... g5+ ) 29. Rg3 g5+ 30. Kf3 Nb6 31. hxg5 hxg5 32. Rh3 Rd7 33. Kg3 $1 Ke8
+34. Rdh1 Bb7 35. e5 dxe5 36. Ne4 Nd5 37. N6c5 Bc8 38. Nxd7 Bxd7 39. Rh7 Rf8 40.
+Ra1 Kd8 41. Ra8+ Bc8 42. Nc5 1-0
+
+[Event "Rice Memorial Tournament"]
+[Site "New York"]
+[Date "1916.??.??"]
+[Round "?"]
+[White "Chajes, O."]
+[Black "Capablanca, J. R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 6 (French Defence)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bg5 Bb4
+{ Of all the variations of the French Defence I like this best, because it gives Black more chances to obtain the initiative. }
+5. e5
+{ Though I consider exd5 the best move, there is much to be said in favour of this move, but not of the variation as a whole, which White adopted in this game. }
+( 5. exd5 ) 5... h6 6. Bd2 Bxc3 7. bxc3 Ne4 8. Qg4 Kf8
+{ The alternative, g6; leaves Black's King's side very weak. White by playing h4 would force Black to play h5; and later, on White's Bishop by going to Q 3, would threaten the weakened K Kt P. By the text move Black gives up Castling, but gains time for an attack against White's centre and Queen's side. }
+( 8... g6 9. h4 h5 ) 9. Bc1 c5
+{ Threatening Qa5 and stopping thereby White's threat of Ba3. It demonstrates that White's last move was a complete loss of time and merely weakened his position. }
+10. Bd3 Qa5 11. Ne2 cxd4 12. O-O dxc3 13. Bxe4 dxe4 14. Qxe4 Nc6
+{ Black has come out of the opening with a Pawn to the good. His development, however, has suffered somewhat, and there are Bishops of opposite colour, so that it cannot be said as yet, that Black has a won game; but he has certainly the best of the position, because, besides being a Pawn to the good, he threatens White's K P, which must of course be defended, and this in turn will give him the opportunity to post his Knight at Q 4 via K 2. When the Black Knight is posted at Q 4, the Bishop will be developed to B 3 via Q 2, as soon as the opportunity presents itself, and it will be Black that will then have the initiative, and can consequently decide the course of the game. }
+15. Rd1
+{ To prevent Ne7; which would be answered by Nxc3, or still better by Ba3. The move, however, is strategically wrong, since by bringing his pieces to the Queen's side, White loses any chance he might have of making a determined attack on the King's side before Black is thoroughly prepared for it. }
+15... g6 ( 15... Ne7 16. Nxc3 ( 16. Ba3 ) ) 16. f4 Kg7 17. Be3
+{ Better would have been a4, in order to play Ba3. The White B would be much better posted on the open diagonal than here, where it acts purely on the defensive. }
+( 17. a4 ) 17... Ne7 18. Bf2 Nd5
+{ This Knight completely paralyses the attack, as it dominates the whole situation, and there is no way to dislodge it. Behind it Black can quietly develop his pieces. The game can now be said to be won for Black strategically. }
+19. Rd3 Bd7 20. Nd4 Rac8 21. Rg3 Kh7 22. h4 Rhg8 23. h5 Qb4
+{ In order to pin the Knight and be ready to come back to either K 2 or B 1. Also to prevent Rb1. In reality nearly all these precautions are unnecessary, since White's attack amounts to nothing. Probably Black should have left aside all these considerations, and played Qa4 now, in order to follow it up with f5, as he did later, but under less favourable circumstances. }
+( 23... Qa4 ) 24. Rh3 f5
+{ Not the best, as White will soon prove. Qf8 would have avoided everything, but Black wants to assume the initiative at once and plunges into complications. However, as will soon be seen, the move is not a losing one by any means. }
+( 24... Qf8 ) 25. exf6 Nxf6 26. hxg6+ Rxg6 27. Rxh6+ { This wins the Queen. }
+27... Kxh6 28. Nf5+ exf5 29. Qxb4
+{ The position looks most interesting. I thought it would be possible to get up such an attack against the White King as to make it impossible for him to hold out much longer, but I was wrong, unless it could have been done by playing Bc6 first, forcing g3 and then playing Kh5. I followed a similar plan, but lost a very important move by playing Rcg8; which gave White time to play Rd1. I am convinced, however, that Bc6 at once was the right move. White would be forced to play g3, and Black would reply with either Kh5; as already indicated, which looks the best (the plan, of course, is to play Rh8; and follow it up with Kg4; threatening mate, or some other move according to circumstances. In some cases, of course, it will be better first to play Kg4), or Ne4, which will at least give him a draw. There are so many possibilities in this position that it would be impossible to give them all. It will be worth the reader's time to go carefully through the lines of play indicated above. }
+29... Rcg8 { As stated Bc6 was the best move. } ( 29... Bc6 30. g3 Kh5 ( 30...
+Ne4 ) ) 30. g3 Bc6 31. Rd1 Kh5
+{ The plan, of course, as explained above, is to go to Kt 5 in due time and threaten mate at K R 8, but it is now too late, the White Rook having come in time to prevent the manoeuvre. Instead of the text move, therefore, Black should have played Ne4; which would have given him a draw at the very least. After the text moves the tables are turned. It is now White who has the upper hand, and Black who has to fight for a draw. }
+( 31... Ne4 ) 32. Rd6 Be4
+{ Ne4 was still the right move, and probably the last chance Black had to draw against White's best play. }
+( 32... Ne4 ) 33. Qxc3 Nd5 34. Rxg6 Kxg6 { Nxc3; Rxg8, Nxa2 was no better. } (
+34... Nxc3 35. Rxg8 Nxa2 ) 35. Qe5 Kf7 36. c4 Re8 37. Qb2 Nf6 38. Bd4 Rh8 39.
+Qb5 Rh1+ 40. Kf2 a6 41. Qb6 Rh2+ 42. Ke1 Nd7 43. Qd6 Bc6 44. g4 fxg4 45. f5
+Rh1+ 46. Kd2 Ke8 47. f6 Rh7 48. Qe6+ Kf8 49. Be3 Rf7 50. Bh6+ Kg8
+{ Most players will be wondering, as the spectators did, why I did not resign. The reason is that while I knew the game to be lost, I was hoping for the following variation, which Chajes came very near playing: 51 Qxg4+, Kh7; 52 Qh5, Rxf6; 53 Bg5+, Kg7; 54 Bxf6+, Kxf6; and while White has a won game it is by no means easy. If the reader does not believe it, let him take the White pieces against a master and see what happens. My opponent, who decided to take no chances, played 51 Bg7, and finally won as shown below. }
+51. Bg7 ( 51. Qxg4+ Kh7 52. Qh5 Rxf6 53. Bg5+ Kg7 54. Bxf6+ Kxf6 ) 51... g3 52.
+Ke2 g2 53. Kf2 Nf8 54. Qg4 Nd7 55. Kg1 a5 56. a4 Bxa4 57. Qh3 Rxf6 58. Bxf6
+Nxf6 59. Qxg2+ Kf8 60. Qxb7
+{ and after a very few more moves Black resigned. A very fine game on Chajes' part from move 25 on, for while Black, having the best of the position, missed several chances, White, on the other hand, missed none. }
+1-0
+
+[Event "San Sebastian"]
+[Site "San Sebastian"]
+[Date "1911.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Burn, A."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 7 (Ruy Lopez)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3
+{ This is a very solid development, to which I was much addicted at the time, because of my ignorance of the multiple variations of the openings. }
+5... d6 6. c3 Be7
+{ In this variation there is the alternative of developing this Bishop via Kt 2, after g6. }
+( 6... g6 ) 7. Nbd2 O-O 8. Nf1 b5 9. Bc2 d5 10. Qe2 dxe4 11. dxe4 Bc5
+{ Evidently to make room for the Queen at K 2, but I do not think the move advisable at this stage. Be6 is a more natural and effective move. It develops a piece and threatens Bc4, which would have to be stopped. }
+( 11... Be6 ) 12. Bg5 Be6
+{ Now it is not so effective, because White's Q B is out, and the Knight, in going to K 3 to defend the square Q B 4, does not block the Q B. }
+13. Ne3 Re8 14. O-O Qe7
+{ This is bad. Black's game was already not good. He probably had no choice but to take the Knight with the Bishop before making this move. }
+15. Nd5 Bxd5 16. exd5 Nb8
+{ in order to bring it to Q 2, to support the other Knight and also his King's Pawn. White, however, does not allow time for this, and by taking advantage of his superior position is able to win a Pawn. }
+17. a4 b4
+{ Since he had no way to prevent the loss of a Pawn, he should have given it up where it is, and played Nbd7, in order to make his position more solid. The text move not only loses a Pawn, but leaves Black's game very much weakened. }
+( 17... Nbd7 ) 18. cxb4 Bxb4 19. Bxf6 Qxf6 20. Qe4 Bd6 21. Qxh7+ Kf8
+{ With a Pawn more and all his pieces ready for action, while Black is still backward in development, it only remains for White to drive home his advantage before Black can come out with his pieces, in which case, by using the open K R file, Black might be able to start a strong attack against White's King. White is able by his next move to eliminate all danger. }
+22. Nh4 Qh6
+{ This is practically forced. Black could not play g6 because of Bxg6, and White meanwhile threatened Qh8+ followed by Nf5+ and Qxg7. }
+( 22... g6 23. Bxg6 ) 23. Qxh6 gxh6 24. Nf5 h5 25. Bd1 Nd7 26. Bxh5 Nf6 27. Be2
+Nxd5 28. Rfd1 Nf4 29. Bc4 Red8 30. h4 a5
+{ Black must lose time assuring the safety of this Pawn. } 31. g3 Ne6 32. Bxe6
+fxe6 33. Ne3 Rdb8 34. Nc4 Ke7
+{ Black fights a hopeless battle. He is two Pawns down for all practical purposes, and the Pawns he has are isolated and have to be defended by pieces. }
+35. Rac1 Ra7 { White threatened Nxd6, followed by Rc7+. } 36. Re1 Kf6 37. Re4
+Rb4 38. g4 Ra6 { If Rxa4; Nxd6 of course would win a piece } ( 38... Rxa4 39.
+Nxd6 ) 39. Rc3 Bc5 40. Rf3+ Kg7 41. b3 Bd4 42. Kg2 Ra8 43. g5 Ra6 44. h5 Rxc4
+45. bxc4 Rc6 46. g6 1-0
+
+[Event "Berlin"]
+[Site "Berlin"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Mieses, J."]
+[Black "Capablanca, J. R."]
+[Result "0-1"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 8 (Centre Game)"]
+
+1. e4 e5 2. d4 exd4 3. Qxd4 Nc6 4. Qe3 Nf6 5. Nc3 Bb4 6. Bd2 O-O 7. O-O-O Re8
+{ In this position, instead of the text move, d6 is often played in order to develop the Q B. My idea was to exert sufficient pressure against the K P to win it, and thus gain a material advantage, which would, at least, compensate whatever slight advantage of position White might have. The plan, I think, is quite feasible, my subsequent difficulties being due to faulty execution of the plan. }
+( 7... d6 ) 8. Qg3 Nxe4 9. Nxe4 Rxe4 10. Bf4 Qf6
+{ White's threat to regain the Pawn was merely with the idea of gaining time to develop his pieces. Black could have played d6; opening the way for his Q B, when would have followed, 11 Bd3, Re8; 12 Nf3, and White would soon start a powerful direct attack against Black's King. With the text move Black aims at taking the initiative away from White in accordance with the principles laid down in this book. }
+( 10... d6 11. Bd3 Re8 12. Nf3 ) 11. Nh3
+{ If Bxc7, d6; and White's Bishop would be completely shut off, and could only be extricated, if at all, with serious loss of position. The text move aims at quick development to keep the initiative. }
+( 11. Bxc7 d6 ) 11... d6
+{ This now is not only a developing move, but it also threatens to win a piece by Bxh3. }
+12. Bd3 Nd4
+{ This complicates the game unnecessarily. Re8; was simple, and perfectly safe. }
+( 12... Re8 ) 13. Be3 Bg4
+{ This is a serious mistake. The position was most interesting, and though in appearance dangerous for Black, not so in reality. The right move would have been 13...Rg4, when we would have 14 Bxd4, Rxd4; 15 c3, Bxc3; 16 bxc3, Rg4; 17 Qe3 (best), Qxc3+; 18 Bc2, Qxe3+; 19 fxe3, Rxg2, and Black has the best of the game with four Pawns for a Knight, besides the fact that all the White Pawns are isolated. }
+( 13... Rg4 14. Bxd4 Rxd4 15. c3 Bxc3 16. bxc3 Rg4 17. Qe3 Qxc3+ 18. Bc2 Qxe3+
+19. fxe3 Rxg2 ) 14. Ng5 $1 Rxe3 { There was nothing better. } 15. Qxg4 $1 Ne2+
+16. Bxe2 $1 Rxe2 17. Ne4 $1 Rxe4 18. Qxe4 Qg5+ 19. f4 Qb5 20. c3 Bc5 21. Rhe1
+Qc6 22. Rd5
+{ Qxc6 would have given White a decided advantage, enough to win with proper play. Mieses, however, feared the difficulties of an ending where, while having the exchange, he would be a Pawn minus. He preferred to keep the Queens on the board and keep up the attack. At first sight, and even after careful thought, there seems to be no objection to his plan; but in truth such is not the case. From this point the game will gradually improve in Black's favour until, with the exchange ahead, White is lost. }
+( 22. Qxc6 ) 22... Qd7 23. f5 c6 24. Rd2 d5
+{ My plan for the moment is very simple. It will consist in bringing my Bishop around to B 3. Then I shall try to paralyse White's attack against my King by playing h6, and also prevent White from ever playing g5. Once my King is safe from attack I shall begin to advance my Queen's side Pawns, where there are four to three; and that advantage, coupled with the enormous attacking power of my Bishop at B 3, will at least assure me an even chance of success. }
+25. Qf3 Be7 26. Rde2 Bf6 27. Qh5 h6 28. g4 Kh7 $1
+{ To prevent h4, which I would answer with g6, winning the Queen. It can now be considered that my King is safe from attack. White will have to withdraw his Queen via R 3, and Black can use the time to begin his advance on the Queen's side. }
+29. Kb1 ( 29. h4 g6 ) 29... Rd8 30. Rd1 c5
+{ Notice that, on assuming the defensive, White has placed his Rooks correctly from the point of view of strategy. They are both on white squares free from the possible attack of the Black Bishop. }
+31. Qh3 Qa4
+{ This gains time by attacking the Rook and holding the White Q at R 3 for the moment, on account of the K Kt P. Besides, the Queen must be in the middle of the fray now that the attack has to be brought home. White has actually more value in material, and therefore Black must utilise everything at his command in order to succeed. }
+32. Red2 Qe4+ 33. Ka1 b5
+{ threatening b4; which would open the line of action of the Bishop and also secure a passed Pawn. }
+34. Qg2 Qa4
+{ indirectly defending the Q P, which White cannot take on account of Qxd1+. }
+35. Kb1 b4
+{ The attack increases in force as it is gradually brought home directly against the King. The position now is most interesting and extremely difficult. It is doubtful if there is any valid defence against Black's best play. The variations are numerous and difficult. }
+36. cxb4 Qxb4
+{ Black has now a passed Pawn, and his Bishop exerts great pressure. White cannot very well play now 37 Rxd5 because of Rxd5; 38 Rxd5, Bxb2; and White could not take the Bishop because Qe4+ would win the Rook, leaving Black a clear passed Pawn ahead. }
+37. a3 ( 37. Rxd5 Rxd5 38. Rxd5 Bxb2 39. Qxb2 Qe4+ ) 37... Qa4 $1 38. Rxd5 Rb8
+39. R1d2 c4 40. Qg3 Rb3 41. Qd6 c3
+{ Bxb2 would also win, which shows that White's game is altogether gone. In these cases, however, it is not the prettiest move that should be played, but the most effective one, the move that will make your opponent resign soonest. }
+( 41... Bxb2 ) 42. Rc2 cxb2 43. Rd3 Qe4 $1 44. Rd1 Rc3
+{ Of course White must play Qd2, and Black then plays Rxa3. } 0-1
+
+[Event "Berlin"]
+[Site "Berlin"]
+[Date "1913.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Teichmann, R."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 9 (Queen's Gambit Declined)"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Bg5 Be7 5. Nc3 Nbd7 6. e3 O-O 7. Rc1 b6 8. cxd5
+exd5 9. Bb5
+{ An invention of my own, I believe. I played it on the spur of the moment simply to change the normal course of the game. Generally the Bishop goes to Q 3, or to R 6, after Qa4. The text move is in the nature of an ordinary developing move, and as it violates no principle it cannot be bad. }
+( 9. Qa4 ) 9... Bb7 10. O-O a6 11. Ba4 Rc8 12. Qe2 c5 13. dxc5 Nxc5
+{ If bxc5; Rfd1, and White would play to win one of Black's centre Pawns. The drawback to the text move is that it leaves Black's Q P isolated, and consequently weak and subject to attack. }
+( 13... bxc5 14. Rfd1 ) 14. Rfd1 Nxa4
+{ The alternative would have been 14...b5; 15 Bc2, b4; 16 Na4, Nce4. } ( 14...
+b5 15. Bc2 b4 16. Na4 Nce4 ) 15. Nxa4 b5 16. Rxc8 Qxc8 17. Nc3 Qc4
+{ Black aims at the exchange of Queens in order to remain with two Bishops for the ending, but in this position such a course is a mistake, because the Bishop at Kt 2 is inactive and cannot come into the game by any means, unless Black gives up the isolated Queen's Pawn which the Bishop must defend. }
+18. Nd4
+{ Not, of course, Rd4, because of Qxe2; Nxe2, Rc8; and there would be no good way to prevent Rc2. }
+( 18. Rd4 Qxe2 19. Nxe2 Rc8 ) 18... Qxe2 19. Ncxe2 $1
+{ Notice the co-ordination of the Knights' moves. They are manoeuvred chain-like, so to speak, in order to maintain one of them, either at Q 4 or ready to go there. Now White threatens to take the open file, and therefore forces Black's next move. }
+19... Rc8
+{ The student should examine this position carefully. There seems to be no particular danger, yet, as White will demonstrate, Black may be said to be lost. If the game is not altogether lost, the defence is at least of the most difficult kind; indeed, I must confess that I can see no adequate defence against White's next move. }
+20. Nf5 $1 Kf8
+{ If 20...Bd8; 21 Nd6, Rc7; 22 Nxb7, Rxb7; 23 Bxf6, Bxf6; 24 Rxd5, Rc7; 25 Rd2, and White is a Pawn ahead. If 20...B moves anywhere else, then Bxf6, doubling the K B P and isolating all of Black's King's side Pawns. }
+( 20... Bd8 21. Nd6 Rc7 22. Nxb7 Rxb7 23. Bxf6 Bxf6 24. Rxd5 Rc7 25. Rd2 ) 21.
+Nxe7 Kxe7 22. Nd4 g6
+{ This is practically forced, as White threatened Nf5+. Notice that the Black Knight is pinned in such a way that no relief can be afforded except by giving up the K R P or abandoning the open file with the Rook, which would be disastrous, as White would immediately sieze it. }
+23. f3 $1 h6
+{ Black could do nothing else except mark time with his Rook along the open file, since as soon as he moved away White would take it. White, on the other hand, threatens to march up with his King to K 5 via K B 2, K Kt 3, K B 4, after having, of course, prepared the way. Hence, Black's best chance was to give up a Pawn, as in the text, in order to free his Knight. }
+24. Bxh6 Nd7 25. h4 Nc5 26. Bf4 Ne6
+{ Black exchanges Knights to remain with Bishops of opposite colours, which gives him the best chance to draw. }
+27. Nxe6 Kxe6
+{ 27...fxe6 would be worse, as White would then be able to post his Bishop at K 5. }
+( 27... fxe6 ) 28. Rd2 Rh8
+{ Black wants to force Bg3. g3 would be bad, on account of d4; which would get the Black Bishop into the game, even though White could answer e4. The text move is, however, weak, as will soon be seen. His best chance was to play b4; and follow it up with a5 and Ba6. White meanwhile could play g4 and h5, obtaining a passed Pawn, which, with proper play, should win. }
+( 28... b4 ) 29. Rc2 $1 ( 29. g3 d4 30. e4 ) 29... Rc8 30. Rxc8 Bxc8
+{ There are now Bishops of opposite colour, but nevertheless White has an easily-won game. }
+31. Kf2 d4
+{ Practically forced. Otherwise the White King would march up to Q 4 and then to B 5 and win Black's Queen's side Pawns. If Black attempted to stop this by putting his King at Q B 3 then the White King would enter through K 5 into Black's King's side and win just as easily. }
+32. exd4 Kd5 33. Ke3 Be6 34. Kd3 Kc6 35. a3 Bc4+ 36. Ke3 Be6 37. Bh6
+{ It is better not to hurry g4 because of f5; for although White could win in any case, it would take longer. Now the White King threatens to help by going in through K B 4 after posting the Bishop at Kt 7, where it not only protects the Q P, but indirectly also the Q Kt P. }
+( 37. g4 f5 ) 37... Kd5 38. Bg7
+{ The student ought to have realised by this time the enormous importance of playing well every kind of ending. In this game again, practically from the opening, White aimed at nothing but the isolation of Black's Q P. Once he obtained that, he tried for and obtained, fortunately, another advantage of position elsewhere which translated itself into the material advantage of a Pawn. Then by accurate playing in the ending he gradually forced home his advantage. This ending has the merit of having been played against one of the finest players in the world. }
+1-0
+
+[Event "St. Petersburg"]
+[Site "St. Petersburg"]
+[Date "1914.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Marshall, F. J."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 10 (Petroff Defence)"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Qe2 Qe7 6. d3 Nf6 7. Bg5
+{ Played by Morphy, and a very fine move. The point is that should Black exchange Queens he will be a move behind in development and consequently will get a cramped game if White plays accurately. }
+7... Be6
+{ Marshall thought at the time that this was the best move and consequently played it in preference to Qxe2+. }
+( 7... Qxe2+ ) 8. Nc3 h6 9. Bxf6 Qxf6 10. d4 Be7 11. Qb5+ Nd7 12. Bd3 $1
+{ It is now time to examine the result of the opening. On White's side we find the minor pieces well posted and the Queen out in a somewhat odd place, it is true, but safe from attack and actually attacking a Pawn. White is also ready to Castle. White's position is evidently free from danger and his pieces can easily manoeuvre. On Black's side the first thing we notice is that he has retained both his Bishops, unquestionably an advantage; but on the other hand we find his pieces bunched together too much, and the Queen in danger of being attacked without having any good square to go to. The Bishop at K 2 has no freedom and it blocks the Queen, which, in its turn, blocks the Bishop. Besides, Black cannot Castle on the King's side because Qxb7, Rab8; Qe4 threatening mate, wins a Pawn. Nor can he Castle on the Queen's side because Qa5 would put Black's game in imminent danger, since he cannot play a6 because of Bxa6; nor can he play Kb8 because of Nb5. Consequently we must conclude that the opening is all in White's favour. }
+12... g5 { To make room for his Queen, threatening also g4. } ( 12... O-O 13.
+Qxb7 Rab8 14. Qe4 ) ( 12... O-O-O 13. Qa5 a6 ( 13... Kb8 14. Nb5 ) 14. Bxa6 )
+13. h3 O-O
+{ giving up a Pawn in an attempt to free his game and take the initiative. It was difficult for him to find a move, as White threatened Ne4, and should Black go with the Queen to Kt 2, then P - Q 5, B - B 4; Kt x P ch, followed by B x B. }
+14. Qxb7 Rab8 15. Qe4 Qg7 16. b3 c5
+{ In order to break up White's centre and bring his Knight to B 4 and thus lay the foundation for a violent attack against White's King. The plan, however, fails, as it always must in such cases, because Black's development is backward, and consequently his pieces are not properly placed. }
+17. O-O cxd4 18. Nd5 $1
+{ A simple move, which destroys Black's plan utterly. Black will now have no concerted action of his pieces, and, as his Pawns are all weak, he will sooner or later lose them. }
+18... Bd8 19. Bc4 Nc5 20. Qxd4 Qxd4
+{ The fact that he has to exchange Queens when he is a Pawn behind shows that Black's game is lost. }
+21. Nxd4 Bxd5 22. Bxd5 Bf6 23. Rad1 Bxd4
+{ The Knight was too threatening. But now the ending brought about is one in which the Bishop is stronger than the Knight; which makes Black's plight a desperate one. The game has no further interest, and it is only because of its value as a study of this variation of the Petroff that I have given it. Black was able to fight it out until the sixtieth move on account of some poor play on White's part. The rest of the moves are given merely as a matter of form. }
+24. Rxd4 Kg7 25. Bc4 Rb6 26. Re1 Kf6 27. f4 Ne6 28. fxg5+ hxg5 29. Rf1+ Ke7 30.
+Rg4 Rg8 31. Rf5 Rc6 32. h4 Rgc8 33. hxg5 Rc5 34. Bxe6 fxe6 35. Rxc5 Rxc5 36. g6
+Kf8 37. Rc4 Ra5 38. a4 Kg7 39. Rc6 Rd5 40. Rc7+ Kxg6 41. Rxa7 Rd1+ 42. Kh2 d5
+43. a5 Rc1 44. Rc7 Ra1 45. b4 Ra4 46. c3 d4 47. Rc6 dxc3 48. Rxc3 Rxb4 49. Ra3
+Rb7 50. a6 Ra7 51. Ra5 Kf6 52. g4 Ke7 53. Kg3 Kd6 54. Kf4 Kc7 55. Ke5 Kd7 56.
+g5 Ke7 57. g6 Kf8 58. Kxe6 Ke8 59. g7 Rxg7 60. a7 Rg6+ 61. Kf5 1-0
+
+[Event "St. Petersburg"]
+[Site "St. Petersburg"]
+[Date "1914.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Janowski, D."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 11 (Ruy Lopez)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nc3
+{ I played this move after having discussed it with Alechin on several occasions. Alechin considered it, at the time, superior to d4, which is generally played. He played it himself later on in the Tournament, in one of his games against Dr. E. Lasker, and obtained the superior game, which he only lost through a blunder. }
+( 5. d4 ) 5... Bc5
+{ f6 is probably the best move in this position. I do not like the text move. }
+( 5... f6 ) 6. d3 Bg4 7. Be3 Bxe3
+{ This opens the K B file for White, and also reinforces his centre, but Black naturally did not want to make a second move with this Bishop. }
+8. fxe3 Qe7 9. O-O O-O-O { Bold play, typical of Janowski. } 10. Qe1 Nh6
+{ The problem for White now is to advance his Q Kt P to Kt 5 as fast as he can. If he plays b4 at once, Black simply takes it. If he plays first a3 and then b4, he will still have to protect his Q Kt P before he can go on and play a4 and b5. As a matter of fact White played a rather unusual move, but one which, under the circumstances, was the best, since after it he could at once play b4 and then a4 and b5. }
+11. Rb1 $1 ( 11. b4 ) ( 11. a3 ) 11... f6 12. b4 Nf7 13. a4 Bxf3
+{ He simplifies, hoping to lighten White's attack, which will have to be conducted practically with only the heavy pieces on the board. He may have also done it in order to play Ng5 and Ne6. }
+14. Rxf3
+{ Taking with the Pawn would have opened a possibility for a counter attack. }
+14... b6
+{ He is forced to this in order to avoid the breaking up of his Queen's side Pawns. The only alternative would have been b5; which on the face of it looks bad. }
+( 14... b5 ) 15. b5 cxb5 16. axb5 a5 17. Nd5 Qc5 18. c4
+{ The White Knight is now a tower of strength. Behind it White will be able to prepare an attack, which will begin with d4, to drive away the Black Queen and thus leave himself free to play c5. There is only one thing to take care of and that is to prevent Black from sacrificing the Rook for the Knight and a Pawn. }
+18... Ng5 19. Rf2 ( 19. Rf1 Ne6 20. Qc3 Rxd5 21. exd5 Qxe3+ ) 19... Ne6 20. Qc3
+Rd7
+{ Had White on his 19th move played Rf1 instead of Rf2, Black could have played now instead of the text move, Rxd5; exd5, Qxe3+; followed by Nc5 with a winning game. }
+21. Rd1 Kb7
+{ It would have been better for Black to play Kd8. The text move loses very rapidly. }
+( 21... Kd8 ) 22. d4 Qd6 23. Rc2 exd4 24. exd4 Nf4 25. c5 Nxd5 26. exd5 Qxd5
+27. c6+ Kb8 28. cxd7 Qxd7 29. d5 Re8 30. d6 cxd6 31. Qc6 1-0
+
+[Event "New York"]
+[Site "New York"]
+[Date "1918.??.??"]
+[Round "?"]
+[White "Capablanca, J. R."]
+[Black "Chajes, O."]
+[Result "1-0"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 12 (French Defence)"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. Bd3
+{ Not the most favoured move, but a perfectly natural developing one, and consequently it cannot be bad. }
+4... dxe4 { c5 is generally played in this case instead of the text move. } (
+4... c5 ) 5. Nxe4 Nbd7 6. Nxf6+ Nxf6 7. Nf3 Be7 8. Qe2
+{ This is played to prevent b6, followed by Bb7, which is the general form of development for Black in this variation. If Black now plays 8...b6; 9. Bb5+, Bd7; 10. Ne5 and White obtains a considerable advantage in position. }
+8... O-O ( 8... b6 9. Bb5+ Bd7 10. Ne5 ) 9. Bg5 h6
+{ Of course Black could not play b6 because of Bxf6, followed by Qe4. } ( 9...
+b6 10. Bxf6 ) 10. Bxf6 Bxf6 11. Qe4 g6
+{ This weakens Black's King's side. Re8 was the right move. } ( 11... Re8 ) 12.
+h4 e5
+{ This is merely giving up a Pawn in order to come out quickly with his Q B. But as he does not obtain any compensation for his Pawn, the move is bad. He should have played Qd5 and tried to fight the game out that way. It might have continued thus: 13. Qf4, Bg7; 14. Qxc7, Bxd4; 15. Nxd4, Qxd4; 16. O-O-O with considerable advantage of position for White. The text move might be considered a mild form of suicide. }
+( 12... Qd5 13. Qf4 Bg7 14. Qxc7 Bxd4 15. Nxd4 Qxd4 16. O-O-O ) 13. dxe5 Bf5
+14. Qf4 Bxd3 15. O-O-O Bg7 16. Rxd3 Qe7 17. Qc4
+{ In order to keep the Black Queen from coming into the game. } 17... Rad8 18.
+Rhd1 { A better plan would have been to play Re1, threatening e6. } ( 18. Re1 )
+18... Rxd3 19. Rxd3 Re8 20. c3 c6
+{ Of course if Bxe5; Nxe5, Qxe5; Re3. Black with a Pawn minus fights very hard. }
+( 20... Bxe5 21. Nxe5 Qxe5 22. Re3 ) 21. Re3
+{ The Pawn had now to be defended after Black's last move, because after Bxe5; Nxe5, Qxe5; Re3, Black could now play Qb8 defending the Rook. }
+21... c5 22. Kc2 b6 23. a4
+{ White's plan now is to fix the Queen's side in order to be able to manoeuvre freely on the other side, where he has the advantage of material. }
+23... Qd7 24. Rd3 Qc8 25. Qe4 Qe6 26. Rd5 Kf8 27. c4 Kg8
+{ Black sees that he now stands in his best defensive position, and therefore waits for White to show how he intends to break through. He notices, of course, that the White Knight is in the way of the K B P, which cannot advance to K B 4 to defend, or support rather, the Pawn at K 5. }
+28. b3 Kf8 29. Kd3 Kg8 30. Rd6 Qc8 31. Rd5 Qe6 32. g4 Kf8 33. Qf4 Kg8 34. Qe4
+Kf8
+{ Black persists in waiting for developments. He sees that if h5, gxh5; gxh5, the Queen goes to R 6, and White will have to face serious difficulties. In this situation White decides that the only course is to bring his King to K Kt 3, so as to defend the squares K R 3 and K Kt 4, where the Black Queen might otherwise become a source of annoyance. }
+35. Ke2 ( 35. h5 gxh5 36. gxh5 ) 35... Kg8 36. Kf1 Kf8 37. Kg2 Kg8 38. Kg3 Kf8
+{ Now that he has completed his march with the King, White is ready to advance. }
+39. h5 gxh5 { 39...g5 would be answered by Qf5, with a winning game. } ( 39...
+g5 40. Qf5 ) 40. gxh5 Qe7
+{ Against Kg8; White would play Qg4, practically forcing the exchange of Queens, after which White would have little trouble in winning the ending, since Black's Bishop could not do much damage in the resulting position. }
+( 40... Kg8 41. Qg4 ) 41. Qf5 Kg8
+{ Black overlooks the force of 42 Rd7. His best defence was Rd8; against which White could either advance the King or play Nh4, threatening Ng6+. }
+( 41... Rd8 42. Nh4 ) 42. Rd7 Bxe5+
+{ This loses a piece, but Black's position was altogether hopeless. } 43. Kg4
+Qf6 44. Nxe5 Qg7+ 45. Kf4
+{ The interest of this game centres mainly on the opening and on the march of the White King during the final stage of the game. It is an instance of the King becoming a fighting piece, even while the Queens are still on the board. }
+1-0
+
+[Event "New York"]
+[Site "New York"]
+[Date "1918.??.??"]
+[Round "?"]
+[White "Morrison, J. S."]
+[Black "Capablanca, J. R."]
+[Result "0-1"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 13 (Ruy Lopez)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. Nc3 Bd7 5. d4 exd4 6. Nxd4 g6
+{ In this form of defence of the Ruy Lopez the development of the K B via Kt 2 is, I think, of great importance. The Bishop at Kt 2 exerts great pressure along the long diagonal. At the same time the position of the Bishop and Pawns in front of the King, once it is Castled, is one of great defensive strength. Therefore, in this form of development, the Bishop, we might say, exerts its maximum strength (Compare this note with the one in the Capablanca-Burn game at San Sebastian, page 197.) }
+7. Nf3 Bg7 8. Bg5 Nf6
+{ Of course not Nge7; because of Nd5. The alternative would have been f6; to be followed by Nge7; but in this position it is preferable to have the Kt at K B 3. }
+( 8... Nge7 9. Nd5 ) ( 8... f6 ) 9. Qd2 h6 10. Bh4
+{ An error of judgment. White wants to keep the Knight pinned, but it was more important to prevent Black from Castling immediately. Bf4 would have done this. }
+( 10. Bf4 ) 10... O-O 11. O-O-O
+{ Bold play, but again faulty judgment, unless he intended to play to win or lose, throwing safety to the winds. The Black Bishop at Kt 2 becomes a very powerful attacking piece. The strategical disposition of the Black pieces is now far superior to White's, therefore it will be Black who will take the offensive. }
+11... Re8 12. Rhe1
+{ White wanted to keep his Q R on the open file, and consequently brings over his other Rook to the centre to defend his K P, which Black threatened to win by g5, followed by Nxe4. }
+12... g5 $1
+{ Now that the K R is in the centre, Black can safely advance, since, in order to attack on the King's side, White would have to shift his Rooks, which he cannot do so long as Black keeps up the pressure in the centre. }
+13. Bg3 Nh5
+{ Uncovering the Bishop, which now acts along the long diagonal, and at the same time preventing e5, which would be answered by Nxg3; hxg3, Nxe5; etc., winning a Pawn. }
+14. Nd5 ( 14. e5 Nxg3 15. hxg3 Nxe5 ) 14... a6
+{ Black drives the Bishop away so as to unpin his pieces and be able to manoeuvre freely. }
+15. Bd3 Be6
+{ Preparing the onslaught. Black's pieces begin to bear against the King's position. }
+16. c3
+{ With the last move White not only blocks the action of Black's K B, but he also aims at placing his Bishop at Q Kt 1 and his Queen at Q B 2, and then advancing his K P, to check at K R 7. }
+16... f5 $1
+{ Initiating an attack to which there is no reply, and which has for its ultimate object either the winning of the White Q B or cutting it off from the game. (Compare this game with the Winter-Capablanca game at Hastings.) }
+17. h4 f4
+{ The Bishop is now out of action. White naturally counter attacks violently against the seemingly exposed position of the Black King, and, with very good judgment, even offers the Bishop. }
+18. hxg5 $1 hxg5 $1
+{ Taking the Bishop would be dangerous, if not actually bad, while the text move accomplishes Black's object, which is to put the Bishop out of action. }
+19. Rh1 Bf7 20. Kb1
+{ This move unquestionably loses time. Since he would have to retire his Bishop to R 2 sooner or later, he might have done it immediately. It is doubtful, however, if at this stage of the game it would be possible for White to save the game. }
+20... Ne5 21. Nxe5 Rxe5
+{ It was difficult to decide which way to retake. I took with the Rook in order to have it prepared for a possible attack against the King. }
+22. Bh2 Nf6
+{ Now that the White Bishop has been driven back, Black wants to get rid of White's strongly posted Knight at Q 5, which blocks the attack of the Bishop at B 2. It may be said that the Knight at Q 5 is the key to White's defence. }
+23. g3
+{ White strives not only to have play for his Bishop, but also he wants to break up Black's Pawns in order to counter-attack. The alternative would have been 23 Nxf6+, Qxf6; and Black would be threatening Ra5, and also Qe6. The student should notice that Black's drawback in all this is the fact that he is playing minus the services of his Q R. It is this fact that makes it possible for White to hold out longer. }
+( 23. Nxf6+ Qxf6 ) 23... Nxe4 24. Bxe4 Rxe4 25. gxf4 c6 26. Ne3
+{ Nb4 was the alternative, but in any event White could not resist the attack. I leave it to the reader to work this out for himself, as the variations are so numerous that they would take up too much space. }
+( 26. Nb4 ) 26... Qa5 27. c4 Qxd2 28. Rxd2 gxf4 29. Ng4 Bg6
+{ This forces the King to the corner, where he will be in a mating net. } 30.
+Ka1 Rae8
+{ Now at last the Q R enters into the game and soon the battle is over. } 31.
+a3 { If Rxd6, Re1+; Rd1, R8e2. } ( 31. Rxd6 Re1+ 32. Rd1 R8e2 ) 31... Re1+ 32.
+Rxe1 Rxe1+ 33. Ka2 Bf7 34. Kb3 d5 { the quickest way to finish the game. } 35.
+Bxf4 dxc4+ 36. Kb4 c3 37. bxc3 Re4+ 38. c4 Rxc4+ 39. Ka5 Rxf4 40. Rd8+ Kh7 41.
+Rd7 Be6 { A very lively game. } 0-1
+
+[Event "New York"]
+[Site "New York"]
+[Date "1918.??.??"]
+[Round "?"]
+[White "Marshall, F. J."]
+[Black "Capablanca, J. R."]
+[Result "0-1"]
+[Annotator "Capablanca, J. R."]
+[Source "J. R. Capablanca, Chess Fundamentals (1921), Part II, Illustrative Games, Game 14 (Queen's Gambit Declined)"]
+
+1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Nc3 Nbd7 5. Bg5 Be7 6. e3 O-O 7. Rc1 c6
+{ This is one of the oldest systems of defence against the Queen's Gambit. I had played it before in this Tournament against Kostic, and no doubt Marshall expected it. At times I change my defences, or rather systems of defence; on the other hand, during a Tournament, if one of them has given me good results, I generally play it all the time. }
+8. Qc2 dxc4 9. Bxc4 Nd5 10. Bxe7 Qxe7 11. O-O Nxc3 12. Qxc3 b6
+{ This is the key to this system of defence. Having simplified the game considerably by a series of exchanges, Black will now develop his Q B along the long diagonal without having created any apparent weakness. The proper development of the Q B is Black's greatest problem in the Queen's Gambit. }
+13. e4 Bb7 14. Rfe1 Rfd8
+{ The developing stage can now be said to be complete on both sides. The opening is over and the middle-game begins. White, as is generally the case, has obtained the centre. Black, on the other hand, is entrenched in his first three ranks, and if given time will post his Q R at Q B 1 and his Knight at K B 3, and finally play c5, in order to break up White's centre and give full action to the Black Bishop posted at Q Kt 2. In this game White attempts to anticipate that plan by initiating an advance on the centre, which, when carefully analysed, is truly an attack against Black's K P. }
+15. d5 Nc5 $1
+{ Against Kostic in a previous game I had played Nf8. It was carelessness on my part, but Marshall believed differently, otherwise he would not have played this variation, since, had he analysed this move, he would, I think, have realised that Black would obtain an excellent game. Black now threatens not only cxd5; but also Nxe4; followed by cxd5. The position is very interesting and full of possibilities. }
+( 15... Nf8 ) 16. dxe6 Nxe6 17. Bxe6 Qxe6
+{ played under the impression that White had to lose time in defending his Q R P, when I could play c5, obtaining a very superior game. But, as will be seen, my opponent had quite a little surprise for me. }
+18. Nd4 $1 Qe5 $1
+{ Of course, if 18...Qxa2; 19 Ra1 would win the Queen. The text move is probably the only satisfactory move in the position. The obvious move would have been Qd7 to defend the Q B P, and then would have come 19 Nf5, f6; 20 Qg3 (threatening Rcd1), Kh8; 21 Rcd1, Qf7; 22 h4, with a tremendous advantage in position. The text move, on the other hand, assures Black an even game at the very least, as will soon be seen. }
+( 18... Qxa2 19. Ra1 ) ( 18... Qd7 19. Nf5 f6 20. Qg3 Kh8 21. Rcd1 Qf7 22. h4 )
+19. Nxc6 Qxc3 20. Rxc3 Rd2 21. Rb1
+{ A very serious error of judgment. White is under the impression that he has the better game, because he is a Pawn ahead, but that is not so. The powerful position of the Black Rook at Q 7 fully compensates Black for the Pawn minus. Besides, the Bishop is better with Rooks than the Knight (see pages 48-56, where the relative values of the Knight and Bishop are compared), and, as already stated, with Pawns on both sides of the board the Bishop is superior because of its long range. Incidentally, this ending will demonstrate the great power of the Bishop. White's best chance was to take a draw at once, thus. 21 Ne7+ Kf8; 22 Rc7 Re8 (not Bxe4; because f3 would give White the best of it); 23 Rxb7 (best; not Ng6+, because of fxg6; followed by Rxe4), Rxe7; 24 Rb8+, Re8; 25 Rxe8+, Kxe8, and with proper play White will draw. It is curious that, although a Pawn ahead, White is the one who is always in danger. It is only now, after seeing this analysis, that the value of Black's 18th move Qe5 can be fully appreciated. }
+( 21. Ne7+ Kf8 22. Rc7 Re8 ( 22... Bxe4 23. f3 ) 23. Rxb7 ( 23. Ng6+ fxg6 )
+23... Rxe7 24. Rb8+ Re8 25. Rxe8+ Kxe8 ) 21... Re8
+{ With this powerful move Black begins, against White's centre, an assault which will soon be shifted against the King itself. White is afraid to play 22 f3 because of f5. }
+22. e5 ( 22. f3 f5 ) 22... g5
+{ To prevent f4. The White Knight is practically pinned, because he does not dare move on account of Rxe5. }
+23. h4
+{ This is a sequel to the previous move. White expects to disrupt Black's Pawns, and thus make them weak. }
+23... gxh4
+{ Though doubled and isolated this Pawn exercises enormous pressure. Black now threatens Re6; to be followed by Rg6 and h3 and h2 at the proper time. }
+24. Re1
+{ White cannot stand the slow death any longer. He sees danger everywhere, and wants to avert it by giving up his Queen's side Pawns, expecting to regain his fortunes later on by taking the initiative on the King's side. }
+24... Re6 $1
+{ Much better than taking Pawns. This forces White to defend the Knight with the Rook at K 1, because of the threat Rg6. }
+25. Rec1 Kg7
+{ Preparatory to Rg6. The game is going to be decided on the King's side, and it is the isolated double Pawn that will supply the finishing touch. }
+26. b4 b5 { To prevent b5, defending the Knight and liberating the Rooks. } 27.
+a3 Rg6 28. Kf1 Ra2
+{ Notice the remarkable position of the pieces. White cannot move anything without incurring some loss. His best chance would have been to play 29 e6, but that would only have prolonged the game, which is lost in any case. }
+29. Kg1 ( 29. e6 ) 29... h3 30. g3 a6
+{ Again forcing White to move and to lose something thereby, as all his pieces are tied up. }
+31. e6 Rxe6
+{ Not even now can White move the Knight because of h2+; Kxh2, Rh6+; Kg1, Rh1#. }
+32. g4 Rh6 33. f3
+{ If 33 g5, h2+; 34 Kh1, Rxc6; 35 Rxc6, R x P, winning easily. } ( 33. g5 h2+
+34. Kh1 Rxc6 35. Rxc6 ) 33... Rd6 34. Ne7 Rdd2 35. Nf5+ Kf6 36. Nh4 Kg5 37. Nf5
+Rg2+ 38. Kf1 h2 39. f4+ Kxf4 { An ending worth very careful study. } 0-1

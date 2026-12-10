@@ -285,7 +285,7 @@ struct Kinds {
     FakeKind exercises{"Exercises", "exercises", 3, ReviewKind::Mistakes};
     FakeKind lines{"Lines", "lines", 0, ReviewKind::Repertoire};
     FakeKind drills{"Drills", "drills", 1, ReviewKind::Puzzles};
-    FakeKind sight{"Sight", "sight", 6, std::nullopt};
+    FakeKind sight{"Sight", "sight", static_cast<int>(TrainingPart::Vision), std::nullopt};
     std::vector<std::string> order;
 
     Kinds() {

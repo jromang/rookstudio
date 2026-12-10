@@ -144,6 +144,10 @@ inline constexpr const char* Vision             = "board-vision";
 inline constexpr const char* Hints              = "hints-one-step-at-a-time";
 // Guessing a live game's next move (#210): its section comes with the guide commit too, then in allTopics().
 inline constexpr const char* LiveGuess          = "guessing-a-live-games-next-move";
+// The courses (#130): annotated games asking "What would you play?", the endgame lessons; the author's questions
+// written in the notation. Their sections come with the guide commit too, then in allTopics().
+inline constexpr const char* Courses            = "courses";
+inline constexpr const char* CourseQuestions    = "a-question-of-yours-in-the-notation";
 inline constexpr const char* YourNames          = "your-names";
 inline constexpr const char* PlayPage           = "the-play-page";
 inline constexpr const char* PlayEngine         = "against-an-engine";

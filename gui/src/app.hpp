@@ -166,6 +166,7 @@ struct EboardState;  // eboard_state.hpp
 class AssistantService;
 struct NotationItem;
 class BoardSession;
+class CoursesPage;
 class EndgamesPage;
 class EngineOracle;
 class EngineWorkers;
@@ -757,6 +758,8 @@ class App {
     // view made in the background, the game chosen.
     void drawGameList();
     void openListedGame(std::size_t row);
+    // A game of the list studied as a course on the Board (#130): its right click.
+    void studyListedGameAsCourse(const std::shared_ptr<const study::Snapshot>& snapshot, uint64_t id);
     // The list a game on the board was opened from (mockup M2, board 4): the previous and next games of it
     // (Ctrl+Left, Ctrl+Right), opened at the same move when they pass through the position shown; Ctrl+S puts the
     // game back in its database, under its number.
@@ -1695,6 +1698,10 @@ class App {
     // visit's card (#94) and the Play page's games directly.
     std::unique_ptr<MistakesPage> mistakes_;
     std::unique_ptr<GuessPage> guessing_;
+    // The courses (#130, courses_page.hpp): annotated games asking "What would you play?" on the Board, the endgame
+    // lessons, the Training page's part "Courses"; the Endgames part, the Board's palette and a database's games reach
+    // them directly.
+    std::unique_ptr<CoursesPage> courses_;
 
     // The training sessions on the Board page (board_session.hpp, #107): one at a time holds the Board, whatever its
     // kind, and App's hooks in fastchess-gui's Board page (view_board.cpp) and the guide's section of the page ask it.
@@ -3937,6 +3944,25 @@ class App {
     void boardStartHere(int ply);
     void boardInsertVariation(int variation);
     void annotatorMenuItems(int line, int ply);  // the notation's menu: insert the variation, the game starts here
+    // The author's questions (#130, mockup M27, Course, point 8; view_board_course.cpp): a question on a move of the
+    // game, written in its comment as [%rs question …] (study's course.hpp), marked by a blue "?" before the move;
+    // asked from the notation's right click and Ctrl+K, edited in a box under the notation (its points, a hint, a
+    // solution text, a clock): Enter keeps it, Esc leaves it as it was, Del takes it away, Ctrl+Z undoes it.
+    struct QuestionEdit {
+        int ply = 0;  // the game's move asked (from 1: the position after it is the game's position `ply`)
+        std::array<char, 8> points{};
+        std::array<char, 512> hint{};
+        std::array<char, 1024> solution{};
+        std::array<char, 8> seconds{};
+        bool existed = false;  // the move had a question: Del takes it away
+        bool focus   = false;  // the hint's field given the keys at the next frame
+    };
+    std::optional<QuestionEdit> question_edit_;
+    void questionMenuItem(int ply);  // the notation's menu: "Ask a question here…", "Edit the question…"
+    void openQuestionEditor(int ply);
+    [[nodiscard]] float questionEditorHeight() const;  // 0 while it is closed
+    void drawQuestionEditor();
+    void keepQuestion(bool remove);
     // A variation's head in the notation: on a line of its own, its fold mark, and folded its first move and what it
     // hides ("18.Kg1? … (13 moves, 2 variations inside)"). True when it is folded: nothing more of it is shown.
     bool variationHead(std::vector<NotationItem>& items, int variation, const chess::Board& at, int depth, float indent,

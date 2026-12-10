@@ -7,7 +7,7 @@ namespace fcg {
 
 const std::vector<ReviewKind>& reviewKinds() {
     static const std::vector<ReviewKind> kinds = {ReviewKind::Mistakes, ReviewKind::Repertoire, ReviewKind::Puzzles,
-                                                  ReviewKind::Endgames};
+                                                  ReviewKind::Endgames, ReviewKind::Courses};
     return kinds;
 }
 

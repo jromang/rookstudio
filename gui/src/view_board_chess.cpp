@@ -331,6 +331,7 @@ void App::boardEditKeys() {
     auto& b        = board_;
     const auto& io = ImGui::GetIO();
     if (io.WantTextInput) return;  // a field has the keys: the move typed, a comment
+    if (question_edit_) return;    // the author's question being written has Enter, Esc and Del (#130)
     // A game against an engine (#83): its keys while it lasts (Ctrl+Z takes back, Alt+H a hint, the moves typed);
     // Enter reviews it once it is over.
     if (engineGameKeys()) return;

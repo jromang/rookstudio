@@ -1,0 +1,1356 @@
+[Event "Match Morphy - Anderssen"]
+[Site "Paris"]
+[Date "1858.12.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Anderssen"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Anderssen, Game 3"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d4 Nxd4 5. Nxd4 exd4 6. e5 c6
+{ A weak move, and the cause of all Black's subsequent embarrassment. } 7. O-O
+{ As the position here is somewhat unusual in the Ruy Lopez Opening, we append a diagram representing the forces after White's seventh move:— }
+7... cxb5 8. Bg5 { Much stronger play than taking the Knight at once. } 8...
+Be7
+{ The correct rejoinder. If h6, White can play either Re1 or exf6, and win easily in each case. }
+9. exf6 Bxf6
+{ gxf6 would have been equally disastrous, for the reply of White would have been Qxd4, with a won game. }
+( 9... gxf6 ) 10. Re1+ Kf8 11. Bxf6 Qxf6 12. c3 d5 13. cxd4 Be6 14. Nc3 a6 15.
+Re5 Rd8 16. Qb3 Qe7 17. Rae1 { Ably and vigorously followed up. } 17... g5
+{ Apprehensive of the advance of the K. B's P. } 18. Qd1 Qf6 19. R1e3 Rg8
+{ Losing the game off hand, but it was previously beyond recovery. } 20. Rxe6
+fxe6 21. Rf3 { And wins. } 1-0
+
+[Event "Match Morphy - Anderssen"]
+[Site "Paris"]
+[Date "1858.12.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Anderssen"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Anderssen, Game 5"]
+
+1. e4 d5 { We do not approve of this mode of playing the close opening. } 2.
+exd5
+{ It would have been bad play to have advanced e5, as Black would have replied with e6, and followed that move with c5. The position then is similar to one that arises in the French opening where the first player has an inferior game. }
+( 2. e5 ) 2... Nf6 3. d4
+{ This is much better than Bb5+ It is a novelty, and its adoption in this match, along with its intrinsic force, is an evidence that in this part of the game, as in all others, Mr. Morphy has eminent judgment of position. }
+( 3. Bb5+ ) 3... Nxd5 4. c4 Nf6 5. Nc3 Bf5 6. Nf3 e6 7. Be3 Bb4 8. Qb3
+{ Had White played 8. Qa4+, Black would have obtained an even game as follows: }
+( 8. Qa4+ Nc6 9. Ne5 O-O 10. Nxc6 Bxc3+ 11. bxc3 bxc6
+{ and whether (says Mr. Morphy) White take the Pawn or not, in either case his opponent has an equal game. }
+) 8... Bxc3+ 9. bxc3 Be4 10. Nd2 Bc6 11. Bd3 Nbd7 12. Qc2
+{ Necessary, as otherwise Black might have played Nc5, with the view of exchanging the Knight (which was comparatively useless) for the adverse Bishop, which occupied a commanding position. }
+12... h6 13. O-O O-O 14. Rae1 b6 15. h3 Qc8
+{ The purport of this move is not very evident, but Mr. Anderssen's game was cramped, and he probably had it in view to bring the Queen to her Knight's 2nd, and commence an attack on his adversary's K. Kt's P. The Queen could not have been played to King's 2nd, for White would have replied with Bf4, threatening d5, &c. }
+16. Kh2 Kh8 17. Rg1 Rg8 18. g4 g5 19. f4 Qf8 20. Rg3 Rd8 21. Nf3 Bxf3 22. Rxf3
+Qd6 23. Kg2
+{ A complicated and very interesting position, in which both masters display great skill and wonderful fertility of resource; we give a diagram, shewing the position of the forces:— }
+23... Nh5
+{ A very brilliant conception, and one that would probably have resulted successfully against a less formidable opponent than Mr. M. White threatened to take P. with P. and then play Rh1, and it is not easy to discover the mode of parrying the attack. }
+24. fxg5 hxg5 25. gxh5 g4 26. hxg4 Rxg4+ 27. Kf1 f5 28. Qf2
+{ White has a difficult game, though he remains with a piece a-head, and extreme accuracy and care were required to avert the threatened dangers. }
+28... Ne5
+{ From its nature Black's game is lost, but this is his best mode of maintaining the remnant of his attack. }
+29. dxe5
+{ He might also have played Bf4, and in that case the desired end would perhaps have been still more quickly attained, because Black would have been compelled to capture the Bishop with his Rook, to which the answer from White would have been Rxe5, winning easily. }
+( 29. Bf4 ) 29... Qxd3+ 30. Qe2 Qe4 31. Bf2 Qc6 32. Rd1 Rxd1+ 33. Qxd1 Qxc4+
+34. Qd3 Qxa2 35. Rg3 Qc4 36. Qxc4 Rxc4
+{ Considering the confined position of Black's King, his two Pawns are no equivalent for the piece, and insufficient to secure the draw. }
+37. Rg6 Rc6 38. c4 a5 39. Ke2 Rxc4 40. Rxe6 Rc2+ 41. Kf3 a4 42. Rg6 Rc4 43. Rg1
+a3 44. e6 a2 45. Ra1 Re4 46. Rxa2 Rxe6 47. Kf4 Rd6 48. Kxf5 Rd5+ 49. Kg4 b5 50.
+Ra8+ Kh7 51. Ra7 Rd7 52. Bg3 Rg7+ 53. Kh4 { And wins. } 1-0
+
+[Event "Match Morphy - Anderssen"]
+[Site "Paris"]
+[Date "1858.12.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Anderssen"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Anderssen, Game 7"]
+
+1. e4 d5
+{ We consider this mode of evading an open game to be decidedly inferior to either e6 or c5 (the French and Sicilian Openings), though some short time ago it was in high repute, and was even adopted by Mr. Staunton, in some of his games, on the occasion of the Birmingham Meeting. }
+2. exd5 Qxd5 3. Nc3 Qa5
+{ Qd8 is frequently played, but the move in the text is preferable. } 4. d4 e5
+5. dxe5 Qxe5+ 6. Be2 Bb4 7. Nf3
+{ Sacrificing a Pawn in order to obtain a more speedy developement of his forces. }
+7... Bxc3+ 8. bxc3 Qxc3+ 9. Bd2 Qc5 10. Rb1 Nc6 11. O-O Nf6 12. Bf4 O-O
+{ Attempting to defend the Q. B's P. would have only led him into difficulties. }
+13. Bxc7 Nd4 14. Qxd4 Qxc7 15. Bd3 Bg4 16. Ng5 Rfd8 17. Qb4 Bc8
+{ There appears to be no other mode of saving the Pawn, for if Black had played b6, White would have taken R's P. with Kt., and won a Pawn. }
+18. Rfe1 a5 19. Qe7 Qxe7 20. Rxe7 Nd5
+{ This is an instructive position, and consequently we represent it on a diagram:— }
+21. Bxh7+ Kh8 22. Rxf7 Nc3 23. Re1 Nxa2 24. Rf4 Ra6 25. Bd3 { And wins. } 1-0
+
+[Event "Match Morphy - Anderssen"]
+[Site "Paris"]
+[Date "1858.12.??"]
+[Round "?"]
+[White "Anderssen"]
+[Black "Morphy, Paul"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Anderssen, Game 8"]
+
+1. a3 e5 2. c4 Nf6 3. Nc3 d5 4. cxd5 Nxd5 5. e3 Be6 6. Nf3 Bd6 7. Be2 O-O 8. d4
+Nxc3 9. bxc3 e4 10. Nd2 f5 11. f4
+{ Taking means to stop the further advance of the King's Bishop's Pawn, from which White evidently apprehended danger; the range of the adverse King's Bishop is moreover restricted by this move. }
+11... Qh4+ 12. g3 Qh3 13. Bf1 Qh6 14. c4 c6 15. c5 Bc7 16. Bc4 Nd7 17. O-O b5
+18. cxb6 axb6 19. Qb3 Rfe8 20. Bb2 b5 21. Bxe6+ Qxe6 22. Qc2 Qd5 23. Rfc1 Ra6
+24. a4 Rea8 25. axb5 Qxb5 26. Qc4+ Qxc4 27. Nxc4 Rxa1 28. Bxa1 Nf6 29. Bc3 Ra2
+30. Bd2 Nd5 31. Kf1 Bd8 32. Ke1 Be7 33. Rb1 h6 34. Ne5 c5 35. dxc5 Bxc5 36. Rb5
+Nxe3
+{ Very prettily played. We give a diagram of the position previously to this move being made:— }
+37. Rxc5 Ng2+ 38. Ke2 { If Kd1, Black would equally have pushed on his K's P }
+38... e3 39. Nf3 g6 40. Rd5 Kf7 41. Rd6 Kg7 42. h4 exd2 43. Rxd2 Ra4
+{ This mode of securing the draw is highly ingenious, and leads to a result which his opponent cannot obviate, play as he may; we again furnish a diagram for the benefit of the student:— }
+44. Kf2 Nxf4 45. gxf4 Rxf4 46. Rd4 Rxd4 47. Nxd4 Kf6 48. Ke3 g5 49. h5 Ke5 50.
+Nf3+ Kf6 { And the game was declared drawn. } 1/2-1/2
+
+[Event "Match Morphy - Anderssen"]
+[Site "Paris"]
+[Date "1858.12.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Anderssen"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Anderssen, Game 9"]
+
+1. e4 c5 2. d4 cxd4 3. Nf3 Nc6 4. Nxd4 e6 5. Nb5 d6
+{ This is better than a6, but even now the K's B. is shut in, and the Q's P. rendered weak. }
+( 5... a6 ) 6. Bf4
+{ Correctly played, compelling the advance of the K's P., thereby leaving the Q's P. behind, weak and unsupported. }
+6... e5 7. Be3 f5
+{ a6 would have been sounder play, but even then the game would have been in favour of the first player. }
+( 7... a6 ) 8. N1c3 { A fine conception. } 8... f4
+{ Had Black now played a6, White's reply would still have been Nd5, with a winning game. The following is the position of the forces after White's 9th move of Nd5:— }
+9. Nd5 fxe3 10. Nbc7+ Kf7 11. Qf3+ Nf6 12. Bc4
+{ The attack is now irresistible. } 12... Nd4 13. Nxf6+ d5
+{ If the Bishop had been interposed, White would have taken it checking, and on Knight retaking, have played Nfd5+ and won without difficulty. }
+14. Bxd5+ Kg6
+{ Had the Queen captured the Bishop, White would have taken with Knight (dis. ch.), and have remained eventually with a Pawn a-head, and a winning position. }
+15. Qh5+ Kxf6 16. fxe3
+{ Ne8+, although seemingly a good move, is only so in appearance, as Black might have taken it, and, on White's taking Queen, have answered with Bb4+, obtaining a winning game. }
+16... Nxc2+ 17. Ke2 { And wins. } 1-0
+
+[Event "Match Morphy - Harrwitz"]
+[Site "Paris"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Harrwitz"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Harrwitz, Game 5"]
+
+1. d4 f5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7
+{ In the third game of this match Mr. Morphy played Bb4 at this point. } 5. e3
+O-O 6. Bd3 b6 7. Nge2 Bb7 8. O-O Nh5 9. Bxe7 Qxe7 10. Ng3 Nxg3 11. hxg3 d6 12.
+f4
+{ An ill-advised move. The K. Kt's P. and K's P. are now both of them weak and the cause of much subsequent embarrassment. We should have much preferred e4. }
+( 12. e4 ) 12... Nc6 13. g4 Nb4 14. gxf5 exf5 15. Qd2 Rae8
+{ Attacking the weak point which we have mentioned above. } 16. Rae1 Qh4
+{ Well played. Not only threatening Qg3, by which an irresistible attack would have been gained, but also the bringing the Rooks into speedy co-operation with the Queen on the weak flank. }
+17. Bb1 Re6 18. Qf2 Qh5 19. d5 Rh6 20. Qf3 Qh4 21. a3
+{ The last four moves are equally judicious and correct. } 21... Na6 22. b4 Nb8
+23. Ne2 Nd7 24. Ng3 g6 25. Kf2 Nf6 26. Rh1 Ng4+
+{ The Knight now occupies an offensive square from which he cannot easily be dislodged. }
+27. Kg1 Qf6 28. Rxh6 Nxh6 29. Qd1 Ng4 30. Qd2 Qh4 31. Nf1 Re8 32. g3 Qh3 33. b5
+{ Properly preventing the advance of the Q. Kt's P. } 33... Nf6 34. Qg2 Qxg2+
+35. Kxg2 a6 36. a4 axb5 37. axb5 Ra8
+{ Black might here have gained three Pawns for his Knight by taking the Q's P., but it is questionable in a match game whether such a step were prudent. Mr. Morphy chose a surer mode of proceeding to victory. The position forms an interesting end game, and we therefore give a diagram:— }
+38. Nd2 Ra3 39. e4 fxe4 40. Nxe4 Nxe4 41. Bxe4 Rc3 42. Bf3 Kf7 43. Re4 Bc8 44.
+Be2 Bf5 45. Rd4 h5 46. Kf2 Kf6 47. Rd2 Bc2 48. Ke1 Be4 49. Kf2 Kf5 50. Ra2 h4
+{ After this, White's game was hopeless. The latter stages of this partie are played by Mr. M. with marked ability. }
+51. gxh4 Kxf4 52. Ra7 Rh3 53. Rxc7 Rh2+ 54. Ke1 Ke3 { And wins. } 0-1
+
+[Event "Match Morphy - Harrwitz"]
+[Site "Paris"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Harrwitz"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Harrwitz, Game 8"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4
+{ This is not a good move, and so far compromises the opening of the second player that we are surprised at its adoption by any master of the game. }
+4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 { Qd7 is the correct move. } ( 6... Qd7 )
+7. Qb3 Bd6 8. Bxf7+ Kf8 9. Bg5 Nbd7 10. Bh5 g6 11. Bh6+ Ke7 12. Bf3 Nc5 13. Qc4
+b5 14. Qe2 Ne6 15. Be3 a6 16. Nd2 Kf7 17. O-O-O Qe7 18. g3 Rhb8
+{ Mr. Harrwitz was evidently anxious to bring his King's Rook into action. But did he promote that object by playing thus? We certainly should have preferred moving the Rook to King's or Queen's square. }
+19. Bg2
+{ The correct reply, preparing for the eventual advance of the K. B's P. }
+19... a5 20. Rhf1 a4 21. f4 a3 22. b3 Kg7 23. f5 Nf8 24. g4 Qe8 25. Bf3 Qc6
+{ We represent the position of the forces here on a diagram:— } 26. Nb1 b4 27.
+Qf2 N8d7 28. g5 Ng8 { Taking King's Pawn would have cost a piece. } 29. f6+ Kh8
+30. f7 Nc5
+{ Threatening to capture Q. Kt's P., checking, and follow that up with the advance of the Q. R's P. Had Black, in place of this move, played Ne7, his adversary would have replied with Bg4 winning a piece and the game. We give a diagram shewing the situation of the pieces:— }
+( 30... Ne7 ) 31. fxg8=Q+ Kxg8 32. Bxc5 Bxc5 33. Qe2 Qe6 34. Nd2 Kh8 35. Bg4
+Qe7 36. Nf3 Rd8 37. h4 Rd6 38. Rxd6 cxd6 39. Qc4 Rf8 40. Qe6 Be3+ 41. Kd1 Qc7
+42. Nd2
+{ The accuracy with which every move is played is worthy of observation. }
+42... Bf4 43. Nc4 Qc5 44. Qd5 Qxd5+ 45. exd5 Rd8 46. Rf3 Kg7 47. c3
+{ This is excellently played, it secures a passed Pawn and an easy victory. The end game is represented on the diagram that follows:— }
+47... Rb8 48. cxb4 Rxb4 49. Kc2 Kf8 50. Kc3 Rb5 51. Be6 Rc5 52. b4 Rc7 53. b5
+Ke7 54. b6 Rb7 55. Bc8 Rb8 56. b7 Kd8 57. Nxd6 Ke7 58. Nb5 h6 59. d6+
+{ And wins. } 1-0
+
+[Event "Match Morphy - Löwenthal"]
+[Site "London"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Löwenthal, J."]
+[Black "Morphy, Paul"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Löwenthal"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Nxd4 Nf6
+{ An instructive analysis of this opening will be found in the second volume of the "Chess Monthly," p. 12. }
+5. Nc3 Be7 6. Be2 O-O 7. O-O c5 8. Nf3 Nc6 9. Bf4 Be6 10. Qd2 d5 11. exd5
+{ e5 would have been bad play, as Black would then have moved Nh5, following with d4, obtaining an excellent position. }
+( 11. e5 ) 11... Nxd5 12. Rad1 Nxf4 13. Qxf4 Qa5 14. Bd3 Rad8 15. Ng5 Bxg5 16.
+Qxg5 h6 17. Qh4 Nd4
+{ A very good move, which would have proved dangerous had White omitted to make the proper reply. }
+18. a3
+{ The only correct move. Had White played h3, or Rfe1, Black would have gained at least a Pawn by playing Qb4, &c. }
+18... Rfe8 19. Rfe1 Qb6 20. Na4 Qa5 21. Nc3 f5 22. Re5 Bf7 23. Rde1 Qb6 24.
+Rxe8+ Rxe8 25. Rxe8+ Bxe8 26. Qe7 Bf7 27. Na4 Qa5 28. Nxc5 Qd2 29. f3
+{ Had White played h3, Black would have drawn the game by perpetual check; and if g3, Black would have won easily by playing Qd1+, &c. }
+( 29. h3 ) 29... Nc6
+{ Very well played, forcing the retreat of White's Queen from a square where she occupied a strong position. See diagram below:— }
+30. Qe2
+{ It is obvious that had White captured the Q. Kt's P., the loss of a piece would have immediately followed. }
+30... Qc1+ 31. Kf2 Qxb2 32. Bxf5
+{ This was much better than playing a4, as Black would then have moved the Queen to Q. Kt's 5th, &c. }
+( 32. a4 ) 32... Qxa3 33. Qb5
+{ Nxb7, instead of the move in the text, would have been injudicious; Black would have replied with Qb4, threatening to take the Knight, and at the same time improving the position of his Queen. }
+( 33. Nxb7 ) 33... Qc3
+{ Correctly played. Had Black preferred Nd4, White might have replied with Qxb7; Black's best move would then have been Nxf5, to which White could have answered with Qc8+, regaining the piece with a Pawn a-head and a good position. }
+( 33... Nd4 ) 34. Nb3 Qf6 35. Qxb7 g6 36. Qc8+ Kh7 37. Bd3 Ne5 38. Nd2 Qh4+ 39.
+Kf1 Qxh2 40. Ne4 Qh1+ 41. Kf2 Qc1 42. Qc3 Qf4 43. Ke2 h5 44. Nf2 h4 45. Qd2 Qg3
+46. Qe3 a5 47. Qe4 Be6 48. f4 Nxd3 49. cxd3 Bg4+ 50. Kf1 Bf5 51. Qe7+ Kh6
+{ And the game was declared drawn. } 1/2-1/2
+
+[Event "Match Morphy - Löwenthal"]
+[Site "London"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Löwenthal, J."]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Löwenthal, Game 4"]
+
+1. e4 e5 2. f4 Bc5 3. Nf3 d6 4. c3 Bg4 5. Be2 Bxf3 6. Bxf3 Nc6 7. b4 Bb6 8. b5
+Nce7 9. d4 exf4
+{ The books give as best exd4, but the move played may be adopted without disadvantage. }
+( 9... exd4 ) 10. Bxf4 Ng6 11. Be3 Nf6 12. Nd2 O-O 13. O-O h6 14. a4 c6 15. Qe2
+Re8 16. Qd3
+{ The coup juste, providing for Black's intended attack of d5, &c. } 16... d5
+{ A bad move, and the origin of all subsequent troubles. } 17. e5 Nd7 18. Bh5
+{ A very good move. } 18... Re6 19. a5
+{ The sacrifice of the Rook at once would have been equally good, but as White's mode of play did not lose time, and as it moreover compelled the adverse Bishop to abandon an important diagonal, we are not sure but that Mr. Morphy selected wisely. }
+19... Bc7 20. Rxf7
+{ An admirable stroke of play. The position is sufficiently interesting to warrant the diagram we append:— }
+20... Kxf7
+{ Nh8 would have been decidedly better, but White even then would have had by far the superior game. }
+21. Qf5+ Ke7 22. Bxg6 Qg8 23. Bf2 Nxe5
+{ A useless sacrifice. Nf8 might have given him a chance of redeeming his position. }
+24. dxe5 Rf8 { Making bad infinitely worse. } 25. Bc5+ Kd8 26. Bxf8 Rxe5 27.
+Qf2 Qe6 28. b6 axb6 29. axb6 Qxg6 30. bxc7+ Kxc7 31. Rb1 { And wins. } 1-0
+
+[Event "Match Morphy - Löwenthal"]
+[Site "London"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Löwenthal, J."]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Löwenthal, Game 7"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Qxd4 Be6 5. Nc3 a6 6. Be3 Nc6 7. Qd2 Nf6 8.
+Rd1 Be7 9. Be2 O-O 10. O-O b5 11. a3 Ne5 12. Nd4 c5 13. Nxe6 fxe6 14. f4
+{ White has now a splendid game, and the position is in his favour. } 14... Ng6
+15. Bf3 Rb8 16. Qe2 Qc7 17. h4
+{ A blunder which at once changed the whole aspect of the game. White's intention was to have played up the King's Knight's Pawn, which would have still further improved his position, but by some hallucination the Rook's Pawn was advanced instead, and left en prise. We add a diagram of the position previous to the mistake:— }
+17... Nxh4 18. Bg4 Nxg4 19. Qxg4 Qc8 20. g3 Ng6 21. Rf2 Rf6 22. Rdf1 b4 23.
+axb4 cxb4 24. Na4
+{ Another and a fatal mistake, which sacrifices a second Pawn and places the game beyond the pale of recovery. }
+24... Qc6 25. b3 Qxe4 26. Ba7 Rbf8 27. Re2 Qb7 28. Bf2 Nxf4 { and wins. } 0-1
+
+[Event "Match Morphy - Löwenthal"]
+[Site "London"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Löwenthal, J."]
+[Black "Morphy, Paul"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Löwenthal, Game 13"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Be7 7. O-O Nc6 8. c4
+Be6 9. cxd5 Bxd5 10. Nc3 Nxc3 11. bxc3 O-O 12. Bf4 Bd6 13. Bxd6 Qxd6 14. Ng5 f5
+{ Correctly played. } 15. c4 Bxg2
+{ Black had no better move, for if he had retreated the Bishop to B's 2nd, White might have replied with d5; the Knight would then have been driven to K's 2nd, whereupon would have followed Re1, and White would have had a magnificent position. The diagram will enable the student to examine the situation:— }
+16. Kxg2 Qg6 17. f4 h6 18. d5 Nd8 19. h4 hxg5 20. hxg5 Nf7 21. Qf3
+{ Improving White's game yet further. } 21... Nh6
+{ A lost move; Black overlooked, at the moment, that he could not on his next move advance Ng4 without Black's instantly taking it with Q. }
+22. Qg3 Nf7 23. c5 Rad8 24. Bc4 b5 { b6 would perhaps have been better. } (
+24... b6 ) 25. Bb3 a5 26. Rae1 Rfe8 27. Re6
+{ This move wins a piece, as may be seen from the diagram of the position after White had played, thus:— }
+27... Rxe6 { If he play Qh5, White replies with Bd1, and wins. } 28. dxe6 a4
+29. exf7+ Kf8 30. Rd1 Rxd1 31. Bxd1 Qc6+
+{ It might have been better to have taken the Pawn with King, } 32. Bf3 Qxc5
+33. g6 Qd6 34. Qg5 Qd2+ 35. Kh3 Qd3 36. Qh5 { Kg3 seems preferable. } ( 36. Kg3
+) 36... Ke7 37. Qh4+ Kd7 38. Kg3 Qd6 39. Qh8
+{ A vexatious and extraordinary oversight, which draws an easily won game. }
+39... Qxg6+ 40. Kf2 Qxf7 41. a3 Qe7 42. Kg3 Qe1+ 43. Kg2 Qd2+ 44. Kg3 Qe1+
+{ And the game was abandoned as drawn. } 1/2-1/2
+
+[Event "Match Morphy - Mongredien"]
+[Site "Paris"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Mongredien"]
+[Black "Morphy, Paul"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Mongredien, Game 1"]
+
+1. e4 e5 2. Bc4 Bc5 3. b4
+{ A bold move, but one certain to lead to positions of high interest. } 3...
+Bxb4 4. f4 d5 5. exd5 e4 6. Ne2 Nf6 7. c3 Bc5 8. d4 exd3 9. Qxd3 O-O 10. Ba3
+{ Well played, getting rid of the adverse K's B., and enabling White to Castle on the King's side. }
+10... Bxa3 11. Nxa3 Bg4 12. O-O
+{ The wisest course of play Mr. Mongredien could have chosen, for had he deferred Castling, he would have been subjected to an immediate and embarrassing attack by Black's moving Rook to K's sq. }
+12... Bxe2 13. Qxe2 Nxd5 14. Qf3 { Again a very well played move. } 14... c6
+15. Rab1 Qe7
+{ If the Queen had been played to her Rook's 4th instead, White could first of all have taken the Knight with his Bishop, and then posted his Rook at Q. Kt's 3rd. Position of the forces after Black's 15th move:— }
+16. Bxd5 cxd5 17. c4 dxc4 18. Rxb7 Nd7 19. Kh1 Rfe8 20. Nxc4 Qe6 21. Ne5
+{ Played throughout with much judgment. } 21... Nxe5 22. fxe5 Rf8 23. Qb3 Qxb3
+24. axb3 Rab8 25. Rxa7
+{ The exchange of Rooks would have been an unwise step, and White would subsequently have lost a Pawn if he had ventured on it. }
+25... Rxb3 { And the game was by mutual consent given up as drawn. } 1/2-1/2
+
+[Event "Match Morphy - Mongredien"]
+[Site "Paris"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Mongredien"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Mongredien, Game 2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. O-O d6 7. d4 exd4 8.
+cxd4 Bb6 9. Bb2 Nf6 10. Nbd2 O-O { The move generally favoured here is Bg4. }
+11. d5 Ne5
+{ Sacrificing a Pawn without gaining any equivalent in position, Na5 is the proper play. }
+12. Nxe5 dxe5 13. Bxe5 Re8 14. Bxf6 Qxf6 15. Kh1 Ba5
+{ As this move loses a clear piece it was no doubt an oversight. } 16. Qa4 b5
+17. Qxb5 Ba6 18. Qxa5 Bxc4 19. Nxc4 Rxe4 20. Qxc7 Rae8 21. Nd6
+{ After this move, winning is an easy matter. } 21... Qxa1
+{ The game might have been prolonged by Qe7, but its ultimate loss was absolutely unavoidable. }
+22. Qxf7+ { And wins. } 1-0
+
+[Event "Match Morphy - Mongredien"]
+[Site "Paris"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Mongredien"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Mongredien, Game 4"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. d3
+{ This move is just mentioned en passant by Heydebrand, in the German "Handbuch." }
+6... h6 7. Nf3 Bg4
+{ e4 leads to a strong attack, and renders the defence difficult. } 8. h3 Bxf3
+9. Qxf3 Bd6 { Bad; e4 should have been played instead. } ( 9... e4 ) 10. Bb5+
+c6 11. dxc6 bxc6 12. Bxc6+ Nxc6 13. Qxc6+ Ke7 14. Nc3 Rc8 15. Qf3 Re8 16. O-O
+Kf8 17. Bd2 g5 { Exposing the King, at once, to a most formidable attack. } 18.
+h4 Nh7 19. Qf5 Kg7 20. hxg5 hxg5 21. g3 f6 22. Kg2 Rh8 23. Rh1 Rc7 24. Rh2 Qc8
+25. Qxc8 Rhxc8 26. Rah1 Nf8 27. Nb5 Rd7 28. Nxd6 Rxd6 29. Bb4
+{ And Black resigns. } 1-0
+
+[Event "Match Morphy - Mongredien"]
+[Site "Paris"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Mongredien"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Mongredien, Game 5"]
+
+1. e4 e5 2. f4 exf4 3. Bc4 d5 4. Bxd5 Nf6 5. d3
+{ Nf3 would, we think have been more advisable, as adopted by Anderssen after careful examination. }
+5... Nxd5 6. exd5 Qxd5 7. Qe2+ Be6 8. Bxf4 Nc6 9. Nf3 O-O-O 10. Nc3 Bb4 11. O-O
+Qh5 12. a3 { This move loses important time, White's correct play were Ne5. } (
+12. Ne5 ) 12... Bc5+ 13. Kh1 Bg4 14. Qd2 Rhe8 15. Rae1 Bxf3 16. Rxf3 Rxe1+ 17.
+Qxe1 Nd4 18. Rf1
+{ Had White played Rh3, Black would have replied with Qf5, &c. } 18... Nxc2 19.
+Qc1 Nd4 20. b4 { Bxc7 would have regained the Pawn. } 20... Bd6 21. Bxd6 Rxd6
+22. Qe3 Nf5 { A remarkably accurate move. } 23. Qf3 Qxf3 24. Rxf3 Rc6 25. Ne2
+{ Altogether fatal. } 25... Nd4 { And wins. } 0-1
+
+[Event "Match Morphy - Mongredien"]
+[Site "Paris"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Mongredien"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Mongredien, Game 7"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O Nf6 7. d4 O-O 8. d5
+{ Black would have taken the Pawn with K's Kt. if White had played dxe5. } 8...
+Ne7 9. Qd3 d6 10. h3 Ng6 11. Nh2 Nh5
+{ The two Knights are now strongly posted, and threaten, one or other of them, to occupy the King's Bishop's 5th square with telling effect. }
+12. Bb3 Nhf4 13. Bxf4 Nxf4 14. Qf3 f5
+{ Mr. Morphy never misses an opportunity allowed him of advancing the K. B's P. when the Rook supports it. This move is almost always formidable, and in this instance becomes particularly potent. We add a diagram which shews the position after Black's 14th move:— }
+15. exf5 Bxf5 16. g4 Bd3
+{ An effective coup, indeed, and one that places White's game beyond hope. Besides attacking the R., it threatens to win the Queen by Ne2+ }
+17. Qe3 Bb6 18. Qd2 Qh4 { And wins. } 0-1
+
+[Event "Match Morphy - Mongredien"]
+[Site "Paris"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Mongredien"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with Mongredien, Game 8"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Qxd4 a6 5. Bg5 f6 6. Be3 Be6 7. Nc3 Ne7 8. Be2
+Nec6
+{ Nbc6 would have been better, most undoubtedly, but Mr. Mongredien, probably, wished to bring that piece to Q's 2nd, and eventually to K's 4th. }
+( 8... Nbc6 ) 9. Qd2 Be7 10. O-O O-O 11. Rad1 Nd7 12. Nd4 Nxd4 13. Bxd4 f5
+{ Black should first have driven back the Bishop with c5, and then have played on the King's Bishop's Pawn. }
+14. exf5 Bxf5 15. Bc4+ Kh8 16. Nd5 Nf6 17. Nxe7 { Obtaining a strong attack. }
+17... Qxe7 18. Rfe1 Qd7 19. Qg5 h6 20. Qh4 Rae8 21. c3 Re4
+{ A grave miscalculation which at once imperils his game. } 22. Rxe4 Nxe4 23.
+Qxh6+ Bh7 24. Re1 c5 25. Rxe4 cxd4 26. Qh5 g6 27. Qh6 Re8 28. Qf4
+{ A very skilful finishing touch. } 28... Kg7 29. Rxe8 Qxe8 30. Qxd4+
+{ Winning the game and the match. } 1-0
+
+[Event "Match Morphy - "Alter" (pawn and move)"]
+[Site "London"]
+[Date "1858.08.??"]
+[Round "?"]
+[White ""Alter""]
+[Black "Morphy, Paul"]
+[Result "1/2-1/2"]
+[FEN "rnbqkbnr/ppppp1pp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with "Alter", Game 2"]
+
+1. e4 d6 2. d4 Nf6 3. Bc4 Nc6 4. Nc3 e6 5. Nf3 d5 6. Bd3 Bb4 7. Bg5 dxe4 8.
+Bxe4 Bd7 9. O-O O-O 10. Ne5 Qe8 11. Bxf6 Rxf6 12. Ng4 Rf8 13. f4 Qe7 14. Rf3
+{ This must have been an error, as it loses a clear Pawn. } 14... Nxd4 15. Rh3
+Nf5 16. Ne5 Be8 17. g4 Nh4
+{ The proper move, for if Nh6, White would have had a very effective reply in g5. }
+( 17... Nh6 ) 18. Qe1 Ng6 19. Nxg6 hxg6 20. Qg3 Rd8 21. Rf1 Rd2 22. Kh1 Qd8 23.
+Qe1 Bb5 24. Nxb5 Rxf4
+{ In an analysis of this move, from the pen of a well-known master, we find a note to the effect that Black should here have continued the attack by Rxh2+, &c., but as the game is only carried three moves further we cannot endorse the opinion. Suppose,— }
+( 24... Rxh2+ 25. Rxh2 Bxe1 26. Rxe1 Rxf4 27. Nc3 Rxg4 28. Rd1 Qf6 29. Bg2
+{ White is left with three minor pieces for the Queen and free from attack, and we cannot see that Black has the better game. As, however, we add a diagram of the position, the student can examine for himself:— }
+) 25. Rxf4 Rd1 26. Qf1 Rxf1+ 27. Rxf1 Qg5 28. Bd3 Qd5+ 29. Rhf3 Kh7 30. a3 Bd2
+31. Kg2 e5 32. Rd1 e4 33. Rh3+ Kg8 34. c4 Qg5 35. Be2 e3 36. Nxc7 Qf4 37. Bf3
+{ Rf1 would have been a strong move at this point. } ( 37. Rf1 ) 37... Qxc7 38.
+Bd5+ Kf8 39. Rf1+ Ke7 40. Rf7+ Kd6 41. Rxe3
+{ Requisite, to prevent the Pawn from going on to Queen. } 41... Bxe3 42. Rxc7
+Kxc7 43. Kf3 Bc1 44. b3 Bxa3 45. h4 { And the game was declared drawn. }
+1/2-1/2
+
+[Event "Match Morphy - "Alter" (pawn and move)"]
+[Site "London"]
+[Date "1858.08.??"]
+[Round "?"]
+[White ""Alter""]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[FEN "rnbqkbnr/ppppp1pp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with "Alter", Game 3"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nh3
+{ In receiving odds, it should always be the aim of the first player to bring his pieces into action as rapidly as possible, and place them in the most attacking positions, and therefore, as this move savours of the defensive rather than the aggressive, we cannot commend it. }
+5... cxd4 6. Bb5 { Much better than taking the Pawn. } 6... dxc3 7. bxc3 Bc5 8.
+O-O Ne7 9. Ng5
+{ This appears to us a move without purpose, and one that only gives Black an opportunity of developing his game. }
+9... O-O 10. Qh5 h6 11. Nf3 Bd7 12. Bd3 Qe8
+{ The excellence of this move will very shortly appear. } 13. Qg4 Rxf3
+{ A fine sequence to the previous move; the position will be found represented on the diagram:— }
+14. Qxf3
+{ It is clear that he must have submitted to the loss of a piece if he had taken the Rook with Pawn. }
+14... Nxe5 15. Qg3 Nxd3 16. Qxd3 Bb5 17. Qh3 Bxf1 18. Qxe6+ Kh7 19. Kxf1 Qh5
+20. Bf4 Rf8 21. Bg3 Nf5 { The coup de grace. And Black wins. } 0-1
+
+[Event "Match Morphy - "Alter" (pawn and move)"]
+[Site "London"]
+[Date "1858.08.??"]
+[Round "?"]
+[White ""Alter""]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[FEN "rnbqkbnr/ppppp1pp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book I, Match with "Alter", Game 4"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 g6 7. O-O Bd7 8. a4 a5
+9. Na3 c4 10. Bc2 Nh6 11. Nb5 Nf7
+{ If this Knight had been left to be captured by White, the adverse Queen's Knight might have been brought into the game at Q's 6th, with annoying effect. }
+12. b3 cxb3 13. Bxb3 Be7 14. Re1 { c4, would perhaps have been stronger play. }
+( 14. c4 ) 14... O-O 15. Bxd5 exd5 16. e6 Be8 17. exf7+ Rxf7 18. Bg5 Bd7 19.
+Rb1 Qd8 20. Bxe7 Rxe7 21. Qb3 Bf5 { The best move. } 22. Rbc1 Bd3 23. Na3 Be2
+24. c4 Bxf3 25. Rxe7 Qxe7 26. Qxf3 dxc4 27. Qc3 Re8 28. Qxc4+ Kg7 29. Nc2 Qg5
+30. Rd1 Re4 31. Qc3 Qf6 32. Qd2 Qd6 33. g3 h5 34. f3 Re7 35. Qg5 Ne5
+{ An effective mode of continuing the game, as shortly becomes apparent. } 36.
+Kf2 Nxf3
+{ Finely played; whether the Knight be captured or not, White must remain in a greatly inferior position. }
+37. Kxf3 Qc6+ 38. d5 Rf7+ 39. Kg2 Qxc2+ 40. Rd2 Qe4+ 41. Kh3 Qe1 42. d6 Qf1+
+43. Rg2 Rd7 44. Qe5+ Qf6
+{ Black judiciously offered to exchange Queens, for if his adversary had accepted the challenge, his isolated Queen's Pawn would immediately have been lost, and with it the game. }
+45. Qb2 Rxd6 46. Qxb7+ Kh6 47. Qb5 g5 { And wins. } 0-1
+
+[Event "Blindfold simultaneous, Birmingham"]
+[Site "Birmingham"]
+[Date "1858.08.27"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Avery"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at Birmingham, Board 3"]
+
+1. e4 c5 2. d4 cxd4 3. Nf3 Nc6 4. Nxd4 e6 5. Be3 Nf6 6. Bd3 d5 7. Nxc6 bxc6 8.
+e5 Nd7 9. f4 Ba6 { f5 would have been a better move. } ( 9... f5 ) 10. O-O
+{ If White had captured the proffered Bishop, Black would have checked with Queen at R's 4th, regaining the piece and strengthening his position. }
+10... Bxd3 11. Qxd3 Bc5 12. Nd2 Bxe3+ 13. Qxe3 Qb6
+{ We believe that Mr. Avery acted prudently in exchanging pieces and simplifying the game, Mr. Morphy having shewn himself so extremely accurate and skilful in complicated positions. }
+14. Rae1 O-O 15. b3 f6 16. exf6 Rxf6 17. g3 Raf8 18. Kg2 Qxe3 19. Rxe3 g6 20.
+Rfe1 e5
+{ Very well played. We give a diagram of the position of the forces, which is one of much interest:— }
+21. R1e2 exf4 22. Re7 R8f7 23. gxf4 Rxf4 24. Re8+ Kg7 25. Rc8 R4f6 26. Rc7 Nf8
+27. Ree7 Rxe7 28. Rxe7+ Rf7 29. Re8 Nd7 30. Nf3 Rf8 31. Re7+ Rf7 32. Re8 Rf8
+33. Re7+ Rf7 { And the game was abandoned as drawn. } 1/2-1/2
+
+[Event "Blindfold simultaneous, Birmingham"]
+[Site "Birmingham"]
+[Date "1858.08.27"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Rhodes"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at Birmingham, Board 5"]
+
+1. e4 e5 2. f4 Bc5 3. Nf3 Nc6 4. fxe5
+{ We consider Bb5 also to be a good move at this juncture. } 4... d5
+{ The sacrifice of the Knight here is not advisable, as the variation we append will prove— }
+( 4... Nxe5 5. Nxe5 Qh4+ 6. g3 Qxe4+ 7. Qe2 Qxh1 8. d4
+{ Ng6+, though seemingly a good move, is not so, for after taking the Rook, White cannot easily liberate the Knight. }
+8... Be7 9. Nf3 d6 10. Be3 Bg4 11. Nbd2
+{ And we prefer the position of the first player. } ) 5. exd5 Qxd5 6. Nc3 Qd8
+7. Ne4 Bb6 8. c3 Bg4 9. d4 Qd5 10. Nf2 Nxe5 11. Qe2
+{ From the diagram above it will be noticed that if White had taken the Knight with Pawn, Black would have answered with Bxf2+, &c., and obtained at least a safe, even game. }
+11... Bxf3 12. gxf3 Qxf3
+{ When Mr. Rhodes sacrificed the piece, he no doubt thought that after moving his King to Bishop's sq., he should be enabled to bring Re8 with great effect, or he would scarcely have dared to give up so much to so formidable an opponent. }
+13. Qxe5+ Kf8 14. Be2 Qc6 15. Rg1 f6 16. Qg3 g6 17. Be3 Re8 18. Kd2 Ne7 19. Bd3
+Qd7 20. Ng4 Nd5 21. Rae1 Nxe3 22. Rxe3 Qf7 23. Nxf6 Rxe3 24. Qxe3 Qxa2 25. Qe8+
+Kg7 { And White gave mate in three moves. } 1-0
+
+[Event "Blindfold simultaneous, London Chess Club"]
+[Site "London"]
+[Date "1859.04.13"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Slous"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the London Chess Club, Board 2"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Nxd4 Be7 5. Nc3 Nf6 6. Bd3 a6 7. a4 c5 8. Nde2
+Nc6 9. f4 h5 10. O-O Be6 11. b3 g6 12. f5 gxf5 13. exf5 Bd7 14. Nf4
+{ To prevent the advance of the Queen's Pawn, and in order to post one of the Knights eventually at Queen's 5th. }
+14... Ne5 { A good move. } 15. Ncd5 Nxd5 16. Nxd5 Bc6 17. Be4 Bf6
+{ This again is well played. } 18. Bb2 Bxd5 19. Bxd5 Qc7 20. Bxe5 Bxe5
+{ The adverse Bishops being of different colours, the game from its nature promises ultimately to become drawn. A diagram is given of the position:— }
+21. Rb1 O-O-O 22. b4 cxb4 23. Rb3 Qc5+ 24. Kh1 Bc3 25. Rf3 Rd7 26. Rf1 Re8 27.
+Rb1 Rde7 28. Qd3 Re5 29. Bf3 Re3 30. Qd5 R8e7
+{ And after a few more moves the game was abandoned, as drawn. } 1/2-1/2
+
+[Event "Blindfold simultaneous, London Chess Club"]
+[Site "London"]
+[Date "1859.04.13"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Walker"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the London Chess Club, Board 3"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Bd6 5. Bd3 Nf6 6. O-O O-O 7. Nc3 Bg4 8.
+h3 Be6 9. Be3 Nc6 10. Qd2 Qd7 11. Bf4
+{ The best move. An examination of the position will prove that Black meditated the capture of K. R's P., with the sacrifice of the Bishop, which might have caused White some trouble. This step, however, on Mr. Morphy's part, at once frustrates any such design. }
+11... Rfe8 12. Rae1 Rad8 13. Ne5
+{ A fine move, acquiring a good attacking position. } 13... Qc8
+{ Taking the Knight with either Bishop or Knight would have been exactly what his adversary desired. }
+14. Bb5
+{ All this is admirably played, and considering that White is playing blindfold against such an able opponent, is quite marvellous. }
+14... Bxe5 15. Bxe5 Nxe5
+{ Selecting the proper course of play, for Bd7 would have cramped his game still further; and if Rd6, then f4 would have given White an excellent game. We give a diagram to show the position of the pieces at this moment:— }
+( 15... Bd7 ) 16. dxe5 Ne4 17. Nxe4 dxe4 18. Qf4 c6 19. Be2 Bf5 20. Bc4 Re7 21.
+g4 Bg6 22. h4 h6 23. h5 Bh7 24. g5 hxg5 25. Qxg5 Qf5 26. Qxe7
+{ And Black gives perpetual check. } 1/2-1/2
+
+[Event "Blindfold simultaneous, London Chess Club"]
+[Site "London"]
+[Date "1859.04.13"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Jansen"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the London Chess Club, Board 4"]
+
+1. e4 e5 2. f4 c6
+{ A mode of evading the gambit which is irregular and not to be commended. It was adopted perhaps in the vain expectation of confusing the blindfold player. }
+3. Nc3 d6 4. Nf3 Be7 5. Bc4 exf4 6. d4 Nf6 7. Bxf4 O-O 8. O-O Bg4 9. Bd3 Nbd7
+10. Qd2 Bh5 11. Rae1 Bg6 12. e5 dxe5 13. dxe5 Ne8 14. Ne4 Nc5 15. Nxc5 Bxc5+
+16. Kh1 Nc7 17. Ng5 Qe8 18. e6 Nxe6 19. Bxg6 hxg6 20. Qc3 Be7
+{ Best; for the Knight was in danger of being captured by the Rook, after which White could have brought over Qh3 with advantage. }
+21. Nxe6 fxe6 22. Qb3 Rf6 23. Rxe6 Rxe6 24. Qxe6+ Qf7 25. Qxf7+ Kxf7 26. g4 Kg8
+27. Re1 Kf7 { And the game was declared drawn. } 1/2-1/2
+
+[Event "Blindfold simultaneous, London Chess Club"]
+[Site "London"]
+[Date "1859.04.13"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Jones"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the London Chess Club, Board 7"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 g4 5. d4 Qe7 6. O-O gxf3 7. Nc3 c6 8. Qxf3
+Bg7 9. Bxf4 Bxd4+ 10. Kh1 Bg7 11. e5 Bh6 12. Ne4
+{ The attack is now overwhelming. } 12... d5 13. exd6 Qf8 14. Rae1 Be6 15. Bxe6
+{ It evidently makes very little difference to Mr. Morphy whether he plays with the board and men before him or without them. He almost invariably adopts the best move, no matter how difficult, various, or tempting may be the lines of play open to him. }
+15... fxe6 16. Qh5+ Kd7
+{ The interposition of the Queen would have been fatal, since White in reply would have moved d7+, &c. We give a diagram showing the situation of the pieces previously to White's checking on his 16th move:— }
+( 16... Qf7 17. d7+ ) 17. Nc5+ Kc8 18. Bxh6 Nf6 19. Qe5 Nbd7 20. Nxd7 Qxh6 21.
+Rxf6 Qh4 22. Nc5 { And wins. } 1-0
+
+[Event "Blindfold simultaneous, St. George's Chess Club"]
+[Site "London"]
+[Date "1859.04.20"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Kennedy"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the St. George's Chess Club, Board 2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. O-O d6 7. d4 exd4 8.
+cxd4 Bb6 9. d5 Nce7 { We cannot commend this move, preferring Na5. } ( 9... Na5
+) 10. e5 Ng6 11. e6 fxe6 12. dxe6 N8e7 13. Nc3
+{ Ng5 is not so good as it would seem; the move adopted is infinitely stronger. }
+( 13. Ng5 ) 13... c6
+{ We should have chosen Castling in preference to this move, which leads Black into great difficulties. }
+14. Ng5 Ne5 15. Bf4 { A very pretty conception. } 15... g6 16. Nf7 O-O
+{ He had no resource save to sacrifice the Queen. } 17. Bxe5
+{ All very finely played. The diagram shows the position of the pieces previous to this move:— }
+17... Rxf7 18. exf7+ Kf8 19. Bxd6 Bg4 20. Qd2 g5 21. Rae1 { and wins. } 1-0
+
+[Event "Blindfold simultaneous, St. George's Chess Club"]
+[Site "London"]
+[Date "1859.04.20"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Worrall"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the St. George's Chess Club, Board 5"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 f5
+{ Mr. Worrall dislikes a close opening, or a dull Giuoco Piano, and invariably looks for an opportunity of making the game lively and interesting. Hence no doubt this move. }
+4. d4 d6 5. dxe5 dxe5
+{ If fxe4, White would have replied with Qd5, and subjected Black to a very embarrassing attack. }
+6. Qxd8+ Kxd8 7. Bg5+ Nf6 8. Nc3 Bb4 9. O-O-O+ Bd6 10. Rhe1 h6 11. Bxf6+ gxf6
+12. Nb5 Ke7 13. Nh4
+{ White's attack, as may be gathered from the diagram, is now quite irresistible. }
+13... Rd8 14. exf5 Ke8 15. Re3 Rd7 16. Rg3 Ne7 17. Be6 e4 18. Bxd7+ Bxd7 19.
+Rxd6 Bxb5 20. Rxf6 { And wins. } 1-0
+
+[Event "Blindfold simultaneous, St. George's Chess Club"]
+[Site "London"]
+[Date "1859.04.20"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Cunningham"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the St. George's Chess Club, Board 6"]
+
+1. e4 e5 2. Bc4 Bc5 3. c3 Nc6 4. Nf3 Nf6 5. d4 exd4 6. e5 Qe7
+{ A bad move; Black should have played d5. } ( 6... d5 ) 7. O-O Ng8 8. cxd4 Bb6
+9. d5 Qc5 10. Na3 Nd4 11. Be3 Nxf3+ 12. Qxf3 Qf8
+{ There was no other move; for if the Queen had been played elsewhere, d6 would have rendered Black's game hopeless. }
+13. Bxb6 axb6 14. Nb5 Kd8 15. Rac1
+{ From this point to the end of the game Mr. Morphy plays in a very dashing, brilliant style; and here commences a blindfold combination of surprising depth and soundness. }
+15... d6 16. exd6 cxd6 17. Qe3 Ra6 18. Nc7 Qe7 19. Ne6+
+{ A capital sequel. The diagram denotes the position after White's 18th move:— }
+19... fxe6 20. Bxa6 Bd7 21. Bb5 Ke8 22. dxe6 Nf6 23. Rc8+ { And wins. } 1-0
+
+[Event "Blindfold simultaneous, St. George's Chess Club"]
+[Site "London"]
+[Date "1859.04.20"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Thrupp"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games at the St. George's Chess Club, Board 7"]
+
+1. e4 e5 2. f4 c5 3. Nf3 d6 4. Bc4 Qf6
+{ It is rarely, if ever, advisable to play the Queen to this square early in the game. Her position is not a good one either for attack or defence, and she is often subjected to a most dangerous attack here. }
+5. Nc3 Be6 { Taking Pawn with Queen would clearly have been bad play. } 6. Bb5+
+Nc6 7. f5 Bd7 8. O-O Qd8 9. d3 Be7 10. g4 h6 11. Be3 Nd4 12. Bxd7+ Qxd7 13. Nd5
+Nf6 14. Nxf6+ Bxf6 15. c3 Nc6 16. c4 g5 17. Nd2 b6 18. Nb1 Ne7 19. Nc3 a6 20.
+Rb1 Qc6 21. b4 Kd7 22. Nd5 Nxd5
+{ Compulsory; otherwise by retreating the Bishop to Kt's 2nd, White would subsequently win a Piece. }
+23. cxd5 Qc7 24. bxc5 bxc5 25. Qa4+ Ke7 26. Rb3 Rhb8 27. Rfb1 Rxb3 28. Qxb3 Kf8
+29. Qb7 Qxb7 30. Rxb7 Be7 31. Kf1 { And the game was declared drawn. } 1/2-1/2
+
+[Event "Blindfold simultaneous, Café de la Régence"]
+[Site "Paris"]
+[Date "1858.09.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Preti"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games played in Paris, Game 5"]
+
+1. e4 c5 2. d4
+{ This move was first played, we believe, by Mr. Cochrane in a game with Mr. Staunton. See "Chess Players' Chronicle," vol. iv, page 35. }
+2... cxd4 3. Nf3
+{ According to Jaenisch this is much better than playing Bc4. } ( 3. Bc4 ) 3...
+e5 { Heydebrandt considers this the best move. } 4. Bc4 Bb4+
+{ The German "Handbuch" prefers Qc7 here, a mode of play first adopted by Mayet in a game with Von der Laza. See Berlin "Schachzeitung," for 1847, page 27. }
+( 4... Qc7 ) 5. c3 dxc3 6. bxc3 Bc5 7. Nxe5 Qf6 8. Bxf7+ Kf8 9. Nd3 Bb6
+{ Taking the Pawn with Bishop checking would have been bad play, as White, after taking Bishop with Knight, would have immediately Castled and opened a terrible attack upon the exposed King. }
+10. Bb3 d6 11. Ba3 Nc6 { To prevent the advance of the King's Pawn. } 12. O-O
+Nh6 13. e5
+{ A very strong move, and one leading, at once, to most interesting positions. White evidently Castled with the intention of playing thus. }
+13... Qg6 14. Nf4 Qg4 15. Ne6+
+{ More effectual than capturing the Pawn with Queen, though that also would have been good play. }
+15... Bxe6 16. Qxd6+ Kf7 17. Qd7+
+{ The correct move to regain the piece and maintain the attack. The diagram shows the position of the forces before White's 17th move: — }
+17... Kg6 18. Bxe6 Qg5
+{ Black would obviously have lost a piece by taking the Pawn with Knight. } 19.
+Bd5 { A fine move, terminating the game very speedily. } 19... Nxe5 20. Be4+
+Nf5 21. Qe6+ Qf6 22. Bxf5+ Kh5 23. g4+ Nxg4 24. Bxg4+ { And Black surrenders. }
+1-0
+
+[Event "Blindfold simultaneous, Café de la Régence"]
+[Site "Paris"]
+[Date "1858.09.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Lequesne"]
+[Result "1/2-1/2"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games played in Paris, Game 7"]
+
+1. e4 b6 2. d4 Bb7 3. Bd3 e6 4. Nh3 Ne7 5. O-O d5 6. e5 Nec6 7. c3 Be7 8. f4 g6
+9. g4 h5 10. gxh5 Rxh5 11. Qg4 Rh4 12. Qg3 Kd7
+{ The best mode of bringing the pieces into play. } 13. Nd2 Qh8 14. Ng5 Nd8 15.
+Ndf3 Bxg5 16. fxg5 Rh3 17. Qg2 Nbc6 18. Bd2 Ne7 19. Rac1 Rc8 20. b4 a6 21. a4
+Qh5 22. Ne1 Nf5 23. Rf3 Rh4 24. Rf4 Rxf4 25. Bxf4 c5 26. bxc5 bxc5 27. Rb1
+{ Gaining a strong command of this file. } 27... c4 28. Bxf5 gxf5 29. Nc2 Bc6
+30. a5 Qh4 31. Qg3 Qh5 32. Qg2 Qh4
+{ And the game, by mutual consent, was abandoned as drawn. } 1/2-1/2
+
+[Event "Blindfold simultaneous, New Orleans"]
+[Site "New Orleans"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Amateur"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games played at New Orleans, Game 1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. O-O d6 7. d4 exd4 8. Qb3
+Qf6 9. e5 dxe5 10. Re1 Nge7 11. Bg5 Qg6 12. Bxe7 Nxe7 13. Nxe5
+{ Qa4+ would have won a piece; for if Black had interposed the Knight, White would have taken the K's P. with Kt., exchanged Knights, and then won the Bishop: but the move adopted by Mr. Morphy will be found, in its result, to be of a higher order than the one just named. }
+( 13. Qa4+ ) 13... Qb6
+{ There is no better move, as the Bishop must be defended from the threatened attack of Qa4+, &c. }
+14. Bb5+ c6 15. Qxf7+ Kd8 16. Nxc6+ Nxc6 17. Bxc6 Qc5
+{ Had Black played Qc7, White would have given mate in two moves. } 18. cxd4
+Qd6 19. Qxg7 Bxe1 20. Qxh8+ Kc7 21. Qxh7+ Bd7
+{ If Kxc6, White plays Qe4+, regaining the piece. } 22. Bxd7 Qxd4 23. Bb5+ Kb6
+24. Nc3 Bxc3 25. Rb1 Rd8 26. Ba6+ Ka5
+{ And White announced mate in three moves. The finish forms a very neat little problem, which we therefore represent on a diagram for the benefit of the young student: — }
+0-1
+
+[Event "Blindfold simultaneous, New Orleans"]
+[Site "New Orleans"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Amateur"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games played at New Orleans, Game 2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O dxc3
+{ We have elsewhere called attention to the inferiority of this line of defence in the Evans's Gambit. }
+8. Ba3 d6 9. Qb3 Nh6 10. Nxc3 Bxc3 11. Qxc3 O-O 12. Rad1 Ng4
+{ To stop the advance of the King's Pawn. } 13. h3 Nge5 14. Nxe5 Nxe5 15. Be2
+{ Intending to advance the Bishop's Pawn, which, after this move of the Bishop, will be of greater force. }
+15... f5 16. f4 Nc6 17. Bc4+ Kh8 18. Bb2 Qe7 19. Rde1 Rf6 20. exf5 Qf8
+{ We give a diagram of the position here: let the reader before looking at the move really adopted, endeavour to determine for himself the line of play that should be selected. }
+21. Re8 Qxe8 22. Qxf6 Qe7 23. Qxg7+ Qxg7 24. f6 Qxg2+
+{ Black might have played Ne5, but the game in that case would equally have been lost. }
+( 24... Ne5 ) 25. Kxg2 Bxh3+ 26. Kxh3 h5 27. Rg1 { And wins. } 1-0
+
+[Event "Blindfold simultaneous, New Orleans"]
+[Site "New Orleans"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Amateur"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games played at New Orleans, Game 4"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 c6 4. Nc3 Bb4 5. Bc4 Bxc3 6. dxc3 Ne7 7. Qd6
+{ The Queen is so well placed here, that her position is almost sufficient to decide the fate of the game. }
+7... O-O 8. Bxf4 Ng6 9. Bg5 Qe8 10. O-O Kh8
+{ Taking the Pawn with Queen would have been bad play, for White would have replied with Nd2, with great advantage }
+11. Rae1 f6 12. e5
+{ Nh4, an apparently good move, will on reference to the diagram be found inferior: — }
+12... f5
+{ The capture of the Pawn with either Knight or Pawn would have proved fatal, as White would have retaken with Knight, and won speedily. }
+13. Nd4 f4 14. e6 { White prosecutes his attack with much spirit. } 14... dxe6
+15. Nxe6 Bxe6 16. Rxe6 Qc8
+{ Had Black moved the Qf7, White would have won by Rxg6, &c. } ( 16... Qf7 )
+17. Rxg6 hxg6 18. Qxg6 Qf5 19. Rxf4 Qxg6 20. Rxf8+ Kh7 21. Bg8+ Kh8 22. Bf7+
+Kh7 23. Bxg6+ { And Black resigns. } 1-0
+
+[Event "Blindfold simultaneous, New Orleans"]
+[Site "New Orleans"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Amateur"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold games played at New Orleans, Game 5"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O h6
+{ This is not a good move, and, properly met, places Black in a very disadvantageous position. }
+8. Qb3 Qf6 9. e5 Qg6
+{ Taking the Pawn with Knight at this point loses the piece, as follows — } (
+9... Nxe5 10. Re1 d6 11. Nxe5 dxe5 12. Qa4+ ) 10. cxd4 Nge7 11. d5 Nd8 12. d6
+Nec6 13. Ba3 Ne6 14. Bxe6 fxe6 15. dxc7 Bxc7 16. Nc3 a6 17. Rad1 Nxe5 18. Nxe5
+Bxe5 19. f4 Bxc3
+{ If the Bishop had retreated to B's 2nd, White would have obtained a fine attack by f5. }
+20. Qxc3 Qf6 21. Qc5 Qf8 22. Rd6 Qf5 23. Rd5 Qf8 24. Qa5 Qf6 25. f5
+{ A fine move. } 25... b6
+{ If he had taken the Rook, he would have lost the game by Re1+, &c. } 26. Qe1
+e5 27. Rxe5+ Kf7 28. Qe4 Qc6 29. Re7+ Kg8
+{ And White announced mate in four moves. } 1-0
+
+[Event "Blindfold game, New York"]
+[Site "New York"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Lichtenhein"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book II, Blindfold game in New York"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Be7 { Staunton recommends here — } ( 4...
+Bd6 5. d4 g5 6. c4 c6 7. Bd3 { And considers the game an even one. } ) 5. Bb5+
+c6 6. dxc6 bxc6 7. Bc4 Bh4+ 8. g3 fxg3 9. O-O gxh2+ 10. Kh1 Bf6 11. Ne5 Nh6 12.
+d4 Bxe5 13. Qh5
+{ The particular attention of the student is recommended to this, the key move, of a splendid combination, carried out by Mr. Morphy with that masterly energy and exactitude which so many of his games in this work exemplify, especially when, as in this instance, he is playing without sight of board or men. A diagram shows the position: — }
+13... Qxd4 14. Bxf7+ Nxf7
+{ Best: for if Kd8, the loss of the Queen ensues at once; if Kf8, Be6+, &c.; and if Ke7 White first checks with B. at Kt's 5th, and then with R. at K's sq. }
+( 14... Kd8 ) 15. Qxf7+ Kd8 16. Bg5+ Bf6 17. Nc3
+{ Beautifully carried through. } 17... Bd7 18. Rxf6
+{ The position is again so interesting as to be deserving of a diagram, which we give, showing how the forces stood after White's 18th move:— }
+18... Kc7 19. Bf4+ Kb7 20. Rd6 { Every move tells. } 20... Qc5 21. Ne4 Qxc2 22.
+Rxd7+ Nxd7 23. Qxd7+ Ka6 24. Nd6 Rhd8 25. Qb7+ Ka5 26. Bd2+ Qxd2 27. Nc4+ Ka4
+28. b3# 1-0
+
+[Event "Consultation game"]
+[Site "Paris"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "St. Amant and F. de L."]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book III, Consultation games in Paris, Game 1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4
+{ e5 is the correct move, the one made renders the maintenance of the centre Pawns impossible. }
+( 6. e5 ) 6... Bb4+ 7. Bd2 Bxd2+ 8. Nbxd2 d5
+{ The strength of the first player's opening, in the Giuoco Piano, lies in the position of his Royal Pawns, which he should endeavour to sustain as long as possible. This move breaks them up, leaves the isolated Queen's Pawn weak, and gives Black the preferable game. }
+9. exd5 Nxd5 10. O-O O-O 11. h3 Nf4 12. Kh2
+{ Unnecessarily sacrificing an important Pawn; Nb3 is White's proper move. } (
+12. Nb3 ) 12... Nxd4 13. Nxd4 Qxd4 14. Qc2 Qd6 15. Kh1
+{ We believe that Ne4 would have been better play. } ( 15. Ne4 ) 15... Qh6 16.
+Qc3 Bf5 17. Kh2 Rad8 18. Rad1 Bxh3
+{ The key move of a very fine combination, which may be studied from the accompanying diagram: — }
+19. gxh3 Rd3 20. Qxd3 Nxd3 21. Bxd3 Qd6+ 22. f4 Qxd3 { And wins. } 0-1
+
+[Event "Consultation game"]
+[Site "Paris"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Duke of Brunswick and Count Isouard"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book III, Consultation games in Paris, Game 2"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8.
+Nc3
+{ Bxf7+, followed by Qxb7, might have been played with advantage, but the line of play adopted by Mr. Morphy led to something much more decisive. }
+8... c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+
+{ The natural move here was Bd5, and most players would have adopted it, but, as will be seen on an examination of the annexed diagram, the young champion devised a scheme of attack altogether superior to the one suggested: — }
+11... Nbd7 12. O-O-O Rd8 { Can any better move be found ? } 13. Rxd7 Rxd7 14.
+Rd1 Qe6 { There is no other resource. } 15. Bxd7+ Nxd7 16. Qb8+
+{ This sacrifice adds greatly to the beauty of the whole combination, and produces a most artistic finish. The student will do well to look closely into Mr. Morphy's 10th move and those that follow, which display a depth and accuracy to which too high praise cannot be awarded. }
+16... Nxb8 17. Rd8# 1-0
+
+[Event "Consultation game"]
+[Site "Paris"]
+[Date "1858.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Chamouillet and allies"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book III, Consultation games in Paris, Game 3"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. Nc3 c5 8.
+dxc5 Bxc5 9. Bg5 Be6 10. Qd2 Nc6 11. Rad1 Be7 12. Rfe1 a6 13. Qf4 Nh5 14. Qh4
+g6 15. g4 Nf6 { Ng7 appears a stronger move. } ( 15... Ng7 ) 16. h3 Rc8 17. a3
+Re8 18. Ne2 { This Knight now promises to exert great influence. } 18... h5 19.
+Nf4 Nh7 { A weak move; but White's game is already far superior to Black's. }
+20. Nxe6
+{ The correct move; but one the consequences of which it would seem the allies had altogether overlooked. }
+20... fxe6 21. Rxe6 Bxg5 22. Rxg6+ { The decisive coup. } 22... Kf8 23. Qxh5
+{ Remarkably accurate, considering the circumstances under which the game was conducted. A diagram of the position here is given in the following page: — }
+23... Rc7 24. Nxg5 Ree7
+{ Had Black taken Kt. with Kt., White would have easily won by Qh6+, &c. } 25.
+Qh6+ Ke8 26. Rg8+ { And mates in three moves. } 1-0
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Barnes"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games, Game 4"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Bc4
+{ This mode of play, resolving the opening into a Scotch game, is quite sound, and was adopted in one of the consultation games between Messrs. Staunton and Löwenthal at the St. George's. }
+4... Be7 { Nf6 is the correct play. } ( 4... Nf6 ) 5. c3 d3 6. Qb3 Be6 7. Bxe6
+fxe6 8. Qxb7 Nd7 9. Qb5 Nf6 10. Ng5 Rb8 11. Qa4
+{ Keeping the Knight confined, and preventing his defending the threatened K's P. }
+11... O-O 12. Nxe6 Nc5 { In the circumstances this was the proper move. } 13.
+Nxc5 dxc5 14. Qc4+ Kh8 15. O-O Ng4 16. f4 d2 17. Bxd2 Rxb2 18. h3 Rxd2 19. Nxd2
+Ne3 20. Qe2 Nxf1 21. Rxf1 Qd7 22. Nc4 Qb5 23. e5 Bh4 24. f5 Be7 25. Qg4 Qd7 26.
+Rd1
+{ Finely played; the sacrifice of the Pawn, with the exchange of Queens, renders Black unable to stop the King's Pawn from Queening, excepting by the loss of a piece. The diagram shows the position after White's 26th move:— }
+26... Qxf5 27. Qxf5 Rxf5 28. Rd7 Bf8 29. e6 { And Black resigns. } 1-0
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Barnes"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games, Game 6"]
+
+1. e4 e5 2. Nf3 d6 3. d4 f5 4. dxe5 fxe4 5. Ng5 d5 6. e6 Bc5 7. Nf7
+{ As we have elsewhere stated, Nxe4 is here the correct move. } ( 7. Nxe4 )
+7... Qf6 8. Be3 d4 { This gives Black a fine attack. } 9. Bg5 Qf5 10. Nxh8 Qxg5
+11. Bc4 Nc6 12. Nf7 Qxg2 13. Rf1 Nf6 14. f3
+{ Highly objectionable, unnecessarily laying himself open to an attack of a formidable character. }
+14... Nb4
+{ The promptitude with which Mr. Morphy takes advantage of his opponent's error is well worthy of notice. }
+15. Na3 { The only move to avert the threatened danger. } 15... Bxe6
+{ This is all very instructive. } 16. Bxe6
+{ Mr. Barnes did not give sufficient attention to the position, or he must have perceived how greatly this move compromises his game. The diagram shows the present situation of the pieces: — }
+16... Nd3+ 17. Qxd3
+{ White was compelled to abandon the Queen, for if, instead, he had captured Kt. with P., he would have been mated in two moves. }
+17... exd3 18. O-O-O Bxa3 19. Bb3 d2+
+{ These moves are all in the best style. } 20. Kb1
+{ It is clear that White could not take the Pawn, without incurring the loss of his two Rooks. }
+20... Bc5 21. Ne5 Kf8 22. Nd3 Re8 23. Nxc5 Qxf1 { And wins. } 0-1
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Boden"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games"]
+
+1. e4 e5 2. f4 Bc5
+{ Authors generally concur in denoting this as the best mode of evading the attack in the King's Gambit. Jaenisch, however, does not go to the same length. In his excellent "Analyses Nouvelle," p. 139, he says, "Il n'existe, dans notre opinion, aucune manière complètement satisfaisante de refuser le Gambit du Roi," &c. Boden in his "Popular Introduction," p. 119, recommends also Nf6 as a good move in declining the gambit. }
+3. Nf3 d6 4. c3 Bg4 5. Be2 { Staunton pronounces this to be the best move. }
+5... Nc6
+{ Deviating from the routine method of play which is Bxf3, recommended by Mr. Boden himself. }
+( 5... Bxf3 ) 6. b4 Bb6 7. b5 Na5 8. d4 Bxf3 9. Bxf3 exd4 10. cxd4 Qf6 11. Be3
+Nc4 12. Bf2 Qxf4
+{ The Queen is so badly placed, and so exposed to attack, after the capture of this Pawn, that it is very questionable whether Black's 10th move, which ensured the gaining of the Pawn, was judiciously chosen. }
+13. O-O Nf6 14. Qd3
+{ This gains time and enables White to develope his game quickly. } 14... Na5
+15. Nc3 O-O 16. g3 Qh6 17. Kg2 Rae8 18. Rae1 Kh8 19. Be3 Qg6 20. Ne2 h6
+{ Taking the Pawn with the Knight would have cost Black a piece, by White's playing Nf4. }
+21. Bd2 d5 22. Nf4 Qh7 23. e5
+{ Correctly played; after this move White's game is to be taken for choice. }
+23... Qxd3 24. Nxd3 Nc4
+{ Ne4 would in no way have resulted more favourably, e.g., } ( 24... Ne4 25.
+Bxe4 dxe4 26. Bxa5 Bxa5 ( 26... exd3 27. Bxb6 cxb6 28. Rd1 ) 27. Rxe4
+{ With the better game. Or— } ) 25. Bb4 Ne4 26. Bxf8 Rxf8 27. Nf4 Ned2 28. Bxd5
+Nxf1 29. Bxc4 Nd2 30. Bd5 Bxd4 31. e6
+{ Very well played; the diagram annexed shews the position of the pieces at this juncture: — }
+31... g5 32. e7 Re8 33. Bxf7 gxf4 34. gxf4 Rxe7 35. Rxe7 { And wins. } 1-0
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Boden"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d4 exd4 5. e5 Nd5 6. O-O Bc5 7. c3 O-O 8.
+cxd4 Bb6 9. Bc4 Nce7 10. Bg5 Qe8 11. Re1 h6 12. Bh4
+{ Up to this point White's game is opened with much judgment; here, however, we should have played somewhat differently. By taking the Kt. with Q's B., and following that move up with Nh4, we believe that the game would have been turned still more in White's favour. }
+( 12. Nh4 ) 12... Nf4 { A good move. } 13. Nc3 Nf5 14. Qd2 Ng6 15. Ne4
+{ All very finely played, but perhaps moving this Nd5 would have been still stronger, as it would have prevented Black's reply of d5, we show the position on the diagram that follows:— }
+( 15. Nd5 ) 15... d5
+{ The best reply, for if Black had attempted to win the piece by Kt. takes B., &c., the rejoinder of Nf6+ would have proved a fatal one. }
+16. exd6 Qd7 17. Ne5
+{ A sad oversight, losing a clear piece at once; Be7 looks much better. } ( 17.
+Be7 ) 17... Nxe5 18. dxe5 Nxh4 19. Nf6+ gxf6 20. e6
+{ This portion of the game is exceedingly well played by Mr. Boden, and shews him to be the master that he is considered. }
+20... Qxd6 21. Qxh6 Bxe6 22. Bxe6
+{ White, annoyed by the oversight of losing a piece, evidently plays without due consideration: here he should have moved the Re4, which, if we are not mistaken would even now have given White the chance of a draw. }
+( 22. Re4 ) 22... fxe6 23. Re4 Nf5 24. Rg4+ Kf7 { And wins. } 0-1
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Budzinskij"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games"]
+
+1. e4 e5 2. f4 exf4 3. Bc4 d5 4. Bxd5 Nf6 5. Nc3 Bb4 6. d3 Nxd5 7. exd5 O-O 8.
+Qf3 Re8+ 9. Ne2 Bxc3+ 10. bxc3 Qh4+ 11. g3 Bg4
+{ Winning a piece and the game. } 0-1
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "McConnell"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games"]
+
+1. e4 e6 2. d4 d5 3. e5
+{ This is a weak move on principle, since it gives away all the advantage of the first move, which of course it ought to be every player's object to maintain as long as possible. }
+3... c5 4. c3 { Nf3 is generally played at this point. } 4... Nc6 5. f4 Qb6 6.
+Nf3 Bd7 7. a3 Nh6 8. b4 cxd4 9. cxd4 Rc8 10. Bb2 Nf5 11. Qd3 Bxb4+
+{ Cleverly played. } 12. axb4 { Nbd2, would have been better play. } ( 12. Nbd2
+) 12... Nxb4
+{ We give a diagram of this position, as it is well worth examining:— } 13. Qd2
+{ If 13. Qd1, Black replies with Ne3, and pursues that move with Nbc2+, &c. }
+13... Rc2 14. Qd1 Ne3 { and wins. } 0-1
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Medley"]
+[Result "1-0"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games, Game 2"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6
+{ The line of defence laid down in the books is 5 h5, which originated with Cozio, was fully analysed by Allgaier, and, in later times, by Kieseritzky, and until very lately was considered the best move that could be adopted. Cozio also recommends here Qe7, in his "Giuoco degli Scacchi," 1766, and makes it appear that Black has the better game. Salvio suggests Be7, and Kieseritzky d6. Philidor alone favoured the move in the text, but analysts, on the whole, have paid too little attention to it. The following variation was given in both the German and English Handbooks, and accepted as satisfactory, — }
+( 5... h5 ) ( 5... Qe7 ) 6. Bc4 d5 ( 6... Qe7 7. d4 d6 8. Nxf7 Qxe4+ 9. Qe2
+Qxe2+ 10. Kxe2 d5
+{ And Black was said, with justice, to have the better game. It was not until the match between Messrs. Harrwitz and Löwenthal that due notice was taken of the move of 5 Nf6. The former played it against his opponent with marked success; and the opinion now generally entertained is, that it furnishes the best defence against the attack. }
+) 7. exd5 Bd6 8. d4 Nh5
+{ We have elsewhere, in opposition to Mr. Staunton, who in the "Chess Player's Chronicle," vol. 1853, p. 347, pronounces this the best move, given it as our opinion that Qe7 is the correct defence; the Kt. can afterwards be played to the K. R's 4th with much greater effect. }
+( 8... Qe7 ) 9. Nc3 { A novelty, and one that deserves consideration. } 9...
+Bf5 { Here, perhaps, Ng3 might have been played with advantage. } ( 9... Ng3 )
+10. Ne2
+{ This, at first sight, would appear an insignificant move, and made merely with the object of attacking the advanced Pawn; as the game progresses, however, it will be seen that Mr. Morphy had a deeper design in view. }
+10... Qf6 11. Nxf4 Ng3 { Better to have exchanged Knights. } 12. Nh5 Nxh5 13.
+Bg5
+{ We here present our readers with a diagram of the position, after Black's 11th move, which is one of remarkable interest, and shows the power of the move of 10 Ne2, to which we called attention in a previous note. The line of attack chosen by Mr. Morphy displays the highest ingenuity, and is quite characteristic of his play:— }
+13... Bb4+ { Qg7 would have been better, but the game was past all recovery. }
+( 13... Qg7 ) 14. c3 Qd6 15. O-O Ng7 16. Rxf5
+{ This is all remarkably well played, and is the more admirable since it is evident that Mr. M. must have seen through the whole of the variations when he played his Ne2. }
+16... Nxf5 17. Qxg4 Ne7 18. Re1 h5 19. Qf3 Rh7 20. Bb5+ c6 21. dxc6 bxc6 22.
+Nxc6 Nxc6 23. Bxc6+
+{ And wins. White's victory is consummated in most excellent style. } 1-0
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Schulten"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games, Game 3"]
+
+1. e4 e5 2. f4 exf4 3. Bc4 Nf6
+{ This defence has been named after Mr. Lichtenhein, of New York, the first player who adopted it. The German "Handbuch," at this point, notices six other modes of play. }
+4. Nc3 Bb4 5. e5 d5 6. exf6 dxc4 7. fxg7 Rg8 8. Qe2+ Be6 9. a3 Bc5 10. Nf3 Nc6
+11. Ne4 Nd4 12. Nxd4 Bxd4 13. c3 Qh4+ 14. Kf1
+{ White might have moved Kd1, for no danger would have resulted from Black's playing Bg4, on account of the reply of Nf6+ (double check), &c. }
+14... Bb6 15. d4
+{ A bad move, but there was no other means of bringing the Q's B. into action. }
+15... cxd3 16. Qxd3 Rd8
+{ Winning the Queen. A diagram is given of the situation, which is sufficiently interesting: — }
+17. Qe2 Rd1+ { And wins. For if Qxd1, Bc4+, wins the Queen. } 0-1
+
+[Event "Casual game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Thompson"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book V, Casual games"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4
+{ Castling was formerly considered to be the better mode of continuing the attack; and to the effect of playing the d4 before, instead of after, this move, our attention was first called by Mr. Stanley, in his American magazine, some ten years ago. He there observes, "We have always upheld this move (i.e., d4) as being far preferable to that of Castling, as in the latter case Black may bring out his Knight to K. B's 3rd." Anderssen, also, in the Berlin "Schachzeitung" for 1851, gave a most able analysis of this move, and very clearly demonstrated its superiority over the move previously in vogue. }
+6... exd4 7. Qb3 Qf6 { Qe7 is sometimes played here. } 8. O-O d6 9. e5 dxe5 10.
+cxd4 { Re1 is also a good move at this point. } 10... exd4 11. Nbd2 Nge7 12.
+Bb2 O-O 13. Ne4 Qg6 14. Bd3 Bf5 15. Nh4 Qh5 16. Nxf5 Nxf5 17. f4 Rfe8 18. Rf3
+Nb4 19. Ng5 Nxd3 20. Qxd3 Qg6 21. Rh3 Re3 22. Qb5 Rxh3 23. Qxb7
+{ Played probably with the view of defending the K. Kt's P. } 23... Re8
+{ Black has now a splendid game, almost certain to give him the victory. } 24.
+Nxh3 Bb6 25. Rf1 Ne3 26. f5 Qg4 27. Nf2 Qe2 28. Rb1 Nd1
+{ And wins. The termination of this game is very pretty, and it is solely on that account that we have included it in our selection, as it otherwise presents few points of interest:— }
+0-1
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "an amateur"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VI, Games at odds"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. O-O Nf6 7. d4 exd4 8.
+cxd4 Bb6 9. Ba3 d6 10. e5 Ne4 11. Re1 d5 12. Bb5 Bg4 13. Rc1 Qd7 14. Qa4 Bxf3
+{ Position of the pieces after Black's 14th move: — } 15. Rxc6 O-O-O 16. e6
+{ The best mode of concluding the partie, preventing Black from playing Qg4, &c. }
+16... fxe6 17. Rxb6 { and wins. } 1-0
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "an amateur"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VI, Games at odds"]
+
+1. e4 e5 2. Nf3 Nf6 3. d4 exd4 4. e5 Qe7 5. Be2 Ne4 6. O-O d5 7. exd6 Nxd6 8.
+Re1 Be6 9. Bg5 Qd7
+{ If Black had interposed the B's P., White would have taken Pawn with Knight, and gained an advantage. }
+10. Ne5 Qc8 11. Bh5 Be7 12. Bxe7 Kxe7
+{ Position of the pieces after Black's 12th move:— } 13. Nxf7 Nxf7 14. Bg4 Nd8
+15. Qxd4 Rg8 16. Rxe6+ { Played in admirable style. } 16... Nxe6 17. Re1 Nc6
+18. Qc5+ Kf6 19. Qf5+ Ke7 20. Rxe6+ { And wins. } 1-0
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Julien"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VI, Games at odds, Game 8"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Bc4
+{ This move, which may be played without disadvantage, produces a position similar to one that occurs in the Scotch opening. }
+4... c5 5. c3 dxc3 6. O-O Be6 7. Bxe6 fxe6 8. Qb3 Qd7 9. Ng5 e5 10. f4 Nc6 11.
+fxe5 Nxe5 12. Bf4 Nf6 13. Bxe5
+{ The exchange of pieces generally tells against the player giving the odds; and the student will therefore, perhaps, be surprised at seeing Mr. Morphy playing so much against rule. An attentive examination, however, of the position, will make it apparent that his proceedings were governed by foresight and prudence, his opponent's pieces remaining locked up and useless, while his own are rapidly deployed and brought to bear on the enemy's weakest point. In Chess, as in military tactics, it is the judicious violation of general rules that more especially marks the master-mind. }
+13... dxe5 14. Rad1 Bd6 15. Rxd6
+{ A timely sacrifice, which brings the game to a speedy and successful conclusion:— }
+15... Qxd6 16. Qf7+ Kd8 17. Qxb7 Qd7 18. Qxa8+ Qc8 19. Nf7+ Ke7 20. Qxa7+ Nd7
+21. Nxh8 Qxh8 22. Rd1 Qc8 23. bxc3 { And wins. } 1-0
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Perrin"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VI, Games at odds, Game 9"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. O-O Nf6 7. d4 exd4 8.
+cxd4 Bb6 9. Ba3 d6 10. e5 dxe5 11. Qb3 Qd7 12. dxe5 Ne4 13. Rad1 Nd4 14. Nxd4
+Bxd4 15. Rxd4
+{ An ingenious sacrifice, which gives White a good attack upon the enemy's exposed King. The diagram represents the position previous to White's 15th move: — }
+15... Qxd4 16. Bxf7+ Kd8 17. Rd1 Nd2 18. Qc2 Bd7 19. e6
+{ Better than taking Knight with Rook. } 19... Ba4 20. Rxd2
+{ A move evincing much judgment and forethought. If White, instead, had captured the Knight with his Queen, Black would have exchanged Queens and maintained his Bishop, which is now impossible. }
+20... Bxc2 21. Rxd4+ Kc8 22. e7 b6
+{ Had Black moved Ba4, White would have answered with Be6+, winning. } 23.
+e8=Q+ Rxe8 24. Bxe8 Kb7 25. Bc6+ Kxc6 26. Rc4+ Kb5 27. Rxc2 { And wins. } 1-0
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Worrall"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VI, Games at odds, Game 11"]
+
+1. e4 d6 2. f4 Nc6 3. Nf3 Bg4 4. c3 Bxf3 5. Qxf3 e5 6. Bc4 Nf6 7. b4 a6 8. d3
+Be7 9. f5 O-O 10. g4 b5 11. Bb3 Ne8 12. h4 Kh8 13. g5 f6 14. Qh5 d5 15. g6 h6
+16. Bxh6 { And Black resigns. } 1-0
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Devinck"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[FEN "rnbqkbnr/ppppp1pp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VI, Games at odds, Game 1"]
+
+1. e4 e6 2. d4 c5 3. d5 d6 4. c4 g6 5. Nc3 Bg7 6. Bd3 Na6 7. a3
+{ Losing time. The K's Kt. had better have been brought out at once. } 7... Nh6
+8. Nge2 { He should first of all have taken the K's Kt. } 8... O-O 9. O-O exd5
+10. exd5
+{ This gives Black some freedom. It would have been better play to have taken with the Q. B's P., when Black's game would have remained decidedly cramped. }
+10... Ng4 11. h3 Ne5 12. f4 Nxd3 13. Qxd3 Bf5 14. Qf3 Qb6 15. g4
+{ An inversion of the order of this move and his next would have been more to the purpose. }
+15... Bc2 16. Nb5 Rae8 17. Be3
+{ Badly played, allowing Black to gain such an advantage in position as must secure him the game immediately. }
+17... Bd3
+{ Taking instant advantage of his adversary's weak play. After this White's game was beyond all hope. }
+18. b3 Bxe2 19. Qxe2 Bd4 20. Rf3 Bxa1 21. Qd3 Nc7 22. f5 Nxb5 23. cxb5 Rxe3
+{ And wins. } 0-1
+
+[Event "Game at odds"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Morphy, Paul"]
+[Black "Ware"]
+[Result "1-0"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1"]
+[SetUp "1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VII, Miscellaneous games (match with Thompson at the odds of the Knight)"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 Bg7 5. h4 h6 6. d4 d6 7. c3 Qe7 8. O-O Bg4
+9. Qb3 c6 10. Bd2 Bxf3 11. Rxf3 Nf6 12. Re1 Ng4 13. Ref1 O-O 14. hxg5 hxg5 15.
+Bd3 Nh6 16. Rh3 Na6 17. Qd1 f5 18. Qb3+ Rf7 19. Re1 Qd7 20. exf5 Re8
+{ Black should have retaken Pawn with Kt. } 21. Rxe8+ Qxe8 22. f6 d5
+{ Black could not escape without some loss, but } ( 22... Bf8
+{ would have been the correct play, as that would only have involved the sacrifice of the exchange. }
+) 23. fxg7 Kxg7 24. Qd1 g4 25. Rxh6 { This sacrifice forces the game. } 25...
+Kxh6 26. Qxg4 Rf6 27. Bxf4+ Rxf4 28. Qxf4+
+{ And Mr. Morphy wins. Black resigned at this point, foreseeing that his adversary could compel the exchange of the two remaining pieces, and win by means of his extra Pawn. }
+1-0
+
+[Event "First American Chess Congress"]
+[Site "New York"]
+[Date "1857.??.??"]
+[Round "?"]
+[White "Meek"]
+[Black "Morphy, Paul"]
+[Result "0-1"]
+[Annotator "Löwenthal, J."]
+[Source "J. Löwenthal, Morphy's Games of Chess (1860), Book VII, Miscellaneous games"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3 dxc3 5. Nxc3 Bc5 { A much better move is }
+( 5... Bb4 ) 6. Bc4 d6 7. h3
+{ White neglected to profit by his adversary's hasty play; he should have moved }
+( 7. Qb3 ) 7... Be6 8. Bb5 Ne7 9. Ng5 O-O 10. Qh5 h6 11. Nf3 Ng6 12. g4 Nce5
+13. Nxe5 dxe5 14. g5 Qd4 15. Be3 Qb4 16. Bxc5
+{ We give a diagram of the situation, by which the reader can judge whether White had any better move at this point: — }
+16... Qxb2 17. O-O Qxc3 18. Bxf8 Rxf8 19. Rac1 Qb2 20. Bc4 Nf4 21. Qd1 Nxh3+
+22. Kg2 Nf4+ 23. Kh1 Qb6 24. gxh6 Bxc4 25. h7+ Kxh7 26. Qg4
+{ If White had ventured to capture the Bishop on this or the preceding move, he would have been checkmated in four moves. }
+26... Qh6+ 27. Kg1 Bxf1 28. Rxf1 Rd8 29. a4 Rd6 30. f3 Rg6 31. Kf2
+{ And Mr. Morphy mates in three moves. } 0-1

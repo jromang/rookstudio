@@ -406,13 +406,30 @@ void EndgamesPage::drawEndgameCatalogue(bool& enter) {
             const auto at   = ImGui::GetCursorScreenPos();
             const float row = ImGui::GetTextLineHeight() + px(10);
             const float w   = ImGui::GetContentRegionAvail().x;
-            if (ImGui::InvisibleButton("##endgame", ImVec2(std::max(1.0f, w), row))) {
+            // Its lesson in the Courses part (#130, point 9), a link at the row's end.
+            const bool lesson     = app_.hasLesson(e.id);
+            const char* lesson_tx = TR("lesson ›");
+            const float lesson_w  = lesson ? ImGui::CalcTextSize(lesson_tx).x + px(16) : 0.0f;
+            if (ImGui::InvisibleButton("##endgame", ImVec2(std::max(1.0f, w - lesson_w), row))) {
                 endgame_selected_ = static_cast<int>(i);
                 endgame_keys_     = true;
                 start             = i;
             }
             const bool hovered = ImGui::IsItemHovered();
             if (hovered) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+            bool lesson_hovered = false;
+            if (lesson) {
+                ImGui::SameLine(0, 0);
+                if (ImGui::InvisibleButton("##lesson", ImVec2(lesson_w, row))) app_.startLesson(e.id);
+                lesson_hovered = ImGui::IsItemHovered();
+                if (lesson_hovered) {
+                    ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+                    const auto where = app_.lessonState(e.id);
+                    tip(where.empty()
+                            ? trf("The lesson of “{}” in Courses: its positions explained one by one.", TR(e.name))
+                            : trf("The lesson of “{}” in Courses: {}.", TR(e.name), where));
+                }
+            }
             auto* dl = ImGui::GetWindowDrawList();
             if (chosen || hovered)
                 dl->AddRectFilled(at, ImVec2(at.x + w, at.y + row),
@@ -429,7 +446,10 @@ void EndgamesPage::drawEndgameCatalogue(bool& enter) {
             const auto goal = std::string(" · ") + goalText(taskOf(e));
             dl->AddText(ImVec2(at.x + px(8) + name_w, y), grey, goal.c_str());
             const float state_w = ImGui::CalcTextSize(state.c_str()).x;
-            dl->AddText(ImVec2(at.x + w - px(8) - state_w, y), grey, state.c_str());
+            dl->AddText(ImVec2(at.x + w - lesson_w - px(8) - state_w, y), grey, state.c_str());
+            if (lesson)
+                dl->AddText(ImVec2(at.x + w - lesson_w + px(8), y),
+                            lesson_hovered ? ImGui::GetColorU32(ImGuiCol_Text) : ui::ACCENT, lesson_tx);
             if (hovered) tip(need.empty() ? std::string(TR(e.idea)) : trf("This endgame needs {}.", need));
             ImGui::PopID();
         }
@@ -1699,6 +1719,13 @@ std::string EndgamesPage::reviewNextLabel(std::size_t) {
 
 std::string EndgamesPage::dueWords(std::size_t n) const { return trn("missed endgame", "missed endgames", n); }
 
+std::size_t EndgamesPage::lessonCount() const {
+    std::size_t n = 0;
+    for (const auto& e : endgameCatalogue())
+        if (app_.hasLesson(e.id)) ++n;
+    return n;
+}
+
 std::size_t EndgamesPage::doneCount() {
     std::size_t done = 0;
     for (const auto& e : endgameCatalogue())
@@ -1714,9 +1741,11 @@ TrainingKind::Part EndgamesPage::part() const {
 
 void EndgamesPage::drawTodayCards(TodayCards& cards) {
     // The endgames against the tables; the mates, a card of their own that leads to the part's mates.
-    cards.card("##training_kind_endgames", ui::Icon::Crown, TR("Endgames"),
-               TR("Against the tables: win, or hold the draw."),
-               trf("{} endgames · {} done", endgameCatalogue().size(), doneCount()));
+    cards.card(
+        "##training_kind_endgames", ui::Icon::Crown, TR("Endgames"), TR("Against the tables: win, or hold the draw."),
+        lessonCount() > 0 ? trf("{} endgames · {} done · {}", endgameCatalogue().size(), doneCount(),
+                                trn("{} lesson in Courses", "{} lessons in Courses", lessonCount(), lessonCount()))
+                          : trf("{} endgames · {} done", endgameCatalogue().size(), doneCount()));
     const auto mates = app_.puzzleTheme("mateIn2");
     cards.card("##training_kind_mates", ui::Icon::Zap, TR("Mates"),
                TR("Mates in 1 to 5 of the puzzles; Q, R, 2B, B+N against the tables."),

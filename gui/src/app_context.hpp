@@ -18,9 +18,9 @@
 // repertoires' training asks on it, the views and the pages offered once, the Training page among the program's pages,
 // the clock the training is scheduled by, the repairs of the errors a module says.
 // A module's context is the facets it needs (TvContext, ArenasContext, BotContext, PuzzlesContext, MistakesContext,
-// GuessContext, EndgamesContext, VisionContext, RepertoireTrainingContext, TrainingPageContext); App answers them all
-// (AppContext, by App::ModulesContext, app_chess.cpp), and a test only those of the module it builds, with a fake of
-// its own, without App.
+// GuessContext, CoursesContext, EndgamesContext, VisionContext, RepertoireTrainingContext, TrainingPageContext); App
+// answers them all (AppContext, by App::ModulesContext, app_chess.cpp), and a test only those of the module it builds,
+// with a fake of its own, without App.
 //
 // Each method says what a module needs, in its words, not which member of App gives it. The facets hold only what the
 // modules out of App need now, and grow with those that follow: a facet a module does not ask for is none of its fake's
@@ -57,6 +57,7 @@ class CrosstableStore;
 class DatabaseShelf;
 struct EngineEntry;
 struct Fix;
+struct GameTree;
 class JobGroup;
 struct LichessAccess;
 struct LichessSettings;
@@ -85,7 +86,7 @@ enum class PageId;
 using PaletteAdd = std::function<void(std::string, std::string, std::function<void()>)>;
 
 // The parts of the Training page, in their order (#117): Today, then the part of each kind of training that has one.
-enum class TrainingPart { Today, Puzzles, Collections, Mistakes, GuessMoves, Endgames, Vision };
+enum class TrainingPart { Today, Courses, Puzzles, Collections, Mistakes, GuessMoves, Endgames, Vision };
 
 namespace context {
 
@@ -806,6 +807,31 @@ class Repairs {
     virtual void repair(const Fix& fix) = 0;
 };
 
+// What a course is studied from (#130, courses_page.hpp), beyond the Board taken by its session: the Board's own game
+// whole (its comments and variations: false, nothing set, when it has no move), with its title and whether it is in
+// Chess960; a PGN file chosen in a dialog, given to `chosen`; the Databases page, where a game's right click studies
+// it as a course.
+class CourseSources {
+   public:
+    virtual ~CourseSources() = default;
+
+    virtual bool boardTree(GameTree& tree, std::string& title, bool& chess960) const = 0;
+    virtual void chooseCourseFile(std::function<void(const std::string&)> chosen)    = 0;
+    virtual void showDatabasesPage()                                                 = 0;
+};
+
+// The endgame lessons as the Endgames part leads to them (#130, point 9): an endgame's lesson started on the Board,
+// and where the user is in it ("done", "2 of 3 games"; empty before it was begun, or when it has none). The courses'
+// module answers them through App; a test's fake leaves them as they are.
+class Lessons {
+   public:
+    virtual ~Lessons() = default;
+
+    [[nodiscard]] virtual bool hasLesson(const std::string&) const { return false; }
+    virtual void startLesson(const std::string&) {}
+    [[nodiscard]] virtual std::string lessonState(const std::string&) { return {}; }
+};
+
 }  // namespace context
 
 // What Lichess TV asks of the program (lichess_tv_page.hpp).
@@ -886,6 +912,15 @@ class GuessContext : public virtual context::Program,
                      public virtual context::MissedMoves,
                      public virtual context::Repairs {};
 
+// What the courses ask of the program (courses_page.hpp, #130).
+class CoursesContext : public virtual context::Program,
+                       public virtual context::Clock,
+                       public virtual context::SessionBoard,
+                       public virtual context::SessionReplay,
+                       public virtual context::Training,
+                       public virtual context::FairPlay,
+                       public virtual context::CourseSources {};
+
 // What the endgames against the tables and the mates ask of the program (endgames_page.hpp).
 class EndgamesContext : public virtual context::Program,
                         public virtual context::Clock,
@@ -896,6 +931,7 @@ class EndgamesContext : public virtual context::Program,
                         public virtual context::Mistakes,
                         public virtual context::Puzzles,
                         public virtual context::DiskTables,
+                        public virtual context::Lessons,
                         public virtual context::Repairs {};
 
 // What board vision asks of the program (vision_page.hpp).
@@ -945,6 +981,7 @@ class AppContext : public TvContext,
                    public CollectionsContext,
                    public MistakesContext,
                    public GuessContext,
+                   public CoursesContext,
                    public EndgamesContext,
                    public VisionContext,
                    public RepertoireTrainingContext,

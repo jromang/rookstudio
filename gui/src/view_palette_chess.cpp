@@ -12,6 +12,8 @@
 
 #include <fmt/include/fmt/format.h>
 
+#include <study/course.hpp>
+
 #include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_service.hpp"
@@ -371,6 +373,12 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             const int owner = ownerOf(board_.tree, board_.line, board_.ply - 1);
             if (sheetBoard() && owner < 0)
                 add(TR("The game starts here"), TR("Board"), [this] { boardStartHere(board_.ply); });
+            // The author's question on this move of the game (#130).
+            if (sheetBoard() && owner < 0)
+                add(study::questionOf(board_.tree.main.moves[static_cast<std::size_t>(board_.ply - 1)].notes)
+                        ? TR("Edit the question on this move…")
+                        : TR("Ask a question here…"),
+                    TR("Board"), [this] { openQuestionEditor(board_.ply); });
             if (sheetBoard() && owner >= 0)
                 add(TR("Insert this variation's moves into the line it leaves"), TR("Board"),
                     [this, owner] { boardInsertVariation(owner); });

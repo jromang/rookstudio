@@ -19,6 +19,7 @@
 
 #include <matchmaking/syzygy.hpp>
 #include <study/comment_links.hpp>
+#include <study/course.hpp>
 #include <study/nags.hpp>
 #include <study/pgn_writer.hpp>
 #include <study/scid.hpp>
@@ -259,6 +260,7 @@ void App::openOnBoard(ReplayGame game, int ply, bool chess960, std::string title
     board_.redo.clear();
     board_.start_notes = {};
     board_.comment_edit.reset();
+    question_edit_.reset();  // a question being written was about the game left (#130)
     board_.changes = {};
     board_.sent.reset();  // another game's chapter, if it was sent (#79)
     board_.since_sent = {};
@@ -3268,7 +3270,9 @@ void App::drawBoardMoves(float height) {
     const bool sheet = b.merge_open || b.compare_open;
     if (chessBoard() && b.game_tab == 0 && !sheet) drawBoardNagBar();  // the move field is the column's, above its tabs
     if (chessBoard() && b.game_tab == 0 && !sheet) drawBoardFindBar();
-    ImGui::BeginChild("##board_moves", ImVec2(0, -(strip + chips)), ImGuiChildFlags_Borders);
+    // The author's question being written (#130), under the moves.
+    const float question = b.game_tab == 0 && !sheet ? questionEditorHeight() : 0.0f;
+    ImGui::BeginChild("##board_moves", ImVec2(0, -(strip + chips + question)), ImGuiChildFlags_Borders);
     // What surrounds the moves in the card, and the card's height under a video's panel (#186): layoutVideo() leaves
     // the moves their room with them.
     if (chessBoard() && b.game_tab == 0 && !sheet && !b.clean_open && !b.earlier_open) {
@@ -3619,6 +3623,19 @@ void App::drawBoardMoves(float height) {
                     sac.id     = id_of(line, ply + 1);
                     sac.indent = indent_of(depth);
                     items.push_back(std::move(sac));
+                    number = true;
+                }
+                // An author's question (#130): a blue "?" in front of the move to find.
+                if (proto && line < 0 && study::questionOf(m.notes)) {
+                    NotationItem ask;
+                    ask.kind   = NotationItem::Kind::Text;
+                    ask.chip   = true;
+                    ask.text   = "?";
+                    ask.colour = ui::ACCENT;
+                    ask.frame  = ui::ACCENT;
+                    ask.id     = id_of(line, ply + 1);
+                    ask.indent = indent_of(depth);
+                    items.push_back(std::move(ask));
                     number = true;
                 }
                 // A symbol of before the move (better is, with the idea: #182) in front of it, its number then.
@@ -4176,6 +4193,7 @@ void App::drawBoardMoves(float height) {
         if (ImGui::BeginPopup("##move_menu")) {
             ImGui::TextDisabled("%s", boardMoveLabel(move_menu_ply_).c_str());
             to_repertoire_item(-1, move_menu_ply_);
+            questionMenuItem(move_menu_ply_);        // the author's question (#130)
             pairMenuItems(-1, move_menu_ply_);       // a score sheet's pair inserted or taken out (#166)
             annotatorMenuItems(-1, move_menu_ply_);  // the game starts here (#183)
             video_items(-1, move_menu_ply_);
@@ -4206,6 +4224,7 @@ void App::drawBoardMoves(float height) {
                     ImGui::SetTooltip("%s", TR("The engine's comment as the PGN has it: every field the tournament "
                                                "wrote."));
                 to_repertoire_item(-1, ply);
+                questionMenuItem(ply);        // #130
                 annotatorMenuItems(-1, ply);  // #183
                 video_items(-1, ply);         // #186
             }
@@ -4248,6 +4267,7 @@ void App::drawBoardMoves(float height) {
     b.followed_line = b.line;
     moves_region.reset();  // its group ends inside the child
     ImGui::EndChild();
+    if (question > 0) drawQuestionEditor();
     if (strip > 0) drawThisMove();
     if (chips > 0) drawEngineTagChips();
     ui::endCard();

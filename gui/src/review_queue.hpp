@@ -17,7 +17,7 @@
 namespace fcg {
 
 // In the order "Review all" takes them.
-enum class ReviewKind { Mistakes, Repertoire, Puzzles, Endgames };
+enum class ReviewKind { Mistakes, Repertoire, Puzzles, Endgames, Courses };
 [[nodiscard]] const std::vector<ReviewKind>& reviewKinds();
 
 struct ReviewCount {

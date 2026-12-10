@@ -38,6 +38,7 @@
 #include "board_view.hpp"
 #include "chesscom.hpp"
 #include "collections_page.hpp"
+#include "courses_page.hpp"
 #include "endgames_page.hpp"
 #include "fide_rating_list.hpp"
 #include "focus_words.hpp"
@@ -559,6 +560,27 @@ class App::ModulesContext final : public AppContext {
             std::move(chosen),
             {{TR("Exercises"), "epd;pgn;txt;fen"}, {"EPD", "epd"}, {"PGN", "pgn"}, {TR("All files"), "*"}});
     }
+    // What a course is studied from (#130).
+    bool boardTree(GameTree& tree, std::string& title, bool& chess960) const override {
+        const auto& b = app_.board_;
+        if (b.tree.main.moves.empty() || app_.boardSession()) return false;
+        tree     = b.tree;
+        title    = b.title;
+        chess960 = b.chess960;
+        return true;
+    }
+    void chooseCourseFile(std::function<void(const std::string&)> chosen) override {
+        app_.dialogs_.openFile(std::move(chosen), {{"PGN", "pgn"}, {TR("All files"), "*"}});
+    }
+    void showDatabasesPage() override {
+        app_.page_ = Page::Databases;
+        app_.followPage();
+    }
+    // The endgame lessons, the courses' (#130, point 9).
+    bool hasLesson(const std::string& endgame) const override { return app_.courses_->hasLesson(endgame); }
+    void startLesson(const std::string& endgame) override { (void)app_.courses_->startLesson(endgame); }
+    std::string lessonState(const std::string& endgame) override { return app_.courses_->lessonState(endgame); }
+
     void saveExerciseFile(const std::string& suggested, const char* format, std::string text) override {
         const std::string ext = std::string(format) == "PGN" ? "pgn" : "epd";
         app_.dialogs_.saveFile(
@@ -661,7 +683,7 @@ class App::ModulesContext final : public AppContext {
         if (app_.board_origin_) origin = std::make_pair(app_.board_origin_->folder, app_.board_origin_->id);
         // As the guessing's part always asked (#81): an endgame's or a vision exercise's game counts as the Board's.
         const bool session = app_.rep_training_->onBoard() || app_.puzzles_->onBoard() || app_.mistakes_->onBoard() ||
-                             app_.guessing_->onBoard();
+                             app_.guessing_->onBoard() || app_.courses_->onBoard();
         return context::ShownGame{b.game, b.ply, b.chess960, b.title, std::move(origin), app_.page_ == Page::Board,
                                   session};
     }
@@ -808,6 +830,7 @@ void App::initChessModules() {
     collections_     = std::make_unique<CollectionsPage>(*modules_context_, *puzzles_);
     mistakes_        = std::make_unique<MistakesPage>(*modules_context_);
     guessing_        = std::make_unique<GuessPage>(*modules_context_);
+    courses_         = std::make_unique<CoursesPage>(*modules_context_);
     endgames_        = std::make_unique<EndgamesPage>(*modules_context_);
     vision_          = std::make_unique<VisionPage>(*modules_context_);
     rep_training_    = std::make_unique<RepertoireTrainingPage>(*modules_context_);
@@ -816,7 +839,7 @@ void App::initChessModules() {
     training_ = std::make_unique<TrainingPage>(
         *modules_context_,
         std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), collections_.get(), mistakes_.get(),
-                                   guessing_.get(), endgames_.get(), vision_.get()});
+                                   guessing_.get(), courses_.get(), endgames_.get(), vision_.get()});
 }
 
 void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
@@ -826,8 +849,8 @@ void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Mov
     for (const auto& m : moves) want.makeMove<true>(m);
     auto& b                  = board_;
     const chess::Board shown = boardAt(b.game, b.chess960, b.ply);
-    const bool session =
-        rep_training_->onBoard() || puzzles_->onBoard() || mistakes_->onBoard() || guessing_->onBoard();
+    const bool session       = rep_training_->onBoard() || puzzles_->onBoard() || mistakes_->onBoard() ||
+                               guessing_->onBoard() || courses_->onBoard();
     const bool same = shown.getFen(false) == want.getFen(false) && !session;
     if (same && page_ == Page::Board) {
         auto before = boardSnapshot();
@@ -1006,6 +1029,7 @@ void App::pollChess() {
                            // batch online's requests (#80)
     mistakes_->poll();         // the user's mistakes: looked for, their games reviewed, a session's engine (#81)
     guessing_->poll();         // guessing the moves: a game drawn at random, the theory, the engine's searches (#81)
+    courses_->poll();          // a course's question: its clock (#130)
     pollTablesDownload();      // the Syzygy tables' download: its end, the tables loaded again (#82)
     vision_->poll();           // board vision: the coordinates' thirty seconds, the blindfold game (#82)
     endgames_->poll();         // the endgames: the tables' answers and moves (#82)
@@ -1371,6 +1395,11 @@ bool App::applyChessFocusWord(const std::string& w) {
             setBoardAnalysis(true);
         }
         if (w.rfind("board-analysis-menu", 0) == 0) side_menu_open_ = true;
+    });
+    words.on({"board-question=*"}, [&] {  // the author's question's editor at the game's move PLY (#130)
+        toStudyBoard();
+        board_side_tab_ = 0;
+        openQuestionEditor(std::atoi(w.c_str() + 15));
     });
     words.on({"board-tree", "board-references", "board-tree=*", "board-notation=*"}, [&] {
         // The Chess space's column at that tab; board-tree=FILE[@PLY], board-notation=FILE[@PLY]: FILE on the

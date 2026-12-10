@@ -77,6 +77,8 @@ class EndgamesPage final : public TrainingKind {
     void saveEndgameRecord();
     // The endgames of the catalogue done (the Today part's card).
     [[nodiscard]] std::size_t doneCount();
+    // The endgames that have a lesson in the Courses part (#130).
+    [[nodiscard]] std::size_t lessonCount() const;
     // The part brought to its mates at its next draw (the Today part's card "Mates").
     void showMates() { endgame_scroll_mates_ = true; }
 

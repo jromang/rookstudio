@@ -33,6 +33,7 @@
 #include "board_text.hpp"
 #include "board_view.hpp"
 #include "console.hpp"
+#include "courses_page.hpp"
 #include "dossier.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
@@ -1126,6 +1127,14 @@ void App::drawCareItems(int database) {
     if (ImGui::MenuItem(TR("Check and compact"))) openCare(database, CarePart::Checks);
 }
 
+void App::studyListedGameAsCourse(const std::shared_ptr<const study::Snapshot>& snapshot, uint64_t id) {
+    if (!snapshot || db_selected_ < 0 || static_cast<std::size_t>(db_selected_) >= shelf().entries().size()) return;
+    const auto& entry = shelf().entries()[static_cast<std::size_t>(db_selected_)];
+    const auto pgn    = study::importedPgn(snapshot->game(id));
+    (void)courses_->studyGame(pgn, "db:" + entry.folder.string() + "#" + std::to_string(id),
+                              trf("{}, game {}", entry.name, ui::exactCount(id + 1)));
+}
+
 void App::openListedGame(std::size_t row) {
     if (!db_view_->snapshot || row >= db_view_->ids.size()) return;
     const auto& entry = shelf().entries()[static_cast<std::size_t>(db_selected_)];
@@ -1629,6 +1638,15 @@ void App::drawGameList() {
                     chooseInList(ids, static_cast<std::size_t>(r), io.KeyCtrl, io.KeyShift);
                     db_row_ = static_cast<std::size_t>(r);
                     if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) open = true;
+                }
+                // The right click on a game: studied as a course on the Board (#130).
+                if (ImGui::BeginPopupContextItem("##game_course")) {
+                    ImGui::TextDisabled("%s", trf("Game {}", ui::exactCount(id + 1)).c_str());
+                    if (ImGui::MenuItem(TR("Study as a course"))) studyListedGameAsCourse(db_view_->snapshot, id);
+                    if (ImGui::IsItemHovered())
+                        ImGui::SetTooltip("%s", TR("The game on the Board, stopping at the annotator's moments to ask "
+                                                   "“What would you play?”"));
+                    ImGui::EndPopup();
                 }
                 if (marked) ImGui::PopStyleColor();
                 if (gone) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));

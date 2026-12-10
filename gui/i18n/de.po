@@ -3287,6 +3287,9 @@ msgstr "Berserk: die Hälfte Ihrer Bedenkzeit, ein Punkt mehr, wenn Sie gewinnen
 msgid "Beside a tournament"
 msgstr "Neben einem Turnier"
 
+msgid "Beside the board"
+msgstr "Neben dem Brett"
+
 msgid "Beside the moves:"
 msgstr "Neben den Zügen:"
 
@@ -6196,6 +6199,12 @@ msgstr "Bew."
 msgid "Evaluation"
 msgstr "Bewertung"
 
+msgid "Evaluation bar"
+msgstr "Bewertungsbalken"
+
+msgid "Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."
+msgstr "Bewertungsbalken ausgeblendet: Strg+K oder Einstellungen › Darstellung holen ihn zurück."
+
 msgid "Evaluations [%eval]"
 msgstr "Bewertungen [%eval]"
 
@@ -7546,6 +7555,9 @@ msgid_plural "Held: {} moves, the draw kept"
 msgstr[0] "Gehalten: {} Zug, das Remis bewahrt"
 msgstr[1] "Gehalten: {} Züge, das Remis bewahrt"
 
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
 msgid "Hidden after the 10th move"
 msgstr "Ab dem 10. Zug verborgen"
 
@@ -7584,6 +7596,9 @@ msgstr "Die gelöschten Partien ausblenden"
 
 msgid "Hide the engines' logos"
 msgstr "Logos der Engines ausblenden"
+
+msgid "Hide the evaluation bar"
+msgstr "Bewertungsbalken ausblenden"
 
 msgid "Hide the navigation buttons"
 msgstr "Navigationsknöpfe ausblenden"
@@ -15502,6 +15517,9 @@ msgstr "Einstellungen > Maschinen: kopiert das Programm von {} dieses Computers 
 msgid "Settings of its own"
 msgstr "Eigene Einstellungen"
 
+msgid "Settings › Appearance…"
+msgstr "Einstellungen › Darstellung…"
+
 msgid "Settings › Electronic board"
 msgstr "Einstellungen › Elektronisches Brett"
 
@@ -15596,6 +15614,9 @@ msgstr "Die gelöschten Partien zeigen"
 
 msgid "Show the engines' logos"
 msgstr "Logos der Engines anzeigen"
+
+msgid "Show the evaluation bar"
+msgstr "Bewertungsbalken anzeigen"
 
 msgid "Show the game's clocks on it, against an engine or on Lichess"
 msgstr "Die Uhren der Partie darauf zeigen, gegen eine Engine oder auf Lichess"
@@ -16975,6 +16996,9 @@ msgstr "Die Sicherung konnte nicht gelesen werden: {}"
 msgid "The backup is cancelled."
 msgstr "Die Sicherung ist abgebrochen."
 
+msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
+msgstr "Der Balken links vom Brett: die Bewertung der Analyse, sonst die des letzten Zuges, der eine hat. Ausgeblendet geht sein Platz an das Brett; der Tab Analyse, die Grafik und die Pfeile bleiben. Der Bereich Engines behält seinen Balken. Auch per Rechtsklick auf den Balken und mit Strg+K."
+
 msgid "The batch under way"
 msgstr "Das laufende Paket"
 
@@ -17681,6 +17705,9 @@ msgstr "Die Bewertungen der Engines in diesem Tab: aus Sicht der Seite am Zug, w
 
 msgid "The evaluation after each move"
 msgstr "Die Bewertung nach jedem Zug"
+
+msgid "The evaluation bar: the analysis's score, else that of the last move that has one. Right click: hide it."
+msgstr "Der Bewertungsbalken: die Bewertung der Analyse, sonst die des letzten Zuges, der eine hat. Rechtsklick: ausblenden."
 
 msgid "The evaluation curve is left out: the window is too low for it."
 msgstr "Die Bewertungskurve wird ausgelassen: Das Fenster ist zu niedrig dafür."

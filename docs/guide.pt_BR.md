@@ -301,7 +301,7 @@ dela, a menos que outro engine a use). O logo pode ser trocado enquanto o engine
 desligados, a ficha avisa, com *Mostrar os logotipos*.
 
 ### Exibição e entrada do tabuleiro
-<!-- en: the-boards-display-and-input 7607688d -->
+<!-- en: the-boards-display-and-input a1fb9c8e -->
 
 Numa visão para estudo, *Aparência* tem as opções próprias do espaço Xadrez para os seus tabuleiros (o Tabuleiro de
 estudo, as partidas jogadas nele, a apresentação de uma lista); os tabuleiros do espaço Engines mantêm as coordenadas
@@ -309,6 +309,11 @@ nas casas, e a sua entrada:
 
 - **Coordenadas**: *Nenhuma*, *Nas casas* (como antes), ou *Em volta do tabuleiro*, as letras abaixo dele e os números
   à esquerda, com o tabuleiro um pouco menor para elas.
+- **Barra de avaliação**: *Ao lado do tabuleiro* (o padrão) ou *Oculta*. A barra à esquerda do Tabuleiro mostra a
+  avaliação da análise, senão a do último lance que tiver uma; oculta, o espaço dela vai para o tabuleiro, e a aba
+  Análise, o gráfico e as setas continuam como estão. Um clique direito na barra oferece *Ocultar a barra de avaliação*,
+  e o Ctrl+K tem *Ocultar a barra de avaliação* e *Mostrar a barra de avaliação*; logo depois de ocultada, uma linha sob
+  o tabuleiro diz como trazê-la de volta, até o lance seguinte. O Tabuleiro do espaço Engines mantém a sua barra.
 - **Lances**: uma peça desliza até a sua casa, *Sem animação*, *Rápido*, *Normal* (o padrão) ou *Lento*: os lances
   jogados, os lances percorridos com as setas, os do adversário. Uma peça solta com o mouse não desliza de novo.
 - **Entrada**: *Um clique basta* joga com um clique uma peça que tem um único lance legal, e com um clique numa casa

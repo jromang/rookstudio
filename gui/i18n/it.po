@@ -3287,6 +3287,9 @@ msgstr "Berserk: metà del suo tempo, un punto in più se vince; prima della sua
 msgid "Beside a tournament"
 msgstr "Accanto a un torneo"
 
+msgid "Beside the board"
+msgstr "Accanto alla scacchiera"
+
 msgid "Beside the moves:"
 msgstr "Accanto alle mosse:"
 
@@ -6196,6 +6199,12 @@ msgstr "Val."
 msgid "Evaluation"
 msgstr "Valutazione"
 
+msgid "Evaluation bar"
+msgstr "Barra di valutazione"
+
+msgid "Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."
+msgstr "Barra di valutazione nascosta: Ctrl+K o Impostazioni › Aspetto la riportano."
+
 msgid "Evaluations [%eval]"
 msgstr "Valutazioni [%eval]"
 
@@ -7546,6 +7555,9 @@ msgid_plural "Held: {} moves, the draw kept"
 msgstr[0] "Tenuto: {} mossa, patta mantenuta"
 msgstr[1] "Tenuto: {} mosse, patta mantenuta"
 
+msgid "Hidden"
+msgstr "Nascosta"
+
 msgid "Hidden after the 10th move"
 msgstr "Nascosti dopo la 10ª mossa"
 
@@ -7584,6 +7596,9 @@ msgstr "Nascondi le partite eliminate"
 
 msgid "Hide the engines' logos"
 msgstr "Nascondi i loghi dei motori"
+
+msgid "Hide the evaluation bar"
+msgstr "Nascondi la barra di valutazione"
 
 msgid "Hide the navigation buttons"
 msgstr "Nascondi i pulsanti di navigazione"
@@ -15502,6 +15517,9 @@ msgstr "Impostazioni > Macchine: copia il programma di {} di questo computer su 
 msgid "Settings of its own"
 msgstr "Impostazioni proprie"
 
+msgid "Settings › Appearance…"
+msgstr "Impostazioni › Aspetto…"
+
 msgid "Settings › Electronic board"
 msgstr "Impostazioni › Scacchiera elettronica"
 
@@ -15596,6 +15614,9 @@ msgstr "Mostra le partite eliminate"
 
 msgid "Show the engines' logos"
 msgstr "Mostra i loghi dei motori"
+
+msgid "Show the evaluation bar"
+msgstr "Mostra la barra di valutazione"
 
 msgid "Show the game's clocks on it, against an engine or on Lichess"
 msgstr "Mostra su di esso gli orologi della partita, contro un motore o su Lichess"
@@ -16975,6 +16996,9 @@ msgstr "Impossibile leggere il backup: {}"
 msgid "The backup is cancelled."
 msgstr "Il backup è annullato."
 
+msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
+msgstr "La barra a sinistra della Scacchiera: la valutazione dell'analisi, altrimenti quella dell'ultima mossa che ne ha una. Nascosta, il suo spazio va alla scacchiera; la scheda Analisi, il grafico e le frecce restano. Lo spazio Motori mantiene la sua barra. Anche con un clic destro sulla barra, e in Ctrl+K."
+
 msgid "The batch under way"
 msgstr "Il lotto in corso"
 
@@ -17681,6 +17705,9 @@ msgstr "Le valutazioni dei motori in questa scheda: dal punto di vista del lato 
 
 msgid "The evaluation after each move"
 msgstr "La valutazione dopo ogni mossa"
+
+msgid "The evaluation bar: the analysis's score, else that of the last move that has one. Right click: hide it."
+msgstr "La barra di valutazione: la valutazione dell'analisi, altrimenti quella dell'ultima mossa che ne ha una. Clic destro: nasconderla."
 
 msgid "The evaluation curve is left out: the window is too low for it."
 msgstr "La curva di valutazione è omessa: la finestra è troppo bassa."

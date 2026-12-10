@@ -311,7 +311,7 @@ l'enlève (avec sa copie, à moins qu'un autre moteur ne l'ait). Le logo peut ê
 que les logos sont désactivés, la fiche le dit, avec *Afficher les logos*.
 
 ### L'affichage et la saisie de l'échiquier
-<!-- en: the-boards-display-and-input 7607688d -->
+<!-- en: the-boards-display-and-input a1fb9c8e -->
 
 Dans une vue pour l'étude, *Apparence* a les choix propres à l'espace Échecs pour ses échiquiers (l'Échiquier d'étude,
 les parties qui s'y jouent, la vitrine d'une liste) ; les échiquiers de l'espace Moteurs gardent leurs coordonnées dans
@@ -319,6 +319,11 @@ les cases, et leur saisie :
 
 - **Coordonnées** : *Aucune*, *Dans les cases* (comme avant) ou *Autour de l'échiquier*, les lettres en dessous et les
   chiffres à sa gauche, l'échiquier un peu plus petit pour leur faire place.
+- **Barre d'évaluation** : *À côté de l'échiquier* (par défaut) ou *Masquée*. La barre à gauche de l'Échiquier montre le
+  score de l'analyse, sinon celui du dernier coup qui en a un ; masquée, sa place revient à l'échiquier, et l'onglet
+  Analyse, le graphique et les flèches restent comme ils sont. Un clic droit sur la barre propose *Masquer la barre
+  d'évaluation*, et Ctrl+K a *Masquer la barre d'évaluation* et *Afficher la barre d'évaluation* ; juste masquée, une
+  ligne sous l'échiquier dit comment la remettre, jusqu'au coup suivant. L'Échiquier de l'espace Moteurs garde sa barre.
 - **Coups** : une pièce glisse jusqu'à sa case, *Sans*, *Rapide*, *Normale* (par défaut) ou *Lente* : les coups joués,
   les coups parcourus avec les flèches, ceux de l'adversaire. Une pièce lâchée avec la souris ne glisse pas une seconde
   fois.

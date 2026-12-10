@@ -129,6 +129,7 @@ struct Settings {
     // The Chess space's boards and notation (#192); the Engines space's boards keep their coordinates in the squares,
     // without animation, and their input.
     Coordinates coordinates    = Coordinates::Inside;
+    bool eval_bar              = true;   // the evaluation bar beside the Chess space's Board (#246)
     int animation_ms           = 160;    // a move slides this long: 0, 80, 160 or 300
     bool one_click             = false;  // a piece with one move, or a square one piece reaches, played on one click
     bool auto_queen            = false;  // a pawn reaching the end becomes a queen; Alt held offers the others

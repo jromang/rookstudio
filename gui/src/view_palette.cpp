@@ -687,6 +687,12 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             board_.overlay_bar = !board_.overlay_bar;
             page_              = Page::Board;
         });
+        // The evaluation bar beside the board (#246), as its menu and Settings › Appearance change it.
+        add(appearance::current().eval_bar ? TR("Hide the evaluation bar") : TR("Show the evaluation bar"), TR("Board"),
+            [this] {
+                setEvalBar(!appearance::current().eval_bar);
+                page_ = Page::Board;
+            });
         if (!overlaysLocked()) {
             const char* names[] = {TR("Attacked"),     TR("Undefended"), TR("Control"), TR("Mobility"),
                                    TR("Weak squares"), TR("Pawns"),      TR("Path"),    TR("Picked piece")};

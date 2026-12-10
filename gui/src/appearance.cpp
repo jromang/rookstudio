@@ -149,6 +149,7 @@ void to_json(nlohmann::json& j, const Settings& s) {
          {"coordinates", s.coordinates == Coordinates::None      ? "none"
                          : s.coordinates == Coordinates::Outside ? "outside"
                                                                  : "inside"},
+         {"eval_bar", s.eval_bar},
          {"animation_ms", s.animation_ms},
          {"one_click", s.one_click},
          {"auto_queen", s.auto_queen},
@@ -202,6 +203,7 @@ void from_json(const nlohmann::json& j, Settings& s) {
         const int size  = value(j, "notation_size", s.notation_size);
         s.notation_size = size <= 95 ? 90 : size <= 107 ? 100 : size <= 122 ? 115 : 130;
     }
+    s.eval_bar     = value(j, "eval_bar", s.eval_bar);
     s.one_click    = value(j, "one_click", s.one_click);
     s.auto_queen   = value(j, "auto_queen", s.auto_queen);
     s.engine_logos = value(j, "engine_logos", s.engine_logos);

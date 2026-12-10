@@ -3287,6 +3287,9 @@ msgstr "Berserk: metade do seu relógio, um ponto a mais se você ganhar; antes 
 msgid "Beside a tournament"
 msgstr "Ao lado de um torneio"
 
+msgid "Beside the board"
+msgstr "Ao lado do tabuleiro"
+
 msgid "Beside the moves:"
 msgstr "Ao lado dos lances:"
 
@@ -6196,6 +6199,12 @@ msgstr "Aval."
 msgid "Evaluation"
 msgstr "Avaliação"
 
+msgid "Evaluation bar"
+msgstr "Barra de avaliação"
+
+msgid "Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."
+msgstr "Barra de avaliação oculta: Ctrl+K ou Preferências › Aparência a trazem de volta."
+
 msgid "Evaluations [%eval]"
 msgstr "Avaliações [%eval]"
 
@@ -7546,6 +7555,9 @@ msgid_plural "Held: {} moves, the draw kept"
 msgstr[0] "Defendido: {} lance, o empate mantido"
 msgstr[1] "Defendido: {} lances, o empate mantido"
 
+msgid "Hidden"
+msgstr "Oculta"
+
 msgid "Hidden after the 10th move"
 msgstr "Ocultas após o 10º lance"
 
@@ -7584,6 +7596,9 @@ msgstr "Ocultar as partidas excluídas"
 
 msgid "Hide the engines' logos"
 msgstr "Ocultar os logotipos dos engines"
+
+msgid "Hide the evaluation bar"
+msgstr "Ocultar a barra de avaliação"
 
 msgid "Hide the navigation buttons"
 msgstr "Ocultar os botões de navegação"
@@ -15502,6 +15517,9 @@ msgstr "Configurações > Máquinas: copia o programa de {} deste computador par
 msgid "Settings of its own"
 msgstr "Configurações próprias"
 
+msgid "Settings › Appearance…"
+msgstr "Preferências › Aparência…"
+
 msgid "Settings › Electronic board"
 msgstr "Preferências › Tabuleiro eletrônico"
 
@@ -15596,6 +15614,9 @@ msgstr "Mostrar as partidas excluídas"
 
 msgid "Show the engines' logos"
 msgstr "Mostrar os logotipos dos engines"
+
+msgid "Show the evaluation bar"
+msgstr "Mostrar a barra de avaliação"
 
 msgid "Show the game's clocks on it, against an engine or on Lichess"
 msgstr "Mostrar nele os relógios da partida, contra um engine ou no Lichess"
@@ -16975,6 +16996,9 @@ msgstr "Não foi possível ler o backup: {}"
 msgid "The backup is cancelled."
 msgstr "O backup foi cancelado."
 
+msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
+msgstr "A barra à esquerda do Tabuleiro: a avaliação da análise, senão a do último lance que tiver uma. Oculta, o espaço dela vai para o tabuleiro; a aba Análise, o gráfico e as setas continuam. O espaço Engines mantém a sua barra. Também com um clique direito na barra, e no Ctrl+K."
+
 msgid "The batch under way"
 msgstr "O lote em andamento"
 
@@ -17681,6 +17705,9 @@ msgstr "As avaliações dos engines nesta aba: do ponto de vista do lado a jogar
 
 msgid "The evaluation after each move"
 msgstr "A avaliação após cada lance"
+
+msgid "The evaluation bar: the analysis's score, else that of the last move that has one. Right click: hide it."
+msgstr "A barra de avaliação: a avaliação da análise, senão a do último lance que tiver uma. Clique direito: ocultá-la."
 
 msgid "The evaluation curve is left out: the window is too low for it."
 msgstr "A curva de avaliação foi omitida: a janela é baixa demais para ela."

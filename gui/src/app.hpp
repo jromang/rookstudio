@@ -3446,6 +3446,15 @@ class App {
     void drawOverlayBar();
     void boardOverlays(const chess::Board& board, BoardDecor& decor, const std::vector<AnalysisLine>& lines,
                        bool fresh);
+    // The evaluation bar beside the Chess space's Board (#246): shown, or hidden from its menu (a right click on it),
+    // Ctrl+K or Settings › Appearance; hidden, its room goes to the board and a note under it, until the next move,
+    // says how to bring it back. The Engines space's Board keeps its bar.
+    [[nodiscard]] bool boardShowsBar() const;
+    [[nodiscard]] float boardBarSpace(float size) const;  // its room beside the board: none when hidden
+    void setEvalBar(bool shown);
+    void drawEvalBarMenu();
+    bool eval_bar_note_pending_ = false;
+    std::optional<uint64_t> eval_bar_note_;  // the position where it was hidden: the note shown while it is there
     views::BoardLayout board_layout_shown_ = views::BoardLayout::Tabs;
     bool board_layout_narrowed_            = false;
     // The sounds of a game (#193): where the Board page's game is heard (a game against an engine, on Lichess, a
@@ -5692,6 +5701,7 @@ class App {
     ui::Theme appearance_theme_ = ui::Theme::Light;  // the theme whose board the Settings page edits
     bool appearance_theme_set_  = false;             // chosen once, then left as the user put it
     bool scroll_to_appearance_  = false;             // asked from the command palette
+    bool scroll_to_eval_bar_    = false;             // Settings › Appearance at the evaluation bar's line (#246)
     struct Heard {
         std::size_t game  = 0;
         std::size_t plies = 0;

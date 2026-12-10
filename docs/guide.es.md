@@ -309,7 +309,7 @@ retira (y su copia, salvo que otro motor la tenga). El logo puede cambiarse mien
 logotipos estén desactivados, la ficha lo dice, con *Mostrar los logotipos*.
 
 ### El aspecto del tablero y la entrada de jugadas
-<!-- en: the-boards-display-and-input 7607688d -->
+<!-- en: the-boards-display-and-input a1fb9c8e -->
 
 En una vista para estudiar, *Apariencia* tiene las opciones propias del espacio Ajedrez para sus tableros (el Tablero
 de estudio, las partidas jugadas en él, la presentación de una lista); los tableros del espacio Motores conservan sus
@@ -317,6 +317,12 @@ coordenadas en las casillas, y su entrada:
 
 - **Coordenadas**: *Ninguna*, *En las casillas* (como antes) o *Alrededor del tablero*, las letras debajo de él y las
   cifras a su izquierda, con el tablero un poco más pequeño para dejarles sitio.
+- **Barra de evaluación**: *Junto al tablero* (por defecto) u *Oculta*. La barra a la izquierda del Tablero muestra la
+  evaluación del análisis, si no la de la última jugada que la tenga; oculta, su espacio pasa al tablero, y la pestaña
+  Análisis, el gráfico y las flechas se quedan como están. Un clic derecho en la barra ofrece *Ocultar la barra de
+  evaluación*, y Ctrl+K tiene *Ocultar la barra de evaluación* y *Mostrar la barra de evaluación*; recién ocultada, una
+  línea bajo el tablero dice cómo volver a mostrarla, hasta la jugada siguiente. El Tablero del espacio Motores conserva
+  su barra.
 - **Jugadas**: una pieza se desliza hasta su casilla, *Sin animación*, *Rápido*, *Normal* (por defecto) o *Lento*: las
   jugadas hechas, las jugadas recorridas con las flechas, las del rival. Una pieza soltada con el ratón no vuelve a
   deslizarse.

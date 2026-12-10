@@ -308,7 +308,7 @@ cartella `logos` del profilo, quindi l'originale può essere spostato o cancella
 gioca. Finché i loghi sono disattivati, la scheda lo dice, con *Mostra i loghi*.
 
 ### Visualizzazione della scacchiera e inserimento delle mosse
-<!-- en: the-boards-display-and-input 7607688d -->
+<!-- en: the-boards-display-and-input a1fb9c8e -->
 
 In una vista per lo studio, *Aspetto* ha le scelte proprie dello spazio Scacchi per le sue scacchiere (la Scacchiera
 per lo studio, le partite giocate lì, la presentazione di una lista); le scacchiere dello spazio Motori mantengono le
@@ -316,6 +316,12 @@ coordinate nelle case, e il loro modo di inserire le mosse:
 
 - **Coordinate**: *Nessuna*, *Nelle case* (come prima) o *Intorno alla scacchiera*, le lettere sotto di essa e le
   cifre alla sua sinistra, con la scacchiera un po' più piccola per far loro posto.
+- **Barra di valutazione**: *Accanto alla scacchiera* (il valore predefinito) o *Nascosta*. La barra a sinistra della
+  Scacchiera mostra la valutazione dell'analisi, altrimenti quella dell'ultima mossa che ne ha una; nascosta, il suo
+  spazio va alla scacchiera, e la scheda Analisi, il grafico e le frecce restano come sono. Un clic destro sulla barra
+  propone *Nascondi la barra di valutazione*, e Ctrl+K ha *Nascondi la barra di valutazione* e *Mostra la barra di
+  valutazione*; appena nascosta, una riga sotto la scacchiera dice come riportarla, fino alla mossa successiva. La
+  Scacchiera dello spazio Motori mantiene la sua barra.
 - **Mosse**: un pezzo scivola sulla sua casa, *Senza animazione*, *Veloce*, *Normale* (il valore predefinito) o
   *Lenta*: le mosse giocate, le mosse ripercorse con le frecce, quelle dell'avversario. Un pezzo posato con il mouse
   non scivola una seconda volta.

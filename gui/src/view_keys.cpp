@@ -359,6 +359,8 @@ std::vector<App::SettingChange> App::defaultChanges(DefaultsScope scope) const {
                                                            : TR("In the squares");
         };
         add(TR("Coordinates"), coords(s.coordinates), coords(d.coordinates));
+        const auto bar = [](bool shown) -> std::string { return shown ? TR("Beside the board") : TR("Hidden"); };
+        add(TR("Evaluation bar"), bar(s.eval_bar), bar(d.eval_bar));
         add(TR("Moves animated"), fmt::format("{} ms", s.animation_ms), fmt::format("{} ms", d.animation_ms));
         add(TR("One click is enough"), onOff(s.one_click), onOff(d.one_click));
         add(TR("Always promote to a queen"), onOff(s.auto_queen), onOff(d.auto_queen));

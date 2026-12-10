@@ -317,7 +317,7 @@ kann; *Entfernen* nimmt es weg (und seine Kopie, sofern keine andere Engine sie 
 während die Engine spielt. Solange die Logos aus sind, sagt die Karte es, mit *Logos anzeigen*.
 
 ### Anzeige und Eingabe des Bretts
-<!-- en: the-boards-display-and-input 7607688d -->
+<!-- en: the-boards-display-and-input a1fb9c8e -->
 
 In einer Ansicht fürs Studium hat die *Darstellung* eigene Einstellungen des Bereichs Schach für seine Bretter (das
 Brett fürs Studium, die dort gespielten Partien, die Vorführung einer Liste); die Bretter des Bereichs Engines behalten
@@ -325,6 +325,12 @@ ihre Koordinaten in den Feldern und ihre Eingabe:
 
 - **Koordinaten**: *Keine*, *In den Feldern* (wie bisher) oder *Um das Brett*, die Buchstaben darunter und die Ziffern
   links davon, das Brett dafür etwas kleiner.
+- **Bewertungsbalken**: *Neben dem Brett* (der Standard) oder *Ausgeblendet*. Der Balken links vom Brett zeigt die
+  Bewertung der Analyse, sonst die des letzten Zuges, der eine hat; ausgeblendet geht sein Platz an das Brett, und der
+  Tab Analyse, die Grafik und die Pfeile bleiben, wie sie sind. Ein Rechtsklick auf den Balken bietet *Bewertungsbalken
+  ausblenden*, und Strg+K hat *Bewertungsbalken ausblenden* und *Bewertungsbalken anzeigen*; gleich nach dem Ausblenden
+  sagt eine Zeile unter dem Brett bis zum nächsten Zug, wie er zurückkommt. Das Brett des Bereichs Engines behält seinen
+  Balken.
 - **Züge**: Eine Figur gleitet auf ihr Feld, *Nicht animiert*, *Schnell*, *Normal* (der Standard) oder *Langsam*: die
   gespielten Züge, die mit den Pfeiltasten durchgegangenen, die des Gegners. Eine mit der Maus abgesetzte Figur gleitet
   nicht noch einmal.

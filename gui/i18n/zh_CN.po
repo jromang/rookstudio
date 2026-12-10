@@ -3254,6 +3254,9 @@ msgstr "狂暴：用时减半，获胜时多得 1 分；须在您走第一步之
 msgid "Beside a tournament"
 msgstr "与锦标赛并行时"
 
+msgid "Beside the board"
+msgstr "棋盘旁边"
+
 msgid "Beside the moves:"
 msgstr "着法旁显示："
 
@@ -6141,6 +6144,12 @@ msgstr "评估"
 msgid "Evaluation"
 msgstr "评估"
 
+msgid "Evaluation bar"
+msgstr "评估条"
+
+msgid "Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."
+msgstr "评估条已隐藏：可通过 Ctrl+K 或 设置 › 外观 恢复。"
+
 msgid "Evaluations [%eval]"
 msgstr "评估 [%eval]"
 
@@ -7482,6 +7491,9 @@ msgid "Held: {} move, the draw kept"
 msgid_plural "Held: {} moves, the draw kept"
 msgstr[0] "守和：坚持了 {} 步，保住和局"
 
+msgid "Hidden"
+msgstr "隐藏"
+
 msgid "Hidden after the 10th move"
 msgstr "第 10 回合后隐藏"
 
@@ -7520,6 +7532,9 @@ msgstr "隐藏已删除的对局"
 
 msgid "Hide the engines' logos"
 msgstr "隐藏引擎标志"
+
+msgid "Hide the evaluation bar"
+msgstr "隐藏评估条"
 
 msgid "Hide the navigation buttons"
 msgstr "隐藏导航按钮"
@@ -15384,6 +15399,9 @@ msgstr "设置 > 机器：将本机的 {} 程序复制到 {}，在那里设置�
 msgid "Settings of its own"
 msgstr "自己的设置"
 
+msgid "Settings › Appearance…"
+msgstr "设置 › 外观…"
+
 msgid "Settings › Electronic board"
 msgstr "设置 › 电子棋盘"
 
@@ -15477,6 +15495,9 @@ msgstr "显示已删除的对局"
 
 msgid "Show the engines' logos"
 msgstr "显示引擎标志"
+
+msgid "Show the evaluation bar"
+msgstr "显示评估条"
 
 msgid "Show the game's clocks on it, against an engine or on Lichess"
 msgstr "在它上面显示对局的棋钟，与引擎对弈或在 Lichess 上时"
@@ -16833,6 +16854,9 @@ msgstr "无法读取备份：{}"
 msgid "The backup is cancelled."
 msgstr "备份已取消。"
 
+msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
+msgstr "棋盘左侧的评估条：显示分析的评分，没有分析时显示最近一个带评分的着法的评分。隐藏后，它的位置让给棋盘；“分析”标签页、图表和箭头保持不变。用于引擎分析的棋盘保留评估条。也可以右键点击评估条，或在 Ctrl+K 中操作。"
+
 msgid "The batch under way"
 msgstr "进行中的这一批"
 
@@ -17535,6 +17559,9 @@ msgstr "此标签页中引擎的评分：按走棋方视角（fastchess 写入 P
 
 msgid "The evaluation after each move"
 msgstr "每步之后的评估"
+
+msgid "The evaluation bar: the analysis's score, else that of the last move that has one. Right click: hide it."
+msgstr "评估条：显示分析的评分，没有分析时显示最近一个带评分的着法的评分。右键点击：隐藏它。"
 
 msgid "The evaluation curve is left out: the window is too low for it."
 msgstr "评估曲线已隐藏：窗口高度不够。"

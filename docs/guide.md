@@ -280,6 +280,11 @@ there, the display of a list); the Engines space's boards keep their coordinates
 
 - **Coordinates**: *None*, *In the squares* (as before), or *Around the board*, the letters below it and the figures
   on its left, the board a little smaller for them.
+- **Evaluation bar**: *Beside the board* (the default) or *Hidden*. The bar at the left of the Board shows the
+  analysis's score, else that of the last move that has one; hidden, its room goes to the board, and the Analysis tab,
+  the graph and the arrows stay as they are. A right click on the bar offers *Hide the evaluation bar*, and Ctrl+K has
+  *Hide the evaluation bar* and *Show the evaluation bar*; just hidden, a line under the board says how to bring it
+  back, until the next move. The Engines space's Board keeps its bar.
 - **Moves**: a piece slides to its square, *Not animated*, *Fast*, *Normal* (the default) or *Slow*: the moves played,
   the moves gone through with the arrows, the opponent's. A piece dropped with the mouse does not slide again.
 - **Input**: *One click is enough* plays a piece that has a single legal move on a click on it, and moves a piece to

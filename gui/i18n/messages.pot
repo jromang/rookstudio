@@ -3287,6 +3287,9 @@ msgstr ""
 msgid "Beside a tournament"
 msgstr ""
 
+msgid "Beside the board"
+msgstr ""
+
 msgid "Beside the moves:"
 msgstr ""
 
@@ -6196,6 +6199,12 @@ msgstr ""
 msgid "Evaluation"
 msgstr ""
 
+msgid "Evaluation bar"
+msgstr ""
+
+msgid "Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."
+msgstr ""
+
 msgid "Evaluations [%eval]"
 msgstr ""
 
@@ -7546,6 +7555,9 @@ msgid_plural "Held: {} moves, the draw kept"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Hidden"
+msgstr ""
+
 msgid "Hidden after the 10th move"
 msgstr ""
 
@@ -7583,6 +7595,9 @@ msgid "Hide the deleted games"
 msgstr ""
 
 msgid "Hide the engines' logos"
+msgstr ""
+
+msgid "Hide the evaluation bar"
 msgstr ""
 
 msgid "Hide the navigation buttons"
@@ -15502,6 +15517,9 @@ msgstr ""
 msgid "Settings of its own"
 msgstr ""
 
+msgid "Settings › Appearance…"
+msgstr ""
+
 msgid "Settings › Electronic board"
 msgstr ""
 
@@ -15595,6 +15613,9 @@ msgid "Show the deleted games"
 msgstr ""
 
 msgid "Show the engines' logos"
+msgstr ""
+
+msgid "Show the evaluation bar"
 msgstr ""
 
 msgid "Show the game's clocks on it, against an engine or on Lichess"
@@ -16975,6 +16996,9 @@ msgstr ""
 msgid "The backup is cancelled."
 msgstr ""
 
+msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
+msgstr ""
+
 msgid "The batch under way"
 msgstr ""
 
@@ -17680,6 +17704,9 @@ msgid "The engines' scores in this tab: from the side to move's point of view, a
 msgstr ""
 
 msgid "The evaluation after each move"
+msgstr ""
+
+msgid "The evaluation bar: the analysis's score, else that of the last move that has one. Right click: hide it."
 msgstr ""
 
 msgid "The evaluation curve is left out: the window is too low for it."

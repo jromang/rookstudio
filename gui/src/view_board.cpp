@@ -151,6 +151,16 @@ struct LineBoard final : chess::Board {
     explicit LineBoard(const chess::Board& board) : chess::Board(board) {}
 };
 
+// `text` cut to `room` pixels, an ellipsis at its end when it was longer, never inside a character.
+std::string fittedText(std::string text, float room) {
+    if (ImGui::CalcTextSize(text.c_str()).x <= room) return text;
+    while (!text.empty() && ImGui::CalcTextSize((text + "…").c_str()).x > room) {
+        while (!text.empty() && (static_cast<unsigned char>(text.back()) & 0xC0) == 0x80) text.pop_back();
+        if (!text.empty()) text.pop_back();
+    }
+    return text + "…";
+}
+
 }  // namespace
 
 i18n::Language notationLanguage() {
@@ -788,6 +798,28 @@ char markColourKey() {
 }
 
 }  // namespace
+
+bool App::boardShowsBar() const { return !chessBoard() || appearance::current().eval_bar; }
+
+float App::boardBarSpace(float size) const { return boardShowsBar() ? evalBarSpace(size) : 0.0f; }
+
+void App::setEvalBar(bool shown) {
+    auto s     = appearance::current();
+    s.eval_bar = shown;
+    applyAppearance(s);
+    eval_bar_note_pending_ = !shown;
+    eval_bar_note_.reset();
+}
+
+void App::drawEvalBarMenu() {
+    if (!ImGui::BeginPopup("##eval_bar_menu")) return;
+    if (ImGui::MenuItem(TR("Hide the evaluation bar"))) setEvalBar(false);
+    if (ImGui::MenuItem(TR("Settings › Appearance…"))) {
+        page_               = Page::Settings;
+        scroll_to_eval_bar_ = true;
+    }
+    ImGui::EndPopup();
+}
 
 void App::boardMark(chess::Square from, chess::Square to) {
     auto& b           = board_;
@@ -1487,6 +1519,8 @@ void App::drawBoardPage() {
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
+    // Without its evaluation bar (#246), the board takes the bar's room where the width is what limits it.
+    if (!boardShowsBar()) size = std::floor(std::min(size + evalBarSpace(size), std::max(px(200), avail.y - under)));
     // The letters and figures around the board take their room from it (#192).
     if (chessBoard() && appearance::current().coordinates == appearance::Coordinates::Outside)
         size = std::floor(size - coordinatesMargin(size));
@@ -2328,6 +2362,7 @@ void App::drawBoardColumn(float size) {
             break;
         }
     }
+    if (!boardShowsBar()) decor.eval_white = -1.0f;  // hidden (#246)
     // Without the board's analysis, each analysis of the game's best move here, in its colour.
     const bool on_main = b.line < 0 || boardMainPly() == b.ply;
     if (!fresh && side_arrows.empty() && b.settings.arrows && on_main) {
@@ -2539,6 +2574,18 @@ void App::drawBoardColumn(float size) {
         // The piece dragged, at the pointer.
         if (dragging && b.drag) drawDraggedPiece(atlas_, board.at(b.drag->from), size);
     }
+    // The evaluation bar (#246): its tooltip, and a right click on it offers to hide it.
+    if (chessBoard() && decor.eval_white >= 0.0f) {
+        const ImVec2 m    = ImGui::GetMousePos();
+        const bool on_bar = ImGui::IsWindowHovered() && m.x >= top.x && m.x < top.x + evalBarSpace(size) &&
+                            m.y >= top.y && m.y < top.y + size;
+        if (on_bar && ImGui::IsMouseClicked(ImGuiMouseButton_Right))
+            ImGui::OpenPopup("##eval_bar_menu");
+        else if (on_bar && ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+            ImGui::SetTooltip("%s", TR("The evaluation bar: the analysis's score, else that of the last move that has "
+                                       "one. Right click: hide it."));
+    }
+    drawEvalBarMenu();
     drawPromotionPopup(pick);  // the piece a pawn becomes
 
     if (strips)
@@ -2561,11 +2608,11 @@ void App::drawBoardColumn(float size) {
         auto* dl   = ImGui::GetWindowDrawList();
         auto label = b.preview->label + (b.preview->hover ? "" : "  ·  " + std::string(TR("Esc or a click: the game")));
         ImVec2 ts  = ImGui::CalcTextSize(label.c_str());
-        ImVec2 p0(top.x + evalBarSpace(size) + px(8), top.y + px(8));
+        ImVec2 p0(top.x + boardBarSpace(size) + px(8), top.y + px(8));
         float h = ts.y + px(8), w = ts.x + px(16);
         int alpha = 215;
         if (chessBoard()) {
-            const float room = size - evalBarSpace(size) - px(16);  // as wide as the board at most, then "…"
+            const float room = size - boardBarSpace(size) - px(16);  // as wide as the board at most, then "…"
             if (ts.x > room) {
                 while (!label.empty() && ImGui::CalcTextSize((label + "…").c_str()).x > room) {
                     while (!label.empty() && (static_cast<unsigned char>(label.back()) & 0xC0) == 0x80)
@@ -2576,12 +2623,28 @@ void App::drawBoardColumn(float size) {
                 ts = ImGui::CalcTextSize(label.c_str());
             }
             const bool over_strip = boardStrips();  // else over the whole line
-            p0    = over_strip ? ImVec2(top.x + evalBarSpace(size), above.y) : ImVec2(info_at.x, info_at.y - px(2));
+            p0    = over_strip ? ImVec2(top.x + boardBarSpace(size), above.y) : ImVec2(info_at.x, info_at.y - px(2));
             h     = over_strip ? ImGui::GetFrameHeight() : ImGui::GetTextLineHeight() + px(4);
             w     = over_strip ? ts.x + px(16) : size;
             alpha = over_strip ? 215 : 255;
         }
         dl->AddRectFilled(p0, ImVec2(p0.x + w, p0.y + h), IM_COL32(20, 24, 32, alpha), px(6));
+        dl->AddText(ImVec2(p0.x + px(8), p0.y + (h - ts.y) / 2), IM_COL32(240, 243, 248, 255), label.c_str());
+    }
+    // The bar just hidden (#246): how to bring it back, over the line under the board until a move is made.
+    if (eval_bar_note_pending_) {
+        eval_bar_note_         = board.hash();
+        eval_bar_note_pending_ = false;
+    }
+    if (eval_bar_note_ && (boardShowsBar() || *eval_bar_note_ != board.hash())) eval_bar_note_.reset();
+    if (eval_bar_note_ && !(line_board && b.preview)) {
+        auto* dl = ImGui::GetWindowDrawList();
+        const auto label =
+            fittedText(TR("Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."), size - px(16));
+        const ImVec2 ts = ImGui::CalcTextSize(label.c_str());
+        const ImVec2 p0(info_at.x, info_at.y - px(2));
+        const float h = ImGui::GetTextLineHeight() + px(4);
+        dl->AddRectFilled(p0, ImVec2(p0.x + size, p0.y + h), IM_COL32(20, 24, 32, 255), px(6));
         dl->AddText(ImVec2(p0.x + px(8), p0.y + (h - ts.y) / 2), IM_COL32(240, 243, 248, 255), label.c_str());
     }
 
@@ -3003,7 +3066,7 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
     const ui::TopicRegion region(guide::topics::BoardPlayers);
     const auto& b   = board_;
     const auto& g   = b.game;
-    const float bar = evalBarSpace(size);
+    const float bar = boardBarSpace(size);
     auto* dl        = ImGui::GetWindowDrawList();
     const ImVec2 p  = ImGui::GetCursorScreenPos();
     const float h   = ImGui::GetFrameHeight();

@@ -254,6 +254,7 @@ TEST_CASE("appearance: the Chess space's display, input and sounds read back fro
     appearance::Settings s;
     // The defaults: the coordinates in the squares as before, no sound on the study Board, the clock where it runs.
     CHECK(s.coordinates == appearance::Coordinates::Inside);
+    CHECK(s.eval_bar);  // the evaluation bar shown, as before (#246)
     CHECK(s.animation_ms == 160);
     CHECK_FALSE(s.one_click);
     CHECK_FALSE(s.auto_queen);
@@ -262,6 +263,7 @@ TEST_CASE("appearance: the Chess space's display, input and sounds read back fro
     CHECK_FALSE(s.sound_table.has(appearance::SoundKind::LowClock, appearance::SoundPlace::Live));
 
     s.coordinates   = appearance::Coordinates::Outside;
+    s.eval_bar      = false;
     s.animation_ms  = 300;
     s.one_click     = true;
     s.auto_queen    = true;
@@ -278,6 +280,7 @@ TEST_CASE("appearance: the Chess space's display, input and sounds read back fro
     s.dark_board.custom.texture = appearance::Texture::Walnut;
     nlohmann::json j            = s;
     CHECK(j["coordinates"] == "outside");
+    CHECK(j["eval_bar"] == false);
     CHECK(j["board_dark"]["texture"] == "walnut");
     appearance::Settings back = j.get<appearance::Settings>();
     CHECK(back == s);
@@ -288,8 +291,10 @@ TEST_CASE("appearance: the Chess space's display, input and sounds read back fro
     j["animation_ms"]  = 100;
     j["notation_size"] = 120;
     j["sound_table"]   = "loud";
+    j["eval_bar"]      = "no";
     back               = j.get<appearance::Settings>();
     CHECK(back.coordinates == appearance::Coordinates::Inside);
+    CHECK(back.eval_bar);
     CHECK(back.animation_ms == 80);
     CHECK(back.notation_size == 115);
     CHECK(back.sound_table == appearance::SoundTable{});

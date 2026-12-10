@@ -3320,6 +3320,9 @@ msgstr "Берсерк: половина вашего времени и очко
 msgid "Beside a tournament"
 msgstr "Во время турнира"
 
+msgid "Beside the board"
+msgstr "Рядом с доской"
+
 msgid "Beside the moves:"
 msgstr "Рядом с ходами:"
 
@@ -6251,6 +6254,12 @@ msgstr "Оц."
 msgid "Evaluation"
 msgstr "Оценка"
 
+msgid "Evaluation bar"
+msgstr "Шкала оценки"
+
+msgid "Evaluation bar hidden: Ctrl+K or Settings › Appearance brings it back."
+msgstr "Шкала оценки скрыта: вернуть её можно через Ctrl+K или Параметры › Внешний вид."
+
 msgid "Evaluations [%eval]"
 msgstr "Оценки [%eval]"
 
@@ -7610,6 +7619,9 @@ msgstr[0] "Удержано: {} ход, ничья сохранена"
 msgstr[1] "Удержано: {} хода, ничья сохранена"
 msgstr[2] "Удержано: {} ходов, ничья сохранена"
 
+msgid "Hidden"
+msgstr "Скрыта"
+
 msgid "Hidden after the 10th move"
 msgstr "Скрыты после 10-го хода"
 
@@ -7648,6 +7660,9 @@ msgstr "Скрыть удалённые партии"
 
 msgid "Hide the engines' logos"
 msgstr "Скрыть логотипы движков"
+
+msgid "Hide the evaluation bar"
+msgstr "Скрыть шкалу оценки"
 
 msgid "Hide the navigation buttons"
 msgstr "Скрыть кнопки навигации"
@@ -15620,6 +15635,9 @@ msgstr "Настройки > Машины: копирует программу {
 msgid "Settings of its own"
 msgstr "Собственные настройки"
 
+msgid "Settings › Appearance…"
+msgstr "Параметры › Внешний вид…"
+
 msgid "Settings › Electronic board"
 msgstr "Параметры › Электронная доска"
 
@@ -15715,6 +15733,9 @@ msgstr "Показать удалённые партии"
 
 msgid "Show the engines' logos"
 msgstr "Показать логотипы движков"
+
+msgid "Show the evaluation bar"
+msgstr "Показать шкалу оценки"
 
 msgid "Show the game's clocks on it, against an engine or on Lichess"
 msgstr "Показывать на них часы партии, против движка или на Lichess"
@@ -17117,6 +17138,9 @@ msgstr "Не удалось прочитать резервную копию: {}
 msgid "The backup is cancelled."
 msgstr "Резервное копирование отменено."
 
+msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
+msgstr "Шкала слева от доски: оценка анализа, иначе оценка последнего хода, у которого она есть. Когда шкала скрыта, её место отдаётся доске; вкладка «Анализ», график и стрелки остаются. Пространство «Движки» сохраняет свою шкалу. Также щелчком правой кнопкой по шкале и через Ctrl+K."
+
 msgid "The batch under way"
 msgstr "Текущий пакет"
 
@@ -17827,6 +17851,9 @@ msgstr "Оценки движков на этой вкладке: с точки 
 
 msgid "The evaluation after each move"
 msgstr "Оценка после каждого хода"
+
+msgid "The evaluation bar: the analysis's score, else that of the last move that has one. Right click: hide it."
+msgstr "Шкала оценки: оценка анализа, иначе оценка последнего хода, у которого она есть. Щелчок правой кнопкой: скрыть её."
 
 msgid "The evaluation curve is left out: the window is too low for it."
 msgstr "Кривая оценки скрыта: окно слишком низкое для неё."

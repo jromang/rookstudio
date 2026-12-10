@@ -75,7 +75,7 @@ void App::rebuildPieces() {
 
 void App::drawBoardPreview(ui::Theme theme, float size) {
     BoardDecor decor;
-    decor.eval_white = -1.0f;
+    decor.eval_white = chessBoard() && appearance::current().eval_bar ? 0.5f : -1.0f;  // the Board's bar (#246)
     decor.last_move  = chess::Move::make<chess::Move::NORMAL>(chess::Square(chess::File(0), chess::Rank(6)),
                                                               chess::Square(chess::File(0), chess::Rank(5)));
     decor.colours    = appearance::boardColours(theme);
@@ -112,6 +112,22 @@ bool App::drawChessDisplaySettings(appearance::Settings& s, float label) {
             {{appearance::Coordinates::None, TR("No coordinates")},
              {appearance::Coordinates::Inside, TR("In the squares")},
              {appearance::Coordinates::Outside, TR("Around the board")}});
+    ui::topic(guide::topics::BoardDisplay);
+
+    // The evaluation bar beside the Board (#246): shown, or its room given to the board.
+    ImGui::Spacing();
+    if (scroll_to_eval_bar_) {
+        ImGui::SetScrollHereY(0.3f);
+        scroll_to_eval_bar_ = false;
+    }
+    ui::label(TR("Evaluation bar"), label);
+    ImGui::BeginGroup();
+    choices("eval_bar", s.eval_bar, {{true, TR("Beside the board")}, {false, TR("Hidden")}});
+    ImGui::EndGroup();
+    ImGui::SetItemTooltip("%s", TR("The bar at the left of the Board: the analysis's score, else that of the last move "
+                                   "that has one. Hidden, its room goes to the board; the Analysis tab, the graph and "
+                                   "the arrows stay. The Engines space keeps its bar. Also from a right click on the "
+                                   "bar, and in Ctrl+K."));
     ui::topic(guide::topics::BoardDisplay);
 
     ImGui::Spacing();
@@ -655,7 +671,7 @@ void App::drawAppearanceSettings(float label) {
     ImGui::EndGroup();
 
     // The board of the theme chosen above, as every board will show it.
-    ui::sameLineOrWrap(preview, px(32));
+    ui::sameLineOrWrap(preview + (chessBoard() && s.eval_bar ? evalBarSpace(preview) : 0.0f), px(32));
     drawBoardPreview(appearance_theme_, preview);
     ImGui::PopID();
 

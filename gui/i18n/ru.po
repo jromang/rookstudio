@@ -1547,6 +1547,9 @@ msgstr "Турнир из этой позиции…"
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr "Здесь идёт турнир: он сохраняет свои потоки ({}), анализ берёт не больше {}."
 
+msgid "A tournament is running"
+msgstr "Идёт турнир"
+
 msgid "A tournament is running: the analysis competes with its games ({} threads)."
 msgstr "Идёт турнир: анализ конкурирует с его партиями ({} потоков)."
 

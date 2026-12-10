@@ -4,6 +4,7 @@
 #define DOCTEST_CONFIG_IMPLEMENT
 #include <doctest/doctest.hpp>
 
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -43,6 +44,12 @@ int main(int argc, char** argv) {
 #ifndef _WIN32
     // A write to an engine that just died (one that never starts, one that crashes) must not end the tests.
     std::signal(SIGPIPE, SIG_IGN);
+#endif
+    // The tournaments of the tests, and of the programs they start, leave the machine's sleep be (keep_awake.hpp).
+#ifdef _WIN32
+    _putenv_s("FCG_NO_KEEP_AWAKE", "1");
+#else
+    setenv("FCG_NO_KEEP_AWAKE", "1", 1);
 #endif
 
     // The book adapter: the tests start the engines that have a book of their own through the program, as the program

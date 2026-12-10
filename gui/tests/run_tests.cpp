@@ -28,6 +28,7 @@
 #include "engines.hpp"
 #include "free_ports.hpp"
 #include "headless.hpp"
+#include "keep_awake.hpp"
 #include "mock_engines.hpp"
 #include "net.hpp"
 #include "own_temp.hpp"
@@ -587,6 +588,29 @@ TEST_CASE("a round robin of three engines plays every pairing and shows every na
     CHECK(fastchess::config::TournamentConfig->startup_time == ENGINE_STARTUP_TIME);
     // Nor be stopped at once by a stop flag left behind by the run.
     CHECK_FALSE(fastchess::atomic::stop.load());
+}
+
+TEST_CASE("a tournament keeps the machine awake while it plays, and lets go of it at its end") {
+    std::vector<std::string> holds;
+    int releases = 0;
+    setKeepAwakeSystem({[&](const std::string& why) {
+                            holds.push_back(why);
+                            return true;
+                        },
+                        [&] { ++releases; }});
+    struct Restore {
+        ~Restore() { setKeepAwakeSystem({}); }
+    } restore;
+
+    const auto root = fs::temp_directory_path() / "fcg-run-tests-awake";
+    fcg::test::removeAll(root);
+    Harness h;
+    REQUIRE(h.run.start(randomSetup(4), randomEngines(), topologyFromCores({{0, 0}, {0, 1}}), root).empty());
+    REQUIRE(h.waitFinished());
+    CHECK(h.games.size() == 4);
+    CHECK(holds == std::vector<std::string>{"A tournament is running"});
+    CHECK(releases == 1);
+    CHECK_FALSE(keptAwake());
 }
 
 #ifndef _WIN32

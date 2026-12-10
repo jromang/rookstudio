@@ -1533,6 +1533,9 @@ msgstr "Um torneio a partir desta posição…"
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr "Um torneio está em andamento aqui: ele mantém seus {} threads, a análise usa no máximo {}."
 
+msgid "A tournament is running"
+msgstr "Um torneio está em andamento"
+
 msgid "A tournament is running: the analysis competes with its games ({} threads)."
 msgstr "Um torneio está em andamento: a análise compete com as partidas dele ({} threads)."
 

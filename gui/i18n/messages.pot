@@ -1533,6 +1533,9 @@ msgstr ""
 msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr ""
 
+msgid "A tournament is running"
+msgstr ""
+
 msgid "A tournament is running: the analysis competes with its games ({} threads)."
 msgstr ""
 

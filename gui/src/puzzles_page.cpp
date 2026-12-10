@@ -17,6 +17,7 @@
 #include <charconv>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <ctime>
 #include <map>
 #include <random>
@@ -728,6 +729,11 @@ void PuzzlesPage::addFocusWords(FocusWords& words, const std::string& w) {
             }
         }
     });
+    words.on({"puzzles-hint=*"}, [&] {
+        // puzzles-hint=N: the ladder of hints of the puzzle asked climbed to its step N (#209), each step on the way.
+        const int step = std::atoi(w.c_str() + 13);
+        for (int i = 0; i < 4 && puzzle_ && puzzle_->ladder.shown < step; ++i) puzzleHint();
+    });
     words.on({"puzzles-series", "puzzles-series=*"}, [&] {
         // puzzles-series[=THEME]: a series of the offline puzzles at once, of THEME (a Lichess key) or any.
         loadChoice();
@@ -976,8 +982,11 @@ void PuzzlesPage::askPuzzle() {
     if (p.queue.empty()) return endOfQueue();
     p.again = std::any_of(p.outcomes.begin(), p.outcomes.end(), [&](const auto& o) { return o.puzzle == p.current; });
     p.step  = 0;
-    p.hint = p.hinted = p.retry = p.shown = p.hovered = p.next_again = false;
-    p.solution_shown                                                 = 0;
+    p.retry = p.shown = p.hovered = p.next_again = false;
+    p.hinted                                     = 0;
+    p.ladder                                     = {};
+    p.ladder_step                                = static_cast<std::size_t>(-1);
+    p.solution_shown                             = 0;
     p.played.clear();
     p.phase = PuzzlePhase::Asking;
     showPuzzlePosition(p.current, 0);
@@ -1019,14 +1028,14 @@ void PuzzlesPage::puzzleAnswer(chess::Move move) {
     switch (answer) {
         case PuzzleAnswer::Right:
             ++p.step;
-            p.hint     = false;
             p.phase    = PuzzlePhase::Reply;
             p.reply_at = Clock::now();
             break;
         case PuzzleAnswer::Solved:
             p.step     = p.play->solution.size();
             p.answered = Clock::now();
-            if (!p.retry && !p.practice) puzzleGrade(!p.hinted);
+            // After the moment or the idea, solved (graded hard, no rating gain); after the piece or the move, missed.
+            if (!p.retry && !p.practice) puzzleGrade(puzzleHintCost(p.hinted) != PuzzleHintCost::Missed);
             p.phase = PuzzlePhase::Right;
             break;
         case PuzzleAnswer::Wrong:
@@ -1066,6 +1075,9 @@ void PuzzlesPage::puzzleGrade(bool win) {
     result.rating = puzzle.rating;
     result.themes = puzzle.themes;
     result.ms     = static_cast<int64_t>(std::min(p.seconds, 600.0) * 1000);
+    result.hints  = p.hinted;
+    // Solved after the moment or the idea (#209): graded hard, the rating left as it is.
+    const bool rated = !win || p.hinted == 0;
     // The puzzle itself, for "Your puzzles" (#155), with the move played when it was missed.
     result.openings = puzzle.openings;
     result.fen      = puzzle.fen;
@@ -1075,19 +1087,19 @@ void PuzzlesPage::puzzleGrade(bool win) {
     switch (p.source) {
         case PuzzleRun::Source::Offline: {
             const auto before = puzzleRating();
-            const auto after  = ratedAfter(before, puzzle.rating, puzzle.deviation, win, now);
+            const auto after  = rated ? ratedAfter(before, puzzle.rating, puzzle.deviation, win, now) : before;
             record.rating     = after;
             p.rating_before   = before.glicko.rating;
             p.rating_after    = after.glicko.rating;
             result.before     = p.rating_before;
             result.after      = p.rating_after;
-            if (!scripted) (void)writePuzzleRating(puzzlesFolder(), after);
+            if (!scripted && rated) (void)writePuzzleRating(puzzlesFolder(), after);
             break;
         }
         case PuzzleRun::Source::Online:
             result.online = true;
             if (auto* batch = onlineBatch()) {
-                batch->answer(puzzle.id, win);
+                batch->answer(puzzle.id, win, rated);
                 saveOnlineBatch();
                 if (batch->complete()) sendOnlineResults();  // the batch done: its results go in one request
             }
@@ -1096,11 +1108,10 @@ void PuzzlesPage::puzzleGrade(bool win) {
             result.review = true;
             auto it       = record.cards.find(puzzle.id);
             if (it == record.cards.end()) break;
-            // Right Good, after a hint Hard, wrong Again: a puzzle of several moves takes its time, unlike a
+            // Right Good, after the moment or the idea Hard (#209: a hint used to make it missed, Again, and this grade
+            // could not happen), wrong or after the piece Again: a puzzle of several moves takes its time, unlike a
             // repertoire's move, so the time does not make it hard.
-            const auto rating = !win       ? study::fsrs::Rating::Again
-                                : p.hinted ? study::fsrs::Rating::Hard
-                                           : study::fsrs::Rating::Good;
+            const auto rating = puzzleReviewGrade(win, p.hinted);
             it->second.card   = trainingScheduler().review(it->second.card, rating, now);
             p.next_review     = it->second.card.due;
             // Back within the hour (missed again): asked again a few puzzles later in the series.
@@ -1149,9 +1160,24 @@ void PuzzlesPage::puzzleRetry() {
     p.phase = PuzzlePhase::Asking;
     p.retry = true;
     p.shown = false;
-    p.hint  = false;
+    p.ladder.shown = 0;  // its steps again from the first, the puzzle no longer counting
     p.played.clear();
     p.asked = Clock::now();
+}
+
+void PuzzlesPage::syncLadder() {
+    auto& p = *puzzle_;
+    if (!p.play || p.ladder_step == p.step) return;
+    p.ladder      = puzzleLadder(*p.play, p.step, p.puzzles[p.current].themes);
+    p.ladder_step = p.step;
+}
+
+void PuzzlesPage::puzzleHint() {
+    if (!puzzle_) return;
+    auto& p = *puzzle_;
+    if (p.phase != PuzzlePhase::Asking || !p.play || (p.race && !p.practice) || app_.liveGameOn()) return;
+    syncLadder();
+    if (p.ladder.climb()) p.hinted = std::max(p.hinted, p.ladder.shown);
 }
 
 void PuzzlesPage::puzzleSolutionStep() {
@@ -1881,14 +1907,13 @@ void PuzzlesPage::recordExercise(bool win) {
     const auto now = app_.now();
     auto& r        = c->results[place];
     if (!p.retry && !p.practice) {
-        if (r.tries == 0) r.first_right = win;
+        if (r.tries == 0) r.first_right = win && p.hinted == 0;  // solved after a hint: not right at once (#209)
         ++r.tries;
         r.last = now;
         // The day's review: its card graded; otherwise a miss gets one, when the collection asks for it.
         if (p.source == PuzzleRun::Source::Review) {
             if (const auto it = c->cards.find(place); it != c->cards.end()) {
-                it->second = trainingScheduler().review(
-                    it->second, win ? study::fsrs::Rating::Good : study::fsrs::Rating::Again, now);
+                it->second    = trainingScheduler().review(it->second, puzzleReviewGrade(win, p.hinted), now);
                 p.next_review = it->second.due;
             }
         } else if (!win && c->review) {
@@ -1968,7 +1993,7 @@ void PuzzlesPage::exerciseJudged() {
     if (p.race && !p.practice) return raceAnswered(p.admitted);
     if (p.admitted) {
         p.step = p.play->solution.size();
-        if (!p.retry && !p.practice) puzzleGrade(!p.hinted);
+        if (!p.retry && !p.practice) puzzleGrade(puzzleHintCost(p.hinted) != PuzzleHintCost::Missed);
         p.phase = PuzzlePhase::Right;
     } else {
         if (!p.retry && !p.practice) puzzleGrade(false);
@@ -2221,9 +2246,17 @@ void PuzzlesPage::drawWoodpeckerColumn() {
         }
     }
     ImGui::Dummy(ImVec2(0, px(4)));
+    if (p.phase == PuzzlePhase::Asking) syncLadder();
+    const bool asking = p.phase == PuzzlePhase::Asking && p.ladder_step == p.step;
+    if (ui::hintButton(asking ? p.ladder : HintLadder{}, asking, TR("The hint comes at your move."))) puzzleHint();
+    ImGui::SameLine();
     if (ImGui::Button(TR("I don't know · Space"))) puzzleDontKnow();
     ImGui::SameLine();
     if (ImGui::Button(TR("Pause · Esc"))) return finishPuzzles(true);
+    if (asking) {
+        const ui::TopicRegion hints(guide::topics::Hints);
+        ui::hintSteps(p.ladder, hintCostText(HintKind::Woodpecker, p.hinted));
+    }
     ImGui::Dummy(ImVec2(0, px(4)));
     wrapped(
         TR("The clock counts the time spent on the puzzles, not the pauses: Esc pauses the cycle, Home and the page "
@@ -2495,7 +2528,7 @@ void PuzzlesPage::puzzleKeys() {
             if (escape) {
                 finishPuzzles(true);
             } else if (!app_.liveGameOn()) {
-                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) p.hint = p.hinted = true;
+                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) puzzleHint();
                 if (plain && ImGui::IsKeyPressed(ImGuiKey_Space, false))
                     puzzleDontKnow();
                 else
@@ -2644,8 +2677,14 @@ void PuzzlesPage::drawPuzzleBoard(float size) {
     const bool question = p.play && ply == static_cast<int>(p.play->first() + p.step);
     switch (p.phase) {
         case PuzzlePhase::Asking:
-            if (p.hint && p.play && p.step < p.play->solution.size())
-                marks.tints.push_back({p.play->solution[p.step].from(), markColour('B', true)});
+            // The ladder of hints (#209): the piece's square ringed, then the move's two squares, in blue.
+            if (question && p.ladder_step == p.step) {
+                if (p.ladder.ringShown()) marks.rings.push_back({*p.ladder.piece, markColour('B', false)});
+                if (p.ladder.moveShown()) {
+                    marks.tints.push_back({p.ladder.move->from(), markColour('B', true)});
+                    marks.tints.push_back({displayedTarget(*p.ladder.move), markColour('B', true)});
+                }
+            }
             break;
         case PuzzlePhase::Right:
             if (last_move) {
@@ -2741,9 +2780,10 @@ void PuzzlesPage::drawPuzzleColumn() {
             ImGui::PopFont();
             wrapped(TR("Play on the board, or type the move and press Enter."), true);
             app_.drawMoveField();
-            if (ImGui::Button(TR("A hint · Alt+H"))) p.hint = p.hinted = true;
-            if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", TR("H alone begins a move of the h-pawn: the hint is under Alt."));
+            if (p.phase == PuzzlePhase::Asking) syncLadder();
+            const bool asking = p.phase == PuzzlePhase::Asking && p.ladder_step == p.step;
+            if (ui::hintButton(asking ? p.ladder : HintLadder{}, asking, TR("The hint comes at your move.")))
+                puzzleHint();
             ImGui::SameLine();
             if (ImGui::Button(TR("I don't know · Space"))) puzzleDontKnow();
             ImGui::SameLine();
@@ -2752,9 +2792,10 @@ void PuzzlesPage::drawPuzzleColumn() {
                 endTinted();
                 return;
             }
-            wrapped(p.hinted ? TR("The piece to play is on the square in blue; the puzzle counts as missed.")
-                             : TR("The hint shows the piece to play; the puzzle then counts as missed."),
-                    true);
+            {
+                const ui::TopicRegion hints(guide::topics::Hints);
+                ui::hintSteps(asking ? p.ladder : HintLadder{}, hintCostText(HintKind::Puzzle, p.hinted));
+            }
             endTinted();
             ImGui::Dummy(ImVec2(0, px(4)));
             wrapped(TR("The engine, the tree and your notes are hidden during the question; the puzzle's themes stay "
@@ -2814,9 +2855,11 @@ void PuzzlesPage::drawPuzzleColumn() {
             if (p.retry || p.practice)
                 after = TR("Played again: it no longer counts.");
             else if (p.source == PuzzleRun::Source::Offline)
-                after = p.hinted
+                after = puzzleHintCost(p.hinted) == PuzzleHintCost::Missed
                             ? trf("After a hint: missed. Your rating {}", ratingChange(p.rating_before, p.rating_after))
-                            : trf("Your rating {}", ratingChange(p.rating_before, p.rating_after));
+                        : p.hinted > 0 ? std::string(TR("Solved after a hint: it counts as hard, and your rating stays "
+                                                        "as it is."))
+                                       : trf("Your rating {}", ratingChange(p.rating_before, p.rating_after));
             else if (p.source == PuzzleRun::Source::Online)
                 after = TR("Its result goes to Lichess at the batch's end.");
             else if (p.source == PuzzleRun::Source::Collection)

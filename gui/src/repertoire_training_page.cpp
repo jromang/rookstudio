@@ -489,11 +489,16 @@ void RepertoireTrainingPage::askTrainingCard() {
     auto& t      = *training_;
     const auto i = t.session ? t.session->current() : std::nullopt;
     if (!i) return finishTraining(false);
-    showTrainingCard(t.session->cards()[*i]);
+    const auto& card = t.session->cards()[*i];
+    showTrainingCard(card);
+    {
+        auto at  = startBoard(t.start_fen);
+        t.ladder = play(at, card.line) ? repertoireLadder(at, card.moves, card.comment, card.important) : HintLadder{};
+    }
     t.position = t.session->asked();
     t.again    = t.session->askedAgain();
     t.phase    = Ask::Asking;
-    t.hint     = false;
+    t.hinted   = 0;
     t.retry    = false;
     t.shown    = false;
     t.hovered  = false;
@@ -527,7 +532,7 @@ void RepertoireTrainingPage::trainingGrade(bool right) {
     const auto i         = *t.session->current();
     const auto key       = t.session->cards()[i].key;
     t.seconds            = since(t.asked);
-    t.rating             = study::gradeOf(right, t.hint, t.seconds);
+    t.rating             = hintedGrade(right, t.hinted, t.seconds);  // after the move (step 4): Again (#209)
     const auto now       = app_.now();
     t.graded             = t.session->grade(t.rating, t.played, now);
     t.graded_at          = now;
@@ -567,12 +572,19 @@ void RepertoireTrainingPage::trainingRetry() {
     if (t.phase != Ask::Wrong || !t.session || !t.session->current()) return;
     app_.askAgainAt(static_cast<int>(t.session->cards()[*t.session->current()].line.size()));
     t.phase = Ask::Asking;
-    t.retry = true;
-    t.shown = false;
-    t.hint  = false;
+    t.retry        = true;
+    t.shown        = false;
+    t.ladder.shown = 0;
     t.played.clear();
     t.added.reset();
     t.asked = Clock::now();
+}
+
+void RepertoireTrainingPage::trainingHint() {
+    if (!training_) return;
+    auto& t = *training_;
+    if (t.phase != Ask::Asking || app_.liveGameOn()) return;
+    if (t.ladder.climb()) t.hinted = std::max(t.hinted, t.ladder.shown);
 }
 
 void RepertoireTrainingPage::trainingNext() {
@@ -693,7 +705,7 @@ void RepertoireTrainingPage::trainingKeys() {
             if (escape) {
                 finishTraining(true);
             } else if (!app_.liveGameOn()) {
-                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) t.hint = true;
+                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) trainingHint();
                 if (plain && ImGui::IsKeyPressed(ImGuiKey_Space, false))
                     trainingDontKnow();
                 else
@@ -822,12 +834,11 @@ void RepertoireTrainingPage::drawTrainingBoard(float size) {
     const bool question = card && ply == static_cast<int>(card->line.size());
     switch (t.phase) {
         case Ask::Asking:
-            // The hint: the piece to play, in blue.
-            if (t.hint && card && !card->moves.empty()) {
-                auto at = startBoard(t.start_fen);
-                if (play(at, card->line))
-                    if (const auto m = moveOf(at, card->moves.front()); m != chess::Move::NO_MOVE)
-                        decor.tints.push_back({m.from(), markColour('B', true)});
+            // The ladder of hints (#209): the piece's square ringed, then the move's two squares, in blue.
+            if (question && t.ladder.ringShown()) decor.rings.push_back({*t.ladder.piece, markColour('B', false)});
+            if (question && t.ladder.moveShown()) {
+                decor.tints.push_back({t.ladder.move->from(), markColour('B', true)});
+                decor.tints.push_back({shownTarget(*t.ladder.move), markColour('B', true)});
             }
             break;
         case Ask::Right:
@@ -925,9 +936,7 @@ void RepertoireTrainingPage::drawTrainingColumn() {
                        "hidden during the question; they come back with the answer."),
                     true);
             app_.drawMoveField();
-            if (ImGui::Button(TR("A hint · Alt+H"))) t.hint = true;
-            if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", TR("H alone begins a move of the h-pawn: the hint is under Alt."));
+            if (ui::hintButton(t.ladder)) trainingHint();
             ImGui::SameLine();
             if (ImGui::Button(TR("I don't know · Space"))) trainingDontKnow();
             ImGui::SameLine();
@@ -936,9 +945,10 @@ void RepertoireTrainingPage::drawTrainingColumn() {
                 endTinted();
                 return;
             }
-            wrapped(t.hint ? TR("The piece to play is on the square in blue; the answer counts as hard.")
-                           : TR("The hint shows the piece to play; the answer then counts as hard."),
-                    true);
+            {
+                const ui::TopicRegion hints(guide::topics::Hints);
+                ui::hintSteps(t.ladder, hintCostText(HintKind::Repertoire, t.hinted));
+            }
             endTinted();
             break;
         }
@@ -961,7 +971,7 @@ void RepertoireTrainingPage::drawTrainingColumn() {
                                                  : whenText(t.graded.after.card.due - t.graded_at);
                 const auto took = ui::formatDuration(t.seconds);
                 when = t.rating == Rating::Good ? trf("Right at the first try, in {}: next review {}.", took, next)
-                       : t.hint                 ? trf("Right after a hint, in {}: next review {}.", took, next)
+                       : t.hinted > 0           ? trf("Right after a hint, in {}: next review {}.", took, next)
                                                 : trf("Right in {}, more than 20 s: next review {}.", took, next);
             }
             wrapped(when, true);

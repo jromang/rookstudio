@@ -99,6 +99,10 @@ class RepertoireTrainingPage final : public TrainingKind {
     [[nodiscard]] bool hidesAids() const override;
     [[nodiscard]] bool keptAside() const override { return training_ && training_->aside; }
     [[nodiscard]] const char* guideTopic() const override;
+    [[nodiscard]] bool hintOffered() const override {
+        return training_ && training_->phase == TrainingRun::Phase::Asking && training_->ladder.next() != 0;
+    }
+    void sessionHint() override { trainingHint(); }
 
    private:
     // Each repertoire's cards and memories, counted for the day.
@@ -124,6 +128,7 @@ class RepertoireTrainingPage final : public TrainingKind {
     void trainingAnswer(chess::Move move);  // a move played on the board or typed
     void trainingGrade(bool right);         // the first answer to the card asked, kept
     void trainingDontKnow();
+    void trainingHint();  // the ladder's next step (#209), as Alt+H gives it
     void trainingRetry();
     void trainingNext();
     void trainingAdd();  // the move played added to the repertoire (Ctrl+Z takes it back)

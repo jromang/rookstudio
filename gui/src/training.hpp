@@ -20,6 +20,8 @@
 #include <study/game.hpp>
 #include <study/training.hpp>
 
+#include "hint_ladder.hpp"
+
 namespace fcg {
 
 struct TrainingFile {
@@ -85,7 +87,10 @@ struct TrainingRun {
     std::size_t position = 0;      // its place in the session: "position 3 of 17"
     bool again           = false;  // answered earlier in the session, and asked again
     std::chrono::steady_clock::time_point started, asked, answered;
-    bool hint  = false;
+    // The ladder of hints of the position asked (#209), and the highest step climbed: 1–3 make the answer hard, 4
+    // brings it back soon.
+    HintLadder ladder;
+    int hinted = 0;
     bool retry = false;  // played again after a wrong answer: not graded again
     bool shown = false;  // "I don't know": the move shown without one played
     std::string played;  // the move played, in SAN

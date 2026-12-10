@@ -1602,6 +1602,40 @@ bool App::applyChessFocusWord(const std::string& w) {
         play_part_ = 0;
         if (w == "play-start") startEngineGame();
     });
+    words.on({"play-warning", "play-warning=*"}, [&] {
+        // play-warning[=FEN]: a game against the library's engine from FEN (the mockup's Italian position by default),
+        // the user White, the warning before a losing move and the hints on (#209); play-move=UCI plays a move then.
+        ReplayGame start;
+        start.start_fen = w.size() > 13
+                              ? w.substr(13)
+                              : std::string("r2qr1k1/bpp2pp1/p1npbn1p/4p3/4P3/1BPP1N1P/PP3PP1/R1BQRNK1 w - - 4 12");
+        openOnBoard(start, 0, false, "–", false);
+        auto& s      = playSettings();
+        s.from_board = true;
+        s.warn       = true;
+        s.hints      = true;
+        s.colour     = 0;
+        s.handicap   = Handicap::None;
+        s.openings   = Openings::Own;
+        if (!engineNamed(s.engine))
+            for (const auto& e : engines_)
+                if (!e.inactive) {
+                    s.engine = e.name;
+                    break;
+                }
+        startEngineGame();
+    });
+    words.on({"play-hint"}, [&] { engineGameHint(); });  // the ladder of hints of the game against an engine (#209)
+    words.on({"play-move=*"}, [&] {  // play-move=UCI: the user's move in the game against an engine, as if played
+        if (!engine_game_ || !board_.match) return;
+        const auto& game = board_.match_state.current;
+        const auto board = boardAt(game, board_.chess960, static_cast<int>(game.moves.size()));
+        try {
+            const auto move = chess::uci::uciToMove(board, w.substr(10));
+            if (move != chess::Move::NO_MOVE) boardMove(move);
+        } catch (const std::exception&) {
+        }
+    });
     words.on({"play-lichess"}, [&] {  // the Play page's "On Lichess" part (#84)
         page_      = Page::Play;
         play_part_ = 1;

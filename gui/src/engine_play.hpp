@@ -65,15 +65,18 @@ struct PlaySettings {
     bool from_board   = false;  // from the Board page's position, else the start position
     Handicap handicap = Handicap::None;
     bool takebacks    = true;   // taking a move back allowed (counted)
-    bool hints        = false;  // HINTS a game
-    std::string games_folder;   // the database the games go into ("My games against engines"), made at the first
-    int part = 0;               // the page's part shown last: 0 against an engine, 1 on Lichess (#84)
+    bool hints        = false;  // HINTS a game: the ladder of hints opened at HINTS positions at most (#209)
+    // A warning before a losing move (#209): the analysis engine weighs the moves while the user thinks, a move losing
+    // 2 pawns or more, or the expected result, held before the engine sees it. Never on Lichess (fair play).
+    bool warn = false;
+    std::string games_folder;  // the database the games go into ("My games against engines"), made at the first
+    int part = 0;              // the page's part shown last: 0 against an engine, 1 on Lichess (#84)
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
-                                                handicap, takebacks, hints, games_folder, part)
+                                                handicap, takebacks, hints, warn, games_folder, part)
 
-inline constexpr int HINTS              = 3;  // a game, when hints are allowed
+inline constexpr int HINTS              = 3;  // positions a game where the ladder of hints opens, when allowed
 inline constexpr uint64_t OPENING_LEAST = 5;  // a database's move played fewer times is left to the engine
 
 [[nodiscard]] PlaySettings readPlaySettings(const std::filesystem::path& profile);
@@ -163,12 +166,14 @@ struct PlayedGame {
     int plies     = 0;
     int takebacks = 0;
     int hints     = 0;
+    int warnings  = 0;      // losing moves held by the warning (#209): its result counted apart, as with aids
     bool aids     = false;  // shown during the game: its result is not counted
     std::string handicap;   // its Handicap tag
     std::string key;        // reviewKey(): the exercises of its mistakes found by it
     std::string final_fen;  // where it ended
     std::string database;   // where it was saved; empty when it was not
 };
+// Its line as before #209, `warnings` added only when there were some (appendPlayedGame()).
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlayedGame, at, engine, strength, openings, white, result, termination,
                                                 plies, takebacks, hints, aids, handicap, key, final_fen, database)
 
@@ -178,11 +183,12 @@ void appendPlayedGame(const std::filesystem::path& folder, const PlayedGame& gam
 // 1 the user won, 0 drew, -1 lost; none for a game without a result.
 [[nodiscard]] std::optional<int> userScore(const PlayedGame& game);
 
-// The user's games against an engine at a level: those with a result and without aids counted, those with aids
-// apart; the last one lost.
+// The user's games against an engine at a level: those with a result, without aids nor warnings counted, those with
+// aids apart, those with warnings apart too (#209); the last one lost.
 struct PlayTally {
     int games = 0, won = 0, drawn = 0, lost = 0;
     int with_aids = 0;
+    int with_warnings = 0;
     std::optional<PlayedGame> last_lost;
 };
 [[nodiscard]] PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& engine,
@@ -211,6 +217,8 @@ struct KeptGame {
     std::array<GameClock, 2> clocks;                    // White's and Black's time control
     int takebacks  = 0;
     int hints_used = 0;
+    int warnings   = 0;        // losing moves held (#209)
+    std::vector<int> despite;  // the plies of the moves played despite a warning
     bool aids      = false;
     int last_book  = -1;  // the ply of the engine's last move from its openings
     bool book_out  = false;

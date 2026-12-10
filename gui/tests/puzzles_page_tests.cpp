@@ -652,6 +652,73 @@ TEST_CASE("puzzles page: a series of the database on the Board, a right answer a
     CHECK(app.left.empty());
 }
 
+TEST_CASE(
+    "puzzles page: the ladder of hints, solved after the idea hard without a rating gain, missed after the piece") {
+    ScratchDir profile("puzzles-hints");
+    ScratchDir files("puzzles-hints-files");
+    const auto file = files / "lichess_db_puzzle.csv.zst";
+    std::ofstream(file, std::ios::binary) << database(madePuzzles(6, 209));
+    FakeApp app(profile);
+    PuzzlesPage page(app);
+    page.startOffline(file.string());
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return page.storeState().ready;
+        },
+        60s));
+    FocusWords words("puzzles-series");
+    page.addFocusWords(words, "puzzles-series");
+    REQUIRE(page.onBoard());
+    const auto* run = page.series();
+    REQUIRE(run);
+    Frames frames;
+    frames.draw(app, boardPage(page));
+    CHECK(page.hintOffered());
+
+    // The moment, then the idea, Alt+H after Alt+H (#209): its themes say a fork.
+    page.puzzleHint();
+    CHECK(run->ladder.shown == HINT_MOMENT);
+    CHECK_FALSE(run->ladder.moment.empty());
+    FocusWords two("puzzles-hint=2");
+    page.addFocusWords(two, "puzzles-hint=2");
+    REQUIRE(two.applied());
+    CHECK(run->ladder.shown == HINT_IDEA);
+    CHECK(run->ladder.idea.rfind("A fork", 0) == 0);
+    CHECK(run->hinted == HINT_IDEA);
+    frames.draw(app, boardPage(page));
+    // Solved: kept as solved, with its hints, the rating left as it was.
+    const auto first = run->puzzles[run->current];
+    page.sessionMove(moveAt(app, first.moves[1]));
+    CHECK(run->phase == PuzzleRun::Phase::Right);
+    auto& record = page.puzzleRecord();
+    REQUIRE(record.results.size() == 1);
+    CHECK(record.results[0].win);
+    CHECK(record.results[0].hints == HINT_IDEA);
+    REQUIRE(record.rating);
+    CHECK(record.rating->glicko.rating == doctest::Approx(1500));
+    CHECK(record.cards.count(first.id) == 0);
+
+    // The next one: up to the piece, then solved: missed, as the hint was before the ladder; its card for tomorrow.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->phase == PuzzleRun::Phase::Asking);
+    CHECK(run->hinted == 0);
+    for (int i = 0; i < 3; ++i) page.puzzleHint();
+    CHECK(run->ladder.shown == HINT_PIECE);
+    CHECK(run->ladder.ringShown());
+    frames.draw(app, boardPage(page));
+    const auto second = run->puzzles[run->current];
+    page.sessionMove(moveAt(app, second.moves[1]));
+    REQUIRE(record.results.size() == 2);
+    CHECK_FALSE(record.results[1].win);
+    CHECK(record.results[1].hints == HINT_PIECE);
+    CHECK(record.cards.count(second.id) == 1);
+    CHECK(record.rating->glicko.rating < 1500);
+    // Read back from the profile.
+    const auto kept = readPuzzleRecord(profile / "puzzles");
+    CHECK(kept.results == record.results);
+}
+
 // The puzzle asked in a race played to its end: the solver's moves, the opponent's replies played by the page.
 void solveAsked(FakeApp& app, PuzzlesPage& page, Frames& frames) {
     const auto* run = page.series();

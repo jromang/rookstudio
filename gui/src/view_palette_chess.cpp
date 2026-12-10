@@ -15,6 +15,7 @@
 #include "analysis_projects_page.hpp"
 #include "app.hpp"
 #include "assistant_service.hpp"
+#include "board_session.hpp"
 #include "board_text.hpp"
 #include "i18n.hpp"
 #include "key_bindings.hpp"
@@ -429,8 +430,20 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     // The repertoire's tree and Train from here (#180): from the Board's position, or the tree's row chosen.
     addRepertoireTreeCommands(add);
     addRepertoireGamesCommands(add);  // a game into the repertoire, In your lines, a position followed (#178)
+    // The ladder of hints of the exercise holding the Board (#209): its next step.
+    if (const auto* session = boardSession(); session && session->hintOffered())
+        add(TR("The next hint"), "Alt+H", [this] {
+            if (auto* s = boardSession()) s->sessionHint();
+        });
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
+    // The Play page's warning before a losing move (#209), for the next game; never while a live game is on Lichess.
+    if (!liveGameOn())
+        add(playSettings().warn ? TR("Stop warning me before a losing move") : TR("Warn me before a losing move"),
+            TR("Play"), [this] {
+                playSettings().warn = !playSettings().warn;
+                savePlaySettings();
+            });
     if (engine_game_ && !engine_game_->over && !engine_game_->waiting && board_.match && board_.match_state.running) {
         add(TR("Offer a draw"), TR("Play"), [this] { board_.match->offerDraw(); });
         add(TR("Resign the game…"), TR("Play"), [this] {
@@ -440,6 +453,11 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         if (engine_game_->kept.settings.takebacks)
             add(TR("Take a move back"), "Ctrl+Z", [this] { engineGameTakeBack(); });
         if (engine_game_->kept.settings.hints) add(TR("A hint"), "Alt+H", [this] { engineGameHint(); });
+        // The move a warning holds (#209): think again, or play it.
+        if (engine_game_->held) {
+            add(TR("Think again: the move held taken back"), TR("Esc"), [this] { engineGameThinkAgain(); });
+            add(TR("Play the move held anyway"), TR("Enter"), [this] { engineGamePlayAnyway(); });
+        }
         if (!engine_game_->aids)
             add(TR("Show the aids, the game marked “with aids”"), TR("Play"), [this] { showEngineGameAids(); });
     }

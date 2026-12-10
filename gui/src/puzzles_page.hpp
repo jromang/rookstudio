@@ -71,6 +71,10 @@ class PuzzlesPage final : public TrainingKind {
     // A series of a theme (the Endgames part's mates): of the database on the disk, else of the account's batch when
     // the account allows it; false when there are neither (offline chosen, nothing started).
     bool startTheme(const std::string& theme);
+    // The ladder of hints of the move asked (#209): its next step, as Alt+H gives it; none in a race, nor outside the
+    // question.
+    void puzzleHint();
+
     // The day's review: the missed puzzles due today and after; their series, the longest overdue first (false when
     // none is due); their share of "Review all" (TrainingKind): one step, "Next: 4 missed puzzles", "Only the puzzles".
     [[nodiscard]] ReviewCount reviewCount() override;
@@ -152,6 +156,11 @@ class PuzzlesPage final : public TrainingKind {
     [[nodiscard]] bool hidesAids() const override;
     [[nodiscard]] bool keptAside() const override { return puzzle_ && puzzle_->aside; }
     [[nodiscard]] const char* guideTopic() const override;
+    [[nodiscard]] bool hintOffered() const override {
+        return puzzle_ && puzzle_->phase == PuzzleRun::Phase::Asking && puzzle_->play &&
+               (!puzzle_->race || puzzle_->practice);
+    }
+    void sessionHint() override { puzzleHint(); }
 
    private:
     [[nodiscard]] std::filesystem::path puzzlesFolder() const { return app_.profileDir() / "puzzles"; }
@@ -185,6 +194,7 @@ class PuzzlesPage final : public TrainingKind {
                             std::size_t played);  // the board at the question, `played` solution moves after
     void puzzleAnswer(chess::Move move);
     void puzzleGrade(bool win);  // the first answer to the puzzle asked, kept
+    void syncLadder();           // the ladder of the move asked, made when that move changed
     void puzzleDontKnow();
     void puzzleRetry();
     void puzzleSolutionStep();  // the solution, a move at a time

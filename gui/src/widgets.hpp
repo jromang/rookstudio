@@ -23,6 +23,10 @@
 
 #include "ui.hpp"
 
+namespace fcg {
+struct HintLadder;
+}
+
 namespace fcg::ui {
 
 // `a` drawn towards `b` by `t` (0: `a`, 1: `b`), opaque.
@@ -60,6 +64,13 @@ struct Tint {
 // endTinted(), or use the Tinted guard.
 void beginTinted(const char* id, ImU32 tone, const Tint& tint = {});
 void endTinted();
+
+// The ladder of hints (#209, hint_ladder.hpp): its button, saying what the next step gives (Alt+H is the page's), true
+// when clicked, `enabled` false greying it (`why` its tooltip then); and the steps shown, those still to come by their
+// title alone, and `cost` under them, muted.
+bool hintButton(const HintLadder& ladder, bool enabled = true, const std::string& why = {},
+                const char* id = "##hint_ladder");
+void hintSteps(const HintLadder& ladder, const std::string& cost);
 
 // A move numbered as one reads it: "12.Nf3", "12…Nf6". The move in SAN with the language's letters, or `shown` as it is
 // (already in the letters it is to be shown in).

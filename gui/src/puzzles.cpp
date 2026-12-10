@@ -331,6 +331,7 @@ PuzzleRecord readPuzzleRecord(const fs::path& folder) {
                 r.fen    = j.value("fen", "");
                 r.game   = j.value("game", "");
                 r.played = j.value("played", "");
+                r.hints  = j.value("hints", 0);
                 if (!r.id.empty()) out.add(r);
             } catch (const std::exception&) {
                 ++wrong;
@@ -374,6 +375,7 @@ void appendPuzzleResult(const fs::path& folder, const PuzzleResult& r) {
     if (!r.moves.empty()) line["moves"] = r.moves;
     if (!r.game.empty()) line["game"] = r.game;
     if (!r.played.empty()) line["played"] = r.played;
+    if (r.hints > 0) line["hints"] = r.hints;
     (void)appendJsonLine(folder / "results.jsonl", line);
 }
 

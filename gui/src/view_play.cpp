@@ -462,20 +462,7 @@ void App::pollEngineGame() {
     if (!engine_game_) return;
     auto& g = *engine_game_;
     auto& b = board_;
-    // A hint: the analysis engine's move, shown as an arrow until the game moves on.
-    if (g.hint) {
-        g.hint->poll();
-        if (g.hint->finished() && g.hint->position() == g.hint_position && !g.hint_move && g.hint_ply >= 0) {
-            auto board      = boardAt(b.match_state.current, b.chess960,
-                                      std::min(g.hint_ply, static_cast<int>(b.match_state.current.moves.size())));
-            const auto move = chess::uci::uciToMove(board, g.hint->bestmove());
-            chess::Movelist legal;
-            chess::movegen::legalmoves(legal, board);
-            if (move != chess::Move::NO_MOVE && std::find(legal.begin(), legal.end(), move) != legal.end())
-                g.hint_move = move;
-            g.hint_position = {};
-        }
-    }
+    if (g.hint) g.hint->poll();
     if (g.waiting || g.over) return;
     if (!b.match) {  // gone with the board's games: nothing to finish
         g.over   = true;
@@ -484,7 +471,35 @@ void App::pollEngineGame() {
         return;
     }
     const auto& st = b.match_state;
-    if (g.hint_move && g.hint_ply != static_cast<int>(st.current.moves.size())) g.hint_move.reset();
+    const int ply  = static_cast<int>(st.current.moves.size());
+    // The ladder, the move weighed and the warning belong to the position they were made for (#209).
+    if (g.hint_ply >= 0 && g.hint_ply != ply) {
+        g.ladder        = {};
+        g.ladder_wanted = false;
+        g.hint_ply      = -1;
+    }
+    if (g.held && g.held->ply != ply) g.held.reset();
+    if (g.pending && g.pending_ply != ply) {
+        g.pending.reset();
+        g.check = false;
+    }
+    engineGameSearch();
+    if (g.pending) engineGameJudgeMove();
+    // The ladder opened: made once the search has looked a second, its first step shown.
+    if (g.ladder_wanted && g.hint && g.search_ply == ply && !g.check && !g.hint->lines().empty() &&
+        g.hint->position() == analysisPosition(st.current, b.chess960, ply) &&
+        (g.hint->finished() || g.hint->searchSeconds() >= 1.0)) {
+        const auto board = boardAt(st.current, b.chess960, ply);
+        std::optional<chess::Move> last;
+        bool took = false;
+        if (ply > 0) {
+            last = st.current.moves[static_cast<std::size_t>(ply - 1)].move;
+            took = boardAt(st.current, b.chess960, ply - 1).isCapture(*last);
+        }
+        g.ladder        = analysedLadder(board, last, took, g.hint->lines(), g.before_cp);
+        g.ladder_wanted = false;
+        g.ladder.climb();
+    }
     // Each move kept for the next launch.
     if (st.running && st.version != g.kept_at) {
         g.kept_at = st.version;
@@ -572,7 +587,9 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     auto& b = board_;
     g.over  = true;
     if (g.hint) g.hint->stop();
-    g.hint_move.reset();
+    g.ladder = {};
+    g.pending.reset();
+    g.held.reset();
     removeKeptGame(playFolder());
     g.result       = game.result;
     g.reason       = game.final_comment;
@@ -582,7 +599,14 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     // What happened during it, in its tags with its settings.
     if (g.kept.settings.takebacks) setTag(game, "Takebacks", std::to_string(takebacks));
     if (g.kept.settings.hints) setTag(game, "Hints", std::to_string(g.hints_used));
+    if (g.kept.settings.warn) setTag(game, "Warnings", std::to_string(g.warnings));
     if (g.aids) setTag(game, "Aids", "shown");
+    // The moves played despite a warning (#209), said after each.
+    for (const int ply : g.despite) {
+        if (ply < 0 || ply >= static_cast<int>(game.moves.size())) continue;
+        auto& after = game.moves[static_cast<std::size_t>(ply)].notes.after;
+        after += (after.empty() ? "" : " ") + std::string(TR("Played despite the warning."));
+    }
     const int plies = static_cast<int>(game.moves.size());
     auto& r         = g.record;
     r.at            = static_cast<int64_t>(std::time(nullptr));
@@ -595,6 +619,7 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     r.plies         = plies;
     r.takebacks     = takebacks;
     r.hints         = g.hints_used;
+    r.warnings      = g.warnings;
     r.aids          = g.aids;
     r.handicap      = game.header("Handicap");
     r.key           = reviewKey(game);
@@ -695,6 +720,8 @@ void App::keepEngineGame(bool closing) {
     }
     k.takebacks  = st.takebacks;
     k.hints_used = g.hints_used;
+    k.warnings   = g.warnings;
+    k.despite    = g.despite;
     k.aids       = g.aids;
     k.last_book  = st.last_book;
     k.book_out   = st.book_out;
@@ -721,6 +748,8 @@ void App::loadKeptEngineGame() {
     g.kept          = *kept;
     g.waiting       = true;
     g.hints_used    = kept->hints_used;
+    g.warnings      = kept->warnings;
+    g.despite       = kept->despite;
     g.aids          = kept->aids;
     g.openings_text = kept->openings_text;
     g.me            = kept->white ? game->header("White") : game->header("Black");
@@ -780,7 +809,12 @@ void App::engineGameTakeBack() {
         return;
     }
     board_.match->takeBack();
-    g.hint_move.reset();
+    g.ladder        = {};
+    g.ladder_wanted = false;
+    g.hint_ply      = -1;
+    g.pending.reset();
+    g.held.reset();
+    g.check = false;
     board_.selected.reset();
     board_.move_typed.reset();
     if (board_.line >= 0 || board_.ply != static_cast<int>(game.moves.size())) backToEngineGame();
@@ -794,33 +828,203 @@ void App::engineGameHint() {
         boardToast(TR("No hints in this game: the Play page allows them for the next one"));
         return;
     }
+    if (!b.humanTurn() || g.pending || g.held) {
+        boardToast(TR("A hint comes at your move"));
+        return;
+    }
+    const int ply = static_cast<int>(b.match_state.current.moves.size());
+    if (g.hint_ply == ply) {  // the ladder of this position: its next step, no hint more counted
+        if (!g.ladder_wanted) g.ladder.climb();
+        return;
+    }
     if (g.hints_used >= HINTS) {
         boardToast(TR("No hint left in this game"));
         return;
     }
-    if (!b.humanTurn()) {
-        boardToast(TR("A hint comes at your move"));
-        return;
-    }
-    if (g.hint_move || !g.hint_position.empty()) return;  // one shown, or being looked for
-    const auto* engine = analysisEngine();
-    if (!engine) {
+    if (!analysisEngine()) {
         boardToast(TR("A hint needs an engine for the analysis: add one on the Engines page"));
         return;
     }
+    // A position where the ladder opens counts as one hint (#209); its first step once the search looked a second.
+    ++g.hints_used;
+    g.hint_ply      = ply;
+    g.ladder        = {};
+    g.ladder_wanted = true;
+    engineGameSearch();
+}
+
+// ---------------------------------------------------------------------------
+// The search at the user's move, and the warning before a losing move (#209)
+
+namespace {
+
+constexpr int WEIGH_LINES    = 256;    // every legal move: the engine gives as many as it has
+constexpr int64_t WEIGH_MS   = 30000;  // the search while the user thinks, at most
+constexpr int WEIGH_DEPTH    = 8;      // the depth that judges a move at once
+constexpr double WEIGH_WAIT  = 1.5;    // seconds a move played early waits for that depth
+constexpr int64_t CHECK_MS   = 500;    // a move the lines lack, searched alone
+constexpr double CHECK_BOUND = 3.0;    // seconds after which a move not judged yet is played
+
+}  // namespace
+
+void App::engineGameSearch() {
+    auto& g         = *engine_game_;
+    auto& b         = board_;
+    const auto& st  = b.match_state;
+    const int ply   = static_cast<int>(st.current.moves.size());
+    const bool all  = g.kept.settings.warn && !liveGameOn();
+    const bool mine = st.running && b.humanTurn();
+    if (!mine || (!all && !g.ladder_wanted)) {
+        // The engine's turn: the search stops, not to compete with it.
+        if (g.search_ply >= 0 && g.hint && !g.pending) {
+            g.hint->halt();
+            g.search_ply = -1;
+        }
+        return;
+    }
+    if (g.check || (g.search_ply == ply && g.search_all == all)) return;  // under way, or done
+    const auto* engine = analysisEngine();
+    if (!engine) return;
     if (!g.hint) g.hint = std::make_unique<Analyser>();
     AnalysisSettings settings;
     settings.engine  = engine->name;
     settings.threads = 1;
-    settings.multipv = 1;
-    if (!g.hint->active() || g.hint->engine() != engine->name) g.hint->start(*engine, settings);
-    const auto& game = b.match_state.current;
-    g.hint_ply       = static_cast<int>(game.moves.size());
-    g.hint_position  = analysisPosition(game, b.chess960, g.hint_ply);
+    settings.multipv = all ? WEIGH_LINES : 2;
+    if (!g.hint->active() || g.hint->engine() != engine->name)
+        g.hint->start(*engine, settings);
+    else if (g.hint->settings().multipv != settings.multipv)
+        g.hint->update(settings);
     SearchLimit limit;
-    limit.movetime_ms = 1000;
-    g.hint->analyse(g.hint_position, limit, true);
-    ++g.hints_used;
+    limit.movetime_ms = all ? WEIGH_MS : 1000;
+    g.hint->analyse(analysisPosition(st.current, b.chess960, ply), limit, false);
+    g.search_ply = ply;
+    g.search_all = all;
+}
+
+bool App::engineGameWeighs(chess::Move move) {
+    if (!engine_game_ || engine_game_->over || engine_game_->waiting || !board_.match) return false;
+    auto& g = *engine_game_;
+    if (!g.kept.settings.warn || liveGameOn()) return false;
+    if (g.held || g.pending) return true;  // the band answers first; one move weighed at a time
+    const int ply = static_cast<int>(board_.match_state.current.moves.size());
+    if (!g.hint || g.search_ply != ply || !g.search_all) return false;  // nothing weighs it: it goes to the game
+    g.pending     = move;
+    g.pending_ply = ply;
+    g.pending_at  = ImGui::GetTime();
+    g.check       = false;
+    board_.selected.reset();
+    engineGameJudgeMove();
+    return true;
+}
+
+void App::engineGameJudgeMove() {
+    auto& g = *engine_game_;
+    auto& b = board_;
+    if (!g.pending || !g.hint) return;
+    const auto move     = *g.pending;
+    const auto uci      = chess::uci::moveToUci(move, b.chess960);
+    const auto board    = boardAt(b.match_state.current, b.chess960, g.pending_ply);
+    const double waited = ImGui::GetTime() - g.pending_at;
+    // The lines of the position the move is played in, none while the search has not begun there.
+    static const std::vector<AnalysisLine> none;
+    const bool here   = g.hint->position() == analysisPosition(b.match_state.current, b.chess960, g.pending_ply);
+    const auto& lines = here && (g.check || g.hint->whole()) ? g.hint->lines() : none;
+    const bool done   = here && g.hint->finished();
+    const auto decide = [&](int best_cp, int played_cp, const std::vector<std::string>& pv) {
+        if (!warnsBeforeMove(best_cp, played_cp)) return engineGamePlayMove(move, played_cp);
+        const std::vector<std::string> refutation(pv.size() > 1 ? pv.begin() + 1 : pv.end(), pv.end());
+        g.held = EngineGame::Held{move, g.pending_ply, warningText(board, move, refutation, best_cp, played_cp)};
+        ++g.warnings;
+        g.pending.reset();
+        if (g.check) {  // the search kept to the move: the whole one again, for the next move
+            g.check      = false;
+            g.search_ply = -1;
+        }
+        keepEngineGame(false);
+    };
+    if (g.check) {
+        // The move searched alone, against the best found before.
+        if (done && g.hint->limit().searchmoves == std::vector<std::string>{uci} && !lines.empty() &&
+            lines.front().score && !lines.front().pv.empty() && lines.front().pv.front() == uci)
+            return decide(g.check_best, warningCp(*lines.front().score), lines.front().pv);
+        if (waited < CHECK_BOUND) return;
+        return engineGamePlayMove(move, std::nullopt);  // not judged in time: played
+    }
+    const AnalysisLine* best =
+        !lines.empty() && lines.front().score && !lines.front().pv.empty() ? &lines.front() : nullptr;
+    const AnalysisLine* mine = nullptr;
+    for (const auto& l : lines)
+        if (!l.pv.empty() && l.pv.front() == uci && l.score) mine = &l;
+    if (best && mine && (std::min(best->depth, mine->depth) >= WEIGH_DEPTH || done || waited >= WEIGH_WAIT))
+        return decide(warningCp(*best->score), warningCp(*mine->score), mine->pv);
+    if (waited < WEIGH_WAIT && !done) return;  // a move played early: its depth awaited
+    if (!best) return engineGamePlayMove(move, std::nullopt);
+    // The lines lack the move (an engine giving fewer than every move): the move searched alone.
+    g.check         = true;
+    g.check_best    = warningCp(*best->score);
+    g.check_best_pv = best->pv;
+    g.pending_at    = ImGui::GetTime() - WEIGH_WAIT;
+    SearchLimit limit;
+    limit.movetime_ms = CHECK_MS;
+    limit.searchmoves = {uci};
+    g.hint->analyse(analysisPosition(b.match_state.current, b.chess960, g.pending_ply), limit, false);
+}
+
+void App::engineGamePlayMove(chess::Move move, std::optional<int> score) {
+    auto& g = *engine_game_;
+    auto& b = board_;
+    g.pending.reset();
+    g.held.reset();
+    g.check     = false;
+    g.before_cp = score;
+    if (g.hint) g.hint->halt();
+    g.search_ply = -1;
+    if (b.match && b.humanTurn()) b.match->play(chess::uci::moveToUci(move, b.chess960));
+    b.selected.reset();
+}
+
+void App::engineGameThinkAgain() {
+    if (!engine_game_ || !engine_game_->held) return;
+    engine_game_->held.reset();  // the move was never played: the piece is back, the warning counted
+    board_.selected.reset();
+    boardToast(trf("Your move again; the warning is counted ({} in this game)", engine_game_->warnings));
+}
+
+void App::engineGamePlayAnyway() {
+    if (!engine_game_ || !engine_game_->held) return;
+    auto& g          = *engine_game_;
+    const auto moved = g.held->move;
+    g.despite.push_back(g.held->ply);
+    engineGamePlayMove(moved, std::nullopt);
+}
+
+float App::engineWarningHeight() const {
+    if (!engine_game_ || !engine_game_->held || engine_game_->over || !board_.watching || board_.line >= 0) return 0.0f;
+    return std::ceil(ImGui::GetTextLineHeightWithSpacing() * 2.2f + ImGui::GetFrameHeightWithSpacing() + px(22));
+}
+
+void App::drawEngineWarning(float size) {
+    const float h = engineWarningHeight();
+    if (h <= 0.0f) return;
+    auto& g = *engine_game_;
+    const ui::TopicRegion topic(guide::topics::EngineGame);
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, mix(ImGui::GetColorU32(ImGuiCol_WindowBg), ui::WARN, 0.16f));
+    ImGui::PushStyleColor(ImGuiCol_Border, mix(ImGui::GetColorU32(ImGuiCol_WindowBg), ui::WARN, 0.7f));
+    ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, px(8));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(px(12), px(8)));
+    ImGui::BeginChild("##engine_warning", ImVec2(size, h - ImGui::GetStyle().ItemSpacing.y),
+                      ImGuiChildFlags_Borders | ImGuiChildFlags_AlwaysUseWindowPadding,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+    ImGui::TextUnformatted(g.held->text.c_str());
+    ImGui::PopFont();
+    ImGui::TextDisabled("%s", TR("Not played yet: the engine has not seen it."));
+    if (primaryButton(TR("Think again · Esc"))) engineGameThinkAgain();
+    ImGui::SameLine();
+    if (ImGui::Button(TR("Play it anyway · Enter"))) engineGamePlayAnyway();
+    ImGui::EndChild();
+    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor(2);
 }
 
 void App::engineGameResign() {
@@ -853,6 +1057,14 @@ bool App::engineGameKeys() {
     if (g.waiting) {
         if (enter) resumeEngineGame();
         boardMoveKeys();
+        return true;
+    }
+    // A losing move held (#209): Escape thinks again, Enter plays it; nothing else meanwhile.
+    if (g.held) {
+        if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))
+            engineGameThinkAgain();
+        else if (enter)
+            engineGamePlayAnyway();
         return true;
     }
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) engineGameTakeBack();
@@ -974,22 +1186,47 @@ void App::drawEngineGameCard() {
         ImGui::EndDisabled();
         tip(TR("Your last move, and the engine's answer: counted, and written in the game."));
     }
+    const int ply   = static_cast<int>(st.current.moves.size());
+    const bool open = g.kept.settings.hints && g.hint_ply == ply;  // the ladder of this position (#209)
     if (g.kept.settings.hints) {
-        const int left   = HINTS - g.hints_used;
-        const auto label = trf("Hint · Alt+H ({} left)", left);
-        ui::sameLineOrWrap(label.c_str());
-        ImGui::BeginDisabled(left <= 0 || !b.humanTurn() || g.hint_move.has_value() || !g.hint_position.empty());
-        if (ImGui::Button(fmt::format("{}###engine_hint", label).c_str())) engineGameHint();
-        ImGui::EndDisabled();
-        tip(TR("The analysis engine's move after a second's search, as an arrow: counted, and written in the game."));
+        const int left = HINTS - g.hints_used;
+        if (open) {
+            const auto label = g.ladder_wanted ? std::string(TR("A hint · Alt+H")) : g.ladder.buttonLabel();
+            ui::sameLineOrWrap(label.c_str());
+            if (ui::hintButton(g.ladder, !g.ladder_wanted && !g.held && !g.pending, {}, "##engine_hint"))
+                engineGameHint();
+        } else {
+            const auto label = trf("Hint · Alt+H ({} left)", left);
+            ui::sameLineOrWrap(label.c_str());
+            ImGui::BeginDisabled(left <= 0 || !b.humanTurn() || g.held || g.pending);
+            if (ImGui::Button(fmt::format("{}###engine_hint", label).c_str())) engineGameHint();
+            ImGui::EndDisabled();
+            tip(
+                TR("The ladder of hints: the moment, the idea, the piece, then the move as an arrow, Alt+H again for "
+                   "each. A position where it opens counts as one hint, written in the game."));
+        }
     }
     ui::sameLineOrWrap(TR("Stop##engine_game"));
     if (ImGui::Button(TR("Stop##engine_game"))) b.match->stop();
     tip(TR("The game ends without a result, saved as it is. Closing RookStudio instead keeps it for the next launch."));
-    if (!g.hint_position.empty())
+    if (open && g.ladder_wanted) {
         ImGui::TextDisabled("%s", TR("A hint: the analysis engine looks…"));
-    else if (g.hint_move)
-        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::GOOD), "%s", TR("A hint: the green arrow on the board"));
+    } else if (open) {
+        const ui::TopicRegion hints(guide::topics::Hints);
+        ui::hintSteps(g.ladder, hintCostText(HintKind::EngineGame, g.ladder.shown));
+    }
+    // The warning before a losing move (#209): the move weighed, the warnings so far.
+    if (g.pending)
+        ImGui::TextDisabled("%s", TR("Your move is weighed before the engine sees it…"));
+    else if (g.held)
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s",
+                           TR("Your move is held: the band over the board says why."));
+    if (g.kept.settings.warn)
+        wrapped(g.warnings == 0 ? std::string(TR("Warned before a losing move: none so far."))
+                                : trn("Warned before a losing move: {} so far, counted in the game.",
+                                      "Warned before a losing move: {} times so far, counted in the game.",
+                                      static_cast<uint64_t>(g.warnings), g.warnings),
+                true);
     wrapped(TR("Type your move (Nf3, Enter) or play it on the board. The engine shows nothing of its search during the "
                "game; “Resign…” asks for Enter a second time."),
             true);
@@ -1039,6 +1276,9 @@ void App::drawEngineGameEnd() {
         if (g.kept.settings.hints)
             add(g.hints_used == 0 ? std::string(TR("no hint"))
                                   : trn("{} hint", "{} hints", g.hints_used, g.hints_used));
+        if (g.kept.settings.warn)
+            add(g.warnings == 0 ? std::string(TR("no warning"))
+                                : trn("{} warning", "{} warnings", g.warnings, g.warnings));
         add(g.aids ? TR("with aids") : TR("without aids"));
         const auto& c = g.kept.clocks;
         wrapped(trf("Against {} at {}, you with {} · {} · {}.", g.kept.engine, strengthText(g.kept.strength),
@@ -1106,6 +1346,11 @@ void App::drawEngineGameEnd() {
     if (tally.with_aids > 0)
         wrapped(trn("{} game with aids, not counted.", "{} games with aids, not counted.", tally.with_aids,
                     tally.with_aids),
+                true);
+    if (tally.with_warnings > 0)
+        wrapped(trn("{} game with warnings before a losing move, counted apart.",
+                    "{} games with warnings before a losing move, counted apart.", tally.with_warnings,
+                    tally.with_warnings),
                 true);
     wrapped(TR("The next level is chosen here; nothing goes up by itself."), true);
     if (const auto* engine = engineNamed(g.kept.engine)) {
@@ -1642,10 +1887,24 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed) {
     }
     if (ImGui::Checkbox(TR("Taking a move back: allowed, counted (Ctrl+Z)"), &s.takebacks)) changed = true;
     if (ImGui::Checkbox(trf("Hints: {} a game (Alt+H)", HINTS).c_str(), &s.hints)) changed = true;
-    tip(TR("The analysis engine's move after a second's search, as an arrow: counted, and written in the game."));
+    tip(
+        TR("The ladder of hints, from the analysis engine's search: the moment, the idea, the piece, then the move as "
+           "an arrow, Alt+H again for each. A position where it opens counts as one hint, written in the game."));
+    {
+        // The warning before a losing move (#209): never while a game of the user's is played on Lichess (fair play).
+        const bool fair = liveGameOn() != nullptr;
+        ImGui::BeginDisabled(fair);
+        if (ImGui::Checkbox(TR("Warn me before a losing move"), &s.warn)) changed = true;
+        ImGui::EndDisabled();
+        tip(fair ? TR("Not while one of your games is played on Lichess: fair play.")
+                 : TR("While you think, the analysis engine weighs your moves. A move that loses 2 pawns or more "
+                      "against the best, or turns a win into a draw or a draw into a loss, is held before the engine "
+                      "sees it: think again (Esc) or play it anyway (Enter). Counted in the game's tags, such games "
+                      "are counted apart. Never on Lichess."));
+    }
     ImGui::PushTextWrapPos();
     wrapped(TR("Unequal time is a handicap too. Everything is written in the game: its start, the takebacks, the "
-               "hints."),
+               "hints, the warnings."),
             true);
     ImGui::PopTextWrapPos();
     ui::endCard();

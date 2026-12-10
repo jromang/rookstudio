@@ -35,6 +35,9 @@ class BoardSession {
     [[nodiscard]] virtual bool keptAside() const = 0;
     // The guide's section of the page (F1, the page title's `?`).
     [[nodiscard]] virtual const char* guideTopic() const = 0;
+    // The ladder of hints (#209): whether its next step can be given now, and giving it (Alt+H, Ctrl+K).
+    [[nodiscard]] virtual bool hintOffered() const { return false; }
+    virtual void sessionHint() {}
 };
 
 // What the Board was before a session took it (context::SessionBoard::takeBoard()), given back at the session's end.

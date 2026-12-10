@@ -6,6 +6,8 @@
 #include <fmt/include/fmt/format.h>
 
 #include "board_text.hpp"
+#include "hint_ladder.hpp"
+#include "i18n.hpp"
 
 namespace fcg::ui {
 
@@ -107,6 +109,52 @@ void endTinted() {
     ImGui::EndChild();
     ImGui::PopStyleVar();
     ImGui::PopStyleColor(2);
+}
+
+bool hintButton(const HintLadder& ladder, bool enabled, const std::string& why, const char* id) {
+    const bool usable = enabled && ladder.next() != 0;
+    ImGui::PushID(id);
+    ImGui::BeginDisabled(!usable);
+    ImGui::PushStyleColor(ImGuiCol_Border, ACCENT);
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 1.0f);
+    const bool clicked = ImGui::Button(fmt::format("{}###climb", ladder.buttonLabel()).c_str());
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("%s", !why.empty() && !enabled
+                                    ? why.c_str()
+                                    : TR("Four steps: the moment, the idea, the piece, the move. Alt+H again gives "
+                                         "the next one; H alone begins a move of the h-pawn."));
+    ImGui::PopID();
+    return clicked && usable;
+}
+
+void hintSteps(const HintLadder& ladder, const std::string& cost) {
+    const float unit = ImGui::GetFontSize() / 16.0f;
+    // The steps: those shown on a pale band of the accent, those to come by their title, greyed.
+    if (ladder.open()) {
+        for (int step = HINT_MOMENT; step <= HINT_MOVE; ++step) {
+            const auto text = ladder.line(step);
+            if (text.empty()) continue;
+            if (step > ladder.shown) {
+                ImGui::TextDisabled("%s", text.c_str());
+                continue;
+            }
+            const ImVec2 at = ImGui::GetCursorScreenPos();
+            const float w   = ImGui::GetContentRegionAvail().x;
+            const float h   = ImGui::CalcTextSize(text.c_str(), nullptr, false, w - 12 * unit).y + 8 * unit;
+            ImGui::GetWindowDrawList()->AddRectFilled(at, ImVec2(at.x + w, at.y + h),
+                                                      (ACCENT & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 46), 5 * unit);
+            ImGui::SetCursorScreenPos(ImVec2(at.x + 6 * unit, at.y + 4 * unit));
+            ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + w - 12 * unit);
+            ImGui::TextUnformatted(text.c_str());
+            ImGui::PopTextWrapPos();
+            ImGui::SetCursorScreenPos(ImVec2(at.x, at.y + h + 3 * unit));
+            ImGui::Dummy(ImVec2(0, 0));
+        }
+    }
+    if (!cost.empty()) wrapped(cost, true);
 }
 
 std::string numbered(const chess::Board& before, chess::Move move) {

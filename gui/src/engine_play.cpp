@@ -282,7 +282,9 @@ std::optional<tour::BookGame> bookGameOf(const ReplayGame& game, bool engine_whi
 void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
     std::error_code ec;
     fs::create_directories(folder, ec);
-    (void)appendJsonLine(folder / "games.jsonl", game);
+    nlohmann::json line = game;
+    if (game.warnings > 0) line["warnings"] = game.warnings;  // the lines without stay as they were
+    (void)appendJsonLine(folder / "games.jsonl", line);
 }
 
 std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
@@ -292,7 +294,9 @@ std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
     std::size_t wrong = 0;
     const auto cut    = forEachJsonLine(file, [&](const nlohmann::json& j) {
         try {
-            out.push_back(j.get<PlayedGame>());
+            auto g     = j.get<PlayedGame>();
+            g.warnings = j.value("warnings", 0);
+            out.push_back(std::move(g));
         } catch (const std::exception&) {
             ++wrong;
         }
@@ -319,6 +323,10 @@ PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& eng
         if (!score) continue;
         if (g.aids) {
             ++t.with_aids;
+            continue;
+        }
+        if (g.warnings > 0) {  // a losing move held (#209): apart, as games with aids
+            ++t.with_warnings;
             continue;
         }
         ++t.games;
@@ -392,6 +400,8 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
                               {"clocks", {g.clocks[0], g.clocks[1]}},
                               {"takebacks", g.takebacks},
                               {"hints_used", g.hints_used},
+                              {"warnings", g.warnings},
+                              {"despite", g.despite},
                               {"aids", g.aids},
                               {"last_book", g.last_book},
                               {"book_out", g.book_out}};
@@ -426,6 +436,8 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.clocks          = {tc.at(0).get<GameClock>(), tc.at(1).get<GameClock>()};
         g.takebacks       = j.value("takebacks", 0);
         g.hints_used      = j.value("hints_used", 0);
+        g.warnings        = j.value("warnings", 0);
+        g.despite         = j.value("despite", std::vector<int>{});
         g.aids            = j.value("aids", false);
         g.last_book       = j.value("last_book", -1);
         g.book_out        = j.value("book_out", false);

@@ -29,6 +29,7 @@
 #include <chess.hpp>
 #include <study/fsrs.hpp>
 
+#include "hint_ladder.hpp"
 #include "lichess_api.hpp"
 
 namespace fcg {
@@ -235,7 +236,11 @@ struct EndgameRun {
     bool fault_pending = false;         // the fault is shown once the tables replied
     bool fault         = false;         // a fault in this task
     bool helped        = false;         // the right move shown, a move taken back
-    bool hint          = false;         // the right move shown now
+    bool hint          = false;         // the right move shown now (the ladder's step 4)
+    // The ladder of hints of the position (#209): the tables' verdict and how many moves keep it, the endgame's idea,
+    // the move; made for `ladder_fen`. Its first two steps are free.
+    HintLadder ladder;
+    std::string ladder_fen;
     int held           = 0;             // the user's moves with the draw kept
     std::optional<int> tables_mate;     // the elementary mates: the tables' mate from the start, in moves
     std::vector<std::string> win_line;  // "See the win": the tables' line from the position before the fault

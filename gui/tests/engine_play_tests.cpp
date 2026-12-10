@@ -199,17 +199,22 @@ TEST_CASE("play: the games played, their tally, where they ended") {
         g.at       = 1700000000;
         return g;
     };
-    auto lost      = game("Gaia", "UCI_Elo 1500", true, "0-1");
+    // A game with a losing move held by the warning (#209): apart, as games with aids.
+    auto warned     = game("Gaia", "UCI_Elo 1500", true, "1-0");
+    warned.warnings = 2;
+    auto lost       = game("Gaia", "UCI_Elo 1500", true, "0-1");
     lost.final_fen = "8/5k2/8/3r4/8/2R5/5K2/8 w - - 0 50";
     lost.key       = "abc";
-    for (const auto& g : {game("Gaia", "UCI_Elo 1500", true, "1-0"), game("Gaia", "UCI_Elo 1500", false, "1-0"),
-                          game("Gaia", "UCI_Elo 1500", false, "1/2-1/2"), lost,
-                          game("Gaia", "UCI_Elo 1500", true, "1-0", true), game("Gaia", "UCI_Elo 1500", true, "*"),
-                          game("Gaia", "UCI_Elo 1600", true, "1-0"), game("Other", "UCI_Elo 1500", true, "1-0")})
+    for (const auto& g :
+         {game("Gaia", "UCI_Elo 1500", true, "1-0"), game("Gaia", "UCI_Elo 1500", false, "1-0"),
+          game("Gaia", "UCI_Elo 1500", false, "1/2-1/2"), lost, game("Gaia", "UCI_Elo 1500", true, "1-0", true),
+          game("Gaia", "UCI_Elo 1500", true, "*"), game("Gaia", "UCI_Elo 1600", true, "1-0"),
+          game("Other", "UCI_Elo 1500", true, "1-0"), warned})
         appendPlayedGame(dir, g);
     std::ofstream(dir / "games.jsonl", std::ios::app) << "a line damaged\n";
     const auto read = readPlayedGames(dir);
-    REQUIRE(read.size() == 8);
+    REQUIRE(read.size() == 9);
+    CHECK(read[8].warnings == 2);
     CHECK(read[3].final_fen == lost.final_fen);
     CHECK(read[3].key == "abc");
     CHECK(userScore(read[0]) == 1);
@@ -222,6 +227,7 @@ TEST_CASE("play: the games played, their tally, where they ended") {
     CHECK(t.drawn == 1);
     CHECK(t.lost == 2);
     CHECK(t.with_aids == 1);
+    CHECK(t.with_warnings == 1);
     REQUIRE(t.last_lost);
     CHECK(t.last_lost->key == "abc");
     CHECK(playTally(read, "Gaia", "nodes 1000").games == 0);
@@ -257,6 +263,8 @@ TEST_CASE("play: a game kept, read back, and its moves played again") {
     k.clocks            = {GameClock{60, 1}, GameClock{120, 2}};
     k.takebacks         = 2;
     k.hints_used        = 1;
+    k.warnings          = 1;
+    k.despite           = {2};
     k.aids              = true;
     k.last_book         = 2;
     k.book_out          = true;
@@ -278,6 +286,8 @@ TEST_CASE("play: a game kept, read back, and its moves played again") {
     CHECK(read->clocks[1].base_s == 120);
     CHECK(read->takebacks == 2);
     CHECK(read->hints_used == 1);
+    CHECK(read->warnings == 1);
+    CHECK(read->despite == std::vector<int>{2});
     CHECK(read->aids);
     CHECK(read->last_book == 2);
     CHECK(read->book_out);
@@ -305,6 +315,7 @@ TEST_CASE("play: the Play page's choice kept") {
     CHECK(none.engine.empty());
     CHECK(none.takebacks);
     CHECK_FALSE(none.hints);
+    CHECK_FALSE(none.warn);  // the warning before a losing move: off unless chosen (#209)
     PlaySettings s;
     s.engine       = "Gaia 4.4.3";
     s.elo          = 1800;
@@ -318,6 +329,7 @@ TEST_CASE("play: the Play page's choice kept") {
     s.from_board   = true;
     s.handicap     = Handicap::Queen;
     s.hints        = true;
+    s.warn         = true;
     s.games_folder = "/profile/databases/Mine.fcgdb";
     REQUIRE(writePlaySettings(dir, s));
     const auto read = readPlaySettings(dir);
@@ -333,6 +345,7 @@ TEST_CASE("play: the Play page's choice kept") {
     CHECK(read.from_board);
     CHECK(read.handicap == Handicap::Queen);
     CHECK(read.hints);
+    CHECK(read.warn);
     CHECK(read.games_folder == s.games_folder);
     std::ofstream(dir / "play.json") << "[1, 2";
     CHECK(readPlaySettings(dir).engine.empty());

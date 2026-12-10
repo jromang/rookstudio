@@ -834,6 +834,8 @@ void App::boardMark(chess::Square from, chess::Square to) {
 void App::boardMove(chess::Move move) {
     auto& b = board_;
     if (b.humanTurn()) {
+        // A game against an engine with the warning (#209): the move weighed before the engine sees it.
+        if (engineGameWeighs(move)) return;
         b.match->play(chess::uci::moveToUci(move, b.chess960));
         b.selected.reset();
         return;
@@ -1515,7 +1517,8 @@ void App::drawBoardPage() {
                           (boardStrips() ? ImGui::GetFrameHeightWithSpacing() * 2 : 0.0f) +
                           (chessBoard() && b.overlay_bar ? ImGui::GetFrameHeightWithSpacing() : 0.0f) +
                           videoControlsHeight() +  // a video's controls under the board (#186)
-                          lessonBarHeight();       // a lesson's recording bar (#186)
+                          lessonBarHeight() +      // a lesson's recording bar (#186)
+                          engineWarningHeight();   // the warning before a losing move, over the board (#209)
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
@@ -2435,9 +2438,25 @@ void App::drawBoardColumn(float size) {
                 decor.arrows.push_back({moves.front(), IM_COL32(205, 40, 40, 200)});
         }
     }
-    // A hint in a game against an engine (#83), in green, on the position it is for.
-    if (engine_game_ && engine_game_->hint_move && b.line < 0 && b.ply == engine_game_->hint_ply)
-        decor.arrows.push_back({*engine_game_->hint_move, IM_COL32(40, 160, 80, 210)});
+    // A game against an engine (#83): the ladder of hints on the position it is for (#209), the piece ringed in blue,
+    // then the move in a green arrow; the move the warning holds in orange, the move weighed dashed.
+    if (engine_game_ && b.line < 0 && b.ply == engine_game_->hint_ply) {
+        const auto& ladder = engine_game_->ladder;
+        if (ladder.moveShown())
+            decor.arrows.push_back({*ladder.move, IM_COL32(40, 160, 80, 210)});
+        else if (ladder.ringShown())
+            decor.rings.push_back({*ladder.piece, IM_COL32(47, 111, 222, 235)});
+    }
+    if (engine_game_ && b.line < 0 && b.ply == static_cast<int>(b.game.moves.size())) {
+        if (engine_game_->held) {
+            const auto held = engine_game_->held->move;
+            decor.tints.push_back({held.from(), IM_COL32(236, 140, 52, 150)});
+            decor.tints.push_back({shownTarget(held), IM_COL32(236, 140, 52, 150)});
+            decor.arrows.push_back({held, IM_COL32(236, 140, 52, 210)});
+        } else if (engine_game_->pending) {
+            decor.arrows.push_back({*engine_game_->pending, IM_COL32(47, 111, 222, 170), true});
+        }
+    }
     // The tree's move under the mouse or chosen (the Chess space's Tree tab), in the accent's blue.
     if (chessBoard() && tree_arrow_ && tree_arrow_->position == board.hash())
         decor.arrows.push_back({tree_arrow_->move, IM_COL32(47, 111, 222, 190)});
@@ -2514,6 +2533,8 @@ void App::drawBoardColumn(float size) {
         if (!line_board) eboardDecor(decor);  // the squares an electronic board differs on (#132)
     }
 
+    // The warning before a losing move (#209), over the board while the move is held.
+    if (!line_board) drawEngineWarning(size);
     const bool strips = boardStrips() && !line_board;
     std::vector<std::optional<int64_t>> clocks;
     const ImVec2 above = ImGui::GetCursorScreenPos();  // the room of the player strip over the board

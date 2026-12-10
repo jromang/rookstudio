@@ -99,6 +99,10 @@ class EndgamesPage final : public TrainingKind {
     [[nodiscard]] bool hidesAids() const override;
     [[nodiscard]] bool keptAside() const override { return endgame_ && endgame_->aside; }
     [[nodiscard]] const char* guideTopic() const override;
+    [[nodiscard]] bool hintOffered() const override {
+        return endgame_ && endgame_->phase == EndgameRun::Phase::Asking && endgame_->answer;
+    }
+    void sessionHint() override { endgameHint(); }
 
    private:
     [[nodiscard]] std::filesystem::path endgamesFolder() const { return app_.profileDir() / "endgames"; }
@@ -126,6 +130,8 @@ class EndgamesPage final : public TrainingKind {
     void endgameJudge(chess::Move move);
     void endgameTablesMove();
     void endgameTakeBack();
+    void endgameHint();        // the ladder's next step (#209), as Alt+H gives it
+    bool syncEndgameLadder();  // the ladder of the board's position, once the tables answered there; false before
     void endgameRestart();
     void endgameContinue();
     void endgameSeeWin();

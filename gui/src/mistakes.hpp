@@ -36,6 +36,7 @@
 
 #include "analysis.hpp"
 #include "game_analysis.hpp"
+#include "hint_ladder.hpp"
 #include "pgn_store.hpp"
 
 namespace fcg {
@@ -269,7 +270,10 @@ struct MistakeRun {
     // The exercise asked.
     std::size_t current = 0;
     bool again          = false;  // answered earlier in the session, and asked again
-    bool hint = false, hinted = false;
+    // The ladder of hints of the exercise asked (#209), and the highest step climbed: 1–3 make the answer hard, 4
+    // brings it back soon.
+    HintLadder ladder;
+    int hinted   = 0;
     bool retry   = false;  // played again after a wrong answer: not graded again
     bool shown   = false;  // "I don't know": the review's move shown, none played
     bool hovered = false;  // the mouse over the answer: it does not go on by itself meanwhile

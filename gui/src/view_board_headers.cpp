@@ -136,8 +136,10 @@ void App::drawGameHeaders() {
     auto& b          = board_;
     const auto& main = b.tree.main;
     const auto& io   = ImGui::GetIO();
-    // Alt+H is a hint while a game against an engine lasts (#83).
-    if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H) && !engineGameRunning()) headers_open_ = !headers_open_;
+    // Alt+H is a hint while a game against an engine lasts (#83), and during an exercise, whose page holds the Board
+    // (#209): the headers' only outside them.
+    if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H) && !engineGameRunning() && !boardSession())
+        headers_open_ = !headers_open_;
 
     // The title line: a click unfolds the headers, or folds them.
     const auto value = [&](const char* key) {

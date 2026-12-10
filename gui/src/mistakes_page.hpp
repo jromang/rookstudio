@@ -106,6 +106,10 @@ class MistakesPage final : public TrainingKind {
     [[nodiscard]] bool hidesAids() const override;
     [[nodiscard]] bool keptAside() const override { return mistake_ && mistake_->aside; }
     [[nodiscard]] const char* guideTopic() const override;
+    [[nodiscard]] bool hintOffered() const override {
+        return mistake_ && mistake_->phase == MistakeRun::Phase::Asking && mistake_->ladder.next() != 0;
+    }
+    void sessionHint() override { mistakeHint(); }
 
    private:
     [[nodiscard]] std::filesystem::path mistakesFolder() const { return app_.profileDir() / "mistakes"; }
@@ -127,6 +131,7 @@ class MistakesPage final : public TrainingKind {
     void mistakeGrade(bool right);
     void mistakeDontKnow();
     void mistakeRetry();
+    void mistakeHint();  // the ladder's next step (#209), as Alt+H gives it
     void mistakeNext();
     void finishMistakes(bool stopped);
     void reviewMissedMistakes();  // "Review them now": the missed ones again, nothing graded

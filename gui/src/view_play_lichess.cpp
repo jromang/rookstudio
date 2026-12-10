@@ -1049,6 +1049,14 @@ void App::drawSeekCard(bool& enter) {
             ImGui::TextDisabled("%s", TR("Opponents of any rating, your rating in this speed not being sure yet"));
         }
     }
+    {
+        // The warning before a losing move (#209) is the game against an engine's only: greyed here, with why.
+        bool never = false;
+        ImGui::BeginDisabled();
+        ImGui::Checkbox(TR("Warn me before a losing move##lichess"), &never);
+        ImGui::EndDisabled();
+        tip(TR("Never in a game on Lichess, rated or casual: fair play. The game against an engine has it."));
+    }
     // Seek: the event stream first, as Lichess asks (not to miss the game's start).
     const bool stream = lichess_events_ && lichess_events_->connected();
     const bool lock   = liveGameOn() != nullptr;

@@ -87,6 +87,7 @@
 #include "game_graph.hpp"
 #include "game_queue.hpp"
 #include "guide_view.hpp"
+#include "hint_ladder.hpp"
 #include "home.hpp"
 #include "https.hpp"
 #include "jobs.hpp"
@@ -1764,11 +1765,33 @@ class App {
         KeptGame kept;              // as it was started: its settings, engine, strength, colour, start and clocks
         std::string openings_text;  // "your repertoire “Najdorf”"
         bool waiting   = false;     // kept when RookStudio closed: on the board, its clocks waiting for Resume
-        int hints_used = 0;
-        std::unique_ptr<Analyser> hint;  // a hint's search, by the analysis engine
-        AnalysisPosition hint_position;
-        std::optional<chess::Move> hint_move;  // shown until the game moves on
-        int hint_ply     = -1;
+        int hints_used = 0;         // positions where the ladder of hints was opened (#209)
+        // The analysis engine's search at the user's move: the ladder's, a second long, and the warning's, every move
+        // weighed (MultiPV) while the user thinks; `search_ply` the ply it searches, -1 none.
+        std::unique_ptr<Analyser> hint;
+        int search_ply  = -1;
+        bool search_all = false;     // every move weighed, for the warning
+        HintLadder ladder;           // the ladder of hints of the position `hint_ply`, once its search said enough
+        bool ladder_wanted = false;  // opened, its search not long enough yet
+        int hint_ply       = -1;
+        // The warning before a losing move (#209): the user's move weighed before the engine sees it (`pending`, its
+        // ply, since when; `check`: searched alone, `check_best` the best move's score then), held when it loses (the
+        // band over the board), counted; the plies played despite it, written in the game.
+        std::optional<chess::Move> pending;
+        int pending_ply   = -1;
+        double pending_at = 0;
+        bool check        = false;
+        int check_best    = 0;
+        std::vector<std::string> check_best_pv;
+        struct Held {
+            chess::Move move;
+            int ply = -1;
+            std::string text;  // "12.Bg5 loses a piece: 12…hxg5."
+        };
+        std::optional<Held> held;
+        int warnings = 0;
+        std::vector<int> despite;
+        std::optional<int> before_cp;  // the score of the user's last move, as weighed: the opponent's mistake shows
         bool aids        = false;  // shown during the game: the game is marked "with aids"
         double resign_at = -100;   // "Resign…" clicked: confirmed by Enter, or a second click, a few seconds long
         uint64_t kept_at = 0;      // the match state's version last written to play/current.json
@@ -1816,6 +1839,16 @@ class App {
     void showEngineGameAids();
     void engineGameTakeBack();
     void engineGameHint();
+    // The warning before a losing move (#209): the user's move taken before the engine sees it, weighed (true: held
+    // or weighing; false: it goes to the game); what the search says of it, each frame; the band's answers.
+    bool engineGameWeighs(chess::Move move);
+    void engineGameJudgeMove();
+    void engineGamePlayMove(chess::Move move, std::optional<int> score);
+    void engineGameThinkAgain();
+    void engineGamePlayAnyway();
+    void engineGameSearch();                          // the search at the user's move: started, or kept going
+    [[nodiscard]] float engineWarningHeight() const;  // the band's over the board, 0 when none shows
+    void drawEngineWarning(float size);
     void engineGameResign();
     bool engineGameKeys();    // true when the keys were the game's
     void backToEngineGame();  // the board on the game again, after another was opened there

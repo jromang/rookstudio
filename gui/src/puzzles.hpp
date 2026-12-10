@@ -33,6 +33,7 @@
 #include <study/training.hpp>
 
 #include "collections.hpp"
+#include "hint_ladder.hpp"
 #include "jobs.hpp"
 #include "puzzle_race.hpp"
 #include "woodpecker.hpp"
@@ -149,6 +150,7 @@ struct PuzzleResult {
     std::vector<std::string> moves;
     std::string game;
     std::string played;  // missed: the move played instead (UCI), empty after a hint or "I don't know"
+    int hints = 0;       // the ladder's steps climbed before the answer (#209): 1–2 solved but hard, 3–4 missed
     bool operator==(const PuzzleResult&) const = default;
 };
 
@@ -285,8 +287,11 @@ struct PuzzleRun {
     std::size_t current = 0;  // its index in `puzzles`
     std::optional<PuzzlePlay> play;
     std::size_t step           = 0;      // the solution's next move
-    bool hint                  = false;  // the piece to play shown in blue, for the move asked
-    bool hinted                = false;  // a hint was asked for in this puzzle: it counts as missed
+    // The ladder of hints of the move asked (#209), made for the solution's move `ladder_step` (none yet: npos); the
+    // highest step climbed in this puzzle: 1–2 leave it solved but hard, without a rating gain, 3–4 make it missed.
+    HintLadder ladder;
+    std::size_t ladder_step    = static_cast<std::size_t>(-1);
+    int hinted                 = 0;
     bool retry                 = false;  // played again after a wrong answer: not graded again
     bool shown                 = false;  // "I don't know", or the solution shown
     std::size_t solution_shown = 0;      // the solution's moves on the board, a move at a time

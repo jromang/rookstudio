@@ -872,7 +872,9 @@ void MistakesPage::askMistake() {
     if (r.queue.empty()) return finishMistakes(false);
     r.current = r.queue.front();
     r.again = std::any_of(r.outcomes.begin(), r.outcomes.end(), [&](const auto& o) { return o.exercise == r.current; });
-    r.hint = r.hinted = r.retry = r.shown = r.hovered = r.next_again = false;
+    r.retry = r.shown = r.hovered = r.next_again = false;
+    r.hinted                                     = 0;
+    r.ladder                                     = mistakeLadder(r.exercises[r.current]);
     r.played.clear();
     r.check = {};
     r.check_error.clear();
@@ -956,7 +958,7 @@ void MistakesPage::mistakeGrade(bool right) {
     auto& r        = *mistake_;
     auto& e        = r.exercises[r.current];
     const auto now = app_.now();
-    r.rating       = study::gradeOf(right, r.hinted, r.seconds);
+    r.rating       = hintedGrade(right, r.hinted, r.seconds);  // after the move (step 4): Again (#209)
     auto& record   = mistakeRecord();
     if (const auto it = record.exercises.find(e.key); it != record.exercises.end()) {
         auto& kept = it->second;
@@ -1001,10 +1003,18 @@ void MistakesPage::mistakeRetry() {
     showMistakePosition(r.exercises[r.current]);
     r.phase = MistakePhase::Asking;
     r.retry = true;
-    r.shown = r.hint = false;
+    r.shown        = false;
+    r.ladder.shown = 0;
     r.played.clear();
     r.check_error.clear();
     r.asked = Clock::now();
+}
+
+void MistakesPage::mistakeHint() {
+    if (!mistake_) return;
+    auto& r = *mistake_;
+    if (r.phase != MistakePhase::Asking || app_.liveGameOn()) return;
+    if (r.ladder.climb()) r.hinted = std::max(r.hinted, r.ladder.shown);
 }
 
 void MistakesPage::mistakeNext() {
@@ -1111,7 +1121,7 @@ void MistakesPage::mistakeKeys() {
             if (escape) {
                 finishMistakes(true);
             } else if (!app_.liveGameOn()) {
-                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) r.hint = r.hinted = true;
+                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) mistakeHint();
                 if (plain && ImGui::IsKeyPressed(ImGuiKey_Space, false))
                     mistakeDontKnow();
                 else
@@ -1245,7 +1255,12 @@ void MistakesPage::drawMistakeBoard(float size) {
     }
     switch (r.phase) {
         case MistakePhase::Asking:
-            if (r.hint && best) marks.tints.push_back({best->from(), markColour('B', true)});
+            // The ladder of hints (#209): the piece's square ringed, then the move's two squares, in blue.
+            if (question && r.ladder.ringShown()) marks.rings.push_back({*r.ladder.piece, markColour('B', false)});
+            if (question && r.ladder.moveShown()) {
+                marks.tints.push_back({r.ladder.move->from(), markColour('B', true)});
+                marks.tints.push_back({displayedTarget(*r.ladder.move), markColour('B', true)});
+            }
             break;
         case MistakePhase::Checking:
             break;
@@ -1318,17 +1333,15 @@ void MistakesPage::drawMistakeColumn() {
             }
             wrapped(TR("The position before your move. Play on the board, or type the move and press Enter."), true);
             app_.drawMoveField();
-            if (ImGui::Button(TR("A hint · Alt+H"))) r.hint = r.hinted = true;
-            if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", TR("H alone begins a move of the h-pawn: the hint is under Alt."));
+            if (ui::hintButton(r.ladder)) mistakeHint();
             ImGui::SameLine();
             if (ImGui::Button(TR("I don't know · Space"))) mistakeDontKnow();
             ImGui::SameLine();
             if (ImGui::Button(TR("Stop · Esc"))) finishMistakes(true);
-            if (mistake_ && (mistake_->phase == MistakePhase::Asking))
-                wrapped(r.hinted ? TR("The piece to play is on the square in blue.")
-                                 : TR("The hint shows the piece to play; the answer then counts as hard."),
-                        true);
+            if (mistake_ && (mistake_->phase == MistakePhase::Asking)) {
+                const ui::TopicRegion hints(guide::topics::Hints);
+                ui::hintSteps(r.ladder, hintCostText(HintKind::Mistake, r.hinted));
+            }
             endTinted();
             if (!mistake_ || mistake_->phase != MistakePhase::Asking) break;
             ImGui::Dummy(ImVec2(0, px(4)));
@@ -1351,9 +1364,9 @@ void MistakesPage::drawMistakeColumn() {
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
             const auto answer = numbered(board, r.played_move);
             const int taken   = static_cast<int>(std::lround(r.seconds));
-            ImGui::TextUnformatted((r.retry    ? trf("{}! Right, this time", answer)
-                                    : r.hinted ? trf("{}! Right, after a hint, in {} s", answer, taken)
-                                               : trf("{}! Right, at the first try, in {} s", answer, taken))
+            ImGui::TextUnformatted((r.retry        ? trf("{}! Right, this time", answer)
+                                    : r.hinted > 0 ? trf("{}! Right, after a hint, in {} s", answer, taken)
+                                                   : trf("{}! Right, at the first try, in {} s", answer, taken))
                                        .c_str());
             ImGui::PopFont();
             ImGui::PushTextWrapPos();

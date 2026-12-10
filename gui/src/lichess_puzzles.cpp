@@ -199,9 +199,9 @@ Answer<PuzzleDashboard> puzzleDashboard(const std::string& token, int days, cons
         objectOf<PuzzleDashboard>(readPuzzleDashboard), cancel);
 }
 
-void OnlineBatch::answer(const std::string& id, bool win) {
+void OnlineBatch::answer(const std::string& id, bool win, bool rated_now) {
     if (answered(id)) return;
-    results.push_back({id, win, rated});
+    results.push_back({id, win, rated && rated_now});
 }
 
 bool OnlineBatch::answered(const std::string& id) const {

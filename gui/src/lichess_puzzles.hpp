@@ -103,8 +103,9 @@ struct OnlineBatch {
     std::string sent_status;
     [[nodiscard]] bool complete() const { return !puzzles.empty() && results.size() >= puzzles.size(); }
     [[nodiscard]] std::size_t left() const { return puzzles.size() - std::min(results.size(), puzzles.size()); }
-    // A puzzle's result, kept once (the first answer).
-    void answer(const std::string& id, bool win);
+    // A puzzle's result, kept once (the first answer); not rated when `rated` is false (solved after a hint, #209),
+    // whatever the batch is.
+    void answer(const std::string& id, bool win, bool rated = true);
     [[nodiscard]] bool answered(const std::string& id) const;
 };
 [[nodiscard]] std::optional<OnlineBatch> loadOnlineBatch(const std::filesystem::path& folder);

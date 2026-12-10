@@ -1028,6 +1028,27 @@ void EndgamesPage::endgameTakeBack() {
     askEndgameTables();
 }
 
+bool EndgamesPage::syncEndgameLadder() {
+    auto& r          = *endgame_;
+    const auto board = playedBoard(r.start_fen, r.moves);
+    const auto fen   = board.getFen();
+    if (!r.answer || r.answer_fen != fen || board.sideToMove() != r.user || r.current >= r.tasks.size()) return false;
+    if (r.ladder_fen != fen) {
+        const auto& t = r.tasks[r.current];
+        r.ladder      = endgameLadder(board, *r.answer, t.idea, t.mate);
+        r.ladder_fen  = fen;
+    }
+    return true;
+}
+
+void EndgamesPage::endgameHint() {
+    if (!endgame_) return;
+    auto& r = *endgame_;
+    if (r.phase != EgPhase::Asking || app_.liveGameOn() || !syncEndgameLadder()) return;
+    // The moment and the idea are free; the move is the tables' right move, as before: help (#209).
+    if (r.ladder.climb() && endgameHelped(r.ladder.shown)) r.hint = r.helped = true;
+}
+
 void EndgamesPage::endgameRestart() {
     if (!endgame_ || endgame_->phase == EgPhase::Done || endgame_->phase == EgPhase::End) return;
     auto& r           = *endgame_;
@@ -1193,8 +1214,8 @@ void EndgamesPage::endgameKeys() {
             } else if (!app_.liveGameOn()) {
                 if (undo)
                     endgameTakeBack();
-                else if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H) && r.answer && !r.answer->moves.empty())
-                    r.hint = r.helped = true;
+                else if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H))
+                    endgameHint();
                 else
                     app_.moveKeys();
             }
@@ -1378,11 +1399,10 @@ void EndgamesPage::drawEndgameColumn() {
             if (r.phase == EgPhase::Asking) app_.drawMoveField();
             if (ImGui::Button(TR("Take back · Ctrl+Z"))) endgameTakeBack();
             ImGui::SameLine();
-            ImGui::BeginDisabled(!r.answer || r.answer->moves.empty() || r.phase != EgPhase::Asking);
-            if (ImGui::Button(TR("The right move · Alt+H"))) r.hint = r.helped = true;
-            ImGui::EndDisabled();
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ImGui::SetTooltip("%s", TR("H alone begins a move of the h-pawn: the right move is under Alt."));
+            const bool ladder = r.phase == EgPhase::Asking && syncEndgameLadder();
+            if (ui::hintButton(ladder ? r.ladder : HintLadder{}, ladder,
+                               TR("The hint comes at your move, once the tables answered.")))
+                endgameHint();
             ImGui::SameLine();
             if (ImGui::Button(TR("Start again"))) endgameRestart();
             ImGui::SameLine();
@@ -1390,10 +1410,10 @@ void EndgamesPage::drawEndgameColumn() {
                 endgameEnded(EndgameOutcome::Going);
                 r.stopped = true;
             }
-            if (r.hint && r.answer && !r.answer->moves.empty())
-                wrapped(trf("The tables play {} (the green arrow); this endgame no longer counts as done without help.",
-                            localSan(r.answer->moves.front().san)),
-                        true);
+            if (ladder) {
+                const ui::TopicRegion hints(guide::topics::Hints);
+                ui::hintSteps(r.ladder, hintCostText(HintKind::Endgame, r.ladder.shown));
+            }
             if (!r.win_line.empty()) {
                 std::string line;
                 auto b = board;

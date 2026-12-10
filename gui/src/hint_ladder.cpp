@@ -791,4 +791,52 @@ std::string warningText(const chess::Board& before, chess::Move move, std::span<
     return answer.empty() ? trf("{} {}.", played, what) : trf("{} {}: {}.", played, what, answer);
 }
 
+std::string refutationText(const chess::Board& before, chess::Move guess, std::span<const std::string> refutation,
+                           int game_cp, int guess_cp, const std::string& eval) {
+    auto board = before;
+    board.makeMove(guess);
+    std::string line;
+    for (std::size_t i = 0; i < refutation.size() && i < 4; ++i) {
+        chess::Move m = chess::Move::NO_MOVE;
+        try {
+            m = chess::uci::uciToMove(board, refutation[i]);
+        } catch (const std::exception&) {
+        }
+        chess::Movelist legal;
+        chess::movegen::legalmoves(legal, board);
+        if (m == chess::Move::NO_MOVE || std::find(legal.begin(), legal.end(), m) == legal.end()) break;
+        line += (line.empty() ? "" : " ") + (line.empty() || board.sideToMove() == chess::Color::WHITE
+                                                 ? numberedMove(board, m)
+                                                 : localSan(chess::uci::moveToSan(board, m)));
+        board.makeMove(m);
+    }
+    if (line.empty()) return {};
+    // What it loses, when the line says it: a mate allowed, or material that makes most of what the guess loses.
+    std::string what;
+    if (guess_cp <= -commentary::CP_CAP && game_cp > -commentary::CP_CAP) {
+        what = TR("allows a mate");
+    } else {
+        std::vector<std::string> all{uciOf(guess)};
+        all.insert(all.end(), refutation.begin(), refutation.end());
+        const auto net  = materialAfter(before, all);
+        const int value = net[0] + 3 * net[1] + 5 * net[2] + 9 * net[3];
+        if (value <= -1 && -value * 100 * 2 >= game_cp - guess_cp) {
+            if (net[3] < 0 && value <= -5)
+                what = TR("loses the queen");
+            else if (net[2] < 0 && net[1] > 0 && value >= -3)
+                what = TR("loses the exchange");
+            else if (net[2] < 0)
+                what = TR("loses a rook");
+            else if (net[1] <= -2)
+                what = TR("loses two pieces");
+            else if (net[1] < 0)
+                what = TR("loses a piece");
+            else if (net[0] < 0)
+                what = trn("loses {} pawn", "loses {} pawns", static_cast<uint64_t>(-net[0]), -net[0]);
+        }
+    }
+    if (what.empty()) return fmt::format("{} ({})", line, eval);
+    return trf("{} {}: {} ({})", numberedMove(before, guess), what, line, eval);
+}
+
 }  // namespace fcg

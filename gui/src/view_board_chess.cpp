@@ -46,6 +46,7 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 void App::boardPlayAsked(chess::Move move) {
     if (boardSessionMove(move)) return;               // the answer to a training session's question (#76, #80–#82)
     if (visit_) return visitAnswer(move);             // the answer to the guided visit's question (#94)
+    if (liveGuessTakes(move)) return;                 // a guess of a live game's next move, apart from it (#210)
     if (onlineShown()) return onlineMoveAsked(move);  // a game on Lichess: sent, waiting for Enter or its turn (#84)
     if (botShown()) {                                 // the Lichess bot's game: its engine plays it (#85)
         boardToast(TR("The bot plays this game: its moves are its engine's"));
@@ -363,6 +364,7 @@ void App::boardEditKeys() {
     if (chessBoard() && !lesson_rec_ && keys::pressedAnywhere("comment")) commentBoardMove();  // M5, board 3
     if (chessBoard() && keys::pressedAnywhere("why_not")) whyNotHere();            // #94
     if (chessBoard() && keys::pressedAnywhere("critical")) boardToggleCritical();  // #161
+    if (chessBoard() && keys::pressedAnywhere("guess_next")) toggleLiveGuess();    // #210
     if (chessBoard()) annotatorKeys();  // folds, a diagram, a null move (#183)
     if ((ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Y) ||
          ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z)) &&

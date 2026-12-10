@@ -14,6 +14,7 @@
 #include "lichess_arenas_page.hpp"
 #include "lichess_bot_page.hpp"
 #include "lichess_tv_page.hpp"
+#include "live_guess.hpp"
 #include "mistakes_page.hpp"
 #include "puzzles_page.hpp"
 #include "repertoire_training_page.hpp"

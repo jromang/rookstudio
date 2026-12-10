@@ -173,6 +173,8 @@ class GuessPage;
 class LichessArenasPage;
 class LichessBotPage;
 class LichessTvPage;
+class LiveCounts;
+class LiveGuesser;
 class MistakesPage;
 class PuzzlesPage;
 class AnalysisProjectsPage;
@@ -3265,6 +3267,23 @@ class App {
     std::optional<BoardBroadcast> board_broadcast_;
     void followBroadcastOnBoard(const BroadcastBoard& game);
     void drawBoardBroadcastLine();  // « Live from Lichess », and Back to live when the board went back
+    // Guessing the game's next move while the Board follows it (#210, live_guess.hpp, view_live_guess.cpp): the
+    // guesses and their engine; the counts kept in the profile; why it cannot be on now (empty when it can: a
+    // broadcast followed on the Board, the training's lock open); turned on or off (Alt+Shift+G, Ctrl+K); the user's
+    // move taken as a guess (true: it was, or refused at another position than the game's last); its strip in the
+    // Board's column and its marks on the board; each frame, the game followed given to it.
+    std::unique_ptr<LiveGuesser> live_guess_;
+    std::unique_ptr<LiveCounts> live_counts_;
+    [[nodiscard]] std::string liveGuessLock() const;
+    void toggleLiveGuess();
+    bool liveGuessTakes(chess::Move move);
+    void drawLiveGuessCard();
+    void liveGuessDecor(BoardDecor& decor) const;
+    void pollLiveGuess();
+    // live-guess=FILE[@PLY] (--focus): FILE's first game on the Board as if followed live from a broadcast, up to PLY,
+    // guessing on; live-arrive its next move as if received (a capture's local stand-in for a broadcast).
+    std::optional<ReplayGame> live_fake_;
+    int live_fake_ply_ = 0;
     void loadLichess();
     void saveLichessSettings();
     void pollLichess();

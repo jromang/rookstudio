@@ -49,6 +49,7 @@
 #include "lichess_bot_page.hpp"
 #include "lichess_months.hpp"
 #include "lichess_tv_page.hpp"
+#include "live_guess.hpp"
 #include "mistakes_page.hpp"
 #include "offline_evals.hpp"
 #include "puzzles_page.hpp"
@@ -493,6 +494,17 @@ class App::ModulesContext final : public AppContext {
         app_.setBoardAnalysis(!app_.board_.analysing);
         return true;
     }
+    void pauseForAnalysis(bool on) override {
+        if (on) {
+            paused_tab_          = app_.board_side_tab_;
+            paused_analysing_    = app_.board_.analysing;
+            app_.board_side_tab_ = 1;  // the Analysis tab
+            app_.setBoardAnalysis(true);
+        } else {
+            app_.board_side_tab_ = paused_tab_;
+            app_.setBoardAnalysis(paused_analysing_);
+        }
+    }
 
     // The Training page and its day's review, the Training page module's.
     const TrainingSettings& trainingSettings() override { return app_.training_->trainingSettings(); }
@@ -774,6 +786,9 @@ class App::ModulesContext final : public AppContext {
     }
 
     App& app_;
+    // The column's tab and the analysis before a pause to analyse (#210), given back after it.
+    int paused_tab_        = 0;
+    bool paused_analysing_ = false;
 };
 
 void App::initChessModules() {
@@ -1635,6 +1650,61 @@ bool App::applyChessFocusWord(const std::string& w) {
             if (move != chess::Move::NO_MOVE) boardMove(move);
         } catch (const std::exception&) {
         }
+    });
+    words.on({"live-guess=*"}, [&] {
+        // live-guess=FILE[@PLY][,UCI]: FILE's first game on the study Board up to PLY (its last move by default), as if
+        // a broadcast's game were followed there, guessing its next move on (#210), UCI guessed; live-guess-move=UCI a
+        // guess as if played on the board, live-arrive the game's next move as if received. A capture's local
+        // stand-in for a broadcast: nothing is asked of Lichess.
+        auto file        = w.substr(11);
+        const auto comma = file.find(',');
+        const auto guess = comma == std::string::npos ? std::string() : file.substr(comma + 1);
+        file             = file.substr(0, comma);
+        int ply          = -1;
+        if (const auto at = file.rfind('@'); at != std::string::npos && at > 1) {
+            ply  = std::atoi(file.c_str() + at + 1);
+            file = file.substr(0, at);
+        }
+        std::ifstream in(file, std::ios::binary);
+        const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        std::string error;
+        auto game = readPgnGame(text, error);
+        if (!game) return;
+        const int n    = static_cast<int>(game->moves.size());
+        live_fake_ply_ = ply < 0 ? n : std::clamp(ply, 0, n);
+        auto shown     = *game;
+        shown.moves.resize(static_cast<std::size_t>(live_fake_ply_));
+        shown.result = "*";
+        live_fake_   = std::move(*game);
+        toStudyBoard();
+        openOnBoard(shown, live_fake_ply_, false, fmt::format("{} – {}", shown.header("White"), shown.header("Black")),
+                    false);
+        board_broadcast_ = BoardBroadcast{"local", "local:" + file, 1};
+        if (!live_guess_ || !live_guess_->on()) toggleLiveGuess();
+        if (!guess.empty()) focus_next_ = "live-guess-move=" + guess;
+    });
+    words.on({"live-guess-move=*"}, [&] {
+        const auto& main = board_.tree.main;
+        const auto board = boardAt(main, board_.chess960, static_cast<int>(main.moves.size()));
+        try {
+            const auto move = chess::uci::uciToMove(board, w.substr(16));
+            if (move != chess::Move::NO_MOVE) boardPlayAsked(move);
+        } catch (const std::exception&) {
+        }
+    });
+    words.on({"live-arrive"}, [&] {
+        // The stand-in's next move, as the Board takes a broadcast's move (pollBroadcastBoards()).
+        if (!live_fake_ || !board_broadcast_ || live_fake_ply_ >= static_cast<int>(live_fake_->moves.size())) return;
+        ++live_fake_ply_;
+        auto& b         = board_;
+        const bool last = b.ply >= static_cast<int>(b.game.moves.size());
+        b.game          = *live_fake_;
+        b.game.moves.resize(static_cast<std::size_t>(live_fake_ply_));
+        b.game.result = "*";
+        b.tree        = GameTree{b.game, {}};
+        b.line        = -1;
+        if (last) b.ply = static_cast<int>(b.game.moves.size());
+        board_broadcast_->version += 1;
     });
     words.on({"play-lichess"}, [&] {  // the Play page's "On Lichess" part (#84)
         page_      = Page::Play;

@@ -23,6 +23,7 @@
 #include "lichess_bot_page.hpp"
 #include "lichess_months.hpp"
 #include "lichess_tv_page.hpp"
+#include "live_guess.hpp"
 #include "notation_view.hpp"
 #include "repertoire_training_page.hpp"
 #include "training_page.hpp"
@@ -435,6 +436,10 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("The next hint"), "Alt+H", [this] {
             if (auto* s = boardSession()) s->sessionHint();
         });
+    // A broadcast's game followed on the Board: guessing its next move, on or off (#210).
+    if (board_broadcast_ && liveGuessLock().empty())
+        add(live_guess_ && live_guess_->on() ? TR("Stop guessing the next move") : TR("Guess the next move"),
+            keys::name("guess_next"), [this] { toggleLiveGuess(); });
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
     // The Play page's warning before a losing move (#209), for the next game; never while a live game is on Lichess.

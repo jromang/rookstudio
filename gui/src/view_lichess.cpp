@@ -145,6 +145,7 @@ void App::pollLichess() {
     tv_->poll();            // Lichess TV: its card, a channel's games, the Board's game, those kept (#86)
     arenas_->poll();        // Lichess's tournaments: the card, one followed, one played, a Swiss (#95)
     pollBroadcastBoards();  // the mosaic's games, their engines, the game the board follows
+    pollLiveGuess();        // its next move guessed, the guesses scored when the moves arrive (#210)
 }
 
 std::optional<std::size_t> App::lichessBase() {

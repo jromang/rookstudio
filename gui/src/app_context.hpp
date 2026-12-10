@@ -398,6 +398,9 @@ class SessionBoard {
     // this frame, the analysis then started or stopped (true).
     virtual void analyse(bool on) = 0;
     virtual bool analysisKey()    = 0;
+    // A pause to analyse (guessing the moves, #210): on, the column's Analysis tab shown and the analysis of the
+    // position started; off, the tab and the analysis as they were before.
+    virtual void pauseForAnalysis(bool) {}
 };
 
 // A game replayed on the Board taken by a session (a game guessed, #81): `game` shown at `ply`, in Chess960 or not,

@@ -153,4 +153,13 @@ enum class ExpectedResult { Loss, Draw, Win };
 [[nodiscard]] std::string warningText(const chess::Board& before, chess::Move move,
                                       std::span<const std::string> refutation, int best_cp, int played_cp);
 
+// Why a guess is worse than the game's move (guessing the moves, #210): the engine's reply that refutes it and the
+// line after it (four moves at most), from the search that scored the guess, with what the guess loses when it is a
+// mate or material that explains most of it: "20…Qxf6 21.Bxc6 Bxc6 22.Rxe7+ (−6.10)", "20.Bd2 loses a piece: 20…Qxd2
+// 21.Rxd2 (−3.40)". `game_cp`, `guess_cp`: centipawns for the side that played (warningCp()); `eval`: the guess's
+// evaluation as the column writes it. Empty without a reply.
+[[nodiscard]] std::string refutationText(const chess::Board& before, chess::Move guess,
+                                         std::span<const std::string> refutation, int game_cp, int guess_cp,
+                                         const std::string& eval);
+
 }  // namespace fcg

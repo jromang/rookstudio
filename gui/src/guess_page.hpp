@@ -17,6 +17,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include <chess.hpp>
 
@@ -48,8 +49,10 @@ class GuessPage final : public TrainingKind {
     // Its entries of the command palette (Ctrl+K): the Board page's game from the position shown, else the part (in the
     // view `training_view`); a random game.
     void addCommands(const PaletteAdd& add, const std::string& training_view) override;
-    // Its --focus words, tried where the Training page has them (training_page.cpp): guess-board, guess-random. `word`
-    // is the word `words` was made with.
+    // Its --focus words, tried where the Training page has them (training_page.cpp): guess-board, guess-random; during
+    // a game guessed, guess-move=UCI, guess-second, guess-reveal, guess-hint=N, guess-pause, guess-stop and
+    // guess-script=TOKENS (UCI moves, second, reveal, hint, played as the questions come); guess-game=FILE@PLY[,TOKENS]
+    // a game of a file guessed from PLY, then TOKENS. `word` is the word `words` was made with.
     void addFocusWords(FocusWords& words, const std::string& word) override;
 
     // The last game guessed (guess/games.jsonl), read once; none before the first.
@@ -67,6 +70,9 @@ class GuessPage final : public TrainingKind {
     [[nodiscard]] bool hidesAids() const override;
     [[nodiscard]] bool keptAside() const override { return guess_ && guess_->aside; }
     [[nodiscard]] const char* guideTopic() const override;
+    // The ladder of hints of the question (#209, #210): Alt+H, Ctrl+K's "The next hint".
+    [[nodiscard]] bool hintOffered() const override;
+    void sessionHint() override { guessHint(); }
 
     // Why the last game asked for did not start, as the part says it in place of its line (#146): a database that
     // does not open with Check the database… when a file of it is damaged, no engine to score with Choose an engine…,
@@ -85,9 +91,18 @@ class GuessPage final : public TrainingKind {
                     std::optional<std::pair<std::filesystem::path, uint64_t>> origin);
     void askGuess();  // the next question, or the end
     void guessAnswer(chess::Move move);
-    void pollGuess();     // the theory looked for, the searches after the game's move and the guess
-    void guessScored();   // both searches back: the points
+    void pollGuess();  // the theory looked for, the searches of the question, after the game's move and the guess
+    void search(const AnalysisPosition& position, int lines, bool new_game);  // one of them, a second long
+    void makeLadder();    // the search of the question's position in: its ladder of hints
+    void guessScored();   // the searches back: the points
     void guessAdvance();  // the game's move and the reply played, the next question
+    // A guess worth 0 or 1 point (#210): a second try (Enter), or the game's move shown (Space).
+    void secondTry();
+    void revealMove();
+    void guessHint();       // the ladder's next step (Alt+H)
+    void togglePause();     // a pause to analyse, or the guessing again (P)
+    void showGuessBoard();  // the board as the question shows it: its position, or the guess played after it
+    void playScript();      // the moves and gestures of guess-script=, each as the question allows it
     void finishGuess(bool stopped);
     void closeGuess(bool to_training);
     void dropGuess();
@@ -96,6 +111,8 @@ class GuessPage final : public TrainingKind {
     void drawGuessPage();
     void drawGuessBoard(float size);
     void drawGuessColumn();
+    void drawGuessRows();
+    void drawGuessPause();
     void drawGuessEnd();
 
     GuessContext& app_;
@@ -122,6 +139,8 @@ class GuessPage final : public TrainingKind {
     std::optional<Notice> guess_notice_;
     // A game guessed on the Board page.
     std::unique_ptr<GuessRun> guess_;
+    // guess-script=: what is left to play (UCI moves, "second", "reveal", "hint"), a capture's or a test's.
+    std::vector<std::string> script_;
 };
 
 }  // namespace fcg

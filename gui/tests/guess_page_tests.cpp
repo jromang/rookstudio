@@ -4,7 +4,9 @@
 // drawn in an ImGui context of the test's, a key pressed as the user presses it. A game of our own on the Board is
 // guessed from its first move: the game's move guessed (3 points), another scored by the mock engine, the game
 // replayed whole at the end and kept in the profile; a game drawn at random from a database of the test's; without an
-// engine nothing starts, and a game at its last move has nothing to guess.
+// engine nothing starts, and a game at its last move has nothing to guess. Further (#210): a guess worth nothing offers
+// a second try, worth a point less, or the game's move shown; a pause opens the analysis and gives the board back; a
+// hint costs its step's points.
 #include <doctest/doctest.hpp>
 
 #include <algorithm>
@@ -120,6 +122,7 @@ class FakeApp final : public GuessContext {
     void drawFairPlayBanner() override {}
     void analyse(bool) override {}
     bool analysisKey() override { return false; }
+    void pauseForAnalysis(bool on) override { paused.push_back(on); }
     void replaySessionGame(ReplayGame g, int at, bool chess960) override {
         game        = std::move(g);
         ply         = at;
@@ -161,6 +164,7 @@ class FakeApp final : public GuessContext {
     // What the module was told, and what the test sets.
     int frame_ = 0;
     std::vector<std::string> toasts;
+    std::vector<bool> paused;           // the pauses to analyse asked (#210): on, off
     BoardTaken before{false, true, 1};  // the Board before: no game put aside, Black below, the Analysis tab
     int taken = 0, board_page = 0, picks_dropped = 0, typed_dropped = 0, replays = 0;
     std::string board_title;
@@ -307,9 +311,14 @@ TEST_CASE("guess page: the Board's game guessed from its first move, a right gue
     frames.draw(app, boardPage(page));
     CHECK(app.board_moves);  // the question takes the user's moves
 
-    // The game's move: 3 points, the game's move shown.
+    // The game's move: 3 points, the game's move shown once the question's position is searched (a tactical move?).
     page.sessionMove(moveOf(app, "e2e4"));
-    CHECK(run->phase == GuessRun::Phase::Shown);
+    REQUIRE(waitUntil(
+        [&] {
+            page.poll();
+            return run->phase == GuessRun::Phase::Shown;
+        },
+        60s));
     CHECK(run->points == 3);
     REQUIRE(run->guesses.size() == 1);
     CHECK(run->guesses[0].same);
@@ -518,4 +527,125 @@ TEST_CASE("guess page: the engine's error during a game guessed said as a notice
     frames.draw(app, boardPage(page));
     CHECK(app.repairs.empty());
     CHECK(page.onBoard());
+}
+
+TEST_CASE("guess page: a second try for a guess worth nothing, the game's move shown, a pause, a hint (#210)") {
+    ScopedEnv analysis("FCG_MOCK_ANALYSIS", "1");
+    ScratchDir profile("guess-page-second");
+    FakeApp app(profile);
+    app.engine = mockEngine();
+    app.shown  = readGame(LONG_PGN);
+    GuessPage page(app);
+    FocusWords words("guess-board");
+    page.addFocusWords(words, "guess-board");
+    REQUIRE(page.onBoard());
+    const auto* run = page.session();
+    REQUIRE(run);
+    Frames frames;
+    const auto until = [&](GuessRun::Phase phase) {
+        return waitUntil(
+            [&] {
+                page.poll();
+                return run->phase == phase;
+            },
+            60s);
+    };
+    page.sessionMove(moveOf(app, "e2e4"));
+    REQUIRE(until(GuessRun::Phase::Shown));
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->ply == 2);
+
+    // 2.Ba6: the bishop given away (the mock engine counts half the piece its side can take): worth nothing, a second
+    // try offered, the guess shown played on the board, the game's move not named.
+    page.sessionMove(moveOf(app, "f1a6"));
+    REQUIRE(until(GuessRun::Phase::Offered));
+    REQUIRE(run->guesses.size() == 2);
+    CHECK(run->guesses.back().offered);
+    CHECK(run->guesses.back().raw == 0);
+    CHECK(run->guesses.back().points == 0);
+    CHECK(app.ply == 3);
+    REQUIRE(app.game.moves.size() == 3);
+    CHECK(app.game.moves[2].move == chess::uci::uciToMove(boardAt(app.game, false, 2), "f1a6"));
+    CHECK(page.hidesAids());
+    frames.draw(app, boardPage(page));
+    CHECK_FALSE(app.board_moves);
+
+    // Enter: the second try, at the question's position; the same move again refused; the game's move: 3 less 1.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->phase == GuessRun::Phase::Asking);
+    CHECK(run->second);
+    CHECK(app.ply == 2);
+    page.sessionMove(moveOf(app, "f1a6"));
+    CHECK(run->phase == GuessRun::Phase::Asking);
+    REQUIRE_FALSE(app.toasts.empty());
+    CHECK(app.toasts.back() == "That was your first guess: the second try is another move.");
+    page.sessionMove(moveOf(app, "g1f3"));
+    REQUIRE(until(GuessRun::Phase::Shown));
+    REQUIRE(run->guesses.size() == 2);
+    const auto& second = run->guesses.back();
+    CHECK(second.second);
+    CHECK(second.same);
+    CHECK(second.first == "f1a6");
+    CHECK(second.points == 2);
+    CHECK_FALSE(second.offered);
+    CHECK(run->points == 5);
+
+    // 3.Ba6 again (b7 takes it): Space shows the game's move, nothing for it.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->ply == 4);
+    page.sessionMove(moveOf(app, "f1a6"));
+    REQUIRE(until(GuessRun::Phase::Offered));
+    frames.draw(app, boardPage(page), ImGuiKey_Space);
+    REQUIRE(run->phase == GuessRun::Phase::Shown);
+    CHECK(run->guesses.back().revealed);
+    CHECK(run->guesses.back().points == 0);
+    CHECK(app.ply == 4);
+
+    // P: a pause, the analysis open on the question's position, a move of the analysis not the game's; P again: the
+    // board at the question, as it was.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->ply == 6);
+    frames.draw(app, boardPage(page), ImGuiKey_P);
+    REQUIRE(run->paused);
+    CHECK_FALSE(page.hidesAids());
+    CHECK(app.paused == std::vector<bool>{true});
+    page.sessionMove(moveOf(app, "d2d4"));
+    CHECK(app.ply == 7);
+    CHECK(run->guesses.size() == 3);
+    CHECK(run->phase == GuessRun::Phase::Asking);
+    frames.draw(app, boardPage(page), ImGuiKey_P);
+    CHECK_FALSE(run->paused);
+    CHECK(app.paused == std::vector<bool>{true, false});
+    CHECK(app.ply == 6);
+    CHECK(app.game.moves.size() == 6);
+    CHECK(page.hidesAids());
+
+    // A hint (Ctrl+K's "The next hint"): its step's points off the move; the game's move then.
+    REQUIRE(waitUntil([&] {
+        page.poll();
+        return run->before_lines.has_value();
+    }));
+    REQUIRE(page.hintOffered());
+    page.sessionHint();
+    CHECK(run->ladder.shown > 0);
+    const int hinted = run->hinted;
+    CHECK(hinted == run->ladder.shown);
+    page.sessionMove(moveOf(app, "b5a4"));
+    REQUIRE(until(GuessRun::Phase::Shown));
+    CHECK(run->guesses.back().same);
+    CHECK(run->guesses.back().hints == hinted);
+    CHECK(run->guesses.back().points == std::max(0, 3 - hinted));
+
+    // The end: what the game counted, kept.
+    frames.draw(app, boardPage(page), ImGuiKey_Escape);
+    REQUIRE(run->phase == GuessRun::Phase::End);
+    const auto kept = lastGuessRecord(profile / "guess");
+    REQUIRE(kept);
+    CHECK(kept->moves == 4);
+    CHECK(kept->seconds == 1);
+    CHECK(kept->seconds_good == 1);
+    CHECK(kept->hints == hinted);
+    CHECK(kept->points == 3 + 2 + 0 + std::max(0, 3 - hinted));
+    REQUIRE(page.lastRecord());
+    CHECK(page.lastRecord()->seconds == 1);
 }

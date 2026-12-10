@@ -782,11 +782,108 @@ int guessPoints(bool same, double game_pawns, double guess_pawns) {
     return 0;
 }
 
+int secondTryMost(int hints) { return std::max(0, 2 - std::max(0, hints)); }
+
+bool secondTryOffered(bool same, int raw, int hints) {
+    // Worth 0 or 1, and a second try could bring more than the guess has.
+    return !same && raw <= 1 && secondTryMost(hints) > guessMovePoints(raw, false, hints);
+}
+
+int guessMovePoints(int raw, bool second, int hints) {
+    return hintedPoints(std::max(0, raw - (second ? 1 : 0)), hints);
+}
+
+bool tacticalMove(std::span<const AnalysisLine> lines, const std::string& game_uci) {
+    if (lines.size() < 2 || !lines[0].score || !lines[1].score || lines[0].pv.empty() || lines[1].pv.empty())
+        return false;
+    if (lines[0].pv.front() != game_uci) return false;
+    return warningCp(*lines[0].score) - warningCp(*lines[1].score) >= GUESS_TACTIC_CP;
+}
+
+bool losingGuess(int game_cp, int guess_cp) { return warnsBeforeMove(game_cp, guess_cp); }
+
+int guessPercent(int points, int max) {
+    if (max <= 0) return 0;
+    return static_cast<int>(static_cast<int64_t>(std::max(0, points)) * 100 / max);
+}
+
+GuessGrade guessGrade(int percent) {
+    if (percent >= 90) return GuessGrade::Master;
+    if (percent >= 80) return GuessGrade::Expert;
+    if (percent >= 70) return GuessGrade::StrongClubPlayer;
+    if (percent >= 55) return GuessGrade::ClubPlayer;
+    return GuessGrade::Beginner;
+}
+
+std::string guessGradeWord(GuessGrade grade) {
+    switch (grade) {
+        case GuessGrade::Master:
+            return TR("Master");
+        case GuessGrade::Expert:
+            return TR("Expert");
+        case GuessGrade::StrongClubPlayer:
+            return TR("Strong club player");
+        case GuessGrade::ClubPlayer:
+            return TR("Club player");
+        case GuessGrade::Beginner:
+            break;
+    }
+    return TR("Beginner");
+}
+
+std::string guessGradeText(int points, int max) {
+    const int percent = guessPercent(points, max);
+    return trf("{} % · {}", percent, guessGradeWord(guessGrade(percent)));
+}
+
+std::string guessGradeScale() {
+    return TR(
+        "The percent of the points, then a word: 90 % and more Master · 80 Expert · 70 Strong club player · 55 Club "
+        "player · else Beginner. No Elo estimate: the points are not calibrated to one.");
+}
+
+GuessRecord tallyGuesses(std::span<const GuessRun::Guess> guesses, int theory_passed) {
+    GuessRecord r;
+    r.theory = std::max(0, theory_passed);
+    for (const auto& g : guesses) {
+        if (g.theory) {
+            ++r.theory;
+            continue;
+        }
+        ++r.moves;
+        r.points += g.points;
+        r.max += 3;
+        r.same += g.same ? 1 : 0;
+        r.loss += std::max(0.0, g.game_pawns - g.guess_pawns);
+        r.hints += std::max(0, g.hints);
+        if (g.tactical) {
+            ++r.tactics;
+            if (g.points >= 2) ++r.tactics_found;
+        }
+        if (g.losing) ++r.losing;
+        if (g.second) {
+            ++r.seconds;
+            if (g.raw >= 2) ++r.seconds_good;
+        }
+    }
+    if (r.moves > 0) r.loss /= r.moves;
+    return r;
+}
+
 void appendGuessRecord(const fs::path& folder, const GuessRecord& r) {
     std::error_code ec;
     fs::create_directories(folder, ec);
-    const nlohmann::json line = {{"at", r.at},   {"title", r.title}, {"white", r.white}, {"points", r.points},
-                                 {"max", r.max}, {"same", r.same},   {"moves", r.moves}, {"loss", r.loss}};
+    nlohmann::json line = {{"at", r.at},   {"title", r.title}, {"white", r.white}, {"points", r.points},
+                           {"max", r.max}, {"same", r.same},   {"moves", r.moves}, {"loss", r.loss}};
+    // The counts of #210, each written only when it is not 0: a game without them writes its line as before.
+    for (const auto& [key, value] : {std::pair<const char*, int>{"tactics", r.tactics},
+                                     {"tactics_found", r.tactics_found},
+                                     {"losing", r.losing},
+                                     {"seconds", r.seconds},
+                                     {"seconds_good", r.seconds_good},
+                                     {"hints", r.hints},
+                                     {"theory", r.theory}})
+        if (value != 0) line[key] = value;
     (void)appendJsonLine(folder / "games.jsonl", line);
 }
 
@@ -805,6 +902,14 @@ std::optional<GuessRecord> lastGuessRecord(const fs::path& folder) {
             r.same   = j.value("same", 0);
             r.moves  = j.value("moves", 0);
             r.loss   = j.value("loss", 0.0);
+            // The counts of #210: absent from the lines written before.
+            r.tactics       = j.value("tactics", 0);
+            r.tactics_found = j.value("tactics_found", 0);
+            r.losing        = j.value("losing", 0);
+            r.seconds       = j.value("seconds", 0);
+            r.seconds_good  = j.value("seconds_good", 0);
+            r.hints         = j.value("hints", 0);
+            r.theory        = j.value("theory", 0);
             if (r.max > 0) out = r;
         } catch (const std::exception&) {
             ++unread;

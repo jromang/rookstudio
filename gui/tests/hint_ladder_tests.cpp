@@ -320,3 +320,27 @@ TEST_CASE("warning before a losing move: what the band says the move loses, the 
     const auto bc2 = chess::uci::uciToMove(italian, "b3c2");
     CHECK(warningText(italian, bc2, {}, 260, 60) == "12.Bc2 lets the win go.");
 }
+
+TEST_CASE(
+    "guessing the moves: why a guess is worse, the engine's reply and its line, the material when it explains it") {
+    // Anderssen–Dufresne, Berlin 1852, White's 20th move: 20.Be4 lets 20…Qxf6 take the pawn back; the pawn alone does
+    // not explain −6.10, so the line is said without it.
+    const chess::Board berlin("1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20");
+    const auto be4 = chess::uci::uciToMove(berlin, "d3e4");
+    CHECK(refutationText(berlin, be4, std::vector<std::string>{"f3f6", "e4c6", "b7c6", "a4c6", "f6c6"}, 376, -610,
+                         "−6.10") == "20…Qxf6 21.Bxc6 Bxc6 22.Qxc6 (−6.10)");
+    // Gaia 4.5.1's line after 20.Be4, a second on one thread: four moves of it.
+    CHECK(refutationText(berlin, be4, std::vector<std::string>{"f3f6", "g1h1", "e8f8", "d1d7", "f8g7", "a4d1"}, 376,
+                         -584, "−5.84") == "20…Qxf6 21.Kh1 Kf8 22.Rxd7 (−5.84)");
+    // A piece given for a pawn, most of what the guess loses: said.
+    const chess::Board italian(ITALIAN);
+    const auto bg5 = chess::uci::uciToMove(italian, "c1g5");
+    CHECK(refutationText(italian, bg5, std::vector<std::string>{"h6g5", "f3g5", "f6h7"}, 33, -300, "−3.00") ==
+          "12.Bg5 loses a piece: 12…hxg5 13.Nxg5 Nh7 (−3.00)");
+    // A mate allowed; no line, nothing to say.
+    CHECK(contains(refutationText(italian, bg5, std::vector<std::string>{"h6g5"}, 33, -1000, "#-"), "allows a mate"));
+    CHECK(refutationText(italian, bg5, {}, 33, -300, "−3.00").empty());
+    // A line that does not play from the position: cut where it stops.
+    CHECK(refutationText(italian, bg5, std::vector<std::string>{"h6g5", "h1h8"}, 33, -300, "−3.00") ==
+          "12.Bg5 loses a piece: 12…hxg5 (−3.00)");
+}

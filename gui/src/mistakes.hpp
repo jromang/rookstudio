@@ -23,6 +23,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -242,13 +243,49 @@ inline constexpr double GUESS_PLAYABLE = 0.5;
 // A score as pawns for its side: a mate for it 100, less a tenth of a pawn a move; against it the opposite.
 [[nodiscard]] double scorePawns(const fastchess::Score& score);
 
-// A game guessed, as guess/games.jsonl keeps it (a line each).
+// Guessing, further (#210, mockup M27, Guess; points 13 to 15 of its decisions).
+//
+// A second try is offered for a guess worth 0 or 1 point that is not the game's move, while it can still bring a point
+// more: its points are its guess's minus 1. The ladder of hints (hint_ladder.hpp) takes a point a step off the move's
+// points, whichever try it is; never below 0.
+[[nodiscard]] int secondTryMost(int hints);  // what a second try can bring at most: 2, less the hints
+[[nodiscard]] bool secondTryOffered(bool same, int raw, int hints);
+// A move's points: `raw` its last guess's (guessPoints()), minus 1 for a second try, minus a point a step of hints.
+[[nodiscard]] int guessMovePoints(int raw, bool second, int hints);
+// A tactical move: the game's move is the only good one, the engine's best of the position before it (`lines`, its
+// lines there, MultiPV 2, the side to move's scores), the second best GUESS_TACTIC_CP or more worse. Found when the
+// move's points are 2 or 3.
+inline constexpr int GUESS_TACTIC_CP = 150;
+[[nodiscard]] bool tacticalMove(std::span<const AnalysisLine> lines, const std::string& game_uci);
+// A losing mistake: a guess that loses 2 pawns or more against the game's move, or changes the result expected (#209's
+// warning, warnsBeforeMove()); centipawns for the side that played (warningCp()), the game's move first.
+[[nodiscard]] bool losingGuess(int game_cp, int guess_cp);
+// The grade (point 15): the percent of the points (rounded down), then a word on five steps; no Elo estimate.
+enum class GuessGrade { Beginner, ClubPlayer, StrongClubPlayer, Expert, Master };
+[[nodiscard]] int guessPercent(int points, int max);
+[[nodiscard]] GuessGrade guessGrade(int percent);
+[[nodiscard]] std::string guessGradeWord(GuessGrade grade);
+// "73 % · Strong club player"
+[[nodiscard]] std::string guessGradeText(int points, int max);
+// The scale, as a tooltip says it.
+[[nodiscard]] std::string guessGradeScale();
+
+// A game guessed, as guess/games.jsonl keeps it (a line each). The counts after `loss` came with #210: a line written
+// before reads them as 0.
 struct GuessRecord {
     int64_t at = 0;
     std::string title;
     bool white = true;
     int points = 0, max = 0, same = 0, moves = 0;
-    double loss = 0;  // the average pawns lost against the game's moves
+    double loss       = 0;  // the average pawns lost against the game's moves
+    int tactics       = 0;  // tactical moves met (tacticalMove()), and found
+    int tactics_found = 0;
+    int losing        = 0;  // moves where a guess was a losing mistake
+    int seconds       = 0;  // second tries, and those that scored 2 points
+    int seconds_good  = 0;
+    int hints         = 0;  // the ladder of hints: each move's highest step shown, added (the points they took)
+    int theory        = 0;  // moves of theory, not counted
+    [[nodiscard]] int percent() const { return guessPercent(points, max); }
 };
 void appendGuessRecord(const std::filesystem::path& folder, const GuessRecord& record);
 [[nodiscard]] std::optional<GuessRecord> lastGuessRecord(const std::filesystem::path& folder);
@@ -318,7 +355,8 @@ struct MistakeRun {
 
 // A game guessed: replayed from one side, a move to guess at each of its turns.
 struct GuessRun {
-    enum class Phase { Preparing, Asking, Checking, Shown, End };
+    // Offered: a guess worth 0 or 1 point, a second try offered (Enter) or the game's move shown (Space) (#210).
+    enum class Phase { Preparing, Asking, Checking, Offered, Shown, End };
     ReplayGame game;
     bool chess960 = false;
     std::string title;
@@ -326,26 +364,65 @@ struct GuessRun {
     int from          = 0;  // the position it starts at
     int ply           = 0;  // the question's: the side to move there
     Phase phase       = Phase::Preparing;
-    std::future<std::size_t> theory;  // the plies of theory of the user's databases, passed by themselves
-    std::size_t book = 0;
+    // The plies of theory of the user's databases (their opening tree): passed by themselves with the option, else
+    // guessed but not counted (#210).
+    std::future<std::size_t> theory;
+    std::size_t book   = 0;
+    int theory_passed  = 0;      // the side's moves of theory passed by themselves
+    bool theory_moves  = false;  // the option: the moves of theory pass by themselves
+    bool asking_theory = false;  // the question is a move of theory
 
-    // The analysis engine, one thread, a second a move: the position after the game's move, then after the guess.
+    // The analysis engine, one thread, a second a search: the position of the question (MultiPV 2: the ladder of hints,
+    // a tactical move), then the position after the game's move, then after the guess.
     Analyser engine;
     std::string engine_name;
-    AnalysisPosition game_position, guess_position;
+    AnalysisPosition before_position, game_position, guess_position;
+    std::optional<std::vector<AnalysisLine>> before_lines;    // the position of the question's, best first
     std::optional<fastchess::Score> game_score, guess_score;  // for the side to move after each move
+    std::vector<std::string> guess_line;                      // the engine's line after the guess, its reply first
+    bool game_asked  = false;
     bool guess_asked = false;
     std::string error;
     chess::Move guess{};
     std::chrono::steady_clock::time_point started, shown_at;
     bool hovered = false;
 
+    // The ladder of hints of the question (#209), made once the search of its position is in: wanted before (Alt+H),
+    // climbed then; the highest step shown, its number the points it takes off the move (hintedPoints()).
+    HintLadder ladder;
+    bool ladder_wanted = false;
+    int hinted         = 0;
+    // The best score of the side's last question, its point of view (centipawns): the opponent's mistake shows.
+    std::optional<int> before_cp;
+    int before_cp_ply = -1;
+
+    bool second = false;  // the second try of the question
+
+    // A pause (#210): the analysis open on the position, the game's next moves still hidden, the moves played meanwhile
+    // not the game's; its time not counted.
+    bool paused = false;
+    std::chrono::steady_clock::time_point paused_at;
+    double paused_seconds = 0;
+
     struct Guess {
         int ply = 0;
-        std::string guess, game;  // UCI
-        int points        = 0;
+        std::string guess, game;  // UCI; `guess` the last try's
+        int points        = 0;    // counted: the last try's, less the second try's point and the hints'
+        int raw           = 0;    // the last try's by guessPoints()
         bool same         = false;
         double game_pawns = 0, guess_pawns = 0;  // after each, for the side that played
+        bool theory  = false;                    // a move of theory: shown, not counted
+        bool offered = false;                    // worth 0 or 1: a second try offered, the game's move not shown yet
+        bool second  = false;                    // a second try followed the first guess
+        std::string first;                       // the first guess (UCI), when a second try followed
+        int first_raw      = 0;
+        double first_pawns = 0;
+        bool revealed      = false;     // "Show the move" after a guess worth 0 or 1
+        int hints          = 0;         // the ladder's steps shown
+        bool tactical      = false;     // the game's move was the only good one
+        bool losing        = false;     // a try lost 2 pawns or more, or the result expected
+        std::vector<std::string> line;  // the engine's line after the last try, its reply first (why it is worse)
+        int game_cp = 0, guess_cp = 0;  // as the warning weighs them (the side that played)
     };
     std::vector<Guess> guesses;
     int points = 0;
@@ -356,5 +433,9 @@ struct GuessRun {
     double took     = 0;
     int shown_guess = -1;  // the end: the guess whose position the board shows
 };
+
+// What a game guessed counts, as the end says it and guess/games.jsonl keeps it (moves of theory left out of the
+// points): `theory_passed` the side's moves of theory passed by themselves.
+[[nodiscard]] GuessRecord tallyGuesses(std::span<const GuessRun::Guess> guesses, int theory_passed);
 
 }  // namespace fcg

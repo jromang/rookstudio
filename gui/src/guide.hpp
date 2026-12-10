@@ -142,6 +142,8 @@ inline constexpr const char* Vision             = "board-vision";
 // Batch 8 (mockup M27): the ladder of hints (#209). Its section comes with the batch's guide commit, which adds it to
 // allTopics() then.
 inline constexpr const char* Hints              = "hints-one-step-at-a-time";
+// Guessing a live game's next move (#210): its section comes with the guide commit too, then in allTopics().
+inline constexpr const char* LiveGuess          = "guessing-a-live-games-next-move";
 inline constexpr const char* YourNames          = "your-names";
 inline constexpr const char* PlayPage           = "the-play-page";
 inline constexpr const char* PlayEngine         = "against-an-engine";

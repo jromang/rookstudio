@@ -1,10 +1,15 @@
 // Guessing the moves of a game (#81, mockup M12, board 2), a module of its own out of App (#107; guess_page.hpp): the
 // Training page's part (a game drawn at random from a database and a filter, or the Board page's game), and the game
 // replayed on the Board page from the chosen side, a move to guess at each of its turns: as the game 3 points, as good
-// by the engine 2, playable 1. The moves of theory of the user's databases pass by themselves; the analysis engine
-// scores, one thread, a second a move.
+// by the engine 2, playable 1. The analysis engine scores, one thread, a second a search. Further (#210, mockup M27,
+// Guess): a guess worth 0 or 1 point offers a second try, worth its points minus one, and says why it is worse (the
+// engine's reply, its squares on the board); the moves of theory of the user's databases are shown as such and not
+// counted (or pass by themselves, with the option); the ladder of hints takes a point a step; the score is a percent
+// and a word, with the tactical moves found, the losing mistakes, the second tries, the hints and the theory counted;
+// a pause opens the analysis on the position, the game's next moves still hidden.
 //
-// The keys: a move played on the board, or typed; after the score, Enter goes on (or the game goes on by itself after a
+// The keys: a move played on the board, or typed; Alt+H a hint; P a pause, P again the guessing; a guess worth 0 or 1,
+// Enter a second try, Space the game's move; after the score, Enter goes on (or the game goes on by itself after a
 // moment, as a right answer of the repertoires' training does); Escape stops.
 
 #include "guess_page.hpp"
@@ -12,6 +17,9 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
+#include <fstream>
+#include <iterator>
 #include <random>
 
 #include <fmt/include/fmt/format.h>
@@ -29,6 +37,7 @@
 #include "console.hpp"
 #include "databases.hpp"
 #include "guide.hpp"
+#include "hint_ladder.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "repairs.hpp"
@@ -48,8 +57,11 @@ using GuessPhase = GuessRun::Phase;
 
 double since(Clock::time_point t) { return std::chrono::duration<double>(Clock::now() - t).count(); }
 
-// The engine's time a move.
+// The engine's time a search.
 constexpr int64_t GUESS_SEARCH_MS = 1000;
+// A guess worse than the game's move, on the board: orange, as the move a warning holds (#209).
+constexpr ImU32 ORANGE_SQUARE = IM_COL32(236, 140, 52, 150);
+constexpr ImU32 ORANGE_ARROW  = IM_COL32(236, 140, 52, 210);
 // A game shorter than this is drawn again.
 constexpr std::size_t GUESS_SHORTEST = 16;
 
@@ -60,15 +72,6 @@ using ui::mix;
 using ui::numbered;
 using ui::primaryButton;
 using ui::wrapped;
-
-void bigCount(const std::string& n, const std::string& what) {
-    ImGui::BeginGroup();
-    ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.9f);
-    ImGui::TextUnformatted(n.c_str());
-    ImGui::PopFont();
-    ImGui::TextDisabled("%s", what.c_str());
-    ImGui::EndGroup();
-}
 
 void tip(const std::string& text) {
     if (!ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip | ImGuiHoveredFlags_AllowWhenDisabled)) return;
@@ -96,6 +99,32 @@ ReplayGame gameUpTo(const ReplayGame& game, int ply) {
     return out;
 }
 
+// The game up to `ply`, and the guess played after it: a guess worse than the game's move, shown with the reply that
+// refutes it.
+ReplayGame gameWithGuess(const ReplayGame& game, bool chess960, int ply, chess::Move guess) {
+    auto out = gameUpTo(game, ply);
+    (void)playOnGame(out, chess960, ply, guess);
+    return out;
+}
+
+std::string uciOf(chess::Move move, bool chess960) { return chess::uci::moveToUci(move, chess960); }
+
+// A move of UCI on a board, NO_MOVE when it is not one there.
+chess::Move moveOn(const chess::Board& board, const std::string& uci) {
+    try {
+        const auto move = chess::uci::uciToMove(board, uci);
+        chess::Movelist legal;
+        chess::movegen::legalmoves(legal, board);
+        if (std::find(legal.begin(), legal.end(), move) != legal.end()) return move;
+    } catch (const std::exception&) {
+    }
+    return chess::Move::NO_MOVE;
+}
+
+std::string pointsText(int points) {
+    return trn("{} point", "{} points", static_cast<uint64_t>(std::max(0, points)), points);
+}
+
 AnalysisPosition positionAfter(const ReplayGame& game, bool chess960, int ply, std::optional<chess::Move> then) {
     AnalysisPosition p;
     p.fen      = game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen;
@@ -113,8 +142,15 @@ GuessPage::GuessPage(GuessContext& app) : app_(app) {}
 GuessPage::~GuessPage() = default;
 
 bool GuessPage::hidesAids() const {
-    // A guess, until the game's move is shown.
-    return guess_ && guess_->phase != GuessPhase::Shown && guess_->phase != GuessPhase::End;
+    // A guess, until the game's move is shown; not during a pause, which opens the analysis (#210).
+    return guess_ && !guess_->paused && guess_->phase != GuessPhase::Shown && guess_->phase != GuessPhase::End;
+}
+
+bool GuessPage::hintOffered() const {
+    if (!guess_) return false;
+    const auto& g = *guess_;
+    return (g.phase == GuessPhase::Asking || g.phase == GuessPhase::Offered) && !g.asking_theory && !g.paused &&
+           (!g.before_lines || g.ladder.next() != 0);
 }
 
 const char* GuessPage::guideTopic() const { return guide::topics::GuessMoves; }
@@ -132,8 +168,9 @@ const std::optional<GuessRecord>& GuessPage::lastRecord() {
 
 void GuessPage::drawHomeLine() {
     if (!guess_) return;
+    const auto tally = tallyGuesses(guess_->guesses, guess_->theory_passed);
     ImGui::TextUnformatted(
-        trf("Guessing “{}”: {} points of {}", guess_->title, guess_->points, 3 * guess_->guesses.size()).c_str());
+        trf("Guessing “{}”: {} points of {} · {} %", guess_->title, tally.points, tally.max, tally.percent()).c_str());
     ImGui::SameLine();
     if (ImGui::SmallButton(TR("Back to the game guessed"))) app_.showSession();
 }
@@ -151,6 +188,18 @@ void GuessPage::addCommands(const PaletteAdd& add, const std::string& training_v
     });
     if (app_.sessionLock().empty())
         add(TR("Guess the moves: a random game"), TR("Training"), [this] { (void)startGuessRandom(); });
+    // During a game guessed (#210): the pause, the second try and the game's move; the hint is the Board's "The next
+    // hint" (hintOffered()).
+    if (!guess_ || app_.liveGameOn()) return;
+    const auto phase = guess_->phase;
+    if (guess_->paused)
+        add(TR("Guessing the moves: back to the guessing"), "P", [this] { togglePause(); });
+    else if (phase == GuessPhase::Asking || phase == GuessPhase::Offered)
+        add(TR("Guessing the moves: a pause to analyse"), "P", [this] { togglePause(); });
+    if (phase == GuessPhase::Offered && !guess_->paused) {
+        add(TR("Guessing the moves: a second try"), TR("Enter"), [this] { secondTry(); });
+        add(TR("Guessing the moves: show the game's move"), TR("Space"), [this] { revealMove(); });
+    }
 }
 
 void GuessPage::addFocusWords(FocusWords& words, const std::string& w) {
@@ -160,6 +209,57 @@ void GuessPage::addFocusWords(FocusWords& words, const std::string& w) {
             startGuessBoard();
         else
             (void)startGuessRandom();
+    });
+    // During a game guessed (#210): a guess as if played (UCI), a second try, the game's move shown, the ladder of
+    // hints climbed to step N, a pause (or the guessing again), the end; guess-script=TOKENS, UCI moves and the words
+    // second, reveal and hint separated by commas, each played when the question allows it (the game going on after
+    // a score), for a capture of the end.
+    words.on({"guess-move=*"}, [&] {
+        if (!guess_) return;
+        const auto move = moveOn(boardAt(app_.sessionGame(), guess_->chess960, app_.sessionPly()), w.substr(11));
+        if (move != chess::Move::NO_MOVE) guessAnswer(move);
+    });
+    words.on({"guess-second"}, [&] { secondTry(); });
+    words.on({"guess-reveal"}, [&] { revealMove(); });
+    words.on({"guess-hint=*"}, [&] {
+        const int step = std::atoi(w.c_str() + 11);
+        for (int i = 0; i < 4 && guess_ && guess_->ladder.shown < step; ++i) guessHint();
+    });
+    words.on({"guess-pause"}, [&] { togglePause(); });
+    words.on({"guess-stop"}, [&] {
+        if (guess_ && guess_->phase != GuessPhase::End) finishGuess(true);
+    });
+    const auto readScript = [this](const std::string& spec) {
+        script_.clear();
+        for (std::size_t at = 0; at <= spec.size();) {
+            const auto end = std::min(spec.find(',', at), spec.size());
+            if (end > at) script_.push_back(spec.substr(at, end - at));
+            at = end + 1;
+        }
+    };
+    words.on({"guess-script=*"}, [&] { readScript(w.substr(13)); });
+    words.on({"guess-game=*"}, [&] {
+        // guess-game=FILE@PLY[,TOKENS]: FILE's first game guessed from PLY, for the side to move there, then TOKENS as
+        // guess-script= plays them: one word for a capture ("guess-game=berlin.pgn@38,d3e4": a second try offered).
+        auto spec        = w.substr(11);
+        const auto comma = spec.find(',');
+        const auto then  = comma == std::string::npos ? std::string() : spec.substr(comma + 1);
+        spec             = spec.substr(0, comma);
+        int from         = 0;
+        if (const auto at = spec.rfind('@'); at != std::string::npos && at > 1) {
+            from = std::atoi(spec.c_str() + at + 1);
+            spec = spec.substr(0, at);
+        }
+        std::ifstream in(spec, std::ios::binary);
+        const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        std::string error;
+        auto game = readPgnGame(text, error);
+        if (!game || from < 0 || from >= static_cast<int>(game->moves.size())) return;
+        const auto side = game->moves[static_cast<std::size_t>(from)].mover;
+        auto title      = fmt::format("{} – {}", game->header("White"), game->header("Black"));
+        const bool c960 = gameIsChess960(*game);
+        startGuess(std::move(*game), c960, std::move(title), side, from, std::nullopt);
+        readScript(then);
     });
 }
 
@@ -172,9 +272,10 @@ TrainingKind::Part GuessPage::part() const {
 
 void GuessPage::drawTodayCards(TodayCards& cards) {
     const auto& last = lastRecord();
+    // The last game's percent and word (#210).
     cards.card("##training_kind_guess", ui::Icon::Eye, TR("Guess the moves"),
                TR("A game of a database, a side, move by move; the engine scores."),
-               last ? trf("the last: {} points of {}", last->points, last->max) : std::string(TR("not tried yet")));
+               last ? trf("the last: {}", guessGradeText(last->points, last->max)) : std::string(TR("not tried yet")));
 }
 
 void GuessPage::drawPart() {
@@ -189,8 +290,12 @@ void GuessPage::drawPart() {
         TR("A game of your databases replayed from one side: at each of its moves, guess the one played. The engine "
            "scores the guess: as the game 3 points, as good 2, playable 1."),
         true);
-    if (const auto& last = lastRecord())
-        ImGui::TextDisabled("%s", trf("The last: {} points of {} · {}", last->points, last->max, last->title).c_str());
+    if (const auto& last = lastRecord()) {
+        ImGui::TextDisabled("%s", trf("The last: {} points of {}, {} · {}", last->points, last->max,
+                                      guessGradeText(last->points, last->max), last->title)
+                                      .c_str());
+        tip(guessGradeScale());
+    }
     ImGui::Dummy(ImVec2(0, px(2)));
     const auto lock = app_.sessionLock();
     auto& s         = app_.shelf();
@@ -246,7 +351,7 @@ void GuessPage::drawPart() {
         }
         tip(
             TR("The moves played by many games of your databases (their opening tree): the guessing starts where the "
-               "game leaves them."));
+               "game leaves them. Without it, you guess them too, and they are shown as theory, not counted."));
         if (guess_notice_) {
             if (const auto* fix = drawNotice(*guess_notice_, "guess_error")) {
                 const auto clicked = *fix;
@@ -293,7 +398,8 @@ void GuessPage::drawPart() {
     ImGui::Dummy(ImVec2(0, px(4)));
     wrapped(
         TR("As the game: 3 points · as good by the engine (within 0.2 pawn): 2 · playable (within 0.5): 1 · else 0. "
-           "The analysis engine, one thread, a second a move. What leaves the machine: nothing."),
+           "A guess worth 0 or 1 offers a second try, worth a point less; a hint costs a point a step. The analysis "
+           "engine, one thread, a second a search. What leaves the machine: nothing."),
         true);
 }
 
@@ -315,6 +421,7 @@ void GuessPage::poll() {
                                    {}};
     }
     if (guess_) pollGuess();
+    if (guess_ && !script_.empty()) playScript();
 }
 
 bool GuessPage::startGuessRandom() {
@@ -410,12 +517,14 @@ void GuessPage::startGuess(ReplayGame game, bool chess960, std::string title, ch
     settings.engine  = engine->name;
     settings.threads = 1;
     settings.hash    = app_.analysisSettings().hash;
-    settings.multipv = 1;
+    settings.multipv = 2;  // the question's position first: its two best moves (#210)
     run->engine.start(*engine, settings);
     run->engine_name = engine->name;
-    // The moves of theory of the user's databases, from the start of a game that starts at the usual position.
-    const bool usual = run->game.start_fen.empty() || run->game.start_fen == std::string(chess::constants::STARTPOS);
-    if (app_.trainingSettings().guess_theory && run->from == 0 && usual && !chess960) {
+    // The moves of theory of the user's databases, in a game that starts at the usual position: passed by themselves
+    // with the option, else guessed and shown as theory, not counted (#210).
+    run->theory_moves = app_.trainingSettings().guess_theory;
+    const bool usual  = run->game.start_fen.empty() || run->game.start_fen == std::string(chess::constants::STARTPOS);
+    if (usual && !chess960) {
         auto& s        = app_.shelf();
         const int tree = app_.treeDatabase();
         std::optional<std::size_t> base;
@@ -447,7 +556,12 @@ void GuessPage::startGuess(ReplayGame game, bool chess960, std::string title, ch
 
 void GuessPage::askGuess() {
     auto& g = *guess_;
-    int ply = std::max(g.from, static_cast<int>(g.book));
+    int ply = std::max(g.from, g.theory_moves ? static_cast<int>(g.book) : 0);
+    if (g.phase == GuessPhase::Preparing && g.theory_moves) {
+        // The side's moves of theory passed by themselves, counted as theory.
+        for (int p = g.from; p < ply && p < static_cast<int>(g.game.moves.size()); ++p)
+            if (g.game.moves[static_cast<std::size_t>(p)].mover == g.side) ++g.theory_passed;
+    }
     if (g.phase != GuessPhase::Preparing) ply = g.ply + 1;
     while (ply < static_cast<int>(g.game.moves.size()) && g.game.moves[static_cast<std::size_t>(ply)].mover != g.side)
         ++ply;
@@ -455,49 +569,89 @@ void GuessPage::askGuess() {
     g.ply = ply;
     // The board at the question, the game's moves before it.
     app_.replaySessionGame(gameUpTo(g.game, ply), ply, g.chess960);
+    g.before_lines.reset();
     g.game_score.reset();
     g.guess_score.reset();
+    g.guess_line.clear();
+    g.game_asked  = false;
     g.guess_asked = false;
     g.guess       = chess::Move::NO_MOVE;
     g.hovered     = false;
+    g.second      = false;
+    g.ladder      = {};
+    g.hinted      = 0;
     g.error.clear();
-    // The game's move searched while the guess is thought over; a move that ends the game needs no engine.
-    const auto& move = g.game.moves[static_cast<std::size_t>(ply)].move;
-    g.game_position  = positionAfter(g.game, g.chess960, ply, move);
-    auto after       = boardAt(g.game, g.chess960, ply + 1);
-    if (const auto end = endScore(after))
+    g.ladder_wanted = false;
+    g.asking_theory = ply < static_cast<int>(g.book);
+    g.phase         = GuessPhase::Asking;
+    if (g.asking_theory) return;  // a move of theory is not scored: no engine
+    // The question's position searched while the guess is thought over (its two best moves: the ladder of hints, a
+    // tactical move), then the game's move; a move that ends the game needs no engine.
+    const auto& move  = g.game.moves[static_cast<std::size_t>(ply)].move;
+    g.before_position = positionAfter(g.game, g.chess960, ply, std::nullopt);
+    g.game_position   = positionAfter(g.game, g.chess960, ply, move);
+    if (const auto end = endScore(boardAt(g.game, g.chess960, ply + 1))) {
         g.game_score = end;
-    else
-        g.engine.analyse(g.game_position, SearchLimit{GUESS_SEARCH_MS, 0, 0}, g.guesses.empty());
-    g.phase = GuessPhase::Asking;
+        g.game_asked = true;
+    }
+    search(g.before_position, 2, g.guesses.empty());
+}
+
+void GuessPage::search(const AnalysisPosition& position, int lines, bool new_game) {
+    auto& g = *guess_;
+    if (g.engine.settings().multipv != lines) {
+        auto settings    = g.engine.settings();
+        settings.multipv = lines;
+        g.engine.update(settings);
+    }
+    SearchLimit limit;
+    limit.movetime_ms = GUESS_SEARCH_MS;
+    g.engine.analyse(position, limit, new_game);
 }
 
 void GuessPage::guessAnswer(chess::Move move) {
     auto& g = *guess_;
+    if (g.paused) {
+        // A pause (#210): a move of the analysis, played on the board; not the game's, nor a guess.
+        app_.playSessionMove(move);
+        app_.dropPick();
+        app_.dropTypedMove();
+        return;
+    }
     if (g.phase != GuessPhase::Asking || app_.liveGameOn() || app_.sessionPly() != g.ply) return;
     const auto& played = g.game.moves[static_cast<std::size_t>(g.ply)].move;
-    g.guess            = move;
     app_.dropPick();
     app_.dropTypedMove();
-    if (move == played) {
+    if (g.second && !g.guesses.empty() && g.guesses.back().ply == g.ply &&
+        uciOf(move, g.chess960) == g.guesses.back().guess) {
+        app_.toast(TR("That was your first guess: the second try is another move."));
+        return;
+    }
+    g.guess = move;
+    if (g.asking_theory) {
+        // A move of theory (#210): shown as such, not counted.
         GuessRun::Guess r;
-        r.ply   = g.ply;
-        r.guess = r.game = chess::uci::moveToUci(move, g.chess960);
-        r.points         = 3;
-        r.same           = true;
-        if (g.game_score) r.game_pawns = r.guess_pawns = -scorePawns(*g.game_score);
+        r.ply    = g.ply;
+        r.guess  = uciOf(move, g.chess960);
+        r.game   = uciOf(played, g.chess960);
+        r.same   = move == played;
+        r.theory = true;
         g.guesses.push_back(r);
-        g.points += 3;
         g.phase    = GuessPhase::Shown;
         g.shown_at = Clock::now();
         return;
     }
-    g.guess_position = positionAfter(g.game, g.chess960, g.ply, move);
-    auto after       = boardAt(g.game, g.chess960, g.ply);
-    after.makeMove(move);
-    if (const auto end = endScore(after)) {
-        g.guess_score = end;
-        g.guess_asked = true;
+    if (move != played) {
+        g.guess_position = positionAfter(g.game, g.chess960, g.ply, move);
+        g.guess_score.reset();
+        g.guess_line.clear();
+        g.guess_asked = false;
+        auto after    = boardAt(g.game, g.chess960, g.ply);
+        after.makeMove(move);
+        if (const auto end = endScore(after)) {
+            g.guess_score = end;
+            g.guess_asked = true;
+        }
     }
     g.phase = GuessPhase::Checking;
     pollGuess();
@@ -506,6 +660,7 @@ void GuessPage::guessAnswer(chess::Move move) {
 void GuessPage::pollGuess() {
     auto& g = *guess_;
     g.engine.poll();
+    if (g.paused && app_.liveGameOn()) togglePause();  // fair play (#48): a live game of the user's ends the pause
     if (g.phase == GuessPhase::Preparing) {
         if (isReady(g.theory)) {
             try {
@@ -520,41 +675,274 @@ void GuessPage::pollGuess() {
         }
         return;
     }
-    if (g.engine.state() == Analyser::State::Failed &&
-        (g.phase == GuessPhase::Asking || g.phase == GuessPhase::Checking)) {
+    const bool asking =
+        g.phase == GuessPhase::Asking || g.phase == GuessPhase::Checking || g.phase == GuessPhase::Offered;
+    if (g.engine.state() == Analyser::State::Failed && asking && !g.asking_theory) {
         g.error = g.engine.error();
         return;
     }
-    if (g.engine.finished() && !g.engine.lines().empty() && g.engine.lines().front().score) {
-        if (!g.game_score && g.engine.position() == g.game_position) g.game_score = g.engine.lines().front().score;
-        if (!g.guess_score && g.guess_asked && g.engine.position() == g.guess_position)
-            g.guess_score = g.engine.lines().front().score;
+    // What each search found, once it ended: the question's position (its lines, even none), the game's move's and
+    // the guess's (a score, and the line that refutes the guess).
+    // The line that refutes the guess, from the search's last exact line: a line cut short by its window (a bound) is
+    // often a move long.
+    if (g.guess_asked && !g.guess_score && g.engine.position() == g.guess_position && !g.engine.lines().empty()) {
+        const auto& front = g.engine.lines().front();
+        if (!front.lowerbound && !front.upperbound && !front.pv.empty()) g.guess_line = front.pv;
     }
+    if (g.engine.finished()) {
+        const auto& at    = g.engine.position();
+        const auto& lines = g.engine.lines();
+        if (!g.before_lines && at == g.before_position) {
+            g.before_lines = lines;
+            makeLadder();
+        }
+        if (!lines.empty() && lines.front().score) {
+            if (!g.game_score && g.game_asked && at == g.game_position) g.game_score = lines.front().score;
+            if (!g.guess_score && g.guess_asked && at == g.guess_position) {
+                g.guess_score = lines.front().score;
+                if (g.guess_line.size() < 2 || lines.front().pv.size() >= g.guess_line.size())
+                    g.guess_line = lines.front().pv;
+            }
+        }
+    }
+    if (!asking || g.asking_theory) {
+        // The game goes on by itself after a moment, unless the mouse is on the score.
+        const int advance = app_.trainingSettings().advance_ms;
+        if (g.phase == GuessPhase::Shown && advance > 0 && !g.hovered && !g.paused &&
+            since(g.shown_at) * 1000 >= advance + 1500)
+            guessAdvance();
+        return;
+    }
+    // The game's move searched once the question's position is.
+    if (g.before_lines && !g.game_asked) {
+        g.game_asked = true;
+        search(g.game_position, 1, false);
+    }
+    if (g.phase != GuessPhase::Checking) return;
+    const bool same = g.guess == g.game.moves[static_cast<std::size_t>(g.ply)].move;
     // The guess searched once the game's move is.
-    if (g.phase == GuessPhase::Checking && g.game_score && !g.guess_asked) {
+    if (!same && g.game_score && !g.guess_asked) {
         g.guess_asked = true;
-        g.engine.analyse(g.guess_position, SearchLimit{GUESS_SEARCH_MS, 0, 0}, false);
+        search(g.guess_position, 1, false);
     }
-    if (g.phase == GuessPhase::Checking && g.game_score && g.guess_score) guessScored();
-    // The game goes on by itself after a moment, unless the mouse is on the score.
-    const int advance = app_.trainingSettings().advance_ms;
-    if (g.phase == GuessPhase::Shown && advance > 0 && !g.hovered && since(g.shown_at) * 1000 >= advance + 1500)
-        guessAdvance();
+    if (g.before_lines && (same || (g.game_score && g.guess_score))) guessScored();
+}
+
+void GuessPage::makeLadder() {
+    auto& g          = *guess_;
+    const auto board = boardAt(g.game, g.chess960, g.ply);
+    std::optional<chess::Move> last;
+    bool took = false;
+    if (g.ply > 0) {
+        last = g.game.moves[static_cast<std::size_t>(g.ply - 1)].move;
+        took = boardAt(g.game, g.chess960, g.ply - 1).isCapture(*last);
+    }
+    // The side's score at its last question, when it was the move before: the opponent's mistake shows.
+    const auto before = g.before_cp_ply == g.ply - 2 ? g.before_cp : std::nullopt;
+    const auto& lines = *g.before_lines;
+    const auto& game  = g.game.moves[static_cast<std::size_t>(g.ply)].move;
+    if (!lines.empty() && !lines.front().pv.empty() && lines.front().pv.front() == uciOf(game, g.chess960)) {
+        // The engine's best is the game's move: the ladder of its lines.
+        g.ladder = analysedLadder(board, last, took, lines, before);
+    } else {
+        // Another move than the engine's best: the ladder leads to the game's move all the same, from its own facts;
+        // no moment, which would speak of the engine's move.
+        g.ladder = moveLadder(board, game);
+    }
+    if (!lines.empty() && lines.front().score) {
+        g.before_cp     = warningCp(*lines.front().score);
+        g.before_cp_ply = g.ply;
+    }
+    if (g.ladder_wanted) {
+        g.ladder_wanted = false;
+        guessHint();
+    }
+}
+
+void GuessPage::guessHint() {
+    if (!guess_) return;
+    auto& g = *guess_;
+    if ((g.phase != GuessPhase::Asking && g.phase != GuessPhase::Offered) || g.asking_theory || g.paused ||
+        app_.liveGameOn())
+        return;
+    if (!g.before_lines) {  // the question's search not in yet: the first step once it is
+        g.ladder_wanted = true;
+        return;
+    }
+    if (!g.ladder.climb()) return;
+    g.hinted = std::max(g.hinted, g.ladder.shown);
+    // The piece ringed and the move: on the question's position, the guess shown after it no longer.
+    if (g.phase == GuessPhase::Offered && g.ladder.shown >= HINT_PIECE) showGuessBoard();
 }
 
 void GuessPage::guessScored() {
-    auto& g = *guess_;
+    auto& g            = *guess_;
+    const auto& played = g.game.moves[static_cast<std::size_t>(g.ply)].move;
+    const bool same    = g.guess == played;
+    int raw            = 3;
+    double game_pawns = 0, guess_pawns = 0;
+    int game_cp = 0, guess_cp = 0;
+    if (g.game_score) {  // the scores are the opponent's, to move after each
+        game_pawns = -scorePawns(*g.game_score);
+        game_cp    = -warningCp(*g.game_score);
+    }
+    if (same) {
+        guess_pawns = game_pawns;
+        guess_cp    = game_cp;
+    } else {
+        guess_pawns = -scorePawns(*g.guess_score);
+        guess_cp    = -warningCp(*g.guess_score);
+        raw         = guessPoints(false, game_pawns, guess_pawns);
+    }
+    const bool losing = !same && losingGuess(game_cp, guess_cp);
+    if (g.second && !g.guesses.empty() && g.guesses.back().ply == g.ply) {
+        // The second try: in place of the first guess, a point less (#210).
+        auto& r = g.guesses.back();
+        g.points -= r.points;
+        r.second      = true;
+        r.offered     = false;
+        r.first       = r.guess;
+        r.first_raw   = r.raw;
+        r.first_pawns = r.guess_pawns;
+        r.guess       = uciOf(g.guess, g.chess960);
+        r.raw         = raw;
+        r.same        = same;
+        r.guess_pawns = guess_pawns;
+        r.guess_cp    = guess_cp;
+        r.hints       = g.hinted;
+        r.points      = guessMovePoints(raw, true, g.hinted);
+        r.losing      = r.losing || losing;
+        r.line        = same ? std::vector<std::string>{} : g.guess_line;
+        g.points += r.points;
+        g.phase    = GuessPhase::Shown;
+        g.shown_at = Clock::now();
+        return;
+    }
     GuessRun::Guess r;
     r.ply         = g.ply;
-    r.guess       = chess::uci::moveToUci(g.guess, g.chess960);
-    r.game        = chess::uci::moveToUci(g.game.moves[static_cast<std::size_t>(g.ply)].move, g.chess960);
-    r.game_pawns  = -scorePawns(*g.game_score);  // the scores are the opponent's, to move after each
-    r.guess_pawns = -scorePawns(*g.guess_score);
-    r.points      = guessPoints(false, r.game_pawns, r.guess_pawns);
+    r.guess       = uciOf(g.guess, g.chess960);
+    r.game        = uciOf(played, g.chess960);
+    r.raw         = raw;
+    r.same        = same;
+    r.game_pawns  = game_pawns;
+    r.guess_pawns = guess_pawns;
+    r.game_cp     = game_cp;
+    r.guess_cp    = guess_cp;
+    r.hints       = g.hinted;
+    r.points      = guessMovePoints(raw, false, g.hinted);
+    r.tactical    = g.before_lines && tacticalMove(*g.before_lines, r.game);
+    r.losing      = losing;
+    r.line        = same ? std::vector<std::string>{} : g.guess_line;
+    r.offered     = secondTryOffered(same, raw, g.hinted);
     g.guesses.push_back(r);
+    g.points += r.points;
+    if (r.offered) {
+        // Worth 0 or 1: a second try offered, the guess shown played with the reply that refutes it (#210).
+        g.phase = GuessPhase::Offered;
+        showGuessBoard();
+        return;
+    }
+    g.phase    = GuessPhase::Shown;
+    g.shown_at = Clock::now();
+}
+
+void GuessPage::secondTry() {
+    if (!guess_) return;
+    auto& g = *guess_;
+    if (g.phase != GuessPhase::Offered || g.paused || app_.liveGameOn()) return;
+    g.second = true;
+    g.guess  = chess::Move::NO_MOVE;
+    g.guess_score.reset();
+    g.guess_line.clear();
+    g.guess_asked = false;
+    g.phase       = GuessPhase::Asking;
+    showGuessBoard();
+}
+
+void GuessPage::revealMove() {
+    if (!guess_) return;
+    auto& g = *guess_;
+    if (g.phase != GuessPhase::Offered || g.paused || g.guesses.empty()) return;
+    auto& r = g.guesses.back();
+    // The hints climbed meanwhile cost their points all the same.
+    g.points -= r.points;
+    r.offered  = false;
+    r.revealed = true;
+    r.hints    = g.hinted;
+    r.points   = guessMovePoints(r.raw, false, g.hinted);
     g.points += r.points;
     g.phase    = GuessPhase::Shown;
     g.shown_at = Clock::now();
+    showGuessBoard();
+}
+
+void GuessPage::showGuessBoard() {
+    auto& g = *guess_;
+    if (g.phase == GuessPhase::Offered && !g.paused && g.guess != chess::Move::NO_MOVE && g.ladder.shown < HINT_PIECE)
+        app_.replaySessionGame(gameWithGuess(g.game, g.chess960, g.ply, g.guess), g.ply + 1, g.chess960);
+    else
+        app_.replaySessionGame(gameUpTo(g.game, g.ply), g.ply, g.chess960);
+}
+
+void GuessPage::togglePause() {
+    if (!guess_) return;
+    auto& g = *guess_;
+    if (g.paused) {
+        g.paused = false;
+        g.paused_seconds += since(g.paused_at);
+        app_.pauseForAnalysis(false);
+        showGuessBoard();
+        return;
+    }
+    if ((g.phase != GuessPhase::Asking && g.phase != GuessPhase::Offered) || app_.liveGameOn()) return;
+    // The analysis on the question's position, the game's next moves still hidden; the moves played meanwhile are
+    // the board's, given back as they were at the end of the pause.
+    g.paused    = true;
+    g.paused_at = Clock::now();
+    app_.dropPick();
+    app_.dropTypedMove();
+    app_.replaySessionGame(gameUpTo(g.game, g.ply), g.ply, g.chess960);
+    app_.pauseForAnalysis(true);
+}
+
+void GuessPage::playScript() {
+    auto& g = *guess_;
+    if (g.paused || script_.empty()) return;
+    const auto& token = script_.front();
+    switch (g.phase) {
+        case GuessPhase::Asking:
+            if (token == "hint") {
+                if (!g.before_lines) return;  // its first step once the question's search is in
+                guessHint();
+            } else if (token == "second" || token == "reveal") {
+                break;  // not now: dropped
+            } else {
+                const auto move = moveOn(boardAt(app_.sessionGame(), g.chess960, app_.sessionPly()), token);
+                if (move != chess::Move::NO_MOVE) guessAnswer(move);
+            }
+            script_.erase(script_.begin());
+            return;
+        case GuessPhase::Offered:
+            if (token == "second")
+                secondTry();
+            else if (token == "reveal")
+                revealMove();
+            else if (token == "hint")
+                guessHint();
+            else
+                revealMove();  // a move: the game's move shown first, then the move asked at the next question
+            if (token == "second" || token == "reveal" || token == "hint") script_.erase(script_.begin());
+            return;
+        case GuessPhase::Shown:
+            guessAdvance();
+            return;
+        case GuessPhase::End:
+            script_.clear();
+            return;
+        default:
+            return;
+    }
+    script_.erase(script_.begin());
 }
 
 std::optional<Notice> GuessPage::engineNotice() const {
@@ -569,26 +957,27 @@ void GuessPage::guessAdvance() {
 }
 
 void GuessPage::finishGuess(bool stopped) {
-    auto& g   = *guess_;
+    auto& g = *guess_;
+    if (g.paused) {  // the pause ends with the game
+        g.paused = false;
+        g.paused_seconds += since(g.paused_at);
+        app_.pauseForAnalysis(false);
+    }
+    // A second try offered and not taken: the guess stays as it was scored.
+    if (!g.guesses.empty()) g.guesses.back().offered = false;
     g.phase   = GuessPhase::End;
     g.stopped = stopped;
-    g.took    = since(g.started);
+    g.took    = std::max(0.0, since(g.started) - g.paused_seconds);  // the pauses not counted (#210)
     g.engine.stop();
+    script_.clear();
     // The whole game on the board, to read it again.
     app_.replaySessionGame(g.game, std::min<int>(g.ply, static_cast<int>(g.game.moves.size())), g.chess960);
-    if (g.guesses.empty()) return;
-    GuessRecord r;
+    if (g.guesses.empty() && g.theory_passed == 0) return;
+    auto r = tallyGuesses(g.guesses, g.theory_passed);
+    if (r.max == 0) return;  // theory alone: nothing counted
     r.at    = app_.now();
     r.title = g.title;
     r.white = g.side == chess::Color::WHITE;
-    for (const auto& x : g.guesses) {
-        r.points += x.points;
-        r.max += 3;
-        r.same += x.same ? 1 : 0;
-        r.loss += std::max(0.0, x.game_pawns - x.guess_pawns);
-    }
-    r.moves = static_cast<int>(g.guesses.size());
-    r.loss /= std::max(1, r.moves);
     guess_last_      = r;
     guess_last_read_ = true;
     if (!app_.scripted()) appendGuessRecord(guessFolder(), r);
@@ -625,9 +1014,28 @@ void GuessPage::guessKeys() {
     for (const auto key : {ImGuiKey_Enter, ImGuiKey_KeypadEnter, ImGuiKey_Escape, ImGuiKey_LeftArrow,
                            ImGuiKey_RightArrow, ImGuiKey_UpArrow, ImGuiKey_DownArrow, ImGuiKey_Home, ImGuiKey_End})
         ImGui::SetKeyOwner(key, owner);
-    const bool plain = !io.KeyCtrl && !io.KeyAlt && !io.KeySuper;
+    const bool plain  = !io.KeyCtrl && !io.KeyAlt && !io.KeySuper;
     const bool enter  = plain && keyboard::enterPressed();
     const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape, false);
+    // P, a pause and back (#210): a letter that begins no move typed; not while one is typed in its field.
+    const bool pause = plain && !io.KeyShift && !io.WantTextInput && ImGui::IsKeyPressed(ImGuiKey_P, false);
+    const bool hint  = ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H);
+    if (g.paused) {
+        // The pause: P (or Escape) back to the guessing; the moves of the analysis, and the arrows through them.
+        const int n   = static_cast<int>(app_.sessionGame().moves.size());
+        const int ply = app_.sessionPly();
+        if (pause || escape) {
+            togglePause();
+        } else if (app_.liveGameOn()) {
+        } else if (plain && ImGui::IsKeyPressed(ImGuiKey_LeftArrow, true)) {
+            app_.showSessionPly(std::max(0, ply - 1));
+        } else if (plain && ImGui::IsKeyPressed(ImGuiKey_RightArrow, true)) {
+            app_.showSessionPly(std::min(n, ply + 1));
+        } else {
+            app_.moveKeys();
+        }
+        return;
+    }
     switch (g.phase) {
         case GuessPhase::Preparing:
         case GuessPhase::Checking:
@@ -636,8 +1044,27 @@ void GuessPage::guessKeys() {
         case GuessPhase::Asking:
             if (escape)
                 finishGuess(true);
-            else if (!app_.liveGameOn())
+            else if (app_.liveGameOn()) {
+            } else if (pause)
+                togglePause();
+            else if (hint)
+                guessHint();
+            else
                 app_.moveKeys();
+            break;
+        case GuessPhase::Offered:
+            // A guess worth 0 or 1 (#210): Enter a second try, Space the game's move.
+            if (escape)
+                finishGuess(true);
+            else if (app_.liveGameOn()) {
+            } else if (enter)
+                secondTry();
+            else if (plain && ImGui::IsKeyPressed(ImGuiKey_Space, false))
+                revealMove();
+            else if (pause)
+                togglePause();
+            else if (hint)
+                guessHint();
             break;
         case GuessPhase::Shown:
             if (escape)
@@ -686,11 +1113,20 @@ void GuessPage::drawGuessPage() {
     }
     drawGuessBoard(size);
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + size);
-    if (g.phase == GuessPhase::Shown)
-        ImGui::TextDisabled("%s", TR("Your move in blue, the game's in green."));
-    else if (g.phase == GuessPhase::End && g.shown_guess >= 0)
-        ImGui::TextDisabled("%s", TR("Your move in blue, the game's in green."));
-    else if (g.book > 0 && g.guesses.empty() && g.phase == GuessPhase::Asking)
+    if (g.paused)
+        ImGui::TextDisabled("%s", TR("Paused: your moves here are the analysis's, not the game's."));
+    else if (g.phase == GuessPhase::Offered && app_.sessionPly() > g.ply)
+        ImGui::TextDisabled("%s", TR("Your guess in orange, the engine's answer in red."));
+    else if (const GuessRun::Guess* r = g.phase == GuessPhase::Shown && !g.guesses.empty() ? &g.guesses.back()
+                                        : g.phase == GuessPhase::End && g.shown_guess >= 0 &&
+                                                g.shown_guess < static_cast<int>(g.guesses.size())
+                                            ? &g.guesses[static_cast<std::size_t>(g.shown_guess)]
+                                            : nullptr)
+        ImGui::TextDisabled("%s", !r->second ? TR("Your move in blue, the game's in green.")
+                                  : r->same  ? TR("Your first guess in orange, the game's move in green.")
+                                             : TR("Your first guess in orange, the second in blue, the game's in "
+                                                  "green."));
+    else if (g.theory_moves && g.book > 0 && g.guesses.empty() && g.phase == GuessPhase::Asking)
         ImGui::TextDisabled("%s", trn("{} opening move, theory in your databases, went by itself.",
                                       "{} opening moves, theory in your databases, went by themselves.",
                                       (g.book + 1) / 2, (g.book + 1) / 2)
@@ -708,20 +1144,49 @@ void GuessPage::drawGuessBoard(float size) {
     const int ply    = app_.sessionPly();
     const auto board = boardAt(app_.sessionGame(), g.chess960, ply);
     BoardDecor marks;  // the arrows of the guess's: the Board adds the rest
+    if (g.paused) {    // the analysis's board: the moves its own, no mark of the guessing
+        app_.drawSessionBoard(size, marks, !app_.liveGameOn());
+        return;
+    }
     const GuessRun::Guess* shown = nullptr;
     if (g.phase == GuessPhase::Shown && !g.guesses.empty()) shown = &g.guesses.back();
     if (g.phase == GuessPhase::End && g.shown_guess >= 0 && g.shown_guess < static_cast<int>(g.guesses.size()))
         shown = &g.guesses[static_cast<std::size_t>(g.shown_guess)];
     if (g.phase == GuessPhase::Checking && g.guess != chess::Move::NO_MOVE)
         marks.arrows.push_back({g.guess, markColour('B', false)});
-    if (shown && ply == shown->ply) {
-        try {
-            const auto game = chess::uci::uciToMove(board, shown->game);
-            if (!shown->same)
-                marks.arrows.push_back({chess::uci::uciToMove(board, shown->guess), markColour('B', false)});
-            marks.arrows.push_back({game, markColour('G', false)});
-        } catch (const std::exception&) {
+    // The ladder of hints (#209): the piece's square ringed, then the move's two squares, in blue.
+    if ((g.phase == GuessPhase::Asking || g.phase == GuessPhase::Offered) && ply == g.ply) {
+        if (g.ladder.ringShown()) marks.rings.push_back({*g.ladder.piece, markColour('B', false)});
+        if (g.ladder.moveShown()) {
+            marks.tints.push_back({g.ladder.move->from(), markColour('B', true)});
+            marks.tints.push_back({displayedTarget(*g.ladder.move), markColour('B', true)});
         }
+    }
+    // A guess worth 0 or 1 (#210): played on the board, its squares in orange, and the engine's answer that refutes
+    // it, in red.
+    if (g.phase == GuessPhase::Offered && ply == g.ply + 1 && !g.guesses.empty()) {
+        const auto before = boardAt(g.game, g.chess960, g.ply);
+        if (const auto guess = moveOn(before, g.guesses.back().guess); guess != chess::Move::NO_MOVE) {
+            marks.tints.push_back({guess.from(), ORANGE_SQUARE});
+            marks.tints.push_back({displayedTarget(guess), ORANGE_SQUARE});
+        }
+        if (!g.guesses.back().line.empty())
+            if (const auto reply = moveOn(board, g.guesses.back().line.front()); reply != chess::Move::NO_MOVE) {
+                marks.tints.push_back({reply.from(), markColour('R', true)});
+                marks.tints.push_back({displayedTarget(reply), markColour('R', true)});
+                marks.arrows.push_back({reply, markColour('R', false)});
+            }
+    }
+    if (shown && ply == shown->ply) {
+        // The first guess of a second try in orange, the last in blue, the game's move in green.
+        if (shown->second)
+            if (const auto first = moveOn(board, shown->first); first != chess::Move::NO_MOVE)
+                marks.arrows.push_back({first, ORANGE_ARROW});
+        if (!shown->same)
+            if (const auto guess = moveOn(board, shown->guess); guess != chess::Move::NO_MOVE)
+                marks.arrows.push_back({guess, markColour('B', false)});
+        if (const auto game = moveOn(board, shown->game); game != chess::Move::NO_MOVE)
+            marks.arrows.push_back({game, markColour('G', false)});
     }
     const bool moves = g.phase == GuessPhase::Asking && ply == g.ply && !app_.liveGameOn();
     app_.drawSessionBoard(size, marks, moves);
@@ -741,37 +1206,95 @@ void GuessPage::drawGuessColumn() {
         if (ImGui::Button(TR("Stop · Esc"))) finishGuess(true);
         return;
     }
+    if (g.paused) return drawGuessPause();
+    // So far: the points and their percent (#210), the grade's scale under the mouse.
+    {
+        const auto tally = tallyGuesses(g.guesses, g.theory_passed);
+        if (tally.max > 0) {
+            const auto so_far = trf("so far {} points of {} ·", tally.points, tally.max);
+            const auto pct    = fmt::format("{} %", tally.percent());
+            const float w     = ImGui::CalcTextSize(so_far.c_str()).x + ImGui::CalcTextSize(pct.c_str()).x + px(6);
+            ImGui::SetCursorPosX(std::max(ImGui::GetCursorPosX(), ImGui::GetContentRegionMax().x - w));
+            ImGui::TextDisabled("%s", so_far.c_str());
+            ImGui::SameLine(0, px(6));
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", pct.c_str());
+            tip(trf("{} · {}", guessGradeText(tally.points, tally.max), guessGradeScale()));
+        }
+    }
+    const auto white = [&](double pawns, chess::Color mover) { return whitePawnsText(pawns, mover); };
     // The last guess scored, then the question.
     const auto verdict = [&](const GuessRun::Guess& r, bool next) {
         const auto before = boardAt(g.game, g.chess960, r.ply);
-        chess::Move guess = chess::Move::NO_MOVE, game = chess::Move::NO_MOVE;
-        try {
-            guess = chess::uci::uciToMove(before, r.guess);
-            game  = chess::uci::uciToMove(before, r.game);
-        } catch (const std::exception&) {
-            return;
-        }
-        beginTinted("##guess_verdict", r.points >= 2 ? ui::ACCENT : ui::WARN);
+        const auto guess  = moveOn(before, r.guess);
+        const auto game   = moveOn(before, r.game);
+        if (guess == chess::Move::NO_MOVE || game == chess::Move::NO_MOVE) return;
+        const auto mover = before.sideToMove();
+        const auto tone  = r.theory ? ui::CARD_BD : r.points >= 2 ? ui::ACCENT : ui::WARN;
+        beginTinted("##guess_verdict", tone);
         ImGui::PushTextWrapPos();
         ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.1f);
-        ImGui::TextUnformatted(
-            r.same ? trf("Move {} · {}, as the game", before.fullMoveNumber(), numbered(before, game)).c_str()
-                   : trf("Move {} · you: {} · the game: {}", before.fullMoveNumber(), numbered(before, guess),
-                         numbered(before, game))
-                         .c_str());
+        if (r.second) {
+            ImGui::TextUnformatted(
+                (r.same ? trf("Second try: {}!, the game's move", numbered(before, guess))
+                        : trf("Second try: {} · the game: {}", numbered(before, guess), numbered(before, game)))
+                    .c_str());
+        } else if (r.revealed) {
+            ImGui::TextUnformatted(
+                trf("The game: {}! · you: {}", numbered(before, game), numbered(before, guess)).c_str());
+        } else {
+            ImGui::TextUnformatted(
+                r.same ? trf("Move {} · {}, as the game", before.fullMoveNumber(), numbered(before, game)).c_str()
+                       : trf("Move {} · you: {} · the game: {}", before.fullMoveNumber(), numbered(before, guess),
+                             numbered(before, game))
+                             .c_str());
+        }
         ImGui::PopFont();
-        const auto mover = before.sideToMove();
-        if (r.same)
-            wrapped(trn("As the game: {} point.", "As the game: {} points.", 3, 3));
-        else if (r.points == 2)
-            wrapped(trf("As good by the engine ({} against {}): {}.", whitePawnsText(r.guess_pawns, mover),
-                        whitePawnsText(r.game_pawns, mover), trn("{} point", "{} points", 2, 2)));
-        else if (r.points == 1)
-            wrapped(trf("Playable by the engine ({} against {}): {}.", whitePawnsText(r.guess_pawns, mover),
-                        whitePawnsText(r.game_pawns, mover), trn("{} point", "{} points", 1, 1)));
-        else
-            wrapped(trf("Worse by the engine ({} against {}): no point.", whitePawnsText(r.guess_pawns, mover),
-                        whitePawnsText(r.game_pawns, mover)));
+        if (r.theory) {
+            wrapped(TR("Theory in your databases: not counted."));
+        } else if (r.revealed) {
+            wrapped(trf("{} for this move.", pointsText(r.points)));
+        } else if (r.same) {
+            wrapped(r.second ? trf("As the game, at the second try: {}.", pointsText(r.points))
+                             : trf("As the game: {}.", pointsText(r.points)));
+        } else {
+            const auto evals = trf("{} against {}", white(r.guess_pawns, mover), white(r.game_pawns, mover));
+            const auto pts   = pointsText(r.points);
+            if (r.raw == 2)
+                wrapped(trf("As good by the engine ({}): {}.", evals, pts));
+            else if (r.raw == 1)
+                wrapped(trf("Playable by the engine ({}): {}.", evals, pts));
+            else
+                wrapped(trf("Worse by the engine ({}): {}.", evals, pts));
+        }
+        if (!r.theory && r.hints > 0)
+            wrapped(trn("After {} step of the ladder of hints: a point less.",
+                        "After {} steps of the ladder of hints: as many points less.", static_cast<uint64_t>(r.hints),
+                        r.hints),
+                    true);
+        // A tactical move found: the only good one, the engine's next best far behind (#210).
+        if (r.tactical && r.points >= 2 && !next) {
+            std::string said = TR("A tactical move found: the only good move here.");
+            if (r.ply == g.ply && g.before_lines && g.before_lines->size() > 1 && (*g.before_lines)[1].score &&
+                !(*g.before_lines)[1].pv.empty())
+                if (const auto m = moveOn(before, (*g.before_lines)[1].pv.front()); m != chess::Move::NO_MOVE)
+                    said = trf("A tactical move found: the only good move here; the engine's next best, {}, is at {}.",
+                               numbered(before, m), white(scorePawns(*(*g.before_lines)[1].score), mover));
+            ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+            wrapped(said);
+            ImGui::PopStyleColor();
+        } else if (r.tactical && !next && !r.theory) {
+            wrapped(TR("A tactical move: the only good move here, the engine's next best 1.5 pawns worse or more."),
+                    true);
+        }
+        // Why the guess is worse: the engine's answer (#210).
+        if (!r.theory && !r.same && r.raw <= 1 && !r.line.empty() && !next) {
+            const auto why = refutationText(before, guess, r.line, r.game_cp, r.guess_cp, white(r.guess_pawns, mover));
+            if (!why.empty()) {
+                ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+                wrapped(trf("Why: {}", why));
+                ImGui::PopStyleColor();
+            }
+        }
         if (next) {
             const auto ply = static_cast<std::size_t>(r.ply);
             std::string goes;
@@ -791,7 +1314,7 @@ void GuessPage::drawGuessColumn() {
     switch (g.phase) {
         case GuessPhase::Asking:
         case GuessPhase::Checking: {
-            if (!g.guesses.empty()) {
+            if (!g.guesses.empty() && !g.second) {
                 verdict(g.guesses.back(), true);
                 ImGui::Dummy(ImVec2(0, px(4)));
             }
@@ -799,7 +1322,8 @@ void GuessPage::drawGuessColumn() {
             beginTinted("##guess_question", ui::CARD_BD);
             ImGui::PushTextWrapPos();
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
-            ImGui::TextUnformatted((g.side == chess::Color::WHITE
+            ImGui::TextUnformatted((g.second ? trf("A second try: move {}", before.fullMoveNumber())
+                                    : g.side == chess::Color::WHITE
                                         ? trf("Your move, White: move {}", before.fullMoveNumber())
                                         : trf("Your move, Black: move {}", before.fullMoveNumber()))
                                        .c_str());
@@ -809,10 +1333,85 @@ void GuessPage::drawGuessColumn() {
             } else if (g.phase == GuessPhase::Checking) {
                 wrapped(trf("{}: {} weighs it against the game's move…", numbered(before, g.guess), g.engine_name));
             } else {
+                if (g.asking_theory)
+                    wrapped(TR("A move of theory in your databases: guess it for nothing, it is not counted."), true);
+                else if (g.second && moveOn(before, g.guesses.back().guess) != chess::Move::NO_MOVE)
+                    wrapped(trf("Another move than {}: its points less one, {} at most.",
+                                numbered(before, moveOn(before, g.guesses.back().guess)),
+                                pointsText(secondTryMost(g.hinted))),
+                            true);
                 wrapped(TR("Guess the move played in the game. Play on the board, or type it and press Enter."), true);
                 app_.drawMoveField();
             }
+            if (g.phase == GuessPhase::Asking && !g.asking_theory) {
+                if (ui::hintButton(g.ladder, g.before_lines.has_value(),
+                                   TR("The first step comes with the engine's search of the position, a second at "
+                                      "most: Alt+H gives it then."),
+                                   "##guess_hint"))
+                    guessHint();
+                ui::sameLineOrWrap(TR("Pause · analyse · P"));
+            }
+            if (g.phase == GuessPhase::Asking) {
+                if (ImGui::Button(TR("Pause · analyse · P"))) togglePause();
+                tip(
+                    TR("The analysis and the engine open on the position, the game's next moves still hidden; your "
+                       "moves of analysis do not change the game. The time of the pause is not counted."));
+                ui::sameLineOrWrap(TR("Stop · Esc"));
+            }
             if (ImGui::Button(TR("Stop · Esc"))) finishGuess(true);
+            if (guess_ && guess_->phase == GuessPhase::Asking && !g.asking_theory && g.ladder.open()) {
+                const ui::TopicRegion hints(guide::topics::Hints);
+                ui::hintSteps(g.ladder, trf("A point a step off this move's points: {} at most now.",
+                                            g.second ? secondTryMost(g.hinted) : std::max(0, 3 - g.hinted)));
+            }
+            ImGui::PopTextWrapPos();
+            endTinted();
+            break;
+        }
+        case GuessPhase::Offered: {
+            // A guess worth 0 or 1 (#210): why, a second try or the game's move.
+            const auto& r     = g.guesses.back();
+            const auto before = boardAt(g.game, g.chess960, r.ply);
+            const auto guess  = moveOn(before, r.guess);
+            const auto mover  = before.sideToMove();
+            beginTinted("##guess_offered", ui::WARN);
+            ImGui::PushTextWrapPos();
+            ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.1f);
+            ImGui::TextUnformatted(trf("Move {} · you: {}?", before.fullMoveNumber(), numbered(before, guess)).c_str());
+            ImGui::PopFont();
+            ImGui::SameLine(0, px(8));
+            ImGui::TextDisabled("%s",
+                                fmt::format("{} · {}", pointsText(r.points), white(r.guess_pawns, mover)).c_str());
+            if (!r.line.empty()) {
+                const auto why =
+                    refutationText(before, guess, r.line, r.game_cp, r.guess_cp, white(r.guess_pawns, mover));
+                if (!why.empty()) {
+                    ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+                    wrapped(trf("Why: {}", why));
+                    ImGui::PopStyleColor();
+                }
+            } else {
+                wrapped(r.raw == 1 ? TR("Playable, but the game's move is better by the engine.")
+                                   : TR("Worse than the game's move by the engine."),
+                        true);
+            }
+            if (primaryButton(trf("A second try · Enter ({} at most)", pointsText(secondTryMost(g.hinted))).c_str()))
+                secondTry();
+            tip(TR("Another move: it replaces this guess, its points less one."));
+            ui::sameLineOrWrap(TR("Show the move · Space"));
+            if (guess_ && guess_->phase == GuessPhase::Offered && ImGui::Button(TR("Show the move · Space")))
+                revealMove();
+            if (guess_ && guess_->phase == GuessPhase::Offered) {
+                ui::sameLineOrWrap(g.ladder.buttonLabel().c_str());
+                if (ui::hintButton(g.ladder, true, {}, "##guess_hint")) guessHint();
+                ui::sameLineOrWrap(TR("Pause · analyse · P"));
+                if (ImGui::Button(TR("Pause · analyse · P"))) togglePause();
+                if (g.ladder.open()) {
+                    const ui::TopicRegion hints(guide::topics::Hints);
+                    ui::hintSteps(g.ladder, trf("A point a step off the second try's points: {} at most now.",
+                                                secondTryMost(g.hinted)));
+                }
+            }
             ImGui::PopTextWrapPos();
             endTinted();
             break;
@@ -837,76 +1436,174 @@ void GuessPage::drawGuessColumn() {
             break;
     }
     if (!guess_ || guess_->phase == GuessPhase::End) return;
-    // So far: each guess, its points.
+    drawGuessRows();
+}
+
+void GuessPage::drawGuessRows() {
+    auto& g = *guess_;
+    const auto scale =
+        TR("As the game: 3 points · as good by the engine (within 0.2 pawn): 2 · playable (within 0.5): 1 · else 0. A "
+           "guess worth 0 or 1 offers a second try, a point less; a hint costs a point a step; the moves of theory are "
+           "not counted. The analysis engine, one thread, a second a search. The game is not changed.");
     if (g.guesses.empty()) {
         ImGui::Dummy(ImVec2(0, px(4)));
-        wrapped(
-            TR("As the game: 3 points · as good by the engine (within 0.2 pawn): 2 · playable (within 0.5): 1 · else "
-               "0. The analysis engine, one thread, a second a move. The game is not changed."),
-            true);
+        wrapped(scale, true);
         return;
     }
+    // Each guess and its points, the last eight: the move, yours, the points and what they were.
     ImGui::Dummy(ImVec2(0, px(6)));
     ui::beginCard("##guess_list");
-    const std::size_t first = g.guesses.size() > 8 ? g.guesses.size() - 8 : 0;
-    for (std::size_t i = first; i < g.guesses.size(); ++i) {
-        const auto& r     = g.guesses[i];
-        const auto before = boardAt(g.game, g.chess960, r.ply);
-        std::string text;
-        try {
-            const auto game  = chess::uci::uciToMove(before, r.game);
-            const auto guess = chess::uci::uciToMove(before, r.guess);
-            text             = r.same ? fmt::format("{}  {}", numbered(before, game), TR("as the game"))
-                                      : fmt::format("{}  {}", numbered(before, game),
-                                                    trf("you: {}", localSan(chess::uci::moveToSan(before, guess))));
-        } catch (const std::exception&) {
+    if (ImGui::BeginTable("##guess_rows", 3, ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("move", ImGuiTableColumnFlags_WidthFixed, px(80));
+        ImGui::TableSetupColumn("you", ImGuiTableColumnFlags_WidthFixed, px(150));
+        ImGui::TableSetupColumn("points", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        ImGui::TextDisabled("%s", TR("Move"));
+        ImGui::TableNextColumn();
+        ImGui::TextDisabled("%s", TR("You"));
+        ImGui::TableNextColumn();
+        ImGui::TextDisabled("%s", TR("Points"));
+        const std::size_t first = g.guesses.size() > 8 ? g.guesses.size() - 8 : 0;
+        for (std::size_t i = first; i < g.guesses.size(); ++i) {
+            const auto& r     = g.guesses[i];
+            const auto before = boardAt(g.game, g.chess960, r.ply);
+            const auto game   = moveOn(before, r.game);
+            const auto guess  = moveOn(before, r.guess);
+            if (game == chess::Move::NO_MOVE || guess == chess::Move::NO_MOVE) continue;
+            // A second try offered: the game's move not shown yet.
+            const bool hidden = r.offered || (g.second && i + 1 == g.guesses.size() && g.phase != GuessPhase::Shown);
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::TextUnformatted(hidden ? trf("Move {}", before.fullMoveNumber()).c_str()
+                                          : numbered(before, game).c_str());
+            ImGui::TableNextColumn();
+            std::string you;
+            if (r.second) {
+                const auto first_move = moveOn(before, r.first);
+                you                   = first_move == chess::Move::NO_MOVE
+                                            ? numbered(before, guess)
+                                            : trf("{}, then {}", localSan(chess::uci::moveToSan(before, first_move)),
+                                                  localSan(chess::uci::moveToSan(before, guess)));
+            } else if (r.same) {
+                you = numbered(before, guess);
+            } else {
+                you = numbered(before, guess) + (r.offered ? "?" : "");
+            }
+            if (r.theory && r.same) you = TR("as the game");
+            ImGui::TextUnformatted(you.c_str());
+            ImGui::TableNextColumn();
+            std::string what;
+            bool accent = false;
+            if (r.theory) {
+                what   = TR("theory (in your databases): not counted");
+                accent = true;
+            } else {
+                what = std::to_string(r.points);
+                if (r.offered)
+                    what += " · " + std::string(TR("a second try possible"));
+                else if (r.second)
+                    what += " · " + std::string(TR("at the second try"));
+                else if (r.revealed)
+                    what += " · " + std::string(TR("shown"));
+                else if (r.same)
+                    what += " · " + std::string(TR("as the game"));
+                else if (r.raw == 2)
+                    what += " · " + std::string(TR("as good"));
+                else if (r.raw == 1)
+                    what += " · " + std::string(TR("playable"));
+                if (r.hints > 0) what += " · " + trn("{} hint", "{} hints", static_cast<uint64_t>(r.hints), r.hints);
+            }
+            if (accent) ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+            ImGui::TextUnformatted(what.c_str());
+            if (accent) ImGui::PopStyleColor();
+            if (!r.theory && r.tactical && r.points >= 2 && !hidden) {
+                ImGui::SameLine(0, px(4));
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s",
+                                   (std::string("· ") + TR("tactical move found")).c_str());
+            }
         }
-        ImGui::TextUnformatted(text.c_str());
-        const auto points = std::to_string(r.points);
-        ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(10),
-                                 ImGui::GetContentRegionMax().x - ImGui::CalcTextSize(points.c_str()).x));
-        ImGui::TextUnformatted(points.c_str());
+        ImGui::EndTable();
     }
-    const auto so_far = trf("{} of {}", g.points, 3 * g.guesses.size());
-    ImGui::TextUnformatted(TR("So far"));
-    ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(10),
-                             ImGui::GetContentRegionMax().x - ImGui::CalcTextSize(so_far.c_str()).x));
-    ImGui::TextUnformatted(so_far.c_str());
     ui::endCard();
     ImGui::Dummy(ImVec2(0, px(4)));
+    wrapped(scale, true);
+}
+
+void GuessPage::drawGuessPause() {
+    // The pause (#210): the analysis open on the position, the guessing waiting; the Board's tabs under it.
+    beginTinted("##guess_pause", ui::ACCENT);
+    ImGui::PushTextWrapPos();
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.1f);
+    ImGui::TextUnformatted(TR("Paused"));
+    ImGui::PopFont();
     wrapped(
-        TR("As the game: 3 points · as good by the engine (within 0.2 pawn): 2 · playable (within 0.5): 1 · else 0. "
-           "The analysis engine, one thread, a second a move. The game is not changed."),
-        true);
+        TR("The analysis and the engine are open on the position; the game's next moves stay hidden, and your moves "
+           "of analysis do not change the game. The time of the pause is not counted."));
+    if (primaryButton(TR("Back to the guessing · P"))) togglePause();
+    tip(TR("Escape too: the board back at the question."));
+    ImGui::PopTextWrapPos();
+    endTinted();
+    ImGui::Dummy(ImVec2(0, px(4)));
+    app_.drawBoardTabs();
 }
 
 void GuessPage::drawGuessEnd() {
     auto& g = *guess_;
-    ui::inlineIcon(ui::Icon::Check, ui::GOOD);
-    ImGui::SameLine();
+    const auto tally = tallyGuesses(g.guesses, g.theory_passed);
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.35f);
-    if (g.guesses.empty())
+    if (tally.max == 0) {
+        ui::inlineIcon(ui::Icon::Check, ui::GOOD);
+        ImGui::SameLine();
         ImGui::TextUnformatted(g.stopped ? TR("Stopped before the first guess") : TR("No move to guess"));
-    else
-        ImGui::TextUnformatted(
-            trf("{} points of {} in {}", g.points, 3 * g.guesses.size(), ui::formatDuration(g.took)).c_str());
+    } else {
+        // The percent and its word (#210), the scale under the mouse.
+        ImGui::TextUnformatted(guessGradeText(tally.points, tally.max).c_str());
+    }
     ImGui::PopFont();
-    if (!g.guesses.empty()) {
-        std::size_t same = 0;
-        double loss      = 0;
-        for (const auto& r : g.guesses) {
-            same += r.same ? 1 : 0;
-            loss += std::max(0.0, r.game_pawns - r.guess_pawns);
+    if (tally.max > 0) {
+        tip(guessGradeScale());
+        ImGui::PushTextWrapPos();
+        wrapped(trf("{} points of {} in {} moves guessed · {} as the game · {:.2f} pawn lost a move on average · {}",
+                    tally.points, tally.max, tally.moves, tally.same, tally.loss, ui::formatDuration(g.took)));
+        // What the game counted: the tactical moves found, the losing mistakes, the second tries, the hints, theory.
+        std::vector<std::string> counts;
+        counts.push_back(trf("tactical moves found: {} of {}", tally.tactics_found, tally.tactics));
+        counts.push_back(trf("losing mistakes: {}", tally.losing));
+        counts.push_back(trn("second tries: {}, {} succeeded", "second tries: {}, {} succeeded",
+                             static_cast<uint64_t>(tally.seconds), tally.seconds, tally.seconds_good));
+        counts.push_back(trf("hints: {}", tally.hints));
+        if (tally.theory > 0)
+            counts.push_back(trn("theory: {} move, not counted", "theory: {} moves, not counted",
+                                 static_cast<uint64_t>(tally.theory), tally.theory));
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+        for (std::size_t i = 0; i < counts.size(); ++i) {
+            if (i > 0) ui::sameLineOrWrap(counts[i].c_str());
+            ImGui::TextUnformatted(counts[i].c_str());
+            if (i == 0)
+                tip(
+                    TR("A tactical move: the game's move is the only good one, the engine's next best 1.5 pawns "
+                       "worse or more; found when your guess scored 2 or 3."));
+            if (i == 1)
+                tip(
+                    TR("A guess that loses 2 pawns or more against the game's move, or turns a win into a draw or a "
+                       "draw into a loss."));
         }
+        ImGui::PopStyleColor();
+        ImGui::PopTextWrapPos();
         ImGui::Dummy(ImVec2(0, px(4)));
-        bigCount(fmt::format("{} / {}", same, g.guesses.size()), TR("as the game"));
-        ImGui::SameLine(0, px(30));
-        bigCount(fmt::format("{:.2f}", loss / static_cast<double>(g.guesses.size())),
-                 TR("pawns lost a move, on average"));
+        ui::beginCard("##guess_grade");
+        ImGui::PushTextWrapPos();
+        ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+        ImGui::TextUnformatted(TR("The grade"));
+        ImGui::PopFont();
+        wrapped(guessGradeScale(), true);
+        ImGui::PopTextWrapPos();
+        ui::endCard();
         // The moves that cost the most: a click shows their position.
         std::vector<std::size_t> costly;
         for (std::size_t i = 0; i < g.guesses.size(); ++i)
-            if (g.guesses[i].game_pawns - g.guesses[i].guess_pawns > 0.2) costly.push_back(i);
+            if (!g.guesses[i].theory && g.guesses[i].game_pawns - g.guesses[i].guess_pawns > 0.2) costly.push_back(i);
         std::stable_sort(costly.begin(), costly.end(), [&](std::size_t a, std::size_t b) {
             return g.guesses[a].game_pawns - g.guesses[a].guess_pawns >
                    g.guesses[b].game_pawns - g.guesses[b].guess_pawns;
@@ -921,14 +1618,11 @@ void GuessPage::drawGuessEnd() {
             for (const auto i : costly) {
                 const auto& r     = g.guesses[i];
                 const auto before = boardAt(g.game, g.chess960, r.ply);
-                std::string label, said;
-                try {
-                    label = trf("you: {} · the game: {}", numbered(before, chess::uci::uciToMove(before, r.guess)),
-                                numbered(before, chess::uci::uciToMove(before, r.game)));
-                    said  = fmt::format("{:+.2f}", r.guess_pawns - r.game_pawns);
-                } catch (const std::exception&) {
-                    continue;
-                }
+                const auto guess  = moveOn(before, r.guess);
+                const auto game   = moveOn(before, r.game);
+                if (guess == chess::Move::NO_MOVE || game == chess::Move::NO_MOVE) continue;
+                const auto label = trf("you: {} · the game: {}", numbered(before, guess), numbered(before, game));
+                const auto said  = fmt::format("{:+.2f}", r.guess_pawns - r.game_pawns);
                 ImGui::PushID(static_cast<int>(i));
                 if (ImGui::Selectable(label.c_str(), g.shown_guess == static_cast<int>(i))) {
                     g.shown_guess = static_cast<int>(i);
@@ -953,7 +1647,8 @@ void GuessPage::drawGuessEnd() {
     ImGui::SameLine(0, px(8));
     ImGui::TextDisabled("%s", TR("Enter: back"));
     ImGui::Dummy(ImVec2(0, px(4)));
-    wrapped(TR("The whole game is on the board: ← and → go through it. The games guessed are kept in the profile."),
+    wrapped(TR("The whole game is on the board: ← and → go through it. The games guessed are kept in the profile, with "
+               "these counts; the Training page shows the last one's percent and word."),
             true);
 }
 

@@ -1566,6 +1566,7 @@ void App::drawBoardPage() {
     if (online_game_) drawOnlineGameCard();  // a game on Lichess played here (#84)
     if (botOnBoard()) drawBotGameCard();     // the Lichess bot's game followed here (#85)
     if (tvOnBoard()) drawTvBoardCard();      // a game of Lichess TV's followed here (#86)
+    drawLiveGuessCard();                     // a live game followed here: guessing its next move (#210)
     // A game against an engine of the Play page (#83); once it is over, the card of the games from here closes it.
     if (engine_game_ && engine_game_->over && b.play_open) closeEngineGame();
     if (engine_game_)
@@ -2447,6 +2448,7 @@ void App::drawBoardColumn(float size) {
         else if (ladder.ringShown())
             decor.rings.push_back({*ladder.piece, IM_COL32(47, 111, 222, 235)});
     }
+    liveGuessDecor(decor);  // a live game's next move guessed, in blue (#210)
     if (engine_game_ && b.line < 0 && b.ply == static_cast<int>(b.game.moves.size())) {
         if (engine_game_->held) {
             const auto held = engine_game_->held->move;

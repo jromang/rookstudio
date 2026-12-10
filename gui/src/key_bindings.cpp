@@ -30,6 +30,8 @@ constexpr Command COMMANDS[] = {
     {"find", N_("Find a move or a word in the game"), Scope::Board, CTRL | ImGuiKey_F},
     {"analyse", N_("Analyse, or stop the analysis"), Scope::Board, ALT | ImGuiKey_A},
     {"review", N_("Analyse the game"), Scope::Board, ALT | ImGuiKey_G},
+    // A broadcast's game followed on the Board: guessing its next move, on or off (#210).
+    {"guess_next", N_("Guess a live game's next move, on or off"), Scope::Board, ALT | SHIFT | ImGuiKey_G},
     {"threat", N_("The threat"), Scope::Board, ALT | ImGuiKey_X},
     {"comment", N_("The assistant's comment on the move"), Scope::Board, ALT | ImGuiKey_C},
     {"why_not", N_("Why not this move?"), Scope::Board, ALT | ImGuiKey_Q},

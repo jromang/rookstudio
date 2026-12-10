@@ -74,13 +74,16 @@ TEST_CASE("video: the two fixtures opened, decoded, sought to 1 s and played at 
         CHECK(player.decoded() == decoded);
         CHECK_FALSE(player.frame(frame, serial));
 
-        // At 1.5x from 0.2 s: the clock moves half as fast again as the wall's.
+        // At 1.5x from 0.2 s: the clock moves half as fast again as the wall's, measured from its first move. A sound
+        // device takes a moment to start, longer on a loaded machine, and the clock waits for it.
         player.seek(0.2);
         REQUIRE(test::waitUntil([&] { return !player.seeking(); }));
         player.setRate(1.5);
+        const double sought = player.time();
+        player.play();
+        REQUIRE(test::waitUntil([&] { return player.time() > sought || player.ended(); }));
         const auto start  = std::chrono::steady_clock::now();
         const double from = player.time();
-        player.play();
         REQUIRE(test::waitUntil([&] { return player.time() >= from + 0.6 || player.ended(); }));
         std::this_thread::sleep_for(150ms);
         const double played = player.time() - from;

@@ -967,7 +967,7 @@ void App::drawEboardSettings(float label) {
                                    snap.connected ? TR("Connected") : TR("Connecting…"));
                 ImGui::SameLine();
                 if (ImGui::SmallButton(TR("Disconnect"))) disconnectEboard();
-            } else if (ImGui::SmallButton(p.likely_board ? TR("Use") : TR("Try"))) {
+            } else if (ImGui::SmallButton(p.likely_board ? TR("Use") : TR("Test"))) {
                 connectEboard(p.port);
             }
             if (!p.likely_board && ImGui::IsItemHovered())

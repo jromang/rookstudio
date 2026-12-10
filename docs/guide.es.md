@@ -1589,6 +1589,57 @@ vista conserva la suya; una vista con la página Análisis empieza con la notaci
 pestañas. Una ventana demasiado estrecha para dos paneles junto al tablero vuelve a una pestaña cada vez, y lo dice,
 hasta que sea más ancha. Ningún panel flota nunca aparte.
 
+### Tableros electrónicos
+<!-- en: electronic-boards f3eec68c -->
+
+Un tablero DGT (también llamado e-board) sigue al Tablero de estudio: las jugadas hechas con sus piezas entran en la
+partida como las del ratón, una jugada deshecha en el tablero retrocede también en la partida, y otra jugada hecha
+entonces crea una variante.
+
+- **Conectarlo.** Un tablero DGT por USB se ofrece en la esquina de la ventana en cuanto se conecta: *Usarlo* (Intro).
+  Ningún otro puerto serie se abre nunca sin su clic: *Probar*, en *Ajustes › Tablero electrónico*, pregunta a un puerto
+  si tiene detrás un tablero DGT. Un tablero DGT Bluetooth se empareja primero en los ajustes del sistema; aparece
+  entonces como un puerto más (Linux: */dev/rfcomm…*; Windows: su puerto COM; macOS: */dev/cu.DGT…*).
+- **En Linux**, el puerto del tablero pertenece a un grupo (*uucp* en Arch y Fedora, *dialout* en Debian y Ubuntu). Si
+  el sistema lo niega, el Tablero dice qué grupo: añádase a él (`sudo usermod -aG uucp $USER`), y luego cierre la sesión
+  y vuelva a abrirla. RookStudio nunca ejecuta sudo por sí mismo.
+- **La pastilla** de la línea de título del Tablero indica de un vistazo el estado del tablero DGT: *Conectando…*,
+  *DGT · 99 %* (su batería), o cuántas casillas difieren. Un clic abre su detalle en la columna: su número, firmware,
+  puerto, batería, en qué sentido está colocado, *Dar la vuelta al tablero* y *Desconectar*.
+- **Cuando los dos tableros difieren**, la pantalla muestra las casillas que hay que corregir: la pieza que hay que
+  poner, dibujada tenue en un anillo verde discontinuo, un anillo rojo alrededor de una pieza que hay que quitar, uno
+  naranja alrededor de otra pieza. No se toma ninguna jugada del tablero hasta que sus piezas estén como las de la
+  pantalla; cuando lo están, un sonido breve y una línea verde lo indican. Tras un clic en otro punto de la partida, una
+  jugada a la que se vuelve o una partida nueva, primero se vuelve a colocar el tablero. *Tomar la posición del
+  tablero…* abre en su lugar el editor de posiciones con sus piezas; *Ocultar* (Esc) guarda el aviso en la pastilla.
+- **Una jugada se toma** cuando las piezas han estado quietas 0,3 s (*Ajustes › Tablero electrónico*: al instante, o
+  tras 1 s): una pieza deslizada por el tablero o sostenida sobre una casilla no hace ninguna jugada. El enroque
+  funciona con el rey primero o con la torre primero, una captura con la pieza capturada retirada antes o después, y la
+  pieza puesta en la última fila decide la promoción. Una jugada que las reglas prohíben se nombra, y nada entra en la
+  partida.
+- **Colocar una posición.** Mientras un tablero DGT está conectado, el editor de posiciones (*Editar la posición*) sigue
+  sus piezas: póngalas en el tablero y la pantalla las muestra al instante. El tablero no sabe a quién le toca: N lo
+  cambia. Un clic en el tablero del editor lo devuelve al ratón (*Fuente*: *El ratón*, *El tablero electrónico*). Intro
+  es *Listo*, Esc *Cancelar*. *Tomar la posición del tablero…*, en el aviso de las diferencias, también lo abre.
+- **Desconectado durante una partida**, el tablero deja que la partida siga en la pantalla; se vuelve a conectar solo
+  cuando regresa, y su posición se compara con la de la partida. El último tablero usado se vuelve a conectar siempre
+  que está ahí (salvo si *Volver a conectar este tablero* está desmarcado). Se avisa de su batería al 20 % y al 10 %.
+
+- **Jugar contra un motor o en Lichess.** Sus jugadas hechas en el tablero se juegan como las juega un clic: al motor
+  cuando le toca, a Lichess al instante (una partida por correspondencia sigue esperando Intro). La jugada del rival se
+  muestra en grande encima de las pestañas, como flecha discontinua en el tablero y en la pastilla (*DGT · jugada del
+  rival*), hasta que usted la haga por él en el tablero; otra jugada hecha en su lugar se nombra, y no se envía nada
+  mientras los dos tableros difieran. Contra un motor, su reloj solo arranca una vez que la jugada del motor está en el
+  tablero. Una jugada deshecha en el tablero no deshace nada en la partida: *Deshacer jugada* (Ctrl+Z) sí, contra un
+  motor. El bloqueo del juego limpio en Lichess no cambia: el tablero muestra la posición de la partida, nada más.
+- **Un reloj DGT** (DGT 3000) conectado al tablero muestra los relojes de la partida contra un motor o en Lichess, y la
+  jugada del rival con un pitido hasta que usted la haga en el tablero. Póngalo primero en su opción 25 (enciéndalo,
+  elija 25 con + y −, confirme con el botón central): fuera de ella, rechaza los tiempos, y el Tablero lo indica. El
+  tiempo de las blancas está a su izquierda (*Ajustes › Tablero electrónico*, o Ctrl+K *Reloj DGT: intercambiar los
+  lados de las blancas y las negras*). En una partida introducida en el tablero, con el reloj contando por sí solo
+  (cualquier opción salvo la 25), cada pulsación de su palanca escribe el tiempo restante del bando que la pulsó en la
+  jugada recién hecha ([%clk]). El detalle del tablero muestra los tiempos del reloj.
+
 ### Notación
 <!-- en: notation 18ec258b -->
 

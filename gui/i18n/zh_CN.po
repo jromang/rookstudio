@@ -43,11 +43,17 @@ msgstr " · 约 {} · 在本机上约需 {}"
 msgid " · affinity"
 msgstr " · 亲和性"
 
+msgid " · battery {} %{}"
+msgstr " · 电量 {} %{}"
+
 msgid " · bringing up to date…"
 msgstr " · 正在更新…"
 
 msgid " · round trip {:.1f} ms"
 msgstr " · 往返 {:.1f} ms"
+
+msgid " · running"
+msgstr " · 走时中"
 
 msgid " · stopped before the end"
 msgstr " · 在结束前停止"
@@ -265,6 +271,12 @@ msgstr[0] "，另有 {} 个锦标赛时长未知"
 msgid ", at its last move"
 msgstr "，其上一步时"
 
+msgid ", battery {} %{}"
+msgstr "，电量 {} %{}"
+
+msgid ", charging"
+msgstr "，充电中"
+
 msgid ", decided at {}"
 msgstr "，决定于 {}"
 
@@ -435,6 +447,9 @@ msgstr "页面顶部的“聊天”按钮会在新标签页中打开此地址：
 
 msgid "A Chess960 game: the tables are those of standard chess."
 msgstr "Chess960 对局：残局库是标准国际象棋的残局库。"
+
+msgid "A DGT board is plugged in"
+msgstr "已插入 DGT 棋盘"
 
 msgid "A Discord server ID is 17 to 20 digits."
 msgstr "Discord 服务器 ID 为 17 至 20 位数字。"
@@ -1243,6 +1258,9 @@ msgstr "图片…"
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "拿起一个棋子：它可以去的每个格子按正在运行的分析着色，绿色为好，黄色为可行，红色为差。"
 
+msgid "A piece slid across the board or held over a square makes no move."
+msgstr "滑过棋盘或悬在某个格子上方的棋子不会构成着法。"
+
 msgid "A piece slides to its square: the moves played, those gone through, the opponent's."
 msgstr "棋子滑动到目标格子：走出的着法、浏览经过的着法、对手的着法。"
 
@@ -1447,6 +1465,9 @@ msgstr "正确的弃子。"
 msgid "A sound when the analysis swings"
 msgstr "分析评估大幅变化时发声"
 
+msgid "A sound when the two boards agree"
+msgstr "两块棋盘一致时发声"
+
 msgid "A square is marked in blue: type its name, a letter and a figure."
 msgstr "会用蓝色标出一个格子：输入它的名称，一个字母加一个数字。"
 
@@ -1516,11 +1537,11 @@ msgstr "从棋盘上的局面开始一场锦标赛…"
 msgid "A tournament from this position…"
 msgstr "从这个局面开始一场锦标赛…"
 
-msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
-msgstr "本机上有锦标赛正在进行：它保留其 {} 个线程，分析最多使用 {} 个。"
-
 msgid "A tournament is running"
 msgstr "有锦标赛正在进行"
+
+msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
+msgstr "本机上有锦标赛正在进行：它保留其 {} 个线程，分析最多使用 {} 个。"
 
 msgid "A tournament is running: the analysis competes with its games ({} threads)."
 msgstr "有锦标赛正在进行：分析与其对局争用核心（{} 个线程）。"
@@ -2235,6 +2256,9 @@ msgstr "已请求一个备选着法"
 msgid "An alternative here"
 msgstr "在此找一个备选着法"
 
+msgid "An analysis is running"
+msgstr "有分析正在进行"
+
 msgid "An annotated PGN, read where it is and read again when it changes; RookStudio never writes into it. Nothing leaves the machine."
 msgstr "带注解的 PGN，在原处读取，文件更改时重新读取；RookStudio 从不写入该文件。不会有任何内容离开本机。"
 
@@ -2799,6 +2823,9 @@ msgstr "向 database.lichess.org 查询其文件的日期；更新的文件会�
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the puzzles kept answering until it is ready."
 msgstr "向 database.lichess.org 查询其文件的日期；更新的文件会边下载边读取，在其就绪之前已保存的谜题照常可用。"
 
+msgid "Asks the device on this port whether it is a DGT board: a port may hold another device."
+msgstr "询问此端口上的设备是否为 DGT 棋盘：端口上可能连着其他设备。"
+
 msgid "Asks where to write the book, then reads the games in the background; the book is added to the library."
 msgstr "先询问开局库的保存位置，然后在后台读取对局；开局库会加入库中。"
 
@@ -3163,6 +3190,12 @@ msgstr "弩形杀"
 
 msgid "Base (s)"
 msgstr "基本时间 (s)"
+
+msgid "Battery"
+msgstr "电量"
+
+msgid "Battery of the DGT board: {} %. Plug in its USB cable; it keeps working while it charges."
+msgstr "DGT 棋盘电量：{} %。请插上它的 USB 线；充电时它仍可继续使用。"
 
 msgid "Before"
 msgstr "之前"
@@ -4354,6 +4387,9 @@ msgstr "单击：回到所固定的局面，并把这条变化走到此着法。
 msgid "Click: hide it."
 msgstr "单击：隐藏。"
 
+msgid "Click: its detail. Also called an e-board."
+msgstr "单击：查看详情。也称 e-board。"
+
 msgid "Click: put the piece chosen (again: take it away). Right click: take it away."
 msgstr "点击：放置所选棋子（再次点击：移除）。右键：移除。"
 
@@ -4398,6 +4434,9 @@ msgstr "关闭它"
 
 msgid "Close the console"
 msgstr "关闭控制台"
+
+msgid "Close the program that uses the DGT board (another chess program, a clock driver), then try again."
+msgstr "请关闭正在使用 DGT 棋盘的程序（其他国际象棋程序、棋钟驱动程序），然后重试。"
 
 msgid "Close the search"
 msgstr "关闭搜索"
@@ -4555,6 +4594,12 @@ msgstr "条件，每行一个，须在同一局面中全部成立。单击某个
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "已确认：“{}”。Ctrl+Z 可撤销。"
 
+msgid "Connect this board again as soon as it is there"
+msgstr "此棋盘一出现就再次连接"
+
+msgid "Connected"
+msgstr "已连接"
+
 msgid "Connected. Host key {}, as before."
 msgstr "已连接。主机密钥 {}，与之前相同。"
 
@@ -4695,6 +4740,9 @@ msgstr "复制地址"
 
 msgid "Copy the chosen games to another database…"
 msgstr "把所选对局复制到另一个数据库…"
+
+msgid "Copy the command"
+msgstr "复制命令"
 
 msgid "Copy the diagram"
 msgstr "复制局面图"
@@ -5008,6 +5056,31 @@ msgstr "循环数"
 msgid "DE"
 msgstr "DE"
 
+msgid "DGT board unplugged at {}"
+msgstr "DGT 棋盘于 {} 拔下"
+
+msgid "DGT clock"
+msgstr "DGT 棋钟"
+
+msgid "DGT clock: swap White's and Black's sides"
+msgstr "DGT 棋钟：交换白方和黑方的位置"
+
+msgid "DGT · no. {}"
+msgstr "DGT · 编号 {}"
+
+msgid "DGT · not connected"
+msgstr "DGT · 未连接"
+
+msgid "DGT · their move"
+msgstr "DGT · 对手的着法"
+
+msgid "DGT · ≠ {} square"
+msgid_plural "DGT · ≠ {} squares"
+msgstr[0] "DGT · ≠ {} 格"
+
+msgid "DGT, version {} · "
+msgstr "DGT，版本 {} · "
+
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {}：距吃子或兵步的半回合数"
 
@@ -5201,6 +5274,9 @@ msgstr "只看分歧"
 
 msgid "Discard the changes"
 msgstr "放弃修改"
+
+msgid "Disconnect"
+msgstr "断开连接"
 
 msgid "Discord server ID"
 msgstr "Discord 服务器 ID"
@@ -5701,6 +5777,24 @@ msgstr "编辑…"
 
 msgid "Either colour"
 msgstr "任一方"
+
+msgid "Electronic board"
+msgstr "电子棋盘"
+
+msgid "Electronic board DGT, {}{}."
+msgstr "电子棋盘 DGT，{}{}。"
+
+msgid "Electronic board: connect"
+msgstr "电子棋盘：连接"
+
+msgid "Electronic board: disconnect"
+msgstr "电子棋盘：断开连接"
+
+msgid "Electronic board: show its state"
+msgstr "电子棋盘：显示状态"
+
+msgid "Electronic board: turn it round"
+msgstr "电子棋盘：调转"
 
 msgid "Elementary mates"
 msgstr "基本杀法"
@@ -6543,6 +6637,9 @@ msgstr "已结束"
 msgid "Finishes the running games first, or stops now; either way the tournament can be resumed where it stopped."
 msgstr "先下完进行中的对局，或立即停止；无论哪种方式，锦标赛都可以从停止处继续。"
 
+msgid "Firmware"
+msgstr "固件"
+
 msgid "First played in {}, repeated {} time since."
 msgid_plural "First played in {}, repeated {} times since."
 msgstr[0] "首次出现于 {} 年，此后重复了 {} 次。"
@@ -6791,6 +6888,9 @@ msgstr "仅限本次核查"
 
 msgid "For this processor: {}, {}"
 msgstr "适用于此处理器：{}，{}"
+
+msgid "For this profile, in every view. A DGT board on USB, or paired over Bluetooth in the system's settings first."
+msgstr "适用于此配置文件的所有视图。USB 连接的 DGT 棋盘，或先在系统设置中通过蓝牙配对的 DGT 棋盘。"
 
 msgid "Forget it"
 msgstr "放弃"
@@ -7439,6 +7539,9 @@ msgstr "隐藏文本"
 msgid "Hide the threat"
 msgstr "隐藏威胁"
 
+msgid "Hide · Esc"
+msgstr "隐藏 · Esc"
+
 msgid "High key"
 msgstr "高调"
 
@@ -7661,6 +7764,9 @@ msgstr "已导入的对局"
 
 msgid "Import…"
 msgstr "导入…"
+
+msgid "Impossible move: the {} on {} cannot go to {}. Put it back on {}."
+msgstr "不可能的着法：{}从 {} 不能走到 {}。请把它放回 {}。"
 
 msgid "In"
 msgstr "占比"
@@ -8933,6 +9039,9 @@ msgstr "排除因崩溃或无响应而输掉的对局"
 msgid "Leave the big screen"
 msgstr "退出大屏幕"
 
+msgid "Leave the clock alone"
+msgstr "不再控制棋钟"
+
 msgid "Leave the free board"
 msgstr "离开自由棋盘"
 
@@ -9667,6 +9776,9 @@ msgstr "Lichess：{}"
 
 msgid "Lichess: “{}” could not be made: {}"
 msgstr "Lichess：无法创建“{}”：{}"
+
+msgid "Lies"
+msgstr "朝向"
 
 msgid "Light"
 msgstr "浅色"
@@ -10681,7 +10793,7 @@ msgid "Neither an engine nor offline evaluations"
 msgstr "既没有引擎，也没有离线评估"
 
 msgid "Never"
-msgstr "不走"
+msgstr "从不"
 
 msgid "New chapter"
 msgstr "新章节"
@@ -10815,6 +10927,9 @@ msgstr "您所在的团队目前没有瑞士制锦标赛。"
 
 msgid "No account linked. Linked, it brings:"
 msgstr "未关联账户。关联后可获得："
+
+msgid "No answer at 9600 baud: this port probably holds another device."
+msgstr "在 9600 波特率下无应答：此端口上可能连着其他设备。"
 
 msgid "No answer from Lichess in 5 minutes: the link stopped, the port is closed."
 msgstr "5 分钟内 Lichess 没有回应：关联已停止，端口已关闭。"
@@ -11228,6 +11343,9 @@ msgid "No move is left: {} game of {} is left out by the rating, or by its missi
 msgid_plural "No move is left: {} games of {} are left out by the rating, or by their missing result with weights by score. Lower the rating, or weigh the moves by count."
 msgstr[0] "没有剩下任何着法：{} 局对局（来自 {}）因等级分，或在按得分加权时因缺少结果而被排除。请降低等级分，或改为按次数加权。"
 
+msgid "No move is taken from the board until then. The mouse and the keyboard work as usual, and the squares to set right follow the screen."
+msgstr "在此之前不会从棋盘读取着法。鼠标和键盘照常可用，需要纠正的格子会随屏幕变化。"
+
 msgid "No move left to guess after the position shown."
 msgstr "所显示的局面之后没有可猜的着法了。"
 
@@ -11453,6 +11571,9 @@ msgstr "在引擎看来，本局既没有弃子也没有组合。"
 msgid "No section matches."
 msgstr "没有匹配的章节。"
 
+msgid "No serial port: plug the board in."
+msgstr "没有串口：请插上棋盘。"
+
 msgid "No solution."
 msgstr "无解。"
 
@@ -11654,6 +11775,9 @@ msgstr "正常"
 
 msgid "Normalized Elo (fishtest, OpenBench), with its 95 % interval."
 msgstr "归一化 Elo（fishtest、OpenBench），及其 95 % 区间。"
+
+msgid "Normally"
+msgstr "正常"
 
 msgid "Not"
 msgstr "不能走"
@@ -11881,6 +12005,9 @@ msgstr "未找到。"
 msgid "Nothing found: another word, or fewer moves."
 msgstr "未找到：请换一个词，或减少着法。"
 
+msgid "Nothing goes into the game. If the move is meant (a game copied wrongly), take the board's position."
+msgstr "对局中不会写入任何内容。如果这步棋是有意的（对局抄错了），请采用棋盘上的局面。"
+
 msgid "Nothing imported: {}."
 msgstr "未导入任何内容：{}。"
 
@@ -11895,6 +12022,9 @@ msgstr "不复制任何内容：media.json 记录该文件当前所在的位置�
 
 msgid "Nothing is heard from “{}”: is it muted, or kept from RookStudio by the system's privacy settings? Settings › Appearance › Microphone tests it."
 msgstr "“{}”没有声音：它是否被静音，或被系统的隐私设置禁止 RookStudio 使用？可在“设置 › 外观 › 麦克风”中测试它。"
+
+msgid "Nothing is sent while the two boards differ."
+msgstr "两块棋盘不一致时不会发送任何内容。"
 
 msgid "Nothing learnt yet: its first games will tell."
 msgstr "尚未学到任何内容：最初几局对局之后就会有结果。"
@@ -12220,6 +12350,9 @@ msgstr "已在您的磁盘上（{}），并提供给锦标赛：{}"
 
 msgid "On {}"
 msgstr "在 {} 上"
+
+msgid "On {}. Use it to enter games, set up positions and analyse with real pieces."
+msgstr "位于 {}。可用它录入对局、摆放局面，并用实体棋子分析。"
 
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
 msgstr "开启时：单击一步着法或按 →，即在视频的当前时间标记该着法；之后棋盘会跟随视频，单击已标记的着法即可转到其时刻。其他程序称之为视频同步。"
@@ -13324,6 +13457,9 @@ msgstr "葡萄牙语"
 msgid "Position"
 msgstr "局面"
 
+msgid "Position editor"
+msgstr "局面编辑器"
+
 msgid "Position set up"
 msgstr "摆放的局面"
 
@@ -13584,6 +13720,9 @@ msgstr "在您的王就近支援下并排推进两兵；您的车把对方的王
 msgid "Put into “{}”, to be sorted later."
 msgstr "已放入“{}”，留待以后整理。"
 
+msgid "Put it in its option 25: switch it off and on, choose 25 with + and −, then confirm with the middle button. The times are sent again by themselves."
+msgstr "请把它设为选项 25：关机再开机，用 + 和 − 选择 25，然后按中间的按钮确认。时间会自动重新发送。"
+
 msgid "Put it offline"
 msgstr "让它下线"
 
@@ -13841,6 +13980,9 @@ msgstr "读取文件…"
 msgid "Read again"
 msgstr "重新读取"
 
+msgid "Read by itself"
+msgstr "自动识别"
+
 msgid "Read from your games"
 msgstr "从您的对局中读取"
 
@@ -13881,6 +14023,9 @@ msgstr "读取我的团队…"
 
 msgid "Read the UCI options again"
 msgstr "重新读取 UCI 选项"
+
+msgid "Read the board the other way round, until it is connected again."
+msgstr "反向读取棋盘，直到它重新连接。"
 
 msgid "Read the quick start"
 msgstr "阅读快速入门"
@@ -13990,6 +14135,9 @@ msgstr "最近的对局"
 
 msgid "Recently"
 msgstr "最近"
+
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
 
 msgid "Record a lesson"
 msgstr "录制课程"
@@ -15177,6 +15325,13 @@ msgstr "将余量设为 {} ms"
 msgid "Set by hand; the automatic choice would be {}."
 msgstr "手动设置；自动选择将是 {}。"
 
+msgid "Set the electronic board as the screen: {} square differs"
+msgid_plural "Set the electronic board as the screen: {} squares differ"
+msgstr[0] "请按屏幕摆放电子棋盘：有 {} 个格子不一致"
+
+msgid "Set the pieces as on the screen; no move is taken while they differ."
+msgstr "请按屏幕摆放棋子；不一致时不会读取着法。"
+
 msgid "Set the result"
 msgstr "设定结果"
 
@@ -15229,6 +15384,9 @@ msgstr "设置 > 机器：将本机的 {} 程序复制到 {}，在那里设置�
 msgid "Settings of its own"
 msgstr "自己的设置"
 
+msgid "Settings › Electronic board"
+msgstr "设置 › 电子棋盘"
+
 msgid "Settings › Views, or ⋯ under the switch · everything shows in the rail at once · Enter keeps, Esc leaves them as they were"
 msgstr "设置 › 视图，或切换器下方的 ⋯ · 所有更改立即显示在导航栏中 · Enter 保存，Esc 恢复原样"
 
@@ -15237,6 +15395,9 @@ msgstr "设置 › 您的名称"
 
 msgid "Settings › Your names, and your linked account"
 msgstr "设置 › 您的名称，以及您关联的账户"
+
+msgid "Settings…"
+msgstr "设置…"
 
 msgid "Setup"
 msgstr "配置"
@@ -15317,6 +15478,9 @@ msgstr "显示已删除的对局"
 msgid "Show the engines' logos"
 msgstr "显示引擎标志"
 
+msgid "Show the game's clocks on it, against an engine or on Lichess"
+msgstr "在它上面显示对局的棋钟，与引擎对弈或在 Lichess 上时"
+
 msgid "Show the games from unbalanced openings"
 msgstr "显示来自失衡开局的对局"
 
@@ -15337,6 +15501,9 @@ msgstr "显示标志"
 
 msgid "Show the navigation buttons under the boards"
 msgstr "显示棋盘下方的导航按钮"
+
+msgid "Show the opponent's move on it, with a beep"
+msgstr "在它上面显示对手的着法，并发出蜂鸣"
 
 msgid "Show the overlays' bar"
 msgstr "显示叠加层栏"
@@ -16106,6 +16273,9 @@ msgstr "战术"
 msgid "Take B here as a variation"
 msgstr "在此处把 B 作为变化加入"
 
+msgid "Take a move"
+msgstr "读取着法"
+
 msgid "Take a move back"
 msgstr "悔一步棋"
 
@@ -16135,6 +16305,12 @@ msgstr "重新采用棋盘页面的兵"
 
 msgid "Take the GPU anyway"
 msgstr "仍然占用 GPU"
+
+msgid "Take the board's position…"
+msgstr "采用棋盘上的局面…"
+
+msgid "Take the electronic board's position"
+msgstr "采用电子棋盘上的局面"
 
 msgid "Take the picture out of the comment"
 msgstr "将图片从注释中移出"
@@ -16277,6 +16453,9 @@ msgstr "文本"
 msgid "Thank you for the game!"
 msgstr "感谢这局对局！"
 
+msgid "That is not your opponent's move: they played {} ({} → {}). Set the board as the screen."
+msgstr "这不是对手的着法：对手走的是 {}（{} → {}）。请按屏幕摆放棋盘。"
+
 msgid "That is you."
 msgstr "那是您自己。"
 
@@ -16353,6 +16532,12 @@ msgstr "对 1.e4 走卡罗-卡恩防御；对 1.d4 走斯拉夫防御；对其�
 
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
 msgstr "ChessBase 文件只读取：不会在其旁边写入任何内容。再次导入时，只导入其新对局。加密归档文件（.cbz、.2cbz）的密码在此询问，不会保存。"
+
+msgid "The DGT board's port belongs to the group {}, which you are not in. Add yourself to the group, then log out and in again:"
+msgstr "DGT 棋盘的端口属于 {} 组，而您不在该组中。请把自己加入该组，然后注销并重新登录："
+
+msgid "The DGT clock does not take the game's times"
+msgstr "DGT 棋钟不接收对局的时间"
 
 msgid "The Databases page ›"
 msgstr "“数据库”页面 ›"
@@ -16702,6 +16887,10 @@ msgstr "棋盘跟随视频；单击已标记的着法即转到其时刻。空格
 msgid "The board in the middle"
 msgstr "棋盘居中"
 
+msgid "The board moved: {} square differs"
+msgid_plural "The board moved: {} squares differ"
+msgstr[0] "棋盘有变动：有 {} 个格子不一致"
+
 msgid "The board of the Board page drawn in three dimensions, lit as in a photographer's studio. Hold the right button to turn round it, the wheel to come closer, a click of the wheel to come back. The picture refines for a few seconds while nothing moves, using the graphics card, then rests."
 msgstr "棋盘页面的棋盘以三维绘制，光照如同摄影棚。按住右键可绕棋盘旋转，滚轮可拉近，单击滚轮可恢复视角。画面静止时会用显卡细化几秒钟，然后停止。"
 
@@ -16881,8 +17070,14 @@ msgstr[0] "剪贴板：{} 局对局"
 msgid "The clock"
 msgstr "棋钟"
 
+msgid "The clock counts by itself then, in any of its options but 25."
+msgstr "此时棋钟自行计时，25 以外的任何选项均可。"
+
 msgid "The clock counts the time spent on the puzzles, not the pauses: Esc pauses the cycle, Home and the page take it up where it stopped. A missed puzzle shows its solution and comes back at the next cycle, as the others; it does not go to review, the cycles review it already."
 msgstr "计时只计算用在谜题上的时间，不计暂停：Esc 暂停本轮，主页和本页面都可以在中断处继续。答错的谜题会显示其解答，并和其他谜题一样在下一轮再出现；它不会进入复习，各轮本身就在复习它。"
+
+msgid "The clock must be in its option 25 (a computer's clock): switch it on, choose 25 with + and −, confirm with the middle button."
+msgstr "棋钟必须设为选项 25（电脑棋钟）：打开电源，用 + 和 − 选择 25，按中间的按钮确认。"
 
 msgid "The clock running low"
 msgstr "时间不多"
@@ -17156,6 +17351,12 @@ msgstr "先前的对局从偏离该变化之处起的着法，最多这么多：
 
 msgid "The earlier games could not be read: {}."
 msgstr "无法读取先前的对局：{}。"
+
+msgid "The editor follows the electronic board: set the pieces, the screen shows them at once. The board does not know who is to move: N changes it. A click on the board here takes the editor back to the mouse."
+msgstr "编辑器跟随电子棋盘：摆好棋子，屏幕会立即显示。棋盘不知道轮到谁走：按 N 切换。在此处的棋盘上单击，编辑器会交还给鼠标。"
+
+msgid "The electronic board"
+msgstr "电子棋盘"
 
 msgid "The end"
 msgstr "结束"
@@ -17579,6 +17780,9 @@ msgstr "从此局面开始的对局，在那里设置；辅助功能在结束前
 msgid "The game goes into the database “Lichess · {}”."
 msgstr "对局会存入数据库“Lichess · {}”。"
 
+msgid "The game goes on on the screen: play with the mouse, or plug the board in again; its position will be compared with the game's."
+msgstr "对局在屏幕上继续：请用鼠标走棋，或重新插上棋盘；届时会把它的局面与对局的局面比较。"
+
 msgid "The game goes on with {}; Black answers {}."
 msgstr "对局接着走 {}；黑方应以 {}。"
 
@@ -17717,6 +17921,9 @@ msgstr "{} 分析对局{}：第 {} 轮"
 
 msgid "The game's arrows and squares"
 msgstr "对局中的箭头和格子标记"
+
+msgid "The game's clocks are no longer shown on the DGT clock (Settings › Electronic board)."
+msgstr "对局的棋钟不再显示在 DGT 棋钟上（设置 › 电子棋盘）。"
 
 msgid "The game's evaluations"
 msgstr "对局中的评估"
@@ -18372,6 +18579,9 @@ msgstr "在出现于 {} 局或以上对局的着法中，选下得最多的，�
 msgid "The most recent of 2500 and more on average ({})."
 msgstr "平均等级分 2500 及以上的对局中最近的一局（{}）。"
 
+msgid "The mouse"
+msgstr "鼠标"
+
 msgid "The mouse wheel over the board goes through the moves"
 msgstr "在棋盘上滚动鼠标滚轮可逐步浏览着法"
 
@@ -18873,6 +19083,9 @@ msgstr "Lichess 开局表中每条命名变化所到达的局面，用于引擎�
 
 msgid "The position each named line of Lichess's opening table comes to, out of the families, the lengths and the number chosen; written to an EPD file and added to the library. Nothing is downloaded."
 msgstr "Lichess 开局表中每条命名变化所到达的局面，按所选的类别、长度和数量挑选；写入 EPD 文件并加入库中。不下载任何内容。"
+
+msgid "The position editor opens with the board's pieces; the game is not touched, and the editor can be cancelled."
+msgstr "局面编辑器会以棋盘上的棋子打开；对局不受影响，也可以取消编辑器。"
 
 msgid "The position found: the game opens at this move."
 msgstr "找到的局面：对局会在此着法处打开。"
@@ -19564,6 +19777,9 @@ msgstr "赛制不确定"
 msgid "The system is uncertain while the tournament is played:"
 msgstr "锦标赛进行期间赛制不确定："
 
+msgid "The system refuses the DGT board's port to you. Add yourself to the group that owns it, then log out and in again:"
+msgstr "系统拒绝您访问 DGT 棋盘的端口。请把自己加入拥有该端口的用户组，然后注销并重新登录："
+
 msgid "The system's default"
 msgstr "系统默认"
 
@@ -19831,6 +20047,9 @@ msgstr "正在构建“{}”的开局树：构建完成后会重新生成报告�
 
 msgid "The tree's shape"
 msgstr "树的形状"
+
+msgid "The two boards agree"
+msgstr "两块棋盘一致"
 
 msgid "The two games side by side, aligned move by move. Other programs call it comparing games."
 msgstr "两局对局并排显示，逐步对齐。其他程序称之为比较对局。"
@@ -20705,11 +20924,17 @@ msgstr "隧道：{}；{} 秒后重新连接"
 msgid "Turn the board over (F)"
 msgstr "翻转棋盘（F）"
 
+msgid "Turn the board round"
+msgstr "调转棋盘"
+
 msgid "Turn the move sounds off"
 msgstr "关闭走棋声音"
 
 msgid "Turn the move sounds on"
 msgstr "开启走棋声音"
+
+msgid "Turned round"
+msgstr "已调转"
 
 msgid "Turned top to bottom, the colours swapped: the side to move with them."
 msgstr "已上下翻转并交换颜色：走棋方也随之交换。"
@@ -20822,6 +21047,9 @@ msgstr "在 Wayland 下，软件渲染器需要 X11：请使用环境变量 SDL_
 
 msgid "Underpromotion"
 msgstr "低升变"
+
+msgid "Understood"
+msgstr "知道了"
 
 msgid "Undo"
 msgstr "撤销"
@@ -20982,11 +21210,17 @@ msgstr "更新 {}"
 msgid "Upsets"
 msgstr "爆冷"
 
+msgid "Use"
+msgstr "使用"
+
 msgid "Use Lichess's tables"
 msgstr "使用 Lichess 残局库"
 
 msgid "Use it for the next tournament"
 msgstr "用于下一个锦标赛"
+
+msgid "Use it · Enter"
+msgstr "使用 · Enter"
 
 msgid "Use the new default"
 msgstr "使用新的默认值"
@@ -21550,6 +21784,9 @@ msgstr "现在 {} 上是什么棋子？"
 msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
 msgstr "引擎可以使用哪些处理器，与 taskset -c（Linux）或 start /affinity（Windows）的设置相同。P 核和 E 核：Intel 和 Apple 的性能核与能效核。启用 CPU 亲和性时，每局对局还会在其中独占一个核心。"
 
+msgid "Which way round it lies"
+msgstr "棋盘朝向"
+
 msgid "While a lesson is recorded"
 msgstr "录制课程期间"
 
@@ -21724,6 +21961,9 @@ msgstr "白方得分 {} %"
 
 msgid "White's team"
 msgstr "白方队伍"
+
+msgid "White's time"
+msgstr "白方的时间"
 
 msgid "White's winning chances: from the engine's WDL when it gives it, from its score otherwise (lichess's formula). Engines' scores compare better here."
 msgstr "白方的胜率：引擎提供 WDL 时取自 WDL，否则由其分数换算（lichess 公式）。在这里比较引擎的分数更合适。"
@@ -22039,6 +22279,9 @@ msgstr "写入 {} 时出错"
 
 msgid "Write it again"
 msgstr "重新撰写"
+
+msgid "Write its times into a game entered on the board ([%clk]), at each press of its lever"
+msgstr "把它的时间写入在棋盘上录入的对局（[%clk]），每按一次拍杆写一次"
 
 msgid "Write or undo the changes first."
 msgstr "请先写入或撤销修改。"
@@ -22360,6 +22603,9 @@ msgstr "您向 {} 发出的挑战已停止：{}。"
 msgid "Your clock"
 msgstr "您的棋钟"
 
+msgid "Your clock is already running on Lichess."
+msgstr "您的棋钟已在 Lichess 上走。"
+
 msgid "Your clock runs when it is your move."
 msgstr "轮到您走棋时您的棋钟会走。"
 
@@ -22622,6 +22868,9 @@ msgstr "您在开局体系中的注解："
 
 msgid "Your note:"
 msgstr "您的注解："
+
+msgid "Your opponent"
+msgstr "您的对手"
 
 msgid "Your opponent takes it or not, as their Lichess preferences allow."
 msgstr "您的对手可以接受或拒绝，取决于其 Lichess 偏好设置。"
@@ -23058,6 +23307,12 @@ msgstr "已添加至 {}"
 msgid "adjudication with tablebases"
 msgstr "用残局库裁定"
 
+msgid "after 0.3 s without moving"
+msgstr "静止 0.3 秒后"
+
+msgid "after 1 s"
+msgstr "1 秒后"
+
 msgid "after issue {}"
 msgstr "第 {} 期之后"
 
@@ -23230,6 +23485,9 @@ msgstr "与对局相同"
 msgid "asked again"
 msgstr "再次提问"
 
+msgid "at 10 %"
+msgstr "电量 10% 时"
+
 msgid "at each marked comment"
 msgstr "在每条带标记的注释处"
 
@@ -23263,6 +23521,9 @@ msgstr "第 {} 局的第 20 步"
 
 msgid "at move {:.0f}"
 msgstr "第 {:.0f} 回合"
+
+msgid "at once"
+msgstr "立即"
 
 msgid "at the end"
 msgstr "结束时"
@@ -24277,6 +24538,9 @@ msgstr "稍后"
 msgid "left"
 msgstr "剩余"
 
+msgid "left {} · right {}"
+msgstr "左 {} · 右 {}"
+
 msgid "length unknown"
 msgstr "时长未知"
 
@@ -24467,7 +24731,7 @@ msgid "names: players, events, sites, rounds"
 msgstr "名称：棋手、赛事、地点、轮次"
 
 msgid "never"
-msgstr "不走"
+msgstr "从不"
 
 msgid "never played"
 msgstr "从未下过"
@@ -24584,6 +24848,9 @@ msgstr "无"
 msgid "none in 2 to 20 % of the games: the most played"
 msgstr "没有占 2% 至 20% 对局的着法：选下得最多的"
 
+msgid "none plugged into the board"
+msgstr "未接到棋盘上"
+
 msgid "none yet"
 msgstr "暂无"
 
@@ -24601,6 +24868,9 @@ msgstr "无：钥着唯一。"
 
 msgid "normalized: bounds in nElo (fishtest, OpenBench). logistic: classic Elo. bayesian: BayesElo, without pentanomial."
 msgstr "normalized：以 nElo 为边界（fishtest、OpenBench）。logistic：经典 Elo。bayesian：BayesElo，不使用五项分布。"
+
+msgid "normally"
+msgstr "正常"
 
 msgid "not a JPEG or PNG picture"
 msgstr "不是 JPEG 或 PNG 图片"
@@ -24629,6 +24899,9 @@ msgstr "不计入"
 msgid "not downloaded"
 msgstr "未下载"
 
+msgid "not in its option 25"
+msgstr "不在选项 25"
+
 msgid "not in the library"
 msgstr "不在库中"
 
@@ -24637,6 +24910,9 @@ msgstr "已不在引擎库中"
 
 msgid "not known"
 msgstr "未知"
+
+msgid "not known yet: set up the start position"
+msgstr "尚不知道：请摆好初始局面"
 
 msgid "not now"
 msgstr "现在不行"
@@ -24764,6 +25040,12 @@ msgstr "每步平均，不计开局库着法"
 
 msgid "on average; half in {} or fewer"
 msgstr "平均；一半不超过 {} 回合"
+
+msgid "on its left"
+msgstr "在它的左侧"
+
+msgid "on its right"
+msgstr "在它的右侧"
 
 msgid "on the GPU"
 msgstr "在 GPU 上"
@@ -26237,6 +26519,9 @@ msgstr "开局树已是最新"
 msgid "true difference (Elo)"
 msgstr "真实差距 (Elo)"
 
+msgid "turned round"
+msgstr "已调转"
+
 msgid "two draws {:.1f} % · a win and a loss {:.1f} %"
 msgstr "两局和棋 {:.1f} % · 一胜一负 {:.1f} %"
 
@@ -26269,6 +26554,9 @@ msgstr "低于您的等级分"
 msgid "under {} game"
 msgid_plural "under {} games"
 msgstr[0] "少于 {} 局对局"
+
+msgid "unknown serial device"
+msgstr "未知串口设备"
 
 msgid "unlisted"
 msgstr "不公开列出"
@@ -26335,6 +26623,9 @@ msgstr "等待中：有进行中的对局"
 
 msgid "waiting: a live game"
 msgstr "等待中：有实时对局"
+
+msgid "warn at 20 % and 10 %"
+msgstr "在 20% 和 10% 时警告"
 
 msgid "weight {}"
 msgstr "权重 {}"
@@ -27106,6 +27397,9 @@ msgstr "{} 不接受用户 {} 的密钥（它接受：{}）：请在其 SSH 服�
 msgid "{} does not answer"
 msgstr "{} 无响应"
 
+msgid "{} does not answer as a DGT board"
+msgstr "{} 没有以 DGT 棋盘的身份应答"
+
 msgid "{} does not answer isready."
 msgstr "{} 不回应 isready。"
 
@@ -27791,6 +28085,9 @@ msgstr "{} 是 {} 程序；{} 运行的是 {}：请选择 {} 构建版本（{}�
 msgid "{} is a {} program; {} runs {}: it runs there only with a compatibility layer."
 msgstr "{} 是 {} 程序；{} 运行的是 {}：只有借助兼容层才能在那里运行。"
 
+msgid "{} is already open in another program"
+msgstr "{} 已被其他程序打开"
+
 msgid "{} is already the key of “{}”."
 msgstr "{} 已是“{}”的按键。"
 
@@ -28475,6 +28772,9 @@ msgstr[0] "{} 局已下的对局将重下"
 msgid "{} played game stops counting"
 msgid_plural "{} played games stop counting"
 msgstr[0] "{} 局已下的对局不再计分"
+
+msgid "{} played it: play it for them on the electronic board."
+msgstr "{} 走了这步棋：请在电子棋盘上替对方走出它。"
 
 msgid "{} played on without the window: shown again."
 msgstr "{} 在没有窗口时继续进行：已重新显示。"
@@ -29656,6 +29956,9 @@ msgstr "{}：标志必须是 PNG、JPEG 或 SVG 图片。"
 
 msgid "{}: a loss, now"
 msgstr "{}：现在是负局"
+
+msgid "{}: access refused"
+msgstr "{}：访问被拒绝"
 
 msgid "{}: accuracy {} · {}"
 msgstr "{}：准确率 {} · {}"

@@ -1555,6 +1555,56 @@ visão mantém o seu; uma visão com a página Análise começa com a notação 
 janela estreita demais para dois painéis ao lado do tabuleiro volta a uma aba por vez, e avisa, até ficar mais larga.
 Nenhum painel jamais flutua à parte.
 
+### Tabuleiros eletrônicos
+<!-- en: electronic-boards f3eec68c -->
+
+Um tabuleiro DGT (também chamado de e-board) acompanha o Tabuleiro de estudo: os lances feitos com as peças dele entram
+na partida como os do mouse, um lance desfeito no tabuleiro volta também na partida, e outro lance jogado então cria uma
+variante.
+
+- **Conectar.** Um tabuleiro DGT por USB é oferecido no canto da janela assim que é conectado: *Usar* (Enter). Nenhuma
+  outra porta serial é aberta sem o seu clique: *Testar*, em *Preferências › Tabuleiro eletrônico*, pergunta a uma porta
+  se há um tabuleiro DGT nela. Um tabuleiro DGT Bluetooth é pareado primeiro nas configurações do sistema; ele aparece
+  então como mais uma porta (Linux: */dev/rfcomm…*; Windows: a porta COM dele; macOS: */dev/cu.DGT…*).
+- **No Linux**, a porta do tabuleiro pertence a um grupo (*uucp* no Arch e no Fedora, *dialout* no Debian e no Ubuntu).
+  Se o sistema a recusar, o Tabuleiro diz qual grupo: adicione-se a ele (`sudo usermod -aG uucp $USER`), depois saia da
+  sessão e entre de novo. O RookStudio nunca executa sudo por conta própria.
+- **A etiqueta** na linha de título do Tabuleiro mostra num relance o estado do tabuleiro DGT: *Conectando…*,
+  *DGT · 99 %* (a bateria dele), ou quantas casas diferem. Um clique abre os detalhes dele na coluna: o número, o
+  firmware, a porta, a bateria, para que lado ele está virado, *Virar o tabuleiro* e *Desconectar*.
+- **Quando os dois tabuleiros diferem**, a tela mostra as casas a corrigir: a peça a colocar desenhada clara num anel
+  verde tracejado, um anel vermelho em volta de uma peça a tirar, um laranja em volta de outra peça. Nenhum lance é lido
+  do tabuleiro até que as peças dele estejam como as da tela; quando estão, um som curto e uma linha verde avisam.
+  Depois de um clique em outro ponto da partida, de um lance ao qual se volta ou de uma partida nova, o tabuleiro é
+  arrumado de novo primeiro. *Pegar a posição do tabuleiro…* abre em vez disso o editor de posição com as peças dele;
+  *Ocultar* (Esc) guarda o aviso na etiqueta.
+- **Um lance é lido** assim que as peças ficam paradas por 0,3 s (*Preferências › Tabuleiro eletrônico*: na hora, ou
+  depois de 1 s): uma peça deslizada pelo tabuleiro ou segurada sobre uma casa não faz lance. O roque funciona com o rei
+  primeiro ou com a torre primeiro, uma captura com a peça capturada tirada antes ou depois, e a peça posta na última
+  fileira decide a promoção. Um lance que as regras proíbem é nomeado, e nada entra na partida.
+- **Montar uma posição.** Enquanto um tabuleiro DGT está conectado, o editor de posição (*Editar a posição*) acompanha
+  as peças dele: coloque-as no tabuleiro e a tela as mostra na hora. O tabuleiro não sabe de quem é a vez: N a troca. Um
+  clique no tabuleiro do editor o devolve ao mouse (*Fonte*: *O mouse*, *O tabuleiro eletrônico*). Enter é *Pronto*, Esc
+  *Cancelar*. *Pegar a posição do tabuleiro…*, no aviso das diferenças, também o abre.
+- **Desconectado durante uma partida**, o tabuleiro deixa a partida continuar na tela; ele é reconectado sozinho quando
+  volta, e a posição dele é comparada com a da partida. O último tabuleiro usado é reconectado sempre que está ali (a
+  não ser que *Reconectar este tabuleiro* esteja desmarcado). A bateria dele gera um aviso em 20 % e em 10 %.
+
+- **Jogar contra um engine ou no Lichess.** Os seus lances feitos no tabuleiro são jogados como um clique os joga: para
+  o engine na sua vez, para o Lichess na hora (uma partida por correspondência continua esperando Enter). O lance do
+  adversário aparece grande acima das abas, como uma seta tracejada no tabuleiro e na etiqueta (*DGT · lance do
+  adversário*), até você jogá-lo no lugar dele no tabuleiro; outro lance feito no lugar dele é nomeado, e nada é enviado
+  enquanto os dois tabuleiros diferirem. Contra um engine, o seu relógio só começa quando o lance dele está no
+  tabuleiro. Um lance desfeito no tabuleiro não desfaz nada na partida: *Voltar* (Ctrl+Z) desfaz, contra um engine. O
+  bloqueio do jogo limpo no Lichess não muda: o tabuleiro mostra a posição da partida, nada mais.
+- **Um relógio DGT** (DGT 3000) conectado ao tabuleiro mostra os relógios da partida contra um engine ou no Lichess, e o
+  lance do adversário com um bipe até você jogá-lo no tabuleiro. Coloque-o antes na opção 25 dele (ligue-o, escolha 25
+  com + e −, confirme com o botão do meio): fora dela, ele recusa os tempos, e o Tabuleiro avisa. O tempo das Brancas
+  fica à esquerda dele (*Preferências › Tabuleiro eletrônico*, ou Ctrl+K *Relógio DGT: trocar os lados das Brancas e das
+  Pretas*). Numa partida registrada no tabuleiro, com o relógio contando sozinho (qualquer opção menos a 25), cada toque
+  na alavanca dele escreve o tempo restante do lado que apertou no lance que acabou de ser feito ([%clk]). Os detalhes
+  do tabuleiro mostram os tempos do relógio.
+
 ### Notação
 <!-- en: notation 18ec258b -->
 

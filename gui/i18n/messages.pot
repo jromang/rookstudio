@@ -45,10 +45,16 @@ msgstr ""
 msgid " · affinity"
 msgstr ""
 
+msgid " · battery {} %{}"
+msgstr ""
+
 msgid " · bringing up to date…"
 msgstr ""
 
 msgid " · round trip {:.1f} ms"
+msgstr ""
+
+msgid " · running"
 msgstr ""
 
 msgid " · stopped before the end"
@@ -273,6 +279,12 @@ msgstr[1] ""
 msgid ", at its last move"
 msgstr ""
 
+msgid ", battery {} %{}"
+msgstr ""
+
+msgid ", charging"
+msgstr ""
+
 msgid ", decided at {}"
 msgstr ""
 
@@ -445,6 +457,9 @@ msgid "A Chat button in the page's header opens this address in a new tab: a Dis
 msgstr ""
 
 msgid "A Chess960 game: the tables are those of standard chess."
+msgstr ""
+
+msgid "A DGT board is plugged in"
 msgstr ""
 
 msgid "A Discord server ID is 17 to 20 digits."
@@ -1257,6 +1272,9 @@ msgstr ""
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr ""
 
+msgid "A piece slid across the board or held over a square makes no move."
+msgstr ""
+
 msgid "A piece slides to its square: the moves played, those gone through, the opponent's."
 msgstr ""
 
@@ -1461,6 +1479,9 @@ msgstr ""
 msgid "A sound when the analysis swings"
 msgstr ""
 
+msgid "A sound when the two boards agree"
+msgstr ""
+
 msgid "A square is marked in blue: type its name, a letter and a figure."
 msgstr ""
 
@@ -1530,10 +1551,10 @@ msgstr ""
 msgid "A tournament from this position…"
 msgstr ""
 
-msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
+msgid "A tournament is running"
 msgstr ""
 
-msgid "A tournament is running"
+msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
 msgstr ""
 
 msgid "A tournament is running: the analysis competes with its games ({} threads)."
@@ -2260,6 +2281,9 @@ msgstr ""
 msgid "An alternative here"
 msgstr ""
 
+msgid "An analysis is running"
+msgstr ""
+
 msgid "An annotated PGN, read where it is and read again when it changes; RookStudio never writes into it. Nothing leaves the machine."
 msgstr ""
 
@@ -2830,6 +2854,9 @@ msgstr ""
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the puzzles kept answering until it is ready."
 msgstr ""
 
+msgid "Asks the device on this port whether it is a DGT board: a port may hold another device."
+msgstr ""
+
 msgid "Asks where to write the book, then reads the games in the background; the book is added to the library."
 msgstr ""
 
@@ -3195,6 +3222,12 @@ msgid "Balestra mate"
 msgstr ""
 
 msgid "Base (s)"
+msgstr ""
+
+msgid "Battery"
+msgstr ""
+
+msgid "Battery of the DGT board: {} %. Plug in its USB cable; it keeps working while it charges."
 msgstr ""
 
 msgid "Before"
@@ -4392,6 +4425,9 @@ msgstr ""
 msgid "Click: hide it."
 msgstr ""
 
+msgid "Click: its detail. Also called an e-board."
+msgstr ""
+
 msgid "Click: put the piece chosen (again: take it away). Right click: take it away."
 msgstr ""
 
@@ -4435,6 +4471,9 @@ msgid "Close it"
 msgstr ""
 
 msgid "Close the console"
+msgstr ""
+
+msgid "Close the program that uses the DGT board (another chess program, a clock driver), then try again."
 msgstr ""
 
 msgid "Close the search"
@@ -4593,6 +4632,12 @@ msgstr ""
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr ""
 
+msgid "Connect this board again as soon as it is there"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
 msgid "Connected. Host key {}, as before."
 msgstr ""
 
@@ -4732,6 +4777,9 @@ msgid "Copy the address"
 msgstr ""
 
 msgid "Copy the chosen games to another database…"
+msgstr ""
+
+msgid "Copy the command"
 msgstr ""
 
 msgid "Copy the diagram"
@@ -5049,6 +5097,32 @@ msgstr ""
 msgid "DE"
 msgstr ""
 
+msgid "DGT board unplugged at {}"
+msgstr ""
+
+msgid "DGT clock"
+msgstr ""
+
+msgid "DGT clock: swap White's and Black's sides"
+msgstr ""
+
+msgid "DGT · no. {}"
+msgstr ""
+
+msgid "DGT · not connected"
+msgstr ""
+
+msgid "DGT · their move"
+msgstr ""
+
+msgid "DGT · ≠ {} square"
+msgid_plural "DGT · ≠ {} squares"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "DGT, version {} · "
+msgstr ""
+
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr ""
 
@@ -5243,6 +5317,9 @@ msgid "Disagreements only"
 msgstr ""
 
 msgid "Discard the changes"
+msgstr ""
+
+msgid "Disconnect"
 msgstr ""
 
 msgid "Discord server ID"
@@ -5751,6 +5828,24 @@ msgid "Edit…"
 msgstr ""
 
 msgid "Either colour"
+msgstr ""
+
+msgid "Electronic board"
+msgstr ""
+
+msgid "Electronic board DGT, {}{}."
+msgstr ""
+
+msgid "Electronic board: connect"
+msgstr ""
+
+msgid "Electronic board: disconnect"
+msgstr ""
+
+msgid "Electronic board: show its state"
+msgstr ""
+
+msgid "Electronic board: turn it round"
 msgstr ""
 
 msgid "Elementary mates"
@@ -6598,6 +6693,9 @@ msgstr ""
 msgid "Finishes the running games first, or stops now; either way the tournament can be resumed where it stopped."
 msgstr ""
 
+msgid "Firmware"
+msgstr ""
+
 msgid "First played in {}, repeated {} time since."
 msgid_plural "First played in {}, repeated {} times since."
 msgstr[0] ""
@@ -6848,6 +6946,9 @@ msgid "For this check"
 msgstr ""
 
 msgid "For this processor: {}, {}"
+msgstr ""
+
+msgid "For this profile, in every view. A DGT board on USB, or paired over Bluetooth in the system's settings first."
 msgstr ""
 
 msgid "Forget it"
@@ -7502,6 +7603,9 @@ msgstr ""
 msgid "Hide the threat"
 msgstr ""
 
+msgid "Hide · Esc"
+msgstr ""
+
 msgid "High key"
 msgstr ""
 
@@ -7727,6 +7831,9 @@ msgid "Imported games"
 msgstr ""
 
 msgid "Import…"
+msgstr ""
+
+msgid "Impossible move: the {} on {} cannot go to {}. Put it back on {}."
 msgstr ""
 
 msgid "In"
@@ -9008,6 +9115,9 @@ msgstr ""
 msgid "Leave the big screen"
 msgstr ""
 
+msgid "Leave the clock alone"
+msgstr ""
+
 msgid "Leave the free board"
 msgstr ""
 
@@ -9744,6 +9854,9 @@ msgid "Lichess: {}"
 msgstr ""
 
 msgid "Lichess: “{}” could not be made: {}"
+msgstr ""
+
+msgid "Lies"
 msgstr ""
 
 msgid "Light"
@@ -10905,6 +11018,9 @@ msgstr ""
 msgid "No account linked. Linked, it brings:"
 msgstr ""
 
+msgid "No answer at 9600 baud: this port probably holds another device."
+msgstr ""
+
 msgid "No answer from Lichess in 5 minutes: the link stopped, the port is closed."
 msgstr ""
 
@@ -11318,6 +11434,9 @@ msgid_plural "No move is left: {} games of {} are left out by the rating, or by 
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "No move is taken from the board until then. The mouse and the keyboard work as usual, and the squares to set right follow the screen."
+msgstr ""
+
 msgid "No move left to guess after the position shown."
 msgstr ""
 
@@ -11543,6 +11662,9 @@ msgstr ""
 msgid "No section matches."
 msgstr ""
 
+msgid "No serial port: plug the board in."
+msgstr ""
+
 msgid "No solution."
 msgstr ""
 
@@ -11744,6 +11866,9 @@ msgid "Normal"
 msgstr ""
 
 msgid "Normalized Elo (fishtest, OpenBench), with its 95 % interval."
+msgstr ""
+
+msgid "Normally"
 msgstr ""
 
 msgid "Not"
@@ -11973,6 +12098,9 @@ msgstr ""
 msgid "Nothing found: another word, or fewer moves."
 msgstr ""
 
+msgid "Nothing goes into the game. If the move is meant (a game copied wrongly), take the board's position."
+msgstr ""
+
 msgid "Nothing imported: {}."
 msgstr ""
 
@@ -11986,6 +12114,9 @@ msgid "Nothing is copied: media.json names the file where it is now."
 msgstr ""
 
 msgid "Nothing is heard from “{}”: is it muted, or kept from RookStudio by the system's privacy settings? Settings › Appearance › Microphone tests it."
+msgstr ""
+
+msgid "Nothing is sent while the two boards differ."
 msgstr ""
 
 msgid "Nothing learnt yet: its first games will tell."
@@ -12312,6 +12443,9 @@ msgid "On your disk ({}), offered to the tournaments: {}"
 msgstr ""
 
 msgid "On {}"
+msgstr ""
+
+msgid "On {}. Use it to enter games, set up positions and analyse with real pieces."
 msgstr ""
 
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
@@ -13422,6 +13556,9 @@ msgstr ""
 msgid "Position"
 msgstr ""
 
+msgid "Position editor"
+msgstr ""
+
 msgid "Position set up"
 msgstr ""
 
@@ -13684,6 +13821,9 @@ msgstr ""
 msgid "Put into “{}”, to be sorted later."
 msgstr ""
 
+msgid "Put it in its option 25: switch it off and on, choose 25 with + and −, then confirm with the middle button. The times are sent again by themselves."
+msgstr ""
+
 msgid "Put it offline"
 msgstr ""
 
@@ -13943,6 +14083,9 @@ msgstr ""
 msgid "Read again"
 msgstr ""
 
+msgid "Read by itself"
+msgstr ""
+
 msgid "Read from your games"
 msgstr ""
 
@@ -13984,6 +14127,9 @@ msgid "Read my teams…"
 msgstr ""
 
 msgid "Read the UCI options again"
+msgstr ""
+
+msgid "Read the board the other way round, until it is connected again."
 msgstr ""
 
 msgid "Read the quick start"
@@ -14094,6 +14240,9 @@ msgid "Recent games"
 msgstr ""
 
 msgid "Recently"
+msgstr ""
+
+msgid "Reconnecting…"
 msgstr ""
 
 msgid "Record a lesson"
@@ -15292,6 +15441,14 @@ msgstr ""
 msgid "Set by hand; the automatic choice would be {}."
 msgstr ""
 
+msgid "Set the electronic board as the screen: {} square differs"
+msgid_plural "Set the electronic board as the screen: {} squares differ"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Set the pieces as on the screen; no move is taken while they differ."
+msgstr ""
+
 msgid "Set the result"
 msgstr ""
 
@@ -15345,6 +15502,9 @@ msgstr ""
 msgid "Settings of its own"
 msgstr ""
 
+msgid "Settings › Electronic board"
+msgstr ""
+
 msgid "Settings › Views, or ⋯ under the switch · everything shows in the rail at once · Enter keeps, Esc leaves them as they were"
 msgstr ""
 
@@ -15352,6 +15512,9 @@ msgid "Settings › Your names"
 msgstr ""
 
 msgid "Settings › Your names, and your linked account"
+msgstr ""
+
+msgid "Settings…"
 msgstr ""
 
 msgid "Setup"
@@ -15434,6 +15597,9 @@ msgstr ""
 msgid "Show the engines' logos"
 msgstr ""
 
+msgid "Show the game's clocks on it, against an engine or on Lichess"
+msgstr ""
+
 msgid "Show the games from unbalanced openings"
 msgstr ""
 
@@ -15453,6 +15619,9 @@ msgid "Show the logos"
 msgstr ""
 
 msgid "Show the navigation buttons under the boards"
+msgstr ""
+
+msgid "Show the opponent's move on it, with a beep"
 msgstr ""
 
 msgid "Show the overlays' bar"
@@ -16241,6 +16410,9 @@ msgstr ""
 msgid "Take B here as a variation"
 msgstr ""
 
+msgid "Take a move"
+msgstr ""
+
 msgid "Take a move back"
 msgstr ""
 
@@ -16269,6 +16441,12 @@ msgid "Take the Board page's pawns again"
 msgstr ""
 
 msgid "Take the GPU anyway"
+msgstr ""
+
+msgid "Take the board's position…"
+msgstr ""
+
+msgid "Take the electronic board's position"
 msgstr ""
 
 msgid "Take the picture out of the comment"
@@ -16412,6 +16590,9 @@ msgstr ""
 msgid "Thank you for the game!"
 msgstr ""
 
+msgid "That is not your opponent's move: they played {} ({} → {}). Set the board as the screen."
+msgstr ""
+
 msgid "That is you."
 msgstr ""
 
@@ -16489,6 +16670,12 @@ msgid "The Caro-Kann against 1.e4; the Slav against 1.d4; 1…Nf6 and …d5 agai
 msgstr ""
 
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
+msgstr ""
+
+msgid "The DGT board's port belongs to the group {}, which you are not in. Add yourself to the group, then log out and in again:"
+msgstr ""
+
+msgid "The DGT clock does not take the game's times"
 msgstr ""
 
 msgid "The Databases page ›"
@@ -16842,6 +17029,11 @@ msgstr ""
 msgid "The board in the middle"
 msgstr ""
 
+msgid "The board moved: {} square differs"
+msgid_plural "The board moved: {} squares differ"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "The board of the Board page drawn in three dimensions, lit as in a photographer's studio. Hold the right button to turn round it, the wheel to come closer, a click of the wheel to come back. The picture refines for a few seconds while nothing moves, using the graphics card, then rests."
 msgstr ""
 
@@ -17023,7 +17215,13 @@ msgstr[1] ""
 msgid "The clock"
 msgstr ""
 
+msgid "The clock counts by itself then, in any of its options but 25."
+msgstr ""
+
 msgid "The clock counts the time spent on the puzzles, not the pauses: Esc pauses the cycle, Home and the page take it up where it stopped. A missed puzzle shows its solution and comes back at the next cycle, as the others; it does not go to review, the cycles review it already."
+msgstr ""
+
+msgid "The clock must be in its option 25 (a computer's clock): switch it on, choose 25 with + and −, confirm with the middle button."
 msgstr ""
 
 msgid "The clock running low"
@@ -17297,6 +17495,12 @@ msgid "The earlier game's moves from where it left the line, at most: other prog
 msgstr ""
 
 msgid "The earlier games could not be read: {}."
+msgstr ""
+
+msgid "The editor follows the electronic board: set the pieces, the screen shows them at once. The board does not know who is to move: N changes it. A click on the board here takes the editor back to the mouse."
+msgstr ""
+
+msgid "The electronic board"
 msgstr ""
 
 msgid "The end"
@@ -17723,6 +17927,9 @@ msgstr ""
 msgid "The game goes into the database “Lichess · {}”."
 msgstr ""
 
+msgid "The game goes on on the screen: play with the mouse, or plug the board in again; its position will be compared with the game's."
+msgstr ""
+
 msgid "The game goes on with {}; Black answers {}."
 msgstr ""
 
@@ -17861,6 +18068,9 @@ msgid "The game's analysis by {}{}: pass {}"
 msgstr ""
 
 msgid "The game's arrows and squares"
+msgstr ""
+
+msgid "The game's clocks are no longer shown on the DGT clock (Settings › Electronic board)."
 msgstr ""
 
 msgid "The game's evaluations"
@@ -18517,6 +18727,9 @@ msgstr ""
 msgid "The most recent of 2500 and more on average ({})."
 msgstr ""
 
+msgid "The mouse"
+msgstr ""
+
 msgid "The mouse wheel over the board goes through the moves"
 msgstr ""
 
@@ -19021,6 +19234,9 @@ msgid "The position each named line of Lichess's opening table comes to, for an 
 msgstr ""
 
 msgid "The position each named line of Lichess's opening table comes to, out of the families, the lengths and the number chosen; written to an EPD file and added to the library. Nothing is downloaded."
+msgstr ""
+
+msgid "The position editor opens with the board's pieces; the game is not touched, and the editor can be cancelled."
 msgstr ""
 
 msgid "The position found: the game opens at this move."
@@ -19719,6 +19935,9 @@ msgstr ""
 msgid "The system is uncertain while the tournament is played:"
 msgstr ""
 
+msgid "The system refuses the DGT board's port to you. Add yourself to the group that owns it, then log out and in again:"
+msgstr ""
+
 msgid "The system's default"
 msgstr ""
 
@@ -19986,6 +20205,9 @@ msgid "The tree of “{}” is being built: the report is made again once it is.
 msgstr ""
 
 msgid "The tree's shape"
+msgstr ""
+
+msgid "The two boards agree"
 msgstr ""
 
 msgid "The two games side by side, aligned move by move. Other programs call it comparing games."
@@ -20870,10 +21092,16 @@ msgstr ""
 msgid "Turn the board over (F)"
 msgstr ""
 
+msgid "Turn the board round"
+msgstr ""
+
 msgid "Turn the move sounds off"
 msgstr ""
 
 msgid "Turn the move sounds on"
+msgstr ""
+
+msgid "Turned round"
 msgstr ""
 
 msgid "Turned top to bottom, the colours swapped: the side to move with them."
@@ -20990,6 +21218,9 @@ msgid "Under Wayland the software renderer needs X11: start the program with the
 msgstr ""
 
 msgid "Underpromotion"
+msgstr ""
+
+msgid "Understood"
 msgstr ""
 
 msgid "Undo"
@@ -21151,10 +21382,16 @@ msgstr ""
 msgid "Upsets"
 msgstr ""
 
+msgid "Use"
+msgstr ""
+
 msgid "Use Lichess's tables"
 msgstr ""
 
 msgid "Use it for the next tournament"
+msgstr ""
+
+msgid "Use it · Enter"
 msgstr ""
 
 msgid "Use the new default"
@@ -21723,6 +21960,9 @@ msgstr ""
 msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
 msgstr ""
 
+msgid "Which way round it lies"
+msgstr ""
+
 msgid "While a lesson is recorded"
 msgstr ""
 
@@ -21897,6 +22137,9 @@ msgid "White's score {} %"
 msgstr ""
 
 msgid "White's team"
+msgstr ""
+
+msgid "White's time"
 msgstr ""
 
 msgid "White's winning chances: from the engine's WDL when it gives it, from its score otherwise (lichess's formula). Engines' scores compare better here."
@@ -22218,6 +22461,9 @@ msgid "Write error in {}"
 msgstr ""
 
 msgid "Write it again"
+msgstr ""
+
+msgid "Write its times into a game entered on the board ([%clk]), at each press of its lever"
 msgstr ""
 
 msgid "Write or undo the changes first."
@@ -22545,6 +22791,9 @@ msgstr ""
 msgid "Your clock"
 msgstr ""
 
+msgid "Your clock is already running on Lichess."
+msgstr ""
+
 msgid "Your clock runs when it is your move."
 msgstr ""
 
@@ -22811,6 +23060,9 @@ msgid "Your note in the repertoire:"
 msgstr ""
 
 msgid "Your note:"
+msgstr ""
+
+msgid "Your opponent"
 msgstr ""
 
 msgid "Your opponent takes it or not, as their Lichess preferences allow."
@@ -23254,6 +23506,12 @@ msgstr ""
 msgid "adjudication with tablebases"
 msgstr ""
 
+msgid "after 0.3 s without moving"
+msgstr ""
+
+msgid "after 1 s"
+msgstr ""
+
 msgid "after issue {}"
 msgstr ""
 
@@ -23430,6 +23688,9 @@ msgstr ""
 msgid "asked again"
 msgstr ""
 
+msgid "at 10 %"
+msgstr ""
+
 msgid "at each marked comment"
 msgstr ""
 
@@ -23463,6 +23724,9 @@ msgid "at move 20 of game {}"
 msgstr ""
 
 msgid "at move {:.0f}"
+msgstr ""
+
+msgid "at once"
 msgstr ""
 
 msgid "at the end"
@@ -24492,6 +24756,9 @@ msgstr ""
 msgid "left"
 msgstr ""
 
+msgid "left {} · right {}"
+msgstr ""
+
 msgid "length unknown"
 msgstr ""
 
@@ -24806,6 +25073,9 @@ msgstr ""
 msgid "none in 2 to 20 % of the games: the most played"
 msgstr ""
 
+msgid "none plugged into the board"
+msgstr ""
+
 msgid "none yet"
 msgstr ""
 
@@ -24822,6 +25092,9 @@ msgid "none: the key is unique."
 msgstr ""
 
 msgid "normalized: bounds in nElo (fishtest, OpenBench). logistic: classic Elo. bayesian: BayesElo, without pentanomial."
+msgstr ""
+
+msgid "normally"
 msgstr ""
 
 msgid "not a JPEG or PNG picture"
@@ -24851,6 +25124,9 @@ msgstr ""
 msgid "not downloaded"
 msgstr ""
 
+msgid "not in its option 25"
+msgstr ""
+
 msgid "not in the library"
 msgstr ""
 
@@ -24858,6 +25134,9 @@ msgid "not in the library any more"
 msgstr ""
 
 msgid "not known"
+msgstr ""
+
+msgid "not known yet: set up the start position"
 msgstr ""
 
 msgid "not now"
@@ -24986,6 +25265,12 @@ msgid "on average per move, book moves left out"
 msgstr ""
 
 msgid "on average; half in {} or fewer"
+msgstr ""
+
+msgid "on its left"
+msgstr ""
+
+msgid "on its right"
 msgstr ""
 
 msgid "on the GPU"
@@ -26480,6 +26765,9 @@ msgstr ""
 msgid "true difference (Elo)"
 msgstr ""
 
+msgid "turned round"
+msgstr ""
+
 msgid "two draws {:.1f} % · a win and a loss {:.1f} %"
 msgstr ""
 
@@ -26515,6 +26803,9 @@ msgid "under {} game"
 msgid_plural "under {} games"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "unknown serial device"
+msgstr ""
 
 msgid "unlisted"
 msgstr ""
@@ -26580,6 +26871,9 @@ msgid "waiting: a game in progress"
 msgstr ""
 
 msgid "waiting: a live game"
+msgstr ""
+
+msgid "warn at 20 % and 10 %"
 msgstr ""
 
 msgid "weight {}"
@@ -27396,6 +27690,9 @@ msgstr ""
 msgid "{} does not answer"
 msgstr ""
 
+msgid "{} does not answer as a DGT board"
+msgstr ""
+
 msgid "{} does not answer isready."
 msgstr ""
 
@@ -28187,6 +28484,9 @@ msgstr ""
 msgid "{} is a {} program; {} runs {}: it runs there only with a compatibility layer."
 msgstr ""
 
+msgid "{} is already open in another program"
+msgstr ""
+
 msgid "{} is already the key of “{}”."
 msgstr ""
 
@@ -28959,6 +29259,9 @@ msgid "{} played game stops counting"
 msgid_plural "{} played games stop counting"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "{} played it: play it for them on the electronic board."
+msgstr ""
 
 msgid "{} played on without the window: shown again."
 msgstr ""
@@ -30234,6 +30537,9 @@ msgid "{}: a logo is a PNG, JPEG or SVG picture."
 msgstr ""
 
 msgid "{}: a loss, now"
+msgstr ""
+
+msgid "{}: access refused"
 msgstr ""
 
 msgid "{}: accuracy {} · {}"

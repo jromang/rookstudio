@@ -1604,6 +1604,62 @@ bien que chaque vue garde les siennes ; une vue qui a la page Analyse commence a
 des onglets. Une fenêtre trop étroite pour deux panneaux à côté de l'échiquier revient à un onglet à la fois, et le dit,
 jusqu'à ce qu'elle soit plus large. Aucun panneau ne flotte jamais à part.
 
+### Échiquiers électroniques
+<!-- en: electronic-boards f3eec68c -->
+
+Un échiquier DGT (aussi appelé e-board) suit l'Échiquier d'étude : les coups joués avec ses pièces entrent dans la
+partie comme ceux de la souris, un coup défait sur l'échiquier revient aussi en arrière dans la partie, et un autre coup
+joué alors fait une variante.
+
+- **Le brancher.** Un échiquier DGT en USB est proposé dans le coin de la fenêtre dès qu'il est branché : *L'utiliser*
+  (Entrée). Aucun autre port série n'est jamais ouvert sans votre clic : *Tester*, dans *Réglages › Échiquier
+  électronique*, demande à un port s'il mène à un échiquier DGT. Un échiquier DGT Bluetooth est d'abord appairé dans les
+  réglages du système ; il apparaît alors comme un port de plus (Linux : */dev/rfcomm…* ; Windows : son port COM ;
+  macOS : */dev/cu.DGT…*).
+- **Sous Linux**, le port de l'échiquier appartient à un groupe (*uucp* sous Arch et Fedora, *dialout* sous Debian et
+  Ubuntu). Si le système le refuse, l'Échiquier dit quel groupe : ajoutez-vous-y (`sudo usermod -aG uucp $USER`), puis
+  fermez votre session et rouvrez-la. RookStudio ne lance jamais sudo lui-même.
+- **La pastille** sur la ligne de titre de l'Échiquier dit d'un coup d'œil l'état de l'échiquier DGT : *Connexion…*,
+  *DGT · 99 %* (sa batterie), ou combien de cases diffèrent. Un clic ouvre son détail dans la colonne : son numéro, son
+  micrologiciel, son port, sa batterie, le sens dans lequel il est posé, *Tourner l'échiquier* et *Déconnecter*.
+- **Quand les deux échiquiers diffèrent**, l'écran montre les cases à rectifier : la pièce à poser dessinée en
+  transparence dans un anneau vert en pointillés, un anneau rouge autour d'une pièce à enlever, un orange autour d'une
+  autre pièce. Aucun coup n'est pris en compte sur l'échiquier tant que ses pièces ne sont pas placées comme celles de
+  l'écran ; quand elles le sont, un son bref et une ligne verte le disent. Après un clic ailleurs dans la partie, un
+  retour à un coup précédent ou une nouvelle partie, l'échiquier est d'abord à remettre en place. *Prendre la position
+  de l'échiquier…* ouvre plutôt l'éditeur de position avec ses pièces ; *Masquer* (Échap) range le bandeau dans la
+  pastille.
+- **Un coup est pris en compte** une fois que les pièces sont restées immobiles 0,3 s (*Réglages › Échiquier
+  électronique* : aussitôt, ou après 1 s) : une pièce glissée sur l'échiquier ou tenue au-dessus d'une case ne fait
+  aucun coup. Le roque se fait roi d'abord ou tour d'abord, une prise avec la pièce prise enlevée avant ou après, et la
+  pièce posée sur la dernière rangée décide de la promotion. Un coup que les règles interdisent est nommé, et rien
+  n'entre dans la partie.
+- **Mettre en place une position.** Tant qu'un échiquier DGT est connecté, l'éditeur de position (*Éditer la position*)
+  suit ses pièces : posez-les sur l'échiquier et l'écran les montre aussitôt. L'échiquier ne sait pas qui a le trait : N
+  le change. Un clic sur l'échiquier de l'éditeur le rend à la souris (*Source* : *La souris*, *L'échiquier
+  électronique*). Entrée vaut *Terminé*, Échap *Annuler*. *Prendre la position de l'échiquier…*, dans le bandeau des
+  différences, l'ouvre aussi.
+- **Débranché pendant une partie**, l'échiquier laisse la partie continuer à l'écran ; il est reconnecté de lui-même à
+  son retour, et sa position est comparée à celle de la partie. Le dernier échiquier utilisé est reconnecté chaque fois
+  qu'il est là (sauf si *Reconnecter cet échiquier* est décoché). Sa batterie fait l'objet d'un avertissement à 20 % et
+  à 10 %.
+
+- **Jouer contre un moteur ou sur Lichess.** Vos coups faits sur l'échiquier sont joués comme un clic les joue : au
+  moteur à votre tour, à Lichess aussitôt (une partie par correspondance attend toujours Entrée). Le coup de
+  l'adversaire s'affiche en grand au-dessus des onglets, en flèche en pointillés sur l'échiquier et dans la pastille
+  (*DGT · coup adverse*), jusqu'à ce que vous le jouiez pour lui sur l'échiquier ; un autre coup fait pour lui est
+  nommé, et rien n'est envoyé tant que les deux échiquiers diffèrent. Contre un moteur, votre pendule ne part qu'une
+  fois son coup en place sur l'échiquier. Un coup repris sur l'échiquier ne reprend rien dans la partie : *Reprendre*
+  (Ctrl+Z) le fait, contre un moteur. Le verrouillage du fair-play sur Lichess ne change pas : l'échiquier montre la
+  position de la partie, rien d'autre.
+- **Une pendule DGT** (DGT 3000) branchée sur l'échiquier montre les pendules de la partie contre un moteur ou sur
+  Lichess, et le coup de l'adversaire avec un bip jusqu'à ce que vous le jouiez sur l'échiquier. Mettez-la d'abord dans
+  son option 25 (allumez-la, choisissez 25 avec + et −, confirmez avec le bouton du milieu) : hors de celle-ci, elle
+  refuse les temps, et l'Échiquier le dit. Le temps des Blancs est à sa gauche (*Réglages › Échiquier électronique*, ou
+  Ctrl+K *Pendule DGT : échanger les côtés des Blancs et des Noirs*). Dans une partie saisie sur l'échiquier, la pendule
+  décomptant d'elle-même (toute option sauf 25), chaque pression sur son levier écrit le temps restant du camp qui a
+  appuyé dans le coup qui vient d'être joué ([%clk]). Le détail de l'échiquier montre les temps de la pendule.
+
 ### Notation
 <!-- en: notation 18ec258b -->
 

@@ -1433,7 +1433,7 @@ A DGT board (also called an e-board) follows the study Board: the moves made wit
 mouse's do, a move put back on the board goes back in the game, and another move played then makes a variation.
 
 - **Plugging it in.** A DGT board on USB is offered at the window's corner as soon as it is plugged in: *Use it*
-  (Enter). No other serial port is ever opened without your click: *Try* in *Settings › Electronic board* asks a
+  (Enter). No other serial port is ever opened without your click: *Test* in *Settings › Electronic board* asks a
   port whether it holds a DGT board. A Bluetooth DGT board is paired in the system's settings first; it then shows
   as one more port (Linux: */dev/rfcomm…*; Windows: its COM port; macOS: */dev/cu.DGT…*).
 - **On Linux**, the board's port belongs to a group (*uucp* on Arch and Fedora, *dialout* on Debian and Ubuntu). If

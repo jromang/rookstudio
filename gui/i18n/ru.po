@@ -47,11 +47,17 @@ msgstr " · около {} · около {} на этом компьютере"
 msgid " · affinity"
 msgstr " · привязка к CPU"
 
+msgid " · battery {} %{}"
+msgstr " · батарея {} %{}"
+
 msgid " · bringing up to date…"
 msgstr " · обновление…"
 
 msgid " · round trip {:.1f} ms"
 msgstr " · задержка сети {:.1f} мс"
+
+msgid " · running"
+msgstr " · идут"
 
 msgid " · stopped before the end"
 msgstr " · остановлено до конца"
@@ -281,6 +287,12 @@ msgstr[2] ", и ещё {} турниров неизвестной длитель
 msgid ", at its last move"
 msgstr ", на его последнем ходу"
 
+msgid ", battery {} %{}"
+msgstr ", батарея {} %{}"
+
+msgid ", charging"
+msgstr ", заряжается"
+
 msgid ", decided at {}"
 msgstr ", решение на {}"
 
@@ -457,6 +469,9 @@ msgstr "Кнопка «Чат» в шапке страницы открывае�
 
 msgid "A Chess960 game: the tables are those of standard chess."
 msgstr "Партия Chess960: таблицы — для обычных шахмат."
+
+msgid "A DGT board is plugged in"
+msgstr "Подключена доска DGT"
 
 msgid "A Discord server ID is 17 to 20 digits."
 msgstr "ID сервера Discord состоит из 17–20 цифр."
@@ -1271,6 +1286,9 @@ msgstr "Изображение…"
 msgid "A piece picked up: each square it may go to tinted by the analysis running, green good, yellow playable, red bad."
 msgstr "Поднятая фигура: каждое поле, куда она может пойти, окрашено по идущему анализу: зелёное — хорошо, жёлтое — играбельно, красное — плохо."
 
+msgid "A piece slid across the board or held over a square makes no move."
+msgstr "Фигура, проведённая по доске или задержанная над полем, хода не делает."
+
 msgid "A piece slides to its square: the moves played, those gone through, the opponent's."
 msgstr "Фигура скользит на своё поле: сыгранные ходы, ходы при перемещении по партии, ходы соперника."
 
@@ -1475,6 +1493,9 @@ msgstr "Корректная жертва."
 msgid "A sound when the analysis swings"
 msgstr "Звук при резкой смене оценки"
 
+msgid "A sound when the two boards agree"
+msgstr "Звук, когда две доски совпадают"
+
 msgid "A square is marked in blue: type its name, a letter and a figure."
 msgstr "Поле отмечено синим: введите его название — букву и цифру."
 
@@ -1544,11 +1565,11 @@ msgstr "Турнир из позиции на доске…"
 msgid "A tournament from this position…"
 msgstr "Турнир из этой позиции…"
 
-msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
-msgstr "Здесь идёт турнир: он сохраняет свои потоки ({}), анализ берёт не больше {}."
-
 msgid "A tournament is running"
 msgstr "Идёт турнир"
+
+msgid "A tournament is running here: it keeps its {} threads, the analysis takes at most {}."
+msgstr "Здесь идёт турнир: он сохраняет свои потоки ({}), анализ берёт не больше {}."
 
 msgid "A tournament is running: the analysis competes with its games ({} threads)."
 msgstr "Идёт турнир: анализ конкурирует с его партиями ({} потоков)."
@@ -2285,6 +2306,9 @@ msgstr "Альтернатива запрошена"
 msgid "An alternative here"
 msgstr "Альтернатива здесь"
 
+msgid "An analysis is running"
+msgstr "Идёт анализ"
+
 msgid "An annotated PGN, read where it is and read again when it changes; RookStudio never writes into it. Nothing leaves the machine."
 msgstr "Аннотированный PGN, который читается на месте и перечитывается при изменении; RookStudio никогда в него не пишет. Ничего не уходит с компьютера."
 
@@ -2861,6 +2885,9 @@ msgstr "Запрашивает у database.lichess.org дату файла; бо
 msgid "Asks database.lichess.org for its file's date; a newer file is read while it downloads, the puzzles kept answering until it is ready."
 msgstr "Запрашивает у database.lichess.org дату файла; более новый файл читается во время загрузки, а сохранённые задачи работают, пока он не будет готов."
 
+msgid "Asks the device on this port whether it is a DGT board: a port may hold another device."
+msgstr "Спрашивает устройство на этом порту, доска ли это DGT: к порту может быть подключено другое устройство."
+
 msgid "Asks where to write the book, then reads the games in the background; the book is added to the library."
 msgstr "Спрашивает, куда записать книгу, затем читает партии в фоне; книга добавляется в библиотеку."
 
@@ -3229,6 +3256,12 @@ msgstr "Мат «балестра»"
 
 msgid "Base (s)"
 msgstr "Базовое время (с)"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Battery of the DGT board: {} %. Plug in its USB cable; it keeps working while it charges."
+msgstr "Батарея доски DGT: {} %. Подключите её USB-кабель; она продолжает работать, пока заряжается."
 
 msgid "Before"
 msgstr "Было"
@@ -4430,6 +4463,9 @@ msgstr "Щелчок: вернуться к закреплённой позиц�
 msgid "Click: hide it."
 msgstr "Щелчок: скрыть."
 
+msgid "Click: its detail. Also called an e-board."
+msgstr "Щелчок: подробности. Её ещё называют e-board."
+
 msgid "Click: put the piece chosen (again: take it away). Right click: take it away."
 msgstr "Щелчок — поставить выбранную фигуру (повторно — убрать). Правый щелчок — убрать."
 
@@ -4474,6 +4510,9 @@ msgstr "Закрыть её"
 
 msgid "Close the console"
 msgstr "Закрыть консоль"
+
+msgid "Close the program that uses the DGT board (another chess program, a clock driver), then try again."
+msgstr "Закройте программу, которая использует доску DGT (другую шахматную программу, драйвер часов), и попробуйте снова."
 
 msgid "Close the search"
 msgstr "Закрыть поиск"
@@ -4631,6 +4670,12 @@ msgstr "Условия, по одному в строке, все выполня
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "Подтверждено: «{}». Ctrl+Z — отменить."
 
+msgid "Connect this board again as soon as it is there"
+msgstr "Снова подключать эту доску, как только она появится"
+
+msgid "Connected"
+msgstr "Подключена"
+
 msgid "Connected. Host key {}, as before."
 msgstr "Подключено. Ключ хоста {}, как и раньше."
 
@@ -4771,6 +4816,9 @@ msgstr "Копировать адрес"
 
 msgid "Copy the chosen games to another database…"
 msgstr "Копировать выбранные партии в другую базу…"
+
+msgid "Copy the command"
+msgstr "Копировать команду"
 
 msgid "Copy the diagram"
 msgstr "Копировать диаграмму"
@@ -5090,6 +5138,33 @@ msgstr "Циклы"
 msgid "DE"
 msgstr "DE"
 
+msgid "DGT board unplugged at {}"
+msgstr "Доска DGT отключена в {}"
+
+msgid "DGT clock"
+msgstr "Часы DGT"
+
+msgid "DGT clock: swap White's and Black's sides"
+msgstr "Часы DGT: поменять местами стороны белых и чёрных"
+
+msgid "DGT · no. {}"
+msgstr "DGT · № {}"
+
+msgid "DGT · not connected"
+msgstr "DGT · не подключена"
+
+msgid "DGT · their move"
+msgstr "DGT · ход соперника"
+
+msgid "DGT · ≠ {} square"
+msgid_plural "DGT · ≠ {} squares"
+msgstr[0] "DGT · ≠ {} поле"
+msgstr[1] "DGT · ≠ {} поля"
+msgstr[2] "DGT · ≠ {} полей"
+
+msgid "DGT, version {} · "
+msgstr "DGT, версия {} · "
+
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {}: полуходов до взятия или хода пешкой"
 
@@ -5287,6 +5362,9 @@ msgstr "Только разногласия"
 
 msgid "Discard the changes"
 msgstr "Отменить изменения"
+
+msgid "Disconnect"
+msgstr "Отключить"
 
 msgid "Discord server ID"
 msgstr "ID сервера Discord"
@@ -5803,6 +5881,24 @@ msgstr "Изменить…"
 
 msgid "Either colour"
 msgstr "Любой цвет"
+
+msgid "Electronic board"
+msgstr "Электронная доска"
+
+msgid "Electronic board DGT, {}{}."
+msgstr "Электронная доска DGT, {}{}."
+
+msgid "Electronic board: connect"
+msgstr "Электронная доска: подключить"
+
+msgid "Electronic board: disconnect"
+msgstr "Электронная доска: отключить"
+
+msgid "Electronic board: show its state"
+msgstr "Электронная доска: показать состояние"
+
+msgid "Electronic board: turn it round"
+msgstr "Электронная доска: развернуть"
 
 msgid "Elementary mates"
 msgstr "Элементарные маты"
@@ -6653,6 +6749,9 @@ msgstr "Завершён"
 msgid "Finishes the running games first, or stops now; either way the tournament can be resumed where it stopped."
 msgstr "Сначала доигрывает текущие партии или останавливает сразу; в обоих случаях турнир можно продолжить с того места, где он остановился."
 
+msgid "Firmware"
+msgstr "Прошивка"
+
 msgid "First played in {}, repeated {} time since."
 msgid_plural "First played in {}, repeated {} times since."
 msgstr[0] "Впервые сыграно в {} г., с тех пор повторено {} раз."
@@ -6907,6 +7006,9 @@ msgstr "Для этой проверки"
 
 msgid "For this processor: {}, {}"
 msgstr "Для этого процессора: {}, {}"
+
+msgid "For this profile, in every view. A DGT board on USB, or paired over Bluetooth in the system's settings first."
+msgstr "Для этого профиля, во всех видах. Доска DGT по USB или по Bluetooth, предварительно сопряжённая в настройках системы."
 
 msgid "Forget it"
 msgstr "Забыть"
@@ -7565,6 +7667,9 @@ msgstr "Скрыть текст"
 msgid "Hide the threat"
 msgstr "Скрыть угрозу"
 
+msgid "Hide · Esc"
+msgstr "Скрыть · Esc"
+
 msgid "High key"
 msgstr "Высокий ключ"
 
@@ -7795,6 +7900,9 @@ msgstr "Импортированные партии"
 
 msgid "Import…"
 msgstr "Импорт…"
+
+msgid "Impossible move: the {} on {} cannot go to {}. Put it back on {}."
+msgstr "Невозможный ход: {} с {} не может пойти на {}. Верните фигуру на {}."
 
 msgid "In"
 msgstr "В партиях"
@@ -9083,6 +9191,9 @@ msgstr "Исключить партии, проигранные из-за выл
 msgid "Leave the big screen"
 msgstr "Выйти из большого экрана"
 
+msgid "Leave the clock alone"
+msgstr "Не трогать часы"
+
 msgid "Leave the free board"
 msgstr "Закрыть свободную доску"
 
@@ -9823,6 +9934,9 @@ msgstr "Lichess: {}"
 
 msgid "Lichess: “{}” could not be made: {}"
 msgstr "Lichess: не удалось создать «{}»: {}"
+
+msgid "Lies"
+msgstr "Лежит"
 
 msgid "Light"
 msgstr "Светлая"
@@ -10994,6 +11108,9 @@ msgstr "Сейчас нет швейцарских турниров ваших �
 msgid "No account linked. Linked, it brings:"
 msgstr "Учётная запись не привязана. Привязка даёт:"
 
+msgid "No answer at 9600 baud: this port probably holds another device."
+msgstr "Нет ответа на 9600 бод: к этому порту, вероятно, подключено другое устройство."
+
 msgid "No answer from Lichess in 5 minutes: the link stopped, the port is closed."
 msgstr "За 5 минут ответа от Lichess не было: привязка прекращена, порт закрыт."
 
@@ -11408,6 +11525,9 @@ msgstr[0] "Не осталось ни одного хода: {} партия и�
 msgstr[1] "Не осталось ни одного хода: {} партии из {} отброшены из-за рейтинга или, при весе по очкам, из-за отсутствия результата. Понизьте рейтинг или задайте вес по числу."
 msgstr[2] "Не осталось ни одного хода: {} партий из {} отброшены из-за рейтинга или, при весе по очкам, из-за отсутствия результата. Понизьте рейтинг или задайте вес по числу."
 
+msgid "No move is taken from the board until then. The mouse and the keyboard work as usual, and the squares to set right follow the screen."
+msgstr "До тех пор ходы с доски не принимаются. Мышь и клавиатура работают как обычно, а поля, которые нужно исправить, следуют за экраном."
+
 msgid "No move left to guess after the position shown."
 msgstr "После показанной позиции угадывать нечего."
 
@@ -11633,6 +11753,9 @@ msgstr "По мнению движка, в этой партии нет ни ж�
 msgid "No section matches."
 msgstr "Подходящих разделов нет."
 
+msgid "No serial port: plug the board in."
+msgstr "Нет последовательного порта: подключите доску."
+
 msgid "No solution."
 msgstr "Решения нет."
 
@@ -11836,6 +11959,9 @@ msgstr "Обычно"
 
 msgid "Normalized Elo (fishtest, OpenBench), with its 95 % interval."
 msgstr "Elo в нормализованной шкале (fishtest, OpenBench), с интервалом 95 %."
+
+msgid "Normally"
+msgstr "Как обычно"
 
 msgid "Not"
 msgstr "Плохо"
@@ -12065,6 +12191,9 @@ msgstr "Ничего не найдено."
 msgid "Nothing found: another word, or fewer moves."
 msgstr "Ничего не найдено: другое слово или меньше ходов."
 
+msgid "Nothing goes into the game. If the move is meant (a game copied wrongly), take the board's position."
+msgstr "В партию ничего не попадает. Если ход сделан намеренно (партия переписана с ошибкой), возьмите позицию с доски."
+
 msgid "Nothing imported: {}."
 msgstr "Ничего не импортировано: {}."
 
@@ -12079,6 +12208,9 @@ msgstr "Ничего не копируется: media.json указывает ф
 
 msgid "Nothing is heard from “{}”: is it muted, or kept from RookStudio by the system's privacy settings? Settings › Appearance › Microphone tests it."
 msgstr "От «{}» ничего не слышно: может быть, звук выключен или системные настройки конфиденциальности закрывают к нему доступ RookStudio? Параметры › Внешний вид › Микрофон проверяет его."
+
+msgid "Nothing is sent while the two boards differ."
+msgstr "Ничего не отправляется, пока две доски различаются."
 
 msgid "Nothing learnt yet: its first games will tell."
 msgstr "Пока ничего не выучено: это покажут её первые партии."
@@ -12406,6 +12538,9 @@ msgstr "На вашем диске ({}), предлагаются турнира
 
 msgid "On {}"
 msgstr "На {}"
+
+msgid "On {}. Use it to enter games, set up positions and analyse with real pieces."
+msgstr "На {}. Используйте её, чтобы вводить партии, расставлять позиции и анализировать с настоящими фигурами."
 
 msgid "On: a click on a move, or →, marks it at the video's time; the board then follows the video, and a click on a marked move goes to its moment. Other programs call this video sync."
 msgstr "Включено: щелчок по ходу или → отмечает его на текущем времени видео; затем доска следует за видео, а щелчок по отмеченному ходу переходит к его моменту. Другие программы называют это синхронизацией видео."
@@ -13520,6 +13655,9 @@ msgstr "Португальский"
 msgid "Position"
 msgstr "Позиция"
 
+msgid "Position editor"
+msgstr "Редактор позиции"
+
 msgid "Position set up"
 msgstr "Расставленная позиция"
 
@@ -13784,6 +13922,9 @@ msgstr "Продвигайте пешки рядом, держа короля п
 msgid "Put into “{}”, to be sorted later."
 msgstr "Помещена в «{}», чтобы разобрать позже."
 
+msgid "Put it in its option 25: switch it off and on, choose 25 with + and −, then confirm with the middle button. The times are sent again by themselves."
+msgstr "Установите на них опцию 25: выключите и снова включите их, выберите 25 кнопками + и −, затем подтвердите средней кнопкой. Время будет отправлено снова само."
+
 msgid "Put it offline"
 msgstr "Перевести в офлайн"
 
@@ -14045,6 +14186,9 @@ msgstr "Прочитать файл…"
 msgid "Read again"
 msgstr "Перечитать"
 
+msgid "Read by itself"
+msgstr "Определяется автоматически"
+
 msgid "Read from your games"
 msgstr "Прочитанный из ваших партий"
 
@@ -14089,6 +14233,9 @@ msgstr "Читать мои команды…"
 
 msgid "Read the UCI options again"
 msgstr "Перечитать опции UCI"
+
+msgid "Read the board the other way round, until it is connected again."
+msgstr "Читать доску в обратную сторону, пока она не будет подключена снова."
 
 msgid "Read the quick start"
 msgstr "Прочитать «Быстрый старт»"
@@ -14200,6 +14347,9 @@ msgstr "Недавние партии"
 
 msgid "Recently"
 msgstr "Недавно открытые"
+
+msgid "Reconnecting…"
+msgstr "Повторное подключение…"
 
 msgid "Record a lesson"
 msgstr "Записать урок"
@@ -15407,6 +15557,15 @@ msgstr "Задать запас {} мс"
 msgid "Set by hand; the automatic choice would be {}."
 msgstr "Задано вручную; автоматически было бы {}."
 
+msgid "Set the electronic board as the screen: {} square differs"
+msgid_plural "Set the electronic board as the screen: {} squares differ"
+msgstr[0] "Расставьте электронную доску как на экране: различается {} поле"
+msgstr[1] "Расставьте электронную доску как на экране: различаются {} поля"
+msgstr[2] "Расставьте электронную доску как на экране: различаются {} полей"
+
+msgid "Set the pieces as on the screen; no move is taken while they differ."
+msgstr "Расставьте фигуры как на экране; пока они различаются, ходы не принимаются."
+
 msgid "Set the result"
 msgstr "Задать результат"
 
@@ -15461,6 +15620,9 @@ msgstr "Настройки > Машины: копирует программу {
 msgid "Settings of its own"
 msgstr "Собственные настройки"
 
+msgid "Settings › Electronic board"
+msgstr "Параметры › Электронная доска"
+
 msgid "Settings › Views, or ⋯ under the switch · everything shows in the rail at once · Enter keeps, Esc leaves them as they were"
 msgstr "Параметры › Виды или ⋯ под переключателем · всё сразу отражается на панели · Enter — сохранить, Esc — оставить как было"
 
@@ -15469,6 +15631,9 @@ msgstr "Параметры › Ваши имена"
 
 msgid "Settings › Your names, and your linked account"
 msgstr "Параметры › Ваши имена и ваша привязанная учётная запись"
+
+msgid "Settings…"
+msgstr "Параметры…"
 
 msgid "Setup"
 msgstr "Настройка"
@@ -15551,6 +15716,9 @@ msgstr "Показать удалённые партии"
 msgid "Show the engines' logos"
 msgstr "Показать логотипы движков"
 
+msgid "Show the game's clocks on it, against an engine or on Lichess"
+msgstr "Показывать на них часы партии, против движка или на Lichess"
+
 msgid "Show the games from unbalanced openings"
 msgstr "Показать партии из неравных дебютов"
 
@@ -15571,6 +15739,9 @@ msgstr "Показывать логотипы"
 
 msgid "Show the navigation buttons under the boards"
 msgstr "Показать кнопки навигации под досками"
+
+msgid "Show the opponent's move on it, with a beep"
+msgstr "Показывать на них ход соперника, со звуковым сигналом"
 
 msgid "Show the overlays' bar"
 msgstr "Показать панель наложений"
@@ -16376,6 +16547,9 @@ msgstr "Тактика"
 msgid "Take B here as a variation"
 msgstr "Взять B сюда вариантом"
 
+msgid "Take a move"
+msgstr "Принимать ход"
+
 msgid "Take a move back"
 msgstr "Взять ход назад"
 
@@ -16405,6 +16579,12 @@ msgstr "Снова взять пешки страницы «Доска»"
 
 msgid "Take the GPU anyway"
 msgstr "Всё равно занять GPU"
+
+msgid "Take the board's position…"
+msgstr "Взять позицию с доски…"
+
+msgid "Take the electronic board's position"
+msgstr "Взять позицию с электронной доски"
 
 msgid "Take the picture out of the comment"
 msgstr "Убрать изображение из комментария"
@@ -16547,6 +16727,9 @@ msgstr "Текст"
 msgid "Thank you for the game!"
 msgstr "Спасибо за игру!"
 
+msgid "That is not your opponent's move: they played {} ({} → {}). Set the board as the screen."
+msgstr "Это не ход вашего соперника: он сыграл {} ({} → {}). Расставьте доску как на экране."
+
 msgid "That is you."
 msgstr "Это вы."
 
@@ -16627,6 +16810,12 @@ msgstr "Каро — Канн против 1.e4; славянская защит
 
 msgid "The ChessBase files are only read: nothing is written beside them. Imported again, only its new games come in. An enciphered archive's password (.cbz, .2cbz) is asked here and not kept."
 msgstr "Файлы ChessBase только читаются: рядом с ними ничего не записывается. При повторном импорте добавляются только новые партии. Пароль зашифрованного архива (.cbz, .2cbz) запрашивается здесь и не сохраняется."
+
+msgid "The DGT board's port belongs to the group {}, which you are not in. Add yourself to the group, then log out and in again:"
+msgstr "Порт доски DGT принадлежит группе {}, в которую вы не входите. Добавьте себя в группу, затем выйдите из сеанса и войдите снова:"
+
+msgid "The DGT clock does not take the game's times"
+msgstr "Часы DGT не принимают время партии"
 
 msgid "The Databases page ›"
 msgstr "Страница «Базы» ›"
@@ -16982,6 +17171,12 @@ msgstr "Доска следует за видео; щелчок по отмеч�
 msgid "The board in the middle"
 msgstr "Доска посередине"
 
+msgid "The board moved: {} square differs"
+msgid_plural "The board moved: {} squares differ"
+msgstr[0] "Доска изменилась: различается {} поле"
+msgstr[1] "Доска изменилась: различаются {} поля"
+msgstr[2] "Доска изменилась: различаются {} полей"
+
 msgid "The board of the Board page drawn in three dimensions, lit as in a photographer's studio. Hold the right button to turn round it, the wheel to come closer, a click of the wheel to come back. The picture refines for a few seconds while nothing moves, using the graphics card, then rests."
 msgstr "Доска страницы «Доска», нарисованная в трёх измерениях и освещённая как в фотостудии. Удерживайте правую кнопку, чтобы обойти её кругом, колесо — чтобы приблизиться, щелчок колесом — чтобы вернуться. Пока ничего не движется, изображение несколько секунд уточняется на видеокарте, затем она отдыхает."
 
@@ -17165,8 +17360,14 @@ msgstr[2] "Буфер обмена: {} партий"
 msgid "The clock"
 msgstr "Часы"
 
+msgid "The clock counts by itself then, in any of its options but 25."
+msgstr "Тогда часы идут сами, в любой своей опции, кроме 25."
+
 msgid "The clock counts the time spent on the puzzles, not the pauses: Esc pauses the cycle, Home and the page take it up where it stopped. A missed puzzle shows its solution and comes back at the next cycle, as the others; it does not go to review, the cycles review it already."
 msgstr "Часы считают время, потраченное на задачи, а не паузы: Esc ставит цикл на паузу, «Главная» и эта страница продолжают его с места остановки. Нерешённая задача показывает своё решение и возвращается в следующем цикле, как и остальные; на повторение она не идёт — циклы уже повторяют её."
+
+msgid "The clock must be in its option 25 (a computer's clock): switch it on, choose 25 with + and −, confirm with the middle button."
+msgstr "Часы должны быть в опции 25 (часы для компьютера): включите их, выберите 25 кнопками + и −, подтвердите средней кнопкой."
 
 msgid "The clock running low"
 msgstr "Мало времени на часах"
@@ -17440,6 +17641,12 @@ msgstr "Сколько ходов более ранней партии, само
 
 msgid "The earlier games could not be read: {}."
 msgstr "Не удалось прочитать более ранние партии: {}."
+
+msgid "The editor follows the electronic board: set the pieces, the screen shows them at once. The board does not know who is to move: N changes it. A click on the board here takes the editor back to the mouse."
+msgstr "Редактор следует за электронной доской: расставьте фигуры, и экран сразу их покажет. Доска не знает, чей ход: N меняет его. Щелчок по доске здесь возвращает редактор к мыши."
+
+msgid "The electronic board"
+msgstr "Электронная доска"
 
 msgid "The end"
 msgstr "Завершить"
@@ -17867,6 +18074,9 @@ msgstr "Партия из этой позиции, выбранной там; с
 msgid "The game goes into the database “Lichess · {}”."
 msgstr "Партия попадёт в базу «Lichess · {}»."
 
+msgid "The game goes on on the screen: play with the mouse, or plug the board in again; its position will be compared with the game's."
+msgstr "Партия продолжается на экране: играйте мышью или подключите доску снова; её позиция будет сравнена с позицией партии."
+
 msgid "The game goes on with {}; Black answers {}."
 msgstr "Партия продолжается ходом {}; чёрные отвечают {}."
 
@@ -18007,6 +18217,9 @@ msgstr "Анализ партии движком {}{}: проход {}"
 
 msgid "The game's arrows and squares"
 msgstr "Стрелки и поля партии"
+
+msgid "The game's clocks are no longer shown on the DGT clock (Settings › Electronic board)."
+msgstr "Часы партии больше не показываются на часах DGT (Параметры › Электронная доска)."
 
 msgid "The game's evaluations"
 msgstr "Оценки партии"
@@ -18662,6 +18875,9 @@ msgstr "Самый частый из ходов, сыгранных в {} пар
 msgid "The most recent of 2500 and more on average ({})."
 msgstr "Самая свежая из партий со средним рейтингом 2500 и выше ({})."
 
+msgid "The mouse"
+msgstr "Мышь"
+
 msgid "The mouse wheel over the board goes through the moves"
 msgstr "Колесо мыши над доской листает ходы"
 
@@ -19171,6 +19387,9 @@ msgstr "Позиция, к которой приводит каждый вари
 
 msgid "The position each named line of Lichess's opening table comes to, out of the families, the lengths and the number chosen; written to an EPD file and added to the library. Nothing is downloaded."
 msgstr "Позиция, к которой приводит каждый вариант с названием из таблицы дебютов Lichess, по выбранным семействам, длинам и количеству; записывается в файл EPD и добавляется в библиотеку. Ничего не скачивается."
+
+msgid "The position editor opens with the board's pieces; the game is not touched, and the editor can be cancelled."
+msgstr "Редактор позиции открывается с фигурами доски; партия не затрагивается, и редактор можно отменить."
 
 msgid "The position found: the game opens at this move."
 msgstr "Найденная позиция: партия открывается на этом ходу."
@@ -19874,6 +20093,9 @@ msgstr "Система не определена точно"
 msgid "The system is uncertain while the tournament is played:"
 msgstr "Пока турнир идёт, система не определена точно:"
 
+msgid "The system refuses the DGT board's port to you. Add yourself to the group that owns it, then log out and in again:"
+msgstr "Система не даёт вам доступ к порту доски DGT. Добавьте себя в группу, которой он принадлежит, затем выйдите из сеанса и войдите снова:"
+
 msgid "The system's default"
 msgstr "Системный по умолчанию"
 
@@ -20143,6 +20365,9 @@ msgstr "Дерево «{}» строится: отчёт будет состав
 
 msgid "The tree's shape"
 msgstr "Форма дерева"
+
+msgid "The two boards agree"
+msgstr "Две доски совпадают"
 
 msgid "The two games side by side, aligned move by move. Other programs call it comparing games."
 msgstr "Две партии рядом, выровненные ход за ходом. Другие программы называют это сравнением партий."
@@ -21035,11 +21260,17 @@ msgstr "Туннель: {}; повторное подключение через
 msgid "Turn the board over (F)"
 msgstr "Перевернуть доску (F)"
 
+msgid "Turn the board round"
+msgstr "Развернуть доску"
+
 msgid "Turn the move sounds off"
 msgstr "Выключить звуки ходов"
 
 msgid "Turn the move sounds on"
 msgstr "Включить звуки ходов"
+
+msgid "Turned round"
+msgstr "Развёрнута"
 
 msgid "Turned top to bottom, the colours swapped: the side to move with them."
 msgstr "Перевёрнуто сверху вниз, цвета поменялись, и очередь хода вместе с ними."
@@ -21160,6 +21391,9 @@ msgstr "В Wayland программному рендереру нужен X11: �
 
 msgid "Underpromotion"
 msgstr "Слабое превращение"
+
+msgid "Understood"
+msgstr "Понятно"
 
 msgid "Undo"
 msgstr "Отменить"
@@ -21320,11 +21554,17 @@ msgstr "Обновить {}"
 msgid "Upsets"
 msgstr "Сенсации"
 
+msgid "Use"
+msgstr "Использовать"
+
 msgid "Use Lichess's tables"
 msgstr "Использовать таблицы Lichess"
 
 msgid "Use it for the next tournament"
 msgstr "Использовать для следующего турнира"
+
+msgid "Use it · Enter"
+msgstr "Использовать · Enter"
 
 msgid "Use the new default"
 msgstr "Взять новое по умолчанию"
@@ -21896,6 +22136,9 @@ msgstr "Какая фигура сейчас на {}?"
 msgid "Which processors the engines may use, as taskset -c (Linux) or start /affinity (Windows) set them. P-cores and E-cores: the performance and efficiency cores of Intel and Apple. With CPU affinity, each game also gets a core of its own among them."
 msgstr "Какие процессоры могут использовать движки, как задают taskset -c (Linux) или start /affinity (Windows). P-ядра и E-ядра: производительные и энергоэффективные ядра Intel и Apple. С привязкой к CPU каждая партия ещё получает среди них собственное ядро."
 
+msgid "Which way round it lies"
+msgstr "Какой стороной она лежит"
+
 msgid "While a lesson is recorded"
 msgstr "Во время записи урока"
 
@@ -22072,6 +22315,9 @@ msgstr "Результат белых {} %"
 
 msgid "White's team"
 msgstr "Команда белых"
+
+msgid "White's time"
+msgstr "Время белых"
 
 msgid "White's winning chances: from the engine's WDL when it gives it, from its score otherwise (lichess's formula). Engines' scores compare better here."
 msgstr "Шансы белых на выигрыш: из WDL движка, если он его даёт, иначе из его оценки (формула lichess). Оценки движков здесь сравниваются лучше."
@@ -22399,6 +22645,9 @@ msgstr "Ошибка записи в {}"
 
 msgid "Write it again"
 msgstr "Написать заново"
+
+msgid "Write its times into a game entered on the board ([%clk]), at each press of its lever"
+msgstr "Записывать их время в партию, вводимую на доске ([%clk]), при каждом нажатии их рычага"
 
 msgid "Write or undo the changes first."
 msgstr "Сначала запишите или отмените изменения."
@@ -22730,6 +22979,9 @@ msgstr "Ваш вызов игроку {} прервался: {}."
 msgid "Your clock"
 msgstr "Ваши часы"
 
+msgid "Your clock is already running on Lichess."
+msgstr "Ваши часы на Lichess уже идут."
+
 msgid "Your clock runs when it is your move."
 msgstr "Ваши часы идут, когда ваш ход."
 
@@ -23002,6 +23254,9 @@ msgstr "Ваша заметка в репертуаре:"
 
 msgid "Your note:"
 msgstr "Ваша заметка:"
+
+msgid "Your opponent"
+msgstr "Ваш соперник"
 
 msgid "Your opponent takes it or not, as their Lichess preferences allow."
 msgstr "Соперник соглашается или нет, как позволяют его настройки на Lichess."
@@ -23450,6 +23705,12 @@ msgstr "добавлено до {}"
 msgid "adjudication with tablebases"
 msgstr "присуждение по таблицам"
 
+msgid "after 0.3 s without moving"
+msgstr "после 0,3 с неподвижности"
+
+msgid "after 1 s"
+msgstr "через 1 с"
+
 msgid "after issue {}"
 msgstr "после выпуска {}"
 
@@ -23630,6 +23891,9 @@ msgstr "как в партии"
 msgid "asked again"
 msgstr "повторный вопрос"
 
+msgid "at 10 %"
+msgstr "при 10 %"
+
 msgid "at each marked comment"
 msgstr "у каждого отмеченного комментария"
 
@@ -23665,6 +23929,9 @@ msgstr "на 20-м ходу партии {}"
 
 msgid "at move {:.0f}"
 msgstr "на {:.0f}-м ходу"
+
+msgid "at once"
+msgstr "сразу"
 
 msgid "at the end"
 msgstr "в конце"
@@ -24707,6 +24974,9 @@ msgstr "позже"
 msgid "left"
 msgstr "осталось"
 
+msgid "left {} · right {}"
+msgstr "слева {} · справа {}"
+
 msgid "length unknown"
 msgstr "длительность неизвестна"
 
@@ -25028,6 +25298,9 @@ msgstr "нет"
 msgid "none in 2 to 20 % of the games: the most played"
 msgstr "ни одного в 2–20 % партий: самый частый"
 
+msgid "none plugged into the board"
+msgstr "к доске не подключены"
+
 msgid "none yet"
 msgstr "пока нет"
 
@@ -25045,6 +25318,9 @@ msgstr "нет: ключ единственный."
 
 msgid "normalized: bounds in nElo (fishtest, OpenBench). logistic: classic Elo. bayesian: BayesElo, without pentanomial."
 msgstr "normalized: границы в nElo (fishtest, OpenBench). logistic: классическая шкала Elo. bayesian: BayesElo, без пентаномиальной модели."
+
+msgid "normally"
+msgstr "как обычно"
 
 msgid "not a JPEG or PNG picture"
 msgstr "не изображение JPEG или PNG"
@@ -25073,6 +25349,9 @@ msgstr "не учитываются"
 msgid "not downloaded"
 msgstr "не скачана"
 
+msgid "not in its option 25"
+msgstr "не в опции 25"
+
 msgid "not in the library"
 msgstr "нет в библиотеке"
 
@@ -25081,6 +25360,9 @@ msgstr "больше нет в библиотеке"
 
 msgid "not known"
 msgstr "неизвестно"
+
+msgid "not known yet: set up the start position"
+msgstr "пока неизвестно: расставьте начальную позицию"
 
 msgid "not now"
 msgstr "не сейчас"
@@ -25210,6 +25492,12 @@ msgstr "в среднем за ход, без ходов из книги"
 
 msgid "on average; half in {} or fewer"
 msgstr "в среднем; половина — {} и меньше"
+
+msgid "on its left"
+msgstr "слева на них"
+
+msgid "on its right"
+msgstr "справа на них"
 
 msgid "on the GPU"
 msgstr "на GPU"
@@ -26723,6 +27011,9 @@ msgstr "дерево актуально"
 msgid "true difference (Elo)"
 msgstr "истинная разница (Elo)"
 
+msgid "turned round"
+msgstr "развёрнута"
+
 msgid "two draws {:.1f} % · a win and a loss {:.1f} %"
 msgstr "две ничьи {:.1f} % · победа и поражение {:.1f} %"
 
@@ -26761,6 +27052,9 @@ msgid_plural "under {} games"
 msgstr[0] "меньше {} партии"
 msgstr[1] "меньше {} партий"
 msgstr[2] "меньше {} партий"
+
+msgid "unknown serial device"
+msgstr "неизвестное последовательное устройство"
 
 msgid "unlisted"
 msgstr "по ссылке"
@@ -26827,6 +27121,9 @@ msgstr "ждёт: идёт партия"
 
 msgid "waiting: a live game"
 msgstr "ждёт: партия в реальном времени"
+
+msgid "warn at 20 % and 10 %"
+msgstr "предупреждать при 20 % и 10 %"
 
 msgid "weight {}"
 msgstr "вес {}"
@@ -27685,6 +27982,9 @@ msgstr "{} не принимает ключи для пользователя {}
 
 msgid "{} does not answer"
 msgstr "{} не отвечает"
+
+msgid "{} does not answer as a DGT board"
+msgstr "{} не отвечает как доска DGT"
 
 msgid "{} does not answer isready."
 msgstr "{} не отвечает на isready."
@@ -28583,6 +28883,9 @@ msgstr "{} — программа для {}; на {} работает {}: выб
 msgid "{} is a {} program; {} runs {}: it runs there only with a compatibility layer."
 msgstr "{} — программа для {}; на {} работает {}: там она запустится только со слоем совместимости."
 
+msgid "{} is already open in another program"
+msgstr "{} уже открыт в другой программе"
+
 msgid "{} is already the key of “{}”."
 msgstr "{} — уже клавиша команды «{}»."
 
@@ -29443,6 +29746,9 @@ msgid_plural "{} played games stop counting"
 msgstr[0] "{} сыгранная партия перестаёт учитываться"
 msgstr[1] "{} сыгранные партии перестают учитываться"
 msgstr[2] "{} сыгранных партий перестают учитываться"
+
+msgid "{} played it: play it for them on the electronic board."
+msgstr "{}: ход сделан — сделайте его за соперника на электронной доске."
 
 msgid "{} played on without the window: shown again."
 msgstr "{} продолжал играть без окна: снова показан."
@@ -30814,6 +31120,9 @@ msgstr "{}: логотип должен быть изображением PNG, J
 
 msgid "{}: a loss, now"
 msgstr "{}: теперь проигрыш"
+
+msgid "{}: access refused"
+msgstr "{}: доступ запрещён"
 
 msgid "{}: accuracy {} · {}"
 msgstr "{}: точность {} · {}"

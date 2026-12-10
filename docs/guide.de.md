@@ -1628,6 +1628,61 @@ Ansicht gespeichert, so dass jede Ansicht ihr eigenes behält; eine Ansicht mit 
 Notation über der Analyse, die anderen mit Tabs. Ein Fenster, das für zwei Bereiche neben dem Brett zu schmal ist,
 kehrt zu jeweils einem Tab zurück und sagt es, bis es breiter ist. Kein Bereich schwebt je für sich.
 
+### Elektronische Bretter
+<!-- en: electronic-boards f3eec68c -->
+
+Ein DGT-Brett (auch E-Board genannt) folgt dem Brett fürs Studium: Die mit seinen Figuren gemachten Züge kommen in die
+Partie wie die der Maus, ein auf dem Brett zurückgenommener Zug geht auch in der Partie zurück, und ein danach
+gespielter anderer Zug ergibt eine Variante.
+
+- **Anschließen.** Ein DGT-Brett an USB wird in der Ecke des Fensters angeboten, sobald es angeschlossen ist:
+  *Verwenden* (Enter). Kein anderer serieller Port wird je ohne Ihren Klick geöffnet: *Testen* in *Einstellungen ›
+  Elektronisches Brett* fragt einen Port, ob an ihm ein DGT-Brett hängt. Ein Bluetooth-DGT-Brett wird zuerst in den
+  Einstellungen des Systems gekoppelt; danach erscheint es als ein weiterer Port (Linux: */dev/rfcomm…*; Windows: sein
+  COM-Port; macOS: */dev/cu.DGT…*).
+- **Unter Linux** gehört der Port des Bretts einer Gruppe (*uucp* unter Arch und Fedora, *dialout* unter Debian und
+  Ubuntu). Verweigert das System ihn, nennt die Seite Brett die Gruppe: Fügen Sie sich ihr hinzu
+  (`sudo usermod -aG uucp $USER`), melden Sie sich dann ab und wieder an. RookStudio führt sudo nie selbst aus.
+- **Die Plakette** in der Titelzeile der Seite Brett zeigt den Zustand des DGT-Bretts auf einen Blick: *Verbindung wird
+  hergestellt…*, *DGT · 99 %* (sein Akku) oder wie viele Felder abweichen. Ein Klick öffnet seine Details in der Spalte:
+  seine Nummer, Firmware, Port, Akku, wie herum es liegt, *Brett umdrehen* und *Trennen*.
+- **Wenn die beiden Bretter abweichen**, zeigt der Bildschirm die zu berichtigenden Felder: die zu setzende Figur blass
+  in einem gestrichelten grünen Ring, ein roter Ring um eine wegzunehmende Figur, ein orangefarbener um eine andere
+  Figur. Kein Zug wird vom Brett übernommen, bevor seine Figuren so stehen wie die auf dem Bildschirm; sobald sie es
+  tun, sagen es ein kurzer Ton und eine grüne Zeile. Nach einem Klick an eine andere Stelle der Partie, einem Zug, zu
+  dem man zurückgeht, oder einer neuen Partie wird zuerst das Brett neu aufgestellt. *Stellung des Bretts übernehmen…*
+  öffnet stattdessen den Stellungseditor mit seinen Figuren; *Ausblenden* (Esc) legt das Banner in der Plakette ab.
+- **Ein Zug wird übernommen**, sobald die Figuren 0,3 s lang stillgestanden haben (*Einstellungen › Elektronisches
+  Brett*: sofort oder nach 1 s): Eine über das Brett geschobene oder über einem Feld gehaltene Figur macht keinen Zug.
+  Die Rochade geht mit dem König zuerst oder dem Turm zuerst, ein Schlagzug mit der geschlagenen Figur vorher oder
+  nachher weggenommen, und die auf der letzten Reihe abgesetzte Figur bestimmt die Umwandlung. Ein Zug, den die Regeln
+  verbieten, wird genannt, und nichts kommt in die Partie.
+- **Eine Stellung aufbauen.** Solange ein DGT-Brett verbunden ist, folgt der Stellungseditor (*Stellung bearbeiten*)
+  seinen Figuren: Stellen Sie sie auf das Brett, und der Bildschirm zeigt sie sofort. Das Brett weiß nicht, wer am Zug
+  ist: N ändert es. Ein Klick auf das Brett des Editors gibt ihn an die Maus zurück (*Quelle*: *Die Maus*, *Das
+  elektronische Brett*). Enter ist *Fertig*, Esc *Abbrechen*. *Stellung des Bretts übernehmen…* im Banner der
+  Unterschiede öffnet ihn ebenfalls.
+- **Während einer Partie ausgesteckt**, lässt das Brett die Partie auf dem Bildschirm weitergehen; es wird von selbst
+  wieder verbunden, wenn es zurück ist, und seine Stellung wird mit der der Partie verglichen. Das zuletzt verwendete
+  Brett wird jedes Mal wieder verbunden, wenn es da ist (außer *Dieses Brett wieder verbinden* ist nicht angehakt). Bei
+  20 % und 10 % Akkustand wird gewarnt.
+
+- **Gegen eine Engine oder auf Lichess spielen.** Ihre auf dem Brett gemachten Züge werden gespielt, wie ein Klick sie
+  spielt: an die Engine, wenn Sie am Zug sind, an Lichess sofort (eine Fernpartie wartet weiterhin auf Enter). Der Zug
+  des Gegners wird groß über den Tabs gezeigt, als gestrichelter Pfeil auf dem Brett und in der Plakette (*DGT · Zug des
+  Gegners*), bis Sie ihn für ihn auf dem Brett ausführen; ein anderer für ihn gemachter Zug wird genannt, und nichts
+  wird gesendet, solange die beiden Bretter abweichen. Gegen eine Engine startet Ihre Uhr erst, wenn deren Zug auf dem
+  Brett steht. Ein auf dem Brett zurückgenommener Zug nimmt in der Partie nichts zurück: *Zurücknehmen* (Strg+Z) tut es,
+  gegen eine Engine. Die Fairplay-Sperre auf Lichess ändert sich nicht: Das Brett zeigt die Stellung der Partie, sonst
+  nichts.
+- **Eine DGT-Uhr** (DGT 3000), am Brett angeschlossen, zeigt die Uhren der Partie gegen eine Engine oder auf Lichess und
+  den Zug des Gegners mit einem Piepton, bis Sie ihn auf dem Brett ausführen. Stellen Sie sie zuerst auf ihre Option 25
+  (einschalten, 25 mit + und − wählen, mit der mittleren Taste bestätigen): Außerhalb davon verweigert sie die Zeiten,
+  und die Seite Brett sagt es. Die Zeit von Weiß steht links auf ihr (*Einstellungen › Elektronisches Brett* oder Strg+K
+  *DGT-Uhr: Seiten von Weiß und Schwarz tauschen*). In einer auf dem Brett eingegebenen Partie, während die Uhr von
+  selbst zählt (jede Option außer 25), schreibt jeder Druck auf ihren Hebel die Restzeit der Seite, die gedrückt hat, in
+  den gerade gemachten Zug ([%clk]). Die Details des Bretts zeigen die Zeiten der Uhr.
+
 ### Notation
 <!-- en: notation 18ec258b -->
 

@@ -1584,6 +1584,60 @@ nella vista, quindi ogni vista ha il proprio; una vista con la pagina Analisi pa
 le altre con le schede. Una finestra troppo stretta per due pannelli accanto alla scacchiera torna a una scheda alla
 volta, e lo dice, finché non è più larga. Nessun pannello si stacca mai per fluttuare a parte.
 
+### Scacchiere elettroniche
+<!-- en: electronic-boards f3eec68c -->
+
+Una scacchiera DGT (detta anche e-board) segue la Scacchiera per lo studio: le mosse fatte con i suoi pezzi entrano
+nella partita come quelle del mouse, una mossa disfatta sulla scacchiera torna indietro anche nella partita, e un'altra
+mossa giocata allora crea una variante.
+
+- **Collegarla.** Una scacchiera DGT via USB viene proposta nell'angolo della finestra appena è collegata: *Usala*
+  (Invio). Nessun'altra porta seriale viene mai aperta senza un suo clic: *Prova*, in *Impostazioni › Scacchiera
+  elettronica*, chiede a una porta se vi è collegata una scacchiera DGT. Una scacchiera DGT Bluetooth va prima abbinata
+  nelle impostazioni del sistema; compare poi come una porta in più (Linux: */dev/rfcomm…*; Windows: la sua porta COM;
+  macOS: */dev/cu.DGT…*).
+- **Su Linux**, la porta della scacchiera appartiene a un gruppo (*uucp* su Arch e Fedora, *dialout* su Debian e
+  Ubuntu). Se il sistema la rifiuta, la Scacchiera dice quale gruppo: si aggiunga a esso
+  (`sudo usermod -aG uucp $USER`), poi esca dalla sessione e rientri. RookStudio non esegue mai sudo da sé.
+- **L'etichetta** sulla riga del titolo della Scacchiera dice a colpo d'occhio lo stato della scacchiera DGT:
+  *Connessione…*, *DGT · 99 %* (la sua batteria), o quante case differiscono. Un clic apre i suoi dettagli nella
+  colonna: il numero, il firmware, la porta, la batteria, in che verso è posata, *Gira la scacchiera* e *Disconnetti*.
+- **Quando le due scacchiere differiscono**, lo schermo mostra le case da sistemare: il pezzo da posare disegnato tenue
+  in un anello verde tratteggiato, un anello rosso attorno a un pezzo da togliere, uno arancione attorno a un altro
+  pezzo. Nessuna mossa viene letta dalla scacchiera finché i suoi pezzi non stanno come quelli dello schermo; quando ci
+  stanno, un breve suono e una riga verde lo dicono. Dopo un clic altrove nella partita, una mossa a cui si torna o una
+  nuova partita, la scacchiera va prima rimessa a posto. *Prendi la posizione della scacchiera…* apre invece l'editor di
+  posizione con i suoi pezzi; *Nascondi* (Esc) ripone il banner nell'etichetta.
+- **Una mossa viene letta** quando i pezzi sono rimasti fermi per 0,3 s (*Impostazioni › Scacchiera elettronica*:
+  subito, o dopo 1 s): un pezzo fatto scivolare sulla scacchiera o tenuto sopra una casa non fa alcuna mossa. L'arrocco
+  funziona con il re prima o con la torre prima, una cattura con il pezzo catturato tolto prima o dopo, e il pezzo
+  posato sull'ultima traversa decide la promozione. Una mossa che le regole vietano viene nominata, e nulla entra nella
+  partita.
+- **Disporre una posizione.** Mentre una scacchiera DGT è connessa, l'editor di posizione (*Modifica la posizione*)
+  segue i suoi pezzi: li disponga sulla scacchiera e lo schermo li mostra subito. La scacchiera non sa a chi tocca: N lo
+  cambia. Un clic sulla scacchiera dell'editor lo riporta al mouse (*Fonte*: *Il mouse*, *La scacchiera elettronica*).
+  Invio è *Fatto*, Esc *Annulla*. Anche *Prendi la posizione della scacchiera…*, nel banner delle differenze, lo apre.
+- **Scollegata durante una partita**, la scacchiera lascia proseguire la partita sullo schermo; viene ricollegata da
+  sola quando torna, e la sua posizione viene confrontata con quella della partita. L'ultima scacchiera usata viene
+  ricollegata ogni volta che c'è (a meno che *Riconnetti questa scacchiera* non sia deselezionato). La sua batteria
+  viene segnalata al 20 % e al 10 %.
+
+- **Giocare contro un motore o su Lichess.** Le sue mosse fatte sulla scacchiera vengono giocate come le gioca un clic:
+  al motore quando tocca a lei, a Lichess subito (una partita per corrispondenza aspetta comunque Invio). La mossa
+  dell'avversario è mostrata in grande sopra le schede, come freccia tratteggiata sulla scacchiera e nell'etichetta
+  (*DGT · mossa dell'avversario*), finché non la esegue per lui sulla scacchiera; un'altra mossa fatta per lui viene
+  nominata, e nulla viene inviato finché le due scacchiere differiscono. Contro un motore, il suo orologio parte solo
+  una volta che la mossa del motore sta sulla scacchiera. Una mossa ritirata sulla scacchiera non ritira nulla nella
+  partita: lo fa *Ritira la mossa* (Ctrl+Z), contro un motore. Il blocco del fair play su Lichess non cambia: la
+  scacchiera mostra la posizione della partita, nient'altro.
+- **Un orologio DGT** (DGT 3000) collegato alla scacchiera mostra gli orologi della partita contro un motore o su
+  Lichess, e la mossa dell'avversario con un bip finché non la esegue sulla scacchiera. Lo metta prima nella sua opzione
+  25 (lo accenda, scelga 25 con + e −, confermi con il pulsante centrale): fuori da essa rifiuta i tempi, e la
+  Scacchiera lo dice. Il tempo del Bianco è alla sua sinistra (*Impostazioni › Scacchiera elettronica*, o Ctrl+K
+  *Orologio DGT: scambia i lati del Bianco e del Nero*). In una partita inserita sulla scacchiera, con l'orologio che
+  conta da sé (qualsiasi opzione tranne la 25), ogni pressione della sua leva scrive il tempo rimasto del lato che l'ha
+  premuta nella mossa appena fatta ([%clk]). I dettagli della scacchiera mostrano i tempi dell'orologio.
+
 ### Notazione
 <!-- en: notation 18ec258b -->
 

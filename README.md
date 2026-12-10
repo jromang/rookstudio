@@ -342,7 +342,7 @@ search, its moves and its graph](docs/screenshots/live.png)
 |---|---|
 | ![An opening book of Lichess's named openings](docs/screenshots/books.png) | ![A test suite of eighteen combinations of the old masters](docs/screenshots/suites.png) |
 
-- Appearance: board colours, four piece sets or your own SVG pieces, move sounds, the engines' logos; the Board page's
+- Appearance: board colours, five piece sets or your own SVG pieces, move sounds, the engines' logos; the Board page's
   board can be drawn in 3D, path-traced on the graphics card and lit as in a photographer's studio.
 
 | Settings › Appearance: the brown board and the Celtic pieces | The Board page in 3D: Botvinnik–Capablanca, AVRO 1938, before 30.Ba3 |
@@ -547,9 +547,9 @@ RookStudio is under the MIT licence, like fastchess (see [LICENSE](LICENSE)).
   (BSD-3-Clause), zlib (zlib), the LZMA SDK (public domain), llama.cpp and ggml (MIT).
 - The reading of ChessBase databases is ported from cbvault (MIT); the CTG and Scid readers are written for RookStudio.
 - The pieces: Cburnett by Colin M.L. Burnett (BSD 3-clause), Chessnut by Alexis Luengas (Apache 2.0), Celtic and
-  Fantasy by Maurizio Monge (MIT), as the Lichess project optimized them; the 3D board's pieces are clarkerubber's
-  Staunton-Pieces (MIT), its tone mapping Benjamin Wrensch's AgX (MIT). The fonts: Inter (SIL Open Font License 1.1) and
-  Lucide (ISC).
+  Fantasy by Maurizio Monge (MIT), Merida by Armando Hernandez Marroquin (GPL 2 or later), as the Lichess project
+  optimized them; the 3D board's pieces are clarkerubber's Staunton-Pieces (MIT), its tone mapping Benjamin Wrensch's
+  AgX (MIT). The fonts: Inter (SIL Open Font License 1.1) and Lucide (ISC).
 - The data: Lichess's named openings (chess-openings, CC0) are built in. Lichess's puzzles, evaluations and games (CC0)
   and its broadcasts (CC BY-SA 4.0), The Week in Chess (free for personal use), Lumbra's Gigabase (CC BY-NC 4.0) and
   FIDE's rating list are never shipped: they come only when you ask for them. The tie-breaks, performances and rating

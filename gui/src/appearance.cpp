@@ -65,6 +65,7 @@ constexpr PieceSetInfo SETS[] = {
     {"chessnut", "Chessnut", "Alexis Luengas", "Apache 2.0"},
     {"celtic", "Celtic", "Maurizio Monge", "MIT"},
     {"fantasy", "Fantasy", "Maurizio Monge", "MIT"},
+    {"merida", "Merida", "Armando Hernandez Marroquin", "GPLv2+"},
 };
 
 Settings g_settings;

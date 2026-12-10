@@ -77,6 +77,15 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.)";
 
+constexpr const char* GPL2 = R"(Copyright (C) Armando Hernandez Marroquin
+
+This set is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)";
+
 }  // namespace
 
 PiecesNotice piecesNotice(const std::string& set_id) {
@@ -88,7 +97,7 @@ PiecesNotice piecesNotice(const std::string& set_id) {
     }
     n.line               = trf("Pieces: {}, by {}, under the {} license.", set->name, set->author, set->license);
     const std::string id = set->id;
-    n.license            = id == "cburnett" ? BSD : id == "chessnut" ? APACHE : MIT;
+    n.license            = id == "cburnett" ? BSD : id == "chessnut" ? APACHE : id == "merida" ? GPL2 : MIT;
     return n;
 }
 

@@ -95,7 +95,7 @@ to understand the format; none of their code is copied.
 
 ## Chess pieces (`pieces/<set>/*.svg`)
 
-Four sets, embedded in the program and chosen in **Settings** > Appearance. Each is the version the lichess project
+Five sets, embedded in the program and chosen in **Settings** > Appearance. Each is the version the lichess project
 optimized for the web (https://github.com/lichess-org/lila, `public/piece/<set>/`, whose `COPYING.md` lists their
 authors and licenses), unchanged.
 
@@ -105,6 +105,7 @@ authors and licenses), unchanged.
 | Chessnut | Alexis Luengas (https://github.com/LexLuengas/chessnut-pieces) | Apache 2.0: [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) |
 | Celtic | Maurizio Monge (https://github.com/maurimo/chess-art) | MIT, below |
 | Fantasy | Maurizio Monge (https://github.com/maurimo/chess-art) | MIT, below |
+| Merida | Armando Hernandez Marroquin | GPL 2 or later: [licenses/GPL-2.0.txt](licenses/GPL-2.0.txt), below |
 
 ### Cburnett (`pieces/cburnett/`)
 
@@ -172,6 +173,21 @@ project (`public/piece/celtic/`, `public/piece/fantasy/`), under the **MIT licen
     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
     CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
     IN THE SOFTWARE.
+
+### Merida (`pieces/merida/`)
+
+"Merida" set by Armando Hernandez Marroquin, as optimized by the lichess project (`public/piece/merida/`, from its
+commit 5b44d719), under the **GNU General Public License, version 2 or any later version** (lichess's `COPYING.md`):
+[licenses/GPL-2.0.txt](licenses/GPL-2.0.txt). The pictures are unchanged, and are their own source.
+
+    Copyright (C) Armando Hernandez Marroquin
+
+    This set is free software; you can redistribute it and/or modify it under the terms of the GNU General Public
+    License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any
+    later version.
+
+    It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+    of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 ## Sounds
 

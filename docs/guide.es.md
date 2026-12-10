@@ -261,7 +261,7 @@ gráfico; si no lo hay, inicie el programa con `SDL_VIDEODRIVER=x11`. Cuando nin
 mensaje lo indica antes de que el programa termine.
 
 ### Apariencia
-<!-- en: appearance 909dfb19 -->
+<!-- en: appearance 0cb39a56 -->
 
 **Ajustes** > *Apariencia* elige el aspecto de todos los tableros del programa (el mosaico en directo y la partida
 seguida, los tableros separados, la pantalla grande, una partida reproducida en *Partidas*, la pestaña *Aperturas*,
@@ -276,9 +276,9 @@ las aperturas de un libro), con un pequeño tablero junto a las opciones que las
   colores que tenía. *Última jugada* se superpone a las dos casillas de la última jugada, con una transparencia que
   deja ver el color de la casilla.
 - **Piezas**: un juego integrado en el programa (*Cburnett*, el predeterminado; *Chessnut*; *Celtic*; *Fantasy*;
-  sus autores y licencias en la descripción emergente y en `ATTRIBUTION.md`), o *Su propia carpeta…*: una carpeta
-  de 12 imágenes SVG llamadas `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` y `bK.svg` … `bP.svg` (rey,
-  dama, torre, alfil, caballo y peón, blancos y negros). Las imágenes se dibujan con nanosvg, como las integradas:
+  *Merida*; sus autores y licencias en la descripción emergente y en `ATTRIBUTION.md`), o *Su propia carpeta…*: una
+  carpeta de 12 imágenes SVG llamadas `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` y `bK.svg` … `bP.svg`
+  (rey, dama, torre, alfil, caballo y peón, blancos y negros). Las imágenes se dibujan con nanosvg, como las integradas:
   formas simples, rellenos, trazos y degradados; sin texto, filtros ni imágenes incrustadas. Cuando un archivo falta,
   ocupa más de 1 MB o no es una imagen que se pueda dibujar, la página dice cuál y por qué, mientras tanto se dibujan
   las piezas por defecto, y *Volver a leer* lee la carpeta una vez arreglados los archivos. La página web de la
@@ -2635,7 +2635,7 @@ responde lo que establecen el motor, sus bases de datos y los hechos. Ambas se b
 de sus partidas, y se ocultan durante una partida contra un motor hasta que termina.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing bcdeab8f -->
+<!-- en: exporting-and-printing 388c916e -->
 
 *Exportar…* bajo el Tablero de estudio, junto a *Copiar FEN* y *lichess.org…*, abre la hoja Exportar en lugar de la
 página; Esc vuelve a ella. Sus formatos son botones en lo alto, con el elegido la última vez ya seleccionado
@@ -2691,8 +2691,8 @@ Lichess](#posiciones-y-partidas-a-lichess)).
 
 Lo que muestra una exportación nombra a los jugadores como lo hace la tabla de nombres, como los muestra la lista de
 partidas. Las páginas HTML y los PDF terminan con el aviso de las piezas dibujadas (*Cburnett*, licencia BSD de 3
-cláusulas; *Chessnut*, Apache 2.0; *Celtic* y *Fantasy*, MIT); el PNG de un diagrama lo lleva en su texto, y su SVG en
-un comentario.
+cláusulas; *Chessnut*, Apache 2.0; *Celtic* y *Fantasy*, MIT; *Merida*, GPL 2 o posterior); el PNG de un diagrama lo
+lleva en su texto, y su SVG en un comentario.
 
 *Imprimir…* también está donde hay algo que leer en papel: un repertorio en la página Aperturas (cada línea bajo la que
 deja, un diagrama en cada bifurcación, sus notas, y su cobertura y sus huecos como anexo, cuando se han medido; un

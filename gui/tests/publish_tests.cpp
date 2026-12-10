@@ -571,6 +571,12 @@ TEST_CASE("publish: a replayable HTML page read back: one file, its moves, varia
     for (std::size_t at = chessnut.find("http"); at != std::string::npos; at = chessnut.find("http", at + 1))
         ++addresses;
     CHECK(addresses == 1);
+    // Merida's, the GPL's (its author's notice, the license version and where to read it).
+    const auto merida = piecesNotice("merida");
+    CHECK(merida.line.find("Merida") != std::string::npos);
+    CHECK(merida.license.find("Armando Hernandez Marroquin") != std::string::npos);
+    CHECK(merida.license.find("either version 2 of the License") != std::string::npos);
+    CHECK(merida.license.find("https://www.gnu.org/licenses/old-licenses/gpl-2.0.html") != std::string::npos);
     // Several games: a list to choose them; and their size estimated near what it is.
     const auto two = gamesHtml({g, g}, options, look, "Two");
     CHECK(two.find("<select id=\"games\"") != std::string::npos);

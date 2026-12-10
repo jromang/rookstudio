@@ -271,7 +271,7 @@ es keinen, starten Sie das Programm mit `SDL_VIDEODRIVER=x11`. Funktioniert kein
 das, bevor das Programm endet.
 
 ### Darstellung
-<!-- en: appearance 909dfb19 -->
+<!-- en: appearance 0cb39a56 -->
 
 **Einstellungen** > *Darstellung* legt fest, wie jedes Brett des Programms aussieht (das Live-Mosaik und die
 verfolgte Partie, die abgetrennten Bretter, das Großbild, eine in *Partien* nachgespielte Partie, der Tab
@@ -284,14 +284,14 @@ verfolgte Partie, die abgetrennten Bretter, das Großbild, eine in *Partien* nac
   oder *Eigene*: Ein Klick auf *Helle Felder*, *Dunkle Felder* oder *Letzter Zug* öffnet eine Farbauswahl, und wer
   eine Farbe ändert, macht das Brett zu einem eigenen, ausgehend von den Farben, die es hatte. *Letzter Zug* liegt über
   den beiden Feldern des letzten Zugs, und seine Transparenz lässt die Farbe des Felds durchscheinen.
-- **Figuren**: ein in das Programm eingebauter Satz (*Cburnett*, der Standard; *Chessnut*; *Celtic*; *Fantasy*; ihre
-  Autoren und Lizenzen im Tooltip und in `ATTRIBUTION.md`) oder *Ihr eigener Ordner…*: ein Ordner mit 12 SVG-Bildern
-  namens `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` und `bK.svg` … `bP.svg` (weißer und schwarzer König,
-  Dame, Turm, Läufer, Springer, Bauer). Die Bilder werden wie die eingebauten mit nanosvg gezeichnet: einfache Formen,
-  Füllungen, Linien und Verläufe; kein Text, keine Filter, keine eingebetteten Bilder. Fehlt eine Datei, ist sie größer
-  als 1 MB oder kein Bild, das sich zeichnen lässt, sagt die Seite, welche und warum; bis dahin werden die
-  Standardfiguren gezeichnet, und *Neu einlesen* liest den Ordner, sobald die Dateien in Ordnung sind. Die Webseite der
-  Übertragung behält die Standardfiguren.
+- **Figuren**: ein in das Programm eingebauter Satz (*Cburnett*, der Standard; *Chessnut*; *Celtic*; *Fantasy*;
+  *Merida*; ihre Autoren und Lizenzen im Tooltip und in `ATTRIBUTION.md`) oder *Ihr eigener Ordner…*: ein Ordner mit 12
+  SVG-Bildern namens `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` und `bK.svg` … `bP.svg` (weißer und
+  schwarzer König, Dame, Turm, Läufer, Springer, Bauer). Die Bilder werden wie die eingebauten mit nanosvg gezeichnet:
+  einfache Formen, Füllungen, Linien und Verläufe; kein Text, keine Filter, keine eingebetteten Bilder. Fehlt eine
+  Datei, ist sie größer als 1 MB oder kein Bild, das sich zeichnen lässt, sagt die Seite, welche und warum; bis dahin
+  werden die Standardfiguren gezeichnet, und *Neu einlesen* liest den Ordner, sobald die Dateien in Ordnung sind. Die
+  Webseite der Übertragung behält die Standardfiguren.
 - **Zugtöne** (standardmäßig aus): *Ein Ton für jeden Zug* spielt ein kurzes Klopfen für jeden Zug der verfolgten
   Partie, in *Live* und auf dem Großbild, und ein schwereres für ein Schlagen; nicht für jede Partie des Mosaiks.
   *Lautstärke*, und *Zug anhören* / *Schlagen anhören*, um sie zu hören. Die Töne erzeugt das Programm selbst (keine
@@ -2707,7 +2707,7 @@ Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine Ihrer Part
 während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Exportieren und drucken
-<!-- en: exporting-and-printing bcdeab8f -->
+<!-- en: exporting-and-printing 388c916e -->
 
 *Exportieren…* unter dem Brett fürs Studium, neben *FEN kopieren* und *lichess.org…*, öffnet anstelle der Seite den
 Bereich Exportieren; Esc geht zurück zur Seite. Seine Formate sind Chips oben, das zuletzt gewählte schon gewählt
@@ -2765,9 +2765,9 @@ Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu tei
   bereinigen](#eine-partie-bereinigen)).
 
 Was ein Export zeigt, nennt die Spieler so, wie die Namenstabelle es tut, so wie die Partieliste sie zeigt. Die
-HTML-Seiten und die PDFs enden mit dem Hinweis zu den gezeichneten Figuren (*Cburnett*, BSD-3-Clause-Lizenz;
-*Chessnut*, Apache 2.0; *Celtic* und *Fantasy*, MIT); das PNG eines Diagramms trägt ihn in seinem Text, sein SVG in
-einem Kommentar.
+HTML-Seiten und die PDFs enden mit dem Hinweis zu den gezeichneten Figuren (*Cburnett*, BSD-3-Clause-Lizenz; *Chessnut*,
+Apache 2.0; *Celtic* und *Fantasy*, MIT; *Merida*, GPL 2 oder später); das PNG eines Diagramms trägt ihn in seinem Text,
+sein SVG in einem Kommentar.
 
 *Drucken…* gibt es auch dort, wo es etwas auf Papier zu lesen gibt: ein Repertoire auf der Seite Eröffnungen (jede
 Variante unter der, die sie verlässt, ein Diagramm an jeder Verzweigung, Ihre Notizen und, wenn gemessen, seine

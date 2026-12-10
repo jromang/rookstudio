@@ -255,7 +255,7 @@ nenhum, inicie o programa com `SDL_VIDEODRIVER=x11`. Quando nenhuma forma de des
 antes de o programa terminar.
 
 ### Aparência
-<!-- en: appearance 909dfb19 -->
+<!-- en: appearance 0cb39a56 -->
 
 **Preferências** > *Aparência* escolhe a aparência de todos os tabuleiros do programa (o mosaico ao vivo e a partida
 acompanhada, os tabuleiros destacados, a tela grande, uma partida reproduzida em *Partidas*, a aba *Aberturas*, as
@@ -268,14 +268,14 @@ aberturas de um livro), com um pequeno tabuleiro ao lado das opções que as mos
   *Personalizado*: um clique em *Casas claras*, *Casas escuras* ou *Último lance* abre um seletor de cores, e alterar
   uma cor torna o tabuleiro personalizado a partir das cores que ele tinha. *Último lance* é sobreposto às duas casas
   do último lance, com uma transparência que deixa passar a cor da casa.
-- **Peças**: um conjunto embutido no programa (*Cburnett*, o padrão; *Chessnut*; *Celtic*; *Fantasy*; os autores e
-  as licenças na dica e em `ATTRIBUTION.md`), ou *Sua própria pasta…*: uma pasta de 12 imagens SVG chamadas
+- **Peças**: um conjunto embutido no programa (*Cburnett*, o padrão; *Chessnut*; *Celtic*; *Fantasy*; *Merida*; os
+  autores e as licenças na dica e em `ATTRIBUTION.md`), ou *Sua própria pasta…*: uma pasta de 12 imagens SVG chamadas
   `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` e `bK.svg` … `bP.svg` (rei, dama, torre, bispo, cavalo e
   peão brancos e pretos). As imagens são desenhadas com o nanosvg, como as embutidas: formas simples, preenchimentos,
-  contornos e gradientes; sem texto, filtros nem imagens incorporadas. Quando um arquivo falta, tem mais de 1 MB ou
-  não é uma imagem que possa ser desenhada, a página diz qual e por quê, as peças padrão são desenhadas enquanto
-  isso, e *Ler de novo* relê a pasta depois que os arquivos forem corrigidos. A página web da transmissão mantém as
-  peças padrão.
+  contornos e gradientes; sem texto, filtros nem imagens incorporadas. Quando um arquivo falta, tem mais de 1 MB ou não
+  é uma imagem que possa ser desenhada, a página diz qual e por quê, as peças padrão são desenhadas enquanto isso, e
+  *Ler de novo* relê a pasta depois que os arquivos forem corrigidos. A página web da transmissão mantém as peças
+  padrão.
 - **Sons dos lances** (desligados por padrão): *Um som para cada lance* toca uma batida curta a cada lance da partida
   acompanhada, em *Ao vivo* e na tela grande, e uma mais pesada para uma captura; não para cada partida do mosaico.
   *Volume*, e *Testar um lance* / *Testar uma captura* para ouvi-los. Os sons são gerados pelo programa (nenhum
@@ -2570,7 +2570,7 @@ bloqueados enquanto uma das suas partidas é jogada no Lichess, e ocultos durant
 fim dela.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing bcdeab8f -->
+<!-- en: exporting-and-printing 388c916e -->
 
 *Exportar…* sob o Tabuleiro de estudo, ao lado de *Copiar FEN* e *lichess.org…*, abre a tela Exportar no lugar da
 página; Esc volta a ela. Os formatos dela são chips no alto, com o escolhido da última vez já escolhido
@@ -2623,7 +2623,8 @@ para o Lichess](#posições-e-partidas-para-o-lichess)).
 
 O que uma exportação mostra nomeia os jogadores como a tabela de nomes faz, como a lista de partidas os mostra. As
 páginas HTML e os PDFs terminam com o aviso das peças desenhadas (*Cburnett*, licença BSD 3-clause; *Chessnut*, Apache
-2.0; *Celtic* e *Fantasy*, MIT); o PNG de um diagrama o leva no texto dele, o SVG num comentário.
+2.0; *Celtic* e *Fantasy*, MIT; *Merida*, GPL 2 ou posterior); o PNG de um diagrama o leva no texto dele, o SVG num
+comentário.
 
 *Imprimir…* também está onde há algo para ler no papel: um repertório na página Aberturas (cada linha sob a que ela
 deixa, um diagrama em cada ramificação, as suas notas, e a cobertura e as lacunas dele como anexo, quando medidas; um

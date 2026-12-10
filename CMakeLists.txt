@@ -826,7 +826,7 @@ if(FCG_BUILD_GUI)
 
     # Piece artwork, embedded as string literals: the piece sets of gui/assets/pieces (their authors and licenses in
     # gui/assets/ATTRIBUTION.md), the default one first.
-    set(FCG_PIECE_SETS cburnett chessnut celtic fantasy)
+    set(FCG_PIECE_SETS cburnett chessnut celtic fantasy merida)
     set(FCG_ASSET_CPP ${CMAKE_CURRENT_BINARY_DIR}/generated/piece_svgs.cpp)
     set(FCG_PIECE_SVGS)
     foreach(set ${FCG_PIECE_SETS})

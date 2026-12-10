@@ -264,7 +264,7 @@ graphique ; s'il n'y en a pas, lancez le programme avec `SDL_VIDEODRIVER=x11`. Q
 fonctionne, un message le dit avant que le programme se termine.
 
 ### Apparence
-<!-- en: appearance 909dfb19 -->
+<!-- en: appearance 0cb39a56 -->
 
 **Réglages** > *Apparence* choisit l'aspect de chaque échiquier du programme (la mosaïque en direct et la partie
 suivie, les échiquiers détachés, le grand écran, une partie rejouée dans *Parties*, l'onglet *Ouvertures*, les
@@ -277,13 +277,13 @@ ouvertures d'un livre), avec, à côté des choix, un petit échiquier qui les m
   *Gris*), ou *Personnalisé* : un clic sur *Cases claires*, *Cases sombres* ou *Dernier coup* ouvre un sélecteur de
   couleur, et changer une couleur fait de l'échiquier un échiquier personnalisé à partir des couleurs qu'il avait.
   *Dernier coup* est posé sur les deux cases du dernier coup, sa transparence laissant passer la couleur de la case.
-- **Pièces** : un jeu intégré au programme (*Cburnett*, celui par défaut ; *Chessnut* ; *Celtic* ; *Fantasy* ; leurs
-  auteurs et leurs licences dans l'infobulle et dans `ATTRIBUTION.md`), ou *Votre propre dossier…* : un dossier de
-  12 images SVG nommées `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` et `bK.svg` … `bP.svg` (roi,
-  dame, tour, fou, cavalier, pion, blancs puis noirs). Les images sont dessinées avec nanosvg, comme celles intégrées :
-  formes simples, remplissages, contours et dégradés ; ni texte, ni filtres, ni images incorporées. Quand un fichier
-  manque, dépasse 1 Mo ou n'est pas une image qui peut être dessinée, la page dit lequel et pourquoi, les pièces par
-  défaut sont dessinées en attendant, et *Relire* relit le dossier une fois les fichiers corrigés. La page web de la
+- **Pièces** : un jeu intégré au programme (*Cburnett*, celui par défaut ; *Chessnut* ; *Celtic* ; *Fantasy* ;
+  *Merida* ; leurs auteurs et leurs licences dans l'infobulle et dans `ATTRIBUTION.md`), ou *Votre propre dossier…* : un
+  dossier de 12 images SVG nommées `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` et `bK.svg` … `bP.svg`
+  (roi, dame, tour, fou, cavalier, pion, blancs puis noirs). Les images sont dessinées avec nanosvg, comme celles
+  intégrées : formes simples, remplissages, contours et dégradés ; ni texte, ni filtres, ni images incorporées. Quand un
+  fichier manque, dépasse 1 Mo ou n'est pas une image qui peut être dessinée, la page dit lequel et pourquoi, les pièces
+  par défaut sont dessinées en attendant, et *Relire* relit le dossier une fois les fichiers corrigés. La page web de la
   diffusion garde les pièces par défaut.
 - **Sons des coups** (désactivés par défaut) : *Un son pour chaque coup* joue un bref claquement à chaque coup de la
   partie suivie, dans *Direct* et sur le grand écran, et un plus lourd pour une prise ; pas pour chaque partie de la
@@ -2653,7 +2653,7 @@ qu'établissent le moteur, vos bases et les faits. Les deux sont verrouillés pe
 Lichess, et masqués pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Exporter et imprimer
-<!-- en: exporting-and-printing bcdeab8f -->
+<!-- en: exporting-and-printing 388c916e -->
 
 *Exporter…* sous l'Échiquier d'étude, à côté de *Copier le FEN* et de *lichess.org…*, ouvre la feuille Export à la
 place de la page ; Échap y revient. Ses formats sont des pastilles en haut, celui choisi la dernière fois déjà choisi
@@ -2710,9 +2710,9 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   [Nettoyer une partie](#nettoyer-une-partie)).
 
 Ce qu'un export montre nomme les joueurs comme le fait la table des noms, comme les montre la liste des parties. Les
-pages HTML et les PDF se terminent par la mention des pièces dessinées (*Cburnett*, licence BSD 3-clause ;
-*Chessnut*, Apache 2.0 ; *Celtic* et *Fantasy*, MIT) ; le PNG d'un diagramme la porte dans son texte, son SVG dans un
-commentaire.
+pages HTML et les PDF se terminent par la mention des pièces dessinées (*Cburnett*, licence BSD 3-clause ; *Chessnut*,
+Apache 2.0 ; *Celtic* et *Fantasy*, MIT ; *Merida*, GPL 2 ou ultérieure) ; le PNG d'un diagramme la porte dans son
+texte, son SVG dans un commentaire.
 
 *Imprimer…* est aussi là où il y a quelque chose à lire sur papier : un répertoire sur la page Ouvertures (chaque ligne
 sous celle qu'elle quitte, un diagramme à chaque embranchement, vos notes, et sa couverture et ses lacunes en annexe,

@@ -261,7 +261,7 @@ grafico; se non ce n'è uno, avvii il programma con `SDL_VIDEODRIVER=x11`. Quand
 un messaggio lo dice prima che il programma termini.
 
 ### Aspetto
-<!-- en: appearance 909dfb19 -->
+<!-- en: appearance 0cb39a56 -->
 
 **Impostazioni** > *Aspetto* sceglie l'aspetto di tutte le scacchiere del programma (il mosaico in diretta e la
 partita seguita, le scacchiere staccate, lo schermo grande, una partita rivista in *Partite*, la scheda *Aperture*,
@@ -274,9 +274,9 @@ le aperture di un libro), con una piccola scacchiera accanto alle scelte che le 
   *Grigio*), oppure *Personalizzato*: un clic su *Case chiare*, *Case scure* o *Ultima mossa* apre un selettore di
   colore, e cambiare un colore rende la scacchiera personalizzata a partire dai colori che aveva. *Ultima mossa* viene
   sovrapposta alle due case dell'ultima mossa, con una trasparenza che lascia vedere il colore della casa.
-- **Pezzi**: un set integrato nel programma (*Cburnett*, quello predefinito; *Chessnut*; *Celtic*; *Fantasy*; autori e
-  licenze nel tooltip e in `ATTRIBUTION.md`), oppure *La sua cartella…*: una cartella di 12 immagini SVG chiamate
-  `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` e `bK.svg` … `bP.svg` (re, donna, torre, alfiere,
+- **Pezzi**: un set integrato nel programma (*Cburnett*, quello predefinito; *Chessnut*; *Celtic*; *Fantasy*; *Merida*;
+  autori e licenze nel tooltip e in `ATTRIBUTION.md`), oppure *La sua cartella…*: una cartella di 12 immagini SVG
+  chiamate `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` e `bK.svg` … `bP.svg` (re, donna, torre, alfiere,
   cavallo e pedone bianchi e neri). Le immagini sono disegnate con nanosvg, come quelle integrate: forme semplici,
   riempimenti, tratti e sfumature; niente testo, filtri o immagini incorporate. Quando un file manca, supera 1 MB o non
   è un'immagine che si possa disegnare, la pagina dice quale e perché, nel frattempo vengono disegnati i pezzi
@@ -2634,7 +2634,7 @@ l'assistente risponde ciò che stabiliscono il motore, i suoi database e i fatti
 delle sue partite si gioca su Lichess, e nascoste durante una partita contro un motore fino alla sua fine.
 
 ### Esportare e stampare
-<!-- en: exporting-and-printing bcdeab8f -->
+<!-- en: exporting-and-printing 388c916e -->
 
 *Esporta…* sotto la Scacchiera per lo studio, accanto a *Copia FEN* e *lichess.org…*, apre il pannello Esporta al posto
 della pagina; Esc vi torna. I suoi formati sono dei chip in cima, con quello scelto l'ultima volta già scelto
@@ -2687,9 +2687,10 @@ partite verso Lichess](#posizioni-e-partite-verso-lichess)).
   le case, le valutazioni e i tempi dell'orologio o le domande di allenamento (si veda [Ripulire una
   partita](#ripulire-una-partita)).
 
-Ciò che un'esportazione mostra nomina i giocatori come fa la tabella dei nomi, come li mostra la lista delle partite.
-Le pagine HTML e i PDF finiscono con l'avviso dei pezzi disegnati (*Cburnett*, licenza BSD 3-clause; *Chessnut*,
-Apache 2.0; *Celtic* e *Fantasy*, MIT); il PNG di un diagramma lo porta nel suo testo, il suo SVG in un commento.
+Ciò che un'esportazione mostra nomina i giocatori come fa la tabella dei nomi, come li mostra la lista delle partite. Le
+pagine HTML e i PDF finiscono con l'avviso dei pezzi disegnati (*Cburnett*, licenza BSD 3-clause; *Chessnut*, Apache
+2.0; *Celtic* e *Fantasy*, MIT; *Merida*, GPL 2 o successiva); il PNG di un diagramma lo porta nel suo testo, il suo SVG
+in un commento.
 
 *Stampa…* c'è anche dove c'è qualcosa da leggere su carta: un repertorio nella pagina Aperture (ogni linea sotto quella
 da cui si separa, un diagramma a ogni diramazione, le sue note, e la copertura e le lacune del repertorio in appendice, quando

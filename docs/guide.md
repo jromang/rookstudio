@@ -243,13 +243,13 @@ a small board beside the choices showing them:
   *Custom*: a click on *Light squares*, *Dark squares* or *Last move* opens a colour picker, and changing a colour
   makes the board a custom one from the colours it had. *Last move* is laid over the two squares of the last move,
   its transparency letting the square's colour through.
-- **Pieces**: a set built into the program (*Cburnett*, the default; *Chessnut*; *Celtic*; *Fantasy*; their authors
-  and licenses in the tooltip and in `ATTRIBUTION.md`), or *Your own folder…*: a folder of 12 SVG pictures named
-  `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` and `bK.svg` … `bP.svg` (white and black king, queen,
-  rook, bishop, knight, pawn). The pictures are drawn with nanosvg, as the built-in ones: plain shapes, fills,
-  strokes and gradients; no text, filters or embedded images. When a file is missing, larger than 1 MB or not a
-  picture that can be drawn, the page says which and why, the default pieces are drawn meanwhile, and *Read again*
-  reads the folder once the files are fixed. The web page of the broadcast keeps the default pieces.
+- **Pieces**: a set built into the program (*Cburnett*, the default; *Chessnut*; *Celtic*; *Fantasy*; *Merida*; their
+  authors and licenses in the tooltip and in `ATTRIBUTION.md`), or *Your own folder…*: a folder of 12 SVG pictures named
+  `wK.svg`, `wQ.svg`, `wR.svg`, `wB.svg`, `wN.svg`, `wP.svg` and `bK.svg` … `bP.svg` (white and black king, queen, rook,
+  bishop, knight, pawn). The pictures are drawn with nanosvg, as the built-in ones: plain shapes, fills, strokes and
+  gradients; no text, filters or embedded images. When a file is missing, larger than 1 MB or not a picture that can be
+  drawn, the page says which and why, the default pieces are drawn meanwhile, and *Read again* reads the folder once the
+  files are fixed. The web page of the broadcast keeps the default pieces.
 - **Move sounds** (off by default): *A sound for each move* plays a short knock for each move of the game followed,
   in *Live* and on the big screen, and a heavier one for a capture; not for every game of the mosaic. *Volume*, and
   *Try a move* / *Try a capture* to hear them. The sounds are made by the program (no sound file); the sound device
@@ -2411,7 +2411,7 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
 
 What an export shows names the players as the table of names does, as the game list shows them. The HTML pages and the
 PDFs end with the notice of the pieces drawn (*Cburnett*, BSD 3-clause license; *Chessnut*, Apache 2.0; *Celtic* and
-*Fantasy*, MIT); a diagram's PNG carries it in its text, its SVG in a comment.
+*Fantasy*, MIT; *Merida*, GPL 2 or later); a diagram's PNG carries it in its text, its SVG in a comment.
 
 *Print…* is also where there is something to read on paper: a repertoire on the Openings page (each line under the one
 it leaves, a diagram at each branching, your notes, and its coverage and gaps as an annex, when measured; an empty

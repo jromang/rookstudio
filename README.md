@@ -96,9 +96,9 @@ the position found](docs/screenshots/search.png)
   annotated with the earlier games of its line, its departures as short variations and its novelty marked.
 - A video attached to the game and synced to its moves; a lesson recorded on the board, your voice with the moves and
   the arrows, played back in step; pictures in the comments. The game's HTML page replays them in a browser.
-- Four layouts, the notation and the analysis at once; eight overlays of what attacks and defends (Alt+O); a free board
-  and Chess960 starts by number; a game replayed by itself, or a list of games as a display; every key your own
-  (Settings › Keys), and every setting back to its default.
+- Four layouts, the notation and the analysis at once; the evaluation bar beside the board, or hidden; eight overlays of
+  what attacks and defends (Alt+O); a free board and Chess960 starts by number; a game replayed by itself, or a list of
+  games as a display; every key your own (Settings › Keys), and every setting back to its default.
 - The headers unfold in place (Alt+H); Ctrl+S saves the game where it came from, its database or its PGN file; Ctrl+Tab
   goes back to the recent games, Ctrl+← and Ctrl+→ to the previous and the next game of the list.
 - Six tabs beside the board (Alt+1 to Alt+6): the notation; the analysis, up to four engines side by side, each with
@@ -528,6 +528,8 @@ RookStudio comes in previews, each a step of the plan:
 - Preview 13: DGT boards and their clock on the Board, and what fastchess-gui 0.6.17 brought: the screen saver and the
   display's sleep working again, the machine kept awake while a tournament plays. RookStudio keeps it awake while the
   night's analyses run too, and keeps the display on during a video, a lesson or a live game.
+- Preview 14: the Board mended when a DGT board is plugged in but not yet opened, the Merida pieces among the sets built
+  in, and an evaluation bar you can hide.
 
 Next, the Chess space's other batches of features, a preview every few batches: training (courses from annotated games,
 hints in words, calculation), play (human-like opponents, variants, classical time controls), reports and players,

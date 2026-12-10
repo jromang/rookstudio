@@ -53,6 +53,7 @@
 #include "live_guess.hpp"
 #include "mistakes_page.hpp"
 #include "offline_evals.hpp"
+#include "played_positions.hpp"
 #include "puzzles_page.hpp"
 #include "repertoire_training_page.hpp"
 #include "review_bridge.hpp"
@@ -738,6 +739,29 @@ class App::ModulesContext final : public AppContext {
     }
     void showPlayPage() override { app_.page_ = Page::Play; }
 
+    // The positions played with a goal (#208): a card of the day's review played at the next frame (the end that asks
+    // for it is being drawn), the Play page's sheet with the Board's position, the last game with a goal.
+    bool playPositionCard(const PositionCard& card) override {
+        app_.training_->closeSessionForAnother();
+        App::PositionStart start;
+        start.fen           = card.fen;
+        start.white         = card.white;
+        start.goal          = card.goal;
+        start.moves         = GOAL_REVIEW_MOVES;
+        start.start_cp      = card.cp;
+        start.card          = card.fen;
+        app_.position_next_ = std::move(start);
+        app_.toStudyBoard();
+        return true;
+    }
+    void playBoardPosition() override { app_.playBoardPosition(); }
+    const GoalRecord* lastGoalGame() override {
+        const auto& games = app_.playedGames();
+        for (auto it = games.rbegin(); it != games.rend(); ++it)
+            if (it->goal.goal != PlayGoal::None) return &it->goal;
+        return nullptr;
+    }
+
     // The Openings page and its repertoires.
     RepertoireShelf& repertoires() override { return app_.repertoires(); }
     bool measuredOn(const std::filesystem::path& folder) const override {
@@ -831,6 +855,7 @@ void App::initChessModules() {
     mistakes_        = std::make_unique<MistakesPage>(*modules_context_);
     guessing_        = std::make_unique<GuessPage>(*modules_context_);
     courses_         = std::make_unique<CoursesPage>(*modules_context_);
+    played_            = std::make_unique<PlayedPositionsPage>(*modules_context_);
     endgames_        = std::make_unique<EndgamesPage>(*modules_context_);
     vision_          = std::make_unique<VisionPage>(*modules_context_);
     rep_training_    = std::make_unique<RepertoireTrainingPage>(*modules_context_);
@@ -839,7 +864,7 @@ void App::initChessModules() {
     training_ = std::make_unique<TrainingPage>(
         *modules_context_,
         std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), collections_.get(), mistakes_.get(),
-                                   guessing_.get(), courses_.get(), endgames_.get(), vision_.get()});
+                                   guessing_.get(), courses_.get(), endgames_.get(), vision_.get(), played_.get()});
 }
 
 void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
@@ -1677,6 +1702,45 @@ bool App::applyChessFocusWord(const std::string& w) {
                 }
         startEngineGame();
     });
+    words.on({"play-position=*"}, [&] {
+        // play-position=FEN: FEN on the Board, then the Play page's sheet with the Board's position and the goal
+        // proposed, as Ctrl+K "Play this position against the engine" opens it (#208); the library's first engine
+        // chosen when none is.
+        ReplayGame start;
+        start.start_fen = w.substr(14);
+        openOnBoard(start, 0, false, "–", false);
+        auto& s    = playSettings();
+        s.openings = Openings::Own;
+        if (!engineNamed(s.engine))
+            for (const auto& e : engines_)
+                if (!e.inactive) {
+                    s.engine = e.name;
+                    break;
+                }
+        playBoardPosition();
+    });
+    words.on({"play-goal=*"}, [&] {
+        // play-goal=win|hold|keep|none[,MOVES]: the sheet's goal and span, the proposal set aside (#208).
+        auto spec        = w.substr(10);
+        const auto comma = spec.find(',');
+        auto& s          = playSettings();
+        if (comma != std::string::npos) s.goal_moves = std::atoi(spec.c_str() + comma + 1);
+        spec                = spec.substr(0, comma);
+        s.goal              = spec == "win"    ? PlayGoal::Win
+                              : spec == "hold" ? PlayGoal::Hold
+                              : spec == "keep" ? PlayGoal::Keep
+                                               : PlayGoal::None;
+        goal_probe_.propose = false;
+    });
+    words.on({"play-script=*"}, [&] {
+        // play-script=UCI[,UCI…]: the user's moves in the game against an engine, each played once the search has
+        // looked a second at its position (#208).
+        if (!engine_game_) return;
+        std::stringstream in(w.substr(12));
+        for (std::string uci; std::getline(in, uci, ',');)
+            if (!uci.empty()) engine_game_->script.push_back(uci);
+    });
+    words.on({"play-give-up"}, [&] { giveUpGoal(); });   // the goal given up (#208)
     words.on({"play-hint"}, [&] { engineGameHint(); });  // the ladder of hints of the game against an engine (#209)
     words.on({"play-move=*"}, [&] {  // play-move=UCI: the user's move in the game against an engine, as if played
         if (!engine_game_ || !board_.match) return;

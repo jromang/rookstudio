@@ -148,6 +148,9 @@ inline constexpr const char* LiveGuess          = "guessing-a-live-games-next-mo
 // written in the notation. Their sections come with the guide commit too, then in allTopics().
 inline constexpr const char* Courses            = "courses";
 inline constexpr const char* CourseQuestions    = "a-question-of-yours-in-the-notation";
+// A position played out against the engine with a goal, each move graded (#208): its section comes with the guide
+// commit too, then in allTopics().
+inline constexpr const char* PlayingPosition    = "playing-a-position";
 inline constexpr const char* YourNames          = "your-names";
 inline constexpr const char* PlayPage           = "the-play-page";
 inline constexpr const char* PlayEngine         = "against-an-engine";

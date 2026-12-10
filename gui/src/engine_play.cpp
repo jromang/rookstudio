@@ -284,6 +284,7 @@ void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
     fs::create_directories(folder, ec);
     nlohmann::json line = game;
     if (game.warnings > 0) line["warnings"] = game.warnings;  // the lines without stay as they were
+    writeGoalRecord(line, game.goal);                         // a game with a goal only (#208)
     (void)appendJsonLine(folder / "games.jsonl", line);
 }
 
@@ -296,6 +297,7 @@ std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
         try {
             auto g     = j.get<PlayedGame>();
             g.warnings = j.value("warnings", 0);
+            g.goal     = readGoalRecord(j);
             out.push_back(std::move(g));
         } catch (const std::exception&) {
             ++wrong;
@@ -320,7 +322,12 @@ PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& eng
     for (const auto& g : games) {
         if (g.engine != engine || g.strength != strength) continue;
         const auto score = userScore(g);
-        if (!score) continue;
+        if (!score && g.goal.goal == PlayGoal::None) continue;
+        if (g.goal.goal != PlayGoal::None) {  // a position played with a goal (#208): apart, whatever its result
+            ++t.with_goal;
+            if (g.goal.state == GoalState::Reached) ++t.goals_reached;
+            continue;
+        }
         if (g.aids) {
             ++t.with_aids;
             continue;
@@ -382,29 +389,42 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
     for (const auto& [k, v] : g.headers) headers.push_back({k, v});
     auto clocks_before = nlohmann::json::array();
     for (const auto& c : g.clocks_before) clocks_before.push_back({c[0], c[1]});
-    const nlohmann::json j = {{"version", 1},
-                              {"settings", g.settings},
-                              {"engine", g.engine},
-                              {"elo", g.strength.elo},
-                              {"nodes", g.strength.nodes},
-                              {"openings", g.openings_tag},
-                              {"openings_text", g.openings_text},
-                              {"white", g.white},
-                              {"chess960", g.chess960},
-                              {"start_fen", g.start_fen},
-                              {"headers", std::move(headers)},
-                              {"moves", g.moves},
-                              {"times", g.times},
-                              {"clocks_before", std::move(clocks_before)},
-                              {"clock_ms", {g.clock_ms[0], g.clock_ms[1]}},
-                              {"clocks", {g.clocks[0], g.clocks[1]}},
-                              {"takebacks", g.takebacks},
-                              {"hints_used", g.hints_used},
-                              {"warnings", g.warnings},
-                              {"despite", g.despite},
-                              {"aids", g.aids},
-                              {"last_book", g.last_book},
-                              {"book_out", g.book_out}};
+    nlohmann::json j = {{"version", 1},
+                        {"settings", g.settings},
+                        {"engine", g.engine},
+                        {"elo", g.strength.elo},
+                        {"nodes", g.strength.nodes},
+                        {"openings", g.openings_tag},
+                        {"openings_text", g.openings_text},
+                        {"white", g.white},
+                        {"chess960", g.chess960},
+                        {"start_fen", g.start_fen},
+                        {"headers", std::move(headers)},
+                        {"moves", g.moves},
+                        {"times", g.times},
+                        {"clocks_before", std::move(clocks_before)},
+                        {"clock_ms", {g.clock_ms[0], g.clock_ms[1]}},
+                        {"clocks", {g.clocks[0], g.clocks[1]}},
+                        {"takebacks", g.takebacks},
+                        {"hints_used", g.hints_used},
+                        {"warnings", g.warnings},
+                        {"despite", g.despite},
+                        {"aids", g.aids},
+                        {"last_book", g.last_book},
+                        {"book_out", g.book_out}};
+    if (g.goal.on()) {
+        // A position played with a goal (#208): the goal followed so far, the moves graded.
+        nlohmann::json goal = {{"goal", g.goal.goal},
+                               {"moves", g.goal.moves},
+                               {"played", g.goal.played},
+                               {"below", g.goal.below},
+                               {"state", goalResultTag(g.goal.state)}};
+        if (g.goal.start_cp) goal["start_cp"] = *g.goal.start_cp;
+        if (g.goal.last_cp) goal["last_cp"] = *g.goal.last_cp;
+        j["goal"]   = std::move(goal);
+        j["graded"] = g.graded;
+        if (!g.card.empty()) j["card"] = g.card;
+    }
     return writeJson(folder / "current.json", j);
 }
 
@@ -441,6 +461,17 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.aids            = j.value("aids", false);
         g.last_book       = j.value("last_book", -1);
         g.book_out        = j.value("book_out", false);
+        if (const auto it = j.find("goal"); it != j.end() && it->is_object()) {
+            g.goal.goal   = it->value("goal", PlayGoal::None);
+            g.goal.moves  = it->value("moves", GOAL_MOVES);
+            g.goal.played = it->value("played", 0);
+            g.goal.below  = it->value("below", 0);
+            g.goal.state  = goalStateOfTag(it->value("state", std::string()));
+            if (it->contains("start_cp")) g.goal.start_cp = it->at("start_cp").get<int>();
+            if (it->contains("last_cp")) g.goal.last_cp = it->at("last_cp").get<int>();
+            g.graded = j.value("graded", std::vector<GradedMove>{});
+            g.card   = j.value("card", std::string());
+        }
         g.times.resize(g.moves.size(), -1);
         if (g.clocks_before.size() != g.moves.size()) g.clocks_before.assign(g.moves.size(), g.clock_ms);
         if (g.engine.empty() || g.start_fen.empty()) return std::nullopt;

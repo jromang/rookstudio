@@ -58,12 +58,14 @@ class DatabaseShelf;
 struct EngineEntry;
 struct Fix;
 struct GameTree;
+struct GoalRecord;
 class JobGroup;
 struct LichessAccess;
 struct LichessSettings;
 struct MistakeExercise;
 class PieceAtlas;
 struct PlaySettings;
+struct PositionCard;
 class RepertoireShelf;
 struct ReplayGame;
 class ReviewRunner;
@@ -832,6 +834,19 @@ class Lessons {
     [[nodiscard]] virtual std::string lessonState(const std::string&) { return {}; }
 };
 
+// The positions played against the engine with a goal (#208, played_positions.hpp): a card of the day's review played
+// again, a game against the engine from its position with its goal over GOAL_REVIEW_MOVES moves (false when it cannot
+// start, the Play page or the Board saying why); the Play page's sheet with the Board's position, its goal proposed
+// from the analysis engine's evaluation; the last game played with a goal (null before one).
+class PositionGames {
+   public:
+    virtual ~PositionGames() = default;
+
+    virtual bool playPositionCard(const PositionCard& card) = 0;
+    virtual void playBoardPosition()                        = 0;
+    [[nodiscard]] virtual const GoalRecord* lastGoalGame()  = 0;
+};
+
 }  // namespace context
 
 // What Lichess TV asks of the program (lichess_tv_page.hpp).
@@ -953,6 +968,13 @@ class RepertoireTrainingContext : public virtual context::Program,
                                   public virtual context::Correspondence,
                                   public virtual context::Openings {};
 
+// What the positions played with a goal ask of the program (played_positions.hpp, #208).
+class PlayedPositionsContext : public virtual context::Program,
+                               public virtual context::Clock,
+                               public virtual context::Training,
+                               public virtual context::FairPlay,
+                               public virtual context::PositionGames {};
+
 // What the Training page asks of the program (training_page.hpp): the kinds of training are given to it apart.
 class TrainingPageContext : public virtual context::Program,
                             public virtual context::FairPlay,
@@ -985,6 +1007,7 @@ class AppContext : public TvContext,
                    public EndgamesContext,
                    public VisionContext,
                    public RepertoireTrainingContext,
+                   public PlayedPositionsContext,
                    public TrainingPageContext,
                    public AnalysisProjectsContext {};
 

@@ -450,6 +450,9 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             keys::name("guess_next"), [this] { toggleLiveGuess(); });
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
+    // A position played out with a goal (#208): the Board's position on the Play page's sheet, the goal proposed.
+    if (playLock().empty() && !engineGameRunning())
+        add(TR("Play this position against the engine"), TR("Board"), [this] { playBoardPosition(); });
     // The Play page's warning before a losing move (#209), for the next game; never while a live game is on Lichess.
     if (!liveGameOn())
         add(playSettings().warn ? TR("Stop warning me before a losing move") : TR("Warn me before a losing move"),
@@ -473,9 +476,13 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         }
         if (!engine_game_->aids)
             add(TR("Show the aids, the game marked “with aids”"), TR("Play"), [this] { showEngineGameAids(); });
+        if (engine_game_->kept.goal.on() && !engine_game_->kept.goal.decided())
+            add(TR("Give up the goal"), TR("Esc"), [this] { giveUpGoal(); });
     }
     if (engine_game_ && engine_game_->waiting)
         add(TR("Resume the game against the engine"), TR("Play"), [this] { resumeEngineGame(); });
+    if (engine_game_ && engine_game_->over && engine_game_->kept.goal.on())
+        add(TR("Play the position again"), TR("Enter"), [this] { playPositionAgain(); });
     if (engine_game_ && engine_game_->over)
         add(TR("Rematch, colours reversed"), TR("Play"), [this] {
             const bool white = engine_game_->kept.white;

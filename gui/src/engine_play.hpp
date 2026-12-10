@@ -27,6 +27,7 @@
 
 #include "board_game.hpp"
 #include "model.hpp"
+#include "position_goal.hpp"
 
 namespace fcg {
 
@@ -71,10 +72,14 @@ struct PlaySettings {
     bool warn = false;
     std::string games_folder;  // the database the games go into ("My games against engines"), made at the first
     int part = 0;              // the page's part shown last: 0 against an engine, 1 on Lichess (#84)
+    // A position played out with a goal (#208): none for a game as before; with one, each of the user's moves graded
+    // against the engine's best, the goal followed over `goal_moves` of them (0: to the end; Win always to the end).
+    PlayGoal goal  = PlayGoal::None;
+    int goal_moves = GOAL_MOVES;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
-                                                handicap, takebacks, hints, warn, games_folder, part)
+                                                handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves)
 
 inline constexpr int HINTS              = 3;  // positions a game where the ladder of hints opens, when allowed
 inline constexpr uint64_t OPENING_LEAST = 5;  // a database's move played fewer times is left to the engine
@@ -172,8 +177,10 @@ struct PlayedGame {
     std::string key;        // reviewKey(): the exercises of its mistakes found by it
     std::string final_fen;  // where it ended
     std::string database;   // where it was saved; empty when it was not
+    GoalRecord goal;        // a position played with a goal (#208): its goal, result, accuracy and grades
 };
-// Its line as before #209, `warnings` added only when there were some (appendPlayedGame()).
+// Its line as before #209, `warnings` added only when there were some, the goal's fields only for a game with a goal
+// (#208) (appendPlayedGame()).
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlayedGame, at, engine, strength, openings, white, result, termination,
                                                 plies, takebacks, hints, aids, handicap, key, final_fen, database)
 
@@ -184,11 +191,13 @@ void appendPlayedGame(const std::filesystem::path& folder, const PlayedGame& gam
 [[nodiscard]] std::optional<int> userScore(const PlayedGame& game);
 
 // The user's games against an engine at a level: those with a result, without aids nor warnings counted, those with
-// aids apart, those with warnings apart too (#209); the last one lost.
+// aids apart, those with warnings apart too (#209), the positions played with a goal apart too (#208, whatever their
+// result: they start from a position chosen, and may stop with the goal); the last one lost.
 struct PlayTally {
     int games = 0, won = 0, drawn = 0, lost = 0;
     int with_aids = 0;
     int with_warnings = 0;
+    int with_goal = 0, goals_reached = 0;
     std::optional<PlayedGame> last_lost;
 };
 [[nodiscard]] PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& engine,
@@ -222,6 +231,11 @@ struct KeptGame {
     bool aids      = false;
     int last_book  = -1;  // the ply of the engine's last move from its openings
     bool book_out  = false;
+    // A position played with a goal (#208): the goal followed (its kind and span in `settings`), the user's moves
+    // graded so far, the card of the day's review it plays again (its position's key; empty for none).
+    GoalTrack goal;
+    std::vector<GradedMove> graded;
+    std::string card;
 };
 bool writeKeptGame(const std::filesystem::path& folder, const KeptGame& game);
 [[nodiscard]] std::optional<KeptGame> readKeptGame(const std::filesystem::path& folder);

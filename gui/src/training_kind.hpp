@@ -56,6 +56,9 @@ class TrainingKind : public BoardSession {
         const char* topic = nullptr;
     };
     [[nodiscard]] virtual Part part() const { return {}; }
+    // A kind without a part of its own that has cards on the Today part (the positions played with a goal, #208): the
+    // part its cards come after; a click on one does what the card says, no part being shown.
+    [[nodiscard]] virtual std::optional<TrainingPart> cardsAfter() const { return std::nullopt; }
     // The part drawn; its cards on the Today part; what it offers to start under them (the puzzles' choice; `enter`:
     // Enter starts it, taken when it did); its entries of the command palette among the Training page's, the part's
     // in the view `training_view` (the repertoires' training adds its own among the Openings page's).

@@ -167,6 +167,7 @@ class AssistantService;
 struct NotationItem;
 class BoardSession;
 class CoursesPage;
+class PlayedPositionsPage;
 class EndgamesPage;
 class EngineOracle;
 class EngineWorkers;
@@ -1702,6 +1703,9 @@ class App {
     // lessons, the Training page's part "Courses"; the Endgames part, the Board's palette and a database's games reach
     // them directly.
     std::unique_ptr<CoursesPage> courses_;
+    // The positions played with a goal that come back in the day's review (#208, played_positions.hpp), and the Today
+    // part's card "Play a position"; the game against an engine makes and grades their cards.
+    std::unique_ptr<PlayedPositionsPage> played_;
 
     // The training sessions on the Board page (board_session.hpp, #107): one at a time holds the Board, whatever its
     // kind, and App's hooks in fastchess-gui's Board page (view_board.cpp) and the guide's section of the page ask it.
@@ -1801,6 +1805,21 @@ class App {
         int warnings = 0;
         std::vector<int> despite;
         std::optional<int> before_cp;  // the score of the user's last move, as weighed: the opponent's mistake shows
+        AnalysisLine check_best_line;  // the best line when the move is searched alone
+        // A position played with a goal (#208): the goal followed and the moves graded are the kept game's
+        // (kept.goal, kept.graded); the grade of the move weighed, given once it is played; what each move changed,
+        // by ply (the user's and the engine's); the game stopped once the goal was decided; the user's moves a
+        // --focus word plays, each once the search has looked a second.
+        std::optional<GradedMove> grade_pending;
+        std::map<int, std::vector<MoveChange>> changes;
+        bool goal_stop = false;
+        int accounted  = -1;  // the ply of the user's last move the goal counted
+        int takebacks  = 0;   // the match's takebacks seen
+        std::deque<std::string> script;
+        // Its end: the accuracy, the summary of what changed, the cards it made for the day's review.
+        std::optional<double> accuracy;
+        std::string summary;
+        int cards_made   = 0;
         bool aids        = false;  // shown during the game: the game is marked "with aids"
         double resign_at = -100;   // "Resign…" clicked: confirmed by Enter, or a second click, a few seconds long
         uint64_t kept_at = 0;      // the match state's version last written to play/current.json
@@ -1831,7 +1850,44 @@ class App {
     // engine's own, or when the source is not there (`note` says so).
     OpeningBook::Source openingSource(const PlaySettings& s, chess::Color engine_side, std::string& text,
                                       std::string& tag, std::string& note, uint64_t& least, bool build = true);
-    bool startEngineGame(std::optional<chess::Color> colour = std::nullopt);  // a rematch's colour, else the choice's
+    // Where a game starts other than the choice says (#208): a position played again with its goal ("Play again from
+    // here", a card of the day's review).
+    struct PositionStart {
+        std::string fen;
+        bool white    = true;
+        PlayGoal goal = PlayGoal::None;
+        int moves     = GOAL_MOVES;
+        std::optional<int> start_cp;
+        std::string card;  // the card of the day's review it plays again
+    };
+    // A rematch's colour, else the choice's; from `start` when given.
+    bool startEngineGame(std::optional<chess::Color> colour = std::nullopt, const PositionStart* start = nullptr);
+    // A position played with a goal (#208): the Play page's sheet with the Board's position, the user the side to move,
+    // the goal proposed once the analysis engine has evaluated it (Ctrl+K, the Training page's card); the starting
+    // evaluation searched for the sheet (a second, one thread, while it shows), the side to move's point of view, none
+    // until known; the goal given up (Esc); the position of a game ended played again; the tables' verdict of a
+    // position for its side to move, when the tables at hand know it.
+    void playBoardPosition();
+    [[nodiscard]] std::optional<int> goalStartCp(const std::string& fen);
+    void giveUpGoal();
+    void playPositionAgain();
+    [[nodiscard]] std::optional<int> goalTablesSay(const chess::Board& board);
+    void drawPlayGoal(PlaySettings& s, bool& changed);
+    // The user's move played at `ply`: its grade when the search gave one, the goal counted.
+    void engineGameGraded(int ply, chess::Move move, std::optional<GradedMove> graded);
+    void engineGameChanges(const ReplayGame& game);  // what each of its moves changed, once
+    void pollEngineGameGoal();                       // the engine's replies, takebacks, the stop
+    void drawGradedMoves();
+    void drawGoalEnd(bool& close, bool& again);  // `again`: Play again from here
+    struct GoalProbe {
+        std::unique_ptr<Analyser> search;
+        std::string fen;
+        std::optional<int> cp;  // the side to move's
+        bool propose = false;   // the goal set from it once known
+    };
+    GoalProbe goal_probe_;
+    // A card of the day's review to play next (#208): started at the next frame, the end that asked for it drawn out.
+    std::optional<PositionStart> position_next_;
     // The game's setup: its players, clocks, start, the engine's nodes and openings, its tags; what the game says of
     // the openings and their tag, when asked.
     BoardMatchSetup engineGameSetup(const KeptGame& kept, const EngineEntry& engine, const std::string& me,

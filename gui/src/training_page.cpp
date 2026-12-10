@@ -101,7 +101,7 @@ class Cards final : public TodayCards {
         ImGui::SetCursorScreenPos(start);
         if (ImGui::InvisibleButton(fmt::format("{}_go", id).c_str(),
                                    ImVec2(std::max(1.0f, width_ - px(32)), std::max(1.0f, end.y - start.y)))) {
-            shown_ = kind_;
+            if (kind_) shown_ = kind_;  // a kind without a part of its own: what its card does, the page as it is
             if (then) then();
         }
         if (ImGui::IsItemHovered()) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
@@ -417,6 +417,12 @@ void TrainingPage::drawToday() {
         for (auto* k : parts()) {
             cards.of(k);
             k->drawTodayCards(cards);
+            // The cards of the kinds without a part that come after this one's (#208: "Play a position").
+            for (auto* other : kinds_) {
+                if (other->part().place != TrainingPart::Today || other->cardsAfter() != k->part().place) continue;
+                cards.of(nullptr);
+                other->drawTodayCards(cards);
+            }
         }
     }
     ImGui::Dummy(ImVec2(0, px(4)));

@@ -31,6 +31,7 @@
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "mistakes_page.hpp"
+#include "played_positions.hpp"
 #include "training_page.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
@@ -351,7 +352,7 @@ void App::takeBoardFor(const BoardMatchSetup& setup, bool remember) {
     b.message.clear();
 }
 
-bool App::startEngineGame(std::optional<chess::Color> colour) {
+bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStart* start) {
     play_error_.clear();
     if (const auto lock = playLock(); !lock.empty()) {
         play_error_ = lock;
@@ -364,22 +365,48 @@ bool App::startEngineGame(std::optional<chess::Color> colour) {
         return false;
     }
     std::mt19937 rng(std::random_device{}());
-    const bool white       = colour ? *colour == chess::Color::WHITE : s.colour == 2 ? rng() % 2 == 0 : s.colour == 0;
+    bool white = colour ? *colour == chess::Color::WHITE : s.colour == 2 ? rng() % 2 == 0 : s.colour == 0;
+    if (start) white = start->white;
     const auto engine_side = white ? chess::Color::BLACK : chess::Color::WHITE;
     std::string why;
-    const auto fen = playStartFen(s, engine_side, &why);
+    auto fen = start ? start->fen : playStartFen(s, engine_side, &why);
+    if (start && !(why = positionProblem(fen, false)).empty()) fen.clear();
     if (fen.empty()) {
         play_error_ = why;
         return false;
     }
     EngineEntry engine = *found;
     KeptGame kept;
-    kept.settings        = s;
-    kept.engine          = engine.name;
-    kept.strength        = strengthFor(s, engine);
-    kept.white           = white;
-    kept.chess960        = s.from_board && board_.chess960;
-    kept.start_fen       = fen;
+    kept.settings = s;
+    if (start) {
+        // A position played again (#208): from there, its goal, nothing given.
+        kept.settings.from_board = false;
+        kept.settings.handicap   = Handicap::None;
+        kept.settings.goal       = start->goal;
+        kept.settings.goal_moves = start->moves;
+    }
+    kept.engine    = engine.name;
+    kept.strength  = strengthFor(s, engine);
+    kept.white     = white;
+    kept.chess960  = !start && s.from_board && board_.chess960;
+    kept.start_fen = fen;
+    // The goal (#208): its moves graded by the analysis engine, never in Chess960.
+    if (kept.settings.goal != PlayGoal::None && !kept.chess960 && analysisEngine()) {
+        auto& goal          = kept.goal;
+        goal.goal           = kept.settings.goal;
+        goal.moves          = start ? start->moves : goalHasSpan(goal.goal) ? kept.settings.goal_moves : 0;
+        kept.settings.hints = true;  // the ladder of hints, HINTS a game (point 11 of the mockup's decisions)
+        if (start) {
+            goal.start_cp = start->start_cp;
+            kept.card     = start->card;
+        } else if (const auto cp = goalStartCp(fen)) {
+            const bool to_move = (chess::Board(fen).sideToMove() == chess::Color::WHITE) == white;
+            goal.start_cp      = to_move ? *cp : -*cp;
+        }
+    } else {
+        kept.settings.goal = PlayGoal::None;
+    }
+    goal_probe_.search.reset();  // the sheet's search: the game's engine and the grading's take over
     const GameClock mine = s.clock, theirs = s.same_clock ? s.clock : s.engine_clock;
     kept.clocks = white ? std::array<GameClock, 2>{mine, theirs} : std::array<GameClock, 2>{theirs, mine};
     applyStrength(engine, kept.strength);
@@ -459,6 +486,16 @@ void App::resumeEngineGame() {
 }
 
 void App::pollEngineGame() {
+    // A card of the day's review played (#208): the game that ended gives way to it.
+    if (position_next_) {
+        const auto start = std::move(*position_next_);
+        position_next_.reset();
+        if (engine_game_ && engine_game_->over) closeEngineGame();
+        if (!startEngineGame(std::nullopt, &start)) {
+            boardToast(play_error_);
+            training_->stopReview();
+        }
+    }
     if (!engine_game_) return;
     auto& g = *engine_game_;
     auto& b = board_;
@@ -483,6 +520,8 @@ void App::pollEngineGame() {
         g.pending.reset();
         g.check = false;
     }
+    pollEngineGameGoal();  // a position played with a goal (#208): the moves graded, the goal, the stop
+    if (g.over || !b.match) return;
     engineGameSearch();
     if (g.pending) engineGameJudgeMove();
     // The ladder opened: made once the search has looked a second, its first step shown.
@@ -591,6 +630,23 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     g.pending.reset();
     g.held.reset();
     removeKeptGame(playFolder());
+    // A position played with a goal (#208): decided by the game's end when the moves did not decide it, its game
+    // stopped for it ending with it.
+    auto& goal = g.kept.goal;
+    if (goal.on()) {
+        engineGameChanges(game);
+        PlayedGame r;
+        r.white             = g.kept.white;
+        r.result            = game.result;
+        const bool resigned = game.final_comment == trf("{} resigns", g.kept.engine);
+        if (!goal.decided()) goalAtEnd(goal, userScore(r), resigned);
+        if (g.goal_stop) {
+            game.final_comment = goalVerdictText(goal);
+            setTag(game, "Termination", game.final_comment);
+        }
+        setTag(game, "Goal", goalTag(goal.goal, goal.moves));
+        setTag(game, "GoalResult", goalResultTag(goal.state));
+    }
     g.result       = game.result;
     g.reason       = game.final_comment;
     const auto you = g.kept.white ? chess::Color::WHITE : chess::Color::BLACK;
@@ -624,6 +680,35 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     r.handicap      = game.header("Handicap");
     r.key           = reviewKey(game);
     r.final_fen     = boardAt(game, g.kept.chess960, plies).getFen();
+    if (goal.on()) {
+        // Its accuracy, counts and summary; its mistakes made cards of the day's review, the card it played again
+        // graded.
+        const auto counts = gradeCounts(g.kept.graded);
+        g.accuracy        = gradedAccuracy(game, g.kept.chess960, g.kept.graded);
+        r.goal.goal       = goal.goal;
+        r.goal.moves      = goal.moves;
+        r.goal.state      = goal.state;
+        r.goal.accuracy   = g.accuracy;
+        r.goal.grades     = counts.by_grade;
+        r.goal.review     = !g.kept.card.empty();
+        std::vector<SummaryItem> items;
+        for (const auto& [ply, changes] : g.changes) {
+            if (changes.empty() || ply >= plies) continue;
+            SummaryItem item;
+            item.move =
+                numberedSan(boardAt(game, g.kept.chess960, ply), game.moves[static_cast<std::size_t>(ply)].move);
+            item.change = changes.front();
+            for (const auto& m : g.kept.graded)
+                if (m.ply == ply && (m.grade == MoveGrade::Mistake || m.grade == MoveGrade::Blunder))
+                    item.cost = m.lossPawns();
+            items.push_back(std::move(item));
+        }
+        g.summary = fcg::summaryText(summaryItems(std::move(items)));
+        if (played_) {
+            g.cards_made = played_->gameEnded(g.kept.graded, g.kept.white, goal.goal);
+            if (!g.kept.card.empty()) played_->cardPlayed(g.kept.card, goal.state, counts, g.hints_used);
+        }
+    }
     if (moved) saveEngineGame(game);
     g.final_game = game;
     // The board shows the game as it ended, with what the engine thought of its moves; Ctrl+S puts it back in its
@@ -753,6 +838,9 @@ void App::loadKeptEngineGame() {
     g.aids          = kept->aids;
     g.openings_text = kept->openings_text;
     g.me            = kept->white ? game->header("White") : game->header("Black");
+    // A position played with a goal (#208): its moves counted already, its takebacks seen.
+    g.accounted = static_cast<int>(kept->moves.size()) - 1;
+    g.takebacks = kept->takebacks;
     toStudyBoard();
 }
 
@@ -812,6 +900,7 @@ void App::engineGameTakeBack() {
     g.ladder        = {};
     g.ladder_wanted = false;
     g.hint_ply      = -1;
+    g.grade_pending.reset();  // the grades of the moves taken back go once the game shows them gone (#208)
     g.pending.reset();
     g.held.reset();
     g.check = false;
@@ -872,8 +961,10 @@ void App::engineGameSearch() {
     auto& b         = board_;
     const auto& st  = b.match_state;
     const int ply   = static_cast<int>(st.current.moves.size());
-    const bool all  = g.kept.settings.warn && !liveGameOn();
-    const bool mine = st.running && b.humanTurn();
+    // Every move weighed: for the warning (#209), and for the grades of a position played with a goal (#208).
+    const bool graded = g.kept.goal.on() && !g.kept.goal.decided();
+    const bool all    = (g.kept.settings.warn || graded) && !liveGameOn();
+    const bool mine   = st.running && b.humanTurn();
     if (!mine || (!all && !g.ladder_wanted)) {
         // The engine's turn: the search stops, not to compete with it.
         if (g.search_ply >= 0 && g.hint && !g.pending) {
@@ -903,8 +994,9 @@ void App::engineGameSearch() {
 
 bool App::engineGameWeighs(chess::Move move) {
     if (!engine_game_ || engine_game_->over || engine_game_->waiting || !board_.match) return false;
-    auto& g = *engine_game_;
-    if (!g.kept.settings.warn || liveGameOn()) return false;
+    auto& g           = *engine_game_;
+    const bool graded = g.kept.goal.on() && !g.kept.goal.decided();  // a position played with a goal (#208)
+    if ((!g.kept.settings.warn && !graded) || liveGameOn()) return false;
     if (g.held || g.pending) return true;  // the band answers first; one move weighed at a time
     const int ply = static_cast<int>(board_.match_state.current.moves.size());
     if (!g.hint || g.search_ply != ply || !g.search_all) return false;  // nothing weighs it: it goes to the game
@@ -930,8 +1022,15 @@ void App::engineGameJudgeMove() {
     const bool here   = g.hint->position() == analysisPosition(b.match_state.current, b.chess960, g.pending_ply);
     const auto& lines = here && (g.check || g.hint->whole()) ? g.hint->lines() : none;
     const bool done   = here && g.hint->finished();
-    const auto decide = [&](int best_cp, int played_cp, const std::vector<std::string>& pv) {
-        if (!warnsBeforeMove(best_cp, played_cp)) return engineGamePlayMove(move, played_cp);
+    const auto decide = [&](const AnalysisLine& best_line, const AnalysisLine& played_line) {
+        const int best_cp = warningCp(*best_line.score), played_cp = warningCp(*played_line.score);
+        const auto& pv = played_line.pv;
+        // A position played with a goal (#208): the move graded now, the grade given once it is played.
+        if (g.kept.goal.on()) {
+            g.grade_pending = gradeMove(board, move, best_line, played_line);
+            if (g.grade_pending) g.grade_pending->ply = g.pending_ply;
+        }
+        if (!g.kept.settings.warn || !warnsBeforeMove(best_cp, played_cp)) return engineGamePlayMove(move, played_cp);
         const std::vector<std::string> refutation(pv.size() > 1 ? pv.begin() + 1 : pv.end(), pv.end());
         g.held = EngineGame::Held{move, g.pending_ply, warningText(board, move, refutation, best_cp, played_cp)};
         ++g.warnings;
@@ -946,7 +1045,7 @@ void App::engineGameJudgeMove() {
         // The move searched alone, against the best found before.
         if (done && g.hint->limit().searchmoves == std::vector<std::string>{uci} && !lines.empty() &&
             lines.front().score && !lines.front().pv.empty() && lines.front().pv.front() == uci)
-            return decide(g.check_best, warningCp(*lines.front().score), lines.front().pv);
+            return decide(g.check_best_line, lines.front());
         if (waited < CHECK_BOUND) return;
         return engineGamePlayMove(move, std::nullopt);  // not judged in time: played
     }
@@ -956,13 +1055,14 @@ void App::engineGameJudgeMove() {
     for (const auto& l : lines)
         if (!l.pv.empty() && l.pv.front() == uci && l.score) mine = &l;
     if (best && mine && (std::min(best->depth, mine->depth) >= WEIGH_DEPTH || done || waited >= WEIGH_WAIT))
-        return decide(warningCp(*best->score), warningCp(*mine->score), mine->pv);
+        return decide(*best, *mine);
     if (waited < WEIGH_WAIT && !done) return;  // a move played early: its depth awaited
     if (!best) return engineGamePlayMove(move, std::nullopt);
     // The lines lack the move (an engine giving fewer than every move): the move searched alone.
-    g.check         = true;
-    g.check_best    = warningCp(*best->score);
-    g.check_best_pv = best->pv;
+    g.check           = true;
+    g.check_best      = warningCp(*best->score);
+    g.check_best_pv   = best->pv;
+    g.check_best_line = *best;
     g.pending_at    = ImGui::GetTime() - WEIGH_WAIT;
     SearchLimit limit;
     limit.movetime_ms = CHECK_MS;
@@ -979,13 +1079,22 @@ void App::engineGamePlayMove(chess::Move move, std::optional<int> score) {
     g.before_cp = score;
     if (g.hint) g.hint->halt();
     g.search_ply = -1;
-    if (b.match && b.humanTurn()) b.match->play(chess::uci::moveToUci(move, b.chess960));
+    if (b.match && b.humanTurn()) {
+        const int ply = static_cast<int>(b.match_state.current.moves.size());
+        b.match->play(chess::uci::moveToUci(move, b.chess960));
+        // A position played with a goal (#208): the move's grade, when the search gave one for it.
+        std::optional<GradedMove> graded;
+        if (g.grade_pending && g.grade_pending->move == chess::uci::moveToUci(move, false)) graded = g.grade_pending;
+        g.grade_pending.reset();
+        if (g.kept.goal.on()) engineGameGraded(ply, move, std::move(graded));
+    }
     b.selected.reset();
 }
 
 void App::engineGameThinkAgain() {
     if (!engine_game_ || !engine_game_->held) return;
     engine_game_->held.reset();  // the move was never played: the piece is back, the warning counted
+    engine_game_->grade_pending.reset();
     board_.selected.reset();
     boardToast(trf("Your move again; the warning is counted ({} in this game)", engine_game_->warnings));
 }
@@ -1046,6 +1155,15 @@ bool App::engineGameKeys() {
     if (io.WantTextInput) return false;
     const bool enter = !io.KeyCtrl && !io.KeyAlt && !io.KeyShift && keyboard::enterPressed();
     if (g.over) {
+        // A position played with a goal (#208): Enter plays it again from its start (the day's review: goes on).
+        if (g.kept.goal.on()) {
+            if (enter && reviewKey(board_.tree.main) == g.record.key &&
+                !(training_->reviewRunning() && !g.kept.card.empty())) {
+                playPositionAgain();
+                return true;
+            }
+            return false;
+        }
         // Enter reviews it, once; then the Board's keys as for any game.
         if (enter && !g.reviewed && !board_.reviewing() && reviewKey(board_.tree.main) == g.record.key) {
             g.reviewed = true;
@@ -1069,6 +1187,10 @@ bool App::engineGameKeys() {
     }
     if (ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) engineGameTakeBack();
     if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | ImGuiKey_H)) engineGameHint();
+    // Escape gives the goal up (#208), unless it lets go of a piece picked up or a move being typed first.
+    if (g.kept.goal.on() && !board_.selected && !board_.move_typed && keyboard::plain() &&
+        ImGui::IsKeyPressed(ImGuiKey_Escape, false))
+        giveUpGoal();
     if (enter && ImGui::GetTime() - g.resign_at <= RESIGN_SECONDS) engineGameResign();
     boardMoveKeys();
     return true;
@@ -1145,6 +1267,8 @@ void App::drawEngineGameCard() {
         if (primaryButton(TR("Back to the game##engine_game"))) backToEngineGame();
         return;
     }
+    // A position played with a goal (#208): the goal, the moves graded so far and what they changed.
+    if (g.kept.goal.on()) drawGradedMoves();
     // Whose move, the draw offered.
     if (b.humanTurn())
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", TR("Your move"));
@@ -1206,9 +1330,21 @@ void App::drawEngineGameCard() {
                    "each. A position where it opens counts as one hint, written in the game."));
         }
     }
-    ui::sameLineOrWrap(TR("Stop##engine_game"));
-    if (ImGui::Button(TR("Stop##engine_game"))) b.match->stop();
-    tip(TR("The game ends without a result, saved as it is. Closing RookStudio instead keeps it for the next launch."));
+    if (g.kept.goal.on()) {
+        // A position played with a goal (#208): giving it up ends the game, graded as far as it went.
+        const char* give_up = TR("Give up the goal · Esc");
+        ui::sameLineOrWrap(give_up);
+        if (ImGui::Button(give_up)) giveUpGoal();
+        tip(
+            TR("The goal not reached, the game ends here, saved as it is: its moves stay graded, its mistakes come "
+               "back in the day's review."));
+    } else {
+        ui::sameLineOrWrap(TR("Stop##engine_game"));
+        if (ImGui::Button(TR("Stop##engine_game"))) b.match->stop();
+        tip(
+            TR("The game ends without a result, saved as it is. Closing RookStudio instead keeps it for the next "
+               "launch."));
+    }
     if (open && g.ladder_wanted) {
         ImGui::TextDisabled("%s", TR("A hint: the analysis engine looks…"));
     } else if (open) {
@@ -1242,7 +1378,8 @@ void App::drawEngineGameCard() {
 }
 
 void App::drawEngineGameEnd() {
-    const ui::TopicRegion topic(guide::topics::AfterGame);
+    const ui::TopicRegion topic(engine_game_->kept.goal.on() ? guide::topics::PlayingPosition
+                                                             : guide::topics::AfterGame);
     auto& g          = *engine_game_;
     auto& b          = board_;
     auto& s          = playSettings();
@@ -1253,7 +1390,8 @@ void App::drawEngineGameEnd() {
         // Another game on the board: the end in a line, until it is shown again or closed.
         beginTinted("##engine_game_end", ui::ACCENT);
         ImGui::PushTextWrapPos();
-        wrapped(trf("Your game against {}: {}.", g.kept.engine, engineGameTitle()));
+        wrapped(trf("Your game against {}: {}.", g.kept.engine,
+                    g.kept.goal.on() ? goalVerdictText(g.kept.goal) : engineGameTitle()));
         ImGui::PopTextWrapPos();
         if (ImGui::SmallButton(TR("Show it on the board"))) showEngineGameOnBoard();
         ImGui::SameLine();
@@ -1262,64 +1400,72 @@ void App::drawEngineGameEnd() {
         if (close) closeEngineGame();
         return;
     }
-    beginTinted("##engine_game_end", ui::ACCENT);
-    ImGui::PushTextWrapPos();
-    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.25f);
-    wrapped(engineGameTitle());
-    ImGui::PopFont();
-    {
-        std::string extras;
-        const auto add = [&](const std::string& part) { extras += (extras.empty() ? "" : ", ") + part; };
-        if (g.kept.settings.takebacks)
-            add(g.record.takebacks == 0 ? std::string(TR("no takeback"))
-                                        : trn("{} takeback", "{} takebacks", g.record.takebacks, g.record.takebacks));
-        if (g.kept.settings.hints)
-            add(g.hints_used == 0 ? std::string(TR("no hint"))
-                                  : trn("{} hint", "{} hints", g.hints_used, g.hints_used));
-        if (g.kept.settings.warn)
-            add(g.warnings == 0 ? std::string(TR("no warning"))
-                                : trn("{} warning", "{} warnings", g.warnings, g.warnings));
-        add(g.aids ? TR("with aids") : TR("without aids"));
-        const auto& c = g.kept.clocks;
-        wrapped(trf("Against {} at {}, you with {} · {} · {}.", g.kept.engine, strengthText(g.kept.strength),
-                    colourName(g.kept.white), clockText(c[g.kept.white ? 0 : 1]), extras));
-    }
-    if (!g.saved_in.empty()) {
-        wrapped(trf("Saved in “{}”, its settings in its tags: strength, openings, handicap, takebacks.", g.saved_in),
+    bool again = false;
+    if (g.kept.goal.on()) {
+        // A position played with a goal (#208): its end of its own, the level's games below.
+        drawGoalEnd(close, again);
+    } else {
+        beginTinted("##engine_game_end", ui::ACCENT);
+        ImGui::PushTextWrapPos();
+        ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.25f);
+        wrapped(engineGameTitle());
+        ImGui::PopFont();
+        {
+            std::string extras;
+            const auto add = [&](const std::string& part) { extras += (extras.empty() ? "" : ", ") + part; };
+            if (g.kept.settings.takebacks)
+                add(g.record.takebacks == 0
+                        ? std::string(TR("no takeback"))
+                        : trn("{} takeback", "{} takebacks", g.record.takebacks, g.record.takebacks));
+            if (g.kept.settings.hints)
+                add(g.hints_used == 0 ? std::string(TR("no hint"))
+                                      : trn("{} hint", "{} hints", g.hints_used, g.hints_used));
+            if (g.kept.settings.warn)
+                add(g.warnings == 0 ? std::string(TR("no warning"))
+                                    : trn("{} warning", "{} warnings", g.warnings, g.warnings));
+            add(g.aids ? TR("with aids") : TR("without aids"));
+            const auto& c = g.kept.clocks;
+            wrapped(trf("Against {} at {}, you with {} · {} · {}.", g.kept.engine, strengthText(g.kept.strength),
+                        colourName(g.kept.white), clockText(c[g.kept.white ? 0 : 1]), extras));
+        }
+        if (!g.saved_in.empty()) {
+            wrapped(
+                trf("Saved in “{}”, its settings in its tags: strength, openings, handicap, takebacks.", g.saved_in),
                 true);
-    } else if (!g.save_error.empty()) {
-        ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
-        wrapped(g.save_error);
-        ImGui::PopStyleColor();
+        } else if (!g.save_error.empty()) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
+            wrapped(g.save_error);
+            ImGui::PopStyleColor();
+        }
+        ImGui::BeginDisabled(g.reviewed || b.reviewing() || g.final_game.moves.empty());
+        if (primaryButton(TR("Review it"))) {
+            g.reviewed = true;
+            startGameReview();
+        }
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", b.reviewing() ? TR("the review runs: its marks come into the notation")
+                                  : g.reviewed  ? TR("reviewed: its marks are in the notation")
+                                                : TR("Enter · the review, then your mistakes as exercises"));
+        if (ImGui::Button(TR("Rematch, colours reversed"))) rematch = true;
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Change the settings"))) page_ = Page::Play;
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Close##engine_game_end"))) close = true;
+        tip(TR("The game stays on the board as any game."));
+        if (!play_error_.empty()) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ui::BAD);
+            wrapped(play_error_);
+            ImGui::PopStyleColor();
+        }
+        if (userNames().empty() && !g.me.empty())
+            wrapped(trf("Your mistakes become exercises once RookStudio knows your names: “{}” plays this game "
+                        "(Settings › Your names).",
+                        g.me),
+                    true);
+        ImGui::PopTextWrapPos();
+        endTinted();
     }
-    ImGui::BeginDisabled(g.reviewed || b.reviewing() || g.final_game.moves.empty());
-    if (primaryButton(TR("Review it"))) {
-        g.reviewed = true;
-        startGameReview();
-    }
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::TextDisabled("%s", b.reviewing() ? TR("the review runs: its marks come into the notation")
-                              : g.reviewed  ? TR("reviewed: its marks are in the notation")
-                                            : TR("Enter · the review, then your mistakes as exercises"));
-    if (ImGui::Button(TR("Rematch, colours reversed"))) rematch = true;
-    ImGui::SameLine();
-    if (ImGui::Button(TR("Change the settings"))) page_ = Page::Play;
-    ImGui::SameLine();
-    if (ImGui::Button(TR("Close##engine_game_end"))) close = true;
-    tip(TR("The game stays on the board as any game."));
-    if (!play_error_.empty()) {
-        ImGui::PushStyleColor(ImGuiCol_Text, ui::BAD);
-        wrapped(play_error_);
-        ImGui::PopStyleColor();
-    }
-    if (userNames().empty() && !g.me.empty())
-        wrapped(trf("Your mistakes become exercises once RookStudio knows your names: “{}” plays this game "
-                    "(Settings › Your names).",
-                    g.me),
-                true);
-    ImGui::PopTextWrapPos();
-    endTinted();
 
     // The user's games against that engine at that level.
     ImGui::Dummy(ImVec2(0, px(4)));
@@ -1351,6 +1497,11 @@ void App::drawEngineGameEnd() {
         wrapped(trn("{} game with warnings before a losing move, counted apart.",
                     "{} games with warnings before a losing move, counted apart.", tally.with_warnings,
                     tally.with_warnings),
+                true);
+    if (tally.with_goal > 0)
+        wrapped(trn("{} position played with a goal, counted apart: {} reached.",
+                    "{} positions played with a goal, counted apart: {} reached.", tally.with_goal, tally.with_goal,
+                    tally.goals_reached),
                 true);
     wrapped(TR("The next level is chosen here; nothing goes up by itself."), true);
     if (const auto* engine = engineNamed(g.kept.engine)) {
@@ -1391,6 +1542,8 @@ void App::drawEngineGameEnd() {
         const bool white = g.kept.white;
         closeEngineGame();
         startEngineGame(white ? chess::Color::BLACK : chess::Color::WHITE);
+    } else if (again) {
+        playPositionAgain();
     } else if (close) {
         closeEngineGame();
     }
@@ -1502,6 +1655,8 @@ void App::drawPlayEngine() {
         drawPlayOpenings(s, changed);
         ImGui::TableNextColumn();
         drawPlayYou(s, changed);
+        ImGui::Dummy(ImVec2(0, px(4)));
+        drawPlayGoal(s, changed);  // a position played with a goal (#208)
         ImGui::Dummy(ImVec2(0, px(4)));
         drawPlayHandicap(s, changed);
         ImGui::Dummy(ImVec2(0, px(4)));

@@ -331,7 +331,13 @@ TEST_CASE("courses: the shelf of the profile's games and the cards due") {
     CHECK(courseRating(2, 2) == study::fsrs::Rating::Good);
     CHECK(courseRating(1, 2) == study::fsrs::Rating::Hard);
     CHECK(courseRating(0, 2) == study::fsrs::Rating::Again);
-    CHECK(reviewKinds().back() == ReviewKind::Courses);
+    // The courses after the endgames, the positions played with a goal after them (#208).
+    const auto& kinds = reviewKinds();
+    const auto at     = std::find(kinds.begin(), kinds.end(), ReviewKind::Courses);
+    REQUIRE(at != kinds.end());
+    REQUIRE(at + 1 != kinds.end());
+    CHECK(*(at + 1) == ReviewKind::Played);
+    CHECK(*(at - 1) == ReviewKind::Endgames);
 }
 
 TEST_CASE("courses: those shipped, read from the files embedded in the program") {

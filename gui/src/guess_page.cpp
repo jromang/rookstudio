@@ -44,6 +44,7 @@
 #include "review_bridge.hpp"
 #include "training.hpp"
 #include "ui.hpp"
+#include "visit_cards.hpp"
 #include "widgets.hpp"
 
 namespace fcg {
@@ -770,7 +771,7 @@ void GuessPage::guessHint() {
         return;
     }
     if (!g.ladder.climb()) return;
-    g.hinted = std::max(g.hinted, g.ladder.shown);
+    g.hinted = g.ladder.climbed;  // a point a step shown, whatever its number (point 11)
     // The piece ringed and the move: on the question's position, the guess shown after it no longer.
     if (g.phase == GuessPhase::Offered && g.ladder.shown >= HINT_PIECE) showGuessBoard();
 }
@@ -816,6 +817,7 @@ void GuessPage::guessScored() {
         g.points += r.points;
         g.phase    = GuessPhase::Shown;
         g.shown_at = Clock::now();
+        missedCard(r);  // worth nothing still: back in the day's review
         return;
     }
     GuessRun::Guess r;
@@ -830,7 +832,11 @@ void GuessPage::guessScored() {
     r.guess_cp    = guess_cp;
     r.hints       = g.hinted;
     r.points      = guessMovePoints(raw, false, g.hinted);
-    r.tactical    = g.before_lines && tacticalMove(*g.before_lines, r.game);
+    {
+        std::optional<chess::Move> last;
+        if (g.ply > 0) last = g.game.moves[static_cast<std::size_t>(g.ply - 1)].move;
+        r.tactical = g.before_lines && tacticalMove(boardAt(g.game, g.chess960, g.ply), last, *g.before_lines, r.game);
+    }
     r.losing      = losing;
     r.line        = same ? std::vector<std::string>{} : g.guess_line;
     r.offered     = secondTryOffered(same, raw, g.hinted);
@@ -873,7 +879,18 @@ void GuessPage::revealMove() {
     g.points += r.points;
     g.phase    = GuessPhase::Shown;
     g.shown_at = Clock::now();
+    missedCard(r);  // worth nothing: back in the day's review
     showGuessBoard();
+}
+
+void GuessPage::missedCard(GuessRun::Guess& r) {
+    if (!missedMoveCard(r) || r.card || r.card_known) return;
+    const auto& g = *guess_;
+    auto exercise = guessExercise(g.game, g.chess960, static_cast<std::size_t>(r.ply), r.guess, r.line, r.game_cp,
+                                  r.guess_cp, g.engine_name, GUESS_SEARCH_MS);
+    if (!exercise) return;
+    r.card       = app_.addMissedCard(std::move(*exercise));
+    r.card_known = !r.card;
 }
 
 void GuessPage::showGuessBoard() {
@@ -1268,9 +1285,14 @@ void GuessPage::drawGuessColumn() {
         }
         if (!r.theory && r.hints > 0)
             wrapped(trn("After {} step of the ladder of hints: a point less.",
-                        "After {} steps of the ladder of hints: as many points less.", static_cast<uint64_t>(r.hints),
+                        "After {} steps of the ladder of hints: a point less each.", static_cast<uint64_t>(r.hints),
                         r.hints),
                     true);
+        // Worth nothing in the end: back in the day's review, as a move missed in the guided visit (#210).
+        if (r.card && !next)
+            wrapped(TR("It comes back in the day's review, as a move missed in the guided visit does."), true);
+        else if (r.card_known && !next)
+            wrapped(TR("Its position is among the cards of your day's review already."), true);
         // A tactical move found: the only good one, the engine's next best far behind (#210).
         if (r.tactical && r.points >= 2 && !next) {
             std::string said = TR("A tactical move found: the only good move here.");
@@ -1283,7 +1305,8 @@ void GuessPage::drawGuessColumn() {
             wrapped(said);
             ImGui::PopStyleColor();
         } else if (r.tactical && !next && !r.theory) {
-            wrapped(TR("A tactical move: the only good move here, the engine's next best 1.5 pawns worse or more."),
+            wrapped(TR("A tactical move: the only good move here, the engine's next best 1.5 pawns worse or more, and "
+                       "neither a recapture nor an escape from check."),
                     true);
         }
         // Why the guess is worse: the engine's answer (#210).
@@ -1583,7 +1606,8 @@ void GuessPage::drawGuessEnd() {
             if (i == 0)
                 tip(
                     TR("A tactical move: the game's move is the only good one, the engine's next best 1.5 pawns "
-                       "worse or more; found when your guess scored 2 or 3."));
+                       "worse or more, and neither a recapture nor an escape from check with three moves or fewer; "
+                       "found when your guess scored 2 or 3."));
             if (i == 1)
                 tip(
                     TR("A guess that loses 2 pawns or more against the game's move, or turns a win into a draw or a "
@@ -1600,30 +1624,26 @@ void GuessPage::drawGuessEnd() {
         wrapped(guessGradeScale(), true);
         ImGui::PopTextWrapPos();
         ui::endCard();
-        // The moves that cost the most: a click shows their position.
-        std::vector<std::size_t> costly;
-        for (std::size_t i = 0; i < g.guesses.size(); ++i)
-            if (!g.guesses[i].theory && g.guesses[i].game_pawns - g.guesses[i].guess_pawns > 0.2) costly.push_back(i);
-        std::stable_sort(costly.begin(), costly.end(), [&](std::size_t a, std::size_t b) {
-            return g.guesses[a].game_pawns - g.guesses[a].guess_pawns >
-                   g.guesses[b].game_pawns - g.guesses[b].guess_pawns;
-        });
-        if (costly.size() > 5) costly.resize(5);
+        // The moves that cost the most, a second try's first guess among them: a click shows their position.
+        const auto costly = costlyGuesses(g.guesses, 5);
         if (!costly.empty()) {
             ImGui::Dummy(ImVec2(0, px(6)));
             ImGui::TextUnformatted(TR("The moves that cost you most"));
             ImGui::SameLine();
             ImGui::TextDisabled("%s", TR("· a click shows the position"));
             ui::beginCard("##guess_costly");
-            for (const auto i : costly) {
+            for (const auto& c : costly) {
+                const auto i      = c.guess;
                 const auto& r     = g.guesses[i];
                 const auto before = boardAt(g.game, g.chess960, r.ply);
-                const auto guess  = moveOn(before, r.guess);
+                const auto guess  = moveOn(before, c.first ? r.first : r.guess);
                 const auto game   = moveOn(before, r.game);
                 if (guess == chess::Move::NO_MOVE || game == chess::Move::NO_MOVE) continue;
-                const auto label = trf("you: {} · the game: {}", numbered(before, guess), numbered(before, game));
-                const auto said  = fmt::format("{:+.2f}", r.guess_pawns - r.game_pawns);
-                ImGui::PushID(static_cast<int>(i));
+                const auto label =
+                    c.first ? trf("you: {} (first try) · the game: {}", numbered(before, guess), numbered(before, game))
+                            : trf("you: {} · the game: {}", numbered(before, guess), numbered(before, game));
+                const auto said = fmt::format("{:+.2f}", -c.loss);
+                ImGui::PushID(static_cast<int>(2 * i + (c.first ? 1 : 0)));
                 if (ImGui::Selectable(label.c_str(), g.shown_guess == static_cast<int>(i))) {
                     g.shown_guess = static_cast<int>(i);
                     app_.showSessionPly(r.ply);

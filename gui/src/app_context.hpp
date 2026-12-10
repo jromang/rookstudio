@@ -482,6 +482,16 @@ class Mistakes {
     [[nodiscard]] virtual std::vector<const MistakeExercise*> mistakeExercises()          = 0;
 };
 
+// A move missed while guessing a game's moves (#210) made a card of the day's review, as the guided visit's wrong
+// answers are (visit_cards.hpp: addGuessCard()), kept with the user's mistakes: false when its position has one
+// already.
+class MissedMoves {
+   public:
+    virtual ~MissedMoves() = default;
+
+    virtual bool addMissedCard(MistakeExercise exercise) = 0;
+};
+
 // Lichess's puzzles (#80, their module's, puzzles_page.hpp), whose mates the Endgames part offers (#82): a theme's
 // results ("mateIn2": the puzzles tried, those solved at the first try); a series of a theme, of the database on the
 // disk, else of the account's batch when the account allows it (false when there are neither: nothing started);
@@ -873,6 +883,7 @@ class GuessContext : public virtual context::Program,
                      public virtual context::FairPlay,
                      public virtual context::Analysis,
                      public virtual context::BoardGame,
+                     public virtual context::MissedMoves,
                      public virtual context::Repairs {};
 
 // What the endgames against the tables and the mates ask of the program (endgames_page.hpp).

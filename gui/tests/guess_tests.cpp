@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+#include <chess.hpp>
+
 #include "analysis.hpp"
 #include "mistakes.hpp"
 #include "test_support.hpp"
@@ -74,17 +76,35 @@ TEST_CASE("guess: the grade, a percent rounded down and a word on five steps, wi
     CHECK(scale.find("No Elo estimate") != std::string::npos);
 }
 
-TEST_CASE("guess: a tactical move is the only good one, 1.5 pawns ahead of the next; a losing mistake") {
+TEST_CASE("guess: a tactical move is the only good one, 1.5 pawns ahead, no recapture nor escape; a losing mistake") {
     // Anderssen–Dufresne, Berlin 1852, White's 20th move: 20.Rxe7+ alone keeps the attack, 20.Be4 is far behind.
+    const chess::Board move20("1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20");
+    const auto qxf3 = chess::Move::make<chess::Move::NORMAL>(chess::Square::SQ_H5, chess::Square::SQ_F3);  // 19…Qxf3
     const std::vector<AnalysisLine> lines{line({"e1e7", "c6e7", "a4d7"}, cp(376)), line({"d3e4", "f3f6"}, cp(-610))};
-    CHECK(tacticalMove(lines, "e1e7"));
-    CHECK_FALSE(tacticalMove(lines, "d3e4"));  // not the engine's best
+    CHECK(tacticalMove(move20, qxf3, lines, "e1e7"));
+    CHECK_FALSE(tacticalMove(move20, qxf3, lines, "d3e4"));  // not the engine's best
     // The next move only 1.26 pawns behind: no tactic; a mate ahead of a winning move: one.
-    CHECK_FALSE(tacticalMove(std::vector<AnalysisLine>{line({"e1e7"}, cp(376)), line({"d3e4"}, cp(250))}, "e1e7"));
-    CHECK(tacticalMove(std::vector<AnalysisLine>{line({"e1e7"}, mate(5)), line({"d3e4"}, cp(450))}, "e1e7"));
+    CHECK_FALSE(tacticalMove(move20, qxf3, std::vector<AnalysisLine>{line({"e1e7"}, cp(376)), line({"d3e4"}, cp(250))},
+                             "e1e7"));
+    CHECK(tacticalMove(move20, qxf3, std::vector<AnalysisLine>{line({"e1e7"}, mate(5)), line({"d3e4"}, cp(450))},
+                       "e1e7"));
     // A single line (a forced move, or MultiPV 1): no tactic.
-    CHECK_FALSE(tacticalMove(std::vector<AnalysisLine>{line({"e1e7"}, cp(376))}, "e1e7"));
-    CHECK_FALSE(tacticalMove({}, "e1e7"));
+    CHECK_FALSE(tacticalMove(move20, qxf3, std::vector<AnalysisLine>{line({"e1e7"}, cp(376))}, "e1e7"));
+    CHECK_FALSE(tacticalMove(move20, qxf3, {}, "e1e7"));
+    // 18.exf6 takes back on f6, where 17…gxf6 just took: a recapture, no tactic however far ahead of the next move.
+    const chess::Board move18("1r2k2r/pbppnp1p/1bn2p2/4P2q/Q7/B1PB1N2/P4PPP/R3R1K1 w k - 0 18");
+    const auto gxf6 = chess::Move::make<chess::Move::NORMAL>(chess::Square::SQ_G7, chess::Square::SQ_F6);
+    const std::vector<AnalysisLine> retake{line({"e5f6", "h8g8"}, cp(420)), line({"e4e5"}, cp(-150))};
+    CHECK(obviousMove(move18, gxf6, chess::uci::uciToMove(move18, "e5f6")));
+    CHECK_FALSE(tacticalMove(move18, gxf6, retake, "e5f6"));
+    // 22…Ke8, out of the check with two moves: no tactic either.
+    const chess::Board move22("1r4r1/pbpknp1p/1b3P2/5B2/8/B1P2q2/P4PPP/3R2K1 b - - 1 22");
+    const auto bf5 = chess::Move::make<chess::Move::NORMAL>(chess::Square::SQ_D3, chess::Square::SQ_F5);
+    const std::vector<AnalysisLine> escape{line({"d7e8", "f5d7"}, cp(-900)), line({"d7c6"}, mate(-2))};
+    CHECK(obviousMove(move22, bf5, chess::uci::uciToMove(move22, "d7e8")));
+    CHECK_FALSE(tacticalMove(move22, bf5, escape, "d7e8"));
+    // 20.Rxe7+ captures, but not where 19…Qxf3 landed: no recapture.
+    CHECK_FALSE(obviousMove(move20, qxf3, chess::uci::uciToMove(move20, "e1e7")));
     // A losing mistake: 2 pawns or more against the game's move, or the result changed; never while a win is kept.
     CHECK(losingGuess(376, -610));
     CHECK(losingGuess(50, -200));
@@ -164,4 +184,57 @@ TEST_CASE("guess: what a game counts, kept in guess/games.jsonl, and a line writ
     CHECK(kept->tactics == 0);
     CHECK(kept->seconds == 0);
     CHECK(kept->theory == 0);
+}
+
+TEST_CASE("guess: the costliest tries, a mended first guess among them; the moves that come back in the review") {
+    std::vector<GuessRun::Guess> guesses(4);
+    // 19.Be4 for 19.Rad1: 0.4 pawn.
+    guesses[0].raw         = 1;
+    guesses[0].points      = 1;
+    guesses[0].game_pawns  = 0.6;
+    guesses[0].guess_pawns = 0.2;
+    // 20.Be4 (−5.99, a losing mistake), then 20.Rxe7+: the first try listed, marked, though the move scored 2.
+    guesses[1].second      = true;
+    guesses[1].same        = true;
+    guesses[1].raw         = 3;
+    guesses[1].points      = 2;
+    guesses[1].losing      = true;
+    guesses[1].game_pawns  = 3.76;
+    guesses[1].guess_pawns = 3.76;
+    guesses[1].first_pawns = -5.99;
+    // As good: not listed. A move of theory: never.
+    guesses[2].raw         = 2;
+    guesses[2].points      = 2;
+    guesses[2].game_pawns  = 0.3;
+    guesses[2].guess_pawns = 0.15;
+    guesses[3].theory      = true;
+    guesses[3].game_pawns  = 0.3;
+    guesses[3].guess_pawns = -2.0;
+    const auto costly      = costlyGuesses(guesses, 5);
+    REQUIRE(costly.size() == 2);
+    CHECK(costly[0].guess == 1);
+    CHECK(costly[0].first);
+    CHECK(costly[0].loss == doctest::Approx(9.75));
+    CHECK(costly[1].guess == 0);
+    CHECK_FALSE(costly[1].first);
+    CHECK(costlyGuesses(guesses, 1).size() == 1);
+
+    // Back in the day's review: worth nothing in the end, not the game's move, not offered still, never theory.
+    GuessRun::Guess shown;
+    shown.revealed = true;
+    CHECK(missedMoveCard(shown));
+    shown.offered = true;  // a second try still offered: not yet
+    CHECK_FALSE(missedMoveCard(shown));
+    GuessRun::Guess failed;  // a second try that failed too
+    failed.second = true;
+    CHECK(missedMoveCard(failed));
+    GuessRun::Guess playable;  // worth 1: kept out
+    playable.points = 1;
+    CHECK_FALSE(missedMoveCard(playable));
+    GuessRun::Guess theory;
+    theory.theory = true;
+    CHECK_FALSE(missedMoveCard(theory));
+    GuessRun::Guess hinted;  // the game's move, worth nothing after the hints: not missed
+    hinted.same = true;
+    CHECK_FALSE(missedMoveCard(hinted));
 }

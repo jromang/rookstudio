@@ -60,6 +60,7 @@
 #include "training_page.hpp"
 #include "twic.hpp"
 #include "vision_page.hpp"
+#include "visit_cards.hpp"
 #include "widgets.hpp"
 
 namespace fcg {
@@ -528,6 +529,13 @@ class App::ModulesContext final : public AppContext {
         return app_.mistakes_->mistakeKinds(since);
     }
     std::vector<const MistakeExercise*> mistakeExercises() override { return app_.mistakes_->mistakeExercises(); }
+    // A move missed while guessing (#210): a card among the user's mistakes, as a guided visit's wrong answer.
+    bool addMissedCard(MistakeExercise exercise) override {
+        if (!addGuessCard(app_.mistakes_->mistakeRecord(), std::move(exercise), epochNow(), trainingScheduler()))
+            return false;
+        app_.mistakes_->saveMistakeRecord();
+        return true;
+    }
 
     // Lichess's puzzles, their module's.
     ThemeResults puzzleTheme(const std::string& theme) override {

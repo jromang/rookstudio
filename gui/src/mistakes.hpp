@@ -246,17 +246,23 @@ inline constexpr double GUESS_PLAYABLE = 0.5;
 // Guessing, further (#210, mockup M27, Guess; points 13 to 15 of its decisions).
 //
 // A second try is offered for a guess worth 0 or 1 point that is not the game's move, while it can still bring a point
-// more: its points are its guess's minus 1. The ladder of hints (hint_ladder.hpp) takes a point a step off the move's
-// points, whichever try it is; never below 0.
+// more: its points are its guess's minus 1. The ladder of hints (hint_ladder.hpp) takes a point off the move's points
+// for each step shown (`hints`: HintLadder::climbed), whichever try it is; never below 0.
 [[nodiscard]] int secondTryMost(int hints);  // what a second try can bring at most: 2, less the hints
 [[nodiscard]] bool secondTryOffered(bool same, int raw, int hints);
 // A move's points: `raw` its last guess's (guessPoints()), minus 1 for a second try, minus a point a step of hints.
 [[nodiscard]] int guessMovePoints(int raw, bool second, int hints);
-// A tactical move: the game's move is the only good one, the engine's best of the position before it (`lines`, its
-// lines there, MultiPV 2, the side to move's scores), the second best GUESS_TACTIC_CP or more worse. Found when the
-// move's points are 2 or 3.
+// A tactical move: the game's move is the only good one, the engine's best of the position before it (`before`;
+// `lines`, its lines there, MultiPV 2, the side to move's scores), the second best GUESS_TACTIC_CP or more worse; and
+// not a move any player finds (the exclusions of the exercises drawn from a database, point 20 of the mockup's
+// decisions): a capture on the square the opponent's last move (`last`) landed on, nor an escape from check with three
+// legal moves or fewer. Found when the move's points are 2 or 3.
 inline constexpr int GUESS_TACTIC_CP = 150;
-[[nodiscard]] bool tacticalMove(std::span<const AnalysisLine> lines, const std::string& game_uci);
+[[nodiscard]] bool tacticalMove(const chess::Board& before, std::optional<chess::Move> last,
+                                std::span<const AnalysisLine> lines, const std::string& game_uci);
+// Those exclusions alone: `move` takes back on the square `last` landed on, or escapes a check with three moves or
+// fewer.
+[[nodiscard]] bool obviousMove(const chess::Board& before, std::optional<chess::Move> last, chess::Move move);
 // A losing mistake: a guess that loses 2 pawns or more against the game's move, or changes the result expected (#209's
 // warning, warnsBeforeMove()); centipawns for the side that played (warningCp()), the game's move first.
 [[nodiscard]] bool losingGuess(int game_cp, int guess_cp);
@@ -283,7 +289,7 @@ struct GuessRecord {
     int losing        = 0;  // moves where a guess was a losing mistake
     int seconds       = 0;  // second tries, and those that scored 2 points
     int seconds_good  = 0;
-    int hints         = 0;  // the ladder of hints: each move's highest step shown, added (the points they took)
+    int hints         = 0;  // the steps of the ladder of hints shown, a point each
     int theory        = 0;  // moves of theory, not counted
     [[nodiscard]] int percent() const { return guessPercent(points, max); }
 };
@@ -388,7 +394,7 @@ struct GuessRun {
     bool hovered = false;
 
     // The ladder of hints of the question (#209), made once the search of its position is in: wanted before (Alt+H),
-    // climbed then; the highest step shown, its number the points it takes off the move (hintedPoints()).
+    // climbed then; the steps shown, a point each off the move (hintedPoints()).
     HintLadder ladder;
     bool ladder_wanted = false;
     int hinted         = 0;
@@ -418,7 +424,9 @@ struct GuessRun {
         int first_raw      = 0;
         double first_pawns = 0;
         bool revealed      = false;     // "Show the move" after a guess worth 0 or 1
-        int hints          = 0;         // the ladder's steps shown
+        int hints          = 0;         // the ladder's steps shown, a point each
+        bool card          = false;     // worth nothing in the end: made a card of the day's review
+        bool card_known    = false;     // worth nothing, but its position had a card already: none made
         bool tactical      = false;     // the game's move was the only good one
         bool losing        = false;     // a try lost 2 pawns or more, or the result expected
         std::vector<std::string> line;  // the engine's line after the last try, its reply first (why it is worse)
@@ -437,5 +445,18 @@ struct GuessRun {
 // What a game guessed counts, as the end says it and guess/games.jsonl keeps it (moves of theory left out of the
 // points): `theory_passed` the side's moves of theory passed by themselves.
 [[nodiscard]] GuessRecord tallyGuesses(std::span<const GuessRun::Guess> guesses, int theory_passed);
+
+// The tries that cost the most, as the end lists them: more than GUESS_AS_GOOD pawn lost against the game's move, the
+// costliest first, `most` at most; the first guess of a second try among them when it cost, marked (a losing mistake
+// the second try mended stays visible).
+// Whether a guessed move comes back in the day's review (visit_cards.hpp, addGuessCard()): worth nothing in the end,
+// its last try not the game's move (shown with Space, or a second try that failed); never a move of theory.
+[[nodiscard]] bool missedMoveCard(const GuessRun::Guess& guess);
+struct GuessCost {
+    std::size_t guess = 0;  // its place among the guesses
+    bool first        = false;
+    double loss       = 0;  // pawns, against the game's move
+};
+[[nodiscard]] std::vector<GuessCost> costlyGuesses(std::span<const GuessRun::Guess> guesses, std::size_t most);
 
 }  // namespace fcg

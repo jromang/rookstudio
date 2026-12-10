@@ -46,6 +46,9 @@ struct HintLadder {
     std::optional<chess::Move> move;     // step 4: the move, as the kind shows it (an arrow, its two squares)
     std::string move_text;               // "26…Ne2+", numbered, in the interface's piece letters
     int shown = 0;                       // the highest step shown, 0 before the first
+    // The steps shown so far, whatever their numbers (a step with nothing to say is passed over, not shown): what is
+    // paid where a hint costs a point a step (guessing the moves, the courses).
+    int climbed = 0;
 
     [[nodiscard]] bool has(int step) const;
     // The first step with something to say after `step` (after the steps shown by default); 0 when there is none.
@@ -121,8 +124,10 @@ enum class PuzzleHintCost { None, Hard, Missed };
 // Mistakes and repertoire training: right Good (Hard after more than 20 s, study::gradeOf()), after steps 1–3 Hard,
 // after step 4 Again; wrong Again.
 [[nodiscard]] study::fsrs::Rating hintedGrade(bool right, int shown, double seconds);
-// Guessing the moves and the courses: a point a step, never below zero.
-[[nodiscard]] int hintedPoints(int points, int shown);
+// Guessing the moves and the courses (point 11 of the mockup's decisions): a point for each step shown (`steps`,
+// HintLadder::climbed, not the number of the highest one: a ladder without a moment costs 1 for its idea), never below
+// zero.
+[[nodiscard]] int hintedPoints(int points, int steps);
 // Endgames: the move (step 4) is help, as the right move was; steps 1 and 2 are free.
 [[nodiscard]] constexpr bool endgameHelped(int shown) noexcept { return shown >= HINT_MOVE; }
 

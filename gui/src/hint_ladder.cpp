@@ -366,6 +366,7 @@ bool HintLadder::climb() {
     const int s = next();
     if (s == 0) return false;
     shown = s;
+    ++climbed;
     return true;
 }
 
@@ -675,7 +676,7 @@ study::fsrs::Rating hintedGrade(bool right, int shown, double seconds) {
     return study::gradeOf(true, shown > 0, seconds);
 }
 
-int hintedPoints(int points, int shown) { return std::max(0, points - std::max(0, shown)); }
+int hintedPoints(int points, int steps) { return std::max(0, points - std::max(0, steps)); }
 
 std::string hintCostText(HintKind kind, int shown) {
     switch (kind) {

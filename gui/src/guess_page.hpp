@@ -99,6 +99,8 @@ class GuessPage final : public TrainingKind {
     // A guess worth 0 or 1 point (#210): a second try (Enter), or the game's move shown (Space).
     void secondTry();
     void revealMove();
+    // A move worth nothing in the end (shown, or its second try failed): a card of the day's review, once (#210).
+    void missedCard(GuessRun::Guess& r);
     void guessHint();       // the ladder's next step (Alt+H)
     void togglePause();     // a pause to analyse, or the guessing again (P)
     void showGuessBoard();  // the board as the question shows it: its position, or the guess played after it

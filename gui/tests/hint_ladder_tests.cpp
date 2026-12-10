@@ -56,6 +56,7 @@ TEST_CASE("hint ladder: its steps in order, those with nothing to say left out, 
     CHECK(l.line(HINT_IDEA).empty());                // nothing to say: not listed
     REQUIRE(l.climb());
     CHECK(l.shown == HINT_MOMENT);
+    CHECK(l.climbed == 1);
     CHECK(l.line(HINT_MOMENT) == "1 · The moment: “Only one move holds.”");
     // The idea has nothing: the next step is the piece.
     CHECK(l.next() == HINT_PIECE);
@@ -268,10 +269,25 @@ TEST_CASE("hint ladder: what the steps cost, kind by kind") {
     CHECK(hintedGrade(true, HINT_PIECE, 5.0) == study::fsrs::Rating::Hard);
     CHECK(hintedGrade(true, HINT_MOVE, 5.0) == study::fsrs::Rating::Again);
     CHECK(hintedGrade(false, 0, 5.0) == study::fsrs::Rating::Again);
-    // Guessing and courses: a point a step, never below zero.
+    // Guessing and courses: a point for each step shown, never below zero; a ladder without a moment pays 1 for its
+    // idea, its first step shown, not 2 (its number).
     CHECK(hintedPoints(3, 0) == 3);
     CHECK(hintedPoints(3, 1) == 2);
     CHECK(hintedPoints(2, 4) == 0);
+    HintLadder skipped;
+    skipped.idea       = "A fork.";
+    skipped.piece      = chess::Square::SQ_D4;
+    skipped.piece_text = "the knight on d4";
+    skipped.move       = chess::Move::make<chess::Move::NORMAL>(chess::Square::SQ_D4, chess::Square::SQ_E2);
+    skipped.move_text  = "26…Ne2+";
+    REQUIRE(skipped.climb());
+    CHECK(skipped.shown == HINT_IDEA);
+    CHECK(skipped.climbed == 1);
+    CHECK(hintedPoints(3, skipped.climbed) == 2);
+    REQUIRE(skipped.climb());
+    CHECK(skipped.shown == HINT_PIECE);
+    CHECK(skipped.climbed == 2);
+    CHECK(hintedPoints(3, skipped.climbed) == 1);
     // Endgames: only the move is help.
     CHECK_FALSE(endgameHelped(HINT_IDEA));
     CHECK(endgameHelped(HINT_MOVE));

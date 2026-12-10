@@ -175,6 +175,40 @@ TEST_CASE("guided visit: a wrong answer, a card of the day's queue that the scan
     fs::remove_all(dir);
 }
 
+TEST_CASE("guessing the moves: a move missed comes back in the day's review, once (#210)") {
+    // The game's 3.Bc4 guessed 3.Qe2, worth nothing: 3…Nd4 answers it.
+    const auto game = parseReplay(GAME);
+    REQUIRE(game);
+    const auto exercise = guessExercise(*game, false, 4, "d1e2", {"c6d4", "e2d1"}, 30, -500, "Gaia 4.5.1", 1000);
+    REQUIRE(exercise);
+    CHECK(exercise->visit);
+    CHECK(exercise->played == "d1e2");
+    CHECK(exercise->best == "f1c4");  // the game's move, to find
+    CHECK(exercise->reply == "c6d4 e2d1");
+    CHECK(exercise->board().hash() == boardAt(*game, false, 4).hash());
+    CHECK(exercise->side() == chess::Color::WHITE);
+    CHECK(exercise->engine == "Gaia 4.5.1");
+    CHECK(exercise->movetime_ms == 1000);
+    // The game's move itself, a move not legal there, a Chess960 game, a ply beyond the game: none.
+    CHECK_FALSE(guessExercise(*game, false, 4, "f1c4", {}, 30, 30, "Gaia 4.5.1", 1000));
+    CHECK_FALSE(guessExercise(*game, false, 4, "e1e3", {}, 30, -500, "Gaia 4.5.1", 1000));
+    CHECK_FALSE(guessExercise(*game, true, 4, "d1e2", {}, 30, -500, "Gaia 4.5.1", 1000));
+    CHECK_FALSE(guessExercise(*game, false, 99, "d1e2", {}, 30, -500, "Gaia 4.5.1", 1000));
+
+    // A card of the day's queue, back within the day; the same move missed again: no second card, nothing graded.
+    MistakeRecord record;
+    const int64_t now    = 1'800'000'000;
+    const auto scheduler = trainingScheduler();
+    CHECK(addGuessCard(record, *exercise, now, scheduler));
+    REQUIRE(record.exercises.size() == 1);
+    const auto& kept = record.exercises.begin()->second;
+    CHECK(kept.card.reps == 1);
+    CHECK(kept.card.due - now < study::fsrs::DAY);
+    CHECK_FALSE(addGuessCard(record, *exercise, now + 600, scheduler));
+    CHECK(record.exercises.size() == 1);
+    CHECK(record.exercises.begin()->second.card.reps == 1);
+}
+
 TEST_CASE("guided visit: a training session that takes the Board leaves the visit nothing of it to read (#137)") {
     // A visit under way on the Board's game, the serial of the Board's game 7 when it started: each moment's move is
     // the game's (5.Nxf7?? at ply 9).

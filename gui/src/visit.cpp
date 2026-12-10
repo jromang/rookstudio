@@ -97,6 +97,60 @@ void addVisitCard(MistakeRecord& record, MistakeExercise exercise, int64_t now,
     kept.card           = scheduler.review(kept.card, study::fsrs::Rating::Again, now, seed);
 }
 
+std::optional<MistakeExercise> guessExercise(const ReplayGame& game, bool chess960, std::size_t ply,
+                                             const std::string& guess, const std::vector<std::string>& line,
+                                             int game_cp, int guess_cp, const std::string& engine,
+                                             int64_t movetime_ms) {
+    if (chess960 || ply >= game.moves.size()) return std::nullopt;
+    const auto start = game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen;
+    chess::Board board(start);
+    std::vector<std::string> moves;
+    for (std::size_t i = 0; i < ply; ++i) {
+        moves.push_back(chess::uci::moveToUci(game.moves[i].move));
+        board.makeMove(game.moves[i].move);
+    }
+    const auto played = game.moves[ply].move;
+    chess::Move wrong = chess::Move::NO_MOVE;
+    try {
+        wrong = chess::uci::uciToMove(board, guess);
+    } catch (const std::exception&) {
+        return std::nullopt;
+    }
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, board);
+    if (wrong == played || std::find(legal.begin(), legal.end(), wrong) == legal.end()) return std::nullopt;
+    MistakeExercise e;
+    e.key          = board.hash();
+    e.start_fen    = start;
+    e.moves        = std::move(moves);
+    e.game_key     = reviewKey(game);
+    e.white        = game.header("White");
+    e.black        = game.header("Black");
+    e.event        = game.header("Event");
+    e.site         = game.header("Site");
+    e.date         = game.header("Date");
+    e.time_control = game.header("TimeControl");
+    e.packed_date  = study::packDate(e.date);
+    e.played       = guess;
+    e.judgement    = Judgement::Mistake;
+    e.visit        = true;
+    e.engine       = engine;
+    e.movetime_ms  = movetime_ms;
+    e.best         = chess::uci::moveToUci(played);
+    e.line         = e.best;
+    e.score        = fastchess::Score{fastchess::ScoreType::CP, game_cp};
+    for (const auto& m : line) e.reply += (e.reply.empty() ? "" : " ") + m;
+    e.after = fastchess::Score{fastchess::ScoreType::CP, -guess_cp};  // the opponent's, to move after the guess
+    return e;
+}
+
+bool addGuessCard(MistakeRecord& record, MistakeExercise exercise, int64_t now,
+                  const study::fsrs::Scheduler& scheduler) {
+    if (record.exercises.contains(exercise.key)) return false;
+    addVisitCard(record, std::move(exercise), now, scheduler);
+    return true;
+}
+
 std::string whyNotQuestion(const chess::Board& before, const std::string& asked, const std::string& reference,
                            bool french) {
     const auto text = [&](const std::string& uci) {

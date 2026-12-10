@@ -793,11 +793,34 @@ int guessMovePoints(int raw, bool second, int hints) {
     return hintedPoints(std::max(0, raw - (second ? 1 : 0)), hints);
 }
 
-bool tacticalMove(std::span<const AnalysisLine> lines, const std::string& game_uci) {
+bool obviousMove(const chess::Board& before, std::optional<chess::Move> last, chess::Move move) {
+    // A recapture: a capture on the square the opponent's last move landed on (castling's: its king's square).
+    if (last && before.isCapture(move)) {
+        auto landed = last->to();
+        if (last->typeOf() == chess::Move::CASTLING)
+            landed = chess::Square((last->to().index() > last->from().index() ? 6 : 2) + last->from().index() / 8 * 8);
+        if (move.to() == landed) return true;
+    }
+    // An escape from check among three moves or fewer.
+    if (!before.inCheck()) return false;
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, before);
+    return legal.size() <= 3;
+}
+
+bool tacticalMove(const chess::Board& before, std::optional<chess::Move> last, std::span<const AnalysisLine> lines,
+                  const std::string& game_uci) {
     if (lines.size() < 2 || !lines[0].score || !lines[1].score || lines[0].pv.empty() || lines[1].pv.empty())
         return false;
     if (lines[0].pv.front() != game_uci) return false;
-    return warningCp(*lines[0].score) - warningCp(*lines[1].score) >= GUESS_TACTIC_CP;
+    if (warningCp(*lines[0].score) - warningCp(*lines[1].score) < GUESS_TACTIC_CP) return false;
+    chess::Move move = chess::Move::NO_MOVE;
+    try {
+        move = chess::uci::uciToMove(before, game_uci);
+    } catch (const std::exception&) {
+        return false;
+    }
+    return !obviousMove(before, last, move);
 }
 
 bool losingGuess(int game_cp, int guess_cp) { return warnsBeforeMove(game_cp, guess_cp); }
@@ -868,6 +891,22 @@ GuessRecord tallyGuesses(std::span<const GuessRun::Guess> guesses, int theory_pa
     }
     if (r.moves > 0) r.loss /= r.moves;
     return r;
+}
+
+bool missedMoveCard(const GuessRun::Guess& g) { return !g.theory && !g.same && !g.offered && g.points <= 0; }
+
+std::vector<GuessCost> costlyGuesses(std::span<const GuessRun::Guess> guesses, std::size_t most) {
+    std::vector<GuessCost> out;
+    for (std::size_t i = 0; i < guesses.size(); ++i) {
+        const auto& g = guesses[i];
+        if (g.theory) continue;
+        if (const double loss = g.game_pawns - g.guess_pawns; loss > GUESS_AS_GOOD) out.push_back({i, false, loss});
+        if (const double loss = g.game_pawns - g.first_pawns; g.second && loss > GUESS_AS_GOOD)
+            out.push_back({i, true, loss});
+    }
+    std::stable_sort(out.begin(), out.end(), [](const GuessCost& a, const GuessCost& b) { return a.loss > b.loss; });
+    if (out.size() > most) out.resize(most);
+    return out;
 }
 
 void appendGuessRecord(const fs::path& folder, const GuessRecord& r) {

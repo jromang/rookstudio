@@ -41,6 +41,7 @@
 #include "repairs.hpp"
 #include "test_support.hpp"
 #include "training.hpp"
+#include "visit_cards.hpp"
 
 using namespace fcg;
 using namespace fcg::test;
@@ -123,6 +124,10 @@ class FakeApp final : public GuessContext {
     void analyse(bool) override {}
     bool analysisKey() override { return false; }
     void pauseForAnalysis(bool on) override { paused.push_back(on); }
+    // The day's review: a move missed made a card, once a position (#210).
+    bool addMissedCard(MistakeExercise exercise) override {
+        return addGuessCard(missed, std::move(exercise), now(), trainingScheduler());
+    }
     void replaySessionGame(ReplayGame g, int at, bool chess960) override {
         game        = std::move(g);
         ply         = at;
@@ -165,6 +170,7 @@ class FakeApp final : public GuessContext {
     int frame_ = 0;
     std::vector<std::string> toasts;
     std::vector<bool> paused;           // the pauses to analyse asked (#210): on, off
+    MistakeRecord missed;               // the cards of the moves missed (#210)
     BoardTaken before{false, true, 1};  // the Board before: no game put aside, Black below, the Analysis tab
     int taken = 0, board_page = 0, picks_dropped = 0, typed_dropped = 0, replays = 0;
     std::string board_title;
@@ -588,7 +594,9 @@ TEST_CASE("guess page: a second try for a guess worth nothing, the game's move s
     CHECK(second.first == "f1a6");
     CHECK(second.points == 2);
     CHECK_FALSE(second.offered);
+    CHECK_FALSE(second.card);  // worth 2: not back in the review
     CHECK(run->points == 5);
+    CHECK(app.missed.exercises.empty());
 
     // 3.Ba6 again (b7 takes it): Space shows the game's move, nothing for it.
     frames.draw(app, boardPage(page), ImGuiKey_Enter);
@@ -600,6 +608,12 @@ TEST_CASE("guess page: a second try for a guess worth nothing, the game's move s
     CHECK(run->guesses.back().revealed);
     CHECK(run->guesses.back().points == 0);
     CHECK(app.ply == 4);
+    // Worth nothing: a card of the day's review, the game's move to find, the guess as the move played.
+    CHECK(run->guesses.back().card);
+    REQUIRE(app.missed.exercises.size() == 1);
+    CHECK(app.missed.exercises.begin()->second.best == "f1b5");
+    CHECK(app.missed.exercises.begin()->second.played == "f1a6");
+    CHECK(app.missed.exercises.begin()->first == boardAt(readGame(LONG_PGN), false, 4).hash());
 
     // P: a pause, the analysis open on the question's position, a move of the analysis not the game's; P again: the
     // board at the question, as it was.
@@ -627,25 +641,40 @@ TEST_CASE("guess page: a second try for a guess worth nothing, the game's move s
     }));
     REQUIRE(page.hintOffered());
     page.sessionHint();
+    // One step shown, one point, whatever its number on the ladder (the moment may be left out: the idea is then 2).
     CHECK(run->ladder.shown > 0);
-    const int hinted = run->hinted;
-    CHECK(hinted == run->ladder.shown);
+    CHECK(run->ladder.climbed == 1);
+    CHECK(run->hinted == 1);
     page.sessionMove(moveOf(app, "b5a4"));
     REQUIRE(until(GuessRun::Phase::Shown));
     CHECK(run->guesses.back().same);
-    CHECK(run->guesses.back().hints == hinted);
-    CHECK(run->guesses.back().points == std::max(0, 3 - hinted));
+    CHECK(run->guesses.back().hints == 1);
+    CHECK(run->guesses.back().points == 2);
+
+    // 5.Bb5 (a6 takes it), then 5.Nd4 at the second try (two take it): worth nothing, back in the review too.
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->ply == 8);
+    page.sessionMove(moveOf(app, "a4b5"));
+    REQUIRE(until(GuessRun::Phase::Offered));
+    frames.draw(app, boardPage(page), ImGuiKey_Enter);
+    REQUIRE(run->phase == GuessRun::Phase::Asking);
+    page.sessionMove(moveOf(app, "f3d4"));
+    REQUIRE(until(GuessRun::Phase::Shown));
+    CHECK(run->guesses.back().second);
+    CHECK(run->guesses.back().points == 0);
+    CHECK(run->guesses.back().card);
+    CHECK(app.missed.exercises.size() == 2);
 
     // The end: what the game counted, kept.
     frames.draw(app, boardPage(page), ImGuiKey_Escape);
     REQUIRE(run->phase == GuessRun::Phase::End);
     const auto kept = lastGuessRecord(profile / "guess");
     REQUIRE(kept);
-    CHECK(kept->moves == 4);
-    CHECK(kept->seconds == 1);
+    CHECK(kept->moves == 5);
+    CHECK(kept->seconds == 2);
     CHECK(kept->seconds_good == 1);
-    CHECK(kept->hints == hinted);
-    CHECK(kept->points == 3 + 2 + 0 + std::max(0, 3 - hinted));
+    CHECK(kept->hints == 1);
+    CHECK(kept->points == 3 + 2 + 0 + 2 + 0);
     REQUIRE(page.lastRecord());
-    CHECK(page.lastRecord()->seconds == 1);
+    CHECK(page.lastRecord()->seconds == 2);
 }

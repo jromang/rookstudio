@@ -108,6 +108,11 @@ struct HintLadder {
 // A game's move without an engine (a course's question, #130): its idea from its facts, its piece, the move; no moment.
 [[nodiscard]] HintLadder moveLadder(const chess::Board& board, chess::Move move);
 
+// The idea of `move` from `board` and of the line it starts (UCI, the move first), by the commentary's facts, as the
+// ladder's idea says it ("A pin.", "A fork, with check."): a calculation's line right to its end (#211). Empty when
+// none of its facts is one a hint says.
+[[nodiscard]] std::string lineIdeaText(const chess::Board& board, chess::Move move, std::span<const std::string> line);
+
 // The idea of a puzzle's themes in words ("A fork, with check."), empty when none is a motif or a mate's pattern.
 [[nodiscard]] std::string themesIdea(std::span<const std::string> themes, bool check);
 

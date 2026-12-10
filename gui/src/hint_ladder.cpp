@@ -418,6 +418,10 @@ std::string HintLadder::line(int step) const {
 // ---------------------------------------------------------------------------
 // The ladders
 
+std::string lineIdeaText(const chess::Board& board, chess::Move move, std::span<const std::string> line) {
+    return lineIdea(board, move, line);
+}
+
 std::string themesIdea(std::span<const std::string> themes, bool check) {
     std::string out;
     for (const auto& m : MOTIFS) {

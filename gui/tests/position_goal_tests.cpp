@@ -582,7 +582,10 @@ TEST_CASE("position goal: the played positions in the day's review, after the co
     FakeApp app(dir.path());
     PlayedPositionsPage page(app);
     CHECK(page.reviewKind() == ReviewKind::Played);
-    CHECK(reviewKinds().back() == ReviewKind::Played);
+    // The calculation exercises come right after them (#211).
+    const auto& kinds = reviewKinds();
+    CHECK(std::find(kinds.begin(), kinds.end(), ReviewKind::Played) + 1 ==
+          std::find(kinds.begin(), kinds.end(), ReviewKind::Calculation));
     CHECK(page.cardsAfter() == TrainingPart::GuessMoves);
     CHECK_FALSE(page.onBoard());
     CHECK(page.reviewCount().due == 0);

@@ -16,8 +16,9 @@
 
 namespace fcg {
 
-// In the order "Review all" takes them: the positions played with a goal (#208) after the courses.
-enum class ReviewKind { Mistakes, Repertoire, Puzzles, Endgames, Courses, Played };
+// In the order "Review all" takes them: the positions played with a goal (#208) after the courses, the calculation
+// exercises (#211) after them.
+enum class ReviewKind { Mistakes, Repertoire, Puzzles, Endgames, Courses, Played, Calculation };
 [[nodiscard]] const std::vector<ReviewKind>& reviewKinds();
 
 struct ReviewCount {

@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
@@ -36,6 +37,7 @@
 #include "board_session.hpp"
 #include "board_text.hpp"
 #include "board_view.hpp"
+#include "calculation_page.hpp"
 #include "chesscom.hpp"
 #include "collections_page.hpp"
 #include "courses_page.hpp"
@@ -437,6 +439,16 @@ class App::ModulesContext final : public AppContext {
         b.selected.reset();
     }
     bool typingMove() const override { return app_.board_.move_typed.has_value(); }
+    // A calculation's candidates (#211): the move field opened by a click on its place, as by its first letter.
+    void openMoveField() override {
+        auto& b = app_.board_;
+        if (b.move_typed) return;
+        b.move_typed.emplace();
+        b.move_focus = true;
+        b.move_for   = BoardPage::MoveFor::Play;
+        b.move_error.clear();
+    }
+    bool moveFieldOpen() const override { return app_.board_.move_typed.has_value(); }
     void setFlip(bool flip) override { app_.board_.flip = flip; }
     void dropPick() override { app_.board_.selected.reset(); }
     void dropTypedMove() override { app_.board_.move_typed.reset(); }
@@ -548,6 +560,10 @@ class App::ModulesContext final : public AppContext {
     bool startPuzzleTheme(const std::string& theme) override { return app_.puzzles_->startTheme(theme); }
     bool puzzlesOnDisk() const override { return app_.puzzles_->store() != nullptr; }
     bool puzzlesOnline() const override { return app_.puzzles_->puzzleScopes(); }
+    // What calculation's exercises come from (#211): the puzzles' store and rating, the collections, theirs.
+    std::shared_ptr<const study::PuzzleStore> puzzleStore() const override { return app_.puzzles_->store(); }
+    int puzzleLevel() override { return static_cast<int>(std::lround(app_.puzzles_->puzzleRating().glicko.rating)); }
+    const std::vector<Collection>& exerciseCollections() override { return app_.puzzles_->collections(); }
 
     // The file dialogs.
     void choosePuzzleFile() override {
@@ -684,7 +700,7 @@ class App::ModulesContext final : public AppContext {
         if (app_.board_origin_) origin = std::make_pair(app_.board_origin_->folder, app_.board_origin_->id);
         // As the guessing's part always asked (#81): an endgame's or a vision exercise's game counts as the Board's.
         const bool session = app_.rep_training_->onBoard() || app_.puzzles_->onBoard() || app_.mistakes_->onBoard() ||
-                             app_.guessing_->onBoard() || app_.courses_->onBoard();
+                             app_.guessing_->onBoard() || app_.courses_->onBoard() || app_.calculation_->onBoard();
         return context::ShownGame{b.game, b.ply, b.chess960, b.title, std::move(origin), app_.page_ == Page::Board,
                                   session};
     }
@@ -855,6 +871,7 @@ void App::initChessModules() {
     mistakes_        = std::make_unique<MistakesPage>(*modules_context_);
     guessing_        = std::make_unique<GuessPage>(*modules_context_);
     courses_         = std::make_unique<CoursesPage>(*modules_context_);
+    calculation_       = std::make_unique<CalculationPage>(*modules_context_);
     played_            = std::make_unique<PlayedPositionsPage>(*modules_context_);
     endgames_        = std::make_unique<EndgamesPage>(*modules_context_);
     vision_          = std::make_unique<VisionPage>(*modules_context_);
@@ -864,7 +881,8 @@ void App::initChessModules() {
     training_ = std::make_unique<TrainingPage>(
         *modules_context_,
         std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), collections_.get(), mistakes_.get(),
-                                   guessing_.get(), courses_.get(), endgames_.get(), vision_.get(), played_.get()});
+                                   guessing_.get(), courses_.get(), calculation_.get(), endgames_.get(), vision_.get(),
+                                   played_.get()});
 }
 
 void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
@@ -875,7 +893,7 @@ void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Mov
     auto& b                  = board_;
     const chess::Board shown = boardAt(b.game, b.chess960, b.ply);
     const bool session       = rep_training_->onBoard() || puzzles_->onBoard() || mistakes_->onBoard() ||
-                               guessing_->onBoard() || courses_->onBoard();
+                               guessing_->onBoard() || courses_->onBoard() || calculation_->onBoard();
     const bool same = shown.getFen(false) == want.getFen(false) && !session;
     if (same && page_ == Page::Board) {
         auto before = boardSnapshot();
@@ -1055,6 +1073,7 @@ void App::pollChess() {
     mistakes_->poll();         // the user's mistakes: looked for, their games reviewed, a session's engine (#81)
     guessing_->poll();         // guessing the moves: a game drawn at random, the theory, the engine's searches (#81)
     courses_->poll();          // a course's question: its clock (#130)
+    calculation_->poll();      // a calculation exercise: the engine's searches, its verdict (#211)
     pollTablesDownload();      // the Syzygy tables' download: its end, the tables loaded again (#82)
     vision_->poll();           // board vision: the coordinates' thirty seconds, the blindfold game (#82)
     endgames_->poll();         // the endgames: the tables' answers and moves (#82)

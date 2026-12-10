@@ -5,6 +5,7 @@
 #include "assistant_service.hpp"
 #include "board_session.hpp"
 #include "book_editor.hpp"
+#include "calculation_page.hpp"
 #include "collections_page.hpp"
 #include "cores.hpp"
 #include "courses_page.hpp"

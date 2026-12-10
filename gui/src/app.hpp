@@ -167,6 +167,7 @@ class AssistantService;
 struct NotationItem;
 class BoardSession;
 class CoursesPage;
+class CalculationPage;
 class PlayedPositionsPage;
 class EndgamesPage;
 class EngineOracle;
@@ -1703,6 +1704,9 @@ class App {
     // lessons, the Training page's part "Courses"; the Endgames part, the Board's palette and a database's games reach
     // them directly.
     std::unique_ptr<CoursesPage> courses_;
+    // Calculation (#211, calculation_page.hpp): candidate moves, then whole lines typed without moving the pieces,
+    // checked by the analysis engine; the Training page's part "Calculation", right after the puzzles.
+    std::unique_ptr<CalculationPage> calculation_;
     // The positions played with a goal that come back in the day's review (#208, played_positions.hpp), and the Today
     // part's card "Play a position"; the game against an engine makes and grades their cards.
     std::unique_ptr<PlayedPositionsPage> played_;

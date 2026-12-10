@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <functional>
 #include <map>
 #include <optional>
 #include <string>
@@ -22,6 +23,24 @@
 
 namespace fcg {
 
+// The game of a database an exercise was drawn from (#212): where it is, so that it opens on the Board at the move,
+// and its players, said when the database is gone.
+struct ExerciseGame {
+    std::string folder;                             // its database's folder
+    std::string database;                           // that database's name
+    uint64_t id = 0;                                // its number there, from 0
+    int ply     = 0;                                // the moves played before the exercise's position
+    std::string white, black, event, date, result;  // its headers ("2013.01.07", "1-0")
+    bool operator==(const ExerciseGame&) const = default;
+};
+
+// An engine's score of a move, the solver's point of view: centipawns, or a mate in `mate` moves (negative: mated).
+struct ExerciseScore {
+    int cp                                      = 0;
+    int mate                                    = 0;
+    bool operator==(const ExerciseScore&) const = default;
+};
+
 // An exercise: a position, the solver to move, and what says it is solved.
 struct Exercise {
     std::string fen;
@@ -33,6 +52,20 @@ struct Exercise {
     // moves at even places, the opponent's replies at odd ones.
     std::vector<std::vector<std::string>> lines;
     std::size_t line = 0;  // where it starts in its file (1 the first line)
+
+    // Drawn from a database's game (#212); kept in the file only when there. The game, how its move decides ("wins",
+    // "saves"), the best move's score and the next move's with that move (UCI), the move played in the game (UCI), the
+    // engine's line from the position (UCI, the best move first) and its themes (puzzleThemeName()'s keys, and
+    // exerciseThemeName()'s).
+    std::optional<ExerciseGame> game;
+    std::string kind;
+    std::optional<ExerciseScore> best_score, next_score;
+    std::string next, played;
+    std::vector<std::string> solution;
+    std::vector<std::string> themes;
+
+    // Missed in its game: the move played was not the best one.
+    [[nodiscard]] bool missedInGame() const { return game && !played.empty() && !best.empty() && played != best[0]; }
 
     // How it is judged: by a PGN's lines, by bm's moves, by am's (any other move that loses 0.5 pawn at most, the
     // engine says), or by the engine alone (any move within 0.3 pawn of the best).
@@ -108,8 +141,20 @@ struct Collection {
 bool writeCollection(const std::filesystem::path& folder, const Collection& collection);
 bool removeCollection(const std::filesystem::path& folder, const std::string& id);
 
-// A collection as EPD (bm, am, id, c0) or as PGN (a game each, its lines as moves and variations).
+// The game an exercise was drawn from, up to its position, as its database gives it back (the PGN export's): its tags,
+// its start (empty: the standard one), its moves (UCI).
+struct ExerciseGameText {
+    std::vector<std::pair<std::string, std::string>> tags;
+    std::string start_fen;
+    std::vector<std::string> moves;
+};
+// The game of an exercise drawn from a database, when its database still has it; none otherwise.
+using ExerciseGames = std::function<std::optional<ExerciseGameText>(const Exercise&)>;
+
+// A collection as EPD (bm, am, id, c0) or as PGN (a game each, its lines as moves and variations). An exercise drawn
+// from a database's game (#212) gets its themes in c0 (c1 when it has a comment); in PGN, its game up to the position
+// (`games`), the move played there and the engine's solution as its variation, else its position as the others.
 [[nodiscard]] std::string collectionEpd(const Collection& collection);
-[[nodiscard]] std::string collectionPgn(const Collection& collection);
+[[nodiscard]] std::string collectionPgn(const Collection& collection, const ExerciseGames& games = {});
 
 }  // namespace fcg

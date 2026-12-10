@@ -154,6 +154,9 @@ inline constexpr const char* PlayingPosition    = "playing-a-position";
 // Calculation (#211): candidate moves, then whole lines typed without moving the pieces, checked by the engine. Its
 // section comes with the guide commit too, then in allTopics().
 inline constexpr const char* Calculation        = "calculation";
+// Exercises drawn from a database's games (#212): the panel under the list, the search in the background, the
+// collection it fills. Its section comes with the guide commit too, then in allTopics().
+inline constexpr const char* DatabaseExercises  = "exercises-from-a-database";
 inline constexpr const char* YourNames          = "your-names";
 inline constexpr const char* PlayPage           = "the-play-page";
 inline constexpr const char* PlayEngine         = "against-an-engine";

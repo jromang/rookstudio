@@ -171,6 +171,8 @@ App::~App() {
     // The windows go first: the main loop has stopped drawing them, and what ends below (a task cancelled finishing
     // its step, a hung engine, the question to GitHub) ends out of sight rather than in a frozen window (#98).
     hideWindows();
+    // The search of exercises (#212): what its processes finished written with its state, to go on at the next start.
+    stopHuntAtQuit();
     // Every job asked to stop at once (#105): the shelf's import, tree and refreshes, the background readings and
     // downloads, the books being converted, the list of a database's tournaments; parked when their owner goes, and
     // waited for at the very end, by jobs_. With them, the requests given its flags (cancelFlag()): those of the

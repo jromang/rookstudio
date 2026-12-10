@@ -78,6 +78,7 @@
 #include "engine_play.hpp"
 #include "engine_versions.hpp"
 #include "engines.hpp"
+#include "exercise_hunt.hpp"
 #include "explained.hpp"
 #include "export_sheet.hpp"
 #include "fast_games.hpp"
@@ -4553,6 +4554,46 @@ class App {
     [[nodiscard]] const std::map<study::GameId, StrikingHunt::Found>& strikingOf(const std::string& folder);
     void saveStriking(const std::string& folder);
     void markBoardSacrifices();
+    // Exercises drawn from a database's games (#212, view_exercise_hunt.cpp, exercise_hunt.hpp): one search at a time,
+    // its panel under the list (what to look for, the engine, the estimate; then its progress, Pause, Cancel, Solve
+    // those already found), its line in Home's In progress, its state in the profile (exercise-hunt.json) so that it
+    // goes on where it was after a restart; what it finds fills a collection of the puzzles' (#128).
+    std::unique_ptr<ExerciseHunt> hunt_;
+    std::optional<HuntState> hunt_state_;  // the search kept: running, paused, or waiting for its database or engine
+    bool hunt_read_         = false;       // the profile's state read once
+    bool hunt_dirty_        = false;       // something to write since the last write
+    double hunt_written_at_ = 0;
+    double hunt_tick_       = 0;      // the time of the last frame it ran at
+    double hunt_tried_at_   = -10;    // its last start that could not be (its database, its engine)
+    std::string hunt_said_;           // why it does not run, said on its card
+    bool hunt_panel_        = false;  // the panel under the list
+    bool hunt_panel_closed_ = false;  // its running card folded by its ×
+    int hunt_panel_frame_   = -1;     // the frame the panel opened at: its Enter starts nothing
+    bool hunt_wins_ = true, hunt_saves_ = true, hunt_mine_ = false;
+    int hunt_threads_   = 0;     // the processes asked for; 0: what the computer's share leaves now
+    float hunt_panel_h_ = 0;     // its height at the last frame, kept under the list
+    std::string hunt_mine_key_;  // the games the user's side was counted in (the estimate)
+    uint64_t hunt_mine_games_ = 0;
+    void openHuntPanel();
+    void drawHuntPanel();
+    void drawHuntStart(std::size_t index);
+    void drawHuntRunning();
+    [[nodiscard]] float huntPanelHeight() const;
+    [[nodiscard]] bool huntTakesEnter() const;
+    void startHunt();
+    void pollHunt();
+    void finishHunt();       // every game gone through: said, in the log, its state let go
+    bool keepHuntResults();  // what its processes finished, into its collection; false when that is gone
+    void flushHunt(bool now);
+    void cancelHunt();
+    void pauseHunt(bool paused);
+    void solveHunt();
+    void showHuntCollection();
+    void drawHuntHome();
+    void addHuntCommands(const std::function<void(std::string, std::string, std::function<void()>)>& add);
+    void stopHuntAtQuit();
+    [[nodiscard]] int huntAllowance() const;
+    [[nodiscard]] bool huntWaits() const;
     // Games like the Board's (#169, view_alike.cpp): the likeness chosen, searched in each database of the user's, in
     // place of the Board's tabs.
     struct AlikeJob {

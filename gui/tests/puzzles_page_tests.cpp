@@ -1116,6 +1116,74 @@ TEST_CASE("collections page: a file read, its lines left out said, imported; aga
     CHECK_FALSE(page.undoDelete());  // once
 }
 
+TEST_CASE("collections page: a collection drawn from a database, its page, the missed ones solved, a game opened") {
+    // #212: three exercises drawn from games of our own, two of them missed by the player; their database not here.
+    ScratchDir profile("collections-drawn");
+    const auto drawn = [](const char* fen, const char* best, const char* played, uint64_t id) {
+        Exercise e;
+        e.fen        = fen;
+        e.name       = "Tester, Sam – Partner, Alex, 2026";
+        e.best       = {best};
+        e.game       = ExerciseGame{"/nowhere/Club.fcgdb", "Club", id,           18, "Tester, Sam",
+                                    "Partner, Alex",       "Club", "2026.11.12", "*"};
+        e.kind       = "wins";
+        e.best_score = ExerciseScore{300, 0};
+        e.next_score = ExerciseScore{20, 0};
+        e.played     = played;
+        e.solution   = {best};
+        e.themes     = {"fork", "check"};
+        return e;
+    };
+    Collection c;
+    c.id        = "exercises-club";
+    c.name      = "Exercises · Club";
+    c.format    = "database";
+    c.review    = true;
+    c.exercises = {drawn("r1bqk2r/ppp2ppp/2n5/3n4/2BP4/5N2/PP1N1PPP/R2QK2R w KQkq - 0 10", "f3g5", "d1b3", 0),
+                   drawn("6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 30", "a1a8", "a1a8", 1),
+                   drawn("2rr3k/pp3pp1/1nnqbN1p/3pN3/2pP4/2P3Q1/PPB4P/R4RK1 w - - 0 25", "g3g6", "e5f7", 2)};
+    c.results.resize(3);
+    REQUIRE(writeCollection(profile / "puzzles" / "collections", c));
+    CHECK(missedInGames(c) == std::vector<std::size_t>{0, 2});
+
+    FakeCollectionsApp app(profile);
+    PuzzlesPage puzzles(app);
+    CollectionsPage page(app, puzzles);
+    // Its page, as its focus word opens it, drawn with its table; Esc back to the list, Enter on it again.
+    FocusWords words("collections-open=1");
+    page.addFocusWords(words, "collections-open=1");
+    REQUIRE(words.applied());
+    CHECK(page.shownCollection() == "exercises-club");
+    CHECK(app.training_part == TrainingPart::Collections);
+    Frames frames;
+    frames.draw(app, [&] { page.drawPart(); });
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Escape);
+    CHECK(page.shownCollection().empty());
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    CHECK(page.shownCollection() == "exercises-club");
+    CHECK_FALSE(puzzles.series());  // the Enter that opened it solves nothing
+
+    // Only the missed, Solve · Enter: a series of those two, in their order.
+    page.setOnlyMissed(true);
+    frames.draw(app, [&] { page.drawPart(); });
+    frames.draw(app, [&] { page.drawPart(); }, ImGuiKey_Enter);
+    const auto* run = puzzles.series();
+    REQUIRE(run);
+    REQUIRE(run->places.size() == 2);
+    CHECK(run->places[0].second == 0);
+    CHECK(run->places[1].second == 2);
+
+    // The game of an exercise whose database is not here: its position on the Board.
+    page.openExerciseGame(c.exercises[0]);
+    REQUIRE(app.opened.size() == 1);
+    CHECK(app.opened[0].game.start_fen == c.exercises[0].fen);
+    // Exported as PGN, its games not there: each its position and its solution.
+    const auto pgn  = page.pgnOf(c);
+    const auto read = readExercisesText(pgn, "PGN");
+    REQUIRE(read.exercises.size() == 3);
+    CHECK(read.exercises[1].lines == std::vector<std::vector<std::string>>{{"a1a8"}});
+}
+
 TEST_CASE("puzzles page: a Woodpecker set made, a cycle solved, the next aimed at half its time; no rating (#128)") {
     ScratchDir profile("puzzles-woodpecker");
     ScratchDir files("puzzles-woodpecker-files");

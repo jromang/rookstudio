@@ -101,8 +101,9 @@ class PuzzlesPage final : public TrainingKind {
     void restoreCollection(Collection collection);
     [[nodiscard]] std::filesystem::path collectionsFolder() const { return puzzlesFolder() / "collections"; }
     // Solving one, as the page's How says: a series of 20 from where it stopped, or a race (its exercises mixed, those
-    // the engine judges left out when a clock runs). False when none can start.
-    bool startCollection(const std::string& id);
+    // the engine judges left out when a clock runs). False when none can start. `only`, when given, its exercises
+    // asked (their places, in order): those missed in their games (#212), say.
+    bool startCollection(const std::string& id, const std::vector<std::size_t>* only = nullptr);
     // The collection chosen on the Puzzles part ("Where from": a collection), and choosing one there.
     void chooseCollection(const std::string& id);
 

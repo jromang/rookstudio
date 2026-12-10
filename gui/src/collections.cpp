@@ -382,6 +382,27 @@ nlohmann::json exerciseJson(const Exercise& e) {
     if (!e.best.empty()) j["best"] = e.best;
     if (!e.avoid.empty()) j["avoid"] = e.avoid;
     if (!e.lines.empty()) j["lines"] = e.lines;
+    // A database's exercise (#212): its fields only when there, so that the other files stay as they were.
+    if (e.game) {
+        nlohmann::json g = {
+            {"folder", e.game->folder}, {"database", e.game->database}, {"id", e.game->id}, {"ply", e.game->ply}};
+        if (!e.game->white.empty()) g["white"] = e.game->white;
+        if (!e.game->black.empty()) g["black"] = e.game->black;
+        if (!e.game->event.empty()) g["event"] = e.game->event;
+        if (!e.game->date.empty()) g["date"] = e.game->date;
+        if (!e.game->result.empty()) g["result"] = e.game->result;
+        j["game"] = std::move(g);
+    }
+    const auto score = [](const ExerciseScore& s) {
+        return s.mate != 0 ? nlohmann::json{{"mate", s.mate}} : nlohmann::json{{"cp", s.cp}};
+    };
+    if (!e.kind.empty()) j["kind"] = e.kind;
+    if (e.best_score) j["best_score"] = score(*e.best_score);
+    if (e.next_score) j["next_score"] = score(*e.next_score);
+    if (!e.next.empty()) j["next"] = e.next;
+    if (!e.played.empty()) j["played"] = e.played;
+    if (!e.solution.empty()) j["solution"] = e.solution;
+    if (!e.themes.empty()) j["themes"] = e.themes;
     return j;
 }
 
@@ -443,6 +464,32 @@ std::optional<Exercise> exerciseOf(const nlohmann::json& x) {
                     if (m.is_string()) moves.push_back(m.get<std::string>());
                 e.lines.push_back(std::move(moves));
             }
+    // A database's exercise (#212).
+    if (const auto g = x.find("game"); g != x.end() && g->is_object()) {
+        ExerciseGame game;
+        game.folder   = g->value("folder", "");
+        game.database = g->value("database", "");
+        game.id       = g->value("id", uint64_t{0});
+        game.ply      = g->value("ply", 0);
+        game.white    = g->value("white", "");
+        game.black    = g->value("black", "");
+        game.event    = g->value("event", "");
+        game.date     = g->value("date", "");
+        game.result   = g->value("result", "");
+        e.game        = std::move(game);
+    }
+    const auto score = [&](const char* key) -> std::optional<ExerciseScore> {
+        const auto s = x.find(key);
+        if (s == x.end() || !s->is_object()) return std::nullopt;
+        return ExerciseScore{s->value("cp", 0), s->value("mate", 0)};
+    };
+    e.kind       = x.value("kind", "");
+    e.best_score = score("best_score");
+    e.next_score = score("next_score");
+    e.next       = x.value("next", "");
+    e.played     = x.value("played", "");
+    e.solution   = strings(x, "solution");
+    e.themes     = strings(x, "themes");
     if (!positionProblem(e.fen).empty()) return std::nullopt;
     return e;
 }
@@ -540,15 +587,111 @@ std::string collectionEpd(const Collection& collection) {
         }
         if (!e.name.empty()) line += " id " + quotedEpd(e.name) + ";";
         if (!e.comment.empty()) line += " c0 " + quotedEpd(e.comment) + ";";
+        // A database's exercise (#212): its themes, their keys as Lichess writes its puzzles' themes.
+        if (!e.themes.empty()) {
+            std::string themes;
+            for (const auto& t : e.themes) themes += (themes.empty() ? "" : " ") + t;
+            line += (e.comment.empty() ? " c0 " : " c1 ") + quotedEpd(themes) + ";";
+        }
         out += line + "\n";
     }
     return out;
 }
 
-std::string collectionPgn(const Collection& collection) {
+namespace {
+
+std::string pgnTag(const std::string& value) {
+    std::string out;
+    for (const char c : value) {
+        if (c == '"' || c == '\\') out += '\\';
+        out += c;
+    }
+    return out;
+}
+
+// "+0.93", "#3", "#-2": a score as the collection's table says it.
+std::string scoreText(const ExerciseScore& s) {
+    return s.mate != 0 ? fmt::format("#{}", s.mate) : fmt::format("{:+.2f}", s.cp / 100.0);
+}
+
+// A database's exercise as its game up to the position, the move played there, and the engine's solution as its
+// variation; empty when its game is not given back, or no longer reaches the position.
+std::string gameExercisePgn(const Exercise& e, const ExerciseGames& games) {
+    if (!e.game || !games) return {};
+    const auto text = games(e);
+    if (!text) return {};
+    chess::Board board(text->start_fen.empty() ? std::string(START_FEN) : text->start_fen);
+    const chess::Board start = board;
+    for (const auto& u : text->moves) {
+        chess::Move move;
+        try {
+            move = chess::uci::uciToMove(board, u);
+        } catch (const std::exception&) {
+            return {};
+        }
+        board.makeMove(move);
+    }
+    // The position reached is the exercise's (its squares, side, castling and en passant).
+    const auto fields = [](const std::string& fen) {
+        auto w = words(fen);
+        if (w.size() > 4) w.resize(4);
+        return std::vector<std::string>(w.begin(), w.end());
+    };
+    if (fields(board.getFen()) != fields(e.fen)) return {};
+    std::string out;
+    bool result_tag    = false;
+    std::string result = "*";
+    for (const auto& [name, value] : text->tags) {
+        if (name == "FEN" || name == "SetUp") continue;
+        if (name == "Result") {
+            result_tag = true;
+            result     = value.empty() ? "*" : value;
+        }
+        out += fmt::format("[{} \"{}\"]\n", name, pgnTag(value));
+    }
+    if (!result_tag) out += "[Result \"*\"]\n";
+    if (!text->start_fen.empty()) out += fmt::format("[FEN \"{}\"]\n[SetUp \"1\"]\n", text->start_fen);
+    out += "\n";
+    std::string moves = pgnMoves(start, text->moves, 0);
+    // The move played, the solution as its variation, with what the engine says of both.
+    std::string said;
+    if (e.best_score && e.next_score)
+        said = trf("{}: {}, the next {}", e.kind == "saves" ? TR("One move saves the game") : TR("One move wins"),
+                   scoreText(*e.best_score), scoreText(*e.next_score));
+    const auto played = e.played.empty() ? std::string() : pgnMoves(board, {e.played}, 0);
+    const auto line   = pgnMoves(board, e.solution.empty() ? e.best : e.solution, 0);
+    if (!played.empty()) {
+        moves += (moves.empty() ? "" : " ") + played;
+        if (!said.empty()) moves += " {" + said + "}";
+        if (!line.empty()) moves += " (" + line + ")";
+    } else if (!line.empty()) {
+        if (!said.empty()) moves += (moves.empty() ? "{" : " {") + said + "}";
+        moves += (moves.empty() ? "" : " ") + line;
+    }
+    out += moves + (moves.empty() ? "" : " ") + result + "\n\n";
+    return out;
+}
+
+}  // namespace
+
+std::string collectionPgn(const Collection& collection, const ExerciseGames& games) {
     std::string out;
     for (const auto& e : collection.exercises) {
+        if (auto game = gameExercisePgn(e, games); !game.empty()) {
+            out += game;
+            continue;
+        }
         out += fmt::format("[Event \"{}\"]\n", e.name.empty() ? collection.name : e.name);
+        // A database's exercise whose game is not there: its players, its position, its solution as its moves.
+        if (e.game) {
+            if (!e.game->white.empty()) out += fmt::format("[White \"{}\"]\n", pgnTag(e.game->white));
+            if (!e.game->black.empty()) out += fmt::format("[Black \"{}\"]\n", pgnTag(e.game->black));
+            if (!e.game->date.empty()) out += fmt::format("[Date \"{}\"]\n", pgnTag(e.game->date));
+            out += fmt::format("[FEN \"{}\"]\n[SetUp \"1\"]\n\n", e.fen);
+            const auto line = pgnMoves(chess::Board(e.fen), e.solution.empty() ? e.best : e.solution, 0);
+            out += line + (line.empty() ? "" : " ") + "*\n\n";
+            continue;
+        }
         out += fmt::format("[FEN \"{}\"]\n[SetUp \"1\"]\n\n", e.fen);
         const chess::Board start(e.fen);
         if (!e.comment.empty()) out += "{" + e.comment + "} ";

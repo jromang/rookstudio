@@ -1842,11 +1842,13 @@ std::optional<PuzzlePlay> PuzzlesPage::playOf(const PuzzleRun& run, std::size_t 
     return puzzlePlay(run.puzzles[index]);
 }
 
-bool PuzzlesPage::startCollection(const std::string& id) {
+bool PuzzlesPage::startCollection(const std::string& id, const std::vector<std::size_t>* only) {
     if (!puzzleLock().empty()) return false;
     loadChoice();
     auto* c = collection(id);
     if (!c || c->exercises.empty()) return false;
+    if (only && only->empty()) return false;
+    const auto asked     = [&](std::size_t i) { return !only || std::binary_search(only->begin(), only->end(), i); };
     const auto race_kind = raceKindOf(how_);
     auto run             = std::make_unique<PuzzleRun>();
     run->source          = PuzzleRun::Source::Collection;
@@ -1858,7 +1860,7 @@ bool PuzzlesPage::startCollection(const std::string& id) {
         for (std::size_t i = 0; i < c->exercises.size(); ++i) {
             const auto judge  = c->exercises[i].judge();
             const bool engine = judge == Exercise::Judge::Engine || judge == Exercise::Judge::Avoid;
-            if (!(engine && rules.seconds > 0)) chosen.push_back(i);
+            if (!(engine && rules.seconds > 0) && asked(i)) chosen.push_back(i);
         }
         std::mt19937 rng(static_cast<uint32_t>(Clock::now().time_since_epoch().count()));
         std::shuffle(chosen.begin(), chosen.end(), rng);
@@ -1874,7 +1876,11 @@ bool PuzzlesPage::startCollection(const std::string& id) {
         // A series: in the collection's order, from where it stopped, twenty; at its end, from the start again.
         if (c->next >= c->exercises.size()) c->next = 0;
         for (std::size_t i = c->next; i < c->exercises.size() && chosen.size() < PUZZLE_SERIES; ++i)
-            chosen.push_back(i);
+            if (asked(i)) chosen.push_back(i);
+        // Some of them asked: from the start again when none is left after where it stopped.
+        const bool again = only && chosen.empty();
+        for (std::size_t i = 0; again && i < c->exercises.size() && chosen.size() < PUZZLE_SERIES; ++i)
+            if (asked(i)) chosen.push_back(i);
         run->title = c->name;
     }
     if (chosen.empty()) {

@@ -1035,6 +1035,11 @@ void App::drawDatabases() {
     ImGui::BeginDisabled(!facts.error.empty() || facts.games == 0);
     if (ui::iconButton("db_report_whole", ui::Icon::Chart, TR("Report"))) openListReport(false);
     ImGui::EndDisabled();
+    // Exercises drawn from its games (#212): its list, the panel under it.
+    sameLineOrWrap(ImGui::CalcTextSize(TR("Draw exercises…")).x + px(40));
+    ImGui::BeginDisabled(!facts.error.empty() || facts.games == 0);
+    if (ui::iconButton("db_hunt_whole", ui::Icon::Cap, TR("Draw exercises…"))) openHuntPanel();
+    ImGui::EndDisabled();
     sameLineOrWrap(ImGui::CalcTextSize(TR("Open the folder")).x + px(40));
     if (ui::iconButton("db_folder", ui::Icon::FolderClosed, TR("Open the folder"))) ui::openPath(entries[index].folder);
     sameLineOrWrap(ImGui::CalcTextSize(TR("Remove from the list")).x + px(40));
@@ -1267,7 +1272,9 @@ void App::drawGameList() {
     // Where it is: Databases › Name · N games.
     const bool escape = ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup) &&
                         !pattern_text_active_;  // Esc leaves the pattern's text first
-    if (escape && db_search_open_) {
+    if (escape && huntTakesEnter()) {
+        hunt_panel_ = false;  // the panel of the exercises first (#212)
+    } else if (escape && db_search_open_) {
         db_search_open_ = false;  // the panel first, then the list
     } else if (ui::iconButton("db_back", ui::Icon::Back, TR("Databases")) || escape) {
         db_list_ = false;
@@ -1314,6 +1321,18 @@ void App::drawGameList() {
     ImGui::SameLine();
     if (ui::iconButton("db_report", ui::Icon::Chart, db_filter_[0] ? TR("Report on this filter") : TR("Report")))
         openListReport(true);
+    // Exercises drawn from these games (#212): its panel under the list.
+    if (!s.entries()[index].source) {
+        ImGui::SameLine();
+        if (ui::iconButton("db_hunt", ui::Icon::Cap, TR("Draw exercises…"))) {
+            hunt_panel_        = !hunt_panel_;
+            hunt_panel_closed_ = false;
+            hunt_panel_frame_  = ImGui::GetFrameCount();
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", TR("Positions of these games where one move wins or saves the game, found by the "
+                                       "engine in the background: a collection to solve · Ctrl+K"));
+    }
 
     // The view, made again in the background when what it shows changed: narrowed by the searches set (the position
     // added to the filter, a material, a pattern) once they are done.
@@ -1493,8 +1512,10 @@ void App::drawGameList() {
     // sideways; without them, the event takes the room left as before.
     const bool wide     = listColumnsOf(s.entries()[index].folder.string()).shown != 0;
     const float outer_w = ImGui::GetContentRegionAvail().x - preview_w - px(14);
+    // The panel of the exercises under the list (#212): the list and the game above it, a little shorter.
+    const float below = huntPanelHeight();
     if (ImGui::BeginTable(table_id.c_str(), first_optional + static_cast<int>(OPTIONAL_COLUMNS),
-                          flags | (wide ? ImGuiTableFlags_ScrollX : 0), ImVec2(outer_w, 0))) {
+                          flags | (wide ? ImGuiTableFlags_ScrollX : 0), ImVec2(outer_w, below > 0 ? -below : 0))) {
         ImGui::TableSetupScrollFreeze(0, 1);
         const auto column = [](const char* name, study::SortBy sort, float width, bool stretch = false) {
             ImGui::TableSetupColumn(name,
@@ -1611,7 +1632,7 @@ void App::drawGameList() {
             if (ImGui::IsKeyPressed(ImGuiKey_UpArrow) && db_row_ > 0) --db_row_;
             if (!ctrl && ImGui::IsKeyPressed(ImGuiKey_PageDown)) db_row_ = std::min(db_row_ + 20, ids.size() - 1);
             if (!ctrl && ImGui::IsKeyPressed(ImGuiKey_PageUp)) db_row_ = db_row_ > 20 ? db_row_ - 20 : 0;
-            if (!linkCardTakesKeys() && ImGui::IsKeyPressed(ImGuiKey_Enter, false)) open = true;
+            if (!linkCardTakesKeys() && !huntTakesEnter() && ImGui::IsKeyPressed(ImGuiKey_Enter, false)) open = true;
         }
         ImGuiListClipper clipper;
         clipper.Begin(static_cast<int>(ids.size()));
@@ -1808,7 +1829,7 @@ void App::drawGameList() {
     ImGui::SameLine(0, px(14));
 
     // The game chosen: its players, its moves, Open; or the search panel.
-    ImGui::BeginChild("##db_preview", ImVec2(0, 0), ImGuiChildFlags_Borders);
+    ImGui::BeginChild("##db_preview", ImVec2(0, below > 0 ? -below : 0), ImGuiChildFlags_Borders);
     if (db_search_open_) {
         ui::TopicRegion topic(guide::topics::Searching);
         drawSearchPanel(snapshot);
@@ -1903,6 +1924,7 @@ void App::drawGameList() {
         ImGui::TextDisabled("%s", TR("No game matches."));
     }
     ImGui::EndChild();
+    drawHuntPanel();  // the exercises drawn from these games (#212)
     drawFidePopup();  // a FIDE card asked for (#57)
     // The right button on a name: their dossier (#90), their FIDE card (#57).
     if (std::exchange(db_name_menu_open_, false)) ImGui::OpenPopup("##db_name_menu");

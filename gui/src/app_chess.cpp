@@ -564,6 +564,13 @@ class App::ModulesContext final : public AppContext {
     std::shared_ptr<const study::PuzzleStore> puzzleStore() const override { return app_.puzzles_->store(); }
     int puzzleLevel() override { return static_cast<int>(std::lround(app_.puzzles_->puzzleRating().glicko.rating)); }
     const std::vector<Collection>& exerciseCollections() override { return app_.puzzles_->collections(); }
+    // The search of exercises filling a collection (#212).
+    std::optional<context::ExerciseSearchGlance> exerciseSearch(const std::string& collection) const override {
+        const auto& st = app_.hunt_state_;
+        if (!st || st->collection != collection) return std::nullopt;
+        return context::ExerciseSearchGlance{std::min(st->done(), st->games.size()), st->games.size(), st->counts.found,
+                                             st->paused};
+    }
 
     // The file dialogs.
     void choosePuzzleFile() override {
@@ -1074,6 +1081,7 @@ void App::pollChess() {
     guessing_->poll();         // guessing the moves: a game drawn at random, the theory, the engine's searches (#81)
     courses_->poll();          // a course's question: its clock (#130)
     calculation_->poll();      // a calculation exercise: the engine's searches, its verdict (#211)
+    pollHunt();                // exercises drawn from a database: what the search found, its state kept (#212)
     pollTablesDownload();      // the Syzygy tables' download: its end, the tables loaded again (#82)
     vision_->poll();           // board vision: the coordinates' thirty seconds, the blindfold game (#82)
     endgames_->poll();         // the endgames: the tables' answers and moves (#82)
@@ -1101,8 +1109,8 @@ void App::pollAwake() {
     wants.display = (video_.player && video_.player->playing()) || lessonRecording() || liveGameOn() != nullptr ||
                     (engine_game_ && !engine_game_->over && !engine_game_->waiting) || eboardInGame();
     // The engines working through the night.
-    wants.machine =
-        analysis_projects_->projects().anyRunning() || !queue_runs_.empty() || (novelties_ && novelties_->anyRunning());
+    wants.machine = analysis_projects_->projects().anyRunning() || !queue_runs_.empty() ||
+                    (novelties_ && novelties_->anyRunning()) || (hunt_ && hunt_state_ && !hunt_state_->paused);
     awake_.follow(wants);
 }
 
@@ -1121,6 +1129,13 @@ bool App::applyChessFocusWord(const std::string& w) {
         connectSimulatedEboard(w.size() > 7 ? w.substr(7) : std::string());
     });
     words.on({"databases"}, [&] { page_ = Page::Databases; });
+    // Exercises drawn from a database (#212): databases-hunt, the first database's list with the panel under it (the
+    // search's card when one is kept for it); databases-hunt=WORDS, through that quick filter.
+    words.on({"databases-hunt", "databases-hunt=*"}, [&] {
+        db_selected_ = 0;
+        if (w.size() > 15) std::snprintf(db_filter_.data(), db_filter_.size(), "%s", w.substr(15).c_str());
+        openHuntPanel();
+    });
     words.on({"databases-list", "databases-list=*"}, [&] {
         // The first database's games; databases-list=WORDS: through that quick filter.
         page_        = Page::Databases;

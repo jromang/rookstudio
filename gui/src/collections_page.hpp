@@ -5,6 +5,11 @@
 // what it read and the lines it left out said before anything is kept, Import then; a collection renamed, its misses
 // sent to the day's review or not, given back as EPD or PGN, its results reset, deleted (said first, Ctrl+Z gives it
 // back). Solving one is the Puzzles part's (PuzzlesPage::startCollection()), which holds the collections.
+//
+// A collection's own page (#212, mockup M27, Database): its exercises in a table (the game, the move, what it does,
+// the best move's score and the next one's, the move played in the game, the themes as chips), Solve, only those
+// missed in their games, the export; for a collection drawn from a database, the search filling it while it runs, and
+// a game opened on the Board at the exercise's move by a click.
 
 #include <array>
 #include <atomic>
@@ -13,6 +18,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "app_context.hpp"
 #include "collections.hpp"
@@ -65,9 +71,23 @@ class CollectionsPage final : public TrainingKind {
     void deleteCollection(const std::string& id);
     bool undoDelete();
 
+    // A collection's own page (#212): shown in place of the list, Esc back to it; the collection shown (empty: the
+    // list). Only those missed in their games, or all of them: what the table and Solve take.
+    void openCollection(const std::string& id);
+    [[nodiscard]] const std::string& shownCollection() const { return open_; }
+    void setOnlyMissed(bool only) { only_missed_ = only; }
+    // Solve, as its button does: the collection's series, of those missed in their games when asked.
+    bool solveShown();
+    // The PGN of a collection, its database's exercises with their games up to the position when their database
+    // still has them (the Export's).
+    [[nodiscard]] std::string pgnOf(const Collection& c);
+    // The game of an exercise opened on the Board at its move (a click on its row): its database's, else its position.
+    void openExerciseGame(const Exercise& e);
+
    private:
     void drawImport();
     void drawRows();
+    void drawCollection(Collection& c);
     void drawMenu(Collection& c);
     void drawSets();  // the Woodpecker sets: each one's cycles, Resume or Restart, Delete
 
@@ -97,6 +117,12 @@ class CollectionsPage final : public TrainingKind {
     std::string renaming_;               // the collection renamed in place (F2)
     std::array<char, 96> rename_{};
     std::string chosen_;  // the row chosen (Del, F2)
+    std::string open_;    // the collection shown on its page (#212)
+    bool only_missed_ = false;
+    int opened_frame_ = -1;  // the frame it opened at: its Enter solves nothing
 };
+
+// The places of a collection's exercises missed in their games (#212), in order.
+[[nodiscard]] std::vector<std::size_t> missedInGames(const Collection& c);
 
 }  // namespace fcg

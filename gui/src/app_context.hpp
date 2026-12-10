@@ -868,6 +868,19 @@ class CalcSources {
     [[nodiscard]] virtual const std::vector<Collection>& exerciseCollections()          = 0;
 };
 
+// The exercises drawn from a database's games (#212, exercise_hunt.hpp): the search that fills a collection, while it
+// is kept (running or paused): its games gone through of all, its exercises found; none for another collection.
+struct ExerciseSearchGlance {
+    uint64_t done = 0, games = 0, found = 0;
+    bool paused = false;
+};
+class ExerciseSearches {
+   public:
+    virtual ~ExerciseSearches() = default;
+
+    [[nodiscard]] virtual std::optional<ExerciseSearchGlance> exerciseSearch(const std::string&) const { return {}; }
+};
+
 }  // namespace context
 
 // What Lichess TV asks of the program (lichess_tv_page.hpp).
@@ -921,7 +934,9 @@ class CollectionsContext : public virtual context::Program,
                            public virtual context::Clock,
                            public virtual context::Training,
                            public virtual context::Palette,
-                           public virtual context::ExerciseFiles {};
+                           public virtual context::ExerciseFiles,
+                           public virtual context::GamesOnBoard,
+                           public virtual context::ExerciseSearches {};
 
 // What the user's mistakes as exercises ask of the program (mistakes_page.hpp).
 class MistakesContext : public virtual context::Program,

@@ -583,6 +583,8 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
                     if (!striking_) startStrikingHunt();
                     striking_open_ = true;
                 });
+        // Exercises drawn from a database's games (#212): the panel under the list; the search kept.
+        addHuntCommands(add);
         add(TR("Games like this one"), TR("Board"), [this] {
             page_ = Page::Board;
             openAlike(alike_kind_);

@@ -108,6 +108,9 @@ the position found](docs/screenshots/search.png)
   choose, in the games of that level.
 - A tournament's game shows its engines' evaluations and depths beside the moves, and the rest of what they said under
   the mouse.
+- A DGT board follows the Board, on USB or Bluetooth: its moves go into the game, the squares to set right are shown
+  when the two boards differ, the position editor follows its pieces, and a game against an engine or on Lichess is
+  played on it, with the opponent's move and the clocks on a DGT 3000.
 
 | The annotator's tools: variations coloured by depth, one folded, a diagram, a comment in two languages | A score sheet typed as written: a move kept, the repairs ranked by how far the sheet then plays |
 |---|---|
@@ -115,6 +118,9 @@ the position found](docs/screenshots/search.png)
 
 ![The Evergreen game after 16...Qh5: the notation above the analysis, Gaia 4.5.1 at +6.38, and the Control overlay showing
 White's squares in blue and Black's in orange](docs/screenshots/overlays.png)
+
+![A DGT board whose pieces differ from the screen's: the squares to set right ringed on the Board, green for a piece to put
+down, red for one to take away, and the banner listing them](docs/screenshots/eboard.png)
 
 ### The opening tree and repertoires
 
@@ -519,13 +525,16 @@ RookStudio comes in previews, each a step of the plan:
   compared, earlier games, videos and recorded lessons), the Board's layouts, overlays and keys, the search by
   character and the games like this one, the analysis's new gestures and the problems, the openings' catalogue,
   repertoires proposed from your games and the book editor.
+- Preview 13: DGT boards and their clock on the Board, and what fastchess-gui 0.6.17 brought: the screen saver and the
+  display's sleep working again, the machine kept awake while a tournament plays. RookStudio keeps it awake while the
+  night's analyses run too, and keeps the display on during a video, a lesson or a live game.
 
-Next, the Chess space's other batches of features, a preview every few batches: training (courses from annotated
-games, hints in words, calculation), play (human-like opponents, variants, classical time controls), reports and
-players, export, the assistant, then events, electronic boards and moves said aloud. Alongside, what testers report;
-the assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new
-training of its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then
-1.0, when RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its repository archived.
+Next, the Chess space's other batches of features, a preview every few batches: training (courses from annotated games,
+hints in words, calculation), play (human-like opponents, variants, classical time controls), reports and players,
+export, the assistant, then events, more electronic boards and moves said aloud. Alongside, what testers report; the
+assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new training of
+its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then 1.0, when
+RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its repository archived.
 
 ## Licence and credits
 

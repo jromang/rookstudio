@@ -19,6 +19,7 @@
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "play_rating.hpp"
+#include "play_rules.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
 
@@ -81,11 +82,15 @@ void App::drawPlayRemarks(PlaySettings& s, bool& changed, bool counting) {
     const ui::TopicRegion topic(guide::topics::EngineRemarks);
     // Never while one of the user's games is played on Lichess (fair play); locked while "Count this game" applies.
     const bool fair = liveGameOn() != nullptr;
-    bool on         = s.remarks && !counting && !fair;
-    ImGui::BeginDisabled(fair || counting);
+    // The rules (#215): none in a variant, whose facts are not chess's.
+    const auto rules_off = remarksOff(s.rules);
+    const bool off       = fair || counting || !rules_off.empty();
+    bool on              = s.remarks && !off;
+    ImGui::BeginDisabled(off);
     bool clicked = ImGui::Checkbox("##play_remarks", &on);
     const char* why =
-        fair ? TR("Not while one of your games is played on Lichess: fair play.")
+        fair                 ? TR("Not while one of your games is played on Lichess: fair play.")
+        : !rules_off.empty() ? rules_off.c_str()
         : counting
             ? TR("Locked while “Count this game” is ticked: a counted game has no remarks from its opponent.")
             : TR("Its own sentences, no language model: the opening once it is named; a good move of yours "
@@ -98,13 +103,13 @@ void App::drawPlayRemarks(PlaySettings& s, bool& changed, bool counting) {
     ImGui::SameLine(0, ImGui::GetStyle().ItemInnerSpacing.x);
     // One line at 1600 × 1000, so that Play stays in sight with "Count this game" ticked (its tooltip says the rest).
     wrapped(TR("Its remarks during the game: a good move praised, its mood, a warning with hints allowed."));
-    if (ImGui::IsItemClicked() && !counting && !fair) {
+    if (ImGui::IsItemClicked() && !off) {
         on      = !on;
         clicked = true;
     }
     tip(why);
     ImGui::EndDisabled();
-    if (clicked && !counting && !fair) {
+    if (clicked && !off) {
         s.remarks = on;
         changed   = true;
     }
@@ -121,7 +126,9 @@ bool App::playRemarksLocked() {
 bool App::engineGameRemarksOn() const {
     if (!engine_game_ || engine_game_->over) return false;
     const auto& k = engine_game_->kept;
-    return k.settings.remarks && aidLocked(k, PlayAid::Remarks).empty() && !liveGameOn();
+    // Never in a variant's game (#215): its sentences are made from chess's facts.
+    return k.settings.remarks && aidLocked(k, PlayAid::Remarks).empty() && !liveGameOn() &&
+           !study::lichessVariant(k.variant);
 }
 
 void App::pollEngineGameRemarks() {

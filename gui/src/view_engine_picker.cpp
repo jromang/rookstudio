@@ -17,6 +17,7 @@
 #include "app.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
+#include "play_rules.hpp"
 #include "ui.hpp"
 #include "update_check.hpp"
 #include "widgets.hpp"
@@ -241,6 +242,7 @@ void App::installPicked(PickerEngine& e, bool keep_old) {
         e.result       = e.releases->failed() ? catalogue::describe(*e.releases) : e.pick.message();
         e.result_error = true;
         e.for_board    = false;
+        e.for_play     = false;
         return;
     }
     e.progress = std::make_shared<DownloadProgress>();
@@ -257,6 +259,7 @@ void App::pickerInstalled(PickerEngine& e, catalogue::InstallResult r) {
         e.result       = TR("Stopped: what came is kept, the next try goes on from there.");
         e.result_error = false;
         e.for_board    = false;
+        e.for_play     = false;
         return;
     }
     if (!r.ok) {
@@ -264,6 +267,7 @@ void App::pickerInstalled(PickerEngine& e, catalogue::InstallResult r) {
         e.result_error = true;
         e.result_file  = r.net.path;
         e.for_board    = false;
+        e.for_play     = false;
         return;
     }
     const auto* engine = picker_.catalogue.find(e.id);
@@ -322,6 +326,13 @@ void App::pickerInstalled(PickerEngine& e, catalogue::InstallResult r) {
         loadBoardSettings();
         board_.settings.analysis.engine = name;
         saveBoardSettings();
+    }
+    // From a variant's offer on the Play page (#215): the variants' opponent, once its settings are read; chess's
+    // stays.
+    if (e.for_play) {
+        e.for_play                    = false;
+        playSettings().variant_engine = name;
+        savePlaySettings();
     }
 }
 
@@ -513,6 +524,9 @@ void App::drawEnginePicker() {
                                    catalogue::describe(*e.releases).c_str());
             } else {
                 ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", e.pick.message().c_str());
+                // An engine of the variants without a build here (#215, point 7: Fairy-Stockfish on macOS).
+                if (e.pick.error == catalogue::PickError::NoPlatform && !engine->variants.empty())
+                    ImGui::TextColored(ui::MUTED4, "%s", noBuildText(*engine).c_str());
             }
             // A word on it.
             std::string note;

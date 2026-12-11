@@ -138,9 +138,9 @@ Strength App::playStrength(const PlaySettings& s, const EngineEntry* engine) {
 }
 
 NotCounted App::playCountWhy(const PlaySettings& s, const EngineEntry* engine) {
-    const bool chess960   = s.from_board && board_.chess960;
-    const std::string fen = s.from_board ? boardFen() : std::string(chess::constants::STARTPOS);
-    return whyNotCounted(countFacts(s, playStrength(s, engine), fen, chess960));
+    // Its start under its rules (#215): Chess960's, a pawn game's, a variant's, the Board's.
+    const auto start = playStart(s, nullptr);
+    return whyNotCounted(countFacts(s, playStrength(s, engine), start.fen.empty() ? "-" : start.fen, start.chess960));
 }
 
 // ---------------------------------------------------------------------------

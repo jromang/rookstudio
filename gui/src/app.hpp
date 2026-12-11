@@ -1919,7 +1919,31 @@ class App {
     int play_other_ = -1;  // the row whose "Other…" is open, -1 none
     void drawPlayHandicap(PlaySettings& s, bool& changed, bool counting = false);  // `counting`: its aids greyed (#217)
     [[nodiscard]] std::string playLock() const;  // why a game cannot start now, empty when it can
-    [[nodiscard]] std::string playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why);
+    // Where a game of the choice starts, a handicap taken (`chess960`: Chess960's position drawn, as playStart()).
+    [[nodiscard]] std::string playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why,
+                                           int chess960 = -1);
+    // The rules (#215, mockup M28, Main and Variants; play_rules.hpp): where a game of the choice starts before a
+    // handicap, under which rules (Chess960's position `chess960` when the choice draws one at random, -1: the usual
+    // one, for what the page says before Play), and why it cannot.
+    struct PlayStart {
+        std::string fen;
+        bool chess960          = false;
+        study::Variant variant = study::Variant::Standard;  // one of Lichess's, else Standard
+    };
+    [[nodiscard]] PlayStart playStart(const PlaySettings& s, std::string* why, int chess960 = -1);
+    // "The rules" chips of the You card, with their sentence; Chess960's number; the pawn games of "From".
+    void drawPlayRules(PlaySettings& s, bool& changed);
+    // The rules chosen from elsewhere (Ctrl+K "Play three-check against an engine"): the Play page shown with them.
+    void choosePlayRules(study::Variant rules);
+    // The engine that plays the rules chosen: the one chosen when it does, else the first of the library that does;
+    // none when none does (the offer below says how to get one).
+    [[nodiscard]] const EngineEntry* playRulesEngine(const PlaySettings& s);
+    // Fairy-Stockfish (the catalogue's engine for a variant) offered in place where no engine of the library plays the
+    // variant: its size and licence, Enter downloading it with the engine picker's download (progress, cancel,
+    // checked), then the game's opponent (`play`) or the Board's analysis engine. True while it is drawn.
+    bool drawVariantEngineOffer(study::Variant rules, bool enter, bool for_play);
+    // The library engine installed from the catalogue entry `id`, none when it is not there.
+    [[nodiscard]] const EngineEntry* catalogueEngineInLibrary(const std::string& id) const;
     // The engine's openings as the choice says: their source, what the game says of them, their tag; none for the
     // engine's own, or when the source is not there (`note` says so).
     OpeningBook::Source openingSource(const PlaySettings& s, chess::Color engine_side, std::string& text,
@@ -2481,6 +2505,18 @@ class App {
     // Whether the Board's game is a variant's, and if so said (a toast) why `what` is not for it: the gates of the
     // functions of chess's own.
     [[nodiscard]] bool variantRefuses(VariantOff what);
+    // The analysis of a variant's game (#215, point 10; view_board_variant_analysis.cpp): an engine of the library that
+    // announces the variant (its UCI_Variant) searches the position shown, told the variant; its lines in the variant's
+    // SAN, in the interface's letters or figurines, its score, its best move on the board (a drop as its piece's mark
+    // on the square). Without such an engine, the tab says how to get one (Fairy-Stockfish offered in place).
+    [[nodiscard]] const EngineEntry* variantAnalysisEngine(study::Variant variant);
+    [[nodiscard]] AnalysisPosition variantAnalysisPosition() const;
+    void setVariantAnalysis(bool on);
+    void pollVariantAnalysis();
+    void drawVariantAnalysis();
+    // Its best move laid on the board (an arrow, or a drop's piece on its square), once drawn at `origin`.
+    void drawVariantAnalysisMark(const study::VariantBoard& board, ImVec2 origin, float size, const BoardDecor& decor);
+    std::string variant_engine_;  // the engine chosen for the variants' analysis this session
     void drawBoardAnalysis();
     void drawBoardMoves(float height);
     void drawBoardTable();   // the Table tab: each move with its engine's score, depth and time
@@ -4304,6 +4340,7 @@ class App {
         bool install_when_known = false;  // asked to install before its releases came
         bool keep_old           = false;  // an update keeps the version before as an engine of its own
         bool for_board          = false;  // from the first-need card: the analysis engine once installed
+        bool for_play           = false;  // from a variant's offer on the Play page: its opponent once installed
         std::string result;               // how its last install ended
         bool result_error = false;
         std::filesystem::path result_file;  // the file a download that failed was for, out of `result` (#141)

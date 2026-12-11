@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <cstdlib>
 #include <fstream>
 #include <sstream>
 #include <tuple>
@@ -322,6 +323,7 @@ void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
                            {"often", game.tactics.often},
                            {"left", game.tactics.left},
                            {"found", game.tactics.found}};
+    if (!game.variant.empty()) line["variant"] = game.variant;  // one of Lichess's variants only (#215)
     if (game.rated.on) {  // counted for the rating against engines only (#217)
         const auto hundredths = [](double v) { return std::round(v * 100.0) / 100.0; };
         nlohmann::json rated  = {{"opponent", game.rated.opponent},
@@ -344,6 +346,7 @@ std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
         try {
             auto g     = j.get<PlayedGame>();
             g.warnings = j.value("warnings", 0);
+            g.variant  = j.value("variant", std::string());  // (#215)
             g.goal     = readGoalRecord(j);
             if (const auto it = j.find("tactics"); it != j.end() && it->is_object()) {
                 g.tactics.on    = true;
@@ -381,10 +384,11 @@ std::optional<int> userScore(const PlayedGame& game) {
     return std::nullopt;
 }
 
-PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& engine, const std::string& strength) {
+PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& engine, const std::string& strength,
+                    const std::string& variant) {
     PlayTally t;
     for (const auto& g : games) {
-        if (g.engine != engine || g.strength != strength) continue;
+        if (g.engine != engine || g.strength != strength || g.variant != variant) continue;
         const auto score = userScore(g);
         if (!score && g.goal.goal == PlayGoal::None) continue;
         if (g.goal.goal != PlayGoal::None) {  // a position played with a goal (#208): apart, whatever its result
@@ -447,6 +451,25 @@ std::string endingOf(const std::string& fen, int plies) {
     if (rooks == 0 && minors == 0) return TR("a queen endgame");
     if (queens == 0 && rooks == 0) return TR("an endgame of minor pieces");
     return TR("an endgame");
+}
+
+int fullMoveAt(std::string_view start_fen, int plies) {
+    int number = 1;
+    bool black = false;
+    int field  = 0;
+    for (std::size_t at = 0; at < start_fen.size();) {
+        const auto end  = std::min(start_fen.find(' ', at), start_fen.size());
+        const auto word = start_fen.substr(at, end - at);
+        if (!word.empty()) {
+            if (field == 1) black = word == "b";
+            if (field >= 4 && std::all_of(word.begin(), word.end(), [](char c) { return c >= '0' && c <= '9'; }))
+                number = std::max(1, std::atoi(std::string(word).c_str()));
+            ++field;
+        }
+        at = end + 1;
+    }
+    const int start = (number - 1) * 2 + (black ? 1 : 0);
+    return (start + std::max(0, plies)) / 2 + 1;
 }
 
 // ---------------------------------------------------------------------------
@@ -551,6 +574,7 @@ bool pauseHidesBoard(const KeptGame& game, bool paused) { return paused && game.
 // The game being played, kept
 
 bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
+    const bool variant = study::lichessVariant(g.variant);
     std::error_code ec;
     fs::create_directories(folder, ec);
     auto headers = nlohmann::json::array();
@@ -566,9 +590,9 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
                         {"openings_text", g.openings_text},
                         {"white", g.white},
                         {"chess960", g.chess960},
-                        {"start_fen", g.start_fen},
+                        {"start_fen", variant ? std::string() : g.start_fen},
                         {"headers", std::move(headers)},
-                        {"moves", g.moves},
+                        {"moves", variant ? std::vector<std::string>{} : g.moves},
                         {"times", g.times},
                         {"clocks_before", std::move(clocks_before)},
                         {"clock_ms", {g.clock_ms[0], g.clock_ms[1]}},
@@ -580,6 +604,12 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
                         {"aids", g.aids},
                         {"last_book", g.last_book},
                         {"book_out", g.book_out}};
+    // A variant's game (#215): its variant, start and moves apart, which a program before it does not read.
+    if (variant) {
+        j["variant"]           = std::string(study::variantName(g.variant));
+        j["variant_start_fen"] = g.start_fen;
+        j["variant_moves"]     = g.moves;
+    }
     // The pause (#218), and a counted game (#217): only when there is one, the file as before otherwise.
     if (g.paused) j["paused"] = true;
     if (g.pauses > 0) j["pauses"] = g.pauses;
@@ -625,6 +655,12 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         for (const auto& h : j.at("headers"))
             g.headers.emplace_back(h.at(0).get<std::string>(), h.at(1).get<std::string>());
         g.moves = j.at("moves").get<std::vector<std::string>>();
+        // A variant's game (#215), its start and moves where a program before it does not look.
+        if (const auto v = study::variantOfTag(j.value("variant", std::string())); v && study::lichessVariant(*v)) {
+            g.variant   = *v;
+            g.start_fen = j.value("variant_start_fen", std::string());
+            g.moves     = j.value("variant_moves", std::vector<std::string>{});
+        }
         g.times = j.value("times", std::vector<int64_t>{});
         for (const auto& c : j.value("clocks_before", nlohmann::json::array()))
             g.clocks_before.push_back({c.at(0).get<int64_t>(), c.at(1).get<int64_t>()});
@@ -673,6 +709,23 @@ std::optional<ReplayGame> keptReplay(const KeptGame& kept) {
     ReplayGame game;
     game.headers   = kept.headers;
     game.start_fen = kept.start_fen;
+    // A variant's game (#215): its moves read and played by its rules, never on chess.hpp's board.
+    if (study::lichessVariant(kept.variant)) {
+        auto board = study::VariantBoard::fromFen(kept.start_fen, kept.variant);
+        if (!board) return std::nullopt;
+        for (std::size_t i = 0; i < kept.moves.size(); ++i) {
+            const auto move = study::parseVariantUci(*board, kept.moves[i]);
+            if (!move) return std::nullopt;
+            ReplayMove m;
+            m.move    = *move;
+            m.mover   = board->sideToMoveColor();
+            m.san     = study::variantSan(*board, *move);
+            m.time_ms = kept.times[i];
+            board->play(*move);
+            game.moves.push_back(std::move(m));
+        }
+        return game;
+    }
     chess::Board board;
     board.set960(kept.chess960);
     if (!board.setFen(kept.start_fen)) return std::nullopt;

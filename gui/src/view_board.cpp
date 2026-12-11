@@ -367,7 +367,7 @@ void App::setBoardAnalysis(bool on) {
         board_.analyser->halt();
         return;
     }
-    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
+    if (board_.variantGame()) return setVariantAnalysis(true);  // by an engine that knows the variant (#215)
     if (aidsLocked()) {  // fair play (#48)
         board_.message       = TR("Locked while one of your games is played on Lichess.");
         board_.message_error = false;
@@ -497,15 +497,10 @@ void App::pollBoard() {
         if (board_.analysing) setBoardAnalysis(false);
         board_.threat_on = false;
     }
-    // A variant's game (#215): no engine of chess's analysis on it (part 3 brings one that knows the variant); its
-    // positions are never a chess::Board's.
+    // A variant's game (#215): analysed only by an engine that knows the variant, told it; its positions are never a
+    // chess::Board's, and chess's other engines wait.
     if (board_.variantGame()) {
-        if (board_.analysing) setBoardAnalysis(false);
-        board_.threat_on = false;
-        if (board_.threat.state() == Analyser::State::Searching) board_.threat.halt();
-        for (auto& a : board_.side)
-            if (a && a->state() == Analyser::State::Searching) a->halt();
-        if (board_.analyser->state() == Analyser::State::Searching) board_.analyser->halt();
+        pollVariantAnalysis();
         pollBoardPgn();
         pollBoardGames();
         pollGameReview();
@@ -892,6 +887,14 @@ void App::boardMark(chess::Square from, chess::Square to) {
 void App::boardMove(chess::Move move) {
     auto& b = board_;
     if (b.humanTurn()) {
+        // A variant's game (#215): the move in its UCI ("N@d4"), from the game's position by its rules.
+        if (b.variantGame()) {
+            const auto& game = b.match_state.current;
+            b.match->play(study::variantUci(boardPosition(game, b.variant, static_cast<int>(game.moves.size())), move));
+            b.selected.reset();
+            b.selected_drop.reset();
+            return;
+        }
         // A game against an engine with the warning (#209): the move weighed before the engine sees it.
         if (engineGameWeighs(move)) return;
         b.match->play(chess::uci::moveToUci(move, b.chess960));
@@ -2918,14 +2921,7 @@ void App::drawBoardAnalysis() {
         drawFairPlayBanner();
         return;
     }
-    if (board_.variantGame()) {  // a variant's game (#215): no engine of the library analyses it yet
-        ui::beginCard("board_analysis_variant");
-        ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextDisabled("%s", variantOffText(board_.variant, VariantOff::Analysis).c_str());
-        ImGui::PopTextWrapPos();
-        ui::endCard();
-        return;
-    }
+    if (board_.variantGame()) return drawVariantAnalysis();  // by an engine that knows the variant (#215)
     // No engine in the library: the card that offers one (M9, board 2).
     if (engines_.empty()) {
         drawFirstEngineCard(
@@ -3251,8 +3247,11 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
                              g.header(engine_game_->kept.white ? "Black" : "White") == engine_game_->kept.engine;
     const bool at_end      = b.line < 0 && b.ply == static_cast<int>(g.moves.size());
     const bool playing     = engine_game && b.match && b.match_state.running && at_end;
-    if (engine_game && (side == chess::Color::WHITE) != engine_game_->kept.white)
+    if (engine_game && (side == chess::Color::WHITE) != engine_game_->kept.white) {
         name += " · " + strengthText(engine_game_->kept.strength);
+        // Its variant (#215, mockup M28, board "Variants": "Fairy-Stockfish 14 · Elo 1600 · Crazyhouse").
+        if (study::lichessVariant(engine_game_->kept.variant)) name += " · " + variantLabel(engine_game_->kept.variant);
+    }
     // A game on Lichess (#84): the players' ratings, and the clocks as Lichess tells them, running.
     const bool online = online_game_ && online_game_->shown && online_game_->state.full;
     if (online) {
@@ -5232,7 +5231,7 @@ int App::engineThreads(const std::string& name) const {
 }
 
 void App::startBoardGames() {
-    if (variantRefuses(VariantOff::Play)) return;               // engines that play the variant: part 3 of #215
+    if (variantRefuses(VariantOff::Play)) return;               // chess's engines between them (#215)
     if (engine_game_ && engine_game_->over) closeEngineGame();  // a game against an engine ended: it gives way (#83)
     auto& b                  = board_;
     auto& s                  = b.settings;

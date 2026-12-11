@@ -162,6 +162,10 @@ struct GameEnd {
 
 // --- A position of a variant ---
 
+// How a FEN writes what chess's has not (VariantBoard::fen()): as Lichess writes it, or as the variants' published
+// standard and the engines that follow it do. They differ in three-check's checks only.
+enum class FenForm : uint8_t { Lichess, Standard };
+
 class VariantBoard {
    public:
     // The standard start, or the variant's.
@@ -178,8 +182,10 @@ class VariantBoard {
     // The position as Lichess writes it: castling rights in KQkq for rooks on their first files, by the rook's file
     // otherwise; the en passant square only when a pawn can take there; three-check's checks given after the move
     // numbers ("+1+0"); crazyhouse's reserve in brackets, White's pieces then Black's (pawns first), its promoted
-    // pieces marked "~".
-    [[nodiscard]] std::string fen() const;
+    // pieces marked "~". With FenForm::Standard, as the variant engines read it (#215): the same, but three-check's
+    // checks left, White's then Black's, after the en passant square ("2+3"), which the variants' published standard
+    // (Fairy-Stockfish's "chess variant standards", FEN page) writes and Fairy-Stockfish reads.
+    [[nodiscard]] std::string fen(FenForm form = FenForm::Lichess) const;
     // The same, without the move numbers (EPD's four fields, and the variant's).
     [[nodiscard]] std::string epd() const;
 

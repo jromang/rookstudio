@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "about": "The engines the engine picker offers, read by the program (docs/design/engine-picker.md). For each engine: its GitHub repository, its releases' tags and, by platform, its files from the fastest to the safest, each a regular expression of the whole file name ({ver}: a version) with what the processor must run (cpu_features.hpp, engine_catalogue.cpp). The program takes the first file the processor runs in the newest release that has one.",
+  "about": "The engines the engine picker offers, read by the program (docs/design/engine-picker.md). For each engine: its GitHub repository, its releases' tags and, by platform, its files from the fastest to the safest, each a regular expression of the whole file name ({ver}: a version) with what the processor must run (cpu_features.hpp, engine_catalogue.cpp). The program takes the first file the processor runs in the newest release that has one. Two keys a program of an earlier version leaves aside (#215): an engine's \"variants\", those it plays besides chess as its UCI_Variant names them, offered for them on the Play page; and its \"digests\", the size and SHA-256 of release files GitHub gives no digest for, which a download is checked against.",
   "engines": [
     {
       "id": "gaia",
@@ -287,6 +287,34 @@
           {"asset": "viridithas(-{ver})?-macos-aarch64", "needs": "arm64"}
         ]
       }
+    },
+    {
+      "id": "fairy-stockfish",
+      "name": "Fairy-Stockfish",
+      "repo": "fairy-stockfish/Fairy-Stockfish",
+      "licence": "GPL-3.0",
+      "tag": "fairy_sf_{ver}",
+      "files": {
+        "linux-x64": [
+          {"asset": "fairy-stockfish_x86-64-bmi2", "needs": "v3-fastpext"},
+          {"asset": "fairy-stockfish_x86-64-modern", "needs": "sse41-popcnt"},
+          {"asset": "fairy-stockfish_x86-64", "needs": "x86-64"}
+        ],
+        "windows-x64": [
+          {"asset": "fairy-stockfish_x86-64-bmi2\\.exe", "needs": "v3-fastpext"},
+          {"asset": "fairy-stockfish_x86-64-modern\\.exe", "needs": "sse41-popcnt"},
+          {"asset": "fairy-stockfish_x86-64\\.exe", "needs": "x86-64"}
+        ]
+      },
+      "variants": ["3check", "kingofthehill", "racingkings", "horde", "antichess", "atomic", "crazyhouse"],
+      "digests": [
+        {"tag": "fairy_sf_14", "asset": "fairy-stockfish_x86-64-bmi2", "size": 2333632, "sha256": "9c8ff22d7474100cf067a8f2a83b278619369997aa9d0e69284c465f160e3419"},
+        {"tag": "fairy_sf_14", "asset": "fairy-stockfish_x86-64-modern", "size": 2329832, "sha256": "b99d8c94215afab3726995fcd7e0b71386e54eadcc803dce246bc462a0d4e3d8"},
+        {"tag": "fairy_sf_14", "asset": "fairy-stockfish_x86-64", "size": 2337696, "sha256": "ab6b85823152e78654092dc2fbb154956a559c6ef0455d728268544390ee150f"},
+        {"tag": "fairy_sf_14", "asset": "fairy-stockfish_x86-64-bmi2.exe", "size": 1729024, "sha256": "9adeff67ff3ad8a80d9706ad4416fd2d8a34ae681a14bf424b6e176c7de916f1"},
+        {"tag": "fairy_sf_14", "asset": "fairy-stockfish_x86-64-modern.exe", "size": 1724928, "sha256": "8ee199af88faebc4c87e1cfb5fb965716ea5eaf784ce59365900c96f2937ee2d"},
+        {"tag": "fairy_sf_14", "asset": "fairy-stockfish_x86-64.exe", "size": 1735168, "sha256": "28d5c18fd7352d66800d13e1fdd57ba7d64d95c38d93642fd12cbd89e9d0ed73"}
+      ]
     }
   ],
   "networks_about": "Networks the picker offers beside the engines (#129), in a key of their own that a program of an earlier version leaves aside. GitHub gives no digest for these files: their size and SHA-256 are here, and a download is checked against them.",

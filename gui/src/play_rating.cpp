@@ -50,6 +50,7 @@ CountFacts countFacts(const KeptGame& kept) {
     f.chess960  = kept.chess960;
     f.goal      = kept.settings.goal;
     f.handicap  = kept.settings.handicap;
+    f.variant   = kept.variant;
     return f;
 }
 
@@ -62,10 +63,13 @@ CountFacts countFacts(const PlaySettings& s, const Strength& strength, const std
     f.chess960  = chess960;
     f.goal      = s.goal;
     f.handicap  = s.handicap;
+    f.variant   = study::lichessVariant(s.rules) ? s.rules : study::Variant::Standard;
     return f;
 }
 
 NotCounted whyNotCounted(const CountFacts& f) {
+    // The rules (#215): a variant's game is no chess game, which the rating is about.
+    if (study::lichessVariant(f.variant)) return NotCounted::Variant;
     // The opponent: a declared strength.
     if (f.way == PlayWay::Practical || f.strength.practical) return NotCounted::Practical;
     if (f.way == PlayWay::Tactics) return NotCounted::Tactics;
@@ -79,7 +83,6 @@ NotCounted whyNotCounted(const CountFacts& f) {
     if (f.clocks[0].none || f.clocks[1].none) return NotCounted::NoClock;
     if (!sameControl(f.clocks[0], f.clocks[1])) return NotCounted::Unequal;
     if (clockEstimateS(f.clocks[0]) < COUNT_LEAST_S) return NotCounted::Short;
-    // The variants (#215): theirs here.
     return NotCounted::None;
 }
 
@@ -149,6 +152,8 @@ std::string countText(NotCounted why, PlayWay way, int strength, const std::stri
             // What locking the aids means is said by the handicap's and the aids' cards: here only what counts.
             if (way == PlayWay::Human) return trf("Maia {0} counts for {0}.", strength);
             return trf("{} counts for {}, the Elo it is set to (UCI_Elo).", engine, strength);
+        case NotCounted::Variant:
+            return TR("Not counted: your rating against engines is a chess rating; a variant's game is not counted.");
         case NotCounted::FullStrength:
         case NotCounted::Practical:
             return TR("Not counted: at full strength, its strength is not known on your scale.");

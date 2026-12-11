@@ -61,15 +61,23 @@ std::string variantRule(Variant variant) {
     }
 }
 
+std::string variantInSentence(Variant variant) {
+    // As a player says it: "a crazyhouse game", "Chess960" kept as it is.
+    auto name = variantLabel(variant);
+    if (variant != Variant::Chess960 && !name.empty() && i18n::language() != i18n::Language::German)
+        name[0] = static_cast<char>(std::tolower(static_cast<unsigned char>(name[0])));
+    return name;
+}
+
 std::string variantOffText(Variant variant, VariantOff what) {
     // The variant's name in the sentence, as a player says it: "A crazyhouse game".
-    auto name = variantLabel(variant);
-    if (!name.empty() && i18n::language() != i18n::Language::German)
-        name[0] = static_cast<char>(std::tolower(static_cast<unsigned char>(name[0])));
+    const auto name = variantInSentence(variant);
     switch (what) {
         case VariantOff::Analysis:
-            return trf("A {} game is analysed by an engine that knows {}: the Play page's variants will bring one.",
-                       name, name);
+            return trf(
+                "A {} game is analysed by an engine that knows {}: Fairy-Stockfish, from the engine picker, or "
+                "any engine whose UCI_Variant setting offers it.",
+                name, name);
         case VariantOff::Tree:
             return trf("A {} game: the tree, the references and the opening names know chess only.", name);
         case VariantOff::Questions:
@@ -81,7 +89,10 @@ std::string variantOffText(Variant variant, VariantOff what) {
         case VariantOff::Lichess:
             return trf("A {} game: Lichess's cloud, tables, studies and sharing are left out for now.", name);
         case VariantOff::Play:
-            return trf("A {} game: playing on from it against an engine comes with the Play page's variants.", name);
+            return trf(
+                "A {} game: the Board's games between engines are chess only; the Play page plays it on "
+                "against an engine that knows it.",
+                name);
         case VariantOff::Eboard:
             return trf("A {} game: an electronic board shows no reserve nor its rules.", name);
         case VariantOff::Other:
@@ -229,6 +240,17 @@ std::optional<chess::Move> typedMove(const VariantBoard& board, std::string_view
     return std::nullopt;
 }
 
+std::vector<std::string> variantLineSan(VariantBoard board, const std::vector<std::string>& pv, std::size_t max) {
+    std::vector<std::string> out;
+    for (std::size_t i = 0; i < pv.size() && i < max; ++i) {
+        const auto move = study::parseVariantUci(board, pv[i]);
+        if (!move) break;
+        out.push_back(study::variantSan(board, *move));
+        board.play(*move);
+    }
+    return out;
+}
+
 study::GameEnd lineEnd(const ReplayGame& game, Variant variant) {
     auto board = boardPosition(game, variant, 0);
     std::vector<uint64_t> keys;
@@ -241,6 +263,41 @@ study::GameEnd lineEnd(const ReplayGame& game, Variant variant) {
     return study::gameEnd(board, keys);
 }
 
+std::string endReasonWords(study::EndReason reason) {
+    // The reasons in the interface's words (study::endReasonText()'s).
+    switch (reason) {
+        case study::EndReason::Checkmate:
+            return TR("checkmate");
+        case study::EndReason::Stalemate:
+            return TR("stalemate");
+        case study::EndReason::ThirdCheck:
+            return TR("the third check");
+        case study::EndReason::KingInCentre:
+            return TR("a king in the centre");
+        case study::EndReason::KingReachedGoal:
+            return TR("a king on the eighth rank");
+        case study::EndReason::BothKingsReachedGoal:
+            return TR("both kings on the eighth rank");
+        case study::EndReason::HordeDestroyed:
+            return TR("nothing left of the horde");
+        case study::EndReason::NoPiecesLeft:
+            return TR("no pieces left");
+        case study::EndReason::NoMove:
+            return TR("no move left");
+        case study::EndReason::KingExploded:
+            return TR("a king exploded");
+        case study::EndReason::InsufficientMaterial:
+            return TR("insufficient material");
+        case study::EndReason::FiftyMoves:
+            return TR("the 50-move rule");
+        case study::EndReason::Repetition:
+            return TR("threefold repetition");
+        case study::EndReason::None:
+            break;
+    }
+    return {};
+}
+
 std::string variantEndText(const ReplayGame& game, Variant variant) {
     std::string text = variantLabel(variant);
     const auto end   = lineEnd(game, variant);
@@ -248,38 +305,8 @@ std::string variantEndText(const ReplayGame& game, Variant variant) {
     if ((result.empty() || result == "*") && end.over()) result = std::string(end.result());
     if (!result.empty() && result != "*") text += " · " + result;
     if (!end.over()) return text;
-    // The reasons in the interface's words (study::endReasonText()'s).
-    switch (end.reason) {
-        case study::EndReason::Checkmate:
-            return text + " · " + TR("checkmate");
-        case study::EndReason::Stalemate:
-            return text + " · " + TR("stalemate");
-        case study::EndReason::ThirdCheck:
-            return text + " · " + TR("the third check");
-        case study::EndReason::KingInCentre:
-            return text + " · " + TR("a king in the centre");
-        case study::EndReason::KingReachedGoal:
-            return text + " · " + TR("a king on the eighth rank");
-        case study::EndReason::BothKingsReachedGoal:
-            return text + " · " + TR("both kings on the eighth rank");
-        case study::EndReason::HordeDestroyed:
-            return text + " · " + TR("nothing left of the horde");
-        case study::EndReason::NoPiecesLeft:
-            return text + " · " + TR("no pieces left");
-        case study::EndReason::NoMove:
-            return text + " · " + TR("no move left");
-        case study::EndReason::KingExploded:
-            return text + " · " + TR("a king exploded");
-        case study::EndReason::InsufficientMaterial:
-            return text + " · " + TR("insufficient material");
-        case study::EndReason::FiftyMoves:
-            return text + " · " + TR("the 50-move rule");
-        case study::EndReason::Repetition:
-            return text + " · " + TR("threefold repetition");
-        case study::EndReason::None:
-            break;
-    }
-    return text;
+    const auto words = endReasonWords(end.reason);
+    return words.empty() ? text : text + " · " + words;
 }
 
 int centreDistance(const VariantBoard& board, int side) {

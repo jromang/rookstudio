@@ -287,14 +287,19 @@ std::string VariantBoard::epd() const {
     return out;
 }
 
-std::string VariantBoard::fen() const {
+std::string VariantBoard::fen(FenForm form) const {
     std::string out = boardFen();
     out += stm_ == WHITE_SIDE ? " w " : " b ";
     out += castlingFen();
     out += ' ';
     out += ep_ >= 0 ? squareName(ep_) : "-";
+    // The standard's three-check: the checks each side has left to give, between the en passant square and the
+    // halfmove clock.
+    if (variant_ == Variant::ThreeCheck && form == FenForm::Standard)
+        out += ' ' + std::to_string(std::max(0, 3 - checks_[WHITE_SIDE])) + '+' +
+               std::to_string(std::max(0, 3 - checks_[BLACK_SIDE]));
     out += ' ' + std::to_string(halfmove_) + ' ' + std::to_string(fullmove_);
-    if (variant_ == Variant::ThreeCheck)
+    if (variant_ == Variant::ThreeCheck && form == FenForm::Lichess)
         out += " +" + std::to_string(checks_[WHITE_SIDE]) + "+" + std::to_string(checks_[BLACK_SIDE]);
     return out;
 }

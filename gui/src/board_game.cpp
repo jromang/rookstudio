@@ -16,6 +16,7 @@
 #include <fmt/include/fmt/ranges.h>
 
 #include "board_text.hpp"
+#include "board_variant.hpp"
 #include "endgames.hpp"
 #include "engine_remarks.hpp"
 #include "engines.hpp"
@@ -528,6 +529,12 @@ bool EnginePlayer::alive() const { return process_.running(); }
 
 bool EnginePlayer::has(const std::string& option) const {
     return std::find(options_.begin(), options_.end(), option) != options_.end();
+}
+
+bool EnginePlayer::playsVariant(std::string_view uci_name) const {
+    for (const auto& o : option_infos_)
+        if (o.name == "UCI_Variant") return std::find(o.vars.begin(), o.vars.end(), uci_name) != o.vars.end();
+    return false;
 }
 
 void EnginePlayer::setOption(const std::string& name, const std::string& value) {
@@ -1068,21 +1075,26 @@ bool BoardMatch::running() const {
 
 void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setup, std::filesystem::path pgn) {
     // A player computed in the program (#129) is the user's opponent.
-    const bool in_process = setup.human >= 0 && static_cast<bool>(setup.in_process);
+    // A computed player knows chess only (#215): never in a variant's game.
+    const bool in_process =
+        setup.human >= 0 && static_cast<bool>(setup.in_process) && !study::lichessVariant(setup.variant);
     Player one(first, stop_, resign_, takeback_, pause_, move_now_, setup.human == 0 ? &seat_ : nullptr, in_process);
     Player two(second, stop_, resign_, takeback_, pause_, move_now_, setup.human == 1 ? &seat_ : nullptr, in_process);
+    // A variant's game (#215): its positions on a VariantBoard, never on chess.hpp's board; no computed player, no
+    // practical chances, no tactics left (chess's).
+    const bool variant = study::lichessVariant(setup.variant);
     chess::Board in_process_start;  // the game's start, for the moves asked of it
     in_process_start.set960(setup.chess960);
-    in_process_start.setFen(setup.fen);
+    if (!variant) in_process_start.setFen(setup.fen);
     // While the user plays, what the engine thinks is not shown: its scores come with the finished game.
     const bool hide = setup.human >= 0;
     // An engine playing for practical chances (#129), the user's opponent.
-    const bool chances = setup.human >= 0 && setup.chances.on && !in_process;
+    const bool chances = setup.human >= 0 && setup.chances.on && !in_process && !variant;
     // An engine leaving the user tactics (#216), the user's opponent: its checker, started with the game. Without it
     // the engine plays as any, and the game's card says why.
     std::unique_ptr<EnginePlayer> checker;
     std::string checker_error;
-    if (setup.human >= 0 && setup.tactics.on && !in_process && !chances) {
+    if (setup.human >= 0 && setup.tactics.on && !in_process && !chances && !variant) {
         checker = std::make_unique<EnginePlayer>(setup.tactics.checker, stop_,
                                                  [this] { return resign_ || takeback_ || pause_ || move_now_; });
         if (!checker->start(setup.chess960, checker_error, tacticsCheckerOptions())) {
@@ -1097,8 +1109,18 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     // Thinking on the user's time (#218): its Ponder option, when it has one.
     std::vector<std::pair<std::string, std::string>> more;
     if (setup.ponder && setup.human >= 0) more.emplace_back("Ponder", "true");
+    // A variant (#215): told to the engines before they are ready, as Fairy-Stockfish names it.
+    if (variant) more.emplace_back("UCI_Variant", std::string(study::uciVariantName(setup.variant)));
+    // Its start, read once: the variant's own, or the position given in either of its FEN forms.
+    std::optional<study::VariantBoard> vstart;
+    if (variant)
+        vstart = setup.fen.empty() ? std::optional<study::VariantBoard>(study::VariantBoard(setup.variant))
+                                   : study::VariantBoard::fromFen(setup.fen, setup.variant);
     std::string error;
-    if (!one.start(setup.chess960, error, more) || !two.start(setup.chess960, error, more)) {
+    if (variant && !vstart)
+        error = trf("The game's start is no position of {}: {}", variantInSentence(setup.variant), setup.fen);
+    if (!error.empty() || !one.start(setup.chess960 && !variant, error, more) ||
+        !two.start(setup.chess960 && !variant, error, more)) {
         update([&](State& s) {
             s.error   = stop_ ? std::string() : error;
             s.running = false;
@@ -1107,6 +1129,29 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         two.quit();
         return;
     }
+    // Each engine of a variant's game plays it: its UCI_Variant lists the variant.
+    if (variant) {
+        for (Player* p : {&one, &two}) {
+            if (p->human() || p->inProcess() || p->engine().playsVariant(study::uciVariantName(setup.variant)))
+                continue;
+            update([&](State& s) {
+                s.error =
+                    trf("{} does not play {}: its UCI_Variant setting does not offer it. Fairy-Stockfish does, "
+                        "from the engine picker.",
+                        p->engine().entry().name, variantInSentence(setup.variant));
+                s.running = false;
+            });
+            one.quit();
+            two.quit();
+            return;
+        }
+    }
+    // Sent to the engines from the variant's start as "startpos", else as the standard's FEN (#215).
+    std::string variant_position;
+    if (vstart)
+        variant_position = *vstart == study::VariantBoard(setup.variant)
+                               ? std::string("position startpos")
+                               : "position fen " + vstart->fen(study::FenForm::Standard);
 
     const int games = setup.pair ? 2 : 1;
     for (int g = 0; g < games && !stop_; ++g) {
@@ -1122,7 +1167,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                                                    g == 0 ? setup.nodes[1] : setup.nodes[0]};
 
         ReplayGame game;
-        game.start_fen = setup.fen;
+        game.start_fen = variant ? vstart->fen() : setup.fen;
         game.headers   = {{"Event", setup.event.empty() ? std::string("RookStudio board game") : setup.event},
                           {"Site", "?"},
                           {"Date", today()},
@@ -1142,13 +1187,14 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             if (!d0.empty()) game.headers.emplace_back("WhiteTimeDelay", d0);
             if (!d1.empty()) game.headers.emplace_back("BlackTimeDelay", d1);
         }
+        if (variant) game.headers.emplace_back("Variant", std::string(study::variantName(setup.variant)));  // (#215)
         for (const auto& tag : setup.tags) game.headers.push_back(tag);
         std::array<int64_t, 2> clock_ms = {clockStartMs(controls[0]), clockStartMs(controls[1])};
         // The user's side: the first has White in the first game.
         std::optional<chess::Color> you;
         if (setup.human >= 0) you = (setup.human == 0) == (g == 0) ? chess::Color::WHITE : chess::Color::BLACK;
         // The engine's openings, until they have no move (#83); what a move taken back takes back with it.
-        bool book_on    = static_cast<bool>(setup.book) && you.has_value();
+        bool book_on    = static_cast<bool>(setup.book) && you.has_value() && !variant;  // chess's openings only
         int last_book   = -1;
         int book_out_at = -1;  // the ply they had no move at
         std::vector<std::array<int64_t, 2>> clocks_before;
@@ -1181,13 +1227,22 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
 
         chess::Board board;
         board.set960(setup.chess960);
-        board.setFen(setup.fen);
+        // A variant's position and the keys of those before it, for the repetition (#215); chess's board unused then.
+        std::optional<study::VariantBoard> vboard = vstart;
+        std::vector<uint64_t> keys;
+        if (!variant) board.setFen(setup.fen);
         std::vector<std::string> moves;
         // A game resumed (#83): its moves so far, its clocks and what it had taken back.
         if (setup.resume && g == 0) {
             game = *setup.resume;
-            if (game.start_fen.empty()) game.start_fen = setup.fen;
+            if (game.start_fen.empty()) game.start_fen = variant ? vstart->fen() : setup.fen;
             for (const auto& m : game.moves) {
+                if (vboard) {
+                    moves.push_back(study::variantUci(*vboard, m.move));
+                    keys.push_back(vboard->key());
+                    vboard->play(m.move);
+                    continue;
+                }
                 moves.push_back(chess::uci::moveToUci(m.move, setup.chess960));
                 board.makeMove<true>(m.move);
             }
@@ -1238,7 +1293,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             stop_  = true;
         }
         const auto positionOf = [&](const std::vector<std::string>& line) {
-            std::string position = "position fen " + setup.fen;
+            std::string position = variant ? variant_position : "position fen " + setup.fen;
             if (!line.empty()) {
                 position += " moves";
                 for (const auto& m : line) position += " " + m;
@@ -1247,8 +1302,15 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         };
 
         while (!stop_) {
-            const auto [why, outcome] = board.isGameOver();
-            if (outcome != chess::GameResult::NONE) {
+            if (vboard) {
+                // A variant's end by its rules: its own (the third check, a king in the centre or exploded…), a mate,
+                // the draws as it has them, the third repetition (#215).
+                if (const auto end = study::gameEnd(*vboard, keys); end.over()) {
+                    result = std::string(end.result());
+                    reason = endReasonWords(end.reason);
+                    break;
+                }
+            } else if (const auto [why, outcome] = board.isGameOver(); outcome != chess::GameResult::NONE) {
                 const bool mated = why == chess::GameResultReason::CHECKMATE;
                 result           = mated ? (board.sideToMove() == chess::Color::WHITE ? "0-1" : "1-0") : "1/2-1/2";
                 reason           = mated                                                   ? TR("checkmate")
@@ -1263,7 +1325,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 reason = TR("game too long");
                 break;
             }
-            const auto stm       = board.sideToMove();
+            const auto stm       = vboard ? vboard->sideToMoveColor() : board.sideToMove();
             const int side       = stm == chess::Color::WHITE ? 0 : 1;
             const auto at        = static_cast<std::size_t>(side);
             Player& player       = side == 0 ? white : black;
@@ -1471,8 +1533,17 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     moves.resize(keep);
                     engine_cp.resize(std::min(engine_cp.size(), keep));
                     clocks_before.resize(std::min(clocks_before.size(), keep));
-                    board.setFen(setup.fen);
-                    for (const auto& m : game.moves) board.makeMove<true>(m.move);
+                    if (vboard) {
+                        vboard = vstart;
+                        keys.clear();
+                        for (const auto& m : game.moves) {
+                            keys.push_back(vboard->key());
+                            vboard->play(m.move);
+                        }
+                    } else {
+                        board.setFen(setup.fen);
+                        for (const auto& m : game.moves) board.makeMove<true>(m.move);
+                    }
                     ++takebacks;
                     // The tactics left after it are gone with it (#216).
                     std::erase_if(tactics_left, [&](const TacticLeft& t) { return t.ply >= last; });
@@ -1501,20 +1572,40 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 continue;
             }
             const char* winner = side == 0 ? "0-1" : "1-0";
+            // A variant's flag fall (#215): drawn when the other side cannot win, as its rules have it.
+            const auto onTime = [&] {
+                if (vboard && vboard->cannotWin(1 - side)) {
+                    result = "1/2-1/2";
+                    reason = trf("{} ran out of time; {} cannot win", name, side == 0 ? black_name : white_name);
+                } else {
+                    result = winner;
+                    reason = trf("{} loses on time", name);
+                }
+            };
             if (!move) {
-                result = winner;
-                reason = player.alive() ? trf("{} loses on time", name) : trf("{}'s engine stopped", name);
+                if (player.alive()) {
+                    onTime();
+                } else {
+                    result = winner;
+                    reason = trf("{}'s engine stopped", name);
+                }
                 break;
             }
             if (!fixed_engine && clockLost(controls[at], made[at], clock_ms[at], spent)) {
-                result = winner;
-                reason = trf("{} loses on time", name);
+                onTime();
                 break;
             }
-            const auto parsed = chess::uci::uciToMove(board, *move);
-            chess::Movelist legal;
-            chess::movegen::legalmoves(legal, board);
-            if (parsed == chess::Move::NO_MOVE || std::find(legal.begin(), legal.end(), parsed) == legal.end()) {
+            chess::Move parsed = chess::Move::NO_MOVE;
+            if (vboard) {
+                // A variant's move, a drop among them ("N@d4"), read by its rules (#215).
+                if (const auto m = study::parseVariantUci(*vboard, *move)) parsed = *m;
+            } else {
+                parsed = chess::uci::uciToMove(board, *move);
+                chess::Movelist legal;
+                chess::movegen::legalmoves(legal, board);
+                if (std::find(legal.begin(), legal.end(), parsed) == legal.end()) parsed = chess::Move::NO_MOVE;
+            }
+            if (parsed == chess::Move::NO_MOVE) {
                 result = winner;
                 reason = trf("illegal move {} by {}", *move, name);
                 break;
@@ -1539,7 +1630,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             }
             // The user's move: the reply the engine pondered on, or another one, its search then stopped (#218).
             if (ponderer && you && stm == *you && ponderer->pondering()) {
-                if (!expected.empty() && chess::uci::uciToMove(board, expected) == parsed)
+                if (!expected.empty() && (vboard ? study::parseVariantUci(*vboard, expected) == parsed
+                                                 : chess::uci::uciToMove(board, expected) == parsed))
                     ponder_hit = true;
                 else
                     stopPonder();
@@ -1550,7 +1642,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             ReplayMove played;
             played.move    = parsed;
             played.mover   = stm;
-            played.san     = chess::uci::moveToSan(board, parsed);
+            played.san     = vboard ? study::variantSan(*vboard, parsed) : chess::uci::moveToSan(board, parsed);
             played.time_ms = spent;
             // Periods or a delay (#218): the clock after the move written with it ([%clk]), which the game's PGN does
             // not otherwise give; a clock as before, as before.
@@ -1569,8 +1661,14 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             const bool left_one = leaving && !book_move && leaving->move == *move;
             if (left_one) tactics_left.push_back(*leaving);
             leaving.reset();
-            moves.push_back(chess::uci::moveToUci(parsed, setup.chess960));
-            board.makeMove<true>(parsed);
+            if (vboard) {
+                moves.push_back(study::variantUci(*vboard, parsed));
+                keys.push_back(vboard->key());
+                vboard->play(parsed);
+            } else {
+                moves.push_back(chess::uci::moveToUci(parsed, setup.chess960));
+                board.makeMove<true>(parsed);
+            }
             game.moves.push_back(played);
             // Its evaluation, for the opponent's remarks (#220): not a move from its openings, nor one leaving a tactic
             // (the check's score, not its own).
@@ -1579,23 +1677,36 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             // The engine's move: it thinks on the user's time, on the reply it expects, when that reply leaves the game
             // going (#218). Its clock does not run meanwhile; what it expects and what it finds are never shown.
             if (ponderer && engine_up && !book_move) {
-                expected         = ponderer->ponderMove();
-                const auto reply = expected.empty() ? chess::Move::NO_MOVE : chess::uci::uciToMove(board, expected);
-                chess::Movelist replies;
-                chess::movegen::legalmoves(replies, board);
+                expected     = ponderer->ponderMove();
                 bool goes_on = false;
-                if (reply != chess::Move::NO_MOVE &&
-                    std::find(replies.begin(), replies.end(), reply) != replies.end()) {
-                    auto after = board;
-                    after.makeMove<true>(reply);
-                    goes_on = after.isGameOver().second == chess::GameResult::NONE;
+                std::string reply_uci;
+                if (vboard) {
+                    // A variant's reply, by its rules (#215).
+                    if (const auto reply =
+                            expected.empty() ? std::nullopt : study::parseVariantUci(*vboard, expected)) {
+                        auto after_keys = keys;
+                        after_keys.push_back(vboard->key());
+                        goes_on   = !study::gameEnd(vboard->after(*reply), after_keys).over();
+                        reply_uci = study::variantUci(*vboard, *reply);
+                    }
+                } else {
+                    const auto reply = expected.empty() ? chess::Move::NO_MOVE : chess::uci::uciToMove(board, expected);
+                    chess::Movelist replies;
+                    chess::movegen::legalmoves(replies, board);
+                    if (reply != chess::Move::NO_MOVE &&
+                        std::find(replies.begin(), replies.end(), reply) != replies.end()) {
+                        auto after = board;
+                        after.makeMove<true>(reply);
+                        goes_on   = after.isGameOver().second == chess::GameResult::NONE;
+                        reply_uci = chess::uci::moveToUci(reply, setup.chess960);
+                    }
                 }
                 if (goes_on) {
                     auto next = made;
                     ++next[at];
                     const auto go = clockGo(controls, clock_ms, next, side);
                     auto line     = moves;
-                    line.push_back(chess::uci::moveToUci(reply, setup.chess960));
+                    line.push_back(reply_uci);
                     ponderer->ponder(positionOf(line), withNodes("go ponder" + go.substr(2)));
                 } else {
                     expected.clear();
@@ -1628,7 +1739,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         std::string written;
         if (!pgn.empty()) {
             try {
-                tour::appendShared(pgn, gamePgn(game, setup.chess960));
+                tour::appendShared(
+                    pgn, variant ? gamePgn(GameTree{game, {}}, setup.variant) : gamePgn(game, setup.chess960));
             } catch (const std::exception& e) {
                 written = trf("Cannot write {}: {}", pgn.string(), e.what());
             }

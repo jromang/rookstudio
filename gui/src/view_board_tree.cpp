@@ -660,11 +660,13 @@ void App::drawChessTabs(bool notation) {
     const bool game     = position || gameLocked();
     // A game against an engine (#83): every tab but the notation hidden until its end, unless shown.
     const bool playing = engineGameHidesAids();
-    // A variant's game (#215): every tab but the notation, chess's (the Analysis tab opens to an engine that knows the
-    // variant, the Play page's next step).
-    const bool variant = board_.variantGame();
-    const auto locked  = [&](int tab) {
-        return ((live || playing || variant) && tab != 0) || (position && (tab == 1 || tab == 5)) || (game && tab == 4);
+    // A variant's game (#215): every tab but the notation, chess's; the Analysis tab opens when an engine of the
+    // library knows the variant (its UCI_Variant), and says how to get one otherwise.
+    const bool variant         = board_.variantGame();
+    const bool variant_engines = variant && variantAnalysisEngine(board_.variant) != nullptr;
+    const auto locked          = [&](int tab) {
+        return ((live || playing) && tab != 0) || (variant && tab != 0 && !(tab == 1 && variant_engines)) ||
+               (position && (tab == 1 || tab == 5)) || (game && tab == 4);
     };
     // Why a tab is locked for a variant's game, at the cursor and in its place.
     const auto variant_reason = [&](int tab) {
@@ -710,6 +712,10 @@ void App::drawChessTabs(bool notation) {
             ImGui::PushTextWrapPos(0.0f);
             ImGui::TextDisabled("%s", variant_reason(board_side_tab_).c_str());
             ImGui::PopTextWrapPos();
+            // No engine of the library knows it: Fairy-Stockfish offered in place, Enter downloading it.
+            if (board_side_tab_ == 1)
+                (void)drawVariantEngineOffer(
+                    board_.variant, keyboard::plain() && keyboard::enterPressed() && !ImGui::IsAnyItemActive(), false);
         } else if (playing && !live && !position && !(game && board_side_tab_ == 4)) {
             drawEngineGameBanner();
         } else {
@@ -723,6 +729,11 @@ void App::drawChessTabs(bool notation) {
             drawBoardMoves(std::max(px(160), ImGui::GetContentRegionAvail().y));
             break;
         case 1: {
+            // A variant's game (#215): its own analysis, by an engine that knows the variant; chess's cards stay off.
+            if (board_.variantGame()) {
+                drawVariantAnalysis();
+                break;
+            }
             drawBoardOnline();  // Lichess's tables and cloud, when the user has chosen them (M4, board 5)
             drawBoardKept();    // the position analysed before, by any move order (#200)
             drawSideBySide();   // up to four engines side by side (#78, M11 board 3)

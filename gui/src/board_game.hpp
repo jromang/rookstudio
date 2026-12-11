@@ -24,6 +24,7 @@
 
 #include <json.hpp>
 #include <study/maia.hpp>
+#include <study/variant.hpp>
 
 #include "engine_client.hpp"
 #include "model.hpp"
@@ -130,6 +131,13 @@ struct BoardMatchSetup {
     bool pair = false;  // a second game, the colours reversed
     std::string fen;    // the start position
     bool chess960 = false;
+    // One of Lichess's variants (#215, mockup M28, point 8), played by its rules (study/variant.hpp): the engines are
+    // told it (UCI_Variant, as Fairy-Stockfish names it) and must list it among their UCI_Variant values; its start
+    // sent as "position startpos" when the game starts from the variant's own, else as the standard's FEN
+    // (FenForm::Standard); its moves read and played on a VariantBoard, never on a chess::Board, its end by its rules
+    // (gameEnd()), a flag fall drawn when the other side cannot win; written with its Variant tag. Chess and Chess960
+    // as before: Standard (with `chess960`). No openings, no computed player, no practical chances nor tactics left.
+    study::Variant variant = study::Variant::Standard;
     // The user plays one side: 0 the first (White in the first game), 1 the second; -1 two engines. Its entry is only
     // the name its games give it.
     int human = -1;
@@ -245,6 +253,8 @@ class EnginePlayer {
     [[nodiscard]] bool alive() const;
     // An option the engine named at its start.
     [[nodiscard]] bool has(const std::string& option) const;
+    // Whether its UCI_Variant option, as it named it at its start, lists `uci_name` ("3check", "crazyhouse"...).
+    [[nodiscard]] bool playsVariant(std::string_view uci_name) const;
     // Between two searches, an option it has set (#129: MultiPV); the largest value a spin option takes, 0 for none.
     void setOption(const std::string& name, const std::string& value);
     [[nodiscard]] int optionMax(const std::string& option) const;

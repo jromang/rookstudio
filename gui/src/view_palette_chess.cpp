@@ -27,6 +27,7 @@
 #include "lichess_tv_page.hpp"
 #include "live_guess.hpp"
 #include "notation_view.hpp"
+#include "play_rules.hpp"
 #include "repertoire_training_page.hpp"
 #include "training_page.hpp"
 #include "ui.hpp"
@@ -451,6 +452,12 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             keys::name("guess_next"), [this] { toggleLiveGuess(); });
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
+    // The rules (#215): the Play page with Chess960 or one of Lichess's variants chosen.
+    for (const auto rules : playRules()) {
+        if (rules == study::Variant::Standard) continue;
+        add(trf("Play {} against an engine", variantInSentence(rules)), where(Page::Play),
+            [this, rules] { choosePlayRules(rules); });
+    }
     // The human-like opponent (#129): the Play page, its way of playing "Like a human".
     add(TR("Play against a human-like opponent"), where(Page::Play), [this] {
         playSettings().way  = PlayWay::Human;

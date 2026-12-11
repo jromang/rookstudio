@@ -18,6 +18,7 @@
 #include "hint_ladder.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
+#include "play_rules.hpp"
 #include "played_positions.hpp"
 #include "tablebases.hpp"
 #include "training_page.hpp"
@@ -71,8 +72,25 @@ std::string gradeLabel(const GradedMove& g) {
 // The sheet
 
 void App::playBoardPosition() {
-    if (variantRefuses(VariantOff::Play)) return;  // part 3 of #215 plays a variant's position
-    auto& s      = playSettings();
+    auto& s = playSettings();
+    // A variant's game (#215): the Play page with its variant and the Board's position, the user the side to move;
+    // no goal (its grades are chess's).
+    if (board_.variantGame()) {
+        s.rules      = board_.variant;
+        s.from_board = true;
+        s.pawn_game.clear();
+        s.handicap = Handicap::None;
+        s.goal     = PlayGoal::None;
+        s.colour   = boardPosition(board_.game, board_.variant, board_.ply).sideToMove() == study::WHITE_SIDE ? 0 : 1;
+        s.part     = 0;
+        play_part_ = 0;
+        savePlaySettings();
+        page_ = Page::Play;
+        followPage();
+        return;
+    }
+    if (study::lichessVariant(s.rules)) s.rules = study::Variant::Standard;  // a chess position: chess's rules
+    s.pawn_game.clear();
     s.from_board = true;
     s.handicap   = Handicap::None;
     // The user plays the side to move, the goal proposed once the analysis engine has evaluated the position.
@@ -125,7 +143,9 @@ void App::drawPlayGoal(PlaySettings& s, bool& changed) {
     ImGui::TextUnformatted(TR("The goal"));
     ImGui::PopFont();
     const auto* engine  = analysisEngine();
-    const bool chess960 = s.from_board && board_.chess960;
+    // The rules (#215): no goal in a variant nor in Chess960, said with why.
+    const auto rules_off = goalOff(s.rules);
+    const bool chess960  = !rules_off.empty() || (s.from_board && board_.chess960);
     // The start, and its evaluation for the side the user plays (the side to move when at random).
     const auto fen = playStartFen(s, s.colour == 1 ? chess::Color::WHITE : chess::Color::BLACK, nullptr);
     std::optional<int> cp;
@@ -163,7 +183,9 @@ void App::drawPlayGoal(PlaySettings& s, bool& changed) {
                 true);
         ImGui::PopTextWrapPos();
     } else if (chess960) {
-        ImGui::TextDisabled("%s", TR("No goal in Chess960."));
+        ImGui::PushTextWrapPos();
+        ImGui::TextDisabled("%s", rules_off.empty() ? TR("No goal in Chess960.") : rules_off.c_str());
+        ImGui::PopTextWrapPos();
     } else if (s.goal != PlayGoal::None) {
         ImGui::AlignTextToFramePadding();
         ImGui::TextDisabled("%s", TR("Over"));
@@ -305,6 +327,17 @@ void App::engineGameScript() {
     auto& b         = board_;
     const auto& st  = b.match_state;
     const int plies = static_cast<int>(st.current.moves.size());
+    // A variant's game (#215): nothing searches while the user thinks; each move played at their turn, by its rules
+    // ("P_d6" a drop: a --shot's word holds no '@').
+    if (study::lichessVariant(g.kept.variant)) {
+        if (g.script.empty() || !b.match || !st.running || !b.humanTurn()) return;
+        auto uci = g.script.front();
+        g.script.pop_front();
+        std::replace(uci.begin(), uci.end(), '_', '@');
+        if (const auto move = study::parseVariantUci(boardPosition(st.current, b.variant, plies), uci))
+            boardMove(*move);
+        return;
+    }
     // The moves a --focus word plays, each once the search has looked a second at least: a goal's (#208), or the
     // opponent's remarks' praise (#220).
     if (!g.script.empty() && b.match && st.running && b.humanTurn() && !g.pending && !g.held && g.hint &&

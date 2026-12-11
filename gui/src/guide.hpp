@@ -187,6 +187,12 @@ inline constexpr const char* RatingAgainstEngines = "rating-against-engines";
 // (one every three moves, none under 30 s, never in a counted game nor on Lichess, after a tactic left), where they
 // show, what they cost. Added to allTopics() by the guide's commit of batch 9.
 inline constexpr const char* EngineRemarks      = "engine-remarks";
+// The variants (#215): the Play page's rules (Chess960 by its number, Lichess's seven against an engine that knows
+// them, Fairy-Stockfish offered, the pawn games of "From", what a variant turns off and why); the Board's and the
+// databases' part (a variant's game opened, its drops, its extras drawn, its end, its analysis by an engine that knows
+// it, the Variant column and filter, what an older RookStudio shows of such a database). Added to allTopics() by the
+// guide's commit of batch 9.
+inline constexpr const char* Variants           = "variants";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

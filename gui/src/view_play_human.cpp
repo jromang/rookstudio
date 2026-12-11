@@ -17,6 +17,7 @@
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "maia_play.hpp"
+#include "play_rules.hpp"
 #include "tablebases.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
@@ -215,10 +216,17 @@ void App::drawPlayWay(PlaySettings& s, bool& changed) {
         const char* label = TR(w.label);
         if (!first) ui::sameLineOrWrap(ImGui::CalcTextSize(label).x + px(24), px(4));
         first = false;
-        if (chip(label, s.way == w.way, fmt::format("play_way{}", static_cast<int>(w.way)).c_str()) && s.way != w.way) {
+        // The rules (#215): a way of chess's own greyed in a variant (Maia in Chess960 too), with why.
+        const auto off = wayOff(s.rules, w.way);
+        ImGui::BeginDisabled(!off.empty());
+        if (chip(label, s.way == w.way && off.empty(), fmt::format("play_way{}", static_cast<int>(w.way)).c_str()) &&
+            s.way != w.way) {
             s.way   = w.way;
             changed = true;
         }
+        ImGui::EndDisabled();
+        if (!off.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", off.c_str());
     }
     ImGui::PushTextWrapPos();
     wrapped(trf(playWayInfo(s.way).text, humanBand()));

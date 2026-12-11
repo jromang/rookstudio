@@ -424,6 +424,33 @@ that exists in the release.
 | Astra | h1me01/Astra, GPL-3.0 | `7.0` 2026-05-26 | `astra-7.0-{avx512-vnni,avx512,avx2-bmi2,avx2}.exe` | `astra-{ver}-(avx512-vnni\|avx512\|avx2-bmi2\|avx2)\.exe` | v4-vnni / v4 / v3-fastpext / v3 (from names) | yes | 1 release in the last 12 months |
 | Clover | lucametehau/CloverEngine, GPL-3.0 | `v9.1` 2025-09-14 | `Clover.9.1-avx512.exe`, `Clover.9.1-avx2.exe`, `Clover.9.1-old.exe` | `Clover\.{ver}-(avx512\|avx2\|old)\.exe` | avx2 = `core-avx2`; old = `core2` (SSSE3); **avx512 built with `-march=native`** on the author's PC + AVX512F/BW/DQ (exact need unknown) | yes | author paused development |
 
+### 5.3 Fairy-Stockfish — `fairy-stockfish/Fairy-Stockfish` (the variants, #215, added 11 December 2026)
+
+- GPL-3.0. Kept for the variants of the Play page (mockup M28, point 7): it plays Lichess's seven (`UCI_Variant`
+  values `3check`, `kingofthehill`, `racingkings`, `horde`, `antichess`, `atomic`, `crazyhouse`), and chess.
+- Latest proper release **`fairy_sf_14`, 2021-09-10**. Tag pattern `fairy_sf_{ver}`: `fairy_sf_14`, `fairy_sf_13`,
+  `fairy_sf_11` read; `fairy_sf_13_1`, `fairy_sf_11_2` (versions written with `_`) do not, nor **`fairy_sf_14_0_1_xq`**
+  (2021-11-19), GitHub's "latest": a side release for Xiangqi and Janggi with large-board builds only (25 MB, their
+  networks embedded) and two `.nnue` files, which the picker leaves out (the second request, the 20 latest, finds
+  `fairy_sf_14`).
+- Assets: `fairy-stockfish_x86-64{,-modern,-bmi2}` and the same `.exe` (8×8 boards: the variants of Lichess), beside
+  `fairy-stockfish-largeboard_*` (boards up to 12×10) and `variants.ini`. `bmi2` = AVX2 + BMI2 (pext: `v3-fastpext`),
+  `modern` = `sse41-popcnt`, plain = `x86-64`. Linux about 2.3 MB, Windows 1.7 MB. **No macOS build**: the picker and
+  the Play page say so, and one the user built, or installed with a package manager, is added by hand.
+- **No digest** (2021): the catalogue's `digests` carry each file's size and SHA-256, computed from the release's files
+  downloaded on 11 December 2026, and a download is checked against them.
+- Its options (as Fairy-Stockfish 14 answers `uci`): `UCI_Variant` (its 70 variants), `UCI_Chess960`, `UCI_Elo` 500 to
+  2850 with `UCI_LimitStrength`, `Skill Level`, `MultiPV` up to 500, `Ponder`, `Use NNUE` (no network embedded: its
+  classical evaluation for the variants unless `EvalFile` names one), `VariantPath`.
+- FEN: it reads the variants' published standard (Fairy-Stockfish's "chess variant standards", FEN page): three-check's
+  checks left after the en passant square (`3+3`), crazyhouse's reserve in brackets, promoted pieces suffixed `~`;
+  Lichess's `+1+0` form is read too. RookStudio sends `position startpos` from a variant's start, else the standard's
+  form (`VariantBoard::fen(FenForm::Standard)`); drops in UCI are `P@e4`.
+- Two keys of the catalogue (format 1 still) carry this, which a program of an earlier version leaves aside: an
+  engine's `variants` (offered for them on the Play page before it is downloaded) and `digests`. RookStudio
+  0.7.0-preview.14 reads the catalogue with the entry and offers Fairy-Stockfish in its picker as a chess engine (its
+  `UCI_Variant` default is `chess`), its download checked by size only, as GitHub gives no digest.
+
 ---
 
 ## 6. Pitfalls the picker should handle

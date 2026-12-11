@@ -939,5 +939,170 @@
     }
    ]
   }
+ ],
+ "fairy-stockfish": [
+  {
+   "tag_name": "fairy_sf_14_0_1_xq",
+   "published_at": "2021-11-19T15:05:46Z",
+   "draft": false,
+   "prerelease": false,
+   "assets": [
+    {
+     "name": "fairy-stockfish-largeboard_x86-64",
+     "state": "uploaded",
+     "size": 25060208,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-bmi2",
+     "state": "uploaded",
+     "size": 25001768,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64-bmi2"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-bmi2.exe",
+     "state": "uploaded",
+     "size": 24401920,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64-bmi2.exe"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-modern",
+     "state": "uploaded",
+     "size": 25035432,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64-modern"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-modern.exe",
+     "state": "uploaded",
+     "size": 24434688,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64-modern.exe"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64.exe",
+     "state": "uploaded",
+     "size": 24458752,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64.exe"
+    },
+    {
+     "name": "janggi-85de3dae670a.nnue",
+     "state": "uploaded",
+     "size": 11261915,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/janggi-85de3dae670a.nnue"
+    },
+    {
+     "name": "xiangqi-83f16c17fe26.nnue",
+     "state": "uploaded",
+     "size": 11261915,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/xiangqi-83f16c17fe26.nnue"
+    }
+   ]
+  },
+  {
+   "tag_name": "fairy_sf_14",
+   "published_at": "2021-09-10T16:02:00Z",
+   "draft": false,
+   "prerelease": false,
+   "assets": [
+    {
+     "name": "fairy-stockfish-largeboard_x86-64",
+     "state": "uploaded",
+     "size": 2527680,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-bmi2",
+     "state": "uploaded",
+     "size": 2469296,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-bmi2"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-bmi2.exe",
+     "state": "uploaded",
+     "size": 1868288,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-bmi2.exe"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-modern",
+     "state": "uploaded",
+     "size": 2506888,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-modern"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64-modern.exe",
+     "state": "uploaded",
+     "size": 1906688,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-modern.exe"
+    },
+    {
+     "name": "fairy-stockfish-largeboard_x86-64.exe",
+     "state": "uploaded",
+     "size": 1930240,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64.exe"
+    },
+    {
+     "name": "fairy-stockfish_x86-64",
+     "state": "uploaded",
+     "size": 2337696,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish_x86-64"
+    },
+    {
+     "name": "fairy-stockfish_x86-64-bmi2",
+     "state": "uploaded",
+     "size": 2333632,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish_x86-64-bmi2"
+    },
+    {
+     "name": "fairy-stockfish_x86-64-bmi2.exe",
+     "state": "uploaded",
+     "size": 1729024,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish_x86-64-bmi2.exe"
+    },
+    {
+     "name": "fairy-stockfish_x86-64-modern",
+     "state": "uploaded",
+     "size": 2329832,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish_x86-64-modern"
+    },
+    {
+     "name": "fairy-stockfish_x86-64-modern.exe",
+     "state": "uploaded",
+     "size": 1724928,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish_x86-64-modern.exe"
+    },
+    {
+     "name": "fairy-stockfish_x86-64.exe",
+     "state": "uploaded",
+     "size": 1735168,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish_x86-64.exe"
+    },
+    {
+     "name": "variants.ini",
+     "state": "uploaded",
+     "size": 24948,
+     "digest": null,
+     "browser_download_url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/variants.ini"
+    }
+   ]
+  }
  ]
 }

@@ -17,6 +17,16 @@
 
 namespace fcg::catalogue {
 
+// A file of a release the catalogue gives the size and hash of (#215): GitHub keeps no digest for files sent before
+// June 2025, so that a download of one is checked against these. In the engine's "digests", which a program of an
+// earlier version leaves aside.
+struct FileDigest {
+    std::string tag;     // the release: "fairy_sf_14"
+    std::string asset;   // its file: "fairy-stockfish_x86-64-bmi2"
+    uint64_t size = 0;   // its bytes
+    std::string sha256;  // hexadecimal
+};
+
 // One of an engine's files for a platform.
 struct BuildFile {
     std::string asset;   // a regular expression of the whole file name, {ver} standing for a version
@@ -35,9 +45,19 @@ struct Engine {
     // By platform ("linux-x64", "linux-arm64", "windows-x64", "windows-arm64", "macos-x64", "macos-arm64"), the
     // fastest file first.
     std::map<std::string, std::vector<BuildFile>, std::less<>> files;
+    // The variants it plays besides chess (#215), as its UCI_Variant names them ("3check", "crazyhouse"...): the Play
+    // page offers it for them before it is downloaded. In the engine's "variants", which a program of an earlier
+    // version leaves aside: there it is a chess engine.
+    std::vector<std::string> variants;
+    // The size and hash of files GitHub gives none for (#215).
+    std::vector<FileDigest> digests;
 
     // The licence of `version`.
     [[nodiscard]] std::string licenceOf(std::string_view version) const;
+    // Whether it plays `uci_name` ("3check"...).
+    [[nodiscard]] bool plays(std::string_view uci_name) const;
+    // The digest the catalogue gives a release's file; none when it gives none.
+    [[nodiscard]] const FileDigest* digest(std::string_view tag, std::string_view asset) const;
 };
 
 // A set of networks the picker offers beside the engines (#129): Maia's nine, one a rating band, files of a GitHub

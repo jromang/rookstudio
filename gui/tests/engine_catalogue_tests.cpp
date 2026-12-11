@@ -1,5 +1,6 @@
 // The engine picker's catalogue: what it reads, and the file it picks of an engine's releases for a processor
-// (data/engine_releases.json: the engines' latest releases on 2026-11-18, as GitHub's API gave them).
+// (data/engine_releases.json: the engines' latest releases on 2026-11-18, Fairy-Stockfish's two latest on 2026-12-11,
+// as GitHub's API gave them).
 
 #include <doctest/doctest.hpp>
 
@@ -88,14 +89,16 @@ Release release(std::string tag, std::string published, const std::vector<std::s
 
 }  // namespace
 
-TEST_CASE("engine catalogue: the built-in one, its ten engines and their files") {
+TEST_CASE("engine catalogue: the built-in one, its eleven engines and their files") {
     const auto& c = builtInCatalogue();
-    REQUIRE(c.engines.size() == 10);
+    REQUIRE(c.engines.size() == 11);
     CHECK(c.engines[0].id == "gaia");
     CHECK(c.engines[1].id == "stockfish");
+    CHECK(c.engines.back().id == "fairy-stockfish");  // the variants' (#215), after the chess engines
     for (const auto& e : c.engines) {
         CAPTURE(e.id);
-        for (const char* platform : {"linux-x64", "windows-x64", "macos-arm64"}) CHECK(e.files.count(platform) == 1);
+        for (const char* platform : {"linux-x64", "windows-x64", "macos-arm64"})
+            CHECK(e.files.count(platform) == (e.id == "fairy-stockfish" && platform[0] == 'm' ? 0u : 1u));
     }
     CHECK(c.find("pawnocchio") != nullptr);
     CHECK(c.find("torch") == nullptr);
@@ -207,11 +210,24 @@ TEST_CASE("engine catalogue: the file each engine's latest release has for a pro
     CHECK(first("viridithas", HASWELL, "windows-x64") == "viridithas-20-win-x86-64-v3.exe");
     CHECK(first("coda", HASWELL, "windows-x64") == "coda-0.9.5-windows-x86-64-v3.exe");
 
-    // Every engine has a file for a Mac with Apple Silicon.
+    // Every chess engine has a file for a Mac with Apple Silicon; Fairy-Stockfish none (#215, point 7).
     for (const auto& e : c.engines) {
         CAPTURE(e.id);
-        CHECK_FALSE(pick(e.id, M1, "macos-arm64").choices.empty());
+        CHECK(pick(e.id, M1, "macos-arm64").choices.empty() == (e.id == "fairy-stockfish"));
     }
+    CHECK(pick("fairy-stockfish", M1, "macos-arm64").error == PickError::NoPlatform);
+    // Fairy-Stockfish: GitHub's latest is a side release for Xiangqi, its tag no version; version 14's file, its
+    // SHA-256 the catalogue's (GitHub gives none for a file of 2021).
+    const auto fairy = pick("fairy-stockfish", ZEN5, "linux-x64");
+    REQUIRE(!fairy.choices.empty());
+    CHECK(fairy.choices.front().tag == "fairy_sf_14");
+    CHECK(fairy.choices.front().asset.name == "fairy-stockfish_x86-64-bmi2");
+    CHECK(fairy.choices.front().asset.size == 2333632);
+    CHECK(fairy.choices.front().asset.sha256 == "9c8ff22d7474100cf067a8f2a83b278619369997aa9d0e69284c465f160e3419");
+    CHECK(fairy.newer.empty());
+    CHECK(first("fairy-stockfish", ZEN2, "linux-x64") == "fairy-stockfish_x86-64-modern");
+    CHECK(first("fairy-stockfish", HASWELL, "windows-x64") == "fairy-stockfish_x86-64-bmi2.exe");
+    CHECK(first("fairy-stockfish", PENRYN, "windows-x64") == "fairy-stockfish_x86-64.exe");
 
     // The next files, for one that would not start: those this processor runs, in their order.
     const auto plenty = pick("plentychess", ZEN5, "linux-x64");

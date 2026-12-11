@@ -28,6 +28,7 @@ namespace fcg {
 enum class NotCounted {
     None,
     Unchecked,     // "Count this game" unticked
+    Variant,       // one of Lichess's variants (#215): the rating is chess's
     FullStrength,  // an engine at full strength: its strength is not known on the user's scale
     Nodes,         // an engine set by nodes a move: the same
     Practical,     // for practical chances: at full strength
@@ -50,17 +51,18 @@ struct CountFacts {
     bool chess960     = false;
     PlayGoal goal     = PlayGoal::None;
     Handicap handicap = Handicap::None;
+    study::Variant variant = study::Variant::Standard;  // one of Lichess's (#215); Chess960 is `chess960`
 };
 [[nodiscard]] CountFacts countFacts(const KeptGame& kept);
 // The Play page's choice: its way, the strength `strength` it gives, its clocks, its start (`start_fen`: the start
-// position, or the Board's), its goal and handicap.
+// position, or the Board's), its goal and handicap, its rules (#215).
 [[nodiscard]] CountFacts countFacts(const PlaySettings& settings, const Strength& strength,
                                     const std::string& start_fen, bool chess960);
 
 // Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo, a Maia band), not at full
 // strength nor by nodes, neither for practical chances nor leaving tactics; no goal, no handicap; from the initial
 // position; the same time control for both, a clock each, COUNT_LEAST_S a player at least. The one place of the rule:
-// the variants (#215) add theirs here.
+// the variants (#215) first, the rating being chess's; Chess960 is not from the initial position.
 [[nodiscard]] NotCounted whyNotCounted(const CountFacts& facts);
 
 // The least time a player, and how a time control is measured: the time it gives a player for a game of

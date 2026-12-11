@@ -38,6 +38,8 @@ namespace fcg {
 // Its name as the interface says it, in its language ("Three-check", "King of the hill"...); Lichess's name, which the
 // Variant tag holds, at the cursor (study::variantName()).
 [[nodiscard]] std::string variantLabel(study::Variant variant);
+// Its name inside a sentence, as a player says it: "three-check", "crazyhouse" (German keeps its capital), "Chess960".
+[[nodiscard]] std::string variantInSentence(study::Variant variant);
 // Its rule in one line, under the board: "The third check given wins."
 [[nodiscard]] std::string variantRule(study::Variant variant);
 // Why a function of chess's own is not there for a game of `variant`: "A crazyhouse game: the tree holds chess games
@@ -49,7 +51,7 @@ enum class VariantOff {
     Endgames,   // the tablebases
     Training,   // sessions, exercises, mistakes, courses
     Lichess,    // its cloud, tables, studies, sharing, playing on from here
-    Play,       // a game against an engine from the position (part 3 of #215 opens it)
+    Play,       // the Board's games between engines (the Play page plays the position on against one)
     Eboard,     // an electronic board: no drop on it
     Other,      // anything else of chess's
 };
@@ -93,6 +95,11 @@ class GamePosition {
 [[nodiscard]] std::vector<chess::Move> clickMoves(const study::VariantBoard& board, std::optional<chess::Square> from,
                                                   std::optional<int> drop, chess::Square square);
 
+// An engine's line (UCI, drops "N@d4") from `board`, each move in SAN as Lichess writes it (#215, the analysis of a
+// variant's game): at most `max` moves, up to the first that is not legal there.
+[[nodiscard]] std::vector<std::string> variantLineSan(study::VariantBoard board, const std::vector<std::string>& pv,
+                                                      std::size_t max);
+
 // The legal moves a text typed may be on a variant's board, as typedMoves() offers chess's: in the letters of
 // `language` ("C@d4", "@d6"), then in English ones ("N@d4", "P@d6", "@d6").
 [[nodiscard]] std::vector<TypedMove> typedMoves(const study::VariantBoard& board, std::string_view typed,
@@ -104,6 +111,8 @@ class GamePosition {
 // The end of a game's line on its last position, the positions before it given for the repetition: none while it
 // goes on.
 [[nodiscard]] study::GameEnd lineEnd(const ReplayGame& game, study::Variant variant);
+// Why a game ended, in the interface's words: "checkmate", "the third check", "a king exploded"…; empty for none.
+[[nodiscard]] std::string endReasonWords(study::EndReason reason);
 // The end as the Board says it after the moves: "Crazyhouse · 1-0 · checkmate", "Three-check · the third check" (its
 // result when the game has none); the variant and its result only when the rules see no end ("Atomic · 0-1").
 [[nodiscard]] std::string variantEndText(const ReplayGame& game, study::Variant variant);

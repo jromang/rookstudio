@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <memory>
 #include <random>
+#include <regex>
 
 #include <SDL3/SDL.h>
 #include <fmt/include/fmt/format.h>
@@ -33,7 +34,9 @@
 #include "keyboard.hpp"
 #include "maia_play.hpp"
 #include "mistakes_page.hpp"
+#include "play_rules.hpp"
 #include "played_positions.hpp"
+#include "run.hpp"
 #include "tactics_left.hpp"
 #include "training.hpp"
 #include "training_page.hpp"
@@ -153,14 +156,50 @@ std::string App::playLock() const {
     return {};
 }
 
-std::string App::playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why) {
-    // A variant's position (#215): played on from the Board once the Play page has the variants (part 3).
-    if (s.from_board && board_.variantGame()) {
-        if (why) *why = variantOffText(board_.variant, VariantOff::Play);
-        return {};
+App::PlayStart App::playStart(const PlaySettings& s, std::string* why, int chess960) {
+    PlayStart out;
+    const auto rules = s.rules;
+    const auto fail  = [&](std::string text) {
+        if (why) *why = std::move(text);
+        return PlayStart{};
+    };
+    // One of Lichess's variants (#215): its own start, or the Board's game of that variant where it stands.
+    if (study::lichessVariant(rules)) {
+        out.variant = rules;
+        if (!s.from_board) {
+            out.fen = std::string(study::variantStartFen(rules));
+            return out;
+        }
+        if (auto off = boardPositionOff(rules, board_.variant); !off.empty()) return fail(std::move(off));
+        const auto board = boardPosition(board_.game, board_.variant, board_.ply);
+        if (board.end().over()) return fail(TR("The Board's position ends its game: nothing is left to play there."));
+        out.fen = board.fen();
+        return out;
     }
-    const bool chess960 = s.from_board && board_.chess960;
-    std::string fen     = s.from_board ? boardFen() : std::string(chess::constants::STARTPOS);
+    if (s.from_board) {
+        if (auto off = boardPositionOff(rules, board_.variant); !off.empty()) return fail(std::move(off));
+        out.chess960 = rules == study::Variant::Chess960 || board_.chess960;
+        out.fen      = boardFen();
+        return out;
+    }
+    // A pawn game of "From" (point 11): chess's rules.
+    if (rules == study::Variant::Standard && !s.pawn_game.empty())
+        if (const auto* pawns = pawnGame(s.pawn_game)) {
+            out.fen = pawns->fen;
+            return out;
+        }
+    out.chess960 = rules == study::Variant::Chess960;
+    out.fen      = rulesStartFen(rules, chess960 >= 0 ? chess960 : s.chess960_number);
+    return out;
+}
+
+std::string App::playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why, int chess960_number) {
+    const auto start = playStart(s, why, chess960_number);
+    if (start.fen.empty()) return {};
+    // A variant's start (#215): its own, nothing given.
+    if (start.variant != study::Variant::Standard) return start.fen;
+    const bool chess960 = start.chess960;
+    std::string fen     = start.fen;
     if (s.handicap != Handicap::None) {
         const auto given = handicapFen(fen, s.handicap, engine_side, chess960);
         if (!given) {
@@ -314,6 +353,7 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
     setup.second_clock = kept.clocks[1];
     setup.fen          = kept.start_fen;
     setup.chess960     = kept.chess960;
+    setup.variant      = kept.variant;  // one of Lichess's, played by its rules (#215)
     setup.human        = white ? 0 : 1;
     setup.nodes =
         white ? std::array<uint64_t, 2>{0, kept.strength.nodes} : std::array<uint64_t, 2>{kept.strength.nodes, 0};
@@ -379,7 +419,7 @@ void App::takeBoardFor(const BoardMatchSetup& setup, bool remember) {
     b.play_anyway   = false;
     b.flipped_game  = -1;
     b.chess960      = setup.chess960;
-    b.variant       = boardVariant(setup.chess960, study::Variant::Standard);
+    b.variant       = boardVariant(setup.chess960, setup.variant);  // a variant's game drawn by its rules (#215)
     b.title         = fmt::format("{} – {} · {}", setup.first, setup.second, clockText(setup.first_clock));
     b.message.clear();
 }
@@ -390,12 +430,22 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         play_error_ = lock;
         return false;
     }
-    auto& s = playSettings();
-    syncPlayLevel(s);  // "At your level" (#217): the Elo of the rating as it stands now
+    auto& chosen = playSettings();
+    syncPlayLevel(chosen);  // "At your level" (#217): the Elo of the rating as it stands now
+    // The rules (#215): what they turn off is off for this game, the choice kept for chess's next one. A position
+    // played again with its goal (#208) is chess.
+    PlaySettings s = chosen;
+    if (start) {
+        s.rules = study::Variant::Standard;
+        s.pawn_game.clear();
+    }
+    applyRules(s);
     // The human-like opponent (#129): the network of the band, its name the game's.
     const bool human         = s.way == PlayWay::Human;
     const int band           = human ? humanBand() : 0;
-    const EngineEntry* found = human ? nullptr : engineNamed(s.engine);
+    const EngineEntry* found = human                                 ? nullptr
+                               : s.rules == study::Variant::Standard ? engineNamed(s.engine)
+                                                                     : playRulesEngine(s);
     if (human) {
         std::string why;
         if (!maiaNetwork(storage_.root(), band, &why)) {
@@ -406,7 +456,11 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
             return false;
         }
     } else if (!found || found->inactive) {
-        play_error_ = TR("Choose the engine you play against.");
+        play_error_ = s.rules == study::Variant::Standard
+                          ? std::string(TR("Choose the engine you play against."))
+                          : trf("No engine of your library plays {}: Fairy-Stockfish does (the engine picker), or "
+                                "any engine whose UCI_Variant setting offers it.",
+                                variantInSentence(s.rules));
         return false;
     }
     std::mt19937 rng(std::random_device{}());
@@ -414,7 +468,11 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     if (start) white = start->white;
     const auto engine_side = white ? chess::Color::BLACK : chess::Color::WHITE;
     std::string why;
-    auto fen = start ? start->fen : playStartFen(s, engine_side, &why);
+    // Chess960 at random (#215): its position drawn now.
+    const int chess960 =
+        s.rules == study::Variant::Chess960 ? chess960Number(s.chess960_number, static_cast<int>(rng())) : -1;
+    const auto rules_start = start ? PlayStart{} : playStart(s, nullptr, chess960);
+    auto fen               = start ? start->fen : playStartFen(s, engine_side, &why, chess960);
     if (start && !(why = positionProblem(fen, false)).empty()) fen.clear();
     if (fen.empty()) {
         play_error_ = why;
@@ -440,7 +498,8 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
                      : s.way == PlayWay::Practical ? Strength{0, 0, 0, true}  // full strength (#129)
                                                    : strengthFor(s, engine);
     kept.white     = white;
-    kept.chess960  = !start && s.from_board && board_.chess960;
+    kept.chess960  = !start && rules_start.chess960;
+    kept.variant   = start ? study::Variant::Standard : rules_start.variant;  // (#215)
     kept.start_fen = fen;
     // The goal (#208): its moves graded by the analysis engine, never in Chess960.
     if (kept.settings.goal != PlayGoal::None && !kept.chess960 && analysisEngine()) {
@@ -664,9 +723,11 @@ void App::saveEngineGame(const GameTree& tree) {
     } catch (const std::exception& e) {
         error = e.what();
     }
+    // A variant's game with its Variant tag, its moves by its rules (#215).
+    const bool variant = study::lichessVariant(g.kept.variant);
+    const auto pgnOf   = [&] { return variant ? gamePgn(tree, g.kept.variant) : gamePgn(tree, g.kept.chess960); };
     study::ImportedGame imported;
-    if (error.empty() && !study::readImportedGame(gamePgn(tree, g.kept.chess960), imported))
-        error = TR("the game cannot be written as PGN");
+    if (error.empty() && !study::readImportedGame(pgnOf(), imported)) error = TR("the game cannot be written as PGN");
     study::GameId id = 0;
     if (error.empty()) {
         try {
@@ -684,7 +745,7 @@ void App::saveEngineGame(const GameTree& tree) {
         try {
             std::error_code ec;
             fs::create_directories(playFolder(), ec);
-            tour::appendShared(file, gamePgn(tree, g.kept.chess960));
+            tour::appendShared(file, pgnOf());
             g.save_error = trf("Not saved in “{}” ({}): kept in {}.", name, error, file.string());
         } catch (const std::exception& e) {
             g.save_error = trf("Not saved in “{}” ({}), nor in {} ({}).", name, error, file.string(), e.what());
@@ -760,7 +821,13 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     r.aids          = g.aids;
     r.handicap      = game.header("Handicap");
     r.key           = reviewKey(game);
-    r.final_fen     = boardAt(game, g.kept.chess960, plies).getFen();
+    // A variant's game (#215): its end's position by its rules, its variant in the record.
+    if (study::lichessVariant(g.kept.variant)) {
+        r.final_fen = boardPosition(game, g.kept.variant, plies).fen();
+        r.variant   = std::string(study::variantName(g.kept.variant));
+    } else {
+        r.final_fen = boardAt(game, g.kept.chess960, plies).getFen();
+    }
     // Counted for the user's rating (#217, point 16): rated when it ended as the rule says (a result by the rules, a
     // resignation, a draw agreed, the clock); its WhiteElo and BlackElo, the user's rating then and the opponent's
     // declared strength.
@@ -888,7 +955,8 @@ void App::showEngineGameOnBoard() {
     if (!engine_game_ || !engine_game_->over) return;
     auto& g = *engine_game_;
     openOnBoard(g.final_game, static_cast<int>(g.final_game.moves.size()), g.kept.chess960,
-                fmt::format("{} – {}", g.final_game.header("White"), g.final_game.header("Black")), false);
+                fmt::format("{} – {}", g.final_game.header("White"), g.final_game.header("Black")), false,
+                g.kept.variant);
     board_.tree.variations = g.final_variations;  // the tactics missed (#216)
     board_back_.reset();
     board_origin_ = g.origin;
@@ -907,8 +975,16 @@ void App::keepEngineGame(bool closing) {
     k.headers       = st.current.headers;
     k.moves.clear();
     k.times.clear();
+    // A variant's moves in its UCI, drops "N@d4", from its own board (#215).
+    std::optional<study::VariantBoard> vboard;
+    if (study::lichessVariant(k.variant)) vboard = study::VariantBoard::fromFen(k.start_fen, k.variant);
     for (const auto& m : st.current.moves) {
-        k.moves.push_back(chess::uci::moveToUci(m.move, k.chess960));
+        if (vboard) {
+            k.moves.push_back(study::variantUci(*vboard, m.move));
+            vboard->play(m.move);
+        } else {
+            k.moves.push_back(chess::uci::moveToUci(m.move, k.chess960));
+        }
         k.times.push_back(m.time_ms);
     }
     k.clocks_before = st.clocks_before;
@@ -945,7 +1021,7 @@ void App::loadKeptEngineGame() {
     // The board's game kept from the session before is that game, when RookStudio closed during it: not twice.
     forget_board_game_ = reviewKey(board_.tree.main) == reviewKey(*game);
     openOnBoard(*game, static_cast<int>(game->moves.size()), kept->chess960,
-                fmt::format("{} – {}", game->header("White"), game->header("Black")), false);
+                fmt::format("{} – {}", game->header("White"), game->header("Black")), false, kept->variant);
     forget_board_game_ = false;
     board_back_.reset();
     board_.flip     = !kept->white;
@@ -991,7 +1067,7 @@ void App::backToEngineGame() {
     b.line     = -1;
     b.ply      = static_cast<int>(b.game.moves.size());
     b.chess960 = g.kept.chess960;
-    b.variant  = boardVariant(g.kept.chess960, study::Variant::Standard);
+    b.variant  = boardVariant(g.kept.chess960, g.kept.variant);  // (#215)
     b.flip     = !g.kept.white;
     b.title    = fmt::format("{} – {}", b.game.header("White"), b.game.header("Black"));
     b.selected.reset();
@@ -1049,6 +1125,10 @@ void App::engineGameHint() {
     auto& b = board_;
     if (const auto locked = aidLocked(g.kept, PlayAid::Hint); !locked.empty()) {
         boardToast(locked);  // a counted game (#217)
+        return;
+    }
+    if (const auto off = hintsOff(g.kept.variant); !off.empty()) {  // a variant's game (#215)
+        boardToast(off);
         return;
     }
     if (!g.kept.settings.hints) {
@@ -1440,7 +1520,8 @@ bool App::engineGameKeys() {
         // Against an engine leaving tactics (#216): ↓ ↑ through those it left, Enter opens the one chosen.
         if (tacticsEndKeys(enter)) return true;
         // Enter reviews it, once; then the Board's keys as for any game.
-        if (enter && !g.reviewed && !board_.reviewing() && reviewKey(board_.tree.main) == g.record.key) {
+        if (enter && !g.reviewed && !board_.reviewing() && reviewKey(board_.tree.main) == g.record.key &&
+            !study::lichessVariant(g.kept.variant)) {  // the review knows chess only (#215)
             g.reviewed = true;
             startGameReview();
             return true;
@@ -1485,7 +1566,8 @@ std::string App::engineGameTitle() const {
     r.white          = g.kept.white;
     r.result         = g.result;
     const auto score = userScore(r);
-    const int move   = (g.record.plies + 1) / 2;
+    // The move its last move was, counted from its start: a game from a position at move 3 ends at move 3 or later.
+    const int move = g.record.plies > 0 ? fullMoveAt(g.kept.start_fen, g.record.plies - 1) : 0;
     if (!score) return move > 0 ? trf("Stopped at move {}: no result", move) : std::string(TR("Stopped: no result"));
     std::string head;
     if (*score > 0)
@@ -1516,7 +1598,11 @@ void App::drawEngineGameCard() {
     const ui::Tinted tinted("##engine_game", ui::ACCENT);
     const ui::TextWrap wrap;
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.1f);
-    wrapped(trf("Against {} · {}", g.kept.engine, strengthText(g.kept.strength)));
+    wrapped(study::lichessVariant(g.kept.variant) ? trf("Against {} · {} · {}", g.kept.engine,
+                                                        strengthText(g.kept.strength), variantLabel(g.kept.variant))
+            : g.kept.chess960 && g.kept.settings.rules == study::Variant::Chess960
+                ? trf("Against {} · {} · Chess960", g.kept.engine, strengthText(g.kept.strength))
+                : trf("Against {} · {}", g.kept.engine, strengthText(g.kept.strength)));
     ImGui::PopFont();
     // Leaving the user tactics (#216): only that it does, never when.
     if (g.kept.settings.way == PlayWay::Tactics) {
@@ -1558,7 +1644,7 @@ void App::drawEngineGameCard() {
         wrapped(sub, true);
     }
     if (g.waiting) {
-        const int move = (static_cast<int>(g.kept.moves.size()) + 2) / 2;
+        const int move = fullMoveAt(g.kept.start_fen, static_cast<int>(g.kept.moves.size()));  // its next move's
         wrapped(g.kept.paused
                     ? trf("Paused when RookStudio closed, at move {}: both clocks wait until you resume (P or Enter).",
                           move)
@@ -1798,16 +1884,21 @@ void App::drawEngineGameEnd() {
             wrapped(g.save_error);
             ImGui::PopStyleColor();
         }
-        ImGui::BeginDisabled(g.reviewed || b.reviewing() || g.final_game.moves.empty());
+        // A variant's game (#215): the review knows chess only, greyed with why.
+        const bool variant = study::lichessVariant(g.kept.variant);
+        ImGui::BeginDisabled(g.reviewed || b.reviewing() || g.final_game.moves.empty() || variant);
         if (primaryButton(TR("Review it"))) {
             g.reviewed = true;
             startGameReview();
         }
         ImGui::EndDisabled();
+        if (variant) tip(variantOffText(g.kept.variant, VariantOff::Analysis));
         ImGui::SameLine();
-        ImGui::TextDisabled("%s", b.reviewing() ? TR("the review runs: its marks come into the notation")
-                                  : g.reviewed  ? TR("reviewed: its marks are in the notation")
-                                                : TR("Enter · the review, then your mistakes as exercises"));
+        ImGui::TextDisabled("%s", variant
+                                      ? trf("{} · the review knows chess only", variantLabel(g.kept.variant)).c_str()
+                                  : b.reviewing() ? TR("the review runs: its marks come into the notation")
+                                  : g.reviewed    ? TR("reviewed: its marks are in the notation")
+                                                  : TR("Enter · the review, then your mistakes as exercises"));
         if (ImGui::Button(TR("Rematch, colours reversed"))) rematch = true;
         ImGui::SameLine();
         if (ImGui::Button(TR("Change the settings"))) page_ = Page::Play;
@@ -1819,7 +1910,8 @@ void App::drawEngineGameEnd() {
             wrapped(play_error_);
             ImGui::PopStyleColor();
         }
-        if (userNames().empty() && !g.me.empty())
+        // A variant's mistakes become no exercise (#215): the line is chess's.
+        if (userNames().empty() && !g.me.empty() && !variant)
             wrapped(trf("Your mistakes become exercises once RookStudio knows your names: “{}” plays this game "
                         "(Settings › Your names).",
                         g.me),
@@ -1835,17 +1927,20 @@ void App::drawEngineGameEnd() {
     ui::beginCard("##engine_game_tally");
     ImGui::PushTextWrapPos();
     const auto strength = strengthTag(g.kept.strength);
-    const auto tally    = playTally(playedGames(), g.kept.engine, strength);
-    heading((g.kept.strength.maia > 0
-                 ? trf("Your games against {}", g.kept.engine)
-                 : trf("Your games against {} at {}", g.kept.engine, strengthText(g.kept.strength)))
+    const bool variant  = study::lichessVariant(g.kept.variant);  // a variant's games tallied apart (#215)
+    const auto tally    = playTally(playedGames(), g.kept.engine, strength,
+                                    variant ? std::string(study::variantName(g.kept.variant)) : std::string());
+    heading((g.kept.strength.maia > 0 ? trf("Your games against {}", g.kept.engine)
+             : variant ? trf("Your {} games against {} at {}", variantInSentence(g.kept.variant), g.kept.engine,
+                             strengthText(g.kept.strength))
+                       : trf("Your games against {} at {}", g.kept.engine, strengthText(g.kept.strength)))
                 .c_str());
     if (tally.games == 0) {
         wrapped(TR("None with a result yet at this level."), true);
     } else {
         auto line = trn("{} game: {} won, {} drawn, {} lost.", "{} games: {} won, {} drawn, {} lost.", tally.games,
                         tally.games, tally.won, tally.drawn, tally.lost);
-        if (tally.last_lost) {
+        if (tally.last_lost && !variant) {
             const auto& l = *tally.last_lost;
             line += " " + trf("The last lost, {}: {}.", ui::dayText(static_cast<std::time_t>(l.at)),
                               endingOf(l.final_fen, l.plies));
@@ -2052,8 +2147,23 @@ void App::drawPlay() {
 
 void App::drawPlayEngine() {
     const ui::TopicRegion topic(guide::topics::PlayEngine);
-    auto& s      = playSettings();
-    bool changed = false;
+    // The rules (#215): the page shows the way of playing and the opponent in effect under them, and keeps what the
+    // user changes; their choices for chess stay as saved (playView(), keepPlayChoice()).
+    auto& saved              = playSettings();
+    PlaySettings s           = playView(saved, engines_);
+    const PlaySettings shown = s;
+    bool changed             = false;
+    struct Keep {
+        App& app;
+        PlaySettings& saved;
+        const PlaySettings& shown;
+        const PlaySettings& edited;
+        ~Keep() {
+            const nlohmann::json before = saved;
+            keepPlayChoice(saved, shown, edited);
+            if (nlohmann::json(saved) != before) app.savePlaySettings();
+        }
+    } keep{*this, saved, shown, s};
     // A game being played, or kept: back to it.
     if (engine_game_ && !engine_game_->over) {
         beginTinted("##play_going", ui::ACCENT);
@@ -2101,8 +2211,7 @@ void App::drawPlayEngine() {
             wrapped(TR("Every engine of your library is set aside: bring one back on the Engines page."), true);
             ImGui::PopTextWrapPos();
         }
-        if (changed) savePlaySettings();
-        return;
+        return;  // what changed is kept by `keep`
     }
     const auto lock  = playLock();
     const bool enter = lock.empty() && keyboard::plain() && keyboard::enterPressed();
@@ -2134,10 +2243,17 @@ void App::drawPlayEngine() {
         beginTinted("##play_aids", ui::ACCENT);
         ImGui::PushTextWrapPos();
         ImGui::TextUnformatted(TR("The aids during the game: hidden until the end"));
-        wrapped(counting ? TR("The analysis, the tree, the tables and the assistant come back with the result. A "
-                              "counted game does not give them back before: “Show them” is locked.")
-                         : TR("The analysis, the tree, the tables and the assistant come back with the result. “Show "
-                              "them” gives them back during the game; the game is then marked “with aids”."),
+        wrapped(study::lichessVariant(s.rules)
+                    ? trf("The analysis comes back with the result, by an engine that knows {}; the tree, the tables "
+                          "and the assistant know chess only. “Show them” gives the analysis back during the game; the "
+                          "game is then marked “with aids”.",
+                          variantInSentence(s.rules))
+                : counting ? std::string(TR("The analysis, the tree, the tables and the assistant come back with the "
+                                            "result. A counted game does not give them back before: “Show them” is "
+                                            "locked."))
+                           : std::string(TR("The analysis, the tree, the tables and the assistant come back with the "
+                                            "result. “Show them” gives them back during the game; the game is then "
+                                            "marked “with aids”.")),
                 true);
         ImGui::PopTextWrapPos();
         endTinted();
@@ -2158,11 +2274,21 @@ void App::drawPlayEngine() {
             ready = false;
             why   = trf("Maia {} is downloaded first: Enter, or a button of its strength card.", band);
         }
+        // The rules (#215): an engine that plays them; none, the offer of the opponent's card (Enter downloads).
+        const bool rules_offered = s.rules != study::Variant::Standard && !human && !playRulesEngine(s);
+        if (ready && rules_offered) {
+            ready = false;
+            why   = s.rules == study::Variant::Chess960
+                        ? std::string(TR("No engine of your library plays Chess960 (UCI_Chess960)."))
+                        : trf("No engine of your library plays {} yet: the opponent's card offers one.",
+                              variantInSentence(s.rules));
+        }
         const int need  = human ? 1 : engine->threads();
         const int busy  = tournamentThreads() + boardThreads() + botThreads();  // the Lichess bot's game too (#85)
         const bool full = busy + need > topology_.logical;
         // The practical chances' network offered (#129): Enter downloads it, the button plays.
-        const bool offered = s.way == PlayWay::Practical && !maiaPresent(humanBand());
+        const bool offered = (s.way == PlayWay::Practical && !maiaPresent(humanBand())) ||
+                             (rules_offered && study::lichessVariant(s.rules));
         if (primaryButton(TR("Play"), ready && lock.empty()) || (enter && !offered && ready && !engineGameRunning()))
             startEngineGame();
         ImGui::SameLine(0, px(10));
@@ -2197,7 +2323,9 @@ void App::drawPlayEngine() {
                               : s.way == PlayWay::Practical ? Strength{0, 0, 0, true}
                                                             : strengthFor(s, *engine);
         const auto opponent = human ? fmt::format("Maia {}", band) : engine->name;
-        const auto tally    = playTally(playedGames(), opponent, strengthTag(strength));
+        const auto tally =
+            playTally(playedGames(), opponent, strengthTag(strength),
+                      study::lichessVariant(s.rules) ? std::string(study::variantName(s.rules)) : std::string());
         if (tally.games > 0 && human)
             wrapped(trn("Your {} game against {}: {} won, {} drawn, {} lost.",
                         "Your {} games against {}: {} won, {} drawn, {} lost.", tally.games, tally.games, opponent,
@@ -2214,7 +2342,7 @@ void App::drawPlayEngine() {
         ImGui::PopTextWrapPos();
         ImGui::EndTable();
     }
-    if (changed) savePlaySettings();
+    (void)changed;  // kept by `keep`, the user's changes only
 }
 
 void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
@@ -2227,16 +2355,22 @@ void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
         if (const auto r = eloRange(e)) return trf("an Elo from {} to {}", r->min, r->max);
         return std::string(TR("a strength in nodes a move"));
     };
+    // The rules (#215, point 7): the engines that play them; the others greyed with why (the opponent in effect is the
+    // view's, playView()).
     if (active.size() <= 6) {
         for (const auto* e : active) {
             ImGui::PushID(e->name.c_str());
-            const bool on = e->name == s.engine;
+            const bool on      = e->name == s.engine;
+            const auto refused = enginePlaysText(*e, s.rules);
+            ImGui::BeginDisabled(!refused.empty());
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
-            const bool clicked = ImGui::RadioButton(e->name.c_str(), on);
+            const bool clicked = ImGui::RadioButton(e->name.c_str(), on && refused.empty());
             ImGui::PopFont();
+            ImGui::EndDisabled();
+            if (!refused.empty()) tip(refused);
             ImGui::SameLine();
-            ImGui::TextDisabled("· %s", how(*e).c_str());
-            if (clicked && !on) {
+            ImGui::TextDisabled("· %s", refused.empty() ? how(*e).c_str() : refused.c_str());
+            if (clicked && !on && refused.empty()) {
                 s.engine = e->name;
                 changed  = true;
             }
@@ -2247,6 +2381,7 @@ void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
         if (ImGui::BeginCombo("##play_engine", s.engine.c_str(), ImGuiComboFlags_HeightLargest)) {
             std::vector<std::string> names, more;
             for (const auto* e : active) {
+                if (!enginePlays(*e, s.rules)) continue;  // the rules' engines only (#215)
                 names.push_back(e->name);
                 more.push_back(engineSearchText(*e));
             }
@@ -2269,6 +2404,10 @@ void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
                 true);
         ImGui::PopTextWrapPos();
     }
+    // A variant no engine of the library plays (#215): Fairy-Stockfish offered in place, Enter downloading it.
+    if (study::lichessVariant(s.rules) && !playRulesEngine(s))
+        (void)drawVariantEngineOffer(s.rules, playLock().empty() && keyboard::plain() && keyboard::enterPressed(),
+                                     true);
     drawPlayWay(s, changed);  // its way of playing (#129)
     ui::endCard();
 }
@@ -2330,6 +2469,16 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
 void App::drawPlayOpenings(PlaySettings& s, bool& changed) {
     ui::beginCard("##play_openings");
     heading(TR("Its style: its openings"));
+    // The rules (#215): chess's openings greyed for a variant and Chess960, with why.
+    const auto rules_off = openingsOff(s.rules);
+    if (!rules_off.empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
+        ImGui::PushTextWrapPos();
+        wrapped(rules_off);
+        ImGui::PopTextWrapPos();
+        ImGui::PopStyleColor();
+    }
+    ImGui::BeginDisabled(!rules_off.empty());
     auto& sh = shelf();
     struct Base {
         std::string name, folder;
@@ -2469,7 +2618,8 @@ void App::drawPlayOpenings(PlaySettings& s, bool& changed) {
             "of its moves; your databases and a player's games those played at least {} times.",
             OPENING_LEAST));
     ImGui::TextDisabled("%s", TR("The engine's own settings stay on its card."));
-    if (s.handicap != Handicap::None && s.openings != Openings::Own) {
+    ImGui::EndDisabled();
+    if (s.handicap != Handicap::None && s.openings != Openings::Own && rules_off.empty()) {
         ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
         ImGui::PushTextWrapPos();
         wrapped(
@@ -2534,30 +2684,246 @@ void App::drawPlayYou(PlaySettings& s, bool& changed) {
                "setting does not ponder, nor one that does not say which reply it expects (some do not at a limited "
                "strength)."));
     }
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextDisabled("%s", TR("From"));
-    ImGui::SameLine();
-    if (chip(TR("the start position"), !s.from_board, "play_start") && s.from_board) {
-        s.from_board = false;
-        changed      = true;
+    // Where it starts: the start position (the rules' own), the Board's, or a pawn game (#215, point 11).
+    const float from_w = std::max(ImGui::CalcTextSize(TR("From")).x, ImGui::CalcTextSize(TR("The rules")).x) + px(10);
+    {
+        const float x = ImGui::GetCursorPosX();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", TR("From"));
+        ImGui::SameLine();
+        ImGui::SetCursorPosX(x + from_w);
     }
+    const bool pawns = s.rules == study::Variant::Standard && !s.from_board && pawnGame(s.pawn_game);
+    if (chip(TR("the start position"), !s.from_board && !pawns, "play_start") && (s.from_board || pawns)) {
+        s.from_board = false;
+        s.pawn_game.clear();
+        changed = true;
+    }
+    tip(study::lichessVariant(s.rules)        ? trf("The start position of {}.", variantInSentence(s.rules))
+        : s.rules == study::Variant::Chess960 ? TR("One of Chess960's starts, chosen below.")
+                                              : TR("The usual start position."));
     ImGui::SameLine(0, px(4));
-    // A variant's position on the Board (#215): greyed, and why; part 3 of #215 plays it.
-    const bool variant_board = board_.variantGame();
-    if (variant_board && s.from_board) {
+    // The Board's position: a variant's game there for its variant only (#215), greyed with why otherwise.
+    const auto board_off = boardPositionOff(s.rules, board_.variant);
+    if (!board_off.empty() && s.from_board) {
         s.from_board = false;
         changed      = true;
     }
-    ImGui::BeginDisabled(variant_board);
+    ImGui::BeginDisabled(!board_off.empty());
     if (chip(TR("the Board's position"), s.from_board, "play_board") && !s.from_board) {
         s.from_board = true;
-        changed      = true;
+        s.pawn_game.clear();
+        changed = true;
     }
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-        ImGui::SetTooltip(
-            "%s", variant_board ? variantOffText(board_.variant, VariantOff::Play).c_str() : boardFen().c_str());
+        ImGui::SetTooltip("%s", !board_off.empty() ? board_off.c_str() : boardFen().c_str());
+    // The pawn games (point 11): kings and pawns, chess's rules, against any engine.
+    const auto pawns_off  = pawnGamesOff(s.rules);
+    const char* pawn_word = TR("a pawn game");
+    ui::sameLineOrWrap(ImGui::CalcTextSize(pawn_word).x + px(24), px(4));
+    ImGui::BeginDisabled(!pawns_off.empty());
+    if (chip(pawn_word, pawns, "play_pawns") && !pawns) {
+        s.from_board = false;
+        s.pawn_game  = pawnGames().front().id;
+        changed      = true;
+    }
+    ImGui::EndDisabled();
+    tip(!pawns_off.empty() ? pawns_off
+                           : std::string(TR("Kings and pawns from their usual squares, for the technique of pawn "
+                                            "endgames: chess's rules, against any engine.")));
+    if (pawns) {
+        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + from_w);
+        ImGui::BeginGroup();
+        bool first = true;
+        for (const auto& p : pawnGames()) {
+            const char* name = TR(p.name);
+            if (!first) ui::sameLineOrWrap(ImGui::CalcTextSize(name).x + px(24), px(4));
+            first = false;
+            if (chip(name, s.pawn_game == p.id, fmt::format("play_pawns_{}", p.id).c_str()) && s.pawn_game != p.id) {
+                s.pawn_game = p.id;
+                changed     = true;
+            }
+            tip(p.fen);
+        }
+        ImGui::EndGroup();
+    }
+    drawPlayRules(s, changed);  // the rules (#215)
     ui::endCard();
+}
+
+void App::drawPlayRules(PlaySettings& s, bool& changed) {
+    const ui::TopicRegion topic(guide::topics::Variants);
+    const float label_w = std::max(ImGui::CalcTextSize(TR("From")).x, ImGui::CalcTextSize(TR("The rules")).x) + px(10);
+    {
+        const float x = ImGui::GetCursorPosX();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", TR("The rules"));  // as "From" above it
+        ImGui::SameLine();
+        ImGui::SetCursorPosX(x + label_w);
+    }
+    ImGui::BeginGroup();
+    bool first = true;
+    for (const auto rules : playRules()) {
+        const auto label = rulesLabel(rules);
+        if (!first) ui::sameLineOrWrap(ImGui::CalcTextSize(label.c_str()).x + px(24), px(4));
+        first = false;
+        if (chip(label.c_str(), s.rules == rules, fmt::format("play_rules{}", static_cast<int>(rules)).c_str()) &&
+            s.rules != rules) {
+            s.rules = rules;
+            if (rules != study::Variant::Standard) s.pawn_game.clear();
+            if (s.from_board && !boardPositionOff(rules, board_.variant).empty()) s.from_board = false;
+            changed = true;
+        }
+        tip(rulesTip(rules));
+    }
+    ImGui::EndGroup();
+    // Chess960 (point 8): its start by its number, or one at random at each game.
+    if (s.rules == study::Variant::Chess960 && !s.from_board) {
+        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + label_w);
+        const bool random = s.chess960_number < 0;
+        if (chip(TR("at random"), random, "play_960_random") && !random) {
+            s.chess960_number = -1;
+            changed           = true;
+        }
+        tip(TR("A start drawn among the 960 at each game, the same for both sides."));
+        ImGui::SameLine(0, px(4));
+        if (chip(TR("by its number"), !random, "play_960_number") && random) {
+            s.chess960_number = 518;
+            changed           = true;
+        }
+        tip(TR("Scharnagl's numbering, from 0 to 959: 518 is the usual start."));
+        if (!random) {
+            ImGui::SameLine(0, px(6));
+            ImGui::SetNextItemWidth(px(64));
+            int number = s.chess960_number;
+            if (ui::inputInt("##play_960", &number)) {
+                s.chess960_number = std::clamp(number, 0, 959);
+                changed           = true;
+            }
+            tip(chess960Fen(s.chess960_number));
+        }
+        ImGui::SameLine(0, px(10));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", chess960Text(s.chess960_number).c_str());
+    }
+    ImGui::PushTextWrapPos();
+    wrapped(TR("The variants are played against an engine that knows them: Fairy-Stockfish, offered on the "
+               "opponent's card and in the engine picker, or any engine whose UCI_Variant setting offers them."),
+            true);
+    ImGui::PopTextWrapPos();
+}
+
+const EngineEntry* App::playRulesEngine(const PlaySettings& s) { return rulesEngine(s, engines_); }
+
+const EngineEntry* App::catalogueEngineInLibrary(const std::string& id) const {
+    for (const auto& e : engines_)
+        if (e.catalogue == id && e.machine.empty()) return &e;
+    return nullptr;
+}
+
+void App::choosePlayRules(study::Variant rules) {
+    auto& s = playSettings();
+    s.rules = rules;
+    if (rules != study::Variant::Standard) s.pawn_game.clear();
+    if (s.from_board && !boardPositionOff(rules, board_.variant).empty()) s.from_board = false;
+    s.part        = 0;
+    play_part_    = 0;
+    play_history_ = false;
+    savePlaySettings();
+    page_ = Page::Play;
+}
+
+bool App::drawVariantEngineOffer(study::Variant rules, bool enter, bool for_play) {
+    readPickerCatalogue(false);
+    const auto* entry = catalogueEngineFor(picker_.catalogue, rules);
+    beginTinted(for_play ? "##play_variant_offer" : "##analysis_variant_offer", ui::ACCENT);
+    ImGui::PushTextWrapPos();
+    if (!entry) {
+        wrapped(trf("No engine of your library plays {}: add one whose UCI_Variant setting offers it.",
+                    variantInSentence(rules)));
+        ImGui::PopTextWrapPos();
+        endTinted();
+        return true;
+    }
+    // The catalogue's file for this machine: its size from the catalogue's digests, before anything is asked.
+    const auto platforms = catalogue::enginePlatforms(cpu());
+    uint64_t bytes       = 0;
+    bool platform        = false;
+    for (const auto& p : platforms) {
+        const auto it = entry->files.find(p);
+        if (it == entry->files.end()) continue;
+        platform = true;
+        for (const auto& f : it->second) {
+            if (bytes > 0 || !catalogue::meetsNeed(cpu(), f.needs)) continue;
+            const std::regex name(catalogue::regexOf(f.asset));
+            for (const auto& d : entry->digests)
+                if (std::regex_match(d.asset, name)) bytes = d.size;
+        }
+    }
+    auto* pe = pickerEngine(entry->id);
+    if (!pe) {
+        syncPickerEngines();
+        pe = pickerEngine(entry->id);
+    }
+    const auto* had = catalogueEngineInLibrary(entry->id);
+    if (pe && !pe->pick.choices.empty()) bytes = pe->pick.choices.front().asset.size;
+    if (had && !pe->install.valid()) {
+        // Installed, its options being read (uci): it plays the variant once they are.
+        wrapped(trf("{} is in your library: its settings are being read…", had->name), true);
+    } else {
+        wrapped(variantOfferText(*entry, rules, bytes, platform));
+    }
+    if (pe && (pe->install.valid() || pe->install_when_known)) {
+        if (ImGui::Button(TR("Cancel##variant_offer"))) {
+            pe->install_when_known = false;
+            pe->for_play           = false;
+            if (pe->cancel) *pe->cancel = true;
+        }
+        ImGui::SameLine();
+        const auto size  = pe->progress && pe->install.valid() ? pe->progress->size.load() : 0;
+        const auto got   = pe->progress && pe->install.valid() ? pe->progress->bytes.load() : 0;
+        const float frac = size ? static_cast<float>(got) / static_cast<float>(size) : 0.0f;
+        const ImVec2 at  = ImGui::GetCursorScreenPos();
+        const float w = px(160), h = px(6), y = at.y + (ImGui::GetFrameHeight() - h) / 2;
+        auto* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(ImVec2(at.x, y), ImVec2(at.x + w, y + h), ImGui::GetColorU32(ImGuiCol_FrameBg), h / 2);
+        if (frac > 0)
+            dl->AddRectFilled(ImVec2(at.x, y), ImVec2(at.x + w * std::min(1.0f, frac), y + h), ui::ACCENT, h / 2);
+        ImGui::Dummy(ImVec2(w, ImGui::GetFrameHeight()));
+        ImGui::SameLine();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", !pe->install.valid() ? TR("Looking at its latest release…")
+                                  : size && got >= size
+                                      ? TR("checked, then started…")
+                                      : trf("downloaded at {} %, then checked", static_cast<int>(frac * 100)).c_str());
+    } else if (!had && platform && pe) {
+        if (primaryButton(TR("Download it##variant_offer")) || enter) {
+            pe->for_play = for_play;
+            installPicked(*pe);
+        }
+        ImGui::SameLine(0, px(8));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", TR("Enter · from its author's GitHub release, its SHA-256 checked, then tried with "
+                                     "“uci”"));
+    } else if (!platform) {
+        if (ImGui::SmallButton(TR("An engine from your disk…##variant_offer"))) {
+#ifdef _WIN32
+            dialogs_.openFile(Dialogs::Purpose::AddEngine, {{TR("Programs"), "exe"}, {TR("All files"), "*"}});
+#else
+            dialogs_.openFile(Dialogs::Purpose::AddEngine);
+#endif
+        }
+    }
+    if (pe && !pe->result.empty() && pe->result_error) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::BAD);
+        wrapped(pe->result);
+        ImGui::PopStyleColor();
+        ui::pathTooltip(pe->result_file);
+    }
+    ImGui::PopTextWrapPos();
+    endTinted();
+    return true;
 }
 
 namespace {
@@ -2734,11 +3100,13 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
     ImGui::TextDisabled("%s", TR("What the engine gives at the start:"));
     const auto engine_side = s.colour == 1 ? chess::Color::WHITE : chess::Color::BLACK;
     bool first             = true;
+    // The rules (#215): no handicap in a variant nor in Chess960, greyed with why.
+    const auto rules_off = handicapOff(s.rules);
     for (const auto h : {Handicap::None, Handicap::Pawn, Handicap::Knight, Handicap::Rook, Handicap::Queen}) {
         auto trial     = s;
         trial.handicap = h;
         const bool can =
-            h == Handicap::None || (!playStartFen(trial, engine_side, nullptr).empty() &&
+            h == Handicap::None || (rules_off.empty() && !playStartFen(trial, engine_side, nullptr).empty() &&
                                     (s.colour != 2 || !playStartFen(trial, chess::Color::WHITE, nullptr).empty()));
         const char* label = handicapName(h);
         if (!first) ui::sameLineOrWrap(ImGui::CalcTextSize(label).x + px(24), px(4));
@@ -2750,10 +3118,16 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
             changed    = true;
         }
         ImGui::EndDisabled();
-        if (!can) tip(TR("Not from this position: the engine has no such man where it starts, or it is Chess960."));
+        if (!can)
+            tip(!rules_off.empty() ? rules_off
+                                   : std::string(TR("Not from this position: the engine has no such man where it "
+                                                    "starts, or it is Chess960.")));
     }
     // A counted game (#217): none of these, greyed and unticked while "Count this game" is; theirs come back after.
-    bool takebacks = s.takebacks && !counting, hints = s.hints && !counting, warn = s.warn && !counting;
+    // A variant (#215): no hint nor warning, greyed with why (the analysis engine judges chess).
+    const auto hints_off = hintsOff(s.rules);
+    bool takebacks = s.takebacks && !counting, hints = s.hints && !counting && hints_off.empty(),
+         warn          = s.warn && !counting && hints_off.empty();
     const char* locked = TR("Locked while “Count this game” is ticked: no takeback, no hint, no warning, no remarks.");
     ImGui::BeginDisabled(counting);
     if (ImGui::Checkbox(TR("Taking a move back: allowed, counted (Ctrl+Z)"), &takebacks) && !counting) {
@@ -2761,14 +3135,17 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
         changed     = true;
     }
     if (counting) tip(locked);
-    if (ImGui::Checkbox(trf("Hints: {} a game (Alt+H)", HINTS).c_str(), &hints) && !counting) {
+    ImGui::BeginDisabled(!hints_off.empty());
+    if (ImGui::Checkbox(trf("Hints: {} a game (Alt+H)", HINTS).c_str(), &hints) && !counting && hints_off.empty()) {
         s.hints = hints;
         changed = true;
     }
-    tip(counting ? locked
-                 : TR("The ladder of hints, from the analysis engine's search: the moment, the idea, the piece, then "
-                      "the move as an arrow, Alt+H again for each. A position where it opens counts as one hint, "
-                      "written in the game."));
+    ImGui::EndDisabled();
+    tip(!hints_off.empty() ? hints_off
+        : counting         ? std::string(locked)
+                           : std::string(TR("The ladder of hints, from the analysis engine's search: the moment, the "
+                                            "idea, the piece, then the move as an arrow, Alt+H again for each. A "
+                                            "position where it opens counts as one hint, written in the game.")));
     ImGui::EndDisabled();
     {
         // The warning before a losing move (#209): never while a game of the user's is played on Lichess (fair play).
@@ -2777,13 +3154,14 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
         const char* warn_label = TR("Warn me before a losing move");
         ui::sameLineOrWrap(
             ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x + ImGui::CalcTextSize(warn_label).x, px(24));
-        ImGui::BeginDisabled(fair || counting);
-        if (ImGui::Checkbox(warn_label, &warn) && !counting) {
+        ImGui::BeginDisabled(fair || counting || !hints_off.empty());
+        if (ImGui::Checkbox(warn_label, &warn) && !counting && hints_off.empty()) {
             s.warn  = warn;
             changed = true;
         }
         ImGui::EndDisabled();
-        tip(fair       ? TR("Not while one of your games is played on Lichess: fair play.")
+        tip(fair                 ? TR("Not while one of your games is played on Lichess: fair play.")
+            : !hints_off.empty() ? hints_off.c_str()
             : counting ? locked
                        : TR("While you think, the analysis engine weighs your moves. A move that loses 2 pawns or "
                             "more against the best, or turns a win into a draw or a draw into a loss, is held before "

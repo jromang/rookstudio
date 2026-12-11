@@ -84,9 +84,11 @@ void App::drawVariantReserve(const VariantBoard& board, int side, float size) {
     const float h     = ImGui::GetFrameHeight() * 1.3f;
     const ImVec2 p0   = ImGui::GetCursorScreenPos();
     const auto colour = side == study::WHITE_SIDE ? chess::Color::WHITE : chess::Color::BLACK;
-    // Its pieces may be picked at its turn, in a game edited here (not a game followed or played live).
-    const bool live   = (b.match && b.match_state.running && b.watching) || onlineShown() || botShown();
-    const bool mine   = board.sideToMove() == side && !live;
+    // Its pieces may be picked at its turn, in a game edited here (not a game followed or played live), or in the
+    // user's game against an engine at their turn (#215).
+    const bool playing = b.humanGame();
+    const bool live    = !playing && ((b.match && b.match_state.running && b.watching) || onlineShown() || botShown());
+    const bool mine    = board.sideToMove() == side && !live && (!playing || b.humanTurn());
     const char* label = TR("Reserve");
     const ImVec2 ls   = ImGui::CalcTextSize(label);
     dl->AddText(ImVec2(p0.x + px(4), p0.y + (h - ls.y) / 2), ui::MUTED, label);
@@ -142,8 +144,21 @@ void App::drawVariantReserve(const VariantBoard& board, int side, float size) {
 
 void App::variantBoardClick(const VariantBoard& board, chess::Square square) {
     auto& b = board_;
-    // A game followed live, or one against an engine (#83) it cannot be: its moves are not the user's to make.
-    if ((b.match && b.match_state.running && b.watching) || onlineShown() || botShown()) {
+    // The user's game against an engine (#215, as chess's #83): their pieces at their turn only, on the game's
+    // position; a click elsewhere in the game brings the board back to it.
+    if (b.humanGame()) {
+        const int last = static_cast<int>(b.game.moves.size());
+        if (b.line >= 0 || b.ply != last) {
+            showBoardLine(-1, last);
+            return;
+        }
+        if (!b.humanTurn()) {
+            b.selected.reset();
+            b.selected_drop.reset();
+            return;
+        }
+    } else if ((b.match && b.match_state.running && b.watching) || onlineShown() || botShown()) {
+        // A game followed live: its moves are not the user's to make.
         b.selected.reset();
         b.selected_drop.reset();
         return;
@@ -352,6 +367,16 @@ void App::drawVariantBoardColumn(float size) {
             decor.arrows.push_back({chess::Move::make<chess::Move::NORMAL>(*b.mark_from, *b.mark_hover),
                                     (markColour(markColourKey(), false) & ~IM_COL32_A_MASK) | IM_COL32(0, 0, 0, 120)});
     }
+    // The analysis's lines (#215): an arrow for each first move, the best strong; a drop is marked on its square once
+    // the board is drawn.
+    if (b.analysing && b.analyser->position() == variantAnalysisPosition()) {
+        const auto& lines = b.analyser->lines();
+        for (std::size_t i = 0; i < lines.size() && i < 3; ++i) {
+            if (lines[i].pv.empty()) continue;
+            if (const auto m = study::parseVariantUci(board, lines[i].pv.front()); m && !study::isDrop(*m))
+                decor.arrows.push_back({markedMove(*m), IM_COL32(30, 110, 200, i == 0 ? 215 : 110)});
+        }
+    }
     // A piece dragged: off its square; where it would land, tinted.
     const bool dragging = b.drag && b.drag->moved && b.selected == b.drag->from;
     const bool dropping = b.drop_dragged && b.selected_drop && ImGui::IsMouseDragging(ImGuiMouseButton_Left);
@@ -360,6 +385,8 @@ void App::drawVariantBoardColumn(float size) {
         std::find(decor.targets.begin(), decor.targets.end(), *b.drag_over) != decor.targets.end())
         decor.drop = b.drag_over;
 
+    // A game against an engine (#215, as chess's #218): the pause's band over the board.
+    drawEnginePause(size);
     const bool strips = boardStrips();
     std::vector<std::optional<int64_t>> clocks;
     const auto top_side = b.flip ? chess::Color::WHITE : chess::Color::BLACK;
@@ -372,6 +399,7 @@ void App::drawVariantBoardColumn(float size) {
     const ImVec2 origin = ImGui::GetCursorScreenPos();
     if (appearance::current().board3d.on) board3d_.release();  // a variant's board is drawn flat
     drawBoard(atlas_, boardPieces(board), size, decor, checkedKing(board));
+    drawVariantAnalysisMark(board, origin, size, decor);  // a drop the analysis plays (#215)
     const auto hover = boardSquareAt(ImGui::GetMousePos(), origin, size, decor);
     board_hover_     = ImGui::IsItemHovered() ? hover : std::nullopt;
     if (dropping) b.drag_over = hover;
@@ -405,6 +433,7 @@ void App::drawVariantBoardColumn(float size) {
     drawVariantPromotionPopup(board);
     drawVariantReserve(board, 1 - top, size);
     if (strips) drawPlayerStrip(~top_side, size, clocks);
+    drawEnginePeriod(size);  // a game with periods or a delay: the user's period (#218)
     drawVariantLine(board, size);
 
     // Through the moves, and the position as text.

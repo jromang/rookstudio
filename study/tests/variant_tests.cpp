@@ -479,6 +479,23 @@ TEST_CASE("variants: FEN in its forms, written as Lichess writes it") {
           "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1");
 }
 
+TEST_CASE("variants: FEN as the variant engines read it, the standard's form (#215)") {
+    // Three-check: the checks left, White's then Black's, after the en passant square; read back the same.
+    const auto given = board("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2 +1+0", Variant::ThreeCheck);
+    CHECK(given.fen(FenForm::Standard) == "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 2+3 0 2");
+    CHECK(board(given.fen(FenForm::Standard), Variant::ThreeCheck) == given);
+    CHECK(VariantBoard(Variant::ThreeCheck).fen(FenForm::Standard) ==
+          "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 3+3 0 1");
+    // The other variants write the same in both forms: crazyhouse's reserve in brackets, its promoted pieces marked.
+    const auto zh = board("QR~3Q1r/p4ppk/4pp1p/nP2n2P/8/p2b1nPP/P5K1/3nq~Br1[RBPrbp] w - - 4 90", Variant::Crazyhouse);
+    CHECK(zh.fen(FenForm::Standard) == zh.fen());
+    for (int v = 0; v < VARIANT_COUNT; ++v) {
+        const auto variant = static_cast<Variant>(v);
+        if (variant == Variant::ThreeCheck) continue;
+        CHECK(VariantBoard(variant).fen(FenForm::Standard) == VariantBoard(variant).fen());
+    }
+}
+
 TEST_CASE("variants: a move that is none on the board (a damaged record's) passes, the board kept whole") {
     auto b            = VariantBoard(Variant::Crazyhouse);
     const auto before = b.fen();

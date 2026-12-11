@@ -23,6 +23,31 @@ bool startsWith(const std::string& line, std::string_view word) {
            (line.size() == word.size() || line[word.size()] == ' ');
 }
 
+// A drop in UCI, as a variant engine writes one (#215): "N@d4", "P@e6".
+bool dropUci(std::string_view m) {
+    return m.size() == 4 && std::string_view("PNBRQK").find(m[0]) != std::string_view::npos && m[1] == '@' &&
+           m[2] >= 'a' && m[2] <= 'h' && m[3] >= '1' && m[3] <= '8';
+}
+
+// The PV of an info line as the engine gave it: fastchess reads UCI moves only and stops at a variant's drop (#215),
+// which a crazyhouse line holds; read again past it then. A chess line is fastchess' own.
+std::vector<std::string> pvOf(const std::string& info, std::vector<std::string> parsed) {
+    const auto at = info.find(" pv ");
+    if (at == std::string::npos || info.find('@', at) == std::string::npos) return parsed;
+    std::vector<std::string> out;
+    std::size_t i = at + 4;
+    while (i < info.size()) {
+        const auto end = std::min(info.find(' ', i), info.size());
+        const auto m   = std::string_view(info).substr(i, end - i);
+        if (!m.empty()) {
+            if (!chess::uci::isUciMove(m) && !dropUci(m)) break;
+            out.emplace_back(m);
+        }
+        i = end + 1;
+    }
+    return out.size() > parsed.size() ? out : parsed;
+}
+
 }  // namespace
 
 bool takeInfoLine(std::vector<AnalysisLine>& lines, const std::string& info, int multipv) {
@@ -46,8 +71,8 @@ bool takeInfoLine(std::vector<AnalysisLine>& lines, const std::string& info, int
     if (parsed.time) line.time_ms = *parsed.time;
     if (parsed.tbhits) line.tbhits = *parsed.tbhits;
     if (parsed.hashfull) line.hashfull = *parsed.hashfull;
-    // A bound often comes without its PV: the last one stays.
-    if (!parsed.pv.empty()) line.pv = parsed.pv;
+    // A bound often comes without its PV: the last one stays. A variant's drops read too (#215).
+    if (auto pv = pvOf(info, parsed.pv); !pv.empty()) line.pv = std::move(pv);
     return true;
 }
 
@@ -123,6 +148,7 @@ void Analyser::start(const EngineEntry& entry, const AnalysisSettings& settings)
     ready_sent_    = false;
     options_due_   = false;
     chess960_      = false;
+    variant_.clear();
     new_game_due_  = true;
     start_timeout_ = entry.start_timeout > 0
                          ? std::chrono::milliseconds(entry.start_timeout * 1000LL)
@@ -238,6 +264,13 @@ void Analyser::beginSearch() {
     if (wanted_->chess960 != chess960_ && hasOption("UCI_Chess960")) {
         (void)process_.send(std::string("setoption name UCI_Chess960 value ") + (wanted_->chess960 ? "true" : "false"));
         chess960_ = wanted_->chess960;
+    }
+    // A variant's position (#215): the engine told its variant, chess again after it; another game for its hash.
+    if (wanted_->variant != variant_ && hasOption("UCI_Variant")) {
+        (void)process_.send("setoption name UCI_Variant value " +
+                            (wanted_->variant.empty() ? std::string("chess") : wanted_->variant));
+        variant_      = wanted_->variant;
+        new_game_due_ = true;
     }
     if (new_game_due_) {
         (void)process_.send("ucinewgame");

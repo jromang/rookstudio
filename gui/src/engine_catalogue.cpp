@@ -106,6 +106,12 @@ bool assetName(std::string_view s) {
                        [](unsigned char c) { return std::isalnum(c) || c == '-' || c == '_' || c == '.'; });
 }
 
+// A SHA-256 in hexadecimal, small letters.
+bool hexDigest(std::string_view s) {
+    return s.size() == 64 &&
+           std::all_of(s.begin(), s.end(), [](unsigned char c) { return std::isdigit(c) || (c >= 'a' && c <= 'f'); });
+}
+
 // The catalogue's networks (#129): a set read whole, or left out.
 std::optional<NetworkSet> networkSetOf(const nlohmann::json& n) {
     if (!n.is_object()) return std::nullopt;
@@ -128,9 +134,7 @@ std::optional<NetworkSet> networkSetOf(const nlohmann::json& n) {
         file.asset  = text(f, "asset");
         file.size   = number(f, "size");
         file.sha256 = text(f, "sha256");
-        if (file.band <= 0 || !assetName(file.asset) || file.size == 0 || file.sha256.size() != 64 ||
-            !std::all_of(file.sha256.begin(), file.sha256.end(),
-                         [](unsigned char c) { return std::isdigit(c) || (c >= 'a' && c <= 'f'); }) ||
+        if (file.band <= 0 || !assetName(file.asset) || file.size == 0 || !hexDigest(file.sha256) ||
             set.band(file.band))
             return std::nullopt;
         set.files.push_back(std::move(file));
@@ -177,6 +181,16 @@ std::string Engine::licenceOf(std::string_view version) const {
     for (const auto& [from, l] : licence_from)
         if (update::compareVersions(version, from) >= 0) out = l;
     return out;
+}
+
+bool Engine::plays(std::string_view uci_name) const {
+    return std::find(variants.begin(), variants.end(), uci_name) != variants.end();
+}
+
+const FileDigest* Engine::digest(std::string_view tag, std::string_view asset) const {
+    for (const auto& d : digests)
+        if (d.tag == tag && d.asset == asset) return &d;
+    return nullptr;
 }
 
 const Engine* Catalogue::find(std::string_view id) const {
@@ -266,6 +280,19 @@ std::optional<Catalogue> parseCatalogue(std::string_view json, std::string* erro
                 if (!b.inside.empty() && !compile(expand(b.inside, false)))
                     return fail(n + ": " + b.asset + ": 'inside' is not a regular expression");
                 builds.push_back(std::move(b));
+            }
+        }
+        // The variants it plays and the digests of its files (#215): a value that cannot be read is left out, the
+        // engine kept, as a program before them keeps it.
+        if (const auto variants = e.find("variants"); variants != e.end() && variants->is_array())
+            for (const auto& v : *variants)
+                if (v.is_string() && idName(v.get<std::string>())) x.variants.push_back(v.get<std::string>());
+        if (const auto digests = e.find("digests"); digests != e.end() && digests->is_array()) {
+            for (const auto& d : *digests) {
+                if (!d.is_object()) continue;
+                FileDigest digest{text(d, "tag"), text(d, "asset"), number(d, "size"), text(d, "sha256")};
+                if (assetName(digest.tag) && assetName(digest.asset) && digest.size > 0 && hexDigest(digest.sha256))
+                    x.digests.push_back(std::move(digest));
             }
         }
         c.engines.push_back(std::move(x));
@@ -469,9 +496,16 @@ Pick pickBuild(const Engine& engine, const std::vector<Release>& releases, const
                 if (!a.uploaded || !std::regex_match(a.name, c.name)) continue;
                 const bool again = std::any_of(out.choices.begin(), out.choices.end(),
                                                [&](const Choice& seen) { return seen.asset.name == a.name; });
-                if (!again)
+                if (!again) {
+                    auto asset = a;
+                    // A file GitHub gives no digest for: the catalogue's, when it has one (#215).
+                    if (const auto* d = engine.digest(t.release->tag, a.name); d && asset.sha256.empty()) {
+                        asset.sha256 = d->sha256;
+                        if (asset.size == 0) asset.size = d->size;
+                    }
                     out.choices.push_back(
-                        Choice{t.version, t.release->tag, c.platform, *c.build, a, engine.licenceOf(t.version)});
+                        Choice{t.version, t.release->tag, c.platform, *c.build, asset, engine.licenceOf(t.version)});
+                }
                 break;
             }
         }

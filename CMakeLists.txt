@@ -1071,6 +1071,10 @@ if(FCG_BUILD_GUI)
         # A WinBoard engine for the tests of the adapter.
         fcg_add_program(fcg_wb_mover ${CMAKE_CURRENT_SOURCE_DIR}/gui/tests/mock/wb_mover.cpp)
         set_target_properties(fcg_wb_mover PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
+        # A UCI engine of the variants (#215), on the study layer's rules: the game loop and the analysis of a variant
+        # tested without a variant engine downloaded.
+        fcg_add_program(fcg_variant_mover ${CMAKE_CURRENT_SOURCE_DIR}/gui/tests/mock/variant_mover.cpp
+                        LIBRARIES fcg_study)
 
         if(FCG_ASSISTANT)
             # A language model that answers at once, for the tests of the assistant's process.
@@ -1081,9 +1085,10 @@ if(FCG_BUILD_GUI)
                                        PRIVATE FCG_MOCK_ASSISTANT="$<TARGET_FILE_NAME:fcg_mock_assistant>")
         endif()
         # The program itself too: the tests start tournament processes (--run ... --control stdio).
-        add_dependencies(fastchess-gui-tests fcg_random_mover fcg_wb_mover fastchess-gui)
+        add_dependencies(fastchess-gui-tests fcg_random_mover fcg_wb_mover fcg_variant_mover fastchess-gui)
         target_compile_definitions(fastchess-gui-tests PRIVATE FCG_RANDOM_MOVER="$<TARGET_FILE_NAME:fcg_random_mover>"
                                                               FCG_WB_MOVER="$<TARGET_FILE_NAME:fcg_wb_mover>"
+                                                              FCG_VARIANT_MOVER="$<TARGET_FILE_NAME:fcg_variant_mover>"
                                                               FCG_GUI_PROGRAM="$<TARGET_FILE:fastchess-gui>")
     endif()
 endif()

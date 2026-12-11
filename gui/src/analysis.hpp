@@ -54,9 +54,12 @@ struct AnalysisPosition {
     std::string fen;
     std::vector<std::string> moves;  // UCI
     bool chess960 = false;
+    // One of Lichess's variants (#215): its UCI_Variant value as Fairy-Stockfish names it ("crazyhouse"), the engine
+    // told it before the search; its FEN in the standard's form, its drops "N@d4". Empty for chess.
+    std::string variant{};
 
     [[nodiscard]] bool operator==(const AnalysisPosition& o) const {
-        return fen == o.fen && moves == o.moves && chess960 == o.chess960;
+        return fen == o.fen && moves == o.moves && chess960 == o.chess960 && variant == o.variant;
     }
     [[nodiscard]] bool empty() const noexcept { return fen.empty(); }
 };
@@ -153,6 +156,7 @@ class Analyser {
     AnalysisSettings sent_;      // what the engine was told
     bool options_due_  = false;  // settings changed: sent before the next search
     bool chess960_     = false;  // UCI_Chess960 sent
+    std::string variant_;        // UCI_Variant sent (#215), empty: none
     bool ready_sent_   = false;
     bool new_game_due_ = false;
     std::chrono::milliseconds start_timeout_{60000};

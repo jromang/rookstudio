@@ -1481,6 +1481,12 @@ bool App::applyChessFocusWord(const std::string& w) {
         board_.selected_drop = at == std::string::npos ? std::nullopt : std::optional<int>(static_cast<int>(at));
         board_.selected.reset();
     });
+    // The analysis of the Board's variant game by an engine that knows it (#215), its tab shown.
+    words.on({"board-variant-analysis"}, [&] {
+        toStudyBoard();
+        board_side_tab_ = 1;
+        setVariantAnalysis(true);
+    });
     words.on({"board-variant-type=*"}, [&] {
         toStudyBoard();
         auto text = w.substr(19);
@@ -1801,6 +1807,23 @@ bool App::applyChessFocusWord(const std::string& w) {
                 }
         playBoardPosition();
     });
+    words.on({"play-board-start*"}, [&] {
+        // play-board-start[,WORD]: the Board's position played on against the library's engine, as Ctrl+K "Play this
+        // position against the engine" then Play, without a goal; a variant's game with its variant (#215). Then WORD.
+        auto& s    = playSettings();
+        s.openings = Openings::Own;
+        if (!engineNamed(s.engine))
+            for (const auto& e : engines_)
+                if (!e.inactive) {
+                    s.engine = e.name;
+                    break;
+                }
+        playBoardPosition();
+        s.goal              = PlayGoal::None;
+        goal_probe_.propose = false;
+        if (!startEngineGame()) Console::instance().add(play_error_, true);
+        if (const auto comma = w.find(','); comma != std::string::npos) focus_next_ = w.substr(comma + 1);
+    });
     words.on({"play-goal=*"}, [&] {
         // play-goal=win|hold|keep|none[,MOVES]: the sheet's goal and span, the proposal set aside (#208).
         auto spec        = w.substr(10);
@@ -1969,6 +1992,19 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"play-remark=*"}, [&] { engineRemarksDemo(w.substr(12)); });
     words.on({"play-remarks-demo"}, [&] { engineRemarksDemo({}); });
+    // The rules (#215): play-rules=NAME (chess, chess960, 3check, kingofthehill, racingkings, horde, antichess, atomic,
+    // crazyhouse) chosen on the Play page; play-960=N Chess960's start by its number (-1 at random); play-pawns=ID a
+    // pawn game of "From" (eight, six-open, three, four-three, outside).
+    words.on({"play-rules=*"}, [&] { choosePlayRules(nlohmann::json(w.substr(11)).get<study::Variant>()); });
+    words.on({"play-960=*"}, [&] {
+        choosePlayRules(study::Variant::Chess960);
+        playSettings().chess960_number = std::clamp(std::atoi(w.c_str() + 9), -1, 959);
+    });
+    words.on({"play-pawns=*"}, [&] {
+        choosePlayRules(study::Variant::Standard);
+        playSettings().from_board = false;
+        playSettings().pawn_game  = w.substr(11);
+    });
     words.on({"play-pause"}, [&] { engineGamePause(); });              // the game paused, or resumed (#218)
     words.on({"play-move-now"}, [&] { engineGameMoveNow(); });         // the engine plays at once (#218)
     words.on({"play-give-up"}, [&] { giveUpGoal(); });   // the goal given up (#208)
@@ -1976,6 +2012,14 @@ bool App::applyChessFocusWord(const std::string& w) {
     words.on({"play-move=*"}, [&] {  // play-move=UCI: the user's move in the game against an engine, as if played
         if (!engine_game_ || !board_.match) return;
         const auto& game = board_.match_state.current;
+        // A variant's game (#215): its UCI, a drop "P_d6" (a --shot's word holds no '@').
+        if (board_.variantGame()) {
+            auto uci = w.substr(10);
+            std::replace(uci.begin(), uci.end(), '_', '@');
+            const auto at = boardPosition(game, board_.variant, static_cast<int>(game.moves.size()));
+            if (const auto move = study::parseVariantUci(at, uci)) boardMove(*move);
+            return;
+        }
         const auto board = boardAt(game, board_.chess960, static_cast<int>(game.moves.size()));
         try {
             const auto move = chess::uci::uciToMove(board, w.substr(10));

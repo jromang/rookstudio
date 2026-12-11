@@ -22,6 +22,7 @@
 
 #include <chess.hpp>
 #include <json.hpp>
+#include <study/variant.hpp>
 #include <tour/book_learning.hpp>
 #include <types/score.hpp>
 
@@ -30,6 +31,20 @@
 #include "model.hpp"
 #include "position_goal.hpp"
 #include "tactics_left.hpp"
+
+namespace fcg::study {
+// The rules of a game against an engine as play.json keeps them (#215): Fairy-Stockfish's names of the variants, and
+// "chess960"; a name it does not know reads as chess.
+NLOHMANN_JSON_SERIALIZE_ENUM(Variant, {{Variant::Standard, "chess"},
+                                       {Variant::Chess960, "chess960"},
+                                       {Variant::ThreeCheck, "3check"},
+                                       {Variant::KingOfTheHill, "kingofthehill"},
+                                       {Variant::RacingKings, "racingkings"},
+                                       {Variant::Horde, "horde"},
+                                       {Variant::Antichess, "antichess"},
+                                       {Variant::Atomic, "atomic"},
+                                       {Variant::Crazyhouse, "crazyhouse"}})
+}  // namespace fcg::study
 
 namespace fcg {
 
@@ -121,12 +136,21 @@ struct PlaySettings {
     // The opponent's remarks during the game (#220, point 25; engine_remarks.hpp): off by default; locked in a counted
     // game, never on Lichess.
     bool remarks = false;
+    // The rules (#215, mockup M28, points 8 and 11; play_rules.hpp): chess, Chess960 or one of Lichess's seven
+    // variants, chess for a file written before; Chess960's start by its number (0 to 959), -1 one at random; a pawn
+    // game of "From" (pawnGames(), by its id; empty for none), chess's rules, `from_board` then false.
+    study::Variant rules = study::Variant::Standard;
+    int chess960_number  = -1;
+    std::string pawn_game;
+    // The opponent last chosen for a variant (#215): apart from `engine`, chess's, which a variant's choice leaves as
+    // it was; empty, the library's first engine that plays the variant.
+    std::string variant_engine;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
                                                 handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
                                                 fixed_too, other, ponder, way, band, tactics_kind, tactics_often, count,
-                                                at_level, remarks)
+                                                at_level, remarks, rules, chess960_number, pawn_game, variant_engine)
 
 // The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
 // 30 min + 30 s, 10 s a move.
@@ -271,6 +295,9 @@ struct PlayedGame {
     GoalRecord goal;        // a position played with a goal (#208): its goal, result, accuracy and grades
     TacticsRecord tactics;  // against an engine leaving tactics (#216)
     RatedRecord rated;      // counted for the user's rating against engines (#217)
+    // One of Lichess's variants (#215): its Variant tag's name ("Three-check"); empty for chess and Chess960. Written
+    // only for such a game.
+    std::string variant;
 };
 // Its line as before #209, `warnings` added only when there were some, the goal's fields only for a game with a goal
 // (#208), the tactics' only for a game against an engine leaving them (#216), the rating's only for a game counted
@@ -296,8 +323,14 @@ struct PlayTally {
     int with_tactics = 0, tactics_left = 0, tactics_found = 0;
     std::optional<PlayedGame> last_lost;
 };
+// A variant's games (#215) are tallied by their variant: `variant` its Variant tag's name, empty for chess's.
 [[nodiscard]] PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& engine,
-                                  const std::string& strength);
+                                  const std::string& strength, const std::string& variant = {});
+
+// The move number of the position `plies` plies after `start_fen` (empty: the start position): its full-move number
+// (the FEN's last field of digits, three-check's "+1+0" left aside) and side to move counted. A game from a position at
+// move 3 ends "at move 3", not "at move 1".
+[[nodiscard]] int fullMoveAt(std::string_view start_fen, int plies);
 
 // Where a game ended, as one says it: "the opening", "the middlegame", "a rook endgame"…, from its last position and
 // its length.
@@ -313,6 +346,10 @@ struct KeptGame {
     std::string openings_text;  // as the game said it, in the interface's language
     bool white    = true;       // the user's colour
     bool chess960 = false;
+    // One of Lichess's variants (#215): its moves (UCI, drops "N@d4") and its start kept apart in current.json
+    // ("variant_moves", "variant_start_fen"), "start_fen" left empty there, so that a program that knows no variant
+    // reads no game in it rather than a chess game, and leaves the file for this one.
+    study::Variant variant = study::Variant::Standard;
     std::string start_fen;
     std::vector<std::pair<std::string, std::string>> headers;
     std::vector<std::string> moves;                     // UCI

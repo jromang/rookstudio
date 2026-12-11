@@ -398,7 +398,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts 24264afa -->
+<!-- en: keyboard-shortcuts f4e5b147 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -453,7 +453,7 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | El Tablero de estudio | La partida anterior, la siguiente de la lista de la que vino |
 | <kbd>Ctrl</kbd>+<kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | Una partida de un evento en el Tablero de estudio | Guardarla y abrir la siguiente por escribir; la partida anterior, la siguiente, por orden de ronda y tablero |
 | <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>C</kbd> | El Tablero de estudio | El diagrama de la posición al portapapeles, como imagen |
-| <kbd>Alt</kbd>+<kbd>H</kbd> | El Tablero de estudio | Desplegar las cabeceras de la partida (una pista durante una partida contra un motor) |
+| <kbd>Alt</kbd>+<kbd>H</kbd> | El Tablero de estudio | Desplegar las cabeceras de la partida (durante un ejercicio o una partida contra un motor: la siguiente pista) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | El Tablero de estudio | Las pestañas Notación, Análisis, Árbol, Referencias, Preguntas y Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | El Tablero de estudio | El asistente comenta la jugada |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Mientras se graba una lección | Un capítulo nuevo; <kbd>Intro</kbd> conserva su título, <kbd>Esc</kbd> su nombre por defecto |
@@ -486,21 +486,39 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Intro</kbd> | La pestaña *Entrenamiento* de un repertorio | Iniciar el entrenamiento del repertorio mostrado |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Intro</kbd> | El catálogo de aperturas | Elegir una familia o una variante; abrir la familia, volver a las familias; mostrar la variante en la página Tablero |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | El catálogo de aperturas | Buscar un nombre o jugadas; quitar las jugadas añadidas al repertorio |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Una sesión de entrenamiento | Una pista, «No lo sé», detener |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Una sesión de entrenamiento | La siguiente pista, «No lo sé», detener |
 | <kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Una sesión de entrenamiento | La siguiente posición, o de nuevo tras una respuesta equivocada; quitar una jugada añadida al repertorio |
 | <kbd>Intro</kbd> | La página Entrenamiento | Repasar todo; o iniciar los ejercicios una vez que se ha hecho clic en una de sus opciones |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Una serie de ejercicios | Una pista, «No lo sé», detener |
+| <kbd>Intro</kbd> | Los cursos de la página Entrenamiento | Reanudar el último curso empezado |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | La pregunta de un curso | La siguiente pista (primero la del autor), detener |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Fin</kbd> | La pregunta de un curso | Recorrer las jugadas leídas antes de ella; volver a la pregunta |
+| <kbd>Intro</kbd>, <kbd>←</kbd> <kbd>→</kbd> | La respuesta de un curso | La siguiente pregunta; recorrer la variante del comentarista mostrada, o la partida |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd>, <kbd>Supr</kbd> | Una pregunta que se escribe en la notación | Conservarla; dejar la jugada como estaba; quitar la pregunta (sin ningún campo en escritura) |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Una serie de ejercicios | La siguiente pista, «No lo sé», detener |
 | <kbd>Intro</kbd>, <kbd>→</kbd> | Una serie de ejercicios | El siguiente ejercicio, o de nuevo tras una respuesta equivocada; la solución jugada a jugada |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Un ejercicio de sus errores | Una pista, «No lo sé», detener |
+| <kbd>Intro</kbd>, <kbd>Retroceso</kbd>, <kbd>Ctrl</kbd>+<kbd>Intro</kbd> | Cálculo, las candidatas | Añadir la jugada escrita; quitar la última; las candidatas están listas |
+| <kbd>Tab</kbd>, <kbd>Mayús</kbd>+<kbd>Tab</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Cálculo, las líneas | La línea siguiente, la anterior; el veredicto al final de la línea |
+| <kbd>Mayús</kbd> pulsada, <kbd>Ctrl</kbd>+<kbd>Intro</kbd> | Cálculo, las líneas | La posición al final de la línea con el foco (una pulsación breve: 2 segundos); comprobar |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Cálculo | El momento, luego la idea; detener (mientras el motor comprueba: volver a las líneas) |
+| <kbd>Intro</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Inicio</kbd> | Cálculo, el veredicto | Otro ejercicio; recorrer la línea mostrada; volver al ejercicio |
+| <kbd>Intro</kbd> | La parte Colecciones | Abrir la colección elegida |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | La página de una colección | Resolver sus ejercicios (solo los fallados, si se eligió); volver a las colecciones |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | El panel *Extraer ejercicios…* | Iniciar la búsqueda en segundo plano; cerrar el panel |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espacio</kbd>, <kbd>Esc</kbd> | Un ejercicio de sus errores | La siguiente pista, «No lo sé», detener |
 | <kbd>Intro</kbd> | Un ejercicio de sus errores | El siguiente ejercicio, o de nuevo tras una respuesta equivocada |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Adivinar las jugadas | La partida sigue enseguida tras una puntuación; detener |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>P</kbd> | Adivinar las jugadas | La siguiente pista; una pausa para analizar, otra vez (o Esc): volver a la pregunta |
+| <kbd>Intro</kbd>, <kbd>Espacio</kbd> | Adivinar las jugadas, un intento que vale 0 o 1 | Un segundo intento; mostrar la jugada de la partida |
+| <kbd>Mayús</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | El Tablero que sigue una partida en directo | Adivinar su siguiente jugada, activar o desactivar |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd> | Los finales de la página Entrenamiento | Elegir un final una vez que se ha hecho clic en uno; jugarlo |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un final contra las tablas | Deshacer una jugada, la jugada correcta, detener |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un final contra las tablas | Deshacer una jugada, la siguiente pista (la jugada correcta en el último paso), detener |
 | <kbd>Intro</kbd> | Un final contra las tablas | Tras un fallo: deshacerlo; al final: otra vez, o el siguiente |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Visión del tablero | Empezar, continuar; detener |
 | <kbd>Intro</kbd> | La página Jugar | Jugar una partida contra el motor elegido |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partida contra un motor | Deshacer su última jugada; una pista |
-| <kbd>Intro</kbd> | Una partida contra un motor | Confirmar *Abandonar…*; reanudar una partida guardada al cerrar RookStudio; cuando ha terminado, revisarla |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partida contra un motor | Deshacer su última jugada; la siguiente pista |
+| <kbd>Intro</kbd> | Una partida contra un motor | Confirmar *Abandonar…*; reanudar una partida guardada al cerrar RookStudio; cuando ha terminado, revisarla (con un objetivo: jugar otra vez la posición) |
+| <kbd>Esc</kbd>, <kbd>Intro</kbd> | Una jugada retenida por el aviso | Pensarlo otra vez; jugarla de todos modos |
+| <kbd>Esc</kbd> | Una posición jugada con un objetivo | Abandonar el objetivo |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | La página Jugar, en Lichess | Aceptar el desafío recibido, si no buscar una partida; retirar la búsqueda o el desafío |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Una partida en Lichess | Enviar la jugada por correspondencia en espera, confirmar *Abandonar…*; retirar la jugada en espera o anticipada |
 | <kbd>Intro</kbd> | La página Jugar, los torneos de Lichess | Unirse a la arena o al torneo suizo mostrado (la primera vez: autorizarlo en Lichess) |
@@ -575,7 +593,7 @@ Los motores, las bases de datos, las vistas y los torneos nunca se tocan. *Recup
 Ajustes) devuelve sus ajustes una vez.
 
 ## La página Inicio
-<!-- en: the-home-page 827b3d01 -->
+<!-- en: the-home-page ba983bfc -->
 
 La página **Inicio** de una vista reúne en tarjetas las páginas de la vista, primero lo que está en marcha:
 
@@ -598,9 +616,10 @@ La página **Inicio** de una vista reúne en tarjetas las páginas de la vista, 
   (consulte [En Lichess](#en-lichess)), su bot de Lichess en línea y su partida (consulte [Un bot de
   Lichess](#un-bot-de-lichess)), sus motores al servicio del tablero de análisis de lichess.org (consulte [Su motor en
   lichess.org](#su-motor-en-lichessorg)), el análisis de la partida, el de la posición, una importación, el asistente (su
-  descarga, su modelo cargado, *Liberar*), una serie de ejercicios, una sesión de ejercicios, una partida que se
-  adivina, un final o un ejercicio de visión en curso, y lo que el repaso del día tiene pendiente, en una sola cifra; un
-  clic lo repasa todo (consulte [El repaso del día](#el-repaso-del-día)).
+  descarga, su modelo cargado, *Liberar*), una serie de ejercicios, una sesión de ejercicios, un curso, un ejercicio de
+  cálculo, una partida que se adivina, un final o un ejercicio de visión en curso, la búsqueda de ejercicios en una base
+  de datos, y lo que el repaso del día tiene pendiente, en una sola cifra; un clic lo repasa todo (consulte [El repaso
+  del día](#el-repaso-del-día)); debajo, una vez, un nivel de un logro obtenido hoy (consulte [Logros](#logros)).
 
 El botón de búsqueda de arriba, o Ctrl+K, encuentra un comando, una partida, una base de datos.
 
@@ -2801,7 +2820,7 @@ gestor de archivos lo ofrece: usted lo elige. En macOS, la propia aplicación de
 línea de comandos (`rookstudio game.pgn`) se abre del mismo modo.
 
 ### La lista de partidas
-<!-- en: the-game-list 7870d092 -->
+<!-- en: the-game-list 7f836491 -->
 
 La lista da de cada partida su número, sus jugadores, su Elo, su resultado, el evento, la fecha, el código ECO y la
 longitud; un clic en un encabezado la ordena. Las grafías de un jugador unidas en la tabla de nombres de la base de
@@ -2815,6 +2834,9 @@ al nombre de la base de datos sobre la lista (Alt+1 a Alt+6), alternan entre sus
 cruzadas](#torneos-y-tablas-cruzadas)). *Exportar…*, tras el número de partidas, convierte la partida elegida o las
 partidas del filtro en una página para reproducir, un GIF animado, un PDF o un archivo PGN, con los nombres de los
 jugadores de la tabla de nombres escritos en ella si se pide (consulte [Exportar e imprimir](#exportar-e-imprimir)).
+*Extraer ejercicios…*, en la barra de la lista, hace que el motor encuentre en segundo plano las posiciones de estas
+partidas en las que una jugada gana o salva la partida, una colección que resolver (consulte [Ejercicios de una base de
+datos](#ejercicios-de-una-base-de-datos)).
 
 ### Elegir partidas
 <!-- en: choosing-games 91cb8433 -->
@@ -3637,7 +3659,7 @@ hasta esa jugada; también Ctrl+K *Añadir la partida al repertorio*. Solo una p
 entra en un repertorio.
 
 ### Entrenar un repertorio
-<!-- en: training-a-repertoire f4b1cac5 -->
+<!-- en: training-a-repertoire d0980d59 -->
 
 Cada posición de un repertorio en la que le toca jugar, y en la que el repertorio tiene su jugada, es una posición que
 entrenar. RookStudio se las pregunta una y otra vez, cada vez más espaciadas a medida que las sabe, con FSRS, la
@@ -3658,12 +3680,15 @@ hasta cada posición, primero las que más juegan sus bases de datos donde el re
 tablero, o escríbala (sus letras, luego Intro). Durante la pregunta, el árbol, los motores y sus notas se ocultan;
 vuelven con la respuesta.
 
-- **Alt+H**: una pista, la casilla de la pieza que hay que jugar en azul (la H sola empieza una jugada del peón h).
+- **Alt+H**: la siguiente pista (consulte [Pistas, paso a paso](#pistas-paso-a-paso)): el momento (cuántas jugadas
+  tiene aquí el repertorio), la idea, la pieza marcada con un círculo azul, la jugada (la H sola empieza una jugada del
+  peón h).
 - **Espacio**: «No lo sé», y se muestra la jugada.
 - **Esc**: detener. Lo respondido se conserva; la siguiente sesión continúa con lo que aún esté pendiente.
 
-Cada respuesta se califica sola, sin ningún botón que pulsar: correcta al primer intento, *bien*; correcta tras una
-pista o tras más de 20 segundos, *difícil*; equivocada, o «No lo sé», *otra vez*. Una respuesta correcta muestra el
+Cada respuesta se califica sola, sin ningún botón que pulsar: correcta al primer intento, *bien*; correcta tras el
+momento, la idea o la pieza de una pista, o tras más de 20 segundos, *difícil*; correcta después de mostrarse la jugada,
+equivocada, o «No lo sé», *otra vez*. Una respuesta correcta muestra el
 comentario del repertorio sobre la jugada y cuándo vuelve la posición; la siguiente llega con Intro, o sola tras un
 segundo (el *…* de al lado lo cambia, y el ratón sobre la respuesta la retiene). Una equivocada muestra la jugada de su
 repertorio en sus casillas, en verde: *Reintentar* (Intro) la vuelve a preguntar; *Ver el árbol aquí* muestra la
@@ -3924,40 +3949,161 @@ candidata, y luego:
 Espacio pone en pausa y reanuda la búsqueda; *Eliminar…* la quita, y los análisis que hizo siguen guardados.
 
 ## La página Entrenamiento
-<!-- en: the-training-page 843dc935 -->
+<!-- en: the-training-page f8ae50c7 -->
 
 La página **Entrenamiento** reúne lo que vuelve hoy, y luego los ejercicios por tipo. Está en la barra lateral entre
 Aperturas y Lichess, en las vistas *Estudio* y *Todo*. Una vista que creó antes no cambia sola: la página Inicio
 ofrece una vez añadir la página a la vista mostrada (*Añadirla a …*, o *Ahora no*), y mientras tanto Ctrl+K
 *Entrenamiento* lleva allí.
 
-Su título tiene siete partes: **Hoy** (el repaso del día, los tipos de ejercicios, los ejercicios que iniciar),
-**Ejercicios** (la misma elección de ejercicios, la base de datos de Lichess guardada en su disco, sus resultados por
-tema), **Colecciones** (sus propios ejercicios, consulte [Colecciones de ejercicios](#colecciones-de-ejercicios)),
-**Mis errores** (consulte [Sus errores como ejercicios](#sus-errores-como-ejercicios)), **Adivinar las jugadas**
-(consulte [Adivinar las jugadas](#adivinar-las-jugadas)), **Finales** (consulte [Finales contra las
-tablas](#finales-contra-las-tablas) y [Mates](#mates)) y **Visión** (consulte [Visión del
-tablero](#visión-del-tablero)). Una tarjeta para cada tipo de ejercicio lleva a su parte. Todo funciona sin conexión; lo
-que va a Lichess se indica donde lo elige.
+Su título tiene diez partes: **Hoy** (el repaso del día, los tipos de ejercicios, los ejercicios que iniciar),
+**Cursos** (partidas comentadas que preguntan qué jugaría usted, y las lecciones de finales, consulte
+[Cursos](#cursos)), **Ejercicios** (la misma elección de ejercicios, la base de datos de Lichess guardada en su disco,
+sus resultados por tema), **Cálculo** (sus jugadas candidatas y sus líneas enteras, consulte [Cálculo](#cálculo)),
+**Colecciones** (sus propios ejercicios, consulte [Colecciones de ejercicios](#colecciones-de-ejercicios), y los
+extraídos de las partidas de una base de datos, consulte [Ejercicios de una base de
+datos](#ejercicios-de-una-base-de-datos)), **Mis errores** (consulte [Sus errores como
+ejercicios](#sus-errores-como-ejercicios)), **Adivinar las jugadas** (consulte [Adivinar las
+jugadas](#adivinar-las-jugadas)), **Finales** (consulte [Finales contra las tablas](#finales-contra-las-tablas) y
+[Mates](#mates)), **Visión** (consulte [Visión del tablero](#visión-del-tablero)) y **Logros** (hitos que abarcan
+todos los tipos, consulte [Logros](#logros)). Una tarjeta para cada tipo de ejercicio lleva a su parte; *Jugar una
+posición*, tras la tarjeta de *Adivinar las jugadas*, lleva la posición de la página Tablero a la página Jugar, para
+jugarla contra un motor con un objetivo (consulte [Jugar una posición](#jugar-una-posición)). Todos los ejercicios dan
+sus pistas de la misma manera (consulte [Pistas, paso a paso](#pistas-paso-a-paso)). Todo funciona sin conexión; lo que
+va a Lichess se indica donde lo elige.
 
 ### El repaso del día
-<!-- en: the-days-review b7049c16 -->
+<!-- en: the-days-review b71a235b -->
 
 *Por repasar hoy* cuenta lo que cada tipo de entrenamiento tiene pendiente hoy, cada uno con su repetición espaciada
 (FSRS), en una sola cola: los errores de sus partidas (consulte [Sus errores como
-ejercicios](#sus-errores-como-ejercicios)), las posiciones de sus repertorios (su entrenamiento sigue en la página
-Aperturas, consulte [Entrenar un repertorio](#entrenar-un-repertorio)), los ejercicios y los finales que falló.
-*Repasar todo* (Intro) los toma uno tras otro en la página Tablero: sus errores pendientes, las posiciones pendientes de
-cada repertorio, los ejercicios por repasar, y luego los finales. Al final de cada tipo, *Siguiente: …* (Intro) continúa
-y *Volver a la página Entrenamiento* (Esc) se detiene ahí; lo respondido se conserva. Junto al botón, el tiempo que
-debería llevar, según el ritmo de sus respuestas; debajo, lo que vuelve mañana y en tres días. Cuando hay errores o
-ejercicios pendientes junto con otros tipos, *Solo mis errores* y *Solo los ejercicios* los repasan por separado.
+ejercicios](#sus-errores-como-ejercicios)), con las jugadas falladas en una visita guiada y las jugadas de *Adivinar las
+jugadas* que se quedaron sin punto, las posiciones de sus repertorios (su entrenamiento sigue en la página Aperturas,
+consulte [Entrenar un repertorio](#entrenar-un-repertorio)), los ejercicios y los finales que falló, las preguntas de
+los cursos que falló (consulte [Cursos](#cursos)), las posiciones en las que una partida jugada con un objetivo salió
+mal (consulte [Jugar una posición](#jugar-una-posición)) y los ejercicios de cálculo que falló (consulte
+[Cálculo](#cálculo)). *Repasar todo* (Intro) los toma uno tras otro en la página Tablero: sus errores pendientes, las
+posiciones pendientes de cada repertorio, los ejercicios por repasar, los finales, las preguntas de los cursos, los
+momentos de las posiciones jugadas, y luego los ejercicios de cálculo. Al final de cada tipo, *Siguiente: …* (Intro)
+continúa y *Volver a la página Entrenamiento* (Esc) se detiene ahí; lo respondido se conserva. Junto al botón, el tiempo
+que debería llevar, según el ritmo de sus respuestas; debajo, lo que vuelve mañana y en tres días. Cuando hay errores,
+ejercicios o ejercicios de cálculo pendientes junto con otros tipos, *Solo mis errores*, *Solo los ejercicios* y *Solo
+los ejercicios de cálculo* los repasan por separado.
 
 *En curso*, en la página Inicio, tiene la misma cifra (*35 por repasar hoy · Repasar todo*), y un clic lo repasa todo;
 también Ctrl+K *Repasar todo*.
 
+### Pistas, paso a paso
+<!-- en: hints-one-step-at-a-time ee946a99 -->
+
+Un ejercicio que ofrece una pista la da como una escalera de cuatro pasos: **el momento**, lo crítica que es la posición
+(*Su rival acaba de equivocarse: una jugada gana de forma decisiva.*, *Solo una jugada conserva la ventaja.*, *Hay un
+mate en 2 jugadas.*); **la idea** (*Un ataque doble, con jaque.*); **la pieza**, con su casilla marcada con un círculo
+azul en el tablero; **la jugada**, con sus dos casillas en azul (en un final y en una partida contra un motor, una
+flecha verde). Alt+H, el botón (*Una pista · Alt+H*) o Ctrl+K *La siguiente pista* sube un paso; el botón nombra
+entonces lo que da el siguiente (*Otra vez · Alt+H (la idea)*), y en lo alto de la escalera dice *Jugada mostrada*. Los
+pasos mostrados se quedan en la columna, los que faltan solo con su título, en gris; debajo, lo que cuestan los pasos
+siguientes. Un paso sin nada que decir se salta. La H sola empieza una jugada del peón h: la pista está bajo Alt.
+
+Los pasos salen de lo que sabe cada ejercicio, nunca de un modelo de lenguaje: los temas de Lichess de un ejercicio, y
+la captura que no hay que devolver enseguida, si no los hechos del comentario de su solución; la revisión de un error
+(lo que costó su jugada en la partida, los hechos de la mejor línea de la revisión, si no su tipo en *En qué trabajar*);
+las jugadas de un repertorio (cuántas tiene ahí, una jugada importante indicada, los hechos de la jugada, si no su nota
+cuando no nombra la jugada); el veredicto de las tablas y cuántas jugadas lo mantienen, y luego la idea propia del
+final; las líneas del motor de análisis, un segundo de búsqueda en un hilo, en una partida contra un motor y al adivinar
+las jugadas.
+
+Lo que cuestan los pasos depende del ejercicio:
+
+- **Ejercicios y colecciones**: tras el momento o la idea, un ejercicio que resuelve cuenta como resuelto pero difícil,
+  y su rating no sube (en una tanda de Lichess, su respuesta va sin puntuar); tras la pieza o la jugada, queda fallado.
+  En el repaso del día, resuelto tras el momento o la idea, se califica *difícil*. Las carreras no tienen pista.
+- **Woodpecker**: el momento y la idea dejan el ejercicio como acertado en el ciclo; la pieza y la jugada lo dejan
+  fallado.
+- **Sus errores y el entrenamiento de un repertorio**: el momento, la idea y la pieza hacen la respuesta *difícil*; la
+  jugada la hace *otra vez*, y vuelve pronto.
+- **Finales**: no hay paso de la pieza, ya que la jugada es la de las tablas; el momento y la idea son gratis, y la
+  jugada hace que el final ya no cuente como hecho sin ayuda.
+- **Una partida contra un motor**: tres pistas por partida; una posición donde abre la escalera cuenta como una, suba
+  los pasos que suba en ella, y se escribe en la partida.
+- **Adivinar las jugadas y los cursos**: un punto menos de los puntos de la jugada por cada paso mostrado, nunca por
+  debajo de cero.
+- **Cálculo**: solo el momento y la idea, nunca la pieza ni la jugada; cada uno quita un punto del total.
+
+No se da ninguna pista mientras se juega en directo en Lichess una de sus partidas.
+
+### Cursos
+<!-- en: courses c23a50f8 -->
+
+La parte **Cursos** convierte una partida comentada en una lección: la partida avanza con los comentarios y las
+variantes de su comentarista, y se detiene en sus momentos para preguntar *¿Qué jugaría usted?* No juzga ningún motor:
+se acepta cualquier jugada legal, y luego se muestran la jugada de la partida y lo que el comentarista dice de ella.
+
+**Lo que hay.** *En curso* lista las partidas empezadas, la última primero, cada una con sus preguntas respondidas y sus
+puntos (*4 preguntas de 9 · 6 puntos de 18*) y cuándo se jugó por última vez: *Reanudar* (Intro, para la última)
+continúa donde se detuvo, *Volver a preguntar las falladas* hace de nuevo las preguntas falladas de una partida
+terminada. *Incluidos con RookStudio* tiene tres libros de dominio público, con sus jugadas comprobadas, sus variantes
+pasadas a notación algebraica y sus textos en inglés: *Morphy's Games of Chess*, comentado por Löwenthal (1860), *Chess
+Fundamentals* de Capablanca (1921) y *Common Sense in Chess* de Lasker (1896); un clic continúa con la primera partida
+no hecha. *Las lecciones de finales* explican una a una las posiciones de los dieciocho finales de la parte Finales,
+tres partidas por lección, que luego se juegan allí contra las tablas; cada final de esa parte tiene su enlace *lección
+›*. *Sus partidas comentadas*: *Un archivo o una base de datos…* estudia un archivo PGN (todas sus partidas, en orden),
+una partida de una base de datos (el clic derecho sobre ella en la lista de partidas, *Estudiar como curso*) o la
+partida de la página Tablero (Ctrl+K *Estudiar como curso*). La tarjeta de la parte Hoy reanuda el último curso
+empezado.
+
+**Dónde se detiene.** *Se detiene*: *en los momentos del comentarista* (una jugada de la partida con un comentario, un
+símbolo !, ?, !!, ??, !? o ?!, una variante en su lugar, o una pregunta de su autor, consulte [Una pregunta suya en la
+notación](#una-pregunta-suya-en-la-notación)), *en cada jugada de las blancas*, *en cada jugada de las negras*, o *solo
+en las preguntas del autor*, que propone una partida con preguntas de su autor. Los comentarios del asistente no son los
+de ningún comentarista. *Reloj*: *ninguno*, o *2 minutos por pregunta*; una pregunta del autor con reloj propio lo
+conserva, y una pregunta cuyo tiempo se agota cuenta como fallada. Cambiadas durante un curso, las opciones valen para
+sus partidas; en la parte, para los cursos siguientes.
+
+**Una pregunta** ocupa la página Tablero, cuya columna pasa a ser la del curso, como hacen los ejercicios. La columna
+lee las jugadas desde la última pregunta con sus comentarios (← y → las recorren en el tablero, Fin vuelve a la
+pregunta, un clic en una jugada muestra su posición), y luego pregunta *¿Qué jugaría usted?*, con el bando que juega y
+los puntos. Haga su jugada en el tablero, o escríbala. La jugada de la partida vale todos los puntos de la pregunta (2,
+salvo que su autor diga otra cosa); la primera jugada de una de las variantes del comentarista en su lugar, la mitad
+(redondeada hacia abajo), salvo que esté marcada ? o ??; cualquier otra jugada, nada. Una pista (Alt+H) da primero la
+pista del autor cuando la pregunta la tiene, y luego la idea, la pieza y la jugada (consulte [Pistas, paso a
+paso](#pistas-paso-a-paso)), cada una con un punto menos. El motor, el árbol y sus notas se ocultan durante la pregunta.
+
+**La respuesta**: su jugada y la de la partida, los puntos, y lo que el comentarista dice de la jugada de la partida (el
+texto de la solución del autor en su lugar). Cuando su jugada está en las variantes del comentarista, la columna lo
+dice, y si está marcada como error; si no, *El comentarista no dice nada de su jugada*: se queda en el tablero en
+naranja mientras la partida continúa con la suya, y *La jugada de la partida en el tablero* muestra esta. Bajo *Las
+variantes del comentarista aquí:*, *Jugarla* juega cada una en el tablero, y ← y → la recorren. *Siguiente* (Intro)
+continúa; *Volver a preguntar* hace la pregunta una vez más, para practicar, y se conservan los puntos de su primera
+respuesta; Esc detiene, y lo respondido se conserva.
+
+Al final de la partida: sus puntos, una tabla de sus preguntas con sus respuestas, sus puntos y sus pistas, y *Repasar
+las 3 preguntas falladas* (tantas como falladas); *La partida siguiente* (Intro) cuando el curso tiene más. Una pregunta
+que se queda sin punto vuelve en el repaso del día (consulte [El repaso del día](#el-repaso-del-día)), calificada según
+sus puntos cuando se pregunta de nuevo: todos, *bien*; algunos, *difícil*; ninguno, *otra vez*. El progreso de cada
+partida se guarda en la carpeta `courses` del perfil, un archivo por partida con su PGN, para que se reanude incluso sin
+su origen; nada sale de la máquina. Ctrl+K tiene *Cursos*, *Estudiar como curso*, *Reanudar el curso: …*, *Lección de
+finales: Lucena* y las demás lecciones, *Curso: …* para cada libro, y *Curso: un archivo PGN…*.
+
+### Una pregunta suya en la notación
+<!-- en: a-question-of-yours-in-the-notation e9fc7cb1 -->
+
+En el Tablero de estudio, el clic derecho en una jugada de la partida (no de una variante) ofrece *Hacer una pregunta
+aquí…*, o *Editar la pregunta…* cuando ya tiene una; también Ctrl+K. La jugada se convierte en una pregunta cuando la
+partida se estudia como curso. Un recuadro bajo las jugadas da sus *Puntos* (2 de entrada, 99 como máximo); una *Pista
+(cuesta un punto)*, mostrada antes de los pasos de la escalera; un *Texto de la solución*, mostrado tras la respuesta en
+lugar del comentario de la jugada (vacío, el comentario es la solución); un *Reloj (segundos)* (vacío, el reloj del
+curso, si lo hay). *Conservar* (Intro) la escribe, *Cancelar* (Esc) deja la jugada como estaba, *Quitar la pregunta*
+(Supr, mientras no se escribe en ningún campo) la quita; Ctrl+Z deshace cada una de estas acciones. Un «?» azul delante
+de la jugada la marca en la notación.
+
+La pregunta se escribe en el comentario de la jugada, como `[%rs question 2 "The king is weak" time=60]`: los puntos, la
+pista, y luego el texto de la solución (`solution="…"`) y el reloj, en cualquier orden. Otro programa la conserva en el
+comentario, o la deja fuera; el PGN sigue siendo legible. Una partida con preguntas suyas propone *solo en las preguntas
+del autor* cuando se estudia como curso (Ctrl+K *Estudiar como curso · las preguntas del autor*).
+
 ### Ejercicios
-<!-- en: puzzles fe4c2540 -->
+<!-- en: puzzles 51014db4 -->
 
 Lichess publica cada mes sus ejercicios como base de datos (database.lichess.org, CC0): 6.193.530 ejercicios en
 noviembre de 2026, cada uno con su rating, sus temas y, antes de la jugada 20, su apertura. RookStudio la guarda en su
@@ -3998,7 +4144,9 @@ desde su lado, con la jugada del rival recién hecha en verde claro. Haga su jug
 letras, luego Intro); RookStudio hace las respuestas del rival, el resto de la solución. Durante la pregunta, el motor,
 el árbol y sus notas se ocultan, y también los temas del ejercicio.
 
-- **Alt+H**: una pista, la casilla de la pieza que hay que jugar en azul; el ejercicio cuenta entonces como fallado.
+- **Alt+H**: la siguiente pista (consulte [Pistas, paso a paso](#pistas-paso-a-paso)); tras el momento o la idea, el
+  ejercicio resuelto cuenta como difícil y deja su rating como está; tras la pieza (su casilla marcada con un círculo
+  azul) o la jugada, cuenta como fallado.
 - **Espacio**: «No lo sé»; se muestra la solución y el ejercicio cuenta como fallado.
 - **Esc**: detener; lo respondido se conserva.
 
@@ -4014,9 +4162,10 @@ Al final: los ejercicios resueltos al primer intento, los fallados, el cambio de
 contar, y *Volver a la página Entrenamiento* sale.
 
 **Su rating** es el propio de RookStudio, calculado con Glicko-2 como calcula Lichess sus ratings de ejercicios: un
-ejercicio resuelto al primer intento, sin pista, se gana frente al rating del ejercicio. Parte de su rating de
-ejercicios de Lichess cuando su cuenta está vinculada, si no de 1500, y se mueve deprisa mientras es nuevo; los
-resultados de los ejercicios sin conexión no pueden volver a Lichess. *Sus ejercicios*, la última tarjeta de la parte
+ejercicio resuelto al primer intento, sin pista, se gana frente al rating del ejercicio; resuelto tras el momento o la
+idea de una pista, deja el rating como está. Parte de su rating de ejercicios de Lichess cuando su cuenta está
+vinculada, si no de 1500, y se mueve deprisa mientras es nuevo; los resultados de los ejercicios sin conexión no pueden
+volver a Lichess. *Sus ejercicios*, la última tarjeta de la parte
 Ejercicios, dice cómo le va en un periodo (consulte [Sus ejercicios](#sus-ejercicios)).
 
 Un ejercicio que falla pasa a ser una tarjeta del repaso del día: vuelve mañana, y luego cada vez más espaciado cada
@@ -4025,7 +4174,7 @@ carpeta `puzzles` del perfil (`rating.json`, `results.jsonl` con una línea por 
 datos en `lichess-puzzles`.
 
 ### Los ejercicios de Lichess en línea
-<!-- en: lichess-puzzles-online 51fd9d60 -->
+<!-- en: lichess-puzzles-online 106b53df -->
 
 *En línea* da ejercicios de su cuenta de Lichess: ejercicios que nunca vio, a su rating de Lichess, cuyos resultados
 vuelven a Lichess. Necesita su cuenta vinculada (consulte [Vincular su cuenta](#vincular-su-cuenta)); la primera vez,
@@ -4034,10 +4183,10 @@ vinculada mientras tanto, y el token que sustituye se revoca.
 
 *Pedir una tanda · 50 ejercicios* pide a Lichess cincuenta ejercicios del tema y la dificultad elegidos. La tanda se
 guarda en su disco: también se resuelve sin conexión, en tantas series como quiera (*Reanudar · quedan N*). *Por
-puntos* o *Sin puntuar, para probar* se envía con cada respuesta. Al final de la tanda, sus respuestas van a Lichess en
-una sola petición, que trae la siguiente tanda; su rating de Lichess se mueve entonces, y la página dice cuándo se
-aceptaron las últimas respuestas. Lichess pide a los programas que no descarguen su colección con estas peticiones: para
-eso está la base de datos.
+puntos* o *Sin puntuar, para probar* se envía con cada respuesta; un ejercicio resuelto tras el momento o la idea de una
+pista va sin puntuar. Al final de la tanda, sus respuestas van a Lichess en una sola petición, que trae la siguiente
+tanda; su rating de Lichess se mueve entonces, y la página dice cuándo se aceptaron las últimas respuestas. Lichess pide
+a los programas que no descarguen su colección con estas peticiones: para eso está la base de datos.
 
 Cuando Lichess no puede aceptar las respuestas, se quedan en el disco, indicando lo que hay que hacer: demasiadas
 peticiones (429), se vuelven a enviar solas un minuto después, aunque RookStudio se haya cerrado mientras tanto; la red
@@ -4108,8 +4257,72 @@ resuelto, el tiempo por ejercicio, y todos los ejercicios en orden (un clic mues
 corta el final del tiempo, no. Ctrl+K tiene *Carrera: contrarreloj, 3 min* y las demás. Las carreras se guardan en
 `puzzles/races.jsonl`, en el perfil.
 
+### Cálculo
+<!-- en: calculation ca423fcb -->
+
+La parte **Cálculo** pide líneas enteras donde los ejercicios piden la primera jugada: las jugadas que consideraría, sus
+candidatas, y luego cada una calculada hasta el final, con las jugadas de ambos bandos escritas sin mover las piezas, y
+lo que piensa de la posición allí; el motor de análisis lo comprueba todo al final.
+
+**La elección.** *De dónde*: *Ejercicios de Lichess de 3 jugadas o más* (los ejercicios de la base de datos de su disco
+cuya solución tiene 3 jugadas o más para usted, de los temas de Lichess *long* y *veryLong*, cerca de su rating de
+ejercicios, nunca uno ya probado), *una colección* (consulte [Colecciones de ejercicios](#colecciones-de-ejercicios)) o
+*sus errores* (consulte [Sus errores como ejercicios](#sus-errores-como-ejercicios)); sin la base de datos, la parte
+indica que su descarga está en la parte Ejercicios. *Cómo*: *solo las candidatas*, *las candidatas y luego las líneas*
+(propuesto), o *una línea a ciegas*, una sola línea desde el principio sin las candidatas. *Iniciar* (Intro). *Sus
+ejercicios* cuenta los probados, los resueltos y los puntos, y lista los seis últimos. Ctrl+K tiene *Cálculo*, *Un
+ejercicio de cálculo* y *Una línea a ciegas*.
+
+**Un ejercicio** ocupa la página Tablero, con sus pasos nombrados en lo alto de la columna. El tablero muestra la
+posición, con la última jugada del rival indicada encima; no acepta ninguna jugada, y el motor, el árbol y sus notas se
+ocultan hasta el veredicto.
+
+1. *¿Qué jugadas consideraría?* Escriba cada candidata (su primera letra abre el campo de jugada, con las letras de su
+   notación o con las inglesas), con Intro tras cada una, cinco como máximo; un clic en una candidata la quita,
+   Retroceso quita la última. *Mis candidatas están listas* (Ctrl+Intro).
+2. *Calcule cada candidata hasta el final*: un campo para cada una, la línea entera, con las jugadas de ambos bandos una
+   tras otra, sus números opcionales, y la candidata escrita de nuevo al principio o no. Tab y Mayús+Tab pasan de una
+   línea a la siguiente (también Intro); ↑ y ↓ en un campo eligen el veredicto al final, *mate*, *ganan las blancas*,
+   *igualdad* o *pierden las blancas* (los de las negras cuando juega con negras), y una línea que termina en `#` dice
+   *mate* por sí sola. Una jugada que no se puede jugar se indica en su lugar (*34.Ne2 no se puede jugar aquí*, o qué
+   pieza, cuando pueden dos) y retiene la comprobación; Esc sale de un campo, conservando su texto, y fuera de un campo
+   detiene el ejercicio. El tablero no se mueve: Mayús pulsada sola muestra la posición al final de la línea con el foco
+   mientras se mantiene, una pulsación breve la muestra dos segundos, y lo mismo hace *Mostrar el final de la línea ·
+   Mayús*; la Mayús de una letra mayúscula no hace nada. *Comprobar* (Ctrl+Intro); *Volver a las candidatas*.
+3. *El veredicto*. Mientras el motor comprueba, una barra indica por dónde va (*7 posiciones de 10 · quedan unos 3 s*);
+   Esc vuelve a las líneas. Luego: las candidatas, cuántas de las buenas jugadas encontró y si la mejor está entre
+   ellas, y las demás con lo que pierden; cada línea con su título en color (*correcta hasta el final*, *su línea se
+   detiene en …*, *correcta, pero no su veredicto*) y sus puntos; donde se detuvo, la jugada mejor del motor y su línea
+   (*Blancas no capturan: …*); su final y el veredicto del motor frente al suyo (*Usted pensaba: ganan las negras.*).
+   *Al tablero* muestra la posición donde se sopesó una línea, *La línea del motor* juega la del motor; ← y → la
+   recorren, Inicio vuelve al ejercicio. *Otro ejercicio* (Intro), *Volver a la página Entrenamiento* (Esc).
+
+Con *solo las candidatas*, las líneas quedan fuera; con *una línea a ciegas*, la única línea se escribe desde el
+principio, y su primera jugada se sopesa como una candidata.
+
+**El juez** es el motor de análisis, en un hilo, en un proceso propio: dos segundos y cinco líneas en la posición del
+ejercicio mientras escribe las candidatas, y luego un segundo por posición, aproximadamente. Cuando no se ha escrito
+nada durante un momento, busca por adelantado las posiciones que necesitarán sus líneas, y no dice nada antes del
+veredicto. Una buena jugada está a 0,3 peones o menos de la mejor; cuando la mejor da mate, una jugada que también da
+mate. Una línea se sigue jugada a jugada, con sus jugadas buenas y las del rival la mejor defensa (a 0,3 peones o menos
+de la mejor del motor; cuando la mejor conserva una victoria de 2 peones o más, cualquier respuesta que conserve una
+victoria; cuando recibe mate, una defensa que dure lo mismo), hasta su primera jugada que no lo sea. Su veredicto se
+sopesa al final de la línea, o donde se detuvo: *mate* necesita un mate; *ganan*, un mate o +1,00 y más; *igualdad*,
+dentro de 2 peones y sin mate; *pierden*, un mate en contra o −1,00 y menos. Las evaluaciones son las del bando que
+usted juega.
+
+**Los puntos**: 1 por una buena jugada encontrada entre las candidatas, 1 más por la mejor (la primera jugada de una
+línea a ciegas: 2 como máximo); por cada línea, 1 por jugada correcta, 3 como máximo, los 3 para una línea correcta
+hasta un mate o un ahogado, y solo cuando su veredicto es correcto. Una pista (Alt+H, durante las candidatas o una línea
+a ciegas) da solo el momento y la idea, nunca la pieza ni la jugada, y quita un punto del total. Un ejercicio con menos
+de la mitad de sus puntos queda fallado: vuelve en el repaso del día a partir del día siguiente, otra vez como cálculo
+(consulte [El repaso del día](#el-repaso-del-día)), calificado *otra vez* si se falla de nuevo, *difícil* con una pista
+o con menos de tres cuartos de sus puntos, y si no *bien*. Cada ejercicio respondido es una línea del
+`calculation/results.jsonl` del perfil, y las tarjetas de los fallados están en `calculation/cards.json`; nada sale de
+la máquina.
+
 ### Colecciones de ejercicios
-<!-- en: collections-of-exercises a77c875d -->
+<!-- en: collections-of-exercises 810ebe55 -->
 
 La parte **Colecciones** guarda sus propios ejercicios. *Importar ejercicios…* (Ctrl+O, un archivo soltado en la página
 Entrenamiento, o Ctrl+K *Importar ejercicios…*) lee un archivo en segundo plano, con *Cancelar*:
@@ -4122,18 +4335,95 @@ Entrenamiento, o Ctrl+K *Importar ejercicios…*) lee un archivo en segundo plan
 
 Antes de guardar nada, dice lo que leyó y las líneas que dejó fuera, con su número y el motivo (un bm ilegal, un rey que
 falta): corríjalas en el archivo y vuelva a importarlo, y solo entran las posiciones nuevas. *Sus fallos van al repaso*
-envía los ejercicios fallados al repaso del día; está desmarcado de entrada, para una suite de tests. La lista da los
-ejercicios, los resultados y las tarjetas de cada colección; su menú ⋯ la resuelve, la renombra (F2), la exporta como
-EPD o PGN, reinicia sus resultados o la elimina (Supr): una barra dice lo que se va, y Ctrl+Z la recupera.
+envía los ejercicios fallados al repaso del día; está desmarcado de entrada, para una suite de tests (marcado de
+entrada para los ejercicios extraídos de una base de datos, consulte [Ejercicios de una base de
+datos](#ejercicios-de-una-base-de-datos)). La lista da los ejercicios, los resultados y las tarjetas de cada colección;
+su menú ⋯ la abre, la resuelve, la renombra (F2), la exporta como EPD o PGN, reinicia sus resultados o la elimina
+(Supr): una barra dice lo que se va, y Ctrl+Z la recupera.
+
+**La página de una colección** (Intro sobre ella, un doble clic, o *Abrir* en su menú ⋯) lista sus ejercicios en una
+tabla de seis columnas: *Partida* (su número en su base de datos; un clic abre la partida en la página Tablero en la
+jugada del ejercicio), *La jugada* que hay que encontrar, *Esta jugada…* (*gana claramente* o *salva la partida*), *La
+mejor · la siguiente* (las dos evaluaciones, y la jugada siguiente), *En la partida* (*encontrada*, o *fallada:* y la
+jugada que eligió el jugador) y *Temas*, como pequeñas etiquetas. Encima: la cifra (*931 ejercicios, la búsqueda
+continúa* mientras su búsqueda está en marcha), *Resolver · Intro*, *Solo los fallados* (los que el jugador falló en la
+partida: la tabla y *Resolver* solo toman esos) y *Exportar…*: EPD escribe cada jugada que hay que encontrar como bm y
+las claves de los temas en c0 (en c1 tras un comentario); PGN escribe cada partida hasta la posición desde su base de
+datos, la jugada hecha allí y la solución como su variante (solo la posición cuando la base de datos ya no está). Esc, o
+*‹ Colecciones*, vuelve a la lista.
 
 Una colección se resuelve desde la parte Ejercicios: *De dónde* *Una colección*, y luego *Cómo*: una serie de 20 en su
 orden desde donde se detuvo, o una carrera, con sus ejercicios mezclados. Una solución escrita decide; sin ella, y para
 am, juzga el motor de análisis: 2 segundos en la posición, 2 tras su jugada, y la jugada es correcta a 0,3 peones o
 menos de la mejor (0,5 para am), como para sus errores. Una carrera con reloj deja fuera los ejercicios que juzga el
-motor. Las colecciones no tocan su rating. Se guardan en la carpeta `puzzles/collections` del perfil.
+motor. Una pista cuesta como en los ejercicios (consulte [Pistas, paso a paso](#pistas-paso-a-paso)): tras el momento o
+la idea, un ejercicio resuelto ya no cuenta como acertado al primer intento en los resultados de la colección; tras la
+pieza o la jugada, queda fallado. Las colecciones no tocan su rating. Se guardan en la carpeta `puzzles/collections` del
+perfil.
+
+### Ejercicios de una base de datos
+<!-- en: exercises-from-a-database a8514eca -->
+
+Cualquier base de datos suya contiene ejercicios: posiciones de sus partidas en las que una jugada gana, o salva la
+partida, encontradas por el motor en segundo plano y reunidas en una colección (consulte [Colecciones de
+ejercicios](#colecciones-de-ejercicios)). *Extraer ejercicios…*, en la barra de la lista de partidas junto a *Informe*,
+en la propia página de la base de datos, o en Ctrl+K en la página Bases de datos, abre un panel bajo la lista, que sigue
+siendo suya mientras tanto. Toma las partidas elegidas en la lista, si no las del filtro, si no todas las partidas de la
+base de datos (*Extraer ejercicios · las 1.240 partidas del filtro*). Una base de datos leída sin copia no tiene
+ninguno: importe antes sus partidas en una. Esc cierra el panel.
+
+- **Cuáles**: *Una jugada gana claramente*: la mejor +2 o más, la siguiente +0,5 como mucho, justo después de un error
+  del rival que regaló 2 peones o más (la mejor del bando que juega ahora, frente a su visión de la posición antes de la
+  jugada del rival). *Una jugada salva la partida*: la mejor −0,5 o más, la siguiente −2 como mucho, sin necesidad de
+  error. Una jugada que gana sin un error justo antes no es ninguna de las dos, aunque todas las demás jugadas pierdan:
+  prolonga lo que se ganó antes. Quedan fuera: una recaptura en la casilla que acaba de tomar la jugada del rival, y una
+  salida del jaque con tres jugadas legales o menos.
+- **En las partidas**: desde la jugada 10, *ambos bandos* o *el bando de sus nombres* (consulte [Sus
+  nombres](#sus-nombres)).
+- **Motor**: el motor de análisis con las opciones de su biblioteca, en procesos de un hilo cada uno, un hash de 64 MB,
+  el modo de análisis activado, una partida nueva para cada partida. Cada posición pasa una criba a 100.000 nodos con
+  dos líneas; las que la criba conserva se confirman a 1.000.000 de nodos, de nuevo con dos líneas. Sus hilos se eligen
+  del reparto del equipo: los torneos, la página Tablero, un bot de Lichess, los proyectos de análisis y las búsquedas
+  de novedades conservan primero sus núcleos, la búsqueda toma lo que dejan, y un proceso espera mientras no queda
+  ninguno.
+- **Lo que requiere**: una estimación a partir de la propia medida de RookStudio, 2,8 s por partida en un hilo y unos 90
+  ejercicios por cada 100 partidas (54 que ganan y 36 que salvan en las 100 primeras partidas de la base de datos de
+  Lichess de enero de 2013); el tiempo es para los hilos elegidos. Con solo el bando de sus nombres, cuentan solo sus
+  partidas, y la mitad de ejercicios.
+- **El resultado**: una colección con el nombre de la base de datos y de las partidas (*Ejercicios · Lichess, enero de
+  2013 · Elo 1800*: las palabras del filtro, o cuántas partidas se eligieron), que se llena a medida que avanza la
+  búsqueda. Sus ejercicios se resuelven como los de las demás colecciones, con la jugada del motor como la que hay que
+  encontrar; sus fallos van al repaso del día (*Sus fallos van al repaso*, marcado de entrada).
+
+*Iniciar, en segundo plano* (Intro) la empieza. Su tarjeta ocupa entonces el lugar del panel: *La búsqueda de ejercicios
+está en marcha* (o *está en pausa*, *espera mientras el Tablero analiza*, *espera: se juega una partida en directo*,
+*espera un núcleo libre*), una barra, las partidas hechas, los ejercicios encontrados y el tiempo restante (*1.240
+partidas de 17.018 · 931 ejercicios · quedan unas 1 h 55 min*, según su propio ritmo una vez hechas unas cuantas
+partidas), *Pausa* (luego *Reanudar*), *Cancelar (lo encontrado se queda)*, *Resolver los ya encontrados* y *La
+colección*. *En curso*, en Inicio, tiene su línea, y un clic lleva de vuelta a la tarjeta, con *Cancelar*; Ctrl+K tiene
+*La búsqueda de ejercicios: pausar* (o *reanudar*), *La búsqueda de ejercicios: cancelar* y *La búsqueda de ejercicios:
+resolver los ya encontrados*.
+
+La búsqueda espera mientras la página Tablero analiza (el análisis, o el de una partida), y mientras una de sus partidas
+en Lichess bloquea las ayudas (consulte [Juego limpio](#juego-limpio)); en pausa, libera sus motores. Solo se ejecuta
+una búsqueda a la vez: el panel de otra base de datos indica cuál está en marcha, con *Su colección* y *Cancelarla (lo
+encontrado se queda)*. Cerrar RookStudio la detiene, y continúa donde estaba en el siguiente inicio, con la partida que
+estaba en curso recorrida de nuevo, sin encontrar nada dos veces; su estado se guarda en el `exercise-hunt.json` del
+perfil. Un motor que falla la pone en pausa, con el motivo; eliminar su colección la detiene. Al final, una notificación
+dice cuántos ejercicios se encontraron y dónde, y el registro guarda las cifras tras cada filtro: las partidas y las
+posiciones buscadas, aquellas en las que una jugada decide, las que quedan sin las recapturas ni las salidas forzadas,
+las conservadas para la confirmación, los ejercicios (que ganan y que salvan) y los fallados en la partida, y el tiempo
+del motor.
+
+Cada ejercicio conserva su partida (su base de datos, su número, la jugada, los jugadores, el evento, la fecha y el
+resultado), lo que hace su jugada, la evaluación de la mejor jugada y la de la siguiente con esa jugada, la jugada hecha
+en la partida, la línea del motor, y cuatro temas como máximo, a partir de los hechos del comentario de la mejor jugada
+y de su línea: los temas de ejercicios de Lichess cuando uno encaja (*Ataque doble*, *Clavada*, *Pieza colgada*, *Mate
+en 2*…) y algunos propios de RookStudio (*Jaque*, *Dama ganada*, *Amenaza de mate*…), con el jaque primero. Nada sale de
+la máquina.
 
 ### Woodpecker
-<!-- en: woodpecker f6b26853 -->
+<!-- en: woodpecker b20c5e45 -->
 
 *Cómo* *Woodpecker* resuelve un juego fijo en ciclos, cada uno con el objetivo de la mitad del tiempo del anterior (el
 método de Axel Smith y Hans Tikkanen, *The Woodpecker Method*). *Un nuevo juego…* lo forma una sola vez: ejercicios de
@@ -4142,15 +4432,16 @@ la base de datos por temas, ratings (se propone de su rating menos 200 a más 10
 
 El primer ciclo no tiene objetivo: mide. Cada ciclo mezcla el orden; su reloj cuenta el tiempo pasado en los ejercicios,
 no las pausas: Esc lo pausa, y la línea de Inicio o la parte Ejercicios lo retoman donde se detuvo. Un ejercicio fallado
-muestra su solución y vuelve en el próximo ciclo; no va al repaso del día. Al final de un ciclo: los tiempos y los
-aciertos de los ciclos, y el siguiente objetivo (la mitad del último, nunca menos de 10 segundos por ejercicio) tras dos
-días de descanso, propuestos y nunca impuestos; Inicio dice cuándo está listo el siguiente ciclo. Un ciclo que cumple su
-objetivo con un 95 % de aciertos termina el juego. Los juegos esperan en la parte Colecciones con sus ciclos:
-*Reanudar*, *Reiniciar* (un nuevo ciclo 1), *Eliminar…* (Ctrl+Z lo recupera). Su rating se queda como está. Los juegos
-se guardan en la carpeta `puzzles/woodpecker` del perfil.
+muestra su solución y vuelve en el próximo ciclo; no va al repaso del día. Alt+H da las pistas (consulte [Pistas, paso a
+paso](#pistas-paso-a-paso)): su momento y su idea dejan un ejercicio como acertado en el ciclo, su pieza y su jugada lo
+dejan fallado. Al final de un ciclo: los tiempos y los aciertos de los ciclos, y el siguiente objetivo (la mitad del
+último, nunca menos de 10 segundos por ejercicio) tras dos días de descanso, propuestos y nunca impuestos; Inicio dice
+cuándo está listo el siguiente ciclo. Un ciclo que cumple su objetivo con un 95 % de aciertos termina el juego. Los
+juegos esperan en la parte Colecciones con sus ciclos: *Reanudar*, *Reiniciar* (un nuevo ciclo 1), *Eliminar…* (Ctrl+Z
+lo recupera). Su rating se queda como está. Los juegos se guardan en la carpeta `puzzles/woodpecker` del perfil.
 
 ### Sus errores como ejercicios
-<!-- en: your-mistakes-as-exercises b0e75f68 -->
+<!-- en: your-mistakes-as-exercises 9d3a8305 -->
 
 Los errores de sus propias partidas vuelven como ejercicios: la posición antes de su jugada, para encontrar algo mejor.
 Sus partidas son aquellas en las que juega con uno de sus nombres (consulte [Sus nombres](#sus-nombres)), en sus bases
@@ -4180,16 +4471,17 @@ revisión es correcta al momento; cualquier otra jugada la busca el motor de la 
 mejor de la revisión, o conserva una victoria que la revisión no marcaría. El motor, el árbol y sus notas se ocultan
 durante la pregunta.
 
-- **Alt+H**: una pista, la casilla de la pieza que hay que jugar en azul.
+- **Alt+H**: la siguiente pista (consulte [Pistas, paso a paso](#pistas-paso-a-paso)): el momento (lo que costó su
+  jugada en la partida), la idea, la pieza marcada con un círculo azul, la jugada.
 - **Espacio**: «No lo sé»; se muestra la jugada de la revisión.
 - **Esc**: detener; lo respondido se conserva.
 
-Cada respuesta se califica sola, como una posición del repertorio: correcta al primer intento, *bien*; correcta tras una
-pista o tras más de 20 segundos, *difícil*; equivocada, *otra vez*. Correcto: la línea de la revisión y la de su
-partida, lo que la revisión dijo de su jugada, y cuándo vuelve el ejercicio; *Abrir la partida en esta jugada* la abre
-en la página Tablero. Incorrecto: su jugada en naranja, la jugada de la revisión como flecha verde, y lo que el motor
-encontró tras su jugada; *Reintentar* (Intro) lo vuelve a jugar sin volver a contar; un ejercicio fallado vuelve unos
-ejercicios más tarde, y luego al día siguiente.
+Cada respuesta se califica sola, como una posición del repertorio: correcta al primer intento, *bien*; correcta tras el
+momento, la idea o la pieza de una pista, o tras más de 20 segundos, *difícil*; correcta después de mostrarse la jugada,
+o equivocada, *otra vez*. Correcto: la línea de la revisión y la de su partida, lo que la revisión dijo de su jugada, y
+cuándo vuelve el ejercicio; *Abrir la partida en esta jugada* la abre en la página Tablero. Incorrecto: su jugada en
+naranja, la jugada de la revisión como flecha verde, y lo que el motor encontró tras su jugada; *Reintentar* (Intro) lo
+vuelve a jugar sin volver a contar; un ejercicio fallado vuelve unos ejercicios más tarde, y luego al día siguiente.
 
 Los ejercicios pendientes cuentan en el repaso del día (consulte [El repaso del día](#el-repaso-del-día)), y *Solo mis
 errores* los repasa por separado; Ctrl+K tiene *Repasar mis errores* y *Ejercicios de mis errores*. Una posición que
@@ -4210,41 +4502,94 @@ para quitarlo: los ejercicios de sus partidas se van, pero sus tarjetas se conse
 nuevo el nombre.
 
 ### Adivinar las jugadas
-<!-- en: guessing-the-moves e004de63 -->
+<!-- en: guessing-the-moves 2f61c9e2 -->
 
-**Adivinar las jugadas** reproduce una partida de sus bases de datos desde un bando: en cada una de sus jugadas,
-adivina la que se hizo. El motor puntúa cada intento frente a la jugada de la partida: *como en la partida*, 3 puntos;
-*igual de buena* según el motor (como mucho 0,2 peones peor, o mejor), 2; *jugable* (como mucho 0,5 peones peor), 1; si
-no, ninguno. Es el motor de análisis, con un hilo, un segundo por jugada; la jugada de la partida se busca mientras
-piensa.
+**Adivinar las jugadas** reproduce una partida de sus bases de datos desde un bando: en cada una de sus jugadas, adivina
+la que se hizo. El motor puntúa cada intento frente a la jugada de la partida: *como en la partida*, 3 puntos; *igual de
+buena* según el motor (como mucho 0,2 peones peor, o mejor), 2; *jugable* (como mucho 0,5 peones peor), 1; si no,
+ninguno. Es el motor de análisis, con un hilo, un segundo por búsqueda: la posición de la pregunta (sus dos mejores
+jugadas) y la jugada de la partida mientras piensa, y luego su intento.
 
 *Una partida al azar* sortea una de la base de datos elegida, a través de un filtro: el filtro rápido de la lista de
 partidas (jugadores, evento, un código ECO, un año) y el Elo de los jugadores. Elija su bando, y luego *Iniciar · una
-partida al azar* (Intro). Con *Las jugadas de teoría pasan solas* (que se conserva para la próxima vez), la adivinanza
-empieza donde la partida se aparta de las jugadas que hicieron muchas partidas de sus bases de datos (su árbol de
-aperturas). *La partida de la página Tablero* adivina la partida mostrada desde su posición, para el bando que juega:
+partida al azar* (Intro). Las jugadas que hicieron muchas partidas de sus bases de datos (su árbol de aperturas) son
+teoría: con *Las jugadas de teoría pasan solas* (que se conserva para la próxima vez), la adivinanza empieza donde la
+partida se aparta de ellas; sin marcar, se preguntan igualmente, pero no cuentan (*teoría (en sus bases de datos): no
+cuenta*). *La partida de la página Tablero* adivina la partida mostrada desde su posición, para el bando que juega:
 Ctrl+K *Adivinar las jugadas* en la página Tablero.
 
 La partida ocupa la página Tablero, cuya columna pasa a ser la de la adivinanza; la partida no se modifica, y sus
 jugadas posteriores no se muestran. Tras cada intento: su jugada como flecha azul, la de la partida como flecha verde,
 los puntos y las dos evaluaciones; la partida sigue sola tras un momento (con Intro, al instante), con la respuesta del
-rival jugada, y la jugada siguiente es de usted. Debajo: cada intento y sus puntos, y la puntuación hasta ahora. Al final:
-sus puntos, cuántos intentos fueron la jugada de la partida, los peones perdidos por jugada de media, y las jugadas que
-más le costaron (un clic muestra su posición); la partida entera está en el tablero, ← y → la recorren. Cada partida
-adivinada se guarda en la carpeta `guess` del perfil; la página Entrenamiento muestra los puntos de la última.
+rival jugada, y la jugada siguiente es de usted. Debajo: cada intento y sus puntos; arriba, la puntuación hasta ahora y
+su porcentaje.
+
+**Un intento que vale 0 o 1** y que no es la jugada de la partida muestra por qué: el intento jugado, con sus casillas
+en naranja, la respuesta del motor en rojo, y *Por qué:* esa respuesta y la línea que sigue, cuatro jugadas como máximo,
+con la evaluación, y lo que pierde el intento cuando es un mate o material (*Por qué: 20…Qxf6 21.Kh1 Kf8 22.Rxd7
+(−5.99)*). *Un segundo intento* (Intro) juega otra jugada en su lugar, que vale sus puntos menos uno, 2 como máximo; la
+misma jugada otra vez se rechaza. *Mostrar la jugada* (Espacio) muestra la jugada de la partida, y el primer intento
+conserva sus puntos. Una jugada que al final no vale nada, mostrada o tras un segundo intento fallido, vuelve en el
+repaso del día como lo hace una jugada fallada en la visita guiada (consulte [El repaso del día](#el-repaso-del-día)):
+la posición antes de la jugada de la partida, con la jugada de la partida u otra igual de buena por encontrar; una
+posición que ya tiene su tarjeta la conserva.
+
+**Una pista** (Alt+H) sube la escalera (consulte [Pistas, paso a paso](#pistas-paso-a-paso)), a partir de la búsqueda de
+la pregunta: un punto menos para la jugada por cada paso mostrado. Cuando la jugada de la partida no es la mejor del
+motor, la escalera lleva a la jugada de la partida, sin el momento. **Una pausa** (P, o *Pausa · analizar · P*) abre la
+pestaña Análisis y el motor en la posición de la pregunta, con las jugadas siguientes de la partida aún ocultas; las
+jugadas hechas mientras tanto son del análisis, no de la partida, y ← y → las recorren. P otra vez, o Esc, vuelve a la
+pregunta (*Volver a la adivinanza · P*); el tiempo de la pausa no cuenta, y una partida suya en directo en Lichess la
+termina.
+
+Al final: el porcentaje de los puntos y su palabra, *Maestro* desde el 90 %, *Experto* desde el 80, *Jugador de club
+fuerte* desde el 70, *Jugador de club* desde el 55, si no *Principiante* (ninguna estimación de Elo: los puntos no están
+calibrados para ello); sus puntos, cuántos intentos fueron la jugada de la partida, los peones perdidos por jugada de
+media, el tiempo, sin las pausas; las jugadas tácticas encontradas entre las que aparecieron, los errores perdedores,
+los segundos intentos y cuántos tuvieron éxito (una jugada igual de buena que la de la partida, o la de la partida), las
+pistas, y las jugadas de teoría sin contar; y luego las jugadas que más le costaron, entre ellas un primer intento
+corregido por un segundo (un clic muestra su posición). Una jugada táctica es una jugada de la partida que es la mejor
+del motor, con la siguiente mejor 1,5 peones peor o más, y que no es ni una recaptura en la casilla recién tomada ni una
+salida del jaque con tres jugadas o menos: encontrada cuando su intento obtuvo 2 o 3. Un error perdedor es un intento
+que pierde 2 peones o más frente a la jugada de la partida, o que convierte una victoria en tablas o unas tablas en
+derrota. La partida entera está en el tablero, ← y → la recorren; Intro o Esc vuelve a la página Entrenamiento. Cada
+partida adivinada se guarda en la carpeta `guess` del perfil con estas cifras; la página Entrenamiento muestra el
+porcentaje y la palabra de la última.
+
+### Adivinar la siguiente jugada de una partida en directo
+<!-- en: guessing-a-live-games-next-move 484b6e8a -->
+
+Mientras la página Tablero sigue una partida en directo (*Seguir en el tablero*, desde el mosaico de una retransmisión,
+Lichess TV o las partidas de un jugador seguido), *Adivinar la siguiente jugada · Mayús+Alt+G* en su columna,
+Mayús+Alt+G o Ctrl+K *Adivinar la siguiente jugada* activa la adivinanza. Una jugada hecha en el tablero en la última
+posición de la partida es entonces su intento de la siguiente: se muestra en azul, nunca se introduce en la partida, y
+se puede cambiar hasta que llega la jugada; una jugada en otra posición se rechaza (*primero Volver al directo*). Cuando
+llega la jugada, el motor de análisis puntúa el intento en segundo plano con la escala de Adivinar las jugadas (como se
+jugó 3, igual de buena 2, jugable 1), un segundo por posición aproximadamente, en un hilo (*Jugada: 12.Ng3 · usted:
+12.Bc2 · igual de buena según el motor (12.Bc2 +0.11, 12.Ng3 +0.12) · 2 puntos*); un intento que era la jugada hecha
+tiene sus 3 puntos sin el motor. Las jugadas que llegan más rápido de lo que el motor las sopesa esperan, cuatro como
+máximo, y las más antiguas quedan fuera más allá; la franja lo indica.
+
+La franja cuenta los intentos de esta partida, los que coinciden con la jugada hecha y sus puntos, y los intentos de la
+ronda, guardados con la retransmisión en el `guess/live.json` del perfil. Un clic en *activado*, Mayús+Alt+G otra vez o
+Ctrl+K *Dejar de adivinar la siguiente jugada* la desactiva; también el final del seguimiento, o una partida suya que
+empieza en directo en Lichess. Necesita un motor de análisis; no se pide nada más a Lichess. Mayús+Alt+G es una tecla de
+*Ajustes* > *Teclas*.
 
 ### Finales contra las tablas
-<!-- en: endgames-against-the-tables 6ded57cf -->
+<!-- en: endgames-against-the-tables 424463f5 -->
 
 La parte **Finales** es un catálogo de finales que ganar o que aguantar, jugados contra las tablas de finales:
 dieciocho, en cuatro grupos. *Mates elementales*: la dama, la torre, los dos alfiles, alfil y caballo. *Peones*: la
 oposición, la regla del cuadrado, el peón pasado alejado, la maniobra de Réti. *Torres*: Lucena, Philidor, Vancura,
 torre contra peón, torre y dos peones contra torre. *Piezas y dama*: dama contra torre, dama contra peón, el alfil del
 color equivocado, torre contra alfil, alfil contra caballo. Cada uno dice lo que pide (*mate*, *victoria* o *mantener
-las tablas*) y en qué punto está: *por hacer*, *hecho*, *hecho en 9 (las tablas: 7)* para un mate, *por repetir* tras
-un fallo. Uno que las tablas disponibles no pueden responder aparece en gris, con sus piezas indicadas (consulte [Tablas
+las tablas*) y en qué punto está: *por hacer*, *hecho*, *hecho en 9 (las tablas: 7)* para un mate, *por repetir* tras un
+fallo. Uno que las tablas disponibles no pueden responder aparece en gris, con sus piezas indicadas (consulte [Tablas
 para los finales](#tablas-para-los-finales)); pase el ratón por uno para ver la idea que lo gana o lo aguanta. Un clic
-lo juega; luego ↑ y ↓ eligen otro e Intro lo juega. Ctrl+K tiene *Final: Lucena* y los demás.
+lo juega; luego ↑ y ↓ eligen otro e Intro lo juega. *lección ›*, al final de cada fila, abre su lección en la parte
+Cursos, con sus posiciones explicadas una a una (consulte [Cursos](#cursos)); la tarjeta de la parte en Hoy las cuenta
+(*18 lecciones en Cursos*). Ctrl+K tiene *Final: Lucena* y los demás.
 
 **Un final** ocupa la página Tablero, cuya columna pasa a ser la del final, como hacen los ejercicios; la partida del
 tablero espera entre las partidas recientes. Juega desde su lado; las tablas responden a cada jugada con la que resiste
@@ -4254,7 +4599,9 @@ finales: ganan las blancas*), y a qué distancia: las jugadas hasta el mate cuan
 como máximo antes de una captura o una jugada de peón.
 
 - **Ctrl+Z**: deshacer su última jugada y la respuesta de las tablas.
-- **Alt+H**: la jugada correcta, como flecha verde; el final cuenta entonces como hecho con ayuda.
+- **Alt+H**: la siguiente pista (consulte [Pistas, paso a paso](#pistas-paso-a-paso)): el momento (el veredicto de las
+  tablas y cuántas jugadas lo mantienen: *Una victoria: 3 jugadas la conservan.*), la idea del final, y luego la jugada
+  correcta como flecha verde. El momento y la idea son gratis; tras la jugada, el final cuenta como hecho con ayuda.
 - **Empezar de nuevo**: volver al inicio. **Esc**: detener.
 
 Cada jugada se juzga al momento. Una que convierte una victoria en tablas, o unas tablas en derrota, es un fallo: las
@@ -4342,6 +4689,62 @@ sin mover las piezas, y luego una pregunta: ¿qué pieza hay en una casilla que 
 escriba la pieza como la escribe la FEN (*N* un caballo blanco, *n* uno negro, *-* una casilla vacía); el tablero
 muestra entonces la posición tras las jugadas. Diez líneas por serie.
 
+### Logros
+<!-- en: achievements ddf969e5 -->
+
+La parte **Logros**, la última de la página Entrenamiento, convierte su entrenamiento en hitos que abarcan todos sus
+tipos: once logros de tres niveles cada uno, *bronce*, *plata* y *oro*, cada uno una cifra que alcanzar (otros programas
+los llaman insignias). Su título cuenta los niveles obtenidos (*12 logros de 33*, y luego los de cada medalla). Una fila
+para cada uno da lo que cuenta, sus tres umbrales como medallas, rellenas una vez obtenidas (bajo el ratón, cuándo se
+obtuvo, o lo que aún falta), y en qué punto está: una barra hasta el siguiente nivel y unas palabras (*mejor racha 19 ·
+6 más para plata*, *12 de 18*, *aún no*), con lo que falta indicado una vez recorridas tres cuartas partes del camino.
+
+- **Racha de ejercicios al primer intento** (10, 25, 50): su racha más larga de ejercicios de una serie, sin conexión,
+  cada uno acertado al primer intento sin pista. Los ejercicios de Lichess en línea y el repaso del día se pasan por
+  alto, y cualquier otra respuesta termina la racha; las carreras, las colecciones y Woodpecker llevan sus propias
+  cifras.
+- **Rating de ejercicios** (1600, 1900, 2200): el rating de RookStudio de sus ejercicios sin conexión tal como está
+  ahora (consulte [Ejercicios](#ejercicios)), no su rating de Lichess.
+- **Woodpecker** (1, 3, 7): los ciclos terminados, contando todos los juegos (consulte [Woodpecker](#woodpecker)).
+- **Finales dominados** (6, 12, 18): los finales de la parte Finales ganados o mantenidos una vez contra las tablas sin
+  fallo y sin ayuda (una jugada deshecha, la jugada de una pista, *Ver la victoria*), de sus dieciocho.
+- **Mis errores comprendidos** (25, 100, 250): los ejercicios de sus errores que sabe.
+- **Repertorio aprendido** (50, 200, 500): las posiciones de sus repertorios que sabe, contando todos los repertorios.
+- **Partidas revisadas** (10, 50, 200): sus propias partidas, con sus nombres (consulte [Sus nombres](#sus-nombres)),
+  que tienen una revisión, hecha en la página Tablero o en segundo plano, tal como las encuentra *Mis errores*.
+- **Buen adivino** (1, 5, 20): partidas de *Adivinar las jugadas* con el 70 % de sus puntos o más: *Jugador de club
+  fuerte*, *Experto* o *Maestro*.
+- **Cursos terminados** (1, 5, 20): partidas de un curso con todas sus preguntas respondidas, también las de las
+  lecciones de finales.
+- **Cálculo** (10, 50, 200): ejercicios de cálculo resueltos, con la mitad de sus puntos o más; un ejercicio resuelto de
+  nuevo cuenta una vez.
+- **Constancia** (7, 30, 100): su racha más larga de días seguidos de entrenamiento. Un día de entrenamiento es el del
+  repaso del día, de 4 a 4 de la mañana, con al menos una respuesta de cualquier tipo: ejercicios y carreras,
+  colecciones, Woodpecker, finales, sus errores, sus repertorios, partidas adivinadas, cursos, cálculo, posiciones
+  jugadas con un objetivo, visión del tablero. Su racha actual, indicada al lado, continúa mientras hoy todavía no tiene
+  entrenamiento.
+
+Un ejercicio o una posición que sabe es uno que ha respondido bien desde que era nuevo, o desde la última vez que lo
+falló: superados sus primeros pasos de aprendizaje en la repetición espaciada. Fallado de nuevo, deja de contar como
+sabido hasta que lo responda bien. Un nivel alcanzado se obtiene para siempre: nunca se retira, aunque su cifra baje (un
+rating que cae). En el primer recuento, los niveles ya alcanzados se conceden al momento, sin decir nada.
+
+**En la parte Hoy**, una franja bajo las tarjetas da el último nivel obtenido y cuándo (*Finales dominados · plata (12
+sin fallo) · ayer*), *el más cercano*, el nivel del que está más cerca, según la parte del camino recorrida de su nivel
+al siguiente (*el más cercano: Partidas revisadas, plata · 48/50*), y *12 de 33 · todos los logros*; un clic lleva a la
+parte. **En la página Inicio**, un nivel obtenido hoy se anuncia una vez en *En curso* (*Nuevo logro: Finales dominados,
+plata (12 sin fallo)*, con *· y 2 más* cuando llegaron varios el mismo día): un clic abre la parte y la línea se va; si
+no, se va el siguiente día de entrenamiento. Sin sonido, sin ventana; espera mientras se juega en directo en Lichess una
+de sus partidas.
+
+*Ocultar los logros* los quita de la página Inicio y de la parte Hoy: se siguen contando, y la parte se queda, con
+*Mostrar los logros* para recuperarlos. Ctrl+K tiene *Logros* y *Ocultar los logros*, o *Mostrar los logros*.
+
+Todo se cuenta en su equipo, en segundo plano, a partir de los registros que su entrenamiento ya guarda, cada vez que la
+página Entrenamiento o la página Inicio aparece a la vista; nada sale de la máquina, y no hace falta ninguna cuenta. El
+`achievements.json` del perfil guarda los niveles obtenidos y cuándo, si están ocultos, lo que Inicio ya ha dicho, y los
+días de entrenamiento vistos: un día contado una vez se queda, ya que algunos registros solo guardan su último día.
+
 ## La página Jugar
 <!-- en: the-play-page 7168b30b -->
 
@@ -4357,7 +4760,7 @@ una de sus partidas, la página lo indica y no inicia ninguna partida contra un 
 limpio](#juego-limpio)).
 
 ### Contra un motor
-<!-- en: against-an-engine 1cf4f880 -->
+<!-- en: against-an-engine 62bdf04e -->
 
 La elección se conserva para la próxima partida: una vez hecha, basta con *Jugar* (Intro).
 
@@ -4382,16 +4785,23 @@ La elección se conserva para la próxima partida: una vez hecha, basta con *Jug
 - **La ventaja**: lo que el motor da al principio: nada, su peón f, su caballo b, su torre a (y con ella el enroque de
   ese lado) o su dama; una pieza que no tiene donde empieza aparece en gris, y Chess960 no tiene ninguna. *Deshacer una
   jugada* (permitido salvo que se desmarque) y las *Pistas* (3 por partida) también son ventajas, y se cuentan.
+- **El aviso**: *Avisarme antes de una jugada perdedora*, desactivado de entrada, retiene una jugada que pierde 2 peones
+  o más frente a la mejor, o que cambia el resultado esperado, antes de que el motor la vea (consulte [La partida contra
+  un motor](#la-partida-contra-un-motor)). Está en gris mientras se juega en Lichess una de sus partidas, y una partida
+  en Lichess, por puntos o amistosa, nunca lo tiene (juego limpio). Ctrl+K *Avisarme antes de una jugada perdedora*, o
+  *Dejar de avisarme antes de una jugada perdedora*.
+- **El objetivo**: *Ninguno: una partida*, o una posición que jugar hasta el final con un objetivo, con cada una de sus
+  jugadas calificada (consulte [Jugar una posición](#jugar-una-posición)).
 
 La partida cuenta en el presupuesto de núcleos (los hilos del motor, como en una partida jugada desde el tablero); la
 página indica cuándo la máquina está llena.
 
 ### La partida contra un motor
-<!-- en: the-game-against-an-engine bfdb25dc -->
+<!-- en: the-game-against-an-engine 30bd67c2 -->
 
 *Jugar* lleva la partida a la página Tablero, en una vista para estudiar: el tablero girado hacia su lado, los relojes
 en marcha en las franjas de los jugadores (la del motor con su fuerza), y sobre la columna la tarjeta de la partida: a
-quién le toca, *Ofrecer tablas*, *Abandonar…*, *Deshacer jugada · Ctrl+Z*, *Pista · Alt+H*, *Detener*.
+quién le toca, *Ofrecer tablas*, *Abandonar…*, *Deshacer jugada · Ctrl+Z*, *Pista · Alt+H (quedan 3)*, *Detener*.
 
 - Haga sus jugadas en el tablero, o escríbalas: la primera letra de una jugada abre el campo, e Intro la juega.
 - **Las ayudas están ocultas hasta el final**: las pestañas Análisis, Árbol, Referencias y Preguntas, el análisis
@@ -4400,8 +4810,20 @@ quién le toca, *Ofrecer tablas*, *Abandonar…*, *Deshacer jugada · Ctrl+Z*, *
   pestaña, las devuelve durante la partida, que queda entonces marcada *con ayudas*.
 - *Deshacer jugada* (Ctrl+Z) deshace su última jugada y la respuesta del motor, o su jugada mientras el motor piensa,
   con los relojes como estaban antes: se cuenta, y se escribe en la partida.
-- *Pista* (Alt+H): cuando le toca, la jugada del motor de análisis tras un segundo de búsqueda, como flecha verde; tres
-  por partida, contadas y escritas en la partida.
+- *Pista* (Alt+H): cuando le toca, la escalera de pistas a partir de un segundo de búsqueda del motor de análisis
+  (consulte [Pistas, paso a paso](#pistas-paso-a-paso)): el momento, la idea, la pieza marcada con un círculo azul, y
+  luego la jugada como flecha verde, con Alt+H otra vez para cada paso. Tres posiciones por partida: los pasos subidos
+  en una cuentan como una sola pista, escrita en la partida.
+- **El aviso antes de una jugada perdedora**, cuando se eligió en la página Jugar: mientras piensa, el motor de análisis
+  sopesa todas las jugadas legales, en un hilo, y se detiene mientras juega el motor. Una jugada que hace va al motor
+  salvo que pierda 2 peones o más frente a la mejor, o que convierta una victoria en tablas o en derrota, o unas tablas
+  en derrota (una victoria por encima del 90 % de las posibilidades, unas tablas entre el 30 y el 70 %, una derrota por
+  debajo del 10 %, para que un cambio pequeño no cruce una línea); una jugada que conserva una victoria nunca se
+  retiene. Una jugada retenida se queda como flecha naranja, y una banda sobre el tablero dice lo que pierde y la
+  respuesta del motor (*12.Bg5 pierde una pieza: 12…hxg5.*): *Pensarlo otra vez · Esc* la deshace, y el aviso se cuenta;
+  *Jugarla de todos modos · Intro* la juega, y la partida dice *Jugada pese al aviso.* tras ella. Una jugada hecha antes
+  de que la búsqueda sea lo bastante profunda la espera 1,5 segundos como máximo (*Su jugada se sopesa antes de que el
+  motor la vea…*), con su reloj corriendo. La tarjeta cuenta los avisos hasta ahora.
 - *Ofrecer tablas*: el motor responde con su próxima jugada. Acepta las tablas cuando va a recibir mate o está
   claramente peor, o cuando no está mejor tras 20 jugadas; una jugada de sus aperturas las rechaza.
 - *Abandonar…* pide Intro, o un segundo clic, en unos segundos; *Detener* termina la partida sin resultado, guardada tal
@@ -4413,14 +4835,14 @@ esperando hasta que la reanude (*Reanudar*, Intro) o la detenga (*Detenerla*). O
 el tablero deja la suya en marcha, con su reloj corriendo cuando le toca: *Volver a la partida* la recupera.
 
 ### Después de la partida
-<!-- en: after-the-game 44d80f6b -->
+<!-- en: after-the-game fc286011 -->
 
 Al final, las ayudas vuelven, y la tarjeta dice cómo terminó la partida (*Tablas: triple repetición en la jugada 34*),
-contra qué y cómo: la fuerza, su color, el reloj, las jugadas deshechas, las pistas, con o sin ayudas. La partida se
-guarda en la base de datos **Mis partidas contra motores**, creada con la primera partida, con sus ajustes en sus
-etiquetas: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
+contra qué y cómo: la fuerza, su color, el reloj, las jugadas deshechas, las pistas, los avisos, con o sin ayudas. La
+partida se guarda en la base de datos **Mis partidas contra motores**, creada con la primera partida, con sus ajustes en
+sus etiquetas: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
 `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, con la posición inicial), `Takebacks`,
-`Hints`, `Aids`. Ctrl+S la vuelve a guardar allí tras un cambio.
+`Hints`, `Warnings` (cuando el aviso estaba activado), `Aids`. Ctrl+S la vuelve a guardar allí tras un cambio.
 
 - *Revisarla* (Intro): el análisis de la partida, como hace Alt+G (consulte [La revisión de una
   partida](#la-revisión-de-una-partida)); una vez revisada, sus errores en ella se convierten en ejercicios (consulte
@@ -4431,8 +4853,67 @@ etiquetas: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`reper
 - *Cerrar*: la partida se queda en el tablero como cualquier otra.
 
 Debajo, **sus partidas contra ese motor a ese nivel**: ganadas, tablas y perdidas, las que tienen ayudas aparte y sin
-contar, y dónde perdió la última (*un final de torres*), indicando si está entre sus ejercicios. El siguiente nivel se
-elige ahí o en la página Jugar: nada sube solo. Cada partida es también una línea del `play/games.jsonl` del perfil.
+contar, las que tuvieron una jugada retenida por el aviso y las posiciones jugadas con un objetivo contadas aparte, y
+dónde perdió la última (*un final de torres*), indicando si está entre sus ejercicios. El siguiente nivel se elige ahí o
+en la página Jugar: nada sube solo. Cada partida es también una línea del `play/games.jsonl` del perfil.
+
+### Jugar una posición
+<!-- en: playing-a-position d04ba74d -->
+
+Una posición de sus partidas, de un estudio o de un libro puede jugarse hasta el final contra el motor con un objetivo,
+con cada una de sus jugadas calificada al momento frente a la mejor del motor. Ctrl+K *Jugar esta posición contra el
+motor* en la página Tablero, o la tarjeta *Jugar una posición* de la parte Hoy, abre la página Jugar con la posición de
+la página Tablero, y usted juega con el bando al que le toca. Su tarjeta **El objetivo** propone uno una vez que el
+motor de análisis ha mirado el inicio durante un segundo, en un hilo: desde +3 a su favor, *Ganar*; desde +1, *Conservar
+la ventaja*; si no, *Mantener las tablas*. Un clic lo cambia, o cambia su duración (*Duración*), y *Ninguno: una
+partida* juega una partida normal; *Jugar* (Intro) empieza. Un objetivo necesita un motor para el análisis, y Chess960
+no tiene ninguno.
+
+- **Ganar**: hasta el mate, o una victoria que confirman las tablas de su disco; se juega hasta el final. Fallado por
+  unas tablas o una derrota, o cuando la evaluación se queda por debajo de +1 durante 3 de sus jugadas seguidas.
+- **Conservar la ventaja**, durante 4, 8, 12 (propuesto) o 20 de sus jugadas, o hasta el final: alcanzado una vez hechas
+  con la evaluación aún en +1 o más tras la última, o por una victoria antes; fallado por debajo de +1 durante 3 jugadas
+  seguidas, por debajo de +1 al final, o por unas tablas o una derrota.
+- **Mantener las tablas**, con las mismas duraciones: alcanzado por unas tablas, por regla o acordadas, por una
+  victoria, o una vez hechas las jugadas con la evaluación aún en −1 o más tras la última; fallado por una derrota, por
+  debajo de −1 durante 3 jugadas seguidas, o por debajo de −1 al final.
+
+La evaluación es la del motor de análisis tras cada una de sus jugadas. Hasta el final, *Conservar la ventaja* se
+alcanza con una victoria y *Mantener las tablas* con unas tablas o una victoria.
+
+Se juega como cualquier partida contra un motor (consulte [La partida contra un motor](#la-partida-contra-un-motor)),
+siempre con sus tres pistas. Mientras piensa, el motor de análisis sopesa todas las jugadas, en un hilo, nunca mientras
+juega el motor; una jugada hecha antes de que pudiera juzgarla la espera 1,5 segundos como máximo. La columna muestra el
+objetivo, por dónde va (*4 de 12 jugadas*), la evaluación al inicio, un aviso mientras está por debajo de la línea (*por
+debajo de +1 en 2 de 3 jugadas*), y una fila para cada una de sus jugadas: su calificación, *la mejor*, *excelente*,
+*buena*, *imprecisión*, *error* o *error grave*, y los peones que perdió, con *La mejor: 11.O-O-O (+2.80)* a partir de
+una imprecisión; luego lo que cambió, y lo que cambió la respuesta del motor, solo cuando cambia un hecho: una amenaza
+de mate, el material, un ataque doble, una amenaza de ganar una pieza, una clavada hecha o deshecha, el enroque y el
+resguardo del rey, los peones pasados, aislados, doblados y retrasados, una ventaja de desarrollo, una torre en una
+columna abierta o en la séptima fila, un caballo en un puesto avanzado (*Clava el caballo de f6 contra la dama de e7.*).
+La calificación es el juicio de la revisión (consulte [La revisión de una partida](#la-revisión-de-una-partida)): las
+posibilidades que una jugada cuesta frente a la mejor, 5 puntos una imprecisión, 10 un error, 15 un error grave, o lo
+que le cuesta a la posición; la propia jugada del motor es la mejor, una jugada que pierde menos de 2 puntos es
+excelente, las demás buenas. Lo que cambió sale de los hechos del comentario, sin modelo de lenguaje. Una jugada hecha
+antes de que el motor pudiera sopesarla queda *sin calificar*. Ctrl+Z deshace una jugada, que se cuenta, y su
+calificación desaparece; Esc (*Abandonar el objetivo · Esc*, en lugar de *Detener*) termina ahí la partida, guardada tal
+cual, con sus jugadas calificadas. Una vez decidido el objetivo, la partida se detiene.
+
+Al final: el objetivo alcanzado o no, y por qué (*por debajo de +1 durante 3 de sus jugadas seguidas (jugadas 9 a 11 del
+objetivo)*); la evaluación al inicio y tras su última jugada; su precisión, tal como la mide la revisión de una partida;
+la cifra de cada calificación, las pistas y las jugadas deshechas; *Lo que cambió, en resumen*; y *Por repasar*, sus
+errores y errores graves. *Jugar otra vez desde aquí* (Intro) juega el mismo inicio con el mismo objetivo y la misma
+duración contra el mismo motor, *Abrir la partida en el Tablero* cierra la pantalla final, *Revisarla* analiza la
+partida. La partida se guarda con sus demás partidas contra motores, con las etiquetas `Goal`
+(`keep the advantage, 12 moves`, `win, to the end`) y `GoalResult` (`reached`, `not reached`), y se cuenta aparte en los
+resultados del nivel (*2 posiciones jugadas con un objetivo, contadas aparte: 1 con el objetivo alcanzado*); cerrar
+RookStudio durante ella conserva su objetivo y sus calificaciones para el siguiente inicio.
+
+La posición anterior a cada error o error grave pasa a ser una tarjeta del repaso del día (consulte [El repaso del
+día](#el-repaso-del-día)), una por posición, guardada en el `play/positions.json` del perfil: vuelve en su día, jugada
+desde ahí contra el motor con el mismo objetivo durante 4 jugadas (un *Ganar* se alcanza cuando la evaluación sigue en
++3 o más tras ellas), calificada *bien* cuando se alcanza el objetivo sin error ni pista, *difícil* con uno de los dos,
+*otra vez* cuando no se alcanza.
 
 ### En Lichess
 <!-- en: on-lichess 37d530b3 -->

@@ -388,7 +388,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts 24264afa -->
+<!-- en: keyboard-shortcuts f4e5b147 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -443,7 +443,7 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | O Tabuleiro de estudo | A partida anterior, a seguinte da lista de onde ela veio |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | Uma partida de um evento no Tabuleiro de estudo | Salvá-la e abrir a próxima a digitar; a partida anterior, a seguinte, na ordem de rodada e tabuleiro |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | O Tabuleiro de estudo | O diagrama da posição na área de transferência, como imagem |
-| <kbd>Alt</kbd>+<kbd>H</kbd> | O Tabuleiro de estudo | Expandir os cabeçalhos da partida (uma dica durante uma partida contra um engine) |
+| <kbd>Alt</kbd>+<kbd>H</kbd> | O Tabuleiro de estudo | Expandir os cabeçalhos da partida (durante um exercício ou uma partida contra um engine: a próxima dica) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | O Tabuleiro de estudo | As abas Notação, Análise, Árvore, Referências, Perguntas e Finais |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | O Tabuleiro de estudo | O assistente comenta o lance |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Enquanto uma aula é gravada | Um novo capítulo; <kbd>Enter</kbd> mantém o título dele, <kbd>Esc</kbd> o nome padrão |
@@ -476,21 +476,39 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Enter</kbd> | A aba *Treino* de um repertório | Iniciar o treino do repertório mostrado |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Enter</kbd> | O catálogo de aberturas | Escolher uma família ou uma variante; abrir a família, voltar às famílias; mostrar a variante na página Tabuleiro |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | O catálogo de aberturas | Buscar um nome ou lances; retirar os lances adicionados ao repertório |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Uma sessão de treino | Uma dica, "Não sei", parar |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Uma sessão de treino | A próxima dica, "Não sei", parar |
 | <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Uma sessão de treino | A próxima posição, ou de novo após uma resposta errada; desfazer um lance adicionado ao repertório |
 | <kbd>Enter</kbd> | A página Treino | Revisar tudo; ou iniciar os problemas depois de clicar numa das escolhas deles |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Uma série de problemas | Uma dica, "Não sei", parar |
+| <kbd>Enter</kbd> | Os cursos da página Treino | Retomar o curso em andamento mais recente |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | A pergunta de um curso | A próxima dica (primeiro a do autor), parar |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>End</kbd> | A pergunta de um curso | Percorrer os lances lidos antes dela; voltar à pergunta |
+| <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd> | A resposta de um curso | A próxima pergunta; percorrer a variante do anotador mostrada, ou a partida |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Delete</kbd> | Uma pergunta sendo escrita na notação | Mantê-la; deixar o lance como estava; remover a pergunta (nenhum campo sendo escrito) |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Uma série de problemas | A próxima dica, "Não sei", parar |
 | <kbd>Enter</kbd>, <kbd>→</kbd> | Uma série de problemas | O próximo problema, ou de novo após uma resposta errada; a solução um lance de cada vez |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Um exercício dos seus erros | Uma dica, "Não sei", parar |
+| <kbd>Enter</kbd>, <kbd>Backspace</kbd>, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Cálculo, os candidatos | Adicionar o lance digitado; retirar o último; os candidatos estão prontos |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Cálculo, as linhas | A próxima linha, a anterior; o veredicto no fim da linha |
+| <kbd>Shift</kbd> mantido, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Cálculo, as linhas | A posição no fim da linha em foco (um toque: 2 segundos); verificar |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Cálculo | O momento, depois a ideia; parar (enquanto o engine verifica: voltar às linhas) |
+| <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Home</kbd> | Cálculo, o veredicto | Outro exercício; percorrer a linha mostrada; voltar ao exercício |
+| <kbd>Enter</kbd> | A parte Coleções | Abrir a coleção escolhida |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | A página de uma coleção | Resolver os exercícios dela (só os não encontrados, quando escolhido); voltar às coleções |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | O painel *Extrair exercícios…* | Iniciar a busca em segundo plano; fechar o painel |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espaço</kbd>, <kbd>Esc</kbd> | Um exercício dos seus erros | A próxima dica, "Não sei", parar |
 | <kbd>Enter</kbd> | Um exercício dos seus erros | O próximo exercício, ou de novo após uma resposta errada |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Adivinhar os lances | A partida continua na hora após uma pontuação; parar |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>P</kbd> | Adivinhar os lances | A próxima dica; uma pausa para analisar, de novo (ou Esc): voltar à pergunta |
+| <kbd>Enter</kbd>, <kbd>Espaço</kbd> | Adivinhar os lances, um palpite que vale 0 ou 1 | Uma segunda tentativa; mostrar o lance da partida |
+| <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | O Tabuleiro acompanhando uma partida ao vivo | Adivinhar o próximo lance dela, ligar ou desligar |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Os finais da página Treino | Escolher um final depois de clicar num; jogá-lo |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Um final contra as tablebases | Desfazer um lance, o lance certo, parar |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Um final contra as tablebases | Desfazer um lance, a próxima dica (o lance certo na última etapa), parar |
 | <kbd>Enter</kbd> | Um final contra as tablebases | Após uma falha: desfazê-la; no fim: de novo, ou o próximo |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Visão do tabuleiro | Começar, continuar; parar |
 | <kbd>Enter</kbd> | A página Jogar | Jogar uma partida contra o engine escolhido |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Uma partida contra um engine | Voltar o seu último lance; uma dica |
-| <kbd>Enter</kbd> | Uma partida contra um engine | Confirmar *Abandonar…*; retomar uma partida guardada quando o RookStudio fechou; depois que ela termina, revisá-la |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Uma partida contra um engine | Voltar o seu último lance; a próxima dica |
+| <kbd>Enter</kbd> | Uma partida contra um engine | Confirmar *Abandonar…*; retomar uma partida guardada quando o RookStudio fechou; depois que ela termina, revisá-la (com um objetivo: jogar a posição de novo) |
+| <kbd>Esc</kbd>, <kbd>Enter</kbd> | Um lance retido pelo aviso | Pensar de novo; jogá-lo mesmo assim |
+| <kbd>Esc</kbd> | Uma posição jogada com objetivo | Desistir do objetivo |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | A página Jogar, no Lichess | Aceitar o desafio recebido, senão buscar uma partida; cancelar a busca ou o desafio |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Uma partida no Lichess | Enviar o lance por correspondência em espera, confirmar *Abandonar…*; desfazer o lance em espera ou antecipado |
 | <kbd>Enter</kbd> | A página Jogar, os torneios do Lichess | Entrar na arena ou no torneio suíço mostrado (na primeira vez: autorizar no Lichess) |
@@ -565,7 +583,7 @@ bases, visões e torneios nunca são tocados. *Devolver as minhas* (ou Ctrl+Z na
 configurações uma vez.
 
 ## A página Início
-<!-- en: the-home-page 827b3d01 -->
+<!-- en: the-home-page ba983bfc -->
 
 A página **Início** de uma visão reúne em cartões as páginas da visão, com o que está rodando primeiro:
 
@@ -588,9 +606,11 @@ A página **Início** de uma visão reúne em cartões as páginas da visão, co
   (veja [No Lichess](#no-lichess)), o seu bot do Lichess online e a partida dele (veja [Um bot do
   Lichess](#um-bot-do-lichess)), os seus engines servindo o tabuleiro de análise do lichess.org (veja [Seu engine no
   lichess.org](#seu-engine-no-lichessorg)), a análise da partida, a da posição, uma importação, o assistente (o
-  download dele, o modelo carregado, *Descarregar*), uma série de problemas, uma sessão de exercícios, uma partida
-  adivinhada, um final ou um exercício de visão em andamento, e o que a revisão do dia tem pendente, numa só contagem,
-  com um clique para revisar tudo (veja [A revisão do dia](#a-revisão-do-dia)).
+  download dele, o modelo carregado, *Descarregar*), uma série de problemas, uma sessão de exercícios, um curso, um
+  exercício de cálculo, uma partida adivinhada, um final ou um exercício de visão em andamento, a busca de exercícios
+  numa base, e o que a revisão do dia tem pendente, numa só contagem, com um clique para revisar tudo (veja [A revisão
+  do dia](#a-revisão-do-dia)); embaixo, uma vez, um nível de uma conquista obtido hoje (veja
+  [Conquistas](#conquistas)).
 
 O botão de busca no alto, ou Ctrl+K, encontra um comando, uma partida, uma base.
 
@@ -2729,7 +2749,7 @@ gerenciador de arquivos o oferece: você o escolhe. No macOS, o próprio aplicat
 linha de comando (`rookstudio game.pgn`) abre da mesma forma.
 
 ### A lista de partidas
-<!-- en: the-game-list 7870d092 -->
+<!-- en: the-game-list 7f836491 -->
 
 A lista dá, de cada partida, o número, os jogadores, o Elo, o resultado, o evento, a data, o código ECO e a duração;
 um clique no título de uma coluna a ordena. As grafias de um jogador unidas na tabela de nomes da base (veja [Nomes dos
@@ -2742,7 +2762,9 @@ alternam entre as partidas e os nomes dela (veja [Jogadores, anotadores, fontes 
 equipes](#jogadores-anotadores-fontes-e-equipes) e [Torneios e tabelas cruzadas](#torneios-e-tabelas-cruzadas)).
 *Exportar…*, depois da contagem das partidas, faz da partida escolhida ou das partidas do filtro uma página para
 reproduzir, um GIF animado, um PDF ou um arquivo PGN, com os nomes dos jogadores da tabela de nomes escritos nele se
-pedido (veja [Exportar e imprimir](#exportar-e-imprimir)).
+pedido (veja [Exportar e imprimir](#exportar-e-imprimir)). *Extrair exercícios…*, na barra da lista, faz o engine
+encontrar em segundo plano as posições destas partidas em que um lance ganha ou salva a partida, uma coleção a resolver
+(veja [Exercícios de uma base](#exercícios-de-uma-base)).
 
 ### Escolher partidas
 <!-- en: choosing-games 91cb8433 -->
@@ -3545,7 +3567,7 @@ esse lance; o Ctrl+K *Adicionar a partida ao repertório* também. Só uma parti
 repertório.
 
 ### Treinar um repertório
-<!-- en: training-a-repertoire f4b1cac5 -->
+<!-- en: training-a-repertoire d0980d59 -->
 
 Cada posição de um repertório em que é a sua vez, e em que o repertório tem o seu lance, é uma posição a treinar. O
 RookStudio as pergunta de novo e de novo, com intervalos maiores a cada vez que você as sabe, com o FSRS, a repetição
@@ -3566,12 +3588,14 @@ posição, primeiro os lances que suas bases mais jogam onde o repertório tem v
 digite-o (as letras dele, depois Enter). Durante a pergunta, a árvore, os engines e suas notas ficam ocultos; eles
 voltam com a resposta.
 
-- **Alt+H**: uma dica, a casa da peça a jogar em azul (H sozinho começa um lance do peão h).
+- **Alt+H**: a próxima dica (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento (quantos
+  lances o repertório tem aqui), a ideia, a peça circulada em azul, o lance (H sozinho começa um lance do peão h).
 - **Espaço**: "Não sei", e o lance é mostrado.
 - **Esc**: parar. O que foi respondido é mantido; a próxima sessão continua com o que ainda está pendente.
 
-Cada resposta é avaliada sozinha, sem nenhum botão a apertar: certa na primeira tentativa, *bom*; certa após uma dica
-ou após mais de 20 segundos, *difícil*; errada, ou "Não sei", *de novo*. Uma resposta certa mostra o comentário do
+Cada resposta é avaliada sozinha, sem nenhum botão a apertar: certa na primeira tentativa, *bom*; certa após o
+momento, a ideia ou a peça de uma dica, ou após mais de 20 segundos, *difícil*; certa depois que o lance foi mostrado,
+errada, ou "Não sei", *de novo*. Uma resposta certa mostra o comentário do
 repertório sobre o lance e quando a posição volta; a próxima vem com Enter, ou automaticamente após um segundo (o *…* ao
 lado muda isso, e o mouse sobre a resposta a segura). Uma errada mostra o lance do seu repertório nas casas dele, em
 verde: *Tentar de novo* (Enter) pergunta a posição outra vez; *Ver a árvore aqui* mostra a posição com a aba Árvore;
@@ -3822,38 +3846,159 @@ candidato, e depois:
 Espaço pausa e retoma a busca; *Excluir…* a remove, e as análises que ela fez continuam guardadas.
 
 ## A página Treino
-<!-- en: the-training-page 843dc935 -->
+<!-- en: the-training-page f8ae50c7 -->
 
 A página **Treino** reúne o que volta hoje, depois os exercícios por tipo. Ela fica na barra lateral entre Aberturas e
 Lichess, nas visões *Estudo* e *Tudo*. Uma visão que você criou antes dela não muda sozinha: a página Início oferece uma
 vez adicionar a página à visão mostrada (*Adicioná-la a …*, ou *Agora não*), e enquanto isso o Ctrl+K *Treino* leva
 até lá.
 
-O título dela tem sete partes: **Hoje** (a revisão do dia, os tipos de exercícios, os problemas a iniciar),
+O título dela tem dez partes: **Hoje** (a revisão do dia, os tipos de exercícios, os problemas a iniciar),
+**Cursos** (partidas anotadas que perguntam o que você jogaria, e as lições de finais, veja [Cursos](#cursos)),
 **Problemas** (a mesma escolha de problemas, a base do Lichess guardada no seu disco, seus resultados por tema),
-**Coleções** (seus próprios exercícios, veja [Coleções de exercícios](#coleções-de-exercícios)), **Meus erros** (veja
-[Seus erros como exercícios](#seus-erros-como-exercícios)), **Adivinhar os lances** (veja [Adivinhar os
+**Cálculo** (os seus lances candidatos e as suas linhas inteiras, veja [Cálculo](#cálculo)), **Coleções** (seus
+próprios exercícios, veja [Coleções de exercícios](#coleções-de-exercícios), e os extraídos das partidas de uma base,
+veja [Exercícios de uma base](#exercícios-de-uma-base)), **Meus erros** (veja [Seus erros como
+exercícios](#seus-erros-como-exercícios)), **Adivinhar os lances** (veja [Adivinhar os
 lances](#adivinhar-os-lances)), **Finais** (veja [Finais contra as tablebases](#finais-contra-as-tablebases) e
-[Mates](#mates)) e **Visão** (veja [Visão do tabuleiro](#visão-do-tabuleiro)). Um cartão para cada tipo de exercício
-leva à parte dele. Tudo funciona offline; o que vai para o Lichess é informado onde você escolhe.
+[Mates](#mates)), **Visão** (veja [Visão do tabuleiro](#visão-do-tabuleiro)) e **Conquistas** (marcos que atravessam
+os tipos, veja [Conquistas](#conquistas)). Um cartão para cada tipo de exercício leva à parte dele; *Jogar uma
+posição*, depois do cartão de *Adivinhar os lances*, leva a posição da página Tabuleiro para a página Jogar, para
+jogá-la contra um engine com um objetivo (veja [Jogar uma posição](#jogar-uma-posição)). Todo exercício dá as suas
+dicas da mesma forma (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)). Tudo funciona offline; o que
+vai para o Lichess é informado onde você escolhe.
 
 ### A revisão do dia
-<!-- en: the-days-review b7049c16 -->
+<!-- en: the-days-review b71a235b -->
 
 *A revisar hoje* conta o que cada tipo de treino tem pendente hoje, cada um com a sua repetição espaçada (FSRS), numa só
-fila: os erros das suas partidas (veja [Seus erros como exercícios](#seus-erros-como-exercícios)), as posições dos seus
-repertórios (o treino delas continua na página Aberturas, veja [Treinar um repertório](#treinar-um-repertório)), os
-problemas e os finais que você errou. *Revisar tudo* (Enter) os pega um após o outro na página Tabuleiro: seus erros
-pendentes, as posições pendentes de cada repertório, os problemas a revisar, depois os finais. No fim de cada um, *A
-seguir: …* (Enter) continua, *Voltar à página Treino* (Esc) para ali; o que foi respondido é mantido. Ao lado do botão,
-o tempo que deve levar, pelo ritmo das suas respostas; embaixo, o que volta amanhã e em até três dias. Quando há erros
-ou problemas pendentes junto com outros tipos, *Só os meus erros* e *Só os problemas* os revisam sozinhos.
+fila: os erros das suas partidas (veja [Seus erros como exercícios](#seus-erros-como-exercícios)), com os lances
+errados numa visita guiada e os lances de *Adivinhar os lances* que ficaram sem ponto, as posições dos seus repertórios
+(o treino delas continua na página Aberturas, veja [Treinar um repertório](#treinar-um-repertório)), os problemas e os
+finais que você errou, as perguntas dos cursos que você errou (veja [Cursos](#cursos)), as posições em que uma partida
+jogada com objetivo deu errado (veja [Jogar uma posição](#jogar-uma-posição)) e os exercícios de cálculo que você errou
+(veja [Cálculo](#cálculo)). *Revisar tudo* (Enter) os pega um após o outro na página Tabuleiro: seus erros pendentes,
+as posições pendentes de cada repertório, os problemas a revisar, os finais, as perguntas dos cursos, os momentos das
+posições jogadas, depois os exercícios de cálculo. No fim de cada um, *A seguir: …* (Enter) continua, *Voltar à página
+Treino* (Esc) para ali; o que foi respondido é mantido. Ao lado do botão, o tempo que deve levar, pelo ritmo das suas
+respostas; embaixo, o que volta amanhã e em até três dias. Quando há erros, problemas ou exercícios de cálculo
+pendentes junto com outros tipos, *Só os meus erros*, *Só os problemas* e *Só os exercícios de cálculo* os revisam
+sozinhos.
 
 O *Em andamento* da página Início tem a mesma contagem (*35 a revisar hoje · Revisar tudo*), e um clique revisa tudo;
 o Ctrl+K *Revisar tudo* também.
 
+### Dicas, uma etapa de cada vez
+<!-- en: hints-one-step-at-a-time ee946a99 -->
+
+Um exercício que oferece uma dica a dá como uma escada de quatro etapas: **o momento**, o quanto a posição é crítica
+(*O seu adversário acabou de errar: um lance ganha de forma decisiva.*, *Só um lance mantém a vantagem.*, *Há um mate
+em 2 lances.*); **a ideia** (*Um garfo, com xeque.*); **a peça**, a casa dela circulada em azul no tabuleiro; **o
+lance**, as duas casas dele em azul (num final e numa partida contra um engine, uma seta verde). Alt+H, o botão (*Uma
+dica · Alt+H*) ou o Ctrl+K *A próxima dica* sobe uma etapa; o botão então diz o que a próxima dá (*Mais uma · Alt+H (a
+ideia)*), e diz *O lance está mostrado* no alto. As etapas mostradas ficam na coluna, as que faltam só pelo título, em
+cinza; embaixo delas, o que as próximas etapas custam. Uma etapa sem nada a dizer é pulada. H sozinho começa um lance
+do peão h: a dica fica no Alt.
+
+As etapas vêm do que cada exercício sabe, nunca de um modelo de linguagem: os temas do Lichess de um problema, e a
+captura a não retomar na hora, senão os fatos do comentário da solução dele; a revisão de um erro (o que o seu lance
+custou na partida, os fatos da melhor linha da revisão, senão o tipo dele em *Pontos a trabalhar*); os lances de um
+repertório (quantos ele tem ali, um lance importante informado, os fatos do lance, senão a sua nota quando ela não
+nomeia o lance); o veredicto das tablebases e quantos lances o mantêm, depois a ideia própria do final; as linhas do
+engine de análise, uma busca de um segundo numa thread, numa partida contra um engine e ao adivinhar os lances.
+
+O que as etapas custam depende do exercício:
+
+- **Problemas e coleções**: depois do momento ou da ideia, um problema que você resolve conta como resolvido, mas
+  difícil, e o seu rating não sobe (num lote do Lichess, a resposta dele vai como não ranqueada); depois da peça ou do
+  lance, ele conta como errado. Na revisão do dia, resolvido depois do momento ou da ideia, ele é avaliado como
+  *difícil*. As corridas não têm dica.
+- **Woodpecker**: o momento e a ideia deixam o problema certo no ciclo; a peça e o lance o tornam errado ali.
+- **Os seus erros e o treino de um repertório**: o momento, a ideia e a peça tornam a resposta *difícil*; o lance a
+  torna *de novo*, e ela volta logo.
+- **Finais**: nenhuma etapa da peça, já que o lance é o das tablebases; o momento e a ideia são grátis, e o lance faz
+  com que o final não conte mais como feito sem ajuda.
+- **Uma partida contra um engine**: três dicas por partida; uma posição em que você abre a escada conta como uma,
+  sejam quais forem as etapas que você sobe ali, escrita na partida.
+- **Adivinhar os lances e os cursos**: um ponto a menos nos pontos do lance para cada etapa mostrada, nunca abaixo de
+  zero.
+- **Cálculo**: só o momento e a ideia, nunca a peça nem o lance; um ponto a menos no total para cada um.
+
+Nenhuma dica é dada enquanto uma das suas partidas é jogada ao vivo no Lichess.
+
+### Cursos
+<!-- en: courses c23a50f8 -->
+
+A parte **Cursos** transforma uma partida anotada numa lição: a partida segue com os comentários e as variantes do
+anotador, e para nos momentos dele para perguntar *O que você jogaria?* Nenhum engine julga: qualquer lance legal é
+aceito, depois o lance da partida e o que o anotador diz dele são mostrados.
+
+**O que há.** *Em andamento* lista as partidas começadas, a mais recente primeiro, cada uma com as perguntas
+respondidas e os pontos (*4 perguntas de 9 · 6 pontos de 18*) e quando foi jogada pela última vez: *Retomar* (Enter,
+para a mais recente) continua de onde parou, *Perguntar de novo as erradas* faz de novo as perguntas erradas de uma
+partida terminada.
+*Incluídos no RookStudio* tem três livros de domínio público, os lances verificados, as variantes passadas para a
+notação algébrica, os textos em inglês: *Morphy's Games of Chess*, anotado por Löwenthal (1860), *Chess Fundamentals*
+de Capablanca (1921) e *Common Sense in Chess* de Lasker (1896); um clique continua com a primeira partida não feita.
+*As lições de finais* explicam uma a uma as posições dos dezoito finais da parte Finais, três partidas por lição, para
+serem jogadas contra as tablebases lá; cada final dessa parte tem o seu link *lição ›*. *Suas partidas anotadas*: *Um
+arquivo ou uma base…* estuda um arquivo PGN (todas as partidas dele, em ordem), uma partida de uma base (o clique
+direito nela na lista de partidas, *Estudar como curso*) ou a partida da página Tabuleiro (Ctrl+K *Estudar como
+curso*). O cartão da parte Hoje retoma o curso em andamento mais recente.
+
+**Onde ela para.** *Paradas*: *nos momentos do anotador* (um lance da partida com um comentário, um símbolo !, ?, !!,
+??, !? ou ?!, uma variante no lugar dele, ou uma pergunta do autor, veja [Uma pergunta sua na
+notação](#uma-pergunta-sua-na-notação)), *em cada lance das brancas*, *em cada lance das pretas*, ou *só nas perguntas
+do autor*, que uma partida com perguntas do autor propõe. Os comentários do assistente não são de anotador.
+*Relógio*: *nenhuma*, ou *2 minutos por pergunta*; uma pergunta do autor com relógio próprio o mantém, e uma pergunta
+cujo tempo acaba conta como errada. Alteradas durante um curso, as escolhas valem para as partidas dele; na parte,
+para os próximos cursos.
+
+**Uma pergunta** ocupa a página Tabuleiro, cuja coluna passa a ser a do curso, como fazem os problemas. A coluna lê os
+lances desde a última pergunta com os comentários deles (← e → os percorrem no tabuleiro, End volta à pergunta, um
+clique num lance mostra a posição dele), depois pergunta *O que você jogaria?*, com o lado que tem a vez e os pontos.
+Jogue o seu lance no tabuleiro, ou digite-o. O lance da partida vale todos os pontos da pergunta (2, a menos que o
+autor tenha dito outra coisa); o primeiro lance de uma das variantes do anotador no lugar dele, a metade (arredondada
+para baixo), a menos que esteja marcado ? ou ??; qualquer outro lance, nada. Uma dica (Alt+H) dá primeiro a dica do
+autor quando a pergunta tem uma, depois a ideia, a peça e o lance (veja [Dicas, uma etapa de cada
+vez](#dicas-uma-etapa-de-cada-vez)), cada uma com um ponto a menos. O engine, a árvore e suas notas ficam ocultos
+durante a pergunta.
+
+**A resposta**: o seu lance e o da partida, os pontos, e o que o anotador diz do lance da partida (o texto da solução
+do autor no lugar dele). Quando o seu lance está nas variantes do anotador, a coluna o informa, e diz se ele está
+marcado como erro; senão *O anotador não diz nada do seu lance*: ele fica no tabuleiro em laranja enquanto a partida
+segue com o dela, e *O lance da partida no tabuleiro* mostra esse outro. Em *As variantes do anotador aqui:*, *Jogá-la*
+joga cada uma no tabuleiro, com ← e → percorrendo-a. *Próxima* (Enter) continua; *Perguntar de novo* faz a pergunta
+mais uma vez, para praticar, com os pontos da sua primeira resposta mantidos; Esc para, e o que foi respondido é
+mantido.
+
+No fim da partida: os pontos dela, uma tabela das perguntas com as suas respostas, os pontos e as dicas delas, e
+*Revisar as 3 perguntas erradas* (tantas quantas foram erradas); *A próxima partida* (Enter) quando o curso tem mais.
+Uma pergunta que ficou sem ponto volta na revisão do dia (veja [A revisão do dia](#a-revisão-do-dia)), avaliada pelos
+pontos quando é feita de novo: todos, *bom*; alguns, *difícil*; nenhum, *de novo*. O andamento de cada partida fica
+guardado na pasta `courses` do perfil, um arquivo por partida com o PGN dela, para que ela seja retomada mesmo sem a
+fonte; nada sai da máquina. O Ctrl+K tem *Cursos*, *Estudar como curso*, *Retomar o curso: …*, *Lição de finais:
+Lucena* e as outras lições, *Curso: …* para cada livro, e *Curso: um arquivo PGN…*.
+
+### Uma pergunta sua na notação
+<!-- en: a-question-of-yours-in-the-notation e9fc7cb1 -->
+
+No Tabuleiro de estudo, o clique direito num lance da partida (não de uma variante) oferece *Fazer uma pergunta
+aqui…*, ou *Editar a pergunta…* quando ele já tem uma; o Ctrl+K também. O lance vira uma pergunta quando a partida é
+estudada como curso. Uma caixa sob os lances dá os *Pontos* dela (2 de início, 99 no máximo); uma *Dica (custa um
+ponto)*, mostrada antes das etapas da escada; um *Texto da solução*, mostrado depois da resposta no lugar do
+comentário do lance (vazio, o comentário é a solução); um *Relógio (segundos)* (vazio, o relógio do curso, se houver).
+*Manter* (Enter) a escreve, *Cancelar* (Esc) deixa o lance como estava, *Remover a pergunta* (Delete, enquanto nenhum
+campo está sendo escrito) a retira; Ctrl+Z desfaz cada uma dessas ações. Um “?” azul antes do lance a marca na
+notação.
+
+A pergunta é escrita no comentário do lance, como `[%rs question 2 "The king is weak" time=60]`: os pontos, a dica,
+depois o texto da solução (`solution="…"`) e o relógio, em qualquer ordem. Outro programa a mantém no comentário, ou a
+deixa de fora; o PGN continua legível. Uma partida com perguntas suas propõe *só nas perguntas do autor* quando é
+estudada como curso (Ctrl+K *Estudar como curso · as perguntas do autor*).
+
 ### Problemas
-<!-- en: puzzles fe4c2540 -->
+<!-- en: puzzles 51014db4 -->
 
 O Lichess publica seus problemas todo mês como uma base (database.lichess.org, CC0): 6.193.530 problemas em novembro de
 2026, cada um com o rating, os temas e, antes do lance 20, a abertura. O RookStudio a guarda no seu disco e lhe dá
@@ -3894,7 +4039,9 @@ lance do adversário que acabou de ser jogado em verde-claro. Jogue o seu lance 
 dele, depois Enter); o RookStudio joga as respostas do adversário, o resto da solução. Durante a pergunta, o engine, a
 árvore e suas notas ficam ocultos, assim como os temas do problema.
 
-- **Alt+H**: uma dica, a casa da peça a jogar em azul; o problema então conta como errado.
+- **Alt+H**: a próxima dica (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)); depois do momento ou
+  da ideia, o problema resolvido conta como difícil e deixa o seu rating como está; depois da peça (a casa dela
+  circulada em azul) ou do lance, ele conta como errado.
 - **Espaço**: "Não sei"; a solução é mostrada e o problema conta como errado.
 - **Esc**: parar; o que foi respondido é mantido.
 
@@ -3909,8 +4056,9 @@ mostra a posição com a solução); *Revisar os 3 agora* (tantos quantos foram 
 *Voltar à página Treino* sai.
 
 **Seu rating** é o do próprio RookStudio, calculado com o Glicko-2, como o Lichess calcula os ratings de problemas: um
-problema resolvido na primeira tentativa, sem dica, é uma vitória contra o rating do problema. Ele começa no seu rating
-de problemas do Lichess quando a sua conta está vinculada, senão em 1500, e muda rápido enquanto é novo; os resultados
+problema resolvido na primeira tentativa, sem dica, é uma vitória contra o rating do problema; resolvido depois do
+momento ou da ideia de uma dica, ele deixa o rating como está. Ele começa no seu rating de problemas do Lichess quando a
+sua conta está vinculada, senão em 1500, e muda rápido enquanto é novo; os resultados
 dos problemas offline não podem voltar para o Lichess. *Seus problemas*, o último cartão da parte Problemas, diz como
 você se sai em um período (veja [Seus problemas](#seus-problemas)).
 
@@ -3920,7 +4068,7 @@ que você o resolve; errado de novo, mais tarde na mesma série, depois no dia s
 `lichess-puzzles`.
 
 ### Problemas do Lichess online
-<!-- en: lichess-puzzles-online 51fd9d60 -->
+<!-- en: lichess-puzzles-online 106b53df -->
 
 *Online* dá problemas da sua conta do Lichess: problemas que você nunca viu, no seu rating do Lichess, cujos
 resultados voltam para o Lichess. Isso precisa da sua conta vinculada (veja [Vincular sua conta](#vincular-sua-conta));
@@ -3929,8 +4077,8 @@ página dele, sua conta continua vinculada nesse meio-tempo, e o token substitu�
 
 *Pedir um lote · 50 problemas* pede ao Lichess cinquenta problemas do tema e da dificuldade escolhidos. O lote fica
 guardado no seu disco: ele também é resolvido offline, em quantas séries você quiser (*Retomar · restam N*).
-*Ranqueada* ou *Não ranqueada, para experimentar* é enviado com cada resposta. No fim do lote, as respostas dele vão
-para o Lichess num só pedido, que traz o próximo lote; seu rating do Lichess muda então, e a página diz quando as
+*Ranqueada* ou *Não ranqueada, para experimentar* é enviado com cada resposta; um problema resolvido depois do momento
+ou da ideia de uma dica vai como não ranqueado. No fim do lote, as respostas dele vão para o Lichess num só pedido, que traz o próximo lote; seu rating do Lichess muda então, e a página diz quando as
 últimas respostas foram aceitas. O Lichess pede que os programas não baixem a coleção dele por esses pedidos: a base
 existe para isso.
 
@@ -4002,8 +4150,69 @@ agora*, *Voltar à página Treino*. Um problema errado vai para a revisão do di
 O Ctrl+K tem *Corrida: contra o relógio, 3 min* e as outras. As corridas ficam guardadas em `puzzles/races.jsonl` no
 perfil.
 
+### Cálculo
+<!-- en: calculation ca423fcb -->
+
+A parte **Cálculo** pede linhas inteiras onde os problemas pedem o primeiro lance: os lances que você consideraria, os
+seus candidatos, depois cada um calculado até o fim, os lances dos dois lados digitados sem mover as peças, e o que
+você acha da posição ali; o engine de análise verifica tudo no fim.
+
+**A escolha.** *De onde*: *Problemas do Lichess de 3 lances ou mais* (os problemas da base no seu disco cuja solução
+tem 3 lances ou mais para você, dos temas *long* e *veryLong* do Lichess, perto do seu rating de problemas, nunca um já
+tentado), *uma coleção* (veja [Coleções de exercícios](#coleções-de-exercícios)) ou *seus erros* (veja [Seus erros
+como exercícios](#seus-erros-como-exercícios)); sem a base, a parte diz que o download dela está na parte Problemas.
+*Como*: *só os candidatos*, *os candidatos e depois as linhas* (proposto), ou *uma linha às cegas*, uma linha desde o
+início sem os candidatos. *Iniciar* (Enter). *Seus exercícios* conta os tentados, os resolvidos e os pontos, e lista
+os seis últimos. O Ctrl+K tem *Cálculo*, *Um exercício de cálculo* e *Uma linha às cegas*.
+
+**Um exercício** ocupa a página Tabuleiro, com as etapas dele nomeadas no alto da coluna. O tabuleiro mostra a
+posição, com o último lance do adversário informado acima dele; ele não aceita nenhum lance, e o engine, a árvore e
+suas notas ficam ocultos até o veredicto.
+
+1. *Quais lances você consideraria?* Digite cada candidato (a primeira letra dele abre o campo do lance, nas letras da
+   sua notação ou nas inglesas), Enter depois de cada um, cinco no máximo; um clique num candidato o retira, Backspace
+   retira o último. *Meus candidatos estão prontos* (Ctrl+Enter).
+2. *Calcule cada candidato até o fim*: um campo para cada um, a linha inteira, os lances dos dois lados um após o
+   outro, com os números opcionais, o candidato digitado de novo no começo ou não. Tab e Shift+Tab vão de uma linha à
+   seguinte (Enter também); ↑ e ↓ num campo escolhem o veredicto no fim dela, *mate*, *Brancas vencem*, *igual* ou
+   *Brancas perdem* (os das pretas quando você joga de pretas), e uma linha que termina em `#` diz *mate* sozinha. Um
+   lance que não pode ser jogado é informado no lugar dele (*34.Ne2 não pode ser jogado aqui*, ou qual peça, quando
+   duas podem) e segura a verificação; Esc sai de um campo, com o texto mantido, e interrompe o exercício fora de um. O
+   tabuleiro não se move: Shift mantido sozinho mostra a posição no fim da linha em foco enquanto é mantido, um toque a
+   mostra por dois segundos, assim como *Mostrar o fim da linha · Shift*; o Shift de uma letra maiúscula não faz nada.
+   *Verificar* (Ctrl+Enter); *Voltar aos candidatos*.
+3. *O veredicto*. Enquanto o engine verifica, uma barra diz até onde ele foi (*7 posições de 10 · restam cerca de
+   3 s*); Esc volta às linhas. Depois: os candidatos, quantos dos bons lances você encontrou e se o melhor está entre
+   eles, os outros com o que perdem; cada linha com o título em cor (*certa até o fim*, *a sua linha para em …*,
+   *certa, mas não o seu veredicto*) e os pontos dela; onde ela parou, o lance melhor do engine e a linha dele
+   (*Brancas não capturam: …*); o fim dela e o veredicto do engine contra o seu (*Você achou: Pretas vencem.*). *No
+   tabuleiro* mostra a posição onde uma linha foi pesada, *A linha do engine* joga a do engine; ← e → a percorrem,
+   Home volta ao exercício. *Outro exercício* (Enter), *Voltar à página Treino* (Esc).
+
+Com *só os candidatos*, as linhas ficam de fora; com *uma linha às cegas*, a única linha é digitada desde o início, com
+o primeiro lance dela pesado como um candidato.
+
+**O juiz** é o engine de análise, numa thread, num processo próprio: dois segundos e cinco linhas na posição do
+exercício enquanto você digita os candidatos, depois cerca de um segundo por posição. Quando nada é digitado por um
+momento, ele busca adiantado as posições de que as suas linhas vão precisar, e não diz nada antes do veredicto. Um bom
+lance está a até 0,3 peão do melhor; quando o melhor dá mate, um lance que também dá mate. Uma linha é seguida lance a
+lance, os seus lances bons e os do adversário a melhor defesa (a até 0,3 peão do melhor do engine; quando o melhor
+mantém uma vitória de 2 peões ou mais, qualquer resposta que mantenha uma vitória; quando leva mate, uma defesa que dure
+o mesmo tanto), até o primeiro lance dela que não seja. O seu veredicto é pesado no fim da linha, ou onde ela parou:
+*mate* precisa de um mate; *vencem*, um mate ou +1,00 e mais; *igual*, a até 2 peões e nenhum mate; *perdem*, um mate
+contra você ou −1,00 e menos. As avaliações são as do lado que você joga.
+
+**Os pontos**: 1 por bom lance encontrado entre os candidatos, 1 a mais para o melhor (o primeiro lance de uma linha às
+cegas: 2 no máximo); para cada linha, 1 por lance certo, 3 no máximo, todos os 3 para uma linha certa até um mate ou um
+afogamento, e só quando o veredicto dela está certo. Uma dica (Alt+H, durante os candidatos ou uma linha às cegas) dá
+só o momento e a ideia, nunca a peça nem o lance, e tira um ponto do total. Um exercício com menos da metade dos
+pontos está errado: ele volta na revisão do dia a partir do dia seguinte, de novo como cálculo (veja [A revisão do
+dia](#a-revisão-do-dia)), avaliado como *de novo* se errado de novo, *difícil* com uma dica ou abaixo de três quartos
+dos pontos, senão *bom*. Cada exercício respondido é uma linha do `calculation/results.jsonl` do perfil, os cartões
+dos errados ficam em `calculation/cards.json`; nada sai da máquina.
+
 ### Coleções de exercícios
-<!-- en: collections-of-exercises a77c875d -->
+<!-- en: collections-of-exercises 810ebe55 -->
 
 A parte **Coleções** guarda os seus próprios exercícios. *Importar exercícios…* (Ctrl+O, um arquivo solto na página
 Treino, ou o Ctrl+K *Importar exercícios…*) lê um arquivo em segundo plano, com *Cancelar*:
@@ -4017,18 +4226,88 @@ Treino, ou o Ctrl+K *Importar exercícios…*) lê um arquivo em segundo plano, 
 Antes de guardar qualquer coisa, a importação diz o que leu e as linhas que deixou de fora, com o número e o motivo
 (um bm ilegal, um rei faltando): corrija-as no arquivo e importe-o de novo, e só as posições novas entram. *Os errados
 vão para a revisão* manda os exercícios errados para a revisão do dia; fica desmarcado de início, para uma suíte de
-testes. A lista dá de cada coleção os exercícios, os resultados e os cartões; o menu ⋯ dela a resolve, a renomeia
-(F2), a exporta como EPD ou PGN, zera os resultados dela ou a exclui (Del): uma barra diz o que vai embora, e Ctrl+Z a
-traz de volta.
+testes (marcado de início para os exercícios extraídos de uma base, veja [Exercícios de uma
+base](#exercícios-de-uma-base)). A lista dá de cada coleção os exercícios, os resultados e os cartões; o menu ⋯ dela a
+abre, a resolve, a renomeia (F2), a exporta como EPD ou PGN, zera os resultados dela ou a exclui (Del): uma barra diz o
+que vai embora, e Ctrl+Z a traz de volta.
+
+**A página de uma coleção** (Enter nela, um duplo clique, ou *Abrir* no menu ⋯ dela) lista os exercícios dela numa
+tabela de seis colunas: *Partida* (o número dela na base; um clique abre a partida na página Tabuleiro no lance do
+exercício), *O lance* a encontrar, *Ele…* (*ganha claramente* ou *salva a partida*), *O melhor · o seguinte* (as duas avaliações,
+e o lance seguinte), *Na partida* (*encontrado*, ou *não encontrado:* e o lance que o jogador escolheu) e *Temas*, como
+etiquetas. Acima dela: a contagem (*931 exercícios, a busca continua* enquanto a busca dela roda), *Resolver · Enter*,
+*Só os não encontrados* (os que o jogador não encontrou na partida: a tabela e *Resolver* pegam só eles) e
+*Exportar…*: o EPD escreve cada lance a encontrar como bm e as chaves dos temas em c0 (em c1 depois de um comentário);
+o PGN escreve cada partida até a posição a partir da base dela, o lance jogado ali e a solução como variante (só a
+posição quando a base não existe mais). Esc, ou *‹ Coleções*, volta à lista.
 
 Uma coleção é resolvida a partir da parte Problemas: *De onde* *Uma coleção*, depois *Como*: uma série de 20 na ordem
 dela, de onde parou, ou uma corrida, com os exercícios embaralhados. Uma solução escrita decide; sem ela, e para am, o
 engine de análise julga: 2 segundos na posição, 2 depois do seu lance, certo a até 0,3 peão do melhor (0,5 para am),
-como para os seus erros. Uma corrida com relógio deixa de fora os exercícios que o engine julga. As coleções não mexem
-no seu rating. Elas ficam guardadas na pasta `puzzles/collections` do perfil.
+como para os seus erros. Uma corrida com relógio deixa de fora os exercícios que o engine julga. Uma dica custa como nos
+problemas (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): depois do momento ou da ideia, um
+exercício resolvido não conta mais como certo na primeira tentativa nos resultados da coleção; depois da peça ou do
+lance, ele está errado. As coleções não mexem no seu rating. Elas ficam guardadas na pasta `puzzles/collections` do perfil.
+
+### Exercícios de uma base
+<!-- en: exercises-from-a-database a8514eca -->
+
+Qualquer base sua contém exercícios: posições das partidas dela em que um lance ganha, ou salva a partida, encontradas
+pelo engine em segundo plano e reunidas numa coleção (veja [Coleções de exercícios](#coleções-de-exercícios)).
+*Extrair exercícios…*, na barra da lista de partidas ao lado de *Relatório*, na própria página da base, ou no Ctrl+K na
+página Bases, abre um painel sob a lista, que continua à sua disposição nesse meio-tempo. Ele pega as partidas
+escolhidas na lista, senão as do filtro, senão todas as partidas da base (*Extrair exercícios · as 1.240 partidas do
+filtro*). Uma base lida sem cópia não tem nenhum: importe primeiro as partidas dela para uma. Esc fecha o painel.
+
+- **Quais**: *Um lance ganha claramente*: o melhor lance +2 ou mais, o seguinte +0,5 no máximo, logo após um erro do
+  adversário que entregou 2 peões ou mais (o melhor do lado que tem a vez agora, contra a visão que ele tinha da
+  posição antes do lance do adversário). *Um lance salva a partida*: o melhor −0,5 ou mais, o seguinte −2 no máximo,
+  sem precisar de erro. Um lance que ganha sem um erro logo antes dele não é nenhum dos dois, mesmo quando todos os
+  outros lances perdem: ele dá continuidade ao que foi ganho antes. Ficam de fora: uma recaptura na casa que o lance do
+  adversário acabou de tomar, e uma fuga do xeque com três lances legais ou menos.
+- **Nas partidas**: a partir do lance 10, *os dois lados* ou *o lado dos seus nomes* (veja [Seus nomes](#seus-nomes)).
+- **Engine**: o engine de análise com as opções da biblioteca dele, em processos de uma thread cada, um hash de 64 MB,
+  o modo de análise ligado, uma nova partida para cada partida. Cada posição passa por uma triagem a 100.000 nós com
+  duas linhas; as que a triagem mantém são confirmadas a 1.000.000 de nós, de novo com duas linhas. As threads dele
+  são escolhidas da parte do computador: os torneios, a página Tabuleiro, um bot do Lichess, os projetos de análise e
+  as buscas de novidades ficam primeiro com os seus núcleos, a busca pega o que eles deixam, e um processo espera
+  enquanto não há nenhum.
+- **O que custa**: uma estimativa a partir da própria medida do RookStudio, 2,8 s por partida numa thread e cerca de
+  90 exercícios para 100 partidas (54 vitórias e 36 salvamentos nas primeiras 100 partidas da base do Lichess de
+  janeiro de 2013); o tempo é para as threads escolhidas. Só com o lado dos seus nomes, só as suas partidas contam, e
+  metade dos exercícios.
+- **O resultado**: uma coleção com o nome da base e das partidas (*Exercícios · Lichess, January 2013 · Elo 1800*: as
+  palavras do filtro, ou quantas partidas foram escolhidas), preenchida à medida que a busca avança. Os exercícios dela
+  são resolvidos como os das outras coleções, com o lance do engine como o lance a encontrar; os erros deles vão para a
+  revisão do dia (*Os errados vão para a revisão*, marcado de início).
+
+*Iniciar, em segundo plano* (Enter) a começa. O cartão dela então toma o lugar do painel: *A busca de exercícios está
+em andamento* (ou *está em pausa*, *espera enquanto o Tabuleiro analisa*, *espera: uma partida está sendo jogada ao
+vivo*, *espera um núcleo livre*), uma barra, as partidas feitas, os exercícios encontrados e o tempo restante (*1.240
+partidas de 17.018 · 931 exercícios · faltam cerca de 1 h 55 min*, a partir do próprio ritmo dela depois de algumas
+partidas feitas), *Pausar* (depois *Retomar*), *Cancelar (o que foi encontrado fica)*, *Resolver os já encontrados* e
+*A coleção*. O *Em andamento* da página Início tem a linha dela, com um clique que leva de volta ao cartão, e
+*Cancelar*; o Ctrl+K tem *A busca de exercícios: pausar* (ou *retomar*), *A busca de exercícios: cancelar* e *A busca
+de exercícios: resolver os já encontrados*.
+
+A busca espera enquanto a página Tabuleiro analisa (a análise, ou a de uma partida), e enquanto uma das suas partidas
+no Lichess bloqueia as ajudas (veja [Jogo limpo](#jogo-limpo)); em pausa, ela libera os engines. Uma busca roda por
+vez: o painel de outra base diz qual está rodando, com *A coleção dela* e *Cancelá-la (o que foi encontrado fica)*.
+Fechar o RookStudio a interrompe, e ela continua de onde estava na próxima inicialização, com uma partida em andamento
+percorrida de novo, nada encontrado duas vezes; o estado dela fica guardado no `exercise-hunt.json` do perfil. Um
+engine que falha a põe em pausa, com o motivo; excluir a coleção dela a interrompe. No fim, um aviso diz quantos
+exercícios foram encontrados e onde, e o log guarda as contagens depois de cada filtro: as partidas e as posições
+buscadas, aquelas em que um lance decide, as que restam sem as recapturas e as fugas forçadas, as mantidas para a
+confirmação, os exercícios (vitórias e salvamentos) e os não encontrados na partida, e o tempo do engine.
+
+Cada exercício guarda a partida dele (a base, o número, o lance, os jogadores, o evento, a data e o resultado), o que o
+lance dele faz, a avaliação do melhor lance e a do seguinte com esse lance, o lance jogado na partida, a linha do
+engine, e quatro temas no máximo, a partir dos fatos do comentário do melhor lance e da linha dele: os temas dos
+problemas do Lichess quando um se encaixa (*Garfo*, *Cravada*, *Peça pendurada*, *Mate em 2*…) e alguns próprios do
+RookStudio (*Xeque*, *Dama ganha*, *Ameaça de mate*…), um xeque primeiro. Nada sai da máquina.
 
 ### Woodpecker
-<!-- en: woodpecker f6b26853 -->
+<!-- en: woodpecker b20c5e45 -->
 
 *Como* *Woodpecker* resolve um conjunto fixo em ciclos, cada um com a meta de metade do tempo do anterior (o método de
 Axel Smith e Hans Tikkanen, *The Woodpecker Method*). *Um novo conjunto…* o sorteia uma vez: problemas da base por
@@ -4037,15 +4316,16 @@ primeiro; ou uma coleção, inteira ou os primeiros exercícios dela. Um só con
 
 O primeiro ciclo não tem meta: ele mede. Cada ciclo embaralha a ordem; o relógio dele conta o tempo gasto nos
 problemas, não as pausas: Esc o pausa, e a linha da página Início ou a parte Problemas o retoma de onde parou. Um
-problema errado mostra a solução e volta no próximo ciclo; ele não vai para a revisão do dia. No fim de um ciclo: os
-tempos e os acertos dos ciclos, e a próxima meta (metade da última, nunca abaixo de 10 segundos por problema) após dois
+problema errado mostra a solução e volta no próximo ciclo; ele não vai para a revisão do dia. Alt+H dá as dicas (veja
+[Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento e a ideia delas deixam um problema certo no
+ciclo, a peça e o lance o tornam errado. No fim de um ciclo: os tempos e os acertos dos ciclos, e a próxima meta (metade da última, nunca abaixo de 10 segundos por problema) após dois
 dias de descanso, propostos e nunca impostos; a página Início diz quando o próximo ciclo está pronto. Um ciclo que
 cumpre a meta com 95 % de acertos encerra o conjunto. Os conjuntos esperam na parte Coleções com os seus ciclos:
 *Retomar*, *Reiniciar* (um novo ciclo 1), *Excluir…* (Ctrl+Z o traz de volta). O seu rating fica como está. Os
 conjuntos ficam guardados na pasta `puzzles/woodpecker` do perfil.
 
 ### Seus erros como exercícios
-<!-- en: your-mistakes-as-exercises b0e75f68 -->
+<!-- en: your-mistakes-as-exercises 9d3a8305 -->
 
 Os erros das suas próprias partidas voltam como exercícios: a posição antes do seu lance, para encontrar melhor. Suas
 partidas são aquelas em que você joga com um dos seus nomes (veja [Seus nomes](#seus-nomes)), nas suas bases. Cada uma
@@ -4074,12 +4354,14 @@ hora; qualquer outro lance é buscado pelo engine da revisão nas configuraçõe
 dela, com a tabela vazia), e está certo quando perde no máximo 0,3 peão contra o melhor da revisão, ou mantém uma
 vitória que a revisão não marcaria. O engine, a árvore e suas notas ficam ocultos durante a pergunta.
 
-- **Alt+H**: uma dica, a casa da peça a jogar em azul.
+- **Alt+H**: a próxima dica (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento (o que o seu
+  lance custou na partida), a ideia, a peça circulada em azul, o lance.
 - **Espaço**: "Não sei"; o lance da revisão é mostrado.
 - **Esc**: parar; o que foi respondido é mantido.
 
-Cada resposta é avaliada sozinha, como uma posição de repertório: certa na primeira tentativa, *bom*; certa após uma
-dica ou após mais de 20 segundos, *difícil*; errada, *de novo*. Certo: a linha da revisão e a da sua partida, o que a
+Cada resposta é avaliada sozinha, como uma posição de repertório: certa na primeira tentativa, *bom*; certa após o
+momento, a ideia ou a peça de uma dica, ou após mais de 20 segundos, *difícil*; certa depois que o lance foi mostrado,
+ou errada, *de novo*. Certo: a linha da revisão e a da sua partida, o que a
 revisão disse do seu lance, e quando o exercício volta; *Abrir a partida neste lance* a abre na página Tabuleiro.
 Errado: o seu lance em laranja, o lance da revisão como uma seta verde, e o que o engine encontrou depois do seu;
 *Tentar de novo* (Enter) o joga de novo sem contar de novo; um exercício errado volta alguns exercícios depois, e no
@@ -4102,30 +4384,79 @@ ninguém. O nome da sua conta do Lichess vinculada conta sozinho. Clique num nom
 partidas dele somem, mas os cartões deles ficam guardados, e voltam com eles se você adicionar o nome de novo.
 
 ### Adivinhar os lances
-<!-- en: guessing-the-moves e004de63 -->
+<!-- en: guessing-the-moves 2f61c9e2 -->
 
 **Adivinhar os lances** reproduz uma partida das suas bases por um lado: em cada lance dela, você adivinha o que foi
 jogado. O engine pontua cada palpite contra o lance da partida: *igual à partida*, 3 pontos; *tão bom* para o engine
 (no máximo 0,2 peão pior, ou melhor), 2; *jogável* (no máximo 0,5 peão pior), 1; senão, nenhum. É o engine de análise,
-numa thread, um segundo por lance; o lance da partida é buscado enquanto você pensa.
+numa thread, um segundo por busca: a posição da pergunta (os dois melhores lances dela) e o lance da partida enquanto
+você pensa, depois o seu palpite.
 
 *Uma partida ao acaso* sorteia uma da base escolhida, por um filtro: o filtro rápido da lista de partidas (jogadores,
 evento, um código ECO, um ano) e o Elo dos jogadores. Escolha o seu lado, depois *Começar · uma partida ao acaso*
-(Enter). Com *Os lances de teoria passam sozinhos* (guardado para a próxima vez), a adivinhação começa onde a partida
-sai dos lances que muitas partidas das suas bases jogaram (a árvore de aberturas delas). *A partida da página
+(Enter). Os lances que muitas partidas das suas bases jogaram (a árvore de aberturas delas) são teoria: com *Os lances
+de teoria passam sozinhos* (guardado para a próxima vez), a adivinhação começa onde a partida sai deles; desmarcado,
+eles são perguntados do mesmo jeito, mas não contados (*teoria (nas suas bases): não contado*). *A partida da página
 Tabuleiro* adivinha a partida mostrada a partir da posição dela, para o lado que tem a vez: o Ctrl+K *Adivinhar os
 lances* na página Tabuleiro.
 
 A partida ocupa a página Tabuleiro, cuja coluna passa a ser a da adivinhação; a partida não é alterada, e os lances
 seguintes dela não são mostrados. Depois de cada palpite: o seu lance como uma seta azul, o da partida como uma verde,
 os pontos e as duas avaliações; a partida continua sozinha depois de um momento (Enter, na hora), com a resposta do
-adversário jogada, e o próximo lance é seu. Embaixo: cada palpite e os pontos dele, e a pontuação até agora. No fim: os
-seus pontos, quantos palpites foram o lance da partida, os peões perdidos por lance em média, e os lances que mais lhe
-custaram (um clique mostra a posição deles); a partida inteira está no tabuleiro, ← e → a percorrem. Cada partida
-adivinhada fica guardada na pasta `guess` do perfil; a página Treino mostra os pontos da última.
+adversário jogada, e o próximo lance é seu. Embaixo: cada palpite e os pontos dele; no alto, a pontuação até agora e a
+porcentagem dela.
+
+**Um palpite que vale 0 ou 1** que não é o lance da partida mostra por quê: o palpite jogado, as casas dele em
+laranja, a resposta do engine em vermelho, e *Por quê:* essa resposta e a linha depois dela, quatro lances no máximo,
+com a avaliação, e o que o palpite perde quando é um mate ou material (*Por quê: 20…Qxf6 21.Kh1 Kf8 22.Rxd7 (−5.99)*).
+*Uma segunda tentativa* (Enter) joga outro lance no lugar dele, que vale os pontos dele menos um, 2 no máximo; o mesmo
+lance de novo é recusado. *Mostrar o lance* (Espaço) mostra o lance da partida, com o primeiro palpite mantendo os
+pontos dele. Um lance que no fim não vale nada, mostrado ou depois de uma segunda tentativa que falhou, volta na
+revisão do dia como um lance errado na visita guiada (veja [A revisão do dia](#a-revisão-do-dia)): a posição antes do
+lance da partida, com o lance da partida ou um tão bom a encontrar; uma posição que já tem o seu cartão o mantém.
+
+**Uma dica** (Alt+H) sobe a escada (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)), a partir da
+busca da pergunta: um ponto a menos no lance para cada etapa mostrada. Quando o lance da partida não é o melhor do
+engine, a escada leva ao lance da partida, sem o momento. **Uma pausa** (P, ou *Pausa · analisar · P*) abre a aba
+Análise e o engine na posição da pergunta, com os próximos lances da partida ainda ocultos; os lances jogados nesse
+meio-tempo são da análise, não da partida, e ← e → os percorrem. P de novo, ou Esc, volta à pergunta (*Voltar à
+adivinhação · P*); o tempo da pausa não é contado, e uma partida sua ao vivo no Lichess a encerra.
+
+No fim: a porcentagem dos pontos e a palavra dela, *Mestre* a partir de 90 %, *Especialista* a partir de 80, *Jogador
+de clube forte* a partir de 70, *Jogador de clube* a partir de 55, senão *Iniciante* (nenhuma estimativa de Elo: os
+pontos não são calibrados para isso); os seus pontos, quantos palpites foram o lance da partida, os peões perdidos por
+lance em média, o tempo, sem as pausas; os lances táticos encontrados entre os que apareceram, os erros perdedores, as
+segundas tentativas e quantas foram bem-sucedidas (um lance tão bom quanto o da partida, ou o da partida), as dicas, e
+os lances de teoria não contados; depois os lances que mais lhe custaram, entre eles um primeiro palpite consertado por
+um segundo (um clique mostra a posição deles). Um lance tático é um lance da partida que é o melhor do engine, com o
+segundo melhor 1,5 peão pior ou mais, e que não é nem uma recaptura na casa que acabou de ser tomada nem uma fuga do
+xeque com três lances ou menos: encontrado quando o seu palpite fez 2 ou 3. Um erro perdedor é um palpite que perde 2
+peões ou mais em relação ao lance da partida, ou transforma uma vitória em empate ou um empate em derrota. A partida
+inteira está no tabuleiro, ← e → a percorrem; Enter ou Esc volta à página Treino. Cada partida adivinhada fica
+guardada na pasta `guess` do perfil com estas contagens; a página Treino mostra a porcentagem e a palavra da última.
+
+### Adivinhar o próximo lance de uma partida ao vivo
+<!-- en: guessing-a-live-games-next-move 484b6e8a -->
+
+Enquanto a página Tabuleiro acompanha uma partida ao vivo (*Acompanhar no tabuleiro*, a partir do mosaico de uma
+transmissão, da Lichess TV ou das partidas de um jogador acompanhado), *Adivinhar o próximo lance · Shift+Alt+G* na
+coluna dela, Shift+Alt+G ou o Ctrl+K *Adivinhar o próximo lance* liga a adivinhação. Um lance jogado no tabuleiro na
+última posição da partida passa então a ser o seu palpite do próximo: mostrado em azul, nunca entra na partida, e pode
+ser mudado até o lance chegar; um lance em outra posição é recusado (*primeiro Voltar ao vivo*). Quando o lance chega,
+o engine de análise pontua o palpite em segundo plano com a escala de Adivinhar os lances (igual ao jogado 3, tão bom
+2, jogável 1), cerca de um segundo em cada posição, numa thread (*Jogado: 12.Ng3 · você: 12.Bc2 · tão bom para o
+engine (12.Bc2 +0.11, 12.Ng3 +0.12) · 2 pontos*); um palpite que foi o lance jogado tem os seus 3 pontos sem o engine.
+Os lances que chegam mais rápido do que o engine os pesa esperam, quatro no máximo, com os mais antigos deixados de
+fora além disso, e a faixa o informa.
+
+A faixa conta os palpites desta partida, os iguais ao jogado e os pontos deles, e os palpites da rodada, guardados com
+a transmissão no `guess/live.json` do perfil. Um clique em *ligado*, Shift+Alt+G de novo ou o Ctrl+K *Parar de
+adivinhar o próximo lance* a desliga; assim como o fim do acompanhamento, ou uma partida sua que começa ao vivo no
+Lichess. Ela precisa de um engine de análise; nada mais é pedido ao Lichess. Shift+Alt+G é uma tecla de
+*Preferências* > *Teclas*.
 
 ### Finais contra as tablebases
-<!-- en: endgames-against-the-tables 6ded57cf -->
+<!-- en: endgames-against-the-tables 424463f5 -->
 
 A parte **Finais** é um catálogo de finais a ganhar ou a segurar, jogados contra as tablebases: dezoito deles em quatro
 grupos. *Mates elementares*: a dama, a torre, os dois bispos, bispo e cavalo. *Peões*: a oposição, a regra do quadrado,
@@ -4135,7 +4466,9 @@ cavalo. Cada um diz o que pede (*mate*, *vitória* ou *segurar o empate*) e em q
 *feito em 9 (as tablebases: 7)* para um mate, *a refazer* após uma falha. Um que as tablebases disponíveis não conseguem
 responder fica em cinza, com as peças dele informadas (veja [Tablebases para os finais](#tablebases-para-os-finais));
 passe o mouse sobre um para ver a ideia que o ganha ou o segura. Um clique o joga; depois ↑ e ↓ escolhem outro e Enter
-o joga. O Ctrl+K tem *Final: Lucena* e os outros.
+o joga. *lição ›*, no fim de cada linha, abre a lição dele na parte Cursos, com as posições dele explicadas uma a uma
+(veja [Cursos](#cursos)); o cartão da parte em Hoje as conta (*18 lições em Cursos*). O Ctrl+K tem *Final: Lucena* e os
+outros.
 
 **Um final** ocupa a página Tabuleiro, cuja coluna passa a ser a do final, como fazem os problemas; a partida do
 tabuleiro espera entre as partidas recentes. Você joga do seu lado; as tablebases respondem a cada lance com o que
@@ -4145,7 +4478,9 @@ tablebases: as brancas ganham*), e a que distância, os lances até o mate quand
 máximo antes de uma captura ou de um lance de peão.
 
 - **Ctrl+Z**: desfazer o seu último lance e a resposta das tablebases.
-- **Alt+H**: o lance certo, como uma seta verde; o final então conta como feito com ajuda.
+- **Alt+H**: a próxima dica (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento (o
+  veredicto das tablebases e quantos lances o mantêm: *Uma vitória: 3 lances a mantêm.*), a ideia do final, depois o
+  lance certo como uma seta verde. O momento e a ideia são grátis; depois do lance, o final conta como feito com ajuda.
 - **Recomeçar**: de volta ao início. **Esc**: parar.
 
 Cada lance é julgado na hora. Um que transforma uma vitória em empate, ou um empate em derrota, é uma falha: as
@@ -4227,6 +4562,64 @@ peças se moverem, depois uma pergunta: que peça está numa casa que eles mudar
 como o FEN a escreve (*N* um cavalo branco, *n* um preto, *-* uma casa vazia); o tabuleiro então mostra a posição depois
 dos lances. Dez linhas por série.
 
+### Conquistas
+<!-- en: achievements ddf969e5 -->
+
+A parte **Conquistas**, a última da página Treino, faz marcos do seu treino através dos tipos dele: onze conquistas de
+três níveis cada, *bronze*, *prata* e *ouro*, cada um com um número a atingir (outros programas as chamam de medalhas
+ou emblemas). O título dela conta os níveis obtidos (*12 conquistas de 33*, depois os de cada medalha). Uma linha para
+cada uma dá o que ela conta, os três limiares dela como medalhas, preenchidas depois de obtidas (sob o mouse, quando
+foi obtida, ou o que ainda falta), e em que ponto você está: uma barra até o próximo nível e algumas palavras (*melhor
+série 19 · 6 a mais para prata*, *12 de 18*, *ainda não*), com o que falta informado quando você está a três quartos
+do caminho.
+
+- **Séries de problemas na primeira tentativa** (10, 25, 50): a sua mais longa sequência de problemas de uma série,
+  offline, cada um certo na primeira tentativa sem dica. Os problemas do Lichess online e a revisão do dia são
+  ignorados, e qualquer outra resposta encerra a sequência; as corridas, as coleções e o Woodpecker têm números
+  próprios.
+- **Rating de problemas** (1600, 1900, 2200): o rating do RookStudio dos seus problemas offline como está agora (veja
+  [Problemas](#problemas)), não o seu rating do Lichess.
+- **Woodpecker** (1, 3, 7): os ciclos terminados, todos os conjuntos contados (veja [Woodpecker](#woodpecker)).
+- **Finais dominados** (6, 12, 18): os finais da parte Finais ganhos ou segurados uma vez contra as tablebases sem
+  falha e sem ajuda (um lance voltado, o lance de uma dica, *Ver a vitória*), dos dezoito.
+- **Meus erros compreendidos** (25, 100, 250): os exercícios dos seus erros que você sabe.
+- **Repertório aprendido** (50, 200, 500): as posições dos seus repertórios que você sabe, todos os repertórios
+  contados.
+- **Partidas revisadas** (10, 50, 200): as suas próprias partidas, com os seus nomes (veja [Seus nomes](#seus-nomes)),
+  que têm uma revisão, feita na página Tabuleiro ou em segundo plano, como *Meus erros* as encontra.
+- **Bom adivinho** (1, 5, 20): partidas de *Adivinhar os lances* com 70 % dos pontos ou mais: *Jogador de clube
+  forte*, *Especialista* ou *Mestre*.
+- **Cursos terminados** (1, 5, 20): partidas de um curso com todas as perguntas respondidas, também as das lições de
+  finais.
+- **Cálculo** (10, 50, 200): exercícios de cálculo resolvidos, com metade dos pontos ou mais; um exercício resolvido
+  de novo conta uma vez.
+- **Regularidade** (7, 30, 100): a sua mais longa sequência de dias de treino seguidos. Um dia de treino é o da revisão
+  do dia, das 4 da manhã às 4 da manhã, com pelo menos uma resposta de qualquer tipo: problemas e corridas, coleções,
+  Woodpecker, finais, os seus erros, os seus repertórios, partidas adivinhadas, cursos, cálculo, posições jogadas com
+  objetivo, visão do tabuleiro. A sua sequência atual, informada ao lado, continua enquanto hoje ainda não tem treino.
+
+Um exercício ou uma posição que você sabe é um que você respondeu certo desde que era novo, ou desde a última vez que o
+errou: além das primeiras etapas de aprendizado da repetição espaçada. Errado de novo, ele deixa de ser sabido até
+você respondê-lo certo. Um nível alcançado é obtido para sempre: ele nunca é retirado, mesmo quando o número dele volta
+a cair (um rating que cai). Na primeira contagem, os níveis já alcançados são dados de uma vez, sem nenhuma palavra.
+
+**Na parte Hoje**, uma faixa sob os cartões dá o último nível obtido e quando (*Finais dominados · prata (12 sem
+falha) · ontem*), *a mais próxima*, o nível de que você está mais perto, pela parte do caminho já feita do seu nível
+até o seguinte (*a mais próxima: Partidas revisadas, prata · 48/50*), e *12 de 33 · todas as conquistas*; um clique
+leva à parte. **Na página Início**, um nível obtido hoje se anuncia uma vez em *Em andamento* (*Nova conquista: Finais
+dominados, prata (12 sem falha)*, com *· e mais 2* quando vários vieram no mesmo dia): um clique abre a parte e a
+linha some, senão ela some no próximo dia de treino. Nenhum som, nenhuma janela; ela espera enquanto uma das suas
+partidas é jogada ao vivo no Lichess.
+
+*Ocultar as conquistas* as retira da página Início e da parte Hoje: elas continuam sendo contadas, e a parte fica, com
+*Mostrar as conquistas* para trazê-las de volta. O Ctrl+K tem *Conquistas* e *Ocultar as conquistas*, ou *Mostrar as
+conquistas*.
+
+Tudo é contado no seu computador, em segundo plano, a partir dos registros que o seu treino já guarda, cada vez que a
+página Treino ou a página Início aparece; nada sai da máquina, e nenhuma conta é necessária. O `achievements.json` do
+perfil guarda os níveis obtidos e quando, se eles estão ocultos, o que a página Início já disse, e os dias de treino
+vistos: um dia contado uma vez fica, já que alguns registros só guardam o último dia.
+
 ## A página Jogar
 <!-- en: the-play-page 7168b30b -->
 
@@ -4241,7 +4634,7 @@ Tabuleiro. Contra um engine, nada sai da máquina: o engine roda nela. Enquanto 
 no Lichess, a página o informa e não inicia nenhuma partida contra um engine (veja [Jogo limpo](#jogo-limpo)).
 
 ### Contra um engine
-<!-- en: against-an-engine 1cf4f880 -->
+<!-- en: against-an-engine 62bdf04e -->
 
 A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* (Enter).
 
@@ -4265,16 +4658,23 @@ A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* 
 - **O handicap**: o que o engine dá no início: nada, o peão f, o cavalo b, a torre a (com o roque desse lado) ou a
   dama; uma peça que ele não tem onde ela começa fica em cinza, e o Chess960 não tem nenhum. *Voltar um lance*
   (permitido, a menos que desmarcado) e *Dicas* (3 por partida) também são handicaps, contados.
+- **O aviso**: *Avisar-me antes de um lance perdedor*, desligado de início, retém um lance que perde 2 peões ou mais em
+  relação ao melhor, ou muda o resultado a esperar, antes que o engine o veja (veja [A partida contra o
+  engine](#a-partida-contra-o-engine)). Ele fica em cinza enquanto uma das suas partidas é jogada no Lichess, e uma
+  partida no Lichess, ranqueada ou não, nunca o tem (jogo limpo). Ctrl+K *Avisar-me antes de um lance perdedor*, ou
+  *Parar de me avisar antes de um lance perdedor*.
+- **O objetivo**: *Nenhum: uma partida*, ou uma posição a jogar até o fim com um objetivo, com cada um dos seus lances
+  avaliado (veja [Jogar uma posição](#jogar-uma-posição)).
 
 A partida conta no orçamento de núcleos (os threads do engine, como numa partida jogada a partir do tabuleiro); a
 página informa quando a máquina está cheia.
 
 ### A partida contra o engine
-<!-- en: the-game-against-an-engine bfdb25dc -->
+<!-- en: the-game-against-an-engine 30bd67c2 -->
 
 *Jogar* leva a partida para a página Tabuleiro, numa visão para estudo: o tabuleiro girado para o seu lado, os
 relógios correndo nas faixas dos jogadores (a do engine com a força dele), e sobre a coluna o cartão da partida: de
-quem é a vez, *Oferecer empate*, *Abandonar…*, *Voltar · Ctrl+Z*, *Dica · Alt+H*, *Parar*.
+quem é a vez, *Oferecer empate*, *Abandonar…*, *Voltar · Ctrl+Z*, *Dica · Alt+H (restam 3)*, *Parar*.
 
 - Jogue os seus lances no tabuleiro, ou digite-os: a primeira letra de um lance abre o campo, Enter o joga.
 - **As ajudas ficam ocultas até o fim**: as abas Análise, Árvore, Referências e Perguntas, a análise (Alt+A), a
@@ -4283,8 +4683,20 @@ quem é a vez, *Oferecer empate*, *Abandonar…*, *Voltar · Ctrl+Z*, *Dica · A
   partida, que fica então marcada *com ajudas*.
 - *Voltar* (Ctrl+Z) volta o seu último lance e a resposta do engine, ou o seu lance enquanto o engine pensa, com os
   relógios como estavam antes: contado, e escrito na partida.
-- *Dica* (Alt+H): na sua vez, o lance do engine de análise após um segundo de busca, como uma seta verde; três por
-  partida, contadas e escritas na partida.
+- *Dica* (Alt+H): na sua vez, a escada de dicas a partir de um segundo de busca do engine de análise (veja [Dicas, uma
+  etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento, a ideia, a peça circulada em azul, depois o lance como
+  uma seta verde, Alt+H de novo para cada etapa. Três posições por partida: as etapas subidas numa delas contam como
+  uma dica, escrita na partida.
+- **O aviso antes de um lance perdedor**, quando escolhido na página Jogar: enquanto você pensa, o engine de análise
+  pesa cada lance legal, numa thread, e para enquanto o engine joga. Um lance que você joga vai para o engine a menos
+  que perca 2 peões ou mais em relação ao melhor, ou transforme uma vitória em empate ou derrota, ou um empate em
+  derrota (uma vitória acima de 90 % das chances, um empate entre 30 e 70 %, uma derrota abaixo de 10 %, para que uma
+  pequena mudança não cruze uma linha); um lance que mantém uma vitória nunca é retido. Um lance retido fica como uma
+  seta laranja, e uma faixa sobre o tabuleiro diz o que ele perde e a resposta do engine (*12.Bg5 perde uma peça:
+  12…hxg5.*): *Pensar de novo · Esc* o volta, com o aviso contado; *Jogá-lo mesmo assim · Enter* o joga, e a partida
+  diz *Jogado apesar do aviso.* depois dele. Um lance jogado antes que a busca seja profunda o bastante espera por ela
+  1,5 segundo no máximo (*O seu lance é pesado antes que o engine o veja…*), com o seu relógio correndo. O cartão
+  conta os avisos até agora.
 - *Oferecer empate*: o engine responde com o próximo lance. Ele aceita o empate quando está levando mate ou está
   claramente pior, ou quando não está melhor depois de 20 lances jogados; um lance das aberturas dele o recusa.
 - *Abandonar…* pede Enter, ou um segundo clique, em poucos segundos; *Parar* termina a partida sem resultado, salva
@@ -4297,14 +4709,14 @@ tabuleiro nesse meio-tempo deixa a sua em andamento, com o seu relógio correndo
 a traz de volta.
 
 ### Depois da partida
-<!-- en: after-the-game 44d80f6b -->
+<!-- en: after-the-game fc286011 -->
 
 No fim, as ajudas voltam, e o cartão diz como a partida terminou (*Empate: tripla repetição no lance 34*), contra o quê
-e como: a força, a sua cor, o relógio, os lances voltados, as dicas, com ou sem ajudas. A partida é salva na base
-**Minhas partidas contra engines**, criada na primeira partida, com as configurações nas tags dela:
+e como: a força, a sua cor, o relógio, os lances voltados, as dicas, os avisos, com ou sem ajudas. A partida é salva
+na base **Minhas partidas contra engines**, criada na primeira partida, com as configurações nas tags dela:
 `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
 `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, com a posição inicial), `Takebacks`, `Hints`,
-`Aids`. Ctrl+S a coloca de volta lá depois de uma alteração.
+`Warnings` (quando o aviso estava ligado), `Aids`. Ctrl+S a coloca de volta lá depois de uma alteração.
 
 - *Revisar* (Enter): a análise da partida, como faz o Alt+G (veja [A revisão de uma partida](#a-revisão-de-uma-partida));
   depois de revisada, os seus erros nela viram exercícios (veja [Seus erros como exercícios](#seus-erros-como-exercícios))
@@ -4314,9 +4726,67 @@ e como: a força, a sua cor, o relógio, os lances voltados, as dicas, com ou se
 - *Fechar*: a partida fica no tabuleiro como qualquer partida.
 
 Embaixo, **as suas partidas contra esse engine nesse nível**: ganhas, empatadas e perdidas, as com ajudas à parte e não
-contadas, e onde você perdeu a última (*um final de torres*), indicando se ela está entre os seus exercícios. O próximo
+contadas, aquelas em que um lance foi retido pelo aviso e as posições jogadas com objetivo contadas à parte, e onde
+você perdeu a última (*um final de torres*), indicando se ela está entre os seus exercícios. O próximo
 nível é escolhido ali ou na página Jogar: nada sobe sozinho. Cada partida também é uma linha do `play/games.jsonl` do
 perfil.
+
+### Jogar uma posição
+<!-- en: playing-a-position d04ba74d -->
+
+Uma posição das suas partidas, de um estudo ou de um livro pode ser jogada até o fim contra o engine com um objetivo,
+com cada um dos seus lances avaliado na hora contra o melhor do engine. O Ctrl+K *Jogar esta posição contra o engine*
+na página Tabuleiro, ou o cartão *Jogar uma posição* da parte Hoje, abre a página Jogar com a posição da página
+Tabuleiro, com você jogando pelo lado que tem a vez. O cartão dela **O objetivo** propõe um depois que o engine de
+análise olhou o início por um segundo, numa thread: a partir de +3 para você, *Ganhar*; a partir de +1, *Manter a
+vantagem*; senão *Segurar o empate*. Um clique o muda, ou muda a duração dele (*Ao longo de*), e *Nenhum: uma partida*
+joga uma partida comum; *Jogar* (Enter) começa. Um objetivo precisa de um engine para a análise, e o Chess960 não tem
+nenhum.
+
+- **Ganhar**: até o mate, ou uma vitória que as tablebases do seu disco confirmem; jogado até o fim. Fracassa com um
+  empate ou uma derrota, ou quando a avaliação fica abaixo de +1 por 3 dos seus lances seguidos.
+- **Manter a vantagem**, ao longo de 4, 8, 12 (proposto) ou 20 dos seus lances, ou até o fim: alcançado depois que eles
+  são jogados com a avaliação ainda +1 ou mais depois do último, ou com uma vitória antes; fracassa abaixo de +1 por 3
+  lances seguidos, abaixo de +1 no fim, ou com um empate ou uma derrota.
+- **Segurar o empate**, ao longo das mesmas durações: alcançado com um empate, por regra ou acordado, com uma vitória,
+  ou depois que os lances são jogados com a avaliação ainda −1 ou mais depois do último; fracassa com uma derrota,
+  abaixo de −1 por 3 lances seguidos, ou abaixo de −1 no fim.
+
+A avaliação é a do engine de análise depois de cada um dos seus lances. Até o fim, *Manter a vantagem* é alcançado com
+uma vitória e *Segurar o empate* com um empate ou uma vitória.
+
+Ela é jogada como qualquer partida contra um engine (veja [A partida contra o engine](#a-partida-contra-o-engine)),
+sempre com as três dicas dela. Enquanto você pensa, o engine de análise pesa cada lance, numa thread, nunca enquanto o
+engine joga; um lance jogado antes que ele pudesse julgá-lo espera por ele 1,5 segundo no máximo. A coluna mostra o
+objetivo, até onde ele foi (*4 de 12 lances*), a avaliação no início, um aviso enquanto você está abaixo da linha
+(*abaixo de +1 por 2 de 3 lances*), e uma linha para cada um dos seus lances: a nota dele, *o melhor*, *excelente*,
+*bom*, *imprecisão*, *erro* ou *erro grave*, e os peões que ele perdeu, com *O melhor: 11.O-O-O (+2.80)* a partir de
+uma imprecisão; depois o que ele mudou, e o que a resposta do engine mudou, só quando um fato muda: uma ameaça de mate,
+material, um garfo, uma ameaça de ganhar uma peça, uma cravada feita ou desfeita, o roque e o abrigo do rei, peões
+passados, isolados, dobrados e atrasados, uma vantagem no desenvolvimento, uma torre numa coluna aberta ou na sétima
+fileira, um cavalo num posto avançado (*Crava o cavalo em f6 contra a dama em e7.*). A nota é o julgamento da revisão
+(veja [A revisão de uma partida](#a-revisão-de-uma-partida)): as chances que um lance custa em relação ao melhor, 5
+pontos uma imprecisão, 10 um erro, 15 um erro grave, ou o que ele custa à posição; o próprio lance do engine é o
+melhor, um lance que perde menos de 2 pontos é excelente, os outros são bons. O que mudou vem dos fatos do comentário,
+sem modelo de linguagem. Um lance jogado antes que o engine pudesse pesá-lo fica *não avaliado*. Ctrl+Z volta um lance,
+contado, com a nota dele apagada; Esc (*Desistir do objetivo · Esc*, no lugar de *Parar*) termina a partida ali, salva
+como está, com os lances dela avaliados. Quando o objetivo é decidido, a partida para.
+
+No fim: o objetivo alcançado ou não, e por quê (*abaixo de +1 por 3 dos seus lances seguidos (lances 9 a 11 do
+objetivo)*); a avaliação no início e depois do seu último lance; a sua precisão, como a revisão de uma partida a mede;
+a contagem de cada nota, as dicas e os lances voltados; *O que mudou, em resumo*; e *A revisar*, os seus erros e erros
+graves. *Jogar de novo a partir daqui* (Enter) joga o mesmo início com o mesmo objetivo e a mesma duração contra o
+mesmo engine, *Abrir a partida no Tabuleiro* fecha o fim, *Revisar* analisa a partida. A partida fica guardada com as
+suas outras partidas contra engines, marcada `Goal` (`keep the advantage, 12 moves`, `win, to the end`) e
+`GoalResult` (`reached`, `not reached`), e contada à parte nos resultados do nível (*2 posições jogadas com objetivo,
+contadas à parte: 1 alcançada*); fechar o RookStudio durante ela mantém o objetivo e as notas dela para a próxima
+inicialização.
+
+A posição antes de cada erro ou erro grave vira um cartão da revisão do dia (veja [A revisão do
+dia](#a-revisão-do-dia)), um por posição, guardado no `play/positions.json` do perfil: ela volta no seu dia, jogada
+dali contra o engine com o mesmo objetivo ao longo de 4 lances (um *Ganhar* é alcançado quando a avaliação ainda está
+em +3 ou mais depois deles), avaliada como *bom* quando o objetivo é alcançado sem erro nem dica, *difícil* com um,
+*de novo* quando não é alcançado.
 
 ### No Lichess
 <!-- en: on-lichess 37d530b3 -->

@@ -407,7 +407,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts 24264afa -->
+<!-- en: keyboard-shortcuts f4e5b147 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -462,7 +462,7 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>←</kbd>, <kbd>Strg</kbd>+<kbd>→</kbd> | Das Brett fürs Studium | Die vorige, die nächste Partie der Liste, aus der sie kam |
 | <kbd>Strg</kbd>+<kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>←</kbd>, <kbd>Strg</kbd>+<kbd>→</kbd> | Die Partie einer Veranstaltung auf dem Brett fürs Studium | Sie speichern und die nächste zum Eintippen öffnen; die Partie davor, danach, in der Reihenfolge von Runde und Brett |
 | <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>C</kbd> | Das Brett fürs Studium | Das Diagramm der Stellung als Bild in die Zwischenablage |
-| <kbd>Alt</kbd>+<kbd>H</kbd> | Das Brett fürs Studium | Die Kopfdaten der Partie aufklappen (ein Hinweis während einer Partie gegen eine Engine) |
+| <kbd>Alt</kbd>+<kbd>H</kbd> | Das Brett fürs Studium | Die Kopfdaten der Partie aufklappen (während einer Übung oder einer Partie gegen eine Engine: der nächste Hinweis) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | Das Brett fürs Studium | Die Tabs Notation, Analyse, Baum, Referenzen, Fragen und Endspiele |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Das Brett fürs Studium | Der Assistent kommentiert den Zug |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Während eine Lektion aufgenommen wird | Ein neues Kapitel; <kbd>Enter</kbd> behält seinen Titel, <kbd>Esc</kbd> seinen Standardnamen |
@@ -495,21 +495,39 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Enter</kbd> | Der Tab *Training* eines Repertoires | Das Training des gezeigten Repertoires starten |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Enter</kbd> | Der Eröffnungskatalog | Eine Familie oder eine Variante wählen; die Familie öffnen, zurück zu den Familien; die Variante auf der Seite Brett zeigen |
 | <kbd>Strg</kbd>+<kbd>F</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Der Eröffnungskatalog | Einen Namen oder Züge suchen; die zum Repertoire hinzugefügten Züge wieder herausnehmen |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Trainingssitzung | Ein Hinweis, „Ich weiß es nicht“, anhalten |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Trainingssitzung | Der nächste Hinweis, „Ich weiß es nicht“, anhalten |
 | <kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Eine Trainingssitzung | Die nächste Stellung oder noch einmal nach einer falschen Antwort; einen zum Repertoire hinzugefügten Zug zurücknehmen |
 | <kbd>Enter</kbd> | Die Seite Training | Alles wiederholen; oder die Aufgaben starten, sobald eine ihrer Auswahlen angeklickt wurde |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Serie von Aufgaben | Ein Hinweis, „Ich weiß es nicht“, anhalten |
+| <kbd>Enter</kbd> | Die Kurse der Seite Training | Den letzten laufenden Kurs fortsetzen |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Die Frage eines Kurses | Der nächste Hinweis (zuerst der des Autors), anhalten |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Ende</kbd> | Die Frage eines Kurses | Durch die vor ihr gelesenen Züge; zurück zur Frage |
+| <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd> | Die Antwort eines Kurses | Die nächste Frage; durch die gezeigte Variante des Kommentators oder die Partie |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Entf</kbd> | Eine Frage, die in der Notation geschrieben wird | Sie behalten; den Zug lassen, wie er war; die Frage entfernen (solange kein Feld bearbeitet wird) |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Serie von Aufgaben | Der nächste Hinweis, „Ich weiß es nicht“, anhalten |
 | <kbd>Enter</kbd>, <kbd>→</kbd> | Eine Serie von Aufgaben | Die nächste Aufgabe oder noch einmal nach einer falschen Antwort; die Lösung Zug für Zug |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Übung aus Ihren Fehlern | Ein Hinweis, „Ich weiß es nicht“, anhalten |
+| <kbd>Enter</kbd>, <kbd>Rücktaste</kbd>, <kbd>Strg</kbd>+<kbd>Enter</kbd> | Berechnung, die Kandidaten | Den getippten Zug hinzufügen; den letzten entfernen; die Kandidaten stehen fest |
+| <kbd>Tab</kbd>, <kbd>Umschalt</kbd>+<kbd>Tab</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Berechnung, die Varianten | Die nächste Variante, die vorige; das Urteil am Ende der Variante |
+| <kbd>Umschalt</kbd> gehalten, <kbd>Strg</kbd>+<kbd>Enter</kbd> | Berechnung, die Varianten | Die Stellung am Ende der Variante im Fokus (kurz getippt: 2 Sekunden); prüfen |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Berechnung | Der Moment, dann die Idee; anhalten (während die Engine prüft: zurück zu den Varianten) |
+| <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Pos1</kbd> | Berechnung, das Urteil | Eine andere Übung; durch die gezeigte Variante; zurück zur Übung |
+| <kbd>Enter</kbd> | Der Teil Sammlungen | Die gewählte Sammlung öffnen |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Seite einer Sammlung | Ihre Übungen lösen (nur die verfehlten, wenn gewählt); zurück zu den Sammlungen |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Der Bereich *Übungen entnehmen…* | Die Suche im Hintergrund starten; den Bereich schließen |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Leertaste</kbd>, <kbd>Esc</kbd> | Eine Übung aus Ihren Fehlern | Der nächste Hinweis, „Ich weiß es nicht“, anhalten |
 | <kbd>Enter</kbd> | Eine Übung aus Ihren Fehlern | Die nächste Übung oder noch einmal nach einer falschen Antwort |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Züge erraten | Die Partie geht nach einer Bewertung sofort weiter; anhalten |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>P</kbd> | Züge erraten | Der nächste Hinweis; eine Pause zum Analysieren, noch einmal (oder Esc): zurück zur Frage |
+| <kbd>Enter</kbd>, <kbd>Leertaste</kbd> | Züge erraten, ein Tipp mit 0 oder 1 Punkt | Ein zweiter Versuch; den Zug der Partie zeigen |
+| <kbd>Umschalt</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | Das Brett, das eine Live-Partie verfolgt | Den nächsten Zug der Partie erraten, ein oder aus |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Die Endspiele der Seite Training | Ein Endspiel wählen, sobald eines angeklickt wurde; es spielen |
-| <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Ein Endspiel gegen die Tablebases | Einen Zug zurücknehmen, der richtige Zug, anhalten |
+| <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Ein Endspiel gegen die Tablebases | Einen Zug zurücknehmen, der nächste Hinweis (auf der letzten Stufe der richtige Zug), anhalten |
 | <kbd>Enter</kbd> | Ein Endspiel gegen die Tablebases | Nach einem Fehler: ihn zurücknehmen; am Ende: noch einmal oder das nächste |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Brettvisualisierung | Starten, weitermachen; anhalten |
 | <kbd>Enter</kbd> | Die Seite Spielen | Eine Partie gegen die gewählte Engine spielen |
-| <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Eine Partie gegen eine Engine | Ihren letzten Zug zurücknehmen; ein Hinweis |
-| <kbd>Enter</kbd> | Eine Partie gegen eine Engine | *Aufgeben…* bestätigen; eine beim Schließen von RookStudio aufbewahrte Partie fortsetzen; nach ihrem Ende sie auswerten |
+| <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Eine Partie gegen eine Engine | Ihren letzten Zug zurücknehmen; der nächste Hinweis |
+| <kbd>Enter</kbd> | Eine Partie gegen eine Engine | *Aufgeben…* bestätigen; eine beim Schließen von RookStudio aufbewahrte Partie fortsetzen; nach ihrem Ende sie auswerten (mit einem Ziel: die Stellung noch einmal spielen) |
+| <kbd>Esc</kbd>, <kbd>Enter</kbd> | Ein von der Warnung zurückgehaltener Zug | Noch einmal überlegen; trotzdem spielen |
+| <kbd>Esc</kbd> | Eine mit einem Ziel gespielte Stellung | Das Ziel aufgeben |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Seite Spielen, auf Lichess | Die empfangene Herausforderung annehmen, sonst eine Partie suchen; das Partiegesuch oder die Herausforderung zurückziehen |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Eine Partie auf Lichess | Den wartenden Fernschachzug senden, *Aufgeben…* bestätigen; den wartenden oder vorausgezogenen Zug zurücknehmen |
 | <kbd>Enter</kbd> | Die Seite Spielen, die Turniere von Lichess | Der gezeigten Arena oder dem gezeigten Turnier nach Schweizer System beitreten (beim ersten Mal: auf Lichess erlauben) |
@@ -585,7 +603,7 @@ und *Alle Tasten auf die ursprünglichen zurücksetzen…* listen zuerst auf, wa
 (oder Strg+Z auf der Seite Einstellungen) stellt Ihre Einstellungen einmal wieder her.
 
 ## Die Startseite
-<!-- en: the-home-page 827b3d01 -->
+<!-- en: the-home-page ba983bfc -->
 
 Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das Laufende zuerst:
 
@@ -609,9 +627,11 @@ Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das La
   Herausforderungen (siehe [Auf Lichess](#auf-lichess)), Ihr Lichess-Bot online und seine Partie (siehe [Ein
   Lichess-Bot](#ein-lichess-bot)), Ihre Engines, die das Analysebrett von lichess.org bedienen (siehe [Ihre Engine auf
   lichess.org](#ihre-engine-auf-lichessorg)), die Analyse der Partie, die der Stellung, ein Import, der Assistent (sein
-  Download, sein geladenes Modell, *Entladen*), eine laufende Serie von Aufgaben, eine Sitzung mit Übungen, eine
-  geratene Partie, ein Endspiel oder eine Visualisierungsübung, und was die Wiederholung des Tages fällig hat, in einer
-  Zahl; ein Klick wiederholt alles (siehe [Die Wiederholung des Tages](#die-wiederholung-des-tages)).
+  Download, sein geladenes Modell, *Entladen*), eine laufende Serie von Aufgaben, eine Sitzung mit Übungen, ein Kurs,
+  eine Berechnungsübung, eine geratene Partie, ein Endspiel oder eine Visualisierungsübung, die Suche nach Übungen in
+  einer Datenbank, und was die Wiederholung des Tages fällig hat, in einer Zahl; ein Klick wiederholt alles (siehe [Die
+  Wiederholung des Tages](#die-wiederholung-des-tages)); darunter, einmal, eine heute erreichte Stufe eines Erfolgs
+  (siehe [Erfolge](#erfolge)).
 
 Der Suchknopf oben oder Strg+K findet einen Befehl, eine Partie, eine Datenbank.
 
@@ -2878,7 +2898,7 @@ Ihren Anwendungen, die Typen FEN und EPD), und der Dateimanager bietet es an: Si
 Anwendung die Typen selbst an. Eine auf der Kommandozeile übergebene Datei (`rookstudio game.pgn`) öffnet sich ebenso.
 
 ### Die Partieliste
-<!-- en: the-game-list 7870d092 -->
+<!-- en: the-game-list 7f836491 -->
 
 Die Liste zeigt für jede Partie Nummer, Spieler, Elo, Ergebnis, Veranstaltung, Datum, ECO-Code und Länge; ein Klick auf
 eine Überschrift sortiert sie. Die in der Namenstabelle der Datenbank zusammengeführten Schreibweisen eines Spielers
@@ -2892,7 +2912,9 @@ neben dem Namen der Datenbank über der Liste (Alt+1 bis Alt+6), wechseln zwisch
 [Turniere und Kreuztabellen](#turniere-und-kreuztabellen)). *Exportieren…*, nach der Zahl der Partien, macht aus der
 gewählten Partie oder den Partien des Filters eine Seite zum Nachspielen, ein animiertes GIF, ein PDF oder eine
 PGN-Datei, auf Wunsch mit den Spielernamen aus der Namenstabelle (siehe [Exportieren
-und drucken](#exportieren-und-drucken)).
+und drucken](#exportieren-und-drucken)). *Übungen entnehmen…*, in der Leiste der Liste, lässt die Engine im
+Hintergrund die Stellungen dieser Partien finden, in denen ein Zug gewinnt oder die Partie rettet: eine Sammlung zum
+Lösen (siehe [Übungen aus einer Datenbank](#übungen-aus-einer-datenbank)).
 
 ### Partien wählen
 <!-- en: choosing-games 91cb8433 -->
@@ -3732,7 +3754,7 @@ der Notation, *Ins Repertoire bis hier*, öffnet ihn bis zu diesem Zug; ebenso S
 hinzufügen*. Nur eine Partie aus der Grundstellung kommt in ein Repertoire.
 
 ### Ein Repertoire trainieren
-<!-- en: training-a-repertoire f4b1cac5 -->
+<!-- en: training-a-repertoire d0980d59 -->
 
 Jede Stellung eines Repertoires, in der Sie am Zug sind und für die das Repertoire Ihren Zug hat, ist eine
 Trainingsstellung. RookStudio fragt sie immer wieder ab, in immer größeren Abständen, je öfter Sie sie wissen, mit FSRS,
@@ -3754,18 +3776,20 @@ Repertoires bis zu jeder Stellung, wo das Repertoire mehrere hat, zuerst die, di
 spielen. Spielen Sie Ihren Zug auf dem Brett oder tippen Sie ihn ein (seine Buchstaben, dann Enter). Während der Frage
 sind der Baum, die Engines und Ihre Notizen ausgeblendet; sie kommen mit der Antwort zurück.
 
-- **Alt+H**: ein Hinweis, das Feld der zu ziehenden Figur in Blau (H allein beginnt einen Zug des h-Bauern).
+- **Alt+H**: der nächste Hinweis (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): der Moment (wie viele
+  Züge das Repertoire hier hat), die Idee, die Figur blau eingekreist, der Zug (H allein beginnt einen Zug des
+  h-Bauern).
 - **Leertaste**: „Ich weiß es nicht“, und der Zug wird gezeigt.
 - **Esc**: anhalten. Was beantwortet wurde, bleibt erhalten; die nächste Sitzung macht mit dem weiter, was noch fällig
   ist.
 
-Jede Antwort wird von selbst bewertet, ohne Knopfdruck: im ersten Versuch richtig, *gut*; richtig nach einem Hinweis
-oder nach mehr als 20 Sekunden, *schwer*; falsch oder „Ich weiß es nicht“, *noch einmal*. Eine richtige Antwort zeigt
-den Kommentar des Repertoires zum Zug und wann die Stellung wiederkommt; die nächste kommt mit Enter oder von selbst
-nach einer Sekunde (das *…* daneben ändert das, und die Maus auf der Antwort hält sie an). Eine falsche zeigt den Zug
-Ihres Repertoires auf seinen Feldern, in Grün: *Noch einmal* (Enter) fragt sie erneut; *Den Baum hier ansehen* zeigt die
-Stellung mit dem Tab Baum; *… zum Repertoire hinzufügen* macht den gespielten Zug zu einer zweiten dort akzeptierten
-Antwort (Strg+Z nimmt das zurück).
+Jede Antwort wird von selbst bewertet, ohne Knopfdruck: im ersten Versuch richtig, *gut*; richtig nach dem Moment, der
+Idee oder der Figur eines Hinweises oder nach mehr als 20 Sekunden, *schwer*; richtig, nachdem der Zug gezeigt wurde,
+falsch oder „Ich weiß es nicht“, *noch einmal*. Eine richtige Antwort zeigt den Kommentar des Repertoires zum Zug und
+wann die Stellung wiederkommt; die nächste kommt mit Enter oder von selbst nach einer Sekunde (das *…* daneben ändert
+das, und die Maus auf der Antwort hält sie an). Eine falsche zeigt den Zug Ihres Repertoires auf seinen Feldern, in
+Grün: *Noch einmal* (Enter) fragt sie erneut; *Den Baum hier ansehen* zeigt die Stellung mit dem Tab Baum; *… zum
+Repertoire hinzufügen* macht den gespielten Zug zu einer zweiten dort akzeptierten Antwort (Strg+Z nimmt das zurück).
 
 Am Ende: die Zahlen, die verfehlten Züge (ein Klick zeigt die Stellung, mit dem Zug Ihres Repertoires) und *Die …
 verfehlten Stellungen jetzt wiederholen*.
@@ -4029,39 +4053,162 @@ Die Leertaste pausiert die Suche und setzt sie fort; *Löschen…* entfernt sie,
 bleiben aufbewahrt.
 
 ## Die Seite Training
-<!-- en: the-training-page 843dc935 -->
+<!-- en: the-training-page f8ae50c7 -->
 
 Die Seite **Training** versammelt, was heute wiederkommt, dann die Übungen nach Art. Sie steht in der Leiste zwischen
 Eröffnungen und Lichess, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die Sie vorher erstellt haben, ändert
 sich nicht von selbst: Die Startseite bietet einmal an, die Seite zur gezeigten Ansicht hinzuzufügen (*Zu … hinzufügen*
 oder *Nicht jetzt*), und Strg+K *Training* führt bis dahin dorthin.
 
-Der Titel der Seite hat sieben Teile: **Heute** (die Wiederholung des Tages, die Arten von Übungen, die zu startenden
-Aufgaben), **Aufgaben** (dieselbe Auswahl an Aufgaben, die auf Ihrer Festplatte aufbewahrte Datenbank von Lichess, Ihre
-Ergebnisse nach Thema), **Sammlungen** (Ihre eigenen Übungen, siehe [Übungssammlungen](#übungssammlungen)), **Meine
+Der Titel der Seite hat zehn Teile: **Heute** (die Wiederholung des Tages, die Arten von Übungen, die zu startenden
+Aufgaben), **Kurse** (kommentierte Partien, die fragen, was Sie spielen würden, und die Endspiellektionen, siehe
+[Kurse](#kurse)), **Aufgaben** (dieselbe Auswahl an Aufgaben, die auf Ihrer Festplatte aufbewahrte Datenbank von
+Lichess, Ihre Ergebnisse nach Thema), **Berechnung** (Ihre Kandidatenzüge und Ihre ganzen Varianten, siehe
+[Berechnung](#berechnung)), **Sammlungen** (Ihre eigenen Übungen, siehe [Übungssammlungen](#übungssammlungen), und die
+den Partien einer Datenbank entnommenen, siehe [Übungen aus einer Datenbank](#übungen-aus-einer-datenbank)), **Meine
 Fehler** (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), **Züge erraten** (siehe [Züge
 erraten](#züge-erraten)), **Endspiele** (siehe [Endspiele gegen die Tablebases](#endspiele-gegen-die-tablebases) und
-[Matts](#matts)) und **Visualisierung** (siehe [Brettvisualisierung](#brettvisualisierung)). Eine Karte für jede Art von
-Übung führt zu ihrem Teil. Alles funktioniert offline; was an Lichess geht, steht dort, wo Sie es wählen.
+[Matts](#matts)), **Visualisierung** (siehe [Brettvisualisierung](#brettvisualisierung)) und **Erfolge** (Meilensteine
+über alle Arten hinweg, siehe [Erfolge](#erfolge)). Eine Karte für jede Art von Übung führt zu ihrem Teil; *Eine
+Stellung spielen*, nach der Karte von *Züge erraten*, bringt die Stellung der Seite Brett auf die Seite Spielen, um sie
+mit einem Ziel gegen eine Engine zu spielen (siehe [Eine Stellung spielen](#eine-stellung-spielen)). Jede Übung gibt
+ihre Hinweise auf dieselbe Weise (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)). Alles funktioniert
+offline; was an Lichess geht, steht dort, wo Sie es wählen.
 
 ### Die Wiederholung des Tages
-<!-- en: the-days-review b7049c16 -->
+<!-- en: the-days-review b71a235b -->
 
 *Heute zu wiederholen* zählt, was jede Art von Training heute fällig hat, jede mit ihrer verteilten Wiederholung (FSRS),
-in einer Warteschlange: die Fehler Ihrer Partien (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), die
-Stellungen Ihrer Repertoires (ihr Training bleibt auf der Seite Eröffnungen, siehe [Ein Repertoire
-trainieren](#ein-repertoire-trainieren)), die Aufgaben und die Endspiele, die Sie verfehlt haben. *Alles wiederholen*
-(Enter) nimmt sie nacheinander auf der Seite Brett: Ihre fälligen Fehler, die fälligen Stellungen jedes Repertoires, die
-zu wiederholenden Aufgaben, dann die Endspiele. Am Ende jeder Art geht *Als Nächstes: …* (Enter) weiter, *Zurück zur
-Seite Training* (Esc) hört dort auf; was beantwortet wurde, bleibt erhalten. Neben dem Knopf die Zeit, die es dauern
-sollte, nach dem Tempo Ihrer Antworten; darunter, was morgen und innerhalb von drei Tagen wiederkommt. Sind Fehler oder
-Aufgaben zusammen mit anderen Arten fällig, wiederholen *Nur meine Fehler* und *Nur die Aufgaben* sie allein.
+in einer Warteschlange: die Fehler Ihrer Partien (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), mit den in
+einem geführten Rundgang verfehlten Zügen und den Zügen von *Züge erraten*, die ohne Punkt blieben, die Stellungen Ihrer
+Repertoires (ihr Training bleibt auf der Seite Eröffnungen, siehe [Ein Repertoire
+trainieren](#ein-repertoire-trainieren)), die Aufgaben und die Endspiele, die Sie verfehlt haben, die verfehlten Fragen
+der Kurse (siehe [Kurse](#kurse)), die Stellungen, in denen eine mit einem Ziel gespielte Partie schiefging (siehe [Eine
+Stellung spielen](#eine-stellung-spielen)), und die verfehlten Berechnungsübungen (siehe [Berechnung](#berechnung)).
+*Alles wiederholen* (Enter) nimmt sie nacheinander auf der Seite Brett: Ihre fälligen Fehler, die fälligen Stellungen
+jedes Repertoires, die zu wiederholenden Aufgaben, die Endspiele, die Kursfragen, die Momente der gespielten Stellungen,
+dann die Berechnungsübungen. Am Ende jeder Art geht *Als Nächstes: …* (Enter) weiter, *Zurück zur Seite Training* (Esc)
+hört dort auf; was beantwortet wurde, bleibt erhalten. Neben dem Knopf die Zeit, die es dauern sollte, nach dem Tempo
+Ihrer Antworten; darunter, was morgen und innerhalb von drei Tagen wiederkommt. Sind Fehler, Aufgaben oder
+Berechnungsübungen zusammen mit anderen Arten fällig, wiederholen *Nur meine Fehler*, *Nur die Aufgaben* und *Nur die
+Berechnungsübungen* sie allein.
 
 *Laufend* auf der Startseite hat dieselbe Zahl (*35 heute zu wiederholen · Alles wiederholen*); ein Klick wiederholt
 alles, ebenso Strg+K *Alles wiederholen*.
 
+### Hinweise, Stufe für Stufe
+<!-- en: hints-one-step-at-a-time ee946a99 -->
+
+Eine Übung, die einen Hinweis anbietet, gibt ihn als Leiter mit vier Stufen: **der Moment**, wie kritisch die Stellung
+ist (*Ihr Gegner hat sich gerade geirrt: Ein Zug gewinnt entscheidend.*, *Nur ein Zug hält den Vorteil.*, *Es gibt ein
+Matt in 2 Zügen.*); **die Idee** (*Eine Gabel, mit Schach.*); **die Figur**, ihr Feld blau eingekreist auf dem Brett;
+**der Zug**, seine zwei Felder in Blau (in einem Endspiel und in einer Partie gegen eine Engine ein grüner Pfeil).
+Alt+H, der Knopf (*Ein Hinweis · Alt+H*) oder Strg+K *Der nächste Hinweis* steigt eine Stufe höher; der Knopf nennt
+dann, was die nächste gibt (*Noch einmal · Alt+H (die Idee)*), und sagt oben *Der Zug ist gezeigt*. Die gezeigten Stufen
+bleiben in der Spalte, die kommenden nur mit ihrem Titel, ausgegraut; darunter, was die nächsten Stufen kosten. Eine
+Stufe, die nichts zu sagen hat, wird übersprungen. H allein beginnt einen Zug des h-Bauern: Der Hinweis liegt unter Alt.
+
+Die Stufen stammen aus dem, was jede Übung weiß, nie aus einem Sprachmodell: die Lichess-Themen einer Aufgabe und das
+Schlagen, auf das nicht sofort zurückzuschlagen ist, sonst die Fakten des Kommentars zu ihrer Lösung; die Auswertung
+eines Fehlers (was Ihr Zug in der Partie gekostet hat, die Fakten der besten Variante der Auswertung, sonst seine Art in
+*Woran zu arbeiten ist*); die Züge eines Repertoires (wie viele es dort hat, ein genannter wichtiger Zug, die Fakten des
+Zugs, sonst Ihre Notiz, wenn sie den Zug nicht nennt); das Urteil der Tablebases und wie viele Züge es halten, dann die
+eigene Idee des Endspiels; die Varianten der Analyse-Engine, eine Sekunde Suche auf einem Thread, in einer Partie gegen
+eine Engine und beim Erraten der Züge.
+
+Was die Stufen kosten, hängt von der Übung ab:
+
+- **Aufgaben und Sammlungen**: Nach dem Moment oder der Idee zählt eine gelöste Aufgabe als gelöst, aber schwer, und
+  Ihre Wertung steigt nicht (in einem Lichess-Paket geht ihre Antwort ungewertet); nach der Figur oder dem Zug ist sie
+  verfehlt. In der Wiederholung des Tages wird sie, nach dem Moment oder der Idee gelöst, mit *schwer* bewertet. Rennen
+  haben keinen Hinweis.
+- **Woodpecker**: Der Moment und die Idee lassen die Aufgabe im Zyklus richtig; die Figur und der Zug machen sie dort zu
+  einer verfehlten.
+- **Ihre Fehler und das Training eines Repertoires**: Der Moment, die Idee und die Figur machen die Antwort *schwer*;
+  der Zug macht sie zu *noch einmal*, und sie kommt bald wieder.
+- **Endspiele**: keine Stufe Figur, da der Zug der der Tablebases ist; der Moment und die Idee sind kostenlos, der Zug
+  bedeutet, dass das Endspiel nicht mehr ohne Hilfe geschafft ist.
+- **Eine Partie gegen eine Engine**: drei Hinweise pro Partie; eine Stellung, in der Sie die Leiter öffnen, zählt als
+  einer, wie viele Stufen Sie dort auch hinaufsteigen, in der Partie vermerkt.
+- **Züge erraten und die Kurse**: ein Punkt Abzug von den Punkten des Zugs für jede gezeigte Stufe, nie unter null.
+- **Berechnung**: nur der Moment und die Idee, nie die Figur oder der Zug; je ein Punkt Abzug von der Summe.
+
+Kein Hinweis wird gegeben, während eine Ihrer Partien live auf Lichess gespielt wird.
+
+### Kurse
+<!-- en: courses c23a50f8 -->
+
+Der Teil **Kurse** macht aus einer kommentierten Partie eine Lektion: Die Partie läuft mit den Kommentaren und Varianten
+ihres Kommentators weiter und hält an seinen Momenten an, um zu fragen: *Was würden Sie spielen?* Keine Engine urteilt:
+Jeder legale Zug wird angenommen, dann werden der Zug der Partie und das, was der Kommentator darüber sagt, gezeigt.
+
+**Was es gibt.** *Laufend* listet die begonnenen Partien auf, die neueste zuerst, jede mit ihren beantworteten Fragen
+und ihren Punkten (*4 Fragen von 9 · 6 Punkte von 18*) und wann sie zuletzt gespielt wurde: *Fortsetzen* (Enter, für die
+neueste) macht dort weiter, wo sie aufhörte, *Die verfehlten erneut fragen* stellt die verfehlten Fragen einer beendeten
+Partie erneut. *Mit RookStudio geliefert* hat drei gemeinfreie Bücher, ihre Züge geprüft, ihre Varianten in algebraische
+Notation übertragen, ihre Texte auf Englisch: *Morphy's Games of Chess*, kommentiert von Löwenthal (1860), Capablancas
+*Chess Fundamentals* (1921) und Laskers *Common Sense in Chess* (1896); ein Klick macht mit der ersten nicht erledigten
+Partie weiter. *Die Endspiellektionen* erklären die Stellungen der achtzehn Endspiele des Teils Endspiele eine nach der
+anderen, drei Partien pro Lektion, um dort gegen die Tablebases gespielt zu werden; jedes Endspiel dieses Teils hat
+seinen Link *Lektion ›*. *Ihre kommentierten Partien*: *Eine Datei oder eine Datenbank…* studiert eine PGN-Datei (alle
+ihre Partien, der Reihe nach), eine Partie einer Datenbank (der Rechtsklick auf sie in der Partieliste, *Als Kurs
+studieren*) oder die Partie der Seite Brett (Strg+K *Als Kurs studieren*). Die Karte des Teils Heute setzt den letzten
+laufenden Kurs fort.
+
+**Wo er anhält.** *Hält an*: *an den Momenten des Kommentators* (ein Zug der Partie mit einem Kommentar, einem Symbol !,
+?, !!, ??, !? oder ?!, einer Variante an seiner Stelle oder einer Frage ihres Autors, siehe [Eine eigene Frage in der
+Notation](#eine-eigene-frage-in-der-notation)), *bei jedem Zug von Weiß*, *bei jedem Zug von Schwarz* oder *nur bei den
+Fragen des Autors*, was eine Partie mit Fragen ihres Autors vorschlägt. Die Kommentare des Assistenten sind keine des
+Kommentators. *Uhr*: *keine* oder *2 Minuten pro Frage*; eine Frage des Autors mit eigener Uhr behält diese, und eine
+Frage, deren Zeit abläuft, zählt als verfehlt. Während eines Kurses geändert, gilt die Wahl für seine Partien; im Teil,
+für die nächsten Kurse.
+
+**Eine Frage** nimmt die Seite Brett ein, deren Spalte zu der des Kurses wird, wie bei den Aufgaben. Die Spalte liest
+die Züge seit der letzten Frage mit ihren Kommentaren (← und → gehen auf dem Brett durch sie, Ende kehrt zur Frage
+zurück, ein Klick auf einen Zug zeigt seine Stellung), dann fragt sie *Was würden Sie spielen?*, mit der Seite am Zug
+und den Punkten. Spielen Sie Ihren Zug auf dem Brett oder tippen Sie ihn ein. Der Zug der Partie ist alle Punkte der
+Frage wert (2, sofern ihr Autor nichts anderes gesagt hat); der erste Zug einer der Varianten des Kommentators an seiner
+Stelle die Hälfte davon (abgerundet), außer er ist mit ? oder ?? markiert; jeder andere Zug nichts. Ein Hinweis (Alt+H)
+gibt zuerst den Hinweis des Autors, wenn die Frage einen hat, dann die Idee, die Figur und den Zug (siehe [Hinweise,
+Stufe für Stufe](#hinweise-stufe-für-stufe)), jeweils einen Punkt Abzug. Die Engine, der Baum und Ihre Notizen sind
+während der Frage ausgeblendet.
+
+**Die Antwort**: Ihr Zug und der der Partie, die Punkte und was der Kommentator zum Zug der Partie sagt (an seiner
+Stelle der Lösungstext des Autors). Steht Ihr Zug in den Varianten des Kommentators, sagt die Spalte das und ob er als
+Fehler markiert ist; sonst *Der Kommentator sagt nichts zu Ihrem Zug*: Er bleibt in Orange auf dem Brett, während die
+Partie mit ihrem eigenen weitergeht, und *Der Zug der Partie auf dem Brett* zeigt diesen. Unter *Die Varianten des
+Kommentators hier:* spielt *Nachspielen* jede auf dem Brett, ← und → gehen durch sie. *Weiter* (Enter) macht weiter;
+*Erneut fragen* stellt die Frage noch einmal, zur Übung, die Punkte Ihrer ersten Antwort bleiben; Esc hält an, und was
+beantwortet wurde, bleibt erhalten.
+
+Am Ende der Partie: ihre Punkte, eine Tabelle ihrer Fragen mit Ihren Antworten, ihren Punkten und Hinweisen, und *Die 3
+verfehlten Fragen wiederholen* (so viele wie verfehlt); *Die nächste Partie* (Enter), wenn der Kurs weitere hat. Eine
+Frage ohne Punkt kommt in der Wiederholung des Tages wieder (siehe [Die Wiederholung des
+Tages](#die-wiederholung-des-tages)), bewertet nach ihren Punkten, wenn sie erneut gestellt wird: alle *gut*, einige
+*schwer*, keine *noch einmal*. Der Fortschritt jeder Partie wird im Ordner `courses` des Profils aufbewahrt, eine Datei
+pro Partie mit ihrem PGN, sodass sie auch ohne ihre Quelle fortgesetzt werden kann; nichts verlässt den Computer. Strg+K
+hat *Kurse*, *Als Kurs studieren*, *Den Kurs fortsetzen: …*, *Endspiellektion: Lucena* und die anderen Lektionen, *Kurs:
+…* für jedes Buch und *Kurs: eine PGN-Datei…*.
+
+### Eine eigene Frage in der Notation
+<!-- en: a-question-of-yours-in-the-notation e9fc7cb1 -->
+
+Auf dem Brett fürs Studium bietet der Rechtsklick auf einen Zug der Partie (nicht einer Variante) *Hier eine Frage
+stellen…* an, oder *Die Frage bearbeiten…*, sobald er eine hat; ebenso Strg+K. Der Zug wird zur Frage, wenn die Partie
+als Kurs studiert wird. Ein Kasten unter den Zügen gibt ihre *Punkte* (zuerst 2, höchstens 99); einen *Hinweis (kostet
+einen Punkt)*, vor den Stufen der Leiter gezeigt; einen *Lösungstext*, nach der Antwort anstelle des Kommentars zum Zug
+gezeigt (leer, ist der Kommentar die Lösung); eine *Uhr (Sekunden)* (leer, die Uhr des Kurses, falls er eine hat).
+*Behalten* (Enter) schreibt sie, *Abbrechen* (Esc) lässt den Zug, wie er war, *Die Frage entfernen* (Entf, solange kein
+Feld bearbeitet wird) nimmt sie weg; Strg+Z macht jedes davon rückgängig. Ein blaues „?“ vor dem Zug markiert ihn in der
+Notation.
+
+Die Frage wird in den Kommentar des Zugs geschrieben, als `[%rs question 2 "The king is weak" time=60]`: die
+Punkte, der Hinweis, dann der Lösungstext (`solution="…"`) und die Uhr, in beliebiger Reihenfolge. Ein anderes Programm
+behält sie im Kommentar oder lässt sie weg; das PGN bleibt lesbar. Eine Partie mit Ihren Fragen schlägt *nur bei den
+Fragen des Autors* vor, wenn sie als Kurs studiert wird (Strg+K *Als Kurs studieren · die Fragen des Autors*).
+
 ### Aufgaben
-<!-- en: puzzles fe4c2540 -->
+<!-- en: puzzles 51014db4 -->
 
 Lichess veröffentlicht seine Aufgaben jeden Monat als Datenbank (database.lichess.org, CC0): 6.193.530 Aufgaben im
 November 2026, jede mit ihrer Wertung, ihren Themen und, vor Zug 20, ihrer Eröffnung. RookStudio bewahrt sie auf Ihrer
@@ -4103,7 +4250,9 @@ Seite aus, den gerade gespielten Zug des Gegners in Hellgrün. Spielen Sie Ihren
 ein (seine Buchstaben, dann Enter); RookStudio spielt die Antworten des Gegners, den Rest der Lösung. Während der Frage
 sind die Engine, der Baum und Ihre Notizen ausgeblendet, ebenso die Themen der Aufgabe.
 
-- **Alt+H**: ein Hinweis, das Feld der zu ziehenden Figur in Blau; die Aufgabe zählt dann als verfehlt.
+- **Alt+H**: der nächste Hinweis (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)); nach dem Moment oder
+  der Idee zählt die gelöste Aufgabe als schwer und lässt Ihre Wertung, wie sie ist; nach der Figur (ihr Feld blau
+  eingekreist) oder dem Zug zählt sie als verfehlt.
 - **Leertaste**: „Ich weiß es nicht“; die Lösung wird gezeigt, und die Aufgabe zählt als verfehlt.
 - **Esc**: anhalten; was beantwortet wurde, bleibt erhalten.
 
@@ -4119,10 +4268,11 @@ Am Ende: die im ersten Versuch gelösten Aufgaben, die verfehlten, die Änderung
 ohne zu zählen, *Zurück zur Seite Training* verlässt die Serie.
 
 **Ihre Wertung** ist die eigene von RookStudio, mit Glicko-2 berechnet, wie Lichess seine Aufgabenwertungen berechnet:
-Eine im ersten Versuch ohne Hinweis gelöste Aufgabe ist gegen die Wertung der Aufgabe gewonnen. Sie beginnt bei Ihrer
-Lichess-Aufgabenwertung, wenn Ihr Konto verknüpft ist, sonst bei 1500, und bewegt sich schnell, solange sie neu ist;
-Ergebnisse von Offline-Aufgaben können nicht an Lichess zurückgehen. *Ihre Aufgaben*, die letzte Karte des Teils
-Aufgaben, zeigt, wie Sie über einen Zeitraum abschneiden (siehe [Ihre Aufgaben](#ihre-aufgaben)).
+Eine im ersten Versuch ohne Hinweis gelöste Aufgabe ist gegen die Wertung der Aufgabe gewonnen; nach dem Moment oder der
+Idee eines Hinweises gelöst, lässt sie die Wertung, wie sie ist. Sie beginnt bei Ihrer Lichess-Aufgabenwertung, wenn Ihr
+Konto verknüpft ist, sonst bei 1500, und bewegt sich schnell, solange sie neu ist; Ergebnisse von Offline-Aufgaben
+können nicht an Lichess zurückgehen. *Ihre Aufgaben*, die letzte Karte des Teils Aufgaben, zeigt, wie Sie über einen
+Zeitraum abschneiden (siehe [Ihre Aufgaben](#ihre-aufgaben)).
 
 Eine verfehlte Aufgabe wird zu einer Karte der Wiederholung des Tages: Sie kommt morgen wieder, dann in größeren
 Abständen, je öfter Sie sie lösen; erneut verfehlt, später in derselben Serie, dann am nächsten Tag. All das wird im
@@ -4130,7 +4280,7 @@ Ordner `puzzles` des Profils aufbewahrt (`rating.json`, `results.jsonl` mit eine
 Datenbank in `lichess-puzzles`.
 
 ### Lichess-Aufgaben online
-<!-- en: lichess-puzzles-online 51fd9d60 -->
+<!-- en: lichess-puzzles-online 106b53df -->
 
 *Online* gibt Aufgaben von Ihrem Lichess-Konto: Aufgaben, die Sie nie gesehen haben, auf Ihrer Lichess-Wertung, deren
 Ergebnisse an Lichess zurückgehen. Es braucht Ihr verknüpftes Konto (siehe [Ihr Konto
@@ -4140,10 +4290,11 @@ sie ersetzt, wird widerrufen.
 
 *Ein Paket holen · 50 Aufgaben* fragt Lichess nach fünfzig Aufgaben zum gewählten Thema und in der gewählten
 Schwierigkeit. Das Paket wird auf Ihrer Festplatte aufbewahrt: Es wird auch offline gelöst, in beliebig vielen Serien
-(*Fortsetzen · noch N*). *Gewertet* oder *Ungewertet, zum Ausprobieren* wird mit jeder Antwort gesendet. Am Ende des
-Pakets gehen seine Antworten in einer Anfrage an Lichess, die das nächste Paket bringt; dann bewegt sich Ihre
-Lichess-Wertung, und die Seite sagt, wann die letzten Antworten angenommen wurden. Lichess bittet Programme, seine
-Sammlung nicht über diese Anfragen herunterzuladen: Dafür gibt es die Datenbank.
+(*Fortsetzen · noch N*). *Gewertet* oder *Ungewertet, zum Ausprobieren* wird mit jeder Antwort gesendet; eine nach dem
+Moment oder der Idee eines Hinweises gelöste Aufgabe geht ungewertet. Am Ende des Pakets gehen seine Antworten in einer
+Anfrage an Lichess, die das nächste Paket bringt; dann bewegt sich Ihre Lichess-Wertung, und die Seite sagt, wann die
+letzten Antworten angenommen wurden. Lichess bittet Programme, seine Sammlung nicht über diese Anfragen herunterzuladen:
+Dafür gibt es die Datenbank.
 
 Kann Lichess die Antworten nicht annehmen, bleiben sie auf der Festplatte, und es wird gesagt, was zu tun ist: zu viele
 Anfragen (429), eine Minute später von selbst erneut gesendet, auch wenn RookStudio inzwischen geschlossen wurde; das
@@ -4216,8 +4367,73 @@ eins* (Enter), *Die 4 jetzt wiederholen*, *Zurück zur Seite Training*. Eine ver
 des Tages; die vom Ende der Zeit abgeschnittene nicht. Strg+K hat *Rennen: gegen die Uhr, 3 min* und die anderen. Die
 Rennen werden in der Datei `puzzles/races.jsonl` des Profils aufbewahrt.
 
+### Berechnung
+<!-- en: calculation ca423fcb -->
+
+Der Teil **Berechnung** fragt nach ganzen Varianten, wo die Aufgaben nach dem ersten Zug fragen: nach den Zügen, die Sie
+in Betracht ziehen würden, Ihren Kandidaten, dann nach jedem bis zu seinem Ende berechnet, die Züge beider Seiten
+getippt, ohne die Figuren zu bewegen, und wie Sie die Stellung dort beurteilen; die Analyse-Engine prüft am Ende alles.
+
+**Die Auswahl.** *Aus*: *Lichess-Aufgaben mit 3 Zügen oder mehr* (die Aufgaben der Datenbank auf Ihrer Festplatte, deren
+Lösung für Sie 3 Züge oder mehr hat, der Lichess-Themen *long* und *veryLong*, nahe Ihrer Aufgabenwertung, nie eine
+schon versuchte), *eine Sammlung* (siehe [Übungssammlungen](#übungssammlungen)) oder *Ihre Fehler* (siehe [Ihre Fehler
+als Übungen](#ihre-fehler-als-übungen)); ohne die Datenbank sagt der Teil, dass ihr Download im Teil Aufgaben ist.
+*Wie*: *nur die Kandidaten*, *die Kandidaten, dann die Varianten* (vorgeschlagen) oder *eine Blindvariante*, eine
+Variante von Anfang an ohne die Kandidaten. *Start* (Enter). *Ihre Übungen* zählt die versuchten, die gelösten und die
+Punkte und listet die letzten sechs auf. Strg+K hat *Berechnung*, *Eine Berechnungsübung* und *Eine Blindvariante*.
+
+**Eine Übung** nimmt die Seite Brett ein, ihre Schritte oben in der Spalte genannt. Das Brett zeigt die Stellung, der
+letzte Zug des Gegners darüber genannt; es nimmt keinen Zug an, und die Engine, der Baum und Ihre Notizen sind bis zum
+Urteil ausgeblendet.
+
+1. *Welche Züge würden Sie in Betracht ziehen?* Tippen Sie jeden Kandidaten (sein erster Buchstabe öffnet das Zugfeld,
+   in den Buchstaben Ihrer Notation oder in englischen), Enter nach jedem, höchstens fünf; ein Klick auf einen
+   Kandidaten entfernt ihn, die Rücktaste entfernt den letzten. *Meine Kandidaten stehen fest* (Strg+Enter).
+2. *Berechnen Sie jeden Kandidaten bis zu seinem Ende*: ein Feld für jeden, die ganze Variante, die Züge beider Seiten
+   nacheinander, ihre Nummern freiwillig, der Kandidat an ihrem Anfang erneut getippt oder nicht. Tab und Umschalt+Tab
+   gehen von einer Variante zur nächsten (auch Enter); ↑ und ↓ in einem Feld wählen das Urteil an ihrem Ende, *Matt*,
+   *Weiß gewinnt*, *ausgeglichen* oder *Weiß verliert* (die von Schwarz, wenn Sie Schwarz spielen), und eine Variante,
+   die auf `#` endet, sagt *Matt* von selbst. Ein Zug, der nicht gespielt werden kann, wird an seiner Stelle genannt
+   (*34.Ne2 kann hier nicht gespielt werden*, oder welche Figur, wenn zwei es können) und hält die Prüfung zurück; Esc
+   verlässt ein Feld, sein Text bleibt erhalten, und hält außerhalb eines Feldes die Übung an. Das Brett bewegt sich
+   nicht: Umschalt allein gehalten zeigt die Stellung am Ende der Variante im Fokus, solange es gehalten wird, ein
+   kurzes Tippen zeigt sie zwei Sekunden lang, ebenso *Das Ende der Variante zeigen · Umschalt*; das Umschalt eines
+   Großbuchstabens tut nichts. *Prüfen* (Strg+Enter); *Zurück zu den Kandidaten*.
+3. *Das Urteil*. Während die Engine prüft, sagt ein Balken, wie weit sie ist (*7 Stellungen von 10 · noch etwa 3 s*);
+   Esc kehrt zu den Varianten zurück. Dann: die Kandidaten, wie viele der guten Züge Sie gefunden haben und ob der beste
+   darunter ist, die anderen mit dem, was sie verlieren; jede Variante mit ihrem Titel in Farbe (*richtig bis zum Ende*,
+   *Ihre Variante bricht bei … ab*, *richtig, aber nicht Ihr Urteil*) und ihren Punkten; wo sie abbrach, der bessere Zug
+   der Engine und ihre Variante (*Weiß schlägt nicht: …*); ihr Ende und das Urteil der Engine gegenüber Ihrem (*Sie
+   dachten: Schwarz gewinnt.*). *Aufs Brett* zeigt die Stellung, in der eine Variante abgewogen wurde, *Die Variante der
+   Engine* spielt die der Engine; ← und → gehen durch sie, Pos1 kehrt zur Übung zurück. *Eine andere Übung* (Enter),
+   *Zurück zur Seite Training* (Esc).
+
+Mit *nur die Kandidaten* entfallen die Varianten; mit *eine Blindvariante* wird die eine Variante von Anfang an getippt,
+ihr erster Zug als Kandidat abgewogen.
+
+**Der Richter** ist die Analyse-Engine, auf einem Thread, in einem eigenen Prozess: zwei Sekunden und fünf Linien auf
+der Stellung der Übung, während Sie die Kandidaten tippen, dann etwa eine Sekunde pro Stellung. Sobald eine Weile nichts
+getippt wurde, durchsucht sie im Voraus die Stellungen, die Ihre Varianten brauchen werden, und sagt vor dem Urteil
+nichts. Ein guter Zug liegt innerhalb von 0,3 Bauern vom besten; wenn der beste mattsetzt, ein Zug, der ebenfalls
+mattsetzt. Eine Variante wird Zug für Zug verfolgt, Ihre Züge gut und die des Gegners die beste Verteidigung (innerhalb
+von 0,3 Bauern vom besten der Engine; wenn der beste einen Gewinn von 2 Bauern oder mehr hält, jede Antwort, die einen
+Gewinn hält; wenn mattgesetzt, eine Verteidigung, die ebenso lange hält), bis zu ihrem ersten Zug, der es nicht ist. Ihr
+Urteil wird am Ende der Variante abgewogen oder dort, wo sie abbrach: *Matt* braucht ein Matt; *gewinnt* ein Matt oder
++1,00 und mehr; *ausgeglichen* innerhalb von 2 Bauern und kein Matt; *verliert* ein Matt gegen Sie oder −1,00 und
+weniger. Die Bewertungen sind die der Seite, die Sie spielen.
+
+**Die Punkte**: 1 für einen unter den Kandidaten gefundenen guten Zug, 1 mehr für den besten (der erste Zug einer
+Blindvariante: höchstens 2); für jede Variante 1 pro richtigem Zug, höchstens 3, alle 3 für eine bis zu einem Matt oder
+Patt richtige Variante, und nur, wenn ihr Urteil stimmt. Ein Hinweis (Alt+H, während der Kandidaten oder einer
+Blindvariante) gibt nur den Moment und die Idee, nie die Figur oder den Zug, und zieht einen Punkt von der Summe ab.
+Eine Übung mit weniger als der Hälfte ihrer Punkte ist verfehlt: Sie kommt ab dem nächsten Tag in der Wiederholung des
+Tages wieder, wieder als Berechnung (siehe [Die Wiederholung des Tages](#die-wiederholung-des-tages)), bewertet mit
+*noch einmal*, wenn erneut verfehlt, *schwer* mit einem Hinweis oder unter drei Vierteln ihrer Punkte, sonst *gut*. Jede
+beantwortete Übung ist eine Zeile von `calculation/results.jsonl` im Profil, die Karten der verfehlten stehen in
+`calculation/cards.json`; nichts verlässt den Computer.
+
 ### Übungssammlungen
-<!-- en: collections-of-exercises a77c875d -->
+<!-- en: collections-of-exercises 810ebe55 -->
 
 Der Teil **Sammlungen** bewahrt Ihre eigenen Übungen auf. *Übungen importieren…* (Strg+O, eine auf die Seite Training
 gezogene Datei oder Strg+K *Übungen importieren…*) liest eine Datei im Hintergrund, mit *Abbrechen*:
@@ -4231,18 +4447,94 @@ gezogene Datei oder Strg+K *Übungen importieren…*) liest eine Datei im Hinter
 Bevor etwas aufbewahrt wird, sagt der Import, was er gelesen hat, und die Zeilen, die er ausgelassen hat, mit ihrer
 Nummer und dem Grund (ein illegales bm, ein fehlender König): Korrigieren Sie sie in der Datei und importieren Sie sie
 erneut, dann kommen nur die neuen Stellungen hinzu. *Verfehlte kommen in die Wiederholung* schickt die verfehlten
-Übungen in die Wiederholung des Tages; es ist anfangs nicht angehakt, passend für eine Testsuite. Die Liste gibt die
-Übungen, Ergebnisse und Karten jeder Sammlung; ihr Menü ⋯ löst sie, benennt sie um (F2), exportiert sie als EPD oder
-PGN, setzt ihre Ergebnisse zurück oder löscht sie (Entf): Eine Leiste sagt, was verschwindet, und Strg+Z holt es zurück.
+Übungen in die Wiederholung des Tages; es ist anfangs nicht angehakt, passend für eine Testsuite (anfangs angehakt für
+die einer Datenbank entnommenen Übungen, siehe [Übungen aus einer Datenbank](#übungen-aus-einer-datenbank)). Die Liste
+gibt die Übungen, Ergebnisse und Karten jeder Sammlung; ihr Menü ⋯ öffnet sie, löst sie, benennt sie um (F2), exportiert
+sie als EPD oder PGN, setzt ihre Ergebnisse zurück oder löscht sie (Entf): Eine Leiste sagt, was verschwindet, und
+Strg+Z holt es zurück.
+
+**Die Seite einer Sammlung** (Enter auf ihr, ein Doppelklick oder *Öffnen* in ihrem Menü ⋯) listet ihre Übungen in einer
+Tabelle mit sechs Spalten: *Partie* (ihre Nummer in ihrer Datenbank; ein Klick öffnet die Partie auf der Seite Brett
+beim Zug der Übung), *Der Zug*, der zu finden ist, *Er…* (*gewinnt klar* oder *rettet die Partie*), *Der beste · der
+nächste* (die zwei Bewertungen und der nächste Zug), *In der Partie* (*gefunden*, oder *verfehlt:* und der Zug, den der
+Spieler gewählt hat) und *Themen*, als Chips. Darüber: die Zahl (*931 Übungen, die Suche läuft weiter*, solange ihre
+Suche läuft), *Lösen · Enter*, *Nur die verfehlten* (die der Spieler in der Partie verfehlt hat: Die Tabelle und *Lösen*
+nehmen nur sie) und *Exportieren…*: EPD schreibt jeden zu findenden Zug als bm und die Schlüssel der Themen in c0 (in c1
+nach einem Kommentar); PGN schreibt jede Partie bis zur Stellung aus ihrer Datenbank, den dort gespielten Zug und die
+Lösung als seine Variante (die Stellung allein, wenn die Datenbank nicht mehr da ist). Esc oder *‹ Sammlungen* kehrt zur
+Liste zurück.
 
 Eine Sammlung wird im Teil Aufgaben gelöst: *Woher* *Eine Sammlung*, dann *Wie*: eine Serie von 20 in ihrer Reihenfolge,
 ab dort, wo sie aufhörte, oder ein Rennen, ihre Übungen gemischt. Eine niedergeschriebene Lösung entscheidet; ohne sie,
 und bei am, urteilt die Analyse-Engine: 2 Sekunden auf der Stellung, 2 nach Ihrem Zug, richtig innerhalb von 0,3 Bauern
-vom besten (0,5 bei am), wie bei Ihren Fehlern. Ein Rennen mit Uhr lässt die Übungen aus, die die Engine beurteilt.
-Sammlungen lassen Ihre Wertung in Ruhe. Aufbewahrt werden sie im Ordner `puzzles/collections` des Profils.
+vom besten (0,5 bei am), wie bei Ihren Fehlern. Ein Rennen mit Uhr lässt die Übungen aus, die die Engine beurteilt. Ein
+Hinweis kostet wie bei den Aufgaben (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): Nach dem Moment oder
+der Idee ist eine gelöste Übung in den Ergebnissen der Sammlung nicht mehr im ersten Versuch richtig; nach der Figur
+oder dem Zug ist sie verfehlt. Sammlungen lassen Ihre Wertung in Ruhe. Aufbewahrt werden sie im Ordner
+`puzzles/collections` des Profils.
+
+### Übungen aus einer Datenbank
+<!-- en: exercises-from-a-database a8514eca -->
+
+Jede Ihrer Datenbanken enthält Übungen: Stellungen ihrer Partien, in denen ein Zug gewinnt oder die Partie rettet, von
+der Engine im Hintergrund gefunden und in einer Sammlung zusammengetragen (siehe [Übungssammlungen](#übungssammlungen)).
+*Übungen entnehmen…*, in der Leiste der Partieliste neben *Bericht*, auf der eigenen Seite der Datenbank oder in Strg+K
+auf der Seite Datenbanken, öffnet einen Bereich unter der Liste, die Ihnen währenddessen bleibt. Er nimmt die in der
+Liste gewählten Partien, sonst die des Filters, sonst alle Partien der Datenbank (*Übungen entnehmen · die 1.240 Partien
+des Filters*). Eine ohne Kopie gelesene Datenbank hat keine: Importieren Sie ihre Partien zuerst in eine. Esc schließt
+den Bereich.
+
+- **Welche**: *Ein Zug gewinnt klar*: der beste Zug +2 oder mehr, der nächste höchstens +0,5, direkt nach einem Fehler
+  des Gegners, der 2 Bauern oder mehr hergab (der beste der Seite am Zug jetzt, gegenüber ihrer Sicht der Stellung vor
+  dem Zug des Gegners). *Ein Zug rettet die Partie*: der beste −0,5 oder mehr, der nächste höchstens −2, kein Fehler
+  nötig. Ein Zug, der ohne einen Fehler direkt davor gewinnt, ist keines von beiden, auch wenn jeder andere Zug
+  verliert: Er setzt fort, was vorher gewonnen wurde. Ausgelassen: ein Zurückschlagen auf dem Feld, das der Zug des
+  Gegners gerade genommen hat, und eine Flucht aus dem Schach mit drei legalen Zügen oder weniger.
+- **In den Partien**: ab Zug 10, *beide Seiten* oder *die Seite Ihrer Namen* (siehe [Ihre Namen](#ihre-namen)).
+- **Engine**: die Analyse-Engine mit den Optionen ihrer Bibliothek, in Prozessen mit je einem Thread, einem Hash von 64
+  MB, eingeschaltetem Analysemodus und einer neuen Partie für jede Partie. Jede Stellung wird mit 100.000 Knoten und
+  zwei Linien vorausgewählt; die, die die Vorauswahl behält, werden mit 1.000.000 Knoten bestätigt, wieder mit zwei
+  Linien. Ihre Threads werden aus dem Anteil des Computers gewählt: Die Turniere, die Seite Brett, ein Lichess-Bot, die
+  Analyseprojekte und die Suchen nach Neuerungen behalten zuerst ihre Kerne, die Suche nimmt, was sie übrig lassen, und
+  ein Prozess wartet, solange es keinen gibt.
+- **Was es braucht**: eine Schätzung nach RookStudios eigener Messung, 2,8 s pro Partie auf einem Thread und etwa 90
+  Übungen für 100 Partien (54 Gewinne und 36 Rettungen auf den ersten 100 Partien der Lichess-Datenbank vom Januar
+  2013); die Zeit gilt für die gewählten Threads. Mit der Seite Ihrer Namen allein zählen nur Ihre Partien, und es gibt
+  halb so viele Übungen.
+- **Das Ergebnis**: eine Sammlung, nach der Datenbank und den Partien benannt (*Übungen · Lichess, January 2013 · Elo
+  1800*: die Wörter des Filters, oder wie viele Partien gewählt wurden), gefüllt, während die Suche läuft. Ihre Übungen
+  werden gelöst wie die der anderen Sammlungen, der Zug der Engine ist der zu findende; ihre verfehlten kommen in die
+  Wiederholung des Tages (*Verfehlte kommen in die Wiederholung*, anfangs angehakt).
+
+*Starten, im Hintergrund* (Enter) beginnt die Suche. Ihre Karte nimmt dann den Platz des Bereichs ein: *Die Suche nach
+Übungen läuft* (oder *ist pausiert*, *wartet, während das Brett analysiert*, *wartet: Eine Partie wird live gespielt*,
+*wartet auf einen freien Kern*), ein Balken, die erledigten Partien, die gefundenen Übungen und die verbleibende Zeit
+(*1.240 Partien von 17.018 · 931 Übungen · noch etwa 1 h 55 min*, nach ihrem eigenen Tempo, sobald ein paar Partien
+erledigt sind), *Pause* (dann *Fortsetzen*), *Abbrechen (was gefunden ist, bleibt)*, *Die schon gefundenen lösen* und
+*Die Sammlung*. *Laufend* auf der Startseite hat ihre Zeile, ein Klick führt zurück zur Karte, mit *Abbrechen*; Strg+K
+hat *Die Suche nach Übungen: pausieren* (oder *fortsetzen*), *Die Suche nach Übungen: abbrechen* und *Die Suche nach
+Übungen: die schon gefundenen lösen*.
+
+Die Suche wartet, während die Seite Brett analysiert (die Analyse oder die einer Partie) und während eine Ihrer Partien
+auf Lichess die Hilfsmittel sperrt (siehe [Fairplay](#fairplay)); pausiert, gibt sie ihre Engines frei. Es läuft immer
+nur eine Suche: Der Bereich einer anderen Datenbank sagt, welche läuft, mit *Ihre Sammlung* und *Sie abbrechen (was
+gefunden ist, bleibt)*. Das Schließen von RookStudio hält sie an, und sie geht beim nächsten Start dort weiter, wo sie
+war, eine angefangene Partie erneut durchgegangen, nichts doppelt gefunden; ihr Zustand wird in `exercise-hunt.json` im
+Profil aufbewahrt. Eine Engine, die versagt, pausiert sie, mit dem Grund; das Löschen ihrer Sammlung hält sie an. Am
+Ende sagt eine Meldung, wie viele Übungen gefunden wurden und wo, und das Log bewahrt die Zahlen nach jedem Filter auf:
+die durchsuchten Partien und Stellungen, die, in denen ein Zug entscheidet, die ohne das Zurückschlagen und die
+erzwungenen Fluchten verbleibenden, die für die Bestätigung behaltenen, die Übungen (Gewinne und Rettungen) und die in
+der Partie verfehlten, und die Zeit der Engine.
+
+Jede Übung behält ihre Partie (ihre Datenbank, ihre Nummer, den Zug, die Spieler, Veranstaltung, Datum und Ergebnis),
+was ihr Zug bewirkt, die Bewertung des besten Zugs und die des nächsten mit diesem Zug, den in der Partie gespielten
+Zug, die Variante der Engine und höchstens vier Themen, aus den Fakten des Kommentars zum besten Zug und seiner
+Variante: die Aufgabenthemen von Lichess, wo eines passt (*Gabel*, *Fesselung*, *Hängende Figur*, *Matt in 2*…), und
+einige eigene von RookStudio (*Schachgebot*, *Dame gewonnen*, *Mattdrohung*…), ein Schach zuerst. Nichts verlässt den
+Computer.
 
 ### Woodpecker
-<!-- en: woodpecker f6b26853 -->
+<!-- en: woodpecker b20c5e45 -->
 
 *Wie* *Woodpecker* löst einen festen Satz in Zyklen, jeder mit der halben Zeit des vorigen als Ziel (die Methode von
 Axel Smith und Hans Tikkanen, *The Woodpecker Method*). *Ein neuer Satz…* stellt ihn einmal zusammen: Aufgaben der
@@ -4253,15 +4545,16 @@ Arbeit.
 Der erste Zyklus hat kein Ziel: Er misst. Jeder Zyklus mischt die Reihenfolge; seine Uhr zählt die Zeit für die
 Aufgaben, nicht die Pausen: Esc pausiert ihn, und die Zeile der Startseite oder der Teil Aufgaben setzt ihn dort fort,
 wo er aufhörte. Eine verfehlte Aufgabe zeigt ihre Lösung und kommt im nächsten Zyklus wieder; sie kommt nicht in die
-Wiederholung des Tages. Am Ende eines Zyklus: die Zeiten und richtigen Antworten der Zyklen und das nächste Ziel (die
-Hälfte des letzten, nie unter 10 Sekunden pro Aufgabe) nach zwei Tagen Pause, vorgeschlagen und nie vorgeschrieben; die
-Startseite sagt, wann der nächste Zyklus bereit ist. Ein Zyklus, der sein Ziel mit 95 % richtig hält, schließt den Satz
-ab. Die Sätze warten mit ihren Zyklen im Teil Sammlungen: *Fortsetzen*, *Neu starten* (ein neuer Zyklus 1), *Löschen…*
-(Strg+Z holt ihn zurück). Ihre Wertung bleibt, wie sie ist. Die Sätze werden im Ordner `puzzles/woodpecker` des Profils
-aufbewahrt.
+Wiederholung des Tages. Alt+H gibt die Hinweise (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): Ihr
+Moment und ihre Idee lassen eine Aufgabe im Zyklus richtig, ihre Figur und ihr Zug machen sie zu einer verfehlten. Am
+Ende eines Zyklus: die Zeiten und richtigen Antworten der Zyklen und das nächste Ziel (die Hälfte des letzten, nie unter
+10 Sekunden pro Aufgabe) nach zwei Tagen Pause, vorgeschlagen und nie vorgeschrieben; die Startseite sagt, wann der
+nächste Zyklus bereit ist. Ein Zyklus, der sein Ziel mit 95 % richtig hält, schließt den Satz ab. Die Sätze warten mit
+ihren Zyklen im Teil Sammlungen: *Fortsetzen*, *Neu starten* (ein neuer Zyklus 1), *Löschen…* (Strg+Z holt ihn zurück).
+Ihre Wertung bleibt, wie sie ist. Die Sätze werden im Ordner `puzzles/woodpecker` des Profils aufbewahrt.
 
 ### Ihre Fehler als Übungen
-<!-- en: your-mistakes-as-exercises b0e75f68 -->
+<!-- en: your-mistakes-as-exercises 9d3a8305 -->
 
 Die Fehler Ihrer eigenen Partien kommen als Übungen zurück: die Stellung vor Ihrem Zug, um Besseres zu finden. Ihre
 Partien sind die, in denen Sie unter einem Ihrer Namen spielen (siehe [Ihre Namen](#ihre-namen)), in Ihren Datenbanken.
@@ -4292,16 +4585,18 @@ durchsucht (ein Thread, ihre Knotenzahl, ab einer leeren Tabelle), und er ist ri
 gegenüber dem besten der Auswertung verliert oder einen Gewinn hält, den die Auswertung nicht markieren würde. Die
 Engine, der Baum und Ihre Notizen sind während der Frage ausgeblendet.
 
-- **Alt+H**: ein Hinweis, das Feld der zu ziehenden Figur in Blau.
+- **Alt+H**: der nächste Hinweis (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): der Moment (was Ihr Zug
+  in der Partie gekostet hat), die Idee, die Figur blau eingekreist, der Zug.
 - **Leertaste**: „Ich weiß es nicht“; der Zug der Auswertung wird gezeigt.
 - **Esc**: anhalten; was beantwortet wurde, bleibt erhalten.
 
 Jede Antwort wird von selbst bewertet, wie eine Stellung eines Repertoires: im ersten Versuch richtig, *gut*; richtig
-nach einem Hinweis oder nach mehr als 20 Sekunden, *schwer*; falsch, *noch einmal*. Richtig: die Variante der Auswertung
-und die Ihrer Partie, was die Auswertung über Ihren Zug sagte und wann die Übung wiederkommt; *Die Partie bei diesem Zug
-öffnen* öffnet sie auf der Seite Brett. Falsch: Ihr Zug in Orange, der Zug der Auswertung als grüner Pfeil und was die
-Engine nach Ihrem fand; *Noch einmal* (Enter) spielt sie erneut, ohne erneut zu zählen; eine verfehlte Übung kommt ein
-paar Übungen später wieder, dann am nächsten Tag.
+nach dem Moment, der Idee oder der Figur eines Hinweises oder nach mehr als 20 Sekunden, *schwer*; richtig, nachdem der
+Zug gezeigt wurde, oder falsch, *noch einmal*. Richtig: die Variante der Auswertung und die Ihrer Partie, was die
+Auswertung über Ihren Zug sagte und wann die Übung wiederkommt; *Die Partie bei diesem Zug öffnen* öffnet sie auf der
+Seite Brett. Falsch: Ihr Zug in Orange, der Zug der Auswertung als grüner Pfeil und was die Engine nach Ihrem fand;
+*Noch einmal* (Enter) spielt sie erneut, ohne erneut zu zählen; eine verfehlte Übung kommt ein paar Übungen später
+wieder, dann am nächsten Tag.
 
 Die fälligen Übungen zählen zur Wiederholung des Tages (siehe [Die Wiederholung des
 Tages](#die-wiederholung-des-tages)), *Nur meine Fehler* wiederholt sie allein; Strg+K hat *Meine Fehler wiederholen*
@@ -4322,31 +4617,82 @@ zählt von selbst. Klicken Sie auf einen Namen, um ihn zu entfernen: Die Übunge
 bleiben erhalten und kommen mit ihnen zurück, wenn Sie den Namen wieder hinzufügen.
 
 ### Züge erraten
-<!-- en: guessing-the-moves e004de63 -->
+<!-- en: guessing-the-moves 2f61c9e2 -->
 
 **Züge erraten** spielt eine Partie Ihrer Datenbanken von einer Seite aus nach: Bei jedem ihrer Züge erraten Sie den
 gespielten. Die Engine bewertet jeden Tipp gegen den Zug der Partie: *wie in der Partie* 3 Punkte; laut Engine *gleich
 gut* (höchstens 0,2 Bauern schlechter, oder besser) 2; *spielbar* (höchstens 0,5 Bauern schlechter) 1; sonst keinen. Es
-ist die Analyse-Engine, mit einem Thread, eine Sekunde pro Zug; der Zug der Partie wird durchsucht, während Sie
-nachdenken.
+ist die Analyse-Engine, mit einem Thread, eine Sekunde pro Suche: die Stellung der Frage (ihre zwei besten Züge) und der
+Zug der Partie, während Sie nachdenken, dann Ihr Tipp.
 
 *Eine zufällige Partie* zieht eine aus der gewählten Datenbank, über einen Filter: den Schnellfilter der Partieliste
 (Spieler, Veranstaltung, ein ECO-Code, ein Jahr) und die Elo der Spieler. Wählen Sie Ihre Seite, dann *Start · eine
-zufällige Partie* (Enter). Mit *Die Theoriezüge laufen von selbst durch* (für das nächste Mal gespeichert) beginnt das
-Raten dort, wo die Partie die Züge verlässt, die viele Partien Ihrer Datenbanken gespielt haben (ihr Eröffnungsbaum).
-*Die Partie der Seite Brett* lässt die gezeigte Partie ab ihrer Stellung erraten, für die Seite am Zug: Strg+K *Züge
-erraten* auf der Seite Brett.
+zufällige Partie* (Enter). Die Züge, die viele Partien Ihrer Datenbanken gespielt haben (ihr Eröffnungsbaum), sind
+Theorie: Mit *Die Theoriezüge laufen von selbst durch* (für das nächste Mal gespeichert) beginnt das Raten dort, wo die
+Partie sie verlässt; nicht angehakt, werden sie trotzdem abgefragt, aber nicht gezählt (*Theorie (in Ihren Datenbanken):
+nicht gezählt*). *Die Partie der Seite Brett* lässt die gezeigte Partie ab ihrer Stellung erraten, für die Seite am Zug:
+Strg+K *Züge erraten* auf der Seite Brett.
 
 Die Partie nimmt die Seite Brett ein, deren Spalte zu der des Ratens wird; die Partie wird nicht verändert, und ihre
 späteren Züge werden nicht gezeigt. Nach jedem Tipp: Ihr Zug als blauer Pfeil, der der Partie als grüner, die Punkte und
 beide Bewertungen; die Partie geht nach einem Moment von selbst weiter (sofort mit Enter), die Antwort des Gegners wird
-gespielt, und der nächste Zug gehört Ihnen. Darunter: jeder Tipp mit seinen Punkten und der bisherige Stand. Am Ende:
-Ihre Punkte, wie viele Tipps der Zug der Partie waren, die im Schnitt pro Zug verlorenen Bauern und die Züge, die Sie am
-meisten gekostet haben (ein Klick zeigt ihre Stellung); die ganze Partie steht auf dem Brett, ← und → gehen durch sie.
-Jede geratene Partie wird im Ordner `guess` des Profils aufbewahrt; die Seite Training zeigt die Punkte der letzten.
+gespielt, und der nächste Zug gehört Ihnen. Darunter: jeder Tipp mit seinen Punkten; oben der bisherige Stand und sein
+Prozentsatz.
+
+**Ein Tipp mit 0 oder 1 Punkt**, der nicht der Zug der Partie ist, zeigt, warum: den gespielten Tipp, seine Felder in
+Orange, die Antwort der Engine in Rot, und *Warum:* diese Antwort und die Variante danach, höchstens vier Züge, mit der
+Bewertung, und was der Tipp verliert, wenn es ein Matt oder Material ist (*Warum: 20…Qxf6 21.Kh1 Kf8 22.Rxd7 (−5.99)*).
+*Ein zweiter Versuch* (Enter) spielt einen anderen Zug an seiner Stelle, seine Punkte minus eins, höchstens 2; derselbe
+Zug erneut wird abgelehnt. *Den Zug zeigen* (Leertaste) zeigt den Zug der Partie, der erste Tipp behält seine Punkte.
+Ein Zug, der am Ende nichts wert ist, gezeigt oder nach einem gescheiterten zweiten Versuch, kommt in der Wiederholung
+des Tages wieder, wie ein im geführten Rundgang verfehlter Zug (siehe [Die Wiederholung des
+Tages](#die-wiederholung-des-tages)): die Stellung vor dem Zug der Partie, der Zug der Partie oder ein gleich guter ist
+zu finden; eine Stellung, die schon ihre Karte hat, behält sie.
+
+**Ein Hinweis** (Alt+H) steigt die Leiter hinauf (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)), aus der
+Suche der Frage: ein Punkt Abzug vom Zug für jede gezeigte Stufe. Ist der Zug der Partie nicht der beste der Engine,
+führt die Leiter zum Zug der Partie, ohne den Moment. **Eine Pause** (P oder *Pause · analysieren · P*) öffnet den Tab
+Analyse und die Engine auf der Stellung der Frage, die nächsten Züge der Partie weiter verborgen; die währenddessen
+gespielten Züge gehören zur Analyse, nicht zur Partie, und ← und → gehen durch sie. Noch einmal P oder Esc kehrt zur
+Frage zurück (*Zurück zum Raten · P*); die Zeit der Pause wird nicht gezählt, und eine Live-Partie von Ihnen auf Lichess
+beendet sie.
+
+Am Ende: der Prozentsatz der Punkte und sein Wort, *Meister* ab 90 %, *Experte* ab 80, *Starker Vereinsspieler* ab 70,
+*Vereinsspieler* ab 55, sonst *Anfänger* (keine Elo-Schätzung: Die Punkte sind nicht darauf geeicht); Ihre Punkte, wie
+viele Tipps der Zug der Partie waren, die im Schnitt pro Zug verlorenen Bauern, die Zeit ohne die Pausen; die gefundenen
+taktischen Züge unter den angetroffenen, die verlierenden Fehler, die zweiten Versuche und wie viele gelangen (ein Zug
+so gut wie der der Partie, oder der der Partie), die Hinweise und die nicht gezählten Theoriezüge; dann die Züge, die
+Sie am meisten gekostet haben, darunter auch ein durch einen zweiten verbesserter erster Versuch (ein Klick zeigt ihre
+Stellung). Ein taktischer Zug ist ein Zug der Partie, der der beste der Engine ist, der nächstbeste 1,5 Bauern
+schlechter oder mehr, und weder ein Zurückschlagen auf dem gerade genommenen Feld noch eine Flucht aus dem Schach mit
+drei Zügen oder weniger: gefunden, wenn Ihr Tipp 2 oder 3 Punkte brachte. Ein verlierender Fehler ist ein Tipp, der
+gegenüber dem Zug der Partie 2 Bauern oder mehr verliert oder einen Gewinn in ein Remis oder ein Remis in eine
+Niederlage verwandelt. Die ganze Partie steht auf dem Brett, ← und → gehen durch sie; Enter oder Esc kehrt zur Seite
+Training zurück. Jede geratene Partie wird mit diesen Zahlen im Ordner `guess` des Profils aufbewahrt; die Seite
+Training zeigt den Prozentsatz und das Wort der letzten.
+
+### Den nächsten Zug einer Live-Partie erraten
+<!-- en: guessing-a-live-games-next-move 484b6e8a -->
+
+Während die Seite Brett eine Live-Partie verfolgt (*Auf dem Brett verfolgen*, aus dem Mosaik einer Übertragung, Lichess
+TV oder den Partien eines verfolgten Spielers), schaltet *Den nächsten Zug erraten · Umschalt+Alt+G* in ihrer Spalte,
+Umschalt+Alt+G oder Strg+K *Den nächsten Zug erraten* das Raten ein. Ein auf dem Brett in der letzten Stellung der
+Partie gespielter Zug ist dann Ihr Tipp für den nächsten: in Blau gezeigt, nie in die Partie eingetragen und änderbar,
+bis der Zug kommt; ein Zug in einer anderen Stellung wird abgelehnt (*zuerst Zurück zu Live*). Kommt der Zug, bewertet
+die Analyse-Engine den Tipp im Hintergrund mit der Skala von *Züge erraten* (wie gespielt 3, gleich gut 2, spielbar 1),
+etwa eine Sekunde pro Stellung, auf einem Thread (*Gespielt: 12.Ng3 · Sie: 12.Bc2 · laut Engine gleich gut (12.Bc2
++0.11, 12.Ng3 +0.12) · 2 Punkte*); ein Tipp, der der gespielte Zug war, hat seine 3 Punkte ohne die Engine. Züge, die
+schneller kommen, als die Engine sie abwägt, warten, höchstens vier, darüber hinaus wird der älteste ausgelassen, und
+der Streifen sagt es.
+
+Der Streifen zählt die Tipps dieser Partie, die wie gespielt und ihre Punkte, und die Tipps der Runde, mit der
+Übertragung in `guess/live.json` im Profil aufbewahrt. Ein Klick auf *an*, erneut Umschalt+Alt+G oder Strg+K *Das
+Erraten des nächsten Zugs beenden* schaltet es aus; ebenso das Ende des Verfolgens oder eine Partie von Ihnen, die auf
+Lichess live geht. Es braucht eine Analyse-Engine; mehr wird von Lichess nicht verlangt. Umschalt+Alt+G ist eine Taste
+von *Einstellungen* > *Tasten*.
 
 ### Endspiele gegen die Tablebases
-<!-- en: endgames-against-the-tables 6ded57cf -->
+<!-- en: endgames-against-the-tables 424463f5 -->
 
 Der Teil **Endspiele** ist ein Katalog von Endspielen zum Gewinnen oder Halten, gespielt gegen die Tablebases: achtzehn
 in vier Gruppen. *Elementare Mattführungen*: die Dame, der Turm, die zwei Läufer, Läufer und Springer. *Bauern*: die
@@ -4356,8 +4702,9 @@ gegen Läufer, Läufer gegen Springer. Jedes sagt, was es verlangt (*Matt*, *Gew
 stehen: *zu tun*, *geschafft*, bei einem Matt *geschafft in 9 (die Tablebases: 7)*, *erneut zu tun* nach einem Fehler.
 Eines, das die verfügbaren Tablebases nicht beantworten können, ist ausgegraut, seine Steine genannt (siehe [Tablebases
 für die Endspiele](#tablebases-für-die-endspiele)); steht die Maus darüber, erscheint die Idee, die es gewinnt oder
-hält. Ein Klick spielt es; danach wählen ↑ und ↓ ein anderes, und Enter spielt es. Strg+K hat *Endspiel: Lucena* und die
-anderen.
+hält. Ein Klick spielt es; danach wählen ↑ und ↓ ein anderes, und Enter spielt es. *Lektion ›*, am Ende jeder Zeile,
+öffnet seine Lektion im Teil Kurse, seine Stellungen einzeln erklärt (siehe [Kurse](#kurse)); die Karte des Teils in
+Heute zählt sie (*18 Lektionen im Teil Kurse*). Strg+K hat *Endspiel: Lucena* und die anderen.
 
 **Ein Endspiel** nimmt die Seite Brett ein, deren Spalte zu der des Endspiels wird, wie bei den Aufgaben; die Partie auf
 dem Brett wartet unter den letzten Partien. Sie spielen von Ihrer Seite aus; die Tablebases beantworten jeden Zug mit
@@ -4367,7 +4714,9 @@ jetzt (*Die Tablebases: Weiß gewinnt*) und wie weit, die Züge bis zum Matt, we
 Züge vor einem Schlagen oder Bauernzug.
 
 - **Strg+Z**: Ihren letzten Zug und die Antwort der Tablebases zurücknehmen.
-- **Alt+H**: der richtige Zug, als grüner Pfeil; das Endspiel zählt dann als mit Hilfe geschafft.
+- **Alt+H**: der nächste Hinweis (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): der Moment (das Urteil
+  der Tablebases und wie viele Züge es halten: *Gewinn: 3 Züge halten ihn.*), die Idee des Endspiels, dann der richtige
+  Zug als grüner Pfeil. Der Moment und die Idee sind kostenlos; nach dem Zug zählt das Endspiel als mit Hilfe geschafft.
 - **Neu beginnen**: zurück zum Anfang. **Esc**: anhalten.
 
 Jeder Zug wird sofort beurteilt. Einer, der einen Gewinn in ein Remis oder ein Remis in eine Niederlage verwandelt, ist
@@ -4454,6 +4803,65 @@ geschrieben, ohne dass sich die Figuren bewegen, dann eine Frage: Welche Figur s
 haben? Klicken Sie die Antwort an oder tippen Sie die Figur so, wie FEN sie schreibt (*N* ein weißer Springer, *n* ein
 schwarzer, *-* ein leeres Feld); das Brett zeigt dann die Stellung nach den Zügen. Zehn Varianten pro Serie.
 
+### Erfolge
+<!-- en: achievements ddf969e5 -->
+
+Der Teil **Erfolge**, der letzte der Seite Training, macht aus Ihrem Training Meilensteine über alle seine Arten hinweg:
+elf Erfolge mit je drei Stufen, *Bronze*, *Silber* und *Gold*, jede eine anzustrebende Zahl (andere Programme nennen sie
+Abzeichen). Sein Titel zählt die erreichten Stufen (*12 Erfolge von 33*, dann die jeder Medaille). Eine Zeile für jeden
+gibt, was er zählt, seine drei Schwellen als Medaillen, gefüllt, sobald erreicht (unter der Maus, wann sie erreicht
+wurde oder was noch fehlt), und wo Sie stehen: einen Balken bis zur nächsten Stufe und ein paar Worte (*beste Serie 19 ·
+noch 6 für Silber*, *12 von 18*, *noch nicht*), das Verbleibende genannt, sobald Sie drei Viertel des Wegs geschafft
+haben.
+
+- **Aufgabenserie im ersten Versuch** (10, 25, 50): Ihre längste Folge von Aufgaben einer Serie, offline, jede im ersten
+  Versuch ohne Hinweis richtig. Lichess-Aufgaben online und die Wiederholung des Tages werden übergangen, und jede
+  andere Antwort beendet die Folge; Rennen, Sammlungen und Woodpecker haben eigene Zahlen.
+- **Aufgabenwertung** (1600, 1900, 2200): die Wertung von RookStudio für Ihre Offline-Aufgaben, wie sie jetzt ist (siehe
+  [Aufgaben](#aufgaben)), nicht Ihre Lichess-Wertung.
+- **Woodpecker** (1, 3, 7): die abgeschlossenen Zyklen, jeder Satz gezählt (siehe [Woodpecker](#woodpecker)).
+- **Beherrschte Endspiele** (6, 12, 18): die Endspiele des Teils Endspiele, einmal gegen die Tablebases ohne Fehler und
+  ohne Hilfe gewonnen oder gehalten (Hilfe: ein zurückgenommener Zug, der Zug eines Hinweises, *Den Gewinn zeigen*), von
+  ihren achtzehn.
+- **Meine Fehler verstanden** (25, 100, 250): die Übungen aus Ihren Fehlern, die Sie können.
+- **Repertoire gelernt** (50, 200, 500): die Stellungen Ihrer Repertoires, die Sie können, jedes Repertoire gezählt.
+- **Ausgewertete Partien** (10, 50, 200): Ihre eigenen Partien, unter Ihren Namen (siehe [Ihre Namen](#ihre-namen)), die
+  eine Auswertung haben, auf der Seite Brett oder im Hintergrund erstellt, so wie *Meine Fehler* sie findet.
+- **Guter Rater** (1, 5, 20): Partien von *Züge erraten* mit 70 % ihrer Punkte oder mehr: *Starker Vereinsspieler*,
+  *Experte* oder *Meister*.
+- **Abgeschlossene Kurse** (1, 5, 20): Partien eines Kurses mit jeder Frage beantwortet, auch die der Endspiellektionen.
+- **Berechnung** (10, 50, 200): gelöste Berechnungsübungen, mit der Hälfte ihrer Punkte oder mehr; eine erneut gelöste
+  Übung zählt einmal.
+- **Regelmäßigkeit** (7, 30, 100): Ihre längste Folge von Trainingstagen hintereinander. Ein Trainingstag ist der der
+  Wiederholung des Tages, von 4 Uhr bis 4 Uhr morgens, mit mindestens einer Antwort jeder Art: Aufgaben und Rennen,
+  Sammlungen, Woodpecker, Endspiele, Ihre Fehler, Ihre Repertoires, geratene Partien, Kurse, Berechnung, mit einem Ziel
+  gespielte Stellungen, Brettvisualisierung. Ihre aktuelle Folge, daneben genannt, läuft weiter, solange heute noch kein
+  Training war.
+
+Eine Übung oder Stellung, die Sie können, ist eine, die Sie richtig beantwortet haben, seit sie neu war oder seit Sie
+sie zuletzt verfehlt haben: über ihre ersten Lernschritte in der verteilten Wiederholung hinaus. Erneut verfehlt, gilt
+sie nicht mehr als gekonnt, bis Sie sie richtig beantworten. Eine erreichte Stufe ist endgültig erreicht: Sie wird nie
+zurückgenommen, auch wenn ihre Zahl wieder sinkt (eine fallende Wertung). Bei der ersten Zählung werden die bereits
+erreichten Stufen sofort vergeben, ohne ein Wort.
+
+**Im Teil Heute** gibt ein Streifen unter den Karten die zuletzt erreichte Stufe und wann (*Beherrschte Endspiele ·
+Silber (12 ohne Fehler) · gestern*), *am nächsten*, die Stufe, der Sie am nächsten sind, nach dem Anteil des Wegs von
+Ihrer Stufe zur nächsten (*am nächsten: Ausgewertete Partien, Silber · 48/50*), und *12 von 33 · alle Erfolge*; ein
+Klick führt zum Teil. **Auf der Startseite** meldet sich eine heute erreichte Stufe einmal in *Laufend* (*Neuer Erfolg:
+Beherrschte Endspiele, Silber (12 ohne Fehler)*, mit *· und 2 weitere*, wenn mehrere am selben Tag kamen): Ein Klick
+öffnet den Teil, und die Zeile verschwindet, sonst verschwindet sie am nächsten Trainingstag. Kein Ton, kein Fenster;
+sie wartet, während eine Ihrer Partien live auf Lichess gespielt wird.
+
+*Die Erfolge ausblenden* nimmt sie von der Startseite und aus dem Teil Heute: Sie werden weiter gezählt, und der Teil
+bleibt, mit *Die Erfolge zeigen*, um sie zurückzuholen. Strg+K hat *Erfolge* und *Die Erfolge ausblenden* oder *Die
+Erfolge zeigen*.
+
+Alles wird auf Ihrem Computer gezählt, im Hintergrund, aus den Aufzeichnungen, die Ihr Training bereits führt, jedes
+Mal, wenn die Seite Training oder die Startseite sichtbar wird; nichts verlässt den Computer, und kein Konto ist nötig.
+Die Datei `achievements.json` des Profils bewahrt die erreichten Stufen und wann, ob sie ausgeblendet sind, was die
+Startseite gesagt hat, und die gesehenen Trainingstage: Ein einmal gezählter Tag bleibt, da manche Aufzeichnungen nur
+ihren letzten Tag behalten.
+
 ## Die Seite Spielen
 <!-- en: the-play-page 7168b30b -->
 
@@ -4469,7 +4877,7 @@ Brett. Gegen eine Engine verlässt nichts den Computer: Die Engine läuft auf ih
 Lichess gespielt wird, sagt die Seite das und startet keine Partie gegen eine Engine (siehe [Fairplay](#fairplay)).
 
 ### Gegen eine Engine
-<!-- en: against-an-engine 1cf4f880 -->
+<!-- en: against-an-engine 62bdf04e -->
 
 Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *Spielen* (Enter).
 
@@ -4496,16 +4904,23 @@ Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *S
   auf dieser Seite fällt mit ihm weg) oder ihre Dame; ein Stein, den sie dort, wo sie beginnt, nicht hat, ist
   ausgegraut, und Chess960 hat keine. *Zugrücknahme* (erlaubt, außer nicht angehakt) und *Hinweise* (3 pro Partie) sind
   ebenfalls Vorgaben, gezählt.
+- **Die Warnung**: *Vor einem verlierenden Zug warnen*, anfangs aus, hält einen Zug zurück, der gegenüber dem besten 2
+  Bauern oder mehr verliert oder das zu erwartende Ergebnis ändert, bevor die Engine ihn sieht (siehe [Die Partie gegen
+  die Engine](#die-partie-gegen-die-engine)). Sie ist ausgegraut, während eine Ihrer Partien auf Lichess gespielt wird,
+  und eine Partie auf Lichess, gewertet oder ungewertet, hat sie nie (Fairplay). Strg+K *Vor einem verlierenden Zug
+  warnen* oder *Nicht mehr vor einem verlierenden Zug warnen*.
+- **Das Ziel**: *Keines: eine Partie*, oder eine Stellung, die mit einem Ziel ausgespielt wird, jeder Ihrer Züge
+  eingestuft (siehe [Eine Stellung spielen](#eine-stellung-spielen)).
 
 Die Partie zählt zum Kernbudget (die Threads der Engine, wie bei einer vom Brett aus gespielten Partie); die Seite sagt,
 wenn die Maschine voll ist.
 
 ### Die Partie gegen die Engine
-<!-- en: the-game-against-an-engine bfdb25dc -->
+<!-- en: the-game-against-an-engine 30bd67c2 -->
 
 *Spielen* bringt die Partie auf die Seite Brett, in einer Ansicht fürs Studium: das Brett zu Ihrer Seite gedreht, die
 Uhren laufen in den Streifen der Spieler (der der Engine mit ihrer Stärke), und über der Spalte die Karte der Partie:
-wer am Zug ist, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*, *Hinweis · Alt+H*, *Stopp*.
+wer am Zug ist, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*, *Hinweis · Alt+H (noch 3)*, *Stopp*.
 
 - Spielen Sie Ihre Züge auf dem Brett oder tippen Sie sie ein: Der erste Buchstabe eines Zugs öffnet das Feld, Enter
   spielt ihn.
@@ -4515,8 +4930,21 @@ wer am Zug ist, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*, *Hin
   gibt sie während der Partie zurück, die dann als *mit Hilfsmitteln* markiert wird.
 - *Zurücknehmen* (Strg+Z) nimmt Ihren letzten Zug und die Antwort der Engine zurück, oder Ihren Zug, während die Engine
   nachdenkt, die Uhren wie zuvor: gezählt und in der Partie vermerkt.
-- *Hinweis* (Alt+H): wenn Sie am Zug sind, der Zug der Analyse-Engine nach einer Sekunde Suche, als grüner Pfeil; drei
-  pro Partie, gezählt und in der Partie vermerkt.
+- *Hinweis* (Alt+H): wenn Sie am Zug sind, die Hinweisleiter aus einer Sekunde Suche der Analyse-Engine (siehe
+  [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): der Moment, die Idee, die Figur blau eingekreist, dann der
+  Zug als grüner Pfeil, für jede Stufe erneut Alt+H. Drei Stellungen pro Partie: Die in einer Stellung erstiegenen
+  Stufen zählen als ein Hinweis, in der Partie vermerkt.
+- **Die Warnung vor einem verlierenden Zug**, wenn auf der Seite Spielen gewählt: Während Sie nachdenken, wägt die
+  Analyse-Engine jeden legalen Zug ab, auf einem Thread, und hält an, während die Engine spielt. Ein Zug, den Sie
+  spielen, geht an die Engine, außer er verliert gegenüber dem besten 2 Bauern oder mehr oder verwandelt einen Gewinn in
+  ein Remis oder eine Niederlage oder ein Remis in eine Niederlage (ein Gewinn über 90 % der Chancen, ein Remis zwischen
+  30 und 70 %, eine Niederlage unter 10 %, damit eine kleine Änderung keine Grenze überschreitet); ein Zug, der einen
+  Gewinn hält, wird nie zurückgehalten. Ein zurückgehaltener Zug bleibt als orangefarbener Pfeil stehen, und ein Band
+  über dem Brett sagt, was er verliert, und die Antwort der Engine (*12.Bg5 verliert eine Figur: 12…hxg5.*): *Noch
+  einmal überlegen · Esc* nimmt ihn zurück, die Warnung gezählt; *Trotzdem spielen · Enter* spielt ihn, und die Partie
+  sagt danach *Trotz der Warnung gespielt.* Ein Zug, der gespielt wird, bevor die Suche tief genug ist, wartet höchstens
+  1,5 Sekunden auf sie (*Ihr Zug wird abgewogen, bevor die Engine ihn sieht…*), Ihre Uhr läuft. Die Karte zählt die
+  bisherigen Warnungen.
 - *Remis anbieten*: Die Engine antwortet mit ihrem nächsten Zug. Sie nimmt das Remis an, wenn sie mattgesetzt wird oder
   klar schlechter steht oder wenn sie nicht besser steht, sobald 20 Züge gespielt sind; ein Zug aus ihren Eröffnungen
   lehnt es ab.
@@ -4530,15 +4958,15 @@ geöffnete andere Partie lässt Ihre weiterlaufen, Ihre Uhr läuft, wenn Sie am 
 zurück.
 
 ### Nach der Partie
-<!-- en: after-the-game 44d80f6b -->
+<!-- en: after-the-game fc286011 -->
 
 Am Ende kommen die Hilfsmittel zurück, und die Karte sagt, wie die Partie endete (*Remis: dreifache
 Stellungswiederholung, bei Zug 34*), gegen wen und wie: die Stärke, Ihre Farbe, die Uhr, die Zugrücknahmen, die
-Hinweise, mit oder ohne Hilfsmittel. Die Partie wird in der Datenbank **Meine Partien gegen Engines** gespeichert, die
-bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Strength` (`UCI_Elo 1800`, `nodes 1000`,
-`full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`),
-`Handicap` (`knight b8`, mit der Ausgangsstellung), `Takebacks`, `Hints`, `Aids`. Strg+S speichert sie nach einer
-Änderung wieder dorthin.
+Hinweise, die Warnungen, mit oder ohne Hilfsmittel. Die Partie wird in der Datenbank **Meine Partien gegen Engines**
+gespeichert, die bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Strength`
+(`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
+`player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, mit der Ausgangsstellung), `Takebacks`, `Hints`,
+`Warnings` (wenn die Warnung eingeschaltet war), `Aids`. Strg+S speichert sie nach einer Änderung wieder dorthin.
 
 - *Auswerten* (Enter): die Analyse der Partie, wie Alt+G sie macht (siehe [Die Auswertung einer
   Partie](#die-auswertung-einer-partie)); sobald sie ausgewertet ist, werden Ihre Fehler darin zu Übungen (siehe [Ihre
@@ -4549,9 +4977,69 @@ bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Str
 - *Schließen*: Die Partie bleibt wie jede Partie auf dem Brett.
 
 Darunter **Ihre Partien gegen diese Engine auf dieser Stufe**: gewonnen, remis und verloren, die mit Hilfsmitteln
-getrennt und nicht gezählt, und wo Sie die letzte verloren haben (*ein Turmendspiel*), mit der Angabe, ob sie unter
+getrennt und nicht gezählt, die mit einem von der Warnung zurückgehaltenen Zug und die mit einem Ziel gespielten
+Stellungen getrennt gezählt, und wo Sie die letzte verloren haben (*ein Turmendspiel*), mit der Angabe, ob sie unter
 Ihren Übungen ist. Die nächste Stufe wird dort oder auf der Seite Spielen gewählt: Nichts steigt von selbst. Jede Partie
 ist außerdem eine Zeile von `play/games.jsonl` im Profil.
+
+### Eine Stellung spielen
+<!-- en: playing-a-position d04ba74d -->
+
+Eine Stellung Ihrer Partien, einer Studie oder eines Buchs lässt sich mit einem Ziel gegen die Engine ausspielen, jeder
+Ihrer Züge sofort am besten Zug der Engine gemessen. Strg+K *Diese Stellung gegen die Engine spielen* auf der Seite
+Brett oder die Karte *Eine Stellung spielen* des Teils Heute öffnet die Seite Spielen mit der Stellung der Seite Brett,
+Sie spielen die Seite am Zug. Ihre Karte **Das Ziel** schlägt eines vor, sobald die Analyse-Engine den Anfang eine
+Sekunde lang auf einem Thread angesehen hat: ab +3 für Sie *Gewinnen*; ab +1 *Vorteil halten*; sonst *Remis halten*. Ein
+Klick ändert es, oder seine Spanne (*Über*), und *Keines: eine Partie* spielt eine gewöhnliche Partie; *Spielen* (Enter)
+startet. Ein Ziel braucht eine Engine für die Analyse, und Chess960 hat keines.
+
+- **Gewinnen**: bis zum Matt oder zu einem Gewinn, den die Tablebases auf Ihrer Festplatte bestätigen; bis zum Ende
+  gespielt. Gescheitert durch ein Remis oder eine Niederlage, oder wenn die Bewertung 3 Ihrer Züge in Folge unter +1
+  bleibt.
+- **Vorteil halten**, über 4, 8, 12 (vorgeschlagen) oder 20 Ihrer Züge, oder bis zum Ende: erreicht, sobald sie gespielt
+  sind und die Bewertung nach dem letzten noch +1 oder mehr ist, oder durch einen Gewinn vorher; gescheitert unter +1
+  für 3 Züge in Folge, unter +1 am Ende oder durch ein Remis oder eine Niederlage.
+- **Remis halten**, über dieselben Spannen: erreicht durch ein Remis, durch Regel oder vereinbart, durch einen Gewinn,
+  oder sobald die Züge gespielt sind und die Bewertung nach dem letzten noch −1 oder mehr ist; gescheitert durch eine
+  Niederlage, unter −1 für 3 Züge in Folge oder unter −1 am Ende.
+
+Die Bewertung ist die der Analyse-Engine nach jedem Ihrer Züge. Bis zum Ende wird *Vorteil halten* durch einen Gewinn
+erreicht und *Remis halten* durch ein Remis oder einen Gewinn.
+
+Sie wird wie jede Partie gegen eine Engine gespielt (siehe [Die Partie gegen die Engine](#die-partie-gegen-die-engine)),
+immer mit ihren drei Hinweisen. Während Sie nachdenken, wägt die Analyse-Engine jeden Zug ab, auf einem Thread, nie
+während die Engine spielt; ein Zug, der gespielt wird, bevor sie ihn beurteilen konnte, wartet höchstens 1,5 Sekunden
+auf sie. Die Spalte zeigt das Ziel, wie weit es ist (*4 von 12 Zügen*), die Bewertung zu Beginn, eine Warnung, solange
+Sie unter der Linie sind (*unter +1 für 2 von 3 Zügen*), und eine Zeile für jeden Ihrer Züge: seine Einstufung, *der
+beste*, *ausgezeichnet*, *gut*, *Ungenauigkeit*, *Fehler* oder *grober Fehler*, und die Bauern, die er verlor, mit *Der
+beste: 11.O-O-O (+2.80)* ab einer Ungenauigkeit; dann, was er verändert hat und was die Antwort der Engine verändert
+hat, nur wenn sich eine Tatsache ändert: eine Mattdrohung, Material, eine Gabel, die Drohung, eine Figur zu gewinnen,
+eine gesetzte oder aufgehobene Fesselung, die Rochade und der Schutz des Königs, Frei-, isolierte, Doppel- und
+rückständige Bauern, ein Entwicklungsvorsprung, ein Turm auf einer offenen Linie oder der siebten Reihe, ein Springer
+auf einem Vorposten (*Fesselt Springer auf f6 an Dame auf e7.*). Die Einstufung ist das Urteil der Auswertung (siehe
+[Die Auswertung einer Partie](#die-auswertung-einer-partie)): die Chancen, die ein Zug gegenüber dem besten kostet, 5
+Punkte eine Ungenauigkeit, 10 ein Fehler, 15 ein grober Fehler, oder was er die Stellung kostet; der eigene Zug der
+Engine ist der beste, ein Zug, der weniger als 2 Punkte verliert, ausgezeichnet, die anderen gut. Was sich geändert hat,
+stammt aus den Fakten des Kommentars, ohne Sprachmodell. Ein Zug, der gespielt wird, bevor die Engine ihn abwägen
+konnte, ist *nicht eingestuft*. Strg+Z nimmt einen Zug zurück, gezählt, seine Einstufung gelöscht; Esc (*Das Ziel
+aufgeben · Esc*, anstelle von *Stopp*) beendet die Partie dort, so gespeichert, wie sie ist, ihre Züge eingestuft.
+Sobald das Ziel entschieden ist, endet die Partie.
+
+Am Ende: das Ziel erreicht oder nicht, und warum (*unter +1 für 3 Ihrer Züge in Folge (Züge 9 bis 11 des Ziels)*); die
+Bewertung zu Beginn und nach Ihrem letzten Zug; Ihre Genauigkeit, wie die Auswertung einer Partie sie misst; die Zahl
+jeder Einstufung, die Hinweise und die Zugrücknahmen; *Was sich geändert hat, kurz*; und *Zu wiederholen*, Ihre Fehler
+und groben Fehler. *Von hier noch einmal spielen* (Enter) spielt denselben Anfang mit demselben Ziel und derselben
+Spanne gegen dieselbe Engine, *Die Partie auf dem Brett öffnen* schließt das Ende, *Auswerten* analysiert die Partie.
+Die Partie wird bei Ihren anderen Partien gegen Engines aufbewahrt, mit den Tags `Goal`
+(`keep the advantage, 12 moves`, `win, to the end`) und `GoalResult` (`reached`, `not reached`), und in den
+Ergebnissen der Stufe getrennt gezählt (*2 mit Ziel gespielte Stellungen, getrennt gezählt: 1 erreicht*); das Schließen
+von RookStudio während der Partie bewahrt ihr Ziel und ihre Einstufungen für den nächsten Start auf.
+
+Die Stellung vor jedem Fehler oder groben Fehler wird zu einer Karte der Wiederholung des Tages (siehe [Die Wiederholung
+des Tages](#die-wiederholung-des-tages)), eine pro Stellung, in `play/positions.json` im Profil aufbewahrt: Sie kommt an
+ihrem Tag wieder, von dort gegen die Engine mit demselben Ziel über 4 Züge gespielt (ein *Gewinnen* ist erreicht, wenn
+die Bewertung danach noch +3 oder mehr ist), bewertet mit *gut*, wenn das Ziel ohne Fehler und ohne Hinweis erreicht
+wird, *schwer* mit einem davon, *noch einmal*, wenn es nicht erreicht wird.
 
 ### Auf Lichess
 <!-- en: on-lichess 37d530b3 -->

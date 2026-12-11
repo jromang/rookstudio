@@ -398,7 +398,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts 24264afa -->
+<!-- en: keyboard-shortcuts f4e5b147 -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -453,7 +453,7 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | La Scacchiera per lo studio | La partita precedente, la successiva della lista da cui viene |
 | <kbd>Ctrl</kbd>+<kbd>Invio</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | La partita di un evento sulla Scacchiera per lo studio | La salva e apre la successiva da digitare; la partita precedente, la successiva, in ordine di turno e scacchiera |
 | <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>C</kbd> | La Scacchiera per lo studio | Il diagramma della posizione negli appunti, come immagine |
-| <kbd>Alt</kbd>+<kbd>H</kbd> | La Scacchiera per lo studio | Espande le intestazioni della partita (un suggerimento durante una partita contro un motore) |
+| <kbd>Alt</kbd>+<kbd>H</kbd> | La Scacchiera per lo studio | Espande le intestazioni della partita (durante un esercizio o una partita contro un motore: il suggerimento successivo) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | La Scacchiera per lo studio | Le schede Notazione, Analisi, Albero, Riferimenti, Domande e Finali |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | La Scacchiera per lo studio | L'assistente commenta la mossa |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Durante la registrazione di una lezione | Un nuovo capitolo; <kbd>Invio</kbd> ne conferma il titolo, <kbd>Esc</kbd> il suo nome predefinito |
@@ -486,21 +486,39 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Invio</kbd> | La scheda *Allenamento* di un repertorio | Avvia l'allenamento del repertorio mostrato |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Invio</kbd> | Il catalogo delle aperture | Sceglie una famiglia o una variante; apre la famiglia, torna alle famiglie; mostra la variante nella pagina Scacchiera |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Il catalogo delle aperture | Cerca un nome o delle mosse; toglie le mosse aggiunte al repertorio |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Una sessione di allenamento | Un suggerimento, «Non lo so», ferma |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Una sessione di allenamento | Il suggerimento successivo, «Non lo so», ferma |
 | <kbd>Invio</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Una sessione di allenamento | La posizione successiva, o di nuovo dopo una risposta sbagliata; toglie una mossa aggiunta al repertorio |
 | <kbd>Invio</kbd> | La pagina Allenamento | Ripassa tutto; oppure avvia i problemi dopo un clic su una delle loro scelte |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Una serie di problemi | Un suggerimento, «Non lo so», ferma |
+| <kbd>Invio</kbd> | I corsi della pagina Allenamento | Riprende il corso in corso più recente |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Una domanda di un corso | Il suggerimento successivo (prima quello dell'autore), ferma |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Fine</kbd> | Una domanda di un corso | Percorre le mosse lette prima della domanda; torna alla domanda |
+| <kbd>Invio</kbd>, <kbd>←</kbd> <kbd>→</kbd> | La risposta di un corso | La domanda successiva; percorre la variante dell'annotatore mostrata, o la partita |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd>, <kbd>Canc</kbd> | Una domanda in scrittura nella notazione | La conserva; lascia la mossa com'era; rimuove la domanda (nessun campo in scrittura) |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Una serie di problemi | Il suggerimento successivo, «Non lo so», ferma |
 | <kbd>Invio</kbd>, <kbd>→</kbd> | Una serie di problemi | Il problema successivo, o di nuovo dopo una risposta sbagliata; la soluzione una mossa alla volta |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Un esercizio dei suoi errori | Un suggerimento, «Non lo so», ferma |
+| <kbd>Invio</kbd>, <kbd>Backspace</kbd>, <kbd>Ctrl</kbd>+<kbd>Invio</kbd> | Calcolo, le candidate | Aggiunge la mossa digitata; toglie l'ultima; le candidate sono pronte |
+| <kbd>Tab</kbd>, <kbd>Maiusc</kbd>+<kbd>Tab</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Calcolo, le linee | La linea successiva, quella precedente; il verdetto alla fine della linea |
+| <kbd>Maiusc</kbd> tenuto premuto, <kbd>Ctrl</kbd>+<kbd>Invio</kbd> | Calcolo, le linee | La posizione alla fine della linea attiva (un tocco: 2 secondi); verifica |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Calcolo | Il momento, poi l'idea; ferma (mentre il motore verifica: torna alle linee) |
+| <kbd>Invio</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Inizio</kbd> | Calcolo, il verdetto | Un altro esercizio; percorre la linea mostrata; torna all'esercizio |
+| <kbd>Invio</kbd> | La parte Collezioni | Apre la collezione scelta |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | La pagina di una collezione | Risolve i suoi esercizi (solo i mancati, se scelto); torna alle collezioni |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | Il pannello *Estrai esercizi…* | Avvia la ricerca in background; chiude il pannello |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Spazio</kbd>, <kbd>Esc</kbd> | Un esercizio dei suoi errori | Il suggerimento successivo, «Non lo so», ferma |
 | <kbd>Invio</kbd> | Un esercizio dei suoi errori | L'esercizio successivo, o di nuovo dopo una risposta sbagliata |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Indovina le mosse | La partita prosegue subito dopo un punteggio; ferma |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>P</kbd> | Indovina le mosse | Il suggerimento successivo; una pausa per analizzare, di nuovo (o Esc): torna alla domanda |
+| <kbd>Invio</kbd>, <kbd>Spazio</kbd> | Indovina le mosse, un tentativo che vale 0 o 1 | Un secondo tentativo; mostra la mossa della partita |
+| <kbd>Maiusc</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | La Scacchiera che segue una partita in diretta | Indovinare la sua prossima mossa: attiva o disattiva |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Invio</kbd> | I finali della pagina Allenamento | Sceglie un finale dopo averne cliccato uno; lo gioca |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un finale contro le tablebase | Ritira una mossa, la mossa giusta, ferma |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un finale contro le tablebase | Ritira una mossa, il suggerimento successivo (la mossa giusta all'ultimo passo), ferma |
 | <kbd>Invio</kbd> | Un finale contro le tablebase | Dopo un errore: la ritira; alla fine: di nuovo, o il successivo |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Visione della scacchiera | Avvia, prosegue; ferma |
 | <kbd>Invio</kbd> | La pagina Gioca | Gioca una partita contro il motore scelto |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partita contro un motore | Ritira l'ultima mossa giocata da lei; un suggerimento |
-| <kbd>Invio</kbd> | Una partita contro un motore | Conferma *Abbandona…*; riprende una partita conservata alla chiusura di RookStudio; una volta finita, la esamina |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partita contro un motore | Ritira l'ultima mossa giocata da lei; il suggerimento successivo |
+| <kbd>Invio</kbd> | Una partita contro un motore | Conferma *Abbandona…*; riprende una partita conservata alla chiusura di RookStudio; una volta finita, la esamina (con un obiettivo: gioca di nuovo la posizione) |
+| <kbd>Esc</kbd>, <kbd>Invio</kbd> | Una mossa trattenuta dall'avviso | Ci ripensi; la giochi comunque |
+| <kbd>Esc</kbd> | Una posizione giocata con un obiettivo | Rinuncia all'obiettivo |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | La pagina Gioca, su Lichess | Accetta la sfida ricevuta, altrimenti cerca una partita; ritira la ricerca o la sfida |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Una partita su Lichess | Invia la mossa per corrispondenza in attesa, conferma *Abbandona…*; ritira la mossa in attesa o fatta in anticipo |
 | <kbd>Invio</kbd> | La pagina Gioca, i tornei di Lichess | Partecipa all'arena o al torneo svizzero mostrato (la prima volta: va autorizzato su Lichess) |
@@ -575,7 +593,7 @@ database, viste e tornei non vengono mai toccati. *Rimetti le mie* (o Ctrl+Z nel
 volta le sue impostazioni.
 
 ## La pagina Home
-<!-- en: the-home-page 827b3d01 -->
+<!-- en: the-home-page ba983bfc -->
 
 La pagina **Home** di una vista raccoglie in schede le pagine della vista, a cominciare da ciò che è in corso:
 
@@ -595,12 +613,14 @@ La pagina **Home** di una vista raccoglie in schede le pagine della vista, a com
 - **Lichess**: l'account, le partite di un giocatore con *Sincronizza*, le nuove partite contate se l'ha scelto, le
   trasmissioni in diretta (si veda [La pagina Lichess](#la-pagina-lichess)).
 - **In corso**: una partita su Lichess giocata da RookStudio (*Torna alla partita*) e le sfide ricevute (si veda [Su
-  Lichess](#su-lichess)), il suo bot Lichess online e la partita del bot (si veda [Un bot Lichess](#un-bot-lichess)), i suoi
-  motori al servizio della scacchiera di analisi di lichess.org (si veda [Il suo motore su
+  Lichess](#su-lichess)), il suo bot Lichess online e la partita del bot (si veda [Un bot Lichess](#un-bot-lichess)), i
+  suoi motori al servizio della scacchiera di analisi di lichess.org (si veda [Il suo motore su
   lichess.org](#il-suo-motore-su-lichessorg)), l'analisi della partita, quella della posizione, un'importazione,
-  l'assistente (il suo download, il suo modello caricato, *Scarica dalla memoria*), una serie di problemi, una sessione di
-  esercizi, una partita da indovinare, un finale o un esercizio di visione in corso, e ciò che il ripasso del giorno ha da
-  ripassare, in un unico conteggio, che un clic ripassa tutto (si veda [Il ripasso del giorno](#il-ripasso-del-giorno)).
+  l'assistente (il suo download, il suo modello caricato, *Scarica dalla memoria*), una serie di problemi, una sessione
+  di esercizi, un corso, un esercizio di calcolo, una partita da indovinare, un finale o un esercizio di visione in
+  corso, la ricerca di esercizi in un database, e ciò che il ripasso del giorno ha da ripassare, in un unico conteggio,
+  che un clic ripassa tutto (si veda [Il ripasso del giorno](#il-ripasso-del-giorno)); sotto, una volta, un livello di
+  un traguardo ottenuto oggi (si veda [Traguardi](#traguardi)).
 
 Il pulsante di ricerca in alto, o Ctrl+K, trova un comando, una partita, un database.
 
@@ -2800,7 +2820,7 @@ sceglie lei. Su macOS, l'applicazione dichiara i tipi da sola. Un file dato sull
 (`rookstudio game.pgn`) si apre allo stesso modo.
 
 ### La lista delle partite
-<!-- en: the-game-list 7870d092 -->
+<!-- en: the-game-list 7f836491 -->
 
 La lista dà per ogni partita il numero, i giocatori, l'Elo, il risultato, l'evento, la data, il codice ECO e la
 lunghezza; un clic su un'intestazione di colonna la ordina. Le grafie di un giocatore unite nella tabella dei nomi del
@@ -2813,7 +2833,9 @@ del database sopra la lista (da Alt+1 ad Alt+6), passano dalle sue partite ai su
 fonti e squadre](#giocatori-annotatori-fonti-e-squadre) e [Tornei e tabelle incrociate](#tornei-e-tabelle-incrociate)).
 *Esporta…*, dopo il conteggio delle partite, trasforma la partita scelta o le partite del filtro in una pagina da
 rigiocare, una GIF animata, un PDF o un file PGN, con i nomi dei giocatori della tabella dei nomi scritti al suo interno
-se richiesto (si veda [Esportare e stampare](#esportare-e-stampare)).
+se richiesto (si veda [Esportare e stampare](#esportare-e-stampare)). *Estrai esercizi…*, nella barra della lista, fa
+trovare al motore in background le posizioni di queste partite in cui una mossa vince o salva la partita, una collezione
+da risolvere (si veda [Esercizi da un database](#esercizi-da-un-database)).
 
 ### Scegliere partite
 <!-- en: choosing-games 91cb8433 -->
@@ -3629,7 +3651,7 @@ a qui*, lo apre fino a quella mossa; anche Ctrl+K *Aggiungi la partita al repert
 iniziale standard va in un repertorio.
 
 ### Allenare un repertorio
-<!-- en: training-a-repertoire f4b1cac5 -->
+<!-- en: training-a-repertoire d0980d59 -->
 
 Ogni posizione di un repertorio in cui tocca a lei, e in cui il repertorio ha la sua mossa, è una posizione da allenare.
 RookStudio gliele chiede ancora e ancora, a intervalli sempre più lunghi ogni volta che le sa, con FSRS, la
@@ -3650,18 +3672,20 @@ repertorio fino a ogni posizione, per prime le mosse che i suoi database giocano
 una. Giochi la sua mossa sulla scacchiera, o la digiti (le sue lettere, poi Invio). Durante la domanda, l'albero, i
 motori e le sue note sono nascosti; tornano con la risposta.
 
-- **Alt+H**: un suggerimento, la casa del pezzo da giocare in blu (H da sola inizia una mossa del pedone h).
+- **Alt+H**: il suggerimento successivo (si veda [Suggerimenti, un passo alla
+  volta](#suggerimenti-un-passo-alla-volta)): il momento (quante mosse ha qui il repertorio), l'idea, il pezzo cerchiato
+  in blu, la mossa (H da sola inizia una mossa del pedone h).
 - **Spazio**: «Non lo so», e la mossa viene mostrata.
 - **Esc**: ferma. Ciò a cui ha risposto viene conservato; la sessione successiva prosegue con ciò che resta da
   ripassare.
 
-Ogni risposta viene valutata da sola, senza pulsanti da premere: giusta al primo tentativo, *buona*; giusta dopo un
-suggerimento o dopo più di 20 secondi, *difficile*; sbagliata, o «Non lo so», *di nuovo*. Una risposta giusta mostra il
-commento del repertorio sulla mossa e quando la posizione ritornerà; la successiva arriva con Invio, o da sola dopo un
-secondo (il *…* accanto lo cambia, e il mouse sulla risposta la trattiene). Una sbagliata mostra la mossa del suo
-repertorio sulle sue case, in verde: *Riprova* (Invio) la chiede di nuovo; *Vedi l'albero qui* mostra la posizione con
-la scheda Albero; *Aggiungi … al repertorio* fa della mossa che ha giocato una seconda risposta accettata lì (Ctrl+Z
-la toglie).
+Ogni risposta viene valutata da sola, senza pulsanti da premere: giusta al primo tentativo, *buona*; giusta dopo il
+momento, l'idea o il pezzo di un suggerimento, o dopo più di 20 secondi, *difficile*; giusta dopo che la mossa è stata
+mostrata, sbagliata, o «Non lo so», *di nuovo*. Una risposta giusta mostra il commento del repertorio sulla mossa e
+quando la posizione ritornerà; la successiva arriva con Invio, o da sola dopo un secondo (il *…* accanto lo cambia, e il
+mouse sulla risposta la trattiene). Una sbagliata mostra la mossa del suo repertorio sulle sue case, in verde: *Riprova*
+(Invio) la chiede di nuovo; *Vedi l'albero qui* mostra la posizione con la scheda Albero; *Aggiungi … al repertorio* fa
+della mossa che ha giocato una seconda risposta accettata lì (Ctrl+Z la toglie).
 
 Alla fine: i conteggi, le mosse che ha sbagliato (un clic mostra la posizione, con la mossa del suo repertorio) e
 *Ripassa ora le … posizioni sbagliate*.
@@ -3916,40 +3940,162 @@ poi:
 Spazio mette in pausa e riprende la ricerca; *Elimina…* la rimuove, e le analisi che ha fatto restano conservate.
 
 ## La pagina Allenamento
-<!-- en: the-training-page 843dc935 -->
+<!-- en: the-training-page f8ae50c7 -->
 
 La pagina **Allenamento** raccoglie ciò che torna oggi, poi gli esercizi per tipo. Si trova nella barra laterale tra le
 Aperture e Lichess, nelle viste *Studio* e *Tutto*. Una vista che ha creato prima non cambia da sola: la pagina Home
 propone una volta di aggiungere la pagina alla vista mostrata (*Aggiungila a …*, o *Non ora*), e nel frattempo Ctrl+K
 *Allenamento* porta lì.
 
-Il suo titolo ha sette parti: **Oggi** (il ripasso del giorno, i tipi di esercizi, i problemi da avviare), **Problemi**
-(la stessa scelta di problemi, il database di Lichess conservato sul suo disco, i suoi risultati per tema),
-**Collezioni** (i suoi esercizi, si veda [Collezioni di esercizi](#collezioni-di-esercizi)), **I miei errori** (si veda [I
-suoi errori come esercizi](#i-suoi-errori-come-esercizi)), **Indovina le mosse** (si veda [Indovinare le
-mosse](#indovinare-le-mosse)), **Finali** (si veda [Finali contro le tablebase](#finali-contro-le-tablebase) e
-[Matti](#matti)) e **Visione** (si veda [Visione della scacchiera](#visione-della-scacchiera)). Una scheda per ogni tipo di
-esercizio porta alla sua parte. Tutto funziona offline; ciò che va a Lichess viene indicato dove lo sceglie.
+Il suo titolo ha dieci parti: **Oggi** (il ripasso del giorno, i tipi di esercizi, i problemi da avviare), **Corsi**
+(partite commentate che chiedono cosa giocherebbe, e le lezioni sui finali, si veda [Corsi](#corsi)), **Problemi** (la
+stessa scelta di problemi, il database di Lichess conservato sul suo disco, i suoi risultati per tema), **Calcolo** (le
+sue mosse candidate e le sue linee intere, si veda [Calcolo](#calcolo)), **Collezioni** (i suoi esercizi, si veda
+[Collezioni di esercizi](#collezioni-di-esercizi), e quelli estratti dalle partite di un database, si veda [Esercizi da
+un database](#esercizi-da-un-database)), **I miei errori** (si veda [I suoi errori come
+esercizi](#i-suoi-errori-come-esercizi)), **Indovina le mosse** (si veda [Indovinare le mosse](#indovinare-le-mosse)),
+**Finali** (si veda [Finali contro le tablebase](#finali-contro-le-tablebase) e [Matti](#matti)), **Visione** (si veda
+[Visione della scacchiera](#visione-della-scacchiera)) e **Traguardi** (le tappe dell'allenamento in tutti i suoi tipi,
+si veda [Traguardi](#traguardi)). Una scheda per ogni tipo di esercizio porta alla sua parte; *Gioca una posizione*,
+dopo la scheda di *Indovina le mosse*, porta la posizione della pagina Scacchiera nella pagina Gioca, per giocarla
+contro un motore con un obiettivo (si veda [Giocare una posizione](#giocare-una-posizione)). Ogni esercizio dà i suoi
+suggerimenti allo stesso modo (si veda [Suggerimenti, un passo alla volta](#suggerimenti-un-passo-alla-volta)). Tutto
+funziona offline; ciò che va a Lichess viene indicato dove lo sceglie.
 
 ### Il ripasso del giorno
-<!-- en: the-days-review b7049c16 -->
+<!-- en: the-days-review b71a235b -->
 
 *Da ripassare oggi* conta ciò che ogni tipo di allenamento ha da ripassare oggi, ciascuno con la sua ripetizione
 dilazionata (FSRS), in un'unica coda: gli errori delle sue partite (si veda [I suoi errori come
-esercizi](#i-suoi-errori-come-esercizi)), le posizioni dei suoi repertori (il loro allenamento resta nella pagina
-Aperture, si veda [Allenare un repertorio](#allenare-un-repertorio)), i problemi e i finali che ha sbagliato. *Ripassa
+esercizi](#i-suoi-errori-come-esercizi)), con le mosse sbagliate in una visita guidata e le mosse di *Indovina le mosse*
+rimaste senza punti, le posizioni dei suoi repertori (il loro allenamento resta nella pagina Aperture, si veda [Allenare
+un repertorio](#allenare-un-repertorio)), i problemi e i finali che ha sbagliato, le domande dei corsi che ha sbagliato
+(si veda [Corsi](#corsi)), le posizioni in cui una partita giocata con un obiettivo è andata male (si veda [Giocare una
+posizione](#giocare-una-posizione)) e gli esercizi di calcolo che ha sbagliato (si veda [Calcolo](#calcolo)). *Ripassa
 tutto* (Invio) li propone uno dopo l'altro nella pagina Scacchiera: i suoi errori da ripassare, le posizioni da
-ripassare di ogni repertorio, i problemi da ripassare, poi i finali. Alla fine di ciascuno, *Avanti: …* (Invio)
-prosegue, *Torna alla pagina Allenamento* (Esc) si ferma lì; ciò a cui ha risposto viene conservato. Accanto al
-pulsante, il tempo che dovrebbe servire, secondo il ritmo delle sue risposte; sotto, ciò che torna domani ed entro tre
-giorni. Quando errori o problemi sono da ripassare insieme ad altri tipi, *Solo i miei errori* e *Solo i problemi* li
-ripassano da soli.
+ripassare di ogni repertorio, i problemi da ripassare, i finali, le domande dei corsi, i momenti delle posizioni
+giocate, poi gli esercizi di calcolo. Alla fine di ciascuno, *Avanti: …* (Invio) prosegue, *Torna alla pagina
+Allenamento* (Esc) si ferma lì; ciò a cui ha risposto viene conservato. Accanto al pulsante, il tempo che dovrebbe
+servire, secondo il ritmo delle sue risposte; sotto, ciò che torna domani ed entro tre giorni. Quando errori, problemi o
+esercizi di calcolo sono da ripassare insieme ad altri tipi, *Solo i miei errori*, *Solo i problemi* e *Solo gli
+esercizi di calcolo* li ripassano da soli.
 
 *In corso* della pagina Home ha lo stesso conteggio (*35 da ripassare oggi · Ripassa tutto*), e un clic ripassa tutto;
 lo stesso fa Ctrl+K *Ripassa tutto*.
 
+### Suggerimenti, un passo alla volta
+<!-- en: hints-one-step-at-a-time ee946a99 -->
+
+Un esercizio che offre un suggerimento lo dà come una scala di quattro passi: **il momento**, quanto è critica la
+posizione (*Il suo avversario ha appena sbagliato: una mossa vince in modo decisivo.*, *Una sola mossa mantiene il
+vantaggio.*, *C'è un matto in 2 mosse.*); **l'idea** (*Una forchetta, con scacco.*); **il pezzo**, la sua casa cerchiata
+in blu sulla scacchiera; **la mossa**, le sue due case in blu (in un finale e in una partita contro un motore, una
+freccia verde). Alt+H, il pulsante (*Un suggerimento · Alt+H*) o Ctrl+K *Il suggerimento successivo* sale di un passo;
+il pulsante nomina allora ciò che dà il successivo (*Ancora · Alt+H (l'idea)*), e alla fine dice *La mossa è mostrata*.
+I passi mostrati restano nella colonna, quelli a venire solo con il loro titolo, in grigio; sotto, quanto costano i
+passi successivi. Un passo che non ha niente da dire viene saltato. H da sola inizia una mossa del pedone h: il
+suggerimento è sotto Alt.
+
+I passi vengono da ciò che sa ogni esercizio, mai da un modello linguistico: i temi Lichess di un problema, e la cattura
+da non riprendere subito, altrimenti i fatti del commento della sua soluzione; il resoconto di un errore (quanto è
+costata la sua mossa nella partita, i fatti della linea migliore del resoconto, altrimenti il suo tipo in *Su cosa
+lavorare*); le mosse di un repertorio (quante ne ha lì, una mossa importante indicata, i fatti della mossa, altrimenti
+la sua nota quando non nomina la mossa); il verdetto delle tablebase e quante mosse lo mantengono, poi l'idea propria
+del finale; le linee del motore di analisi, un secondo di ricerca su un thread, in una partita contro un motore e mentre
+si indovinano le mosse.
+
+Quanto costano i passi dipende dall'esercizio:
+
+- **Problemi e collezioni**: dopo il momento o l'idea, un problema che risolve conta come risolto ma difficile, e il suo
+  rating non sale (in un lotto Lichess, la sua risposta va come non classificata); dopo il pezzo o la mossa, è
+  sbagliato. Nel ripasso del giorno, risolto dopo il momento o l'idea, viene valutato *difficile*. Le corse non hanno
+  suggerimenti.
+- **Woodpecker**: il momento e l'idea lasciano il problema giusto nel ciclo; il pezzo e la mossa lo rendono sbagliato
+  lì.
+- **I suoi errori e l'allenamento di un repertorio**: il momento, l'idea e il pezzo rendono la risposta *difficile*; la
+  mossa la rende *di nuovo*, e torna presto.
+- **Finali**: nessun passo del pezzo, poiché la mossa è quella delle tablebase; il momento e l'idea sono gratuiti, la
+  mossa fa sì che il finale non sia più fatto senza aiuto.
+- **Una partita contro un motore**: tre suggerimenti a partita; una posizione in cui apre la scala conta come uno,
+  qualunque passo vi salga, scritto nella partita.
+- **Indovina le mosse e i corsi**: un punto in meno sui punti della mossa per ogni passo mostrato, mai sotto zero.
+- **Calcolo**: solo il momento e l'idea, mai il pezzo né la mossa; un punto in meno sul totale ciascuno.
+
+Nessun suggerimento viene dato mentre si gioca in diretta una delle sue partite su Lichess.
+
+### Corsi
+<!-- en: courses c23a50f8 -->
+
+La parte **Corsi** trasforma una partita commentata in una lezione: la partita prosegue con i commenti e le varianti del
+suo annotatore, e si ferma ai loro momenti per chiedere *Cosa giocherebbe?* Nessun motore giudica: qualsiasi mossa
+legale viene accettata, poi vengono mostrate la mossa della partita e ciò che l'annotatore ne dice.
+
+**Cosa c'è.** *In corso* elenca le partite iniziate, la più recente per prima, ognuna con le sue domande con risposta e
+i suoi punti (*4 domande su 9 · 6 punti su 18*) e quando è stata giocata l'ultima volta: *Riprendi* (Invio, per la più
+recente) prosegue da dove si era fermata, *Riproponi le sbagliate* ripropone le domande sbagliate di una partita finita.
+*Inclusi in RookStudio* ha tre libri di pubblico dominio, con le mosse verificate, le varianti convertite in notazione
+algebrica, i testi in inglese: *Morphy's Games of Chess*, commentato da Löwenthal (1860), *Chess Fundamentals* di
+Capablanca (1921) e *Common Sense in Chess* di Lasker (1896); un clic prosegue con la prima partita non fatta. *Le
+lezioni sui finali* spiegano una per una le posizioni dei diciotto finali della parte Finali, tre partite per lezione,
+da giocare lì contro le tablebase; ogni finale di quella parte ha il suo collegamento *lezione ›*. *Le sue partite
+commentate*: *Un file o un database…* studia un file PGN (tutte le sue partite, in ordine), una partita di un database
+(il clic destro su di essa nella lista delle partite, *Studia come corso*) o la partita della pagina Scacchiera (Ctrl+K
+*Studia come corso*). La scheda della parte Oggi riprende il corso in corso più recente.
+
+**Dove si ferma.** *Si ferma*: *ai momenti dell'annotatore* (una mossa della partita con un commento, un simbolo !, ?,
+!!, ??, !? o ?!, una variante al suo posto, o una domanda del suo autore, si veda [Una sua domanda nella
+notazione](#una-sua-domanda-nella-notazione)), *a ogni mossa del Bianco*, *a ogni mossa del Nero*, o *solo alle domande
+dell'autore*, che una partita con domande del suo autore propone. I commenti dell'assistente non sono di un annotatore.
+*Orologio*: *nessuno*, o *2 minuti per domanda*; una domanda dell'autore con un orologio proprio lo conserva, e una
+domanda il cui tempo scade conta come sbagliata. Cambiate durante un corso, le scelte valgono per le sue partite; nella
+parte, per i corsi successivi.
+
+**Una domanda** occupa la pagina Scacchiera, la cui colonna diventa quella del corso, come fanno i problemi. La colonna
+legge le mosse dall'ultima domanda con i loro commenti (← e → le percorrono sulla scacchiera, Fine torna alla domanda,
+un clic su una mossa mostra la sua posizione), poi chiede *Cosa giocherebbe?*, con il lato al tratto e i punti. Giochi
+la sua mossa sulla scacchiera, o la digiti. La mossa della partita vale tutti i punti della domanda (2, a meno che il
+suo autore non abbia detto altrimenti); la prima mossa di una delle varianti dell'annotatore al suo posto, la metà
+(arrotondata per difetto), a meno che non sia segnata ? o ??; qualsiasi altra mossa, niente. Un suggerimento (Alt+H) dà
+prima il suggerimento dell'autore quando la domanda ne ha uno, poi l'idea, il pezzo e la mossa (si veda [Suggerimenti,
+un passo alla volta](#suggerimenti-un-passo-alla-volta)), ciascuno con un punto in meno. Il motore, l'albero e le sue
+note sono nascosti durante la domanda.
+
+**La risposta**: la sua mossa e quella della partita, i punti, e ciò che l'annotatore dice della mossa della partita (il
+testo della soluzione dell'autore al suo posto). Quando la sua mossa è nelle varianti dell'annotatore, la colonna lo
+dice, e se è segnata come errore; altrimenti *L'annotatore non dice nulla della sua mossa*: resta sulla scacchiera in
+arancione mentre la partita prosegue con la propria, e *La mossa della partita sulla scacchiera* mostra quella. Sotto
+*Le varianti dell'annotatore qui:*, *Giocala* gioca ciascuna sulla scacchiera, e ← e → la percorrono. *Avanti* (Invio)
+prosegue; *Chiedi di nuovo* ripropone la domanda ancora una volta, per esercizio, con i punti della sua prima risposta
+conservati; Esc ferma, e ciò a cui ha risposto viene conservato.
+
+Alla fine della partita: i suoi punti, una tabella delle sue domande con le sue risposte, i loro punti e suggerimenti, e
+*Ripassa le 3 domande sbagliate* (tante quante le sbagliate); *La partita successiva* (Invio) quando il corso ne ha
+altre. Una domanda rimasta senza punti torna nel ripasso del giorno (si veda [Il ripasso del
+giorno](#il-ripasso-del-giorno)), valutata secondo i suoi punti quando viene richiesta: tutti, *buona*; alcuni,
+*difficile*; nessuno, *di nuovo*. L'avanzamento di ogni partita viene conservato nella cartella `courses` del profilo,
+un file per partita con il suo PGN, così che riprenda anche senza la sua fonte; niente esce dalla macchina. Ctrl+K ha
+*Corsi*, *Studia come corso*, *Riprendi il corso: …*, *Lezione sul finale: Lucena* e le altre lezioni, *Corso: …* per
+ogni libro, e *Corso: un file PGN…*.
+
+### Una sua domanda nella notazione
+<!-- en: a-question-of-yours-in-the-notation e9fc7cb1 -->
+
+Sulla Scacchiera per lo studio, il clic destro su una mossa della partita (non di una variante) offre *Aggiungi una
+domanda qui…*, o *Modifica la domanda…* una volta che ne ha una; anche Ctrl+K. La mossa diventa una domanda quando la
+partita viene studiata come corso. Un riquadro sotto le mosse dà i suoi *Punti* (2 all'inizio, 99 al massimo); un
+*Suggerimento (costa un punto)*, mostrato prima dei passi della scala; un *Testo della soluzione*, mostrato dopo la
+risposta al posto del commento della mossa (se vuoto, la soluzione è il commento); un *Orologio (secondi)* (se vuoto,
+l'orologio del corso, se c'è). *Tieni* (Invio) la scrive, *Annulla* (Esc) lascia la mossa com'era, *Rimuovi la domanda*
+(Canc, mentre nessun campo è in scrittura) la toglie; Ctrl+Z annulla ciascuna di queste azioni. Un «?» blu prima della
+mossa la segna nella notazione.
+
+La domanda viene scritta nel commento della mossa, come `[%rs question 2 "The king is weak" time=60]`: i punti, il
+suggerimento, poi il testo della soluzione (`solution="…"`) e l'orologio, in qualsiasi ordine. Un altro programma la
+conserva nel commento, o la tralascia; il PGN resta leggibile. Una partita con sue domande propone *solo alle domande
+dell'autore* quando viene studiata come corso (Ctrl+K *Studia come corso · le domande dell'autore*).
+
 ### Problemi
-<!-- en: puzzles fe4c2540 -->
+<!-- en: puzzles 51014db4 -->
 
 Lichess pubblica ogni mese i suoi problemi come database (database.lichess.org, CC0): 6.193.530 problemi a novembre
 2026, ciascuno con il suo rating, i suoi temi e, prima della mossa 20, la sua apertura. RookStudio lo conserva sul suo
@@ -3989,7 +4135,9 @@ dal suo lato, con la mossa dell'avversario appena giocata in verde chiaro. Gioch
 la digiti (le sue lettere, poi Invio); RookStudio gioca le risposte dell'avversario, il resto della soluzione. Durante
 la domanda il motore, l'albero e le sue note sono nascosti, e così i temi del problema.
 
-- **Alt+H**: un suggerimento, la casa del pezzo da giocare in blu; il problema conta allora come sbagliato.
+- **Alt+H**: il suggerimento successivo (si veda [Suggerimenti, un passo alla
+  volta](#suggerimenti-un-passo-alla-volta)); dopo il momento o l'idea, il problema risolto conta come difficile e
+  lascia il suo rating com'è; dopo il pezzo (la sua casa cerchiata in blu) o la mossa, conta come sbagliato.
 - **Spazio**: «Non lo so»; viene mostrata la soluzione e il problema conta come sbagliato.
 - **Esc**: ferma; ciò a cui ha risposto viene conservato.
 
@@ -4005,10 +4153,11 @@ quelli sbagliati (un clic mostra la posizione con la soluzione); *Ripassa ora i 
 ripropone senza contare, *Torna alla pagina Allenamento* esce.
 
 **Il suo rating** è proprio di RookStudio, calcolato con Glicko-2 come Lichess calcola i rating dei suoi problemi: un
-problema risolto al primo tentativo, senza suggerimenti, è vinto contro il rating del problema. Parte dal suo rating dei
-problemi di Lichess quando il suo account è collegato, altrimenti da 1500, e si muove in fretta finché è nuovo; i
-risultati dei problemi offline non possono tornare a Lichess. *I suoi problemi*, l'ultima scheda della parte Problemi,
-dice come se la cava in un periodo (si veda [I suoi problemi](#i-suoi-problemi)).
+problema risolto al primo tentativo, senza suggerimenti, è vinto contro il rating del problema; risolto dopo il momento
+o l'idea di un suggerimento, lascia il rating com'è. Parte dal suo rating dei problemi di Lichess quando il suo account
+è collegato, altrimenti da 1500, e si muove in fretta finché è nuovo; i risultati dei problemi offline non possono
+tornare a Lichess. *I suoi problemi*, l'ultima scheda della parte Problemi, dice come se la cava in un periodo (si veda
+[I suoi problemi](#i-suoi-problemi)).
 
 Un problema che sbaglia diventa una scheda del ripasso del giorno: torna domani, poi a intervalli sempre più lunghi ogni
 volta che lo risolve; sbagliato di nuovo, più avanti nella stessa serie, poi il giorno dopo. Tutto viene conservato
@@ -4016,7 +4165,7 @@ nella cartella `puzzles` del profilo (`rating.json`, `results.jsonl` una riga pe
 in `lichess-puzzles`.
 
 ### Problemi di Lichess online
-<!-- en: lichess-puzzles-online 51fd9d60 -->
+<!-- en: lichess-puzzles-online 106b53df -->
 
 *Online* dà problemi dal suo account Lichess: problemi che non ha mai visto, al suo rating Lichess, i cui risultati
 tornano a Lichess. Richiede il suo account collegato (si veda [Collegare il suo account](#collegare-il-suo-account)); la
@@ -4025,10 +4174,11 @@ pagina, nel frattempo il suo account resta collegato, e il token che sostituisce
 
 *Chiedi un lotto · 50 problemi* chiede a Lichess cinquanta problemi del tema e della difficoltà scelti. Il lotto viene
 conservato sul suo disco: si risolve anche offline, in quante serie vuole (*Riprendi · ne restano N*). *Classificata* o
-*Non classificata, per provare* viene inviato con ogni risposta. Alla fine del lotto, le sue risposte vanno a Lichess
-con una sola richiesta, che porta il lotto successivo; il suo rating Lichess si muove allora, e la pagina dice quando
-sono state accettate le ultime risposte. Lichess chiede ai programmi di non scaricare la sua raccolta tramite queste
-richieste: per questo c'è il database.
+*Non classificata, per provare* viene inviato con ogni risposta; un problema risolto dopo il momento o l'idea di un
+suggerimento va come non classificato. Alla fine del lotto, le sue risposte vanno a Lichess con una sola richiesta, che
+porta il lotto successivo; il suo rating Lichess si muove allora, e la pagina dice quando sono state accettate le ultime
+risposte. Lichess chiede ai programmi di non scaricare la sua raccolta tramite queste richieste: per questo c'è il
+database.
 
 Quando Lichess non può accettare le risposte, restano sul disco, con l'indicazione di cosa fare: troppe richieste
 (429), reinviate da sole un minuto dopo, anche se nel frattempo RookStudio è stato chiuso; la rete assente, reinviate
@@ -4097,8 +4247,71 @@ più difficile risolto, il tempo per problema, e tutti i problemi in ordine (un 
 quello interrotto dalla fine del tempo no. Ctrl+K ha *Corsa: contro il tempo, 3 min* e le altre. Le corse sono
 conservate nel file `puzzles/races.jsonl` del profilo.
 
+### Calcolo
+<!-- en: calculation ca423fcb -->
+
+La parte **Calcolo** chiede linee intere dove i problemi chiedono la prima mossa: le mosse che prenderebbe in
+considerazione, le sue candidate, poi ognuna calcolata fino alla fine, con le mosse di entrambi i lati digitate senza
+muovere i pezzi, e come giudica la posizione lì; il motore di analisi verifica tutto alla fine.
+
+**La scelta.** *Da*: *Problemi di Lichess di 3 mosse o più* (i problemi del database sul suo disco la cui soluzione ha 3
+mosse o più per lei, dei temi di Lichess *long* e *veryLong*, vicini al suo rating dei problemi, mai uno già provato),
+*una collezione* (si veda [Collezioni di esercizi](#collezioni-di-esercizi)) o *i suoi errori* (si veda [I suoi errori
+come esercizi](#i-suoi-errori-come-esercizi)); senza il database, la parte dice che il suo download è nella parte
+Problemi. *Come*: *solo le candidate*, *le candidate poi le linee* (proposto), o *una linea alla cieca*, una sola linea
+dall'inizio senza le candidate. *Avvia* (Invio). *I suoi esercizi* conta quelli provati, quelli risolti e i punti, ed
+elenca gli ultimi sei. Ctrl+K ha *Calcolo*, *Un esercizio di calcolo* e *Una linea alla cieca*.
+
+**Un esercizio** occupa la pagina Scacchiera, con i suoi passi nominati in cima alla colonna. La scacchiera mostra la
+posizione, con l'ultima mossa dell'avversario indicata sopra; non accetta mosse, e il motore, l'albero e le sue note
+sono nascosti fino al verdetto.
+
+1. *Quali mosse prenderebbe in considerazione?* Digiti ogni candidata (la sua prima lettera apre il campo della mossa,
+   nelle lettere della sua notazione o in quelle inglesi), Invio dopo ciascuna, cinque al massimo; un clic su una
+   candidata la toglie, Backspace toglie l'ultima. *Ecco le mie candidate* (Ctrl+Invio).
+2. *Calcoli ogni candidata fino alla fine*: un campo per ciascuna, la linea intera, le mosse di entrambi i lati una dopo
+   l'altra, i loro numeri facoltativi, la candidata ridigitata in testa o no. Tab e Maiusc+Tab passano da una linea alla
+   successiva (anche Invio); ↑ e ↓ in un campo scelgono il verdetto alla sua fine, *matto*, *vince il Bianco*, *pari* o
+   *perde il Bianco* (quelli del Nero quando gioca con il Nero), e una linea che finisce con `#` dice *matto* da sola.
+   Una mossa che non si può giocare viene indicata al suo posto (*34.Ne2 non si può giocare qui*, o quale pezzo, quando
+   due possono) e trattiene la verifica; Esc lascia un campo, conservandone il testo, e fuori da un campo ferma
+   l'esercizio. La scacchiera non si muove: Maiusc tenuto premuto da solo mostra la posizione alla fine della linea
+   attiva finché resta premuto, un tocco la mostra per due secondi, e così fa *Mostra la fine della linea · Maiusc*; il
+   Maiusc di una lettera maiuscola non fa nulla. *Verifica* (Ctrl+Invio); *Torna alle candidate*.
+3. *Il verdetto*. Mentre il motore verifica, una barra dice a che punto è (*7 posizioni su 10 · circa 3 s rimasti*); Esc
+   torna alle linee. Poi: le candidate, quante delle buone mosse ha trovato e se la migliore è tra queste, le altre con
+   ciò che perdono; ogni linea con il suo titolo a colori (*giusta fino alla fine*, *la sua linea si ferma a …*,
+   *giusta, ma non il suo verdetto*) e i suoi punti; dove si è fermata, la mossa migliore del motore e la sua linea (*Il
+   Bianco non prende: …*); la sua fine e il verdetto del motore rispetto al suo (*Lei pensava: vince il Nero.*). *Sulla
+   scacchiera* mostra la posizione in cui una linea è stata pesata, *La linea del motore* gioca quella del motore; ← e →
+   la percorrono, Inizio torna all'esercizio. *Un altro esercizio* (Invio), *Torna alla pagina Allenamento* (Esc).
+
+Con *solo le candidate*, le linee sono escluse; con *una linea alla cieca*, l'unica linea viene digitata dall'inizio, e
+la sua prima mossa viene pesata come una candidata.
+
+**Il giudice** è il motore di analisi, su un thread, in un processo proprio: due secondi e cinque linee sulla posizione
+dell'esercizio mentre lei digita le candidate, poi circa un secondo per posizione. Quando non viene digitato nulla per
+un momento, cerca in anticipo le posizioni di cui le sue linee avranno bisogno, e non dice nulla prima del verdetto. Una
+buona mossa è entro 0,3 pedoni dalla migliore; quando la migliore dà matto, una mossa che dà anch'essa matto. Una linea
+viene seguita mossa per mossa, con le sue mosse buone e quelle dell'avversario la difesa migliore (entro 0,3 pedoni
+dalla migliore del motore; quando la migliore mantiene una vittoria di 2 pedoni o più, qualsiasi risposta che mantiene
+una vittoria; quando subisce matto, una difesa che dura altrettanto), fino alla sua prima mossa che non lo è. Il suo
+verdetto viene pesato alla fine della linea, o dove si è fermata: *matto* richiede un matto; *vince*, un matto o +1,00 e
+oltre; *pari*, entro 2 pedoni e nessun matto; *perde*, un matto contro di lei o −1,00 e meno. Le valutazioni sono quelle
+del lato che gioca.
+
+**I punti**: 1 per una buona mossa trovata tra le candidate, 1 in più per la migliore (la prima mossa di una linea alla
+cieca: 2 al massimo); per ogni linea, 1 per mossa giusta, 3 al massimo, tutti e 3 per una linea giusta fino a un matto o
+a uno stallo, e solo quando il suo verdetto è giusto. Un suggerimento (Alt+H, durante le candidate o una linea alla
+cieca) dà solo il momento e l'idea, mai il pezzo né la mossa, e toglie un punto dal totale. Un esercizio con meno della
+metà dei suoi punti è sbagliato: torna nel ripasso del giorno dal giorno dopo, di nuovo come calcolo (si veda [Il
+ripasso del giorno](#il-ripasso-del-giorno)), valutato *di nuovo* se sbagliato di nuovo, *difficile* con un suggerimento
+o sotto i tre quarti dei suoi punti, altrimenti *buona*. Ogni esercizio con risposta è una riga del file
+`calculation/results.jsonl` del profilo, le schede di quelli sbagliati sono in `calculation/cards.json`; niente esce
+dalla macchina.
+
 ### Collezioni di esercizi
-<!-- en: collections-of-exercises a77c875d -->
+<!-- en: collections-of-exercises 810ebe55 -->
 
 La parte **Collezioni** conserva i suoi esercizi. *Importa esercizi…* (Ctrl+O, un file trascinato sulla pagina
 Allenamento, o Ctrl+K *Importa esercizi…*) legge un file in background, con *Annulla*:
@@ -4110,20 +4323,91 @@ Allenamento, o Ctrl+K *Importa esercizi…*) legge un file in background, con *A
 - una lista di FEN (.txt, uno per riga): nessuna soluzione, giudica il motore.
 
 Prima di conservare qualcosa, dice cosa ha letto e le righe che ha escluso, con il loro numero e il motivo (un bm
-illegale, un re mancante): le corregga nel file e lo importi di nuovo, ed entrano solo le posizioni nuove. *Gli sbagliati
-vanno al ripasso* manda gli esercizi sbagliati al ripasso del giorno; all'inizio non è selezionato, per una suite di
-test. L'elenco dà per ogni collezione i suoi esercizi, i risultati e le schede; il suo menu ⋯ la risolve, la rinomina
-(F2), la esporta in EPD o PGN, ne azzera i risultati o la elimina (Canc): una barra dice cosa se ne va, e Ctrl+Z la
-rimette.
+illegale, un re mancante): le corregga nel file e lo importi di nuovo, ed entrano solo le posizioni nuove. *Gli
+sbagliati vanno al ripasso* manda gli esercizi sbagliati al ripasso del giorno; all'inizio non è selezionato, per una
+suite di test (selezionato all'inizio per gli esercizi estratti da un database, si veda [Esercizi da un
+database](#esercizi-da-un-database)). L'elenco dà per ogni collezione i suoi esercizi, i risultati e le schede; il suo
+menu ⋯ la apre, la risolve, la rinomina (F2), la esporta in EPD o PGN, ne azzera i risultati o la elimina (Canc): una
+barra dice cosa se ne va, e Ctrl+Z la rimette.
+
+**La pagina di una collezione** (Invio su di essa, un doppio clic, o *Apri* nel suo menu ⋯) elenca i suoi esercizi in
+una tabella di sei colonne: *Partita* (il suo numero nel suo database; un clic apre la partita nella pagina Scacchiera
+alla mossa dell'esercizio), *La mossa* da trovare, *Cosa fa* (*vince nettamente* o *salva la partita*), *La migliore ·
+la seconda* (le due valutazioni, e la seconda mossa), *Nella partita* (*trovato*, o *mancato:* e la mossa che il
+giocatore ha scelto) e *Temi*, come chip. Sopra: il conteggio (*931 esercizi, la ricerca continua* mentre la sua ricerca
+è in corso), *Risolvi · Invio*, *Solo i mancati* (quelli che il giocatore ha mancato nella partita: la tabella e
+*Risolvi* prendono solo quelli) e *Esporta…*: EPD scrive ogni mossa da trovare come bm e le chiavi dei temi in c0 (in c1
+dopo un commento); PGN scrive ogni partita fino alla posizione dal suo database, la mossa giocata lì e la soluzione come
+sua variante (solo la posizione quando il database non c'è più). Esc, o *‹ Collezioni*, torna alla lista.
 
 Una collezione si risolve dalla parte Problemi: *Da dove* *Una collezione*, poi *Come*: una serie di 20 nel suo ordine
 da dove si era fermata, o una corsa, con i suoi esercizi mescolati. Una soluzione scritta decide; senza, e per am,
 giudica il motore di analisi: 2 secondi sulla posizione, 2 dopo la sua mossa, giusta entro 0,3 pedoni dalla migliore
-(0,5 per am), come per i suoi errori. Una corsa con l'orologio esclude gli esercizi che giudica il motore. Le collezioni
-non toccano il suo rating. Sono conservate nella cartella `puzzles/collections` del profilo.
+(0,5 per am), come per i suoi errori. Una corsa con l'orologio esclude gli esercizi che giudica il motore. Un
+suggerimento costa come nei problemi (si veda [Suggerimenti, un passo alla volta](#suggerimenti-un-passo-alla-volta)):
+dopo il momento o l'idea, un esercizio risolto non è più giusto al primo tentativo nei risultati della collezione; dopo
+il pezzo o la mossa, è sbagliato. Le collezioni non toccano il suo rating. Sono conservate nella cartella
+`puzzles/collections` del profilo.
+
+### Esercizi da un database
+<!-- en: exercises-from-a-database a8514eca -->
+
+Ogni suo database contiene esercizi: posizioni delle sue partite in cui una mossa vince, o salva la partita, trovate dal
+motore in background e raccolte in una collezione (si veda [Collezioni di esercizi](#collezioni-di-esercizi)). *Estrai
+esercizi…*, nella barra della lista delle partite accanto a *Rapporto*, nella pagina del database stesso, o in Ctrl+K
+nella pagina Database, apre un pannello sotto la lista, che nel frattempo resta a sua disposizione. Prende le partite
+scelte nella lista, altrimenti quelle del filtro, altrimenti tutte le partite del database (*Estrai esercizi · le 1.240
+partite del filtro*). Un database letto senza copia non ne ha: prima importi le sue partite in un database. Esc chiude
+il pannello.
+
+- **Quali**: *Una mossa vince nettamente*: la mossa migliore +2 o più, la seconda +0,5 al massimo, subito dopo un errore
+  dell'avversario che ha regalato 2 pedoni o più (la migliore del lato al tratto ora, rispetto alla sua valutazione
+  della posizione prima della mossa dell'avversario). *Una mossa salva la partita*: la migliore −0,5 o più, la seconda
+  −2 al massimo, nessun errore richiesto. Una mossa che vince senza un errore subito prima non è né l'una né l'altra,
+  anche quando ogni altra mossa perde: porta avanti ciò che era stato vinto prima. Esclusi: una ricattura sulla casa che
+  la mossa dell'avversario ha appena preso, e una fuga dallo scacco con tre mosse legali o meno.
+- **Nelle partite**: dalla mossa 10, *entrambi i lati* o *il lato dei suoi nomi* (si veda [I suoi nomi](#i-suoi-nomi)).
+- **Motore**: il motore di analisi con le opzioni della sua libreria, in processi di un thread ciascuno, una hash di 64
+  MB, la modalità di analisi attiva, una nuova partita per ogni partita. Ogni posizione viene vagliata a 100.000 nodi
+  con due linee; quelle che il vaglio tiene vengono confermate a 1.000.000 di nodi, di nuovo con due linee. I suoi
+  thread vengono scelti dalla quota del computer: i tornei, la pagina Scacchiera, un bot Lichess, i progetti di analisi
+  e le ricerche di novità tengono prima i loro core, la ricerca prende ciò che lasciano, e un processo aspetta finché
+  non ce n'è.
+- **Cosa richiede**: una stima dalla misura di RookStudio stesso, 2,8 s a partita su un thread e circa 90 esercizi per
+  100 partite (54 vittorie e 36 salvezze sulle prime 100 partite del database di Lichess di gennaio 2013); il tempo è
+  per i thread scelti. Con il solo lato dei suoi nomi, contano solo le sue partite, e la metà degli esercizi.
+- **Il risultato**: una collezione che prende il nome dal database e dalle partite (*Esercizi · Lichess, gennaio 2013 ·
+  Elo 1800*: le parole del filtro, o quante partite sono state scelte), riempita man mano che la ricerca procede. I suoi
+  esercizi si risolvono come quelli delle altre collezioni, con la mossa del motore come quella da trovare; i loro
+  sbagliati vanno al ripasso del giorno (*Gli sbagliati vanno al ripasso*, selezionato all'inizio).
+
+*Avvia, in background* (Invio) la inizia. La sua scheda prende allora il posto del pannello: *La ricerca di esercizi è
+in corso* (o *è in pausa*, *aspetta mentre la Scacchiera analizza*, *aspetta: si gioca una partita in diretta*, *aspetta
+un core libero*), una barra, le partite fatte, gli esercizi trovati e il tempo rimasto (*1.240 partite su 17.018 · 931
+esercizi · circa 1 h 55 min rimasti*, dal suo ritmo una volta fatte alcune partite), *Pausa* (poi *Riprendi*), *Annulla
+(ciò che è stato trovato resta)*, *Risolvi quelli già trovati* e *La collezione*. *In corso* della Home ha la sua riga,
+e un clic riporta alla scheda, con *Annulla*; Ctrl+K ha *La ricerca di esercizi: pausa* (o *riprendi*), *La ricerca di
+esercizi: annulla* e *La ricerca di esercizi: risolvi quelli già trovati*.
+
+La ricerca aspetta mentre la pagina Scacchiera analizza (l'analisi, o quella di una partita), e mentre una delle sue
+partite su Lichess blocca gli aiuti (si veda [Fair play](#fair-play)); in pausa, lascia andare i suoi motori. Una sola
+ricerca alla volta: il pannello di un altro database dice quale è in corso, con *La sua collezione* e *Annullala (ciò
+che è stato trovato resta)*. Chiudere RookStudio la ferma, e al prossimo avvio riprende da dove era, con una partita in
+corso ripercorsa di nuovo, niente trovato due volte; il suo stato viene conservato nel file `exercise-hunt.json` del
+profilo. Un motore che fallisce la mette in pausa, con il motivo; eliminare la sua collezione la ferma. Alla fine, un
+avviso dice quanti esercizi sono stati trovati e dove, e il log conserva i conteggi dopo ogni filtro: le partite e le
+posizioni esaminate, quelle in cui una mossa decide, quelle rimaste senza le ricatture e le fughe forzate, quelle tenute
+per la conferma, gli esercizi (vittorie e salvezze) e quelli mancati nella partita, e il tempo del motore.
+
+Ogni esercizio conserva la sua partita (il suo database, il suo numero, la mossa, i giocatori, evento, data e
+risultato), cosa fa la sua mossa, la valutazione della mossa migliore e quella della seconda con quella mossa, la mossa
+giocata nella partita, la linea del motore, e al massimo quattro temi, dai fatti del commento della mossa migliore e
+della sua linea: i temi dei problemi di Lichess dove uno si adatta (*Forchetta*, *Inchiodatura*, *Pezzo in presa*,
+*Matto in 2*…) e alcuni propri di RookStudio (*Scacco*, *Donna guadagnata*, *Minaccia di matto*…), prima uno scacco.
+Niente esce dalla macchina.
 
 ### Woodpecker
-<!-- en: woodpecker f6b26853 -->
+<!-- en: woodpecker b20c5e45 -->
 
 *Come* *Woodpecker* risolve un set fisso in cicli, ciascuno con l'obiettivo di metà del tempo del precedente (il metodo
 di Axel Smith e Hans Tikkanen, *The Woodpecker Method*). *Un nuovo set…* lo estrae una volta per tutte: problemi del
@@ -4132,15 +4416,17 @@ quelli mai visti; o una collezione, intera o i suoi primi esercizi. Un solo set 
 
 Il primo ciclo non ha obiettivo: misura. Ogni ciclo mescola l'ordine; il suo orologio conta il tempo passato sui
 problemi, non le pause: Esc lo mette in pausa, e la riga della Home o la parte Problemi lo riprende da dove si era
-fermato. Un problema sbagliato mostra la sua soluzione e torna al ciclo successivo; non va al ripasso del giorno. Alla
-fine di un ciclo: i tempi e i giusti dei cicli, e il prossimo obiettivo (metà dell'ultimo, mai sotto i 10 secondi per
-problema) dopo due giorni di riposo, proposti e mai imposti; la Home dice quando il ciclo successivo è pronto. Un ciclo
-che tiene il suo obiettivo con il 95 % di giusti chiude il set. I set aspettano nella parte Collezioni con i loro cicli:
+fermato. Un problema sbagliato mostra la sua soluzione e torna al ciclo successivo; non va al ripasso del giorno. Alt+H
+dà i suggerimenti (si veda [Suggerimenti, un passo alla volta](#suggerimenti-un-passo-alla-volta)): il loro momento e la
+loro idea lasciano un problema giusto nel ciclo, il loro pezzo e la loro mossa lo rendono sbagliato. Alla fine di un
+ciclo: i tempi e i giusti dei cicli, e il prossimo obiettivo (metà dell'ultimo, mai sotto i 10 secondi per problema)
+dopo due giorni di riposo, proposti e mai imposti; la Home dice quando il ciclo successivo è pronto. Un ciclo che tiene
+il suo obiettivo con il 95 % di giusti chiude il set. I set aspettano nella parte Collezioni con i loro cicli:
 *Riprendi*, *Riavvia* (un nuovo ciclo 1), *Elimina…* (Ctrl+Z lo rimette). Il suo rating resta com'è. I set sono
 conservati nella cartella `puzzles/woodpecker` del profilo.
 
 ### I suoi errori come esercizi
-<!-- en: your-mistakes-as-exercises b0e75f68 -->
+<!-- en: your-mistakes-as-exercises 9d3a8305 -->
 
 Gli errori delle sue partite tornano come esercizi: la posizione prima della sua mossa, per trovare di meglio. Le sue
 partite sono quelle in cui gioca con uno dei suoi nomi (si veda [I suoi nomi](#i-suoi-nomi)), nei suoi database. Ognuna
@@ -4171,16 +4457,19 @@ del resoconto (un thread, il suo numero di nodi, partendo da una tabella vuota),
 0,3 pedoni rispetto alla migliore del resoconto, o mantiene una vittoria che il resoconto non segnerebbe. Il motore,
 l'albero e le sue note sono nascosti durante la domanda.
 
-- **Alt+H**: un suggerimento, la casa del pezzo da giocare in blu.
+- **Alt+H**: il suggerimento successivo (si veda [Suggerimenti, un passo alla
+  volta](#suggerimenti-un-passo-alla-volta)): il momento (quanto è costata la sua mossa nella partita), l'idea, il pezzo
+  cerchiato in blu, la mossa.
 - **Spazio**: «Non lo so»; viene mostrata la mossa del resoconto.
 - **Esc**: ferma; ciò a cui ha risposto viene conservato.
 
 Ogni risposta viene valutata da sola, come una posizione di repertorio: giusta al primo tentativo, *buona*; giusta dopo
-un suggerimento o dopo più di 20 secondi, *difficile*; sbagliata, *di nuovo*. Giusta: la linea del resoconto e quella
-della sua partita, cosa ha detto il resoconto della sua mossa, e quando l'esercizio torna; *Apri la partita a questa
-mossa* la apre nella pagina Scacchiera. Sbagliata: la sua mossa in arancione, la mossa del resoconto come freccia
-verde, e cosa ha trovato il motore dopo la sua; *Riprova* (Invio) la fa rigiocare senza contare di nuovo; un esercizio
-sbagliato torna qualche esercizio dopo, poi il giorno dopo.
+il momento, l'idea o il pezzo di un suggerimento, o dopo più di 20 secondi, *difficile*; giusta dopo che la mossa è
+stata mostrata, o sbagliata, *di nuovo*. Giusta: la linea del resoconto e quella della sua partita, cosa ha detto il
+resoconto della sua mossa, e quando l'esercizio torna; *Apri la partita a questa mossa* la apre nella pagina Scacchiera.
+Sbagliata: la sua mossa in arancione, la mossa del resoconto come freccia verde, e cosa ha trovato il motore dopo la
+sua; *Riprova* (Invio) la fa rigiocare senza contare di nuovo; un esercizio sbagliato torna qualche esercizio dopo, poi
+il giorno dopo.
 
 Gli esercizi da ripassare contano nel ripasso del giorno (si veda [Il ripasso del giorno](#il-ripasso-del-giorno)), *Solo i
 miei errori* li ripassa da soli; Ctrl+K ha *Ripassa i miei errori* ed *Esercizi dai miei errori*. Una posizione che il
@@ -4200,42 +4489,94 @@ nessuno. Il nome del suo account Lichess collegato conta da solo. Clicchi un nom
 partite se ne vanno, ma le loro schede vengono conservate, e tornano con essi se aggiunge di nuovo il nome.
 
 ### Indovinare le mosse
-<!-- en: guessing-the-moves e004de63 -->
+<!-- en: guessing-the-moves 2f61c9e2 -->
 
 **Indovina le mosse** rigioca una partita dei suoi database da un lato: a ognuna delle sue mosse, indovina quella
 giocata. Il motore dà un punteggio a ogni tentativo rispetto alla mossa della partita: *come la partita* 3 punti;
-*altrettanto buona* per il motore (al massimo 0,2 pedoni peggio, o meglio) 2; *giocabile* (al massimo 0,5 pedoni
-peggio) 1; altrimenti nessuno. È il motore di analisi, su un thread, un secondo per mossa; la mossa della partita viene
-cercata mentre pensa.
+*altrettanto buona* per il motore (al massimo 0,2 pedoni peggio, o meglio) 2; *giocabile* (al massimo 0,5 pedoni peggio)
+1; altrimenti nessuno. È il motore di analisi, su un thread, un secondo per ricerca: la posizione della domanda (le sue
+due mosse migliori) e la mossa della partita mentre pensa, poi il suo tentativo.
 
-*Una partita a caso* ne estrae una dal database scelto, attraverso un filtro: il filtro rapido della lista delle
-partite (giocatori, evento, un codice ECO, un anno) e l'Elo dei giocatori. Scelga il suo lato, poi *Inizia · una
-partita a caso* (Invio). Con *Le mosse di teoria passano da sole* (conservato per la volta successiva), si inizia a
-indovinare dove la partita lascia le mosse che molte partite dei suoi database hanno giocato (il loro albero delle
-aperture). *La partita della pagina Scacchiera* fa indovinare la partita mostrata dalla sua posizione, per il lato al
-tratto: Ctrl+K *Indovina le mosse* nella pagina Scacchiera.
+*Una partita a caso* ne estrae una dal database scelto, attraverso un filtro: il filtro rapido della lista delle partite
+(giocatori, evento, un codice ECO, un anno) e l'Elo dei giocatori. Scelga il suo lato, poi *Inizia · una partita a caso*
+(Invio). Le mosse che molte partite dei suoi database hanno giocato (il loro albero delle aperture) sono teoria: con *Le
+mosse di teoria passano da sole* (conservato per la volta successiva), si inizia a indovinare dove la partita le lascia;
+senza spunta, vengono chieste lo stesso, ma non contate (*teoria (nei suoi database): non contata*). *La partita della
+pagina Scacchiera* fa indovinare la partita mostrata dalla sua posizione, per il lato al tratto: Ctrl+K *Indovina le
+mosse* nella pagina Scacchiera.
 
 La partita occupa la pagina Scacchiera, la cui colonna diventa quella di Indovina le mosse; la partita non viene
 modificata, e le sue mosse successive non vengono mostrate. Dopo ogni tentativo: la sua mossa come freccia blu, quella
 della partita come freccia verde, i punti ed entrambe le valutazioni; la partita prosegue da sola dopo un momento
-(subito con Invio), con la risposta dell'avversario giocata, e tocca di nuovo a lei. Sotto: ogni tentativo con i
-suoi punti, e il punteggio finora. Alla fine: i suoi punti, quanti tentativi erano la mossa della partita, i pedoni
-persi in media per mossa, e le mosse che le sono costate di più (un clic mostra la loro posizione); tutta la partita è
-sulla scacchiera, ← e → la percorrono. Ogni partita indovinata viene conservata nella cartella `guess` del profilo; la
-pagina Allenamento mostra i punti dell'ultima.
+(subito con Invio), con la risposta dell'avversario giocata, e tocca di nuovo a lei. Sotto: ogni tentativo con i suoi
+punti; in alto, il punteggio finora e la sua percentuale.
+
+**Un tentativo che vale 0 o 1** e che non è la mossa della partita mostra perché: il tentativo giocato, le sue case in
+arancione, la risposta del motore in rosso, e *Perché:* quella risposta e la linea dopo di essa, quattro mosse al
+massimo, con la valutazione, e cosa perde il tentativo quando è un matto o materiale (*Perché: 20…Qxf6 21.Kh1 Kf8
+22.Rxd7 (−5.99)*). *Un secondo tentativo* (Invio) gioca un'altra mossa al suo posto, che vale i suoi punti meno uno, 2
+al massimo; la stessa mossa di nuovo viene rifiutata. *Mostra la mossa* (Spazio) mostra la mossa della partita, e il
+primo tentativo conserva i suoi punti. Una mossa che alla fine non vale nulla, mostrata o dopo un secondo tentativo
+fallito, torna nel ripasso del giorno come una mossa sbagliata nella visita guidata (si veda [Il ripasso del
+giorno](#il-ripasso-del-giorno)): la posizione prima della mossa della partita, con da trovare la mossa della partita o
+una altrettanto buona; una posizione che ha già la sua scheda la conserva.
+
+**Un suggerimento** (Alt+H) sale la scala (si veda [Suggerimenti, un passo alla
+volta](#suggerimenti-un-passo-alla-volta)), dalla ricerca della domanda: un punto in meno sulla mossa per ogni passo
+mostrato. Quando la mossa della partita non è la migliore del motore, la scala porta alla mossa della partita, senza il
+momento. **Una pausa** (P, o *Pausa · analizza · P*) apre la scheda Analisi e il motore sulla posizione della domanda,
+con le mosse successive della partita ancora nascoste; le mosse giocate nel frattempo sono dell'analisi, non della
+partita, e ← e → le percorrono. Di nuovo P, o Esc, torna alla domanda (*Torna a indovinare · P*); il tempo della pausa
+non viene contato, e una sua partita in diretta su Lichess la chiude.
+
+Alla fine: la percentuale dei punti e la sua parola, *Maestro* dal 90 %, *Esperto* dall'80, *Giocatore di circolo forte*
+dal 70, *Giocatore di circolo* dal 55, altrimenti *Principiante* (nessuna stima Elo: i punti non sono calibrati su un
+Elo); i suoi punti, quanti tentativi erano la mossa della partita, i pedoni persi in media per mossa, il tempo, pause
+escluse; le mosse tattiche trovate tra quelle incontrate, gli errori perdenti, i secondi tentativi e quanti sono
+riusciti (una mossa altrettanto buona di quella della partita, o quella della partita), i suggerimenti, e le mosse di
+teoria non contate; poi le mosse che le sono costate di più, compreso un primo tentativo corretto da un secondo (un clic
+mostra la loro posizione). Una mossa tattica è una mossa della partita che è la migliore del motore, con la seconda
+migliore peggiore di 1,5 pedoni o più, e che non è né una ricattura sulla casa appena presa né una fuga dallo scacco con
+tre mosse o meno: trovata quando il suo tentativo ha ottenuto 2 o 3 punti. Un errore perdente è un tentativo che perde 2
+pedoni o più rispetto alla mossa della partita, o trasforma una vittoria in patta o una patta in sconfitta. Tutta la
+partita è sulla scacchiera, ← e → la percorrono; Invio o Esc torna alla pagina Allenamento. Ogni partita indovinata
+viene conservata nella cartella `guess` del profilo con questi conteggi; la pagina Allenamento mostra la percentuale e
+la parola dell'ultima.
+
+### Indovinare la prossima mossa di una partita in diretta
+<!-- en: guessing-a-live-games-next-move 484b6e8a -->
+
+Mentre la pagina Scacchiera segue una partita in diretta (*Segui sulla scacchiera*, dal mosaico di una trasmissione, da
+Lichess TV o dalle partite di un giocatore seguito), *Indovina la prossima mossa · Maiusc+Alt+G* nella sua colonna,
+Maiusc+Alt+G o Ctrl+K *Indovina la prossima mossa* attiva il gioco. Una mossa giocata sulla scacchiera all'ultima
+posizione della partita è allora il suo tentativo per la mossa successiva: mostrata in blu, mai inserita nella partita,
+e modificabile finché non arriva la mossa; una mossa in un'altra posizione viene rifiutata (*prima «Torna alla
+diretta»*). Quando arriva la mossa, il motore di analisi dà un punteggio al tentativo in background con la scala di
+Indovina le mosse (come giocata 3, altrettanto buona 2, giocabile 1), circa un secondo per posizione, su un thread
+(*Giocata: 12.Ng3 · lei: 12.Bc2 · altrettanto buona per il motore (12.Bc2 +0.11, 12.Ng3 +0.12) · 2 punti*); un tentativo
+che era la mossa giocata ha i suoi 3 punti senza il motore. Le mosse che arrivano più in fretta di quanto il motore le
+pesi aspettano, quattro al massimo, le più vecchie escluse oltre quel numero, e la striscia lo dice.
+
+La striscia conta i tentativi di questa partita, quelli come giocata e i loro punti, e i tentativi del turno, conservati
+con la trasmissione nel file `guess/live.json` del profilo. Un clic su *attivo*, di nuovo Maiusc+Alt+G o Ctrl+K *Smetti
+di indovinare la prossima mossa* lo disattiva; lo stesso fa la fine del seguire, o una sua partita che va in diretta su
+Lichess. Richiede un motore di analisi; a Lichess non viene chiesto nient'altro. Maiusc+Alt+G è un tasto di
+*Impostazioni* > *Tasti*.
 
 ### Finali contro le tablebase
-<!-- en: endgames-against-the-tables 6ded57cf -->
+<!-- en: endgames-against-the-tables 424463f5 -->
 
 La parte **Finali** è un catalogo di finali da vincere o da tenere, giocati contro le tablebase: diciotto, in quattro
-gruppi. *Matti elementari*: la donna, la torre, i due alfieri, alfiere e cavallo. *Pedoni*: l'opposizione, la regola
-del quadrato, il pedone passato lontano, la manovra di Réti. *Torri*: Lucena, Philidor, Vancura, torre contro pedone,
-torre e due pedoni contro torre. *Pezzi e donna*: donna contro torre, donna contro pedone, l'alfiere sbagliato, torre
-contro alfiere, alfiere contro cavallo. Ognuno dice cosa chiede (*matto*, *vittoria* o *tenere la patta*) e a che punto
-sei: *da fare*, *fatto*, *fatto in 9 (le tablebase: 7)* per un matto, *da rifare* dopo un errore. Uno a cui le
-tablebase disponibili non sanno rispondere è in grigio, con i suoi pezzi indicati (si veda [Tablebase per i
-finali](#tablebase-per-i-finali)); passi il mouse su uno per l'idea che lo vince o lo tiene. Un clic lo gioca; poi ↑ e
-↓ ne scelgono un altro e Invio lo gioca. Ctrl+K ha *Finale: Lucena* e gli altri.
+gruppi. *Matti elementari*: la donna, la torre, i due alfieri, alfiere e cavallo. *Pedoni*: l'opposizione, la regola del
+quadrato, il pedone passato lontano, la manovra di Réti. *Torri*: Lucena, Philidor, Vancura, torre contro pedone, torre
+e due pedoni contro torre. *Pezzi e donna*: donna contro torre, donna contro pedone, l'alfiere sbagliato, torre contro
+alfiere, alfiere contro cavallo. Ognuno dice cosa chiede (*matto*, *vittoria* o *tenere la patta*) e a che punto è: *da
+fare*, *fatto*, *fatto in 9 (le tablebase: 7)* per un matto, *da rifare* dopo un errore. Uno a cui le tablebase
+disponibili non sanno rispondere è in grigio, con i suoi pezzi indicati (si veda [Tablebase per i
+finali](#tablebase-per-i-finali)); passi il mouse su uno per l'idea che lo vince o lo tiene. Un clic lo gioca; poi ↑ e ↓
+ne scelgono un altro e Invio lo gioca. *lezione ›*, alla fine di ogni riga, apre la sua lezione nella parte Corsi, con
+le sue posizioni spiegate una per una (si veda [Corsi](#corsi)); la scheda della parte in Oggi le conta (*18 lezioni in
+Corsi*). Ctrl+K ha *Finale: Lucena* e gli altri.
 
 **Un finale** occupa la pagina Scacchiera, la cui colonna diventa quella del finale, come fanno i problemi; la partita
 sulla scacchiera aspetta tra le partite recenti. Gioca dal suo lato; le tablebase rispondono a ogni mossa con quella
@@ -4245,7 +4586,10 @@ tablebase (*Le tablebase: vince il Bianco*), e a che distanza, le mosse al matto
 le mosse al massimo prima di una cattura o di una mossa di pedone.
 
 - **Ctrl+Z**: ritira la sua ultima mossa e la risposta delle tablebase.
-- **Alt+H**: la mossa giusta, come freccia verde; il finale conta allora come fatto con aiuto.
+- **Alt+H**: il suggerimento successivo (si veda [Suggerimenti, un passo alla
+  volta](#suggerimenti-un-passo-alla-volta)): il momento (il verdetto delle tablebase e quante mosse lo mantengono:
+  *Vittoria: 3 mosse la mantengono.*), l'idea del finale, poi la mossa giusta come freccia verde. Il momento e l'idea
+  sono gratuiti; dopo la mossa, il finale conta come fatto con aiuto.
 - **Ricomincia**: torna all'inizio. **Esc**: ferma.
 
 Ogni mossa viene giudicata subito. Una che trasforma una vittoria in patta, o una patta in sconfitta, è un errore: le
@@ -4333,6 +4677,63 @@ pezzi si muovano, poi una domanda: quale pezzo c'è su una casa che hanno cambia
 pezzo come lo scrive il FEN (*N* un cavallo bianco, *n* uno nero, *-* una casa vuota); la scacchiera mostra poi la
 posizione dopo le mosse. Dieci linee per serie.
 
+### Traguardi
+<!-- en: achievements ddf969e5 -->
+
+La parte **Traguardi**, l'ultima della pagina Allenamento, fa del suo allenamento delle tappe in tutti i suoi tipi:
+undici traguardi di tre livelli ciascuno, *bronzo*, *argento* e *oro*, ognuno una cifra a cui puntare (altri programmi
+li chiamano badge). Il suo titolo conta i livelli ottenuti (*12 traguardi su 33*, poi quelli di ogni medaglia). Una riga
+per ciascuno dà ciò che conta, le sue tre soglie come medaglie, piene una volta ottenute (sotto il mouse, quando è stata
+ottenuta, o cosa manca ancora), e a che punto è: una barra fino al livello successivo e poche parole (*miglior serie 19
+· ancora 6 per argento*, *12 di 18*, *non ancora*), con ciò che resta indicato una volta arrivato a tre quarti del
+percorso.
+
+- **Serie di problemi al primo tentativo** (10, 25, 50): la sua sequenza più lunga di problemi in una serie, offline,
+  ciascuno giusto al primo tentativo senza suggerimenti. I problemi di Lichess online e il ripasso del giorno vengono
+  saltati, e qualsiasi altra risposta chiude la sequenza; corse, collezioni e Woodpecker hanno cifre proprie.
+- **Rating dei problemi** (1600, 1900, 2200): il rating di RookStudio dei suoi problemi offline com'è ora (si veda
+  [Problemi](#problemi)), non il suo rating Lichess.
+- **Woodpecker** (1, 3, 7): i cicli completati, contando ogni set (si veda [Woodpecker](#woodpecker)).
+- **Finali padroneggiati** (6, 12, 18): i finali della parte Finali vinti o tenuti una volta contro le tablebase senza
+  errori e senza aiuto (una mossa ritirata, la mossa di un suggerimento, *Vedi la vittoria*), sui loro diciotto.
+- **I miei errori capiti** (25, 100, 250): gli esercizi dei suoi errori che sa.
+- **Repertorio imparato** (50, 200, 500): le posizioni dei suoi repertori che sa, contando ogni repertorio.
+- **Partite analizzate** (10, 50, 200): le sue partite, con i suoi nomi (si veda [I suoi nomi](#i-suoi-nomi)), che hanno
+  un resoconto, fatto nella pagina Scacchiera o in background, come le trova *I miei errori*.
+- **Buon indovino** (1, 5, 20): partite di *Indovina le mosse* con il 70 % dei punti o più: *Giocatore di circolo
+  forte*, *Esperto* o *Maestro*.
+- **Corsi completati** (1, 5, 20): partite di un corso con ogni domanda con risposta, anche quelle delle lezioni sui
+  finali.
+- **Calcolo** (10, 50, 200): esercizi di calcolo risolti, con almeno metà dei loro punti; un esercizio risolto di nuovo
+  conta una volta.
+- **Regolarità** (7, 30, 100): la sua sequenza più lunga di giorni di allenamento di fila. Un giorno di allenamento è
+  quello del ripasso del giorno, dalle 4 del mattino alle 4 del mattino, con almeno una risposta di qualsiasi tipo:
+  problemi e corse, collezioni, Woodpecker, finali, i suoi errori, i suoi repertori, partite indovinate, corsi, calcolo,
+  posizioni giocate con un obiettivo, visione della scacchiera. La sua sequenza attuale, indicata accanto, prosegue
+  finché oggi non ha ancora allenamento.
+
+Un esercizio o una posizione che sa è uno a cui ha risposto giusto da quando era nuovo, o dall'ultima volta che l'ha
+sbagliato: oltre i suoi primi passi di apprendimento nella ripetizione dilazionata. Sbagliato di nuovo, non è più saputo
+finché non risponde giusto. Un livello raggiunto è ottenuto per sempre: non viene mai tolto, anche quando la sua cifra
+scende (un rating che cala). Al primo conteggio, i livelli già raggiunti vengono assegnati subito, senza dire nulla.
+
+**Nella parte Oggi**, una striscia sotto le schede dà l'ultimo livello ottenuto e quando (*Finali padroneggiati ·
+argento (12 senza errori) · ieri*), *il più vicino*, il livello a cui è più vicino, secondo la parte del percorso
+compiuta dal suo livello al successivo (*il più vicino: Partite analizzate, argento · 48/50*), e *12 su 33 · tutti i
+traguardi*; un clic porta alla parte. **Nella pagina Home**, un livello ottenuto oggi si annuncia una volta in *In
+corso* (*Nuovo traguardo: Finali padroneggiati, argento (12 senza errori)*, con *· e altri 2* quando ne sono arrivati
+diversi lo stesso giorno): un clic apre la parte e la riga se ne va, altrimenti se ne va al giorno di allenamento
+successivo. Nessun suono, nessuna finestra; aspetta mentre si gioca in diretta una delle sue partite su Lichess.
+
+*Nascondi i traguardi* li toglie dalla pagina Home e dalla parte Oggi: vengono ancora contati, e la parte resta, con
+*Mostra i traguardi* per farli tornare. Ctrl+K ha *Traguardi* e *Nascondi i traguardi*, o *Mostra i traguardi*.
+
+Tutto viene contato sul suo computer, in background, dai registri che il suo allenamento già conserva, ogni volta che la
+pagina Allenamento o la pagina Home diventa visibile; niente esce dalla macchina, e non serve alcun account. Il file
+`achievements.json` del profilo conserva i livelli ottenuti e quando, se sono nascosti, cosa ha detto la Home, e i
+giorni di allenamento visti: un giorno una volta contato resta, perché alcuni registri conservano solo il loro ultimo
+giorno.
+
 ## La pagina Gioca
 <!-- en: the-play-page 7168b30b -->
 
@@ -4348,7 +4749,7 @@ gioca in diretta su Lichess, la pagina lo dice e non avvia nessuna partita contr
 play](#fair-play)).
 
 ### Contro un motore
-<!-- en: against-an-engine 1cf4f880 -->
+<!-- en: against-an-engine 62bdf04e -->
 
 La scelta viene conservata per la partita successiva: una volta fatta, basta *Gioca* (Invio).
 
@@ -4370,20 +4771,28 @@ La scelta viene conservata per la partita successiva: una volta fatta, basta *Gi
   dalla prima mossa.
 - **Lei**: Bianco, Nero o a caso; l'orologio, minuti e un incremento, *Lo stesso per entrambi* o, senza spunta, quello
   proprio del motore (tempo diseguale); dalla posizione iniziale, o da quella della pagina Scacchiera.
-- **L'handicap**: ciò che il motore dà all'inizio: niente, il suo pedone f, il suo cavallo b, la sua torre a (e con
-  essa l'arrocco da quel lato) o la sua donna; un pezzo che non ha dove inizia è in grigio, e Chess960 non ne ha.
-  *Ritirare una mossa* (permesso, a meno che non tolga la spunta) e *Suggerimenti* (3 a partita) sono anch'essi
-  handicap, conteggiati.
+- **L'handicap**: ciò che il motore dà all'inizio: niente, il suo pedone f, il suo cavallo b, la sua torre a (e con essa
+  l'arrocco da quel lato) o la sua donna; un pezzo che non ha dove inizia è in grigio, e Chess960 non ne ha. *Ritirare
+  una mossa* (permesso, a meno che non tolga la spunta) e *Suggerimenti* (3 a partita) sono anch'essi handicap,
+  conteggiati.
+- **L'avviso**: *Avvisami prima di una mossa perdente*, disattivato all'inizio, trattiene una mossa che perde 2 pedoni o
+  più rispetto alla migliore, o cambia il risultato atteso, prima che il motore la veda (si veda [La partita contro un
+  motore](#la-partita-contro-un-motore)). È in grigio mentre si gioca una delle sue partite su Lichess, e una partita su
+  Lichess, classificata o amichevole, non lo ha mai (fair play). Ctrl+K *Avvisami prima di una mossa perdente*, o *Non
+  avvisarmi più prima di una mossa perdente*.
+- **L'obiettivo**: *Nessuno: una partita*, o una posizione da giocare fino in fondo con un obiettivo, con ogni sua mossa
+  valutata (si veda [Giocare una posizione](#giocare-una-posizione)).
 
 La partita conta nel budget dei core (i thread del motore, come per una partita giocata dalla scacchiera); la pagina
 dice quando la macchina è piena.
 
 ### La partita contro un motore
-<!-- en: the-game-against-an-engine bfdb25dc -->
+<!-- en: the-game-against-an-engine 30bd67c2 -->
 
 *Gioca* porta la partita nella pagina Scacchiera, in una vista per lo studio: la scacchiera girata dal suo lato, gli
 orologi che corrono nelle strisce dei giocatori (quella del motore con la sua forza), e sopra la colonna la scheda della
-partita: a chi tocca, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+Z*, *Suggerimento · Alt+H*, *Ferma*.
+partita: a chi tocca, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+Z*, *Suggerimento · Alt+H (ne restano 3)*,
+*Ferma*.
 
 - Giochi le sue mosse sulla scacchiera, o le digiti: la prima lettera di una mossa apre il campo, Invio la gioca.
 - **Gli aiuti sono nascosti fino alla fine**: le schede Analisi, Albero, Riferimenti e Domande, l'analisi (Alt+A), la
@@ -4392,8 +4801,20 @@ partita: a chi tocca, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+
   scheda nascosta, li restituisce durante la partita, che viene allora segnata *con aiuti*.
 - *Ritira la mossa* (Ctrl+Z) ritira la sua ultima mossa e la risposta del motore, o la sua mossa mentre il motore
   pensa, con gli orologi come erano prima: conteggiato, e scritto nella partita.
-- *Suggerimento* (Alt+H): quando tocca a lei, la mossa del motore di analisi dopo un secondo di ricerca, come freccia
-  verde; tre a partita, conteggiati e scritti nella partita.
+- *Suggerimento* (Alt+H): quando tocca a lei, la scala dei suggerimenti da un secondo di ricerca del motore di analisi
+  (si veda [Suggerimenti, un passo alla volta](#suggerimenti-un-passo-alla-volta)): il momento, l'idea, il pezzo
+  cerchiato in blu, poi la mossa come freccia verde, di nuovo Alt+H per ogni passo. Tre posizioni a partita: i passi
+  saliti in una contano come un suggerimento, scritto nella partita.
+- **L'avviso prima di una mossa perdente**, quando scelto nella pagina Gioca: mentre lei pensa, il motore di analisi
+  pesa ogni mossa legale, su un thread, e si ferma mentre il motore gioca. Una mossa che gioca va al motore a meno che
+  non perda 2 pedoni o più rispetto alla migliore, o trasformi una vittoria in patta o in sconfitta, o una patta in
+  sconfitta (una vittoria sopra il 90 % delle probabilità, una patta tra il 30 e il 70 %, una sconfitta sotto il 10 %,
+  così che un piccolo cambiamento non superi una soglia); una mossa che mantiene una vittoria non viene mai trattenuta.
+  Una mossa trattenuta resta come freccia arancione, e una fascia sopra la scacchiera dice cosa perde e la risposta del
+  motore (*12.Bg5 perde un pezzo: 12…hxg5.*): *Ci ripensi · Esc* la ritira, con l'avviso contato; *La giochi comunque ·
+  Invio* la gioca, e la partita dice *Giocata nonostante l'avviso.* dopo di essa. Una mossa giocata prima che la ricerca
+  sia abbastanza profonda la aspetta 1,5 secondi al massimo (*La sua mossa viene pesata prima che il motore la veda…*),
+  con il suo orologio che corre. La scheda conta gli avvisi finora.
 - *Proponi patta*: il motore risponde con la sua prossima mossa. Accetta la patta quando sta per subire matto o sta
   chiaramente peggio, o quando non sta meglio dopo 20 mosse giocate; una mossa delle sue aperture la rifiuta.
 - *Abbandona…* chiede Invio, o un secondo clic, entro pochi secondi; *Ferma* chiude la partita senza risultato,
@@ -4406,14 +4827,15 @@ scacchiera nel frattempo lascia proseguire la sua, con il suo orologio che corre
 partita* la riporta.
 
 ### Dopo la partita
-<!-- en: after-the-game 44d80f6b -->
+<!-- en: after-the-game fc286011 -->
 
 Alla fine, gli aiuti tornano, e la scheda dice come è finita la partita (*Patta: triplice ripetizione alla mossa 34*),
-contro cosa e come: la forza, il suo colore, l'orologio, le mosse ritirate, i suggerimenti, con o senza aiuti. La
-partita viene salvata nel database **Le mie partite contro i motori**, creato alla prima partita, con le sue
+contro cosa e come: la forza, il suo colore, l'orologio, le mosse ritirate, i suggerimenti, gli avvisi, con o senza
+aiuti. La partita viene salvata nel database **Le mie partite contro i motori**, creato alla prima partita, con le sue
 impostazioni nei suoi tag: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`,
 `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, con la posizione
-iniziale), `Takebacks`, `Hints`, `Aids`. Ctrl+S la rimette lì dopo una modifica.
+iniziale), `Takebacks`, `Hints`, `Warnings` (quando l'avviso era attivo), `Aids`. Ctrl+S la rimette lì dopo una
+modifica.
 
 - *Esaminala* (Invio): l'analisi della partita, come fa Alt+G (si veda [Il resoconto di una
   partita](#il-resoconto-di-una-partita)); una volta fatto il resoconto, i suoi errori in essa diventano esercizi (si veda
@@ -4424,9 +4846,68 @@ iniziale), `Takebacks`, `Hints`, `Aids`. Ctrl+S la rimette lì dopo una modifica
 - *Chiudi*: la partita resta sulla scacchiera come qualsiasi partita.
 
 Sotto, **le sue partite contro quel motore a quel livello**: vinte, patte e perse, quelle con aiuti a parte e non
-contate, e dove ha perso l'ultima (*un finale di torre*), con l'indicazione se è tra i suoi esercizi. Il livello
-successivo si sceglie lì o nella pagina Gioca: niente sale da solo. Ogni partita è anche una riga del file
-`play/games.jsonl` del profilo.
+contate, quelle in cui una mossa è stata trattenuta dall'avviso e le posizioni giocate con un obiettivo contate a parte,
+e dove ha perso l'ultima (*un finale di torre*), con l'indicazione se è tra i suoi esercizi. Il livello successivo si
+sceglie lì o nella pagina Gioca: niente sale da solo. Ogni partita è anche una riga del file `play/games.jsonl` del
+profilo.
+
+### Giocare una posizione
+<!-- en: playing-a-position d04ba74d -->
+
+Una posizione delle sue partite, di uno studio o di un libro si può giocare fino in fondo contro il motore con un
+obiettivo, con ogni sua mossa valutata subito rispetto alla migliore del motore. Ctrl+K *Gioca questa posizione contro
+il motore* nella pagina Scacchiera, o la scheda *Gioca una posizione* della parte Oggi, apre la pagina Gioca con la
+posizione della pagina Scacchiera, e lei gioca il lato al tratto. La sua scheda **L'obiettivo** ne propone uno una volta
+che il motore di analisi ha guardato l'inizio per un secondo, su un thread: da +3 per lei, *Vittoria*; da +1, *Mantenere
+il vantaggio*; altrimenti *Tenere la patta*. Un clic lo cambia, o ne cambia la durata (*Durata*), e *Nessuno: una
+partita* gioca una partita normale; *Gioca* (Invio) avvia. Un obiettivo richiede un motore per l'analisi, e Chess960 non
+ne ha.
+
+- **Vittoria**: fino al matto, o a una vittoria che le tablebase sul suo disco confermano; giocata fino alla fine.
+  Fallito con una patta o una sconfitta, o quando la valutazione resta sotto +1 per 3 sue mosse di fila.
+- **Mantenere il vantaggio**, su 4, 8, 12 (proposto) o 20 sue mosse, o fino alla fine: raggiunto una volta giocate con
+  la valutazione ancora +1 o più dopo l'ultima, o con una vittoria prima; fallito sotto +1 per 3 mosse di fila, sotto +1
+  alla fine, o con una patta o una sconfitta.
+- **Tenere la patta**, sulle stesse durate: raggiunto con una patta, per regola o d'accordo, con una vittoria, o una
+  volta giocate le mosse con la valutazione ancora −1 o più dopo l'ultima; fallito con una sconfitta, sotto −1 per 3
+  mosse di fila, o sotto −1 alla fine.
+
+La valutazione è quella del motore di analisi dopo ogni sua mossa. Fino alla fine, *Mantenere il vantaggio* si raggiunge
+con una vittoria e *Tenere la patta* con una patta o una vittoria.
+
+Si gioca come qualsiasi partita contro un motore (si veda [La partita contro un motore](#la-partita-contro-un-motore)),
+sempre con i suoi tre suggerimenti. Mentre lei pensa, il motore di analisi pesa ogni mossa, su un thread, mai mentre il
+motore gioca; una mossa giocata prima che potesse giudicarla la aspetta 1,5 secondi al massimo. La colonna mostra
+l'obiettivo, a che punto è (*4 di 12 mosse*), la valutazione all'inizio, un avviso mentre lei è sotto la soglia (*sotto
++1 per 2 mosse su 3*), e una riga per ogni sua mossa: il suo voto, *la migliore*, *eccellente*, *buona*, *imprecisione*,
+*errore* o *svarione*, e i pedoni che ha perso, con *La migliore: 11.O-O-O (+2.80)* da un'imprecisione in su; poi cosa
+ha cambiato, e cosa ha cambiato la risposta del motore, solo quando cambia un fatto: una minaccia di matto, il
+materiale, una forchetta, una minaccia di guadagnare un pezzo, un'inchiodatura creata o tolta, l'arrocco e il riparo del
+re, pedoni passati, isolati, doppiati e arretrati, un vantaggio di sviluppo, una torre su una colonna aperta o in
+settima traversa, un cavallo in avamposto (*Inchioda il cavallo in f6 contro la donna in e7.*). Il voto è il giudizio
+del resoconto (si veda [Il resoconto di una partita](#il-resoconto-di-una-partita)): le probabilità che una mossa costa
+rispetto alla migliore, 5 punti un'imprecisione, 10 un errore, 15 uno svarione, o ciò che costa alla posizione; la mossa
+del motore stesso è la migliore, una mossa che perde meno di 2 punti eccellente, le altre buone. Ciò che è cambiato
+viene dai fatti del commento, senza modello linguistico. Una mossa giocata prima che il motore potesse pesarla è *non
+valutata*. Ctrl+Z ritira una mossa, conteggiata, e il suo voto sparisce; Esc (*Rinuncia all'obiettivo · Esc*, al posto
+di *Ferma*) chiude la partita lì, salvata così com'è, con le sue mosse valutate. Una volta deciso l'obiettivo, la
+partita si ferma.
+
+Alla fine: l'obiettivo raggiunto o no, e perché (*sotto +1 per 3 sue mosse di fila (mosse da 9 a 11 dell'obiettivo)*);
+la valutazione all'inizio e dopo la sua ultima mossa; la sua precisione, come la misura il resoconto di una partita; il
+conteggio di ogni voto, i suggerimenti e le mosse ritirate; *Cosa è cambiato, in breve*; e *Da ripassare*, i suoi errori
+e svarioni. *Gioca di nuovo da qui* (Invio) gioca lo stesso inizio con lo stesso obiettivo e la stessa durata contro lo
+stesso motore, *Apri la partita sulla Scacchiera* chiude la fine, *Esaminala* analizza la partita. La partita viene
+conservata con le sue altre partite contro i motori, con i tag `Goal` (`keep the advantage, 12 moves`,
+`win, to the end`) e `GoalResult` (`reached`, `not reached`), e contata a parte nei risultati del livello (*2 posizioni
+giocate con un obiettivo, contate a parte: obiettivo raggiunto in 1*); chiudere RookStudio durante la partita conserva
+il suo obiettivo e i suoi voti per il prossimo avvio.
+
+La posizione prima di ogni errore o svarione diventa una scheda del ripasso del giorno (si veda [Il ripasso del
+giorno](#il-ripasso-del-giorno)), una per posizione, conservata nel file `play/positions.json` del profilo: torna nel
+suo giorno, giocata da lì contro il motore con lo stesso obiettivo su 4 mosse (una *Vittoria* è raggiunta quando la
+valutazione è ancora +3 o più dopo di esse), valutata *buona* quando l'obiettivo è raggiunto senza errori né
+suggerimenti, *difficile* con uno dei due, *di nuovo* quando non è raggiunto.
 
 ### Su Lichess
 <!-- en: on-lichess 37d530b3 -->

@@ -397,7 +397,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 24264afa -->
+<!-- en: keyboard-shortcuts f4e5b147 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -452,7 +452,7 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | L'Échiquier d'étude | La partie précédente, la suivante de la liste d'où elle vient |
 | <kbd>Ctrl</kbd>+<kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | La partie d'un événement sur l'Échiquier d'étude | L'enregistrer et ouvrir la suivante à saisir ; la partie précédente, la suivante, dans l'ordre des rondes et des échiquiers |
 | <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>C</kbd> | L'Échiquier d'étude | Le diagramme de la position dans le presse-papiers, en image |
-| <kbd>Alt</kbd>+<kbd>H</kbd> | L'Échiquier d'étude | Déplier les en-têtes de la partie (un indice pendant une partie contre un moteur) |
+| <kbd>Alt</kbd>+<kbd>H</kbd> | L'Échiquier d'étude | Déplier les en-têtes de la partie (pendant un exercice ou une partie contre un moteur : l'indice suivant) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | L'Échiquier d'étude | Les onglets Notation, Analyse, Arbre, Références, Questions et Finales |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | L'Échiquier d'étude | L'assistant commente le coup |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | Pendant l'enregistrement d'une leçon | Un nouveau chapitre ; <kbd>Entrée</kbd> garde son titre, <kbd>Échap</kbd> son nom par défaut |
@@ -485,21 +485,39 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Entrée</kbd> | L'onglet *Entraînement* d'un répertoire | Commencer l'entraînement sur le répertoire affiché |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Entrée</kbd> | Le catalogue des ouvertures | Choisir une famille ou une variante ; ouvrir la famille, revenir aux familles ; montrer la variante sur la page Échiquier |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le catalogue des ouvertures | Chercher un nom ou des coups ; retirer les coups ajoutés au répertoire |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Une séance d'entraînement | Un indice, « Je ne sais pas », arrêter |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Une séance d'entraînement | L'indice suivant, « Je ne sais pas », arrêter |
 | <kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Une séance d'entraînement | La position suivante, ou de nouveau après une mauvaise réponse ; retirer un coup ajouté au répertoire |
 | <kbd>Entrée</kbd> | La page Entraînement | Tout réviser ; ou lancer les problèmes une fois l'un de leurs choix cliqué |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Une série de problèmes | Un indice, « Je ne sais pas », arrêter |
+| <kbd>Entrée</kbd> | Les cours de la page Entraînement | Reprendre le dernier cours en cours |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | La question d'un cours | L'indice suivant (celui de l'auteur d'abord), arrêter |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Fin</kbd> | La question d'un cours | Parcourir les coups lus avant elle ; revenir à la question |
+| <kbd>Entrée</kbd>, <kbd>←</kbd> <kbd>→</kbd> | La réponse d'un cours | La question suivante ; parcourir la variante de l'annotateur affichée, ou la partie |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd>, <kbd>Suppr</kbd> | Une question en cours d'écriture dans la notation | La garder ; laisser le coup tel qu'il était ; retirer la question (aucun champ en cours d'écriture) |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Une série de problèmes | L'indice suivant, « Je ne sais pas », arrêter |
 | <kbd>Entrée</kbd>, <kbd>→</kbd> | Une série de problèmes | Le problème suivant, ou de nouveau après une mauvaise réponse ; la solution un coup à la fois |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Un exercice de vos erreurs | Un indice, « Je ne sais pas », arrêter |
+| <kbd>Entrée</kbd>, <kbd>Retour arrière</kbd>, <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> | Calcul, les candidats | Ajouter le coup tapé ; retirer le dernier ; les candidats sont prêts |
+| <kbd>Tab</kbd>, <kbd>Maj</kbd>+<kbd>Tab</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Calcul, les lignes | La ligne suivante, la précédente ; le verdict au bout de la ligne |
+| <kbd>Maj</kbd> maintenue, <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> | Calcul, les lignes | La position au bout de la ligne active (un appui bref : 2 secondes) ; vérifier |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | Calcul | Le moment, puis l'idée ; arrêter (pendant que le moteur vérifie : revenir aux lignes) |
+| <kbd>Entrée</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Origine</kbd> | Calcul, le verdict | Un autre exercice ; parcourir la ligne affichée ; revenir à l'exercice |
+| <kbd>Entrée</kbd> | La section Collections | Ouvrir la collection choisie |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La page d'une collection | Résoudre ses exercices (seulement les manqués, quand c'est choisi) ; revenir aux collections |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Le panneau *Tirer des exercices…* | Lancer la recherche en arrière-plan ; fermer le panneau |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Espace</kbd>, <kbd>Échap</kbd> | Un exercice de vos erreurs | L'indice suivant, « Je ne sais pas », arrêter |
 | <kbd>Entrée</kbd> | Un exercice de vos erreurs | L'exercice suivant, ou de nouveau après une mauvaise réponse |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Deviner les coups | La partie continue aussitôt après une note ; arrêter |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>P</kbd> | Deviner les coups | L'indice suivant ; une pause pour analyser, de nouveau (ou Échap) : revenir à la question |
+| <kbd>Entrée</kbd>, <kbd>Espace</kbd> | Deviner les coups, une réponse qui vaut 0 ou 1 | Un second essai ; montrer le coup de la partie |
+| <kbd>Maj</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | L'Échiquier qui suit une partie en direct | Deviner son prochain coup, activé ou non |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Les finales de la page Entraînement | Choisir une finale une fois l'une d'elles cliquée ; la jouer |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | Une finale contre les tables | Reprendre un coup, le bon coup, arrêter |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | Une finale contre les tables | Reprendre un coup, l'indice suivant (le bon coup au dernier échelon), arrêter |
 | <kbd>Entrée</kbd> | Une finale contre les tables | Après une faute : la reprendre ; à la fin : recommencer, ou la suivante |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Vision de l'échiquier | Commencer, continuer ; arrêter |
 | <kbd>Entrée</kbd> | La page Jouer | Jouer une partie contre le moteur choisi |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Une partie contre un moteur | Reprendre votre dernier coup ; un indice |
-| <kbd>Entrée</kbd> | Une partie contre un moteur | Confirmer *Abandonner…* ; reprendre une partie gardée à la fermeture de RookStudio ; une fois terminée, faire son bilan |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Une partie contre un moteur | Reprendre votre dernier coup ; l'indice suivant |
+| <kbd>Entrée</kbd> | Une partie contre un moteur | Confirmer *Abandonner…* ; reprendre une partie gardée à la fermeture de RookStudio ; une fois terminée, faire son bilan (avec un objectif : rejouer la position) |
+| <kbd>Échap</kbd>, <kbd>Entrée</kbd> | Un coup retenu par l'avertissement | Réfléchir encore ; le jouer quand même |
+| <kbd>Échap</kbd> | Une position jouée avec un objectif | Abandonner l'objectif |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La page Jouer, sur Lichess | Accepter le défi reçu, sinon chercher une partie ; retirer la recherche d'adversaire ou le défi |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Une partie sur Lichess | Envoyer le coup par correspondance en attente, confirmer *Abandonner…* ; retirer le coup en attente ou joué à l'avance |
 | <kbd>Entrée</kbd> | La page Jouer, les tournois de Lichess | Rejoindre l'arène ou le tournoi suisse affiché (la première fois : l'autoriser sur Lichess) |
@@ -574,7 +592,7 @@ d'origine*. Les moteurs, les bases, les vues et les tournois ne sont jamais touc
 la page Réglages) rétablit vos réglages, une fois.
 
 ## La page Accueil
-<!-- en: the-home-page 827b3d01 -->
+<!-- en: the-home-page ba983bfc -->
 
 La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne en premier :
 
@@ -598,9 +616,11 @@ La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne
   Lichess](#sur-lichess)), votre bot Lichess en ligne et sa partie (voir [Un bot Lichess](#un-bot-lichess)), vos moteurs
   au service de l'échiquier d'analyse de lichess.org (voir [Votre moteur sur
   lichess.org](#votre-moteur-sur-lichessorg)),
-  l'analyse de la partie, celle de la position, un import, l'assistant (son téléchargement, son modèle chargé, *Décharger*), une série de problèmes, une séance d'exercices, une partie à deviner, une finale ou un
-  exercice de vision en cours, et ce que la révision du jour a à revoir, en un seul compte, un clic révisant le tout
-  (voir [La révision du jour](#la-révision-du-jour)).
+  l'analyse de la partie, celle de la position, un import, l'assistant (son téléchargement, son modèle chargé,
+  *Décharger*), une série de problèmes, une séance d'exercices, un cours, un exercice de calcul, une partie à deviner,
+  une finale ou un exercice de vision en cours, la recherche d'exercices dans une base, et ce que la révision du jour a
+  à revoir, en un seul compte, un clic révisant le tout (voir [La révision du jour](#la-révision-du-jour)) ; en dessous,
+  une fois, un niveau d'un succès obtenu aujourd'hui (voir [Succès](#succès)).
 
 Le bouton de recherche en haut, ou Ctrl+K, trouve une commande, une partie, une base.
 
@@ -2821,7 +2841,7 @@ déclare elle-même les types. Un fichier donné sur la ligne de commande (`rook
 façon.
 
 ### La liste des parties
-<!-- en: the-game-list 7870d092 -->
+<!-- en: the-game-list 7f836491 -->
 
 La liste donne pour chaque partie son numéro, ses joueurs, leur Elo, son résultat, son événement, sa date, son code
 ECO et sa longueur ; un clic sur un titre de colonne la trie. Les graphies d'un joueur réunies dans la table des noms
@@ -2834,7 +2854,9 @@ de la base au-dessus de la liste (Alt+1 à Alt+6), passent de ses parties à ses
 sources et équipes](#joueurs-annotateurs-sources-et-équipes) et [Tournois et tableaux
 croisés](#tournois-et-tableaux-croisés)). *Exporter…*, après le nombre de parties, fait de la partie choisie ou des
 parties du filtre une page à rejouer, un GIF animé, un PDF ou un fichier PGN, les noms des joueurs de la table des noms
-écrits dedans si on le demande (voir [Exporter et imprimer](#exporter-et-imprimer)).
+écrits dedans si on le demande (voir [Exporter et imprimer](#exporter-et-imprimer)). *Tirer des exercices…*, dans la
+barre de la liste, fait trouver au moteur, en arrière-plan, les positions de ces parties où un seul coup gagne ou sauve
+la partie, une collection à résoudre (voir [Des exercices tirés d'une base](#des-exercices-tirés-dune-base)).
 
 ### Choisir des parties
 <!-- en: choosing-games 91cb8433 -->
@@ -3662,7 +3684,7 @@ jusqu'à ce coup ; Ctrl+K *Ajouter la partie au répertoire* aussi. Seule une pa
 un répertoire.
 
 ### S'entraîner sur un répertoire
-<!-- en: training-a-repertoire f4b1cac5 -->
+<!-- en: training-a-repertoire d0980d59 -->
 
 Chaque position d'un répertoire où c'est à vous de jouer, et où le répertoire a votre coup, est une position à
 travailler. RookStudio vous les redemande encore et encore, à intervalles plus longs chaque fois que vous les savez,
@@ -3684,17 +3706,19 @@ le répertoire jusqu'à chaque position, les coups que vos bases jouent le plus 
 plusieurs. Jouez votre coup sur l'échiquier, ou tapez-le (ses lettres, puis Entrée). Pendant la question, l'arbre, les
 moteurs et vos notes sont masqués ; ils reviennent avec la réponse.
 
-- **Alt+H** : un indice, la case de la pièce à jouer en bleu (H seul commence un coup du pion h).
+- **Alt+H** : l'indice suivant (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) : le
+  moment (combien de coups le répertoire a ici), l'idée, la pièce cerclée de bleu, le coup (H seul commence un coup du
+  pion h).
 - **Espace** : « Je ne sais pas », et le coup est montré.
 - **Échap** : arrêter. Ce qui a été répondu est gardé ; la séance suivante continue avec ce qui reste à revoir.
 
-Chaque réponse est notée d'elle-même, sans bouton à presser : juste du premier coup, *correct* ; juste après un indice
-ou après plus de 20 secondes, *difficile* ; fausse, ou « Je ne sais pas », *à revoir*. Une bonne réponse montre le
-commentaire du répertoire sur le coup et quand la position reviendra ; la suivante vient sur Entrée, ou d'elle-même
-après une seconde (le *…* à côté le change, et la souris sur la réponse la retient). Une mauvaise réponse montre le
-coup de votre répertoire sur ses cases, en vert : *Réessayer* (Entrée) le redemande ; *Voir l'arbre ici* montre la
-position avec l'onglet Arbre ; *Ajouter … au répertoire* fait du coup que vous avez joué une seconde réponse acceptée là
-(Ctrl+Z la retire).
+Chaque réponse est notée d'elle-même, sans bouton à presser : juste du premier coup, *correct* ; juste après le moment,
+l'idée ou la pièce d'un indice, ou après plus de 20 secondes, *difficile* ; juste après que le coup a été montré,
+fausse, ou « Je ne sais pas », *à revoir*. Une bonne réponse montre le commentaire du répertoire sur le coup et quand la
+position reviendra ; la suivante vient sur Entrée, ou d'elle-même après une seconde (le *…* à côté le change, et la
+souris sur la réponse la retient). Une mauvaise réponse montre le coup de votre répertoire sur ses cases, en vert :
+*Réessayer* (Entrée) le redemande ; *Voir l'arbre ici* montre la position avec l'onglet Arbre ; *Ajouter … au
+répertoire* fait du coup que vous avez joué une seconde réponse acceptée là (Ctrl+Z la retire).
 
 À la fin : les comptes, les coups que vous avez manqués (un clic montre la position, avec le coup de votre répertoire)
 et *Réviser maintenant les … positions manquées*.
@@ -3955,41 +3979,163 @@ choisissent un candidat, puis :
 Espace met en pause et reprend la recherche ; *Supprimer…* la retire, et les analyses qu'elle a faites restent gardées.
 
 ## La page Entraînement
-<!-- en: the-training-page 843dc935 -->
+<!-- en: the-training-page f8ae50c7 -->
 
 La page **Entraînement** rassemble ce qui revient aujourd'hui, puis les exercices par type. Elle est dans la barre entre
 Ouvertures et Lichess, dans les vues *Étude* et *Tout*. Une vue que vous avez créée avant elle ne change pas
 d'elle-même : la page Accueil propose une fois d'ajouter la page à la vue affichée (*L'ajouter à …*, ou *Pas
 maintenant*), et Ctrl+K *Entraînement* y mène en attendant.
 
-Son titre a sept sections : **Aujourd'hui** (la révision du jour, les types d'exercices, les problèmes à lancer),
-**Problèmes** (le même choix de problèmes, la base de Lichess gardée sur votre disque, vos résultats par thème),
-**Collections** (vos propres exercices, voir [Collections d'exercices](#collections-dexercices)), **Mes erreurs** (voir
-[Vos erreurs en exercices](#vos-erreurs-en-exercices)), **Deviner les coups** (voir [Deviner les
-coups](#deviner-les-coups)), **Finales** (voir [Les finales contre les tables](#les-finales-contre-les-tables) et
-[Mats](#mats)) et **Vision** (voir [Vision de l'échiquier](#vision-de-léchiquier)). Une carte pour chaque type
-d'exercice mène à sa section. Tout fonctionne hors ligne ; ce qui part chez Lichess est indiqué là où vous le
-choisissez.
+Son titre a dix sections : **Aujourd'hui** (la révision du jour, les types d'exercices, les problèmes à lancer),
+**Cours** (des parties annotées qui demandent ce que vous joueriez, et les leçons de finales, voir [Les
+cours](#les-cours)), **Problèmes** (le même choix de problèmes, la base de Lichess gardée sur votre disque, vos
+résultats par thème), **Calcul** (vos coups candidats et vos lignes entières, voir [Calcul](#calcul)), **Collections**
+(vos propres exercices, voir [Collections d'exercices](#collections-dexercices), et ceux tirés des parties d'une base,
+voir [Des exercices tirés d'une base](#des-exercices-tirés-dune-base)), **Mes erreurs** (voir [Vos erreurs en
+exercices](#vos-erreurs-en-exercices)), **Deviner les coups** (voir [Deviner les coups](#deviner-les-coups)),
+**Finales** (voir [Les finales contre les tables](#les-finales-contre-les-tables) et [Mats](#mats)), **Vision** (voir
+[Vision de l'échiquier](#vision-de-léchiquier)) et **Succès** (des étapes à travers les types, voir
+[Succès](#succès)). Une carte pour chaque type d'exercice mène à sa section ; *Jouer une position*, après la carte de
+*Deviner les coups*, emmène la position de la page Échiquier sur la page Jouer, pour la jouer contre un moteur avec un
+objectif (voir [Jouer une position](#jouer-une-position)). Chaque exercice donne ses indices de la même façon (voir
+[Les indices, échelon par échelon](#les-indices-échelon-par-échelon)). Tout fonctionne hors ligne ; ce qui part chez
+Lichess est indiqué là où vous le choisissez.
 
 ### La révision du jour
-<!-- en: the-days-review b7049c16 -->
+<!-- en: the-days-review b71a235b -->
 
 *À revoir aujourd'hui* compte ce que chaque type d'entraînement a à revoir aujourd'hui, chacun avec sa répétition
 espacée (FSRS), en une seule file : les erreurs de vos parties (voir [Vos erreurs en
-exercices](#vos-erreurs-en-exercices)), les positions de vos répertoires (leur entraînement reste sur la page
-Ouvertures, voir [S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)), les problèmes et les finales que vous
-avez manqués. *Tout réviser* (Entrée) les prend l'un après l'autre sur la page Échiquier : vos erreurs à revoir, les
-positions à revoir de chaque répertoire, les problèmes à revoir, puis les finales. À la fin de chacun, *Ensuite : …*
-(Entrée) continue, *Revenir à la page Entraînement* (Échap) s'arrête là ; ce qui a été répondu est gardé. À côté du
-bouton, le temps que cela devrait prendre, d'après le rythme de vos réponses ; en dessous, ce qui revient demain et d'ici
-trois jours. Quand des erreurs ou des problèmes sont à revoir avec d'autres types, *Seulement mes erreurs* et
-*Seulement les problèmes* les révisent seuls.
+exercices](#vos-erreurs-en-exercices)), avec les coups manqués dans une visite guidée et les coups de *Deviner les
+coups* restés sans point, les positions de vos répertoires (leur entraînement reste sur la page Ouvertures, voir
+[S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)), les problèmes et les finales que vous avez manqués, les
+questions des cours que vous avez manquées (voir [Les cours](#les-cours)), les positions où une partie jouée avec un
+objectif a mal tourné (voir [Jouer une position](#jouer-une-position)) et les exercices de calcul que vous avez manqués
+(voir [Calcul](#calcul)). *Tout réviser* (Entrée) les prend l'un après l'autre sur la page Échiquier : vos erreurs à
+revoir, les positions à revoir de chaque répertoire, les problèmes à revoir, les finales, les questions de cours, les
+moments des positions jouées, puis les exercices de calcul. À la fin de chacun, *Ensuite : …* (Entrée) continue,
+*Revenir à la page Entraînement* (Échap) s'arrête là ; ce qui a été répondu est gardé. À côté du bouton, le temps que
+cela devrait prendre, d'après le rythme de vos réponses ; en dessous, ce qui revient demain et d'ici trois jours. Quand
+des erreurs, des problèmes ou des exercices de calcul sont à revoir avec d'autres types, *Seulement mes erreurs*,
+*Seulement les problèmes* et *Seulement les exercices de calcul* les révisent seuls.
 
 *En cours*, sur la page Accueil, a le même compte (*35 à revoir aujourd'hui · Tout réviser*), un clic révisant le tout ;
 Ctrl+K *Tout réviser* aussi.
 
+### Les indices, échelon par échelon
+<!-- en: hints-one-step-at-a-time ee946a99 -->
+
+Un exercice qui offre un indice le donne sous la forme d'une échelle de quatre échelons : **le moment**, à quel point la
+position est critique (*Votre adversaire vient de se tromper : un coup gagne de façon décisive.*, *Un seul coup garde
+l'avantage.*, *Il y a un mat en 2 coups.*) ; **l'idée** (*Une fourchette, avec échec.*) ; **la pièce**, sa case cerclée
+de bleu sur l'échiquier ; **le coup**, ses deux cases en bleu (dans une finale et dans une partie contre un moteur, une
+flèche verte). Alt+H, le bouton (*Un indice · Alt+H*) ou Ctrl+K *L'indice suivant* monte d'un échelon ; le bouton dit
+ensuite ce que donne le suivant (*Encore · Alt+H (l'idée)*), et affiche *Le coup est montré* en haut. Les échelons
+montrés restent dans la colonne, ceux à venir par leur seul titre, grisés ; en dessous, ce que coûtent les échelons
+suivants. Un échelon qui n'a rien à dire est sauté. H seul commence un coup du pion h : l'indice est sous Alt.
+
+Les échelons viennent de ce que chaque exercice sait, jamais d'un modèle de langage : les thèmes Lichess d'un problème,
+et la prise à ne pas reprendre tout de suite, sinon les faits du commentaire de sa solution ; le bilan d'une erreur (ce
+que votre coup a coûté dans la partie, les faits de la meilleure ligne du bilan, sinon son type dans *Ce qu'il faut
+travailler*) ; les coups d'un répertoire (combien il en a là, un coup important signalé, les faits du coup, sinon votre
+note quand elle ne nomme pas le coup) ; le verdict des tables et combien de coups le gardent, puis l'idée propre à la
+finale ; les lignes du moteur d'analyse, une seconde de recherche sur un thread, dans une partie contre un moteur et
+pendant Deviner les coups.
+
+Ce que coûtent les échelons dépend de l'exercice :
+
+- **Problèmes et collections** : après le moment ou l'idée, un problème que vous résolvez compte comme résolu mais
+  difficile, et votre classement ne monte pas (dans un lot Lichess, sa réponse part non classée) ; après la pièce ou le
+  coup, il est manqué. Dans la révision du jour, résolu après le moment ou l'idée, il est noté *difficile*. Les courses
+  n'ont pas d'indice.
+- **Woodpecker** : le moment et l'idée laissent le problème juste dans le cycle ; la pièce et le coup l'y font compter
+  comme manqué.
+- **Vos erreurs et l'entraînement d'un répertoire** : le moment, l'idée et la pièce rendent la réponse *difficile* ; le
+  coup la rend *à revoir*, et elle revient bientôt.
+- **Finales** : pas d'échelon de la pièce, le coup étant celui des tables ; le moment et l'idée sont gratuits, le coup
+  signifie que la finale n'est plus faite sans aide.
+- **Une partie contre un moteur** : trois indices par partie ; une position où vous ouvrez l'échelle compte pour un,
+  quels que soient les échelons que vous y montez, écrit dans la partie.
+- **Deviner les coups et les cours** : un point de moins sur les points du coup pour chaque échelon montré, jamais
+  sous zéro.
+- **Calcul** : le moment et l'idée seulement, jamais la pièce ni le coup ; un point de moins sur le total chacun.
+
+Aucun indice n'est donné pendant qu'une de vos parties se joue en direct sur Lichess.
+
+### Les cours
+<!-- en: courses c23a50f8 -->
+
+La section **Cours** fait d'une partie annotée une leçon : la partie avance avec les commentaires et les variantes de
+son annotateur, et s'arrête à ses moments pour demander *Que joueriez-vous ?* Aucun moteur ne juge : tout coup légal
+est accepté, puis le coup de la partie et ce qu'en dit l'annotateur sont montrés.
+
+**Ce qu'il y a.** *En cours* liste les parties commencées, la plus récente d'abord, chacune avec ses questions
+répondues et ses points (*4 questions sur 9 · 6 points sur 18*) et quand elle a été jouée pour la dernière fois :
+*Reprendre* (Entrée, pour la plus récente) continue là où elle s'est arrêtée, *Redemander les manquées* repose les
+questions manquées d'une partie terminée. *Livrés avec RookStudio* a trois livres du domaine public, leurs coups vérifiés, leurs variantes
+passées en notation algébrique, leurs textes en anglais : *Morphy's Games of Chess*, annoté par Löwenthal (1860),
+*Chess Fundamentals* de Capablanca (1921) et *Common Sense in Chess* de Lasker (1896) ; un clic continue avec la première
+partie non faite. *Les leçons de finales* expliquent une à une les positions des dix-huit finales de la section
+Finales, trois parties par leçon, à jouer là contre les tables ; chaque finale de cette section a son lien *leçon ›*.
+*Vos parties annotées* : *Un fichier ou une base…* étudie un fichier PGN (toutes ses parties, dans l'ordre), une partie
+d'une base (le clic droit dessus dans la liste des parties, *Étudier comme un cours*) ou la partie de la page Échiquier
+(Ctrl+K *Étudier comme un cours*). La carte de la section Aujourd'hui reprend le dernier cours en cours.
+
+**Où il s'arrête.** *S'arrête* : *aux moments de l'annotateur* (un coup de la partie avec un commentaire, un symbole !,
+?, !!, ??, !? ou ?!, une variante à sa place, ou une question de son auteur, voir [Votre propre question dans la
+notation](#votre-propre-question-dans-la-notation)), *à chaque coup des Blancs*, *à chaque coup des Noirs*, ou *aux
+questions de l'auteur seulement*, que propose une partie qui a des questions de son auteur. Les commentaires de
+l'assistant ne sont ceux d'aucun annotateur. *Pendule* : *aucun*, ou *2 minutes par question* ; une question de
+l'auteur qui a sa propre pendule la garde, et une question dont le temps s'écoule compte comme manquée. Changés pendant
+un cours, les choix valent pour ses parties ; sur la section, pour les cours suivants.
+
+**Une question** prend la page Échiquier, dont la colonne devient celle du cours, comme pour les problèmes. La colonne
+lit les coups depuis la dernière question avec leurs commentaires (← et → les parcourent sur l'échiquier, Fin revient à
+la question, un clic sur un coup montre sa position), puis demande *Que joueriez-vous ?*, avec le camp au trait et les
+points. Jouez votre coup sur l'échiquier, ou tapez-le. Le coup de la partie vaut tous les points de la question (2,
+sauf si son auteur en a dit autrement) ; le premier coup d'une des variantes de l'annotateur à sa place, la moitié
+(arrondie à l'inférieur), sauf s'il est marqué ? ou ?? ; tout autre coup, rien. Un indice (Alt+H) donne d'abord
+l'indice de l'auteur quand la question en a un, puis l'idée, la pièce et le coup (voir [Les indices, échelon par
+échelon](#les-indices-échelon-par-échelon)), chacun un point de moins. Le moteur, l'arbre et vos notes sont masqués
+pendant la question.
+
+**La réponse** : votre coup et celui de la partie, les points, et ce que l'annotateur dit du coup de la partie (le texte
+de la solution de l'auteur à sa place). Quand votre coup est dans les variantes de l'annotateur, la colonne le dit, et
+s'il est marqué comme une erreur ; sinon *L'annotateur ne dit rien de votre coup* : il reste sur l'échiquier en orange
+pendant que la partie continue avec le sien, et *Le coup de la partie sur l'échiquier* montre celui-là. Sous *Les
+variantes de l'annotateur ici :*, *La jouer* joue chacune sur l'échiquier, ← et → la parcourant. *Suivant* (Entrée)
+continue ; *Redemander* pose la question une fois de plus, pour s'exercer, les points de votre première réponse gardés ;
+Échap arrête, et ce qui a été répondu est gardé.
+
+À la fin de la partie : ses points, un tableau de ses questions avec vos réponses, leurs points et leurs indices, et
+*Réviser les 3 questions manquées* (autant que de manquées) ; *La partie suivante* (Entrée) quand le cours en a d'autres.
+Une question restée sans point revient dans la révision du jour (voir [La révision du jour](#la-révision-du-jour)),
+notée selon ses points quand elle est reposée : tous, *correct* ; une partie, *difficile* ; aucun, *à revoir*.
+L'avancement de chaque partie est gardé dans le dossier `courses` du profil, un fichier par partie avec son PGN, afin
+qu'elle reprenne même sans sa source ; rien ne quitte la machine. Ctrl+K a *Cours*, *Étudier comme un cours*,
+*Reprendre le cours : …*, *Leçon de finale : Lucena* et les autres leçons, *Cours : …* pour chaque livre, et *Cours :
+un fichier PGN…*.
+
+### Votre propre question dans la notation
+<!-- en: a-question-of-yours-in-the-notation e9fc7cb1 -->
+
+Sur l'Échiquier d'étude, le clic droit sur un coup de la partie (pas d'une variante) propose *Poser une question ici…*,
+ou *Modifier la question…* une fois qu'il en a une ; Ctrl+K aussi. Le coup devient une question quand la partie est
+étudiée comme un cours. Un encadré sous les coups donne ses *Points* (2 au départ, 99 au plus) ; un *Indice (coûte un
+point)*, montré avant les échelons de l'échelle ; un *Texte de la solution*, montré après la réponse à la place du
+commentaire du coup (vide, le commentaire est la solution) ; une *Pendule (secondes)* (vide, la pendule du cours, s'il
+en a une). *Garder* (Entrée) l'écrit, *Annuler* (Échap) laisse le coup tel qu'il était, *Retirer la question* (Suppr,
+quand aucun champ n'est en cours d'écriture) la retire ; Ctrl+Z annule chacun. Un « ? » bleu avant le coup la signale
+dans la notation.
+
+La question est écrite dans le commentaire du coup, sous la forme `[%rs question 2 "The king is weak" time=60]` : les
+points, l'indice, puis le texte de la solution (`solution="…"`) et la pendule, dans n'importe quel ordre. Un autre
+programme la garde dans le commentaire, ou la laisse de côté ; le PGN reste lisible. Une partie avec des questions à vous
+propose *aux questions de l'auteur seulement* quand elle est étudiée comme un cours (Ctrl+K *Étudier comme un cours · les
+questions de l'auteur*).
+
 ### Problèmes
-<!-- en: puzzles fe4c2540 -->
+<!-- en: puzzles 51014db4 -->
 
 Lichess publie ses problèmes chaque mois sous forme de base (database.lichess.org, CC0) : 6 193 530 problèmes en
 novembre 2026, chacun avec son classement, ses thèmes et, avant le coup 20, son ouverture. RookStudio la garde sur votre
@@ -4031,7 +4177,9 @@ position de votre côté, le coup que l'adversaire vient de jouer en vert pâle.
 tapez-le (ses lettres, puis Entrée) ; RookStudio joue les réponses de l'adversaire, le reste de la solution. Pendant la
 question, le moteur, l'arbre et vos notes sont masqués, de même que les thèmes du problème.
 
-- **Alt+H** : un indice, la case de la pièce à jouer en bleu ; le problème compte alors comme manqué.
+- **Alt+H** : l'indice suivant (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) ; après le
+  moment ou l'idée, le problème résolu compte comme difficile et laisse votre classement tel quel ; après la pièce (sa
+  case cerclée de bleu) ou le coup, il compte comme manqué.
 - **Espace** : « Je ne sais pas » ; la solution est montrée et le problème compte comme manqué.
 - **Échap** : arrêter ; ce qui a été répondu est gardé.
 
@@ -4048,9 +4196,10 @@ montre la position avec la solution) ; *Réviser les 3 maintenant* (autant que d
 Entraînement* quitte.
 
 **Votre classement** est celui de RookStudio, calculé avec Glicko-2 comme Lichess calcule ses classements de problèmes :
-un problème résolu du premier coup, sans indice, est gagné contre le classement du problème. Il part de votre classement
-de problèmes Lichess quand votre compte est associé, sinon de 1500, et bouge vite tant qu'il est nouveau ; les résultats
-des problèmes hors ligne ne peuvent pas retourner à Lichess. *Vos problèmes*, la dernière carte de la section Problèmes,
+un problème résolu du premier coup, sans indice, est gagné contre le classement du problème ; résolu après le moment
+ou l'idée d'un indice, il laisse le classement tel quel. Il part de votre classement de problèmes Lichess quand votre
+compte est associé, sinon de 1500, et bouge vite tant qu'il est nouveau ; les résultats des problèmes hors ligne ne
+peuvent pas retourner à Lichess. *Vos problèmes*, la dernière carte de la section Problèmes,
 dit comment vous vous en sortez sur une période (voir [Vos problèmes](#vos-problèmes)).
 
 Un problème que vous manquez devient une carte de la révision du jour : il revient le lendemain, puis à intervalles plus
@@ -4059,7 +4208,7 @@ est gardé dans le dossier `puzzles` du profil (`rating.json`, `results.jsonl` u
 base dans `lichess-puzzles`.
 
 ### Les problèmes Lichess en ligne
-<!-- en: lichess-puzzles-online 51fd9d60 -->
+<!-- en: lichess-puzzles-online 106b53df -->
 
 *En ligne* donne des problèmes de votre compte Lichess : des problèmes que vous n'avez jamais vus, à votre classement
 Lichess, dont les résultats retournent à Lichess. Il faut votre compte associé (voir [Associer votre
@@ -4069,8 +4218,8 @@ qu'elle remplace est révoqué.
 
 *Obtenir un lot · 50 problèmes* demande à Lichess cinquante problèmes du thème et de la difficulté choisis. Le lot est
 gardé sur votre disque : il se résout aussi hors ligne, en autant de séries que vous voulez (*Reprendre · encore N*).
-*Classé* ou *Non classé, pour essayer* est envoyé avec chaque réponse. À la fin du lot, ses réponses partent chez
-Lichess en une requête, qui apporte le lot suivant ; votre classement Lichess bouge alors, et la page dit quand les
+*Classé* ou *Non classé, pour essayer* est envoyé avec chaque réponse ; un problème résolu après le moment ou l'idée
+d'un indice part non classé. À la fin du lot, ses réponses partent chez Lichess en une requête, qui apporte le lot suivant ; votre classement Lichess bouge alors, et la page dit quand les
 dernières réponses ont été prises. Lichess demande aux programmes de ne pas télécharger sa collection par ces requêtes :
 la base est là pour cela.
 
@@ -4144,8 +4293,72 @@ difficile résolu, le temps par problème, et chaque problème dans l'ordre (un 
 révision du jour ; celui coupé par la fin du temps, non. Ctrl+K a *Course : contre la montre, 3 min* et les autres. Les
 courses sont gardées dans le fichier `puzzles/races.jsonl` du profil.
 
+### Calcul
+<!-- en: calculation ca423fcb -->
+
+La section **Calcul** demande des lignes entières là où les problèmes demandent le premier coup : les coups que vous
+envisageriez, vos candidats, puis chacun calculé jusqu'au bout, les coups des deux camps tapés sans bouger les pièces,
+et ce que vous pensez de la position là ; le moteur d'analyse vérifie le tout à la fin.
+
+**Le choix.** *D'où* : *Problèmes Lichess de 3 coups ou plus* (les problèmes de la base sur votre disque dont la
+solution a 3 coups ou plus pour vous, des thèmes Lichess *long* et *veryLong*, près de votre classement aux problèmes,
+jamais un déjà essayé), *une collection* (voir [Collections d'exercices](#collections-dexercices)) ou *vos erreurs*
+(voir [Vos erreurs en exercices](#vos-erreurs-en-exercices)) ; sans la base, la section dit que son téléchargement est
+dans la section Problèmes. *Comment* : *les candidats seulement*, *les candidats puis les lignes* (proposé), ou *une
+ligne à l'aveugle*, une seule ligne depuis le début sans les candidats. *Lancer* (Entrée). *Vos exercices* compte ceux
+essayés, ceux résolus et les points, et liste les six derniers. Ctrl+K a *Calcul*, *Un exercice de calcul* et *Une
+ligne à l'aveugle*.
+
+**Un exercice** prend la page Échiquier, ses étapes nommées en haut de la colonne. L'échiquier montre la position, le
+dernier coup de l'adversaire indiqué au-dessus ; il ne prend aucun coup, et le moteur, l'arbre et vos notes sont masqués
+jusqu'au verdict.
+
+1. *Quels coups envisageriez-vous ?* Tapez chaque candidat (sa première lettre ouvre le champ du coup, dans les lettres
+   de votre notation ou en anglais), Entrée après chacun, cinq au plus ; un clic sur un candidat le retire, Retour
+   arrière retire le dernier. *Mes candidats sont prêts* (Ctrl+Entrée).
+2. *Calculez chaque candidat jusqu'au bout* : un champ pour chacun, la ligne entière, les coups des deux camps l'un
+   après l'autre, leurs numéros facultatifs, le candidat retapé en tête ou non. Tab et Maj+Tab passent d'une ligne à la
+   suivante (Entrée aussi) ; ↑ et ↓ dans un champ choisissent le verdict à son bout, *mat*, *gain des Blancs*,
+   *égalité* ou *perte des Blancs* (des Noirs quand vous jouez les Noirs), et une ligne qui se termine par `#` dit *mat*
+   d'elle-même. Un coup qui ne peut pas être joué est signalé à sa place (*34.Ne2 ne peut pas être joué ici*, ou quelle
+   pièce, quand deux le peuvent) et retient la vérification ; Échap quitte un champ, son texte gardé, et arrête
+   l'exercice hors d'un champ. L'échiquier ne bouge pas : Maj maintenue seule montre la position au bout de la ligne
+   active tant qu'elle est maintenue, un appui bref la montre deux secondes, de même que *Montrer le bout de la ligne ·
+   Maj* ; la Maj d'une majuscule ne fait rien. *Vérifier* (Ctrl+Entrée) ; *Revenir aux candidats*.
+3. *Le verdict*. Pendant que le moteur vérifie, une barre dit où il en est (*7 positions sur 10 · encore environ 3 s*) ;
+   Échap revient aux lignes. Puis : les candidats, combien des bons coups vous avez trouvés et si le meilleur en fait
+   partie, les autres avec ce qu'ils perdent ; chaque ligne avec son titre en couleur (*juste jusqu'au bout*, *votre
+   ligne s'arrête à …*, *juste, mais pas votre verdict*) et ses points ; là où elle s'est arrêtée, le meilleur coup du
+   moteur et sa ligne (*Les Blancs ne prennent pas : …*) ; son bout et le verdict du moteur face au vôtre (*Vous
+   pensiez : gain des Noirs.*). *Sur l'échiquier* montre la position où une ligne a été pesée, *La ligne du moteur* joue
+   celle du moteur ; ← et → la parcourent, Origine revient à l'exercice. *Un autre exercice* (Entrée), *Revenir à la
+   page Entraînement* (Échap).
+
+Avec *les candidats seulement*, les lignes sont laissées de côté ; avec *une ligne à l'aveugle*, l'unique ligne est
+tapée depuis le début, son premier coup pesé comme un candidat.
+
+**Le juge** est le moteur d'analyse, sur un thread, dans un processus à lui : deux secondes et cinq lignes sur la
+position de l'exercice pendant que vous tapez les candidats, puis environ une seconde par position. Dès que rien n'a été
+tapé pendant un moment, il cherche à l'avance les positions dont vos lignes auront besoin, et ne dit rien avant le
+verdict. Un bon coup est à 0,3 pion près du meilleur ; quand le meilleur mate, un coup qui mate aussi. Une ligne est
+suivie coup par coup, vos coups bons et ceux de l'adversaire la meilleure défense (à 0,3 pion près du meilleur du
+moteur ; quand le meilleur garde un gain de 2 pions ou plus, toute réponse qui garde un gain ; quand il est maté, une
+défense qui dure autant), jusqu'à son premier coup qui ne l'est pas. Votre verdict est pesé au bout de la ligne, ou là
+où elle s'est arrêtée : *mat* demande un mat ; *gain*, un mat ou +1,00 et plus ; *égalité*, à 2 pions près et sans mat ;
+*perte*, un mat contre vous ou −1,00 et moins. Les évaluations sont celles du camp que vous jouez.
+
+**Les points** : 1 par bon coup trouvé parmi les candidats, 1 de plus pour le meilleur (le premier coup d'une ligne à
+l'aveugle : 2 au plus) ; pour chaque ligne, 1 par coup juste, 3 au plus, les 3 pour une ligne juste jusqu'à un mat ou
+un pat, et seulement quand son verdict est juste. Un indice (Alt+H, pendant les candidats ou une ligne à l'aveugle)
+donne le moment et l'idée seulement, jamais la pièce ni le coup, et retire un point du total. Un exercice avec moins de
+la moitié de ses points est manqué : il revient dans la révision du jour à partir du lendemain, de nouveau comme un
+calcul (voir [La révision du jour](#la-révision-du-jour)), noté *à revoir* s'il est de nouveau manqué, *difficile* avec
+un indice ou sous les trois quarts de ses points, sinon *correct*. Chaque exercice répondu est une ligne de
+`calculation/results.jsonl` du profil, les cartes des manqués sont dans `calculation/cards.json` ; rien ne quitte la
+machine.
+
 ### Collections d'exercices
-<!-- en: collections-of-exercises a77c875d -->
+<!-- en: collections-of-exercises 810ebe55 -->
 
 La section **Collections** garde vos propres exercices. *Importer des exercices…* (Ctrl+O, un fichier déposé sur la page
 Entraînement, ou Ctrl+K *Importer des exercices…*) lit un fichier en arrière-plan, avec *Annuler* :
@@ -4159,18 +4372,90 @@ Entraînement, ou Ctrl+K *Importer des exercices…*) lit un fichier en arrière
 Avant de rien garder, l'import dit ce qu'il a lu et les lignes qu'il a écartées, avec leur numéro et la raison (un bm
 illégal, un roi manquant) : corrigez-les dans le fichier et importez-le de nouveau, et seules les nouvelles positions
 entrent. *Ses manqués vont à revoir* envoie les exercices manqués dans la révision du jour ; la case est décochée au
-départ, pour une suite de tests. La liste donne pour chaque collection ses exercices, ses résultats et ses cartes ; son
-menu ⋯ la résout, la renomme (F2), l'exporte en EPD ou en PGN, remet ses résultats à zéro ou la supprime (Suppr) : une
-barre dit ce qui part, et Ctrl+Z la rétablit.
+départ, pour une suite de tests (cochée au départ pour les exercices tirés d'une base, voir [Des exercices tirés d'une
+base](#des-exercices-tirés-dune-base)). La liste donne pour chaque collection ses exercices, ses résultats et ses
+cartes ; son menu ⋯ l'ouvre, la résout, la renomme (F2), l'exporte en EPD ou en PGN, remet ses résultats à zéro ou la
+supprime (Suppr) : une barre dit ce qui part, et Ctrl+Z la rétablit.
+
+**La page d'une collection** (Entrée dessus, un double clic, ou *Ouvrir* dans son menu ⋯) liste ses exercices dans un
+tableau de six colonnes : *Partie* (son numéro dans sa base ; un clic ouvre la partie sur la page Échiquier au coup de
+l'exercice), *Le coup* à trouver, *Il…* (*gagne nettement* ou *sauve la partie*), *Le meilleur · le suivant* (les deux évaluations, et le
+coup suivant), *Dans la partie* (*trouvé*, ou *manqué :* et le coup que le joueur a choisi) et *Thèmes*, en pastilles.
+Au-dessus : le compte (*931 exercices, la recherche continue* pendant que sa recherche tourne), *Résoudre · Entrée*,
+*Seulement les manqués* (ceux que le joueur a manqués dans la partie : le tableau et *Résoudre* les prennent seuls) et
+*Exporter…* : EPD écrit chaque coup à trouver en bm et les clés des thèmes en c0 (en c1 après un commentaire) ; PGN
+écrit chaque partie jusqu'à la position depuis sa base, le coup joué là et la solution en variante (la position seule
+quand la base n'est plus là). Échap, ou *‹ Collections*, revient à la liste.
 
 Une collection se résout depuis la section Problèmes : *D'où* *Une collection*, puis *Comment* : une série de 20 dans
 son ordre, depuis là où elle s'est arrêtée, ou une course, ses exercices mélangés. Une solution écrite décide ; sans
 elle, et pour am, le moteur d'analyse juge : 2 secondes sur la position, 2 après votre coup, juste à 0,3 pion au plus du
 meilleur (0,5 pour am), comme pour vos erreurs. Une course avec pendule laisse de côté les exercices que le moteur juge.
-Les collections ne touchent pas à votre classement. Elles sont gardées dans le dossier `puzzles/collections` du profil.
+Un indice coûte comme dans les problèmes (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) :
+après le moment ou l'idée, un exercice résolu n'est plus juste du premier coup dans les résultats de la collection ;
+après la pièce ou le coup, il est manqué. Les collections ne touchent pas à votre classement. Elles sont gardées dans le
+dossier `puzzles/collections` du profil.
+
+### Des exercices tirés d'une base
+<!-- en: exercises-from-a-database a8514eca -->
+
+Chacune de vos bases contient des exercices : des positions de ses parties où un seul coup gagne, ou sauve la partie,
+trouvées par le moteur en arrière-plan et réunies en une collection (voir [Collections
+d'exercices](#collections-dexercices)). *Tirer des exercices…*, dans la barre de la liste des parties à côté de
+*Rapport*, sur la page propre de la base, ou dans Ctrl+K sur la page Bases, ouvre un panneau sous la liste, qui reste à
+vous pendant ce temps. Il prend les parties choisies dans la liste, sinon celles du filtre, sinon toutes les parties de
+la base (*Tirer des exercices · les 1 240 parties du filtre*). Une base lue sans copie n'en a pas : importez d'abord ses
+parties dans une base. Échap ferme le panneau.
+
+- **Lesquels** : *Un seul coup gagne nettement* : le meilleur coup à +2 ou plus, le suivant à +0,5 au plus, juste après
+  une erreur de l'adversaire qui a donné 2 pions ou plus (le meilleur du camp au trait maintenant, par rapport à sa vue
+  de la position avant le coup de l'adversaire). *Un seul coup sauve la partie* : le meilleur à −0,5 ou plus, le
+  suivant à −2 au plus, sans erreur nécessaire. Un coup qui gagne sans erreur juste avant lui n'est ni l'un ni l'autre,
+  même quand tous les autres coups perdent : il prolonge ce qui était gagné avant. Laissées de côté : une recapture sur
+  la case que le coup de l'adversaire vient de prendre, et une sortie d'échec à trois coups légaux ou moins.
+- **Dans les parties** : à partir du coup 10, *les deux camps* ou *le camp de vos noms* (voir [Vos noms](#vos-noms)).
+- **Moteur** : le moteur d'analyse avec les options de sa bibliothèque, dans des processus d'un thread chacun, une table
+  de hachage de 64 Mo, le mode analyse activé, une nouvelle partie pour chaque partie. Chaque position passe un tri à
+  100 000 nœuds avec deux lignes ; celles que le tri garde sont confirmées à 1 000 000 de nœuds, de nouveau deux lignes.
+  Ses threads se choisissent dans la part de l'ordinateur : les tournois, la page Échiquier, un bot Lichess, les projets
+  d'analyse et les recherches de nouveautés gardent d'abord leurs cœurs, la recherche prend ce qu'ils laissent, et un
+  processus attend tant qu'il n'y en a aucun.
+- **Ce que cela prend** : une estimation d'après la mesure propre de RookStudio, 2,8 s par partie sur un thread et
+  environ 90 exercices pour 100 parties (54 gains et 36 sauvetages sur les 100 premières parties de la base Lichess de
+  janvier 2013) ; le temps vaut pour les threads choisis. Avec le seul camp de vos noms, seules vos parties comptent, et
+  deux fois moins d'exercices.
+- **Le résultat** : une collection nommée d'après la base et les parties (*Exercices · Lichess, janvier 2013 · Elo
+  1800* : les mots du filtre, ou combien de parties ont été choisies), remplie au fil de la recherche. Ses exercices se
+  résolvent comme ceux des autres collections, le coup du moteur étant celui à trouver ; leurs manqués vont à la
+  révision du jour (*Ses manqués vont à revoir*, cochée au départ).
+
+*Lancer, en arrière-plan* (Entrée) la commence. Sa carte prend alors la place du panneau : *La recherche d'exercices
+tourne* (ou *est en pause*, *attend pendant que l'Échiquier analyse*, *attend : une partie se joue en direct*, *attend
+un cœur libre*), une barre, les parties faites, les exercices trouvés et le temps restant (*1 240 parties sur 17 018 ·
+931 exercices · encore environ 1 h 55 min*, d'après son propre rythme une fois quelques parties faites), *Pause* (puis
+*Reprendre*), *Annuler (ce qui est trouvé reste)*, *Résoudre ceux déjà trouvés* et *La collection*. *En cours*, sur la
+page Accueil, a sa ligne, un clic ramenant à la carte, avec *Annuler* ; Ctrl+K a *La recherche d'exercices : mettre en
+pause* (ou *reprendre*), *La recherche d'exercices : annuler* et *La recherche d'exercices : résoudre ceux déjà
+trouvés*.
+
+La recherche attend pendant que la page Échiquier analyse (l'analyse, ou celle d'une partie), et pendant qu'une de vos
+parties sur Lichess verrouille les aides (voir [Fair-play](#fair-play)) ; en pause, elle libère ses moteurs. Une seule
+recherche tourne à la fois : le panneau d'une autre base dit laquelle tourne, avec *Sa collection* et *L'annuler (ce qui
+est trouvé reste)*. Fermer RookStudio l'arrête, et elle reprend là où elle en était au démarrage suivant, une partie en
+cours reparcourue, rien de trouvé deux fois ; son état est gardé dans `exercise-hunt.json` du profil. Un moteur qui
+échoue la met en pause, avec la raison ; supprimer sa collection l'arrête. À la fin, un avis dit combien d'exercices ont
+été trouvés et où, et le journal garde les comptes après chaque filtre : les parties et les positions cherchées, celles
+où un seul coup décide, celles qui restent sans les recaptures et les sorties d'échec forcées, celles gardées pour la
+confirmation, les exercices (gains et sauvetages) et ceux manqués dans la partie, et le temps du moteur.
+
+Chaque exercice garde sa partie (sa base, son numéro, le coup, les joueurs, l'événement, la date et le résultat), ce
+que fait son coup, l'évaluation du meilleur coup et celle du suivant avec ce coup, le coup joué dans la partie, la ligne
+du moteur, et quatre thèmes au plus, d'après les faits du commentaire sur le meilleur coup et sa ligne : les thèmes de
+problèmes de Lichess là où l'un convient (*Fourchette*, *Clouage*, *Pièce en prise*, *Mat en 2*…) et quelques-uns
+propres à RookStudio (*Échec*, *Dame gagnée*, *Menace de mat*…), un échec d'abord. Rien ne quitte la machine.
 
 ### Woodpecker
-<!-- en: woodpecker f6b26853 -->
+<!-- en: woodpecker b20c5e45 -->
 
 *Comment* *Woodpecker* résout un jeu fixe en cycles, chacun visant la moitié du temps du précédent (la méthode d'Axel
 Smith et Hans Tikkanen, *The Woodpecker Method*). *Un nouveau jeu…* le tire une fois pour toutes : des problèmes de la
@@ -4180,14 +4465,16 @@ ceux jamais vus d'abord ; ou une collection, entière ou ses premiers exercices.
 Le premier cycle n'a pas d'objectif : il mesure. Chaque cycle mélange l'ordre ; sa pendule compte le temps passé sur les
 problèmes, pas les pauses : Échap le met en pause, et la ligne de la page Accueil ou la section Problèmes le reprend là
 où il s'est arrêté. Un problème manqué montre sa solution et revient au cycle suivant ; il ne va pas dans la révision du
-jour. À la fin d'un cycle : les temps et les justes des cycles, et l'objectif suivant (la moitié du dernier, jamais
+jour. Alt+H donne les indices (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) : leur moment
+et leur idée laissent un problème juste dans le cycle, leur pièce et leur coup le font compter comme manqué. À la fin
+d'un cycle : les temps et les justes des cycles, et l'objectif suivant (la moitié du dernier, jamais
 moins de 10 secondes par problème) après un repos de deux jours, proposé et jamais imposé ; la page Accueil dit quand le
 cycle suivant est prêt. Un cycle qui tient son objectif avec 95 % de justes termine le jeu. Les jeux attendent dans la
 section Collections avec leurs cycles : *Reprendre*, *Redémarrer* (un nouveau cycle 1), *Supprimer…* (Ctrl+Z le
 rétablit). Votre classement reste tel quel. Les jeux sont gardés dans le dossier `puzzles/woodpecker` du profil.
 
 ### Vos erreurs en exercices
-<!-- en: your-mistakes-as-exercises b0e75f68 -->
+<!-- en: your-mistakes-as-exercises 9d3a8305 -->
 
 Les erreurs de vos propres parties reviennent en exercices : la position avant votre coup, pour trouver mieux. Vos
 parties sont celles où vous jouez sous un de vos noms (voir [Vos noms](#vos-noms)), dans vos bases. Chacune qui a un
@@ -4217,12 +4504,14 @@ thread, son nombre de nœuds, depuis une table vide), et il est juste quand il p
 meilleur coup du bilan, ou garde un gain que le bilan ne marquerait pas. Le moteur, l'arbre et vos notes sont masqués
 pendant la question.
 
-- **Alt+H** : un indice, la case de la pièce à jouer en bleu.
+- **Alt+H** : l'indice suivant (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) : le
+  moment (ce que votre coup a coûté dans la partie), l'idée, la pièce cerclée de bleu, le coup.
 - **Espace** : « Je ne sais pas » ; le coup du bilan est montré.
 - **Échap** : arrêter ; ce qui a été répondu est gardé.
 
 Chaque réponse est notée d'elle-même, comme une position d'un répertoire : juste du premier coup, *correct* ; juste après
-un indice ou après plus de 20 secondes, *difficile* ; fausse, *à revoir*. Juste : la ligne du bilan et celle de votre
+le moment, l'idée ou la pièce d'un indice, ou après plus de 20 secondes, *difficile* ; juste après que le coup a été
+montré, ou fausse, *à revoir*. Juste : la ligne du bilan et celle de votre
 partie, ce que le bilan disait de votre coup, et quand l'exercice revient ; *Ouvrir la partie à ce coup* l'ouvre sur la
 page Échiquier. Faux : votre coup en orange, le coup du bilan en flèche verte, et ce que le moteur a trouvé après le vôtre ;
 *Réessayer* (Entrée) le fait rejouer sans compter de nouveau ; un exercice manqué revient quelques exercices plus tard,
@@ -4248,32 +4537,81 @@ les exercices de ses parties s'en vont, mais leurs cartes sont gardées, et revi
 nouveau le nom.
 
 ### Deviner les coups
-<!-- en: guessing-the-moves e004de63 -->
+<!-- en: guessing-the-moves 2f61c9e2 -->
 
 **Deviner les coups** rejoue une partie de vos bases d'un côté : à chacun de ses coups, vous devinez celui qui a été
-joué.
-Le moteur note chaque réponse par rapport au coup de la partie : *comme la partie* 3 points ; *aussi bon* selon le moteur
-(0,2 pion de moins au plus, ou mieux) 2 ; *jouable* (0,5 pion de moins au plus) 1 ; sinon aucun. C'est le moteur
-d'analyse, sur un thread, une seconde par coup ; le coup de la partie est cherché pendant que vous réfléchissez.
+joué. Le moteur note chaque réponse par rapport au coup de la partie : *comme la partie* 3 points ; *aussi bon* selon
+le moteur (0,2 pion de moins au plus, ou mieux) 2 ; *jouable* (0,5 pion de moins au plus) 1 ; sinon aucun. C'est le
+moteur d'analyse, sur un thread, une seconde par recherche : la position de la question (ses deux meilleurs coups) et le
+coup de la partie pendant que vous réfléchissez, puis votre réponse.
 
 *Une partie au hasard* en tire une de la base choisie, à travers un filtre : le filtre rapide de la liste des parties
 (joueurs, événement, un code ECO, une année) et l'Elo des joueurs. Choisissez votre camp, puis *Commencer · une partie
-au hasard* (Entrée). Avec *Les coups de la théorie passent d'eux-mêmes* (gardé pour la prochaine fois), l'exercice
-commence là où la partie quitte les coups qu'ont joués beaucoup de parties de vos bases (leur arbre d'ouvertures). *La
+au hasard* (Entrée). Les coups qu'ont joués beaucoup de parties de vos bases (leur arbre d'ouvertures) sont la théorie :
+avec *Les coups de la théorie passent d'eux-mêmes* (gardé pour la prochaine fois), l'exercice commence là où la partie
+les quitte ; décochée, ils sont demandés quand même, mais pas comptés (*théorie (dans vos bases) : non comptée*). *La
 partie de la page Échiquier* fait deviner la partie affichée depuis sa position, pour le camp au trait : Ctrl+K *Deviner
 les coups* sur la page Échiquier.
 
 La partie prend la page Échiquier, dont la colonne devient celle de l'exercice ; la partie n'est pas modifiée, et ses
 coups suivants ne sont pas montrés. Après chaque réponse : votre coup en flèche bleue, celui de la partie en flèche
 verte, les points et les deux évaluations ; la partie continue d'elle-même après un instant (Entrée aussitôt), la
-réponse de l'adversaire jouée, et le coup suivant est à vous. En dessous : chaque réponse et ses points, et le score
-jusqu'ici. À la fin : vos points, combien de réponses étaient le coup de la partie, les pions perdus par coup en
-moyenne, et les coups qui vous ont coûté le plus (un clic montre leur position) ; toute la partie est sur l'échiquier, ←
-et → la parcourent. Chaque partie devinée est gardée dans le dossier `guess` du profil ; la page Entraînement montre les
-points de la dernière.
+réponse de l'adversaire jouée, et le coup suivant est à vous. En dessous : chaque réponse et ses points ; en haut, le
+score jusqu'ici et son pourcentage.
+
+**Une réponse qui vaut 0 ou 1** et qui n'est pas le coup de la partie montre pourquoi : la réponse jouée, ses cases en
+orange, la réplique du moteur en rouge, et *Pourquoi :* cette réplique et la ligne qui suit, quatre coups au plus, avec
+l'évaluation, et ce que la réponse perd quand c'est un mat ou du matériel (*Pourquoi : 20…Qxf6 21.Kh1 Kf8 22.Rxd7
+(−5,99)*). *Un second essai* (Entrée) joue un autre coup à sa place, qui vaut ses points moins un, 2 au plus ; le même
+coup est refusé. *Montrer le coup* (Espace) montre le coup de la partie, la première réponse gardant ses points. Un coup
+qui ne vaut finalement rien, montré ou après un second essai manqué, revient dans la révision du jour comme un coup
+manqué dans la visite guidée (voir [La révision du jour](#la-révision-du-jour)) : la position avant le coup de la
+partie, le coup de la partie ou un coup aussi bon à trouver ; une position qui a déjà sa carte la garde.
+
+**Un indice** (Alt+H) monte l'échelle (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)),
+d'après la recherche de la question : un point de moins sur le coup pour chaque échelon montré. Quand le coup de la
+partie n'est pas le meilleur du moteur, l'échelle mène au coup de la partie, sans le moment. **Une pause** (P, ou *Pause
+· analyser · P*) ouvre l'onglet Analyse et le moteur sur la position de la question, les coups suivants de la partie
+toujours masqués ; les coups joués pendant ce temps sont ceux de l'analyse, pas de la partie, et ← et → les parcourent.
+P de nouveau, ou Échap, revient à la question (*Revenir à l'exercice · P*) ; le temps de la pause n'est pas compté, et
+une de vos parties en direct sur Lichess y met fin.
+
+À la fin : le pourcentage des points et son mot, *Maître* à partir de 90 %, *Expert* à partir de 80, *Bon joueur de
+club* à partir de 70, *Joueur de club* à partir de 55, sinon *Débutant* (pas d'estimation Elo : les points ne sont pas
+étalonnés pour cela) ; vos points, combien de réponses étaient le coup de la partie, les pions perdus par coup en
+moyenne, le temps, pauses exclues ; les coups tactiques trouvés parmi ceux rencontrés, les erreurs perdantes, les
+seconds essais et combien ont réussi (un coup aussi bon que celui de la partie, ou celui de la partie), les indices, et
+les coups de la théorie non comptés ; puis les coups qui vous ont coûté le plus, une première réponse réparée par un
+second essai parmi eux (un clic montre leur position). Un coup tactique est un coup de la partie qui est le meilleur du
+moteur, le suivant moins bon de 1,5 pion ou plus, et ni une recapture sur la case qui vient d'être prise ni une sortie
+d'échec à trois coups ou moins : trouvé quand votre réponse a marqué 2 ou 3. Une erreur perdante est une réponse qui
+perd 2 pions ou plus par rapport au coup de la partie, ou qui change un gain en nulle ou une nulle en perte. Toute la
+partie est sur l'échiquier, ← et → la parcourent ; Entrée ou Échap revient à la page Entraînement. Chaque partie
+devinée est gardée dans le dossier `guess` du profil avec ces comptes ; la page Entraînement montre le pourcentage et le
+mot de la dernière.
+
+### Deviner le prochain coup d'une partie en direct
+<!-- en: guessing-a-live-games-next-move 484b6e8a -->
+
+Pendant que la page Échiquier suit une partie en direct (*Suivre sur l'échiquier*, depuis la mosaïque d'une diffusion,
+Lichess TV ou les parties d'un joueur suivi), *Deviner le prochain coup · Maj+Alt+G* dans sa colonne, Maj+Alt+G ou
+Ctrl+K *Deviner le prochain coup* active le pronostic. Un coup joué sur l'échiquier à la dernière position de la partie
+est alors votre pronostic du suivant : montré en bleu, jamais entré dans la partie, et modifiable jusqu'à l'arrivée du
+coup ; un coup à une autre position est refusé (d'abord *Retour au direct*). Quand le coup arrive, le moteur d'analyse
+note le pronostic en arrière-plan avec le barème de Deviner les coups (comme joué 3, aussi bon 2, jouable 1), environ
+une seconde sur chaque position, sur un thread (*Joué : 12.Ng3 · vous : 12.Bc2 · aussi bon selon le moteur (12.Bc2
++0,11, 12.Ng3 +0,12) · 2 points*) ; un pronostic qui était le coup joué a ses 3 points sans le moteur. Les coups qui
+arrivent plus vite que le moteur ne les pèse attendent, quatre au plus, les plus anciens laissés de côté au-delà, et le
+bandeau le dit.
+
+Le bandeau compte les pronostics de cette partie, ceux comme joué et leurs points, et les pronostics de la ronde, gardés
+avec la diffusion dans `guess/live.json` du profil. Un clic sur *activé*, Maj+Alt+G de nouveau ou Ctrl+K *Arrêter de
+deviner le prochain coup* le désactive ; de même la fin du suivi, ou une de vos parties qui passe en direct sur Lichess.
+Il demande un moteur d'analyse ; rien de plus n'est demandé à Lichess. Maj+Alt+G est une touche de *Réglages* >
+*Touches*.
 
 ### Les finales contre les tables
-<!-- en: endgames-against-the-tables 6ded57cf -->
+<!-- en: endgames-against-the-tables 424463f5 -->
 
 La section **Finales** est un catalogue de finales à gagner ou à tenir, jouées contre les tables de finales : dix-huit,
 en quatre groupes. *Mats élémentaires* : la dame, la tour, les deux fous, fou et cavalier. *Pions* : l'opposition, la
@@ -4284,7 +4622,9 @@ contre cavalier. Chacune dit ce qu'elle demande (*mat*, *gain* ou *tenir la null
 disponibles ne
 peuvent pas répondre est grisée, ses pièces indiquées (voir [Des tables pour les finales](#des-tables-pour-les-finales)) ;
 survolez-en une pour l'idée qui la gagne ou la tient. Un clic la joue ; ensuite ↑ et ↓ en choisissent une autre et
-Entrée la joue. Ctrl+K a *Finale : Lucena* et les autres.
+Entrée la joue. *leçon ›*, au bout de chaque ligne, ouvre sa leçon dans la section Cours, ses positions expliquées une à
+une (voir [Les cours](#les-cours)) ; la carte de la section sur Aujourd'hui les compte (*18 leçons dans Cours*). Ctrl+K
+a *Finale : Lucena* et les autres.
 
 **Une finale** prend la page Échiquier, dont la colonne devient celle de la finale, comme le font les problèmes ; la
 partie de l'échiquier attend parmi les parties récentes. Vous jouez de votre côté ; les tables répondent à chaque coup
@@ -4294,7 +4634,10 @@ question : le verdict des tables maintenant (*Les tables : les Blancs gagnent*),
 jusqu'au mat quand Lichess les connaît, sinon les coups au plus avant une prise ou un coup de pion.
 
 - **Ctrl+Z** : reprendre votre dernier coup et la réponse des tables.
-- **Alt+H** : le bon coup, en flèche verte ; la finale compte alors comme faite avec aide.
+- **Alt+H** : l'indice suivant (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) : le
+  moment (le verdict des tables et combien de coups le gardent : *Gain : 3 coups le gardent.*), l'idée de la finale,
+  puis le bon coup en flèche verte. Le moment et l'idée sont gratuits ; après le coup, la finale compte comme faite avec
+  aide.
 - **Recommencer** : retour au départ. **Échap** : arrêter.
 
 Chaque coup est jugé aussitôt. Un coup qui change un gain en nulle, ou une nulle en perte, est une faute : les tables
@@ -4382,6 +4725,65 @@ pièces bougent, puis une question : quelle pièce est sur une case qu'ils ont c
 la pièce comme l'écrit le FEN (*N* un cavalier blanc, *n* un noir, *-* une case vide) ; l'échiquier montre alors la
 position après les coups. Dix lignes par série.
 
+### Succès
+<!-- en: achievements ddf969e5 -->
+
+La section **Succès**, la dernière de la page Entraînement, fait des étapes de votre entraînement à travers ses types :
+onze succès de trois niveaux chacun, *bronze*, *argent* et *or*, chacun un chiffre à viser (d'autres programmes les
+appellent des badges). Son titre compte les niveaux obtenus (*12 succès sur 33*, puis ceux de chaque médaille). Une
+ligne pour chacun donne ce qu'il compte, ses trois seuils en médailles, remplies une fois obtenues (sous la souris,
+quand elle a été obtenue, ou ce qui manque encore), et où vous en êtes : une barre jusqu'au niveau suivant et quelques
+mots (*meilleure série 19 · encore 6 pour le niveau argent*, *12 sur 18*, *pas encore*), ce qui reste étant dit une
+fois que vous êtes aux trois quarts du chemin.
+
+- **Séries de problèmes du premier coup** (10, 25, 50) : votre plus longue suite de problèmes d'une série, hors ligne,
+  chacun juste du premier coup sans indice. Les problèmes Lichess en ligne et la révision du jour sont ignorés, et toute
+  autre réponse met fin à la suite ; les courses, les collections et Woodpecker gardent leurs propres chiffres.
+- **Classement aux problèmes** (1600, 1900, 2200) : le classement RookStudio de vos problèmes hors ligne tel qu'il est
+  maintenant (voir [Problèmes](#problèmes)), pas votre classement Lichess.
+- **Woodpecker** (1, 3, 7) : les cycles terminés, tous les jeux comptés (voir [Woodpecker](#woodpecker)).
+- **Finales maîtrisées** (6, 12, 18) : les finales de la section Finales gagnées ou tenues une fois contre les tables
+  sans faute et sans aide (un coup repris, le coup d'un indice, *Voir le gain*), sur leurs dix-huit.
+- **Mes erreurs comprises** (25, 100, 250) : les exercices de vos erreurs que vous connaissez.
+- **Répertoire appris** (50, 200, 500) : les positions de vos répertoires que vous connaissez, tous les répertoires
+  comptés.
+- **Parties avec bilan** (10, 50, 200) : vos propres parties, sous vos noms (voir [Vos noms](#vos-noms)), qui ont un
+  bilan, fait sur la page Échiquier ou en arrière-plan, comme *Mes erreurs* les trouve.
+- **Bon devin** (1, 5, 20) : les parties de *Deviner les coups* avec 70 % de leurs points ou plus : *Bon joueur de
+  club*, *Expert* ou *Maître*.
+- **Cours terminés** (1, 5, 20) : les parties d'un cours dont chaque question a sa réponse, celles des leçons de finales
+  aussi.
+- **Calcul** (10, 50, 200) : les exercices de calcul résolus, avec la moitié de leurs points ou plus ; un exercice
+  résolu de nouveau compte une fois.
+- **Régularité** (7, 30, 100) : votre plus longue suite de jours d'entraînement d'affilée. Un jour d'entraînement est
+  celui de la révision du jour, de 4 h à 4 h, avec au moins une réponse de n'importe quel type : problèmes et courses,
+  collections, Woodpecker, finales, vos erreurs, vos répertoires, parties devinées, cours, calcul, positions jouées avec
+  un objectif, vision de l'échiquier. Votre suite actuelle, indiquée à côté, continue tant qu'aujourd'hui n'a pas encore
+  d'entraînement.
+
+Un exercice ou une position que vous connaissez est un que vous avez bien répondu depuis qu'il était nouveau, ou depuis
+votre dernier échec : passé ses premières étapes d'apprentissage dans la répétition espacée. Manqué de nouveau, il n'est
+plus connu jusqu'à ce que vous y répondiez juste. Un niveau atteint est obtenu pour de bon : il n'est jamais repris, même
+quand son chiffre redescend (un classement qui baisse). Au premier décompte, les niveaux déjà atteints sont donnés d'un
+coup, sans un mot.
+
+**Sur la section Aujourd'hui**, un bandeau sous les cartes donne le dernier niveau obtenu et quand (*Finales maîtrisées ·
+argent (12 sans faute) · hier*), *le plus proche*, le niveau dont vous êtes le plus près, selon la part du chemin de
+votre niveau au suivant (*le plus proche : Parties avec bilan, argent · 48/50*), et *12 sur 33 · tous les succès* ; un
+clic mène à la section. **Sur la page Accueil**, un niveau obtenu aujourd'hui s'annonce une fois dans *En cours*
+(*Nouveau succès : Finales maîtrisées, argent (12 sans faute)*, avec *· et 2 de plus* quand plusieurs sont venus le même
+jour) : un clic ouvre la section et la ligne disparaît, sinon elle disparaît au jour d'entraînement suivant. Pas de son,
+pas de fenêtre ; elle attend pendant qu'une de vos parties se joue en direct sur Lichess.
+
+*Masquer les succès* les retire de la page Accueil et de la section Aujourd'hui : ils sont toujours comptés, et la
+section reste, avec *Afficher les succès* pour les faire revenir. Ctrl+K a *Succès* et *Masquer les succès*, ou
+*Afficher les succès*.
+
+Tout est compté sur votre ordinateur, en arrière-plan, à partir des relevés que votre entraînement garde déjà, chaque
+fois que la page Entraînement ou la page Accueil apparaît ; rien ne quitte la machine, et aucun compte n'est nécessaire.
+`achievements.json` du profil garde les niveaux obtenus et quand, s'ils sont masqués, ce que la page Accueil a dit, et
+les jours d'entraînement vus : un jour une fois compté reste, car certains relevés ne gardent que leur dernier jour.
+
 ## La page Jouer
 <!-- en: the-play-page 7168b30b -->
 
@@ -4396,7 +4798,7 @@ la page Échiquier. Contre un moteur, rien ne quitte la machine : le moteur y to
 joue en direct sur Lichess, la page le dit et ne lance aucune partie contre un moteur (voir [Fair-play](#fair-play)).
 
 ### Contre un moteur
-<!-- en: against-an-engine 1cf4f880 -->
+<!-- en: against-an-engine 62bdf04e -->
 
 Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) suffit.
 
@@ -4420,16 +4822,24 @@ Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) s
 - **Le handicap** : ce que le moteur donne au départ : rien, son pion f, son cavalier b, sa tour a (le roque de ce côté
   disparaissant avec elle) ou sa dame ; une pièce qu'il n'a pas à son départ est grisée, et le Chess960 n'en a aucun.
   *Reprendre un coup* (autorisé sauf si décoché) et *Indices* (3 par partie) sont aussi des handicaps, comptés.
+- **L'avertissement** : *M'avertir avant un coup perdant*, désactivé au départ, retient un coup qui perd 2 pions ou
+  plus par rapport au meilleur, ou qui change le résultat à attendre, avant que le moteur le voie (voir [La partie
+  contre un moteur](#la-partie-contre-un-moteur)). Il est grisé pendant qu'une de vos parties se joue sur Lichess, et une
+  partie sur Lichess, classée ou amicale, ne l'a jamais (fair-play). Ctrl+K *M'avertir avant un coup perdant*, ou *Ne
+  plus m'avertir avant un coup perdant*.
+- **L'objectif** : *Aucun : une partie*, ou une position à jouer jusqu'au bout avec un objectif, chacun de vos coups
+  noté (voir [Jouer une position](#jouer-une-position)).
 
 La partie compte dans le budget de cœurs (les threads du moteur, comme pour une partie jouée depuis l'échiquier) ; la
 page dit quand la machine est pleine.
 
 ### La partie contre un moteur
-<!-- en: the-game-against-an-engine bfdb25dc -->
+<!-- en: the-game-against-an-engine 30bd67c2 -->
 
 *Jouer* emmène la partie sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de votre côté, les
 pendules tournant dans les bandeaux des joueurs (celui du moteur avec sa force), et au-dessus de la colonne la carte de
-la partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Reprendre · Ctrl+Z*, *Indice · Alt+H*, *Arrêter*.
+la partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Reprendre · Ctrl+Z*, *Indice · Alt+H (encore 3)*,
+*Arrêter*.
 
 - Jouez vos coups sur l'échiquier, ou tapez-les : la première lettre d'un coup ouvre le champ, Entrée le joue.
 - **Les aides sont masquées jusqu'à la fin** : les onglets Analyse, Arbre, Références et Questions, l'analyse (Alt+A), la
@@ -4438,8 +4848,20 @@ la partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Repren
   les rend pendant la partie, qui est alors marquée *avec aides*.
 - *Reprendre* (Ctrl+Z) reprend votre dernier coup et la réponse du moteur, ou votre coup pendant que le moteur
   réfléchit, les pendules comme elles étaient avant : compté, et écrit dans la partie.
-- *Indice* (Alt+H) : à votre tour, le coup du moteur d'analyse après une seconde de recherche, en flèche verte ; trois
-  par partie, comptés et écrits dans la partie.
+- *Indice* (Alt+H) : à votre tour, l'échelle des indices d'après une seconde de recherche du moteur d'analyse (voir [Les
+  indices, échelon par échelon](#les-indices-échelon-par-échelon)) : le moment, l'idée, la pièce cerclée de bleu, puis
+  le coup en flèche verte, Alt+H de nouveau pour chaque échelon. Trois positions par partie : les échelons montés dans
+  une position comptent pour un indice, écrit dans la partie.
+- **L'avertissement avant un coup perdant**, quand il est choisi sur la page Jouer : pendant que vous réfléchissez, le
+  moteur d'analyse pèse chaque coup légal, sur un thread, et s'arrête pendant que le moteur joue. Un coup que vous jouez
+  va au moteur sauf s'il perd 2 pions ou plus par rapport au meilleur, ou s'il change un gain en nulle ou en perte, ou
+  une nulle en perte (un gain au-dessus de 90 % des chances, une nulle entre 30 et 70 %, une perte sous 10 %, pour qu'un
+  petit changement ne franchisse pas une limite) ; un coup qui garde un gain n'est jamais retenu. Un coup retenu reste
+  en flèche orange, et un bandeau au-dessus de l'échiquier dit ce qu'il perd et la réponse du moteur (*12.Bg5 perd une
+  pièce : 12…hxg5.*) : *Réfléchir encore · Échap* le reprend, l'avertissement compté ; *Le jouer quand même · Entrée* le
+  joue, et la partie dit *Joué malgré l'avertissement.* après lui. Un coup joué avant que la recherche soit assez
+  profonde l'attend 1,5 seconde au plus (*Votre coup est pesé avant que le moteur le voie…*), votre pendule tournant. La
+  carte compte les avertissements jusqu'ici.
 - *Proposer la nulle* : le moteur répond avec son prochain coup. Il accepte la nulle quand il se fait mater ou est
   nettement moins bien, ou quand il n'est pas mieux une fois 20 coups joués ; un coup de ses ouvertures la refuse.
 - *Abandonner…* demande Entrée, ou un second clic, dans les quelques secondes ; *Arrêter* termine la partie sans
@@ -4452,14 +4874,15 @@ l'échiquier entre-temps laisse la vôtre continuer, votre pendule tournant quan
 partie* la ramène.
 
 ### Après la partie
-<!-- en: after-the-game 44d80f6b -->
+<!-- en: after-the-game fc286011 -->
 
 À la fin, les aides reviennent, et la carte dit comment la partie s'est terminée (*Nulle : triple répétition au coup
-34*), contre quoi et comment : la force, votre couleur, la pendule, les reprises, les indices, avec ou sans aides. La partie
-est enregistrée dans la base **Mes parties contre les moteurs**, créée à la première partie, avec ses réglages dans ses
-balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
-`databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, avec la position de départ),
-`Takebacks`, `Hints`, `Aids`. Ctrl+S l'y remet après une modification.
+34*), contre quoi et comment : la force, votre couleur, la pendule, les reprises, les indices, les avertissements, avec
+ou sans aides. La partie est enregistrée dans la base **Mes parties contre les moteurs**, créée à la première partie,
+avec ses réglages dans ses balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings`
+(`repertoire Najdorf`, `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap`
+(`knight b8`, avec la position de départ), `Takebacks`, `Hints`, `Warnings` (quand l'avertissement était activé),
+`Aids`. Ctrl+S l'y remet après une modification.
 
 - *Faire son bilan* (Entrée) : l'analyse de la partie, comme le fait Alt+G (voir [Le bilan d'une
   partie](#le-bilan-dune-partie)) ; une fois le bilan fait, vos erreurs y deviennent des exercices (voir [Vos erreurs en
@@ -4469,9 +4892,66 @@ balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repert
 - *Fermer* : la partie reste sur l'échiquier comme n'importe quelle partie.
 
 En dessous, **vos parties contre ce moteur à ce niveau** : gagnées, nulles et perdues, celles avec aides à part et non
-comptées, et où vous avez perdu la dernière (*une finale de tours*), avec si elle est parmi vos exercices. Le niveau
-suivant se choisit là ou sur la page Jouer : rien ne monte de lui-même. Chaque partie est aussi une ligne du
-`play/games.jsonl` du profil.
+comptées, celles où un coup a été retenu par l'avertissement et les positions jouées avec un objectif comptées à part,
+et où vous avez perdu la dernière (*une finale de tours*), avec si elle est parmi vos exercices. Le niveau suivant se
+choisit là ou sur la page Jouer : rien ne monte de lui-même. Chaque partie est aussi une ligne du `play/games.jsonl` du
+profil.
+
+### Jouer une position
+<!-- en: playing-a-position d04ba74d -->
+
+Une position de vos parties, d'une étude ou d'un livre peut se jouer jusqu'au bout contre le moteur avec un objectif,
+chacun de vos coups noté aussitôt par rapport au meilleur du moteur. Ctrl+K *Jouer cette position contre le moteur* sur
+la page Échiquier, ou la carte *Jouer une position* de la section Aujourd'hui, ouvre la page Jouer avec la position de la
+page Échiquier, vous jouant le camp au trait. Sa carte **L'objectif** en propose un une fois que le moteur d'analyse a
+regardé le départ pendant une seconde, sur un thread : à partir de +3 pour vous, *Gagner* ; à partir de +1, *Garder
+l'avantage* ; sinon *Tenir la nulle*. Un clic le change, ou sa durée (*Sur*), et *Aucun : une partie* joue une partie
+ordinaire ; *Jouer* (Entrée) commence. Un objectif demande un moteur pour l'analyse, et le Chess960 n'en a aucun.
+
+- **Gagner** : jusqu'au mat, ou un gain que confirment les tables sur votre disque ; joué jusqu'à la fin. Manqué par une
+  nulle ou une perte, ou quand l'évaluation reste sous +1 pendant 3 de vos coups d'affilée.
+- **Garder l'avantage**, sur 4, 8, 12 (proposé) ou 20 de vos coups, ou jusqu'à la fin : atteint une fois qu'ils sont
+  joués avec l'évaluation encore à +1 ou plus après le dernier, ou par un gain avant ; manqué sous +1 pendant 3 coups
+  d'affilée, sous +1 à la fin, ou par une nulle ou une perte.
+- **Tenir la nulle**, sur les mêmes durées : atteint par une nulle, réglementaire ou convenue, par un gain, ou une fois
+  les coups joués avec l'évaluation encore à −1 ou plus après le dernier ; manqué par une perte, sous −1 pendant 3 coups
+  d'affilée, ou sous −1 à la fin.
+
+L'évaluation est celle du moteur d'analyse après chacun de vos coups. Jusqu'à la fin, *Garder l'avantage* est atteint
+par un gain et *Tenir la nulle* par une nulle ou un gain.
+
+Elle se joue comme toute partie contre un moteur (voir [La partie contre un moteur](#la-partie-contre-un-moteur)),
+toujours avec ses trois indices. Pendant que vous réfléchissez, le moteur d'analyse pèse chaque coup, sur un thread,
+jamais pendant que le moteur joue ; un coup joué avant qu'il ait pu le juger l'attend 1,5 seconde au plus. La colonne
+montre l'objectif, où il en est (*4 coups sur 12*), l'évaluation au départ, un avertissement tant que vous êtes sous la
+limite (*sous +1 pendant 2 coups sur 3*), et une ligne pour chacun de vos coups : sa note, *le meilleur*, *excellent*,
+*bon*, *imprécision*, *erreur* ou *gaffe*, et les pions qu'il a perdus, avec *Le meilleur : 11.O-O-O (+2,80)* à partir
+d'une imprécision ; puis ce qu'il a changé, et ce qu'a changé la réponse du moteur, seulement quand un fait change : une
+menace de mat, le matériel, une fourchette, une menace de gagner une pièce, un clouage créé ou levé, le roque et l'abri
+du roi, les pions passés, isolés, doublés et arriérés, une avance de développement, une tour sur une colonne ouverte ou
+la septième rangée, un cavalier sur un avant-poste (*Cloue le cavalier en f6 sur la dame en e7.*). La note est le
+jugement du bilan (voir [Le bilan d'une partie](#le-bilan-dune-partie)) : les chances qu'un coup coûte par rapport au
+meilleur, 5 points une imprécision, 10 une erreur, 15 une gaffe, ou ce qu'il coûte à la position ; le coup du moteur
+lui-même est le meilleur, un coup qui perd moins de 2 points excellent, les autres bons. Ce qui a changé vient des faits
+du commentaire, sans modèle de langage. Un coup joué avant que le moteur ait pu le peser est *non noté*. Ctrl+Z reprend
+un coup, compté, sa note disparue ; Échap (*Abandonner l'objectif · Échap*, à la place d'*Arrêter*) termine la partie
+là, enregistrée telle quelle, ses coups notés. Une fois l'objectif décidé, la partie s'arrête.
+
+À la fin : l'objectif atteint ou non, et pourquoi (*sous +1 pendant 3 de vos coups d'affilée (coups 9 à 11 de
+l'objectif)*) ; l'évaluation au départ et après votre dernier coup ; votre précision, telle que la mesure le bilan d'une
+partie ; le compte de chaque note, les indices et les reprises ; *Ce qui a changé, en bref* ; et *À revoir*, vos erreurs
+et vos gaffes. *Rejouer d'ici* (Entrée) joue le même départ avec le même objectif et la même durée contre le même
+moteur, *Ouvrir la partie sur l'Échiquier* ferme la fin, *Faire son bilan* analyse la partie. La partie est gardée
+avec vos autres parties contre des moteurs, avec les balises `Goal` (`keep the advantage, 12 moves`, `win, to the end`)
+et `GoalResult` (`reached`, `not reached`), et comptée à part dans les résultats du niveau (*2 positions jouées avec un
+objectif, comptées à part : objectif atteint 1 fois.*) ; fermer RookStudio pendant qu'elle se joue garde son objectif
+et ses notes pour le prochain lancement.
+
+La position avant chaque erreur ou gaffe devient une carte de la révision du jour (voir [La révision du
+jour](#la-révision-du-jour)), une par position, gardée dans `play/positions.json` du profil : elle revient à son jour,
+jouée de là contre le moteur avec le même objectif sur 4 coups (un *Gagner* est atteint quand l'évaluation est encore à
++3 ou plus après eux), notée *correct* quand l'objectif est atteint sans erreur ni indice, *difficile* avec l'un
+d'eux, *à revoir* quand il n'est pas atteint.
 
 ### Sur Lichess
 <!-- en: on-lichess 37d530b3 -->

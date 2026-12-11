@@ -174,6 +174,11 @@ inline constexpr const char* HumanLike          = "human-like";
 // not worse), its time, where it serves (the Play page, "Play this position", the endgames' opponent). Added to
 // allTopics() by the guide's commit of batch 9.
 inline constexpr const char* PracticalChances   = "practical-chances";
+// An engine that leaves the user tactics to find (#216): when it leaves one (a contested game, moves 10 to 40, the
+// frequency), what a chance is (a sound-looking move, a single winning move), the three kinds, its time; the end's
+// list, the missed ones in the day's review, the saved game's variations and tags. Added to allTopics() by the guide's
+// commit of batch 9.
+inline constexpr const char* TacticsLeft        = "tactics-left";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

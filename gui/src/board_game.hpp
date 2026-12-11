@@ -29,6 +29,7 @@
 #include "model.hpp"
 #include "pgn_store.hpp"
 #include "practical_chances.hpp"
+#include "tactics_left.hpp"
 
 namespace fcg {
 
@@ -178,6 +179,19 @@ struct BoardMatchSetup {
         std::shared_ptr<std::atomic<bool>> tables_off;
     };
     Chances chances;
+    // - an engine leaving the user tactics to find (#216, tactics_left.hpp), the user's opponent at its strength:
+    //   before its moves, from move 10 to 40, `checker` (the analysis engine, or the opponent's own program at its full
+    //   strength when there is none) looks for a sound-looking move after which a single move of the kind chosen wins,
+    //   within TACTICS_SHARE of the time the move would take (clockMoveMs()), charged to its clock; started with the
+    //   game, one thread, its own hash. At most one a game, or whenever it can (`often`). No pondering.
+    struct Tactics {
+        bool on = false;
+        EngineEntry checker;
+        TacticKind kind = TacticKind::Medium;
+        bool often      = false;
+    };
+    Tactics tactics;
+    std::vector<TacticLeft> resume_tactics;  // those it left before a game resumed
 };
 
 // The pause of a player computed in the program before it plays (#129), so that its move does not come in the same
@@ -283,6 +297,31 @@ struct ChancesSearch {
                                           std::chrono::milliseconds budget, const std::function<bool()>& hurried,
                                           const std::string& normal_go);
 
+// The checks of an engine leaving tactics (#216, tactics_left.hpp) on the game from `start_fen` and the moves
+// `played`, the engine to move, by `checker` (started, one thread, with MultiPV), chooseTactic()'s searches as far as
+// they go: the position's evaluation at TACTICS_NODES, the first look at TACTICS_LOOK_DEPTH over every legal move, each
+// candidate's check at TACTICS_NODES with two lines; within `time_ms` in all. `kind` none: a measure, every chance of
+// every kind, the window and the frequency aside.
+struct TacticsSearch {
+    std::optional<TacticLeft> tactic;  // the one left
+    std::vector<TacticLeft> found;     // a measure's: every chance found
+    std::optional<int> eval;           // the position's evaluation, the engine's (huntCp()), when it was searched
+    int candidates = 0, checked = 0;
+    bool interrupted = false;  // a search interrupted (a pause, a move taken back, the game stopped, Move now)
+    bool late        = false;  // out of its time
+    int64_t took_ms  = 0;
+};
+[[nodiscard]] TacticsSearch tacticsSearch(EnginePlayer& checker, const std::string& start_fen, bool chess960,
+                                          std::span<const chess::Move> played, std::span<const TacticLeft> left,
+                                          bool often, std::optional<TacticKind> kind, int64_t time_ms);
+// The checker's view of the position (the side to move's), at TACTICS_NODES within `time_ms`: the user's reply to a
+// tactic left, judged at the engine's next turn. None when it was interrupted or out of time.
+[[nodiscard]] std::optional<AnalysisLine> tacticsJudge(EnginePlayer& checker, const std::string& start_fen,
+                                                       bool chess960, std::span<const chess::Move> played,
+                                                       int64_t time_ms);
+// The options a checker is started with: one thread, the review's hash, the analysis mode, no book of its own.
+[[nodiscard]] std::vector<std::pair<std::string, std::string>> tacticsCheckerOptions();
+
 // The user's side of a game, between the window and the game's thread: whether their move is awaited, and the move
 // given.
 // An electronic board following the game (#132, mockup M25) holds the user's clock at their turn until the engine's
@@ -338,6 +377,10 @@ class BoardMatch {
         int64_t think_used = 0;
         // The engine thinks on the user's time (#218, point 22): only that it does, never on what.
         bool pondering = false;
+        // Against an engine leaving tactics (#216): those it left so far, never shown before the end; why it leaves
+        // none (its checker would not start), said on the game's card.
+        std::vector<TacticLeft> tactics;
+        std::string tactics_error;
 
         // White's (0) or Black's (1) clock now: the side thinking's running since think_start (its delay first),
         // unless held; stopped while paused.

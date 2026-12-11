@@ -466,6 +466,14 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         savePlaySettings();
         page_ = Page::Play;
     });
+    // An engine leaving the user tactics to find (#216): the Play page, its way of playing "Leaving you tactics".
+    add(TR("Play against an engine that leaves you tactics"), where(Page::Play), [this] {
+        playSettings().way  = PlayWay::Tactics;
+        playSettings().part = 0;
+        play_part_          = 0;
+        savePlaySettings();
+        page_ = Page::Play;
+    });
     // A position played out with a goal (#208): the Board's position on the Play page's sheet, the goal proposed.
     if (playLock().empty() && !engineGameRunning())
         add(TR("Play this position against the engine"), TR("Board"), [this] { playBoardPosition(); });

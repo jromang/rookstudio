@@ -150,7 +150,7 @@ std::optional<EloRange> eloRange(const EngineEntry& engine) {
 std::span<const int> nodeSteps() { return NODE_STEPS; }
 
 std::span<const PlayWayInfo> playWays() {
-    static const std::array<PlayWayInfo, 3> ways = {{
+    static const std::array<PlayWayInfo, 4> ways = {{
         {PlayWay::Engine, N_("An engine"),
          N_("The best move at its strength, as before. Weakened, an engine plays strongly, then blunders all at once; "
             "“Like a human” plays rather the moves of a player of that level.")},
@@ -163,6 +163,9 @@ std::span<const PlayWayInfo> playWays() {
          N_("At full strength. When several moves are as good (dozens at 0.00 in an endgame), it plays the one that "
             "leaves you the most losing replies; while it is not worse, no repetition, no dead draw, no material given "
             "back. The same choice serves the endgames of the training.")},
+        {PlayWay::Tactics, N_("Leaving you tactics"),
+         N_("It plays at its strength and, now and then, a move that looks sound but leaves you a tactic: a single "
+            "move wins. Nothing says so during the game; afterwards, those you missed go into the day's review.")},
     }};
     return ways;
 }
@@ -314,6 +317,11 @@ void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
     nlohmann::json line = game;
     if (game.warnings > 0) line["warnings"] = game.warnings;  // the lines without stay as they were
     writeGoalRecord(line, game.goal);                         // a game with a goal only (#208)
+    if (game.tactics.on)                                      // against an engine leaving tactics only (#216)
+        line["tactics"] = {{"kind", game.tactics.kind},
+                           {"often", game.tactics.often},
+                           {"left", game.tactics.left},
+                           {"found", game.tactics.found}};
     (void)appendJsonLine(folder / "games.jsonl", line);
 }
 
@@ -327,6 +335,13 @@ std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
             auto g     = j.get<PlayedGame>();
             g.warnings = j.value("warnings", 0);
             g.goal     = readGoalRecord(j);
+            if (const auto it = j.find("tactics"); it != j.end() && it->is_object()) {
+                g.tactics.on    = true;
+                g.tactics.kind  = it->value("kind", TacticKind::Medium);
+                g.tactics.often = it->value("often", false);
+                g.tactics.left  = it->value("left", 0);
+                g.tactics.found = it->value("found", 0);
+            }
             out.push_back(std::move(g));
         } catch (const std::exception&) {
             ++wrong;
@@ -355,6 +370,12 @@ PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& eng
         if (g.goal.goal != PlayGoal::None) {  // a position played with a goal (#208): apart, whatever its result
             ++t.with_goal;
             if (g.goal.state == GoalState::Reached) ++t.goals_reached;
+            continue;
+        }
+        if (g.tactics.on) {  // it erred on purpose (#216): apart, as the games with a goal
+            ++t.with_tactics;
+            t.tactics_left += g.tactics.left;
+            t.tactics_found += g.tactics.found;
             continue;
         }
         if (g.aids) {
@@ -545,6 +566,7 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
     if (g.counted) j["counted"] = true;
     if (g.strength.maia > 0) j["maia"] = g.strength.maia;  // a human-like opponent (#129)
     if (g.strength.practical) j["practical"] = true;       // an engine playing for practical chances (#129)
+    if (!g.tactics.empty()) j["tactics"] = g.tactics;      // the tactics an engine left so far (#216)
     if (g.goal.on()) {
         // A position played with a goal (#208): the goal followed so far, the moves graded.
         nlohmann::json goal = {{"goal", g.goal.goal},
@@ -599,6 +621,7 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.paused          = j.value("paused", false);
         g.pauses          = j.value("pauses", 0);
         g.counted         = j.value("counted", false);
+        g.tactics         = j.value("tactics", std::vector<TacticLeft>{});
         if (const auto it = j.find("goal"); it != j.end() && it->is_object()) {
             g.goal.goal   = it->value("goal", PlayGoal::None);
             g.goal.moves  = it->value("moves", GOAL_MOVES);

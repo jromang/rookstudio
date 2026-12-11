@@ -1841,8 +1841,14 @@ class App {
         bool reviewed = false;       // Review it clicked
         PlayedGame record;
         ReplayGame final_game;              // as it ended, its tags written
+        std::vector<Variation> final_variations;  // its variations: the tactics missed (#216)
         std::optional<BoardOrigin> origin;  // where it was saved
         std::string me;                     // the user's name in it
+        // Against an engine leaving tactics (#216): those it left and what became of them; the end's row chosen (↓,
+        // Enter opens it on the board), -1 none; the cards of the day's review the missed ones made.
+        std::vector<TacticOutcome> tactics;
+        int tactic_row   = -1;
+        int tactic_cards = 0;
     };
     std::unique_ptr<EngineGame> engine_game_;
     std::string play_error_;  // why the last game could not start
@@ -1863,8 +1869,20 @@ class App {
     // full strength, how the user's replies are weighed and its time. Its game's setup: the band's network when it is
     // in the profile, the disk's tables when there are some (`chances_tables_off_` set while a tournament of this
     // process holds them).
-    void drawPlayChances(const EngineEntry& engine);
+    // Without the band's network, it is offered there in place (Enter downloads it, `enter`).
+    void drawPlayChances(const EngineEntry& engine, bool enter);
     void chancesSetup(BoardMatchSetup& setup);
+    // An engine leaving the user tactics (#216, mockup M28, Chances; view_play_tactics.cpp): the way's chips (the kind,
+    // how many) on the opponent's card; its game's checker (the analysis engine, else the opponent's program); the
+    // end's part, the tactics left, a row opened on the board (a click, or ↓ then Enter); its keys there.
+    void drawPlayTactics(PlaySettings& s, bool& changed);
+    void tacticsSetup(BoardMatchSetup& setup, const KeptGame& kept, const EngineEntry& engine);
+    void drawTacticsEnd();
+    void openTactic(int row);
+    bool tacticsEndKeys(bool enter);
+    // A finished game against it, made for a capture from a file (play-tactics-end=FILE, a JSON of its start, its
+    // moves and the tactics left): its end as a game's, saved, recorded and its cards made.
+    void tacticsDemoEnd(const std::string& file);
     std::shared_ptr<std::atomic<bool>> chances_tables_off_ = std::make_shared<std::atomic<bool>>(false);
     [[nodiscard]] std::optional<int> lichessRapidRating() const;
     [[nodiscard]] int humanBand();
@@ -1872,8 +1890,8 @@ class App {
     void downloadMaiaNetworks(std::vector<int> bands);
     void pollMaiaDownload();
     // The download's buttons (the nine, `band` alone), its progress and how it ended; with `enter`, Enter downloads the
-    // nine (said beside them).
-    void drawMaiaDownload(int band, bool enter);
+    // nine (said beside them). `one`: `band` alone offered, Enter downloading it (the practical chances' weights).
+    void drawMaiaDownload(int band, bool enter, bool one = false);
     void drawMaiaPickerCard();
     struct MaiaState {
         std::shared_ptr<NetworksProgress> progress;
@@ -1945,7 +1963,7 @@ class App {
     void takeBoardFor(const BoardMatchSetup& setup, bool remember = true);  // the board follows the game started
     void pollEngineGame();
     void finishEngineGame();
-    void saveEngineGame(ReplayGame& game);               // into "My games against engines"
+    void saveEngineGame(const GameTree& tree);           // into "My games against engines"
     void endEngineGame(ReplayGame game, int takebacks);  // over: its tags, saved, recorded
     void stopKeptEngineGame();                           // a game kept, ended without a result
     void showEngineGameOnBoard();                        // the game ended, on the board again

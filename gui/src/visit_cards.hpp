@@ -44,4 +44,12 @@ void addVisitCard(MistakeRecord& record, MistakeExercise exercise, int64_t now,
 bool addGuessCard(MistakeRecord& record, MistakeExercise exercise, int64_t now,
                   const study::fsrs::Scheduler& scheduler);
 
+// A tactic an engine left on purpose and the user missed (#216, tactics_left.hpp) comes back in the day's review the
+// same way: the exercise of the position after the engine's move, the winning move to find (or one the analysis engine
+// `engine` finds as good, at TACTICS_NODES), the user's reply as the move played (empty when the game ended there).
+// Put in the record with addGuessCard(). None for a tactic found, in a Chess960 game, or one the game does not play.
+struct TacticOutcome;
+[[nodiscard]] std::optional<MistakeExercise> tacticExercise(const ReplayGame& game, bool chess960,
+                                                            const TacticOutcome& outcome, const std::string& engine);
+
 }  // namespace fcg

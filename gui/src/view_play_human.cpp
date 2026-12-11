@@ -132,7 +132,7 @@ void App::pollMaiaDownload() {
     }
 }
 
-void App::drawMaiaDownload(int band, bool enter) {
+void App::drawMaiaDownload(int band, bool enter, bool one) {
     auto& m = maia_;
     readPickerCatalogue(false);
     const auto* set = maiaSet(picker_.catalogue);
@@ -147,6 +147,22 @@ void App::drawMaiaDownload(int band, bool enter) {
         ImGui::TextDisabled("%s", trf("Maia {} · downloaded at {} %, each file checked", m.progress->band.load(),
                                       static_cast<int>(m.progress->fraction() * 100))
                                       .c_str());
+    } else if (one) {
+        // The band's network alone, as the practical chances weigh with it (#129).
+        const auto* file = set->band(band);
+        if (file && !maiaPresent(band)) {
+            const bool pressed = enter && keyboard::plain() && keyboard::enterPressed();
+            if (ui::primaryButton(
+                    fmt::format("{}###maia_one", trf("Download it · {}", megabytes(file->size, 2))).c_str()) ||
+                pressed)
+                downloadMaiaNetworks({band});
+            ImGui::SameLine();
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("%s", enter ? TR("Enter") : "");
+            ImGui::PushTextWrapPos();
+            wrapped(trf("From github.com/{}, nothing else is sent.", set->repo.substr(0, set->repo.find('/'))), true);
+            ImGui::PopTextWrapPos();
+        }
     } else {
         std::vector<int> missing;
         for (const auto& f : set->files)
@@ -207,6 +223,7 @@ void App::drawPlayWay(PlaySettings& s, bool& changed) {
     ImGui::PushTextWrapPos();
     wrapped(trf(playWayInfo(s.way).text, humanBand()));
     ImGui::PopTextWrapPos();
+    if (s.way == PlayWay::Tactics) drawPlayTactics(s, changed);  // the kind and how many (#216)
 }
 
 void App::drawPlayBands(PlaySettings& s, bool& changed) {
@@ -270,7 +287,7 @@ void App::drawPlayBands(PlaySettings& s, bool& changed) {
 // ---------------------------------------------------------------------------
 // An engine playing for practical chances (#129, point 5)
 
-void App::drawPlayChances(const EngineEntry& engine) {
+void App::drawPlayChances(const EngineEntry& engine, bool enter) {
     const ui::TopicRegion topic(guide::topics::PracticalChances);
     ui::beginCard("##play_strength");
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
@@ -280,14 +297,12 @@ void App::drawPlayChances(const EngineEntry& engine) {
     wrapped(
         TR("Full strength: it does not try to play worse, only to choose, among the moves that are as good, the "
            "hardest one for you."));
-    const int band = humanBand();
-    wrapped(maiaPresent(band) ? trf("Your replies are weighed by Maia {}: each by the share of the players of {} who "
-                                    "would play it.",
-                                    band, band)
-                              : trf("Each of your replies counts one; with the Maia {} network in your profile (Like "
-                                    "a human), each would count by the share of the players of {} who would play it.",
-                                    band, band),
-            true);
+    const int band    = humanBand();
+    const bool weighs = maiaPresent(band);
+    if (weighs)
+        wrapped(trf("Your replies are weighed by Maia {}: each by the share of the players of {} who would play it.",
+                    band, band),
+                true);
     wrapped(TR("Its time: what it would take for the move anyway, a third to find the moves as good as its best, the "
                "rest to weigh your replies to each; with 5 pieces or fewer and the tables on your disk, an instant. It "
                "does not think on your time."),
@@ -304,6 +319,23 @@ void App::drawPlayChances(const EngineEntry& engine) {
         ImGui::PopStyleColor();
     }
     ImGui::PopTextWrapPos();
+    // Without the band's network each reply counts one, and a direct threat weighs too much (a pawn attacking a
+    // knight: 39 replies of 42 "losing"): the network offered in place, as the human-like opponent offers it (R7,
+    // R13). Nothing is downloaded before that gesture.
+    if (!weighs) {
+        ImGui::Dummy(ImVec2(0, px(2)));
+        ui::beginTinted("##chances_maia", ui::ACCENT);
+        ImGui::PushTextWrapPos();
+        wrapped(
+            trf("Weighed by Maia {}, your replies count by how often players of your level play them; without it "
+                "each counts one, and a direct threat weighs too much.",
+                band));
+        ImGui::PopTextWrapPos();
+        drawMaiaDownload(band, enter, true);
+        ui::endTinted();
+    } else if (!maia_.result.empty() || maia_.job.valid()) {
+        drawMaiaDownload(band, false, true);  // how the download ended
+    }
     ui::endCard();
 }
 

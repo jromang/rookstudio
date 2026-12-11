@@ -563,3 +563,106 @@ TEST_CASE("play: P, the pause's key, begins no move typed, in any language the m
         CHECK_FALSE(beginsMove(U'з', language));  // what the key P types on a Russian keyboard
     }
 }
+
+TEST_CASE("play: leaving you tactics, the fourth way and its chips kept; a play.json written before reads the same") {
+    i18n::setLanguage(i18n::Language::English);
+    // The fourth chip, after the other three.
+    const auto ways = playWays();
+    REQUIRE(ways.size() == 4);
+    CHECK(ways[3].way == PlayWay::Tactics);
+    CHECK(std::string(ways[3].label) == "Leaving you tactics");
+    CHECK(&playWayInfo(PlayWay::Tactics) == &ways[3]);
+    const ScratchDir dir("fcg-play-tactics");
+    // As the Play page wrote it before #216: an engine, medium, at most one a game.
+    std::ofstream(dir / "play.json") << R"({"engine": "Gaia 4.5.1", "elo": 1600, "way": "practical", "band": 1500})";
+    auto read = readPlaySettings(dir);
+    CHECK(read.way == PlayWay::Practical);
+    CHECK(read.tactics_kind == TacticKind::Medium);
+    CHECK_FALSE(read.tactics_often);
+    PlaySettings s;
+    s.way           = PlayWay::Tactics;
+    s.elo           = 1700;
+    s.tactics_kind  = TacticKind::Hard;
+    s.tactics_often = true;
+    REQUIRE(writePlaySettings(dir, s));
+    {
+        std::ifstream in(dir / "play.json");
+        const auto j = nlohmann::json::parse(in);
+        CHECK(j.at("way") == "tactics");
+        CHECK(j.at("tactics_kind") == "hard");
+        CHECK(j.at("tactics_often") == true);
+    }
+    read = readPlaySettings(dir);
+    CHECK(read.way == PlayWay::Tactics);
+    CHECK(read.elo == 1700);
+    CHECK(read.tactics_kind == TacticKind::Hard);
+    CHECK(read.tactics_often);
+    fs::remove_all(dir);
+}
+
+TEST_CASE("play: the tactics an engine left, kept with the game and in its line; counted apart") {
+    const ScratchDir dir("fcg-play-tactics-kept");
+    KeptGame k;
+    k.settings.engine = "Gaia";
+    k.settings.way    = PlayWay::Tactics;
+    k.engine          = "Gaia";
+    k.strength        = {1500, 0};
+    k.start_fen       = std::string(chess::constants::STARTPOS);
+    k.moves           = {"e2e4", "e7e5"};
+    k.clocks          = {GameClock{900, 10}, GameClock{900, 10}};
+    REQUIRE(writeKeptGame(dir, k));
+    {
+        // None left yet: the file as before.
+        std::ifstream in(dir / "current.json");
+        CHECK_FALSE(nlohmann::json::parse(in).contains("tactics"));
+    }
+    TacticLeft t;
+    t.ply     = 20;
+    t.number  = 11;
+    t.move    = "e1g1";
+    t.win     = "c5c4";
+    t.kind    = TacticKind::Hard;
+    t.best    = 416;
+    t.next    = 11;
+    t.line    = {"c5c4", "d3c4"};
+    k.tactics = {t};
+    REQUIRE(writeKeptGame(dir, k));
+    const auto read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK(read->settings.way == PlayWay::Tactics);
+    REQUIRE(read->tactics.size() == 1);
+    CHECK(read->tactics[0] == t);
+
+    // The games' lines: a game against it says what it left and found; the others stay as they were.
+    PlayedGame plain;
+    plain.engine    = "Gaia";
+    plain.strength  = "UCI_Elo 1500";
+    plain.result    = "1-0";
+    auto tactics    = plain;
+    tactics.result  = "0-1";
+    tactics.tactics = {true, TacticKind::Hard, true, 2, 1};
+    auto stopped    = tactics;
+    stopped.result  = "*";
+    appendPlayedGame(dir, plain);
+    appendPlayedGame(dir, tactics);
+    appendPlayedGame(dir, stopped);
+    {
+        std::ifstream in(dir / "games.jsonl");
+        std::string first;
+        std::getline(in, first);
+        CHECK(first.find("tactics") == std::string::npos);
+    }
+    const auto games = readPlayedGames(dir);
+    REQUIRE(games.size() == 3);
+    CHECK_FALSE(games[0].tactics.on);
+    CHECK(games[1].tactics == tactics.tactics);
+    // Apart, as the positions played with a goal; a game without a result not at all.
+    const auto tally = playTally(games, "Gaia", "UCI_Elo 1500");
+    CHECK(tally.games == 1);
+    CHECK(tally.won == 1);
+    CHECK(tally.lost == 0);
+    CHECK(tally.with_tactics == 1);
+    CHECK(tally.tactics_left == 2);
+    CHECK(tally.tactics_found == 1);
+    fs::remove_all(dir);
+}

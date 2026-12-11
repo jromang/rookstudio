@@ -34,8 +34,11 @@
 #include "maia_play.hpp"
 #include "mistakes_page.hpp"
 #include "played_positions.hpp"
+#include "tactics_left.hpp"
+#include "training.hpp"
 #include "training_page.hpp"
 #include "ui.hpp"
+#include "visit_cards.hpp"
 #include "widgets.hpp"
 
 namespace fcg {
@@ -325,6 +328,12 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
         setup.ponder = false;
         chancesSetup(setup);
     }
+    // An engine leaving tactics (#216): its checks by the analysis engine, the time it would think anyway; no
+    // pondering.
+    if (kept.settings.way == PlayWay::Tactics && kept.strength.maia <= 0 && !kept.strength.practical) {
+        setup.ponder = false;
+        tacticsSetup(setup, kept, engine);
+    }
     // The engine's openings, asked from the game's thread.
     std::string text, tag, note;
     uint64_t least = 1;
@@ -442,6 +451,9 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     } else {
         kept.settings.goal = PlayGoal::None;
     }
+    // A position played with a goal is graded against the engine's best: no tactic left there (#216).
+    if (kept.settings.goal != PlayGoal::None && kept.settings.way == PlayWay::Tactics)
+        kept.settings.way = PlayWay::Engine;
     goal_probe_.search.reset();  // the sheet's search: the game's engine and the grading's take over
     // White's and Black's time controls (#218): at a fixed time a move, the user's as the Play page says.
     kept.clocks = playClocks(s, white);
@@ -520,6 +532,7 @@ void App::resumeEngineGame() {
     setup.resume_last_book     = g.kept.last_book;
     setup.resume_book_out      = g.kept.book_out;
     setup.resume_pauses        = g.kept.pauses;
+    setup.resume_tactics       = g.kept.tactics;  // those it left before (#216)
     EngineEntry you;
     you.name = me;
     if (board_.analysing) setBoardAnalysis(false);
@@ -608,7 +621,7 @@ void App::pollEngineGame() {
     }
 }
 
-void App::saveEngineGame(ReplayGame& game) {
+void App::saveEngineGame(const GameTree& tree) {
     auto& g         = *engine_game_;
     auto& s         = playSettings();
     auto& sh        = shelf();
@@ -637,7 +650,7 @@ void App::saveEngineGame(ReplayGame& game) {
         error = e.what();
     }
     study::ImportedGame imported;
-    if (error.empty() && !study::readImportedGame(gamePgn(game, g.kept.chess960), imported))
+    if (error.empty() && !study::readImportedGame(gamePgn(tree, g.kept.chess960), imported))
         error = TR("the game cannot be written as PGN");
     study::GameId id = 0;
     if (error.empty()) {
@@ -656,7 +669,7 @@ void App::saveEngineGame(ReplayGame& game) {
         try {
             std::error_code ec;
             fs::create_directories(playFolder(), ec);
-            tour::appendShared(file, gamePgn(game, g.kept.chess960));
+            tour::appendShared(file, gamePgn(tree, g.kept.chess960));
             g.save_error = trf("Not saved in “{}” ({}): kept in {}.", name, error, file.string());
         } catch (const std::exception& e) {
             g.save_error = trf("Not saved in “{}” ({}), nor in {} ({}).", name, error, file.string(), e.what());
@@ -762,14 +775,36 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
             if (!g.kept.card.empty()) played_->cardPlayed(g.kept.card, goal.state, counts, g.hints_used);
         }
     }
-    if (moved) saveEngineGame(game);
-    g.final_game = game;
+    // Against an engine leaving tactics (#216): which were found; the game saved with them (its tags, a comment
+    // after each, the missed ones' winning lines as variations); the missed ones made cards of the day's review.
+    GameTree tree{game, {}};
+    if (g.kept.settings.way == PlayWay::Tactics) {
+        g.tactics = tacticOutcomes(game, g.kept.chess960, g.kept.tactics);
+        tree      = tacticsTree(game, g.kept.chess960, g.tactics);
+        game      = tree.main;
+        r.tactics = {true, g.kept.settings.tactics_kind, g.kept.settings.tactics_often,
+                     static_cast<int>(g.tactics.size()), tacticsFound(g.tactics)};
+        if (mistakes_) {
+            const auto* checker = analysisEngine();
+            const auto engine   = checker ? checker->name : g.kept.engine;
+            int made            = 0;
+            for (const auto& o : g.tactics)
+                if (auto e = tacticExercise(game, g.kept.chess960, o, engine))
+                    if (addGuessCard(mistakes_->mistakeRecord(), std::move(*e), epochNow(), trainingScheduler()))
+                        ++made;
+            if (made > 0) mistakes_->saveMistakeRecord();
+            g.tactic_cards = made;
+        }
+    }
+    if (moved) saveEngineGame(tree);
+    g.final_game       = game;
+    g.final_variations = tree.variations;
     // The board shows the game as it ended, with what the engine thought of its moves; Ctrl+S puts it back in its
     // database.
     const bool shown = b.watching && b.match;
     if (shown) {
         b.game        = game;
-        b.tree        = GameTree{game, {}};
+        b.tree        = tree;
         b.line        = -1;
         b.ply         = plies;
         board_origin_ = g.origin;
@@ -798,6 +833,7 @@ void App::finishEngineGame() {
             break;
         }
     }
+    engine_game_->kept.tactics = st.tactics;  // the tactics left (#216)
     endEngineGame(st.finished.back(), st.takebacks);
 }
 
@@ -827,6 +863,7 @@ void App::showEngineGameOnBoard() {
     auto& g = *engine_game_;
     openOnBoard(g.final_game, static_cast<int>(g.final_game.moves.size()), g.kept.chess960,
                 fmt::format("{} – {}", g.final_game.header("White"), g.final_game.header("Black")), false);
+    board_.tree.variations = g.final_variations;  // the tactics missed (#216)
     board_back_.reset();
     board_origin_ = g.origin;
     if (g.origin) board_.changes.saved(trf("“{}”", g.origin->name));
@@ -865,8 +902,9 @@ void App::keepEngineGame(bool closing) {
     k.last_book  = st.last_book;
     k.book_out   = st.book_out;
     // The pause (#218): a game closed during one comes back paused, its clocks as the pause stopped them.
-    k.paused = st.paused;
-    k.pauses = st.pauses;
+    k.paused  = st.paused;
+    k.pauses  = st.pauses;
+    k.tactics = st.tactics;  // the tactics left so far (#216)
     (void)writeKeptGame(playFolder(), k);
 }
 
@@ -1355,6 +1393,8 @@ bool App::engineGameKeys() {
             }
             return false;
         }
+        // Against an engine leaving tactics (#216): ↓ ↑ through those it left, Enter opens the one chosen.
+        if (tacticsEndKeys(enter)) return true;
         // Enter reviews it, once; then the Board's keys as for any game.
         if (enter && !g.reviewed && !board_.reviewing() && reviewKey(board_.tree.main) == g.record.key) {
             g.reviewed = true;
@@ -1434,6 +1474,20 @@ void App::drawEngineGameCard() {
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.1f);
     wrapped(trf("Against {} · {}", g.kept.engine, strengthText(g.kept.strength)));
     ImGui::PopFont();
+    // Leaving the user tactics (#216): only that it does, never when.
+    if (g.kept.settings.way == PlayWay::Tactics) {
+        const ui::TopicRegion tactics(guide::topics::TacticsLeft);
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+        wrapped(g.kept.settings.tactics_often
+                    ? trf("leaving you tactics: {}, whenever it can", tacticKindName(g.kept.settings.tactics_kind))
+                    : trf("leaving you tactics: {}, one a game at most", tacticKindName(g.kept.settings.tactics_kind)));
+        ImGui::PopStyleColor();
+        if (!st.tactics_error.empty()) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
+            wrapped(st.tactics_error);
+            ImGui::PopStyleColor();
+        }
+    }
     {
         const auto& c   = g.kept.clocks;
         const auto mine = c[g.kept.white ? 0 : 1], theirs = c[g.kept.white ? 1 : 0];
@@ -1704,6 +1758,8 @@ void App::drawEngineGameEnd() {
                     true);
         ImGui::PopTextWrapPos();
         endTinted();
+        // Against an engine leaving tactics (#216): those it left, found or missed.
+        if (g.kept.settings.way == PlayWay::Tactics) drawTacticsEnd();
     }
 
     // The user's games against that engine at that level.
@@ -1745,6 +1801,11 @@ void App::drawEngineGameEnd() {
                     "{} positions played with a goal, counted apart: {} reached.", tally.with_goal, tally.with_goal,
                     tally.goals_reached),
                 true);
+    if (tally.with_tactics > 0)
+        wrapped(trn("{} game leaving you tactics, counted apart: {} found of {}.",
+                    "{} games leaving you tactics, counted apart: {} found of {}.", tally.with_tactics,
+                    tally.with_tactics, tally.tactics_found, tally.tactics_left),
+                true);
     wrapped(g.kept.strength.practical
                 ? TR("It plays at full strength: no level to choose. The Play page changes its way of playing.")
                 : TR("The next level is chosen here; nothing goes up by itself."),
@@ -1783,14 +1844,16 @@ void App::drawEngineGameEnd() {
                 levels.push_back({0, static_cast<uint64_t>(steps[k])});
         }
         const auto next = strengthFor(s, *engine);
-        bool first      = true;
+        // An engine at that level (#129), leaving tactics again after a game that did (#216).
+        const auto way = g.kept.settings.way == PlayWay::Tactics ? PlayWay::Tactics : PlayWay::Engine;
+        bool first     = true;
         for (const auto& level : levels) {
             const auto label = strengthText(level);
             if (!first) ImGui::SameLine(0, px(4));
             first = false;
-            if (chip(label.c_str(), s.way == PlayWay::Engine && s.engine == engine->name && next == level,
+            if (chip(label.c_str(), s.way == way && s.engine == engine->name && next == level,
                      strengthTag(level).c_str())) {
-                s.way    = PlayWay::Engine;  // an engine at that level (#129)
+                s.way    = way;
                 s.engine = engine->name;
                 s.full   = false;
                 if (level.elo > 0) s.elo = level.elo;
@@ -1924,7 +1987,7 @@ void App::drawPlayEngine() {
         if (human)
             drawPlayBands(s, changed);  // the rating bands (#129)
         else if (s.way == PlayWay::Practical)
-            drawPlayChances(*engine);  // at full strength (#129)
+            drawPlayChances(*engine, lock.empty());  // at full strength (#129)
         else
             drawPlayStrength(s, *engine, changed);
         ImGui::Dummy(ImVec2(0, px(4)));
@@ -1961,13 +2024,18 @@ void App::drawPlayEngine() {
         const int need  = human ? 1 : engine->threads();
         const int busy  = tournamentThreads() + boardThreads() + botThreads();  // the Lichess bot's game too (#85)
         const bool full = busy + need > topology_.logical;
-        if (primaryButton(TR("Play"), ready && lock.empty()) || (enter && ready && !engineGameRunning()))
+        // The practical chances' network offered (#129): Enter downloads it, the button plays.
+        const bool offered = s.way == PlayWay::Practical && !maiaPresent(humanBand());
+        if (primaryButton(TR("Play"), ready && lock.empty()) || (enter && !offered && ready && !engineGameRunning()))
             startEngineGame();
         ImGui::SameLine(0, px(10));
         // Thinking on the user's time (#218), its threads are busy then too: the game holds them throughout.
         ImGui::TextDisabled(
-            "%s", human ? trf("Enter · counts in the core budget: Maia, one thread of {}", topology_.logical).c_str()
-                  : ponders
+            "%s",
+            human ? trf("Enter · counts in the core budget: Maia, one thread of {}", topology_.logical).c_str()
+            : offered  // Enter is the network's then (#129)
+                ? trf("counts in the core budget: {} of {} threads", need, topology_.logical).c_str()
+                : ponders
                       ? trf("Enter · counts in the core budget: {} of {} threads, busy on your "
                             "time too (ponder)",
                             need, topology_.logical)

@@ -37,6 +37,11 @@
 // "stop" cuts, its move then given at once: Move now and the pause. With FCG_MOCK_PONDER=1 it has the option Ponder,
 // gives "bestmove M ponder R" (R the first legal reply), and a "go ponder" searches until "ponderhit", after which it
 // gives its move as a search does, or "stop", which gives it at once.
+//
+// The tactics an engine leaves (#216): with FCG_MOCK_LINES=FILE, an analysis's search of a position FILE names gives
+// the lines FILE gives it instead of its own. Each line of FILE is a position's first four FEN fields, then "|" and its
+// lines, best first, each "MOVE CP" (UCI, centipawns for the side to move), separated by "|":
+// "rnb2rk1/pp2b1pp/1q2p3/2ppPp2/3P4/2NB1NQ1/PPP2PPP/R4RK1 b - -|c5c4 400|b8d7 10".
 
 #include <algorithm>
 #include <atomic>
@@ -66,6 +71,35 @@ int searches_done = 0;  // FCG_MOCK_QUIT_AFTER
 int goes          = 0;  // FCG_MOCK_CRASH_AFTER
 bool pondering    = false;  // a "go ponder" waiting for its ponderhit (FCG_MOCK_PONDER)
 std::string best_text;      // a game's bestmove line, given at its end or at "stop" (FCG_MOCK_CUT, FCG_MOCK_PONDER)
+
+// The lines FCG_MOCK_LINES gives a position (its first four FEN fields), none when it names none.
+std::vector<std::pair<std::string, int>> scripted_lines(const Board& board) {
+    std::vector<std::pair<std::string, int>> out;
+    const char* file = std::getenv("FCG_MOCK_LINES");
+    if (!file) return out;
+    std::string fen = board.getFen(), key;
+    int fields      = 0;
+    for (const char c : fen) {
+        if (c == ' ' && ++fields == 4) break;
+        key += c;
+    }
+    std::ifstream in(file);
+    for (std::string line; std::getline(in, line);) {
+        const auto bar = line.find('|');
+        if (bar == std::string::npos || line.substr(0, bar) != key) continue;
+        std::string rest = line.substr(bar + 1);
+        while (!rest.empty()) {
+            const auto next  = rest.find('|');
+            const auto entry = rest.substr(0, next);
+            const auto space = entry.find(' ');
+            if (space != std::string::npos)
+                out.emplace_back(entry.substr(0, space), std::atoi(entry.c_str() + space + 1));
+            rest = next == std::string::npos ? std::string() : rest.substr(next + 1);
+        }
+        break;
+    }
+    return out;
+}
 
 // A game's bestmove line: "bestmove M", and with FCG_MOCK_PONDER " ponder R", R the first legal reply.
 std::string bestmove_text(const Board& board, Move move) {
@@ -228,6 +262,21 @@ void uci_line(Board &board, const std::string &line) {
         if (moves.empty()) {
             std::cout << "info depth 0 score " << (board.inCheck() ? "mate 0" : "cp 0") << std::endl;
             std::cout << "bestmove (none)" << std::endl;
+            return;
+        }
+        // A position FCG_MOCK_LINES names: its lines, as given (#216).
+        if (const auto given =
+                tokens[1] == "infinite" ? std::vector<std::pair<std::string, int>>{} : scripted_lines(board);
+            !given.empty()) {
+            const int n = std::min<int>(multipv, given.size());
+            for (int depth = 1; depth <= 8; ++depth)
+                for (int i = 0; i < n; ++i)
+                    std::cout << "info depth " << depth << " seldepth " << depth + 2 << " multipv " << i + 1
+                              << " score cp " << given[i].second << " nodes " << 1000 * depth << " nps 500000 time "
+                              << 2 * depth << " pv " << given[i].first << "\n";
+            std::cout << "bestmove " << given[0].first << std::endl;
+            infinite_best = uci::uciToMove(board, given[0].first);
+            searched();
             return;
         }
         const int lines = std::min<int>(multipv, moves.size());

@@ -1844,6 +1844,45 @@ bool App::applyChessFocusWord(const std::string& w) {
         play_part_ = 0;
         startEngineGame();
     });
+    words.on({"play-tactics", "play-tactics-start"}, [&] {
+        // The Play page with "Leaving you tactics" chosen and its chips (#216); play-tactics-start: a game against it
+        // started.
+        playSettings().way = PlayWay::Tactics;
+        page_              = Page::Play;
+        play_part_         = 0;
+        if (w == "play-tactics-start") startEngineGame();
+    });
+    words.on({"play-tactics-kind=*"}, [&] {  // play-tactics-kind=easy|medium|hard: the kind of tactic (#216)
+        const auto kind             = w.substr(18);
+        playSettings().tactics_kind = kind == "easy"   ? TacticKind::Easy
+                                      : kind == "hard" ? TacticKind::Hard
+                                                       : TacticKind::Medium;
+    });
+    words.on({"play-tactics-often"}, [&] { playSettings().tactics_often = true; });  // whenever it can (#216)
+    words.on({"play-tactics=*"}, [&] {
+        // play-tactics=FEN: a game against the engine leaving tactics (#216) from FEN, the engine to move there, the
+        // user the other side, without a goal: a FEN where a chance exists shows a game just after one was left.
+        ReplayGame start;
+        start.start_fen = w.substr(13);
+        openOnBoard(start, 0, false, "–", false);
+        auto& s      = playSettings();
+        s.way        = PlayWay::Tactics;
+        s.from_board = true;
+        s.goal       = PlayGoal::None;
+        s.handicap   = Handicap::None;
+        s.colour     = chess::Board(start.start_fen).sideToMove() == chess::Color::WHITE ? 1 : 0;
+        if (!engineNamed(s.engine))
+            for (const auto& e : engines_)
+                if (!e.inactive) {
+                    s.engine = e.name;
+                    break;
+                }
+        page_      = Page::Play;
+        play_part_ = 0;
+        startEngineGame();
+    });
+    words.on({"play-tactics-end=*"}, [&] { tacticsDemoEnd(w.substr(17)); });  // a game's end from a file (#216)
+    words.on({"play-tactic-open=*"}, [&] { openTactic(std::atoi(w.c_str() + 17)); });     // a row of that end opened
     words.on({"play-band=*"}, [&] { playSettings().band = std::atoi(w.c_str() + 10); });  // a band chosen (#129)
     words.on({"play-engine-way"}, [&] { playSettings().way = PlayWay::Engine; });         // an engine again (#129)
     words.on({"engines-maia-remove"}, [&] { maia_.removing = true; });  // the networks' removal asked (#129)

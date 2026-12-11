@@ -97,7 +97,7 @@ TEST_CASE("maia play: the way of playing and the band kept in play.json; an olde
 
     // The ways' chips, in order, each with its text; the human-like one names its band.
     const auto ways = playWays();
-    REQUIRE(ways.size() == 3);
+    REQUIRE(ways.size() == 4);  // the fourth, leaving tactics (#216): engine_play_tests
     CHECK(ways[0].way == PlayWay::Engine);
     CHECK(std::string(ways[0].label) == "An engine");
     CHECK(ways[1].way == PlayWay::Human);

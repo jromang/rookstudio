@@ -14,6 +14,7 @@
 #include <sstream>
 #include <thread>
 
+#include <fmt/include/fmt/format.h>
 #include <json.hpp>
 #include <tour/pgn_index.hpp>
 
@@ -1124,5 +1125,161 @@ TEST_CASE("board game: an engine playing for practical chances without MultiPV p
     CHECK(countStarting(lines, "setoption name MultiPV") == 0);
     REQUIRE(countStarting(lines, "go") == 1);
     CHECK(linesStarting(lines, "go").front() == "go wtime 60000 btime 60000 winc 0 binc 0");
+    fs::remove_all(dir);
+}
+
+namespace {
+
+// The mockup's position of #216 (a Lichess game of January 2013, CC0): White, the engine, to move at move 11.
+const char* const TACTICS_FEN = "rnb2rk1/pp2b1pp/1q2p3/2ppPp2/3P4/2NB1NQ1/PPP2PPP/R3K2R w KQ - 2 11";
+
+// The squares, side, castling and en passant of a FEN, as FCG_MOCK_LINES names a position.
+std::string fenKey(const std::string& fen) {
+    std::string out;
+    int spaces = 0;
+    for (const char c : fen) {
+        if (c == ' ' && ++spaces == 4) break;
+        out += c;
+    }
+    return out;
+}
+
+// A checker: the mock engine searching as an analysis engine.
+EngineEntry checkerEngine() {
+    auto e = engine("Checker");
+    return e;
+}
+
+}  // namespace
+
+TEST_CASE("board game: an engine leaving tactics, a chance of the kind chosen played, the user's reply judged") {
+    // The mock engine's first look orders the legal moves as its move generator does, 15 centipawns apart: the first
+    // seven within a pawn. After its second, the check finds a capture winning alone (medium); after its third, a quiet
+    // move (hard). Hard asked: the third is played, and nothing the user sees says so.
+    const ScratchDir dir("fcg-board-game-tactics");
+    const chess::Board board(TACTICS_FEN);
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, board);
+    REQUIRE(legal.size() > 7);
+    const auto after = [&](int i) {
+        auto b = board;
+        b.makeMove<true>(legal[i]);
+        return b;
+    };
+    REQUIRE_FALSE(after(1).inCheck());
+    REQUIRE_FALSE(after(2).inCheck());
+    // After the second, a capture of Black's that takes nothing just taken.
+    std::string capture;
+    {
+        const auto b = after(1);
+        chess::Movelist replies;
+        chess::movegen::legalmoves(replies, b);
+        for (const auto m : replies)
+            if (b.isCapture(m) && m.to() != legal[1].to()) {
+                capture = chess::uci::moveToUci(m);
+                break;
+            }
+    }
+    REQUIRE(!capture.empty());
+    const auto script = dir / "lines.txt";
+    {
+        std::ofstream out(script);
+        out << fenKey(after(1).getFen()) << "|" << capture << " 400|b8d7 10\n";
+        out << fenKey(after(2).getFen()) << "|a7a6 380|b8d7 20\n";
+    }
+    const auto log = dir / "engine.log";
+    setVar("FCG_MOCK_LOG", log.string().c_str());
+    setVar("FCG_MOCK_ANALYSIS", "1");
+    setVar("FCG_MOCK_LINES", script.string().c_str());
+    BoardMatchSetup setup;
+    setup.first           = "Bravo";
+    setup.second          = "You";
+    setup.first_clock     = {60, 0};
+    setup.second_clock    = {60, 0};
+    setup.fen             = TACTICS_FEN;
+    setup.human           = 1;
+    setup.tactics.on      = true;
+    setup.tactics.checker = checkerEngine();
+    setup.tactics.kind    = TacticKind::Hard;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE_MESSAGE(match.start(engine("Bravo"), you, setup, {}, error), error);
+    const auto your_turn = [](std::size_t n) {
+        return [n](const BoardMatch::State& s) {
+            return s.current.moves.size() == n && s.thinking == chess::Color::BLACK;
+        };
+    };
+    auto state = waitFor(match, your_turn(1));
+    REQUIRE(state.current.moves.size() == 1);
+    const auto left_move = chess::uci::moveToUci(legal[2]);
+    CHECK(chess::uci::moveToUci(state.current.moves[0].move) == left_move);
+    // Nothing shown: no score, no line, no info.
+    CHECK_FALSE(state.current.moves[0].score);
+    CHECK(state.info.empty());
+    CHECK(state.tactics_error.empty());
+    REQUIRE(state.tactics.size() == 1);
+    CHECK(state.tactics[0].ply == 0);
+    CHECK(state.tactics[0].move == left_move);
+    CHECK(state.tactics[0].win == "a7a6");
+    CHECK(state.tactics[0].kind == TacticKind::Hard);
+    CHECK(state.tactics[0].best == 380);
+    // The user misses it; the engine's next turn judges the reply, then plays as any engine (once a game).
+    match.play("b8d7");
+    state = waitFor(match, your_turn(3));
+    REQUIRE(state.current.moves.size() == 3);
+    REQUIRE(state.tactics.size() == 1);
+    CHECK(state.tactics[0].reply_cp.has_value());
+    match.stop();
+    state = waitEnd(match);
+    setVar("FCG_MOCK_LINES", nullptr);
+    setVar("FCG_MOCK_ANALYSIS", nullptr);
+    setVar("FCG_MOCK_LOG", nullptr);
+    REQUIRE(state.finished.size() == 1);
+    const auto& game = state.finished[0];
+    // The finished game: the move left has the check's score, from the engine's side.
+    REQUIRE(game.moves[0].score);
+    CHECK(game.moves[0].score->value == -380);
+    const auto outcomes = tacticOutcomes(game, false, state.tactics);
+    REQUIRE(outcomes.size() == 1);
+    CHECK_FALSE(outcomes[0].found);
+    CHECK(outcomes[0].reply == "b8d7");
+
+    // What the checker was told: one thread, its lines at depth 1 over every legal move, the checks at 100,000 nodes
+    // with two lines (the position's evaluation, three candidates, then the reply judged), its own engine searching
+    // only its second move.
+    const auto lines = logLines(log);
+    CHECK(countStarting(lines, "setoption name Threads value 1") >= 1);
+    CHECK(countStarting(lines, "go depth 1") == 1);
+    CHECK(countStarting(lines, fmt::format("setoption name MultiPV value {}", legal.size())) == 1);
+    CHECK(countStarting(lines, "go nodes 100000") == 5);
+    CHECK(countStarting(lines, "go wtime") == 1);
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: an engine leaving tactics whose checker cannot weigh moves plays as any, and says why") {
+    const ScratchDir dir("fcg-board-game-tactics-plain");
+    BoardMatchSetup setup;
+    setup.first           = "Bravo";
+    setup.second          = "You";
+    setup.first_clock     = {60, 0};
+    setup.second_clock    = {60, 0};
+    setup.fen             = TACTICS_FEN;
+    setup.human           = 1;
+    setup.tactics.on      = true;
+    setup.tactics.checker = checkerEngine();  // without FCG_MOCK_ANALYSIS: no MultiPV
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE_MESSAGE(match.start(engine("Bravo"), you, setup, {}, error), error);
+    auto state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 1; });
+    match.stop();
+    state = waitEnd(match);
+    REQUIRE(state.finished.size() == 1);
+    CHECK(state.finished[0].moves.size() == 1);
+    CHECK(state.tactics.empty());
+    CHECK(state.tactics_error.find("MultiPV") != std::string::npos);
     fs::remove_all(dir);
 }

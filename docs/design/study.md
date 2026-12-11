@@ -655,6 +655,20 @@ games is January 2013 (CC0, `lichess_db_standard_rated_2013-01.pgn.zst`, 121 332
   for 1900; on the 1900 games, 47.5 %, 50.3 %, 51.3 % (3 000 positions each). An evaluation, the position with its
   history, takes 2.0 ms on one core (median 1.9 ms, 90 % within 2.6 ms), the program's flags (x86-64-v2, -O3).
 
+- The tactics an engine leaves to find (#216, `gui/src/tactics_left.hpp`), measured on 2026-12-11 on the first 30 games
+  of the Lichess month of January 2013 (CC0) with Gaia 4.5.1 on one thread, by the game loop's own searches
+  (`tacticsSearch()`), each side in turn as the engine, from move 10 to 40, every candidate checked whatever its kind:
+  1 196 positions, 505 contested (within 2 pawns at 100 000 nodes); 43 (8.5 %) where a move within a pawn of the best
+  at a depth-1 look over every legal move leaves a single winning reply (the best +2, the next +0.5 at most, at
+  100 000 nodes with two lines; neither a recapture on the square just taken nor a forced escape from check): easy 6,
+  medium 16, hard 24 of those positions, 0.72 a side and a game. A contested position's whole procedure (its
+  evaluation, the first look, 10.2 candidates checked on average) took 655 ms on average and 2.37 s at most; a game
+  stops at the first chance of the kind chosen and gives the checks half of the time the move would take at most. The
+  mockup's measure (MultiPV 12 at the first look, no exclusions) found 36 positions of 514, 10 easy, 10 medium, 16
+  hard. The mockup's example, 11.O-O leaving 11…c4 (hard, +4.43, the next +0.14), is found in 118 ms. By hand:
+  `FCG_TACTICS_ENGINE=<engine> FCG_TACTICS_PGN=<games.pgn> FCG_TACTICS_GAMES=30 build/fastchess-gui-tests
+  -tc="tactics left: how often*"`.
+
 ### What the benchmark changed
 
 - Lichess's `.zst` files begin with a skippable frame, so they were read as text: 20 067 damaged "games" instead of

@@ -28,6 +28,7 @@
 #include "board_game.hpp"
 #include "model.hpp"
 #include "position_goal.hpp"
+#include "tactics_left.hpp"
 
 namespace fcg {
 
@@ -49,11 +50,13 @@ NLOHMANN_JSON_SERIALIZE_ENUM(Openings, {{Openings::Own, "own"},
 
 // The opponent's way of playing (#129, mockup M28, point 1): an engine at the strength chosen, as before; like a
 // human, a Maia network of a rating band (maia_play.hpp); an engine at full strength playing for practical chances
-// (practical_chances.hpp). The way to come (tactics left to find) is added here and to playWays().
-enum class PlayWay { Engine, Human, Practical };
+// (practical_chances.hpp); an engine at the strength chosen that now and then leaves the user a tactic to find (#216,
+// tactics_left.hpp).
+enum class PlayWay { Engine, Human, Practical, Tactics };
 NLOHMANN_JSON_SERIALIZE_ENUM(PlayWay, {{PlayWay::Engine, "engine"},
                                        {PlayWay::Human, "human"},
-                                       {PlayWay::Practical, "practical"}})
+                                       {PlayWay::Practical, "practical"},
+                                       {PlayWay::Tactics, "tactics"}})
 
 // A way of playing as the opponent's card offers it, its chip and the text under the chips (N_(): translated where
 // they are drawn; the text's {0} is the band, for the human-like opponent).
@@ -105,11 +108,15 @@ struct PlaySettings {
     // `band` (0: none chosen yet, the band proposed from the user's ratings, proposedBand()).
     PlayWay way = PlayWay::Engine;
     int band    = 0;
+    // Leaving the user tactics (#216, points 12 and 13): the kind of the winning move, medium proposed; at most one a
+    // game, or whenever it can (one every TACTICS_GAP moves at most).
+    TacticKind tactics_kind = TacticKind::Medium;
+    bool tactics_often      = false;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
                                                 handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
-                                                fixed_too, other, ponder, way, band)
+                                                fixed_too, other, ponder, way, band, tactics_kind, tactics_often)
 
 // The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
 // 30 min + 30 s, 10 s a move.
@@ -209,6 +216,16 @@ class OpeningBook {
 [[nodiscard]] std::optional<tour::BookGame> bookGameOf(const ReplayGame& game, bool engine_white, int last_book,
                                                        bool chess960);
 
+// A game against an engine leaving the user tactics (#216), as its line of play/games.jsonl says it: the kind and
+// frequency chosen, the tactics left and those found. Not counted for the rating (#217 reads `on`).
+struct TacticsRecord {
+    bool on         = false;
+    TacticKind kind = TacticKind::Medium;
+    bool often      = false;
+    int left = 0, found = 0;
+    bool operator==(const TacticsRecord&) const = default;
+};
+
 // A game played against an engine, as play/games.jsonl keeps it: a line a game.
 struct PlayedGame {
     int64_t at = 0;  // when it ended, seconds since the epoch
@@ -228,9 +245,10 @@ struct PlayedGame {
     std::string final_fen;  // where it ended
     std::string database;   // where it was saved; empty when it was not
     GoalRecord goal;        // a position played with a goal (#208): its goal, result, accuracy and grades
+    TacticsRecord tactics;  // against an engine leaving tactics (#216)
 };
 // Its line as before #209, `warnings` added only when there were some, the goal's fields only for a game with a goal
-// (#208) (appendPlayedGame()).
+// (#208), the tactics' only for a game against an engine leaving them (#216) (appendPlayedGame()).
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlayedGame, at, engine, strength, openings, white, result, termination,
                                                 plies, takebacks, hints, aids, handicap, key, final_fen, database)
 
@@ -242,12 +260,14 @@ void appendPlayedGame(const std::filesystem::path& folder, const PlayedGame& gam
 
 // The user's games against an engine at a level: those with a result, without aids nor warnings counted, those with
 // aids apart, those with warnings apart too (#209), the positions played with a goal apart too (#208, whatever their
-// result: they start from a position chosen, and may stop with the goal); the last one lost.
+// result: they start from a position chosen, and may stop with the goal), the games against it leaving tactics apart
+// too (#216, with a result: it erred on purpose), the tactics they left and those found; the last one lost.
 struct PlayTally {
     int games = 0, won = 0, drawn = 0, lost = 0;
     int with_aids = 0;
     int with_warnings = 0;
     int with_goal = 0, goals_reached = 0;
+    int with_tactics = 0, tactics_left = 0, tactics_found = 0;
     std::optional<PlayedGame> last_lost;
 };
 [[nodiscard]] PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& engine,
@@ -291,6 +311,8 @@ struct KeptGame {
     int pauses  = 0;
     // A game counted for the user's rating (#217, point 15): its board hidden during a pause. Set by #217.
     bool counted = false;
+    // Against an engine leaving tactics (#216): those it left so far (the way and its chips in `settings`).
+    std::vector<TacticLeft> tactics;
 };
 // Whether the board is hidden: a counted game paused, as a game adjourned under seal (#218, point 21).
 [[nodiscard]] bool pauseHidesBoard(const KeptGame& game, bool paused);

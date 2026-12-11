@@ -13,11 +13,14 @@
 #include <tour/util.hpp>
 
 #include <fmt/include/fmt/format.h>
+#include <fmt/include/fmt/ranges.h>
 
 #include "board_text.hpp"
 #include "endgames.hpp"
 #include "engines.hpp"
+#include "exercise_hunt.hpp"
 #include "i18n.hpp"
+#include "review_runner.hpp"
 
 namespace fcg {
 
@@ -739,6 +742,140 @@ ChancesSearch chancesSearch(EnginePlayer& engine, const BoardMatchSetup::Chances
     return finish();
 }
 
+namespace {
+
+// The lines of a search as the checks read them: each rank's last line without a bound (a fail high or low gives a
+// line of one move), else its last one.
+struct ExactLines {
+    int k = 1;
+    std::vector<AnalysisLine> seen, out;
+    std::vector<bool> exact;
+    void take(const std::string& info) {
+        if (!takeInfoLine(seen, info, k)) return;
+        out.resize(seen.size());
+        exact.resize(seen.size());
+        for (std::size_t r = 0; r < seen.size(); ++r) {
+            const auto& l = seen[r];
+            if (l.score && !l.pv.empty() && !l.lowerbound && !l.upperbound) {
+                out[r]   = l;
+                exact[r] = true;
+            }
+        }
+    }
+    [[nodiscard]] std::vector<AnalysisLine> lines() const {
+        auto result = out;
+        for (std::size_t r = 0; r < result.size(); ++r)
+            if (!exact[r]) result[r] = seen[r];
+        while (!result.empty() && (!result.back().score || result.back().pv.empty())) result.pop_back();
+        return result;
+    }
+};
+
+}  // namespace
+
+std::optional<AnalysisLine> tacticsJudge(EnginePlayer& checker, const std::string& start_fen, bool chess960,
+                                         std::span<const chess::Move> played, int64_t time_ms) {
+    if (time_ms <= 0) return std::nullopt;
+    std::string position = "position fen " + start_fen;
+    if (!played.empty()) position += " moves";
+    for (const auto m : played) position += " " + chess::uci::moveToUci(m, chess960);
+    checker.setOption("MultiPV", "1");
+    ExactLines lines;
+    const auto got = checker.go(
+        position, fmt::format("go nodes {}", TACTICS_NODES), std::chrono::milliseconds(time_ms),
+        [&](const std::string& l) { lines.take(l); }, true);
+    const auto found = lines.lines();
+    if (!got || found.empty() || !found.front().score) return std::nullopt;
+    return found.front();
+}
+
+std::vector<std::pair<std::string, std::string>> tacticsCheckerOptions() {
+    return {{"Threads", "1"},     {"Hash", std::to_string(REVIEW_HASH_MB)}, {"UCI_AnalyseMode", "true"},
+            {"OwnBook", "false"}, {"UCI_LimitStrength", "false"},           {"MultiPV", "1"}};
+}
+
+TacticsSearch tacticsSearch(EnginePlayer& checker, const std::string& start_fen, bool chess960,
+                            std::span<const chess::Move> played, std::span<const TacticLeft> left, bool often,
+                            std::optional<TacticKind> kind, int64_t time_ms) {
+    TacticsSearch out;
+    const auto began   = Clock::now();
+    const auto elapsed = [&] {
+        return std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - began).count();
+    };
+    chess::Board board;
+    board.set960(chess960);
+    board.setFen(start_fen);
+    std::string position = "position fen " + start_fen;
+    if (!played.empty()) position += " moves";
+    for (const auto m : played) {
+        position += " " + chess::uci::moveToUci(m, chess960);
+        board.makeMove<true>(m);
+    }
+    const int most = checker.optionMax("MultiPV");
+    bool asked     = false;
+    // One search of the checker: its lines, none when it was interrupted or the time is out.
+    const auto search = [&](const std::string& where, const std::string& go,
+                            int k) -> std::optional<std::vector<AnalysisLine>> {
+        if (out.interrupted || out.late) return std::nullopt;
+        asked           = true;
+        const auto rest = time_ms - elapsed();
+        if (rest <= 0) {
+            out.late = true;
+            return std::nullopt;
+        }
+        checker.setOption("MultiPV", std::to_string(k));
+        ExactLines lines;
+        lines.k = k;
+        const auto got =
+            checker.go(where, go, std::chrono::milliseconds(rest), [&](const std::string& l) { lines.take(l); }, true);
+        if (!got) {
+            out.interrupted = elapsed() < time_ms;
+            out.late        = !out.interrupted;
+            return std::nullopt;
+        }
+        if (elapsed() > time_ms) {  // cut short at its time: what it found is not a check's
+            out.late = true;
+            return std::nullopt;
+        }
+        return lines.lines();
+    };
+    const auto nodes = fmt::format("go nodes {}", TACTICS_NODES);
+    TacticSearches searches;
+    searches.eval = [&]() -> std::optional<int> {
+        const auto lines = search(position, nodes, 1);
+        if (!lines || lines->empty() || !lines->front().score) return std::nullopt;
+        out.eval = huntCp(*lines->front().score);
+        return out.eval;
+    };
+    searches.look = [&]() -> std::optional<std::vector<AnalysisLine>> {
+        chess::Movelist legal;
+        chess::movegen::legalmoves(legal, board);
+        if (legal.size() < 2) return std::nullopt;  // nothing to choose
+        auto lines = search(position, fmt::format("go depth {}", TACTICS_LOOK_DEPTH),
+                            std::max(1, std::min(static_cast<int>(legal.size()), most)));
+        if (lines) out.candidates = static_cast<int>(tacticCandidates(board, *lines).size());
+        return lines;
+    };
+    searches.check = [&](const std::string& candidate) {
+        auto lines = search(position + (played.empty() ? " moves " : " ") + candidate, nodes, 2);
+        if (lines) ++out.checked;
+        return lines;
+    };
+    if (most >= 2) {
+        if (kind) {
+            out.tactic = chooseTactic(board, left, often, *kind, searches);
+        } else {
+            // A measure: every chance of every kind in a contested position.
+            if (const auto eval = searches.eval(); eval && tacticsContested(*eval))
+                if (const auto look = searches.look())
+                    out.found = findTactics(board, *look, std::nullopt, searches.check);
+        }
+    }
+    if (asked) checker.setOption("MultiPV", "1");
+    out.took_ms = elapsed();
+    return out;
+}
+
 std::chrono::milliseconds inProcessPause(std::optional<int64_t> allowance) {
     constexpr int64_t PAUSE = 1000;
     if (!allowance) return std::chrono::milliseconds(PAUSE);
@@ -940,6 +1077,22 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     const bool hide = setup.human >= 0;
     // An engine playing for practical chances (#129), the user's opponent.
     const bool chances = setup.human >= 0 && setup.chances.on && !in_process;
+    // An engine leaving the user tactics (#216), the user's opponent: its checker, started with the game. Without it
+    // the engine plays as any, and the game's card says why.
+    std::unique_ptr<EnginePlayer> checker;
+    std::string checker_error;
+    if (setup.human >= 0 && setup.tactics.on && !in_process && !chances) {
+        checker = std::make_unique<EnginePlayer>(setup.tactics.checker, stop_,
+                                                 [this] { return resign_ || takeback_ || pause_ || move_now_; });
+        if (!checker->start(setup.chess960, checker_error, tacticsCheckerOptions())) {
+            checker.reset();
+        } else if (checker->optionMax("MultiPV") < 2) {
+            checker_error = trf("{} has no MultiPV setting: it cannot weigh the moves to leave you a tactic.",
+                                setup.tactics.checker.name);
+            checker.reset();
+        }
+        if (!checker_error.empty()) checker_error = trf("No tactic will be left in this game: {}", checker_error);
+    }
     // Thinking on the user's time (#218): its Ponder option, when it has one.
     std::vector<std::pair<std::string, std::string>> more;
     if (setup.ponder && setup.human >= 0) more.emplace_back("Ponder", "true");
@@ -1000,6 +1153,14 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         std::vector<std::array<int64_t, 2>> clocks_before;
         int takebacks = 0;
         int pauses    = 0;
+        // The tactics left so far (#216), and the one the engine's move being made leaves.
+        std::vector<TacticLeft> tactics_left;
+        std::optional<TacticLeft> leaving;
+        if (checker && !checker->newGame()) {
+            checker_error =
+                trf("No tactic will be left in this game: {} does not answer isready.", setup.tactics.checker.name);
+            checker.reset();
+        }
         // The engine thinking on the user's time (#218): the user's opponent, when asked and it has the option; the
         // reply it expects, never shown; that reply played.
         EnginePlayer* ponderer = nullptr;
@@ -1033,6 +1194,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             takebacks = setup.resume_takebacks;
             last_book = setup.resume_last_book;
             pauses    = setup.resume_pauses;
+            tactics_left = setup.resume_tactics;
+            std::erase_if(tactics_left, [&](const TacticLeft& t) { return t.ply >= static_cast<int>(moves.size()); });
             if (setup.resume_book_out && book_on) {
                 book_on     = false;
                 book_out_at = last_book >= 0 ? last_book + 2 : 0;
@@ -1060,6 +1223,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.pauses     = pauses;
             s.think_used = 0;
             s.pondering  = false;
+            s.tactics       = tactics_left;
+            s.tactics_error = checker_error;
         });
 
         std::string result = "*", reason;
@@ -1125,6 +1290,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             std::string last_info;
             std::optional<BoardMatchSetup::InProcessMove> computed;  // the move of a player computed here (#129)
             int64_t used = 0, elapsed = 0;  // this move's time before a pause, and after it
+            leaving.reset();
             if (book_move) {
                 update([&](State& s) {
                     s.thinking    = stm;
@@ -1207,6 +1373,47 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                         [this] { return move_now_.load(); }, go);
                     move = found.move;
                     if (!found.info.empty()) info(found.info);
+                } else if (checker && engine_up && !player.human()) {
+                    // An engine leaving tactics (#216): its checks first, within their share of the time the move
+                    // would take; a chance of the kind chosen is played, else its own move as any engine's, the
+                    // checks' time taken off its clock's.
+                    std::vector<chess::Move> line;
+                    line.reserve(game.moves.size());
+                    for (const auto& m : game.moves) line.push_back(m.move);
+                    const auto share =
+                        static_cast<int64_t>(static_cast<double>(std::max<int64_t>(
+                                                 0, clockMoveMs(controls[at], made[at], clock_ms[at]) - used)) *
+                                             TACTICS_SHARE);
+                    // The user's reply to the one left last, judged once: the end says what it gave.
+                    const int ply = static_cast<int>(game.moves.size());
+                    if (!tactics_left.empty() && tactics_left.back().ply == ply - 2 && !tactics_left.back().reply_cp)
+                        if (const auto judged = tacticsJudge(*checker, setup.fen, setup.chess960, line, share)) {
+                            auto& t      = tactics_left.back();
+                            t.reply_cp   = -huntCp(*judged->score);
+                            t.reply_line = judged->pv;
+                            if (t.reply_line.size() > TACTICS_PLIES) t.reply_line.resize(TACTICS_PLIES);
+                        }
+                    const auto found = tacticsSearch(*checker, setup.fen, setup.chess960, line, tactics_left,
+                                                     setup.tactics.often, setup.tactics.kind, share);
+                    if (found.tactic) {
+                        leaving      = found.tactic;
+                        leaving->ply = ply;
+                        move         = leaving->move;
+                        // Its score with the finished game, as the check found it: the user's best, from its side.
+                        const auto mate = leaving->best >= HUNT_MATE - 1000;
+                        last_info =
+                            fmt::format("info depth {} score {} {} pv {} {}", leaving->depth, mate ? "mate" : "cp",
+                                        mate ? -(HUNT_MATE - leaving->best) : -leaving->best, leaving->move,
+                                        fmt::join(leaving->line, " "));
+                    } else if (!stop_ && !resign_ && !takeback_ && !pause_) {
+                        const auto checks =
+                            std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
+                        const auto go_now = withNodes(clockGo(controls, clock_ms, made, side, used + checks));
+                        move              = player.go(
+                            position, go_now,
+                            std::max(std::chrono::milliseconds(1), budget - std::chrono::milliseconds(checks)), info,
+                            static_cast<int>(moves.size()), {}, {}, fixed_engine);
+                    }
                 } else if (ponder_hit && !player.human()) {
                     // The reply it expected: it goes on searching, its clock running from now.
                     ponder_hit = false;
@@ -1261,6 +1468,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     board.setFen(setup.fen);
                     for (const auto& m : game.moves) board.makeMove<true>(m.move);
                     ++takebacks;
+                    // The tactics left after it are gone with it (#216).
+                    std::erase_if(tactics_left, [&](const TacticLeft& t) { return t.ply >= last; });
                     // Back before its openings had no move: they are asked again.
                     while (last_book >= last) last_book -= 2;
                     if (last_book < 0) last_book = -1;
@@ -1280,6 +1489,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     s.held       = false;
                     s.think_used = 0;
                     s.pondering  = false;
+                    s.tactics    = tactics_left;
                 });
                 continue;
             }
@@ -1348,6 +1558,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 if (info.wdl) played.wdl = *info.wdl;
             }
             if (book_move) last_book = static_cast<int>(game.moves.size());
+            // A tactic left (#216): kept with its place, never shown before the end.
+            if (leaving && !book_move && leaving->move == *move) tactics_left.push_back(*leaving);
+            leaving.reset();
             moves.push_back(chess::uci::moveToUci(parsed, setup.chess960));
             board.makeMove<true>(parsed);
             game.moves.push_back(played);
@@ -1390,6 +1603,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 s.held       = false;
                 s.think_used = 0;
                 s.pondering  = ponderer && ponderer->pondering();
+                s.tactics    = tactics_left;
             });
         }
         stopPonder();
@@ -1417,9 +1631,11 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.paused        = false;
             s.pauses        = pauses;
             s.pondering     = false;
+            s.tactics       = tactics_left;
             if (!written.empty()) s.error = written;
         });
     }
+    if (checker) checker->quit();
     one.quit();
     two.quit();
     update([&](State& s) { s.running = false; });

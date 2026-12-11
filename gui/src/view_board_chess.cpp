@@ -70,7 +70,7 @@ void App::boardPlayAsked(chess::Move move) {
     // is played as it is.
     auto trial            = b.tree;
     const auto variations = trial.variations.size();
-    (void)playInTree(trial, b.chess960, b.line, b.ply, move);
+    (void)playInTree(trial, b.variant, b.line, b.ply, move);
     if (trial.variations.size() == variations) return boardPlay(move);
     const auto& io = ImGui::GetIO();
     if (io.KeyShift) return boardPlayAs(move, NewMove::Replace);
@@ -91,10 +91,10 @@ void App::boardPlayAs(chess::Move move, NewMove as) {
     if (as == NewMove::Replace) {
         // The moves after the position taken away in the line that holds them, then the move played there.
         std::tie(line, ply) = truncateAt(b.tree, ownerOf(b.tree, b.line, b.ply), b.ply + 1);
-        std::tie(line, ply) = playInTree(b.tree, b.chess960, line, ply, move);
+        std::tie(line, ply) = playInTree(b.tree, b.variant, line, ply, move);
         boardToast(TR("The moves after replaced · Ctrl+Z gives them back"));
     } else {
-        std::tie(line, ply) = playInTree(b.tree, b.chess960, line, ply, move);
+        std::tie(line, ply) = playInTree(b.tree, b.variant, line, ply, move);
         line                = promoteVariation(b.tree, line);
         boardToast(TR("New main line · the moves it replaces became a variation · Ctrl+Z undoes it"));
     }
@@ -120,9 +120,8 @@ void App::drawNewMoveQuestion() {
             new_move_.reset();
             return;
         }
-        const auto& b    = board_;
-        const auto board = boardAt(b.game, b.chess960, b.ply);
-        const auto san   = localSan(chess::uci::moveToSan(board, *new_move_));
+        const auto& b  = board_;
+        const auto san = localSan(GamePosition(b.game, b.chess960, b.variant, b.ply).san(*new_move_));  // #215
         ImGui::TextDisabled("%s", trf("{}: the game went another way here", san).c_str());
         struct Choice {
             NewMove as;
@@ -322,7 +321,8 @@ void App::boardSetSymbol(const BarSymbol& symbol, bool other) {
     uint8_t nag = symbol.nag;
     if (symbol.white) {
         // The side that played the move shown; the side to move for zugzwang; Shift: the other.
-        const bool mover_black = boardAt(b.game, b.chess960, b.ply - 1).sideToMove() == chess::Color::BLACK;
+        const bool mover_black =
+            GamePosition(b.game, b.chess960, b.variant, b.ply - 1).sideToMove() == chess::Color::BLACK;  // #215
         bool black             = symbol.to_move ? !mover_black : mover_black;
         if (other) black = !black;
         nag = study::nagOfSide(symbol.nag, black);
@@ -477,10 +477,10 @@ void App::drawBoardFindBar() {
             ImGui::TextDisabled("%s", TR("34: White's move · 34… or 34b: Black's · in the line shown · Enter · Esc"));
         if (enter) {
             const auto asked = moveNumber(b.go_text.data());
-            const auto start = boardAt(b.game, b.chess960, 0);
-            const int ply    = asked ? plyOfMove(start.fullMoveNumber(), start.sideToMove() == chess::Color::BLACK,
-                                                 asked->first, asked->second)
-                                     : 0;
+            const GamePosition start(b.game, b.chess960, b.variant, 0);  // a variant's too (#215)
+            const int ply = asked ? plyOfMove(start.fullMoveNumber(), start.sideToMove() == chess::Color::BLACK,
+                                              asked->first, asked->second)
+                                  : 0;
             if (ply >= 1 && ply <= static_cast<int>(b.game.moves.size())) {
                 b.ply = ply;
                 b.preview.reset();
@@ -547,7 +547,7 @@ void App::drawBoardClean() {
     ImGui::BeginDisabled(b.ply <= 0);
     const auto shown =
         b.ply > 0 && b.ply <= static_cast<int>(b.game.moves.size())
-            ? fmt::format("{}{}{}", boardAt(b.game, b.chess960, b.ply - 1).fullMoveNumber(),
+            ? fmt::format("{}{}{}", GamePosition(b.game, b.chess960, b.variant, b.ply - 1).fullMoveNumber(),
                           b.game.moves[static_cast<std::size_t>(b.ply - 1)].mover == chess::Color::WHITE ? "." : "…",
                           localSan(b.game.moves[static_cast<std::size_t>(b.ply - 1)].san))
             : std::string();
@@ -917,7 +917,8 @@ void App::boardMoveKeys() {
     const bool panel = repairTakesKeys();
     for (const ImWchar c : io.InputQueueCharacters) {
         const bool digit = sheet && c >= '0' && c <= '9' && !(panel && c >= '1' && c <= '4');
-        if (!b.move_typed && !io.KeyCtrl && !io.KeyAlt && (beginsMove(c, i18n::language()) || digit)) {
+        const bool drops = b.variant == study::Variant::Crazyhouse;  // "@d6", "P@d6" (#215)
+        if (!b.move_typed && !io.KeyCtrl && !io.KeyAlt && (beginsMove(c, i18n::language(), drops) || digit)) {
             // Its letter as UTF-8: the Russian letters are two bytes (#66).
             b.move_typed.emplace();
             ImTextCharToUtf8(b.move_typed->data(), c);
@@ -931,6 +932,7 @@ void App::boardMoveKeys() {
 void App::drawMoveField() {
     auto& b = board_;
     if (!b.move_typed) return;
+    if (b.variantGame()) return drawVariantMoveField();  // its rules' moves (#215, view_board_variant.cpp)
     const auto language = i18n::language();
     // The study Board's own game: a score sheet typed (#166), its times, its moves kept waiting (Tab), its repairs.
     const bool sheet = sheetBoard();

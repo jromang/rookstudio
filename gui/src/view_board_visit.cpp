@@ -148,6 +148,7 @@ void App::whyNotHere() {
 // The guided visit
 
 void App::startVisit() {
+    if (variantRefuses(VariantOff::Analysis)) return;  // its key moments are the analysis's (#215)
     if (gameLocked()) {  // fair play (#48)
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;

@@ -115,8 +115,9 @@ std::string englishMove(const std::string& typed) {
 
 bool App::sheetBoard() const {
     const auto& b = board_;
+    // A score sheet is chess's: a variant's game (#215) has none.
     return chessBoard() && page_ == Page::Board && !visit_ && !onlineShown() && !botShown() && !b.humanGame() &&
-           !engine_game_ && !boardSession() && !b.editor && !b.free_board;
+           !engine_game_ && !boardSession() && !b.editor && !b.free_board && !b.variantGame();
 }
 
 std::vector<PendingMove>* App::boardPending() {

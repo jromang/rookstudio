@@ -1454,6 +1454,12 @@ void App::drawPatternTab() {
 void App::drawRouteTab() {
     auto& r      = db_search_.route;
     bool changed = false;
+    if (board_.variantGame() && !(r.from_board && !r.board_fen.empty())) {  // a variant's game on the Board (#215)
+        ImGui::PushTextWrapPos();
+        ImGui::TextDisabled("%s", variantOffText(board_.variant, VariantOff::Tree).c_str());
+        ImGui::PopTextWrapPos();
+        return;
+    }
     // The Board page's position, the route clicked on it; the most played continuation in grey.
     chess::Board shown;
     shown.set960(board_.chess960);
@@ -1615,6 +1621,7 @@ void App::drawRouteTab() {
 void App::drawStructureTab() {
     auto& s                = db_search_.structure;
     const auto board_pawns = [&] {
+        if (board_.variantGame()) return;  // a variant's game on the Board (#215): its pawns are no chess structure
         const auto board = boardAt(board_.game, board_.chess960, board_.ply);
         s.pawns          = {board.pieces(chess::PieceType::PAWN, chess::Color::WHITE).getBits(),
                             board.pieces(chess::PieceType::PAWN, chess::Color::BLACK).getBits()};

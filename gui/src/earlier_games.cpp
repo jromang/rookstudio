@@ -189,6 +189,7 @@ commentary::OuterSource mastersSource(std::shared_ptr<MastersAsking> asking) {
 }
 
 bool annotateWithEarlier(const EarlierBatch& batch, study::GameId id, study::ImportedGame& game) {
+    if (study::lichessVariant(game.variant)) return false;  // a variant's game: the earlier games are chess's (#215)
     auto read = study::readPgnGame(study::importedPgn(game));
     if (!read.tree || read.tree->main.moves.empty()) return false;
     auto& tree = *read.tree;

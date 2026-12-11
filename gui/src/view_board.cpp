@@ -21,6 +21,7 @@
 #include <study/comment_links.hpp>
 #include <study/course.hpp>
 #include <study/nags.hpp>
+#include <study/pgn_reader.hpp>
 #include <study/pgn_writer.hpp>
 #include <study/scid.hpp>
 #include <tour/chess_text.hpp>
@@ -33,6 +34,7 @@
 #include "board_overlays.hpp"
 #include "board_text.hpp"
 #include "board_tournament.hpp"
+#include "board_variant.hpp"
 #include "collections_page.hpp"
 #include "console.hpp"
 #include "i18n.hpp"
@@ -225,7 +227,11 @@ bool App::boardKey() {
     return true;
 }
 
-std::string App::boardFen() { return boardAt(board_.game, board_.chess960, board_.ply).getFen(); }
+std::string App::boardFen() {
+    // A variant's position as Lichess writes it (#215): its reserve, its checks given.
+    if (board_.variantGame()) return boardPosition(board_.game, board_.variant, board_.ply).fen();
+    return boardAt(board_.game, board_.chess960, board_.ply).getFen();
+}
 
 int App::tournamentThreads() const {
     int threads = 0;
@@ -245,7 +251,8 @@ int App::tournamentThreads() const {
     return threads;
 }
 
-void App::openOnBoard(ReplayGame game, int ply, bool chess960, std::string title, bool analyse) {
+void App::openOnBoard(ReplayGame game, int ply, bool chess960, std::string title, bool analyse,
+                      study::Variant variant) {
     leaveBoardSession();  // another game on the board: a training session ends there, its answers kept (#76, #80–#82)
     rememberBoardGame();  // its changes and undo history go with it
     // The questions were about the game left: those still being answered stop at their next request, out of sight;
@@ -269,7 +276,10 @@ void App::openOnBoard(ReplayGame game, int ply, bool chess960, std::string title
     if (page_ != Page::Board) {
         board_back_ = BoardBack{page_, page_ == Page::Tournament ? std::optional<Tab>(shown_tab_) : std::nullopt};
     }
-    if (game.start_fen.empty()) game.start_fen = std::string(chess::constants::STARTPOS);
+    board_.variant = boardVariant(chess960, variant);
+    if (game.start_fen.empty())
+        game.start_fen = board_.variantGame() ? std::string(study::variantStartFen(board_.variant))
+                                              : std::string(chess::constants::STARTPOS);
     board_.game     = std::move(game);
     board_.tree     = GameTree{board_.game, {}};
     board_.line     = -1;
@@ -278,6 +288,7 @@ void App::openOnBoard(ReplayGame game, int ply, bool chess960, std::string title
     board_.ply      = std::clamp(ply, 0, static_cast<int>(board_.game.moves.size()));
     board_.followed = -1;
     board_.selected.reset();
+    board_.selected_drop.reset();
     board_.promotion.reset();
     board_.message.clear();
     board_.new_game = true;
@@ -285,6 +296,19 @@ void App::openOnBoard(ReplayGame game, int ply, bool chess960, std::string title
     if (online_game_) online_game_->shown = false;  // a game on Lichess goes on meanwhile (#84)
     leaveBotBoard();                                // and the Lichess bot's (#85)
     page_ = Page::Board;
+    // A variant's game (#215): the engines of chess's analysis stop, its free board, its editor and the games
+    // between engines from here close, as do the panels of chess's in place of the tabs.
+    if (board_.variantGame()) {
+        if (board_.analysing) setBoardAnalysis(false);
+        board_.threat_on = false;
+        board_.free_board.reset();
+        board_.editor.reset();
+        if (!(board_.match && board_.match_state.running)) board_.play_open = false;
+        board_.all_moves.reset();
+        board_.holds.clear();
+        alike_open_ = fast_open_ = problem_open_ = false;
+        return;
+    }
     if (analyse) setBoardAnalysis(true);
 }
 
@@ -295,10 +319,19 @@ void App::openBoardPgnDialog() {
 
 void App::newBoardGame() { openPositionOnBoard(std::string(chess::constants::STARTPOS), false, {}, false); }
 
-void App::openPositionOnBoard(const std::string& fen, bool chess960, std::string title, bool analyse) {
+void App::openPositionOnBoard(const std::string& fen, bool chess960, std::string title, bool analyse,
+                              study::Variant variant) {
     ReplayGame game;
     game.start_fen = fen;
-    openOnBoard(std::move(game), 0, chess960, std::move(title), analyse);
+    // A variant's position (#215): a game of it from there, its Variant and FEN tags written when it is saved.
+    if (study::lichessVariant(variant)) {
+        game.headers.emplace_back("Variant", std::string(study::variantName(variant)));
+        if (fen != study::variantStartFen(variant)) {
+            game.headers.emplace_back("SetUp", "1");
+            game.headers.emplace_back("FEN", fen);
+        }
+    }
+    openOnBoard(std::move(game), 0, chess960, std::move(title), analyse, variant);
 }
 
 void App::analyseLiveGame(int slot) {
@@ -334,6 +367,7 @@ void App::setBoardAnalysis(bool on) {
         board_.analyser->halt();
         return;
     }
+    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     if (aidsLocked()) {  // fair play (#48)
         board_.message       = TR("Locked while one of your games is played on Lichess.");
         board_.message_error = false;
@@ -380,6 +414,7 @@ void App::setBoardAnalysis(bool on) {
 
 std::optional<AnalysisPosition> App::threatPosition() const {
     const auto& b = board_;
+    if (b.variantGame()) return std::nullopt;  // a variant's game (#215): no chess::Board of it
     auto board    = boardAt(b.game, b.chess960, b.ply);
     if (board.inCheck() || board.isGameOver().second != chess::GameResult::NONE) return std::nullopt;
     board.makeNullMove();
@@ -393,6 +428,7 @@ void App::setBoardThreat(bool on) {
         b.threat.halt();
         return;
     }
+    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     const auto* engine = analysisEngine();
     if (!engine) {
         b.message              = TR("No engine to analyse yet.");
@@ -460,6 +496,21 @@ void App::pollBoard() {
     if (engineGameHidesAids()) {  // a game against an engine, its aids hidden until its end (#83)
         if (board_.analysing) setBoardAnalysis(false);
         board_.threat_on = false;
+    }
+    // A variant's game (#215): no engine of chess's analysis on it (part 3 brings one that knows the variant); its
+    // positions are never a chess::Board's.
+    if (board_.variantGame()) {
+        if (board_.analysing) setBoardAnalysis(false);
+        board_.threat_on = false;
+        if (board_.threat.state() == Analyser::State::Searching) board_.threat.halt();
+        for (auto& a : board_.side)
+            if (a && a->state() == Analyser::State::Searching) a->halt();
+        if (board_.analyser->state() == Analyser::State::Searching) board_.analyser->halt();
+        pollBoardPgn();
+        pollBoardGames();
+        pollGameReview();
+        pollGameQueues();
+        return;
     }
     if (board_.reviewing() &&
         (liveGameOn() || correspondencePly(board_.review_game, board_.review_chess960, INT32_MAX) >= 0))
@@ -632,6 +683,7 @@ void App::startReviewTask(const EngineEntry& engine, const std::vector<GameRevie
 void App::startGameReview() {
     auto& b = board_;
     if (b.reviewing() || b.tree.main.moves.empty() || (b.watching && b.match && b.match_state.running)) return;
+    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
         b.message       = TR("Locked while one of your games is played on Lichess.");
         b.message_error = false;
@@ -670,6 +722,7 @@ void App::addReviewEngine(const std::string& name) {
     auto& b       = board_;
     const auto it = std::find_if(engines_.begin(), engines_.end(), [&](const auto& e) { return e.name == name; });
     if (it == engines_.end() || b.tree.main.moves.empty()) return;
+    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
         b.message       = TR("Locked while one of your games is played on Lichess.");
         b.message_error = false;
@@ -778,7 +831,7 @@ void App::boardPlay(chess::Move move) {
     const std::size_t was = moves_count(), variations = b.tree.variations.size();
     std::optional<BoardPage::Snapshot> before;
     if (chessBoard()) before = boardSnapshot();
-    const auto [line, p] = playInTree(b.tree, b.chess960, b.line, b.ply, move);
+    const auto [line, p] = playInTree(b.tree, b.variant, b.line, b.ply, move);
     b.game               = lineOf(b.tree, line);
     showBoardLine(line, p);
     if (before && moves_count() != was) {
@@ -801,7 +854,10 @@ char markColourKey() {
 
 }  // namespace
 
-bool App::boardShowsBar() const { return !chessBoard() || appearance::current().eval_bar; }
+bool App::boardShowsBar() const {
+    // A variant's game (#215): no engine analyses it yet, no bar.
+    return !board_.variantGame() && (!chessBoard() || appearance::current().eval_bar);
+}
 
 float App::boardBarSpace(float size) const { return boardShowsBar() ? evalBarSpace(size) : 0.0f; }
 
@@ -1270,18 +1326,26 @@ void App::drawBoardPage() {
         ImGui::SameLine(0, px(4));
         ImGui::TextDisabled("%s", keyboard::name(keyboard::PASTE).c_str());
         ImGui::SameLine();
+        // A variant's game (#215): the editor sets up chess positions, the engines play chess, its analysis waits for
+        // an engine that knows the variant: each button says so.
+        const bool variant = b.variantGame();
+        ImGui::BeginDisabled(variant);
         if (ui::iconButton("board_edit", ui::Icon::Edit, edit)) openPositionEditor();
-        if (ImGui::IsItemHovered()) {
-            ImGui::SetTooltip("%s", TR("Set up a position: pieces, side to move, castling, en passant, Chess960."));
+        ImGui::EndDisabled();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+            ImGui::SetTooltip("%s", variant ? variantOffText(b.variant, VariantOff::Other).c_str()
+                                            : TR("Set up a position: pieces, side to move, castling, en passant, "
+                                                 "Chess960."));
         }
         ImGui::SameLine();
         // Engines playing on from a position the fair play locks would be an aid (#48, #84).
         const bool engines_locked = chessBoard() && aidsLocked();
-        ImGui::BeginDisabled(engines_locked);
+        ImGui::BeginDisabled(engines_locked || variant);
         if (ui::iconButton("board_play", ui::Icon::Play, play)) b.play_open = !b.play_open;
         ImGui::EndDisabled();
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-            ImGui::SetTooltip("%s", engines_locked
+            ImGui::SetTooltip("%s", variant ? variantOffText(b.variant, VariantOff::Play).c_str()
+                                    : engines_locked
                                         ? TR("Locked while one of your games is played on Lichess.")
                                         : TR("A game, or two with the colours reversed, between two engines of the "
                                              "library from this position, with a clock for each."));
@@ -1291,11 +1355,13 @@ void App::drawBoardPage() {
         // The game analysed in passes, up to the time per position chosen beside.
         const bool live_game =
             (b.watching && b.match && b.match_state.running) || engineGameHidesAids() || onlineShown() || botShown();
-        ImGui::BeginDisabled(b.editor.has_value() || (!b.reviewing() && (b.game.moves.empty() || live_game)));
+        ImGui::BeginDisabled(b.editor.has_value() ||
+                             (!b.reviewing() && (b.game.moves.empty() || live_game || variant)));
         if (ui::iconButton("board_review", b.reviewing() ? ui::Icon::Stop : ui::Icon::Chart, review))
             b.reviewing() ? cancelGameReview() : startGameReview();
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-            ImGui::SetTooltip("%s", live_game ? TR("Once the game is over.")
+            ImGui::SetTooltip("%s", variant     ? variantOffText(b.variant, VariantOff::Analysis).c_str()
+                                    : live_game ? TR("Once the game is over.")
                                     : alt ? TR("Alt+G: the analysis engine goes through every position of the game, in "
                                                "the background, then again further at each pass: the graph comes at "
                                                "once and sharpens. Its inaccuracies, mistakes and blunders are marked, "
@@ -1326,11 +1392,14 @@ void App::drawBoardPage() {
         ImGui::SameLine(0, px(4));
         ImGui::TextDisabled("%s", review_key);
         ImGui::SameLine();
+        ImGui::BeginDisabled(variant && !b.analysing);
         if (ui::iconButton("board_analyse", b.analysing ? ui::Icon::Stop : ui::Icon::Analyse, analyse))
             setBoardAnalysis(!b.analysing);
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", alt ? TR("Alt+A: the engines analyse the position shown, and follow the board.")
-                                        : TR("A: an engine of the library analyses the position."));
+        ImGui::EndDisabled();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", variant ? variantOffText(b.variant, VariantOff::Analysis).c_str()
+                                    : alt   ? TR("Alt+A: the engines analyse the position shown, and follow the board.")
+                                            : TR("A: an engine of the library analyses the position."));
         ImGui::SameLine(0, px(4));
         ImGui::TextDisabled("%s", analyse_key);
         // An electronic board's state (#132, M25 board 1): a pill, its detail a click away. Only once a board is
@@ -1384,10 +1453,11 @@ void App::drawBoardPage() {
                 b.preview.reset();
                 // That Escape is the line's alone: not also the panel's in place of the tabs, read later.
                 if (chessBoard()) ImGui::SetKeyOwner(ImGuiKey_Escape, owner, ImGuiInputFlags_LockThisFrame);
-            } else if (b.selected)
+            } else if (b.selected || b.selected_drop) {  // a piece picked, on the board or from a reserve (#215)
                 b.selected.reset();
-            else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit &&
-                     !b.clean_open && !b.earlier_open && !b.merge_open && !b.compare_open && !repairShown())
+                b.selected_drop.reset();
+            } else if (boardBackToMosaic() && !linkCardTakesKeys() && !headers_open_ && !b.comment_edit &&
+                       !b.clean_open && !b.earlier_open && !b.merge_open && !b.compare_open && !repairShown())
                 backToMosaic();  // a game followed from a mosaic: back to it (#86)
         }
         if (ImGui::IsKeyPressed(ImGuiKey_N, false) && !ImGui::GetIO().KeyCtrl &&
@@ -1523,7 +1593,8 @@ void App::drawBoardPage() {
                           lessonBarHeight() +      // a lesson's recording bar (#186)
                           engineWarningHeight() +  // the warning before a losing move, over the board (#209)
                           enginePauseHeight() +    // the pause's band over it, the periods' line under it (#218)
-                          enginePeriodHeight() + engineRemarkHeight();  // the opponent's remark under its name (#220)
+                          enginePeriodHeight() + engineRemarkHeight() +  // the opponent's remark under its name (#220)
+                          variantReserveHeight() * 2 + variantLineHeight();  // a variant's reserves and rule (#215)
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
@@ -1726,8 +1797,21 @@ void App::loadPgnGame(int index, std::optional<PgnSource> fresh) {
         return;
     }
     const auto text = pgnSourceGame(*source, static_cast<std::size_t>(index));
+    // A game of one of Lichess's variants (#215), in the Chess space: read by its rules, with its variations. The
+    // Engines space reads chess, as before.
+    std::optional<GameTree> variant_tree;
+    auto variant = study::Variant::Standard;
+    if (text && chessBoard() && text->find("[Variant ") != std::string::npos) {
+        auto read = study::readPgnGame(*text, true);
+        if (read.tree && study::lichessVariant(read.variant)) {
+            variant_tree = std::move(read.tree);
+            variant      = read.variant;
+        }
+    }
     std::string error;
-    auto game = text ? readPgnGame(*text, error) : std::nullopt;
+    auto game = variant_tree ? std::optional<ReplayGame>(variant_tree->main)
+                : text       ? readPgnGame(*text, error)
+                             : std::nullopt;
     if (!game) {
         take();
         b.pgn->selected = index;
@@ -1735,17 +1819,20 @@ void App::loadPgnGame(int index, std::optional<PgnSource> fresh) {
         b.message_error = true;
         return;
     }
-    const bool chess960 = gameIsChess960(*game);
+    const bool chess960 = !variant_tree && gameIsChess960(*game);
     auto title          = fmt::format("{} – {}", game->header("White"), game->header("Black"));
     if (const auto event = game->header("Event"); !event.empty() && event != "?") title += " · " + event;
     if (const auto round = game->header("Round"); !round.empty() && round != "?" && round != "-")
         title += " · " + trf("round {}", round);
     const auto back = board_back_;
-    openOnBoard(std::move(*game), 0, chess960, std::move(title), false);
+    openOnBoard(std::move(*game), 0, chess960, std::move(title), false, variant);
     take();
-    b.pgn->selected   = index;
-    board_back_       = back;
-    b.tree.variations = readVariations(*text, b.tree.main, chess960);  // those of the file, kept
+    b.pgn->selected = index;
+    board_back_     = back;
+    if (variant_tree)
+        b.tree.variations = std::move(variant_tree->variations);
+    else
+        b.tree.variations = readVariations(*text, b.tree.main, chess960);  // those of the file, kept
     b.message.clear();
 }
 
@@ -1759,16 +1846,22 @@ void App::saveBoardPgn() {
 
 void App::readOnBoard(const std::string& text, const std::string& name) {
     auto& b         = board_;
-    const auto read = readBoardText(text);
+    const auto read = readBoardText(text, chessBoard());  // a variant's FEN in the Chess space (#215)
     switch (read.kind) {
         case BoardText::Kind::Nothing:
-            if (page_ != Page::Board) openPositionOnBoard(boardFen(), b.chess960, b.title, false);
+            if (page_ != Page::Board) openPositionOnBoard(boardFen(), b.chess960, b.title, false, b.variant);
             b.message       = read.error;
             b.message_error = true;
             return;
         case BoardText::Kind::Position:
-            openPositionOnBoard(read.fen, read.chess960, name, false);
+            openPositionOnBoard(read.fen, read.chess960, name, false, read.variant);
             b.pgn.reset();
+            // Read by a variant's rules, which its FEN alone says (#215): said, with how to read it as chess.
+            if (study::lichessVariant(read.variant)) {
+                b.message = trf("A position of {}: its FEN has {}.", variantLabel(read.variant),
+                                read.variant == study::Variant::Crazyhouse ? TR("a reserve") : TR("the checks given"));
+                b.message_error = false;
+            }
             return;
         case BoardText::Kind::Games: {
             auto pasted = std::make_shared<const std::string>(read.pgn);
@@ -1951,6 +2044,7 @@ void App::drawPgnGames() {
 
 void App::openPositionEditor() {
     auto& b = board_;
+    if (variantRefuses(VariantOff::Other)) return;  // it sets up chess positions (#215)
     PositionEditor e;
     e.chess960 = b.chess960;
     (void)editorLoad(e, boardFen());
@@ -2243,6 +2337,7 @@ std::string App::freeBoardFen() const {
 }
 
 void App::openFreeBoard() {
+    if (variantRefuses(VariantOff::Other)) return;  // a free board of chess's men (#215)
     auto& b          = board_;
     const auto board = boardAt(b.game, b.chess960, b.ply);
     std::array<chess::Piece, 64> pieces{};
@@ -2331,7 +2426,8 @@ void App::drawFreeBoardColumn(float size) {
 }
 
 void App::drawBoardColumn(float size) {
-    auto& b          = board_;
+    auto& b = board_;
+    if (b.variantGame()) return drawVariantBoardColumn(size);  // its own board (#215, view_board_variant.cpp)
     const auto board = boardAt(b.game, b.chess960, b.ply);
     const auto stm   = board.sideToMove();
     // The men the user may pick: during the opponent's turn of a live game on Lichess, theirs (#84).
@@ -2747,6 +2843,15 @@ void App::drawBoardColumn(float size) {
             ImGui::SetTooltip("%s", TR("The game's position this variation leaves it at; the variation stays in the "
                                        "moves."));
     }
+    drawBoardBackButton();
+    drawToLichessResult(size);  // a game shared, a position played out (#54)
+    if (chessBoard()) {
+        drawLessonBar(size);                        // a lesson being recorded (#186)
+        if (!lesson_rec_) drawVideoControls(size);  // a video attached to the game, or a lesson played back (#186)
+    }
+}
+
+void App::drawBoardBackButton() {
     if (boardBackToMosaic() && !tvOnBoard()) {  // a game followed from a mosaic; Lichess TV's card has it (#86)
         const char* back = TR("Back to the mosaic");
         ui::sameLineOrWrap(back);
@@ -2776,11 +2881,6 @@ void App::drawBoardColumn(float size) {
             }
             board_back_.reset();
         }
-    }
-    drawToLichessResult(size);  // a game shared, a position played out (#54)
-    if (chessBoard()) {
-        drawLessonBar(size);                        // a lesson being recorded (#186)
-        if (!lesson_rec_) drawVideoControls(size);  // a video attached to the game, or a lesson played back (#186)
     }
 }
 
@@ -2816,6 +2916,14 @@ void App::drawPromotionPopup(const chess::Board& board) {
 void App::drawBoardAnalysis() {
     if (aidsLocked()) {  // fair play (#48): no analysis of a locked position, nor of any while a live game lasts
         drawFairPlayBanner();
+        return;
+    }
+    if (board_.variantGame()) {  // a variant's game (#215): no engine of the library analyses it yet
+        ui::beginCard("board_analysis_variant");
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextDisabled("%s", variantOffText(board_.variant, VariantOff::Analysis).c_str());
+        ImGui::PopTextWrapPos();
+        ui::endCard();
         return;
     }
     // No engine in the library: the card that offers one (M9, board 2).
@@ -3078,6 +3186,11 @@ void App::showBoardLine(int line, int ply) {
 
 void App::updateBoardTablebase() {
     auto& b = board_;
+    if (b.variantGame()) {  // a variant's game (#215): the tables are chess's
+        b.tb.clear();
+        b.tb_key.clear();
+        return;
+    }
     // Fair play (#48): no tables while a live game lasts, nor on a game that passes through a correspondence game's
     // position.
     const bool hidden = liveGameOn() || correspondencePly(b.tree.main, b.chess960, INT32_MAX) >= 0 ||
@@ -3112,8 +3225,12 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
     auto* dl        = ImGui::GetWindowDrawList();
     const ImVec2 p  = ImGui::GetCursorScreenPos();
     const float h   = ImGui::GetFrameHeight();
-    // Who has the move here, and what this side last played.
-    const bool to_move = boardAt(g, b.chess960, b.ply).sideToMove() == side;
+    // Who has the move here, and what this side last played. A variant's position (#215) is its own board's, which
+    // says beside the name its checks given or its king's distance to the centre.
+    std::optional<study::VariantBoard> variant_board;
+    if (b.variantGame()) variant_board = boardPosition(g, b.variant, b.ply);
+    const bool to_move =
+        variant_board ? variant_board->sideToMoveColor() == side : boardAt(g, b.chess960, b.ply).sideToMove() == side;
     int last           = -1;
     for (int i = std::min(b.ply, static_cast<int>(g.moves.size())) - 1; i >= 0; --i) {
         if (g.moves[static_cast<std::size_t>(i)].mover == side) {
@@ -3210,11 +3327,13 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
         online_clock.reset();
         has_clock = false;
     }
+    float right = p.x + bar + size;  // where the variant's words end: before the clock
     if (has_clock || online_clock) {
         const auto text = online_clock ? *online_clock : ui::formatClock(clock);
         ImGui::PushFont(ui::titleFont(), ImGui::GetFontSize() * 1.1f);
         const ImVec2 ts = ImGui::CalcTextSize(text.c_str());
         const float x1 = p.x + bar + size, x0 = x1 - ts.x - px(20);
+        right = x0 - px(10);
         dl->AddRectFilled(ImVec2(x0, p.y + px(1)), ImVec2(x1, p.y + h - px(1)), stopped ? ui::SELECT : ui::CARD_BG,
                           px(5));
         dl->AddRect(ImVec2(x0, p.y + px(1)), ImVec2(x1, p.y + h - px(1)),
@@ -3225,6 +3344,12 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
         dl->AddText(ImVec2(x0 + px(10), p.y + (h - ts.y) / 2), stopped ? ui::MUTED : ImGui::GetColorU32(ImGuiCol_Text),
                     text.c_str());
         ImGui::PopFont();
+    }
+    if (variant_board) {
+        const auto said =
+            variantPlayerText(*variant_board, side == chess::Color::WHITE ? study::WHITE_SIDE : study::BLACK_SIDE);
+        const float w = ImGui::CalcTextSize(said.c_str()).x;
+        if (!said.empty() && right - w > x) dl->AddText(ImVec2(right - w, ty), ui::ACCENT, said.c_str());
     }
     ImGui::Dummy(ImVec2(bar + size, h));
 }
@@ -3247,10 +3372,16 @@ void App::drawBoardMoves(float height) {
             }
         };
         tab(TR("Moves###board_moves_tab"), 0);
-        tab(TR("Table###board_table_tab"), 2);
-        tab(TR("Review###board_review_tab"), 3);
+        // A variant's game (#215): its moves and its file's games; the table, the review and the explanations are
+        // the analysis's, chess's.
+        if (b.variantGame()) {
+            if (b.game_tab >= 2) b.game_tab = 0;
+        } else {
+            tab(TR("Table###board_table_tab"), 2);
+            tab(TR("Review###board_review_tab"), 3);
+        }
         // Every move explained, beside the moves (#94): the Chess space's.
-        if (chessBoard())
+        if (chessBoard() && !b.variantGame())
             tab(TR("Explained###board_explained_tab"), 4);
         else if (b.game_tab == 4)
             b.game_tab = 0;
@@ -3262,7 +3393,7 @@ void App::drawBoardMoves(float height) {
         // The game as PGN, with its variations, at the right of the tabs.
         const char* copy = TR("Copy PGN");
         if (ImGui::TabItemButton(copy, ImGuiTabItemFlags_Trailing | ImGuiTabItemFlags_NoTooltip))
-            ImGui::SetClipboardText(gamePgn(b.tree, b.chess960).c_str());
+            ImGui::SetClipboardText(gamePgn(b.tree, b.variant).c_str());  // a variant's with its Variant tag (#215)
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", TR("The game, with its tags, moves and variations, as PGN."));
         ImGui::EndTabBar();
@@ -3290,7 +3421,8 @@ void App::drawBoardMoves(float height) {
     if (const auto key = reviewKey(main); key != b.review_key || b.judged_chess != chessBoard()) {
         b.review_key   = key;
         b.judged_chess = chessBoard();
-        b.reviews = !main.moves.empty() ? loadReviews(storage_.root() / "analyses", main) : std::vector<GameReview>{};
+        b.reviews = !main.moves.empty() && !b.variantGame() ? loadReviews(storage_.root() / "analyses", main)
+                                                            : std::vector<GameReview>{};  // none of a variant's (#215)
         b.judged  = b.reviews.empty() ? std::vector<MoveReview>{} : reviewMoves(main, b.chess960, b.reviews.front());
         // In the Chess space, the moves judged as its review and its comments judge them (M5).
         if (chessBoard() && !b.reviews.empty())
@@ -3300,7 +3432,8 @@ void App::drawBoardMoves(float height) {
 
     // This move under the moves and the table; the review is about the whole game. In the Chess space, under the moves
     // of a tournament's game, what the notation shows beside them (#87).
-    const float strip = b.ply > 0 && b.ply <= total && b.game_tab != 3 && b.game_tab != 4 ? thisMoveHeight() : 0.0f;
+    const float strip =
+        b.ply > 0 && b.ply <= total && b.game_tab != 3 && b.game_tab != 4 && !b.variantGame() ? thisMoveHeight() : 0.0f;
     const float chips =
         chessBoard() && b.game_tab == 0 && hasPlayerEvaluations(main) ? ImGui::GetFrameHeightWithSpacing() : 0.0f;
     // The symbols and the search are the moves': not over a sheet that takes their place (#189).
@@ -3616,7 +3749,8 @@ void App::drawBoardMoves(float height) {
             items.push_back(std::move(cut));
         };
 
-        const std::function<void(int, int, chess::Board, int)> emit = [&](int line, int base, chess::Board at,
+        // The positions walked: chess's board, or a variant's (#215), which has no diagram nor score sheet here.
+        const std::function<void(int, int, GamePosition, int)> emit = [&](int line, int base, GamePosition at,
                                                                           int depth) {
             const auto& moves = line < 0 ? main.moves : b.tree.variations[static_cast<std::size_t>(line)].moves;
             bool number       = true;
@@ -3697,7 +3831,7 @@ void App::drawBoardMoves(float height) {
                 }
                 number = false;
                 NotationItem item;
-                item.text = m.san.empty() ? moveSan(at, m.move) : m.san;
+                item.text = m.san.empty() ? at.san(m.move) : m.san;
                 if (letters) item.text = localSan(item.text);
                 if (proto && isNullMove(m.move)) item.text = "—";  // a null move (#183), "--" in the PGN
                 item.id      = id_of(line, ply + 1);
@@ -3787,8 +3921,8 @@ void App::drawBoardMoves(float height) {
                     }
                 }
                 // A diagram after the move, marked or a key moment of the review (#183).
-                if (proto) {
-                    auto after = at;
+                if (proto && at.chessBoard()) {
+                    auto after = *at.chessBoard();
                     playMove(after, m.move);
                     const bool key = line < 0 && static_cast<std::size_t>(ply) < b.judged.size() &&
                                      (b.judged[static_cast<std::size_t>(ply)].judgement == Judgement::Mistake ||
@@ -3845,21 +3979,29 @@ void App::drawBoardMoves(float height) {
                     items.push_back(std::move(close));
                     number = true;
                 }
-                playMove(at, m.move);
+                at.play(m.move);
             }
             // A score sheet's moves waiting after the line's last move, in orange (#166).
-            if (proto && !(line < 0 ? main.pending : b.tree.variations[static_cast<std::size_t>(line)].pending).empty())
+            if (proto && at.chessBoard() &&
+                !(line < 0 ? main.pending : b.tree.variations[static_cast<std::size_t>(line)].pending).empty())
                 resume();
-            if (proto) pendingItems(line, at, indent_of(depth), items, depth);
+            if (proto && at.chessBoard()) pendingItems(line, *at.chessBoard(), indent_of(depth), items, depth);
         };
         if (proto && study::hasText(main.pre_comment, main.pre_langs)) {
             const auto shown = shownOf(main.pre_comment, main.pre_langs);
             words(shown.text, 0, -1, 0, true, false);
             langPills(main.pre_langs, shown, 0);
         }
-        emit(-1, 0, boardAt(main, b.chess960, 0), 0);
+        emit(-1, 0, GamePosition(main, b.chess960, b.variant, 0), 0);
         resume();
-        if (!main.result.empty() && main.result != "*") {
+        if (b.variantGame()) {
+            // A variant's game (#215): its end with its reason after the moves, "Crazyhouse · 1-0 · checkmate".
+            NotationItem result;
+            result.kind = NotationItem::Kind::Text;
+            result.text = variantEndText(main, b.variant);
+            if (proto) result.chip = true;
+            items.push_back(std::move(result));
+        } else if (!main.result.empty() && main.result != "*") {
             NotationItem result;
             result.kind = NotationItem::Kind::Text;
             result.text = main.result;
@@ -4182,8 +4324,8 @@ void App::drawBoardMoves(float height) {
         }
         // A tournament engine's move, in the Chess space: the line it expected on the board or as a variation, its
         // comment as it is (#87, mockup M12, board 8).
-        if (proto && ev.right_clicked > 0 && ev.right_clicked < kCommentIds && ev.right_clicked / 100000 == 0 &&
-            ev.right_clicked <= static_cast<int>(main.moves.size()) &&
+        if (proto && !b.variantGame() && ev.right_clicked > 0 && ev.right_clicked < kCommentIds &&
+            ev.right_clicked / 100000 == 0 && ev.right_clicked <= static_cast<int>(main.moves.size()) &&
             playerEvaluation(main.moves[static_cast<std::size_t>(ev.right_clicked - 1)])) {
             engine_menu_ply_ = ev.right_clicked;
             ImGui::OpenPopup("##engine_move_menu");
@@ -4287,11 +4429,26 @@ void App::drawBoardMoves(float height) {
             }
             if (ImGui::MenuItem(TR("Copy the variation"))) {
                 const auto line = lineOf(b.tree, b.menu_line);
-                std::vector<std::string> uci;
-                for (const auto& m : line.moves) uci.push_back(chess::uci::moveToUci(m.move, b.chess960));
-                const auto& var = b.tree.variations[static_cast<std::size_t>(b.menu_line)];
-                const std::vector<std::string> own(uci.begin() + var.from, uci.end());
-                ImGui::SetClipboardText(pvToSan(boardAt(line, b.chess960, var.from), own, own.size()).c_str());
+                if (b.variantGame()) {  // a variant's (#215): its moves as the notation has them
+                    std::string text;
+                    const auto& var = b.tree.variations[static_cast<std::size_t>(b.menu_line)];
+                    GamePosition at(line, false, b.variant, var.from);
+                    for (std::size_t i = static_cast<std::size_t>(var.from); i < line.moves.size(); ++i) {
+                        if (at.sideToMove() == chess::Color::WHITE || i == static_cast<std::size_t>(var.from))
+                            text += fmt::format("{}{} ", at.fullMoveNumber(),
+                                                at.sideToMove() == chess::Color::WHITE ? "." : "...");
+                        text += line.moves[i].san + " ";
+                        at.play(line.moves[i].move);
+                    }
+                    if (!text.empty()) text.pop_back();
+                    ImGui::SetClipboardText(text.c_str());
+                } else {
+                    std::vector<std::string> uci;
+                    for (const auto& m : line.moves) uci.push_back(chess::uci::moveToUci(m.move, b.chess960));
+                    const auto& var = b.tree.variations[static_cast<std::size_t>(b.menu_line)];
+                    const std::vector<std::string> own(uci.begin() + var.from, uci.end());
+                    ImGui::SetClipboardText(pvToSan(boardAt(line, b.chess960, var.from), own, own.size()).c_str());
+                }
             }
             to_repertoire_item(b.menu_line, move_menu_ply_);
             pairMenuItems(b.menu_line, move_menu_ply_);       // #166
@@ -4553,7 +4710,7 @@ void App::drawThisMove() {
 
 float App::boardGraphHeight() const {
     const auto& b = board_;
-    if (b.game.moves.empty()) return 0.0f;
+    if (b.game.moves.empty() || b.variantGame()) return 0.0f;  // a variant's game: no engine's curve (#215)
     const float pad = ImGui::GetStyle().WindowPadding.y * 2;
     if (b.settings.graph.folded) return foldedGraphHeight() + pad;
     return std::floor(std::max(px(230), std::min(px(320), ImGui::GetContentRegionAvail().y * 0.36f)));
@@ -4722,8 +4879,8 @@ void App::drawBoardGraph(float height) {
 std::string App::boardMoveLabel(int ply) const {
     const auto& main = board_.tree.main;
     if (ply <= 0 || ply > static_cast<int>(main.moves.size())) return {};
-    const auto before = boardAt(main, board_.chess960, ply - 1);
-    const auto& m     = main.moves[static_cast<std::size_t>(ply - 1)];
+    const GamePosition before(main, board_.chess960, board_.variant, ply - 1);  // a variant's too (#215)
+    const auto& m = main.moves[static_cast<std::size_t>(ply - 1)];
     return fmt::format("{}{}{}", before.fullMoveNumber(), m.mover == chess::Color::WHITE ? "." : "…", boardSan(m.san));
 }
 
@@ -5075,6 +5232,7 @@ int App::engineThreads(const std::string& name) const {
 }
 
 void App::startBoardGames() {
+    if (variantRefuses(VariantOff::Play)) return;               // engines that play the variant: part 3 of #215
     if (engine_game_ && engine_game_->over) closeEngineGame();  // a game against an engine ended: it gives way (#83)
     auto& b                  = board_;
     auto& s                  = b.settings;

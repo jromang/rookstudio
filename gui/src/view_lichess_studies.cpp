@@ -881,6 +881,7 @@ void App::drawStudyDetail(const lichess::StudyInfo& study) {
 // From the Board
 
 void App::openStudySend() {
+    if (variantRefuses(VariantOff::Lichess)) return;  // a variant's game (#215)
     loadStudiesState();
     if (!chessBoard() || toLichessLock(true) || board_.tree.main.moves.empty()) return;
     StudySend s;

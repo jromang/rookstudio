@@ -8,6 +8,7 @@
 
 #include "import.hpp"
 #include "scan_board.hpp"
+#include "variant.hpp"
 
 namespace fcg::study {
 
@@ -52,6 +53,27 @@ std::string plyNotes(const ImportedGame& game, uint32_t ply) {
     return out.empty() ? out : "{" + out + "} ";
 }
 
+// A variant's game without its text (#215): its codes, chess::Move's two bytes each, played on its board and written
+// as Lichess writes them, up to a code that is no legal move.
+std::string variantMoves(const ImportedGame& game) {
+    std::string moves;
+    auto board = VariantBoard::fromFen(
+        game.start_fen.empty() ? variantStartFen(game.variant) : std::string_view(game.start_fen), game.variant);
+    if (!board) return moves;
+    for (uint32_t ply = 0; ply < game.plies && 2 * ply + 1 < game.moves.size(); ++ply) {
+        const chess::Move move(static_cast<uint16_t>(game.moves[2 * ply] << 8 | game.moves[2 * ply + 1]));
+        if (!board->isLegal(move)) break;
+        if (board->sideToMove() == WHITE_SIDE)
+            moves += std::to_string(board->fullMoveNumber()) + ". ";
+        else if (ply == 0)
+            moves += std::to_string(board->fullMoveNumber()) + "... ";
+        moves += variantSan(*board, move) + " ";
+        moves += plyNotes(game, ply);
+        board->play(move);
+    }
+    return moves;
+}
+
 }  // namespace
 
 std::string importedPgn(const ImportedGame& game) {
@@ -59,6 +81,8 @@ std::string importedPgn(const ImportedGame& game) {
     std::string out;
     for (const auto& [key, value] : game.tags) out += tour::pgnTagPair(key, value);
     out += "\n";
+    const char* result = game.result == '1' ? "1-0" : game.result == '0' ? "0-1" : game.result == '=' ? "1/2-1/2" : "*";
+    if (lichessVariant(game.variant)) return out + variantMoves(game) + result + "\n";
     const std::string fen = game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen;
     chess::Board board;
     board.set960(game.chess960);
@@ -93,7 +117,6 @@ std::string importedPgn(const ImportedGame& game) {
             scan.play(coded);
         }
     }
-    const char* result = game.result == '1' ? "1-0" : game.result == '0' ? "0-1" : game.result == '=' ? "1/2-1/2" : "*";
     return out + moves + result + "\n";
 }
 

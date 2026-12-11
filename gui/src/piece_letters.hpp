@@ -23,7 +23,8 @@ namespace fcg {
 [[nodiscard]] const std::array<std::string_view, 5>& pieceLetters(i18n::Language language);
 
 // A SAN in the letters of `language`: its piece and the piece it promotes to, its files, castling and signs as they are
-// ("Nf3" is "Sf3" in German and "Кf3" in Russian, "Kxe2" "Крxe2"; "e8=Q+" is "e8=D+" in French).
+// ("Nf3" is "Sf3" in German and "Кf3" in Russian, "Kxe2" "Крxe2"; "e8=Q+" is "e8=D+" in French). A piece dropped
+// (crazyhouse, #215) likewise ("N@d4" is "C@d4" in French), a pawn without a letter ("P@d6" is "@d6").
 [[nodiscard]] std::string sanIn(std::string_view san, i18n::Language language);
 
 // What was typed read as an English SAN: the letters of `language` as the pieces they name, the longest first ("Кр" the
@@ -49,7 +50,8 @@ struct TypedMove {
                                                 i18n::Language language);
 
 // Whether a move typed in `language` can begin with the character `c`: a file, castling's O (or 0), the first character
-// of a piece letter of the language, or an English piece letter.
-[[nodiscard]] bool beginsMove(char32_t c, i18n::Language language);
+// of a piece letter of the language, or an English piece letter; with `drops` (crazyhouse, #215), '@' and 'P' too
+// ("@d6", "P@d6").
+[[nodiscard]] bool beginsMove(char32_t c, i18n::Language language, bool drops = false);
 
 }  // namespace fcg

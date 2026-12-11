@@ -41,6 +41,7 @@ ImU32 levelColour(int level) {
 }  // namespace
 
 void App::pollGameDifficulty() {
+    if (board_.variantGame()) return;  // its moves are no chess engine's to weigh (#215)
     auto& b          = board_;
     const auto& main = b.tree.main;
     const auto dir   = storage_.root() / "difficulty";

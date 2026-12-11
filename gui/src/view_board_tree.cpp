@@ -96,6 +96,7 @@ void App::rememberBoardGame() {
     game.line        = b.line;
     game.ply         = b.ply;
     game.chess960    = b.chess960;
+    game.variant     = b.variant;
     game.changes     = b.changes;
     game.origin      = board_origin_;
     game.pgn         = b.pgn;
@@ -130,13 +131,14 @@ void App::saveRecentGames() const {
     if (options_.scripted) return;  // a run for screenshots leaves the profile as it was
     nlohmann::json all = nlohmann::json::array();
     const auto entry = [&](const std::string& title, const std::string& where, const GameTree& tree, int line, int ply,
-                           bool chess960, const GameChanges& changes, const std::optional<BoardOrigin>& origin,
-                           bool current, const std::optional<lichess::SentRecord>& sent,
-                           const GameChanges& since_sent) {
+                           bool chess960, study::Variant variant, const GameChanges& changes,
+                           const std::optional<BoardOrigin>& origin, bool current,
+                           const std::optional<lichess::SentRecord>& sent, const GameChanges& since_sent) {
         nlohmann::json j;
-        j["title"]    = title;
-        j["where"]    = where;
-        j["pgn"]      = gamePgn(tree, chess960);
+        j["title"] = title;
+        j["where"] = where;
+        // A variant's game (#215): its PGN with its Variant tag under a key of its own (putRecentPgn()).
+        putRecentPgn(j, tree, chess960, variant);
         j["line"]     = line;
         j["ply"]      = ply;
         j["chess960"] = chess960;
@@ -163,11 +165,11 @@ void App::saveRecentGames() const {
               board_origin_ ? board_origin_->name
               : b.pgn       ? b.pgn->name
                             : std::string(),
-              b.tree, b.line, b.ply, b.chess960, b.changes, board_origin_, true, b.sent, b.since_sent);
+              b.tree, b.line, b.ply, b.chess960, b.variant, b.changes, board_origin_, true, b.sent, b.since_sent);
     for (std::size_t i = 0; i < recent_games_.size(); ++i) {
         const auto& r = recent_games_[i];
-        entry(r.title, r.where, r.tree, r.line, r.ply, r.chess960, r.changes, r.origin, aside && i == 0, r.sent,
-              r.since_sent);
+        entry(r.title, r.where, r.tree, r.line, r.ply, r.chess960, r.variant, r.changes, r.origin, aside && i == 0,
+              r.sent, r.since_sent);
     }
     try {
         tour::replaceFile(storage_.root() / "recent.json", all.dump(1));
@@ -191,14 +193,16 @@ void App::loadRecentGames() {
         bool kept    = false;
         entries.entry(fmt::format("#{}", i + 1), [&] {
             if (!j.is_object()) throw std::runtime_error("not an object");
-            const auto read = study::readPgnGame(j.value("pgn", std::string()));
-            if (!read.tree) return;  // a game that does not read: let go, as before
+            // A variant's game (#215) read by its rules, from its own key (readRecentPgn()).
+            auto read = readRecentPgn(j);
+            if (!read) return;  // a game that does not read: let go, as before
             r.title    = j.value("title", std::string());
             r.where    = j.value("where", std::string());
-            r.tree     = *read.tree;
+            r.tree     = std::move(read->tree);
             r.line     = j.value("line", -1);
             r.ply      = j.value("ply", 0);
-            r.chess960 = j.value("chess960", read.chess960);
+            r.chess960 = read->chess960;
+            r.variant  = read->variant;
             if (const auto c = j.find("changes"); c != j.end() && c->is_object()) {
                 r.changes.count    = c->value("count", 0);
                 r.changes.lost     = c->value("lost", false);
@@ -241,7 +245,8 @@ void App::restoreRecentGame(std::size_t index) {
     if (index >= recent_games_.size()) return;
     auto chosen = std::move(recent_games_[index]);
     recent_games_.erase(recent_games_.begin() + static_cast<std::ptrdiff_t>(index));
-    openOnBoard(chosen.tree.main, 0, chosen.chess960, chosen.title, false);  // remembers the one shown
+    openOnBoard(chosen.tree.main, 0, chosen.chess960, chosen.title, false,
+                chosen.variant);  // remembers the one shown
     auto& b       = board_;
     b.tree        = std::move(chosen.tree);
     b.line        = chosen.line >= -1 && chosen.line < static_cast<int>(b.tree.variations.size()) ? chosen.line : -1;
@@ -562,17 +567,24 @@ void App::drawChessColumn() {
     }
     drawNewMoveQuestion();  // a move where the game went another way, asked about
     drawBoardStrip();
-    drawEboardBanner();     // an electronic board: what to set right, a port refused (#132)
-    drawEboardPanel();      // its detail, opened from its pill
-    drawSentLine();         // sent to a Lichess study: the changes since (#79)
-    drawEventStrip();       // an event's game being typed: where it is in the event, its rounds (#166)
-    drawMoveField();        // while a move is typed, whatever the tab
-    drawRepairPanel();      // a score sheet's moves waiting, and the moves most likely meant (#166)
-    drawCommentProgress();  // the key moments being commented, whatever the tab
-    drawToRepertoire();     // Alt+R: the game into a repertoire (#178)
-    drawLessonCard();       // a lesson: no microphone, a recording cut short, its removal previewed (#186)
-    drawVideoAttachCard();  // a video to attach to the game (#186)
-    drawVideoPanel();       // the game's video, above the tabs (#186)
+    // A variant's game (#215): its moves typed, its notation and the tabs, the others locked; an electronic board, a
+    // study sent to Lichess, a score sheet, the assistant, a repertoire, a lesson and a video are chess's.
+    const bool chess = !board_.variantGame();
+    if (chess) {
+        drawEboardBanner();  // an electronic board: what to set right, a port refused (#132)
+        drawEboardPanel();   // its detail, opened from its pill
+        drawSentLine();      // sent to a Lichess study: the changes since (#79)
+        drawEventStrip();    // an event's game being typed: where it is in the event, its rounds (#166)
+    }
+    drawMoveField();  // while a move is typed, whatever the tab
+    if (chess) {
+        drawRepairPanel();      // a score sheet's moves waiting, and the moves most likely meant (#166)
+        drawCommentProgress();  // the key moments being commented, whatever the tab
+        drawToRepertoire();     // Alt+R: the game into a repertoire (#178)
+        drawLessonCard();       // a lesson: no microphone, a recording cut short, its removal previewed (#186)
+        drawVideoAttachCard();  // a video to attach to the game (#186)
+        drawVideoPanel();       // the game's video, above the tabs (#186)
+    }
     // The notation and the other tabs as the layout has them (#191): one above the other, side by side, the notation
     // left of the board (drawn there), or tabs.
     using views::BoardLayout;
@@ -612,6 +624,8 @@ void App::drawChessColumn() {
 }
 
 void App::drawChessTabs(bool notation) {
+    // A variant's game (#215): no panel of chess's in place of the tabs.
+    if (board_.variantGame()) alike_open_ = fast_open_ = problem_open_ = false;
     // Games like this one (#169), in place of the tabs.
     if (alike_open_) {
         drawAlikePanel();
@@ -646,8 +660,18 @@ void App::drawChessTabs(bool notation) {
     const bool game     = position || gameLocked();
     // A game against an engine (#83): every tab but the notation hidden until its end, unless shown.
     const bool playing = engineGameHidesAids();
+    // A variant's game (#215): every tab but the notation, chess's (the Analysis tab opens to an engine that knows the
+    // variant, the Play page's next step).
+    const bool variant = board_.variantGame();
     const auto locked  = [&](int tab) {
-        return ((live || playing) && tab != 0) || (position && (tab == 1 || tab == 5)) || (game && tab == 4);
+        return ((live || playing || variant) && tab != 0) || (position && (tab == 1 || tab == 5)) || (game && tab == 4);
+    };
+    // Why a tab is locked for a variant's game, at the cursor and in its place.
+    const auto variant_reason = [&](int tab) {
+        return variantOffText(board_.variant, tab == 1   ? VariantOff::Analysis
+                                              : tab == 4 ? VariantOff::Questions
+                                              : tab == 5 ? VariantOff::Endgames
+                                                         : VariantOff::Tree);
     };
     // The Endgames tab is dimmed beyond seven pieces (#42): it says so when chosen all the same.
     const bool tables = boardTablesReach();
@@ -665,7 +689,9 @@ void App::drawChessTabs(bool notation) {
             if (ImGui::IsItemClicked()) board_side_tab_ = i;
             if (ImGui::IsItemHovered()) {
                 auto tip = fmt::format("Alt+{}", i + 1);
-                if (locked(i))
+                if (locked(i) && variant && !live && !playing)
+                    tip += fmt::format(" · {}", variant_reason(i));
+                else if (locked(i))
                     tip += fmt::format(" · {}", playing && !live
                                                     ? TR("Hidden until the end of your game against the engine.")
                                                     : TR("Locked while one of your games is played on Lichess."));
@@ -678,10 +704,17 @@ void App::drawChessTabs(bool notation) {
         ImGui::EndTabBar();
     }
     if (locked(board_side_tab_)) {
-        if (playing && !live && !position && !(game && board_side_tab_ == 4))
+        if (variant && !live && !playing) {
+            ui::inlineIcon(ui::Icon::Lock, ui::MUTED);
+            ImGui::SameLine();
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextDisabled("%s", variant_reason(board_side_tab_).c_str());
+            ImGui::PopTextWrapPos();
+        } else if (playing && !live && !position && !(game && board_side_tab_ == 4)) {
             drawEngineGameBanner();
-        else
+        } else {
             drawFairPlayBanner(board_side_tab_ == 4);
+        }
         return;
     }
     if (position) drawFairPlayBanner();

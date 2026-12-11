@@ -56,6 +56,7 @@ const char* endingName(EndingKind k) {
 }  // namespace
 
 void App::openFastGames() {
+    if (variantRefuses(VariantOff::Analysis)) return;  // fast games of engines from a chess position (#215)
     if (aidsLocked()) {  // fair play (#48)
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;

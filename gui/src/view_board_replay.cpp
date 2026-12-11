@@ -206,14 +206,24 @@ void App::drawDisplay() {
     line(where, false);
     line(name(b.flip ? "White" : "Black"), true);
     ImGui::SetCursorPosX(ImGui::GetCursorPosX() + left);
-    const auto board = boardAt(b.game, b.chess960, b.ply);
     BoardDecor decor;
     decor.flipped    = b.flip;
     decor.eval_white = -1.0f;
-    if (b.ply > 0) decor.last_move = b.game.moves[static_cast<std::size_t>(b.ply - 1)].move;
     chessBoardDisplay(decor);
-    boardSlide(board, decor);
-    drawBoard(atlas_, board, size, decor);
+    if (b.variantGame()) {
+        // A variant's game of the list (#215): its own board, its moves never chess.hpp's.
+        const auto board = boardPosition(b.game, b.variant, b.ply);
+        if (b.ply > 0) {
+            const auto m    = b.game.moves[static_cast<std::size_t>(b.ply - 1)].move;
+            decor.last_move = chess::Move::make<chess::Move::NORMAL>(m.from(), m.to());
+        }
+        drawBoard(atlas_, boardPieces(board), size, decor, checkedKing(board));
+    } else {
+        const auto board = boardAt(b.game, b.chess960, b.ply);
+        if (b.ply > 0) decor.last_move = b.game.moves[static_cast<std::size_t>(b.ply - 1)].move;
+        boardSlide(board, decor);
+        drawBoard(atlas_, board, size, decor);
+    }
     line(name(b.flip ? "Black" : "White"), true);
     // The move shown, and the keys.
     std::string move = b.ply > 0 ? fmt::format("{}{} {}", (b.ply + 1) / 2, b.ply % 2 ? "." : "…",

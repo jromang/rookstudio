@@ -131,6 +131,7 @@ void App::pollStriking() {
 }
 
 void App::markBoardSacrifices() {
+    if (variantRefuses(VariantOff::Analysis)) return;  // an engine of chess's judges them (#215)
     auto& b            = board_;
     const auto* engine = analysisEngine();
     if (!engine) {

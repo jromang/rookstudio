@@ -52,6 +52,7 @@ std::string App::boardLichessGameId() const {
 }
 
 void App::openPositionOnLichess() {
+    if (variantRefuses(VariantOff::Lichess)) return;  // a variant's game (#215)
     if (toLichessLock(false)) return;
     const auto& b    = board_;
     const auto board = boardAt(b.game, b.chess960, b.ply);
@@ -59,6 +60,7 @@ void App::openPositionOnLichess() {
 }
 
 void App::shareGameOnLichess() {
+    if (variantRefuses(VariantOff::Lichess)) return;  // a variant's game (#215)
     if (toLichessLock(true) || lichess_share_job_.valid()) return;
     to_lichess_        = ToLichess{};
     to_lichess_->kind  = ToLichess::Kind::Share;
@@ -68,6 +70,7 @@ void App::shareGameOnLichess() {
 }
 
 void App::playPositionOnLichess(const lichess::ChallengeClock& clock) {
+    if (variantRefuses(VariantOff::Lichess)) return;  // a variant's game (#215)
     if (toLichessLock(false) || lichess_challenge_job_.valid()) return;
     const auto& b      = board_;
     to_lichess_        = ToLichess{};
@@ -80,6 +83,7 @@ void App::playPositionOnLichess(const lichess::ChallengeClock& clock) {
 }
 
 void App::bookmarkGameOnLichess() {
+    if (variantRefuses(VariantOff::Lichess)) return;  // a variant's game (#215)
     const auto id = boardLichessGameId();
     if (id.empty() || !lichess_account_ || lichess_bookmark_job_.valid()) return;
     to_lichess_       = ToLichess{};

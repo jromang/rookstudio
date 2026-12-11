@@ -38,6 +38,7 @@ struct SearchFields {
     }();
     std::array<bool, 2> only_pawns{};
     bool damaged = false;      // only the games a move of which could not be read
+    int variant  = -1;         // only the games of these rules (#215): a study::Variant; -1 any
     std::string position_fen;  // the position a kept search brought; empty: the Board page's
     // The Pattern tab beyond the men on squares (#89, mockup M13, board 2): the language's conditions, names and
     // line (study/patterns.hpp), the men of `pattern` and `only_pawns` left out of it.

@@ -33,6 +33,7 @@
 
 #include "analysis.hpp"
 #include "board_text.hpp"
+#include "board_variant.hpp"
 #include "board_view.hpp"
 #include "console.hpp"
 #include "databases.hpp"
@@ -181,7 +182,7 @@ void GuessPage::addCommands(const PaletteAdd& add, const std::string& training_v
         // The Board page's game, from the position shown; else the Training page's part.
         const auto shown = app_.shownGame();
         if (shown.page && !shown.session && shown.ply < static_cast<int>(shown.game.moves.size()) &&
-            app_.sessionLock().empty()) {
+            app_.sessionLock().empty() && !study::lichessVariant(shown.variant)) {
             startGuessBoard();
             return;
         }
@@ -380,8 +381,10 @@ void GuessPage::drawPart() {
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
     ImGui::TextUnformatted(TR("The Board page's game"));
     ImGui::PopFont();
-    const auto b       = app_.shownGame();
-    const bool game_on = !b.session && b.ply < static_cast<int>(b.game.moves.size());
+    const auto b = app_.shownGame();
+    // A variant's game (#215) is not guessed: the guessing is chess's.
+    const bool game_on =
+        !b.session && b.ply < static_cast<int>(b.game.moves.size()) && !study::lichessVariant(b.variant);
     if (game_on) {
         const auto title = b.title.empty() ? std::string(TR("the game shown")) : b.title;
         wrapped(trf("{}: from the position shown, for the side to move there.", title), true);
@@ -478,6 +481,10 @@ bool GuessPage::startGuessRandom() {
 void GuessPage::startGuessBoard() {
     if (!app_.sessionLock().empty()) return;
     const auto b = app_.shownGame();
+    if (study::lichessVariant(b.variant)) {  // #215
+        app_.toast(variantOffText(b.variant, VariantOff::Training));
+        return;
+    }
     if (b.ply >= static_cast<int>(b.game.moves.size())) {
         app_.toast(TR("No move left to guess after the position shown."));
         return;

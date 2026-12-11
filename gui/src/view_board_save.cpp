@@ -82,7 +82,7 @@ bool App::saveBoardInto(std::size_t index, bool copy) {
     const auto media   = carryBoardMedia(study::mediaRoot(entry.folder), !copy && unsaved);
     study::setMediaId(written.main, media);
     study::ImportedGame game;
-    if (!study::readImportedGame(gamePgn(written, board_.chess960), game)) {
+    if (!study::readImportedGame(gamePgn(written, board_.variant), game)) {
         boardToast(TR("The game cannot be written as PGN."));
         return false;
     }
@@ -152,7 +152,7 @@ bool App::saveBoardInPgnFile() {
     const auto span = index->games[at].span;
     if (span.end() > text.size()) return false;
     fillBoardEco();
-    auto pgn = gamePgn(b.tree, b.chess960);
+    auto pgn = gamePgn(b.tree, b.variant);
     while (!pgn.empty() && (pgn.back() == '\n' || pgn.back() == '\r')) pgn.pop_back();
     // The blank line after it kept, unless it was the file's last game.
     pgn += span.end() < text.size() ? "\n\n" : "\n";

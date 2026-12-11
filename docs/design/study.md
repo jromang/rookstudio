@@ -48,6 +48,12 @@ Checked on 2026-12-11 (AMD Ryzen 9 9950X, one thread):
   (antichess) games a second.
 - The chess path of the PGN reader is as fast as before: 121 332 games of Lichess's January 2013 in 1.52 to 1.61 s,
   before the change 1.54 to 1.64 s (eight runs, alternated).
+- In a database (part 2, see A variant's game): the same 115 414 games imported, each read back by its rules equal to
+  its PGN, the database's check finding none damaged, in 23.7 s for the seven files (the test
+  `variant store: Lichess's games imported`, `FCG_LICHESS_VARIANT_PGN`). The import of chess games is as fast as
+  before: the reference database's 11.74 M games on 8 threads in 23.6 and 24.4 s, before the change 23.8 and 24.4 s
+  (`fcg-study-bench import`, alternated, the same 2 443.9 MB written; measured on 2026-12-11 beside other work, about 17
+  of the 32 threads busy, hence slower than the 15.4 s of the table below).
 
 ## Import
 
@@ -101,6 +107,26 @@ ids counting on from the segments before it.
 
 A game's annex record is a byte of the parts it has, then each part: its start position (FEN), its other tags, its
 text, its clocks (zigzag differences from the clock two plies before, varints), its evaluations.
+
+### A variant's game (#215)
+
+A game of one of Lichess's variants keeps its variant in bits 6 to 9 of its flags (`GAME_VARIANT_MASK`, the
+`Variant`'s value: 2 three-check to 8 crazyhouse; 0 for chess, Chess960 keeping `GAME_CHESS960`). Its moves are its
+`chess::Move`s (variant.hpp: a drop, antichess's promotion to a king), two bytes a ply, the high one first: a
+crazyhouse position may have more than 256 moves, and a drop or an explosion is none of `ScanBoard`'s codes. They are
+kept, with its start position (empty for the variant's own) and its text, in an annex part of their own,
+`ANNEX_VARIANT`, the last; its codes in moves.bin are none, it has no signature, and its flags have `GAME_FEN` while its
+annex has no FEN part. So every reader of the chess codes leaves it out by itself (`startOf()` refuses it, its
+`gameMoves()` has no ply), and those that read a game's text skip it by its flags (the searches, the tree, the
+filter tree, the dossier, the opening report, the repertoires, the novelties, the game checks). `game()` reads it
+whole, `importedPgn()` writes it by its rules with its Variant tag, `check()` replays it on a `VariantBoard`, the
+duplicates compare its own codes; the list's filter takes a variant (`Filter::variant`).
+
+A program that knows no variant (RookStudio 0.7.0-preview.14 and before) reads such a record as a game whose start
+position was lost: damaged, without moves, its Variant tag shown with its other tags; its check says it read
+differently from how it was written. It never decodes its bytes as chess's codes nor reads its text as chess (a horde
+game's start has no white king, an atomic game read as chess goes wrong after its first capture). Its "Keep what can
+be read" would write such games again empty: the variant's moves lost, never wrong.
 
 ### Commits
 

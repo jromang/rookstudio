@@ -566,6 +566,7 @@ void App::openOnlineGame(const std::string& id, bool white) {
     b.line           = -1;
     b.ply            = 0;
     b.chess960       = false;
+    b.variant        = study::Variant::Standard;
     b.flip           = !white;
     b.title          = trf("Lichess · {}", id);
     b.message.clear();
@@ -609,6 +610,7 @@ void App::showOnlineGame() {
     b.tree            = GameTree{b.game, {}};
     b.line            = -1;
     b.chess960        = chess960;
+    b.variant         = boardVariant(chess960, study::Variant::Standard);
     if (at_end) b.ply = static_cast<int>(b.game.moves.size());
     b.ply = std::clamp(b.ply, 0, static_cast<int>(b.game.moves.size()));
     if (og.state.full) {

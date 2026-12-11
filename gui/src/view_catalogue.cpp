@@ -844,7 +844,7 @@ void App::addCatalogueCommands(const PaletteAdd& add) {
 
 std::optional<std::size_t> App::boardOpeningNamed() {
     const auto& b = board_;
-    if (b.chess960) return std::nullopt;
+    if (b.chess960 || b.variantGame()) return std::nullopt;  // chess's openings (#215)
     const auto& names = dossierOpenings();
     const auto path   = boardPath();
     if (!path) {

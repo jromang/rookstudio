@@ -90,33 +90,40 @@ void putGame(SegmentBytes& segment, std::size_t k, const ImportedGame& g, uint64
     segment.put(WHITE_ELO, k, number16(white_elo));
     segment.put(BLACK_ELO, k, number16(black_elo));
     segment.put(ECO, k, packEco(eco));
-    uint16_t flags = 0;
+    // A variant's game (#215): its moves, start and text in a part of their own, its flags saying a start that a
+    // program knowing no variant finds lost (GAME_VARIANT_MASK).
+    const bool variant = lichessVariant(g.variant);
+    uint16_t flags     = 0;
     if (g.annotated) flags |= GAME_ANNOTATED;
     if (g.damaged) flags |= GAME_DAMAGED;
-    if (g.chess960) flags |= GAME_CHESS960;
-    if (!g.start_fen.empty()) flags |= GAME_FEN;
+    if (g.chess960 && !variant) flags |= GAME_CHESS960;
+    if (!g.start_fen.empty() || variant) flags |= GAME_FEN;
     if (!g.clocks.empty()) flags |= GAME_CLOCKS;
     if (!g.evals.empty()) flags |= GAME_EVALS;
+    flags |= variantFlags(g.variant);
     segment.put(FLAGS, k, flags);
     segment.put(RESULT, k, static_cast<uint8_t>(g.result));
     segment.put(KEY, k, key);
     segment.start(k);
-    segment.moves.append(reinterpret_cast<const char*>(g.moves.data()), g.moves.size());
-    auto signature = g.signature;
-    if (!signature) {
-        ScanBoard start;
-        if (start.setFen(
-                g.start_fen.empty() ? std::string_view(chess::constants::STARTPOS) : std::string_view(g.start_fen),
-                g.chess960))
-            signature = signatureOf(start, g.moves, g.plies);
+    if (!variant) {
+        segment.moves.append(reinterpret_cast<const char*>(g.moves.data()), g.moves.size());
+        auto signature = g.signature;
+        if (!signature) {
+            ScanBoard start;
+            if (start.setFen(
+                    g.start_fen.empty() ? std::string_view(chess::constants::STARTPOS) : std::string_view(g.start_fen),
+                    g.chess960))
+                signature = signatureOf(start, g.moves, g.plies);
+        }
+        if (signature) segment.signature(k, *signature);
     }
-    if (signature) segment.signature(k, *signature);
     uint8_t parts = 0;
-    if (!g.start_fen.empty()) parts |= ANNEX_FEN;
+    if (!g.start_fen.empty() && !variant) parts |= ANNEX_FEN;
     if (!others.empty()) parts |= ANNEX_TAGS;
-    if (!g.text.empty()) parts |= ANNEX_TEXT;
+    if (!g.text.empty() && !variant) parts |= ANNEX_TEXT;
     if (!g.clocks.empty()) parts |= ANNEX_CLOCKS;
     if (!g.evals.empty()) parts |= ANNEX_EVALS;
+    if (variant) parts |= ANNEX_VARIANT;
     if (parts) {
         auto& annex = segment.annex;
         annex += static_cast<char>(parts);
@@ -137,6 +144,11 @@ void putGame(SegmentBytes& segment, std::size_t k, const ImportedGame& g, uint64
         if (parts & ANNEX_EVALS) {
             putVarint(annex, g.evals.size());
             for (const auto e : g.evals) putVarint(annex, zigzag(e));
+        }
+        if (parts & ANNEX_VARIANT) {
+            putText(annex, g.start_fen);
+            putText(annex, g.text);
+            putText(annex, std::string_view(reinterpret_cast<const char*>(g.moves.data()), g.moves.size()));
         }
     }
 }
@@ -407,6 +419,7 @@ uint64_t duplicateKey(const ImportedGame& game) {
     mix(game.start_fen);
     mix(std::string_view(reinterpret_cast<const char*>(game.moves.data()), game.moves.size()));
     mix(std::string_view(&game.result, 1));
+    if (lichessVariant(game.variant)) mix(variantName(game.variant));  // a variant's codes are not chess's (#215)
     return h;
 }
 
@@ -468,8 +481,9 @@ HeaderRow recordRow(const Snapshot& snap, const Segment& segment, std::size_t i)
 // shows and filters (#119).
 bool recordWhole(const Segment& segment, std::size_t i) {
     if (!segment.offsetsSound(i)) return false;
-    const auto plies = segment.value<uint32_t>(PLIES, i);
-    if (plies > segment.moves(i).size()) return false;
+    const auto plies   = segment.value<uint32_t>(PLIES, i);
+    const bool variant = variantGame(segment.value<uint16_t>(FLAGS, i));  // its codes in its annex (#215)
+    if (!variant && plies > segment.moves(i).size()) return false;
     const auto annex    = segment.annex(i);
     const uint8_t* p    = annex.data();
     const uint8_t* end  = p + annex.size();
@@ -496,7 +510,15 @@ bool recordWhole(const Segment& segment, std::size_t i) {
             if (!(parts & part)) continue;
             const auto count = getVarint(p, end);
             if (count > static_cast<uint64_t>(end - p)) return false;
-            for (auto k = std::min<uint64_t>(count, plies); k > 0; --k) (void)getVarint(p, end);
+            // A variant's part after them: every value passed over.
+            for (auto k = variant ? count : std::min<uint64_t>(count, plies); k > 0; --k) (void)getVarint(p, end);
+        }
+        // A variant's game: its start and text, then its codes, two bytes a ply.
+        if (variant) {
+            if (!(parts & ANNEX_VARIANT)) return false;
+            skipText();
+            skipText();
+            return skipText() >= uint64_t{plies} * 2;
         }
     } catch (const std::runtime_error&) {
         return false;
@@ -529,6 +551,14 @@ ImportedGame store::recordGame(const Snapshot& snap, const Segment& segment, std
     g.chess960  = r.flags & GAME_CHESS960;
     g.annotated = r.flags & GAME_ANNOTATED;
     g.damaged   = r.flags & GAME_DAMAGED;
+    // A variant's game (#215): its start, text and codes in its annex's last part. A variant this program does not
+    // know (a later version's) reads as a game whose moves are lost.
+    const bool variant = variantGame(r.flags);
+    g.variant          = gameVariant(r.flags);
+    if (variant && !lichessVariant(g.variant)) {
+        if (strict) throw std::runtime_error("a variant not known");
+        g.damaged = true;
+    }
     if (!segment.offsetsSound(i)) {
         if (strict) throw std::runtime_error("damaged offsets");
         g.damaged = true;  // its moves or its annex, whichever its offsets leave out, read as none
@@ -545,6 +575,7 @@ ImportedGame store::recordGame(const Snapshot& snap, const Segment& segment, std
             g.start_fen = getText(p, end);
             tag("FEN", g.start_fen);
         }
+        auto fen_at = g.tags.size();  // a variant's FEN, read last, goes where a game's FEN tag goes
         if (parts & ANNEX_TAGS) {
             const auto count = getVarint(p, end);
             for (uint64_t t = 0; t < count; ++t) {
@@ -556,7 +587,10 @@ ImportedGame store::recordGame(const Snapshot& snap, const Segment& segment, std
             if (r.site.empty()) {
                 const auto site =
                     std::find_if(g.tags.begin(), g.tags.end(), [](const auto& t) { return t.first == "Site"; });
-                if (site != g.tags.end()) std::rotate(g.tags.begin() + (r.event.empty() ? 0 : 1), site, site + 1);
+                if (site != g.tags.end()) {
+                    std::rotate(g.tags.begin() + (r.event.empty() ? 0 : 1), site, site + 1);
+                    ++fen_at;
+                }
             }
         }
         if (parts & ANNEX_TEXT) g.text = getText(p, end);
@@ -570,16 +604,43 @@ ImportedGame store::recordGame(const Snapshot& snap, const Segment& segment, std
                 const int64_t before = k >= 2 ? g.clocks[k - 2] : 0;
                 g.clocks[k]          = static_cast<int32_t>(before + unzigzag(getVarint(p, end)));
             }
+            if (variant)  // the variant's part after them: the values past its plies passed over
+                for (auto k = count - g.clocks.size(); k > 0; --k) (void)getVarint(p, end);
         }
         if (parts & ANNEX_EVALS) {
             const auto count = getVarint(p, end);
             if (count > static_cast<uint64_t>(end - p)) throw std::runtime_error("damaged annex record");
             g.evals.resize(static_cast<std::size_t>(std::min<uint64_t>(count, g.plies)));
             for (auto& e : g.evals) e = static_cast<int16_t>(unzigzag(getVarint(p, end)));
+            if (variant)  // the variant's part after them: the values past its plies passed over
+                for (auto k = count - g.evals.size(); k > 0; --k) (void)getVarint(p, end);
+        }
+        if (variant && lichessVariant(g.variant)) {
+            if (!(parts & ANNEX_VARIANT)) throw std::runtime_error("damaged annex record");
+            g.start_fen = getText(p, end);
+            if (!g.start_fen.empty())
+                g.tags.insert(g.tags.begin() + static_cast<std::ptrdiff_t>(fen_at), {"FEN", g.start_fen});
+            g.text           = getText(p, end);
+            const auto codes = getText(p, end);
+            g.moves.assign(codes.begin(), codes.end());
         }
     } catch (const std::runtime_error&) {
         if (strict) throw;
         g.damaged = true;
+    }
+    if (variant) {
+        // Two bytes a ply, a variant's moves being chess::Move's; nothing of it decoded here.
+        if (!lichessVariant(g.variant)) {
+            g.moves.clear();
+            g.plies = 0;
+        } else if (uint64_t{g.plies} * 2 > g.moves.size()) {
+            if (strict) throw std::runtime_error("damaged annex record");
+            g.damaged = true;
+            g.plies   = static_cast<uint32_t>(g.moves.size() / 2);
+        }
+        if (g.clocks.size() > g.plies) g.clocks.resize(g.plies);
+        if (g.evals.size() > g.plies) g.evals.resize(g.plies);
+        return g;
     }
     if (strict) return g;
     // A ply takes a code of a byte or two: more plies than bytes is a damaged count.
@@ -682,6 +743,7 @@ std::string Snapshot::startFen(GameId id) const {
 }
 
 bool startOf(const Snapshot& snapshot, GameId id, uint16_t flags, ScanBoard& board) {
+    if (variantGame(flags)) return false;  // a variant's game: no chess codes to replay (#215)
     static const ScanBoard standard = [] {
         ScanBoard b;
         b.setFen(chess::constants::STARTPOS, false);

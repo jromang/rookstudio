@@ -273,6 +273,10 @@ struct CommentLink {
 struct BoardPage {
     ReplayGame game;
     bool chess960 = false;
+    // The game's rules (#215): Chess960 with `chess960`, standard chess, or one of Lichess's variants, whose positions
+    // are VariantBoard's (board_variant.hpp), never a chess::Board's.
+    study::Variant variant = study::Variant::Standard;
+    [[nodiscard]] bool variantGame() const noexcept { return study::lichessVariant(variant); }
     std::string title;  // what the game is ("Alpha – Charlie · Round robin · round 12"), empty for the user's
     // The game with the variations played on the board; `game` is the line shown (the game itself for line -1).
     GameTree tree;
@@ -293,6 +297,9 @@ struct BoardPage {
     std::optional<Drag> drag;
     std::optional<chess::Square> drag_over;  // the square under it, as the last frame saw it
     std::optional<chess::Move> promotion;   // a pawn's move waiting for the piece it becomes
+    // Crazyhouse (#215): a piece of the reserve picked up (its kind), to drop it; dragged from the reserve.
+    std::optional<int> selected_drop;
+    bool drop_dragged = false;
     // A move sliding on the board (#192): the position shown before, the move between the two, when it started.
     std::optional<chess::Board> slide_from;
     std::optional<std::pair<chess::Square, chess::Square>> slide;  // from, to

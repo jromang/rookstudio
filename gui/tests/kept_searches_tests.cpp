@@ -10,6 +10,7 @@
 
 #include <json.hpp>
 #include <study/patterns.hpp>
+#include <study/variant.hpp>
 
 #include "console.hpp"
 #include "search_fields.hpp"
@@ -50,6 +51,7 @@ TEST_CASE("kept searches: every field written and read back the same, the patter
     f.pattern[36]    = kEmptySquare;  // e5 empty
     f.only_pawns     = {false, true};
     f.damaged        = true;
+    f.variant        = static_cast<int>(study::Variant::Crazyhouse);  // #215
     const auto read  = study::readPattern("Nf3\nbtm");
     REQUIRE(read.pattern);
     setPattern(f, *read.pattern);  // the language's men go to the board, the rest stays language
@@ -90,6 +92,7 @@ TEST_CASE("kept searches: every field written and read back the same, the patter
     CHECK(back.fields.route.squares == f.route.squares);
     CHECK(back.fields.structure.pawns == f.structure.pawns);
     CHECK(back.fields.structure.taken);
+    CHECK(back.fields.variant == static_cast<int>(study::Variant::Crazyhouse));
     // And written again, the same JSON.
     CHECK(keptSearchJson(back) == json);
 }
@@ -98,6 +101,7 @@ TEST_CASE("kept searches: what is missing or out of range reads as the panel's d
     const auto k =
         keptSearchFrom(nlohmann::json{{"name", "old"}, {"side", 7}, {"route", {{"kind", 9}, {"within", 0}}}});
     CHECK(k.name == "old");
+    CHECK(k.fields.variant == -1);  // any (#215)
     CHECK(k.fields.side == 2);
     CHECK(k.fields.route.kind == 5);
     CHECK(k.fields.route.within == 1);

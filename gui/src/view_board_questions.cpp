@@ -209,6 +209,7 @@ std::shared_ptr<commentary::Tablebases> App::boardPositionTables() {
 
 void App::askQuestion(const std::string& text, const std::string& asked_text, std::optional<int> at_ply) {
     const auto& b = board_;
+    if (variantRefuses(VariantOff::Questions)) return;        // a variant's game (#215)
     if (text.empty() || !assistant_ || gameLocked()) return;  // fair play (#48)
     // The position asked about: the board's, or another of the line shown ("Why not?" of a move tried: the one before).
     const int ply = std::clamp(at_ply.value_or(b.ply), 0, static_cast<int>(b.game.moves.size()));

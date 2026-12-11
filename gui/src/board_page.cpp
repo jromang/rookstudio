@@ -53,11 +53,18 @@ AnalysisPosition analysisPosition(const ReplayGame& game, bool chess960, int ply
     position.chess960 = chess960;
     chess::Board board;
     board.set960(chess960);
+    // A variant's game (#215) is analysed by none of chess's engines: given here by mistake, its start and its drops
+    // never reach chess.hpp's board (boardAt()'s guards).
+    if (!game.start_fen.empty() && !chessStart(game.start_fen)) {
+        position.fen = board.getFen();
+        return position;
+    }
     board.setFen(game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen);
     position.fen = board.getFen();
     const int n  = std::clamp(ply, 0, static_cast<int>(game.moves.size()));
     for (int i = 0; i < n; ++i) {
         const auto& move = game.moves[static_cast<std::size_t>(i)].move;
+        if (study::isDrop(move) || study::isKingPromotion(move)) break;
         position.moves.push_back(chess::uci::moveToUci(move, chess960));
         board.makeMove<true>(move);
     }

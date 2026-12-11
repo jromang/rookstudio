@@ -128,10 +128,12 @@ struct BoardDecor {
     std::vector<std::pair<chess::Square, int>> counts;
     // An electronic board that differs from the game (#132, mockup M25): a ring around each square to set right
     // (green, dashed: the piece shown to put down; red: one to take away; orange: another piece than the one there).
+    // With `frame`, the square's own edge drawn inside it instead (#215: the king of the hill's centre).
     struct Ring {
         chess::Square square;
         ImU32 colour = 0;
         bool dashed  = false;
+        bool frame   = false;
     };
     std::vector<Ring> rings;
 };

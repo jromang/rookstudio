@@ -145,7 +145,7 @@ std::string foldText(std::string_view text) {
 bool Filter::empty() const noexcept {
     return words.empty() && white.empty() && black.empty() && player.empty() && date_from == 0 && date_to == 0 &&
            elo_min == 0 && eco_from == 0 && eco_to == 0 && result == 0 && !annotated && !damaged && annotator.empty() &&
-           round.empty() && plies_min == 0 && plies_max == 0 && elo_average == 0 && upset == 0;
+           round.empty() && plies_min == 0 && plies_max == 0 && elo_average == 0 && upset == 0 && !variant;
 }
 
 View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& filter, SortBy sort, bool descending,
@@ -187,6 +187,7 @@ View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& fil
             const auto row = snapshot->numbers(id);
             if (filter.result && row.result != filter.result) continue;
             if (filter.annotated && !(row.flags & GAME_ANNOTATED)) continue;
+            if (filter.variant && gameVariant(row.flags) != *filter.variant) continue;
             // Damaged when imported, or found so since (#119).
             if (filter.damaged && !snapshot->damaged(id)) continue;
             if (filter.elo_min && (row.white_elo < filter.elo_min || row.black_elo < filter.elo_min)) continue;

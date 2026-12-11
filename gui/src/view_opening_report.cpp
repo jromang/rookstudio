@@ -425,6 +425,7 @@ void App::leaveReportJobs() {
 
 void App::openOpeningReport(Page over) {
     auto& b = board_;
+    if (variantRefuses(VariantOff::Tree)) return;  // chess's openings (#215)
     if (b.chess960) {
         boardToast(TR("The opening report is for standard chess"));
         return;

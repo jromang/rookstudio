@@ -277,6 +277,7 @@ std::vector<GameQueueEntry> App::noveltyEntries() {
 // The sheet
 
 void App::openNoveltiesFromBoard() {
+    if (variantRefuses(VariantOff::Tree)) return;  // a variant's game (#215)
     const auto& b = board_;
     NoveltySheet sheet;
     sheet.opened_at = ImGui::GetFrameCount();

@@ -45,6 +45,28 @@ inline constexpr uint16_t GAME_CHESS960  = 4;
 inline constexpr uint16_t GAME_FEN       = 8;
 inline constexpr uint16_t GAME_CLOCKS    = 16;
 inline constexpr uint16_t GAME_EVALS     = 32;
+// A game of one of Lichess's variants (#215, variant.hpp): its Variant (ThreeCheck to Crazyhouse) in bits 6 to 9, 0 for
+// chess and Chess960 (GAME_CHESS960). Its moves are chess::Move's 16 bits, two bytes a ply (the high one first), kept
+// with its start position and its text in an annex part of their own (ANNEX_VARIANT), after the others; its codes in
+// moves.bin are none and its flags have GAME_FEN, its FEN being in no ANNEX_FEN. A program that knows no variant reads
+// it as a game whose start position was lost (store.cpp: game()): damaged, without moves, never decoded as chess's
+// codes.
+inline constexpr int GAME_VARIANT_SHIFT     = 6;
+inline constexpr uint16_t GAME_VARIANT_MASK = 0xF << GAME_VARIANT_SHIFT;
+// Whether a game's flags say a variant's: every reader of the chess codes leaves it out, a value no variant here has
+// (written by a later version) included.
+[[nodiscard]] constexpr bool variantGame(uint16_t flags) noexcept { return (flags & GAME_VARIANT_MASK) != 0; }
+// Its variant: standard chess or Chess960 without the bits; Standard too for a value no variant here has.
+[[nodiscard]] constexpr Variant gameVariant(uint16_t flags) noexcept {
+    const int v = (flags & GAME_VARIANT_MASK) >> GAME_VARIANT_SHIFT;
+    if (v == 0) return (flags & GAME_CHESS960) ? Variant::Chess960 : Variant::Standard;
+    return v >= static_cast<int>(Variant::ThreeCheck) && v < VARIANT_COUNT ? static_cast<Variant>(v)
+                                                                           : Variant::Standard;
+}
+// The bits of a variant: none for standard chess and Chess960.
+[[nodiscard]] constexpr uint16_t variantFlags(Variant v) noexcept {
+    return lichessVariant(v) ? static_cast<uint16_t>(static_cast<int>(v) << GAME_VARIANT_SHIFT) : uint16_t{0};
+}
 
 // The games of one segment, at most.
 inline constexpr std::size_t SEGMENT_GAMES = std::size_t{1} << 20;

@@ -624,7 +624,9 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
         });
     }
     // The Board's position as the next tournament's openings, or each of its candidate moves (#153).
-    if (!(chessBoard() && aidsLocked()) && !board_.editor && positionProblem(boardFen(), board_.chess960).empty()) {
+    // Not a variant's (#215): fastchess plays chess and Chess960.
+    if (!(chessBoard() && aidsLocked()) && !board_.editor && !board_.variantGame() &&
+        positionProblem(boardFen(), board_.chess960).empty()) {
         add(TR("A tournament from the Board's position…"), TR("Board"), [this] { tournamentFromBoard(false); });
         if (const int n = boardCandidates(board_.game, board_.tree, board_.line, board_.ply); n > 1) {
             add(trn("A tournament of the {} move of the Board's position…",
@@ -640,8 +642,7 @@ std::vector<App::PaletteEntry> App::paletteEntries() {
             startGameReview();
         });
     }
-    add(TR("Copy PGN"), TR("Board"),
-        [this] { ImGui::SetClipboardText(gamePgn(board_.tree, board_.chess960).c_str()); });
+    add(TR("Copy PGN"), TR("Board"), [this] { ImGui::SetClipboardText(gamePgn(board_.tree, board_.variant).c_str()); });
     add(board_.threat_on ? TR("Hide the threat") : TR("Show the threat"), TR("Board"), [this] {
         page_ = Page::Board;
         setBoardThreat(!board_.threat_on);

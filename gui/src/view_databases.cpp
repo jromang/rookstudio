@@ -74,6 +74,7 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 
 // The moves of a game's main line that mark a critical position (#161), "23…Rxe3, 31.Qh5"; empty when none.
 std::string criticalPositions(const study::Snapshot& snap, study::GameId id) {
+    if (study::variantGame(snap.numbers(id).flags)) return {};  // a variant's game, never read as chess (#215)
     const auto pgn = study::importedPgn(snap.game(id));
     if (pgn.find(study::CRITICAL_MARK) == std::string::npos) return {};
     const auto read = study::readPgnGame(pgn);
@@ -95,8 +96,9 @@ std::string criticalPositions(const study::Snapshot& snap, study::GameId id) {
     return out;
 }
 
-// The game list's columns shown on demand (#158): site, round, annotator, opening, time control, notes, average Elo.
-constexpr std::size_t OPTIONAL_COLUMNS = 9;
+// The game list's columns shown on demand (#158): site, round, annotator, opening, time control, notes, average Elo,
+// interest and striking (#170), the variant (#215, last: the columns kept before it keep their places).
+constexpr std::size_t OPTIONAL_COLUMNS = 10;
 
 const std::vector<std::pair<std::string, std::string>>& gameFiles() {
     static const std::vector<std::pair<std::string, std::string>> filters = {
@@ -1158,9 +1160,9 @@ void App::openListRow(std::size_t row) {
     if (!board_origin_) return;
     const auto& o = *board_origin_;
     if (o.listed ? row >= o.listed->size() : (!o.view || row >= o.view->ids.size())) return;
-    // The position shown, to open the next game at it when it passes through it.
-    const auto shown = boardAt(board_.game, board_.chess960, board_.ply).hash();
-    const bool keep  = board_.ply > 0;
+    // The position shown, to open the next game at it when it passes through it: a position of chess (#215).
+    const bool keep  = board_.ply > 0 && !board_.variantGame();
+    const auto shown = keep ? boardAt(board_.game, board_.chess960, board_.ply).hash() : 0;
     auto origin      = *board_origin_;
     // A list over several databases (a player's dossier): the game's own database.
     std::shared_ptr<const study::Snapshot> snapshot = origin.view ? origin.view->snapshot : nullptr;
@@ -1192,7 +1194,7 @@ void App::openListRow(std::size_t row) {
             return;
         }
     }
-    if (keep) {
+    if (keep && !board_.variantGame()) {
         auto board = boardAt(board_.game, board_.chess960, 0);
         for (int ply = 0; ply <= static_cast<int>(board_.game.moves.size()); ++ply) {
             if (board.hash() == shown) {
@@ -1224,7 +1226,7 @@ bool App::saveBoardToDatabase() {
         }
         fillBoardEco();
         study::ImportedGame game;
-        if (!study::readImportedGame(gamePgn(board_.tree, board_.chess960), game)) return false;
+        if (!study::readImportedGame(gamePgn(board_.tree, board_.variant), game)) return false;
         const auto id = board_origin_->id;
         try {
             db->replace(id, std::move(game));
@@ -1357,6 +1359,7 @@ void App::drawGameList() {
         p.event.data(), p.side, p.year_from.data(), p.year_to.data(), p.eco_from.data(), p.eco_to.data(),
         p.elo_min.data(), static_cast<int>(p.result),
         narrowing + (p.damaged ? "|damaged" : "") + (db_show_deleted_ ? "|deleted" : "") +
+            (p.variant >= 0 ? "|variant" + std::to_string(p.variant) : "") +
             (db_only_ ? "|only" + std::to_string(db_only_->size()) : "") +
             fmt::format("|{}|{}|{}|{}|{}|{}{}", p.more.annotator.data(), p.more.round.data(), p.more.moves_min.data(),
                         p.more.moves_max.data(), p.more.elo_average.data(), p.more.upset, p.more.upset_gap.data()));
@@ -1458,9 +1461,9 @@ void App::drawGameList() {
     if (ui::iconButton("db_columns", ui::Icon::Layout, TR("Columns…"))) ImGui::OpenPopup("##db_columns_menu");
     if (ImGui::BeginPopup("##db_columns_menu")) {
         ImGui::TextDisabled("%s", TR("The columns of this database"));
-        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),        TR("Round"),        TR("Annotator"),
-                                               TR("Opening"),     TR("Time control"), TR("Notes"),
-                                               TR("Average Elo"), TR("Interest"),     TR("Striking")};
+        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),         TR("Round"),  TR("Annotator"),   TR("Opening"),
+                                               TR("Time control"), TR("Notes"),  TR("Average Elo"), TR("Interest"),
+                                               TR("Striking"),     TR("Variant")};
         for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c) {
             bool on = db_columns_on_ & (uint64_t{1} << c);
             if (ImGui::Checkbox(names[c], &on)) db_column_toggle_ = c;
@@ -1552,6 +1555,8 @@ void App::drawGameList() {
         // #170: the game's interest from its headers (sorted by it), its most striking sacrifice once searched.
         ImGui::TableSetupColumn(TR("Interest"), hidden, px(56), static_cast<ImGuiID>(study::SortBy::Interest));
         ImGui::TableSetupColumn(TR("Striking"), hidden | ImGuiTableColumnFlags_NoSort, px(90));
+        // #215: the game's rules, Lichess's variants by name (Chess960 too); empty for standard chess.
+        ImGui::TableSetupColumn(TR("Variant"), hidden | ImGuiTableColumnFlags_NoSort, px(116));
         ImGui::TableHeadersRow();
         // The Columns… menu's choices, applied here; what is shown, kept for it.
         if (db_column_toggle_ >= 0) {
@@ -1572,8 +1577,9 @@ void App::drawGameList() {
                 const bool on   = ImGui::TableGetColumnFlags(first_optional + c) & ImGuiTableColumnFlags_IsEnabled;
                 if (want != on) ImGui::TableSetColumnEnabled(first_optional + c, want);
             }
-            if (static_cast<int>(kept.widths.size()) == columns)
-                for (int c = 0; c < columns; ++c)
+            // Widths kept before the Variant column came (#215) are those of the columns before it.
+            if (static_cast<int>(kept.widths.size()) == columns || static_cast<int>(kept.widths.size()) + 1 == columns)
+                for (int c = 0; c < static_cast<int>(kept.widths.size()); ++c)
                     if (c != event_col && kept.widths[static_cast<std::size_t>(c)] >= px(20))
                         ImGui::TableSetColumnWidth(c, kept.widths[static_cast<std::size_t>(c)]);
         }
@@ -1821,6 +1827,15 @@ void App::drawGameList() {
                     if (const auto it = found.find(id); it != found.end())
                         ImGui::TextUnformatted(fmt::format("{} · {}", it->second.score, it->second.move).c_str());
                 }
+                if (ImGui::TableNextColumn()) {
+                    if (const auto v = study::gameVariant(row.flags); v != study::Variant::Standard) {
+                        ImGui::TextUnformatted(variantLabel(v).c_str());
+                        if (ImGui::IsItemHovered())
+                            ImGui::SetTooltip("%s", trf("Lichess: {}", std::string(study::variantName(v))).c_str());
+                    } else if (study::variantGame(row.flags)) {
+                        ImGui::TextDisabled("?");  // a variant of a later version's
+                    }
+                }
                 if (gone) ImGui::PopStyleColor();
             }
         }
@@ -1891,6 +1906,8 @@ void App::drawGameList() {
         if (row.date) add(study::dateText(row.date));
         add(row.result == '1' ? "1-0" : row.result == '0' ? "0-1" : row.result == '=' ? "½-½" : "*");
         if (row.eco) add(study::ecoText(row.eco));
+        if (study::lichessVariant(study::gameVariant(row.flags)))
+            add(variantLabel(study::gameVariant(row.flags)));  // its rules (#215)
         ImGui::TextDisabled("%s", where.c_str());
         // Its marks and its critical positions (#161).
         if (const auto marks = study::gameMarks(*snap, id)) {
@@ -1984,6 +2001,7 @@ study::Filter App::listFilter() const {
     if (const int elo = std::atoi(p.elo_min.data()); elo > 0) f.elo_min = static_cast<uint16_t>(std::min(elo, 4000));
     if (p.result) f.result = p.result;
     f.damaged = p.damaged;
+    if (p.variant >= 0 && p.variant < study::VARIANT_COUNT) f.variant = static_cast<study::Variant>(p.variant);  // #215
     // The headers beyond (#167): the annotator, the round, the length in moves, the average rating, an upset.
     const auto& o = p.more;
     f.annotator   = o.annotator.data();
@@ -2110,8 +2128,11 @@ void App::pollSearches(const std::shared_ptr<const study::Snapshot>& snapshot, c
     std::string position_of;
     if (db_search_.position || (db_search_open_ && search_tab_ == TabPosition)) {
         study::ScanBoard board;
-        const auto fen = db_search_.position_fen.empty() ? boardFen() : db_search_.position_fen;
-        if (board.setFen(fen, board_.chess960)) {
+        // Not a variant's position (#215): the searches are chess's.
+        const auto fen = !db_search_.position_fen.empty() ? db_search_.position_fen
+                         : board_.variantGame()           ? std::string()
+                                                          : boardFen();
+        if (!fen.empty() && board.setFen(fen, board_.chess960)) {
             const auto range = searchRange(false);
             position         = study::PositionQuery{board, range};
             position_of      = base + "|" + fen + fmt::format("|{}-{}{}", range.from, range.to, range.variations);
@@ -2443,6 +2464,22 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
             if (ImGui::RadioButton(results[i], result == i)) p.result = values[i];
         }
         drawHeadersMore(label_w);  // #167
+        // The games of one rules (#215): standard chess, Chess960 or one of Lichess's variants.
+        label(TR("Variant"));
+        {
+            const auto name = [](int v) {
+                return v < 0 ? std::string(TR("Any")) : variantLabel(static_cast<study::Variant>(v));
+            };
+            ImGui::SetNextItemWidth(px(180));
+            if (ImGui::BeginCombo("##db_variant", name(p.variant).c_str())) {
+                for (int v = -1; v < study::VARIANT_COUNT; ++v)
+                    if (ImGui::Selectable(name(v).c_str(), p.variant == v)) p.variant = v;
+                ImGui::EndCombo();
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", TR("The games of these rules only: standard chess, Chess960, or one of "
+                                           "Lichess's variants (its Variant tag)."));
+        }
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + label_w);
         ImGui::Checkbox(TR("Damaged games only"), &p.damaged);
         if (ImGui::IsItemHovered())
@@ -2457,6 +2494,12 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
         chess::Board kept;
         kept.set960(board_.chess960);
         const bool from_kept = !p.position_fen.empty() && kept.setFen(p.position_fen);
+        if (!from_kept && board_.variantGame()) {  // a variant's game on the Board (#215)
+            ImGui::PushTextWrapPos();
+            ImGui::TextDisabled("%s", variantOffText(board_.variant, VariantOff::Tree).c_str());
+            ImGui::PopTextWrapPos();
+            return;
+        }
         drawBoard(atlas_, from_kept ? kept : boardAt(board_.game, board_.chess960, board_.ply), size, decor);
         ImGui::SameLine(0, px(10));
         ImGui::BeginGroup();
@@ -2593,7 +2636,8 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
         if ((ImGui::Button(TR("Keep")) || enter) && keep_name_[0]) {
             auto fields = p;
             // A position kept is that of the board now, not the board's later.
-            if (fields.position && fields.position_fen.empty()) fields.position_fen = boardFen();
+            if (fields.position && fields.position_fen.empty() && !board_.variantGame())  // chess's (#215)
+                fields.position_fen = boardFen();
             kept_searches_.push_back({keep_name_.data(), fields});
             saveKeptSearches();
             keep_naming_ = false;

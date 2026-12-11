@@ -79,7 +79,11 @@ struct Candidate {
     char result    = '*';
     std::string_view round;
     std::string fen;
+    std::vector<uint8_t> own;  // a variant's game: its codes, read from its record (#215); `moves` holds them
 };
+
+// The rules a game's codes are of: two games of different rules are never the same game.
+constexpr uint16_t RULES = GAME_CHESS960 | GAME_VARIANT_MASK;
 
 bool isPrefix(std::span<const uint8_t> a, std::span<const uint8_t> b) {
     return a.size() <= b.size() && std::equal(a.begin(), a.end(), b.begin());
@@ -89,7 +93,7 @@ bool isPrefix(std::span<const uint8_t> a, std::span<const uint8_t> b) {
 void bucketGroups(const Snapshot& snap, std::vector<Candidate>& games, std::vector<DuplicateGroup>& out) {
     std::sort(games.begin(), games.end(), [](const Candidate& a, const Candidate& b) {
         if (a.fen != b.fen) return a.fen < b.fen;
-        if ((a.flags & GAME_CHESS960) != (b.flags & GAME_CHESS960)) return (a.flags & GAME_CHESS960) == 0;
+        if ((a.flags & RULES) != (b.flags & RULES)) return (a.flags & RULES) < (b.flags & RULES);
         const auto m = std::lexicographical_compare(a.moves.begin(), a.moves.end(), b.moves.begin(), b.moves.end());
         if (m) return true;
         if (std::lexicographical_compare(b.moves.begin(), b.moves.end(), a.moves.begin(), a.moves.end())) return false;
@@ -107,7 +111,7 @@ void bucketGroups(const Snapshot& snap, std::vector<Candidate>& games, std::vect
         // The games whose moves start with a's follow it: those it can be.
         for (std::size_t m = k + 1; m < games.size() && m <= k + 256; ++m) {
             const auto& b = games[m];
-            if (b.fen != a.fen || (b.flags & GAME_CHESS960) != (a.flags & GAME_CHESS960)) break;
+            if (b.fen != a.fen || (b.flags & RULES) != (a.flags & RULES)) break;
             if (!isPrefix(a.moves, b.moves)) break;
             if (a.plies == 0 && b.plies > 0) break;
             const bool same_moves = a.moves.size() == b.moves.size() && a.plies == b.plies;
@@ -227,6 +231,13 @@ Duplicates findDuplicates(const std::shared_ptr<const Snapshot>& snapshot, GameI
                 c.result           = numbers.result;
                 c.round            = snap.name(snap.rowIds(id).round);
                 if (c.flags & GAME_FEN) c.fen = snap.startFen(id);
+                if (variantGame(c.flags)) {  // its codes and its start in its record (#215)
+                    auto game = snap.game(id);
+                    c.own     = std::move(game.moves);
+                    c.moves   = c.own;
+                    c.plies   = game.plies;
+                    c.fen     = std::move(game.start_fen);
+                }
                 // A site that is the game's own address is kept with the other tags, not in the column.
                 if (snap.row(id).site.empty()) {
                     c.address = snap.tag(id, "Site");

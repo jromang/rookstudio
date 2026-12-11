@@ -262,7 +262,11 @@ void App::pollTheory() {
 }
 
 const TheoryAt& App::boardTheory() {
-    auto& b        = board_;
+    auto& b = board_;
+    if (b.variantGame()) {  // a variant's game (#215): the theory's notes are chess's
+        theory_here_ = TheoryHere{"variant", {}, {}};
+        return theory_here_.at;
+    }
     auto& t        = theory();
     const auto fen = boardFen();
     const auto of =

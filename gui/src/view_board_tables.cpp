@@ -41,6 +41,7 @@ constexpr std::size_t ASKED_SPOILERS = 8;
 }  // namespace
 
 bool App::boardTablesReach() const {
+    if (board_.variantGame()) return false;  // a variant's game (#215): the tables are chess's
     return tablesReach(boardAt(board_.game, board_.chess960, board_.ply), board_.chess960) == TablesReach::Yes;
 }
 

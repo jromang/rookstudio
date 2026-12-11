@@ -21,6 +21,7 @@
 #include "signature.hpp"
 #include "store_detail.hpp"
 #include "tree.hpp"
+#include "variant.hpp"
 
 namespace fcg::study {
 
@@ -47,11 +48,29 @@ bool recordSound(const Snapshot& snap, const Segment& segment, std::size_t i) {
         const auto game  = recordGame(snap, segment, i, true);  // throws on a damaged annex
         const auto flags = segment.value<uint16_t>(FLAGS, i);
         ScanBoard board;
-        const bool start = board.setFen(
-            game.start_fen.empty() ? std::string_view(chess::constants::STARTPOS) : std::string_view(game.start_fen),
-            game.chess960);
+        const bool variant = lichessVariant(game.variant);
+        const auto variant_start =
+            variant ? VariantBoard::fromFen(
+                          game.start_fen.empty() ? variantStartFen(game.variant) : std::string_view(game.start_fen),
+                          game.variant)
+                    : std::nullopt;
+        const bool start = variant ? variant_start.has_value()
+                                   : board.setFen(game.start_fen.empty() ? std::string_view(chess::constants::STARTPOS)
+                                                                         : std::string_view(game.start_fen),
+                                                  game.chess960);
         if (!start) {
             if (!(flags & GAME_DAMAGED) || game.plies != 0 || !game.moves.empty()) return false;
+        } else if (variant) {
+            // A variant's game (#215): two bytes a ply, each a legal move of its board, nothing after them; no
+            // signature.
+            if (game.moves.size() != uint64_t{game.plies} * 2) return false;
+            auto at = *variant_start;
+            for (uint32_t ply = 0; ply < game.plies; ++ply) {
+                const chess::Move move(static_cast<uint16_t>(game.moves[2 * ply] << 8 | game.moves[2 * ply + 1]));
+                if (!at.isLegal(move)) return false;
+                at.play(move);
+            }
+            if (const auto* stored = segment.signatureBytes(i); stored && (stored[21] & SIG_KNOWN)) return false;
         } else {
             SignatureMaker signature(board);
             Cursor cursor(game.moves, game.plies);

@@ -8,6 +8,7 @@
 #include <atomic>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -56,6 +57,8 @@ struct Filter {
     uint32_t plies_max   = 0;
     uint16_t elo_average = 0;
     uint16_t upset       = 0;
+    // The games of one rules (#215): standard chess, Chess960 or one of Lichess's variants; none for any.
+    std::optional<Variant> variant;
 
     [[nodiscard]] bool empty() const noexcept;
 };

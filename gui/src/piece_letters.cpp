@@ -79,6 +79,9 @@ const std::array<std::string_view, 5>& pieceLetters(i18n::Language language) {
 
 std::string sanIn(std::string_view san, i18n::Language language) {
     const auto& letters = pieceLetters(language);
+    // A pawn dropped (crazyhouse, #215): "P@d6" in English, "@d6" in the other letters, which have no pawn's.
+    if (san.size() > 1 && san[0] == 'P' && san[1] == '@' && letters != pieceLetters(i18n::Language::English))
+        san.remove_prefix(1);
     std::string out;
     out.reserve(san.size() + 2);
     for (std::size_t i = 0; i < san.size(); ++i) {
@@ -163,8 +166,9 @@ std::vector<TypedMove> typedMoves(const chess::Board& board, std::string_view ty
     return exact;
 }
 
-bool beginsMove(char32_t c, i18n::Language language) {
+bool beginsMove(char32_t c, i18n::Language language, bool drops) {
     if ((c >= 'a' && c <= 'h') || c == 'O' || c == '0') return true;
+    if (drops && (c == '@' || c == 'P')) return true;
     if (c < 0x80 && englishIndex(static_cast<char>(c)) >= 0) return true;
     const auto& letters = pieceLetters(language);
     return std::any_of(letters.begin(), letters.end(), [&](std::string_view l) { return firstCodePoint(l) == c; });

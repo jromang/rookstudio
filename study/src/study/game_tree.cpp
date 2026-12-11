@@ -10,12 +10,36 @@
 
 namespace fcg {
 
+bool chessStart(std::string_view fen) noexcept {
+    const auto board = fen.substr(0, fen.find(' '));
+    int ranks = 0, white_kings = 0, black_kings = 0;
+    for (const char c : board) {
+        if (c == '[' || c == ']' || c == '~') return false;
+        ranks += c == '/';
+        white_kings += c == 'K';
+        black_kings += c == 'k';
+    }
+    return ranks == 7 && white_kings == 1 && black_kings == 1;
+}
+
+namespace {
+
+// A move chess.hpp makes: not a variant's drop nor a pawn promoted to a king.
+bool chessMove(chess::Move move) noexcept { return !study::isDrop(move) && !study::isKingPromotion(move); }
+
+}  // namespace
+
 chess::Board boardAt(const ReplayGame& game, bool chess960, int ply) {
     chess::Board board;
     board.set960(chess960);
+    if (!game.start_fen.empty() && !chessStart(game.start_fen)) return board;  // a variant's (#215)
     board.setFen(game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen);
     const int n = std::clamp(ply, 0, static_cast<int>(game.moves.size()));
-    for (int i = 0; i < n; ++i) playMove(board, game.moves[static_cast<std::size_t>(i)].move);
+    for (int i = 0; i < n; ++i) {
+        const auto move = game.moves[static_cast<std::size_t>(i)].move;
+        if (!chessMove(move)) break;  // a variant's move (#215): the position before it
+        playMove(board, move);
+    }
     return board;
 }
 
@@ -24,7 +48,7 @@ bool isNullMove(chess::Move move) noexcept { return move == chess::Move::NULL_MO
 void playMove(chess::Board& board, chess::Move move) {
     if (isNullMove(move))
         board.makeNullMove();
-    else
+    else if (chessMove(move))  // a variant's drop or king promotion (#215) is no move of chess.hpp's: not made
         board.makeMove<true>(move);
 }
 

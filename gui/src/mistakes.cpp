@@ -669,7 +669,7 @@ MistakeScan scanMistakes(const std::vector<MistakeSource>& sources, const std::v
         for (const auto id : ids) {
             if (stopped()) break;
             const auto row = snapshot->row(id);
-            if (row.flags & study::GAME_CHESS960) continue;
+            if (row.flags & study::GAME_CHESS960 || study::variantGame(row.flags)) continue;  // chess's (#215)
             const auto side = userSide(row.white, row.black, names);
             if (!side) continue;
             const auto game = gameOf(*snapshot, id);

@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include <study/game_clean.hpp>
+#include <study/variant.hpp>
 
 #include "i18n.hpp"
 #include "pgn_store.hpp"
@@ -21,13 +22,17 @@ struct BoardText {
     Kind kind = Kind::Nothing;
     std::string fen;  // Position: the position, as the board writes it
     bool chess960 = false;
+    // A position that can only be a variant's (#215, variantOfFen()): crazyhouse's with its reserve, three-check's with
+    // its checks, read by its rules.
+    study::Variant variant = study::Variant::Standard;
     std::string pgn;    // Games: one or more games, as PGN (a bare list of moves made one)
     std::string error;  // Nothing: why
 };
 
 // A FEN (or the four fields of an EPD line), a PGN of one or more games, a list of moves in SAN with or without
-// numbers ("1. e4 e5 2. Nf3"), or in UCI ("e2e4 e7e5"), from the initial position.
-[[nodiscard]] BoardText readBoardText(std::string_view text);
+// numbers ("1. e4 e5 2. Nf3"), or in UCI ("e2e4 e7e5"), from the initial position. With `variants`, a FEN that can
+// only be a variant's (#215) is that variant's position.
+[[nodiscard]] BoardText readBoardText(std::string_view text, bool variants = false);
 
 // What is wrong with a position for a game to be played from it: a FEN the board cannot read, not one king of each
 // colour, a pawn on the first or last rank, the side not to move in check; empty when nothing is.
@@ -67,6 +72,9 @@ struct BoardText {
                                      int cut_plies = CUT_PLIES);
 // The same, `annotate` adding what it returns after each move of the game (its ply: the position after it).
 [[nodiscard]] std::string gamePgn(const GameTree& tree, bool chess960, const std::function<std::string(int)>& annotate);
+// A game of any rules (#215): Chess960's or a variant's Variant tag, its moves by its rules (study::PgnWriteOptions).
+[[nodiscard]] std::string gamePgn(const GameTree& tree, study::Variant variant,
+                                  const std::function<std::string(int)>& annotate = nullptr);
 // The variations of a PGN game whose main line is `main` (as readPgnGame() read it): those it can play, each from
 // the position it starts in. Comments, numbers, annotations and results are skipped.
 [[nodiscard]] std::vector<Variation> readVariations(const std::string& pgn, const ReplayGame& main, bool chess960);

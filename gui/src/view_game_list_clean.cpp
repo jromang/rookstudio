@@ -32,7 +32,7 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 // variations as cut after `plies` (#183).
 void countGame(const study::ImportedGame& g, CleanCount& c, int plies) {
     if (g.annotated && !g.text.empty()) {
-        const auto read = study::readPgnGame(study::importedPgn(g));
+        const auto read = study::readPgnGame(study::importedPgn(g), true);  // a variant's by its rules (#215)
         if (!read.tree) return;
         const auto one = cleanCount(*read.tree, CleanScope{-1, -1, plies});
         for (std::size_t p = 0; p < CLEAN_PARTS; ++p) c.of[p] += one.of[p];

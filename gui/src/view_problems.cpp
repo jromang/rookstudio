@@ -54,12 +54,14 @@ std::string problemTryText(const chess::Board& board, chess::Move move, const st
 }
 
 void App::openProblems() {
+    if (variantRefuses(VariantOff::Other)) return;  // a variant's game (#215)
     problem_open_ = true;
     fast_open_    = false;
     alike_open_   = false;
 }
 
 void App::solveProblem() {
+    if (variantRefuses(VariantOff::Other)) return;  // a variant's game (#215)
     const auto stip = study::parseStipulation(problem_text_);
     if (!stip) {
         boardToast(TR("A stipulation as #2, h#3 or s#4"));
@@ -88,6 +90,7 @@ void App::solveProblem() {
 }
 
 void App::writeProblem() {
+    if (variantRefuses(VariantOff::Other)) return;  // a variant's game (#215)
     if (!problem_done_ || !problem_done_->result.direct) return;
     auto& b          = board_;
     const auto& keys = problem_done_->result.direct->keys;

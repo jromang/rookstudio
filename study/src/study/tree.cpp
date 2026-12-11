@@ -411,6 +411,7 @@ class Builder {
             for (std::size_t id = from; id < to; ++id) {
                 if (snap_.deleted(id)) continue;  // left out of the tree
                 const auto m = snap_.gameMoves(id);
+                if (variantGame(m.flags)) continue;  // a variant's game: the tree is chess's (#215)
                 auto& g      = all[id];
                 g.codes      = m.codes.data();
                 g.id         = static_cast<uint32_t>(id);

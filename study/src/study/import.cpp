@@ -18,6 +18,7 @@
 #include "result_char.hpp"
 #include "scan_board.hpp"
 #include "sources.hpp"
+#include "variant.hpp"
 
 namespace fcg::study {
 
@@ -160,14 +161,75 @@ std::string keptText(std::string_view text) {
     return out;
 }
 
+// A variant's game (#215): its moves read by the variant's rules (variant.hpp), each kept as its chess::Move, two bytes
+// (the high one first); no signature, the searches being chess's. As readImportedGame() reads chess's otherwise.
+void readVariantMoves(PgnLexer& lex, PgnLexeme word, ImportedGame& out, std::string_view text) {
+    const auto start = VariantBoard::fromFen(
+        out.start_fen.empty() ? variantStartFen(out.variant) : std::string_view(out.start_fen), out.variant);
+    if (!start) {
+        out.damaged = true;
+        out.text    = keptText(text);
+        return;
+    }
+    auto board   = *start;
+    int depth    = 0;
+    bool stopped = false;
+    for (; word.kind != PgnToken::End && word.kind != PgnToken::Result && word.kind != PgnToken::Tag;
+         word = lex.next()) {
+        switch (word.kind) {
+            case PgnToken::San: {
+                if (depth > 0) {
+                    out.annotated = true;
+                    break;
+                }
+                if (stopped) break;
+                const auto move = parseVariantSan(board, word.text);
+                if (!move) {
+                    out.damaged = stopped = true;
+                    break;
+                }
+                if (!word.value.empty()) out.annotated = true;  // a glyph glued to the move
+                out.moves.push_back(static_cast<uint8_t>(move->move() >> 8));
+                out.moves.push_back(static_cast<uint8_t>(move->move() & 0xFF));
+                board.play(*move);
+                ++out.plies;
+                break;
+            }
+            case PgnToken::Comment:
+                if (depth > 0 || out.plies == 0 || stopped || readComment(word.text, out)) out.annotated = true;
+                break;
+            case PgnToken::Nag:
+            case PgnToken::VariationStart:
+                out.annotated = true;
+                if (word.kind == PgnToken::VariationStart) ++depth;
+                break;
+            case PgnToken::VariationEnd:
+                if (depth > 0) --depth;
+                break;
+            default:
+                break;
+        }
+    }
+    if (!out.clocks.empty()) out.clocks.resize(out.plies, -1);
+    if (!out.evals.empty()) out.evals.resize(out.plies, ImportedGame::NO_EVAL);
+    if (out.annotated || out.damaged) out.text = keptText(text);
+}
+
 }  // namespace
 
 Damage damageOf(const ImportedGame& game) {
     Damage damage;
-    ScanBoard board;
-    if (!board.setFen(
-            game.start_fen.empty() ? std::string_view(chess::constants::STARTPOS) : std::string_view(game.start_fen),
-            game.chess960)) {
+    // A variant's game (#215): its start position read by its rules; the moves of its text counted as chess's are.
+    if (lichessVariant(game.variant)) {
+        if (!VariantBoard::fromFen(
+                game.start_fen.empty() ? variantStartFen(game.variant) : std::string_view(game.start_fen),
+                game.variant)) {
+            damage.bad_start = true;
+            return damage;
+        }
+    } else if (ScanBoard board; !board.setFen(game.start_fen.empty() ? std::string_view(chess::constants::STARTPOS)
+                                                                     : std::string_view(game.start_fen),
+                                              game.chess960)) {
         damage.bad_start = true;
         return damage;
     }
@@ -215,12 +277,19 @@ bool readImportedGame(std::string_view text, ImportedGame& out) {
             std::string v = value;
             std::transform(v.begin(), v.end(), v.begin(),
                            [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-            if (v.find("960") != std::string::npos || v.find("fischer") != std::string::npos) out.chess960 = true;
+            if (v.find("960") != std::string::npos || v.find("fischer") != std::string::npos)
+                out.chess960 = true;
+            else if (const auto variant = variantOfTag(value); variant && lichessVariant(*variant))
+                out.variant = *variant;  // one of Lichess's (#215)
         }
         out.tags.emplace_back(std::string(word.text), std::move(value));
         word = lex.next();
     }
     if (out.tags.empty() && word.kind == PgnToken::End) return false;
+    if (lichessVariant(out.variant)) {
+        readVariantMoves(lex, word, out, text);
+        return true;
+    }
 
     ScanBoard board;
     if (!board.setFen(

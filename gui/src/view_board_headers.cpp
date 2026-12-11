@@ -52,8 +52,9 @@ bool validDate(std::string_view date) {
 std::optional<commentary::OpeningCode> App::boardOpening() const {
     const auto& main = board_.tree.main;
     auto pos         = commentary::Position::initial();
-    // From the usual start only: a FEN tag of it (some programs write one) counts as none.
-    if (board_.chess960) return std::nullopt;
+    // From the usual start only: a FEN tag of it (some programs write one) counts as none. Chess's openings: none
+    // for a variant's game (#215).
+    if (board_.chess960 || board_.variantGame()) return std::nullopt;
     if (!main.start_fen.empty()) {
         const auto start = commentary::Position::fromFen(main.start_fen);
         if (!start || start->fen() != pos.fen()) return std::nullopt;

@@ -326,6 +326,7 @@ Found mergeBoth(const GameTree& base, const std::vector<GameTree>& trees, std::v
 std::vector<App::GameRow> App::otherGameRows(bool chosen_one) {
     std::vector<GameRow> rows;
     for (const auto& r : recent_games_) {
+        if (!standardRules(r.variant)) continue;  // a variant's game is merged with none (#215)
         OtherGame g;
         g.title    = r.title;
         g.where    = r.where;
@@ -349,7 +350,9 @@ std::vector<App::GameRow> App::otherGameRows(bool chosen_one) {
             const auto snap = db->snapshot();
             const auto id   = db_chosen_.front();
             if (id >= snap->games()) break;
-            const auto read = study::readPgnGame(study::importedPgn(snap->game(id)));
+            const auto chosen_game = snap->game(id);
+            if (study::lichessVariant(chosen_game.variant)) break;  // a variant's game is merged with none (#215)
+            const auto read = study::readPgnGame(study::importedPgn(chosen_game));
             if (!read.tree) break;
             OtherGame g;
             g.title    = trf("{}, game {}", s.entries()[i].name, ui::exactCount(id + 1));
@@ -383,6 +386,7 @@ std::vector<App::GameRow> App::otherGameRows(bool chosen_one) {
 // --- Merge ---
 
 void App::openBoardMerge(std::vector<OtherGame> games, std::string said) {
+    if (variantRefuses(VariantOff::Other)) return;  // a variant's game (#215)
     // Fair play (R17): nothing of other games during a game of the user's in progress.
     if (gameLocked()) {
         boardToast(TR("Not during your game on Lichess: merging waits for its end"));
@@ -504,7 +508,9 @@ void App::drawBoardMerge() {
                     try {
                         for (const auto id : chosen) {
                             if (job.cancel) break;
-                            const auto read = study::readPgnGame(study::importedPgn(snapshot->game(id)));
+                            const auto stored = snapshot->game(id);
+                            if (study::lichessVariant(stored.variant)) continue;  // #215
+                            const auto read = study::readPgnGame(study::importedPgn(stored));
                             if (!read.tree) continue;
                             trees.push_back(*read.tree);
                             names.push_back(mergeName(read.tree->main, fmt::format(fmt::runtime(game_words), database,
@@ -677,7 +683,9 @@ void App::mergeChosenGames(std::size_t index, const std::vector<study::GameId>& 
     std::vector<OtherGame> games;
     if (ids.size() <= BIG_MERGE) {
         for (const auto id : ids) {
-            const auto read = study::readPgnGame(study::importedPgn(snap->game(id)));
+            const auto stored = snap->game(id);
+            if (study::lichessVariant(stored.variant)) continue;  // a variant's game is merged with none (#215)
+            const auto read = study::readPgnGame(study::importedPgn(stored));
             if (!read.tree) continue;
             OtherGame g;
             g.title    = trf("{}, game {}", entry.name, ui::exactCount(id + 1));
@@ -736,6 +744,7 @@ void App::openComparePick() {
 
 void App::openCompare(OtherGame other) {
     auto& b = board_;
+    if (variantRefuses(VariantOff::Other)) return;  // a variant's game (#215)
     if (gameLocked()) {
         boardToast(TR("Not during your game on Lichess: the comparison waits for its end"));
         return;
@@ -796,7 +805,9 @@ void App::compareChosenGame(std::size_t index, const std::vector<study::GameId>&
     const auto snap = db->snapshot();
     const auto id   = chosen.front();
     if (id >= snap->games()) return;
-    const auto read = study::readPgnGame(study::importedPgn(snap->game(id)));
+    const auto stored = snap->game(id);
+    if (study::lichessVariant(stored.variant)) return;  // a variant's game is compared with none (#215)
+    const auto read = study::readPgnGame(study::importedPgn(stored));
     if (!read.tree) return;
     const auto& entry = s.entries()[index];
     OtherGame g;
@@ -874,7 +885,7 @@ void App::compareSwap() {
     if (at) {
         restoreRecentGame(*at);
     } else {
-        openOnBoard(other.tree.main, 0, other.chess960, other.title, false);
+        openOnBoard(other.tree.main, 0, other.chess960, other.title, false, other.variant);
         b.tree        = other.tree;
         b.game        = lineOf(b.tree, -1);
         board_origin_ = other.origin;

@@ -50,6 +50,7 @@ void App::questionMenuItem(int ply) {
 }
 
 void App::openQuestionEditor(int ply) {
+    if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     auto& b = board_;
     if (!sheetBoard() || ply < 1 || ply > static_cast<int>(b.tree.main.moves.size())) {
         boardToast(TR("A question goes on a move of the game, not of a variation"));

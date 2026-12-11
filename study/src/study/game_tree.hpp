@@ -18,8 +18,13 @@
 namespace fcg {
 
 // The position after the first `ply` moves of `game` (its start position for 0). The moves were checked when the game
-// was read or played.
+// was read or played. A variant's game (#215) is no chess game: its positions are variantBoardAt()'s; given here by
+// mistake, its start is the standard one when chess.hpp cannot hold it, and the moves stop at a drop or a pawn
+// promoted to a king (chessStart()).
 [[nodiscard]] chess::Board boardAt(const ReplayGame& game, bool chess960, int ply);
+// Whether a start position can be chess.hpp's: not crazyhouse's reserve (its brackets, a promoted piece's '~', or a
+// ninth rank), not a side without its king or with two (horde's White).
+[[nodiscard]] bool chessStart(std::string_view fen) noexcept;
 
 // A null move (#183): the side to move passes, to show what the other threatens. Read from "--" or "Z0", written "--";
 // never played in check.

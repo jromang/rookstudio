@@ -82,6 +82,7 @@ AnalysisSettings App::withAllMoves(const std::string& engine, const AnalysisPosi
 }
 
 void App::keepEngine(std::size_t index) {
+    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     auto& b         = board_;
     const auto list = analysisEngines(b.settings);
     if (index >= list.size()) return;
@@ -157,6 +158,7 @@ void App::putBackMove(std::size_t index, const std::string& uci) {
 }
 
 void App::allMoves(std::size_t index) {
+    if (variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     auto& b         = board_;
     const auto list = analysisEngines(b.settings);
     if (index >= list.size()) return;

@@ -74,7 +74,7 @@ std::string lower(std::string text) {
 }  // namespace
 
 void App::openToRepertoire(std::optional<std::size_t> upto) {
-    if (!chessBoard()) return;
+    if (!chessBoard() || variantRefuses(VariantOff::Tree)) return;  // a repertoire is chess's (#215)
     const auto& b = board_;
     if (!boardPath() || b.game.moves.empty()) {
         boardToast(b.game.moves.empty() ? TR("No move to put into a repertoire yet")

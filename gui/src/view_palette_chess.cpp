@@ -51,8 +51,9 @@ void App::addEndgameCheckCommands(const PaletteAdd& add, const tour::TournamentS
 }
 
 void App::addAnalysisCommands(const PaletteAdd& add) {
-    // Several engines side by side in the study Board's analysis (#78): each gesture of its tab.
-    if (chessBoard()) {
+    // Several engines side by side in the study Board's analysis (#78): each gesture of its tab. None for a variant's
+    // game (#215), which no engine of chess's analyses.
+    if (chessBoard() && !board_.variantGame()) {
         loadBoardSettings();
         const auto list   = analysisEngines(board_.settings);
         const auto at_tab = [this] {
@@ -427,7 +428,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         catalogue_.focus_search = true;
     });
     addCatalogueCommands(add);
-    if (chessBoard() && !liveGameOn())
+    if (chessBoard() && !liveGameOn() && !board_.variantGame())
         if (const auto n = boardTheory().found.size(); n > 0)
             add(trn("What my studies say here · {} note", "What my studies say here · {} notes", n, n), "Alt+3",
                 [this] {
@@ -821,13 +822,14 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             continue;  // kept under that name: the kept search's entry
         add(trf("Pattern: {}", name), TR("Databases"), [this, i] { applyPatternPreset(i); });
     }
-    // From the Board page: the man under the mouse and its route in the game; the games at its pawn structure.
-    if (chessBoard() && !liveGameOn()) {
+    // From the Board page: the man under the mouse and its route in the game; the games at its pawn structure (chess's
+    // searches: not from a variant's game, #215).
+    if (chessBoard() && !liveGameOn() && !board_.variantGame()) {
         add(TR("This manoeuvre"), TR("Board"), [this] { searchThisManoeuvre(); });
         add(TR("Games at this structure"), TR("Board"), [this] { searchThisStructure(); });
     }
     // The opening report of the Board page's position (#91), in place of the page; locked during a live game (R17).
-    if (chessBoard() && !board_.chess960)
+    if (chessBoard() && !board_.chess960 && !board_.variantGame())
         add(TR("Opening report"), TR("Board"), [this] {
             toStudyBoard();
             openOpeningReport(Page::Board);

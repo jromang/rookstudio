@@ -124,9 +124,10 @@ bool App::eboardTakesMoves() const {
     // The moves of the board go into the game shown on the Board page, as the mouse's do: the study Board's game, a
     // game against an engine, a game on Lichess (M25, board 5). Not the training sessions, the guided visit, the
     // Lichess bot's games nor the games between engines, whose moves are not the user's.
+    // Nor a variant's game (#215): a board knows no drop, no reserve, no explosion.
     const auto& b = board_;
     return chessBoard() && page_ == Page::Board && !display_ && !b.editor && !boardSession() && !visit_ &&
-           !botShown() && (b.humanGame() || !(b.watching && b.match));
+           !botShown() && !b.variantGame() && (b.humanGame() || !(b.watching && b.match));
 }
 
 bool App::eboardInGame() const { return eboardTakesMoves() && (board_.humanGame() || onlineShown() || engine_game_); }
@@ -361,9 +362,10 @@ void App::pollEboard() {
         return;
     }
     e.editor_open = false;
-    // The game shown following the board: the positions before the one shown, made again when the game changes.
+    // The game shown following the board: the positions before the one shown, made again when the game changes. Not a
+    // variant's game (#215), whose positions are no chess::Board's.
     e.follower.setDelay(delayOf(set.delay_ms));
-    if (!snap.connected) return;
+    if (!snap.connected || b.variantGame()) return;
     const chess::Board shown = boardAt(b.game, b.chess960, b.ply);
     const std::uint64_t key  = shown.hash() ^ (std::uint64_t(b.ply) << 48) ^ std::uint64_t(b.game.moves.size());
     if (key != e.before_key) {

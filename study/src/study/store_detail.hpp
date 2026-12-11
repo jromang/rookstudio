@@ -120,8 +120,17 @@ inline std::string getText(const uint8_t*& p, const uint8_t* end) {
 inline uint64_t zigzag(int64_t v) { return (static_cast<uint64_t>(v) << 1) ^ static_cast<uint64_t>(v >> 63); }
 inline int64_t unzigzag(uint64_t v) { return static_cast<int64_t>(v >> 1) ^ -static_cast<int64_t>(v & 1); }
 
-// The annex: what the columns do not hold.
-enum AnnexPart : uint8_t { ANNEX_FEN = 1, ANNEX_TAGS = 2, ANNEX_TEXT = 4, ANNEX_CLOCKS = 8, ANNEX_EVALS = 16 };
+// The annex: what the columns do not hold. A variant's game (#215, GAME_VARIANT_MASK) has its start position (empty:
+// the variant's own), its text (empty: none) and its moves' codes in ANNEX_VARIANT, the last part, which a program that
+// knows no variant leaves unread.
+enum AnnexPart : uint8_t {
+    ANNEX_FEN     = 1,
+    ANNEX_TAGS    = 2,
+    ANNEX_TEXT    = 4,
+    ANNEX_CLOCKS  = 8,
+    ANNEX_EVALS   = 16,
+    ANNEX_VARIANT = 32,
+};
 
 // A game's signature as sig.bin keeps it: the ply each home pawn left at (16 bytes), the material at the end (a byte a
 // kind, White's count in its low four bits and Black's in its high four), then SIG_KNOWN, with SIG_PROMOTED when a

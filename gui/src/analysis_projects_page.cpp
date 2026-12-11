@@ -18,6 +18,7 @@
 #include <tour/files.hpp>
 #include <tour/pgn_book.hpp>
 
+#include "board_variant.hpp"
 #include "board_view.hpp"
 #include "databases.hpp"
 #include "focus_words.hpp"
@@ -405,6 +406,10 @@ void AnalysisProjectsPage::draw() {
                "everything they find."));
         if (ImGui::Button(TR("Analyse the Board's position"))) {
             const auto shown = app_.shownGame();
+            if (study::lichessVariant(shown.variant)) {  // a project is chess's (#215)
+                app_.toast(variantOffText(shown.variant, VariantOff::Analysis));
+                return;
+            }
             std::vector<chess::Move> moves;
             for (int i = 0; i < shown.ply && i < static_cast<int>(shown.game.moves.size()); ++i)
                 moves.push_back(shown.game.moves[static_cast<std::size_t>(i)].move);
@@ -1515,6 +1520,10 @@ void AnalysisProjectsPage::addCommands(const PaletteAdd& add, const std::string&
     });
     add(TR("Analyse this position in depth"), where, [this] {
         const auto shown = app_.shownGame();
+        if (study::lichessVariant(shown.variant)) {  // a project is chess's (#215)
+            app_.toast(variantOffText(shown.variant, VariantOff::Analysis));
+            return;
+        }
         std::vector<chess::Move> moves;
         for (int i = 0; i < shown.ply && i < static_cast<int>(shown.game.moves.size()); ++i)
             moves.push_back(shown.game.moves[static_cast<std::size_t>(i)].move);

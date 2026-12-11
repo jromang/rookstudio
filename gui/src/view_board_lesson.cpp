@@ -86,6 +86,7 @@ bool replaceWith(const fs::path& from, const fs::path& to) {
 // Recording
 
 void App::toggleLessonRecording() {
+    if (!lesson_rec_ && variantRefuses(VariantOff::Other)) return;  // a lesson of chess's boards (#215)
     if (lesson_rec_)
         stopLessonRecording();
     else

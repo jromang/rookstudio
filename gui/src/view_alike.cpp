@@ -25,6 +25,7 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 }  // namespace
 
 void App::openAlike(int kind) {
+    if (variantRefuses(VariantOff::Tree)) return;  // the databases' games are looked for as chess's (#215)
     auto& b     = board_;
     alike_open_ = true;
     alike_kind_ = kind;

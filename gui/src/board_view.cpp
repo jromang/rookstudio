@@ -320,7 +320,11 @@ void drawBoard(const PieceAtlas& atlas, const std::array<chess::Piece, 64>& piec
                 const ImVec2 c(p0.x + sq / 2, p0.y + sq / 2);
                 const float r     = sq * 0.44f;
                 const float thick = std::max(2.0f, sq * 0.06f);
-                if (!ring.dashed) {
+                if (ring.frame) {
+                    const float in = thick / 2;
+                    dl->AddRect(ImVec2(p0.x + in, p0.y + in), ImVec2(p1.x - in, p1.y - in), ring.colour, 0.0f, 0,
+                                thick);
+                } else if (!ring.dashed) {
                     dl->AddCircle(c, r, ring.colour, 40, thick);
                 } else {
                     constexpr int DASHES = 12;

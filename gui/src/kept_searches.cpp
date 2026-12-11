@@ -52,6 +52,7 @@ nlohmann::json keptSearchJson(const KeptSearch& k) {
             {"pattern", f.pattern},
             {"only_pawns", f.only_pawns},
             {"damaged", f.damaged},
+            {"variant", f.variant},  // #215
             // The advanced searches (#89): the pattern's text (its men included), the route, the structure.
             {"pattern_text",
              f.language.empty() && f.language.title.empty() ? std::string() : study::writePattern(fullPattern(f))},
@@ -139,6 +140,7 @@ KeptSearch keptSearchFrom(const nlohmann::json& j) {
     if (const auto o = j.find("only_pawns"); o != j.end() && o->is_array() && o->size() == 2)
         f.only_pawns = {(*o)[0].get<bool>(), (*o)[1].get<bool>()};
     f.damaged = j.value("damaged", false);
+    f.variant = std::clamp(j.value("variant", -1), -1, study::VARIANT_COUNT - 1);  // #215
     // A pattern in the language: its text holds the men too (a search kept by preview 1 has the men alone).
     if (const auto text = s("pattern_text"); !text.empty())
         if (const auto read = study::readPattern(text); read.pattern) setPattern(f, *read.pattern);

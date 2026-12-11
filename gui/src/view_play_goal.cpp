@@ -71,6 +71,7 @@ std::string gradeLabel(const GradedMove& g) {
 // The sheet
 
 void App::playBoardPosition() {
+    if (variantRefuses(VariantOff::Play)) return;  // part 3 of #215 plays a variant's position
     auto& s      = playSettings();
     s.from_board = true;
     s.handicap   = Handicap::None;

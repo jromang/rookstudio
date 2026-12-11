@@ -305,6 +305,7 @@ class App::ModulesContext final : public AppContext {
         b.line           = -1;
         b.ply            = INT32_MAX;
         b.chess960       = false;
+        b.variant        = study::Variant::Standard;
         b.title          = title;
         b.message.clear();
         if (app_.online_game_) app_.online_game_->shown = false;
@@ -318,6 +319,7 @@ class App::ModulesContext final : public AppContext {
         b.tree            = GameTree{b.game, {}};
         b.line            = -1;
         b.chess960        = chess960;
+        b.variant         = boardVariant(chess960, study::Variant::Standard);
         if (at_end) b.ply = static_cast<int>(b.game.moves.size());
         b.ply = std::clamp(b.ply, 0, static_cast<int>(b.game.moves.size()));
         if (!title.empty()) b.title = title;
@@ -385,6 +387,7 @@ class App::ModulesContext final : public AppContext {
         b.line     = -1;
         b.ply      = static_cast<int>(b.game.moves.size());
         b.chess960 = false;
+        b.variant  = study::Variant::Standard;
         b.selected.reset();
         b.promotion.reset();
         b.preview.reset();
@@ -411,6 +414,7 @@ class App::ModulesContext final : public AppContext {
         b.line     = -1;
         b.ply      = ply;
         b.chess960 = chess960;
+        b.variant  = boardVariant(chess960, study::Variant::Standard);
         b.selected.reset();
         b.move_typed.reset();
         b.new_game = true;
@@ -715,8 +719,8 @@ class App::ModulesContext final : public AppContext {
         // As the guessing's part always asked (#81): an endgame's or a vision exercise's game counts as the Board's.
         const bool session = app_.rep_training_->onBoard() || app_.puzzles_->onBoard() || app_.mistakes_->onBoard() ||
                              app_.guessing_->onBoard() || app_.courses_->onBoard() || app_.calculation_->onBoard();
-        return context::ShownGame{b.game, b.ply, b.chess960, b.title, std::move(origin), app_.page_ == Page::Board,
-                                  session};
+        return context::ShownGame{b.game,  b.ply,    b.chess960, b.title, std::move(origin), app_.page_ == Page::Board,
+                                  session, b.variant};
     }
     int treeDatabase() const override { return app_.tree_db_; }
 
@@ -910,7 +914,8 @@ void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Mov
     const chess::Board shown = boardAt(b.game, b.chess960, b.ply);
     const bool session       = rep_training_->onBoard() || puzzles_->onBoard() || mistakes_->onBoard() ||
                                guessing_->onBoard() || courses_->onBoard() || calculation_->onBoard();
-    const bool same = shown.getFen(false) == want.getFen(false) && !session;
+    // A variant's game (#215) takes no chess line: the line opens as a game of its own.
+    const bool same = shown.getFen(false) == want.getFen(false) && !session && !b.variantGame();
     if (same && page_ == Page::Board) {
         auto before = boardSnapshot();
         int at_line = b.line, at = b.ply;
@@ -1464,6 +1469,39 @@ bool App::applyChessFocusWord(const std::string& w) {
             setBoardAnalysis(true);
         }
         if (w.rfind("board-analysis-menu", 0) == 0) side_menu_open_ = true;
+    });
+    // A variant's game on the Board (#215): board-variant-drop=KIND, a piece of crazyhouse's reserve picked up (p, n,
+    // b, r or q), its squares shown; board-variant-type=TEXT, a move being typed ("C@d4", or "C_d4": a --shot's word
+    // holds no '@').
+    words.on({"board-variant-drop=*"}, [&] {
+        toStudyBoard();
+        board_side_tab_      = 0;
+        const auto kinds     = std::string_view("pnbrq");
+        const auto at        = w.size() > 19 ? kinds.find(static_cast<char>(std::tolower(w[19]))) : std::string::npos;
+        board_.selected_drop = at == std::string::npos ? std::nullopt : std::optional<int>(static_cast<int>(at));
+        board_.selected.reset();
+    });
+    words.on({"board-variant-type=*"}, [&] {
+        toStudyBoard();
+        auto text = w.substr(19);
+        std::replace(text.begin(), text.end(), '_', '@');
+        board_.move_typed.emplace();
+        std::snprintf(board_.move_typed->data(), board_.move_typed->size(), "%s", text.c_str());
+        board_.move_focus = true;
+    });
+    // The first database's list with its Variant column shown (#215); databases-variant=NAME: its filter on that
+    // variant (a Variant tag's name: crazyhouse, atomic…), the search panel open on it.
+    words.on({"databases-variant", "databases-variant=*"}, [&] {
+        page_        = Page::Databases;
+        db_selected_ = 0;
+        db_list_     = true;
+        if (!shelf().entries().empty())
+            listColumnsOf(shelf().entries().front().folder.string()).shown |= uint64_t{1} << 9;  // the Variant column
+        if (w.size() > 18)
+            if (const auto v = study::variantOfTag(w.substr(18))) {
+                db_search_.variant = static_cast<int>(*v);
+                openSearchOn(TabHeaders);
+            }
     });
     words.on({"board-question=*"}, [&] {  // the author's question's editor at the game's move PLY (#130)
         toStudyBoard();
@@ -2108,7 +2146,7 @@ void App::openAssistantModel() {
 std::string App::boardPgnFor(const std::filesystem::path& file) {
     auto tree = board_.tree;
     study::setMediaId(tree.main, carryBoardMedia(study::mediaRoot(file), false));
-    return gamePgn(tree, board_.chess960);
+    return gamePgn(tree, board_.variant);  // a variant's with its Variant tag (#215)
 }
 
 void App::saveBoardPgnAs(const std::string& path) {

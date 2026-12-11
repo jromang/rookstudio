@@ -45,6 +45,11 @@ std::optional<Figurine> figurineOf(const std::string& san) {
             return Figurine{chess::PieceType::BISHOP, san.substr(1)};
         case 'N':
             return Figurine{chess::PieceType::KNIGHT, san.substr(1)};
+        case 'P':  // a pawn dropped (crazyhouse, #215): "P@d6", or "@d6" as other programs write it
+            if (san.size() > 1 && san[1] == '@') return Figurine{chess::PieceType::PAWN, san.substr(1)};
+            return std::nullopt;
+        case '@':
+            return Figurine{chess::PieceType::PAWN, san};
         default:
             return std::nullopt;
     }

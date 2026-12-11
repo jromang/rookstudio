@@ -1,5 +1,7 @@
 #include "pgn_writer.hpp"
 
+#include "game_tree.hpp"
+
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
@@ -262,12 +264,15 @@ namespace {
 
 // The board a game's moves are written from: chess.hpp's for standard chess and Chess960, a variant's for the others
 // (variant.hpp).
+// A variant's drop or king promotion (#215) is no move of chess.hpp's: a variant's game written as chess's by mistake
+// writes "--" there, never a move chess.hpp's board cannot make.
+bool chessMove(chess::Move move) noexcept { return !isDrop(move) && !isKingPromotion(move); }
 std::string sanOn(const chess::Board& board, chess::Move move) {
-    return move == chess::Move::NULL_MOVE ? "--" : chess::uci::moveToSan(board, move);
+    return move == chess::Move::NULL_MOVE || !chessMove(move) ? "--" : chess::uci::moveToSan(board, move);
 }
 std::string sanOn(const VariantBoard& board, chess::Move move) { return variantSan(board, move); }
 void playOn(chess::Board& board, chess::Move move) {
-    if (move == chess::Move::NULL_MOVE)
+    if (move == chess::Move::NULL_MOVE || !chessMove(move))
         board.makeNullMove();
     else
         board.makeMove<true>(move);
@@ -422,7 +427,7 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
     } else {
         chess::Board board;
         board.set960(chess960);
-        board.setFen(start);
+        if (chessStart(start)) board.setFen(start);  // a variant's start written as chess's by mistake: not set (#215)
         writeMoves(tree, options, board, lines);
     }
     lines.put(result);

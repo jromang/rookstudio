@@ -104,7 +104,9 @@ void App::queueListGames() {
     std::vector<QueueGame> games;
     for (const auto id : ids) {
         std::string error;
-        const auto game = readPgnGame(study::importedPgn(db_view_->snapshot->game(id)), error);
+        const auto stored = db_view_->snapshot->game(id);
+        if (study::lichessVariant(stored.variant)) continue;  // the engines analyse chess's games (#215)
+        const auto game = readPgnGame(study::importedPgn(stored), error);
         if (!game || game->moves.empty()) continue;
         auto g   = queued(*game);
         g.folder = entry.folder.string();
@@ -117,7 +119,7 @@ void App::queueListGames() {
 
 void App::queueBoardGame() {
     const auto& main = board_.tree.main;
-    if (main.moves.empty()) return;
+    if (main.moves.empty() || variantRefuses(VariantOff::Analysis)) return;  // a variant's game (#215)
     auto g = queued(main);
     g.pgn  = gamePgn(board_.tree, board_.chess960);
     // The last queue that is not done takes it; else a new one.
@@ -291,6 +293,7 @@ void App::writeQueueGames(GameQueue& q) {
     startListEdit(
         *index, ids,
         [dir, options, oracle](study::GameId, study::ImportedGame& game) mutable {
+            if (study::lichessVariant(game.variant)) return false;  // never a variant's game, read as chess (#215)
             auto read = study::readPgnGame(study::importedPgn(game));
             if (!read.tree || read.tree->main.moves.empty()) return false;
             auto tree         = *read.tree;

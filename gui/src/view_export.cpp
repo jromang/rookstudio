@@ -343,6 +343,7 @@ bool App::mediaHasVideo(const fs::path& folder, const GameTree& tree) {
 }
 
 void App::openBoardExport(int format) {
+    if (variantRefuses(VariantOff::Other)) return;  // its diagrams have no reserve nor its rules yet (#215)
     auto& b = board_;
     ExportSheet s;
     s.subject          = ExportSheet::Subject::Board;
@@ -894,6 +895,7 @@ void App::exportPrint() {
 }
 
 void App::copyDiagram() {
+    if (page_ == Page::Board && variantRefuses(VariantOff::Other)) return;  // a variant's (#215)
     auto& st            = exportSettings();
     const auto spec     = exportDiagramSpec();
     const auto pieces   = exportPieces();

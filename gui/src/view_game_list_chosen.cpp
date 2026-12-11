@@ -591,7 +591,7 @@ void App::boardToScratch() {
     const auto db = s.open(index);
     if (!db) return;
     study::ImportedGame game;
-    if (!study::readImportedGame(gamePgn(board_.tree, board_.chess960), game)) return;
+    if (!study::readImportedGame(gamePgn(board_.tree, board_.variant), game)) return;
     try {
         const auto added = db->append({std::move(game)});
         boardToast(added.added > 0 ? trf("Put into “{}”, to be sorted later.", s.entries()[index].name)

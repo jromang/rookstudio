@@ -36,7 +36,8 @@ bool replay(std::span<const uint8_t> codes, uint32_t plies, uint32_t last, ScanB
 // An annotated game read again with its variations and comments; none for a game without text, or one that does not
 // read.
 std::optional<GameTree> annotatedTree(const Snapshot& snap, GameId id, uint16_t flags) {
-    if (!(flags & GAME_ANNOTATED)) return std::nullopt;
+    // A variant's game (#215): the searches are chess's, its text never read as chess.
+    if (!(flags & GAME_ANNOTATED) || variantGame(flags)) return std::nullopt;
     try {
         auto read = readPgnGame(importedPgn(snap.game(id)));
         return std::move(read.tree);
@@ -931,7 +932,8 @@ std::optional<uint32_t> findLike(const Snapshot& snap, GameId id, const LikeQuer
 }
 
 std::optional<uint32_t> findCurve(const Snapshot& snap, GameId id, const CurveQuery& q) {
-    if (!(snap.gameMoves(id).flags & GAME_EVALS)) return std::nullopt;
+    const auto flags = snap.gameMoves(id).flags;
+    if (!(flags & GAME_EVALS) || variantGame(flags)) return std::nullopt;  // a variant's evaluations (#215)
     const auto game = snap.game(id);
     std::vector<int> evals;
     for (const auto e : game.evals)

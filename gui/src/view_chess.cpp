@@ -81,7 +81,10 @@ void App::drawChessHome() {
         BoardDecor decor;
         decor.eval_white = -1.0f;
         decor.flipped    = b.flip;
-        drawBoard(atlas_, boardAt(b.game, b.chess960, b.ply), px(112), decor);
+        if (b.variantGame())  // its own board (#215)
+            drawBoard(atlas_, boardPieces(boardPosition(b.game, b.variant, b.ply)), px(112), decor);
+        else
+            drawBoard(atlas_, boardAt(b.game, b.chess960, b.ply), px(112), decor);
         ImGui::SameLine(0, px(16));
         ImGui::BeginGroup();
         ImGui::TextDisabled("%s", TR("Resume where you were"));

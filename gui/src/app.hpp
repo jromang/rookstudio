@@ -60,6 +60,7 @@
 #include "board_nav.hpp"
 #include "board_page.hpp"
 #include "board_symbols.hpp"
+#include "board_variant.hpp"
 #include "board_view.hpp"
 #include "book_jobs.hpp"
 #include "broadcaster.hpp"
@@ -810,7 +811,8 @@ class App {
         std::string where;  // its database, its file, or nothing
         GameTree tree;
         int line = -1, ply = 0;
-        bool chess960 = false;
+        bool chess960          = false;
+        study::Variant variant = study::Variant::Standard;  // its rules (#215), Chess960 with `chess960`
         GameChanges changes;  // since it was opened or saved
         std::optional<BoardOrigin> origin;
         std::optional<PgnSource> pgn;  // the file it was read from, its list of games
@@ -2455,7 +2457,30 @@ class App {
     // The Board page (view_board.cpp): a game or a position, and its analysis.
     void drawBoardPage();
     void drawBoardColumn(float size);  // the board, the buttons under it
+    void drawBoardBackButton();        // back to the page, the mosaic, the dossier... the game came from
     void drawPromotionPopup(const chess::Board& board);  // the piece a pawn becomes, once its move is chosen
+    // A game of one of Lichess's variants on the Board (#215, view_board_variant.cpp, mockup M28, board "Variants"):
+    // its board drawn from its own (crazyhouse's reserves above and below it, the king of the hill's centre ringed,
+    // racing kings' last rank), its moves made by a click, a drag or a drop, its rule and its end said under it; the
+    // move typed in its letters ("C@d4", "@d6"); the promotion's choice, antichess's king among it. What of chess's
+    // own is off for it, and why (board_variant.hpp).
+    void drawVariantBoardColumn(float size);
+    void variantBoardPointer(const study::VariantBoard& board, std::optional<chess::Square> press,
+                             std::optional<chess::Square> hover, bool right);
+    void variantBoardClick(const study::VariantBoard& board, chess::Square square);
+    // A side's reserve, a row as wide as the board: each piece with its count, a click picking one up (its side's, at
+    // its turn). Its height: none outside crazyhouse.
+    void drawVariantReserve(const study::VariantBoard& board, int side, float size);
+    [[nodiscard]] float variantReserveHeight() const;
+    // Under the board: the variant's rule, its Lichess name at the cursor, and the end with its reason; the checks
+    // given or the distances to the centre when the game has no players' names to show them beside.
+    void drawVariantLine(const study::VariantBoard& board, float size);
+    [[nodiscard]] float variantLineHeight() const;
+    void drawVariantPromotionPopup(const study::VariantBoard& board);
+    void drawVariantMoveField();
+    // Whether the Board's game is a variant's, and if so said (a toast) why `what` is not for it: the gates of the
+    // functions of chess's own.
+    [[nodiscard]] bool variantRefuses(VariantOff what);
     void drawBoardAnalysis();
     void drawBoardMoves(float height);
     void drawBoardTable();   // the Table tab: each move with its engine's score, depth and time
@@ -2481,7 +2506,9 @@ class App {
     void saveBoardSettings();
     // Opens `game` on the Board page after `ply` moves, the page and tab shown kept to go back to; `analyse` starts
     // the analysis. `title` says what the game is.
-    void openOnBoard(ReplayGame game, int ply, bool chess960, std::string title, bool analyse);
+    // A game of one of Lichess's variants (#215) with its `variant`, the Board replaying and editing it by its rules.
+    void openOnBoard(ReplayGame game, int ply, bool chess960, std::string title, bool analyse,
+                     study::Variant variant = study::Variant::Standard);
     // A line written on the Board (#200): a variation of its game when it shows the position after `moves` from
     // `start_fen`, else a game of its own opened there.
     void lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
@@ -2489,7 +2516,8 @@ class App {
     // The Analysis tab's line for the position shown when the analyses kept know it (#200): its best move, value,
     // depth and age, its line written as a variation on a click.
     void drawBoardKept();
-    void openPositionOnBoard(const std::string& fen, bool chess960, std::string title, bool analyse);
+    void openPositionOnBoard(const std::string& fen, bool chess960, std::string title, bool analyse,
+                             study::Variant variant = study::Variant::Standard);
     void setBoardAnalysis(bool on);
     void setBoardThreat(bool on);  // X: the opponent's best move were it to move again
     // Ends the analysis engines and the threat engine, the analysis and the threat off: stopped, an engine stays
@@ -3785,7 +3813,8 @@ class App {
     struct OtherGame {
         std::string title, where;
         GameTree tree;
-        bool chess960 = false;
+        bool chess960          = false;
+        study::Variant variant = study::Variant::Standard;  // its rules (#215): a variant's game is merged with none
         std::optional<BoardOrigin> origin;
         std::string database;        // its database's name, for a copy's annotator
         std::optional<uint32_t> id;  // its number there
@@ -4157,7 +4186,7 @@ class App {
     void keepQuestion(bool remove);
     // A variation's head in the notation: on a line of its own, its fold mark, and folded its first move and what it
     // hides ("18.Kg1? … (13 moves, 2 variations inside)"). True when it is folded: nothing more of it is shown.
-    bool variationHead(std::vector<NotationItem>& items, int variation, const chess::Board& at, int depth, float indent,
+    bool variationHead(std::vector<NotationItem>& items, int variation, const GamePosition& at, int depth, float indent,
                        bool letters);
     // The small diagram after a move (`after`, the position it leads to) when the appearance asks for one there:
     // marked $220, or a key moment of the review (`key`). True when one was added.

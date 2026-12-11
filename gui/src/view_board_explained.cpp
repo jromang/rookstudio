@@ -44,6 +44,7 @@ commentary::PieceLetters assistantLetters() {
 }  // namespace
 
 void App::explainEveryMove() {
+    if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;
@@ -67,6 +68,7 @@ void App::explainEveryMove() {
 }
 
 void App::startExplaining(bool rest) {
+    if (board_.variantGame()) return;  // #215
     auto& b           = board_;
     const auto review = boardCommentaryReview();
     if (!review || !review->report.complete || b.reviews.empty() || explain_job_) return;

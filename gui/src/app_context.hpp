@@ -43,6 +43,8 @@
 
 #include <chess.hpp>
 
+#include <study/variant.hpp>
+
 #include "board_session.hpp"
 #include "game_queue.hpp"
 #include "syzygy_download.hpp"
@@ -628,6 +630,7 @@ struct ShownGame {
     std::optional<std::pair<std::filesystem::path, uint64_t>> origin;
     bool page;
     bool session;
+    study::Variant variant = study::Variant::Standard;  // its rules (#215): a variant's game is no chess game to guess
 };
 
 // The Board's own game, and the database its Tree tab reads (-1: none chosen there), whose theory a game guessed passes

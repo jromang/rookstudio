@@ -184,7 +184,7 @@ void App::boardStartHere(int ply) {
     }
     auto before = boardSnapshot();
     MoveNotes marks;
-    if (!startGameAt(b.tree, b.chess960, ply, &marks)) return;
+    if (!startGameAt(b.tree, b.variant, ply, &marks)) return;
     b.start_notes.arrows  = std::move(marks.arrows);
     b.start_notes.squares = std::move(marks.squares);
     boardChanged(std::move(before));
@@ -240,7 +240,7 @@ void App::annotatorMenuItems(int line, int ply) {
                                                 "the game's start (SetUp and FEN tags) · Ctrl+Z undoes it"));
 }
 
-bool App::variationHead(std::vector<NotationItem>& items, int variation, const chess::Board& at, int depth,
+bool App::variationHead(std::vector<NotationItem>& items, int variation, const GamePosition& at, int depth,
                         float indent, bool letters) {
     const auto& var = board_.tree.variations[static_cast<std::size_t>(variation)];
     const ImU32 col = variationColour(depth);
@@ -269,7 +269,7 @@ bool App::variationHead(std::vector<NotationItem>& items, int variation, const c
     number.indent = indent;
     items.push_back(std::move(number));
     NotationItem first;
-    first.text = isNullMove(m.move) ? std::string("—") : m.san.empty() ? moveSan(at, m.move) : m.san;
+    first.text = isNullMove(m.move) ? std::string("—") : m.san.empty() ? at.san(m.move) : m.san;
     if (letters && !isNullMove(m.move)) first.text = localSan(first.text);
     first.id     = (variation + 1) * 100000 + var.from + 1;
     first.colour = col;

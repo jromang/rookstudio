@@ -154,6 +154,11 @@ std::string App::playLock() const {
 }
 
 std::string App::playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why) {
+    // A variant's position (#215): played on from the Board once the Play page has the variants (part 3).
+    if (s.from_board && board_.variantGame()) {
+        if (why) *why = variantOffText(board_.variant, VariantOff::Play);
+        return {};
+    }
     const bool chess960 = s.from_board && board_.chess960;
     std::string fen     = s.from_board ? boardFen() : std::string(chess::constants::STARTPOS);
     if (s.handicap != Handicap::None) {
@@ -374,6 +379,7 @@ void App::takeBoardFor(const BoardMatchSetup& setup, bool remember) {
     b.play_anyway   = false;
     b.flipped_game  = -1;
     b.chess960      = setup.chess960;
+    b.variant       = boardVariant(setup.chess960, study::Variant::Standard);
     b.title         = fmt::format("{} – {} · {}", setup.first, setup.second, clockText(setup.first_clock));
     b.message.clear();
 }
@@ -985,6 +991,7 @@ void App::backToEngineGame() {
     b.line     = -1;
     b.ply      = static_cast<int>(b.game.moves.size());
     b.chess960 = g.kept.chess960;
+    b.variant  = boardVariant(g.kept.chess960, study::Variant::Standard);
     b.flip     = !g.kept.white;
     b.title    = fmt::format("{} – {}", b.game.header("White"), b.game.header("Black"));
     b.selected.reset();
@@ -2535,11 +2542,21 @@ void App::drawPlayYou(PlaySettings& s, bool& changed) {
         changed      = true;
     }
     ImGui::SameLine(0, px(4));
+    // A variant's position on the Board (#215): greyed, and why; part 3 of #215 plays it.
+    const bool variant_board = board_.variantGame();
+    if (variant_board && s.from_board) {
+        s.from_board = false;
+        changed      = true;
+    }
+    ImGui::BeginDisabled(variant_board);
     if (chip(TR("the Board's position"), s.from_board, "play_board") && !s.from_board) {
         s.from_board = true;
         changed      = true;
     }
-    tip(boardFen());
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip(
+            "%s", variant_board ? variantOffText(board_.variant, VariantOff::Play).c_str() : boardFen().c_str());
     ui::endCard();
 }
 

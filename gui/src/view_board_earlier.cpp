@@ -197,6 +197,7 @@ App::EarlierSources App::earlierSources(const EarlierSettings& settings, bool wi
 }
 
 void App::openBoardEarlier() {
+    if (variantRefuses(VariantOff::Tree)) return;  // a variant's game (#215)
     // Fair play (R17): nothing about a game of the user's in progress.
     if (gameLocked()) {
         boardToast(TR("Not during your game on Lichess: the earlier games wait for its end"));

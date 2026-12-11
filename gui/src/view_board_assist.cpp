@@ -148,7 +148,7 @@ std::string App::boardTheoryKey() {
 
 std::shared_ptr<const CommentaryReview> App::boardCommentaryReview() {
     auto& b = board_;
-    if (b.reviews.empty() || b.chess960) return nullptr;
+    if (b.reviews.empty() || b.chess960 || b.variantGame()) return nullptr;  // chess's (#215)
     updateReviewTables();
     // The game's theory, looked for once per game and database; the review is made again when it comes.
     const auto theory_key = boardTheoryKey();
@@ -340,6 +340,7 @@ std::vector<std::string> App::commentBasis(bool from_review) {
 }
 
 void App::commentBoardMove() {
+    if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (aidsLocked()) {  // fair play (#48)
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;
@@ -421,6 +422,7 @@ void App::commentBoardMove() {
 }
 
 void App::commentKeyMoments() {
+    if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;
@@ -513,6 +515,7 @@ void App::pollBoardComments() {
 }
 
 void App::annotateBoardGame() {
+    if (variantRefuses(VariantOff::Questions)) return;  // a variant's game (#215)
     if (gameLocked()) {  // fair play (#48)
         boardToast(TR("Locked while one of your games is played on Lichess."));
         return;

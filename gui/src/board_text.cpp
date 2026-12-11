@@ -17,6 +17,7 @@
 #include <tour/pgn_file.hpp>
 
 #include "board_page.hpp"
+#include "board_variant.hpp"
 #include "i18n.hpp"
 
 namespace fcg {
@@ -158,7 +159,7 @@ bool gameIsChess960(const ReplayGame& game) {
     return variant.find("960") != std::string::npos || variant.find("fischer") != std::string::npos;
 }
 
-BoardText readBoardText(std::string_view text) {
+BoardText readBoardText(std::string_view text, bool variants) {
     BoardText out;
     text = trim(text);
     if (text.empty()) {
@@ -166,8 +167,20 @@ BoardText readBoardText(std::string_view text) {
         return out;
     }
 
+    // A FEN that can only be a variant's (#215): crazyhouse's reserve, three-check's checks.
+    const auto first = text.substr(0, text.find('\n'));
+    if (const auto variant = variants ? variantOfFen(trim(first)) : std::nullopt) {
+        const auto board = study::VariantBoard::fromFen(trim(first), *variant);
+        if (!board) {
+            out.error = trf("Not a position of {}.", variantLabel(*variant));
+            return out;
+        }
+        out.kind    = BoardText::Kind::Position;
+        out.variant = *variant;
+        out.fen     = board->fen();
+        return out;
+    }
     // A FEN, or an EPD line: its first four fields, then the move counters when it has them.
-    const auto first  = text.substr(0, text.find('\n'));
     const auto fields = words(first);
     if (!fields.empty() && looksLikePlacement(fields[0])) {
         std::string fen(fields[0]);
@@ -252,13 +265,15 @@ std::string gamePgn(const GameTree& tree, bool chess960) { return gamePgn(tree, 
 
 std::string cleanedPgn(const std::string& pgn, unsigned parts, bool chess960, bool* taken, int cut_plies) {
     if (taken) *taken = false;
-    auto read = study::readPgnGame(pgn);
+    // A variant's game (#215) read and written again by its rules: never cut at its first drop as chess's would be.
+    auto read = study::readPgnGame(pgn, true);
     if (!read.tree) return pgn;
     const auto went = cleanTree(*read.tree, parts, CleanScope{-1, -1, cut_plies});
     int any         = went.variation_moves + went.cut_moves;
     for (const int n : went.of) any += n;
     if (any == 0) return pgn;
     if (taken) *taken = true;
+    if (study::lichessVariant(read.variant)) return gamePgn(*read.tree, read.variant);
     return gamePgn(*read.tree, chess960);
 }
 
@@ -274,6 +289,12 @@ std::string frenchSan(std::string san) {
 
 std::string gamePgn(const GameTree& tree, bool chess960, const std::function<std::string(int)>& annotate) {
     return study::writePgnGame(tree, study::PgnWriteOptions{chess960, annotate});
+}
+
+std::string gamePgn(const GameTree& tree, study::Variant variant, const std::function<std::string(int)>& annotate) {
+    study::PgnWriteOptions options{variant == study::Variant::Chess960, annotate};
+    if (study::lichessVariant(variant)) options.variant = variant;
+    return study::writePgnGame(tree, options);
 }
 
 std::vector<Variation> readVariations(const std::string& pgn, const ReplayGame& /*main*/, bool /*chess960*/) {

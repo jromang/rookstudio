@@ -35,7 +35,7 @@ RepertoireShelf& App::repertoires() {
 std::optional<std::vector<chess::Move>> App::boardPath() const {
     const auto& b = board_;
     if (!b.game.start_fen.empty() && b.game.start_fen != chess::constants::STARTPOS) return std::nullopt;
-    if (b.chess960) return std::nullopt;
+    if (b.chess960 || b.variantGame()) return std::nullopt;  // a variant's game is no chess opening (#215)
     std::vector<chess::Move> path;
     for (int i = 0; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
         path.push_back(b.game.moves[static_cast<std::size_t>(i)].move);

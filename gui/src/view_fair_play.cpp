@@ -204,6 +204,7 @@ const lichess::PlayingGame* App::fairPlayLock(bool whole_game) const {
     if (const auto* live = liveGameOn()) return live;
     const auto& b                    = board_;
     const lichess::PlayingGame* game = nullptr;
+    if (b.variantGame()) return nullptr;  // a variant's game (#215) passes through no position of a game of chess
     if (!whole_game)
         if (const auto* g = startGameOn(lichess_playing_, boardAt(b.game, b.chess960, b.ply), false)) return g;
     // The line shown passes through a correspondence game's position: the whole of it, the moves that led there too
@@ -226,6 +227,8 @@ const lichess::PlayingGame* App::fairPlayLock(bool whole_game) const {
 const lichess::PlayingGame* App::toLichessLock(bool whole_game) const {
     const auto& b                    = board_;
     const lichess::PlayingGame* game = nullptr;
+    // A variant's game (#215) passes through no position of a game of chess; each way to Lichess refuses it itself.
+    if (b.variantGame()) return nullptr;
     if (!whole_game)
         if (const auto* g = startGameOn(lichess_playing_, boardAt(b.game, b.chess960, b.ply), true)) return g;
     if (playingPly(b.game, b.chess960, INT32_MAX, &game, true) >= 0) return game;

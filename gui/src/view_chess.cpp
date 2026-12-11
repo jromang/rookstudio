@@ -74,6 +74,8 @@ void App::drawChessHome() {
     // The arena or the Swiss the user is in from here, first (R3, #95).
     arenas_->drawHome();
 
+    // A tournament of the user's own waiting (#219): its line in "In progress" takes Enter.
+    const bool tour_waiting = board && tournamentsWaiting();
     // Where the user was (mockup M0): the Board page's game at its move, where it comes from, what it holds.
     const bool has_game = !b.game.moves.empty() || !b.tree.variations.empty() || !b.title.empty();
     if (has_game && board) {
@@ -120,10 +122,12 @@ void App::drawChessHome() {
         if (!sub.empty()) ImGui::TextDisabled("%s", sub.c_str());
         ImGui::Dummy(ImVec2(0, px(4)));
         if (ImGui::Button(TR("Resume")) ||
-            (ImGui::IsKeyPressed(ImGuiKey_Enter, false) && !ImGui::GetIO().WantTextInput))
+            (ImGui::IsKeyPressed(ImGuiKey_Enter, false) && !ImGui::GetIO().WantTextInput && !tour_waiting))
             page_ = Page::Board;
-        ImGui::SameLine(0, px(4));
-        ImGui::TextDisabled("%s", TR("Enter"));
+        if (!tour_waiting) {
+            ImGui::SameLine(0, px(4));
+            ImGui::TextDisabled("%s", TR("Enter"));
+        }
         ImGui::SameLine(0, px(14));
         ImGui::TextDisabled("%s", TR("or Ctrl+Tab: the recent games"));
         ImGui::EndGroup();
@@ -294,11 +298,14 @@ void App::drawChessHome() {
     const bool novelties = novelties_ && novelties_->anyRunning();  // a search of novelties running (#179)
     const bool hunt      = hunt_state_.has_value();                 // exercises drawn from a database (#212)
     if (b.reviewing() || b.analysing || importing || !assistant.empty() || training || online || bot ||
-        engine_offered || projects || queues || novelties || hunt) {
+        engine_offered || projects || queues || novelties || hunt || tour_waiting) {
         ImGui::Dummy(ImVec2(0, px(6)));
         ui::beginCard("chess_running");
         ImGui::TextUnformatted(TR("In progress"));
         if (online) drawOnlineHome();
+        // The tournaments of the user's own waiting (#219): Enter leads to the first.
+        if (tour_waiting)
+            drawTournamentsHome(ImGui::IsKeyPressed(ImGuiKey_Enter, false) && !ImGui::GetIO().WantTextInput);
         if (bot) bot_->drawRunning(true);
         if (engine_offered) drawLichessEngineRunning(true);
         if (training) training_->drawHome();

@@ -122,6 +122,7 @@
 #include "opening_suite.hpp"
 #include "pgn_store.hpp"
 #include "play_rating.hpp"
+#include "play_tournament.hpp"
 #include "portable.hpp"
 #include "practical.hpp"
 #include "profiles.hpp"
@@ -1958,8 +1959,19 @@ class App {
         std::optional<int> start_cp;
         std::string card;  // the card of the day's review it plays again
     };
-    // A rematch's colour, else the choice's; from `start` when given.
-    bool startEngineGame(std::optional<chess::Color> colour = std::nullopt, const PositionStart* start = nullptr);
+    // A game of a tournament of the user's own (#219): its settings (tourPlaySettings()), the user's colour, the
+    // tournament and the game.
+    struct TourStart {
+        std::string id, name;
+        std::size_t game = 0;
+        int round        = 0;
+        PlaySettings settings;
+        bool white = true;
+    };
+    // A rematch's colour, else the choice's; from `start` when given; a tournament's game (`tour`) with its own
+    // settings.
+    bool startEngineGame(std::optional<chess::Color> colour = std::nullopt, const PositionStart* start = nullptr,
+                         const TourStart* tour = nullptr);
     // A position played with a goal (#208): the Play page's sheet with the Board's position, the user the side to move,
     // the goal proposed once the analysis engine has evaluated it (Ctrl+K, the Training page's card); the starting
     // evaluation searched for the sheet (a second, one thread, while it shows), the side to move's point of view, none
@@ -1995,6 +2007,9 @@ class App {
     void pollEngineGame();
     void finishEngineGame();
     void saveEngineGame(const GameTree& tree);           // into "My games against engines"
+    // A game appended to "My games against engines" (made at the first): its index on the shelf and its number there;
+    // none, with why, when it cannot be written.
+    std::optional<std::pair<std::size_t, study::GameId>> appendPlayGame(const std::string& pgn, std::string& error);
     void endEngineGame(ReplayGame game, int takebacks);  // over: its tags, saved, recorded
     void stopKeptEngineGame();                           // a game kept, ended without a result
     void showEngineGameOnBoard();                        // the game ended, on the board again
@@ -2083,6 +2098,69 @@ class App {
     int play_history_days_ = 0;      // the chart's and the list's span: RATING_DAYS, or 0 for all
     int play_history_row_  = -1;     // the counted game chosen (by its index), -1 none
     std::string play_history_said_;  // why the game chosen could not be opened
+    // A tournament of the user's own among engines (#219, mockup M28, Tournament; play_tournament.hpp,
+    // view_play_tournament.cpp): the Play page's "A tournament" part, its new tournament's card (the field proposed
+    // around the user's rating, the form, the time control, the rules, the count) and the tournament shown (its next
+    // game, standings, crosstable, rounds, giving it up in place with its preview); the user's games started as the
+    // Play page's are (startEngineGame() with a TourStart), their end recorded and the next one offered; the engines'
+    // games among themselves in the background (TourEngines), saved as the user's are; Home's line, Ctrl+K.
+    struct TourDraft {
+        bool proposed = false;  // the field proposed once (again when the rules change, until edited by hand)
+        bool edited   = false;
+        std::string name;
+        TourForm form    = TourForm::RoundRobin;
+        int swiss_rounds = 5;
+        std::vector<TourPlayer> opponents;
+        GameClock clock{900, 10};
+        bool fixed_too       = false;
+        study::Variant rules = study::Variant::Standard;
+        int chess960_number  = -1;
+        bool count           = true;
+    };
+    TourDraft tour_draft_;
+    std::optional<std::vector<PlayTournament>> play_tournaments_;
+    std::vector<std::filesystem::path> tour_set_aside_;  // the files that could not be read, said on the part
+    std::string tour_shown_;                             // the tournament shown, by its id
+    bool tour_new_       = false;                        // its new tournament's card shown instead
+    bool tour_giving_up_ = false;                        // the preview of giving it up, in place
+    std::string tour_error_;                             // why the last gesture could not be done
+    std::string tour_play_next_;  // the next game asked from the end of the last one: started at the next frame
+    std::unique_ptr<TourEngines> tour_engines_;
+    std::mt19937 tour_rng_{std::random_device{}()};
+    std::vector<PlayTournament>& playTournaments();
+    PlayTournament* playTournament(const std::string& id);
+    void savePlayTournament(const PlayTournament& t);
+    // The tournament the part shows: the one chosen, else the last one not over, else the last one; none without any.
+    PlayTournament* shownTournament();
+    // The user's rating the field is proposed around (levelRating()).
+    void proposeTournament();
+    void drawPlayTournament();
+    void drawTournamentNew(bool enter);
+    void drawTournamentPlayers(bool& changed);
+    void drawTournamentShown(PlayTournament& t, bool enter);
+    void drawTournamentNext(PlayTournament& t, bool enter);
+    void drawTournamentStandings(const PlayTournament& t, const tour::Table& table);
+    void drawTournamentCrosstable(const PlayTournament& t, const tour::Table& table);
+    void drawTournamentRounds(const PlayTournament& t);
+    void drawTournamentGiveUp(PlayTournament& t, bool enter);
+    // Why the draft cannot start, said plainly; empty when it can.
+    [[nodiscard]] std::string tournamentDraftProblem();
+    bool startTournament();
+    // The user's next game of tournament `id` started on the Board; false, with why in tour_error_, when it cannot be.
+    bool playTournamentGame(const std::string& id);
+    void pollPlayTournaments();
+    // The user's game of a tournament ended (endEngineGame()): its tags, then its result recorded.
+    void tagTournamentGame(ReplayGame& game, std::optional<int> you_rating);
+    void recordTournamentGame(const ReplayGame& game);
+    // A game of the crosstable or of the rounds opened on the Board (from its database), the user's going on brought
+    // back.
+    void openTournamentGame(const PlayTournament& t, std::size_t game);
+    // The tournament's line on the game's end, and on Home's "In progress" (`home`: Enter leads there).
+    void drawTournamentEndLine();
+    [[nodiscard]] bool tournamentsWaiting();
+    void drawTournamentsHome(bool enter);
+    [[nodiscard]] std::string tournamentLine(const PlayTournament& t);
+    void showPlayTournament(const std::string& id);
     [[nodiscard]] bool playOffered() const;
     void answerPlayOffer(bool add);
     void drawPlayOffer();

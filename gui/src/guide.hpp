@@ -193,6 +193,11 @@ inline constexpr const char* EngineRemarks      = "engine-remarks";
 // it, the Variant column and filter, what an older RookStudio shows of such a database). Added to allTopics() by the
 // guide's commit of batch 9.
 inline constexpr const char* Variants           = "variants";
+// A tournament of the user's own among engines (#219): the Play page's "A tournament" part (the field proposed, the
+// forms, the time control, the rules, the count), the tournament in progress (its next game, what a round waits for,
+// the standings and their tie-breaks, the crosstable, the rounds), the engines' games in the background, at your pace,
+// giving it up, what is kept. Added to allTopics() by the guide's commit of batch 9.
+inline constexpr const char* TournamentOfYourOwn = "tournament-of-your-own";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

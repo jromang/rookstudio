@@ -151,6 +151,8 @@ struct BoardMatchSetup {
     // - the game's Event, and tags after the usual ones;
     std::string event;
     std::vector<std::pair<std::string, std::string>> tags;
+    // - its Round (#219, a tournament's game): its round's number; empty, the game's number in the pair (1 or 2).
+    std::string round;
     // - a game resumed (one game): its moves so far from `fen`, White's and Black's clocks before each and now, the
     //   moves taken back, where its openings ended.
     std::optional<ReplayGame> resume;
@@ -175,6 +177,12 @@ struct BoardMatchSetup {
     };
     std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>
         in_process;
+    // A game between two players without the user (a tournament of the user's own, #219): the first's and the second's
+    // player computed in the program as `in_process` is (a Maia network), null for an engine. Its move without the
+    // pause, no one waiting for it; chess only, as `in_process`.
+    std::array<
+        std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>, 2>
+        computed;
     // - the engine playing for practical chances (#129, point 5; practical_chances.hpp), the user's opponent: at full
     //   strength, its move chosen among those that keep its evaluation, within the time it would take anyway
     //   (clockMoveMs()); no pondering. Its lines from a share of that time (MultiPV), the user's replies to each
@@ -365,6 +373,9 @@ class BoardMatch {
         std::vector<ReplayGame> finished;
         bool running = false;
         std::string error;  // why it could not start or go on
+        // The player at fault (#219): 0 the first, 1 the second, the one that could not start, did not answer isready,
+        // does not play the variant, crashed or played an illegal move; -1 none. A tournament's game counts it lost.
+        int failed = -1;
         std::filesystem::path pgn;
         // A game against an engine of the Play page (#83): White's and Black's clocks before each move of `current`
         // (what a move taken back gives back), the moves taken back, the ply of the engine's last move from its

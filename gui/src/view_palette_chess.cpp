@@ -452,6 +452,22 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             keys::name("guess_next"), [this] { toggleLiveGuess(); });
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
+    // A tournament of the user's own (#219): its new card on the Play page; the user's next game of each one waiting;
+    // the tournament shown given up, its preview in place.
+    add(TR("Start a tournament of your own"), where(Page::Play), [this] {
+        tour_new_ = true;
+        showPlayTournament({});
+    });
+    for (const auto& t : playTournaments()) {
+        if (tourOver(t)) continue;
+        if (const auto next = nextUserGame(t); next && playLock().empty())
+            add(trf("Play your game of “{}”: round {}", t.name, t.games[*next].round), TR("Play"),
+                [this, id = t.id] { (void)playTournamentGame(id); });
+        add(trf("Give up “{}”…", t.name), TR("Play"), [this, id = t.id] {
+            showPlayTournament(id);
+            tour_giving_up_ = true;
+        });
+    }
     // The rules (#215): the Play page with Chess960 or one of Lichess's variants chosen.
     for (const auto rules : playRules()) {
         if (rules == study::Variant::Standard) continue;
@@ -552,7 +568,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             [this] { resumeEngineGame(); });
     if (engine_game_ && engine_game_->over && engine_game_->kept.goal.on())
         add(TR("Play the position again"), TR("Enter"), [this] { playPositionAgain(); });
-    if (engine_game_ && engine_game_->over)
+    if (engine_game_ && engine_game_->over && engine_game_->kept.tournament.empty())  // a tournament's: its next (#219)
         add(TR("Rematch, colours reversed"), TR("Play"), [this] {
             const bool white = engine_game_->kept.white;
             closeEngineGame();

@@ -1102,6 +1102,7 @@ void App::pollChess() {
     endgames_->poll();         // the endgames: the tables' answers and moves (#82)
     pollEndgameCheck();        // a finished tournament's endgames against the tables (#94)
     pollEngineGame();          // a game against an engine: kept at each move, its end, a hint (#83)
+    pollPlayTournaments();     // a tournament of the user's own: the engines' games in the background (#219)
     pollOnlinePlay();          // playing on Lichess: a seek, the challenges, the game on the Board (#84)
     bot_->poll();              // a Lichess bot for an engine: its account, its challenges, its game (#85)
     pollLichessEngines();      // the engines offered to lichess.org: their registrations, guards, requests (#96)
@@ -1125,7 +1126,8 @@ void App::pollAwake() {
                     (engine_game_ && !engine_game_->over && !engine_game_->waiting) || eboardInGame();
     // The engines working through the night.
     wants.machine = analysis_projects_->projects().anyRunning() || !queue_runs_.empty() ||
-                    (novelties_ && novelties_->anyRunning()) || (hunt_ && hunt_state_ && !hunt_state_->paused);
+                    (novelties_ && novelties_->anyRunning()) || (hunt_ && hunt_state_ && !hunt_state_->paused) ||
+                    (tour_engines_ && tour_engines_->playingCount() > 0);  // a tournament's engines' games (#219)
     awake_.follow(wants);
 }
 
@@ -2081,6 +2083,41 @@ bool App::applyChessFocusWord(const std::string& w) {
         b.line        = -1;
         if (last) b.ply = static_cast<int>(b.game.moves.size());
         board_broadcast_->version += 1;
+    });
+    // A tournament of the user's own (#219): the Play page's "A tournament" part (play-tournament: the one shown, else
+    // the new tournament's card), its new tournament's card with the field proposed (play-tournament-new), the user's
+    // next game of the tournament shown started on the Board (play-tournament-play), the preview of giving it up
+    // (play-tournament-give-up), a game of its crosstable opened by its index (play-tournament-game=N), a tournament's
+    // file copied into the profile and shown (play-tournament-file=FILE: a state written by a test helper, never played
+    // during a capture).
+    words.on({"play-tournament", "play-tournament-new"}, [&] {
+        if (w == "play-tournament-new") {
+            tour_new_   = true;
+            tour_draft_ = {};
+        }
+        showPlayTournament({});
+    });
+    words.on({"play-tournament-file=*"}, [&] {
+        const std::filesystem::path file = w.substr(21);
+        std::error_code ec;
+        std::filesystem::create_directories(tournamentsFolder(playFolder()), ec);
+        std::filesystem::copy_file(file, tournamentsFolder(playFolder()) / file.filename(),
+                                   std::filesystem::copy_options::overwrite_existing, ec);
+        play_tournaments_.reset();
+        showPlayTournament(file.stem().string());
+    });
+    words.on({"play-tournament-play"}, [&] {
+        if (const auto* t = shownTournament()) (void)playTournamentGame(t->id);
+    });
+    words.on({"play-tournament-give-up"}, [&] {
+        if (const auto* t = shownTournament()) {
+            showPlayTournament(t->id);
+            tour_giving_up_ = true;
+        }
+    });
+    words.on({"play-tournament-game=*"}, [&] {
+        if (const auto* t = shownTournament())
+            openTournamentGame(*t, static_cast<std::size_t>(std::atoi(w.c_str() + 21)));
     });
     words.on({"play-lichess"}, [&] {  // the Play page's "On Lichess" part (#84)
         page_      = Page::Play;

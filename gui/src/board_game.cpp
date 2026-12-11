@@ -922,6 +922,7 @@ bool BoardMatch::start(const EngineEntry& first, const EngineEntry& second, cons
     stop();
     for (int i = 0; i < 2; ++i) {
         if (setup.human == i || (setup.human >= 0 && setup.in_process)) continue;  // the user, or computed here (#129)
+        if (setup.human < 0 && setup.computed[static_cast<std::size_t>(i)]) continue;  // computed here (#219)
         const auto* e = i == 0 ? &first : &second;
         std::error_code ec;
         if (e->machine.empty() && !std::filesystem::is_regular_file(e->cmd, ec)) {
@@ -1078,8 +1079,15 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     // A computed player knows chess only (#215): never in a variant's game.
     const bool in_process =
         setup.human >= 0 && static_cast<bool>(setup.in_process) && !study::lichessVariant(setup.variant);
-    Player one(first, stop_, resign_, takeback_, pause_, move_now_, setup.human == 0 ? &seat_ : nullptr, in_process);
-    Player two(second, stop_, resign_, takeback_, pause_, move_now_, setup.human == 1 ? &seat_ : nullptr, in_process);
+    // Without the user (#219): either player computed here, each its own.
+    const auto computedOf = [&](int who) {
+        return setup.human < 0 && static_cast<bool>(setup.computed[static_cast<std::size_t>(who)]) &&
+               !study::lichessVariant(setup.variant);
+    };
+    Player one(first, stop_, resign_, takeback_, pause_, move_now_, setup.human == 0 ? &seat_ : nullptr,
+               in_process || computedOf(0));
+    Player two(second, stop_, resign_, takeback_, pause_, move_now_, setup.human == 1 ? &seat_ : nullptr,
+               in_process || computedOf(1));
     // A variant's game (#215): its positions on a VariantBoard, never on chess.hpp's board; no computed player, no
     // practical chances, no tactics left (chess's).
     const bool variant = study::lichessVariant(setup.variant);
@@ -1119,10 +1127,17 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     std::string error;
     if (variant && !vstart)
         error = trf("The game's start is no position of {}: {}", variantInSentence(setup.variant), setup.fen);
-    if (!error.empty() || !one.start(setup.chess960 && !variant, error, more) ||
-        !two.start(setup.chess960 && !variant, error, more)) {
+    int failed = -1;  // the player that could not start (#219)
+    if (error.empty()) {
+        if (!one.start(setup.chess960 && !variant, error, more))
+            failed = 0;
+        else if (!two.start(setup.chess960 && !variant, error, more))
+            failed = 1;
+    }
+    if (!error.empty() || failed >= 0) {
         update([&](State& s) {
             s.error   = stop_ ? std::string() : error;
+            s.failed  = stop_ ? -1 : failed;
             s.running = false;
         });
         one.quit();
@@ -1139,6 +1154,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     trf("{} does not play {}: its UCI_Variant setting does not offer it. Fairy-Stockfish does, "
                         "from the engine picker.",
                         p->engine().entry().name, variantInSentence(setup.variant));
+                s.failed  = p == &one ? 0 : 1;
                 s.running = false;
             });
             one.quit();
@@ -1171,7 +1187,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         game.headers   = {{"Event", setup.event.empty() ? std::string("RookStudio board game") : setup.event},
                           {"Site", "?"},
                           {"Date", today()},
-                          {"Round", std::to_string(g + 1)},
+                          {"Round", setup.round.empty() ? std::to_string(g + 1) : setup.round},
                           {"White", white_name},
                           {"Black", black_name}};
         if (pgnTimeControl(controls[0]) == pgnTimeControl(controls[1])) {
@@ -1288,7 +1304,13 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         });
 
         std::string result = "*", reason;
-        if (!white.newGame() || !black.newGame()) {
+        int at_fault       = -1;  // the player at fault (#219): 0 the first, 1 the second
+        if (!white.newGame()) {
+            at_fault = g == 0 ? 0 : 1;
+        } else if (!black.newGame()) {
+            at_fault = g == 0 ? 1 : 0;
+        }
+        if (at_fault >= 0) {
             reason = TR("an engine does not answer isready");
             stop_  = true;
         }
@@ -1419,9 +1441,15 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     std::vector<chess::Move> line;
                     line.reserve(game.moves.size());
                     for (const auto& m : game.moves) line.push_back(m.move);
-                    computed = setup.in_process(in_process_start, line);
+                    // Without the user (#219): the player's own, at once, no one waiting for it.
+                    const bool alone = setup.human < 0;
+                    computed = alone ? setup.computed[static_cast<std::size_t>((side == 0) == (g == 0) ? 0 : 1)](
+                                           in_process_start, line)
+                                     : setup.in_process(in_process_start, line);
                     const auto until =
-                        start + inProcessPause(allowance ? std::optional<int64_t>(*allowance - used) : std::nullopt);
+                        alone ? start
+                              : start + inProcessPause(allowance ? std::optional<int64_t>(*allowance - used)
+                                                                 : std::nullopt);
                     const auto stopped = [&] { return stop_ || resign_ || takeback_ || pause_; };
                     {
                         std::unique_lock lock(seat_.mutex);
@@ -1586,8 +1614,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 if (player.alive()) {
                     onTime();
                 } else {
-                    result = winner;
-                    reason = trf("{}'s engine stopped", name);
+                    result   = winner;
+                    reason   = trf("{}'s engine stopped", name);
+                    at_fault = (side == 0) == (g == 0) ? 0 : 1;
                 }
                 break;
             }
@@ -1606,8 +1635,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 if (std::find(legal.begin(), legal.end(), parsed) == legal.end()) parsed = chess::Move::NO_MOVE;
             }
             if (parsed == chess::Move::NO_MOVE) {
-                result = winner;
-                reason = trf("illegal move {} by {}", *move, name);
+                result   = winner;
+                reason   = trf("illegal move {} by {}", *move, name);
+                at_fault = (side == 0) == (g == 0) ? 0 : 1;
                 break;
             }
             std::optional<fastchess::Score> score;
@@ -1758,6 +1788,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.pondering     = false;
             s.tactics       = tactics_left;
             s.engine_cp     = engine_cp;
+            if (at_fault >= 0) s.failed = at_fault;  // (#219)
             if (!written.empty()) s.error = written;
         });
     }

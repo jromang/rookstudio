@@ -109,7 +109,7 @@ struct PlaySettings {
     // 2 pawns or more, or the expected result, held before the engine sees it. Never on Lichess (fair play).
     bool warn = false;
     std::string games_folder;  // the database the games go into ("My games against engines"), made at the first
-    int part = 0;              // the page's part shown last: 0 against an engine, 1 on Lichess (#84)
+    int part = 0;  // the page's part shown last: 0 against an engine, 1 on Lichess (#84), 2 a tournament (#219)
     // A position played out with a goal (#208): none for a game as before; with one, each of the user's moves graded
     // against the engine's best, the goal followed over `goal_moves` of them (0: to the end; Win always to the end).
     PlayGoal goal  = PlayGoal::None;
@@ -380,6 +380,13 @@ struct KeptGame {
     // The opponent's remarks (#220): those said so far, its mood, its sentences' seed (`settings.remarks` says whether
     // it makes them; turned on or off during the game, from the next move).
     RemarkState remarks;
+    // A game of a tournament of the user's own (#219, play_tournament.hpp): the tournament's id and name (the game's
+    // Event), the game's index among its games and its round; empty for a game of the Play page. Written only for such
+    // a game: a program before it resumes the game as a game of the Play page.
+    std::string tournament;
+    std::string tournament_name;
+    int tournament_game  = -1;
+    int tournament_round = 0;
 };
 // Whether the board is hidden: a counted game paused, as a game adjourned under seal (#218, point 21).
 [[nodiscard]] bool pauseHidesBoard(const KeptGame& game, bool paused);

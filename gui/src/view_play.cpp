@@ -357,7 +357,9 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
     setup.human        = white ? 0 : 1;
     setup.nodes =
         white ? std::array<uint64_t, 2>{0, kept.strength.nodes} : std::array<uint64_t, 2>{kept.strength.nodes, 0};
-    setup.event  = "RookStudio game against an engine";
+    // A tournament's game (#219): its name.
+    setup.event = kept.tournament.empty() ? std::string("RookStudio game against an engine") : kept.tournament_name;
+    if (!kept.tournament.empty()) setup.round = std::to_string(kept.tournament_round);
     setup.ponder = kept.settings.ponder;  // thinking on the user's time (#218)
     // The human-like opponent (#129): its network's move, computed here, no engine started; it does not ponder.
     if (kept.strength.maia > 0) {
@@ -424,17 +426,17 @@ void App::takeBoardFor(const BoardMatchSetup& setup, bool remember) {
     b.message.clear();
 }
 
-bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStart* start) {
+bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStart* start, const TourStart* tour) {
     play_error_.clear();
     if (const auto lock = playLock(); !lock.empty()) {
         play_error_ = lock;
         return false;
     }
     auto& chosen = playSettings();
-    syncPlayLevel(chosen);  // "At your level" (#217): the Elo of the rating as it stands now
+    if (!tour) syncPlayLevel(chosen);  // "At your level" (#217): the Elo of the rating as it stands now
     // The rules (#215): what they turn off is off for this game, the choice kept for chess's next one. A position
-    // played again with its goal (#208) is chess.
-    PlaySettings s = chosen;
+    // played again with its goal (#208) is chess. A tournament's game (#219): the tournament's settings.
+    PlaySettings s = tour ? tour->settings : chosen;
     if (start) {
         s.rules = study::Variant::Standard;
         s.pawn_game.clear();
@@ -442,7 +444,7 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     applyRules(s);
     // The human-like opponent (#129): the network of the band, its name the game's.
     const bool human         = s.way == PlayWay::Human;
-    const int band           = human ? humanBand() : 0;
+    const int band           = human ? (tour ? s.band : humanBand()) : 0;
     const EngineEntry* found = human                                 ? nullptr
                                : s.rules == study::Variant::Standard ? engineNamed(s.engine)
                                                                      : playRulesEngine(s);
@@ -466,6 +468,7 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     std::mt19937 rng(std::random_device{}());
     bool white = colour ? *colour == chess::Color::WHITE : s.colour == 2 ? rng() % 2 == 0 : s.colour == 0;
     if (start) white = start->white;
+    if (tour) white = tour->white;
     const auto engine_side = white ? chess::Color::BLACK : chess::Color::WHITE;
     std::string why;
     // Chess960 at random (#215): its position drawn now.
@@ -492,6 +495,13 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         kept.settings.handicap   = Handicap::None;
         kept.settings.goal       = start->goal;
         kept.settings.goal_moves = start->moves;
+    }
+    if (tour) {
+        // A tournament's game (#219): which, so that its end is recorded there.
+        kept.tournament       = tour->id;
+        kept.tournament_name  = tour->name;
+        kept.tournament_game  = static_cast<int>(tour->game);
+        kept.tournament_round = tour->round;
     }
     kept.engine    = engine.name;
     kept.strength  = human                         ? Strength{0, 0, band}
@@ -695,8 +705,7 @@ void App::pollEngineGame() {
     }
 }
 
-void App::saveEngineGame(const GameTree& tree) {
-    auto& g         = *engine_game_;
+std::optional<std::pair<std::size_t, study::GameId>> App::appendPlayGame(const std::string& pgn, std::string& error) {
     auto& s         = playSettings();
     auto& sh        = shelf();
     const auto name = std::string(TR("My games against engines"));
@@ -707,7 +716,6 @@ void App::saveEngineGame(const GameTree& tree) {
     if (!index)
         for (std::size_t i = 0; i < sh.entries().size(); ++i)
             if (!sh.entries()[i].source && lower(sh.entries()[i].name) == lower(name)) index = i;
-    std::string error;
     std::shared_ptr<study::Database> db;
     try {
         if (!index) index = sh.create(name);
@@ -723,11 +731,8 @@ void App::saveEngineGame(const GameTree& tree) {
     } catch (const std::exception& e) {
         error = e.what();
     }
-    // A variant's game with its Variant tag, its moves by its rules (#215).
-    const bool variant = study::lichessVariant(g.kept.variant);
-    const auto pgnOf   = [&] { return variant ? gamePgn(tree, g.kept.variant) : gamePgn(tree, g.kept.chess960); };
     study::ImportedGame imported;
-    if (error.empty() && !study::readImportedGame(pgnOf(), imported)) error = TR("the game cannot be written as PGN");
+    if (error.empty() && !study::readImportedGame(pgn, imported)) error = TR("the game cannot be written as PGN");
     study::GameId id = 0;
     if (error.empty()) {
         try {
@@ -739,7 +744,21 @@ void App::saveEngineGame(const GameTree& tree) {
             error = e.what();
         }
     }
-    if (!error.empty()) {
+    if (!error.empty()) return std::nullopt;
+    sh.rebuildTree(*index);
+    return std::make_pair(*index, id);
+}
+
+void App::saveEngineGame(const GameTree& tree) {
+    auto& g         = *engine_game_;
+    auto& sh        = shelf();
+    const auto name = std::string(TR("My games against engines"));
+    // A variant's game with its Variant tag, its moves by its rules (#215).
+    const bool variant = study::lichessVariant(g.kept.variant);
+    const auto pgnOf   = [&] { return variant ? gamePgn(tree, g.kept.variant) : gamePgn(tree, g.kept.chess960); };
+    std::string error;
+    const auto saved = appendPlayGame(pgnOf(), error);
+    if (!saved) {
         // Kept in the profile instead, as the Board page's games are.
         const auto file = playFolder() / "games.pgn";
         try {
@@ -752,14 +771,13 @@ void App::saveEngineGame(const GameTree& tree) {
         }
         return;
     }
-    const auto& entry = sh.entries()[*index];
+    const auto& entry = sh.entries()[saved->first];
     g.saved_in        = entry.name;
     g.record.database = entry.name;
-    sh.rebuildTree(*index);
     BoardOrigin origin;
     origin.folder = entry.folder;
     origin.name   = entry.name;
-    origin.id     = id;
+    origin.id     = saved->second;
     g.origin      = origin;
 }
 
@@ -837,6 +855,9 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
                                   g.kept.clocks[g.kept.white ? 0 : 1]);
         setRatedTags(game, g.kept.white, r.rated.before, opponent);
     }
+    // A tournament's game (#219): its Event, Round, WhiteElo and BlackElo (the user's rating before it).
+    if (!g.kept.tournament.empty())
+        tagTournamentGame(game, r.rated.on ? std::optional<int>(shownRating(r.rated.before)) : ratingAgainstEngines());
     if (goal.on()) {
         // Its accuracy, counts and summary; its mistakes made cards of the day's review, the card it played again
         // graded.
@@ -907,6 +928,7 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
         if (played_games_) played_games_->push_back(r);
         if (r.rated.on) syncPlayLevel(playSettings());  // "At your level" follows the rating (#217)
     }
+    if (!g.kept.tournament.empty()) recordTournamentGame(game);  // its result in the tournament (#219)
 }
 
 void App::finishEngineGame() {
@@ -1519,6 +1541,20 @@ bool App::engineGameKeys() {
         }
         // Against an engine leaving tactics (#216): ↓ ↑ through those it left, Enter opens the one chosen.
         if (tacticsEndKeys(enter)) return true;
+        // A tournament's game (#219): Enter plays the next one when the round allows it, else shows the tournament.
+        if (!g.kept.tournament.empty()) {
+            if (enter && reviewKey(board_.tree.main) == g.record.key) {
+                const auto id = g.kept.tournament;
+                const auto* t = playTournament(id);
+                if (t && nextUserGame(*t) && playLock().empty()) {
+                    tour_play_next_ = id;  // at the next frame, this game's end no longer drawn
+                } else {
+                    showPlayTournament(id);
+                }
+                return true;
+            }
+            return false;
+        }
         // Enter reviews it, once; then the Board's keys as for any game.
         if (enter && !g.reviewed && !board_.reviewing() && reviewKey(board_.tree.main) == g.record.key &&
             !study::lichessVariant(g.kept.variant)) {  // the review knows chess only (#215)
@@ -1604,6 +1640,12 @@ void App::drawEngineGameCard() {
                 ? trf("Against {} · {} · Chess960", g.kept.engine, strengthText(g.kept.strength))
                 : trf("Against {} · {}", g.kept.engine, strengthText(g.kept.strength)));
     ImGui::PopFont();
+    // A tournament's game (#219): its name and round.
+    if (!g.kept.tournament.empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+        wrapped(trf("{} · round {}", g.kept.tournament_name, g.kept.tournament_round));
+        ImGui::PopStyleColor();
+    }
     // Leaving the user tactics (#216): only that it does, never when.
     if (g.kept.settings.way == PlayWay::Tactics) {
         const ui::TopicRegion tactics(guide::topics::TacticsLeft);
@@ -1773,11 +1815,17 @@ void App::drawEngineGameCard() {
     } else {
         ui::sameLineOrWrap(TR("Stop##engine_game"));
         if (ImGui::Button(TR("Stop##engine_game"))) b.match->stop();
-        tip(g.kept.counted  // (#217)
+        const char* stop_tip =
+            g.kept.counted  // (#217)
                 ? TR("The game ends without a result, saved as it is, not counted for your rating. Closing RookStudio "
                      "instead keeps it for the next launch, still counted.")
                 : TR("The game ends without a result, saved as it is. Closing RookStudio instead keeps it for the next "
-                     "launch."));
+                     "launch.");
+        if (!g.kept.tournament.empty())  // (#219)
+            stop_tip =
+                TR("The game ends without a result, saved as it is; the tournament's game waits to be played "
+                   "again from its start. Closing RookStudio instead keeps it for the next launch.");
+        tip(stop_tip);
     }
     if (open && g.ladder_wanted) {
         ImGui::TextDisabled("%s", TR("A hint: the analysis engine looks…"));
@@ -1898,11 +1946,19 @@ void App::drawEngineGameEnd() {
                                       ? trf("{} · the review knows chess only", variantLabel(g.kept.variant)).c_str()
                                   : b.reviewing() ? TR("the review runs: its marks come into the notation")
                                   : g.reviewed    ? TR("reviewed: its marks are in the notation")
-                                                  : TR("Enter · the review, then your mistakes as exercises"));
-        if (ImGui::Button(TR("Rematch, colours reversed"))) rematch = true;
-        ImGui::SameLine();
-        if (ImGui::Button(TR("Change the settings"))) page_ = Page::Play;
-        ImGui::SameLine();
+                                  : !g.kept.tournament.empty()
+                                      ? TR("the review, then your mistakes as exercises")  // Enter: the next game
+                                      : TR("Enter · the review, then your mistakes as exercises"));
+        if (!g.kept.tournament.empty()) {
+            // A tournament's game (#219): the tournament's line, its next game, instead of a rematch.
+            drawTournamentEndLine();
+            ImGui::SameLine();
+        } else {
+            if (ImGui::Button(TR("Rematch, colours reversed"))) rematch = true;
+            ImGui::SameLine();
+            if (ImGui::Button(TR("Change the settings"))) page_ = Page::Play;
+            ImGui::SameLine();
+        }
         if (ImGui::Button(TR("Close##engine_game_end"))) close = true;
         tip(TR("The game stays on the board as any game."));
         if (!play_error_.empty()) {
@@ -1988,7 +2044,9 @@ void App::drawEngineGameEnd() {
         const bool on    = human ? s.way == PlayWay::Human && s.band == 0
                                  : s.way == PlayWay::Engine && s.at_level && !s.full && s.engine == g.kept.engine;
         const auto level = playLevel().rating;
-        if (on) {
+        if (!g.kept.tournament.empty()) {
+            // A tournament's game (#219): its opponents are the tournament's.
+        } else if (on) {
             ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
             wrapped(human ? trf("The next game at your level: Maia {}.", humanBand())
                           : trf("The next game at your level: {} at {}.", g.kept.engine, level));
@@ -2009,14 +2067,15 @@ void App::drawEngineGameEnd() {
             }
             tip(TR("Sets the next game's opponent to your rating, which it then follows after each counted game."));
         }
-    } else {
+    } else if (g.kept.tournament.empty()) {
         wrapped(g.kept.strength.practical
                     ? TR("It plays at full strength: no level to choose. The Play page changes its way of playing.")
                     : TR("The next level is chosen here; nothing goes up by itself."),
                 true);
     }
-    if (g.record.rated.on) {
-        // Counted (#217): the levels around this one's give way to the rating.
+    if (g.record.rated.on || !g.kept.tournament.empty()) {
+        // Counted (#217): the levels around this one's give way to the rating. A tournament's game (#219): its
+        // opponents are the tournament's.
     } else if (g.kept.strength.practical) {
         // At full strength (#129): nothing to choose.
     } else if (const int at = g.kept.strength.maia; at > 0) {
@@ -2123,7 +2182,7 @@ std::string App::engineGameHiddenText() const {
 void App::drawPlay() {
     ui::pageTitle(TR("Play"), guide::topics::PlayPage);
     // Its parts (M12, boards 4 and 5): against an engine, on Lichess (#84); the one shown last kept.
-    if (play_part_ < 0) play_part_ = std::clamp(playSettings().part, 0, 1);
+    if (play_part_ < 0) play_part_ = std::clamp(playSettings().part, 0, 2);
     const auto part = [&](const char* label, int which) {
         ImGui::SameLine(0, which == 0 ? px(14) : px(8));
         ImGui::AlignTextToFramePadding();
@@ -2136,10 +2195,13 @@ void App::drawPlay() {
         }
     };
     part(TR("Against an engine"), 0);
+    part(TR("A tournament"), 2);  // a tournament of the user's own (#219)
     part(TR("On Lichess"), 1);
     ImGui::BeginChild("##play_page", ImVec2(0, 0), ImGuiChildFlags_None);
     if (play_part_ == 1)
         drawPlayLichess();
+    else if (play_part_ == 2)
+        drawPlayTournament();
     else
         drawPlayEngine();
     ImGui::EndChild();

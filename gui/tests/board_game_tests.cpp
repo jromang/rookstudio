@@ -290,6 +290,8 @@ TEST_CASE(
     state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::WHITE && !s.held; });
     REQUIRE_FALSE(state.held);
     CHECK(state.clockNow(0, state.think_start + 1s) == 59000);
+    // Time must pass on the running clock: a move given within the millisecond of the release costs nothing.
+    std::this_thread::sleep_for(20ms);
     match.play("e2e4");
     state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 2 && s.held; });
     REQUIRE(state.held);

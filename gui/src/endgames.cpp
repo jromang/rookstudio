@@ -350,7 +350,7 @@ void sortTableMoves(lichess::Tablebase& answer, const std::map<std::string, int>
     });
 }
 
-std::optional<lichess::Tablebase> probeDiskTables(const chess::Board& board, const std::string& paths) {
+std::optional<lichess::Tablebase> probeDiskTables(const chess::Board& board, const std::string& paths, bool order) {
     const int largest = loadSyzygy(paths);
     const auto probed = probeRaw(board, largest);
     if (!probed) return std::nullopt;
@@ -377,7 +377,7 @@ std::optional<lichess::Tablebase> probeDiskTables(const chess::Board& board, con
         if (m.dtz) move.dtz = -*m.dtz;  // as Lichess gives it: for the side to move after the move
         // Between moves as good, the one that leaves the other side the fewest moves keeping its outcome: the tables
         // make it hard.
-        if (m.rank == best && at_best > 1 && !m.checkmate) {
+        if (order && m.rank == best && at_best > 1 && !m.checkmate) {
             auto after = board;
             after.makeMove(m.move);
             if (const auto next = probeRaw(after, largest)) {
@@ -466,6 +466,7 @@ EndgameRecord readEndgameRecord(const fs::path& folder) {
     ProfileEntries entries(file);
     entries.entry("answer_ms", [&] { out.answer_ms = j.value("answer_ms", int64_t{0}); });
     entries.entry("human", [&] { out.human = j.value("human", false); });
+    entries.entry("practical", [&] { out.practical = !out.human && j.value("practical", false); });
     if (const auto it = j.find("results"); it != j.end() && it->is_object()) {
         for (const auto& [id, r] : it->items()) {
             if (!r.is_object()) continue;
@@ -534,6 +535,7 @@ bool writeEndgameRecord(const fs::path& folder, const EndgameRecord& record) {
     nlohmann::json j = {
         {"version", 1}, {"results", std::move(results)}, {"cards", std::move(cards)}, {"answer_ms", record.answer_ms}};
     if (record.human) j["human"] = true;  // the human-like defender (#129): the file as before otherwise
+    if (record.practical && !record.human) j["practical"] = true;  // the opponent for practical chances (#129)
     return writeJson(folder / "record.json", j);
 }
 

@@ -12,6 +12,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <span>
@@ -22,10 +23,12 @@
 #include <vector>
 
 #include <json.hpp>
+#include <study/maia.hpp>
 
 #include "engine_client.hpp"
 #include "model.hpp"
 #include "pgn_store.hpp"
+#include "practical_chances.hpp"
 
 namespace fcg {
 
@@ -94,6 +97,11 @@ struct PeriodAt {
 [[nodiscard]] std::optional<int64_t> clockAllowance(const GameClock& clock, int made, int64_t left);
 // The clock as it shows `elapsed` ms into the move: the delay held first, then counting down.
 [[nodiscard]] int64_t clockRunning(const GameClock& clock, int made, int64_t left, int64_t elapsed);
+// The time an engine would take for its next move (#129, an engine playing for practical chances spends it): a
+// fixed time that time; else its share of what is left, `left` over the moves to go in its period plus two, or over 40
+// when it lasts to the end, and its seconds a move (increment or delay); half of what is left at most, and the delay.
+// 0 without a clock.
+[[nodiscard]] int64_t clockMoveMs(const GameClock& clock, int made, int64_t left);
 // Whether a move that took `spent` ms loses on time: beyond the allowance and the margin (CLOCK_MARGIN).
 [[nodiscard]] bool clockLost(const GameClock& clock, int made, int64_t left, int64_t spent);
 // The clock after its move (its `made` + 1-th) that took `spent` ms: the time taken off past the delay, the increment
@@ -158,6 +166,18 @@ struct BoardMatchSetup {
     };
     std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>
         in_process;
+    // - the engine playing for practical chances (#129, point 5; practical_chances.hpp), the user's opponent: at full
+    //   strength, its move chosen among those that keep its evaluation, within the time it would take anyway
+    //   (clockMoveMs()); no pondering. Its lines from a share of that time (MultiPV), the user's replies to each
+    //   candidate from the rest, weighed by `maia` (the user's band's network) when given; with `tables` (the disk's,
+    //   none when a tournament of this process holds them: `tables_off`), at once from CHANCES_TABLES_PIECES pieces.
+    struct Chances {
+        bool on = false;
+        std::shared_ptr<const study::MaiaNet> maia;
+        TablesOracle tables;
+        std::shared_ptr<std::atomic<bool>> tables_off;
+    };
+    Chances chances;
 };
 
 // The pause of a player computed in the program before it plays (#129), so that its move does not come in the same
@@ -211,6 +231,9 @@ class EnginePlayer {
     [[nodiscard]] bool alive() const;
     // An option the engine named at its start.
     [[nodiscard]] bool has(const std::string& option) const;
+    // Between two searches, an option it has set (#129: MultiPV); the largest value a spin option takes, 0 for none.
+    void setOption(const std::string& name, const std::string& value);
+    [[nodiscard]] int optionMax(const std::string& option) const;
     [[nodiscard]] const EngineEntry& entry() const noexcept { return entry_; }
     void quit();
 
@@ -231,10 +254,34 @@ class EnginePlayer {
     std::function<bool()> interrupt_;
     std::function<bool()> hurry_;
     std::vector<std::string> options_;  // as the engine named them
+    std::vector<UciOptionInfo> option_infos_;
     EngineProcess process_;
     bool pondering_ = false;
     std::string ponder_move_;
 };
+
+// The move of an engine playing for practical chances (#129, practical_chances.hpp), from the game's thread: the game
+// from `start_fen` and the moves `played`, the engine's time for it `time_ms` (clockMoveMs()), its hard limit
+// `budget` (its clock and the margin). With the tables (5 pieces or fewer), their practical choice at once, or, lost,
+// its search as any (`normal_go`, its clock's go); else its lines (MultiPV CHANCES_LINES) over CHANCES_FIRST_SHARE of
+// the time, then the candidates' replies, every one, over the rest. `hurried` (Move now) stops the weighing and takes
+// the choice from what is weighed. The move none when the search was interrupted (a pause, a move taken back, the
+// game stopped) or the engine ended.
+struct ChancesSearch {
+    std::optional<std::string> move;
+    std::string info;  // the info line of the move played (its score), as the engine gave it; empty without one
+    ChanceChoice choice;
+    std::vector<ChanceMove> moves;  // the engine's moves weighed, in its order
+    bool tables      = false;       // chosen by the tables
+    bool searched    = false;       // weighed at all: false when the engine played its move as any (worse, no MultiPV)
+    int64_t lines_ms = 0;           // the time of its lines, and of the whole choice
+    int64_t took_ms  = 0;
+};
+[[nodiscard]] ChancesSearch chancesSearch(EnginePlayer& engine, const BoardMatchSetup::Chances& chances,
+                                          const std::string& start_fen, bool chess960,
+                                          std::span<const chess::Move> played, int64_t time_ms,
+                                          std::chrono::milliseconds budget, const std::function<bool()>& hurried,
+                                          const std::string& normal_go);
 
 // The user's side of a game, between the window and the game's thread: whether their move is awaited, and the move
 // given.

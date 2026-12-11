@@ -86,7 +86,10 @@ struct EndgameTask {
 // capture or pawn move (DTZ, when the DTZ tables are there), each legal move with the outcome it leaves the other side,
 // the best first for the side to move (see sortTableMoves()). With lockSyzygy() held; `paths` the tables' folders, as
 // loadSyzygy() takes them. None when they do not cover the position (more pieces, castling rights, a table missing).
-[[nodiscard]] std::optional<lichess::Tablebase> probeDiskTables(const chess::Board& board, const std::string& paths);
+// Without `order`, the moves as good are left in the tables' order, the other side's replies after each not counted:
+// what a move's result alone needs (the practical chances, #129), quicker.
+[[nodiscard]] std::optional<lichess::Tablebase> probeDiskTables(const chess::Board& board, const std::string& paths,
+                                                                bool order = true);
 
 // The moves of `answer` in the order the tables play them, the best for the side to move first: the best outcome; among
 // wins the quickest (to mate when known, else to the next capture or pawn move), among losses the longest; then, given
@@ -177,6 +180,10 @@ struct EndgameRecord {
     // The defender of the endgames lost for it (#129, point 6): the tables, the longest resistance (false); or like a
     // human, the Maia network of the user's band, when it is in the profile.
     bool human = false;
+    // Or the opponent playing for practical chances (#129, point 5; practical_chances.hpp), with the disk's tables:
+    // the defender's move that keeps the tables' result and leaves the user the most replies that throw the win away,
+    // the attacker's in a drawn endgame the most that lose. One of the two at most.
+    bool practical = false;
 };
 // A position as the cards are kept: the FEN's first four fields (pieces, side, castling, en passant).
 [[nodiscard]] std::string positionKey(const std::string& fen);

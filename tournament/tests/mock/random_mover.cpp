@@ -23,7 +23,9 @@
 // order, the best first; with "searchmoves", the first of those moves), with a WDL when asked, and gives its move only
 // at "stop"; "go movetime", "go depth" and "go nodes" do the same, then give it at once. Its score is the material of
 // the side to move, minus its opponent's, and half of the best piece it can take; with FCG_MOCK_HASH=1, plus the
-// searches made since the last ucinewgame, as a hash table that remembers them changes what a search finds.
+// searches made since the last ucinewgame, as a hash table that remembers them changes what a search finds. Each
+// line is 15 centipawns behind the one before it, FCG_MOCK_STEP centipawns when set: an engine whose lines are close
+// (#129, the practical chances).
 //
 // With FCG_MOCK_CHESS960=1 it also has UCI_Chess960 and UCI_AnalyseMode, and reads castling as the king taking its rook
 // once UCI_Chess960 is set: an engine Lichess's external engine API takes (#96). With FCG_MOCK_MOVETIME=1, "go
@@ -247,14 +249,16 @@ void uci_line(Board &board, const std::string &line) {
         }
         material += best_take / 2;
         if (std::getenv("FCG_MOCK_HASH")) material += warm++;
+        const char* step_text = std::getenv("FCG_MOCK_STEP");
+        const int step        = step_text ? std::atoi(step_text) : 15;
         for (int depth = 1; depth <= 8; ++depth) {
             for (int i = 0; i < lines; ++i) {
                 Board after = board;
                 after.makeMove(moves[i]);
                 auto replies = Movelist();
                 movegen::legalmoves(replies, after);
-                std::cout << "info depth " << depth << " seldepth " << depth + 2 << " multipv " << i + 1
-                          << " score cp " << material + 40 - 15 * i + depth;
+                std::cout << "info depth " << depth << " seldepth " << depth + 2 << " multipv " << i + 1 << " score cp "
+                          << material + 40 - step * i + depth;
                 if (show_wdl) std::cout << " wdl " << 300 - 20 * i << " 600 " << 100 + 20 * i;
                 std::cout << " nodes " << 1000 * depth << " nps 500000 time " << 2 * depth << " pv "
                           << uci::moveToUci(moves[i], chess960);

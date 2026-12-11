@@ -41,6 +41,7 @@
 #include "maia_play.hpp"
 #include "mistakes.hpp"
 #include "online_cache.hpp"
+#include "practical_chances.hpp"
 #include "puzzles.hpp"
 #include "repairs.hpp"
 #include "tablebases.hpp"
@@ -994,6 +995,8 @@ void EndgamesPage::endgameTablesMove() {
     if (const auto net = humanDefender()) {
         const auto eval = net->evaluate(chess::Board(r.start_fen), r.moves);
         if (!eval.moves.empty()) move = chess::uci::moveToUci(eval.best());
+    } else if (auto chance = practicalMove()) {
+        move = std::move(chance);  // for practical chances (#129)
     }
     const auto m = chess::uci::uciToMove(board, *move);
     if (m == chess::Move::NO_MOVE) return;
@@ -1419,19 +1422,28 @@ void EndgamesPage::drawEndgameColumn() {
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
             ImGui::TextUnformatted(questionText(r.user, t));
             ImGui::PopFont();
-            const auto human = humanDefender();
-            wrapped(t.goal == EndgameGoal::Win && human
-                        ? trf("Maia {} defends as a player of your level would, not always with the longest "
-                              "resistance. Each move is judged at once: the verdict stays, or it changes, and you know "
-                              "before going on.",
-                              app_.humanBand())
-                    : t.goal == EndgameGoal::Win
-                        ? TR("The defender plays the move that resists the longest. Each move is judged at once: the "
-                             "verdict stays, or it changes, and you know before going on.")
-                        : TR("The tables attack with the move that leaves you the fewest ways to hold. Each move is "
-                             "judged at once: the verdict stays, or it changes, and you know before going on."),
-                    true);
-            if (t.goal == EndgameGoal::Win) drawDefenderChoice();
+            const auto human     = humanDefender();
+            const bool practical = practicalOpponent();
+            wrapped(
+                t.goal == EndgameGoal::Win && human
+                    ? trf("Maia {} defends as a player of your level would, not always with the longest "
+                          "resistance. Each move is judged at once: the verdict stays, or it changes, and you know "
+                          "before going on.",
+                          app_.humanBand())
+                : t.goal == EndgameGoal::Win && practical
+                    ? TR("The defender plays, among the moves that keep the tables' result, the one that leaves you "
+                         "the most replies that throw the win away. Each move is judged at once: the verdict "
+                         "stays, or it changes, and you know before going on.")
+                : practical
+                    ? TR("The tables attack with the move that leaves you the most replies that lose. Each move is "
+                         "judged at once: the verdict stays, or it changes, and you know before going on.")
+                : t.goal == EndgameGoal::Win
+                    ? TR("The defender plays the move that resists the longest. Each move is judged at once: the "
+                         "verdict stays, or it changes, and you know before going on.")
+                    : TR("The tables attack with the move that leaves you the fewest ways to hold. Each move is "
+                         "judged at once: the verdict stays, or it changes, and you know before going on."),
+                true);
+            drawDefenderChoice();
             if (r.phase == EgPhase::Asking) app_.drawMoveField();
             if (ImGui::Button(TR("Take back · Ctrl+Z"))) endgameTakeBack();
             ImGui::SameLine();
@@ -1824,35 +1836,91 @@ std::shared_ptr<const study::MaiaNet> EndgamesPage::humanDefender() {
 }
 
 void EndgamesPage::drawDefenderChoice() {
-    const ui::TopicRegion topic(guide::topics::HumanLike);
     auto& record = endgameRecord();
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextDisabled("%s", TR("The defender"));
-    ImGui::SameLine();
-    if (chip(TR("the tables, the longest resistance"), !record.human, "endgame_defender_tables") && record.human) {
-        record.human = false;
-        saveEndgameRecord();
-    }
-    ImGui::SameLine(0, px(4));
+    const ui::TopicRegion topic(record.practical ? guide::topics::PracticalChances : guide::topics::HumanLike);
+    const auto& t   = endgame_->tasks[endgame_->current];
+    const bool win  = t.goal == EndgameGoal::Win;
     const auto band = app_.humanBand();
-    if (chip(trf("like a human, Maia {}", band).c_str(), record.human, "endgame_defender_human") && !record.human) {
-        record.human = true;
+    const auto set  = [&](bool human, bool practical) {
+        if (record.human == human && record.practical == practical) return;
+        record.human     = human;
+        record.practical = practical;
         saveEndgameRecord();
+    };
+    // Defending a won endgame: the tables, like a human or for practical chances; attacking a drawn one, the tables or
+    // for practical chances (#129).
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", win ? TR("The defender") : TR("The attacker"));
+    ImGui::SameLine();
+    const char* tables = win ? TR("the tables, the longest resistance") : TR("the tables, the fewest ways to hold");
+    if (chip(tables, win ? !record.human && !record.practical : !record.practical, "endgame_defender_tables"))
+        set(win ? false : record.human, false);
+    if (win) {
+        ui::sameLineOrWrap(ImGui::CalcTextSize(trf("like a human, Maia {}", band).c_str()).x + px(24), px(4));
+        if (chip(trf("like a human, Maia {}", band).c_str(), record.human, "endgame_defender_human")) set(true, false);
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+            ImGui::SetTooltip("%s", TR("The move a player of your band would play to defend, from the Maia network of "
+                                       "the Play page's band: mistakes included, so that the win is played out as "
+                                       "against a person."));
     }
+    ui::sameLineOrWrap(ImGui::CalcTextSize(TR("practical chances")).x + px(24), px(4));
+    if (chip(TR("practical chances"), record.practical, "endgame_defender_practical")) set(false, true);
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
-        ImGui::SetTooltip("%s", TR("The move a player of your band would play to defend, from the Maia network of the "
-                                   "Play page's band: mistakes included, so that the win is played out as against a "
-                                   "person."));
-    if (record.human && !maiaPresent(app_.profileDir(), band))
+        ImGui::SetTooltip("%s", win ? TR("Among the moves that keep the tables' result, the one that leaves you the "
+                                         "most replies that throw the win away; each reply counts by how natural it "
+                                         "is when the Maia network of your band is in your profile.")
+                                    : TR("The attacking move that leaves you the most replies that lose; each reply "
+                                         "counts by how natural it is when the Maia network of your band is in your "
+                                         "profile."));
+    if (win && record.human && !maiaPresent(app_.profileDir(), band))
         wrapped(trf("The Maia {} network is not in your profile: the tables defend. The Play page downloads it "
                     "(Like a human).",
                     band),
                 true);
+    if (record.practical && endgame_->online)
+        wrapped(TR("Practical chances weigh every reply in the tables: they need the tables on your disk. Lichess's "
+                   "online tables answer one position at a time: the tables play here."),
+                true);
+}
+
+bool EndgamesPage::practicalOpponent() {
+    if (!endgame_ || endgame_->current >= endgame_->tasks.size() || !endgameRecord().practical) return false;
+    return !endgame_->online && !app_.diskTablesLocked() && !app_.diskTablesPaths().empty();
+}
+
+std::optional<std::string> EndgamesPage::practicalMove() {
+    if (!practicalOpponent() || !endgame_->answer) return std::nullopt;
+    const auto& r = *endgame_;
+    const chess::Board start(r.start_fen);
+    auto board = start;
+    for (const auto m : r.moves) board.makeMove<true>(m);
+    // The user's replies weighed by the band's network, when it is in the profile.
+    std::shared_ptr<const study::MaiaNet> net;
+    if (const int band = app_.humanBand(); maiaPresent(app_.profileDir(), band))
+        net = maiaNetwork(app_.profileDir(), band);
+    RepliesShares shares;
+    if (net)
+        shares = [&](chess::Move m) -> std::optional<study::MaiaEval> {
+            auto after = r.moves;
+            after.push_back(m);
+            return net->evaluate(start, after);
+        };
+    const auto paths = app_.diskTablesPaths();
+    const auto lock  = lockSyzygy();
+    const auto pick  = tablesChance(
+        board, positionKeys(start, r.moves), *r.answer,
+        [&](const chess::Board& b) { return probeDiskTables(b, paths, false); }, shares, true);
+    if (!pick) return std::nullopt;
+    return pick->uci;
 }
 
 void EndgamesPage::addFocusWords(FocusWords& words, const std::string& word) {
     words.on({"endgame-human"}, [&] {  // the endgames' defender like a human (#129), for the next endgame
         endgameRecord().human = true;
+    });
+    words.on({"endgame-practical"}, [&] {  // the endgames' opponent for practical chances (#129), for the next endgame
+        endgameRecord().human     = false;
+        endgameRecord().practical = true;
     });
     words.on({"endgame=*"}, [&] {  // endgame=ID: that endgame of the catalogue against the tables
         if (const auto* e = endgameEntry(word.substr(8))) {

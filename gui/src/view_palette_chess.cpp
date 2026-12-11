@@ -458,6 +458,14 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         savePlaySettings();
         page_ = Page::Play;
     });
+    // An engine playing for practical chances (#129): the Play page, its way of playing "For practical chances".
+    add(TR("Play against an engine playing for practical chances"), where(Page::Play), [this] {
+        playSettings().way  = PlayWay::Practical;
+        playSettings().part = 0;
+        play_part_          = 0;
+        savePlaySettings();
+        page_ = Page::Play;
+    });
     // A position played out with a goal (#208): the Board's position on the Play page's sheet, the goal proposed.
     if (playLock().empty() && !engineGameRunning())
         add(TR("Play this position against the engine"), TR("Board"), [this] { playBoardPosition(); });

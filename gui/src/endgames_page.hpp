@@ -97,6 +97,12 @@ class EndgamesPage final : public TrainingKind {
     // choice's chips, under the question.
     [[nodiscard]] std::shared_ptr<const study::MaiaNet> humanDefender();
     void drawDefenderChoice();
+    // The opponent playing for practical chances (#129, point 5): chosen, and the endgame played against the disk's
+    // tables (Lichess's online answer one position at a time: the tables play then). Its move: the defender's that
+    // keeps the tables' result and leaves the user the most replies that throw the win away, the attacker's in a drawn
+    // endgame the most that lose, weighed by the band's Maia network when it is in the profile; none otherwise.
+    [[nodiscard]] bool practicalOpponent();
+    [[nodiscard]] std::optional<std::string> practicalMove();
     [[nodiscard]] const EndgameRun* session() const { return endgame_.get(); }
 
     // The Board's hooks while an endgame holds it (BoardSession).

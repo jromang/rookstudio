@@ -29,6 +29,7 @@
 #include <fmt/include/fmt/format.h>
 #include <imgui.h>
 #include <chess.hpp>
+#include <json.hpp>
 #include <study/game_tree.hpp>
 
 #include "app_context.hpp"
@@ -47,6 +48,7 @@
 #include "mistakes.hpp"
 #include "noon_clock.hpp"
 #include "online_cache.hpp"
+#include "practical_chances.hpp"
 #include "puzzles.hpp"
 #include "repairs.hpp"
 #include "scripted_server.hpp"
@@ -545,6 +547,72 @@ TEST_CASE("endgames page: the defender like a human, the Maia network of the use
     page.saveEndgameRecord();
     CHECK_FALSE(readEndgameRecord(profile / "endgames").human);
     CHECK_FALSE(page.humanDefender());
+}
+
+TEST_CASE("endgames page: the defender for practical chances, the most ways to throw the win away left") {
+    const NoLichess nowhere;
+    ScratchDir profile("endgames-practical");
+    FakeApp app(profile);
+    app.paths = tables3();
+    EndgamesPage page(app);
+    {
+        const auto lock = lockSyzygy();
+        forgetSyzygy();
+    }
+    FocusWords practical("endgame-practical");
+    page.addFocusWords(practical, "endgame-practical");
+    REQUIRE(practical.applied());
+    FocusWords words("endgame=opposition");
+    page.addFocusWords(words, "endgame=opposition");
+    REQUIRE(page.onBoard());
+    CHECK(page.practicalOpponent());
+    CHECK_FALSE(page.humanDefender());
+    REQUIRE(page.session()->answer);
+    page.sessionMove(move(app, page.session()->answer->moves.front().uci));  // a move that keeps the win
+    CHECK(replied(page) == EndgameRun::Phase::Asking);
+    const auto& run = *page.session();
+    REQUIRE(run.moves.size() == 2);
+    // The defender's move: of Black's moves (all lose), the one that leaves White the most replies that throw the win
+    // away, as the practical choice of the disk's tables gives it.
+    {
+        const chess::Board start(run.start_fen);
+        auto board = start;
+        board.makeMove<true>(run.moves[0]);
+        const auto lock   = lockSyzygy();
+        const auto answer = probeDiskTables(board, tables3());
+        REQUIRE(answer);
+        const std::vector<chess::Move> first = {run.moves[0]};
+        const auto pick                      = tablesChance(
+            board, positionKeys(start, first), *answer,
+            [](const chess::Board& b) { return probeDiskTables(b, tables3(), false); }, {}, true);
+        REQUIRE(pick);
+        CHECK(pick->choice.why == ChanceWhy::Chances);
+        CHECK(chess::uci::moveToUci(run.moves[1]) == pick->uci);
+    }
+    // The choice kept in the record, the human-like defender's left; a record of before reads as the tables.
+    page.saveEndgameRecord();
+    auto read = readEndgameRecord(profile / "endgames");
+    CHECK(read.practical);
+    CHECK_FALSE(read.human);
+    {
+        std::ifstream in(profile / "endgames" / "record.json");
+        const auto j = nlohmann::json::parse(in);
+        CHECK(j.at("practical") == true);
+        CHECK_FALSE(j.contains("human"));
+    }
+    page.endgameRecord().practical = false;
+    page.saveEndgameRecord();
+    {
+        std::ifstream in(profile / "endgames" / "record.json");
+        CHECK_FALSE(nlohmann::json::parse(in).contains("practical"));  // the file as before
+    }
+    read = readEndgameRecord(profile / "endgames");
+    CHECK_FALSE(read.practical);
+    CHECK_FALSE(page.practicalOpponent());
+    {
+        const auto lock = lockSyzygy();
+        forgetSyzygy();
+    }
 }
 
 TEST_CASE("endgames page: a position of the user's games against Lichess's tables online, its fault judged by them") {

@@ -1016,3 +1016,113 @@ TEST_CASE("board game: pondering, go ponder on the reply it expects, ponderhit w
     CHECK(state.finished[0].moves[1].score.has_value());
     fs::remove_all(dir);
 }
+
+TEST_CASE("board game: practical chances, the engine's lines, the user's replies to each, the rule's move") {
+    // The mock engine searching as an analysis engine (MultiPV), its lines 3 centipawns apart: its first four moves
+    // within 0.10 of its best, each of the user's replies 3 behind the one before, those 100 behind or more losing.
+    const ScratchDir dir("fcg-board-game-chances");
+    const auto log = dir / "engine.log";
+    setVar("FCG_MOCK_LOG", log.string().c_str());
+    setVar("FCG_MOCK_ANALYSIS", "1");
+    setVar("FCG_MOCK_STEP", "3");
+    // Black, the engine, to move in an open middlegame where White's replies are many.
+    const std::string fen = "r2q1rk1/pp2bppp/2n1bn2/3p4/3P4/2NBBN2/PP2QPPP/R4RK1 b - - 0 10";
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = fen;
+    setup.human        = 0;
+    setup.chances.on   = true;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE_MESSAGE(match.start(you, engine("Bravo"), setup, {}, error), error);
+    auto state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 1; });
+    match.stop();
+    state = waitEnd(match);
+    setVar("FCG_MOCK_STEP", nullptr);
+    setVar("FCG_MOCK_ANALYSIS", nullptr);
+    setVar("FCG_MOCK_LOG", nullptr);
+    REQUIRE(state.finished.size() == 1);
+    REQUIRE(!state.finished[0].moves.empty());
+
+    // The rule, from the mock's lines: its first ten moves (MultiPV 10) as it orders them, the user's replies to each.
+    const chess::Board board(fen);
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, board);
+    std::vector<ChanceMove> moves;
+    for (int i = 0; i < std::min<int>(10, legal.size()); ++i) {
+        ChanceMove m;
+        m.uci      = chess::uci::moveToUci(legal[i]);
+        m.cp       = -3 * i;
+        m.material = materialAfter(board, legal[i]);
+        auto after = board;
+        after.makeMove<true>(legal[i]);
+        m.key = after.hash();
+        chess::Movelist replies;
+        chess::movegen::legalmoves(replies, after);
+        for (int j = 0; j < replies.size(); ++j) m.replies.push_back({std::to_string(j), -3 * j, std::nullopt, -1.0f});
+        moves.push_back(std::move(m));
+    }
+    auto choice = chanceCandidates(moves, positionKeys(board, {}));
+    REQUIRE(choice.why == ChanceWhy::Chances);
+    for (const auto i : choice.candidates) moves[i].weighed = true;
+    chooseChance(moves, choice);
+    const auto& played = state.finished[0].moves[0];
+    CHECK(chess::uci::moveToUci(played.move) == moves[choice.index].uci);
+    CHECK(played.score.has_value());  // the chosen line's score, with the finished game
+    MESSAGE("candidates ", choice.candidates.size(), ", played ", moves[choice.index].uci, " (", choice.losing_replies,
+            " losing replies of ", choice.replies, ")");
+
+    // What the engine was told: its ten lines, each candidate's replies all searched, its MultiPV given back.
+    const auto lines = logLines(log);
+    CHECK(countStarting(lines, "setoption name MultiPV value 10") == 1);
+    const auto goes = linesStarting(lines, "go");
+    REQUIRE(goes.size() == choice.candidates.size() + 1);
+    for (const auto& go : goes) CHECK(go.rfind("go movetime ", 0) == 0);
+    // Its lines over a third of its time (a fortieth of a minute, nine tenths of it), the rest shared.
+    CHECK(valueAfter(goes[0] + " ", "movetime") == 60000 / 40 * 9 / 10 * 35 / 100);
+    const auto positions = linesStarting(lines, "position fen");
+    REQUIRE(positions.size() == choice.candidates.size() + 1);
+    for (std::size_t c = 0; c < choice.candidates.size(); ++c)
+        CHECK(positions[c + 1] == "position fen " + fen + " moves " + moves[choice.candidates[c]].uci);
+    const auto options = linesStarting(lines, "setoption name MultiPV");
+    REQUIRE(!options.empty());
+    CHECK(options.back() == "setoption name MultiPV value 1");
+    CHECK(countStarting(lines, "go wtime") == 0);
+    CHECK(countStarting(lines, "setoption name Ponder") == 0);
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: an engine playing for practical chances without MultiPV plays as any engine") {
+    const ScratchDir dir("fcg-board-game-chances-plain");
+    const auto log = dir / "engine.log";
+    setVar("FCG_MOCK_LOG", log.string().c_str());
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = "r2q1rk1/pp2bppp/2n1bn2/3p4/3P4/2NBBN2/PP2QPPP/R4RK1 b - - 0 10";
+    setup.human        = 0;
+    setup.chances.on   = true;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE_MESSAGE(match.start(you, engine("Bravo"), setup, {}, error), error);
+    auto state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 1; });
+    match.stop();
+    state = waitEnd(match);
+    setVar("FCG_MOCK_LOG", nullptr);
+    REQUIRE(state.finished.size() == 1);
+    CHECK(state.finished[0].moves.size() == 1);
+    const auto lines = logLines(log);
+    CHECK(countStarting(lines, "setoption name MultiPV") == 0);
+    REQUIRE(countStarting(lines, "go") == 1);
+    CHECK(linesStarting(lines, "go").front() == "go wtime 60000 btime 60000 winc 0 binc 0");
+    fs::remove_all(dir);
+}

@@ -97,12 +97,61 @@ TEST_CASE("maia play: the way of playing and the band kept in play.json; an olde
 
     // The ways' chips, in order, each with its text; the human-like one names its band.
     const auto ways = playWays();
-    REQUIRE(ways.size() == 2);
+    REQUIRE(ways.size() == 3);
     CHECK(ways[0].way == PlayWay::Engine);
     CHECK(std::string(ways[0].label) == "An engine");
     CHECK(ways[1].way == PlayWay::Human);
     CHECK(std::string(ways[1].label) == "Like a human");
     CHECK(std::string(playWayInfo(PlayWay::Human).text).find("Maia {0}") != std::string::npos);
+    CHECK(ways[2].way == PlayWay::Practical);  // the practical chances (#129, part 2)
+    CHECK(std::string(ways[2].label) == "For practical chances");
+}
+
+TEST_CASE("maia play: the practical chances' way in play.json, its strength's words and tag, a game kept with it") {
+    const ScratchDir dir("fcg-practical-play");
+    PlaySettings s;
+    s.engine = "Gaia 4.5.1";
+    s.way    = PlayWay::Practical;
+    REQUIRE(writePlaySettings(dir, s));
+    {
+        std::ifstream in(dir / "play.json");
+        CHECK(nlohmann::json::parse(in).at("way") == "practical");
+    }
+    CHECK(readPlaySettings(dir).way == PlayWay::Practical);
+    // An engine's way, as before, and a human-like one's are written as before.
+    s.way = PlayWay::Human;
+    REQUIRE(writePlaySettings(dir, s));
+    CHECK(readPlaySettings(dir).way == PlayWay::Human);
+
+    // At full strength, its way said in the Strength tag: the record keeps its games apart from "full".
+    const Strength practical{0, 0, 0, true};
+    CHECK(practical.full());
+    CHECK(strengthTag(practical) == "full, practical chances");
+    CHECK(strengthText(practical) == "full strength, for practical chances");
+    CHECK(strengthTag(Strength{}) == "full");  // as before
+
+    // A game kept against it comes back with its way; one kept against an engine has no "practical", as before.
+    KeptGame g;
+    g.settings.way = PlayWay::Practical;
+    g.engine       = "Gaia 4.5.1";
+    g.strength     = practical;
+    g.start_fen    = std::string(chess::constants::STARTPOS);
+    g.moves        = {"e2e4"};
+    g.clocks       = {GameClock{900, 10}, GameClock{900, 10}};
+    REQUIRE(writeKeptGame(dir, g));
+    auto read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK(read->strength == practical);
+    CHECK(read->settings.way == PlayWay::Practical);
+    g.strength = {};
+    REQUIRE(writeKeptGame(dir, g));
+    {
+        std::ifstream in(dir / "current.json");
+        CHECK_FALSE(nlohmann::json::parse(in).contains("practical"));
+    }
+    read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK_FALSE(read->strength.practical);
 }
 
 TEST_CASE("maia play: its strength's words and tag, a game against it kept and read back") {

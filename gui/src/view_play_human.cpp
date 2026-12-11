@@ -12,10 +12,12 @@
 #include <imgui.h>
 
 #include "app.hpp"
+#include "endgames.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
 #include "maia_play.hpp"
+#include "tablebases.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
 
@@ -263,6 +265,63 @@ void App::drawPlayBands(PlaySettings& s, bool& changed) {
         drawMaiaDownload(band, false);  // the other bands still coming, or how the download ended
     }
     ui::endCard();
+}
+
+// ---------------------------------------------------------------------------
+// An engine playing for practical chances (#129, point 5)
+
+void App::drawPlayChances(const EngineEntry& engine) {
+    const ui::TopicRegion topic(guide::topics::PracticalChances);
+    ui::beginCard("##play_strength");
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+    ImGui::TextUnformatted(TR("Its strength"));
+    ImGui::PopFont();
+    ImGui::PushTextWrapPos();
+    wrapped(
+        TR("Full strength: it does not try to play worse, only to choose, among the moves that are as good, the "
+           "hardest one for you."));
+    const int band = humanBand();
+    wrapped(maiaPresent(band) ? trf("Your replies are weighed by Maia {}: each by the share of the players of {} who "
+                                    "would play it.",
+                                    band, band)
+                              : trf("Each of your replies counts one; with the Maia {} network in your profile (Like "
+                                    "a human), each would count by the share of the players of {} who would play it.",
+                                    band, band),
+            true);
+    wrapped(TR("Its time: what it would take for the move anyway, a third to find the moves as good as its best, the "
+               "rest to weigh your replies to each; with 5 pieces or fewer and the tables on your disk, an instant. It "
+               "does not think on your time."),
+            true);
+    const bool lines = std::any_of(engine.uci_options.begin(), engine.uci_options.end(), [](const UciOptionInfo& o) {
+        return o.name == "MultiPV" && o.type == "spin" && o.max != "1";
+    });
+    if (!lines) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
+        wrapped(
+            trf("{} has no MultiPV setting: it cannot list the moves as good as its best, and plays its best "
+                "move. An engine of the picker has one (Gaia, Stockfish…).",
+                engine.name));
+        ImGui::PopStyleColor();
+    }
+    ImGui::PopTextWrapPos();
+    ui::endCard();
+}
+
+void App::chancesSetup(BoardMatchSetup& setup) {
+    auto& c = setup.chances;
+    c.on    = true;
+    // The user's replies weighed by the band's network, when it is in the profile; nothing is downloaded for it.
+    if (const int band = humanBand(); maiaPresent(band)) c.maia = maiaNetwork(storage_.root(), band);
+    // The disk's tables, from the game's thread under their lock: not while a tournament of this process holds them.
+    const auto paths = endgameTablesPaths();
+    if (!paths.empty() && diskTablesPieces() >= 3) {
+        c.tables_off = chances_tables_off_;
+        c.tables_off->store(diskTablesLocked());
+        c.tables = [paths](const chess::Board& board) -> std::optional<lichess::Tablebase> {
+            const auto lock = lockSyzygy();
+            return probeDiskTables(board, paths, false);
+        };
+    }
 }
 
 // ---------------------------------------------------------------------------

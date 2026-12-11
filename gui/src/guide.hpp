@@ -169,6 +169,11 @@ inline constexpr const char* TimeControls       = "time-controls";
 // serve (the endgames' defender, the Board's "played at" column). Added to allTopics() by the guide's commit of
 // batch 9.
 inline constexpr const char* HumanLike          = "human-like";
+// An engine that plays for practical chances (#129): the rule (the moves that keep the evaluation, the user's replies
+// that lose, weighed by Maia when a network is there; no repetition, no dead draw, no material given back while it is
+// not worse), its time, where it serves (the Play page, "Play this position", the endgames' opponent). Added to
+// allTopics() by the guide's commit of batch 9.
+inline constexpr const char* PracticalChances   = "practical-chances";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

@@ -319,6 +319,12 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
                 return maiaMove(*net, start, moves);
             };
     }
+    // An engine playing for practical chances (#129): at full strength, its time weighing the user's replies, not
+    // pondering.
+    if (kept.strength.practical) {
+        setup.ponder = false;
+        chancesSetup(setup);
+    }
     // The engine's openings, asked from the game's thread.
     std::string text, tag, note;
     uint64_t least = 1;
@@ -414,7 +420,9 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         kept.settings.goal_moves = start->moves;
     }
     kept.engine    = engine.name;
-    kept.strength  = human ? Strength{0, 0, band} : strengthFor(s, engine);
+    kept.strength  = human                         ? Strength{0, 0, band}
+                     : s.way == PlayWay::Practical ? Strength{0, 0, 0, true}  // full strength (#129)
+                                                   : strengthFor(s, engine);
     kept.white     = white;
     kept.chess960  = !start && s.from_board && board_.chess960;
     kept.start_fen = fen;
@@ -539,6 +547,8 @@ void App::pollEngineGame() {
             training_->stopReview();
         }
     }
+    // The disk's tables, held by a tournament of this process: not probed by an engine playing for practical chances.
+    chances_tables_off_->store(diskTablesLocked());
     if (!engine_game_) return;
     auto& g = *engine_game_;
     auto& b = board_;
@@ -1735,8 +1745,13 @@ void App::drawEngineGameEnd() {
                     "{} positions played with a goal, counted apart: {} reached.", tally.with_goal, tally.with_goal,
                     tally.goals_reached),
                 true);
-    wrapped(TR("The next level is chosen here; nothing goes up by itself."), true);
-    if (const int at = g.kept.strength.maia; at > 0) {
+    wrapped(g.kept.strength.practical
+                ? TR("It plays at full strength: no level to choose. The Play page changes its way of playing.")
+                : TR("The next level is chosen here; nothing goes up by itself."),
+            true);
+    if (g.kept.strength.practical) {
+        // At full strength (#129): nothing to choose.
+    } else if (const int at = g.kept.strength.maia; at > 0) {
         // The human-like opponent (#129): the bands around this one's.
         bool first = true;
         for (const int d : {-100, 0, 100}) {
@@ -1773,7 +1788,9 @@ void App::drawEngineGameEnd() {
             const auto label = strengthText(level);
             if (!first) ImGui::SameLine(0, px(4));
             first = false;
-            if (chip(label.c_str(), s.engine == engine->name && next == level, strengthTag(level).c_str())) {
+            if (chip(label.c_str(), s.way == PlayWay::Engine && s.engine == engine->name && next == level,
+                     strengthTag(level).c_str())) {
+                s.way    = PlayWay::Engine;  // an engine at that level (#129)
                 s.engine = engine->name;
                 s.full   = false;
                 if (level.elo > 0) s.elo = level.elo;
@@ -1867,10 +1884,6 @@ void App::drawPlayEngine() {
         endTinted();
         ImGui::Dummy(ImVec2(0, px(6)));
     }
-    if (engines_.empty()) {
-        drawFirstEngineCard(TR("A game against an engine needs one in your library."));
-        return;
-    }
     // The engine chosen, else the analysis's, else the first one.
     const EngineEntry* engine = engineNamed(s.engine);
     if (!engine || engine->inactive) {
@@ -1883,8 +1896,19 @@ void App::drawPlayEngine() {
             changed  = true;
         }
     }
-    if (!engine) {
-        wrapped(TR("Every engine of your library is set aside: bring one back on the Engines page."), true);
+    // Without an engine, the way of playing all the same (#129): like a human needs none, the others one.
+    const bool human = s.way == PlayWay::Human;
+    if (!engine && !human) {
+        drawPlayOpponent(s, changed);
+        ImGui::Dummy(ImVec2(0, px(4)));
+        if (engines_.empty()) {
+            drawFirstEngineCard(TR("A game against an engine needs one in your library."));
+        } else {
+            ImGui::PushTextWrapPos();
+            wrapped(TR("Every engine of your library is set aside: bring one back on the Engines page."), true);
+            ImGui::PopTextWrapPos();
+        }
+        if (changed) savePlaySettings();
         return;
     }
     const auto lock  = playLock();
@@ -1897,7 +1921,12 @@ void App::drawPlayEngine() {
         drawPlayOpponent(s, changed);
         ImGui::Dummy(ImVec2(0, px(4)));
         if (const auto* chosen = engineNamed(s.engine)) engine = chosen;
-        drawPlayStrength(s, *engine, changed);
+        if (human)
+            drawPlayBands(s, changed);  // the rating bands (#129)
+        else if (s.way == PlayWay::Practical)
+            drawPlayChances(*engine);  // at full strength (#129)
+        else
+            drawPlayStrength(s, *engine, changed);
         ImGui::Dummy(ImVec2(0, px(4)));
         drawPlayOpenings(s, changed);
         ImGui::TableNextColumn();
@@ -1921,9 +1950,10 @@ void App::drawPlayEngine() {
         std::string why;
         bool ready = !playStartFen(s, s.colour == 1 ? chess::Color::WHITE : chess::Color::BLACK, &why).empty();
         if (ready && s.colour == 2) ready = !playStartFen(s, chess::Color::WHITE, &why).empty();
-        // The human-like opponent (#129): its network first; one thread, no pondering.
-        const bool human = s.way == PlayWay::Human;
-        const int band   = human ? humanBand() : 0;
+        // The human-like opponent (#129): its network first; one thread, no pondering. Nor does an engine playing for
+        // practical chances ponder.
+        const int band     = human ? humanBand() : 0;
+        const bool ponders = s.ponder && s.way == PlayWay::Engine;
         if (ready && human && !maiaPresent(band)) {
             ready = false;
             why   = trf("Maia {} is downloaded first: Enter, or a button of its strength card.", band);
@@ -1937,7 +1967,7 @@ void App::drawPlayEngine() {
         // Thinking on the user's time (#218), its threads are busy then too: the game holds them throughout.
         ImGui::TextDisabled(
             "%s", human ? trf("Enter · counts in the core budget: Maia, one thread of {}", topology_.logical).c_str()
-                  : s.ponder
+                  : ponders
                       ? trf("Enter · counts in the core budget: {} of {} threads, busy on your "
                             "time too (ponder)",
                             need, topology_.logical)
@@ -1958,7 +1988,9 @@ void App::drawPlayEngine() {
             ImGui::PopStyleColor();
         }
         // The user's games against that engine at that level.
-        const auto strength = human ? Strength{0, 0, band} : strengthFor(s, *engine);
+        const auto strength = human                         ? Strength{0, 0, band}
+                              : s.way == PlayWay::Practical ? Strength{0, 0, 0, true}
+                                                            : strengthFor(s, *engine);
         const auto opponent = human ? fmt::format("Maia {}", band) : engine->name;
         const auto tally    = playTally(playedGames(), opponent, strengthTag(strength));
         if (tally.games > 0 && human)
@@ -2023,6 +2055,14 @@ void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
             ImGui::SameLine();
             ImGui::TextDisabled("· %s", how(*e).c_str());
         }
+    }
+    if (active.empty()) {
+        // No engine (#129): like a human needs none.
+        ImGui::PushTextWrapPos();
+        wrapped(engines_.empty() ? TR("No engine in your library: “Like a human” needs none.")
+                                 : TR("Every engine of your library is set aside: “Like a human” needs none."),
+                true);
+        ImGui::PopTextWrapPos();
     }
     drawPlayWay(s, changed);  // its way of playing (#129)
     ui::endCard();
@@ -2272,8 +2312,9 @@ void App::drawPlayYou(PlaySettings& s, bool& changed) {
             "it too, and a move past it loses on time; unticked, you play without a clock."));
     }
     clock_topic.reset();
-    // Pondering (point 22): off by default; not for the human-like opponent, which does not search (#129).
-    if (s.way != PlayWay::Human) {
+    // Pondering (point 22): off by default; not for the human-like opponent, which does not search, nor for an engine
+    // playing for practical chances, whose time goes to the user's replies (#129).
+    if (s.way == PlayWay::Engine) {
         if (ImGui::Checkbox(TR("It thinks on your time (ponder)"), &s.ponder)) changed = true;
         tip(
             TR("Stronger at the same time control: after its move it searches on the reply it expects, its threads "

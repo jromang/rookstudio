@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <deque>
+#include <map>
 
 #include <engine/uci_engine.hpp>
 #include <tour/engine_text.hpp>
@@ -14,6 +15,7 @@
 #include <fmt/include/fmt/format.h>
 
 #include "board_text.hpp"
+#include "endgames.hpp"
 #include "engines.hpp"
 #include "i18n.hpp"
 
@@ -261,6 +263,16 @@ std::optional<int64_t> clockAllowance(const GameClock& c, int made, int64_t left
     return left + clockDelayMs(c, made);
 }
 
+int64_t clockMoveMs(const GameClock& c, int made, int64_t left) {
+    if (c.none) return 0;
+    if (c.move_s > 0) return msOf(c.move_s);
+    const auto at    = clockPeriodAt(c, made);
+    const int64_t of = at.to_go > 0 ? at.to_go + 2 : 40;
+    const auto more  = c.delay ? clockDelayMs(c, made) : clockIncMs(c, made);
+    const auto share = std::max<int64_t>(0, left) / of + more;
+    return std::min(share, std::max<int64_t>(0, left) / 2 + clockDelayMs(c, made));
+}
+
 int64_t clockRunning(const GameClock& c, int made, int64_t left, int64_t elapsed) {
     if (c.none) return left;
     return left - std::max<int64_t>(0, elapsed - clockDelayMs(c, made));
@@ -433,6 +445,7 @@ bool EnginePlayer::start(bool chess960, std::string& error,
     options_.clear();
     for (const auto& o : options)
         if (o.type != "button") options_.push_back(o.name);
+    option_infos_ = options;
     for (const auto& [name, value] : tour::forEngine(entry_.options)) {
         if (!has(name)) continue;
         if (std::any_of(more.begin(), more.end(), [&](const auto& m) { return m.first == name; })) continue;
@@ -513,6 +526,22 @@ bool EnginePlayer::has(const std::string& option) const {
     return std::find(options_.begin(), options_.end(), option) != options_.end();
 }
 
+void EnginePlayer::setOption(const std::string& name, const std::string& value) {
+    if (has(name) && process_.running()) (void)process_.send("setoption name " + name + " value " + value);
+}
+
+int EnginePlayer::optionMax(const std::string& option) const {
+    for (const auto& o : option_infos_) {
+        if (o.name != option || o.type != "spin") continue;
+        try {
+            return std::stoi(o.max);
+        } catch (const std::exception&) {
+            return 0;
+        }
+    }
+    return 0;
+}
+
 void EnginePlayer::quit() {
     if (process_.started()) process_.stop(std::chrono::milliseconds(500));
 }
@@ -557,6 +586,157 @@ bool EnginePlayer::waitFor(std::string_view word, Clock::time_point deadline,
         const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - Clock::now());
         process_.wait(std::clamp(left, std::chrono::milliseconds(1), std::chrono::milliseconds(50)));
     }
+}
+
+ChancesSearch chancesSearch(EnginePlayer& engine, const BoardMatchSetup::Chances& chances, const std::string& start_fen,
+                            bool chess960, std::span<const chess::Move> played, int64_t time_ms,
+                            std::chrono::milliseconds budget, const std::function<bool()>& hurried,
+                            const std::string& normal_go) {
+    ChancesSearch out;
+    const auto began   = Clock::now();
+    const auto elapsed = [&] { return std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - began); };
+    const auto left    = [&] { return std::max(std::chrono::milliseconds(1), budget - elapsed()); };
+    chess::Board start;
+    start.set960(chess960);
+    start.setFen(start_fen);
+    auto board = start;
+    std::vector<std::string> line;
+    for (const auto m : played) {
+        line.push_back(chess::uci::moveToUci(m, chess960));
+        board.makeMove<true>(m);
+    }
+    const auto history    = positionKeys(start, played);
+    const auto positionOf = [&](const std::string& then) {
+        std::string position = "position fen " + start_fen;
+        if (!line.empty() || !then.empty()) position += " moves";
+        for (const auto& m : line) position += " " + m;
+        if (!then.empty()) position += " " + then;
+        return position;
+    };
+    const auto finish = [&] {
+        out.took_ms = elapsed().count();
+        return out;
+    };
+    // Its move as any engine's: lost by the tables, without MultiPV, a single move, too little time. Late, its move
+    // taken all the same: at a fixed time a move its time is a limit of its search; with a clock, the game sees it
+    // lost.
+    const auto asAny = [&] {
+        out.move = engine.go(positionOf({}), normal_go, left(), [&](const std::string& l) { out.info = l; }, true);
+        return finish();
+    };
+    // Maia's shares of the user's replies after a move of its.
+    RepliesShares shares;
+    if (chances.maia)
+        shares = [&](chess::Move m) -> std::optional<study::MaiaEval> {
+            std::vector<chess::Move> after(played.begin(), played.end());
+            after.push_back(m);
+            return chances.maia->evaluate(start, after);
+        };
+    const bool tables    = chances.tables && !(chances.tables_off && chances.tables_off->load());
+    const auto tablesSay = [&](const chess::Board& b) -> std::optional<lichess::Tablebase> {
+        if (!tables || piecesOf(b) > CHANCES_TABLES_PIECES || !b.castlingRights().isEmpty()) return std::nullopt;
+        return chances.tables(b);
+    };
+    // The tables, at once: their practical choice while not lost.
+    if (const auto answer = tablesSay(board)) {
+        const auto result = outcomeResult(answer->outcome);
+        if (!result || *result < 0) return asAny();
+        if (auto pick = tablesChance(board, history, *answer, tablesSay, shares)) {
+            out.move     = pick->uci;
+            out.tables   = true;
+            out.searched = true;
+            out.choice   = std::move(pick->choice);
+            out.moves    = std::move(pick->moves);
+            // A draw kept says its score (the engine takes a draw offered on it); a win says none.
+            if (*result == 0) out.info = "info depth 1 score cp 0 pv " + *out.move;
+            return finish();
+        }
+    }
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, board);
+    const int most = engine.optionMax("MultiPV");
+    // Some margin for the searches' own overheads (the engine told, its answer read).
+    const int64_t target = time_ms * 9 / 10;
+    if (most < 2 || legal.size() < 2 || target < CHANCES_LEAST_MS) return asAny();
+    // Its MultiPV given back once the choice is made, however it ends.
+    std::string kept = "1";
+    for (const auto& [name, value] : engine.entry().options)
+        if (name == "MultiPV") kept = value;
+    struct Restore {
+        EnginePlayer& engine;
+        const std::string& value;
+        ~Restore() { engine.setOption("MultiPV", value); }
+    } restore{engine, kept};
+
+    // Its lines.
+    const int k = std::min({static_cast<int>(legal.size()), CHANCES_LINES, most});
+    engine.setOption("MultiPV", std::to_string(k));
+    std::vector<AnalysisLine> lines;
+    std::map<std::string, std::string> said;  // each move's last info line, by its move
+    const auto first = std::max<int64_t>(1, static_cast<int64_t>(static_cast<double>(target) * CHANCES_FIRST_SHARE));
+    const auto best  = engine.go(
+        positionOf({}), fmt::format("go movetime {}", first), left(),
+        [&](const std::string& l) {
+            if (!takeInfoLine(lines, l, k)) return;
+            const auto parsed = fastchess::engine::UciEngine::parseInfo(l);
+            if (!parsed.pv.empty()) said[parsed.pv.front()] = l;
+        },
+        true);
+    out.lines_ms = elapsed().count();
+    if (!best) return finish();  // interrupted
+    out.searched = true;
+    out.moves    = chanceMovesOfLines(board, lines);
+    if (out.moves.empty()) {
+        out.move = best;
+        return finish();
+    }
+    // A capture into the tables' positions that they call a draw: a dead draw.
+    if (tables && piecesOf(board) > CHANCES_TABLES_PIECES) {
+        for (auto& m : out.moves) {
+            auto after = board;
+            after.makeMove<true>(chess::uci::uciToMove(board, m.uci));
+            if (const auto a = tablesSay(after); a && outcomeResult(a->outcome) == 0) m.dead_draw = true;
+        }
+    }
+    out.choice = chanceCandidates(out.moves, history);
+    // The first CHANCES_CANDIDATES in its order: each gets its share of the time.
+    if (out.choice.candidates.size() > static_cast<std::size_t>(CHANCES_CANDIDATES))
+        out.choice.candidates.resize(CHANCES_CANDIDATES);
+    // The user's replies to each candidate, every one, over the rest of its time.
+    if (out.choice.why == ChanceWhy::Chances) {
+        const auto n = out.choice.candidates.size();
+        for (std::size_t c = 0; c < n && !hurried(); ++c) {
+            auto& m         = out.moves[out.choice.candidates[c]];
+            const auto move = chess::uci::uciToMove(board, m.uci);
+            auto after      = board;
+            after.makeMove<true>(move);
+            chess::Movelist replies;
+            chess::movegen::legalmoves(replies, after);
+            if (replies.empty()) {
+                m.weighed = true;
+                continue;
+            }
+            const auto rest = std::max<int64_t>(1, (target - elapsed().count()) / static_cast<int64_t>(n - c));
+            const int r     = std::min(static_cast<int>(replies.size()), most);
+            engine.setOption("MultiPV", std::to_string(r));
+            std::vector<AnalysisLine> theirs;
+            const auto got = engine.go(
+                positionOf(m.uci), fmt::format("go movetime {}", rest), left(),
+                [&](const std::string& l) { (void)takeInfoLine(theirs, l, r); }, true);
+            if (!got) {
+                if (hurried()) break;
+                return finish();  // interrupted
+            }
+            m.replies = chanceRepliesOfLines(theirs);
+            if (shares)
+                if (const auto eval = shares(move)) weighReplies(m.replies, *eval, after);
+            m.weighed = true;
+        }
+    }
+    chooseChance(out.moves, out.choice);
+    out.move = out.moves[out.choice.index].uci;
+    if (const auto it = said.find(*out.move); it != said.end()) out.info = it->second;
+    return finish();
 }
 
 std::chrono::milliseconds inProcessPause(std::optional<int64_t> allowance) {
@@ -758,6 +938,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     in_process_start.setFen(setup.fen);
     // While the user plays, what the engine thinks is not shown: its scores come with the finished game.
     const bool hide = setup.human >= 0;
+    // An engine playing for practical chances (#129), the user's opponent.
+    const bool chances = setup.human >= 0 && setup.chances.on && !in_process;
     // Thinking on the user's time (#218): its Ponder option, when it has one.
     std::vector<std::pair<std::string, std::string>> more;
     if (setup.ponder && setup.human >= 0) more.emplace_back("Ponder", "true");
@@ -1013,6 +1195,18 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                         seat_.cv.wait_until(lock, until, [&] { return stopped() || move_now_; });
                     }
                     if (computed && !stopped()) move = computed->uci;
+                } else if (chances && engine_up && !player.human()) {
+                    // An engine playing for practical chances (#129): its move among those that keep its evaluation,
+                    // within the time it would take for it anyway.
+                    std::vector<chess::Move> line;
+                    line.reserve(game.moves.size());
+                    for (const auto& m : game.moves) line.push_back(m.move);
+                    const auto time  = std::max<int64_t>(0, clockMoveMs(controls[at], made[at], clock_ms[at]) - used);
+                    const auto found = chancesSearch(
+                        player.engine(), setup.chances, setup.fen, setup.chess960, line, time, budget,
+                        [this] { return move_now_.load(); }, go);
+                    move = found.move;
+                    if (!found.info.empty()) info(found.info);
                 } else if (ponder_hit && !player.human()) {
                     // The reply it expected: it goes on searching, its clock running from now.
                     ponder_hit = false;

@@ -1859,6 +1859,13 @@ class App {
     // their removal from it.
     void drawPlayWay(PlaySettings& s, bool& changed);
     void drawPlayBands(PlaySettings& s, bool& changed);
+    // An engine playing for practical chances (#129, point 5; view_play_human.cpp): the strength card says it plays at
+    // full strength, how the user's replies are weighed and its time. Its game's setup: the band's network when it is
+    // in the profile, the disk's tables when there are some (`chances_tables_off_` set while a tournament of this
+    // process holds them).
+    void drawPlayChances(const EngineEntry& engine);
+    void chancesSetup(BoardMatchSetup& setup);
+    std::shared_ptr<std::atomic<bool>> chances_tables_off_ = std::make_shared<std::atomic<bool>>(false);
     [[nodiscard]] std::optional<int> lichessRapidRating() const;
     [[nodiscard]] int humanBand();
     [[nodiscard]] bool maiaPresent(int band);

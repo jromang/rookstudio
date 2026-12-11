@@ -150,7 +150,7 @@ std::optional<EloRange> eloRange(const EngineEntry& engine) {
 std::span<const int> nodeSteps() { return NODE_STEPS; }
 
 std::span<const PlayWayInfo> playWays() {
-    static const std::array<PlayWayInfo, 2> ways = {{
+    static const std::array<PlayWayInfo, 3> ways = {{
         {PlayWay::Engine, N_("An engine"),
          N_("The best move at its strength, as before. Weakened, an engine plays strongly, then blunders all at once; "
             "“Like a human” plays rather the moves of a player of that level.")},
@@ -159,6 +159,10 @@ std::span<const PlayWayInfo> playWays() {
             "learnt from their games, a move in a few milliseconds, without searching. Nine networks, from 1100 to "
             "1900 (11.6 MB in all, licence GPL-3.0), downloaded at the first choice, with your agreement; never "
             "shipped with the program.")},
+        {PlayWay::Practical, N_("For practical chances"),
+         N_("At full strength. When several moves are as good (dozens at 0.00 in an endgame), it plays the one that "
+            "leaves you the most losing replies; while it is not worse, no repetition, no dead draw, no material given "
+            "back. The same choice serves the endgames of the training.")},
     }};
     return ways;
 }
@@ -189,6 +193,7 @@ void applyStrength(EngineEntry& engine, const Strength& strength) {
 
 std::string strengthText(const Strength& strength) {
     if (strength.maia > 0) return trf("like a player of {}", strength.maia);
+    if (strength.practical) return TR("full strength, for practical chances");
     if (strength.elo > 0) return trf("Elo {}", strength.elo);
     if (strength.nodes > 0)
         return trn("{} node a move", "{} nodes a move", strength.nodes, ui::exactCount(strength.nodes));
@@ -197,6 +202,7 @@ std::string strengthText(const Strength& strength) {
 
 std::string strengthTag(const Strength& strength) {
     if (strength.maia > 0) return fmt::format("Maia {}", strength.maia);
+    if (strength.practical) return "full, practical chances";
     if (strength.elo > 0) return fmt::format("UCI_Elo {}", strength.elo);
     if (strength.nodes > 0) return fmt::format("nodes {}", strength.nodes);
     return "full";
@@ -538,6 +544,7 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
     if (g.pauses > 0) j["pauses"] = g.pauses;
     if (g.counted) j["counted"] = true;
     if (g.strength.maia > 0) j["maia"] = g.strength.maia;  // a human-like opponent (#129)
+    if (g.strength.practical) j["practical"] = true;       // an engine playing for practical chances (#129)
     if (g.goal.on()) {
         // A position played with a goal (#208): the goal followed so far, the moves graded.
         nlohmann::json goal = {{"goal", g.goal.goal},
@@ -566,6 +573,7 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.strength.elo   = j.value("elo", 0);
         g.strength.nodes = j.value("nodes", uint64_t{0});
         g.strength.maia  = j.value("maia", 0);
+        g.strength.practical = j.value("practical", false);
         g.openings_tag   = j.value("openings", std::string());
         g.openings_text  = j.value("openings_text", std::string());
         g.white          = j.value("white", true);

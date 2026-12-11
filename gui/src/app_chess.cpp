@@ -1815,6 +1815,35 @@ bool App::applyChessFocusWord(const std::string& w) {
         play_part_         = 0;
         if (w == "play-human-start") startEngineGame();
     });
+    words.on({"play-practical", "play-practical-start"}, [&] {
+        // The Play page with "For practical chances" chosen (#129); play-practical-start: a game against it started.
+        playSettings().way = PlayWay::Practical;
+        page_              = Page::Play;
+        play_part_         = 0;
+        if (w == "play-practical-start") startEngineGame();
+    });
+    words.on({"play-practical=*"}, [&] {
+        // play-practical=FEN: a game against the engine playing for practical chances (#129) from FEN, the engine to
+        // move there, the user the other side, without a goal.
+        ReplayGame start;
+        start.start_fen = w.substr(15);
+        openOnBoard(start, 0, false, "–", false);
+        auto& s      = playSettings();
+        s.way        = PlayWay::Practical;
+        s.from_board = true;
+        s.goal       = PlayGoal::None;
+        s.handicap   = Handicap::None;
+        s.colour     = chess::Board(start.start_fen).sideToMove() == chess::Color::WHITE ? 1 : 0;
+        if (!engineNamed(s.engine))
+            for (const auto& e : engines_)
+                if (!e.inactive) {
+                    s.engine = e.name;
+                    break;
+                }
+        page_      = Page::Play;
+        play_part_ = 0;
+        startEngineGame();
+    });
     words.on({"play-band=*"}, [&] { playSettings().band = std::atoi(w.c_str() + 10); });  // a band chosen (#129)
     words.on({"play-engine-way"}, [&] { playSettings().way = PlayWay::Engine; });         // an engine again (#129)
     words.on({"engines-maia-remove"}, [&] { maia_.removing = true; });  // the networks' removal asked (#129)

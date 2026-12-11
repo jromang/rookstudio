@@ -153,7 +153,7 @@ std::span<const int> nodeSteps() { return NODE_STEPS; }
 std::span<const PlayWayInfo> playWays() {
     static const std::array<PlayWayInfo, 4> ways = {{
         {PlayWay::Engine, N_("An engine"),
-         N_("The best move at its strength, as before. Weakened, an engine plays strongly, then blunders all at once; "
+         N_("The best move at its strength. Weakened, an engine plays strongly, then blunders all at once; "
             "“Like a human” plays rather the moves of a player of that level.")},
         {PlayWay::Human, N_("Like a human"),
          N_("Maia {0} plays the move a player of {0} on Lichess would play, mistakes included: a small network that "

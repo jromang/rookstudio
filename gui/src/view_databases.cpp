@@ -2479,6 +2479,7 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", TR("The games of these rules only: standard chess, Chess960, or one of "
                                            "Lichess's variants (its Variant tag)."));
+            ui::topic(guide::topics::Variants);
         }
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + label_w);
         ImGui::Checkbox(TR("Damaged games only"), &p.damaged);

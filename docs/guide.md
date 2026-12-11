@@ -75,7 +75,7 @@ A navigation rail on the left leads to the pages of the [view](#views) shown, in
 | Databases | Your game databases: import, the game list, the searches |
 | Openings | Your repertoires, their coverage and their gaps |
 | Training | The day's review, Lichess's puzzles, your mistakes as exercises, guessing the moves, endgames against the tables, mates, board vision (see [The Training page](#the-training-page)) |
-| Play | A game against an engine of the library at the strength you choose, with its openings and a handicap, and your games on Lichess, both played on the Board page (see [The Play page](#the-play-page)) |
+| Play | A game against an engine of the library or a human-like opponent at the strength you choose, with its openings, a time control, chess's rules or a variant's; a tournament of your own among engines; and your games on Lichess, all played on the Board page (see [The Play page](#the-play-page)) |
 | Lichess | Your Lichess account, a player's games, the official broadcasts, what the analysis may ask Lichess |
 | Engines | The engine library: options, checks, groups, reference Elo, import of other programs' lists, the popular engines |
 | Books | The opening book library, and the openings of each book with what is wrong with them |
@@ -309,9 +309,9 @@ Each choice is seen at once on the small board beside them and on the Board page
 In a view for study, *Appearance* > *Sounds* replaces the move sounds' line with a table. *Sounds in your games*
 turns them on (off at first), with their *Volume*; then each sound is ticked where it is heard:
 
-- the sounds: *A move* (a knock), *A capture* (heavier), *A check* (sharper), *The clock running low* (two ticks,
-  once a game, under a tenth of your time or ten seconds) and *The end of the game* (two soft falling notes); *Try*
-  plays each;
+- the sounds: *A move* (a knock), *A capture* (heavier), *A check* (sharper), *The clock running low* (two ticks, once a
+  game, under a tenth of your time or ten seconds; not at a fixed time a move, nor without a clock) and *The end of the
+  game* (two soft falling notes); *Try* plays each;
 - the places: *Live, big screen* (the game followed, as before), *Study Board* (the moves played and gone through
   forward; off at first), *Against an engine*, *On Lichess* and *Training*.
 
@@ -389,8 +389,9 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Escape</kbd> | The Board page | The game back after a line was shown; put down the piece picked up; a game followed from a mosaic: back to the mosaic |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | A view for study | Open a PGN file on the Board page; a new game there |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | A view for study | The recent games; letting Ctrl go opens the one chosen |
-| <kbd>Enter</kbd> | The Home page | Resume the game on the board |
+| <kbd>Enter</kbd> | The Home page | Resume the game on the board; with a tournament of your own waiting: its card on the Play page |
 | A letter of a move | The study Board | Type the move: the legal moves that begin so are offered, in the letters of the interface's language or in English ones; <kbd>↑</kbd> <kbd>↓</kbd> choose, Enter plays it |
+| <kbd>@</kbd>, a piece's letter then <kbd>@</kbd> | A crazyhouse game on the Board | Type a drop: `@d6` a pawn, `N@d4` a knight, in the interface's letters too |
 | A figure | The study Board | The move field, for a clock time after the move (`1:12`, `+3:40`) or the result (`1-0`, `0-1`, `1/2`) |
 | <kbd>Tab</kbd> | The move field, *Not a legal move here* | Keep the move as written, at the end of a line: it waits in orange to be repaired |
 | <kbd>Enter</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Escape</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | The repair panel of the moves waiting | Take the move chosen; choose one; leave them waiting; take the repair back |
@@ -467,11 +468,17 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Escape</kbd> | An endgame against the tables | Take back a move, the next hint (the right move at the last step), stop |
 | <kbd>Enter</kbd> | An endgame against the tables | After a fault: take it back; at the end: again, or the next |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | Board vision | Start, go on; stop |
-| <kbd>Enter</kbd> | The Play page | Play a game against the engine chosen |
+| <kbd>Enter</kbd> | The Play page | Play a game against the engine chosen; download Maia's networks or Fairy-Stockfish when the page offers them |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The history of your rating against engines | Choose a counted game on the chart; open it on the Board; back to the Play page |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | A game against an engine | Take back your last move; the next hint |
-| <kbd>Enter</kbd> | A game against an engine | Confirm *Resign…*; resume a game kept when RookStudio closed; once it is over, review it (with a goal: play the position again) |
+| <kbd>P</kbd> | A game against an engine | Pause it, both clocks stopped; again: resume it (a game kept paused too) |
+| <kbd>Alt</kbd>+<kbd>M</kbd> | A game against an engine | Make the engine move now, while it searches |
+| <kbd>Enter</kbd> | A game against an engine | Confirm *Resign…*; resume a game kept when RookStudio closed; once it is over, review it (with a goal: play the position again; a tournament's game: the next game) |
+| <kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Enter</kbd> | The end of a game leaving you tactics | Choose a tactic it left you; open its position on the Board |
 | <kbd>Escape</kbd>, <kbd>Enter</kbd> | A move held by the warning | Think again; play it anyway |
 | <kbd>Escape</kbd> | A position played with a goal | Give up the goal |
+| <kbd>Enter</kbd> | The Play page, a tournament of your own | Start the tournament proposed; play your next game (back to it, or resume it) |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | Giving up a tournament of your own | Give it up; keep playing |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | The Play page, on Lichess | Accept the challenge received, else seek a game; call the seek or the challenge back |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | A game on Lichess | Send the correspondence move waiting, confirm *Resign…*; take back the move waiting or made in advance |
 | <kbd>Enter</kbd> | The Play page, Lichess's tournaments | Join the arena or the Swiss tournament shown (the first time: allow it on Lichess) |
@@ -549,24 +556,29 @@ A view's **Home** page gathers the view's pages in cards, what runs first:
   arena* and *Pause* (Alt+P); a Swiss tournament you joined, its round (see [Arenas and Swiss
   tournaments](#arenas-and-swiss-tournaments)).
 - **Resume where you were**, when the view holds the Board: the game on the board at its move, on a small board, where
-  it comes from (its database and number, its place in a filter, or its file), its comments, and whether it has
-  changes not saved yet. *Resume* (Enter) goes back to it; Ctrl+Tab lists the recent games.
+  it comes from (its database and number, its place in a filter, or its file), its comments, and whether it has changes
+  not saved yet. *Resume* (Enter) goes back to it (while a tournament of your own waits, Enter leads to the tournament
+  instead); Ctrl+Tab lists the recent games.
 - What to start, each with its key: *Open a PGN…* (Ctrl+O), *Paste a game or a FEN* (Ctrl+V), *New game* (Ctrl+N),
   *Import into a database…*, *Play against an engine* (the Play page), *New tournament*: those of the view's pages.
 - The tournaments running, as on the Tournaments page, when the view holds Tournaments.
 - **Recently**: the games opened on the board, a click reopening one with its changes.
 - **My databases**: each with its games and the state of its opening tree, the import running, *+ Import…*, and the
   tournaments read without a copy (see [Databases](#databases)).
+- **Against engines**: your rating against engines, from 5 counted games, beside the Lichess ratings when the Lichess
+  card shows them, else alone; a click opens its history (see [Your rating against
+  engines](#your-rating-against-engines)).
 - **Lichess**: the account, a player's games with *Sync*, the new games counted if you chose it, the broadcasts
   live (see [The Lichess page](#the-lichess-page)).
 - **In progress**: a game on Lichess played from RookStudio (*Back to the game*) and the challenges received (see [On
-  Lichess](#on-lichess)), your Lichess bot online and its game (see [A Lichess bot](#a-lichess-bot)), your engines
-  serving lichess.org's analysis board (see [Your engine on lichess.org](#your-engine-on-lichessorg)), the game's
-  analysis, the position's, an import, the assistant (its download, its model
-  loaded, *Unload*), a series of puzzles, a session of exercises, a course, a calculation exercise, a game guessed, an
-  endgame or a vision exercise under way, the search for exercises in a database, and what the day's review has
-  due, in one count, a click reviewing it all (see [The day's review](#the-days-review)); under it, once, a level of an
-  achievement earned today (see [Achievements](#achievements)).
+  Lichess](#on-lichess)), the tournaments of your own waiting, where each stands, Enter leading to the first (see [A
+  tournament of your own](#a-tournament-of-your-own)), your Lichess bot online and its game (see [A Lichess
+  bot](#a-lichess-bot)), your engines serving lichess.org's analysis board (see [Your engine on
+  lichess.org](#your-engine-on-lichessorg)), the game's analysis, the position's, an import, the assistant (its
+  download, its model loaded, *Unload*), a series of puzzles, a session of exercises, a course, a calculation exercise,
+  a game guessed, an endgame or a vision exercise under way, the search for exercises in a database, and what the day's
+  review has due, in one count, a click reviewing it all (see [The day's review](#the-days-review)); under it, once, a
+  level of an achievement earned today (see [Achievements](#achievements)).
 
 The search button at the top, or Ctrl+K, finds a command, a game, a database.
 
@@ -680,16 +692,21 @@ sent with `setoption` at the start of every game. `Threads` and `Hash` come firs
 
 ### Popular engines
 
-*Popular engines…*, beside *Add…*, lists the strongest engines whose authors publish builds for Linux, Windows and
-macOS on GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder, Stormphrax,
-Viridithas), each at its latest version, with the file this processor runs (the fastest of its builds that the
-processor supports: AVX2, BMI2, AVX-512, a build made for its Zen generation…), its size and its licence. *Add*
-downloads it from its author's release, checks it against the SHA-256 hash GitHub publishes, takes it out of its
-archive, starts it once (`uci`) and adds it to the library, each version in a folder of its own in the profile's
-`engines` folder; a file that does not start is replaced by the next build. *Cancel* stops a download, and the next
-try goes on from where it stopped. The list comes from a catalogue kept in RookStudio's repository, read again once
-a day, the program's own copy otherwise. What leaves the machine: the catalogue, a request to api.github.com per
-engine (kept a day), and the file chosen; only while the page is open or an engine is added.
+*Popular engines…*, beside *Add…*, lists the strongest engines whose authors publish builds for Linux, Windows and macOS
+on GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder, Stormphrax, Viridithas), and
+Fairy-Stockfish, which plays Lichess's variants (for Linux and Windows; see [Chess variants](#chess-variants)), each at
+its latest version, with the file this processor runs (the fastest of its builds that the processor supports: AVX2,
+BMI2, AVX-512, a build made for its Zen generation…), its size and its licence. *Add* downloads it from its author's
+release, checks it against the SHA-256 hash GitHub publishes (or the catalogue's, when GitHub gives none), takes it out
+of its archive, starts it once (`uci`) and adds it to the library, each version in a folder of its own in the profile's
+`engines` folder; a file that does not start is replaced by the next build. *Cancel* stops a download, and the next try
+goes on from where it stopped. The list comes from a catalogue kept in RookStudio's repository, read again once a day,
+the program's own copy otherwise. What leaves the machine: the catalogue, a request to api.github.com per engine (kept a
+day), and the file chosen; only while the page is open or an engine is added.
+
+Under the engines, the card of Maia's networks, the human-like opponent's (see [A human-like
+opponent](#a-human-like-opponent)): its nine bands from 1100 to 1900, each with its size or *in your profile*, *Download
+the nine · 11.6 MB* (or the bands missing), and *Remove…*, which says what goes before deleting them from the profile.
 
 An engine added this way follows its new versions: they are looked for once a day when the Engines page opens (or
 only when *Popular engines…* opens, in *Settings*), and shown above the list with *Update*. The new version goes in a
@@ -1130,6 +1147,8 @@ moves when it is let go.
   king and the rook are where they need to be), the en passant square (only behind a pawn that just moved two
   squares) and Chess960. The FEN below follows the board, and a FEN typed there sets it. *Done* is offered once the
   position can be played, and puts it on the board.
+- **A game of a variant** (its `Variant` tag one of Lichess's seven), or a FEN only a variant writes, opens by its rules
+  in a view for study: see [Chess variants](#chess-variants).
 - *Copy PGN* (at the right of the moves' tabs) copies the game shown, with its tags, its moves (the engines' scores
   as comments when it has them) and its variations. Ctrl+S, or *Save the game as PGN…* in the command palette,
   writes the same to a file. The comments, symbols ($1 or !?), arrows and coloured squares, clocks and evaluations
@@ -1148,12 +1167,12 @@ time of each move, book moves taking none.
 
 ### The analysis
 
-An engine of the library searches the position shown and follows the board. The card shows its engine, then one
-button with its *Threads*, *Hash* (0: the engine's own) and *Lines* (MultiPV), which a click opens: the analysis's
-own settings, kept for the next time, which change neither the engine of the library nor any tournament (the
-library's other option values are sent as a game sends them). At the right, the threads the Board page uses out of the
-machine's, in the warning colour while a tournament runs (its tooltip says how many threads the tournament's games
-take: the analysis competes with them).
+An engine of the library searches the position shown and follows the board (a variant's game, by an engine that knows
+the variant: see [Chess variants](#chess-variants)). The card shows its engine, then one button with its *Threads*,
+*Hash* (0: the engine's own) and *Lines* (MultiPV), which a click opens: the analysis's own settings, kept for the next
+time, which change neither the engine of the library nor any tournament (the library's other option values are sent as a
+game sends them). At the right, the threads the Board page uses out of the machine's, in the warning colour while a
+tournament runs (its tooltip says how many threads the tournament's games take: the analysis competes with them).
 
 The search shows as tiles (depth and seldepth, nodes, speed, time, tablebase hits, how full the hash is), the chances
 of a win, draw and loss when the engine gives them (`UCI_ShowWDL`), and each line: its score (White's, the best one
@@ -1428,13 +1447,15 @@ one that leaves the opponent the fewest good replies, by the engine: an engine o
 candidate's replies, and the table says how many hold (*2 of 31*). Never a losing move.
 
 The table gives each candidate, its evaluation by the engine (White's), its score against that level and its games
-there, the engine's best marked *best* and the practical move *practical*; on the board, the practical move is the blue
-arrow, the engine's best the grey one. A sentence sums it up, held to the figures: *The practical move: 4.Ng5 — 0.13
-from the engine's best, and 58 % expected at this level.* When the games show it, it goes on with the level's most
-played reply along the line and what punishes it, the engine's answer to it: *After 4…d5 5.exd5, the most played reply
-at 1500 is 5…Nxd5? (46 % for Black), which 6.Nxf7 punishes.* The practical moves need the analysis running (Alt+A).
-What leaves the machine: with a linked account, the position and the level, to Lichess's explorer; without one,
-nothing. Locked with the Analysis tab while one of your games is played on Lichess.
+there, the engine's best marked *best* and the practical move *practical*; once the Maia network of the Play page's band
+is in your profile, a column *Played at 1500* gives the share of that band's players who would play each candidate
+(*46 %*: 46 % of the players of 1500 would play it; see [A human-like opponent](#a-human-like-opponent)), Chess960
+aside. On the board, the practical move is the blue arrow, the engine's best the grey one. A sentence sums it up, held
+to the figures: *The practical move: 4.Ng5 — 0.13 from the engine's best, and 58 % expected at this level.* When the
+games show it, it goes on with the level's most played reply along the line and what punishes it, the engine's answer to
+it: *After 4…d5 5.exd5, the most played reply at 1500 is 5…Nxd5? (46 % for Black), which 6.Nxf7 punishes.* The practical
+moves need the analysis running (Alt+A). What leaves the machine: with a linked account, the position and the level, to
+Lichess's explorer; without one, nothing. Locked with the Analysis tab while one of your games is played on Lichess.
 
 ### The Board page's layout
 
@@ -2469,6 +2490,9 @@ database's opening tree is built, in the background.
 A file whose bytes are not text (a program, a picture, an archive the import does not know) is refused before it is
 read as a PGN: nothing is imported, and a new database made for it is not kept.
 
+The games of Lichess's variants (their `Variant` tag) are imported by their rules and keep their variant: see [Chess
+variants](#chess-variants).
+
 An EPD or FEN file (`.epd`, `.fen`) is taken too, imported or dropped: each position becomes a game that starts from
 it, its operations kept: `id` as the game's event, the comments `c0` to `c9` and the other operations (`bm`, `am`…) in
 its first comment. The lines that are not positions are told in the report.
@@ -2555,7 +2579,8 @@ database.
 ### Columns of the list
 
 *Columns…*, above the list, shows or hides the columns that are not there by default: site, round, annotator, opening,
-time control, notes, average Elo. Each database keeps its own columns, their order and their widths, as you leave them.
+time control, notes, average Elo, the variant (see [Chess variants](#chess-variants)). Each database keeps its own
+columns, their order and their widths, as you leave them.
 
 ### Marks and critical positions
 
@@ -2736,10 +2761,11 @@ or blitz tournament follows FIDE's rapid and blitz rules. A forfeit counts in th
 *Search* (Ctrl+F) opens the search panel beside the list, in seven tabs (Ctrl+Page Down and Ctrl+Page Up go from one
 to the next); the list follows each criterion as it is typed:
 
-- **Headers**: a player and their colour, the opponent, the event, the years, the ECO codes, the Elo of both players
-  at least, the result; the words of the comments (*every word* or *one of them*, *Whole words* or not, accents and
-  capitals aside), games *With* comments, variations or a symbol chosen in the list, the annotator and the round, the
-  moves at least and at most, the *Average Elo* of the two players at least, *Upsets* (the lower-rated player won by
+- **Headers**: a player and their colour, the opponent, the event, the years, the ECO codes, the Elo of both players at
+  least, the result, the variant (standard chess, Chess960 or one of Lichess's variants, see [Chess
+  variants](#chess-variants)); the words of the comments (*every word* or *one of them*, *Whole words* or not, accents
+  and capitals aside), games *With* comments, variations or a symbol chosen in the list, the annotator and the round,
+  the moves at least and at most, the *Average Elo* of the two players at least, *Upsets* (the lower-rated player won by
   at least so many points, 200 at first), and the material *At the end* (a rook, queen, minor-piece or pawn endgame,
   opposite-coloured bishops); *Damaged games only*;
 - **Position**: the Board page's position, or one set up (*Set up the pieces…*): its games are found in the
@@ -3538,19 +3564,19 @@ time](#hints-one-step-at-a-time)). Everything works offline; what goes to Liches
 
 ### The day's review
 
-*To review today* counts what each kind of training has due today, each with its spaced repetition (FSRS), in one
-queue: the mistakes of your games (see [Your mistakes as exercises](#your-mistakes-as-exercises)), with the moves
-missed in a guided visit and the moves of *Guess the moves* left without a point, the positions of your repertoires
-(their training stays on the Openings page, see [Training a repertoire](#training-a-repertoire)), the puzzles and the
-endgames you missed, the questions of the courses you missed (see [Courses](#courses)), the positions where a game
-played with a goal went wrong (see [Playing a position](#playing-a-position)) and the calculation exercises you missed
-(see [Calculation](#calculation)). *Review all* (Enter) takes them one after the other on the Board page: your mistakes
-due, the positions due of each repertoire, the puzzles to review, the endgames, the course questions, the moments of
-the played positions, then the calculation exercises. At the end of each, *Next: …* (Enter) goes on, *Back to the
-Training page* (Escape) stops there; what was answered is kept. Beside the button, the time it should take, from the
-pace of your answers; under it, what comes back tomorrow and within three days. When mistakes, puzzles or calculation
-exercises are due with other kinds, *Only my mistakes*, *Only the puzzles* and *Only the calculation exercises* review
-them alone.
+*To review today* counts what each kind of training has due today, each with its spaced repetition (FSRS), in one queue:
+the mistakes of your games (see [Your mistakes as exercises](#your-mistakes-as-exercises)), with the moves missed in a
+guided visit, the moves of *Guess the moves* left without a point and the tactics an engine left you and you missed (see
+[Tactics left to find](#tactics-left-to-find)), the positions of your repertoires (their training stays on the Openings
+page, see [Training a repertoire](#training-a-repertoire)), the puzzles and the endgames you missed, the questions of
+the courses you missed (see [Courses](#courses)), the positions where a game played with a goal went wrong (see [Playing
+a position](#playing-a-position)) and the calculation exercises you missed (see [Calculation](#calculation)). *Review
+all* (Enter) takes them one after the other on the Board page: your mistakes due, the positions due of each repertoire,
+the puzzles to review, the endgames, the course questions, the moments of the played positions, then the calculation
+exercises. At the end of each, *Next: …* (Enter) goes on, *Back to the Training page* (Escape) stops there; what was
+answered is kept. Beside the button, the time it should take, from the pace of your answers; under it, what comes back
+tomorrow and within three days. When mistakes, puzzles or calculation exercises are due with other kinds, *Only my
+mistakes*, *Only the puzzles* and *Only the calculation exercises* review them alone.
 
 The Home page's *In progress* has the same count (*35 to review today · Review all*), a click reviewing it all; so
 does Ctrl+K *Review all*.
@@ -4097,6 +4123,15 @@ among the recent games. You play from your side; the tables answer each move wit
 fewest good answers). Above the question: the tables' verdict now (*The tables: White wins*), and how far, the moves to
 mate when Lichess knows them, else the moves at most before a capture or a pawn move.
 
+The column also offers the opponent, kept for the next endgames. Defending an endgame you win, *The defender*: *the
+tables, the longest resistance*; *like a human, Maia 1500*, the move a player of the Play page's band would play,
+mistakes included, so that the win is played out as against a person (its network in your profile, see [A human-like
+opponent](#a-human-like-opponent); otherwise the tables defend, and the card says so); or *practical chances*, among the
+moves that keep the tables' result, the one that leaves you the most replies that throw the win away. Attacking an
+endgame you hold, *The attacker*: *the tables, the fewest ways to hold*, or *practical chances*, the move that leaves
+you the most replies that lose (see [Practical chances](#practical-chances)). Practical chances weigh every reply in the
+tables on your disk; with Lichess's online tables, the tables play.
+
 - **Ctrl+Z**: take back your last move and the tables' answer.
 - **Alt+H**: the next hint (see [Hints, one step at a time](#hints-one-step-at-a-time)): the moment (the tables' verdict
   and how many moves keep it: *A win: 3 moves keep it.*), the endgame's idea, then the right move as a green arrow. The
@@ -4231,24 +4266,35 @@ training days seen: a day once counted stays, since some records keep only their
 
 ## The Play page
 
-The **Play** page has two parts: *Against an engine*, a game against an engine of your library played on the Board
-page, and *On Lichess*, your Lichess games played from RookStudio (see [On Lichess](#on-lichess)) and Lichess's arenas
-and Swiss tournaments (see [Arenas and Swiss tournaments](#arenas-and-swiss-tournaments)); the part shown last comes
-back. It is in the rail after the Training page, in the views *Study* and *Everything*. A view you made before it
-does not change by itself: the Home page offers once to add it to the view shown (*Add it to …*, or *Not now*), and
-Ctrl+K *Play against an engine* (or *Play on Lichess*) leads there meanwhile, as do *Play against an engine* on the
-Home page and *The Play page* in the Board page's card *Play a game…*. Against an engine, nothing leaves the machine:
-the engine runs on it. While one of your games is played live on Lichess, the page says so and starts no game against
-an engine (see [Fair play](#fair-play)).
+The **Play** page has three parts: *Against an engine*, a game against an engine of your library or a human-like
+opponent, played on the Board page; *A tournament*, a tournament of your own among engines (see [A tournament of your
+own](#a-tournament-of-your-own)); and *On Lichess*, your Lichess games played from RookStudio (see [On
+Lichess](#on-lichess)) and Lichess's arenas and Swiss tournaments (see [Arenas and Swiss
+tournaments](#arenas-and-swiss-tournaments)); the part shown last comes back. It is in the rail after the Training page,
+in the views *Study* and *Everything*. A view you made before it does not change by itself: the Home page offers once to
+add it to the view shown (*Add it to …*, or *Not now*), and Ctrl+K *Play against an engine* (or *Play on Lichess*) leads
+there meanwhile, as do *Play against an engine* on the Home page and *The Play page* in the Board page's card *Play a
+game…*. Against an engine, nothing leaves the machine: the engine runs on it. While one of your games is played live on
+Lichess, the page says so and starts no game against an engine (see [Fair play](#fair-play)).
 
 ### Against an engine
 
-The choice is kept for the next game: once made, *Play* (Enter) is all it takes.
+The choice is kept for the next game: once made, *Play* (Enter) is all it takes. The opponent, its strength and its
+openings are on the left; you, the goal, the handicap, the aids and your rating on the right, *Play* under them.
 
-- **The opponent**: an engine of your library, with the strengths it can take.
+- **The opponent**: an engine of your library, with the strengths it can take; one that does not play the rules chosen
+  is greyed, with why (*Gaia 4.5.1 plays chess and Chess960 only*).
+- **Its way of playing**, chips under it: *An engine*, the best move at its strength; *Like a human*, Maia's networks in
+  place of the engine (see [A human-like opponent](#a-human-like-opponent)); *For practical chances*, at full strength,
+  the hardest of its good moves (see [Practical chances](#practical-chances)); *Leaving you tactics*, at its strength,
+  now and then a move that leaves you a tactic (see [Tactics left to find](#tactics-left-to-find)). A way the rules turn
+  off is greyed, with why. With no engine in the library, the chips still show: *Like a human* needs none.
 - **Its strength**: the Elo it aims at (`UCI_Elo`, with `UCI_LimitStrength`), on its own scale: an indication, not a
   FIDE rating. An engine without that setting plays a number of nodes a move instead, from 1 to a million, fewer for a
-  weaker game. *Full strength* leaves it at its best, whatever its card limits.
+  weaker game. *Full strength* leaves it at its best, whatever its card limits. *At your level*, over the slider, sets
+  the Elo to your rating against engines and follows it (see [Your rating against
+  engines](#your-rating-against-engines)). Like a human, Maia's bands take the slider's place; for practical chances,
+  the engine plays at full strength.
 - **Its style: its openings**, what it plays before its own moves: *Its own* (no book); *Your databases* (the moves
   played most there, in all your databases with an opening tree or in one of them); *Your repertoire* (the moves you
   prepared against, then the engine; you play the repertoire's colour, which choosing it sets); *A player's games* (the
@@ -4258,34 +4304,217 @@ The choice is kept for the next game: once made, *Play* (Enter) is all it takes.
   they were played (a book's moves as often as its weights say, a repertoire's moves equally often); unticked, the move
   played most, a book's main move first. Once its openings have no move for the position, the engine plays to the end.
   Its style is its openings: the engine's own settings stay on its card. With a handicap, the openings meet positions
-  they do not have, and the engine plays from the first move.
-- **You**: White, Black or at random; the clock, minutes and an increment, *The same for both* or, unticked, the
-  engine's own (unequal time); from the start position, or from the Board page's.
+  they do not have, and the engine plays from the first move. In Chess960 and the variants, its own only: no database or
+  book holds their starts.
+- **You**: White, Black or at random; the time control, a chip (*15 + 10*, *40 moves in 90 min, then 30 min + 30 s*, *10
+  s a move*…) or *Other…*, *The same for both* or, unticked, the engine's own (unequal time), see [Time
+  controls](#time-controls); *It thinks on your time (ponder)*, for *An engine*, off at first. **From**: *the start
+  position*, *the Board's position*, or *a pawn game*, kings and pawns from their usual squares for the technique of
+  pawn endgames: *Eight pawns against eight*, *Six against six, the centre open*, *Three against three on a wing*, *Four
+  against three on a wing*, *Four against three, a pawn on the other wing*. **The rules**: *Chess*, *Chess960* (at
+  random at each game, or by its number), or one of Lichess's seven variants (see [Chess variants](#chess-variants)).
 - **The handicap**: what the engine gives at the start: nothing, its f-pawn, its b-knight, its a-rook (castling on that
-  side with it) or its queen; a man it does not have where it starts is greyed, and Chess960 has none. *Taking a move
-  back* (allowed unless unticked) and *Hints* (3 a game) are handicaps too, counted.
+  side with it) or its queen; a man it does not have where it starts is greyed, and Chess960 and the variants have none.
+  *Taking a move back* (allowed unless unticked) and *Hints* (3 a game) are handicaps too, counted.
 - **The warning**: *Warn me before a losing move*, off at first, holds a move that loses 2 pawns or more against the
   best, or changes the result to expect, before the engine sees it (see [The game against an
   engine](#the-game-against-an-engine)). It is greyed while one of your games is played on Lichess, and a game on
   Lichess, rated or casual, never has it (fair play). Ctrl+K *Warn me before a losing move*, or *Stop warning me before
   a losing move*.
+- **Its remarks**: *Its remarks during the game*, off at first, lets the engine speak during the game (see [The
+  opponent's remarks](#the-opponents-remarks)).
 - **The goal**: *None: a game*, or a position to play out with a goal, each of your moves graded (see [Playing a
   position](#playing-a-position)).
+- **Your rating against engines**, over *Play*, and *Count this game*: a game that can count is ticked at first, its
+  takebacks, hints, warning and remarks then locked, greyed on the handicap's card (see [Your rating against
+  engines](#your-rating-against-engines)).
 
-The game counts in the core budget (the engine's threads, as for a game played from the board); the page says when the
-machine is full.
+The game counts in the core budget (the engine's threads, as for a game played from the board; Maia's one thread); the
+line beside *Play* says so (*busy on your time too (ponder)* when it ponders), and the page says when the machine is
+full.
+
+### Time controls
+
+The *Time control* row of the Play page's **You** card has its chips: *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30* (minutes,
+then seconds added a move), the classical *40 moves in 90 min, then 30 min + 30 s*, and *10 s a move*. **Other…** opens
+an editor under them:
+
+- **Periods**, three at most: *Period 1*, so many *moves in* so many minutes, plus seconds a move; 0 moves, *(the rest)
+  in*: the rest of the game. *+ A period* adds one (the one before then counts 40 moves, if it lasted to the end),
+  *Remove* takes one away. What is left of a period carries over to the next; a last period that counts moves comes
+  again.
+- **After each move**: *an increment*, the seconds added after the move, or *a delay*: the clock waits that many seconds
+  at each move before it counts down, and the time not used is not gained.
+- **Or** *a fixed time a move · 10 s*, the seconds in the field beside it: the engine takes that time at each move, no
+  more, no less.
+
+What is set there becomes the first chip, kept for the next time. *The same for both*, unticked, gives the engine a time
+control of its own: two rows, *Your time control* and *The engine's*, each with its chips; unequal time is a handicap
+too. At a fixed time a move for both, *You too: 10 s a move (else without a clock)*: ticked, each of your moves has that
+time, and a move past it loses on time; unticked, you play without a clock.
+
+During the game, each side's clock is in its strip; a side without a clock has none, and a stopped clock is grey. With
+periods or a delay, a line under the board says where you stand: *Period 1: 40 moves in 1 h 30 · move 12, 29 moves to go
+· then 30 min + 30 s a move*, and the delay when there is one. A DGT clock follows the game, stopped during a delay and
+during the pause (see [Electronic boards](#electronic-boards)).
+
+The engine is told what UCI provides for: the moves left until the next control (`movestogo`); with a delay, its time
+left plus this move's delay and no increment, which is what it may spend before its clock falls; at a fixed time,
+`movetime`. An engine at a fixed time a move never loses on time: late, it is told to stop, and its move is taken.
+
+*It thinks on your time (ponder)*, on the **You** card for *An engine*, has it search on the reply it expects while you
+think: stronger at the same time control, its threads busy meanwhile. Its strip says *thinks on your time*, the game
+card *Your move · Gaia 4.5.1 thinks on your time*; what it expects and what it finds are never shown. An engine without
+a `Ponder` setting does not ponder, nor one that does not say which reply it expects (some do not at a limited
+strength). Maia does not search: the time control makes it neither stronger nor weaker. Practical chances and the
+tactics left take their time from the engine's, and neither ponders.
+
+The game writes its time control as the PGN standard does: `TimeControl` `180+2`, `40/5400:1800+30` (periods, in
+seconds), `1/10` (a fixed time a move), `-` for a side without a clock, `WhiteTimeControl` and `BlackTimeControl` when
+the sides differ; `TimeDelay` `5` for a delay (`0:30` when the periods' delays differ). With periods or a delay, each
+move carries its clock (`[%clk]`), so that the finished game still shows the clocks. A tournament of your own takes the
+same chips for your games (see [A tournament of your own](#a-tournament-of-your-own)).
+
+### A human-like opponent
+
+*Like a human*, among the ways of playing of the Play page's opponent card, puts Maia in place of the engine: nine small
+networks, one per Lichess rating band from 1100 to 1900, each learnt by its authors (CSSLab, licence GPL-3.0) from the
+games of that band's players. It plays the move a player of that band would play, mistakes included, and the same move
+every time in the same position. It does not search: no engine and no graphics card needed, a move in a few milliseconds
+on one thread, read and computed by RookStudio itself. Measured on Lichess games of each band, its move is the one
+played about one time in two; the lower bands are the less predictable.
+
+- **Its strength**: the bands' chips, *1100* to *1900*, in place of the slider. The band proposed is the one nearest
+  your rating against engines, else your Lichess rapid rating, else 1500 (the card says which). *At your level*, before
+  the chips, keeps it on the band nearest your rating, which it then follows after each counted game; a band's chip
+  leaves it (see [Your rating against engines](#your-rating-against-engines)). These are Lichess ratings: those of the
+  players whose games each band learnt from.
+- **Its networks**: none comes with the program. While the band's is missing, the strength card offers them in place:
+  *Download the nine · 11.6 MB* (Enter), or *Only 1500 · 1.26 MB*; *Play* waits for it and says why. They come from
+  github.com/CSSLab, and nothing else is sent; each file is checked by its SHA-256 and kept in the profile's
+  `networks/maia` folder. The engine picker has their card too (see [Popular engines](#popular-engines)): each band, its
+  size or *in your profile*, and *Remove…*, which says what goes before deleting them.
+- **In the game**: about a second before each of its moves (a fortieth of its time left when that is shorter, so that it
+  never loses on time), its clock running throughout; its openings as chosen (*Its own*: its band's own openings from
+  the first move). Offered a draw, it takes it when it expects less than about a third of the point, or no better than
+  even once 20 moves are played. It neither ponders nor has *Move now*. The game card says *Against Maia 1500 · like a
+  player of 1500*, and the game's `Strength` tag is `Maia 1500`.
+- **Elsewhere**: in the training's endgames, the defender of a won endgame can be *like a human, Maia 1500* (see
+  [Endgames against the tables](#endgames-against-the-tables)); the Board's practical moves gain a column *Played at
+  1500*, the share of the band's players who would play each candidate (*46 %*: 46 % of the players of 1500 would play
+  it), once its network is in your profile (see [Practical moves](#practical-moves)). Practical chances weigh your
+  replies with it (see [Practical chances](#practical-chances)).
+
+Ctrl+K *Play against a human-like opponent* opens the Play page with it. What leaves the machine: the files downloaded,
+at your click; nothing during a game.
+
+### Practical chances
+
+*For practical chances*, among the ways of playing of the opponent card, has the engine play at full strength, but
+choose among its moves that are as good the one hardest for you to meet: in a level endgame, dozens of moves keep 0.00,
+and it plays the one that leaves you the most replies that lose.
+
+- **Its moves**: those within 0.10 pawn of its best, or, with 5 pieces or fewer and tables on your disk, those that keep
+  the tables' result. For each, your replies are searched: one a pawn or more behind your best reply, or one that
+  changes the tables' result, loses.
+- **Your replies weighed**: with the Maia network of your band in your profile (see [A human-like
+  opponent](#a-human-like-opponent)), each reply counts by the share of the players of your level who would play it;
+  without it, each counts one, and a direct threat weighs too much (a pawn attacking a knight: every reply but the
+  knight's move loses). The strength card then offers the network in place, *Download it · 1.26 MB* (Enter); nothing is
+  downloaded for it otherwise.
+- **While it is not worse** (−0.30 or better): no repetition of a position of the game, no dead draw (by the rules, or
+  by the tables after a capture), no material given back, as long as another of its moves avoids it. Worse, it plays its
+  best move; winning (a mate, or a win by the tables), it plays its best move too, so that a win is converted, not drawn
+  out.
+- **Its time**: what it would take for the move anyway, a third to find its moves as good as its best (10 lines at
+  most), the rest to weigh your replies to 8 of them at most; with the tables, an instant. It does not think on your
+  time; *Move now* plays the best choice weighed so far.
+
+It needs an engine with a `MultiPV` setting: without one, the card says so, and the engine plays its best move. Its
+strength is its full strength: no slider, no level to choose at the end, and the game does not count for your rating;
+its `Strength` tag is `full, practical chances`. *Play this position against the engine* keeps this way of playing. In
+the training's endgames, practical chances can be the opponent, with tables on your disk: the defender of a won endgame
+(among the moves that keep the tables' result, the one that leaves you the most ways to throw the win away) or the
+attacker of a drawn one (the move that leaves you the most replies that lose), see [Endgames against the
+tables](#endgames-against-the-tables). Ctrl+K *Play against an engine playing for practical chances*.
+
+### Tactics left to find
+
+*Leaving you tactics*, among the ways of playing of the opponent card, has the engine play at its strength (the slider
+applies) and, now and then, a move that looks sound but leaves you a tactic: a single move of yours wins. Nothing says
+when during the game; the game card says only that it does (*leaving you tactics: medium, one a game at most*).
+
+- **The tactic**: *easy*, the winning move takes a man left undefended, or mates; *medium*, a check or a capture that
+  starts a combination; *hard*, a quiet move. Only the kind chosen is left.
+- **How many**: *at most one a game*, or *whenever it can (one every 8 moves at most)*.
+- **When**: only in a contested game (its evaluation within 2 pawns), from move 10 to move 40. One of its moves
+  qualifies when it looks sound at a first look (within a pawn of the best, one move deep) and after it your best move
+  wins 2 pawns or more while the next wins 0.5 at most. Not a recapture on the square just taken, nor the escape from a
+  check with three moves or fewer: anyone finds those.
+- **Its time**: the analysis engine checks its moves, on one thread (without one, the opponent's own program at its full
+  strength), on the engine's own time: half the time the move would take at most, charged to its clock. It does not
+  think on your time. An engine for the checks without a `MultiPV` setting cannot weigh them: the game goes on without
+  tactics, and the card says why.
+
+Measured on 30 Lichess games: 0.7 occasions a side and a game, mostly hard or medium; an easy one is rare. At a fast
+time control the checks have less time, and fewer come.
+
+At the end, under the result: *It left you 2 tactics: 1 found, 1 missed*, a row for each (*Move*, *It played*, *The
+winning move* and what it wins, *You*: *found*, or your move and its evaluation, *missed*); a click, or ↓ then Enter,
+opens its position on the Board, the winning move as a variation with its line. None of the kind chosen came: *No chance
+of this kind came up in this game.* Each one missed becomes a card of the day's review, as your mistakes do: its
+position, where a single move wins (see [The day's review](#the-days-review)). The saved game has a comment after each
+(*Left on purpose: 30.Rxg6 won a piece (+3.10).*), the missed ones' winning lines as variations, and the tags `Chances`
+and `ChancesFound`, their counts.
+
+The game is not counted for your rating (it errs on purpose); its results are counted apart under the end (*1 game
+leaving you tactics, counted apart: 1 found of 2*). No tactic is left in a position played with a goal, nor in a
+variant. Ctrl+K *Play against an engine that leaves you tactics*.
+
+### The opponent's remarks
+
+*Its remarks during the game*, on the Play page's handicap card (off at first), has the opponent speak during the game:
+short sentences of its own, under its name over the board.
+
+- **The opening**, once, in the first fifteen moves, when the catalogue names it, and from the usual start only: *Modern
+  Defense: a fighting choice. I like that.*
+- **A good move of yours praised**: the only one that holds (the next best a pawn or more worse, in a game not decided
+  yet), a sacrifice that works (1.5 pawns given or more, the evaluation within 0.3 of the best), or a tactic it left
+  you, found (see [Tactics left to find](#tactics-left-to-find)): *Well seen, Nc7+: a fork.* Never a recapture, nor the
+  escape from a check with three moves or fewer.
+- **Its mood**, after its move, when its own evaluation crosses one pawn or three, either way, sometimes with a fact of
+  the position: *My passed pawn on d3 could go far. Things are going my way.*
+- **A warning**, after its move, when hints are allowed in the game: a piece of yours it could win, or a mate it
+  threatens; the piece named, never the move: *Careful, nothing defends your knight on c3.*
+
+One every three of your moves at most, none while your clock has less than 30 seconds; after a move that leaves you a
+tactic, nothing until you have replied. A remark stays under its name for two of your moves, or until the next one; the
+game card keeps the last three, each with its move and its kind (*12. its mood*). Nothing of them is written in the
+saved game, spoken or sounded. Ctrl+K *Turn its remarks off* (or *on*) acts during a game from its next move, and sets
+the Play page's box too.
+
+They are an aid: *Count this game* ticked locks them, and a game that could count does not with them (*Not counted: its
+remarks during the game are an aid.*; the game card: *not counted: its remarks are an aid*). Never while one of your
+games is played on Lichess, nor in a variant (their sentences are made from chess's facts). No language model: the facts
+come from the commentary's detectors, the mood from the engine's own search (from Maia's expectation of the game), the
+praise from the analysis engine, which weighs your moves while you think, on one thread, 3 seconds at most; without an
+analysis engine, only a tactic found is praised.
 
 ### The game against an engine
 
 *Play* takes the game to the Board page, in a view for study: the board turned to your side, the clocks running in the
-players' strips (the engine's with its strength), and over the column the game's card: whose move it is, *Offer a
-draw*, *Resign…*, *Take back · Ctrl+Z*, *Hint · Alt+H (3 left)*, *Stop*.
+players' strips (the engine's with its strength), and over the column the game's card: the opponent and its strength
+(*Against Gaia 4.5.1 · Elo 1600*), the time control and its openings, whose move it is, then *Move now · Alt+M* while
+the engine searches, *Pause · P*, *Offer a draw*, *Resign…*, *Take back · Ctrl+Z*, *Hint · Alt+H (3 left)*, *Stop*. A
+tournament's game names the tournament and its round (*Tournament of December · round 3*); a counted game says so
+(*Counted for your rating against engines: no takeback, no hint, no warning, no remarks; the aids come back with the
+result.*).
 
 - Play your moves on the board, or type them: a move's first letter opens the field, Enter plays it.
 - **The aids are hidden until the end**: the Analysis, Tree, References and Questions tabs, the analysis (Alt+A), the
   threat, the game's analysis (Alt+G), the tablebases and the assistant. The engine shows nothing of its search either:
   its evaluations come with the finished game. *Show them*, in the card or in place of a tab, gives them back during
-  the game, which is then marked *with aids*.
+  the game, which is then marked *with aids*; a counted game has no *Show them*.
 - *Take back* (Ctrl+Z) takes back your last move and the engine's answer, or your move while the engine thinks, the
   clocks as they were before it: counted, and written in the game.
 - *Hint* (Alt+H): at your move, the ladder of hints from a second's search of the analysis engine (see [Hints, one
@@ -4301,36 +4530,113 @@ draw*, *Resign…*, *Take back · Ctrl+Z*, *Hint · Alt+H (3 left)*, *Stop*.
   *Play it anyway · Enter* plays it, and the game says *Played despite the warning.* after it. A move played before
   the search is deep enough waits for it 1.5 seconds at most (*Your move is weighed before the engine sees it…*), your
   clock running. The card counts the warnings so far.
+- *Move now* (Alt+M, or Ctrl+K *Make the engine move now*), while the engine searches: it stops its search and plays the
+  best move it found at once; the time it took stays taken.
+- *Pause* (P, or Ctrl+K *Pause the game*): both clocks stop, and a band over the board says since when (*Paused · both
+  clocks stopped for 4 s · P or Resume goes on*). The engine's search stops, and starts again on the same position when
+  you resume, its clock as it stood: the time it had used, as yours, stays used. Nothing is played meanwhile, no
+  takeback, hint or draw offer. P again, *Resume · P* or Ctrl+K *Resume the game* goes on. A counted game hides the
+  board during the pause, as a game adjourned under seal (*Hidden during the pause*). The game writes how many pauses it
+  had (`Pauses`).
 - *Offer a draw*: the engine answers with its next move. It takes the draw when it is being mated or stands clearly
-  worse, or when it stands no better once 20 moves are played; a move from its openings declines it.
+  worse, or when it stands no better once 20 moves are played; a move from its openings declines it. Maia has its own
+  rule (see [A human-like opponent](#a-human-like-opponent)).
 - *Resign…* asks for Enter, or a second click, within a few seconds; *Stop* ends the game without a result, saved as it
   is.
 - Where the engine's openings ended, the notation says so (*end of your repertoire · then the engine*).
+- With periods or a delay, the line under the board says where your clock stands (see [Time controls](#time-controls));
+  the opponent's remarks show under its name (see [The opponent's remarks](#the-opponents-remarks)).
 
 Closing RookStudio during the game keeps it: at the next launch it is back on the Board page, its clocks waiting until
-you resume it (*Resume*, Enter) or stop it (*Stop it*). Another game opened on the board meanwhile leaves yours going,
-your clock running when it is your move: *Back to the game* brings it back.
+you resume it (*Resume*, Enter) or stop it (*Stop it*); a game paused then comes back paused, P or Enter going on.
+Another game opened on the board meanwhile leaves yours going, your clock running when it is your move: *Back to the
+game* brings it back.
 
 ### After the game
 
-At the end, the aids come back, and the card says how the game ended (*Draw: threefold repetition at move 34*),
-against what and how: the strength, your colour, the clock, the takebacks, the hints, the warnings, with or without
-aids. The game is saved into the database **My games against engines**, made at the first game, with its settings in
-its tags: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
-`databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, with the start position),
-`Takebacks`, `Hints`, `Warnings` (when the warning was on), `Aids`. Ctrl+S puts it back there after a change.
+At the end, the aids come back, and the card says how the game ended (*Draw: threefold repetition at move 34*, the move
+counted from the start's own number), against what and how: the strength, your colour, the time control, the takebacks,
+the hints, the warnings, with or without aids; a counted game's new rating under the result (*1529 (−16)*, see [Your
+rating against engines](#your-rating-against-engines)). The game is saved into the database **My games against
+engines**, made at the first game, with its settings in its tags: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`,
+`Maia 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
+`player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, with the start position), `Takebacks`, `Hints`,
+`Warnings` (when the warning was on), `Aids`, `Pauses`; `WhiteElo` and `BlackElo` for a counted game, `Variant` for a
+variant's. Ctrl+S puts it back there after a change.
 
 - *Review it* (Enter): the game's analysis, as Alt+G does (see [The review of a game](#the-review-of-a-game)); once it
-  is reviewed, your mistakes in it become exercises (see [Your mistakes as exercises](#your-mistakes-as-exercises))
-  when your names say the game is yours (see [Your names](#your-names)).
+  is reviewed, your mistakes in it become exercises (see [Your mistakes as exercises](#your-mistakes-as-exercises)) when
+  your names say the game is yours (see [Your names](#your-names)). A variant's game has none: the review knows chess
+  only.
 - *Rematch, colours reversed*: the same choice, the other colour.
 - *Change the settings*: the Play page.
 - *Close*: the game stays on the board as any game.
 
-Under it, **your games against that engine at that level**: won, drawn and lost, those with aids apart and not
-counted, those where a move was held by the warning and the positions played with a goal counted apart, and where you
-lost the last one (*a rook endgame*), with whether it is among your exercises. The next level is chosen there or on
-the Play page: nothing goes up by itself. Each game is also a line of the profile's `play/games.jsonl`.
+A tournament's game has, in place of the rematch, where you stand in it and *Next game · Enter* (see [A tournament of
+your own](#a-tournament-of-your-own)). Against an engine leaving you tactics, the tactics it left come under the card
+(see [Tactics left to find](#tactics-left-to-find)).
+
+Under it, **your games against that engine at that level**: won, drawn and lost, those with aids apart and not counted,
+those where a move was held by the warning, the positions played with a goal and the games leaving you tactics counted
+apart, a variant's games apart from chess's, and where you lost the last one (*a rook endgame*), with whether it is
+among your exercises. The next level is chosen there or on the Play page: nothing goes up by itself. After a counted
+game, your rating against engines in its place, with *At your level* for the next game; for practical chances, no level
+to choose. Each game is also a line of the profile's `play/games.jsonl`.
+
+### Your rating against engines
+
+Your games against engines can give you a rating of your own, apart from Lichess's and the puzzles', on this computer
+only. Over *Play*, the card **Your rating against engines** shows it (*1540*, then *± 72 · 30 games · −38 in 30 days*
+and its curve), or *none yet: from 1500* (*from your Lichess rapid rating (1620)* with a linked account), with *The
+history ›*.
+
+**Count this game**, under it, ticked at first, is offered when the game can count, with what the opponent counts for
+(*Gaia 4.5.1 counts for 1500, the Elo it is set to (UCI_Elo).*, *Maia 1500 counts for 1500.*); when it cannot, it is
+greyed and says why (*Not counted: a game with a handicap.*). A game counts when:
+
+- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`), or a Maia band, which counts for its band;
+- it is played from the initial position, as it comes: no goal, no handicap (its openings from a book or a database are
+  fine);
+- both sides have the same time control, 3 minutes a player at least, measured as the time for 40 moves: the base plus
+  40 times the increment (periods as they come within those 40 moves, a delay as an increment, a fixed time a move 40
+  times): 3 + 0 counts, 2 + 1 does not;
+- it ends with a result: mate or a draw by the rules, your resignation, a draw agreed, a loss on time on either side.
+
+Not counted: an engine at full strength or at nodes a move (its strength is not known on your scale), practical chances,
+tactics left, a goal, a handicap, unequal time controls, a side without a clock, Chess960, another start (the Board's
+position, a pawn game), a variant, a game stopped, an engine that stops or plays an illegal move, a game where you did
+not move; nor ever a game on Lichess.
+
+**Ticked, the aids are locked** for the game: no takeback, no hint, no warning before a losing move, no remarks, no
+*Show them*. The handicap's card greys them (they come back when it is unticked); Ctrl+Z, Alt+H and Ctrl+K say so
+(*locked: a counted game*). The analysis, the tree, the tables and the assistant come back with the result, as in any
+game, and the pause hides the board (see [The game against an engine](#the-game-against-an-engine)). Closing RookStudio
+keeps the game for the next launch, still counted; *Stop* ends it without a result, not counted.
+
+**The scale** is Glicko-2, as your puzzle rating: it starts at your Lichess rapid rating when an account is linked, else
+at 1500, ± 350, and the *±* says how sure it is, wide during the first games. Each game counts against the opponent's
+declared strength, ± 50. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against
+other engines), while a Maia band is a Lichess rating: so the rating reads *against engines*, apart from your other
+ratings. It is computed again from the games of the profile's `play/games.jsonl`; nothing is sent, and no account is
+needed. A counted game is saved with `WhiteElo` and `BlackElo`: your rating before it, and the opponent's strength.
+
+**At your level**, a chip of the strength card (*At your level · 1540*), sets the engine's `UCI_Elo` to your rating,
+within the range the engine plays (the card says so when your rating is beyond it), and follows your rating after each
+counted game; the slider, *Full strength* or a level chosen at the end leaves it. Like a human, it is the band nearest
+your rating. Without a rating yet, it takes your Lichess rapid rating, else 1500.
+
+**The history**, from *The history ›*, Home's tile, the end of a counted game or Ctrl+K *Your rating against engines*,
+takes the place of the page: the rating, its ±, the games counted, won, drawn and lost, the change in 30 days; a chart
+over *30 days* or *all*, a mark for each game (won in blue, drawn in grey, lost in orange), its details at the cursor; a
+click on a mark, or the arrows then Enter, opens its game on the Board; the last counted games, a click on a row opening
+its game; *What counts*, *The scale* and *At your level* (*Choose it · 1540*). Escape, or *‹ The Play page*, goes back.
+
+At the end of a counted game, *1529 (−16)* under the result, with the ± and what the opponent counted for; under the
+level's games, the rating after it and *At your level · 1529* for the next game. From 5 counted games, the Home page has
+a tile **Against engines**, beside the Lichess ratings (else alone): the rating, the games, the curve of the last twenty
+and the change in 30 days, a click opening the history. Ctrl+K *Play a counted game at your level* sets an engine by its
+Elo at your level (or Maia at the nearest band) and starts the game, unless something else of the choice keeps it from
+counting: the Play page then says what.
 
 ### Playing a position
 
@@ -4339,7 +4645,9 @@ graded at once against the engine's best. Ctrl+K *Play this position against the
 part's card *Play a position*, opens the Play page with the Board page's position, you playing the side to move. Its
 card **The goal** proposes one once the analysis engine has looked at the start for a second, on one thread: from +3 for
 you, *Win*; from +1, *Keep the advantage*; else *Hold the draw*. One click changes it, or its span (*Over*), and *None:
-a game* plays an ordinary game; *Play* (Enter) starts. A goal needs an engine for the analysis, and Chess960 has none.
+a game* plays an ordinary game; *Play* (Enter) starts. A goal needs an engine for the analysis, and Chess960 and the
+variants have none: from a variant's game, the Play page opens with its variant and the position, without a goal (see
+[Chess variants](#chess-variants)).
 
 - **Win**: to the mate, or a win the tables on your disk confirm; played to the end. Failed by a draw or a loss, or
   when the evaluation stays below +1 for 3 of your moves in a row.
@@ -4354,20 +4662,21 @@ The evaluation is the analysis engine's after each of your moves. To the end, *K
 and *Hold the draw* by a draw or a win.
 
 It is played as any game against an engine (see [The game against an engine](#the-game-against-an-engine)), always with
-its three hints. While you think, the analysis engine weighs every move, on one thread, never while the engine plays; a
-move played before it could judge it waits for it 1.5 seconds at most. The column shows the goal, how far it is (*4 of
-12 moves*), the evaluation at the start, a warning while you are below the line (*below +1 for 2 of 3 moves*), and a row
-for each of your moves: its grade, *the best*, *excellent*, *good*, *inaccuracy*, *mistake* or *blunder*, and the pawns
-it lost, with *The best: 11.O-O-O (+2.80)* from an inaccuracy on; then what it changed, and what the engine's answer
-changed, only when a fact changes: a threat of mate, material, a fork, a threat to win a piece, a pin made or lifted,
-castling and the king's shelter, passed, isolated, doubled and backward pawns, a lead in development, a rook on an open
-file or the seventh rank, a knight on an outpost (*Pins the knight on f6 to the queen on e7.*). The grade is the
-review's judgment (see [The review of a game](#the-review-of-a-game)): the chances a move costs against the best, 5
-points an inaccuracy, 10 a mistake, 15 a blunder, or what it costs the position; the engine's own move is the best, a
-move losing less than 2 points excellent, the others good. What changed comes from the commentary's facts, without a
-language model. A move played before the engine could weigh it is *not graded*. Ctrl+Z takes a move back, counted, its
-grade gone; Escape (*Give up the goal · Esc*, in place of *Stop*) ends the game there, saved as it is, its moves graded.
-Once the goal is decided, the game stops.
+its three hints, the opponent in the way of playing chosen (*Like a human*, *For practical chances*), but for the
+tactics left, which a goal turns off. While you think, the analysis engine weighs every move, on one thread, never while
+the engine plays; a move played before it could judge it waits for it 1.5 seconds at most. The column shows the goal,
+how far it is (*4 of 12 moves*), the evaluation at the start, a warning while you are below the line (*below +1 for 2 of
+3 moves*), and a row for each of your moves: its grade, *the best*, *excellent*, *good*, *inaccuracy*, *mistake* or
+*blunder*, and the pawns it lost, with *The best: 11.O-O-O (+2.80)* from an inaccuracy on; then what it changed, and
+what the engine's answer changed, only when a fact changes: a threat of mate, material, a fork, a threat to win a piece,
+a pin made or lifted, castling and the king's shelter, passed, isolated, doubled and backward pawns, a lead in
+development, a rook on an open file or the seventh rank, a knight on an outpost (*Pins the knight on f6 to the queen on
+e7.*). The grade is the review's judgment (see [The review of a game](#the-review-of-a-game)): the chances a move costs
+against the best, 5 points an inaccuracy, 10 a mistake, 15 a blunder, or what it costs the position; the engine's own
+move is the best, a move losing less than 2 points excellent, the others good. What changed comes from the commentary's
+facts, without a language model. A move played before the engine could weigh it is *not graded*. Ctrl+Z takes a move
+back, counted, its grade gone; Escape (*Give up the goal · Esc*, in place of *Stop*) ends the game there, saved as it
+is, its moves graded. Once the goal is decided, the game stops.
 
 At the end: the goal reached or not, and why (*below +1 for 3 of your moves in a row (moves 9 to 11 of the goal)*); the
 evaluation at the start and after your last move; your accuracy, as a game's review measures it; the count of each
@@ -4383,6 +4692,154 @@ review](#the-days-review)), one a position, kept in the profile's `play/position
 played from there against the engine with the same goal over 4 moves (a *Win* is reached when the evaluation is still
 +3 or more after them), graded *good* when the goal is reached without a mistake or a hint, *hard* with one, *again*
 when it is not reached.
+
+### Chess variants
+
+The Play page's *The rules* row, on the **You** card, plays chess, Chess960 or one of Lichess's seven variants against
+an engine; the Board and the databases read, replay and keep the games of those variants.
+
+- *Chess*; *Chess960*, its start *at random* at each game or *by its number*, from 0 to 959 in Scharnagl's numbering
+  (518 the usual start), named beside (*Chess960 · position 518*);
+- *Three-check*: the third check given wins;
+- *King of the hill*: a king that reaches d4, e4, d5 or e5 wins;
+- *Racing kings*: no check is allowed; the first king on the eighth rank wins;
+- *Horde*: White's 36 pawns, without a king, against Black's army;
+- *Antichess*: captures are compulsory; whoever has nothing left wins;
+- *Atomic*: a capture explodes the pieces around it, not the pawns;
+- *Crazyhouse*: a piece taken goes to its taker's reserve, then is put on the board in place of a move.
+
+At the cursor, each chip gives Lichess's name and the rule. Ctrl+K has *Play three-check against an engine*, and the
+same for Chess960 and each of the others.
+
+**The engine**: a variant is played against an engine that knows it, one whose `UCI_Variant` setting offers it (for
+Chess960, one with `UCI_Chess960`); the others are greyed on the opponent's card, with why. When no engine of your
+library plays the variant, the card offers Fairy-Stockfish in place (*Fairy-Stockfish plays three-check: download it
+(2.3 MB, GPL-3.0)?*): *Download it* (Enter) takes it from its author's release on GitHub, checks its SHA-256, tries it
+with `uci`, then makes it the variants' opponent; its strength goes from 500 to 2850 Elo. Its author publishes it for
+Linux and Windows; on macOS there is none to download: one you built, or installed with a package manager, is added with
+*An engine from your disk…*. The opponent chosen for the variants is kept apart from the one for chess, and a way of
+playing a variant turns off comes back with chess: back to *Chess*, your choices are as you left them.
+
+**What a variant turns off**, greyed with why: the ways of playing but *An engine* (Maia learnt from chess games; the
+practical chances and the tactics left weigh chess positions); the openings (your databases, repertoires and books hold
+chess: the engine plays from the first move); the goal and the handicap; the hints and the warning before a losing move
+(they come from the analysis engine's chess); the remarks (made from chess's facts); and *Count this game*, since your
+rating against engines is a chess rating. What stays: the strength, the time controls, taking a move back, the pause,
+*Move now* and pondering. Chess960 turns off only Maia, the openings, the goal and the handicap; its games never count
+for the rating either.
+
+**From**: the variant's start, or *the Board's position* when the Board holds a game of that variant; a pawn game is
+chess's. Ctrl+K *Play this position against the engine* on a variant's game opens the Play page with its variant and
+that position, you playing the side to move.
+
+**The game** is played on the Board as any game against an engine (see [The game against an
+engine](#the-game-against-an-engine)), the card naming the variant (*Against Fairy-Stockfish · Elo 1600 · Three-check*).
+It ends by the variant's own rule (*You won: the third check at move 8*), and a flag fall is a draw when the other side
+cannot win. Its aids come back at the end, the analysis by an engine that knows the variant; *Review it* is greyed (*the
+review knows chess only*), and its mistakes make no exercises. It is saved in *My games against engines* with its
+`Variant` tag, its tally apart from chess's (*Your three-check games against …*), and kept when RookStudio closes.
+
+**On the Board**, a game whose `Variant` tag names one of Lichess's seven (Lichess's spellings, and a few others) opens
+by its rules, from a PGN file, a paste, a database or the recent games. A pasted FEN that only a variant writes opens as
+that variant's position, and says so: a crazyhouse reserve in brackets (`[Pn]` after the men), three-check's checks
+given at its end (`+1+0`).
+
+- **The moves**: a click or a drag, as in chess; in antichess, a pawn may become a king, which the promotion offers.
+  Crazyhouse's reserves are rows above and below the board, each piece with its count: a click on one then a square
+  drops it, or drag it there; typed, `@d6` drops a pawn and `N@d4` a knight, in the interface's letters too (`C@d4` in
+  French). A promoted piece has a dot: taken, it goes to the reserve as a pawn.
+- **What is drawn**: three-check's checks given in the players' strips (*checks given ●○○*); king of the hill's four
+  centre squares framed, and each king's distance (*king 2 squares from the centre*); racing kings' eighth rank tinted.
+  Under the board, the variant, its result and why it ended (*Three-check · 1-0 · the third check*), then the rule. The
+  board is flat: no 3D, no evaluation bar.
+- **The notation**: variations, comments, symbols and marks as in chess; *Copy FEN* and *Copy PGN* write the position
+  and the game as Lichess does (the `Variant` tag, the reserve in brackets, the checks given at the FEN's end), and
+  Ctrl+S saves the game with its variant.
+- **The analysis**: the Analysis tab of a variant's game works once an engine of your library plays it (A, or
+  *Analyse*): its lines in the variant's notation, the scores from White's side, the best move as an arrow, a drop drawn
+  faint on its square. Otherwise the tab says how to get one, and offers Fairy-Stockfish as the Play page does.
+- **What stays off**, its reason at the cursor: the Tree, References, Questions and Endgames tabs (the tree, the opening
+  names, the assistant and the tables know chess only), the position editor, the free board, the Board's games between
+  engines (*Play a game…*), the review of the game, the threat, the exports, lessons and videos, Lichess's sharing,
+  studies and cloud, the training, and an electronic board (it shows no reserve nor the rules).
+
+**In the databases**, an import reads Lichess's variant games by their rules, and they keep their variant. The list's
+*Variant* column (*Columns…*) names it, Chess960 too, and the search panel's *Headers* tab has a *Variant* filter:
+standard chess, Chess960 or one of the seven. The searches that replay the moves (a position, the material, a pattern, a
+manoeuvre, a structure), the opening tree, the reports, the repertoires and the novelties are chess's, and leave variant
+games aside; duplicates are found among games of the same variant. A RookStudio of an earlier version shows such a
+database's variant games without their moves, and its *Check* reports them as read differently: there, never use *Keep
+what can be read* on such a database, nor edit those games' headers, as that would empty their moves.
+
+### A tournament of your own
+
+The Play page's **A tournament** part, between *Against an engine* and *On Lichess*, plays a tournament of your own: you
+against a field of engines and Maia bands around your level, your games on the Board one at a time and at your pace,
+theirs among themselves played in the background. Ctrl+K *Start a tournament of your own* opens its new card.
+
+**The new card** proposes everything; *Start* (Enter) starts the tournament, and your first game at once:
+
+- **Name**: *Tournament of December*, the games' `Event`.
+- **Form**: *round robin* (each player meets each other once, paired by FIDE's Berger tables; with an odd number, each
+  rests once, without a point), *double round robin* (the return games with the colours reversed), or *Swiss, 5 rounds*
+  (each round paired from the results, those with as many points against each other, never twice the same pair while it
+  can be helped; a player without an opponent has a bye, one point), its rounds in the field beside it.
+- **The players**: you, at your rating against engines (else your Lichess rapid rating, else 1500), and 5 opponents
+  proposed around it, from −150 to +150: engines set by their Elo and the Maia bands in your profile, mixed, the weakest
+  first; an engine may come twice, at two strengths. Each row's engine or band and its strength can be changed, *×*
+  takes one away, *+ An opponent* adds one: 3 players at least, 12 at most (a round robin of 12 already asks 11 games of
+  you). *Propose again* proposes the field anew. An engine without `UCI_Elo` plays at its full strength, and your games
+  against it do not count.
+- **Time control**: the Play page's chips, *Other…* included (see [Time controls](#time-controls)), for your games;
+  theirs among themselves are played at 1 + 1.
+- **The rules**: chess, Chess960 (a start a round, at random or by its number, the same for every game of the round), or
+  a variant, which every opponent must play (Maia knows chess only), see [Chess variants](#chess-variants).
+- **The count**: *Count your games for your rating (without aids, as on the Play page)*, ticked, each game counts as a
+  counted game of the Play page does, against its opponent's declared strength (see [Your rating against
+  engines](#your-rating-against-engines)); unticked, your games have the Play page's aids. Your games are played with
+  the engines' own openings, without handicap or goal.
+
+**The tournament** then has its card in the part, with a chip for each tournament (*Tournament of December · round 3 of
+5*, and *+ A new tournament*):
+
+- its form, players, time control, rules, round and start;
+- **the next game**: *Round 3: your turn, against Maia 1600, with White* and *Play · Enter* (*Back to it*, or *Resume*
+  for a game kept); what the round waits for (*the 2 other games of the round are finished (0-1, ½-½); round 4 starts
+  after yours*); whether it counts (*Counted for your rating.*); the engines' games under way;
+- **the standings**: place, player, strength, points, games, wins, draws and losses, *SB*, and *BH* in a Swiss: ranked
+  by points, then Sonneborn-Berger, then the games among those tied; in a Swiss, by points, then Buchholz, then
+  Sonneborn-Berger;
+- **the crosstable**: a click on a result opens that game on the Board; a click on your game to play plays it;
+- **the rounds**: each game with its result, or *to play*, *being played*, *waiting*; the rests and byes, the games
+  given up.
+
+**Your games** are played as any game against an engine (see [The game against an engine](#the-game-against-an-engine)),
+the card naming the tournament and the round. At its end, the card says where you stand (*Tournament of December · after
+round 3: you are 3rd of 6, 2½ points.*); *Next game · Enter* plays the next one when the round allows it, *The
+tournament ›* shows its card; there is no rematch. A game you stop without a result waits to be played again from its
+start.
+
+**Their games among themselves** are played in the background while you play yours, at 1 + 1, by RookStudio's own game
+loop: one thread each, 4 at once at most, within the core budget (they wait their turn when it is short), with the
+engines' own openings; Maia plays as the human-like opponent does. They may play the next round ahead, its results shown
+once that round starts, so that a round is ready when you finish yours. They wait while one of your games is played on
+Lichess; a game cut by it, or by closing RookStudio, is played again from its start. An engine that does not start,
+stops, or plays an illegal move loses its game, as one no longer in your library does; the round's line says so.
+
+**At your pace**: the tournament waits between your games as long as it takes, and closing RookStudio during your game
+keeps it, as for any game. The Home page's *In progress* says where each one stands (*Tournament of December · round 3:
+your turn, against Maia 1600*), Enter leading there. Several tournaments may wait; one game is played at a time. Ctrl+K
+has *Play your game of “Tournament of December”: round 3*.
+
+**Giving it up**: *Give the tournament up…* (Ctrl+K *Give up “…”…*) first shows what it does: your remaining games lost,
+written *given up* in the tournament and in none of your databases, not counted for your rating; the engines' games not
+played yet, and the rounds not paired yet, never played; the standings after it. *Give it up · Enter* ends the
+tournament there, *Keep playing · Esc* goes back. Your game on the Board is finished or resigned first.
+
+**What is kept**: every game in *My games against engines*, with `Event` (the tournament's name), `Round`, `WhiteElo`
+and `BlackElo` (your rating before the game when you have one, the opponent's declared strength, none at full strength),
+its `Variant` and its time control; the tournament in the profile's `play/tournaments` folder, read again at the next
+launch. A file that cannot be read is set aside (`.unreadable`), and the part says so.
 
 ### On Lichess
 

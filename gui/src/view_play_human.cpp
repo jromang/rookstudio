@@ -206,7 +206,21 @@ void App::drawMaiaDownload(int band, bool enter, bool one) {
 // The Play page
 
 void App::drawPlayWay(PlaySettings& s, bool& changed) {
-    const ui::TopicRegion topic(guide::topics::HumanLike);
+    // F1: the section of the way chosen, and over each chip its own.
+    const auto way_topic = [](PlayWay way) {
+        switch (way) {
+            case PlayWay::Human:
+                return guide::topics::HumanLike;
+            case PlayWay::Practical:
+                return guide::topics::PracticalChances;
+            case PlayWay::Tactics:
+                return guide::topics::TacticsLeft;
+            case PlayWay::Engine:
+                break;
+        }
+        return guide::topics::PlayEngine;
+    };
+    const ui::TopicRegion topic(way_topic(s.way));
     ImGui::Dummy(ImVec2(0, px(2)));
     ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
     ImGui::TextUnformatted(TR("Its way of playing"));
@@ -227,6 +241,7 @@ void App::drawPlayWay(PlaySettings& s, bool& changed) {
         ImGui::EndDisabled();
         if (!off.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", off.c_str());
+        ui::topic(way_topic(w.way));  // after its tooltip, which it ends with "F1: more in the guide"
     }
     ImGui::PushTextWrapPos();
     wrapped(trf(playWayInfo(s.way).text, humanBand()));

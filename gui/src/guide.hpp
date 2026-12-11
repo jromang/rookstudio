@@ -163,41 +163,37 @@ inline constexpr const char* PlayEngine         = "against-an-engine";
 inline constexpr const char* EngineGame         = "the-game-against-an-engine";
 inline constexpr const char* AfterGame          = "after-the-game";
 // The Play page's time controls (#218): the chips, "Other…" (periods, a delay, a fixed time a move), the line under
-// the board. Added to allTopics() by the guide's commit of batch 9.
+// the board.
 inline constexpr const char* TimeControls       = "time-controls";
 // The human-like opponent (#129): the way of playing, the Maia networks and their bands, their download, where they
-// serve (the endgames' defender, the Board's "played at" column). Added to allTopics() by the guide's commit of
-// batch 9.
-inline constexpr const char* HumanLike          = "human-like";
+// serve (the endgames' defender, the Board's "played at" column).
+inline constexpr const char* HumanLike = "a-human-like-opponent";
 // An engine that plays for practical chances (#129): the rule (the moves that keep the evaluation, the user's replies
 // that lose, weighed by Maia when a network is there; no repetition, no dead draw, no material given back while it is
-// not worse), its time, where it serves (the Play page, "Play this position", the endgames' opponent). Added to
-// allTopics() by the guide's commit of batch 9.
+// not worse), its time, where it serves (the Play page, "Play this position", the endgames' opponent).
 inline constexpr const char* PracticalChances   = "practical-chances";
 // An engine that leaves the user tactics to find (#216): when it leaves one (a contested game, moves 10 to 40, the
 // frequency), what a chance is (a sound-looking move, a single winning move), the three kinds, its time; the end's
-// list, the missed ones in the day's review, the saved game's variations and tags. Added to allTopics() by the guide's
-// commit of batch 9.
-inline constexpr const char* TacticsLeft        = "tactics-left";
+// list, the missed ones in the day's review, the saved game's variations and tags.
+inline constexpr const char* TacticsLeft = "tactics-left-to-find";
 // The user's rating against engines (#217): what counts ("Count this game", the aids it locks, the pause hiding the
 // board), the scale (Glicko-2, its start, the engines' and Maia's scales), "At your level", the history, the end of a
-// counted game, Home's card. Added to allTopics() by the guide's commit of batch 9.
-inline constexpr const char* RatingAgainstEngines = "rating-against-engines";
+// counted game, Home's card.
+inline constexpr const char* RatingAgainstEngines = "your-rating-against-engines";
 // The opponent's remarks during a game (#220): the Play page's checkbox and what locks it, the four kinds, the rules
 // (one every three moves, none under 30 s, never in a counted game nor on Lichess, after a tactic left), where they
-// show, what they cost. Added to allTopics() by the guide's commit of batch 9.
-inline constexpr const char* EngineRemarks      = "engine-remarks";
+// show, what they cost.
+inline constexpr const char* EngineRemarks = "the-opponents-remarks";
 // The variants (#215): the Play page's rules (Chess960 by its number, Lichess's seven against an engine that knows
 // them, Fairy-Stockfish offered, the pawn games of "From", what a variant turns off and why); the Board's and the
 // databases' part (a variant's game opened, its drops, its extras drawn, its end, its analysis by an engine that knows
-// it, the Variant column and filter, what an older RookStudio shows of such a database). Added to allTopics() by the
-// guide's commit of batch 9.
-inline constexpr const char* Variants           = "variants";
+// it, the Variant column and filter, what an older RookStudio shows of such a database).
+inline constexpr const char* Variants = "chess-variants";
 // A tournament of the user's own among engines (#219): the Play page's "A tournament" part (the field proposed, the
 // forms, the time control, the rules, the count), the tournament in progress (its next game, what a round waits for,
 // the standings and their tie-breaks, the crosstable, the rounds), the engines' games in the background, at your pace,
-// giving it up, what is kept. Added to allTopics() by the guide's commit of batch 9.
-inline constexpr const char* TournamentOfYourOwn = "tournament-of-your-own";
+// giving it up, what is kept.
+inline constexpr const char* TournamentOfYourOwn = "a-tournament-of-your-own";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

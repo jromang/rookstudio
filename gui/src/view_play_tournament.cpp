@@ -89,6 +89,17 @@ std::string formText(const PlayTournament& t) {
 
 const char* colourText(bool white) { return white ? TR("with White") : TR("with Black"); }
 
+// The crosstable's cells: narrow enough for twelve players of a double round robin (two results a cell) at the Play
+// page's width; its names' column; and its card's whole width.
+float crosstableCell(const PlayTournament& t) { return t.form == TourForm::Double ? px(46) : px(36); }
+float crosstableNames(int players) { return players > 8 ? px(150) : px(170); }
+float crosstableWidth(const PlayTournament& t) {
+    const int n = static_cast<int>(t.players.size());
+    // Its columns (the names, a cell a player, the points), each with its cells' padding, then the card's.
+    const float padding = 2 * ImGui::GetStyle().CellPadding.x * static_cast<float>(n + 2);
+    return crosstableNames(n) + static_cast<float>(n) * crosstableCell(t) + px(36) + padding + px(64);
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------------------
@@ -158,6 +169,7 @@ bool App::tournamentsWaiting() {
 }
 
 void App::drawTournamentsHome(bool enter) {
+    const ui::TopicRegion topic(guide::topics::TournamentOfYourOwn);
     bool first = true;
     for (const auto& t : playTournaments()) {
         if (tourOver(t)) continue;
@@ -941,15 +953,24 @@ void App::drawTournamentShown(PlayTournament& t, bool enter) {
     drawTournamentNext(t, enter && !tour_giving_up_);
     ImGui::Dummy(ImVec2(0, px(4)));
     const auto table = tourTable(t);
-    if (ImGui::BeginTable("##tour_tables", 2, ImGuiTableFlags_SizingStretchProp)) {
-        ImGui::TableSetupColumn("##standings", ImGuiTableColumnFlags_WidthStretch, 1.0f);
-        ImGui::TableSetupColumn("##crosstable", ImGuiTableColumnFlags_WidthStretch, 1.2f);
-        ImGui::TableNextRow();
-        ImGui::TableNextColumn();
+    // The standings and the crosstable side by side, the crosstable at its width; one under the other when the
+    // standings would not keep their names whole beside it (a narrow window, the guide open, twelve players).
+    const float crosstable = crosstableWidth(t);
+    if (ImGui::GetContentRegionAvail().x - crosstable >= px(540)) {
+        if (ImGui::BeginTable("##tour_tables", 2, ImGuiTableFlags_SizingStretchProp)) {
+            ImGui::TableSetupColumn("##standings", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+            ImGui::TableSetupColumn("##crosstable", ImGuiTableColumnFlags_WidthFixed, crosstable);
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            drawTournamentStandings(t, table);
+            ImGui::TableNextColumn();
+            drawTournamentCrosstable(t, table);
+            ImGui::EndTable();
+        }
+    } else {
         drawTournamentStandings(t, table);
-        ImGui::TableNextColumn();
+        ImGui::Dummy(ImVec2(0, px(4)));
         drawTournamentCrosstable(t, table);
-        ImGui::EndTable();
     }
     ImGui::Dummy(ImVec2(0, px(4)));
     drawTournamentRounds(t);
@@ -1102,10 +1123,8 @@ void App::drawTournamentStandings(const PlayTournament& t, const tour::Table& ta
         ImGui::EndTable();
     }
     ImGui::PushTextWrapPos();
-    wrapped(swiss
-                ? TR("Ranked by points, then Buchholz (BH), then Sonneborn-Berger (SB), as in the Engines space.")
-                : TR("Ranked by points, then Sonneborn-Berger (SB), then the games among those tied, as in the Engines "
-                     "space."),
+    wrapped(swiss ? TR("Ranked by points, then Buchholz (BH), then Sonneborn-Berger (SB).")
+                  : TR("Ranked by points, then Sonneborn-Berger (SB), then the games among those tied."),
             true);
     ImGui::PopTextWrapPos();
     ui::endCard();
@@ -1118,11 +1137,10 @@ void App::drawTournamentCrosstable(const PlayTournament& t, const tour::Table& t
     const auto next      = nextUserGame(t);
     const int current    = currentRound(t);
     constexpr auto flags = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_PadOuterX;
-    // Narrow enough for twelve players of a double round robin (two results a cell) at the Play page's width.
-    const float cell = t.form == TourForm::Double ? px(46) : px(36);
+    const float cell     = crosstableCell(t);
     std::optional<std::size_t> open;
     if (ImGui::BeginTable("##tour_xt", n + 2, flags)) {
-        ImGui::TableSetupColumn("##name", ImGuiTableColumnFlags_WidthFixed, n > 8 ? px(150) : px(170));
+        ImGui::TableSetupColumn("##name", ImGuiTableColumnFlags_WidthFixed, crosstableNames(n));
         for (int c = 0; c < n; ++c)
             ImGui::TableSetupColumn(fmt::format("{}##c{}", c + 1, c).c_str(), ImGuiTableColumnFlags_WidthFixed, cell);
         ImGui::TableSetupColumn(TR("Pts"), ImGuiTableColumnFlags_WidthFixed, px(36));

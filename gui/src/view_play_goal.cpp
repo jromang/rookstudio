@@ -218,7 +218,7 @@ void App::drawPlayGoal(PlaySettings& s, bool& changed) {
         ImGui::PopTextWrapPos();
     } else {
         ImGui::PushTextWrapPos();
-        wrapped(TR("A game as before. With a goal, each of your moves is graded against the engine's best, and what "
+        wrapped(TR("A plain game. With a goal, each of your moves is graded against the engine's best, and what "
                    "it changed said."),
                 true);
         ImGui::PopTextWrapPos();

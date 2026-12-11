@@ -126,6 +126,10 @@ const char* App::guideSection() const {
         case Page::Training:
             return trainingGuideTopic();  // the part shown's (#80, the Training page's module, #107)
         case Page::Play:
+            // A tournament of the user's own (#219), the history of the rating (#217): their cards are child windows,
+            // which a region around them does not see under the mouse.
+            if (play_part_ == 2) return guide::topics::TournamentOfYourOwn;
+            if (play_part_ == 0 && play_history_) return guide::topics::RatingAgainstEngines;
             return PlayEngine;
         case Page::Analysis:
             return analysis_projects_->guideTopic();

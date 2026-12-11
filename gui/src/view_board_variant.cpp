@@ -18,6 +18,7 @@
 #include "board_nav.hpp"
 #include "board_text.hpp"
 #include "board_variant.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "piece_letters.hpp"
 #include "ui.hpp"
@@ -315,6 +316,7 @@ void App::drawVariantLine(const VariantBoard& board, float size) {
 }
 
 void App::drawVariantBoardColumn(float size) {
+    const ui::TopicRegion topic(guide::topics::Variants);  // F1 over its board, reserves and rule
     auto& b = board_;
     b.preview.reset();  // a line laid on the board is an engine's or the tree's: chess's
     const auto board = boardPosition(b.game, b.variant, b.ply);

@@ -506,7 +506,8 @@ void App::drawPlayHistory() {
         TR("Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the "
            "opponent, no “Show them”. The pause hides the board."));
     wrapped(TR("Not counted: full strength or nodes a move (its strength is not known), practical chances, tactics "
-               "left, a goal, a handicap, unequal clocks, a game stopped; nor a game on Lichess."),
+               "left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 "
+               "included), a variant, a game stopped; nor a game on Lichess."),
             true);
     ui::endCard();
     ImGui::Dummy(ImVec2(0, px(4)));

@@ -24,39 +24,52 @@ namespace {
 using Clock = std::chrono::steady_clock;
 
 // An engine playing a game (EnginePlayer), from the game's thread; or, with a `seat`, the user, whose moves the window
-// gives there.
+// gives there. A pause (#218) interrupts either, as resigning and a move taken back do; Move now hurries the engine.
 class Player {
    public:
     Player(const EngineEntry& entry, const std::atomic<bool>& stop, const std::atomic<bool>& resign,
-           const std::atomic<bool>& takeback, BoardSeat* seat = nullptr)
-        : stop_(stop), resign_(resign), takeback_(takeback), seat_(seat), engine_(entry, stop, [&resign, &takeback] {
-              return resign || takeback;
-          }) {}
+           const std::atomic<bool>& takeback, const std::atomic<bool>& pause, const std::atomic<bool>& move_now,
+           BoardSeat* seat = nullptr)
+        : stop_(stop),
+          resign_(resign),
+          takeback_(takeback),
+          pause_(pause),
+          seat_(seat),
+          engine_(
+              entry, stop, [&resign, &takeback, &pause] { return resign || takeback || pause; },
+              [&move_now] { return move_now.load(); }) {}
 
-    // Started, given the library's option values (and Chess960 when asked), and ready. False with the reason.
-    bool start(bool chess960, std::string& error) { return seat_ || engine_.start(chess960, error); }
+    // Started, given the library's option values (and Chess960 when asked), then the options of `more` it has, and
+    // ready. False with the reason.
+    bool start(bool chess960, std::string& error, const std::vector<std::pair<std::string, std::string>>& more = {}) {
+        return seat_ || engine_.start(chess960, error, more);
+    }
 
     bool newGame() { return seat_ || engine_.newGame(); }
 
     // Its move for the position, within `budget` (its clock and the margin): the move in UCI, or nullopt (out of
-    // time, stopped, resigned, a move taken back, or the engine ended). `info` gets each info line with a score.
-    // The user's turn is the moves played before it, `ply`: an electronic board following the game holds their
-    // clock (`held`, then `released` once it runs).
+    // time, stopped, resigned, a move taken back, paused, or the engine ended). `info` gets each info line with a
+    // score. The user's turn is the moves played before it, `ply`: an electronic board following the game holds their
+    // clock (`held`, then `released` once it runs). With `stop_late`, an engine still searching at the end of its
+    // budget is stopped and the move it then gives taken.
     std::optional<std::string> go(const std::string& position, const std::string& go, std::chrono::milliseconds budget,
                                   const std::function<void(const std::string&)>& info, int ply = 0,
-                                  const std::function<void()>& held = {}, const std::function<void()>& released = {}) {
+                                  const std::function<void()>& held = {}, const std::function<void()>& released = {},
+                                  bool stop_late = false) {
         if (seat_) return userMove(budget, ply, held, released);
-        return engine_.go(position, go, budget, info);
+        return engine_.go(position, go, budget, info, stop_late);
     }
 
     [[nodiscard]] bool alive() const { return seat_ || engine_.alive(); }
+    [[nodiscard]] bool human() const { return seat_ != nullptr; }
+    [[nodiscard]] EnginePlayer& engine() { return engine_; }
     void quit() {
         if (!seat_) engine_.quit();
     }
 
    private:
     // The user's move, given by the window while their turn lasts: nullopt when their clock ran out, the games were
-    // stopped, they resigned or took a move back. A move given before their turn is not taken.
+    // stopped, they resigned, took a move back or paused. A move given before their turn is not taken.
     // An electronic board following the game holds the clock first, until the engine's move stands on it (or a move
     // is given meanwhile, taking no time).
     std::optional<std::string> userMove(std::chrono::milliseconds budget, int ply, const std::function<void()>& held,
@@ -64,7 +77,7 @@ class Player {
         std::unique_lock lock(seat_->mutex);
         seat_->move.reset();
         seat_->turn     = true;
-        const auto done = [&] { return seat_->move || stop_ || resign_ || takeback_; };
+        const auto done = [&] { return seat_->move || stop_ || resign_ || takeback_ || pause_; };
         // A release given for this turn before it began may be stale (a move taken back and made again): the window
         // gives it again while the boards agree.
         seat_->released = -1;
@@ -85,6 +98,7 @@ class Player {
     const std::atomic<bool>& stop_;
     const std::atomic<bool>& resign_;
     const std::atomic<bool>& takeback_;
+    const std::atomic<bool>& pause_;
     BoardSeat* seat_ = nullptr;
     EnginePlayer engine_;
 };
@@ -112,13 +126,285 @@ std::string today() {
     return text;
 }
 
-// The PGN TimeControl of a clock: "60+0.6".
-std::string pgnTimeControl(const GameClock& c) { return fmt::format("{:g}+{:g}", c.base_s, c.inc_s); }
+int64_t msOf(double seconds) { return static_cast<int64_t>(seconds * 1000); }
+
+// A number of a TimeControl ("5400", "0.5"), whatever the locale; none for anything else. Its digits as a whole
+// number divided by a power of ten: the double the same literal gives ("0.6" is 6 / 10).
+std::optional<double> pgnNumber(std::string_view s) {
+    double digits = 0, scale = 1;
+    bool dot = false, digit = false;
+    for (const char c : s) {
+        if (c >= '0' && c <= '9') {
+            digit  = true;
+            digits = digits * 10 + (c - '0');
+            if (dot) scale *= 10;
+        } else if (c == '.' && !dot) {
+            dot = true;
+        } else {
+            return std::nullopt;
+        }
+    }
+    if (!digit || s.size() > 15) return std::nullopt;
+    return digits / scale;
+}
+
+std::vector<std::string_view> splitOn(std::string_view s, char by) {
+    std::vector<std::string_view> out;
+    while (true) {
+        const auto at = s.find(by);
+        out.push_back(s.substr(0, at));
+        if (at == std::string_view::npos) return out;
+        s.remove_prefix(at + 1);
+    }
+}
 
 }  // namespace
 
-EnginePlayer::EnginePlayer(EngineEntry entry, const std::atomic<bool>& stop, std::function<bool()> interrupt)
-    : entry_(std::move(entry)), stop_(stop), interrupt_(std::move(interrupt)) {}
+void to_json(nlohmann::json& j, const GameClock& c) {
+    // A clock as before is written as before.
+    j = {{"base_s", c.base_s}, {"inc_s", c.inc_s}};
+    if (c.moves > 0) j["moves"] = c.moves;
+    if (!c.more.empty()) {
+        auto more = nlohmann::json::array();
+        for (const auto& p : c.more) more.push_back({{"moves", p.moves}, {"base_s", p.base_s}, {"inc_s", p.inc_s}});
+        j["more"] = std::move(more);
+    }
+    if (c.delay) j["delay"] = true;
+    if (c.move_s > 0) j["move_s"] = c.move_s;
+    if (c.none) j["none"] = true;
+}
+
+void from_json(const nlohmann::json& j, GameClock& c) {
+    const GameClock d;
+    GameClock out;
+    out.base_s = j.value("base_s", d.base_s);
+    out.inc_s  = j.value("inc_s", d.inc_s);
+    out.moves  = std::max(0, j.value("moves", 0));
+    if (const auto it = j.find("more"); it != j.end()) {
+        for (const auto& p : *it) {
+            out.more.push_back({std::max(0, p.value("moves", 0)), p.value("base_s", 0.0), p.value("inc_s", 0.0)});
+            if (out.more.size() == 2) break;
+        }
+    }
+    out.delay  = j.value("delay", false);
+    out.move_s = j.value("move_s", 0.0);
+    out.none   = j.value("none", false);
+    c          = std::move(out);
+}
+
+GameClock fixedClock(double seconds) {
+    GameClock c;
+    c.base_s = c.inc_s = 0;
+    c.move_s           = seconds;
+    return c;
+}
+
+GameClock noClock() {
+    GameClock c;
+    c.base_s = c.inc_s = 0;
+    c.none             = true;
+    return c;
+}
+
+bool plainClock(const GameClock& c) { return c.moves <= 0 && c.more.empty() && !c.delay && c.move_s <= 0 && !c.none; }
+
+std::vector<ClockPeriod> clockPeriods(const GameClock& c) {
+    std::vector<ClockPeriod> out{{std::max(0, c.moves), c.base_s, c.inc_s}};
+    // A period that lasts to the end has none after it.
+    if (c.moves > 0)
+        for (const auto& p : c.more) {
+            out.push_back(p);
+            if (p.moves <= 0) break;
+        }
+    return out;
+}
+
+PeriodAt clockPeriodAt(const GameClock& c, int made) {
+    if (c.none || c.move_s > 0) return {};
+    const auto periods = clockPeriods(c);
+    int start          = 0;
+    for (std::size_t i = 0; i < periods.size(); ++i) {
+        const auto& p = periods[i];
+        if (p.moves <= 0) return {static_cast<int>(i), 0};
+        if (made < start + p.moves) return {static_cast<int>(i), start + p.moves - made};
+        start += p.moves;
+    }
+    // Past the last period, which counts moves: it repeats.
+    const int last = static_cast<int>(periods.size()) - 1;
+    const int each = periods.back().moves;
+    return {last, each - (made - start) % each};
+}
+
+int64_t clockStartMs(const GameClock& c) {
+    if (c.none) return 0;
+    if (c.move_s > 0) return msOf(c.move_s);
+    return msOf(c.base_s);
+}
+
+int64_t clockIncMs(const GameClock& c, int made) {
+    if (c.none || c.move_s > 0 || c.delay) return 0;
+    return msOf(clockPeriods(c)[static_cast<std::size_t>(clockPeriodAt(c, made).index)].inc_s);
+}
+
+int64_t clockDelayMs(const GameClock& c, int made) {
+    if (c.none || c.move_s > 0 || !c.delay) return 0;
+    return msOf(clockPeriods(c)[static_cast<std::size_t>(clockPeriodAt(c, made).index)].inc_s);
+}
+
+std::optional<int64_t> clockAllowance(const GameClock& c, int made, int64_t left) {
+    if (c.none) return std::nullopt;
+    if (c.move_s > 0) return msOf(c.move_s);
+    return left + clockDelayMs(c, made);
+}
+
+int64_t clockRunning(const GameClock& c, int made, int64_t left, int64_t elapsed) {
+    if (c.none) return left;
+    return left - std::max<int64_t>(0, elapsed - clockDelayMs(c, made));
+}
+
+bool clockLost(const GameClock& c, int made, int64_t left, int64_t spent) {
+    const auto allowance = clockAllowance(c, made, left);
+    return allowance && spent > *allowance + CLOCK_MARGIN.count();
+}
+
+int64_t clockAfterMove(const GameClock& c, int made, int64_t left, int64_t spent, bool increment) {
+    if (c.none) return left;
+    if (c.move_s > 0) return msOf(c.move_s);
+    const auto periods = clockPeriods(c);
+    const auto at      = clockPeriodAt(c, made);
+    const auto& p      = periods[static_cast<std::size_t>(at.index)];
+    if (c.delay)
+        left -= std::max<int64_t>(0, spent - msOf(p.inc_s));
+    else
+        left = left - spent + (increment ? msOf(p.inc_s) : 0);
+    // Its period's last move: the next period's time comes on what is left (the last one again when it repeats).
+    if (at.to_go == 1) {
+        const auto next = static_cast<std::size_t>(at.index) + 1;
+        left += msOf((next < periods.size() ? periods[next] : periods.back()).base_s);
+    }
+    return left;
+}
+
+std::string clockGo(const std::array<GameClock, 2>& clocks, const std::array<int64_t, 2>& left,
+                    const std::array<int, 2>& made, int side, int64_t used) {
+    const auto s     = static_cast<std::size_t>(side);
+    const auto& mine = clocks[s];
+    if (mine.move_s > 0 && !mine.none)
+        return fmt::format("go movetime {}", std::max<int64_t>(1, msOf(mine.move_s) - used));
+    // Each side's time for its next move. With a delay, what is left and the delay together: within its move that is
+    // exactly what the engine may spend before its clock falls, and as no increment is promised it never counts on
+    // time it will not get (an increment said instead would be spent and never come back, and near the end an engine
+    // keeps to a share of what is left, never using the delay).
+    std::array<std::optional<int64_t>, 2> time, inc;
+    for (std::size_t i = 0; i < 2; ++i) {
+        const auto& c = clocks[i];
+        if (c.none) continue;
+        if (c.move_s > 0) {
+            time[i] = msOf(c.move_s);
+            inc[i]  = 0;
+            continue;
+        }
+        time[i] = left[i] + clockDelayMs(c, made[i]) - (i == s ? used : 0);
+        inc[i]  = clockIncMs(c, made[i]);
+    }
+    std::string go = "go";
+    if (time[0]) go += fmt::format(" wtime {}", std::max<int64_t>(1, *time[0]));
+    if (time[1]) go += fmt::format(" btime {}", std::max<int64_t>(1, *time[1]));
+    if (inc[0]) go += fmt::format(" winc {}", *inc[0]);
+    if (inc[1]) go += fmt::format(" binc {}", *inc[1]);
+    if (const auto at = clockPeriodAt(mine, made[s]); at.to_go > 0) go += fmt::format(" movestogo {}", at.to_go);
+    return go;
+}
+
+std::string pgnTimeControl(const GameClock& c) {
+    if (c.none) return "-";
+    if (c.move_s > 0) return fmt::format("1/{:g}", c.move_s);
+    if (plainClock(c)) return fmt::format("{:g}+{:g}", c.base_s, c.inc_s);  // as before
+    std::string out;
+    for (const auto& p : clockPeriods(c)) {
+        if (!out.empty()) out += ':';
+        if (p.moves > 0) out += fmt::format("{}/", p.moves);
+        out += fmt::format("{:g}", p.base_s);
+        if (!c.delay && p.inc_s > 0) out += fmt::format("+{:g}", p.inc_s);
+    }
+    return out;
+}
+
+std::string pgnTimeDelay(const GameClock& c) {
+    if (!c.delay || c.none || c.move_s > 0) return {};
+    const auto periods = clockPeriods(c);
+    if (std::all_of(periods.begin(), periods.end(), [&](const ClockPeriod& p) { return p.inc_s == periods[0].inc_s; }))
+        return fmt::format("{:g}", periods[0].inc_s);
+    std::string out;
+    for (const auto& p : periods) out += fmt::format("{}{:g}", out.empty() ? "" : ":", p.inc_s);
+    return out;
+}
+
+std::optional<GameClock> parseTimeControl(std::string_view control, std::string_view delay) {
+    const auto trim = [](std::string_view s) {
+        while (!s.empty() && s.front() == ' ') s.remove_prefix(1);
+        while (!s.empty() && s.back() == ' ') s.remove_suffix(1);
+        return s;
+    };
+    control = trim(control);
+    delay   = trim(delay);
+    GameClock out;
+    out.base_s = out.inc_s = 0;
+    if (control == "-") {
+        out.none = true;
+        return out;
+    }
+    if (control.empty() || control == "?" || control.front() == '*') return std::nullopt;
+    std::vector<ClockPeriod> periods;
+    for (const auto field : splitOn(control, ':')) {
+        ClockPeriod p;
+        auto rest = field;
+        if (const auto slash = rest.find('/'); slash != std::string_view::npos) {
+            const auto moves = pgnNumber(rest.substr(0, slash));
+            if (!moves || *moves < 1 || *moves != static_cast<int>(*moves)) return std::nullopt;
+            p.moves = static_cast<int>(*moves);
+            rest.remove_prefix(slash + 1);
+        }
+        const auto plus = rest.find('+');
+        const auto base = pgnNumber(rest.substr(0, plus));
+        if (!base) return std::nullopt;
+        p.base_s = *base;
+        if (plus != std::string_view::npos) {
+            const auto inc = pgnNumber(rest.substr(plus + 1));
+            if (!inc) return std::nullopt;
+            p.inc_s = *inc;
+        }
+        periods.push_back(p);
+    }
+    // One move a period, alone and without increment: a fixed time a move.
+    if (periods.size() == 1 && periods[0].moves == 1 && periods[0].inc_s == 0 && delay.empty()) {
+        out.move_s = periods[0].base_s;
+        return out;
+    }
+    out.moves  = periods[0].moves;
+    out.base_s = periods[0].base_s;
+    out.inc_s  = periods[0].inc_s;
+    out.more.assign(periods.begin() + 1,
+                    periods.begin() + static_cast<std::ptrdiff_t>(std::min<std::size_t>(periods.size(), 3)));
+    if (!delay.empty()) {
+        const auto values = splitOn(delay, ':');
+        std::vector<double> seconds;
+        for (const auto v : values) {
+            const auto n = pgnNumber(trim(v));
+            if (!n) return std::nullopt;
+            seconds.push_back(*n);
+        }
+        out.delay     = true;
+        const auto at = [&](std::size_t i) { return seconds[std::min(i, seconds.size() - 1)]; };
+        out.inc_s     = at(0);
+        for (std::size_t i = 0; i < out.more.size(); ++i) out.more[i].inc_s = at(i + 1);
+    }
+    return out;
+}
+
+EnginePlayer::EnginePlayer(EngineEntry entry, const std::atomic<bool>& stop, std::function<bool()> interrupt,
+                           std::function<bool()> hurry)
+    : entry_(std::move(entry)), stop_(stop), interrupt_(std::move(interrupt)), hurry_(std::move(hurry)) {}
 
 EnginePlayer::~EnginePlayer() { quit(); }
 
@@ -166,8 +452,39 @@ bool EnginePlayer::newGame() {
 std::optional<std::string> EnginePlayer::go(const std::string& position, const std::string& go,
                                             std::chrono::milliseconds budget,
                                             const std::function<void(const std::string&)>& info, bool stop_late) {
+    if (pondering_) stopPonder();
     (void)process_.send(position);
     (void)process_.send(go);
+    return search(budget, info, stop_late);
+}
+
+void EnginePlayer::ponder(const std::string& position, const std::string& go) {
+    if (pondering_) stopPonder();
+    (void)process_.send(position);
+    (void)process_.send(go);
+    pondering_ = true;
+}
+
+std::optional<std::string> EnginePlayer::ponderHit(std::chrono::milliseconds budget,
+                                                   const std::function<void(const std::string&)>& info,
+                                                   bool stop_late) {
+    if (!pondering_) return std::nullopt;
+    pondering_ = false;
+    (void)process_.send("ponderhit");
+    return search(budget, info, stop_late);
+}
+
+void EnginePlayer::stopPonder() {
+    if (!pondering_) return;
+    pondering_ = false;
+    if (!process_.running()) return;
+    // Its move, on a reply that did not come, thrown away with its lines.
+    (void)process_.send("stop");
+    (void)waitFor("bestmove", Clock::now() + std::chrono::seconds(2), [](const std::string&) {});
+}
+
+std::optional<std::string> EnginePlayer::search(std::chrono::milliseconds budget,
+                                                const std::function<void(const std::string&)>& info, bool stop_late) {
     std::optional<std::string> move;
     const auto each = [&](const std::string& line) {
         if (line.rfind("info", 0) == 0 && line.find(" score ") != std::string::npos) info(line);
@@ -204,6 +521,7 @@ bool EnginePlayer::ready(std::chrono::milliseconds timeout) {
 bool EnginePlayer::waitFor(std::string_view word, Clock::time_point deadline,
                            const std::function<void(const std::string&)>& each, std::optional<std::string>* move,
                            bool interruptible) {
+    bool hurried = false;
     while (true) {
         for (auto& line : process_.take()) {
             if (line.kind != EngineProcess::Line::Kind::Out) continue;
@@ -213,12 +531,25 @@ bool EnginePlayer::waitFor(std::string_view word, Clock::time_point deadline,
                     auto rest = text.substr(std::min(text.size(), word.size() + 1));
                     *move     = rest.substr(0, rest.find(' '));
                 }
+                if (word == "bestmove") {
+                    // "bestmove e2e4 ponder e7e5": the reply it expects (#218).
+                    ponder_move_.clear();
+                    if (const auto at = text.find(" ponder "); at != std::string::npos) {
+                        const auto rest = text.substr(at + 8);
+                        ponder_move_    = rest.substr(0, rest.find(' '));
+                    }
+                }
                 return true;
             }
             each(text);
         }
         if (stop_ || (interruptible && interrupt_ && interrupt_()) || !process_.running() || Clock::now() >= deadline)
             return false;
+        // Move now (#218): the search stopped, its move awaited as any.
+        if (interruptible && !hurried && hurry_ && hurry_()) {
+            (void)process_.send("stop");
+            hurried = true;
+        }
         const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - Clock::now());
         process_.wait(std::clamp(left, std::chrono::milliseconds(1), std::chrono::milliseconds(50)));
     }
@@ -276,6 +607,9 @@ bool BoardMatch::start(const EngineEntry& first, const EngineEntry& second, cons
     resign_     = false;
     takeback_   = false;
     draw_offer_ = false;
+    pause_      = false;
+    move_now_   = false;
+    // The engine's threads, for the whole game: thinking on the user's time too (#218), they are busy then as well.
     claim_.set(std::max(setup.human == 0 ? 0 : first.threads(), setup.human == 1 ? 0 : second.threads()));
     thread_ = std::thread([this, first, second, setup, pgn] { run(first, second, setup, pgn); });
     return true;
@@ -320,10 +654,20 @@ void BoardMatch::releaseClock(int ply) {
 }
 
 int64_t BoardMatch::State::clockNow(int side, std::chrono::steady_clock::time_point now) const {
-    auto ms = clock_ms[static_cast<std::size_t>(side)];
-    if (thinking == (side == 0 ? chess::Color::WHITE : chess::Color::BLACK) && !held)
-        ms -= std::chrono::duration_cast<std::chrono::milliseconds>(now - think_start).count();
-    return ms;
+    const auto ms = clock_ms[static_cast<std::size_t>(side)];
+    if (thinking != (side == 0 ? chess::Color::WHITE : chess::Color::BLACK) || held) return ms;
+    // Stopped where the pause found it (#218).
+    const auto until = paused ? paused_at : now;
+    const auto elapsed =
+        think_used +
+        std::max<int64_t>(0, std::chrono::duration_cast<std::chrono::milliseconds>(until - think_start).count());
+    return clockRunning(controls[static_cast<std::size_t>(side)], madeBy(side), ms, elapsed);
+}
+
+int BoardMatch::State::madeBy(int side) const {
+    const auto colour = side == 0 ? chess::Color::WHITE : chess::Color::BLACK;
+    return static_cast<int>(std::count_if(current.moves.begin(), current.moves.end(),
+                                          [&](const ReplayMove& m) { return m.mover == colour; }));
 }
 
 void BoardMatch::resign() {
@@ -354,6 +698,25 @@ void BoardMatch::takeBack() {
     seat_.cv.notify_all();
 }
 
+void BoardMatch::pause(bool on) {
+    {
+        std::lock_guard lock(mutex_);
+        if (on && (!state_.running || !state_.you)) return;
+    }
+    {
+        // Under the seat's lock: the user's wait cannot miss it, nor the game's wait for the end of the pause.
+        std::lock_guard lock(seat_.mutex);
+        pause_ = on;
+    }
+    seat_.cv.notify_all();
+}
+
+void BoardMatch::moveNow() {
+    std::lock_guard lock(mutex_);
+    if (!state_.running || !state_.you || !state_.thinking || *state_.thinking == *state_.you || state_.paused) return;
+    move_now_ = true;
+}
+
 void BoardMatch::offerDraw() {
     std::lock_guard lock(mutex_);
     if (!state_.running || !state_.you || state_.draw_offered) return;
@@ -376,12 +739,15 @@ bool BoardMatch::running() const {
 }
 
 void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setup, std::filesystem::path pgn) {
-    Player one(first, stop_, resign_, takeback_, setup.human == 0 ? &seat_ : nullptr);
-    Player two(second, stop_, resign_, takeback_, setup.human == 1 ? &seat_ : nullptr);
+    Player one(first, stop_, resign_, takeback_, pause_, move_now_, setup.human == 0 ? &seat_ : nullptr);
+    Player two(second, stop_, resign_, takeback_, pause_, move_now_, setup.human == 1 ? &seat_ : nullptr);
     // While the user plays, what the engine thinks is not shown: its scores come with the finished game.
     const bool hide = setup.human >= 0;
+    // Thinking on the user's time (#218): its Ponder option, when it has one.
+    std::vector<std::pair<std::string, std::string>> more;
+    if (setup.ponder && setup.human >= 0) more.emplace_back("Ponder", "true");
     std::string error;
-    if (!one.start(setup.chess960, error) || !two.start(setup.chess960, error)) {
+    if (!one.start(setup.chess960, error, more) || !two.start(setup.chess960, error, more)) {
         update([&](State& s) {
             s.error   = stop_ ? std::string() : error;
             s.running = false;
@@ -394,14 +760,15 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     const int games = setup.pair ? 2 : 1;
     for (int g = 0; g < games && !stop_; ++g) {
         // The first engine has White in the first game, Black in the second.
-        Player& white             = g == 0 ? one : two;
-        Player& black             = g == 0 ? two : one;
-        const auto& white_name    = g == 0 ? first.name : second.name;
-        const auto& black_name    = g == 0 ? second.name : first.name;
-        const GameClock clocks[2] = {g == 0 ? setup.first_clock : setup.second_clock,
-                                     g == 0 ? setup.second_clock : setup.first_clock};
-        const std::array<uint64_t, 2> nodes = {g == 0 ? setup.nodes[0] : setup.nodes[1],
-                                               g == 0 ? setup.nodes[1] : setup.nodes[0]};
+        Player& white          = g == 0 ? one : two;
+        Player& black          = g == 0 ? two : one;
+        const auto& white_name = g == 0 ? first.name : second.name;
+        const auto& black_name = g == 0 ? second.name : first.name;
+        // White's and Black's time controls: a clock as before, or (#218) periods, a delay, a fixed time a move, none.
+        const std::array<GameClock, 2> controls = {g == 0 ? setup.first_clock : setup.second_clock,
+                                                   g == 0 ? setup.second_clock : setup.first_clock};
+        const std::array<uint64_t, 2> nodes     = {g == 0 ? setup.nodes[0] : setup.nodes[1],
+                                                   g == 0 ? setup.nodes[1] : setup.nodes[0]};
 
         ReplayGame game;
         game.start_fen = setup.fen;
@@ -411,17 +778,21 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                           {"Round", std::to_string(g + 1)},
                           {"White", white_name},
                           {"Black", black_name}};
-        if (pgnTimeControl(clocks[0]) == pgnTimeControl(clocks[1])) {
-            game.headers.emplace_back("TimeControl", pgnTimeControl(clocks[0]));
+        if (pgnTimeControl(controls[0]) == pgnTimeControl(controls[1])) {
+            game.headers.emplace_back("TimeControl", pgnTimeControl(controls[0]));
         } else {
-            game.headers.emplace_back("WhiteTimeControl", pgnTimeControl(clocks[0]));
-            game.headers.emplace_back("BlackTimeControl", pgnTimeControl(clocks[1]));
+            game.headers.emplace_back("WhiteTimeControl", pgnTimeControl(controls[0]));
+            game.headers.emplace_back("BlackTimeControl", pgnTimeControl(controls[1]));
+        }
+        // A delay in a tag of its own (#218).
+        if (const auto d0 = pgnTimeDelay(controls[0]), d1 = pgnTimeDelay(controls[1]); d0 == d1) {
+            if (!d0.empty()) game.headers.emplace_back("TimeDelay", d0);
+        } else {
+            if (!d0.empty()) game.headers.emplace_back("WhiteTimeDelay", d0);
+            if (!d1.empty()) game.headers.emplace_back("BlackTimeDelay", d1);
         }
         for (const auto& tag : setup.tags) game.headers.push_back(tag);
-        std::array<int64_t, 2> clock_ms     = {static_cast<int64_t>(clocks[0].base_s * 1000),
-                                               static_cast<int64_t>(clocks[1].base_s * 1000)};
-        const std::array<int64_t, 2> inc_ms = {static_cast<int64_t>(clocks[0].inc_s * 1000),
-                                               static_cast<int64_t>(clocks[1].inc_s * 1000)};
+        std::array<int64_t, 2> clock_ms = {clockStartMs(controls[0]), clockStartMs(controls[1])};
         // The user's side: the first has White in the first game.
         std::optional<chess::Color> you;
         if (setup.human >= 0) you = (setup.human == 0) == (g == 0) ? chess::Color::WHITE : chess::Color::BLACK;
@@ -431,6 +802,21 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         int book_out_at = -1;  // the ply they had no move at
         std::vector<std::array<int64_t, 2>> clocks_before;
         int takebacks = 0;
+        int pauses    = 0;
+        // The engine thinking on the user's time (#218): the user's opponent, when asked and it has the option; the
+        // reply it expects, never shown; that reply played.
+        EnginePlayer* ponderer = nullptr;
+        if (you && setup.ponder) {
+            Player& engine = *you == chess::Color::WHITE ? black : white;
+            if (!engine.human() && engine.engine().has("Ponder")) ponderer = &engine.engine();
+        }
+        std::string expected;
+        bool ponder_hit       = false;
+        const auto stopPonder = [&] {
+            if (ponderer && ponderer->pondering()) ponderer->stopPonder();
+            expected.clear();
+            ponder_hit = false;
+        };
 
         chess::Board board;
         board.set960(setup.chess960);
@@ -449,6 +835,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             clocks_before.resize(game.moves.size(), clock_ms);
             takebacks = setup.resume_takebacks;
             last_book = setup.resume_last_book;
+            pauses    = setup.resume_pauses;
             if (setup.resume_book_out && book_on) {
                 book_on     = false;
                 book_out_at = last_book >= 0 ? last_book + 2 : 0;
@@ -470,7 +857,12 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.thinking.reset();
             s.held = false;
             s.info.clear();
-            s.you = you;
+            s.you        = you;
+            s.controls   = controls;
+            s.paused     = false;
+            s.pauses     = pauses;
+            s.think_used = 0;
+            s.pondering  = false;
         });
 
         std::string result = "*", reason;
@@ -478,6 +870,14 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             reason = TR("an engine does not answer isready");
             stop_  = true;
         }
+        const auto positionOf = [&](const std::vector<std::string>& line) {
+            std::string position = "position fen " + setup.fen;
+            if (!line.empty()) {
+                position += " moves";
+                for (const auto& m : line) position += " " + m;
+            }
+            return position;
+        };
 
         while (!stop_) {
             const auto [why, outcome] = board.isGameOver();
@@ -498,9 +898,13 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             }
             const auto stm       = board.sideToMove();
             const int side       = stm == chess::Color::WHITE ? 0 : 1;
+            const auto at        = static_cast<std::size_t>(side);
             Player& player       = side == 0 ? white : black;
             const auto& name     = side == 0 ? white_name : black_name;
             const bool engine_up = you && stm != *you;
+            // The moves each side made: the period of its clock (#218).
+            std::array<int, 2> made{};
+            for (const auto& m : game.moves) ++made[m.mover == chess::Color::WHITE ? 0 : 1];
 
             // The engine's openings first: their move played at once, taking no time (#83).
             std::optional<std::string> book_move;
@@ -511,45 +915,103 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     book_out_at = static_cast<int>(game.moves.size());
                 }
             }
-            std::string position = "position fen " + setup.fen;
-            if (!moves.empty()) {
-                position += " moves";
-                for (const auto& m : moves) position += " " + m;
-            }
-            auto go = fmt::format("go wtime {} btime {} winc {} binc {}", std::max<int64_t>(1, clock_ms[0]),
-                                  std::max<int64_t>(1, clock_ms[1]), inc_ms[0], inc_ms[1]);
-            if (nodes[static_cast<std::size_t>(side)] > 0)
-                go += fmt::format(" nodes {}", nodes[static_cast<std::size_t>(side)]);
-            auto start = Clock::now();
-            update([&](State& s) {
-                s.thinking    = stm;
-                s.think_start = start;
-                s.held        = false;
-                s.info.clear();
-                s.book_out = !book_on;
-            });
+            if (book_move) stopPonder();
+            const auto position  = positionOf(moves);
+            const auto withNodes = [&](std::string go) {
+                if (nodes[at] > 0) go += fmt::format(" nodes {}", nodes[at]);
+                return go;
+            };
+            // An engine at a fixed time a move is stopped past its time and the margin, and plays what it found then:
+            // its time is a limit of its search, not a clock it could lose on (#218).
+            const bool fixed_engine = !player.human() && controls[at].move_s > 0 && !controls[at].none;
+            std::optional<std::string> move;
             std::string last_info;
-            const auto move =
-                book_move ? book_move
-                          : player.go(
-                                position, go, std::chrono::milliseconds(clock_ms[side]) + CLOCK_MARGIN,
-                                [&](const std::string& line) {
-                                    last_info = line;
-                                    if (!hide) update([&](State& s) { s.info = line; });
-                                },
-                                static_cast<int>(moves.size()), [&] { update([&](State& s) { s.held = true; }); },
-                                [&] {
-                                    start = Clock::now();
-                                    update([&](State& s) {
-                                        s.held        = false;
-                                        s.think_start = start;
-                                    });
-                                });
-            const auto spent =
-                book_move ? int64_t{0}
-                          : std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
+            int64_t used = 0, elapsed = 0;  // this move's time before a pause, and after it
+            if (book_move) {
+                update([&](State& s) {
+                    s.thinking    = stm;
+                    s.think_start = Clock::now();
+                    s.think_used  = 0;
+                    s.held        = false;
+                    s.info.clear();
+                    s.book_out = !book_on;
+                });
+                move = book_move;
+            }
+            while (!book_move) {
+                // The pause (#218): both clocks stopped, nothing searched, until it ends; the move goes on after it.
+                if (pause_ && !stop_) {
+                    stopPonder();
+                    const auto now = Clock::now();
+                    ++pauses;
+                    update([&](State& s) {
+                        s.thinking    = stm;
+                        s.paused      = true;
+                        s.paused_at   = now;
+                        s.think_start = now;
+                        s.think_used  = used;
+                        s.held        = false;
+                        s.pauses      = pauses;
+                        s.pondering   = false;
+                    });
+                    {
+                        std::unique_lock lock(seat_.mutex);
+                        seat_.cv.wait(lock, [&] { return !pause_ || stop_ || resign_ || takeback_; });
+                    }
+                    update([&](State& s) { s.paused = false; });
+                    if (stop_) break;
+                }
+                const auto go        = withNodes(clockGo(controls, clock_ms, made, side, used));
+                const auto allowance = clockAllowance(controls[at], made[at], clock_ms[at]);
+                const auto budget =
+                    allowance ? std::chrono::milliseconds(std::max<int64_t>(0, *allowance - used)) + CLOCK_MARGIN
+                              : std::chrono::milliseconds(std::chrono::hours(24 * 365));
+                if (!player.human()) move_now_ = false;  // Move now asked for this search only
+                auto start = Clock::now();
+                update([&](State& s) {
+                    s.thinking    = stm;
+                    s.think_start = start;
+                    s.think_used  = used;
+                    s.held        = false;
+                    s.paused      = false;
+                    s.info.clear();
+                    s.book_out  = !book_on;
+                    s.pondering = ponderer && ponderer->pondering() && !engine_up;
+                });
+                const auto info = [&](const std::string& line) {
+                    last_info = line;
+                    if (!hide) update([&](State& s) { s.info = line; });
+                };
+                if (ponder_hit && !player.human()) {
+                    // The reply it expected: it goes on searching, its clock running from now.
+                    ponder_hit = false;
+                    expected.clear();
+                    move = player.engine().ponderHit(budget, info, fixed_engine);
+                } else {
+                    move = player.go(
+                        position, go, budget, info, static_cast<int>(moves.size()),
+                        [&] { update([&](State& s) { s.held = true; }); },
+                        [&] {
+                            start = Clock::now();
+                            update([&](State& s) {
+                                s.held        = false;
+                                s.think_start = start;
+                            });
+                        },
+                        fixed_engine);
+                }
+                elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
+                if (!move && pause_ && !stop_ && !resign_ && !takeback_) {
+                    used += elapsed;
+                    elapsed = 0;
+                    continue;
+                }
+                break;
+            }
+            const int64_t spent = book_move ? 0 : used + elapsed;
             if (stop_) break;
             if (you && resign_) {
+                stopPonder();
                 result  = *you == chess::Color::WHITE ? "0-1" : "1-0";
                 reason  = trf("{} resigns", *you == chess::Color::WHITE ? white_name : black_name);
                 resign_ = false;
@@ -557,6 +1019,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             }
             // A move taken back (#83): the user's last one, and what followed it, the clocks as they were before it.
             if (you && takeback_) {
+                stopPonder();
                 takeback_ = false;
                 int last  = -1;
                 for (int i = static_cast<int>(game.moves.size()) - 1; i >= 0; --i)
@@ -589,7 +1052,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     s.last_book     = last_book;
                     s.book_out      = !book_on;
                     s.thinking.reset();
-                    s.held = false;
+                    s.held       = false;
+                    s.think_used = 0;
+                    s.pondering  = false;
                 });
                 continue;
             }
@@ -599,7 +1064,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 reason = player.alive() ? trf("{} loses on time", name) : trf("{}'s engine stopped", name);
                 break;
             }
-            if (spent > clock_ms[side] + CLOCK_MARGIN.count()) {
+            if (!fixed_engine && clockLost(controls[at], made[at], clock_ms[at], spent)) {
                 result = winner;
                 reason = trf("{} loses on time", name);
                 break;
@@ -628,14 +1093,25 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 }
                 declined = static_cast<int>(game.moves.size());
             }
+            // The user's move: the reply the engine pondered on, or another one, its search then stopped (#218).
+            if (ponderer && you && stm == *you && ponderer->pondering()) {
+                if (!expected.empty() && chess::uci::uciToMove(board, expected) == parsed)
+                    ponder_hit = true;
+                else
+                    stopPonder();
+            }
             clocks_before.push_back(clock_ms);
-            if (!book_move) clock_ms[side] = clock_ms[side] - spent + inc_ms[side];
+            clock_ms[at] = clockAfterMove(controls[at], made[at], clock_ms[at], spent, !book_move);
 
             ReplayMove played;
             played.move    = parsed;
             played.mover   = stm;
             played.san     = chess::uci::moveToSan(board, parsed);
             played.time_ms = spent;
+            // Periods or a delay (#218): the clock after the move written with it ([%clk]), which the game's PGN does
+            // not otherwise give; a clock as before, as before.
+            if (const auto& c = controls[at]; !plainClock(c) && !c.none && c.move_s <= 0)
+                played.clock_ms = clock_ms[at];
             if (!last_info.empty()) {
                 const auto info = fastchess::engine::UciEngine::parseInfo(last_info);
                 if (info.score) played.score = *info.score;
@@ -647,6 +1123,31 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             moves.push_back(chess::uci::moveToUci(parsed, setup.chess960));
             board.makeMove<true>(parsed);
             game.moves.push_back(played);
+            // The engine's move: it thinks on the user's time, on the reply it expects, when that reply leaves the game
+            // going (#218). Its clock does not run meanwhile; what it expects and what it finds are never shown.
+            if (ponderer && engine_up && !book_move) {
+                expected         = ponderer->ponderMove();
+                const auto reply = expected.empty() ? chess::Move::NO_MOVE : chess::uci::uciToMove(board, expected);
+                chess::Movelist replies;
+                chess::movegen::legalmoves(replies, board);
+                bool goes_on = false;
+                if (reply != chess::Move::NO_MOVE &&
+                    std::find(replies.begin(), replies.end(), reply) != replies.end()) {
+                    auto after = board;
+                    after.makeMove<true>(reply);
+                    goes_on = after.isGameOver().second == chess::GameResult::NONE;
+                }
+                if (goes_on) {
+                    auto next = made;
+                    ++next[at];
+                    const auto go = clockGo(controls, clock_ms, next, side);
+                    auto line     = moves;
+                    line.push_back(chess::uci::moveToUci(reply, setup.chess960));
+                    ponderer->ponder(positionOf(line), withNodes("go ponder" + go.substr(2)));
+                } else {
+                    expected.clear();
+                }
+            }
             update([&](State& s) {
                 s.current       = hide ? withoutEvaluations(game) : game;
                 s.clock_ms      = clock_ms;
@@ -658,12 +1159,16 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     s.draw_declined = declined;
                 }
                 s.thinking.reset();
-                s.held = false;
+                s.held       = false;
+                s.think_used = 0;
+                s.pondering  = ponderer && ponderer->pondering();
             });
         }
+        stopPonder();
 
         game.result        = result;
         game.final_comment = stop_ && reason.empty() ? std::string(TR("stopped")) : reason;
+        if (pauses > 0) game.headers.emplace_back("Pauses", std::to_string(pauses));  // (#218)
         if (!game.final_comment.empty()) game.headers.emplace_back("Termination", game.final_comment);
         std::string written;
         if (!pgn.empty()) {
@@ -681,6 +1186,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.clock_ms      = clock_ms;
             s.clocks_before = clocks_before;
             s.takebacks     = takebacks;
+            s.paused        = false;
+            s.pauses        = pauses;
+            s.pondering     = false;
             if (!written.empty()) s.error = written;
         });
     }

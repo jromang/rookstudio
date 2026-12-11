@@ -1,5 +1,7 @@
 // Playing against an engine (#83): the handicap given, the strength told to the engine, the openings picked, the
-// draw it takes, the games played and their tally, a game kept and read back, the Play page's choice kept.
+// draw it takes, the games played and their tally, a game kept and read back, the Play page's choice kept; its time
+// controls (#218): the chips and their words, the line under the board, the clocks of a fixed time a move, a play.json
+// and a game kept before them read the same, a game kept paused, P beginning no typed move.
 
 #include <doctest/doctest.hpp>
 
@@ -14,6 +16,7 @@
 
 #include "engine_play.hpp"
 #include "i18n.hpp"
+#include "piece_letters.hpp"
 #include "test_support.hpp"
 
 using namespace fcg;
@@ -410,4 +413,153 @@ TEST_CASE("play: the engine's book that learns, taught by a game against it, pla
     const auto picked = pickOpening(choices, false, 1, rng);
     REQUIRE(picked);
     CHECK(chess::uci::moveToUci(*picked) == "d2d4");
+}
+
+TEST_CASE("play: the time controls' chips, their words, and the line under the board") {
+    const auto& presets = clockPresets();
+    REQUIRE(presets.size() == 6);
+    std::vector<std::string> words;
+    for (const auto& c : presets) words.push_back(timeControlText(c));
+    CHECK(words == std::vector<std::string>{"3 + 2", "5 + 3", "15 + 10", "90 + 30",
+                                            "40 moves in 90 min, then 30 min + 30 s", "10 s a move"});
+    // The game's card says a clock as before as before.
+    CHECK(playClockText(GameClock{900, 10}) == "15+10");
+    CHECK(playClockText(presets[4]) == "40 moves in 90 min, then 30 min + 30 s");
+    CHECK(timeControlText(noClock()) == "no clock");
+    GameClock delay{900, 5};
+    delay.delay = true;
+    CHECK(timeControlText(delay) == "15 min · delay 5 s");
+    CHECK(timeControlText(GameClock{30, 1}) == "0:30 + 1");
+
+    // Under the board: the period, the moves to go, what comes after.
+    const auto& classical = presets[4];
+    CHECK(periodLine(classical, 11, 12) ==
+          "Period 1: 40 moves in 1 h 30 · move 12, 29 moves to go · then 30 min + 30 s a move");
+    CHECK(periodLine(classical, 39, 40) ==
+          "Period 1: 40 moves in 1 h 30 · move 40, 1 move to go · then 30 min + 30 s a move");
+    CHECK(periodLine(classical, 40, 41) == "Period 2: 30 min + 30 s");
+    GameClock repeat{600, 0};
+    repeat.moves = 20;
+    CHECK(periodLine(repeat, 25, 26) == "Period 1: 20 moves in 10 min · move 26, 15 moves to go · then the same again");
+    CHECK(periodLine(delay, 3, 4) == "15 min · delay 5 s: the clock waits that long each move before it counts");
+    // Nothing new for a plain time control, a fixed time a move, or none.
+    CHECK(periodLine(GameClock{900, 10}, 5, 6).empty());
+    CHECK(periodLine(fixedClock(10), 5, 6).empty());
+    CHECK(periodLine(noClock(), 5, 6).empty());
+}
+
+TEST_CASE("play: the clocks of a game, a fixed time a move with the user's clock or without") {
+    PlaySettings s;
+    s.clock = GameClock{900, 10};
+    auto c  = playClocks(s, true);
+    CHECK(c[0] == GameClock{900, 10});
+    CHECK(c[1] == GameClock{900, 10});
+    s.same_clock   = false;
+    s.engine_clock = GameClock{300, 0};
+    c              = playClocks(s, false);
+    CHECK(c[0] == GameClock{300, 0});  // the engine has White
+    CHECK(c[1] == GameClock{900, 10});
+    // 10 s a move, the same for both: the user without a clock, or 10 s too.
+    s.same_clock = true;
+    s.clock      = fixedClock(10);
+    c            = playClocks(s, true);
+    CHECK(c[0].none);
+    CHECK(c[1] == fixedClock(10));
+    s.fixed_too = true;
+    c           = playClocks(s, true);
+    CHECK(c[0] == fixedClock(10));
+}
+
+TEST_CASE("play: a play.json written before the time controls reads the same; the new ones kept") {
+    const ScratchDir dir("fcg-play-clock");
+    // As the Play page wrote it before #218.
+    std::ofstream(dir / "play.json") << R"({"clock": {"base_s": 300.0, "inc_s": 3.0}, "engine": "Gaia 4.5.1",
+        "engine_clock": {"base_s": 60.0, "inc_s": 0.0}, "same_clock": false, "colour": 1})";
+    auto read = readPlaySettings(dir);
+    CHECK(read.clock == GameClock{300, 3});
+    CHECK(read.engine_clock == GameClock{60, 0});
+    CHECK_FALSE(read.same_clock);
+    CHECK_FALSE(read.ponder);
+    CHECK_FALSE(read.fixed_too);
+    CHECK(read.other.empty());
+    // Written again: the clocks as before, base and increment alone.
+    REQUIRE(writePlaySettings(dir, read));
+    {
+        std::ifstream in(dir / "play.json");
+        const auto j = nlohmann::json::parse(in);
+        CHECK(j.at("clock") == nlohmann::json({{"base_s", 300.0}, {"inc_s", 3.0}}));
+        CHECK(j.at("engine_clock") == nlohmann::json({{"base_s", 60.0}, {"inc_s", 0.0}}));
+    }
+    // Periods, a delay, the one of "Other…", pondering: kept.
+    PlaySettings s;
+    s.clock = clockPresets()[4];
+    GameClock other{600, 5};
+    other.delay = true;
+    other.moves = 30;
+    other.more  = {{0, 300, 5}};
+    s.other     = {other};
+    s.ponder    = true;
+    s.fixed_too = true;
+    REQUIRE(writePlaySettings(dir, s));
+    read = readPlaySettings(dir);
+    CHECK(read.clock == clockPresets()[4]);
+    REQUIRE(read.other.size() == 1);
+    CHECK(read.other[0] == other);
+    CHECK(read.ponder);
+    CHECK(read.fixed_too);
+    fs::remove_all(dir);
+}
+
+TEST_CASE("play: a game kept paused comes back paused, with its pauses; a counted one hides its board") {
+    const ScratchDir dir("fcg-play-paused");
+    KeptGame k;
+    k.settings.engine = "Gaia";
+    k.engine          = "Gaia";
+    k.start_fen       = std::string(chess::constants::STARTPOS);
+    k.moves           = {"e2e4", "e7e5"};
+    k.clock_ms        = {5390000, 5398000};
+    k.clocks          = {clockPresets()[4], clockPresets()[4]};
+    REQUIRE(writeKeptGame(dir, k));
+    {
+        // Without a pause, the file as before.
+        std::ifstream in(dir / "current.json");
+        const auto j = nlohmann::json::parse(in);
+        CHECK_FALSE(j.contains("paused"));
+        CHECK_FALSE(j.contains("pauses"));
+        CHECK_FALSE(j.contains("counted"));
+    }
+    auto read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK_FALSE(read->paused);
+    CHECK(read->pauses == 0);
+    CHECK(read->clocks[0] == clockPresets()[4]);  // its periods kept
+    k.paused = true;
+    k.pauses = 2;
+    REQUIRE(writeKeptGame(dir, k));
+    read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK(read->paused);
+    CHECK(read->pauses == 2);
+    CHECK(read->clock_ms == k.clock_ms);
+    // The board hidden during the pause of a counted game only (#217 sets it).
+    CHECK_FALSE(pauseHidesBoard(*read, true));
+    k.counted = true;
+    CHECK(pauseHidesBoard(k, true));
+    CHECK_FALSE(pauseHidesBoard(k, false));
+    REQUIRE(writeKeptGame(dir, k));
+    read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK(read->counted);
+    fs::remove_all(dir);
+}
+
+TEST_CASE("play: P, the pause's key, begins no move typed, in any language the move field reads") {
+    for (const auto language :
+         {i18n::Language::English, i18n::Language::French, i18n::Language::German, i18n::Language::Spanish,
+          i18n::Language::Italian, i18n::Language::Portuguese, i18n::Language::Russian, i18n::Language::Chinese}) {
+        CAPTURE(static_cast<int>(language));
+        CHECK_FALSE(beginsMove(U'P', language));
+        CHECK_FALSE(beginsMove(U'p', language));
+        CHECK_FALSE(beginsMove(U'з', language));  // what the key P types on a Russian keyboard
+    }
 }

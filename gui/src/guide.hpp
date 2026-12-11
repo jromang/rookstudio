@@ -162,6 +162,9 @@ inline constexpr const char* PlayPage           = "the-play-page";
 inline constexpr const char* PlayEngine         = "against-an-engine";
 inline constexpr const char* EngineGame         = "the-game-against-an-engine";
 inline constexpr const char* AfterGame          = "after-the-game";
+// The Play page's time controls (#218): the chips, "Other…" (periods, a delay, a fixed time a move), the line under
+// the board. Added to allTopics() by the guide's commit of batch 9.
+inline constexpr const char* TimeControls       = "time-controls";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

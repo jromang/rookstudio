@@ -443,11 +443,25 @@ void App::driveEboardClock() {
     std::string key;
     if (set.clock_show && eboardInGame()) {
         const auto steady = std::chrono::steady_clock::now();
-        if (b.humanGame()) {
+        if (b.humanGame() && b.match_state.timed(0) && b.match_state.timed(1)) {
             const auto& st = b.match_state;
             times          = std::array<int64_t, 2>{st.clockNow(0, steady), st.clockNow(1, steady)};
-            if (st.thinking && !st.held) running = *st.thinking == chess::Color::WHITE ? 0 : 1;
-            key = fmt::format("engine:{}:{}:{}", st.current.moves.size(), running, st.takebacks);
+            if (st.thinking && !st.held && !st.paused) running = *st.thinking == chess::Color::WHITE ? 0 : 1;
+            // A delay (#218): the clock is set running once it has passed, from one period to the next as from one
+            // move to the next; stopped by a pause.
+            bool waits = false;
+            if (running >= 0) {
+                const auto delay = clockDelayMs(st.controls[std::size_t(running)], st.madeBy(running));
+                const auto spent =
+                    st.think_used +
+                    std::chrono::duration_cast<std::chrono::milliseconds>(steady - st.think_start).count();
+                if (spent < delay) {
+                    waits   = true;
+                    running = -1;
+                }
+            }
+            key =
+                fmt::format("engine:{}:{}:{}:{}:{}", st.current.moves.size(), running, st.takebacks, st.paused, waits);
         } else if (onlineShown() && online_game_->state.clock_ms >= 0) {
             // Lichess's clocks, as it last told them; they run once both sides have moved.
             const auto& gs = online_game_->state;

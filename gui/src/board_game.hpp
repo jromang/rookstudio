@@ -28,15 +28,91 @@
 
 namespace fcg {
 
-// A clock: a base time and an increment per move.
+// A period of a time control after its first (#218): `moves` moves in `base_s` seconds (0 moves: the rest of the
+// game), `inc_s` seconds a move, an increment or a delay as the time control says.
+struct ClockPeriod {
+    int moves     = 0;
+    double base_s = 0.0;
+    double inc_s  = 0.0;
+
+    bool operator==(const ClockPeriod&) const = default;
+};
+
+// A clock: a base time and an increment per move. The Play page's games (#218, mockup M28, points 18 to 20) also have
+// up to three periods, each "N moves in M minutes" with its seconds a move, what is left of one carried over to the
+// next; a simple delay instead of the increment; a fixed time a move; or no clock at all. These are defaulted, so that
+// GameClock{base, inc} is a clock as before, and a plain clock is written to JSON as before (base_s and inc_s alone):
+// the Board page's engine match and every file written before read and write the same.
 struct GameClock {
+    GameClock() = default;
+    GameClock(double base, double inc) : base_s(base), inc_s(inc) {}  // GameClock{base, inc}, as before
+
     double base_s = 60.0;
     double inc_s  = 0.6;
+    int moves     = 0;              // the first period's moves (base_s and inc_s are its own); 0: the whole game
+    std::vector<ClockPeriod> more;  // the periods after it, two at most; the last one repeats when it counts moves
+    bool delay    = false;          // the seconds a move are a simple delay: the clock waits that long each move
+    double move_s = 0.0;            // > 0: a fixed time a move (the engine's "go movetime"), the periods aside
+    bool none     = false;          // no clock: the user's side against an engine at a fixed time a move
+
+    bool operator==(const GameClock&) const = default;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(GameClock, base_s, inc_s)
+void to_json(nlohmann::json& j, const GameClock& clock);
+void from_json(const nlohmann::json& j, GameClock& clock);
 
 // "1+0.6", "40+0" (minutes and seconds, as the testers write it), "0:30+0.2" below a minute.
 [[nodiscard]] std::string clockText(const GameClock& clock);
+// A fixed time a move, and no clock, as the Play page makes them (#218): their base and increment 0.
+[[nodiscard]] GameClock fixedClock(double seconds);
+[[nodiscard]] GameClock noClock();
+
+// The clock's arithmetic (#218). A side's clock is its time left, in ms, at the start of its next move, and the
+// moves it made in the game: its period follows from them. Without periods, delay, fixed time nor `none`, a clock
+// counts as before: its base, then each move what it took taken off and its increment added.
+//
+// Whether it is a clock as before: one period for the whole game, an increment, no fixed time, a clock.
+[[nodiscard]] bool plainClock(const GameClock& clock);
+// Its periods, the first one included.
+[[nodiscard]] std::vector<ClockPeriod> clockPeriods(const GameClock& clock);
+// The period of a side's next move, its `made` moves played: its index, and the moves left in it, that move included
+// (0: it lasts to the end of the game).
+struct PeriodAt {
+    int index = 0;
+    int to_go = 0;
+
+    bool operator==(const PeriodAt&) const = default;
+};
+[[nodiscard]] PeriodAt clockPeriodAt(const GameClock& clock, int made);
+// Its time at the start: its first period's (a fixed time: that time).
+[[nodiscard]] int64_t clockStartMs(const GameClock& clock);
+// The seconds a move of the period of its next move: its increment, or its delay; 0 for a fixed time or no clock.
+[[nodiscard]] int64_t clockIncMs(const GameClock& clock, int made);
+[[nodiscard]] int64_t clockDelayMs(const GameClock& clock, int made);
+// The most its next move may take before its clock falls, `left` ms left: what is left, and the delay; a fixed time
+// that time; none without a clock.
+[[nodiscard]] std::optional<int64_t> clockAllowance(const GameClock& clock, int made, int64_t left);
+// The clock as it shows `elapsed` ms into the move: the delay held first, then counting down.
+[[nodiscard]] int64_t clockRunning(const GameClock& clock, int made, int64_t left, int64_t elapsed);
+// Whether a move that took `spent` ms loses on time: beyond the allowance and the margin (CLOCK_MARGIN).
+[[nodiscard]] bool clockLost(const GameClock& clock, int made, int64_t left, int64_t spent);
+// The clock after its move (its `made` + 1-th) that took `spent` ms: the time taken off past the delay, the increment
+// added, the next period's time added once the period's moves are made; a fixed time again that time.
+// A move from the engine's openings takes nothing and gets no increment (`increment` false).
+[[nodiscard]] int64_t clockAfterMove(const GameClock& clock, int made, int64_t left, int64_t spent,
+                                     bool increment = true);
+// The engine's UCI go for the side `side` (0 White, 1 Black) to move: "go movetime N" at a fixed time a move; else
+// both sides' times, their increments, and the moves left in its period (movestogo) when it counts moves. `used` ms of
+// this move spent already (before a pause) are taken off its time. A side without a clock is left out.
+[[nodiscard]] std::string clockGo(const std::array<GameClock, 2>& clocks, const std::array<int64_t, 2>& left,
+                                  const std::array<int, 2>& made, int side, int64_t used = 0);
+
+// The PGN TimeControl of a clock (#218): "60+0.6" for a clock as before (written as before); the periods as the
+// standard writes them, "40/5400:1800+30", an increment only where there is one; "1/10" for 10 s a move; "-" without a
+// clock. A delay goes in TimeDelay: its seconds ("5"), or a period's each ("0:30") when they differ; empty without one.
+[[nodiscard]] std::string pgnTimeControl(const GameClock& clock);
+[[nodiscard]] std::string pgnTimeDelay(const GameClock& clock);
+// And back: the clock a TimeControl (and a TimeDelay) says; none when it cannot be read ("?", a sandclock).
+[[nodiscard]] std::optional<GameClock> parseTimeControl(std::string_view control, std::string_view delay = {});
 
 struct BoardMatchSetup {
     std::string first, second;  // library engines: the first has White in the first game
@@ -65,6 +141,10 @@ struct BoardMatchSetup {
     int resume_takebacks = 0;
     int resume_last_book = -1;
     bool resume_book_out = false;
+    int resume_pauses    = 0;  // the pauses so far (#218)
+    // - the engine thinking on the user's time (#218, point 22): its Ponder option set when it has one, then after
+    //   each of its moves "go ponder" on the reply it expects; never shown.
+    bool ponder = false;
 };
 
 // Whether the engine takes a draw the user offers (#83): it is being mated or stands clearly worse (1.5 pawns), or it
@@ -83,8 +163,10 @@ inline constexpr std::chrono::milliseconds CLOCK_MARGIN{100};
 class EnginePlayer {
    public:
     // `stop` ends any wait; `interrupt`, when given, ends a search early, the engine stopped and its bestmove read so
-    // that it is ready for the next one.
-    EnginePlayer(EngineEntry entry, const std::atomic<bool>& stop, std::function<bool()> interrupt = {});
+    // that it is ready for the next one. `hurry`, when given, stops a search and takes the move it then gives (#218,
+    // "Move now").
+    EnginePlayer(EngineEntry entry, const std::atomic<bool>& stop, std::function<bool()> interrupt = {},
+                 std::function<bool()> hurry = {});
     ~EnginePlayer();
     EnginePlayer(const EnginePlayer&)            = delete;
     EnginePlayer& operator=(const EnginePlayer&) = delete;
@@ -98,6 +180,16 @@ class EnginePlayer {
     // its budget is stopped, and the move it then gives within a second is taken.
     std::optional<std::string> go(const std::string& position, const std::string& go, std::chrono::milliseconds budget,
                                   const std::function<void(const std::string&)>& info, bool stop_late = false);
+    // Thinking on the opponent's time (#218): "go ponder" on `position` (the reply it expects played), not waited for;
+    // then its move once the reply came, ponderhit sent; or the search stopped and its move thrown away, the reply
+    // another one (or the game going elsewhere). The lines of its pondering are read with the search's.
+    void ponder(const std::string& position, const std::string& go);
+    std::optional<std::string> ponderHit(std::chrono::milliseconds budget,
+                                         const std::function<void(const std::string&)>& info, bool stop_late = false);
+    void stopPonder();
+    [[nodiscard]] bool pondering() const noexcept { return pondering_; }
+    // The reply it expects, from its last bestmove ("bestmove e2e4 ponder e7e5"); empty when it gave none.
+    [[nodiscard]] const std::string& ponderMove() const noexcept { return ponder_move_; }
     [[nodiscard]] bool alive() const;
     // An option the engine named at its start.
     [[nodiscard]] bool has(const std::string& option) const;
@@ -106,6 +198,9 @@ class EnginePlayer {
 
    private:
     bool ready(std::chrono::milliseconds timeout);
+    // The search sent: its move within `budget` (go()).
+    std::optional<std::string> search(std::chrono::milliseconds budget,
+                                      const std::function<void(const std::string&)>& info, bool stop_late);
     // Reads its lines until one starting with `word`, passing the others to `each`; `move` gets the word's first
     // argument (bestmove e2e4). False on the deadline, a stop or the engine's end, and, `interruptible`, when the
     // search is interrupted.
@@ -116,8 +211,11 @@ class EnginePlayer {
     EngineEntry entry_;
     const std::atomic<bool>& stop_;
     std::function<bool()> interrupt_;
+    std::function<bool()> hurry_;
     std::vector<std::string> options_;  // as the engine named them
     EngineProcess process_;
+    bool pondering_ = false;
+    std::string ponder_move_;
 };
 
 // The user's side of a game, between the window and the game's thread: whether their move is awaited, and the move
@@ -164,9 +262,25 @@ class BoardMatch {
         bool book_out     = false;
         bool draw_offered = false;
         int draw_declined = -1;
+        // The game's time controls, White's and Black's (#218): their periods, delay, fixed time, or no clock.
+        std::array<GameClock, 2> controls{};
+        // The pause (#218, point 21): both clocks stopped since `paused_at`, the engine's search stopped and thrown
+        // away; the pauses so far. `think_used`: what the side to move spent on this move before a pause, counted
+        // with what it spends after it.
+        bool paused = false;
+        std::chrono::steady_clock::time_point paused_at{};
+        int pauses         = 0;
+        int64_t think_used = 0;
+        // The engine thinks on the user's time (#218, point 22): only that it does, never on what.
+        bool pondering = false;
 
-        // White's (0) or Black's (1) clock now: the side thinking's running since think_start, unless held.
+        // White's (0) or Black's (1) clock now: the side thinking's running since think_start (its delay first),
+        // unless held; stopped while paused.
         [[nodiscard]] int64_t clockNow(int side, std::chrono::steady_clock::time_point now) const;
+        // The moves White (0) or Black (1) made in `current`.
+        [[nodiscard]] int madeBy(int side) const;
+        // Whether that side plays with a clock.
+        [[nodiscard]] bool timed(int side) const { return !controls[static_cast<std::size_t>(side)].none; }
     };
 
     BoardMatch() = default;
@@ -191,6 +305,15 @@ class BoardMatch {
     // The user offers a draw (#83): the engine answers when it next searches, by engineAcceptsDraw(); a move from its
     // openings declines it.
     void offerDraw();
+    // The pause (#218, point 21), in a game against an engine: both clocks stop; the engine's search, when it
+    // searches, is stopped and its move thrown away, and it searches again once the game resumes, with its clock as
+    // it stood. `on` false resumes it.
+    void pause(bool on);
+    // Move now (#218, point 22): the engine searching is told to stop, and plays the best move it found; the time it
+    // took stays taken.
+    void moveNow();
+    // The pause asked for, before the game's thread stops the clocks.
+    [[nodiscard]] bool pauseAsked() const noexcept { return pause_; }
     // An electronic board follows the game, or no longer does (#132): the user's clock is then held at their turn
     // until releaseClock() is given that turn, the moves played before it.
     void followedByBoard(bool on);
@@ -216,6 +339,8 @@ class BoardMatch {
     std::atomic<bool> resign_{false};
     std::atomic<bool> takeback_{false};
     std::atomic<bool> draw_offer_{false};
+    std::atomic<bool> pause_{false};
+    std::atomic<bool> move_now_{false};
     BoardSeat seat_;
     mutable std::mutex mutex_;
     State state_;

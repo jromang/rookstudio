@@ -1130,8 +1130,9 @@ void App::pollBoardSounds() {
         if (b.match && b.match_state.running) {
             const auto& st = b.match_state;
             const auto ms  = st.clockNow(you, std::chrono::steady_clock::now());
-            low_now =
-                low(ms, static_cast<int64_t>(engine_game_->kept.clocks[static_cast<std::size_t>(you)].base_s * 1000));
+            // Not at a fixed time a move, nor without a clock (#218): its time is short at every move.
+            const auto& c = engine_game_->kept.clocks[static_cast<std::size_t>(you)];
+            low_now       = !c.none && c.move_s <= 0 && low(ms, clockStartMs(c));
         }
         over_now = engine_game_->over;
     } else if (online_game_ && online_game_->state.full) {
@@ -1520,7 +1521,9 @@ void App::drawBoardPage() {
                           (chessBoard() && b.overlay_bar ? ImGui::GetFrameHeightWithSpacing() : 0.0f) +
                           videoControlsHeight() +  // a video's controls under the board (#186)
                           lessonBarHeight() +      // a lesson's recording bar (#186)
-                          engineWarningHeight();   // the warning before a losing move, over the board (#209)
+                          engineWarningHeight() +  // the warning before a losing move, over the board (#209)
+                          enginePauseHeight() +    // the pause's band over it, the periods' line under it (#218)
+                          enginePeriodHeight();
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
@@ -2537,8 +2540,9 @@ void App::drawBoardColumn(float size) {
         if (!line_board) eboardDecor(decor);  // the squares an electronic board differs on (#132)
     }
 
-    // The warning before a losing move (#209), over the board while the move is held.
+    // The warning before a losing move (#209), over the board while the move is held; the pause's band (#218).
     if (!line_board) drawEngineWarning(size);
+    if (!line_board) drawEnginePause(size);
     const bool strips = boardStrips() && !line_board;
     std::vector<std::optional<int64_t>> clocks;
     const ImVec2 above = ImGui::GetCursorScreenPos();  // the room of the player strip over the board
@@ -2612,11 +2616,21 @@ void App::drawBoardColumn(float size) {
     }
     drawEvalBarMenu();
     drawPromotionPopup(pick);  // the piece a pawn becomes
+    // A counted game paused (#218, #217): its board hidden, as a game adjourned under seal.
+    if (engine_game_ && !line_board && pauseHidesBoard(engine_game_->kept, engineGamePaused())) {
+        auto* dl      = ImGui::GetWindowDrawList();
+        const float x = top.x + boardBarSpace(size);
+        dl->AddRectFilled(ImVec2(x, top.y), ImVec2(x + size, top.y + size), ui::CARD_BG);
+        const char* text = TR("Hidden during the pause");
+        const ImVec2 ts  = ImGui::CalcTextSize(text);
+        dl->AddText(ImVec2(x + (size - ts.x) / 2, top.y + (size - ts.y) / 2), ui::MUTED, text);
+    }
 
     if (strips)
         drawPlayerStrip(b.flip ? chess::Color::BLACK : chess::Color::WHITE, size, clocks);
     else if (boardStrips())
         ImGui::Dummy(ImVec2(size, ImGui::GetFrameHeight()));
+    drawEnginePeriod(size);  // a game with periods or a delay: the user's period (#218)
     const float info_left = ImGui::GetCursorPosX();
     const ImVec2 info_at  = ImGui::GetCursorScreenPos();
     drawBoardInfo(atlas_, board, size, 0);
@@ -3155,38 +3169,58 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
         if (!to_move) {
             // In the Chess space, a tournament's ChessBase style tells the time with its [%emt] (#87).
             const auto spent = chessBoard() ? moveTime(m) : m.time_ms;
-            const auto played =
+            auto played =
                 spent >= 0 && !m.book ? trf("played {} in {}", m.san, ui::formatClock(spent)) : trf("played {}", m.san);
+            // The engine thinking on the user's time (#218): that it does, never on what.
+            if (playing && b.match_state.pondering && b.match_state.you && side != *b.match_state.you)
+                played += " · " + std::string(TR("thinks on your time"));
             dl->AddText(ImVec2(x, ty), ui::MUTED, played.c_str());
         }
     }
     if (to_move) dl->AddText(ImVec2(x, ty), ui::MUTED, TR("to move"));
     // Its clock after its last move, at the right, framed while it has the move; running in a game being played.
-    std::optional<int64_t> clock;
-    if (last >= 0 && static_cast<std::size_t>(last) < clocks.size()) clock = clocks[static_cast<std::size_t>(last)];
+    bool has_clock = false;
+    int64_t clock  = 0;
+    if (last >= 0 && static_cast<std::size_t>(last) < clocks.size() && clocks[static_cast<std::size_t>(last)]) {
+        has_clock = true;
+        clock     = *clocks[static_cast<std::size_t>(last)];
+    }
+    const int side_at = side == chess::Color::WHITE ? 0 : 1;
     if (playing) {
         const auto& st = b.match_state;
-        clock =
-            std::max<int64_t>(0, st.clockNow(side == chess::Color::WHITE ? 0 : 1, std::chrono::steady_clock::now()));
+        has_clock      = true;
+        clock          = std::max<int64_t>(0, st.clockNow(side_at, std::chrono::steady_clock::now()));
     } else if (engine_game && engine_game_->waiting && at_end) {
-        clock = engine_game_->kept.clock_ms[side == chess::Color::WHITE ? 0 : 1];  // as they wait for Resume
+        has_clock = true;
+        clock     = engine_game_->kept.clock_ms[static_cast<std::size_t>(side_at)];  // as they wait for Resume
     }
+    // A side without a clock (#218) has none to show.
+    if (engine_game && engine_game_->kept.clocks[static_cast<std::size_t>(side_at)].none && (playing || at_end))
+        has_clock = false;
+    // Both clocks stopped by the pause (#218): drawn stopped.
+    const bool stopped = (playing && b.match_state.paused) ||
+                         (engine_game && engine_game_->waiting && engine_game_->kept.paused && at_end);
     std::optional<std::string> online_clock;
     if (online && at_end) online_clock = onlineStripClock(side);
     if (bot && at_end) online_clock = botStripClock(side);
     if (online_clock && online_clock->empty()) {  // by correspondence, the other side's time is not told
         online_clock.reset();
-        clock.reset();
+        has_clock = false;
     }
-    if (clock || online_clock) {
-        const auto text = online_clock ? *online_clock : ui::formatClock(*clock);
+    if (has_clock || online_clock) {
+        const auto text = online_clock ? *online_clock : ui::formatClock(clock);
         ImGui::PushFont(ui::titleFont(), ImGui::GetFontSize() * 1.1f);
         const ImVec2 ts = ImGui::CalcTextSize(text.c_str());
         const float x1 = p.x + bar + size, x0 = x1 - ts.x - px(20);
-        dl->AddRectFilled(ImVec2(x0, p.y + px(1)), ImVec2(x1, p.y + h - px(1)), ui::CARD_BG, px(5));
-        dl->AddRect(ImVec2(x0, p.y + px(1)), ImVec2(x1, p.y + h - px(1)), to_move ? ui::ACCENT : ui::CARD_BD, px(5), 0,
-                    to_move ? px(2) : px(1));
-        dl->AddText(ImVec2(x0 + px(10), p.y + (h - ts.y) / 2), ImGui::GetColorU32(ImGuiCol_Text), text.c_str());
+        dl->AddRectFilled(ImVec2(x0, p.y + px(1)), ImVec2(x1, p.y + h - px(1)), stopped ? ui::SELECT : ui::CARD_BG,
+                          px(5));
+        dl->AddRect(ImVec2(x0, p.y + px(1)), ImVec2(x1, p.y + h - px(1)),
+                    stopped   ? ui::MUTED
+                    : to_move ? ui::ACCENT
+                              : ui::CARD_BD,
+                    px(5), 0, to_move && !stopped ? px(2) : px(1));
+        dl->AddText(ImVec2(x0 + px(10), p.y + (h - ts.y) / 2), stopped ? ui::MUTED : ImGui::GetColorU32(ImGuiCol_Text),
+                    text.c_str());
         ImGui::PopFont();
     }
     ImGui::Dummy(ImVec2(bar + size, h));

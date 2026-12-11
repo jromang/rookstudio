@@ -55,7 +55,10 @@ void App::boardPlayAsked(chess::Move move) {
     auto& b = board_;
     // In a game the user plays, a move typed is theirs, at their turn only (#83); a game kept waits for Resume.
     if (b.humanGame()) {
-        if (b.humanTurn()) boardMove(move);
+        if (b.humanTurn())
+            boardMove(move);
+        else if (b.match_state.paused)
+            boardToast(TR("The game is paused: P resumes it"));  // (#218)
         return;
     }
     if (engine_game_ && engine_game_->waiting) {

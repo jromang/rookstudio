@@ -20,20 +20,27 @@
 //
 // With FCG_MOCK_ANALYSIS=1 it also has the options Threads, MultiPV and UCI_ShowWDL, and searches as an analysis
 // engine does: "go infinite" writes info lines for depths 1 to 8, one per MultiPV line (the first legal moves in
-// order, the best first; with "searchmoves", the first of those moves), with a WDL when asked, and gives its move only at "stop"; "go movetime", "go depth" and "go
-// nodes" do the same, then give it at once. Its score is the material of the side to move, minus its opponent's, and
-// half of the best piece it can take; with FCG_MOCK_HASH=1, plus the searches made since the last ucinewgame, as a
-// hash table that remembers them changes what a search finds.
+// order, the best first; with "searchmoves", the first of those moves), with a WDL when asked, and gives its move only
+// at "stop"; "go movetime", "go depth" and "go nodes" do the same, then give it at once. Its score is the material of
+// the side to move, minus its opponent's, and half of the best piece it can take; with FCG_MOCK_HASH=1, plus the
+// searches made since the last ucinewgame, as a hash table that remembers them changes what a search finds.
 //
 // With FCG_MOCK_CHESS960=1 it also has UCI_Chess960 and UCI_AnalyseMode, and reads castling as the king taking its rook
 // once UCI_Chess960 is set: an engine Lichess's external engine API takes (#96). With FCG_MOCK_MOVETIME=1, "go
 // movetime" of the analysis takes its time before the bestmove, which a "stop" gives at once: a search that can be cut.
 // With FCG_MOCK_QUIT_AFTER=N it ends after the Nth move of its analysis: an engine that dies between two searches.
+//
+// The game against an engine's clocks (#218): with FCG_MOCK_LOG=FILE it appends each line it receives to FILE. With
+// FCG_MOCK_CUT=1 a game's "go" searches FCG_MOCK_MOVE_MS milliseconds (0 when unset) on a thread of its own, which a
+// "stop" cuts, its move then given at once: Move now and the pause. With FCG_MOCK_PONDER=1 it has the option Ponder,
+// gives "bestmove M ponder R" (R the first legal reply), and a "go ponder" searches until "ponderhit", after which it
+// gives its move as a search does, or "stop", which gives it at once.
 
 #include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cstdlib>
+#include <fstream>
 #include <mutex>
 #include <random>
 #include <thread>
@@ -55,6 +62,32 @@ std::mutex out_mutex;   // the output, shared with a timed search's thread (FCG_
 std::atomic<int> search_id{0};
 int searches_done = 0;  // FCG_MOCK_QUIT_AFTER
 int goes          = 0;  // FCG_MOCK_CRASH_AFTER
+bool pondering    = false;  // a "go ponder" waiting for its ponderhit (FCG_MOCK_PONDER)
+std::string best_text;      // a game's bestmove line, given at its end or at "stop" (FCG_MOCK_CUT, FCG_MOCK_PONDER)
+
+// A game's bestmove line: "bestmove M", and with FCG_MOCK_PONDER " ponder R", R the first legal reply.
+std::string bestmove_text(const Board& board, Move move) {
+    std::string text = "bestmove " + uci::moveToUci(move, chess960);
+    if (!std::getenv("FCG_MOCK_PONDER")) return text;
+    Board after = board;
+    after.makeMove(move);
+    auto replies = Movelist();
+    movegen::legalmoves(replies, after);
+    if (!replies.empty()) text += " ponder " + uci::moveToUci(replies[0], chess960);
+    return text;
+}
+
+// The search of a game's move on a thread of its own: its move after `ms`, unless a "stop" gave it first.
+void timed_move(int ms) {
+    const int id = ++search_id;
+    std::thread([id, ms] {
+        std::this_thread::sleep_for(std::chrono::milliseconds(ms));
+        std::lock_guard lock(out_mutex);
+        if (!searching || pondering || search_id != id) return;
+        searching = false;
+        std::cout << best_text << std::endl;
+    }).detach();
+}
 
 // An analysis's move given: the end of the program after so many, with FCG_MOCK_QUIT_AFTER.
 void searched() {
@@ -90,6 +123,10 @@ Move random_move(const Board &board) {
 }
 
 void uci_line(Board &board, const std::string &line) {
+    if (const char* log = std::getenv("FCG_MOCK_LOG")) {
+        std::ofstream out(log, std::ios::app);
+        out << line << '\n';
+    }
     auto tokens = utils::splitString(line, ' ');
 
     if (tokens.empty())
@@ -131,6 +168,7 @@ void uci_line(Board &board, const std::string &line) {
         std::cout << "id name random_move" << std::endl;
         std::cout << "id author fastchess" << std::endl;
         std::cout << "option name Hash type spin default 16 min 1 max 33554432" << std::endl;
+        if (std::getenv("FCG_MOCK_PONDER")) std::cout << "option name Ponder type check default false" << std::endl;
         if (analysis_mode()) {
             std::cout << "option name Threads type spin default 1 min 1 max 1024" << std::endl;
             std::cout << "option name MultiPV type spin default 1 min 1 max 256" << std::endl;
@@ -158,10 +196,22 @@ void uci_line(Board &board, const std::string &line) {
         std::lock_guard lock(out_mutex);
         if (searching) {
             searching = false;
-            std::cout << "bestmove " << uci::moveToUci(infinite_best, chess960) << std::endl;
+            pondering = false;
+            if (!best_text.empty())
+                std::cout << best_text << std::endl;
+            else
+                std::cout << "bestmove " << uci::moveToUci(infinite_best, chess960) << std::endl;
+        }
+    } else if (tokens[0] == "ponderhit") {
+        std::lock_guard lock(out_mutex);
+        if (searching && pondering) {
+            pondering         = false;
+            const char* think = std::getenv("FCG_MOCK_MOVE_MS");
+            timed_move(think ? std::atoi(think) : 0);
         }
     } else if (tokens[0] == "go" && analysis_mode() && tokens.size() > 1 &&
                (tokens[1] == "infinite" || tokens[1] == "movetime" || tokens[1] == "depth" || tokens[1] == "nodes")) {
+        best_text.clear();
         auto moves = Movelist();
         movegen::legalmoves(moves, board);
         // "searchmoves m1 m2…": those alone, in the order of the legal moves.
@@ -250,6 +300,23 @@ void uci_line(Board &board, const std::string &line) {
             std::_Exit(3);
         }
         const auto move = random_move(board);
+        // A search that a "stop" cuts, and pondering (#218).
+        const bool ponder = std::find(tokens.begin(), tokens.end(), "ponder") != tokens.end();
+        if (ponder || std::getenv("FCG_MOCK_CUT")) {
+            std::lock_guard lock(out_mutex);
+            std::cout << "info depth 1 score cp 0 pv " << uci::moveToUci(move, chess960) << std::endl;
+            infinite_best = move;
+            best_text     = bestmove_text(board, move);
+            searching     = true;
+            pondering     = ponder;
+            if (ponder) {
+                ++search_id;
+                return;
+            }
+            const char* think = std::getenv("FCG_MOCK_MOVE_MS");
+            timed_move(think ? std::atoi(think) : 0);
+            return;
+        }
         if (const char *text = std::getenv("FCG_MOCK_STDERR")) {
             const char *pad = std::getenv("FCG_MOCK_STDERR_PAD");
             std::cerr << text << " " << uci::moveToUci(move) << " " << std::string(pad ? std::atoi(pad) : 0, '.')
@@ -284,7 +351,10 @@ void uci_line(Board &board, const std::string &line) {
         }
         if (const char *think = std::getenv("FCG_MOCK_MOVE_MS"))
             std::this_thread::sleep_for(std::chrono::milliseconds(std::atoi(think)));
-        std::cout << "bestmove " << uci::moveToUci(move) << std::endl;
+        if (std::getenv("FCG_MOCK_PONDER"))
+            std::cout << bestmove_text(board, move) << std::endl;
+        else
+            std::cout << "bestmove " << uci::moveToUci(move) << std::endl;
     }
 }
 

@@ -1783,6 +1783,31 @@ bool App::applyChessFocusWord(const std::string& w) {
         for (std::string uci; std::getline(in, uci, ',');)
             if (!uci.empty()) engine_game_->script.push_back(uci);
     });
+    words.on({"play-clock=*"}, [&] {
+        // play-clock=TIMECONTROL[;DELAY]: the Play page's time control as a PGN TimeControl says it (40/5400:1800+30,
+        // 1/10, 900+10), the delay as TimeDelay (#218); the same for both, the one of "Other…" when it is no chip.
+        const auto spec = w.substr(11);
+        const auto semi = spec.find(';');
+        const auto tc = parseTimeControl(spec.substr(0, semi), semi == std::string::npos ? "" : spec.substr(semi + 1));
+        if (!tc) return;
+        auto& s      = playSettings();
+        s.clock      = *tc;
+        s.same_clock = true;
+        if (std::none_of(clockPresets().begin(), clockPresets().end(), [&](const GameClock& c) { return c == *tc; }))
+            s.other = {*tc};
+        page_      = Page::Play;
+        play_part_ = 0;
+    });
+    words.on({"play-clock-other"}, [&] {  // the time control's "Other…" open on the Play page (#218)
+        auto& s = playSettings();
+        if (s.other.empty() || !(s.other.front() == s.clock)) s.other = {s.clock};
+        play_other_ = 0;
+        page_       = Page::Play;
+        play_part_  = 0;
+    });
+    words.on({"play-ponder"}, [&] { playSettings().ponder = true; });  // the engine thinks on the user's time (#218)
+    words.on({"play-pause"}, [&] { engineGamePause(); });              // the game paused, or resumed (#218)
+    words.on({"play-move-now"}, [&] { engineGameMoveNow(); });         // the engine plays at once (#218)
     words.on({"play-give-up"}, [&] { giveUpGoal(); });   // the goal given up (#208)
     words.on({"play-hint"}, [&] { engineGameHint(); });  // the ladder of hints of the game against an engine (#209)
     words.on({"play-move=*"}, [&] {  // play-move=UCI: the user's move in the game against an engine, as if played

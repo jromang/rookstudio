@@ -29,6 +29,7 @@
 #include "game_analysis.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "mistakes_page.hpp"
 #include "played_positions.hpp"
@@ -307,7 +308,8 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
     setup.human        = white ? 0 : 1;
     setup.nodes =
         white ? std::array<uint64_t, 2>{0, kept.strength.nodes} : std::array<uint64_t, 2>{kept.strength.nodes, 0};
-    setup.event = "RookStudio game against an engine";
+    setup.event  = "RookStudio game against an engine";
+    setup.ponder = kept.settings.ponder;  // thinking on the user's time (#218)
     // The engine's openings, asked from the game's thread.
     std::string text, tag, note;
     uint64_t least = 1;
@@ -407,8 +409,9 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         kept.settings.goal = PlayGoal::None;
     }
     goal_probe_.search.reset();  // the sheet's search: the game's engine and the grading's take over
-    const GameClock mine = s.clock, theirs = s.same_clock ? s.clock : s.engine_clock;
-    kept.clocks = white ? std::array<GameClock, 2>{mine, theirs} : std::array<GameClock, 2>{theirs, mine};
+    // White's and Black's time controls (#218): at a fixed time a move, the user's as the Play page says.
+    kept.clocks = playClocks(s, white);
+    play_other_ = -1;
     applyStrength(engine, kept.strength);
     const auto names = userNames();
     const auto me    = names.empty() ? humanName() : names.front();
@@ -469,6 +472,7 @@ void App::resumeEngineGame() {
     setup.resume_takebacks     = g.kept.takebacks;
     setup.resume_last_book     = g.kept.last_book;
     setup.resume_book_out      = g.kept.book_out;
+    setup.resume_pauses        = g.kept.pauses;
     EngineEntry you;
     you.name = me;
     if (board_.analysing) setBoardAnalysis(false);
@@ -760,6 +764,7 @@ void App::stopKeptEngineGame() {
     }
     game->result        = "*";
     game->final_comment = TR("stopped");
+    if (g.kept.pauses > 0) setTag(*game, "Pauses", std::to_string(g.kept.pauses));  // (#218)
     setTag(*game, "Termination", game->final_comment);
     g.me = g.kept.white ? game->header("White") : game->header("Black");
     endEngineGame(*game, g.kept.takebacks);
@@ -810,6 +815,9 @@ void App::keepEngineGame(bool closing) {
     k.aids       = g.aids;
     k.last_book  = st.last_book;
     k.book_out   = st.book_out;
+    // The pause (#218): a game closed during one comes back paused, its clocks as the pause stopped them.
+    k.paused = st.paused;
+    k.pauses = st.pauses;
     (void)writeKeptGame(playFolder(), k);
 }
 
@@ -886,6 +894,10 @@ void App::showEngineGameAids() {
 void App::engineGameTakeBack() {
     if (!engineGameRunning() || engine_game_->waiting || !board_.match) return;
     auto& g = *engine_game_;
+    if (board_.match_state.paused) {
+        boardToast(TR("The game is paused: P resumes it"));
+        return;
+    }
     if (!g.kept.settings.takebacks) {
         boardToast(TR("No takeback in this game: the Play page allows them for the next one"));
         return;
@@ -915,6 +927,10 @@ void App::engineGameHint() {
     auto& b = board_;
     if (!g.kept.settings.hints) {
         boardToast(TR("No hints in this game: the Play page allows them for the next one"));
+        return;
+    }
+    if (b.match_state.paused) {
+        boardToast(TR("The game is paused: P resumes it"));
         return;
     }
     if (!b.humanTurn() || g.pending || g.held) {
@@ -1136,6 +1152,131 @@ void App::drawEngineWarning(float size) {
     ImGui::PopStyleColor(2);
 }
 
+// ---------------------------------------------------------------------------
+// The pause, Move now, the periods (#218)
+
+bool App::engineGamePaused() const {
+    if (!engine_game_ || engine_game_->over) return false;
+    if (engine_game_->waiting) return engine_game_->kept.paused;
+    return board_.match && board_.match_state.running && board_.match_state.paused;
+}
+
+void App::engineGamePause() {
+    if (!engine_game_ || engine_game_->over) return;
+    auto& g = *engine_game_;
+    if (g.waiting) {  // a game kept: it goes on, as Resume does
+        resumeEngineGame();
+        return;
+    }
+    if (!board_.match || !board_.match_state.running) return;
+    board_.match->pause(!board_.match->pauseAsked());
+    board_.selected.reset();
+    board_.move_typed.reset();
+}
+
+bool App::engineGameSearching() const {
+    if (!engine_game_ || engine_game_->over || engine_game_->waiting || !board_.match) return false;
+    const auto& st = board_.match_state;
+    return st.running && !st.paused && st.thinking && st.you && *st.thinking != *st.you;
+}
+
+void App::engineGameMoveNow() {
+    if (!engineGameSearching()) {
+        if (engineGameRunning()) boardToast(TR("Move now: while the engine searches its move"));
+        return;
+    }
+    board_.match->moveNow();
+}
+
+namespace {
+
+// "3 min 12 s", "45 s", "1 h 05 min": how long the pause has lasted.
+std::string pauseText(int64_t seconds) {
+    if (seconds < 60) return trf("{} s", seconds);
+    if (seconds < 3600) return trf("{} min {:02} s", seconds / 60, seconds % 60);
+    return trf("{} h {:02} min", seconds / 3600, (seconds % 3600) / 60);
+}
+
+}  // namespace
+
+float App::enginePauseHeight() const {
+    if (!engineGamePaused() || board_.line >= 0) return 0.0f;
+    if (!engine_game_->waiting && !board_.watching) return 0.0f;
+    return std::ceil(ImGui::GetTextLineHeightWithSpacing() * 2.2f + px(22));
+}
+
+void App::drawEnginePause(float size) {
+    const float h = enginePauseHeight();
+    if (h <= 0.0f) return;
+    const auto& g = *engine_game_;
+    const ui::TopicRegion topic(guide::topics::EngineGame);
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, mix(ImGui::GetColorU32(ImGuiCol_WindowBg), ui::MUTED, 0.16f));
+    ImGui::PushStyleColor(ImGuiCol_Border, mix(ImGui::GetColorU32(ImGuiCol_WindowBg), ui::MUTED, 0.7f));
+    ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, px(8));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(px(12), px(8)));
+    ImGui::BeginChild("##engine_pause", ImVec2(size, h - ImGui::GetStyle().ItemSpacing.y),
+                      ImGuiChildFlags_Borders | ImGuiChildFlags_AlwaysUseWindowPadding,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+    ImGui::TextUnformatted(TR("Paused"));
+    ImGui::PopFont();
+    ImGui::SameLine(0, px(6));
+    if (g.waiting) {
+        ImGui::TextUnformatted(TR("· both clocks stopped · P or Resume goes on"));
+    } else {
+        const auto since = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() -
+                                                                            board_.match_state.paused_at)
+                               .count();
+        ImGui::TextUnformatted(
+            trf("· both clocks stopped for {} · P or Resume goes on", pauseText(std::max<int64_t>(0, since))).c_str());
+    }
+    ImGui::TextDisabled("%s",
+                        pauseHidesBoard(g.kept, true)
+                            ? TR("A counted game: the board is hidden during the pause, as a game adjourned "
+                                 "under seal.")
+                            : TR("The engine does not think meanwhile: its search starts again when you resume."));
+    ImGui::EndChild();
+    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor(2);
+}
+
+std::string App::enginePeriodText() const {
+    if (!engine_game_ || engine_game_->over) return {};
+    const auto& g  = *engine_game_;
+    const auto& b  = board_;
+    const bool you = g.kept.white;
+    // The user's clock; without one (a fixed time a move), nothing.
+    const auto& clock = g.kept.clocks[you ? 0 : 1];
+    if (plainClock(clock) || clock.none || clock.move_s > 0) return {};
+    const auto& game  = !g.waiting && b.match ? b.match_state.current : b.game;
+    const auto colour = you ? chess::Color::WHITE : chess::Color::BLACK;
+    const int made    = static_cast<int>(
+        std::count_if(game.moves.begin(), game.moves.end(), [&](const ReplayMove& m) { return m.mover == colour; }));
+    // The number of their next move.
+    const auto at = boardAt(game, g.kept.chess960, static_cast<int>(game.moves.size()));
+    int move      = static_cast<int>(at.fullMoveNumber());
+    if (at.sideToMove() != colour && colour == chess::Color::WHITE) ++move;
+    return periodLine(clock, made, move);
+}
+
+float App::enginePeriodHeight() const {
+    if (!engine_game_ || engine_game_->over || board_.line >= 0) return 0.0f;
+    return enginePeriodText().empty() ? 0.0f : ImGui::GetTextLineHeightWithSpacing();
+}
+
+void App::drawEnginePeriod(float size) {
+    if (enginePeriodHeight() <= 0.0f) return;
+    const auto text = enginePeriodText();
+    const ui::TopicRegion topic(guide::topics::TimeControls);
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+    ImGui::PushClipRect(ImGui::GetCursorScreenPos(),
+                        ImVec2(ImGui::GetCursorScreenPos().x + size, ImGui::GetCursorScreenPos().y + 1000.0f), true);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopClipRect();
+    ImGui::PopStyleColor();
+    tip(text);
+}
+
 void App::engineGameResign() {
     if (!engineGameRunning() || engine_game_->waiting || !board_.match) return;
     auto& g          = *engine_game_;
@@ -1172,11 +1313,19 @@ bool App::engineGameKeys() {
         }
         return false;
     }
+    // P, alone: the pause and its end (#218); no move typed begins with it, in any language the move field reads.
+    const bool p_key = keyboard::plain() && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_P, false);
     if (g.waiting) {
-        if (enter) resumeEngineGame();
+        if (enter || (p_key && g.kept.paused)) resumeEngineGame();
         boardMoveKeys();
         return true;
     }
+    if (p_key && !g.held && !g.pending) {
+        engineGamePause();
+        return true;
+    }
+    if (keys::pressed("move_now")) engineGameMoveNow();  // Alt+M (#218)
+    if (board_.match_state.paused) return true;          // paused: nothing else, the moves neither
     // A losing move held (#209): Escape thinks again, Enter plays it; nothing else meanwhile.
     if (g.held) {
         if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))
@@ -1238,9 +1387,9 @@ void App::drawEngineGameCard() {
     {
         const auto& c   = g.kept.clocks;
         const auto mine = c[g.kept.white ? 0 : 1], theirs = c[g.kept.white ? 1 : 0];
-        std::string sub = clockText(mine) == clockText(theirs)
-                              ? clockText(mine)
-                              : trf("you {}, the engine {}", clockText(mine), clockText(theirs));
+        std::string sub = playClockText(mine) == playClockText(theirs)
+                              ? playClockText(mine)
+                              : trf("you {}, the engine {}", playClockText(mine), playClockText(theirs));
         sub += " · " + trf("its openings: {}", g.openings_text);
         if (g.kept.settings.handicap != Handicap::None)
             sub += " · " + trf("it gives {}", handicapName(g.kept.settings.handicap));
@@ -1248,7 +1397,10 @@ void App::drawEngineGameCard() {
     }
     if (g.waiting) {
         const int move = (static_cast<int>(g.kept.moves.size()) + 2) / 2;
-        wrapped(trf("Kept when RookStudio closed, at move {}: the clocks wait until you resume.", move));
+        wrapped(g.kept.paused
+                    ? trf("Paused when RookStudio closed, at move {}: both clocks wait until you resume (P or Enter).",
+                          move)
+                    : trf("Kept when RookStudio closed, at move {}: the clocks wait until you resume.", move));
         if (primaryButton((std::string(TR("Resume")) + " · " + TR("Enter")).c_str())) resumeEngineGame();
         ImGui::SameLine();
         if (ImGui::Button(TR("Stop it##kept_game"))) stopKeptEngineGame();
@@ -1269,9 +1421,14 @@ void App::drawEngineGameCard() {
     }
     // A position played with a goal (#208): the goal, the moves graded so far and what they changed.
     if (g.kept.goal.on()) drawGradedMoves();
-    // Whose move, the draw offered.
-    if (b.humanTurn())
-        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", TR("Your move"));
+    // Whose move, the pause (#218), the draw offered.
+    if (st.paused)
+        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s",
+                           TR("Paused: both clocks stopped. P resumes the game."));
+    else if (b.humanTurn())
+        ImGui::TextColored(
+            ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s",
+            st.pondering ? trf("Your move · {} thinks on your time", g.kept.engine).c_str() : TR("Your move"));
     else if (st.thinking)
         ImGui::TextDisabled("%s", trf("{} thinks…", g.kept.engine).c_str());
     if (st.draw_offered) {
@@ -1289,7 +1446,30 @@ void App::drawEngineGameCard() {
     const auto you   = g.kept.white ? chess::Color::WHITE : chess::Color::BLACK;
     const bool moved = std::any_of(st.current.moves.begin(), st.current.moves.end(),
                                    [&](const ReplayMove& m) { return m.mover == you; });
-    ImGui::BeginDisabled(st.draw_offered || !st.running);
+    // Move now while the engine searches, and the pause (#218): first, as the mockup has them.
+    bool first_button = true;
+    const auto next   = [&](const char* label) {
+        if (!first_button) ui::sameLineOrWrap(label);
+        first_button = false;
+    };
+    if (engineGameSearching()) {
+        const auto label = trf("Move now · {}", keys::name("move_now"));
+        next(label.c_str());
+        if (primaryButton(fmt::format("{}###engine_move_now", label).c_str())) engineGameMoveNow();
+        tip(TR("It stops its search and plays the best move it found at once; the time it took stays taken."));
+    }
+    {
+        const char* label = st.paused ? TR("Resume · P") : TR("Pause · P");
+        next(label);
+        ImGui::BeginDisabled(!st.running);
+        if (ImGui::Button(fmt::format("{}###engine_pause", label).c_str())) engineGamePause();
+        ImGui::EndDisabled();
+        tip(
+            TR("Both clocks stop; when the engine searches, its search stops and starts again when you resume, its "
+               "clock as it stood. The game counts its pauses (its Pauses tag)."));
+    }
+    next(TR("Offer a draw"));
+    ImGui::BeginDisabled(st.draw_offered || !st.running || st.paused);
     if (ImGui::Button(TR("Offer a draw"))) b.match->offerDraw();
     ImGui::EndDisabled();
     tip(
@@ -1305,7 +1485,7 @@ void App::drawEngineGameCard() {
         const auto label = st.takebacks > 0 ? trf("Take back · Ctrl+Z ({} so far)", st.takebacks)
                                             : std::string(TR("Take back · Ctrl+Z"));
         ui::sameLineOrWrap(label.c_str());
-        ImGui::BeginDisabled(!moved);
+        ImGui::BeginDisabled(!moved || st.paused);
         if (ImGui::Button(fmt::format("{}###engine_takeback", label).c_str())) engineGameTakeBack();
         ImGui::EndDisabled();
         tip(TR("Your last move, and the engine's answer: counted, and written in the game."));
@@ -1426,7 +1606,9 @@ void App::drawEngineGameEnd() {
             add(g.aids ? TR("with aids") : TR("without aids"));
             const auto& c = g.kept.clocks;
             wrapped(trf("Against {} at {}, you with {} · {} · {}.", g.kept.engine, strengthText(g.kept.strength),
-                        colourName(g.kept.white), clockText(c[g.kept.white ? 0 : 1]), extras));
+                        colourName(g.kept.white),
+                        playClockText(c[g.kept.white ? 0 : 1].none ? c[g.kept.white ? 1 : 0] : c[g.kept.white ? 0 : 1]),
+                        extras));
         }
         if (!g.saved_in.empty()) {
             wrapped(
@@ -1680,8 +1862,14 @@ void App::drawPlayEngine() {
         if (primaryButton(TR("Play"), ready && lock.empty()) || (enter && ready && !engineGameRunning()))
             startEngineGame();
         ImGui::SameLine(0, px(10));
+        // Thinking on the user's time (#218), its threads are busy then too: the game holds them throughout.
         ImGui::TextDisabled(
-            "%s", trf("Enter · counts in the core budget: {} of {} threads", need, topology_.logical).c_str());
+            "%s", s.ponder
+                      ? trf("Enter · counts in the core budget: {} of {} threads, busy on your "
+                            "time too (ponder)",
+                            need, topology_.logical)
+                            .c_str()
+                      : trf("Enter · counts in the core budget: {} of {} threads", need, topology_.logical).c_str());
         if (full && lock.empty()) {
             ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
             wrapped(
@@ -1968,38 +2156,44 @@ void App::drawPlayYou(PlaySettings& s, bool& changed) {
             changed  = true;
         }
     }
-    // The clocks: minutes and an increment in seconds.
-    const auto clockFields = [&](const char* id, GameClock& clock) {
-        double minutes = clock.base_s / 60.0;
-        ImGui::SetNextItemWidth(px(60));
-        if (ui::inputDouble(fmt::format("##{}_base", id).c_str(), &minutes, "%g")) {
-            clock.base_s = std::clamp(minutes, 0.25, 600.0) * 60.0;
-            changed      = true;
-        }
-        tip(TR("Minutes for the game."));
-        ImGui::SameLine(0, px(4));
-        ImGui::TextUnformatted("+");
-        ImGui::SameLine(0, px(4));
-        ImGui::SetNextItemWidth(px(52));
-        if (ui::inputDouble(fmt::format("##{}_inc", id).c_str(), &clock.inc_s, "%g")) {
-            clock.inc_s = std::clamp(clock.inc_s, 0.0, 600.0);
-            changed     = true;
-        }
-        tip(TR("Seconds added after each move."));
-    };
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted(s.same_clock ? TR("The clock") : TR("Your clock"));
-    ImGui::SameLine();
-    clockFields("play_clock", s.clock);
-    ImGui::SameLine(0, px(12));
-    if (ImGui::Checkbox(TR("The same for both##play"), &s.same_clock)) changed = true;
-    tip(TR("Untick it to give the engine a clock of its own: unequal time, a handicap too."));
-    if (!s.same_clock) {
+    // The time control (#218, mockup M28, point 18): chips, the one set with "Other…" first; the same for both, or
+    // one each.
+    std::optional<ui::TopicRegion> clock_topic(std::in_place, guide::topics::TimeControls);
+    const float label_w =
+        std::max({ImGui::CalcTextSize(TR("Time control")).x, ImGui::CalcTextSize(TR("Your time control")).x,
+                  ImGui::CalcTextSize(TR("The engine's")).x});
+    const auto row = [&](const char* label, GameClock& clock, int which) {
+        const float x = ImGui::GetCursorPosX();
         ImGui::AlignTextToFramePadding();
-        ImGui::TextUnformatted(TR("The engine's"));
+        ImGui::TextUnformatted(label);
         ImGui::SameLine();
-        clockFields("play_engine_clock", s.engine_clock);
+        ImGui::SetCursorPosX(x + label_w + px(10));
+        drawPlayClock(s, clock, which, changed);
+    };
+    row(s.same_clock ? TR("Time control") : TR("Your time control"), s.clock, 0);
+    if (!s.same_clock) row(TR("The engine's"), s.engine_clock, 1);
+    if (ImGui::Checkbox(TR("The same for both##play"), &s.same_clock)) {
+        changed = true;
+        if (play_other_ == 1) play_other_ = -1;
     }
+    tip(TR("Untick it to give the engine a clock of its own: unequal time, a handicap too."));
+    // A fixed time a move, the same for both (point 20): the user without a clock, or that time too.
+    if (s.same_clock && s.clock.move_s > 0) {
+        if (ImGui::Checkbox(
+                trf("You too: {} s a move (else without a clock)", fmt::format("{:g}", s.clock.move_s)).c_str(),
+                &s.fixed_too))
+            changed = true;
+        tip(TR(
+            "The engine takes that time at each move, no more, no less (UCI movetime). Ticked, each of your moves has "
+            "it too, and a move past it loses on time; unticked, you play without a clock."));
+    }
+    clock_topic.reset();
+    // Pondering (point 22): off by default.
+    if (ImGui::Checkbox(TR("It thinks on your time (ponder)"), &s.ponder)) changed = true;
+    tip(
+        TR("Stronger at the same time control: after its move it searches on the reply it expects, its threads busy "
+           "while you think. What it expects and what it finds are never shown. An engine without a Ponder setting "
+           "does not ponder, nor one that does not say which reply it expects (some do not at a limited strength)."));
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("%s", TR("From"));
     ImGui::SameLine();
@@ -2014,6 +2208,174 @@ void App::drawPlayYou(PlaySettings& s, bool& changed) {
     }
     tip(boardFen());
     ui::endCard();
+}
+
+namespace {
+
+// Two time controls the same as the game writes them: their fields left aside by a fixed time a move do not count.
+bool sameControl(const GameClock& a, const GameClock& b) {
+    return pgnTimeControl(a) == pgnTimeControl(b) && pgnTimeDelay(a) == pgnTimeDelay(b);
+}
+
+}  // namespace
+
+void App::drawPlayClock(PlaySettings& s, GameClock& clock, int which, bool& changed) {
+    const auto& presets = clockPresets();
+    const bool editing  = play_other_ == which;
+    std::vector<GameClock> chips;
+    // The one set with "Other…", first, unless it is one of the presets.
+    for (const auto& o : s.other)
+        if (std::none_of(presets.begin(), presets.end(), [&](const GameClock& p) { return sameControl(p, o); }))
+            chips.push_back(o);
+    chips.insert(chips.end(), presets.begin(), presets.end());
+    ImGui::BeginGroup();
+    bool first = true;
+    for (std::size_t i = 0; i < chips.size(); ++i) {
+        const auto label = timeControlText(chips[i]);
+        if (!first) ui::sameLineOrWrap(ImGui::CalcTextSize(label.c_str()).x + px(24), px(4));
+        first = false;
+        if (chip(label.c_str(), !editing && sameControl(clock, chips[i]),
+                 fmt::format("play_tc{}_{}", which, i).c_str())) {
+            clock       = chips[i];
+            play_other_ = -1;
+            changed     = true;
+        }
+        if (chips[i].move_s > 0)
+            tip(TR(
+                "The engine takes that time at each move (UCI movetime); you play without a clock, or with that time "
+                "too."));
+        else if (!plainClock(chips[i]))
+            tip(
+                TR("Periods: what is left of one carries over to the next. The engine is told the moves left until "
+                   "the next control (movestogo)."));
+    }
+    const char* other = TR("Other…");
+    ui::sameLineOrWrap(ImGui::CalcTextSize(other).x + px(24), px(4));
+    if (chip(other, editing, fmt::format("play_tc_other{}", which).c_str())) {
+        if (editing) {
+            play_other_ = -1;
+        } else {
+            // From the time control chosen: what is set becomes the chip shown first.
+            if (s.other.empty() || !sameControl(s.other.front(), clock)) s.other = {clock};
+            clock       = s.other.front();
+            play_other_ = which;
+            changed     = true;
+        }
+    }
+    tip(
+        TR("Up to three periods (N moves in M minutes, then…), a delay instead of the increment, or a fixed time a "
+           "move."));
+    ImGui::EndGroup();
+    if (editing) drawPlayClockOther(s, clock, changed);
+}
+
+void App::drawPlayClockOther(PlaySettings& s, GameClock& clock, bool& changed) {
+    if (s.other.empty()) s.other = {clock};
+    auto& o = s.other.front();
+    const ui::TopicRegion topic(guide::topics::TimeControls);
+    beginTinted("##play_clock_other", ui::ACCENT);
+    ImGui::PushTextWrapPos();
+    bool edited      = false;
+    const bool fixed = o.move_s > 0;
+    // The periods: the first is the clock's own fields, the others after it; three at most.
+    std::vector<ClockPeriod> periods{{o.moves, o.base_s, o.inc_s}};
+    periods.insert(periods.end(), o.more.begin(), o.more.end());
+    int remove = -1;
+    ImGui::BeginDisabled(fixed);
+    for (std::size_t i = 0; i < periods.size(); ++i) {
+        auto& p = periods[i];
+        ImGui::PushID(static_cast<int>(i));
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(trf("Period {}", i + 1).c_str());
+        ImGui::SameLine(px(80));
+        ImGui::SetNextItemWidth(px(52));
+        if (ui::inputInt("##moves", &p.moves)) {
+            p.moves = std::clamp(p.moves, 0, 200);
+            edited  = true;
+        }
+        tip(TR("Moves in the period; 0: the rest of the game."));
+        ImGui::SameLine(0, px(4));
+        ImGui::TextUnformatted(p.moves > 0 ? TR("moves in") : TR("(the rest) in"));
+        ImGui::SameLine(0, px(4));
+        double minutes = p.base_s / 60.0;
+        ImGui::SetNextItemWidth(px(56));
+        if (ui::inputDouble("##minutes", &minutes, "%g")) {
+            p.base_s = std::clamp(minutes, i == 0 ? 0.25 : 0.0, 600.0) * 60.0;
+            edited   = true;
+        }
+        ImGui::SameLine(0, px(4));
+        ImGui::TextUnformatted(TR("min, +"));
+        ImGui::SameLine(0, px(4));
+        ImGui::SetNextItemWidth(px(48));
+        if (ui::inputDouble("##seconds", &p.inc_s, "%g")) {
+            p.inc_s = std::clamp(p.inc_s, 0.0, 600.0);
+            edited  = true;
+        }
+        ImGui::SameLine(0, px(4));
+        ImGui::TextUnformatted(o.delay ? TR("s of delay") : TR("s a move"));
+        if (i > 0) {
+            ImGui::SameLine(0, px(8));
+            if (ImGui::SmallButton(TR("Remove##period"))) remove = static_cast<int>(i);
+        }
+        ImGui::PopID();
+    }
+    if (remove > 0) {
+        periods.erase(periods.begin() + remove);
+        edited = true;
+    }
+    if (periods.size() < 3 && ImGui::SmallButton(TR("+ A period"))) {
+        // The one before it then counts its moves: 40 when it lasted to the end.
+        if (periods.back().moves <= 0) periods.back().moves = 40;
+        periods.push_back({0, 1800, periods.back().inc_s});
+        edited = true;
+    }
+    ImGui::SameLine(0, px(8));
+    ImGui::TextDisabled("%s", TR("three at most; what is left of a period carries over to the next"));
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(TR("After each move"));
+    ImGui::SameLine(0, px(8));
+    if (chip(TR("an increment"), !o.delay, "play_tc_inc") && o.delay) {
+        o.delay = false;
+        edited  = true;
+    }
+    ImGui::SameLine(0, px(4));
+    if (chip(TR("a delay"), o.delay, "play_tc_delay") && !o.delay) {
+        o.delay = true;
+        edited  = true;
+    }
+    ImGui::EndDisabled();
+    wrapped(TR("A delay: the clock waits that many seconds at each move before it counts down; the time not used is "
+               "not gained."),
+            true);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(TR("Or"));
+    ImGui::SameLine(0, px(8));
+    const auto fixed_label = trf("a fixed time a move · {} s", fmt::format("{:g}", fixed ? o.move_s : 10.0));
+    if (chip(fixed_label.c_str(), fixed, "play_tc_fixed")) {
+        o.move_s = fixed ? 0.0 : 10.0;
+        edited   = true;
+    }
+    if (fixed) {
+        ImGui::SameLine(0, px(6));
+        ImGui::SetNextItemWidth(px(52));
+        if (ui::inputDouble("##move_s", &o.move_s, "%g")) {
+            o.move_s = std::clamp(o.move_s, 0.1, 3600.0);
+            edited   = true;
+        }
+    }
+    wrapped(TR("A fixed time: the engine takes it at each move, no more, no less; you play without a clock, or with "
+               "that time too."),
+            true);
+    if (edited) {
+        o.moves  = periods[0].moves;
+        o.base_s = periods[0].base_s;
+        o.inc_s  = periods[0].inc_s;
+        o.more.assign(periods.begin() + 1, periods.end());
+        clock   = o;
+        changed = true;
+    }
+    ImGui::PopTextWrapPos();
+    endTinted();
 }
 
 void App::drawPlayHandicap(PlaySettings& s, bool& changed) {

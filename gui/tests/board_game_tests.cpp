@@ -1,7 +1,9 @@
 // A game between two engines of the library from a position of the Board page, played outside fastchess, against
 // the mock engine: a pair with the colours reversed, a loss on time, a stop, the PGN file; the user against an
 // engine, their clock held while an electronic board follows the game (#132); and the Play page's game (#83): the
-// engine's openings, moves taken back, a draw offered, a game resumed.
+// engine's openings, moves taken back, a draw offered, a game resumed. Its time controls (#218): the clock's
+// arithmetic with periods, a delay, a fixed time a move or none, what the engine is told, the PGN tags; the pause,
+// Move now and pondering, against the mock engine.
 
 #include <doctest/doctest.hpp>
 
@@ -12,6 +14,7 @@
 #include <sstream>
 #include <thread>
 
+#include <json.hpp>
 #include <tour/pgn_index.hpp>
 
 #include "board_game.hpp"
@@ -74,6 +77,50 @@ BoardMatch::State waitFor(BoardMatch& match, F done, std::chrono::seconds limit 
         std::this_thread::sleep_for(5ms);
     }
     return state;
+}
+
+// The lines the mock engine received (FCG_MOCK_LOG).
+std::vector<std::string> logLines(const fs::path& file) {
+    std::ifstream in(file);
+    std::vector<std::string> out;
+    for (std::string line; std::getline(in, line);) out.push_back(line);
+    return out;
+}
+
+// Whether a line starting with `start` came after the `nth` line starting with `after` (0: the first), and before any
+// line starting with `before` after it (empty: none looked for).
+bool cameAfter(const std::vector<std::string>& lines, const std::string& after, int nth, const std::string& start,
+               const std::string& before = {}) {
+    int seen = -1;
+    for (std::size_t i = 0; i < lines.size(); ++i) {
+        if (lines[i].rfind(after, 0) != 0 || ++seen != nth) continue;
+        for (std::size_t k = i + 1; k < lines.size(); ++k) {
+            if (lines[k].rfind(start, 0) == 0) return true;
+            if (!before.empty() && lines[k].rfind(before, 0) == 0) return false;
+        }
+        return false;
+    }
+    return false;
+}
+
+int countStarting(const std::vector<std::string>& lines, const std::string& start) {
+    return static_cast<int>(
+        std::count_if(lines.begin(), lines.end(), [&](const std::string& l) { return l.rfind(start, 0) == 0; }));
+}
+
+// A number after `word` in a line ("btime 59700"), -1 when it is not there.
+int64_t valueAfter(const std::string& line, const std::string& word) {
+    const auto at = line.find(" " + word + " ");
+    if (at == std::string::npos) return -1;
+    return std::stoll(line.substr(at + word.size() + 2));
+}
+
+// The lines starting with `start`.
+std::vector<std::string> linesStarting(const std::vector<std::string>& lines, const std::string& start) {
+    std::vector<std::string> out;
+    for (const auto& l : lines)
+        if (l.rfind(start, 0) == 0) out.push_back(l);
+    return out;
 }
 
 // A legal move of the game's position, in UCI.
@@ -466,5 +513,506 @@ TEST_CASE("board game: a game resumed where it was left; a draw taken once 20 mo
     CHECK(state.finished[0].final_comment.find("agreement") != std::string::npos);
     CHECK(state.finished[0].moves.size() == 41);
     CHECK(fs::is_regular_file(dir / "resumed.pgn"));
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: the clock with periods, a delay, a fixed time a move or none, as it counts") {
+    GameClock classical{5400, 0};
+    classical.moves = 40;
+    classical.more  = {{0, 1800, 30}};
+    CHECK(clockStartMs(classical) == 5400000);
+    CHECK(clockPeriodAt(classical, 0) == PeriodAt{0, 40});
+    CHECK(clockPeriodAt(classical, 11) == PeriodAt{0, 29});
+    CHECK(clockPeriodAt(classical, 39) == PeriodAt{0, 1});
+    CHECK(clockPeriodAt(classical, 40) == PeriodAt{1, 0});
+    CHECK(clockPeriodAt(classical, 120) == PeriodAt{1, 0});
+    CHECK(clockAfterMove(classical, 0, 5400000, 3000) == 5397000);
+    // The 40th move: what is left carried over, the next period's 30 minutes added; then its increment.
+    CHECK(clockAfterMove(classical, 39, 1000000, 5000) == 2795000);
+    CHECK(clockAfterMove(classical, 40, 2795000, 10000) == 2815000);
+    CHECK(clockIncMs(classical, 39) == 0);
+    CHECK(clockIncMs(classical, 40) == 30000);
+
+    // Three periods, the moves counted per side: 40, then 20, then the rest with 30 s a move.
+    GameClock three{7200, 0};
+    three.moves = 40;
+    three.more  = {{20, 3600, 0}, {0, 900, 30}};
+    CHECK(clockPeriodAt(three, 40) == PeriodAt{1, 20});
+    CHECK(clockPeriodAt(three, 59) == PeriodAt{1, 1});
+    CHECK(clockPeriodAt(three, 60) == PeriodAt{2, 0});
+    CHECK(clockAfterMove(three, 59, 100000, 1000) == 99000 + 900000);
+    CHECK(clockIncMs(three, 60) == 30000);
+    // A last period that counts moves repeats: 20 moves in 10 min, again and again.
+    GameClock repeat{600, 0};
+    repeat.moves = 20;
+    CHECK(clockPeriodAt(repeat, 19) == PeriodAt{0, 1});
+    CHECK(clockPeriodAt(repeat, 20) == PeriodAt{0, 20});
+    CHECK(clockPeriodAt(repeat, 45) == PeriodAt{0, 15});
+    CHECK(clockAfterMove(repeat, 39, 5000, 1000) == 604000);
+
+    // A simple delay: the clock waits, the time not used is not gained.
+    GameClock delay{300, 5};
+    delay.delay = true;
+    CHECK(clockDelayMs(delay, 0) == 5000);
+    CHECK(clockIncMs(delay, 0) == 0);
+    CHECK(clockAfterMove(delay, 0, 300000, 3000) == 300000);
+    CHECK(clockAfterMove(delay, 0, 300000, 8000) == 297000);
+    CHECK(clockRunning(delay, 0, 300000, 4000) == 300000);
+    CHECK(clockRunning(delay, 0, 300000, 7000) == 298000);
+    CHECK(clockAllowance(delay, 0, 1000) == 6000);
+    CHECK_FALSE(clockLost(delay, 0, 1000, 6000 + CLOCK_MARGIN.count()));
+    CHECK(clockLost(delay, 0, 1000, 6001 + CLOCK_MARGIN.count()));
+
+    // A fixed time a move: that time again at each move, lost past it and the margin.
+    const auto fixed = fixedClock(10);
+    CHECK(clockStartMs(fixed) == 10000);
+    CHECK(clockAfterMove(fixed, 3, 10000, 7000) == 10000);
+    CHECK(clockAllowance(fixed, 3, 10000) == 10000);
+    CHECK(clockPeriodAt(fixed, 5) == PeriodAt{});
+    CHECK_FALSE(clockLost(fixed, 0, 10000, 10000 + CLOCK_MARGIN.count()));
+    CHECK(clockLost(fixed, 0, 10000, 10001 + CLOCK_MARGIN.count()));
+    // No clock: never lost.
+    const auto none = noClock();
+    CHECK_FALSE(clockAllowance(none, 0, 0));
+    CHECK_FALSE(clockLost(none, 0, 0, 3600000));
+    CHECK(clockAfterMove(none, 0, 0, 5000) == 0);
+
+    // A clock as before counts as before.
+    const GameClock plain{60, 0.6};
+    CHECK(plainClock(plain));
+    CHECK_FALSE(plainClock(classical));
+    CHECK(clockAfterMove(plain, 0, 60000, 1000) == 59600);
+    CHECK(clockRunning(plain, 0, 60000, 1000) == 59000);
+    CHECK_FALSE(clockLost(plain, 0, 1000, 1000 + CLOCK_MARGIN.count()));
+    CHECK(clockLost(plain, 0, 1000, 1001 + CLOCK_MARGIN.count()));
+}
+
+TEST_CASE("board game: what the engine is told of the clocks, movestogo and movetime") {
+    const GameClock plain{60, 0.6};
+    // As before for a clock as before.
+    CHECK(clockGo({plain, plain}, {59000, 58000}, {3, 3}, 0) == "go wtime 59000 btime 58000 winc 600 binc 600");
+    CHECK(clockGo({GameClock{60, 0}, GameClock{60, 0}}, {60000, 60000}, {0, 0}, 0, 5000) ==
+          "go wtime 55000 btime 60000 winc 0 binc 0");
+    // Periods: the moves left until the control, for the side to move.
+    GameClock classical{5400, 0};
+    classical.moves = 40;
+    classical.more  = {{0, 1800, 30}};
+    CHECK(clockGo({classical, classical}, {4000000, 4100000}, {11, 11}, 0) ==
+          "go wtime 4000000 btime 4100000 winc 0 binc 0 movestogo 29");
+    CHECK(clockGo({classical, classical}, {4000000, 4100000}, {40, 39}, 1) ==
+          "go wtime 4000000 btime 4100000 winc 30000 binc 0 movestogo 1");
+    CHECK(clockGo({classical, classical}, {4000000, 4100000}, {41, 40}, 1) ==
+          "go wtime 4000000 btime 4100000 winc 30000 binc 30000");
+    // A delay: what is left and the delay, no increment promised.
+    GameClock delay{300, 5};
+    delay.delay = true;
+    CHECK(clockGo({delay, delay}, {300000, 200000}, {0, 0}, 1) == "go wtime 305000 btime 205000 winc 0 binc 0");
+    // A fixed time a move: movetime, what a pause took before taken off.
+    CHECK(clockGo({noClock(), fixedClock(10)}, {0, 10000}, {0, 0}, 1) == "go movetime 10000");
+    CHECK(clockGo({noClock(), fixedClock(10)}, {0, 10000}, {0, 0}, 1, 3000) == "go movetime 7000");
+    // The engine on a clock, the user at a fixed time a move, or without a clock.
+    CHECK(clockGo({fixedClock(10), GameClock{900, 10}}, {10000, 900000}, {2, 2}, 1) ==
+          "go wtime 10000 btime 900000 winc 0 binc 10000");
+    CHECK(clockGo({noClock(), GameClock{900, 10}}, {0, 900000}, {0, 0}, 1) == "go btime 900000 binc 10000");
+}
+
+TEST_CASE("board game: the PGN TimeControl and TimeDelay of each time control, read back; those written before") {
+    GameClock classical{5400, 0};
+    classical.moves = 40;
+    classical.more  = {{0, 1800, 30}};
+    GameClock delay{300, 5};
+    delay.delay = true;
+    GameClock delays{5400, 0};
+    delays.moves = 40;
+    delays.more  = {{0, 1800, 30}};
+    delays.delay = true;
+    GameClock repeat{600, 0};
+    repeat.moves = 20;
+    // A clock as before, written as before.
+    CHECK(pgnTimeControl(GameClock{60, 0.6}) == "60+0.6");
+    CHECK(pgnTimeControl(GameClock{900, 10}) == "900+10");
+    CHECK(pgnTimeControl(GameClock{10, 0.1}) == "10+0.1");
+    CHECK(pgnTimeDelay(GameClock{900, 10}).empty());
+    CHECK(pgnTimeControl(classical) == "40/5400:1800+30");
+    CHECK(pgnTimeDelay(classical).empty());
+    CHECK(pgnTimeControl(fixedClock(10)) == "1/10");
+    CHECK(pgnTimeControl(noClock()) == "-");
+    CHECK(pgnTimeControl(delay) == "300");
+    CHECK(pgnTimeDelay(delay) == "5");
+    CHECK(pgnTimeControl(delays) == "40/5400:1800");
+    CHECK(pgnTimeDelay(delays) == "0:30");
+    CHECK(pgnTimeControl(repeat) == "20/600");
+    for (const auto& c : {GameClock{60, 0.6}, GameClock{900, 10}, classical, delay, delays, repeat, fixedClock(10),
+                          fixedClock(0.5), noClock()}) {
+        CAPTURE(pgnTimeControl(c));
+        const auto read = parseTimeControl(pgnTimeControl(c), pgnTimeDelay(c));
+        REQUIRE(read);
+        CHECK(*read == c);
+    }
+    // The games written before read back the same; what is not a time control reads as none.
+    CHECK(parseTimeControl("60+0.6") == GameClock{60, 0.6});
+    CHECK(parseTimeControl("900+10") == GameClock{900, 10});
+    CHECK(parseTimeControl("600") == GameClock{600, 0});
+    CHECK_FALSE(parseTimeControl("?"));
+    CHECK_FALSE(parseTimeControl(""));
+    CHECK_FALSE(parseTimeControl("*180"));
+    CHECK_FALSE(parseTimeControl("abc"));
+    const auto standard = parseTimeControl("40/9000:3600");
+    REQUIRE(standard);
+    CHECK(standard->moves == 40);
+    CHECK(standard->more == std::vector<ClockPeriod>{{0, 3600, 0}});
+
+    // In JSON (board.json, play.json): a clock as before written as before, base and increment alone.
+    CHECK(nlohmann::json(GameClock{60, 0.6}).dump() == R"({"base_s":60.0,"inc_s":0.6})");
+    CHECK(nlohmann::json::parse(R"({"base_s":900.0,"inc_s":10.0})").get<GameClock>() == GameClock{900, 10});
+    CHECK(nlohmann::json::parse("{}").get<GameClock>() == GameClock{});
+    for (const auto& c : {classical, delay, delays, fixedClock(10), noClock()})
+        CHECK(nlohmann::json(c).get<GameClock>() == c);
+}
+
+TEST_CASE("board game: the Board page's engine match keeps its clock, its tag and what its engines are told") {
+    const ScratchDir dir("fcg-board-game-plain");
+    setVar("FCG_MOCK_LOG", (dir / "engine.log").string().c_str());
+    BoardMatchSetup setup;
+    setup.first        = "Alpha";
+    setup.second       = "Bravo";
+    setup.first_clock  = {10, 0.1};
+    setup.second_clock = {10, 0.1};
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    std::string error;
+    BoardMatch match;
+    REQUIRE(match.start(engine("Alpha"), engine("Bravo"), setup, dir / "games.pgn", error));
+    auto state = waitFor(match, [](const auto& s) { return s.current.moves.size() >= 4; });
+    match.stop();
+    setVar("FCG_MOCK_LOG", nullptr);
+    const auto lines = logLines(dir / "engine.log");
+    const auto goes  = linesStarting(lines, "go");
+    REQUIRE(goes.size() >= 2);
+    CHECK(goes[0] == "go wtime 10000 btime 10000 winc 100 binc 100");
+    for (const auto& go : goes) {
+        CHECK(go.find("movestogo") == std::string::npos);
+        CHECK(go.find("ponder") == std::string::npos);
+    }
+    CHECK(countStarting(lines, "setoption name Ponder") == 0);
+    state = waitEnd(match);
+    REQUIRE(state.finished.size() == 1);
+    CHECK(state.finished[0].header("TimeControl") == "10+0.1");
+    CHECK(state.finished[0].header("TimeDelay").empty());
+    for (const auto& m : state.finished[0].moves) CHECK_FALSE(m.clock_ms.has_value());  // no [%clk], as before
+    CHECK(state.finished[0].header("Pauses").empty());
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: periods, the engine told the moves to go, the next period's time after the control") {
+    const ScratchDir dir("fcg-board-game-periods");
+    setVar("FCG_MOCK_LOG", (dir / "engine.log").string().c_str());
+    // Two moves in 10 s, then 20 s and 1 s a move.
+    GameClock clock{10, 0};
+    clock.moves = 2;
+    clock.more  = {{0, 20, 1}};
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = clock;
+    setup.second_clock = clock;
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE(match.start(you, engine("Bravo"), setup, {}, error));
+    const auto your_turn = [](std::size_t moves) {
+        return [moves](const BoardMatch::State& s) {
+            return s.current.moves.size() == moves && s.thinking == chess::Color::WHITE;
+        };
+    };
+    auto state = waitFor(match, your_turn(0));
+    CHECK(state.controls[0] == clock);
+    for (std::size_t ply = 0; ply < 6; ply += 2) {
+        state = waitFor(match, your_turn(ply));
+        REQUIRE(state.current.moves.size() == ply);
+        match.play(anyMove(state, setup.fen));
+    }
+    state = waitFor(match, your_turn(6));
+    // Each move's clock after it, written with it ([%clk]) for periods.
+    REQUIRE(state.current.moves.size() == 6);
+    REQUIRE(state.current.moves[0].clock_ms.has_value());
+    REQUIRE(state.current.moves[2].clock_ms.has_value());
+    CHECK(*state.current.moves[0].clock_ms <= 10000);
+    CHECK(*state.current.moves[2].clock_ms > 20000);
+    // The user's second move made the control: 20 s came on what was left.
+    CHECK(state.clock_ms[0] > 20000);
+    CHECK(state.clock_ms[0] <= 30000 + 1000);
+    CHECK(state.clock_ms[1] > 20000);
+    match.stop();
+    setVar("FCG_MOCK_LOG", nullptr);
+    const auto goes = linesStarting(logLines(dir / "engine.log"), "go");
+    REQUIRE(goes.size() >= 3);
+    CHECK(valueAfter(goes[0], "movestogo") == 2);
+    CHECK(valueAfter(goes[1], "movestogo") == 1);
+    CHECK(valueAfter(goes[2], "movestogo") == -1);  // the rest of the game
+    CHECK(valueAfter(goes[2], "binc") == 1000);
+    CHECK(valueAfter(goes[2], "btime") > 20000);
+    state = waitEnd(match);
+    REQUIRE(state.finished.size() == 1);
+    CHECK(state.finished[0].header("TimeControl") == "2/10:20+1");
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: a fixed time a move, the engine told movetime, the user without a clock or with it") {
+    const ScratchDir dir("fcg-board-game-fixed");
+    setVar("FCG_MOCK_LOG", (dir / "engine.log").string().c_str());
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = noClock();
+    setup.second_clock = fixedClock(0.5);
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    {
+        BoardMatch match;
+        REQUIRE(match.start(you, engine("Bravo"), setup, {}, error));
+        auto state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::WHITE; });
+        CHECK_FALSE(state.timed(0));
+        CHECK(state.timed(1));
+        // Without a clock, the user takes their time: nothing is lost.
+        std::this_thread::sleep_for(800ms);
+        match.play("e2e4");
+        state = waitFor(match,
+                        [](const auto& s) { return s.current.moves.size() == 2 && s.thinking == chess::Color::WHITE; });
+        REQUIRE(state.current.moves.size() == 2);
+        CHECK(state.clock_ms[1] == 500);  // its time again for its next move
+        match.stop();
+        state = waitEnd(match);
+        REQUIRE(state.finished.size() == 1);
+        CHECK(state.finished[0].header("WhiteTimeControl") == "-");
+        CHECK(state.finished[0].header("BlackTimeControl") == "1/0.5");
+    }
+    setVar("FCG_MOCK_LOG", nullptr);
+    const auto goes = linesStarting(logLines(dir / "engine.log"), "go");
+    REQUIRE(!goes.empty());
+    CHECK(goes[0] == "go movetime 500");
+    // The user with that time too: past it, lost on time.
+    setup.first_clock = fixedClock(0.3);
+    BoardMatch match;
+    REQUIRE(match.start(you, engine("Bravo"), setup, {}, error));
+    const auto state = waitEnd(match, 20s);
+    REQUIRE(state.finished.size() == 1);
+    CHECK(state.finished[0].result == "0-1");
+    CHECK(state.finished[0].final_comment.find("on time") != std::string::npos);
+    CHECK(state.finished[0].header("WhiteTimeControl") == "1/0.3");
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: the pause stops both clocks and the engine's search, searched again after; its count kept") {
+    const ScratchDir dir("fcg-board-game-pause");
+    const auto log = dir / "engine.log";
+    setVar("FCG_MOCK_LOG", log.string().c_str());
+    setVar("FCG_MOCK_CUT", "1");
+    setVar("FCG_MOCK_MOVE_MS", "4000");  // a long search, which a stop cuts
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE(match.start(you, engine("Bravo"), setup, {}, error));
+    auto state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::WHITE; });
+    match.play("e2e4");
+    state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::BLACK; });
+    REQUIRE(state.thinking == chess::Color::BLACK);
+    CHECK(fcg::test::waitUntil([&] { return countStarting(logLines(log), "go wtime") == 1; }));
+    std::this_thread::sleep_for(300ms);
+
+    // Paused while it searches: its search stopped, both clocks stopped.
+    match.pause(true);
+    CHECK(match.pauseAsked());
+    state = waitFor(match, [](const auto& s) { return s.paused; });
+    REQUIRE(state.paused);
+    CHECK(state.pauses == 1);
+    CHECK(state.thinking == chess::Color::BLACK);
+    CHECK(fcg::test::waitUntil([&] { return cameAfter(logLines(log), "go wtime", 0, "stop"); }));
+    const auto frozen = state.clockNow(1, std::chrono::steady_clock::now());
+    CHECK(frozen < 60000);
+    CHECK(frozen > 55000);
+    CHECK(state.clockNow(1, std::chrono::steady_clock::now() + 5s) == frozen);
+    CHECK(state.clockNow(0, std::chrono::steady_clock::now() + 5s) == state.clock_ms[0]);
+    // Nothing is played meanwhile.
+    std::this_thread::sleep_for(300ms);
+    state = waitFor(match, [](const auto&) { return true; });
+    CHECK(state.current.moves.size() == 1);
+    CHECK(countStarting(logLines(log), "go wtime") == 1);
+
+    // Resumed: it searches the same position again, its clock as the pause found it.
+    match.pause(false);
+    state = waitFor(match, [](const auto& s) { return !s.paused; });
+    CHECK_FALSE(state.paused);
+    CHECK(fcg::test::waitUntil([&] { return countStarting(logLines(log), "go wtime") == 2; }));
+    const auto goes = linesStarting(logLines(log), "go wtime");
+    REQUIRE(goes.size() == 2);
+    CHECK(valueAfter(goes[1], "btime") < 60000);
+    CHECK(valueAfter(goes[1], "btime") >= frozen - 50);
+    const auto positions = linesStarting(logLines(log), "position");
+    REQUIRE(positions.size() >= 2);
+    CHECK(positions[positions.size() - 1] == positions[positions.size() - 2]);
+    match.moveNow();  // not to wait for it
+    state =
+        waitFor(match, [](const auto& s) { return s.current.moves.size() == 2 && s.thinking == chess::Color::WHITE; });
+    REQUIRE(state.current.moves.size() == 2);
+    // Its move's time: before the pause and after it, not the pause.
+    CHECK(state.current.moves[1].time_ms >= 300);
+    CHECK(state.current.moves[1].time_ms < 2000);
+
+    // Paused at the user's turn: their clock stopped, their move not taken meanwhile.
+    std::this_thread::sleep_for(100ms);
+    match.pause(true);
+    state = waitFor(match, [](const auto& s) { return s.paused; });
+    REQUIRE(state.paused);
+    CHECK(state.pauses == 2);
+    const auto mine = state.clockNow(0, std::chrono::steady_clock::now());
+    CHECK(state.clockNow(0, std::chrono::steady_clock::now() + 5s) == mine);
+    match.play(anyMove(state, setup.fen));
+    std::this_thread::sleep_for(200ms);
+    state = waitFor(match, [](const auto&) { return true; });
+    CHECK(state.current.moves.size() == 2);
+    match.pause(false);
+    state = waitFor(match, [](const auto& s) { return !s.paused && s.thinking == chess::Color::WHITE; });
+    match.stop();
+    setVar("FCG_MOCK_MOVE_MS", nullptr);
+    setVar("FCG_MOCK_CUT", nullptr);
+    setVar("FCG_MOCK_LOG", nullptr);
+    state = waitEnd(match);
+    REQUIRE(state.finished.size() == 1);
+    CHECK(state.finished[0].header("Pauses") == "2");
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: Move now stops a long search, its move played, its time charged") {
+    const ScratchDir dir("fcg-board-game-move-now");
+    setVar("FCG_MOCK_CUT", "1");
+    setVar("FCG_MOCK_MOVE_MS", "30000");
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE(match.start(you, engine("Bravo"), setup, {}, error));
+    auto state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::WHITE; });
+    match.moveNow();  // at the user's turn: nothing
+    match.play("e2e4");
+    state = waitFor(match, [](const auto& s) { return s.thinking == chess::Color::BLACK; });
+    REQUIRE(state.thinking == chess::Color::BLACK);
+    std::this_thread::sleep_for(500ms);
+    const auto asked = std::chrono::steady_clock::now();
+    match.moveNow();
+    state = waitFor(match, [](const auto& s) { return s.current.moves.size() == 2; }, 10s);
+    REQUIRE(state.current.moves.size() == 2);
+    CHECK(std::chrono::steady_clock::now() - asked < 5s);
+    CHECK(state.current.moves[1].time_ms >= 500);
+    CHECK(state.clock_ms[1] <= 60000 - 500);  // its time not given back
+    match.stop();
+    setVar("FCG_MOCK_MOVE_MS", nullptr);
+    setVar("FCG_MOCK_CUT", nullptr);
+    fs::remove_all(dir);
+}
+
+TEST_CASE("board game: pondering, go ponder on the reply it expects, ponderhit when it comes, stop otherwise") {
+    const ScratchDir dir("fcg-board-game-ponder");
+    const auto log = dir / "engine.log";
+    setVar("FCG_MOCK_LOG", log.string().c_str());
+    setVar("FCG_MOCK_PONDER", "1");
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = {60, 0};
+    setup.second_clock = {60, 0};
+    setup.fen          = std::string(chess::constants::STARTPOS);
+    setup.human        = 0;
+    setup.ponder       = true;
+    EngineEntry you;
+    you.name = "You";
+    std::string error;
+    BoardMatch match;
+    REQUIRE(match.start(you, engine("Bravo"), setup, {}, error));
+    const auto your_turn = [](std::size_t moves) {
+        return [moves](const BoardMatch::State& s) {
+            return s.current.moves.size() == moves && s.thinking == chess::Color::WHITE;
+        };
+    };
+    auto state = waitFor(match, your_turn(0));
+    CHECK_FALSE(state.pondering);  // it has not moved yet
+    match.play("e2e4");
+    state = waitFor(match, your_turn(2));
+    REQUIRE(state.current.moves.size() == 2);
+    CHECK(state.pondering);
+    CHECK(fcg::test::waitUntil([&] { return countStarting(logLines(log), "go ponder") == 1; }));
+    auto lines = logLines(log);
+    CHECK(countStarting(lines, "setoption name Ponder value true") == 1);
+    // The reply it expects: the last move of the position it ponders on.
+    const auto ponderingOn = [](const std::vector<std::string>& l) {
+        std::string position;
+        for (std::size_t i = 1; i < l.size(); ++i)
+            if (l[i].rfind("go ponder", 0) == 0) position = l[i - 1];
+        return position.substr(position.rfind(' ') + 1);
+    };
+    const auto expected = ponderingOn(lines);
+    CHECK(linesStarting(lines, "go ponder")[0].find("wtime") != std::string::npos);
+    // Nothing of it reaches what the window shows: no line, no score, nothing of the move it expects.
+    CHECK(state.info.empty());
+    CHECK_FALSE(state.current.moves[1].score.has_value());
+
+    // The reply it expected: ponderhit, its search going on, no stop.
+    match.play(expected);
+    state = waitFor(match, your_turn(4));
+    REQUIRE(state.current.moves.size() == 4);
+    lines = logLines(log);
+    CHECK(cameAfter(lines, "go ponder", 0, "ponderhit", "go"));
+    CHECK_FALSE(cameAfter(lines, "go ponder", 0, "stop", "go"));
+    CHECK(countStarting(lines, "go wtime") == 1);  // its first move only: the second came from its pondering
+    CHECK(fcg::test::waitUntil([&] { return countStarting(logLines(log), "go ponder") == 2; }));
+
+    // Another reply: its pondering stopped, a new search on the move played.
+    const auto second = ponderingOn(logLines(log));
+    chess::Board board;
+    for (const auto& m : state.current.moves) board.makeMove<true>(m.move);
+    chess::Movelist legal;
+    chess::movegen::legalmoves(legal, board);
+    std::string other;
+    for (const auto& m : legal)
+        if (chess::uci::moveToUci(m) != second) {
+            other = chess::uci::moveToUci(m);
+            break;
+        }
+    match.play(other);
+    state = waitFor(match, your_turn(6));
+    REQUIRE(state.current.moves.size() == 6);
+    lines = logLines(log);
+    CHECK(cameAfter(lines, "go ponder", 1, "stop", "go"));
+    CHECK_FALSE(cameAfter(lines, "go ponder", 1, "ponderhit", "go"));
+    CHECK(countStarting(lines, "go wtime") == 2);
+    CHECK(state.info.empty());
+    match.stop();
+    setVar("FCG_MOCK_PONDER", nullptr);
+    setVar("FCG_MOCK_LOG", nullptr);
+    state = waitEnd(match);
+    REQUIRE(state.finished.size() == 1);
+    CHECK_FALSE(state.pondering);
+    // The finished game: the engine's moves have their scores, as before.
+    CHECK(state.finished[0].moves[1].score.has_value());
     fs::remove_all(dir);
 }

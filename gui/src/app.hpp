@@ -1853,6 +1853,11 @@ class App {
     void drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& changed);
     void drawPlayOpenings(PlaySettings& s, bool& changed);
     void drawPlayYou(PlaySettings& s, bool& changed);
+    // The time control's chips (#218): the presets, the one set with "Other…" first, "Other…" opening its editor in
+    // place (`which`: 0 the clock, 1 the engine's).
+    void drawPlayClock(PlaySettings& s, GameClock& clock, int which, bool& changed);
+    void drawPlayClockOther(PlaySettings& s, GameClock& clock, bool& changed);
+    int play_other_ = -1;  // the row whose "Other…" is open, -1 none
     void drawPlayHandicap(PlaySettings& s, bool& changed);
     [[nodiscard]] std::string playLock() const;  // why a game cannot start now, empty when it can
     [[nodiscard]] std::string playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why);
@@ -1924,6 +1929,19 @@ class App {
     void engineGameSearch();                          // the search at the user's move: started, or kept going
     [[nodiscard]] float engineWarningHeight() const;  // the band's over the board, 0 when none shows
     void drawEngineWarning(float size);
+    // The pause (#218, point 21): P, Ctrl+K and the card's button; both clocks stopped, the band over the board, the
+    // board hidden in a counted game; a game kept during one resumed by it. Move now (point 22): Alt+M, Ctrl+K and
+    // the card's button while the engine searches.
+    [[nodiscard]] bool engineGamePaused() const;  // paused, or kept paused waiting for Resume
+    void engineGamePause();                       // paused, or resumed
+    void engineGameMoveNow();
+    [[nodiscard]] bool engineGameSearching() const;  // the engine searches its move: Move now applies
+    [[nodiscard]] float enginePauseHeight() const;   // the band's over the board, 0 when none shows
+    void drawEnginePause(float size);
+    // The line under the board in a game with periods or a delay (#218): its height, 0 when none shows.
+    [[nodiscard]] std::string enginePeriodText() const;
+    [[nodiscard]] float enginePeriodHeight() const;
+    void drawEnginePeriod(float size);
     void engineGameResign();
     bool engineGameKeys();    // true when the keys were the game's
     void backToEngineGame();  // the board on the game again, after another was opened there

@@ -76,10 +76,33 @@ struct PlaySettings {
     // against the engine's best, the goal followed over `goal_moves` of them (0: to the end; Win always to the end).
     PlayGoal goal  = PlayGoal::None;
     int goal_moves = GOAL_MOVES;
+    // The time control (#218, mockup M28, points 18 to 20): with the same for both at a fixed time a move, the user N
+    // seconds a move too, else without a clock; the one set with "Other…", shown first among the chips (one at most).
+    bool fixed_too = false;
+    std::vector<GameClock> other;
+    // The engine thinking on the user's time (#218, point 22): off by default.
+    bool ponder = false;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
-                                                handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves)
+                                                handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
+                                                fixed_too, other, ponder)
+
+// The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
+// 30 min + 30 s, 10 s a move.
+[[nodiscard]] const std::vector<GameClock>& clockPresets();
+// A time control as its chip and the game's card say it: "15 + 10", "40 moves in 90 min, then 30 min + 30 s",
+// "10 s a move", "15 min · delay 5 s", "no clock".
+[[nodiscard]] std::string timeControlText(const GameClock& clock);
+// The time control of the game's card and its end: a clock as before as before ("15+10"), the others as their chip.
+[[nodiscard]] std::string playClockText(const GameClock& clock);
+// White's and Black's time controls of a game, the user White or not: theirs, and the engine's (the same with
+// same_clock); the same at a fixed time a move, the user without a clock unless fixed_too.
+[[nodiscard]] std::array<GameClock, 2> playClocks(const PlaySettings& settings, bool white);
+// The line under the board during a game with periods or a delay (#218), for a side that made `made` moves, its next
+// move numbered `move`: "Period 1: 40 moves in 1 h 30 · move 12, 29 moves to go · then 30 min + 30 s a move"; empty
+// for a clock as before, a fixed time a move, or none.
+[[nodiscard]] std::string periodLine(const GameClock& clock, int made, int move);
 
 inline constexpr int HINTS              = 3;  // positions a game where the ladder of hints opens, when allowed
 inline constexpr uint64_t OPENING_LEAST = 5;  // a database's move played fewer times is left to the engine
@@ -236,7 +259,14 @@ struct KeptGame {
     GoalTrack goal;
     std::vector<GradedMove> graded;
     std::string card;
+    // The pause (#218): the game closed during one comes back paused; the pauses so far (its Pauses tag).
+    bool paused = false;
+    int pauses  = 0;
+    // A game counted for the user's rating (#217, point 15): its board hidden during a pause. Set by #217.
+    bool counted = false;
 };
+// Whether the board is hidden: a counted game paused, as a game adjourned under seal (#218, point 21).
+[[nodiscard]] bool pauseHidesBoard(const KeptGame& game, bool paused);
 bool writeKeptGame(const std::filesystem::path& folder, const KeptGame& game);
 [[nodiscard]] std::optional<KeptGame> readKeptGame(const std::filesystem::path& folder);
 void removeKeptGame(const std::filesystem::path& folder);

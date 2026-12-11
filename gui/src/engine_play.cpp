@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <fstream>
 #include <sstream>
 #include <tuple>
@@ -380,6 +381,104 @@ std::string endingOf(const std::string& fen, int plies) {
 }
 
 // ---------------------------------------------------------------------------
+// The time control (#218)
+
+namespace {
+
+// A duration of a time control: "90 min", "30 s", "1:30 min"; in hours with `hours` ("1 h 30", "2 h").
+std::string durationText(double seconds, bool hours = false) {
+    const auto s = static_cast<int64_t>(std::llround(seconds));
+    if (hours && s >= 3600 && s % 60 == 0) {
+        const auto h = s / 3600, m = (s % 3600) / 60;
+        return m == 0 ? trf("{} h", h) : trf("{} h {:02}", h, m);
+    }
+    if (s < 60) return trf("{} s", fmt::format("{:g}", seconds));
+    if (s % 60 == 0) return trf("{} min", s / 60);
+    return trf("{}:{:02} min", s / 60, s % 60);
+}
+
+std::string secondsText(double seconds) { return fmt::format("{:g}", seconds); }
+
+// A period: "40 moves in 90 min", "30 min"; its increment after it, " + 30 s" (" + 30 s a move" with `each`).
+std::string periodText(const ClockPeriod& p, bool delay, bool hours, bool each) {
+    auto text = p.moves > 0 ? trn("{} move in {}", "{} moves in {}", static_cast<uint64_t>(p.moves), p.moves,
+                                  durationText(p.base_s, hours))
+                            : durationText(p.base_s, hours);
+    if (!delay && p.inc_s > 0)
+        text =
+            each ? trf("{} + {} s a move", text, secondsText(p.inc_s)) : trf("{} + {} s", text, secondsText(p.inc_s));
+    return text;
+}
+
+}  // namespace
+
+const std::vector<GameClock>& clockPresets() {
+    static const std::vector<GameClock> presets = [] {
+        GameClock classical{5400, 0};
+        classical.moves = 40;
+        classical.more  = {{0, 1800, 30}};
+        return std::vector<GameClock>{{180, 2}, {300, 3}, {900, 10}, {5400, 30}, classical, fixedClock(10)};
+    }();
+    return presets;
+}
+
+std::string timeControlText(const GameClock& c) {
+    if (c.none) return TR("no clock");
+    if (c.move_s > 0) return trf("{} s a move", secondsText(c.move_s));
+    const auto periods = clockPeriods(c);
+    if (periods.size() == 1 && periods[0].moves == 0 && !c.delay) {
+        // "15 + 10", as players say it.
+        const auto whole = static_cast<int64_t>(c.base_s);
+        if (c.base_s >= 60 && whole % 60 == 0 && whole == c.base_s)
+            return fmt::format("{} + {}", whole / 60, secondsText(c.inc_s));
+        return fmt::format("{}:{:02} + {}", whole / 60, whole % 60, secondsText(c.inc_s));
+    }
+    std::string text;
+    for (const auto& p : periods) text += (text.empty() ? "" : TR(", then ")) + periodText(p, c.delay, false, false);
+    if (c.delay) {
+        const auto delay = pgnTimeDelay(c);
+        text += " · " + (delay.find(':') == std::string::npos ? trf("delay {} s", delay) : trf("delays {} s", delay));
+    }
+    return text;
+}
+
+std::string playClockText(const GameClock& c) { return plainClock(c) ? clockText(c) : timeControlText(c); }
+
+std::array<GameClock, 2> playClocks(const PlaySettings& s, bool white) {
+    auto mine         = s.clock;
+    const auto theirs = s.same_clock ? s.clock : s.engine_clock;
+    if (s.same_clock && s.clock.move_s > 0 && !s.fixed_too) mine = noClock();
+    return white ? std::array<GameClock, 2>{mine, theirs} : std::array<GameClock, 2>{theirs, mine};
+}
+
+std::string periodLine(const GameClock& c, int made, int move) {
+    if (plainClock(c) || c.none || c.move_s > 0) return {};
+    const auto periods = clockPeriods(c);
+    const auto at      = clockPeriodAt(c, made);
+    const auto& p      = periods[static_cast<std::size_t>(at.index)];
+    std::string line;
+    if (periods.size() > 1 || p.moves > 0)
+        line = trf("Period {}: {}", at.index + 1, periodText(p, c.delay, true, false));
+    else
+        line = periodText(p, c.delay, true, false);
+    if (at.to_go > 0) {
+        line += " · " + trn("move {}, {} move to go", "move {}, {} moves to go", static_cast<uint64_t>(at.to_go), move,
+                            at.to_go);
+        // After it: the next period, or the same again.
+        const auto next = static_cast<std::size_t>(at.index) + 1;
+        line += " · " + (next < periods.size() ? trf("then {}", periodText(periods[next], c.delay, true, true))
+                                               : std::string(TR("then the same again")));
+    }
+    if (c.delay) {
+        const auto d = clockDelayMs(c, made) / 1000.0;
+        line += " · " + trf("delay {} s: the clock waits that long each move before it counts", secondsText(d));
+    }
+    return line;
+}
+
+bool pauseHidesBoard(const KeptGame& game, bool paused) { return paused && game.counted; }
+
+// ---------------------------------------------------------------------------
 // The game being played, kept
 
 bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
@@ -412,6 +511,10 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
                         {"aids", g.aids},
                         {"last_book", g.last_book},
                         {"book_out", g.book_out}};
+    // The pause (#218), and a counted game (#217): only when there is one, the file as before otherwise.
+    if (g.paused) j["paused"] = true;
+    if (g.pauses > 0) j["pauses"] = g.pauses;
+    if (g.counted) j["counted"] = true;
     if (g.goal.on()) {
         // A position played with a goal (#208): the goal followed so far, the moves graded.
         nlohmann::json goal = {{"goal", g.goal.goal},
@@ -461,6 +564,9 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.aids            = j.value("aids", false);
         g.last_book       = j.value("last_book", -1);
         g.book_out        = j.value("book_out", false);
+        g.paused          = j.value("paused", false);
+        g.pauses          = j.value("pauses", 0);
+        g.counted         = j.value("counted", false);
         if (const auto it = j.find("goal"); it != j.end() && it->is_object()) {
             g.goal.goal   = it->value("goal", PlayGoal::None);
             g.goal.moves  = it->value("moves", GOAL_MOVES);

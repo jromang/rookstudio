@@ -461,6 +461,16 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
                 savePlaySettings();
             });
     if (engine_game_ && !engine_game_->over && !engine_game_->waiting && board_.match && board_.match_state.running) {
+        // The pause and Move now (#218), while they apply.
+        add(board_.match_state.paused ? TR("Resume the game") : TR("Pause the game"), "P", [this] {
+            toStudyBoard();
+            engineGamePause();
+        });
+        if (engineGameSearching())
+            add(TR("Make the engine move now"), keys::name("move_now"), [this] { engineGameMoveNow(); });
+    }
+    if (engine_game_ && !engine_game_->over && !engine_game_->waiting && board_.match && board_.match_state.running &&
+        !board_.match_state.paused) {
         add(TR("Offer a draw"), TR("Play"), [this] { board_.match->offerDraw(); });
         add(TR("Resign the game…"), TR("Play"), [this] {
             toStudyBoard();
@@ -480,7 +490,8 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             add(TR("Give up the goal"), TR("Esc"), [this] { giveUpGoal(); });
     }
     if (engine_game_ && engine_game_->waiting)
-        add(TR("Resume the game against the engine"), TR("Play"), [this] { resumeEngineGame(); });
+        add(TR("Resume the game against the engine"), engine_game_->kept.paused ? "P" : TR("Play"),
+            [this] { resumeEngineGame(); });
     if (engine_game_ && engine_game_->over && engine_game_->kept.goal.on())
         add(TR("Play the position again"), TR("Enter"), [this] { playPositionAgain(); });
     if (engine_game_ && engine_game_->over)

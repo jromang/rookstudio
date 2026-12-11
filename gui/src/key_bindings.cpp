@@ -55,6 +55,8 @@ constexpr Command COMMANDS[] = {
     {"lesson_record", N_("Record a lesson, or stop recording it"), Scope::Board, CTRL | ImGuiKey_R},
     {"next_chapter", N_("A lesson played back: the next chapter"), Scope::Board, ALT | ImGuiKey_RightArrow},
     {"previous_chapter", N_("A lesson played back: the chapter before"), Scope::Board, ALT | ImGuiKey_LeftArrow},
+    // A game against an engine (#218): the engine searching plays at once.
+    {"move_now", N_("Make the engine move now"), Scope::Board, ALT | ImGuiKey_M},
     {"lesson_chapter", N_("A new chapter of the lesson"), Scope::Lesson, ALT | ImGuiKey_C},
     {"list_filter", N_("The list's quick filter"), Scope::GameList, CTRL | ImGuiKey_L},
     {"db_search", N_("Search the database"), Scope::GameList, CTRL | ImGuiKey_F},

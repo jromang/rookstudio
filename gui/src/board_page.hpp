@@ -389,7 +389,10 @@ struct BoardPage {
     int flipped_game       = -1;     // the game the board was turned for, the user's side at the bottom
     // The user plays the game being played, and it is their move.
     [[nodiscard]] bool humanGame() const { return match && match_state.running && match_state.you.has_value(); }
-    [[nodiscard]] bool humanTurn() const { return humanGame() && match_state.thinking == match_state.you; }
+    // Their move awaited: not during a pause (#218), both clocks stopped.
+    [[nodiscard]] bool humanTurn() const {
+        return humanGame() && match_state.thinking == match_state.you && !match_state.paused;
+    }
 
     // The Chess space's notation written in place and its marks (mockup M2).
     std::optional<chess::Square> mark_from;   // 2D: the right button pressed on this square, a mark being drawn

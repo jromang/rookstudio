@@ -183,6 +183,10 @@ inline constexpr const char* TacticsLeft        = "tactics-left";
 // board), the scale (Glicko-2, its start, the engines' and Maia's scales), "At your level", the history, the end of a
 // counted game, Home's card. Added to allTopics() by the guide's commit of batch 9.
 inline constexpr const char* RatingAgainstEngines = "rating-against-engines";
+// The opponent's remarks during a game (#220): the Play page's checkbox and what locks it, the four kinds, the rules
+// (one every three moves, none under 30 s, never in a counted game nor on Lichess, after a tactic left), where they
+// show, what they cost. Added to allTopics() by the guide's commit of batch 9.
+inline constexpr const char* EngineRemarks      = "engine-remarks";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

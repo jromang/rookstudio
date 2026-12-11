@@ -17,6 +17,7 @@
 
 #include "board_text.hpp"
 #include "endgames.hpp"
+#include "engine_remarks.hpp"
 #include "engines.hpp"
 #include "exercise_hunt.hpp"
 #include "i18n.hpp"
@@ -1156,6 +1157,8 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
         // The tactics left so far (#216), and the one the engine's move being made leaves.
         std::vector<TacticLeft> tactics_left;
         std::optional<TacticLeft> leaving;
+        // The engine's evaluation of its moves, for the opponent's remarks (#220).
+        std::vector<std::optional<int>> engine_cp;
         if (checker && !checker->newGame()) {
             checker_error =
                 trf("No tactic will be left in this game: {} does not answer isready.", setup.tactics.checker.name);
@@ -1196,6 +1199,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             pauses    = setup.resume_pauses;
             tactics_left = setup.resume_tactics;
             std::erase_if(tactics_left, [&](const TacticLeft& t) { return t.ply >= static_cast<int>(moves.size()); });
+            engine_cp.resize(moves.size());
             if (setup.resume_book_out && book_on) {
                 book_on     = false;
                 book_out_at = last_book >= 0 ? last_book + 2 : 0;
@@ -1225,6 +1229,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.pondering  = false;
             s.tactics       = tactics_left;
             s.tactics_error = checker_error;
+            s.engine_cp     = engine_cp;
         });
 
         std::string result = "*", reason;
@@ -1464,6 +1469,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     clock_ms        = keep < clocks_before.size() ? clocks_before[keep] : clock_ms;
                     game.moves.resize(keep);
                     moves.resize(keep);
+                    engine_cp.resize(std::min(engine_cp.size(), keep));
                     clocks_before.resize(std::min(clocks_before.size(), keep));
                     board.setFen(setup.fen);
                     for (const auto& m : game.moves) board.makeMove<true>(m.move);
@@ -1490,6 +1496,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     s.think_used = 0;
                     s.pondering  = false;
                     s.tactics    = tactics_left;
+                    s.engine_cp  = engine_cp;
                 });
                 continue;
             }
@@ -1559,11 +1566,16 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             }
             if (book_move) last_book = static_cast<int>(game.moves.size());
             // A tactic left (#216): kept with its place, never shown before the end.
-            if (leaving && !book_move && leaving->move == *move) tactics_left.push_back(*leaving);
+            const bool left_one = leaving && !book_move && leaving->move == *move;
+            if (left_one) tactics_left.push_back(*leaving);
             leaving.reset();
             moves.push_back(chess::uci::moveToUci(parsed, setup.chess960));
             board.makeMove<true>(parsed);
             game.moves.push_back(played);
+            // Its evaluation, for the opponent's remarks (#220): not a move from its openings, nor one leaving a tactic
+            // (the check's score, not its own).
+            engine_cp.resize(game.moves.size());
+            if (hide && engine_up && !book_move && !left_one) engine_cp.back() = remarkCp(played.score, played.wdl);
             // The engine's move: it thinks on the user's time, on the reply it expects, when that reply leaves the game
             // going (#218). Its clock does not run meanwhile; what it expects and what it finds are never shown.
             if (ponderer && engine_up && !book_move) {
@@ -1604,6 +1616,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                 s.think_used = 0;
                 s.pondering  = ponderer && ponderer->pondering();
                 s.tactics    = tactics_left;
+                s.engine_cp  = engine_cp;
             });
         }
         stopPonder();
@@ -1632,6 +1645,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             s.pauses        = pauses;
             s.pondering     = false;
             s.tactics       = tactics_left;
+            s.engine_cp     = engine_cp;
             if (!written.empty()) s.error = written;
         });
     }

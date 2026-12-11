@@ -42,6 +42,9 @@
 // the lines FILE gives it instead of its own. Each line of FILE is a position's first four FEN fields, then "|" and its
 // lines, best first, each "MOVE CP" (UCI, centipawns for the side to move), separated by "|":
 // "rnb2rk1/pp2b1pp/1q2p3/2ppPp2/3P4/2NB1NQ1/PPP2PPP/R4RK1 b - -|c5c4 400|b8d7 10".
+//
+// The opponent's remarks (#220): with FCG_MOCK_GAME_CP=A,B,C… a game's moves give the scores A, B, C… (centipawns,
+// its own side's), one a "go", the last one from then on; 0 without it.
 
 #include <algorithm>
 #include <atomic>
@@ -51,6 +54,7 @@
 #include <mutex>
 #include <random>
 #include <thread>
+#include <vector>
 
 #include <chess.hpp>
 
@@ -99,6 +103,23 @@ std::vector<std::pair<std::string, int>> scripted_lines(const Board& board) {
         break;
     }
     return out;
+}
+
+// The score of a game's next move: FCG_MOCK_GAME_CP's next one, its last once they are said; 0 without it.
+int game_moves = 0;
+int game_cp() {
+    const char* list = std::getenv("FCG_MOCK_GAME_CP");
+    if (!list || !*list) return 0;
+    std::vector<int> cps;
+    for (const char* p = list; *p;) {
+        char* end = nullptr;
+        cps.push_back(static_cast<int>(std::strtol(p, &end, 10)));
+        if (end == p) break;
+        p = *end == ',' ? end + 1 : end;
+    }
+    if (cps.empty()) return 0;
+    const int at = std::min(game_moves++, static_cast<int>(cps.size()) - 1);
+    return cps[static_cast<std::size_t>(at)];
 }
 
 // A game's bestmove line: "bestmove M", and with FCG_MOCK_PONDER " ponder R", R the first legal reply.
@@ -357,7 +378,7 @@ void uci_line(Board &board, const std::string &line) {
         const bool ponder = std::find(tokens.begin(), tokens.end(), "ponder") != tokens.end();
         if (ponder || std::getenv("FCG_MOCK_CUT")) {
             std::lock_guard lock(out_mutex);
-            std::cout << "info depth 1 score cp 0 pv " << uci::moveToUci(move, chess960) << std::endl;
+            std::cout << "info depth 1 score cp " << game_cp() << " pv " << uci::moveToUci(move, chess960) << std::endl;
             infinite_best = move;
             best_text     = bestmove_text(board, move);
             searching     = true;
@@ -400,7 +421,7 @@ void uci_line(Board &board, const std::string &line) {
                       << nodes << " nps " << nodes * 1000 / ms << " time " << ms << " pv " << uci::moveToUci(move)
                       << reply << std::endl;
         } else {
-            std::cout << "info depth 1 score cp 0 pv " << uci::moveToUci(move) << std::endl;
+            std::cout << "info depth 1 score cp " << game_cp() << " pv " << uci::moveToUci(move) << std::endl;
         }
         if (const char *think = std::getenv("FCG_MOCK_MOVE_MS"))
             std::this_thread::sleep_for(std::chrono::milliseconds(std::atoi(think)));

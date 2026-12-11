@@ -1919,6 +1919,18 @@ bool App::applyChessFocusWord(const std::string& w) {
     words.on({"board-practical"}, [&] {  // the practical moves of the Board's Analysis tab on (#94; its column #129)
         board_.settings.practical = true;
     });
+    // The opponent's remarks (#220): on, "Count this game" unticked so that they apply (play-remarks), or with it
+    // ticked, the checkbox then locked (play-remarks-counted); in a game being played, a remark of a kind made from the
+    // mockup's examples (play-remark=opening|praise|mood|warning), or its three (play-remarks-demo), for the captures.
+    words.on({"play-remarks", "play-remarks-counted"}, [&] {
+        auto& s    = playSettings();
+        s.remarks  = true;
+        s.count    = w == "play-remarks-counted";
+        page_      = Page::Play;
+        play_part_ = 0;
+    });
+    words.on({"play-remark=*"}, [&] { engineRemarksDemo(w.substr(12)); });
+    words.on({"play-remarks-demo"}, [&] { engineRemarksDemo({}); });
     words.on({"play-pause"}, [&] { engineGamePause(); });              // the game paused, or resumed (#218)
     words.on({"play-move-now"}, [&] { engineGameMoveNow(); });         // the engine plays at once (#218)
     words.on({"play-give-up"}, [&] { giveUpGoal(); });   // the goal given up (#208)

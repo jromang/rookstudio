@@ -78,8 +78,8 @@ inline constexpr int ESTIMATE_MOVES   = 40;
 [[nodiscard]] bool countedEnd(const ReplayGame& game, bool chess960, const std::string& you, const std::string& engine);
 
 // The game about to start: counted when "Count this game" is ticked (`ticked`) and the rule allows it, its aids then
-// locked (no takeback, no hint, no warning: its settings say so, which the game and its tags follow). Returns why it
-// is not counted, None when it is.
+// locked (no takeback, no hint, no warning, no remarks from the opponent: its settings say so, which the game and its
+// tags follow). Returns why it is not counted, None when it is.
 NotCounted countGame(KeptGame& kept, bool ticked);
 
 // The aids a counted game locks, as the functions the interface calls ask: taking a move back, a hint, the warning
@@ -92,7 +92,9 @@ enum class PlayAid { Takeback, Hint, Warning, ShowAids, Remarks };
 // The Play page's words beside the checkbox: why the game does not count ("Not counted: at full strength, its strength
 // is not known on your scale."), or what the opponent counts for ("Maia 1500 counts for 1500.", "Gaia counts for
 // 1540, the Elo it is set to (UCI_Elo)."): `strength` is Maia's band or the engine's UCI_Elo, `engine` its name.
-[[nodiscard]] std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine);
+// Unticked with the opponent's remarks asked for (`remarks`, #220), that they are an aid.
+[[nodiscard]] std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine,
+                                    bool remarks = false);
 
 // ---------------------------------------------------------------------------
 // The rating (point 16)

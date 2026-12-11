@@ -119,6 +119,7 @@ NotCounted countGame(KeptGame& kept, bool ticked) {
     kept.settings.takebacks = false;
     kept.settings.hints     = false;
     kept.settings.warn      = false;
+    kept.settings.remarks   = false;  // the opponent's remarks (#220)
     return NotCounted::None;
 }
 
@@ -134,12 +135,14 @@ std::string aidLocked(const KeptGame& game, PlayAid aid) {
         case PlayAid::ShowAids:
             return TR("A counted game: the analysis, the tree, the tables and the assistant come back with the result");
         case PlayAid::Remarks:
-            return TR("No remarks in a counted game");
+            return TR("No remarks from the opponent in a counted game: it counts for your rating against engines");
     }
     return {};
 }
 
-std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine) {
+std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine, bool remarks) {
+    // Unticked with its remarks asked for (#220): they are why it does not count.
+    if (why == NotCounted::Unchecked && remarks) return TR("Not counted: its remarks during the game are an aid.");
     switch (why) {
         case NotCounted::None:
         case NotCounted::Unchecked:

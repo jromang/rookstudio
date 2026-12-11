@@ -1523,7 +1523,7 @@ void App::drawBoardPage() {
                           lessonBarHeight() +      // a lesson's recording bar (#186)
                           engineWarningHeight() +  // the warning before a losing move, over the board (#209)
                           enginePauseHeight() +    // the pause's band over it, the periods' line under it (#218)
-                          enginePeriodHeight();
+                          enginePeriodHeight() + engineRemarkHeight();  // the opponent's remark under its name (#220)
     const float spacing = ImGui::GetStyle().ItemSpacing.x;
     float size          = std::floor(std::max(
         px(200), std::min(avail.x - side - spacing - (chessBoard() ? handle + spacing : px(20)), avail.y - under)));
@@ -2546,12 +2546,14 @@ void App::drawBoardColumn(float size) {
     const bool strips = boardStrips() && !line_board;
     std::vector<std::optional<int64_t>> clocks;
     const ImVec2 above = ImGui::GetCursorScreenPos();  // the room of the player strip over the board
+    const auto top_side = b.flip ? chess::Color::WHITE : chess::Color::BLACK;
     if (strips) {
         clocks = moveClocks(b.game);
-        drawPlayerStrip(b.flip ? chess::Color::WHITE : chess::Color::BLACK, size, clocks);
+        drawPlayerStrip(top_side, size, clocks);
     } else if (boardStrips()) {
         ImGui::Dummy(ImVec2(size, ImGui::GetFrameHeight()));
     }
+    drawEngineRemark(size, top_side, !line_board);  // the opponent's remark under its name (#220)
     const ImVec2 top = ImGui::GetCursorScreenPos();
     if (appearance::current().board3d.on && board3d_.available()) {
         board3d_.setMarks(chessBoard() ? Board3d::Marks::A : Board3d::Marks::Off);
@@ -2627,9 +2629,10 @@ void App::drawBoardColumn(float size) {
     }
 
     if (strips)
-        drawPlayerStrip(b.flip ? chess::Color::BLACK : chess::Color::WHITE, size, clocks);
+        drawPlayerStrip(~top_side, size, clocks);
     else if (boardStrips())
         ImGui::Dummy(ImVec2(size, ImGui::GetFrameHeight()));
+    drawEngineRemark(size, ~top_side, !line_board);  // the board turned: the opponent at the bottom (#220)
     drawEnginePeriod(size);  // a game with periods or a delay: the user's period (#218)
     const float info_left = ImGui::GetCursorPosX();
     const ImVec2 info_at  = ImGui::GetCursorScreenPos();

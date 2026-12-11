@@ -587,6 +587,7 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
     if (g.strength.maia > 0) j["maia"] = g.strength.maia;  // a human-like opponent (#129)
     if (g.strength.practical) j["practical"] = true;       // an engine playing for practical chances (#129)
     if (!g.tactics.empty()) j["tactics"] = g.tactics;      // the tactics an engine left so far (#216)
+    if (g.settings.remarks || !g.remarks.said.empty()) j["remarks"] = g.remarks;  // its remarks (#220)
     if (g.goal.on()) {
         // A position played with a goal (#208): the goal followed so far, the moves graded.
         nlohmann::json goal = {{"goal", g.goal.goal},
@@ -642,6 +643,7 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.pauses          = j.value("pauses", 0);
         g.counted         = j.value("counted", false);
         g.tactics         = j.value("tactics", std::vector<TacticLeft>{});
+        if (const auto it = j.find("remarks"); it != j.end() && it->is_object()) g.remarks = it->get<RemarkState>();
         if (const auto it = j.find("goal"); it != j.end() && it->is_object()) {
             g.goal.goal   = it->value("goal", PlayGoal::None);
             g.goal.moves  = it->value("moves", GOAL_MOVES);

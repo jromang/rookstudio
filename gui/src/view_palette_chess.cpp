@@ -494,6 +494,15 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
                 playSettings().warn = !playSettings().warn;
                 savePlaySettings();
             });
+    // The opponent's remarks (#220): the game's while one is played (from its next move), else the Play page's for the
+    // next one; a counted game, or "Count this game" ticked, says it locks them; never while a game is on Lichess.
+    if (!liveGameOn()) {
+        const bool game   = engine_game_ && !engine_game_->over;
+        const bool on     = game ? engine_game_->kept.settings.remarks : playSettings().remarks;
+        const bool locked = game ? !aidLocked(engine_game_->kept, PlayAid::Remarks).empty() : playRemarksLocked();
+        add(on ? TR("Turn its remarks off") : TR("Turn its remarks on"),
+            locked ? TR("locked: a counted game") : TR("Play"), [this] { toggleEngineRemarks(); });
+    }
     if (engine_game_ && !engine_game_->over && !engine_game_->waiting && board_.match && board_.match_state.running) {
         // The pause and Move now (#218), while they apply.
         add(board_.match_state.paused ? TR("Resume the game") : TR("Pause the game"), "P", [this] {

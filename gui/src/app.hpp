@@ -1850,6 +1850,9 @@ class App {
         std::vector<TacticOutcome> tactics;
         int tactic_row   = -1;
         int tactic_cards = 0;
+        // The opponent's remarks (#220): the moves they have read so far, -1 none yet (the remarks themselves are the
+        // kept game's, kept.remarks).
+        int remark_ply = -1;
     };
     std::unique_ptr<EngineGame> engine_game_;
     std::string play_error_;  // why the last game could not start
@@ -1946,6 +1949,7 @@ class App {
     void engineGameGraded(int ply, chess::Move move, std::optional<GradedMove> graded);
     void engineGameChanges(const ReplayGame& game);  // what each of its moves changed, once
     void pollEngineGameGoal();                       // the engine's replies, takebacks, the stop
+    void engineGameScript();                         // the user's moves a --focus word plays (play-script=)
     void drawGradedMoves();
     void drawGoalEnd(bool& close, bool& again);  // `again`: Play again from here
     struct GoalProbe {
@@ -1988,6 +1992,22 @@ class App {
     // the card's button while the engine searches.
     [[nodiscard]] bool engineGamePaused() const;  // paused, or kept paused waiting for Resume
     void engineGamePause();                       // paused, or resumed
+    // The opponent's remarks (#220, mockup M28, Game and Main; view_play_remarks.cpp): the Play page's checkbox
+    // (`counting`: locked by "Count this game"), and whether that lock applies to the next game; whether the game being
+    // played makes them (asked for, not counted, no game of the user's on Lichess going on); those its new moves bring,
+    // the analysis engine's lines read for the praise; the bar under the opponent's name over the board (its room kept
+    // for the whole game, drawn after the strip of `side` when it is the opponent's; `shown` false while a line is
+    // shown); the game card's last three; on or off (Ctrl+K: the game's from its next move, and the Play page's); a
+    // remark of a kind made from the mockup's examples for the captures (play-remark=KIND, play-remarks-demo).
+    void drawPlayRemarks(PlaySettings& s, bool& changed, bool counting);
+    [[nodiscard]] bool playRemarksLocked();
+    [[nodiscard]] bool engineGameRemarksOn() const;
+    void pollEngineGameRemarks();
+    [[nodiscard]] float engineRemarkHeight() const;
+    void drawEngineRemark(float size, chess::Color side, bool shown);
+    void drawEngineGameRemarks();
+    void toggleEngineRemarks();
+    void engineRemarksDemo(const std::string& kind);
     void engineGameMoveNow();
     [[nodiscard]] bool engineGameSearching() const;  // the engine searches its move: Move now applies
     [[nodiscard]] float enginePauseHeight() const;   // the band's over the board, 0 when none shows

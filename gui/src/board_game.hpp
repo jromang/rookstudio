@@ -381,6 +381,11 @@ class BoardMatch {
         // none (its checker would not start), said on the game's card.
         std::vector<TacticLeft> tactics;
         std::string tactics_error;
+        // The engine's evaluation of each of its moves in a game against the user, by ply, its side's (remarkCp(): its
+        // search's score, or a computed player's win, draw and loss); none for the user's moves, its openings' and a
+        // move leaving a tactic (#216). What the opponent's remarks read of its mood (#220): kept apart from `current`,
+        // never shown.
+        std::vector<std::optional<int>> engine_cp;
 
         // White's (0) or Black's (1) clock now: the side thinking's running since think_start (its delay first),
         // unless held; stopped while paused.

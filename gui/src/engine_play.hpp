@@ -26,6 +26,7 @@
 #include <types/score.hpp>
 
 #include "board_game.hpp"
+#include "engine_remarks.hpp"
 #include "model.hpp"
 #include "position_goal.hpp"
 #include "tactics_left.hpp"
@@ -117,12 +118,15 @@ struct PlaySettings {
     // step with it; a Maia band follows it as `band` 0 does).
     bool count    = true;
     bool at_level = false;
+    // The opponent's remarks during the game (#220, point 25; engine_remarks.hpp): off by default; locked in a counted
+    // game, never on Lichess.
+    bool remarks = false;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
                                                 handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
                                                 fixed_too, other, ponder, way, band, tactics_kind, tactics_often, count,
-                                                at_level)
+                                                at_level, remarks)
 
 // The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
 // 30 min + 30 s, 10 s a move.
@@ -336,6 +340,9 @@ struct KeptGame {
     bool counted = false;
     // Against an engine leaving tactics (#216): those it left so far (the way and its chips in `settings`).
     std::vector<TacticLeft> tactics;
+    // The opponent's remarks (#220): those said so far, its mood, its sentences' seed (`settings.remarks` says whether
+    // it makes them; turned on or off during the game, from the next move).
+    RemarkState remarks;
 };
 // Whether the board is hidden: a counted game paused, as a game adjourned under seal (#218, point 21).
 [[nodiscard]] bool pauseHidesBoard(const KeptGame& game, bool paused);

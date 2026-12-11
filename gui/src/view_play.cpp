@@ -462,6 +462,9 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     // Counted for the user's rating (#217, point 15) when "Count this game" is ticked and the rule allows it: its aids
     // locked for the game, its board hidden during a pause.
     (void)countGame(kept, s.count);
+    // The opponent's remarks (#220): their sentences chosen by the game's own seed.
+    kept.remarks      = {};
+    kept.remarks.seed = std::random_device{}();
     applyStrength(engine, kept.strength);
     const auto names = userNames();
     const auto me    = names.empty() ? humanName() : names.front();
@@ -592,7 +595,9 @@ void App::pollEngineGame() {
     }
     pollEngineGameGoal();  // a position played with a goal (#208): the moves graded, the goal, the stop
     if (g.over || !b.match) return;
+    pollEngineGameRemarks();  // the opponent's remarks (#220), before the search goes on to the next position
     engineGameSearch();
+    engineGameScript();  // the user's moves a --focus word plays
     if (g.pending) engineGameJudgeMove();
     // The ladder opened: made once the search has looked a second, its first step shown.
     if (g.ladder_wanted && g.hint && g.search_ply == ply && !g.check && !g.hint->lines().empty() &&
@@ -1096,8 +1101,10 @@ void App::engineGameSearch() {
     // Never in a counted game (#217): its settings say so already.
     const bool warn   = g.kept.settings.warn && aidLocked(g.kept, PlayAid::Warning).empty();
     const bool all    = (warn || graded) && !liveGameOn();
+    // The opponent's remarks (#220): two lines while the user thinks, for the praise of their move.
+    const bool praise = engineGameRemarksOn();
     const bool mine   = st.running && b.humanTurn();
-    if (!mine || (!all && !g.ladder_wanted)) {
+    if (!mine || (!all && !g.ladder_wanted && !praise)) {
         // The engine's turn: the search stops, not to compete with it.
         if (g.search_ply >= 0 && g.hint && !g.pending) {
             g.hint->halt();
@@ -1118,7 +1125,7 @@ void App::engineGameSearch() {
     else if (g.hint->settings().multipv != settings.multipv)
         g.hint->update(settings);
     SearchLimit limit;
-    limit.movetime_ms = all ? WEIGH_MS : 1000;
+    limit.movetime_ms = all ? WEIGH_MS : praise ? REMARK_SEARCH_MS : 1000;
     g.hint->analyse(analysisPosition(st.current, b.chess960, ply), limit, false);
     g.search_ply = ply;
     g.search_all = all;
@@ -1523,8 +1530,8 @@ void App::drawEngineGameCard() {
         const ui::TopicRegion rating(guide::topics::RatingAgainstEngines);
         ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
         wrapped(
-            TR("Counted for your rating against engines: no takeback, no hint, no warning; the aids come back "
-               "with the result."));
+            TR("Counted for your rating against engines: no takeback, no hint, no warning, no remarks; the aids "
+               "come back with the result."));
         ImGui::PopStyleColor();
     }
     {
@@ -1536,6 +1543,11 @@ void App::drawEngineGameCard() {
         sub += " · " + trf("its openings: {}", g.openings_text);
         if (g.kept.settings.handicap != Handicap::None)
             sub += " · " + trf("it gives {}", handicapName(g.kept.settings.handicap));
+        // Its remarks (#220): an aid, the reason the game does not count when it could.
+        if (g.kept.settings.remarks && !g.kept.counted)
+            sub += " · " + std::string(whyNotCounted(countFacts(g.kept)) == NotCounted::None
+                                           ? TR("not counted: its remarks are an aid")
+                                           : TR("its remarks during the game"));
         wrapped(sub, true);
     }
     if (g.waiting) {
@@ -1692,6 +1704,7 @@ void App::drawEngineGameCard() {
                                       "Warned before a losing move: {} times so far, counted in the game.",
                                       static_cast<uint64_t>(g.warnings), g.warnings),
                 true);
+    drawEngineGameRemarks();  // the opponent's last three remarks (#220)
     wrapped(TR("Type your move (Nf3, Enter) or play it on the board. The engine shows nothing of its search during the "
                "game; “Resign…” asks for Enter a second time."),
             true);
@@ -2724,9 +2737,7 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
     }
     // A counted game (#217): none of these, greyed and unticked while "Count this game" is; theirs come back after.
     bool takebacks = s.takebacks && !counting, hints = s.hints && !counting, warn = s.warn && !counting;
-    const char* locked =
-        TR("Locked while “Count this game” is ticked: a counted game has no takeback, no hint and no "
-           "warning.");
+    const char* locked = TR("Locked while “Count this game” is ticked: no takeback, no hint, no warning, no remarks.");
     ImGui::BeginDisabled(counting);
     if (ImGui::Checkbox(TR("Taking a move back: allowed, counted (Ctrl+Z)"), &takebacks) && !counting) {
         s.takebacks = takebacks;
@@ -2745,8 +2756,12 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
     {
         // The warning before a losing move (#209): never while a game of the user's is played on Lichess (fair play).
         const bool fair = liveGameOn() != nullptr;
+        // Beside the hints when the card has room, as the mockup has the aids (#220 adds a line under them).
+        const char* warn_label = TR("Warn me before a losing move");
+        ui::sameLineOrWrap(
+            ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x + ImGui::CalcTextSize(warn_label).x, px(24));
         ImGui::BeginDisabled(fair || counting);
-        if (ImGui::Checkbox(TR("Warn me before a losing move"), &warn) && !counting) {
+        if (ImGui::Checkbox(warn_label, &warn) && !counting) {
             s.warn  = warn;
             changed = true;
         }
@@ -2758,6 +2773,7 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
                             "the engine sees it: think again (Esc) or play it anyway (Enter). Counted in the game's "
                             "tags, such games are counted apart. Never on Lichess."));
     }
+    drawPlayRemarks(s, changed, counting);  // the opponent's remarks (#220)
     if (counting) {
         const ui::TopicRegion rating(guide::topics::RatingAgainstEngines);
         ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);

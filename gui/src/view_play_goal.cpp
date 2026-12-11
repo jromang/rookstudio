@@ -297,15 +297,27 @@ void App::pollEngineGameGoal() {
         b.match->stop();
         return;
     }
-    // The moves a --focus word plays, each once the search has looked a second at least.
-    if (!g.script.empty() && st.running && b.humanTurn() && !g.pending && !g.held && g.hint && g.search_ply == plies &&
-        (g.hint->finished() || g.hint->searchSeconds() >= 1.2)) {
+}
+
+void App::engineGameScript() {
+    auto& g         = *engine_game_;
+    auto& b         = board_;
+    const auto& st  = b.match_state;
+    const int plies = static_cast<int>(st.current.moves.size());
+    // The moves a --focus word plays, each once the search has looked a second at least: a goal's (#208), or the
+    // opponent's remarks' praise (#220).
+    if (!g.script.empty() && b.match && st.running && b.humanTurn() && !g.pending && !g.held && g.hint &&
+        g.search_ply == plies && (g.hint->finished() || g.hint->searchSeconds() >= 1.2)) {
         const auto uci = g.script.front();
         g.script.pop_front();
         const auto board = boardAt(st.current, b.chess960, plies);
         try {
+            // A move the game no longer allows (the engine answered otherwise) is left out.
             const auto move = chess::uci::uciToMove(board, uci);
-            if (move != chess::Move::NO_MOVE) boardMove(move);
+            chess::Movelist legal;
+            chess::movegen::legalmoves(legal, board);
+            if (move != chess::Move::NO_MOVE && std::find(legal.begin(), legal.end(), move) != legal.end())
+                boardMove(move);
         } catch (const std::exception&) {
         }
     }

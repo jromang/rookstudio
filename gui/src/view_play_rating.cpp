@@ -212,10 +212,13 @@ void App::drawPlayRatingCard(PlaySettings& s, const EngineEntry* engine, bool& c
     ImGui::EndDisabled();
     tip(can ? TR("Ticked, the game counts for your rating against engines once it ends with a result: a declared "
                  "strength, 3 minutes a player or more, from the initial position. Until its end it has no takeback, "
-                 "no hint, no warning and no “Show them”.")
+                 "no hint, no warning, no remarks from its opponent and no “Show them”.")
             : TR("This game cannot count: the words beside it say why."));
     ImGui::SameLine(0, px(8));
-    wrapped(countText(why, s.way, count, engine ? engine->name : std::string()), !ticked);
+    // Unticked with the opponent's remarks asked for (#220): they are the aid that keeps it from counting.
+    const auto unticked = can && !ticked ? NotCounted::Unchecked : why;
+    wrapped(countText(unticked, s.way, count, engine ? engine->name : std::string(), s.remarks && can && !ticked),
+            !ticked);
     ImGui::PopTextWrapPos();
     endTinted();
 }
@@ -500,8 +503,8 @@ void App::drawPlayHistory() {
            "minutes a player at least (its base plus 40 times its increment), the same for both, from the initial "
            "position; “Count this game” ticked on the Play page."));
     wrapped(
-        TR("Ticked, the aids are locked for the game: no takeback, no hint, no warning, no “Show them”. The pause "
-           "hides the board."));
+        TR("Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the "
+           "opponent, no “Show them”. The pause hides the board."));
     wrapped(TR("Not counted: full strength or nodes a move (its strength is not known), practical chances, tactics "
                "left, a goal, a handicap, unequal clocks, a game stopped; nor a game on Lichess."),
             true);

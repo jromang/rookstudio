@@ -1883,6 +1883,28 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"play-tactics-end=*"}, [&] { tacticsDemoEnd(w.substr(17)); });  // a game's end from a file (#216)
     words.on({"play-tactic-open=*"}, [&] { openTactic(std::atoi(w.c_str() + 17)); });     // a row of that end opened
+    // The user's rating against engines (#217): its history open on the Play page (play-rating-history=30: over the
+    // last 30 days, and play-rating-row=N a counted game chosen there); "At your level" chosen on the strength card; a
+    // counted game at the user's level started as Ctrl+K does; the game resigned at once (no Enter asked), for the
+    // capture of a counted game's end.
+    words.on({"play-rating-history", "play-rating-history=30"}, [&] {
+        page_              = Page::Play;
+        play_part_         = 0;
+        play_history_      = true;
+        play_history_days_ = w.size() > 19 ? RATING_DAYS : 0;
+    });
+    words.on({"play-rating-row=*"}, [&] { play_history_row_ = std::atoi(w.c_str() + 16); });
+    words.on({"play-at-level"}, [&] {
+        auto& s    = playSettings();
+        s.at_level = true;
+        s.full     = false;
+        page_      = Page::Play;
+        play_part_ = 0;
+    });
+    words.on({"play-counted-level"}, [&] { playCountedAtLevel(); });
+    words.on({"play-resign"}, [&] {
+        if (engineGameRunning() && board_.match) board_.match->resign();
+    });
     words.on({"play-band=*"}, [&] { playSettings().band = std::atoi(w.c_str() + 10); });  // a band chosen (#129)
     words.on({"play-engine-way"}, [&] { playSettings().way = PlayWay::Engine; });         // an engine again (#129)
     words.on({"engines-maia-remove"}, [&] { maia_.removing = true; });  // the networks' removal asked (#129)

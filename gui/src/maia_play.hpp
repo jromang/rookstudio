@@ -33,10 +33,8 @@ inline constexpr int MAIA_DEFAULT_BAND         = 1500;
 
 // The band nearest a rating (the lower of two as near).
 [[nodiscard]] int nearestBand(int rating);
-// The user's rating against engines (#217, point 16): none until that rating exists.
-[[nodiscard]] std::optional<int> ratingAgainstEngines();
-// The band proposed: the one nearest the user's rating against engines, else their Lichess rapid rating (an account
-// linked), else 1500.
+// The band proposed: the one nearest the user's rating against engines (#217, play_rating.hpp; App's
+// ratingAgainstEngines(), none before a counted game), else their Lichess rapid rating (an account linked), else 1500.
 [[nodiscard]] int proposedBand(std::optional<int> against_engines, std::optional<int> lichess_rapid);
 // The band a game is played at: the one chosen (`band`, a chip of the strength card), else the one proposed.
 [[nodiscard]] int playBand(int band, std::optional<int> against_engines, std::optional<int> lichess_rapid);

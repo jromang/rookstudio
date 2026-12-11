@@ -179,6 +179,10 @@ inline constexpr const char* PracticalChances   = "practical-chances";
 // list, the missed ones in the day's review, the saved game's variations and tags. Added to allTopics() by the guide's
 // commit of batch 9.
 inline constexpr const char* TacticsLeft        = "tactics-left";
+// The user's rating against engines (#217): what counts ("Count this game", the aids it locks, the pause hiding the
+// board), the scale (Glicko-2, its start, the engines' and Maia's scales), "At your level", the history, the end of a
+// counted game, Home's card. Added to allTopics() by the guide's commit of batch 9.
+inline constexpr const char* RatingAgainstEngines = "rating-against-engines";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

@@ -18,8 +18,6 @@ int nearestBand(int rating) {
     return best;
 }
 
-std::optional<int> ratingAgainstEngines() { return std::nullopt; }  // #217 gives it
-
 int proposedBand(std::optional<int> against_engines, std::optional<int> lichess_rapid) {
     if (against_engines && *against_engines > 0) return nearestBand(*against_engines);
     if (lichess_rapid && *lichess_rapid > 0) return nearestBand(*lichess_rapid);

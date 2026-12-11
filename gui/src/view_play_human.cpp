@@ -233,12 +233,12 @@ void App::drawPlayBands(PlaySettings& s, bool& changed) {
     ImGui::TextUnformatted(TR("Its strength"));
     ImGui::PopFont();
     const int band = humanBand();
-    bool first     = true;
+    // At your level (#217, point 17): the band nearest the rating, following it; a band's chip leaves it.
+    drawPlayBandLevelChip(s, changed);
     for (const int b : MAIA_BANDS) {
         const auto label = std::to_string(b);
-        if (!first) ui::sameLineOrWrap(ImGui::CalcTextSize(label.c_str()).x + px(24), px(4));
-        first = false;
-        if (chip(label.c_str(), b == band, fmt::format("play_band{}", b).c_str()) && b != band) {
+        ui::sameLineOrWrap(ImGui::CalcTextSize(label.c_str()).x + px(24), px(4));
+        if (chip(label.c_str(), b == band, fmt::format("play_band{}", b).c_str()) && (b != band || s.band == 0)) {
             s.band  = b;
             changed = true;
         }

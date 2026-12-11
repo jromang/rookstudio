@@ -100,7 +100,7 @@ void App::whyNot(int at_ply, const std::string& asked, const std::string& refere
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
-        boardToast(TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”"));
+        boardToast(engineGameHiddenText());
         return;
     }
     if (!assistant_) return;
@@ -153,7 +153,7 @@ void App::startVisit() {
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
-        boardToast(TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”"));
+        boardToast(engineGameHiddenText());
         return;
     }
     if (boardSession()) {  // a training session holds the Board, its own position on it (#137)

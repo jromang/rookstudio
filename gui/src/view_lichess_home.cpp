@@ -11,6 +11,7 @@
 #include <imgui.h>
 
 #include "app.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
 #include "lichess_profile.hpp"
 #include "ui.hpp"
@@ -101,7 +102,10 @@ void App::drawLichessAccountPanel() {
     const float gap   = px(8);
     const float avail = ImGui::GetContentRegionAvail().x;
     const int count   = static_cast<int>(p.speeds.size());
-    const float w     = std::max(px(110), (avail - gap * static_cast<float>(count - 1)) / static_cast<float>(count));
+    // The user's rating against engines beside them (#217), from a few counted games.
+    const bool engines = homeShowsRating(engineRatingNow());
+    const int tiles    = count + (engines ? 1 : 0);
+    const float w      = std::max(px(110), (avail - gap * static_cast<float>(tiles - 1)) / static_cast<float>(tiles));
     const float h     = px(104);
     ImDrawList* dl    = ImGui::GetWindowDrawList();
     for (int i = 0; i < count; ++i) {
@@ -164,6 +168,11 @@ void App::drawLichessAccountPanel() {
         }
         if (!lately.empty()) dl->AddText(ImVec2(at.x + pad, at.y + px(84)), tone, lately.c_str());
         if (hovered) ImGui::SetTooltip("%s", trf("{}: its figures", speedName(s.key)).c_str());
+    }
+    if (engines) {
+        if (count > 0) ImGui::SameLine(0, gap);
+        const ui::TopicRegion topic(guide::topics::RatingAgainstEngines);
+        drawEngineRatingTile(w, h);
     }
 
     // The figures of the speed chosen, asked when it is first shown.

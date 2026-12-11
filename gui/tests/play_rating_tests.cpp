@@ -1,0 +1,539 @@
+// The user's rating against engines (#217): the rule of what counts, each condition alone; the end that counts; the
+// aids a counted game locks and its pause hiding the board; Glicko-2 against declared strengths, its start; the rating
+// recomputed from play/games.jsonl, the lines written before unchanged and not counted; "At your level" and the band
+// proposed; play.json; the WhiteElo and BlackElo of a counted game; Home's card; a counted game played against the
+// mock engine by the game's loop, and one stopped.
+
+#include <doctest/doctest.hpp>
+
+#include <chrono>
+#include <filesystem>
+#include <fstream>
+#include <thread>
+
+#include <json.hpp>
+
+#include "board_game.hpp"
+#include "board_text.hpp"
+#include "engine_play.hpp"
+#include "i18n.hpp"
+#include "maia_play.hpp"
+#include "mock_engines.hpp"
+#include "play_rating.hpp"
+#include "test_support.hpp"
+
+using namespace fcg;
+namespace fs = std::filesystem;
+using namespace std::chrono_literals;
+using fcg::test::ScratchDir;
+
+namespace {
+
+const std::string START(chess::constants::STARTPOS);
+
+// A game that counts: an engine set to 1500, 15 + 10 for both, from the initial position.
+CountFacts counting() {
+    CountFacts f;
+    f.way       = PlayWay::Engine;
+    f.strength  = {1500, 0};
+    f.clocks    = {GameClock{900, 10}, GameClock{900, 10}};
+    f.start_fen = START;
+    return f;
+}
+
+NotCounted withClock(const GameClock& clock) {
+    auto f   = counting();
+    f.clocks = {clock, clock};
+    return whyNotCounted(f);
+}
+
+// A game from the start with its moves (UCI), its result and how it ended.
+ReplayGame playedGame(const std::vector<std::string>& moves, const std::string& result, const std::string& why) {
+    ReplayGame game;
+    game.start_fen = START;
+    chess::Board board(START);
+    for (const auto& uci : moves) {
+        ReplayMove m;
+        m.move  = chess::uci::uciToMove(board, uci);
+        m.mover = board.sideToMove();
+        m.san   = chess::uci::moveToSan(board, m.move);
+        board.makeMove<true>(m.move);
+        game.moves.push_back(m);
+    }
+    game.result        = result;
+    game.final_comment = why;
+    return game;
+}
+
+// A line of games.jsonl: the user White, ended at `at`.
+PlayedGame line(const std::string& result, int64_t at, const RatedRecord& rated = {}) {
+    PlayedGame g;
+    g.engine   = "Gaia";
+    g.strength = "UCI_Elo 1500";
+    g.white    = true;
+    g.result   = result;
+    g.at       = at;
+    g.plies    = 40;
+    g.rated    = rated;
+    return g;
+}
+
+// The counted games against `opponents` with their scores, appended one after the other as the Play page does.
+void playRated(const fs::path& dir, const std::vector<std::pair<int, int>>& games, int64_t at,
+               std::optional<int> lichess = std::nullopt) {
+    for (const auto& [opponent, score] : games) {
+        const auto now = engineRating(readPlayedGames(dir));
+        auto g         = line(score > 0   ? "1-0"
+                              : score < 0 ? "0-1"
+                                          : "1/2-1/2",
+                              at, rateCountedGame(now, lichess, opponent, score, GameClock{900, 10}));
+        appendPlayedGame(dir, g);
+        at += 3600;
+    }
+}
+
+}  // namespace
+
+TEST_CASE("play rating: what counts, each condition alone") {
+    i18n::setLanguage(i18n::Language::English);
+    CHECK(whyNotCounted(counting()) == NotCounted::None);
+
+    // The opponent: a declared strength.
+    auto f     = counting();
+    f.strength = {};
+    CHECK(whyNotCounted(f) == NotCounted::FullStrength);
+    f.strength = {0, 1000};
+    CHECK(whyNotCounted(f) == NotCounted::Nodes);
+    f          = counting();
+    f.way      = PlayWay::Human;
+    f.strength = {0, 0, 1500};  // a Maia band counts for itself
+    CHECK(whyNotCounted(f) == NotCounted::None);
+    f          = counting();
+    f.way      = PlayWay::Practical;
+    f.strength = {0, 0, 0, true};
+    CHECK(whyNotCounted(f) == NotCounted::Practical);
+    f     = counting();
+    f.way = PlayWay::Tactics;  // at an Elo, but it errs on purpose
+    CHECK(whyNotCounted(f) == NotCounted::Tactics);
+
+    // The game.
+    f      = counting();
+    f.goal = PlayGoal::Hold;
+    CHECK(whyNotCounted(f) == NotCounted::Goal);
+    f          = counting();
+    f.handicap = Handicap::Knight;
+    CHECK(whyNotCounted(f) == NotCounted::Handicap);
+    f           = counting();
+    f.start_fen = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
+    CHECK(whyNotCounted(f) == NotCounted::Position);
+    f           = counting();
+    f.start_fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";  // the move counters aside
+    CHECK(whyNotCounted(f) == NotCounted::None);
+    f          = counting();
+    f.chess960 = true;
+    CHECK(whyNotCounted(f) == NotCounted::Position);
+
+    // The clocks: one each, the same, 3 minutes a player at least (base + 40 × increment).
+    f        = counting();
+    f.clocks = {GameClock{900, 10}, GameClock{600, 10}};
+    CHECK(whyNotCounted(f) == NotCounted::Unequal);
+    f        = counting();
+    f.clocks = {fixedClock(10), noClock()};  // the user without a clock against 10 s a move
+    CHECK(whyNotCounted(f) == NotCounted::NoClock);
+    CHECK(withClock(GameClock{180, 0}) == NotCounted::None);   // 3 + 0: 180 s
+    CHECK(withClock(GameClock{120, 1}) == NotCounted::Short);  // 2 + 1: 160 s
+    CHECK(withClock(GameClock{60, 3}) == NotCounted::None);    // 1 + 3: 180 s
+    CHECK(withClock(fixedClock(10)) == NotCounted::None);      // 400 s
+    CHECK(withClock(fixedClock(4)) == NotCounted::Short);      // 160 s
+    CHECK(clockEstimateS(GameClock{180, 2}) == doctest::Approx(260));
+    CHECK(clockEstimateS(noClock()) == 0);
+    // Periods: each period's time as it comes, within the first 40 moves; a delay spares as an increment does.
+    GameClock classical{5400, 0};
+    classical.moves = 40;
+    classical.more  = {{0, 1800, 30}};
+    CHECK(clockEstimateS(classical) == doctest::Approx(5400));
+    GameClock quick{60, 0};
+    quick.moves = 20;
+    quick.more  = {{20, 60, 0}};  // repeated: 20 moves in a minute, then again
+    CHECK(clockEstimateS(quick) == doctest::Approx(120));
+    CHECK(withClock(quick) == NotCounted::Short);
+    GameClock delayed{150, 1};
+    delayed.delay = true;
+    CHECK(clockEstimateS(delayed) == doctest::Approx(190));
+    CHECK(withClock(delayed) == NotCounted::None);
+
+    // The Play page's choice, as its card asks: the user's clock and the engine's, from where the game starts.
+    PlaySettings s;
+    s.clock = {900, 10};
+    CHECK(whyNotCounted(countFacts(s, {1500, 0}, START, false)) == NotCounted::None);
+    s.same_clock   = false;
+    s.engine_clock = {300, 3};
+    CHECK(whyNotCounted(countFacts(s, {1500, 0}, START, false)) == NotCounted::Unequal);
+    s.same_clock = true;
+    s.clock      = fixedClock(10);
+    CHECK(whyNotCounted(countFacts(s, {1500, 0}, START, false)) == NotCounted::NoClock);
+    s.fixed_too = true;  // the user 10 s a move too
+    CHECK(whyNotCounted(countFacts(s, {1500, 0}, START, false)) == NotCounted::None);
+
+    // The words of each: the mockup's.
+    CHECK(countText(NotCounted::Practical, PlayWay::Practical, 0, "Gaia") ==
+          "Not counted: at full strength, its strength is not known on your scale.");
+    CHECK(countText(NotCounted::Tactics, PlayWay::Tactics, 0, "Gaia").find("errs on purpose") != std::string::npos);
+    CHECK(countText(NotCounted::None, PlayWay::Human, 1500, "") == "Maia 1500 counts for 1500.");
+    CHECK(countText(NotCounted::None, PlayWay::Engine, 1540, "Gaia") ==
+          "Gaia counts for 1540, the Elo it is set to (UCI_Elo).");
+    CHECK(countText(NotCounted::Nodes, PlayWay::Engine, 0, "Toy").find("Toy plays a number of nodes") !=
+          std::string::npos);
+}
+
+TEST_CASE("play rating: the end that counts: the rules, a resignation, a draw agreed, the clock; not a stop") {
+    i18n::setLanguage(i18n::Language::English);
+    // Mate on the board.
+    CHECK(countedEnd(playedGame({"f2f3", "e7e5", "g2g4", "d8h4"}, "0-1", "checkmate"), false, "You", "Gaia"));
+    // A resignation, a draw agreed, a loss on time of either side.
+    CHECK(countedEnd(playedGame({"e2e4"}, "0-1", "You resigns"), false, "You", "Gaia"));
+    CHECK(countedEnd(playedGame({"e2e4", "e7e5"}, "1/2-1/2", "draw by agreement"), false, "You", "Gaia"));
+    CHECK(countedEnd(playedGame({"e2e4"}, "0-1", "You loses on time"), false, "You", "Gaia"));
+    CHECK(countedEnd(playedGame({"e2e4", "e7e5"}, "1-0", "Gaia loses on time"), false, "You", "Gaia"));
+    // Not: a game stopped, an engine that stopped or played an illegal move, a game too long.
+    CHECK_FALSE(countedEnd(playedGame({"e2e4"}, "*", "stopped"), false, "You", "Gaia"));
+    CHECK_FALSE(countedEnd(playedGame({"e2e4", "e7e5"}, "1-0", "Gaia's engine stopped"), false, "You", "Gaia"));
+    CHECK_FALSE(countedEnd(playedGame({"e2e4", "e7e5"}, "1-0", "illegal move e1e5 by Gaia"), false, "You", "Gaia"));
+    CHECK_FALSE(countedEnd(playedGame({"e2e4", "e7e5"}, "1/2-1/2", "game too long"), false, "You", "Gaia"));
+    // Another name's resignation is not the user's.
+    CHECK_FALSE(countedEnd(playedGame({"e2e4"}, "1-0", "Gaia resigns"), false, "You", "Gaia"));
+}
+
+TEST_CASE("play rating: a counted game locks its aids, its pause hides its board; resumed, it still counts") {
+    i18n::setLanguage(i18n::Language::English);
+    const ScratchDir dir("fcg-play-rating-counted");
+    KeptGame k;
+    k.settings.takebacks = true;
+    k.settings.hints     = true;
+    k.settings.warn      = true;
+    k.engine             = "Gaia";
+    k.strength           = {1500, 0};
+    k.start_fen          = START;
+    k.clocks             = {GameClock{900, 10}, GameClock{900, 10}};
+
+    // Unticked: not counted, its aids as chosen.
+    CHECK(countGame(k, false) == NotCounted::Unchecked);
+    CHECK_FALSE(k.counted);
+    CHECK(k.settings.takebacks);
+    for (const auto aid : {PlayAid::Takeback, PlayAid::Hint, PlayAid::Warning, PlayAid::ShowAids, PlayAid::Remarks})
+        CHECK(aidLocked(k, aid).empty());
+    CHECK_FALSE(pauseHidesBoard(k, true));
+
+    // Ticked: counted, every aid refused with why, the board hidden during a pause only.
+    CHECK(countGame(k, true) == NotCounted::None);
+    CHECK(k.counted);
+    CHECK_FALSE(k.settings.takebacks);
+    CHECK_FALSE(k.settings.hints);
+    CHECK_FALSE(k.settings.warn);
+    CHECK(aidLocked(k, PlayAid::Takeback).find("No takeback in a counted game") != std::string::npos);
+    CHECK(aidLocked(k, PlayAid::Hint).find("No hint in a counted game") != std::string::npos);
+    CHECK_FALSE(aidLocked(k, PlayAid::Warning).empty());
+    CHECK(aidLocked(k, PlayAid::ShowAids).find("come back with the result") != std::string::npos);
+    CHECK_FALSE(aidLocked(k, PlayAid::Remarks).empty());  // the opponent's remarks (#220)
+    CHECK(pauseHidesBoard(k, true));
+    CHECK_FALSE(pauseHidesBoard(k, false));
+
+    // Kept when RookStudio closes, resumed: still counted, its aids still locked.
+    k.moves = {"e2e4"};
+    REQUIRE(writeKeptGame(dir, k));
+    const auto read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK(read->counted);
+    CHECK_FALSE(read->settings.takebacks);
+    CHECK(pauseHidesBoard(*read, true));
+
+    // A game that cannot count is not, ticked or not, its aids left as chosen.
+    KeptGame handicap          = k;
+    handicap.counted           = false;
+    handicap.settings          = PlaySettings{};
+    handicap.settings.handicap = Handicap::Pawn;
+    CHECK(countGame(handicap, true) == NotCounted::Handicap);
+    CHECK_FALSE(handicap.counted);
+    CHECK(handicap.settings.takebacks);
+    CHECK(aidLocked(handicap, PlayAid::Takeback).empty());
+}
+
+TEST_CASE("play rating: Glicko-2 against declared strengths, from 1500 or the Lichess rapid rating") {
+    // One game a rating period, the opponent at its declared strength with a deviation of 50. The figures were
+    // computed by hand from Glickman's formulas: a win against 1400 from 1500 ± 350 gives 1631.6 ± 253.0.
+    EngineRating none;
+    auto r = rateCountedGame(none, std::nullopt, 1400, 1, GameClock{900, 10});
+    CHECK(r.on);
+    CHECK(r.before == 1500);
+    CHECK(r.after == doctest::Approx(1631.63).epsilon(0.0001));
+    CHECK(r.deviation == doctest::Approx(253.04).epsilon(0.0001));
+    // From the Lichess rapid rating when an account is linked: 1620, a loss against 1500.
+    r = rateCountedGame(none, 1620, 1500, -1, GameClock{900, 10});
+    CHECK(r.before == 1620);
+    CHECK(r.after == doctest::Approx(1374.22).epsilon(0.0001));
+    CHECK(r.deviation == doctest::Approx(255.11).epsilon(0.0001));
+
+    // A sequence, as the puzzles' code rates it (study/glicko2.hpp).
+    const ScratchDir dir("fcg-play-rating-glicko");
+    playRated(dir, {{1400, 1}, {1600, 0}, {1550, -1}, {1500, 1}}, 1'750'000'000);
+    const auto rating = engineRating(readPlayedGames(dir));
+    REQUIRE(rating.games.size() == 4);
+    study::glicko2::Rating puzzles{1500, 350, 0.06};
+    const std::vector<std::pair<int, double>> played = {{1400, 1.0}, {1600, 0.5}, {1550, 0.0}, {1500, 1.0}};
+    for (std::size_t i = 0; i < played.size(); ++i) {
+        const study::glicko2::Game game{static_cast<double>(played[i].first), 50, played[i].second};
+        puzzles = study::glicko2::rate(puzzles, std::span(&game, 1));
+        CHECK(rating.games[i].after == doctest::Approx(puzzles.rating));
+        CHECK(rating.games[i].deviation == doctest::Approx(puzzles.deviation));
+    }
+    // And by hand: 1631.63, 1620.83, 1512.00, 1581.91 ± 159.57.
+    CHECK(rating.games[1].after == doctest::Approx(1620.83).epsilon(0.0001));
+    CHECK(rating.games[2].after == doctest::Approx(1512.00).epsilon(0.0001));
+    CHECK(rating.glicko.rating == doctest::Approx(1581.91).epsilon(0.0001));
+    CHECK(rating.glicko.deviation == doctest::Approx(159.57).epsilon(0.0001));
+    CHECK(rating.won == 2);
+    CHECK(rating.drawn == 1);
+    CHECK(rating.lost == 1);
+    CHECK(shownRating(rating.glicko.rating) == 1582);
+    CHECK(ratingDelta(14.4) == "+14");
+    CHECK(ratingDelta(-11.2) == "−11");
+    CHECK(ratingDelta(0.3) == "0");
+}
+
+TEST_CASE("play rating: what the lines give, recomputed; those written before unchanged and not counted") {
+    const ScratchDir dir("fcg-play-rating-lines");
+    // Lines as before #217: no rating, never counted, written as they were.
+    appendPlayedGame(dir, line("1-0", 1'750'000'000));
+    appendPlayedGame(dir, line("0-1", 1'750'003'600));
+    {
+        std::ifstream in(dir / "games.jsonl");
+        for (std::string l; std::getline(in, l);) CHECK(l.find("rated") == std::string::npos);
+    }
+    CHECK_FALSE(engineRating(readPlayedGames(dir)).rated());
+    // Counted games, from the Lichess rapid rating of the first's day.
+    playRated(dir, {{1500, 1}, {1550, 0}, {1600, -1}}, 1'750'010'000, 1640);
+    auto games = readPlayedGames(dir);
+    REQUIRE(games.size() == 5);
+    CHECK_FALSE(games[0].rated.on);
+    REQUIRE(games[2].rated.on);
+    CHECK(games[2].rated.opponent == 1500);
+    CHECK(games[2].rated.before == 1640);
+    CHECK(games[2].rated.clock == GameClock{900, 10});
+    const auto rating = engineRating(games);
+    REQUIRE(rating.games.size() == 3);
+    CHECK(rating.games[0].line == 2);
+    // What each line kept is what the recomputation gives (to the hundredth they are written to).
+    for (std::size_t i = 0; i < 3; ++i) {
+        CHECK(rating.games[i].after == doctest::Approx(games[2 + i].rated.after).epsilon(0.00001));
+        CHECK(rating.games[i].before == doctest::Approx(games[2 + i].rated.before).epsilon(0.00001));
+    }
+    // The figures a line keeps are not what counts: changed by hand, the rating stays what the games give.
+    {
+        std::ifstream in(dir / "games.jsonl");
+        std::vector<std::string> lines;
+        for (std::string l; std::getline(in, l);) lines.push_back(l);
+        in.close();
+        auto j              = nlohmann::json::parse(lines[3]);
+        j["rated"]["after"] = 2900;
+        lines[3]            = j.dump();
+        lines.insert(lines.begin() + 4, "{\"damaged");  // a line cut short: left out, said
+        std::ofstream out(dir / "games.jsonl", std::ios::trunc);
+        for (const auto& l : lines) out << l << "\n";
+    }
+    games = readPlayedGames(dir);
+    REQUIRE(games.size() == 5);
+    const auto again = engineRating(games);
+    CHECK(again.glicko.rating == doctest::Approx(rating.glicko.rating));
+    CHECK(again.glicko.deviation == doctest::Approx(rating.glicko.deviation));
+    // A counted line without a result does not count; nor does one without a declared strength.
+    auto stopped = line("*", 1'750'100'000, rateCountedGame(again, std::nullopt, 1500, 0, GameClock{900, 10}));
+    appendPlayedGame(dir, stopped);
+    std::ofstream(dir / "games.jsonl", std::ios::app)
+        << R"({"at":1750200000,"engine":"Gaia","strength":"full","white":true,"result":"1-0","rated":{"opponent":0}})"
+        << "\n";
+    games = readPlayedGames(dir);
+    CHECK_FALSE(games.back().rated.on);
+    CHECK(engineRating(games).games.size() == 3);
+}
+
+TEST_CASE("play rating: at your level, an engine's Elo clamped, Maia's nearest band; the band proposed follows") {
+    const EngineRating none;
+    // Without a rating: the Lichess rapid rating, else 1500, said so.
+    CHECK(levelRating(none, std::nullopt).rating == 1500);
+    CHECK(levelRating(none, std::nullopt).from == LevelRating::From::Default);
+    CHECK(levelRating(none, 1712).rating == 1712);
+    CHECK(levelRating(none, 1712).from == LevelRating::From::Lichess);
+    // With one: the rating, rounded.
+    const ScratchDir dir("fcg-play-rating-level");
+    playRated(dir, {{1300, -1}, {1300, -1}, {1250, -1}}, 1'750'000'000, 1712);
+    const auto rating = engineRating(readPlayedGames(dir));
+    const auto level  = levelRating(rating, 1712);
+    CHECK(level.from == LevelRating::From::Engines);
+    CHECK(level.rating == shownRating(rating.glicko.rating));
+    CHECK(level.rating < 1300);
+    // An engine's UCI_Elo: within its range, said when clamped.
+    CHECK(levelElo(1540, {580, 2640}).elo == 1540);
+    CHECK_FALSE(levelElo(1540, {580, 2640}).clamped);
+    CHECK(levelElo(1200, {1350, 2850}).elo == 1350);
+    CHECK(levelElo(1200, {1350, 2850}).clamped);
+    CHECK(levelElo(3000, {1350, 2850}).elo == 2850);
+    // Maia: the nearest band; the band proposed follows the rating, before the Lichess rapid rating.
+    CHECK(proposedBand(std::nullopt, 1712) == 1700);
+    CHECK(proposedBand(level.rating, 1712) == nearestBand(level.rating));
+    CHECK(playBand(0, level.rating, 1712) == nearestBand(level.rating));  // "At your level": band 0
+    CHECK(playBand(1600, level.rating, 1712) == 1600);                    // a band's chip leaves it
+}
+
+TEST_CASE("play rating: play.json keeps Count this game and At your level; a file written before reads the same") {
+    const ScratchDir dir("fcg-play-rating-settings");
+    // Before #217: neither, ticked by default, not at your level; the rest as written.
+    {
+        std::ofstream out(dir / "play.json");
+        out << R"({"engine":"Gaia","elo":1800,"takebacks":false,"way":"human","band":1400})";
+    }
+    auto s = readPlaySettings(dir);
+    CHECK(s.engine == "Gaia");
+    CHECK(s.elo == 1800);
+    CHECK_FALSE(s.takebacks);
+    CHECK(s.way == PlayWay::Human);
+    CHECK(s.band == 1400);
+    CHECK(s.count);
+    CHECK_FALSE(s.at_level);
+    s.count    = false;
+    s.at_level = true;
+    REQUIRE(writePlaySettings(dir, s));
+    const auto read = readPlaySettings(dir);
+    CHECK_FALSE(read.count);
+    CHECK(read.at_level);
+    CHECK(read.elo == 1800);
+}
+
+TEST_CASE("play rating: WhiteElo and BlackElo on a counted game, read back; a game written before unchanged") {
+    auto game         = playedGame({"e2e4", "e7e5", "g1f3"}, "1-0", "");
+    game.headers      = {{"Event", "RookStudio game against an engine"}, {"White", "You"}, {"Black", "Gaia"}};
+    const auto before = gamePgn(game, false);
+    std::string error;
+    auto read = readPgnGame(before, error);
+    REQUIRE(read);
+    CHECK(read->header("WhiteElo").empty());
+    CHECK(gamePgn(*read, false) == before);  // as written
+
+    setRatedTags(game, true, 1539.6, 1550);  // the user White, their rating then; the engine's declared strength
+    read = readPgnGame(gamePgn(game, false), error);
+    REQUIRE(read);
+    CHECK(read->header("WhiteElo") == "1540");
+    CHECK(read->header("BlackElo") == "1550");
+    setRatedTags(game, false, 1480.2, 1500);  // Black, once: replaced, not added
+    read = readPgnGame(gamePgn(game, false), error);
+    REQUIRE(read);
+    CHECK(read->header("WhiteElo") == "1500");
+    CHECK(read->header("BlackElo") == "1480");
+    CHECK(std::count_if(read->headers.begin(), read->headers.end(),
+                        [](const auto& h) { return h.first == "WhiteElo"; }) == 1);
+}
+
+TEST_CASE("play rating: Home's card from 5 counted games; the change over 30 days, the games shown") {
+    const ScratchDir dir("fcg-play-rating-home");
+    const int64_t day = 86400, start = 1'750'000'000;
+    playRated(dir, {{1500, 1}, {1500, 1}, {1500, 1}, {1500, 1}}, start);
+    auto rating = engineRating(readPlayedGames(dir));
+    CHECK_FALSE(homeShowsRating(rating));
+    playRated(dir, {{1500, -1}}, start + 40 * day);
+    rating = engineRating(readPlayedGames(dir));
+    CHECK(homeShowsRating(rating));
+    // 30 days after the fifth: its change only; a long time after, none.
+    const int64_t now = start + 45 * day;
+    CHECK(firstShown(rating, now, RATING_DAYS) == 4);
+    CHECK(firstShown(rating, now, 0) == 0);
+    REQUIRE(ratingChange(rating, now));
+    CHECK(*ratingChange(rating, now) == doctest::Approx(rating.games[4].after - rating.games[4].before));
+    CHECK(*ratingChange(rating, now) < 0);
+    CHECK_FALSE(ratingChange(rating, start + 200 * day));
+    CHECK(firstShown(rating, start + 200 * day, RATING_DAYS) == rating.games.size());
+}
+
+TEST_CASE("play rating: a counted game against the mock engine played to its end and counted; one stopped, not") {
+    i18n::setLanguage(i18n::Language::English);
+    const ScratchDir dir("fcg-play-rating-loop");
+    // The game the Play page would start: Gaia set to 1500, 3 + 2 for both, from the start, counted.
+    PlaySettings s;
+    s.clock = {180, 2};
+    KeptGame k;
+    k.settings  = s;
+    k.engine    = "Bravo";
+    k.strength  = {1500, 0};
+    k.white     = true;
+    k.start_fen = START;
+    k.clocks    = playClocks(s, true);
+    REQUIRE(countGame(k, true) == NotCounted::None);
+
+    BoardMatchSetup setup;
+    setup.first        = "You";
+    setup.second       = "Bravo";
+    setup.first_clock  = k.clocks[0];
+    setup.second_clock = k.clocks[1];
+    setup.fen          = k.start_fen;
+    setup.human        = 0;
+    EngineEntry you;
+    you.name = "You";
+    EngineEntry bravo;
+    bravo.name     = "Bravo";
+    bravo.cmd      = fcg::test::randomMover();
+    bravo.protocol = "uci";
+    applyStrength(bravo, k.strength);
+
+    const auto play = [&](bool resign) {
+        BoardMatch match;
+        std::string error;
+        REQUIRE(match.start(you, bravo, setup, {}, error));
+        BoardMatch::State state;
+        uint64_t version = 0;
+        const auto turn  = [&](std::size_t plies) {
+            return fcg::test::waitUntil(
+                [&] {
+                    match.state(state, version);
+                    return state.thinking == chess::Color::WHITE && state.current.moves.size() == plies;
+                },
+                30s);
+        };
+        REQUIRE(turn(0));
+        match.play("e2e4");
+        REQUIRE(turn(2));
+        if (resign)
+            match.resign();
+        else
+            match.stop();
+        REQUIRE(fcg::test::waitUntil(
+            [&] {
+                match.state(state, version);
+                return !state.running;
+            },
+            30s));
+        match.reap();
+        REQUIRE(state.finished.size() == 1);
+        return state.finished.back();
+    };
+
+    // Resigned: a result the rule counts, rated against its declared strength.
+    const auto resigned = play(true);
+    CHECK(resigned.result == "0-1");
+    REQUIRE(countedEnd(resigned, false, "You", "Bravo"));
+    PlayedGame r;
+    r.engine   = k.engine;
+    r.strength = strengthTag(k.strength);
+    r.white    = true;
+    r.result   = resigned.result;
+    r.at       = 1'750'000'000;
+    r.rated    = rateCountedGame(engineRating(readPlayedGames(dir)), std::nullopt, k.strength.elo,
+                                 userScore(r).value_or(0), k.clocks[0]);
+    appendPlayedGame(dir, r);
+    auto rating = engineRating(readPlayedGames(dir));
+    REQUIRE(rating.games.size() == 1);
+    CHECK(rating.glicko.rating < 1500);  // a loss against 1500 from 1500
+    CHECK(rating.games[0].opponent == 1500);
+
+    // Stopped: no result, not counted.
+    const auto stopped = play(false);
+    CHECK(stopped.result == "*");
+    CHECK_FALSE(countedEnd(stopped, false, "You", "Bravo"));
+}

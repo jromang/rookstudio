@@ -385,6 +385,7 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         return false;
     }
     auto& s = playSettings();
+    syncPlayLevel(s);  // "At your level" (#217): the Elo of the rating as it stands now
     // The human-like opponent (#129): the network of the band, its name the game's.
     const bool human         = s.way == PlayWay::Human;
     const int band           = human ? humanBand() : 0;
@@ -458,6 +459,9 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     // White's and Black's time controls (#218): at a fixed time a move, the user's as the Play page says.
     kept.clocks = playClocks(s, white);
     play_other_ = -1;
+    // Counted for the user's rating (#217, point 15) when "Count this game" is ticked and the rule allows it: its aids
+    // locked for the game, its board hidden during a pause.
+    (void)countGame(kept, s.count);
     applyStrength(engine, kept.strength);
     const auto names = userNames();
     const auto me    = names.empty() ? humanName() : names.front();
@@ -746,6 +750,15 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     r.handicap      = game.header("Handicap");
     r.key           = reviewKey(game);
     r.final_fen     = boardAt(game, g.kept.chess960, plies).getFen();
+    // Counted for the user's rating (#217, point 16): rated when it ended as the rule says (a result by the rules, a
+    // resignation, a draw agreed, the clock); its WhiteElo and BlackElo, the user's rating then and the opponent's
+    // declared strength.
+    if (g.kept.counted && moved && countedEnd(game, g.kept.chess960, g.me, g.kept.engine)) {
+        const int opponent = g.kept.strength.maia > 0 ? g.kept.strength.maia : g.kept.strength.elo;
+        r.rated = rateCountedGame(engineRatingNow(), lichessRapidRating(), opponent, userScore(r).value_or(0),
+                                  g.kept.clocks[g.kept.white ? 0 : 1]);
+        setRatedTags(game, g.kept.white, r.rated.before, opponent);
+    }
     if (goal.on()) {
         // Its accuracy, counts and summary; its mistakes made cards of the day's review, the card it played again
         // graded.
@@ -811,8 +824,10 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
         if (g.origin) b.changes.saved(trf("“{}”", g.origin->name));
     }
     if (moved) {
+        if (r.rated.on && g.origin) r.rated.game = static_cast<int64_t>(g.origin->id);  // its row opens it (#217)
         appendPlayedGame(playFolder(), r);
         if (played_games_) played_games_->push_back(r);
+        if (r.rated.on) syncPlayLevel(playSettings());  // "At your level" follows the rating (#217)
     }
 }
 
@@ -974,6 +989,10 @@ void App::backToEngineGame() {
 
 void App::showEngineGameAids() {
     if (!engineGameRunning()) return;
+    if (const auto locked = aidLocked(engine_game_->kept, PlayAid::ShowAids); !locked.empty()) {
+        boardToast(locked);  // a counted game (#217)
+        return;
+    }
     engine_game_->aids = true;
     boardToast(TR("The aids are back: the game is marked “with aids”"));
 }
@@ -981,6 +1000,10 @@ void App::showEngineGameAids() {
 void App::engineGameTakeBack() {
     if (!engineGameRunning() || engine_game_->waiting || !board_.match) return;
     auto& g = *engine_game_;
+    if (const auto locked = aidLocked(g.kept, PlayAid::Takeback); !locked.empty()) {
+        boardToast(locked);  // a counted game (#217)
+        return;
+    }
     if (board_.match_state.paused) {
         boardToast(TR("The game is paused: P resumes it"));
         return;
@@ -1012,6 +1035,10 @@ void App::engineGameHint() {
     if (!engineGameRunning() || engine_game_->waiting) return;
     auto& g = *engine_game_;
     auto& b = board_;
+    if (const auto locked = aidLocked(g.kept, PlayAid::Hint); !locked.empty()) {
+        boardToast(locked);  // a counted game (#217)
+        return;
+    }
     if (!g.kept.settings.hints) {
         boardToast(TR("No hints in this game: the Play page allows them for the next one"));
         return;
@@ -1066,7 +1093,9 @@ void App::engineGameSearch() {
     const int ply   = static_cast<int>(st.current.moves.size());
     // Every move weighed: for the warning (#209), and for the grades of a position played with a goal (#208).
     const bool graded = g.kept.goal.on() && !g.kept.goal.decided();
-    const bool all    = (g.kept.settings.warn || graded) && !liveGameOn();
+    // Never in a counted game (#217): its settings say so already.
+    const bool warn   = g.kept.settings.warn && aidLocked(g.kept, PlayAid::Warning).empty();
+    const bool all    = (warn || graded) && !liveGameOn();
     const bool mine   = st.running && b.humanTurn();
     if (!mine || (!all && !g.ladder_wanted)) {
         // The engine's turn: the search stops, not to compete with it.
@@ -1099,7 +1128,8 @@ bool App::engineGameWeighs(chess::Move move) {
     if (!engine_game_ || engine_game_->over || engine_game_->waiting || !board_.match) return false;
     auto& g           = *engine_game_;
     const bool graded = g.kept.goal.on() && !g.kept.goal.decided();  // a position played with a goal (#208)
-    if ((!g.kept.settings.warn && !graded) || liveGameOn()) return false;
+    const bool warn   = g.kept.settings.warn && aidLocked(g.kept, PlayAid::Warning).empty();  // (#217)
+    if ((!warn && !graded) || liveGameOn()) return false;
     if (g.held || g.pending) return true;  // the band answers first; one move weighed at a time
     const int ply = static_cast<int>(board_.match_state.current.moves.size());
     if (!g.hint || g.search_ply != ply || !g.search_all) return false;  // nothing weighs it: it goes to the game
@@ -1488,6 +1518,15 @@ void App::drawEngineGameCard() {
             ImGui::PopStyleColor();
         }
     }
+    // Counted for the user's rating (#217): its aids locked, said once here.
+    if (g.kept.counted) {
+        const ui::TopicRegion rating(guide::topics::RatingAgainstEngines);
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+        wrapped(
+            TR("Counted for your rating against engines: no takeback, no hint, no warning; the aids come back "
+               "with the result."));
+        ImGui::PopStyleColor();
+    }
     {
         const auto& c   = g.kept.clocks;
         const auto mine = c[g.kept.white ? 0 : 1], theirs = c[g.kept.white ? 1 : 0];
@@ -1508,7 +1547,8 @@ void App::drawEngineGameCard() {
         if (primaryButton((std::string(TR("Resume")) + " · " + TR("Enter")).c_str())) resumeEngineGame();
         ImGui::SameLine();
         if (ImGui::Button(TR("Stop it##kept_game"))) stopKeptEngineGame();
-        tip(TR("The game ends without a result, saved as it is."));
+        tip(g.kept.counted ? TR("The game ends without a result, saved as it is, not counted for your rating.")
+                           : TR("The game ends without a result, saved as it is."));
         if (!play_error_.empty()) {
             ImGui::PushStyleColor(ImGuiCol_Text, ui::BAD);
             wrapped(play_error_);
@@ -1628,9 +1668,11 @@ void App::drawEngineGameCard() {
     } else {
         ui::sameLineOrWrap(TR("Stop##engine_game"));
         if (ImGui::Button(TR("Stop##engine_game"))) b.match->stop();
-        tip(
-            TR("The game ends without a result, saved as it is. Closing RookStudio instead keeps it for the next "
-               "launch."));
+        tip(g.kept.counted  // (#217)
+                ? TR("The game ends without a result, saved as it is, not counted for your rating. Closing RookStudio "
+                     "instead keeps it for the next launch, still counted.")
+                : TR("The game ends without a result, saved as it is. Closing RookStudio instead keeps it for the next "
+                     "launch."));
     }
     if (open && g.ladder_wanted) {
         ImGui::TextDisabled("%s", TR("A hint: the analysis engine looks…"));
@@ -1653,7 +1695,12 @@ void App::drawEngineGameCard() {
     wrapped(TR("Type your move (Nf3, Enter) or play it on the board. The engine shows nothing of its search during the "
                "game; “Resign…” asks for Enter a second time."),
             true);
-    if (!g.aids) {
+    if (!g.aids && g.kept.counted) {
+        // A counted game (#217): no "Show them".
+        wrapped(TR("The analysis, the tree, the tables and the assistant are hidden until the end: a counted game "
+                   "does not show them before."),
+                true);
+    } else if (!g.aids) {
         wrapped(TR("The analysis, the tree, the tables and the assistant are hidden until the end, as you chose."),
                 true);
         if (ImGui::SmallButton(TR("Show them##engine_aids"))) showEngineGameAids();
@@ -1697,6 +1744,7 @@ void App::drawEngineGameEnd() {
         ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.25f);
         wrapped(engineGameTitle());
         ImGui::PopFont();
+        drawRatedEnd();  // a counted game (#217): "1540 (+14)" under the result
         {
             std::string extras;
             const auto add = [&](const std::string& part) { extras += (extras.empty() ? "" : ", ") + part; };
@@ -1806,11 +1854,55 @@ void App::drawEngineGameEnd() {
                     "{} games leaving you tactics, counted apart: {} found of {}.", tally.with_tactics,
                     tally.with_tactics, tally.tactics_found, tally.tactics_left),
                 true);
-    wrapped(g.kept.strength.practical
-                ? TR("It plays at full strength: no level to choose. The Play page changes its way of playing.")
-                : TR("The next level is chosen here; nothing goes up by itself."),
+    if (g.record.rated.on) {
+        // A counted game (#217): the rating moved; "At your level" makes the next one follow it.
+        const ui::TopicRegion rating(guide::topics::RatingAgainstEngines);
+        const auto& now = engineRatingNow();
+        wrapped(
+            trn("Your rating against engines: {} ± {} after {} counted game.",
+                "Your rating against engines: {} ± {} after {} counted games.", static_cast<uint64_t>(now.games.size()),
+                shownRating(now.glicko.rating), shownRating(now.glicko.deviation), now.games.size()),
             true);
-    if (g.kept.strength.practical) {
+        if (ImGui::TextLink(TR("The history ›##end_history"))) {
+            page_             = Page::Play;
+            play_part_        = 0;
+            play_history_     = true;
+            play_history_row_ = -1;
+        }
+        const bool human = g.kept.strength.maia > 0;
+        const bool on    = human ? s.way == PlayWay::Human && s.band == 0
+                                 : s.way == PlayWay::Engine && s.at_level && !s.full && s.engine == g.kept.engine;
+        const auto level = playLevel().rating;
+        if (on) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+            wrapped(human ? trf("The next game at your level: Maia {}.", humanBand())
+                          : trf("The next game at your level: {} at {}.", g.kept.engine, level));
+            ImGui::PopStyleColor();
+        } else if (human || engineNamed(g.kept.engine)) {
+            if (chip(trf("At your level · {}", level).c_str(), false, "end_at_level")) {
+                if (human) {
+                    s.way  = PlayWay::Human;
+                    s.band = 0;
+                } else {
+                    s.way      = PlayWay::Engine;
+                    s.engine   = g.kept.engine;
+                    s.full     = false;
+                    s.at_level = true;
+                    s.elo      = level;
+                }
+                savePlaySettings();
+            }
+            tip(TR("Sets the next game's opponent to your rating, which it then follows after each counted game."));
+        }
+    } else {
+        wrapped(g.kept.strength.practical
+                    ? TR("It plays at full strength: no level to choose. The Play page changes its way of playing.")
+                    : TR("The next level is chosen here; nothing goes up by itself."),
+                true);
+    }
+    if (g.record.rated.on) {
+        // Counted (#217): the levels around this one's give way to the rating.
+    } else if (g.kept.strength.practical) {
         // At full strength (#129): nothing to choose.
     } else if (const int at = g.kept.strength.maia; at > 0) {
         // The human-like opponent (#129): the bands around this one's.
@@ -1853,9 +1945,10 @@ void App::drawEngineGameEnd() {
             first = false;
             if (chip(label.c_str(), s.way == way && s.engine == engine->name && next == level,
                      strengthTag(level).c_str())) {
-                s.way    = way;
-                s.engine = engine->name;
-                s.full   = false;
+                s.way      = way;
+                s.engine   = engine->name;
+                s.full     = false;
+                s.at_level = false;  // a level chosen by hand (#217)
                 if (level.elo > 0) s.elo = level.elo;
                 if (level.nodes > 0) s.nodes = static_cast<int>(level.nodes);
                 savePlaySettings();
@@ -1889,12 +1982,24 @@ void App::drawEngineGameBanner() {
                                   "assistant come back with the result.",
                                   engine_game_->kept.engine)
                                   .c_str());
-    if (ImGui::SmallButton(TR("Show them##engine_banner"))) showEngineGameAids();
-    ImGui::SameLine();
-    ImGui::TextDisabled("%s", TR("the game will be marked “with aids”"));
+    if (engine_game_->kept.counted) {
+        // A counted game (#217): no "Show them".
+        ImGui::TextDisabled("%s", TR("A counted game: nothing shows them before its end."));
+    } else {
+        if (ImGui::SmallButton(TR("Show them##engine_banner"))) showEngineGameAids();
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("the game will be marked “with aids”"));
+    }
     ImGui::PopTextWrapPos();
     ImGui::EndGroup();
     endTinted();
+}
+
+std::string App::engineGameHiddenText() const {
+    if (engine_game_) {
+        if (const auto locked = aidLocked(engine_game_->kept, PlayAid::ShowAids); !locked.empty()) return locked;
+    }
+    return TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”");
 }
 
 // ---------------------------------------------------------------------------
@@ -1947,6 +2052,11 @@ void App::drawPlayEngine() {
         endTinted();
         ImGui::Dummy(ImVec2(0, px(6)));
     }
+    // The history of the user's rating against engines (#217), opened in place of the columns.
+    if (play_history_) {
+        drawPlayHistory();
+        return;
+    }
     // The engine chosen, else the analysis's, else the first one.
     const EngineEntry* engine = engineNamed(s.engine);
     if (!engine || engine->inactive) {
@@ -1997,16 +2107,23 @@ void App::drawPlayEngine() {
         ImGui::Dummy(ImVec2(0, px(4)));
         drawPlayGoal(s, changed);  // a position played with a goal (#208)
         ImGui::Dummy(ImVec2(0, px(4)));
-        drawPlayHandicap(s, changed);
+        // A game that counts for the user's rating (#217): its aids locked, greyed here.
+        const bool counting = s.count && playCountWhy(s, engine) == NotCounted::None;
+        drawPlayHandicap(s, changed, counting);
         ImGui::Dummy(ImVec2(0, px(4)));
         beginTinted("##play_aids", ui::ACCENT);
         ImGui::PushTextWrapPos();
         ImGui::TextUnformatted(TR("The aids during the game: hidden until the end"));
-        wrapped(TR("The analysis, the tree, the tables and the assistant come back with the result. “Show them” gives "
-                   "them back during the game; the game is then marked “with aids”."),
+        wrapped(counting ? TR("The analysis, the tree, the tables and the assistant come back with the result. A "
+                              "counted game does not give them back before: “Show them” is locked.")
+                         : TR("The analysis, the tree, the tables and the assistant come back with the result. “Show "
+                              "them” gives them back during the game; the game is then marked “with aids”."),
                 true);
         ImGui::PopTextWrapPos();
         endTinted();
+        ImGui::Dummy(ImVec2(0, px(4)));
+        // The user's rating against engines and "Count this game" (#217), above Play.
+        drawPlayRatingCard(s, engine, changed);
         ImGui::Dummy(ImVec2(0, px(4)));
         // Play: the start the choice makes, the engine's threads in the core budget.
         ImGui::PushTextWrapPos();
@@ -2141,13 +2258,15 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
     ui::beginCard("##play_strength");
     heading(TR("Its strength"));
     const auto range = eloRange(engine);
+    syncPlayLevel(s);  // "At your level" (#217): the Elo the rating gives
     ImGui::BeginDisabled(s.full);
     if (range) {
         int elo = std::clamp(s.elo, range->min, range->max);
         ImGui::SetNextItemWidth(std::max(px(120), ImGui::GetContentRegionAvail().x - px(70)));
         if (ImGui::SliderInt("##play_elo", &elo, range->min, range->max, "")) {
-            s.elo   = std::clamp((elo + 5) / 10 * 10, range->min, range->max);
-            changed = true;
+            s.elo      = std::clamp((elo + 5) / 10 * 10, range->min, range->max);
+            s.at_level = false;  // the slider leaves "At your level" (#217)
+            changed    = true;
         }
         ImGui::SameLine();
         ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.05f);
@@ -2168,6 +2287,8 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
         ImGui::TextUnformatted(trn("{} node a move", "{} nodes a move", n, ui::exactCount(n)).c_str());
     }
     ImGui::EndDisabled();
+    // At your level (#217, point 17): the chip under the slider, which the Elo then follows.
+    drawPlayLevelChip(s, engine, changed);
     ImGui::PushTextWrapPos();
     if (range)
         wrapped(trf("The Elo {} aims at (UCI_Elo), on its own scale: an indication, not a FIDE rating. An engine "
@@ -2179,7 +2300,10 @@ void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& cha
                     engine.name),
                 true);
     ImGui::PopTextWrapPos();
-    if (ImGui::Checkbox(TR("Full strength"), &s.full)) changed = true;
+    if (ImGui::Checkbox(TR("Full strength"), &s.full)) {
+        if (s.full) s.at_level = false;  // (#217)
+        changed = true;
+    }
     ui::endCard();
 }
 
@@ -2574,7 +2698,7 @@ void App::drawPlayClockOther(PlaySettings& s, GameClock& clock, bool& changed) {
     endTinted();
 }
 
-void App::drawPlayHandicap(PlaySettings& s, bool& changed) {
+void App::drawPlayHandicap(PlaySettings& s, bool& changed, bool counting) {
     ui::beginCard("##play_handicap");
     heading(TR("The handicap"));
     ImGui::TextDisabled("%s", TR("What the engine gives at the start:"));
@@ -2598,22 +2722,49 @@ void App::drawPlayHandicap(PlaySettings& s, bool& changed) {
         ImGui::EndDisabled();
         if (!can) tip(TR("Not from this position: the engine has no such man where it starts, or it is Chess960."));
     }
-    if (ImGui::Checkbox(TR("Taking a move back: allowed, counted (Ctrl+Z)"), &s.takebacks)) changed = true;
-    if (ImGui::Checkbox(trf("Hints: {} a game (Alt+H)", HINTS).c_str(), &s.hints)) changed = true;
-    tip(
-        TR("The ladder of hints, from the analysis engine's search: the moment, the idea, the piece, then the move as "
-           "an arrow, Alt+H again for each. A position where it opens counts as one hint, written in the game."));
+    // A counted game (#217): none of these, greyed and unticked while "Count this game" is; theirs come back after.
+    bool takebacks = s.takebacks && !counting, hints = s.hints && !counting, warn = s.warn && !counting;
+    const char* locked =
+        TR("Locked while “Count this game” is ticked: a counted game has no takeback, no hint and no "
+           "warning.");
+    ImGui::BeginDisabled(counting);
+    if (ImGui::Checkbox(TR("Taking a move back: allowed, counted (Ctrl+Z)"), &takebacks) && !counting) {
+        s.takebacks = takebacks;
+        changed     = true;
+    }
+    if (counting) tip(locked);
+    if (ImGui::Checkbox(trf("Hints: {} a game (Alt+H)", HINTS).c_str(), &hints) && !counting) {
+        s.hints = hints;
+        changed = true;
+    }
+    tip(counting ? locked
+                 : TR("The ladder of hints, from the analysis engine's search: the moment, the idea, the piece, then "
+                      "the move as an arrow, Alt+H again for each. A position where it opens counts as one hint, "
+                      "written in the game."));
+    ImGui::EndDisabled();
     {
         // The warning before a losing move (#209): never while a game of the user's is played on Lichess (fair play).
         const bool fair = liveGameOn() != nullptr;
-        ImGui::BeginDisabled(fair);
-        if (ImGui::Checkbox(TR("Warn me before a losing move"), &s.warn)) changed = true;
+        ImGui::BeginDisabled(fair || counting);
+        if (ImGui::Checkbox(TR("Warn me before a losing move"), &warn) && !counting) {
+            s.warn  = warn;
+            changed = true;
+        }
         ImGui::EndDisabled();
-        tip(fair ? TR("Not while one of your games is played on Lichess: fair play.")
-                 : TR("While you think, the analysis engine weighs your moves. A move that loses 2 pawns or more "
-                      "against the best, or turns a win into a draw or a draw into a loss, is held before the engine "
-                      "sees it: think again (Esc) or play it anyway (Enter). Counted in the game's tags, such games "
-                      "are counted apart. Never on Lichess."));
+        tip(fair       ? TR("Not while one of your games is played on Lichess: fair play.")
+            : counting ? locked
+                       : TR("While you think, the analysis engine weighs your moves. A move that loses 2 pawns or "
+                            "more against the best, or turns a win into a draw or a draw into a loss, is held before "
+                            "the engine sees it: think again (Esc) or play it anyway (Enter). Counted in the game's "
+                            "tags, such games are counted apart. Never on Lichess."));
+    }
+    if (counting) {
+        const ui::TopicRegion rating(guide::topics::RatingAgainstEngines);
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+        ImGui::PushTextWrapPos();
+        wrapped(locked);
+        ImGui::PopTextWrapPos();
+        ImGui::PopStyleColor();
     }
     ImGui::PushTextWrapPos();
     wrapped(TR("Unequal time is a handicap too. Everything is written in the game: its start, the takebacks, the "

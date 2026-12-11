@@ -49,7 +49,7 @@ void App::explainEveryMove() {
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
-        boardToast(TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”"));
+        boardToast(engineGameHiddenText());
         return;
     }
     auto& b    = board_;

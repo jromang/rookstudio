@@ -63,7 +63,6 @@ TEST_CASE("maia play: the band proposed, from the rating against engines, else L
     CHECK(nearestBand(1551) == 1600);
     CHECK(nearestBand(800) == 1100);
     CHECK(nearestBand(2450) == 1900);
-    CHECK_FALSE(ratingAgainstEngines());  // #217 gives it
     CHECK(proposedBand(std::nullopt, std::nullopt) == 1500);
     CHECK(proposedBand(std::nullopt, 1712) == 1700);
     CHECK(proposedBand(1180, 1712) == 1200);

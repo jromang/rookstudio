@@ -474,6 +474,16 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         savePlaySettings();
         page_ = Page::Play;
     });
+    // The user's rating against engines (#217): its history, on the Play page; a counted game at their level, started
+    // at once when the choice can count (an engine set by its Elo, or Maia), else the Play page saying why.
+    add(TR("Your rating against engines"), where(Page::Play), [this] {
+        page_             = Page::Play;
+        play_part_        = 0;
+        play_history_     = true;
+        play_history_row_ = -1;
+    });
+    if (playLock().empty() && !engineGameRunning())
+        add(TR("Play a counted game at your level"), TR("Play"), [this] { playCountedAtLevel(); });
     // A position played out with a goal (#208): the Board's position on the Play page's sheet, the goal proposed.
     if (playLock().empty() && !engineGameRunning())
         add(TR("Play this position against the engine"), TR("Board"), [this] { playBoardPosition(); });
@@ -500,6 +510,13 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             toStudyBoard();
             engineGameResign();  // armed: Enter, or a second click, resigns
         });
+        if (engine_game_->kept.counted) {
+            // A counted game (#217): its aids said locked where they are looked for; chosen, they say why.
+            const auto locked = std::string(TR("locked: a counted game"));
+            add(TR("Take a move back"), locked, [this] { engineGameTakeBack(); });
+            add(TR("A hint"), locked, [this] { engineGameHint(); });
+            add(TR("Show the aids, the game marked “with aids”"), locked, [this] { showEngineGameAids(); });
+        }
         if (engine_game_->kept.settings.takebacks)
             add(TR("Take a move back"), "Ctrl+Z", [this] { engineGameTakeBack(); });
         if (engine_game_->kept.settings.hints) add(TR("A hint"), "Alt+H", [this] { engineGameHint(); });
@@ -508,7 +525,7 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             add(TR("Think again: the move held taken back"), TR("Esc"), [this] { engineGameThinkAgain(); });
             add(TR("Play the move held anyway"), TR("Enter"), [this] { engineGamePlayAnyway(); });
         }
-        if (!engine_game_->aids)
+        if (!engine_game_->aids && !engine_game_->kept.counted)
             add(TR("Show the aids, the game marked “with aids”"), TR("Play"), [this] { showEngineGameAids(); });
         if (engine_game_->kept.goal.on() && !engine_game_->kept.goal.decided())
             add(TR("Give up the goal"), TR("Esc"), [this] { giveUpGoal(); });

@@ -120,6 +120,7 @@
 #include "opening_report.hpp"
 #include "opening_suite.hpp"
 #include "pgn_store.hpp"
+#include "play_rating.hpp"
 #include "portable.hpp"
 #include "practical.hpp"
 #include "profiles.hpp"
@@ -1911,7 +1912,7 @@ class App {
     void drawPlayClock(PlaySettings& s, GameClock& clock, int which, bool& changed);
     void drawPlayClockOther(PlaySettings& s, GameClock& clock, bool& changed);
     int play_other_ = -1;  // the row whose "Other…" is open, -1 none
-    void drawPlayHandicap(PlaySettings& s, bool& changed);
+    void drawPlayHandicap(PlaySettings& s, bool& changed, bool counting = false);  // `counting`: its aids greyed (#217)
     [[nodiscard]] std::string playLock() const;  // why a game cannot start now, empty when it can
     [[nodiscard]] std::string playStartFen(const PlaySettings& s, chess::Color engine_side, std::string* why);
     // The engine's openings as the choice says: their source, what the game says of them, their tag; none for the
@@ -2005,7 +2006,37 @@ class App {
     void drawEngineGameCard();
     void drawEngineGameEnd();
     void drawEngineGameBanner();  // in place of a tab hidden during the game
+    // What a tab hidden during the game says when asked (a counted game's aids come back with the result only).
+    [[nodiscard]] std::string engineGameHiddenText() const;
     [[nodiscard]] std::string engineGameTitle() const;
+    // The user's rating against engines (#217, mockup M28, Rating and Main; play_rating.hpp, view_play_rating.cpp):
+    // what play/games.jsonl's counted lines give, computed again when they change; none before a counted game. The
+    // Play page's card above Play (the rating, "The history ›", "Count this game" with why a game would not count, the
+    // aids it locks greyed); the history opened in place of the page's columns (Esc closes it): the chart over 30 days
+    // or all, a mark or a row opening its game on the Board (a click, or the arrows then Enter), the last counted
+    // games, what counts and the scale; "At your level" on the strength card, which the engine's Elo then follows; the
+    // end of a counted game; Home's card; Ctrl+K "Play a counted game at your level".
+    const EngineRating& engineRatingNow();
+    std::optional<EngineRating> engine_rating_;
+    std::size_t engine_rating_lines_ = 0;  // the lines it was computed from
+    [[nodiscard]] std::optional<int> ratingAgainstEngines();
+    [[nodiscard]] LevelRating playLevel();
+    void syncPlayLevel(PlaySettings& s);  // "At your level" chosen: the Elo set to it
+    [[nodiscard]] NotCounted playCountWhy(const PlaySettings& s, const EngineEntry* engine);
+    [[nodiscard]] Strength playStrength(const PlaySettings& s, const EngineEntry* engine);
+    void drawPlayRatingCard(PlaySettings& s, const EngineEntry* engine, bool& changed);
+    void drawPlayLevelChip(PlaySettings& s, const EngineEntry& engine, bool& changed);
+    void drawPlayBandLevelChip(PlaySettings& s, bool& changed);
+    void drawPlayHistory();
+    void drawRatedEnd();  // the end of a game that counted, or was to count
+    void openRatedGame(std::size_t index);
+    void playCountedAtLevel();
+    void drawEngineRatingTile(float width, float height);  // Home's card, among the Lichess ratings or alone
+    void drawEngineRatingHome();
+    bool play_history_     = false;
+    int play_history_days_ = 0;      // the chart's and the list's span: RATING_DAYS, or 0 for all
+    int play_history_row_  = -1;     // the counted game chosen (by its index), -1 none
+    std::string play_history_said_;  // why the game chosen could not be opened
     [[nodiscard]] bool playOffered() const;
     void answerPlayOffer(bool add);
     void drawPlayOffer();

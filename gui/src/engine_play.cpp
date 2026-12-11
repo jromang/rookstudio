@@ -322,6 +322,16 @@ void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
                            {"often", game.tactics.often},
                            {"left", game.tactics.left},
                            {"found", game.tactics.found}};
+    if (game.rated.on) {  // counted for the rating against engines only (#217)
+        const auto hundredths = [](double v) { return std::round(v * 100.0) / 100.0; };
+        nlohmann::json rated  = {{"opponent", game.rated.opponent},
+                                 {"before", hundredths(game.rated.before)},
+                                 {"after", hundredths(game.rated.after)},
+                                 {"rd", hundredths(game.rated.deviation)},
+                                 {"clock", game.rated.clock}};
+        if (game.rated.game >= 0) rated["game"] = game.rated.game;
+        line["rated"] = std::move(rated);
+    }
     (void)appendJsonLine(folder / "games.jsonl", line);
 }
 
@@ -341,6 +351,16 @@ std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
                 g.tactics.often = it->value("often", false);
                 g.tactics.left  = it->value("left", 0);
                 g.tactics.found = it->value("found", 0);
+            }
+            // Counted for the rating against engines (#217): a declared strength, else not counted.
+            if (const auto it = j.find("rated"); it != j.end() && it->is_object() && it->value("opponent", 0) > 0) {
+                g.rated.on        = true;
+                g.rated.opponent  = it->value("opponent", 0);
+                g.rated.before    = it->value("before", 0.0);
+                g.rated.after     = it->value("after", 0.0);
+                g.rated.deviation = it->value("rd", 0.0);
+                g.rated.clock     = it->value("clock", GameClock{});
+                g.rated.game      = it->value("game", int64_t{-1});
             }
             out.push_back(std::move(g));
         } catch (const std::exception&) {

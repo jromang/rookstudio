@@ -112,11 +112,17 @@ struct PlaySettings {
     // game, or whenever it can (one every TACTICS_GAP moves at most).
     TacticKind tactics_kind = TacticKind::Medium;
     bool tactics_often      = false;
+    // The user's rating against engines (#217, points 15 and 17): "Count this game", ticked by default (it applies when
+    // the game can count, play_rating.hpp); "At your level", the engine's Elo following that rating (`elo` kept in
+    // step with it; a Maia band follows it as `band` 0 does).
+    bool count    = true;
+    bool at_level = false;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
                                                 handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
-                                                fixed_too, other, ponder, way, band, tactics_kind, tactics_often)
+                                                fixed_too, other, ponder, way, band, tactics_kind, tactics_often, count,
+                                                at_level)
 
 // The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
 // 30 min + 30 s, 10 s a move.
@@ -226,6 +232,20 @@ struct TacticsRecord {
     bool operator==(const TacticsRecord&) const = default;
 };
 
+// A game counted for the user's rating against engines (#217, point 16), as its line of play/games.jsonl says it: the
+// opponent's declared strength (the UCI_Elo set, or the Maia band), the user's rating before and after it and its
+// deviation after, the time control (both sides had it), and the game's number in the database it went into (-1 when
+// none). The rating is what these lines give: recomputed from the first one's start, the opponents and the results
+// (play_rating.hpp), the figures kept beside them for the history.
+struct RatedRecord {
+    bool on       = false;
+    int opponent  = 0;
+    double before = 0, after = 0, deviation = 0;
+    GameClock clock;
+    int64_t game                              = -1;
+    bool operator==(const RatedRecord&) const = default;
+};
+
 // A game played against an engine, as play/games.jsonl keeps it: a line a game.
 struct PlayedGame {
     int64_t at = 0;  // when it ended, seconds since the epoch
@@ -246,9 +266,11 @@ struct PlayedGame {
     std::string database;   // where it was saved; empty when it was not
     GoalRecord goal;        // a position played with a goal (#208): its goal, result, accuracy and grades
     TacticsRecord tactics;  // against an engine leaving tactics (#216)
+    RatedRecord rated;      // counted for the user's rating against engines (#217)
 };
 // Its line as before #209, `warnings` added only when there were some, the goal's fields only for a game with a goal
-// (#208), the tactics' only for a game against an engine leaving them (#216) (appendPlayedGame()).
+// (#208), the tactics' only for a game against an engine leaving them (#216), the rating's only for a game counted
+// (#217) (appendPlayedGame()); a line written before them reads as it did, never counted.
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlayedGame, at, engine, strength, openings, white, result, termination,
                                                 plies, takebacks, hints, aids, handicap, key, final_fen, database)
 
@@ -309,7 +331,8 @@ struct KeptGame {
     // The pause (#218): the game closed during one comes back paused; the pauses so far (its Pauses tag).
     bool paused = false;
     int pauses  = 0;
-    // A game counted for the user's rating (#217, point 15): its board hidden during a pause. Set by #217.
+    // A game counted for the user's rating (#217, point 15): its aids locked (countGame(), play_rating.hpp), its board
+    // hidden during a pause; resumed, it is still counted.
     bool counted = false;
     // Against an engine leaving tactics (#216): those it left so far (the way and its chips in `settings`).
     std::vector<TacticLeft> tactics;

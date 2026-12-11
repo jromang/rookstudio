@@ -340,7 +340,7 @@ void App::setBoardAnalysis(bool on) {
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
-        boardToast(TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”"));
+        boardToast(engineGameHiddenText());
         return;
     }
     auto& s = board_.settings.analysis;
@@ -406,7 +406,7 @@ void App::setBoardThreat(bool on) {
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine (#83)
-        boardToast(TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”"));
+        boardToast(engineGameHiddenText());
         return;
     }
     if (!b.threat.active() || b.threat.engine() != engine->name) b.threat.start(*engine, threatSettings());
@@ -638,7 +638,7 @@ void App::startGameReview() {
         return;
     }
     if (engineGameHidesAids()) {  // a game against an engine, kept waiting for Resume (#83)
-        boardToast(TR("Hidden until the end of your game: Show them first, and the game is marked “with aids”"));
+        boardToast(engineGameHiddenText());
         return;
     }
     // Every analysis the game has goes on; without one, the analysis engine's.

@@ -265,6 +265,9 @@ void App::drawChessHome() {
     }
     if (reopen) restoreRecentGame(*reopen);
 
+    // The user's rating against engines (#217): beside the Lichess ratings, else alone, from a few counted games.
+    if (board && homeShowsRating(engineRatingNow()) && !(lichess && lichess_account_ && lichess_profile_.value))
+        drawEngineRatingHome();
     // Lichess (M0, M4): the account, a player's games, the broadcasts live.
     if (lichess) {
         ImGui::Dummy(ImVec2(0, px(6)));

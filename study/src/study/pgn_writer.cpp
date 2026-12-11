@@ -15,6 +15,7 @@
 #include "pgn_lexer.hpp"
 #include "pgn_reader.hpp"
 #include "score_sheet.hpp"
+#include "variant.hpp"
 
 namespace fcg::study {
 
@@ -257,54 +258,30 @@ std::vector<std::string> laterComments(const ReplayMove& m, bool assistant_mark)
     return comments;
 }
 
-std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
-    const auto& game    = tree.main;
-    const bool chess960 = options.chess960;
-    const auto tag      = tour::pgnTagPair;
-    const auto value = [&](const char* name, const char* fallback) {
-        const auto v = game.header(name);
-        return v.empty() ? std::string(fallback) : v;
-    };
-    // A result is one of the four the movetext can end with; anything else read in a tag is "*".
-    std::string result = game.result == "\xC2\xBD-\xC2\xBD" ? "1/2-1/2" : game.result;
-    if (result != "1-0" && result != "0-1" && result != "1/2-1/2") result = "*";
-    const std::string start = game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen;
+namespace {
 
-    std::string out;
-    out += tag("Event", value("Event", "?"));
-    out += tag("Site", value("Site", "?"));
-    out += tag("Date", value("Date", "????.??.??"));
-    out += tag("Round", value("Round", "-"));
-    out += tag("White", value("White", "?"));
-    out += tag("Black", value("Black", "?"));
-    out += tag("Result", result);
-    static constexpr std::string_view written[] = {"Event", "Site",   "Date",  "Round", "White",
-                                                   "Black", "Result", "SetUp", "FEN",   "PlyCount"};
-    for (const auto& [name, v] : game.headers) {
-        if (std::find(std::begin(written), std::end(written), name) != std::end(written)) continue;
-        if (name == "Variant" && chess960) continue;
-        out += tag(name, v);
-    }
-    if (chess960) out += tag("Variant", "Chess960");
-    if (chess960 || start != chess::constants::STARTPOS) {
-        out += tag("SetUp", "1");
-        out += tag("FEN", start);
-    }
-    out += tag("PlyCount", std::to_string(game.moves.size()));
-    out += "\n";
+// The board a game's moves are written from: chess.hpp's for standard chess and Chess960, a variant's for the others
+// (variant.hpp).
+std::string sanOn(const chess::Board& board, chess::Move move) {
+    return move == chess::Move::NULL_MOVE ? "--" : chess::uci::moveToSan(board, move);
+}
+std::string sanOn(const VariantBoard& board, chess::Move move) { return variantSan(board, move); }
+void playOn(chess::Board& board, chess::Move move) {
+    if (move == chess::Move::NULL_MOVE)
+        board.makeNullMove();
+    else
+        board.makeMove<true>(move);
+}
+void playOn(VariantBoard& board, chess::Move move) { board.play(move); }
+bool whiteOn(const chess::Board& board) { return board.sideToMove() == chess::Color::WHITE; }
+bool whiteOn(const VariantBoard& board) { return board.sideToMove() == WHITE_SIDE; }
 
-    chess::Board board;
-    board.set960(chess960);
-    board.setFen(start);
-    Lines lines(out);
-    {
-        std::vector<std::string> pre;  // the game's comment, in each of its languages (#190)
-        placeComments(game.pre_comment, game.pre_langs, pre);
-        for (const auto& c : pre) lines.comment(c);
-    }
-
+// The moves of a game and its variations, from `board`, its start position.
+template <class Board>
+void writeMoves(const GameTree& tree, const PgnWriteOptions& options, const Board& board, Lines& lines) {
+    const auto& game = tree.main;
     // A line's moves from absolute ply `base`, each followed by the variations that replace it.
-    const std::function<void(int, int, chess::Board)> write = [&](int which, int base, chess::Board at) {
+    const std::function<void(int, int, Board)> write = [&](int which, int base, Board at) {
         const auto& moves = which < 0 ? game.moves : tree.variations[static_cast<std::size_t>(which)].moves;
         bool number       = true;
         for (std::size_t i = 0; i < moves.size(); ++i) {
@@ -316,13 +293,13 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
                 lines.comment(c);
                 number = true;
             }
-            if (at.sideToMove() == chess::Color::WHITE)
+            if (whiteOn(at))
                 lines.put(fmt::format("{}.", at.fullMoveNumber()));
             else if (number)
                 lines.put(fmt::format("{}...", at.fullMoveNumber()));
             number = false;
 
-            std::string san = m.move == chess::Move::NULL_MOVE ? "--" : chess::uci::moveToSan(at, m.move);
+            std::string san = sanOn(at, m.move);
             // The first of the symbols !, ?, !!, ??, !?, ?! glued to the move, the others as $n after it.
             bool glued = false;
             std::vector<int> nags;
@@ -374,16 +351,80 @@ std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
                 lines.put(")", false, true);
                 number = true;
             }
-            if (m.move == chess::Move::NULL_MOVE)
-                at.makeNullMove();
-            else
-                at.makeMove<true>(m.move);
+            playOn(at, m.move);
         }
         // The moves of a score sheet waiting after the line's end (#166): one command, read back as they were.
         const auto& pending = which < 0 ? game.pending : tree.variations[static_cast<std::size_t>(which)].pending;
-        if (!pending.empty()) lines.comment(pendingCommand(pending, at));
+        if (!pending.empty()) lines.comment(pendingCommand(pending, at.fullMoveNumber(), whiteOn(at)));
     };
     write(-1, 0, board);
+}
+
+}  // namespace
+
+std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options) {
+    const auto& game    = tree.main;
+    const bool chess960 = options.chess960;
+    // One of Lichess's variants: its name in the Variant tag, its moves written by its rules (#215).
+    const Variant variant = chess960 ? Variant::Chess960 : options.variant;
+    const bool lichess    = lichessVariant(variant);
+    const auto tag        = tour::pgnTagPair;
+    const auto value      = [&](const char* name, const char* fallback) {
+        const auto v = game.header(name);
+        return v.empty() ? std::string(fallback) : v;
+    };
+    // A result is one of the four the movetext can end with; anything else read in a tag is "*".
+    std::string result = game.result == "\xC2\xBD-\xC2\xBD" ? "1/2-1/2" : game.result;
+    if (result != "1-0" && result != "0-1" && result != "1/2-1/2") result = "*";
+    const std::string start = game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : game.start_fen;
+
+    std::string out;
+    out += tag("Event", value("Event", "?"));
+    out += tag("Site", value("Site", "?"));
+    out += tag("Date", value("Date", "????.??.??"));
+    out += tag("Round", value("Round", "-"));
+    out += tag("White", value("White", "?"));
+    out += tag("Black", value("Black", "?"));
+    out += tag("Result", result);
+    static constexpr std::string_view written[] = {"Event", "Site",   "Date",  "Round", "White",
+                                                   "Black", "Result", "SetUp", "FEN",   "PlyCount"};
+    for (const auto& [name, v] : game.headers) {
+        if (std::find(std::begin(written), std::end(written), name) != std::end(written)) continue;
+        if (name == "Variant" && (chess960 || lichess)) continue;
+        out += tag(name, v);
+    }
+    if (chess960) out += tag("Variant", "Chess960");
+    if (lichess) {
+        // Lichess's tags: the variant's name, and its start in a FEN tag when it is not the variant's own, or always
+        // for racing kings and horde, whose start is not chess's.
+        out += tag("Variant", std::string(variantName(variant)));
+        const auto own = VariantBoard(variant);
+        const auto at  = VariantBoard::fromFen(start, variant);
+        if (variant == Variant::RacingKings || variant == Variant::Horde || !at || !(*at == own)) {
+            out += tag("SetUp", "1");
+            out += tag("FEN", start);
+        }
+    } else if (chess960 || start != chess::constants::STARTPOS) {
+        out += tag("SetUp", "1");
+        out += tag("FEN", start);
+    }
+    out += tag("PlyCount", std::to_string(game.moves.size()));
+    out += "\n";
+
+    Lines lines(out);
+    {
+        std::vector<std::string> pre;  // the game's comment, in each of its languages (#190)
+        placeComments(game.pre_comment, game.pre_langs, pre);
+        for (const auto& c : pre) lines.comment(c);
+    }
+    if (lichess) {
+        writeMoves(tree, options, VariantBoard::fromFen(start, variant).value_or(VariantBoard(variant)), lines);
+    } else {
+        chess::Board board;
+        board.set960(chess960);
+        board.setFen(start);
+        writeMoves(tree, options, board, lines);
+    }
     lines.put(result);
     lines.finish();
     out += '\n';

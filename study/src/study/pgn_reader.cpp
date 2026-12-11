@@ -10,6 +10,7 @@
 #include "comment_langs.hpp"
 #include "pgn_lexer.hpp"
 #include "score_sheet.hpp"
+#include "variant.hpp"
 
 namespace fcg::study {
 
@@ -149,13 +150,38 @@ bool engineComment(std::string_view text) {
     return i > depth && (i == text.size() || text[i] == ' ' || text[i] == ',');
 }
 
+// The board a game's moves are read on: chess.hpp's for standard chess and Chess960, a variant's for the others
+// (variant.hpp).
+std::optional<chess::Move> sanMove(const chess::Board& board, std::string_view san) {
+    try {
+        const auto move = tour::readableSan(san) ? chess::uci::parseSan(board, san) : chess::Move();
+        if (move == chess::Move::NO_MOVE) return std::nullopt;
+        return move;
+    } catch (...) {
+        return std::nullopt;
+    }
+}
+std::optional<chess::Move> sanMove(const VariantBoard& board, std::string_view san) {
+    return parseVariantSan(board, san);
+}
+void playOn(chess::Board& board, chess::Move move) {
+    if (move == chess::Move::NULL_MOVE)
+        board.makeNullMove();
+    else
+        board.makeMove<true>(move);
+}
+void playOn(VariantBoard& board, chess::Move move) { board.play(move); }
+chess::Color moverOn(const chess::Board& board) { return board.sideToMove(); }
+chess::Color moverOn(const VariantBoard& board) { return board.sideToMoveColor(); }
+
 // The moves of one line of the tree, and where reading it has got to.
+template <class Board>
 struct Line {
     int which = -1;        // -1 the game, else the index of a variation; -2 a variation left out whole
     int base  = 0;         // the ply of its first move
     int count = 0;         // its moves read
-    chess::Board board;    // after its last move
-    chess::Board before;   // before its last move: where a variation of that move starts
+    Board board;           // after its last move
+    Board before;          // before its last move: where a variation of that move starts
     std::string pending;   // a comment met before its first move
     bool stopped = false;  // an illegal move: the rest of the line is left out
     LangTexts pending_langs;  // the same in its languages (#190)
@@ -202,6 +228,121 @@ void takePendingMoves(GameTree& tree) {
             tree.main.pending = std::move(*read);
             text.erase(at, end + 2 - at);
             text = tidy(text);
+        }
+    }
+}
+
+// The moves of a game's text, its variations and their notes, read on `start`, the position its tags give.
+template <class Board>
+void readMoves(PgnLexer& lex, PgnLexeme& word, GameTree& tree, PgnRead& read, const Board& start) {
+    auto& game = tree.main;
+    std::vector<Line<Board>> lines;
+    lines.push_back(Line<Board>{-1, 0, 0, start, start, {}, false, {}});
+    std::string last_engine_comment;  // the game's last move's, for how it ended
+    const auto movesOf = [&](const Line<Board>& line) -> std::vector<ReplayMove>& {
+        return line.which < 0 ? game.moves : tree.variations[static_cast<std::size_t>(line.which)].moves;
+    };
+    const auto fail = [&](std::string why) {
+        if (read.error.empty()) read.error = std::move(why);
+    };
+
+    for (;; word = lex.next()) {
+        if (word.kind == PgnToken::End || word.kind == PgnToken::Result) break;
+        if (word.kind == PgnToken::Tag) {
+            // The next game, which this one ran into without a result.
+            read.end = word.at;
+            break;
+        }
+        auto& line = lines.back();
+        switch (word.kind) {
+            case PgnToken::MoveNumber:
+                break;
+            case PgnToken::VariationStart: {
+                if (line.which == -2 || line.stopped || line.count == 0) {
+                    // Nothing it could replace: left out whole.
+                    lines.push_back(Line<Board>{-2, 0, 0, line.board, line.board, {}, true, {}});
+                    break;
+                }
+                Variation var;
+                var.parent = line.which;
+                var.from   = line.base + line.count - 1;
+                tree.variations.push_back(std::move(var));
+                const int which = static_cast<int>(tree.variations.size()) - 1;
+                lines.push_back(
+                    Line<Board>{which, line.base + line.count - 1, 0, line.before, line.before, {}, false, {}});
+                break;
+            }
+            case PgnToken::VariationEnd:
+                if (lines.size() > 1) lines.pop_back();
+                break;
+            case PgnToken::Nag:
+                if (line.which != -2 && !line.stopped && line.count > 0 && word.nag > 0 && word.nag < 256)
+                    movesOf(line).back().notes.nags.push_back(static_cast<uint8_t>(word.nag));
+                break;
+            case PgnToken::Comment: {
+                if (line.which == -2) break;
+                if (line.count == 0) {
+                    // In its language when it has one (#190).
+                    if (line.which < 0)
+                        addReadComment(game.pre_comment, game.pre_langs, tidy(utf8Text(word.text)));
+                    else
+                        addReadComment(line.pending, line.pending_langs, tidy(utf8Text(word.text)));
+                    break;
+                }
+                if (line.stopped) break;
+                auto& move        = movesOf(line).back();
+                const auto engine = applyMoveComment(word.text, move);
+                if (line.which < 0) {
+                    if (!engine.empty()) last_engine_comment = engine;
+                    game.fields |= move.fields;
+                }
+                break;
+            }
+            case PgnToken::San: {
+                if (line.which == -2 || line.stopped) break;
+                ReplayMove move;
+                move.san   = std::string(word.text);
+                move.mover = moverOn(line.board);
+                if (word.text == "--" || word.text == "Z0") {
+                    move.move = chess::Move(chess::Move::NULL_MOVE);
+                } else {
+                    const auto read_move = sanMove(line.board, word.text);
+                    if (!read_move) {
+                        fail("illegal move " + std::string(word.text));
+                        line.stopped = true;
+                        break;
+                    }
+                    move.move = *read_move;
+                }
+                if (!word.value.empty()) {
+                    if (const int nag = glyphNag(word.value.substr(0, 2)); nag != 0)
+                        move.notes.nags.push_back(static_cast<uint8_t>(nag));
+                }
+                if (line.count == 0 && line.which >= 0) {
+                    move.notes.before       = std::move(line.pending);
+                    move.notes.before_langs = std::move(line.pending_langs);
+                }
+                line.pending.clear();
+                line.pending_langs.clear();
+                line.before = line.board;
+                playOn(line.board, move.move);
+                ++line.count;
+                movesOf(line).push_back(std::move(move));
+                break;
+            }
+            default:
+                break;
+        }
+    }
+    if (word.kind != PgnToken::Tag) read.end = lex.offset();
+    if (lines.size() > 1) fail("a variation is not closed");
+
+    // How a tournament's game ended: its last move's comment, after the engine's data; a field ("dt=0.001s") is none.
+    if (!game.moves.empty() && !last_engine_comment.empty()) {
+        if (const auto comma = last_engine_comment.rfind(", "); comma != std::string::npos) {
+            const auto last = std::string_view(last_engine_comment).substr(comma + 2);
+            const auto key  = last.find_first_not_of("abcdefghijklmnopqrstuvwxyz_");
+            if (key == 0 || key == std::string_view::npos || last[key] != '=') game.final_comment = std::string(last);
         }
     }
 }
@@ -327,7 +468,7 @@ std::string applyMoveComment(std::string_view comment, ReplayMove& move) {
     return {};
 }
 
-PgnRead readPgnGame(std::string_view text) {
+PgnRead readPgnGame(std::string_view text, bool variants) {
     PgnRead read;
     PgnLexer lex(text);
     GameTree tree;
@@ -343,145 +484,45 @@ PgnRead readPgnGame(std::string_view text) {
         if (name == "Variant" && (value == "Chess960" || value == "chess960" || value == "fischerandom" ||
                                   value == "Fischerandom" || value == "Chess 960"))
             read.chess960 = true;
+        else if (name == "Variant" && variants)
+            if (const auto v = variantOfTag(value); v && lichessVariant(*v)) read.variant = *v;
         game.headers.emplace_back(name, std::move(value));
         word = lex.next();
     }
+    if (read.chess960) read.variant = Variant::Chess960;
     if (word.kind == PgnToken::End && game.headers.empty()) {
         read.end = text.size();
         return read;
     }
 
-    chess::Board board;
-    board.set960(read.chess960);
-    if (game.start_fen.empty()) game.start_fen = std::string(chess::constants::STARTPOS);
-    // A file of someone else's may hold any FEN: one the board reader cannot take, or a position the move generator
-    // cannot, is no game.
-    if (!tour::readableFen(game.start_fen)) {
-        read.error = "the FEN tag is no position";
-        read.end   = text.size();
-        return read;
-    }
-    board.setFen(game.start_fen);
-    if (!tour::legalPosition(board)) {
-        read.error = "the FEN tag is no legal position";
-        read.end   = text.size();
-        return read;
-    }
-
-    std::vector<Line> lines;
-    lines.push_back(Line{-1, 0, 0, board, board, {}, false, {}});
-    std::string last_engine_comment;  // the game's last move's, for how it ended
-    const auto movesOf = [&](const Line& line) -> std::vector<ReplayMove>& {
-        return line.which < 0 ? game.moves : tree.variations[static_cast<std::size_t>(line.which)].moves;
-    };
-    const auto fail = [&](std::string why) {
-        if (read.error.empty()) read.error = std::move(why);
-    };
-
-    for (;; word = lex.next()) {
-        if (word.kind == PgnToken::End || word.kind == PgnToken::Result) break;
-        if (word.kind == PgnToken::Tag) {
-            // The next game, which this one ran into without a result.
-            read.end = word.at;
-            break;
+    if (lichessVariant(read.variant)) {
+        // A variant's own start when the game has no FEN tag.
+        if (game.start_fen.empty()) game.start_fen = std::string(variantStartFen(read.variant));
+        const auto start = VariantBoard::fromFen(game.start_fen, read.variant);
+        if (!start) {
+            read.error = "the FEN tag is no position of " + std::string(variantName(read.variant));
+            read.end   = text.size();
+            return read;
         }
-        auto& line = lines.back();
-        switch (word.kind) {
-            case PgnToken::MoveNumber:
-                break;
-            case PgnToken::VariationStart: {
-                if (line.which == -2 || line.stopped || line.count == 0) {
-                    // Nothing it could replace: left out whole.
-                    lines.push_back(Line{-2, 0, 0, line.board, line.board, {}, true, {}});
-                    break;
-                }
-                Variation var;
-                var.parent = line.which;
-                var.from   = line.base + line.count - 1;
-                tree.variations.push_back(std::move(var));
-                const int which = static_cast<int>(tree.variations.size()) - 1;
-                lines.push_back(Line{which, line.base + line.count - 1, 0, line.before, line.before, {}, false, {}});
-                break;
-            }
-            case PgnToken::VariationEnd:
-                if (lines.size() > 1) lines.pop_back();
-                break;
-            case PgnToken::Nag:
-                if (line.which != -2 && !line.stopped && line.count > 0 && word.nag > 0 && word.nag < 256)
-                    movesOf(line).back().notes.nags.push_back(static_cast<uint8_t>(word.nag));
-                break;
-            case PgnToken::Comment: {
-                if (line.which == -2) break;
-                if (line.count == 0) {
-                    // In its language when it has one (#190).
-                    if (line.which < 0)
-                        addReadComment(game.pre_comment, game.pre_langs, tidy(utf8Text(word.text)));
-                    else
-                        addReadComment(line.pending, line.pending_langs, tidy(utf8Text(word.text)));
-                    break;
-                }
-                if (line.stopped) break;
-                auto& move        = movesOf(line).back();
-                const auto engine = applyMoveComment(word.text, move);
-                if (line.which < 0) {
-                    if (!engine.empty()) last_engine_comment = engine;
-                    game.fields |= move.fields;
-                }
-                break;
-            }
-            case PgnToken::San: {
-                if (line.which == -2 || line.stopped) break;
-                ReplayMove move;
-                move.san   = std::string(word.text);
-                move.mover = line.board.sideToMove();
-                if (word.text == "--" || word.text == "Z0") {
-                    move.move = chess::Move(chess::Move::NULL_MOVE);
-                } else {
-                    try {
-                        move.move =
-                            tour::readableSan(word.text) ? chess::uci::parseSan(line.board, word.text) : chess::Move();
-                    } catch (...) {
-                        move.move = chess::Move();
-                    }
-                    if (move.move == chess::Move::NO_MOVE) {
-                        fail("illegal move " + std::string(word.text));
-                        line.stopped = true;
-                        break;
-                    }
-                }
-                if (!word.value.empty()) {
-                    if (const int nag = glyphNag(word.value.substr(0, 2)); nag != 0)
-                        move.notes.nags.push_back(static_cast<uint8_t>(nag));
-                }
-                if (line.count == 0 && line.which >= 0) {
-                    move.notes.before       = std::move(line.pending);
-                    move.notes.before_langs = std::move(line.pending_langs);
-                }
-                line.pending.clear();
-                line.pending_langs.clear();
-                line.before = line.board;
-                if (move.move == chess::Move::NULL_MOVE)
-                    line.board.makeNullMove();
-                else
-                    line.board.makeMove<true>(move.move);
-                ++line.count;
-                movesOf(line).push_back(std::move(move));
-                break;
-            }
-            default:
-                break;
+        readMoves(lex, word, tree, read, *start);
+    } else {
+        if (game.start_fen.empty()) game.start_fen = std::string(chess::constants::STARTPOS);
+        // A file of someone else's may hold any FEN: one the board reader cannot take, or a position the move
+        // generator cannot, is no game.
+        if (!tour::readableFen(game.start_fen)) {
+            read.error = "the FEN tag is no position";
+            read.end   = text.size();
+            return read;
         }
-    }
-    if (word.kind != PgnToken::Tag) read.end = lex.offset();
-    if (lines.size() > 1) fail("a variation is not closed");
-
-    // How a tournament's game ended: its last move's comment, after the engine's data; a field ("dt=0.001s") is none.
-    if (!game.moves.empty() && !last_engine_comment.empty()) {
-        if (const auto comma = last_engine_comment.rfind(", "); comma != std::string::npos) {
-            const auto last = std::string_view(last_engine_comment).substr(comma + 2);
-            const auto key  = last.find_first_not_of("abcdefghijklmnopqrstuvwxyz_");
-            if (key == 0 || key == std::string_view::npos || last[key] != '=') game.final_comment = std::string(last);
+        chess::Board board;
+        board.set960(read.chess960);
+        board.setFen(game.start_fen);
+        if (!tour::legalPosition(board)) {
+            read.error = "the FEN tag is no legal position";
+            read.end   = text.size();
+            return read;
         }
+        readMoves(lex, word, tree, read, board);
     }
     dropEmptyVariations(tree);
     takePendingMoves(tree);

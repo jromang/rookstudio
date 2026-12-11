@@ -106,6 +106,8 @@ struct TypedEntry {
 [[nodiscard]] std::string sheetMovesText(const std::vector<PendingMove>& moves, const chess::Board& after);
 // The command that keeps them in a PGN comment after the line's last move: [%rs pending "14.Nd3 Nfg4 15.h3"].
 [[nodiscard]] std::string pendingCommand(const std::vector<PendingMove>& moves, const chess::Board& after);
+// The same from the move number and the side to move after the line's last move (a variant's game: #215).
+[[nodiscard]] std::string pendingCommand(const std::vector<PendingMove>& moves, int full_move, bool white_to_move);
 // The moves of such a command; none for another command.
 [[nodiscard]] std::optional<std::vector<PendingMove>> readPendingCommand(std::string_view command);
 // The moves of a game's main line after its first `played` ones, as written in its PGN text (the first game of

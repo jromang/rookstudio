@@ -13,6 +13,7 @@
 #include <chess.hpp>
 
 #include "game.hpp"
+#include "variant.hpp"
 
 namespace fcg {
 
@@ -115,5 +116,16 @@ bool unfoldTo(GameTree& tree, int line);
 // (`marks`), for the start position's. False, and nothing changed, when `ply` is not one of the game's positions after
 // its first move.
 bool startGameAt(GameTree& tree, bool chess960, int ply, MoveNotes* marks = nullptr);
+
+// --- A game of a variant (#215) ---
+
+// The same for a game of any variant (variant.hpp): standard chess and Chess960 on chess.hpp's board as above, the
+// variants of Lichess on theirs. A variant's game holds its moves as chess's does (drops among them, as chess::Move
+// encodes them there), its start in `start_fen` (the variant's own when empty).
+[[nodiscard]] study::VariantBoard variantBoardAt(const ReplayGame& game, study::Variant variant, int ply);
+[[nodiscard]] std::string moveSan(const study::VariantBoard& board, chess::Move move);
+int playOnGame(ReplayGame& game, study::Variant variant, int ply, chess::Move move);
+std::pair<int, int> playInTree(GameTree& tree, study::Variant variant, int line, int ply, chess::Move move);
+bool startGameAt(GameTree& tree, study::Variant variant, int ply, MoveNotes* marks = nullptr);
 
 }  // namespace fcg

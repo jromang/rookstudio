@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "game.hpp"
+#include "variant.hpp"
 
 namespace fcg::study {
 
@@ -19,6 +20,10 @@ struct PgnWriteOptions {
     std::function<std::string(int)> annotate;
     // The assistant's comments marked as its own (ASSISTANT_MARK); without, plain comments, for another program.
     bool assistant_mark = true;
+    // One of Lichess's variants (#215): its moves written by its rules (variant.hpp), its name in the Variant tag, the
+    // FEN tag when its start is not the variant's own (always for racing kings and horde, as Lichess writes them).
+    // Chess960 is `chess960`'s.
+    Variant variant = Variant::Standard;
 };
 
 [[nodiscard]] std::string writePgnGame(const GameTree& tree, const PgnWriteOptions& options = {});

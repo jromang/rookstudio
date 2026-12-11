@@ -25,6 +25,30 @@ pawn of an edge file taking off the board), and `play()` keeps the board whole f
 being none and a man put on another taking it (#102); a test plays random codes from random positions and checks that
 the squares, the bitboards and the count of codes still agree.
 
+## The variants (#215)
+
+`variant.hpp` holds the rules of Lichess's seven variants (three-check, king of the hill, racing kings, horde,
+antichess, atomic, crazyhouse), with standard chess and Chess960 through the same `VariantBoard`: bitboards on
+chess.hpp's attack tables, copy-make, a move legal when the position after it keeps the variant's rules. Its moves are
+`chess::Move`s, a drop and antichess's promotion to a king encoded where chess.hpp makes no move, so that a game's tree
+holds them unchanged. It gives the legal moves, the end and why, the draws, SAN, UCI and FEN as Lichess writes them;
+the PGN reader reads a variant's game by its rules when asked (`readPgnGame(text, true)`), the writer writes its
+Variant and FEN tags as Lichess does.
+
+Checked on 2026-12-11 (AMD Ryzen 9 9950X, one thread):
+
+- Perft: every position of python-chess's published perft files up to a million nodes a depth (the variants', 960
+  Chess960 positions, 6 838 random and 19 tricky ones: 38 756 figures, 2.5 G nodes) gives the published figure.
+  40 to 106 M leaves a second counted in bulk (each leaf a move made on a copy and checked), 0.9 to 6.5 M positions
+  generated a second.
+- Lichess's games (CC0): the first 3 MB of each variant's database of November 2026, 115 414 games and 4.6 M plies:
+  none damaged, every SAN as Lichess wrote it, every end the rules see at the last move the result Lichess gave
+  (76 143 games), none before it but 35 threefold repetitions left unclaimed (Lichess claims one for its players
+  unless they turned that off); each game written and read back the same. Read at 9 500 (crazyhouse) to 37 000
+  (antichess) games a second.
+- The chess path of the PGN reader is as fast as before: 121 332 games of Lichess's January 2013 in 1.52 to 1.61 s,
+  before the change 1.54 to 1.64 s (eight runs, alternated).
+
 ## Import
 
 `importGames` reads a PGN file, plain or compressed (`.zst`, including Lichess's files made of frames after skippable

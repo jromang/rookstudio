@@ -598,10 +598,10 @@ std::vector<PendingMove> readSheetMoves(std::string_view text, ClockReading read
     return out;
 }
 
-std::string sheetMovesText(const std::vector<PendingMove>& moves, const chess::Board& after) {
+namespace {
+
+std::string sheetMovesFrom(const std::vector<PendingMove>& moves, int number, bool white) {
     std::string out;
-    int number = after.fullMoveNumber();
-    bool white = after.sideToMove() == chess::Color::WHITE;
     for (std::size_t i = 0; i < moves.size(); ++i) {
         if (!out.empty()) out += ' ';
         if (white)
@@ -617,8 +617,18 @@ std::string sheetMovesText(const std::vector<PendingMove>& moves, const chess::B
     return out;
 }
 
+}  // namespace
+
+std::string sheetMovesText(const std::vector<PendingMove>& moves, const chess::Board& after) {
+    return sheetMovesFrom(moves, after.fullMoveNumber(), after.sideToMove() == chess::Color::WHITE);
+}
+
 std::string pendingCommand(const std::vector<PendingMove>& moves, const chess::Board& after) {
     return "[%rs pending \"" + sheetMovesText(moves, after) + "\"]";
+}
+
+std::string pendingCommand(const std::vector<PendingMove>& moves, int full_move, bool white_to_move) {
+    return "[%rs pending \"" + sheetMovesFrom(moves, full_move, white_to_move) + "\"]";
 }
 
 std::optional<std::vector<PendingMove>> readPendingCommand(std::string_view command) {

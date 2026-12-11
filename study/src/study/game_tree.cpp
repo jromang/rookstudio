@@ -139,14 +139,11 @@ std::vector<std::pair<int, int>> treeOrder(const GameTree& tree) {
     return out;
 }
 
-std::pair<int, int> playInTree(GameTree& tree, bool chess960, int line, int ply, chess::Move move) {
-    const auto shown = lineOf(tree, line);
-    ply              = std::clamp(ply, 0, static_cast<int>(shown.moves.size()));
-    const auto board = boardAt(shown, chess960, ply);
-    ReplayMove played;
-    played.move  = move;
-    played.san   = moveSan(board, move);
-    played.mover = board.sideToMove();
+namespace {
+
+// playInTree() once the move is made: `shown` is the line, `ply` the position it is played from.
+std::pair<int, int> placeInTree(GameTree& tree, int line, int ply, const ReplayGame& shown, ReplayMove played) {
+    const auto move = played.move;
     // The line's own next move.
     if (ply < static_cast<int>(shown.moves.size()) && shown.moves[static_cast<std::size_t>(ply)].move == move)
         return {line, ply + 1};
@@ -167,6 +164,19 @@ std::pair<int, int> playInTree(GameTree& tree, bool chess960, int line, int ply,
     }
     tree.variations.push_back({owner, ply, {std::move(played)}, {}, false});
     return {static_cast<int>(tree.variations.size()) - 1, ply + 1};
+}
+
+}  // namespace
+
+std::pair<int, int> playInTree(GameTree& tree, bool chess960, int line, int ply, chess::Move move) {
+    const auto shown = lineOf(tree, line);
+    ply              = std::clamp(ply, 0, static_cast<int>(shown.moves.size()));
+    const auto board = boardAt(shown, chess960, ply);
+    ReplayMove played;
+    played.move  = move;
+    played.san   = moveSan(board, move);
+    played.mover = board.sideToMove();
+    return placeInTree(tree, line, ply, shown, std::move(played));
 }
 
 int removeVariation(GameTree& tree, int line) {
@@ -392,10 +402,11 @@ std::pair<int, int> outOfFolds(const GameTree& tree, int line, int ply) {
     return {v.parent, std::clamp(v.from + 1, 0, length)};
 }
 
-bool startGameAt(GameTree& tree, bool chess960, int ply, MoveNotes* marks) {
-    auto& main = tree.main;
-    if (ply < 1 || ply > static_cast<int>(main.moves.size())) return false;
-    const auto start = boardAt(main, chess960, ply);
+namespace {
+
+// startGameAt() once the new start's FEN is known.
+bool startGameFrom(GameTree& tree, int ply, const std::string& fen, MoveNotes* marks) {
+    auto& main       = tree.main;
     const auto& last = main.moves[static_cast<std::size_t>(ply - 1)];
     // The comment after the last move taken away says what the new start is about: the game's comment now.
     if (study::hasText(last.notes.after, last.notes.after_langs)) {
@@ -407,7 +418,7 @@ bool startGameAt(GameTree& tree, bool chess960, int ply, MoveNotes* marks) {
         marks->squares = last.notes.squares;
     }
     main.moves.erase(main.moves.begin(), main.moves.begin() + ply);
-    main.start_fen = start.getFen();
+    main.start_fen = fen;
     const auto set = [&](const char* name, const std::string& value) {
         for (auto& [key, v] : main.headers)
             if (key == name) {
@@ -440,6 +451,62 @@ bool startGameAt(GameTree& tree, bool chess960, int ply, MoveNotes* marks) {
         if (v.parent >= 0) v.parent = index[static_cast<std::size_t>(v.parent)];
     tree.variations = std::move(kept);
     return true;
+}
+
+}  // namespace
+
+bool startGameAt(GameTree& tree, bool chess960, int ply, MoveNotes* marks) {
+    if (ply < 1 || ply > static_cast<int>(tree.main.moves.size())) return false;
+    return startGameFrom(tree, ply, boardAt(tree.main, chess960, ply).getFen(), marks);
+}
+
+// --- A game of a variant (#215) ---
+
+study::VariantBoard variantBoardAt(const ReplayGame& game, study::Variant variant, int ply) {
+    auto board = game.start_fen.empty() ? std::nullopt : study::VariantBoard::fromFen(game.start_fen, variant);
+    if (!board) board = study::VariantBoard(variant);
+    const int n = std::clamp(ply, 0, static_cast<int>(game.moves.size()));
+    for (int i = 0; i < n; ++i) board->play(game.moves[static_cast<std::size_t>(i)].move);
+    return *board;
+}
+
+std::string moveSan(const study::VariantBoard& board, chess::Move move) {
+    return isNullMove(move) ? std::string(NULL_MOVE_SAN) : study::variantSan(board, move);
+}
+
+int playOnGame(ReplayGame& game, study::Variant variant, int ply, chess::Move move) {
+    if (!study::lichessVariant(variant)) return playOnGame(game, variant == study::Variant::Chess960, ply, move);
+    ply = std::clamp(ply, 0, static_cast<int>(game.moves.size()));
+    if (ply < static_cast<int>(game.moves.size()) && game.moves[static_cast<std::size_t>(ply)].move == move)
+        return ply + 1;
+    const auto board = variantBoardAt(game, variant, ply);
+    game.moves.resize(static_cast<std::size_t>(ply));
+    ReplayMove played;
+    played.move  = move;
+    played.mover = board.sideToMoveColor();
+    played.san   = moveSan(board, move);
+    game.moves.push_back(std::move(played));
+    game.result.clear();
+    game.final_comment.clear();
+    return ply + 1;
+}
+
+std::pair<int, int> playInTree(GameTree& tree, study::Variant variant, int line, int ply, chess::Move move) {
+    if (!study::lichessVariant(variant)) return playInTree(tree, variant == study::Variant::Chess960, line, ply, move);
+    const auto shown = lineOf(tree, line);
+    ply              = std::clamp(ply, 0, static_cast<int>(shown.moves.size()));
+    const auto board = variantBoardAt(shown, variant, ply);
+    ReplayMove played;
+    played.move  = move;
+    played.san   = moveSan(board, move);
+    played.mover = board.sideToMoveColor();
+    return placeInTree(tree, line, ply, shown, std::move(played));
+}
+
+bool startGameAt(GameTree& tree, study::Variant variant, int ply, MoveNotes* marks) {
+    if (!study::lichessVariant(variant)) return startGameAt(tree, variant == study::Variant::Chess960, ply, marks);
+    if (ply < 1 || ply > static_cast<int>(tree.main.moves.size())) return false;
+    return startGameFrom(tree, ply, variantBoardAt(tree.main, variant, ply).fen(), marks);
 }
 
 }  // namespace fcg

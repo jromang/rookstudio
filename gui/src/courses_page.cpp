@@ -1278,8 +1278,8 @@ void CoursesPage::drawPart() {
         ImGui::TextWrapped("%s", lock.c_str());
         ImGui::PopStyleColor();
     }
-    wrapped(TR("The progress is kept for each game in the profile's “courses” folder; “Review” comes once every "
-               "question has its answer, and the missed questions come back in the day's review."),
+    wrapped(TR("The progress is kept for each game in the profile's “courses” folder; “Ask the missed again” comes "
+               "once every question has its answer, and the missed questions come back in the day's review."),
             true);
 }
 
@@ -1331,7 +1331,7 @@ void CoursesPage::drawInProgress(bool& enter) {
                 }
                 first = false;
             } else if (done) {
-                if (ImGui::Button(TR("Review"))) {
+                if (ImGui::Button(TR("Ask the missed again"))) {
                     ImGui::PopID();
                     ImGui::EndTable();
                     endTinted();

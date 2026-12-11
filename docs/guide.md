@@ -3598,15 +3598,15 @@ variations, and stops at their moments to ask *What would you play?* No engine j
 the game's move and what the annotator says of it are shown.
 
 **What there is.** *In progress* lists the games begun, the latest first, each with its questions answered and its
-points (*4 questions of 9 · 6 points of 18*) and when it was last played: *Resume* (Enter, for the latest) goes on
-where it stopped, *Review* asks the missed questions of a game finished. *Shipped with RookStudio* has three books of
-the public domain, their moves checked, their variations turned into algebraic notation, their texts in English:
-Morphy's games annotated by Löwenthal (1860), Capablanca's *Chess Fundamentals* (1921) and Lasker's *Common Sense in
-Chess* (1896); a click goes on with the first game not done. *The endgame lessons* explain the positions of the
-eighteen endgames of the Endgames part one by one, three games a lesson, to be played against the tables there; each
-endgame of that part has its *lesson ›* link. *Your annotated games*: *A file or a database…* studies a PGN file (all
-its games, in order), a game of a database (the right click on it in the game list, *Study as a course*) or the Board
-page's game (Ctrl+K *Study as a course*). The Today part's card resumes the latest course in progress.
+points (*4 questions of 9 · 6 points of 18*) and when it was last played: *Resume* (Enter, for the latest) goes on where
+it stopped, *Ask the missed again* asks the missed questions of a game finished. *Shipped with RookStudio* has three
+books of the public domain, their moves checked, their variations turned into algebraic notation, their texts in
+English: *Morphy's Games of Chess*, annotated by Löwenthal (1860), Capablanca's *Chess Fundamentals* (1921) and Lasker's
+*Common Sense in Chess* (1896); a click goes on with the first game not done. *The endgame lessons* explain the
+positions of the eighteen endgames of the Endgames part one by one, three games a lesson, to be played against the
+tables there; each endgame of that part has its *lesson ›* link. *Your annotated games*: *A file or a database…* studies
+a PGN file (all its games, in order), a game of a database (the right click on it in the game list, *Study as a course*)
+or the Board page's game (Ctrl+K *Study as a course*). The Today part's card resumes the latest course in progress.
 
 **Where it stops.** *Stops*: *at the annotator's moments* (a move of the game with a comment, a symbol !, ?, !!, ??,
 !? or ?!, a variation in its place, or a question of its author's, see [A question of yours in the
@@ -3874,12 +3874,13 @@ resets its results or deletes it (Del): a bar says what goes, and Ctrl+Z gives i
 
 **A collection's page** (Enter on it, a double click, or *Open* in its ⋯ menu) lists its exercises in a table of six
 columns: *Game* (its number in its database; a click opens the game on the Board page at the exercise's move), *The
-move* to find, *It…* (*wins* or *saves*), *The best · the next* (the two evaluations, and the next move), *In the game*
-(*found*, or *missed:* and the move the player chose) and *Themes*, as chips. Above it: the count (*931 exercises, the
-search continues* while its search runs), *Solve · Enter*, *Only the missed* (those the player missed in the game: the
-table and *Solve* take them alone) and *Export…*: EPD writes each move to find as bm and the themes' keys in c0 (in c1
-after a comment); PGN writes each game up to the position from its database, the move played there and the solution as
-its variation (the position alone when the database is gone). Escape, or *‹ Collections*, goes back to the list.
+move* to find, *It…* (*wins clearly* or *saves the game*), *The best · the next* (the two evaluations, and the next
+move), *In the game* (*found*, or *missed:* and the move the player chose) and *Themes*, as chips. Above it: the count
+(*931 exercises, the search continues* while its search runs), *Solve · Enter*, *Only the missed* (those the player
+missed in the game: the table and *Solve* take them alone) and *Export…*: EPD writes each move to find as bm and the
+themes' keys in c0 (in c1 after a comment); PGN writes each game up to the position from its database, the move played
+there and the solution as its variation (the position alone when the database is gone). Escape, or *‹ Collections*, goes
+back to the list.
 
 A collection is solved from the Puzzles part: *Where from* *A collection*, then *How*: a series of 20 in its order from
 where it stopped, or a race, its exercises mixed. A written solution decides; without one, and for am, the analysis
@@ -3904,7 +3905,7 @@ without a copy has none: import its games into one first. Escape closes the pane
   that wins with no mistake just before it is neither, even when every other move loses: it carries on what was won
   before. Left out: a recapture on the square the opponent's move just took, and an escape from check with three legal
   moves or fewer.
-- **Where**: from move 10, *both sides* or *your names' side* (see [Your names](#your-names)).
+- **In the games**: from move 10, *both sides* or *your names' side* (see [Your names](#your-names)).
 - **Engine**: the analysis engine with its library's options, in processes of one thread each, a hash of 64 MB, the
   analysis mode on, a new game for each game. Each position is screened at 100,000 nodes with two lines; those the
   screen keeps are confirmed at 1,000,000 nodes, two lines again. Its threads are chosen from the computer's share:
@@ -3939,7 +3940,7 @@ and the engine's time.
 Each exercise keeps its game (its database, its number, the move, the players, event, date and result), what its move
 does, the best move's evaluation and the next one's with that move, the move played in the game, the engine's line,
 and four themes at most, from the commentary's facts of the best move and its line: Lichess's puzzle themes where one
-fits (*Fork*, *Pin*, *Hanging piece*, *Mate in 2*…) and a few of RookStudio's own (*Check*, *Queen won*, *Mate
+fits (*Fork*, *Pin*, *Hanging piece*, *Mate in 2*…) and a few of RookStudio's own (*Check given*, *Queen won*, *Mate
 threat*…), a check first. Nothing leaves the machine.
 
 ### Woodpecker

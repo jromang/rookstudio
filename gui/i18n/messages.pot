@@ -3114,6 +3114,9 @@ msgstr ""
 msgid "Ask the assistant about the position"
 msgstr ""
 
+msgid "Ask the missed again"
+msgstr ""
+
 msgid "Ask what to do with a move that leaves the game"
 msgstr ""
 
@@ -4095,7 +4098,7 @@ msgstr ""
 msgid "Both sides alike: a whole analysis of the position."
 msgstr ""
 
-msgid "Both sides: your names are not set (Settings, Your names)."
+msgid "Both sides: your names are not set (Settings › Your names)."
 msgstr ""
 
 msgid "Bots"
@@ -4547,6 +4550,9 @@ msgid "Check"
 msgstr ""
 
 msgid "Check and compact"
+msgstr ""
+
+msgid "Check given"
 msgstr ""
 
 msgid "Check it"
@@ -8681,6 +8687,9 @@ msgid "In the game"
 msgstr ""
 
 msgid "In the game your move cost {:.1f} pawns."
+msgstr ""
+
+msgid "In the games"
 msgstr ""
 
 msgid "In the guide: {}"
@@ -20815,7 +20824,7 @@ msgstr ""
 msgid "The programs that can be run are in bold. A path can be typed or pasted."
 msgstr ""
 
-msgid "The progress is kept for each game in the profile's “courses” folder; “Review” comes once every question has its answer, and the missed questions come back in the day's review."
+msgid "The progress is kept for each game in the profile's “courses” folder; “Ask the missed again” comes once every question has its answer, and the missed questions come back in the day's review."
 msgstr ""
 
 msgid "The project goes; the analyses it made stay kept, for the Board and the other projects."
@@ -27899,7 +27908,7 @@ msgstr ""
 msgid "same build as this computer"
 msgstr ""
 
-msgid "saves"
+msgid "saves the game"
 msgstr ""
 
 msgid "searched longer: {} at depth {} · {}"
@@ -29174,6 +29183,9 @@ msgid "wins"
 msgstr ""
 
 msgid "wins and losses"
+msgstr ""
+
+msgid "wins clearly"
 msgstr ""
 
 msgid "with aids"

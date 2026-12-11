@@ -405,8 +405,8 @@ void CollectionsPage::drawCollection(Collection& c) {
             }
             // What it does.
             ImGui::TableNextColumn();
-            if (e.kind == "wins") ImGui::TextUnformatted(TR("wins"));
-            if (e.kind == "saves") ImGui::TextUnformatted(TR("saves"));
+            if (e.kind == "wins") ImGui::TextUnformatted(TR("wins clearly"));
+            if (e.kind == "saves") ImGui::TextUnformatted(TR("saves the game"));
             // The best's score and the next's, with the next move.
             ImGui::TableNextColumn();
             if (e.best_score && e.next_score) {

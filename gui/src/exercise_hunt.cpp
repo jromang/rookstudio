@@ -121,7 +121,7 @@ struct ThemeName {
 };
 // The themes Lichess's puzzles do not have.
 constexpr ThemeName OWN_THEMES[] = {
-    {"check", N_("Check")},
+    {"check", N_("Check given")},
     {"mateThreat", N_("Mate threat")},
     {"queenWon", N_("Queen won")},
     {"rookWon", N_("Rook won")},

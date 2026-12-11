@@ -226,7 +226,7 @@ TEST_CASE("exercise hunt: the themes picked from the commentary's facts") {
     // Their names: Lichess's as the puzzles say them, the others here.
     CHECK(exerciseThemeName("fork") == "Fork");
     CHECK(exerciseThemeName("queenWon") == "Queen won");
-    CHECK(exerciseThemeName("check") == "Check");
+    CHECK(exerciseThemeName("check") == "Check given");
     // A back-rank mate found by the detectors on a position of our own.
     const chess::Board board(std::string("6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"));
     const auto mate = exerciseThemes(board, {"a1a8"});

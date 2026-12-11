@@ -462,7 +462,7 @@ void App::drawHuntStart(std::size_t index) {
         ImGui::TextDisabled("%s", TR("Left out: a recapture on the square just taken; an escape from check with three "
                                      "legal moves or fewer."));
         ImGui::PopTextWrapPos();
-        label(TR("Where"));
+        label(TR("In the games"));
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(TR("From move 10 ·"));
         ImGui::SameLine();
@@ -476,7 +476,7 @@ void App::drawHuntStart(std::size_t index) {
             ImGui::EndCombo();
         }
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", names.empty() ? TR("Both sides: your names are not set (Settings, Your names).")
+            ImGui::SetTooltip("%s", names.empty() ? TR("Both sides: your names are not set (Settings › Your names).")
                                                   : trf("Your names: {}", fmt::join(names, ", ")).c_str());
         label(TR("Engine"));
         if (engine) {

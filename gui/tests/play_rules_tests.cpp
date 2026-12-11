@@ -398,7 +398,7 @@ TEST_CASE(
     // A Mac: no build.
     const auto mac = catalogue::pickBuild(*fairy, {fairy14()}, zen5(), std::vector<std::string>{"macos-arm64"});
     CHECK(mac.error == catalogue::PickError::NoPlatform);
-    CHECK(noBuildText(*fairy).find("no build for this system") != std::string::npos);
+    CHECK(noBuildText(*fairy).find("No build of Fairy-Stockfish is published for this system") != std::string::npos);
     CHECK(variantOfferText(*fairy, Variant::ThreeCheck, 2333632, true) ==
           "Fairy-Stockfish plays three-check: download it (2.3 MB, GPL-3.0)?");
     CHECK(variantOfferText(*fairy, Variant::ThreeCheck, 0, false).find("package manager") != std::string::npos);

@@ -157,6 +157,28 @@ void setLanguage(Language language) { g_language = language; }
 
 Language language() { return g_language; }
 
+std::string decimalText(double value, int decimals) {
+    std::ostringstream out;
+    out.imbue(std::locale::classic());
+    out.setf(std::ios::fixed);
+    out.precision(std::max(0, decimals));
+    out << value;
+    auto text = out.str();
+    switch (g_language) {
+        case Language::French:
+        case Language::German:
+        case Language::Spanish:
+        case Language::Italian:
+        case Language::Portuguese:
+        case Language::Russian:
+            std::replace(text.begin(), text.end(), '.', ',');
+            break;
+        default:
+            break;
+    }
+    return text;
+}
+
 const char* tr(const std::string& english) {
     const Language language = g_language;
 

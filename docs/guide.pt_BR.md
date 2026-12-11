@@ -71,7 +71,7 @@ próxima vez, escolha a versão seguinte como A e clique em **Iniciar**, ou em *
 <!-- en: the-window 3a5230d4 -->
 
 ### As páginas
-<!-- en: the-pages 1cab137d -->
+<!-- en: the-pages 00623af5 -->
 
 Uma barra de navegação à esquerda leva às páginas da [visão](#visões) mostrada, na ordem dela:
 
@@ -83,7 +83,7 @@ Uma barra de navegação à esquerda leva às páginas da [visão](#visões) mos
 | Bases | Suas bases de partidas: importação, a lista de partidas, as buscas |
 | Aberturas | Seus repertórios, a cobertura e as lacunas deles |
 | Treino | A revisão do dia, os problemas do Lichess, seus erros como exercícios, adivinhar os lances, finais contra as tablebases, mates, visão do tabuleiro (veja [A página Treino](#a-página-treino)) |
-| Jogar | Uma partida contra um engine da biblioteca na força que você escolher, com as aberturas dele e um handicap, e as suas partidas no Lichess, ambas jogadas na página Tabuleiro (veja [A página Jogar](#a-página-jogar)) |
+| Jogar | Uma partida contra um engine da biblioteca ou um adversário de estilo humano na força que você escolher, com as aberturas dele, um controle de tempo, as regras do xadrez ou as de uma variante; um torneio seu entre engines; e as suas partidas no Lichess, todas jogadas na página Tabuleiro (veja [A página Jogar](#a-página-jogar)) |
 | Lichess | Sua conta Lichess, as partidas de um jogador, as transmissões oficiais, o que a análise pode consultar no Lichess |
 | Engines | A biblioteca de engines: opções, verificações, grupos, Elo de referência, importação das listas de outros programas, os engines populares |
 | Livros | A biblioteca de livros de aberturas, e as aberturas de cada livro com o que há de errado nelas |
@@ -335,14 +335,14 @@ nas casas, e a sua entrada:
 Cada escolha é vista na hora no pequeno tabuleiro ao lado delas e na página Tabuleiro.
 
 ### Sons nas suas partidas
-<!-- en: sounds-in-your-games f2122b48 -->
+<!-- en: sounds-in-your-games 753fca89 -->
 
 Numa visão para estudo, *Aparência* > *Sons* substitui a linha dos sons dos lances por uma tabela. *Sons nas suas
 partidas* os liga (desligados no início), com o *Volume* deles; depois cada som é marcado onde é ouvido:
 
 - os sons: *Um lance* (uma batida), *Uma captura* (mais pesada), *Um xeque* (mais aguda), *O relógio acabando* (dois
-  tique-taques, uma vez por partida, abaixo de um décimo do seu tempo ou de dez segundos) e *O fim da partida* (duas
-  notas suaves descendentes); *Testar* toca cada um;
+  tique-taques, uma vez por partida, abaixo de um décimo do seu tempo ou de dez segundos; nem com um tempo fixo por
+  lance, nem sem relógio) e *O fim da partida* (duas notas suaves descendentes); *Testar* toca cada um;
 - os lugares: *Ao vivo, tela grande* (a partida acompanhada, como antes), *Tabuleiro de estudo* (os lances jogados e
   os percorridos para a frente; desligado no início), *Contra um engine*, *No Lichess* e *Treino*.
 
@@ -388,7 +388,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts f4e5b147 -->
+<!-- en: keyboard-shortcuts 5600441f -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -426,8 +426,9 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Esc</kbd> | A página Tabuleiro | A partida de volta depois que uma linha foi mostrada; soltar a peça levantada; uma partida acompanhada a partir de um mosaico: voltar ao mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Uma visão para estudo | Abrir um arquivo PGN na página Tabuleiro; uma nova partida nela |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | Uma visão para estudo | As partidas recentes; soltar o Ctrl abre a escolhida |
-| <kbd>Enter</kbd> | A página Início | Retomar a partida do tabuleiro |
+| <kbd>Enter</kbd> | A página Início | Retomar a partida do tabuleiro; com um torneio seu esperando: o cartão dele na página Jogar |
 | Uma letra de um lance | O Tabuleiro de estudo | Digitar o lance: os lances legais que começam assim são oferecidos, nas letras do idioma da interface ou nas inglesas; <kbd>↑</kbd> <kbd>↓</kbd> escolhem, Enter o joga |
+| <kbd>@</kbd>, a letra de uma peça e depois <kbd>@</kbd> | Uma partida de crazyhouse no Tabuleiro | Digitar uma colocação: `@d6` um peão, `N@d4` um cavalo, também nas letras da interface (C@d4 em português) |
 | Um algarismo | O Tabuleiro de estudo | O campo de lance, para um tempo de relógio depois do lance (`1:12`, `+3:40`) ou o resultado (`1-0`, `0-1`, `1/2`) |
 | <kbd>Tab</kbd> | O campo de lance, *Não é um lance legal aqui* | Manter o lance como escrito, no fim de uma linha: ele fica em espera em laranja para ser reparado |
 | <kbd>Enter</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | O painel de reparo dos lances em espera | Aceitar o lance escolhido; escolher um; deixá-los em espera; desfazer o reparo |
@@ -504,11 +505,17 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Um final contra as tablebases | Desfazer um lance, a próxima dica (o lance certo na última etapa), parar |
 | <kbd>Enter</kbd> | Um final contra as tablebases | Após uma falha: desfazê-la; no fim: de novo, ou o próximo |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Visão do tabuleiro | Começar, continuar; parar |
-| <kbd>Enter</kbd> | A página Jogar | Jogar uma partida contra o engine escolhido |
+| <kbd>Enter</kbd> | A página Jogar | Jogar uma partida contra o engine escolhido; baixar as redes do Maia ou o Fairy-Stockfish quando a página os oferece |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | O histórico do seu rating contra engines | Escolher uma partida contada no gráfico; abri-la no Tabuleiro; voltar à página Jogar |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Uma partida contra um engine | Voltar o seu último lance; a próxima dica |
-| <kbd>Enter</kbd> | Uma partida contra um engine | Confirmar *Abandonar…*; retomar uma partida guardada quando o RookStudio fechou; depois que ela termina, revisá-la (com um objetivo: jogar a posição de novo) |
+| <kbd>P</kbd> | Uma partida contra um engine | Pausá-la, com os dois relógios parados; de novo: retomá-la (também uma partida guardada em pausa) |
+| <kbd>Alt</kbd>+<kbd>M</kbd> | Uma partida contra um engine | Fazer o engine jogar agora, enquanto ele busca |
+| <kbd>Enter</kbd> | Uma partida contra um engine | Confirmar *Abandonar…*; retomar uma partida guardada quando o RookStudio fechou; depois que ela termina, revisá-la (com um objetivo: jogar a posição de novo; uma partida de torneio: a próxima partida) |
+| <kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Enter</kbd> | O fim de uma partida que deixa táticas para você | Escolher uma tática que ele lhe deixou; abrir a posição dela no Tabuleiro |
 | <kbd>Esc</kbd>, <kbd>Enter</kbd> | Um lance retido pelo aviso | Pensar de novo; jogá-lo mesmo assim |
 | <kbd>Esc</kbd> | Uma posição jogada com objetivo | Desistir do objetivo |
+| <kbd>Enter</kbd> | A página Jogar, um torneio seu | Iniciar o torneio proposto; jogar a sua próxima partida (voltar a ela, ou retomá-la) |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Desistir de um torneio seu | Desistir; continuar jogando |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | A página Jogar, no Lichess | Aceitar o desafio recebido, senão buscar uma partida; cancelar a busca ou o desafio |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Uma partida no Lichess | Enviar o lance por correspondência em espera, confirmar *Abandonar…*; desfazer o lance em espera ou antecipado |
 | <kbd>Enter</kbd> | A página Jogar, os torneios do Lichess | Entrar na arena ou no torneio suíço mostrado (na primeira vez: autorizar no Lichess) |
@@ -583,7 +590,7 @@ bases, visões e torneios nunca são tocados. *Devolver as minhas* (ou Ctrl+Z na
 configurações uma vez.
 
 ## A página Início
-<!-- en: the-home-page ba983bfc -->
+<!-- en: the-home-page 2d6b4ff4 -->
 
 A página **Início** de uma visão reúne em cartões as páginas da visão, com o que está rodando primeiro:
 
@@ -592,7 +599,8 @@ A página **Início** de uma visão reúne em cartões as páginas da visão, co
   torneios suíços](#arenas-e-torneios-suíços)).
 - **Continuar de onde parou**, quando a visão tem o Tabuleiro: a partida do tabuleiro no lance em que está, num
   tabuleiro pequeno, de onde ela vem (a base e o número dela, o lugar dela num filtro, ou o arquivo), os comentários
-  dela, e se ela tem alterações ainda não salvas. *Retomar* (Enter) volta a ela; Ctrl+Tab lista as partidas recentes.
+  dela, e se ela tem alterações ainda não salvas. *Retomar* (Enter) volta a ela (enquanto um torneio seu espera, o Enter
+  leva ao torneio); Ctrl+Tab lista as partidas recentes.
 - O que iniciar, cada coisa com sua tecla: *Abrir um PGN…* (Ctrl+O), *Colar uma partida ou um FEN* (Ctrl+V), *Nova
   partida* (Ctrl+N), *Importar para uma base…*, *Jogar contra um engine* (a página Jogar), *Novo torneio*: os das
   páginas da visão.
@@ -600,10 +608,14 @@ A página **Início** de uma visão reúne em cartões as páginas da visão, co
 - **Recentemente**: as partidas abertas no tabuleiro; um clique reabre uma, com as alterações dela.
 - **Minhas bases**: cada uma com suas partidas e o estado da árvore de aberturas, a importação em andamento,
   *+ Importar…*, e os torneios lidos sem cópia (veja [Bases de dados](#bases-de-dados)).
+- **Contra engines**: o seu rating contra engines, a partir de 5 partidas contadas, ao lado dos ratings do Lichess
+  quando o cartão Lichess os mostra, senão sozinho; um clique abre o histórico dele (veja [Seu rating contra
+  engines](#seu-rating-contra-engines)).
 - **Lichess**: a conta, as partidas de um jogador com *Sincronizar*, as novas partidas contadas se você escolheu
   isso, as transmissões ao vivo (veja [A página Lichess](#a-página-lichess)).
 - **Em andamento**: uma partida no Lichess jogada a partir do RookStudio (*Voltar à partida*) e os desafios recebidos
-  (veja [No Lichess](#no-lichess)), o seu bot do Lichess online e a partida dele (veja [Um bot do
+  (veja [No Lichess](#no-lichess)), os torneios seus que esperam, onde cada um está, com o Enter levando ao primeiro
+  (veja [Um torneio seu](#um-torneio-seu)), o seu bot do Lichess online e a partida dele (veja [Um bot do
   Lichess](#um-bot-do-lichess)), os seus engines servindo o tabuleiro de análise do lichess.org (veja [Seu engine no
   lichess.org](#seu-engine-no-lichessorg)), a análise da partida, a da posição, uma importação, o assistente (o
   download dele, o modelo carregado, *Descarregar*), uma série de problemas, uma sessão de exercícios, um curso, um
@@ -736,19 +748,25 @@ engine são enviados com `setoption` no início de cada partida. `Threads` e `Ha
   (veja [Importar engines e ratings](#importar-engines-e-ratings)).
 
 ### Engines populares
-<!-- en: popular-engines bda147a5 -->
+<!-- en: popular-engines 0dc995fd -->
 
 *Engines populares…*, ao lado de *Adicionar…*, lista os engines mais fortes cujos autores publicam compilações para
 Linux, Windows e macOS no GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
-Stormphrax, Viridithas), cada um na última versão, com o arquivo que este processador roda (a mais rápida das
+Stormphrax, Viridithas), e o Fairy-Stockfish, que joga as variantes do Lichess (para Linux e Windows; veja [Variantes de
+xadrez](#variantes-de-xadrez)), cada um na última versão, com o arquivo que este processador roda (a mais rápida das
 compilações dele que o processador suporta: AVX2, BMI2, AVX-512, uma compilação feita para a geração Zen dele…), o
 tamanho e a licença. *Adicionar* o baixa da versão publicada pelo autor, o verifica com o hash SHA-256 que o GitHub
-publica, o extrai do arquivo compactado, o inicia uma vez (`uci`) e o adiciona à biblioteca, cada versão numa pasta
-própria na pasta `engines` do perfil; um arquivo que não inicia é substituído pela compilação seguinte. *Cancelar*
-interrompe um download, e a próxima tentativa continua de onde ele parou. A lista vem de um catálogo mantido no
-repositório do RookStudio, relido uma vez por dia; senão, vale a cópia do próprio programa. O que sai da máquina: o
-catálogo, um pedido a api.github.com por engine (guardado por um dia) e o arquivo escolhido; só enquanto a página está
-aberta ou um engine é adicionado.
+publica (ou o do catálogo, quando o GitHub não dá nenhum), o extrai do arquivo compactado, o inicia uma vez (`uci`) e o
+adiciona à biblioteca, cada versão numa pasta própria na pasta `engines` do perfil; um arquivo que não inicia é
+substituído pela compilação seguinte. *Cancelar* interrompe um download, e a próxima tentativa continua de onde ele
+parou. A lista vem de um catálogo mantido no repositório do RookStudio, relido uma vez por dia; senão, vale a cópia do
+próprio programa. O que sai da máquina: o catálogo, um pedido a api.github.com por engine (guardado por um dia) e o
+arquivo escolhido; só enquanto a página está aberta ou um engine é adicionado.
+
+Abaixo dos engines, o cartão das redes do Maia, as do adversário de estilo humano (veja [Um adversário de estilo
+humano](#um-adversário-de-estilo-humano)): as nove faixas dele, de 1100 a 1900, cada uma com o tamanho ou *no seu
+perfil*, *Baixar as nove · 11,6 MB* (ou as faixas que faltam), e *Remover…*, que diz o que sai antes de excluí-las do
+perfil.
 
 Um engine adicionado assim acompanha as novas versões dele: elas são procuradas uma vez por dia quando a página
 Engines abre (ou só quando *Engines populares…* abre, em *Preferências*), e mostradas acima da lista com *Atualizar*.
@@ -1206,7 +1224,7 @@ sobre o tabuleiro e passando por trás das peças à frente dele, enquanto a ima
 quando é solta.
 
 ### Abrir, colar e montar uma posição
-<!-- en: opening-pasting-and-setting-up-a-position b8dc5047 -->
+<!-- en: opening-pasting-and-setting-up-a-position 75b3ca00 -->
 
 - **Abrir um PGN…** lê qualquer arquivo PGN (um arquivo também pode ser solto sobre a janela), em segundo plano com
   uma barra de progresso: um arquivo de milhões de partidas leva alguns segundos, e as partidas dele são listadas numa
@@ -1227,6 +1245,8 @@ quando é solta.
   quando o rei e a torre estão onde precisam estar), a casa en passant (só atrás de um peão que acabou de avançar duas
   casas) e Chess960. O FEN abaixo acompanha o tabuleiro, e um FEN digitado ali o define. *Pronto* é oferecido assim
   que a posição pode ser jogada, e a coloca no tabuleiro.
+- **Uma partida de uma variante** (a tag `Variant` dela, uma das sete do Lichess), ou um FEN que só uma variante
+  escreve, abre pelas regras dela numa visão para estudo: veja [Variantes de xadrez](#variantes-de-xadrez).
 - *Copiar PGN* (à direita das abas dos lances) copia a partida mostrada, com as tags, os lances (as pontuações dos
   engines como comentários, quando ela as tem) e as variantes. Ctrl+S, ou *Salvar a partida em PGN…* na paleta de
   comandos, escreve o mesmo num arquivo. Os comentários, símbolos ($1 ou !?), setas e casas coloridas, relógios e
@@ -1244,9 +1264,10 @@ do `[%clk]` dos lances quando a partida os tem; senão, são reconstruídos a pa
 `10+0.1`: segundos e incremento) e do tempo de cada lance, os lances de livro não gastando nenhum.
 
 ### A análise
-<!-- en: the-analysis 1e6120de -->
+<!-- en: the-analysis 7d28eeae -->
 
-Um engine da biblioteca analisa a posição mostrada e acompanha o tabuleiro. O cartão mostra o engine dela, depois um
+Um engine da biblioteca analisa a posição mostrada e acompanha o tabuleiro (a partida de uma variante, por um engine
+que conhece a variante: veja [Variantes de xadrez](#variantes-de-xadrez)). O cartão mostra o engine dela, depois um
 botão com *Threads*, *Hash* (0: o do próprio engine) e *Linhas* (MultiPV), que um clique abre: as configurações
 próprias da análise, guardadas para a próxima vez, que não alteram nem o engine da biblioteca nem nenhum torneio (os
 outros valores de opções da biblioteca são enviados como uma partida os envia). À direita, as threads que a página
@@ -1543,7 +1564,7 @@ palavras depois dela dizem quantos lances foram contados e quais: as linhas most
 para contá-los), ou todos os lances legais depois que *Todos os lances* os avaliou.
 
 ### Lances práticos
-<!-- en: practical-moves 26da3fb5 -->
+<!-- en: practical-moves 33f281f8 -->
 
 Sob os engines, *Contra um humano de 1500, rápida* (o nível e a velocidade guardados de uma vez para a outra) procura o
 lance prático: entre os lances que o primeiro engine coloca a até 0,3 peão do seu melhor (ou, quando as tablebases
@@ -1556,8 +1577,11 @@ segundo o engine: um engine à parte, numa só thread, busca as respostas de cad
 resistem (*2 de 31*). Nunca um lance perdedor.
 
 A tabela dá cada candidato, a avaliação dele pelo engine (do ponto de vista das Brancas), a pontuação contra esse nível
-e as partidas dele ali, com o melhor do engine marcado *melhor* e o lance prático *prático*; no tabuleiro, o lance
-prático é a seta azul, o melhor do engine a cinza. Uma frase resume, fiel aos números: *O lance prático: 4.Cg5 — a 0.13
+e as partidas dele ali, com o melhor do engine marcado *melhor* e o lance prático *prático*; quando a rede do Maia da
+faixa da página Jogar está no seu perfil, uma coluna *Jogado no nível 1500* dá a parcela dos jogadores dessa faixa que
+jogariam cada candidato (*46 %*: 46 % dos jogadores de 1500 o jogariam; veja [Um adversário de estilo
+humano](#um-adversário-de-estilo-humano)), exceto no Chess960. No tabuleiro, o lance prático é a seta azul, o melhor do
+engine a cinza. Uma frase resume, fiel aos números: *O lance prático: 4.Cg5 — a 0.13
 do melhor do engine, e 58 % esperados neste nível.* Quando as partidas o mostram, ela continua com a resposta mais
 jogada do nível ao longo da linha e o que a pune, a resposta do engine a ela: *Após 4…d5 5.exd5, a resposta mais
 jogada no nível 1500 é 5…Cxd5? (46 % para as Pretas), que 6.Cxf7 pune.* Os lances práticos precisam da análise em
@@ -2666,7 +2690,7 @@ A página **Bases** guarda suas bases de partidas: a lista delas à esquerda, as
 base é uma pasta própria (`Name.fcgdb`), lida rapidamente mesmo com milhões de partidas.
 
 ### Importar partidas
-<!-- en: importing-games 3be603f2 -->
+<!-- en: importing-games 2f19fd8b -->
 
 *Nova base* cria uma, nomeada ali mesmo; *Adicionar uma base…* lista uma pasta de base criada em outro lugar, com os
 arquivos deixados onde estão. *Importar para esta base…* recebe um arquivo PGN, ou um arquivo `.zst`, `.gz` ou `.zip`
@@ -2687,6 +2711,9 @@ lidas antes disso ficam mantidas. Depois a árvore de aberturas da base é const
 
 Um arquivo cujos bytes não são texto (um programa, uma imagem, um arquivo compactado que a importação não conhece) é
 recusado antes de ser lido como PGN: nada é importado, e uma base nova criada para ele não é mantida.
+
+As partidas das variantes do Lichess (a tag `Variant` delas) são importadas pelas regras delas e mantêm a variante: veja
+[Variantes de xadrez](#variantes-de-xadrez).
 
 Um arquivo EPD ou FEN (`.epd`, `.fen`) também é aceito, importado ou solto na página: cada posição vira uma partida que
 começa nela, com as operações mantidas: `id` como o evento da partida, os comentários `c0` a `c9` e as outras operações
@@ -2779,11 +2806,11 @@ cabeçalhos delas, **N** as limpa (veja [Limpar uma partida](#limpar-uma-partida
 alterações, e as partidas copiadas são retiradas da nova base delas.
 
 ### Colunas da lista
-<!-- en: columns-of-the-list bfa8be06 -->
+<!-- en: columns-of-the-list 05ca1fbf -->
 
 *Colunas…*, acima da lista, mostra ou oculta as colunas que não estão lá por padrão: local, rodada, anotador, abertura,
-controle de tempo, notas, Elo médio. Cada base guarda as próprias colunas, a ordem e as larguras delas, como você as
-deixar.
+controle de tempo, notas, Elo médio, a variante (veja [Variantes de xadrez](#variantes-de-xadrez)). Cada base guarda
+as próprias colunas, a ordem e as larguras delas, como você as deixar.
 
 ### Marcas e posições críticas
 <!-- en: marks-and-critical-positions 538f0092 -->
@@ -2980,17 +3007,18 @@ ultrapassado no total das partidas dele. Um torneio rápido ou blitz segue as re
 conta só nos pontos.
 
 ### Buscar
-<!-- en: searching 085ab265 -->
+<!-- en: searching b5a8ab5d -->
 
 *Buscar* (Ctrl+F) abre o painel de busca ao lado da lista, em sete abas (Ctrl+Page Down e Ctrl+Page Up passam de uma
 à outra); a lista acompanha cada critério enquanto ele é digitado:
 
 - **Cabeçalhos**: um jogador e a cor dele, o adversário, o evento, os anos, os códigos ECO, o Elo mínimo dos dois
-  jogadores, o resultado; as palavras dos comentários (*todas as palavras* ou *uma delas*, *Palavras inteiras* ou não,
-  sem contar acentos e maiúsculas), partidas *Com* comentários, variantes ou um símbolo escolhido na lista, o anotador
-  e a rodada, o número mínimo e máximo de lances, o *Elo médio* mínimo dos dois jogadores, as *Surpresas* (o jogador de
-  Elo mais baixo venceu por pelo menos tantos pontos, 200 de início), e o material *No fim* (um final de torres, de
-  damas, de peças menores ou de peões, bispos de cores opostas); *Só partidas danificadas*;
+  jogadores, o resultado, a variante de xadrez (xadrez padrão, Chess960 ou uma das variantes do Lichess, veja [Variantes
+  de xadrez](#variantes-de-xadrez)); as palavras dos comentários (*todas as palavras* ou *uma delas*, *Palavras
+  inteiras* ou não, sem contar acentos e maiúsculas), partidas *Com* comentários, variantes ou um símbolo escolhido na
+  lista, o anotador e a rodada, o número mínimo e máximo de lances, o *Elo médio* mínimo dos dois jogadores, as
+  *Surpresas* (o jogador de Elo mais baixo venceu por pelo menos tantos pontos, 200 de início), e o material *No fim*
+  (um final de torres, de damas, de peças menores ou de peões, bispos de cores opostas); *Só partidas danificadas*;
 - **Posição**: a posição da página Tabuleiro, ou uma montada (*Posicionar as peças…*): as partidas dela são
   encontradas em segundo plano, e as que não podem chegar a ela (pelos peões, pelo material) ficam de fora sem ser
   reproduzidas; *Entre os lances* e *Nas variantes também* (as escritas nas partidas anotadas, uma partida encontrada
@@ -3869,11 +3897,12 @@ dicas da mesma forma (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-ca
 vai para o Lichess é informado onde você escolhe.
 
 ### A revisão do dia
-<!-- en: the-days-review b71a235b -->
+<!-- en: the-days-review 7a6b13a2 -->
 
 *A revisar hoje* conta o que cada tipo de treino tem pendente hoje, cada um com a sua repetição espaçada (FSRS), numa só
 fila: os erros das suas partidas (veja [Seus erros como exercícios](#seus-erros-como-exercícios)), com os lances
-errados numa visita guiada e os lances de *Adivinhar os lances* que ficaram sem ponto, as posições dos seus repertórios
+errados numa visita guiada, os lances de *Adivinhar os lances* que ficaram sem ponto e as táticas que um engine lhe
+deixou e você perdeu (veja [Táticas a encontrar](#táticas-a-encontrar)), as posições dos seus repertórios
 (o treino delas continua na página Aberturas, veja [Treinar um repertório](#treinar-um-repertório)), os problemas e os
 finais que você errou, as perguntas dos cursos que você errou (veja [Cursos](#cursos)), as posições em que uma partida
 jogada com objetivo deu errado (veja [Jogar uma posição](#jogar-uma-posição)) e os exercícios de cálculo que você errou
@@ -4456,7 +4485,7 @@ Lichess. Ela precisa de um engine de análise; nada mais é pedido ao Lichess. S
 *Preferências* > *Teclas*.
 
 ### Finais contra as tablebases
-<!-- en: endgames-against-the-tables 424463f5 -->
+<!-- en: endgames-against-the-tables cb479870 -->
 
 A parte **Finais** é um catálogo de finais a ganhar ou a segurar, jogados contra as tablebases: dezoito deles em quatro
 grupos. *Mates elementares*: a dama, a torre, os dois bispos, bispo e cavalo. *Peões*: a oposição, a regra do quadrado,
@@ -4476,6 +4505,16 @@ resiste por mais tempo (com as tablebases Syzygy, o mais longo até a próxima c
 igualmente longos, o que lhe deixa menos boas respostas). Acima da pergunta: o veredicto das tablebases agora (*As
 tablebases: as brancas ganham*), e a que distância, os lances até o mate quando o Lichess os conhece, senão os lances no
 máximo antes de uma captura ou de um lance de peão.
+
+A coluna também oferece o adversário, guardado para os próximos finais. Defendendo um final que você ganha, *O
+defensor*: *as tablebases, a resistência mais longa*; *como um humano, Maia 1500*, o lance que um jogador da faixa da
+página Jogar jogaria, erros incluídos, para que a vitória seja jogada até o fim como contra uma pessoa (a rede dele no
+seu perfil, veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano); senão as tablebases defendem, e o
+cartão o informa); ou *chances práticas*, entre os lances que mantêm o resultado das tablebases, aquele que lhe deixa
+mais respostas que jogam a vitória fora. Atacando um final que você segura, *O atacante*: *as tablebases, menos
+maneiras de segurar*, ou *chances práticas*, o lance que lhe deixa mais respostas que perdem (veja [Chances
+práticas](#chances-práticas)). As chances práticas pesam cada resposta nas tablebases do seu disco; com as tablebases
+online do Lichess, as tablebases jogam.
 
 - **Ctrl+Z**: desfazer o seu último lance e a resposta das tablebases.
 - **Alt+H**: a próxima dica (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento (o
@@ -4621,27 +4660,40 @@ perfil guarda os níveis obtidos e quando, se eles estão ocultos, o que a pági
 vistos: um dia contado uma vez fica, já que alguns registros só guardam o último dia.
 
 ## A página Jogar
-<!-- en: the-play-page 7168b30b -->
+<!-- en: the-play-page 2d5c7900 -->
 
-A página **Jogar** tem duas partes: *Contra um engine*, uma partida contra um engine da sua biblioteca jogada na página
-Tabuleiro, e *No Lichess*, as suas partidas do Lichess jogadas a partir do RookStudio (veja [No Lichess](#no-lichess))
-e as arenas e os torneios suíços do Lichess (veja [Arenas e torneios suíços](#arenas-e-torneios-suíços)); a parte
-mostrada por último volta. Ela fica na barra lateral depois da página Treino, nas visões *Estudo* e *Tudo*. Uma
-visão que você criou antes dela não muda sozinha: a página Início oferece uma vez adicioná-la à visão mostrada
-(*Adicioná-la a …*, ou *Agora não*), e enquanto isso o Ctrl+K *Jogar contra um engine* (ou *Jogar no Lichess*) leva até
-lá, assim como *Jogar contra um engine* na página Início e *A página Jogar* no cartão *Jogar uma partida…* da página
-Tabuleiro. Contra um engine, nada sai da máquina: o engine roda nela. Enquanto uma das suas partidas é jogada ao vivo
-no Lichess, a página o informa e não inicia nenhuma partida contra um engine (veja [Jogo limpo](#jogo-limpo)).
+A página **Jogar** tem três partes: *Contra um engine*, uma partida contra um engine da sua biblioteca ou um adversário
+de estilo humano, jogada na página Tabuleiro; *Um torneio*, um torneio seu entre engines (veja [Um torneio
+seu](#um-torneio-seu)); e *No Lichess*, as suas partidas do Lichess jogadas a partir do RookStudio (veja [No
+Lichess](#no-lichess)) e as arenas e os torneios suíços do Lichess (veja [Arenas e torneios
+suíços](#arenas-e-torneios-suíços)); a parte mostrada por último volta. Ela fica na barra lateral depois da página
+Treino, nas visões *Estudo* e *Tudo*. Uma visão que você criou antes dela não muda sozinha: a página Início oferece uma
+vez adicioná-la à visão mostrada (*Adicioná-la a …*, ou *Agora não*), e enquanto isso o Ctrl+K *Jogar contra um engine*
+(ou *Jogar no Lichess*) leva até lá, assim como *Jogar contra um engine* na página Início e *A página Jogar* no cartão
+*Jogar uma partida…* da página Tabuleiro. Contra um engine, nada sai da máquina: o engine roda nela. Enquanto uma das
+suas partidas é jogada ao vivo no Lichess, a página o informa e não inicia nenhuma partida contra um engine (veja [Jogo
+limpo](#jogo-limpo)).
 
 ### Contra um engine
-<!-- en: against-an-engine 62bdf04e -->
+<!-- en: against-an-engine 9099f656 -->
 
-A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* (Enter).
+A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* (Enter). O adversário, a força e as
+aberturas dele ficam à esquerda; você, o objetivo, o handicap, as ajudas e o seu rating à direita, com *Jogar* embaixo.
 
-- **O adversário**: um engine da sua biblioteca, com as forças que ele aceita.
+- **O adversário**: um engine da sua biblioteca, com as forças que ele aceita; um que não joga as regras escolhidas fica
+  em cinza, com o motivo (*Gaia 4.5.1 joga só xadrez e Chess960*).
+- **O modo de jogar dele**, chips abaixo dele: *Um engine*, o melhor lance na força dele; *Como um humano*, as redes do
+  Maia no lugar do engine (veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano)); *Por chances
+  práticas*, com força total, o mais difícil dos bons lances dele (veja [Chances práticas](#chances-práticas));
+  *Deixando táticas para você*, na força dele, de vez em quando um lance que lhe deixa uma tática (veja [Táticas a
+  encontrar](#táticas-a-encontrar)). Um modo que as regras desligam fica em cinza, com o motivo. Sem nenhum engine na
+  biblioteca, os chips continuam aparecendo: *Como um humano* não precisa de nenhum.
 - **A força dele**: o Elo que ele busca (`UCI_Elo`, com `UCI_LimitStrength`), na escala dele: uma indicação, não um
   rating FIDE. Um engine sem essa configuração joga em vez disso um número de nós por lance, de 1 a um milhão, menos
-  para um jogo mais fraco. *Força total* o deixa no melhor dele, seja qual for o limite da ficha dele.
+  para um jogo mais fraco. *Força total* o deixa no melhor dele, seja qual for o limite da ficha dele. *No seu nível*,
+  acima do controle deslizante, ajusta o Elo ao seu rating contra engines e o acompanha (veja [Seu rating contra
+  engines](#seu-rating-contra-engines)). Como um humano, as faixas do Maia tomam o lugar do controle deslizante; por
+  chances práticas, o engine joga com força total.
 - **O estilo dele: as aberturas**, o que ele joga antes dos próprios lances: *As dele* (sem livro); *As suas bases* (os
   lances mais jogados ali, em todas as suas bases com árvore de aberturas ou numa delas); *Seu repertório* (os lances
   contra os quais você se preparou, depois o engine; você joga com a cor do repertório, que escolhê-lo define); *As
@@ -4649,38 +4701,233 @@ A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* 
   como a que preparar uma partida contra ele cria, veja [Preparar uma partida](#preparar-uma-partida)); *Um livro da
   biblioteca* (um livro Polyglot ou CTG da página Livros, sem os lances a evitar). *Variar* escolhe ao acaso entre os
   lances jogados pelo menos 5 vezes, tão frequentemente quanto foram jogados (os lances de um livro tão frequentemente
-  quanto os pesos dele dizem, os de um repertório com a mesma frequência); desmarcado, o lance mais jogado, primeiro o lance principal de um livro. Quando
-  as aberturas dele não têm mais lance para a posição, o engine joga até o fim. O estilo dele são as aberturas: as
-  configurações próprias do engine ficam na ficha dele. Com um handicap, as aberturas encontram posições que não têm,
-  e o engine joga desde o primeiro lance.
-- **Você**: brancas, pretas ou ao acaso; o relógio, minutos e um incremento, *O mesmo para os dois* ou, desmarcado, o
-  do próprio engine (tempo desigual); a partir da posição inicial, ou da posição da página Tabuleiro.
-- **O handicap**: o que o engine dá no início: nada, o peão f, o cavalo b, a torre a (com o roque desse lado) ou a
-  dama; uma peça que ele não tem onde ela começa fica em cinza, e o Chess960 não tem nenhum. *Voltar um lance*
+  quanto os pesos dele dizem, os de um repertório com a mesma frequência); desmarcado, o lance mais jogado, primeiro o
+  lance principal de um livro. Quando as aberturas dele não têm mais lance para a posição, o engine joga até o fim. O
+  estilo dele são as aberturas: as configurações próprias do engine ficam na ficha dele. Com um handicap, as aberturas
+  encontram posições que não têm, e o engine joga desde o primeiro lance. No Chess960 e nas variantes, só as dele:
+  nenhuma base ou livro tem as posições iniciais deles.
+- **Você**: brancas, pretas ou ao acaso; o controle de tempo, um chip (*15 + 10*, *40 lances em 90 min, depois 30 min +
+  30 s*, *10 s por lance*…) ou *Outro…*, *O mesmo para os dois* ou, desmarcado, o do próprio engine (tempo desigual),
+  veja [Controles de tempo](#controles-de-tempo); *Ele pensa no seu tempo (ponder)*, para *Um engine*, desligado de
+  início. **A partir de**: *a posição inicial*, *a posição do Tabuleiro*, ou *uma partida de peões*, reis e peões nas
+  casas habituais para a técnica dos finais de peões: *Oito peões contra oito*, *Seis contra seis, o centro aberto*,
+  *Três contra três numa ala*, *Quatro contra três numa ala*, *Quatro contra três, um peão na outra ala*. **As regras**:
+  *Xadrez*, *Chess960* (ao acaso a cada partida, ou pelo número), ou uma das sete variantes do Lichess (veja [Variantes
+  de xadrez](#variantes-de-xadrez)).
+- **O handicap**: o que o engine dá no início: nada, o peão f, o cavalo b, a torre a (com o roque desse lado) ou a dama;
+  uma peça que ele não tem onde ela começa fica em cinza, e o Chess960 e as variantes não têm nenhum. *Voltar um lance*
   (permitido, a menos que desmarcado) e *Dicas* (3 por partida) também são handicaps, contados.
 - **O aviso**: *Avisar-me antes de um lance perdedor*, desligado de início, retém um lance que perde 2 peões ou mais em
   relação ao melhor, ou muda o resultado a esperar, antes que o engine o veja (veja [A partida contra o
   engine](#a-partida-contra-o-engine)). Ele fica em cinza enquanto uma das suas partidas é jogada no Lichess, e uma
   partida no Lichess, ranqueada ou não, nunca o tem (jogo limpo). Ctrl+K *Avisar-me antes de um lance perdedor*, ou
   *Parar de me avisar antes de um lance perdedor*.
+- **As observações dele**: *As observações dele durante a partida*, desligado de início, deixa o engine falar durante a
+  partida (veja [As observações do adversário](#as-observações-do-adversário)).
 - **O objetivo**: *Nenhum: uma partida*, ou uma posição a jogar até o fim com um objetivo, com cada um dos seus lances
   avaliado (veja [Jogar uma posição](#jogar-uma-posição)).
+- **Seu rating contra engines**, acima de *Jogar*, e *Contar esta partida*: uma partida que pode contar fica marcada de
+  início, com voltar lances, dicas, aviso e observações então bloqueados, em cinza no cartão do handicap (veja [Seu
+  rating contra engines](#seu-rating-contra-engines)).
 
-A partida conta no orçamento de núcleos (os threads do engine, como numa partida jogada a partir do tabuleiro); a
-página informa quando a máquina está cheia.
+A partida conta no orçamento de núcleos (as threads do engine, como numa partida jogada a partir do tabuleiro; a única
+thread do Maia); a linha ao lado de *Jogar* o informa (*ocupadas também no seu tempo (ponder)* quando ele faz ponder), e
+a página informa quando a máquina está cheia.
+
+### Controles de tempo
+<!-- en: time-controls 5a164232 -->
+
+A linha *Controle de tempo* do cartão **Você** da página Jogar tem os seus chips: *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30*
+(minutos, depois segundos acrescentados por lance), o clássico *40 lances em 90 min, depois 30 min + 30 s*, e *10 s por
+lance*. **Outro…** abre um editor abaixo deles:
+
+- **Períodos**, três no máximo: *Período 1*, tantos *lances em* tantos minutos, mais segundos por lance; 0 lances, *(o
+  resto) em*: o resto da partida. *+ Um período* acrescenta um (o anterior passa então a contar 40 lances, se durava até
+  o fim), *Remover* tira um. O que sobra de um período passa para o seguinte; um último período que conta lances se
+  repete.
+- **Depois de cada lance**: *um incremento*, os segundos acrescentados depois do lance, ou *um atraso*: o relógio espera
+  esse número de segundos a cada lance antes de descontar, e o tempo não usado não é ganho.
+- **Ou** *um tempo fixo por lance · 10 s*, os segundos no campo ao lado: o engine usa esse tempo a cada lance, nem mais,
+  nem menos.
+
+O que é definido ali vira o primeiro chip, guardado para a próxima vez. *O mesmo para os dois*, desmarcado, dá ao engine
+um controle de tempo próprio: duas linhas, *O seu controle de tempo* e *O do engine*, cada uma com os seus chips; o
+tempo desigual também é um handicap. Com um tempo fixo por lance para os dois, *Você também: 10 s por lance (senão sem
+relógio)*: marcado, cada um dos seus lances tem esse tempo, e um lance que passa dele perde por tempo; desmarcado, você
+joga sem relógio.
+
+Durante a partida, o relógio de cada lado fica na faixa dele; um lado sem relógio não tem nenhum, e um relógio parado
+fica cinza. Com períodos ou um atraso, uma linha sob o tabuleiro diz onde você está: *Período 1: 40 lances em 1 h 30 ·
+lance 12, faltam 29 lances · depois 30 min + 30 s por lance*, e o atraso quando há um. Um relógio DGT acompanha a
+partida, parado durante um atraso e durante a pausa (veja [Tabuleiros eletrônicos](#tabuleiros-eletrônicos)).
+
+O engine é informado do que o UCI prevê: os lances que faltam até o próximo controle (`movestogo`); com um atraso, o
+tempo restante dele mais o atraso deste lance e nenhum incremento, que é o que ele pode gastar antes que a bandeira dele
+caia; com um tempo fixo, `movetime`. Um engine com um tempo fixo por lance nunca perde por tempo: atrasado, ele é
+mandado parar, e o lance dele é aceito.
+
+*Ele pensa no seu tempo (ponder)*, no cartão **Você** para *Um engine*, o faz buscar na resposta que ele espera enquanto
+você pensa: mais forte com o mesmo controle de tempo, com as threads dele ocupadas nesse meio-tempo. A faixa dele diz
+*pensa no seu tempo*, o cartão da partida *Sua vez · Gaia 4.5.1 pensa no seu tempo*; o que ele espera e o que encontra
+nunca são mostrados. Um engine sem a configuração `Ponder` não faz ponder, nem um que não diz qual resposta espera
+(alguns não dizem com força limitada). O Maia não busca: o controle de tempo não o torna nem mais forte nem mais fraco.
+As chances práticas e as táticas deixadas tiram o tempo delas do tempo do engine, e nenhuma das duas faz ponder.
+
+A partida escreve o controle de tempo dela como o padrão PGN faz: `TimeControl` `180+2`, `40/5400:1800+30` (períodos, em
+segundos), `1/10` (um tempo fixo por lance), `-` para um lado sem relógio, `WhiteTimeControl` e `BlackTimeControl`
+quando os lados diferem; `TimeDelay` `5` para um atraso (`0:30` quando os atrasos dos períodos diferem). Com períodos ou
+um atraso, cada lance leva o relógio dele (`[%clk]`), para que a partida terminada ainda mostre os relógios. Um torneio
+seu usa os mesmos chips para as suas partidas (veja [Um torneio seu](#um-torneio-seu)).
+
+### Um adversário de estilo humano
+<!-- en: a-human-like-opponent 46958471 -->
+
+*Como um humano*, entre os modos de jogar do cartão do adversário da página Jogar, coloca o Maia no lugar do engine:
+nove pequenas redes, uma por faixa de rating do Lichess de 1100 a 1900, cada uma aprendida pelos autores dela (CSSLab,
+licença GPL-3.0) com as partidas dos jogadores dessa faixa. Ele joga o lance que um jogador dessa faixa jogaria, erros
+incluídos, e sempre o mesmo lance na mesma posição. Ele não busca: nenhum engine e nenhuma placa de vídeo necessários,
+um lance em poucos milissegundos numa thread, lido e calculado pelo próprio RookStudio. Medido em partidas do Lichess de
+cada faixa, o lance dele é o jogado mais ou menos uma vez em duas; as faixas mais baixas são as menos previsíveis.
+
+- **A força dele**: os chips das faixas, *1100* a *1900*, no lugar do controle deslizante. A faixa proposta é a mais
+  próxima do seu rating contra engines, senão do seu rating de rápidas do Lichess, senão 1500 (o cartão diz qual). *No
+  seu nível*, antes dos chips, o mantém na faixa mais próxima do seu rating, que ele então acompanha depois de cada
+  partida contada; o chip de uma faixa o desativa (veja [Seu rating contra engines](#seu-rating-contra-engines)). São
+  ratings do Lichess: os dos jogadores com cujas partidas cada faixa aprendeu.
+- **As redes dele**: nenhuma vem com o programa. Enquanto a da faixa falta, o cartão da força as oferece no lugar:
+  *Baixar as nove · 11,6 MB* (Enter), ou *Só 1500 · 1,26 MB*; *Jogar* espera por ela e diz por quê. Elas vêm de
+  github.com/CSSLab, e nada mais é enviado; cada arquivo é verificado pelo SHA-256 dele e guardado na pasta
+  `networks/maia` do perfil. O seletor de engines também tem o cartão delas (veja [Engines
+  populares](#engines-populares)): cada faixa, o tamanho ou *no seu perfil*, e *Remover…*, que diz o que sai antes de
+  excluí-las.
+- **Na partida**: cerca de um segundo antes de cada lance dele (um quadragésimo do tempo restante dele quando isso é
+  menos, para que ele nunca perca por tempo), com o relógio dele correndo o tempo todo; as aberturas dele como
+  escolhidas (*As dele*: as aberturas próprias da faixa dele desde o primeiro lance). Quando lhe oferecem empate, ele
+  aceita quando espera menos de cerca de um terço do ponto, ou nada melhor que a igualdade depois de 20 lances jogados.
+  Ele não faz ponder nem tem *Jogar agora*. O cartão da partida diz *Contra Maia 1500 · como um jogador de 1500*, e a
+  tag `Strength` da partida é `Maia 1500`.
+- **Em outros lugares**: nos finais do treino, o defensor de um final ganho pode ser *como um humano, Maia 1500* (veja
+  [Finais contra as tablebases](#finais-contra-as-tablebases)); os lances práticos do Tabuleiro ganham uma coluna
+  *Jogado no nível 1500*, a parcela dos jogadores da faixa que jogariam cada candidato (*46 %*: 46 % dos jogadores de
+  1500 o jogariam), quando a rede dela está no seu perfil (veja [Lances práticos](#lances-práticos)). As chances
+  práticas pesam as suas respostas com ela (veja [Chances práticas](#chances-práticas)).
+
+O Ctrl+K *Jogar contra um adversário de estilo humano* abre a página Jogar com ele. O que sai da máquina: os arquivos
+baixados, com o seu clique; nada durante uma partida.
+
+### Chances práticas
+<!-- en: practical-chances 19a67022 -->
+
+*Por chances práticas*, entre os modos de jogar do cartão do adversário, faz o engine jogar com força total, mas
+escolher, entre os lances dele igualmente bons, o mais difícil para você enfrentar: num final igualado, dezenas de
+lances mantêm 0,00, e ele joga aquele que lhe deixa mais respostas que perdem.
+
+- **Os lances dele**: os que ficam a até 0,10 peão do melhor dele, ou, com 5 peças ou menos e tablebases no seu disco,
+  os que mantêm o resultado das tablebases. Para cada um, as suas respostas são buscadas: uma que fica um peão ou mais
+  atrás da sua melhor resposta, ou que muda o resultado das tablebases, perde.
+- **As suas respostas pesadas**: com a rede do Maia da sua faixa no seu perfil (veja [Um adversário de estilo
+  humano](#um-adversário-de-estilo-humano)), cada resposta conta pela parcela dos jogadores do seu nível que a jogariam;
+  sem ela, cada uma conta um, e uma ameaça direta pesa demais (um peão atacando um cavalo: toda resposta, exceto o lance
+  do cavalo, perde). O cartão da força então oferece a rede no lugar, *Baixá-la · 1,26 MB* (Enter); fora isso, nada é
+  baixado para ela.
+- **Enquanto não está pior** (−0,30 ou melhor): nada de repetir uma posição da partida, de empate morto (pelas regras,
+  ou pelas tablebases depois de uma captura) ou de material devolvido, desde que outro lance dele o evite. Pior, ele
+  joga o melhor lance dele; ganhando (um mate, ou uma vitória pelas tablebases), ele também joga o melhor lance, para
+  que uma vitória seja convertida, e não arrastada.
+- **O tempo dele**: o que ele usaria para o lance de qualquer jeito, um terço para encontrar os lances tão bons quanto o
+  melhor (10 linhas no máximo), o resto para pesar as suas respostas a 8 deles no máximo; com as tablebases, um
+  instante. Ele não pensa no seu tempo; *Jogar agora* joga a melhor escolha pesada até ali.
+
+Ele precisa de um engine com a configuração `MultiPV`: sem ela, o cartão o informa, e o engine joga o melhor lance dele.
+A força dele é a força total: nenhum controle deslizante, nenhum nível a escolher no fim, e a partida não conta para o
+seu rating; a tag `Strength` dela é `full, practical chances`. *Jogar esta posição contra o engine* mantém esse modo de
+jogar. Nos finais do treino, as chances práticas podem ser o adversário, com tablebases no seu disco: o defensor de um
+final ganho (entre os lances que mantêm o resultado das tablebases, aquele que lhe deixa mais maneiras de jogar a
+vitória fora) ou o atacante de um final empatado (o lance que lhe deixa mais respostas que perdem), veja [Finais contra
+as tablebases](#finais-contra-as-tablebases). Ctrl+K *Jogar contra um engine que joga por chances práticas*.
+
+### Táticas a encontrar
+<!-- en: tactics-left-to-find 207aed52 -->
+
+*Deixando táticas para você*, entre os modos de jogar do cartão do adversário, faz o engine jogar na força dele (o
+controle deslizante vale) e, de vez em quando, um lance que parece sólido mas lhe deixa uma tática: um único lance seu
+ganha. Nada diz quando, durante a partida; o cartão da partida diz só que ele o faz (*deixando táticas para você: média,
+no máximo uma por partida*).
+
+- **A tática**: *fácil*, o lance vencedor captura uma peça deixada sem defesa, ou dá mate; *média*, um xeque ou uma
+  captura que inicia uma combinação; *difícil*, um lance tranquilo. Só o tipo escolhido é deixado.
+- **Quantas**: *no máximo uma por partida*, ou *sempre que puder (no máximo uma a cada 8 lances)*.
+- **Quando**: só numa partida disputada (a avaliação dele dentro de 2 peões), do lance 10 ao lance 40. Um dos lances
+  dele se qualifica quando parece sólido à primeira vista (a até um peão do melhor, a um lance de profundidade) e depois
+  dele o seu melhor lance ganha 2 peões ou mais enquanto o seguinte ganha 0,5 no máximo. Nem uma recaptura na casa que
+  acabou de ser tomada, nem a fuga de um xeque com três lances ou menos: qualquer um encontra essas.
+- **O tempo dele**: o engine de análise verifica os lances dele, numa thread (sem ele, o próprio programa do adversário
+  com força total), no tempo do próprio engine: no máximo metade do tempo que o lance levaria, descontado do relógio
+  dele. Ele não pensa no seu tempo. Um engine para as verificações sem a configuração `MultiPV` não consegue pesá-los: a
+  partida continua sem táticas, e o cartão diz por quê.
+
+Medido em 30 partidas do Lichess: 0,7 ocasião por lado e por partida, na maioria difíceis ou médias; uma fácil é rara.
+Num controle de tempo rápido, as verificações têm menos tempo, e aparecem menos táticas.
+
+No fim, sob o resultado: *Ele lhe deixou 2 táticas: encontradas 1, perdidas 1*, uma linha para cada (*Lance*, *Ele
+jogou*, *O lance vencedor* e o que ele ganha, *Você*: *encontrado*, ou o seu lance e a avaliação dele, *errado*); um
+clique, ou ↓ e depois Enter, abre a posição dela no Tabuleiro, com o lance vencedor como variante e a linha dele. Se
+nenhuma do tipo escolhido apareceu: *Nenhuma chance desse tipo apareceu nesta partida.* Cada uma perdida vira um cartão
+da revisão do dia, como os seus erros: a posição dela, onde um único lance ganha (veja [A revisão do
+dia](#a-revisão-do-dia)). A partida salva tem um comentário depois de cada uma (*Deixado de propósito: 30.Txg6 ganhava
+uma peça (+3.10).*), as linhas vencedoras das perdidas como variantes, e as tags `Chances` e `ChancesFound`, com as
+contagens delas.
+
+A partida não é contada para o seu rating (ele erra de propósito); os resultados dela são contados à parte sob o fim (*1
+partida deixando táticas para você, contada à parte: encontradas 1 de 2.*). Nenhuma tática é deixada numa posição jogada
+com objetivo, nem numa variante. Ctrl+K *Jogar contra um engine que deixa táticas para você*.
+
+### As observações do adversário
+<!-- en: the-opponents-remarks 321ac96e -->
+
+*As observações dele durante a partida*, no cartão do handicap da página Jogar (desligado de início), faz o adversário
+falar durante a partida: frases curtas próprias dele, sob o nome dele acima do tabuleiro.
+
+- **A abertura**, uma vez, nos primeiros quinze lances, quando o catálogo lhe dá nome, e só a partir da posição inicial
+  habitual: *Modern Defense: uma escolha combativa. Gosto disso.*
+- **Um bom lance seu elogiado**: o único que segura (o segundo melhor um peão ou mais pior, numa partida ainda não
+  decidida), um sacrifício que funciona (1,5 peão entregue ou mais, a avaliação a até 0,3 da melhor), ou uma tática que
+  ele lhe deixou, encontrada (veja [Táticas a encontrar](#táticas-a-encontrar)): *Bem visto, Cc7+: um garfo.* Nunca uma
+  recaptura, nem a fuga de um xeque com três lances ou menos.
+- **O humor dele**, depois do lance dele, quando a própria avaliação dele cruza um peão ou três, num sentido ou no
+  outro, às vezes com um fato da posição: *Meu peão passado em d3 pode ir longe. As coisas estão indo do meu jeito.*
+- **Um aviso**, depois do lance dele, quando as dicas são permitidas na partida: uma peça sua que ele poderia ganhar, ou
+  um mate que ele ameaça; nomeando a peça, nunca o lance: *Cuidado, nada defende o seu cavalo em c3.*
+
+No máximo uma a cada três lances seus, nenhuma enquanto o seu relógio tem menos de 30 segundos; depois de um lance que
+lhe deixa uma tática, nada até você responder. Uma observação fica sob o nome dele durante dois lances seus, ou até a
+seguinte; o cartão da partida guarda as três últimas, cada uma com o lance e o tipo dela (*12. o humor dele*). Nada
+delas é escrito na partida salva, falado ou tocado como som. O Ctrl+K *Desligar as observações dele* (ou *Ligar as
+observações dele*) age durante uma partida a partir do próximo lance dele, e também marca a caixa da página Jogar.
+
+Elas são uma ajuda: *Contar esta partida* marcado as bloqueia, e uma partida que poderia contar não conta com elas (*Não
+contada: as observações dele durante a partida são uma ajuda.*; o cartão da partida: *não contada: as observações dele
+são uma ajuda*). Nunca enquanto uma das suas partidas é jogada no Lichess, nem numa variante (as frases delas são feitas
+a partir de fatos do xadrez). Sem modelo de linguagem: os fatos vêm dos detectores do comentário, o humor da própria
+busca do engine (da expectativa do Maia sobre a partida), o elogio do engine de análise, que pesa os seus lances
+enquanto você pensa, numa thread, 3 segundos no máximo; sem um engine de análise, só uma tática encontrada é elogiada.
 
 ### A partida contra o engine
-<!-- en: the-game-against-an-engine 30bd67c2 -->
+<!-- en: the-game-against-an-engine f47f65ac -->
 
-*Jogar* leva a partida para a página Tabuleiro, numa visão para estudo: o tabuleiro girado para o seu lado, os
-relógios correndo nas faixas dos jogadores (a do engine com a força dele), e sobre a coluna o cartão da partida: de
-quem é a vez, *Oferecer empate*, *Abandonar…*, *Voltar · Ctrl+Z*, *Dica · Alt+H (restam 3)*, *Parar*.
+*Jogar* leva a partida para a página Tabuleiro, numa visão para estudo: o tabuleiro girado para o seu lado, os relógios
+correndo nas faixas dos jogadores (a do engine com a força dele), e sobre a coluna o cartão da partida: o adversário e a
+força dele (*Contra Gaia 4.5.1 · Elo 1600*), o controle de tempo e as aberturas dele, de quem é a vez, depois *Jogar
+agora · Alt+M* enquanto o engine busca, *Pausar · P*, *Oferecer empate*, *Abandonar…*, *Voltar · Ctrl+Z*, *Dica · Alt+H
+(restam 3)*, *Parar*. Uma partida de torneio nomeia o torneio e a rodada (*Torneio de dezembro · rodada 3*); uma partida
+contada o informa (*Contada para o seu rating contra engines: sem voltar lances, sem dicas, sem aviso, sem observações;
+as ajudas voltam com o resultado.*).
 
 - Jogue os seus lances no tabuleiro, ou digite-os: a primeira letra de um lance abre o campo, Enter o joga.
 - **As ajudas ficam ocultas até o fim**: as abas Análise, Árvore, Referências e Perguntas, a análise (Alt+A), a
   ameaça, a análise da partida (Alt+G), as tablebases e o assistente. O engine também não mostra nada da busca dele:
   as avaliações dele vêm com a partida terminada. *Mostrá-las*, no cartão ou no lugar de uma aba, as devolve durante a
-  partida, que fica então marcada *com ajudas*.
+  partida, que fica então marcada *com ajudas*; uma partida contada não tem *Mostrá-las*.
 - *Voltar* (Ctrl+Z) volta o seu último lance e a resposta do engine, ou o seu lance enquanto o engine pensa, com os
   relógios como estavam antes: contado, e escrito na partida.
 - *Dica* (Alt+H): na sua vez, a escada de dicas a partir de um segundo de busca do engine de análise (veja [Dicas, uma
@@ -4697,42 +4944,126 @@ quem é a vez, *Oferecer empate*, *Abandonar…*, *Voltar · Ctrl+Z*, *Dica · A
   diz *Jogado apesar do aviso.* depois dele. Um lance jogado antes que a busca seja profunda o bastante espera por ela
   1,5 segundo no máximo (*O seu lance é pesado antes que o engine o veja…*), com o seu relógio correndo. O cartão
   conta os avisos até agora.
+- *Jogar agora* (Alt+M, ou Ctrl+K *Fazer o engine jogar agora*), enquanto o engine busca: ele para a busca e joga na
+  hora o melhor lance que encontrou; o tempo que ele usou continua usado.
+- *Pausar* (P, ou Ctrl+K *Pausar a partida*): os dois relógios param, e uma faixa sobre o tabuleiro diz desde quando
+  (*Em pausa · os dois relógios parados há 4 s · P ou Retomar continua*). A busca do engine para, e recomeça na mesma
+  posição quando você retoma, com o relógio dele como estava: o tempo que ele tinha usado, como o seu, continua usado.
+  Nada é jogado nesse meio-tempo, nem voltar lances, dica ou oferta de empate. P de novo, *Retomar · P* ou Ctrl+K
+  *Retomar a partida* continua. Uma partida contada oculta o tabuleiro durante a pausa, como numa partida adiada com
+  lance secreto (*Oculto durante a pausa*). A partida escreve quantas pausas teve (`Pauses`).
 - *Oferecer empate*: o engine responde com o próximo lance. Ele aceita o empate quando está levando mate ou está
-  claramente pior, ou quando não está melhor depois de 20 lances jogados; um lance das aberturas dele o recusa.
+  claramente pior, ou quando não está melhor depois de 20 lances jogados; um lance das aberturas dele o recusa. O Maia
+  tem a regra própria dele (veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano)).
 - *Abandonar…* pede Enter, ou um segundo clique, em poucos segundos; *Parar* termina a partida sem resultado, salva
   como está.
 - Onde as aberturas do engine terminaram, a notação o informa (*fim do seu repertório · depois o engine*).
+- Com períodos ou um atraso, a linha sob o tabuleiro diz onde está o seu relógio (veja [Controles de
+  tempo](#controles-de-tempo)); as observações do adversário aparecem sob o nome dele (veja [As observações do
+  adversário](#as-observações-do-adversário)).
 
 Fechar o RookStudio durante a partida a guarda: na próxima inicialização ela está de volta na página Tabuleiro, com os
-relógios esperando até você retomá-la (*Retomar*, Enter) ou interrompê-la (*Interromper*). Outra partida aberta no
-tabuleiro nesse meio-tempo deixa a sua em andamento, com o seu relógio correndo quando é a sua vez: *Voltar à partida*
-a traz de volta.
+relógios esperando até você retomá-la (*Retomar*, Enter) ou interrompê-la (*Interromper*); uma partida em pausa volta
+então em pausa, com P ou Enter continuando. Outra partida aberta no tabuleiro nesse meio-tempo deixa a sua em
+andamento, com o seu relógio correndo quando é a sua vez: *Voltar à partida* a traz de volta.
 
 ### Depois da partida
-<!-- en: after-the-game fc286011 -->
+<!-- en: after-the-game 697de6d8 -->
 
-No fim, as ajudas voltam, e o cartão diz como a partida terminou (*Empate: tripla repetição no lance 34*), contra o quê
-e como: a força, a sua cor, o relógio, os lances voltados, as dicas, os avisos, com ou sem ajudas. A partida é salva
-na base **Minhas partidas contra engines**, criada na primeira partida, com as configurações nas tags dela:
-`Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
-`player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, com a posição inicial), `Takebacks`, `Hints`,
-`Warnings` (quando o aviso estava ligado), `Aids`. Ctrl+S a coloca de volta lá depois de uma alteração.
+No fim, as ajudas voltam, e o cartão diz como a partida terminou (*Empate: tripla repetição no lance 34*, com o lance
+contado a partir do número próprio da posição inicial), contra o quê e como: a força, a sua cor, o controle de tempo, os
+lances voltados, as dicas, os avisos, com ou sem ajudas; o novo rating de uma partida contada sob o resultado (*1529
+(−16)*, veja [Seu rating contra engines](#seu-rating-contra-engines)). A partida é salva na base **Minhas partidas
+contra engines**, criada na primeira partida, com as configurações nas tags dela: `Strength` (`UCI_Elo 1800`,
+`nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`,
+`databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, com a posição inicial), `Takebacks`,
+`Hints`, `Warnings` (quando o aviso estava ligado), `Aids`, `Pauses`; `WhiteElo` e `BlackElo` para uma partida contada,
+`Variant` para a de uma variante. Ctrl+S a coloca de volta lá depois de uma alteração.
 
-- *Revisar* (Enter): a análise da partida, como faz o Alt+G (veja [A revisão de uma partida](#a-revisão-de-uma-partida));
-  depois de revisada, os seus erros nela viram exercícios (veja [Seus erros como exercícios](#seus-erros-como-exercícios))
-  quando os seus nomes dizem que a partida é sua (veja [Seus nomes](#seus-nomes)).
+- *Revisar* (Enter): a análise da partida, como faz o Alt+G (veja [A revisão de uma
+  partida](#a-revisão-de-uma-partida)); depois de revisada, os seus erros nela viram exercícios (veja [Seus erros como
+  exercícios](#seus-erros-como-exercícios)) quando os seus nomes dizem que a partida é sua (veja [Seus
+  nomes](#seus-nomes)). A partida de uma variante não gera nenhum: a revisão só conhece xadrez.
 - *Revanche, cores invertidas*: a mesma escolha, a outra cor.
 - *Alterar as configurações*: a página Jogar.
 - *Fechar*: a partida fica no tabuleiro como qualquer partida.
 
+Uma partida de torneio tem, no lugar da revanche, onde você está nele e *Próxima partida · Enter* (veja [Um torneio
+seu](#um-torneio-seu)). Contra um engine que deixa táticas para você, as táticas que ele deixou vêm sob o cartão (veja
+[Táticas a encontrar](#táticas-a-encontrar)).
+
 Embaixo, **as suas partidas contra esse engine nesse nível**: ganhas, empatadas e perdidas, as com ajudas à parte e não
-contadas, aquelas em que um lance foi retido pelo aviso e as posições jogadas com objetivo contadas à parte, e onde
-você perdeu a última (*um final de torres*), indicando se ela está entre os seus exercícios. O próximo
-nível é escolhido ali ou na página Jogar: nada sobe sozinho. Cada partida também é uma linha do `play/games.jsonl` do
+contadas, aquelas em que um lance foi retido pelo aviso, as posições jogadas com objetivo e as partidas que deixam
+táticas para você contadas à parte, as partidas de uma variante à parte das de xadrez, e onde você perdeu a última (*um
+final de torres*), indicando se ela está entre os seus exercícios. O próximo nível é escolhido ali ou na página Jogar:
+nada sobe sozinho. Depois de uma partida contada, o seu rating contra engines no lugar disso, com *No seu nível* para a
+próxima partida; por chances práticas, nenhum nível a escolher. Cada partida também é uma linha do `play/games.jsonl` do
 perfil.
 
+### Seu rating contra engines
+<!-- en: your-rating-against-engines 5fab66c0 -->
+
+As suas partidas contra engines podem lhe dar um rating próprio, à parte do do Lichess e do dos problemas, só neste
+computador. Acima de *Jogar*, o cartão **Seu rating contra engines** o mostra (*1540*, depois *± 72 · 30 partidas · −38
+em 30 dias* e a curva dele), ou *nenhum ainda: a partir de 1500* (*a partir do seu rating de rápidas do Lichess (1620)*
+com uma conta vinculada), com *O histórico ›*.
+
+**Contar esta partida**, abaixo dele, marcado de início, é oferecido quando a partida pode contar, com o quanto o
+adversário vale (*Gaia 4.5.1 conta como 1500, o Elo em que está ajustado (UCI_Elo).*, *Maia 1500 conta como 1500.*);
+quando ela não pode, ele fica em cinza e diz por quê (*Não contada: uma partida com handicap.*). Uma partida conta
+quando:
+
+- o adversário tem uma força declarada: um engine ajustado pelo Elo dele (`UCI_Elo`), ou uma faixa do Maia, que conta
+  como a faixa dela;
+- ela é jogada a partir da posição inicial, como ela vem: sem objetivo, sem handicap (as aberturas dele vindas de um
+  livro ou de uma base não atrapalham);
+- os dois lados têm o mesmo controle de tempo, 3 minutos por jogador no mínimo, medido como o tempo para 40 lances: a
+  base mais 40 vezes o incremento (os períodos como vêm nesses 40 lances, um atraso como um incremento, um tempo fixo
+  por lance 40 vezes): 3 + 0 conta, 2 + 1 não;
+- ela termina com um resultado: mate ou empate pelas regras, o seu abandono, um empate acordado, uma derrota por tempo
+  de qualquer lado.
+
+Não contam: um engine com força total ou com nós por lance (a força dele não é conhecida na sua escala), as chances
+práticas, as táticas deixadas, um objetivo, um handicap, controles de tempo desiguais, um lado sem relógio, o Chess960,
+outro início (a posição do Tabuleiro, uma partida de peões), uma variante, uma partida interrompida, um engine que para
+ou joga um lance ilegal, uma partida em que você não jogou; nem nunca uma partida no Lichess.
+
+**Marcado, as ajudas ficam bloqueadas** durante a partida: sem voltar lances, sem dicas, sem aviso antes de um lance
+perdedor, sem observações, sem *Mostrá-las*. O cartão do handicap as deixa em cinza (elas voltam quando ele é
+desmarcado); Ctrl+Z, Alt+H e Ctrl+K o informam (*bloqueado: uma partida contada*). A análise, a árvore, as tablebases e
+o assistente voltam com o resultado, como em qualquer partida, e a pausa oculta o tabuleiro (veja [A partida contra o
+engine](#a-partida-contra-o-engine)). Fechar o RookStudio guarda a partida para a próxima inicialização, ainda contada;
+*Parar* a termina sem resultado, não contada.
+
+**A escala** é o Glicko-2, como o seu rating de problemas: ele começa no seu rating de rápidas do Lichess quando uma
+conta está vinculada, senão em 1500, ± 350, e o *±* diz o quanto ele é seguro, largo durante as primeiras partidas. Cada
+partida conta contra a força declarada do adversário, ± 50. Um engine ajustado em 1500 não é um jogador de 1500 (a
+escala dele é a dos autores dele, medida contra outros engines), enquanto uma faixa do Maia é um rating do Lichess: por
+isso o rating se lê *contra engines*, à parte dos seus outros ratings. Ele é recalculado a partir das partidas do
+`play/games.jsonl` do perfil; nada é enviado, e nenhuma conta é necessária. Uma partida contada é salva com `WhiteElo` e
+`BlackElo`: o seu rating antes dela, e a força do adversário.
+
+**No seu nível**, um chip do cartão da força (*No seu nível · 1540*), ajusta o `UCI_Elo` do engine ao seu rating, dentro
+do intervalo em que o engine joga (o cartão o informa quando o seu rating está fora dele), e acompanha o seu rating
+depois de cada partida contada; o controle deslizante, *Força total* ou um nível escolhido no fim o desativam. Como um
+humano, é a faixa mais próxima do seu rating. Sem rating ainda, ele usa o seu rating de rápidas do Lichess, senão 1500.
+
+**O histórico**, a partir de *O histórico ›*, do quadro do Início, do fim de uma partida contada ou do Ctrl+K *Seu
+rating contra engines*, toma o lugar da página: o rating, o ± dele, as partidas contadas, ganhas, empatadas e perdidas,
+a variação em 30 dias; um gráfico em *30 dias* ou *todo o período*, uma marca para cada partida (ganha em azul, empatada
+em cinza, perdida em laranja), com os detalhes dela no cursor; um clique numa marca, ou as setas e depois Enter, abre a
+partida dela no Tabuleiro; as últimas partidas contadas, com um clique numa linha abrindo a partida dela; *O que conta*,
+*A escala* e *No seu nível* (*Escolher · 1540*). Esc, ou *‹ A página Jogar*, volta.
+
+No fim de uma partida contada, *1529 (−16)* sob o resultado, com o ± e o quanto o adversário valeu; sob as partidas do
+nível, o rating depois dela e *No seu nível · 1529* para a próxima partida. A partir de 5 partidas contadas, a página
+Início tem um quadro **Contra engines**, ao lado dos ratings do Lichess (senão sozinho): o rating, as partidas, a curva
+das últimas vinte e a variação em 30 dias, com um clique abrindo o histórico. O Ctrl+K *Jogar uma partida contada no seu
+nível* ajusta um engine pelo Elo dele no seu nível (ou o Maia na faixa mais próxima) e começa a partida, a menos que
+outra coisa da escolha a impeça de contar: a página Jogar então diz o quê.
+
 ### Jogar uma posição
-<!-- en: playing-a-position d04ba74d -->
+<!-- en: playing-a-position 635fbacb -->
 
 Uma posição das suas partidas, de um estudo ou de um livro pode ser jogada até o fim contra o engine com um objetivo,
 com cada um dos seus lances avaliado na hora contra o melhor do engine. O Ctrl+K *Jogar esta posição contra o engine*
@@ -4740,8 +5071,9 @@ na página Tabuleiro, ou o cartão *Jogar uma posição* da parte Hoje, abre a p
 Tabuleiro, com você jogando pelo lado que tem a vez. O cartão dela **O objetivo** propõe um depois que o engine de
 análise olhou o início por um segundo, numa thread: a partir de +3 para você, *Ganhar*; a partir de +1, *Manter a
 vantagem*; senão *Segurar o empate*. Um clique o muda, ou muda a duração dele (*Ao longo de*), e *Nenhum: uma partida*
-joga uma partida comum; *Jogar* (Enter) começa. Um objetivo precisa de um engine para a análise, e o Chess960 não tem
-nenhum.
+joga uma partida comum; *Jogar* (Enter) começa. Um objetivo precisa de um engine para a análise, e o Chess960 e as
+variantes não têm nenhum: a partir da partida de uma variante, a página Jogar abre com a variante e a posição dela, sem
+objetivo (veja [Variantes de xadrez](#variantes-de-xadrez)).
 
 - **Ganhar**: até o mate, ou uma vitória que as tablebases do seu disco confirmem; jogado até o fim. Fracassa com um
   empate ou uma derrota, ou quando a avaliação fica abaixo de +1 por 3 dos seus lances seguidos.
@@ -4756,18 +5088,19 @@ A avaliação é a do engine de análise depois de cada um dos seus lances. Até
 uma vitória e *Segurar o empate* com um empate ou uma vitória.
 
 Ela é jogada como qualquer partida contra um engine (veja [A partida contra o engine](#a-partida-contra-o-engine)),
-sempre com as três dicas dela. Enquanto você pensa, o engine de análise pesa cada lance, numa thread, nunca enquanto o
-engine joga; um lance jogado antes que ele pudesse julgá-lo espera por ele 1,5 segundo no máximo. A coluna mostra o
-objetivo, até onde ele foi (*4 de 12 lances*), a avaliação no início, um aviso enquanto você está abaixo da linha
-(*abaixo de +1 por 2 de 3 lances*), e uma linha para cada um dos seus lances: a nota dele, *o melhor*, *excelente*,
-*bom*, *imprecisão*, *erro* ou *erro grave*, e os peões que ele perdeu, com *O melhor: 11.O-O-O (+2.80)* a partir de
-uma imprecisão; depois o que ele mudou, e o que a resposta do engine mudou, só quando um fato muda: uma ameaça de mate,
-material, um garfo, uma ameaça de ganhar uma peça, uma cravada feita ou desfeita, o roque e o abrigo do rei, peões
-passados, isolados, dobrados e atrasados, uma vantagem no desenvolvimento, uma torre numa coluna aberta ou na sétima
-fileira, um cavalo num posto avançado (*Crava o cavalo em f6 contra a dama em e7.*). A nota é o julgamento da revisão
-(veja [A revisão de uma partida](#a-revisão-de-uma-partida)): as chances que um lance custa em relação ao melhor, 5
-pontos uma imprecisão, 10 um erro, 15 um erro grave, ou o que ele custa à posição; o próprio lance do engine é o
-melhor, um lance que perde menos de 2 pontos é excelente, os outros são bons. O que mudou vem dos fatos do comentário,
+sempre com as três dicas dela, com o adversário no modo de jogar escolhido (*Como um humano*, *Por chances práticas*),
+exceto as táticas deixadas, que um objetivo desliga. Enquanto você pensa, o engine de análise pesa cada lance, numa
+thread, nunca enquanto o engine joga; um lance jogado antes que ele pudesse julgá-lo espera por ele 1,5 segundo no
+máximo. A coluna mostra o objetivo, até onde ele foi (*4 de 12 lances*), a avaliação no início, um aviso enquanto você
+está abaixo da linha (*abaixo de +1 por 2 de 3 lances*), e uma linha para cada um dos seus lances: a nota dele, *o
+melhor*, *excelente*, *bom*, *imprecisão*, *erro* ou *erro grave*, e os peões que ele perdeu, com *O melhor: 11.O-O-O
+(+2.80)* a partir de uma imprecisão; depois o que ele mudou, e o que a resposta do engine mudou, só quando um fato muda:
+uma ameaça de mate, material, um garfo, uma ameaça de ganhar uma peça, uma cravada feita ou desfeita, o roque e o abrigo
+do rei, peões passados, isolados, dobrados e atrasados, uma vantagem no desenvolvimento, uma torre numa coluna aberta ou
+na sétima fileira, um cavalo num posto avançado (*Crava o cavalo em f6 contra a dama em e7.*). A nota é o julgamento da
+revisão (veja [A revisão de uma partida](#a-revisão-de-uma-partida)): as chances que um lance custa em relação ao
+melhor, 5 pontos uma imprecisão, 10 um erro, 15 um erro grave, ou o que ele custa à posição; o próprio lance do engine é
+o melhor, um lance que perde menos de 2 pontos é excelente, os outros são bons. O que mudou vem dos fatos do comentário,
 sem modelo de linguagem. Um lance jogado antes que o engine pudesse pesá-lo fica *não avaliado*. Ctrl+Z volta um lance,
 contado, com a nota dele apagada; Esc (*Desistir do objetivo · Esc*, no lugar de *Parar*) termina a partida ali, salva
 como está, com os lances dela avaliados. Quando o objetivo é decidido, a partida para.
@@ -4787,6 +5120,168 @@ dia](#a-revisão-do-dia)), um por posição, guardado no `play/positions.json` d
 dali contra o engine com o mesmo objetivo ao longo de 4 lances (um *Ganhar* é alcançado quando a avaliação ainda está
 em +3 ou mais depois deles), avaliada como *bom* quando o objetivo é alcançado sem erro nem dica, *difícil* com um,
 *de novo* quando não é alcançado.
+
+### Variantes de xadrez
+<!-- en: chess-variants 256675a6 -->
+
+A linha *As regras* da página Jogar, no cartão **Você**, joga xadrez, Chess960 ou uma das sete variantes do Lichess
+contra um engine; o Tabuleiro e as bases leem, reproduzem e guardam as partidas dessas variantes.
+
+- *Xadrez*; *Chess960*, com a posição inicial *ao acaso* a cada partida ou *pelo número*, de 0 a 959 na numeração de
+  Scharnagl (518 é a posição inicial habitual), nomeada ao lado (*Chess960 · posição 518*);
+- *Três xeques*: o terceiro xeque dado ganha;
+- *Rei da colina*: um rei que chega a d4, e4, d5 ou e5 ganha;
+- *Corrida de reis*: nenhum xeque é permitido; o primeiro rei na oitava fileira ganha;
+- *Horda*: os 36 peões das Brancas, sem rei, contra o exército das Pretas;
+- *Antichess*: as capturas são obrigatórias; quem não tiver mais nada ganha;
+- *Xadrez atômico*: uma captura explode as peças ao redor dela, não os peões;
+- *Crazyhouse*: uma peça capturada vai para a reserva de quem a capturou, e depois é colocada no tabuleiro no lugar de
+  um lance.
+
+No cursor, cada chip dá o nome do Lichess e a regra. O Ctrl+K tem *Jogar três xeques contra um engine*, e o mesmo para o
+Chess960 e cada uma das outras.
+
+**O engine**: uma variante é jogada contra um engine que a conhece, um cuja configuração `UCI_Variant` a oferece (para o
+Chess960, um com `UCI_Chess960`); os outros ficam em cinza no cartão do adversário, com o motivo. Quando nenhum engine
+da sua biblioteca joga a variante, o cartão oferece o Fairy-Stockfish no lugar (*Fairy-Stockfish joga três xeques:
+baixá-lo (2,3 MB, GPL-3.0)?*): *Baixá-lo* (Enter) o pega da versão publicada pelo autor no GitHub, verifica o SHA-256
+dele, o testa com `uci`, e depois o torna o adversário das variantes; a força dele vai de 500 a 2850 Elo. O autor o
+publica para Linux e Windows; no macOS não há nenhum para baixar: um que você compilou, ou instalou com um gerenciador
+de pacotes, é adicionado com *Um engine do seu disco…*. O adversário escolhido para as variantes fica guardado à parte
+do escolhido para o xadrez, e um modo de jogar que uma variante desliga volta com o xadrez: de volta a *Xadrez*, as suas
+escolhas estão como você as deixou.
+
+**O que uma variante desliga**, em cinza com o motivo: os modos de jogar exceto *Um engine* (o Maia aprendeu com
+partidas de xadrez; as chances práticas e as táticas deixadas pesam posições de xadrez); as aberturas (as suas bases,
+repertórios e livros contêm xadrez: o engine joga desde o primeiro lance); o objetivo e o handicap; as dicas e o aviso
+antes de um lance perdedor (eles vêm do xadrez do engine de análise); as observações (feitas a partir de fatos do
+xadrez); e *Contar esta partida*, já que o seu rating contra engines é um rating de xadrez. O que fica: a força, os
+controles de tempo, voltar um lance, a pausa, *Jogar agora* e o ponder. O Chess960 desliga só o Maia, as aberturas, o
+objetivo e o handicap; as partidas dele também nunca contam para o rating.
+
+**A partir de**: a posição inicial da variante, ou *a posição do Tabuleiro* quando o Tabuleiro tem uma partida dessa
+variante; uma partida de peões é de xadrez. O Ctrl+K *Jogar esta posição contra o engine* numa partida de uma variante
+abre a página Jogar com a variante e essa posição, com você jogando pelo lado que tem a vez.
+
+**A partida** é jogada no Tabuleiro como qualquer partida contra um engine (veja [A partida contra o
+engine](#a-partida-contra-o-engine)), com o cartão nomeando a variante (*Contra Fairy-Stockfish · Elo 1600 · Três
+xeques*). Ela termina pela regra própria da variante (*Você ganhou: o terceiro xeque no lance 8*), e uma queda de
+bandeira é empate quando o outro lado não pode ganhar. As ajudas dela voltam no fim, com a análise feita por um engine
+que conhece a variante; *Revisar* fica em cinza (*a revisão só conhece xadrez*), e os erros dela não geram exercícios.
+Ela é salva em *Minhas partidas contra engines* com a tag `Variant` dela, com o placar à parte do de xadrez (*Suas
+partidas de três xeques contra …*), e guardada quando o RookStudio fecha.
+
+**No Tabuleiro**, uma partida cuja tag `Variant` nomeia uma das sete do Lichess (as grafias do Lichess, e algumas
+outras) abre pelas regras dela, de um arquivo PGN, de uma colagem, de uma base ou das partidas recentes. Um FEN colado
+que só uma variante escreve abre como posição dessa variante, e o informa: a reserva do crazyhouse entre colchetes
+(`[Pn]` depois das peças), os xeques dados do três xeques no fim dele (`+1+0`).
+
+- **Os lances**: um clique ou um arraste, como no xadrez; no antichess, um peão pode virar rei, o que a promoção
+  oferece. As reservas do crazyhouse são linhas acima e abaixo do tabuleiro, cada peça com a contagem dela: um clique
+  numa delas e depois numa casa a coloca ali, ou arraste-a até lá; digitando, `@d6` coloca um peão e `N@d4` um cavalo,
+  também nas letras da interface (`C@d4` em francês, e também em português). Uma peça promovida tem um ponto: capturada,
+  ela vai para a reserva como peão.
+- **O que é desenhado**: os xeques dados do três xeques nas faixas dos jogadores (*xeques dados ●○○*); as quatro casas
+  centrais do rei da colina enquadradas, e a distância de cada rei (*rei a 2 casas do centro*); a oitava fileira da
+  corrida de reis tingida. Sob o tabuleiro, a variante, o resultado dela e por que ela terminou (*Três xeques · 1-0 · o
+  terceiro xeque*), depois a regra. O tabuleiro é plano: nada de 3D, nada de barra de avaliação.
+- **A notação**: as variantes de lances, os comentários, os símbolos e as marcas como no xadrez; *Copiar FEN* e *Copiar
+  PGN* escrevem a posição e a partida como o Lichess faz (a tag `Variant`, a reserva entre colchetes, os xeques dados no
+  fim do FEN), e Ctrl+S salva a partida com a variante dela.
+- **A análise**: a aba Análise da partida de uma variante funciona assim que um engine da sua biblioteca a joga (A, ou
+  *Analisar*): as linhas dele na notação da variante, as pontuações do ponto de vista das Brancas, o melhor lance como
+  uma seta, uma colocação desenhada esmaecida na casa dela. Senão a aba diz como obter um, e oferece o Fairy-Stockfish
+  como a página Jogar faz.
+- **O que fica desligado**, com o motivo no cursor: as abas Árvore, Referências, Perguntas e Finais (a árvore, os nomes
+  das aberturas, o assistente e as tablebases só conhecem xadrez), o editor de posição, o tabuleiro livre, as partidas
+  entre engines do Tabuleiro (*Jogar uma partida…*), a revisão da partida, a ameaça, as exportações, as aulas e os
+  vídeos, o compartilhamento, os estudos e a nuvem do Lichess, o treino, e um tabuleiro eletrônico (ele não mostra a
+  reserva nem as regras).
+
+**Nas bases**, uma importação lê as partidas de variantes do Lichess pelas regras delas, e elas mantêm a variante. A
+coluna *Variante* da lista (*Colunas…*) a nomeia, o Chess960 também, e a aba *Cabeçalhos* do painel de busca tem um
+filtro *Variante*: xadrez padrão, Chess960 ou uma das sete. As buscas que reproduzem os lances (uma posição, o material,
+um padrão, uma manobra, uma estrutura), a árvore de aberturas, os relatórios, os repertórios e as novidades são de
+xadrez, e deixam as partidas de variantes de lado; as duplicatas são procuradas entre partidas da mesma variante. Um
+RookStudio de uma versão anterior mostra as partidas de variantes de uma base assim sem os lances delas, e o *Verificar*
+dele as informa como lidas de outro modo: ali, nunca use *Manter o que pode ser lido* numa base assim, nem edite os
+cabeçalhos dessas partidas, pois isso esvaziaria os lances delas.
+
+### Um torneio seu
+<!-- en: a-tournament-of-your-own 1cd8d79b -->
+
+A parte **Um torneio** da página Jogar, entre *Contra um engine* e *No Lichess*, joga um torneio seu: você contra um
+grupo de engines e faixas do Maia em torno do seu nível, as suas partidas no Tabuleiro uma de cada vez e no seu ritmo,
+as deles entre si jogadas em segundo plano. O Ctrl+K *Iniciar um torneio seu* abre o cartão novo dele.
+
+**O cartão novo** propõe tudo; *Iniciar* (Enter) inicia o torneio, e a sua primeira partida na hora:
+
+- **Nome**: *Torneio de dezembro*, o `Event` das partidas.
+- **Sistema**: *todos contra todos* (cada jogador enfrenta cada um dos outros uma vez, emparceirados pelas tabelas de
+  Berger da FIDE; com um número ímpar, cada um descansa uma vez, sem ponto), *todos contra todos em dois turnos* (as
+  partidas de volta com as cores invertidas), ou *suíço, 5 rodadas* (cada rodada emparceirada pelos resultados, os que
+  têm o mesmo número de pontos uns contra os outros, nunca duas vezes o mesmo par enquanto for possível evitar; um
+  jogador sem adversário tem uma folga, um ponto), com as rodadas no campo ao lado.
+- **Os jogadores**: você, no seu rating contra engines (senão no seu rating de rápidas do Lichess, senão 1500), e 5
+  adversários propostos em torno dele, de −150 a +150: engines ajustados pelo Elo deles e as faixas do Maia no seu
+  perfil, misturados, o mais fraco primeiro; um engine pode vir duas vezes, com duas forças. O engine ou a faixa de cada
+  linha e a força dele podem ser mudados, *×* remove um, *+ Um adversário* acrescenta um: 3 jogadores no mínimo, 12 no
+  máximo (um todos contra todos de 12 já lhe pede 11 partidas). *Propor de novo* propõe os jogadores de novo. Um engine
+  sem `UCI_Elo` joga com força total, e as suas partidas contra ele não contam.
+- **Controle de tempo**: os chips da página Jogar, *Outro…* incluído (veja [Controles de tempo](#controles-de-tempo)),
+  para as suas partidas; as deles entre si são jogadas em 1 + 1.
+- **As regras**: xadrez, Chess960 (uma posição inicial por rodada, ao acaso ou pelo número, a mesma para todas as
+  partidas da rodada), ou uma variante, que todos os adversários precisam jogar (o Maia só conhece xadrez), veja
+  [Variantes de xadrez](#variantes-de-xadrez).
+- **A contagem**: *Contar as suas partidas para o seu rating (sem ajudas, como na página Jogar)*, marcado, cada partida
+  conta como conta uma partida contada da página Jogar, contra a força declarada do adversário (veja [Seu rating contra
+  engines](#seu-rating-contra-engines)); desmarcado, as suas partidas têm as ajudas da página Jogar. As suas partidas
+  são jogadas com as aberturas próprias dos engines, sem handicap nem objetivo.
+
+**O torneio** tem então o cartão dele na parte, com um chip para cada torneio (*Torneio de dezembro · rodada 3 de 5*, e
+*+ Um novo torneio*):
+
+- o sistema, os jogadores, o controle de tempo, as regras, a rodada e o início dele;
+- **a próxima partida**: *Rodada 3: a sua vez, contra Maia 1600, com as Brancas* e *Jogar · Enter* (*Voltar a ela*, ou
+  *Retomar* para uma partida guardada); o que a rodada espera (*as 2 outras partidas da rodada terminaram (0-1, ½-½); a
+  rodada 4 começa depois da sua*); se ela conta (*Contada para o seu rating.*); as partidas dos engines em andamento;
+- **a classificação**: lugar, jogador, força, pontos, partidas, vitórias, empates e derrotas, *SB*, e *BH* num suíço:
+  classificados por pontos, depois Sonneborn-Berger, depois as partidas entre os empatados; num suíço, por pontos,
+  depois Buchholz, depois Sonneborn-Berger;
+- **a tabela cruzada**: um clique num resultado abre essa partida no Tabuleiro; um clique na sua partida a jogar a joga;
+- **as rodadas**: cada partida com o resultado dela, ou *a jogar*, *sendo jogada*, *aguardando*; os descansos e as
+  folgas, as partidas perdidas por desistência.
+
+**As suas partidas** são jogadas como qualquer partida contra um engine (veja [A partida contra o
+engine](#a-partida-contra-o-engine)), com o cartão nomeando o torneio e a rodada. No fim dela, o cartão diz onde você
+está (*Torneio de dezembro · depois da rodada 3: você é o 3º de 6, 2½ pontos.*); *Próxima partida · Enter* joga a
+seguinte quando a rodada permite, *O torneio ›* mostra o cartão dele; não há revanche. Uma partida que você interrompe
+sem resultado espera para ser jogada de novo desde o início.
+
+**As partidas deles entre si** são jogadas em segundo plano enquanto você joga as suas, em 1 + 1, pelo próprio laço de
+partidas do RookStudio: uma thread cada, 4 ao mesmo tempo no máximo, dentro do orçamento de núcleos (elas esperam a vez
+quando ele é curto), com as aberturas próprias dos engines; o Maia joga como o adversário de estilo humano joga. Elas
+podem jogar a rodada seguinte antecipadamente, com os resultados mostrados quando essa rodada começa, para que uma
+rodada esteja pronta quando você termina a sua. Elas esperam enquanto uma das suas partidas é jogada no Lichess; uma
+partida cortada por isso, ou pelo fechamento do RookStudio, é jogada de novo desde o início. Um engine que não inicia,
+para, ou joga um lance ilegal perde a partida, como perde um que não está mais na sua biblioteca; a linha da rodada o
+informa.
+
+**No seu ritmo**: o torneio espera entre as suas partidas o tempo que for preciso, e fechar o RookStudio durante a sua
+partida a guarda, como em qualquer partida. O *Em andamento* da página Início diz onde cada um está (*Torneio de
+dezembro · rodada 3: a sua vez, contra Maia 1600*), com o Enter levando até lá. Vários torneios podem esperar; uma
+partida é jogada de cada vez. O Ctrl+K tem *Jogar a sua partida de “Torneio de dezembro”: rodada 3*.
+
+**Desistir**: *Desistir do torneio…* (Ctrl+K *Desistir de “…”…*) primeiro mostra o que isso faz: as suas partidas
+restantes perdidas, registradas como *desistência* no torneio e em nenhuma das suas bases, não contadas para o seu
+rating; as partidas dos engines ainda não jogadas, e as rodadas ainda não emparceiradas, nunca jogadas; a classificação
+depois disso. *Desistir · Enter* encerra o torneio ali, *Continuar jogando · Esc* volta. A sua partida no Tabuleiro é
+terminada ou abandonada antes.
+
+**O que é guardado**: cada partida em *Minhas partidas contra engines*, com `Event` (o nome do torneio), `Round`,
+`WhiteElo` e `BlackElo` (o seu rating antes da partida quando você tem um, a força declarada do adversário, nenhuma com
+força total), a `Variant` dela e o controle de tempo dela; o torneio na pasta `play/tournaments` do perfil, lido de novo
+na próxima inicialização. Um arquivo que não pode ser lido é deixado de lado (`.unreadable`), e a parte o informa.
 
 ### No Lichess
 <!-- en: on-lichess 37d530b3 -->

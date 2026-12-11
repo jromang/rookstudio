@@ -73,7 +73,7 @@ match terminato.
 <!-- en: the-window 3a5230d4 -->
 
 ### Le pagine
-<!-- en: the-pages 1cab137d -->
+<!-- en: the-pages 00623af5 -->
 
 Una barra di navigazione a sinistra porta alle pagine della [vista](#viste) mostrata, nel suo ordine:
 
@@ -85,7 +85,7 @@ Una barra di navigazione a sinistra porta alle pagine della [vista](#viste) most
 | Database | I suoi database di partite: importazione, lista delle partite, ricerche |
 | Aperture | I suoi repertori, la loro copertura e le loro lacune |
 | Allenamento | Il ripasso del giorno, i problemi di Lichess, i suoi errori come esercizi, indovinare le mosse, i finali contro le tablebase, i matti, la visione della scacchiera (si veda [La pagina Allenamento](#la-pagina-allenamento)) |
-| Gioca | Una partita contro un motore della libreria alla forza che sceglie, con le aperture del motore e un handicap, e le sue partite su Lichess, entrambe giocate nella pagina Scacchiera (si veda [La pagina Gioca](#la-pagina-gioca)) |
+| Gioca | Una partita contro un motore della libreria o un avversario dal gioco umano alla forza che sceglie, con le sue aperture, una cadenza, le regole degli scacchi o quelle di una variante; un torneo tutto suo tra motori; e le sue partite su Lichess, tutte giocate nella pagina Scacchiera (si veda [La pagina Gioca](#la-pagina-gioca)) |
 | Lichess | Il suo account Lichess, le partite di un giocatore, le trasmissioni ufficiali, ciò che l'analisi può chiedere a Lichess |
 | Motori | La libreria dei motori: opzioni, verifiche, gruppi, Elo di riferimento, importazione delle liste di altri programmi, i motori popolari |
 | Libri | La libreria dei libri di aperture, e le aperture di ogni libro con i loro difetti |
@@ -345,14 +345,15 @@ coordinate nelle case, e il loro modo di inserire le mosse:
 Ogni scelta si vede subito sulla piccola scacchiera accanto alle scelte e sulla pagina Scacchiera.
 
 ### Suoni nelle sue partite
-<!-- en: sounds-in-your-games f2122b48 -->
+<!-- en: sounds-in-your-games 753fca89 -->
 
 In una vista per lo studio, *Aspetto* > *Suoni* sostituisce la riga dei suoni delle mosse con una tabella. *Suoni
 nelle sue partite* li attiva (disattivati all'inizio), con il loro *Volume*; poi ogni suono si spunta dove lo si
 sente:
 
 - i suoni: *Una mossa* (un colpo), *Una cattura* (più pesante), *Uno scacco* (più secco), *Il tempo che sta per
-  finire* (due tic, una volta per partita, sotto un decimo del suo tempo o dieci secondi) e *La fine della partita*
+  finire* (due tic, una volta per partita, sotto un decimo del suo tempo o dieci secondi; non con un tempo fisso per
+  mossa, né senza orologio) e *La fine della partita*
   (due note morbide discendenti); *Prova* fa sentire ciascuno;
 - i luoghi: *Diretta, schermo grande* (la partita seguita, come prima), *Scacchiera per lo studio* (le mosse giocate e
   quelle ripercorse in avanti; disattivato all'inizio), *Contro un motore*, *Su Lichess* e *Allenamento*.
@@ -398,7 +399,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts f4e5b147 -->
+<!-- en: keyboard-shortcuts 5600441f -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -436,8 +437,9 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Esc</kbd> | La pagina Scacchiera | Riporta la partita dopo che è stata mostrata una linea; posa il pezzo preso; una partita seguita da un mosaico: torna al mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista per lo studio | Apre un file PGN nella pagina Scacchiera; lì una nuova partita |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>Tab</kbd> | Una vista per lo studio | Le partite recenti; rilasciando Ctrl si apre quella scelta |
-| <kbd>Invio</kbd> | La pagina Home | Riprende la partita sulla scacchiera |
+| <kbd>Invio</kbd> | La pagina Home | Riprende la partita sulla scacchiera; con un torneo tutto suo in attesa: la sua scheda nella pagina Gioca |
 | Una lettera di una mossa | La Scacchiera per lo studio | Digita la mossa: vengono proposte le mosse legali che iniziano così, nelle lettere della lingua dell'interfaccia o in quelle inglesi; <kbd>↑</kbd> <kbd>↓</kbd> scelgono, Invio la gioca |
+| <kbd>@</kbd>, la lettera di un pezzo poi <kbd>@</kbd> | Una partita di crazyhouse sulla Scacchiera | Digita un pezzo posato dalla riserva: `@d6` un pedone, `N@d4` un cavallo, anche nelle lettere dell'interfaccia (C@d4) |
 | Una cifra | La Scacchiera per lo studio | Il campo della mossa, per un tempo dell'orologio dopo la mossa (`1:12`, `+3:40`) o il risultato (`1-0`, `0-1`, `1/2`) |
 | <kbd>Tab</kbd> | Il campo della mossa, *Mossa non legale qui* | Tiene la mossa così com'è scritta, alla fine di una linea: resta in attesa in arancione per essere riparata |
 | <kbd>Invio</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Il pannello di riparazione delle mosse in attesa | Usa la mossa scelta; ne sceglie una; le lascia in attesa; annulla la riparazione |
@@ -514,11 +516,17 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un finale contro le tablebase | Ritira una mossa, il suggerimento successivo (la mossa giusta all'ultimo passo), ferma |
 | <kbd>Invio</kbd> | Un finale contro le tablebase | Dopo un errore: la ritira; alla fine: di nuovo, o il successivo |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Visione della scacchiera | Avvia, prosegue; ferma |
-| <kbd>Invio</kbd> | La pagina Gioca | Gioca una partita contro il motore scelto |
+| <kbd>Invio</kbd> | La pagina Gioca | Gioca una partita contro il motore scelto; scarica le reti di Maia o Fairy-Stockfish quando la pagina li propone |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Invio</kbd>, <kbd>Esc</kbd> | Lo storico del suo rating contro i motori | Sceglie una partita conteggiata sul grafico; la apre sulla Scacchiera; torna alla pagina Gioca |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partita contro un motore | Ritira l'ultima mossa giocata da lei; il suggerimento successivo |
-| <kbd>Invio</kbd> | Una partita contro un motore | Conferma *Abbandona…*; riprende una partita conservata alla chiusura di RookStudio; una volta finita, la esamina (con un obiettivo: gioca di nuovo la posizione) |
+| <kbd>P</kbd> | Una partita contro un motore | La mette in pausa, entrambi gli orologi fermi; di nuovo: la riprende (anche una partita conservata in pausa) |
+| <kbd>Alt</kbd>+<kbd>M</kbd> | Una partita contro un motore | Fa muovere subito il motore, mentre cerca |
+| <kbd>Invio</kbd> | Una partita contro un motore | Conferma *Abbandona…*; riprende una partita conservata alla chiusura di RookStudio; una volta finita, la esamina (con un obiettivo: gioca di nuovo la posizione; la partita di un torneo: la partita successiva) |
+| <kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Invio</kbd> | La fine di una partita che le lascia tattiche | Sceglie una tattica che le ha lasciato; apre la sua posizione sulla Scacchiera |
 | <kbd>Esc</kbd>, <kbd>Invio</kbd> | Una mossa trattenuta dall'avviso | Ci ripensi; la giochi comunque |
 | <kbd>Esc</kbd> | Una posizione giocata con un obiettivo | Rinuncia all'obiettivo |
+| <kbd>Invio</kbd> | La pagina Gioca, un torneo tutto suo | Avvia il torneo proposto; gioca la sua prossima partita (torna alla partita, o la riprende) |
+| <kbd>Invio</kbd>, <kbd>Esc</kbd> | La rinuncia a un torneo tutto suo | Rinuncia al torneo; continua a giocare |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | La pagina Gioca, su Lichess | Accetta la sfida ricevuta, altrimenti cerca una partita; ritira la ricerca o la sfida |
 | <kbd>Invio</kbd>, <kbd>Esc</kbd> | Una partita su Lichess | Invia la mossa per corrispondenza in attesa, conferma *Abbandona…*; ritira la mossa in attesa o fatta in anticipo |
 | <kbd>Invio</kbd> | La pagina Gioca, i tornei di Lichess | Partecipa all'arena o al torneo svizzero mostrato (la prima volta: va autorizzato su Lichess) |
@@ -593,7 +601,7 @@ database, viste e tornei non vengono mai toccati. *Rimetti le mie* (o Ctrl+Z nel
 volta le sue impostazioni.
 
 ## La pagina Home
-<!-- en: the-home-page ba983bfc -->
+<!-- en: the-home-page 2d6b4ff4 -->
 
 La pagina **Home** di una vista raccoglie in schede le pagine della vista, a cominciare da ciò che è in corso:
 
@@ -602,7 +610,8 @@ La pagina **Home** di una vista raccoglie in schede le pagine della vista, a com
   svizzeri](#arene-e-tornei-svizzeri)).
 - **Riprendi da dove era**, quando la vista contiene la Scacchiera: la partita sulla scacchiera alla sua mossa, su una
   piccola scacchiera, da dove viene (il suo database e il suo numero, il suo posto in un filtro, o il suo file), i suoi
-  commenti, e se ha modifiche non ancora salvate. *Riprendi* (Invio) vi ritorna; Ctrl+Tab elenca le partite recenti.
+  commenti, e se ha modifiche non ancora salvate. *Riprendi* (Invio) vi ritorna (mentre un torneo tutto suo è in
+  attesa, Invio porta invece al torneo); Ctrl+Tab elenca le partite recenti.
 - Cosa avviare, ciascuno con il suo tasto: *Apri un PGN…* (Ctrl+O), *Incolla una partita o un FEN* (Ctrl+V), *Nuova
   partita* (Ctrl+N), *Importa in un database…*, *Gioca contro un motore* (la pagina Gioca), *Nuovo torneo*: quelli
   delle pagine della vista.
@@ -610,10 +619,14 @@ La pagina **Home** di una vista raccoglie in schede le pagine della vista, a com
 - **Di recente**: le partite aperte sulla scacchiera; un clic ne riapre una con le sue modifiche.
 - **I miei database**: ciascuno con le sue partite e lo stato del suo albero delle aperture, l'importazione in corso,
   *+ Importa…*, e i tornei letti senza copia (si veda [Database](#database)).
+- **Contro i motori**: il suo rating contro i motori, da 5 partite conteggiate, accanto ai rating Lichess quando la
+  scheda Lichess li mostra, altrimenti da solo; un clic apre il suo storico (si veda [Il suo rating contro i
+  motori](#il-suo-rating-contro-i-motori)).
 - **Lichess**: l'account, le partite di un giocatore con *Sincronizza*, le nuove partite contate se l'ha scelto, le
   trasmissioni in diretta (si veda [La pagina Lichess](#la-pagina-lichess)).
 - **In corso**: una partita su Lichess giocata da RookStudio (*Torna alla partita*) e le sfide ricevute (si veda [Su
-  Lichess](#su-lichess)), il suo bot Lichess online e la partita del bot (si veda [Un bot Lichess](#un-bot-lichess)), i
+  Lichess](#su-lichess)), i tornei tutti suoi in attesa, a che punto è ciascuno, con Invio che porta al primo (si veda
+  [Un torneo tutto suo](#un-torneo-tutto-suo)), il suo bot Lichess online e la partita del bot (si veda [Un bot Lichess](#un-bot-lichess)), i
   suoi motori al servizio della scacchiera di analisi di lichess.org (si veda [Il suo motore su
   lichess.org](#il-suo-motore-su-lichessorg)), l'analisi della partita, quella della posizione, un'importazione,
   l'assistente (il suo download, il suo modello caricato, *Scarica dalla memoria*), una serie di problemi, una sessione
@@ -745,19 +758,25 @@ primi.
   volta (si veda [Importare motori e rating](#importare-motori-e-rating)).
 
 ### Motori popolari
-<!-- en: popular-engines bda147a5 -->
+<!-- en: popular-engines 0dc995fd -->
 
 *Motori popolari…*, accanto ad *Aggiungi…*, elenca i motori più forti i cui autori pubblicano build per Linux, Windows e
 macOS su GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder, Stormphrax,
-Viridithas), ciascuno alla sua ultima versione, con il file adatto a questo processore (la più veloce delle sue build
+Viridithas), e Fairy-Stockfish, che gioca le varianti di Lichess (per Linux e Windows; si veda [Varianti degli
+scacchi](#varianti-degli-scacchi)), ciascuno alla sua ultima versione, con il file adatto a questo processore (la più veloce delle sue build
 che il processore supporta: AVX2, BMI2, AVX-512, una build fatta per la sua generazione Zen…), la sua dimensione e la
 sua licenza. *Aggiungi* lo scarica dalla versione pubblicata dal suo autore, lo verifica con l'hash SHA-256 che GitHub
-pubblica, lo estrae dal suo archivio, lo avvia una volta (`uci`) e lo aggiunge alla libreria, ogni versione in una
+pubblica (o con quello del catalogo, quando GitHub non ne dà), lo estrae dal suo archivio, lo avvia una volta (`uci`) e lo aggiunge alla libreria, ogni versione in una
 cartella tutta sua nella cartella `engines` del profilo; un file che non parte viene sostituito dalla build successiva.
 *Annulla* ferma un download, e il tentativo successivo riprende da dove si era fermato. L'elenco viene da un catalogo
 tenuto nel repository di RookStudio, riletto una volta al giorno, altrimenti dalla copia propria del programma. Cosa
 esce dalla macchina: il catalogo, una richiesta ad api.github.com per motore (conservata un giorno), e il file scelto;
 solo mentre la pagina è aperta o si aggiunge un motore.
+
+Sotto i motori, la scheda delle reti di Maia, quelle dell'avversario dal gioco umano (si veda [Un avversario dal gioco
+umano](#un-avversario-dal-gioco-umano)): le sue nove fasce da 1100 a 1900, ciascuna con la sua dimensione o *nel suo
+profilo*, *Scarica le nove · 11.6 MB* (o le fasce mancanti), e *Rimuovi…*, che dice cosa se ne va prima di eliminarle dal
+profilo.
 
 Un motore aggiunto così segue le sue nuove versioni: vengono cercate una volta al giorno quando si apre la pagina Motori
 (o solo quando si apre *Motori popolari…*, in *Impostazioni*), e mostrate sopra l'elenco con *Aggiorna*. La nuova
@@ -1223,7 +1242,7 @@ puntatore, sospeso sopra la scacchiera e passando dietro i pezzi davanti a lui, 
 stesso si muove quando viene lasciato.
 
 ### Aprire, incollare e impostare una posizione
-<!-- en: opening-pasting-and-setting-up-a-position b8dc5047 -->
+<!-- en: opening-pasting-and-setting-up-a-position 75b3ca00 -->
 
 - **Apri un PGN…** legge qualsiasi file PGN (un file si può anche trascinare sulla finestra), in background con una
   barra di avanzamento: un file di milioni di partite richiede pochi secondi, e le sue partite sono elencate in una
@@ -1245,6 +1264,9 @@ stesso si muove quando viene lasciato.
   quando il re e la torre sono dove devono essere), la casa en passant (solo dietro un pedone che ha appena avanzato di
   due case) e Chess960. Il FEN sotto segue la scacchiera, e un FEN digitato lì la imposta. *Fatto* viene proposto
   appena la posizione si può giocare, e la mette sulla scacchiera.
+- **Una partita di una variante** (il suo tag `Variant` è una delle sette di Lichess), o un FEN che solo una variante
+  scrive, si apre secondo le sue regole in una vista per lo studio: si veda [Varianti degli
+  scacchi](#varianti-degli-scacchi).
 - *Copia PGN* (a destra delle schede delle mosse) copia la partita mostrata, con i suoi tag, le sue mosse (i punteggi
   dei motori come commenti quando li ha) e le sue varianti. Ctrl+S, o *Salva la partita in PGN…* nella tavolozza dei
   comandi, scrive lo stesso in un file. I commenti, i simboli ($1 o !?), le frecce e le case colorate, gli orologi e le
@@ -1264,9 +1286,10 @@ suo tag `TimeControl` (`300+2`, `10+0.1`: secondi e incremento) e dal tempo di o
 ne consumino.
 
 ### Analisi
-<!-- en: the-analysis 1e6120de -->
+<!-- en: the-analysis 7d28eeae -->
 
-Un motore della libreria analizza la posizione mostrata e segue la scacchiera. La scheda mostra il suo motore, poi un
+Un motore della libreria analizza la posizione mostrata e segue la scacchiera (la partita di una variante, con un
+motore che conosce la variante: si veda [Varianti degli scacchi](#varianti-degli-scacchi)). La scheda mostra il suo motore, poi un
 pulsante con i suoi *Threads*, *Hash* (0: quello del motore) e *Linee* (MultiPV), che un clic apre: le impostazioni
 proprie dell'analisi, conservate per la volta successiva, che non cambiano né il motore della libreria né alcun torneo
 (gli altri valori delle opzioni della libreria vengono inviati come li invia una partita). A destra, i thread che la
@@ -1572,7 +1595,7 @@ il verdetto delle tablebase. Le parole che seguono dicono quante mosse sono stat
 servono almeno tre per contarle), o tutte le mosse legali una volta che *Ogni mossa* le ha valutate.
 
 ### Mosse pratiche
-<!-- en: practical-moves 26da3fb5 -->
+<!-- en: practical-moves 33f281f8 -->
 
 Sotto i motori, *Contro un umano da 1500, rapida* (il livello e la cadenza conservati da una volta all'altra) cerca la
 mossa pratica: tra le mosse che il primo motore mette entro 0,3 pedoni dalla sua migliore (o, quando le tablebase
@@ -1586,7 +1609,10 @@ tabella dice quante tengono (*2 di 31*). Mai una mossa perdente.
 
 La tabella dà ogni candidata, la sua valutazione secondo il motore (dal punto di vista del Bianco), il suo punteggio
 contro quel livello e le sue partite lì, con la migliore del motore segnata *migliore* e la mossa pratica *pratica*;
-sulla scacchiera, la mossa pratica è la freccia blu, la migliore del motore quella grigia. Una frase riassume,
+una volta che la rete Maia della fascia della pagina Gioca è nel suo profilo, una colonna *Giocata a 1500* dà la quota
+dei giocatori di quella fascia che giocherebbero ogni candidata (*46 %*: il 46 % dei giocatori da 1500 la giocherebbe;
+si veda [Un avversario dal gioco umano](#un-avversario-dal-gioco-umano)), a parte Chess960. Sulla scacchiera, la mossa
+pratica è la freccia blu, la migliore del motore quella grigia. Una frase riassume,
 attenendosi ai numeri: *La mossa pratica: 4.Cg5 — a 0.13 dalla migliore del motore, e 58 % atteso a questo livello.*
 Quando le partite lo mostrano, prosegue con la risposta più giocata a quel livello lungo la linea e ciò che la punisce,
 la risposta del motore: *Dopo 4…d5 5.exd5, la risposta più giocata al livello 1500 è 5…Cxd5? (46 % per il Nero), che
@@ -2733,7 +2759,7 @@ La pagina **Database** contiene i suoi database di partite: il loro elenco a sin
 destra. Un database è una cartella a sé (`Name.fcgdb`), letta velocemente anche con milioni di partite.
 
 ### Importare partite
-<!-- en: importing-games 3be603f2 -->
+<!-- en: importing-games 2f19fd8b -->
 
 *Nuovo database* ne crea uno, con il nome scritto sul posto; *Aggiungi un database…* elenca una cartella di database
 creata altrove, con i suoi file lasciati dove sono. *Importa in questo database…* prende un file PGN, o un file `.zst`,
@@ -2756,6 +2782,9 @@ background.
 Un file i cui byte non sono testo (un programma, un'immagine, un archivio che l'importazione non conosce) viene
 rifiutato prima di essere letto come PGN: non viene importato niente, e un nuovo database creato per esso non viene
 conservato.
+
+Le partite delle varianti di Lichess (il loro tag `Variant`) vengono importate secondo le loro regole e conservano la
+loro variante: si veda [Varianti degli scacchi](#varianti-degli-scacchi).
 
 Anche un file EPD o FEN (`.epd`, `.fen`) viene accettato, importato o trascinato: ogni posizione diventa una partita che
 parte da essa, con le sue operazioni conservate: `id` come evento della partita, i commenti da `c0` a `c9` e le altre
@@ -2851,10 +2880,11 @@ Invio su di essa la ripristina; *Compatta il database* rimuove definitivamente l
 vengono tolte dal loro nuovo database.
 
 ### Colonne della lista
-<!-- en: columns-of-the-list bfa8be06 -->
+<!-- en: columns-of-the-list 05ca1fbf -->
 
 *Colonne…*, sopra la lista, mostra o nasconde le colonne che non ci sono per impostazione predefinita: luogo, turno,
-annotatore, apertura, cadenza, note, Elo medio. Ogni database conserva le sue colonne, il loro ordine e le loro
+annotatore, apertura, cadenza, note, Elo medio, la variante (si veda [Varianti degli scacchi](#varianti-degli-scacchi)).
+Ogni database conserva le sue colonne, il loro ordine e le loro
 larghezze, così come le lascia.
 
 ### Contrassegni e posizioni critiche
@@ -3056,13 +3086,14 @@ piccolo quando si supererebbero i 700 su tutte le sue partite. Un torneo rapid o
 della FIDE. Un forfait conta solo nei punti.
 
 ### Cercare
-<!-- en: searching 085ab265 -->
+<!-- en: searching b5a8ab5d -->
 
 *Cerca* (Ctrl+F) apre il pannello di ricerca accanto alla lista, in sette schede (Ctrl+Pag↓ e Ctrl+Pag↑ passano
 dall'una all'altra); la lista segue ogni criterio man mano che viene digitato:
 
 - **Intestazioni**: un giocatore e il suo colore, l'avversario, l'evento, gli anni, i codici ECO, l'Elo minimo di
-  entrambi i giocatori, il risultato; le parole dei commenti (*ogni parola* o *una di esse*, *Parole intere* o no, a
+  entrambi i giocatori, il risultato, la variante (scacchi standard, Chess960 o una delle varianti di Lichess, si veda
+  [Varianti degli scacchi](#varianti-degli-scacchi)); le parole dei commenti (*ogni parola* o *una di esse*, *Parole intere* o no, a
   prescindere da accenti e maiuscole), le partite *Con* commenti, varianti o un simbolo scelto nell'elenco, l'annotatore
   e il turno, le mosse come minimo e al massimo, l'*Elo medio* minimo dei due giocatori, le *Sorprese* (ha vinto il
   giocatore con l'Elo più basso, con uno scarto di almeno tanti punti, 200 all'inizio), e il materiale *Alla fine* (un
@@ -3963,12 +3994,13 @@ suggerimenti allo stesso modo (si veda [Suggerimenti, un passo alla volta](#sugg
 funziona offline; ciò che va a Lichess viene indicato dove lo sceglie.
 
 ### Il ripasso del giorno
-<!-- en: the-days-review b71a235b -->
+<!-- en: the-days-review 7a6b13a2 -->
 
 *Da ripassare oggi* conta ciò che ogni tipo di allenamento ha da ripassare oggi, ciascuno con la sua ripetizione
 dilazionata (FSRS), in un'unica coda: gli errori delle sue partite (si veda [I suoi errori come
-esercizi](#i-suoi-errori-come-esercizi)), con le mosse sbagliate in una visita guidata e le mosse di *Indovina le mosse*
-rimaste senza punti, le posizioni dei suoi repertori (il loro allenamento resta nella pagina Aperture, si veda [Allenare
+esercizi](#i-suoi-errori-come-esercizi)), con le mosse sbagliate in una visita guidata, le mosse di *Indovina le mosse*
+rimaste senza punti e le tattiche che un motore le ha lasciato e che lei ha mancato (si veda [Tattiche lasciate da
+trovare](#tattiche-lasciate-da-trovare)), le posizioni dei suoi repertori (il loro allenamento resta nella pagina Aperture, si veda [Allenare
 un repertorio](#allenare-un-repertorio)), i problemi e i finali che ha sbagliato, le domande dei corsi che ha sbagliato
 (si veda [Corsi](#corsi)), le posizioni in cui una partita giocata con un obiettivo è andata male (si veda [Giocare una
 posizione](#giocare-una-posizione)) e gli esercizi di calcolo che ha sbagliato (si veda [Calcolo](#calcolo)). *Ripassa
@@ -4564,7 +4596,7 @@ Lichess. Richiede un motore di analisi; a Lichess non viene chiesto nient'altro.
 *Impostazioni* > *Tasti*.
 
 ### Finali contro le tablebase
-<!-- en: endgames-against-the-tables 424463f5 -->
+<!-- en: endgames-against-the-tables cb479870 -->
 
 La parte **Finali** è un catalogo di finali da vincere o da tenere, giocati contro le tablebase: diciotto, in quattro
 gruppi. *Matti elementari*: la donna, la torre, i due alfieri, alfiere e cavallo. *Pedoni*: l'opposizione, la regola del
@@ -4584,6 +4616,16 @@ che resiste più a lungo (con le tablebase Syzygy, la più lunga fino alla pross
 mosse altrettanto lunghe quella che le lascia meno buone risposte). Sopra la domanda: il verdetto attuale delle
 tablebase (*Le tablebase: vince il Bianco*), e a che distanza, le mosse al matto quando Lichess le conosce, altrimenti
 le mosse al massimo prima di una cattura o di una mossa di pedone.
+
+La colonna propone anche l'avversario, conservato per i finali successivi. Quando lei vince il finale, *Il difensore*:
+*le tablebase, la resistenza più lunga*; *come un umano, Maia 1500*, la mossa che giocherebbe un giocatore della fascia
+della pagina Gioca, errori compresi, perché la vittoria si giochi come contro una persona (con la sua rete nel suo
+profilo, si veda [Un avversario dal gioco umano](#un-avversario-dal-gioco-umano); altrimenti difendono le tablebase, e
+la scheda lo dice); o *possibilità pratiche*, tra le mosse che mantengono il risultato delle tablebase, quella che le
+lascia più risposte che buttano via la vittoria. Quando lei tiene il finale, *L'attaccante*: *le tablebase, meno modi
+possibili di tenere*, o *possibilità pratiche*, la mossa che le lascia più risposte perdenti (si veda [Possibilità
+pratiche](#possibilità-pratiche)). Le possibilità pratiche pesano ogni risposta nelle tablebase sul suo disco; con le
+tablebase online di Lichess, giocano le tablebase.
 
 - **Ctrl+Z**: ritira la sua ultima mossa e la risposta delle tablebase.
 - **Alt+H**: il suggerimento successivo (si veda [Suggerimenti, un passo alla
@@ -4735,28 +4777,40 @@ giorni di allenamento visti: un giorno una volta contato resta, perché alcuni r
 giorno.
 
 ## La pagina Gioca
-<!-- en: the-play-page 7168b30b -->
+<!-- en: the-play-page 2d5c7900 -->
 
-La pagina **Gioca** ha due parti: *Contro un motore*, una partita contro un motore della sua libreria giocata nella
-pagina Scacchiera, e *Su Lichess*, le sue partite Lichess giocate da RookStudio (si veda [Su Lichess](#su-lichess)) e le
-arene e i tornei svizzeri di Lichess (si veda [Arene e tornei svizzeri](#arene-e-tornei-svizzeri)); riappare la parte
-mostrata per ultima. Si trova nella barra laterale dopo la pagina Allenamento, nelle viste *Studio* e
-*Tutto*. Una vista che ha creato prima non cambia da sola: la pagina Home propone una volta di aggiungerla alla vista
-mostrata (*Aggiungila a …*, o *Non ora*), e nel frattempo Ctrl+K *Gioca contro un motore* (o *Gioca su Lichess*) porta
-lì, come *Gioca contro un motore* nella pagina Home e *La pagina Gioca* nella scheda *Gioca una partita…* della pagina
-Scacchiera. Contro un motore, niente esce dalla macchina: il motore gira su di essa. Mentre una delle sue partite si
-gioca in diretta su Lichess, la pagina lo dice e non avvia nessuna partita contro un motore (si veda [Fair
-play](#fair-play)).
+La pagina **Gioca** ha tre parti: *Contro un motore*, una partita contro un motore della sua libreria o un avversario
+dal gioco umano, giocata nella pagina Scacchiera; *Un torneo*, un torneo tutto suo tra motori (si veda [Un torneo tutto
+suo](#un-torneo-tutto-suo)); e *Su Lichess*, le sue partite Lichess giocate da RookStudio (si veda [Su
+Lichess](#su-lichess)) e le arene e i tornei svizzeri di Lichess (si veda [Arene e tornei
+svizzeri](#arene-e-tornei-svizzeri)); riappare la parte mostrata per ultima. Si trova nella barra laterale dopo la
+pagina Allenamento, nelle viste *Studio* e *Tutto*. Una vista che ha creato prima non cambia da sola: la pagina Home
+propone una volta di aggiungerla alla vista mostrata (*Aggiungila a …*, o *Non ora*), e nel frattempo Ctrl+K *Gioca
+contro un motore* (o *Gioca su Lichess*) porta lì, come *Gioca contro un motore* nella pagina Home e *La pagina Gioca*
+nella scheda *Gioca una partita…* della pagina Scacchiera. Contro un motore, niente esce dalla macchina: il motore gira
+su di essa. Mentre una delle sue partite si gioca in diretta su Lichess, la pagina lo dice e non avvia nessuna partita
+contro un motore (si veda [Fair play](#fair-play)).
 
 ### Contro un motore
-<!-- en: against-an-engine 62bdf04e -->
+<!-- en: against-an-engine 9099f656 -->
 
-La scelta viene conservata per la partita successiva: una volta fatta, basta *Gioca* (Invio).
+La scelta viene conservata per la partita successiva: una volta fatta, basta *Gioca* (Invio). L'avversario, la sua forza
+e le sue aperture sono a sinistra; lei, l'obiettivo, l'handicap, gli aiuti e il suo rating a destra, con *Gioca* sotto.
 
-- **L'avversario**: un motore della sua libreria, con le forze che può assumere.
+- **L'avversario**: un motore della sua libreria, con le forze che può assumere; uno che non gioca le regole scelte è in
+  grigio, con il motivo (*Gaia 4.5.1 gioca solo a scacchi e a Chess960*).
+- **Il suo modo di giocare**, con i chip sotto: *Un motore*, la mossa migliore alla sua forza; *Come un umano*, le reti
+  di Maia al posto del motore (si veda [Un avversario dal gioco umano](#un-avversario-dal-gioco-umano)); *Per le
+  possibilità pratiche*, a piena forza, la più difficile delle sue mosse buone (si veda [Possibilità
+  pratiche](#possibilità-pratiche)); *Lasciandole tattiche*, alla sua forza, ogni tanto una mossa che le lascia una
+  tattica (si veda [Tattiche lasciate da trovare](#tattiche-lasciate-da-trovare)). Un modo che le regole disattivano è
+  in grigio, con il motivo. Senza motori nella libreria, i chip compaiono comunque: *Come un umano* non ne ha bisogno.
 - **La sua forza**: l'Elo a cui mira (`UCI_Elo`, con `UCI_LimitStrength`), sulla sua scala: un'indicazione, non un Elo
   FIDE. Un motore senza quell'impostazione gioca invece un numero di nodi per mossa, da 1 a un milione, meno per un
-  gioco più debole. *Piena forza* lo lascia al suo meglio, qualunque limite imponga la sua scheda.
+  gioco più debole. *Piena forza* lo lascia al suo meglio, qualunque limite imponga la sua scheda. *Al suo livello*,
+  sopra il cursore, imposta l'Elo sul suo rating contro i motori e lo segue (si veda [Il suo rating contro i
+  motori](#il-suo-rating-contro-i-motori)). Come un umano, le fasce di Maia prendono il posto del cursore; per le
+  possibilità pratiche, il motore gioca a piena forza.
 - **Il suo stile: le sue aperture**, ciò che gioca prima delle sue mosse: *Le proprie* (nessun libro); *I suoi database*
   (le mosse più giocate lì, in tutti i suoi database con un albero delle aperture o in uno di essi); *Il suo repertorio*
   (le mosse contro cui si è preparato, poi il motore; gioca il colore del repertorio, che sceglierlo imposta); *Le
@@ -4768,37 +4822,238 @@ La scelta viene conservata per la partita successiva: una volta fatta, basta *Gi
   senza spunta, la mossa più giocata, prima la mossa principale di un libro. Quando le sue aperture non hanno più mosse
   per la posizione, il motore gioca fino alla fine. Il suo stile sono le sue aperture: le impostazioni proprie del
   motore restano sulla sua scheda. Con un handicap, le aperture incontrano posizioni che non hanno, e il motore gioca
-  dalla prima mossa.
-- **Lei**: Bianco, Nero o a caso; l'orologio, minuti e un incremento, *Lo stesso per entrambi* o, senza spunta, quello
-  proprio del motore (tempo diseguale); dalla posizione iniziale, o da quella della pagina Scacchiera.
+  dalla prima mossa. In Chess960 e nelle varianti, solo le proprie: nessun database o libro contiene le loro posizioni
+  iniziali.
+- **Lei**: Bianco, Nero o a caso; la cadenza, un chip (*15 + 10*, *40 mosse in 90 min, poi 30 min + 30 s*, *10 s per
+  mossa*…) o *Altro…*, *Lo stesso per entrambi* o, senza spunta, quella propria del motore (tempo diseguale), si veda
+  [Cadenze](#cadenze); *Pensa mentre lei riflette (ponder)*, per *Un motore*, disattivato all'inizio. **Da**: *la
+  posizione iniziale*, *la posizione della Scacchiera*, o *una partita di pedoni*, re e pedoni dalle loro case abituali
+  per la tecnica dei finali di pedoni: *Otto pedoni contro otto*, *Sei contro sei, centro aperto*, *Tre contro tre su
+  un'ala*, *Quattro contro tre su un'ala*, *Quattro contro tre, un pedone sull'altra ala*. **Le regole**: *Scacchi*,
+  *Chess960* (a caso a ogni partita, o per numero), o una delle sette varianti di Lichess (si veda [Varianti degli
+  scacchi](#varianti-degli-scacchi)).
 - **L'handicap**: ciò che il motore dà all'inizio: niente, il suo pedone f, il suo cavallo b, la sua torre a (e con essa
-  l'arrocco da quel lato) o la sua donna; un pezzo che non ha dove inizia è in grigio, e Chess960 non ne ha. *Ritirare
-  una mossa* (permesso, a meno che non tolga la spunta) e *Suggerimenti* (3 a partita) sono anch'essi handicap,
-  conteggiati.
+  l'arrocco da quel lato) o la sua donna; un pezzo che non ha dove inizia è in grigio, e Chess960 e le varianti non ne
+  hanno. *Ritirare una mossa* (permesso, a meno che non tolga la spunta) e *Suggerimenti* (3 a partita) sono anch'essi
+  handicap, conteggiati.
 - **L'avviso**: *Avvisami prima di una mossa perdente*, disattivato all'inizio, trattiene una mossa che perde 2 pedoni o
   più rispetto alla migliore, o cambia il risultato atteso, prima che il motore la veda (si veda [La partita contro un
   motore](#la-partita-contro-un-motore)). È in grigio mentre si gioca una delle sue partite su Lichess, e una partita su
   Lichess, classificata o amichevole, non lo ha mai (fair play). Ctrl+K *Avvisami prima di una mossa perdente*, o *Non
   avvisarmi più prima di una mossa perdente*.
+- **Le sue osservazioni**: *Le sue osservazioni durante la partita*, disattivato all'inizio, fa parlare il motore durante
+  la partita (si veda [Le osservazioni dell'avversario](#le-osservazioni-dellavversario)).
 - **L'obiettivo**: *Nessuno: una partita*, o una posizione da giocare fino in fondo con un obiettivo, con ogni sua mossa
   valutata (si veda [Giocare una posizione](#giocare-una-posizione)).
+- **Il suo rating contro i motori**, sopra *Gioca*, e *Conta questa partita*: una partita che può contare è spuntata
+  all'inizio, con le mosse ritirate, i suggerimenti, l'avviso e le osservazioni allora bloccati, in grigio sulla scheda
+  dell'handicap (si veda [Il suo rating contro i motori](#il-suo-rating-contro-i-motori)).
 
-La partita conta nel budget dei core (i thread del motore, come per una partita giocata dalla scacchiera); la pagina
-dice quando la macchina è piena.
+La partita conta nel budget dei core (i thread del motore, come per una partita giocata dalla scacchiera; l'unico thread
+di Maia); la riga accanto a *Gioca* lo dice (*occupati anche mentre lei riflette (ponder)* quando usa il ponder), e la
+pagina dice quando la macchina è piena.
+
+### Cadenze
+<!-- en: time-controls 5a164232 -->
+
+La riga *Cadenza* della scheda **Lei** della pagina Gioca ha i suoi chip: *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30*
+(minuti, poi secondi aggiunti a ogni mossa), la classica *40 mosse in 90 min, poi 30 min + 30 s*, e *10 s per mossa*.
+**Altro…** apre un editor sotto di essi:
+
+- **Periodi**, al massimo tre: *Periodo 1*, tante *mosse in* tanti minuti, più secondi per mossa; 0 mosse, *(il resto)
+  in*: il resto della partita. *+ Un periodo* ne aggiunge uno (quello prima conta allora 40 mosse, se durava fino alla
+  fine), *Rimuovi* ne toglie uno. Ciò che resta di un periodo passa al successivo; un ultimo periodo che conta le mosse
+  si ripete.
+- **Dopo ogni mossa**: *un incremento*, i secondi aggiunti dopo la mossa, o *un ritardo*: l'orologio attende quei
+  secondi a ogni mossa prima di scalare il tempo, e il tempo non usato non si guadagna.
+- **Oppure** *un tempo fisso per mossa · 10 s*, i secondi nel campo accanto: il motore prende quel tempo a ogni mossa, né
+  più né meno.
+
+Ciò che si imposta lì diventa il primo chip, conservato per la volta successiva. *Lo stesso per entrambi*, senza spunta,
+dà al motore una cadenza propria: due righe, *La sua cadenza* e *Quella del motore*, ciascuna con i suoi chip; anche il
+tempo diseguale è un handicap. Con un tempo fisso per mossa per entrambi, *Anche lei: 10 s per mossa (altrimenti senza
+orologio)*: con la spunta, ogni sua mossa ha quel tempo, e una mossa che lo supera perde per tempo; senza spunta, lei
+gioca senza orologio.
+
+Durante la partita, l'orologio di ogni lato è nella sua striscia; un lato senza orologio non ne ha, e un orologio fermo
+è grigio. Con dei periodi o un ritardo, una riga sotto la scacchiera dice a che punto è: *Periodo 1: 40 mosse in 1 h 30
+· mossa 12, ne mancano 29 · poi 30 min + 30 s per mossa*, e il ritardo quando c'è. Un orologio DGT segue la partita,
+fermo durante un ritardo e durante la pausa (si veda [Scacchiere elettroniche](#scacchiere-elettroniche)).
+
+Al motore viene detto ciò che UCI prevede: le mosse che mancano al prossimo controllo (`movestogo`); con un ritardo, il
+suo tempo rimasto più il ritardo di questa mossa e nessun incremento, cioè ciò che può spendere prima che cada la sua
+bandierina; con un tempo fisso, `movetime`. Un motore con un tempo fisso per mossa non perde mai per tempo: in ritardo,
+gli viene detto di fermarsi, e la sua mossa viene presa.
+
+*Pensa mentre lei riflette (ponder)*, sulla scheda **Lei** per *Un motore*, lo fa cercare sulla risposta che si aspetta
+mentre lei pensa: più forte a parità di cadenza, con i suoi thread occupati nel frattempo. La sua striscia dice *pensa
+mentre lei riflette*, la scheda della partita *Tocca a lei · Gaia 4.5.1 pensa mentre lei riflette*; ciò che si aspetta e
+ciò che trova non vengono mai mostrati. Un motore senza l'impostazione `Ponder` non usa il ponder, né uno che non dice
+quale risposta si aspetta (alcuni non lo dicono a forza limitata). Maia non cerca: la cadenza non lo rende né più forte
+né più debole. Le possibilità pratiche e le tattiche lasciate prendono il loro tempo da quello del motore, e nessuna
+delle due usa il ponder.
+
+La partita scrive la sua cadenza come fa lo standard PGN: `TimeControl` `180+2`, `40/5400:1800+30` (periodi, in
+secondi), `1/10` (un tempo fisso per mossa), `-` per un lato senza orologio, `WhiteTimeControl` e `BlackTimeControl`
+quando i lati differiscono; `TimeDelay` `5` per un ritardo (`0:30` quando i ritardi dei periodi differiscono). Con dei
+periodi o un ritardo, ogni mossa porta il suo orologio (`[%clk]`), così che la partita finita mostri ancora gli
+orologi. Un torneo tutto suo usa gli stessi chip per le sue partite (si veda [Un torneo tutto suo](#un-torneo-tutto-suo)).
+
+### Un avversario dal gioco umano
+<!-- en: a-human-like-opponent 46958471 -->
+
+*Come un umano*, tra i modi di giocare della scheda dell'avversario della pagina Gioca, mette Maia al posto del motore:
+nove piccole reti, una per fascia di rating Lichess da 1100 a 1900, ciascuna addestrata dai suoi autori (CSSLab, licenza
+GPL-3.0) sulle partite dei giocatori di quella fascia. Gioca la mossa che giocherebbe un giocatore di quella fascia,
+errori compresi, e la stessa mossa ogni volta nella stessa posizione. Non cerca: non servono né un motore né una scheda
+grafica, una mossa in pochi millisecondi su un thread, letta e calcolata da RookStudio stesso. Misurata su partite
+Lichess di ogni fascia, la sua mossa è quella giocata circa una volta su due; le fasce più basse sono le meno
+prevedibili.
+
+- **La sua forza**: i chip delle fasce, da *1100* a *1900*, al posto del cursore. La fascia proposta è quella più vicina
+  al suo rating contro i motori, altrimenti al suo rating rapid di Lichess, altrimenti a 1500 (la scheda dice quale).
+  *Al suo livello*, prima dei chip, la tiene sulla fascia più vicina al suo rating, che poi segue dopo ogni partita
+  conteggiata; il chip di una fascia lo lascia (si veda [Il suo rating contro i motori](#il-suo-rating-contro-i-motori)).
+  Sono rating Lichess: quelli dei giocatori dalle cui partite ogni fascia ha imparato.
+- **Le sue reti**: nessuna viene fornita con il programma. Finché manca quella della fascia, la scheda della forza le
+  propone sul posto: *Scarica le nove · 11.6 MB* (Invio), o *Solo 1500 · 1.26 MB*; *Gioca* la aspetta e dice perché.
+  Vengono da github.com/CSSLab, e nient'altro viene inviato; ogni file viene verificato con il suo SHA-256 e conservato
+  nella cartella `networks/maia` del profilo. Anche il selettore di motori ha la loro scheda (si veda [Motori
+  popolari](#motori-popolari)): ogni fascia, la sua dimensione o *nel suo profilo*, e *Rimuovi…*, che dice cosa se ne va
+  prima di eliminarle.
+- **In partita**: circa un secondo prima di ognuna delle sue mosse (un quarantesimo del suo tempo rimasto quando è più
+  breve, così da non perdere mai per tempo), con il suo orologio che corre per tutto il tempo; le sue aperture come
+  scelte (*Le proprie*: le aperture della sua fascia dalla prima mossa). Se gli si propone patta, la accetta quando si
+  aspetta meno di circa un terzo del punto, o non meglio della parità dopo 20 mosse giocate. Non usa il ponder e non ha
+  *Muovi subito*. La scheda della partita dice *Contro Maia 1500 · come un giocatore da 1500*, e il tag `Strength` della
+  partita è `Maia 1500`.
+- **Altrove**: nei finali dell'allenamento, chi difende un finale vinto può essere *come un umano, Maia 1500* (si veda
+  [Finali contro le tablebase](#finali-contro-le-tablebase)); le mosse pratiche della Scacchiera guadagnano una colonna
+  *Giocata a 1500*, la quota dei giocatori della fascia che giocherebbero ogni candidata (*46 %*: il 46 % dei giocatori
+  da 1500 la giocherebbe), una volta che la sua rete è nel suo profilo (si veda [Mosse pratiche](#mosse-pratiche)). Le
+  possibilità pratiche pesano le sue risposte con essa (si veda [Possibilità pratiche](#possibilità-pratiche)).
+
+Ctrl+K *Gioca contro un avversario dal gioco umano* apre la pagina Gioca con esso. Cosa esce dalla macchina: i file
+scaricati, al suo clic; niente durante una partita.
+
+### Possibilità pratiche
+<!-- en: practical-chances 19a67022 -->
+
+*Per le possibilità pratiche*, tra i modi di giocare della scheda dell'avversario, fa giocare il motore a piena forza,
+ma scegliendo tra le sue mosse equivalenti quella per lei più difficile da affrontare: in un finale pari, decine di
+mosse mantengono 0.00, e gioca quella che le lascia più risposte perdenti.
+
+- **Le sue mosse**: quelle entro 0,10 pedoni dalla sua migliore, o, con 5 pezzi o meno e le tablebase sul suo disco,
+  quelle che mantengono il risultato delle tablebase. Per ciascuna si cercano le sue risposte: una che sta un pedone o
+  più dietro la sua risposta migliore, o che cambia il risultato delle tablebase, perde.
+- **Le sue risposte pesate**: con la rete Maia della sua fascia nel suo profilo (si veda [Un avversario dal gioco
+  umano](#un-avversario-dal-gioco-umano)), ogni risposta conta secondo la quota dei giocatori del suo livello che la
+  giocherebbero; senza, ognuna conta uno, e una minaccia diretta pesa troppo (un pedone che attacca un cavallo: ogni
+  risposta tranne la mossa del cavallo perde). La scheda della forza propone allora la rete sul posto, *Scaricala ·
+  1.26 MB* (Invio); altrimenti non viene scaricato niente per essa.
+- **Finché non sta peggio** (−0,30 o meglio): niente ripetizione di una posizione della partita, niente patta morta (per
+  regola, o per le tablebase dopo una cattura), niente materiale restituito, purché un'altra delle sue mosse lo eviti. Se
+  sta peggio, gioca la sua mossa migliore; se vince (un matto, o una vittoria secondo le tablebase), gioca anche allora la
+  sua mossa migliore, così che una vittoria venga concretizzata, non trascinata.
+- **Il suo tempo**: quello che prenderebbe comunque per la mossa, un terzo per trovare le sue mosse buone quanto la
+  migliore (10 linee al massimo), il resto per pesare le sue risposte a 8 di esse al massimo; con le tablebase, un
+  istante. Non pensa mentre lei riflette; *Muovi subito* gioca la scelta migliore pesata fin lì.
+
+Richiede un motore con l'impostazione `MultiPV`: senza, la scheda lo dice, e il motore gioca la sua mossa migliore. La
+sua forza è la sua piena forza: nessun cursore, nessun livello da scegliere alla fine, e la partita non conta per il suo
+rating; il suo tag `Strength` è `full, practical chances`. *Gioca questa posizione contro il motore* mantiene questo
+modo di giocare. Nei finali dell'allenamento, le possibilità pratiche possono essere l'avversario, con le tablebase sul
+suo disco: chi difende un finale vinto (tra le mosse che mantengono il risultato delle tablebase, quella che le lascia
+più modi di buttare via la vittoria) o chi attacca un finale patto (la mossa che le lascia più risposte perdenti), si
+veda [Finali contro le tablebase](#finali-contro-le-tablebase). Ctrl+K *Gioca contro un motore che gioca per le
+possibilità pratiche*.
+
+### Tattiche lasciate da trovare
+<!-- en: tactics-left-to-find 207aed52 -->
+
+*Lasciandole tattiche*, tra i modi di giocare della scheda dell'avversario, fa giocare il motore alla sua forza (il
+cursore vale) e, ogni tanto, una mossa dall'aria solida che però le lascia una tattica: una sola sua mossa vince. Niente
+dice quando durante la partita; la scheda della partita dice solo che lo fa (*lasciandole tattiche: media, al massimo
+una a partita*).
+
+- **La tattica**: *facile*, la mossa vincente cattura un pezzo lasciato indifeso, o dà matto; *media*, uno scacco o una
+  cattura che avvia una combinazione; *difficile*, una mossa tranquilla. Viene lasciato solo il tipo scelto.
+- **Quante**: *al massimo una a partita*, o *ogni volta che può (al massimo una ogni 8 mosse)*.
+- **Quando**: solo in una partita equilibrata (la sua valutazione entro 2 pedoni), dalla mossa 10 alla mossa 40. Una
+  delle sue mosse è adatta quando a prima vista sembra solida (entro un pedone dalla migliore, a una mossa di
+  profondità) e dopo di essa la sua mossa migliore guadagna 2 pedoni o più mentre la seconda guadagna 0,5 al massimo.
+  Non una ricattura sulla casa appena presa, né la fuga da uno scacco con tre mosse o meno: quelle le trova chiunque.
+- **Il suo tempo**: il motore di analisi verifica le sue mosse, su un thread (senza, il programma stesso dell'avversario
+  alla sua piena forza), sul tempo del motore: al massimo metà del tempo che la mossa richiederebbe, addebitato al suo
+  orologio. Non pensa mentre lei riflette. Un motore per le verifiche senza l'impostazione `MultiPV` non può pesarle: la
+  partita prosegue senza tattiche, e la scheda dice perché.
+
+Misurato su 30 partite Lichess: 0,7 occasioni per lato e per partita, per lo più difficili o medie; una facile è rara. A
+una cadenza rapida le verifiche hanno meno tempo, e ne arrivano meno.
+
+Alla fine, sotto il risultato: *Le ha lasciato 2 tattiche: trovate 1, mancate 1*, una riga per ciascuna (*Mossa*, *Ha
+giocato*, *La mossa vincente* e ciò che guadagna, *Lei*: *trovato*, o la sua mossa e la sua valutazione, *mancato*); un
+clic, o ↓ poi Invio, apre la sua posizione sulla Scacchiera, con la mossa vincente come variante e la sua linea. Se non
+ne è capitata nessuna del tipo scelto: *In questa partita non è capitata nessuna occasione di questo tipo.* Ognuna
+mancata diventa una scheda del ripasso del giorno, come i suoi errori: la sua posizione, dove una sola mossa vince (si
+veda [Il ripasso del giorno](#il-ripasso-del-giorno)). La partita salvata ha un commento dopo ciascuna (*Lasciata
+apposta: 30.Rxg6 guadagnava un pezzo (+3.10).*), le linee vincenti di quelle mancate come varianti, e i tag `Chances` e
+`ChancesFound`, i loro conteggi.
+
+La partita non conta per il suo rating (sbaglia apposta); i suoi risultati sono contati a parte sotto la fine (*1
+partita con tattiche lasciate, contata a parte: trovate 1 su 2*). Nessuna tattica viene lasciata in una posizione
+giocata con un obiettivo, né in una variante. Ctrl+K *Gioca contro un motore che le lascia delle tattiche*.
+
+### Le osservazioni dell'avversario
+<!-- en: the-opponents-remarks 321ac96e -->
+
+*Le sue osservazioni durante la partita*, sulla scheda dell'handicap della pagina Gioca (disattivato all'inizio), fa
+parlare l'avversario durante la partita: brevi frasi proprie, sotto il suo nome sopra la scacchiera.
+
+- **L'apertura**, una volta, nelle prime quindici mosse, quando il catalogo le dà un nome, e solo dalla posizione
+  iniziale abituale: *Modern Defense: una scelta combattiva. Mi piace.*
+- **Una sua buona mossa lodata**: l'unica che tiene (la seconda migliore peggiore di un pedone o più, in una partita
+  non ancora decisa), un sacrificio che funziona (1,5 pedoni dati o più, la valutazione entro 0,3 dalla migliore), o una
+  tattica che le ha lasciato, trovata (si veda [Tattiche lasciate da trovare](#tattiche-lasciate-da-trovare)): *Ben
+  visto, Nc7+: una forchetta.* Mai una ricattura, né la fuga da uno scacco con tre mosse o meno.
+- **Il suo umore**, dopo la sua mossa, quando la sua valutazione supera un pedone o tre, in un senso o nell'altro,
+  talvolta con un fatto della posizione: *Il mio pedone passato in d3 potrebbe andare lontano. Le cose si mettono bene
+  per me.*
+- **Un avviso**, dopo la sua mossa, quando nella partita i suggerimenti sono permessi: un suo pezzo che potrebbe
+  guadagnare, o un matto che minaccia; il pezzo nominato, mai la mossa: *Attenzione, niente difende il suo cavallo in
+  c3.*
+
+Al massimo una ogni tre sue mosse, nessuna mentre il suo orologio ha meno di 30 secondi; dopo una mossa che le lascia una
+tattica, niente finché lei non ha risposto. Un'osservazione resta sotto il suo nome per due sue mosse, o fino alla
+successiva; la scheda della partita conserva le ultime tre, ciascuna con la sua mossa e il suo tipo (*12. il suo
+umore*). Niente di esse viene scritto nella partita salvata, letto ad alta voce o segnalato con un suono. Ctrl+K
+*Disattiva le sue osservazioni* (o *Attiva le sue osservazioni*) agisce durante una partita dalla sua prossima mossa, e
+imposta anche la casella della pagina Gioca.
+
+Sono un aiuto: *Conta questa partita* spuntato le blocca, e una partita che potrebbe contare non conta con esse (*Non
+conteggiata: le sue osservazioni durante la partita sono un aiuto.*; la scheda della partita: *non conteggiata: le sue
+osservazioni sono un aiuto*). Mai mentre una delle sue partite si gioca su Lichess, né in una variante (le loro frasi
+nascono dai fatti degli scacchi). Nessun modello linguistico: i fatti vengono dai rilevatori del commento, l'umore dalla
+ricerca del motore stesso (dall'attesa di Maia sulla partita), la lode dal motore di analisi, che pesa le sue mosse
+mentre lei pensa, su un thread, 3 secondi al massimo; senza motore di analisi, viene lodata solo una tattica trovata.
 
 ### La partita contro un motore
-<!-- en: the-game-against-an-engine 30bd67c2 -->
+<!-- en: the-game-against-an-engine f47f65ac -->
 
 *Gioca* porta la partita nella pagina Scacchiera, in una vista per lo studio: la scacchiera girata dal suo lato, gli
 orologi che corrono nelle strisce dei giocatori (quella del motore con la sua forza), e sopra la colonna la scheda della
-partita: a chi tocca, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+Z*, *Suggerimento · Alt+H (ne restano 3)*,
-*Ferma*.
+partita: l'avversario e la sua forza (*Contro Gaia 4.5.1 · Elo 1600*), la cadenza e le sue aperture, a chi tocca, poi
+*Muovi subito · Alt+M* mentre il motore cerca, *Pausa · P*, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+Z*,
+*Suggerimento · Alt+H (ne restano 3)*, *Ferma*. La partita di un torneo nomina il torneo e il suo turno (*Torneo di
+dicembre · turno 3*); una partita conteggiata lo dice (*Conteggiata per il suo rating contro i motori: niente mosse
+ritirate, suggerimenti, avvisi né osservazioni; gli aiuti tornano con il risultato.*).
 
 - Giochi le sue mosse sulla scacchiera, o le digiti: la prima lettera di una mossa apre il campo, Invio la gioca.
 - **Gli aiuti sono nascosti fino alla fine**: le schede Analisi, Albero, Riferimenti e Domande, l'analisi (Alt+A), la
   minaccia, l'analisi della partita (Alt+G), le tablebase e l'assistente. Nemmeno il motore mostra qualcosa della sua
   ricerca: le sue valutazioni arrivano con la partita finita. *Mostrali*, nella scheda della partita o al posto di una
-  scheda nascosta, li restituisce durante la partita, che viene allora segnata *con aiuti*.
+  scheda nascosta, li restituisce durante la partita, che viene allora segnata *con aiuti*; una partita conteggiata non
+  ha *Mostrali*.
 - *Ritira la mossa* (Ctrl+Z) ritira la sua ultima mossa e la risposta del motore, o la sua mossa mentre il motore
   pensa, con gli orologi come erano prima: conteggiato, e scritto nella partita.
 - *Suggerimento* (Alt+H): quando tocca a lei, la scala dei suggerimenti da un secondo di ricerca del motore di analisi
@@ -4815,44 +5070,128 @@ partita: a chi tocca, *Proponi patta*, *Abbandona…*, *Ritira la mossa · Ctrl+
   Invio* la gioca, e la partita dice *Giocata nonostante l'avviso.* dopo di essa. Una mossa giocata prima che la ricerca
   sia abbastanza profonda la aspetta 1,5 secondi al massimo (*La sua mossa viene pesata prima che il motore la veda…*),
   con il suo orologio che corre. La scheda conta gli avvisi finora.
+- *Muovi subito* (Alt+M, o Ctrl+K *Fai muovere subito il motore*), mentre il motore cerca: ferma la sua ricerca e gioca
+  subito la mossa migliore trovata; il tempo usato resta usato.
+- *Pausa* (P, o Ctrl+K *Metti in pausa la partita*): entrambi gli orologi si fermano, e una fascia sopra la scacchiera
+  dice da quando (*In pausa · entrambi gli orologi fermi da 4 s · P o Riprendi continua*). La ricerca del motore si
+  ferma, e riparte sulla stessa posizione quando lei riprende, con il suo orologio com'era: il tempo che aveva usato,
+  come il suo, resta usato. Nel frattempo non si gioca niente, niente mosse ritirate, suggerimenti o proposte di patta.
+  Di nuovo P, *Riprendi · P* o Ctrl+K *Riprendi la partita* continua. Una partita conteggiata nasconde la scacchiera
+  durante la pausa, come una partita sospesa con la mossa in busta chiusa (*Nascosta durante la pausa*). La partita
+  scrive quante pause ha avuto (`Pauses`).
 - *Proponi patta*: il motore risponde con la sua prossima mossa. Accetta la patta quando sta per subire matto o sta
-  chiaramente peggio, o quando non sta meglio dopo 20 mosse giocate; una mossa delle sue aperture la rifiuta.
+  chiaramente peggio, o quando non sta meglio dopo 20 mosse giocate; una mossa delle sue aperture la rifiuta. Maia ha
+  una regola propria (si veda [Un avversario dal gioco umano](#un-avversario-dal-gioco-umano)).
 - *Abbandona…* chiede Invio, o un secondo clic, entro pochi secondi; *Ferma* chiude la partita senza risultato,
   salvata così com'è.
 - Dove sono finite le aperture del motore, la notazione lo dice (*fine del suo repertorio · poi il motore*).
+- Con dei periodi o un ritardo, la riga sotto la scacchiera dice a che punto è il suo orologio (si veda
+  [Cadenze](#cadenze)); le osservazioni dell'avversario compaiono sotto il suo nome (si veda [Le osservazioni
+  dell'avversario](#le-osservazioni-dellavversario)).
 
 Chiudere RookStudio durante la partita la conserva: al prossimo avvio è di nuovo nella pagina Scacchiera, con gli
-orologi in attesa finché non la riprende (*Riprendi*, Invio) o la ferma (*Fermala*). Un'altra partita aperta sulla
-scacchiera nel frattempo lascia proseguire la sua, con il suo orologio che corre quando tocca a lei: *Torna alla
-partita* la riporta.
+orologi in attesa finché non la riprende (*Riprendi*, Invio) o la ferma (*Fermala*); una partita allora in pausa torna in
+pausa, e P o Invio la fanno continuare. Un'altra partita aperta sulla scacchiera nel frattempo lascia proseguire la sua,
+con il suo orologio che corre quando tocca a lei: *Torna alla partita* la riporta.
 
 ### Dopo la partita
-<!-- en: after-the-game fc286011 -->
+<!-- en: after-the-game 697de6d8 -->
 
-Alla fine, gli aiuti tornano, e la scheda dice come è finita la partita (*Patta: triplice ripetizione alla mossa 34*),
-contro cosa e come: la forza, il suo colore, l'orologio, le mosse ritirate, i suggerimenti, gli avvisi, con o senza
-aiuti. La partita viene salvata nel database **Le mie partite contro i motori**, creato alla prima partita, con le sue
-impostazioni nei suoi tag: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`,
-`database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, con la posizione
-iniziale), `Takebacks`, `Hints`, `Warnings` (quando l'avviso era attivo), `Aids`. Ctrl+S la rimette lì dopo una
-modifica.
+Alla fine, gli aiuti tornano, e la scheda dice come è finita la partita (*Patta: triplice ripetizione alla mossa 34*, la
+mossa contata dal numero proprio della posizione iniziale), contro cosa e come: la forza, il suo colore, la cadenza, le
+mosse ritirate, i suggerimenti, gli avvisi, con o senza aiuti; il nuovo rating di una partita conteggiata sotto il
+risultato (*1529 (−16)*, si veda [Il suo rating contro i motori](#il-suo-rating-contro-i-motori)). La partita viene
+salvata nel database **Le mie partite contro i motori**, creato alla prima partita, con le sue impostazioni nei suoi tag:
+`Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings`
+(`repertoire Najdorf`, `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap`
+(`knight b8`, con la posizione iniziale), `Takebacks`, `Hints`, `Warnings` (quando l'avviso era attivo), `Aids`,
+`Pauses`; `WhiteElo` e `BlackElo` per una partita conteggiata, `Variant` per quella di una variante. Ctrl+S la rimette
+lì dopo una modifica.
 
 - *Esaminala* (Invio): l'analisi della partita, come fa Alt+G (si veda [Il resoconto di una
   partita](#il-resoconto-di-una-partita)); una volta fatto il resoconto, i suoi errori in essa diventano esercizi (si veda
   [I suoi errori come esercizi](#i-suoi-errori-come-esercizi)) quando i suoi nomi dicono che la partita è sua (si veda [I
-  suoi nomi](#i-suoi-nomi)).
+  suoi nomi](#i-suoi-nomi)). La partita di una variante non ne ha: il resoconto conosce solo gli scacchi.
 - *Rivincita, a colori invertiti*: la stessa scelta, l'altro colore.
 - *Cambia le impostazioni*: la pagina Gioca.
 - *Chiudi*: la partita resta sulla scacchiera come qualsiasi partita.
 
+La partita di un torneo ha, al posto della rivincita, la sua posizione nel torneo e *Prossima partita · Invio* (si veda
+[Un torneo tutto suo](#un-torneo-tutto-suo)). Contro un motore che le lascia tattiche, le tattiche lasciate compaiono
+sotto la scheda (si veda [Tattiche lasciate da trovare](#tattiche-lasciate-da-trovare)).
+
 Sotto, **le sue partite contro quel motore a quel livello**: vinte, patte e perse, quelle con aiuti a parte e non
-contate, quelle in cui una mossa è stata trattenuta dall'avviso e le posizioni giocate con un obiettivo contate a parte,
-e dove ha perso l'ultima (*un finale di torre*), con l'indicazione se è tra i suoi esercizi. Il livello successivo si
-sceglie lì o nella pagina Gioca: niente sale da solo. Ogni partita è anche una riga del file `play/games.jsonl` del
-profilo.
+contate, quelle in cui una mossa è stata trattenuta dall'avviso, le posizioni giocate con un obiettivo e le partite con
+tattiche lasciate contate a parte, le partite di una variante a parte da quelle di scacchi, e dove ha perso l'ultima
+(*un finale di torre*), con l'indicazione se è tra i suoi esercizi. Il livello successivo si sceglie lì o nella pagina
+Gioca: niente sale da solo. Dopo una partita conteggiata, al suo posto il suo rating contro i motori, con *Al suo
+livello* per la partita successiva; per le possibilità pratiche, nessun livello da scegliere. Ogni partita è anche una
+riga del file `play/games.jsonl` del profilo.
+
+### Il suo rating contro i motori
+<!-- en: your-rating-against-engines 5fab66c0 -->
+
+Le sue partite contro i motori possono darle un rating tutto suo, a parte da quello di Lichess e da quello dei problemi,
+solo su questo computer. Sopra *Gioca*, la scheda **Il suo rating contro i motori** lo mostra (*1540*, poi *± 72 · 30
+partite · −38 in 30 giorni* e la sua curva), o *ancora nessuno: da 1500* (*dal suo rating rapid di Lichess (1620)* con
+un account collegato), con *Lo storico ›*.
+
+**Conta questa partita**, sotto, spuntato all'inizio, viene proposto quando la partita può contare, con ciò per cui conta
+l'avversario (*Gaia 4.5.1 conta come 1500, l'Elo a cui è impostato (UCI_Elo).*, *Maia 1500 conta come 1500.*); quando
+non può, è in grigio e dice perché (*Non conteggiata: una partita con handicap.*). Una partita conta quando:
+
+- il suo avversario ha una forza dichiarata: un motore impostato con il suo Elo (`UCI_Elo`), o una fascia di Maia, che
+  conta per la sua fascia;
+- è giocata dalla posizione iniziale, così com'è: nessun obiettivo, nessun handicap (le sue aperture da un libro o da un
+  database vanno bene);
+- entrambi i lati hanno la stessa cadenza, almeno 3 minuti a giocatore, misurata come il tempo per 40 mosse: la base più
+  40 volte l'incremento (i periodi come cadono entro quelle 40 mosse, un ritardo come un incremento, un tempo fisso per
+  mossa 40 volte): 3 + 0 conta, 2 + 1 no;
+- finisce con un risultato: matto o patta per regola, il suo abbandono, una patta d'accordo, una sconfitta per tempo di
+  uno dei due lati.
+
+Non conteggiate: un motore a piena forza o a nodi per mossa (la sua forza non è nota sulla scala del suo rating), le
+possibilità pratiche, le tattiche lasciate, un obiettivo, un handicap, cadenze diseguali, un lato senza orologio,
+Chess960, un altro inizio (la posizione della Scacchiera, una partita di pedoni), una variante, una partita fermata, un
+motore che si ferma o gioca una mossa illegale, una partita in cui lei non ha mosso; né mai una partita su Lichess.
+
+**Con la spunta, gli aiuti sono bloccati** per la partita: niente mosse ritirate, suggerimenti, avviso prima di una
+mossa perdente, osservazioni, né *Mostrali*. La scheda dell'handicap li mette in grigio (tornano quando si toglie la
+spunta); Ctrl+Z, Alt+H e Ctrl+K lo dicono (*bloccato: una partita conteggiata*). L'analisi, l'albero, le tablebase e
+l'assistente tornano con il risultato, come in qualsiasi partita, e la pausa nasconde la scacchiera (si veda [La
+partita contro un motore](#la-partita-contro-un-motore)). Chiudere RookStudio conserva la partita per il prossimo
+avvio, ancora conteggiata; *Ferma* la chiude senza risultato, non conteggiata.
+
+**La scala** è Glicko-2, come il suo rating dei problemi: parte dal suo rating rapid di Lichess quando un account è
+collegato, altrimenti da 1500, ± 350, e il *±* dice quanto è sicuro, ampio durante le prime partite. Ogni partita conta
+contro la forza dichiarata dell'avversario, ± 50. Un motore impostato a 1500 non è un giocatore da 1500 (la sua scala è
+quella dei suoi autori, misurata contro altri motori), mentre una fascia di Maia è un rating Lichess: il rating si legge
+quindi *contro i motori*, a parte dagli altri suoi rating. Viene ricalcolato dalle partite del file `play/games.jsonl`
+del profilo; niente viene inviato, e non serve alcun account. Una partita conteggiata viene salvata con `WhiteElo` e
+`BlackElo`: il suo rating prima della partita, e la forza dell'avversario.
+
+**Al suo livello**, un chip della scheda della forza (*Al suo livello · 1540*), imposta l'`UCI_Elo` del motore sul suo
+rating, entro l'intervallo che il motore gioca (la scheda lo dice quando il suo rating è fuori), e segue il suo rating
+dopo ogni partita conteggiata; il cursore, *Piena forza* o un livello scelto alla fine lo lasciano. Come un umano, è la
+fascia più vicina al suo rating. Senza ancora un rating, prende il suo rating rapid di Lichess, altrimenti 1500.
+
+**Lo storico**, da *Lo storico ›*, dal riquadro della Home, dalla fine di una partita conteggiata o da Ctrl+K *Il suo
+rating contro i motori*, prende il posto della pagina: il rating, il suo ±, le partite conteggiate, vinte, patte e perse,
+la variazione in 30 giorni; un grafico su *30 giorni* o *tutto il periodo*, un segno per ogni partita (vinta in blu,
+patta in grigio, persa in arancione), con i suoi dettagli sotto il cursore; un clic su un segno, o le frecce poi Invio,
+apre la sua partita sulla Scacchiera; le ultime partite conteggiate, con un clic su una riga che apre la sua partita;
+*Cosa conta*, *La scala* e *Al suo livello* (*Sceglilo · 1540*). Esc, o *‹ La pagina Gioca*, torna indietro.
+
+Alla fine di una partita conteggiata, *1529 (−16)* sotto il risultato, con il ± e ciò per cui contava l'avversario; sotto
+le partite del livello, il rating dopo la partita e *Al suo livello · 1529* per la partita successiva. Da 5 partite
+conteggiate, la pagina Home ha un riquadro **Contro i motori**, accanto ai rating Lichess (altrimenti da solo): il
+rating, le partite, la curva delle ultime venti e la variazione in 30 giorni, con un clic che apre lo storico. Ctrl+K
+*Gioca una partita conteggiata al suo livello* imposta un motore con il suo Elo al suo livello (o Maia alla fascia più
+vicina) e avvia la partita, a meno che qualcos'altro della scelta le impedisca di contare: la pagina Gioca dice allora
+cosa.
 
 ### Giocare una posizione
-<!-- en: playing-a-position d04ba74d -->
+<!-- en: playing-a-position 635fbacb -->
 
 Una posizione delle sue partite, di uno studio o di un libro si può giocare fino in fondo contro il motore con un
 obiettivo, con ogni sua mossa valutata subito rispetto alla migliore del motore. Ctrl+K *Gioca questa posizione contro
@@ -4860,8 +5199,9 @@ il motore* nella pagina Scacchiera, o la scheda *Gioca una posizione* della part
 posizione della pagina Scacchiera, e lei gioca il lato al tratto. La sua scheda **L'obiettivo** ne propone uno una volta
 che il motore di analisi ha guardato l'inizio per un secondo, su un thread: da +3 per lei, *Vittoria*; da +1, *Mantenere
 il vantaggio*; altrimenti *Tenere la patta*. Un clic lo cambia, o ne cambia la durata (*Durata*), e *Nessuno: una
-partita* gioca una partita normale; *Gioca* (Invio) avvia. Un obiettivo richiede un motore per l'analisi, e Chess960 non
-ne ha.
+partita* gioca una partita normale; *Gioca* (Invio) avvia. Un obiettivo richiede un motore per l'analisi, e Chess960 e le
+varianti non ne hanno: dalla partita di una variante, la pagina Gioca si apre con la sua variante e la posizione, senza
+obiettivo (si veda [Varianti degli scacchi](#varianti-degli-scacchi)).
 
 - **Vittoria**: fino al matto, o a una vittoria che le tablebase sul suo disco confermano; giocata fino alla fine.
   Fallito con una patta o una sconfitta, o quando la valutazione resta sotto +1 per 3 sue mosse di fila.
@@ -4876,7 +5216,8 @@ La valutazione è quella del motore di analisi dopo ogni sua mossa. Fino alla fi
 con una vittoria e *Tenere la patta* con una patta o una vittoria.
 
 Si gioca come qualsiasi partita contro un motore (si veda [La partita contro un motore](#la-partita-contro-un-motore)),
-sempre con i suoi tre suggerimenti. Mentre lei pensa, il motore di analisi pesa ogni mossa, su un thread, mai mentre il
+sempre con i suoi tre suggerimenti, l'avversario nel modo di giocare scelto (*Come un umano*, *Per le possibilità
+pratiche*), tranne le tattiche lasciate, che un obiettivo disattiva. Mentre lei pensa, il motore di analisi pesa ogni mossa, su un thread, mai mentre il
 motore gioca; una mossa giocata prima che potesse giudicarla la aspetta 1,5 secondi al massimo. La colonna mostra
 l'obiettivo, a che punto è (*4 di 12 mosse*), la valutazione all'inizio, un avviso mentre lei è sotto la soglia (*sotto
 +1 per 2 mosse su 3*), e una riga per ogni sua mossa: il suo voto, *la migliore*, *eccellente*, *buona*, *imprecisione*,
@@ -4908,6 +5249,170 @@ giorno](#il-ripasso-del-giorno)), una per posizione, conservata nel file `play/p
 suo giorno, giocata da lì contro il motore con lo stesso obiettivo su 4 mosse (una *Vittoria* è raggiunta quando la
 valutazione è ancora +3 o più dopo di esse), valutata *buona* quando l'obiettivo è raggiunto senza errori né
 suggerimenti, *difficile* con uno dei due, *di nuovo* quando non è raggiunto.
+
+### Varianti degli scacchi
+<!-- en: chess-variants 256675a6 -->
+
+La riga *Le regole* della pagina Gioca, sulla scheda **Lei**, gioca a scacchi, a Chess960 o a una delle sette varianti di
+Lichess contro un motore; la Scacchiera e i database leggono, rigiocano e conservano le partite di queste varianti.
+
+- *Scacchi*; *Chess960*, con la sua posizione iniziale *a caso* a ogni partita o *per numero*, da 0 a 959 nella
+  numerazione di Scharnagl (518 la posizione iniziale abituale), indicata accanto (*Chess960 · posizione 518*);
+- *Three-check*: vince il terzo scacco dato;
+- *King of the hill*: vince il re che raggiunge d4, e4, d5 o e5;
+- *Racing kings*: nessuno scacco è permesso; vince il primo re in ottava traversa;
+- *Horde*: i 36 pedoni del Bianco, senza re, contro l'esercito del Nero;
+- *Antichess*: le catture sono obbligatorie; vince chi resta senza niente;
+- *Atomic*: una cattura fa esplodere i pezzi intorno a sé, non i pedoni;
+- *Crazyhouse*: un pezzo catturato va nella riserva di chi lo cattura, poi viene posato sulla scacchiera al posto di
+  una mossa.
+
+Sotto il cursore, ogni chip dà il nome di Lichess e la regola. Ctrl+K ha *Gioca a three-check contro un motore*, e lo
+stesso per Chess960 e per ciascuna delle altre.
+
+**Il motore**: una variante si gioca contro un motore che la conosce, uno la cui impostazione `UCI_Variant` la offre
+(per Chess960, uno con `UCI_Chess960`); gli altri sono in grigio sulla scheda dell'avversario, con il motivo. Quando
+nessun motore della sua libreria gioca la variante, la scheda propone sul posto Fairy-Stockfish (*Fairy-Stockfish gioca
+a three-check: scaricarlo (2.3 MB, GPL-3.0)?*): *Scaricalo* (Invio) lo prende dalla versione pubblicata dal suo autore su GitHub, ne
+verifica lo SHA-256, lo prova con `uci`, poi ne fa l'avversario delle varianti; la sua forza va da 500 a 2850 Elo. Il suo
+autore lo pubblica per Linux e Windows; su macOS non ce n'è uno da scaricare: uno compilato da lei, o installato con un
+gestore di pacchetti, si aggiunge con *Un motore dal suo disco…*. L'avversario scelto per le varianti è conservato a parte
+da quello per gli scacchi, e un modo di giocare che una variante disattiva torna con gli scacchi: tornando a *Scacchi*,
+le sue scelte sono come le aveva lasciate.
+
+**Cosa disattiva una variante**, in grigio con il motivo: i modi di giocare tranne *Un motore* (Maia ha imparato da
+partite di scacchi; le possibilità pratiche e le tattiche lasciate pesano posizioni di scacchi); le aperture (i suoi
+database, repertori e libri contengono partite di scacchi: il motore gioca dalla prima mossa); l'obiettivo e l'handicap;
+i suggerimenti e l'avviso prima di una mossa perdente (vengono dagli scacchi del motore di analisi); le osservazioni
+(nascono dai fatti degli scacchi); e *Conta questa partita*, perché il suo rating contro i motori è un rating di
+scacchi. Cosa resta: la forza, le cadenze, ritirare una mossa, la pausa, *Muovi subito* e il ponder. Chess960 disattiva
+solo Maia, le aperture, l'obiettivo e l'handicap; nemmeno le sue partite contano mai per il rating.
+
+**Da**: la posizione iniziale della variante, o *la posizione della Scacchiera* quando la Scacchiera contiene una
+partita di quella variante; una partita di pedoni è di scacchi. Ctrl+K *Gioca questa posizione contro il motore* sulla
+partita di una variante apre la pagina Gioca con la sua variante e quella posizione, e lei gioca il lato al tratto.
+
+**La partita** si gioca sulla Scacchiera come qualsiasi partita contro un motore (si veda [La partita contro un
+motore](#la-partita-contro-un-motore)), con la scheda che nomina la variante (*Contro Fairy-Stockfish · Elo 1600 ·
+Three-check*). Finisce secondo la regola propria della variante (*Ha vinto: il terzo scacco alla mossa 8*), e la caduta
+della bandierina è patta quando l'altro lato non può vincere. I suoi aiuti tornano alla fine, l'analisi da un motore che
+conosce la variante; *Esaminala* è in grigio (*il resoconto conosce solo gli scacchi*), e i suoi errori non diventano
+esercizi. Viene salvata in *Le mie partite contro i motori* con il suo tag `Variant`, con il suo bilancio a parte da
+quello degli scacchi (*Le sue partite di three-check contro …*), e conservata quando RookStudio si chiude.
+
+**Sulla Scacchiera**, una partita il cui tag `Variant` nomina una delle sette di Lichess (con le grafie di Lichess, e
+qualche altra) si apre secondo le sue regole, da un file PGN, da un incolla, da un database o dalle partite recenti. Un
+FEN incollato che solo una variante scrive si apre come posizione di quella variante, e lo dice: una riserva del
+crazyhouse tra parentesi quadre (`[Pn]` dopo i pezzi), gli scacchi dati del three-check alla fine (`+1+0`).
+
+- **Le mosse**: un clic o un trascinamento, come negli scacchi; in antichess un pedone può diventare un re, che la
+  promozione propone. Le riserve del crazyhouse sono righe sopra e sotto la scacchiera, ogni pezzo con il suo numero: un
+  clic su uno poi su una casa lo posa, oppure lo si trascina lì; da tastiera, `@d6` posa un pedone e `N@d4` un cavallo,
+  anche nelle lettere dell'interfaccia (`C@d4` in italiano, come in francese). Un pezzo promosso ha un punto: catturato,
+  va nella riserva come pedone.
+- **Cosa viene disegnato**: gli scacchi dati del three-check nelle strisce dei giocatori (*scacchi dati ●○○*); le quattro
+  case centrali del king of the hill incorniciate, e la distanza di ogni re (*re a 2 case dal centro*); l'ottava
+  traversa del racing kings colorata. Sotto la scacchiera, la variante, il suo risultato e perché è finita
+  (*Three-check · 1-0 · il terzo scacco*), poi la regola. La scacchiera è piatta: niente 3D, niente barra di
+  valutazione.
+- **La notazione**: varianti, commenti, simboli e segni come negli scacchi; *Copia FEN* e *Copia PGN* scrivono la
+  posizione e la partita come fa Lichess (il tag `Variant`, la riserva tra parentesi quadre, gli scacchi dati alla fine
+  del FEN), e Ctrl+S salva la partita con la sua variante.
+- **L'analisi**: la scheda Analisi della partita di una variante funziona quando un motore della sua libreria la gioca
+  (A, o *Analizza*): le sue linee nella notazione della variante, i punteggi dal punto di vista del Bianco, la mossa
+  migliore come freccia, un pezzo posato disegnato tenue sulla sua casa. Altrimenti la scheda dice come procurarsene
+  uno, e propone Fairy-Stockfish come fa la pagina Gioca.
+- **Cosa resta disattivato**, con il motivo sotto il cursore: le schede Albero, Riferimenti, Domande e Finali (l'albero,
+  i nomi delle aperture, l'assistente e le tablebase conoscono solo gli scacchi), l'editor della posizione, la
+  scacchiera libera, le partite tra motori della Scacchiera (*Gioca una partita…*), il resoconto della partita, la
+  minaccia, le esportazioni, le lezioni e i video, la condivisione, gli studi e il cloud di Lichess, l'allenamento, e
+  una scacchiera elettronica (non mostra né la riserva né le regole).
+
+**Nei database**, un'importazione legge le partite di varianti di Lichess secondo le loro regole, e queste conservano
+la loro variante. La colonna *Variante* della lista (*Colonne…*) la nomina, anche Chess960, e la scheda *Intestazioni*
+del pannello di ricerca ha un filtro *Variante*: scacchi standard, Chess960 o una delle sette. Le ricerche che
+rigiocano le mosse (una posizione, il materiale, uno schema, una manovra, una struttura), l'albero delle aperture, i
+rapporti, i repertori e le novità sono di scacchi, e lasciano da parte le partite di varianti; i doppioni si cercano
+tra partite della stessa variante. Un RookStudio di una versione precedente mostra le partite di varianti di un tale
+database senza le loro mosse, e la sua *Verifica* le segnala come lette in modo diverso: lì, non usi mai *Tieni ciò che
+si può leggere* su un tale database, né modifichi le intestazioni di quelle partite, perché ne svuoterebbe le mosse.
+
+### Un torneo tutto suo
+<!-- en: a-tournament-of-your-own 1cd8d79b -->
+
+La parte **Un torneo** della pagina Gioca, tra *Contro un motore* e *Su Lichess*, gioca un torneo tutto suo: lei contro
+un gruppo di motori e di fasce di Maia intorno al suo livello, le sue partite sulla Scacchiera una alla volta e al suo
+ritmo, le loro tra loro giocate in background. Ctrl+K *Avvia un torneo tutto suo* apre la sua scheda nuova.
+
+**La scheda nuova** propone tutto; *Avvia* (Invio) avvia il torneo, e subito la sua prima partita:
+
+- **Nome**: *Torneo di dicembre*, l'`Event` delle partite.
+- **Formula**: *girone all'italiana* (ogni giocatore incontra ciascun altro una volta, abbinati secondo le tabelle
+  Berger della FIDE; con un numero dispari, ognuno riposa una volta, senza punto), *doppio girone all'italiana* (le
+  partite di ritorno a colori invertiti), o *Sistema svizzero, 5 turni* (ogni turno abbinato in base ai risultati, i
+  giocatori a pari punti tra loro, mai due volte la stessa coppia finché si può evitare; un giocatore senza avversario
+  ha un riposo, un punto), con i suoi turni nel campo accanto.
+- **I giocatori**: lei, al suo rating contro i motori (altrimenti al suo rating rapid di Lichess, altrimenti a 1500), e
+  5 avversari proposti intorno a esso, da −150 a +150: motori impostati con il loro Elo e le fasce di Maia nel suo
+  profilo, mescolati, il più debole per primo; un motore può comparire due volte, a due forze diverse. Il motore o la
+  fascia di ogni riga e la sua forza si possono cambiare, *×* ne toglie uno, *+ Un avversario* ne aggiunge uno: almeno 3
+  giocatori, al massimo 12 (un girone all'italiana di 12 le chiede già 11 partite). *Proponi di nuovo* propone di nuovo i
+  partecipanti. Un motore senza `UCI_Elo` gioca a piena forza, e le sue partite contro di esso non contano.
+- **Cadenza**: i chip della pagina Gioca, *Altro…* compreso (si veda [Cadenze](#cadenze)), per le sue partite; le loro
+  tra loro si giocano a 1 + 1.
+- **Le regole**: scacchi, Chess960 (una posizione iniziale per turno, a caso o per numero, la stessa per tutte le partite
+  del turno), o una variante, che ogni avversario deve giocare (Maia conosce solo gli scacchi), si veda [Varianti degli
+  scacchi](#varianti-degli-scacchi).
+- **Il conteggio**: *Conta le sue partite per il suo rating (senza aiuti, come nella pagina Gioca)*, con la spunta, ogni
+  partita conta come una partita conteggiata della pagina Gioca, contro la forza dichiarata del suo avversario (si veda
+  [Il suo rating contro i motori](#il-suo-rating-contro-i-motori)); senza spunta, le sue partite hanno gli aiuti della
+  pagina Gioca. Le sue partite si giocano con le aperture proprie dei motori, senza handicap né obiettivo.
+
+**Il torneo** ha poi la sua scheda nella parte, con un chip per ogni torneo (*Torneo di dicembre · turno 3 di 5*, e *+
+Un nuovo torneo*):
+
+- la sua formula, i giocatori, la cadenza, le regole, il turno e l'inizio;
+- **la prossima partita**: *Turno 3: tocca a lei, contro Maia 1600, con il Bianco* e *Gioca · Invio* (*Torna alla
+  partita*, o *Riprendi* per una partita conservata); ciò che il turno aspetta (*le 2 altre partite del turno sono finite
+  (0-1, ½-½); il turno 4 inizia dopo la sua*); se conta (*Conteggiata per il suo rating.*); le partite dei motori in
+  corso;
+- **la classifica**: posto, giocatore, forza, punti, partite, vittorie, patte e sconfitte, *SB*, e *BH* in uno svizzero:
+  ordinati per punti, poi Sonneborn-Berger, poi gli scontri diretti tra i giocatori a pari punti; in uno svizzero, per
+  punti, poi Buchholz, poi Sonneborn-Berger;
+- **la tabella incrociata**: un clic su un risultato apre quella partita sulla Scacchiera; un clic sulla sua partita da
+  giocare la gioca;
+- **i turni**: ogni partita con il suo risultato, o *da giocare*, *in corso*, *in attesa*; i riposi, con o senza punto,
+  le partite perse per rinuncia.
+
+**Le sue partite** si giocano come qualsiasi partita contro un motore (si veda [La partita contro un
+motore](#la-partita-contro-un-motore)), con la scheda che nomina il torneo e il turno. Alla fine, la scheda dice a che
+punto è nel torneo (*Torneo di dicembre · dopo il turno 3: è 3º su 6, 2½ punti.*); *Prossima partita · Invio* gioca la
+successiva quando il turno lo permette, *Il torneo ›* mostra la sua scheda; non c'è rivincita. Una partita che ferma
+senza risultato attende di essere rigiocata dall'inizio.
+
+**Le loro partite tra loro** si giocano in background mentre lei gioca le sue, a 1 + 1, dal ciclo di gioco proprio di
+RookStudio: un thread ciascuna, al massimo 4 insieme, nel budget dei core (aspettano la loro volta quando non basta),
+con le aperture proprie dei motori; Maia gioca come fa l'avversario dal gioco umano. Possono giocare in anticipo il turno
+successivo, i cui risultati compaiono quando quel turno inizia, così che un turno sia pronto quando lei finisce il suo.
+Attendono mentre una delle sue partite si gioca su Lichess; una partita interrotta per questo, o dalla chiusura di
+RookStudio, viene rigiocata dall'inizio. Un motore che non parte, si ferma o gioca una mossa illegale perde la sua
+partita, come uno che non è più nella sua libreria; la riga del turno lo dice.
+
+**Al suo ritmo**: il torneo attende tra le sue partite tutto il tempo necessario, e chiudere RookStudio durante la sua
+partita la conserva, come per qualsiasi partita. *In corso* della pagina Home dice a che punto è ciascuno (*Torneo di
+dicembre · turno 3: tocca a lei, contro Maia 1600*), con Invio che porta lì. Più tornei possono attendere; si gioca una
+partita alla volta. Ctrl+K ha *Gioca la sua partita di «Torneo di dicembre»: turno 3*.
+
+**Rinunciare**: *Rinuncia al torneo…* (Ctrl+K *Rinuncia a «…»…*) mostra prima cosa fa: le sue partite restanti perse,
+segnate *per rinuncia* nel torneo e in nessuno dei suoi database, non conteggiate per il suo rating; le partite dei
+motori non ancora giocate, e i turni non ancora abbinati, mai giocati; la classifica che ne risulta. *Rinuncia · Invio*
+chiude lì il torneo, *Continua a giocare · Esc* torna indietro. La sua partita sulla Scacchiera va prima finita o
+abbandonata.
+
+**Cosa viene conservato**: ogni partita in *Le mie partite contro i motori*, con `Event` (il nome del torneo), `Round`,
+`WhiteElo` e `BlackElo` (il suo rating prima della partita quando ne ha uno, la forza dichiarata dell'avversario,
+nessuna a piena forza), la sua `Variant` e la sua cadenza; il torneo nella cartella `play/tournaments` del profilo,
+riletto al prossimo avvio. Un file che non si può leggere viene messo da parte (`.unreadable`), e la parte lo dice.
 
 ### Su Lichess
 <!-- en: on-lichess 37d530b3 -->

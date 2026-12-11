@@ -76,7 +76,7 @@ klicken Sie beim beendeten Match auf *Neu starten mit…*.
 <!-- en: the-window 3a5230d4 -->
 
 ### Die Seiten
-<!-- en: the-pages 1cab137d -->
+<!-- en: the-pages 00623af5 -->
 
 Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansichten), in ihrer Reihenfolge:
 
@@ -88,7 +88,7 @@ Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansic
 | Datenbanken | Ihre Partiedatenbanken: Import, die Partieliste, die Suchen |
 | Eröffnungen | Ihre Repertoires, ihre Abdeckung und ihre Lücken |
 | Training | Die Wiederholung des Tages, die Aufgaben von Lichess, Ihre Fehler als Übungen, Züge erraten, Endspiele gegen die Tablebases, Matts, Brettvisualisierung (siehe [Die Seite Training](#die-seite-training)) |
-| Spielen | Eine Partie gegen eine Engine der Bibliothek in der Stärke, die Sie wählen, mit ihren Eröffnungen und einer Vorgabe, und Ihre Partien auf Lichess, beide auf der Seite Brett gespielt (siehe [Die Seite Spielen](#die-seite-spielen)) |
+| Spielen | Eine Partie gegen eine Engine der Bibliothek oder einen menschenähnlichen Gegner in der Stärke, die Sie wählen, mit ihren Eröffnungen, einer Bedenkzeit, den Regeln des Schachs oder einer Variante; ein eigenes Turnier unter Engines; und Ihre Partien auf Lichess, alle auf der Seite Brett gespielt (siehe [Die Seite Spielen](#die-seite-spielen)) |
 | Lichess | Ihr Lichess-Konto, die Partien eines Spielers, die offiziellen Übertragungen, was die Analyse Lichess fragen darf |
 | Engines | Die Engine-Bibliothek: Optionen, Prüfungen, Gruppen, Referenz-Elo, Import der Listen anderer Programme, die beliebten Engines |
 | Bücher | Die Bibliothek der Eröffnungsbücher, und die Eröffnungen jedes Buchs mit dem, was an ihnen nicht stimmt |
@@ -354,14 +354,14 @@ ihre Koordinaten in den Feldern und ihre Eingabe:
 Jede Wahl ist sofort auf dem kleinen Brett daneben und auf der Seite Brett zu sehen.
 
 ### Töne in Ihren Partien
-<!-- en: sounds-in-your-games f2122b48 -->
+<!-- en: sounds-in-your-games 753fca89 -->
 
 In einer Ansicht fürs Studium ersetzt *Darstellung* > *Töne* die Zeile der Zugtöne durch eine Tabelle. *Töne in Ihren
 Partien* schaltet sie ein (anfangs aus), mit ihrer *Lautstärke*; dann wird jeder Ton dort angehakt, wo er zu hören ist:
 
 - die Töne: *Ein Zug* (ein Klopfen), *Ein Schlagzug* (schwerer), *Ein Schachgebot* (schärfer), *Knappe Zeit auf der
-  Uhr* (zwei Ticks, einmal pro Partie, unter einem Zehntel Ihrer Zeit oder zehn Sekunden) und *Das Ende der Partie*
-  (zwei sanfte, fallende Töne); *Anhören* spielt jeden ab;
+  Uhr* (zwei Ticks, einmal pro Partie, unter einem Zehntel Ihrer Zeit oder zehn Sekunden; nicht bei fester Zeit pro
+  Zug und nicht ohne Uhr) und *Das Ende der Partie* (zwei sanfte, fallende Töne); *Anhören* spielt jeden ab;
 - die Orte: *Live, Großbild* (die verfolgte Partie, wie bisher), *Brett fürs Studium* (die gespielten und die vorwärts
   durchgegangenen Züge; anfangs aus), *Gegen eine Engine*, *Auf Lichess* und *Training*.
 
@@ -407,7 +407,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts f4e5b147 -->
+<!-- en: keyboard-shortcuts 5600441f -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -445,8 +445,9 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Esc</kbd> | Die Seite Brett | Die Partie zurückholen, nachdem eine Linie gezeigt wurde; die aufgenommene Figur wieder ablegen; eine aus einem Mosaik verfolgte Partie: zurück zum Mosaik |
 | <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Strg</kbd>+<kbd>N</kbd> | Eine Ansicht fürs Studium | Eine PGN-Datei auf der Seite Brett öffnen; dort eine neue Partie |
 | <kbd>Strg</kbd>+<kbd>Tab</kbd>, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Tab</kbd> | Eine Ansicht fürs Studium | Die letzten Partien; Loslassen von Strg öffnet die gewählte |
-| <kbd>Enter</kbd> | Die Startseite | Die Partie auf dem Brett fortsetzen |
+| <kbd>Enter</kbd> | Die Startseite | Die Partie auf dem Brett fortsetzen; wenn ein eigenes Turnier wartet: seine Karte auf der Seite Spielen |
 | Ein Buchstabe eines Zugs | Das Brett fürs Studium | Den Zug tippen: Die legalen Züge, die so beginnen, werden angeboten, in den Buchstaben der Sprache der Oberfläche oder in englischen; <kbd>↑</kbd> <kbd>↓</kbd> wählen, Enter spielt ihn |
+| <kbd>@</kbd>, der Buchstabe einer Figur, dann <kbd>@</kbd> | Eine Crazyhouse-Partie auf dem Brett | Ein Einsetzen tippen: `@d6` ein Bauer, `N@d4` ein Springer, auch in den Buchstaben der Oberfläche (S@d4) |
 | Eine Ziffer | Das Brett fürs Studium | Das Zugfeld, für eine Uhrzeit nach dem Zug (`1:12`, `+3:40`) oder das Ergebnis (`1-0`, `0-1`, `1/2`) |
 | <kbd>Tab</kbd> | Das Zugfeld, *Hier kein legaler Zug* | Den Zug wie geschrieben behalten, am Ende einer Linie: Er wartet in Orange, um repariert zu werden |
 | <kbd>Enter</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Der Reparaturbereich der wartenden Züge | Den gewählten Zug übernehmen; einen wählen; sie warten lassen; die Reparatur zurücknehmen |
@@ -523,11 +524,17 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Ein Endspiel gegen die Tablebases | Einen Zug zurücknehmen, der nächste Hinweis (auf der letzten Stufe der richtige Zug), anhalten |
 | <kbd>Enter</kbd> | Ein Endspiel gegen die Tablebases | Nach einem Fehler: ihn zurücknehmen; am Ende: noch einmal oder das nächste |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Brettvisualisierung | Starten, weitermachen; anhalten |
-| <kbd>Enter</kbd> | Die Seite Spielen | Eine Partie gegen die gewählte Engine spielen |
+| <kbd>Enter</kbd> | Die Seite Spielen | Eine Partie gegen die gewählte Engine spielen; die Netze von Maia oder Fairy-Stockfish herunterladen, wenn die Seite sie anbietet |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | Der Verlauf Ihrer Wertung gegen Engines | Eine gewertete Partie im Diagramm wählen; sie auf dem Brett öffnen; zurück zur Seite Spielen |
 | <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Eine Partie gegen eine Engine | Ihren letzten Zug zurücknehmen; der nächste Hinweis |
-| <kbd>Enter</kbd> | Eine Partie gegen eine Engine | *Aufgeben…* bestätigen; eine beim Schließen von RookStudio aufbewahrte Partie fortsetzen; nach ihrem Ende sie auswerten (mit einem Ziel: die Stellung noch einmal spielen) |
+| <kbd>P</kbd> | Eine Partie gegen eine Engine | Sie pausieren, beide Uhren angehalten; noch einmal: sie fortsetzen (auch eine pausiert aufbewahrte Partie) |
+| <kbd>Alt</kbd>+<kbd>M</kbd> | Eine Partie gegen eine Engine | Die Engine sofort ziehen lassen, während sie sucht |
+| <kbd>Enter</kbd> | Eine Partie gegen eine Engine | *Aufgeben…* bestätigen; eine beim Schließen von RookStudio aufbewahrte Partie fortsetzen; nach ihrem Ende sie auswerten (mit einem Ziel: die Stellung noch einmal spielen; eine Turnierpartie: die nächste Partie) |
+| <kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Enter</kbd> | Das Ende einer Partie mit überlassenen Taktiken | Eine überlassene Taktik wählen; ihre Stellung auf dem Brett öffnen |
 | <kbd>Esc</kbd>, <kbd>Enter</kbd> | Ein von der Warnung zurückgehaltener Zug | Noch einmal überlegen; trotzdem spielen |
 | <kbd>Esc</kbd> | Eine mit einem Ziel gespielte Stellung | Das Ziel aufgeben |
+| <kbd>Enter</kbd> | Die Seite Spielen, ein eigenes Turnier | Das vorgeschlagene Turnier beginnen; Ihre nächste Partie spielen (zurück zu ihr oder sie fortsetzen) |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | Ein eigenes Turnier aufgeben | Aufgeben; weiterspielen |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Seite Spielen, auf Lichess | Die empfangene Herausforderung annehmen, sonst eine Partie suchen; das Partiegesuch oder die Herausforderung zurückziehen |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Eine Partie auf Lichess | Den wartenden Fernschachzug senden, *Aufgeben…* bestätigen; den wartenden oder vorausgezogenen Zug zurücknehmen |
 | <kbd>Enter</kbd> | Die Seite Spielen, die Turniere von Lichess | Der gezeigten Arena oder dem gezeigten Turnier nach Schweizer System beitreten (beim ersten Mal: auf Lichess erlauben) |
@@ -603,7 +610,7 @@ und *Alle Tasten auf die ursprünglichen zurücksetzen…* listen zuerst auf, wa
 (oder Strg+Z auf der Seite Einstellungen) stellt Ihre Einstellungen einmal wieder her.
 
 ## Die Startseite
-<!-- en: the-home-page ba983bfc -->
+<!-- en: the-home-page 2d6b4ff4 -->
 
 Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das Laufende zuerst:
 
@@ -612,8 +619,8 @@ Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das La
   Runde (siehe [Arenen und Turniere nach Schweizer System](#arenen-und-turniere-nach-schweizer-system)).
 - **Dort weitermachen, wo Sie waren**, wenn die Ansicht das Brett enthält: die Partie auf dem Brett bei ihrem Zug, auf
   einem kleinen Brett, woher sie stammt (ihre Datenbank und Nummer, ihr Platz in einem Filter oder ihre Datei), ihre
-  Kommentare und ob sie noch nicht gespeicherte Änderungen hat. *Fortsetzen* (Enter) kehrt zu ihr zurück; Strg+Tab
-  listet die letzten Partien auf.
+  Kommentare und ob sie noch nicht gespeicherte Änderungen hat. *Fortsetzen* (Enter) kehrt zu ihr zurück (solange ein
+  eigenes Turnier wartet, führt Enter stattdessen zum Turnier); Strg+Tab listet die letzten Partien auf.
 - Was sich starten lässt, jeweils mit seiner Taste: *PGN öffnen…* (Strg+O), *Partie oder FEN einfügen* (Strg+V), *Neue
   Partie* (Strg+N), *In eine Datenbank importieren…*, *Gegen eine Engine spielen* (die Seite Spielen), *Neues Turnier*:
   die der Seiten der Ansicht.
@@ -621,16 +628,20 @@ Die **Startseite** einer Ansicht macht aus den Seiten der Ansicht Karten, das La
 - **Zuletzt geöffnet**: die auf dem Brett geöffneten Partien; ein Klick öffnet eine wieder, mit ihren Änderungen.
 - **Meine Datenbanken**: jede mit ihren Partien und dem Stand ihres Eröffnungsbaums, der laufende Import,
   *+ Importieren…* und die ohne Kopie gelesenen Turniere (siehe [Datenbanken](#datenbanken)).
+- **Gegen Engines**: Ihre Wertung gegen Engines, ab 5 gewerteten Partien, neben den Lichess-Wertungen, wenn die Karte
+  Lichess sie zeigt, sonst allein; ein Klick öffnet ihren Verlauf (siehe [Ihre Wertung gegen
+  Engines](#ihre-wertung-gegen-engines)).
 - **Lichess**: das Konto, die Partien eines Spielers mit *Abgleichen*, die neuen Partien gezählt, wenn Sie es gewählt
   haben, die laufenden Übertragungen (siehe [Die Seite Lichess](#die-seite-lichess)).
 - **Laufend**: eine von RookStudio aus gespielte Partie auf Lichess (*Zurück zur Partie*) und die empfangenen
-  Herausforderungen (siehe [Auf Lichess](#auf-lichess)), Ihr Lichess-Bot online und seine Partie (siehe [Ein
-  Lichess-Bot](#ein-lichess-bot)), Ihre Engines, die das Analysebrett von lichess.org bedienen (siehe [Ihre Engine auf
-  lichess.org](#ihre-engine-auf-lichessorg)), die Analyse der Partie, die der Stellung, ein Import, der Assistent (sein
-  Download, sein geladenes Modell, *Entladen*), eine laufende Serie von Aufgaben, eine Sitzung mit Übungen, ein Kurs,
-  eine Berechnungsübung, eine geratene Partie, ein Endspiel oder eine Visualisierungsübung, die Suche nach Übungen in
-  einer Datenbank, und was die Wiederholung des Tages fällig hat, in einer Zahl; ein Klick wiederholt alles (siehe [Die
-  Wiederholung des Tages](#die-wiederholung-des-tages)); darunter, einmal, eine heute erreichte Stufe eines Erfolgs
+  Herausforderungen (siehe [Auf Lichess](#auf-lichess)), die wartenden eigenen Turniere, jeweils mit ihrem Stand, Enter
+  führt zum ersten (siehe [Ein eigenes Turnier](#ein-eigenes-turnier)), Ihr Lichess-Bot online und seine Partie (siehe
+  [Ein Lichess-Bot](#ein-lichess-bot)), Ihre Engines, die das Analysebrett von lichess.org bedienen (siehe [Ihre Engine
+  auf lichess.org](#ihre-engine-auf-lichessorg)), die Analyse der Partie, die der Stellung, ein Import, der Assistent
+  (sein Download, sein geladenes Modell, *Entladen*), eine laufende Serie von Aufgaben, eine Sitzung mit Übungen, ein
+  Kurs, eine Berechnungsübung, eine geratene Partie, ein Endspiel oder eine Visualisierungsübung, die Suche nach Übungen
+  in einer Datenbank, und was die Wiederholung des Tages fällig hat, in einer Zahl; ein Klick wiederholt alles (siehe
+  [Die Wiederholung des Tages](#die-wiederholung-des-tages)); darunter, einmal, eine heute erreichte Stufe eines Erfolgs
   (siehe [Erfolge](#erfolge)).
 
 Der Suchknopf oben oder Strg+K findet einen Befehl, eine Partie, eine Datenbank.
@@ -764,20 +775,26 @@ Werte, die vom Standard der Engine abweichen, werden zu Beginn jeder Partie mit 
   einmal (siehe [Engines und Wertungen importieren](#engines-und-wertungen-importieren)).
 
 ### Beliebte Engines
-<!-- en: popular-engines bda147a5 -->
+<!-- en: popular-engines 0dc995fd -->
 
 *Beliebte Engines…*, neben *Hinzufügen…*, listet die stärksten Engines auf, deren Autoren auf GitHub Builds für Linux,
 Windows und macOS veröffentlichen (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
-Stormphrax, Viridithas), jede in ihrer neuesten Version, mit der Datei, die dieser Prozessor ausführt (dem schnellsten
-ihrer Builds, den der Prozessor unterstützt: AVX2, BMI2, AVX-512, ein Build für seine Zen-Generation…), ihrer Größe
-und ihrer Lizenz. *Hinzufügen* lädt sie aus dem Release ihres Autors herunter, prüft sie gegen die SHA-256-Prüfsumme,
-die GitHub veröffentlicht, packt sie aus ihrem Archiv aus, startet sie einmal (`uci`) und fügt sie zur Bibliothek
-hinzu, jede Version in einem eigenen Ordner im Ordner `engines` des Profils; eine Datei, die nicht startet, wird durch
-den nächsten Build ersetzt. *Abbrechen* stoppt einen Download, und der nächste Versuch macht dort weiter, wo er
-aufgehört hat. Die Liste stammt aus einem Katalog im Repository von RookStudio, einmal am Tag neu gelesen, sonst aus
-der eigenen Kopie des Programms. Was den Computer verlässt: der Katalog, eine Anfrage an api.github.com pro Engine
-(einen Tag lang gespeichert) und die gewählte Datei; nur solange die Seite offen ist oder eine Engine hinzugefügt
-wird.
+Stormphrax, Viridithas), und Fairy-Stockfish, das die Varianten von Lichess spielt (für Linux und Windows; siehe
+[Schachvarianten](#schachvarianten)), jede in ihrer neuesten Version, mit der Datei, die dieser Prozessor ausführt (dem
+schnellsten ihrer Builds, den der Prozessor unterstützt: AVX2, BMI2, AVX-512, ein Build für seine Zen-Generation…),
+ihrer Größe und ihrer Lizenz. *Hinzufügen* lädt sie aus dem Release ihres Autors herunter, prüft sie gegen die
+SHA-256-Prüfsumme, die GitHub veröffentlicht (oder die des Katalogs, wenn GitHub keine angibt), packt sie aus ihrem
+Archiv aus, startet sie einmal (`uci`) und fügt sie zur Bibliothek hinzu, jede Version in einem eigenen Ordner im
+Ordner `engines` des Profils; eine Datei, die nicht startet, wird durch den nächsten Build ersetzt. *Abbrechen* stoppt
+einen Download, und der nächste Versuch macht dort weiter, wo er aufgehört hat. Die Liste stammt aus einem Katalog im
+Repository von RookStudio, einmal am Tag neu gelesen, sonst aus der eigenen Kopie des Programms. Was den Computer
+verlässt: der Katalog, eine Anfrage an api.github.com pro Engine (einen Tag lang gespeichert) und die gewählte Datei;
+nur solange die Seite offen ist oder eine Engine hinzugefügt wird.
+
+Unter den Engines die Karte der Netze von Maia, die des menschenähnlichen Gegners (siehe [Ein menschenähnlicher
+Gegner](#ein-menschenähnlicher-gegner)): ihre neun Stufen von 1100 bis 1900, jede mit ihrer Größe oder *in Ihrem
+Profil*, *Alle neun herunterladen · 11,6 MB* (oder die fehlenden Stufen) und *Entfernen…*, das sagt, was wegfällt, bevor
+sie aus dem Profil gelöscht werden.
 
 Eine so hinzugefügte Engine folgt ihren neuen Versionen: Nach ihnen wird einmal am Tag gesucht, wenn sich die Seite
 Engines öffnet (oder nur, wenn sich *Beliebte Engines…* öffnet, in den *Einstellungen*), und sie werden über der
@@ -1261,7 +1278,7 @@ folgt ein durchscheinendes Abbild der Figur dem Zeiger, über dem Brett schweben
 während das Bild bleibt, wie es ist; die Figur selbst bewegt sich, wenn sie losgelassen wird.
 
 ### Eine Stellung öffnen, einfügen und aufbauen
-<!-- en: opening-pasting-and-setting-up-a-position b8dc5047 -->
+<!-- en: opening-pasting-and-setting-up-a-position 75b3ca00 -->
 
 - **PGN öffnen…** liest eine beliebige PGN-Datei (eine Datei lässt sich auch auf das Fenster ziehen), im Hintergrund mit
   einem Fortschrittsbalken: Eine Datei mit Millionen Partien braucht ein paar Sekunden, und ihre Partien werden in einem
@@ -1284,6 +1301,8 @@ während das Bild bleibt, wie es ist; die Figur selbst bewegt sich, wenn sie los
   wenn König und Turm stehen, wo sie stehen müssen), das En-passant-Feld (nur hinter einem Bauern, der gerade zwei
   Felder gezogen ist) und Chess960. Die FEN darunter folgt dem Brett, und eine dort eingetippte FEN stellt es ein.
   *Fertig* wird angeboten, sobald sich die Stellung spielen lässt, und bringt sie auf das Brett.
+- **Eine Partie einer Variante** (ihr Tag `Variant` eine der sieben von Lichess) oder eine FEN, die nur eine Variante
+  schreibt, öffnet sich nach ihren Regeln in einer Ansicht fürs Studium: siehe [Schachvarianten](#schachvarianten).
 - *PGN kopieren* (rechts von den Tabs der Züge) kopiert die gezeigte Partie mit ihren Tags, ihren Zügen (die
   Bewertungen der Engines als Kommentare, wenn sie welche hat) und ihren Varianten. Strg+S oder *Partie als PGN
   speichern…* in der Befehlspalette schreibt dasselbe in eine Datei. Die Kommentare, Symbole ($1 oder !?), Pfeile und
@@ -1304,15 +1323,15 @@ am Zug ist. Die Uhren sind die der `[%clk]` der Züge, wenn die Partie sie hat; 
 Zeit verbrauchen.
 
 ### Die Analyse
-<!-- en: the-analysis 1e6120de -->
+<!-- en: the-analysis 7d28eeae -->
 
-Eine Engine der Bibliothek durchsucht die gezeigte Stellung und folgt dem Brett. Die Karte zeigt ihre Engine, dann
-einen Knopf mit ihren *Threads*, ihrem *Hash* (0: der eigene der Engine) und ihren *Linien* (MultiPV), den ein Klick
-öffnet: die Einstellungen der Analyse selbst, die für das nächste Mal erhalten bleiben und weder die Engine der
-Bibliothek noch irgendein Turnier ändern (die übrigen Optionswerte der Bibliothek werden so gesendet, wie eine Partie
-sie sendet). Rechts die Threads, die die Seite Brett von denen der Maschine belegt, in der Warnfarbe, während ein
-Turnier läuft (ihr Tooltip sagt, wie viele Threads die Partien des Turniers belegen: Die Analyse konkurriert mit
-ihnen).
+Eine Engine der Bibliothek durchsucht die gezeigte Stellung und folgt dem Brett (die Partie einer Variante durch eine
+Engine, die die Variante kennt: siehe [Schachvarianten](#schachvarianten)). Die Karte zeigt ihre Engine, dann einen
+Knopf mit ihren *Threads*, ihrem *Hash* (0: der eigene der Engine) und ihren *Linien* (MultiPV), den ein Klick öffnet:
+die Einstellungen der Analyse selbst, die für das nächste Mal erhalten bleiben und weder die Engine der Bibliothek noch
+irgendein Turnier ändern (die übrigen Optionswerte der Bibliothek werden so gesendet, wie eine Partie sie sendet).
+Rechts die Threads, die die Seite Brett von denen der Maschine belegt, in der Warnfarbe, während ein Turnier läuft (ihr
+Tooltip sagt, wie viele Threads die Partien des Turniers belegen: Die Analyse konkurriert mit ihnen).
 
 Die Suche erscheint als Kacheln (Tiefe und seldepth, Knoten, Geschwindigkeit, Zeit, Tablebase-Treffer, wie voll der
 Hash ist), dazu die Gewinn-, Remis- und Verlustchancen, wenn die Engine sie angibt (`UCI_ShowWDL`), und jede Linie:
@@ -1615,7 +1634,7 @@ danach sagen, wie viele Züge gezählt wurden und welche: die gezeigten Linien (
 zählen) oder alle legalen Züge, sobald *Alle Züge* sie bewertet hat.
 
 ### Praktische Züge
-<!-- en: practical-moves 26da3fb5 -->
+<!-- en: practical-moves 33f281f8 -->
 
 Unter den Engines sucht *Gegen einen Menschen mit 1500, Schnellschach* (Niveau und Bedenkzeit bleiben von einem Mal zum
 nächsten erhalten) den praktischen Zug: Unter den Zügen, die die erste Engine innerhalb von 0,3 Bauern von ihrem besten
@@ -1629,8 +1648,11 @@ Engine sucht auf einem Thread die Antworten jedes Kandidaten, und die Tabelle sa
 ein verlierender Zug.
 
 Die Tabelle gibt jeden Kandidaten, seine Bewertung durch die Engine (die von Weiß), sein Ergebnis gegen dieses Niveau
-und seine Partien dort; der beste Zug der Engine ist mit *bester* markiert, der praktische Zug mit *praktisch*; auf dem
-Brett ist der praktische Zug der blaue Pfeil, der beste der Engine der graue. Ein Satz fasst es zusammen, an die Zahlen
+und seine Partien dort; der beste Zug der Engine ist mit *bester* markiert, der praktische Zug mit *praktisch*; sobald
+das Maia-Netz der Stufe der Seite Spielen in Ihrem Profil ist, gibt eine Spalte *Gespielt bei 1500* den Anteil der
+Spieler dieser Stufe an, die jeden Kandidaten spielen würden (*46 %*: 46 % der Spieler mit 1500 würden ihn spielen;
+siehe [Ein menschenähnlicher Gegner](#ein-menschenähnlicher-gegner)), Chess960 ausgenommen. Auf dem Brett ist der
+praktische Zug der blaue Pfeil, der beste der Engine der graue. Ein Satz fasst es zusammen, an die Zahlen
 gebunden: *Der praktische Zug: 4.Sg5 — 0.13 vom besten der Engine entfernt, und 58 % erwartet auf diesem Niveau.* Wenn
 die Partien es zeigen, geht er mit der meistgespielten Antwort des Niveaus entlang der Variante weiter und mit dem, was
 sie bestraft, der Antwort der Engine darauf: *Nach 4…d5 5.exd5: Die meistgespielte Antwort bei 1500 ist 5…Sxd5? (46 %
@@ -2810,7 +2832,7 @@ Die Seite **Datenbanken** enthält Ihre Partiedatenbanken: ihre Liste links, die
 Datenbank ist ein eigener Ordner (`Name.fcgdb`), schnell gelesen, selbst mit Millionen Partien.
 
 ### Partien importieren
-<!-- en: importing-games 3be603f2 -->
+<!-- en: importing-games 2f19fd8b -->
 
 *Neue Datenbank* erstellt eine, direkt benannt; *Datenbank hinzufügen…* listet einen anderswo erstellten
 Datenbankordner auf, seine Dateien bleiben, wo sie sind. *In diese Datenbank importieren…* nimmt eine PGN-Datei oder
@@ -2833,6 +2855,9 @@ Eröffnungsbaum der Datenbank im Hintergrund erstellt.
 
 Eine Datei, deren Bytes kein Text sind (ein Programm, ein Bild, ein Archiv, das der Import nicht kennt), wird abgelehnt,
 bevor sie als PGN gelesen wird: Nichts wird importiert, und eine dafür angelegte neue Datenbank wird nicht behalten.
+
+Die Partien der Varianten von Lichess (ihr Tag `Variant`) werden nach ihren Regeln importiert und behalten ihre
+Variante: siehe [Schachvarianten](#schachvarianten).
 
 Eine EPD- oder FEN-Datei (`.epd`, `.fen`) wird ebenfalls angenommen, importiert oder auf die Seite gezogen: Jede
 Stellung wird eine Partie, die von ihr ausgeht, ihre Operationen behalten: `id` als Veranstaltung der Partie, die
@@ -2930,11 +2955,11 @@ endgültig (siehe [Wartung](#wartung)). **K** markiert sie, **E** bearbeitet ihr
 kopierten Partien werden aus ihrer neuen Datenbank herausgenommen.
 
 ### Spalten der Liste
-<!-- en: columns-of-the-list bfa8be06 -->
+<!-- en: columns-of-the-list 05ca1fbf -->
 
 *Spalten…*, über der Liste, zeigt oder verbirgt die Spalten, die standardmäßig nicht da sind: Ort, Runde, Kommentator,
-Eröffnung, Bedenkzeit, Notizen, Elo-Schnitt. Jede Datenbank behält ihre eigenen Spalten, ihre Reihenfolge und ihre
-Breiten, so wie Sie sie verlassen.
+Eröffnung, Bedenkzeit, Notizen, Elo-Schnitt, die Variante (siehe [Schachvarianten](#schachvarianten)). Jede Datenbank
+behält ihre eigenen Spalten, ihre Reihenfolge und ihre Breiten, so wie Sie sie verlassen.
 
 ### Markierungen und kritische Stellungen
 <!-- en: marks-and-critical-positions 538f0092 -->
@@ -3141,13 +3166,14 @@ würden. Ein Schnellschach- oder Blitzturnier folgt den Schnellschach- und Blitz
 zählt nur bei den Punkten.
 
 ### Suchen
-<!-- en: searching 085ab265 -->
+<!-- en: searching b5a8ab5d -->
 
 *Suche* (Strg+F) öffnet den Suchbereich neben der Liste, in sieben Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
 nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
 
 - **Kopfdaten**: ein Spieler und seine Farbe, der Gegner, die Veranstaltung, die Jahre, die ECO-Codes, die Elo beider
-  Spieler mindestens, das Ergebnis; die Wörter der Kommentare (*jedes Wort* oder *eines davon*, *Ganze Wörter* oder
+  Spieler mindestens, das Ergebnis, die Variante (Standardschach, Chess960 oder eine der Varianten von Lichess, siehe
+  [Schachvarianten](#schachvarianten)); die Wörter der Kommentare (*jedes Wort* oder *eines davon*, *Ganze Wörter* oder
   nicht, Akzente und Großbuchstaben beiseite), Partien *Mit* Kommentaren, Varianten oder einem in der Liste gewählten
   Symbol, der Kommentator und die Runde, die Züge mindestens und höchstens, der *Elo-Schnitt* der beiden Spieler
   mindestens, *Überraschungen* (der niedriger bewertete Spieler gewann mit mindestens so vielen Punkten Unterschied,
@@ -4076,12 +4102,13 @@ ihre Hinweise auf dieselbe Weise (siehe [Hinweise, Stufe für Stufe](#hinweise-s
 offline; was an Lichess geht, steht dort, wo Sie es wählen.
 
 ### Die Wiederholung des Tages
-<!-- en: the-days-review b71a235b -->
+<!-- en: the-days-review 7a6b13a2 -->
 
 *Heute zu wiederholen* zählt, was jede Art von Training heute fällig hat, jede mit ihrer verteilten Wiederholung (FSRS),
 in einer Warteschlange: die Fehler Ihrer Partien (siehe [Ihre Fehler als Übungen](#ihre-fehler-als-übungen)), mit den in
-einem geführten Rundgang verfehlten Zügen und den Zügen von *Züge erraten*, die ohne Punkt blieben, die Stellungen Ihrer
-Repertoires (ihr Training bleibt auf der Seite Eröffnungen, siehe [Ein Repertoire
+einem geführten Rundgang verfehlten Zügen, den Zügen von *Züge erraten*, die ohne Punkt blieben, und den Taktiken, die
+Ihnen eine Engine überlassen hat und die Sie verpasst haben (siehe [Überlassene Taktiken](#überlassene-taktiken)), die
+Stellungen Ihrer Repertoires (ihr Training bleibt auf der Seite Eröffnungen, siehe [Ein Repertoire
 trainieren](#ein-repertoire-trainieren)), die Aufgaben und die Endspiele, die Sie verfehlt haben, die verfehlten Fragen
 der Kurse (siehe [Kurse](#kurse)), die Stellungen, in denen eine mit einem Ziel gespielte Partie schiefging (siehe [Eine
 Stellung spielen](#eine-stellung-spielen)), und die verfehlten Berechnungsübungen (siehe [Berechnung](#berechnung)).
@@ -4692,7 +4719,7 @@ Lichess live geht. Es braucht eine Analyse-Engine; mehr wird von Lichess nicht v
 von *Einstellungen* > *Tasten*.
 
 ### Endspiele gegen die Tablebases
-<!-- en: endgames-against-the-tables 424463f5 -->
+<!-- en: endgames-against-the-tables cb479870 -->
 
 Der Teil **Endspiele** ist ein Katalog von Endspielen zum Gewinnen oder Halten, gespielt gegen die Tablebases: achtzehn
 in vier Gruppen. *Elementare Mattführungen*: die Dame, der Turm, die zwei Läufer, Läufer und Springer. *Bauern*: die
@@ -4712,6 +4739,16 @@ dem, der am längsten Widerstand leistet (mit den Syzygy-Tablebases der längste
 und unter gleich langen der, der Ihnen die wenigsten guten Antworten lässt). Über der Frage: das Urteil der Tablebases
 jetzt (*Die Tablebases: Weiß gewinnt*) und wie weit, die Züge bis zum Matt, wenn Lichess sie kennt, sonst höchstens die
 Züge vor einem Schlagen oder Bauernzug.
+
+Die Spalte bietet auch den Gegner an, für die nächsten Endspiele gespeichert. Bei einem Endspiel, das Sie gewinnen, *Der
+Verteidiger*: *die Tablebases, der längste Widerstand*; *wie ein Mensch, Maia 1500*, der Zug, den ein Spieler der Stufe
+der Seite Spielen spielen würde, Fehler eingeschlossen, damit der Gewinn wie gegen einen Menschen ausgespielt wird (sein
+Netz in Ihrem Profil, siehe [Ein menschenähnlicher Gegner](#ein-menschenähnlicher-gegner); sonst verteidigen die
+Tablebases, und die Karte sagt es); oder *praktische Chancen*, unter den Zügen, die das Ergebnis der Tablebases halten,
+derjenige, der Ihnen die meisten Antworten lässt, die den Gewinn verschenken. Bei einem Endspiel, das Sie halten, *Der
+Angreifer*: *die Tablebases, die wenigsten Wege zu halten*, oder *praktische Chancen*, der Zug, der Ihnen die meisten
+verlierenden Antworten lässt (siehe [Praktische Chancen](#praktische-chancen)). Praktische Chancen wägen jede Antwort in
+den Tablebases auf Ihrer Festplatte ab; mit den Online-Tablebases von Lichess spielen die Tablebases.
 
 - **Strg+Z**: Ihren letzten Zug und die Antwort der Tablebases zurücknehmen.
 - **Alt+H**: der nächste Hinweis (siehe [Hinweise, Stufe für Stufe](#hinweise-stufe-für-stufe)): der Moment (das Urteil
@@ -4863,29 +4900,42 @@ Startseite gesagt hat, und die gesehenen Trainingstage: Ein einmal gezählter Ta
 ihren letzten Tag behalten.
 
 ## Die Seite Spielen
-<!-- en: the-play-page 7168b30b -->
+<!-- en: the-play-page 2d5c7900 -->
 
-Die Seite **Spielen** hat zwei Teile: *Gegen eine Engine*, eine auf der Seite Brett gespielte Partie gegen eine Engine
-Ihrer Bibliothek, und *Auf Lichess*, Ihre von RookStudio aus gespielten Lichess-Partien (siehe [Auf
-Lichess](#auf-lichess)) und die Arenen und Turniere nach Schweizer System von Lichess (siehe [Arenen und Turniere nach
-Schweizer System](#arenen-und-turniere-nach-schweizer-system)); der zuletzt gezeigte Teil kommt wieder. Sie steht in der
-Leiste nach der Seite Training, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die Sie vorher erstellt haben,
-ändert sich nicht von selbst: Die Startseite bietet einmal an, sie zur gezeigten Ansicht hinzuzufügen (*Zu … hinzufügen*
-oder *Nicht jetzt*), und Strg+K *Gegen eine Engine spielen* (oder *Auf Lichess spielen*) führt bis dahin dorthin, ebenso
-*Gegen eine Engine spielen* auf der Startseite und *Die Seite Spielen* in der Karte *Eine Partie spielen…* der Seite
-Brett. Gegen eine Engine verlässt nichts den Computer: Die Engine läuft auf ihm. Während eine Ihrer Partien live auf
-Lichess gespielt wird, sagt die Seite das und startet keine Partie gegen eine Engine (siehe [Fairplay](#fairplay)).
+Die Seite **Spielen** hat drei Teile: *Gegen eine Engine*, eine auf der Seite Brett gespielte Partie gegen eine Engine
+Ihrer Bibliothek oder einen menschenähnlichen Gegner; *Ein Turnier*, ein eigenes Turnier unter Engines (siehe [Ein
+eigenes Turnier](#ein-eigenes-turnier)); und *Auf Lichess*, Ihre von RookStudio aus gespielten Lichess-Partien (siehe
+[Auf Lichess](#auf-lichess)) und die Arenen und Turniere nach Schweizer System von Lichess (siehe [Arenen und Turniere
+nach Schweizer System](#arenen-und-turniere-nach-schweizer-system)); der zuletzt gezeigte Teil kommt wieder. Sie steht
+in der Leiste nach der Seite Training, in den Ansichten *Studium* und *Alles*. Eine Ansicht, die Sie vorher erstellt
+haben, ändert sich nicht von selbst: Die Startseite bietet einmal an, sie zur gezeigten Ansicht hinzuzufügen (*Zu …
+hinzufügen* oder *Nicht jetzt*), und Strg+K *Gegen eine Engine spielen* (oder *Auf Lichess spielen*) führt bis dahin
+dorthin, ebenso *Gegen eine Engine spielen* auf der Startseite und *Die Seite Spielen* in der Karte *Eine Partie
+spielen…* der Seite Brett. Gegen eine Engine verlässt nichts den Computer: Die Engine läuft auf ihm. Während eine Ihrer
+Partien live auf Lichess gespielt wird, sagt die Seite das und startet keine Partie gegen eine Engine (siehe
+[Fairplay](#fairplay)).
 
 ### Gegen eine Engine
-<!-- en: against-an-engine 62bdf04e -->
+<!-- en: against-an-engine 9099f656 -->
 
-Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *Spielen* (Enter).
+Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *Spielen* (Enter). Der Gegner, seine Stärke
+und seine Eröffnungen stehen links; Sie, das Ziel, die Vorgabe, die Hilfsmittel und Ihre Wertung rechts, *Spielen*
+darunter.
 
-- **Der Gegner**: eine Engine Ihrer Bibliothek, mit den Stärken, die sie annehmen kann.
+- **Der Gegner**: eine Engine Ihrer Bibliothek, mit den Stärken, die sie annehmen kann; eine, die die gewählten Regeln
+  nicht spielt, ist ausgegraut, mit Begründung (*Gaia 4.5.1 spielt nur Schach und Chess960*).
+- **Spielweise des Gegners**, Chips darunter: *Engine*, der beste Zug bei ihrer Stärke; *Wie ein Mensch*, die Netze von
+  Maia anstelle der Engine (siehe [Ein menschenähnlicher Gegner](#ein-menschenähnlicher-gegner)); *Auf praktische
+  Chancen*, mit voller Stärke, der schwierigste ihrer guten Züge (siehe [Praktische Chancen](#praktische-chancen));
+  *Überlässt Ihnen Taktiken*, mit ihrer Stärke, ab und zu ein Zug, der Ihnen eine Taktik überlässt (siehe [Überlassene
+  Taktiken](#überlassene-taktiken)). Eine Spielweise, die die Regeln ausschalten, ist ausgegraut, mit Begründung. Ohne
+  Engine in der Bibliothek erscheinen die Chips trotzdem: *Wie ein Mensch* braucht keine.
 - **Stärke der Engine**: die Elo, die sie anstrebt (`UCI_Elo`, mit `UCI_LimitStrength`), auf ihrer eigenen Skala: ein
   Anhaltspunkt, keine FIDE-Wertung. Eine Engine ohne diese Einstellung spielt stattdessen eine Anzahl Knoten pro Zug,
   von 1 bis zu einer Million, weniger für ein schwächeres Spiel. *Volle Stärke* lässt sie in Bestform, was auch immer
-  ihre Karte begrenzt.
+  ihre Karte begrenzt. *Auf Ihrem Niveau*, über dem Schieberegler, stellt die Elo auf Ihre Wertung gegen Engines ein und
+  folgt ihr (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). Wie ein Mensch ersetzen die Stufen von
+  Maia den Schieberegler; auf praktische Chancen spielt die Engine mit voller Stärke.
 - **Stil der Engine: ihre Eröffnungen**, was sie vor ihren eigenen Zügen spielt: *Eigene der Engine* (kein Buch); *Ihre
   Datenbanken* (die dort am häufigsten gespielten Züge, in all Ihren Datenbanken mit Eröffnungsbaum oder in einer
   davon); *Ihr Repertoire* (die Züge, gegen die Sie sich vorbereitet haben, dann die Engine; Sie spielen die Farbe des
@@ -4897,37 +4947,246 @@ Die Wahl wird für die nächste Partie gespeichert: Einmal getroffen, genügt *S
   Repertoires gleich oft); nicht angehakt, der am häufigsten gespielte Zug, bei einem Buch zuerst sein Hauptzug. Sobald
   ihre Eröffnungen für die Stellung keinen Zug haben, spielt die Engine bis zum Ende. Der Stil der Engine sind ihre
   Eröffnungen: Die eigenen Einstellungen der Engine bleiben auf ihrer Karte. Mit einer Vorgabe treffen die Eröffnungen
-  auf Stellungen, die sie nicht haben, und die Engine spielt ab dem ersten Zug.
-- **Sie**: Weiß, Schwarz oder zufällig; die Uhr, Minuten und ein Inkrement, *Für beide gleich* oder, nicht angehakt,
-  eine eigene für die Engine (ungleiche Zeit); ab der Ausgangsstellung oder ab der der Seite Brett.
+  auf Stellungen, die sie nicht haben, und die Engine spielt ab dem ersten Zug. In Chess960 und den Varianten nur ihre
+  eigenen: Keine Datenbank und kein Buch enthält deren Ausgangsstellungen.
+- **Sie**: Weiß, Schwarz oder zufällig; die Bedenkzeit, ein Chip (*15 + 10*, *40 Züge in 90 min, dann 30 min + 30 s*,
+  *10 s pro Zug*…) oder *Andere…*, *Für beide gleich* oder, nicht angehakt, eine eigene für die Engine (ungleiche Zeit),
+  siehe [Bedenkzeiten](#bedenkzeiten); *Rechnet in Ihrer Bedenkzeit (Ponder)*, für *Engine*, anfangs aus. **Von**: *der
+  Ausgangsstellung*, *der Stellung des Bretts* oder *eine Bauernpartie*, Könige und Bauern auf ihren üblichen Feldern
+  für die Technik der Bauernendspiele: *Acht Bauern gegen acht*, *Sechs gegen sechs, offenes Zentrum*, *Drei gegen drei
+  an einem Flügel*, *Vier gegen drei an einem Flügel*, *Vier gegen drei, ein Bauer am anderen Flügel*. **Die Regeln**:
+  *Schach*, *Chess960* (zufällig in jeder Partie oder nach Nummer) oder eine der sieben Varianten von Lichess (siehe
+  [Schachvarianten](#schachvarianten)).
 - **Die Vorgabe**: was die Engine zu Beginn vorgibt: nichts, ihren f-Bauern, ihren b-Springer, ihren a-Turm (die Rochade
   auf dieser Seite fällt mit ihm weg) oder ihre Dame; ein Stein, den sie dort, wo sie beginnt, nicht hat, ist
-  ausgegraut, und Chess960 hat keine. *Zugrücknahme* (erlaubt, außer nicht angehakt) und *Hinweise* (3 pro Partie) sind
-  ebenfalls Vorgaben, gezählt.
+  ausgegraut, und Chess960 und die Varianten haben keine. *Zugrücknahme* (erlaubt, außer nicht angehakt) und *Hinweise*
+  (3 pro Partie) sind ebenfalls Vorgaben, gezählt.
 - **Die Warnung**: *Vor einem verlierenden Zug warnen*, anfangs aus, hält einen Zug zurück, der gegenüber dem besten 2
   Bauern oder mehr verliert oder das zu erwartende Ergebnis ändert, bevor die Engine ihn sieht (siehe [Die Partie gegen
   die Engine](#die-partie-gegen-die-engine)). Sie ist ausgegraut, während eine Ihrer Partien auf Lichess gespielt wird,
   und eine Partie auf Lichess, gewertet oder ungewertet, hat sie nie (Fairplay). Strg+K *Vor einem verlierenden Zug
   warnen* oder *Nicht mehr vor einem verlierenden Zug warnen*.
+- **Die Bemerkungen**: *Bemerkungen des Gegners während der Partie*, anfangs aus, lässt die Engine während der Partie
+  sprechen (siehe [Die Bemerkungen des Gegners](#die-bemerkungen-des-gegners)).
 - **Das Ziel**: *Keines: eine Partie*, oder eine Stellung, die mit einem Ziel ausgespielt wird, jeder Ihrer Züge
   eingestuft (siehe [Eine Stellung spielen](#eine-stellung-spielen)).
+- **Ihre Wertung gegen Engines**, über *Spielen*, und *Diese Partie werten*: Eine Partie, die gewertet werden kann, ist
+  anfangs angehakt, ihre Zugrücknahmen, Hinweise, Warnung und Bemerkungen dann gesperrt, auf der Karte der Vorgabe
+  ausgegraut (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)).
 
-Die Partie zählt zum Kernbudget (die Threads der Engine, wie bei einer vom Brett aus gespielten Partie); die Seite sagt,
-wenn die Maschine voll ist.
+Die Partie zählt zum Kernbudget (die Threads der Engine, wie bei einer vom Brett aus gespielten Partie; bei Maia ein
+Thread); die Zeile neben *Spielen* sagt es (*auch in Ihrer Bedenkzeit ausgelastet (Ponder)*, wenn sie pondert), und die
+Seite sagt, wenn die Maschine voll ist.
+
+### Bedenkzeiten
+<!-- en: time-controls 5a164232 -->
+
+Die Zeile *Bedenkzeit* der Karte **Sie** auf der Seite Spielen hat ihre Chips: *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30*
+(Minuten, dann pro Zug hinzugefügte Sekunden), die klassische *40 Züge in 90 min, dann 30 min + 30 s* und *10 s pro
+Zug*. **Andere…** öffnet darunter einen Editor:
+
+- **Perioden**, höchstens drei: *Periode 1*, so viele *Züge in* so vielen Minuten, plus Sekunden pro Zug; 0 Züge, *(der
+  Rest) in*: der Rest der Partie. *+ Eine Periode* fügt eine hinzu (die vorige zählt dann 40 Züge, wenn sie bis zum Ende
+  reichte), *Entfernen* nimmt eine weg. Was von einer Periode übrig ist, wird in die nächste übertragen; eine letzte
+  Periode, die Züge zählt, kommt wieder.
+- **Nach jedem Zug**: *ein Inkrement*, die nach dem Zug hinzugefügten Sekunden, oder *eine Verzögerung*: Die Uhr wartet
+  bei jedem Zug so viele Sekunden, bevor sie läuft, und nicht genutzte Zeit wird nicht gutgeschrieben.
+- **Oder** *feste Zeit pro Zug · 10 s*, die Sekunden im Feld daneben: Die Engine nimmt sich diese Zeit bei jedem Zug,
+  nicht mehr, nicht weniger.
+
+Was dort eingestellt wird, wird zum ersten Chip und für das nächste Mal gespeichert. *Für beide gleich*, nicht angehakt,
+gibt der Engine eine eigene Bedenkzeit: zwei Zeilen, *Ihre Bedenkzeit* und *Die der Engine*, jede mit ihren Chips;
+ungleiche Zeit ist ebenfalls eine Vorgabe. Bei fester Zeit pro Zug für beide, *Sie auch: 10 s pro Zug (sonst ohne Uhr)*:
+angehakt hat jeder Ihrer Züge diese Zeit, und ein Zug darüber hinaus verliert auf Zeit; nicht angehakt spielen Sie ohne
+Uhr.
+
+Während der Partie steht die Uhr jeder Seite in ihrem Streifen; eine Seite ohne Uhr hat keine, und eine angehaltene Uhr
+ist grau. Mit Perioden oder einer Verzögerung sagt eine Zeile unter dem Brett, wo Sie stehen: *Periode 1: 40 Züge in 1 h
+30 · Zug 12, noch 29 Züge · dann 30 min + 30 s pro Zug*, dazu die Verzögerung, wenn es eine gibt. Eine DGT-Uhr folgt der
+Partie, angehalten während einer Verzögerung und während der Pause (siehe [Elektronische
+Bretter](#elektronische-bretter)).
+
+Die Engine erfährt, was UCI dafür vorsieht: die verbleibenden Züge bis zur nächsten Kontrolle (`movestogo`); mit einer
+Verzögerung ihre Restzeit plus die Verzögerung dieses Zugs und kein Inkrement, also das, was sie ausgeben darf, bevor
+ihr Blättchen fällt; bei fester Zeit `movetime`. Eine Engine mit fester Zeit pro Zug verliert nie auf Zeit: Ist sie zu
+spät, wird ihr gesagt, aufzuhören, und ihr Zug wird genommen.
+
+*Rechnet in Ihrer Bedenkzeit (Ponder)*, auf der Karte **Sie** für *Engine*, lässt sie an der erwarteten Antwort
+weiterrechnen, während Sie nachdenken: stärker bei gleicher Bedenkzeit, ihre Threads währenddessen ausgelastet. Ihr
+Streifen sagt *rechnet in Ihrer Bedenkzeit*, die Karte der Partie *Sie sind am Zug · Gaia 4.5.1 rechnet in Ihrer
+Bedenkzeit*; was sie erwartet und was sie findet, wird nie gezeigt. Eine Engine ohne Einstellung `Ponder` pondert nicht,
+ebenso wenig eine, die nicht sagt, welche Antwort sie erwartet (manche tun das bei begrenzter Stärke nicht). Maia sucht
+nicht: Die Bedenkzeit macht sie weder stärker noch schwächer. Praktische Chancen und überlassene Taktiken nehmen ihre
+Zeit von der der Engine, und keine von beiden pondert.
+
+Die Partie schreibt ihre Bedenkzeit so, wie es der PGN-Standard tut: `TimeControl` `180+2`, `40/5400:1800+30` (Perioden,
+in Sekunden), `1/10` (eine feste Zeit pro Zug), `-` für eine Seite ohne Uhr, `WhiteTimeControl` und `BlackTimeControl`,
+wenn sich die Seiten unterscheiden; `TimeDelay` `5` für eine Verzögerung (`0:30`, wenn sich die Verzögerungen der
+Perioden unterscheiden). Mit Perioden oder einer Verzögerung trägt jeder Zug seine Uhr (`[%clk]`), damit die beendete
+Partie die Uhren weiterhin zeigt. Ein eigenes Turnier nimmt dieselben Chips für Ihre Partien (siehe [Ein eigenes
+Turnier](#ein-eigenes-turnier)).
+
+### Ein menschenähnlicher Gegner
+<!-- en: a-human-like-opponent 46958471 -->
+
+*Wie ein Mensch*, unter den Spielweisen der Karte des Gegners auf der Seite Spielen, setzt Maia anstelle der Engine ein:
+neun kleine Netze, eines pro Lichess-Wertungsstufe von 1100 bis 1900, jedes von seinen Autoren (CSSLab, Lizenz GPL-3.0)
+aus den Partien der Spieler dieser Stufe gelernt. Maia spielt den Zug, den ein Spieler dieser Stufe spielen würde,
+Fehler eingeschlossen, und in derselben Stellung jedes Mal denselben Zug. Maia sucht nicht: keine Engine und keine
+Grafikkarte nötig, ein Zug in wenigen Millisekunden auf einem Thread, von RookStudio selbst gelesen und berechnet.
+Gemessen an Lichess-Partien jeder Stufe ist ihr Zug etwa jedes zweite Mal der gespielte; die unteren Stufen sind die
+weniger vorhersagbaren.
+
+- **Stärke**: die Chips der Stufen, *1100* bis *1900*, anstelle des Schiebereglers. Vorgeschlagen wird die Stufe, die
+  Ihrer Wertung gegen Engines am nächsten liegt, sonst Ihrer Lichess-Schnellschachwertung, sonst 1500 (die Karte sagt,
+  welche). *Auf Ihrem Niveau*, vor den Chips, hält sie auf der Stufe, die Ihrer Wertung am nächsten liegt, und folgt ihr
+  dann nach jeder gewerteten Partie; der Chip einer Stufe verlässt es (siehe [Ihre Wertung gegen
+  Engines](#ihre-wertung-gegen-engines)). Das sind Lichess-Wertungen: die der Spieler, aus deren Partien jede Stufe
+  gelernt hat.
+- **Die Netze**: Keines kommt mit dem Programm. Solange das der Stufe fehlt, bietet die Stärke-Karte sie an Ort und
+  Stelle an: *Alle neun herunterladen · 11,6 MB* (Enter) oder *Nur 1500 · 1,26 MB*; *Spielen* wartet darauf und sagt,
+  warum. Die Netze kommen von github.com/CSSLab, und sonst wird nichts gesendet; jede Datei wird über ihr SHA-256
+  geprüft und im Ordner `networks/maia` des Profils aufbewahrt. Die Engine-Auswahl hat ihre Karte ebenfalls (siehe
+  [Beliebte Engines](#beliebte-engines)): jede Stufe, ihre Größe oder *in Ihrem Profil*, und *Entfernen…*, das sagt, was
+  wegfällt, bevor sie gelöscht werden.
+- **In der Partie**: etwa eine Sekunde vor jedem ihrer Züge (ein Vierzigstel ihrer Restzeit, wenn das kürzer ist, damit
+  sie nie auf Zeit verliert), ihre Uhr läuft die ganze Zeit; ihre Eröffnungen wie gewählt (*Eigene der Engine*: die
+  eigenen Eröffnungen ihrer Stufe ab dem ersten Zug). Bietet man ihr Remis an, nimmt sie es an, wenn sie weniger als
+  etwa ein Drittel des Punktes erwartet, oder nicht mehr als Ausgleich, sobald 20 Züge gespielt sind. Sie pondert nicht
+  und hat kein *Jetzt ziehen*. Die Karte der Partie sagt *Gegen Maia 1500 · wie ein Spieler mit 1500*, und das Tag
+  `Strength` der Partie ist `Maia 1500`.
+- **Anderswo**: In den Endspielen des Trainings kann der Verteidiger eines gewonnenen Endspiels *wie ein Mensch, Maia
+  1500* sein (siehe [Endspiele gegen die Tablebases](#endspiele-gegen-die-tablebases)); die praktischen Züge des Bretts
+  bekommen eine Spalte *Gespielt bei 1500*, den Anteil der Spieler der Stufe, die jeden Kandidaten spielen würden (*46
+  %*: 46 % der Spieler mit 1500 würden ihn spielen), sobald ihr Netz in Ihrem Profil ist (siehe [Praktische
+  Züge](#praktische-züge)). Praktische Chancen gewichten Ihre Antworten damit (siehe [Praktische
+  Chancen](#praktische-chancen)).
+
+Strg+K *Gegen einen menschenähnlichen Gegner spielen* öffnet die Seite Spielen damit. Was den Computer verlässt: die
+heruntergeladenen Dateien, auf Ihren Klick; nichts während einer Partie.
+
+### Praktische Chancen
+<!-- en: practical-chances 19a67022 -->
+
+*Auf praktische Chancen*, unter den Spielweisen der Karte des Gegners, lässt die Engine mit voller Stärke spielen, aber
+unter ihren gleich guten Zügen den wählen, gegen den Sie sich am schwersten tun: In einem ausgeglichenen Endspiel halten
+Dutzende Züge 0,00, und sie spielt den, der Ihnen die meisten verlierenden Antworten lässt.
+
+- **Ihre Züge**: die innerhalb von 0,10 Bauern von ihrem besten oder, mit 5 Steinen oder weniger und Tablebases auf
+  Ihrer Festplatte, die, die das Ergebnis der Tablebases halten. Für jeden werden Ihre Antworten durchsucht: Eine, die
+  einen Bauern oder mehr hinter Ihrer besten Antwort liegt oder das Ergebnis der Tablebases ändert, verliert.
+- **Ihre Antworten gewichtet**: Mit dem Maia-Netz Ihrer Stufe in Ihrem Profil (siehe [Ein menschenähnlicher
+  Gegner](#ein-menschenähnlicher-gegner)) zählt jede Antwort nach dem Anteil der Spieler Ihres Niveaus, die sie spielen
+  würden; ohne das Netz zählt jede einfach, und eine direkte Drohung wiegt zu schwer (ein Bauer greift einen Springer
+  an: jede Antwort außer dem Springerzug verliert). Die Stärke-Karte bietet das Netz dann an Ort und Stelle an,
+  *Herunterladen · 1,26 MB* (Enter); sonst wird dafür nichts heruntergeladen.
+- **Solange sie nicht schlechter steht** (−0,30 oder besser): keine Wiederholung einer Stellung der Partie, kein totes
+  Remis (durch die Regeln oder durch die Tablebases nach einem Schlagzug), kein zurückgegebenes Material, solange ein
+  anderer ihrer Züge es vermeidet. Steht sie schlechter, spielt sie ihren besten Zug; gewinnt sie (ein Matt oder ein
+  Gewinn laut Tablebases), spielt sie ebenfalls ihren besten Zug, damit ein Gewinn verwertet und nicht hinausgezögert
+  wird.
+- **Die Zeit der Engine**: was sie für den Zug ohnehin bräuchte, ein Drittel, um ihre Züge zu finden, die so gut sind
+  wie ihr bester (höchstens 10 Linien), der Rest, um Ihre Antworten auf höchstens 8 davon abzuwägen; mit den Tablebases
+  ein Augenblick. Sie rechnet nicht in Ihrer Bedenkzeit; *Jetzt ziehen* spielt die beste bisher abgewogene Wahl.
+
+Sie braucht eine Engine mit einer Einstellung `MultiPV`: Ohne sie sagt es die Karte, und die Engine spielt ihren besten
+Zug. Ihre Stärke ist ihre volle Stärke: kein Schieberegler, kein Niveau am Ende zu wählen, und die Partie zählt nicht
+für Ihre Wertung; ihr Tag `Strength` ist `full, practical chances`. *Diese Stellung gegen die Engine spielen* behält
+diese Spielweise bei. In den Endspielen des Trainings können praktische Chancen der Gegner sein, mit Tablebases auf
+Ihrer Festplatte: der Verteidiger eines gewonnenen Endspiels (unter den Zügen, die das Ergebnis der Tablebases halten,
+derjenige, der Ihnen die meisten Wege lässt, den Gewinn zu verschenken) oder der Angreifer eines Remisendspiels (der
+Zug, der Ihnen die meisten verlierenden Antworten lässt), siehe [Endspiele gegen die
+Tablebases](#endspiele-gegen-die-tablebases). Strg+K *Gegen eine Engine spielen, die auf praktische Chancen spielt*.
+
+### Überlassene Taktiken
+<!-- en: tactics-left-to-find 207aed52 -->
+
+*Überlässt Ihnen Taktiken*, unter den Spielweisen der Karte des Gegners, lässt die Engine mit ihrer Stärke spielen (der
+Schieberegler gilt) und ab und zu einen Zug, der solide wirkt, Ihnen aber eine Taktik überlässt: Ein einziger Zug von
+Ihnen gewinnt. Während der Partie sagt nichts, wann; die Karte der Partie sagt nur, dass sie es tut (*überlässt Ihnen
+Taktiken: mittel, höchstens eine pro Partie*).
+
+- **Die Taktik**: *leicht*, der Gewinnzug schlägt einen ungedeckten Stein oder setzt matt; *mittel*, ein Schach oder ein
+  Schlagzug, der eine Kombination einleitet; *schwer*, ein stiller Zug. Nur die gewählte Art wird überlassen.
+- **Wie viele**: *höchstens eine pro Partie* oder *wann immer möglich (höchstens eine alle 8 Züge)*.
+- **Wann**: nur in einer umkämpften Partie (ihre Bewertung innerhalb von 2 Bauern), von Zug 10 bis Zug 40. Einer ihrer
+  Züge kommt in Frage, wenn er auf den ersten Blick solide wirkt (innerhalb eines Bauern vom besten, einen Zug tief) und
+  danach Ihr bester Zug 2 Bauern oder mehr gewinnt, während der nächste höchstens 0,5 gewinnt. Kein Zurückschlagen auf
+  dem gerade geschlagenen Feld, keine Flucht aus einem Schach mit drei Zügen oder weniger: Die findet jeder.
+- **Die Zeit**: Die Analyse-Engine prüft ihre Züge, auf einem Thread (ohne eine das Programm des Gegners selbst mit
+  voller Stärke), in der eigenen Zeit der Engine: höchstens die Hälfte der Zeit, die der Zug bräuchte, ihrer Uhr
+  angerechnet. Sie rechnet nicht in Ihrer Bedenkzeit. Eine Engine für die Prüfungen ohne Einstellung `MultiPV` kann sie
+  nicht abwägen: Die Partie geht ohne Taktiken weiter, und die Karte sagt, warum.
+
+Gemessen an 30 Lichess-Partien: 0,7 Gelegenheiten pro Seite und Partie, meist schwer oder mittel; eine leichte ist
+selten. Bei schneller Bedenkzeit haben die Prüfungen weniger Zeit, und es kommen weniger.
+
+Am Ende, unter dem Ergebnis: *Die Engine hat Ihnen 2 Taktiken überlassen: 1 gefunden, 1 verpasst*, eine Zeile für jede
+(*Zug*, *Zug der Engine*, *Der Gewinnzug* und was er gewinnt, *Sie*: *gefunden* oder Ihr Zug und seine Bewertung,
+*verpasst*); ein Klick, oder ↓ und dann Enter, öffnet ihre Stellung auf dem Brett, den Gewinnzug als Variante mit seiner
+Fortsetzung. Kam keine der gewählten Art: *In dieser Partie kam keine Chance dieser Art vor.* Jede verpasste wird zu
+einer Karte der Wiederholung des Tages, wie Ihre Fehler: ihre Stellung, in der ein einziger Zug gewinnt (siehe [Die
+Wiederholung des Tages](#die-wiederholung-des-tages)). Die gespeicherte Partie hat einen Kommentar nach jeder
+(*Absichtlich überlassen: 30.Txg6 gewann eine Figur (+3.10).*), die Gewinnfortsetzungen der verpassten als Varianten und
+die Tags `Chances` und `ChancesFound`, ihre Anzahlen.
+
+Die Partie wird nicht für Ihre Wertung gewertet (die Engine macht absichtlich Fehler); ihre Ergebnisse werden unter dem
+Ende getrennt gezählt (*1 Partie mit überlassenen Taktiken, getrennt gezählt: 1 von 2 gefunden*). In einer mit einem
+Ziel gespielten Stellung wird keine Taktik überlassen, ebenso wenig in einer Variante. Strg+K *Gegen eine Engine
+spielen, die Ihnen Taktiken überlässt*.
+
+### Die Bemerkungen des Gegners
+<!-- en: the-opponents-remarks 321ac96e -->
+
+*Bemerkungen des Gegners während der Partie*, auf der Karte der Vorgabe der Seite Spielen (anfangs aus), lässt den
+Gegner während der Partie sprechen: kurze eigene Sätze, unter seinem Namen über dem Brett.
+
+- **Die Eröffnung**, einmal, in den ersten fünfzehn Zügen, wenn der Katalog sie benennt, und nur aus der üblichen
+  Ausgangsstellung: *Modern Defense: eine kämpferische Wahl. Das gefällt mir.*
+- **Ein guter Zug von Ihnen gelobt**: der einzige, der hält (der nächstbeste einen Bauern oder mehr schlechter, in einer
+  noch nicht entschiedenen Partie), ein Opfer, das aufgeht (1,5 Bauern oder mehr gegeben, die Bewertung innerhalb von
+  0,3 vom besten), oder eine überlassene Taktik, die Sie gefunden haben (siehe [Überlassene
+  Taktiken](#überlassene-taktiken)): *Gut gesehen, Sc7+: eine Gabel.* Nie ein Zurückschlagen und nie die Flucht aus
+  einem Schach mit drei Zügen oder weniger.
+- **Seine Stimmung**, nach seinem Zug, wenn seine eigene Bewertung einen oder drei Bauern überschreitet, in die eine
+  oder die andere Richtung, manchmal mit einer Tatsache der Stellung: *Mein Freibauer auf d3 könnte weit kommen. Es
+  läuft für mich.*
+- **Eine Warnung**, nach seinem Zug, wenn in der Partie Hinweise erlaubt sind: eine Figur von Ihnen, die er gewinnen
+  könnte, oder ein Matt, das er droht; die Figur genannt, nie der Zug: *Vorsicht, nichts deckt Ihren Springer auf c3.*
+
+Höchstens eine alle drei Ihrer Züge, keine, solange Ihre Uhr weniger als 30 Sekunden hat; nach einem Zug, der Ihnen eine
+Taktik überlässt, nichts, bis Sie geantwortet haben. Eine Bemerkung bleibt zwei Ihrer Züge lang unter seinem Namen
+stehen, oder bis zur nächsten; die Karte der Partie behält die letzten drei, jede mit ihrem Zug und ihrer Art (*12.
+seine Stimmung*). Nichts davon wird in die gespeicherte Partie geschrieben, gesprochen oder als Ton gespielt. Strg+K
+*Bemerkungen des Gegners ausschalten* (oder *einschalten*) wirkt während einer Partie ab seinem nächsten Zug und setzt
+auch das Kästchen der Seite Spielen.
+
+Die Bemerkungen sind ein Hilfsmittel: *Diese Partie werten*, angehakt, sperrt sie, und eine Partie, die gewertet werden
+könnte, wird es mit ihnen nicht (*Nicht gewertet: Die Bemerkungen des Gegners während der Partie sind ein Hilfsmittel.*;
+die Karte der Partie: *nicht gewertet: Die Bemerkungen des Gegners sind ein Hilfsmittel*). Nie, während eine Ihrer
+Partien auf Lichess gespielt wird, und nie in einer Variante (ihre Sätze entstehen aus Fakten des Schachs). Kein
+Sprachmodell: Die Fakten stammen aus den Detektoren des Kommentars, die Stimmung aus der eigenen Suche der Engine (aus
+der Erwartung von Maia an die Partie), das Lob von der Analyse-Engine, die Ihre Züge abwägt, während Sie nachdenken, auf
+einem Thread, höchstens 3 Sekunden; ohne Analyse-Engine wird nur eine gefundene Taktik gelobt.
 
 ### Die Partie gegen die Engine
-<!-- en: the-game-against-an-engine 30bd67c2 -->
+<!-- en: the-game-against-an-engine f47f65ac -->
 
 *Spielen* bringt die Partie auf die Seite Brett, in einer Ansicht fürs Studium: das Brett zu Ihrer Seite gedreht, die
 Uhren laufen in den Streifen der Spieler (der der Engine mit ihrer Stärke), und über der Spalte die Karte der Partie:
-wer am Zug ist, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*, *Hinweis · Alt+H (noch 3)*, *Stopp*.
+der Gegner und seine Stärke (*Gegen Gaia 4.5.1 · Elo 1600*), die Bedenkzeit und seine Eröffnungen, wer am Zug ist, dann
+*Jetzt ziehen · Alt+M*, während die Engine sucht, *Pause · P*, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*,
+*Hinweis · Alt+H (noch 3)*, *Stopp*. Eine Turnierpartie nennt das Turnier und ihre Runde (*Turnier im Dezember · Runde
+3*); eine gewertete Partie sagt es (*Gewertet für Ihre Wertung gegen Engines: keine Zugrücknahme, kein Hinweis, keine
+Warnung, keine Bemerkungen; die Hilfsmittel kommen mit dem Ergebnis zurück.*).
 
 - Spielen Sie Ihre Züge auf dem Brett oder tippen Sie sie ein: Der erste Buchstabe eines Zugs öffnet das Feld, Enter
   spielt ihn.
 - **Die Hilfsmittel sind bis zum Ende ausgeblendet**: die Tabs Analyse, Baum, Referenzen und Fragen, die Analyse
   (Alt+A), die Drohung, die Analyse der Partie (Alt+G), die Tablebases und der Assistent. Auch die Engine zeigt nichts
   von ihrer Suche: Die Bewertungen kommen mit der beendeten Partie. *Zeigen*, in der Karte oder anstelle eines Tabs,
-  gibt sie während der Partie zurück, die dann als *mit Hilfsmitteln* markiert wird.
+  gibt sie während der Partie zurück, die dann als *mit Hilfsmitteln* markiert wird; eine gewertete Partie hat kein
+  *Zeigen*.
 - *Zurücknehmen* (Strg+Z) nimmt Ihren letzten Zug und die Antwort der Engine zurück, oder Ihren Zug, während die Engine
   nachdenkt, die Uhren wie zuvor: gezählt und in der Partie vermerkt.
 - *Hinweis* (Alt+H): wenn Sie am Zug sind, die Hinweisleiter aus einer Sekunde Suche der Analyse-Engine (siehe
@@ -4945,45 +5204,131 @@ wer am Zug ist, *Remis anbieten*, *Aufgeben…*, *Zurücknehmen · Strg+Z*, *Hin
   sagt danach *Trotz der Warnung gespielt.* Ein Zug, der gespielt wird, bevor die Suche tief genug ist, wartet höchstens
   1,5 Sekunden auf sie (*Ihr Zug wird abgewogen, bevor die Engine ihn sieht…*), Ihre Uhr läuft. Die Karte zählt die
   bisherigen Warnungen.
+- *Jetzt ziehen* (Alt+M oder Strg+K *Die Engine sofort ziehen lassen*), während die Engine sucht: Sie bricht ihre Suche
+  ab und spielt sofort den besten gefundenen Zug; die verbrauchte Zeit bleibt verbraucht.
+- *Pause* (P oder Strg+K *Partie pausieren*): Beide Uhren halten an, und ein Band über dem Brett sagt, seit wann
+  (*Pausiert · beide Uhren seit 4 s angehalten · P oder Fortsetzen macht weiter*). Die Suche der Engine hält an und
+  beginnt auf derselben Stellung neu, wenn Sie fortsetzen, ihre Uhr so, wie sie stand: Die Zeit, die sie verbraucht
+  hatte, bleibt wie Ihre verbraucht. Währenddessen wird nichts gespielt, keine Zugrücknahme, kein Hinweis, kein
+  Remisangebot. Erneut P, *Fortsetzen · P* oder Strg+K *Partie fortsetzen* macht weiter. Eine gewertete Partie verbirgt
+  das Brett während der Pause, wie bei einer Hängepartie mit versiegeltem Abgabezug (*Während der Pause verborgen*). Die
+  Partie schreibt, wie viele Pausen sie hatte (`Pauses`).
 - *Remis anbieten*: Die Engine antwortet mit ihrem nächsten Zug. Sie nimmt das Remis an, wenn sie mattgesetzt wird oder
   klar schlechter steht oder wenn sie nicht besser steht, sobald 20 Züge gespielt sind; ein Zug aus ihren Eröffnungen
-  lehnt es ab.
+  lehnt es ab. Maia hat ihre eigene Regel (siehe [Ein menschenähnlicher Gegner](#ein-menschenähnlicher-gegner)).
 - *Aufgeben…* verlangt innerhalb weniger Sekunden Enter oder einen zweiten Klick; *Stopp* beendet die Partie ohne
   Ergebnis, so gespeichert, wie sie ist.
 - Wo die Eröffnungen der Engine endeten, sagt es die Notation (*Ende Ihres Repertoires · dann die Engine*).
+- Mit Perioden oder einer Verzögerung sagt die Zeile unter dem Brett, wo Ihre Uhr steht (siehe
+  [Bedenkzeiten](#bedenkzeiten)); die Bemerkungen des Gegners erscheinen unter seinem Namen (siehe [Die Bemerkungen des
+  Gegners](#die-bemerkungen-des-gegners)).
 
 Das Schließen von RookStudio während der Partie bewahrt sie auf: Beim nächsten Start ist sie wieder auf der Seite Brett,
-ihre Uhren warten, bis Sie sie fortsetzen (*Fortsetzen*, Enter) oder beenden (*Beenden*). Eine inzwischen auf dem Brett
-geöffnete andere Partie lässt Ihre weiterlaufen, Ihre Uhr läuft, wenn Sie am Zug sind: *Zurück zur Partie* holt sie
-zurück.
+ihre Uhren warten, bis Sie sie fortsetzen (*Fortsetzen*, Enter) oder beenden (*Beenden*); eine pausierte Partie kommt
+dann pausiert zurück, P oder Enter macht weiter. Eine inzwischen auf dem Brett geöffnete andere Partie lässt Ihre
+weiterlaufen, Ihre Uhr läuft, wenn Sie am Zug sind: *Zurück zur Partie* holt sie zurück.
 
 ### Nach der Partie
-<!-- en: after-the-game fc286011 -->
+<!-- en: after-the-game 697de6d8 -->
 
 Am Ende kommen die Hilfsmittel zurück, und die Karte sagt, wie die Partie endete (*Remis: dreifache
-Stellungswiederholung, bei Zug 34*), gegen wen und wie: die Stärke, Ihre Farbe, die Uhr, die Zugrücknahmen, die
-Hinweise, die Warnungen, mit oder ohne Hilfsmittel. Die Partie wird in der Datenbank **Meine Partien gegen Engines**
-gespeichert, die bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Strength`
-(`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
-`player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, mit der Ausgangsstellung), `Takebacks`, `Hints`,
-`Warnings` (wenn die Warnung eingeschaltet war), `Aids`. Strg+S speichert sie nach einer Änderung wieder dorthin.
+Stellungswiederholung, bei Zug 34*, der Zug ab der eigenen Nummer des Beginns gezählt), gegen wen und wie: die Stärke,
+Ihre Farbe, die Bedenkzeit, die Zugrücknahmen, die Hinweise, die Warnungen, mit oder ohne Hilfsmittel; bei einer
+gewerteten Partie die neue Wertung unter dem Ergebnis (*1529 (−16)*, siehe [Ihre Wertung gegen
+Engines](#ihre-wertung-gegen-engines)). Die Partie wird in der Datenbank **Meine Partien gegen Engines** gespeichert,
+die bei der ersten Partie angelegt wird, mit ihren Einstellungen in ihren Tags: `Strength` (`UCI_Elo 1800`,
+`nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`,
+`databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, mit der Ausgangsstellung),
+`Takebacks`, `Hints`, `Warnings` (wenn die Warnung eingeschaltet war), `Aids`, `Pauses`; `WhiteElo` und `BlackElo` bei
+einer gewerteten Partie, `Variant` bei der einer Variante. Strg+S speichert sie nach einer Änderung wieder dorthin.
 
 - *Auswerten* (Enter): die Analyse der Partie, wie Alt+G sie macht (siehe [Die Auswertung einer
   Partie](#die-auswertung-einer-partie)); sobald sie ausgewertet ist, werden Ihre Fehler darin zu Übungen (siehe [Ihre
   Fehler als Übungen](#ihre-fehler-als-übungen)), wenn Ihre Namen sagen, dass die Partie Ihre ist (siehe [Ihre
-  Namen](#ihre-namen)).
+  Namen](#ihre-namen)). Die Partie einer Variante hat keine: Die Auswertung kennt nur Schach.
 - *Revanche, mit vertauschten Farben*: dieselbe Wahl, die andere Farbe.
 - *Einstellungen ändern*: die Seite Spielen.
 - *Schließen*: Die Partie bleibt wie jede Partie auf dem Brett.
 
+Eine Turnierpartie hat anstelle der Revanche Ihren Stand im Turnier und *Nächste Partie · Enter* (siehe [Ein eigenes
+Turnier](#ein-eigenes-turnier)). Gegen eine Engine, die Ihnen Taktiken überlässt, stehen die überlassenen Taktiken unter
+der Karte (siehe [Überlassene Taktiken](#überlassene-taktiken)).
+
 Darunter **Ihre Partien gegen diese Engine auf dieser Stufe**: gewonnen, remis und verloren, die mit Hilfsmitteln
-getrennt und nicht gezählt, die mit einem von der Warnung zurückgehaltenen Zug und die mit einem Ziel gespielten
-Stellungen getrennt gezählt, und wo Sie die letzte verloren haben (*ein Turmendspiel*), mit der Angabe, ob sie unter
-Ihren Übungen ist. Die nächste Stufe wird dort oder auf der Seite Spielen gewählt: Nichts steigt von selbst. Jede Partie
-ist außerdem eine Zeile von `play/games.jsonl` im Profil.
+getrennt und nicht gezählt, die mit einem von der Warnung zurückgehaltenen Zug, die mit einem Ziel gespielten Stellungen
+und die Partien mit überlassenen Taktiken getrennt gezählt, die Partien einer Variante getrennt von denen des Schachs,
+und wo Sie die letzte verloren haben (*ein Turmendspiel*), mit der Angabe, ob sie unter Ihren Übungen ist. Die nächste
+Stufe wird dort oder auf der Seite Spielen gewählt: Nichts steigt von selbst. Nach einer gewerteten Partie steht dort
+Ihre Wertung gegen Engines, mit *Auf Ihrem Niveau* für die nächste Partie; auf praktische Chancen ist kein Niveau zu
+wählen. Jede Partie ist außerdem eine Zeile von `play/games.jsonl` im Profil.
+
+### Ihre Wertung gegen Engines
+<!-- en: your-rating-against-engines 5fab66c0 -->
+
+Ihre Partien gegen Engines können Ihnen eine eigene Wertung geben, getrennt von der von Lichess und der der Aufgaben,
+nur auf diesem Computer. Über *Spielen* zeigt sie die Karte **Ihre Wertung gegen Engines** (*1540*, dann *± 72 · 30
+Partien · −38 in 30 Tagen* und ihre Kurve) oder *noch keine: ab 1500* (*ab Ihrer Lichess-Schnellschachwertung (1620)*
+mit einem verknüpften Konto), mit *Der Verlauf ›*.
+
+**Diese Partie werten**, darunter, anfangs angehakt, wird angeboten, wenn die Partie gewertet werden kann, mit dem, als
+was der Gegner zählt (*Gaia 4.5.1 zählt als 1500, die eingestellte Elo (UCI_Elo).*, *Maia 1500 zählt als 1500.*); wenn
+nicht, ist es ausgegraut und sagt, warum (*Nicht gewertet: eine Partie mit Vorgabe.*). Eine Partie wird gewertet, wenn:
+
+- ihr Gegner eine angegebene Stärke hat: eine über ihre Elo eingestellte Engine (`UCI_Elo`) oder eine Maia-Stufe, die
+  als ihre Stufe zählt;
+- sie aus der Ausgangsstellung gespielt wird, so wie sie kommt: kein Ziel, keine Vorgabe (ihre Eröffnungen aus einem
+  Buch oder einer Datenbank sind in Ordnung);
+- beide Seiten dieselbe Bedenkzeit haben, mindestens 3 Minuten pro Spieler, gemessen als die Zeit für 40 Züge: die
+  Grundzeit plus 40-mal das Inkrement (Perioden so, wie sie innerhalb dieser 40 Züge kommen, eine Verzögerung wie ein
+  Inkrement, eine feste Zeit pro Zug 40-mal): 3 + 0 zählt, 2 + 1 nicht;
+- sie mit einem Ergebnis endet: Matt oder Remis nach den Regeln, Ihre Aufgabe, ein vereinbartes Remis, eine
+  Zeitüberschreitung auf einer der beiden Seiten.
+
+Nicht gewertet: eine Engine mit voller Stärke oder mit Knoten pro Zug (ihre Stärke ist auf Ihrer Skala nicht bekannt),
+praktische Chancen, überlassene Taktiken, ein Ziel, eine Vorgabe, ungleiche Bedenkzeiten, eine Seite ohne Uhr, Chess960,
+ein anderer Beginn (die Stellung des Bretts, eine Bauernpartie), eine Variante, eine abgebrochene Partie, eine Engine,
+die abbricht oder einen illegalen Zug spielt, eine Partie, in der Sie nicht gezogen haben; und nie eine Partie auf
+Lichess.
+
+**Angehakt sind die Hilfsmittel** für die Partie gesperrt: keine Zugrücknahme, kein Hinweis, keine Warnung vor einem
+verlierenden Zug, keine Bemerkungen, kein *Zeigen*. Die Karte der Vorgabe graut sie aus (sie kommen zurück, wenn der
+Haken entfernt wird); Strg+Z, Alt+H und Strg+K sagen es (*gesperrt: eine gewertete Partie*). Die Analyse, der Baum, die
+Tablebases und der Assistent kommen mit dem Ergebnis zurück, wie in jeder Partie, und die Pause verbirgt das Brett
+(siehe [Die Partie gegen die Engine](#die-partie-gegen-die-engine)). Das Schließen von RookStudio bewahrt die Partie für
+den nächsten Start auf, weiterhin gewertet; *Stopp* beendet sie ohne Ergebnis, nicht gewertet.
+
+**Die Skala** ist Glicko-2, wie Ihre Aufgabenwertung: Sie beginnt bei Ihrer Lichess-Schnellschachwertung, wenn ein Konto
+verknüpft ist, sonst bei 1500, ± 350, und das *±* sagt, wie sicher sie ist, breit während der ersten Partien. Jede
+Partie zählt gegen die angegebene Stärke des Gegners, ± 50. Eine auf 1500 eingestellte Engine ist kein Spieler mit 1500
+(ihre Skala ist die ihrer Autoren, gegen andere Engines gemessen), während eine Maia-Stufe eine Lichess-Wertung ist:
+Daher heißt die Wertung *gegen Engines*, getrennt von Ihren anderen Wertungen. Sie wird aus den Partien von
+`play/games.jsonl` im Profil neu berechnet; nichts wird gesendet, und kein Konto ist nötig. Eine gewertete Partie wird
+mit `WhiteElo` und `BlackElo` gespeichert: Ihrer Wertung vor ihr und der Stärke des Gegners.
+
+**Auf Ihrem Niveau**, ein Chip der Stärke-Karte (*Auf Ihrem Niveau · 1540*), stellt `UCI_Elo` der Engine auf Ihre
+Wertung ein, innerhalb des Bereichs, den die Engine spielt (die Karte sagt es, wenn Ihre Wertung außerhalb liegt), und
+folgt Ihrer Wertung nach jeder gewerteten Partie; der Schieberegler, *Volle Stärke* oder ein am Ende gewähltes Niveau
+verlässt es. Wie ein Mensch ist es die Stufe, die Ihrer Wertung am nächsten liegt. Ohne Wertung nimmt es Ihre
+Lichess-Schnellschachwertung, sonst 1500.
+
+**Der Verlauf**, über *Der Verlauf ›*, die Kachel der Startseite, das Ende einer gewerteten Partie oder Strg+K *Ihre
+Wertung gegen Engines*, nimmt den Platz der Seite ein: die Wertung, ihr ±, die gewerteten Partien, gewonnen, remis und
+verloren, die Veränderung in 30 Tagen; ein Diagramm über *30 Tage* oder *gesamt*, eine Markierung für jede Partie
+(gewonnen in Blau, remis in Grau, verloren in Orange), ihre Einzelheiten unter dem Mauszeiger; ein Klick auf eine
+Markierung, oder die Pfeiltasten und dann Enter, öffnet ihre Partie auf dem Brett; die letzten gewerteten Partien, ein
+Klick auf eine Zeile öffnet ihre Partie; *Was zählt*, *Die Skala* und *Auf Ihrem Niveau* (*Wählen · 1540*). Esc oder *‹
+Die Seite Spielen* geht zurück.
+
+Am Ende einer gewerteten Partie *1529 (−16)* unter dem Ergebnis, mit dem ± und dem, als was der Gegner gezählt hat;
+unter den Partien des Niveaus die Wertung danach und *Auf Ihrem Niveau · 1529* für die nächste Partie. Ab 5 gewerteten
+Partien hat die Startseite eine Kachel **Gegen Engines**, neben den Lichess-Wertungen (sonst allein): die Wertung, die
+Partien, die Kurve der letzten zwanzig und die Veränderung in 30 Tagen; ein Klick öffnet den Verlauf. Strg+K *Eine
+gewertete Partie auf Ihrem Niveau spielen* stellt eine Engine über ihre Elo auf Ihr Niveau ein (oder Maia auf die
+nächstgelegene Stufe) und startet die Partie, es sei denn, etwas anderes an der Wahl verhindert die Wertung: Die Seite
+Spielen sagt dann, was.
 
 ### Eine Stellung spielen
-<!-- en: playing-a-position d04ba74d -->
+<!-- en: playing-a-position 635fbacb -->
 
 Eine Stellung Ihrer Partien, einer Studie oder eines Buchs lässt sich mit einem Ziel gegen die Engine ausspielen, jeder
 Ihrer Züge sofort am besten Zug der Engine gemessen. Strg+K *Diese Stellung gegen die Engine spielen* auf der Seite
@@ -4991,7 +5336,9 @@ Brett oder die Karte *Eine Stellung spielen* des Teils Heute öffnet die Seite S
 Sie spielen die Seite am Zug. Ihre Karte **Das Ziel** schlägt eines vor, sobald die Analyse-Engine den Anfang eine
 Sekunde lang auf einem Thread angesehen hat: ab +3 für Sie *Gewinnen*; ab +1 *Vorteil halten*; sonst *Remis halten*. Ein
 Klick ändert es, oder seine Spanne (*Über*), und *Keines: eine Partie* spielt eine gewöhnliche Partie; *Spielen* (Enter)
-startet. Ein Ziel braucht eine Engine für die Analyse, und Chess960 hat keines.
+startet. Ein Ziel braucht eine Engine für die Analyse, und Chess960 und die Varianten haben keines: Aus der Partie einer
+Variante öffnet sich die Seite Spielen mit ihrer Variante und der Stellung, ohne Ziel (siehe
+[Schachvarianten](#schachvarianten)).
 
 - **Gewinnen**: bis zum Matt oder zu einem Gewinn, den die Tablebases auf Ihrer Festplatte bestätigen; bis zum Ende
   gespielt. Gescheitert durch ein Remis oder eine Niederlage, oder wenn die Bewertung 3 Ihrer Züge in Folge unter +1
@@ -5007,22 +5354,23 @@ Die Bewertung ist die der Analyse-Engine nach jedem Ihrer Züge. Bis zum Ende wi
 erreicht und *Remis halten* durch ein Remis oder einen Gewinn.
 
 Sie wird wie jede Partie gegen eine Engine gespielt (siehe [Die Partie gegen die Engine](#die-partie-gegen-die-engine)),
-immer mit ihren drei Hinweisen. Während Sie nachdenken, wägt die Analyse-Engine jeden Zug ab, auf einem Thread, nie
-während die Engine spielt; ein Zug, der gespielt wird, bevor sie ihn beurteilen konnte, wartet höchstens 1,5 Sekunden
-auf sie. Die Spalte zeigt das Ziel, wie weit es ist (*4 von 12 Zügen*), die Bewertung zu Beginn, eine Warnung, solange
-Sie unter der Linie sind (*unter +1 für 2 von 3 Zügen*), und eine Zeile für jeden Ihrer Züge: seine Einstufung, *der
-beste*, *ausgezeichnet*, *gut*, *Ungenauigkeit*, *Fehler* oder *grober Fehler*, und die Bauern, die er verlor, mit *Der
-beste: 11.O-O-O (+2.80)* ab einer Ungenauigkeit; dann, was er verändert hat und was die Antwort der Engine verändert
-hat, nur wenn sich eine Tatsache ändert: eine Mattdrohung, Material, eine Gabel, die Drohung, eine Figur zu gewinnen,
-eine gesetzte oder aufgehobene Fesselung, die Rochade und der Schutz des Königs, Frei-, isolierte, Doppel- und
-rückständige Bauern, ein Entwicklungsvorsprung, ein Turm auf einer offenen Linie oder der siebten Reihe, ein Springer
-auf einem Vorposten (*Fesselt Springer auf f6 an Dame auf e7.*). Die Einstufung ist das Urteil der Auswertung (siehe
-[Die Auswertung einer Partie](#die-auswertung-einer-partie)): die Chancen, die ein Zug gegenüber dem besten kostet, 5
-Punkte eine Ungenauigkeit, 10 ein Fehler, 15 ein grober Fehler, oder was er die Stellung kostet; der eigene Zug der
-Engine ist der beste, ein Zug, der weniger als 2 Punkte verliert, ausgezeichnet, die anderen gut. Was sich geändert hat,
-stammt aus den Fakten des Kommentars, ohne Sprachmodell. Ein Zug, der gespielt wird, bevor die Engine ihn abwägen
-konnte, ist *nicht eingestuft*. Strg+Z nimmt einen Zug zurück, gezählt, seine Einstufung gelöscht; Esc (*Das Ziel
-aufgeben · Esc*, anstelle von *Stopp*) beendet die Partie dort, so gespeichert, wie sie ist, ihre Züge eingestuft.
+immer mit ihren drei Hinweisen, der Gegner in der gewählten Spielweise (*Wie ein Mensch*, *Auf praktische Chancen*),
+außer bei den überlassenen Taktiken, die ein Ziel ausschaltet. Während Sie nachdenken, wägt die Analyse-Engine jeden Zug
+ab, auf einem Thread, nie während die Engine spielt; ein Zug, der gespielt wird, bevor sie ihn beurteilen konnte, wartet
+höchstens 1,5 Sekunden auf sie. Die Spalte zeigt das Ziel, wie weit es ist (*4 von 12 Zügen*), die Bewertung zu Beginn,
+eine Warnung, solange Sie unter der Linie sind (*unter +1 für 2 von 3 Zügen*), und eine Zeile für jeden Ihrer Züge:
+seine Einstufung, *der beste*, *ausgezeichnet*, *gut*, *Ungenauigkeit*, *Fehler* oder *grober Fehler*, und die Bauern,
+die er verlor, mit *Der beste: 11.O-O-O (+2.80)* ab einer Ungenauigkeit; dann, was er verändert hat und was die Antwort
+der Engine verändert hat, nur wenn sich eine Tatsache ändert: eine Mattdrohung, Material, eine Gabel, die Drohung, eine
+Figur zu gewinnen, eine gesetzte oder aufgehobene Fesselung, die Rochade und der Schutz des Königs, Frei-, isolierte,
+Doppel- und rückständige Bauern, ein Entwicklungsvorsprung, ein Turm auf einer offenen Linie oder der siebten Reihe, ein
+Springer auf einem Vorposten (*Fesselt Springer auf f6 an Dame auf e7.*). Die Einstufung ist das Urteil der Auswertung
+(siehe [Die Auswertung einer Partie](#die-auswertung-einer-partie)): die Chancen, die ein Zug gegenüber dem besten
+kostet, 5 Punkte eine Ungenauigkeit, 10 ein Fehler, 15 ein grober Fehler, oder was er die Stellung kostet; der eigene
+Zug der Engine ist der beste, ein Zug, der weniger als 2 Punkte verliert, ausgezeichnet, die anderen gut. Was sich
+geändert hat, stammt aus den Fakten des Kommentars, ohne Sprachmodell. Ein Zug, der gespielt wird, bevor die Engine ihn
+abwägen konnte, ist *nicht eingestuft*. Strg+Z nimmt einen Zug zurück, gezählt, seine Einstufung gelöscht; Esc (*Das
+Ziel aufgeben · Esc*, anstelle von *Stopp*) beendet die Partie dort, so gespeichert, wie sie ist, ihre Züge eingestuft.
 Sobald das Ziel entschieden ist, endet die Partie.
 
 Am Ende: das Ziel erreicht oder nicht, und warum (*unter +1 für 3 Ihrer Züge in Folge (Züge 9 bis 11 des Ziels)*); die
@@ -5040,6 +5388,176 @@ des Tages](#die-wiederholung-des-tages)), eine pro Stellung, in `play/positions.
 ihrem Tag wieder, von dort gegen die Engine mit demselben Ziel über 4 Züge gespielt (ein *Gewinnen* ist erreicht, wenn
 die Bewertung danach noch +3 oder mehr ist), bewertet mit *gut*, wenn das Ziel ohne Fehler und ohne Hinweis erreicht
 wird, *schwer* mit einem davon, *noch einmal*, wenn es nicht erreicht wird.
+
+### Schachvarianten
+<!-- en: chess-variants 256675a6 -->
+
+Die Zeile *Die Regeln* der Karte **Sie** auf der Seite Spielen spielt Schach, Chess960 oder eine der sieben Varianten
+von Lichess gegen eine Engine; das Brett und die Datenbanken lesen, spielen nach und bewahren die Partien dieser
+Varianten.
+
+- *Schach*; *Chess960*, seine Ausgangsstellung *zufällig* in jeder Partie oder *nach Nummer*, von 0 bis 959 in der
+  Nummerierung nach Scharnagl (518 die übliche Ausgangsstellung), daneben benannt (*Chess960 · Stellung 518*);
+- *Three-Check*: Das dritte Schachgebot gewinnt;
+- *King of the Hill*: Ein König, der d4, e4, d5 oder e5 erreicht, gewinnt;
+- *Racing Kings*: Kein Schach ist erlaubt; der erste König auf der achten Reihe gewinnt;
+- *Horde*: Die 36 Bauern von Weiß, ohne König, gegen die Armee von Schwarz;
+- *Räuberschach*: Schlagen ist Pflicht; wer nichts mehr hat, gewinnt;
+- *Atomschach*: Ein Schlagzug lässt die Figuren ringsum explodieren, nicht die Bauern;
+- *Crazyhouse*: Eine geschlagene Figur kommt in die Reserve des Schlagenden und wird dann statt eines Zuges aufs Brett
+  eingesetzt.
+
+Unter dem Mauszeiger gibt jeder Chip den Namen bei Lichess und die Regel an. Strg+K hat *Three-Check gegen eine Engine
+spielen*, und dasselbe für Chess960 und jede der anderen.
+
+**Die Engine**: Eine Variante wird gegen eine Engine gespielt, die sie kennt, eine, deren Einstellung `UCI_Variant` sie
+anbietet (für Chess960 eine mit `UCI_Chess960`); die anderen sind auf der Karte des Gegners ausgegraut, mit Begründung.
+Wenn keine Engine Ihrer Bibliothek die Variante spielt, bietet die Karte an Ort und Stelle Fairy-Stockfish an
+(*Fairy-Stockfish spielt Three-Check: herunterladen (2.3 MB, GPL-3.0)?*): *Herunterladen* (Enter) holt es aus dem
+Release seines Autors auf GitHub, prüft sein SHA-256, testet es mit `uci` und macht es dann zum Gegner für die
+Varianten; seine Stärke reicht von 500 bis 2850 Elo. Sein Autor veröffentlicht es für Linux und Windows; unter macOS
+gibt es keines zum Herunterladen: Eines, das Sie selbst gebaut oder mit einem Paketmanager installiert haben, wird mit
+*Eine Engine von Ihrer Festplatte…* hinzugefügt. Der für die Varianten gewählte Gegner wird getrennt von dem für Schach
+aufbewahrt, und eine Spielweise, die eine Variante ausschaltet, kommt mit Schach zurück: Zurück bei *Schach* sind Ihre
+Wahlen so, wie Sie sie verlassen haben.
+
+**Was eine Variante ausschaltet**, ausgegraut mit Begründung: die Spielweisen außer *Engine* (Maia hat aus Schachpartien
+gelernt; die praktischen Chancen und die überlassenen Taktiken wägen Schachstellungen ab); die Eröffnungen (Ihre
+Datenbanken, Repertoires und Bücher enthalten Schach: Die Engine spielt ab dem ersten Zug); das Ziel und die Vorgabe;
+die Hinweise und die Warnung vor einem verlierenden Zug (sie stammen aus dem Schach der Analyse-Engine); die Bemerkungen
+(aus Fakten des Schachs gemacht); und *Diese Partie werten*, denn Ihre Wertung gegen Engines ist eine Schachwertung. Was
+bleibt: die Stärke, die Bedenkzeiten, die Zugrücknahme, die Pause, *Jetzt ziehen* und das Pondern. Chess960 schaltet nur
+Maia, die Eröffnungen, das Ziel und die Vorgabe aus; auch seine Partien zählen nie für die Wertung.
+
+**Von**: der Ausgangsstellung der Variante oder *der Stellung des Bretts*, wenn auf dem Brett eine Partie dieser
+Variante ist; eine Bauernpartie ist eine des Schachs. Strg+K *Diese Stellung gegen die Engine spielen* auf der Partie
+einer Variante öffnet die Seite Spielen mit ihrer Variante und dieser Stellung, Sie spielen die Seite am Zug.
+
+**Die Partie** wird auf dem Brett wie jede Partie gegen eine Engine gespielt (siehe [Die Partie gegen die
+Engine](#die-partie-gegen-die-engine)), die Karte nennt die Variante (*Gegen Fairy-Stockfish · Elo 1600 · Three-Check*).
+Sie endet nach der eigenen Regel der Variante (*Sie haben gewonnen: das dritte Schachgebot bei Zug 8*), und eine
+Zeitüberschreitung ist ein Remis, wenn die andere Seite nicht gewinnen kann. Ihre Hilfsmittel kommen am Ende zurück, die
+Analyse durch eine Engine, die die Variante kennt; *Auswerten* ist ausgegraut (*die Auswertung kennt nur Schach*), und
+ihre Fehler werden keine Übungen. Sie wird in *Meine Partien gegen Engines* mit ihrem Tag `Variant` gespeichert, ihre
+Bilanz getrennt von der des Schachs (*Ihre Partien Three-Check gegen …*), und beim Schließen von RookStudio aufbewahrt.
+
+**Auf dem Brett** öffnet sich eine Partie, deren Tag `Variant` eine der sieben von Lichess nennt (die Schreibweisen von
+Lichess und einige andere), nach ihren Regeln, aus einer PGN-Datei, beim Einfügen, aus einer Datenbank oder aus den
+letzten Partien. Eine eingefügte FEN, die nur eine Variante schreibt, öffnet sich als Stellung dieser Variante und sagt
+es: eine Crazyhouse-Reserve in eckigen Klammern (`[Pn]` nach den Steinen), die gegebenen Schachgebote von Three-Check an
+ihrem Ende (`+1+0`).
+
+- **Die Züge**: ein Klick oder Ziehen, wie im Schach; im Räuberschach kann ein Bauer zu einem König werden, den die
+  Umwandlung anbietet. Die Reserven von Crazyhouse sind Reihen über und unter dem Brett, jede Figur mit ihrer Anzahl:
+  Ein Klick auf eine und dann auf ein Feld setzt sie ein, oder ziehen Sie sie dorthin; getippt setzt `@d6` einen Bauern
+  ein und `N@d4` einen Springer, auch in den Buchstaben der Oberfläche (`C@d4` auf Französisch, S@d4 auf Deutsch). Eine
+  umgewandelte Figur hat einen Punkt: Geschlagen kommt sie als Bauer in die Reserve.
+- **Was gezeichnet wird**: die gegebenen Schachgebote von Three-Check in den Streifen der Spieler (*gegebene
+  Schachgebote ●○○*); die vier Zentrumsfelder von King of the Hill umrahmt und der Abstand jedes Königs (*König 2 Felder
+  vom Zentrum entfernt*); die achte Reihe von Racing Kings getönt. Unter dem Brett die Variante, ihr Ergebnis und warum
+  sie endete (*Three-Check · 1-0 · das dritte Schachgebot*), dann die Regel. Das Brett ist flach: kein 3D, keine
+  Bewertungsleiste.
+- **Die Notation**: Varianten, Kommentare, Symbole und Markierungen wie im Schach; *FEN kopieren* und *PGN kopieren*
+  schreiben die Stellung und die Partie so, wie Lichess es tut (das Tag `Variant`, die Reserve in eckigen Klammern, die
+  gegebenen Schachgebote am Ende der FEN), und Strg+S speichert die Partie mit ihrer Variante.
+- **Die Analyse**: Der Tab Analyse der Partie einer Variante funktioniert, sobald eine Engine Ihrer Bibliothek sie
+  spielt (A oder *Analysieren*): ihre Linien in der Notation der Variante, die Bewertungen aus der Sicht von Weiß, der
+  beste Zug als Pfeil, ein Einsetzen blass auf seinem Feld gezeichnet. Sonst sagt der Tab, wie man eine bekommt, und
+  bietet Fairy-Stockfish an, wie die Seite Spielen.
+- **Was ausgeschaltet bleibt**, mit seinem Grund unter dem Mauszeiger: die Tabs Baum, Referenzen, Fragen und Endspiele
+  (der Baum, die Eröffnungsnamen, der Assistent und die Tablebases kennen nur Schach), der Stellungseditor, das freie
+  Brett, die Partien zwischen Engines auf dem Brett (*Eine Partie spielen…*), die Auswertung der Partie, die Drohung,
+  die Exporte, Lektionen und Videos, das Teilen, die Studien und die Cloud von Lichess, das Training und ein
+  elektronisches Brett (es zeigt weder eine Reserve noch die Regeln).
+
+**In den Datenbanken** liest ein Import die Variantenpartien von Lichess nach ihren Regeln, und sie behalten ihre
+Variante. Die Spalte *Variante* der Liste (*Spalten…*) nennt sie, auch Chess960, und der Tab *Kopfdaten* des
+Suchbereichs hat einen Filter *Variante*: Standardschach, Chess960 oder eine der sieben. Die Suchen, die die Züge
+nachspielen (eine Stellung, das Material, ein Muster, ein Manöver, eine Struktur), der Eröffnungsbaum, die Berichte, die
+Repertoires und die Neuerungen sind die des Schachs und lassen Variantenpartien beiseite; Dubletten werden unter Partien
+derselben Variante gefunden. Ein RookStudio einer früheren Version zeigt die Variantenpartien einer solchen Datenbank
+ohne ihre Züge, und sein *Prüfen* meldet sie als anders gelesen: Verwenden Sie dort auf einer solchen Datenbank nie
+*Behalten, was lesbar ist* und bearbeiten Sie nicht die Kopfdaten dieser Partien, denn das würde ihre Züge leeren.
+
+### Ein eigenes Turnier
+<!-- en: a-tournament-of-your-own 1cd8d79b -->
+
+Der Teil **Ein Turnier** der Seite Spielen, zwischen *Gegen eine Engine* und *Auf Lichess*, spielt ein eigenes Turnier:
+Sie gegen ein Feld von Engines und Maia-Stufen um Ihr Niveau herum, Ihre Partien auf dem Brett, eine nach der anderen
+und in Ihrem Tempo, die Partien der anderen untereinander im Hintergrund gespielt. Strg+K *Ein eigenes Turnier beginnen*
+öffnet seine Karte für ein neues Turnier.
+
+**Die Karte für ein neues Turnier** schlägt alles vor; *Start* (Enter) beginnt das Turnier und sofort Ihre erste Partie:
+
+- **Name**: *Turnier im Dezember*, das `Event` der Partien.
+- **Modus**: *Rundenturnier* (jeder Spieler trifft jeden anderen einmal, gepaart nach den Berger-Tabellen der FIDE; bei
+  ungerader Zahl ist jeder einmal spielfrei, ohne Punkt), *doppelrundiges Rundenturnier* (die Rückpartien mit
+  vertauschten Farben) oder *Schweizer System, 5 Runden* (jede Runde nach den Ergebnissen gepaart, Spieler mit gleich
+  vielen Punkten gegeneinander, nie zweimal dieselbe Paarung, solange es sich vermeiden lässt; ein Spieler ohne Gegner
+  erhält ein Freilos, einen Punkt), seine Runden im Feld daneben.
+- **Die Spieler**: Sie, mit Ihrer Wertung gegen Engines (sonst Ihrer Lichess-Schnellschachwertung, sonst 1500), und 5
+  darum herum vorgeschlagene Gegner, von −150 bis +150: über ihre Elo eingestellte Engines und die Maia-Stufen in Ihrem
+  Profil, gemischt, die schwächsten zuerst; eine Engine kann zweimal vorkommen, mit zwei Stärken. Die Engine oder Stufe
+  jeder Zeile und ihre Stärke lassen sich ändern, *×* nimmt eine weg, *+ Ein Gegner* fügt einen hinzu: mindestens 3
+  Spieler, höchstens 12 (ein Rundenturnier mit 12 verlangt Ihnen bereits 11 Partien ab). *Neu vorschlagen* schlägt das
+  Feld neu vor. Eine Engine ohne `UCI_Elo` spielt mit voller Stärke, und Ihre Partien gegen sie zählen nicht.
+- **Bedenkzeit**: die Chips der Seite Spielen, *Andere…* eingeschlossen (siehe [Bedenkzeiten](#bedenkzeiten)), für Ihre
+  Partien; die der anderen untereinander werden mit 1 + 1 gespielt.
+- **Die Regeln**: Schach, Chess960 (eine Ausgangsstellung pro Runde, zufällig oder nach Nummer, für alle Partien der
+  Runde gleich) oder eine Variante, die jeder Gegner spielen muss (Maia kennt nur Schach), siehe
+  [Schachvarianten](#schachvarianten).
+- **Die Wertung**: *Ihre Partien für Ihre Wertung zählen (ohne Hilfsmittel, wie auf der Seite Spielen)*, angehakt, zählt
+  jede Partie wie eine gewertete Partie der Seite Spielen, gegen die angegebene Stärke ihres Gegners (siehe [Ihre
+  Wertung gegen Engines](#ihre-wertung-gegen-engines)); nicht angehakt haben Ihre Partien die Hilfsmittel der Seite
+  Spielen. Ihre Partien werden mit den eigenen Eröffnungen der Engines gespielt, ohne Vorgabe und ohne Ziel.
+
+**Das Turnier** hat dann seine Karte im Teil, mit einem Chip für jedes Turnier (*Turnier im Dezember · Runde 3 von 5*,
+und *+ Ein neues Turnier*):
+
+- sein Modus, seine Spieler, seine Bedenkzeit, seine Regeln, seine Runde und sein Beginn;
+- **die nächste Partie**: *Runde 3: Sie sind dran, gegen Maia 1600, mit Weiß* und *Spielen · Enter* (*Zurück zu ihr*
+  oder *Fortsetzen* für eine aufbewahrte Partie); worauf die Runde wartet (*die 2 weiteren Partien der Runde sind
+  beendet (0-1, ½-½); Runde 4 beginnt nach Ihrer*); ob sie gewertet wird (*Zählt für Ihre Wertung.*); die laufenden
+  Partien der Engines;
+- **die Tabelle**: Platz, Spieler, Stärke, Punkte, Partien, Siege, Remis und Niederlagen, *SB* und im Schweizer System
+  *BH*: nach Punkten geordnet, dann Sonneborn-Berger, dann die Partien der Punktgleichen untereinander; im Schweizer
+  System nach Punkten, dann Buchholz, dann Sonneborn-Berger;
+- **die Kreuztabelle**: Ein Klick auf ein Ergebnis öffnet diese Partie auf dem Brett; ein Klick auf Ihre noch zu
+  spielende Partie spielt sie;
+- **die Runden**: jede Partie mit ihrem Ergebnis oder *noch zu spielen*, *läuft*, *wartet*; die spielfreien Runden und
+  die Freilose, die aufgegebenen Partien.
+
+**Ihre Partien** werden wie jede Partie gegen eine Engine gespielt (siehe [Die Partie gegen die
+Engine](#die-partie-gegen-die-engine)), die Karte nennt das Turnier und die Runde. An ihrem Ende sagt die Karte, wo Sie
+stehen (*Turnier im Dezember · nach Runde 3: Sie liegen auf dem 3. Platz von 6, 2½ Punkte.*); *Nächste Partie · Enter*
+spielt die nächste, wenn die Runde es erlaubt, *Das Turnier ›* zeigt seine Karte; eine Revanche gibt es nicht. Eine
+Partie, die Sie ohne Ergebnis beenden, wartet darauf, von Anfang an neu gespielt zu werden.
+
+**Die Partien der Engines untereinander** werden im Hintergrund gespielt, während Sie Ihre spielen, mit 1 + 1, von der
+eigenen Partieschleife von RookStudio: je ein Thread, höchstens 4 gleichzeitig, im Rahmen des Kernbudgets (reicht es
+nicht, warten sie, bis sie an der Reihe sind), mit den eigenen Eröffnungen der Engines; Maia spielt wie der
+menschenähnliche Gegner. Die Engines können die nächste Runde vorausspielen, ihre Ergebnisse gezeigt, sobald diese Runde
+beginnt, damit eine Runde bereit ist, wenn Sie Ihre beenden. Diese Partien warten, solange eine Ihrer Partien auf
+Lichess gespielt wird; eine dadurch oder durch das Schließen von RookStudio unterbrochene Partie wird von Anfang an neu
+gespielt. Eine Engine, die nicht startet, abbricht oder einen illegalen Zug spielt, verliert ihre Partie, ebenso eine,
+die nicht mehr in Ihrer Bibliothek ist; die Zeile der Runde sagt es.
+
+**In Ihrem Tempo**: Das Turnier wartet zwischen Ihren Partien so lange wie nötig, und das Schließen von RookStudio
+während Ihrer Partie bewahrt sie auf, wie jede Partie. *Laufend* auf der Startseite sagt, wo jedes steht (*Turnier im
+Dezember · Runde 3: Sie sind dran, gegen Maia 1600*), Enter führt dorthin. Mehrere Turniere können warten; es wird
+jeweils eine Partie gespielt. Strg+K hat *Ihre Partie in „Turnier im Dezember“ spielen: Runde 3*.
+
+**Aufgeben**: *Turnier aufgeben…* (Strg+K *„…“ aufgeben…*) zeigt zuerst, was es bewirkt: Ihre restlichen Partien
+verloren, im Turnier als *aufgegeben* vermerkt und in keiner Ihrer Datenbanken, nicht für Ihre Wertung gewertet; die
+noch nicht gespielten Partien der Engines und die noch nicht gepaarten Runden werden nie gespielt; die Tabelle danach.
+*Aufgeben · Enter* beendet das Turnier dort, *Weiterspielen · Esc* geht zurück. Ihre Partie auf dem Brett wird zuerst
+beendet oder aufgegeben.
+
+**Was aufbewahrt wird**: jede Partie in *Meine Partien gegen Engines*, mit `Event` (dem Namen des Turniers), `Round`,
+`WhiteElo` und `BlackElo` (Ihrer Wertung vor der Partie, wenn Sie eine haben, der angegebenen Stärke des Gegners, keine
+bei voller Stärke), ihrer `Variant` und ihrer Bedenkzeit; das Turnier im Ordner `play/tournaments` des Profils, beim
+nächsten Start wieder gelesen. Eine Datei, die sich nicht lesen lässt, wird beiseitegelegt (`.unreadable`), und der Teil
+sagt es.
 
 ### Auf Lichess
 <!-- en: on-lichess 37d530b3 -->

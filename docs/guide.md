@@ -4627,9 +4627,10 @@ your rating. Without a rating yet, it takes your Lichess rapid rating, else 1500
 
 **The history**, from *The history ›*, Home's tile, the end of a counted game or Ctrl+K *Your rating against engines*,
 takes the place of the page: the rating, its ±, the games counted, won, drawn and lost, the change in 30 days; a chart
-over *30 days* or *all*, a mark for each game (won in blue, drawn in grey, lost in orange), its details at the cursor; a
-click on a mark, or the arrows then Enter, opens its game on the Board; the last counted games, a click on a row opening
-its game; *What counts*, *The scale* and *At your level* (*Choose it · 1540*). Escape, or *‹ The Play page*, goes back.
+over *30 days* or *all time*, a mark for each game (won in blue, drawn in grey, lost in orange), its details at the
+cursor; a click on a mark, or the arrows then Enter, opens its game on the Board; the last counted games, a click on a
+row opening its game; *What counts*, *The scale* and *At your level* (*Choose it · 1540*). Escape, or *‹ The Play page*,
+goes back.
 
 At the end of a counted game, *1529 (−16)* under the result, with the ± and what the opponent counted for; under the
 level's games, the rating after it and *At your level · 1529* for the next game. From 5 counted games, the Home page has

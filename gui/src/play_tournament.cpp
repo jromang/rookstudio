@@ -393,6 +393,7 @@ std::string resultText(const std::string& result) { return result == "1/2-1/2" ?
 
 std::string roundOrdinal(int round) {
     const int tens = round % 100, units = round % 10;
+    if (round == 1) return TR("1st");  // apart from 21st: some languages write the first otherwise (French "1er")
     if (units == 1 && tens != 11) return trf("{}st", round);
     if (units == 2 && tens != 12) return trf("{}nd", round);
     if (units == 3 && tens != 13) return trf("{}rd", round);
@@ -426,8 +427,7 @@ std::string roundWaitText(const PlayTournament& t, int round, const std::functio
                    list());
     std::vector<std::string> parts;
     if (!done.empty())
-        parts.push_back(trn("{0} of the round's other games finished ({1})",
-                            "{0} of the round's other games finished ({1})", done.size(), done.size(), list()));
+        parts.push_back(trn("{0} finished ({1})", "{0} finished ({1})", done.size(), done.size(), list()));
     if (going > 0) parts.push_back(trn("{} being played", "{} being played", static_cast<uint64_t>(going), going));
     if (waiting > 0)
         parts.push_back(

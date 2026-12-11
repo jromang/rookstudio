@@ -74,7 +74,7 @@ configuration est gardée : la prochaine fois, choisissez la version suivante co
 <!-- en: the-window 3a5230d4 -->
 
 ### Les pages
-<!-- en: the-pages 1cab137d -->
+<!-- en: the-pages 00623af5 -->
 
 Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée, dans son ordre :
 
@@ -86,7 +86,7 @@ Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée
 | Bases | Vos bases de parties : l'import, la liste des parties, les recherches |
 | Ouvertures | Vos répertoires, leur couverture et leurs lacunes |
 | Entraînement | La révision du jour, les problèmes de Lichess, vos erreurs en exercices, deviner les coups, les finales contre les tables, les mats, la vision de l'échiquier (voir [La page Entraînement](#la-page-entraînement)) |
-| Jouer | Une partie contre un moteur de la bibliothèque à la force que vous choisissez, avec ses ouvertures et un handicap, et vos parties sur Lichess, jouées les unes et les autres sur la page Échiquier (voir [La page Jouer](#la-page-jouer)) |
+| Jouer | Une partie contre un moteur de la bibliothèque ou un adversaire qui joue comme un humain, à la force que vous choisissez, avec ses ouvertures, une cadence, les règles des échecs ou celles d'une variante ; votre propre tournoi entre moteurs ; et vos parties sur Lichess, toutes jouées sur la page Échiquier (voir [La page Jouer](#la-page-jouer)) |
 | Lichess | Votre compte Lichess, les parties d'un joueur, les diffusions officielles, ce que l'analyse peut demander à Lichess |
 | Moteurs | La bibliothèque de moteurs : options, vérifications, groupes, Elo de référence, import des listes d'autres programmes, les moteurs populaires |
 | Livres | La bibliothèque de livres d'ouvertures, et les ouvertures de chaque livre avec ce qui ne va pas chez elles |
@@ -345,14 +345,14 @@ les cases, et leur saisie :
 Chaque choix se voit aussitôt sur le petit échiquier à côté d'eux et sur la page Échiquier.
 
 ### Les sons dans vos parties
-<!-- en: sounds-in-your-games f2122b48 -->
+<!-- en: sounds-in-your-games 753fca89 -->
 
 Dans une vue pour l'étude, *Apparence* > *Sons* remplace la ligne des sons des coups par un tableau. *Les sons dans vos
 parties* les active (désactivés au départ), avec leur *Volume* ; puis chaque son est coché là où il s'entend :
 
 - les sons : *Un coup* (un claquement), *Une prise* (plus lourd), *Un échec* (plus sec), *La pendule basse* (deux tics,
-  une fois par partie, sous un dixième de votre temps ou dix secondes) et *La fin de la partie* (deux notes douces qui
-  descendent) ; *Essayer* joue chacun ;
+  une fois par partie, sous un dixième de votre temps ou dix secondes ; pas avec un temps fixe par coup, ni sans
+  pendule) et *La fin de la partie* (deux notes douces qui descendent) ; *Essayer* joue chacun ;
 - les lieux : *Direct, grand écran* (la partie suivie, comme avant), *Échiquier d'étude* (les coups joués et ceux
   parcourus en avant ; désactivé au départ), *Contre un moteur*, *Sur Lichess* et *Entraînement*.
 
@@ -397,7 +397,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts f4e5b147 -->
+<!-- en: keyboard-shortcuts 5600441f -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -435,8 +435,9 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Échap</kbd> | La page Échiquier | Rétablir la partie après qu'une ligne a été montrée ; reposer la pièce prise en main ; une partie suivie depuis une mosaïque : retour à la mosaïque |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Une vue pour l'étude | Ouvrir un fichier PGN sur la page Échiquier ; y commencer une nouvelle partie |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Tab</kbd> | Une vue pour l'étude | Les parties récentes ; relâcher Ctrl ouvre celle choisie |
-| <kbd>Entrée</kbd> | La page Accueil | Reprendre la partie sur l'échiquier |
+| <kbd>Entrée</kbd> | La page Accueil | Reprendre la partie sur l'échiquier ; avec votre propre tournoi en attente : sa carte sur la page Jouer |
 | Une lettre d'un coup | L'Échiquier d'étude | Taper le coup : les coups légaux qui commencent ainsi sont proposés, dans les lettres de la langue de l'interface ou dans les lettres anglaises ; <kbd>↑</kbd> <kbd>↓</kbd> choisissent, Entrée le joue |
+| <kbd>@</kbd>, la lettre d'une pièce puis <kbd>@</kbd> | Une partie en crazyhouse sur l'Échiquier | Taper un parachutage : `@d6` un pion, `N@d4` un cavalier, dans les lettres de l'interface aussi (C@d4 en français) |
 | Un chiffre | L'Échiquier d'étude | Le champ de saisie, pour un temps de pendule après le coup (`1:12`, `+3:40`) ou le résultat (`1-0`, `0-1`, `1/2`) |
 | <kbd>Tab</kbd> | Le champ de saisie, *Pas un coup légal ici* | Garder le coup tel qu'écrit, à la fin d'une ligne : il reste en attente en orange, à réparer |
 | <kbd>Entrée</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Échap</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le panneau de réparation des coups en attente | Prendre le coup choisi ; en choisir un ; les laisser en attente ; reprendre la réparation |
@@ -513,11 +514,17 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | Une finale contre les tables | Reprendre un coup, l'indice suivant (le bon coup au dernier échelon), arrêter |
 | <kbd>Entrée</kbd> | Une finale contre les tables | Après une faute : la reprendre ; à la fin : recommencer, ou la suivante |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Vision de l'échiquier | Commencer, continuer ; arrêter |
-| <kbd>Entrée</kbd> | La page Jouer | Jouer une partie contre le moteur choisi |
+| <kbd>Entrée</kbd> | La page Jouer | Jouer une partie contre le moteur choisi ; télécharger les réseaux de Maia ou Fairy-Stockfish quand la page les propose |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | L'historique de votre classement contre les moteurs | Choisir une partie comptée sur le graphique ; l'ouvrir sur l'Échiquier ; revenir à la page Jouer |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Une partie contre un moteur | Reprendre votre dernier coup ; l'indice suivant |
-| <kbd>Entrée</kbd> | Une partie contre un moteur | Confirmer *Abandonner…* ; reprendre une partie gardée à la fermeture de RookStudio ; une fois terminée, faire son bilan (avec un objectif : rejouer la position) |
+| <kbd>P</kbd> | Une partie contre un moteur | La mettre en pause, les deux pendules arrêtées ; de nouveau : la reprendre (une partie gardée en pause aussi) |
+| <kbd>Alt</kbd>+<kbd>M</kbd> | Une partie contre un moteur | Faire jouer le moteur maintenant, pendant qu'il cherche |
+| <kbd>Entrée</kbd> | Une partie contre un moteur | Confirmer *Abandonner…* ; reprendre une partie gardée à la fermeture de RookStudio ; une fois terminée, faire son bilan (avec un objectif : rejouer la position ; une partie de tournoi : la partie suivante) |
+| <kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Entrée</kbd> | La fin d'une partie où il vous laissait des tactiques | Choisir une tactique qu'il vous a laissée ; ouvrir sa position sur l'Échiquier |
 | <kbd>Échap</kbd>, <kbd>Entrée</kbd> | Un coup retenu par l'avertissement | Réfléchir encore ; le jouer quand même |
 | <kbd>Échap</kbd> | Une position jouée avec un objectif | Abandonner l'objectif |
+| <kbd>Entrée</kbd> | La page Jouer, votre propre tournoi | Lancer le tournoi proposé ; jouer votre prochaine partie (y revenir, ou la reprendre) |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Abandonner votre propre tournoi | L'abandonner ; continuer à jouer |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La page Jouer, sur Lichess | Accepter le défi reçu, sinon chercher une partie ; retirer la recherche d'adversaire ou le défi |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Une partie sur Lichess | Envoyer le coup par correspondance en attente, confirmer *Abandonner…* ; retirer le coup en attente ou joué à l'avance |
 | <kbd>Entrée</kbd> | La page Jouer, les tournois de Lichess | Rejoindre l'arène ou le tournoi suisse affiché (la première fois : l'autoriser sur Lichess) |
@@ -592,7 +599,7 @@ d'origine*. Les moteurs, les bases, les vues et les tournois ne sont jamais touc
 la page Réglages) rétablit vos réglages, une fois.
 
 ## La page Accueil
-<!-- en: the-home-page ba983bfc -->
+<!-- en: the-home-page 2d6b4ff4 -->
 
 La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne en premier :
 
@@ -601,8 +608,8 @@ La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne
   suisses](#arènes-et-tournois-suisses)).
 - **Reprendre là où vous en étiez**, quand la vue contient l'Échiquier : la partie sur l'échiquier à son coup, sur un
   petit échiquier, d'où elle vient (sa base et son numéro, sa place dans un filtre, ou son fichier), ses commentaires,
-  et si elle a des modifications pas encore enregistrées. *Reprendre* (Entrée) y revient ; Ctrl+Tab liste les parties
-  récentes.
+  et si elle a des modifications pas encore enregistrées. *Reprendre* (Entrée) y revient (tant que votre propre tournoi
+  attend, Entrée mène plutôt au tournoi) ; Ctrl+Tab liste les parties récentes.
 - Ce qu'on peut lancer, chacun avec sa touche : *Ouvrir un PGN…* (Ctrl+O), *Coller une partie ou un FEN* (Ctrl+V),
   *Nouvelle partie* (Ctrl+N), *Importer dans une base…*, *Jouer contre un moteur* (la page Jouer), *Nouveau tournoi* :
   ceux des pages de la vue.
@@ -610,17 +617,21 @@ La page **Accueil** d'une vue fait des cartes des pages de la vue, ce qui tourne
 - **Récemment** : les parties ouvertes sur l'échiquier, un clic en rouvrant une avec ses modifications.
 - **Mes bases** : chacune avec ses parties et l'état de son arbre d'ouvertures, l'import en cours, *+ Importer…*, et
   les tournois lus sans copie (voir [Bases](#bases)).
+- **Contre les moteurs** : votre classement contre les moteurs, à partir de 5 parties comptées, à côté des classements
+  Lichess quand la carte Lichess les montre, sinon seul ; un clic ouvre son historique (voir [Votre classement contre
+  les moteurs](#votre-classement-contre-les-moteurs)).
 - **Lichess** : le compte, les parties d'un joueur avec *Synchroniser*, les nouvelles parties comptées si vous l'avez
   choisi, les diffusions en direct (voir [La page Lichess](#la-page-lichess)).
 - **En cours** : une partie sur Lichess jouée depuis RookStudio (*Revenir à la partie*) et les défis reçus (voir [Sur
-  Lichess](#sur-lichess)), votre bot Lichess en ligne et sa partie (voir [Un bot Lichess](#un-bot-lichess)), vos moteurs
-  au service de l'échiquier d'analyse de lichess.org (voir [Votre moteur sur
-  lichess.org](#votre-moteur-sur-lichessorg)),
-  l'analyse de la partie, celle de la position, un import, l'assistant (son téléchargement, son modèle chargé,
-  *Décharger*), une série de problèmes, une séance d'exercices, un cours, un exercice de calcul, une partie à deviner,
-  une finale ou un exercice de vision en cours, la recherche d'exercices dans une base, et ce que la révision du jour a
-  à revoir, en un seul compte, un clic révisant le tout (voir [La révision du jour](#la-révision-du-jour)) ; en dessous,
-  une fois, un niveau d'un succès obtenu aujourd'hui (voir [Succès](#succès)).
+  Lichess](#sur-lichess)), vos propres tournois en attente, où chacun en est, Entrée menant au premier (voir [Votre
+  propre tournoi](#votre-propre-tournoi)), votre bot Lichess en ligne et sa partie (voir [Un bot
+  Lichess](#un-bot-lichess)), vos moteurs au service de l'échiquier d'analyse de lichess.org (voir [Votre moteur sur
+  lichess.org](#votre-moteur-sur-lichessorg)), l'analyse de la partie, celle de la position, un import, l'assistant
+  (son téléchargement, son modèle chargé, *Décharger*), une série de problèmes, une séance d'exercices, un cours, un
+  exercice de calcul, une partie à deviner, une finale ou un exercice de vision en cours, la recherche d'exercices dans
+  une base, et ce que la révision du jour a à revoir, en un seul compte, un clic révisant le tout (voir [La révision du
+  jour](#la-révision-du-jour)) ; en dessous, une fois, un niveau d'un succès obtenu aujourd'hui (voir
+  [Succès](#succès)).
 
 Le bouton de recherche en haut, ou Ctrl+K, trouve une commande, une partie, une base.
 
@@ -752,20 +763,26 @@ en premier.
   [Importer des moteurs et des classements](#importer-des-moteurs-et-des-classements)).
 
 ### Moteurs populaires
-<!-- en: popular-engines bda147a5 -->
+<!-- en: popular-engines 0dc995fd -->
 
-*Moteurs populaires…*, à côté d'*Ajouter…*, liste les moteurs les plus forts dont les auteurs publient des
-compilations pour Linux, Windows et macOS sur GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess,
-pawnocchio, Coda, Cinder, Stormphrax, Viridithas), chacun dans sa dernière version, avec le fichier que ce processeur
+*Moteurs populaires…*, à côté d'*Ajouter…*, liste les moteurs les plus forts dont les auteurs publient des compilations
+pour Linux, Windows et macOS sur GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
+Stormphrax, Viridithas), et Fairy-Stockfish, qui joue les variantes de Lichess (pour Linux et Windows ; voir [Les
+variantes des échecs](#les-variantes-des-échecs)), chacun dans sa dernière version, avec le fichier que ce processeur
 fait tourner (la plus rapide de ses compilations que le processeur prend en charge : AVX2, BMI2, AVX-512, une
 compilation faite pour sa génération Zen…), sa taille et sa licence. *Ajouter* le télécharge depuis la version publiée
-par son auteur, le vérifie avec l'empreinte SHA-256 que publie GitHub, le sort de son archive, le lance une fois
-(`uci`) et l'ajoute à la bibliothèque, chaque version dans un dossier à part dans le dossier `engines` du profil ; un
-fichier qui ne démarre pas est remplacé par la compilation suivante. *Annuler* arrête un téléchargement, et l'essai
-suivant reprend là où il s'est arrêté. La liste vient d'un catalogue tenu dans le dépôt de RookStudio, relu une fois
-par jour, sinon de la copie propre au programme. Ce qui sort de la machine : le catalogue, une requête à
-api.github.com par moteur (gardée un jour), et le fichier choisi ; seulement quand la page est ouverte ou qu'un moteur
-est ajouté.
+par son auteur, le vérifie avec l'empreinte SHA-256 que publie GitHub (ou celle du catalogue, quand GitHub n'en donne
+pas), le sort de son archive, le lance une fois (`uci`) et l'ajoute à la bibliothèque, chaque version dans un dossier à
+part dans le dossier `engines` du profil ; un fichier qui ne démarre pas est remplacé par la compilation suivante.
+*Annuler* arrête un téléchargement, et l'essai suivant reprend là où il s'est arrêté. La liste vient d'un catalogue tenu
+dans le dépôt de RookStudio, relu une fois par jour, sinon de la copie propre au programme. Ce qui sort de la machine :
+le catalogue, une requête à api.github.com par moteur (gardée un jour), et le fichier choisi ; seulement quand la page
+est ouverte ou qu'un moteur est ajouté.
+
+Sous les moteurs, la carte des réseaux de Maia, ceux de l'adversaire qui joue comme un humain (voir [Un adversaire qui
+joue comme un humain](#un-adversaire-qui-joue-comme-un-humain)) : ses neuf tranches de 1100 à 1900, chacune avec sa
+taille ou *dans votre profil*, *Télécharger les neuf · 11,6 Mo* (ou les tranches manquantes), et *Retirer…*, qui dit
+ce qui part avant de les supprimer du profil.
 
 Un moteur ajouté ainsi suit ses nouvelles versions : elles sont cherchées une fois par jour à l'ouverture de la page
 Moteurs (ou seulement à l'ouverture de *Moteurs populaires…*, dans *Réglages*), et montrées au-dessus de la liste avec
@@ -1238,7 +1255,7 @@ pointeur, flottant au-dessus de l'échiquier et passant derrière les pièces de
 pièce elle-même bouge quand elle est lâchée.
 
 ### Ouvrir, coller et mettre en place une position
-<!-- en: opening-pasting-and-setting-up-a-position b8dc5047 -->
+<!-- en: opening-pasting-and-setting-up-a-position 75b3ca00 -->
 
 - **Ouvrir un PGN…** lit n'importe quel fichier PGN (un fichier peut aussi être déposé sur la fenêtre), en
   arrière-plan avec une barre de progression : un fichier de millions de parties prend quelques secondes, et ses
@@ -1260,6 +1277,8 @@ pièce elle-même bouge quand elle est lâchée.
   roi et la tour sont là où ils doivent être), la case de prise en passant (seulement derrière un pion qui vient
   d'avancer de deux cases) et Chess960. Le FEN en dessous suit l'échiquier, et un FEN tapé là le règle. *Terminé* est
   proposé dès que la position peut être jouée, et la met sur l'échiquier.
+- **Une partie d'une variante** (sa balise `Variant` l'une des sept de Lichess), ou un FEN que seule une variante écrit,
+  s'ouvre selon ses règles dans une vue pour l'étude : voir [Les variantes des échecs](#les-variantes-des-échecs).
 - *Copier le PGN* (à droite des onglets des coups) copie la partie affichée, avec ses balises, ses coups (les scores
   des moteurs en commentaires quand elle en a) et ses variantes. Ctrl+S, ou *Enregistrer la partie en PGN…* dans la
   palette de commandes, écrit la même chose dans un fichier. Les commentaires, les symboles ($1 ou !?), les flèches et
@@ -1280,15 +1299,15 @@ celles des `[%clk]` des coups quand la partie en a ; sinon elles sont reconstitu
 aucun.
 
 ### Analyse
-<!-- en: the-analysis 1e6120de -->
+<!-- en: the-analysis 7d28eeae -->
 
-Un moteur de la bibliothèque analyse la position affichée et suit l'échiquier. La carte montre son moteur, puis un
-bouton avec ses *Threads*, son *Hash* (0 : celui du moteur) et ses *Lignes* (MultiPV), qu'un clic ouvre : les
+Un moteur de la bibliothèque analyse la position affichée et suit l'échiquier (une partie d'une variante, par un moteur
+qui connaît la variante : voir [Les variantes des échecs](#les-variantes-des-échecs)). La carte montre son moteur, puis
+un bouton avec ses *Threads*, son *Hash* (0 : celui du moteur) et ses *Lignes* (MultiPV), qu'un clic ouvre : les
 réglages propres à l'analyse, gardés pour la prochaine fois, qui ne changent ni le moteur de la bibliothèque ni aucun
 tournoi (les autres valeurs d'options de la bibliothèque sont envoyées comme une partie les envoie). À droite, les
 threads qu'utilise la page Échiquier sur ceux de la machine, dans la couleur d'avertissement pendant qu'un tournoi
-tourne (son infobulle dit combien de threads prennent les parties du tournoi : l'analyse est en concurrence avec
-elles).
+tourne (son infobulle dit combien de threads prennent les parties du tournoi : l'analyse est en concurrence avec elles).
 
 La recherche s'affiche en tuiles (profondeur et seldepth, nœuds, vitesse, temps, accès aux tables, remplissage du
 hash), les chances de gain, de nulle et de perte quand le moteur les donne (`UCI_ShowWDL`), et chaque ligne : son
@@ -1590,7 +1609,7 @@ tables. Les mots qui suivent disent combien de coups ont été comptés et lesqu
 moins trois pour les compter), ou tous les coups légaux une fois que *Tous les coups* les a pesés.
 
 ### Coups pratiques
-<!-- en: practical-moves 26da3fb5 -->
+<!-- en: practical-moves 33f281f8 -->
 
 Sous les moteurs, *Contre un humain de 1500, rapide* (le niveau et la vitesse gardés d'une fois sur l'autre) cherche le
 coup pratique : parmi les coups que le premier moteur place à moins de 0,3 pion de son meilleur (ou, une fois que les
@@ -1603,8 +1622,11 @@ moins de bonnes réponses, selon le moteur : un moteur à part, sur un thread, c
 et le tableau dit combien tiennent (*2 sur 31*). Jamais un coup perdant.
 
 Le tableau donne chaque candidat, son évaluation par le moteur (celle des Blancs), son score contre ce niveau et ses
-parties à ce niveau, le meilleur du moteur marqué *meilleur* et le coup pratique *pratique* ; sur l'échiquier, le coup
-pratique est la flèche bleue, le meilleur du moteur la grise. Une phrase résume, fidèle aux chiffres : *Le coup
+parties à ce niveau, le meilleur du moteur marqué *meilleur* et le coup pratique *pratique* ; une fois le réseau Maia
+de la tranche de la page Jouer dans votre profil, une colonne *Joué à 1500* donne la part des joueurs de cette tranche
+qui joueraient chaque candidat (*46 %* : 46 % des joueurs à 1500 le joueraient ; voir [Un adversaire qui joue comme un
+humain](#un-adversaire-qui-joue-comme-un-humain)), hors Chess960. Sur l'échiquier, le coup pratique est la flèche
+bleue, le meilleur du moteur la grise. Une phrase résume, fidèle aux chiffres : *Le coup
 pratique : 4.Cg5 — à 0.13 du meilleur coup du moteur, et 58 % attendus à ce niveau.* Quand les parties le montrent,
 elle continue avec la réponse la plus jouée au niveau le long de la ligne et ce qui la punit, la réponse du moteur :
 *Après 4…d5 5.exd5, la réponse la plus jouée à 1500 est 5…Cxd5? (46 % pour les Noirs), que 6.Cxf7 punit.* Les coups
@@ -2754,7 +2776,7 @@ La page **Bases** contient vos bases de parties : leur liste à gauche, les part
 est un dossier à part (`Name.fcgdb`), lu vite même avec des millions de parties.
 
 ### Importer des parties
-<!-- en: importing-games 3be603f2 -->
+<!-- en: importing-games 2f19fd8b -->
 
 *Nouvelle base* en crée une, nommée sur place ; *Ajouter une base…* liste un dossier de base créé ailleurs, ses
 fichiers laissés où ils sont. *Importer dans cette base…* prend un fichier PGN, ou un fichier `.zst`, `.gz` ou `.zip`
@@ -2776,6 +2798,9 @@ arrière-plan.
 
 Un fichier dont les octets ne sont pas du texte (un programme, une image, une archive que l'import ne connaît pas) est
 refusé avant d'être lu comme un PGN : rien n'est importé, et une nouvelle base créée pour lui n'est pas gardée.
+
+Les parties des variantes de Lichess (leur balise `Variant`) sont importées selon leurs règles et gardent leur
+variante : voir [Les variantes des échecs](#les-variantes-des-échecs).
 
 Un fichier EPD ou FEN (`.epd`, `.fen`) est accepté aussi, importé ou déposé : chaque position devient une partie qui
 part d'elle, ses opérations gardées : `id` comme événement de la partie, les commentaires `c0` à `c9` et les autres
@@ -2872,11 +2897,12 @@ partie](#nettoyer-une-partie)). Ctrl+Z annule la dernière de ces modifications,
 de leur nouvelle base.
 
 ### Les colonnes de la liste
-<!-- en: columns-of-the-list bfa8be06 -->
+<!-- en: columns-of-the-list 05ca1fbf -->
 
 *Colonnes…*, au-dessus de la liste, affiche ou masque les colonnes qui ne sont pas là par défaut : lieu, ronde,
-annotateur, ouverture, cadence, notes, Elo moyen. Chaque base garde ses propres colonnes, leur ordre et leurs largeurs,
-telles que vous les laissez.
+annotateur, ouverture, cadence, notes, Elo moyen, la variante (voir [Les variantes des
+échecs](#les-variantes-des-échecs)). Chaque base garde ses propres colonnes, leur ordre et leurs largeurs, telles que
+vous les laissez.
 
 ### Marques et positions critiques
 <!-- en: marks-and-critical-positions 538f0092 -->
@@ -3080,18 +3106,19 @@ partir de 2400, 20 sinon, moins quand 700 serait dépassé sur l'ensemble de ses
 les règles rapide et blitz de la FIDE. Un forfait ne compte que dans les points.
 
 ### Rechercher
-<!-- en: searching 085ab265 -->
+<!-- en: searching b5a8ab5d -->
 
 *Rechercher* (Ctrl+F) ouvre le panneau de recherche à côté de la liste, en sept onglets (Ctrl+Page suiv. et Ctrl+Page
 préc. passent de l'un à l'autre) ; la liste suit chaque critère à mesure qu'il est tapé :
 
 - **En-têtes** : un joueur et sa couleur, l'adversaire, l'événement, les années, les codes ECO, l'Elo minimal des deux
-  joueurs, le résultat ; les mots des commentaires (*tous les mots* ou *l'un d'eux*, *Mots entiers* ou non, sans tenir
-  compte des accents ni des majuscules), les parties *Avec* des commentaires, des variantes ou un symbole choisi dans la
-  liste, l'annotateur et la ronde, les coups au moins et au plus, l'*Elo moyen* des deux joueurs au moins, les
-  *Surprises* (le moins bien classé a gagné, d'au moins tant de points, 200 au départ), et le matériel *À la fin* (une
-  finale de tours, de dames, de pièces mineures ou de pions, des fous de couleurs opposées) ; *Parties endommagées
-  seulement* ;
+  joueurs, le résultat, la variante (échecs standard, Chess960 ou l'une des variantes de Lichess, voir [Les variantes
+  des échecs](#les-variantes-des-échecs)) ; les mots des commentaires (*tous les mots* ou *l'un d'eux*, *Mots entiers*
+  ou non, sans tenir compte des accents ni des majuscules), les parties *Avec* des commentaires, des variantes ou un
+  symbole choisi dans la liste, l'annotateur et la ronde, les coups au moins et au plus, l'*Elo moyen* des deux joueurs
+  au moins, les *Surprises* (le moins bien classé a gagné, d'au moins tant de points, 200 au départ), et le matériel *À
+  la fin* (une finale de tours, de dames, de pièces mineures ou de pions, des fous de couleurs opposées) ; *Parties
+  endommagées seulement* ;
 - **Position** : la position de la page Échiquier, ou une position mise en place (*Placer les pièces…*) : ses parties
   sont trouvées en arrière-plan, celles qui ne peuvent pas l'atteindre (leurs pions, leur matériel) étant écartées sans
   être rejouées ; *Entre le coup … et le coup …* et *Aussi dans les variantes* (celles écrites dans les parties
@@ -4002,22 +4029,23 @@ objectif (voir [Jouer une position](#jouer-une-position)). Chaque exercice donne
 Lichess est indiqué là où vous le choisissez.
 
 ### La révision du jour
-<!-- en: the-days-review b71a235b -->
+<!-- en: the-days-review 7a6b13a2 -->
 
 *À revoir aujourd'hui* compte ce que chaque type d'entraînement a à revoir aujourd'hui, chacun avec sa répétition
 espacée (FSRS), en une seule file : les erreurs de vos parties (voir [Vos erreurs en
-exercices](#vos-erreurs-en-exercices)), avec les coups manqués dans une visite guidée et les coups de *Deviner les
-coups* restés sans point, les positions de vos répertoires (leur entraînement reste sur la page Ouvertures, voir
-[S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)), les problèmes et les finales que vous avez manqués, les
-questions des cours que vous avez manquées (voir [Les cours](#les-cours)), les positions où une partie jouée avec un
-objectif a mal tourné (voir [Jouer une position](#jouer-une-position)) et les exercices de calcul que vous avez manqués
-(voir [Calcul](#calcul)). *Tout réviser* (Entrée) les prend l'un après l'autre sur la page Échiquier : vos erreurs à
-revoir, les positions à revoir de chaque répertoire, les problèmes à revoir, les finales, les questions de cours, les
-moments des positions jouées, puis les exercices de calcul. À la fin de chacun, *Ensuite : …* (Entrée) continue,
-*Revenir à la page Entraînement* (Échap) s'arrête là ; ce qui a été répondu est gardé. À côté du bouton, le temps que
-cela devrait prendre, d'après le rythme de vos réponses ; en dessous, ce qui revient demain et d'ici trois jours. Quand
-des erreurs, des problèmes ou des exercices de calcul sont à revoir avec d'autres types, *Seulement mes erreurs*,
-*Seulement les problèmes* et *Seulement les exercices de calcul* les révisent seuls.
+exercices](#vos-erreurs-en-exercices)), avec les coups manqués dans une visite guidée, les coups de *Deviner les coups*
+restés sans point et les tactiques qu'un moteur vous a laissées et que vous avez manquées (voir [Des tactiques à
+trouver](#des-tactiques-à-trouver)), les positions de vos répertoires (leur entraînement reste sur la page Ouvertures,
+voir [S'entraîner sur un répertoire](#sentraîner-sur-un-répertoire)), les problèmes et les finales que vous avez
+manqués, les questions des cours que vous avez manquées (voir [Les cours](#les-cours)), les positions où une partie
+jouée avec un objectif a mal tourné (voir [Jouer une position](#jouer-une-position)) et les exercices de calcul que vous
+avez manqués (voir [Calcul](#calcul)). *Tout réviser* (Entrée) les prend l'un après l'autre sur la page Échiquier : vos
+erreurs à revoir, les positions à revoir de chaque répertoire, les problèmes à revoir, les finales, les questions de
+cours, les moments des positions jouées, puis les exercices de calcul. À la fin de chacun, *Ensuite : …* (Entrée)
+continue, *Revenir à la page Entraînement* (Échap) s'arrête là ; ce qui a été répondu est gardé. À côté du bouton, le
+temps que cela devrait prendre, d'après le rythme de vos réponses ; en dessous, ce qui revient demain et d'ici trois
+jours. Quand des erreurs, des problèmes ou des exercices de calcul sont à revoir avec d'autres types, *Seulement mes
+erreurs*, *Seulement les problèmes* et *Seulement les exercices de calcul* les révisent seuls.
 
 *En cours*, sur la page Accueil, a le même compte (*35 à revoir aujourd'hui · Tout réviser*), un clic révisant le tout ;
 Ctrl+K *Tout réviser* aussi.
@@ -4611,7 +4639,7 @@ Il demande un moteur d'analyse ; rien de plus n'est demandé à Lichess. Maj+Alt
 *Touches*.
 
 ### Les finales contre les tables
-<!-- en: endgames-against-the-tables 424463f5 -->
+<!-- en: endgames-against-the-tables cb479870 -->
 
 La section **Finales** est un catalogue de finales à gagner ou à tenir, jouées contre les tables de finales : dix-huit,
 en quatre groupes. *Mats élémentaires* : la dame, la tour, les deux fous, fou et cavalier. *Pions* : l'opposition, la
@@ -4632,6 +4660,16 @@ par celui qui résiste le plus longtemps (avec les tables Syzygy, le plus long j
 coup de pion, et parmi les coups aussi longs celui qui vous laisse le moins de bonnes réponses). Au-dessus de la
 question : le verdict des tables maintenant (*Les tables : les Blancs gagnent*), et à quelle distance, les coups
 jusqu'au mat quand Lichess les connaît, sinon les coups au plus avant une prise ou un coup de pion.
+
+La colonne propose aussi l'adversaire, gardé pour les finales suivantes. Pour défendre une finale que vous gagnez, *Le
+défenseur* : *les tables, la plus longue résistance* ; *comme un humain, Maia 1500*, le coup qu'un joueur de la tranche
+de la page Jouer jouerait, erreurs comprises, pour que le gain se joue comme contre une personne (son réseau dans votre
+profil, voir [Un adversaire qui joue comme un humain](#un-adversaire-qui-joue-comme-un-humain) ; sinon les tables
+défendent, et la carte le dit) ; ou *chances pratiques*, parmi les coups qui gardent le résultat des tables, celui qui
+vous laisse le plus de réponses qui laissent échapper le gain. Pour attaquer une finale que vous tenez, *L'attaquant* :
+*les tables, le moins de façons de tenir*, ou *chances pratiques*, le coup qui vous laisse le plus de réponses qui
+perdent (voir [Les chances pratiques](#les-chances-pratiques)). Les chances pratiques pèsent chaque réponse dans les
+tables sur votre disque ; avec les tables en ligne de Lichess, ce sont les tables qui jouent.
 
 - **Ctrl+Z** : reprendre votre dernier coup et la réponse des tables.
 - **Alt+H** : l'indice suivant (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) : le
@@ -4785,27 +4823,41 @@ fois que la page Entraînement ou la page Accueil apparaît ; rien ne quitte la 
 les jours d'entraînement vus : un jour une fois compté reste, car certains relevés ne gardent que leur dernier jour.
 
 ## La page Jouer
-<!-- en: the-play-page 7168b30b -->
+<!-- en: the-play-page 2d5c7900 -->
 
-La page **Jouer** a deux sections : *Contre un moteur*, une partie contre un moteur de votre bibliothèque jouée sur la
-page Échiquier, et *Sur Lichess*, vos parties Lichess jouées depuis RookStudio (voir [Sur Lichess](#sur-lichess)) et les
-arènes et tournois suisses de Lichess (voir [Arènes et tournois suisses](#arènes-et-tournois-suisses)) ; la section
-affichée en dernier revient. Elle est dans la barre après la page Entraînement, dans les vues *Étude* et *Tout*.
-Une vue que vous avez créée avant elle ne change pas d'elle-même : la page Accueil propose une fois de l'ajouter à la
-vue affichée (*L'ajouter à …*, ou *Pas maintenant*), et Ctrl+K *Jouer contre un moteur* (ou *Jouer sur Lichess*) y mène
-en attendant, comme *Jouer contre un moteur* sur la page Accueil et *La page Jouer* dans la carte *Jouer une partie…* de
-la page Échiquier. Contre un moteur, rien ne quitte la machine : le moteur y tourne. Pendant qu'une de vos parties se
-joue en direct sur Lichess, la page le dit et ne lance aucune partie contre un moteur (voir [Fair-play](#fair-play)).
+La page **Jouer** a trois sections : *Contre un moteur*, une partie contre un moteur de votre bibliothèque ou un
+adversaire qui joue comme un humain, jouée sur la page Échiquier ; *Un tournoi*, votre propre tournoi entre moteurs
+(voir [Votre propre tournoi](#votre-propre-tournoi)) ; et *Sur Lichess*, vos parties Lichess jouées depuis RookStudio
+(voir [Sur Lichess](#sur-lichess)) et les arènes et tournois suisses de Lichess (voir [Arènes et tournois
+suisses](#arènes-et-tournois-suisses)) ; la section affichée en dernier revient. Elle est dans la barre après la page
+Entraînement, dans les vues *Étude* et *Tout*. Une vue que vous avez créée avant elle ne change pas d'elle-même : la
+page Accueil propose une fois de l'ajouter à la vue affichée (*L'ajouter à …*, ou *Pas maintenant*), et Ctrl+K *Jouer
+contre un moteur* (ou *Jouer sur Lichess*) y mène en attendant, comme *Jouer contre un moteur* sur la page Accueil et
+*La page Jouer* dans la carte *Jouer une partie…* de la page Échiquier. Contre un moteur, rien ne quitte la machine :
+le moteur y tourne. Pendant qu'une de vos parties se joue en direct sur Lichess, la page le dit et ne lance aucune
+partie contre un moteur (voir [Fair-play](#fair-play)).
 
 ### Contre un moteur
-<!-- en: against-an-engine 62bdf04e -->
+<!-- en: against-an-engine 9099f656 -->
 
-Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) suffit.
+Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) suffit. L'adversaire, sa force et ses
+ouvertures sont à gauche ; vous, l'objectif, le handicap, les aides et votre classement à droite, *Jouer* en dessous.
 
-- **L'adversaire** : un moteur de votre bibliothèque, avec les forces qu'il peut prendre.
+- **L'adversaire** : un moteur de votre bibliothèque, avec les forces qu'il peut prendre ; celui qui ne joue pas les
+  règles choisies est grisé, avec la raison (*Gaia 4.5.1 ne joue qu'aux échecs et au Chess960*).
+- **Sa façon de jouer**, des pastilles en dessous : *Un moteur*, le meilleur coup à sa force ; *Comme un humain*, les
+  réseaux de Maia à la place du moteur (voir [Un adversaire qui joue comme un
+  humain](#un-adversaire-qui-joue-comme-un-humain)) ; *Pour les chances pratiques*, à pleine force, le plus difficile de
+  ses bons coups (voir [Les chances pratiques](#les-chances-pratiques)) ; *En vous laissant des tactiques*, à sa force,
+  de temps en temps un coup qui vous laisse une tactique (voir [Des tactiques à trouver](#des-tactiques-à-trouver)).
+  Une façon de jouer que les règles désactivent est grisée, avec la raison. Sans moteur dans la bibliothèque, les
+  pastilles restent affichées : *Comme un humain* n'en a besoin d'aucun.
 - **Sa force** : l'Elo qu'il vise (`UCI_Elo`, avec `UCI_LimitStrength`), sur sa propre échelle : une indication, pas un
   classement FIDE. Un moteur sans ce réglage joue à la place un nombre de nœuds par coup, de 1 à un million, moins pour
-  un jeu plus faible. *Pleine force* le laisse à son meilleur, quoi que limite sa fiche.
+  un jeu plus faible. *Pleine force* le laisse à son meilleur, quoi que limite sa fiche. *À votre niveau*, au-dessus du
+  curseur, règle l'Elo sur votre classement contre les moteurs et le suit (voir [Votre classement contre les
+  moteurs](#votre-classement-contre-les-moteurs)). Comme un humain, les tranches de Maia prennent la place du curseur ;
+  pour les chances pratiques, le moteur joue à pleine force.
 - **Son style : ses ouvertures**, ce qu'il joue avant ses propres coups : *Les siennes* (pas de livre) ; *Vos bases*
   (les coups les plus joués là, dans toutes vos bases ayant un arbre d'ouvertures ou dans l'une d'elles) ; *Votre
   répertoire* (les coups contre lesquels vous vous êtes préparé, puis le moteur ; vous jouez la couleur du répertoire,
@@ -4816,36 +4868,240 @@ Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) s
   joués (les coups d'un livre aussi souvent que le disent ses poids, ceux d'un répertoire aussi souvent les uns que les autres) ; décoché, le coup le plus joué, le coup
   principal d'un livre d'abord. Une fois que ses ouvertures n'ont plus de coup pour la position, le moteur joue jusqu'à
   la fin. Son style, ce sont ses ouvertures : les réglages propres du moteur restent sur sa fiche. Avec un
-  handicap, les ouvertures rencontrent des positions qu'elles n'ont pas, et le moteur joue dès le premier coup.
-- **Vous** : les Blancs, les Noirs ou au hasard ; la pendule, des minutes et un incrément, *La même pour les deux* ou,
-  décoché, celle du moteur à part (temps inégal) ; depuis la position initiale, ou depuis celle de la page Échiquier.
+  handicap, les ouvertures rencontrent des positions qu'elles n'ont pas, et le moteur joue dès le premier coup. En
+  Chess960 et dans les variantes, les siennes seulement : aucune base ni aucun livre n'a leurs départs.
+- **Vous** : les Blancs, les Noirs ou au hasard ; la cadence, une pastille (*15 + 10*, *40 coups en 90 min, puis 30
+  min + 30 s*, *10 s par coup*…) ou *Autre…*, *La même pour les deux* ou, décoché, celle du moteur à part (temps
+  inégal), voir [Les cadences](#les-cadences) ; *Il réfléchit sur votre temps (ponder)*, pour *Un moteur*, désactivé au
+  départ. **Depuis** : *la position initiale*, *la position de l'Échiquier*, ou *une partie de pions*, les rois et les
+  pions sur leurs cases habituelles pour la technique des finales de pions : *Huit pions contre huit*, *Six contre six,
+  le centre ouvert*, *Trois contre trois sur une aile*, *Quatre contre trois sur une aile*, *Quatre contre trois, un
+  pion sur l'autre aile*. **Les règles** : *Échecs*, *Chess960* (au hasard à chaque partie, ou par son numéro), ou l'une
+  des sept variantes de Lichess (voir [Les variantes des échecs](#les-variantes-des-échecs)).
 - **Le handicap** : ce que le moteur donne au départ : rien, son pion f, son cavalier b, sa tour a (le roque de ce côté
-  disparaissant avec elle) ou sa dame ; une pièce qu'il n'a pas à son départ est grisée, et le Chess960 n'en a aucun.
-  *Reprendre un coup* (autorisé sauf si décoché) et *Indices* (3 par partie) sont aussi des handicaps, comptés.
+  disparaissant avec elle) ou sa dame ; une pièce qu'il n'a pas à son départ est grisée, et le Chess960 et les
+  variantes n'en ont aucun. *Reprendre un coup* (autorisé sauf si décoché) et *Indices* (3 par partie) sont aussi des
+  handicaps, comptés.
 - **L'avertissement** : *M'avertir avant un coup perdant*, désactivé au départ, retient un coup qui perd 2 pions ou
   plus par rapport au meilleur, ou qui change le résultat à attendre, avant que le moteur le voie (voir [La partie
   contre un moteur](#la-partie-contre-un-moteur)). Il est grisé pendant qu'une de vos parties se joue sur Lichess, et une
   partie sur Lichess, classée ou amicale, ne l'a jamais (fair-play). Ctrl+K *M'avertir avant un coup perdant*, ou *Ne
   plus m'avertir avant un coup perdant*.
+- **Ses remarques** : *Ses remarques pendant la partie*, désactivé au départ, laisse le moteur parler pendant la partie
+  (voir [Les remarques de l'adversaire](#les-remarques-de-ladversaire)).
 - **L'objectif** : *Aucun : une partie*, ou une position à jouer jusqu'au bout avec un objectif, chacun de vos coups
   noté (voir [Jouer une position](#jouer-une-position)).
+- **Votre classement contre les moteurs**, au-dessus de *Jouer*, et *Compter cette partie* : une partie qui peut
+  compter est cochée au départ, ses reprises, ses indices, son avertissement et ses remarques alors verrouillés, grisés
+  sur la carte du handicap (voir [Votre classement contre les moteurs](#votre-classement-contre-les-moteurs)).
 
-La partie compte dans le budget de cœurs (les threads du moteur, comme pour une partie jouée depuis l'échiquier) ; la
-page dit quand la machine est pleine.
+La partie compte dans le budget de cœurs (les threads du moteur, comme pour une partie jouée depuis l'échiquier ; un
+thread pour Maia) ; la ligne à côté de *Jouer* le dit (*occupés sur votre temps aussi (ponder)* quand il réfléchit sur
+votre temps), et la page dit quand la machine est pleine.
+
+### Les cadences
+<!-- en: time-controls 5a164232 -->
+
+La ligne *Cadence* de la carte **Vous** de la page Jouer a ses pastilles : *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30* (des
+minutes, puis des secondes ajoutées par coup), la classique *40 coups en 90 min, puis 30 min + 30 s*, et *10 s par
+coup*. **Autre…** ouvre un éditeur en dessous :
+
+- **Les périodes**, trois au plus : *Période 1*, tant de *coups en* tant de minutes, plus des secondes par coup ; 0
+  coup, *(le reste) en* : le reste de la partie. *+ Une période* en ajoute une (celle d'avant compte alors 40 coups, si
+  elle durait jusqu'à la fin), *Retirer* en enlève une. Ce qui reste d'une période passe à la suivante ; une dernière
+  période qui compte des coups revient.
+- **Après chaque coup** : *un incrément*, les secondes ajoutées après le coup, ou *un délai* : la pendule attend ce
+  nombre de secondes à chaque coup avant de décompter, et le temps non utilisé n'est pas gagné.
+- **Ou** *un temps fixe par coup · 10 s*, les secondes dans le champ à côté : le moteur prend ce temps à chaque coup,
+  ni plus ni moins.
+
+Ce qui est réglé là devient la première pastille, gardée pour la prochaine fois. *La même pour les deux*, décoché, donne
+au moteur une cadence à lui : deux lignes, *Votre cadence* et *Celle du moteur*, chacune avec ses pastilles ; un temps
+inégal est aussi un handicap. Avec un temps fixe par coup pour les deux, *Vous aussi : 10 s par coup (sinon sans
+pendule)* : coché, chacun de vos coups a ce temps, et un coup qui le dépasse perd au temps ; décoché, vous jouez sans
+pendule.
+
+Pendant la partie, la pendule de chaque camp est dans son bandeau ; un camp sans pendule n'en a pas, et une pendule
+arrêtée est grise. Avec des périodes ou un délai, une ligne sous l'échiquier dit où vous en êtes : *Période 1 : 40 coups
+en 1 h 30 · coup 12, encore 29 coups · puis 30 min + 30 s par coup*, et le délai quand il y en a un. Une pendule DGT
+suit la partie, arrêtée pendant un délai et pendant la pause (voir [Échiquiers
+électroniques](#échiquiers-électroniques)).
+
+Le moteur reçoit ce que l'UCI prévoit : les coups restants jusqu'au prochain contrôle (`movestogo`) ; avec un délai,
+son temps restant plus le délai de ce coup et pas d'incrément, ce qu'il peut dépenser avant que sa pendule tombe ; avec
+un temps fixe, `movetime`. Un moteur à temps fixe par coup ne perd jamais au temps : en retard, il reçoit l'ordre de
+s'arrêter, et son coup est pris.
+
+*Il réfléchit sur votre temps (ponder)*, sur la carte **Vous** pour *Un moteur*, le fait chercher sur la réponse qu'il
+attend pendant que vous réfléchissez : plus fort à la même cadence, ses threads occupés pendant ce temps. Son bandeau
+dit *réfléchit sur votre temps*, la carte de la partie *À vous de jouer · Gaia 4.5.1 réfléchit sur votre temps* ; ce
+qu'il attend et ce qu'il trouve ne sont jamais montrés. Un moteur sans réglage `Ponder` ne réfléchit pas sur votre
+temps, ni celui qui ne dit pas quelle réponse il attend (certains ne le font pas à force limitée). Maia ne cherche pas :
+la cadence ne le rend ni plus fort ni plus faible. Les chances pratiques et les tactiques laissées prennent leur temps
+sur celui du moteur, et aucune ne réfléchit sur votre temps.
+
+La partie écrit sa cadence comme le fait le standard PGN : `TimeControl` `180+2`, `40/5400:1800+30` (des périodes, en
+secondes), `1/10` (un temps fixe par coup), `-` pour un camp sans pendule, `WhiteTimeControl` et `BlackTimeControl`
+quand les camps diffèrent ; `TimeDelay` `5` pour un délai (`0:30` quand les délais des périodes diffèrent). Avec des
+périodes ou un délai, chaque coup porte sa pendule (`[%clk]`), pour que la partie terminée montre encore les pendules.
+Votre propre tournoi prend les mêmes pastilles pour vos parties (voir [Votre propre tournoi](#votre-propre-tournoi)).
+
+### Un adversaire qui joue comme un humain
+<!-- en: a-human-like-opponent 46958471 -->
+
+*Comme un humain*, parmi les façons de jouer de la carte de l'adversaire de la page Jouer, met Maia à la place du
+moteur : neuf petits réseaux, un par tranche de classement Lichess de 1100 à 1900, chacun appris par ses auteurs
+(CSSLab, licence GPL-3.0) des parties des joueurs de cette tranche. Il joue le coup qu'un joueur de cette tranche
+jouerait, erreurs comprises, et le même coup à chaque fois dans la même position. Il ne cherche pas : ni moteur ni
+carte graphique nécessaires, un coup en quelques millisecondes sur un thread, lu et calculé par RookStudio lui-même.
+Mesuré sur des parties Lichess de chaque tranche, son coup est celui joué environ une fois sur deux ; les tranches les
+plus basses sont les moins prévisibles.
+
+- **Sa force** : les pastilles des tranches, *1100* à *1900*, à la place du curseur. La tranche proposée est la plus
+  proche de votre classement contre les moteurs, sinon de votre classement rapide Lichess, sinon de 1500 (la carte dit
+  lequel). *À votre niveau*, avant les pastilles, la garde sur la tranche la plus proche de votre classement, qu'elle
+  suit ensuite après chaque partie comptée ; la pastille d'une tranche la quitte (voir [Votre classement contre les
+  moteurs](#votre-classement-contre-les-moteurs)). Ce sont des classements Lichess : ceux des joueurs dont les parties
+  ont formé chaque tranche.
+- **Ses réseaux** : aucun n'est livré avec le programme. Tant que celui de la tranche manque, la carte de la force les
+  propose à la place : *Télécharger les neuf · 11,6 Mo* (Entrée), ou *Seulement 1500 · 1,26 Mo* ; *Jouer* l'attend et
+  dit pourquoi. Ils viennent de github.com/CSSLab, et rien d'autre n'est envoyé ; chaque fichier est vérifié par son
+  SHA-256 et gardé dans le dossier `networks/maia` du profil. Les moteurs populaires ont aussi leur carte (voir
+  [Moteurs populaires](#moteurs-populaires)) : chaque tranche, sa taille ou *dans votre profil*, et *Retirer…*, qui dit
+  ce qui part avant de les supprimer.
+- **Dans la partie** : environ une seconde avant chacun de ses coups (un quarantième de son temps restant quand c'est
+  plus court, pour qu'il ne perde jamais au temps), sa pendule tournant tout du long ; ses ouvertures telles que
+  choisies (*Les siennes* : les ouvertures propres à sa tranche dès le premier coup). Quand on lui propose la nulle, il
+  l'accepte s'il attend moins d'environ un tiers du point, ou pas mieux que l'égalité une fois 20 coups joués. Il ne
+  réfléchit pas sur votre temps et n'a pas de *Jouer maintenant*. La carte de la partie dit *Contre Maia 1500 · comme
+  un joueur à 1500*, et la balise `Strength` de la partie est `Maia 1500`.
+- **Ailleurs** : dans les finales de l'entraînement, le défenseur d'une finale gagnée peut être *comme un humain, Maia
+  1500* (voir [Les finales contre les tables](#les-finales-contre-les-tables)) ; les coups pratiques de l'Échiquier
+  gagnent une colonne *Joué à 1500*, la part des joueurs de la tranche qui joueraient chaque candidat (*46 %* : 46 % des
+  joueurs à 1500 le joueraient), une fois son réseau dans votre profil (voir [Coups pratiques](#coups-pratiques)). Les
+  chances pratiques pèsent vos réponses avec lui (voir [Les chances pratiques](#les-chances-pratiques)).
+
+Ctrl+K *Jouer contre un adversaire qui joue comme un humain* ouvre la page Jouer avec lui. Ce qui quitte la machine :
+les fichiers téléchargés, à votre clic ; rien pendant une partie.
+
+### Les chances pratiques
+<!-- en: practical-chances 19a67022 -->
+
+*Pour les chances pratiques*, parmi les façons de jouer de la carte de l'adversaire, fait jouer le moteur à pleine
+force, mais choisir parmi ses coups qui se valent celui qui vous est le plus difficile à affronter : dans une finale
+égale, des dizaines de coups gardent 0,00, et il joue celui qui vous laisse le plus de réponses qui perdent.
+
+- **Ses coups** : ceux à 0,10 pion au plus de son meilleur, ou, avec 5 pièces ou moins et des tables sur votre disque,
+  ceux qui gardent le résultat des tables. Pour chacun, vos réponses sont cherchées : une réponse à un pion ou plus de
+  votre meilleure réponse, ou qui change le résultat des tables, perd.
+- **Vos réponses pesées** : avec le réseau Maia de votre tranche dans votre profil (voir [Un adversaire qui joue comme
+  un humain](#un-adversaire-qui-joue-comme-un-humain)), chaque réponse compte selon la part des joueurs de votre niveau
+  qui la joueraient ; sans lui, chacune compte pour une, et une menace directe pèse trop (un pion qui attaque un
+  cavalier : toute réponse sauf le coup du cavalier perd). La carte de la force propose alors le réseau à la place, *Le
+  télécharger · 1,26 Mo* (Entrée) ; rien n'est téléchargé pour lui sinon.
+- **Tant qu'il n'est pas moins bien** (−0,30 ou mieux) : pas de répétition d'une position de la partie, pas de nulle
+  morte (par les règles, ou par les tables après une prise), pas de matériel rendu, tant qu'un autre de ses coups
+  l'évite. Moins bien, il joue son meilleur coup ; gagnant (un mat, ou un gain par les tables), il joue aussi son
+  meilleur coup, pour qu'un gain soit concrétisé, pas étiré.
+- **Son temps** : ce qu'il prendrait de toute façon pour le coup, un tiers pour trouver ses coups aussi bons que son
+  meilleur (10 lignes au plus), le reste pour peser vos réponses à 8 d'entre eux au plus ; avec les tables, un instant.
+  Il ne réfléchit pas sur votre temps ; *Jouer maintenant* joue le meilleur choix pesé jusque-là.
+
+Il demande un moteur avec un réglage `MultiPV` : sans lui, la carte le dit, et le moteur joue son meilleur coup. Sa
+force est sa pleine force : pas de curseur, pas de niveau à choisir à la fin, et la partie ne compte pas pour votre
+classement ; sa balise `Strength` est `full, practical chances`. *Jouer cette position contre le moteur* garde cette
+façon de jouer. Dans les finales de l'entraînement, les chances pratiques peuvent être l'adversaire, avec des tables sur
+votre disque : le défenseur d'une finale gagnée (parmi les coups qui gardent le résultat des tables, celui qui vous
+laisse le plus de façons de laisser échapper le gain) ou l'attaquant d'une finale nulle (le coup qui vous laisse le
+plus de réponses qui perdent), voir [Les finales contre les tables](#les-finales-contre-les-tables). Ctrl+K *Jouer
+contre un moteur qui joue pour les chances pratiques*.
+
+### Des tactiques à trouver
+<!-- en: tactics-left-to-find 207aed52 -->
+
+*En vous laissant des tactiques*, parmi les façons de jouer de la carte de l'adversaire, fait jouer le moteur à sa force
+(le curseur s'applique) et, de temps en temps, un coup qui paraît sain mais vous laisse une tactique : un seul de vos
+coups gagne. Rien ne dit quand pendant la partie ; la carte de la partie dit seulement qu'il le fait (*en vous laissant
+des tactiques : moyenne, une par partie au plus*).
+
+- **La tactique** : *facile*, le coup gagnant prend une pièce laissée sans défense, ou mate ; *moyenne*, un échec ou une
+  prise qui commence une combinaison ; *difficile*, un coup tranquille. Seul le genre choisi est laissé.
+- **Combien** : *une par partie au plus*, ou *dès qu'il le peut (une tous les 8 coups au plus)*.
+- **Quand** : seulement dans une partie disputée (son évaluation à 2 pions près), du coup 10 au coup 40. Un de ses coups
+  convient quand il paraît sain au premier regard (à un pion près du meilleur, à un coup de profondeur) et qu'après lui
+  votre meilleur coup gagne 2 pions ou plus alors que le suivant gagne 0,5 au plus. Pas une reprise sur la case qui
+  vient d'être prise, ni la sortie d'un échec avec trois coups ou moins : tout le monde les trouve.
+- **Son temps** : le moteur d'analyse vérifie ses coups, sur un thread (sans lui, le programme de l'adversaire lui-même
+  à pleine force), sur le temps du moteur : la moitié du temps que prendrait le coup au plus, décomptée de sa pendule.
+  Il ne réfléchit pas sur votre temps. Un moteur pour les vérifications sans réglage `MultiPV` ne peut pas les peser :
+  la partie continue sans tactiques, et la carte dit pourquoi.
+
+Mesuré sur 30 parties Lichess : 0,7 occasion par camp et par partie, surtout difficiles ou moyennes ; une facile est
+rare. À une cadence rapide, les vérifications ont moins de temps, et il en vient moins.
+
+À la fin, sous le résultat : *Il vous a laissé 2 tactiques : 1 trouvée, 1 manquée*, une ligne pour chacune (*Coup*, *Il
+a joué*, *Le coup gagnant* et ce qu'il gagne, *Vous* : *trouvé*, ou votre coup et son évaluation, *manqué*) ; un clic,
+ou ↓ puis Entrée, ouvre sa position sur l'Échiquier, le coup gagnant en variante avec sa ligne. Aucune du genre choisi
+n'est venue : *Aucune occasion de ce genre ne s'est présentée dans cette partie.* Chacune de celles manquées devient une
+carte de la révision du jour, comme vos erreurs : sa position, où un seul coup gagne (voir [La révision du
+jour](#la-révision-du-jour)). La partie enregistrée a un commentaire après chacune (*Tactique laissée exprès : 30.Txg6
+gagnait une pièce (+3,10).*), les lignes gagnantes de celles manquées en variantes, et les balises `Chances` et
+`ChancesFound`, leurs nombres.
+
+La partie n'est pas comptée pour votre classement (il se trompe exprès) ; ses résultats sont comptés à part sous la fin
+(*1 partie où il vous laissait des tactiques, comptée à part : 1 trouvée sur 2*). Aucune tactique n'est laissée dans
+une position jouée avec un objectif, ni dans une variante. Ctrl+K *Jouer contre un moteur qui vous laisse des
+tactiques*.
+
+### Les remarques de l'adversaire
+<!-- en: the-opponents-remarks 321ac96e -->
+
+*Ses remarques pendant la partie*, sur la carte du handicap de la page Jouer (désactivé au départ), fait parler
+l'adversaire pendant la partie : de courtes phrases à lui, sous son nom au-dessus de l'échiquier.
+
+- **L'ouverture**, une fois, dans les quinze premiers coups, quand le catalogue la nomme, et depuis le départ habituel
+  seulement : *Modern Defense : un choix combatif. J'aime ça.*
+- **Un bon coup de votre part salué** : le seul qui tient (le suivant à un pion ou plus, dans une partie pas encore
+  décidée), un sacrifice qui fonctionne (1,5 pion donné ou plus, l'évaluation à 0,3 près du meilleur), ou une tactique
+  qu'il vous a laissée, trouvée (voir [Des tactiques à trouver](#des-tactiques-à-trouver)) : *Bien vu, Cc7+ : une
+  fourchette.* Jamais une reprise, ni la sortie d'un échec avec trois coups ou moins.
+- **Son humeur**, après son coup, quand sa propre évaluation franchit un pion ou trois, dans un sens ou dans l'autre,
+  parfois avec un fait de la position : *Mon pion passé en d3 pourrait aller loin. Les choses tournent en ma faveur.*
+- **Un avertissement**, après son coup, quand les indices sont autorisés dans la partie : une pièce à vous qu'il
+  pourrait gagner, ou un mat qu'il menace ; la pièce nommée, jamais le coup : *Attention, rien ne défend votre cavalier
+  en c3.*
+
+Une tous les trois de vos coups au plus, aucune tant que votre pendule a moins de 30 secondes ; après un coup qui vous
+laisse une tactique, rien tant que vous n'avez pas répondu. Une remarque reste sous son nom pendant deux de vos coups,
+ou jusqu'à la suivante ; la carte de la partie garde les trois dernières, chacune avec son coup et son genre (*12. son
+humeur*). Rien d'elles n'est écrit dans la partie enregistrée, dit à voix haute ou sonorisé. Ctrl+K *Désactiver ses
+remarques* (ou *Activer*) agit pendant une partie à partir de son prochain coup, et règle aussi la case de la page
+Jouer.
+
+Elles sont une aide : *Compter cette partie* coché les verrouille, et une partie qui pourrait compter ne compte pas
+avec elles (*Pas comptée : ses remarques pendant la partie sont une aide.* ; la carte de la partie : *pas comptée : ses
+remarques sont une aide*). Jamais pendant qu'une de vos parties se joue sur Lichess, ni dans une variante (leurs phrases
+sont faites des faits des échecs). Pas de modèle de langage : les faits viennent des détecteurs du commentaire, l'humeur
+de la propre recherche du moteur (de ce que Maia attend de la partie), les félicitations du moteur d'analyse, qui pèse
+vos coups pendant que vous réfléchissez, sur un thread, 3 secondes au plus ; sans moteur d'analyse, seule une tactique
+trouvée est saluée.
 
 ### La partie contre un moteur
-<!-- en: the-game-against-an-engine 30bd67c2 -->
+<!-- en: the-game-against-an-engine f47f65ac -->
 
 *Jouer* emmène la partie sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de votre côté, les
 pendules tournant dans les bandeaux des joueurs (celui du moteur avec sa force), et au-dessus de la colonne la carte de
-la partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Reprendre · Ctrl+Z*, *Indice · Alt+H (encore 3)*,
-*Arrêter*.
+la partie : l'adversaire et sa force (*Contre Gaia 4.5.1 · Elo 1600*), la cadence et ses ouvertures, à qui c'est de
+jouer, puis *Jouer maintenant · Alt+M* pendant que le moteur cherche, *Pause · P*, *Proposer la nulle*,
+*Abandonner…*, *Reprendre · Ctrl+Z*, *Indice · Alt+H (encore 3)*, *Arrêter*. Une partie de tournoi nomme le tournoi
+et sa ronde (*Tournoi de décembre · ronde 3*) ; une partie comptée le dit (*Comptée pour votre classement contre les
+moteurs : ni reprise, ni indice, ni avertissement, ni remarques ; les aides reviennent avec le résultat.*).
 
 - Jouez vos coups sur l'échiquier, ou tapez-les : la première lettre d'un coup ouvre le champ, Entrée le joue.
 - **Les aides sont masquées jusqu'à la fin** : les onglets Analyse, Arbre, Références et Questions, l'analyse (Alt+A), la
   menace, l'analyse de la partie (Alt+G), les tables de finales et l'assistant. Le moteur ne montre rien de sa recherche
   non plus : ses évaluations arrivent avec la partie terminée. *Les montrer*, dans la carte ou à la place d'un onglet,
-  les rend pendant la partie, qui est alors marquée *avec aides*.
+  les rend pendant la partie, qui est alors marquée *avec aides* ; une partie comptée n'a pas de *Les montrer*.
 - *Reprendre* (Ctrl+Z) reprend votre dernier coup et la réponse du moteur, ou votre coup pendant que le moteur
   réfléchit, les pendules comme elles étaient avant : compté, et écrit dans la partie.
 - *Indice* (Alt+H) : à votre tour, l'échelle des indices d'après une seconde de recherche du moteur d'analyse (voir [Les
@@ -4862,43 +5118,129 @@ la partie : à qui c'est de jouer, *Proposer la nulle*, *Abandonner…*, *Repren
   joue, et la partie dit *Joué malgré l'avertissement.* après lui. Un coup joué avant que la recherche soit assez
   profonde l'attend 1,5 seconde au plus (*Votre coup est pesé avant que le moteur le voie…*), votre pendule tournant. La
   carte compte les avertissements jusqu'ici.
+- *Jouer maintenant* (Alt+M, ou Ctrl+K *Faire jouer le moteur maintenant*), pendant que le moteur cherche : il arrête sa
+  recherche et joue aussitôt le meilleur coup trouvé ; le temps qu'il a pris reste pris.
+- *Pause* (P, ou Ctrl+K *Mettre la partie en pause*) : les deux pendules s'arrêtent, et un bandeau au-dessus de
+  l'échiquier dit depuis quand (*En pause · les deux pendules arrêtées depuis 4 s · P ou Reprendre continue*). La
+  recherche du moteur s'arrête, et reprend sur la même position quand vous reprenez, sa pendule telle qu'elle était : le
+  temps qu'il avait utilisé, comme le vôtre, reste utilisé. Rien ne se joue pendant ce temps, ni reprise, ni indice, ni
+  proposition de nulle. P de nouveau, *Reprendre · P* ou Ctrl+K *Reprendre la partie* continue. Une partie comptée
+  masque l'échiquier pendant la pause, comme une partie ajournée sous pli scellé (*Masqué pendant la pause*). La partie
+  écrit combien de pauses elle a eues (`Pauses`).
 - *Proposer la nulle* : le moteur répond avec son prochain coup. Il accepte la nulle quand il se fait mater ou est
-  nettement moins bien, ou quand il n'est pas mieux une fois 20 coups joués ; un coup de ses ouvertures la refuse.
+  nettement moins bien, ou quand il n'est pas mieux une fois 20 coups joués ; un coup de ses ouvertures la refuse. Maia
+  a sa propre règle (voir [Un adversaire qui joue comme un humain](#un-adversaire-qui-joue-comme-un-humain)).
 - *Abandonner…* demande Entrée, ou un second clic, dans les quelques secondes ; *Arrêter* termine la partie sans
   résultat, enregistrée telle quelle.
 - Là où les ouvertures du moteur se sont terminées, la notation le dit (*fin de votre répertoire · puis le moteur*).
+- Avec des périodes ou un délai, la ligne sous l'échiquier dit où en est votre pendule (voir [Les
+  cadences](#les-cadences)) ; les remarques de l'adversaire s'affichent sous son nom (voir [Les remarques de
+  l'adversaire](#les-remarques-de-ladversaire)).
 
 Fermer RookStudio pendant la partie la garde : au prochain lancement, elle revient sur la page Échiquier, ses pendules
-attendant que vous la repreniez (*Reprendre*, Entrée) ou que vous l'arrêtiez (*L'arrêter*). Une autre partie ouverte sur
-l'échiquier entre-temps laisse la vôtre continuer, votre pendule tournant quand c'est à vous de jouer : *Revenir à la
-partie* la ramène.
+attendant que vous la repreniez (*Reprendre*, Entrée) ou que vous l'arrêtiez (*L'arrêter*) ; une partie en pause
+revient alors en pause, P ou Entrée continuant. Une autre partie ouverte sur l'échiquier entre-temps laisse la vôtre
+continuer, votre pendule tournant quand c'est à vous de jouer : *Revenir à la partie* la ramène.
 
 ### Après la partie
-<!-- en: after-the-game fc286011 -->
+<!-- en: after-the-game 697de6d8 -->
 
 À la fin, les aides reviennent, et la carte dit comment la partie s'est terminée (*Nulle : triple répétition au coup
-34*), contre quoi et comment : la force, votre couleur, la pendule, les reprises, les indices, les avertissements, avec
-ou sans aides. La partie est enregistrée dans la base **Mes parties contre les moteurs**, créée à la première partie,
-avec ses réglages dans ses balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings`
+34*, le coup compté depuis le numéro propre du départ), contre quoi et comment : la force, votre couleur, la cadence,
+les reprises, les indices, les avertissements, avec ou sans aides ; le nouveau classement d'une partie comptée sous le
+résultat (*1529 (−16)*, voir [Votre classement contre les moteurs](#votre-classement-contre-les-moteurs)). La partie
+est enregistrée dans la base **Mes parties contre les moteurs**, créée à la première partie, avec ses réglages dans ses
+balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings`
 (`repertoire Najdorf`, `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap`
 (`knight b8`, avec la position de départ), `Takebacks`, `Hints`, `Warnings` (quand l'avertissement était activé),
-`Aids`. Ctrl+S l'y remet après une modification.
+`Aids`, `Pauses` ; `WhiteElo` et `BlackElo` pour une partie comptée, `Variant` pour celle d'une variante. Ctrl+S l'y
+remet après une modification.
 
 - *Faire son bilan* (Entrée) : l'analyse de la partie, comme le fait Alt+G (voir [Le bilan d'une
   partie](#le-bilan-dune-partie)) ; une fois le bilan fait, vos erreurs y deviennent des exercices (voir [Vos erreurs en
   exercices](#vos-erreurs-en-exercices)) quand vos noms disent que la partie est la vôtre (voir [Vos noms](#vos-noms)).
+  Une partie d'une variante n'en a pas : le bilan ne connaît que les échecs.
 - *Revanche, couleurs inversées* : le même choix, l'autre couleur.
 - *Changer les réglages* : la page Jouer.
 - *Fermer* : la partie reste sur l'échiquier comme n'importe quelle partie.
 
+Une partie de tournoi a, à la place de la revanche, où vous en êtes dans le tournoi et *Partie suivante · Entrée* (voir
+[Votre propre tournoi](#votre-propre-tournoi)). Contre un moteur qui vous laisse des tactiques, les tactiques qu'il a
+laissées viennent sous la carte (voir [Des tactiques à trouver](#des-tactiques-à-trouver)).
+
 En dessous, **vos parties contre ce moteur à ce niveau** : gagnées, nulles et perdues, celles avec aides à part et non
-comptées, celles où un coup a été retenu par l'avertissement et les positions jouées avec un objectif comptées à part,
-et où vous avez perdu la dernière (*une finale de tours*), avec si elle est parmi vos exercices. Le niveau suivant se
-choisit là ou sur la page Jouer : rien ne monte de lui-même. Chaque partie est aussi une ligne du `play/games.jsonl` du
-profil.
+comptées, celles où un coup a été retenu par l'avertissement, les positions jouées avec un objectif et les parties où il
+vous laissait des tactiques comptées à part, les parties d'une variante à part de celles des échecs, et où vous avez
+perdu la dernière (*une finale de tours*), avec si elle est parmi vos exercices. Le niveau suivant se choisit là ou sur
+la page Jouer : rien ne monte de lui-même. Après une partie comptée, votre classement contre les moteurs à sa place,
+avec *À votre niveau* pour la partie suivante ; pour les chances pratiques, pas de niveau à choisir. Chaque partie est
+aussi une ligne du `play/games.jsonl` du profil.
+
+### Votre classement contre les moteurs
+<!-- en: your-rating-against-engines 5fab66c0 -->
+
+Vos parties contre les moteurs peuvent vous donner un classement à vous, à part de ceux de Lichess et des problèmes, sur
+cet ordinateur seulement. Au-dessus de *Jouer*, la carte **Votre classement contre les moteurs** le montre (*1540*, puis
+*± 72 · 30 parties · −38 en 30 jours* et sa courbe), ou *aucun pour l'instant : depuis 1500* (*depuis votre classement
+rapide Lichess (1620)* avec un compte associé), avec *L'historique ›*.
+
+**Compter cette partie**, la case en dessous, cochée au départ, est proposée quand la partie peut compter, avec ce
+pour quoi compte l'adversaire (*Gaia 4.5.1 compte pour 1500, l'Elo sur lequel il est réglé (UCI_Elo).*, *Maia 1500
+compte pour 1500.*) ; quand la partie ne le peut pas, la case est grisée et dit pourquoi (*Pas comptée : une partie
+avec handicap.*). Une partie compte quand :
+
+- son adversaire a une force déclarée : un moteur réglé par son Elo (`UCI_Elo`), ou une tranche de Maia, qui compte pour
+  sa tranche ;
+- elle est jouée depuis la position initiale, telle quelle : pas d'objectif, pas de handicap (ses ouvertures d'un livre
+  ou d'une base conviennent) ;
+- les deux camps ont la même cadence, 3 minutes par joueur au moins, mesurée comme le temps pour 40 coups : la base plus
+  40 fois l'incrément (les périodes telles qu'elles viennent dans ces 40 coups, un délai comme un incrément, un temps
+  fixe par coup 40 fois) : 3 + 0 compte, 2 + 1 non ;
+- elle se termine par un résultat : mat ou nulle réglementaire, votre abandon, une nulle convenue, une perte au temps
+  d'un côté ou de l'autre.
+
+Pas comptées : un moteur à pleine force ou à nœuds par coup (sa force n'est pas connue sur votre échelle), les chances
+pratiques, les tactiques laissées, un objectif, un handicap, des cadences inégales, un camp sans pendule, le Chess960,
+un autre départ (la position de l'Échiquier, une partie de pions), une variante, une partie arrêtée, un moteur qui
+s'arrête ou joue un coup illégal, une partie où vous n'avez pas joué ; ni jamais une partie sur Lichess.
+
+**Coché, les aides sont verrouillées** pour la partie : ni reprise, ni indice, ni avertissement avant un coup perdant,
+ni remarques, ni *Les montrer*. La carte du handicap les grise (elles reviennent quand la case est décochée) ; Ctrl+Z,
+Alt+H et Ctrl+K le disent (*verrouillé : une partie comptée*). L'analyse, l'arbre, les tables et l'assistant reviennent
+avec le résultat, comme dans toute partie, et la pause masque l'échiquier (voir [La partie contre un
+moteur](#la-partie-contre-un-moteur)). Fermer RookStudio garde la partie pour le prochain lancement, toujours comptée ;
+*Arrêter* la termine sans résultat, pas comptée.
+
+**L'échelle** est Glicko-2, comme votre classement aux problèmes : elle part de votre classement rapide Lichess quand un
+compte est associé, sinon de 1500, ± 350, et le *±* dit sa certitude, large pendant les premières parties. Chaque partie
+compte contre la force déclarée de l'adversaire, ± 50. Un moteur réglé à 1500 n'est pas un joueur à 1500 (son échelle
+est celle de ses auteurs, mesurée contre d'autres moteurs), alors qu'une tranche de Maia est un classement Lichess : ce
+classement se lit donc *contre les moteurs*, à part de vos autres classements. Il est recalculé à partir des parties du
+`play/games.jsonl` du profil ; rien n'est envoyé, et aucun compte n'est nécessaire. Une partie comptée est enregistrée
+avec `WhiteElo` et `BlackElo` : votre classement avant elle, et la force de l'adversaire.
+
+**À votre niveau**, une pastille de la carte de la force (*À votre niveau · 1540*), règle l'`UCI_Elo` du moteur sur
+votre classement, dans la plage que joue le moteur (la carte le dit quand votre classement est au-delà), et suit votre
+classement après chaque partie comptée ; le curseur, *Pleine force* ou un niveau choisi à la fin la quitte. Comme un
+humain, c'est la tranche la plus proche de votre classement. Sans classement encore, elle prend votre classement rapide
+Lichess, sinon 1500.
+
+**L'historique**, depuis *L'historique ›*, la tuile de la page Accueil, la fin d'une partie comptée ou Ctrl+K *Votre
+classement contre les moteurs*, prend la place de la page : le classement, son ±, les parties comptées, gagnées, nulles
+et perdues, l'évolution sur 30 jours ; un graphique sur *30 jours* ou *depuis le début*, une marque pour chaque partie
+(gagnée en bleu, nulle en gris, perdue en orange), ses détails au curseur ; un clic sur une marque, ou les flèches puis
+Entrée, ouvre sa partie sur l'Échiquier ; les dernières parties comptées, un clic sur une ligne ouvrant sa partie ; *Ce
+qui compte*, *L'échelle* et *À votre niveau* (*Le choisir · 1540*). Échap, ou *‹ La page Jouer*, revient en arrière.
+
+À la fin d'une partie comptée, *1529 (−16)* sous le résultat, avec le ± et ce pour quoi l'adversaire a compté ; sous les
+parties du niveau, le classement après elle et *À votre niveau · 1529* pour la partie suivante. À partir de 5 parties
+comptées, la page Accueil a une tuile **Contre les moteurs**, à côté des classements Lichess (sinon seule) : le
+classement, les parties, la courbe des vingt dernières et l'évolution sur 30 jours, un clic ouvrant l'historique. Ctrl+K
+*Jouer une partie comptée à votre niveau* règle un moteur par son Elo à votre niveau (ou Maia à la tranche la plus
+proche) et lance la partie, sauf si autre chose dans le choix l'empêche de compter : la page Jouer dit alors quoi.
 
 ### Jouer une position
-<!-- en: playing-a-position d04ba74d -->
+<!-- en: playing-a-position 635fbacb -->
 
 Une position de vos parties, d'une étude ou d'un livre peut se jouer jusqu'au bout contre le moteur avec un objectif,
 chacun de vos coups noté aussitôt par rapport au meilleur du moteur. Ctrl+K *Jouer cette position contre le moteur* sur
@@ -4906,7 +5248,9 @@ la page Échiquier, ou la carte *Jouer une position* de la section Aujourd'hui, 
 page Échiquier, vous jouant le camp au trait. Sa carte **L'objectif** en propose un une fois que le moteur d'analyse a
 regardé le départ pendant une seconde, sur un thread : à partir de +3 pour vous, *Gagner* ; à partir de +1, *Garder
 l'avantage* ; sinon *Tenir la nulle*. Un clic le change, ou sa durée (*Sur*), et *Aucun : une partie* joue une partie
-ordinaire ; *Jouer* (Entrée) commence. Un objectif demande un moteur pour l'analyse, et le Chess960 n'en a aucun.
+ordinaire ; *Jouer* (Entrée) commence. Un objectif demande un moteur pour l'analyse, et le Chess960 et les variantes
+n'en ont aucun : depuis une partie d'une variante, la page Jouer s'ouvre avec sa variante et la position, sans
+objectif (voir [Les variantes des échecs](#les-variantes-des-échecs)).
 
 - **Gagner** : jusqu'au mat, ou un gain que confirment les tables sur votre disque ; joué jusqu'à la fin. Manqué par une
   nulle ou une perte, ou quand l'évaluation reste sous +1 pendant 3 de vos coups d'affilée.
@@ -4921,21 +5265,23 @@ L'évaluation est celle du moteur d'analyse après chacun de vos coups. Jusqu'à
 par un gain et *Tenir la nulle* par une nulle ou un gain.
 
 Elle se joue comme toute partie contre un moteur (voir [La partie contre un moteur](#la-partie-contre-un-moteur)),
-toujours avec ses trois indices. Pendant que vous réfléchissez, le moteur d'analyse pèse chaque coup, sur un thread,
-jamais pendant que le moteur joue ; un coup joué avant qu'il ait pu le juger l'attend 1,5 seconde au plus. La colonne
-montre l'objectif, où il en est (*4 coups sur 12*), l'évaluation au départ, un avertissement tant que vous êtes sous la
-limite (*sous +1 pendant 2 coups sur 3*), et une ligne pour chacun de vos coups : sa note, *le meilleur*, *excellent*,
-*bon*, *imprécision*, *erreur* ou *gaffe*, et les pions qu'il a perdus, avec *Le meilleur : 11.O-O-O (+2,80)* à partir
-d'une imprécision ; puis ce qu'il a changé, et ce qu'a changé la réponse du moteur, seulement quand un fait change : une
-menace de mat, le matériel, une fourchette, une menace de gagner une pièce, un clouage créé ou levé, le roque et l'abri
-du roi, les pions passés, isolés, doublés et arriérés, une avance de développement, une tour sur une colonne ouverte ou
-la septième rangée, un cavalier sur un avant-poste (*Cloue le cavalier en f6 sur la dame en e7.*). La note est le
-jugement du bilan (voir [Le bilan d'une partie](#le-bilan-dune-partie)) : les chances qu'un coup coûte par rapport au
-meilleur, 5 points une imprécision, 10 une erreur, 15 une gaffe, ou ce qu'il coûte à la position ; le coup du moteur
-lui-même est le meilleur, un coup qui perd moins de 2 points excellent, les autres bons. Ce qui a changé vient des faits
-du commentaire, sans modèle de langage. Un coup joué avant que le moteur ait pu le peser est *non noté*. Ctrl+Z reprend
-un coup, compté, sa note disparue ; Échap (*Abandonner l'objectif · Échap*, à la place d'*Arrêter*) termine la partie
-là, enregistrée telle quelle, ses coups notés. Une fois l'objectif décidé, la partie s'arrête.
+toujours avec ses trois indices, l'adversaire dans la façon de jouer choisie (*Comme un humain*, *Pour les chances
+pratiques*), sauf les tactiques laissées, qu'un objectif désactive. Pendant que vous réfléchissez, le moteur d'analyse
+pèse chaque coup, sur un thread, jamais pendant que le moteur joue ; un coup joué avant qu'il ait pu le juger l'attend
+1,5 seconde au plus. La colonne montre l'objectif, où il en est (*4 coups sur 12*), l'évaluation au départ, un
+avertissement tant que vous êtes sous la limite (*sous +1 pendant 2 coups sur 3*), et une ligne pour chacun de vos
+coups : sa note, *le meilleur*, *excellent*, *bon*, *imprécision*, *erreur* ou *gaffe*, et les pions qu'il a perdus,
+avec *Le meilleur : 11.O-O-O (+2,80)* à partir d'une imprécision ; puis ce qu'il a changé, et ce qu'a changé la réponse
+du moteur, seulement quand un fait change : une menace de mat, le matériel, une fourchette, une menace de gagner une
+pièce, un clouage créé ou levé, le roque et l'abri du roi, les pions passés, isolés, doublés et arriérés, une avance de
+développement, une tour sur une colonne ouverte ou la septième rangée, un cavalier sur un avant-poste (*Cloue le
+cavalier en f6 sur la dame en e7.*). La note est le jugement du bilan (voir [Le bilan d'une
+partie](#le-bilan-dune-partie)) : les chances qu'un coup coûte par rapport au meilleur, 5 points une imprécision, 10 une
+erreur, 15 une gaffe, ou ce qu'il coûte à la position ; le coup du moteur lui-même est le meilleur, un coup qui perd
+moins de 2 points excellent, les autres bons. Ce qui a changé vient des faits du commentaire, sans modèle de langage. Un
+coup joué avant que le moteur ait pu le peser est *non noté*. Ctrl+Z reprend un coup, compté, sa note disparue ; Échap
+(*Abandonner l'objectif · Échap*, à la place d'*Arrêter*) termine la partie là, enregistrée telle quelle, ses coups
+notés. Une fois l'objectif décidé, la partie s'arrête.
 
 À la fin : l'objectif atteint ou non, et pourquoi (*sous +1 pendant 3 de vos coups d'affilée (coups 9 à 11 de
 l'objectif)*) ; l'évaluation au départ et après votre dernier coup ; votre précision, telle que la mesure le bilan d'une
@@ -4952,6 +5298,174 @@ jour](#la-révision-du-jour)), une par position, gardée dans `play/positions.js
 jouée de là contre le moteur avec le même objectif sur 4 coups (un *Gagner* est atteint quand l'évaluation est encore à
 +3 ou plus après eux), notée *correct* quand l'objectif est atteint sans erreur ni indice, *difficile* avec l'un
 d'eux, *à revoir* quand il n'est pas atteint.
+
+### Les variantes des échecs
+<!-- en: chess-variants 256675a6 -->
+
+La ligne *Les règles* de la page Jouer, sur la carte **Vous**, joue aux échecs, au Chess960 ou à l'une des sept
+variantes de Lichess contre un moteur ; l'Échiquier et les bases lisent, rejouent et gardent les parties de ces
+variantes.
+
+- *Échecs* ; *Chess960*, son départ *au hasard* à chaque partie ou *par son numéro*, de 0 à 959 dans la numérotation de
+  Scharnagl (518 le départ habituel), nommé à côté (*Chess960 · position 518*) ;
+- *Trois-échecs* : le troisième échec donné gagne ;
+- *Roi de la colline* : un roi qui atteint d4, e4, d5 ou e5 gagne ;
+- *Sprint des rois* : aucun échec n'est permis ; le premier roi sur la huitième rangée gagne ;
+- *Horde* : les 36 pions des Blancs, sans roi, contre l'armée des Noirs ;
+- *Antiéchecs* : les prises sont obligatoires ; celui à qui il ne reste rien gagne ;
+- *Atomique* : une prise fait exploser les pièces autour d'elle, pas les pions ;
+- *Crazyhouse* : une pièce prise va dans la réserve de celui qui l'a prise, puis est parachutée sur l'échiquier à la
+  place d'un coup.
+
+Au curseur, chaque pastille donne le nom de Lichess et la règle. Ctrl+K a *Jouer en trois-échecs contre un moteur*, et
+de même pour le Chess960 et chacune des autres.
+
+**Le moteur** : une variante se joue contre un moteur qui la connaît, celui dont le réglage `UCI_Variant` la propose
+(pour le Chess960, celui qui a `UCI_Chess960`) ; les autres sont grisés sur la carte de l'adversaire, avec la raison.
+Quand aucun moteur de votre bibliothèque ne joue la variante, la carte propose Fairy-Stockfish à la place
+(*Fairy-Stockfish joue en trois-échecs : le télécharger (2,3 Mo, GPL-3.0) ?*) : *Le télécharger* (Entrée) le prend
+dans la publication de son auteur sur GitHub, vérifie son SHA-256, l'essaie avec `uci`, puis en fait l'adversaire des
+variantes ; sa force va de 500 à 2850 Elo. Son auteur le publie pour Linux et Windows ; sur macOS, il n'y en a pas à
+télécharger : un que vous avez compilé, ou installé avec un gestionnaire de paquets, s'ajoute avec *Un moteur de votre
+disque…*. L'adversaire choisi pour les variantes est gardé à part de celui des échecs, et une façon de jouer qu'une
+variante désactive revient avec les échecs : de retour aux *Échecs*, vos choix sont tels que vous les avez laissés.
+
+**Ce qu'une variante désactive**, grisé avec la raison : les façons de jouer sauf *Un moteur* (Maia a appris de parties
+d'échecs ; les chances pratiques et les tactiques laissées pèsent des positions d'échecs) ; les ouvertures (vos bases,
+répertoires et livres contiennent des échecs : le moteur joue dès le premier coup) ; l'objectif et le handicap ; les
+indices et l'avertissement avant un coup perdant (ils viennent des échecs du moteur d'analyse) ; les remarques (faites
+des faits des échecs) ; et *Compter cette partie*, puisque votre classement contre les moteurs est un classement
+d'échecs. Ce qui reste : la force, les cadences, la reprise d'un coup, la pause, *Jouer maintenant* et la réflexion sur
+votre temps. Le Chess960 ne désactive que Maia, les ouvertures, l'objectif et le handicap ; ses parties ne comptent
+jamais pour le classement non plus.
+
+**Depuis** : le départ de la variante, ou *la position de l'Échiquier* quand l'Échiquier a une partie de cette
+variante ; une partie de pions est aux règles des échecs. Ctrl+K *Jouer cette position contre le moteur* sur une partie
+d'une variante ouvre la page Jouer avec sa variante et cette position, vous jouant le camp au trait.
+
+**La partie** se joue sur l'Échiquier comme toute partie contre un moteur (voir [La partie contre un
+moteur](#la-partie-contre-un-moteur)), la carte nommant la variante (*Contre Fairy-Stockfish · Elo 1600 ·
+Trois-échecs*). Elle se termine selon la règle propre à la variante (*Vous avez gagné : le troisième échec au coup 8*),
+et une chute du drapeau est nulle quand l'autre camp ne peut pas gagner. Ses aides reviennent à la fin, l'analyse par un
+moteur qui connaît la variante ; *Faire son bilan* est grisé (*le bilan ne connaît que les échecs*), et ses erreurs ne
+font pas d'exercices. Elle est enregistrée dans *Mes parties contre les moteurs* avec sa balise `Variant`, son bilan
+chiffré à part de celui des échecs (*Vos parties en trois-échecs contre …*), et gardée à la fermeture de RookStudio.
+
+**Sur l'Échiquier**, une partie dont la balise `Variant` nomme l'une des sept de Lichess (les graphies de Lichess, et
+quelques autres) s'ouvre selon ses règles, depuis un fichier PGN, un collage, une base ou les parties récentes. Un FEN
+collé que seule une variante écrit s'ouvre comme position de cette variante, et le dit : une réserve de crazyhouse
+entre crochets (`[Pn]` après les pièces), les échecs donnés du trois-échecs à sa fin (`+1+0`).
+
+- **Les coups** : un clic ou un glisser, comme aux échecs ; aux antiéchecs, un pion peut devenir un roi, ce que la
+  promotion propose. Les réserves du crazyhouse sont des rangées au-dessus et au-dessous de l'échiquier, chaque pièce
+  avec son nombre : un clic sur l'une puis sur une case la parachute, ou faites-la glisser là ; au clavier, `@d6`
+  parachute un pion et `N@d4` un cavalier, dans les lettres de l'interface aussi (`C@d4` en français). Une pièce promue
+  a un point : prise, elle va dans la réserve comme un pion.
+- **Ce qui est dessiné** : les échecs donnés du trois-échecs dans les bandeaux des joueurs (*échecs donnés ●○○*) ; les
+  quatre cases centrales du roi de la colline encadrées, et la distance de chaque roi (*roi à 2 cases du centre*) ; la
+  huitième rangée du sprint des rois teintée. Sous l'échiquier, la variante, son résultat et pourquoi elle s'est
+  terminée (*Trois-échecs · 1-0 · le troisième échec*), puis la règle. L'échiquier est plat : pas de 3D, pas de barre
+  d'évaluation.
+- **La notation** : variantes, commentaires, symboles et marques comme aux échecs ; *Copier le FEN* et *Copier le PGN*
+  écrivent la position et la partie comme le fait Lichess (la balise `Variant`, la réserve entre crochets, les échecs
+  donnés à la fin du FEN), et Ctrl+S enregistre la partie avec sa variante.
+- **L'analyse** : l'onglet Analyse d'une partie d'une variante fonctionne dès qu'un moteur de votre bibliothèque la joue
+  (A, ou *Analyser*) : ses lignes dans la notation de la variante, les scores du point de vue des Blancs, le meilleur
+  coup en flèche, un parachutage dessiné en transparence sur sa case. Sinon l'onglet dit comment en obtenir un, et
+  propose Fairy-Stockfish comme le fait la page Jouer.
+- **Ce qui reste désactivé**, sa raison au curseur : les onglets Arbre, Références, Questions et Finales (l'arbre, les
+  noms d'ouvertures, l'assistant et les tables ne connaissent que les échecs), l'éditeur de position, l'échiquier libre,
+  les parties entre moteurs de l'Échiquier (*Jouer une partie…*), le bilan de la partie, la menace, les exports, les
+  leçons et les vidéos, le partage, les études et le cloud de Lichess, l'entraînement, et un échiquier électronique (il
+  ne montre ni réserve ni les règles).
+
+**Dans les bases**, un import lit les parties de variantes de Lichess selon leurs règles, et elles gardent leur
+variante. La colonne *Variante* de la liste (*Colonnes…*) la nomme, le Chess960 aussi, et l'onglet *En-têtes* du
+panneau de recherche a un filtre *Variante* : échecs standard, Chess960 ou l'une des sept. Les recherches qui rejouent
+les coups (une position, le matériel, un motif, une manœuvre, une structure), l'arbre d'ouvertures, les rapports, les
+répertoires et les nouveautés sont ceux des échecs, et laissent de côté les parties de variantes ; les doublons sont
+cherchés parmi les parties d'une même variante. Un RookStudio d'une version antérieure montre les parties de variantes
+d'une telle base sans leurs coups, et sa *Vérifier* les signale comme lues autrement : là, n'utilisez jamais *Garder ce
+qui peut être lu* sur une telle base, ni ne modifiez les en-têtes de ces parties, car cela viderait leurs coups.
+
+### Votre propre tournoi
+<!-- en: a-tournament-of-your-own 1cd8d79b -->
+
+La section **Un tournoi** de la page Jouer, entre *Contre un moteur* et *Sur Lichess*, joue votre propre tournoi : vous
+contre un plateau de moteurs et de tranches de Maia autour de votre niveau, vos parties sur l'Échiquier une à la fois
+et à votre rythme, les leurs entre eux jouées en arrière-plan. Ctrl+K *Lancer votre propre tournoi* ouvre sa carte de
+nouveau tournoi.
+
+**La carte de nouveau tournoi** propose tout ; *Lancer* (Entrée) lance le tournoi, et votre première partie aussitôt :
+
+- **Nom** : *Tournoi de décembre*, l'`Event` des parties.
+- **Système** : *toutes rondes* (chaque joueur rencontre chaque autre une fois, appariés par les tables de Berger de la
+  FIDE ; avec un nombre impair, chacun est au repos une fois, sans point), *toutes rondes aller-retour* (les parties
+  retour avec les couleurs inversées), ou *Suisse, 5 rondes* (chaque ronde appariée d'après les résultats, ceux qui ont
+  autant de points l'un contre l'autre, jamais deux fois la même paire tant qu'on peut l'éviter ; un joueur sans
+  adversaire est exempt, un point), ses rondes dans le champ à côté.
+- **Les joueurs** : vous, à votre classement contre les moteurs (sinon votre classement rapide Lichess, sinon 1500), et
+  5 adversaires proposés autour de lui, de −150 à +150 : des moteurs réglés par leur Elo et les tranches de Maia de
+  votre profil, mélangés, le plus faible d'abord ; un moteur peut venir deux fois, à deux forces. Le moteur ou la
+  tranche de chaque ligne et sa force peuvent être changés, *×* en retire un, *+ Un adversaire* en ajoute un : 3
+  joueurs au moins, 12 au plus (un toutes rondes à 12 vous demande déjà 11 parties). *Proposer de nouveau* propose le
+  plateau à nouveau. Un moteur sans `UCI_Elo` joue à pleine force, et vos parties contre lui ne comptent pas.
+- **Cadence** : les pastilles de la page Jouer, *Autre…* compris (voir [Les cadences](#les-cadences)), pour vos
+  parties ; les leurs entre eux se jouent en 1 + 1.
+- **Les règles** : les échecs, le Chess960 (un départ par ronde, au hasard ou par son numéro, le même pour toutes les
+  parties de la ronde), ou une variante, que chaque adversaire doit jouer (Maia ne connaît que les échecs), voir [Les
+  variantes des échecs](#les-variantes-des-échecs).
+- **Le compte** : *Compter vos parties pour votre classement (sans aides, comme sur la page Jouer)*, coché, chaque
+  partie compte comme une partie comptée de la page Jouer, contre la force déclarée de son adversaire (voir [Votre
+  classement contre les moteurs](#votre-classement-contre-les-moteurs)) ; décoché, vos parties ont les aides de la page
+  Jouer. Vos parties se jouent avec les ouvertures propres des moteurs, sans handicap ni objectif.
+
+**Le tournoi** a ensuite sa carte dans la section, avec une pastille pour chaque tournoi (*Tournoi de décembre · ronde
+3 sur 5*, et *+ Un nouveau tournoi*) :
+
+- son système, ses joueurs, sa cadence, ses règles, sa ronde et son début ;
+- **la prochaine partie** : *Ronde 3 : à vous, contre Maia 1600, avec les Blancs* et *Jouer · Entrée* (*Y revenir*, ou
+  *Reprendre* pour une partie gardée) ; ce que la ronde attend (*les 2 autres parties de la ronde sont terminées (0-1,
+  ½-½) ; la ronde 4 commence après la vôtre*) ; si elle compte (*Comptée pour votre classement.*) ; les parties des
+  moteurs en cours ;
+- **le classement** : place, joueur, force, points, parties, gains, nulles et défaites, *SB*, et *BH* dans un suisse :
+  classés par points, puis Sonneborn-Berger, puis les parties entre les ex æquo ; dans un suisse, par points, puis
+  Buchholz, puis Sonneborn-Berger ;
+- **le tableau croisé** : un clic sur un résultat ouvre cette partie sur l'Échiquier ; un clic sur votre partie à jouer
+  la joue ;
+- **les rondes** : chaque partie avec son résultat, ou *à jouer*, *en cours*, *en attente* ; les repos et les
+  exemptions, les parties perdues par forfait.
+
+**Vos parties** se jouent comme toute partie contre un moteur (voir [La partie contre un
+moteur](#la-partie-contre-un-moteur)), la carte nommant le tournoi et la ronde. À sa fin, la carte dit où vous en êtes
+(*Tournoi de décembre · après la ronde 3 : vous êtes 3e sur 6, 2½ points.*) ; *Partie suivante · Entrée* joue la
+suivante quand la ronde le permet, *Le tournoi ›* montre sa carte ; il n'y a pas de revanche. Une partie que vous
+arrêtez sans résultat attend d'être rejouée depuis son départ.
+
+**Leurs parties entre eux** se jouent en arrière-plan pendant que vous jouez les vôtres, en 1 + 1, par la boucle de jeu
+propre à RookStudio : un thread chacune, 4 à la fois au plus, dans le budget de cœurs (elles attendent leur tour quand
+il manque), avec les ouvertures propres des moteurs ; Maia joue comme le fait l'adversaire qui joue comme un humain.
+Elles peuvent jouer la ronde suivante en avance, ses résultats montrés une fois cette ronde commencée, pour qu'une ronde
+soit prête quand vous finissez la vôtre. Elles attendent pendant qu'une de vos parties se joue sur Lichess ; une partie
+coupée par cela, ou par la fermeture de RookStudio, est rejouée depuis son départ. Un moteur qui ne démarre pas,
+s'arrête, ou joue un coup illégal perd sa partie, comme celui qui n'est plus dans votre bibliothèque ; la ligne de la
+ronde le dit.
+
+**À votre rythme** : le tournoi attend entre vos parties aussi longtemps qu'il le faut, et fermer RookStudio pendant
+votre partie la garde, comme pour toute partie. *En cours* de la page Accueil dit où chacun en est (*Tournoi de
+décembre · ronde 3 : à vous, contre Maia 1600*), Entrée y menant. Plusieurs tournois peuvent attendre ; une partie se
+joue à la fois. Ctrl+K a *Jouer votre partie de « Tournoi de décembre » : ronde 3*.
+
+**L'abandonner** : *Abandonner le tournoi…* (Ctrl+K *Abandonner « … »…*) montre d'abord ce que cela fait : vos parties
+restantes perdues, écrites *forfait* dans le tournoi et dans aucune de vos bases, pas comptées pour votre classement ;
+les parties des moteurs pas encore jouées, et les rondes pas encore appariées, jamais jouées ; le classement qui en
+résulte. *L'abandonner · Entrée* termine le tournoi là, *Continuer à jouer · Échap* revient en arrière. Votre partie
+sur l'Échiquier est d'abord terminée ou abandonnée.
+
+**Ce qui est gardé** : chaque partie dans *Mes parties contre les moteurs*, avec `Event` (le nom du tournoi), `Round`,
+`WhiteElo` et `BlackElo` (votre classement avant la partie quand vous en avez un, la force déclarée de l'adversaire,
+aucune à pleine force), sa `Variant` et sa cadence ; le tournoi dans le dossier `play/tournaments` du profil, relu au
+prochain lancement. Un fichier qui ne peut pas être lu est mis de côté (`.unreadable`), et la section le dit.
 
 ### Sur Lichess
 <!-- en: on-lichess 37d530b3 -->

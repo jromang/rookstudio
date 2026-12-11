@@ -1038,7 +1038,9 @@ void App::drawTournamentNext(PlayTournament& t, bool enter) {
         if (!waits.empty()) wrapped(waits, true);
         // Counted or not.
         const auto why = tourCountWhy(t, g);
-        wrapped(!t.count ? std::string(TR("Not counted for your rating: unticked when it began."))
+        wrapped(!t.count
+                    ? std::string(
+                          TR("Not counted for your rating: “Count your games” was unticked when the tournament began."))
                 : why == NotCounted::None
                     ? std::string(TR("Counted for your rating."))  // the opponent's strength is in the line above
                     : countText(why, PlayWay::Engine, 0, {}),

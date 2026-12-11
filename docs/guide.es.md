@@ -74,7 +74,7 @@ match terminado.
 <!-- en: the-window 3a5230d4 -->
 
 ### Las páginas
-<!-- en: the-pages 1cab137d -->
+<!-- en: the-pages 00623af5 -->
 
 Una barra de navegación a la izquierda lleva a las páginas de la [vista](#vistas) mostrada, en su orden:
 
@@ -86,7 +86,7 @@ Una barra de navegación a la izquierda lleva a las páginas de la [vista](#vist
 | Bases de datos | Sus bases de datos de partidas: importación, la lista de partidas, las búsquedas |
 | Aperturas | Sus repertorios, su cobertura y sus huecos |
 | Entrenamiento | El repaso del día, los ejercicios de Lichess, sus errores como ejercicios, adivinar las jugadas, finales contra las tablas, mates, visión del tablero (consulte [La página Entrenamiento](#la-página-entrenamiento)) |
-| Jugar | Una partida contra un motor de la biblioteca con la fuerza que elija, con sus aperturas y una ventaja, y sus partidas en Lichess, ambas jugadas en la página Tablero (consulte [La página Jugar](#la-página-jugar)) |
+| Jugar | Una partida contra un motor de la biblioteca o un rival de estilo humano con la fuerza que elija, con sus aperturas, un ritmo de juego, las reglas del ajedrez o las de una variante; un torneo propio entre motores; y sus partidas en Lichess, todas jugadas en la página Tablero (consulte [La página Jugar](#la-página-jugar)) |
 | Lichess | Su cuenta de Lichess, las partidas de un jugador, las retransmisiones oficiales, lo que el análisis puede consultar a Lichess |
 | Motores | La biblioteca de motores: opciones, comprobaciones, grupos, Elo de referencia, importación de las listas de otros programas, los motores populares |
 | Libros | La biblioteca de libros de aperturas, y las aperturas de cada libro con lo que tienen de malo |
@@ -345,15 +345,15 @@ coordenadas en las casillas, y su entrada:
 Cada opción se ve enseguida en el pequeño tablero de al lado y en la página Tablero.
 
 ### Sonidos en sus partidas
-<!-- en: sounds-in-your-games f2122b48 -->
+<!-- en: sounds-in-your-games 753fca89 -->
 
 En una vista para estudiar, *Apariencia* > *Sonidos* reemplaza la línea de los sonidos de las jugadas por una tabla.
 *Sonidos en sus partidas* los activa (desactivados al principio), con su *Volumen*; luego cada sonido se marca donde se
 oye:
 
 - los sonidos: *Una jugada* (un golpe), *Una captura* (más pesado), *Un jaque* (más seco), *El reloj con poco tiempo*
-  (dos tics, una vez por partida, por debajo de una décima parte de su tiempo o de diez segundos) y *El final de la
-  partida* (dos notas suaves descendentes); *Probar* reproduce cada uno;
+  (dos tics, una vez por partida, por debajo de una décima parte de su tiempo o de diez segundos; ni con un tiempo fijo
+  por jugada, ni sin reloj) y *El final de la partida* (dos notas suaves descendentes); *Probar* reproduce cada uno;
 - los lugares: *Directo, pantalla grande* (la partida seguida, como antes), *Tablero de estudio* (las jugadas hechas y
   las recorridas hacia delante; desactivado al principio), *Contra un motor*, *En Lichess* y *Entrenamiento*.
 
@@ -398,7 +398,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts f4e5b147 -->
+<!-- en: keyboard-shortcuts 5600441f -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -436,8 +436,9 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Esc</kbd> | La página Tablero | Devolver la partida tras mostrar una línea; soltar la pieza cogida; una partida seguida desde un mosaico: volver al mosaico |
 | <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista para estudiar | Abrir un archivo PGN en la página Tablero; una partida nueva allí |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Tab</kbd> | Una vista para estudiar | Las partidas recientes; al soltar Ctrl se abre la elegida |
-| <kbd>Intro</kbd> | La página Inicio | Retomar la partida en el tablero |
+| <kbd>Intro</kbd> | La página Inicio | Retomar la partida en el tablero; con un torneo propio en espera: su tarjeta en la página Jugar |
 | Una letra de una jugada | El Tablero de estudio | Escribir la jugada: se ofrecen las jugadas legales que empiezan así, con las letras del idioma de la interfaz o con las inglesas; <kbd>↑</kbd> <kbd>↓</kbd> eligen, Intro la juega |
+| <kbd>@</kbd>, la letra de una pieza y luego <kbd>@</kbd> | Una partida de revuelta en el Tablero | Escribir una colocación: `@d6` un peón, `N@d4` un caballo, también con las letras de la interfaz (C@d4) |
 | Una cifra | El Tablero de estudio | El campo de jugada, para un tiempo de reloj tras la jugada (`1:12`, `+3:40`) o el resultado (`1-0`, `0-1`, `1/2`) |
 | <kbd>Tab</kbd> | El campo de jugada, *No es una jugada legal aquí* | Conservar la jugada tal como está escrita, al final de una línea: queda en espera en naranja para repararla |
 | <kbd>Intro</kbd>, <kbd>1</kbd> … <kbd>4</kbd>, <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | El panel de reparación de las jugadas en espera | Aceptar la jugada elegida; elegir una; dejarlas en espera; revertir la reparación |
@@ -514,11 +515,17 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Un final contra las tablas | Deshacer una jugada, la siguiente pista (la jugada correcta en el último paso), detener |
 | <kbd>Intro</kbd> | Un final contra las tablas | Tras un fallo: deshacerlo; al final: otra vez, o el siguiente |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Visión del tablero | Empezar, continuar; detener |
-| <kbd>Intro</kbd> | La página Jugar | Jugar una partida contra el motor elegido |
+| <kbd>Intro</kbd> | La página Jugar | Jugar una partida contra el motor elegido; descargar las redes de Maia o Fairy-Stockfish cuando la página los ofrece |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | El historial de su rating contra motores | Elegir una partida que cuenta en el gráfico; abrirla en el Tablero; volver a la página Jugar |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Una partida contra un motor | Deshacer su última jugada; la siguiente pista |
-| <kbd>Intro</kbd> | Una partida contra un motor | Confirmar *Abandonar…*; reanudar una partida guardada al cerrar RookStudio; cuando ha terminado, revisarla (con un objetivo: jugar otra vez la posición) |
+| <kbd>P</kbd> | Una partida contra un motor | Ponerla en pausa, con ambos relojes detenidos; otra vez: reanudarla (también una partida guardada en pausa) |
+| <kbd>Alt</kbd>+<kbd>M</kbd> | Una partida contra un motor | Hacer que el motor juegue ya, mientras busca |
+| <kbd>Intro</kbd> | Una partida contra un motor | Confirmar *Abandonar…*; reanudar una partida guardada al cerrar RookStudio; cuando ha terminado, revisarla (con un objetivo: jugar otra vez la posición; una partida de un torneo: la siguiente partida) |
+| <kbd>↓</kbd> <kbd>↑</kbd>, <kbd>Intro</kbd> | El final de una partida que le deja tácticas | Elegir una táctica que le dejó; abrir su posición en el Tablero |
 | <kbd>Esc</kbd>, <kbd>Intro</kbd> | Una jugada retenida por el aviso | Pensarlo otra vez; jugarla de todos modos |
 | <kbd>Esc</kbd> | Una posición jugada con un objetivo | Abandonar el objetivo |
+| <kbd>Intro</kbd> | La página Jugar, un torneo propio | Iniciar el torneo propuesto; jugar su siguiente partida (volver a ella, o reanudarla) |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | Retirarse de un torneo propio | Retirarse; seguir jugando |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | La página Jugar, en Lichess | Aceptar el desafío recibido, si no buscar una partida; retirar la búsqueda o el desafío |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd> | Una partida en Lichess | Enviar la jugada por correspondencia en espera, confirmar *Abandonar…*; retirar la jugada en espera o anticipada |
 | <kbd>Intro</kbd> | La página Jugar, los torneos de Lichess | Unirse a la arena o al torneo suizo mostrado (la primera vez: autorizarlo en Lichess) |
@@ -593,7 +600,7 @@ Los motores, las bases de datos, las vistas y los torneos nunca se tocan. *Recup
 Ajustes) devuelve sus ajustes una vez.
 
 ## La página Inicio
-<!-- en: the-home-page ba983bfc -->
+<!-- en: the-home-page 2d6b4ff4 -->
 
 La página **Inicio** de una vista reúne en tarjetas las páginas de la vista, primero lo que está en marcha:
 
@@ -602,7 +609,8 @@ La página **Inicio** de una vista reúne en tarjetas las páginas de la vista, 
   suizos](#arenas-y-torneos-suizos)).
 - **Retomar donde lo dejó**, cuando la vista tiene el Tablero: la partida del tablero en su jugada, en un tablero
   pequeño, de dónde viene (su base de datos y su número, su lugar en un filtro, o su archivo), sus comentarios, y si
-  tiene cambios aún sin guardar. *Reanudar* (Intro) vuelve a ella; Ctrl+Tab lista las partidas recientes.
+  tiene cambios aún sin guardar. *Reanudar* (Intro) vuelve a ella (mientras espera un torneo propio, Intro lleva en su
+  lugar al torneo); Ctrl+Tab lista las partidas recientes.
 - Lo que se puede empezar, cada cosa con su tecla: *Abrir un PGN…* (Ctrl+O), *Pegar una partida o un FEN* (Ctrl+V),
   *Nueva partida* (Ctrl+N), *Importar a una base de datos…*, *Jugar contra un motor* (la página Jugar), *Nuevo torneo*:
   los de las páginas de la vista.
@@ -610,10 +618,14 @@ La página **Inicio** de una vista reúne en tarjetas las páginas de la vista, 
 - **Recientes**: las partidas abiertas en el tablero; un clic vuelve a abrir una con sus cambios.
 - **Mis bases de datos**: cada una con sus partidas y el estado de su árbol de aperturas, la importación en curso, *+
   Importar…*, y los torneos leídos sin copia (consulte [Bases de datos](#bases-de-datos)).
+- **Contra motores**: su rating contra motores, a partir de 5 partidas que cuentan, junto a los ratings de Lichess
+  cuando la tarjeta de Lichess los muestra, si no solo; un clic abre su historial (consulte [Su rating contra
+  motores](#su-rating-contra-motores)).
 - **Lichess**: la cuenta, las partidas de un jugador con *Sincronizar*, las partidas nuevas contadas si lo eligió, las
   retransmisiones en directo (consulte [La página Lichess](#la-página-lichess)).
 - **En curso**: una partida en Lichess jugada desde RookStudio (*Volver a la partida*) y los desafíos recibidos
-  (consulte [En Lichess](#en-lichess)), su bot de Lichess en línea y su partida (consulte [Un bot de
+  (consulte [En Lichess](#en-lichess)), los torneos propios en espera, cómo va cada uno, con Intro llevando al primero
+  (consulte [Un torneo propio](#un-torneo-propio)), su bot de Lichess en línea y su partida (consulte [Un bot de
   Lichess](#un-bot-de-lichess)), sus motores al servicio del tablero de análisis de lichess.org (consulte [Su motor en
   lichess.org](#su-motor-en-lichessorg)), el análisis de la partida, el de la posición, una importación, el asistente (su
   descarga, su modelo cargado, *Liberar*), una serie de ejercicios, una sesión de ejercicios, un curso, un ejercicio de
@@ -747,19 +759,26 @@ por defecto del motor se envían con `setoption` al inicio de cada partida. `Thr
   la vez (consulte [Importar motores y ratings](#importar-motores-y-ratings)).
 
 ### Motores populares
-<!-- en: popular-engines bda147a5 -->
+<!-- en: popular-engines 0dc995fd -->
 
 *Motores populares…*, junto a *Añadir…*, lista los motores más fuertes cuyos autores publican compilaciones para Linux,
 Windows y macOS en GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder, Stormphrax,
-Viridithas), cada uno en su última versión, con el archivo que ejecuta este procesador (la más rápida de sus
-compilaciones que admite el procesador: AVX2, BMI2, AVX-512, una compilación hecha para su generación Zen…), su tamaño y
-su licencia. *Añadir* lo descarga de la versión publicada por su autor, lo verifica con el hash SHA-256 que publica
-GitHub, lo extrae de su archivo comprimido, lo arranca una vez (`uci`) y lo añade a la biblioteca, cada versión en una
-carpeta propia dentro de la carpeta `engines` del perfil; un archivo que no arranca se sustituye por la siguiente
-compilación. *Cancelar* detiene una descarga, y el siguiente intento continúa desde donde se detuvo. La lista viene de
-un catálogo mantenido en el repositorio de RookStudio, que se vuelve a leer una vez al día; si no, se usa la copia del
-propio programa. Lo que sale de la máquina: el catálogo, una petición a api.github.com por motor (guardada un día) y el
-archivo elegido; solo mientras la página está abierta o se añade un motor.
+Viridithas), y Fairy-Stockfish, que juega las variantes de Lichess (para Linux y Windows; consulte [Variantes del
+ajedrez](#variantes-del-ajedrez)), cada uno en su última versión, con el archivo que ejecuta este procesador (la más
+rápida de sus compilaciones que admite el procesador: AVX2, BMI2, AVX-512, una compilación hecha para su generación
+Zen…), su tamaño y su licencia. *Añadir* lo descarga de la versión publicada por su autor, lo verifica con el hash
+SHA-256 que publica GitHub (o con el del catálogo, cuando GitHub no da ninguno), lo extrae de su archivo comprimido,
+lo arranca una vez (`uci`) y lo añade a la biblioteca, cada versión en una carpeta propia dentro de la carpeta `engines`
+del perfil; un archivo que no arranca se sustituye por la siguiente compilación. *Cancelar* detiene una descarga, y el
+siguiente intento continúa desde donde se detuvo. La lista viene de un catálogo mantenido en el repositorio de
+RookStudio, que se vuelve a leer una vez al día; si no, se usa la copia del propio programa. Lo que sale de la máquina:
+el catálogo, una petición a api.github.com por motor (guardada un día) y el archivo elegido; solo mientras la página
+está abierta o se añade un motor.
+
+Debajo de los motores, la tarjeta de las redes de Maia, las del rival de estilo humano (consulte [Un rival de estilo
+humano](#un-rival-de-estilo-humano)): sus nueve tramos de 1100 a 1900, cada uno con su tamaño o *en su perfil*,
+*Descargar las nueve · 11,6 MB* (o los tramos que faltan), y *Quitar…*, que dice lo que se va antes de borrarlas del
+perfil.
 
 Un motor añadido así sigue sus nuevas versiones: se buscan una vez al día al abrir la página Motores (o solo al abrir
 *Motores populares…*, en *Ajustes*), y se muestran encima de la lista con *Actualizar*. La nueva versión va a una
@@ -1227,7 +1246,7 @@ puntero, flotando sobre el tablero y pasando por detrás de las piezas que tiene
 como está; la pieza misma se mueve al soltarla.
 
 ### Abrir, pegar y preparar una posición
-<!-- en: opening-pasting-and-setting-up-a-position b8dc5047 -->
+<!-- en: opening-pasting-and-setting-up-a-position 75b3ca00 -->
 
 - **Abrir un PGN…** lee cualquier archivo PGN (también se puede soltar un archivo sobre la ventana), en segundo plano
   con una barra de progreso: un archivo de millones de partidas tarda unos segundos, y sus partidas se listan en una
@@ -1249,6 +1268,8 @@ como está; la pieza misma se mueve al soltarla.
   (ofrecidos solo cuando el rey y la torre están donde deben), la casilla al paso (solo detrás de un peón que acaba de
   avanzar dos casillas) y Chess960. La FEN de debajo sigue al tablero, y una FEN escrita ahí lo fija. *Listo* se
   ofrece en cuanto la posición se puede jugar, y la pone en el tablero.
+- **Una partida de una variante** (su etiqueta `Variant` una de las siete de Lichess), o una FEN que solo escribe una
+  variante, se abre con sus reglas en una vista para estudiar: consulte [Variantes del ajedrez](#variantes-del-ajedrez).
 - *Copiar PGN* (a la derecha de las pestañas de las jugadas) copia la partida mostrada, con sus etiquetas, sus jugadas
   (las puntuaciones de los motores como comentarios cuando las tiene) y sus variantes. Ctrl+S, o *Guardar la partida
   como PGN…* en la paleta de comandos, escribe lo mismo en un archivo. Los comentarios, los símbolos ($1 o !?), las
@@ -1269,10 +1290,11 @@ de su etiqueta `TimeControl` (`300+2`, `10+0.1`: segundos e incremento) y del ti
 jugadas de libro consuman ninguno.
 
 ### El análisis
-<!-- en: the-analysis 1e6120de -->
+<!-- en: the-analysis 7d28eeae -->
 
-Un motor de la biblioteca busca en la posición mostrada y sigue al tablero. La tarjeta muestra su motor y luego un
-botón con sus *Threads*, su *Hash* (0: el del motor) y sus *Líneas* (MultiPV), que se abre con un clic: los ajustes
+Un motor de la biblioteca busca en la posición mostrada y sigue al tablero (en una partida de una variante, un motor
+que conoce la variante: consulte [Variantes del ajedrez](#variantes-del-ajedrez)). La tarjeta muestra su motor y luego
+un botón con sus *Threads*, su *Hash* (0: el del motor) y sus *Líneas* (MultiPV), que se abre con un clic: los ajustes
 propios del análisis, que se conservan para la próxima vez y no cambian ni el motor de la biblioteca ni ningún torneo
 (los demás valores de opciones de la biblioteca se envían como los envía una partida). A la derecha, los hilos que usa
 la página Tablero de los de la máquina, en el color de aviso mientras se juega un torneo (su descripción emergente
@@ -1575,7 +1597,7 @@ el veredicto de las tablas. Las palabras que siguen dicen cuántas jugadas se co
 sopesado.
 
 ### Jugadas prácticas
-<!-- en: practical-moves 26da3fb5 -->
+<!-- en: practical-moves 33f281f8 -->
 
 Bajo los motores, *Contra un humano de 1500, rápida* (el nivel y el ritmo se conservan de una vez para otra) busca la
 jugada práctica: entre las jugadas que el primer motor sitúa a menos de 0,3 peones de su mejor jugada (o, cuando las
@@ -1588,8 +1610,11 @@ buenas, según el motor: un motor propio, en un hilo, busca las respuestas a cad
 aguantan (*2 de 31*). Nunca una jugada perdedora.
 
 La tabla da cada candidata, su evaluación según el motor (la de las blancas), su puntuación contra ese nivel y sus
-partidas a ese nivel, con la mejor del motor marcada *mejor* y la jugada práctica *práctica*; en el tablero, la jugada
-práctica es la flecha azul, y la mejor del motor, la gris. Una frase lo resume, ceñida a las cifras: *La jugada
+partidas a ese nivel, con la mejor del motor marcada *mejor* y la jugada práctica *práctica*; una vez que la red de
+Maia del tramo de la página Jugar está en su perfil, una columna *Jugada a 1500* da la proporción de jugadores de ese
+tramo que harían cada candidata (*46 %*: el 46 % de los jugadores de 1500 la jugaría; consulte [Un rival de estilo
+humano](#un-rival-de-estilo-humano)), salvo en Chess960. En el tablero, la jugada práctica es la flecha azul, y la mejor
+del motor, la gris. Una frase lo resume, ceñida a las cifras: *La jugada
 práctica: 4.Cg5 — a 0.13 de la mejor del motor, y 58 % esperado a este nivel.* Cuando las partidas lo muestran,
 continúa con la respuesta más jugada a ese nivel a lo largo de la línea y lo que la castiga, la respuesta del motor:
 *Tras 4…d5 5.exd5, la respuesta más jugada al nivel 1500 es 5…Cxd5? (46 % para las Negras), que 6.Cxf7 castiga.* Las
@@ -2734,7 +2759,7 @@ La página **Bases de datos** reúne sus bases de datos de partidas: su lista a 
 la derecha. Una base de datos es una carpeta propia (`Name.fcgdb`), que se lee rápido incluso con millones de partidas.
 
 ### Importar partidas
-<!-- en: importing-games 3be603f2 -->
+<!-- en: importing-games 2f19fd8b -->
 
 *Nueva base de datos* crea una, con su nombre escrito en el sitio; *Añadir una base de datos…* lista una carpeta de base
 de datos creada en otro sitio, y sus archivos se quedan donde están. *Importar a esta base de datos…* toma un archivo
@@ -2755,6 +2780,9 @@ partidas leídas antes se conservan. Luego se construye el árbol de aperturas d
 
 Un archivo cuyos bytes no son texto (un programa, una imagen, un archivo comprimido que la importación no conoce) se
 rechaza antes de leerlo como PGN: no se importa nada, y una base de datos nueva creada para él no se conserva.
+
+Las partidas de las variantes de Lichess (su etiqueta `Variant`) se importan con sus reglas y conservan su variante:
+consulte [Variantes del ajedrez](#variantes-del-ajedrez).
 
 Un archivo EPD o FEN (`.epd`, `.fen`) también se acepta, importado o soltado: cada posición pasa a ser una partida que
 empieza en ella, con sus operaciones conservadas: `id` como evento de la partida, los comentarios `c0` a `c9` y las
@@ -2852,11 +2880,11 @@ partida](#limpiar-una-partida)). Ctrl+Z deshace el último de estos cambios, y l
 base de datos.
 
 ### Columnas de la lista
-<!-- en: columns-of-the-list bfa8be06 -->
+<!-- en: columns-of-the-list 05ca1fbf -->
 
 *Columnas…*, sobre la lista, muestra u oculta las columnas que no están por defecto: lugar, ronda, comentarista,
-apertura, ritmo de juego, notas, Elo medio. Cada base de datos conserva sus propias columnas, su orden y sus anchos, tal
-como usted los deja.
+apertura, ritmo de juego, notas, Elo medio, la variante (consulte [Variantes del ajedrez](#variantes-del-ajedrez)). Cada
+base de datos conserva sus propias columnas, su orden y sus anchos, tal como usted los deja.
 
 ### Marcas y posiciones críticas
 <!-- en: marks-and-critical-positions 538f0092 -->
@@ -3058,18 +3086,19 @@ superarían 700 sobre todas sus partidas. Un torneo de rápidas o de blitz sigue
 Una incomparecencia solo cuenta en los puntos.
 
 ### Buscar
-<!-- en: searching 085ab265 -->
+<!-- en: searching b5a8ab5d -->
 
 *Buscar* (Ctrl+F) abre el panel de búsqueda junto a la lista, en siete pestañas (Ctrl+Av Pág y Ctrl+Re Pág pasan de
 una a otra); la lista sigue cada criterio a medida que se escribe:
 
 - **Cabeceras**: un jugador y su color, el rival, el evento, los años, los códigos ECO, el Elo mínimo de ambos
-  jugadores, el resultado; las palabras de los comentarios (*todas las palabras* o *una de ellas*, *Palabras completas*
-  o no, sin contar acentos ni mayúsculas), las partidas *Con* comentarios, variantes o un símbolo elegido en la lista,
-  el comentarista y la ronda, el mínimo y el máximo de jugadas, el *Elo medio* mínimo de los dos jugadores,
-  *Sorpresas* (ganó el jugador de menor Elo, con al menos tantos puntos menos, 200 al principio), y el material *Al
-  final* (un final de torres, de damas, de piezas menores o de peones, alfiles de distinto color); *Solo partidas
-  dañadas*;
+  jugadores, el resultado, la variante (ajedrez estándar, Chess960 o una de las variantes de Lichess, consulte
+  [Variantes del ajedrez](#variantes-del-ajedrez)); las palabras de los comentarios (*todas las palabras* o *una de
+  ellas*, *Palabras completas* o no, sin contar acentos ni mayúsculas), las partidas *Con* comentarios, variantes o un
+  símbolo elegido en la lista, el comentarista y la ronda, el mínimo y el máximo de jugadas, el *Elo medio* mínimo de
+  los dos jugadores, *Sorpresas* (ganó el jugador de menor Elo, con al menos tantos puntos menos, 200 al principio), y
+  el material *Al final* (un final de torres, de damas, de piezas menores o de peones, alfiles de distinto color); *Solo
+  partidas dañadas*;
 - **Posición**: la posición de la página Tablero, o una preparada (*Colocar las piezas…*): sus partidas se encuentran en
   segundo plano, y las que no pueden llegar a ella (por sus peones, su material) se descartan sin reproducirlas; *Entre
   las jugadas* y *También en las variantes* (las escritas en las partidas comentadas; una partida encontrada en ellas
@@ -3973,12 +4002,13 @@ sus pistas de la misma manera (consulte [Pistas, paso a paso](#pistas-paso-a-pas
 va a Lichess se indica donde lo elige.
 
 ### El repaso del día
-<!-- en: the-days-review b71a235b -->
+<!-- en: the-days-review 7a6b13a2 -->
 
 *Por repasar hoy* cuenta lo que cada tipo de entrenamiento tiene pendiente hoy, cada uno con su repetición espaciada
 (FSRS), en una sola cola: los errores de sus partidas (consulte [Sus errores como
-ejercicios](#sus-errores-como-ejercicios)), con las jugadas falladas en una visita guiada y las jugadas de *Adivinar las
-jugadas* que se quedaron sin punto, las posiciones de sus repertorios (su entrenamiento sigue en la página Aperturas,
+ejercicios](#sus-errores-como-ejercicios)), con las jugadas falladas en una visita guiada, las jugadas de *Adivinar las
+jugadas* que se quedaron sin punto y las tácticas que un motor le dejó y usted falló (consulte [Tácticas por
+encontrar](#tácticas-por-encontrar)), las posiciones de sus repertorios (su entrenamiento sigue en la página Aperturas,
 consulte [Entrenar un repertorio](#entrenar-un-repertorio)), los ejercicios y los finales que falló, las preguntas de
 los cursos que falló (consulte [Cursos](#cursos)), las posiciones en las que una partida jugada con un objetivo salió
 mal (consulte [Jugar una posición](#jugar-una-posición)) y los ejercicios de cálculo que falló (consulte
@@ -4577,7 +4607,7 @@ empieza en directo en Lichess. Necesita un motor de análisis; no se pide nada m
 *Ajustes* > *Teclas*.
 
 ### Finales contra las tablas
-<!-- en: endgames-against-the-tables 424463f5 -->
+<!-- en: endgames-against-the-tables cb479870 -->
 
 La parte **Finales** es un catálogo de finales que ganar o que aguantar, jugados contra las tablas de finales:
 dieciocho, en cuatro grupos. *Mates elementales*: la dama, la torre, los dos alfiles, alfil y caballo. *Peones*: la
@@ -4597,6 +4627,16 @@ más tiempo (con las tablas Syzygy, la más larga hasta la siguiente captura o j
 largas la que le deja menos buenas respuestas). Encima de la pregunta: el veredicto de las tablas ahora (*Tablas de
 finales: ganan las blancas*), y a qué distancia: las jugadas hasta el mate cuando Lichess las conoce, si no las jugadas
 como máximo antes de una captura o una jugada de peón.
+
+La columna también ofrece el rival, que se conserva para los finales siguientes. Al defender un final que usted gana,
+*El defensor*: *las tablas, la resistencia más larga*; *como un humano, Maia 1500*, la jugada que haría un jugador del
+tramo de la página Jugar, errores incluidos, para que la victoria se juegue como contra una persona (su red en su
+perfil, consulte [Un rival de estilo humano](#un-rival-de-estilo-humano); si no, defienden las tablas, y la tarjeta lo
+dice); o *posibilidades prácticas*, entre las jugadas que mantienen el resultado de las tablas, la que le deja más
+respuestas que tiran la victoria. Al atacar un final que usted aguanta, *El atacante*: *las tablas, las menos formas de
+aguantar*, o *posibilidades prácticas*, la jugada que le deja más respuestas que pierden (consulte [Posibilidades
+prácticas](#posibilidades-prácticas)). Las posibilidades prácticas sopesan cada respuesta en las tablas de su disco; con
+las tablas en línea de Lichess, juegan las tablas.
 
 - **Ctrl+Z**: deshacer su última jugada y la respuesta de las tablas.
 - **Alt+H**: la siguiente pista (consulte [Pistas, paso a paso](#pistas-paso-a-paso)): el momento (el veredicto de las
@@ -4746,28 +4786,41 @@ página Entrenamiento o la página Inicio aparece a la vista; nada sale de la m�
 días de entrenamiento vistos: un día contado una vez se queda, ya que algunos registros solo guardan su último día.
 
 ## La página Jugar
-<!-- en: the-play-page 7168b30b -->
+<!-- en: the-play-page 2d5c7900 -->
 
-La página **Jugar** tiene dos partes: *Contra un motor*, una partida contra un motor de su biblioteca jugada en la
-página Tablero, y *En Lichess*, sus partidas de Lichess jugadas desde RookStudio (consulte [En Lichess](#en-lichess)) y
-las arenas y los torneos suizos de Lichess (consulte [Arenas y torneos suizos](#arenas-y-torneos-suizos)); vuelve la
-última parte mostrada. Está en la barra lateral tras la página Entrenamiento, en las vistas *Estudio* y
-*Todo*. Una vista que creó antes no cambia sola: la página Inicio ofrece una vez añadirla a la vista mostrada
-(*Añadirla a …*, o *Ahora no*), y mientras tanto Ctrl+K *Jugar contra un motor* (o *Jugar en Lichess*) lleva allí, igual
-que *Jugar contra un motor* en la página Inicio y *La página Jugar* en la tarjeta *Jugar una partida…* de la página
-Tablero. Contra un motor, nada sale de la máquina: el motor funciona en ella. Mientras se juega en directo en Lichess
-una de sus partidas, la página lo indica y no inicia ninguna partida contra un motor (consulte [Juego
-limpio](#juego-limpio)).
+La página **Jugar** tiene tres partes: *Contra un motor*, una partida contra un motor de su biblioteca o un rival de
+estilo humano, jugada en la página Tablero; *Un torneo*, un torneo propio entre motores (consulte [Un torneo
+propio](#un-torneo-propio)); y *En Lichess*, sus partidas de Lichess jugadas desde RookStudio (consulte [En
+Lichess](#en-lichess)) y las arenas y los torneos suizos de Lichess (consulte [Arenas y torneos
+suizos](#arenas-y-torneos-suizos)); vuelve la última parte mostrada. Está en la barra lateral tras la página
+Entrenamiento, en las vistas *Estudio* y *Todo*. Una vista que creó antes no cambia sola: la página Inicio ofrece una
+vez añadirla a la vista mostrada (*Añadirla a …*, o *Ahora no*), y mientras tanto Ctrl+K *Jugar contra un motor* (o
+*Jugar en Lichess*) lleva allí, igual que *Jugar contra un motor* en la página Inicio y *La página Jugar* en la tarjeta
+*Jugar una partida…* de la página Tablero. Contra un motor, nada sale de la máquina: el motor funciona en ella. Mientras
+se juega en directo en Lichess una de sus partidas, la página lo indica y no inicia ninguna partida contra un motor
+(consulte [Juego limpio](#juego-limpio)).
 
 ### Contra un motor
-<!-- en: against-an-engine 62bdf04e -->
+<!-- en: against-an-engine 9099f656 -->
 
-La elección se conserva para la próxima partida: una vez hecha, basta con *Jugar* (Intro).
+La elección se conserva para la próxima partida: una vez hecha, basta con *Jugar* (Intro). El rival, su fuerza y sus
+aperturas están a la izquierda; usted, el objetivo, la ventaja, las ayudas y su rating a la derecha, con *Jugar* debajo.
 
-- **El rival**: un motor de su biblioteca, con las fuerzas que admite.
+- **El rival**: un motor de su biblioteca, con las fuerzas que admite; uno que no juega las reglas elegidas aparece en
+  gris, con el motivo (*Gaia 4.5.1 solo juega ajedrez y Chess960*).
+- **Su forma de jugar**, con botones debajo: *Un motor*, la mejor jugada con su fuerza; *Como un humano*, las redes de
+  Maia en lugar del motor (consulte [Un rival de estilo humano](#un-rival-de-estilo-humano)); *Buscando posibilidades
+  prácticas*, a fuerza máxima, la más difícil de sus buenas jugadas (consulte [Posibilidades
+  prácticas](#posibilidades-prácticas)); *Dejándole tácticas*, con su fuerza, de vez en cuando una jugada que le deja
+  una táctica (consulte [Tácticas por encontrar](#tácticas-por-encontrar)). Una forma que las reglas desactivan aparece
+  en gris, con el motivo. Sin ningún motor en la biblioteca, los botones siguen ahí: *Como un humano* no necesita
+  ninguno.
 - **Su fuerza**: el Elo al que apunta (`UCI_Elo`, con `UCI_LimitStrength`), en su propia escala: una indicación, no un
   rating FIDE. Un motor sin ese ajuste juega en su lugar un número de nodos por jugada, de 1 a un millón, menos para un
-  juego más débil. *Fuerza máxima* lo deja en su mejor nivel, limite lo que limite su ficha.
+  juego más débil. *Fuerza máxima* lo deja en su mejor nivel, limite lo que limite su ficha. *A su nivel*, sobre el
+  control deslizante, ajusta el Elo a su rating contra motores y lo sigue (consulte [Su rating contra
+  motores](#su-rating-contra-motores)). Como un humano, los tramos de Maia ocupan el lugar del control deslizante;
+  buscando posibilidades prácticas, el motor juega a fuerza máxima.
 - **Su estilo: sus aperturas**, lo que juega antes de sus propias jugadas: *Las suyas* (sin libro); *Sus bases de datos*
   (las jugadas más frecuentes allí, en todas sus bases de datos con árbol de aperturas o en una de ellas); *Su
   repertorio* (las jugadas contra las que se preparó usted, y luego el motor; usted juega con el color del repertorio,
@@ -4779,35 +4832,238 @@ La elección se conserva para la próxima partida: una vez hecha, basta con *Jug
   frecuencia); sin marcar, la jugada más frecuente, primero la jugada principal de un libro. Cuando sus aperturas no
   tienen jugada para la posición, el motor juega hasta el final. Su estilo son sus aperturas: los ajustes propios del
   motor se quedan en su ficha. Con una ventaja, las aperturas encuentran posiciones que no tienen, y el motor juega
-  desde la primera jugada.
-- **Usted**: blancas, negras o al azar; el reloj, minutos y un incremento, *El mismo para ambos* o, sin marcar, uno propio
-  del motor (tiempo desigual); desde la posición inicial, o desde la de la página Tablero.
+  desde la primera jugada. En Chess960 y en las variantes, solo las suyas: ninguna base de datos ni ningún libro tiene
+  sus inicios.
+- **Usted**: blancas, negras o al azar; el ritmo de juego, un botón (*15 + 10*, *40 jugadas en 90 min, luego 30 min + 30
+  s*, *10 s por jugada*…) u *Otro…*, *El mismo para ambos* o, sin marcar, uno propio del motor (tiempo desigual),
+  consulte [Ritmos de juego](#ritmos-de-juego); *Piensa durante su tiempo (ponder)*, para *Un motor*, desactivado de
+  entrada. **Desde**: *la posición inicial*, *la posición del Tablero*, o *una partida de peones*, reyes y peones en sus
+  casillas habituales para la técnica de los finales de peones: *Ocho peones contra ocho*, *Seis contra seis, con el
+  centro abierto*, *Tres contra tres en un flanco*, *Cuatro contra tres en un flanco*, *Cuatro contra tres, un peón en
+  el otro flanco*. **Las reglas**: *Ajedrez*, *Chess960* (al azar en cada partida, o por su número), o una de las siete
+  variantes de Lichess (consulte [Variantes del ajedrez](#variantes-del-ajedrez)).
 - **La ventaja**: lo que el motor da al principio: nada, su peón f, su caballo b, su torre a (y con ella el enroque de
-  ese lado) o su dama; una pieza que no tiene donde empieza aparece en gris, y Chess960 no tiene ninguna. *Deshacer una
-  jugada* (permitido salvo que se desmarque) y las *Pistas* (3 por partida) también son ventajas, y se cuentan.
+  ese lado) o su dama; una pieza que no tiene donde empieza aparece en gris, y Chess960 y las variantes no tienen
+  ninguna. *Deshacer una jugada* (permitido salvo que se desmarque) y las *Pistas* (3 por partida) también son ventajas,
+  y se cuentan.
 - **El aviso**: *Avisarme antes de una jugada perdedora*, desactivado de entrada, retiene una jugada que pierde 2 peones
   o más frente a la mejor, o que cambia el resultado esperado, antes de que el motor la vea (consulte [La partida contra
   un motor](#la-partida-contra-un-motor)). Está en gris mientras se juega en Lichess una de sus partidas, y una partida
   en Lichess, por puntos o amistosa, nunca lo tiene (juego limpio). Ctrl+K *Avisarme antes de una jugada perdedora*, o
   *Dejar de avisarme antes de una jugada perdedora*.
+- **Sus observaciones**: *Sus observaciones durante la partida*, desactivado de entrada, deja que el motor hable durante
+  la partida (consulte [Las observaciones del rival](#las-observaciones-del-rival)).
 - **El objetivo**: *Ninguno: una partida*, o una posición que jugar hasta el final con un objetivo, con cada una de sus
   jugadas calificada (consulte [Jugar una posición](#jugar-una-posición)).
+- **Su rating contra motores**, sobre *Jugar*, y *Contar esta partida*: una partida que puede contar aparece marcada de
+  entrada, con sus jugadas deshechas, pistas, aviso y observaciones entonces bloqueados, en gris en la tarjeta de la
+  ventaja (consulte [Su rating contra motores](#su-rating-contra-motores)).
 
-La partida cuenta en el presupuesto de núcleos (los hilos del motor, como en una partida jugada desde el tablero); la
-página indica cuándo la máquina está llena.
+La partida cuenta en el presupuesto de núcleos (los hilos del motor, como en una partida jugada desde el tablero; el
+único hilo de Maia); la línea junto a *Jugar* lo indica (*ocupados también durante su tiempo (ponder)* cuando hace
+ponder), y la página indica cuándo la máquina está llena.
+
+### Ritmos de juego
+<!-- en: time-controls 5a164232 -->
+
+La fila *Ritmo de juego* de la tarjeta **Usted** de la página Jugar tiene sus botones: *3 + 2*, *5 + 3*, *15 + 10*, *90
++ 30* (minutos, luego segundos añadidos por jugada), el clásico *40 jugadas en 90 min, luego 30 min + 30 s*, y *10 s por
+jugada*. **Otro…** abre un editor debajo:
+
+- **Periodos**, tres como máximo: *Periodo 1*, tantas *jugadas en* tantos minutos, más segundos por jugada; 0 jugadas,
+  *(el resto) en*: el resto de la partida. *+ Un periodo* añade uno (el anterior pasa entonces a contar 40 jugadas, si
+  duraba hasta el final), *Quitar* quita uno. Lo que sobra de un periodo pasa al siguiente; un último periodo que cuenta
+  jugadas se repite.
+- **Tras cada jugada**: *un incremento*, los segundos añadidos tras la jugada, o *un retardo*: el reloj espera esos
+  segundos en cada jugada antes de descontar, y el tiempo no usado no se gana.
+- **O** *un tiempo fijo por jugada · 10 s*, los segundos del campo de al lado: el motor emplea ese tiempo en cada
+  jugada, ni más ni menos.
+
+Lo que se ajusta ahí pasa a ser el primer botón, que se conserva para la próxima vez. *El mismo para ambos*, sin marcar,
+da al motor un ritmo de juego propio: dos filas, *Su ritmo de juego* y *El del motor*, cada una con sus botones; el
+tiempo desigual también es una ventaja. Con un tiempo fijo por jugada para ambos, *Usted también: 10 s por jugada (si
+no, sin reloj)*: marcado, cada una de sus jugadas tiene ese tiempo, y una jugada que lo supera pierde por tiempo; sin
+marcar, usted juega sin reloj.
+
+Durante la partida, el reloj de cada bando está en su franja; un bando sin reloj no tiene ninguno, y un reloj detenido
+aparece en gris. Con periodos o un retardo, una línea bajo el tablero dice en qué punto está: *Periodo 1: 40 jugadas en
+1 h 30 · jugada 12, quedan 29 jugadas · luego 30 min + 30 s por jugada*, y el retardo cuando lo hay. Un reloj DGT sigue
+la partida, detenido durante un retardo y durante la pausa (consulte [Tableros
+electrónicos](#tableros-electrónicos)).
+
+Al motor se le dice lo que UCI prevé: las jugadas que quedan hasta el próximo control (`movestogo`); con un retardo, su
+tiempo restante más el retardo de esta jugada y sin incremento, que es lo que puede gastar antes de que caiga su
+bandera; con un tiempo fijo, `movetime`. Un motor con un tiempo fijo por jugada nunca pierde por tiempo: si se retrasa,
+se le pide que se detenga, y se toma su jugada.
+
+*Piensa durante su tiempo (ponder)*, en la tarjeta **Usted** para *Un motor*, hace que busque sobre la respuesta que
+espera mientras usted piensa: más fuerte al mismo ritmo de juego, con sus hilos ocupados mientras tanto. Su franja dice
+*piensa durante su tiempo*, la tarjeta de la partida *Le toca mover · Gaia 4.5.1 piensa durante su tiempo*; lo que
+espera y lo que encuentra nunca se muestran. Un motor sin ajuste `Ponder` no hace ponder, ni uno que no dice qué
+respuesta espera (algunos no lo dicen a fuerza limitada). Maia no busca: el ritmo de juego no lo hace ni más fuerte ni
+más débil. Las posibilidades prácticas y las tácticas dejadas toman su tiempo del tiempo del motor, y ninguna hace
+ponder.
+
+La partida escribe su ritmo de juego como lo hace el estándar PGN: `TimeControl` `180+2`, `40/5400:1800+30` (periodos,
+en segundos), `1/10` (un tiempo fijo por jugada), `-` para un bando sin reloj, `WhiteTimeControl` y `BlackTimeControl`
+cuando los bandos difieren; `TimeDelay` `5` para un retardo (`0:30` cuando los retardos de los periodos difieren). Con
+periodos o un retardo, cada jugada lleva su reloj (`[%clk]`), para que la partida terminada siga mostrando los relojes.
+Un torneo propio usa los mismos botones para las partidas de usted (consulte [Un torneo propio](#un-torneo-propio)).
+
+### Un rival de estilo humano
+<!-- en: a-human-like-opponent 46958471 -->
+
+*Como un humano*, entre las formas de jugar de la tarjeta del rival de la página Jugar, pone a Maia en lugar del motor:
+nueve pequeñas redes, una por tramo de rating de Lichess de 1100 a 1900, cada una aprendida por sus autores (CSSLab,
+licencia GPL-3.0) de las partidas de los jugadores de ese tramo. Juega la jugada que haría un jugador de ese tramo,
+errores incluidos, y siempre la misma jugada en la misma posición. No busca: no hace falta ningún motor ni ninguna
+tarjeta gráfica, una jugada en unos milisegundos en un hilo, leída y calculada por el propio RookStudio. Medido en
+partidas de Lichess de cada tramo, su jugada es la jugada hecha aproximadamente una vez de cada dos; los tramos bajos
+son los menos previsibles.
+
+- **Su fuerza**: los botones de los tramos, de *1100* a *1900*, en lugar del control deslizante. El tramo propuesto es
+  el más cercano a su rating contra motores, si no a su rating de rápidas de Lichess, si no 1500 (la tarjeta dice cuál).
+  *A su nivel*, antes de los botones, lo mantiene en el tramo más cercano a su rating, que luego sigue tras cada partida
+  que cuente; el botón de un tramo lo deja (consulte [Su rating contra motores](#su-rating-contra-motores)). Son ratings
+  de Lichess: los de los jugadores de cuyas partidas aprendió cada tramo.
+- **Sus redes**: ninguna viene con el programa. Mientras falta la del tramo, la tarjeta de fuerza las ofrece en su
+  lugar: *Descargar las nueve · 11,6 MB* (Intro), o *Solo 1500 · 1,26 MB*; *Jugar* la espera y dice por qué. Vienen de
+  github.com/CSSLab, y no se envía nada más; cada archivo se verifica por su SHA-256 y se guarda en la carpeta
+  `networks/maia` del perfil. El selector de motores también tiene su tarjeta (consulte [Motores
+  populares](#motores-populares)): cada tramo, su tamaño o *en su perfil*, y *Quitar…*, que dice lo que se va antes de
+  borrarlas.
+- **En la partida**: alrededor de un segundo antes de cada una de sus jugadas (una cuadragésima parte de su tiempo
+  restante cuando es menos, para que nunca pierda por tiempo), con su reloj en marcha todo el tiempo; sus aperturas
+  según lo elegido (*Las suyas*: las aperturas de su tramo desde la primera jugada). Si se le ofrecen tablas, las acepta
+  cuando espera menos de un tercio del punto aproximadamente, o nada mejor que la igualdad tras 20 jugadas. No hace
+  ponder ni tiene *Jugar ya*. La tarjeta de la partida dice *Contra Maia 1500 · como un jugador de 1500*, y la etiqueta
+  `Strength` de la partida es `Maia 1500`.
+- **En otros lugares**: en los finales del entrenamiento, el defensor de un final ganado puede ser *como un humano, Maia
+  1500* (consulte [Finales contra las tablas](#finales-contra-las-tablas)); las jugadas prácticas del Tablero ganan una
+  columna *Jugada a 1500*, la proporción de jugadores del tramo que harían cada candidata (*46 %*: el 46 % de los
+  jugadores de 1500 la jugaría), una vez que su red está en su perfil (consulte [Jugadas
+  prácticas](#jugadas-prácticas)). Las posibilidades prácticas sopesan sus respuestas con ella (consulte [Posibilidades
+  prácticas](#posibilidades-prácticas)).
+
+Ctrl+K *Jugar contra un rival de estilo humano* abre la página Jugar con él. Lo que sale de la máquina: los archivos
+descargados, cuando usted hace clic; nada durante una partida.
+
+### Posibilidades prácticas
+<!-- en: practical-chances 19a67022 -->
+
+*Buscando posibilidades prácticas*, entre las formas de jugar de la tarjeta del rival, hace que el motor juegue a fuerza
+máxima, pero que elija entre sus jugadas igual de buenas la más difícil de afrontar para usted: en un final igualado,
+decenas de jugadas mantienen el 0,00, y juega la que le deja más respuestas que pierden.
+
+- **Sus jugadas**: las que están a 0,10 peones o menos de su mejor, o, con 5 piezas o menos y tablas en su disco, las
+  que mantienen el resultado de las tablas. Para cada una, se buscan sus respuestas: una que queda un peón o más por
+  detrás de su mejor respuesta, o que cambia el resultado de las tablas, pierde.
+- **Sus respuestas sopesadas**: con la red de Maia de su tramo en su perfil (consulte [Un rival de estilo
+  humano](#un-rival-de-estilo-humano)), cada respuesta cuenta por la proporción de jugadores de su nivel que la harían;
+  sin ella, cada una cuenta uno, y una amenaza directa pesa demasiado (un peón que ataca a un caballo: toda respuesta
+  salvo la jugada del caballo pierde). La tarjeta de fuerza ofrece entonces la red en su lugar, *Descargarla · 1,26 MB*
+  (Intro); si no, no se descarga nada para ello.
+- **Mientras no esté peor** (−0,30 o mejor): ni repetición de una posición de la partida, ni tablas muertas (por las
+  reglas, o por las tablas tras una captura), ni material devuelto, siempre que otra de sus jugadas lo evite. Peor,
+  juega su mejor jugada; ganando (un mate, o una victoria según las tablas), también juega su mejor jugada, para que una
+  victoria se convierta y no se alargue.
+- **Su tiempo**: el que emplearía de todos modos en la jugada, un tercio para encontrar sus jugadas igual de buenas que
+  su mejor (10 líneas como máximo), el resto para sopesar sus respuestas a 8 de ellas como máximo; con las tablas, un
+  instante. No piensa durante su tiempo; *Jugar ya* juega la mejor elección sopesada hasta entonces.
+
+Necesita un motor con un ajuste `MultiPV`: sin él, la tarjeta lo dice, y el motor juega su mejor jugada. Su fuerza es
+su fuerza máxima: sin control deslizante, sin nivel que elegir al final, y la partida no cuenta para su rating; su
+etiqueta `Strength` es `full, practical chances`. *Jugar esta posición contra el motor* conserva esta forma de jugar.
+En los finales del entrenamiento, las posibilidades prácticas pueden ser el rival, con tablas en su disco: el defensor
+de un final ganado (entre las jugadas que mantienen el resultado de las tablas, la que le deja más formas de tirar la
+victoria) o el atacante de uno en tablas (la jugada que le deja más respuestas que pierden), consulte [Finales contra
+las tablas](#finales-contra-las-tablas). Ctrl+K *Jugar contra un motor que busca posibilidades prácticas*.
+
+### Tácticas por encontrar
+<!-- en: tactics-left-to-find 207aed52 -->
+
+*Dejándole tácticas*, entre las formas de jugar de la tarjeta del rival, hace que el motor juegue con su fuerza (se
+aplica el control deslizante) y, de vez en cuando, una jugada de aspecto sólido que le deja una táctica: una sola
+jugada suya gana. Nada dice cuándo durante la partida; la tarjeta de la partida solo dice que lo hace (*dejándole
+tácticas: media, una por partida como máximo*).
+
+- **La táctica**: *fácil*, la jugada ganadora captura una pieza sin defensa, o da mate; *media*, un jaque o una captura
+  que inicia una combinación; *difícil*, una jugada tranquila. Solo se deja el tipo elegido.
+- **Cuántas**: *como máximo una por partida*, o *siempre que pueda (una cada 8 jugadas como máximo)*.
+- **Cuándo**: solo en una partida disputada (su evaluación a 2 peones o menos), de la jugada 10 a la jugada 40. Una de
+  sus jugadas es apta cuando parece sólida a primera vista (a un peón o menos de la mejor, a una jugada de profundidad)
+  y tras ella su mejor jugada gana 2 peones o más mientras la siguiente gana 0,5 como máximo. Ni una recaptura en la
+  casilla recién tomada, ni la salida de un jaque con tres jugadas o menos: esas las encuentra cualquiera.
+- **Su tiempo**: el motor de análisis comprueba sus jugadas, en un hilo (sin él, el propio programa del rival a su
+  fuerza máxima), durante el tiempo del propio motor: como máximo la mitad del tiempo que tomaría la jugada, cargado a
+  su reloj. No piensa durante su tiempo. Un motor para las comprobaciones sin ajuste `MultiPV` no puede sopesarlas: la
+  partida sigue sin tácticas, y la tarjeta dice por qué.
+
+Medido en 30 partidas de Lichess: 0,7 ocasiones por bando y partida, sobre todo difíciles o medias; una fácil es rara.
+A un ritmo rápido las comprobaciones tienen menos tiempo, y llegan menos.
+
+Al final, bajo el resultado: *Le dejó 2 tácticas: encontradas 1, falladas 1*, una fila para cada una (*Jugada*, *Jugó*,
+*La jugada ganadora* y lo que gana, *Usted*: *encontrada*, o su jugada y su evaluación, *fallada*); un clic, o ↓ y luego
+Intro, abre su posición en el Tablero, con la jugada ganadora como variante con su línea. Si no llegó ninguna del tipo
+elegido: *No surgió ninguna ocasión de este tipo en esta partida.* Cada una fallada se convierte en una tarjeta del
+repaso del día, como sus errores: su posición, donde una sola jugada gana (consulte [El repaso del
+día](#el-repaso-del-día)). La partida guardada tiene un comentario tras cada una (*Dejada a propósito: 30.Txg6 ganaba
+una pieza (+3.10).*), las líneas ganadoras de las falladas como variantes, y las etiquetas `Chances` y `ChancesFound`,
+sus recuentos.
+
+La partida no cuenta para su rating (se equivoca a propósito); sus resultados se cuentan aparte bajo el final (*1
+partida dejándole tácticas, contada aparte: encontradas 1 de 2*). No se deja ninguna táctica en una posición jugada con
+un objetivo, ni en una variante. Ctrl+K *Jugar contra un motor que le deja tácticas*.
+
+### Las observaciones del rival
+<!-- en: the-opponents-remarks 321ac96e -->
+
+*Sus observaciones durante la partida*, en la tarjeta de la ventaja de la página Jugar (desactivado de entrada), hace
+que el rival hable durante la partida: frases cortas propias, bajo su nombre sobre el tablero.
+
+- **La apertura**, una vez, en las quince primeras jugadas, cuando el catálogo le da nombre, y solo desde el inicio
+  habitual: *Modern Defense: una elección combativa. Eso me gusta.*
+- **Una buena jugada suya elogiada**: la única que aguanta (la siguiente mejor un peón o más peor, en una partida aún no
+  decidida), un sacrificio que funciona (1,5 peones dados o más, con la evaluación a 0,3 o menos de la mejor), o una
+  táctica que le dejó, encontrada (consulte [Tácticas por encontrar](#tácticas-por-encontrar)): *Bien visto, Cc7+: un
+  ataque doble.* Nunca una recaptura, ni la salida de un jaque con tres jugadas o menos.
+- **Su estado de ánimo**, tras su jugada, cuando su propia evaluación cruza un peón o tres, en un sentido u otro, a
+  veces con un hecho de la posición: *Mi peón pasado en d3 podría llegar lejos. Las cosas me van bien.*
+- **Un aviso**, tras su jugada, cuando las pistas están permitidas en la partida: una pieza suya que podría ganar, o un
+  mate con el que amenaza; nombrando la pieza, nunca la jugada: *Cuidado, nada defiende su caballo en c3.*
+
+Una cada tres de sus jugadas como máximo, ninguna mientras a su reloj le queden menos de 30 segundos; tras una jugada
+que le deja una táctica, nada hasta que usted haya respondido. Una observación se queda bajo su nombre durante dos de
+sus jugadas, o hasta la siguiente; la tarjeta de la partida conserva las tres últimas, cada una con su jugada y su tipo
+(*12. su estado de ánimo*). Nada de ellas se escribe en la partida guardada, se dice en voz alta o suena. Ctrl+K
+*Desactivar sus observaciones* (o *Activar sus observaciones*) actúa durante una partida a partir de su próxima jugada,
+y marca también la casilla de la página Jugar.
+
+Son una ayuda: *Contar esta partida* marcado las bloquea, y una partida que podía contar no cuenta con ellas (*No
+cuenta: sus observaciones durante la partida son una ayuda.*; la tarjeta de la partida: *no cuenta: sus observaciones
+son una ayuda*). Nunca mientras se juega en Lichess una de sus partidas, ni en una variante (sus frases se hacen con
+hechos del ajedrez). Sin modelo de lenguaje: los hechos vienen de los detectores del comentario, el estado de ánimo de
+la propia búsqueda del motor (de lo que Maia espera de la partida), el elogio del motor de análisis, que sopesa sus
+jugadas mientras usted piensa, en un hilo, 3 segundos como máximo; sin motor de análisis, solo se elogia una táctica
+encontrada.
 
 ### La partida contra un motor
-<!-- en: the-game-against-an-engine 30bd67c2 -->
+<!-- en: the-game-against-an-engine f47f65ac -->
 
 *Jugar* lleva la partida a la página Tablero, en una vista para estudiar: el tablero girado hacia su lado, los relojes
-en marcha en las franjas de los jugadores (la del motor con su fuerza), y sobre la columna la tarjeta de la partida: a
-quién le toca, *Ofrecer tablas*, *Abandonar…*, *Deshacer jugada · Ctrl+Z*, *Pista · Alt+H (quedan 3)*, *Detener*.
+en marcha en las franjas de los jugadores (la del motor con su fuerza), y sobre la columna la tarjeta de la partida: el
+rival y su fuerza (*Contra Gaia 4.5.1 · Elo 1600*), el ritmo de juego y sus aperturas, a quién le toca, luego *Jugar ya
+· Alt+M* mientras el motor busca, *Pausa · P*, *Ofrecer tablas*, *Abandonar…*, *Deshacer jugada · Ctrl+Z*, *Pista ·
+Alt+H (quedan 3)*, *Detener*. Una partida de un torneo nombra el torneo y su ronda (*Torneo de diciembre · ronda 3*);
+una partida que cuenta lo dice (*Cuenta para su rating contra motores: sin deshacer jugadas, sin pistas, sin aviso, sin
+observaciones; las ayudas vuelven con el resultado.*).
 
 - Haga sus jugadas en el tablero, o escríbalas: la primera letra de una jugada abre el campo, e Intro la juega.
 - **Las ayudas están ocultas hasta el final**: las pestañas Análisis, Árbol, Referencias y Preguntas, el análisis
   (Alt+A), la amenaza, el análisis de la partida (Alt+G), las tablas de finales y el asistente. El motor tampoco muestra
   nada de su búsqueda: sus evaluaciones llegan con la partida terminada. *Mostrarlas*, en la tarjeta o en lugar de una
-  pestaña, las devuelve durante la partida, que queda entonces marcada *con ayudas*.
+  pestaña, las devuelve durante la partida, que queda entonces marcada *con ayudas*; una partida que cuenta no tiene
+  *Mostrarlas*.
 - *Deshacer jugada* (Ctrl+Z) deshace su última jugada y la respuesta del motor, o su jugada mientras el motor piensa,
   con los relojes como estaban antes: se cuenta, y se escribe en la partida.
 - *Pista* (Alt+H): cuando le toca, la escalera de pistas a partir de un segundo de búsqueda del motor de análisis
@@ -4824,41 +5080,126 @@ quién le toca, *Ofrecer tablas*, *Abandonar…*, *Deshacer jugada · Ctrl+Z*, *
   *Jugarla de todos modos · Intro* la juega, y la partida dice *Jugada pese al aviso.* tras ella. Una jugada hecha antes
   de que la búsqueda sea lo bastante profunda la espera 1,5 segundos como máximo (*Su jugada se sopesa antes de que el
   motor la vea…*), con su reloj corriendo. La tarjeta cuenta los avisos hasta ahora.
+- *Jugar ya* (Alt+M, o Ctrl+K *Hacer que el motor juegue ya*), mientras el motor busca: detiene su búsqueda y juega
+  enseguida la mejor jugada que encontró; el tiempo que empleó queda empleado.
+- *Pausa* (P, o Ctrl+K *Pausar la partida*): ambos relojes se detienen, y una banda sobre el tablero dice desde cuándo
+  (*En pausa · ambos relojes detenidos desde hace 4 s · P o Reanudar continúa*). La búsqueda del motor se detiene, y
+  vuelve a empezar sobre la misma posición al reanudar, con su reloj como estaba: el tiempo que había usado, como el
+  suyo, queda usado. Mientras tanto no se juega nada, ni se deshacen jugadas, ni hay pistas ni ofertas de tablas. P otra
+  vez, *Reanudar · P* o Ctrl+K *Reanudar la partida* continúa. Una partida que cuenta oculta el tablero durante la
+  pausa, como en una partida aplazada con jugada secreta (*Oculto durante la pausa*). La partida escribe cuántas pausas
+  tuvo (`Pauses`).
 - *Ofrecer tablas*: el motor responde con su próxima jugada. Acepta las tablas cuando va a recibir mate o está
-  claramente peor, o cuando no está mejor tras 20 jugadas; una jugada de sus aperturas las rechaza.
+  claramente peor, o cuando no está mejor tras 20 jugadas; una jugada de sus aperturas las rechaza. Maia tiene su propia
+  regla (consulte [Un rival de estilo humano](#un-rival-de-estilo-humano)).
 - *Abandonar…* pide Intro, o un segundo clic, en unos segundos; *Detener* termina la partida sin resultado, guardada tal
   cual.
 - Donde terminaron las aperturas del motor, la notación lo indica (*fin de su repertorio · luego el motor*).
+- Con periodos o un retardo, la línea bajo el tablero dice en qué punto está su reloj (consulte [Ritmos de
+  juego](#ritmos-de-juego)); las observaciones del rival se muestran bajo su nombre (consulte [Las observaciones del
+  rival](#las-observaciones-del-rival)).
 
 Cerrar RookStudio durante la partida la conserva: en el próximo inicio vuelve a la página Tablero, con sus relojes
-esperando hasta que la reanude (*Reanudar*, Intro) o la detenga (*Detenerla*). Otra partida abierta mientras tanto en
-el tablero deja la suya en marcha, con su reloj corriendo cuando le toca: *Volver a la partida* la recupera.
+esperando hasta que la reanude (*Reanudar*, Intro) o la detenga (*Detenerla*); una partida en pausa vuelve entonces en
+pausa, y P o Intro continúa. Otra partida abierta mientras tanto en el tablero deja la suya en marcha, con su reloj
+corriendo cuando le toca: *Volver a la partida* la recupera.
 
 ### Después de la partida
-<!-- en: after-the-game fc286011 -->
+<!-- en: after-the-game 697de6d8 -->
 
-Al final, las ayudas vuelven, y la tarjeta dice cómo terminó la partida (*Tablas: triple repetición en la jugada 34*),
-contra qué y cómo: la fuerza, su color, el reloj, las jugadas deshechas, las pistas, los avisos, con o sin ayudas. La
-partida se guarda en la base de datos **Mis partidas contra motores**, creada con la primera partida, con sus ajustes en
-sus etiquetas: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
-`databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, con la posición inicial), `Takebacks`,
-`Hints`, `Warnings` (cuando el aviso estaba activado), `Aids`. Ctrl+S la vuelve a guardar allí tras un cambio.
+Al final, las ayudas vuelven, y la tarjeta dice cómo terminó la partida (*Tablas: triple repetición en la jugada 34*,
+con la jugada contada desde el número propio del inicio), contra qué y cómo: la fuerza, su color, el ritmo de juego, las
+jugadas deshechas, las pistas, los avisos, con o sin ayudas; el nuevo rating de una partida que cuenta bajo el resultado
+(*1529 (−16)*, consulte [Su rating contra motores](#su-rating-contra-motores)). La partida se guarda en la base de datos
+**Mis partidas contra motores**, creada con la primera partida, con sus ajustes en sus etiquetas: `Strength`
+(`UCI_Elo 1800`, `nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`,
+`database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, con la posición
+inicial), `Takebacks`, `Hints`, `Warnings` (cuando el aviso estaba activado), `Aids`, `Pauses`; `WhiteElo` y `BlackElo`
+para una partida que cuenta, `Variant` para la de una variante. Ctrl+S la vuelve a guardar allí tras un cambio.
 
 - *Revisarla* (Intro): el análisis de la partida, como hace Alt+G (consulte [La revisión de una
   partida](#la-revisión-de-una-partida)); una vez revisada, sus errores en ella se convierten en ejercicios (consulte
   [Sus errores como ejercicios](#sus-errores-como-ejercicios)) cuando sus nombres dicen que la partida es suya (consulte
-  [Sus nombres](#sus-nombres)).
+  [Sus nombres](#sus-nombres)). Una partida de una variante no tiene: la revisión solo conoce el ajedrez.
 - *Revancha, con los colores invertidos*: la misma elección, el otro color.
 - *Cambiar los ajustes*: la página Jugar.
 - *Cerrar*: la partida se queda en el tablero como cualquier otra.
 
+Una partida de un torneo tiene, en lugar de la revancha, cómo va usted en él y *Siguiente partida · Intro* (consulte [Un
+torneo propio](#un-torneo-propio)). Contra un motor que le deja tácticas, las tácticas que le dejó aparecen bajo la
+tarjeta (consulte [Tácticas por encontrar](#tácticas-por-encontrar)).
+
 Debajo, **sus partidas contra ese motor a ese nivel**: ganadas, tablas y perdidas, las que tienen ayudas aparte y sin
-contar, las que tuvieron una jugada retenida por el aviso y las posiciones jugadas con un objetivo contadas aparte, y
-dónde perdió la última (*un final de torres*), indicando si está entre sus ejercicios. El siguiente nivel se elige ahí o
-en la página Jugar: nada sube solo. Cada partida es también una línea del `play/games.jsonl` del perfil.
+contar, las que tuvieron una jugada retenida por el aviso, las posiciones jugadas con un objetivo y las partidas que le
+dejan tácticas contadas aparte, las partidas de una variante aparte de las de ajedrez, y dónde perdió la última (*un
+final de torres*), indicando si está entre sus ejercicios. El siguiente nivel se elige ahí o en la página Jugar: nada
+sube solo. Tras una partida que cuenta, su rating contra motores en su lugar, con *A su nivel* para la próxima partida;
+buscando posibilidades prácticas, no hay nivel que elegir. Cada partida es también una línea del `play/games.jsonl` del
+perfil.
+
+### Su rating contra motores
+<!-- en: your-rating-against-engines 5fab66c0 -->
+
+Sus partidas contra motores pueden darle un rating propio, aparte del de Lichess y del de los ejercicios, solo en este
+equipo. Sobre *Jugar*, la tarjeta **Su rating contra motores** lo muestra (*1540*, luego *± 72 · 30 partidas · −38 en
+30 días* y su curva), o *aún ninguno: desde 1500* (*desde su rating de rápidas de Lichess (1620)* con una cuenta
+vinculada), con *El historial ›*.
+
+**Contar esta partida**, debajo, marcado de entrada, se ofrece cuando la partida puede contar, con lo que cuenta el
+rival (*Gaia 4.5.1 cuenta como 1500, el Elo al que está ajustado (UCI_Elo).*, *Maia 1500 cuenta como 1500.*); cuando no
+puede, aparece en gris y dice por qué (*No cuenta: una partida con ventaja.*). Una partida cuenta cuando:
+
+- su rival tiene una fuerza declarada: un motor ajustado por su Elo (`UCI_Elo`), o un tramo de Maia, que cuenta por su
+  tramo;
+- se juega desde la posición inicial, tal cual: sin objetivo, sin ventaja (sus aperturas de un libro o de una base de
+  datos están bien);
+- ambos bandos tienen el mismo ritmo de juego, 3 minutos por jugador como mínimo, medido como el tiempo para 40
+  jugadas: la base más 40 veces el incremento (los periodos tal como llegan en esas 40 jugadas, un retardo como un
+  incremento, un tiempo fijo por jugada 40 veces): 3 + 0 cuenta, 2 + 1 no;
+- termina con un resultado: mate o tablas por las reglas, su abandono, tablas acordadas, una pérdida por tiempo de
+  cualquiera de los dos bandos.
+
+No cuentan: un motor a fuerza máxima o con nodos por jugada (su fuerza no se conoce en su escala), las posibilidades
+prácticas, las tácticas dejadas, un objetivo, una ventaja, ritmos de juego desiguales, un bando sin reloj, Chess960,
+otro inicio (la posición del Tablero, una partida de peones), una variante, una partida detenida, un motor que se
+detiene o hace una jugada ilegal, una partida en la que usted no movió; ni nunca una partida en Lichess.
+
+**Marcado, las ayudas se bloquean** para la partida: sin deshacer jugadas, sin pistas, sin aviso antes de una jugada
+perdedora, sin observaciones, sin *Mostrarlas*. La tarjeta de la ventaja las pone en gris (vuelven cuando se desmarca);
+Ctrl+Z, Alt+H y Ctrl+K lo dicen (*bloqueado: una partida que cuenta*). El análisis, el árbol, las tablas y el asistente
+vuelven con el resultado, como en cualquier partida, y la pausa oculta el tablero (consulte [La partida contra un
+motor](#la-partida-contra-un-motor)). Cerrar RookStudio conserva la partida para el próximo inicio, y sigue contando;
+*Detener* la termina sin resultado, sin contar.
+
+**La escala** es Glicko-2, como su rating de ejercicios: empieza en su rating de rápidas de Lichess cuando hay una
+cuenta vinculada, si no en 1500, ± 350, y el *±* indica lo seguro que es, amplio durante las primeras partidas. Cada
+partida cuenta frente a la fuerza declarada del rival, ± 50. Un motor ajustado a 1500 no es un jugador de 1500 (su
+escala es la de sus autores, medida contra otros motores), mientras que un tramo de Maia es un rating de Lichess: por
+eso el rating se lee *contra motores*, aparte de sus otros ratings. Se vuelve a calcular a partir de las partidas del
+`play/games.jsonl` del perfil; no se envía nada, y no hace falta ninguna cuenta. Una partida que cuenta se guarda con
+`WhiteElo` y `BlackElo`: su rating antes de ella, y la fuerza del rival.
+
+**A su nivel**, un botón de la tarjeta de fuerza (*A su nivel · 1540*), ajusta el `UCI_Elo` del motor a su rating,
+dentro del rango en que juega el motor (la tarjeta lo dice cuando su rating queda fuera), y sigue su rating tras cada
+partida que cuente; el control deslizante, *Fuerza máxima* o un nivel elegido al final lo dejan. Como un humano, es el
+tramo más cercano a su rating. Sin rating todavía, toma su rating de rápidas de Lichess, si no 1500.
+
+**El historial**, desde *El historial ›*, el recuadro de Inicio, el final de una partida que cuenta o Ctrl+K *Su rating
+contra motores*, ocupa el lugar de la página: el rating, su ±, las partidas contadas, ganadas, tablas y perdidas, la
+variación en 30 días; un gráfico de *30 días* o de *todo el periodo*, una marca por partida (ganada en azul, tablas en
+gris, perdida en naranja), sus detalles bajo el cursor; un clic en una marca, o las flechas y luego Intro, abre su
+partida en el Tablero; las últimas partidas que cuentan, con un clic en una fila que abre su partida; *Lo que cuenta*,
+*La escala* y *A su nivel* (*Elegirlo · 1540*). Esc, o *‹ La página Jugar*, vuelve atrás.
+
+Al final de una partida que cuenta, *1529 (−16)* bajo el resultado, con el ± y lo que contó el rival; bajo las partidas
+del nivel, el rating tras ella y *A su nivel · 1529* para la próxima partida. A partir de 5 partidas que cuentan, la
+página Inicio tiene un recuadro **Contra motores**, junto a los ratings de Lichess (si no, solo): el rating, las
+partidas, la curva de las veinte últimas y la variación en 30 días, con un clic que abre el historial. Ctrl+K *Jugar una
+partida que cuente a su nivel* ajusta un motor por su Elo a su nivel (o Maia al tramo más cercano) e inicia la partida,
+salvo que otra cosa de la elección le impida contar: la página Jugar dice entonces qué.
 
 ### Jugar una posición
-<!-- en: playing-a-position d04ba74d -->
+<!-- en: playing-a-position 635fbacb -->
 
 Una posición de sus partidas, de un estudio o de un libro puede jugarse hasta el final contra el motor con un objetivo,
 con cada una de sus jugadas calificada al momento frente a la mejor del motor. Ctrl+K *Jugar esta posición contra el
@@ -4867,7 +5208,8 @@ la página Tablero, y usted juega con el bando al que le toca. Su tarjeta **El o
 motor de análisis ha mirado el inicio durante un segundo, en un hilo: desde +3 a su favor, *Ganar*; desde +1, *Conservar
 la ventaja*; si no, *Mantener las tablas*. Un clic lo cambia, o cambia su duración (*Duración*), y *Ninguno: una
 partida* juega una partida normal; *Jugar* (Intro) empieza. Un objetivo necesita un motor para el análisis, y Chess960
-no tiene ninguno.
+y las variantes no tienen ninguno: desde la partida de una variante, la página Jugar se abre con su variante y la
+posición, sin objetivo (consulte [Variantes del ajedrez](#variantes-del-ajedrez)).
 
 - **Ganar**: hasta el mate, o una victoria que confirman las tablas de su disco; se juega hasta el final. Fallado por
   unas tablas o una derrota, o cuando la evaluación se queda por debajo de +1 durante 3 de sus jugadas seguidas.
@@ -4882,22 +5224,24 @@ La evaluación es la del motor de análisis tras cada una de sus jugadas. Hasta 
 alcanza con una victoria y *Mantener las tablas* con unas tablas o una victoria.
 
 Se juega como cualquier partida contra un motor (consulte [La partida contra un motor](#la-partida-contra-un-motor)),
-siempre con sus tres pistas. Mientras piensa, el motor de análisis sopesa todas las jugadas, en un hilo, nunca mientras
-juega el motor; una jugada hecha antes de que pudiera juzgarla la espera 1,5 segundos como máximo. La columna muestra el
-objetivo, por dónde va (*4 de 12 jugadas*), la evaluación al inicio, un aviso mientras está por debajo de la línea (*por
-debajo de +1 en 2 de 3 jugadas*), y una fila para cada una de sus jugadas: su calificación, *la mejor*, *excelente*,
-*buena*, *imprecisión*, *error* o *error grave*, y los peones que perdió, con *La mejor: 11.O-O-O (+2.80)* a partir de
-una imprecisión; luego lo que cambió, y lo que cambió la respuesta del motor, solo cuando cambia un hecho: una amenaza
-de mate, el material, un ataque doble, una amenaza de ganar una pieza, una clavada hecha o deshecha, el enroque y el
-resguardo del rey, los peones pasados, aislados, doblados y retrasados, una ventaja de desarrollo, una torre en una
-columna abierta o en la séptima fila, un caballo en un puesto avanzado (*Clava el caballo de f6 contra la dama de e7.*).
-La calificación es el juicio de la revisión (consulte [La revisión de una partida](#la-revisión-de-una-partida)): las
-posibilidades que una jugada cuesta frente a la mejor, 5 puntos una imprecisión, 10 un error, 15 un error grave, o lo
-que le cuesta a la posición; la propia jugada del motor es la mejor, una jugada que pierde menos de 2 puntos es
-excelente, las demás buenas. Lo que cambió sale de los hechos del comentario, sin modelo de lenguaje. Una jugada hecha
-antes de que el motor pudiera sopesarla queda *sin calificar*. Ctrl+Z deshace una jugada, que se cuenta, y su
-calificación desaparece; Esc (*Abandonar el objetivo · Esc*, en lugar de *Detener*) termina ahí la partida, guardada tal
-cual, con sus jugadas calificadas. Una vez decidido el objetivo, la partida se detiene.
+siempre con sus tres pistas, con el rival en la forma de jugar elegida (*Como un humano*, *Buscando posibilidades
+prácticas*), salvo las tácticas dejadas, que un objetivo desactiva. Mientras piensa, el motor de análisis sopesa todas
+las jugadas, en un hilo, nunca mientras juega el motor; una jugada hecha antes de que pudiera juzgarla la espera 1,5
+segundos como máximo. La columna muestra el objetivo, por dónde va (*4 de 12 jugadas*), la evaluación al inicio, un
+aviso mientras está por debajo de la línea (*por debajo de +1 en 2 de 3 jugadas*), y una fila para cada una de sus
+jugadas: su calificación, *la mejor*, *excelente*, *buena*, *imprecisión*, *error* o *error grave*, y los peones que
+perdió, con *La mejor: 11.O-O-O (+2.80)* a partir de una imprecisión; luego lo que cambió, y lo que cambió la respuesta
+del motor, solo cuando cambia un hecho: una amenaza de mate, el material, un ataque doble, una amenaza de ganar una
+pieza, una clavada hecha o deshecha, el enroque y el resguardo del rey, los peones pasados, aislados, doblados y
+retrasados, una ventaja de desarrollo, una torre en una columna abierta o en la séptima fila, un caballo en un puesto
+avanzado (*Clava el caballo de f6 contra la dama de e7.*). La calificación es el juicio de la revisión (consulte [La
+revisión de una partida](#la-revisión-de-una-partida)): las posibilidades que una jugada cuesta frente a la mejor, 5
+puntos una imprecisión, 10 un error, 15 un error grave, o lo que le cuesta a la posición; la propia jugada del motor es
+la mejor, una jugada que pierde menos de 2 puntos es excelente, las demás buenas. Lo que cambió sale de los hechos del
+comentario, sin modelo de lenguaje. Una jugada hecha antes de que el motor pudiera sopesarla queda *sin calificar*.
+Ctrl+Z deshace una jugada, que se cuenta, y su calificación desaparece; Esc (*Abandonar el objetivo · Esc*, en lugar de
+*Detener*) termina ahí la partida, guardada tal cual, con sus jugadas calificadas. Una vez decidido el objetivo, la
+partida se detiene.
 
 Al final: el objetivo alcanzado o no, y por qué (*por debajo de +1 durante 3 de sus jugadas seguidas (jugadas 9 a 11 del
 objetivo)*); la evaluación al inicio y tras su última jugada; su precisión, tal como la mide la revisión de una partida;
@@ -4914,6 +5258,172 @@ día](#el-repaso-del-día)), una por posición, guardada en el `play/positions.j
 desde ahí contra el motor con el mismo objetivo durante 4 jugadas (un *Ganar* se alcanza cuando la evaluación sigue en
 +3 o más tras ellas), calificada *bien* cuando se alcanza el objetivo sin error ni pista, *difícil* con uno de los dos,
 *otra vez* cuando no se alcanza.
+
+### Variantes del ajedrez
+<!-- en: chess-variants 256675a6 -->
+
+La fila *Las reglas* de la página Jugar, en la tarjeta **Usted**, juega al ajedrez, al Chess960 o a una de las siete
+variantes de Lichess contra un motor; el Tablero y las bases de datos leen, reproducen y conservan las partidas de esas
+variantes.
+
+- *Ajedrez*; *Chess960*, con su inicio *al azar* en cada partida o *por su número*, de 0 a 959 en la numeración de
+  Scharnagl (518 el inicio habitual), indicado al lado (*Chess960 · posición 518*);
+- *Tres jaques*: gana el tercer jaque dado;
+- *Rey de la colina*: un rey que llega a d4, e4, d5 o e5 gana;
+- *Reyes en carrera*: no se permite dar jaque; gana el primer rey que llega a la octava fila;
+- *Horda*: los 36 peones de las blancas, sin rey, contra el ejército de las negras;
+- *Antiajedrez*: las capturas son obligatorias; gana quien se queda sin nada;
+- *Atómico*: una captura hace explotar las piezas de alrededor, no los peones;
+- *Revuelta* (crazyhouse): una pieza capturada va a la reserva de quien la captura, y luego se coloca en el tablero en
+  lugar de una jugada.
+
+Al pasar el cursor, cada botón da el nombre de Lichess y la regla. Ctrl+K tiene *Jugar a tres jaques contra un motor*, y
+lo mismo para Chess960 y cada una de las demás.
+
+**El motor**: una variante se juega contra un motor que la conoce, uno cuyo ajuste `UCI_Variant` la ofrece (para
+Chess960, uno con `UCI_Chess960`); los demás aparecen en gris en la tarjeta del rival, con el motivo. Cuando ningún
+motor de su biblioteca juega la variante, la tarjeta ofrece Fairy-Stockfish en su lugar (*Fairy-Stockfish juega tres
+jaques: ¿descargarlo (2.3 MB, GPL-3.0)?*): *Descargarlo* (Intro) lo toma de la versión publicada por su autor en GitHub,
+verifica su SHA-256, lo prueba con `uci` y luego lo convierte en el rival de las variantes; su fuerza va de 500 a 2850
+Elo. Su autor lo publica para Linux y Windows; en macOS no hay ninguno que descargar: uno que haya compilado usted, o
+instalado con un gestor de paquetes, se añade con *Un motor de su disco…*. El rival elegido para las variantes se guarda
+aparte del elegido para el ajedrez, y una forma de jugar que una variante desactiva vuelve con el ajedrez: de vuelta a
+*Ajedrez*, sus elecciones están como las dejó.
+
+**Lo que una variante desactiva**, en gris con el motivo: las formas de jugar salvo *Un motor* (Maia aprendió de
+partidas de ajedrez; las posibilidades prácticas y las tácticas dejadas sopesan posiciones de ajedrez); las aperturas
+(sus bases de datos, repertorios y libros contienen ajedrez: el motor juega desde la primera jugada); el objetivo y la
+ventaja; las pistas y el aviso antes de una jugada perdedora (vienen del ajedrez del motor de análisis); las
+observaciones (hechas con hechos del ajedrez); y *Contar esta partida*, ya que su rating contra motores es un rating de
+ajedrez. Lo que se queda: la fuerza, los ritmos de juego, deshacer una jugada, la pausa, *Jugar ya* y el ponder.
+Chess960 solo desactiva Maia, las aperturas, el objetivo y la ventaja; sus partidas tampoco cuentan nunca para el
+rating.
+
+**Desde**: el inicio de la variante, o *la posición del Tablero* cuando el Tablero tiene una partida de esa variante;
+una partida de peones es de ajedrez. Ctrl+K *Jugar esta posición contra el motor* en la partida de una variante abre la
+página Jugar con su variante y esa posición, y usted juega con el bando al que le toca.
+
+**La partida** se juega en el Tablero como cualquier partida contra un motor (consulte [La partida contra un
+motor](#la-partida-contra-un-motor)), con la tarjeta nombrando la variante (*Contra Fairy-Stockfish · Elo 1600 · Tres
+jaques*). Termina por la regla propia de la variante (*Ganó: el tercer jaque en la jugada 8*), y una caída de bandera es
+tablas cuando el otro bando no puede ganar. Sus ayudas vuelven al final, con el análisis por un motor que conoce la
+variante; *Revisarla* aparece en gris (*la revisión solo conoce el ajedrez*), y sus errores no dan ejercicios. Se guarda
+en *Mis partidas contra motores* con su etiqueta `Variant`, con su recuento aparte del de las partidas de ajedrez (*Sus
+partidas de tres jaques contra …*), y se conserva al cerrar RookStudio.
+
+**En el Tablero**, una partida cuya etiqueta `Variant` nombra una de las siete de Lichess (con la grafía de Lichess, y
+algunas otras) se abre con sus reglas, desde un archivo PGN, un pegado, una base de datos o las partidas recientes. Una
+FEN pegada que solo escribe una variante se abre como posición de esa variante, y lo dice: una reserva de revuelta entre
+corchetes (`[Pn]` tras las piezas), los jaques dados de tres jaques al final (`+1+0`).
+
+- **Las jugadas**: un clic o un arrastre, como en el ajedrez; en antiajedrez, un peón puede convertirse en rey, lo que
+  ofrece la promoción. Las reservas de la revuelta son filas encima y debajo del tablero, cada pieza con su número: un
+  clic en una y luego en una casilla la coloca, o arrástrela allí; tecleado, `@d6` coloca un peón y `N@d4` un caballo,
+  también con las letras de la interfaz (`C@d4` en francés, y también en español). Una pieza promocionada lleva un
+  punto: si se captura, va a la reserva como peón.
+- **Lo que se dibuja**: los jaques dados de tres jaques en las franjas de los jugadores (*jaques dados ●○○*); las cuatro
+  casillas centrales del rey de la colina enmarcadas, y la distancia de cada rey (*rey a 2 casillas del centro*); la
+  octava fila de reyes en carrera coloreada. Bajo el tablero, la variante, su resultado y por qué terminó (*Tres jaques
+  · 1-0 · el tercer jaque*), y luego la regla. El tablero es plano: sin 3D, sin barra de evaluación.
+- **La notación**: variantes, comentarios, símbolos y marcas como en el ajedrez; *Copiar FEN* y *Copiar PGN* escriben la
+  posición y la partida como lo hace Lichess (la etiqueta `Variant`, la reserva entre corchetes, los jaques dados al
+  final de la FEN), y Ctrl+S guarda la partida con su variante.
+- **El análisis**: la pestaña Análisis de la partida de una variante funciona en cuanto un motor de su biblioteca la
+  juega (A, o *Analizar*): sus líneas en la notación de la variante, las puntuaciones desde el lado de las blancas, la
+  mejor jugada como flecha, una colocación dibujada tenue en su casilla. Si no, la pestaña dice cómo conseguir uno, y
+  ofrece Fairy-Stockfish como lo hace la página Jugar.
+- **Lo que queda desactivado**, con su motivo bajo el cursor: las pestañas Árbol, Referencias, Preguntas y Finales (el
+  árbol, los nombres de las aperturas, el asistente y las tablas solo conocen el ajedrez), el editor de posiciones, el
+  tablero libre, las partidas entre motores del Tablero (*Jugar una partida…*), la revisión de la partida, la amenaza,
+  las exportaciones, lecciones y vídeos, el compartir, los estudios y la nube de Lichess, el entrenamiento, y un tablero
+  electrónico (no muestra ni la reserva ni las reglas).
+
+**En las bases de datos**, una importación lee las partidas de variantes de Lichess con sus reglas, y conservan su
+variante. La columna *Variante* de la lista (*Columnas…*) la nombra, también Chess960, y la pestaña *Cabeceras* del
+panel de búsqueda tiene un filtro *Variante*: ajedrez estándar, Chess960 o una de las siete. Las búsquedas que
+reproducen las jugadas (una posición, el material, un patrón, una maniobra, una estructura), el árbol de aperturas, los
+informes, los repertorios y las novedades son del ajedrez, y dejan de lado las partidas de variantes; los duplicados se
+buscan entre partidas de la misma variante. Un RookStudio de una versión anterior muestra las partidas de variantes de
+una base de datos así sin sus jugadas, y su *Comprobar* las señala como leídas de otra forma: ahí, no use nunca
+*Conservar lo legible* en una base de datos así, ni edite las cabeceras de esas partidas, porque eso vaciaría sus
+jugadas.
+
+### Un torneo propio
+<!-- en: a-tournament-of-your-own 1cd8d79b -->
+
+La parte **Un torneo** de la página Jugar, entre *Contra un motor* y *En Lichess*, juega un torneo propio: usted contra
+un grupo de motores y tramos de Maia en torno a su nivel, sus partidas en el Tablero una a una y a su ritmo, las de
+ellos entre sí jugadas en segundo plano. Ctrl+K *Empezar un torneo propio* abre su tarjeta nueva.
+
+**La tarjeta nueva** lo propone todo; *Iniciar* (Intro) inicia el torneo, y su primera partida enseguida:
+
+- **Nombre**: *Torneo de diciembre*, el `Event` de las partidas.
+- **Sistema**: *todos contra todos* (cada jugador se enfrenta una vez a cada uno de los demás, emparejados por las
+  tablas de Berger de la FIDE; con un número impar, cada uno descansa una vez, sin punto), *todos contra todos a doble
+  vuelta* (las partidas de vuelta con los colores invertidos), o *Suizo, 5 rondas* (cada ronda se empareja según los
+  resultados, los que tienen los mismos puntos entre sí, nunca dos veces la misma pareja mientras se pueda evitar; un
+  jugador sin rival tiene un descanso, un punto), con sus rondas en el campo de al lado.
+- **Los jugadores**: usted, con su rating contra motores (si no su rating de rápidas de Lichess, si no 1500), y 5
+  rivales propuestos en torno a él, de −150 a +150: motores ajustados por su Elo y los tramos de Maia de su perfil,
+  mezclados, primero el más débil; un motor puede aparecer dos veces, con dos fuerzas. El motor o el tramo de cada fila
+  y su fuerza se pueden cambiar, *×* quita uno, *+ Un rival* añade uno: 3 jugadores como mínimo, 12 como máximo (un
+  todos contra todos de 12 ya le pide 11 partidas). *Proponer de nuevo* propone de nuevo los rivales. Un motor sin
+  `UCI_Elo` juega a su fuerza máxima, y sus partidas contra él no cuentan.
+- **Ritmo de juego**: los botones de la página Jugar, *Otro…* incluido (consulte [Ritmos de juego](#ritmos-de-juego)),
+  para las partidas de usted; las de ellos entre sí se juegan a 1 + 1.
+- **Las reglas**: ajedrez, Chess960 (un inicio por ronda, al azar o por su número, igual para todas las partidas de la
+  ronda), o una variante, que todos los rivales deben jugar (Maia solo conoce el ajedrez), consulte [Variantes del
+  ajedrez](#variantes-del-ajedrez).
+- **La cuenta**: *Contar sus partidas para su rating (sin ayudas, como en la página Jugar)*, marcado, hace que cada
+  partida cuente como cuenta una partida que cuenta de la página Jugar, frente a la fuerza declarada de su rival
+  (consulte [Su rating contra motores](#su-rating-contra-motores)); sin marcar, sus partidas tienen las ayudas de la
+  página Jugar. Sus partidas se juegan con las aperturas propias de los motores, sin ventaja ni objetivo.
+
+**El torneo** tiene entonces su tarjeta en la parte, con un botón por torneo (*Torneo de diciembre · ronda 3 de 5*, y
+*+ Un torneo nuevo*):
+
+- su sistema, jugadores, ritmo de juego, reglas, ronda e inicio;
+- **la siguiente partida**: *Ronda 3: le toca a usted, contra Maia 1600, con blancas* y *Jugar · Intro* (*Volver a
+  ella*, o *Reanudar* para una partida guardada); lo que espera la ronda (*las 2 otras partidas de la ronda han
+  terminado (0-1, ½-½); la ronda 4 empieza tras la suya*); si cuenta (*Cuenta para su rating.*); las partidas de los
+  motores en curso;
+- **la clasificación**: puesto, jugador, fuerza, puntos, partidas, victorias, tablas y derrotas, *SB*, y *BH* en un
+  suizo: ordenada por puntos, luego Sonneborn-Berger, luego las partidas entre los empatados; en un suizo, por puntos,
+  luego Buchholz, luego Sonneborn-Berger;
+- **la tabla cruzada**: un clic en un resultado abre esa partida en el Tablero; un clic en su partida por jugar la
+  juega;
+- **las rondas**: cada partida con su resultado, o *por jugar*, *en juego*, *en espera*; los descansos, con o sin
+  punto, las partidas perdidas por retirada.
+
+**Sus partidas** se juegan como cualquier partida contra un motor (consulte [La partida contra un
+motor](#la-partida-contra-un-motor)), con la tarjeta nombrando el torneo y la ronda. Al final, la tarjeta dice cómo va
+usted (*Torneo de diciembre · tras la ronda 3: es usted 3.º de 6, con 2½ puntos.*); *Siguiente partida · Intro* juega la
+siguiente cuando la ronda lo permite, *El torneo ›* muestra su tarjeta; no hay revancha. Una partida que usted detiene
+sin resultado espera a jugarse de nuevo desde su inicio.
+
+**Sus partidas entre ellos** se juegan en segundo plano mientras usted juega las suyas, a 1 + 1, con el propio bucle de
+partidas de RookStudio: un hilo cada una, 4 a la vez como máximo, dentro del presupuesto de núcleos (esperan su turno
+cuando no alcanza), con las aperturas propias de los motores; Maia juega como lo hace el rival de estilo humano. Pueden
+jugar la ronda siguiente por adelantado, con sus resultados mostrados cuando esa ronda empieza, para que una ronda esté
+lista cuando usted termine la suya. Esperan mientras se juega en Lichess una de sus partidas; una partida cortada por
+ello, o por cerrar RookStudio, se juega de nuevo desde su inicio. Un motor que no arranca, se detiene o hace una jugada
+ilegal pierde su partida, como uno que ya no está en su biblioteca; la línea de la ronda lo dice.
+
+**A su ritmo**: el torneo espera entre sus partidas lo que haga falta, y cerrar RookStudio durante su partida la
+conserva, como cualquier partida. *En curso* de la página Inicio dice cómo va cada uno (*Torneo de diciembre · ronda 3:
+le toca a usted, contra Maia 1600*), con Intro llevando allí. Pueden esperar varios torneos; se juega una partida a la
+vez. Ctrl+K tiene *Jugar su partida de «Torneo de diciembre»: ronda 3*.
+
+**Retirarse**: *Retirarse del torneo…* (Ctrl+K *Retirarse de «…»…*) muestra primero lo que hace: sus partidas restantes
+perdidas, anotadas *por retirada* en el torneo y en ninguna de sus bases de datos, sin contar para su rating; las
+partidas de los motores aún sin jugar, y las rondas aún sin emparejar, nunca jugadas; la clasificación resultante.
+*Retirarse · Intro* termina ahí el torneo, *Seguir jugando · Esc* vuelve atrás. Antes, su partida en el Tablero se
+termina o se abandona.
+
+**Lo que se conserva**: todas las partidas en *Mis partidas contra motores*, con `Event` (el nombre del torneo),
+`Round`, `WhiteElo` y `BlackElo` (su rating antes de la partida cuando lo tiene, la fuerza declarada del rival, ninguno
+a fuerza máxima), su `Variant` y su ritmo de juego; el torneo en la carpeta `play/tournaments` del perfil, que se vuelve
+a leer en el próximo inicio. Un archivo que no se puede leer se aparta (`.unreadable`), y la parte lo dice.
 
 ### En Lichess
 <!-- en: on-lichess 37d530b3 -->

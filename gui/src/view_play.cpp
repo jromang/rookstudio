@@ -2334,7 +2334,7 @@ void App::drawPlayEngine() {
         const bool ponders = s.ponder && s.way == PlayWay::Engine;
         if (ready && human && !maiaPresent(band)) {
             ready = false;
-            why   = trf("Maia {} is downloaded first: Enter, or a button of its strength card.", band);
+            why   = trf("Maia {} is downloaded first: Enter, or a button of the opponent's strength card.", band);
         }
         // The rules (#215): an engine that plays them; none, the offer of the opponent's card (Enter downloads).
         const bool rules_offered = s.rules != study::Variant::Standard && !human && !playRulesEngine(s);

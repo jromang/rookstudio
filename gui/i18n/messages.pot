@@ -439,6 +439,9 @@ msgstr ""
 msgid "1500: you have no rating against engines yet, nor a Lichess account linked."
 msgstr ""
 
+msgid "1st"
+msgstr ""
+
 msgid "1…e5 against 1.e4, the two knights (2…Nc6, 3…Nf6); the Queen's Gambit Declined against 1.d4."
 msgstr ""
 
@@ -9993,7 +9996,7 @@ msgstr ""
 msgid "Its time removed from the video's marks"
 msgstr ""
 
-msgid "Its time: what it would take for the move anyway, a third to find the moves as good as its best, the rest to weigh your replies to each; with 5 pieces or fewer and the tables on your disk, an instant. It does not think on your time."
+msgid "Its time: what it would take for the move anyway, a third to find the moves as good as its best (10 lines at most), the rest to weigh your replies to 8 of them at most; with 5 pieces or fewer and the tables on your disk, an instant. It does not think on your time."
 msgstr ""
 
 msgid "Its token is revoked at Lichess and deleted here."
@@ -11669,7 +11672,7 @@ msgstr ""
 msgid "Maia {} defends as a player of your level would, not always with the longest resistance. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
 msgstr ""
 
-msgid "Maia {} is downloaded first: Enter, or a button of its strength card."
+msgid "Maia {} is downloaded first: Enter, or a button of the opponent's strength card."
 msgstr ""
 
 msgid "Maia {} is in your profile: its SHA-256 checked."
@@ -12580,6 +12583,9 @@ msgstr ""
 msgid "No browser opened: paste this address in a browser of this machine."
 msgstr ""
 
+msgid "No build of {} is published for this system: one you built, or installed with a package manager, can be added as an engine of your own (An engine from your disk…)."
+msgstr ""
+
 msgid "No candidate: the best is {}."
 msgstr ""
 
@@ -13430,7 +13436,7 @@ msgstr ""
 msgid "None in a hundredth of the games"
 msgstr ""
 
-msgid "None in the last 30 days: “all” shows the others."
+msgid "None in the last 30 days: “all time” shows the others."
 msgstr ""
 
 msgid "None in this build."
@@ -13580,7 +13586,7 @@ msgstr ""
 msgid "Not counted for your rating: those games are not played. The standings then:"
 msgstr ""
 
-msgid "Not counted for your rating: unticked when it began."
+msgid "Not counted for your rating: “Count your games” was unticked when the tournament began."
 msgstr ""
 
 msgid "Not counted: Retry, or Next."
@@ -26788,6 +26794,9 @@ msgstr ""
 msgid "all on one day"
 msgstr ""
 
+msgid "all time"
+msgstr ""
+
 msgid "all {} game of the database"
 msgid_plural "all {} games of the database"
 msgstr[0] ""
@@ -30993,8 +31002,8 @@ msgstr ""
 msgid "yours, kept for this tournament"
 msgstr ""
 
-msgid "{0} of the round's other games finished ({1})"
-msgid_plural "{0} of the round's other games finished ({1})"
+msgid "{0} finished ({1})"
+msgid_plural "{0} finished ({1})"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -33707,9 +33716,6 @@ msgid "{} positions · {} openings · average evaluation {:+.2f}"
 msgstr ""
 
 msgid "{} positions · {} openings · from {} to {}"
-msgstr ""
-
-msgid "{} publishes no build for this system: one you built, or installed with a package manager, can be added as an engine of your own (An engine from your disk…)."
 msgstr ""
 
 msgid "{} puts {} first among the {} move that fits before it."

@@ -353,7 +353,7 @@ void App::drawPlayHistory() {
         ImGui::TextDisabled("%s", line.c_str());
         {
             const char* thirty = TR("30 days");
-            const char* all    = TR("all");
+            const char* all    = TR("all time");
             const float w      = ImGui::CalcTextSize(thirty).x + ImGui::CalcTextSize(all).x + px(48);
             ImGui::SameLine(std::max(ImGui::GetCursorPosX() + px(8), ImGui::GetContentRegionMax().x - w));
             if (chip(thirty, play_history_days_ == RATING_DAYS, "history_30")) play_history_days_ = RATING_DAYS;
@@ -441,7 +441,7 @@ void App::drawPlayHistory() {
         heading(TR("The last counted games"));
         constexpr std::size_t ROWS = 10;
         if (first >= n) {
-            wrapped(TR("None in the last 30 days: “all” shows the others."), true);
+            wrapped(TR("None in the last 30 days: “all time” shows the others."), true);
         } else if (ImGui::BeginTable(
                        "##history_rows", 6,
                        ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_RowBg | ImGuiTableFlags_NoSavedSettings)) {

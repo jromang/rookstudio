@@ -33,20 +33,7 @@ using ui::wrapped;
 
 // "11.5 MB", "1.26 MB": decimal megabytes, the language's decimal mark.
 std::string megabytes(uint64_t bytes, int decimals) {
-    auto text = fmt::format("{:.{}f}", static_cast<double>(bytes) / 1e6, decimals);
-    switch (i18n::language()) {
-        case i18n::Language::French:
-        case i18n::Language::German:
-        case i18n::Language::Spanish:
-        case i18n::Language::Italian:
-        case i18n::Language::Portuguese:
-        case i18n::Language::Russian:
-            std::replace(text.begin(), text.end(), '.', ',');
-            break;
-        default:
-            break;
-    }
-    return trf("{} MB", text);
+    return trf("{} MB", i18n::decimalText(static_cast<double>(bytes) / 1e6, decimals));
 }
 
 void progressBar(float fraction, float width) {
@@ -326,9 +313,9 @@ void App::drawPlayChances(const EngineEntry& engine, bool enter) {
         wrapped(trf("Your replies are weighed by Maia {}: each by the share of the players of {} who would play it.",
                     band, band),
                 true);
-    wrapped(TR("Its time: what it would take for the move anyway, a third to find the moves as good as its best, the "
-               "rest to weigh your replies to each; with 5 pieces or fewer and the tables on your disk, an instant. It "
-               "does not think on your time."),
+    wrapped(TR("Its time: what it would take for the move anyway, a third to find the moves as good as its best (10 "
+               "lines at most), the rest to weigh your replies to 8 of them at most; with 5 pieces or fewer and the "
+               "tables on your disk, an instant. It does not think on your time."),
             true);
     const bool lines = std::any_of(engine.uci_options.begin(), engine.uci_options.end(), [](const UciOptionInfo& o) {
         return o.name == "MultiPV" && o.type == "spin" && o.max != "1";

@@ -236,14 +236,14 @@ const catalogue::Engine* catalogueEngineFor(const catalogue::Catalogue& catalogu
 std::string variantOfferText(const catalogue::Engine& engine, Variant rules, uint64_t bytes, bool platform) {
     if (!platform) return trf("{} plays {}. {}", engine.name, variantInSentence(rules), noBuildText(engine));
     const auto size = bytes > 0
-                          ? trf("{} MB, {}", fmt::format("{:.1f}", static_cast<double>(bytes) / 1e6), engine.licence)
+                          ? trf("{} MB, {}", i18n::decimalText(static_cast<double>(bytes) / 1e6, 1), engine.licence)
                           : engine.licence;
     return trf("{} plays {}: download it ({})?", engine.name, variantInSentence(rules), size);
 }
 
 std::string noBuildText(const catalogue::Engine& engine) {
     return trf(
-        "{} publishes no build for this system: one you built, or installed with a package manager, can be "
+        "No build of {} is published for this system: one you built, or installed with a package manager, can be "
         "added as an engine of your own (An engine from your disk…).",
         engine.name);
 }

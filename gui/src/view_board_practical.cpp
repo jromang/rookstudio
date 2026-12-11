@@ -17,6 +17,7 @@
 #include "endgames.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
+#include "maia_play.hpp"
 #include "practical.hpp"
 #include "ui.hpp"
 
@@ -351,16 +352,48 @@ void App::drawPractical() {
         }
     }
 
+    // The share of the human-like opponent's band who would play each move (#129, point 6): the Play page's band, its
+    // network's evaluation of the position with the moves before it, when the network is in the profile.
+    const int band                   = humanBand();
+    const study::MaiaEval* played_at = nullptr;
+    if (!b.chess960 && maiaPresent(band)) {
+        const int first = std::max(0, b.ply - 7);
+        auto key        = fmt::format("{}|{}|{}", band, b.game.start_fen, first);
+        for (int i = first; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
+            key += " " + chess::uci::moveToUci(b.game.moves[static_cast<std::size_t>(i)].move);
+        if (p.maia_key != key) {
+            p.maia_key = key;
+            p.maia.reset();
+            if (const auto net = maiaNetwork(storage_.root(), band)) {
+                std::vector<chess::Move> moves;
+                for (int i = 0; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
+                    moves.push_back(b.game.moves[static_cast<std::size_t>(i)].move);
+                p.maia = net->evaluate(
+                    chess::Board(b.game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : b.game.start_fen),
+                    moves);
+            }
+        }
+        if (p.maia) played_at = &*p.maia;
+    }
+
     // The table: each candidate, the engine's score, the score against the level, its games there.
     const int depth = static_cast<int>(lines.front().depth);
-    if (ImGui::BeginTable("##practical", 4, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersInnerH)) {
+    if (ImGui::BeginTable("##practical", played_at ? 5 : 4,
+                          ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersInnerH)) {
         ImGui::TableSetupColumn(TR("Move"), ImGuiTableColumnFlags_WidthStretch, 1.6f);
         ImGui::TableSetupColumn(trf("{} · depth {}", b.analyser->engine(), depth).c_str(),
                                 ImGuiTableColumnFlags_WidthStretch, 1.3f);
         ImGui::TableSetupColumn(trf("Against {}", s.practical_level).c_str(), ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableSetupColumn(outside ? TR("Replies that hold") : TR("Games at this level"),
                                 ImGuiTableColumnFlags_WidthStretch, 1.2f);
+        if (played_at)
+            ImGui::TableSetupColumn(trf("Played at {}", band).c_str(), ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableHeadersRow();
+        if (played_at && ImGui::TableGetHoveredColumn() == 4)
+            ImGui::SetTooltip("%s", trf("Maia {}: the share of the Lichess players of {} who would play each move, by "
+                                        "its network. “46 %” reads “46 % of the players of {} would play it”.",
+                                        band, band, band)
+                                        .c_str());
         for (std::size_t i = 0; i < candidates.size(); ++i) {
             const auto& c = candidates[i];
             ImGui::TableNextRow();
@@ -382,6 +415,12 @@ void App::drawPractical() {
                 cellText(c.holding ? trf("{} of {}", *c.holding, c.replies) : std::string("…"), !c.holding);
             else
                 cellText(level ? ui::exactCount(c.games) : std::string("…"), c.games < PRACTICAL_GAMES);
+            if (played_at) {
+                ImGui::TableNextColumn();
+                const auto m = chess::uci::uciToMove(board, c.uci);
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s",
+                                   fmt::format("{:.0f} %", played_at->shareOf(m) * 100.0f).c_str());
+            }
         }
         ImGui::EndTable();
     }

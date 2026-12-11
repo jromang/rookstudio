@@ -27,14 +27,16 @@ using Clock = std::chrono::steady_clock;
 // gives there. A pause (#218) interrupts either, as resigning and a move taken back do; Move now hurries the engine.
 class Player {
    public:
+    // `in_process`: a player computed in the program (#129), its moves asked by the game's loop, no process started.
     Player(const EngineEntry& entry, const std::atomic<bool>& stop, const std::atomic<bool>& resign,
            const std::atomic<bool>& takeback, const std::atomic<bool>& pause, const std::atomic<bool>& move_now,
-           BoardSeat* seat = nullptr)
+           BoardSeat* seat = nullptr, bool in_process = false)
         : stop_(stop),
           resign_(resign),
           takeback_(takeback),
           pause_(pause),
           seat_(seat),
+          in_process_(in_process && !seat),
           engine_(
               entry, stop, [&resign, &takeback, &pause] { return resign || takeback || pause; },
               [&move_now] { return move_now.load(); }) {}
@@ -42,10 +44,10 @@ class Player {
     // Started, given the library's option values (and Chess960 when asked), then the options of `more` it has, and
     // ready. False with the reason.
     bool start(bool chess960, std::string& error, const std::vector<std::pair<std::string, std::string>>& more = {}) {
-        return seat_ || engine_.start(chess960, error, more);
+        return seat_ || in_process_ || engine_.start(chess960, error, more);
     }
 
-    bool newGame() { return seat_ || engine_.newGame(); }
+    bool newGame() { return seat_ || in_process_ || engine_.newGame(); }
 
     // Its move for the position, within `budget` (its clock and the margin): the move in UCI, or nullopt (out of
     // time, stopped, resigned, a move taken back, paused, or the engine ended). `info` gets each info line with a
@@ -60,11 +62,12 @@ class Player {
         return engine_.go(position, go, budget, info, stop_late);
     }
 
-    [[nodiscard]] bool alive() const { return seat_ || engine_.alive(); }
+    [[nodiscard]] bool alive() const { return seat_ || in_process_ || engine_.alive(); }
     [[nodiscard]] bool human() const { return seat_ != nullptr; }
+    [[nodiscard]] bool inProcess() const { return in_process_; }
     [[nodiscard]] EnginePlayer& engine() { return engine_; }
     void quit() {
-        if (!seat_) engine_.quit();
+        if (!seat_ && !in_process_) engine_.quit();
     }
 
    private:
@@ -100,6 +103,7 @@ class Player {
     const std::atomic<bool>& takeback_;
     const std::atomic<bool>& pause_;
     BoardSeat* seat_ = nullptr;
+    bool in_process_ = false;
     EnginePlayer engine_;
 };
 
@@ -555,6 +559,12 @@ bool EnginePlayer::waitFor(std::string_view word, Clock::time_point deadline,
     }
 }
 
+std::chrono::milliseconds inProcessPause(std::optional<int64_t> allowance) {
+    constexpr int64_t PAUSE = 1000;
+    if (!allowance) return std::chrono::milliseconds(PAUSE);
+    return std::chrono::milliseconds(std::clamp<int64_t>(*allowance / 40, 0, PAUSE));
+}
+
 bool engineAcceptsDraw(const std::optional<fastchess::Score>& score, int plies) {
     if (!score) return false;
     if (score->type == fastchess::ScoreType::MATE) return score->value < 0;
@@ -586,7 +596,7 @@ bool BoardMatch::start(const EngineEntry& first, const EngineEntry& second, cons
                        const std::filesystem::path& pgn, std::string& error) {
     stop();
     for (int i = 0; i < 2; ++i) {
-        if (setup.human == i) continue;
+        if (setup.human == i || (setup.human >= 0 && setup.in_process)) continue;  // the user, or computed here (#129)
         const auto* e = i == 0 ? &first : &second;
         std::error_code ec;
         if (e->machine.empty() && !std::filesystem::is_regular_file(e->cmd, ec)) {
@@ -739,8 +749,13 @@ bool BoardMatch::running() const {
 }
 
 void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setup, std::filesystem::path pgn) {
-    Player one(first, stop_, resign_, takeback_, pause_, move_now_, setup.human == 0 ? &seat_ : nullptr);
-    Player two(second, stop_, resign_, takeback_, pause_, move_now_, setup.human == 1 ? &seat_ : nullptr);
+    // A player computed in the program (#129) is the user's opponent.
+    const bool in_process = setup.human >= 0 && static_cast<bool>(setup.in_process);
+    Player one(first, stop_, resign_, takeback_, pause_, move_now_, setup.human == 0 ? &seat_ : nullptr, in_process);
+    Player two(second, stop_, resign_, takeback_, pause_, move_now_, setup.human == 1 ? &seat_ : nullptr, in_process);
+    chess::Board in_process_start;  // the game's start, for the moves asked of it
+    in_process_start.set960(setup.chess960);
+    in_process_start.setFen(setup.fen);
     // While the user plays, what the engine thinks is not shown: its scores come with the finished game.
     const bool hide = setup.human >= 0;
     // Thinking on the user's time (#218): its Ponder option, when it has one.
@@ -926,6 +941,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             const bool fixed_engine = !player.human() && controls[at].move_s > 0 && !controls[at].none;
             std::optional<std::string> move;
             std::string last_info;
+            std::optional<BoardMatchSetup::InProcessMove> computed;  // the move of a player computed here (#129)
             int64_t used = 0, elapsed = 0;  // this move's time before a pause, and after it
             if (book_move) {
                 update([&](State& s) {
@@ -982,7 +998,22 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     last_info = line;
                     if (!hide) update([&](State& s) { s.info = line; });
                 };
-                if (ponder_hit && !player.human()) {
+                if (player.inProcess()) {
+                    // Computed here (#129), then played after its pause, unless the game is stopped, resigned, a
+                    // move taken back or paused meanwhile (Move now plays it at once).
+                    std::vector<chess::Move> line;
+                    line.reserve(game.moves.size());
+                    for (const auto& m : game.moves) line.push_back(m.move);
+                    computed = setup.in_process(in_process_start, line);
+                    const auto until =
+                        start + inProcessPause(allowance ? std::optional<int64_t>(*allowance - used) : std::nullopt);
+                    const auto stopped = [&] { return stop_ || resign_ || takeback_ || pause_; };
+                    {
+                        std::unique_lock lock(seat_.mutex);
+                        seat_.cv.wait_until(lock, until, [&] { return stopped() || move_now_; });
+                    }
+                    if (computed && !stopped()) move = computed->uci;
+                } else if (ponder_hit && !player.human()) {
                     // The reply it expected: it goes on searching, its clock running from now.
                     ponder_hit = false;
                     expected.clear();
@@ -1085,7 +1116,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             int declined = -1;
             if (engine_up && draw_offer_) {
                 draw_offer_ = false;
-                if (!book_move && engineAcceptsDraw(score, static_cast<int>(game.moves.size()))) {
+                const bool takes =
+                    computed ? computed->takes_draw : engineAcceptsDraw(score, static_cast<int>(game.moves.size()));
+                if (!book_move && takes) {
                     result = "1/2-1/2";
                     reason = TR("draw by agreement");
                     update([&](State& s) { s.draw_offered = false; });
@@ -1112,6 +1145,7 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
             // not otherwise give; a clock as before, as before.
             if (const auto& c = controls[at]; !plainClock(c) && !c.none && c.move_s <= 0)
                 played.clock_ms = clock_ms[at];
+            if (computed && !book_move) played.wdl = computed->wdl;  // a player computed here (#129)
             if (!last_info.empty()) {
                 const auto info = fastchess::engine::UciEngine::parseInfo(last_info);
                 if (info.score) played.score = *info.score;

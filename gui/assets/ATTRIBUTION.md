@@ -93,6 +93,14 @@ Written for RookStudio from the description of Scid's formats 4 and 5 in Scid's 
 (https://github.com/benini/scid: `codec_scid4.cpp`, `codec_scid5.h`, `bytebuf.h`, `game.cpp`, `position.cpp`), read
 to understand the format; none of their code is copied.
 
+## The reader of Maia's networks (`study/src/study/maia.cpp`)
+
+Written for RookStudio from the description of Leela Chess Zero's weight format in its sources
+(https://github.com/LeelaChessZero: `proto/net.proto` of lczero-common; `src/neural/encoder.cc`, `network_legacy.cc`,
+`backends/blas/se_unit.cc` and `tables/policy_map.h` of lc0), read to understand the format, its input planes and its
+policy's order; none of their code is copied. The networks themselves (Maia 1, CSSLab, GPL-3.0,
+https://github.com/CSSLab/maia-chess) are not part of RookStudio: the user downloads them from their authors' release.
+
 ## Chess pieces (`pieces/<set>/*.svg`)
 
 Five sets, embedded in the program and chosen in **Settings** > Appearance. Each is the version the lichess project

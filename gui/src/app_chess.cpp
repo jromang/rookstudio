@@ -768,6 +768,7 @@ class App::ModulesContext final : public AppContext {
         return [book](const chess::Board& board) { return book->move(board); };
     }
     void showPlayPage() override { app_.page_ = Page::Play; }
+    int humanBand() override { return app_.humanBand(); }
 
     // The positions played with a goal (#208): a card of the day's review played at the next frame (the end that asks
     // for it is being drawn), the Play page's sheet with the Board's position, the last game with a goal.
@@ -1806,6 +1807,28 @@ bool App::applyChessFocusWord(const std::string& w) {
         play_part_  = 0;
     });
     words.on({"play-ponder"}, [&] { playSettings().ponder = true; });  // the engine thinks on the user's time (#218)
+    words.on({"play-human", "play-human-start"}, [&] {
+        // The Play page with "Like a human" chosen (#129), the band's network present or offered; play-human-start: a
+        // game against it started (the network present).
+        playSettings().way = PlayWay::Human;
+        page_              = Page::Play;
+        play_part_         = 0;
+        if (w == "play-human-start") startEngineGame();
+    });
+    words.on({"play-band=*"}, [&] { playSettings().band = std::atoi(w.c_str() + 10); });  // a band chosen (#129)
+    words.on({"play-engine-way"}, [&] { playSettings().way = PlayWay::Engine; });         // an engine again (#129)
+    words.on({"engines-maia-remove"}, [&] { maia_.removing = true; });  // the networks' removal asked (#129)
+    words.on({"engines-maia"}, [&] {
+        // The engine picker of the Engines page at Maia's card (#129), the catalogue the profile keeps or the
+        // program's: nothing asked of GitHub for a capture, the engines' cards waiting for their releases.
+        page_ = Page::Engines;
+        readPickerCatalogue(false);
+        picker_.open = true;
+        maia_.scroll = true;
+    });
+    words.on({"board-practical"}, [&] {  // the practical moves of the Board's Analysis tab on (#94; its column #129)
+        board_.settings.practical = true;
+    });
     words.on({"play-pause"}, [&] { engineGamePause(); });              // the game paused, or resumed (#218)
     words.on({"play-move-now"}, [&] { engineGameMoveNow(); });         // the engine plays at once (#218)
     words.on({"play-give-up"}, [&] { giveUpGoal(); });   // the goal given up (#208)

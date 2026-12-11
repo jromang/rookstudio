@@ -164,6 +164,7 @@ void App::openEnginePicker() {
 }
 
 void App::pollEnginePicker() {
+    pollMaiaDownload();  // Maia's networks (#129), from this card or the Play page's
     auto& p = picker_;
     if (isReady(p.catalogue_job)) {
         p.catalogue = p.catalogue_job.get();
@@ -583,6 +584,9 @@ void App::drawEnginePicker() {
         }
         ImGui::EndTable();
     }
+    // Beside the engines, Maia's networks: the human-like opponent's (#129, mockup M28, Human).
+    ImGui::Spacing();
+    drawMaiaPickerCard();
     if (!aside) ImGui::Spacing();
     if (aside) {
         ImGui::EndChild();

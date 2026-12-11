@@ -47,6 +47,23 @@ NLOHMANN_JSON_SERIALIZE_ENUM(Openings, {{Openings::Own, "own"},
                                         {Openings::Player, "player"},
                                         {Openings::Book, "book"}})
 
+// The opponent's way of playing (#129, mockup M28, point 1): an engine at the strength chosen, as before; like a
+// human, a Maia network of a rating band (maia_play.hpp). The ways to come (practical chances, tactics left to find)
+// are added here and to playWays().
+enum class PlayWay { Engine, Human };
+NLOHMANN_JSON_SERIALIZE_ENUM(PlayWay, {{PlayWay::Engine, "engine"}, {PlayWay::Human, "human"}})
+
+// A way of playing as the opponent's card offers it, its chip and the text under the chips (N_(): translated where
+// they are drawn; the text's {0} is the band, for the human-like opponent).
+struct PlayWayInfo {
+    PlayWay way;
+    const char* label;
+    const char* text;
+};
+// The ways of playing, in the order of their chips.
+[[nodiscard]] std::span<const PlayWayInfo> playWays();
+[[nodiscard]] const PlayWayInfo& playWayInfo(PlayWay way);
+
 // The Play page's choice, kept in play.json.
 struct PlaySettings {
     std::string engine;         // a library engine, by name
@@ -82,11 +99,15 @@ struct PlaySettings {
     std::vector<GameClock> other;
     // The engine thinking on the user's time (#218, point 22): off by default.
     bool ponder = false;
+    // The opponent's way of playing (#129): an engine as before, or like a human, a Maia network of the rating band
+    // `band` (0: none chosen yet, the band proposed from the user's ratings, proposedBand()).
+    PlayWay way = PlayWay::Engine;
+    int band    = 0;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlaySettings, engine, elo, nodes, full, openings, database, repertoire,
                                                 player, book, vary, colour, clock, same_clock, engine_clock, from_board,
                                                 handicap, takebacks, hints, warn, games_folder, part, goal, goal_moves,
-                                                fixed_too, other, ponder)
+                                                fixed_too, other, ponder, way, band)
 
 // The time controls the Play page offers as chips (#218): 3 + 2, 5 + 3, 15 + 10, 90 + 30, 40 moves in 90 min then
 // 30 min + 30 s, 10 s a move.
@@ -120,19 +141,21 @@ struct EloRange {
 [[nodiscard]] std::span<const int> nodeSteps();
 
 // What the engine is told of the strength chosen: an Elo (UCI_LimitStrength and UCI_Elo), or nodes a move; neither
-// at its full strength.
+// at its full strength. A human-like opponent (#129) is a Maia network's rating band instead.
 struct Strength {
     int elo        = 0;
     uint64_t nodes = 0;
-    [[nodiscard]] bool full() const noexcept { return elo <= 0 && nodes == 0; }
+    int maia       = 0;  // the band of the Maia network that plays, 0 for an engine
+    [[nodiscard]] bool full() const noexcept { return elo <= 0 && nodes == 0 && maia <= 0; }
     bool operator==(const Strength&) const = default;
 };
 [[nodiscard]] Strength strengthFor(const PlaySettings& settings, const EngineEntry& engine);
 // The engine's copy given the options of an Elo: UCI_LimitStrength on, UCI_Elo; nothing for the others.
 void applyStrength(EngineEntry& engine, const Strength& strength);
-// "Elo 1,800", "1,000 nodes a move", "full strength".
+// "Elo 1,800", "1,000 nodes a move", "full strength", "like a player of 1500".
 [[nodiscard]] std::string strengthText(const Strength& strength);
-// As the game's Strength tag writes it: "UCI_Elo 1800", "nodes 1000", "full"; the record's key for a level too.
+// As the game's Strength tag writes it: "UCI_Elo 1800", "nodes 1000", "full", "Maia 1500"; the record's key for a
+// level too.
 [[nodiscard]] std::string strengthTag(const Strength& strength);
 
 // `fen` with the man `handicap` names taken from `side`: its f-pawn (f2 or f7), its b-knight (b1 or b8), its a-rook

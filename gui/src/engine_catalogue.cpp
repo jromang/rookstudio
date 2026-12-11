@@ -99,6 +99,46 @@ bool idName(std::string_view s) {
     });
 }
 
+// A file name of a release: letters, digits, '.', '-' and '_', no path.
+bool assetName(std::string_view s) {
+    return !s.empty() && s.size() <= 100 && s.find("..") == std::string_view::npos &&
+           std::all_of(s.begin(), s.end(),
+                       [](unsigned char c) { return std::isalnum(c) || c == '-' || c == '_' || c == '.'; });
+}
+
+// The catalogue's networks (#129): a set read whole, or left out.
+std::optional<NetworkSet> networkSetOf(const nlohmann::json& n) {
+    if (!n.is_object()) return std::nullopt;
+    NetworkSet set;
+    set.id      = text(n, "id");
+    set.name    = text(n, "name");
+    set.repo    = text(n, "repo");
+    set.licence = text(n, "licence");
+    set.tag     = text(n, "tag");
+    if (!idName(set.id) || set.name.empty() || !repoName(set.repo) || set.licence.empty() || !assetName(set.tag))
+        return std::nullopt;
+    const auto files = n.find("files");
+    if (files == n.end() || !files->is_array() || files->empty()) return std::nullopt;
+    for (const auto& f : *files) {
+        if (!f.is_object()) return std::nullopt;
+        NetworkFile file;
+        const auto band = f.find("band");
+        if (band == f.end() || !band->is_number_unsigned()) return std::nullopt;
+        file.band   = static_cast<int>(std::min<uint64_t>(band->get<uint64_t>(), 10000));
+        file.asset  = text(f, "asset");
+        file.size   = number(f, "size");
+        file.sha256 = text(f, "sha256");
+        if (file.band <= 0 || !assetName(file.asset) || file.size == 0 || file.sha256.size() != 64 ||
+            !std::all_of(file.sha256.begin(), file.sha256.end(),
+                         [](unsigned char c) { return std::isdigit(c) || (c >= 'a' && c <= 'f'); }) ||
+            set.band(file.band))
+            return std::nullopt;
+        set.files.push_back(std::move(file));
+    }
+    std::sort(set.files.begin(), set.files.end(), [](const auto& a, const auto& b) { return a.band < b.band; });
+    return set;
+}
+
 std::optional<Release> releaseOf(const nlohmann::json& r) {
     if (!r.is_object()) return std::nullopt;
     Release out;
@@ -142,6 +182,28 @@ std::string Engine::licenceOf(std::string_view version) const {
 const Engine* Catalogue::find(std::string_view id) const {
     for (const auto& e : engines)
         if (e.id == id) return &e;
+    return nullptr;
+}
+
+const NetworkSet* Catalogue::network(std::string_view id) const {
+    for (const auto& n : networks)
+        if (n.id == id) return &n;
+    return nullptr;
+}
+
+std::string NetworkSet::url(const NetworkFile& file) const {
+    return fmt::format("https://github.com/{}/releases/download/{}/{}", repo, tag, file.asset);
+}
+
+uint64_t NetworkSet::bytes() const {
+    uint64_t total = 0;
+    for (const auto& f : files) total += f.size;
+    return total;
+}
+
+const NetworkFile* NetworkSet::band(int b) const {
+    for (const auto& f : files)
+        if (f.band == b) return &f;
     return nullptr;
 }
 
@@ -207,6 +269,13 @@ std::optional<Catalogue> parseCatalogue(std::string_view json, std::string* erro
             }
         }
         c.engines.push_back(std::move(x));
+    }
+    // The networks (#129), apart: one that cannot be read is left out, the engines kept.
+    if (const auto networks = j.find("networks"); networks != j.end() && networks->is_array()) {
+        for (const auto& n : *networks) {
+            auto set = networkSetOf(n);
+            if (set && !c.network(set->id)) c.networks.push_back(std::move(*set));
+        }
     }
     return c;
 }

@@ -465,6 +465,7 @@ EndgameRecord readEndgameRecord(const fs::path& folder) {
     // readable ones kept (#136): said in the console, the file as it was kept beside it, which the next save replaces.
     ProfileEntries entries(file);
     entries.entry("answer_ms", [&] { out.answer_ms = j.value("answer_ms", int64_t{0}); });
+    entries.entry("human", [&] { out.human = j.value("human", false); });
     if (const auto it = j.find("results"); it != j.end() && it->is_object()) {
         for (const auto& [id, r] : it->items()) {
             if (!r.is_object()) continue;
@@ -530,10 +531,10 @@ bool writeEndgameRecord(const fs::path& folder, const EndgameRecord& record) {
                     {"since", c.since}});
         cards[key] = std::move(one);
     }
-    return writeJson(folder / "record.json", {{"version", 1},
-                                              {"results", std::move(results)},
-                                              {"cards", std::move(cards)},
-                                              {"answer_ms", record.answer_ms}});
+    nlohmann::json j = {
+        {"version", 1}, {"results", std::move(results)}, {"cards", std::move(cards)}, {"answer_ms", record.answer_ms}};
+    if (record.human) j["human"] = true;  // the human-like defender (#129): the file as before otherwise
+    return writeJson(folder / "record.json", j);
 }
 
 std::size_t endgameCardsDue(const EndgameRecord& record, int64_t limit) {

@@ -450,6 +450,14 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             keys::name("guess_next"), [this] { toggleLiveGuess(); });
     // Playing against an engine (#83): the Play page; a game's commands while it lasts, a rematch after it.
     add(TR("Play against an engine"), where(Page::Play), page(Page::Play));
+    // The human-like opponent (#129): the Play page, its way of playing "Like a human".
+    add(TR("Play against a human-like opponent"), where(Page::Play), [this] {
+        playSettings().way  = PlayWay::Human;
+        playSettings().part = 0;
+        play_part_          = 0;
+        savePlaySettings();
+        page_ = Page::Play;
+    });
     // A position played out with a goal (#208): the Board's position on the Play page's sheet, the goal proposed.
     if (playLock().empty() && !engineGameRunning())
         add(TR("Play this position against the engine"), TR("Board"), [this] { playBoardPosition(); });

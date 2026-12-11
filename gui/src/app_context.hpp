@@ -682,6 +682,15 @@ class Play {
     virtual void showPlayPage()                      = 0;
 };
 
+// The human-like opponent (#129): the Play page's band, chosen or proposed from the user's ratings (maia_play.hpp),
+// for the opponents that play like a human elsewhere (the endgames' defender).
+class HumanOpponent {
+   public:
+    virtual ~HumanOpponent() = default;
+
+    [[nodiscard]] virtual int humanBand() = 0;
+};
+
 // The Openings page (mockup M3, board 2; view_repertoires.cpp) and its repertoires, which their training asks (#76):
 // the user's repertoires (repertoires.hpp), App's, which the Board's star, the opening report, the Play page and the
 // prints read and change too; whether the page measures them on the database of `folder` (a chip of the page leaves one
@@ -1014,6 +1023,7 @@ class AchievementsContext : public virtual context::Program,
 // What the endgames against the tables and the mates ask of the program (endgames_page.hpp).
 class EndgamesContext : public virtual context::Program,
                         public virtual context::Clock,
+                        public virtual context::HumanOpponent,
                         public virtual context::SessionBoard,
                         public virtual context::Training,
                         public virtual context::FairPlay,

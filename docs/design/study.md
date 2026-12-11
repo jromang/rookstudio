@@ -555,6 +555,7 @@ build/fcg-study-bench compact <database>                       # compacted in pl
 build/fcg-study-bench fide <players_list.zip> <list.bin>       # FIDE's list read into RookStudio's file
 build/fcg-study-bench fide-names <database> <list.bin>         # the database's players matched with the list
 build/fcg-study-bench merge <database> [N]                     # N games of 80 moves or more merged into another
+build/fcg-study-bench maia <network.pb.gz> <games.pgn> BAND [N] # a Maia network's moves against the moves played
 ```
 
 ### Results
@@ -631,6 +632,28 @@ games is January 2013 (CC0, `lichess_db_standard_rated_2013-01.pgn.zst`, 121 332
   417 862 375 positions): read and made into the index from the disk in 7 min 37 s, with other work beside; the index
   3.83 GB (9.16 bytes a position), 1.57 GB for the openings only; a lookup 118 µs cold, 0.39 µs warm (median). The
   file's own figures, the format and the rest: `docs/design/offline-evals.md`.
+
+- The Maia networks read by RookStudio (#129, `study/maia.hpp`), measured on 2026-12-11 on the Lichess month of January
+  2013 (CC0): the positions of games whose both players stand within 100 points of the band, from the 11th ply on (the
+  first ten left out, as the networks' authors measured them), one ply in four of each game; how often the network's
+  move is the move played. A wrong input plane or move order shows as a much lower figure; the castling moves played
+  told how the policy encodes castling (the king to its rook's square: 0 matches of 22 with the king's two squares).
+
+  | Network | Games | Positions | Its move played | Plies 1 to 10 |
+  |---|---|---|---|---|
+  | 1100 | 285 | 3 163 (all there are) | 44.3 % | 40.1 % |
+  | 1200 | 402 | 5 000 | 47.8 % | 43.2 % |
+  | 1300 | 413 | 5 000 | 50.2 % | 46.8 % |
+  | 1400 | 413 | 5 000 | 51.0 % | 46.5 % |
+  | 1500 | 383 | 5 000 | 52.3 % | 46.0 % |
+  | 1600 | 348 | 5 000 | 50.3 % | 49.0 % |
+  | 1700 | 322 | 5 000 | 51.1 % | 44.4 % |
+  | 1800 | 317 | 5 000 | 52.4 % | 51.7 % |
+  | 1900 | 306 | 5 000 | 51.4 % | 52.1 % |
+
+  Each band's network predicts its own band's games best: on the 1100 games, 44.1 % for 1100, 43.3 % for 1500, 41.2 %
+  for 1900; on the 1900 games, 47.5 %, 50.3 %, 51.3 % (3 000 positions each). An evaluation, the position with its
+  history, takes 2.0 ms on one core (median 1.9 ms, 90 % within 2.6 ms), the program's flags (x86-64-v2, -O3).
 
 ### What the benchmark changed
 

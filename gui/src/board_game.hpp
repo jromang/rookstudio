@@ -14,6 +14,7 @@
 #include <functional>
 #include <mutex>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <thread>
@@ -145,7 +146,24 @@ struct BoardMatchSetup {
     // - the engine thinking on the user's time (#218, point 22): its Ponder option set when it has one, then after
     //   each of its moves "go ponder" on the reply it expects; never shown.
     bool ponder = false;
+    // - a player computed in the program instead of an engine (#129: a human-like opponent read from a Maia network),
+    //   the side that is not the user's: its move for the game's position (its start, as `fen` says, and the moves
+    //   played), asked from the game's thread; none when it has none. Its entry only names it: no process, no option,
+    //   no pondering, one thread. It answers after a pause (inProcessPause()), its clock running throughout as an
+    //   engine's does.
+    struct InProcessMove {
+        std::string uci;
+        std::optional<std::array<int64_t, 3>> wdl;  // its win, draw and loss, permille, from its side
+        bool takes_draw = false;                    // it takes a draw the user offered
+    };
+    std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>
+        in_process;
 };
+
+// The pause of a player computed in the program before it plays (#129), so that its move does not come in the same
+// instant as the user's: a second, less when its clock is short (a fortieth of what it has left, `allowance`), so that
+// the pause never makes it lose on time.
+[[nodiscard]] std::chrono::milliseconds inProcessPause(std::optional<int64_t> allowance);
 
 // Whether the engine takes a draw the user offers (#83): it is being mated or stands clearly worse (1.5 pawns), or it
 // is not better (by 0.1 pawn) once 20 moves have been played. `score` is its own, from its last search.

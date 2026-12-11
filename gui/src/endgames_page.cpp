@@ -38,6 +38,7 @@
 #include "lichess_api.hpp"
 #include "lichess_settings.hpp"
 #include "machines.hpp"
+#include "maia_play.hpp"
 #include "mistakes.hpp"
 #include "online_cache.hpp"
 #include "puzzles.hpp"
@@ -986,8 +987,14 @@ void EndgamesPage::endgameJudge(chess::Move move) {
 void EndgamesPage::endgameTablesMove() {
     auto& r          = *endgame_;
     const auto board = playedBoard(r.start_fen, r.moves);
-    const auto move  = tablesMove(*r.answer);
+    auto move        = tablesMove(*r.answer);
     if (!move) return;  // the game is over there: said by endgameOutcome() after the user's move
+    // The human-like defender (#129): in an endgame lost for it, the move of the Maia network of the user's band,
+    // when it is in the profile; the tables' otherwise.
+    if (const auto net = humanDefender()) {
+        const auto eval = net->evaluate(chess::Board(r.start_fen), r.moves);
+        if (!eval.moves.empty()) move = chess::uci::moveToUci(eval.best());
+    }
     const auto m = chess::uci::uciToMove(board, *move);
     if (m == chess::Move::NO_MOVE) return;
     // What the tables say for the user after their move: the opposite of their outcome now.
@@ -1318,7 +1325,9 @@ void EndgamesPage::drawEndgamePage() {
     if (r.phase != EgPhase::End && r.current < r.tasks.size()) {
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + size);
         if (r.moves.empty())
-            ImGui::TextDisabled("%s", TR("The start: you play, the tables answer."));
+            ImGui::TextDisabled("%s", humanDefender()
+                                          ? trf("The start: you play, Maia {} answers.", app_.humanBand()).c_str()
+                                          : TR("The start: you play, the tables answer."));
         else {
             chess::Board before(r.start_fen);
             for (std::size_t i = 0; i + 1 < r.moves.size(); ++i) before.makeMove(r.moves[i]);
@@ -1410,12 +1419,19 @@ void EndgamesPage::drawEndgameColumn() {
             ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.2f);
             ImGui::TextUnformatted(questionText(r.user, t));
             ImGui::PopFont();
-            wrapped(t.goal == EndgameGoal::Win
+            const auto human = humanDefender();
+            wrapped(t.goal == EndgameGoal::Win && human
+                        ? trf("Maia {} defends as a player of your level would, not always with the longest "
+                              "resistance. Each move is judged at once: the verdict stays, or it changes, and you know "
+                              "before going on.",
+                              app_.humanBand())
+                    : t.goal == EndgameGoal::Win
                         ? TR("The defender plays the move that resists the longest. Each move is judged at once: the "
                              "verdict stays, or it changes, and you know before going on.")
                         : TR("The tables attack with the move that leaves you the fewest ways to hold. Each move is "
                              "judged at once: the verdict stays, or it changes, and you know before going on."),
                     true);
+            if (t.goal == EndgameGoal::Win) drawDefenderChoice();
             if (r.phase == EgPhase::Asking) app_.drawMoveField();
             if (ImGui::Button(TR("Take back · Ctrl+Z"))) endgameTakeBack();
             ImGui::SameLine();
@@ -1447,7 +1463,9 @@ void EndgamesPage::drawEndgameColumn() {
                 }
                 wrapped(trf("The tables' line: {}.", line));
             }
-            if (r.phase == EgPhase::Reply) ImGui::TextDisabled("%s", TR("The tables answer…"));
+            if (r.phase == EgPhase::Reply)
+                ImGui::TextDisabled(
+                    "%s", human ? trf("Maia {} answers…", app_.humanBand()).c_str() : TR("The tables answer…"));
             ImGui::PopTextWrapPos();
             endTinted();
             break;
@@ -1799,7 +1817,43 @@ void EndgamesPage::addCommands(const PaletteAdd& add, const std::string& trainin
     }
 }
 
+std::shared_ptr<const study::MaiaNet> EndgamesPage::humanDefender() {
+    if (!endgame_ || endgame_->current >= endgame_->tasks.size()) return nullptr;
+    if (endgame_->tasks[endgame_->current].goal != EndgameGoal::Win || !endgameRecord().human) return nullptr;
+    return maiaNetwork(app_.profileDir(), app_.humanBand());
+}
+
+void EndgamesPage::drawDefenderChoice() {
+    const ui::TopicRegion topic(guide::topics::HumanLike);
+    auto& record = endgameRecord();
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", TR("The defender"));
+    ImGui::SameLine();
+    if (chip(TR("the tables, the longest resistance"), !record.human, "endgame_defender_tables") && record.human) {
+        record.human = false;
+        saveEndgameRecord();
+    }
+    ImGui::SameLine(0, px(4));
+    const auto band = app_.humanBand();
+    if (chip(trf("like a human, Maia {}", band).c_str(), record.human, "endgame_defender_human") && !record.human) {
+        record.human = true;
+        saveEndgameRecord();
+    }
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
+        ImGui::SetTooltip("%s", TR("The move a player of your band would play to defend, from the Maia network of the "
+                                   "Play page's band: mistakes included, so that the win is played out as against a "
+                                   "person."));
+    if (record.human && !maiaPresent(app_.profileDir(), band))
+        wrapped(trf("The Maia {} network is not in your profile: the tables defend. The Play page downloads it "
+                    "(Like a human).",
+                    band),
+                true);
+}
+
 void EndgamesPage::addFocusWords(FocusWords& words, const std::string& word) {
+    words.on({"endgame-human"}, [&] {  // the endgames' defender like a human (#129), for the next endgame
+        endgameRecord().human = true;
+    });
     words.on({"endgame=*"}, [&] {  // endgame=ID: that endgame of the catalogue against the tables
         if (const auto* e = endgameEntry(word.substr(8))) {
             if (!endgameNeed(e->fen).empty() || !startEndgame(*e)) {

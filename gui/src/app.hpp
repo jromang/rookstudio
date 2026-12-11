@@ -112,6 +112,7 @@
 #include "live.hpp"
 #include "machine_jobs.hpp"
 #include "machine_run.hpp"
+#include "maia_play.hpp"
 #include "model.hpp"
 #include "notice.hpp"
 #include "novelty_searches.hpp"
@@ -1851,6 +1852,33 @@ class App {
     void drawPlayEngine();
     void drawPlayOpponent(PlaySettings& s, bool& changed);
     void drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& changed);
+    // The human-like opponent (#129, mockup M28, points 1 to 4; view_play_human.cpp): the way of playing's chips on
+    // the opponent's card; the rating bands on the strength card in place of the slider, Maia's networks offered there
+    // when the band's is missing (Enter downloads the nine); the band a game is played at (the one chosen, else the
+    // one proposed from the user's ratings); the networks' download, from there or the engine picker's card, and
+    // their removal from it.
+    void drawPlayWay(PlaySettings& s, bool& changed);
+    void drawPlayBands(PlaySettings& s, bool& changed);
+    [[nodiscard]] std::optional<int> lichessRapidRating() const;
+    [[nodiscard]] int humanBand();
+    [[nodiscard]] bool maiaPresent(int band);
+    void downloadMaiaNetworks(std::vector<int> bands);
+    void pollMaiaDownload();
+    // The download's buttons (the nine, `band` alone), its progress and how it ended; with `enter`, Enter downloads the
+    // nine (said beside them).
+    void drawMaiaDownload(int band, bool enter);
+    void drawMaiaPickerCard();
+    struct MaiaState {
+        std::shared_ptr<NetworksProgress> progress;
+        std::shared_ptr<std::atomic<bool>> cancel;
+        std::future<NetworksDownload> job;
+        std::string result;  // how the last download (or removal) ended
+        bool result_error = false;
+        std::filesystem::path result_file;
+        bool removing = false;                  // "Remove…" clicked: the networks to delete said, Remove or Keep
+        std::optional<std::vector<int>> bands;  // in the profile, read again after a change
+        bool scroll = false;                    // the picker brought to the card (--focus engines-maia)
+    } maia_;
     void drawPlayOpenings(PlaySettings& s, bool& changed);
     void drawPlayYou(PlaySettings& s, bool& changed);
     // The time control's chips (#218): the presets, the one set with "Other…" first, "Other…" opening its editor in
@@ -2424,6 +2452,10 @@ class App {
         std::map<std::string, Judged> judged;  // by the FEN after the level's reply
         std::string seen;                      // the board's position, and since when: stepping through asks nothing
         double since = 0;
+        // The human-like opponent's shares of the moves (#129): its network's evaluation of the position with its
+        // history, for the band and the moves before it (`maia_key`).
+        std::string maia_key;
+        std::optional<study::MaiaEval> maia;
     };
     PracticalState practical_;
     // The arrows of the practical moves, while their card shows (a frame ago at most): the engine's best and the

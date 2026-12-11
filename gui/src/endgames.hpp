@@ -174,6 +174,9 @@ struct EndgameRecord {
     std::map<std::string, EndgameResult> results;  // by the catalogue's id
     std::map<std::string, EndgameCard> cards;      // by position: positionKey()
     int64_t answer_ms = 0;                         // how long a card takes, on average; 0 before any
+    // The defender of the endgames lost for it (#129, point 6): the tables, the longest resistance (false); or like a
+    // human, the Maia network of the user's band, when it is in the profile.
+    bool human = false;
 };
 // A position as the cards are kept: the FEN's first four fields (pieces, side, castling, en passant).
 [[nodiscard]] std::string positionKey(const std::string& fen);

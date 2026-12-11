@@ -42,6 +42,8 @@
 #include "jobs.hpp"
 #include "lichess_api.hpp"
 #include "lichess_settings.hpp"
+#include "maia_net.hpp"
+#include "maia_play.hpp"
 #include "mistakes.hpp"
 #include "noon_clock.hpp"
 #include "online_cache.hpp"
@@ -90,6 +92,7 @@ class FakeApp final : public EndgamesContext {
     void toast(const std::string& text) override { toasts.push_back(text); }
     JobGroup& jobs() override { return jobs_; }
     int64_t now() const override { return clock_.now(); }  // noon: far from the training day's end
+    int humanBand() override { return 1500; }              // the human-like defender's band (#129)
 
     // The Board taken by a session: what it was before, as the test made it, given back at the end.
     std::string sessionLock() const override { return live_game ? "Locked" : ""; }
@@ -503,6 +506,45 @@ TEST_CASE("endgames page: an endgame of the catalogue against the disk's tables,
         const auto lock = lockSyzygy();
         forgetSyzygy();
     }
+}
+
+TEST_CASE("endgames page: the defender like a human, the Maia network of the user's band; the tables without it") {
+    const NoLichess nowhere;
+    ScratchDir profile("endgames-human");
+    FakeApp app(profile);
+    app.paths = tables3();
+    EndgamesPage page(app);
+    {
+        const auto lock = lockSyzygy();
+        forgetSyzygy();
+    }
+    // The defender chosen like a human, its band's network (1500, the fake's) not in the profile yet: the tables.
+    FocusWords human("endgame-human");
+    page.addFocusWords(human, "endgame-human");
+    REQUIRE(human.applied());
+    FocusWords words("endgame=opposition");
+    page.addFocusWords(words, "endgame=opposition");
+    REQUIRE(page.onBoard());
+    CHECK_FALSE(page.humanDefender());
+    // The network, written by the test into the profile: it defends now.
+    fs::create_directories(maiaFolder(profile));
+    std::ofstream(maiaFile(profile, 1500), std::ios::binary) << fcg::test::gzipStored(fcg::test::tinyMaiaNet({}));
+    const auto net = page.humanDefender();
+    REQUIRE(net);
+    REQUIRE(page.session()->answer);
+    page.sessionMove(move(app, page.session()->answer->moves.front().uci));  // a move that keeps the win
+    CHECK(replied(page) == EndgameRun::Phase::Asking);
+    const auto& run = *page.session();
+    REQUIRE(run.moves.size() == 2);
+    const std::vector<chess::Move> before = {run.moves[0]};
+    CHECK(run.moves[1] == net->evaluate(chess::Board(run.start_fen), before).best());
+    // The choice kept in the record; a record without it reads as the tables.
+    page.saveEndgameRecord();
+    CHECK(readEndgameRecord(profile / "endgames").human);
+    page.endgameRecord().human = false;
+    page.saveEndgameRecord();
+    CHECK_FALSE(readEndgameRecord(profile / "endgames").human);
+    CHECK_FALSE(page.humanDefender());
 }
 
 TEST_CASE("endgames page: a position of the user's games against Lichess's tables online, its fault judged by them") {

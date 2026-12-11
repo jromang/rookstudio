@@ -40,11 +40,37 @@ struct Engine {
     [[nodiscard]] std::string licenceOf(std::string_view version) const;
 };
 
+// A set of networks the picker offers beside the engines (#129): Maia's nine, one a rating band, files of a GitHub
+// release that gives no digest, so that the catalogue carries their size and SHA-256. They are in the catalogue's
+// "networks", which a program of an earlier version leaves aside: its format and its engines are as before.
+struct NetworkFile {
+    int band = 0;        // the rating band it learnt from: 1100 … 1900
+    std::string asset;   // the release's file: "maia-1500.pb.gz"
+    uint64_t size = 0;   // its bytes
+    std::string sha256;  // hexadecimal
+};
+
+struct NetworkSet {
+    std::string id;                  // "maia": its folder under the profile's networks
+    std::string name;                // "Maia"
+    std::string repo;                // "CSSLab/maia-chess"
+    std::string licence;             // "GPL-3.0"
+    std::string tag;                 // the release: "v1.0"
+    std::vector<NetworkFile> files;  // by band, the lowest first
+
+    // Where a file is downloaded from: https://github.com/<repo>/releases/download/<tag>/<asset>.
+    [[nodiscard]] std::string url(const NetworkFile& file) const;
+    [[nodiscard]] uint64_t bytes() const;
+    [[nodiscard]] const NetworkFile* band(int band) const;
+};
+
 struct Catalogue {
     int format = 0;
     std::vector<Engine> engines;
+    std::vector<NetworkSet> networks;  // a set that cannot be read is left out, the engines read all the same
 
     [[nodiscard]] const Engine* find(std::string_view id) const;
+    [[nodiscard]] const NetworkSet* network(std::string_view id) const;
 };
 
 // The catalogue format this program reads.

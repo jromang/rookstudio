@@ -58,7 +58,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <functional>
+#include <iterator>
 #include <map>
 #include <random>
 #include <sstream>
@@ -80,6 +82,7 @@
 #include <study/import.hpp>
 #include <study/import_into.hpp>
 #include <study/imported_game.hpp>
+#include <study/maia.hpp>
 #include <study/mapped_file.hpp>
 #include <study/merge_games.hpp>
 #include <study/names.hpp>
@@ -1835,6 +1838,115 @@ void measurePicks(const fs::path& store) {
     }
 }
 
+// A Maia network's moves against the moves played (#129): `maia NET GAMES.pgn BAND [POSITIONS]`. The positions of
+// games whose both players stand within 100 points of BAND, from the 11th ply on (the first ten are left out, as the
+// networks' authors measured them), one in four of a game's; how often the network's move is the one played, and the
+// time an evaluation takes on this thread. The castling moves played are counted apart: a wrong encoding of castling
+// shows there first.
+int runMaia(const Args& a) {
+    if (a.words.size() < 4) return 2;
+    std::string error;
+    const auto net = MaiaNet::load(a.words[1], error);
+    if (!net) {
+        std::fprintf(stderr, "%s\n", error.c_str());
+        return 1;
+    }
+    const int band   = std::stoi(a.words[3]);
+    const int wanted = a.words.size() > 4 ? std::stoi(a.words[4]) : 5000;
+    std::string text;
+    {
+        std::ifstream in(a.words[2], std::ios::binary);
+        text.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+    }
+    std::size_t pos = 0;
+    int games = 0, positions = 0, matched = 0, castled = 0, castled_matched = 0, opening = 0, opening_matched = 0;
+    double ms = 0, share_played = 0;
+    std::vector<double> times;
+    const auto tag = [](std::string_view game, std::string_view name) -> std::string {
+        const auto at = game.find("[" + std::string(name) + " \"");
+        if (at == std::string_view::npos) return {};
+        const auto from = at + name.size() + 3;
+        return std::string(game.substr(from, game.find('"', from) - from));
+    };
+    while (pos < text.size() && positions < wanted) {
+        auto next = text.find("\n[Event ", pos + 1);
+        if (next == std::string::npos) next = text.size();
+        const std::string_view game(text.data() + pos, next - pos);
+        pos              = next + 1;
+        const auto white = tag(game, "WhiteElo"), black = tag(game, "BlackElo");
+        if (white.empty() || black.empty() || white == "?" || black == "?") continue;
+        if (std::abs(std::stoi(white) - band) > 100 || std::abs(std::stoi(black) - band) > 100) continue;
+        const auto body = game.find("\n\n");
+        if (body == std::string_view::npos) continue;
+        chess::Board board;
+        const chess::Board start;
+        std::vector<chess::Move> moves;
+        ++games;
+        std::string token;
+        const auto movetext = game.substr(body);
+        for (std::size_t i = 0; i <= movetext.size() && positions < wanted; ++i) {
+            const char c = i < movetext.size() ? movetext[i] : ' ';
+            if (c == '{') {
+                i = movetext.find('}', i);
+                if (i == std::string_view::npos) break;
+                continue;
+            }
+            if (!std::isspace(static_cast<unsigned char>(c))) {
+                token += c;
+                continue;
+            }
+            if (token.empty()) continue;
+            std::string san = token;
+            token.clear();
+            if (san.find('.') != std::string::npos || san == "1-0" || san == "0-1" || san == "1/2-1/2" || san == "*" ||
+                san[0] == '$')
+                continue;
+            chess::Move move;
+            try {
+                move = chess::uci::parseSan(board, san);
+            } catch (...) {
+                break;
+            }
+            if (move == chess::Move::NO_MOVE) break;
+            const auto ply = moves.size();
+            if (ply % 4 == static_cast<std::size_t>(games % 4)) {
+                const auto t0     = Clock::now();
+                const auto eval   = net->evaluate(start, moves);
+                const double took = std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
+                const bool hit    = eval.best() == move;
+                if (ply >= 10) {
+                    ++positions;
+                    matched += hit;
+                    ms += took;
+                    times.push_back(took);
+                    share_played += eval.shareOf(move);
+                    if (move.typeOf() == chess::Move::CASTLING) {
+                        ++castled;
+                        castled_matched += hit;
+                    }
+                } else {
+                    ++opening;
+                    opening_matched += hit;
+                }
+            }
+            moves.push_back(move);
+            board.makeMove<true>(move);
+        }
+    }
+    std::sort(times.begin(), times.end());
+    std::printf(
+        "maia band %d: %d games, %d positions from ply 11, the move played %d times (%.1f %%), the move "
+        "played's mean share %.3f; plies 1-10: %d of %d (%.1f %%); castling played %d, matched %d\n",
+        band, games, positions, matched, positions ? 100.0 * matched / positions : 0.0,
+        positions ? share_played / positions : 0.0, opening_matched, opening,
+        opening ? 100.0 * opening_matched / opening : 0.0, castled, castled_matched);
+    if (!times.empty())
+        std::printf("an evaluation: mean %.2f ms, median %.2f ms, 90 %% within %.2f ms (%d blocks of %d filters)\n",
+                    ms / static_cast<double>(times.size()), times[times.size() / 2], times[times.size() * 9 / 10],
+                    net->blocks(), net->filters());
+    return 0;
+}
+
 int runPuzzles(const Args& a) {
     if (a.words.size() < 3) return 2;
     const fs::path file = a.words[1], folder = a.words[2];
@@ -2419,6 +2531,7 @@ int main(int argc, char** argv) {
         if (a.words[0] == "evals") rc = runEvals(a);
         if (a.words[0] == "evals-lookup") rc = runEvalsLookup(a);
         if (a.words[0] == "puzzles") rc = runPuzzles(a);
+        if (a.words[0] == "maia") rc = runMaia(a);
         if (a.words[0] == "puzzles-pick") rc = runPuzzlePicks(a);
         if (a.words[0] == "maintenance") rc = runMaintenance(a);
         if (a.words[0] == "compact") rc = runCompact(a);

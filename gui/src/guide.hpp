@@ -165,6 +165,10 @@ inline constexpr const char* AfterGame          = "after-the-game";
 // The Play page's time controls (#218): the chips, "Other…" (periods, a delay, a fixed time a move), the line under
 // the board. Added to allTopics() by the guide's commit of batch 9.
 inline constexpr const char* TimeControls       = "time-controls";
+// The human-like opponent (#129): the way of playing, the Maia networks and their bands, their download, where they
+// serve (the endgames' defender, the Board's "played at" column). Added to allTopics() by the guide's commit of
+// batch 9.
+inline constexpr const char* HumanLike          = "human-like";
 inline constexpr const char* PlayLichess        = "on-lichess";
 inline constexpr const char* LichessGame        = "a-game-on-lichess";
 inline constexpr const char* PlayTournaments    = "arenas-and-swiss-tournaments";

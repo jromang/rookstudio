@@ -22,6 +22,7 @@
 #include <vector>
 
 #include <chess.hpp>
+#include <study/maia.hpp>
 
 #include "app_context.hpp"
 #include "endgames.hpp"
@@ -91,6 +92,11 @@ class EndgamesPage final : public TrainingKind {
 
     // An endgame holds the Board; it, while it does.
     [[nodiscard]] bool onBoard() const override { return endgame_ != nullptr; }
+    // The human-like defender (#129, point 6): its network, when the endgame played is lost for the defender, the
+    // choice is "like a human" and the band's network is in the profile; none otherwise (the tables defend). The
+    // choice's chips, under the question.
+    [[nodiscard]] std::shared_ptr<const study::MaiaNet> humanDefender();
+    void drawDefenderChoice();
     [[nodiscard]] const EndgameRun* session() const { return endgame_.get(); }
 
     // The Board's hooks while an endgame holds it (BoardSession).

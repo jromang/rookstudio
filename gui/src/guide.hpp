@@ -157,6 +157,9 @@ inline constexpr const char* Calculation        = "calculation";
 // Exercises drawn from a database's games (#212): the panel under the list, the search in the background, the
 // collection it fills. Its section comes with the guide commit too, then in allTopics().
 inline constexpr const char* DatabaseExercises  = "exercises-from-a-database";
+// The achievements (#213): eleven milestones of the training, three levels each, counted from its records; Home's line
+// and the Today card. Its section comes with the guide commit too, then in allTopics().
+inline constexpr const char* Achievements       = "achievements";
 inline constexpr const char* YourNames          = "your-names";
 inline constexpr const char* PlayPage           = "the-play-page";
 inline constexpr const char* PlayEngine         = "against-an-engine";

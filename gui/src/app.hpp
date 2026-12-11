@@ -167,6 +167,7 @@ struct EboardState;  // eboard_state.hpp
 class AssistantService;
 struct NotationItem;
 class BoardSession;
+class AchievementsPage;
 class CoursesPage;
 class CalculationPage;
 class PlayedPositionsPage;
@@ -1708,6 +1709,10 @@ class App {
     // Calculation (#211, calculation_page.hpp): candidate moves, then whole lines typed without moving the pieces,
     // checked by the analysis engine; the Training page's part "Calculation", right after the puzzles.
     std::unique_ptr<CalculationPage> calculation_;
+    // The achievements (#213, achievements_page.hpp): eleven milestones counted from the training's records in the
+    // background; the Training page's part "Achievements", last, its card under the Today part's, Home's line the day
+    // a level is earned.
+    std::unique_ptr<AchievementsPage> achievements_;
     // The positions played with a goal that come back in the day's review (#208, played_positions.hpp), and the Today
     // part's card "Play a position"; the game against an engine makes and grades their cards.
     std::unique_ptr<PlayedPositionsPage> played_;

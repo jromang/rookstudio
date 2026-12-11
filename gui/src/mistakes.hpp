@@ -295,6 +295,9 @@ struct GuessRecord {
 };
 void appendGuessRecord(const std::filesystem::path& folder, const GuessRecord& record);
 [[nodiscard]] std::optional<GuessRecord> lastGuessRecord(const std::filesystem::path& folder);
+// Every game guessed, in the order guessed (the achievements' good guesser, #213); a line that does not read left out
+// and said, as lastGuessRecord() says it.
+[[nodiscard]] std::vector<GuessRecord> readGuessRecords(const std::filesystem::path& folder);
 
 // ---------------------------------------------------------------------------
 // The sessions on the Board page (view_mistakes.cpp, view_guess.cpp)

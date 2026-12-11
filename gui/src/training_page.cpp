@@ -267,7 +267,9 @@ void TrainingPage::drawReviewNext(bool enter) {
 
 bool TrainingPage::due() {
     if (boardSession()) return true;  // a training session holds the Board (#76, #80–#82)
-    return reviewDay().due() > 0;     // the day's review, every kind (#80)
+    for (auto* k : kinds_)
+        if (k->homeNews()) return true;  // a line of a kind's own: an achievement earned today (#213)
+    return reviewDay().due() > 0;        // the day's review, every kind (#80)
 }
 
 void TrainingPage::drawHome() {
@@ -275,6 +277,9 @@ void TrainingPage::drawHome() {
     for (auto* k : kinds_) k->drawHomeLine();
     // The day's review (#80): one count for every kind, a click reviewing them all.
     drawReviewHome();
+    // The kinds' own lines after it: a level of an achievement earned today (#213).
+    for (auto* k : kinds_)
+        if (k->homeNews()) k->drawHomeNews();
 }
 
 void TrainingPage::drawReviewHome() {
@@ -425,6 +430,8 @@ void TrainingPage::drawToday() {
             }
         }
     }
+    // The kinds' strips under the cards, the part's width: the achievements' card (#213).
+    for (auto* k : parts()) k->drawTodayStrip();
     ImGui::Dummy(ImVec2(0, px(4)));
     // What a kind offers to start under the cards (the puzzles' choice): Enter starts it once one of its choices was
     // clicked, or when nothing is due.

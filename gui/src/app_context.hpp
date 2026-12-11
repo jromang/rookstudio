@@ -18,9 +18,9 @@
 // repertoires' training asks on it, the views and the pages offered once, the Training page among the program's pages,
 // the clock the training is scheduled by, the repairs of the errors a module says.
 // A module's context is the facets it needs (TvContext, ArenasContext, BotContext, PuzzlesContext, MistakesContext,
-// GuessContext, CoursesContext, CalculationContext, EndgamesContext, VisionContext, RepertoireTrainingContext,
-// TrainingPageContext); App answers them all (AppContext, by App::ModulesContext, app_chess.cpp), and a test only
-// those of the module it builds, with a fake of its own, without App.
+// GuessContext, CoursesContext, CalculationContext, AchievementsContext, EndgamesContext, VisionContext,
+// RepertoireTrainingContext, TrainingPageContext); App answers them all (AppContext, by App::ModulesContext,
+// app_chess.cpp), and a test only those of the module it builds, with a fake of its own, without App.
 //
 // Each method says what a module needs, in its words, not which member of App gives it. The facets hold only what the
 // modules out of App need now, and grow with those that follow: a facet a module does not ask for is none of its fake's
@@ -92,8 +92,19 @@ enum class PageId;
 using PaletteAdd = std::function<void(std::string, std::string, std::function<void()>)>;
 
 // The parts of the Training page, in their order (#117): Today, then the part of each kind of training that has one.
-// Calculation (#211) right after the puzzles (point 1 of batch 8's decisions).
-enum class TrainingPart { Today, Courses, Puzzles, Calculation, Collections, Mistakes, GuessMoves, Endgames, Vision };
+// Calculation (#211) right after the puzzles (point 1 of batch 8's decisions); Achievements (#213) last.
+enum class TrainingPart {
+    Today,
+    Courses,
+    Puzzles,
+    Calculation,
+    Collections,
+    Mistakes,
+    GuessMoves,
+    Endgames,
+    Vision,
+    Achievements
+};
 
 namespace context {
 
@@ -881,6 +892,16 @@ class ExerciseSearches {
     [[nodiscard]] virtual std::optional<ExerciseSearchGlance> exerciseSearch(const std::string&) const { return {}; }
 };
 
+// The Chess space's Home page, where a level of an achievement earned today says itself once (#213): shown, and
+// whether it is the page shown.
+class HomePage {
+   public:
+    virtual ~HomePage() = default;
+
+    virtual void showHomePage()                      = 0;
+    [[nodiscard]] virtual bool homePageShown() const = 0;
+};
+
 }  // namespace context
 
 // What Lichess TV asks of the program (lichess_tv_page.hpp).
@@ -983,6 +1004,13 @@ class CalculationContext : public virtual context::Program,
                            public virtual context::Mistakes,
                            public virtual context::CalcSources {};
 
+// What the achievements ask of the program (achievements_page.hpp, #213).
+class AchievementsContext : public virtual context::Program,
+                            public virtual context::Clock,
+                            public virtual context::Training,
+                            public virtual context::FairPlay,
+                            public virtual context::HomePage {};
+
 // What the endgames against the tables and the mates ask of the program (endgames_page.hpp).
 class EndgamesContext : public virtual context::Program,
                         public virtual context::Clock,
@@ -1052,6 +1080,7 @@ class AppContext : public TvContext,
                    public GuessContext,
                    public CoursesContext,
                    public CalculationContext,
+                   public AchievementsContext,
                    public EndgamesContext,
                    public VisionContext,
                    public RepertoireTrainingContext,

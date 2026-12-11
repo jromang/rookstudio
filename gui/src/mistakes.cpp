@@ -926,9 +926,9 @@ void appendGuessRecord(const fs::path& folder, const GuessRecord& r) {
     (void)appendJsonLine(folder / "games.jsonl", line);
 }
 
-std::optional<GuessRecord> lastGuessRecord(const fs::path& folder) {
+std::vector<GuessRecord> readGuessRecords(const fs::path& folder) {
     const auto file = folder / "games.jsonl";
-    std::optional<GuessRecord> out;
+    std::vector<GuessRecord> out;
     std::size_t unread = 0;  // lines of another type than expected (#136): left out, said in the console
     forEachJsonLine(file, [&](const nlohmann::json& j) {
         try {
@@ -949,7 +949,7 @@ std::optional<GuessRecord> lastGuessRecord(const fs::path& folder) {
             r.seconds_good  = j.value("seconds_good", 0);
             r.hints         = j.value("hints", 0);
             r.theory        = j.value("theory", 0);
-            if (r.max > 0) out = r;
+            out.push_back(std::move(r));
         } catch (const std::exception&) {
             ++unread;
         }
@@ -959,6 +959,13 @@ std::optional<GuessRecord> lastGuessRecord(const fs::path& folder) {
                                     "{}: {} lines could not be read and were left out", unread, file.string(), unread),
                                 true);
     return out;
+}
+
+std::optional<GuessRecord> lastGuessRecord(const fs::path& folder) {
+    auto all = readGuessRecords(folder);
+    for (auto it = all.rbegin(); it != all.rend(); ++it)
+        if (it->max > 0) return std::move(*it);
+    return std::nullopt;
 }
 
 }  // namespace fcg

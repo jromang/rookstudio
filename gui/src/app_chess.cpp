@@ -31,6 +31,7 @@
 #include <study/scan_board.hpp>
 #include <tour/files.hpp>
 
+#include "achievements_page.hpp"
 #include "analysis_projects_page.hpp"
 #include "app_context.hpp"
 #include "assistant_service.hpp"
@@ -118,6 +119,12 @@ class App::ModulesContext final : public AppContext {
         return app_.page_ == Page::Play && app_.play_part_ == 1 && app_.online_part_ == 1;
     }
     bool homeShown() const override { return app_.page_ == Page::ChessHome; }
+    // The Home page, where a level of an achievement earned today says itself once (#213).
+    void showHomePage() override {
+        app_.page_ = Page::ChessHome;
+        app_.followPage();
+    }
+    bool homePageShown() const override { return app_.page_ == Page::ChessHome; }
 
     // The databases' pages.
     CrosstableStore& crosstables() override { return app_.crosstableStore(); }
@@ -879,6 +886,7 @@ void App::initChessModules() {
     guessing_        = std::make_unique<GuessPage>(*modules_context_);
     courses_         = std::make_unique<CoursesPage>(*modules_context_);
     calculation_       = std::make_unique<CalculationPage>(*modules_context_);
+    achievements_      = std::make_unique<AchievementsPage>(*modules_context_);
     played_            = std::make_unique<PlayedPositionsPage>(*modules_context_);
     endgames_        = std::make_unique<EndgamesPage>(*modules_context_);
     vision_          = std::make_unique<VisionPage>(*modules_context_);
@@ -889,7 +897,7 @@ void App::initChessModules() {
         *modules_context_,
         std::vector<TrainingKind*>{rep_training_.get(), puzzles_.get(), collections_.get(), mistakes_.get(),
                                    guessing_.get(), courses_.get(), calculation_.get(), endgames_.get(), vision_.get(),
-                                   played_.get()});
+                                   played_.get(), achievements_.get()});
 }
 
 void App::lineOnBoard(const std::string& start_fen, const std::vector<chess::Move>& moves,
@@ -1081,6 +1089,7 @@ void App::pollChess() {
     guessing_->poll();         // guessing the moves: a game drawn at random, the theory, the engine's searches (#81)
     courses_->poll();          // a course's question: its clock (#130)
     calculation_->poll();      // a calculation exercise: the engine's searches, its verdict (#211)
+    achievements_->poll();     // the achievements: counted in the background as the pages come into sight (#213)
     pollHunt();                // exercises drawn from a database: what the search found, its state kept (#212)
     pollTablesDownload();      // the Syzygy tables' download: its end, the tables loaded again (#82)
     vision_->poll();           // board vision: the coordinates' thirty seconds, the blindfold game (#82)

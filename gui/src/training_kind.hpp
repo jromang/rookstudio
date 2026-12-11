@@ -66,6 +66,13 @@ class TrainingKind : public BoardSession {
     virtual void drawTodayCards(TodayCards&) {}
     virtual void drawTodayChoice(bool&) {}
     virtual void addCommands(const PaletteAdd&, const std::string&) {}
+    // A strip of its own under the Today part's cards, the part's width, before what the kinds offer to start (the
+    // achievements' card, #213).
+    virtual void drawTodayStrip() {}
+    // A line of its own on the Home page's "In progress", whether a session holds the Board or not (a level of an
+    // achievement earned today, #213): whether it has one now, and the line, drawn after the day's review's count.
+    [[nodiscard]] virtual bool homeNews() { return false; }
+    virtual void drawHomeNews() {}
 
     // Its share of the day's review, for a kind whose cards come back (guessing and board vision have none): its place
     // in the queue (the order "Review all" takes the kinds in); its cards due today and after; the steps "Review all"

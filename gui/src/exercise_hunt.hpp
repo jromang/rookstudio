@@ -13,7 +13,7 @@
 // commentary's facts of the best move and its line. Without ImGui; view_exercise_hunt.cpp draws it.
 //
 // The measure behind the estimate (Lichess's January 2013 database, CC0, its first 100 games, Gaia 4.5.1 on one
-// thread): 3.5 s a game, about 0.75 exercise a game.
+// thread, these rules): 2.8 s a game, about 0.9 exercise a game.
 
 #include <atomic>
 #include <condition_variable>

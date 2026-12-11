@@ -62,7 +62,8 @@ const std::array<AchievementInfo, ACHIEVEMENTS> CATALOGUE = {{
      "endgames",
      N_("Endgames mastered"),
      N_("without a fault"),
-     N_("The endgames of the Endgames part won or held once against the tables without a fault nor a hint."),
+     N_("The endgames of the Endgames part won or held once against the tables without a fault and without help: no "
+        "move taken back, nor the hint's move, nor the tables' line shown."),
      {6, 12, 18}},
     {Achievement::Mistakes,
      "mistakes",

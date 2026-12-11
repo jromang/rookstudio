@@ -139,26 +139,23 @@ inline constexpr const char* Endgames           = "endgames-against-the-tables";
 inline constexpr const char* EndgameTables      = "tables-for-the-endgames";
 inline constexpr const char* Mates              = "mates";
 inline constexpr const char* Vision             = "board-vision";
-// Batch 8 (mockup M27): the ladder of hints (#209). Its section comes with the batch's guide commit, which adds it to
-// allTopics() then.
+// Batch 8 (mockup M27): the ladder of hints (#209).
 inline constexpr const char* Hints              = "hints-one-step-at-a-time";
-// Guessing a live game's next move (#210): its section comes with the guide commit too, then in allTopics().
+// Guessing a live game's next move (#210).
 inline constexpr const char* LiveGuess          = "guessing-a-live-games-next-move";
 // The courses (#130): annotated games asking "What would you play?", the endgame lessons; the author's questions
-// written in the notation. Their sections come with the guide commit too, then in allTopics().
+// written in the notation.
 inline constexpr const char* Courses            = "courses";
 inline constexpr const char* CourseQuestions    = "a-question-of-yours-in-the-notation";
-// A position played out against the engine with a goal, each move graded (#208): its section comes with the guide
-// commit too, then in allTopics().
+// A position played out against the engine with a goal, each move graded (#208).
 inline constexpr const char* PlayingPosition    = "playing-a-position";
-// Calculation (#211): candidate moves, then whole lines typed without moving the pieces, checked by the engine. Its
-// section comes with the guide commit too, then in allTopics().
+// Calculation (#211): candidate moves, then whole lines typed without moving the pieces, checked by the engine.
 inline constexpr const char* Calculation        = "calculation";
 // Exercises drawn from a database's games (#212): the panel under the list, the search in the background, the
-// collection it fills. Its section comes with the guide commit too, then in allTopics().
+// collection it fills.
 inline constexpr const char* DatabaseExercises  = "exercises-from-a-database";
 // The achievements (#213): eleven milestones of the training, three levels each, counted from its records; Home's line
-// and the Today card. Its section comes with the guide commit too, then in allTopics().
+// and the Today card.
 inline constexpr const char* Achievements       = "achievements";
 inline constexpr const char* YourNames          = "your-names";
 inline constexpr const char* PlayPage           = "the-play-page";

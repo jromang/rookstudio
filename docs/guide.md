@@ -406,7 +406,7 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | The study Board | The previous, the next game of the list it came from |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd> | An event's game on the study Board | Save it and open the next one to type; the game before, after, in round and board order |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | The study Board | The position's diagram into the clipboard, as an image |
-| <kbd>Alt</kbd>+<kbd>H</kbd> | The study Board | Unfold the game's headers (a hint during a game against an engine) |
+| <kbd>Alt</kbd>+<kbd>H</kbd> | The study Board | Unfold the game's headers (during an exercise or a game against an engine: the next hint) |
 | <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | The study Board | The Notation, Analysis, Tree, References, Questions and Endgames tabs |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | The study Board | The assistant comments the move |
 | <kbd>Alt</kbd>+<kbd>C</kbd> | While a lesson is recorded | A new chapter; <kbd>Enter</kbd> keeps its title, <kbd>Escape</kbd> its default name |
@@ -439,21 +439,39 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Enter</kbd> | A repertoire's *Training* tab | Start the training of the repertoire shown |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>→</kbd> <kbd>←</kbd>, <kbd>Enter</kbd> | The openings catalogue | Choose a family or a variation; open the family, back to the families; show the variation on the Board page |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | The openings catalogue | Search a name or moves; take out the moves added to the repertoire |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | A training session | A hint, "I don't know", stop |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | A training session | The next hint, "I don't know", stop |
 | <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A training session | The next position, or again after a wrong answer; take back a move added to the repertoire |
 | <kbd>Enter</kbd> | The Training page | Review all; or start the puzzles once one of their choices was clicked |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | A series of puzzles | A hint, "I don't know", stop |
+| <kbd>Enter</kbd> | The Training page's courses | Resume the latest course in progress |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Escape</kbd> | A course's question | The next hint (the author's first), stop |
+| <kbd>←</kbd> <kbd>→</kbd>, <kbd>End</kbd> | A course's question | Through the moves read before it; back to the question |
+| <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd> | A course's answer | The next question; through the annotator's variation shown, or the game |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd>, <kbd>Delete</kbd> | A question being written in the notation | Keep it; leave the move as it was; remove the question (no field being written) |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | A series of puzzles | The next hint, "I don't know", stop |
 | <kbd>Enter</kbd>, <kbd>→</kbd> | A series of puzzles | The next puzzle, or again after a wrong answer; the solution a move at a time |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | An exercise of your mistakes | A hint, "I don't know", stop |
+| <kbd>Enter</kbd>, <kbd>Backspace</kbd>, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Calculation, the candidates | Add the move typed; take the last one away; the candidates are in |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>↑</kbd> <kbd>↓</kbd> | Calculation, the lines | The next line, the one before; the verdict at the line's end |
+| <kbd>Shift</kbd> held, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Calculation, the lines | The position at the end of the line in focus (a tap: 2 seconds); check |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Escape</kbd> | Calculation | The moment, then the idea; stop (while the engine checks: back to the lines) |
+| <kbd>Enter</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Home</kbd> | Calculation, the verdict | Another exercise; through the line shown; back to the exercise |
+| <kbd>Enter</kbd> | The Collections part | Open the collection chosen |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | A collection's page | Solve its exercises (only the missed, when chosen); back to the collections |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | The *Draw exercises…* panel | Start the search in the background; close the panel |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Space</kbd>, <kbd>Escape</kbd> | An exercise of your mistakes | The next hint, "I don't know", stop |
 | <kbd>Enter</kbd> | An exercise of your mistakes | The next exercise, or again after a wrong answer |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | Guessing the moves | The game goes on at once after a score; stop |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>P</kbd> | Guessing the moves | The next hint; a pause to analyse, again (or Escape): back to the question |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> | Guessing the moves, a guess worth 0 or 1 | A second try; show the game's move |
+| <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> | The Board following a live game | Guess its next move, on or off |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | The Training page's endgames | Choose an endgame once one was clicked; play it |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Escape</kbd> | An endgame against the tables | Take back a move, the right move, stop |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Escape</kbd> | An endgame against the tables | Take back a move, the next hint (the right move at the last step), stop |
 | <kbd>Enter</kbd> | An endgame against the tables | After a fault: take it back; at the end: again, or the next |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | Board vision | Start, go on; stop |
 | <kbd>Enter</kbd> | The Play page | Play a game against the engine chosen |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | A game against an engine | Take back your last move; a hint |
-| <kbd>Enter</kbd> | A game against an engine | Confirm *Resign…*; resume a game kept when RookStudio closed; once it is over, review it |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | A game against an engine | Take back your last move; the next hint |
+| <kbd>Enter</kbd> | A game against an engine | Confirm *Resign…*; resume a game kept when RookStudio closed; once it is over, review it (with a goal: play the position again) |
+| <kbd>Escape</kbd>, <kbd>Enter</kbd> | A move held by the warning | Think again; play it anyway |
+| <kbd>Escape</kbd> | A position played with a goal | Give up the goal |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | The Play page, on Lichess | Accept the challenge received, else seek a game; call the seek or the challenge back |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | A game on Lichess | Send the correspondence move waiting, confirm *Resign…*; take back the move waiting or made in advance |
 | <kbd>Enter</kbd> | The Play page, Lichess's tournaments | Join the arena or the Swiss tournament shown (the first time: allow it on Lichess) |
@@ -545,9 +563,10 @@ A view's **Home** page gathers the view's pages in cards, what runs first:
   Lichess](#on-lichess)), your Lichess bot online and its game (see [A Lichess bot](#a-lichess-bot)), your engines
   serving lichess.org's analysis board (see [Your engine on lichess.org](#your-engine-on-lichessorg)), the game's
   analysis, the position's, an import, the assistant (its download, its model
-  loaded, *Unload*), a series of puzzles, a session of exercises, a game guessed, an endgame or a vision exercise under
-  way, and what the day's review has
-  due, in one count, a click reviewing it all (see [The day's review](#the-days-review)).
+  loaded, *Unload*), a series of puzzles, a session of exercises, a course, a calculation exercise, a game guessed, an
+  endgame or a vision exercise under way, the search for exercises in a database, and what the day's review has
+  due, in one count, a click reviewing it all (see [The day's review](#the-days-review)); under it, once, a level of an
+  achievement earned today (see [Achievements](#achievements)).
 
 The search button at the top, or Ctrl+K, finds a command, a game, a database.
 
@@ -2518,7 +2537,9 @@ its names (see [Players, annotators, sources and teams](#players-annotators-sour
 [Tournaments and crosstables](#tournaments-and-crosstables)).
 *Export…*, after the count of the games, makes the chosen game or the filter's games a page to replay, an animated GIF, a
 PDF or a PGN file, the players' names from the table of names written in it if asked (see
-[Exporting and printing](#exporting-and-printing)).
+[Exporting and printing](#exporting-and-printing)). *Draw exercises…*, in the list's bar, has the engine find in the
+background the positions of these games where one move wins or saves the game, a collection to solve (see [Exercises
+from a database](#exercises-from-a-database)).
 
 ### Choosing games
 
@@ -3252,16 +3273,18 @@ the moves your databases play most first where the repertoire has several. Play 
 (its letters, then Enter). During the question, the tree, the engines and your notes are hidden; they come back with
 the answer.
 
-- **Alt+H**: a hint, the square of the piece to play in blue (H alone begins a move of the h-pawn).
+- **Alt+H**: the next hint (see [Hints, one step at a time](#hints-one-step-at-a-time)): the moment (how many moves
+  the repertoire has here), the idea, the piece ringed in blue, the move (H alone begins a move of the h-pawn).
 - **Space**: "I don't know", and the move is shown.
 - **Escape**: stop. What was answered is kept; the next session goes on with what is still due.
 
-Each answer is graded by itself, with no button to press: right at the first try, *good*; right after a hint or after
-more than 20 seconds, *hard*; wrong, or "I don't know", *again*. A right answer shows the repertoire's comment on the
-move and when the position comes back; the next one comes on Enter, or on its own after a second (the *…* beside
-changes it, and the mouse on the answer holds it). A wrong one shows your repertoire's move on its squares, in green:
-*Retry* (Enter) asks it again; *See the tree here* shows the position with the Tree tab; *Add … to the repertoire*
-makes the move you played a second answer accepted there (Ctrl+Z takes it back).
+Each answer is graded by itself, with no button to press: right at the first try, *good*; right after the moment, the
+idea or the piece of a hint, or after more than 20 seconds, *hard*; right after the move was shown, wrong, or "I don't
+know", *again*. A right answer shows the repertoire's comment on the move and when the position comes back; the next one
+comes on Enter, or on its own after a second (the *…* beside changes it, and the mouse on the answer holds it). A wrong
+one shows your repertoire's move on its squares, in green: *Retry* (Enter) asks it again; *See the tree here* shows the
+position with the Tree tab; *Add … to the repertoire* makes the move you played a second answer accepted there (Ctrl+Z
+takes it back).
 
 At the end: the counts, the moves you missed (a click shows the position, with your repertoire's move) and *Review
 the … missed positions now*.
@@ -3499,27 +3522,138 @@ Openings and Lichess, in the views *Study* and *Everything*. A view you made bef
 Home page offers once to add the page to the view shown (*Add it to …*, or *Not now*), and Ctrl+K *Training* leads
 there meanwhile.
 
-Its title has seven parts: **Today** (the day's review, the kinds of exercises, the puzzles to start), **Puzzles** (the
-same choice of puzzles, Lichess's database kept on your disk, your results by theme), **Collections** (your own
-exercises, see [Collections of exercises](#collections-of-exercises)), **My mistakes** (see [Your
-mistakes as exercises](#your-mistakes-as-exercises)), **Guess the moves** (see [Guessing the
-moves](#guessing-the-moves)), **Endgames** (see [Endgames against the tables](#endgames-against-the-tables) and
-[Mates](#mates)) and **Vision** (see [Board vision](#board-vision)). A card for each kind of exercise leads to its part.
-Everything works offline; what goes to Lichess is said where you choose it.
+Its title has ten parts: **Today** (the day's review, the kinds of exercises, the puzzles to start), **Courses**
+(annotated games that ask what you would play, and the endgame lessons, see [Courses](#courses)), **Puzzles** (the
+same choice of puzzles, Lichess's database kept on your disk, your results by theme), **Calculation** (your candidate
+moves and your whole lines, see [Calculation](#calculation)), **Collections** (your own exercises, see [Collections of
+exercises](#collections-of-exercises), and those drawn from a database's games, see [Exercises from a
+database](#exercises-from-a-database)), **My mistakes** (see [Your mistakes as exercises](#your-mistakes-as-exercises)),
+**Guess the moves** (see [Guessing the moves](#guessing-the-moves)), **Endgames** (see [Endgames against the
+tables](#endgames-against-the-tables) and [Mates](#mates)), **Vision** (see [Board vision](#board-vision)) and
+**Achievements** (milestones across the kinds, see [Achievements](#achievements)). A card for each kind of exercise
+leads to its part; *Play a position*, after the card of *Guess the moves*, takes the Board
+page's position to the Play page, to play it against an engine with a goal (see [Playing a
+position](#playing-a-position)). Every exercise gives its hints the same way (see [Hints, one step at a
+time](#hints-one-step-at-a-time)). Everything works offline; what goes to Lichess is said where you choose it.
 
 ### The day's review
 
 *To review today* counts what each kind of training has due today, each with its spaced repetition (FSRS), in one
-queue: the mistakes of your games (see [Your mistakes as exercises](#your-mistakes-as-exercises)), the positions of your
-repertoires (their training stays on the Openings page, see [Training a repertoire](#training-a-repertoire)), the
-puzzles and the endgames you missed. *Review all* (Enter) takes them one after the other on the Board page: your
-mistakes due, the positions due of each repertoire, the puzzles to review, then the endgames. At the end of each, *Next: …* (Enter) goes on, *Back to
-the Training page* (Escape) stops there; what was answered is kept. Beside the button, the time it should take, from the
-pace of your answers; under it, what comes back tomorrow and within three days. When mistakes or puzzles are due with
-other kinds, *Only my mistakes* and *Only the puzzles* review them alone.
+queue: the mistakes of your games (see [Your mistakes as exercises](#your-mistakes-as-exercises)), with the moves
+missed in a guided visit and the moves of *Guess the moves* left without a point, the positions of your repertoires
+(their training stays on the Openings page, see [Training a repertoire](#training-a-repertoire)), the puzzles and the
+endgames you missed, the questions of the courses you missed (see [Courses](#courses)), the positions where a game
+played with a goal went wrong (see [Playing a position](#playing-a-position)) and the calculation exercises you missed
+(see [Calculation](#calculation)). *Review all* (Enter) takes them one after the other on the Board page: your mistakes
+due, the positions due of each repertoire, the puzzles to review, the endgames, the course questions, the moments of
+the played positions, then the calculation exercises. At the end of each, *Next: …* (Enter) goes on, *Back to the
+Training page* (Escape) stops there; what was answered is kept. Beside the button, the time it should take, from the
+pace of your answers; under it, what comes back tomorrow and within three days. When mistakes, puzzles or calculation
+exercises are due with other kinds, *Only my mistakes*, *Only the puzzles* and *Only the calculation exercises* review
+them alone.
 
 The Home page's *In progress* has the same count (*35 to review today · Review all*), a click reviewing it all; so
 does Ctrl+K *Review all*.
+
+### Hints, one step at a time
+
+An exercise that offers a hint gives it as a ladder of four steps: **the moment**, how critical the position is (*Your
+opponent just went wrong: one move wins decisively.*, *Only one move keeps the advantage.*, *There is a mate in 2
+moves.*); **the idea** (*A fork, with check.*); **the piece**, its square ringed in blue on the board; **the move**, its
+two squares in blue (in an endgame and in a game against an engine, a green arrow). Alt+H, the button (*A hint ·
+Alt+H*) or Ctrl+K *The next hint* climbs one step; the button then names what the next one gives (*Again · Alt+H (the
+idea)*), and says *The move is shown* at the top. The steps shown stay in the column, those to come by their title
+alone, greyed; under them, what the next steps cost. A step with nothing to say is passed over. H alone begins a move
+of the h-pawn: the hint is under Alt.
+
+The steps come from what each exercise knows, never from a language model: a puzzle's Lichess themes, and the capture
+not to take back at once, else the commentary's facts of its solution; a mistake's review (what your move cost in the
+game, the facts of the review's best line, else its kind in *What to work on*); a repertoire's moves (how many it has
+there, an important move said, the facts of the move, else your note when it does not name the move); the tables'
+verdict and how many moves keep it, then the endgame's own idea; the analysis engine's lines, a second's search on one
+thread, in a game against an engine and while guessing the moves.
+
+What the steps cost depends on the exercise:
+
+- **Puzzles and collections**: after the moment or the idea, a puzzle you solve counts as solved but hard, and your
+  rating does not rise (in a Lichess batch, its answer goes unrated); after the piece or the move, it is missed. In the
+  day's review, solved after the moment or the idea, it is graded *hard*. Races have no hint.
+- **Woodpecker**: the moment and the idea leave the puzzle right in the cycle; the piece and the move make it missed
+  there.
+- **Your mistakes and a repertoire's training**: the moment, the idea and the piece make the answer *hard*; the move
+  makes it *again*, and it comes back soon.
+- **Endgames**: no piece step, the move being the tables'; the moment and the idea are free, the move means that the
+  endgame is no longer done without help.
+- **A game against an engine**: three hints a game; a position where you open the ladder counts as one, whatever
+  steps you climb there, written in the game.
+- **Guessing the moves and the courses**: a point off the move's points for each step shown, never below zero.
+- **Calculation**: the moment and the idea only, never the piece nor the move; a point off the total each.
+
+No hint is given while one of your games is played live on Lichess.
+
+### Courses
+
+The **Courses** part turns an annotated game into a lesson: the game goes on with its annotator's comments and
+variations, and stops at their moments to ask *What would you play?* No engine judges: any legal move is taken, then
+the game's move and what the annotator says of it are shown.
+
+**What there is.** *In progress* lists the games begun, the latest first, each with its questions answered and its
+points (*4 questions of 9 · 6 points of 18*) and when it was last played: *Resume* (Enter, for the latest) goes on
+where it stopped, *Review* asks the missed questions of a game finished. *Shipped with RookStudio* has three books of
+the public domain, their moves checked, their variations turned into algebraic notation, their texts in English:
+Morphy's games annotated by Löwenthal (1860), Capablanca's *Chess Fundamentals* (1921) and Lasker's *Common Sense in
+Chess* (1896); a click goes on with the first game not done. *The endgame lessons* explain the positions of the
+eighteen endgames of the Endgames part one by one, three games a lesson, to be played against the tables there; each
+endgame of that part has its *lesson ›* link. *Your annotated games*: *A file or a database…* studies a PGN file (all
+its games, in order), a game of a database (the right click on it in the game list, *Study as a course*) or the Board
+page's game (Ctrl+K *Study as a course*). The Today part's card resumes the latest course in progress.
+
+**Where it stops.** *Stops*: *at the annotator's moments* (a move of the game with a comment, a symbol !, ?, !!, ??,
+!? or ?!, a variation in its place, or a question of its author's, see [A question of yours in the
+notation](#a-question-of-yours-in-the-notation)), *at every move of White*, *at every move of Black*, or *at the
+author's questions only*, which a game with questions of its author proposes. The assistant's comments are no
+annotator's. *Clock*: *none*, or *2 minutes per question*; an author's question with a clock of its own keeps it, and a
+question whose time runs out counts as missed. Changed during a course, the choices hold for its games; on the part,
+for the next courses.
+
+**A question** takes the Board page, its column becoming the course's, as the puzzles do. The column reads the moves
+since the last question with their comments (← and → go through them on the board, End comes back to the question, a
+click on a move shows its position), then asks *What would you play?*, with the side to move and the points. Play your
+move on the board, or type it. The game's move is worth all the question's points (2, unless its author said
+otherwise); the first move of one of the annotator's variations in its place, half of them (rounded down), unless it
+is marked ? or ??; any other move, nothing. A hint (Alt+H) gives the author's hint first when the question has one,
+then the idea, the piece and the move (see [Hints, one step at a time](#hints-one-step-at-a-time)), each a point off.
+The engine, the tree and your notes are hidden during the question.
+
+**The answer**: your move and the game's, the points, and what the annotator says of the game's move (the author's
+solution text in its place). When your move is in the annotator's variations, the column says so, and whether it is
+marked as a mistake; otherwise *The annotator says nothing of your move*: it stays on the board in orange while the
+game goes on with its own, and *The game's move on the board* shows that one. Under *The annotator's variations here:*,
+*Play it* plays each on the board, ← and → going through it. *Next* (Enter) goes on; *Ask again* asks the question
+once more, for practice, your first answer's points kept; Escape stops, and what was answered is kept.
+
+At the game's end: its points, a table of its questions with your answers, their points and hints, and *Review the 3
+missed questions* (as many as missed); *The next game* (Enter) when the course has more. A question left without a
+point comes back in the day's review (see [The day's review](#the-days-review)), graded by its points when it is asked
+again: all of them *good*, some *hard*, none *again*. Each game's progress is kept in the profile's `courses` folder,
+a file per game with its PGN, so that it resumes even without its source; nothing leaves the machine. Ctrl+K has
+*Courses*, *Study as a course*, *Resume the course: …*, *Endgame lesson: Lucena* and the other lessons, *Course: …* for
+each book, and *Course: a PGN file…*.
+
+### A question of yours in the notation
+
+On the study Board, the right click on a move of the game (not of a variation) offers *Ask a question here…*, or *Edit
+the question…* once it has one; Ctrl+K too. The move becomes a question when the game is studied as a course. A box
+under the moves gives its *Points* (2 at first, 99 at most); a *Hint (costs a point)*, shown before the ladder's steps;
+a *Solution text*, shown after the answer in place of the move's comment (empty, the comment is the solution); a *Clock
+(seconds)* (empty, the course's clock, if any). *Keep* (Enter) writes it, *Cancel* (Escape) leaves the move as it was,
+*Remove the question* (Delete, while no field is being written) takes it away; Ctrl+Z undoes each. A blue “?” before
+the move marks it in the notation.
+
+The question is written in the move's comment, as `[%rs question 2 "The king is weak" time=60]`: the points, the
+hint, then the solution text (`solution="…"`) and the clock, in any order. Another program keeps it in the comment, or
+leaves it out; the PGN stays readable. A game with questions of yours proposes *at the author's questions only* when it
+is studied as a course (Ctrl+K *Study as a course · the author's questions*).
 
 ### Puzzles
 
@@ -3559,7 +3693,9 @@ opponent's move just played in pale green. Play your move on the board, or type 
 plays the opponent's replies, the rest of the solution. During the question the engine, the tree and your notes are
 hidden, and so are the puzzle's themes.
 
-- **Alt+H**: a hint, the square of the piece to play in blue; the puzzle then counts as missed.
+- **Alt+H**: the next hint (see [Hints, one step at a time](#hints-one-step-at-a-time)); after the moment or the idea,
+  the puzzle solved counts as hard and leaves your rating as it is; after the piece (its square ringed in blue) or the
+  move, it counts as missed.
 - **Space**: "I don't know"; the solution is shown and the puzzle counts as missed.
 - **Escape**: stop; what was answered is kept.
 
@@ -3574,7 +3710,8 @@ the position with the solution); *Review the 3 now* (as many as missed) asks the
 Training page* leaves.
 
 **Your rating** is RookStudio's own, computed with Glicko-2 as Lichess computes its puzzle ratings: a puzzle solved at
-the first try, without a hint, is won against the puzzle's rating. It starts from your Lichess puzzle rating when your
+the first try, without a hint, is won against the puzzle's rating; solved after the moment or the idea of a hint, it
+leaves the rating as it is. It starts from your Lichess puzzle rating when your
 account is linked, else at 1500, and moves fast while it is new; results of offline puzzles cannot go back to Lichess.
 *Your puzzles*, the Puzzles part's last card, says how you do over a period (see [Your puzzles](#your-puzzles)).
 
@@ -3591,9 +3728,10 @@ linked meanwhile, and the token it replaces is revoked.
 
 *Get a batch · 50 puzzles* asks Lichess for fifty puzzles of the theme and the difficulty chosen. The batch is kept on
 your disk: it is solved offline too, over as many series as you like (*Resume · N left*). *Rated* or *Unrated, to
-try* is sent with each answer. At the batch's end, its answers go to Lichess in one request, which brings the next
-batch; your Lichess rating moves then, and the page says when the last answers were taken. Lichess asks programs not
-to download its collection through these requests: the database is there for that.
+try* is sent with each answer; a puzzle solved after the moment or the idea of a hint goes unrated. At the batch's
+end, its answers go to Lichess in one request, which brings the next batch; your Lichess rating moves then, and the
+page says when the last answers were taken. Lichess asks programs not to download its collection through these
+requests: the database is there for that.
 
 When Lichess cannot take the answers they stay on the disk, said with what to do: too many requests (429), sent again
 by themselves a minute later, even if RookStudio was closed meanwhile; the network down, sent again a minute later;
@@ -3657,6 +3795,65 @@ shows its position and its solution); *Another* (Enter), *Review the 4 now*, *Ba
 puzzle goes to the day's review; the one cut by the end of time does not. Ctrl+K has *Race: timed, 3 min* and the
 others. The races are kept in the profile's `puzzles/races.jsonl`.
 
+### Calculation
+
+The **Calculation** part asks for whole lines where the puzzles ask for the first move: the moves you would consider,
+your candidates, then each one calculated to its end, both sides' moves typed without moving the pieces, and what you
+make of the position there; the analysis engine checks it all at the end.
+
+**The choice.** *From*: *Lichess puzzles of 3 moves or more* (the puzzles of the database on your disk whose solution
+has 3 moves or more for you, of Lichess's themes *long* and *veryLong*, near your puzzle rating, never one tried
+before), *a collection* (see [Collections of exercises](#collections-of-exercises)) or *your mistakes* (see [Your
+mistakes as exercises](#your-mistakes-as-exercises)); without the database, the part says that its download is in the
+Puzzles part. *How*: *the candidates only*, *the candidates then the lines* (proposed), or *a blind line*, one line from
+the start without the candidates. *Start* (Enter). *Your exercises* counts those tried, those solved and the points, and
+lists the last six. Ctrl+K has *Calculation*, *A calculation exercise* and *A blind line*.
+
+**An exercise** takes the Board page, its steps named at the top of the column. The board shows the position, the
+opponent's last move said over it; it takes no move, and the engine, the tree and your notes are hidden until the
+verdict.
+
+1. *Which moves would you consider?* Type each candidate (its first letter opens the move field, in your notation's
+   letters or in English ones), Enter after each, five at most; a click on a candidate takes it away, Backspace takes
+   the last one. *My candidates are in* (Ctrl+Enter).
+2. *Calculate each candidate to its end*: a field for each, the whole line, both sides' moves one after the other, their
+   numbers optional, the candidate typed again at its head or not. Tab and Shift+Tab go from a line to the next (Enter
+   too); ↑ and ↓ in a field choose the verdict at its end, *mate*, *White wins*, *equal* or *White loses* (Black's when
+   you play Black), and a line that ends in `#` says *mate* by itself. A move that cannot be played is said in its place
+   (*34.Ne2 cannot be played here*, or which piece, when two can) and holds the check back; Escape leaves a field, its
+   text kept, and stops the exercise outside one. The board does not move: Shift held alone shows the position at the
+   end of the line in focus while it is held, a tap shows it for two seconds, and so does *Show the end of the line ·
+   Shift*; the Shift of a capital letter does nothing. *Check* (Ctrl+Enter); *Back to the candidates*.
+3. *The verdict*. While the engine checks, a bar says how far it is (*7 positions of 10 · about 3 s left*); Escape
+   goes back to the lines. Then: the candidates, how many of the good moves you found and whether the best is among
+   them, the others with what they lose; each line with its title in colour (*right to the end*, *your line stops at
+   …*, *right, but not your verdict*) and its points; where it stopped, the engine's better move and its line (*White
+   does not take: …*); its end and the engine's verdict against yours (*You thought: Black wins.*). *On the board*
+   shows the position where a line was weighed, *The engine's line* plays the engine's; ← and → go through it, Home
+   comes back to the exercise. *Another exercise* (Enter), *Back to the Training page* (Escape).
+
+With *the candidates only*, the lines are left out; with *a blind line*, the one line is typed from the start, its
+first move weighed as a candidate.
+
+**The judge** is the analysis engine, on one thread, in a process of its own: two seconds and five lines on the
+exercise's position while you type the candidates, then about a second a position. Once nothing has been typed for a
+moment, it searches ahead the positions your lines will need, and says nothing before the verdict. A good move is within
+0.3 pawn of the best; when the best mates, a move that mates too. A line is followed move by move, your moves good and
+the opponent's the best defence (within 0.3 pawn of the engine's best; when the best keeps a win of 2 pawns or more, any
+reply that keeps a win; when mated, a defence that lasts as long), up to its first move that is not. Your verdict is
+weighed at the end of the line, or where it stopped: *mate* needs a mate; *wins*, a mate or +1.00 and more; *equal*,
+within 2 pawns and no mate; *loses*, a mate against you or −1.00 and less. The evaluations are those of the side you
+play.
+
+**The points**: 1 a good move found among the candidates, 1 more for the best (a blind line's first move: 2 at most);
+for each line, 1 a right move, 3 at most, all 3 for a line right to a mate or a stalemate, and only when its verdict is
+right. A hint (Alt+H, during the candidates or a blind line) gives the moment and the idea only, never the piece nor
+the move, and takes a point off the total. An exercise with less than half its points is missed: it comes back in the
+day's review from the next day, as a calculation again (see [The day's review](#the-days-review)), graded *again* if
+missed again, *hard* with a hint or under three quarters of its points, else *good*. Each exercise answered is a line
+of the profile's `calculation/results.jsonl`, the missed ones' cards are in `calculation/cards.json`; nothing leaves
+the machine.
+
 ### Collections of exercises
 
 The **Collections** part keeps your own exercises. *Import exercises…* (Ctrl+O, a file dropped on the Training page, or
@@ -3670,15 +3867,80 @@ Ctrl+K *Import exercises…*) reads a file in the background, with *Cancel*:
 
 Before anything is kept, it says what it read and the lines it left out, with their number and why (an illegal bm, a
 king missing): correct them in the file and import it again, and only the new positions enter. *Its misses go to
-review* sends the missed exercises to the day's review; it is unchecked first, for a suite of tests. The list gives
-each collection's exercises, results and cards; its ⋯ menu solves it, renames it (F2), exports it as EPD or PGN,
+review* sends the missed exercises to the day's review; it is unchecked first, for a suite of tests (ticked first for
+the exercises drawn from a database, see [Exercises from a database](#exercises-from-a-database)). The list gives each
+collection's exercises, results and cards; its ⋯ menu opens it, solves it, renames it (F2), exports it as EPD or PGN,
 resets its results or deletes it (Del): a bar says what goes, and Ctrl+Z gives it back.
+
+**A collection's page** (Enter on it, a double click, or *Open* in its ⋯ menu) lists its exercises in a table of six
+columns: *Game* (its number in its database; a click opens the game on the Board page at the exercise's move), *The
+move* to find, *It…* (*wins* or *saves*), *The best · the next* (the two evaluations, and the next move), *In the game*
+(*found*, or *missed:* and the move the player chose) and *Themes*, as chips. Above it: the count (*931 exercises, the
+search continues* while its search runs), *Solve · Enter*, *Only the missed* (those the player missed in the game: the
+table and *Solve* take them alone) and *Export…*: EPD writes each move to find as bm and the themes' keys in c0 (in c1
+after a comment); PGN writes each game up to the position from its database, the move played there and the solution as
+its variation (the position alone when the database is gone). Escape, or *‹ Collections*, goes back to the list.
 
 A collection is solved from the Puzzles part: *Where from* *A collection*, then *How*: a series of 20 in its order from
 where it stopped, or a race, its exercises mixed. A written solution decides; without one, and for am, the analysis
 engine judges: 2 seconds on the position, 2 after your move, right within 0.3 pawn of the best (0.5 for am), as for
-your mistakes. A race with a clock leaves out the exercises the engine judges. Collections leave your rating alone.
-They are kept in the profile's `puzzles/collections` folder.
+your mistakes. A race with a clock leaves out the exercises the engine judges. A hint costs as in the puzzles (see
+[Hints, one step at a time](#hints-one-step-at-a-time)): after the moment or the idea, an exercise solved is no longer
+right at the first try in the collection's results; after the piece or the move, it is missed. Collections leave your
+rating alone. They are kept in the profile's `puzzles/collections` folder.
+
+### Exercises from a database
+
+Any database of yours holds exercises: positions of its games where one move wins, or saves the game, found by the
+engine in the background and gathered into a collection (see [Collections of exercises](#collections-of-exercises)).
+*Draw exercises…*, in the game list's bar beside *Report*, on the database's own page, or in Ctrl+K on the Databases
+page, opens a panel under the list, which stays yours meanwhile. It takes the games chosen in the list, else the
+filter's, else all the games of the database (*Draw exercises · the 1,240 games of the filter*). A database read
+without a copy has none: import its games into one first. Escape closes the panel.
+
+- **Which**: *One move wins clearly*: the best move +2 or more, the next +0.5 at most, just after a mistake of the
+  opponent's that gave 2 pawns or more (the side to move's best now, against its view of the position before the
+  opponent's move). *One move saves the game*: the best −0.5 or more, the next −2 at most, no mistake needed. A move
+  that wins with no mistake just before it is neither, even when every other move loses: it carries on what was won
+  before. Left out: a recapture on the square the opponent's move just took, and an escape from check with three legal
+  moves or fewer.
+- **Where**: from move 10, *both sides* or *your names' side* (see [Your names](#your-names)).
+- **Engine**: the analysis engine with its library's options, in processes of one thread each, a hash of 64 MB, the
+  analysis mode on, a new game for each game. Each position is screened at 100,000 nodes with two lines; those the
+  screen keeps are confirmed at 1,000,000 nodes, two lines again. Its threads are chosen from the computer's share:
+  the tournaments, the Board page, a Lichess bot, the analysis projects and the searches of novelties keep their cores
+  first, the search takes what they leave, and a process waits while there is none.
+- **What it takes**: an estimate from RookStudio's own measure, 2.8 s a game on one thread and about 90 exercises for
+  100 games (54 wins and 36 saves on the first 100 games of Lichess's database of January 2013); the time is for the
+  threads chosen. With your names' side alone, only your games count, and half as many exercises.
+- **The result**: a collection named after the database and the games (*Exercises · Lichess, January 2013 · Elo
+  1800*: the filter's words, or how many games were chosen), filled as the search goes. Its exercises are solved as the
+  other collections' are, the engine's move the one to find; their misses go to the day's review (*Its misses go to
+  review*, ticked first).
+
+*Start, in the background* (Enter) begins it. Its card then takes the panel's place: *The search for exercises runs*
+(or *is paused*, *waits while the Board analyses*, *waits: a game is played live*, *waits for a free core*), a bar, the
+games done, the exercises found and the time left (*1,240 games of 17,018 · 931 exercises · about 1 h 55 min left*,
+from its own pace once a few games are done), *Pause* (then *Resume*), *Cancel (what is found stays)*, *Solve those
+already found* and *The collection*. Home's *In progress* has its line, a click leading back to the card, with
+*Cancel*; Ctrl+K has *The search for exercises: pause* (or *resume*), *The search for exercises: cancel* and *The
+search for exercises: solve those already found*.
+
+The search waits while the Board page analyses (the analysis, or a game's), and while one of your games on Lichess
+locks the aids (see [Fair play](#fair-play)); paused, it lets its engines go. One search runs at a time: another
+database's panel says which one runs, with *Its collection* and *Cancel it (what is found stays)*. Closing RookStudio
+stops it, and it goes on where it was at the next start, a game under way gone through again, nothing found twice; its
+state is kept in the profile's `exercise-hunt.json`. An engine that fails pauses it, with the reason; deleting its
+collection stops it. At the end, a notice says how many exercises were found and where, and the log keeps the counts
+after each filter: the games and positions searched, those where one move decides, those left without the recaptures
+and the forced escapes, those kept for the confirmation, the exercises (wins and saves) and those missed in the game,
+and the engine's time.
+
+Each exercise keeps its game (its database, its number, the move, the players, event, date and result), what its move
+does, the best move's evaluation and the next one's with that move, the move played in the game, the engine's line,
+and four themes at most, from the commentary's facts of the best move and its line: Lichess's puzzle themes where one
+fits (*Fork*, *Pin*, *Hanging piece*, *Mate in 2*…) and a few of RookStudio's own (*Check*, *Queen won*, *Mate
+threat*…), a check first. Nothing leaves the machine.
 
 ### Woodpecker
 
@@ -3689,12 +3951,13 @@ collection, whole or its first exercises. One set is under way at a time.
 
 The first cycle has no target: it measures. Each cycle mixes the order; its clock counts the time spent on the puzzles,
 not the pauses: Escape pauses it, and Home's line or the Puzzles part takes it up where it stopped. A missed puzzle
-shows its solution and comes back at the next cycle; it does not go to the day's review. At a cycle's end: the
-cycles' times and right ones, and the next target (half of the last, never under 10 seconds a puzzle) after two days
-of rest, proposed and never imposed; Home says when the next cycle is ready. A cycle that holds its target with 95 %
-right ends the set. The sets wait on the Collections part with their cycles: *Resume*, *Restart* (a new cycle 1),
-*Delete…* (Ctrl+Z gives it back). Your rating stays as it is. The sets are kept in the profile's `puzzles/woodpecker`
-folder.
+shows its solution and comes back at the next cycle; it does not go to the day's review. Alt+H gives the hints (see
+[Hints, one step at a time](#hints-one-step-at-a-time)): their moment and idea leave a puzzle right in the cycle, their
+piece and move make it missed. At a cycle's end: the cycles' times and right ones, and the next target (half of the
+last, never under 10 seconds a puzzle) after two days of rest, proposed and never imposed; Home says when the next cycle
+is ready. A cycle that holds its target with 95 % right ends the set. The sets wait on the Collections part with their
+cycles: *Resume*, *Restart* (a new cycle 1), *Delete…* (Ctrl+Z gives it back). Your rating stays as it is. The sets are
+kept in the profile's `puzzles/woodpecker` folder.
 
 ### Your mistakes as exercises
 
@@ -3723,15 +3986,17 @@ is searched by the review's engine at the review's settings (one thread, its num
 it is right when it loses 0.3 pawn at most against the review's best, or keeps a win the review would not mark. The
 engine, the tree and your notes are hidden during the question.
 
-- **Alt+H**: a hint, the square of the piece to play in blue.
+- **Alt+H**: the next hint (see [Hints, one step at a time](#hints-one-step-at-a-time)): the moment (what your move
+  cost in the game), the idea, the piece ringed in blue, the move.
 - **Space**: "I don't know"; the review's move is shown.
 - **Escape**: stop; what was answered is kept.
 
-Each answer is graded by itself, as a repertoire's position is: right at the first try, *good*; right after a hint or
-after more than 20 seconds, *hard*; wrong, *again*. Right: the review's line and your game's, what the review said of
-your move, and when the exercise comes back; *Open the game at this move* opens it on the Board page. Wrong: your move
-in orange, the review's move as a green arrow, and what the engine found after yours; *Retry* (Enter) plays it again
-without counting again; a missed exercise comes back a few exercises later, then the next day.
+Each answer is graded by itself, as a repertoire's position is: right at the first try, *good*; right after the moment,
+the idea or the piece of a hint, or after more than 20 seconds, *hard*; right after the move was shown, or wrong,
+*again*. Right: the review's line and your game's, what the review said of your move, and when the exercise comes back;
+*Open the game at this move* opens it on the Board page. Wrong: your move in orange, the review's move as a green arrow,
+and what the engine found after yours; *Retry* (Enter) plays it again without counting again; a missed exercise comes
+back a few exercises later, then the next day.
 
 The exercises due count in the day's review (see [The day's review](#the-days-review)), *Only my mistakes* reviews them
 alone; Ctrl+K has *Review my mistakes* and *Exercises from my mistakes*. A position your repertoire trains is not taken
@@ -3753,21 +4018,64 @@ are kept, and come back with them if you add the name again.
 **Guess the moves** replays a game of your databases from one side: at each of its moves, you guess the one played.
 The engine scores each guess against the game's move: *as the game* 3 points; *as good* by the engine (0.2 pawn worse
 at most, or better) 2; *playable* (0.5 pawn worse at most) 1; else none. It is the analysis engine, on one thread, a
-second a move; the game's move is searched while you think.
+second a search: the question's position (its two best moves) and the game's move while you think, then your guess.
 
 *A game at random* draws one from the database chosen, through a filter: the game list's quick filter (players, event,
-an ECO code, a year) and the players' Elo. Choose your side, then *Start · a random game* (Enter). With *The moves of
-theory pass by themselves* (kept for the next time), the guessing starts where the game leaves the moves many games of
-your databases played (their opening tree). *The Board page's game* guesses the game shown from its position, for the
+an ECO code, a year) and the players' Elo. Choose your side, then *Start · a random game* (Enter). The moves many games
+of your databases played (their opening tree) are theory: with *The moves of theory pass by themselves* (kept for the
+next time), the guessing starts where the game leaves them; unticked, they are asked all the same, but not counted
+(*theory (in your databases): not counted*). *The Board page's game* guesses the game shown from its position, for the
 side to move: Ctrl+K *Guess the moves* on the Board page.
 
 The game takes the Board page, its column becoming the guessing's; the game is not changed, and its later moves are not
 shown. After each guess: your move as a blue arrow, the game's as a green one, the points and both evaluations; the game
 goes on by itself after a moment (Enter at once), the opponent's answer played, and the next move is yours. Under it:
-each guess and its points, and the score so far. At the end: your points, how many guesses were the game's move, the
-pawns lost a move on average, and the moves that cost you most (a click shows their position); the whole game is on the
-board, ← and → go through it. Each game guessed is kept in the profile's `guess` folder; the Training page shows the
-last one's points.
+each guess and its points; at the top, the score so far and its percent.
+
+**A guess worth 0 or 1** that is not the game's move shows why: the guess played, its squares in orange, the engine's
+answer in red, and *Why:* that answer and the line after it, four moves at most, with the evaluation, and what the
+guess loses when it is a mate or material (*Why: 20…Qxf6 21.Kh1 Kf8 22.Rxd7 (−5.99)*). *A second try* (Enter) plays
+another move in its place, worth its points less one, 2 at most; the same move again is refused. *Show the move*
+(Space) shows the game's move, the first guess keeping its points. A move worth nothing in the end, shown or after a
+second try that failed, comes back in the day's review as a move missed in the guided visit does (see [The day's
+review](#the-days-review)): the position before the game's move, the game's move or one as good to find; a position
+that has its card already keeps it.
+
+**A hint** (Alt+H) climbs the ladder (see [Hints, one step at a time](#hints-one-step-at-a-time)), from the question's
+search: a point off the move for each step shown. When the game's move is not the engine's best, the ladder leads to
+the game's move, without the moment. **A pause** (P, or *Pause · analyse · P*) opens the Analysis tab and the engine on
+the question's position, the game's next moves still hidden; the moves played meanwhile are the analysis's, not the
+game's, and ← and → go through them. P again, or Escape, comes back to the question (*Back to the guessing · P*); the
+time of the pause is not counted, and a live game of yours on Lichess ends it.
+
+At the end: the percent of the points and its word, *Master* from 90 %, *Expert* from 80, *Strong club player* from 70,
+*Club player* from 55, else *Beginner* (no Elo estimate: the points are not calibrated to one); your points, how many
+guesses were the game's move, the pawns lost a move on average, the time, pauses left out; the tactical moves found of
+those met, the losing mistakes, the second tries and how many succeeded (a move as good as the game's, or the game's),
+the hints, and the moves of theory not counted; then the moves that cost you most, a first try mended by a second among
+them (a click shows their position). A tactical move is a game's move that is the engine's best, the next best 1.5 pawns
+worse or more, and neither a recapture on the square just taken nor an escape from check with three moves or fewer:
+found when your guess scored 2 or 3. A losing mistake is a guess that loses 2 pawns or more against the game's move, or
+turns a win into a draw or a draw into a loss. The whole game is on the board, ← and → go through it; Enter or Escape
+goes back to the Training page. Each game guessed is kept in the profile's `guess` folder with these counts; the
+Training page shows the last one's percent and word.
+
+### Guessing a live game's next move
+
+While the Board page follows a live game (*Follow on the board*, from a broadcast's mosaic, Lichess TV or a followed
+player's games), *Guess the next move · Shift+Alt+G* in its column, Shift+Alt+G or Ctrl+K *Guess the next move* turns
+the guessing on. A move played on the board at the game's last position is then your guess of the next one: shown in
+blue, never entered into the game, and changeable until the move arrives; a move at another position is refused (*Back
+to live first*). When the move comes, the analysis engine scores the guess in the background with the scale of guessing
+the moves (as played 3, as good 2, playable 1), about a second on each position, on one thread (*Played: 12.Ng3 · you:
+12.Bc2 · as good by the engine (12.Bc2 +0.11, 12.Ng3 +0.12) · 2 points*); a guess that was the move played has its 3
+points without the engine. Moves that come faster than the engine weighs them wait, four at most, the oldest left out
+beyond, and the strip says so.
+
+The strip counts this game's guesses, those as played and their points, and the round's guesses, kept with the
+broadcast in the profile's `guess/live.json`. A click on *on*, Shift+Alt+G again or Ctrl+K *Stop guessing the next
+move* turns it off; so does the end of the following, or a game of yours going live on Lichess. It needs an analysis
+engine; nothing more is asked of Lichess. Shift+Alt+G is a key of *Settings* > *Keys*.
 
 ### Endgames against the tables
 
@@ -3778,8 +4086,9 @@ rook and two pawns against rook. *Pieces and queen*: queen against rook, queen a
 against bishop, bishop against knight. Each says what it asks (*mate*, *win* or *hold the draw*) and where you stand:
 *to do*, *done*, *done in 9 (the tables: 7)* for a mate, *to do again* after a fault. One the tables at hand cannot
 answer is greyed, its pieces said (see [Tables for the endgames](#tables-for-the-endgames)); hover one for the idea that
-wins or holds it. A click plays it; then ↑ and ↓ choose another and Enter plays it. Ctrl+K has *Endgame: Lucena* and the
-others.
+wins or holds it. A click plays it; then ↑ and ↓ choose another and Enter plays it. *lesson ›*, at the end of each row,
+opens its lesson in the Courses part, its positions explained one by one (see [Courses](#courses)); the part's card on
+Today counts them (*18 lessons in Courses*). Ctrl+K has *Endgame: Lucena* and the others.
 
 **An endgame** takes the Board page, its column becoming the endgame's, as the puzzles do; the game on the board waits
 among the recent games. You play from your side; the tables answer each move with the one that resists the longest
@@ -3788,7 +4097,9 @@ fewest good answers). Above the question: the tables' verdict now (*The tables: 
 mate when Lichess knows them, else the moves at most before a capture or a pawn move.
 
 - **Ctrl+Z**: take back your last move and the tables' answer.
-- **Alt+H**: the right move, as a green arrow; the endgame then counts as done with help.
+- **Alt+H**: the next hint (see [Hints, one step at a time](#hints-one-step-at-a-time)): the moment (the tables' verdict
+  and how many moves keep it: *A win: 3 moves keep it.*), the endgame's idea, then the right move as a green arrow. The
+  moment and the idea are free; after the move, the endgame counts as done with help.
 - **Start again**: back to the start. **Escape**: stop.
 
 Each move is judged at once. One that turns a win into a draw, or a draw into a loss, is a fault: the tables answer,
@@ -3864,6 +4175,59 @@ the pieces moving, then a question: which piece is on a square they changed? Cli
 writes it (*N* a white knight, *n* a black one, *-* an empty square); the board then shows the position after the moves.
 Ten lines a series.
 
+### Achievements
+
+The **Achievements** part, the last of the Training page, makes milestones of your training across its kinds: eleven
+achievements of three levels each, *bronze*, *silver* and *gold*, each a figure to aim at (other programs call them
+badges). Its title counts the levels earned (*12 achievements of 33*, then those of each medal). A row for each gives
+what it counts, its three thresholds as medals, filled once earned (under the mouse, when it was earned, or what is
+still missing), and where you stand: a bar to the next level and a few words (*best series 19 · 6 more for silver*,
+*12 of 18*, *not yet*), what is left said once you are three quarters of the way.
+
+- **Puzzle series at the first try** (10, 25, 50): your longest run of puzzles of a series, offline, each one right at
+  the first try without a hint. Lichess's puzzles online and the day's review are passed over, and any other answer
+  ends the run; races, collections and Woodpecker keep figures of their own.
+- **Puzzle rating** (1600, 1900, 2200): RookStudio's rating of your offline puzzles as it is now (see
+  [Puzzles](#puzzles)), not your Lichess rating.
+- **Woodpecker** (1, 3, 7): the cycles finished, every set counted (see [Woodpecker](#woodpecker)).
+- **Endgames mastered** (6, 12, 18): the endgames of the Endgames part won or held once against the tables without a
+  fault and without help (a move taken back, the move of a hint, *See the win*), of their eighteen.
+- **My mistakes understood** (25, 100, 250): the exercises of your mistakes that you know.
+- **Repertoire learnt** (50, 200, 500): the positions of your repertoires that you know, every repertoire counted.
+- **Games reviewed** (10, 50, 200): your own games, under your names (see [Your names](#your-names)), that have a
+  review, made on the Board page or in the background, as *My mistakes* finds them.
+- **Good guesser** (1, 5, 20): games of *Guess the moves* with 70 % of their points or more: *Strong club player*,
+  *Expert* or *Master*.
+- **Courses finished** (1, 5, 20): games of a course with every question answered, the endgame lessons' too.
+- **Calculation** (10, 50, 200): calculation exercises solved, with half their points or more; an exercise solved
+  again counts once.
+- **Regularity** (7, 30, 100): your longest run of training days in a row. A training day is the day's review's, from
+  4 a.m. to 4 a.m., with at least one answer of any kind: puzzles and races, collections, Woodpecker, endgames, your
+  mistakes, your repertoires, games guessed, courses, calculation, positions played with a goal, board vision. Your
+  run of now, said beside it, goes on while today has no training yet.
+
+An exercise or a position you know is one you have answered right since it was new, or since you last missed it:
+past its first learning steps in the spaced repetition. Missed again, it is no longer known until you answer it right.
+A level reached is earned for good: it is never taken back, even when its figure falls back (a rating that drops). At
+the first count, the levels already reached are given at once, without a word.
+
+**On the Today part**, a strip under the cards gives the last level earned and when (*Endgames mastered · silver (12
+without a fault) · yesterday*), *the nearest*, the level you are closest to, by the share of the way from your level
+to the next (*the nearest: Games reviewed, silver · 48/50*), and *12 of 33 · all the achievements*; a click leads to
+the part. **On the Home page**, a level earned today says itself once in *In progress* (*New achievement: Endgames
+mastered, silver (12 without a fault)*, with *· and 2 more* when several came the same day): a click opens the part
+and the line goes, else it goes at the next training day. No sound, no window; it waits while one of your games is
+played live on Lichess.
+
+*Hide the achievements* takes them off the Home page and the Today part: they are still counted, and the part stays,
+with *Show the achievements* to bring them back. Ctrl+K has *Achievements* and *Hide the achievements*, or *Show the
+achievements*.
+
+Everything is counted on your computer, in the background, from the records your training already keeps, each time
+the Training page or the Home page comes into sight; nothing leaves the machine, and no account is needed. The
+profile's `achievements.json` keeps the levels earned and when, whether they are hidden, what Home has said, and the
+training days seen: a day once counted stays, since some records keep only their last day.
+
 ## The Play page
 
 The **Play** page has two parts: *Against an engine*, a game against an engine of your library played on the Board
@@ -3899,6 +4263,13 @@ The choice is kept for the next game: once made, *Play* (Enter) is all it takes.
 - **The handicap**: what the engine gives at the start: nothing, its f-pawn, its b-knight, its a-rook (castling on that
   side with it) or its queen; a man it does not have where it starts is greyed, and Chess960 has none. *Taking a move
   back* (allowed unless unticked) and *Hints* (3 a game) are handicaps too, counted.
+- **The warning**: *Warn me before a losing move*, off at first, holds a move that loses 2 pawns or more against the
+  best, or changes the result to expect, before the engine sees it (see [The game against an
+  engine](#the-game-against-an-engine)). It is greyed while one of your games is played on Lichess, and a game on
+  Lichess, rated or casual, never has it (fair play). Ctrl+K *Warn me before a losing move*, or *Stop warning me before
+  a losing move*.
+- **The goal**: *None: a game*, or a position to play out with a goal, each of your moves graded (see [Playing a
+  position](#playing-a-position)).
 
 The game counts in the core budget (the engine's threads, as for a game played from the board); the page says when the
 machine is full.
@@ -3907,7 +4278,7 @@ machine is full.
 
 *Play* takes the game to the Board page, in a view for study: the board turned to your side, the clocks running in the
 players' strips (the engine's with its strength), and over the column the game's card: whose move it is, *Offer a
-draw*, *Resign…*, *Take back · Ctrl+Z*, *Hint · Alt+H*, *Stop*.
+draw*, *Resign…*, *Take back · Ctrl+Z*, *Hint · Alt+H (3 left)*, *Stop*.
 
 - Play your moves on the board, or type them: a move's first letter opens the field, Enter plays it.
 - **The aids are hidden until the end**: the Analysis, Tree, References and Questions tabs, the analysis (Alt+A), the
@@ -3916,8 +4287,19 @@ draw*, *Resign…*, *Take back · Ctrl+Z*, *Hint · Alt+H*, *Stop*.
   the game, which is then marked *with aids*.
 - *Take back* (Ctrl+Z) takes back your last move and the engine's answer, or your move while the engine thinks, the
   clocks as they were before it: counted, and written in the game.
-- *Hint* (Alt+H): at your move, the analysis engine's move after a second's search, as a green arrow; three a game,
-  counted and written in the game.
+- *Hint* (Alt+H): at your move, the ladder of hints from a second's search of the analysis engine (see [Hints, one
+  step at a time](#hints-one-step-at-a-time)): the moment, the idea, the piece ringed in blue, then the move as a green
+  arrow, Alt+H again for each step. Three positions a game: the steps climbed in one count as one hint, written in the
+  game.
+- **The warning before a losing move**, when chosen on the Play page: while you think, the analysis engine weighs
+  every legal move, on one thread, and stops while the engine plays. A move you play goes to the engine unless it
+  loses 2 pawns or more against the best, or turns a win into a draw or a loss, or a draw into a loss (a win above 90 %
+  of the chances, a draw between 30 and 70 %, a loss under 10 %, so that a small change does not cross a line); a move
+  that keeps a win is never held. A held move stays as an orange arrow, and a band over the board says what it loses
+  and the engine's answer (*12.Bg5 loses a piece: 12…hxg5.*): *Think again · Esc* takes it back, the warning counted;
+  *Play it anyway · Enter* plays it, and the game says *Played despite the warning.* after it. A move played before
+  the search is deep enough waits for it 1.5 seconds at most (*Your move is weighed before the engine sees it…*), your
+  clock running. The card counts the warnings so far.
 - *Offer a draw*: the engine answers with its next move. It takes the draw when it is being mated or stands clearly
   worse, or when it stands no better once 20 moves are played; a move from its openings declines it.
 - *Resign…* asks for Enter, or a second click, within a few seconds; *Stop* ends the game without a result, saved as it
@@ -3931,11 +4313,11 @@ your clock running when it is your move: *Back to the game* brings it back.
 ### After the game
 
 At the end, the aids come back, and the card says how the game ended (*Draw: threefold repetition at move 34*),
-against what and how: the strength, your colour, the clock, the takebacks, the hints, with or without aids. The game
-is saved into the database **My games against engines**, made at the first game, with its settings in its tags:
-`Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
-`player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, with the start position), `Takebacks`, `Hints`,
-`Aids`. Ctrl+S puts it back there after a change.
+against what and how: the strength, your colour, the clock, the takebacks, the hints, the warnings, with or without
+aids. The game is saved into the database **My games against engines**, made at the first game, with its settings in
+its tags: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`), `Openings` (`repertoire Najdorf`, `database Mine`,
+`databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, with the start position),
+`Takebacks`, `Hints`, `Warnings` (when the warning was on), `Aids`. Ctrl+S puts it back there after a change.
 
 - *Review it* (Enter): the game's analysis, as Alt+G does (see [The review of a game](#the-review-of-a-game)); once it
   is reviewed, your mistakes in it become exercises (see [Your mistakes as exercises](#your-mistakes-as-exercises))
@@ -3945,9 +4327,61 @@ is saved into the database **My games against engines**, made at the first game,
 - *Close*: the game stays on the board as any game.
 
 Under it, **your games against that engine at that level**: won, drawn and lost, those with aids apart and not
-counted, and where you lost the last one (*a rook endgame*), with whether it is among your exercises. The next level
-is chosen there or on the Play page: nothing goes up by itself. Each game is also a line of the profile's
-`play/games.jsonl`.
+counted, those where a move was held by the warning and the positions played with a goal counted apart, and where you
+lost the last one (*a rook endgame*), with whether it is among your exercises. The next level is chosen there or on
+the Play page: nothing goes up by itself. Each game is also a line of the profile's `play/games.jsonl`.
+
+### Playing a position
+
+A position of your games, of a study or of a book can be played out against the engine with a goal, each of your moves
+graded at once against the engine's best. Ctrl+K *Play this position against the engine* on the Board page, or the Today
+part's card *Play a position*, opens the Play page with the Board page's position, you playing the side to move. Its
+card **The goal** proposes one once the analysis engine has looked at the start for a second, on one thread: from +3 for
+you, *Win*; from +1, *Keep the advantage*; else *Hold the draw*. One click changes it, or its span (*Over*), and *None:
+a game* plays an ordinary game; *Play* (Enter) starts. A goal needs an engine for the analysis, and Chess960 has none.
+
+- **Win**: to the mate, or a win the tables on your disk confirm; played to the end. Failed by a draw or a loss, or
+  when the evaluation stays below +1 for 3 of your moves in a row.
+- **Keep the advantage**, over 4, 8, 12 (proposed) or 20 of your moves, or to the end: reached once they are played
+  with the evaluation still +1 or more after the last, or by a win before; failed below +1 for 3 moves in a row, below
+  +1 at the end, or by a draw or a loss.
+- **Hold the draw**, over the same spans: reached by a draw, by rule or agreed, by a win, or once the moves are played
+  with the evaluation still −1 or more after the last; failed by a loss, below −1 for 3 moves in a row, or below −1 at
+  the end.
+
+The evaluation is the analysis engine's after each of your moves. To the end, *Keep the advantage* is reached by a win
+and *Hold the draw* by a draw or a win.
+
+It is played as any game against an engine (see [The game against an engine](#the-game-against-an-engine)), always with
+its three hints. While you think, the analysis engine weighs every move, on one thread, never while the engine plays; a
+move played before it could judge it waits for it 1.5 seconds at most. The column shows the goal, how far it is (*4 of
+12 moves*), the evaluation at the start, a warning while you are below the line (*below +1 for 2 of 3 moves*), and a row
+for each of your moves: its grade, *the best*, *excellent*, *good*, *inaccuracy*, *mistake* or *blunder*, and the pawns
+it lost, with *The best: 11.O-O-O (+2.80)* from an inaccuracy on; then what it changed, and what the engine's answer
+changed, only when a fact changes: a threat of mate, material, a fork, a threat to win a piece, a pin made or lifted,
+castling and the king's shelter, passed, isolated, doubled and backward pawns, a lead in development, a rook on an open
+file or the seventh rank, a knight on an outpost (*Pins the knight on f6 to the queen on e7.*). The grade is the
+review's judgment (see [The review of a game](#the-review-of-a-game)): the chances a move costs against the best, 5
+points an inaccuracy, 10 a mistake, 15 a blunder, or what it costs the position; the engine's own move is the best, a
+move losing less than 2 points excellent, the others good. What changed comes from the commentary's facts, without a
+language model. A move played before the engine could weigh it is *not graded*. Ctrl+Z takes a move back, counted, its
+grade gone; Escape (*Give up the goal · Esc*, in place of *Stop*) ends the game there, saved as it is, its moves graded.
+Once the goal is decided, the game stops.
+
+At the end: the goal reached or not, and why (*below +1 for 3 of your moves in a row (moves 9 to 11 of the goal)*); the
+evaluation at the start and after your last move; your accuracy, as a game's review measures it; the count of each
+grade, the hints and the takebacks; *What changed, in short*; and *To review*, your mistakes and blunders. *Play again
+from here* (Enter) plays the same start with the same goal and span against the same engine, *Open the game on the
+Board* closes the end, *Review it* analyses the game. The game is kept with your other games against engines, tagged
+`Goal` (`keep the advantage, 12 moves`, `win, to the end`) and `GoalResult` (`reached`, `not reached`), and counted
+apart in the level's results (*2 positions played with a goal, counted apart: 1 reached*); closing RookStudio during
+it keeps its goal and its grades for the next launch.
+
+The position before each mistake or blunder becomes a card of the day's review (see [The day's
+review](#the-days-review)), one a position, kept in the profile's `play/positions.json`: it comes back on its day,
+played from there against the engine with the same goal over 4 moves (a *Win* is reached when the evaluation is still
++3 or more after them), graded *good* when the goal is reached without a mistake or a hint, *hard* with one, *again*
+when it is not reached.
 
 ### On Lichess
 

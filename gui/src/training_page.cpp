@@ -444,7 +444,8 @@ void TrainingPage::drawReviewCard(bool& enter) {
     if (day.due() == 0) {
         wrapped(day.kinds.empty()
                     ? TR("Nothing yet: the positions of your repertoires (the Openings page), the mistakes of your "
-                         "games and the puzzles and endgames you miss come back here, each on its day.")
+                         "games, the puzzles, endgames, course questions and calculation exercises you miss and the "
+                         "positions that went wrong in a game with a goal come back here, each on its day.")
                     : TR("Nothing more today."),
                 true);
     } else {

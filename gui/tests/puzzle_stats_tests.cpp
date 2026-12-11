@@ -156,3 +156,18 @@ TEST_CASE("puzzle stats: periods kept by their keys, each starting so many train
     CHECK(statsPeriodStart(StatsPeriod::Month, today) == today - 29 * DAY);
     CHECK(statsPeriodStart(StatsPeriod::All, today) == 0);
 }
+
+TEST_CASE("puzzle stats: a puzzle solved after a hint is tried, not right at the first try, as the rating counts it") {
+    const int64_t today = 1'800'000'000;
+    std::vector<PuzzleResult> results;
+    results.push_back(answer("a", today + 60, true, 1600, {"fork"}));
+    auto hinted  = answer("b", today + 120, true, 1600, {"fork"});
+    hinted.hints = 2;  // the moment and the idea: solved, but hard (#209)
+    results.push_back(hinted);
+    const auto day = puzzleStats(results, today, {});
+    CHECK(day.played == 2);
+    CHECK(day.won == 1);
+    REQUIRE(day.themes.size() == 1);
+    CHECK(day.themes[0].tried == 2);
+    CHECK(day.themes[0].won == 1);
+}

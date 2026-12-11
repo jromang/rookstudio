@@ -61,7 +61,9 @@ std::string resultText(const LiveResult& r) {
 
 std::string App::liveGuessLock() const {
     if (!board_broadcast_)
-        return TR("Only while the Board follows a broadcast's game: Follow on Board, from the broadcast's mosaic.");
+        return TR(
+            "Only while the Board follows a live game: Follow on the board, from a broadcast's mosaic, Lichess TV "
+            "or a followed player's games.");
     return training_->lock();  // a game of the user's live on Lichess: fair play
 }
 

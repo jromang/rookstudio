@@ -103,7 +103,7 @@ std::vector<StatsLine> finish(std::unordered_map<std::string, Gathered>& by_key)
 
 void add(Gathered& g, const PuzzleResult& r) {
     ++g.line.tried;
-    g.line.won += r.win ? 1 : 0;
+    g.line.won += r.win && r.hints == 0 ? 1 : 0;  // right at the first try without a hint, as the rating counts
     g.line.rating_sum += r.rating;
     g.ratings.push_back(r.rating);
 }
@@ -121,7 +121,7 @@ PuzzleStats puzzleStats(const std::vector<PuzzleResult>& results, int64_t from, 
         stats.last = std::max(stats.last, r.at);
         if (r.at < from) continue;
         ++stats.played;
-        stats.won += r.win ? 1 : 0;
+        stats.won += r.win && r.hints == 0 ? 1 : 0;
         ratings.push_back(r.rating);
         stats.history.push_back(i);
         for (const auto& t : r.themes) add(themes[t], r);

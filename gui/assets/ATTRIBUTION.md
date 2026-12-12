@@ -201,6 +201,15 @@ commit 5b44d719), under the **GNU General Public License, version 2 or any later
 
 The move sounds are made by the program as it runs (`gui/src/sound.cpp`): no sound file is shipped.
 
+## Voices (`voices/<lang>-<voice>.opus`)
+
+The voices of the moves said aloud, a man's and a woman's in each language of the interface, were made once by the
+RookStudio project with Qwen3-TTS (https://github.com/QwenLM/Qwen3-TTS, Apache-2.0) by `tools/voices/make_voices.py`
+from `tools/voices/phrasebook.json`: each voice designed from a description by Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign,
+then every clip spoken by a clone of it made with Qwen/Qwen3-TTS-12Hz-1.7B-Base. The models are not shipped and
+nothing runs them in the program; the clips they made, the words of the phrasebook and the packs are under the
+program's license.
+
 ## Starter repertoires (`repertoires/*.pgn`)
 
 Written for RookStudio from the lines of Lichess's chess-openings (https://github.com/lichess-org/chess-openings,

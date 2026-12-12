@@ -312,14 +312,73 @@ turns them on (off at first), with their *Volume*; then each sound is ticked whe
 - the sounds: *A move* (a knock), *A capture* (heavier), *A check* (sharper), *The clock running low* (two ticks, once a
   game, under a tenth of your time or ten seconds; not at a fixed time a move, nor without a clock) and *The end of the
   game* (two soft falling notes); *Try* plays each;
-- the places: *Live, big screen* (the game followed, as before), *Study Board* (the moves played and gone through
-  forward; off at first), *Against an engine*, *On Lichess* and *Training*.
+- the places: *Live, big screen* (the game followed, as before, and a broadcast's game followed on the Board),
+  *Study Board* (the moves played and gone through forward; off at first), *Against an engine*, *On Lichess* and
+  *Training*.
 
 A move plays the strongest of its sounds that is ticked: the end, a check, a capture, a move. *A sound when the
 analysis swings* plays two rising notes when the study Board's analysis moves by a pawn or more, or finds a mate, so
 that you look up in time; never during a game. The sounds are made by the program; without a sound device the log
 says why and the program stays silent. The microphone a lesson listens to is chosen there too, on the *Microphone*
-row under the table: see [A lesson recorded on the board](#a-lesson-recorded-on-the-board).
+row under the table: see [A lesson recorded on the board](#a-lesson-recorded-on-the-board). The last row of the table
+has the moves said aloud instead: see [The moves said aloud](#the-moves-said-aloud).
+
+### The moves said aloud
+
+The voice says the moves, so that a game can be followed without looking at the screen: on an electronic board, in a
+blindfold game, from across the room. In *Appearance* > *Sounds*, the row *The moves said aloud* under the sounds'
+table is ticked where it speaks (unticked everywhere at first): *Live, big screen*, *Study Board*, *Against an engine*,
+*On Lichess* and *Training*. *Sounds in your games* must be on; the voice follows their *Volume*, and a move said
+replaces its sound. *Try* says a move as you will hear it. <kbd>Ctrl</kbd>+<kbd>K</kbd> *Say the moves aloud* ticks or
+unticks the row for the place you are in (on the Board during a game against an engine: *Against an engine*), and
+turns the sounds on when they were off.
+
+A move is said as players say it, in the interface's language: a piece, its capture, its square ("Knight takes e5,
+check"), the piece's file or rank when two of them could go there ("Rook one a3"); a pawn by its square alone ("e4", "d
+takes e5"); "Castles kingside", "Castles queenside"; a promotion, its square then the piece ("e8, queen"); en passant
+("d takes e6, en passant"); then "check" or "checkmate". The squares' letters are said by their names: "ee five" in
+English, "euh cinq" in French. Never an evaluation, a threat or advice: only what the board shows.
+
+The card beside the table, *The voice of the moves*:
+
+- *The voice*: *Man* (the default) or *Woman*; <kbd>Ctrl</kbd>+<kbd>K</kbd> *The voice: man*, *The voice: woman*.
+- *What is said*: *The opponent's move* (the default: yours, you have just played it) or *Both sides' moves*, yours
+  said as you play it, for blindfold games.
+- *The end* (ticked): the result and its reason when a game ends: "Black resigns. White wins.", "Draw by repetition."
+- *The clock* (ticked): your clock, in a game against an engine or on Lichess: "One minute left" as it passes under a
+  minute (in a game that began with more), then "Ten seconds"; each once, and again after an increment brought it
+  back over twice as much. They replace the two ticks of *The clock running low*.
+- *What you will hear*: the move *Try* says, in the words and the voice chosen.
+- The language: the interface's. A language that nobody who speaks it has listened to yet says so, *not yet checked by
+  ear*, beside the voice, until one has.
+
+Where it speaks, each place only when its box is ticked:
+
+- *Against an engine* (the Play page's games, a tournament's too): the engine's move as soon as it is played, before
+  you play it for the engine on an electronic board, whose card then says what was said, with *Say it again*. Yours
+  too with *Both sides' moves*. The end, and your clock.
+- *On Lichess*: your opponent's moves (yours too with both sides), your clock and the end; nothing else, ever (fair
+  play does not change).
+- *Live, big screen*: every move of the game followed, as it comes, in *Live*, on the big screen, and of a
+  broadcast's game followed on the Board.
+- *Study Board*: the moves played, and those gone through forward one at a time. On the Board, a run of moves (an
+  arrow held, the wheel: a move less than a third of a second after the one before) says nothing, and cuts short the
+  sentence being said.
+- *Training*: the opponent's moves in puzzles and exercises, the engine's in a blindfold game of
+  [board vision](#board-vision); yours too with both sides.
+
+A sentence is heard whole: a new one while another is said waits for its end, the newest only, so that the voice is
+never more than one move behind the board. <kbd>Alt</kbd>+<kbd>S</kbd> on the Board (<kbd>Ctrl</kbd>+<kbd>K</kbd> *Say
+the last move again*) says the board's last move again at once. When the moves are said, the game's card says so
+("Its moves said aloud, a man's voice") with a link to *Settings* › *Sounds*, and the player's line above the board
+shows the words said beside the move.
+
+A game of one of Lichess's variants (crazyhouse, three-check…) is not said: its moves keep their sounds, a piece
+dropped having no words. The voices come with RookStudio: a man's and a woman's in each of the eight languages of the
+interface, made once by the project with Qwen3-TTS, a few megabytes in all. Nothing is downloaded, nothing leaves the
+machine, nothing runs on the graphics card. A voice is decoded the first time it speaks, in the background; the
+others stay as they came. Without a sound device, without a voice for the interface's language, or in a build without
+a video decoder, the card says why, and the moves keep their sounds.
 
 ### The 3D board
 
@@ -378,6 +437,7 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>X</kbd> | The Board page | Show or hide the threat |
 | <kbd>Alt</kbd>+<kbd>P</kbd> | The study Board | Keep the first engine on the position shown; again: it follows the board (in a Lichess arena: the arena's pause) |
 | <kbd>Alt</kbd>+<kbd>E</kbd> | The study Board | Every legal move weighed by the first engine; again: the table closed |
+| <kbd>Alt</kbd>+<kbd>S</kbd> | The study Board | Say the last move again (see [The moves said aloud](#the-moves-said-aloud)) |
 | <kbd>N</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> | The Board page | The next, the previous move the analysis marked |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | The study Board | Into the variation of the next move (again: the next one), back out of it |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | The study Board | Go to a move by its number |

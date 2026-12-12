@@ -774,6 +774,7 @@ void App::drawEboardBanner() {
         ImGui::TextDisabled("%s", trf("{} played it: play it for them on the electronic board.", who).c_str());
         if (onlineShown()) ImGui::TextDisabled("%s", TR("Your clock is already running on Lichess."));
         ImGui::PopTextWrapPos();
+        drawVoiceSaid();  // said aloud as it was played, Alt+S again (#250)
         ImGui::EndGroup();
         return;
     }

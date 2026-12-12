@@ -144,6 +144,12 @@ void to_json(nlohmann::json& j, const Settings& s) {
          {"figurines", s.figurines},
          {"letters", s.letters},
          {"sound_table", s.sound_table.on},
+         {"voice",
+          {{"places", s.voice.places},
+           {"voice", s.voice.voice()},
+           {"both", s.voice.both},
+           {"end", s.voice.end},
+           {"clock", s.voice.clock}}},
          {"eval_swing_sound", s.eval_swing_sound},
          {"microphone", s.microphone},
          {"coordinates", s.coordinates == Coordinates::None      ? "none"
@@ -183,6 +189,14 @@ void from_json(const nlohmann::json& j, Settings& s) {
     s.letters          = value(j, "letters", s.letters);
     s.sound_table.on   = value(j, "sound_table", s.sound_table.on);
     s.eval_swing_sound = value(j, "eval_swing_sound", s.eval_swing_sound);
+    if (j.contains("voice") && j["voice"].is_object()) {
+        const auto& v  = j["voice"];
+        s.voice.places = value(v, "places", s.voice.places) & ((1u << SOUND_PLACES) - 1u);
+        s.voice.woman  = value(v, "voice", std::string("m")) == "f";
+        s.voice.both   = value(v, "both", s.voice.both);
+        s.voice.end    = value(v, "end", s.voice.end);
+        s.voice.clock  = value(v, "clock", s.voice.clock);
+    }
     s.microphone       = value(j, "microphone", s.microphone);
     {
         const auto c    = value(j, "coordinates", std::string("inside"));

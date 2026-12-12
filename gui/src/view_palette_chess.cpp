@@ -159,6 +159,7 @@ void App::addNotationCommands(const PaletteAdd& add) {
 }
 
 void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
+    addVoiceCommands(add);  // the moves said aloud (#250, view_voice.cpp)
     // The views, and the pages of every view: a page of another view takes it there (followPage).
     for (int i = 0; i < static_cast<int>(views_.size()); ++i)
         add(trf("View: {}", views_[static_cast<std::size_t>(i)].name), fmt::format("Ctrl+{}", i + 1),

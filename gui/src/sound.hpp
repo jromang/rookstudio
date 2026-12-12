@@ -7,6 +7,7 @@
 // they are switched off. Without a sound device, a line in the log says so and the program stays silent. One window:
 // the module's own state, used from the window's thread.
 
+#include <span>
 #include <vector>
 
 namespace fcg::sound {
@@ -26,6 +27,14 @@ void configure(bool on, int volume);
 [[nodiscard]] bool ready();
 // Plays `kind`, cutting short the sound still playing; nothing when not ready().
 void play(Kind kind);
+// The moves said aloud (#250): mono samples in [-1, 1] at `rate` a second, at the sounds' volume, put behind what the
+// voice still says, through a stream of their own on the same device (a knock played meanwhile does not cut a sentence
+// short). Nothing when not ready().
+void speak(std::span<const float> samples, int rate);
+// The seconds of voice put and not heard yet.
+[[nodiscard]] double speaking();
+// The voice cut short.
+void hush();
 // Closes the device and SDL's audio, before SDL_Quit().
 void shutdown();
 

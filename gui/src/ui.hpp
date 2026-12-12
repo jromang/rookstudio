@@ -150,7 +150,8 @@ enum class Icon {
     FileText,     // a text file: PGN
     Table,        // a crosstable
     Tree,         // an analysis project's tree (#200)
-    Bell          // a position followed in the broadcasts (#178)
+    Bell,         // a position followed in the broadcasts (#178)
+    Volume        // a move said aloud (#250)
 };
 
 // The icon of a view, by the name views.hpp gives it ("flask", "cap"…).

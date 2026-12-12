@@ -152,6 +152,7 @@
 #include "video_player.hpp"
 #include "views.hpp"
 #include "visit.hpp"
+#include "voice.hpp"
 
 #include <tour/book_scan.hpp>
 #include <tour/by_opening.hpp>
@@ -3862,6 +3863,36 @@ class App {
     bool over_heard_         = false;
     uint64_t swing_position_ = 0;
     fastchess::Score swing_score_{};
+    // The moves said aloud (#250, mockup M29; view_voice.cpp, voice.hpp, voice_pack.hpp). A move heard at `place`,
+    // `before` the position it was played in: said where the voice's row is ticked, its sound played instead
+    // (playGameSound) where it is not, for the user's own move unless both sides are said, a run of moves gone
+    // through on the Board, and a variant's game on the Board. `ply`: the move's index in the Board page's game, -1
+    // for another board's (Live, the big screen).
+    void hearMove(appearance::SoundPlace place, const chess::Board& before, chess::Move move, const chess::Board& after,
+                  int ply);
+    [[nodiscard]] static const char* soundPlaceName(appearance::SoundPlace place);
+    // The user's side at a place, none where nobody plays (Live, the study Board, a game watched): every move said.
+    [[nodiscard]] std::optional<chess::Color> voiceUser(appearance::SoundPlace place) const;
+    // The voice ticked at `place`, the sounds on, a device and a voice to speak with.
+    [[nodiscard]] bool voiceOn(appearance::SoundPlace place) const;
+    // `ids` said in the interface's language and the voice chosen: false when they cannot be.
+    bool sayClips(const std::vector<std::string>& ids);
+    void sayLastMove();                                          // Alt+S: the Board's last move, at once
+    [[nodiscard]] appearance::SoundPlace voicePlaceNow() const;  // Ctrl+K's place: the page's, a game's
+    void toggleVoiceHere();
+    void setVoice(bool woman);
+    bool drawVoiceRow(appearance::Settings& s);            // in the sounds' table
+    bool drawVoiceCard(appearance::Settings& s);           // beside it
+    void drawVoiceGameLine(appearance::SoundPlace place);  // the game's card: the voice ticked here (R8)
+    void drawVoiceSaid();                                  // the electronic board's card: what was said, Alt+S
+    [[nodiscard]] voice::Reason engineEndReason() const;
+    voice::ClockCalls voice_clock_;
+    double voice_step_at_ = -100;  // the study Board's last move forward
+    struct VoiceSaid {
+        int ply = -1;  // the Board's move said last, and its words
+        chess::Move move;
+        std::string text;
+    } voice_said_;
     void boardPointer(const chess::Board& board, std::optional<chess::Square> press, std::optional<chess::Square> hover,
                       bool right);
     // The Board page as the Chess space has it (mockup M2): the notation written in place, the symbols typed, the
@@ -5052,6 +5083,7 @@ class App {
     using PalettePage = std::function<std::function<void()>(Page)>;
     void addEndgameCheckCommands(const PaletteAdd& add, const tour::TournamentState* t, const std::string& name);
     void addAnalysisCommands(const PaletteAdd& add);
+    void addVoiceCommands(const PaletteAdd& add);  // the moves said aloud (#250, view_voice.cpp)
     void addNotationCommands(const PaletteAdd& add);
     void addChessCommands(const PaletteAdd& add, const PalettePage& page);
     void addCatalogueCommands(const PaletteAdd& add);  // the catalogue's, and each named opening by its words (#176)

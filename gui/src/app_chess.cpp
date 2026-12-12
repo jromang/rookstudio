@@ -66,6 +66,7 @@
 #include "twic.hpp"
 #include "vision_page.hpp"
 #include "visit_cards.hpp"
+#include "voice_pack.hpp"
 #include "widgets.hpp"
 
 namespace fcg {
@@ -1115,6 +1116,7 @@ void App::pollChess() {
     pollNovelties();             // the searches of novelties, one more kind of them (#179)
     pollEboard();                // an electronic board: its ports, its events, the game following it (#132)
     pollAwake();                 // the display or the machine kept awake while it is needed (#245)
+    voice::poll();               // the moves said aloud: the sentence waiting, its pack decoded (#250)
 }
 
 void App::pollAwake() {

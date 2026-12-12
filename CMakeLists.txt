@@ -988,13 +988,77 @@ if(FCG_BUILD_GUI)
     configure_file(${FCG_COURSE_TABLE}.tmp ${FCG_COURSE_TABLE} COPYONLY)
     list(APPEND FCG_COURSE_CPPS ${FCG_COURSE_TABLE})
 
+    # The voices of the moves said aloud (gui/assets/voices, #250): every pack there at the configuration, its Ogg Opus
+    # stream (<lang>-<voice>.opus) and its index (<lang>-<voice>.json) embedded, and the phrasebook whose words the
+    # interface shows (tools/voices/phrasebook.json, which made them). A pack not made yet is left out (its language
+    # says it has no voice); the list is written as generated/voice_files.cpp.
+    file(GLOB FCG_VOICE_INDEXES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/voices/*.json)
+    set(FCG_VOICE_CPPS)
+    set(FCG_VOICE_DECLS "")
+    set(FCG_VOICE_ROWS "")
+    set(FCG_VOICE_COUNT 0)
+    foreach(index IN LISTS FCG_VOICE_INDEXES)
+        get_filename_component(name ${index} NAME_WE)
+        set(opus ${CMAKE_CURRENT_SOURCE_DIR}/gui/assets/voices/${name}.opus)
+        if(NOT name MATCHES "^([a-z][a-z])-([mf])$" OR NOT EXISTS ${opus})
+            continue()
+        endif()
+        set(lang ${CMAKE_MATCH_1})
+        set(voice ${CMAKE_MATCH_2})
+        foreach(part IN ITEMS "opus|${opus}" "index|${index}")
+            string(REPLACE "|" ";" part "${part}")
+            list(GET part 0 kind)
+            list(GET part 1 file)
+            set(symbol voice_${lang}_${voice}_${kind})
+            set(cpp ${CMAKE_CURRENT_BINARY_DIR}/generated/${symbol}.cpp)
+            add_custom_command(
+                OUTPUT ${cpp}
+                COMMAND ${CMAKE_COMMAND} -DIN=${file} -DOUT=${cpp} -DSYMBOL=${symbol}
+                        -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+                DEPENDS ${file} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+                COMMENT "Embedding ${symbol}"
+                VERBATIM)
+            list(APPEND FCG_VOICE_CPPS ${cpp})
+            string(APPEND FCG_VOICE_DECLS "extern const unsigned char ${symbol}[];\n")
+            string(APPEND FCG_VOICE_DECLS "extern const std::size_t ${symbol}_size;\n")
+        endforeach()
+        string(APPEND FCG_VOICE_ROWS "    {\"${lang}\", \"${voice}\", voice_${lang}_${voice}_opus, "
+                                     "&voice_${lang}_${voice}_opus_size, voice_${lang}_${voice}_index, "
+                                     "&voice_${lang}_${voice}_index_size},\n")
+        math(EXPR FCG_VOICE_COUNT "${FCG_VOICE_COUNT} + 1")
+    endforeach()
+    set(FCG_PHRASEBOOK ${CMAKE_CURRENT_SOURCE_DIR}/tools/voices/phrasebook.json)
+    set(FCG_PHRASEBOOK_DEF "")
+    if(EXISTS ${FCG_PHRASEBOOK})
+        set(cpp ${CMAKE_CURRENT_BINARY_DIR}/generated/voice_phrasebook.cpp)
+        add_custom_command(
+            OUTPUT ${cpp}
+            COMMAND ${CMAKE_COMMAND} -DIN=${FCG_PHRASEBOOK} -DOUT=${cpp} -DSYMBOL=voice_phrasebook
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+            DEPENDS ${FCG_PHRASEBOOK} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+            COMMENT "Embedding voice_phrasebook"
+            VERBATIM)
+        list(APPEND FCG_VOICE_CPPS ${cpp})
+    else()
+        set(FCG_PHRASEBOOK_DEF "alignas(4) const unsigned char voice_phrasebook[] = {0};\n"
+                               "const std::size_t voice_phrasebook_size = 0;\n")
+    endif()
+    set(FCG_VOICE_TABLE ${CMAKE_CURRENT_BINARY_DIR}/generated/voice_files.cpp)
+    file(WRITE ${FCG_VOICE_TABLE}.tmp
+         "// Generated from gui/assets/voices by CMakeLists.txt - do not edit.\n#include \"voice_files.hpp\"\n\n"
+         "namespace fcg::assets {\n\n${FCG_VOICE_DECLS}\n${FCG_PHRASEBOOK_DEF}\nconst VoiceFile voice_files[] = {\n"
+         "${FCG_VOICE_ROWS}    {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr}};\n"
+         "const std::size_t voice_file_count = ${FCG_VOICE_COUNT};\n\n}  // namespace fcg::assets\n")
+    configure_file(${FCG_VOICE_TABLE}.tmp ${FCG_VOICE_TABLE} COPYONLY)
+    list(APPEND FCG_VOICE_CPPS ${FCG_VOICE_TABLE})
+
     file(GLOB FCG_GUI_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/*.cpp)
     list(REMOVE_ITEM FCG_GUI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/main.cpp)
 
     # Everything except main(), so the unit tests can link it too.
     add_library(fcg_lib STATIC ${FCG_GUI_SOURCES} ${FCG_BOARD3D_SOURCES} ${FCG_ASSET_CPP} ${FCG_FONT_CPPS}
                 ${FCG_BOARD3D_CPPS} ${FCG_PO_CPP} ${FCG_DOC_CPP} ${FCG_ENGINES_CPP} ${FCG_STARTER_CPPS}
-                ${FCG_COURSE_CPPS} ${qrcodegen_SOURCE_DIR}/cpp/qrcodegen.cpp)
+                ${FCG_COURSE_CPPS} ${FCG_VOICE_CPPS} ${qrcodegen_SOURCE_DIR}/cpp/qrcodegen.cpp)
     target_compile_features(fcg_lib PUBLIC cxx_std_20)
     target_include_directories(fcg_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/gui/src)
     # Header-only libraries compiled in our files: their warnings are not ours to fix.

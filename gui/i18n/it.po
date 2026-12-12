@@ -1347,6 +1347,9 @@ msgstr "Una mossa si tiene così com'è scritta solo alla fine di una linea"
 msgid "A move is kept when at least this many games play it in its position; the others are left out as played too rarely (Polyglot's -min-game)."
 msgstr "Una mossa è tenuta quando almeno questo numero di partite la gioca nella sua posizione; le altre sono escluse perché giocate troppo raramente (-min-game di Polyglot)."
 
+msgid "A move is not said: the voice in {} has no clip “{}”."
+msgstr ""
+
 msgid "A move made in advance waits for your turn (the dashed arrow): played then if it is legal. Esc takes it back."
 msgstr "Una mossa fatta in anticipo aspetta il suo turno (la freccia tratteggiata): viene giocata allora se è legale. Esc la ritira."
 
@@ -4302,6 +4305,15 @@ msgstr "Entrambi i lati"
 
 msgid "Both sides alike: a whole analysis of the position."
 msgstr "Entrambi i lati allo stesso modo: un'analisi completa della posizione."
+
+msgid "Both sides' moves"
+msgstr ""
+
+msgid "Both sides' moves said aloud, a man's voice"
+msgstr ""
+
+msgid "Both sides' moves said aloud, a woman's voice"
+msgstr ""
 
 msgid "Both sides: your names are not set (Settings › Your names)."
 msgstr "Entrambi i lati: i suoi nomi non sono impostati (Impostazioni › I suoi nomi)."
@@ -9813,6 +9825,12 @@ msgstr "Le sue mosse vengono prima di quelle della linea da cui esce, che vengon
 msgid "Its moves come from the star of the Board page's Tree tab, or from the opening report and the catalogue (To the repertoire)."
 msgstr "Le sue mosse vengono dalla stella della scheda Albero della pagina Scacchiera, o dal rapporto sull'apertura e dal catalogo (Al repertorio)."
 
+msgid "Its moves said aloud, a man's voice"
+msgstr ""
+
+msgid "Its moves said aloud, a woman's voice"
+msgstr ""
+
 msgid "Its moves weighed by hand, a line added, a branch removed, the book pruned or merged: each change seen before Ctrl+S writes it, the book before kept beside it. Also Ctrl+K “Edit the book…”."
 msgstr "Le sue mosse pesate a mano, una linea aggiunta, un ramo rimosso, il libro sfoltito o fuso con un altro: ogni modifica si vede prima che Ctrl+S la scriva, e il libro precedente resta accanto. Anche Ctrl+K «Modifica il libro…»."
 
@@ -11783,6 +11801,9 @@ msgstr "Creazione della cartella {}…"
 msgid "Making the report: {}… {} %"
 msgstr "Creazione del rapporto: {}… {} %"
 
+msgid "Man"
+msgstr ""
+
 msgid "Manoeuvre"
 msgstr "Manovra"
 
@@ -13086,6 +13107,9 @@ msgstr "Nessuna mossa da indovinare"
 msgid "No move to put into a repertoire yet"
 msgstr "Ancora nessuna mossa da mettere in un repertorio"
 
+msgid "No move to say here"
+msgstr ""
+
 msgid "No move {}{} in the line shown"
 msgstr "Nessuna mossa {}{} nella linea mostrata"
 
@@ -13409,6 +13433,9 @@ msgstr "N. {}"
 
 msgid "Nobody took your seek before Lichess closed it: seek again?"
 msgstr "Nessuno ha accettato la sua ricerca prima che Lichess la chiudesse: cercare di nuovo?"
+
+msgid "Nobody who speaks the language has listened to this voice yet: a word may be said oddly. It will be checked before long."
+msgstr ""
 
 msgid "Nodes"
 msgstr "Nodi"
@@ -13773,6 +13800,9 @@ msgstr "Non mentre si gioca una delle sue partite."
 
 msgid "Not while recording: it would rewrite what the lesson has said"
 msgstr "Non durante la registrazione: riscriverebbe ciò che la lezione ha già detto"
+
+msgid "Not yet checked by ear: {}."
+msgstr ""
 
 msgid "Not yet: {}"
 msgstr "Non ancora: {}"
@@ -17080,6 +17110,9 @@ msgstr "Sacrificio in h7"
 msgid "Sacrifices and combinations, the most striking first"
 msgstr "Sacrifici e combinazioni, i più spettacolari per primi"
 
+msgid "Said aloud: “{}”"
+msgstr ""
+
 msgid "Said once, today: a click shows all the achievements and the line goes; it goes tomorrow anyway. No sound, no window."
 msgstr "Detto una volta, oggi: un clic mostra tutti i traguardi e la riga se ne va; domani se ne va comunque. Nessun suono, nessuna finestra."
 
@@ -17160,6 +17193,15 @@ msgstr "Salva la partita nel database e apre la successiva senza mosse, in ordin
 
 msgid "Save…"
 msgstr "Salva…"
+
+msgid "Say it again · {}"
+msgstr ""
+
+msgid "Say the last move again"
+msgstr ""
+
+msgid "Say the moves aloud"
+msgstr ""
 
 msgid "Say which library engine a player of the PGN files is."
 msgstr "Indichi quale motore della libreria è un giocatore dei file PGN."
@@ -17566,6 +17608,9 @@ msgstr "Impostazioni › Aspetto…"
 
 msgid "Settings › Electronic board"
 msgstr "Impostazioni › Scacchiera elettronica"
+
+msgid "Settings › Sounds"
+msgstr ""
 
 msgid "Settings › Views, or ⋯ under the switch · everything shows in the rail at once · Enter keeps, Esc leaves them as they were"
 msgstr "Impostazioni › Viste, o ⋯ sotto il selettore · tutto si vede subito nella barra laterale · Invio conferma, Esc le lascia com'erano"
@@ -19534,6 +19579,9 @@ msgstr "Il tempo che sta per finire"
 msgid "The clock times"
 msgstr "I tempi dell'orologio"
 
+msgid "The clock: “{}”, then “{}”"
+msgstr ""
+
 msgid "The clocks"
 msgstr "Gli orologi"
 
@@ -19842,6 +19890,9 @@ msgstr "La fine della linea (Fine)"
 
 msgid "The end of your line: {}. (Shift released, the board comes back.)"
 msgstr "La fine della sua linea: {}. (Rilasciato Maiusc, la scacchiera torna.)"
+
+msgid "The end: “{}”, “{}”"
+msgstr ""
 
 msgid "The endgame judged by Lichess's tables: {} position of seven pieces or fewer, each move by what it does to the exact result."
 msgid_plural "The endgame judged by Lichess's tables: {} positions of seven pieces or fewer, each move by what it does to the exact result."
@@ -20865,6 +20916,9 @@ msgstr "La scala dei suggerimenti, dalla ricerca del motore di analisi: il momen
 msgid "The ladder of hints: the moment, the idea, the piece, then the move as an arrow, Alt+H again for each. A position where it opens counts as one hint, written in the game."
 msgstr "La scala dei suggerimenti: il momento, l'idea, il pezzo, poi la mossa come freccia, Alt+H di nuovo per ciascuno. Una posizione in cui si apre conta come un suggerimento, scritto nella partita."
 
+msgid "The language: the interface's ({} here)."
+msgstr ""
+
 msgid "The larger thread count of the two engines: they take turns. Their games are played apart from any tournament."
 msgstr "Il numero di thread maggiore dei due motori: giocano a turno. Le loro partite si giocano a parte da ogni torneo."
 
@@ -21287,6 +21341,24 @@ msgstr "Le mosse e le loro varianti, i commenti prima e dopo le mosse, i simboli
 msgid "The moves and their variations, the comments before and after the moves, the symbols, the coloured squares and arrows, the clocks and the time spent, the engines' evaluations, the medals, the critical positions, the time controls."
 msgstr "Le mosse e le loro varianti, i commenti prima e dopo le mosse, i simboli, le case e le frecce colorate, gli orologi e il tempo impiegato, le valutazioni dei motori, le medaglie, le posizioni critiche, le cadenze."
 
+msgid "The moves are no longer said aloud: {}"
+msgstr ""
+
+msgid "The moves are not said in {}: its voice could not be read ({}). They keep their sounds."
+msgstr ""
+
+msgid "The moves are not said: no sound device for the voice ({})."
+msgstr ""
+
+msgid "The moves are said aloud: {}"
+msgstr ""
+
+msgid "The moves are said in a man's voice"
+msgstr ""
+
+msgid "The moves are said in a woman's voice"
+msgstr ""
+
 msgid "The moves before it are taken away: the position after it becomes the game's start (SetUp and FEN tags) · Ctrl+Z undoes it"
 msgstr "Le mosse precedenti vengono tolte: la posizione dopo di essa diventa l'inizio della partita (tag SetUp e FEN) · Ctrl+Z annulla"
 
@@ -21346,6 +21418,9 @@ msgstr "Le mosse giocate in meno di"
 
 msgid "The moves played most there, then the engine."
 msgstr "Le mosse più giocate lì, poi il motore."
+
+msgid "The moves said aloud"
+msgstr ""
 
 msgid "The moves that cost you most"
 msgstr "Le mosse che le sono costate di più"
@@ -21522,6 +21597,15 @@ msgstr "L'avversario conta per la sua forza dichiarata. Un motore impostato a 15
 
 msgid "The opponent's best move if it could move again, as a red arrow (another process of the first engine, its threads counted)."
 msgstr "La mossa migliore dell'avversario se potesse muovere di nuovo, come freccia rossa (un altro processo del primo motore, con i suoi thread contati)."
+
+msgid "The opponent's move"
+msgstr ""
+
+msgid "The opponent's move only: yours, you have just played it. In a man's voice."
+msgstr ""
+
+msgid "The opponent's move only: yours, you have just played it. In a woman's voice."
+msgstr ""
 
 msgid "The opponent's tactics"
 msgstr "La tattica dell'avversario"
@@ -22113,6 +22197,9 @@ msgstr "Il ripristino è annullato: non viene conservato niente."
 msgid "The result"
 msgstr "Il risultato"
 
+msgid "The result and its reason, when a game ends."
+msgstr ""
+
 msgid "The result copied"
 msgstr "Risultato copiato"
 
@@ -22439,11 +22526,17 @@ msgstr "La soluzione: {}, la freccia verde."
 msgid "The solution: {}."
 msgstr "La soluzione: {}."
 
+msgid "The sounds are off: Settings › Appearance › Sounds"
+msgstr ""
+
 msgid "The speed chooses Lichess's games, with a linked account; your databases are taken by rating alone."
 msgstr "La cadenza sceglie le partite di Lichess, con un account collegato; i suoi database vengono presi solo in base al rating."
 
 msgid "The spread of the advantage the openings give, in Elo: what playing each opening twice, colours reversed, cancels out."
 msgstr "La dispersione del vantaggio che danno le aperture, in Elo: ciò che giocare ogni apertura due volte, a colori invertiti, annulla."
+
+msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, “{}”."
+msgstr ""
 
 msgid "The squares the piece under the mouse stood on in the game, from where it started."
 msgstr "Le case in cui è stato nella partita il pezzo sotto il mouse, da dove è partito."
@@ -22922,17 +23015,35 @@ msgstr "L'audio del video non si può riprodurre: le immagini vengono riprodotte
 msgid "The visit is over: {} of {} moments found."
 msgstr "La visita è finita: trovati {} momenti su {}."
 
+msgid "The voice"
+msgstr ""
+
 msgid "The voice and its clock stop, then go on"
 msgstr "La voce e il suo orologio si fermano, poi riprendono"
 
 msgid "The voice could not be written into {}: the disk may be full."
 msgstr "Impossibile scrivere la voce in {}: il disco potrebbe essere pieno."
 
+msgid "The voice in {} could not be read ({}): the moves keep their sounds."
+msgstr ""
+
+msgid "The voice of the moves"
+msgstr ""
+
 msgid "The voice's encoder cannot start ({})."
 msgstr "Il codificatore della voce non si può avviare ({})."
 
 msgid "The voice, the moves, the arrows and the going back and forth, each at its time. Other programs call this a voice-over or an audio commentary."
 msgstr "La voce, le mosse, le frecce e gli spostamenti avanti e indietro, ciascuno al suo momento. Altri programmi la chiamano voce fuori campo o commento audio."
+
+msgid "The voice: man"
+msgstr ""
+
+msgid "The voice: woman"
+msgstr ""
+
+msgid "The voices come with RookStudio ({} MB): nothing is downloaded, nothing leaves the machine, nothing runs on the graphics card."
+msgstr ""
 
 msgid "The white king can no longer castle."
 msgstr "Il re bianco non può più arroccare."
@@ -23253,6 +23364,15 @@ msgstr "Thread, hash e linee propri di questa analisi: non cambiano né il motor
 msgid "This book cannot play for an engine: {}"
 msgstr "Questo libro non può giocare per un motore: {}"
 
+msgid "This build has no man's voice in {}: the moves keep their sounds."
+msgstr ""
+
+msgid "This build has no woman's voice in {}: the moves keep their sounds."
+msgstr ""
+
+msgid "This build of RookStudio cannot decode the voices (built without FFmpeg): the moves keep their sounds."
+msgstr ""
+
 msgid "This build of RookStudio cannot encode a voice (its libopus is missing)."
 msgstr "Questa build di RookStudio non può codificare una voce (manca la sua libopus)."
 
@@ -23503,6 +23623,9 @@ msgstr "Spunta un numero"
 
 msgid "Tick engines on the left."
 msgstr "Selezioni dei motori a sinistra."
+
+msgid "Ticked where the voice says the moves: a move said replaces its sound, the voice follows the volume. Unticked everywhere at first, as the sounds."
+msgstr ""
 
 msgid "Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the opponent, no “Show them”. The pause hides the board."
 msgstr "Con la spunta, gli aiuti sono bloccati per la partita: niente mosse ritirate, suggerimenti, avvisi, osservazioni dell'avversario né «Mostrali». La pausa nasconde la scacchiera."
@@ -24559,6 +24682,9 @@ msgstr "Cosa viene conservato"
 msgid "What is left at move {}"
 msgstr "Cosa resta alla mossa {}"
 
+msgid "What is said"
+msgstr ""
+
 msgid "What is the best move?"
 msgstr "Qual è la mossa migliore?"
 
@@ -24757,6 +24883,9 @@ msgstr "Cosa gioca"
 
 msgid "What you saw of your lines could not be kept: {}"
 msgstr "Impossibile conservare ciò che ha visto delle sue linee: {}"
+
+msgid "What you will hear"
+msgstr ""
 
 msgid "What your studies say"
 msgstr "Cosa dicono i suoi studi"
@@ -25336,6 +25465,9 @@ msgstr "Senza le sbilanciate"
 msgid "Without this move"
 msgstr "Senza questa mossa"
 
+msgid "Woman"
+msgstr ""
+
 msgid "Won"
 msgstr "Vinto"
 
@@ -25798,6 +25930,9 @@ msgstr "Il suo orologio corre già su Lichess."
 msgid "Your clock runs when it is your move."
 msgstr "Il suo orologio corre quando tocca a lei."
 
+msgid "Your clock, in a game against an engine or on Lichess: in place of the two ticks of the clock running low."
+msgstr ""
+
 msgid "Your comments"
 msgstr "I suoi commenti"
 
@@ -26069,6 +26204,15 @@ msgstr "La sua mossa sulla scacchiera"
 msgid "Your move on the board becomes a guess of the game's next move, kept apart from the game; the engine scores it when the move arrives."
 msgstr "La sua mossa sulla scacchiera diventa un tentativo della prossima mossa della partita, tenuto separato dalla partita; il motore gli dà un punteggio quando arriva la mossa."
 
+msgid "Your move too, said as you play it: for blindfold games."
+msgstr ""
+
+msgid "Your move too, said as you play it: for blindfold games. In a man's voice."
+msgstr ""
+
+msgid "Your move too, said as you play it: for blindfold games. In a woman's voice."
+msgstr ""
+
 msgid "Your move · {} thinks on your time"
 msgstr "Tocca a lei · {} pensa mentre lei riflette"
 
@@ -26185,6 +26329,12 @@ msgstr "Il suo avversario ha appena sbagliato: una mossa vince in modo decisivo.
 
 msgid "Your opponent takes it or not, as their Lichess preferences allow."
 msgstr "Il suo avversario accetta o no, come gli permettono le proprie preferenze su Lichess."
+
+msgid "Your opponent's moves said aloud, a man's voice"
+msgstr ""
+
+msgid "Your opponent's moves said aloud, a woman's voice"
+msgstr ""
 
 msgid "Your other games:"
 msgstr "Le sue altre partite:"
@@ -27247,6 +27397,9 @@ msgstr "scacchi dati {}"
 
 msgid "chess.com knows no player of that name."
 msgstr "chess.com non conosce nessun giocatore con quel nome."
+
+msgid "chosen"
+msgstr ""
 
 msgid "chosen in the list"
 msgstr "scelta nella lista"
@@ -28788,6 +28941,9 @@ msgstr "non con questa cadenza"
 msgid "not yet"
 msgstr "non ancora"
 
+msgid "not yet checked by ear"
+msgstr ""
+
 msgid "not your account ({}) ✓"
 msgstr "non è il suo account ({}) ✓"
 
@@ -29458,6 +29614,9 @@ msgstr "sacr."
 
 msgid "sacrifice"
 msgstr "sacrificio"
+
+msgid "said: “{}”"
+msgstr ""
 
 msgid "same build as this computer"
 msgstr "stessa build di questo computer"

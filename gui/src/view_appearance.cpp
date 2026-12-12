@@ -19,6 +19,7 @@
 #include "renderer.hpp"
 #include "sound.hpp"
 #include "ui.hpp"
+#include "widgets.hpp"
 
 namespace fcg {
 
@@ -299,6 +300,7 @@ bool App::drawSoundTable(appearance::Settings& s, float label) {
     ImGui::Spacing();
     ui::label(TR("Sounds"), label);
     ImGui::BeginGroup();
+    const float column = ImGui::GetCursorPosX();
     changed |= ImGui::Checkbox(TR("Sounds in your games"), &s.sounds);
     ImGui::SetItemTooltip("%s", TR("Made by the program, without a sound file: a knock for a move, a heavier one for a "
                                    "capture, a sharp one for a check, two ticks when your clock runs low, two soft "
@@ -318,7 +320,8 @@ bool App::drawSoundTable(appearance::Settings& s, float label) {
                                 TR("The end of the game")};
         const sound::Kind heard[] = {sound::Kind::Move, sound::Kind::Capture, sound::Kind::Check, sound::Kind::LowClock,
                                      sound::Kind::End};
-        constexpr auto flags      = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg;
+        // As wide as its columns: the voice's card beside it when the page has room (#250).
+        constexpr auto flags = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_NoHostExtendX;
         if (ImGui::BeginTable("##sound_table", 1 + appearance::SOUND_PLACES, flags)) {
             ImGui::TableSetupColumn("##kind");
             for (const char* p : places) ImGui::TableSetupColumn(p);
@@ -348,6 +351,7 @@ bool App::drawSoundTable(appearance::Settings& s, float label) {
                 }
                 ImGui::PopID();
             }
+            changed |= drawVoiceRow(s);  // the moves said aloud (#250)
             ImGui::EndTable();
         }
         changed |= ImGui::Checkbox(TR("A sound when the analysis swings"), &s.eval_swing_sound);
@@ -355,6 +359,19 @@ bool App::drawSoundTable(appearance::Settings& s, float label) {
                                        "to look up in time. Never during a game."));
     }
     ImGui::EndGroup();
+    // The voice of the moves said aloud (#250, mockup M29): its card beside the table when there is room, else under
+    // it, in the table's column.
+    if (s.sounds) {
+        ImGui::SameLine(0, px(24));
+        float width = ImGui::GetContentRegionAvail().x;
+        if (width < px(380)) {
+            ImGui::NewLine();
+            ImGui::SetCursorPosX(column);
+            width = std::min(ImGui::GetContentRegionAvail().x, px(640));
+        }
+        if (const ui::Child holder("##voice_holder", ImVec2(width, 0), ImGuiChildFlags_AutoResizeY); holder)
+            changed |= drawVoiceCard(s);
+    }
     changed |= drawMicrophoneSetting(s, label);  // a lesson's voice (#186)
     return changed;
 }
@@ -702,7 +719,11 @@ void App::hearMoves(int slot) {
     auto& heard        = heard_[slot];
     const bool follows = heard.frame >= frame - 1 && heard.game == v.state.game_id;
     if (follows && plies > heard.plies && heard_frame_ != frame && sound::ready()) {
-        playGameSound(appearance::SoundPlace::Live, v.board, v.last_capture);
+        // Its last move said aloud where the voice is ticked for Live (#250), else its sound.
+        const auto move = v.state.moves.back().move;
+        auto before     = v.board;
+        before.unmakeMove(move);
+        hearMove(appearance::SoundPlace::Live, before, move, v.board, -1);
         heard_frame_ = frame;
     }
     heard = {v.state.game_id, plies, frame};

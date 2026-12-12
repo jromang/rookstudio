@@ -1562,6 +1562,7 @@ void App::drawOnlineGameCard() {
     ui::sameLineOrWrap(chat_label.c_str());
     if (ImGui::Button(fmt::format("{}###online_chat", chat_label).c_str())) og.chat_open = !og.chat_open;
     if (og.chat_open) drawOnlineChat();
+    drawVoiceGameLine(appearance::SoundPlace::Lichess);  // the opponent's moves said aloud (#250)
     wrapped(s.live() ? std::string(TR("Your moves go as soon as they are played, on the board or typed (Nf3, Enter); a "
                                       "move made during your opponent's turn waits for yours. If your opponent "
                                       "leaves, “Claim the victory” comes when Lichess allows it."))

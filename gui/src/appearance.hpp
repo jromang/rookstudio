@@ -112,6 +112,24 @@ struct SoundTable {
     bool operator==(const SoundTable&) const = default;
 };
 
+// The moves said aloud (#250, voice.hpp, mockup M29): the places the voice speaks at, a row of the sounds' table, and
+// the voice's card beside it. An older settings file without them reads as these: the voice off everywhere.
+struct Voice {
+    unsigned places = 0;      // a bit each (1 << SoundPlace); none at first, as the sounds
+    bool woman      = false;  // a woman's voice; a man's by default
+    bool both       = false;  // both sides' moves; the opponent's only by default
+    bool end        = true;   // the game's end: its result and its reason
+    bool clock      = true;   // "One minute left", then "Ten seconds", in place of the low clock's two ticks
+
+    [[nodiscard]] bool at(SoundPlace place) const { return (places >> static_cast<unsigned>(place)) & 1u; }
+    void set(SoundPlace place, bool on) {
+        const unsigned bit = 1u << static_cast<unsigned>(place);
+        places             = on ? places | bit : places & ~bit;
+    }
+    [[nodiscard]] const char* voice() const { return woman ? "f" : "m"; }  // as the packs are named
+    bool operator==(const Voice&) const = default;
+};
+
 struct Settings {
     Board light_board;                // with the light theme
     Board dark_board;                 // with the dark theme
@@ -120,6 +138,7 @@ struct Settings {
     bool sounds = false;              // the sounds of the games, where `sound_table` has them
     int volume  = 70;                 // percent
     SoundTable sound_table;           // which sound where (#193)
+    Voice voice;                      // the moves said aloud (#250)
     bool eval_swing_sound = false;    // the study Board's analysis swinging by a pawn or more, or finding a mate
     std::string microphone;           // a lesson's voice (#186): a recording device by name, empty for the default
     bool figurines = true;               // the pieces of the set in the notation, instead of letters

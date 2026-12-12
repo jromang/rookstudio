@@ -49,6 +49,8 @@
 #include "sound.hpp"
 #include "storage.hpp"
 #include "ui.hpp"
+#include "voice_pack.hpp"
+#include "widgets.hpp"
 
 namespace fcg {
 
@@ -1026,9 +1028,23 @@ void App::boardSlide(const chess::Board& board, BoardDecor& decor) {
             };
             if (const auto m = find(*b.slide_from, board)) {
                 if (ms > 0 && !dropped) b.slide = std::pair{m->from(), displayedTarget(*m)};
-                playGameSound(boardSoundPlace(), board, b.slide_from->isCapture(*m));
+                hearMove(boardSoundPlace(), *b.slide_from, *m, board, b.ply - 1);  // said aloud, or its sound (#250)
             } else if (const auto back = find(board, *b.slide_from); back && ms > 0) {
                 b.slide = std::pair{displayedTarget(*back), back->from()};
+            } else if (b.ply >= 2 && b.ply <= static_cast<int>(b.game.moves.size()) && !b.variantGame()) {
+                // Two moves on at once: the user's and a reply played in the same instant (an engine's book move, a
+                // fast engine, a move from the electronic board). Both heard, the reply last, so that it is said
+                // (#250).
+                const auto first = boardAt(b.game, b.chess960, b.ply - 2);
+                const auto mid   = boardAt(b.game, b.chess960, b.ply - 1);
+                const auto reply = b.game.moves[static_cast<std::size_t>(b.ply - 1)].move;
+                auto check       = mid;
+                check.makeMove(reply);
+                if (first.hash() == b.slide_from->hash() && check.hash() == board.hash()) {
+                    hearMove(boardSoundPlace(), first, b.game.moves[static_cast<std::size_t>(b.ply - 2)].move, mid,
+                             b.ply - 2);
+                    hearMove(boardSoundPlace(), mid, reply, board, b.ply - 1);
+                }
             }
             b.slide_start = at;
         }
@@ -1168,6 +1184,8 @@ appearance::SoundPlace App::boardSoundPlace() const {
     if (engine_game_) return appearance::SoundPlace::Engine;
     if (online_game_ || botShown() || tvOnBoard()) return appearance::SoundPlace::Lichess;
     if (sessionGuideTopic()) return appearance::SoundPlace::Training;
+    // A broadcast's game, or a followed player's, followed on the Board: Live's, every move as it comes (#250).
+    if (board_broadcast_) return appearance::SoundPlace::Live;
     return appearance::SoundPlace::Study;
 }
 
@@ -1183,6 +1201,10 @@ void App::pollBoardSounds() {
     std::string game;
     bool low_now = false, over_now = false;
     SoundPlace place = SoundPlace::Engine;
+    // The user's clock, for the voice (#250): what it reads, and what it began at; -1 when it is not watched.
+    int64_t clock_ms = -1, base_ms = 0;
+    std::string result;  // the game's result once over, and its reason, for the voice
+    auto reason = voice::Reason::Other;
     if (engine_game_) {
         game          = fmt::format("engine:{}", engine_game_->kept.engine);
         const int you = engine_game_->kept.white ? 0 : 1;
@@ -1192,27 +1214,66 @@ void App::pollBoardSounds() {
             // Not at a fixed time a move, nor without a clock (#218): its time is short at every move.
             const auto& c = engine_game_->kept.clocks[static_cast<std::size_t>(you)];
             low_now       = !c.none && c.move_s <= 0 && low(ms, clockStartMs(c));
+            if (!c.none && c.move_s <= 0) {
+                clock_ms = ms;
+                base_ms  = clockStartMs(c);
+            }
         }
         over_now = engine_game_->over;
+        if (over_now) {
+            result = engine_game_->result;
+            reason = engineEndReason();
+        }
     } else if (online_game_ && online_game_->state.full) {
         const auto& s = online_game_->state;
         game          = "lichess:" + online_game_->id;
         place         = SoundPlace::Lichess;
-        if (s.live() && s.clock_ms > 0 && !s.over())
-            low_now = low(s.clockNow(online_game_->white, std::chrono::steady_clock::now()), s.clock_ms);
+        if (s.live() && s.clock_ms > 0 && !s.over()) {
+            clock_ms = s.clockNow(online_game_->white, std::chrono::steady_clock::now());
+            base_ms  = s.clock_ms;
+            low_now  = low(clock_ms, base_ms);
+        }
         over_now = s.over();
+        if (over_now) {
+            // Lichess's status: only what the board shows and the result, as always (R17).
+            const auto& st = s.status;
+            result         = s.winner == "white"                                                           ? "1-0"
+                             : s.winner == "black"                                                         ? "0-1"
+                             : (st == "draw" || st == "stalemate" || st == "outoftime" || st == "timeout") ? "1/2-1/2"
+                                                                                                           : "";
+            reason = st == "mate"        ? voice::Reason::Checkmate
+                     : st == "resign"    ? voice::Reason::Resignation
+                     : st == "outoftime" ? voice::Reason::Time
+                     : st == "stalemate" ? voice::Reason::Stalemate
+                     : st == "draw"
+                         ? voice::positionReason(boardAt(b.game, b.chess960, static_cast<int>(b.game.moves.size())))
+                         : voice::Reason::Other;
+        }
     }
+    // The voice, ticked here: the clock said in place of its ticks, the end in place of its notes. Asked only while a
+    // game is followed: its voice is decoded at its first use, never at the program's start.
+    const auto& said_aloud = appearance::current().voice;
+    const bool says        = !game.empty() && voiceOn(place);
     if (game != sounds_game_) {  // another game: nothing heard of it yet
         sounds_game_ = game;
         low_heard_   = low_now;  // a game already short of time when it is shown says nothing
         over_heard_  = over_now;
+        voice_clock_.start(clock_ms);
         return;
     }
-    if (low_now && !low_heard_ && sound::ready() && table.has(SoundKind::LowClock, place))
+    // Followed whether said or not: turned on later, it does not say a mark already passed.
+    const char* call = clock_ms >= 0 ? voice::clockCall(voice_clock_, clock_ms, base_ms) : nullptr;
+    if (says && said_aloud.clock) {
+        if (call) sayClips({call});
+    } else if (low_now && !low_heard_ && sound::ready() && table.has(SoundKind::LowClock, place)) {
         sound::play(sound::Kind::LowClock);
+    }
     low_heard_ = low_heard_ || low_now;
     // A game over without a move: resigned, out of time, agreed, adjudicated.
-    if (over_now && !over_heard_ && sound::ready() && table.has(SoundKind::End, place)) sound::play(sound::Kind::End);
+    if (over_now && !over_heard_ && sound::ready()) {
+        const bool said = says && said_aloud.end && sayClips(voice::endClips(result, reason));
+        if (!said && table.has(SoundKind::End, place)) sound::play(sound::Kind::End);
+    }
     over_heard_ = over_now;
 }
 
@@ -1497,6 +1558,7 @@ void App::drawBoardPage() {
     // user sits in one.
     if (chessBoard() && !(arenas_ && arenas_->seated()) && keys::pressed("keep_position")) keepEngine(0);
     if (chessBoard() && keys::pressed("all_moves")) allMoves(0);
+    if (chessBoard() && keys::pressed("say_again")) sayLastMove();  // the moves said aloud (#250)
     // Games like this one (#169): Alt+L, again to close.
     if (chessBoard() && keys::pressed("alike")) {
         if (alike_open_)
@@ -3294,6 +3356,23 @@ void App::drawPlayerStrip(chess::Color side, float size, const std::vector<std::
             if (playing && b.match_state.pondering && b.match_state.you && side != *b.match_state.you)
                 played += " · " + std::string(TR("thinks on your time"));
             dl->AddText(ImVec2(x, ty), ui::MUTED, played.c_str());
+            // Said aloud (#250): its words beside it, where they fit before the clock.
+            if (voice_said_.ply == last && m.move == voice_said_.move && !voice_said_.text.empty()) {
+                const auto said  = trf("said: “{}”", voice_said_.text);
+                const float sx   = x + ImGui::CalcTextSize(played.c_str()).x + px(10);
+                const ImVec2 ts  = ImGui::CalcTextSize(said.c_str());
+                const float icon = ImGui::GetFontSize();
+                const float end  = sx + px(8) + icon + px(4) + ts.x + px(8);
+                if (end < p.x + bar + size - px(100)) {
+                    dl->AddRectFilled(ImVec2(sx, ty - px(2)), ImVec2(end, ty + ts.y + px(2)),
+                                      ui::mix(ui::CARD_BG, ui::ACCENT, 0.12f), (ts.y + px(4)) / 2);
+                    dl->AddRect(ImVec2(sx, ty - px(2)), ImVec2(end, ty + ts.y + px(2)),
+                                ui::mix(ui::CARD_BG, ui::ACCENT, 0.45f), (ts.y + px(4)) / 2);
+                    ui::drawIcon(dl, ui::Icon::Volume, ImVec2(sx + px(8) + icon / 2, ty + ts.y / 2), icon * 0.85f,
+                                 ui::ACCENT);
+                    dl->AddText(ImVec2(sx + px(8) + icon + px(4), ty), ui::ACCENT, said.c_str());
+                }
+            }
         }
     }
     if (to_move) dl->AddText(ImVec2(x, ty), ui::MUTED, TR("to move"));

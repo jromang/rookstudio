@@ -1827,6 +1827,7 @@ void App::drawEngineGameCard() {
                    "again from its start. Closing RookStudio instead keeps it for the next launch.");
         tip(stop_tip);
     }
+    drawVoiceGameLine(appearance::SoundPlace::Engine);  // its moves said aloud (#250)
     if (open && g.ladder_wanted) {
         ImGui::TextDisabled("%s", TR("A hint: the analysis engine looks…"));
     } else if (open) {

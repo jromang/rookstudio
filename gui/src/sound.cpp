@@ -18,6 +18,8 @@ namespace fcg::sound {
 namespace {
 
 SDL_AudioStream* g_stream = nullptr;
+SDL_AudioStream* g_voice  = nullptr;  // the moves said aloud: opened at their first sentence, at its rate
+int g_voice_rate          = 0;
 bool g_tried              = false;  // the device was asked for since sounds were switched on
 int g_volume              = 70;
 std::array<std::vector<float>, KINDS> g_sounds;  // by Kind, made once
@@ -129,7 +131,44 @@ void play(Kind kind) {
     SDL_PutAudioStreamData(g_stream, samples.data(), static_cast<int>(samples.size() * sizeof(float)));
 }
 
+void speak(std::span<const float> samples, int rate) {
+    if (!g_stream || g_volume == 0 || samples.empty() || rate <= 0) return;
+    if (g_voice && g_voice_rate != rate) {
+        SDL_DestroyAudioStream(g_voice);
+        g_voice = nullptr;
+    }
+    if (!g_voice) {
+        // A device stream of its own: SDL mixes it with the sounds' on the same device.
+        const SDL_AudioSpec spec{SDL_AUDIO_F32, 1, rate};
+        g_voice = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
+        if (!g_voice) {
+            Console::instance().add(trf("The moves are not said: no sound device for the voice ({}).", SDL_GetError()),
+                                    true);
+            return;
+        }
+        g_voice_rate = rate;
+        SDL_ResumeAudioStreamDevice(g_voice);
+    }
+    const float gain = static_cast<float>(g_volume * g_volume) / 10000.0f;
+    std::vector<float> out(samples.begin(), samples.end());
+    for (auto& v : out) v *= gain;
+    SDL_PutAudioStreamData(g_voice, out.data(), static_cast<int>(out.size() * sizeof(float)));
+}
+
+double speaking() {
+    if (!g_voice || g_voice_rate <= 0) return 0.0;
+    return static_cast<double>(SDL_GetAudioStreamQueued(g_voice)) / (static_cast<double>(g_voice_rate) * sizeof(float));
+}
+
+void hush() {
+    if (g_voice) SDL_ClearAudioStream(g_voice);
+}
+
 void shutdown() {
+    if (g_voice) {
+        SDL_DestroyAudioStream(g_voice);
+        g_voice = nullptr;
+    }
     if (!g_stream) return;
     SDL_DestroyAudioStream(g_stream);  // and the device it opened
     g_stream = nullptr;

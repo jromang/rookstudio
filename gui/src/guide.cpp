@@ -222,6 +222,7 @@ const std::vector<const char*>& allTopics() {
                                               Board3d,
                                               BoardDisplay,
                                               Sounds,
+                                              MovesAloud,
                                               BoardLayout,
                                               Overlays,
                                               FreeBoard,

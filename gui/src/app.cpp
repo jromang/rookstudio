@@ -52,6 +52,7 @@
 #include "setup_checks.hpp"
 #include "sound.hpp"
 #include "ui.hpp"
+#include "voice_pack.hpp"
 
 namespace fcg {
 
@@ -239,6 +240,7 @@ App::~App() {
     for (const auto texture : stale_textures_) render::destroyTexture(texture);
     for (auto& [file, view] : picture_views_)  // the comments' pictures (#186)
         if (view.texture != ImTextureID_Invalid) render::destroyTexture(view.texture);
+    voice::release();  // the moves said aloud (#250): a pack being decoded waited for
     sound::shutdown();
     // The tasks parked (a token being revoked among them) waited for, before App's members go; those of the jobs App's
     // members still hold are parked as they go, and jobs_ waits for them last.

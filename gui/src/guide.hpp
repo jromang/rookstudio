@@ -31,6 +31,7 @@ inline constexpr const char* Board3d            = "the-3d-board";
 // Batch 3 of #232 (mockup M20): the board and its display.
 inline constexpr const char* BoardDisplay       = "the-boards-display-and-input";
 inline constexpr const char* Sounds             = "sounds-in-your-games";
+inline constexpr const char* MovesAloud         = "the-moves-said-aloud";  // #250, mockup M29
 inline constexpr const char* BoardLayout        = "the-board-pages-layout";
 inline constexpr const char* Overlays           = "overlays-what-attacks-and-defends";
 inline constexpr const char* FreeBoard          = "a-free-board-chess960-mirror-and-colours";

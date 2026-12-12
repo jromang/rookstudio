@@ -453,6 +453,8 @@ const char* glyph(Icon icon) {
             return "\uE125";  // network
         case Icon::Bell:
             return "\uE059";  // bell
+        case Icon::Volume:
+            return "\uE1AB";  // volume-2
     }
     return "";
 }

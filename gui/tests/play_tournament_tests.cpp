@@ -935,9 +935,13 @@ TEST_CASE("play tournament: a game on Lichess holds the engines' games, played a
     CHECK(budget.playingCount() == 1);
     CHECK(budget.waitingCount(t.id) == 1);
     budget.stopAll();
-    // A game on Lichess: stopped, nothing recorded, none started.
+    // A game on Lichess: those being played stopped, none started. A game that ended by itself before it (a slow
+    // machine gives the random movers time to finish one) still comes with its result; one stopped never comes.
     const int before = boardThreads();
-    CHECK(engines.poll({t}, resolve, 8, true).empty());
+    for (const auto& f : engines.poll({t}, resolve, 8, true)) {
+        CHECK_FALSE(f.result.empty());
+        CHECK(f.error.empty());
+    }
     CHECK(engines.held());
     CHECK(engines.playingCount() == 0);
     CHECK(boardThreads() < before);

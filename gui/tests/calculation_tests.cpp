@@ -395,12 +395,12 @@ TEST_CASE("calculation: a line's opponent move within 0.3 pawn of the best defen
     CHECK_MESSAGE(text.find("The other good moves: 1.d4 (+0.25), 1.Nf3 (+0.20), 1.c4 (+0.10).") != std::string::npos,
                   text);
     // +0.70: Black's 1…e5 is no best defence any more: the line stops there, at the opponent's move.
-    const auto far = run(70);
-    REQUIRE(far.lines[0].stop);
-    CHECK(*far.lines[0].stop == 0);
-    CHECK_FALSE(far.lines[0].stop_user);
-    CHECK(far.lines[0].points == 0);
-    CHECK(far.lines[0].engine_line.front() == "c7c5");
+    const auto beyond = run(70);
+    REQUIRE(beyond.lines[0].stop);
+    CHECK(*beyond.lines[0].stop == 0);
+    CHECK_FALSE(beyond.lines[0].stop_user);
+    CHECK(beyond.lines[0].points == 0);
+    CHECK(beyond.lines[0].engine_line.front() == "c7c5");
 }
 
 TEST_CASE("calculation: a blind line from the start, and the candidates alone") {

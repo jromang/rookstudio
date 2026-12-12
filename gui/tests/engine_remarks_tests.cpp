@@ -143,9 +143,9 @@ TEST_CASE("engine remarks: the mood crosses ±1 and ±3 either way, once a cross
     const auto even = after(40);
     REQUIRE(even);
     CHECK(slotOf(even->phrases.front()) == "mood.even.you");
-    const auto far = after(-350);
-    REQUIRE(far);
-    CHECK(slotOf(far->phrases.front()) == "mood.worse.far");
+    const auto worse = after(-350);
+    REQUIRE(worse);
+    CHECK(slotOf(worse->phrases.front()) == "mood.worse.far");
     CHECK_FALSE(after(-290));  // within the margin of −3
     const auto recovering = after(-200);
     REQUIRE(recovering);
@@ -313,13 +313,13 @@ TEST_CASE("engine remarks: a sacrifice that works, praised; one that does not, n
     CHECK(sac->kind == PraiseKind::Sacrifice);
     CHECK(sac->san == "Bxh7+");
     // Second best but within SACRIFICE_KEEP: it still works.
-    const std::vector<AnalysisLine> near = {line(100, {"e1g1"}), line(80, {"d3h7", "g8h7"})};
-    CHECK(praiseSeen(before, bxh7, std::nullopt, near, nullptr));
+    const std::vector<AnalysisLine> within = {line(100, {"e1g1"}), line(80, {"d3h7", "g8h7"})};
+    CHECK(praiseSeen(before, bxh7, std::nullopt, within, nullptr));
     // It does not work: the evaluation lost.
     const std::vector<AnalysisLine> fails = {line(70, {"e1g1"}), line(-180, {"d3h7", "g8h7"})};
     CHECK_FALSE(praiseSeen(before, bxh7, std::nullopt, fails, nullptr));
     // A quiet move gives nothing: no sacrifice, and not the only move either.
-    CHECK_FALSE(praiseSeen(before, moveOf(before, "e1g1"), std::nullopt, near, nullptr));
+    CHECK_FALSE(praiseSeen(before, moveOf(before, "e1g1"), std::nullopt, within, nullptr));
 
     // Its remark.
     RemarkState s;

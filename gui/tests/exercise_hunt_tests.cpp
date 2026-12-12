@@ -32,7 +32,7 @@ const char* const GAMBIT =
     "[Event \"Club\"]\n[White \"Other, Kim\"]\n[Black \"Tester, Sam\"]\n[Date \"2026.11.14\"]\n[Result \"*\"]\n\n"
     "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 Qxe7 "
     "11. O-O Nxc3 12. Rxc3 e5 13. Qc2 exd4 14. exd4 Nf6 *\n";
-const char* const SHORT =
+const char* const SHORT_GAME =
     "[Event \"Club\"]\n[White \"Other, Kim\"]\n[Black \"Partner, Alex\"]\n[Result \"1-0\"]\n\n"
     "1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0\n";
 
@@ -525,7 +525,7 @@ TEST_CASE("exercise hunt: the search on its processes, its results as they come,
     {
         auto db = study::Database::create(dir / "Club.fcgdb");
         std::vector<study::ImportedGame> games;
-        for (const auto* pgn : {ITALIAN, GAMBIT, SHORT, ITALIAN}) {
+        for (const auto* pgn : {ITALIAN, GAMBIT, SHORT_GAME, ITALIAN}) {
             study::ImportedGame g;
             REQUIRE(study::readImportedGame(pgn, g));
             games.push_back(std::move(g));

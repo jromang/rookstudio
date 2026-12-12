@@ -179,13 +179,23 @@ Everything here is optional, and each request is said where you choose it.
   or against mistakes, with their records; Woodpecker sets solved in cycles, each aimed at half the time of the last.
 - Your own collections of exercises: EPD suites (bm, am), PGN files of positions with their solution, lists of FEN
   judged by the engine; solved in a series, in a race or in Woodpecker cycles.
-- Guessing the moves of a game, scored by the engine; eighteen endgames to win or to hold against the tablebases, from
-  the elementary mates to Lucena, Philidor and Vancura (the tables of your disk, those of 3 to 5 pieces downloaded on a
-  click, or Lichess's online); mates by pattern; board vision: coordinates, blindfold games, a line read in your head.
+- Guessing the moves of a game, scored by the engine, or a live game's next move; eighteen endgames to win or to hold
+  against the tablebases, from the elementary mates to Lucena, Philidor and Vancura (the tables of your disk, those of
+  3 to 5 pieces downloaded on a click, or Lichess's online), each with its lesson; mates by pattern; board vision:
+  coordinates, blindfold games, a line read in your head.
+- Hints in steps (the moment, the idea, the piece, the move) in every exercise, and a warning before a losing move if
+  you want one. Courses from annotated games, three public-domain books among them; calculation, your candidates and
+  lines checked by the engine; a position played with a goal, each move graded; exercises drawn by the engine from your
+  databases' games; achievements.
 - The Play page: a game against an engine of your library at the strength you choose, with its openings (your
   databases, your repertoire, a player's games, a book) and a handicap, takebacks and hints counted, the analysis and
   the assistant hidden until the end. A game left when RookStudio closes waits for you; at its end, its review, a
   rematch, and your results against that engine at that level.
+- Classical time controls (several periods, a delay, a fixed time a move), the pause and Move now; a human-like
+  opponent from Maia's networks, an engine that plays for practical chances or leaves you tactics to find, and one that
+  talks during the game; a rating of your own from the games you count; Chess960 and Lichess's seven variants against
+  an engine that plays them (Fairy-Stockfish offered when none does); a tournament of your own among engines, theirs
+  played in the background while you play yours.
 
 | The Training page: the day's review and the exercises by kind | A puzzle of Lichess's database, solved offline |
 |---|---|
@@ -530,10 +540,13 @@ RookStudio comes in previews, each a step of the plan:
   night's analyses run too, and keeps the display on during a video, a lesson or a live game.
 - Preview 14: the Board mended when a DGT board is plugged in but not yet opened, the Merida pieces among the sets built
   in, and an evaluation bar you can hide.
+- Preview 15: training (hints in steps, courses from annotated games, calculation, positions played with a goal,
+  exercises drawn from your databases, achievements) and play (classical time controls, a human-like opponent,
+  practical chances and tactics left to find, a rating against engines, an opponent that talks, chess variants, a
+  tournament of your own).
 
-Next, the Chess space's other batches of features, a preview every few batches: training (courses from annotated games,
-hints in words, calculation), play (human-like opponents, variants, classical time controls), reports and players,
-export, the assistant, then events, more electronic boards and moves said aloud. Alongside, what testers report; the
+Next, the Chess space's other batches of features, a preview every few batches: reports and players, export, the
+assistant, then events, more electronic boards and moves said aloud. Alongside, what testers report; the
 assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new training of
 its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then 1.0, when
 RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its repository archived.

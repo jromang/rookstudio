@@ -345,7 +345,7 @@ les cases, et leur saisie :
 Chaque choix se voit aussitôt sur le petit échiquier à côté d'eux et sur la page Échiquier.
 
 ### Les sons dans vos parties
-<!-- en: sounds-in-your-games 753fca89 -->
+<!-- en: sounds-in-your-games 56ad76a2 -->
 
 Dans une vue pour l'étude, *Apparence* > *Sons* remplace la ligne des sons des coups par un tableau. *Les sons dans vos
 parties* les active (désactivés au départ), avec leur *Volume* ; puis chaque son est coché là où il s'entend :
@@ -353,15 +353,79 @@ parties* les active (désactivés au départ), avec leur *Volume* ; puis chaque 
 - les sons : *Un coup* (un claquement), *Une prise* (plus lourd), *Un échec* (plus sec), *La pendule basse* (deux tics,
   une fois par partie, sous un dixième de votre temps ou dix secondes ; pas avec un temps fixe par coup, ni sans
   pendule) et *La fin de la partie* (deux notes douces qui descendent) ; *Essayer* joue chacun ;
-- les lieux : *Direct, grand écran* (la partie suivie, comme avant), *Échiquier d'étude* (les coups joués et ceux
-  parcourus en avant ; désactivé au départ), *Contre un moteur*, *Sur Lichess* et *Entraînement*.
+- les lieux : *Direct, grand écran* (la partie suivie, comme avant, et la partie d'une diffusion suivie sur
+  l'Échiquier), *Échiquier d'étude* (les coups joués et ceux parcourus en avant ; désactivé au départ), *Contre un
+  moteur*, *Sur Lichess* et *Entraînement*.
 
 Un coup joue le plus fort de ses sons qui est coché : la fin, un échec, une prise, un coup. *Un son quand l'analyse
 bascule* joue deux notes qui montent quand l'analyse de l'Échiquier d'étude bouge d'un pion ou plus, ou trouve un mat,
 pour que vous leviez les yeux à temps ; jamais pendant une partie. Les sons sont produits par le programme ; sans
 périphérique audio, le journal dit pourquoi et le programme reste muet. Le microphone qu'écoute une leçon se choisit là
 aussi, sur la ligne *Microphone* sous le tableau : voir [Une leçon enregistrée sur
-l'échiquier](#une-leçon-enregistrée-sur-léchiquier).
+l'échiquier](#une-leçon-enregistrée-sur-léchiquier). La dernière ligne du tableau, elle, dit les coups à voix
+haute : voir [Les coups dits à voix haute](#les-coups-dits-à-voix-haute).
+
+### Les coups dits à voix haute
+<!-- en: the-moves-said-aloud bad77f5d -->
+
+La voix dit les coups, pour qu'une partie se suive sans regarder l'écran : sur un échiquier électronique, dans une
+partie à l'aveugle, depuis l'autre bout de la pièce. Dans *Apparence* > *Sons*, la ligne *Les coups dits à voix
+haute* sous le tableau des sons se coche là où elle parle (décochée partout au départ) : *Direct, grand écran*,
+*Échiquier d'étude*, *Contre un moteur*, *Sur Lichess* et *Entraînement*. *Les sons dans vos parties* doit être activé ;
+la voix suit leur *Volume*, et un coup dit remplace son son. *Essayer* dit un coup comme vous l'entendrez.
+<kbd>Ctrl</kbd>+<kbd>K</kbd> *Dire les coups à voix haute* coche ou décoche la ligne du lieu où vous êtes (sur
+l'Échiquier pendant une partie contre un moteur : *Contre un moteur*), et active les sons s'ils étaient désactivés.
+
+Un coup est dit comme les joueurs le disent, dans la langue de l'interface : une pièce, sa prise, sa case
+(« Cavalier prend e5, échec »), la colonne ou la rangée de la pièce quand deux d'entre elles pourraient y aller (« Tour
+un a3 ») ; un pion par sa case seule (« e4 »), par sa colonne quand il prend (« d prend e5 ») ; « Petit roque », « Grand roque » ; une promotion, sa
+case puis la pièce (« e8, dame ») ; la prise en passant (« d prend e6, en passant ») ; puis « échec » ou « échec et
+mat ». Les lettres des cases sont dites par leur nom : « euh cinq » en français, « ee five » en anglais. Jamais une
+évaluation, une menace ou un conseil : seulement ce que montre l'échiquier.
+
+La carte à côté du tableau, *La voix des coups* :
+
+- *La voix* : *Homme* (par défaut) ou *Femme* ; <kbd>Ctrl</kbd>+<kbd>K</kbd> *La voix : homme*, *La voix : femme*.
+- *Ce qui est dit* : *Le coup de l'adversaire* (par défaut : le vôtre, vous venez de le jouer) ou *Les coups des
+  deux camps*, le vôtre dit quand vous le jouez, pour les parties à l'aveugle.
+- *La fin* (cochée) : le résultat et sa raison quand une partie se termine : « Les Noirs abandonnent. Les Blancs
+  gagnent. », « Nulle par répétition. »
+- *La pendule* (cochée) : votre pendule, dans une partie contre un moteur ou sur Lichess : « Il vous reste une minute »
+  quand elle passe sous une minute (dans une partie commencée avec plus), puis « Dix secondes » ; chaque annonce une
+  fois, et de nouveau après qu'un incrément a ramené la pendule au-dessus du double. Ces annonces remplacent les deux
+  tics de *La pendule basse*.
+- *Ce que vous entendrez* : le coup que dit *Essayer*, avec les mots et la voix choisis.
+- La langue : celle de l'interface. Quand personne parmi ceux qui parlent une langue n'a encore écouté sa voix, la carte
+  le dit à côté de la voix, *pas encore vérifiée à l'oreille*, jusqu'à ce que ce soit fait.
+
+Là où elle parle, chaque lieu seulement quand sa case est cochée :
+
+- *Contre un moteur* (les parties de la page Jouer, celles d'un tournoi aussi) : le coup du moteur dès qu'il est joué,
+  avant que vous le jouiez pour le moteur sur un échiquier électronique, dont la carte dit alors ce qui a été dit,
+  avec *Redire*. Le vôtre aussi avec *Les coups des deux camps*. La fin, et votre pendule.
+- *Sur Lichess* : les coups de votre adversaire (les vôtres aussi avec les deux camps), votre pendule et la fin ; rien
+  d'autre, jamais (le fair-play ne change pas).
+- *Direct, grand écran* : chaque coup de la partie suivie, à mesure qu'il arrive, dans *Direct*, sur le grand écran, et
+  ceux de la partie d'une diffusion suivie sur l'Échiquier.
+- *Échiquier d'étude* : les coups joués, et ceux parcourus en avant un par un. Sur l'Échiquier, une suite de coups (une
+  flèche maintenue, la molette : un coup moins d'un tiers de seconde après le précédent) ne dit rien, et coupe court
+  à la phrase en cours.
+- *Entraînement* : les coups de l'adversaire dans les problèmes et les exercices, ceux du moteur dans une partie à
+  l'aveugle de la [vision de l'échiquier](#vision-de-léchiquier) ; les vôtres aussi avec les deux camps.
+
+Une phrase s'entend en entier : une nouvelle, pendant qu'une autre est dite, attend sa fin, la plus récente seulement,
+pour que la voix n'ait jamais plus d'un coup de retard sur l'échiquier. <kbd>Alt</kbd>+<kbd>S</kbd> sur l'Échiquier
+(<kbd>Ctrl</kbd>+<kbd>K</kbd> *Redire le dernier coup*) redit aussitôt le dernier coup de l'échiquier. Quand les coups
+sont dits, la carte de la partie le dit (« Ses coups dits à voix haute, une voix d'homme ») avec un lien vers
+*Réglages* › *Sons*, et le bandeau du joueur au-dessus de l'échiquier montre les mots dits à côté du coup.
+
+Une partie de l'une des variantes de Lichess (crazyhouse, trois-échecs…) n'est pas dite : ses coups gardent leurs
+sons, une pièce parachutée n'ayant pas de mots. Les voix sont livrées avec RookStudio : une voix d'homme et une voix de
+femme dans chacune des huit langues de l'interface, faites une fois pour toutes par le projet avec Qwen3-TTS, quelques
+mégaoctets en tout. Rien n'est téléchargé, rien ne quitte la machine, rien ne tourne sur la carte graphique. Une voix
+est décodée la première fois qu'elle parle, en arrière-plan ; les autres restent telles qu'elles sont venues. Sans
+périphérique audio, sans voix pour la langue de l'interface, ou dans une version sans décodeur vidéo, la carte dit
+pourquoi, et les coups gardent leurs sons.
 
 ### L'échiquier 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -397,7 +461,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 5600441f -->
+<!-- en: keyboard-shortcuts 82453ff0 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -424,6 +488,7 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>X</kbd> | La page Échiquier | Afficher ou masquer la menace |
 | <kbd>Alt</kbd>+<kbd>P</kbd> | L'Échiquier d'étude | Garder le premier moteur sur la position affichée ; une seconde fois : il suit l'échiquier (dans une arène Lichess : la pause de l'arène) |
 | <kbd>Alt</kbd>+<kbd>E</kbd> | L'Échiquier d'étude | Chaque coup légal pesé par le premier moteur ; une seconde fois : le tableau fermé |
+| <kbd>Alt</kbd>+<kbd>S</kbd> | L'Échiquier d'étude | Redire le dernier coup (voir [Les coups dits à voix haute](#les-coups-dits-à-voix-haute)) |
 | <kbd>N</kbd>, <kbd>Maj</kbd>+<kbd>N</kbd> | La page Échiquier | Le coup suivant, le coup précédent marqué par l'analyse |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | L'Échiquier d'étude | Entrer dans la variante du coup suivant (une seconde fois : la suivante), en ressortir |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | L'Échiquier d'étude | Aller à un coup par son numéro |

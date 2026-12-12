@@ -345,7 +345,7 @@ coordenadas en las casillas, y su entrada:
 Cada opción se ve enseguida en el pequeño tablero de al lado y en la página Tablero.
 
 ### Sonidos en sus partidas
-<!-- en: sounds-in-your-games 753fca89 -->
+<!-- en: sounds-in-your-games 56ad76a2 -->
 
 En una vista para estudiar, *Apariencia* > *Sonidos* reemplaza la línea de los sonidos de las jugadas por una tabla.
 *Sonidos en sus partidas* los activa (desactivados al principio), con su *Volumen*; luego cada sonido se marca donde se
@@ -354,15 +354,80 @@ oye:
 - los sonidos: *Una jugada* (un golpe), *Una captura* (más pesado), *Un jaque* (más seco), *El reloj con poco tiempo*
   (dos tics, una vez por partida, por debajo de una décima parte de su tiempo o de diez segundos; ni con un tiempo fijo
   por jugada, ni sin reloj) y *El final de la partida* (dos notas suaves descendentes); *Probar* reproduce cada uno;
-- los lugares: *Directo, pantalla grande* (la partida seguida, como antes), *Tablero de estudio* (las jugadas hechas y
-  las recorridas hacia delante; desactivado al principio), *Contra un motor*, *En Lichess* y *Entrenamiento*.
+- los lugares: *Directo, pantalla grande* (la partida seguida, como antes, y la partida de una retransmisión seguida en
+  el Tablero), *Tablero de estudio* (las jugadas hechas y las recorridas hacia delante; desactivado al principio),
+  *Contra un motor*, *En Lichess* y *Entrenamiento*.
 
 Una jugada reproduce el más fuerte de sus sonidos que esté marcado: el final, un jaque, una captura, una jugada. *Un
 sonido cuando el análisis da un vuelco* reproduce dos notas ascendentes cuando el análisis del Tablero de estudio cambia
 un peón o más, o encuentra un mate, para que usted levante la vista a tiempo; nunca durante una partida. Los sonidos los
 genera el programa; sin dispositivo de sonido, el registro dice por qué y el programa permanece en silencio. El
 micrófono que escucha una lección también se elige ahí, en la fila *Micrófono* bajo la tabla: consulte [Una lección
-grabada en el tablero](#una-lección-grabada-en-el-tablero).
+grabada en el tablero](#una-lección-grabada-en-el-tablero). La última fila de la tabla, en cambio, anuncia las jugadas
+en voz alta: consulte [Las jugadas anunciadas en voz alta](#las-jugadas-anunciadas-en-voz-alta).
+
+### Las jugadas anunciadas en voz alta
+<!-- en: the-moves-said-aloud bad77f5d -->
+
+La voz anuncia las jugadas, para que una partida pueda seguirse sin mirar la pantalla: en un tablero electrónico, en una
+partida a ciegas, desde el otro lado de la habitación. En *Apariencia* > *Sonidos*, la fila *Las jugadas anunciadas en
+voz alta* bajo la tabla de los sonidos se marca donde la voz habla (sin marcar en ningún sitio al principio): *Directo,
+pantalla grande*, *Tablero de estudio*, *Contra un motor*, *En Lichess* y *Entrenamiento*. *Sonidos en sus partidas*
+debe estar activado; la voz sigue su *Volumen*, y una jugada anunciada sustituye a su sonido. *Probar* anuncia una
+jugada tal como la oirá. <kbd>Ctrl</kbd>+<kbd>K</kbd> *Anunciar las jugadas en voz alta* marca o desmarca la fila del
+lugar en el que está (en el Tablero durante una partida contra un motor: *Contra un motor*), y activa los sonidos si
+estaban desactivados.
+
+Una jugada se anuncia como la dicen los jugadores, en el idioma de la interfaz: una pieza, su captura, su casilla
+(«Caballo toma e5, jaque»), la columna o la fila de la pieza cuando dos de ellas podrían ir allí («Torre uno a3»); un
+peón solo por su casilla («e4»), por su columna cuando captura («d toma e5»); «Enroque corto», «Enroque largo»; una promoción, su casilla y luego la
+pieza («e8, dama»); la captura al paso («d toma e6, al paso»); luego «jaque» o «jaque mate». Las letras de las casillas
+se dicen por su nombre: «e cinco» en español, «ee five» en inglés. Nunca una evaluación, una amenaza o un consejo: solo
+lo que muestra el tablero.
+
+La tarjeta junto a la tabla, *La voz de las jugadas*:
+
+- *La voz*: *Hombre* (por defecto) o *Mujer*; <kbd>Ctrl</kbd>+<kbd>K</kbd> *La voz: hombre*, *La voz: mujer*.
+- *Qué se anuncia*: *La jugada del rival* (por defecto: la suya, la acaba de hacer usted) o *Las jugadas de ambos
+  bandos*, la suya anunciada al hacerla, para las partidas a ciegas.
+- *El final* (marcado): el resultado y su motivo cuando termina una partida: «Las negras abandonan. Ganan las blancas.»,
+  «Tablas por repetición.»
+- *El reloj* (marcado): su reloj, en una partida contra un motor o en Lichess: «Le queda un minuto» cuando baja de un
+  minuto (en una partida que empezó con más), luego «Diez segundos»; cada aviso una vez, y de nuevo después de que un
+  incremento haya devuelto el reloj por encima del doble. Sustituyen a los dos tics de *El reloj con poco tiempo*.
+- *Lo que oirá*: la jugada que anuncia *Probar*, con las palabras y la voz elegidas.
+- El idioma: el de la interfaz. Un idioma cuya voz no ha escuchado aún nadie que lo hable lo indica, *aún sin comprobar
+  de oído*, junto a la voz, hasta que alguien lo haga.
+
+Dónde habla, cada lugar solo cuando su casilla está marcada:
+
+- *Contra un motor* (las partidas de la página Jugar, también las de un torneo): la jugada del motor en cuanto se juega,
+  antes de que usted la haga por el motor en un tablero electrónico, cuya tarjeta dice entonces lo que se anunció, con
+  *Anunciar otra vez*. También la suya con *Las jugadas de ambos bandos*. El final, y su reloj.
+- *En Lichess*: las jugadas de su rival (también las suyas con ambos bandos), su reloj y el final; nada más, nunca (el
+  juego limpio no cambia).
+- *Directo, pantalla grande*: cada jugada de la partida seguida, a medida que llega, en *Directo*, en la pantalla grande
+  y en la partida de una retransmisión seguida en el Tablero.
+- *Tablero de estudio*: las jugadas hechas, y las recorridas hacia delante una a una. En el Tablero, una serie de
+  jugadas (una flecha mantenida pulsada, la rueda: una jugada menos de un tercio de segundo después de la anterior) no
+  anuncia nada, y corta la frase que se está diciendo.
+- *Entrenamiento*: las jugadas del rival en los ejercicios, también los de sus errores, las del motor en una partida a
+  ciegas de la [visión del tablero](#visión-del-tablero); también las suyas con ambos bandos.
+
+Una frase se oye entera: una nueva, mientras se dice otra, espera a que termine, solo la más reciente, para que la voz
+nunca vaya más de una jugada por detrás del tablero. <kbd>Alt</kbd>+<kbd>S</kbd> en el Tablero
+(<kbd>Ctrl</kbd>+<kbd>K</kbd> *Anunciar otra vez la última jugada*) vuelve a anunciar al instante la última jugada del
+tablero. Cuando las jugadas se anuncian, la tarjeta de la partida lo indica («Las jugadas del motor anunciadas en voz
+alta, una voz de hombre») con un enlace a *Ajustes* › *Sonidos*, y la franja del jugador encima del tablero muestra las
+palabras dichas junto a la jugada.
+
+Una partida de una de las variantes de Lichess (revuelta, tres jaques…) no se anuncia: sus jugadas conservan sus
+sonidos, pues una pieza colocada no tiene palabras. Las voces vienen con RookStudio: una de hombre y una de mujer en
+cada uno de los ocho idiomas de la interfaz, hechas una vez por el proyecto con Qwen3-TTS, unos pocos megabytes en
+total. No se descarga nada, nada sale de la máquina, nada se ejecuta en la tarjeta gráfica. Una voz se decodifica la
+primera vez que habla, en segundo plano; las demás se quedan como vinieron. Sin dispositivo de sonido, sin voz para el
+idioma de la interfaz, o en una compilación sin decodificador de vídeo, la tarjeta dice por qué, y las jugadas conservan
+sus sonidos.
 
 ### El tablero 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -398,7 +463,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts 5600441f -->
+<!-- en: keyboard-shortcuts 82453ff0 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -425,6 +490,7 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>X</kbd> | La página Tablero | Mostrar u ocultar la amenaza |
 | <kbd>Alt</kbd>+<kbd>P</kbd> | El Tablero de estudio | Fijar el primer motor en la posición mostrada; otra vez: vuelve a seguir el tablero (en una arena de Lichess: la pausa de la arena) |
 | <kbd>Alt</kbd>+<kbd>E</kbd> | El Tablero de estudio | Todas las jugadas legales sopesadas por el primer motor; otra vez: la tabla se cierra |
+| <kbd>Alt</kbd>+<kbd>S</kbd> | El Tablero de estudio | Anunciar otra vez la última jugada (consulte [Las jugadas anunciadas en voz alta](#las-jugadas-anunciadas-en-voz-alta)) |
 | <kbd>N</kbd>, <kbd>Mayús</kbd>+<kbd>N</kbd> | La página Tablero | La jugada siguiente, la anterior que marcó el análisis |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | El Tablero de estudio | Entrar en la variante de la jugada siguiente (otra vez: en la siguiente), volver a salir de ella |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | El Tablero de estudio | Ir a una jugada por su número |

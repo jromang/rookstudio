@@ -1365,7 +1365,7 @@ msgid "A move is kept when at least this many games play it in its position; the
 msgstr "Ход сохраняется, если в его позиции его играют не меньше этого числа партий; остальные отбрасываются как слишком редкие (-min-game в Polyglot)."
 
 msgid "A move is not said: the voice in {} has no clip “{}”."
-msgstr ""
+msgstr "Ход не произнесён: в голосе для языка «{}» нет фрагмента «{}»."
 
 msgid "A move made in advance waits for your turn (the dashed arrow): played then if it is legal. Esc takes it back."
 msgstr "Заранее сделанный ход ждёт вашей очереди (пунктирная стрелка) и тогда делается, если он возможен. Esc отменяет его."
@@ -4347,13 +4347,13 @@ msgid "Both sides alike: a whole analysis of the position."
 msgstr "Обе стороны одинаково: полный анализ позиции."
 
 msgid "Both sides' moves"
-msgstr ""
+msgstr "Ходы обеих сторон"
 
 msgid "Both sides' moves said aloud, a man's voice"
-msgstr ""
+msgstr "Ходы обеих сторон вслух, мужской голос"
 
 msgid "Both sides' moves said aloud, a woman's voice"
-msgstr ""
+msgstr "Ходы обеих сторон вслух, женский голос"
 
 msgid "Both sides: your names are not set (Settings › Your names)."
 msgstr "Обе стороны: ваши имена не заданы (Параметры › Ваши имена)."
@@ -9909,10 +9909,10 @@ msgid "Its moves come from the star of the Board page's Tree tab, or from the op
 msgstr "Его ходы приходят от звёздочки на вкладке «Дерево» страницы «Доска» или из дебютного отчёта и каталога («В репертуар»)."
 
 msgid "Its moves said aloud, a man's voice"
-msgstr ""
+msgstr "Ходы движка вслух, мужской голос"
 
 msgid "Its moves said aloud, a woman's voice"
-msgstr ""
+msgstr "Ходы движка вслух, женский голос"
 
 msgid "Its moves weighed by hand, a line added, a branch removed, the book pruned or merged: each change seen before Ctrl+S writes it, the book before kept beside it. Also Ctrl+K “Edit the book…”."
 msgstr "Веса ходов вручную, добавленный вариант, удалённая ветвь, обрезка или слияние книги: каждое изменение видно до того, как Ctrl+S его запишет, а прежняя книга сохраняется рядом. Также Ctrl+K «Изменить книгу…»."
@@ -11892,7 +11892,7 @@ msgid "Making the report: {}… {} %"
 msgstr "Составление отчёта: {}… {} %"
 
 msgid "Man"
-msgstr ""
+msgstr "Мужской"
 
 msgid "Manoeuvre"
 msgstr "Манёвр"
@@ -13212,7 +13212,7 @@ msgid "No move to put into a repertoire yet"
 msgstr "Пока нет ходов, которые можно внести в репертуар"
 
 msgid "No move to say here"
-msgstr ""
+msgstr "Здесь нет хода, который можно произнести"
 
 msgid "No move {}{} in the line shown"
 msgstr "В показанной линии нет хода {}{}"
@@ -13539,7 +13539,7 @@ msgid "Nobody took your seek before Lichess closed it: seek again?"
 msgstr "Никто не принял вашу заявку, прежде чем Lichess её закрыл: создать новую?"
 
 msgid "Nobody who speaks the language has listened to this voice yet: a word may be said oddly. It will be checked before long."
-msgstr ""
+msgstr "Этот голос ещё не слушал никто, кто говорит на этом языке: какое-то слово может звучать странно. Скоро его проверят."
 
 msgid "Nodes"
 msgstr "Узлы"
@@ -13908,7 +13908,7 @@ msgid "Not while recording: it would rewrite what the lesson has said"
 msgstr "Не во время записи: это переписало бы то, что урок уже сказал"
 
 msgid "Not yet checked by ear: {}."
-msgstr ""
+msgstr "Голоса, ещё не проверенные на слух: {}."
 
 msgid "Not yet: {}"
 msgstr "Ещё нет: {}"
@@ -17241,7 +17241,7 @@ msgid "Sacrifices and combinations, the most striking first"
 msgstr "Жертвы и комбинации, сначала самые эффектные"
 
 msgid "Said aloud: “{}”"
-msgstr ""
+msgstr "Произнесено вслух: «{}»"
 
 msgid "Said once, today: a click shows all the achievements and the line goes; it goes tomorrow anyway. No sound, no window."
 msgstr "Сообщается один раз, сегодня: щелчок показывает все достижения, и строка исчезает; завтра она исчезнет в любом случае. Без звука и без окна."
@@ -17325,13 +17325,13 @@ msgid "Save…"
 msgstr "Сохранить…"
 
 msgid "Say it again · {}"
-msgstr ""
+msgstr "Повторить вслух · {}"
 
 msgid "Say the last move again"
-msgstr ""
+msgstr "Повторить вслух последний ход"
 
 msgid "Say the moves aloud"
-msgstr ""
+msgstr "Произносить ходы вслух"
 
 msgid "Say which library engine a player of the PGN files is."
 msgstr "Укажите, каким движком библиотеки является игрок PGN-файлов."
@@ -17742,7 +17742,7 @@ msgid "Settings › Electronic board"
 msgstr "Параметры › Электронная доска"
 
 msgid "Settings › Sounds"
-msgstr ""
+msgstr "Параметры › Звуки"
 
 msgid "Settings › Views, or ⋯ under the switch · everything shows in the rail at once · Enter keeps, Esc leaves them as they were"
 msgstr "Параметры › Виды или ⋯ под переключателем · всё сразу отражается на панели · Enter — сохранить, Esc — оставить как было"
@@ -19740,7 +19740,7 @@ msgid "The clock times"
 msgstr "Показания часов"
 
 msgid "The clock: “{}”, then “{}”"
-msgstr ""
+msgstr "Часы: «{}», затем «{}»"
 
 msgid "The clocks"
 msgstr "Часы"
@@ -20052,7 +20052,7 @@ msgid "The end of your line: {}. (Shift released, the board comes back.)"
 msgstr "Конец вашего варианта: {}. (Отпустите Shift — доска вернётся.)"
 
 msgid "The end: “{}”, “{}”"
-msgstr ""
+msgstr "Конец: «{}», «{}»"
 
 msgid "The endgame judged by Lichess's tables: {} position of seven pieces or fewer, each move by what it does to the exact result."
 msgid_plural "The endgame judged by Lichess's tables: {} positions of seven pieces or fewer, each move by what it does to the exact result."
@@ -21081,7 +21081,7 @@ msgid "The ladder of hints: the moment, the idea, the piece, then the move as an
 msgstr "Лестница подсказок: момент, идея, фигура, затем ход стрелкой, снова Alt+H для каждой ступени. Позиция, где она открыта, считается одной подсказкой, записанной в партию."
 
 msgid "The language: the interface's ({} here)."
-msgstr ""
+msgstr "Язык: язык интерфейса (здесь — {})."
 
 msgid "The larger thread count of the two engines: they take turns. Their games are played apart from any tournament."
 msgstr "Большее число потоков из двух движков: они ходят по очереди. Их партии играются отдельно от любого турнира."
@@ -21507,22 +21507,22 @@ msgid "The moves and their variations, the comments before and after the moves, 
 msgstr "Ходы и их варианты, комментарии до и после ходов, знаки, цветные поля и стрелки, показания часов и затраченное время, оценки движков, медали, критические позиции, контроль времени."
 
 msgid "The moves are no longer said aloud: {}"
-msgstr ""
+msgstr "Ходы больше не произносятся вслух: {}"
 
 msgid "The moves are not said in {}: its voice could not be read ({}). They keep their sounds."
-msgstr ""
+msgstr "Ходы не произносятся на языке «{}»: не удалось прочитать голос ({}). Ходы сохраняют свои звуки."
 
 msgid "The moves are not said: no sound device for the voice ({})."
-msgstr ""
+msgstr "Ходы не произносятся: нет звукового устройства для голоса ({})."
 
 msgid "The moves are said aloud: {}"
-msgstr ""
+msgstr "Ходы произносятся вслух: {}"
 
 msgid "The moves are said in a man's voice"
-msgstr ""
+msgstr "Ходы произносятся мужским голосом"
 
 msgid "The moves are said in a woman's voice"
-msgstr ""
+msgstr "Ходы произносятся женским голосом"
 
 msgid "The moves before it are taken away: the position after it becomes the game's start (SetUp and FEN tags) · Ctrl+Z undoes it"
 msgstr "Ходы перед ним убираются: позиция после него становится началом партии (теги SetUp и FEN) · Ctrl+Z отменяет"
@@ -21585,7 +21585,7 @@ msgid "The moves played most there, then the engine."
 msgstr "Чаще всего сыгранные там ходы, затем движок."
 
 msgid "The moves said aloud"
-msgstr ""
+msgstr "Ходы вслух"
 
 msgid "The moves that cost you most"
 msgstr "Ходы, стоившие вам больше всего"
@@ -21765,13 +21765,13 @@ msgid "The opponent's best move if it could move again, as a red arrow (another 
 msgstr "Лучший ход соперника, если бы он мог сходить ещё раз, — красной стрелкой (отдельный процесс первого движка, его потоки учитываются)."
 
 msgid "The opponent's move"
-msgstr ""
+msgstr "Ход соперника"
 
 msgid "The opponent's move only: yours, you have just played it. In a man's voice."
-msgstr ""
+msgstr "Только ход соперника: свой вы только что сделали сами. Мужской голос."
 
 msgid "The opponent's move only: yours, you have just played it. In a woman's voice."
-msgstr ""
+msgstr "Только ход соперника: свой вы только что сделали сами. Женский голос."
 
 msgid "The opponent's tactics"
 msgstr "Тактика соперника"
@@ -22371,7 +22371,7 @@ msgid "The result"
 msgstr "Результат"
 
 msgid "The result and its reason, when a game ends."
-msgstr ""
+msgstr "Результат и его причина, когда партия заканчивается."
 
 msgid "The result copied"
 msgstr "Результат скопирован"
@@ -22701,7 +22701,7 @@ msgid "The solution: {}."
 msgstr "Решение: {}."
 
 msgid "The sounds are off: Settings › Appearance › Sounds"
-msgstr ""
+msgstr "Звуки выключены: Параметры › Внешний вид › Звуки"
 
 msgid "The speed chooses Lichess's games, with a linked account; your databases are taken by rating alone."
 msgstr "Контроль времени выбирает партии Lichess при привязанной учётной записи; ваши базы отбираются только по рейтингу."
@@ -22709,8 +22709,8 @@ msgstr "Контроль времени выбирает партии Lichess п
 msgid "The spread of the advantage the openings give, in Elo: what playing each opening twice, colours reversed, cancels out."
 msgstr "Разброс преимущества, которое дают дебюты, в Elo: то, что компенсирует игра каждого дебюта дважды с переменой цветов."
 
-msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, “{}”."
-msgstr ""
+msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, its file when it takes: “{}”."
+msgstr "Буквы полей произносятся по своим названиям: {}. Фигура, взятие, поле: «{}»; пешка — только поле: «{}», при взятии — её вертикаль: «{}»."
 
 msgid "The squares the piece under the mouse stood on in the game, from where it started."
 msgstr "Поля, на которых в партии стояла фигура под курсором, начиная с исходного."
@@ -23193,7 +23193,7 @@ msgid "The visit is over: {} of {} moments found."
 msgstr "Экскурсия окончена: найдено моментов — {} из {}."
 
 msgid "The voice"
-msgstr ""
+msgstr "Голос"
 
 msgid "The voice and its clock stop, then go on"
 msgstr "Голос и его отсчёт времени останавливаются, затем продолжаются"
@@ -23202,10 +23202,10 @@ msgid "The voice could not be written into {}: the disk may be full."
 msgstr "Не удалось записать голос в {}: возможно, диск заполнен."
 
 msgid "The voice in {} could not be read ({}): the moves keep their sounds."
-msgstr ""
+msgstr "Не удалось прочитать голос для языка «{}» ({}): ходы сохраняют свои звуки."
 
 msgid "The voice of the moves"
-msgstr ""
+msgstr "Голос ходов"
 
 msgid "The voice's encoder cannot start ({})."
 msgstr "Кодировщик голоса не запускается ({})."
@@ -23214,13 +23214,13 @@ msgid "The voice, the moves, the arrows and the going back and forth, each at it
 msgstr "Голос, ходы, стрелки и переходы вперёд и назад — каждое в свой момент. Другие программы называют это закадровым голосом или аудиокомментарием."
 
 msgid "The voice: man"
-msgstr ""
+msgstr "Голос: мужской"
 
 msgid "The voice: woman"
-msgstr ""
+msgstr "Голос: женский"
 
 msgid "The voices come with RookStudio ({} MB): nothing is downloaded, nothing leaves the machine, nothing runs on the graphics card."
-msgstr ""
+msgstr "Голоса поставляются с RookStudio ({} МБ): ничего не скачивается, ничего не уходит с компьютера, ничего не работает на видеокарте."
 
 msgid "The white king can no longer castle."
 msgstr "Белый король больше не может рокироваться."
@@ -23550,13 +23550,13 @@ msgid "This book cannot play for an engine: {}"
 msgstr "Эта книга не может играть за движок: {}"
 
 msgid "This build has no man's voice in {}: the moves keep their sounds."
-msgstr ""
+msgstr "В этой сборке нет мужского голоса для языка «{}»: ходы сохраняют свои звуки."
 
 msgid "This build has no woman's voice in {}: the moves keep their sounds."
-msgstr ""
+msgstr "В этой сборке нет женского голоса для языка «{}»: ходы сохраняют свои звуки."
 
 msgid "This build of RookStudio cannot decode the voices (built without FFmpeg): the moves keep their sounds."
-msgstr ""
+msgstr "Эта сборка RookStudio не может декодировать голоса (собрана без FFmpeg): ходы сохраняют свои звуки."
 
 msgid "This build of RookStudio cannot encode a voice (its libopus is missing)."
 msgstr "Эта сборка RookStudio не может кодировать голос (в ней нет libopus)."
@@ -23811,7 +23811,7 @@ msgid "Tick engines on the left."
 msgstr "Отметьте движки слева."
 
 msgid "Ticked where the voice says the moves: a move said replaces its sound, the voice follows the volume. Unticked everywhere at first, as the sounds."
-msgstr ""
+msgstr "Отмечено там, где голос произносит ходы: произнесённый ход заменяет свой звук, голос следует громкости. Изначально нигде не отмечено, как и звуки."
 
 msgid "Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the opponent, no “Show them”. The pause hides the board."
 msgstr "С отметкой помощь в этой партии недоступна: ни возврата хода, ни подсказок, ни предупреждения, ни реплик соперника, ни «Показать их». Пауза скрывает доску."
@@ -24876,7 +24876,7 @@ msgid "What is left at move {}"
 msgstr "Что осталось на {}-м ходу"
 
 msgid "What is said"
-msgstr ""
+msgstr "Что произносится"
 
 msgid "What is the best move?"
 msgstr "Какой ход лучший?"
@@ -25080,7 +25080,7 @@ msgid "What you saw of your lines could not be kept: {}"
 msgstr "Не удалось сохранить, что вы видели в своих вариантах: {}"
 
 msgid "What you will hear"
-msgstr ""
+msgstr "Что вы услышите"
 
 msgid "What your studies say"
 msgstr "Что говорят ваши исследования"
@@ -25668,7 +25668,7 @@ msgid "Without this move"
 msgstr "Без этого хода"
 
 msgid "Woman"
-msgstr ""
+msgstr "Женский"
 
 msgid "Won"
 msgstr "Выиграно"
@@ -26139,7 +26139,7 @@ msgid "Your clock runs when it is your move."
 msgstr "Ваши часы идут, когда ваш ход."
 
 msgid "Your clock, in a game against an engine or on Lichess: in place of the two ticks of the clock running low."
-msgstr ""
+msgstr "Ваши часы в партии против движка или на Lichess: вместо двух тиков, когда на часах мало времени."
 
 msgid "Your comments"
 msgstr "Ваши комментарии"
@@ -26418,13 +26418,13 @@ msgid "Your move on the board becomes a guess of the game's next move, kept apar
 msgstr "Ваш ход на доске становится догадкой следующего хода партии и хранится отдельно от неё; движок оценивает догадку, когда приходит ход."
 
 msgid "Your move too, said as you play it: for blindfold games."
-msgstr ""
+msgstr "И ваш ход, произнесённый, когда вы его делаете: для игры вслепую."
 
 msgid "Your move too, said as you play it: for blindfold games. In a man's voice."
-msgstr ""
+msgstr "И ваш ход, произнесённый, когда вы его делаете: для игры вслепую. Мужской голос."
 
 msgid "Your move too, said as you play it: for blindfold games. In a woman's voice."
-msgstr ""
+msgstr "И ваш ход, произнесённый, когда вы его делаете: для игры вслепую. Женский голос."
 
 msgid "Your move · {} thinks on your time"
 msgstr "Ваш ход · {} думает в ваше время"
@@ -26544,10 +26544,10 @@ msgid "Your opponent takes it or not, as their Lichess preferences allow."
 msgstr "Соперник соглашается или нет, как позволяют его настройки на Lichess."
 
 msgid "Your opponent's moves said aloud, a man's voice"
-msgstr ""
+msgstr "Ходы вашего соперника вслух, мужской голос"
 
 msgid "Your opponent's moves said aloud, a woman's voice"
-msgstr ""
+msgstr "Ходы вашего соперника вслух, женский голос"
 
 msgid "Your other games:"
 msgstr "Ваши другие партии:"
@@ -27630,7 +27630,7 @@ msgid "chess.com knows no player of that name."
 msgstr "На chess.com нет игрока с таким именем."
 
 msgid "chosen"
-msgstr ""
+msgstr "выбран"
 
 msgid "chosen in the list"
 msgstr "выбрана в списке"
@@ -29202,7 +29202,7 @@ msgid "not yet"
 msgstr "ещё нет"
 
 msgid "not yet checked by ear"
-msgstr ""
+msgstr "ещё не проверен на слух"
 
 msgid "not your account ({}) ✓"
 msgstr "не ваша учётная запись ({}) ✓"
@@ -29889,7 +29889,7 @@ msgid "sacrifice"
 msgstr "жертва"
 
 msgid "said: “{}”"
-msgstr ""
+msgstr "произнесено: «{}»"
 
 msgid "same build as this computer"
 msgstr "та же сборка, что на этом компьютере"

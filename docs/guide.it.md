@@ -345,7 +345,7 @@ coordinate nelle case, e il loro modo di inserire le mosse:
 Ogni scelta si vede subito sulla piccola scacchiera accanto alle scelte e sulla pagina Scacchiera.
 
 ### Suoni nelle sue partite
-<!-- en: sounds-in-your-games 753fca89 -->
+<!-- en: sounds-in-your-games 56ad76a2 -->
 
 In una vista per lo studio, *Aspetto* > *Suoni* sostituisce la riga dei suoni delle mosse con una tabella. *Suoni
 nelle sue partite* li attiva (disattivati all'inizio), con il loro *Volume*; poi ogni suono si spunta dove lo si
@@ -355,15 +355,82 @@ sente:
   finire* (due tic, una volta per partita, sotto un decimo del suo tempo o dieci secondi; non con un tempo fisso per
   mossa, né senza orologio) e *La fine della partita*
   (due note morbide discendenti); *Prova* fa sentire ciascuno;
-- i luoghi: *Diretta, schermo grande* (la partita seguita, come prima), *Scacchiera per lo studio* (le mosse giocate e
-  quelle ripercorse in avanti; disattivato all'inizio), *Contro un motore*, *Su Lichess* e *Allenamento*.
+- i luoghi: *Diretta, schermo grande* (la partita seguita, come prima, e la partita di una trasmissione seguita sulla
+  Scacchiera), *Scacchiera per lo studio* (le mosse giocate e quelle ripercorse in avanti; disattivato all'inizio),
+  *Contro un motore*, *Su Lichess* e *Allenamento*.
 
 Una mossa fa sentire il più forte dei suoi suoni spuntati: la fine, uno scacco, una cattura, una mossa. *Un suono
 quando l'analisi cambia di colpo* emette due note ascendenti quando l'analisi della Scacchiera per lo studio si sposta
 di un pedone o più, o trova un matto, perché lei alzi lo sguardo in tempo; mai durante una partita. I suoni sono
 generati dal programma; senza un dispositivo audio il log dice perché e il programma resta in silenzio. Anche il
 microfono che una lezione ascolta si sceglie lì, nella riga *Microfono* sotto la tabella: si veda [Una lezione
-registrata sulla scacchiera](#una-lezione-registrata-sulla-scacchiera).
+registrata sulla scacchiera](#una-lezione-registrata-sulla-scacchiera). L'ultima riga della tabella, invece, annuncia le
+mosse ad alta voce: si veda [Le mosse annunciate ad alta voce](#le-mosse-annunciate-ad-alta-voce).
+
+### Le mosse annunciate ad alta voce
+<!-- en: the-moves-said-aloud bad77f5d -->
+
+La voce annuncia le mosse, perché una partita si possa seguire senza guardare lo schermo: su una scacchiera elettronica,
+in una partita alla cieca, dall'altro capo della stanza. In *Aspetto* > *Suoni*, la riga *Le mosse annunciate ad alta
+voce* sotto la tabella dei suoni si spunta dove la voce parla (all'inizio non spuntata da nessuna parte): *Diretta,
+schermo grande*, *Scacchiera per lo studio*, *Contro un motore*, *Su Lichess* e *Allenamento*. *Suoni nelle sue partite*
+deve essere attivo; la voce segue il loro *Volume*, e una mossa annunciata sostituisce il suo suono. *Prova* annuncia
+una mossa come la sentirà. <kbd>Ctrl</kbd>+<kbd>K</kbd> *Annuncia le mosse ad alta voce* spunta o toglie la spunta alla
+riga del luogo in cui si trova (sulla Scacchiera durante una partita contro un motore: *Contro un motore*), e attiva i
+suoni se erano disattivati.
+
+Una mossa viene annunciata come la dicono i giocatori, nella lingua dell'interfaccia: un pezzo, la sua cattura, la sua
+casa («Cavallo prende e5, scacco»), la colonna o la traversa del pezzo quando due di essi potrebbero andarci («Torre uno
+a3»); un pedone con la sola casa («e4»), con la sua colonna quando cattura («d prende e5»); «Arrocco corto», «Arrocco lungo»; una promozione, la sua casa
+poi il pezzo («e8, donna»); la presa en passant («d prende e6, en passant»); poi «scacco» o «scacco matto». Le lettere
+delle case sono dette con il loro nome: «e cinque» in italiano, «ee five» in inglese. Mai una valutazione, una minaccia
+o un consiglio: solo ciò che mostra la scacchiera.
+
+La scheda accanto alla tabella, *La voce delle mosse*:
+
+- *La voce*: *Maschile* (predefinita) o *Femminile*; <kbd>Ctrl</kbd>+<kbd>K</kbd> *La voce: maschile*, *La voce:
+  femminile*.
+- *Cosa viene annunciato*: *La mossa dell'avversario* (predefinito: la sua, l'ha appena giocata) o *Le mosse di entrambe
+  le parti*, la sua annunciata mentre la gioca, per le partite alla cieca.
+- *La fine* (spuntata): il risultato e il suo motivo quando una partita finisce: «Il Nero abbandona. Vince il Bianco.»,
+  «Patta per ripetizione.»
+- *L'orologio* (spuntato): il suo orologio, in una partita contro un motore o su Lichess: «Le resta un minuto» quando
+  scende sotto il minuto (in una partita iniziata con di più), poi «Dieci secondi»; ciascun annuncio una volta, e di
+  nuovo dopo che un incremento ha riportato l'orologio sopra il doppio. Sostituiscono i due tic di *Il tempo che sta per
+  finire*.
+- *Cosa sentirà*: la mossa che annuncia *Prova*, con le parole e la voce scelte.
+- La lingua: quella dell'interfaccia. Una lingua la cui voce nessuno che la parli ha ancora ascoltato lo dice, *non
+  ancora verificata a orecchio*, accanto alla voce, finché qualcuno non l'ha fatto.
+
+Dove parla, ogni luogo solo quando la sua casella è spuntata:
+
+- *Contro un motore* (le partite della pagina Gioca, anche quelle di un torneo): la mossa del motore appena giocata,
+  prima che lei la esegua per il motore su una scacchiera elettronica, la cui scheda dice allora cosa è stato
+  annunciato, con *Annuncia di nuovo*. Anche la sua con *Le mosse di entrambe le parti*. La fine, e il suo orologio.
+- *Su Lichess*: le mosse del suo avversario (anche le sue con entrambe le parti), il suo orologio e la fine;
+  nient'altro, mai (il fair play non cambia).
+- *Diretta, schermo grande*: ogni mossa della partita seguita, man mano che arriva, in *Diretta*, sullo schermo grande e
+  nella partita di una trasmissione seguita sulla Scacchiera.
+- *Scacchiera per lo studio*: le mosse giocate, e quelle ripercorse in avanti una alla volta. Sulla Scacchiera, una
+  serie di mosse (una freccia tenuta premuta, la rotellina: una mossa meno di un terzo di secondo dopo la precedente)
+  non annuncia nulla, e interrompe la frase in corso.
+- *Allenamento*: le mosse dell'avversario nei problemi e negli esercizi, quelle del motore in una partita alla cieca
+  della [visione della scacchiera](#visione-della-scacchiera); anche le sue con entrambe le parti.
+
+Una frase si sente per intero: una nuova, mentre un'altra viene detta, ne attende la fine, solo la più recente, così che
+la voce non sia mai più di una mossa indietro rispetto alla scacchiera. <kbd>Alt</kbd>+<kbd>S</kbd> sulla Scacchiera
+(<kbd>Ctrl</kbd>+<kbd>K</kbd> *Annuncia di nuovo l'ultima mossa*) annuncia di nuovo subito l'ultima mossa della
+scacchiera. Quando le mosse vengono annunciate, la scheda della partita lo dice («Le mosse del motore annunciate ad alta
+voce, una voce maschile») con un link a *Impostazioni* › *Suoni*, e la striscia del giocatore sopra la scacchiera mostra
+le parole dette accanto alla mossa.
+
+Una partita di una delle varianti di Lichess (crazyhouse, three-check…) non viene annunciata: le sue mosse mantengono i
+loro suoni, perché un pezzo posato dalla riserva non ha parole. Le voci sono incluse in RookStudio: una maschile e una
+femminile in ciascuna delle otto lingue dell'interfaccia, create una volta per tutte dal progetto con Qwen3-TTS, pochi
+megabyte in tutto. Niente viene scaricato, niente lascia la macchina, niente gira sulla scheda grafica. Una voce viene
+decodificata la prima volta che parla, in background; le altre restano come sono arrivate. Senza un dispositivo audio,
+senza una voce per la lingua dell'interfaccia, o in una build senza decodificatore video, la scheda dice perché, e le
+mosse mantengono i loro suoni.
 
 ### La scacchiera 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -399,7 +466,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts 5600441f -->
+<!-- en: keyboard-shortcuts 82453ff0 -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -426,6 +493,7 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 | <kbd>X</kbd> | La pagina Scacchiera | Mostra o nasconde la minaccia |
 | <kbd>Alt</kbd>+<kbd>P</kbd> | La Scacchiera per lo studio | Fissa il primo motore sulla posizione mostrata; di nuovo: segue la scacchiera (in un'arena Lichess: la pausa dell'arena) |
 | <kbd>Alt</kbd>+<kbd>E</kbd> | La Scacchiera per lo studio | Ogni mossa legale valutata dal primo motore; di nuovo: la tabella chiusa |
+| <kbd>Alt</kbd>+<kbd>S</kbd> | La Scacchiera per lo studio | Annuncia di nuovo l'ultima mossa (si veda [Le mosse annunciate ad alta voce](#le-mosse-annunciate-ad-alta-voce)) |
 | <kbd>N</kbd>, <kbd>Maiusc</kbd>+<kbd>N</kbd> | La pagina Scacchiera | La mossa successiva, la precedente segnata dall'analisi |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | La Scacchiera per lo studio | Entra nella variante della mossa successiva (di nuovo: nella successiva), ne esce |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | La Scacchiera per lo studio | Va a una mossa dal suo numero |

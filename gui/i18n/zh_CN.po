@@ -1331,7 +1331,7 @@ msgid "A move is kept when at least this many games play it in its position; the
 msgstr "当至少有这么多局对局在该局面下走出某着法时，该着法才被保留；其余着法因走得太少而被排除（即 Polyglot 的 -min-game）。"
 
 msgid "A move is not said: the voice in {} has no clip “{}”."
-msgstr ""
+msgstr "一步棋未播报：{}语音缺少片段“{}”。"
 
 msgid "A move made in advance waits for your turn (the dashed arrow): played then if it is legal. Esc takes it back."
 msgstr "预走着法会等到轮到您时走出（虚线箭头）：届时如果合法就会走出。Esc 撤回。"
@@ -4267,13 +4267,13 @@ msgid "Both sides alike: a whole analysis of the position."
 msgstr "双方同等对待：对局面做全面分析。"
 
 msgid "Both sides' moves"
-msgstr ""
+msgstr "双方的着法"
 
 msgid "Both sides' moves said aloud, a man's voice"
-msgstr ""
+msgstr "双方的着法语音播报，男声"
 
 msgid "Both sides' moves said aloud, a woman's voice"
-msgstr ""
+msgstr "双方的着法语音播报，女声"
 
 msgid "Both sides: your names are not set (Settings › Your names)."
 msgstr "双方：您的名称尚未设置（设置 › 您的名称）。"
@@ -9743,10 +9743,10 @@ msgid "Its moves come from the star of the Board page's Tree tab, or from the op
 msgstr "其着法来自棋盘页面“开局树”标签页的星标，或来自开局报告和开局目录（加入开局体系）。"
 
 msgid "Its moves said aloud, a man's voice"
-msgstr ""
+msgstr "引擎的着法语音播报，男声"
 
 msgid "Its moves said aloud, a woman's voice"
-msgstr ""
+msgstr "引擎的着法语音播报，女声"
 
 msgid "Its moves weighed by hand, a line added, a branch removed, the book pruned or merged: each change seen before Ctrl+S writes it, the book before kept beside it. Also Ctrl+K “Edit the book…”."
 msgstr "手动设定着法权重、加入变化、移除分支、修剪或合并开局库：每项修改在 Ctrl+S 写入前都可以看到，原来的开局库保存在旁边。也可使用 Ctrl+K“编辑开局库…”。"
@@ -11712,7 +11712,7 @@ msgid "Making the report: {}… {} %"
 msgstr "正在生成报告：{}… {} %"
 
 msgid "Man"
-msgstr ""
+msgstr "男声"
 
 msgid "Manoeuvre"
 msgstr "调动"
@@ -13004,7 +13004,7 @@ msgid "No move to put into a repertoire yet"
 msgstr "还没有可加入开局体系的着法"
 
 msgid "No move to say here"
-msgstr ""
+msgstr "这里没有可播报的着法"
 
 msgid "No move {}{} in the line shown"
 msgstr "所显示的变化中没有着法 {}{}"
@@ -13331,7 +13331,7 @@ msgid "Nobody took your seek before Lichess closed it: seek again?"
 msgstr "在 Lichess 关闭您的对局请求之前没有人接受：要再找一次吗？"
 
 msgid "Nobody who speaks the language has listened to this voice yet: a word may be said oddly. It will be checked before long."
-msgstr ""
+msgstr "还没有说这种语言的人试听过这个语音：个别词可能读得不自然。不久将会核对。"
 
 msgid "Nodes"
 msgstr "节点"
@@ -13696,7 +13696,7 @@ msgid "Not while recording: it would rewrite what the lesson has said"
 msgstr "录制期间不可用：这会改写课程已经讲过的内容"
 
 msgid "Not yet checked by ear: {}."
-msgstr ""
+msgstr "尚未经人耳核对：{}。"
 
 msgid "Not yet: {}"
 msgstr "尚未达成：{}"
@@ -16981,7 +16981,7 @@ msgid "Sacrifices and combinations, the most striking first"
 msgstr "弃子和组合，最精彩的在前"
 
 msgid "Said aloud: “{}”"
-msgstr ""
+msgstr "已播报：“{}”"
 
 msgid "Said once, today: a click shows all the achievements and the line goes; it goes tomorrow anyway. No sound, no window."
 msgstr "今天只提示一次：单击显示所有成就，此行随即消失；不点击明天也会消失。没有声音，没有窗口。"
@@ -17065,13 +17065,13 @@ msgid "Save…"
 msgstr "保存…"
 
 msgid "Say it again · {}"
-msgstr ""
+msgstr "再次播报 · {}"
 
 msgid "Say the last move again"
-msgstr ""
+msgstr "再次播报最后一步"
 
 msgid "Say the moves aloud"
-msgstr ""
+msgstr "语音播报着法"
 
 msgid "Say which library engine a player of the PGN files is."
 msgstr "指定 PGN 文件中的某位棋手是哪个库引擎。"
@@ -17478,7 +17478,7 @@ msgid "Settings › Electronic board"
 msgstr "设置 › 电子棋盘"
 
 msgid "Settings › Sounds"
-msgstr ""
+msgstr "设置 › 声音"
 
 msgid "Settings › Views, or ⋯ under the switch · everything shows in the rail at once · Enter keeps, Esc leaves them as they were"
 msgstr "设置 › 视图，或切换器下方的 ⋯ · 所有更改立即显示在导航栏中 · Enter 保存，Esc 恢复原样"
@@ -19420,7 +19420,7 @@ msgid "The clock times"
 msgstr "棋钟时间"
 
 msgid "The clock: “{}”, then “{}”"
-msgstr ""
+msgstr "棋钟：“{}”，然后“{}”"
 
 msgid "The clocks"
 msgstr "用时"
@@ -19732,7 +19732,7 @@ msgid "The end of your line: {}. (Shift released, the board comes back.)"
 msgstr "您的变化的末尾：{}。（松开 Shift，棋盘恢复。）"
 
 msgid "The end: “{}”, “{}”"
-msgstr ""
+msgstr "对局结束：“{}”、“{}”"
 
 msgid "The endgame judged by Lichess's tables: {} position of seven pieces or fewer, each move by what it does to the exact result."
 msgid_plural "The endgame judged by Lichess's tables: {} positions of seven pieces or fewer, each move by what it does to the exact result."
@@ -20753,7 +20753,7 @@ msgid "The ladder of hints: the moment, the idea, the piece, then the move as an
 msgstr "提示阶梯：局势、思路、棋子，然后以箭头显示着法，每一步再按一次 Alt+H。在某个局面打开阶梯计为一次提示，并写入对局。"
 
 msgid "The language: the interface's ({} here)."
-msgstr ""
+msgstr "语言：界面的语言（此处为{}）。"
 
 msgid "The larger thread count of the two engines: they take turns. Their games are played apart from any tournament."
 msgstr "取两个引擎中较大的线程数：它们轮流思考。这些对局独立于任何锦标赛进行。"
@@ -21177,22 +21177,22 @@ msgid "The moves and their variations, the comments before and after the moves, 
 msgstr "着法及其变化、着法前后的注释、符号、彩色格子和箭头、棋钟和用时、引擎的评估、奖章、关键局面、时限。"
 
 msgid "The moves are no longer said aloud: {}"
-msgstr ""
+msgstr "已关闭着法语音播报：{}"
 
 msgid "The moves are not said in {}: its voice could not be read ({}). They keep their sounds."
-msgstr ""
+msgstr "不以{}播报着法：无法读取该语音（{}）。着法仍播放原有的声音。"
 
 msgid "The moves are not said: no sound device for the voice ({})."
-msgstr ""
+msgstr "不播报着法：没有可供语音使用的音频设备（{}）。"
 
 msgid "The moves are said aloud: {}"
-msgstr ""
+msgstr "已开启着法语音播报：{}"
 
 msgid "The moves are said in a man's voice"
-msgstr ""
+msgstr "着法以男声播报"
 
 msgid "The moves are said in a woman's voice"
-msgstr ""
+msgstr "着法以女声播报"
 
 msgid "The moves before it are taken away: the position after it becomes the game's start (SetUp and FEN tags) · Ctrl+Z undoes it"
 msgstr "去掉此前的着法：此着法之后的局面成为对局的初始局面（SetUp 和 FEN 标签）· Ctrl+Z 撤销"
@@ -21255,7 +21255,7 @@ msgid "The moves played most there, then the engine."
 msgstr "先走那里下得最多的着法，之后由引擎下棋。"
 
 msgid "The moves said aloud"
-msgstr ""
+msgstr "着法语音播报"
 
 msgid "The moves that cost you most"
 msgstr "让您损失最多的着法"
@@ -21433,13 +21433,13 @@ msgid "The opponent's best move if it could move again, as a red arrow (another 
 msgstr "如果对手能再走一步时的最佳着法，以红色箭头显示（第一个引擎的另一个进程，计入其线程）。"
 
 msgid "The opponent's move"
-msgstr ""
+msgstr "对手的着法"
 
 msgid "The opponent's move only: yours, you have just played it. In a man's voice."
-msgstr ""
+msgstr "只播报对手的着法：您自己的着法是您刚刚走出的。男声。"
 
 msgid "The opponent's move only: yours, you have just played it. In a woman's voice."
-msgstr ""
+msgstr "只播报对手的着法：您自己的着法是您刚刚走出的。女声。"
 
 msgid "The opponent's tactics"
 msgstr "对手的战术"
@@ -22025,7 +22025,7 @@ msgid "The result"
 msgstr "结果"
 
 msgid "The result and its reason, when a game ends."
-msgstr ""
+msgstr "对局结束时的结果及其原因。"
 
 msgid "The result copied"
 msgstr "已复制结果"
@@ -22353,7 +22353,7 @@ msgid "The solution: {}."
 msgstr "解答：{}。"
 
 msgid "The sounds are off: Settings › Appearance › Sounds"
-msgstr ""
+msgstr "声音已关闭：设置 › 外观 › 声音"
 
 msgid "The speed chooses Lichess's games, with a linked account; your databases are taken by rating alone."
 msgstr "棋速用于挑选 Lichess 的对局（需关联账户）；您的数据库只按等级分挑选。"
@@ -22361,8 +22361,8 @@ msgstr "棋速用于挑选 Lichess 的对局（需关联账户）；您的数据
 msgid "The spread of the advantage the openings give, in Elo: what playing each opening twice, colours reversed, cancels out."
 msgstr "开局带来的优势的离散度，以 Elo 计：即每个开局交换颜色下两次所抵消的部分。"
 
-msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, “{}”."
-msgstr ""
+msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, its file when it takes: “{}”."
+msgstr "格子的字母按字母名称读出：{}。棋子、吃子、格子：“{}”；兵只读格子：“{}”，吃子时读所在直线：“{}”。"
 
 msgid "The squares the piece under the mouse stood on in the game, from where it started."
 msgstr "鼠标下的棋子在对局中从起始格起停留过的各个格子。"
@@ -22839,7 +22839,7 @@ msgid "The visit is over: {} of {} moments found."
 msgstr "导览结束：找对了 {} 个时刻（共 {} 个）。"
 
 msgid "The voice"
-msgstr ""
+msgstr "语音"
 
 msgid "The voice and its clock stop, then go on"
 msgstr "语音及其计时暂停，之后继续"
@@ -22848,10 +22848,10 @@ msgid "The voice could not be written into {}: the disk may be full."
 msgstr "无法把语音写入 {}：磁盘可能已满。"
 
 msgid "The voice in {} could not be read ({}): the moves keep their sounds."
-msgstr ""
+msgstr "无法读取{}语音（{}）：着法仍播放原有的声音。"
 
 msgid "The voice of the moves"
-msgstr ""
+msgstr "着法语音"
 
 msgid "The voice's encoder cannot start ({})."
 msgstr "语音编码器无法启动（{}）。"
@@ -22860,13 +22860,13 @@ msgid "The voice, the moves, the arrows and the going back and forth, each at it
 msgstr "语音、着法、箭头以及来回浏览，各按其时刻记录。其他程序称之为配音或音频解说。"
 
 msgid "The voice: man"
-msgstr ""
+msgstr "语音：男声"
 
 msgid "The voice: woman"
-msgstr ""
+msgstr "语音：女声"
 
 msgid "The voices come with RookStudio ({} MB): nothing is downloaded, nothing leaves the machine, nothing runs on the graphics card."
-msgstr ""
+msgstr "语音随 RookStudio 提供（{} MB）：不下载任何内容，没有任何内容离开本机，也不使用显卡。"
 
 msgid "The white king can no longer castle."
 msgstr "白王不能再易位了。"
@@ -23180,13 +23180,13 @@ msgid "This book cannot play for an engine: {}"
 msgstr "此开局库不能代替引擎走棋：{}"
 
 msgid "This build has no man's voice in {}: the moves keep their sounds."
-msgstr ""
+msgstr "此版本没有{}男声：着法仍播放原有的声音。"
 
 msgid "This build has no woman's voice in {}: the moves keep their sounds."
-msgstr ""
+msgstr "此版本没有{}女声：着法仍播放原有的声音。"
 
 msgid "This build of RookStudio cannot decode the voices (built without FFmpeg): the moves keep their sounds."
-msgstr ""
+msgstr "此版本的 RookStudio 无法解码语音（构建时未包含 FFmpeg）：着法仍播放原有的声音。"
 
 msgid "This build of RookStudio cannot encode a voice (its libopus is missing)."
 msgstr "此版本的 RookStudio 无法编码语音（缺少 libopus）。"
@@ -23439,7 +23439,7 @@ msgid "Tick engines on the left."
 msgstr "在左侧勾选引擎。"
 
 msgid "Ticked where the voice says the moves: a move said replaces its sound, the voice follows the volume. Unticked everywhere at first, as the sounds."
-msgstr ""
+msgstr "在勾选的位置用语音播报着法：播报的着法取代其声音，语音跟随音量。初始时各处均未勾选，与声音相同。"
 
 msgid "Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the opponent, no “Show them”. The pause hides the board."
 msgstr "勾选时，本局的辅助全部锁定：不能悔棋、提示、警告，对手不发表评论，也没有“显示辅助”。暂停时隐藏棋盘。"
@@ -24490,7 +24490,7 @@ msgid "What is left at move {}"
 msgstr "第 {} 回合时剩余的子力"
 
 msgid "What is said"
-msgstr ""
+msgstr "播报内容"
 
 msgid "What is the best move?"
 msgstr "最佳着法是什么？"
@@ -24690,7 +24690,7 @@ msgid "What you saw of your lines could not be kept: {}"
 msgstr "无法保存您在“在您的变化中”已查看的记录：{}"
 
 msgid "What you will hear"
-msgstr ""
+msgstr "您将听到"
 
 msgid "What your studies say"
 msgstr "您的研究怎么说"
@@ -25264,7 +25264,7 @@ msgid "Without this move"
 msgstr "排除此着法"
 
 msgid "Woman"
-msgstr ""
+msgstr "女声"
 
 msgid "Won"
 msgstr "获胜"
@@ -25723,7 +25723,7 @@ msgid "Your clock runs when it is your move."
 msgstr "轮到您走棋时您的棋钟会走。"
 
 msgid "Your clock, in a game against an engine or on Lichess: in place of the two ticks of the clock running low."
-msgstr ""
+msgstr "您的棋钟，在与引擎对弈或在 Lichess 上对局时：取代时间不多时的两声嘀嗒。"
 
 msgid "Your comments"
 msgstr "您的注释"
@@ -25992,13 +25992,13 @@ msgid "Your move on the board becomes a guess of the game's next move, kept apar
 msgstr "您在棋盘上走的着法成为对该局下一步的猜测，与对局分开保存；着法到来时由引擎评分。"
 
 msgid "Your move too, said as you play it: for blindfold games."
-msgstr ""
+msgstr "您的着法也在您走棋时播报：适用于盲棋。"
 
 msgid "Your move too, said as you play it: for blindfold games. In a man's voice."
-msgstr ""
+msgstr "您的着法也在您走棋时播报：适用于盲棋。男声。"
 
 msgid "Your move too, said as you play it: for blindfold games. In a woman's voice."
-msgstr ""
+msgstr "您的着法也在您走棋时播报：适用于盲棋。女声。"
 
 msgid "Your move · {} thinks on your time"
 msgstr "轮到您走棋 · {} 在您的时间里思考"
@@ -26118,10 +26118,10 @@ msgid "Your opponent takes it or not, as their Lichess preferences allow."
 msgstr "您的对手可以接受或拒绝，取决于其 Lichess 偏好设置。"
 
 msgid "Your opponent's moves said aloud, a man's voice"
-msgstr ""
+msgstr "对手的着法语音播报，男声"
 
 msgid "Your opponent's moves said aloud, a woman's voice"
-msgstr ""
+msgstr "对手的着法语音播报，女声"
 
 msgid "Your other games:"
 msgstr "您的其他对局："
@@ -27168,7 +27168,7 @@ msgid "chess.com knows no player of that name."
 msgstr "chess.com 上没有这个名称的棋手。"
 
 msgid "chosen"
-msgstr ""
+msgstr "已选择"
 
 msgid "chosen in the list"
 msgstr "列表中所选"
@@ -28682,7 +28682,7 @@ msgid "not yet"
 msgstr "尚未"
 
 msgid "not yet checked by ear"
-msgstr ""
+msgstr "尚未经人耳核对"
 
 msgid "not your account ({}) ✓"
 msgstr "不是您的账户（{}）✓"
@@ -29343,7 +29343,7 @@ msgid "sacrifice"
 msgstr "弃子"
 
 msgid "said: “{}”"
-msgstr ""
+msgstr "播报：“{}”"
 
 msgid "same build as this computer"
 msgstr "与本机构建版本相同"

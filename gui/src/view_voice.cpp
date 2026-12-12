@@ -372,7 +372,7 @@ bool App::drawVoiceCard(appearance::Settings& s) {
             if (it != words.end()) letters += (letters.empty() ? "" : ", ") + it->second;
         }
         ui::wrapped(trf("The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a "
-                        "pawn, its square alone: “{}”, “{}”.",
+                        "pawn, its square alone: “{}”, its file when it takes: “{}”.",
                         letters, spoken(SAMPLE_MOVE), spoken({"sq.e4.end"}), spoken({"file.d", "takes", "sq.e5.end"})),
                     true);
     }

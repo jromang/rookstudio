@@ -354,7 +354,7 @@ ihre Koordinaten in den Feldern und ihre Eingabe:
 Jede Wahl ist sofort auf dem kleinen Brett daneben und auf der Seite Brett zu sehen.
 
 ### Töne in Ihren Partien
-<!-- en: sounds-in-your-games 753fca89 -->
+<!-- en: sounds-in-your-games 56ad76a2 -->
 
 In einer Ansicht fürs Studium ersetzt *Darstellung* > *Töne* die Zeile der Zugtöne durch eine Tabelle. *Töne in Ihren
 Partien* schaltet sie ein (anfangs aus), mit ihrer *Lautstärke*; dann wird jeder Ton dort angehakt, wo er zu hören ist:
@@ -362,15 +362,80 @@ Partien* schaltet sie ein (anfangs aus), mit ihrer *Lautstärke*; dann wird jede
 - die Töne: *Ein Zug* (ein Klopfen), *Ein Schlagzug* (schwerer), *Ein Schachgebot* (schärfer), *Knappe Zeit auf der
   Uhr* (zwei Ticks, einmal pro Partie, unter einem Zehntel Ihrer Zeit oder zehn Sekunden; nicht bei fester Zeit pro
   Zug und nicht ohne Uhr) und *Das Ende der Partie* (zwei sanfte, fallende Töne); *Anhören* spielt jeden ab;
-- die Orte: *Live, Großbild* (die verfolgte Partie, wie bisher), *Brett fürs Studium* (die gespielten und die vorwärts
-  durchgegangenen Züge; anfangs aus), *Gegen eine Engine*, *Auf Lichess* und *Training*.
+- die Orte: *Live, Großbild* (die verfolgte Partie, wie bisher, und die Partie einer Übertragung, die auf dem Brett
+  verfolgt wird), *Brett fürs Studium* (die gespielten und die vorwärts durchgegangenen Züge; anfangs aus), *Gegen eine
+  Engine*, *Auf Lichess* und *Training*.
 
 Ein Zug spielt den stärksten seiner angehakten Töne: das Ende, ein Schachgebot, ein Schlagzug, ein Zug. *Ein Ton, wenn
 die Analyse umschlägt* spielt zwei steigende Töne, wenn sich die Analyse des Bretts fürs Studium um einen Bauern oder
 mehr bewegt oder ein Matt findet, damit Sie rechtzeitig aufschauen; nie während einer Partie. Die Töne erzeugt das
 Programm selbst; ohne Audiogerät sagt das Protokoll, warum, und das Programm bleibt stumm. Das Mikrofon, dem eine
 Lektion zuhört, wird ebenfalls dort gewählt, in der Zeile *Mikrofon* unter der Tabelle: siehe [Eine auf dem Brett
-aufgenommene Lektion](#eine-auf-dem-brett-aufgenommene-lektion).
+aufgenommene Lektion](#eine-auf-dem-brett-aufgenommene-lektion). Die letzte Zeile der Tabelle sagt stattdessen die Züge
+laut an: siehe [Die Züge laut angesagt](#die-züge-laut-angesagt).
+
+### Die Züge laut angesagt
+<!-- en: the-moves-said-aloud bad77f5d -->
+
+Die Stimme sagt die Züge an, sodass sich eine Partie verfolgen lässt, ohne auf den Bildschirm zu schauen: auf einem
+elektronischen Brett, in einer Blindpartie, vom anderen Ende des Raums. In *Darstellung* > *Töne* wird die Zeile *Die
+Züge laut angesagt* unter der Tabelle der Töne dort angehakt, wo die Stimme spricht (anfangs überall nicht angehakt):
+*Live, Großbild*, *Brett fürs Studium*, *Gegen eine Engine*, *Auf Lichess* und *Training*. *Töne in Ihren Partien* muss
+eingeschaltet sein; die Stimme folgt ihrer *Lautstärke*, und ein angesagter Zug ersetzt seinen Ton. *Anhören* sagt einen
+Zug so an, wie Sie ihn hören werden. <kbd>Strg</kbd>+<kbd>K</kbd> *Die Züge laut ansagen* setzt oder entfernt den Haken
+der Zeile für den Ort, an dem Sie gerade sind (auf dem Brett während einer Partie gegen eine Engine: *Gegen eine
+Engine*), und schaltet die Töne ein, wenn sie aus waren.
+
+Ein Zug wird angesagt, wie Spieler ihn sagen, in der Sprache der Oberfläche: eine Figur, ihr Schlagen, ihr Feld
+(„Springer schlägt e5, Schach“), die Linie oder Reihe der Figur, wenn zwei von ihnen dorthin ziehen könnten („Turm eins
+a3“); ein Bauer nur mit seinem Feld („e4“), mit seiner Linie, wenn er schlägt („d schlägt e5“); „Kurze Rochade“, „Lange Rochade“; eine Umwandlung, ihr Feld,
+dann die Figur („e8, Dame“); en passant („d schlägt e6, en passant“); dann „Schach“ oder „Schachmatt“. Die Buchstaben
+der Felder werden mit ihrem Namen gesprochen: „eh fünf“ auf Deutsch, „ee five“ auf Englisch. Nie eine Bewertung, eine
+Drohung oder ein Rat: nur, was das Brett zeigt.
+
+Die Karte neben der Tabelle, *Die Stimme für die Züge*:
+
+- *Die Stimme*: *Mann* (Standard) oder *Frau*; <kbd>Strg</kbd>+<kbd>K</kbd> *Die Stimme: Mann*, *Die Stimme: Frau*.
+- *Was angesagt wird*: *Der Zug des Gegners* (Standard: Ihren eigenen haben Sie gerade gespielt) oder *Die Züge beider
+  Seiten*, Ihr Zug angesagt, während Sie ihn spielen, für Blindpartien.
+- *Das Ende* (angehakt): das Ergebnis und sein Grund, wenn eine Partie endet: „Schwarz gibt auf. Weiß gewinnt.“, „Remis
+  durch Stellungswiederholung.“
+- *Die Uhr* (angehakt): Ihre Uhr, in einer Partie gegen eine Engine oder auf Lichess: „Sie haben noch eine Minute“, wenn
+  sie unter eine Minute fällt (in einer Partie, die mit mehr begann), dann „Zehn Sekunden“; jede Ansage einmal, und
+  wieder, nachdem ein Inkrement die Uhr über das Doppelte zurückgebracht hat. Sie ersetzen die zwei Ticks von *Knappe
+  Zeit auf der Uhr*.
+- *Was Sie hören werden*: der Zug, den *Anhören* ansagt, mit den gewählten Worten und der gewählten Stimme.
+- Die Sprache: die der Oberfläche. Hat noch niemand, der eine Sprache spricht, ihre Stimme angehört, steht das neben der
+  Stimme, *noch nicht nach Gehör geprüft*, bis es jemand getan hat.
+
+Wo die Stimme spricht, jeder Ort nur, wenn sein Kästchen angehakt ist:
+
+- *Gegen eine Engine* (die Partien der Seite Spielen, auch die eines Turniers): der Zug der Engine, sobald er gespielt
+  ist, bevor Sie ihn für die Engine auf einem elektronischen Brett ausführen, dessen Karte dann zeigt, was angesagt
+  wurde, mit *Noch einmal ansagen*. Mit *Die Züge beider Seiten* auch Ihrer. Das Ende und Ihre Uhr.
+- *Auf Lichess*: die Züge Ihres Gegners (mit beiden Seiten auch Ihre), Ihre Uhr und das Ende; sonst nichts, niemals (das
+  Fairplay ändert sich nicht).
+- *Live, Großbild*: jeder Zug der verfolgten Partie, sobald er kommt, in *Live*, auf dem Großbild und in der Partie
+  einer Übertragung, die auf dem Brett verfolgt wird.
+- *Brett fürs Studium*: die gespielten Züge und die einzeln vorwärts durchgegangenen. Auf dem Brett sagt eine Folge von
+  Zügen (eine gehaltene Pfeiltaste, das Mausrad: ein Zug weniger als eine Drittelsekunde nach dem vorigen) nichts an und
+  bricht den gerade gesprochenen Satz ab.
+- *Training*: die Züge des Gegners in Aufgaben und Übungen, die der Engine in einer Blindpartie der
+  [Brettvisualisierung](#brettvisualisierung); mit beiden Seiten auch Ihre.
+
+Ein Satz wird ganz gehört: Ein neuer wartet, während ein anderer gesprochen wird, auf dessen Ende, nur der neueste,
+sodass die Stimme nie mehr als einen Zug hinter dem Brett ist. <kbd>Alt</kbd>+<kbd>S</kbd> auf dem Brett
+(<kbd>Strg</kbd>+<kbd>K</kbd> *Den letzten Zug noch einmal ansagen*) sagt den letzten Zug des Bretts sofort noch einmal
+an. Wenn die Züge angesagt werden, sagt die Karte der Partie es („Die Züge der Engine laut angesagt, eine
+Männerstimme“), mit einem Link zu *Einstellungen* › *Töne*, und der Streifen des Spielers über dem Brett zeigt die
+gesprochenen Worte neben dem Zug.
+
+Eine Partie einer der Varianten von Lichess (Crazyhouse, Three-Check…) wird nicht angesagt: Die Züge behalten ihre Töne,
+denn eine eingesetzte Figur hat keine Worte. Die Stimmen kommen mit RookStudio: eine Männer- und eine Frauenstimme in
+jeder der acht Sprachen der Oberfläche, einmal vom Projekt mit Qwen3-TTS erzeugt, insgesamt einige Megabyte. Nichts wird
+heruntergeladen, nichts verlässt den Computer, nichts läuft auf der Grafikkarte. Eine Stimme wird beim ersten Sprechen
+im Hintergrund dekodiert; die anderen bleiben, wie sie geliefert wurden. Ohne Audiogerät, ohne Stimme für die Sprache
+der Oberfläche oder in einem Build ohne Videodecoder sagt die Karte, warum, und die Züge behalten ihre Töne.
 
 ### Das 3D-Brett
 <!-- en: the-3d-board cc0dd596 -->
@@ -407,7 +472,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts 5600441f -->
+<!-- en: keyboard-shortcuts 82453ff0 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -434,6 +499,7 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>X</kbd> | Die Seite Brett | Die Drohung zeigen oder ausblenden |
 | <kbd>Alt</kbd>+<kbd>P</kbd> | Das Brett fürs Studium | Die erste Engine auf der gezeigten Stellung festhalten; noch einmal: Sie folgt dem Brett (in einer Arena auf Lichess: die Pause der Arena) |
 | <kbd>Alt</kbd>+<kbd>E</kbd> | Das Brett fürs Studium | Alle legalen Züge von der ersten Engine bewertet; noch einmal: die Tabelle geschlossen |
+| <kbd>Alt</kbd>+<kbd>S</kbd> | Das Brett fürs Studium | Den letzten Zug noch einmal ansagen (siehe [Die Züge laut angesagt](#die-züge-laut-angesagt)) |
 | <kbd>N</kbd>, <kbd>Umschalt</kbd>+<kbd>N</kbd> | Die Seite Brett | Der nächste, der vorherige von der Analyse markierte Zug |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | Das Brett fürs Studium | In die Variante des nächsten Zugs (noch einmal: in die nächste), wieder aus ihr heraus |
 | <kbd>Strg</kbd>+<kbd>G</kbd> | Das Brett fürs Studium | Zu einem Zug nach seiner Nummer gehen |

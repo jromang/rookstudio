@@ -22535,7 +22535,7 @@ msgstr ""
 msgid "The spread of the advantage the openings give, in Elo: what playing each opening twice, colours reversed, cancels out."
 msgstr ""
 
-msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, “{}”."
+msgid "The squares said by their letters' names: {}. A piece, its capture, its square: “{}”; a pawn, its square alone: “{}”, its file when it takes: “{}”."
 msgstr ""
 
 msgid "The squares the piece under the mouse stood on in the game, from where it started."

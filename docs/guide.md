@@ -334,8 +334,8 @@ unticks the row for the place you are in (on the Board during a game against an 
 turns the sounds on when they were off.
 
 A move is said as players say it, in the interface's language: a piece, its capture, its square ("Knight takes e5,
-check"), the piece's file or rank when two of them could go there ("Rook one a3"); a pawn by its square alone ("e4", "d
-takes e5"); "Castles kingside", "Castles queenside"; a promotion, its square then the piece ("e8, queen"); en passant
+check"), the piece's file or rank when two of them could go there ("Rook one a3"); a pawn by its square alone ("e4"), by
+its file when it takes ("d takes e5"); "Castles kingside", "Castles queenside"; a promotion, its square then the piece ("e8, queen"); en passant
 ("d takes e6, en passant"); then "check" or "checkmate". The squares' letters are said by their names: "ee five" in
 English, "euh cinq" in French. Never an evaluation, a threat or advice: only what the board shows.
 

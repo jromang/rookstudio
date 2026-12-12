@@ -335,7 +335,7 @@ nas casas, e a sua entrada:
 Cada escolha é vista na hora no pequeno tabuleiro ao lado delas e na página Tabuleiro.
 
 ### Sons nas suas partidas
-<!-- en: sounds-in-your-games 753fca89 -->
+<!-- en: sounds-in-your-games 56ad76a2 -->
 
 Numa visão para estudo, *Aparência* > *Sons* substitui a linha dos sons dos lances por uma tabela. *Sons nas suas
 partidas* os liga (desligados no início), com o *Volume* deles; depois cada som é marcado onde é ouvido:
@@ -343,15 +343,77 @@ partidas* os liga (desligados no início), com o *Volume* deles; depois cada som
 - os sons: *Um lance* (uma batida), *Uma captura* (mais pesada), *Um xeque* (mais aguda), *O relógio acabando* (dois
   tique-taques, uma vez por partida, abaixo de um décimo do seu tempo ou de dez segundos; nem com um tempo fixo por
   lance, nem sem relógio) e *O fim da partida* (duas notas suaves descendentes); *Testar* toca cada um;
-- os lugares: *Ao vivo, tela grande* (a partida acompanhada, como antes), *Tabuleiro de estudo* (os lances jogados e
-  os percorridos para a frente; desligado no início), *Contra um engine*, *No Lichess* e *Treino*.
+- os lugares: *Ao vivo, tela grande* (a partida acompanhada, como antes, e a partida de uma transmissão acompanhada no
+  Tabuleiro), *Tabuleiro de estudo* (os lances jogados e os percorridos para a frente; desligado no início), *Contra um
+  engine*, *No Lichess* e *Treino*.
 
 Um lance toca o mais forte dos seus sons que estiver marcado: o fim, um xeque, uma captura, um lance. *Um som quando a
 avaliação dá um salto* toca duas notas ascendentes quando a análise do Tabuleiro de estudo muda um peão ou mais, ou
 encontra um mate, para que você levante os olhos a tempo; nunca durante uma partida. Os sons são gerados pelo
 programa; sem um dispositivo de som, o log diz por quê e o programa fica em silêncio. O microfone que uma aula escuta
 também é escolhido ali, na linha *Microfone* sob a tabela: veja [Uma aula gravada no
-tabuleiro](#uma-aula-gravada-no-tabuleiro).
+tabuleiro](#uma-aula-gravada-no-tabuleiro). Já a última linha da tabela anuncia os lances em voz alta: veja [Os lances
+anunciados em voz alta](#os-lances-anunciados-em-voz-alta).
+
+### Os lances anunciados em voz alta
+<!-- en: the-moves-said-aloud bad77f5d -->
+
+A voz anuncia os lances, para que uma partida possa ser acompanhada sem olhar para a tela: num tabuleiro eletrônico,
+numa partida às cegas, do outro lado da sala. Em *Aparência* > *Sons*, a linha *Os lances anunciados em voz alta* sob a
+tabela dos sons é marcada onde a voz fala (desmarcada em todo lugar no início): *Ao vivo, tela grande*, *Tabuleiro de
+estudo*, *Contra um engine*, *No Lichess* e *Treino*. *Sons nas suas partidas* precisa estar ligado; a voz segue o
+*Volume* deles, e um lance anunciado substitui o seu som. *Testar* anuncia um lance como você vai ouvi-lo.
+<kbd>Ctrl</kbd>+<kbd>K</kbd> *Anunciar os lances em voz alta* marca ou desmarca a linha do lugar onde você está (no
+Tabuleiro durante uma partida contra um engine: *Contra um engine*), e liga os sons se estavam desligados.
+
+Um lance é anunciado como os jogadores o dizem, no idioma da interface: uma peça, a captura, a casa ("Cavalo toma e5,
+xeque"), a coluna ou a fileira da peça quando duas delas poderiam ir para lá ("Torre um a3"); um peão só pela casa
+("e4"), pela coluna quando captura ("d toma e5"); "Roque pequeno", "Roque grande"; uma promoção, a casa e depois a peça ("e8, dama"); en passant ("d
+toma e6, en passant"); depois "xeque" ou "xeque-mate". As letras das casas são ditas pelo nome: "é cinco" em português,
+"ee five" em inglês. Nunca uma avaliação, uma ameaça ou um conselho: só o que o tabuleiro mostra.
+
+O cartão ao lado da tabela, *A voz dos lances*:
+
+- *A voz*: *Masculina* (o padrão) ou *Feminina*; <kbd>Ctrl</kbd>+<kbd>K</kbd> *A voz: masculina*, *A voz: feminina*.
+- *O que é anunciado*: *O lance do adversário* (o padrão: o seu, você acabou de jogá-lo) ou *Os lances dos dois lados*,
+  o seu anunciado quando você o joga, para partidas às cegas.
+- *O fim* (marcado): o resultado e o motivo quando uma partida termina: "As pretas abandonam. As brancas vencem.",
+  "Empate por repetição."
+- *O relógio* (marcado): o seu relógio, numa partida contra um engine ou no Lichess: "Resta um minuto" quando ele fica
+  abaixo de um minuto (numa partida que começou com mais), depois "Dez segundos"; cada aviso uma vez, e de novo depois
+  que um incremento levou o relógio de volta acima do dobro. Eles substituem os dois tique-taques de *O relógio
+  acabando*.
+- *O que você vai ouvir*: o lance que *Testar* anuncia, com as palavras e a voz escolhidas.
+- O idioma: o da interface. Quando ninguém que fale um idioma ouviu ainda a voz dele, isso aparece ao lado da voz,
+  *ainda não verificada de ouvido*, até que alguém a ouça.
+
+Onde a voz fala, cada lugar só quando a sua caixa está marcada:
+
+- *Contra um engine* (as partidas da página Jogar, as de um torneio também): o lance do engine assim que é jogado, antes
+  que você o jogue pelo engine num tabuleiro eletrônico, cujo cartão diz então o que foi anunciado, com *Anunciar de
+  novo*. O seu também com *Os lances dos dois lados*. O fim, e o seu relógio.
+- *No Lichess*: os lances do seu adversário (os seus também com os dois lados), o seu relógio e o fim; nada mais, nunca
+  (o jogo limpo não muda).
+- *Ao vivo, tela grande*: cada lance da partida acompanhada, conforme chega, em *Ao vivo*, na tela grande e na partida
+  de uma transmissão acompanhada no Tabuleiro.
+- *Tabuleiro de estudo*: os lances jogados, e os percorridos para a frente um a um. No Tabuleiro, uma sequência de
+  lances (uma seta mantida pressionada, a roda: um lance menos de um terço de segundo depois do anterior) não anuncia
+  nada, e interrompe a frase que está sendo dita.
+- *Treino*: os lances do adversário nos problemas e exercícios, os do engine numa partida às cegas da [visão do
+  tabuleiro](#visão-do-tabuleiro); os seus também com os dois lados.
+
+Uma frase é ouvida inteira: uma nova, enquanto outra é dita, espera o fim dela, só a mais recente, para que a voz nunca
+fique mais de um lance atrás do tabuleiro. <kbd>Alt</kbd>+<kbd>S</kbd> no Tabuleiro (<kbd>Ctrl</kbd>+<kbd>K</kbd>
+*Anunciar de novo o último lance*) anuncia de novo na hora o último lance do tabuleiro. Quando os lances são anunciados,
+o cartão da partida diz isso ("Os lances do engine anunciados em voz alta, uma voz masculina") com um link para
+*Preferências* › *Sons*, e a faixa do jogador acima do tabuleiro mostra as palavras ditas ao lado do lance.
+
+Uma partida de uma das variantes do Lichess (crazyhouse, três xeques…) não é anunciada: os lances dela mantêm os seus
+sons, pois uma peça colocada não tem palavras. As vozes vêm com o RookStudio: uma masculina e uma feminina em cada um
+dos oito idiomas da interface, feitas uma vez pelo projeto com o Qwen3-TTS, poucos megabytes no total. Nada é baixado,
+nada sai da máquina, nada roda na placa de vídeo. Uma voz é decodificada na primeira vez que fala, em segundo plano; as
+outras ficam como vieram. Sem um dispositivo de áudio, sem uma voz para o idioma da interface, ou numa compilação sem
+decodificador de vídeo, o cartão diz por quê, e os lances mantêm os seus sons.
 
 ### O tabuleiro 3D
 <!-- en: the-3d-board cc0dd596 -->
@@ -388,7 +450,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts 5600441f -->
+<!-- en: keyboard-shortcuts 82453ff0 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -415,6 +477,7 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>X</kbd> | A página Tabuleiro | Mostrar ou ocultar a ameaça |
 | <kbd>Alt</kbd>+<kbd>P</kbd> | O Tabuleiro de estudo | Manter o primeiro engine na posição mostrada; de novo: ele volta a acompanhar o tabuleiro (numa arena do Lichess: a pausa da arena) |
 | <kbd>Alt</kbd>+<kbd>E</kbd> | O Tabuleiro de estudo | Todos os lances legais avaliados pelo primeiro engine; de novo: a tabela fechada |
+| <kbd>Alt</kbd>+<kbd>S</kbd> | O Tabuleiro de estudo | Anunciar de novo o último lance (veja [Os lances anunciados em voz alta](#os-lances-anunciados-em-voz-alta)) |
 | <kbd>N</kbd>, <kbd>Shift</kbd>+<kbd>N</kbd> | A página Tabuleiro | O próximo, o anterior lance marcado pela análise |
 | <kbd>↓</kbd>, <kbd>↑</kbd> | O Tabuleiro de estudo | Entrar na variante do próximo lance (de novo: na seguinte), sair dela |
 | <kbd>Ctrl</kbd>+<kbd>G</kbd> | O Tabuleiro de estudo | Ir a um lance pelo número |

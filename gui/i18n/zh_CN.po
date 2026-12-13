@@ -548,7 +548,7 @@ msgid "A JPEG or PNG picture, copied into the game's media folder and shown unde
 msgstr "一张 JPEG 或 PNG 图片，复制到对局的媒体文件夹中，显示在注释下方；单击即可放大。其他程序称之为注释中的图像。"
 
 msgid "A Lichess blitz rating, from {} to {} by {}: Maia-3 plays as its players do."
-msgstr ""
+msgstr "Lichess 超快棋等级分，从 {} 到 {}，步长 {}：Maia-3 像该等级分的棋手那样下棋。"
 
 msgid "A Lichess name"
 msgstr "Lichess 用户名"
@@ -1127,7 +1127,7 @@ msgid "A game over, the next one comes within seconds; Pause takes you out, your
 msgstr "一局结束后，几秒内就会开始下一局；“暂停”可让您退出，您的积分保留。"
 
 msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
-msgstr ""
+msgstr "与标称棋力的对手下完的对局：按 UCI_Elo 设定的引擎；每方至少 3 分钟（基本时间加 40 倍加秒），双方相同，从初始局面开始；并在“对弈”页面勾选了“本局计入等级分”。"
 
 msgid "A game replayed by itself"
 msgstr "自动重放对局"
@@ -1232,10 +1232,10 @@ msgid "A language's code is two or three letters, a region after a hyphen: nl, p
 msgstr "语言代码为两个或三个字母，地区写在连字符之后：nl、pl、pt-br"
 
 msgid "A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines."
-msgstr ""
+msgstr "更大的模型（{}，{}，与棋手的着法更接近一些）在“引擎 › 热门引擎”中。"
 
 msgid "A larger model is in your profile: it plays."
-msgstr ""
+msgstr "您的配置文件夹中有更大的模型：由它下棋。"
 
 msgid "A lesson played back: the chapter before"
 msgstr "回放中的课程：上一章节"
@@ -1280,7 +1280,7 @@ msgid "A little better for me now."
 msgstr "现在我稍好一些了。"
 
 msgid "A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms."
-msgstr ""
+msgstr "与棋手的着法还要更接近一些（比 5M 高 0.5 到 2 个百分点），约 50 ms 走一步。"
 
 msgid "A mark is written in the repertoire's PGN as a command of the move's comment, [%imp], which other programs pass over."
 msgstr "标记以着法注释中的命令 [%imp] 写入开局体系的 PGN，其他程序会忽略它。"
@@ -1932,7 +1932,7 @@ msgid "A tournament is running: what this engine searches takes cores from its g
 msgstr "有锦标赛正在进行：此引擎的计算会占用其对局的核心。"
 
 msgid "A tournament needs engines in your library, or Maia-3."
-msgstr ""
+msgstr "锦标赛需要您的引擎库中有引擎，或有 Maia-3。"
 
 msgid "A tournament needs the cores now: the challenges are declined “later”."
 msgstr "现在有锦标赛需要核心：挑战会以“稍后”拒绝。"
@@ -2697,7 +2697,7 @@ msgid "Always promote to a queen"
 msgstr "总是升变为后"
 
 msgid "Among the moves that keep the tables' result, the one that leaves you the most replies that throw the win away; each reply counts by how natural it is when Maia-3 is in your profile."
-msgstr ""
+msgstr "在保持残局库结论的着法中，选让您有最多应着会葬送胜局的那一步；若 Maia-3 在您的配置文件夹中，每个应着按其自然程度计数。"
 
 msgid "Among the moves the engine puts within 0.3 pawn of its best (or that keep the tables' verdict), the one that scores best against a player of this level, in the games of this level, from 200 games; outside known games, the one that leaves the opponent the fewest good replies, by the engine. Never a losing move."
 msgstr "在引擎评估与其最佳着法相差 0.3 兵以内（或保持残局库结论不变）的着法中，选出在此水平的对局里对阵此水平棋手得分最高的一步（至少 200 局）；超出已知对局时，则按引擎选出让对手好应着最少的一步。绝不会是输棋的着法。"
@@ -3505,7 +3505,7 @@ msgid "At {}, you play {}: yours stays, and the game's move and those after it a
 msgstr "在 {} 处，您走 {}：保留您的着法，不采用对局中的着法及其后的着法。"
 
 msgid "At {}: about {} for a move it is sure of, up to {} when it hesitates."
-msgstr ""
+msgstr "时限 {}：有把握的着法约 {}，犹豫时最多 {}。"
 
 msgid "Atomic"
 msgstr "原子棋"
@@ -3846,7 +3846,7 @@ msgid "Beginner"
 msgstr "初学者"
 
 msgid "Begun with Maia 1: its Maia players now play as Maia-3, at the same ratings."
-msgstr ""
+msgstr "本锦标赛开始时使用的是 Maia 1：其中的 Maia 棋手现在改由 Maia-3 下，等级分不变。"
 
 msgid "Behind: {} % of the set in {} % of the target."
 msgstr "落后：已完成题组的 {} %，用时为目标的 {} %。"
@@ -5070,7 +5070,7 @@ msgid "Chosen: the next game is against {} at {}."
 msgstr "已选择：下一局对阵 {}（{}）。"
 
 msgid "Chosen: the next game is against {}."
-msgstr ""
+msgstr "已选择：下一局对阵 {}。"
 
 msgid "Chosen…"
 msgstr "指定…"
@@ -6305,7 +6305,7 @@ msgid "Download · {}"
 msgstr "下载 · {}"
 
 msgid "Downloaded"
-msgstr ""
+msgstr "已下载"
 
 msgid "Downloaded again from its engine's card, its hash checked, if a tournament asks for it again."
 msgstr "如果有锦标赛再次需要它，会按其引擎卡片重新下载，并校验哈希。"
@@ -6317,7 +6317,7 @@ msgid "Downloaded from its author's release, its SHA-256 hash checked, into the 
 msgstr "从作者的发布版本下载，校验 SHA-256 哈希值后，存入配置文件夹中的引擎文件夹。"
 
 msgid "Downloaded · used"
-msgstr ""
+msgstr "已下载 · 使用中"
 
 msgid "Downloading the assistant's model: {} %"
 msgstr "正在下载助手的模型：{} %"
@@ -6513,7 +6513,7 @@ msgid "Each game becomes a variation where it leaves the line, its players at it
 msgstr "每局对局在偏离该变化之处成为一个变化，末尾附上其棋手；同一局对局的两个副本会保留双方的注解。其他程序称之为合并或拼接对局。"
 
 msgid "Each game counts as the Play page's counted games do, against its opponent's declared strength (an engine at full strength does not count, nor Maia-3 for now); until its end it has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play page's aids."
-msgstr ""
+msgstr "每局与“对弈”页面的计分对局一样计入，按对手的标称棋力计算（全力的引擎不计入，Maia-3 暂时也不计入）；结束前不能悔棋、提示、警告，也没有评论。不勾选时，您的对局可使用“对弈”页面的辅助。"
 
 msgid "Each game gets its headers: Event, Site, Date (its round's), Round, Board, White, Black, their Elo, TimeControl, Result “*”. They are added to the database, empty, ready to type."
 msgstr "每局对局都会带有头信息：Event、Site、Date（其所在轮次的日期）、Round、Board、White、Black、双方的 Elo、TimeControl、Result “*”。它们以空对局的形式加入数据库，等待录入。"
@@ -6964,7 +6964,7 @@ msgid "Enter · about {} min"
 msgstr "Enter · 约 {} 分钟"
 
 msgid "Enter · counts in the core budget: Maia-3, one thread of {}"
-msgstr ""
+msgstr "Enter · 计入核心预算：Maia-3，{} 个线程中的 1 个"
 
 msgid "Enter · counts in the core budget: {} of {} threads"
 msgstr "Enter · 计入核心预算：{} / {} 个线程"
@@ -8078,13 +8078,13 @@ msgid "From {} to {}, from their games; the highest, {} in {}."
 msgstr "{} 至 {} 年，依据其对局；最高为 {}（{}）。"
 
 msgid "From {}, at the revision RookStudio names, checked by its SHA-256; nothing else is sent."
-msgstr ""
+msgstr "来自 {}，采用 RookStudio 指定的修订版本，按其 SHA-256 校验；不发送任何其他内容。"
 
 msgid "From {}, in “{}”"
 msgstr "从 {} 开始，在“{}”中"
 
 msgid "From {}, nothing else is sent."
-msgstr ""
+msgstr "来自 {}，不发送任何其他内容。"
 
 msgid "From {}: {}"
 msgstr "来自 {}：{}"
@@ -8368,7 +8368,7 @@ msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, wit
 msgstr "Glicko-2，与 Lichess 为谜题评分的方式相同：一次解出且未用提示的谜题，算作战胜了与谜题等级分相同的对手。关联账户时从您的 Lichess 谜题等级分开始，否则从 1500 开始；离线谜题的结果无法回传给 Lichess。目前已有 {} 道谜题计入等级分。"
 
 msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3's games do not count for now: against engines, it does not play at the rating it is given. Nothing is sent."
-msgstr ""
+msgstr "Glicko-2，与您的谜题等级分相同，“±”表示其可信程度。对手按其标称棋力计算：设为 1500 的引擎并不等于 1500 的棋手（其标尺是作者定的，是与其他引擎对比测得的）。因此这个等级分应理解为“对引擎”的等级分，与 Lichess 和谜题分开，只在这台电脑上。与 Maia-3 的对局暂时不计入：对阵引擎时，它的棋力与给它设定的等级分不符。不会发送任何内容。"
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
 msgstr "Glicko-2，与您的谜题等级分相同。起始值为您的 Lichess 快棋等级分（关联账户时），否则为 1500；“±”表示其可信程度，最初几局时范围较大。"
@@ -9414,13 +9414,13 @@ msgid "It is {}×{} pixels: at most {} each way."
 msgstr "图片为 {}×{} 像素：每个方向最多 {}。"
 
 msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
-msgstr ""
+msgstr "它也知道您的等级分：在您有对引擎等级分之前，会把您的 Lichess 快棋等级分（{}）作为其对手的等级分告诉它。"
 
 msgid "It knows yours too: your rating against engines (else your Lichess rapid rating) is given to it as its opponent's; until you have one, its own ({})."
-msgstr ""
+msgstr "它也知道您的等级分：会把您的对引擎等级分（否则为您的 Lichess 快棋等级分）作为其对手的等级分告诉它；在您有等级分之前，用它自己的等级分（{}）。"
 
 msgid "It knows yours too: your rating against engines ({}) is given to it as its opponent's."
-msgstr ""
+msgstr "它也知道您的等级分：会把您的对引擎等级分（{}）作为其对手的等级分告诉它。"
 
 msgid "It learns from its games"
 msgstr "从其对局中学习"
@@ -9864,7 +9864,7 @@ msgid "Its progress, under its database's list"
 msgstr "其进度，在其数据库列表下方"
 
 msgid "Its rating"
-msgstr ""
+msgstr "其等级分"
 
 msgid "Its rating on a list you trust, to anchor a tournament's ratings. 0 = none."
 msgstr "它在某个可信等级分榜上的等级分，用于锚定锦标赛的等级分。0 = 无。"
@@ -9942,7 +9942,7 @@ msgid "Its style: its openings"
 msgstr "其风格：其开局"
 
 msgid "Its thinking time"
-msgstr ""
+msgstr "其思考时间"
 
 msgid "Its threads first; the service makes do with the rest."
 msgstr "它的线程优先；服务使用剩余的线程。"
@@ -11192,7 +11192,7 @@ msgid "Like a human"
 msgstr "像人类一样"
 
 msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
-msgstr ""
+msgstr "像棋手一样：着法显而易见时走得快，在几步之间犹豫时想得久，依据它在棋钟中每步应分得的时间（剩余时间除以剩余步数，不计步数时按 30 步，再加上大部分加秒）；前六步用时更少，并且每步之间各有变化。"
 
 msgid "Like cutechess' -pgnout: the games of every tournament go on after those already in the file, which is never overwritten, in the order of the schedule: the two games of an opening side by side. Empty: none."
 msgstr "与 cutechess 的 -pgnout 相同：每个锦标赛的对局追加在文件已有对局之后，文件绝不会被覆盖；按赛程顺序排列：同一开局的两局相邻。留空：不追加。"
@@ -11608,13 +11608,13 @@ msgid "Made with RookStudio."
 msgstr "使用 RookStudio 制作。"
 
 msgid "Maia 1's networks are in the trash, where they can be put back from."
-msgstr ""
+msgstr "Maia 1 的网络已移到回收站，可以从那里恢复。"
 
 msgid "Maia 1's networks stay where they are: {}"
-msgstr ""
+msgstr "Maia 1 的网络仍在原处：{}"
 
 msgid "Maia 1's networks, which are no longer used"
-msgstr ""
+msgstr "Maia 1 的网络，已不再使用"
 
 msgid "Maia learnt from chess games only: not in {}."
 msgstr "Maia 只从国际象棋对局中学习：不能下 {}。"
@@ -11623,49 +11623,49 @@ msgid "Maia learnt from standard games only: not in Chess960."
 msgstr "Maia 只从标准对局中学习：不能下 Chess960。"
 
 msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
-msgstr ""
+msgstr "按您的等级分（{}）设定的 Maia-3，取整到 {} 的倍数：{}。选中后，每局计分对局后都会随您的等级分调整；拖动滑块即可取消。"
 
 msgid "Maia-3 at {} answers…"
-msgstr ""
+msgstr "Maia-3（{}）正在应着…"
 
 msgid "Maia-3 at {} defends as a player of that rating would, not always with the longest resistance. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
-msgstr ""
+msgstr "Maia-3（{}）像该等级分的棋手那样防守，并不总是最顽强的抵抗。每步棋都会立即评判：结论保持不变或发生改变，您在继续之前就会知道。"
 
 msgid "Maia-3 at {}: the share of the Lichess players of {} who would play each move. “46 %” reads “46 % of the players of {} would play it”."
-msgstr ""
+msgstr "Maia-3（{}）：Lichess 上 {} 水平的棋手中会走每步着法的比例。“46 %”表示“{} 水平的棋手中有 46 % 会走这步”。"
 
 msgid "Maia-3 is downloaded first: Enter, or the button of its card."
-msgstr ""
+msgstr "需要先下载 Maia-3：按 Enter，或点击其卡片上的按钮。"
 
 msgid "Maia-3 is downloaded once"
-msgstr ""
+msgstr "Maia-3 只需下载一次"
 
 msgid "Maia-3 is no longer in your profile: the Play page downloads it again (Like a human)."
-msgstr ""
+msgstr "Maia-3 已不在您的配置文件夹中：可在“对弈”页面重新下载（像人类一样）。"
 
 msgid "Maia-3 is not in your profile yet: download it on the Play page first (Like a human, Enter)."
-msgstr ""
+msgstr "Maia-3 尚未在您的配置文件夹中：请先在“对弈”页面下载（像人类一样，Enter）。"
 
 msgid "Maia-3 is not in your profile yet: the Play page downloads it once (Like a human)."
-msgstr ""
+msgstr "Maia-3 尚未在您的配置文件夹中：可在“对弈”页面下载，只需一次（像人类一样）。"
 
 msgid "Maia-3 is not in your profile: the tables defend. The Play page downloads it once (Like a human)."
-msgstr ""
+msgstr "Maia-3 不在您的配置文件夹中：由残局库防守。可在“对弈”页面下载，只需一次（像人类一样）。"
 
 msgid "Maia-3 is not in your profile: {}"
-msgstr ""
+msgstr "Maia-3 不在您的配置文件夹中：{}"
 
 msgid "Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that learnt from their games, its moves in a few milliseconds, without searching."
-msgstr ""
+msgstr "Maia-3 走 Lichess 上该等级分的棋手会走的着法，包括失误：一个从他们的对局中学习的网络，几毫秒走一步，不做搜索。"
 
 msgid "Maia-3 {} is in your profile: its SHA-256 checked."
-msgstr ""
+msgstr "Maia-3 {} 已在您的配置文件夹中：SHA-256 已校验。"
 
 msgid "Maia-3 {} · downloaded at {} %, checked on arrival"
-msgstr ""
+msgstr "Maia-3 {} · 已下载 {} %，下载完成后校验"
 
 msgid "Maia-3, like a human"
-msgstr ""
+msgstr "Maia-3，像人类一样"
 
 msgid "Main"
 msgstr "主着"
@@ -11938,7 +11938,7 @@ msgid "Measure now"
 msgstr "立即测量"
 
 msgid "Measured against an engine set by its Elo, Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and 1460. A game against an engine set by its Elo (UCI_Elo) counts."
-msgstr ""
+msgstr "与按 Elo 设定的引擎对弈测得：设为 1100、1500 和 1900 的 Maia-3，实际水平约为 1270、1320 和 1460。与按 Elo（UCI_Elo）设定的引擎的对局可以计分。"
 
 msgid "Measured at each import (a database, your Lichess games, a followed round kept in “Broadcasts”), without any network."
 msgstr "每次导入时测量（数据库、您的 Lichess 对局、保存在“直播”中的关注轮次），不使用任何网络。"
@@ -12171,7 +12171,7 @@ msgid "Move the chosen games to another database…"
 msgstr "把所选对局移到另一个数据库…"
 
 msgid "Move them to the trash"
-msgstr ""
+msgstr "移到回收站"
 
 msgid "Move to the top"
 msgstr "移到最前"
@@ -12340,7 +12340,7 @@ msgid "Never in a game on Lichess, rated or casual: fair play. The game against 
 msgstr "Lichess 上的对局，无论计分与否，都绝不提供（公平竞赛）。与引擎的对局才有此功能。"
 
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
-msgstr ""
+msgstr "绝不超过其棋钟剩余时间的四分之一；“立即走棋”（Alt+M）让它马上走。"
 
 msgid "New achievement: {}, {} ({})"
 msgstr "新成就：{}，{}（{}）"
@@ -12524,7 +12524,7 @@ msgid "No book yet. Click Add."
 msgstr "还没有开局库。请点击“添加”。"
 
 msgid "No book: Maia-3 from the first move, the openings of players of its rating."
-msgstr ""
+msgstr "不用开局库：Maia-3 从第一步起自己下，走其等级分的棋手所下的开局。"
 
 msgid "No book: the engine from the first move."
 msgstr "不用开局库：引擎从第一步起自己下。"
@@ -13537,7 +13537,7 @@ msgid "Not copied into “{}”: {}."
 msgstr "未复制到“{}”：{}。"
 
 msgid "Not counted for now: against engines, Maia-3 does not play at the rating it is given. Its games will count once its strength on that scale is measured."
-msgstr ""
+msgstr "暂时不计入：对阵引擎时，Maia-3 的棋力与给它设定的等级分不符。测出它在该标尺上的棋力后，它的对局就会计分。"
 
 msgid "Not counted for your rating: the game did not end with a result."
 msgstr "不计入您的等级分：对局没有以结果结束。"
@@ -13561,7 +13561,7 @@ msgid "Not counted: at full strength, its strength is not known on your scale."
 msgstr "不计入：全力下棋时，它的棋力在您的标尺上是未知的。"
 
 msgid "Not counted: full strength or nodes a move (its strength is not known), Maia-3 for now (against engines, it does not play at the rating it is given), practical chances, tactics left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 included), a variant, a game stopped; nor a game on Lichess."
-msgstr ""
+msgstr "不计入：全力或按每步节点数下棋（其棋力未知）、暂时还有 Maia-3（对阵引擎时，它的棋力与给它设定的等级分不符）、追求实战机会、给您留战术、带目标、让子、双方时限不等、不从初始局面开始（包括 Chess960）、变体、中途停止的对局；Lichess 上的对局也不计入。"
 
 msgid "Not counted: it errs on purpose, as in a game with a goal or a handicap."
 msgstr "不计入：它故意失误，与带目标或让子的对局一样。"
@@ -15666,7 +15666,7 @@ msgid "Propose again"
 msgstr "重新建议"
 
 msgid "Proposed around your rating ({}), from −{} to +{}: Maia-3 and engines set by their Elo, mixed; an engine may come twice at two strengths."
-msgstr ""
+msgstr "围绕您的等级分（{}）建议，从 −{} 到 +{}：Maia-3 和按 Elo 设定的引擎混合；同一引擎可能以两种棋力出现两次。"
 
 msgid "Proposed from the starting evaluation ({}): {}. One click changes it."
 msgstr "根据起始评估（{}）建议：{}。单击即可更改。"
@@ -16305,7 +16305,7 @@ msgid "Remove them · frees {}"
 msgstr "移除 · 释放 {}"
 
 msgid "Remove them…"
-msgstr ""
+msgstr "移除…"
 
 msgid "Remove this analysis"
 msgstr "移除此分析"
@@ -19103,7 +19103,7 @@ msgid "The attacker"
 msgstr "进攻方"
 
 msgid "The attacking move that leaves you the most replies that lose; each reply counts by how natural it is when Maia-3 is in your profile."
-msgstr ""
+msgstr "选让您有最多输棋应着的进攻着法；若 Maia-3 在您的配置文件夹中，每个应着按其自然程度计数。"
 
 msgid "The author's hint when there is one, then the idea, the piece and the move: a point off a step."
 msgstr "先是作者的提示（如果有），然后是思路、棋子和着法：每步扣 1 分。"
@@ -19332,7 +19332,7 @@ msgid "The candidates:"
 msgstr "候选着法："
 
 msgid "The catalogue has no Maia-3 models: try again once RookStudio has read it."
-msgstr ""
+msgstr "目录中没有 Maia-3 模型：请在 RookStudio 读取目录后重试。"
 
 msgid "The catalogue no longer names its file: it cannot be downloaded again."
 msgstr "清单中已不再列出其文件：无法重新下载。"
@@ -19399,7 +19399,7 @@ msgid_plural "The checker refused {} sentences"
 msgstr[0] "校验器拒绝了 {} 个句子"
 
 msgid "The chip “At your level” of the strength card sets the opponent to your rating: the engine's UCI_Elo, or Maia-3's rating to the nearest 50. Chosen, it follows the rating after each counted game; the slider leaves it."
-msgstr ""
+msgstr "棋力卡片上的“按您的水平”按钮把对手设为您的等级分：引擎的 UCI_Elo，或 Maia-3 的等级分（取整到 50 的倍数）。选中后，每局计分对局后都会随等级分调整；拖动滑块即可取消。"
 
 msgid "The chosen game, or the filter's games, as a page to replay, an animated GIF, a PDF or PGN."
 msgstr "将所选对局或筛选出的对局导出为可重放的网页、GIF 动画、PDF 或 PGN。"
@@ -19640,7 +19640,7 @@ msgid "The day's version, {}"
 msgstr "当天的版本，{}"
 
 msgid "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points more often than Maia 1."
-msgstr ""
+msgstr "默认模型：在一个核心上约 13 ms 走一步；与棋手实际所走着法相同的比例比 Maia 1 高 2 到 4.5 个百分点。"
 
 msgid "The defender"
 msgstr "防守方"
@@ -21096,7 +21096,7 @@ msgid "The model tells it otherwise, held to the same facts"
 msgstr "模型换一种方式讲述，仍严格依据相同的事实"
 
 msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes them with its own code. No graphics card needed."
-msgstr ""
+msgstr "使用的模型：已下载的最大模型。权重来自其作者在 Hugging Face 上的页面，采用固定的修订版本，按其 SHA-256 校验；它们不随 RookStudio 分发，由 RookStudio 用自己的代码计算。不需要显卡。"
 
 msgid "The model writes it otherwise, held to the same figures"
 msgstr "模型换一种写法，仍严格依据相同的数据"
@@ -21144,7 +21144,7 @@ msgid "The move"
 msgstr "着法"
 
 msgid "The move a player of your level would play to defend, from Maia-3 at the Play page's rating: mistakes included, so that the win is played out as against a person."
-msgstr ""
+msgstr "您这个水平的棋手为防守会走的着法，来自按“对弈”页面等级分设定的 Maia-3：包括失误，让您像对阵真人一样把胜局下完。"
 
 msgid "The move as it should read"
 msgstr "着法应有的写法"
@@ -21337,7 +21337,7 @@ msgid "The next game at your level: {} at {}."
 msgstr "下一局按您的水平：{}（{}）。"
 
 msgid "The next game at your level: {}."
-msgstr ""
+msgstr "下一局按您的水平：{}。"
 
 msgid "The next game in a few seconds. It is kept in “{}”, its review offered at the arena's end."
 msgstr "下一局几秒后开始。本局保存在“{}”中，竞技场结束时会提供复盘。"
@@ -21440,7 +21440,7 @@ msgid "The opponent"
 msgstr "对手"
 
 msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
-msgstr ""
+msgstr "对手按其标称棋力计算。设为 1500 的引擎并不等于 1500 的棋手（其标尺是作者定的，是与其他引擎对比测得的）。您的等级分应理解为“对引擎”的等级分，与 Lichess 和谜题分开，只在这台电脑上。"
 
 msgid "The opponent's best move if it could move again, as a red arrow (another process of the first engine, its threads counted)."
 msgstr "如果对手能再走一步时的最佳着法，以红色箭头显示（第一个引擎的另一个进程，计入其线程）。"
@@ -21930,7 +21930,7 @@ msgid "The rating of the engines chosen after each tournament they played: the v
 msgstr "所选引擎在其参加的每个锦标赛后的等级分：同一引擎的各个版本并列显示。"
 
 msgid "The rating, by {}: ← and → move it by {} too."
-msgstr ""
+msgstr "等级分，步长 {}：← 和 → 也每次调整 {}。"
 
 msgid "The ratings' zero: their average at 0, or one engine at the rating given beside it."
 msgstr "等级分的零点：平均值为 0，或某个引擎取旁边给出的等级分。"
@@ -22411,7 +22411,7 @@ msgid "The start, White's move {}"
 msgstr "初始局面，白方第 {} 回合"
 
 msgid "The start: you play, Maia-3 at {} answers."
-msgstr ""
+msgstr "开始：您走棋，Maia-3（{}）应着。"
 
 msgid "The start: you play, the tables answer."
 msgstr "开始：您走棋，残局库应着。"
@@ -22983,7 +22983,7 @@ msgid_plural "The {} legal moves"
 msgstr[0] "{} 步合法着法"
 
 msgid "The {} model: {}, {}, from its authors' page ({}) on Hugging Face, checked on arrival; never shipped with the program. No graphics card needed."
-msgstr ""
+msgstr "{} 模型：{}，{}，来自其作者（{}）在 Hugging Face 上的页面，下载完成后校验；从不随程序分发。不需要显卡。"
 
 msgid "The {} named openings of Lichess (CC0), by family, their names in English as in the games' headers · Ctrl+K: “Opening: …”"
 msgstr "Lichess 的 {} 个命名开局（CC0），按家族排列，名称为英文，与对局头信息中的写法相同 · Ctrl+K：“开局：…”"
@@ -23599,7 +23599,7 @@ msgid "To show the games of the players your account follows, RookStudio must be
 msgstr "要显示您的账户所关注棋手的对局，RookStudio 需要获得读取其关注列表的权限。"
 
 msgid "To start: an engine set by its Elo (not Maia-3, for now); 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
-msgstr ""
+msgstr "开始方法：按 Elo 设定的引擎（暂时不能用 Maia-3）；每方 3 分钟或以上；在“对弈”页面保持勾选“本局计入等级分”；然后点击“对弈”（Enter）。Ctrl+K 中的“按您的水平下一局计分对局”可一步完成。"
 
 msgid "To the repertoire"
 msgstr "加入开局体系"
@@ -23614,7 +23614,7 @@ msgid "To the repertoire, as a variation · R"
 msgstr "作为变化加入开局体系 · R"
 
 msgid "To the trash, the folder networks/maia of your profile and its files:"
-msgstr ""
+msgstr "将移到回收站：您配置文件夹中的 networks/maia 文件夹及其文件："
 
 msgid "To type · a click opens it"
 msgstr "待录入 · 单击即可打开"
@@ -24413,7 +24413,7 @@ msgid "Wednesday"
 msgstr "周三"
 
 msgid "Weighed by Maia-3 at your rating ({}), your replies count by how often players of your level play them; without it each counts one, and a direct threat weighs too much."
-msgstr ""
+msgstr "由按您的等级分（{}）设定的 Maia-3 加权时，您的应着按您这个水平的棋手走它们的频率计数；没有它时每个应着都计为一，直接威胁的分量会过重。"
 
 msgid "Weight"
 msgstr "权重"
@@ -24533,7 +24533,7 @@ msgid "What it does"
 msgstr "作用"
 
 msgid "What it gives"
-msgstr ""
+msgstr "效果"
 
 msgid "What it holds"
 msgstr "包含的内容"
@@ -26254,7 +26254,7 @@ msgid "Your repertoires' comments too"
 msgstr "也显示您的开局体系的注释"
 
 msgid "Your replies are weighed by Maia-3 at {}: each by the share of the players of {} who would play it."
-msgstr ""
+msgstr "您的应着由 Maia-3（{}）加权：每个应着按 {} 水平的棋手中会走它的比例计算。"
 
 msgid "Your reviewed games' mistakes, turned into exercises."
 msgstr "把您已复盘对局中的错误变成练习。"
@@ -26354,7 +26354,7 @@ msgid "\"{}\" was on in this tournament's PGN options: the engines did not give 
 msgstr "本锦标赛的 PGN 选项中“{}”是开启的：本局中引擎没有提供所需数据。"
 
 msgid "a Lichess blitz rating, from {} to {}"
-msgstr ""
+msgstr "Lichess 超快棋等级分，从 {} 到 {}"
 
 msgid "a Lichess username"
 msgstr "Lichess 用户名"
@@ -28189,7 +28189,7 @@ msgid "lichess_db_puzzle.csv.zst, from database.lichess.org: read from the disk,
 msgstr "lichess_db_puzzle.csv.zst，来自 database.lichess.org：从磁盘读取，不下载任何内容。"
 
 msgid "like a human, Maia-3 at {}"
-msgstr ""
+msgstr "像人类一样，Maia-3（{}）"
 
 msgid "like a player of {}"
 msgstr "像 {} 水平的棋手"
@@ -28891,7 +28891,7 @@ msgid "or the slider"
 msgstr "或用滑块"
 
 msgid "or the slider; ← → by {} on the keyboard"
-msgstr ""
+msgstr "或用滑块；键盘上 ← → 每次调整 {}"
 
 msgid "other…"
 msgstr "其他…"
@@ -29430,7 +29430,7 @@ msgid "shown"
 msgstr "已显示"
 
 msgid "shows the files and their size before moving them to the trash"
-msgstr ""
+msgstr "移到回收站之前，先显示文件及其大小"
 
 msgid "side lines"
 msgstr "支线"
@@ -30329,7 +30329,7 @@ msgid "then"
 msgstr "然后"
 
 msgid "then Play, with the same Enter"
-msgstr ""
+msgstr "之后再按 Enter 即可对弈"
 
 msgid "then as after {}"
 msgstr "之后与 {} 之后相同"
@@ -32804,7 +32804,7 @@ msgstr "{} 指向其文件夹中的 {}：会在那里的副本中找到。"
 
 msgid "{} network of Maia 1 ({}), downloaded before Maia-3: RookStudio no longer uses it. Your games against “Maia 1500” stay as they are in your databases."
 msgid_plural "{} networks of Maia 1 ({}), downloaded before Maia-3: RookStudio no longer uses them. Your games against “Maia 1500” stay as they are in your databases."
-msgstr[0] ""
+msgstr[0] "{} 个 Maia 1 网络（{}），在 Maia-3 之前下载：RookStudio 已不再使用它们。您对阵“Maia 1500”的对局在您的数据库中保持原样。"
 
 msgid "{} new"
 msgid_plural "{} new"
@@ -34178,7 +34178,7 @@ msgid "{} · {} · a gap"
 msgstr "{} · {} · 漏洞"
 
 msgid "{} · {} · an opponent that plays as Lichess players do, from {} to {}"
-msgstr ""
+msgstr "{} · {} · 像 Lichess 棋手那样下棋的对手，从 {} 到 {}"
 
 msgid "{} · {} · prepared"
 msgstr "{} · {} · 已准备"

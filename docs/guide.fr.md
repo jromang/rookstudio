@@ -468,7 +468,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 75260422 -->
+<!-- en: keyboard-shortcuts ce3cca29 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -587,7 +587,8 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Échap</kbd> | Une finale contre les tables | Reprendre un coup, l'indice suivant (le bon coup au dernier échelon), arrêter |
 | <kbd>Entrée</kbd> | Une finale contre les tables | Après une faute : la reprendre ; à la fin : recommencer, ou la suivante |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd> | Vision de l'échiquier | Commencer, continuer ; arrêter |
-| <kbd>Entrée</kbd> | La page Jouer | Jouer une partie contre le moteur choisi ; télécharger les réseaux de Maia ou Fairy-Stockfish quand la page les propose |
+| <kbd>Entrée</kbd> | La page Jouer | Jouer une partie contre le moteur choisi ; télécharger Maia-3 ou Fairy-Stockfish quand la page les propose |
+| <kbd>←</kbd> <kbd>→</kbd> | La page Jouer, comme un humain | Le classement de Maia-3, de 50 en 50 |
 | <kbd>←</kbd> <kbd>→</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | L'historique de votre classement contre les moteurs | Choisir une partie comptée sur le graphique ; l'ouvrir sur l'Échiquier ; revenir à la page Jouer |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Une partie contre un moteur | Reprendre votre dernier coup ; l'indice suivant |
 | <kbd>P</kbd> | Une partie contre un moteur | La mettre en pause, les deux pendules arrêtées ; de nouveau : la reprendre (une partie gardée en pause aussi) |
@@ -836,7 +837,7 @@ en premier.
   [Importer des moteurs et des classements](#importer-des-moteurs-et-des-classements)).
 
 ### Moteurs populaires
-<!-- en: popular-engines 0dc995fd -->
+<!-- en: popular-engines 033ba2af -->
 
 *Moteurs populaires…*, à côté d'*Ajouter…*, liste les moteurs les plus forts dont les auteurs publient des compilations
 pour Linux, Windows et macOS sur GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
@@ -852,10 +853,12 @@ dans le dépôt de RookStudio, relu une fois par jour, sinon de la copie propre 
 le catalogue, une requête à api.github.com par moteur (gardée un jour), et le fichier choisi ; seulement quand la page
 est ouverte ou qu'un moteur est ajouté.
 
-Sous les moteurs, la carte des réseaux de Maia, ceux de l'adversaire qui joue comme un humain (voir [Un adversaire qui
-joue comme un humain](#un-adversaire-qui-joue-comme-un-humain)) : ses neuf tranches de 1100 à 1900, chacune avec sa
-taille ou *dans votre profil*, *Télécharger les neuf · 11,6 Mo* (ou les tranches manquantes), et *Retirer…*, qui dit
-ce qui part avant de les supprimer du profil.
+Sous les moteurs, la carte de Maia-3, l'adversaire qui joue comme un humain (voir [Un adversaire qui joue comme un
+humain](#un-adversaire-qui-joue-comme-un-humain)) : ses deux modèles, le 5M (21 Mo, celui proposé par défaut) et le 23M
+(92 Mo, un peu plus proche des joueurs, plus lent), chacun avec ce qu'il apporte et *Télécharger*, ou *Téléchargé ·
+utilisé* pour le plus grand de votre profil ; ses auteurs (CSSLab, Université de Toronto) et sa licence (AGPL-3.0).
+Quand une version précédente a téléchargé les réseaux de Maia 1, une carte en dessous dit qu'ils ne servent plus, et
+*Les retirer…* montre leurs fichiers et leur taille avant de les mettre à la corbeille.
 
 Un moteur ajouté ainsi suit ses nouvelles versions : elles sont cherchées une fois par jour à l'ouverture de la page
 Moteurs (ou seulement à l'ouverture de *Moteurs populaires…*, dans *Réglages*), et montrées au-dessus de la liste avec
@@ -1682,7 +1685,7 @@ tables. Les mots qui suivent disent combien de coups ont été comptés et lesqu
 moins trois pour les compter), ou tous les coups légaux une fois que *Tous les coups* les a pesés.
 
 ### Coups pratiques
-<!-- en: practical-moves 33f281f8 -->
+<!-- en: practical-moves 8bda7500 -->
 
 Sous les moteurs, *Contre un humain de 1500, rapide* (le niveau et la vitesse gardés d'une fois sur l'autre) cherche le
 coup pratique : parmi les coups que le premier moteur place à moins de 0,3 pion de son meilleur (ou, une fois que les
@@ -1695,9 +1698,9 @@ moins de bonnes réponses, selon le moteur : un moteur à part, sur un thread, c
 et le tableau dit combien tiennent (*2 sur 31*). Jamais un coup perdant.
 
 Le tableau donne chaque candidat, son évaluation par le moteur (celle des Blancs), son score contre ce niveau et ses
-parties à ce niveau, le meilleur du moteur marqué *meilleur* et le coup pratique *pratique* ; une fois le réseau Maia
-de la tranche de la page Jouer dans votre profil, une colonne *Joué à 1500* donne la part des joueurs de cette tranche
-qui joueraient chaque candidat (*46 %* : 46 % des joueurs à 1500 le joueraient ; voir [Un adversaire qui joue comme un
+parties à ce niveau, le meilleur du moteur marqué *meilleur* et le coup pratique *pratique* ; une fois Maia-3 dans
+votre profil, une colonne *Joué à 1500* donne la part des joueurs du classement de la page Jouer qui joueraient chaque
+candidat (*46 %* : 46 % des joueurs à 1500 le joueraient ; voir [Un adversaire qui joue comme un
 humain](#un-adversaire-qui-joue-comme-un-humain)), hors Chess960. Sur l'échiquier, le coup pratique est la flèche
 bleue, le meilleur du moteur la grise. Une phrase résume, fidèle aux chiffres : *Le coup
 pratique : 4.Cg5 — à 0.13 du meilleur coup du moteur, et 58 % attendus à ce niveau.* Quand les parties le montrent,
@@ -4712,7 +4715,7 @@ Il demande un moteur d'analyse ; rien de plus n'est demandé à Lichess. Maj+Alt
 *Touches*.
 
 ### Les finales contre les tables
-<!-- en: endgames-against-the-tables cb479870 -->
+<!-- en: endgames-against-the-tables 0d0bad40 -->
 
 La section **Finales** est un catalogue de finales à gagner ou à tenir, jouées contre les tables de finales : dix-huit,
 en quatre groupes. *Mats élémentaires* : la dame, la tour, les deux fous, fou et cavalier. *Pions* : l'opposition, la
@@ -4735,14 +4738,15 @@ question : le verdict des tables maintenant (*Les tables : les Blancs gagnent*),
 jusqu'au mat quand Lichess les connaît, sinon les coups au plus avant une prise ou un coup de pion.
 
 La colonne propose aussi l'adversaire, gardé pour les finales suivantes. Pour défendre une finale que vous gagnez, *Le
-défenseur* : *les tables, la plus longue résistance* ; *comme un humain, Maia 1500*, le coup qu'un joueur de la tranche
-de la page Jouer jouerait, erreurs comprises, pour que le gain se joue comme contre une personne (son réseau dans votre
-profil, voir [Un adversaire qui joue comme un humain](#un-adversaire-qui-joue-comme-un-humain) ; sinon les tables
-défendent, et la carte le dit) ; ou *chances pratiques*, parmi les coups qui gardent le résultat des tables, celui qui
-vous laisse le plus de réponses qui laissent échapper le gain. Pour attaquer une finale que vous tenez, *L'attaquant* :
-*les tables, le moins de façons de tenir*, ou *chances pratiques*, le coup qui vous laisse le plus de réponses qui
-perdent (voir [Les chances pratiques](#les-chances-pratiques)). Les chances pratiques pèsent chaque réponse dans les
-tables sur votre disque ; avec les tables en ligne de Lichess, ce sont les tables qui jouent.
+défenseur* : *les tables, la plus longue résistance* ; *comme un humain, Maia-3 à 1500*, les coups des joueurs du
+classement de la page Jouer, tirés aussi souvent qu'ils les jouent, erreurs comprises, pour que le gain se joue comme
+contre une personne (Maia-3 dans votre profil, voir [Un adversaire qui joue comme un
+humain](#un-adversaire-qui-joue-comme-un-humain) ; sinon les tables défendent, et la carte le dit) ; ou *chances
+pratiques*, parmi les coups qui gardent le résultat des tables, celui qui vous laisse le plus de réponses qui laissent
+échapper le gain. Pour attaquer une finale que vous tenez, *L'attaquant* : *les tables, le moins de façons de tenir*, ou
+*chances pratiques*, le coup qui vous laisse le plus de réponses qui perdent (voir [Les chances
+pratiques](#les-chances-pratiques)). Les chances pratiques pèsent chaque réponse dans les tables sur votre disque ; avec
+les tables en ligne de Lichess, ce sont les tables qui jouent.
 
 - **Ctrl+Z** : reprendre votre dernier coup et la réponse des tables.
 - **Alt+H** : l'indice suivant (voir [Les indices, échelon par échelon](#les-indices-échelon-par-échelon)) : le
@@ -4911,15 +4915,15 @@ le moteur y tourne. Pendant qu'une de vos parties se joue en direct sur Lichess,
 partie contre un moteur (voir [Fair-play](#fair-play)).
 
 ### Contre un moteur
-<!-- en: against-an-engine 9099f656 -->
+<!-- en: against-an-engine 5112241a -->
 
 Le choix est gardé pour la partie suivante : une fois fait, *Jouer* (Entrée) suffit. L'adversaire, sa force et ses
 ouvertures sont à gauche ; vous, l'objectif, le handicap, les aides et votre classement à droite, *Jouer* en dessous.
 
 - **L'adversaire** : un moteur de votre bibliothèque, avec les forces qu'il peut prendre ; celui qui ne joue pas les
   règles choisies est grisé, avec la raison (*Gaia 4.5.1 ne joue qu'aux échecs et au Chess960*).
-- **Sa façon de jouer**, des pastilles en dessous : *Un moteur*, le meilleur coup à sa force ; *Comme un humain*, les
-  réseaux de Maia à la place du moteur (voir [Un adversaire qui joue comme un
+- **Sa façon de jouer**, des pastilles en dessous : *Un moteur*, le meilleur coup à sa force ; *Comme un humain*,
+  Maia-3 à la place du moteur (voir [Un adversaire qui joue comme un
   humain](#un-adversaire-qui-joue-comme-un-humain)) ; *Pour les chances pratiques*, à pleine force, le plus difficile de
   ses bons coups (voir [Les chances pratiques](#les-chances-pratiques)) ; *En vous laissant des tactiques*, à sa force,
   de temps en temps un coup qui vous laisse une tactique (voir [Des tactiques à trouver](#des-tactiques-à-trouver)).
@@ -4929,8 +4933,8 @@ ouvertures sont à gauche ; vous, l'objectif, le handicap, les aides et votre cl
   classement FIDE. Un moteur sans ce réglage joue à la place un nombre de nœuds par coup, de 1 à un million, moins pour
   un jeu plus faible. *Pleine force* le laisse à son meilleur, quoi que limite sa fiche. *À votre niveau*, au-dessus du
   curseur, règle l'Elo sur votre classement contre les moteurs et le suit (voir [Votre classement contre les
-  moteurs](#votre-classement-contre-les-moteurs)). Comme un humain, les tranches de Maia prennent la place du curseur ;
-  pour les chances pratiques, le moteur joue à pleine force.
+  moteurs](#votre-classement-contre-les-moteurs)). Comme un humain, le classement de Maia-3 et son temps de réflexion
+  prennent la place de la force ; pour les chances pratiques, le moteur joue à pleine force.
 - **Son style : ses ouvertures**, ce qu'il joue avant ses propres coups : *Les siennes* (pas de livre) ; *Vos bases*
   (les coups les plus joués là, dans toutes vos bases ayant un arbre d'ouvertures ou dans l'une d'elles) ; *Votre
   répertoire* (les coups contre lesquels vous vous êtes préparé, puis le moteur ; vous jouez la couleur du répertoire,
@@ -4969,11 +4973,11 @@ ouvertures sont à gauche ; vous, l'objectif, le handicap, les aides et votre cl
   sur la carte du handicap (voir [Votre classement contre les moteurs](#votre-classement-contre-les-moteurs)).
 
 La partie compte dans le budget de cœurs (les threads du moteur, comme pour une partie jouée depuis l'échiquier ; un
-thread pour Maia) ; la ligne à côté de *Jouer* le dit (*occupés sur votre temps aussi (ponder)* quand il réfléchit sur
+thread pour Maia-3) ; la ligne à côté de *Jouer* le dit (*occupés sur votre temps aussi (ponder)* quand il réfléchit sur
 votre temps), et la page dit quand la machine est pleine.
 
 ### Les cadences
-<!-- en: time-controls 5a164232 -->
+<!-- en: time-controls 017daaaa -->
 
 La ligne *Cadence* de la carte **Vous** de la page Jouer a ses pastilles : *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30* (des
 minutes, puis des secondes ajoutées par coup), la classique *40 coups en 90 min, puis 30 min + 30 s*, et *10 s par
@@ -5009,9 +5013,9 @@ s'arrêter, et son coup est pris.
 attend pendant que vous réfléchissez : plus fort à la même cadence, ses threads occupés pendant ce temps. Son bandeau
 dit *réfléchit sur votre temps*, la carte de la partie *À vous de jouer · Gaia 4.5.1 réfléchit sur votre temps* ; ce
 qu'il attend et ce qu'il trouve ne sont jamais montrés. Un moteur sans réglage `Ponder` ne réfléchit pas sur votre
-temps, ni celui qui ne dit pas quelle réponse il attend (certains ne le font pas à force limitée). Maia ne cherche pas :
-la cadence ne le rend ni plus fort ni plus faible. Les chances pratiques et les tactiques laissées prennent leur temps
-sur celui du moteur, et aucune ne réfléchit sur votre temps.
+temps, ni celui qui ne dit pas quelle réponse il attend (certains ne le font pas à force limitée). Maia-3 ne cherche
+pas : la cadence ne le rend ni plus fort ni plus faible. Les chances pratiques et les tactiques laissées prennent leur
+temps sur celui du moteur, et aucune ne réfléchit sur votre temps.
 
 La partie écrit sa cadence comme le fait le standard PGN : `TimeControl` `180+2`, `40/5400:1800+30` (des périodes, en
 secondes), `1/10` (un temps fixe par coup), `-` pour un camp sans pendule, `WhiteTimeControl` et `BlackTimeControl`
@@ -5020,45 +5024,70 @@ périodes ou un délai, chaque coup porte sa pendule (`[%clk]`), pour que la par
 Votre propre tournoi prend les mêmes pastilles pour vos parties (voir [Votre propre tournoi](#votre-propre-tournoi)).
 
 ### Un adversaire qui joue comme un humain
-<!-- en: a-human-like-opponent 46958471 -->
+<!-- en: a-human-like-opponent 06fb67b7 -->
 
-*Comme un humain*, parmi les façons de jouer de la carte de l'adversaire de la page Jouer, met Maia à la place du
-moteur : neuf petits réseaux, un par tranche de classement Lichess de 1100 à 1900, chacun appris par ses auteurs
-(CSSLab, licence GPL-3.0) des parties des joueurs de cette tranche. Il joue le coup qu'un joueur de cette tranche
-jouerait, erreurs comprises, et le même coup à chaque fois dans la même position. Il ne cherche pas : ni moteur ni
-carte graphique nécessaires, un coup en quelques millisecondes sur un thread, lu et calculé par RookStudio lui-même.
-Mesuré sur des parties Lichess de chaque tranche, son coup est celui joué environ une fois sur deux ; les tranches les
-plus basses sont les moins prévisibles.
+*Comme un humain*, parmi les façons de jouer de la carte de l'adversaire de la page Jouer, met Maia-3 à la place du
+moteur : un réseau auquel ses auteurs (CSSLab, Université de Toronto) ont appris les coups des joueurs de Lichess, à
+tous les classements de 600 à 2600. Il joue comme les joueurs du classement choisi, erreurs comprises : il tire son
+coup au sort selon la fréquence de leurs coups, pas toujours le plus fréquent, si bien que la même position n'amène pas
+toujours le même coup. Il ne cherche pas : ni moteur ni carte graphique nécessaires, un coup en 13 ms environ sur un
+thread avec le modèle 5M, lu et calculé par RookStudio lui-même. Il lit les huit dernières positions de la partie, pas
+seulement la position actuelle, comme le font les joueurs. Mesuré sur des parties Lichess, son coup le plus probable
+est le coup joué de deux à quatre points et demi plus souvent que celui de Maia 1, que RookStudio utilisait
+auparavant.
 
-- **Sa force** : les pastilles des tranches, *1100* à *1900*, à la place du curseur. La tranche proposée est la plus
-  proche de votre classement contre les moteurs, sinon de votre classement rapide Lichess, sinon de 1500 (la carte dit
-  lequel). *À votre niveau*, avant les pastilles, la garde sur la tranche la plus proche de votre classement, qu'elle
-  suit ensuite après chaque partie comptée ; la pastille d'une tranche la quitte (voir [Votre classement contre les
-  moteurs](#votre-classement-contre-les-moteurs)). Ce sont des classements Lichess : ceux des joueurs dont les parties
-  ont formé chaque tranche.
-- **Ses réseaux** : aucun n'est livré avec le programme. Tant que celui de la tranche manque, la carte de la force les
-  propose à la place : *Télécharger les neuf · 11,6 Mo* (Entrée), ou *Seulement 1500 · 1,26 Mo* ; *Jouer* l'attend et
-  dit pourquoi. Ils viennent de github.com/CSSLab, et rien d'autre n'est envoyé ; chaque fichier est vérifié par son
-  SHA-256 et gardé dans le dossier `networks/maia` du profil. Les moteurs populaires ont aussi leur carte (voir
-  [Moteurs populaires](#moteurs-populaires)) : chaque tranche, sa taille ou *dans votre profil*, et *Retirer…*, qui dit
-  ce qui part avant de les supprimer.
-- **Dans la partie** : environ une seconde avant chacun de ses coups (un quarantième de son temps restant quand c'est
-  plus court, pour qu'il ne perde jamais au temps), sa pendule tournant tout du long ; ses ouvertures telles que
-  choisies (*Les siennes* : les ouvertures propres à sa tranche dès le premier coup). Quand on lui propose la nulle, il
-  l'accepte s'il attend moins d'environ un tiers du point, ou pas mieux que l'égalité une fois 20 coups joués. Il ne
-  réfléchit pas sur votre temps et n'a pas de *Jouer maintenant*. La carte de la partie dit *Contre Maia 1500 · comme
-  un joueur à 1500*, et la balise `Strength` de la partie est `Maia 1500`.
-- **Ailleurs** : dans les finales de l'entraînement, le défenseur d'une finale gagnée peut être *comme un humain, Maia
-  1500* (voir [Les finales contre les tables](#les-finales-contre-les-tables)) ; les coups pratiques de l'Échiquier
-  gagnent une colonne *Joué à 1500*, la part des joueurs de la tranche qui joueraient chaque candidat (*46 %* : 46 % des
-  joueurs à 1500 le joueraient), une fois son réseau dans votre profil (voir [Coups pratiques](#coups-pratiques)). Les
-  chances pratiques pèsent vos réponses avec lui (voir [Les chances pratiques](#les-chances-pratiques)).
+- **Son classement** : un curseur de *600* à *2600*, de 50 en 50, à la place de la force du moteur ; ← et → le
+  déplacent aussi de 50, le nombre affiché en grand à côté de *Son classement*. Ce sont des classements blitz Lichess :
+  ceux des joueurs dont il a appris les parties. *À votre niveau*, la pastille sous le curseur, le règle sur votre
+  classement contre les moteurs arrondi à 50 près (sinon votre classement rapide Lichess, sinon 1500) et le suit après
+  chaque partie comptée ; le curseur la quitte (voir [Votre classement contre les
+  moteurs](#votre-classement-contre-les-moteurs)). Comme il ne cherche pas, la cadence ne le rend ni plus fort ni plus
+  faible. Une partie contre Maia-3 ne compte pas pour votre classement contre les moteurs pour l'instant : mesuré contre
+  des moteurs, il ne joue pas au classement qu'on lui donne.
+- **Le classement de son adversaire** : Maia-3 prend aussi le classement du joueur qu'il affronte, et joue autrement
+  contre un plus fort. On lui donne le vôtre : votre classement contre les moteurs, sinon votre classement rapide
+  Lichess, sinon le même que le sien ; la carte dit lequel.
+- **Son temps de réflexion** : un joueur prend son temps quand le coup est difficile à trouver, et joue aussitôt un coup
+  qui va de soi. Maia-3 aussi : sa part de sa pendule (le temps restant divisé par les coups à jouer dans sa période, 30
+  quand ils ne sont pas comptés, plus 0,8 fois son incrément), multipliée par la difficulté du coup (de 0,1 quand il est
+  sûr de son coup, une recapture, à 1,7 quand plusieurs coups sont aussi probables), par 0,4 pendant les six premiers
+  coups, et variée de 0,5 à 1,5 d'un coup à l'autre ; jamais plus du quart de sa pendule, pour qu'il ne perde jamais au
+  temps. À temps fixe par coup, 0,6 de ce temps ; sans pendule, 3 s environ. La carte donne ce que cela fait à la
+  cadence choisie (*À 15 + 10 : environ 3,8 s pour un coup dont il est sûr, jusqu'à 1 min 04 s quand il hésite*). Sa
+  pendule tourne pendant ce temps, et *Jouer maintenant* (Alt+M) le fait jouer aussitôt. Dans votre propre tournoi, ses
+  parties qui ne sont pas les vôtres ne prennent pas de temps.
+- **Ses modèles** : aucun n'est livré avec le programme. Tant que votre profil n'en a aucun, la page Jouer propose le
+  5M à la place, *Maia-3 se télécharge une seule fois* : 21 Mo, *Télécharger · Entrée*, puis Entrée de nouveau lance la
+  partie ; *Jouer* l'attend et dit pourquoi. Il vient de la page de ses auteurs sur Hugging Face
+  (huggingface.co/UofTCSSLab), à la révision que nomme RookStudio, vérifié par son SHA-256 et gardé dans le dossier
+  `networks/maia3` du profil ; rien d'autre n'est envoyé. Sa licence est l'AGPL-3.0, c'est pourquoi il est téléchargé
+  plutôt que livré : RookStudio le calcule avec son propre code. Le 23M (92 Mo, de 0,5 à 2 points plus proche des
+  joueurs que le 5M, environ 50 ms par coup) est proposé sur sa carte dans les moteurs populaires (voir [Moteurs
+  populaires](#moteurs-populaires)) ; c'est le plus grand modèle de votre profil qui joue.
+- **Les réseaux de Maia 1** : les neuf réseaux de 1100 à 1900 qu'une version précédente a téléchargés ne servent plus.
+  Sa carte dans les moteurs populaires le dit, et *Les retirer…* montre leurs fichiers et leurs tailles, puis les met à
+  la corbeille, d'où ils peuvent être restaurés. Vos parties contre *Maia 1500* restent telles quelles, celles comptées
+  dans votre classement aussi ; une partie gardée contre Maia 1 continue avec Maia-3 au même classement, sans plus être
+  comptée, de même qu'un tournoi commencé avec Maia 1, dont la carte le dit une fois.
+- **Dans la partie** : ses ouvertures telles que choisies (*Les siennes* : les coups des joueurs de son classement dès
+  le premier coup). Quand on lui propose la nulle, il l'accepte s'il attend moins d'environ un tiers du point, ou pas
+  mieux que l'égalité une fois 20 coups joués. Il ne réfléchit jamais sur votre temps. La carte de la partie dit *Contre
+  Maia-3 1500 · comme un joueur à 1500* ; la balise `Strength` de la partie dit aussi le modèle, `Maia-3 5M 1500` ;
+  celles des parties de Maia 1 disaient `Maia 1500`.
+- **Ailleurs** : dans les finales de l'entraînement, le défenseur d'une finale gagnée peut être *comme un humain, Maia-3
+  à 1500* (voir [Les finales contre les tables](#les-finales-contre-les-tables)) ; les coups pratiques de l'Échiquier
+  gagnent une colonne *Joué à 1500*, la part des joueurs du classement de la page Jouer qui joueraient chaque candidat
+  (*46 %* : 46 % des joueurs à 1500 le joueraient), une fois Maia-3 dans votre profil (voir [Coups
+  pratiques](#coups-pratiques)). Les chances pratiques pèsent vos réponses avec lui (voir [Les chances
+  pratiques](#les-chances-pratiques)), et votre propre tournoi accepte Maia-3 à n'importe quel classement parmi ses
+  joueurs (voir [Votre propre tournoi](#votre-propre-tournoi)). Le Chess960 et les variantes le désactivent : il a
+  appris de parties standard.
 
 Ctrl+K *Jouer contre un adversaire qui joue comme un humain* ouvre la page Jouer avec lui. Ce qui quitte la machine :
-les fichiers téléchargés, à votre clic ; rien pendant une partie.
+le fichier téléchargé, à votre clic ; rien pendant une partie.
 
 ### Les chances pratiques
-<!-- en: practical-chances 19a67022 -->
+<!-- en: practical-chances eb04c9e6 -->
 
 *Pour les chances pratiques*, parmi les façons de jouer de la carte de l'adversaire, fait jouer le moteur à pleine
 force, mais choisir parmi ses coups qui se valent celui qui vous est le plus difficile à affronter : dans une finale
@@ -5067,11 +5096,11 @@ force, mais choisir parmi ses coups qui se valent celui qui vous est le plus dif
 - **Ses coups** : ceux à 0,10 pion au plus de son meilleur, ou, avec 5 pièces ou moins et des tables sur votre disque,
   ceux qui gardent le résultat des tables. Pour chacun, vos réponses sont cherchées : une réponse à un pion ou plus de
   votre meilleure réponse, ou qui change le résultat des tables, perd.
-- **Vos réponses pesées** : avec le réseau Maia de votre tranche dans votre profil (voir [Un adversaire qui joue comme
-  un humain](#un-adversaire-qui-joue-comme-un-humain)), chaque réponse compte selon la part des joueurs de votre niveau
-  qui la joueraient ; sans lui, chacune compte pour une, et une menace directe pèse trop (un pion qui attaque un
-  cavalier : toute réponse sauf le coup du cavalier perd). La carte de la force propose alors le réseau à la place, *Le
-  télécharger · 1,26 Mo* (Entrée) ; rien n'est téléchargé pour lui sinon.
+- **Vos réponses pesées** : avec Maia-3 dans votre profil (voir [Un adversaire qui joue comme un
+  humain](#un-adversaire-qui-joue-comme-un-humain)), chaque réponse compte selon la part des joueurs de votre classement
+  (celui de la page Jouer, *À votre niveau* ou choisi) qui la joueraient ; sans lui, chacune compte pour une, et une
+  menace directe pèse trop (un pion qui attaque un cavalier : toute réponse sauf le coup du cavalier perd). La carte de
+  la force propose alors Maia-3 à la place, *Télécharger · Entrée* ; rien n'est téléchargé pour lui sinon.
 - **Tant qu'il n'est pas moins bien** (−0,30 ou mieux) : pas de répétition d'une position de la partie, pas de nulle
   morte (par les règles, ou par les tables après une prise), pas de matériel rendu, tant qu'un autre de ses coups
   l'évite. Moins bien, il joue son meilleur coup ; gagnant (un mat, ou un gain par les tables), il joue aussi son
@@ -5127,7 +5156,7 @@ une position jouée avec un objectif, ni dans une variante. Ctrl+K *Jouer contre
 tactiques*.
 
 ### Les remarques de l'adversaire
-<!-- en: the-opponents-remarks 321ac96e -->
+<!-- en: the-opponents-remarks c6f1a7e6 -->
 
 *Ses remarques pendant la partie*, sur la carte du handicap de la page Jouer (désactivé au départ), fait parler
 l'adversaire pendant la partie : de courtes phrases à lui, sous son nom au-dessus de l'échiquier.
@@ -5155,12 +5184,12 @@ Elles sont une aide : *Compter cette partie* coché les verrouille, et une parti
 avec elles (*Pas comptée : ses remarques pendant la partie sont une aide.* ; la carte de la partie : *pas comptée : ses
 remarques sont une aide*). Jamais pendant qu'une de vos parties se joue sur Lichess, ni dans une variante (leurs phrases
 sont faites des faits des échecs). Pas de modèle de langage : les faits viennent des détecteurs du commentaire, l'humeur
-de la propre recherche du moteur (de ce que Maia attend de la partie), les félicitations du moteur d'analyse, qui pèse
+de la propre recherche du moteur (de ce que Maia-3 attend de la partie), les félicitations du moteur d'analyse, qui pèse
 vos coups pendant que vous réfléchissez, sur un thread, 3 secondes au plus ; sans moteur d'analyse, seule une tactique
 trouvée est saluée.
 
 ### La partie contre un moteur
-<!-- en: the-game-against-an-engine f47f65ac -->
+<!-- en: the-game-against-an-engine 5507f658 -->
 
 *Jouer* emmène la partie sur la page Échiquier, dans une vue pour l'étude : l'échiquier tourné de votre côté, les
 pendules tournant dans les bandeaux des joueurs (celui du moteur avec sa force), et au-dessus de la colonne la carte de
@@ -5201,8 +5230,8 @@ moteurs : ni reprise, ni indice, ni avertissement, ni remarques ; les aides revi
   masque l'échiquier pendant la pause, comme une partie ajournée sous pli scellé (*Masqué pendant la pause*). La partie
   écrit combien de pauses elle a eues (`Pauses`).
 - *Proposer la nulle* : le moteur répond avec son prochain coup. Il accepte la nulle quand il se fait mater ou est
-  nettement moins bien, ou quand il n'est pas mieux une fois 20 coups joués ; un coup de ses ouvertures la refuse. Maia
-  a sa propre règle (voir [Un adversaire qui joue comme un humain](#un-adversaire-qui-joue-comme-un-humain)).
+  nettement moins bien, ou quand il n'est pas mieux une fois 20 coups joués ; un coup de ses ouvertures la refuse.
+  Maia-3 a sa propre règle (voir [Un adversaire qui joue comme un humain](#un-adversaire-qui-joue-comme-un-humain)).
 - *Abandonner…* demande Entrée, ou un second clic, dans les quelques secondes ; *Arrêter* termine la partie sans
   résultat, enregistrée telle quelle.
 - Là où les ouvertures du moteur se sont terminées, la notation le dit (*fin de votre répertoire · puis le moteur*).
@@ -5216,14 +5245,14 @@ revient alors en pause, P ou Entrée continuant. Une autre partie ouverte sur l'
 continuer, votre pendule tournant quand c'est à vous de jouer : *Revenir à la partie* la ramène.
 
 ### Après la partie
-<!-- en: after-the-game 697de6d8 -->
+<!-- en: after-the-game a9e13ea6 -->
 
 À la fin, les aides reviennent, et la carte dit comment la partie s'est terminée (*Nulle : triple répétition au coup
 34*, le coup compté depuis le numéro propre du départ), contre quoi et comment : la force, votre couleur, la cadence,
 les reprises, les indices, les avertissements, avec ou sans aides ; le nouveau classement d'une partie comptée sous le
 résultat (*1529 (−16)*, voir [Votre classement contre les moteurs](#votre-classement-contre-les-moteurs)). La partie
 est enregistrée dans la base **Mes parties contre les moteurs**, créée à la première partie, avec ses réglages dans ses
-balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings`
+balises : `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`, `Maia-3 5M 1500`, `full, practical chances`), `Openings`
 (`repertoire Najdorf`, `database Mine`, `databases`, `player Somebody`, `book Human`, `engine`), `Handicap`
 (`knight b8`, avec la position de départ), `Takebacks`, `Hints`, `Warnings` (quand l'avertissement était activé),
 `Aids`, `Pauses` ; `WhiteElo` et `BlackElo` pour une partie comptée, `Variant` pour celle d'une variante. Ctrl+S l'y
@@ -5250,7 +5279,7 @@ avec *À votre niveau* pour la partie suivante ; pour les chances pratiques, pas
 aussi une ligne du `play/games.jsonl` du profil.
 
 ### Votre classement contre les moteurs
-<!-- en: your-rating-against-engines 5fab66c0 -->
+<!-- en: your-rating-against-engines 3554def8 -->
 
 Vos parties contre les moteurs peuvent vous donner un classement à vous, à part de ceux de Lichess et des problèmes, sur
 cet ordinateur seulement. Au-dessus de *Jouer*, la carte **Votre classement contre les moteurs** le montre (*1540*, puis
@@ -5258,12 +5287,11 @@ cet ordinateur seulement. Au-dessus de *Jouer*, la carte **Votre classement cont
 rapide Lichess (1620)* avec un compte associé), avec *L'historique ›*.
 
 **Compter cette partie**, la case en dessous, cochée au départ, est proposée quand la partie peut compter, avec ce
-pour quoi compte l'adversaire (*Gaia 4.5.1 compte pour 1500, l'Elo sur lequel il est réglé (UCI_Elo).*, *Maia 1500
-compte pour 1500.*) ; quand la partie ne le peut pas, la case est grisée et dit pourquoi (*Pas comptée : une partie
-avec handicap.*). Une partie compte quand :
+pour quoi compte l'adversaire (*Gaia 4.5.1 compte pour 1500, l'Elo sur lequel il est réglé (UCI_Elo).*) ; quand la
+partie ne le peut pas, la case est grisée et dit pourquoi (*Pas comptée : une partie avec handicap.*). Une partie
+compte quand :
 
-- son adversaire a une force déclarée : un moteur réglé par son Elo (`UCI_Elo`), ou une tranche de Maia, qui compte pour
-  sa tranche ;
+- son adversaire a une force déclarée : un moteur réglé par son Elo (`UCI_Elo`) ;
 - elle est jouée depuis la position initiale, telle quelle : pas d'objectif, pas de handicap (ses ouvertures d'un livre
   ou d'une base conviennent) ;
 - les deux camps ont la même cadence, 3 minutes par joueur au moins, mesurée comme le temps pour 40 coups : la base plus
@@ -5272,10 +5300,19 @@ avec handicap.*). Une partie compte quand :
 - elle se termine par un résultat : mat ou nulle réglementaire, votre abandon, une nulle convenue, une perte au temps
   d'un côté ou de l'autre.
 
-Pas comptées : un moteur à pleine force ou à nœuds par coup (sa force n'est pas connue sur votre échelle), les chances
-pratiques, les tactiques laissées, un objectif, un handicap, des cadences inégales, un camp sans pendule, le Chess960,
-un autre départ (la position de l'Échiquier, une partie de pions), une variante, une partie arrêtée, un moteur qui
-s'arrête ou joue un coup illégal, une partie où vous n'avez pas joué ; ni jamais une partie sur Lichess.
+Pas comptées : un moteur à pleine force ou à nœuds par coup (sa force n'est pas connue sur votre échelle), Maia-3 pour
+l'instant, les chances pratiques, les tactiques laissées, un objectif, un handicap, des cadences inégales, un camp sans
+pendule, le Chess960, un autre départ (la position de l'Échiquier, une partie de pions), une variante, une partie
+arrêtée, un moteur qui s'arrête ou joue un coup illégal, une partie où vous n'avez pas joué ; ni jamais une partie sur
+Lichess.
+
+**Les parties contre Maia-3 ne comptent pas pour l'instant** (*Pas comptée pour l'instant : contre les moteurs, Maia-3
+ne joue pas au classement qu'on lui donne. Ses parties compteront une fois sa force mesurée sur cette échelle.*) :
+mesuré contre un moteur réglé par son Elo, Maia-3 réglé à 1100, 1500 et 1900 a joué à environ 1270, 1320 et 1460, si
+bien que le compter pour son classement fausserait le vôtre. Une partie contre un moteur réglé par son Elo compte. Vos
+parties comptées contre Maia 1 par une version précédente restent dans votre classement ; une partie gardée contre
+Maia 1, comptée quand elle a commencé, continue avec Maia-3 sans être comptée, ses aides étant alors celles de la page
+Jouer.
 
 **Coché, les aides sont verrouillées** pour la partie : ni reprise, ni indice, ni avertissement avant un coup perdant,
 ni remarques, ni *Les montrer*. La carte du handicap les grise (elles reviennent quand la case est décochée) ; Ctrl+Z,
@@ -5287,15 +5324,15 @@ moteur](#la-partie-contre-un-moteur)). Fermer RookStudio garde la partie pour le
 **L'échelle** est Glicko-2, comme votre classement aux problèmes : elle part de votre classement rapide Lichess quand un
 compte est associé, sinon de 1500, ± 350, et le *±* dit sa certitude, large pendant les premières parties. Chaque partie
 compte contre la force déclarée de l'adversaire, ± 50. Un moteur réglé à 1500 n'est pas un joueur à 1500 (son échelle
-est celle de ses auteurs, mesurée contre d'autres moteurs), alors qu'une tranche de Maia est un classement Lichess : ce
-classement se lit donc *contre les moteurs*, à part de vos autres classements. Il est recalculé à partir des parties du
+est celle de ses auteurs, mesurée contre d'autres moteurs) : ce classement se lit donc *contre les moteurs*, à part de
+vos autres classements. Il est recalculé à partir des parties du
 `play/games.jsonl` du profil ; rien n'est envoyé, et aucun compte n'est nécessaire. Une partie comptée est enregistrée
 avec `WhiteElo` et `BlackElo` : votre classement avant elle, et la force de l'adversaire.
 
 **À votre niveau**, une pastille de la carte de la force (*À votre niveau · 1540*), règle l'`UCI_Elo` du moteur sur
 votre classement, dans la plage que joue le moteur (la carte le dit quand votre classement est au-delà), et suit votre
 classement après chaque partie comptée ; le curseur, *Pleine force* ou un niveau choisi à la fin la quitte. Comme un
-humain, c'est la tranche la plus proche de votre classement. Sans classement encore, elle prend votre classement rapide
+humain, c'est Maia-3 à votre classement, arrondi à 50 près. Sans classement encore, elle prend votre classement rapide
 Lichess, sinon 1500.
 
 **L'historique**, depuis *L'historique ›*, la tuile de la page Accueil, la fin d'une partie comptée ou Ctrl+K *Votre
@@ -5309,8 +5346,9 @@ qui compte*, *L'échelle* et *À votre niveau* (*Le choisir · 1540*). Échap, o
 parties du niveau, le classement après elle et *À votre niveau · 1529* pour la partie suivante. À partir de 5 parties
 comptées, la page Accueil a une tuile **Contre les moteurs**, à côté des classements Lichess (sinon seule) : le
 classement, les parties, la courbe des vingt dernières et l'évolution sur 30 jours, un clic ouvrant l'historique. Ctrl+K
-*Jouer une partie comptée à votre niveau* règle un moteur par son Elo à votre niveau (ou Maia à la tranche la plus
-proche) et lance la partie, sauf si autre chose dans le choix l'empêche de compter : la page Jouer dit alors quoi.
+*Jouer une partie comptée à votre niveau* règle un moteur par son Elo à votre niveau (à la place de Maia-3, des chances
+pratiques ou des tactiques laissées, qui ne comptent pas) et lance la partie, sauf si autre chose dans le choix
+l'empêche de compter : la page Jouer dit alors quoi.
 
 ### Jouer une position
 <!-- en: playing-a-position 635fbacb -->
@@ -5373,7 +5411,7 @@ jouée de là contre le moteur avec le même objectif sur 4 coups (un *Gagner* e
 d'eux, *à revoir* quand il n'est pas atteint.
 
 ### Les variantes des échecs
-<!-- en: chess-variants 256675a6 -->
+<!-- en: chess-variants c2b3103a -->
 
 La ligne *Les règles* de la page Jouer, sur la carte **Vous**, joue aux échecs, au Chess960 ou à l'une des sept
 variantes de Lichess contre un moteur ; l'Échiquier et les bases lisent, rejouent et gardent les parties de ces
@@ -5403,13 +5441,13 @@ télécharger : un que vous avez compilé, ou installé avec un gestionnaire de 
 disque…*. L'adversaire choisi pour les variantes est gardé à part de celui des échecs, et une façon de jouer qu'une
 variante désactive revient avec les échecs : de retour aux *Échecs*, vos choix sont tels que vous les avez laissés.
 
-**Ce qu'une variante désactive**, grisé avec la raison : les façons de jouer sauf *Un moteur* (Maia a appris de parties
-d'échecs ; les chances pratiques et les tactiques laissées pèsent des positions d'échecs) ; les ouvertures (vos bases,
-répertoires et livres contiennent des échecs : le moteur joue dès le premier coup) ; l'objectif et le handicap ; les
-indices et l'avertissement avant un coup perdant (ils viennent des échecs du moteur d'analyse) ; les remarques (faites
-des faits des échecs) ; et *Compter cette partie*, puisque votre classement contre les moteurs est un classement
+**Ce qu'une variante désactive**, grisé avec la raison : les façons de jouer sauf *Un moteur* (Maia-3 a appris de
+parties d'échecs ; les chances pratiques et les tactiques laissées pèsent des positions d'échecs) ; les ouvertures (vos
+bases, répertoires et livres contiennent des échecs : le moteur joue dès le premier coup) ; l'objectif et le handicap ;
+les indices et l'avertissement avant un coup perdant (ils viennent des échecs du moteur d'analyse) ; les remarques
+(faites des faits des échecs) ; et *Compter cette partie*, puisque votre classement contre les moteurs est un classement
 d'échecs. Ce qui reste : la force, les cadences, la reprise d'un coup, la pause, *Jouer maintenant* et la réflexion sur
-votre temps. Le Chess960 ne désactive que Maia, les ouvertures, l'objectif et le handicap ; ses parties ne comptent
+votre temps. Le Chess960 ne désactive que Maia-3, les ouvertures, l'objectif et le handicap ; ses parties ne comptent
 jamais pour le classement non plus.
 
 **Depuis** : le départ de la variante, ou *la position de l'Échiquier* quand l'Échiquier a une partie de cette
@@ -5462,12 +5500,12 @@ d'une telle base sans leurs coups, et sa *Vérifier* les signale comme lues autr
 qui peut être lu* sur une telle base, ni ne modifiez les en-têtes de ces parties, car cela viderait leurs coups.
 
 ### Votre propre tournoi
-<!-- en: a-tournament-of-your-own 1cd8d79b -->
+<!-- en: a-tournament-of-your-own 9be96fa9 -->
 
 La section **Un tournoi** de la page Jouer, entre *Contre un moteur* et *Sur Lichess*, joue votre propre tournoi : vous
-contre un plateau de moteurs et de tranches de Maia autour de votre niveau, vos parties sur l'Échiquier une à la fois
-et à votre rythme, les leurs entre eux jouées en arrière-plan. Ctrl+K *Lancer votre propre tournoi* ouvre sa carte de
-nouveau tournoi.
+contre un plateau de moteurs et de Maia-3 à des classements autour de votre niveau, vos parties sur l'Échiquier une à la
+fois et à votre rythme, les leurs entre eux jouées en arrière-plan. Ctrl+K *Lancer votre propre tournoi* ouvre sa carte
+de nouveau tournoi.
 
 **La carte de nouveau tournoi** propose tout ; *Lancer* (Entrée) lance le tournoi, et votre première partie aussitôt :
 
@@ -5478,26 +5516,29 @@ nouveau tournoi.
   autant de points l'un contre l'autre, jamais deux fois la même paire tant qu'on peut l'éviter ; un joueur sans
   adversaire est exempt, un point), ses rondes dans le champ à côté.
 - **Les joueurs** : vous, à votre classement contre les moteurs (sinon votre classement rapide Lichess, sinon 1500), et
-  5 adversaires proposés autour de lui, de −150 à +150 : des moteurs réglés par leur Elo et les tranches de Maia de
-  votre profil, mélangés, le plus faible d'abord ; un moteur peut venir deux fois, à deux forces. Le moteur ou la
-  tranche de chaque ligne et sa force peuvent être changés, *×* en retire un, *+ Un adversaire* en ajoute un : 3
+  5 adversaires proposés autour de lui, de −150 à +150 : des moteurs réglés par leur Elo et Maia-3 à un classement
+  (une fois dans votre profil), mélangés, le plus faible d'abord ; un moteur peut venir deux fois, à deux forces. Le
+  moteur ou Maia-3 de chaque ligne et sa force peuvent être changés (le classement de Maia-3 de 50 en 50, de 600 à
+  2600), *×* en retire un, *+ Un adversaire* en ajoute un : 3
   joueurs au moins, 12 au plus (un toutes rondes à 12 vous demande déjà 11 parties). *Proposer de nouveau* propose le
   plateau à nouveau. Un moteur sans `UCI_Elo` joue à pleine force, et vos parties contre lui ne comptent pas.
 - **Cadence** : les pastilles de la page Jouer, *Autre…* compris (voir [Les cadences](#les-cadences)), pour vos
   parties ; les leurs entre eux se jouent en 1 + 1.
 - **Les règles** : les échecs, le Chess960 (un départ par ronde, au hasard ou par son numéro, le même pour toutes les
-  parties de la ronde), ou une variante, que chaque adversaire doit jouer (Maia ne connaît que les échecs), voir [Les
+  parties de la ronde), ou une variante, que chaque adversaire doit jouer (Maia-3 ne connaît que les échecs), voir [Les
   variantes des échecs](#les-variantes-des-échecs).
 - **Le compte** : *Compter vos parties pour votre classement (sans aides, comme sur la page Jouer)*, coché, chaque
-  partie compte comme une partie comptée de la page Jouer, contre la force déclarée de son adversaire (voir [Votre
-  classement contre les moteurs](#votre-classement-contre-les-moteurs)) ; décoché, vos parties ont les aides de la page
+  partie compte comme une partie comptée de la page Jouer, contre la force déclarée de son adversaire, vos parties
+  contre Maia-3 mises à part pour l'instant (voir [Votre classement contre les
+  moteurs](#votre-classement-contre-les-moteurs)) ; décoché, vos parties ont les aides de la page
   Jouer. Vos parties se jouent avec les ouvertures propres des moteurs, sans handicap ni objectif.
 
 **Le tournoi** a ensuite sa carte dans la section, avec une pastille pour chaque tournoi (*Tournoi de décembre · ronde
 3 sur 5*, et *+ Un nouveau tournoi*) :
 
-- son système, ses joueurs, sa cadence, ses règles, sa ronde et son début ;
-- **la prochaine partie** : *Ronde 3 : à vous, contre Maia 1600, avec les Blancs* et *Jouer · Entrée* (*Y revenir*, ou
+- son système, ses joueurs, sa cadence, ses règles, sa ronde et son début ; un tournoi commencé avec Maia 1 dit une
+  fois que ses joueurs Maia sont désormais joués par Maia-3, aux mêmes classements ;
+- **la prochaine partie** : *Ronde 3 : à vous, contre Maia-3 1600, avec les Blancs* et *Jouer · Entrée* (*Y revenir*, ou
   *Reprendre* pour une partie gardée) ; ce que la ronde attend (*les 2 autres parties de la ronde sont terminées (0-1,
   ½-½) ; la ronde 4 commence après la vôtre*) ; si elle compte (*Comptée pour votre classement.*) ; les parties des
   moteurs en cours ;
@@ -5517,16 +5558,16 @@ arrêtez sans résultat attend d'être rejouée depuis son départ.
 
 **Leurs parties entre eux** se jouent en arrière-plan pendant que vous jouez les vôtres, en 1 + 1, par la boucle de jeu
 propre à RookStudio : un thread chacune, 4 à la fois au plus, dans le budget de cœurs (elles attendent leur tour quand
-il manque), avec les ouvertures propres des moteurs ; Maia joue comme le fait l'adversaire qui joue comme un humain.
-Elles peuvent jouer la ronde suivante en avance, ses résultats montrés une fois cette ronde commencée, pour qu'une ronde
-soit prête quand vous finissez la vôtre. Elles attendent pendant qu'une de vos parties se joue sur Lichess ; une partie
-coupée par cela, ou par la fermeture de RookStudio, est rejouée depuis son départ. Un moteur qui ne démarre pas,
-s'arrête, ou joue un coup illégal perd sa partie, comme celui qui n'est plus dans votre bibliothèque ; la ligne de la
-ronde le dit.
+il manque), avec les ouvertures propres des moteurs ; Maia-3 joue comme le fait l'adversaire qui joue comme un humain,
+mais aussitôt plutôt qu'en prenant son temps de réflexion. Elles peuvent jouer la ronde suivante en avance, ses
+résultats montrés une fois cette ronde commencée, pour qu'une ronde soit prête quand vous finissez la vôtre. Elles
+attendent pendant qu'une de vos parties se joue sur Lichess ; une partie coupée par cela, ou par la fermeture de
+RookStudio, est rejouée depuis son départ. Un moteur qui ne démarre pas, s'arrête, ou joue un coup illégal perd sa
+partie, comme celui qui n'est plus dans votre bibliothèque ; la ligne de la ronde le dit.
 
 **À votre rythme** : le tournoi attend entre vos parties aussi longtemps qu'il le faut, et fermer RookStudio pendant
 votre partie la garde, comme pour toute partie. *En cours* de la page Accueil dit où chacun en est (*Tournoi de
-décembre · ronde 3 : à vous, contre Maia 1600*), Entrée y menant. Plusieurs tournois peuvent attendre ; une partie se
+décembre · ronde 3 : à vous, contre Maia-3 1600*), Entrée y menant. Plusieurs tournois peuvent attendre ; une partie se
 joue à la fois. Ctrl+K a *Jouer votre partie de « Tournoi de décembre » : ronde 3*.
 
 **L'abandonner** : *Abandonner le tournoi…* (Ctrl+K *Abandonner « … »…*) montre d'abord ce que cela fait : vos parties
@@ -6985,7 +7026,7 @@ noms, sous forme de petites images PNG que le programme en tire et sert lui-mêm
 moteurs du tournoi.
 
 ### lichess
-<!-- en: lichess 7597e86f -->
+<!-- en: lichess 920e12d1 -->
 
 Une diffusion lichess, avec l'échiquier, la barre d'évaluation et la discussion de lichess, pour n'importe qui sur
 internet. Il lui faut un jeton d'API personnel avec la portée `study:write` (*Créer un jeton sur lichess…*), gardé dans
@@ -7000,10 +7041,11 @@ diffusion. lichess ne garde que les pendules de ce qu'on lui envoie (il abandonn
 commentaires des coups) : sa barre d'évaluation est la sienne, et les évaluations des moteurs n'y apparaissent pas.
 
 La connexion utilise Mbed TLS, intégré au programme, et ne fait confiance qu'aux certificats racines qui signent
-lichess.org (Google Trust Services) et à ceux de Let's Encrypt. Elle passe par le proxy HTTP que nomme `HTTPS_PROXY`
-(ou `ALL_PROXY`), sous la forme `http://proxy.example:3128` ou `http://user:password@proxy.example:3128`, sauf pour
-les hôtes de `NO_PROXY` ; sous Windows aussi, le proxy vient de ces variables, pas des réglages du système. Les proxys
-SOCKS ne sont pas pris en charge.
+lichess.org (Google Trust Services) et à ceux de Let's Encrypt (ainsi qu'à ceux qui signent GitHub, pour les moteurs, et
+à ceux d'Amazon, qui signent Hugging Face, pour les modèles de Maia-3 et celui de l'assistant). Elle passe par le proxy
+HTTP que nomme `HTTPS_PROXY` (ou `ALL_PROXY`), sous la forme `http://proxy.example:3128` ou
+`http://user:password@proxy.example:3128`, sauf pour les hôtes de `NO_PROXY` ; sous Windows aussi, le proxy vient de ces
+variables, pas des réglages du système. Les proxys SOCKS ne sont pas pris en charge.
 
 ### Votre propre diffusion Lichess
 <!-- en: your-own-lichess-broadcast 114edd02 -->

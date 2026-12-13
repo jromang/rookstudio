@@ -457,7 +457,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts 75260422 -->
+<!-- en: keyboard-shortcuts ce3cca29 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -576,7 +576,8 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Esc</kbd> | Um final contra as tablebases | Desfazer um lance, a próxima dica (o lance certo na última etapa), parar |
 | <kbd>Enter</kbd> | Um final contra as tablebases | Após uma falha: desfazê-la; no fim: de novo, ou o próximo |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd> | Visão do tabuleiro | Começar, continuar; parar |
-| <kbd>Enter</kbd> | A página Jogar | Jogar uma partida contra o engine escolhido; baixar as redes do Maia ou o Fairy-Stockfish quando a página os oferece |
+| <kbd>Enter</kbd> | A página Jogar | Jogar uma partida contra o engine escolhido; baixar o Maia-3 ou o Fairy-Stockfish quando a página os oferece |
+| <kbd>←</kbd> <kbd>→</kbd> | A página Jogar, como um humano | O rating do Maia-3, em passos de 50 |
 | <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | O histórico do seu rating contra engines | Escolher uma partida contada no gráfico; abri-la no Tabuleiro; voltar à página Jogar |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | Uma partida contra um engine | Voltar o seu último lance; a próxima dica |
 | <kbd>P</kbd> | Uma partida contra um engine | Pausá-la, com os dois relógios parados; de novo: retomá-la (também uma partida guardada em pausa) |
@@ -819,7 +820,7 @@ engine são enviados com `setoption` no início de cada partida. `Threads` e `Ha
   (veja [Importar engines e ratings](#importar-engines-e-ratings)).
 
 ### Engines populares
-<!-- en: popular-engines 0dc995fd -->
+<!-- en: popular-engines 033ba2af -->
 
 *Engines populares…*, ao lado de *Adicionar…*, lista os engines mais fortes cujos autores publicam compilações para
 Linux, Windows e macOS no GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
@@ -834,10 +835,12 @@ parou. A lista vem de um catálogo mantido no repositório do RookStudio, relido
 próprio programa. O que sai da máquina: o catálogo, um pedido a api.github.com por engine (guardado por um dia) e o
 arquivo escolhido; só enquanto a página está aberta ou um engine é adicionado.
 
-Abaixo dos engines, o cartão das redes do Maia, as do adversário de estilo humano (veja [Um adversário de estilo
-humano](#um-adversário-de-estilo-humano)): as nove faixas dele, de 1100 a 1900, cada uma com o tamanho ou *no seu
-perfil*, *Baixar as nove · 11,6 MB* (ou as faixas que faltam), e *Remover…*, que diz o que sai antes de excluí-las do
-perfil.
+Abaixo dos engines, o cartão do Maia-3, o adversário de estilo humano (veja [Um adversário de estilo
+humano](#um-adversário-de-estilo-humano)): os dois modelos dele, o 5M (21 MB, o oferecido por padrão) e o 23M (92 MB,
+um pouco mais próximo dos jogadores, mais lento), cada um com o que oferece e *Baixar*, ou *Baixado · em uso* para o
+maior que está no seu perfil; os autores dele (CSSLab, Universidade de Toronto) e a licença dele (AGPL-3.0). Quando uma
+versão anterior baixou as redes do Maia 1, um cartão abaixo diz que elas não são mais usadas, e *Removê-las…* mostra
+os arquivos e o tamanho delas antes de movê-las para a lixeira.
 
 Um engine adicionado assim acompanha as novas versões dele: elas são procuradas uma vez por dia quando a página
 Engines abre (ou só quando *Engines populares…* abre, em *Preferências*), e mostradas acima da lista com *Atualizar*.
@@ -1635,7 +1638,7 @@ palavras depois dela dizem quantos lances foram contados e quais: as linhas most
 para contá-los), ou todos os lances legais depois que *Todos os lances* os avaliou.
 
 ### Lances práticos
-<!-- en: practical-moves 33f281f8 -->
+<!-- en: practical-moves 8bda7500 -->
 
 Sob os engines, *Contra um humano de 1500, rápida* (o nível e a velocidade guardados de uma vez para a outra) procura o
 lance prático: entre os lances que o primeiro engine coloca a até 0,3 peão do seu melhor (ou, quando as tablebases
@@ -1648,9 +1651,9 @@ segundo o engine: um engine à parte, numa só thread, busca as respostas de cad
 resistem (*2 de 31*). Nunca um lance perdedor.
 
 A tabela dá cada candidato, a avaliação dele pelo engine (do ponto de vista das Brancas), a pontuação contra esse nível
-e as partidas dele ali, com o melhor do engine marcado *melhor* e o lance prático *prático*; quando a rede do Maia da
-faixa da página Jogar está no seu perfil, uma coluna *Jogado no nível 1500* dá a parcela dos jogadores dessa faixa que
-jogariam cada candidato (*46 %*: 46 % dos jogadores de 1500 o jogariam; veja [Um adversário de estilo
+e as partidas dele ali, com o melhor do engine marcado *melhor* e o lance prático *prático*; quando o Maia-3 está no
+seu perfil, uma coluna *Jogado no nível 1500* dá a parcela dos jogadores do rating da página Jogar que jogariam cada
+candidato (*46 %*: 46 % dos jogadores de 1500 o jogariam; veja [Um adversário de estilo
 humano](#um-adversário-de-estilo-humano)), exceto no Chess960. No tabuleiro, o lance prático é a seta azul, o melhor do
 engine a cinza. Uma frase resume, fiel aos números: *O lance prático: 4.Cg5 — a 0.13
 do melhor do engine, e 58 % esperados neste nível.* Quando as partidas o mostram, ela continua com a resposta mais
@@ -4556,7 +4559,7 @@ Lichess. Ela precisa de um engine de análise; nada mais é pedido ao Lichess. S
 *Preferências* > *Teclas*.
 
 ### Finais contra as tablebases
-<!-- en: endgames-against-the-tables cb479870 -->
+<!-- en: endgames-against-the-tables 0d0bad40 -->
 
 A parte **Finais** é um catálogo de finais a ganhar ou a segurar, jogados contra as tablebases: dezoito deles em quatro
 grupos. *Mates elementares*: a dama, a torre, os dois bispos, bispo e cavalo. *Peões*: a oposição, a regra do quadrado,
@@ -4578,14 +4581,14 @@ tablebases: as brancas ganham*), e a que distância, os lances até o mate quand
 máximo antes de uma captura ou de um lance de peão.
 
 A coluna também oferece o adversário, guardado para os próximos finais. Defendendo um final que você ganha, *O
-defensor*: *as tablebases, a resistência mais longa*; *como um humano, Maia 1500*, o lance que um jogador da faixa da
-página Jogar jogaria, erros incluídos, para que a vitória seja jogada até o fim como contra uma pessoa (a rede dele no
-seu perfil, veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano); senão as tablebases defendem, e o
-cartão o informa); ou *chances práticas*, entre os lances que mantêm o resultado das tablebases, aquele que lhe deixa
-mais respostas que jogam a vitória fora. Atacando um final que você segura, *O atacante*: *as tablebases, menos
-maneiras de segurar*, ou *chances práticas*, o lance que lhe deixa mais respostas que perdem (veja [Chances
-práticas](#chances-práticas)). As chances práticas pesam cada resposta nas tablebases do seu disco; com as tablebases
-online do Lichess, as tablebases jogam.
+defensor*: *as tablebases, a resistência mais longa*; *como um humano, Maia-3 no nível 1500*, os lances dos jogadores do
+rating da página Jogar, sorteados com a frequência com que eles os jogam, erros incluídos, para que a vitória seja
+jogada até o fim como contra uma pessoa (o Maia-3 no seu perfil, veja [Um adversário de estilo
+humano](#um-adversário-de-estilo-humano); senão as tablebases defendem, e o cartão o informa); ou *chances práticas*,
+entre os lances que mantêm o resultado das tablebases, aquele que lhe deixa mais respostas que jogam a vitória fora.
+Atacando um final que você segura, *O atacante*: *as tablebases, menos maneiras de segurar*, ou *chances práticas*, o
+lance que lhe deixa mais respostas que perdem (veja [Chances práticas](#chances-práticas)). As chances práticas pesam
+cada resposta nas tablebases do seu disco; com as tablebases online do Lichess, as tablebases jogam.
 
 - **Ctrl+Z**: desfazer o seu último lance e a resposta das tablebases.
 - **Alt+H**: a próxima dica (veja [Dicas, uma etapa de cada vez](#dicas-uma-etapa-de-cada-vez)): o momento (o
@@ -4746,15 +4749,15 @@ suas partidas é jogada ao vivo no Lichess, a página o informa e não inicia ne
 limpo](#jogo-limpo)).
 
 ### Contra um engine
-<!-- en: against-an-engine 9099f656 -->
+<!-- en: against-an-engine 5112241a -->
 
 A escolha fica guardada para a próxima partida: depois de feita, basta *Jogar* (Enter). O adversário, a força e as
 aberturas dele ficam à esquerda; você, o objetivo, o handicap, as ajudas e o seu rating à direita, com *Jogar* embaixo.
 
 - **O adversário**: um engine da sua biblioteca, com as forças que ele aceita; um que não joga as regras escolhidas fica
   em cinza, com o motivo (*Gaia 4.5.1 joga só xadrez e Chess960*).
-- **O modo de jogar dele**, chips abaixo dele: *Um engine*, o melhor lance na força dele; *Como um humano*, as redes do
-  Maia no lugar do engine (veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano)); *Por chances
+- **O modo de jogar dele**, chips abaixo dele: *Um engine*, o melhor lance na força dele; *Como um humano*, o Maia-3 no
+  lugar do engine (veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano)); *Por chances
   práticas*, com força total, o mais difícil dos bons lances dele (veja [Chances práticas](#chances-práticas));
   *Deixando táticas para você*, na força dele, de vez em quando um lance que lhe deixa uma tática (veja [Táticas a
   encontrar](#táticas-a-encontrar)). Um modo que as regras desligam fica em cinza, com o motivo. Sem nenhum engine na
@@ -4763,8 +4766,8 @@ aberturas dele ficam à esquerda; você, o objetivo, o handicap, as ajudas e o s
   rating FIDE. Um engine sem essa configuração joga em vez disso um número de nós por lance, de 1 a um milhão, menos
   para um jogo mais fraco. *Força total* o deixa no melhor dele, seja qual for o limite da ficha dele. *No seu nível*,
   acima do controle deslizante, ajusta o Elo ao seu rating contra engines e o acompanha (veja [Seu rating contra
-  engines](#seu-rating-contra-engines)). Como um humano, as faixas do Maia tomam o lugar do controle deslizante; por
-  chances práticas, o engine joga com força total.
+  engines](#seu-rating-contra-engines)). Como um humano, o rating do Maia-3 e o tempo de reflexão dele tomam o lugar da
+  força; por chances práticas, o engine joga com força total.
 - **O estilo dele: as aberturas**, o que ele joga antes dos próprios lances: *As dele* (sem livro); *As suas bases* (os
   lances mais jogados ali, em todas as suas bases com árvore de aberturas ou numa delas); *Seu repertório* (os lances
   contra os quais você se preparou, depois o engine; você joga com a cor do repertório, que escolhê-lo define); *As
@@ -4802,11 +4805,11 @@ aberturas dele ficam à esquerda; você, o objetivo, o handicap, as ajudas e o s
   rating contra engines](#seu-rating-contra-engines)).
 
 A partida conta no orçamento de núcleos (as threads do engine, como numa partida jogada a partir do tabuleiro; a única
-thread do Maia); a linha ao lado de *Jogar* o informa (*ocupadas também no seu tempo (ponder)* quando ele faz ponder), e
-a página informa quando a máquina está cheia.
+thread do Maia-3); a linha ao lado de *Jogar* o informa (*ocupadas também no seu tempo (ponder)* quando ele faz ponder),
+e a página informa quando a máquina está cheia.
 
 ### Controles de tempo
-<!-- en: time-controls 5a164232 -->
+<!-- en: time-controls 017daaaa -->
 
 A linha *Controle de tempo* do cartão **Você** da página Jogar tem os seus chips: *3 + 2*, *5 + 3*, *15 + 10*, *90 + 30*
 (minutos, depois segundos acrescentados por lance), o clássico *40 lances em 90 min, depois 30 min + 30 s*, e *10 s por
@@ -4841,8 +4844,8 @@ mandado parar, e o lance dele é aceito.
 você pensa: mais forte com o mesmo controle de tempo, com as threads dele ocupadas nesse meio-tempo. A faixa dele diz
 *pensa no seu tempo*, o cartão da partida *Sua vez · Gaia 4.5.1 pensa no seu tempo*; o que ele espera e o que encontra
 nunca são mostrados. Um engine sem a configuração `Ponder` não faz ponder, nem um que não diz qual resposta espera
-(alguns não dizem com força limitada). O Maia não busca: o controle de tempo não o torna nem mais forte nem mais fraco.
-As chances práticas e as táticas deixadas tiram o tempo delas do tempo do engine, e nenhuma das duas faz ponder.
+(alguns não dizem com força limitada). O Maia-3 não busca: o controle de tempo não o torna nem mais forte nem mais
+fraco. As chances práticas e as táticas deixadas tiram o tempo delas do tempo do engine, e nenhuma das duas faz ponder.
 
 A partida escreve o controle de tempo dela como o padrão PGN faz: `TimeControl` `180+2`, `40/5400:1800+30` (períodos, em
 segundos), `1/10` (um tempo fixo por lance), `-` para um lado sem relógio, `WhiteTimeControl` e `BlackTimeControl`
@@ -4851,43 +4854,68 @@ um atraso, cada lance leva o relógio dele (`[%clk]`), para que a partida termin
 seu usa os mesmos chips para as suas partidas (veja [Um torneio seu](#um-torneio-seu)).
 
 ### Um adversário de estilo humano
-<!-- en: a-human-like-opponent 46958471 -->
+<!-- en: a-human-like-opponent 06fb67b7 -->
 
-*Como um humano*, entre os modos de jogar do cartão do adversário da página Jogar, coloca o Maia no lugar do engine:
-nove pequenas redes, uma por faixa de rating do Lichess de 1100 a 1900, cada uma aprendida pelos autores dela (CSSLab,
-licença GPL-3.0) com as partidas dos jogadores dessa faixa. Ele joga o lance que um jogador dessa faixa jogaria, erros
-incluídos, e sempre o mesmo lance na mesma posição. Ele não busca: nenhum engine e nenhuma placa de vídeo necessários,
-um lance em poucos milissegundos numa thread, lido e calculado pelo próprio RookStudio. Medido em partidas do Lichess de
-cada faixa, o lance dele é o jogado mais ou menos uma vez em duas; as faixas mais baixas são as menos previsíveis.
+*Como um humano*, entre os modos de jogar do cartão do adversário da página Jogar, coloca o Maia-3 no lugar do engine:
+uma rede à qual os autores dela (CSSLab, Universidade de Toronto) ensinaram os lances dos jogadores do Lichess, em todos
+os ratings de 600 a 2600. Ele joga como os jogadores do rating escolhido jogam, erros incluídos: ele sorteia o lance
+dele com as frequências dos lances deles, nem sempre o mais frequente, para que a mesma posição nem sempre traga o mesmo
+lance. Ele não busca: nenhum engine e nenhuma placa de vídeo necessários, um lance em cerca de 13 ms numa thread com o
+modelo 5M, lido e calculado pelo próprio RookStudio. Ele lê as oito últimas posições da partida, não só a atual, como
+fazem os jogadores. Medido em partidas do Lichess, o lance mais provável dele é o lance jogado de 2 a 4,5 pontos
+percentuais mais vezes que o do Maia 1, que o RookStudio usava antes.
 
-- **A força dele**: os chips das faixas, *1100* a *1900*, no lugar do controle deslizante. A faixa proposta é a mais
-  próxima do seu rating contra engines, senão do seu rating de rápidas do Lichess, senão 1500 (o cartão diz qual). *No
-  seu nível*, antes dos chips, o mantém na faixa mais próxima do seu rating, que ele então acompanha depois de cada
-  partida contada; o chip de uma faixa o desativa (veja [Seu rating contra engines](#seu-rating-contra-engines)). São
-  ratings do Lichess: os dos jogadores com cujas partidas cada faixa aprendeu.
-- **As redes dele**: nenhuma vem com o programa. Enquanto a da faixa falta, o cartão da força as oferece no lugar:
-  *Baixar as nove · 11,6 MB* (Enter), ou *Só 1500 · 1,26 MB*; *Jogar* espera por ela e diz por quê. Elas vêm de
-  github.com/CSSLab, e nada mais é enviado; cada arquivo é verificado pelo SHA-256 dele e guardado na pasta
-  `networks/maia` do perfil. O seletor de engines também tem o cartão delas (veja [Engines
-  populares](#engines-populares)): cada faixa, o tamanho ou *no seu perfil*, e *Remover…*, que diz o que sai antes de
-  excluí-las.
-- **Na partida**: cerca de um segundo antes de cada lance dele (um quadragésimo do tempo restante dele quando isso é
-  menos, para que ele nunca perca por tempo), com o relógio dele correndo o tempo todo; as aberturas dele como
-  escolhidas (*As dele*: as aberturas próprias da faixa dele desde o primeiro lance). Quando lhe oferecem empate, ele
-  aceita quando espera menos de cerca de um terço do ponto, ou nada melhor que a igualdade depois de 20 lances jogados.
-  Ele não faz ponder nem tem *Jogar agora*. O cartão da partida diz *Contra Maia 1500 · como um jogador de 1500*, e a
-  tag `Strength` da partida é `Maia 1500`.
-- **Em outros lugares**: nos finais do treino, o defensor de um final ganho pode ser *como um humano, Maia 1500* (veja
-  [Finais contra as tablebases](#finais-contra-as-tablebases)); os lances práticos do Tabuleiro ganham uma coluna
-  *Jogado no nível 1500*, a parcela dos jogadores da faixa que jogariam cada candidato (*46 %*: 46 % dos jogadores de
-  1500 o jogariam), quando a rede dela está no seu perfil (veja [Lances práticos](#lances-práticos)). As chances
-  práticas pesam as suas respostas com ela (veja [Chances práticas](#chances-práticas)).
+- **O rating dele**: um controle deslizante de *600* a *2600*, em passos de 50, no lugar da força do engine; ← e →
+  também o movem em passos de 50, com o número mostrado em tamanho grande ao lado de *O rating dele*. São ratings de
+  blitz do Lichess: os dos jogadores com cujas partidas ele aprendeu. *No seu nível*, sob o controle deslizante, o
+  ajusta ao seu rating contra engines arredondado ao múltiplo de 50 mais próximo (senão ao seu rating de rápidas do
+  Lichess, senão a 1500) e o acompanha depois de cada partida contada; o controle deslizante o desativa (veja [Seu
+  rating contra engines](#seu-rating-contra-engines)). Como ele não busca, o controle de tempo não o torna nem mais
+  forte nem mais fraco. Uma partida contra o Maia-3 não conta para o seu rating contra engines por enquanto: medido
+  contra engines, ele não joga de acordo com o rating que lhe é dado.
+- **O rating do adversário dele**: o Maia-3 também leva em conta o rating do jogador que enfrenta, e joga de outro jeito
+  contra um mais forte. Ele recebe o seu: o seu rating contra engines, senão o seu rating de rápidas do Lichess, senão o
+  mesmo que o dele; o cartão diz qual.
+- **O tempo de reflexão dele**: um jogador demora quando o lance é difícil de encontrar e joga na hora um lance óbvio. O
+  Maia-3 também: a parte do relógio que lhe cabe (o tempo restante dividido pelos lances que faltam no período dele, 30
+  quando eles não são contados, mais 0,8 vez o incremento), multiplicada pela dificuldade do lance (de 0,1 quando ele
+  tem certeza do lance, uma recaptura, a 1,7 quando vários lances são igualmente prováveis), por 0,4 durante os seis
+  primeiros lances e por um fator de 0,5 a 1,5 que varia de um lance para o outro; nunca mais de um quarto do relógio
+  dele, para que ele nunca perca por tempo. Com um tempo fixo por lance, 0,6 desse tempo; sem relógio, cerca de 3 s. O
+  cartão mostra quanto isso dá no controle de tempo escolhido (*Em 15 + 10: cerca de 3,8 s para um lance de que ele tem
+  certeza, até 1 min 04 s quando ele hesita*). O relógio dele corre nesse meio-tempo, e *Jogar agora* (Alt+M) o faz
+  jogar na hora. As partidas dele num torneio seu que você não joga não levam tempo.
+- **Os modelos dele**: nenhum vem com o programa. Enquanto não há nenhum no seu perfil, a página Jogar oferece o 5M no
+  lugar, *O Maia-3 é baixado uma só vez*: 21 MB, *Baixar · Enter*, e depois Enter de novo joga; *Jogar* espera por ele e
+  diz por quê. Ele vem da página dos autores no Hugging Face (huggingface.co/UofTCSSLab), na revisão que o RookStudio
+  indica, verificado pelo SHA-256 dele e guardado na pasta `networks/maia3` do perfil; nada mais é enviado. A licença
+  dele é a AGPL-3.0, e é por isso que ele é baixado em vez de distribuído: o RookStudio faz os cálculos dele com o
+  próprio código. O 23M (92 MB, de 0,5 a 2 pontos percentuais mais próximo dos jogadores que o 5M, cerca de 50 ms por
+  lance) é oferecido no cartão dele no seletor de engines (veja [Engines populares](#engines-populares)); o maior modelo
+  no seu perfil é o que joga.
+- **As redes do Maia 1**: as nove redes de 1100 a 1900 que uma versão anterior baixou não são mais usadas. O cartão do
+  seletor de engines o informa, e *Removê-las…* mostra os arquivos e os tamanhos delas, depois as move para a lixeira,
+  de onde podem ser restauradas. As suas partidas contra *Maia 1500* ficam como estão, inclusive as contadas no seu
+  rating; uma partida guardada contra o Maia 1 continua com o Maia-3 no mesmo rating, sem ser mais contada, e o mesmo
+  vale para um torneio começado com o Maia 1, cujo cartão o diz uma vez.
+- **Na partida**: as aberturas dele como escolhidas (*As dele*: os lances dos jogadores do rating dele desde o primeiro
+  lance). Quando lhe oferecem empate, ele aceita quando espera menos de cerca de um terço do ponto, ou nada melhor que a
+  igualdade depois de 20 lances jogados. Ele nunca faz ponder. O cartão da partida diz *Contra Maia-3 1500 · como um
+  jogador de 1500*; a tag `Strength` da partida também diz o modelo, `Maia-3 5M 1500`; as partidas do Maia 1 diziam
+  `Maia 1500`.
+- **Em outros lugares**: nos finais do treino, o defensor de um final ganho pode ser *como um humano, Maia-3 no nível
+  1500* (veja [Finais contra as tablebases](#finais-contra-as-tablebases)); os lances práticos do Tabuleiro ganham uma
+  coluna *Jogado no nível 1500*, a parcela dos jogadores do rating da página Jogar que jogariam cada candidato (*46 %*:
+  46 % dos jogadores de 1500 o jogariam), quando o Maia-3 está no seu perfil (veja [Lances práticos](#lances-práticos)).
+  As chances práticas pesam as suas respostas com ele (veja [Chances práticas](#chances-práticas)), e um torneio seu
+  aceita o Maia-3 em qualquer rating entre os jogadores dele (veja [Um torneio seu](#um-torneio-seu)). O Chess960 e as
+  variantes o desligam: ele aprendeu com partidas padrão.
 
-O Ctrl+K *Jogar contra um adversário de estilo humano* abre a página Jogar com ele. O que sai da máquina: os arquivos
-baixados, com o seu clique; nada durante uma partida.
+O Ctrl+K *Jogar contra um adversário de estilo humano* abre a página Jogar com ele. O que sai da máquina: o arquivo
+baixado, com o seu clique; nada durante uma partida.
 
 ### Chances práticas
-<!-- en: practical-chances 19a67022 -->
+<!-- en: practical-chances eb04c9e6 -->
 
 *Por chances práticas*, entre os modos de jogar do cartão do adversário, faz o engine jogar com força total, mas
 escolher, entre os lances dele igualmente bons, o mais difícil para você enfrentar: num final igualado, dezenas de
@@ -4896,11 +4924,11 @@ lances mantêm 0,00, e ele joga aquele que lhe deixa mais respostas que perdem.
 - **Os lances dele**: os que ficam a até 0,10 peão do melhor dele, ou, com 5 peças ou menos e tablebases no seu disco,
   os que mantêm o resultado das tablebases. Para cada um, as suas respostas são buscadas: uma que fica um peão ou mais
   atrás da sua melhor resposta, ou que muda o resultado das tablebases, perde.
-- **As suas respostas pesadas**: com a rede do Maia da sua faixa no seu perfil (veja [Um adversário de estilo
-  humano](#um-adversário-de-estilo-humano)), cada resposta conta pela parcela dos jogadores do seu nível que a jogariam;
-  sem ela, cada uma conta um, e uma ameaça direta pesa demais (um peão atacando um cavalo: toda resposta, exceto o lance
-  do cavalo, perde). O cartão da força então oferece a rede no lugar, *Baixá-la · 1,26 MB* (Enter); fora isso, nada é
-  baixado para ela.
+- **As suas respostas pesadas**: com o Maia-3 no seu perfil (veja [Um adversário de estilo
+  humano](#um-adversário-de-estilo-humano)), cada resposta conta pela parcela dos jogadores do seu rating (o da página
+  Jogar, *No seu nível* ou escolhido) que a jogariam; sem ele, cada uma conta um, e uma ameaça direta pesa demais (um
+  peão atacando um cavalo: toda resposta, exceto o lance do cavalo, perde). O cartão da força então oferece o Maia-3 no
+  lugar, *Baixar · Enter*; fora isso, nada é baixado para ele.
 - **Enquanto não está pior** (−0,30 ou melhor): nada de repetir uma posição da partida, de empate morto (pelas regras,
   ou pelas tablebases depois de uma captura) ou de material devolvido, desde que outro lance dele o evite. Pior, ele
   joga o melhor lance dele; ganhando (um mate, ou uma vitória pelas tablebases), ele também joga o melhor lance, para
@@ -4954,7 +4982,7 @@ partida deixando táticas para você, contada à parte: encontradas 1 de 2.*). N
 com objetivo, nem numa variante. Ctrl+K *Jogar contra um engine que deixa táticas para você*.
 
 ### As observações do adversário
-<!-- en: the-opponents-remarks 321ac96e -->
+<!-- en: the-opponents-remarks c6f1a7e6 -->
 
 *As observações dele durante a partida*, no cartão do handicap da página Jogar (desligado de início), faz o adversário
 falar durante a partida: frases curtas próprias dele, sob o nome dele acima do tabuleiro.
@@ -4980,11 +5008,11 @@ Elas são uma ajuda: *Contar esta partida* marcado as bloqueia, e uma partida qu
 contada: as observações dele durante a partida são uma ajuda.*; o cartão da partida: *não contada: as observações dele
 são uma ajuda*). Nunca enquanto uma das suas partidas é jogada no Lichess, nem numa variante (as frases delas são feitas
 a partir de fatos do xadrez). Sem modelo de linguagem: os fatos vêm dos detectores do comentário, o humor da própria
-busca do engine (da expectativa do Maia sobre a partida), o elogio do engine de análise, que pesa os seus lances
+busca do engine (da expectativa do Maia-3 sobre a partida), o elogio do engine de análise, que pesa os seus lances
 enquanto você pensa, numa thread, 3 segundos no máximo; sem um engine de análise, só uma tática encontrada é elogiada.
 
 ### A partida contra o engine
-<!-- en: the-game-against-an-engine f47f65ac -->
+<!-- en: the-game-against-an-engine 5507f658 -->
 
 *Jogar* leva a partida para a página Tabuleiro, numa visão para estudo: o tabuleiro girado para o seu lado, os relógios
 correndo nas faixas dos jogadores (a do engine com a força dele), e sobre a coluna o cartão da partida: o adversário e a
@@ -5024,8 +5052,8 @@ as ajudas voltam com o resultado.*).
   *Retomar a partida* continua. Uma partida contada oculta o tabuleiro durante a pausa, como numa partida adiada com
   lance secreto (*Oculto durante a pausa*). A partida escreve quantas pausas teve (`Pauses`).
 - *Oferecer empate*: o engine responde com o próximo lance. Ele aceita o empate quando está levando mate ou está
-  claramente pior, ou quando não está melhor depois de 20 lances jogados; um lance das aberturas dele o recusa. O Maia
-  tem a regra própria dele (veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano)).
+  claramente pior, ou quando não está melhor depois de 20 lances jogados; um lance das aberturas dele o recusa. O
+  Maia-3 tem a regra própria dele (veja [Um adversário de estilo humano](#um-adversário-de-estilo-humano)).
 - *Abandonar…* pede Enter, ou um segundo clique, em poucos segundos; *Parar* termina a partida sem resultado, salva
   como está.
 - Onde as aberturas do engine terminaram, a notação o informa (*fim do seu repertório · depois o engine*).
@@ -5039,14 +5067,14 @@ então em pausa, com P ou Enter continuando. Outra partida aberta no tabuleiro n
 andamento, com o seu relógio correndo quando é a sua vez: *Voltar à partida* a traz de volta.
 
 ### Depois da partida
-<!-- en: after-the-game 697de6d8 -->
+<!-- en: after-the-game a9e13ea6 -->
 
 No fim, as ajudas voltam, e o cartão diz como a partida terminou (*Empate: tripla repetição no lance 34*, com o lance
 contado a partir do número próprio da posição inicial), contra o quê e como: a força, a sua cor, o controle de tempo, os
 lances voltados, as dicas, os avisos, com ou sem ajudas; o novo rating de uma partida contada sob o resultado (*1529
 (−16)*, veja [Seu rating contra engines](#seu-rating-contra-engines)). A partida é salva na base **Minhas partidas
 contra engines**, criada na primeira partida, com as configurações nas tags dela: `Strength` (`UCI_Elo 1800`,
-`nodes 1000`, `full`, `Maia 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`,
+`nodes 1000`, `full`, `Maia-3 5M 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`,
 `databases`, `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, com a posição inicial), `Takebacks`,
 `Hints`, `Warnings` (quando o aviso estava ligado), `Aids`, `Pauses`; `WhiteElo` e `BlackElo` para uma partida contada,
 `Variant` para a de uma variante. Ctrl+S a coloca de volta lá depois de uma alteração.
@@ -5072,7 +5100,7 @@ próxima partida; por chances práticas, nenhum nível a escolher. Cada partida 
 perfil.
 
 ### Seu rating contra engines
-<!-- en: your-rating-against-engines 5fab66c0 -->
+<!-- en: your-rating-against-engines 3554def8 -->
 
 As suas partidas contra engines podem lhe dar um rating próprio, à parte do do Lichess e do dos problemas, só neste
 computador. Acima de *Jogar*, o cartão **Seu rating contra engines** o mostra (*1540*, depois *± 72 · 30 partidas · −38
@@ -5080,12 +5108,10 @@ em 30 dias* e a curva dele), ou *nenhum ainda: a partir de 1500* (*a partir do s
 com uma conta vinculada), com *O histórico ›*.
 
 **Contar esta partida**, abaixo dele, marcado de início, é oferecido quando a partida pode contar, com o quanto o
-adversário vale (*Gaia 4.5.1 conta como 1500, o Elo em que está ajustado (UCI_Elo).*, *Maia 1500 conta como 1500.*);
-quando ela não pode, ele fica em cinza e diz por quê (*Não contada: uma partida com handicap.*). Uma partida conta
-quando:
+adversário vale (*Gaia 4.5.1 conta como 1500, o Elo em que está ajustado (UCI_Elo).*); quando ela não pode, ele fica
+em cinza e diz por quê (*Não contada: uma partida com handicap.*). Uma partida conta quando:
 
-- o adversário tem uma força declarada: um engine ajustado pelo Elo dele (`UCI_Elo`), ou uma faixa do Maia, que conta
-  como a faixa dela;
+- o adversário tem uma força declarada: um engine ajustado pelo Elo dele (`UCI_Elo`);
 - ela é jogada a partir da posição inicial, como ela vem: sem objetivo, sem handicap (as aberturas dele vindas de um
   livro ou de uma base não atrapalham);
 - os dois lados têm o mesmo controle de tempo, 3 minutos por jogador no mínimo, medido como o tempo para 40 lances: a
@@ -5094,10 +5120,19 @@ quando:
 - ela termina com um resultado: mate ou empate pelas regras, o seu abandono, um empate acordado, uma derrota por tempo
   de qualquer lado.
 
-Não contam: um engine com força total ou com nós por lance (a força dele não é conhecida na sua escala), as chances
-práticas, as táticas deixadas, um objetivo, um handicap, controles de tempo desiguais, um lado sem relógio, o Chess960,
-outro início (a posição do Tabuleiro, uma partida de peões), uma variante, uma partida interrompida, um engine que para
-ou joga um lance ilegal, uma partida em que você não jogou; nem nunca uma partida no Lichess.
+Não contam: um engine com força total ou com nós por lance (a força dele não é conhecida na sua escala), o Maia-3 por
+enquanto, as chances práticas, as táticas deixadas, um objetivo, um handicap, controles de tempo desiguais, um lado sem
+relógio, o Chess960, outro início (a posição do Tabuleiro, uma partida de peões), uma variante, uma partida
+interrompida, um engine que para ou joga um lance ilegal, uma partida em que você não jogou; nem nunca uma partida no
+Lichess.
+
+**As partidas do Maia-3 não contam por enquanto** (*Não contada por enquanto: contra engines, o Maia-3 não joga de
+acordo com o rating que lhe é dado. As partidas dele vão contar quando a força dele nessa escala for medida.*): medido
+contra um engine ajustado pelo Elo dele, o Maia-3 ajustado em 1100, 1500 e 1900 jogou com uma força de cerca de 1270,
+1320 e 1460, de modo que contá-lo pelo rating dele poria um número errado no seu. Uma partida contra um engine ajustado
+pelo Elo dele conta. As suas partidas contadas contra o Maia 1 por uma versão anterior ficam no seu rating; uma partida
+guardada contra o Maia 1, contada quando começou, continua com o Maia-3 sem ser contada, com as ajudas da página Jogar a
+partir daí.
 
 **Marcado, as ajudas ficam bloqueadas** durante a partida: sem voltar lances, sem dicas, sem aviso antes de um lance
 perdedor, sem observações, sem *Mostrá-las*. O cartão do handicap as deixa em cinza (elas voltam quando ele é
@@ -5109,15 +5144,16 @@ engine](#a-partida-contra-o-engine)). Fechar o RookStudio guarda a partida para 
 **A escala** é o Glicko-2, como o seu rating de problemas: ele começa no seu rating de rápidas do Lichess quando uma
 conta está vinculada, senão em 1500, ± 350, e o *±* diz o quanto ele é seguro, largo durante as primeiras partidas. Cada
 partida conta contra a força declarada do adversário, ± 50. Um engine ajustado em 1500 não é um jogador de 1500 (a
-escala dele é a dos autores dele, medida contra outros engines), enquanto uma faixa do Maia é um rating do Lichess: por
-isso o rating se lê *contra engines*, à parte dos seus outros ratings. Ele é recalculado a partir das partidas do
-`play/games.jsonl` do perfil; nada é enviado, e nenhuma conta é necessária. Uma partida contada é salva com `WhiteElo` e
-`BlackElo`: o seu rating antes dela, e a força do adversário.
+escala dele é a dos autores dele, medida contra outros engines): por isso o rating se lê *contra engines*, à parte dos
+seus outros ratings. Ele é recalculado a partir das partidas do `play/games.jsonl` do perfil; nada é enviado, e nenhuma
+conta é necessária. Uma partida contada é salva com `WhiteElo` e `BlackElo`: o seu rating antes dela, e a força do
+adversário.
 
 **No seu nível**, um chip do cartão da força (*No seu nível · 1540*), ajusta o `UCI_Elo` do engine ao seu rating, dentro
 do intervalo em que o engine joga (o cartão o informa quando o seu rating está fora dele), e acompanha o seu rating
 depois de cada partida contada; o controle deslizante, *Força total* ou um nível escolhido no fim o desativam. Como um
-humano, é a faixa mais próxima do seu rating. Sem rating ainda, ele usa o seu rating de rápidas do Lichess, senão 1500.
+humano, é o Maia-3 no seu rating, arredondado ao múltiplo de 50 mais próximo. Sem rating ainda, ele usa o seu rating de
+rápidas do Lichess, senão 1500.
 
 **O histórico**, a partir de *O histórico ›*, do quadro do Início, do fim de uma partida contada ou do Ctrl+K *Seu
 rating contra engines*, toma o lugar da página: o rating, o ± dele, as partidas contadas, ganhas, empatadas e perdidas,
@@ -5130,8 +5166,9 @@ No fim de uma partida contada, *1529 (−16)* sob o resultado, com o ± e o quan
 nível, o rating depois dela e *No seu nível · 1529* para a próxima partida. A partir de 5 partidas contadas, a página
 Início tem um quadro **Contra engines**, ao lado dos ratings do Lichess (senão sozinho): o rating, as partidas, a curva
 das últimas vinte e a variação em 30 dias, com um clique abrindo o histórico. O Ctrl+K *Jogar uma partida contada no seu
-nível* ajusta um engine pelo Elo dele no seu nível (ou o Maia na faixa mais próxima) e começa a partida, a menos que
-outra coisa da escolha a impeça de contar: a página Jogar então diz o quê.
+nível* ajusta um engine pelo Elo dele no seu nível (no lugar do Maia-3, das chances práticas ou das táticas deixadas,
+que não contam) e começa a partida, a menos que outra coisa da escolha a impeça de contar: a página Jogar então diz o
+quê.
 
 ### Jogar uma posição
 <!-- en: playing-a-position 635fbacb -->
@@ -5193,7 +5230,7 @@ em +3 ou mais depois deles), avaliada como *bom* quando o objetivo é alcançado
 *de novo* quando não é alcançado.
 
 ### Variantes de xadrez
-<!-- en: chess-variants 256675a6 -->
+<!-- en: chess-variants c2b3103a -->
 
 A linha *As regras* da página Jogar, no cartão **Você**, joga xadrez, Chess960 ou uma das sete variantes do Lichess
 contra um engine; o Tabuleiro e as bases leem, reproduzem e guardam as partidas dessas variantes.
@@ -5222,12 +5259,12 @@ de pacotes, é adicionado com *Um engine do seu disco…*. O adversário escolhi
 do escolhido para o xadrez, e um modo de jogar que uma variante desliga volta com o xadrez: de volta a *Xadrez*, as suas
 escolhas estão como você as deixou.
 
-**O que uma variante desliga**, em cinza com o motivo: os modos de jogar exceto *Um engine* (o Maia aprendeu com
+**O que uma variante desliga**, em cinza com o motivo: os modos de jogar exceto *Um engine* (o Maia-3 aprendeu com
 partidas de xadrez; as chances práticas e as táticas deixadas pesam posições de xadrez); as aberturas (as suas bases,
 repertórios e livros contêm xadrez: o engine joga desde o primeiro lance); o objetivo e o handicap; as dicas e o aviso
 antes de um lance perdedor (eles vêm do xadrez do engine de análise); as observações (feitas a partir de fatos do
 xadrez); e *Contar esta partida*, já que o seu rating contra engines é um rating de xadrez. O que fica: a força, os
-controles de tempo, voltar um lance, a pausa, *Jogar agora* e o ponder. O Chess960 desliga só o Maia, as aberturas, o
+controles de tempo, voltar um lance, a pausa, *Jogar agora* e o ponder. O Chess960 desliga só o Maia-3, as aberturas, o
 objetivo e o handicap; as partidas dele também nunca contam para o rating.
 
 **A partir de**: a posição inicial da variante, ou *a posição do Tabuleiro* quando o Tabuleiro tem uma partida dessa
@@ -5279,11 +5316,11 @@ dele as informa como lidas de outro modo: ali, nunca use *Manter o que pode ser 
 cabeçalhos dessas partidas, pois isso esvaziaria os lances delas.
 
 ### Um torneio seu
-<!-- en: a-tournament-of-your-own 1cd8d79b -->
+<!-- en: a-tournament-of-your-own 9be96fa9 -->
 
 A parte **Um torneio** da página Jogar, entre *Contra um engine* e *No Lichess*, joga um torneio seu: você contra um
-grupo de engines e faixas do Maia em torno do seu nível, as suas partidas no Tabuleiro uma de cada vez e no seu ritmo,
-as deles entre si jogadas em segundo plano. O Ctrl+K *Iniciar um torneio seu* abre o cartão novo dele.
+grupo de engines e do Maia-3 com ratings em torno do seu nível, as suas partidas no Tabuleiro uma de cada vez e no seu
+ritmo, as deles entre si jogadas em segundo plano. O Ctrl+K *Iniciar um torneio seu* abre o cartão novo dele.
 
 **O cartão novo** propõe tudo; *Iniciar* (Enter) inicia o torneio, e a sua primeira partida na hora:
 
@@ -5294,26 +5331,29 @@ as deles entre si jogadas em segundo plano. O Ctrl+K *Iniciar um torneio seu* ab
   têm o mesmo número de pontos uns contra os outros, nunca duas vezes o mesmo par enquanto for possível evitar; um
   jogador sem adversário tem uma folga, um ponto), com as rodadas no campo ao lado.
 - **Os jogadores**: você, no seu rating contra engines (senão no seu rating de rápidas do Lichess, senão 1500), e 5
-  adversários propostos em torno dele, de −150 a +150: engines ajustados pelo Elo deles e as faixas do Maia no seu
-  perfil, misturados, o mais fraco primeiro; um engine pode vir duas vezes, com duas forças. O engine ou a faixa de cada
-  linha e a força dele podem ser mudados, *×* remove um, *+ Um adversário* acrescenta um: 3 jogadores no mínimo, 12 no
-  máximo (um todos contra todos de 12 já lhe pede 11 partidas). *Propor de novo* propõe os jogadores de novo. Um engine
-  sem `UCI_Elo` joga com força total, e as suas partidas contra ele não contam.
+  adversários propostos em torno dele, de −150 a +150: engines ajustados pelo Elo deles e o Maia-3 num rating (quando
+  ele está no seu perfil), misturados, o mais fraco primeiro; um engine pode vir duas vezes, com duas forças. O engine
+  ou o Maia-3 de cada linha e a força dele podem ser mudados (o rating do Maia-3 em passos de 50, de 600 a 2600), *×*
+  remove um, *+ Um adversário* acrescenta um: 3 jogadores no mínimo, 12 no máximo (um todos contra todos de 12 já lhe
+  pede 11 partidas). *Propor de novo* propõe os jogadores de novo. Um engine sem `UCI_Elo` joga com força total, e as
+  suas partidas contra ele não contam.
 - **Controle de tempo**: os chips da página Jogar, *Outro…* incluído (veja [Controles de tempo](#controles-de-tempo)),
   para as suas partidas; as deles entre si são jogadas em 1 + 1.
 - **As regras**: xadrez, Chess960 (uma posição inicial por rodada, ao acaso ou pelo número, a mesma para todas as
-  partidas da rodada), ou uma variante, que todos os adversários precisam jogar (o Maia só conhece xadrez), veja
+  partidas da rodada), ou uma variante, que todos os adversários precisam jogar (o Maia-3 só conhece xadrez), veja
   [Variantes de xadrez](#variantes-de-xadrez).
 - **A contagem**: *Contar as suas partidas para o seu rating (sem ajudas, como na página Jogar)*, marcado, cada partida
-  conta como conta uma partida contada da página Jogar, contra a força declarada do adversário (veja [Seu rating contra
-  engines](#seu-rating-contra-engines)); desmarcado, as suas partidas têm as ajudas da página Jogar. As suas partidas
-  são jogadas com as aberturas próprias dos engines, sem handicap nem objetivo.
+  conta como conta uma partida contada da página Jogar, contra a força declarada do adversário, exceto as suas
+  partidas contra o Maia-3 por enquanto (veja [Seu rating contra engines](#seu-rating-contra-engines)); desmarcado, as
+  suas partidas têm as ajudas da página Jogar. As suas partidas são jogadas com as aberturas próprias dos engines, sem
+  handicap nem objetivo.
 
 **O torneio** tem então o cartão dele na parte, com um chip para cada torneio (*Torneio de dezembro · rodada 3 de 5*, e
 *+ Um novo torneio*):
 
-- o sistema, os jogadores, o controle de tempo, as regras, a rodada e o início dele;
-- **a próxima partida**: *Rodada 3: a sua vez, contra Maia 1600, com as Brancas* e *Jogar · Enter* (*Voltar a ela*, ou
+- o sistema, os jogadores, o controle de tempo, as regras, a rodada e o início dele; um torneio começado com o Maia 1
+  diz uma vez que os jogadores Maia dele agora jogam como o Maia-3, com os mesmos ratings;
+- **a próxima partida**: *Rodada 3: a sua vez, contra Maia-3 1600, com as Brancas* e *Jogar · Enter* (*Voltar a ela*, ou
   *Retomar* para uma partida guardada); o que a rodada espera (*as 2 outras partidas da rodada terminaram (0-1, ½-½); a
   rodada 4 começa depois da sua*); se ela conta (*Contada para o seu rating.*); as partidas dos engines em andamento;
 - **a classificação**: lugar, jogador, força, pontos, partidas, vitórias, empates e derrotas, *SB*, e *BH* num suíço:
@@ -5331,16 +5371,16 @@ sem resultado espera para ser jogada de novo desde o início.
 
 **As partidas deles entre si** são jogadas em segundo plano enquanto você joga as suas, em 1 + 1, pelo próprio laço de
 partidas do RookStudio: uma thread cada, 4 ao mesmo tempo no máximo, dentro do orçamento de núcleos (elas esperam a vez
-quando ele é curto), com as aberturas próprias dos engines; o Maia joga como o adversário de estilo humano joga. Elas
-podem jogar a rodada seguinte antecipadamente, com os resultados mostrados quando essa rodada começa, para que uma
-rodada esteja pronta quando você termina a sua. Elas esperam enquanto uma das suas partidas é jogada no Lichess; uma
-partida cortada por isso, ou pelo fechamento do RookStudio, é jogada de novo desde o início. Um engine que não inicia,
-para, ou joga um lance ilegal perde a partida, como perde um que não está mais na sua biblioteca; a linha da rodada o
-informa.
+quando ele é curto), com as aberturas próprias dos engines; o Maia-3 joga como o adversário de estilo humano joga, na
+hora em vez de no tempo de reflexão dele. Elas podem jogar a rodada seguinte antecipadamente, com os resultados
+mostrados quando essa rodada começa, para que uma rodada esteja pronta quando você termina a sua. Elas esperam enquanto
+uma das suas partidas é jogada no Lichess; uma partida cortada por isso, ou pelo fechamento do RookStudio, é jogada de
+novo desde o início. Um engine que não inicia, para, ou joga um lance ilegal perde a partida, como perde um que não está
+mais na sua biblioteca; a linha da rodada o informa.
 
 **No seu ritmo**: o torneio espera entre as suas partidas o tempo que for preciso, e fechar o RookStudio durante a sua
 partida a guarda, como em qualquer partida. O *Em andamento* da página Início diz onde cada um está (*Torneio de
-dezembro · rodada 3: a sua vez, contra Maia 1600*), com o Enter levando até lá. Vários torneios podem esperar; uma
+dezembro · rodada 3: a sua vez, contra Maia-3 1600*), com o Enter levando até lá. Vários torneios podem esperar; uma
 partida é jogada de cada vez. O Ctrl+K tem *Jogar a sua partida de “Torneio de dezembro”: rodada 3*.
 
 **Desistir**: *Desistir do torneio…* (Ctrl+K *Desistir de “…”…*) primeiro mostra o que isso faz: as suas partidas
@@ -6767,7 +6807,7 @@ como pequenas imagens PNG que o programa gera a partir deles e serve ele mesmo; 
 torneio.
 
 ### lichess
-<!-- en: lichess 7597e86f -->
+<!-- en: lichess 920e12d1 -->
 
 Uma transmissão do lichess, com o tabuleiro, a barra de avaliação e o chat do lichess, para qualquer pessoa na
 internet. Ela precisa de um token de API pessoal com o escopo `study:write` (*Criar um token no lichess…*), guardado
@@ -6782,9 +6822,10 @@ relógios do que recebe (ele descarta o `[%eval]` e o texto dos comentários dos
 dele, e as avaliações dos engines não aparecem lá.
 
 A conexão usa o Mbed TLS, embutido no programa, e só confia nos certificados raiz que assinam o lichess.org (Google
-Trust Services) e nos do Let's Encrypt. Ela passa pelo proxy HTTP que `HTTPS_PROXY` (ou `ALL_PROXY`) indica, como
-`http://proxy.example:3128` ou `http://user:password@proxy.example:3128`, exceto para os hosts de `NO_PROXY`; também
-no Windows o proxy vem dessas variáveis, não das configurações do sistema. Proxies SOCKS não são suportados.
+Trust Services) e nos do Let's Encrypt (além dos do GitHub, para os engines, e dos da Amazon, que assinam os do Hugging
+Face, para os modelos do Maia-3 e o do assistente). Ela passa pelo proxy HTTP que `HTTPS_PROXY` (ou `ALL_PROXY`) indica,
+como `http://proxy.example:3128` ou `http://user:password@proxy.example:3128`, exceto para os hosts de `NO_PROXY`;
+também no Windows o proxy vem dessas variáveis, não das configurações do sistema. Proxies SOCKS não são suportados.
 
 ### Sua própria transmissão no Lichess
 <!-- en: your-own-lichess-broadcast 114edd02 -->

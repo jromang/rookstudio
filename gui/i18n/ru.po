@@ -575,14 +575,14 @@ msgstr[2] "GIF на {} полуходов: {}"
 msgid "A JPEG or PNG picture, copied into the game's media folder and shown under the comment; a click on it enlarges it. Other programs call this an image in a comment."
 msgstr "Изображение JPEG или PNG, которое копируется в папку медиафайлов партии и показывается под комментарием; щелчок по нему увеличивает его. Другие программы называют это картинкой в комментарии."
 
+msgid "A Lichess blitz rating, from {} to {} by {}: Maia-3 plays as its players do."
+msgstr ""
+
 msgid "A Lichess name"
 msgstr "Имя на Lichess"
 
 msgid "A Lichess name has 2 to 30 letters, digits, “_” or “-”."
 msgstr "Имя на Lichess состоит из 2–30 букв, цифр, «_» или «-»."
-
-msgid "A Lichess rating: the players whose games the band learnt from."
-msgstr "Рейтинг Lichess: рейтинг игроков, на партиях которых обучался диапазон."
 
 msgid "A PDF made by RookStudio, the same on the three systems: Open to print gives it to the system's reader, which prints. The preview is the exact page."
 msgstr "PDF, созданный RookStudio, одинаковый во всех трёх системах: «Открыть для печати» передаёт его системной программе просмотра, которая и печатает. Предпросмотр — точная страница."
@@ -1160,8 +1160,8 @@ msgstr "Партия на странице «Доска», на позиции, 
 msgid "A game over, the next one comes within seconds; Pause takes you out, your points stay."
 msgstr "После окончания партии следующая начинается через несколько секунд; «Пауза» выводит вас из игры, очки сохраняются."
 
-msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo, or a Maia band; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
-msgstr "Партия, сыгранная до конца против заявленной силы: движка, настроенного по UCI_Elo, или диапазона Maia; не меньше 3 минут на игрока (основное время плюс 40 добавок), одинаково для обоих, из начальной позиции; на странице «Играть» отмечено «Учитывать эту партию»."
+msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo, or Maia-3 at a rating; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
+msgstr ""
 
 msgid "A game replayed by itself"
 msgstr "Автовоспроизведение партии"
@@ -1265,6 +1265,12 @@ msgstr "Турнир на выбывание: его перекрёстная т
 msgid "A language's code is two or three letters, a region after a hyphen: nl, pl, pt-br"
 msgstr "Код языка — две или три буквы, регион — после дефиса: nl, pl, pt-br"
 
+msgid "A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines."
+msgstr ""
+
+msgid "A larger model is in your profile: it plays."
+msgstr ""
+
 msgid "A lesson played back: the chapter before"
 msgstr "Воспроизводимый урок: предыдущая глава"
 
@@ -1306,6 +1312,9 @@ msgstr "Ссылка в комментарии"
 
 msgid "A little better for me now."
 msgstr "Теперь у меня чуть получше."
+
+msgid "A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms."
+msgstr ""
 
 msgid "A mark is written in the repertoire's PGN as a command of the move's comment, [%imp], which other programs pass over."
 msgstr "Отметка записывается в PGN репертуара как команда в комментарии к ходу, [%imp], которую другие программы пропускают."
@@ -1958,8 +1967,8 @@ msgstr "Идёт турнир: анализ конкурирует с его п�
 msgid "A tournament is running: what this engine searches takes cores from its games."
 msgstr "Идёт турнир: расчёты этого движка отнимают ядра у его партий."
 
-msgid "A tournament needs engines in your library, or Maia's networks."
-msgstr "Для турнира нужны движки в вашей библиотеке или сети Maia."
+msgid "A tournament needs engines in your library, or Maia-3."
+msgstr ""
 
 msgid "A tournament needs the cores now: the challenges are declined “later”."
 msgstr "Сейчас ядра нужны турниру: вызовы отклоняются с причиной «позже»."
@@ -2747,8 +2756,8 @@ msgstr "Всегда"
 msgid "Always promote to a queen"
 msgstr "Всегда превращать в ферзя"
 
-msgid "Among the moves that keep the tables' result, the one that leaves you the most replies that throw the win away; each reply counts by how natural it is when the Maia network of your band is in your profile."
-msgstr "Из ходов, сохраняющих результат по таблицам, — тот, что оставляет вам больше всего ответов, упускающих выигрыш; каждый ответ весит по тому, насколько он естествен, когда сеть Maia вашего диапазона есть в вашем профиле."
+msgid "Among the moves that keep the tables' result, the one that leaves you the most replies that throw the win away; each reply counts by how natural it is when Maia-3 is in your profile."
+msgstr ""
 
 msgid "Among the moves the engine puts within 0.3 pawn of its best (or that keep the tables' verdict), the one that scores best against a player of this level, in the games of this level, from 200 games; outside known games, the one that leaves the opponent the fewest good replies, by the engine. Never a losing move."
 msgstr "Из ходов, которые движок оценивает в пределах 0.3 пешки от лучшего (или которые сохраняют вердикт таблиц), — тот, что набирает больше всего против игрока этого уровня в партиях этого уровня, начиная с 200 партий; вне известных партий — тот, что оставляет сопернику меньше всего хороших ответов по оценке движка. Никогда не проигрывающий ход."
@@ -3569,6 +3578,9 @@ msgstr "На уровне {} чаще всего отвечают {} ({:.0f} % �
 msgid "At {}, you play {}: yours stays, and the game's move and those after it are not taken."
 msgstr "На {} вы играете {}: ваш ход остаётся, а ход партии и следующие за ним не берутся."
 
+msgid "At {}: about {} for a move it is sure of, up to {} when it hesitates."
+msgstr ""
+
 msgid "Atomic"
 msgstr "Атомные шахматы"
 
@@ -3910,6 +3922,9 @@ msgstr "Перед изменением ({}), {}"
 
 msgid "Beginner"
 msgstr "Начинающий"
+
+msgid "Begun with Maia 1: its Maia players now play as Maia-3, at the same ratings."
+msgstr ""
 
 msgid "Behind: {} % of the set in {} % of the target."
 msgstr "Отставание: {} % набора за {} % целевого времени."
@@ -4628,9 +4643,6 @@ msgstr "Кандидат"
 msgid "Cannot be undone: the next step says so and asks for its name."
 msgstr "Отменить нельзя: следующий шаг предупредит об этом и попросит её имя."
 
-msgid "Cannot delete the networks: {}"
-msgstr "Не удалось удалить сети: {}"
-
 msgid "Cannot draw the pieces."
 msgstr "Не удалось нарисовать фигуры."
 
@@ -5138,11 +5150,11 @@ msgstr "Выбрано вами: щелчок меняет выбор."
 msgid "Chosen in Settings › Appearance › Microphone"
 msgstr "Выбирается в Параметры › Внешний вид › Микрофон"
 
-msgid "Chosen: the next game is against Maia {}."
-msgstr "Выбрано: следующая партия — против Maia {}."
-
 msgid "Chosen: the next game is against {} at {}."
 msgstr "Выбрано: следующая партия — против {} ({})."
+
+msgid "Chosen: the next game is against {}."
+msgstr ""
 
 msgid "Chosen…"
 msgstr "Выбранные…"
@@ -6146,15 +6158,6 @@ msgstr "Удалить турнир?"
 msgid "Delete the variation"
 msgstr "Удалить вариант"
 
-msgid "Delete the {} network from your profile ({})? It can be downloaded again."
-msgid_plural "Delete the {} networks from your profile ({})? They can be downloaded again."
-msgstr[0] "Удалить {} сеть из вашего профиля ({})? Её можно скачать снова."
-msgstr[1] "Удалить {} сети из вашего профиля ({})? Их можно скачать снова."
-msgstr[2] "Удалить {} сетей из вашего профиля ({})? Их можно скачать снова."
-
-msgid "Delete them"
-msgstr "Удалить их"
-
 msgid "Delete this view"
 msgstr "Удалить этот вид"
 
@@ -6386,9 +6389,6 @@ msgstr "Скачать"
 msgid "Download it again"
 msgstr "Загрузить заново"
 
-msgid "Download it · {}"
-msgstr "Скачать · {}"
-
 msgid "Download page"
 msgstr "Страница загрузки"
 
@@ -6401,23 +6401,17 @@ msgstr "Скачать таблицы Syzygy для 3–5 фигур · {}"
 msgid "Download the model ({})"
 msgstr "Скачать модель ({})"
 
-msgid "Download the nine · {}"
-msgstr "Скачать все девять · {}"
-
 msgid "Download the tables of 3 to 5 pieces · {}"
 msgstr "Скачать таблицы для 3–5 фигур · {}"
-
-msgid "Download the {} missing · {}"
-msgid_plural "Download the {} missing · {}"
-msgstr[0] "Скачать {} недостающую · {}"
-msgstr[1] "Скачать {} недостающие · {}"
-msgstr[2] "Скачать {} недостающих · {}"
 
 msgid "Download · 43 MB"
 msgstr "Скачать · 43 МБ"
 
 msgid "Download · {}"
 msgstr "Скачать · {}"
+
+msgid "Downloaded"
+msgstr ""
 
 msgid "Downloaded again from its engine's card, its hash checked, if a tournament asks for it again."
 msgstr "Загружается заново с карточки её движка, с проверкой хеша, если турнир снова её запросит."
@@ -6427,6 +6421,9 @@ msgstr "Скачивается с GitHub (коллекция wooorm/dictionaries
 
 msgid "Downloaded from its author's release, its SHA-256 hash checked, into the engines folder of the profile."
 msgstr "Скачивается из выпуска автора, с проверкой хеша SHA-256, в папку движков профиля."
+
+msgid "Downloaded · used"
+msgstr ""
 
 msgid "Downloading the assistant's model: {} %"
 msgstr "Загрузка модели ассистента: {} %"
@@ -7082,8 +7079,8 @@ msgstr "Enter · Esc — отменить всё"
 msgid "Enter · about {} min"
 msgstr "Enter · около {} мин"
 
-msgid "Enter · counts in the core budget: Maia, one thread of {}"
-msgstr "Enter · учитывается в бюджете ядер: Maia, один поток из {}"
+msgid "Enter · counts in the core budget: Maia-3, one thread of {}"
+msgstr ""
 
 msgid "Enter · counts in the core budget: {} of {} threads"
 msgstr "Enter · учитывается в бюджете ядер: {} из {} потоков"
@@ -8153,9 +8150,6 @@ msgstr "Из источника…"
 msgid "From a source… (TWIC, a broadcast)"
 msgstr "Из источника… (TWIC, трансляция)"
 
-msgid "From github.com/{}, nothing else is sent."
-msgstr "С github.com/{}, больше ничего не отправляется."
-
 msgid "From its release on GitHub, checked against the hash it had: the tournament plays it again."
 msgstr "Из её выпуска на GitHub, со сверкой с прежним хешем: турнир снова её играет."
 
@@ -8213,8 +8207,14 @@ msgstr "Из ваших партий"
 msgid "From {} to {}, from their games; the highest, {} in {}."
 msgstr "С {} по {} год, по партиям игрока; наивысший — {}, {}."
 
+msgid "From {}, at the revision RookStudio names, checked by its SHA-256; nothing else is sent."
+msgstr ""
+
 msgid "From {}, in “{}”"
 msgstr "От {}, в «{}»"
+
+msgid "From {}, nothing else is sent."
+msgstr ""
 
 msgid "From {}: {}"
 msgstr "Из {}: {}"
@@ -8501,8 +8501,8 @@ msgstr "Отдаёт {}."
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
 msgstr "Glicko-2, как Lichess оценивает задачи: задача, решённая с первой попытки без подсказки, считается выигранной против её собственного рейтинга. Начальный рейтинг — ваш рейтинг в задачах на Lichess, если учётная запись привязана, иначе 1500; результаты офлайн-задач не могут вернуться на Lichess. Задач с рейтингом пока: {}."
 
-msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines), and a Maia band is a Lichess rating. So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Nothing is sent."
-msgstr "Glicko-2, как ваш рейтинг в задачах; «±» — насколько он точен. Соперник учитывается по своей заявленной силе: движок, настроенный на 1500, — не игрок с рейтингом 1500 (его шкала — шкала его авторов, измеренная против других движков), а диапазон Maia — это рейтинг Lichess. Поэтому этот рейтинг читается как «против движков», отдельно от Lichess и задач, только на этом компьютере. Ничего не отправляется."
+msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines), and Maia-3's rating is a Lichess one. So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Nothing is sent."
+msgstr ""
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
 msgstr "Glicko-2, как ваш рейтинг в задачах. В начале — ваш рейтинг в рапиде на Lichess, если учётная запись привязана, иначе 1500; «±» говорит, насколько он точен, и в первых партиях он широк."
@@ -9263,9 +9263,6 @@ msgstr "В ваших вариантах «{}»: новых партий про�
 msgid "In your lines: the new games through your repertoire"
 msgstr "В ваших вариантах: новые партии, прошедшие через ваш репертуар"
 
-msgid "In your profile"
-msgstr "В вашем профиле"
-
 msgid "In {} game. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
 msgid_plural "In {} games. Only the main line of each game is played: tick Variations as lines of their own to play each variation as an opening too."
 msgstr[0] "В {} партии. Играется только главная линия каждой партии: отметьте «Варианты как отдельные линии», чтобы играть и каждый вариант как дебют."
@@ -9571,6 +9568,15 @@ msgstr "Там {}; вы ответили: {}."
 
 msgid "It is {}×{} pixels: at most {} each way."
 msgstr "Его размер {}×{} пикселей: не более {} по каждой стороне."
+
+msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
+msgstr ""
+
+msgid "It knows yours too: your rating against engines (else your Lichess rapid rating) is given to it as its opponent's; until you have one, its own ({})."
+msgstr ""
+
+msgid "It knows yours too: your rating against engines ({}) is given to it as its opponent's."
+msgstr ""
 
 msgid "It learns from its games"
 msgstr "Учится на своих партиях"
@@ -10019,6 +10025,9 @@ msgstr "Его программа изменилась: что нашло нов
 msgid "Its progress, under its database's list"
 msgstr "Ход выполнения — под списком его базы"
 
+msgid "Its rating"
+msgstr ""
+
 msgid "Its rating on a list you trust, to anchor a tournament's ratings. 0 = none."
 msgstr "Его рейтинг в списке, которому вы доверяете, чтобы привязать к нему рейтинги турнира. 0 = нет."
 
@@ -10093,6 +10102,9 @@ msgstr "Его сила"
 
 msgid "Its style: its openings"
 msgstr "Его стиль: его дебюты"
+
+msgid "Its thinking time"
+msgstr ""
 
 msgid "Its threads first; the service makes do with the rest."
 msgstr "Сначала его потоки; сервис довольствуется остальными."
@@ -11351,6 +11363,9 @@ msgstr "Как book= в Cute Chess: пока позиция есть в этой
 msgid "Like a human"
 msgstr "Как человек"
 
+msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
+msgstr ""
+
 msgid "Like cutechess' -pgnout: the games of every tournament go on after those already in the file, which is never overwritten, in the order of the schedule: the two games of an opening side by side. Empty: none."
 msgstr "Как -pgnout в cutechess: партии каждого турнира дописываются после уже имеющихся в файле, который никогда не перезаписывается, в порядке расписания: две партии одного дебюта рядом. Пусто: не дописывать."
 
@@ -11768,59 +11783,68 @@ msgstr "Составлено из: {}"
 msgid "Made with RookStudio."
 msgstr "Сделано в RookStudio."
 
+msgid "Maia 1's networks are in the trash, where they can be put back from."
+msgstr ""
+
+msgid "Maia 1's networks stay where they are: {}"
+msgstr ""
+
+msgid "Maia 1's networks, which are no longer used"
+msgstr ""
+
 msgid "Maia learnt from chess games only: not in {}."
 msgstr "Maia обучалась только на шахматных партиях: недоступно в варианте «{}»."
 
 msgid "Maia learnt from standard games only: not in Chess960."
 msgstr "Maia обучалась только на партиях обычных шахмат: недоступно в Chess960."
 
-msgid "Maia {0} counts for {0}."
-msgstr "Maia {0} засчитывается как {0}."
+msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
+msgstr ""
 
-msgid "Maia {0} plays the move a player of {0} on Lichess would play, mistakes included: a small network that learnt from their games, a move in a few milliseconds, without searching. Nine networks, from 1100 to 1900 (11.6 MB in all, licence GPL-3.0), downloaded at the first choice, with your agreement; never shipped with the program."
-msgstr "Maia {0} играет тот ход, который сыграл бы игрок с рейтингом {0} на Lichess, ошибки включительно: небольшая сеть, обученная на их партиях, ход за несколько миллисекунд, без поиска. Девять сетей, от 1100 до 1900 (всего 11.6 МБ, лицензия GPL-3.0), скачиваются при первом выборе, с вашего согласия; никогда не поставляются с программой."
+msgid "Maia-3 at {0} counts for {0}."
+msgstr ""
 
-msgid "Maia {} answers…"
-msgstr "Maia {} отвечает…"
+msgid "Maia-3 at {} answers…"
+msgstr ""
 
-msgid "Maia {} defends as a player of your level would, not always with the longest resistance. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
-msgstr "Maia {} защищается так, как защищался бы игрок вашего уровня, не всегда самым упорным сопротивлением. Каждый ход оценивается сразу: вердикт сохраняется или меняется, и вы узнаёте об этом, прежде чем продолжить."
+msgid "Maia-3 at {} defends as a player of that rating would, not always with the longest resistance. Each move is judged at once: the verdict stays, or it changes, and you know before going on."
+msgstr ""
 
-msgid "Maia {} is downloaded first: Enter, or a button of the opponent's strength card."
-msgstr "Сначала нужно скачать Maia {}: Enter или кнопка на карточке силы соперника."
+msgid "Maia-3 at {}: the share of the Lichess players of {} who would play each move. “46 %” reads “46 % of the players of {} would play it”."
+msgstr ""
 
-msgid "Maia {} is in your profile: its SHA-256 checked."
-msgstr "Maia {} есть в вашем профиле: SHA-256 проверен."
+msgid "Maia-3 is downloaded first: Enter, or the button of its card."
+msgstr ""
 
-msgid "Maia {} is not in your profile yet"
-msgstr "Maia {} ещё нет в вашем профиле"
+msgid "Maia-3 is downloaded once"
+msgstr ""
 
-msgid "Maia {} is not in your profile yet: download it from the strength card first (Enter)."
-msgstr "Maia {} ещё нет в вашем профиле: сначала скачайте её с карточки силы (Enter)."
+msgid "Maia-3 is no longer in your profile: the Play page downloads it again (Like a human)."
+msgstr ""
 
-msgid "Maia {} is not in your profile yet: the Play page's strength card downloads it (Like a human)."
-msgstr "Maia {} ещё нет в вашем профиле: её скачивает карточка силы на странице «Играть» («Как человек»)."
+msgid "Maia-3 is not in your profile yet: download it on the Play page first (Like a human, Enter)."
+msgstr ""
 
-msgid "Maia {} · downloaded at {} %, each file checked"
-msgstr "Maia {} · скачано {} %, каждый файл проверяется"
+msgid "Maia-3 is not in your profile yet: the Play page downloads it once (Like a human)."
+msgstr ""
 
-msgid "Maia {}'s network is not in your profile: {}"
-msgstr "Сети Maia {} нет в вашем профиле: {}"
+msgid "Maia-3 is not in your profile: the tables defend. The Play page downloads it once (Like a human)."
+msgstr ""
 
-msgid "Maia {}: not in your profile yet."
-msgstr "Maia {}: ещё нет в вашем профиле."
+msgid "Maia-3 is not in your profile: {}"
+msgstr ""
 
-msgid "Maia {}: the share of the Lichess players of {} who would play each move, by its network. “46 %” reads “46 % of the players of {} would play it”."
-msgstr "Maia {}: доля игроков Lichess с рейтингом {}, которые сыграли бы каждый ход, по её сети. «46 %» означает «46 % игроков с рейтингом {} сыграли бы этот ход»."
+msgid "Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that learnt from their games, its moves in a few milliseconds, without searching."
+msgstr ""
 
-msgid "Maia {}: {}"
-msgstr "Maia {}: {}"
+msgid "Maia-3 {} is in your profile: its SHA-256 checked."
+msgstr ""
 
-msgid "Maia's networks are not in your profile: the Play page's strength card downloads them (Like a human)."
-msgstr "Сетей Maia нет в вашем профиле: их скачивает карточка силы на странице «Играть» («Как человек»)."
+msgid "Maia-3 {} · downloaded at {} %, checked on arrival"
+msgstr ""
 
-msgid "Maia, like a human"
-msgstr "Maia, как человек"
+msgid "Maia-3, like a human"
+msgstr ""
 
 msgid "Main"
 msgstr "Главный"
@@ -12332,6 +12356,9 @@ msgstr "Звуки ходов"
 msgid "Move the chosen games to another database…"
 msgstr "Переместить выбранные партии в другую базу…"
 
+msgid "Move them to the trash"
+msgstr ""
+
 msgid "Move to the top"
 msgstr "В начало"
 
@@ -12500,6 +12527,9 @@ msgstr "Никогда"
 msgid "Never in a game on Lichess, rated or casual: fair play. The game against an engine has it."
 msgstr "Никогда в партии на Lichess, рейтинговой или товарищеской: честная игра. В партии против движка это есть."
 
+msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
+msgstr ""
+
 msgid "New achievement: {}, {} ({})"
 msgstr "Новое достижение: {}, {} ({})"
 
@@ -12644,12 +12674,6 @@ msgstr[2] "Далее: {} позиций «{}»"
 msgid "Nimzo-Indian"
 msgstr "Защита Нимцовича"
 
-msgid "Nine small networks, one a Lichess rating band, each learnt from the games of its band's players: it plays the move one of them would play, mistakes included, and the same move every time in the same position."
-msgstr "Девять небольших сетей, по одной на рейтинговый диапазон Lichess, каждая обучена на партиях игроков своего диапазона: она играет тот ход, который сыграл бы один из них, ошибки включительно, и в одной и той же позиции — всегда один и тот же ход."
-
-msgid "Nine small networks, one a Lichess rating band, from their authors' release (CSSLab, GPL-3.0): downloaded once with your agreement, each file checked by its SHA-256, kept in your profile; never shipped with the program. No graphics card needed."
-msgstr "Девять небольших сетей, по одной на рейтинговый диапазон Lichess, из релиза их авторов (CSSLab, GPL-3.0): скачиваются один раз с вашего согласия, каждый файл проверяется по SHA-256 и хранится в вашем профиле; никогда не поставляются с программой. Видеокарта не нужна."
-
 msgid "No ECO code in these games."
 msgstr "В этих партиях нет кодов ECO."
 
@@ -12701,8 +12725,8 @@ msgstr "Нет собственной книги: движок делает вс
 msgid "No book yet. Click Add."
 msgstr "Книг пока нет. Нажмите «Добавить»."
 
-msgid "No book: Maia from the first move, the openings of its band's players."
-msgstr "Без книги: Maia с первого хода, дебюты игроков её диапазона."
+msgid "No book: Maia-3 from the first move, the openings of players of its rating."
+msgstr ""
 
 msgid "No book: the engine from the first move."
 msgstr "Без книги: движок с первого хода."
@@ -13814,9 +13838,6 @@ msgstr "В этой партии не найдено"
 msgid "Not in this game's PGN: its tournament was played with \"{}\" off in the PGN options of the setup."
 msgstr "Нет в PGN этой партии: её турнир игрался с выключенным «{}» в параметрах PGN настройки."
 
-msgid "Not in your profile: the Play page's strength card downloads it."
-msgstr "Нет в вашем профиле: её скачивает карточка силы на странице «Играть»."
-
 msgid "Not kept in the tables of names: {}"
 msgstr "Не сохранено в таблицах имён: {}"
 
@@ -14626,9 +14647,6 @@ msgid_plural "Only {} puzzles of “{}” in this range that you have not seen: 
 msgstr[0] "Осталась только {} задача «{}» в этом диапазоне, которую вы не видели: серия будет короче."
 msgstr[1] "Осталось только {} задачи «{}» в этом диапазоне, которые вы не видели: серия будет короче."
 msgstr[2] "Осталось только {} задач «{}» в этом диапазоне, которые вы не видели: серия будет короче."
-
-msgid "Only {} · {}"
-msgstr "Только {} · {}"
 
 msgid "Open"
 msgstr "Открыть"
@@ -15866,8 +15884,8 @@ msgstr "Превращение"
 msgid "Propose again"
 msgstr "Предложить заново"
 
-msgid "Proposed around your rating ({}), from −{} to +{}: Maia and engines set by their Elo, mixed; an engine may come twice at two strengths."
-msgstr "Предложено вокруг вашего рейтинга ({}), от −{} до +{}: Maia и движки, настроенные по Elo, вперемешку; движок может встретиться дважды с двумя разными силами."
+msgid "Proposed around your rating ({}), from −{} to +{}: Maia-3 and engines set by their Elo, mixed; an engine may come twice at two strengths."
+msgstr ""
 
 msgid "Proposed from the starting evaluation ({}): {}. One click changes it."
 msgstr "Предложено по начальной оценке ({}): {}. Один щелчок меняет это."
@@ -15880,9 +15898,6 @@ msgstr "Предложенный по вашим базам, прочитанн�
 
 msgid "Proposed from your databases: {}, up to move {}, a move played in {} games or more."
 msgstr "Предложен по вашим базам: {}, до {}-го хода, ход, сыгранный в {} партиях и больше."
-
-msgid "Proposed: {}; a chip chose {}."
-msgstr "Предложено: {}; плашка выбрала {}."
 
 msgid "Proposing…"
 msgstr "Составление предложения…"
@@ -16519,6 +16534,9 @@ msgstr "Удалить их"
 
 msgid "Remove them · frees {}"
 msgstr "Удалить их · освободится {}"
+
+msgid "Remove them…"
+msgstr ""
 
 msgid "Remove this analysis"
 msgstr "Убрать этот анализ"
@@ -19130,12 +19148,6 @@ msgstr "Не удалось сохранить исследования Lichess:
 msgid "The Log page: fastchess' output and the program's messages"
 msgstr "Страница «Журнал»: вывод fastchess и сообщения программы"
 
-msgid "The Maia {} network is no longer in your profile: the Play page downloads it again (Like a human)."
-msgstr "Сети Maia {} больше нет в вашем профиле: страница «Играть» скачивает её снова («Как человек»)."
-
-msgid "The Maia {} network is not in your profile: the tables defend. The Play page downloads it (Like a human)."
-msgstr "Сети Maia {} нет в вашем профиле: защищаются таблицы. Страница «Играть» скачивает её («Как человек»)."
-
 msgid "The New tournament page, this position as its opening: as many games as you like, each pair with the colours reversed, between these two engines."
 msgstr "Страница «Новый турнир», эта позиция как дебют: сколько угодно партий, каждая пара со сменой цветов, между этими двумя движками."
 
@@ -19397,8 +19409,8 @@ msgstr "Атака на голову пешечной цепи"
 msgid "The attacker"
 msgstr "Атакующий"
 
-msgid "The attacking move that leaves you the most replies that lose; each reply counts by how natural it is when the Maia network of your band is in your profile."
-msgstr "Атакующий ход, который оставляет вам больше всего проигрывающих ответов; каждый ответ весит по тому, насколько он естествен, когда сеть Maia вашего диапазона есть в вашем профиле."
+msgid "The attacking move that leaves you the most replies that lose; each reply counts by how natural it is when Maia-3 is in your profile."
+msgstr ""
 
 msgid "The author's hint when there is one, then the idea, the piece and the move: a point off a step."
 msgstr "Подсказка автора, если она есть, затем идея, фигура и ход: минус очко за ступень."
@@ -19426,18 +19438,6 @@ msgstr "Не удалось прочитать резервную копию: {}
 
 msgid "The backup is cancelled."
 msgstr "Резервное копирование отменено."
-
-msgid "The band nearest your rating ({}) is Maia {}. Chosen, it follows your rating after each counted game; a band's chip leaves it."
-msgstr "Ближайший к вашему рейтингу ({}) диапазон — Maia {}. Если его выбрать, он следует за вашим рейтингом после каждой учитываемой партии; плашка диапазона отменяет это."
-
-msgid "The band nearest your rating against engines ({}), else your Lichess rapid rating, else 1500."
-msgstr "Диапазон, ближайший к вашему рейтингу против движков ({}), иначе к вашему рейтингу в рапиде на Lichess, иначе 1500."
-
-msgid "The band nearest your rating against engines, else your Lichess rapid rating ({}), else 1500."
-msgstr "Диапазон, ближайший к вашему рейтингу против движков, иначе к вашему рейтингу в рапиде на Lichess ({}), иначе 1500."
-
-msgid "The band nearest your rating against engines, else your Lichess rapid rating, else 1500."
-msgstr "Диапазон, ближайший к вашему рейтингу против движков, иначе к вашему рейтингу в рапиде на Lichess, иначе 1500."
 
 msgid "The bar at the left of the Board: the analysis's score, else that of the last move that has one. Hidden, its room goes to the board; the Analysis tab, the graph and the arrows stay. The Engines space keeps its bar. Also from a right click on the bar, and in Ctrl+K."
 msgstr "Шкала слева от доски: оценка анализа, иначе оценка последнего хода, у которого она есть. Когда шкала скрыта, её место отдаётся доске; вкладка «Анализ», график и стрелки остаются. Пространство «Движки» сохраняет свою шкалу. Также щелчком правой кнопкой по шкале и через Ctrl+K."
@@ -19640,8 +19640,8 @@ msgstr "Только кандидаты: ходы, которые вы бы ра
 msgid "The candidates:"
 msgstr "Кандидаты:"
 
-msgid "The catalogue has no Maia networks: try again once RookStudio has read it."
-msgstr "В каталоге нет сетей Maia: попробуйте снова, когда RookStudio его прочитает."
+msgid "The catalogue has no Maia-3 models: try again once RookStudio has read it."
+msgstr ""
 
 msgid "The catalogue no longer names its file: it cannot be downloaded again."
 msgstr "Каталог больше не называет её файл: загрузить её заново нельзя."
@@ -19709,8 +19709,8 @@ msgstr[0] "Проверка отклонила {} фразу"
 msgstr[1] "Проверка отклонила {} фразы"
 msgstr[2] "Проверка отклонила {} фраз"
 
-msgid "The chip “At your level” of the strength card sets the opponent to your rating: the engine's UCI_Elo, or the nearest Maia band. Chosen, it follows the rating after each counted game; the slider or a band's chip leaves it."
-msgstr "Плашка «На вашем уровне» карточки силы устанавливает соперника на ваш рейтинг: UCI_Elo движка или ближайший диапазон Maia. Если её выбрать, она следует за рейтингом после каждой учитываемой партии; ползунок или плашка диапазона отменяют это."
+msgid "The chip “At your level” of the strength card sets the opponent to your rating: the engine's UCI_Elo, or Maia-3's rating to the nearest 50. Chosen, it follows the rating after each counted game; the slider leaves it."
+msgstr ""
 
 msgid "The chosen game, or the filter's games, as a page to replay, an animated GIF, a PDF or PGN."
 msgstr "Выбранная партия или партии фильтра — как страница для просмотра, анимированный GIF, PDF или PGN."
@@ -19951,6 +19951,9 @@ msgstr "Повторение дня: задачи, в которых вы оши
 
 msgid "The day's version, {}"
 msgstr "Версия дня, {}"
+
+msgid "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points more often than Maia 1."
+msgstr ""
 
 msgid "The defender"
 msgstr "Защищающийся"
@@ -21413,6 +21416,9 @@ msgstr "Модель загружается…"
 msgid "The model tells it otherwise, held to the same facts"
 msgstr "Модель расскажет иначе, строго по тем же фактам"
 
+msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes them with its own code. No graphics card needed."
+msgstr ""
+
 msgid "The model writes it otherwise, held to the same figures"
 msgstr "Модель пишет её по-другому, строго по тем же цифрам"
 
@@ -21458,8 +21464,8 @@ msgstr "Колесо мыши над доской листает ходы"
 msgid "The move"
 msgstr "Ход"
 
-msgid "The move a player of your band would play to defend, from the Maia network of the Play page's band: mistakes included, so that the win is played out as against a person."
-msgstr "Ход, которым защищался бы игрок вашего диапазона, по сети Maia диапазона страницы «Играть»: ошибки включительно, чтобы выигрыш реализовывался как против человека."
+msgid "The move a player of your level would play to defend, from Maia-3 at the Play page's rating: mistakes included, so that the win is played out as against a person."
+msgstr ""
 
 msgid "The move as it should read"
 msgstr "Ход, как он должен читаться"
@@ -21632,12 +21638,6 @@ msgstr "Имена, под которыми вы играете, так, как 
 msgid "The neighbouring routes, a click sets them:"
 msgstr "Соседние маршруты, щелчок задаёт их:"
 
-msgid "The networks are deleted from your profile."
-msgstr "Сети удалены из вашего профиля."
-
-msgid "The networks deleted from your profile, after a word on what goes; the human-like opponent then offers them again."
-msgstr "Сети удаляются из вашего профиля после пояснения, что именно удаляется; затем соперник «Как человек» снова их предлагает."
-
 msgid "The new database's name"
 msgstr "Имя новой базы"
 
@@ -21656,11 +21656,11 @@ msgstr "Следующее различие двух сравниваемых п
 msgid "The next game (Page Down)"
 msgstr "Следующая партия (Page Down)"
 
-msgid "The next game at your level: Maia {}."
-msgstr "Следующая партия на вашем уровне: Maia {}."
-
 msgid "The next game at your level: {} at {}."
 msgstr "Следующая партия на вашем уровне: {} ({})."
+
+msgid "The next game at your level: {}."
+msgstr ""
 
 msgid "The next game in a few seconds. It is kept in “{}”, its review offered at the arena's end."
 msgstr "Следующая партия — через несколько секунд. Эта сохраняется в «{}», её разбор будет предложен в конце арены."
@@ -21764,8 +21764,8 @@ msgstr "Самые частые дебюты"
 msgid "The opponent"
 msgstr "Соперник"
 
-msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines); a Maia band is a Lichess rating. Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
-msgstr "Соперник учитывается по своей заявленной силе. Движок, настроенный на 1500, — не игрок с рейтингом 1500 (его шкала — шкала его авторов, измеренная против других движков); диапазон Maia — это рейтинг Lichess. Ваш рейтинг читается как «против движков», отдельно от Lichess и задач, только на этом компьютере."
+msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines); Maia-3's rating is a Lichess one. Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
+msgstr ""
 
 msgid "The opponent's best move if it could move again, as a red arrow (another process of the first engine, its threads counted)."
 msgstr "Лучший ход соперника, если бы он мог сходить ещё раз, — красной стрелкой (отдельный процесс первого движка, его потоки учитываются)."
@@ -22268,6 +22268,9 @@ msgstr "Изменение рейтинга по формуле ФИДЕ: K × (
 msgid "The rating of the engines chosen after each tournament they played: the versions of an engine, side by side."
 msgstr "Рейтинг выбранных движков после каждого сыгранного ими турнира: версии движка рядом."
 
+msgid "The rating, by {}: ← and → move it by {} too."
+msgstr ""
+
 msgid "The ratings' zero: their average at 0, or one engine at the rating given beside it."
 msgstr "Точка отсчёта рейтингов: их среднее равно 0 или один движок с рейтингом, указанным рядом."
 
@@ -22748,8 +22751,8 @@ msgstr "Начальная позиция, ход чёрных {}"
 msgid "The start, White's move {}"
 msgstr "Начальная позиция, ход белых {}"
 
-msgid "The start: you play, Maia {} answers."
-msgstr "Начало: вы играете, Maia {} отвечает."
+msgid "The start: you play, Maia-3 at {} answers."
+msgstr ""
 
 msgid "The start: you play, the tables answer."
 msgstr "Начало: вы играете, таблицы отвечают."
@@ -23336,6 +23339,9 @@ msgstr[0] "{} легальный ход"
 msgstr[1] "{} легальных хода"
 msgstr[2] "{} легальных ходов"
 
+msgid "The {} model: {}, {}, from its authors' page ({}) on Hugging Face, checked on arrival; never shipped with the program. No graphics card needed."
+msgstr ""
+
 msgid "The {} named openings of Lichess (CC0), by family, their names in English as in the games' headers · Ctrl+K: “Opening: …”"
 msgstr "{} дебютов с названиями из Lichess (CC0), по семействам, их названия по-английски, как в заголовках партий · Ctrl+K: «Дебют: …»"
 
@@ -23482,9 +23488,6 @@ msgstr "Нет изменений для отмены."
 
 msgid "There: {}."
 msgstr "Там: {}."
-
-msgid "These are Lichess ratings: those of the players whose games each band learnt from. Since it does not search, the time control makes it neither stronger nor weaker."
-msgstr "Это рейтинги Lichess: рейтинги игроков, на партиях которых обучался каждый диапазон. Поскольку она не считает варианты, контроль времени не делает её ни сильнее, ни слабее."
 
 msgid "These games cannot count: the words below say why."
 msgstr "Эти партии не могут учитываться: причина указана ниже."
@@ -23960,8 +23963,8 @@ msgstr "Для поиска трансляций Lichess требует учёт
 msgid "To show the games of the players your account follows, RookStudio must be allowed to read whom it follows."
 msgstr "Чтобы показывать партии игроков, на которых подписана ваша учётная запись, RookStudio нужно разрешение читать её подписки."
 
-msgid "To start: an engine set by its Elo, or a Maia band; 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
-msgstr "Чтобы начать: движок, настроенный по Elo, или диапазон Maia; 3 минуты на игрока или больше; отметка «Учитывать эту партию» на странице «Играть»; затем «Играть» (Enter). Ctrl+K «Сыграть учитываемую партию на вашем уровне» делает всё это сразу."
+msgid "To start: an engine set by its Elo, or Maia-3 at a rating; 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
+msgstr ""
 
 msgid "To the repertoire"
 msgstr "В репертуар"
@@ -23974,6 +23977,9 @@ msgstr "В репертуар · {}"
 
 msgid "To the repertoire, as a variation · R"
 msgstr "В репертуар, вариантом · R"
+
+msgid "To the trash, the folder networks/maia of your profile and its files:"
+msgstr ""
 
 msgid "To type · a click opens it"
 msgstr "Ещё не введена · щелчок открывает её"
@@ -24785,8 +24791,8 @@ msgstr "Веб-страница"
 msgid "Wednesday"
 msgstr "Среда"
 
-msgid "Weighed by Maia {}, your replies count by how often players of your level play them; without it each counts one, and a direct threat weighs too much."
-msgstr "При взвешивании Maia {} ваши ответы весят по тому, как часто их играют игроки вашего уровня; без неё каждый весит одинаково, и прямая угроза весит слишком много."
+msgid "Weighed by Maia-3 at your rating ({}), your replies count by how often players of your level play them; without it each counts one, and a direct threat weighs too much."
+msgstr ""
 
 msgid "Weight"
 msgstr "Вес"
@@ -24904,6 +24910,9 @@ msgstr "Что он умеет: объяснить ход, лучший ход, 
 
 msgid "What it does"
 msgstr "Что делает"
+
+msgid "What it gives"
+msgstr ""
 
 msgid "What it holds"
 msgstr "Что в нём"
@@ -26669,8 +26678,8 @@ msgstr "Комментарии ваших репертуаров тоже в д�
 msgid "Your repertoires' comments too"
 msgstr "Также комментарии ваших репертуаров"
 
-msgid "Your replies are weighed by Maia {}: each by the share of the players of {} who would play it."
-msgstr "Ваши ответы взвешивает Maia {}: каждый — по доле игроков с рейтингом {}, которые сыграли бы его."
+msgid "Your replies are weighed by Maia-3 at {}: each by the share of the players of {} who would play it."
+msgstr ""
 
 msgid "Your reviewed games' mistakes, turned into exercises."
 msgstr "Ошибки ваших разобранных партий, превращённые в упражнения."
@@ -26776,6 +26785,9 @@ msgstr "Цугцванг: другая сторона должна уступи�
 
 msgid "\"{}\" was on in this tournament's PGN options: the engines did not give what it needs in this game."
 msgstr "«{}» был включён в параметрах PGN этого турнира: движки не сообщили нужные данные в этой партии."
+
+msgid "a Lichess blitz rating, from {} to {}"
+msgstr ""
 
 msgid "a Lichess username"
 msgstr "имя пользователя Lichess"
@@ -28247,9 +28259,6 @@ msgstr "подсказки: {} · возвраты ходов: {}"
 msgid "hold the draw"
 msgstr "удержать ничью"
 
-msgid "human-like moves, from {} to {}"
-msgstr "ходы как у человека, от {} до {}"
-
 msgid "illegal move {} by {}"
 msgstr "недопустимый ход {} от {}"
 
@@ -28318,9 +28327,6 @@ msgstr "уже в списке"
 
 msgid "in the theory"
 msgstr "в теории"
-
-msgid "in your profile"
-msgstr "в вашем профиле"
 
 msgid "in {}"
 msgstr "через {}"
@@ -28667,8 +28673,8 @@ msgstr "lichess_db_eval.jsonl.zst с database.lichess.org: читается с �
 msgid "lichess_db_puzzle.csv.zst, from database.lichess.org: read from the disk, nothing is downloaded."
 msgstr "lichess_db_puzzle.csv.zst с database.lichess.org: читается с диска, ничего не скачивается."
 
-msgid "like a human, Maia {}"
-msgstr "как человек, Maia {}"
+msgid "like a human, Maia-3 at {}"
+msgstr ""
 
 msgid "like a player of {}"
 msgstr "как игрок с рейтингом {}"
@@ -29399,6 +29405,9 @@ msgstr "или Ctrl+Tab: недавние партии"
 msgid "or the slider"
 msgstr "или ползунок"
 
+msgid "or the slider; ← → by {} on the keyboard"
+msgstr ""
+
 msgid "other…"
 msgstr "другой…"
 
@@ -29962,6 +29971,9 @@ msgstr "короткое: оно отображается под переклю�
 
 msgid "shown"
 msgstr "показан"
+
+msgid "shows the files and their size before moving them to the trash"
+msgstr ""
 
 msgid "side lines"
 msgstr "побочные варианты"
@@ -30874,6 +30886,9 @@ msgstr "темы: {}"
 
 msgid "then"
 msgstr "затем"
+
+msgid "then Play, with the same Enter"
+msgstr ""
 
 msgid "then as after {}"
 msgstr "затем как после {}"
@@ -33188,9 +33203,6 @@ msgstr "нелегальных ходов: {}"
 msgid "{} in a row from {}"
 msgstr "{} подряд, начиная с {}"
 
-msgid "{} in all · each file checked by its SHA-256 · kept in your profile · no graphics card needed"
-msgstr "{} всего · каждый файл проверяется по SHA-256 · хранится в вашем профиле · видеокарта не нужна"
-
 msgid "{} in the analysis: lines, threads, hash…"
 msgstr "{} в анализе: линии, потоки, хеш…"
 
@@ -33821,11 +33833,11 @@ msgstr "{} указывает на {} из его папки: копируйте
 msgid "{} names {} of its folder: found in its copy there."
 msgstr "{} указывает на {} из его папки: файл найдётся в её копии там."
 
-msgid "{} network is in your profile, each checked by its SHA-256."
-msgid_plural "{} networks are in your profile, each checked by its SHA-256."
-msgstr[0] "{} сеть есть в вашем профиле, проверена по SHA-256."
-msgstr[1] "{} сети есть в вашем профиле, каждая проверена по SHA-256."
-msgstr[2] "{} сетей есть в вашем профиле, каждая проверена по SHA-256."
+msgid "{} network of Maia 1 ({}), downloaded before Maia-3: RookStudio no longer uses it. Your games against “Maia 1500” stay as they are in your databases."
+msgid_plural "{} networks of Maia 1 ({}), downloaded before Maia-3: RookStudio no longer uses them. Your games against “Maia 1500” stay as they are in your databases."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "{} new"
 msgid_plural "{} new"
@@ -35479,6 +35491,9 @@ msgstr "{} · через ваши варианты: {}"
 
 msgid "{} · {} · a gap"
 msgstr "{} · {} · пробел"
+
+msgid "{} · {} · an opponent that plays as Lichess players do, from {} to {}"
+msgstr ""
 
 msgid "{} · {} · prepared"
 msgstr "{} · {} · подготовлено"

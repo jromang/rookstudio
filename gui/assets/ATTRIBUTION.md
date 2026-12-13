@@ -99,7 +99,21 @@ Written for RookStudio from the description of Leela Chess Zero's weight format 
 (https://github.com/LeelaChessZero: `proto/net.proto` of lczero-common; `src/neural/encoder.cc`, `network_legacy.cc`,
 `backends/blas/se_unit.cc` and `tables/policy_map.h` of lc0), read to understand the format, its input planes and its
 policy's order; none of their code is copied. The networks themselves (Maia 1, CSSLab, GPL-3.0,
-https://github.com/CSSLab/maia-chess) are not part of RookStudio: the user downloads them from their authors' release.
+https://github.com/CSSLab/maia-chess) are not part of RookStudio: an earlier version downloaded them from their authors'
+release; since Maia-3 took their place, the program no longer reads them.
+
+## Maia-3's networks and their reader (`study/src/study/maia3.cpp`)
+
+The human-like opponent plays with Maia-3 (CSSLab, University of Toronto, 2026; "Chessformer", arXiv 2605.19091), whose
+code and weights are under the GNU Affero General Public License v3.0 (AGPL-3.0, https://github.com/CSSLab/maia3).
+The weights are not part of RookStudio: the user downloads a model (`maia3-5m.pt`, `maia3-23m.pt`) from its authors'
+pages on Hugging Face (https://huggingface.co/UofTCSSLab), at the revision RookStudio's catalogue names, and RookStudio
+computes it with its own code, written for RookStudio from the paper's description of the model and the shapes of the
+published tensors; none of the authors' code is copied or translated.
+
+The human-like opponent's thinking time follows the rule of `think_time()` in femtochess's `maia3` crate (its budget
+from the clock, the move's difficulty from the network's confidence, a spread from move to move), rewritten in C++ for
+RookStudio under the MIT licence with the agreement of its author, given on 2026-12-13.
 
 ## Chess pieces (`pieces/<set>/*.svg`)
 

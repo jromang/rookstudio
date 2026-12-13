@@ -207,16 +207,17 @@ void App::pollPlayTournaments() {
     const auto resolve = [this](const PlayTournament&, const TourPlayer& p) {
         TourEngines::Seat s;
         if (p.band > 0) {
-            // The human-like opponent, as the Play page's (#129).
-            s.entry.name = fmt::format("Maia {}", p.band);
+            // The human-like opponent, as the Play page's (#129): Maia-3 at the player's rating (#252), its opponent
+            // taken for one of its own rating.
+            s.entry.name = maiaName(p.band);
             std::string why;
-            const auto net = maiaNetwork(storage_.root(), p.band, &why);
+            const auto net = maia3Network(storage_.root(), &why);
             if (!net) {
-                s.error = trf("Maia {}'s network is not in your profile: {}", p.band, why);
+                s.error = trf("Maia-3 is not in your profile: {}", why);
                 return s;
             }
-            s.computed = [net](const chess::Board& start, std::span<const chess::Move> moves) {
-                return maiaMove(*net, start, moves);
+            s.computed = [net, rating = p.band](const chess::Board& start, std::span<const chess::Move> moves) {
+                return maiaMove(*net, start, moves, rating, rating);
             };
             return s;
         }
@@ -467,9 +468,10 @@ void App::proposeTournament() {
     for (const auto& e : engines_)
         if (!e.inactive && enginePlays(e, d.rules))
             if (const auto r = eloRange(e)) engines.push_back({e.name, r->min, r->max});
-    // Maia knows chess from its start: not Chess960, nor a variant.
-    const auto bands = d.rules == study::Variant::Standard ? maiaBands(storage_.root()) : std::vector<int>{};
-    d.opponents      = proposeField(playLevel().rating, engines, bands);
+    // Maia-3 at any rating (#252), when it is in the profile; it knows chess from its start: not Chess960, nor a
+    // variant.
+    const bool maia = d.rules == study::Variant::Standard && maia3Present();
+    d.opponents     = proposeField(playLevel().rating, engines, maia);
     // No engine with an Elo setting nor a network: the library's engines at full strength.
     for (const auto& e : engines_)
         if (static_cast<int>(d.opponents.size()) < TOUR_OPPONENTS && !e.inactive && enginePlays(e, d.rules) &&
@@ -490,12 +492,10 @@ std::string App::tournamentDraftProblem() {
     if (n > TOUR_MAX_PLAYERS) return trf("{} players at most: remove an opponent.", TOUR_MAX_PLAYERS);
     for (const auto& p : d.opponents) {
         if (p.band > 0) {
-            if (const auto off = wayOff(d.rules, PlayWay::Human); !off.empty()) return trf("Maia {}: {}", p.band, off);
-            if (!maiaPresent(p.band))
-                return trf(
-                    "Maia {} is not in your profile yet: the Play page's strength card downloads it (Like a "
-                    "human).",
-                    p.band);
+            if (const auto off = wayOff(d.rules, PlayWay::Human); !off.empty())
+                return trf("{}: {}", maiaName(p.band), off);
+            if (!maia3Present())
+                return TR("Maia-3 is not in your profile yet: the Play page downloads it once (Like a human).");
             continue;
         }
         const auto* e = engineNamed(p.engine);
@@ -529,6 +529,7 @@ bool App::startTournament() {
     t.chess960_number = d.chess960_number;
     t.count           = d.count;
     t.started         = now;
+    t.maia3           = true;  // its Maia players are Maia-3's (#252)
     pairStart(t, tour_rng_);
     playTournaments().push_back(t);
     savePlayTournament(t);
@@ -565,14 +566,14 @@ void App::drawTournamentPlayers(bool& changed) {
         std::vector<const EngineEntry*> library;
         for (const auto& e : engines_)
             if (!e.inactive) library.push_back(&e);
-        const auto bands_here = maiaBands(storage_.root());
+        const bool maia_here = maia3Present();
         for (std::size_t i = 0; i < d.opponents.size(); ++i) {
             auto& p = d.opponents[i];
             ImGui::PushID(static_cast<int>(i));
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             // Who: an engine of the library, or Maia.
-            const auto name = p.band > 0 ? std::string("Maia") : p.engine;
+            const auto name = p.band > 0 ? std::string("Maia-3") : p.engine;
             ImGui::SetNextItemWidth(-1);
             if (ImGui::BeginCombo("##who", name.c_str())) {
                 for (const auto* e : library) {
@@ -589,11 +590,9 @@ void App::drawTournamentPlayers(bool& changed) {
                     if (!why.empty()) tip(why);
                 }
                 const auto off = wayOff(rules, PlayWay::Human);
-                ImGui::BeginDisabled(!off.empty() || bands_here.empty());
-                if (ImGui::Selectable(TR("Maia, like a human"), p.band > 0)) {
-                    p.band = playBand(0, level.rating, std::nullopt);
-                    if (std::find(bands_here.begin(), bands_here.end(), p.band) == bands_here.end())
-                        p.band = bands_here.front();
+                ImGui::BeginDisabled(!off.empty() || !maia_here);
+                if (ImGui::Selectable(TR("Maia-3, like a human"), p.band > 0)) {
+                    p.band = maiaRating(level.rating);
                     p.engine.clear();
                     p.elo   = 0;
                     changed = true;
@@ -601,30 +600,21 @@ void App::drawTournamentPlayers(bool& changed) {
                 ImGui::EndDisabled();
                 if (!off.empty())
                     tip(off);
-                else if (bands_here.empty())
-                    tip(
-                        TR("Maia's networks are not in your profile: the Play page's strength card downloads them "
-                           "(Like a human)."));
+                else if (!maia_here)
+                    tip(TR("Maia-3 is not in your profile yet: the Play page downloads it once (Like a human)."));
                 ImGui::EndCombo();
             }
-            // Its strength: an Elo, a band, or its full strength.
+            // Its strength: an Elo, Maia's rating, or its full strength.
             ImGui::TableNextColumn();
             if (p.band > 0) {
+                int rating = p.band;
                 ImGui::SetNextItemWidth(-1);
-                if (ImGui::BeginCombo("##band", std::to_string(p.band).c_str())) {
-                    for (const int b : MAIA_BANDS) {
-                        const bool here = std::find(bands_here.begin(), bands_here.end(), b) != bands_here.end();
-                        ImGui::BeginDisabled(!here);
-                        if (ImGui::Selectable(std::to_string(b).c_str(), p.band == b)) {
-                            p.band  = b;
-                            changed = true;
-                        }
-                        ImGui::EndDisabled();
-                        if (!here) tip(TR("Not in your profile: the Play page's strength card downloads it."));
-                    }
-                    ImGui::EndCombo();
+                if (ImGui::InputInt("##band", &rating, MAIA_RATING_STEP, 2 * MAIA_RATING_STEP)) {
+                    p.band  = maiaRating(rating);
+                    changed = true;
                 }
-                tip(TR("A Lichess rating: the players whose games the band learnt from."));
+                tip(trf("A Lichess blitz rating, from {} to {} by {}: Maia-3 plays as its players do.", MAIA_RATING_LOW,
+                        MAIA_RATING_HIGH, MAIA_RATING_STEP));
             } else if (const auto* e = engineNamed(p.engine); e && eloRange(*e)) {
                 const auto r = *eloRange(*e);
                 int elo      = p.elo > 0 ? p.elo : level.rating;
@@ -673,8 +663,8 @@ void App::drawTournamentPlayers(bool& changed) {
                 break;
             }
         }
-        if (p.engine.empty() && wayOff(rules, PlayWay::Human).empty())
-            for (const int b : maiaBands(storage_.root()))
+        if (p.engine.empty() && wayOff(rules, PlayWay::Human).empty() && maia3Present())
+            for (int b = maiaRating(level.rating); b <= MAIA_RATING_HIGH; b += MAIA_RATING_STEP)
                 if (TourPlayer q{false, {}, 0, b}; !taken(q)) {
                     p = q;
                     break;
@@ -696,11 +686,10 @@ void App::drawTournamentPlayers(bool& changed) {
             TOUR_MAX_PLAYERS - 1));
     ImGui::SameLine(0, px(8));
     ImGui::PushTextWrapPos();
-    wrapped(
-        trf("Proposed around your rating ({}), from −{} to +{}: Maia and engines set by their Elo, mixed; an engine "
-            "may come twice at two strengths.",
-            level.rating, TOUR_SPREAD, TOUR_SPREAD),
-        true);
+    wrapped(trf("Proposed around your rating ({}), from −{} to +{}: Maia-3 and engines set by their Elo, mixed; an "
+                "engine may come twice at two strengths.",
+                level.rating, TOUR_SPREAD, TOUR_SPREAD),
+            true);
     ImGui::PopTextWrapPos();
     if (ImGui::SmallButton(TR("Propose again##tour"))) {
         proposeTournament();
@@ -712,8 +701,8 @@ void App::drawTournamentPlayers(bool& changed) {
 void App::drawTournamentNew(bool enter) {
     auto& d = tour_draft_;
     // Nobody to play against: an engine first, as the Play page says.
-    if (engines_.empty() && maiaBands(storage_.root()).empty()) {
-        drawFirstEngineCard(TR("A tournament needs engines in your library, or Maia's networks."));
+    if (engines_.empty() && !maia3Present()) {
+        drawFirstEngineCard(TR("A tournament needs engines in your library, or Maia-3."));
         return;
     }
     if (!d.proposed) proposeTournament();
@@ -949,6 +938,14 @@ void App::drawTournamentShown(PlayTournament& t, bool enter) {
     details += " · " + (tourOver(t) ? std::string(TR("over")) : trf("round {} of {}", round, planned));
     details += " · " + trf("started {}", ui::dayText(static_cast<std::time_t>(t.started)));
     ImGui::TextDisabled("%s", details.c_str());
+    // Begun with Maia 1 (#252, point 9): its Maia players go on as Maia-3, said once, here.
+    if (maiaNowMaia3(t)) {
+        ImGui::PushTextWrapPos();
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+        wrapped(TR("Begun with Maia 1: its Maia players now play as Maia-3, at the same ratings."));
+        ImGui::PopStyleColor();
+        ImGui::PopTextWrapPos();
+    }
     ImGui::Dummy(ImVec2(0, px(2)));
     drawTournamentNext(t, enter && !tour_giving_up_);
     ImGui::Dummy(ImVec2(0, px(4)));

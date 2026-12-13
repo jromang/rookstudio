@@ -6,7 +6,7 @@
 // tags of a counted game.
 //
 // The scales differ: an engine set to 1500 is not a player of 1500 (its authors' scale, measured against other
-// engines), and a Maia band is a Lichess rating. The rating reads "against engines", apart from Lichess's and the
+// engines), and Maia's rating is a Lichess one. The rating reads "against engines", apart from Lichess's and the
 // puzzles', on this computer only; nothing is sent.
 
 #include <array>
@@ -45,7 +45,7 @@ enum class NotCounted {
 // What the rule reads of a game: before it (the Play page's choice, or the game about to start) and at its end.
 struct CountFacts {
     PlayWay way = PlayWay::Engine;
-    Strength strength;                // the opponent's: an Elo set, a Maia band, nodes, full strength
+    Strength strength;                // the opponent's: an Elo set, Maia's rating, nodes, full strength
     std::array<GameClock, 2> clocks;  // White's and Black's
     std::string start_fen;            // before a handicap takes its man
     bool chess960     = false;
@@ -59,7 +59,7 @@ struct CountFacts {
 [[nodiscard]] CountFacts countFacts(const PlaySettings& settings, const Strength& strength,
                                     const std::string& start_fen, bool chess960);
 
-// Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo, a Maia band), not at full
+// Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo, Maia's rating), not at full
 // strength nor by nodes, neither for practical chances nor leaving tactics; no goal, no handicap; from the initial
 // position; the same time control for both, a clock each, COUNT_LEAST_S a player at least. The one place of the rule:
 // the variants (#215) first, the rating being chess's; Chess960 is not from the initial position.
@@ -92,8 +92,9 @@ enum class PlayAid { Takeback, Hint, Warning, ShowAids, Remarks };
 [[nodiscard]] std::string aidLocked(const KeptGame& game, PlayAid aid);
 
 // The Play page's words beside the checkbox: why the game does not count ("Not counted: at full strength, its strength
-// is not known on your scale."), or what the opponent counts for ("Maia 1500 counts for 1500.", "Gaia counts for
-// 1540, the Elo it is set to (UCI_Elo)."): `strength` is Maia's band or the engine's UCI_Elo, `engine` its name.
+// is not known on your scale."), or what the opponent counts for ("Maia-3 at 1500 counts for 1500.", #252, point 6;
+// "Gaia counts for 1540, the Elo it is set to (UCI_Elo)."): `strength` is Maia's rating or the engine's UCI_Elo,
+// `engine` its name.
 // Unticked with the opponent's remarks asked for (`remarks`, #220), that they are an aid.
 [[nodiscard]] std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine,
                                     bool remarks = false);
@@ -118,7 +119,7 @@ inline constexpr int RATING_DAYS      = 30;
 struct RatedGame {
     std::size_t line = 0;  // its line among those read
     int64_t at       = 0;
-    std::string engine;   // the opponent's name ("Gaia 4.5.1", "Maia 1500")
+    std::string engine;   // the opponent's name ("Gaia 4.5.1", "Maia-3 1500", "Maia 1500" before #252)
     int opponent = 0;     // its declared strength
     bool white   = true;  // the user's colour
     int score    = 0;     // 1 won, 0 drawn, -1 lost

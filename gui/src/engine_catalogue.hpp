@@ -60,28 +60,42 @@ struct Engine {
     [[nodiscard]] const FileDigest* digest(std::string_view tag, std::string_view asset) const;
 };
 
-// A set of networks the picker offers beside the engines (#129): Maia's nine, one a rating band, files of a GitHub
-// release that gives no digest, so that the catalogue carries their size and SHA-256. They are in the catalogue's
-// "networks", which a program of an earlier version leaves aside: its format and its engines are as before.
+// A set of networks the picker offers beside the engines, files that come with no digest, so that the catalogue
+// carries their size and SHA-256. They are in the catalogue's "networks", which a program of an earlier version leaves
+// aside: its format and its engines are as before.
+// - Maia-3 (#252): its models ("5M", "23M"), each a file of a Hugging Face repository of its own, at a revision (a
+//   commit) the catalogue pins: "host" is "huggingface", each file says its "model", "repo" and "revision". A program
+//   before it reads such a set as one it cannot read (no repository, no band), and leaves it out.
+// - Maia 1 (#129): nine files of a GitHub release, one a rating band. Kept in the file for the programs before #252,
+//   which find them there; marked "replaced_by" (the set that took its place), which this program leaves out.
 struct NetworkFile {
-    int band = 0;        // the rating band it learnt from: 1100 … 1900
-    std::string asset;   // the release's file: "maia-1500.pb.gz"
-    uint64_t size = 0;   // its bytes
-    std::string sha256;  // hexadecimal
+    int band = 0;            // Maia 1: the rating band it learnt from, 1100 … 1900; 0 otherwise
+    std::string asset;       // the file: "maia-1500.pb.gz", "maia3-5m.pt"
+    uint64_t size = 0;       // its bytes
+    std::string sha256;      // hexadecimal
+    std::string model{};     // Maia-3: "5M", "23M"
+    std::string repo{};      // on Hugging Face: its repository, "UofTCSSLab/Maia3-5M"
+    std::string revision{};  // on Hugging Face: the repository's commit, 40 hexadecimal digits
 };
 
 struct NetworkSet {
-    std::string id;                  // "maia": its folder under the profile's networks
-    std::string name;                // "Maia"
-    std::string repo;                // "CSSLab/maia-chess"
-    std::string licence;             // "GPL-3.0"
-    std::string tag;                 // the release: "v1.0"
-    std::vector<NetworkFile> files;  // by band, the lowest first
+    std::string id;                  // "maia3": its folder under the profile's networks
+    std::string name;                // "Maia-3"
+    std::string host;                // "huggingface"; empty: a GitHub release
+    std::string repo;                // a GitHub release's repository: "CSSLab/maia-chess"
+    std::string licence;             // "AGPL-3.0"
+    std::string tag;                 // a GitHub release: "v1.0"
+    std::string authors;             // as the card names them: "CSSLab, University of Toronto"
+    std::vector<NetworkFile> files;  // by band, the lowest first; by model, the smallest first
 
-    // Where a file is downloaded from: https://github.com/<repo>/releases/download/<tag>/<asset>.
+    // Where a file is downloaded from: https://huggingface.co/<repo>/resolve/<revision>/<asset> on Hugging Face,
+    // https://github.com/<repo>/releases/download/<tag>/<asset> from a GitHub release.
     [[nodiscard]] std::string url(const NetworkFile& file) const;
     [[nodiscard]] uint64_t bytes() const;
     [[nodiscard]] const NetworkFile* band(int band) const;
+    [[nodiscard]] const NetworkFile* model(std::string_view model) const;
+    // Where its files come from, as the card says it: "huggingface.co/UofTCSSLab", "github.com/CSSLab".
+    [[nodiscard]] std::string source() const;
 };
 
 struct Catalogue {

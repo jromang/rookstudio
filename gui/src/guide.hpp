@@ -167,11 +167,12 @@ inline constexpr const char* AfterGame          = "after-the-game";
 // The Play page's time controls (#218): the chips, "Other…" (periods, a delay, a fixed time a move), the line under
 // the board.
 inline constexpr const char* TimeControls       = "time-controls";
-// The human-like opponent (#129): the way of playing, the Maia networks and their bands, their download, where they
-// serve (the endgames' defender, the Board's "played at" column).
+// The human-like opponent (#129; Maia-3 since #252): the way of playing, its rating and its opponent's, its thinking
+// time, its models and their download, Maia 1's networks, where it serves (the endgames' defender, the Board's "played
+// at" column, practical chances, a tournament of your own).
 inline constexpr const char* HumanLike = "a-human-like-opponent";
 // An engine that plays for practical chances (#129): the rule (the moves that keep the evaluation, the user's replies
-// that lose, weighed by Maia when a network is there; no repetition, no dead draw, no material given back while it is
+// that lose, weighed by Maia-3 when it is there; no repetition, no dead draw, no material given back while it is
 // not worse), its time, where it serves (the Play page, "Play this position", the endgames' opponent).
 inline constexpr const char* PracticalChances   = "practical-chances";
 // An engine that leaves the user tactics to find (#216): when it leaves one (a contested game, moves 10 to 40, the

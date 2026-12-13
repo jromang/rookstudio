@@ -685,13 +685,15 @@ class Play {
     virtual void showPlayPage()                      = 0;
 };
 
-// The human-like opponent (#129): the Play page's band, chosen or proposed from the user's ratings (maia_play.hpp),
-// for the opponents that play like a human elsewhere (the endgames' defender).
+// The human-like opponent (#129): Maia-3's rating on the Play page (#252), chosen or proposed from the user's ratings
+// (maia_play.hpp), and the user's as Maia-3 is told it, for the opponents that play like a human elsewhere (the
+// endgames' defender).
 class HumanOpponent {
    public:
     virtual ~HumanOpponent() = default;
 
-    [[nodiscard]] virtual int humanBand() = 0;
+    [[nodiscard]] virtual int humanRating()         = 0;
+    [[nodiscard]] virtual int humanOpponentRating() = 0;
 };
 
 // The Openings page (mockup M3, board 2; view_repertoires.cpp) and its repertoires, which their training asks (#76):

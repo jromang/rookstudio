@@ -112,34 +112,65 @@ bool hexDigest(std::string_view s) {
            std::all_of(s.begin(), s.end(), [](unsigned char c) { return std::isdigit(c) || (c >= 'a' && c <= 'f'); });
 }
 
-// The catalogue's networks (#129): a set read whole, or left out.
+// A commit of a repository: 40 hexadecimal digits, small letters.
+bool commitName(std::string_view s) {
+    return s.size() == 40 &&
+           std::all_of(s.begin(), s.end(), [](unsigned char c) { return std::isdigit(c) || (c >= 'a' && c <= 'f'); });
+}
+
+// A model's name as its authors give it: "5M", "23M".
+bool modelName(std::string_view s) {
+    return !s.empty() && s.size() <= 12 &&
+           std::all_of(s.begin(), s.end(), [](unsigned char c) { return std::isalnum(c) || c == '-' || c == '.'; });
+}
+
+// The catalogue's networks (#129, #252): a set read whole, or left out. One another set replaced (Maia 1's, kept for
+// the programs before Maia-3) is left out too.
 std::optional<NetworkSet> networkSetOf(const nlohmann::json& n) {
-    if (!n.is_object()) return std::nullopt;
+    if (!n.is_object() || !text(n, "replaced_by").empty()) return std::nullopt;
     NetworkSet set;
     set.id      = text(n, "id");
     set.name    = text(n, "name");
+    set.host    = text(n, "host");
     set.repo    = text(n, "repo");
     set.licence = text(n, "licence");
     set.tag     = text(n, "tag");
-    if (!idName(set.id) || set.name.empty() || !repoName(set.repo) || set.licence.empty() || !assetName(set.tag))
+    set.authors = text(n, "authors");
+
+    const bool hugging = set.host == "huggingface";
+    if (!idName(set.id) || set.name.empty() || set.licence.empty() || (!hugging && !set.host.empty()))
         return std::nullopt;
+    if (!hugging && (!repoName(set.repo) || !assetName(set.tag))) return std::nullopt;
     const auto files = n.find("files");
     if (files == n.end() || !files->is_array() || files->empty()) return std::nullopt;
     for (const auto& f : *files) {
         if (!f.is_object()) return std::nullopt;
         NetworkFile file;
-        const auto band = f.find("band");
-        if (band == f.end() || !band->is_number_unsigned()) return std::nullopt;
-        file.band   = static_cast<int>(std::min<uint64_t>(band->get<uint64_t>(), 10000));
         file.asset  = text(f, "asset");
         file.size   = number(f, "size");
         file.sha256 = text(f, "sha256");
-        if (file.band <= 0 || !assetName(file.asset) || file.size == 0 || !hexDigest(file.sha256) ||
-            set.band(file.band))
+        if (!assetName(file.asset) || file.size == 0 || !hexDigest(file.sha256)) return std::nullopt;
+        if (hugging) {
+            // A model of a repository of its own, at a commit: each name once.
+            file.model    = text(f, "model");
+            file.repo     = text(f, "repo");
+            file.revision = text(f, "revision");
+            if (!modelName(file.model) || !repoName(file.repo) || !commitName(file.revision) || set.model(file.model))
+                return std::nullopt;
+        } else {
+            // A band of the release: each once.
+            const auto band = f.find("band");
+            if (band == f.end() || !band->is_number_unsigned()) return std::nullopt;
+            file.band = static_cast<int>(std::min<uint64_t>(band->get<uint64_t>(), 10000));
+            if (file.band <= 0 || set.band(file.band)) return std::nullopt;
+        }
+        if (std::any_of(set.files.begin(), set.files.end(),
+                        [&](const NetworkFile& o) { return o.asset == file.asset; }))
             return std::nullopt;
         set.files.push_back(std::move(file));
     }
-    std::sort(set.files.begin(), set.files.end(), [](const auto& a, const auto& b) { return a.band < b.band; });
+    std::stable_sort(set.files.begin(), set.files.end(),
+                     [&](const auto& a, const auto& b) { return hugging ? a.size < b.size : a.band < b.band; });
     return set;
 }
 
@@ -206,7 +237,15 @@ const NetworkSet* Catalogue::network(std::string_view id) const {
 }
 
 std::string NetworkSet::url(const NetworkFile& file) const {
+    if (host == "huggingface")
+        return fmt::format("https://huggingface.co/{}/resolve/{}/{}", file.repo, file.revision, file.asset);
     return fmt::format("https://github.com/{}/releases/download/{}/{}", repo, tag, file.asset);
+}
+
+std::string NetworkSet::source() const {
+    const auto& r     = host == "huggingface" && !files.empty() ? files.front().repo : repo;
+    const auto domain = host == "huggingface" ? "huggingface.co" : "github.com";
+    return fmt::format("{}/{}", domain, r.substr(0, r.find('/')));
 }
 
 uint64_t NetworkSet::bytes() const {
@@ -217,7 +256,13 @@ uint64_t NetworkSet::bytes() const {
 
 const NetworkFile* NetworkSet::band(int b) const {
     for (const auto& f : files)
-        if (f.band == b) return &f;
+        if (b > 0 && f.band == b) return &f;
+    return nullptr;
+}
+
+const NetworkFile* NetworkSet::model(std::string_view m) const {
+    for (const auto& f : files)
+        if (!f.model.empty() && f.model == m) return &f;
     return nullptr;
 }
 

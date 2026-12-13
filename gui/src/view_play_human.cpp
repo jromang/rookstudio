@@ -1,8 +1,10 @@
-// The human-like opponent (#129, mockup M28, Main and Human): the opponent's way of playing on the Play page (its
-// chips and what each does), the rating bands on the strength card in place of the slider, Maia's networks offered in
-// place where the band's is missing (Enter downloads the nine), and their card in the engine picker of the Engines
-// page, with their removal. The networks' files and their download are maia_play.hpp's; what leaves the machine: the
-// files asked of github.com, at the click (R16), nothing else.
+// The human-like opponent (#129, mockup M28; Maia-3 in place of Maia 1 since #252, mockup M31, Main and Picker): the
+// opponent's way of playing on the Play page (its chips and what each does), Maia-3's rating card in place of the
+// strength (a slider from 600 to 2600 by 50, ← → by 50, "At your level"), its thinking time, Maia-3 offered in place
+// while the profile has none (Enter downloads the 5M, then the same Enter plays), the practical chances' weighting,
+// and Maia-3's card in the engine picker of the Engines page (its models, Maia 1's networks no longer used and moved to
+// the trash once shown). The files and their download are maia_play.hpp's; what leaves the machine: the file asked of
+// huggingface.co, at the click (R16), nothing else.
 
 #include <algorithm>
 #include <cmath>
@@ -31,9 +33,15 @@ float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
 using ui::chip;
 using ui::wrapped;
 
-// "11.5 MB", "1.26 MB": decimal megabytes, the language's decimal mark.
+// "21 MB", "11.6 MB": decimal megabytes, the language's decimal mark.
 std::string megabytes(uint64_t bytes, int decimals) {
     return trf("{} MB", i18n::decimalText(static_cast<double>(bytes) / 1e6, decimals));
+}
+
+// A thinking time as the card says it: "0.4 s", "4.5 s", "1 min 05 s".
+std::string thinkText(int64_t ms) {
+    if (ms < 10000) return trf("{} s", i18n::decimalText(static_cast<double>(ms) / 1000.0, 1));
+    return ui::formatDuration(static_cast<double>(ms) / 1000.0);
 }
 
 void progressBar(float fraction, float width) {
@@ -56,10 +64,28 @@ void tip(const std::string& text) {
     ImGui::EndTooltip();
 }
 
+void title(const char* text, float scale = 1.0f) {
+    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * scale);
+    ImGui::TextUnformatted(text);
+    ImGui::PopFont();
+}
+
+// What a model of Maia-3 gives, as the picker's card says it (measured: #252's study and its first part, one core of
+// a release build); empty for a model this program does not describe.
+std::string modelText(const std::string& model) {
+    if (model == "5M")
+        return TR(
+            "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points "
+            "more often than Maia 1.");
+    if (model == "23M")
+        return TR("A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms.");
+    return {};
+}
+
 }  // namespace
 
 // ---------------------------------------------------------------------------
-// The band
+// The rating
 
 std::optional<int> App::lichessRapidRating() const {
     if (!lichess_account_ || !lichess_profile_.value) return std::nullopt;
@@ -68,42 +94,56 @@ std::optional<int> App::lichessRapidRating() const {
     return std::nullopt;
 }
 
-int App::humanBand() { return playBand(playSettings().band, ratingAgainstEngines(), lichessRapidRating()); }
+int App::humanRating() { return playMaiaRating(playSettings().band, ratingAgainstEngines(), lichessRapidRating()); }
 
-bool App::maiaPresent(int band) {
-    if (!maia_.bands) maia_.bands = maiaBands(storage_.root());
-    return std::find(maia_.bands->begin(), maia_.bands->end(), band) != maia_.bands->end();
+int App::humanOpponentRating() {
+    return maiaOpponentRating(ratingAgainstEngines(), lichessRapidRating(), humanRating());
 }
 
 // ---------------------------------------------------------------------------
-// The download
+// The models in the profile, and their download
 
-void App::downloadMaiaNetworks(std::vector<int> bands) {
+const catalogue::NetworkSet* App::maia3Catalogue() {
+    readPickerCatalogue(false);
+    return maia3Set(picker_.catalogue);
+}
+
+bool App::maia3Present() {
+    auto& m = maia_;
+    if (!m.used) {
+        m.used = maia3Used(storage_.root()).value_or(std::filesystem::path());
+        m.models.reset();
+    }
+    return !m.used->empty();
+}
+
+void App::downloadMaia3Model(const catalogue::NetworkFile& file) {
     auto& m = maia_;
     if (m.job.valid()) return;
-    readPickerCatalogue(false);
-    const auto* set = maiaSet(picker_.catalogue);
+    const auto* set = maia3Catalogue();
     if (!set) {
-        m.result       = TR("The catalogue has no Maia networks: try again once RookStudio has read it.");
+        m.result       = TR("The catalogue has no Maia-3 models: try again once RookStudio has read it.");
         m.result_error = true;
         return;
     }
     m.result.clear();
     m.result_error = false;
     m.result_file.clear();
-    m.removing = false;
-    m.progress = std::make_shared<NetworksProgress>();
-    m.cancel   = std::make_shared<std::atomic<bool>>(false);
-    m.job = std::async(std::launch::async,
-                       [profile = storage_.root(), set = *set, bands = std::move(bands), progress = m.progress,
-                        cancel = m.cancel] { return downloadMaia(profile, set, bands, progress.get(), cancel.get()); });
+    m.downloading = file.model;
+    m.progress    = std::make_shared<DownloadProgress>();
+    m.cancel      = std::make_shared<std::atomic<bool>>(false);
+    m.job         = std::async(std::launch::async,
+                               [profile = storage_.root(), set = *set, file, progress = m.progress, cancel = m.cancel] {
+                           return downloadMaia3(profile, set, file, progress.get(), cancel.get());
+                               });
 }
 
 void App::pollMaiaDownload() {
     auto& m = maia_;
     if (!isReady(m.job)) return;
     const auto r = m.job.get();
-    m.bands.reset();  // what is in the profile now
+    m.used.reset();  // what is in the profile now
+    m.models.reset();
     if (r.cancelled) {
         m.result       = TR("Stopped: what came is kept, the next try goes on from there.");
         m.result_error = false;
@@ -112,72 +152,42 @@ void App::pollMaiaDownload() {
         m.result_error = true;
         m.result_file  = r.net.path;
     } else {
-        m.result       = r.bands.size() == 1 ? trf("Maia {} is in your profile: its SHA-256 checked.", r.bands.front())
-                                             : trn("{} network is in your profile, each checked by its SHA-256.",
-                                                   "{} networks are in your profile, each checked by its SHA-256.",
-                                                   r.bands.size(), r.bands.size());
+        m.result       = trf("Maia-3 {} is in your profile: its SHA-256 checked.", r.model);
         m.result_error = false;
     }
 }
 
-void App::drawMaiaDownload(int band, bool enter, bool one) {
-    auto& m = maia_;
-    readPickerCatalogue(false);
-    const auto* set = maiaSet(picker_.catalogue);
+void App::drawMaia3Download(const catalogue::NetworkFile* file, bool enter) {
+    auto& m         = maia_;
+    const auto* set = maia3Catalogue();
     if (!set) return;
+    pollMaiaDownload();
     if (m.job.valid()) {
         if (ImGui::Button(TR("Cancel##maia"))) *m.cancel = true;
         ImGui::SameLine();
-        progressBar(static_cast<float>(m.progress->fraction()),
-                    std::max(px(80), ImGui::GetContentRegionAvail().x * 0.3f));
+        const auto size = m.progress->size.load();
+        const float fraction =
+            size > 0 ? static_cast<float>(static_cast<double>(m.progress->bytes.load()) / static_cast<double>(size))
+                     : 0.0f;
+        progressBar(fraction, std::max(px(80), ImGui::GetContentRegionAvail().x * 0.3f));
         ImGui::SameLine();
         ImGui::AlignTextToFramePadding();
-        ImGui::TextDisabled("%s", trf("Maia {} · downloaded at {} %, each file checked", m.progress->band.load(),
-                                      static_cast<int>(m.progress->fraction() * 100))
+        ImGui::TextDisabled("%s", trf("Maia-3 {} · downloaded at {} %, checked on arrival", m.downloading,
+                                      static_cast<int>(fraction * 100))
                                       .c_str());
-    } else if (one) {
-        // The band's network alone, as the practical chances weigh with it (#129).
-        const auto* file = set->band(band);
-        if (file && !maiaPresent(band)) {
-            const bool pressed = enter && keyboard::plain() && keyboard::enterPressed();
-            if (ui::primaryButton(
-                    fmt::format("{}###maia_one", trf("Download it · {}", megabytes(file->size, 2))).c_str()) ||
-                pressed)
-                downloadMaiaNetworks({band});
+    } else if (file && !std::filesystem::is_regular_file(maia3File(storage_.root(), *file))) {
+        const bool pressed = enter && keyboard::plain() && keyboard::enterPressed();
+        const auto label   = enter ? fmt::format("{} · {}", TR("Download"), TR("Enter"))
+                                   : trf("Download · {}", megabytes(file->size, 0));
+        if (ui::primaryButton(fmt::format("{}###maia_download", label).c_str()) || pressed) downloadMaia3Model(*file);
+        if (enter) {
             ImGui::SameLine();
             ImGui::AlignTextToFramePadding();
-            ImGui::TextDisabled("%s", enter ? TR("Enter") : "");
-            ImGui::PushTextWrapPos();
-            wrapped(trf("From github.com/{}, nothing else is sent.", set->repo.substr(0, set->repo.find('/'))), true);
-            ImGui::PopTextWrapPos();
+            ImGui::TextDisabled("%s", TR("then Play, with the same Enter"));
         }
-    } else {
-        std::vector<int> missing;
-        for (const auto& f : set->files)
-            if (!maiaPresent(f.band)) missing.push_back(f.band);
-        uint64_t left = 0;
-        for (const int b : missing) left += set->band(b) ? set->band(b)->size : 0;
-        if (!missing.empty()) {
-            const auto nine = missing.size() == set->files.size()
-                                  ? trf("Download the nine · {}", megabytes(set->bytes(), 1))
-                                  : trn("Download the {} missing · {}", "Download the {} missing · {}", missing.size(),
-                                        missing.size(), megabytes(left, 1));
-            const bool pressed = enter && keyboard::plain() && keyboard::enterPressed();
-            if (ui::primaryButton(fmt::format("{}###maia_all", nine).c_str()) || pressed) downloadMaiaNetworks(missing);
-            const auto* one = set->band(band);
-            if (one && !maiaPresent(band)) {
-                ImGui::SameLine();
-                if (ImGui::Button(
-                        fmt::format("{}###maia_one", trf("Only {} · {}", band, megabytes(one->size, 2))).c_str()))
-                    downloadMaiaNetworks({band});
-            }
-            ImGui::SameLine();
-            ImGui::AlignTextToFramePadding();
-            ImGui::TextDisabled("%s", enter ? TR("Enter") : "");
-            ImGui::PushTextWrapPos();
-            wrapped(trf("From github.com/{}, nothing else is sent.", set->repo.substr(0, set->repo.find('/'))), true);
-            ImGui::PopTextWrapPos();
-        }
+        ImGui::PushTextWrapPos();
+        wrapped(trf("From {}, nothing else is sent.", set->source()), true);
+        ImGui::PopTextWrapPos();
     }
     if (!m.job.valid() && !m.result.empty()) {
         ImGui::PushTextWrapPos();
@@ -187,6 +197,33 @@ void App::drawMaiaDownload(int band, bool enter, bool one) {
         if (m.result_error) ui::pathTooltip(m.result_file);
         ImGui::PopTextWrapPos();
     }
+}
+
+void App::drawMaiaOffer(bool enter) {
+    const auto* set = maia3Catalogue();
+    if (!set) return;
+    const auto* file = maia3Default(*set);
+    if (!file) return;
+    ui::beginTinted("##maia_offer", ui::ACCENT);
+    ImGui::PushTextWrapPos();
+    if (!maia3Present() || maia_.job.valid()) {
+        title(TR("Maia-3 is downloaded once"));
+        wrapped(trf("The {} model: {}, {}, from its authors' page ({}) on Hugging Face, checked on arrival; never "
+                    "shipped with the program. No graphics card needed.",
+                    file->model, megabytes(file->size, 0), set->licence, set->authors),
+                true);
+    }
+    ImGui::PopTextWrapPos();
+    drawMaia3Download(file, enter);
+    ImGui::PushTextWrapPos();
+    if (set->files.size() > 1) {
+        const auto& larger = set->files.back();
+        wrapped(trf("A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines.",
+                    larger.model, megabytes(larger.size, 0)),
+                true);
+    }
+    ImGui::PopTextWrapPos();
+    ui::endTinted();
 }
 
 // ---------------------------------------------------------------------------
@@ -231,66 +268,85 @@ void App::drawPlayWay(PlaySettings& s, bool& changed) {
         ui::topic(way_topic(w.way));  // after its tooltip, which it ends with "F1: more in the guide"
     }
     ImGui::PushTextWrapPos();
-    wrapped(trf(playWayInfo(s.way).text, humanBand()));
+    wrapped(TR(playWayInfo(s.way).text));
     ImGui::PopTextWrapPos();
     if (s.way == PlayWay::Tactics) drawPlayTactics(s, changed);  // the kind and how many (#216)
 }
 
-void App::drawPlayBands(PlaySettings& s, bool& changed) {
+void App::drawPlayHumanRating(PlaySettings& s, bool& changed) {
     const ui::TopicRegion topic(guide::topics::HumanLike);
     ui::beginCard("##play_strength");
-    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
-    ImGui::TextUnformatted(TR("Its strength"));
-    ImGui::PopFont();
-    const int band = humanBand();
-    // At your level (#217, point 17): the band nearest the rating, following it; a band's chip leaves it.
-    drawPlayBandLevelChip(s, changed);
-    for (const int b : MAIA_BANDS) {
-        const auto label = std::to_string(b);
-        ui::sameLineOrWrap(ImGui::CalcTextSize(label.c_str()).x + px(24), px(4));
-        if (chip(label.c_str(), b == band, fmt::format("play_band{}", b).c_str()) && (b != band || s.band == 0)) {
-            s.band  = b;
-            changed = true;
-        }
-        if (!maiaPresent(b)) tip(trf("Maia {}: not in your profile yet.", b));
+    const int rating = humanRating();
+    // Its rating, large, and what it is.
+    ImGui::AlignTextToFramePadding();
+    title(TR("Its rating"));
+    ImGui::SameLine(0, px(10));
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+    title(std::to_string(rating).c_str(), 1.5f);
+    ImGui::PopStyleColor();
+    ImGui::SameLine(0, px(10));
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", trf("a Lichess blitz rating, from {} to {}", MAIA_RATING_LOW, MAIA_RATING_HIGH).c_str());
+    // The slider, by 50; ← and → by 50 too, unless a field is typed in.
+    int value = rating;
+    ImGui::SetNextItemWidth(-1);
+    const bool moved   = ImGui::SliderInt("##maia_rating", &value, MAIA_RATING_LOW, MAIA_RATING_HIGH, "");
+    const bool focused = ImGui::IsItemFocused();
+    tip(trf("The rating, by {}: ← and → move it by {} too.", MAIA_RATING_STEP, MAIA_RATING_STEP));
+    const auto& io = ImGui::GetIO();
+    int step       = 0;
+    if (!io.WantTextInput && keyboard::plain() && (focused || !ImGui::IsAnyItemActive())) {
+        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow)) step = -1;
+        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow)) step = 1;
     }
-    // Where the band proposed comes from.
+    if (step != 0) {
+        s.band  = maiaRating(rating + step * MAIA_RATING_STEP);
+        changed = true;
+    } else if (moved && maiaRating(value) != rating) {
+        s.band  = maiaRating(value);
+        changed = true;
+    }
+    // At your level (#217, point 17): the rating proposed, which follows the user's.
+    drawPlayHumanLevelChip(s, changed);
+    ImGui::SameLine(0, px(8));
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("%s", trf("or the slider; ← → by {} on the keyboard", MAIA_RATING_STEP).c_str());
+    ImGui::PushTextWrapPos();
+    // Its opponent's rating (point 5).
     const auto engines = ratingAgainstEngines();
     const auto rapid   = lichessRapidRating();
-    const int proposed = proposedBand(engines, rapid);
-    std::string from   = engines ? trf("The band nearest your rating against engines ({}), else your Lichess rapid "
-                                       "rating, else 1500.",
-                                       *engines)
-                         : rapid ? trf("The band nearest your rating against engines, else your Lichess rapid rating "
-                                       "({}), else 1500.",
-                                       *rapid)
-                                 : std::string(TR("The band nearest your rating against engines, else your Lichess "
-                                                  "rapid rating, else 1500."));
-    if (s.band != 0 && s.band != proposed) from += " " + trf("Proposed: {}; a chip chose {}.", proposed, s.band);
-    ImGui::PushTextWrapPos();
-    wrapped(from + " " +
-                TR("These are Lichess ratings: those of the players whose games each band learnt from. Since it does "
-                   "not search, the time control makes it neither stronger nor weaker."),
+    wrapped(engines ? trf("It knows yours too: your rating against engines ({}) is given to it as its opponent's.",
+                          *engines)
+            : rapid ? trf("It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until "
+                          "you have a rating against engines.",
+                          *rapid)
+                    : trf("It knows yours too: your rating against engines (else your Lichess rapid rating) is given "
+                          "to it as its opponent's; until you have one, its own ({}).",
+                          rating),
             true);
     ImGui::PopTextWrapPos();
-    // Its network missing: offered here, in place (R7, R13).
-    if (!maiaPresent(band)) {
-        ImGui::Dummy(ImVec2(0, px(2)));
-        ui::beginTinted("##maia_offer", ui::ACCENT);
-        ImGui::PushTextWrapPos();
-        ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
-        wrapped(trf("Maia {} is not in your profile yet", band));
-        ImGui::PopFont();
-        wrapped(TR("Nine small networks, one a Lichess rating band, from their authors' release (CSSLab, GPL-3.0): "
-                   "downloaded once with your agreement, each file checked by its SHA-256, kept in your profile; "
-                   "never shipped with the program. No graphics card needed."),
-                true);
-        ImGui::PopTextWrapPos();
-        drawMaiaDownload(band, playLock().empty());  // Enter downloads the nine
-        ui::endTinted();
-    } else if (!maia_.result.empty() || maia_.job.valid()) {
-        drawMaiaDownload(band, false);  // the other bands still coming, or how the download ended
-    }
+    ui::endCard();
+}
+
+void App::drawPlayHumanTime(const PlaySettings& s) {
+    const ui::TopicRegion topic(guide::topics::HumanLike);
+    ui::beginCard("##play_think");
+    title(TR("Its thinking time"));
+    ImGui::PushTextWrapPos();
+    wrapped(
+        TR("Like a player: quickly when its move goes without saying, longer when it hesitates between several, "
+           "from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus "
+           "most of its increment); less in the first six moves, and varied from one move to the next."));
+    // What that gives at the time control chosen, its clock full, past the first moves.
+    const auto clock  = playClocks(s, true)[1];
+    const auto full   = clockStartMs(clock);
+    const auto sure   = humanThinkMs(clock, 0, full, 1.0, HUMAN_THINK_OPENING + 1, 1.0);
+    const auto unsure = humanThinkMs(clock, 0, full, 0.0, HUMAN_THINK_OPENING + 1, 1.0);
+    wrapped(trf("At {}: about {} for a move it is sure of, up to {} when it hesitates.", timeControlText(clock),
+                thinkText(sure), thinkText(unsure)),
+            true);
+    wrapped(TR("Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."), true);
+    ImGui::PopTextWrapPos();
     ui::endCard();
 }
 
@@ -307,11 +363,12 @@ void App::drawPlayChances(const EngineEntry& engine, bool enter) {
     wrapped(
         TR("Full strength: it does not try to play worse, only to choose, among the moves that are as good, the "
            "hardest one for you."));
-    const int band    = humanBand();
-    const bool weighs = maiaPresent(band);
+    const int rating  = humanRating();
+    const bool weighs = maia3Present();
     if (weighs)
-        wrapped(trf("Your replies are weighed by Maia {}: each by the share of the players of {} who would play it.",
-                    band, band),
+        wrapped(trf("Your replies are weighed by Maia-3 at {}: each by the share of the players of {} who would play "
+                    "it.",
+                    rating, rating),
                 true);
     wrapped(TR("Its time: what it would take for the move anyway, a third to find the moves as good as its best (10 "
                "lines at most), the rest to weigh your replies to 8 of them at most; with 5 pieces or fewer and the "
@@ -329,22 +386,23 @@ void App::drawPlayChances(const EngineEntry& engine, bool enter) {
         ImGui::PopStyleColor();
     }
     ImGui::PopTextWrapPos();
-    // Without the band's network each reply counts one, and a direct threat weighs too much (a pawn attacking a
-    // knight: 39 replies of 42 "losing"): the network offered in place, as the human-like opponent offers it (R7,
-    // R13). Nothing is downloaded before that gesture.
-    if (!weighs) {
+    // Without Maia-3 each reply counts one, and a direct threat weighs too much (a pawn attacking a knight: 39 replies
+    // of 42 "losing"): Maia-3 offered in place, as the human-like opponent offers it (R7, R13). Nothing is downloaded
+    // before that gesture.
+    const auto* set = maia3Catalogue();
+    if (!weighs && set && maia3Default(*set)) {
         ImGui::Dummy(ImVec2(0, px(2)));
         ui::beginTinted("##chances_maia", ui::ACCENT);
         ImGui::PushTextWrapPos();
         wrapped(
-            trf("Weighed by Maia {}, your replies count by how often players of your level play them; without it "
-                "each counts one, and a direct threat weighs too much.",
-                band));
+            trf("Weighed by Maia-3 at your rating ({}), your replies count by how often players of your level play "
+                "them; without it each counts one, and a direct threat weighs too much.",
+                rating));
         ImGui::PopTextWrapPos();
-        drawMaiaDownload(band, enter, true);
+        drawMaia3Download(maia3Default(*set), enter);
         ui::endTinted();
     } else if (!maia_.result.empty() || maia_.job.valid()) {
-        drawMaiaDownload(band, false, true);  // how the download ended
+        drawMaia3Download(nullptr, false);  // how the download ended
     }
     ui::endCard();
 }
@@ -352,8 +410,11 @@ void App::drawPlayChances(const EngineEntry& engine, bool enter) {
 void App::chancesSetup(BoardMatchSetup& setup) {
     auto& c = setup.chances;
     c.on    = true;
-    // The user's replies weighed by the band's network, when it is in the profile; nothing is downloaded for it.
-    if (const int band = humanBand(); maiaPresent(band)) c.maia = maiaNetwork(storage_.root(), band);
+    // The user's replies weighed by Maia-3 at their rating, when it is in the profile; nothing is downloaded for it.
+    if (maia3Present()) {
+        c.maia        = maia3Network(storage_.root());
+        c.maia_rating = humanRating();
+    }
     // The disk's tables, from the game's thread under their lock: not while a tournament of this process holds them.
     const auto paths = endgameTablesPaths();
     if (!paths.empty() && diskTablesPieces() >= 3) {
@@ -371,114 +432,147 @@ void App::chancesSetup(BoardMatchSetup& setup) {
 
 void App::drawMaiaPickerCard() {
     const ui::TopicRegion topic(guide::topics::HumanLike);
-    readPickerCatalogue(false);
-    const auto* set = maiaSet(picker_.catalogue);
+    const auto* set = maia3Catalogue();
     if (!set) return;
     auto& m = maia_;
     pollMaiaDownload();
+    (void)maia3Present();
+    if (!m.models) {
+        m.models.emplace();
+        for (const auto* f : maia3Models(storage_.root(), *set)) m.models->push_back(f->model);
+    }
+    if (!m.maia1) m.maia1 = maia1Networks(storage_.root());
     ImGui::PushStyleColor(ImGuiCol_ChildBg, ImGui::ColorConvertU32ToFloat4(ui::CARD_BG));
     ImGui::PushStyleColor(ImGuiCol_Border, ImGui::ColorConvertU32ToFloat4(ui::ACCENT));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(px(14), px(12)));
     ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, px(10));
-    if (m.scroll) {
-        ImGui::SetScrollHereY(0.0f);
-        m.scroll = false;
+    if (m.scroll > 0) {
+        ImGui::SetScrollHereY(0.0f);  // a few frames: the engines' cards above it take their height first
+        --m.scroll;
     }
     ImGui::BeginChild("##maia_card", ImVec2(0, 0),
                       ImGuiChildFlags_Borders | ImGuiChildFlags_AlwaysUseWindowPadding | ImGuiChildFlags_AutoResizeY,
                       ImGuiWindowFlags_NoScrollbar);
-    // Its name and what it is, its source and licence at the right.
-    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase * 1.08f);
-    ImGui::TextUnformatted(set->name.c_str());
-    ImGui::PopFont();
+    // Its name, its authors and licence, what it is.
+    title(set->name.c_str(), 1.08f);
     ImGui::SameLine();
-    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s",
-                       trf("human-like moves, from {} to {}", set->files.front().band, set->files.back().band).c_str());
-    const auto source = fmt::format("{} · {} · {}", set->repo.substr(0, set->repo.find('/')), set->licence, set->tag);
-    ImGui::SameLine(
-        std::max(ImGui::GetCursorPosX(), ImGui::GetContentRegionMax().x - ImGui::CalcTextSize(source.c_str()).x));
-    ImGui::TextColored(ui::MUTED4, "%s", source.c_str());
-    ImGui::PushTextWrapPos(0);
-    ImGui::TextUnformatted(
-        TR("Nine small networks, one a Lichess rating band, each learnt from the games of its band's "
-           "players: it plays the move one of them would play, mistakes included, and the same "
-           "move every time in the same position."));
-    ImGui::PopTextWrapPos();
-    // The bands, their sizes, those in the profile.
-    const int columns = std::max(
-        1, std::min(static_cast<int>(set->files.size()), static_cast<int>(ImGui::GetContentRegionAvail().x / px(62))));
-    if (ImGui::BeginTable("##maia_bands", columns, ImGuiTableFlags_SizingStretchSame)) {
+    ImGui::TextColored(ui::MUTED4, "%s",
+                       trf("{} · {} · an opponent that plays as Lichess players do, from {} to {}", set->authors,
+                           set->licence, MAIA_RATING_LOW, MAIA_RATING_HIGH)
+                           .c_str());
+    // Its models: their size, what each gives, downloaded and used, or their download.
+    const auto used = m.used && !m.used->empty() ? m.used->filename().string() : std::string();
+    if (ImGui::BeginTable("##maia_models", 4, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersInnerH)) {
+        ImGui::TableSetupColumn(TR("Model"), ImGuiTableColumnFlags_WidthFixed, px(64));
+        ImGui::TableSetupColumn(TR("Size"), ImGuiTableColumnFlags_WidthFixed, px(64));
+        ImGui::TableSetupColumn(TR("What it gives"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+        ImGui::TableSetupColumn("##maia_state", ImGuiTableColumnFlags_WidthFixed, px(170));
+        ImGui::TableHeadersRow();
         for (const auto& f : set->files) {
+            ImGui::PushID(f.asset.c_str());
+            ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            const bool have = maiaPresent(f.band);
-            const auto at   = ImGui::GetCursorScreenPos();
-            const float w   = ImGui::GetContentRegionAvail().x;
-            const float h   = ImGui::GetTextLineHeight() * 2 + px(8);
-            ImGui::GetWindowDrawList()->AddRectFilled(
-                at, ImVec2(at.x + w, at.y + h),
-                have ? ui::mix(ui::GOOD, ui::CARD_BG, 0.85f) : ui::mix(ui::ACCENT, ui::CARD_BG, 0.88f), px(6));
-            const auto top    = std::to_string(f.band);
-            const auto bottom = have ? std::string(TR("in your profile")) : megabytes(f.size, 2);
-            ImGui::SetCursorScreenPos(ImVec2(at.x + (w - ImGui::CalcTextSize(top.c_str()).x) / 2, at.y + px(4)));
-            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", top.c_str());
-            ImGui::SetCursorScreenPos(ImVec2(at.x + (w - ImGui::CalcTextSize(bottom.c_str()).x) / 2,
-                                             at.y + px(4) + ImGui::GetTextLineHeight()));
-            ImGui::TextColored(ui::MUTED4, "%s", bottom.c_str());
-            ImGui::SetCursorScreenPos(ImVec2(at.x, at.y + h + px(2)));
-            ImGui::Dummy(ImVec2(w, 0));
+            ImGui::AlignTextToFramePadding();
+            title(f.model.c_str());
+            ImGui::TableNextColumn();
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(megabytes(f.size, 0).c_str());
+            ImGui::TableNextColumn();
+            ImGui::PushTextWrapPos(0);
+            ImGui::TextUnformatted(modelText(f.model).c_str());
+            ImGui::PopTextWrapPos();
+            ImGui::TableNextColumn();
+            const bool have = std::find(m.models->begin(), m.models->end(), f.model) != m.models->end();
+            if (have) {
+                ImGui::AlignTextToFramePadding();
+                ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::GOOD), "%s",
+                                   used == f.asset ? TR("Downloaded · used") : TR("Downloaded"));
+                if (used != f.asset) tip(TR("A larger model is in your profile: it plays."));
+            } else if (m.job.valid() && m.downloading == f.model) {
+                ImGui::AlignTextToFramePadding();
+                ImGui::TextDisabled("%s", TR("Downloading…"));
+            } else {
+                ImGui::BeginDisabled(m.job.valid());
+                if (ImGui::Button(TR("Download##maia_model"))) downloadMaia3Model(f);
+                ImGui::EndDisabled();
+                tip(trf("From {}, at the revision RookStudio names, checked by its SHA-256; nothing else is sent.",
+                        set->source()));
+            }
+            ImGui::PopID();
         }
         ImGui::EndTable();
     }
     ImGui::PushTextWrapPos(0);
     ImGui::TextColored(ui::MUTED4, "%s",
-                       trf("{} in all · each file checked by its SHA-256 · kept in your profile · no graphics card "
-                           "needed",
-                           megabytes(set->bytes(), 1))
-                           .c_str());
+                       TR("The model used: the largest downloaded. The weights come from their authors' page on "
+                          "Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with "
+                          "RookStudio, which computes them with its own code. No graphics card needed."));
     ImGui::PopTextWrapPos();
-    // Its download, or what the profile has and its removal (R5: what goes said before it goes).
-    const auto have = maia_.bands ? *maia_.bands : maiaBands(storage_.root());
-    if (m.removing) {
-        ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
-        ImGui::PushTextWrapPos(0);
-        wrapped(trn("Delete the {} network from your profile ({})? It can be downloaded again.",
-                    "Delete the {} networks from your profile ({})? They can be downloaded again.", have.size(),
-                    have.size(), megabytes(maiaBytes(storage_.root()), 1)));
-        ui::pathTooltip(maiaFolder(storage_.root()));
-        ImGui::PopTextWrapPos();
-        ImGui::PopStyleColor();
-        if (ImGui::Button(TR("Delete them##maia"))) {
-            std::string error;
-            if (!removeMaiaNetworks(storage_.root(), error)) {
-                m.result       = trf("Cannot delete the networks: {}", error);
-                m.result_error = true;
-            } else {
-                m.result       = TR("The networks are deleted from your profile.");
-                m.result_error = false;
-            }
-            m.bands.reset();
-            m.removing = false;
-        }
-        ImGui::SameLine();
-        if (ImGui::Button(TR("Keep them##maia")) || ImGui::IsKeyPressed(ImGuiKey_Escape)) m.removing = false;
-    } else {
-        drawMaiaDownload(have.empty() ? MAIA_DEFAULT_BAND : humanBand(), false);
-        if (!have.empty() && !m.job.valid()) {
-            if (have.size() == set->files.size()) {
-                ImGui::BeginDisabled();
-                ImGui::Button(TR("In your profile##maia"));
-                ImGui::EndDisabled();
-                ImGui::SameLine();
-            }
-            if (ImGui::Button(TR("Remove…##maia"))) m.removing = true;
-            tip(
-                TR("The networks deleted from your profile, after a word on what goes; the human-like opponent then "
-                   "offers them again."));
-        }
-    }
+    // A download under way, or how it (or the removal of Maia 1's networks) ended.
+    if (m.job.valid() || !m.result.empty()) drawMaia3Download(nullptr, false);
     ImGui::EndChild();
     ImGui::PopStyleVar(2);
     ImGui::PopStyleColor(2);
+    // Maia 1's networks, no longer used (point 7).
+    if (!m.maia1->empty()) {
+        ImGui::Dummy(ImVec2(0, px(6)));
+        drawMaia1Removal();
+        if (m.show_remove > 0) {
+            ImGui::SetScrollHereY(1.0f);  // the picker's: the card's end in view
+            --m.show_remove;
+        }
+    }
+}
+
+void App::drawMaia1Removal() {
+    auto& m = maia_;
+    ui::beginCard("##maia1_card");
+    ImGui::PushTextWrapPos(0);
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+    title(TR("Maia 1's networks, which are no longer used"));
+    ImGui::PopStyleColor();
+    uint64_t bytes = 0;
+    for (const auto& n : *m.maia1) bytes += n.bytes;
+    wrapped(
+        trn("{} network of Maia 1 ({}), downloaded before Maia-3: RookStudio no longer uses it. Your games against "
+            "“Maia 1500” stay as they are in your databases.",
+            "{} networks of Maia 1 ({}), downloaded before Maia-3: RookStudio no longer uses them. Your games "
+            "against “Maia 1500” stay as they are in your databases.",
+            m.maia1->size(), m.maia1->size(), megabytes(bytes, 1)));
+    if (!m.removing) {
+        if (ImGui::Button(TR("Remove them…##maia1"))) {
+            m.removing    = true;
+            m.show_remove = 10;  // the files and the buttons brought into view once drawn
+        }
+        ImGui::SameLine();
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("%s", TR("shows the files and their size before moving them to the trash"));
+    } else {
+        // What goes, said before it goes (R5): each file and its size, then the trash.
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::WARN);
+        wrapped(TR("To the trash, the folder networks/maia of your profile and its files:"));
+        ImGui::PopStyleColor();
+        ui::pathTooltip(maia1Folder(storage_.root()));
+        for (const auto& n : *m.maia1)
+            ImGui::TextDisabled("%s",
+                                fmt::format("{} · {}", n.file.filename().string(), megabytes(n.bytes, 2)).c_str());
+        if (ImGui::Button(TR("Move them to the trash##maia1"))) {
+            std::string error;
+            if (!removeMaia1Networks(storage_.root(), error)) {
+                m.result       = trf("Maia 1's networks stay where they are: {}", error);
+                m.result_error = true;
+            } else {
+                m.result       = TR("Maia 1's networks are in the trash, where they can be put back from.");
+                m.result_error = false;
+            }
+            m.maia1.reset();
+            m.removing = false;
+        }
+        ImGui::SameLine();
+        if (ImGui::Button(TR("Keep them##maia1")) || ImGui::IsKeyPressed(ImGuiKey_Escape)) m.removing = false;
+    }
+    ImGui::PopTextWrapPos();
+    ui::endCard();
 }
 
 }  // namespace fcg

@@ -1875,18 +1875,21 @@ class App {
     void drawPlayEngine();
     void drawPlayOpponent(PlaySettings& s, bool& changed);
     void drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& changed);
-    // The human-like opponent (#129, mockup M28, points 1 to 4; view_play_human.cpp): the way of playing's chips on
-    // the opponent's card; the rating bands on the strength card in place of the slider, Maia's networks offered there
-    // when the band's is missing (Enter downloads the nine); the band a game is played at (the one chosen, else the
-    // one proposed from the user's ratings); the networks' download, from there or the engine picker's card, and
-    // their removal from it.
+    // The human-like opponent (#129, mockup M28; Maia-3 since #252, mockup M31; view_play_human.cpp): the way of
+    // playing's chips on the opponent's card; its rating's card in place of the strength (the slider from 600 to 2600
+    // by 50, ← → by 50, "At your level"), its thinking time's; Maia-3 offered in place while the profile has none
+    // (Enter downloads the 5M, then plays); the rating a game is played at (the one chosen, else the one proposed from
+    // the user's ratings) and the user's as Maia-3 is told it; the download, from there or the engine picker's card;
+    // Maia 1's networks there, no longer used, moved to the trash once shown.
     void drawPlayWay(PlaySettings& s, bool& changed);
-    void drawPlayBands(PlaySettings& s, bool& changed);
+    void drawPlayHumanRating(PlaySettings& s, bool& changed);
+    void drawPlayHumanTime(const PlaySettings& s);
+    void drawMaiaOffer(bool enter);
     // An engine playing for practical chances (#129, point 5; view_play_human.cpp): the strength card says it plays at
-    // full strength, how the user's replies are weighed and its time. Its game's setup: the band's network when it is
-    // in the profile, the disk's tables when there are some (`chances_tables_off_` set while a tournament of this
-    // process holds them).
-    // Without the band's network, it is offered there in place (Enter downloads it, `enter`).
+    // full strength, how the user's replies are weighed and its time. Its game's setup: Maia-3 at the user's rating
+    // when it is in the profile, the disk's tables when there are some (`chances_tables_off_` set while a tournament of
+    // this process holds them).
+    // Without Maia-3, it is offered there in place (Enter downloads it, `enter`).
     void drawPlayChances(const EngineEntry& engine, bool enter);
     void chancesSetup(BoardMatchSetup& setup);
     // An engine leaving the user tactics (#216, mockup M28, Chances; view_play_tactics.cpp): the way's chips (the kind,
@@ -1902,24 +1905,35 @@ class App {
     void tacticsDemoEnd(const std::string& file);
     std::shared_ptr<std::atomic<bool>> chances_tables_off_ = std::make_shared<std::atomic<bool>>(false);
     [[nodiscard]] std::optional<int> lichessRapidRating() const;
-    [[nodiscard]] int humanBand();
-    [[nodiscard]] bool maiaPresent(int band);
-    void downloadMaiaNetworks(std::vector<int> bands);
+    // Maia-3's rating on the Play page (chosen, else proposed), and the user's as it is told it (point 5).
+    [[nodiscard]] int humanRating();
+    [[nodiscard]] int humanOpponentRating();
+    // Maia-3 in the profile (a model), and the catalogue's set (the profile's catalogue, else the program's).
+    [[nodiscard]] bool maia3Present();
+    [[nodiscard]] const catalogue::NetworkSet* maia3Catalogue();
+    void downloadMaia3Model(const catalogue::NetworkFile& file);
     void pollMaiaDownload();
-    // The download's buttons (the nine, `band` alone), its progress and how it ended; with `enter`, Enter downloads the
-    // nine (said beside them). `one`: `band` alone offered, Enter downloading it (the practical chances' weights).
-    void drawMaiaDownload(int band, bool enter, bool one = false);
+    // The download of `file` offered (none: only what follows): its button (Enter with `enter`, said beside it), its
+    // progress and how it ended.
+    void drawMaia3Download(const catalogue::NetworkFile* file, bool enter);
     void drawMaiaPickerCard();
+    void drawMaia1Removal();
     struct MaiaState {
-        std::shared_ptr<NetworksProgress> progress;
+        std::shared_ptr<DownloadProgress> progress;
         std::shared_ptr<std::atomic<bool>> cancel;
         std::future<NetworksDownload> job;
-        std::string result;  // how the last download (or removal) ended
+        std::string downloading;  // the model being downloaded ("5M")
+        std::string result;       // how the last download (or removal) ended
         bool result_error = false;
         std::filesystem::path result_file;
-        bool removing = false;                  // "Remove…" clicked: the networks to delete said, Remove or Keep
-        std::optional<std::vector<int>> bands;  // in the profile, read again after a change
-        bool scroll = false;                    // the picker brought to the card (--focus engines-maia)
+        std::optional<std::vector<std::string>> models;  // the models in the profile, read again after a change
+        std::optional<std::filesystem::path> used;       // the file that plays
+        // Maia 1's networks (point 7): those in the profile, read again after a change; "Remove them…" clicked, the
+        // files shown with Move them to the trash or Keep them.
+        std::optional<std::vector<OldNetwork>> maia1;
+        bool removing   = false;
+        int show_remove = 0;  // the frames the preview is brought into view
+        int scroll      = 0;  // the frames the picker is brought to the card (--focus engines-maia)
     } maia_;
     void drawPlayOpenings(PlaySettings& s, bool& changed);
     void drawPlayYou(PlaySettings& s, bool& changed);
@@ -2097,7 +2111,7 @@ class App {
     [[nodiscard]] Strength playStrength(const PlaySettings& s, const EngineEntry* engine);
     void drawPlayRatingCard(PlaySettings& s, const EngineEntry* engine, bool& changed);
     void drawPlayLevelChip(PlaySettings& s, const EngineEntry& engine, bool& changed);
-    void drawPlayBandLevelChip(PlaySettings& s, bool& changed);
+    void drawPlayHumanLevelChip(PlaySettings& s, bool& changed);
     void drawPlayHistory();
     void drawRatedEnd();  // the end of a game that counted, or was to count
     void openRatedGame(std::size_t index);

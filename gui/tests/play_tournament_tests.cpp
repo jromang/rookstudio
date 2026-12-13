@@ -3,8 +3,9 @@
 // bye), the standings and their tie-breaks by hand, its file written, read back, missing or damaged, the user's next
 // game and what a round waits for, the counting rule and the PGN tags of its games, giving it up; and whole
 // tournaments played with the mock engines, the user played by the test as the human side, the engines' games in the
-// background by the Play page's game loop (a variant's with the variant mock engine, a Maia band computed as the Play
-// page's human-like opponent), an engine that crashes losing its game, a game on Lichess holding them.
+// background by the Play page's game loop (a variant's with the variant mock engine, Maia-3 at a rating computed as the
+// Play page's human-like opponent), an engine that crashes losing its game, a game on Lichess holding them; a
+// tournament begun with Maia 1 going on with Maia-3 at the same ratings.
 
 #include <doctest/doctest.hpp>
 
@@ -22,7 +23,7 @@
 
 #include "board_game.hpp"
 #include "engine_play.hpp"
-#include "maia_net.hpp"
+#include "maia3_net.hpp"
 #include "maia_play.hpp"
 #include "mock_engines.hpp"
 #include "play_rating.hpp"
@@ -114,11 +115,11 @@ TourEngines::Seat mockSeat(const TourPlayer& p, const std::string& cmd) {
     return s;
 }
 
-std::shared_ptr<const study::MaiaNet> tinyNet() {
+std::shared_ptr<const study::Maia3Net> tinyNet() {
     std::string error;
-    auto net = study::MaiaNet::read(fcg::test::tinyMaiaNet({}), error);
+    auto net = study::Maia3Net::read(fcg::test::maia3Checkpoint(fcg::test::tinyMaia3({})), error);
     REQUIRE_MESSAGE(net, error);
-    return std::make_shared<const study::MaiaNet>(std::move(*net));
+    return std::make_shared<const study::Maia3Net>(std::move(*net));
 }
 
 // The user's game `index` played by the test as the human side against the mock engine (`cmd`) by the game loop:
@@ -219,10 +220,9 @@ std::map<int, double> pointsByHand(const PlayTournament& t) {
 
 }  // namespace
 
-TEST_CASE("play tournament: the field proposed around a rating, bands and engines mixed, an engine twice") {
+TEST_CASE("play tournament: the field proposed around a rating, Maia-3 and engines mixed, an engine twice") {
     const std::vector<FieldEngine> engines = {{"Gaia 4.5.1", 580, 2640}, {"Stockfish", 1320, 3190}};
-    const std::vector<int> bands(MAIA_BANDS.begin(), MAIA_BANDS.end());
-    auto field = proposeField(1540, engines, bands);
+    auto field                             = proposeField(1540, engines, true);
     REQUIRE(field.size() == 5);
     int maias = 0, set = 0;
     std::set<std::pair<std::string, int>> distinct;
@@ -232,7 +232,8 @@ TEST_CASE("play tournament: the field proposed around a rating, bands and engine
         CHECK(std::abs(declaredStrength(p) - 1540) <= TOUR_SPREAD + 25);
         if (p.band > 0) {
             ++maias;
-            CHECK(std::abs(p.band - 1540) <= TOUR_SPREAD);
+            CHECK(p.band % 50 == 0);  // Maia-3 at any rating, by 50
+            CHECK(std::abs(p.band - 1540) <= TOUR_SPREAD + 25);
         } else {
             ++set;
             CHECK(p.elo % 50 == 0);
@@ -246,8 +247,8 @@ TEST_CASE("play tournament: the field proposed around a rating, bands and engine
     CHECK(declaredStrength(field.front()) <= 1540 - 100);
     CHECK(declaredStrength(field.back()) >= 1540 + 100);
 
-    // One engine and no network: the engine at five strengths, so twice and more.
-    field = proposeField(1540, std::span(engines).first(1), {});
+    // One engine and no Maia-3: the engine at five strengths, so twice and more.
+    field = proposeField(1540, std::span(engines).first(1), false);
     REQUIRE(field.size() == 5);
     std::set<int> elos;
     for (const auto& p : field) {
@@ -256,18 +257,25 @@ TEST_CASE("play tournament: the field proposed around a rating, bands and engine
     }
     CHECK(elos.size() == 5);
 
-    // The networks alone: the bands within the spread, each once; fewer than five.
-    field = proposeField(1540, {}, bands);
-    REQUIRE(field.size() == 3);
-    CHECK(field[0].band == 1400);
-    CHECK(field[1].band == 1500);
-    CHECK(field[2].band == 1600);
+    // Maia-3 alone: at the five strengths of the spread, each once (#252: no longer the bands in the profile).
+    field = proposeField(1540, {}, true);
+    REQUIRE(field.size() == 5);
+    CHECK(field[0].band == 1400);  // 1390
+    CHECK(field[1].band == 1450);  // 1465
+    CHECK(field[2].band == 1550);  // 1540
+    CHECK(field[3].band == 1600);  // 1615
+    CHECK(field[4].band == 1700);  // 1690
+    // At the ends of its ratings: held there, each once; nothing far from the rating.
+    field = proposeField(700, {}, true);
+    for (const auto& p : field) CHECK(p.band >= 600);
+    CHECK(field.front().band == 600);
+    CHECK(proposeField(3000, {}, true).empty());
 
     // An engine's range bounds it; nothing far from the rating.
     const std::vector<FieldEngine> narrow = {{"Weak", 800, 1200}};
-    field                                 = proposeField(1540, narrow, {});
+    field                                 = proposeField(1540, narrow, false);
     for (const auto& p : field) CHECK(std::abs(p.elo - 1540) <= TOUR_SPREAD + 50);
-    CHECK(proposeField(2900, narrow, bands).empty());
+    CHECK(proposeField(2900, narrow, true).empty());
 
     // The players' bounds, and the rounds they give.
     CHECK(TOUR_MIN_PLAYERS == 3);
@@ -537,6 +545,59 @@ TEST_CASE("play tournament: its file written and read back; an old profile witho
     CHECK(again->tournament_game == -1);
 }
 
+TEST_CASE("play tournament: one begun with Maia 1 goes on with Maia-3 at the same ratings, said on its card") {
+    const ScratchDir dir("fcg-play-tournament-maia1");
+    const auto play = dir / "play";
+    std::mt19937 rng(9);
+    auto t       = tournament(4);
+    t.id         = newTournamentId(play, 1765300000);
+    t.players[1] = maia(1400);
+    t.players[3] = maia(1700);
+    pairStart(t, rng);
+    REQUIRE(writePlayTournament(play, t));
+    // As preview 15 wrote it: its Maia players' bands under "band", no "maia3".
+    const auto file = tournamentsFolder(play) / (t.id + ".json");
+    {
+        std::ifstream in(file);
+        auto j = nlohmann::json::parse(in);
+        j.erase("maia3");
+        CHECK(j.at("players")[1].at("band") == 1400);
+        std::ofstream(file) << j.dump();
+    }
+    auto read = readPlayTournaments(play);
+    REQUIRE(read.tournaments.size() == 1);
+    auto back = read.tournaments[0];
+    CHECK_FALSE(back.maia3);
+    CHECK(maiaNowMaia3(back));  // said once on its card
+    // Its players: Maia-3 at the bands' ratings, in its tables, its games' names, its Elo tags and the loop's
+    // strength.
+    CHECK(playerText(back.players[1]) == "Maia-3 1400");
+    CHECK(declaredStrength(back.players[3]) == 1700);
+    CHECK(tourStrength(back.players[3]).maia == 1700);
+    for (const auto& g : back.games) {
+        if (!g.has(0) || !(g.has(1) || g.has(3))) continue;
+        const auto s = tourPlaySettings(back, g, PlaySettings{});
+        CHECK(s.way == PlayWay::Human);
+        CHECK(playMaiaRating(s.band, std::nullopt, std::nullopt) == (g.has(1) ? 1400 : 1700));
+    }
+    // Over, or given up: nothing more to say. Begun with Maia-3, or without Maia: nothing either.
+    back.ended = 1765400000;
+    CHECK_FALSE(maiaNowMaia3(back));
+    back.ended    = 0;
+    back.given_up = true;
+    CHECK_FALSE(maiaNowMaia3(back));
+    t.maia3 = true;
+    CHECK_FALSE(maiaNowMaia3(t));
+    REQUIRE(writePlayTournament(play, t));
+    {
+        std::ifstream in(file);
+        CHECK(nlohmann::json::parse(in).at("maia3") == true);
+    }
+    CHECK(readPlayTournaments(play).tournaments.at(0).maia3);
+    auto engines_only = tournament(4);
+    CHECK_FALSE(maiaNowMaia3(engines_only));
+}
+
 TEST_CASE("play tournament: the user's next game, the round shown, what a round waits for") {
     std::mt19937 rng(2);
     auto t = tournament(4);
@@ -691,7 +752,9 @@ TEST_CASE("play tournament: the PGN tags of a tournament game") {
         setTourTags(game, t, g, std::nullopt);
         if (g.white == 0) CHECK(game.header("WhiteElo").empty());
     }
-    CHECK(playerPgnName(t.players[1], "Tester") == "Maia 1400");
+    CHECK(playerPgnName(t.players[1], "Tester") == "Maia-3 1400");
+    CHECK(playerText(t.players[1]) == "Maia-3 1400");
+    CHECK(playerShort(t.players[1]) == "Maia-3 1400");
     CHECK(playerPgnName(t.players[0], "Tester") == "Tester");
     CHECK(playerPgnName(t.players[2], "Tester") == "Mock 2");
     CHECK(playerText(t.players[2]) == "Mock 2 at 1500");
@@ -873,7 +936,7 @@ TEST_CASE("play tournament: an engine that crashes loses its game, the tournamen
     CHECK(got[0].result == "1-0");  // Black's program is missing
 }
 
-TEST_CASE("play tournament: a Maia band plays the engines' games as the Play page's human-like opponent") {
+TEST_CASE("play tournament: Maia-3 at a rating plays the engines' games as the Play page's human-like opponent") {
     const auto cmd = fcg::test::randomMover();
     const auto net = tinyNet();
     std::mt19937 rng(12);
@@ -885,9 +948,9 @@ TEST_CASE("play tournament: a Maia band plays the engines' games as the Play pag
     const auto resolve = [&](const PlayTournament&, const TourPlayer& p) {
         if (p.band <= 0) return mockSeat(p, cmd);
         TourEngines::Seat s;
-        s.entry.name = fmt::format("Maia {}", p.band);  // no program: computed in the program
-        s.computed   = [net](const chess::Board& start, std::span<const chess::Move> moves) {
-            return maiaMove(*net, start, moves);
+        s.entry.name = maiaName(p.band);  // no program: computed in the program
+        s.computed   = [net, rating = p.band](const chess::Board& start, std::span<const chess::Move> moves) {
+            return maiaMove(*net, start, moves, rating, rating);
         };
         return s;
     };
@@ -910,7 +973,7 @@ TEST_CASE("play tournament: a Maia band plays the engines' games as the Play pag
     CHECK(f.error.empty());
     CHECK_FALSE(f.pgn.moves.empty());
     const bool maia_white = t.players[static_cast<std::size_t>(t.games[due[0]].white)].band > 0;
-    CHECK(f.pgn.header(maia_white ? "White" : "Black") == "Maia 1500");
+    CHECK(f.pgn.header(maia_white ? "White" : "Black") == "Maia-3 1500");
     CHECK(f.pgn.header(maia_white ? "WhiteElo" : "BlackElo") == "1500");
     // Its moves carry its outcome (win, draw, loss), as the human-like opponent's do.
     const auto maia_colour = maia_white ? chess::Color::WHITE : chess::Color::BLACK;

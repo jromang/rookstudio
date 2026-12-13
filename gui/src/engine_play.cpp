@@ -156,10 +156,8 @@ std::span<const PlayWayInfo> playWays() {
          N_("The best move at its strength. Weakened, an engine plays strongly, then blunders all at once; "
             "“Like a human” plays rather the moves of a player of that level.")},
         {PlayWay::Human, N_("Like a human"),
-         N_("Maia {0} plays the move a player of {0} on Lichess would play, mistakes included: a small network that "
-            "learnt from their games, a move in a few milliseconds, without searching. Nine networks, from 1100 to "
-            "1900 (11.6 MB in all, licence GPL-3.0), downloaded at the first choice, with your agreement; never "
-            "shipped with the program.")},
+         N_("Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that "
+            "learnt from their games, its moves in a few milliseconds, without searching.")},
         {PlayWay::Practical, N_("For practical chances"),
          N_("At full strength. When several moves are as good (dozens at 0.00 in an endgame), it plays the one that "
             "leaves you the most losing replies; while it is not worse, no repetition, no dead draw, no material given "
@@ -205,11 +203,24 @@ std::string strengthText(const Strength& strength) {
 }
 
 std::string strengthTag(const Strength& strength) {
-    if (strength.maia > 0) return fmt::format("Maia {}", strength.maia);
+    if (strength.maia > 0)
+        return strength.maia_model.empty() ? fmt::format("Maia-3 {}", strength.maia)
+                                           : fmt::format("Maia-3 {} {}", strength.maia_model, strength.maia);
     if (strength.practical) return "full, practical chances";
     if (strength.elo > 0) return fmt::format("UCI_Elo {}", strength.elo);
     if (strength.nodes > 0) return fmt::format("nodes {}", strength.nodes);
     return "full";
+}
+
+std::string maiaName(int rating) { return fmt::format("Maia-3 {}", rating); }
+
+std::string levelKey(std::string_view tag) {
+    // "Maia-3 5M 1500": "Maia-3 1500".
+    if (tag.rfind("Maia-3 ", 0) == 0) {
+        const auto last = tag.rfind(' ');
+        if (last > 6) return fmt::format("Maia-3{}", tag.substr(last));
+    }
+    return std::string(tag);
 }
 
 std::optional<std::string> handicapFen(const std::string& fen, Handicap handicap, chess::Color side, bool chess960) {
@@ -317,6 +328,7 @@ void appendPlayedGame(const fs::path& folder, const PlayedGame& game) {
     fs::create_directories(folder, ec);
     nlohmann::json line = game;
     if (game.warnings > 0) line["warnings"] = game.warnings;  // the lines without stay as they were
+    if (!game.model.empty()) line["model"] = game.model;      // against Maia-3 only (#252)
     writeGoalRecord(line, game.goal);                         // a game with a goal only (#208)
     if (game.tactics.on)                                      // against an engine leaving tactics only (#216)
         line["tactics"] = {{"kind", game.tactics.kind},
@@ -347,6 +359,7 @@ std::vector<PlayedGame> readPlayedGames(const fs::path& folder) {
             auto g     = j.get<PlayedGame>();
             g.warnings = j.value("warnings", 0);
             g.variant  = j.value("variant", std::string());  // (#215)
+            g.model    = j.value("model", std::string());    // (#252)
             g.goal     = readGoalRecord(j);
             if (const auto it = j.find("tactics"); it != j.end() && it->is_object()) {
                 g.tactics.on    = true;
@@ -388,7 +401,7 @@ PlayTally playTally(const std::vector<PlayedGame>& games, const std::string& eng
                     const std::string& variant) {
     PlayTally t;
     for (const auto& g : games) {
-        if (g.engine != engine || g.strength != strength || g.variant != variant) continue;
+        if (g.engine != engine || levelKey(g.strength) != levelKey(strength) || g.variant != variant) continue;
         const auto score = userScore(g);
         if (!score && g.goal.goal == PlayGoal::None) continue;
         if (g.goal.goal != PlayGoal::None) {  // a position played with a goal (#208): apart, whatever its result
@@ -615,6 +628,7 @@ bool writeKeptGame(const fs::path& folder, const KeptGame& g) {
     if (g.pauses > 0) j["pauses"] = g.pauses;
     if (g.counted) j["counted"] = true;
     if (g.strength.maia > 0) j["maia"] = g.strength.maia;  // a human-like opponent (#129)
+    if (!g.strength.maia_model.empty()) j["maia_model"] = g.strength.maia_model;  // Maia-3's model (#252)
     if (g.strength.practical) j["practical"] = true;       // an engine playing for practical chances (#129)
     if (!g.tactics.empty()) j["tactics"] = g.tactics;      // the tactics an engine left so far (#216)
     if (g.settings.remarks || !g.remarks.said.empty()) j["remarks"] = g.remarks;  // its remarks (#220)
@@ -653,6 +667,7 @@ std::optional<KeptGame> readKeptGame(const fs::path& folder) {
         g.strength.elo   = j.value("elo", 0);
         g.strength.nodes = j.value("nodes", uint64_t{0});
         g.strength.maia  = j.value("maia", 0);
+        g.strength.maia_model = j.value("maia_model", std::string());
         g.strength.practical = j.value("practical", false);
         g.openings_tag   = j.value("openings", std::string());
         g.openings_text  = j.value("openings_text", std::string());

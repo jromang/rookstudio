@@ -361,13 +361,17 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
     setup.event = kept.tournament.empty() ? std::string("RookStudio game against an engine") : kept.tournament_name;
     if (!kept.tournament.empty()) setup.round = std::to_string(kept.tournament_round);
     setup.ponder = kept.settings.ponder;  // thinking on the user's time (#218)
-    // The human-like opponent (#129): its network's move, computed here, no engine started; it does not ponder.
+    // The human-like opponent (#129): Maia-3's move at its rating (#252), told the user's (point 5), computed here, no
+    // engine started; it does not ponder, and thinks as a player would (humanThinkMs()).
     if (kept.strength.maia > 0) {
         setup.ponder = false;
-        if (auto net = maiaNetwork(storage_.root(), kept.strength.maia))
-            setup.in_process = [net](const chess::Board& start, std::span<const chess::Move> moves) {
-                return maiaMove(*net, start, moves);
+        if (auto net = maia3Network(storage_.root())) {
+            const int rating   = kept.strength.maia;
+            const int opponent = maiaOpponentRating(ratingAgainstEngines(), lichessRapidRating(), rating);
+            setup.in_process = [net, rating, opponent](const chess::Board& start, std::span<const chess::Move> moves) {
+                return maiaMove(*net, start, moves, rating, opponent);
             };
+        }
     }
     // An engine playing for practical chances (#129): at full strength, its time weighing the user's replies, not
     // pondering.
@@ -442,19 +446,20 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         s.pawn_game.clear();
     }
     applyRules(s);
-    // The human-like opponent (#129): the network of the band, its name the game's.
+    // The human-like opponent (#129): Maia-3 at its rating (#252), its name the game's.
     const bool human         = s.way == PlayWay::Human;
-    const int band           = human ? (tour ? s.band : humanBand()) : 0;
+    const int band           = human ? (tour ? maiaRating(s.band) : humanRating()) : 0;
     const EngineEntry* found = human                                 ? nullptr
                                : s.rules == study::Variant::Standard ? engineNamed(s.engine)
                                                                      : playRulesEngine(s);
+    std::shared_ptr<const study::Maia3Net> maia;
     if (human) {
         std::string why;
-        if (!maiaNetwork(storage_.root(), band, &why)) {
-            play_error_ = maiaPresent(band) ? why
-                                            : trf("Maia {} is not in your profile yet: download it from the strength "
-                                                  "card first (Enter).",
-                                                  band);
+        maia = maia3Network(storage_.root(), &why);
+        if (!maia) {
+            play_error_ = maia3Present() ? why
+                                         : std::string(TR("Maia-3 is not in your profile yet: download it on the Play "
+                                                          "page first (Like a human, Enter)."));
             return false;
         }
     } else if (!found || found->inactive) {
@@ -485,7 +490,7 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
     if (found) {
         engine = *found;
     } else {
-        engine.name = fmt::format("Maia {}", band);  // the opponent's name in the game and its tags
+        engine.name = maiaName(band);  // the opponent's name in the game and its tags (#252: "Maia-3 1500")
     }
     KeptGame kept;
     kept.settings = s;
@@ -504,7 +509,7 @@ bool App::startEngineGame(std::optional<chess::Color> colour, const PositionStar
         kept.tournament_round = tour->round;
     }
     kept.engine    = engine.name;
-    kept.strength  = human                         ? Strength{0, 0, band}
+    kept.strength  = human                         ? Strength{0, 0, band, false, maia->size()}
                      : s.way == PlayWay::Practical ? Strength{0, 0, 0, true}  // full strength (#129)
                                                    : strengthFor(s, engine);
     kept.white     = white;
@@ -580,12 +585,14 @@ void App::resumeEngineGame() {
     }
     const bool human         = g.kept.strength.maia > 0;  // the human-like opponent (#129)
     const EngineEntry* found = human ? nullptr : engineNamed(g.kept.engine);
-    if (human && !maiaNetwork(storage_.root(), g.kept.strength.maia)) {
-        play_error_ =
-            trf("The Maia {} network is no longer in your profile: the Play page downloads it again (Like a "
-                "human).",
-                g.kept.strength.maia);
-        return;
+    if (human) {
+        // Maia-3 (#252), a game begun against Maia 1 too: it goes on at the same rating, its model said from now on.
+        const auto net = maia3Network(storage_.root());
+        if (!net) {
+            play_error_ = TR("Maia-3 is no longer in your profile: the Play page downloads it again (Like a human).");
+            return;
+        }
+        g.kept.strength.maia_model = net->size();
     }
     if (!human && !found) {
         play_error_ = trf("{} is no longer in your library.", g.kept.engine);
@@ -828,6 +835,7 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
     r.at            = static_cast<int64_t>(std::time(nullptr));
     r.engine        = g.kept.engine;
     r.strength      = strengthTag(g.kept.strength);
+    r.model         = g.kept.strength.maia_model;  // Maia-3's (#252)
     r.openings      = g.kept.openings_tag;
     r.white         = g.kept.white;
     r.result        = game.result;
@@ -1409,7 +1417,6 @@ void App::engineGamePause() {
 
 bool App::engineGameSearching() const {
     if (!engine_game_ || engine_game_->over || engine_game_->waiting || !board_.match) return false;
-    if (engine_game_->kept.strength.maia > 0) return false;  // the human-like opponent does not search (#129)
     const auto& st = board_.match_state;
     return st.running && !st.paused && st.thinking && st.you && *st.thinking != *st.you;
 }
@@ -1917,7 +1924,7 @@ void App::drawEngineGameEnd() {
             const auto& c = g.kept.clocks;
             const auto clock =
                 playClockText(c[g.kept.white ? 0 : 1].none ? c[g.kept.white ? 1 : 0] : c[g.kept.white ? 0 : 1]);
-            // The human-like opponent's name says its band (#129).
+            // The human-like opponent's name says its rating (#129).
             wrapped(
                 g.kept.strength.maia > 0
                     ? trf("Against {}, you with {} · {} · {}.", g.kept.engine, colourName(g.kept.white), clock, extras)
@@ -2049,7 +2056,7 @@ void App::drawEngineGameEnd() {
             // A tournament's game (#219): its opponents are the tournament's.
         } else if (on) {
             ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
-            wrapped(human ? trf("The next game at your level: Maia {}.", humanBand())
+            wrapped(human ? trf("The next game at your level: {}.", maiaName(humanRating()))
                           : trf("The next game at your level: {} at {}.", g.kept.engine, level));
             ImGui::PopStyleColor();
         } else if (human || engineNamed(g.kept.engine)) {
@@ -2080,15 +2087,15 @@ void App::drawEngineGameEnd() {
     } else if (g.kept.strength.practical) {
         // At full strength (#129): nothing to choose.
     } else if (const int at = g.kept.strength.maia; at > 0) {
-        // The human-like opponent (#129): the bands around this one's.
+        // The human-like opponent (#129): the ratings around this one's (#252).
         bool first = true;
         for (const int d : {-100, 0, 100}) {
             const int band = at + d;
-            if (std::find(MAIA_BANDS.begin(), MAIA_BANDS.end(), band) == MAIA_BANDS.end()) continue;
+            if (band < MAIA_RATING_LOW || band > MAIA_RATING_HIGH) continue;
             if (!first) ImGui::SameLine(0, px(4));
             first            = false;
-            const auto label = fmt::format("Maia {}", band);
-            if (chip(label.c_str(), s.way == PlayWay::Human && humanBand() == band, label.c_str())) {
+            const auto label = maiaName(band);
+            if (chip(label.c_str(), s.way == PlayWay::Human && humanRating() == band, label.c_str())) {
                 s.way  = PlayWay::Human;
                 s.band = band;
                 savePlaySettings();
@@ -2286,9 +2293,16 @@ void App::drawPlayEngine() {
         drawPlayOpponent(s, changed);
         ImGui::Dummy(ImVec2(0, px(4)));
         if (const auto* chosen = engineNamed(s.engine)) engine = chosen;
-        if (human)
-            drawPlayBands(s, changed);  // the rating bands (#129)
-        else if (s.way == PlayWay::Practical)
+        if (human) {
+            // Its rating and its thinking time (#252), and Maia-3 offered while the profile has none.
+            drawPlayHumanRating(s, changed);
+            ImGui::Dummy(ImVec2(0, px(4)));
+            drawPlayHumanTime(s);
+            if (!maia3Present() || maia_.job.valid() || !maia_.result.empty()) {
+                ImGui::Dummy(ImVec2(0, px(4)));
+                drawMaiaOffer(lock.empty() && !maia3Present());  // Enter downloads it, then plays
+            }
+        } else if (s.way == PlayWay::Practical)
             drawPlayChances(*engine, lock.empty());  // at full strength (#129)
         else
             drawPlayStrength(s, *engine, changed);
@@ -2329,13 +2343,13 @@ void App::drawPlayEngine() {
         std::string why;
         bool ready = !playStartFen(s, s.colour == 1 ? chess::Color::WHITE : chess::Color::BLACK, &why).empty();
         if (ready && s.colour == 2) ready = !playStartFen(s, chess::Color::WHITE, &why).empty();
-        // The human-like opponent (#129): its network first; one thread, no pondering. Nor does an engine playing for
-        // practical chances ponder.
-        const int band     = human ? humanBand() : 0;
+        // The human-like opponent (#129): Maia-3 first (#252); one thread, no pondering. Nor does an engine playing
+        // for practical chances ponder.
+        const int band     = human ? humanRating() : 0;
         const bool ponders = s.ponder && s.way == PlayWay::Engine;
-        if (ready && human && !maiaPresent(band)) {
+        if (ready && human && !maia3Present()) {
             ready = false;
-            why   = trf("Maia {} is downloaded first: Enter, or a button of the opponent's strength card.", band);
+            why   = TR("Maia-3 is downloaded first: Enter, or the button of its card.");
         }
         // The rules (#215): an engine that plays them; none, the offer of the opponent's card (Enter downloads).
         const bool rules_offered = s.rules != study::Variant::Standard && !human && !playRulesEngine(s);
@@ -2350,15 +2364,15 @@ void App::drawPlayEngine() {
         const int busy  = tournamentThreads() + boardThreads() + botThreads();  // the Lichess bot's game too (#85)
         const bool full = busy + need > topology_.logical;
         // The practical chances' network offered (#129): Enter downloads it, the button plays.
-        const bool offered = (s.way == PlayWay::Practical && !maiaPresent(humanBand())) ||
-                             (rules_offered && study::lichessVariant(s.rules));
+        const bool offered =
+            (s.way == PlayWay::Practical && !maia3Present()) || (rules_offered && study::lichessVariant(s.rules));
         if (primaryButton(TR("Play"), ready && lock.empty()) || (enter && !offered && ready && !engineGameRunning()))
             startEngineGame();
         ImGui::SameLine(0, px(10));
         // Thinking on the user's time (#218), its threads are busy then too: the game holds them throughout.
         ImGui::TextDisabled(
             "%s",
-            human ? trf("Enter · counts in the core budget: Maia, one thread of {}", topology_.logical).c_str()
+            human ? trf("Enter · counts in the core budget: Maia-3, one thread of {}", topology_.logical).c_str()
             : offered  // Enter is the network's then (#129)
                 ? trf("counts in the core budget: {} of {} threads", need, topology_.logical).c_str()
                 : ponders
@@ -2385,7 +2399,7 @@ void App::drawPlayEngine() {
         const auto strength = human                         ? Strength{0, 0, band}
                               : s.way == PlayWay::Practical ? Strength{0, 0, 0, true}
                                                             : strengthFor(s, *engine);
-        const auto opponent = human ? fmt::format("Maia {}", band) : engine->name;
+        const auto opponent = human ? maiaName(band) : engine->name;
         const auto tally =
             playTally(playedGames(), opponent, strengthTag(strength),
                       study::lichessVariant(s.rules) ? std::string(study::variantName(s.rules)) : std::string());
@@ -2476,7 +2490,7 @@ void App::drawPlayOpponent(PlaySettings& s, bool& changed) {
 }
 
 void App::drawPlayStrength(PlaySettings& s, const EngineEntry& engine, bool& changed) {
-    if (s.way == PlayWay::Human) return drawPlayBands(s, changed);  // the rating bands (#129)
+    if (s.way == PlayWay::Human) return drawPlayHumanRating(s, changed);  // Maia-3's rating (#129, #252)
     ui::beginCard("##play_strength");
     heading(TR("Its strength"));
     const auto range = eloRange(engine);
@@ -2602,7 +2616,7 @@ void App::drawPlayOpenings(PlaySettings& s, bool& changed) {
     };
 
     radio(TR("Its own"), Openings::Own, true);
-    note(s.way == PlayWay::Human ? TR("No book: Maia from the first move, the openings of its band's players.")
+    note(s.way == PlayWay::Human ? TR("No book: Maia-3 from the first move, the openings of players of its rating.")
                                  : TR("No book: the engine from the first move."));
 
     radio(TR("Your databases"), Openings::Databases, !bases.empty());

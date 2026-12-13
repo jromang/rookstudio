@@ -9,9 +9,9 @@
 //    MultiPV), or, with the tables on the disk and CHANCES_TABLES_PIECES pieces or fewer, every move that keeps the
 //    tables' result.
 // 2. For each of them, the user's replies are weighed: those that lose (CHANCES_LOSING_CP or more behind the best
-//    reply, or the tables' result changed), each counting by how natural it is: with a Maia network of the user's band
-//    (maia_play.hpp), the share of the band's players who would play it; without one, each reply counts one. The move
-//    with the largest losing weight is played; ties go to the engine's own order (or the tables').
+//    reply, or the tables' result changed), each counting by how natural it is: with Maia-3 at the user's rating
+//    (maia_play.hpp, #252), the share of the players of that rating who would play it; without it, each reply counts
+//    one. The move with the largest losing weight is played; ties go to the engine's own order (or the tables').
 // 3. While it is not worse (its best at CHANCES_WORSE_CP or above): no repetition of a position of the game when
 //    another candidate avoids it, no move into a dead draw (one the rules call, or the tables from a position they did
 //    not cover) when another keeps chances, and no material given back for nothing: a candidate that keeps less
@@ -57,7 +57,7 @@ struct ChanceReply {
     std::string uci;
     std::optional<int> cp;      // the engine's evaluation for the side that replies, centipawns (scoreCp())
     std::optional<int> result;  // or the tables' result for that side: +1 a win, 0 a draw, -1 a loss
-    float share = -1.0f;        // the share of the user's band who would play it (Maia); below 0: unknown, counts one
+    float share = -1.0f;        // the share of the user's level who would play it (Maia); below 0: unknown, counts one
 };
 
 // A move of the engine's, as its lines or the tables give it.

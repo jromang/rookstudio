@@ -81,21 +81,21 @@ int declaredStrength(const TourPlayer& p) { return p.band > 0 ? p.band : p.elo; 
 
 std::string playerText(const TourPlayer& p) {
     if (p.you) return TR("You");
-    if (p.band > 0) return fmt::format("Maia {}", p.band);
+    if (p.band > 0) return maiaName(p.band);
     if (p.elo > 0) return trf("{} at {}", p.engine, p.elo);
     return trf("{} at full strength", p.engine);
 }
 
 std::string playerShort(const TourPlayer& p) {
     if (p.you) return TR("You");
-    if (p.band > 0) return fmt::format("Maia {}", p.band);
+    if (p.band > 0) return maiaName(p.band);
     if (p.elo > 0) return fmt::format("{} {}", firstWord(p.engine), p.elo);
     return p.engine;
 }
 
 std::string playerPgnName(const TourPlayer& p, const std::string& you) {
     if (p.you) return you;
-    if (p.band > 0) return fmt::format("Maia {}", p.band);
+    if (p.band > 0) return maiaName(p.band);
     return p.engine;
 }
 
@@ -108,8 +108,12 @@ Strength tourStrength(const TourPlayer& p) {
 // ---------------------------------------------------------------------------
 // The field
 
-std::vector<TourPlayer> proposeField(int rating, std::span<const FieldEngine> engines, std::span<const int> bands,
-                                     int count) {
+bool maiaNowMaia3(const PlayTournament& t) {
+    return !t.maia3 && t.ended == 0 && !t.given_up &&
+           std::any_of(t.players.begin(), t.players.end(), [](const TourPlayer& p) { return p.band > 0; });
+}
+
+std::vector<TourPlayer> proposeField(int rating, std::span<const FieldEngine> engines, bool maia, int count) {
     std::vector<TourPlayer> out;
     if (count <= 0) return out;
     std::set<int> bands_taken;
@@ -131,24 +135,21 @@ std::vector<TourPlayer> proposeField(int rating, std::span<const FieldEngine> en
         }
         return std::nullopt;
     };
-    // A Maia band near `target`, within the spread, not taken yet.
+    // Maia-3 at `target` (#252), within the spread, at a rating not taken yet.
     const auto bandAt = [&](int target) -> std::optional<TourPlayer> {
-        int best = 0;
-        for (const int b : bands) {
-            if (bands_taken.contains(b) || std::abs(b - rating) > TOUR_SPREAD) continue;
-            if (best == 0 || std::abs(b - target) < std::abs(best - target)) best = b;
-        }
-        if (best == 0) return std::nullopt;
-        bands_taken.insert(best);
+        if (!maia) return std::nullopt;
+        const int at = maiaRating(target);
+        if (bands_taken.contains(at) || std::abs(at - rating) > TOUR_SPREAD + MAIA_RATING_STEP) return std::nullopt;
+        bands_taken.insert(at);
         TourPlayer p;
-        p.band = best;
+        p.band = at;
         return p;
     };
     for (int i = 0; i < count; ++i) {
         const int target =
             count == 1 ? rating
                        : rating - TOUR_SPREAD + static_cast<int>(std::lround(2.0 * TOUR_SPREAD * i / (count - 1)));
-        // An engine first, then a band, in turn; the other when one cannot fill the place.
+        // An engine first, then Maia, in turn; the other when one cannot fill the place.
         const bool engine_first = i % 2 == 0;
         auto p                  = engine_first ? engineAt(target) : bandAt(target);
         if (!p) p = engine_first ? bandAt(target) : engineAt(target);

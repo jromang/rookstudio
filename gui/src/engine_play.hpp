@@ -65,7 +65,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(Openings, {{Openings::Own, "own"},
                                         {Openings::Book, "book"}})
 
 // The opponent's way of playing (#129, mockup M28, point 1): an engine at the strength chosen, as before; like a
-// human, a Maia network of a rating band (maia_play.hpp); an engine at full strength playing for practical chances
+// human, Maia-3 at a rating (#252, maia_play.hpp); an engine at full strength playing for practical chances
 // (practical_chances.hpp); an engine at the strength chosen that now and then leaves the user a tactic to find (#216,
 // tactics_left.hpp).
 enum class PlayWay { Engine, Human, Practical, Tactics };
@@ -75,7 +75,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(PlayWay, {{PlayWay::Engine, "engine"},
                                        {PlayWay::Tactics, "tactics"}})
 
 // A way of playing as the opponent's card offers it, its chip and the text under the chips (N_(): translated where
-// they are drawn; the text's {0} is the band, for the human-like opponent).
+// they are drawn).
 struct PlayWayInfo {
     PlayWay way;
     const char* label;
@@ -120,8 +120,9 @@ struct PlaySettings {
     std::vector<GameClock> other;
     // The engine thinking on the user's time (#218, point 22): off by default.
     bool ponder = false;
-    // The opponent's way of playing (#129): an engine as before, or like a human, a Maia network of the rating band
-    // `band` (0: none chosen yet, the band proposed from the user's ratings, proposedBand()).
+    // The opponent's way of playing (#129): an engine as before, or like a human, Maia-3 at the rating `band` (#252:
+    // 600 to 2600 by 50; 0: none chosen yet, the one proposed from the user's ratings, proposedMaiaRating()). The key
+    // keeps its name from Maia 1's rating bands (1100 to 1900), which read as the same ratings.
     PlayWay way = PlayWay::Engine;
     int band    = 0;
     // Leaving the user tactics (#216, points 12 and 13): the kind of the winning move, medium proposed; at most one a
@@ -184,13 +185,14 @@ struct EloRange {
 [[nodiscard]] std::span<const int> nodeSteps();
 
 // What the engine is told of the strength chosen: an Elo (UCI_LimitStrength and UCI_Elo), or nodes a move; neither
-// at its full strength. A human-like opponent (#129) is a Maia network's rating band instead; an engine playing for
-// practical chances (#129) is at its full strength, `practical`.
+// at its full strength. A human-like opponent (#129) is Maia-3's rating instead (#252; a band of Maia 1 before it),
+// and the model that plays; an engine playing for practical chances (#129) is at its full strength, `practical`.
 struct Strength {
     int elo        = 0;
     uint64_t nodes = 0;
-    int maia       = 0;  // the band of the Maia network that plays, 0 for an engine
+    int maia       = 0;  // the rating Maia plays at, 0 for an engine
     bool practical = false;
+    std::string maia_model{};  // Maia-3's model that plays ("5M", "23M"); empty for Maia 1 (a game before #252)
     [[nodiscard]] bool full() const noexcept { return elo <= 0 && nodes == 0 && maia <= 0; }
     bool operator==(const Strength&) const = default;
 };
@@ -199,9 +201,15 @@ struct Strength {
 void applyStrength(EngineEntry& engine, const Strength& strength);
 // "Elo 1,800", "1,000 nodes a move", "full strength", "like a player of 1500", "full strength, for practical chances".
 [[nodiscard]] std::string strengthText(const Strength& strength);
-// As the game's Strength tag writes it: "UCI_Elo 1800", "nodes 1000", "full", "Maia 1500", "full, practical chances"
-// (the way of playing said there, #129); the record's key for a level too.
+// As the game's Strength tag writes it: "UCI_Elo 1800", "nodes 1000", "full", "Maia-3 5M 1500" (#252: the model that
+// played; "Maia 1500" was Maia 1's), "full, practical chances" (the way of playing said there, #129); the record's key
+// for a level too.
 [[nodiscard]] std::string strengthTag(const Strength& strength);
+// The human-like opponent's name in its games (#252): "Maia-3 1500" (Maia 1's were "Maia 1500").
+[[nodiscard]] std::string maiaName(int rating);
+// A level's key in the record, the tally's: the Strength tag, Maia-3's model left out (its games at a rating counted
+// together, whichever model played them).
+[[nodiscard]] std::string levelKey(std::string_view strength_tag);
 
 // `fen` with the man `handicap` names taken from `side`: its f-pawn (f2 or f7), its b-knight (b1 or b8), its a-rook
 // (a1 or a8, castling on that side gone) or its queen (d1 or d8, else the only one it has). None when that man is not
@@ -279,6 +287,7 @@ struct PlayedGame {
     int64_t at = 0;  // when it ended, seconds since the epoch
     std::string engine;
     std::string strength;  // strengthTag()
+    std::string model;     // Maia-3's model that played (#252): "5M"; empty for any other opponent, Maia 1 too
     std::string openings;  // as its Openings tag
     bool white = true;     // the user's colour
     std::string result;    // "1-0", "0-1", "1/2-1/2", "*" for a game stopped
@@ -301,7 +310,8 @@ struct PlayedGame {
 };
 // Its line as before #209, `warnings` added only when there were some, the goal's fields only for a game with a goal
 // (#208), the tactics' only for a game against an engine leaving them (#216), the rating's only for a game counted
-// (#217) (appendPlayedGame()); a line written before them reads as it did, never counted.
+// (#217), the model only for a game against Maia-3 (#252) (appendPlayedGame()); a line written before them reads as
+// it did, never counted.
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlayedGame, at, engine, strength, openings, white, result, termination,
                                                 plies, takebacks, hints, aids, handicap, key, final_fen, database)
 

@@ -58,7 +58,7 @@ const char* scaleText() {
     return TR(
         "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an "
         "engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other "
-        "engines), and a Maia band is a Lichess rating. So this rating reads “against engines”, apart from "
+        "engines), and Maia-3's rating is a Lichess one. So this rating reads “against engines”, apart from "
         "Lichess and the puzzles, on this computer only. Nothing is sent.");
 }
 
@@ -94,9 +94,10 @@ void sparkline(const EngineRating& r, ImVec2 size, std::size_t first = 0) {
 
 const char* resultName(int score) { return score > 0 ? TR("won") : score < 0 ? TR("lost") : TR("drawn"); }
 
-// The opponent as a row says it: "Maia 1600", "Gaia 4.5.1 at 1550".
+// The opponent as a row says it: "Maia-3 1600" ("Maia 1600" for Maia 1, before #252), "Gaia 4.5.1 at 1550".
 std::string opponentText(const RatedGame& g) {
-    return g.engine.rfind("Maia ", 0) == 0 ? g.engine : trf("{} at {}", g.engine, g.opponent);
+    return g.engine.rfind("Maia ", 0) == 0 || g.engine.rfind("Maia-3 ", 0) == 0 ? g.engine
+                                                                                : trf("{} at {}", g.engine, g.opponent);
 }
 
 }  // namespace
@@ -131,7 +132,7 @@ void App::syncPlayLevel(PlaySettings& s) {
 }
 
 Strength App::playStrength(const PlaySettings& s, const EngineEntry* engine) {
-    if (s.way == PlayWay::Human) return {0, 0, humanBand()};
+    if (s.way == PlayWay::Human) return {0, 0, humanRating()};
     if (s.way == PlayWay::Practical) return {0, 0, 0, true};
     if (!engine) return {};
     return strengthFor(s, *engine);
@@ -203,7 +204,7 @@ void App::drawPlayRatingCard(PlaySettings& s, const EngineEntry* engine, bool& c
     const auto why  = playCountWhy(s, engine);
     const bool can  = why == NotCounted::None;
     bool ticked     = can && s.count;
-    const int count = s.way == PlayWay::Human ? humanBand() : playStrength(s, engine).elo;
+    const int count = s.way == PlayWay::Human ? humanRating() : playStrength(s, engine).elo;
     ImGui::BeginDisabled(!can);
     if (ImGui::Checkbox(TR("Count this game##play_count"), &ticked) && can) {
         s.count = ticked;
@@ -264,19 +265,19 @@ void App::drawPlayLevelChip(PlaySettings& s, const EngineEntry& engine, bool& ch
     ImGui::PopTextWrapPos();
 }
 
-void App::drawPlayBandLevelChip(PlaySettings& s, bool& changed) {
+void App::drawPlayHumanLevelChip(PlaySettings& s, bool& changed) {
     const ui::TopicRegion topic(guide::topics::RatingAgainstEngines);
     const auto level = playLevel();
-    const bool on    = s.band == 0;  // the band proposed follows the rating (#129)
+    const bool on    = s.band == 0;  // the rating proposed follows the user's (#129, #252)
     const auto label = trf("At your level · {}", level.rating);
     if (chip(label.c_str(), on, "play_band_level") && !on) {
         s.band  = 0;
         changed = true;
     }
     tip(
-        trf("The band nearest your rating ({}) is Maia {}. Chosen, it follows your rating after each counted game; "
-            "a band's chip leaves it.",
-            level.rating, nearestBand(level.rating)));
+        trf("Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted "
+            "game; the slider leaves it.",
+            level.rating, MAIA_RATING_STEP, maiaRating(level.rating)));
 }
 
 // ---------------------------------------------------------------------------
@@ -333,7 +334,8 @@ void App::drawPlayHistory() {
                 ? trf("It starts from your Lichess rapid rating ({}); your first counted game gives it.", level.rating)
                 : std::string(TR("It starts from 1500; your first counted game gives it.")));
         wrapped(
-            TR("To start: an engine set by its Elo, or a Maia band; 3 minutes a player or more; “Count this game” "
+            TR("To start: an engine set by its Elo, or Maia-3 at a rating; 3 minutes a player or more; “Count this "
+               "game” "
                "left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it "
                "in one go."),
             true);
@@ -499,8 +501,9 @@ void App::drawPlayHistory() {
     ui::beginCard("##history_counts");
     heading(TR("What counts"));
     wrapped(
-        TR("A game played to its end against a declared strength: an engine set by its UCI_Elo, or a Maia band; 3 "
-           "minutes a player at least (its base plus 40 times its increment), the same for both, from the initial "
+        TR("A game played to its end against a declared strength: an engine set by its UCI_Elo, or Maia-3 at a "
+           "rating; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the "
+           "initial "
            "position; “Count this game” ticked on the Play page."));
     wrapped(
         TR("Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the "
@@ -518,7 +521,7 @@ void App::drawPlayHistory() {
            "else 1500; “±” says how sure it is, wide during the first games."));
     wrapped(
         TR("The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale "
-           "is its authors', measured against other engines); a Maia band is a Lichess rating. Your rating reads "
+           "is its authors', measured against other engines); Maia-3's rating is a Lichess one. Your rating reads "
            "“against engines”, apart from Lichess and the puzzles, on this computer only."));
     wrapped(TR("Nothing is sent; no account."), true);
     ui::endCard();
@@ -527,15 +530,15 @@ void App::drawPlayHistory() {
     heading(TR("At your level"));
     wrapped(
         TR("The chip “At your level” of the strength card sets the opponent to your rating: the engine's UCI_Elo, "
-           "or the nearest Maia band. Chosen, it follows the rating after each counted game; the slider or a "
-           "band's chip leaves it."));
+           "or Maia-3's rating to the nearest 50. Chosen, it follows the rating after each counted game; the slider "
+           "leaves it."));
     {
         auto& s          = playSettings();
         const bool human = s.way == PlayWay::Human;
         const bool on    = human ? s.band == 0 : s.at_level && !s.full;
         if (on) {
             ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
-            wrapped(human ? trf("Chosen: the next game is against Maia {}.", humanBand())
+            wrapped(human ? trf("Chosen: the next game is against {}.", maiaName(humanRating()))
                           : trf("Chosen: the next game is against {} at {}.", s.engine, playLevel().rating));
             ImGui::PopStyleColor();
         } else if (ImGui::Button(trf("Choose it · {}", playLevel().rating).c_str())) {
@@ -605,7 +608,7 @@ void App::openRatedGame(std::size_t index) {
 void App::playCountedAtLevel() {
     auto& s = playSettings();
     // An engine set by its Elo (the way chosen when it is an engine's that cannot count; the engine chosen, else the
-    // library's first with an Elo setting), or Maia at the nearest band.
+    // library's first with an Elo setting), or Maia-3 at the user's rating.
     if (s.way != PlayWay::Human) {
         s.way              = PlayWay::Engine;
         s.full             = false;
@@ -630,7 +633,7 @@ void App::playCountedAtLevel() {
     const auto why     = playCountWhy(s, engine);
     if (why != NotCounted::None) {
         // Something else of the choice keeps it from counting: said on the Play page, nothing started.
-        play_error_ = countText(why, s.way, s.way == PlayWay::Human ? humanBand() : 0, s.engine) + " " +
+        play_error_ = countText(why, s.way, s.way == PlayWay::Human ? humanRating() : 0, s.engine) + " " +
                       TR("Change it here, then Play.");
         return;
     }

@@ -23,7 +23,7 @@
 #include <vector>
 
 #include <json.hpp>
-#include <study/maia.hpp>
+#include <study/maia3.hpp>
 #include <study/variant.hpp>
 
 #include "engine_client.hpp"
@@ -165,32 +165,35 @@ struct BoardMatchSetup {
     // - the engine thinking on the user's time (#218, point 22): its Ponder option set when it has one, then after
     //   each of its moves "go ponder" on the reply it expects; never shown.
     bool ponder = false;
-    // - a player computed in the program instead of an engine (#129: a human-like opponent read from a Maia network),
-    //   the side that is not the user's: its move for the game's position (its start, as `fen` says, and the moves
+    // - a player computed in the program instead of an engine (#129: a human-like opponent, Maia-3 since #252), the
+    //   side that is not the user's: its move for the game's position (its start, as `fen` says, and the moves
     //   played), asked from the game's thread; none when it has none. Its entry only names it: no process, no option,
-    //   no pondering, one thread. It answers after a pause (inProcessPause()), its clock running throughout as an
-    //   engine's does.
+    //   no pondering, one thread. It answers after its thinking time (humanThinkMs(), from how sure it is of its move),
+    //   its clock running throughout as an engine's does; Move now plays it at once.
     struct InProcessMove {
         std::string uci;
         std::optional<std::array<int64_t, 3>> wdl;  // its win, draw and loss, permille, from its side
         bool takes_draw = false;                    // it takes a draw the user offered
+        float share     = 1.0f;                     // the share its network gives its move: how sure it is of it
     };
     std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>
         in_process;
     // A game between two players without the user (a tournament of the user's own, #219): the first's and the second's
-    // player computed in the program as `in_process` is (a Maia network), null for an engine. Its move without the
-    // pause, no one waiting for it; chess only, as `in_process`.
+    // player computed in the program as `in_process` is (Maia-3), null for an engine. Its move at once, without its
+    // thinking time, no one waiting for it; chess only, as `in_process`.
     std::array<
         std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>, 2>
         computed;
     // - the engine playing for practical chances (#129, point 5; practical_chances.hpp), the user's opponent: at full
     //   strength, its move chosen among those that keep its evaluation, within the time it would take anyway
     //   (clockMoveMs()); no pondering. Its lines from a share of that time (MultiPV), the user's replies to each
-    //   candidate from the rest, weighed by `maia` (the user's band's network) when given; with `tables` (the disk's,
-    //   none when a tournament of this process holds them: `tables_off`), at once from CHANCES_TABLES_PIECES pieces.
+    //   candidate from the rest, weighed by `maia` (Maia-3 at the user's rating, `maia_rating`) when given; with
+    //   `tables` (the disk's, none when a tournament of this process holds them: `tables_off`), at once from
+    //   CHANCES_TABLES_PIECES pieces.
     struct Chances {
         bool on = false;
-        std::shared_ptr<const study::MaiaNet> maia;
+        std::shared_ptr<const study::Maia3Net> maia;
+        int maia_rating = 1500;
         TablesOracle tables;
         std::shared_ptr<std::atomic<bool>> tables_off;
     };
@@ -210,10 +213,24 @@ struct BoardMatchSetup {
     std::vector<TacticLeft> resume_tactics;  // those it left before a game resumed
 };
 
-// The pause of a player computed in the program before it plays (#129), so that its move does not come in the same
-// instant as the user's: a second, less when its clock is short (a fortieth of what it has left, `allowance`), so that
-// the pause never makes it lose on time.
-[[nodiscard]] std::chrono::milliseconds inProcessPause(std::optional<int64_t> allowance);
+// The time a human-like player computed in the program takes over its move (#252, mockup M31, point 3): the rule of
+// femtochess's think_time(), rewritten here under MIT with its author's agreement (2026-12-13). Its budget: its time
+// left (`left` ms, its clock `clock` after its `made` moves) over the moves to go in its period (30 when it lasts to
+// the end), plus 0.8 times its seconds a move (increment or delay); at a fixed time a move, 0.6 times that time;
+// without a clock, 3 s. The move's difficulty: 0.1 + 1.6 x (1 - share)^1.5, `share` the share its network gives the
+// move it plays (0.1 for a move it is sure of, a recapture; up to 1.7 when it hesitates), times 0.4 while the game's
+// move number (`move_number`, the position's) is 6 or less. The time: budget x difficulty x `spread` (drawn from 0.5 to
+// 1.5 a move), at most a quarter of its time left (the fixed time; 20 s without a clock), never below 0.
+inline constexpr int HUMAN_THINK_MOVES        = 30;
+inline constexpr double HUMAN_THINK_INCREMENT = 0.8;
+inline constexpr double HUMAN_THINK_FIXED     = 0.6;
+inline constexpr int64_t HUMAN_THINK_NO_CLOCK = 3000;
+inline constexpr int64_t HUMAN_THINK_MOST     = 20000;  // without a clock
+inline constexpr int HUMAN_THINK_OPENING      = 6;
+[[nodiscard]] int64_t humanThinkMs(const GameClock& clock, int made, int64_t left, double share, int move_number,
+                                   double spread);
+// The difficulty above, alone.
+[[nodiscard]] double humanThinkDifficulty(double share, int move_number);
 
 // Whether the engine takes a draw the user offers (#83): it is being mated or stands clearly worse (1.5 pawns), or it
 // is not better (by 0.1 pawn) once 20 moves have been played. `score` is its own, from its last search.

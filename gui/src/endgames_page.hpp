@@ -22,7 +22,7 @@
 #include <vector>
 
 #include <chess.hpp>
-#include <study/maia.hpp>
+#include <study/maia3.hpp>
 
 #include "app_context.hpp"
 #include "endgames.hpp"
@@ -92,15 +92,15 @@ class EndgamesPage final : public TrainingKind {
 
     // An endgame holds the Board; it, while it does.
     [[nodiscard]] bool onBoard() const override { return endgame_ != nullptr; }
-    // The human-like defender (#129, point 6): its network, when the endgame played is lost for the defender, the
-    // choice is "like a human" and the band's network is in the profile; none otherwise (the tables defend). The
-    // choice's chips, under the question.
-    [[nodiscard]] std::shared_ptr<const study::MaiaNet> humanDefender();
+    // The human-like defender (#129, point 6): Maia-3 (#252), when the endgame played is lost for the defender, the
+    // choice is "like a human" and Maia-3 is in the profile; none otherwise (the tables defend). It plays at the Play
+    // page's rating, told the user's (HumanOpponent). The choice's chips, under the question.
+    [[nodiscard]] std::shared_ptr<const study::Maia3Net> humanDefender();
     void drawDefenderChoice();
     // The opponent playing for practical chances (#129, point 5): chosen, and the endgame played against the disk's
     // tables (Lichess's online answer one position at a time: the tables play then). Its move: the defender's that
     // keeps the tables' result and leaves the user the most replies that throw the win away, the attacker's in a drawn
-    // endgame the most that lose, weighed by the band's Maia network when it is in the profile; none otherwise.
+    // endgame the most that lose, weighed by Maia-3 at the user's rating when it is in the profile; none otherwise.
     [[nodiscard]] bool practicalOpponent();
     [[nodiscard]] std::optional<std::string> practicalMove();
     [[nodiscard]] const EndgameRun* session() const { return endgame_.get(); }

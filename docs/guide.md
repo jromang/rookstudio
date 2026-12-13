@@ -536,7 +536,8 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Escape</kbd> | An endgame against the tables | Take back a move, the next hint (the right move at the last step), stop |
 | <kbd>Enter</kbd> | An endgame against the tables | After a fault: take it back; at the end: again, or the next |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd> | Board vision | Start, go on; stop |
-| <kbd>Enter</kbd> | The Play page | Play a game against the engine chosen; download Maia's networks or Fairy-Stockfish when the page offers them |
+| <kbd>Enter</kbd> | The Play page | Play a game against the engine chosen; download Maia-3 or Fairy-Stockfish when the page offers them |
+| <kbd>←</kbd> <kbd>→</kbd> | The Play page, like a human | Maia-3's rating, by 50 |
 | <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The history of your rating against engines | Choose a counted game on the chart; open it on the Board; back to the Play page |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Alt</kbd>+<kbd>H</kbd> | A game against an engine | Take back your last move; the next hint |
 | <kbd>P</kbd> | A game against an engine | Pause it, both clocks stopped; again: resume it (a game kept paused too) |
@@ -772,9 +773,11 @@ goes on from where it stopped. The list comes from a catalogue kept in RookStudi
 the program's own copy otherwise. What leaves the machine: the catalogue, a request to api.github.com per engine (kept a
 day), and the file chosen; only while the page is open or an engine is added.
 
-Under the engines, the card of Maia's networks, the human-like opponent's (see [A human-like
-opponent](#a-human-like-opponent)): its nine bands from 1100 to 1900, each with its size or *in your profile*, *Download
-the nine · 11.6 MB* (or the bands missing), and *Remove…*, which says what goes before deleting them from the profile.
+Under the engines, the card of Maia-3, the human-like opponent (see [A human-like opponent](#a-human-like-opponent)): its
+two models, the 5M (21 MB, the one offered by default) and the 23M (92 MB, a little closer to the players, slower), each
+with what it gives and *Download*, or *Downloaded · used* for the largest in your profile; its authors (CSSLab,
+University of Toronto) and its licence (AGPL-3.0). When an earlier version downloaded Maia 1's networks, a card below
+says they are no longer used, and *Remove them…* shows their files and size before moving them to the trash.
 
 An engine added this way follows its new versions: they are looked for once a day when the Engines page opens (or
 only when *Popular engines…* opens, in *Settings*), and shown above the list with *Update*. The new version goes in a
@@ -1515,10 +1518,9 @@ one that leaves the opponent the fewest good replies, by the engine: an engine o
 candidate's replies, and the table says how many hold (*2 of 31*). Never a losing move.
 
 The table gives each candidate, its evaluation by the engine (White's), its score against that level and its games
-there, the engine's best marked *best* and the practical move *practical*; once the Maia network of the Play page's band
-is in your profile, a column *Played at 1500* gives the share of that band's players who would play each candidate
-(*46 %*: 46 % of the players of 1500 would play it; see [A human-like opponent](#a-human-like-opponent)), Chess960
-aside. On the board, the practical move is the blue arrow, the engine's best the grey one. A sentence sums it up, held
+there, the engine's best marked *best* and the practical move *practical*; once Maia-3 is in your profile, a column
+*Played at 1500* gives the share of the players of the Play page's rating who would play each candidate (*46 %*: 46 % of
+the players of 1500 would play it; see [A human-like opponent](#a-human-like-opponent)), Chess960 aside. On the board, the practical move is the blue arrow, the engine's best the grey one. A sentence sums it up, held
 to the figures: *The practical move: 4.Ng5 — 0.13 from the engine's best, and 58 % expected at this level.* When the
 games show it, it goes on with the level's most played reply along the line and what punishes it, the engine's answer to
 it: *After 4…d5 5.exd5, the most played reply at 1500 is 5…Nxd5? (46 % for Black), which 6.Nxf7 punishes.* The practical
@@ -4192,8 +4194,8 @@ fewest good answers). Above the question: the tables' verdict now (*The tables: 
 mate when Lichess knows them, else the moves at most before a capture or a pawn move.
 
 The column also offers the opponent, kept for the next endgames. Defending an endgame you win, *The defender*: *the
-tables, the longest resistance*; *like a human, Maia 1500*, the move a player of the Play page's band would play,
-mistakes included, so that the win is played out as against a person (its network in your profile, see [A human-like
+tables, the longest resistance*; *like a human, Maia-3 at 1500*, the move a player of the Play page's rating would play,
+mistakes included, so that the win is played out as against a person (Maia-3 in your profile, see [A human-like
 opponent](#a-human-like-opponent); otherwise the tables defend, and the card says so); or *practical chances*, among the
 moves that keep the tables' result, the one that leaves you the most replies that throw the win away. Attacking an
 endgame you hold, *The attacker*: *the tables, the fewest ways to hold*, or *practical chances*, the move that leaves
@@ -4352,8 +4354,8 @@ openings are on the left; you, the goal, the handicap, the aids and your rating 
 
 - **The opponent**: an engine of your library, with the strengths it can take; one that does not play the rules chosen
   is greyed, with why (*Gaia 4.5.1 plays chess and Chess960 only*).
-- **Its way of playing**, chips under it: *An engine*, the best move at its strength; *Like a human*, Maia's networks in
-  place of the engine (see [A human-like opponent](#a-human-like-opponent)); *For practical chances*, at full strength,
+- **Its way of playing**, chips under it: *An engine*, the best move at its strength; *Like a human*, Maia-3 in place
+  of the engine (see [A human-like opponent](#a-human-like-opponent)); *For practical chances*, at full strength,
   the hardest of its good moves (see [Practical chances](#practical-chances)); *Leaving you tactics*, at its strength,
   now and then a move that leaves you a tactic (see [Tactics left to find](#tactics-left-to-find)). A way the rules turn
   off is greyed, with why. With no engine in the library, the chips still show: *Like a human* needs none.
@@ -4361,8 +4363,8 @@ openings are on the left; you, the goal, the handicap, the aids and your rating 
   FIDE rating. An engine without that setting plays a number of nodes a move instead, from 1 to a million, fewer for a
   weaker game. *Full strength* leaves it at its best, whatever its card limits. *At your level*, over the slider, sets
   the Elo to your rating against engines and follows it (see [Your rating against
-  engines](#your-rating-against-engines)). Like a human, Maia's bands take the slider's place; for practical chances,
-  the engine plays at full strength.
+  engines](#your-rating-against-engines)). Like a human, Maia-3's rating and its thinking time take the strength's
+  place; for practical chances, the engine plays at full strength.
 - **Its style: its openings**, what it plays before its own moves: *Its own* (no book); *Your databases* (the moves
   played most there, in all your databases with an opening tree or in one of them); *Your repertoire* (the moves you
   prepared against, then the engine; you play the repertoire's colour, which choosing it sets); *A player's games* (the
@@ -4397,7 +4399,7 @@ openings are on the left; you, the goal, the handicap, the aids and your rating 
   takebacks, hints, warning and remarks then locked, greyed on the handicap's card (see [Your rating against
   engines](#your-rating-against-engines)).
 
-The game counts in the core budget (the engine's threads, as for a game played from the board; Maia's one thread); the
+The game counts in the core budget (the engine's threads, as for a game played from the board; Maia-3's one thread); the
 line beside *Play* says so (*busy on your time too (ponder)* when it ponders), and the page says when the machine is
 full.
 
@@ -4434,7 +4436,7 @@ left plus this move's delay and no increment, which is what it may spend before 
 think: stronger at the same time control, its threads busy meanwhile. Its strip says *thinks on your time*, the game
 card *Your move · Gaia 4.5.1 thinks on your time*; what it expects and what it finds are never shown. An engine without
 a `Ponder` setting does not ponder, nor one that does not say which reply it expects (some do not at a limited
-strength). Maia does not search: the time control makes it neither stronger nor weaker. Practical chances and the
+strength). Maia-3 does not search: the time control makes it neither stronger nor weaker. Practical chances and the
 tactics left take their time from the engine's, and neither ponders.
 
 The game writes its time control as the PGN standard does: `TimeControl` `180+2`, `40/5400:1800+30` (periods, in
@@ -4445,35 +4447,55 @@ same chips for your games (see [A tournament of your own](#a-tournament-of-your-
 
 ### A human-like opponent
 
-*Like a human*, among the ways of playing of the Play page's opponent card, puts Maia in place of the engine: nine small
-networks, one per Lichess rating band from 1100 to 1900, each learnt by its authors (CSSLab, licence GPL-3.0) from the
-games of that band's players. It plays the move a player of that band would play, mistakes included, and the same move
-every time in the same position. It does not search: no engine and no graphics card needed, a move in a few milliseconds
-on one thread, read and computed by RookStudio itself. Measured on Lichess games of each band, its move is the one
-played about one time in two; the lower bands are the less predictable.
+*Like a human*, among the ways of playing of the Play page's opponent card, puts Maia-3 in place of the engine: a
+network that its authors (CSSLab, University of Toronto) taught the moves of Lichess players, at every rating from 600
+to 2600. It plays the move a player of the rating chosen would play, mistakes included, and the same move every time in
+the same position and history. It does not search: no engine and no graphics card needed, a move in about 13 ms on one
+thread with the 5M model, read and computed by RookStudio itself. It reads the last eight positions of the game, not
+only the current one, as players do. Measured on Lichess games, its move is the one played two to four and a half points
+more often than Maia 1's, which RookStudio used before.
 
-- **Its strength**: the bands' chips, *1100* to *1900*, in place of the slider. The band proposed is the one nearest
-  your rating against engines, else your Lichess rapid rating, else 1500 (the card says which). *At your level*, before
-  the chips, keeps it on the band nearest your rating, which it then follows after each counted game; a band's chip
-  leaves it (see [Your rating against engines](#your-rating-against-engines)). These are Lichess ratings: those of the
-  players whose games each band learnt from.
-- **Its networks**: none comes with the program. While the band's is missing, the strength card offers them in place:
-  *Download the nine · 11.6 MB* (Enter), or *Only 1500 · 1.26 MB*; *Play* waits for it and says why. They come from
-  github.com/CSSLab, and nothing else is sent; each file is checked by its SHA-256 and kept in the profile's
-  `networks/maia` folder. The engine picker has their card too (see [Popular engines](#popular-engines)): each band, its
-  size or *in your profile*, and *Remove…*, which says what goes before deleting them.
-- **In the game**: about a second before each of its moves (a fortieth of its time left when that is shorter, so that it
-  never loses on time), its clock running throughout; its openings as chosen (*Its own*: its band's own openings from
-  the first move). Offered a draw, it takes it when it expects less than about a third of the point, or no better than
-  even once 20 moves are played. It neither ponders nor has *Move now*. The game card says *Against Maia 1500 · like a
-  player of 1500*, and the game's `Strength` tag is `Maia 1500`.
-- **Elsewhere**: in the training's endgames, the defender of a won endgame can be *like a human, Maia 1500* (see
+- **Its rating**: a slider from *600* to *2600* by 50, in place of the engine's strength; ← and → move it by 50 too, the
+  number shown large beside *Its rating*. These are Lichess blitz ratings: those of the players whose games it learnt
+  from. *At your level*, under the slider, sets it to your rating against engines to the nearest 50 (else your Lichess
+  rapid rating, else 1500) and follows it after each counted game; the slider leaves it (see [Your rating against
+  engines](#your-rating-against-engines)). Since it does not search, the time control makes it neither stronger nor
+  weaker.
+- **Its opponent's rating**: Maia-3 also takes the rating of the player it faces, and plays differently against a
+  stronger one. It is given yours: your rating against engines, else your Lichess rapid rating, else the same as its
+  own; the card says which.
+- **Its thinking time**: a player takes their time when the move is hard to find and plays at once a move that goes
+  without saying. Maia-3 does too: its share of its clock (the time left over the moves to go in its period, 30 when
+  they are not counted, plus 0.8 times its increment), times how hard the move is (from 0.1 when it is sure of its move,
+  a recapture, to 1.7 when several moves are as likely), times 0.4 during the first six moves, varied from 0.5 to 1.5
+  from one move to the next; never more than a quarter of its clock, so that it never loses on time. At a fixed time a
+  move, 0.6 of that time; without a clock, about 3 s. The card gives what that makes at the time control chosen (*At 15 +
+  10: about 3.8 s for a move it is sure of, up to 1 min 04 s when it hesitates*). Its clock runs meanwhile, and *Move
+  now* (Alt+M) has it play at once. Its games in a tournament of your own that you do not play take no time.
+- **Its models**: none comes with the program. While there is none in your profile, the Play page offers the 5M in
+  place, *Maia-3 is downloaded once*: 21 MB, *Download · Enter*, then Enter again plays; *Play* waits for it and says
+  why. It comes from its authors' page on Hugging Face (huggingface.co/UofTCSSLab), at the revision RookStudio names,
+  checked by its SHA-256 and kept in the profile's `networks/maia3` folder; nothing else is sent. Its licence is the
+  AGPL-3.0, which is why it is downloaded rather than shipped: RookStudio computes it with its own code. The 23M (92 MB,
+  0.5 to 2 points closer to the players than the 5M, about 50 ms a move) is offered on its card in the engine picker
+  (see [Popular engines](#popular-engines)); the largest model in your profile plays.
+- **Maia 1's networks**: the nine networks of 1100 to 1900 that an earlier version downloaded are no longer used. The
+  engine picker's card says so, and *Remove them…* shows their files and sizes, then moves them to the trash, where
+  they can be put back from. Your games against *Maia 1500* stay as they are; a game kept against Maia 1 goes on with
+  Maia-3 at the same rating, and so does a tournament begun with Maia 1, its card saying it once.
+- **In the game**: its openings as chosen (*Its own*: the moves of players of its rating from the first move). Offered a
+  draw, it takes it when it expects less than about a third of the point, or no better than even once 20 moves are
+  played. It never ponders. The game card says *Against Maia-3 1500 · like a player of 1500*; the game's `Strength` tag
+  says the model too, `Maia-3 5M 1500`; the games of Maia 1 said `Maia 1500`.
+- **Elsewhere**: in the training's endgames, the defender of a won endgame can be *like a human, Maia-3 at 1500* (see
   [Endgames against the tables](#endgames-against-the-tables)); the Board's practical moves gain a column *Played at
-  1500*, the share of the band's players who would play each candidate (*46 %*: 46 % of the players of 1500 would play
-  it), once its network is in your profile (see [Practical moves](#practical-moves)). Practical chances weigh your
-  replies with it (see [Practical chances](#practical-chances)).
+  1500*, the share of the players of the Play page's rating who would play each candidate (*46 %*: 46 % of the players
+  of 1500 would play it), once Maia-3 is in your profile (see [Practical moves](#practical-moves)). Practical chances
+  weigh your replies with it (see [Practical chances](#practical-chances)), and a tournament of your own takes Maia-3 at
+  any rating among its players (see [A tournament of your own](#a-tournament-of-your-own)). Chess960 and the variants
+  turn it off: it learnt from standard games.
 
-Ctrl+K *Play against a human-like opponent* opens the Play page with it. What leaves the machine: the files downloaded,
+Ctrl+K *Play against a human-like opponent* opens the Play page with it. What leaves the machine: the file downloaded,
 at your click; nothing during a game.
 
 ### Practical chances
@@ -4485,11 +4507,11 @@ and it plays the one that leaves you the most replies that lose.
 - **Its moves**: those within 0.10 pawn of its best, or, with 5 pieces or fewer and tables on your disk, those that keep
   the tables' result. For each, your replies are searched: one a pawn or more behind your best reply, or one that
   changes the tables' result, loses.
-- **Your replies weighed**: with the Maia network of your band in your profile (see [A human-like
-  opponent](#a-human-like-opponent)), each reply counts by the share of the players of your level who would play it;
-  without it, each counts one, and a direct threat weighs too much (a pawn attacking a knight: every reply but the
-  knight's move loses). The strength card then offers the network in place, *Download it · 1.26 MB* (Enter); nothing is
-  downloaded for it otherwise.
+- **Your replies weighed**: with Maia-3 in your profile (see [A human-like opponent](#a-human-like-opponent)), each
+  reply counts by the share of the players of your rating (the Play page's, *At your level* or chosen) who would play
+  it; without it, each counts one, and a direct threat weighs too much (a pawn attacking a knight: every reply but the
+  knight's move loses). The strength card then offers Maia-3 in place, *Download · Enter*; nothing is downloaded for it
+  otherwise.
 - **While it is not worse** (−0.30 or better): no repetition of a position of the game, no dead draw (by the rules, or
   by the tables after a capture), no material given back, as long as another of its moves avoids it. Worse, it plays its
   best move; winning (a mate, or a win by the tables), it plays its best move too, so that a win is converted, not drawn
@@ -4564,7 +4586,7 @@ the Play page's box too.
 They are an aid: *Count this game* ticked locks them, and a game that could count does not with them (*Not counted: its
 remarks during the game are an aid.*; the game card: *not counted: its remarks are an aid*). Never while one of your
 games is played on Lichess, nor in a variant (their sentences are made from chess's facts). No language model: the facts
-come from the commentary's detectors, the mood from the engine's own search (from Maia's expectation of the game), the
+come from the commentary's detectors, the mood from the engine's own search (from Maia-3's expectation of the game), the
 praise from the analysis engine, which weighs your moves while you think, on one thread, 3 seconds at most; without an
 analysis engine, only a tactic found is praised.
 
@@ -4607,7 +4629,7 @@ result.*).
   board during the pause, as a game adjourned under seal (*Hidden during the pause*). The game writes how many pauses it
   had (`Pauses`).
 - *Offer a draw*: the engine answers with its next move. It takes the draw when it is being mated or stands clearly
-  worse, or when it stands no better once 20 moves are played; a move from its openings declines it. Maia has its own
+  worse, or when it stands no better once 20 moves are played; a move from its openings declines it. Maia-3 has its own
   rule (see [A human-like opponent](#a-human-like-opponent)).
 - *Resign…* asks for Enter, or a second click, within a few seconds; *Stop* ends the game without a result, saved as it
   is.
@@ -4627,7 +4649,7 @@ counted from the start's own number), against what and how: the strength, your c
 the hints, the warnings, with or without aids; a counted game's new rating under the result (*1529 (−16)*, see [Your
 rating against engines](#your-rating-against-engines)). The game is saved into the database **My games against
 engines**, made at the first game, with its settings in its tags: `Strength` (`UCI_Elo 1800`, `nodes 1000`, `full`,
-`Maia 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
+`Maia-3 5M 1500`, `full, practical chances`), `Openings` (`repertoire Najdorf`, `database Mine`, `databases`,
 `player Somebody`, `book Human`, `engine`), `Handicap` (`knight b8`, with the start position), `Takebacks`, `Hints`,
 `Warnings` (when the warning was on), `Aids`, `Pauses`; `WhiteElo` and `BlackElo` for a counted game, `Variant` for a
 variant's. Ctrl+S puts it back there after a change.
@@ -4659,10 +4681,10 @@ and its curve), or *none yet: from 1500* (*from your Lichess rapid rating (1620)
 history ›*.
 
 **Count this game**, under it, ticked at first, is offered when the game can count, with what the opponent counts for
-(*Gaia 4.5.1 counts for 1500, the Elo it is set to (UCI_Elo).*, *Maia 1500 counts for 1500.*); when it cannot, it is
+(*Gaia 4.5.1 counts for 1500, the Elo it is set to (UCI_Elo).*, *Maia-3 at 1500 counts for 1500.*); when it cannot, it is
 greyed and says why (*Not counted: a game with a handicap.*). A game counts when:
 
-- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`), or a Maia band, which counts for its band;
+- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`), or Maia-3, which counts for its rating;
 - it is played from the initial position, as it comes: no goal, no handicap (its openings from a book or a database are
   fine);
 - both sides have the same time control, 3 minutes a player at least, measured as the time for 40 moves: the base plus
@@ -4684,14 +4706,14 @@ keeps the game for the next launch, still counted; *Stop* ends it without a resu
 **The scale** is Glicko-2, as your puzzle rating: it starts at your Lichess rapid rating when an account is linked, else
 at 1500, ± 350, and the *±* says how sure it is, wide during the first games. Each game counts against the opponent's
 declared strength, ± 50. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against
-other engines), while a Maia band is a Lichess rating: so the rating reads *against engines*, apart from your other
+other engines), while Maia-3's rating is a Lichess one: so the rating reads *against engines*, apart from your other
 ratings. It is computed again from the games of the profile's `play/games.jsonl`; nothing is sent, and no account is
 needed. A counted game is saved with `WhiteElo` and `BlackElo`: your rating before it, and the opponent's strength.
 
 **At your level**, a chip of the strength card (*At your level · 1540*), sets the engine's `UCI_Elo` to your rating,
 within the range the engine plays (the card says so when your rating is beyond it), and follows your rating after each
-counted game; the slider, *Full strength* or a level chosen at the end leaves it. Like a human, it is the band nearest
-your rating. Without a rating yet, it takes your Lichess rapid rating, else 1500.
+counted game; the slider, *Full strength* or a level chosen at the end leaves it. Like a human, it is Maia-3 at your
+rating to the nearest 50. Without a rating yet, it takes your Lichess rapid rating, else 1500.
 
 **The history**, from *The history ›*, Home's tile, the end of a counted game or Ctrl+K *Your rating against engines*,
 takes the place of the page: the rating, its ±, the games counted, won, drawn and lost, the change in 30 days; a chart
@@ -4704,7 +4726,7 @@ At the end of a counted game, *1529 (−16)* under the result, with the ± and w
 level's games, the rating after it and *At your level · 1529* for the next game. From 5 counted games, the Home page has
 a tile **Against engines**, beside the Lichess ratings (else alone): the rating, the games, the curve of the last twenty
 and the change in 30 days, a click opening the history. Ctrl+K *Play a counted game at your level* sets an engine by its
-Elo at your level (or Maia at the nearest band) and starts the game, unless something else of the choice keeps it from
+Elo at your level (or Maia-3 at your rating) and starts the game, unless something else of the choice keeps it from
 counting: the Play page then says what.
 
 ### Playing a position
@@ -4789,12 +4811,12 @@ Linux and Windows; on macOS there is none to download: one you built, or install
 *An engine from your disk…*. The opponent chosen for the variants is kept apart from the one for chess, and a way of
 playing a variant turns off comes back with chess: back to *Chess*, your choices are as you left them.
 
-**What a variant turns off**, greyed with why: the ways of playing but *An engine* (Maia learnt from chess games; the
+**What a variant turns off**, greyed with why: the ways of playing but *An engine* (Maia-3 learnt from chess games; the
 practical chances and the tactics left weigh chess positions); the openings (your databases, repertoires and books hold
 chess: the engine plays from the first move); the goal and the handicap; the hints and the warning before a losing move
 (they come from the analysis engine's chess); the remarks (made from chess's facts); and *Count this game*, since your
 rating against engines is a chess rating. What stays: the strength, the time controls, taking a move back, the pause,
-*Move now* and pondering. Chess960 turns off only Maia, the openings, the goal and the handicap; its games never count
+*Move now* and pondering. Chess960 turns off only Maia-3, the openings, the goal and the handicap; its games never count
 for the rating either.
 
 **From**: the variant's start, or *the Board's position* when the Board holds a game of that variant; a pawn game is
@@ -4843,7 +4865,7 @@ what can be read* on such a database, nor edit those games' headers, as that wou
 ### A tournament of your own
 
 The Play page's **A tournament** part, between *Against an engine* and *On Lichess*, plays a tournament of your own: you
-against a field of engines and Maia bands around your level, your games on the Board one at a time and at your pace,
+against a field of engines and Maia-3 at ratings around your level, your games on the Board one at a time and at your pace,
 theirs among themselves played in the background. Ctrl+K *Start a tournament of your own* opens its new card.
 
 **The new card** proposes everything; *Start* (Enter) starts the tournament, and your first game at once:
@@ -4854,15 +4876,16 @@ theirs among themselves played in the background. Ctrl+K *Start a tournament of 
   (each round paired from the results, those with as many points against each other, never twice the same pair while it
   can be helped; a player without an opponent has a bye, one point), its rounds in the field beside it.
 - **The players**: you, at your rating against engines (else your Lichess rapid rating, else 1500), and 5 opponents
-  proposed around it, from −150 to +150: engines set by their Elo and the Maia bands in your profile, mixed, the weakest
-  first; an engine may come twice, at two strengths. Each row's engine or band and its strength can be changed, *×*
+  proposed around it, from −150 to +150: engines set by their Elo and Maia-3 at a rating (once it is in your profile),
+  mixed, the weakest first; an engine may come twice, at two strengths. Each row's engine or Maia-3 and its strength can
+  be changed (Maia-3's rating by 50, from 600 to 2600), *×*
   takes one away, *+ An opponent* adds one: 3 players at least, 12 at most (a round robin of 12 already asks 11 games of
   you). *Propose again* proposes the field anew. An engine without `UCI_Elo` plays at its full strength, and your games
   against it do not count.
 - **Time control**: the Play page's chips, *Other…* included (see [Time controls](#time-controls)), for your games;
   theirs among themselves are played at 1 + 1.
 - **The rules**: chess, Chess960 (a start a round, at random or by its number, the same for every game of the round), or
-  a variant, which every opponent must play (Maia knows chess only), see [Chess variants](#chess-variants).
+  a variant, which every opponent must play (Maia-3 knows chess only), see [Chess variants](#chess-variants).
 - **The count**: *Count your games for your rating (without aids, as on the Play page)*, ticked, each game counts as a
   counted game of the Play page does, against its opponent's declared strength (see [Your rating against
   engines](#your-rating-against-engines)); unticked, your games have the Play page's aids. Your games are played with
@@ -4871,8 +4894,9 @@ theirs among themselves played in the background. Ctrl+K *Start a tournament of 
 **The tournament** then has its card in the part, with a chip for each tournament (*Tournament of December · round 3 of
 5*, and *+ A new tournament*):
 
-- its form, players, time control, rules, round and start;
-- **the next game**: *Round 3: your turn, against Maia 1600, with White* and *Play · Enter* (*Back to it*, or *Resume*
+- its form, players, time control, rules, round and start; a tournament begun with Maia 1 says once that its Maia
+  players now play as Maia-3, at the same ratings;
+- **the next game**: *Round 3: your turn, against Maia-3 1600, with White* and *Play · Enter* (*Back to it*, or *Resume*
   for a game kept); what the round waits for (*the 2 other games of the round are finished (0-1, ½-½); round 4 starts
   after yours*); whether it counts (*Counted for your rating.*); the engines' games under way;
 - **the standings**: place, player, strength, points, games, wins, draws and losses, *SB*, and *BH* in a Swiss: ranked
@@ -4890,14 +4914,15 @@ start.
 
 **Their games among themselves** are played in the background while you play yours, at 1 + 1, by RookStudio's own game
 loop: one thread each, 4 at once at most, within the core budget (they wait their turn when it is short), with the
-engines' own openings; Maia plays as the human-like opponent does. They may play the next round ahead, its results shown
+engines' own openings; Maia-3 plays as the human-like opponent does, at once rather than in its thinking time. They may
+play the next round ahead, its results shown
 once that round starts, so that a round is ready when you finish yours. They wait while one of your games is played on
 Lichess; a game cut by it, or by closing RookStudio, is played again from its start. An engine that does not start,
 stops, or plays an illegal move loses its game, as one no longer in your library does; the round's line says so.
 
 **At your pace**: the tournament waits between your games as long as it takes, and closing RookStudio during your game
 keeps it, as for any game. The Home page's *In progress* says where each one stands (*Tournament of December · round 3:
-your turn, against Maia 1600*), Enter leading there. Several tournaments may wait; one game is played at a time. Ctrl+K
+your turn, against Maia-3 1600*), Enter leading there. Several tournaments may wait; one game is played at a time. Ctrl+K
 has *Play your game of “Tournament of December”: round 3*.
 
 **Giving it up**: *Give the tournament up…* (Ctrl+K *Give up “…”…*) first shows what it does: your remaining games lost,
@@ -6172,7 +6197,8 @@ of what it is sent (it drops the `[%eval]` and the text of the move comments): i
 engines' evaluations do not show there.
 
 The connection uses Mbed TLS, built into the program, and trusts only the root certificates that sign lichess.org
-(Google Trust Services) and those of Let's Encrypt. It goes through the HTTP proxy that `HTTPS_PROXY` (or `ALL_PROXY`)
+(Google Trust Services) and those of Let's Encrypt (besides GitHub's, for the engines, and Amazon's, which sign Hugging
+Face's, for Maia-3's models and the assistant's). It goes through the HTTP proxy that `HTTPS_PROXY` (or `ALL_PROXY`)
 names, as `http://proxy.example:3128` or `http://user:password@proxy.example:3128`, except for the hosts of
 `NO_PROXY`; on Windows too the proxy comes from these variables, not from the system settings. SOCKS proxies are not
 supported.

@@ -2,11 +2,11 @@
 
 // A tournament of the user's own among engines (#219, mockup M28, Tournament; decided points 23 and 24), without ImGui:
 // its players (the user, and opponents of a declared strength: an engine of the library at a UCI_Elo, or at full
-// strength when it has none; a Maia band), its form (a round robin, single or double, or a Swiss of N rounds), its time
-// control and rules, whether the user's games count for their rating; the field proposed around the user's rating;
-// the pairings (FIDE's Berger tables, the Swiss's Dutch pairing of tour::swissPairing() with the colours given here,
-// one game a pairing); the standings and tie-breaks of the Engines space (tour::computeTable()); the round shown, the
-// user's next game and what a round waits for; its file under play/tournaments; giving it up.
+// strength when it has none; Maia-3 at a rating, #252), its form (a round robin, single or double, or a Swiss of N
+// rounds), its time control and rules, whether the user's games count for their rating; the field proposed around the
+// user's rating; the pairings (FIDE's Berger tables, the Swiss's Dutch pairing of tour::swissPairing() with the colours
+// given here, one game a pairing); the standings and tie-breaks of the Engines space (tour::computeTable()); the round
+// shown, the user's next game and what a round waits for; its file under play/tournaments; giving it up.
 //
 // The user's games are the Play page's games (view_play.cpp), started with the settings tourPlaySettings() gives. The
 // engines' games among themselves are played in the background by the Play page's game loop (BoardMatch), not by
@@ -42,27 +42,30 @@ NLOHMANN_JSON_SERIALIZE_ENUM(TourForm, {{TourForm::RoundRobin, "round_robin"},
                                         {TourForm::Double, "double"},
                                         {TourForm::Swiss, "swiss"}})
 
-// A player: the user, an engine of the library (by its name) at an Elo set by UCI_Elo or at full strength, or a Maia
-// network's band.
+// A player: the user, an engine of the library (by its name) at an Elo set by UCI_Elo or at full strength, or Maia-3,
+// the human-like opponent, at a rating (#252).
 struct TourPlayer {
     bool you = false;
     std::string engine;  // empty for the user and for Maia
     int elo  = 0;        // the engine's UCI_Elo, 0 at full strength; the user's rating when the tournament began
-    int band = 0;        // a Maia band: the human-like opponent
+    // Maia-3's rating, 600 to 2600 (#252). The key keeps its name from Maia 1's bands, which read as those ratings: a
+    // tournament begun with Maia 1 goes on with Maia-3 (point 9).
+    int band                                 = 0;
     bool operator==(const TourPlayer&) const = default;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(TourPlayer, you, engine, elo, band)
 
-// Its declared strength: an engine's Elo, a band; the user's rating at the start; 0 for an engine at full strength.
+// Its declared strength: an engine's Elo, Maia's rating; the user's rating at the start; 0 for an engine at full
+// strength.
 [[nodiscard]] int declaredStrength(const TourPlayer& player);
-// As the tables say it: "You", "Gaia 4.5.1 at 1450", "Gaia 4.5.1 at full strength", "Maia 1400".
+// As the tables say it: "You", "Gaia 4.5.1 at 1450", "Gaia 4.5.1 at full strength", "Maia-3 1400".
 [[nodiscard]] std::string playerText(const TourPlayer& player);
-// Short, as the rounds' lines say it: "You", "Gaia 1450", "Gaia 4.5.1", "Maia 1400" (the engine's first word and its
+// Short, as the rounds' lines say it: "You", "Gaia 1450", "Gaia 4.5.1", "Maia-3 1400" (the engine's first word and its
 // Elo).
 [[nodiscard]] std::string playerShort(const TourPlayer& player);
-// Its name in the games' PGN: the engine's own ("Gaia 4.5.1"), "Maia 1400", the user's name `you`.
+// Its name in the games' PGN: the engine's own ("Gaia 4.5.1"), "Maia-3 1400", the user's name `you`.
 [[nodiscard]] std::string playerPgnName(const TourPlayer& player, const std::string& you);
-// What the Play page's loop is told of its strength (a Maia band, an Elo, full strength).
+// What the Play page's loop is told of its strength (Maia's rating, an Elo, full strength).
 [[nodiscard]] Strength tourStrength(const TourPlayer& player);
 
 // A game of the tournament, in the order its rounds were paired. A bye (a Swiss with an odd number of players) is a
@@ -103,10 +106,17 @@ struct PlayTournament {
     std::vector<TourGame> games;  // paired so far
     bool given_up = false;
     int64_t ended = 0;  // when its last game ended, or it was given up; 0 while it goes on
+    // Begun with Maia-3 (#252): a file without it was begun with Maia 1, whose players now play as Maia-3 at the same
+    // ratings, which its card says (maiaNowMaia3()).
+    bool maia3 = false;
 };
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PlayTournament, version, id, name, form, swiss_rounds, players, clock,
                                                 fixed_too, rules, chess960_number, count, started, games, given_up,
-                                                ended)
+                                                ended, maia3)
+
+// Whether its card says that its Maia players now play as Maia-3 (#252, point 9): begun with Maia 1, it has some, and
+// it goes on.
+[[nodiscard]] bool maiaNowMaia3(const PlayTournament& tournament);
 
 // Between 3 and 12 players: a round robin of 12 asks 11 games of the user (22 double) and 55 games of the engines, and
 // its crosstable still fits the Play page's width.
@@ -129,11 +139,11 @@ struct FieldEngine {
 };
 // The opponents proposed around `rating` (point 23): `count` strengths spread from rating - TOUR_SPREAD to rating +
 // TOUR_SPREAD, given in turn to an engine set by its Elo (the engines taken in turn, one twice at two strengths when
-// there are fewer than the places; its Elo rounded to 50 and kept in its range) and to the Maia band nearest the
-// strength among `bands` (those in the profile; a band within the spread only, each once). The weakest first. Fewer
-// when neither can fill a place.
-[[nodiscard]] std::vector<TourPlayer> proposeField(int rating, std::span<const FieldEngine> engines,
-                                                   std::span<const int> bands, int count = TOUR_OPPONENTS);
+// there are fewer than the places; its Elo rounded to 50 and kept in its range) and, with `maia` (Maia-3 in the
+// profile, #252), to Maia-3 at that strength (rounded to 50, from 600 to 2600; each rating once). The weakest first.
+// Fewer when neither can fill a place.
+[[nodiscard]] std::vector<TourPlayer> proposeField(int rating, std::span<const FieldEngine> engines, bool maia,
+                                                   int count = TOUR_OPPONENTS);
 
 // "Tournament of December": the month of `when` (seconds since the epoch, local time), in the interface's language.
 [[nodiscard]] std::string proposedTourName(int64_t when);
@@ -263,8 +273,8 @@ struct TournamentsRead {
 // The engines' games among themselves (point 24)
 
 // Played in the background by the Play page's game loop (BoardMatch), each on a thread of its own and its engines
-// with one thread, counted in the core budget as the Board's games are (CoreClaim); a Maia band computed as the Play
-// page's human-like opponent is. A game ends with its result, or lost by the engine that crashed, would not start or
+// with one thread, counted in the core budget as the Board's games are (CoreClaim); Maia-3 computed as the Play page's
+// human-like opponent is. A game ends with its result, or lost by the engine that crashed, would not start or
 // stopped answering (said in its reason); its PGN tags those of setTourTags(). Stopped (RookStudio closing, a game on
 // Lichess), a game is played again from its start later: nothing of it is kept.
 class TourEngines {

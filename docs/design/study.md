@@ -705,6 +705,24 @@ games is January 2013 (CC0, `lichess_db_standard_rated_2013-01.pgn.zst`, 121 332
   for 1900; on the 1900 games, 47.5 %, 50.3 %, 51.3 % (3 000 positions each). An evaluation, the position with its
   history, takes 2.0 ms on one core (median 1.9 ms, 90 % within 2.6 ms), the program's flags (x86-64-v2, -O3).
 
+- Maia-3 against Maia 1 at the same rating (#252, before "Maia-3 at 1500 counts for 1500" is trusted), measured on
+  2026-12-13: the 5M (`maia3-5m.pt`) at 1100, 1500 and 1900, told its opponent is of the same rating, against Maia 1's
+  network of that band, both read and computed by RookStudio's own code (`study/maia3.hpp`, `study/maia.hpp`), each
+  playing its most probable move with its game's history, no search and no thinking time; 50 named openings of the
+  catalogue (`commentary/data/openings.tsv`, 4 to 12 plies, drawn with a fixed seed), each played twice with the
+  colours reversed; a game ends by the rules (mate, stalemate, too little material, threefold repetition, fifty
+  moves). Maia-3's score, with its margin at 95 % from the pairs of games:
+
+  | Rating | Maia-3 won, drawn, lost | Score | Elo difference |
+  |---|---|---|---|
+  | 1100 | 52, 29, 19 | 66.5 % ± 7.1 | +119 (+66 to +178) |
+  | 1500 | 49, 30, 21 | 64.0 % ± 7.7 | +100 (+44 to +161) |
+  | 1900 | 66, 23, 11 | 77.5 % ± 6.9 | +215 (+152 to +293) |
+
+  Maia-3 plays clearly stronger than Maia 1 at the same rating: 100 to 200 points on this anchor. The rating against
+  engines still counts it for the rating chosen (the rule unchanged; the decision is the user's). By hand, with a
+  driver of #252's own linking `fcg_study` (not in the repository): about 0.8 s a game on one core.
+
 - The tactics an engine leaves to find (#216, `gui/src/tactics_left.hpp`), measured on 2026-12-11 on the first 30 games
   of the Lichess month of January 2013 (CC0) with Gaia 4.5.1 on one thread, by the game loop's own searches
   (`tacticsSearch()`), each side in turn as the engine, from move 10 to 40, every candidate checked whatever its kind:

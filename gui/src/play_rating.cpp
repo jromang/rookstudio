@@ -150,7 +150,7 @@ std::string countText(NotCounted why, PlayWay way, int strength, const std::stri
         case NotCounted::None:
         case NotCounted::Unchecked:
             // What locking the aids means is said by the handicap's and the aids' cards: here only what counts.
-            if (way == PlayWay::Human) return trf("Maia {0} counts for {0}.", strength);
+            if (way == PlayWay::Human) return trf("Maia-3 at {0} counts for {0}.", strength);
             return trf("{} counts for {}, the Elo it is set to (UCI_Elo).", engine, strength);
         case NotCounted::Variant:
             return TR("Not counted: your rating against engines is a chess rating; a variant's game is not counted.");

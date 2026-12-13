@@ -5,9 +5,9 @@
 // tables' choice with a fake oracle and with the repository's 3-piece tables; the time an engine would take for a move.
 //
 // With FCG_SYZYGY naming the 5-piece tables, the mockup's measured example (rook and bishop against rook: Kb2, 15
-// losing replies of 19), and with FCG_MAIA_NETWORK a Maia network, the same weighed by it; with FCG_PRACTICAL_ENGINE an
-// engine, its practical choice in a level middlegame at a 15 + 10 game's allowance against its own move (measurements
-// by hand, said with MESSAGE; skipped without them).
+// losing replies of 19), and with FCG_MAIA_NETWORK a Maia-3 network (a published .pt), the same weighed by it at 1500
+// (FCG_MAIA_RATING another rating); with FCG_PRACTICAL_ENGINE an engine, its practical choice in a level middlegame at
+// a 15 + 10 game's allowance against its own move (measurements by hand, said with MESSAGE; skipped without them).
 
 #include <doctest/doctest.hpp>
 
@@ -475,11 +475,13 @@ TEST_CASE("practical chances: the mockup's rook and bishop against rook, when FC
     CHECK(pick->choice.replies == 19);
     if (const char* net_path = std::getenv("FCG_MAIA_NETWORK"); net_path && *net_path) {
         std::string error;
-        const auto net = study::MaiaNet::load(net_path, error);
+        const auto net = study::Maia3Net::load(net_path, error);
         REQUIRE_MESSAGE(net, error);
-        const auto shares = [&](chess::Move m) -> std::optional<study::MaiaEval> {
+        const char* rating_text = std::getenv("FCG_MAIA_RATING");
+        const int rating        = rating_text && *rating_text ? std::atoi(rating_text) : 1500;
+        const auto shares       = [&](chess::Move m) -> std::optional<study::MaiaEval> {
             const std::vector<chess::Move> line{m};
-            return net->evaluate(board, line);
+            return net->evaluate(board, line, rating, rating);
         };
         const auto weighed = tablesChance(board, positionKeys(board, {}), *answer, oracle, shares);
         REQUIRE(weighed);
@@ -536,9 +538,11 @@ TEST_CASE("practical chances: an engine's choice in a level middlegame, when FCG
     BoardMatchSetup::Chances chances;
     chances.on = true;
     if (const char* net_path = std::getenv("FCG_MAIA_NETWORK"); net_path && *net_path) {
-        auto net = study::MaiaNet::load(net_path, error);
+        auto net = study::Maia3Net::load(net_path, error);
         REQUIRE_MESSAGE(net, error);
-        chances.maia = std::make_shared<const study::MaiaNet>(std::move(*net));
+        chances.maia = std::make_shared<const study::Maia3Net>(std::move(*net));
+        if (const char* rating = std::getenv("FCG_MAIA_RATING"); rating && *rating)
+            chances.maia_rating = std::atoi(rating);
     }
     const auto found =
         chancesSearch(engine, chances, fen, false, {}, time, std::chrono::seconds(120), [] { return false; }, normal);

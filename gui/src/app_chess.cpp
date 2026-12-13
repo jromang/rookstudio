@@ -773,7 +773,8 @@ class App::ModulesContext final : public AppContext {
         return [book](const chess::Board& board) { return book->move(board); };
     }
     void showPlayPage() override { app_.page_ = Page::Play; }
-    int humanBand() override { return app_.humanBand(); }
+    int humanRating() override { return app_.humanRating(); }
+    int humanOpponentRating() override { return app_.humanOpponentRating(); }
 
     // The positions played with a goal (#208): a card of the day's review played at the next frame (the end that asks
     // for it is being drawn), the Play page's sheet with the Board's position, the last game with a goal.
@@ -1879,8 +1880,8 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"play-ponder"}, [&] { playSettings().ponder = true; });  // the engine thinks on the user's time (#218)
     words.on({"play-human", "play-human-start"}, [&] {
-        // The Play page with "Like a human" chosen (#129), the band's network present or offered; play-human-start: a
-        // game against it started (the network present).
+        // The Play page with "Like a human" chosen (#129), Maia-3 present or offered (#252); play-human-start: a game
+        // against it started (Maia-3 present).
         playSettings().way = PlayWay::Human;
         page_              = Page::Play;
         play_part_         = 0;
@@ -1976,16 +1977,25 @@ bool App::applyChessFocusWord(const std::string& w) {
     words.on({"play-resign"}, [&] {
         if (engineGameRunning() && board_.match) board_.match->resign();
     });
-    words.on({"play-band=*"}, [&] { playSettings().band = std::atoi(w.c_str() + 10); });  // a band chosen (#129)
+    // Maia-3's rating chosen (#252), play-maia=RATING[,WORD] (then WORD: play-human, play-human-start), or a band as
+    // Maia 1's were (#129).
+    words.on({"play-maia=*", "play-band=*"}, [&] {
+        playSettings().band = std::atoi(w.c_str() + 10);
+        if (const auto comma = w.find(','); comma != std::string::npos) focus_next_ = w.substr(comma + 1);
+    });
     words.on({"play-engine-way"}, [&] { playSettings().way = PlayWay::Engine; });         // an engine again (#129)
-    words.on({"engines-maia-remove"}, [&] { maia_.removing = true; });  // the networks' removal asked (#129)
-    words.on({"engines-maia"}, [&] {
-        // The engine picker of the Engines page at Maia's card (#129), the catalogue the profile keeps or the
-        // program's: nothing asked of GitHub for a capture, the engines' cards waiting for their releases.
+    words.on({"engines-maia", "engines-maia-remove"}, [&] {
+        // The engine picker of the Engines page at Maia-3's card (#129, #252), the catalogue the profile keeps or the
+        // program's: nothing asked of GitHub for a capture, the engines' cards waiting for their releases;
+        // engines-maia-remove: Maia 1's networks' removal asked, its files shown.
         page_ = Page::Engines;
         readPickerCatalogue(false);
         picker_.open = true;
-        maia_.scroll = true;
+        maia_.scroll = 10;
+        if (w == "engines-maia-remove") {
+            maia_.removing    = true;
+            maia_.show_remove = 30;
+        }
     });
     words.on({"board-practical"}, [&] {  // the practical moves of the Board's Analysis tab on (#94; its column #129)
         board_.settings.practical = true;

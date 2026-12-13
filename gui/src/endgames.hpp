@@ -178,7 +178,7 @@ struct EndgameRecord {
     std::map<std::string, EndgameCard> cards;      // by position: positionKey()
     int64_t answer_ms = 0;                         // how long a card takes, on average; 0 before any
     // The defender of the endgames lost for it (#129, point 6): the tables, the longest resistance (false); or like a
-    // human, the Maia network of the user's band, when it is in the profile.
+    // human, Maia-3 at the user's rating (#252), when it is in the profile.
     bool human = false;
     // Or the opponent playing for practical chances (#129, point 5; practical_chances.hpp), with the disk's tables:
     // the defender's move that keeps the tables' result and leaves the user the most replies that throw the win away,

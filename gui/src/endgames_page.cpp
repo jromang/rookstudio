@@ -990,10 +990,11 @@ void EndgamesPage::endgameTablesMove() {
     const auto board = playedBoard(r.start_fen, r.moves);
     auto move        = tablesMove(*r.answer);
     if (!move) return;  // the game is over there: said by endgameOutcome() after the user's move
-    // The human-like defender (#129): in an endgame lost for it, the move of the Maia network of the user's band,
-    // when it is in the profile; the tables' otherwise.
+    // The human-like defender (#129): in an endgame lost for it, Maia-3's move at the Play page's rating (#252), told
+    // the user's, when it is in the profile; the tables' otherwise.
     if (const auto net = humanDefender()) {
-        const auto eval = net->evaluate(chess::Board(r.start_fen), r.moves);
+        const auto eval =
+            net->evaluate(chess::Board(r.start_fen), r.moves, app_.humanRating(), app_.humanOpponentRating());
         if (!eval.moves.empty()) move = chess::uci::moveToUci(eval.best());
     } else if (auto chance = practicalMove()) {
         move = std::move(chance);  // for practical chances (#129)
@@ -1328,9 +1329,9 @@ void EndgamesPage::drawEndgamePage() {
     if (r.phase != EgPhase::End && r.current < r.tasks.size()) {
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + size);
         if (r.moves.empty())
-            ImGui::TextDisabled("%s", humanDefender()
-                                          ? trf("The start: you play, Maia {} answers.", app_.humanBand()).c_str()
-                                          : TR("The start: you play, the tables answer."));
+            ImGui::TextDisabled(
+                "%s", humanDefender() ? trf("The start: you play, Maia-3 at {} answers.", app_.humanRating()).c_str()
+                                      : TR("The start: you play, the tables answer."));
         else {
             chess::Board before(r.start_fen);
             for (std::size_t i = 0; i + 1 < r.moves.size(); ++i) before.makeMove(r.moves[i]);
@@ -1426,10 +1427,10 @@ void EndgamesPage::drawEndgameColumn() {
             const bool practical = practicalOpponent();
             wrapped(
                 t.goal == EndgameGoal::Win && human
-                    ? trf("Maia {} defends as a player of your level would, not always with the longest "
+                    ? trf("Maia-3 at {} defends as a player of that rating would, not always with the longest "
                           "resistance. Each move is judged at once: the verdict stays, or it changes, and you know "
                           "before going on.",
-                          app_.humanBand())
+                          app_.humanRating())
                 : t.goal == EndgameGoal::Win && practical
                     ? TR("The defender plays, among the moves that keep the tables' result, the one that leaves you "
                          "the most replies that throw the win away. Each move is judged at once: the verdict "
@@ -1477,7 +1478,7 @@ void EndgamesPage::drawEndgameColumn() {
             }
             if (r.phase == EgPhase::Reply)
                 ImGui::TextDisabled(
-                    "%s", human ? trf("Maia {} answers…", app_.humanBand()).c_str() : TR("The tables answer…"));
+                    "%s", human ? trf("Maia-3 at {} answers…", app_.humanRating()).c_str() : TR("The tables answer…"));
             ImGui::PopTextWrapPos();
             endTinted();
             break;
@@ -1829,10 +1830,10 @@ void EndgamesPage::addCommands(const PaletteAdd& add, const std::string& trainin
     }
 }
 
-std::shared_ptr<const study::MaiaNet> EndgamesPage::humanDefender() {
+std::shared_ptr<const study::Maia3Net> EndgamesPage::humanDefender() {
     if (!endgame_ || endgame_->current >= endgame_->tasks.size()) return nullptr;
     if (endgame_->tasks[endgame_->current].goal != EndgameGoal::Win || !endgameRecord().human) return nullptr;
-    return maiaNetwork(app_.profileDir(), app_.humanBand());
+    return maia3Network(app_.profileDir());
 }
 
 void EndgamesPage::drawDefenderChoice() {
@@ -1840,7 +1841,7 @@ void EndgamesPage::drawDefenderChoice() {
     const ui::TopicRegion topic(record.practical ? guide::topics::PracticalChances : guide::topics::HumanLike);
     const auto& t   = endgame_->tasks[endgame_->current];
     const bool win  = t.goal == EndgameGoal::Win;
-    const auto band = app_.humanBand();
+    const auto band = app_.humanRating();
     const auto set  = [&](bool human, bool practical) {
         if (record.human == human && record.practical == practical) return;
         record.human     = human;
@@ -1856,26 +1857,25 @@ void EndgamesPage::drawDefenderChoice() {
     if (chip(tables, win ? !record.human && !record.practical : !record.practical, "endgame_defender_tables"))
         set(win ? false : record.human, false);
     if (win) {
-        ui::sameLineOrWrap(ImGui::CalcTextSize(trf("like a human, Maia {}", band).c_str()).x + px(24), px(4));
-        if (chip(trf("like a human, Maia {}", band).c_str(), record.human, "endgame_defender_human")) set(true, false);
+        ui::sameLineOrWrap(ImGui::CalcTextSize(trf("like a human, Maia-3 at {}", band).c_str()).x + px(24), px(4));
+        if (chip(trf("like a human, Maia-3 at {}", band).c_str(), record.human, "endgame_defender_human"))
+            set(true, false);
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
-            ImGui::SetTooltip("%s", TR("The move a player of your band would play to defend, from the Maia network of "
-                                       "the Play page's band: mistakes included, so that the win is played out as "
-                                       "against a person."));
+            ImGui::SetTooltip("%s", TR("The move a player of your level would play to defend, from Maia-3 at the Play "
+                                       "page's rating: mistakes included, so that the win is played out as against a "
+                                       "person."));
     }
     ui::sameLineOrWrap(ImGui::CalcTextSize(TR("practical chances")).x + px(24), px(4));
     if (chip(TR("practical chances"), record.practical, "endgame_defender_practical")) set(false, true);
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip))
         ImGui::SetTooltip("%s", win ? TR("Among the moves that keep the tables' result, the one that leaves you the "
                                          "most replies that throw the win away; each reply counts by how natural it "
-                                         "is when the Maia network of your band is in your profile.")
+                                         "is when Maia-3 is in your profile.")
                                     : TR("The attacking move that leaves you the most replies that lose; each reply "
-                                         "counts by how natural it is when the Maia network of your band is in your "
-                                         "profile."));
-    if (win && record.human && !maiaPresent(app_.profileDir(), band))
-        wrapped(trf("The Maia {} network is not in your profile: the tables defend. The Play page downloads it "
-                    "(Like a human).",
-                    band),
+                                         "counts by how natural it is when Maia-3 is in your profile."));
+    if (win && record.human && !maia3Used(app_.profileDir()))
+        wrapped(TR("Maia-3 is not in your profile: the tables defend. The Play page downloads it once (Like a "
+                   "human)."),
                 true);
     if (record.practical && endgame_->online)
         wrapped(TR("Practical chances weigh every reply in the tables: they need the tables on your disk. Lichess's "
@@ -1894,16 +1894,15 @@ std::optional<std::string> EndgamesPage::practicalMove() {
     const chess::Board start(r.start_fen);
     auto board = start;
     for (const auto m : r.moves) board.makeMove<true>(m);
-    // The user's replies weighed by the band's network, when it is in the profile.
-    std::shared_ptr<const study::MaiaNet> net;
-    if (const int band = app_.humanBand(); maiaPresent(app_.profileDir(), band))
-        net = maiaNetwork(app_.profileDir(), band);
+    // The user's replies weighed by Maia-3 at the user's rating, when it is in the profile.
+    const auto net   = maia3Network(app_.profileDir());
+    const int rating = app_.humanRating();
     RepliesShares shares;
     if (net)
         shares = [&](chess::Move m) -> std::optional<study::MaiaEval> {
             auto after = r.moves;
             after.push_back(m);
-            return net->evaluate(start, after);
+            return net->evaluate(start, after, rating, rating);
         };
     const auto paths = app_.diskTablesPaths();
     const auto lock  = lockSyzygy();

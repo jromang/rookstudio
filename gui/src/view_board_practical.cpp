@@ -352,25 +352,26 @@ void App::drawPractical() {
         }
     }
 
-    // The share of the human-like opponent's band who would play each move (#129, point 6): the Play page's band, its
-    // network's evaluation of the position with the moves before it, when the network is in the profile.
-    const int band                   = humanBand();
+    // The share of the players of the human-like opponent's rating who would play each move (#129, point 6): the Play
+    // page's rating, Maia-3's evaluation of the position with the moves before it (#252: the side to move rated so, its
+    // opponent too), when it is in the profile.
+    const int band                   = humanRating();
     const study::MaiaEval* played_at = nullptr;
-    if (!b.chess960 && maiaPresent(band)) {
-        const int first = std::max(0, b.ply - 7);
-        auto key        = fmt::format("{}|{}|{}", band, b.game.start_fen, first);
+    if (!b.chess960 && maia3Present()) {
+        const int first = std::max(0, b.ply - study::MAIA3_POSITIONS + 1);
+        auto key        = fmt::format("{}|{}|{}|{}", band, maia_.used->string(), b.game.start_fen, first);
         for (int i = first; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
             key += " " + chess::uci::moveToUci(b.game.moves[static_cast<std::size_t>(i)].move);
         if (p.maia_key != key) {
             p.maia_key = key;
             p.maia.reset();
-            if (const auto net = maiaNetwork(storage_.root(), band)) {
+            if (const auto net = maia3Network(storage_.root())) {
                 std::vector<chess::Move> moves;
                 for (int i = 0; i < b.ply && i < static_cast<int>(b.game.moves.size()); ++i)
                     moves.push_back(b.game.moves[static_cast<std::size_t>(i)].move);
                 p.maia = net->evaluate(
                     chess::Board(b.game.start_fen.empty() ? std::string(chess::constants::STARTPOS) : b.game.start_fen),
-                    moves);
+                    moves, band, band);
             }
         }
         if (p.maia) played_at = &*p.maia;
@@ -390,8 +391,8 @@ void App::drawPractical() {
             ImGui::TableSetupColumn(trf("Played at {}", band).c_str(), ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableHeadersRow();
         if (played_at && ImGui::TableGetHoveredColumn() == 4)
-            ImGui::SetTooltip("%s", trf("Maia {}: the share of the Lichess players of {} who would play each move, by "
-                                        "its network. “46 %” reads “46 % of the players of {} would play it”.",
+            ImGui::SetTooltip("%s", trf("Maia-3 at {}: the share of the Lichess players of {} who would play each "
+                                        "move. “46 %” reads “46 % of the players of {} would play it”.",
                                         band, band, band)
                                         .c_str());
         for (std::size_t i = 0; i < candidates.size(); ++i) {

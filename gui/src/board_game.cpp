@@ -6,6 +6,7 @@
 #include <ctime>
 #include <deque>
 #include <map>
+#include <random>
 
 #include <engine/uci_engine.hpp>
 #include <tour/engine_text.hpp>
@@ -635,13 +636,13 @@ ChancesSearch chancesSearch(EnginePlayer& engine, const BoardMatchSetup::Chances
         out.move = engine.go(positionOf({}), normal_go, left(), [&](const std::string& l) { out.info = l; }, true);
         return finish();
     };
-    // Maia's shares of the user's replies after a move of its.
+    // Maia's shares of the user's replies after a move of its, at the user's rating.
     RepliesShares shares;
     if (chances.maia)
         shares = [&](chess::Move m) -> std::optional<study::MaiaEval> {
             std::vector<chess::Move> after(played.begin(), played.end());
             after.push_back(m);
-            return chances.maia->evaluate(start, after);
+            return chances.maia->evaluate(start, after, chances.maia_rating, chances.maia_rating);
         };
     const bool tables    = chances.tables && !(chances.tables_off && chances.tables_off->load());
     const auto tablesSay = [&](const chess::Board& b) -> std::optional<lichess::Tablebase> {
@@ -884,10 +885,32 @@ TacticsSearch tacticsSearch(EnginePlayer& checker, const std::string& start_fen,
     return out;
 }
 
-std::chrono::milliseconds inProcessPause(std::optional<int64_t> allowance) {
-    constexpr int64_t PAUSE = 1000;
-    if (!allowance) return std::chrono::milliseconds(PAUSE);
-    return std::chrono::milliseconds(std::clamp<int64_t>(*allowance / 40, 0, PAUSE));
+double humanThinkDifficulty(double share, int move_number) {
+    const double sure = std::clamp(share, 0.0, 1.0);
+    double out        = 0.1 + 1.6 * std::pow(1.0 - sure, 1.5);
+    if (move_number <= HUMAN_THINK_OPENING) out *= 0.4;
+    return out;
+}
+
+int64_t humanThinkMs(const GameClock& clock, int made, int64_t left, double share, int move_number, double spread) {
+    double budget = 0, most = 0;
+    if (clock.none) {
+        budget = static_cast<double>(HUMAN_THINK_NO_CLOCK);
+        most   = static_cast<double>(HUMAN_THINK_MOST);
+    } else if (clock.move_s > 0) {
+        most   = clock.move_s * 1000.0;
+        budget = HUMAN_THINK_FIXED * most;
+    } else {
+        const double own = static_cast<double>(std::max<int64_t>(0, left));
+        const int to_go  = clockPeriodAt(clock, made).to_go;
+        const int moves  = std::max(1, to_go > 0 ? to_go : HUMAN_THINK_MOVES);
+        // Its seconds a move: an increment, or a delay, which spares as much.
+        const auto inc = clockIncMs(clock, made) + clockDelayMs(clock, made);
+        budget         = own / moves + HUMAN_THINK_INCREMENT * static_cast<double>(inc);
+        most           = own / 4;
+    }
+    const double time = budget * humanThinkDifficulty(share, move_number) * spread;
+    return static_cast<int64_t>(std::clamp(time, 0.0, most));
 }
 
 bool engineAcceptsDraw(const std::optional<fastchess::Score>& score, int plies) {
@@ -1048,9 +1071,17 @@ void BoardMatch::pause(bool on) {
 }
 
 void BoardMatch::moveNow() {
-    std::lock_guard lock(mutex_);
-    if (!state_.running || !state_.you || !state_.thinking || *state_.thinking == *state_.you || state_.paused) return;
-    move_now_ = true;
+    {
+        std::lock_guard lock(mutex_);
+        if (!state_.running || !state_.you || !state_.thinking || *state_.thinking == *state_.you || state_.paused)
+            return;
+    }
+    {
+        // Under the seat's lock too: the wait of a player computed here (its thinking time, #252) cannot miss it.
+        std::lock_guard lock(seat_.mutex);
+        move_now_ = true;
+    }
+    seat_.cv.notify_all();
 }
 
 void BoardMatch::offerDraw() {
@@ -1096,6 +1127,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
     if (!variant) in_process_start.setFen(setup.fen);
     // While the user plays, what the engine thinks is not shown: its scores come with the finished game.
     const bool hide = setup.human >= 0;
+    // The thinking time of a player computed here (#252), varied from one move to the next.
+    std::mt19937 rng(std::random_device{}());
+    std::uniform_real_distribution<double> spread(0.5, 1.5);
     // An engine playing for practical chances (#129), the user's opponent.
     const bool chances = setup.human >= 0 && setup.chances.on && !in_process && !variant;
     // An engine leaving the user tactics (#216), the user's opponent: its checker, started with the game. Without it
@@ -1436,8 +1470,9 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     if (!hide) update([&](State& s) { s.info = line; });
                 };
                 if (player.inProcess()) {
-                    // Computed here (#129), then played after its pause, unless the game is stopped, resigned, a
-                    // move taken back or paused meanwhile (Move now plays it at once).
+                    // Computed here (#129), then played once its thinking time is over (#252), unless the game is
+                    // stopped, resigned, a move taken back or paused meanwhile (Move now plays it at once). The time
+                    // computing it took is part of it, and it never takes more than its clock allows.
                     std::vector<chess::Move> line;
                     line.reserve(game.moves.size());
                     for (const auto& m : game.moves) line.push_back(m.move);
@@ -1446,10 +1481,13 @@ void BoardMatch::run(EngineEntry first, EngineEntry second, BoardMatchSetup setu
                     computed = alone ? setup.computed[static_cast<std::size_t>((side == 0) == (g == 0) ? 0 : 1)](
                                            in_process_start, line)
                                      : setup.in_process(in_process_start, line);
-                    const auto until =
-                        alone ? start
-                              : start + inProcessPause(allowance ? std::optional<int64_t>(*allowance - used)
-                                                                 : std::nullopt);
+                    int64_t think    = 0;
+                    if (!alone && computed) {
+                        think = humanThinkMs(controls[at], made[at], clock_ms[at] - used, computed->share,
+                                             static_cast<int>(board.fullMoveNumber()), spread(rng));
+                        if (allowance) think = std::min(think, std::max<int64_t>(0, *allowance - used));
+                    }
+                    const auto until   = start + std::chrono::milliseconds(think);
                     const auto stopped = [&] { return stop_ || resign_ || takeback_ || pause_; };
                     {
                         std::unique_lock lock(seat_.mutex);

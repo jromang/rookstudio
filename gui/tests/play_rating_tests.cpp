@@ -106,7 +106,7 @@ TEST_CASE("play rating: what counts, each condition alone") {
     CHECK(whyNotCounted(f) == NotCounted::Nodes);
     f          = counting();
     f.way      = PlayWay::Human;
-    f.strength = {0, 0, 1500};  // a Maia band counts for itself
+    f.strength = {0, 0, 1500, false, "5M"};  // Maia-3's rating counts for itself
     CHECK(whyNotCounted(f) == NotCounted::None);
     f          = counting();
     f.way      = PlayWay::Practical;
@@ -179,7 +179,7 @@ TEST_CASE("play rating: what counts, each condition alone") {
     CHECK(countText(NotCounted::Practical, PlayWay::Practical, 0, "Gaia") ==
           "Not counted: at full strength, its strength is not known on your scale.");
     CHECK(countText(NotCounted::Tactics, PlayWay::Tactics, 0, "Gaia").find("errs on purpose") != std::string::npos);
-    CHECK(countText(NotCounted::None, PlayWay::Human, 1500, "") == "Maia 1500 counts for 1500.");
+    CHECK(countText(NotCounted::None, PlayWay::Human, 1500, "") == "Maia-3 at 1500 counts for 1500.");
     CHECK(countText(NotCounted::None, PlayWay::Engine, 1540, "Gaia") ==
           "Gaia counts for 1540, the Elo it is set to (UCI_Elo).");
     CHECK(countText(NotCounted::Nodes, PlayWay::Engine, 0, "Toy").find("Toy plays a number of nodes") !=
@@ -356,7 +356,7 @@ TEST_CASE("play rating: what the lines give, recomputed; those written before un
     CHECK(engineRating(games).games.size() == 3);
 }
 
-TEST_CASE("play rating: at your level, an engine's Elo clamped, Maia's nearest band; the band proposed follows") {
+TEST_CASE("play rating: at your level, an engine's Elo clamped, Maia-3's rating to 50; the rating proposed follows") {
     const EngineRating none;
     // Without a rating: the Lichess rapid rating, else 1500, said so.
     CHECK(levelRating(none, std::nullopt).rating == 1500);
@@ -377,11 +377,12 @@ TEST_CASE("play rating: at your level, an engine's Elo clamped, Maia's nearest b
     CHECK(levelElo(1200, {1350, 2850}).elo == 1350);
     CHECK(levelElo(1200, {1350, 2850}).clamped);
     CHECK(levelElo(3000, {1350, 2850}).elo == 2850);
-    // Maia: the nearest band; the band proposed follows the rating, before the Lichess rapid rating.
-    CHECK(proposedBand(std::nullopt, 1712) == 1700);
-    CHECK(proposedBand(level.rating, 1712) == nearestBand(level.rating));
-    CHECK(playBand(0, level.rating, 1712) == nearestBand(level.rating));  // "At your level": band 0
-    CHECK(playBand(1600, level.rating, 1712) == 1600);                    // a band's chip leaves it
+    // Maia-3 (#252): the rating to the nearest 50; the rating proposed follows the user's, before the Lichess rapid
+    // rating.
+    CHECK(proposedMaiaRating(std::nullopt, 1712) == 1700);
+    CHECK(proposedMaiaRating(level.rating, 1712) == maiaRating(level.rating));
+    CHECK(playMaiaRating(0, level.rating, 1712) == maiaRating(level.rating));  // "At your level": 0
+    CHECK(playMaiaRating(1650, level.rating, 1712) == 1650);                   // the slider leaves it
 }
 
 TEST_CASE("play rating: play.json keeps Count this game and At your level; a file written before reads the same") {

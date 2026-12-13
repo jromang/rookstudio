@@ -43,7 +43,7 @@
 #include "jobs.hpp"
 #include "lichess_api.hpp"
 #include "lichess_settings.hpp"
-#include "maia_net.hpp"
+#include "maia3_net.hpp"
 #include "maia_play.hpp"
 #include "mistakes.hpp"
 #include "noon_clock.hpp"
@@ -94,7 +94,8 @@ class FakeApp final : public EndgamesContext {
     void toast(const std::string& text) override { toasts.push_back(text); }
     JobGroup& jobs() override { return jobs_; }
     int64_t now() const override { return clock_.now(); }  // noon: far from the training day's end
-    int humanBand() override { return 1500; }              // the human-like defender's band (#129)
+    int humanRating() override { return 1500; }            // the human-like defender's rating (#129, #252)
+    int humanOpponentRating() override { return 1620; }    // the user's, as it is told it
 
     // The Board taken by a session: what it was before, as the test made it, given back at the end.
     std::string sessionLock() const override { return live_game ? "Locked" : ""; }
@@ -510,7 +511,7 @@ TEST_CASE("endgames page: an endgame of the catalogue against the disk's tables,
     }
 }
 
-TEST_CASE("endgames page: the defender like a human, the Maia network of the user's band; the tables without it") {
+TEST_CASE("endgames page: the defender like a human, Maia-3 at the user's rating; the tables without it") {
     const NoLichess nowhere;
     ScratchDir profile("endgames-human");
     FakeApp app(profile);
@@ -520,7 +521,7 @@ TEST_CASE("endgames page: the defender like a human, the Maia network of the use
         const auto lock = lockSyzygy();
         forgetSyzygy();
     }
-    // The defender chosen like a human, its band's network (1500, the fake's) not in the profile yet: the tables.
+    // The defender chosen like a human, Maia-3 not in the profile yet: the tables.
     FocusWords human("endgame-human");
     page.addFocusWords(human, "endgame-human");
     REQUIRE(human.applied());
@@ -528,9 +529,11 @@ TEST_CASE("endgames page: the defender like a human, the Maia network of the use
     page.addFocusWords(words, "endgame=opposition");
     REQUIRE(page.onBoard());
     CHECK_FALSE(page.humanDefender());
-    // The network, written by the test into the profile: it defends now.
-    fs::create_directories(maiaFolder(profile));
-    std::ofstream(maiaFile(profile, 1500), std::ios::binary) << fcg::test::gzipStored(fcg::test::tinyMaiaNet({}));
+    // A network of Maia-3's model, written by the test into the profile under the 5M's name: it defends now, at the
+    // Play page's rating (the fake's 1500), told the user's (1620).
+    fs::create_directories(maia3Folder(profile));
+    std::ofstream(maia3Folder(profile) / "maia3-5m.pt", std::ios::binary)
+        << fcg::test::maia3Checkpoint(fcg::test::tinyMaia3({}));
     const auto net = page.humanDefender();
     REQUIRE(net);
     REQUIRE(page.session()->answer);
@@ -539,7 +542,7 @@ TEST_CASE("endgames page: the defender like a human, the Maia network of the use
     const auto& run = *page.session();
     REQUIRE(run.moves.size() == 2);
     const std::vector<chess::Move> before = {run.moves[0]};
-    CHECK(run.moves[1] == net->evaluate(chess::Board(run.start_fen), before).best());
+    CHECK(run.moves[1] == net->evaluate(chess::Board(run.start_fen), before, 1500, 1620).best());
     // The choice kept in the record; a record without it reads as the tables.
     page.saveEndgameRecord();
     CHECK(readEndgameRecord(profile / "endgames").human);
@@ -613,6 +616,67 @@ TEST_CASE("endgames page: the defender for practical chances, the most ways to t
         const auto lock = lockSyzygy();
         forgetSyzygy();
     }
+}
+
+TEST_CASE("endgames page: the defender for practical chances weighs the user's replies by Maia-3 at their rating") {
+    const NoLichess nowhere;
+    ScratchDir profile("endgames-practical-maia3");
+    FakeApp app(profile);
+    app.paths = tables3();
+    EndgamesPage page(app);
+    {
+        const auto lock = lockSyzygy();
+        forgetSyzygy();
+    }
+    // Maia-3 in the profile (a network the test writes): the replies count by its shares at the Play page's rating.
+    fs::create_directories(maia3Folder(profile));
+    std::ofstream(maia3Folder(profile) / "maia3-5m.pt", std::ios::binary)
+        << fcg::test::maia3Checkpoint(fcg::test::tinyMaia3({}));
+    const auto net = maia3Network(profile);
+    REQUIRE(net);
+    FocusWords practical("endgame-practical");
+    page.addFocusWords(practical, "endgame-practical");
+    REQUIRE(practical.applied());
+    FocusWords words("endgame=opposition");
+    page.addFocusWords(words, "endgame=opposition");
+    REQUIRE(page.onBoard());
+    REQUIRE(page.practicalOpponent());
+    CHECK_FALSE(page.humanDefender());  // practical chances, not the human-like defender
+    REQUIRE(page.session()->answer);
+    page.sessionMove(move(app, page.session()->answer->moves.front().uci));
+    CHECK(replied(page) == EndgameRun::Phase::Asking);
+    const auto& run = *page.session();
+    REQUIRE(run.moves.size() == 2);
+    const chess::Board start(run.start_fen);
+    auto board = start;
+    board.makeMove<true>(run.moves[0]);
+    const std::vector<chess::Move> first = {run.moves[0]};
+    const auto lock                      = lockSyzygy();
+    const auto answer                    = probeDiskTables(board, tables3());
+    REQUIRE(answer);
+    const RepliesShares shares = [&](chess::Move m) -> std::optional<study::MaiaEval> {
+        auto after = first;
+        after.push_back(m);
+        return net->evaluate(start, after, 1500, 1500);
+    };
+    const auto pick = tablesChance(
+        board, positionKeys(start, first), *answer,
+        [](const chess::Board& b) { return probeDiskTables(b, tables3(), false); }, shares, true);
+    REQUIRE(pick);
+    CHECK(chess::uci::moveToUci(run.moves[1]) == pick->uci);
+    // Weighed: each reply of a candidate has its share, and they add up to one.
+    for (const auto i : pick->choice.candidates) {
+        const auto& m = pick->moves[i];
+        REQUIRE(m.weighed);
+        if (m.replies.empty()) continue;
+        double total = 0;
+        for (const auto& r : m.replies) {
+            CHECK(r.share >= 0.0f);
+            total += r.share;
+        }
+        CHECK(total == doctest::Approx(1.0).epsilon(0.01));
+    }
+    forgetSyzygy();
 }
 
 TEST_CASE("endgames page: a position of the user's games against Lichess's tables online, its fault judged by them") {

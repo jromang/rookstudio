@@ -837,7 +837,7 @@ en premier.
   [Importer des moteurs et des classements](#importer-des-moteurs-et-des-classements)).
 
 ### Moteurs populaires
-<!-- en: popular-engines 033ba2af -->
+<!-- en: popular-engines 31f079db -->
 
 *Moteurs populaires…*, à côté d'*Ajouter…*, liste les moteurs les plus forts dont les auteurs publient des compilations
 pour Linux, Windows et macOS sur GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
@@ -856,9 +856,10 @@ est ouverte ou qu'un moteur est ajouté.
 Sous les moteurs, la carte de Maia-3, l'adversaire qui joue comme un humain (voir [Un adversaire qui joue comme un
 humain](#un-adversaire-qui-joue-comme-un-humain)) : ses deux modèles, le 5M (21 Mo, celui proposé par défaut) et le 23M
 (92 Mo, un peu plus proche des joueurs, plus lent), chacun avec ce qu'il apporte et *Télécharger*, ou *Téléchargé ·
-utilisé* pour le plus grand de votre profil ; ses auteurs (CSSLab, Université de Toronto) et sa licence (AGPL-3.0).
-Quand une version précédente a téléchargé les réseaux de Maia 1, une carte en dessous dit qu'ils ne servent plus, et
-*Les retirer…* montre leurs fichiers et leur taille avant de les mettre à la corbeille.
+utilisé* pour le plus grand de votre profil, *Téléchargé* pour un plus petit ; ses auteurs (CSSLab, Université de
+Toronto) et sa licence (AGPL-3.0). Quand une version précédente a téléchargé les réseaux de Maia 1, une carte en dessous
+dit qu'ils ne servent plus ; *Les retirer…* montre leurs fichiers et leur taille, et *Les mettre à la corbeille* les y
+envoie.
 
 Un moteur ajouté ainsi suit ses nouvelles versions : elles sont cherchées une fois par jour à l'ouverture de la page
 Moteurs (ou seulement à l'ouverture de *Moteurs populaires…*, dans *Réglages*), et montrées au-dessus de la liste avec
@@ -1685,7 +1686,7 @@ tables. Les mots qui suivent disent combien de coups ont été comptés et lesqu
 moins trois pour les compter), ou tous les coups légaux une fois que *Tous les coups* les a pesés.
 
 ### Coups pratiques
-<!-- en: practical-moves 8bda7500 -->
+<!-- en: practical-moves f40649fa -->
 
 Sous les moteurs, *Contre un humain de 1500, rapide* (le niveau et la vitesse gardés d'une fois sur l'autre) cherche le
 coup pratique : parmi les coups que le premier moteur place à moins de 0,3 pion de son meilleur (ou, une fois que les
@@ -5024,23 +5025,22 @@ périodes ou un délai, chaque coup porte sa pendule (`[%clk]`), pour que la par
 Votre propre tournoi prend les mêmes pastilles pour vos parties (voir [Votre propre tournoi](#votre-propre-tournoi)).
 
 ### Un adversaire qui joue comme un humain
-<!-- en: a-human-like-opponent 06fb67b7 -->
+<!-- en: a-human-like-opponent c34537ed -->
 
 *Comme un humain*, parmi les façons de jouer de la carte de l'adversaire de la page Jouer, met Maia-3 à la place du
 moteur : un réseau auquel ses auteurs (CSSLab, Université de Toronto) ont appris les coups des joueurs de Lichess, à
-tous les classements de 600 à 2600. Il joue comme les joueurs du classement choisi, erreurs comprises : il tire son
-coup au sort selon la fréquence de leurs coups, pas toujours le plus fréquent, si bien que la même position n'amène pas
+tous les classements de 600 à 2600. Il joue comme les joueurs du classement choisi, erreurs comprises : il tire son coup
+au sort selon la fréquence de leurs coups, pas toujours le plus fréquent, si bien que la même position n'amène pas
 toujours le même coup. Il ne cherche pas : ni moteur ni carte graphique nécessaires, un coup en 13 ms environ sur un
 thread avec le modèle 5M, lu et calculé par RookStudio lui-même. Il lit les huit dernières positions de la partie, pas
-seulement la position actuelle, comme le font les joueurs. Mesuré sur des parties Lichess, son coup le plus probable
-est le coup joué de deux à quatre points et demi plus souvent que celui de Maia 1, que RookStudio utilisait
-auparavant.
+seulement la position actuelle, comme le font les joueurs. Mesuré sur des parties Lichess, il prédit le coup choisi par
+le joueur de deux à quatre points et demi de pourcentage plus souvent que Maia 1, que RookStudio utilisait auparavant.
 
-- **Son classement** : un curseur de *600* à *2600*, de 50 en 50, à la place de la force du moteur ; ← et → le
-  déplacent aussi de 50, le nombre affiché en grand à côté de *Son classement*. Ce sont des classements blitz Lichess :
-  ceux des joueurs dont il a appris les parties. *À votre niveau*, la pastille sous le curseur, le règle sur votre
-  classement contre les moteurs arrondi à 50 près (sinon votre classement rapide Lichess, sinon 1500) et le suit après
-  chaque partie comptée ; le curseur la quitte (voir [Votre classement contre les
+- **Son classement** : un curseur de *600* à *2600*, de 50 en 50, à la place de la force du moteur ; ← et → le déplacent
+  aussi de 50, le nombre affiché en grand à côté de *Son classement*. Ce sont des classements blitz Lichess : ceux des
+  joueurs dont il a appris les parties. *À votre niveau*, la pastille sous le curseur, le règle sur votre classement
+  contre les moteurs arrondi à 50 près (sinon votre classement rapide Lichess, sinon 1500) et le suit après chaque
+  partie comptée ; déplacer le curseur la quitte (voir [Votre classement contre les
   moteurs](#votre-classement-contre-les-moteurs)). Comme il ne cherche pas, la cadence ne le rend ni plus fort ni plus
   faible. Une partie contre Maia-3 ne compte pas pour votre classement contre les moteurs pour l'instant : mesuré contre
   des moteurs, il ne joue pas au classement qu'on lui donne.
@@ -5055,20 +5055,20 @@ auparavant.
   temps. À temps fixe par coup, 0,6 de ce temps ; sans pendule, 3 s environ. La carte donne ce que cela fait à la
   cadence choisie (*À 15 + 10 : environ 3,8 s pour un coup dont il est sûr, jusqu'à 1 min 04 s quand il hésite*). Sa
   pendule tourne pendant ce temps, et *Jouer maintenant* (Alt+M) le fait jouer aussitôt. Dans votre propre tournoi, ses
-  parties qui ne sont pas les vôtres ne prennent pas de temps.
-- **Ses modèles** : aucun n'est livré avec le programme. Tant que votre profil n'en a aucun, la page Jouer propose le
-  5M à la place, *Maia-3 se télécharge une seule fois* : 21 Mo, *Télécharger · Entrée*, puis Entrée de nouveau lance la
-  partie ; *Jouer* l'attend et dit pourquoi. Il vient de la page de ses auteurs sur Hugging Face
+  parties que vous ne jouez pas se jouent aussitôt, sans temps de réflexion.
+- **Ses modèles** : aucun n'est livré avec le programme. Tant que votre profil n'en a aucun, la page Jouer propose le 5M
+  à la place, *Maia-3 ne demande qu'un seul téléchargement* : 21 Mo, *Télécharger · Entrée*, puis Entrée de nouveau
+  lance la partie ; *Jouer* l'attend et dit pourquoi. Il vient de la page de ses auteurs sur Hugging Face
   (huggingface.co/UofTCSSLab), à la révision que nomme RookStudio, vérifié par son SHA-256 et gardé dans le dossier
   `networks/maia3` du profil ; rien d'autre n'est envoyé. Sa licence est l'AGPL-3.0, c'est pourquoi il est téléchargé
-  plutôt que livré : RookStudio le calcule avec son propre code. Le 23M (92 Mo, de 0,5 à 2 points plus proche des
-  joueurs que le 5M, environ 50 ms par coup) est proposé sur sa carte dans les moteurs populaires (voir [Moteurs
-  populaires](#moteurs-populaires)) ; c'est le plus grand modèle de votre profil qui joue.
+  plutôt que livré : RookStudio le calcule avec son propre code. Le 23M (92 Mo, qui prédit le coup des joueurs de 0,5 à
+  2 points de pourcentage plus souvent que le 5M, environ 50 ms par coup) est proposé sur sa carte dans les moteurs
+  populaires (voir [Moteurs populaires](#moteurs-populaires)) ; c'est le plus grand modèle de votre profil qui joue.
 - **Les réseaux de Maia 1** : les neuf réseaux de 1100 à 1900 qu'une version précédente a téléchargés ne servent plus.
-  Sa carte dans les moteurs populaires le dit, et *Les retirer…* montre leurs fichiers et leurs tailles, puis les met à
-  la corbeille, d'où ils peuvent être restaurés. Vos parties contre *Maia 1500* restent telles quelles, celles comptées
-  dans votre classement aussi ; une partie gardée contre Maia 1 continue avec Maia-3 au même classement, sans plus être
-  comptée, de même qu'un tournoi commencé avec Maia 1, dont la carte le dit une fois.
+  Sa carte dans les moteurs populaires le dit ; *Les retirer…* montre leurs fichiers et leur taille, et *Les mettre à la
+  corbeille* les y envoie, d'où ils peuvent être restaurés. Vos parties contre *Maia 1500* restent telles quelles,
+  celles comptées dans votre classement aussi ; une partie gardée contre Maia 1 continue avec Maia-3 au même classement,
+  sans plus être comptée, de même qu'un tournoi commencé avec Maia 1, dont la carte le dit une fois.
 - **Dans la partie** : ses ouvertures telles que choisies (*Les siennes* : les coups des joueurs de son classement dès
   le premier coup). Quand on lui propose la nulle, il l'accepte s'il attend moins d'environ un tiers du point, ou pas
   mieux que l'égalité une fois 20 coups joués. Il ne réfléchit jamais sur votre temps. La carte de la partie dit *Contre
@@ -5500,7 +5500,7 @@ d'une telle base sans leurs coups, et sa *Vérifier* les signale comme lues autr
 qui peut être lu* sur une telle base, ni ne modifiez les en-têtes de ces parties, car cela viderait leurs coups.
 
 ### Votre propre tournoi
-<!-- en: a-tournament-of-your-own 9be96fa9 -->
+<!-- en: a-tournament-of-your-own 4134ebeb -->
 
 La section **Un tournoi** de la page Jouer, entre *Contre un moteur* et *Sur Lichess*, joue votre propre tournoi : vous
 contre un plateau de moteurs et de Maia-3 à des classements autour de votre niveau, vos parties sur l'Échiquier une à la

@@ -835,7 +835,7 @@ primi.
   volta (si veda [Importare motori e rating](#importare-motori-e-rating)).
 
 ### Motori popolari
-<!-- en: popular-engines 033ba2af -->
+<!-- en: popular-engines 31f079db -->
 
 *Motori popolari…*, accanto ad *Aggiungi…*, elenca i motori più forti i cui autori pubblicano build per Linux, Windows e
 macOS su GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder, Stormphrax,
@@ -853,9 +853,9 @@ solo mentre la pagina è aperta o si aggiunge un motore.
 Sotto i motori, la scheda di Maia-3, l'avversario dal gioco umano (si veda [Un avversario dal gioco
 umano](#un-avversario-dal-gioco-umano)): i suoi due modelli, il 5M (21 MB, quello proposto per impostazione predefinita)
 e il 23M (92 MB, un po' più vicino ai giocatori, più lento), ciascuno con ciò che offre e *Scarica*, o *Scaricato · in
-uso* per il più grande nel suo profilo; i suoi autori (CSSLab, University of Toronto) e la sua licenza (AGPL-3.0).
-Quando una versione precedente ha scaricato le reti di Maia 1, una scheda sotto dice che non vengono più usate, e
-*Rimuovile…* mostra i loro file e la loro dimensione prima di spostarli nel cestino.
+uso* per il più grande nel suo profilo, *Scaricato* per uno più piccolo; i suoi autori (CSSLab, University of Toronto) e
+la sua licenza (AGPL-3.0). Quando una versione precedente ha scaricato le reti di Maia 1, una scheda sotto dice che non
+vengono più usate; *Rimuovile…* mostra i loro file e la loro dimensione, e *Spostale nel cestino* le sposta lì.
 
 Un motore aggiunto così segue le sue nuove versioni: vengono cercate una volta al giorno quando si apre la pagina Motori
 (o solo quando si apre *Motori popolari…*, in *Impostazioni*), e mostrate sopra l'elenco con *Aggiorna*. La nuova
@@ -1674,7 +1674,7 @@ il verdetto delle tablebase. Le parole che seguono dicono quante mosse sono stat
 servono almeno tre per contarle), o tutte le mosse legali una volta che *Ogni mossa* le ha valutate.
 
 ### Mosse pratiche
-<!-- en: practical-moves 8bda7500 -->
+<!-- en: practical-moves f40649fa -->
 
 Sotto i motori, *Contro un umano da 1500, rapida* (il livello e la cadenza conservati da una volta all'altra) cerca la
 mossa pratica: tra le mosse che il primo motore mette entro 0,3 pedoni dalla sua migliore (o, quando le tablebase
@@ -4878,7 +4878,7 @@ e le sue aperture sono a sinistra; lei, l'obiettivo, l'handicap, gli aiuti e il 
 
 - **L'avversario**: un motore della sua libreria, con le forze che può assumere; uno che non gioca le regole scelte è in
   grigio, con il motivo (*Gaia 4.5.1 gioca solo a scacchi e a Chess960*).
--  **Il suo modo di giocare**, con i chip sotto: *Un motore*, la mossa migliore alla sua forza; *Come un umano*, Maia-3
+- **Il suo modo di giocare**, con i chip sotto: *Un motore*, la mossa migliore alla sua forza; *Come un umano*, Maia-3
   al posto del motore (si veda [Un avversario dal gioco umano](#un-avversario-dal-gioco-umano)); *Per le possibilità
   pratiche*, a piena forza, la più difficile delle sue mosse buone (si veda [Possibilità
   pratiche](#possibilità-pratiche)); *Lasciandole tattiche*, alla sua forza, ogni tanto una mossa che le lascia una
@@ -4979,7 +4979,7 @@ periodi o un ritardo, ogni mossa porta il suo orologio (`[%clk]`), così che la 
 orologi. Un torneo tutto suo usa gli stessi chip per le sue partite (si veda [Un torneo tutto suo](#un-torneo-tutto-suo)).
 
 ### Un avversario dal gioco umano
-<!-- en: a-human-like-opponent 06fb67b7 -->
+<!-- en: a-human-like-opponent c34537ed -->
 
 *Come un umano*, tra i modi di giocare della scheda dell'avversario della pagina Gioca, mette Maia-3 al posto del
 motore: una rete a cui i suoi autori (CSSLab, University of Toronto) hanno insegnato le mosse dei giocatori di Lichess,
@@ -4987,14 +4987,14 @@ a ogni rating da 600 a 2600. Gioca come i giocatori del rating scelto, errori co
 secondo la frequenza delle loro mosse, non sempre la più frequente, così che la stessa posizione non porti sempre la
 stessa mossa. Non cerca: non servono né un motore né una scheda grafica, una mossa in circa 13 ms su un thread con il
 modello 5M; la rete è letta e calcolata da RookStudio stesso. Legge le ultime otto posizioni della partita, non solo
-quella attuale, come fanno i giocatori. Misurata su partite Lichess, la sua mossa più probabile coincide con quella
-giocata da 2 a 4,5 punti percentuali più spesso di quella di Maia 1, che RookStudio usava prima.
+quella attuale, come fanno i giocatori. Misurata su partite Lichess, prevede la mossa scelta dal giocatore da 2 a 4,5
+punti percentuali più spesso di Maia 1, che RookStudio usava prima.
 
--  **Il suo rating**: un cursore da *600* a *2600* a passi di 50, al posto della forza del motore; anche ← e → lo
+- **Il suo rating**: un cursore da *600* a *2600* a passi di 50, al posto della forza del motore; anche ← e → lo
   spostano di 50, con il numero mostrato in grande accanto a *Il suo rating*. Sono rating blitz di Lichess: quelli dei
   giocatori dalle cui partite ha imparato. *Al suo livello*, sotto il cursore, lo imposta sul suo rating contro i motori
   arrotondato al multiplo di 50 più vicino (altrimenti sul suo rating rapid di Lichess, altrimenti su 1500) e lo segue
-  dopo ogni partita conteggiata; il cursore lo lascia (si veda [Il suo rating contro i
+  dopo ogni partita conteggiata; spostare il cursore lo disattiva (si veda [Il suo rating contro i
   motori](#il-suo-rating-contro-i-motori)). Poiché non cerca, la cadenza non la rende né più forte né più debole. Per
   ora una partita contro Maia-3 non conta per il suo rating contro i motori: misurata contro i motori, non gioca al
   rating a cui è impostata.
@@ -5009,20 +5009,22 @@ giocata da 2 a 4,5 punti percentuali più spesso di quella di Maia 1, che RookSt
   del tempo sul proprio orologio, così da non perdere mai per tempo. Con un tempo fisso per mossa, 0,6 di quel tempo;
   senza orologio, circa 3 s. La scheda dà ciò che ne risulta alla cadenza scelta (*A 15 + 10: circa 3,8 s per una mossa
   di cui è sicura, fino a 1 min 04 s quando esita*). Il suo orologio intanto corre, e *Muovi subito* (Alt+M) la fa
-  giocare all'istante. Nelle partite di un torneo tutto suo che non gioca lei, non prende tempo per pensare.
+  giocare all'istante. In un torneo tutto suo, le sue partite che non gioca lei si giocano subito, senza tempo di
+  riflessione.
 - **I suoi modelli**: nessuno viene fornito con il programma. Finché nel suo profilo non ce n'è nessuno, la pagina Gioca
-  propone sul posto il 5M, *Maia-3 si scarica una volta sola*: 21 MB, *Scarica · Invio*, poi un secondo Invio avvia la
+  propone sul posto il 5M, *Maia-3 richiede un solo download*: 21 MB, *Scarica · Invio*, poi un secondo Invio avvia la
   partita; *Gioca* lo aspetta e dice perché. Viene dalla pagina dei suoi autori su Hugging Face
   (huggingface.co/UofTCSSLab), alla revisione indicata da RookStudio, verificato con il suo SHA-256 e conservato nella
   cartella `networks/maia3` del profilo; nient'altro viene inviato. La sua licenza è l'AGPL-3.0, ed è per questo che
-  viene scaricato anziché fornito con il programma: RookStudio lo calcola con il proprio codice. Il 23M (92 MB, da 0,5 a
-  2 punti percentuali più vicino ai giocatori del 5M, circa 50 ms a mossa) è proposto sulla sua scheda nel selettore di
-  motori (si veda [Motori popolari](#motori-popolari)); gioca il modello più grande presente nel suo profilo.
+  viene scaricato anziché fornito con il programma: RookStudio lo calcola con il proprio codice. Il 23M (92 MB, che
+  prevede la mossa dei giocatori da 0,5 a 2 punti percentuali più spesso del 5M, circa 50 ms a mossa) è proposto sulla
+  sua scheda nel selettore di motori (si veda [Motori popolari](#motori-popolari)); gioca il modello più grande presente
+  nel suo profilo.
 - **Le reti di Maia 1**: le nove reti da 1100 a 1900 scaricate da una versione precedente non vengono più usate. La
-  scheda del selettore di motori lo dice, e *Rimuovile…* mostra i loro file e le loro dimensioni, poi li sposta nel
-  cestino, da cui si possono ripristinare. Le sue partite contro *Maia 1500* restano come sono, anche quelle conteggiate
-  nel suo rating; una partita conservata contro Maia 1 prosegue con Maia-3 allo stesso rating, non più conteggiata, e
-  così pure un torneo iniziato con Maia 1, la cui scheda lo dice una volta.
+  scheda del selettore di motori lo dice, e *Rimuovile…* mostra i loro file e la loro dimensione, e *Spostale nel
+  cestino* le sposta nel cestino, da cui si possono ripristinare. Le sue partite contro *Maia 1500* restano come sono,
+  anche quelle conteggiate nel suo rating; una partita conservata contro Maia 1 prosegue con Maia-3 allo stesso rating,
+  non più conteggiata, e così pure un torneo iniziato con Maia 1, la cui scheda lo dice una volta.
 - **In partita**: le sue aperture come scelte (*Le proprie*: le mosse dei giocatori del rating scelto dalla prima
   mossa). Se riceve una proposta di patta, la accetta quando si aspetta meno di circa un terzo del punto, o non meglio
   della parità dopo 20 mosse giocate. Non usa mai il ponder. La scheda della partita dice *Contro Maia-3 1500 · come un
@@ -5451,7 +5453,7 @@ database senza le loro mosse, e la sua *Verifica* le segnala come lette in modo 
 si può leggere* su un tale database, né modifichi le intestazioni di quelle partite, perché ne svuoterebbe le mosse.
 
 ### Un torneo tutto suo
-<!-- en: a-tournament-of-your-own 9be96fa9 -->
+<!-- en: a-tournament-of-your-own 4134ebeb -->
 
 La parte **Un torneo** della pagina Gioca, tra *Contro un motore* e *Su Lichess*, gioca un torneo tutto suo: lei contro
 un gruppo di motori e di Maia-3 a vari rating intorno al suo livello, le sue partite sulla Scacchiera una alla volta e
@@ -5474,7 +5476,7 @@ al suo ritmo, le loro tra loro giocate in background. Ctrl+K *Avvia un torneo tu
   forza, e le sue partite contro di esso non contano.
 - **Cadenza**: i chip della pagina Gioca, *Altro…* compreso (si veda [Cadenze](#cadenze)), per le sue partite; le loro
   tra loro si giocano a 1 + 1.
--  **Le regole**: scacchi, Chess960 (una posizione iniziale per turno, a caso o per numero, la stessa per tutte le
+- **Le regole**: scacchi, Chess960 (una posizione iniziale per turno, a caso o per numero, la stessa per tutte le
   partite del turno), o una variante, che ogni avversario deve giocare (Maia-3 conosce solo gli scacchi), si veda
   [Varianti degli scacchi](#varianti-degli-scacchi).
 - **Il conteggio**: *Conta le sue partite per il suo rating (senza aiuti, come nella pagina Gioca)*, con la spunta, ogni

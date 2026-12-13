@@ -1251,9 +1251,6 @@ msgstr ""
 msgid "A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines."
 msgstr ""
 
-msgid "A larger model is in your profile: it plays."
-msgstr ""
-
 msgid "A lesson played back: the chapter before"
 msgstr ""
 
@@ -1296,7 +1293,7 @@ msgstr ""
 msgid "A little better for me now."
 msgstr ""
 
-msgid "A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms."
+msgid "A little closer to players still (it predicts their move 0.5 to 2 percentage points more often than the 5M), a move in about 50 ms."
 msgstr ""
 
 msgid "A mark is written in the repertoire's PGN as a command of the move's comment, [%imp], which other programs pass over."
@@ -9491,10 +9488,10 @@ msgstr ""
 msgid "It is {}×{} pixels: at most {} each way."
 msgstr ""
 
-msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
+msgid "It knows yours too: it is given your rating against engines as its opponent's (else your Lichess rapid rating); while you have neither, its own ({})."
 msgstr ""
 
-msgid "It knows yours too: your rating against engines (else your Lichess rapid rating) is given to it as its opponent's; until you have one, its own ({})."
+msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
 msgstr ""
 
 msgid "It knows yours too: your rating against engines ({}) is given to it as its opponent's."
@@ -11277,7 +11274,7 @@ msgstr ""
 msgid "Like a human"
 msgstr ""
 
-msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
+msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left divided by the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
 msgstr ""
 
 msgid "Like cutechess' -pgnout: the games of every tournament go on after those already in the file, which is never overwritten, in the order of the schedule: the two games of an opening side by side. Empty: none."
@@ -11710,7 +11707,7 @@ msgstr ""
 msgid "Maia learnt from standard games only: not in Chess960."
 msgstr ""
 
-msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
+msgid "Maia-3 at your rating ({}), to the nearest {}: {}. While chosen, Maia-3's rating follows yours after each counted game; moving the slider leaves it."
 msgstr ""
 
 msgid "Maia-3 at {} answers…"
@@ -11723,9 +11720,6 @@ msgid "Maia-3 at {}: the share of the Lichess players of {} who would play each 
 msgstr ""
 
 msgid "Maia-3 is downloaded first: Enter, or the button of its card."
-msgstr ""
-
-msgid "Maia-3 is downloaded once"
 msgstr ""
 
 msgid "Maia-3 is no longer in your profile: the Play page downloads it again (Like a human)."
@@ -11741,6 +11735,9 @@ msgid "Maia-3 is not in your profile: the tables defend. The Play page downloads
 msgstr ""
 
 msgid "Maia-3 is not in your profile: {}"
+msgstr ""
+
+msgid "Maia-3 needs a single download"
 msgstr ""
 
 msgid "Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that learnt from their games, its moves in a few milliseconds, without searching."
@@ -13820,6 +13817,9 @@ msgid "Not undone: {} of these games has moves now. Delete them from the list if
 msgid_plural "Not undone: {} of these games have moves now. Delete them from the list if they must go."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Not used: the larger model in your profile plays."
+msgstr ""
 
 msgid "Not while one of your games is played on Lichess."
 msgstr ""
@@ -19797,7 +19797,7 @@ msgstr ""
 msgid "The day's version, {}"
 msgstr ""
 
-msgid "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points more often than Maia 1."
+msgid "The default model, a move in about 13 ms on one core: it predicts the move players chose 2 to 4.5 percentage points more often than Maia 1."
 msgstr ""
 
 msgid "The defender"
@@ -21257,7 +21257,7 @@ msgstr ""
 msgid "The model tells it otherwise, held to the same facts"
 msgstr ""
 
-msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes them with its own code. No graphics card needed."
+msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes the network with its own code. No graphics card needed."
 msgstr ""
 
 msgid "The model writes it otherwise, held to the same figures"

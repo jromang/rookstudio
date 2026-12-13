@@ -851,7 +851,7 @@ Werte, die vom Standard der Engine abweichen, werden zu Beginn jeder Partie mit 
   einmal (siehe [Engines und Wertungen importieren](#engines-und-wertungen-importieren)).
 
 ### Beliebte Engines
-<!-- en: popular-engines 033ba2af -->
+<!-- en: popular-engines 31f079db -->
 
 *Beliebte Engines…*, neben *Hinzufügen…*, listet die stärksten Engines auf, deren Autoren auf GitHub Builds für Linux,
 Windows und macOS veröffentlichen (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
@@ -868,11 +868,12 @@ verlässt: der Katalog, eine Anfrage an api.github.com pro Engine (einen Tag lan
 nur solange die Seite offen ist oder eine Engine hinzugefügt wird.
 
 Unter den Engines die Karte von Maia-3, dem menschenähnlichen Gegner (siehe [Ein menschenähnlicher
-Gegner](#ein-menschenähnlicher-gegner)): ihre zwei Modelle, das 5M (21 MB, das standardmäßig angebotene) und das 23M
-(92 MB, etwas näher an den Spielern, langsamer), jedes mit dem, was es bringt, und *Herunterladen* oder
-*Heruntergeladen · verwendet* für das größte in Ihrem Profil; ihre Autoren (CSSLab, University of Toronto) und ihre
-Lizenz (AGPL-3.0). Hat eine frühere Version die Netze von Maia 1 heruntergeladen, sagt eine Karte darunter, dass sie
-nicht mehr verwendet werden, und *Entfernen…* zeigt ihre Dateien und ihre Größe, bevor sie in den Papierkorb kommen.
+Gegner](#ein-menschenähnlicher-gegner)): ihre zwei Modelle, das 5M (21 MB, das standardmäßig angebotene) und das 23M (92
+MB, etwas näher an den Spielern, langsamer), jedes mit dem, was es bringt, und *Herunterladen* oder *Heruntergeladen ·
+verwendet* für das größte in Ihrem Profil, *Heruntergeladen* für ein kleineres; ihre Autoren (CSSLab, University of
+Toronto) und ihre Lizenz (AGPL-3.0). Hat eine frühere Version die Netze von Maia 1 heruntergeladen, sagt eine Karte
+darunter, dass sie nicht mehr verwendet werden; *Entfernen…* zeigt ihre Dateien und ihre Größe, und *In den Papierkorb
+verschieben* verschiebt sie dorthin.
 
 Eine so hinzugefügte Engine folgt ihren neuen Versionen: Nach ihnen wird einmal am Tag gesucht, wenn sich die Seite
 Engines öffnet (oder nur, wenn sich *Beliebte Engines…* öffnet, in den *Einstellungen*), und sie werden über der
@@ -1712,7 +1713,7 @@ danach sagen, wie viele Züge gezählt wurden und welche: die gezeigten Linien (
 zählen) oder alle legalen Züge, sobald *Alle Züge* sie bewertet hat.
 
 ### Praktische Züge
-<!-- en: practical-moves 8bda7500 -->
+<!-- en: practical-moves f40649fa -->
 
 Unter den Engines sucht *Gegen einen Menschen mit 1500, Schnellschach* (Niveau und Bedenkzeit bleiben von einem Mal zum
 nächsten erhalten) den praktischen Zug: Unter den Zügen, die die erste Engine innerhalb von 0,3 Bauern von ihrem besten
@@ -5015,7 +5016,7 @@ darunter.
   ihre Karte begrenzt. *Auf Ihrem Niveau*, über dem Schieberegler, stellt die Elo auf Ihre Wertung gegen Engines ein und
   folgt ihr (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). Wie ein Mensch treten die Wertung und
   die Denkzeit von Maia-3 an die Stelle der Stärke; auf praktische Chancen spielt die Engine mit voller Stärke.
-- **Stil der Engine: ihre Eröffnungen**, was sie vor ihren eigenen Zügen spielt: *Eigene der Engine* (kein Buch); *Ihre
+- **Stil der Engine: ihre Eröffnungen**, was sie vor ihren eigenen Zügen spielt: *Eigene des Gegners* (kein Buch); *Ihre
   Datenbanken* (die dort am häufigsten gespielten Züge, in all Ihren Datenbanken mit Eröffnungsbaum oder in einer
   davon); *Ihr Repertoire* (die Züge, gegen die Sie sich vorbereitet haben, dann die Engine; Sie spielen die Farbe des
   Repertoires, die seine Wahl einstellt); *Partien eines Spielers* (die Züge, die ein Spieler mit der Farbe der Engine
@@ -5106,7 +5107,7 @@ Partie die Uhren weiterhin zeigt. Ein eigenes Turnier nimmt dieselben Chips für
 Turnier](#ein-eigenes-turnier)).
 
 ### Ein menschenähnlicher Gegner
-<!-- en: a-human-like-opponent 06fb67b7 -->
+<!-- en: a-human-like-opponent c34537ed -->
 
 *Wie ein Mensch*, unter den Spielweisen der Karte des Gegners auf der Seite Spielen, setzt Maia-3 anstelle der Engine
 ein: ein Netz, dem seine Autoren (CSSLab, University of Toronto) die Züge von Lichess-Spielern beigebracht haben, für
@@ -5114,17 +5115,17 @@ jede Wertung von 600 bis 2600. Maia-3 spielt, wie Spieler der gewählten Wertung
 wird nach den Häufigkeiten der Züge dieser Spieler ausgelost, nicht immer der häufigste, damit dieselbe Stellung nicht
 immer denselben Zug bringt. Maia-3 sucht nicht: keine Engine und keine Grafikkarte nötig, ein Zug in etwa 13 ms auf
 einem Thread mit dem Modell 5M, von RookStudio selbst gelesen und berechnet. Wie Spieler liest sie die letzten acht
-Stellungen der Partie, nicht nur die aktuelle. Gemessen an Lichess-Partien ist ihr wahrscheinlichster Zug zwei bis
-viereinhalb Prozentpunkte öfter der gespielte als der von Maia 1, die RookStudio vorher verwendete.
+Stellungen der Partie, nicht nur die aktuelle. Gemessen an Lichess-Partien sagt sie den vom Spieler gewählten Zug zwei
+bis viereinhalb Prozentpunkte öfter voraus als Maia 1, die RookStudio vorher verwendete.
 
-- **Wertung von Maia-3**: ein Schieberegler von *600* bis *2600* in Schritten von 50, anstelle der Stärke der Engine;
-  ← und → verschieben ihn ebenfalls um 50, die Zahl groß neben *Wertung von Maia-3* angezeigt. Das sind
+- **Wertung von Maia-3**: ein Schieberegler von *600* bis *2600* in Schritten von 50, anstelle der Stärke der Engine; ←
+  und → verschieben ihn ebenfalls um 50, die Zahl groß neben *Wertung von Maia-3* angezeigt. Das sind
   Lichess-Blitzwertungen: die der Spieler, aus deren Partien Maia-3 gelernt hat. *Auf Ihrem Niveau*, unter dem
   Schieberegler, stellt sie auf Ihre Wertung gegen Engines ein, auf 50 gerundet (sonst Ihre
-  Lichess-Schnellschachwertung, sonst 1500), und folgt ihr nach jeder gewerteten Partie; der Schieberegler wählt den
-  Chip ab (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). Da Maia-3 nicht sucht, macht die Bedenkzeit
-  sie weder stärker noch schwächer. Eine Partie gegen Maia-3 zählt vorerst nicht für Ihre Wertung gegen Engines: Gegen
-  Engines gemessen, spielt Maia-3 nicht auf dem Niveau der eingestellten Wertung.
+  Lichess-Schnellschachwertung, sonst 1500), und folgt ihr nach jeder gewerteten Partie; ein Verschieben des
+  Schiebereglers wählt den Chip ab (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). Da Maia-3 nicht
+  sucht, macht die Bedenkzeit sie weder stärker noch schwächer. Eine Partie gegen Maia-3 zählt vorerst nicht für Ihre
+  Wertung gegen Engines: Gegen Engines gemessen, spielt Maia-3 nicht auf dem Niveau der eingestellten Wertung.
 - **Die Wertung ihres Gegners**: Maia-3 bekommt auch die Wertung des Spielers, gegen den sie spielt, und spielt gegen
   einen stärkeren anders. Maia-3 bekommt Ihre: Ihre Wertung gegen Engines, sonst Ihre Lichess-Schnellschachwertung,
   sonst dieselbe wie ihre eigene; die Karte sagt, welche.
@@ -5136,21 +5137,23 @@ viereinhalb Prozentpunkte öfter der gespielte als der von Maia 1, die RookStudi
   als ein Viertel ihrer Uhr, damit sie nie auf Zeit verliert. Bei fester Zeit pro Zug das 0,6-Fache dieser Zeit; ohne
   Uhr etwa 3 s. Die Karte gibt an, was das bei der gewählten Bedenkzeit ergibt (*Bei 15 + 10: etwa 3,8 s für einen Zug,
   bei dem sie sicher ist, bis zu 1 min 04 s, wenn sie zögert*). Währenddessen läuft ihre Uhr, und *Jetzt ziehen* (Alt+M)
-  lässt sie sofort ziehen. In einem eigenen Turnier brauchen ihre Partien, die Sie nicht spielen, keine Zeit.
+  lässt sie sofort ziehen. In einem eigenen Turnier werden ihre Partien, die Sie nicht spielen, sofort gespielt, ohne
+  Denkzeit.
 - **Die Modelle**: Keines kommt mit dem Programm. Solange keines in Ihrem Profil ist, bietet die Seite Spielen das 5M an
-  Ort und Stelle an, *Maia-3 wird einmal heruntergeladen*: 21 MB, *Herunterladen · Enter*, dann spielt ein weiteres
+  Ort und Stelle an, *Maia-3 braucht nur einen Download*: 21 MB, *Herunterladen · Enter*, dann spielt ein weiteres
   Enter; *Spielen* wartet darauf und sagt, warum. Das Modell kommt von der Seite seiner Autoren auf Hugging Face
   (huggingface.co/UofTCSSLab), in der von RookStudio angegebenen Revision, per SHA-256 geprüft und im Ordner
   `networks/maia3` des Profils aufbewahrt; sonst wird nichts gesendet. Seine Lizenz ist die AGPL-3.0, deshalb wird es
-  heruntergeladen statt mitgeliefert: RookStudio berechnet es mit eigenem Code. Das 23M (92 MB, 0,5 bis 2 Prozentpunkte
-  näher an den Spielern als das 5M, etwa 50 ms pro Zug) wird auf seiner Karte in der Engine-Auswahl angeboten (siehe
-  [Beliebte Engines](#beliebte-engines)); es spielt das größte Modell in Ihrem Profil.
+  heruntergeladen statt mitgeliefert: RookStudio berechnet es mit eigenem Code. Das 23M (92 MB, es sagt den Zug der
+  Spieler 0,5 bis 2 Prozentpunkte öfter voraus als das 5M, etwa 50 ms pro Zug) wird auf seiner Karte in der
+  Engine-Auswahl angeboten (siehe [Beliebte Engines](#beliebte-engines)); es spielt das größte Modell in Ihrem Profil.
 - **Die Netze von Maia 1**: Die neun Netze von 1100 bis 1900, die eine frühere Version heruntergeladen hat, werden nicht
-  mehr verwendet. Die Karte in der Engine-Auswahl sagt es, und *Entfernen…* zeigt ihre Dateien und Größen und verschiebt
-  sie dann in den Papierkorb, aus dem sie sich wiederherstellen lassen. Ihre Partien gegen *Maia 1500* bleiben, wie sie
-  sind, auch die in Ihrer Wertung gezählten; eine gegen Maia 1 aufbewahrte Partie geht mit Maia-3 bei derselben Wertung
-  weiter, nicht mehr gewertet, ebenso ein mit Maia 1 begonnenes Turnier, dessen Karte es einmal sagt.
-- **In der Partie**: ihre Eröffnungen wie gewählt (*Eigene der Engine*: die Züge von Spielern ihrer Wertung ab dem
+  mehr verwendet. Die Karte in der Engine-Auswahl sagt es, und *Entfernen…* zeigt ihre Dateien und ihre Größe, und *In
+  den Papierkorb verschieben* verschiebt sie dorthin, von wo sie sich wiederherstellen lassen. Ihre Partien gegen *Maia
+  1500* bleiben, wie sie sind, auch die in Ihrer Wertung gezählten; eine gegen Maia 1 aufbewahrte Partie geht mit Maia-3
+  bei derselben Wertung weiter, nicht mehr gewertet, ebenso ein mit Maia 1 begonnenes Turnier, dessen Karte es einmal
+  sagt.
+- **In der Partie**: ihre Eröffnungen wie gewählt (*Eigene des Gegners*: die Züge von Spielern ihrer Wertung ab dem
   ersten Zug). Bietet man ihr Remis an, nimmt sie es an, wenn sie weniger als etwa ein Drittel des Punktes erwartet,
   oder nicht mehr als Ausgleich, sobald 20 Züge gespielt sind. Maia-3 pondert nie. Die Karte der Partie sagt *Gegen
   Maia-3 1500 · wie ein Spieler mit 1500*; das Tag `Strength` der Partie nennt auch das Modell, `Maia-3 5M 1500`; bei
@@ -5591,7 +5594,7 @@ ohne ihre Züge, und sein *Prüfen* meldet sie als anders gelesen: Verwenden Sie
 *Behalten, was lesbar ist* und bearbeiten Sie nicht die Kopfdaten dieser Partien, denn das würde ihre Züge leeren.
 
 ### Ein eigenes Turnier
-<!-- en: a-tournament-of-your-own 9be96fa9 -->
+<!-- en: a-tournament-of-your-own 4134ebeb -->
 
 Der Teil **Ein Turnier** der Seite Spielen, zwischen *Gegen eine Engine* und *Auf Lichess*, spielt ein eigenes Turnier:
 Sie gegen ein Feld von Engines und Maia-3 mit Wertungen um Ihr Niveau herum, Ihre Partien auf dem Brett, eine nach der

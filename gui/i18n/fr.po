@@ -1251,9 +1251,6 @@ msgstr "Le code d'une langue a deux ou trois lettres, une région après un trai
 msgid "A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines."
 msgstr "Un modèle plus grand ({}, {}, un peu plus proche des joueurs) se trouve dans Moteurs › Moteurs populaires."
 
-msgid "A larger model is in your profile: it plays."
-msgstr "Un modèle plus grand est dans votre profil : c'est lui qui joue."
-
 msgid "A lesson played back: the chapter before"
 msgstr "Une leçon rejouée : le chapitre précédent"
 
@@ -1296,8 +1293,8 @@ msgstr "Un lien dans le commentaire"
 msgid "A little better for me now."
 msgstr "Un peu mieux pour moi maintenant."
 
-msgid "A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms."
-msgstr "Encore un peu plus proche des joueurs (de 0,5 à 2 points de plus que le 5M), un coup en 50 ms environ."
+msgid "A little closer to players still (it predicts their move 0.5 to 2 percentage points more often than the 5M), a move in about 50 ms."
+msgstr "Encore un peu plus proche des joueurs (il prédit leur coup de 0,5 à 2 points de pourcentage plus souvent que le 5M), un coup en 50 ms environ."
 
 msgid "A mark is written in the repertoire's PGN as a command of the move's comment, [%imp], which other programs pass over."
 msgstr "Une marque est écrite dans le PGN du répertoire comme une commande du commentaire du coup, [%imp], que les autres programmes ignorent."
@@ -9491,11 +9488,11 @@ msgstr "C'est {} ; vous avez dit {}."
 msgid "It is {}×{} pixels: at most {} each way."
 msgstr "Elle fait {}×{} pixels : {} au plus dans chaque sens."
 
+msgid "It knows yours too: it is given your rating against engines as its opponent's (else your Lichess rapid rating); while you have neither, its own ({})."
+msgstr "Il connaît aussi le vôtre : on lui donne votre classement contre les moteurs comme celui de son adversaire (sinon votre classement rapide Lichess) ; tant que vous n'avez ni l'un ni l'autre, le sien ({})."
+
 msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
 msgstr "Il connaît aussi le vôtre : votre classement rapide Lichess ({}) lui est donné comme celui de son adversaire, jusqu'à ce que vous ayez un classement contre les moteurs."
-
-msgid "It knows yours too: your rating against engines (else your Lichess rapid rating) is given to it as its opponent's; until you have one, its own ({})."
-msgstr "Il connaît aussi le vôtre : votre classement contre les moteurs (sinon votre classement rapide Lichess) lui est donné comme celui de son adversaire ; tant que vous n'en avez pas, le sien ({})."
 
 msgid "It knows yours too: your rating against engines ({}) is given to it as its opponent's."
 msgstr "Il connaît aussi le vôtre : votre classement contre les moteurs ({}) lui est donné comme celui de son adversaire."
@@ -11277,7 +11274,7 @@ msgstr "Comme book= de Cute Chess : tant que la position est dans ce livre, le m
 msgid "Like a human"
 msgstr "Comme un humain"
 
-msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
+msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left divided by the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
 msgstr "Comme un joueur : vite quand son coup va de soi, plus longtemps quand il hésite entre plusieurs, d'après sa part de sa pendule (le temps restant divisé par les coups à jouer, 30 quand ils ne sont pas comptés, plus l'essentiel de son incrément) ; moins pendant les six premiers coups, et variable d'un coup à l'autre."
 
 msgid "Like cutechess' -pgnout: the games of every tournament go on after those already in the file, which is never overwritten, in the order of the schedule: the two games of an opening side by side. Empty: none."
@@ -11710,8 +11707,8 @@ msgstr "Maia n'a appris que de parties d'échecs : pas en {}."
 msgid "Maia learnt from standard games only: not in Chess960."
 msgstr "Maia n'a appris que de parties standard : pas en Chess960."
 
-msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
-msgstr "Maia-3 à votre classement ({}), arrondi à {} près : {}. Choisie, elle suit votre classement après chaque partie comptée ; le curseur la quitte."
+msgid "Maia-3 at your rating ({}), to the nearest {}: {}. While chosen, Maia-3's rating follows yours after each counted game; moving the slider leaves it."
+msgstr "Maia-3 à votre classement ({}), arrondi à {} près : {}. Tant que cette pastille est choisie, le classement de Maia-3 suit le vôtre après chaque partie comptée ; déplacer le curseur y met fin."
 
 msgid "Maia-3 at {} answers…"
 msgstr "Maia-3 à {} répond…"
@@ -11724,9 +11721,6 @@ msgstr "Maia-3 à {} : la part des joueurs Lichess à {} qui joueraient chaque c
 
 msgid "Maia-3 is downloaded first: Enter, or the button of its card."
 msgstr "Maia-3 est d'abord téléchargé : Entrée, ou le bouton de sa carte."
-
-msgid "Maia-3 is downloaded once"
-msgstr "Maia-3 se télécharge une seule fois"
 
 msgid "Maia-3 is no longer in your profile: the Play page downloads it again (Like a human)."
 msgstr "Maia-3 n'est plus dans votre profil : la page Jouer le télécharge de nouveau (Comme un humain)."
@@ -11742,6 +11736,9 @@ msgstr "Maia-3 n'est pas dans votre profil : les tables défendent. La page Joue
 
 msgid "Maia-3 is not in your profile: {}"
 msgstr "Maia-3 n'est pas dans votre profil : {}"
+
+msgid "Maia-3 needs a single download"
+msgstr "Maia-3 ne demande qu'un seul téléchargement"
 
 msgid "Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that learnt from their games, its moves in a few milliseconds, without searching."
 msgstr "Maia-3 joue le coup qu'un joueur de ce classement jouerait sur Lichess, erreurs comprises : un réseau qui a appris de leurs parties, ses coups en quelques millisecondes, sans recherche."
@@ -13820,6 +13817,9 @@ msgid "Not undone: {} of these games has moves now. Delete them from the list if
 msgid_plural "Not undone: {} of these games have moves now. Delete them from the list if they must go."
 msgstr[0] "Non annulé : {} de ces parties a maintenant des coups. Supprimez-les de la liste si elles doivent partir."
 msgstr[1] "Non annulé : {} de ces parties ont maintenant des coups. Supprimez-les de la liste si elles doivent partir."
+
+msgid "Not used: the larger model in your profile plays."
+msgstr "Pas utilisé : c'est le plus grand modèle de votre profil qui joue."
 
 msgid "Not while one of your games is played on Lichess."
 msgstr "Pas pendant qu'une de vos parties se joue sur Lichess."
@@ -19797,8 +19797,8 @@ msgstr "La révision du jour : les problèmes que vous avez ratés, de retour à
 msgid "The day's version, {}"
 msgstr "Version du jour, {}"
 
-msgid "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points more often than Maia 1."
-msgstr "Le modèle par défaut : un coup en 13 ms environ sur un cœur ; il trouve le coup que les joueurs ont joué de 2 à 4,5 points plus souvent que Maia 1."
+msgid "The default model, a move in about 13 ms on one core: it predicts the move players chose 2 to 4.5 percentage points more often than Maia 1."
+msgstr "Le modèle par défaut, un coup en 13 ms environ sur un cœur : il prédit le coup choisi par les joueurs de 2 à 4,5 points de pourcentage plus souvent que Maia 1."
 
 msgid "The defender"
 msgstr "Le défenseur"
@@ -21257,7 +21257,7 @@ msgstr "Le modèle se charge…"
 msgid "The model tells it otherwise, held to the same facts"
 msgstr "Le modèle la raconte autrement, tenu aux mêmes faits"
 
-msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes them with its own code. No graphics card needed."
+msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes the network with its own code. No graphics card needed."
 msgstr "Le modèle utilisé : le plus grand téléchargé. Les poids viennent de la page de leurs auteurs sur Hugging Face, à une révision fixe, vérifiés par leur SHA-256 ; ils ne sont pas livrés avec RookStudio, qui calcule le réseau avec son propre code. Pas besoin de carte graphique."
 
 msgid "The model writes it otherwise, held to the same figures"

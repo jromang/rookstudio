@@ -75,10 +75,12 @@ void title(const char* text, float scale = 1.0f) {
 std::string modelText(const std::string& model) {
     if (model == "5M")
         return TR(
-            "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points "
-            "more often than Maia 1.");
+            "The default model, a move in about 13 ms on one core: it predicts the move players chose 2 to 4.5 "
+            "percentage points more often than Maia 1.");
     if (model == "23M")
-        return TR("A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms.");
+        return TR(
+            "A little closer to players still (it predicts their move 0.5 to 2 percentage points more often than the "
+            "5M), a move in about 50 ms.");
     return {};
 }
 
@@ -207,7 +209,7 @@ void App::drawMaiaOffer(bool enter) {
     ui::beginTinted("##maia_offer", ui::ACCENT);
     ImGui::PushTextWrapPos();
     if (!maia3Present() || maia_.job.valid()) {
-        title(TR("Maia-3 is downloaded once"));
+        title(TR("Maia-3 needs a single download"));
         wrapped(trf("The {} model: {}, {}, from its authors' page ({}) on Hugging Face, checked on arrival; never "
                     "shipped with the program. No graphics card needed.",
                     file->model, megabytes(file->size, 0), set->licence, set->authors),
@@ -320,8 +322,8 @@ void App::drawPlayHumanRating(PlaySettings& s, bool& changed) {
             : rapid ? trf("It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until "
                           "you have a rating against engines.",
                           *rapid)
-                    : trf("It knows yours too: your rating against engines (else your Lichess rapid rating) is given "
-                          "to it as its opponent's; until you have one, its own ({}).",
+                    : trf("It knows yours too: it is given your rating against engines as its opponent's (else your "
+                          "Lichess rapid rating); while you have neither, its own ({}).",
                           rating),
             true);
     ImGui::PopTextWrapPos();
@@ -335,8 +337,8 @@ void App::drawPlayHumanTime(const PlaySettings& s) {
     ImGui::PushTextWrapPos();
     wrapped(
         TR("Like a player: quickly when its move goes without saying, longer when it hesitates between several, "
-           "from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus "
-           "most of its increment); less in the first six moves, and varied from one move to the next."));
+           "from its share of its clock (the time left divided by the moves to go, 30 when they are not counted, "
+           "plus most of its increment); less in the first six moves, and varied from one move to the next."));
     // What that gives at the time control chosen, its clock full, past the first moves.
     const auto clock  = playClocks(s, true)[1];
     const auto full   = clockStartMs(clock);
@@ -487,7 +489,7 @@ void App::drawMaiaPickerCard() {
                 ImGui::AlignTextToFramePadding();
                 ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::GOOD), "%s",
                                    used == f.asset ? TR("Downloaded · used") : TR("Downloaded"));
-                if (used != f.asset) tip(TR("A larger model is in your profile: it plays."));
+                if (used != f.asset) tip(TR("Not used: the larger model in your profile plays."));
             } else if (m.job.valid() && m.downloading == f.model) {
                 ImGui::AlignTextToFramePadding();
                 ImGui::TextDisabled("%s", TR("Downloading…"));
@@ -506,7 +508,7 @@ void App::drawMaiaPickerCard() {
     ImGui::TextColored(ui::MUTED4, "%s",
                        TR("The model used: the largest downloaded. The weights come from their authors' page on "
                           "Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with "
-                          "RookStudio, which computes them with its own code. No graphics card needed."));
+                          "RookStudio, which computes the network with its own code. No graphics card needed."));
     ImGui::PopTextWrapPos();
     // A download under way, or how it (or the removal of Maia 1's networks) ended.
     if (m.job.valid() || !m.result.empty()) drawMaia3Download(nullptr, false);

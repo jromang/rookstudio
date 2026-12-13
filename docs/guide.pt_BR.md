@@ -820,7 +820,7 @@ engine são enviados com `setoption` no início de cada partida. `Threads` e `Ha
   (veja [Importar engines e ratings](#importar-engines-e-ratings)).
 
 ### Engines populares
-<!-- en: popular-engines 033ba2af -->
+<!-- en: popular-engines 31f079db -->
 
 *Engines populares…*, ao lado de *Adicionar…*, lista os engines mais fortes cujos autores publicam compilações para
 Linux, Windows e macOS no GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder,
@@ -836,11 +836,11 @@ próprio programa. O que sai da máquina: o catálogo, um pedido a api.github.co
 arquivo escolhido; só enquanto a página está aberta ou um engine é adicionado.
 
 Abaixo dos engines, o cartão do Maia-3, o adversário de estilo humano (veja [Um adversário de estilo
-humano](#um-adversário-de-estilo-humano)): os dois modelos dele, o 5M (21 MB, o oferecido por padrão) e o 23M (92 MB,
-um pouco mais próximo dos jogadores, mais lento), cada um com o que oferece e *Baixar*, ou *Baixado · em uso* para o
-maior que está no seu perfil; os autores dele (CSSLab, Universidade de Toronto) e a licença dele (AGPL-3.0). Quando uma
-versão anterior baixou as redes do Maia 1, um cartão abaixo diz que elas não são mais usadas, e *Removê-las…* mostra
-os arquivos e o tamanho delas antes de movê-las para a lixeira.
+humano](#um-adversário-de-estilo-humano)): os dois modelos dele, o 5M (21 MB, o oferecido por padrão) e o 23M (92 MB, um
+pouco mais próximo dos jogadores, mais lento), cada um com o que oferece e *Baixar*, ou *Baixado · em uso* para o maior
+que está no seu perfil, *Baixado* para um menor; os autores dele (CSSLab, Universidade de Toronto) e a licença dele
+(AGPL-3.0). Quando uma versão anterior baixou as redes do Maia 1, um cartão abaixo diz que elas não são mais usadas;
+*Removê-las…* mostra os arquivos e o tamanho delas, e *Movê-las para a lixeira* as leva para lá.
 
 Um engine adicionado assim acompanha as novas versões dele: elas são procuradas uma vez por dia quando a página
 Engines abre (ou só quando *Engines populares…* abre, em *Preferências*), e mostradas acima da lista com *Atualizar*.
@@ -1638,7 +1638,7 @@ palavras depois dela dizem quantos lances foram contados e quais: as linhas most
 para contá-los), ou todos os lances legais depois que *Todos os lances* os avaliou.
 
 ### Lances práticos
-<!-- en: practical-moves 8bda7500 -->
+<!-- en: practical-moves f40649fa -->
 
 Sob os engines, *Contra um humano de 1500, rápida* (o nível e a velocidade guardados de uma vez para a outra) procura o
 lance prático: entre os lances que o primeiro engine coloca a até 0,3 peão do seu melhor (ou, quando as tablebases
@@ -4854,7 +4854,7 @@ um atraso, cada lance leva o relógio dele (`[%clk]`), para que a partida termin
 seu usa os mesmos chips para as suas partidas (veja [Um torneio seu](#um-torneio-seu)).
 
 ### Um adversário de estilo humano
-<!-- en: a-human-like-opponent 06fb67b7 -->
+<!-- en: a-human-like-opponent c34537ed -->
 
 *Como um humano*, entre os modos de jogar do cartão do adversário da página Jogar, coloca o Maia-3 no lugar do engine:
 uma rede à qual os autores dela (CSSLab, Universidade de Toronto) ensinaram os lances dos jogadores do Lichess, em todos
@@ -4862,14 +4862,14 @@ os ratings de 600 a 2600. Ele joga como os jogadores do rating escolhido jogam, 
 dele com as frequências dos lances deles, nem sempre o mais frequente, para que a mesma posição nem sempre traga o mesmo
 lance. Ele não busca: nenhum engine e nenhuma placa de vídeo necessários, um lance em cerca de 13 ms numa thread com o
 modelo 5M, lido e calculado pelo próprio RookStudio. Ele lê as oito últimas posições da partida, não só a atual, como
-fazem os jogadores. Medido em partidas do Lichess, o lance mais provável dele é o lance jogado de 2 a 4,5 pontos
-percentuais mais vezes que o do Maia 1, que o RookStudio usava antes.
+fazem os jogadores. Medido em partidas do Lichess, ele prevê o lance escolhido pelo jogador de 2 a 4,5 pontos
+percentuais mais vezes que o Maia 1, que o RookStudio usava antes.
 
 - **O rating dele**: um controle deslizante de *600* a *2600*, em passos de 50, no lugar da força do engine; ← e →
   também o movem em passos de 50, com o número mostrado em tamanho grande ao lado de *O rating dele*. São ratings de
   blitz do Lichess: os dos jogadores com cujas partidas ele aprendeu. *No seu nível*, sob o controle deslizante, o
   ajusta ao seu rating contra engines arredondado ao múltiplo de 50 mais próximo (senão ao seu rating de rápidas do
-  Lichess, senão a 1500) e o acompanha depois de cada partida contada; o controle deslizante o desativa (veja [Seu
+  Lichess, senão a 1500) e o acompanha depois de cada partida contada; mover o controle deslizante o desativa (veja [Seu
   rating contra engines](#seu-rating-contra-engines)). Como ele não busca, o controle de tempo não o torna nem mais
   forte nem mais fraco. Uma partida contra o Maia-3 não conta para o seu rating contra engines por enquanto: medido
   contra engines, ele não joga de acordo com o rating que lhe é dado.
@@ -4884,20 +4884,20 @@ percentuais mais vezes que o do Maia 1, que o RookStudio usava antes.
   dele, para que ele nunca perca por tempo. Com um tempo fixo por lance, 0,6 desse tempo; sem relógio, cerca de 3 s. O
   cartão mostra quanto isso dá no controle de tempo escolhido (*Em 15 + 10: cerca de 3,8 s para um lance de que ele tem
   certeza, até 1 min 04 s quando ele hesita*). O relógio dele corre nesse meio-tempo, e *Jogar agora* (Alt+M) o faz
-  jogar na hora. As partidas dele num torneio seu que você não joga não levam tempo.
+  jogar na hora. Num torneio seu, as partidas dele que você não joga são jogadas na hora, sem tempo de reflexão.
 - **Os modelos dele**: nenhum vem com o programa. Enquanto não há nenhum no seu perfil, a página Jogar oferece o 5M no
-  lugar, *O Maia-3 é baixado uma só vez*: 21 MB, *Baixar · Enter*, e depois Enter de novo joga; *Jogar* espera por ele e
-  diz por quê. Ele vem da página dos autores no Hugging Face (huggingface.co/UofTCSSLab), na revisão que o RookStudio
-  indica, verificado pelo SHA-256 dele e guardado na pasta `networks/maia3` do perfil; nada mais é enviado. A licença
-  dele é a AGPL-3.0, e é por isso que ele é baixado em vez de distribuído: o RookStudio faz os cálculos dele com o
-  próprio código. O 23M (92 MB, de 0,5 a 2 pontos percentuais mais próximo dos jogadores que o 5M, cerca de 50 ms por
-  lance) é oferecido no cartão dele no seletor de engines (veja [Engines populares](#engines-populares)); o maior modelo
-  no seu perfil é o que joga.
+  lugar, *O Maia-3 precisa de um único download*: 21 MB, *Baixar · Enter*, e depois Enter de novo joga; *Jogar* espera
+  por ele e diz por quê. Ele vem da página dos autores no Hugging Face (huggingface.co/UofTCSSLab), na revisão que o
+  RookStudio indica, verificado pelo SHA-256 dele e guardado na pasta `networks/maia3` do perfil; nada mais é enviado. A
+  licença dele é a AGPL-3.0, e é por isso que ele é baixado em vez de distribuído: o RookStudio faz os cálculos dele com
+  o próprio código. O 23M (92 MB, que prevê o lance dos jogadores de 0,5 a 2 pontos percentuais mais vezes que o 5M,
+  cerca de 50 ms por lance) é oferecido no cartão dele no seletor de engines (veja [Engines
+  populares](#engines-populares)); o maior modelo no seu perfil é o que joga.
 - **As redes do Maia 1**: as nove redes de 1100 a 1900 que uma versão anterior baixou não são mais usadas. O cartão do
-  seletor de engines o informa, e *Removê-las…* mostra os arquivos e os tamanhos delas, depois as move para a lixeira,
-  de onde podem ser restauradas. As suas partidas contra *Maia 1500* ficam como estão, inclusive as contadas no seu
-  rating; uma partida guardada contra o Maia 1 continua com o Maia-3 no mesmo rating, sem ser mais contada, e o mesmo
-  vale para um torneio começado com o Maia 1, cujo cartão o diz uma vez.
+  seletor de engines o informa; *Removê-las…* mostra os arquivos e o tamanho delas, e *Movê-las para a lixeira* as leva
+  para lá, de onde podem ser restauradas. As suas partidas contra *Maia 1500* ficam como estão, inclusive as contadas no
+  seu rating; uma partida guardada contra o Maia 1 continua com o Maia-3 no mesmo rating, sem ser mais contada, e o
+  mesmo vale para um torneio começado com o Maia 1, cujo cartão o diz uma vez.
 - **Na partida**: as aberturas dele como escolhidas (*As dele*: os lances dos jogadores do rating dele desde o primeiro
   lance). Quando lhe oferecem empate, ele aceita quando espera menos de cerca de um terço do ponto, ou nada melhor que a
   igualdade depois de 20 lances jogados. Ele nunca faz ponder. O cartão da partida diz *Contra Maia-3 1500 · como um
@@ -5316,7 +5316,7 @@ dele as informa como lidas de outro modo: ali, nunca use *Manter o que pode ser 
 cabeçalhos dessas partidas, pois isso esvaziaria os lances delas.
 
 ### Um torneio seu
-<!-- en: a-tournament-of-your-own 9be96fa9 -->
+<!-- en: a-tournament-of-your-own 4134ebeb -->
 
 A parte **Um torneio** da página Jogar, entre *Contra um engine* e *No Lichess*, joga um torneio seu: você contra um
 grupo de engines e do Maia-3 com ratings em torno do seu nível, as suas partidas no Tabuleiro uma de cada vez e no seu

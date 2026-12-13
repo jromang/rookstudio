@@ -280,8 +280,8 @@ void App::drawPlayHumanLevelChip(PlaySettings& s, bool& changed) {
         changed = true;
     }
     tip(
-        trf("Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted "
-            "game; the slider leaves it.",
+        trf("Maia-3 at your rating ({}), to the nearest {}: {}. While chosen, Maia-3's rating follows yours after "
+            "each counted game; moving the slider leaves it.",
             level.rating, MAIA_RATING_STEP, maiaRating(level.rating)));
 }
 

@@ -835,7 +835,7 @@ por defecto del motor se envían con `setoption` al inicio de cada partida. `Thr
   la vez (consulte [Importar motores y ratings](#importar-motores-y-ratings)).
 
 ### Motores populares
-<!-- en: popular-engines 033ba2af -->
+<!-- en: popular-engines 31f079db -->
 
 *Motores populares…*, junto a *Añadir…*, lista los motores más fuertes cuyos autores publican compilaciones para Linux,
 Windows y macOS en GitHub (Gaia, Stockfish, Triumviratus, Reckless, PlentyChess, pawnocchio, Coda, Cinder, Stormphrax,
@@ -854,9 +854,9 @@ está abierta o se añade un motor.
 Debajo de los motores, la tarjeta de Maia-3, el rival de estilo humano (consulte [Un rival de estilo
 humano](#un-rival-de-estilo-humano)): sus dos modelos, el 5M (21 MB, el que se ofrece por defecto) y el 23M (92 MB, algo
 más cercano a los jugadores, más lento), cada uno con lo que aporta y *Descargar*, o *Descargado · en uso* para el más
-grande de su perfil; sus autores (CSSLab, University of Toronto) y su licencia (AGPL-3.0). Si una versión anterior
-descargó las redes de Maia 1, una tarjeta debajo indica que ya no se usan, y *Quitarlas…* muestra sus archivos y su
-tamaño antes de moverlos a la papelera.
+grande de su perfil, *Descargado* para uno más pequeño; sus autores (CSSLab, University of Toronto) y su licencia
+(AGPL-3.0). Si una versión anterior descargó las redes de Maia 1, una tarjeta debajo indica que ya no se usan;
+*Quitarlas…* muestra sus archivos y su tamaño, y *Moverlas a la papelera* las lleva allí.
 
 Un motor añadido así sigue sus nuevas versiones: se buscan una vez al día al abrir la página Motores (o solo al abrir
 *Motores populares…*, en *Ajustes*), y se muestran encima de la lista con *Actualizar*. La nueva versión va a una
@@ -1675,7 +1675,7 @@ el veredicto de las tablas. Las palabras que siguen dicen cuántas jugadas se co
 sopesado.
 
 ### Jugadas prácticas
-<!-- en: practical-moves 8bda7500 -->
+<!-- en: practical-moves f40649fa -->
 
 Bajo los motores, *Contra un humano de 1500, rápida* (el nivel y el ritmo se conservan de una vez para otra) busca la
 jugada práctica: entre las jugadas que el primer motor sitúa a menos de 0,3 peones de su mejor jugada (o, cuando las
@@ -4989,22 +4989,22 @@ periodos o un retardo, cada jugada lleva su reloj (`[%clk]`), para que la partid
 Un torneo propio usa los mismos botones para las partidas de usted (consulte [Un torneo propio](#un-torneo-propio)).
 
 ### Un rival de estilo humano
-<!-- en: a-human-like-opponent 06fb67b7 -->
+<!-- en: a-human-like-opponent c34537ed -->
 
 *Como un humano*, entre las formas de jugar de la tarjeta del rival de la página Jugar, pone a Maia-3 en lugar del
 motor: una red a la que sus autores (CSSLab, University of Toronto) enseñaron las jugadas de los jugadores de Lichess,
 en todos los ratings de 600 a 2600. Juega como lo hacen los jugadores del rating elegido, errores incluidos: elige su
 jugada al azar con las frecuencias de las jugadas de ellos, no siempre la más frecuente, de modo que la misma posición
-no siempre trae la misma jugada. No busca: no hace falta ningún motor ni ninguna tarjeta gráfica, una jugada en unos
-13 ms en un hilo con el modelo 5M, una red que lee y calcula el propio RookStudio. Lee las ocho últimas posiciones de la
-partida, no solo la actual, como hacen los jugadores. Medido en partidas de Lichess, su jugada más probable coincide con
-la jugada hecha entre dos y cuatro puntos y medio más a menudo que la de Maia 1, que RookStudio usaba antes.
+no siempre trae la misma jugada. No busca: no hace falta ningún motor ni ninguna tarjeta gráfica, una jugada en unos 13
+ms en un hilo con el modelo 5M, una red que lee y calcula el propio RookStudio. Lee las ocho últimas posiciones de la
+partida, no solo la actual, como hacen los jugadores. Medido en partidas de Lichess, predice la jugada que eligió el
+jugador entre 2 y 4,5 puntos porcentuales más a menudo que Maia 1, que RookStudio usaba antes.
 
 - **Su rating**: un control deslizante de *600* a *2600* en pasos de 50, en lugar de la fuerza del motor; ← y → también
   lo mueven en pasos de 50, con el número mostrado en grande junto a *Su rating*. Son ratings de blitz de Lichess: los
   de los jugadores de cuyas partidas aprendió. *A su nivel*, bajo el control deslizante, lo ajusta a su rating contra
   motores redondeado al múltiplo de 50 más cercano (si no, a su rating de rápidas de Lichess, si no a 1500) y lo sigue
-  tras cada partida que cuente; el control deslizante lo deja (consulte [Su rating contra
+  tras cada partida que cuente; mover el control deslizante lo desactiva (consulte [Su rating contra
   motores](#su-rating-contra-motores)). Como no busca, el ritmo de juego no lo hace ni más fuerte ni más débil. Una
   partida contra Maia-3 no cuenta por ahora para su rating contra motores: medido contra motores, no juega al nivel del
   rating que se le asigna.
@@ -5019,21 +5019,21 @@ la jugada hecha entre dos y cuatro puntos y medio más a menudo que la de Maia 1
   nunca más de una cuarta parte de su reloj, para que nunca pierda por tiempo. Con un tiempo fijo por jugada, 0,6 de ese
   tiempo; sin reloj, unos 3 s. La tarjeta da lo que eso supone con el ritmo de juego elegido (*A 15 + 10: unos 3,8 s
   para una jugada de la que está seguro, hasta 1 min 04 s cuando duda*). Mientras tanto su reloj corre, y *Jugar ya*
-  (Alt+M) le hace jugar al instante. En un torneo propio, sus partidas en las que usted no juega se juegan sin tiempo de
-  reflexión.
+  (Alt+M) le hace jugar al instante. En un torneo propio, sus partidas en las que usted no juega se juegan al instante,
+  sin tiempo de reflexión.
 - **Sus modelos**: ninguno viene con el programa. Mientras no hay ninguno en su perfil, la página Jugar ofrece el 5M en
-  su lugar, *Maia-3 se descarga una sola vez*: 21 MB, *Descargar · Intro*, y después Intro de nuevo inicia la partida;
+  su lugar, *Maia-3 necesita una sola descarga*: 21 MB, *Descargar · Intro*, y después Intro de nuevo inicia la partida;
   *Jugar* lo espera y dice por qué. Viene de la página de sus autores en Hugging Face (huggingface.co/UofTCSSLab), en la
   revisión que indica RookStudio, verificado por su SHA-256 y guardado en la carpeta `networks/maia3` del perfil; no se
   envía nada más. Su licencia es la AGPL-3.0, y por eso se descarga en lugar de venir con el programa: RookStudio lo
-  calcula con su propio código. El 23M (92 MB, de 0,5 a 2 puntos más cercano a los jugadores que el 5M, unos 50 ms por
-  jugada) se ofrece en su tarjeta del selector de motores (consulte [Motores populares](#motores-populares)); juega el
-  modelo más grande de su perfil.
+  calcula con su propio código. El 23M (92 MB, que predice la jugada de los jugadores de 0,5 a 2 puntos porcentuales más
+  a menudo que el 5M, unos 50 ms por jugada) se ofrece en su tarjeta del selector de motores (consulte [Motores
+  populares](#motores-populares)); juega el modelo más grande de su perfil.
 - **Las redes de Maia 1**: las nueve redes de 1100 a 1900 que descargó una versión anterior ya no se usan. La tarjeta
-  del selector de motores lo indica, y *Quitarlas…* muestra sus archivos y tamaños, y luego los mueve a la papelera,
-  desde donde se pueden recuperar. Sus partidas contra *Maia 1500* se quedan como están, también las contadas en su
-  rating; una partida conservada contra Maia 1 continúa con Maia-3 al mismo rating, ya sin contar, y lo mismo un torneo
-  empezado con Maia 1, cuya tarjeta lo indica una vez.
+  del selector de motores lo indica; *Quitarlas…* muestra sus archivos y su tamaño, y *Moverlas a la papelera* las lleva
+  allí, desde donde se pueden recuperar. Sus partidas contra *Maia 1500* se quedan como están, también las contadas en
+  su rating; una partida conservada contra Maia 1 continúa con Maia-3 al mismo rating, ya sin contar, y lo mismo un
+  torneo empezado con Maia 1, cuya tarjeta lo indica una vez.
 - **En la partida**: sus aperturas según lo elegido (*Las suyas*: las jugadas de los jugadores de su rating desde la
   primera jugada). Si se le ofrecen tablas, las acepta cuando espera menos de un tercio del punto aproximadamente, o
   nada mejor que la igualdad tras 20 jugadas. Nunca hace ponder. La tarjeta de la partida dice *Contra Maia-3 1500 ·
@@ -5460,7 +5460,7 @@ una base de datos así sin sus jugadas, y su *Comprobar* las señala como leída
 jugadas.
 
 ### Un torneo propio
-<!-- en: a-tournament-of-your-own 9be96fa9 -->
+<!-- en: a-tournament-of-your-own 4134ebeb -->
 
 La parte **Un torneo** de la página Jugar, entre *Contra un motor* y *En Lichess*, juega un torneo propio: usted contra
 un grupo de motores y de Maia-3 a distintos ratings en torno a su nivel, sus partidas en el Tablero una a una y a su

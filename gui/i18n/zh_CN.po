@@ -1234,9 +1234,6 @@ msgstr "语言代码为两个或三个字母，地区写在连字符之后：nl�
 msgid "A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines."
 msgstr "更大的模型（{}，{}，与棋手的着法更接近一些）在“引擎 › 热门引擎”中。"
 
-msgid "A larger model is in your profile: it plays."
-msgstr "您的配置文件夹中有更大的模型：由它下棋。"
-
 msgid "A lesson played back: the chapter before"
 msgstr "回放中的课程：上一章节"
 
@@ -1279,8 +1276,8 @@ msgstr "注释中的链接"
 msgid "A little better for me now."
 msgstr "现在我稍好一些了。"
 
-msgid "A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms."
-msgstr "与棋手的着法还要更接近一些（比 5M 高 0.5 到 2 个百分点），约 50 ms 走一步。"
+msgid "A little closer to players still (it predicts their move 0.5 to 2 percentage points more often than the 5M), a move in about 50 ms."
+msgstr "与棋手的着法还要更接近一些（预测其着法的准确率比 5M 高 0.5 到 2 个百分点），约 50 ms 走一步。"
 
 msgid "A mark is written in the repertoire's PGN as a command of the move's comment, [%imp], which other programs pass over."
 msgstr "标记以着法注释中的命令 [%imp] 写入开局体系的 PGN，其他程序会忽略它。"
@@ -9413,11 +9410,11 @@ msgstr "是{}；您说的是{}。"
 msgid "It is {}×{} pixels: at most {} each way."
 msgstr "图片为 {}×{} 像素：每个方向最多 {}。"
 
+msgid "It knows yours too: it is given your rating against engines as its opponent's (else your Lichess rapid rating); while you have neither, its own ({})."
+msgstr "它也知道您的等级分：会把您的对引擎等级分作为其对手的等级分告诉它（否则为您的 Lichess 快棋等级分）；在您两者都没有时，用它自己的等级分（{}）。"
+
 msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
 msgstr "它也知道您的等级分：在您有对引擎等级分之前，会把您的 Lichess 快棋等级分（{}）作为其对手的等级分告诉它。"
-
-msgid "It knows yours too: your rating against engines (else your Lichess rapid rating) is given to it as its opponent's; until you have one, its own ({})."
-msgstr "它也知道您的等级分：会把您的对引擎等级分（否则为您的 Lichess 快棋等级分）作为其对手的等级分告诉它；在您有等级分之前，用它自己的等级分（{}）。"
 
 msgid "It knows yours too: your rating against engines ({}) is given to it as its opponent's."
 msgstr "它也知道您的等级分：会把您的对引擎等级分（{}）作为其对手的等级分告诉它。"
@@ -11191,7 +11188,7 @@ msgstr "与 Cute Chess 的 book= 相同：只要局面在此开局库中，引�
 msgid "Like a human"
 msgstr "像人类一样"
 
-msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
+msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left divided by the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
 msgstr "像棋手一样：着法显而易见时走得快，在几步之间犹豫时想得久，依据它在棋钟中每步应分得的时间（剩余时间除以剩余步数，不计步数时按 30 步，再加上大部分加秒）；前六步用时更少，并且每步之间各有变化。"
 
 msgid "Like cutechess' -pgnout: the games of every tournament go on after those already in the file, which is never overwritten, in the order of the schedule: the two games of an opening side by side. Empty: none."
@@ -11622,8 +11619,8 @@ msgstr "Maia 只从国际象棋对局中学习：不能下 {}。"
 msgid "Maia learnt from standard games only: not in Chess960."
 msgstr "Maia 只从标准对局中学习：不能下 Chess960。"
 
-msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
-msgstr "按您的等级分（{}）设定的 Maia-3，取整到 {} 的倍数：{}。选中后，每局计分对局后都会随您的等级分调整；拖动滑块即可取消。"
+msgid "Maia-3 at your rating ({}), to the nearest {}: {}. While chosen, Maia-3's rating follows yours after each counted game; moving the slider leaves it."
+msgstr "按您的等级分（{}）设定的 Maia-3，取整到 {} 的倍数：{}。选中期间，Maia-3 的等级分会在每局计分对局后随您的等级分调整；拖动滑块即可取消。"
 
 msgid "Maia-3 at {} answers…"
 msgstr "Maia-3（{}）正在应着…"
@@ -11636,9 +11633,6 @@ msgstr "Maia-3（{}）：Lichess 上 {} 水平的棋手中会走每步着法的�
 
 msgid "Maia-3 is downloaded first: Enter, or the button of its card."
 msgstr "需要先下载 Maia-3：按 Enter，或点击其卡片上的按钮。"
-
-msgid "Maia-3 is downloaded once"
-msgstr "Maia-3 只需下载一次"
 
 msgid "Maia-3 is no longer in your profile: the Play page downloads it again (Like a human)."
 msgstr "Maia-3 已不在您的配置文件夹中：可在“对弈”页面重新下载（像人类一样）。"
@@ -11654,6 +11648,9 @@ msgstr "Maia-3 不在您的配置文件夹中：由残局库防守。可在“�
 
 msgid "Maia-3 is not in your profile: {}"
 msgstr "Maia-3 不在您的配置文件夹中：{}"
+
+msgid "Maia-3 needs a single download"
+msgstr "Maia-3 只需下载一次"
 
 msgid "Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that learnt from their games, its moves in a few milliseconds, without searching."
 msgstr "Maia-3 走 Lichess 上该等级分的棋手会走的着法，包括失误：一个从他们的对局中学习的网络，几毫秒走一步，不做搜索。"
@@ -13716,6 +13713,9 @@ msgstr "未能在“{}”中撤销：{}。"
 msgid "Not undone: {} of these games has moves now. Delete them from the list if they must go."
 msgid_plural "Not undone: {} of these games have moves now. Delete them from the list if they must go."
 msgstr[0] "未撤销：这些对局中已有 {} 局有了着法。如果要去掉它们，请在列表中删除。"
+
+msgid "Not used: the larger model in your profile plays."
+msgstr "未使用：由您配置文件夹中更大的模型下棋。"
 
 msgid "Not while one of your games is played on Lichess."
 msgstr "您有对局正在 Lichess 上进行时不可用。"
@@ -19639,8 +19639,8 @@ msgstr "今日复习：您答错的谜题，到期时再出现。"
 msgid "The day's version, {}"
 msgstr "当天的版本，{}"
 
-msgid "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points more often than Maia 1."
-msgstr "默认模型：在一个核心上约 13 ms 走一步；与棋手实际所走着法相同的比例比 Maia 1 高 2 到 4.5 个百分点。"
+msgid "The default model, a move in about 13 ms on one core: it predicts the move players chose 2 to 4.5 percentage points more often than Maia 1."
+msgstr "默认模型，在一个核心上约 13 ms 走一步：预测棋手所选着法的准确率比 Maia 1 高 2 到 4.5 个百分点。"
 
 msgid "The defender"
 msgstr "防守方"
@@ -21095,8 +21095,8 @@ msgstr "正在加载模型…"
 msgid "The model tells it otherwise, held to the same facts"
 msgstr "模型换一种方式讲述，仍严格依据相同的事实"
 
-msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes them with its own code. No graphics card needed."
-msgstr "使用的模型：已下载的最大模型。权重来自其作者在 Hugging Face 上的页面，采用固定的修订版本，按其 SHA-256 校验；它们不随 RookStudio 分发，由 RookStudio 用自己的代码计算。不需要显卡。"
+msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes the network with its own code. No graphics card needed."
+msgstr "使用的模型：已下载的最大模型。权重来自其作者在 Hugging Face 上的页面，采用固定的修订版本，按其 SHA-256 校验；它们不随 RookStudio 分发，由 RookStudio 用自己的代码计算网络。不需要显卡。"
 
 msgid "The model writes it otherwise, held to the same figures"
 msgstr "模型换一种写法，仍严格依据相同的数据"

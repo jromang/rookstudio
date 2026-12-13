@@ -1268,9 +1268,6 @@ msgstr "Код языка — две или три буквы, регион — 
 msgid "A larger model ({}, {}, a little closer to the players) is in Engines › Popular engines."
 msgstr "Более крупная модель ({}, {}, чуть ближе к игрокам) есть в разделе «Движки › Популярные движки»."
 
-msgid "A larger model is in your profile: it plays."
-msgstr "В вашем профиле есть более крупная модель: играет она."
-
 msgid "A lesson played back: the chapter before"
 msgstr "Воспроизводимый урок: предыдущая глава"
 
@@ -1313,8 +1310,8 @@ msgstr "Ссылка в комментарии"
 msgid "A little better for me now."
 msgstr "Теперь у меня чуть получше."
 
-msgid "A little closer to the players still (0.5 to 2 points more than the 5M), a move in about 50 ms."
-msgstr "Ещё чуть ближе к игрокам (на 0.5–2 пункта больше, чем у 5M), ход примерно за 50 мс."
+msgid "A little closer to players still (it predicts their move 0.5 to 2 percentage points more often than the 5M), a move in about 50 ms."
+msgstr "Ещё чуть ближе к игрокам (предсказывает их ход на 0.5–2 процентных пункта чаще, чем 5M), ход примерно за 50 мс."
 
 msgid "A mark is written in the repertoire's PGN as a command of the move's comment, [%imp], which other programs pass over."
 msgstr "Отметка записывается в PGN репертуара как команда в комментарии к ходу, [%imp], которую другие программы пропускают."
@@ -9569,11 +9566,11 @@ msgstr "Там {}; вы ответили: {}."
 msgid "It is {}×{} pixels: at most {} each way."
 msgstr "Его размер {}×{} пикселей: не более {} по каждой стороне."
 
+msgid "It knows yours too: it is given your rating against engines as its opponent's (else your Lichess rapid rating); while you have neither, its own ({})."
+msgstr "Ваш рейтинг она тоже знает: ей передаётся как рейтинг соперника ваш рейтинг против движков (иначе ваш рейтинг в рапиде на Lichess); пока у вас нет ни того, ни другого — её собственный ({})."
+
 msgid "It knows yours too: your Lichess rapid rating ({}) is given to it as its opponent's, until you have a rating against engines."
 msgstr "Ваш рейтинг она тоже знает: ваш рейтинг в рапиде на Lichess ({}) передаётся ей как рейтинг соперника, пока у вас нет рейтинга против движков."
-
-msgid "It knows yours too: your rating against engines (else your Lichess rapid rating) is given to it as its opponent's; until you have one, its own ({})."
-msgstr "Ваш рейтинг она тоже знает: ей передаётся как рейтинг соперника ваш рейтинг против движков (иначе ваш рейтинг в рапиде на Lichess); пока у вас его нет — её собственный ({})."
 
 msgid "It knows yours too: your rating against engines ({}) is given to it as its opponent's."
 msgstr "Ваш рейтинг она тоже знает: ваш рейтинг против движков ({}) передаётся ей как рейтинг соперника."
@@ -11363,7 +11360,7 @@ msgstr "Как book= в Cute Chess: пока позиция есть в этой
 msgid "Like a human"
 msgstr "Как человек"
 
-msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left over the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
+msgid "Like a player: quickly when its move goes without saying, longer when it hesitates between several, from its share of its clock (the time left divided by the moves to go, 30 when they are not counted, plus most of its increment); less in the first six moves, and varied from one move to the next."
 msgstr "Как игрок: быстро, когда её ход очевиден, дольше, когда она колеблется между несколькими, исходя из своей доли времени на часах (оставшееся время, делённое на число ходов до контроля, 30, если ходы не отсчитываются, плюс большая часть добавки); меньше в первые шесть ходов и по-разному от хода к ходу."
 
 msgid "Like cutechess' -pgnout: the games of every tournament go on after those already in the file, which is never overwritten, in the order of the schedule: the two games of an opening side by side. Empty: none."
@@ -11798,8 +11795,8 @@ msgstr "Maia обучалась только на шахматных парти�
 msgid "Maia learnt from standard games only: not in Chess960."
 msgstr "Maia обучалась только на партиях обычных шахмат: недоступно в Chess960."
 
-msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
-msgstr "Maia-3 с вашим рейтингом ({}), округлённым до {}: {}. Если выбрать эту плашку, она следует за вашим рейтингом после каждой учитываемой партии; ползунок отменяет это."
+msgid "Maia-3 at your rating ({}), to the nearest {}: {}. While chosen, Maia-3's rating follows yours after each counted game; moving the slider leaves it."
+msgstr "Maia-3 с вашим рейтингом ({}), округлённым до {}: {}. Пока плашка выбрана, рейтинг Maia-3 следует за вашим после каждой учитываемой партии; если сдвинуть ползунок, выбор снимается."
 
 msgid "Maia-3 at {} answers…"
 msgstr "Maia-3 с рейтингом {} отвечает…"
@@ -11812,9 +11809,6 @@ msgstr "Maia-3 с рейтингом {}: доля игроков Lichess с ре
 
 msgid "Maia-3 is downloaded first: Enter, or the button of its card."
 msgstr "Сначала нужно скачать Maia-3: Enter или кнопка на её карточке."
-
-msgid "Maia-3 is downloaded once"
-msgstr "Maia-3 скачивается один раз"
 
 msgid "Maia-3 is no longer in your profile: the Play page downloads it again (Like a human)."
 msgstr "Maia-3 больше нет в вашем профиле: страница «Играть» скачивает её снова («Как человек»)."
@@ -11830,6 +11824,9 @@ msgstr "Maia-3 нет в вашем профиле: защищаются таб�
 
 msgid "Maia-3 is not in your profile: {}"
 msgstr "Maia-3 нет в вашем профиле: {}"
+
+msgid "Maia-3 needs a single download"
+msgstr "Maia-3 достаточно скачать один раз"
 
 msgid "Maia-3 plays the move a player of that rating would play on Lichess, mistakes included: a network that learnt from their games, its moves in a few milliseconds, without searching."
 msgstr "Maia-3 играет тот ход, который сыграл бы на Lichess игрок с этим рейтингом, ошибки включительно: сеть, обученная на их партиях, ходы за несколько миллисекунд, без поиска."
@@ -13925,6 +13922,9 @@ msgstr[0] "Не отменено: в {} из этих партий уже ест
 msgstr[1] "Не отменено: в {} из этих партий уже есть ходы. Удалите их из списка, если они не нужны."
 msgstr[2] "Не отменено: в {} из этих партий уже есть ходы. Удалите их из списка, если они не нужны."
 
+msgid "Not used: the larger model in your profile plays."
+msgstr "Не используется: играет более крупная модель из вашего профиля."
+
 msgid "Not while one of your games is played on Lichess."
 msgstr "Недоступно, пока одна из ваших партий идёт на Lichess."
 
@@ -15525,7 +15525,7 @@ msgid "Played as a {}, as you chose."
 msgstr "Вы выбрали: {}."
 
 msgid "Played at {}"
-msgstr "Выбор уровня {}"
+msgstr "Играют на уровне {}"
 
 msgid "Played before the analysis engine could weigh it."
 msgstr "Сыгран до того, как движок анализа успел его оценить."
@@ -19955,8 +19955,8 @@ msgstr "Повторение дня: задачи, в которых вы оши
 msgid "The day's version, {}"
 msgstr "Версия дня, {}"
 
-msgid "The default model: a move in about 13 ms on one core; the move the players played, 2 to 4.5 points more often than Maia 1."
-msgstr "Модель по умолчанию: ход примерно за 13 мс на одном ядре; ход, сыгранный игроками, — на 2–4.5 пункта чаще, чем у Maia 1."
+msgid "The default model, a move in about 13 ms on one core: it predicts the move players chose 2 to 4.5 percentage points more often than Maia 1."
+msgstr "Модель по умолчанию, ход примерно за 13 мс на одном ядре: предсказывает ход, выбранный игроками, на 2–4.5 процентного пункта чаще, чем Maia 1."
 
 msgid "The defender"
 msgstr "Защищающийся"
@@ -21419,8 +21419,8 @@ msgstr "Модель загружается…"
 msgid "The model tells it otherwise, held to the same facts"
 msgstr "Модель расскажет иначе, строго по тем же фактам"
 
-msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes them with its own code. No graphics card needed."
-msgstr "Используется самая крупная из скачанных моделей. Веса берутся со страницы их авторов на Hugging Face, в фиксированной ревизии, с проверкой по SHA-256; они не поставляются с RookStudio, который вычисляет их собственным кодом. Видеокарта не нужна."
+msgid "The model used: the largest downloaded. The weights come from their authors' page on Hugging Face, at a fixed revision, checked by their SHA-256; they are not shipped with RookStudio, which computes the network with its own code. No graphics card needed."
+msgstr "Используется самая крупная из скачанных моделей. Веса берутся со страницы их авторов на Hugging Face, в фиксированной ревизии, с проверкой по SHA-256; они не поставляются с RookStudio, который вычисляет сеть собственным кодом. Видеокарта не нужна."
 
 msgid "The model writes it otherwise, held to the same figures"
 msgstr "Модель пишет её по-другому, строго по тем же цифрам"

@@ -333,6 +333,12 @@ target_compile_features(fcg_study PUBLIC cxx_std_20)
 target_include_directories(fcg_study PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/study/src)
 target_link_libraries(fcg_study PRIVATE fcg_warnings)
 target_link_libraries(fcg_study PUBLIC fcg_tournament PRIVATE fcg_zstd fcg_zlib fcg_lzma fcg_sqlite)
+# Maia-3's networks (#252) give the same numbers on every processor, so the same move: no multiply and add fused by the
+# compiler into one instruction (AVX2's FMA, ARM's), whose rounding differs from a multiply then an add.
+if(NOT MSVC)
+    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/study/src/study/maia3.cpp PROPERTIES COMPILE_OPTIONS
+                                                                                            -ffp-contract=off)
+endif()
 
 if(FCG_BUILD_TESTS)
     file(GLOB FCG_STUDY_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/study/tests/*.cpp)

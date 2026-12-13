@@ -670,7 +670,7 @@ TEST_CASE("play tournament: the counting rule for a tournament game") {
         FAIL("no game");
         return TourGame{};
     };
-    CHECK(tourCountWhy(t, gameWith(1)) == NotCounted::None);
+    CHECK(tourCountWhy(t, gameWith(1)) == NotCounted::Human);  // Maia-3: not until its strength is measured (#253)
     CHECK(tourCountWhy(t, gameWith(2)) == NotCounted::None);
     CHECK(tourCountWhy(t, gameWith(3)) == NotCounted::FullStrength);
     // The settings the Play page starts it with: the tournament's opponent, colour, time control and rules; the Play

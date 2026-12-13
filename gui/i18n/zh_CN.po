@@ -1126,7 +1126,7 @@ msgstr "在棋盘页面上打开一局对局，停在猜测开始的局面：然
 msgid "A game over, the next one comes within seconds; Pause takes you out, your points stay."
 msgstr "一局结束后，几秒内就会开始下一局；“暂停”可让您退出，您的积分保留。"
 
-msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo, or Maia-3 at a rating; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
+msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
 msgstr ""
 
 msgid "A game replayed by itself"
@@ -6512,8 +6512,8 @@ msgstr "各引擎自己的设置"
 msgid "Each game becomes a variation where it leaves the line, its players at its end; two copies of one game keep the notes of both. Other programs call it merging or joining games."
 msgstr "每局对局在偏离该变化之处成为一个变化，末尾附上其棋手；同一局对局的两个副本会保留双方的注解。其他程序称之为合并或拼接对局。"
 
-msgid "Each game counts as the Play page's counted games do, against its opponent's declared strength (an engine at full strength does not count); until its end it has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play page's aids."
-msgstr "每局与“对弈”页面的计分对局一样计入，按对手的标称棋力计算（全力的引擎不计入）；结束前不能悔棋、提示、警告，也没有评论。不勾选时，您的对局可使用“对弈”页面的辅助。"
+msgid "Each game counts as the Play page's counted games do, against its opponent's declared strength (an engine at full strength does not count, nor Maia-3 for now); until its end it has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play page's aids."
+msgstr ""
 
 msgid "Each game gets its headers: Event, Site, Date (its round's), Round, Board, White, Black, their Elo, TimeControl, Result “*”. They are added to the database, empty, ready to type."
 msgstr "每局对局都会带有头信息：Event、Site、Date（其所在轮次的日期）、Round、Board、White、Black、双方的 Elo、TimeControl、Result “*”。它们以空对局的形式加入数据库，等待录入。"
@@ -8367,7 +8367,7 @@ msgstr "弃掉 {}。"
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
 msgstr "Glicko-2，与 Lichess 为谜题评分的方式相同：一次解出且未用提示的谜题，算作战胜了与谜题等级分相同的对手。关联账户时从您的 Lichess 谜题等级分开始，否则从 1500 开始；离线谜题的结果无法回传给 Lichess。目前已有 {} 道谜题计入等级分。"
 
-msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines), and Maia-3's rating is a Lichess one. So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Nothing is sent."
+msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3's games do not count for now: against engines, it does not play at the rating it is given. Nothing is sent."
 msgstr ""
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
@@ -11625,9 +11625,6 @@ msgstr "Maia 只从标准对局中学习：不能下 Chess960。"
 msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
 msgstr ""
 
-msgid "Maia-3 at {0} counts for {0}."
-msgstr ""
-
 msgid "Maia-3 at {} answers…"
 msgstr ""
 
@@ -11939,6 +11936,9 @@ msgstr "平均 Elo"
 
 msgid "Measure now"
 msgstr "立即测量"
+
+msgid "Measured against an engine set by its Elo, Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and 1460. A game against an engine set by its Elo (UCI_Elo) counts."
+msgstr ""
 
 msgid "Measured at each import (a database, your Lichess games, a followed round kept in “Broadcasts”), without any network."
 msgstr "每次导入时测量（数据库、您的 Lichess 对局、保存在“直播”中的关注轮次），不使用任何网络。"
@@ -13536,6 +13536,9 @@ msgstr "未连接到 {}。"
 msgid "Not copied into “{}”: {}."
 msgstr "未复制到“{}”：{}。"
 
+msgid "Not counted for now: against engines, Maia-3 does not play at the rating it is given. Its games will count once its strength on that scale is measured."
+msgstr ""
+
 msgid "Not counted for your rating: the game did not end with a result."
 msgstr "不计入您的等级分：对局没有以结果结束。"
 
@@ -13557,8 +13560,8 @@ msgstr "不计入：带目标下的局面。"
 msgid "Not counted: at full strength, its strength is not known on your scale."
 msgstr "不计入：全力下棋时，它的棋力在您的标尺上是未知的。"
 
-msgid "Not counted: full strength or nodes a move (its strength is not known), practical chances, tactics left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 included), a variant, a game stopped; nor a game on Lichess."
-msgstr "不计入：全力或按每步节点数下棋（其棋力未知）、追求实战机会、给您留战术、带目标、让子、双方时限不等、不从初始局面开始（包括 Chess960）、变体、中途停止的对局；Lichess 上的对局也不计入。"
+msgid "Not counted: full strength or nodes a move (its strength is not known), Maia-3 for now (against engines, it does not play at the rating it is given), practical chances, tactics left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 included), a variant, a game stopped; nor a game on Lichess."
+msgstr ""
 
 msgid "Not counted: it errs on purpose, as in a game with a goal or a handicap."
 msgstr "不计入：它故意失误，与带目标或让子的对局一样。"
@@ -21436,7 +21439,7 @@ msgstr "最常下的开局"
 msgid "The opponent"
 msgstr "对手"
 
-msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines); Maia-3's rating is a Lichess one. Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
+msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
 msgstr ""
 
 msgid "The opponent's best move if it could move again, as a red arrow (another process of the first engine, its threads counted)."
@@ -23595,7 +23598,7 @@ msgstr "要搜索直播，Lichess 要求使用有权读取研究和直播的账�
 msgid "To show the games of the players your account follows, RookStudio must be allowed to read whom it follows."
 msgstr "要显示您的账户所关注棋手的对局，RookStudio 需要获得读取其关注列表的权限。"
 
-msgid "To start: an engine set by its Elo, or Maia-3 at a rating; 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
+msgid "To start: an engine set by its Elo (not Maia-3, for now); 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
 msgstr ""
 
 msgid "To the repertoire"

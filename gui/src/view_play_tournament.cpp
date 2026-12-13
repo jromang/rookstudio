@@ -843,12 +843,14 @@ void App::drawTournamentNew(bool enter) {
                 d.count = ticked;
             ImGui::EndDisabled();
             tip(can ? TR("Each game counts as the Play page's counted games do, against its opponent's declared "
-                         "strength (an engine at full strength does not count); until its end it has no takeback, no "
-                         "hint, no warning and no remarks. Unticked, your games have the Play page's aids.")
+                         "strength (an engine at full strength does not count, nor Maia-3 for now); until its end it "
+                         "has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play "
+                         "page's aids.")
                     : TR("These games cannot count: the words below say why."));
             if (!can) {
                 ImGui::PushTextWrapPos();
                 wrapped(countText(why, PlayWay::Engine, 0, {}), true);
+                if (const auto more = countTip(why); !more.empty()) tip(more);  // Maia-3 (#253)
                 ImGui::PopTextWrapPos();
             }
         }
@@ -1040,6 +1042,7 @@ void App::drawTournamentNext(PlayTournament& t, bool enter) {
                     ? std::string(TR("Counted for your rating."))  // the opponent's strength is in the line above
                     : countText(why, PlayWay::Engine, 0, {}),
                 true);
+        if (const auto more = countTip(why); t.count && !more.empty()) tip(more);  // Maia-3 (#253)
     } else {
         // A Swiss's next round, paired once the last is over.
         const auto waits = roundWaitText(t, currentRound(t) - 1, playing);

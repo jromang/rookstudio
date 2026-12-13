@@ -505,7 +505,8 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         page_ = Page::Play;
     });
     // The user's rating against engines (#217): its history, on the Play page; a counted game at their level, started
-    // at once when the choice can count (an engine set by its Elo, or Maia), else the Play page saying why.
+    // at once when the choice can count (an engine set by its Elo; not Maia-3 for now, #253), else the Play page saying
+    // why.
     add(TR("Your rating against engines"), where(Page::Play), [this] {
         page_             = Page::Play;
         play_part_        = 0;

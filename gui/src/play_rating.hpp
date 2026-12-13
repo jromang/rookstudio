@@ -6,8 +6,9 @@
 // tags of a counted game.
 //
 // The scales differ: an engine set to 1500 is not a player of 1500 (its authors' scale, measured against other
-// engines), and Maia's rating is a Lichess one. The rating reads "against engines", apart from Lichess's and the
-// puzzles', on this computer only; nothing is sent.
+// engines). Maia-3's rating is a Lichess one, and measured against engines it does not play at the rating it is given:
+// its games do not count until its strength on that scale is measured (#253). The rating reads "against engines", apart
+// from Lichess's and the puzzles', on this computer only; nothing is sent.
 
 #include <array>
 #include <cstdint>
@@ -33,6 +34,7 @@ enum class NotCounted {
     Nodes,         // an engine set by nodes a move: the same
     Practical,     // for practical chances: at full strength
     Tactics,       // leaving tactics: it errs on purpose
+    Human,         // Maia-3 (#252): not at its rating against engines, until its strength is measured (#253)
     Goal,          // a position played with a goal
     Handicap,      // a man given
     Position,      // not from the initial position (Chess960 included)
@@ -59,8 +61,9 @@ struct CountFacts {
 [[nodiscard]] CountFacts countFacts(const PlaySettings& settings, const Strength& strength,
                                     const std::string& start_fen, bool chess960);
 
-// Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo, Maia's rating), not at full
-// strength nor by nodes, neither for practical chances nor leaving tactics; no goal, no handicap; from the initial
+// Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo), not at full strength nor by
+// nodes, neither for practical chances nor leaving tactics, nor Maia-3 (`way` Human or Maia's rating, Maia 1's of a
+// game kept from before #252 too: not until its strength is measured, #253); no goal, no handicap; from the initial
 // position; the same time control for both, a clock each, COUNT_LEAST_S a player at least. The one place of the rule:
 // the variants (#215) first, the rating being chess's; Chess960 is not from the initial position.
 [[nodiscard]] NotCounted whyNotCounted(const CountFacts& facts);
@@ -92,12 +95,21 @@ enum class PlayAid { Takeback, Hint, Warning, ShowAids, Remarks };
 [[nodiscard]] std::string aidLocked(const KeptGame& game, PlayAid aid);
 
 // The Play page's words beside the checkbox: why the game does not count ("Not counted: at full strength, its strength
-// is not known on your scale."), or what the opponent counts for ("Maia-3 at 1500 counts for 1500.", #252, point 6;
-// "Gaia counts for 1540, the Elo it is set to (UCI_Elo)."): `strength` is Maia's rating or the engine's UCI_Elo,
-// `engine` its name.
+// is not known on your scale."), or what the opponent counts for ("Gaia counts for 1540, the Elo it is set to
+// (UCI_Elo)."): `strength` is the engine's UCI_Elo, `engine` its name. Maia-3 (`way` Human) counts for nothing for
+// now (#253, the alternative of mockup M31's point 6): its reason in place of what it would count for.
 // Unticked with the opponent's remarks asked for (`remarks`, #220), that they are an aid.
 [[nodiscard]] std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine,
                                     bool remarks = false);
+// What those words say more when hovered: for Maia-3 (#253), the measure in one sentence and what counts instead;
+// empty for the others, whose words say it all.
+[[nodiscard]] std::string countTip(NotCounted why);
+
+// A game kept in play/current.json, read again: counted when it began, it stays counted while the rule still allows
+// it. One the rule no longer allows (#253: begun counted against Maia 1 by a version before, resumed against Maia-3) is
+// no longer counted, and its aids, which the count had locked, are the Play page's (`page`): takebacks, hints, the
+// warning, the remarks. Returns whether it changed.
+bool recountKeptGame(KeptGame& kept, const PlaySettings& page);
 
 // ---------------------------------------------------------------------------
 // The rating (point 16)
@@ -119,7 +131,7 @@ inline constexpr int RATING_DAYS      = 30;
 struct RatedGame {
     std::size_t line = 0;  // its line among those read
     int64_t at       = 0;
-    std::string engine;   // the opponent's name ("Gaia 4.5.1", "Maia-3 1500", "Maia 1500" before #252)
+    std::string engine;   // the opponent's name ("Gaia 4.5.1"; "Maia 1500", Maia 1's, counted before #252 and kept)
     int opponent = 0;     // its declared strength
     bool white   = true;  // the user's colour
     int score    = 0;     // 1 won, 0 drawn, -1 lost

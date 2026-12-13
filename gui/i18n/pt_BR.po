@@ -1143,7 +1143,7 @@ msgstr "Uma partida na página Tabuleiro, na posição onde a adivinhação come
 msgid "A game over, the next one comes within seconds; Pause takes you out, your points stay."
 msgstr "Terminada uma partida, a próxima vem em segundos; Pausar tira você, os seus pontos ficam."
 
-msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo, or Maia-3 at a rating; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
+msgid "A game played to its end against a declared strength: an engine set by its UCI_Elo; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the initial position; “Count this game” ticked on the Play page."
 msgstr ""
 
 msgid "A game replayed by itself"
@@ -6566,8 +6566,8 @@ msgstr "As de cada engine"
 msgid "Each game becomes a variation where it leaves the line, its players at its end; two copies of one game keep the notes of both. Other programs call it merging or joining games."
 msgstr "Cada partida vira uma variante onde deixa a linha, com os jogadores no fim; duas cópias de uma partida mantêm as notas das duas. Outros programas chamam isso de mesclar ou juntar partidas."
 
-msgid "Each game counts as the Play page's counted games do, against its opponent's declared strength (an engine at full strength does not count); until its end it has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play page's aids."
-msgstr "Cada partida conta como contam as partidas contadas da página Jogar, contra a força declarada do adversário (um engine com força total não conta); até o fim dela, não há voltar lances, dicas, aviso nem observações. Desmarcado, as suas partidas têm as ajudas da página Jogar."
+msgid "Each game counts as the Play page's counted games do, against its opponent's declared strength (an engine at full strength does not count, nor Maia-3 for now); until its end it has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play page's aids."
+msgstr ""
 
 msgid "Each game gets its headers: Event, Site, Date (its round's), Round, Board, White, Black, their Elo, TimeControl, Result “*”. They are added to the database, empty, ready to type."
 msgstr "Cada partida recebe os seus cabeçalhos: Event, Site, Date (a da rodada dela), Round, Board, White, Black, o Elo dos jogadores, TimeControl, Result “*”. Elas são adicionadas à base, vazias, prontas para digitar."
@@ -8434,7 +8434,7 @@ msgstr "Entrega {}."
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
 msgstr "Glicko-2, como o Lichess avalia os problemas: um problema resolvido na primeira tentativa, sem dica, é uma vitória contra o rating dele. Começa no seu rating de problemas do Lichess quando a sua conta está vinculada, senão em 1500; os resultados dos problemas offline não podem voltar para o Lichess. {} problemas avaliados até agora."
 
-msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines), and Maia-3's rating is a Lichess one. So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Nothing is sent."
+msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3's games do not count for now: against engines, it does not play at the rating it is given. Nothing is sent."
 msgstr ""
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
@@ -11713,9 +11713,6 @@ msgstr "O Maia aprendeu só com partidas padrão: não no Chess960."
 msgid "Maia-3 at your rating ({}), to the nearest {}: {}. Chosen, it follows your rating after each counted game; the slider leaves it."
 msgstr ""
 
-msgid "Maia-3 at {0} counts for {0}."
-msgstr ""
-
 msgid "Maia-3 at {} answers…"
 msgstr ""
 
@@ -12030,6 +12027,9 @@ msgstr "Elo médio"
 
 msgid "Measure now"
 msgstr "Medir agora"
+
+msgid "Measured against an engine set by its Elo, Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and 1460. A game against an engine set by its Elo (UCI_Elo) counts."
+msgstr ""
 
 msgid "Measured at each import (a database, your Lichess games, a followed round kept in “Broadcasts”), without any network."
 msgstr "Medido a cada importação (uma base, as suas partidas do Lichess, uma rodada acompanhada guardada em “Transmissões”), sem nenhuma rede."
@@ -13639,6 +13639,9 @@ msgstr "Não conectado a {}."
 msgid "Not copied into “{}”: {}."
 msgstr "Não foi possível copiar para “{}”: {}."
 
+msgid "Not counted for now: against engines, Maia-3 does not play at the rating it is given. Its games will count once its strength on that scale is measured."
+msgstr ""
+
 msgid "Not counted for your rating: the game did not end with a result."
 msgstr "Não contada para o seu rating: a partida não terminou com um resultado."
 
@@ -13660,8 +13663,8 @@ msgstr "Não contada: uma posição jogada com objetivo."
 msgid "Not counted: at full strength, its strength is not known on your scale."
 msgstr "Não contada: com força total, a força dele não é conhecida na sua escala."
 
-msgid "Not counted: full strength or nodes a move (its strength is not known), practical chances, tactics left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 included), a variant, a game stopped; nor a game on Lichess."
-msgstr "Não contadas: força total ou nós por lance (a força não é conhecida), chances práticas, táticas deixadas, um objetivo, um handicap, relógios desiguais, um início que não seja a posição inicial (Chess960 incluído), uma variante, uma partida interrompida; nem uma partida no Lichess."
+msgid "Not counted: full strength or nodes a move (its strength is not known), Maia-3 for now (against engines, it does not play at the rating it is given), practical chances, tactics left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 included), a variant, a game stopped; nor a game on Lichess."
+msgstr ""
 
 msgid "Not counted: it errs on purpose, as in a game with a goal or a handicap."
 msgstr "Não contada: ele erra de propósito, como numa partida com objetivo ou handicap."
@@ -21600,7 +21603,7 @@ msgstr "As aberturas mais jogadas"
 msgid "The opponent"
 msgstr "O adversário"
 
-msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines); Maia-3's rating is a Lichess one. Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
+msgid "The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). Your rating reads “against engines”, apart from Lichess and the puzzles, on this computer only."
 msgstr ""
 
 msgid "The opponent's best move if it could move again, as a red arrow (another process of the first engine, its threads counted)."
@@ -23779,7 +23782,7 @@ msgstr "Para pesquisar as transmissões, o Lichess pede uma conta autorizada a l
 msgid "To show the games of the players your account follows, RookStudio must be allowed to read whom it follows."
 msgstr "Para mostrar as partidas dos jogadores que a sua conta segue, o RookStudio precisa de autorização para ler quem ela segue."
 
-msgid "To start: an engine set by its Elo, or Maia-3 at a rating; 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
+msgid "To start: an engine set by its Elo (not Maia-3, for now); 3 minutes a player or more; “Count this game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does it in one go."
 msgstr ""
 
 msgid "To the repertoire"

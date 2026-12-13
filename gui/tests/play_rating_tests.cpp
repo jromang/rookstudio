@@ -1,8 +1,9 @@
 // The user's rating against engines (#217): the rule of what counts, each condition alone; the end that counts; the
-// aids a counted game locks and its pause hiding the board; Glicko-2 against declared strengths, its start; the rating
-// recomputed from play/games.jsonl, the lines written before unchanged and not counted; "At your level" and the band
-// proposed; play.json; the WhiteElo and BlackElo of a counted game; Home's card; a counted game played against the
-// mock engine by the game's loop, and one stopped.
+// aids a counted game locks and its pause hiding the board; Maia-3's games not counted until its strength is measured
+// (#253), a counted game kept against Maia 1 resumed no longer counted, Maia 1's counted lines kept in the rating;
+// Glicko-2 against declared strengths, its start; the rating recomputed from play/games.jsonl, the lines written before
+// unchanged and not counted; "At your level" and the band proposed; play.json; the WhiteElo and BlackElo of a counted
+// game; Home's card; a counted game played against the mock engine by the game's loop, and one stopped.
 
 #include <doctest/doctest.hpp>
 
@@ -106,8 +107,8 @@ TEST_CASE("play rating: what counts, each condition alone") {
     CHECK(whyNotCounted(f) == NotCounted::Nodes);
     f          = counting();
     f.way      = PlayWay::Human;
-    f.strength = {0, 0, 1500, false, "5M"};  // Maia-3's rating counts for itself
-    CHECK(whyNotCounted(f) == NotCounted::None);
+    f.strength = {0, 0, 1500, false, "5M"};  // Maia-3: not until its strength is measured (#253)
+    CHECK(whyNotCounted(f) == NotCounted::Human);
     f          = counting();
     f.way      = PlayWay::Practical;
     f.strength = {0, 0, 0, true};
@@ -179,7 +180,6 @@ TEST_CASE("play rating: what counts, each condition alone") {
     CHECK(countText(NotCounted::Practical, PlayWay::Practical, 0, "Gaia") ==
           "Not counted: at full strength, its strength is not known on your scale.");
     CHECK(countText(NotCounted::Tactics, PlayWay::Tactics, 0, "Gaia").find("errs on purpose") != std::string::npos);
-    CHECK(countText(NotCounted::None, PlayWay::Human, 1500, "") == "Maia-3 at 1500 counts for 1500.");
     CHECK(countText(NotCounted::None, PlayWay::Engine, 1540, "Gaia") ==
           "Gaia counts for 1540, the Elo it is set to (UCI_Elo).");
     CHECK(countText(NotCounted::Nodes, PlayWay::Engine, 0, "Toy").find("Toy plays a number of nodes") !=
@@ -256,6 +256,173 @@ TEST_CASE("play rating: a counted game locks its aids, its pause hides its board
     CHECK_FALSE(handicap.counted);
     CHECK(handicap.settings.takebacks);
     CHECK(aidLocked(handicap, PlayAid::Takeback).empty());
+}
+
+TEST_CASE("play rating: Maia-3's games not counted until its strength is measured; an engine set by its Elo counts") {
+    i18n::setLanguage(i18n::Language::English);
+    const std::string not_counted =
+        "Not counted for now: against engines, Maia-3 does not play at the rating it is given. Its games will count "
+        "once its strength on that scale is measured.";
+
+    // Maia-3 at any rating, the game otherwise one that counts: not counted, with its reason and its words.
+    for (const int rating : {600, 1500, 2600}) {
+        auto f     = counting();
+        f.way      = PlayWay::Human;
+        f.strength = {0, 0, rating, false, "5M"};
+        CHECK(whyNotCounted(f) == NotCounted::Human);
+    }
+    CHECK(countText(NotCounted::Human, PlayWay::Human, 1500, "") == not_counted);
+    // Whatever else the caller read, Maia-3's words are its reason, never what it would count for.
+    CHECK(countText(NotCounted::None, PlayWay::Human, 1500, "") == not_counted);
+    CHECK(countText(NotCounted::Unchecked, PlayWay::Human, 1500, "", true) == not_counted);
+    CHECK(countText(NotCounted::Handicap, PlayWay::Human, 1500, "") == "Not counted: a game with a handicap.");
+    // The tournament's line reads it with the way of an engine: the same words.
+    CHECK(countText(NotCounted::Human, PlayWay::Engine, 0, {}) == not_counted);
+    // Hovered: the measure, and what counts instead; nothing more for the other reasons.
+    const auto more = countTip(NotCounted::Human);
+    CHECK(more.find("1270, 1320 and 1460") != std::string::npos);
+    CHECK(more.find("A game against an engine set by its Elo (UCI_Elo) counts.") != std::string::npos);
+    CHECK(countTip(NotCounted::None).empty());
+    CHECK(countTip(NotCounted::Handicap).empty());
+    // The Play page's choice "Like a human": not counted, from the start position at 15 + 10.
+    PlaySettings page;
+    page.way  = PlayWay::Human;
+    page.band = 1500;
+    CHECK(whyNotCounted(countFacts(page, {0, 0, 1500, false, "5M"}, START, false)) == NotCounted::Human);
+
+    // An engine set by its Elo still counts, with its words.
+    CHECK(whyNotCounted(counting()) == NotCounted::None);
+    page.way = PlayWay::Engine;
+    CHECK(whyNotCounted(countFacts(page, {1500, 0}, START, false)) == NotCounted::None);
+    CHECK(countText(NotCounted::None, PlayWay::Engine, 1500, "Gaia") ==
+          "Gaia counts for 1500, the Elo it is set to (UCI_Elo).");
+
+    // The game about to start against Maia-3, "Count this game" ticked: not counted, its aids as chosen.
+    KeptGame maia3;
+    maia3.settings.way       = PlayWay::Human;
+    maia3.settings.takebacks = true;
+    maia3.settings.hints     = true;
+    maia3.engine             = maiaName(1500);
+    maia3.strength           = {0, 0, 1500, false, "5M"};
+    maia3.start_fen          = START;
+    maia3.clocks             = {GameClock{900, 10}, GameClock{900, 10}};
+    CHECK(countGame(maia3, true) == NotCounted::Human);
+    CHECK_FALSE(maia3.counted);
+    CHECK(maia3.settings.takebacks);
+    CHECK(maia3.settings.hints);
+    for (const auto aid : {PlayAid::Takeback, PlayAid::Hint, PlayAid::Warning, PlayAid::ShowAids, PlayAid::Remarks})
+        CHECK(aidLocked(maia3, aid).empty());
+}
+
+TEST_CASE("play rating: a counted game kept against Maia 1 and resumed with Maia-3 no longer counts; its aids free") {
+    i18n::setLanguage(i18n::Language::English);
+    const ScratchDir dir("fcg-play-rating-maia-kept");
+    // As a version before #252 kept it: Maia 1 at 1500 (no model), counted, its aids locked by the count.
+    KeptGame k;
+    k.settings.way       = PlayWay::Human;
+    k.settings.band      = 1500;
+    k.engine             = "Maia 1500";
+    k.strength           = {0, 0, 1500};
+    k.white              = true;
+    k.start_fen          = START;
+    k.clocks             = {GameClock{900, 10}, GameClock{900, 10}};
+    k.moves              = {"e2e4", "e7e5"};
+    k.counted            = true;
+    k.settings.takebacks = false;
+    k.settings.hints     = false;
+    k.settings.warn      = false;
+    k.settings.remarks   = false;
+    REQUIRE(writeKeptGame(dir, k));
+    auto read = readKeptGame(dir);
+    REQUIRE(read);
+    CHECK(read->counted);  // as written
+    CHECK(read->strength.maia == 1500);
+    CHECK(read->strength.maia_model.empty());
+    CHECK_FALSE(aidLocked(*read, PlayAid::Takeback).empty());
+
+    // Read again now (the program then plays it with Maia-3, its model said): no longer counted, its aids the Play
+    // page's, nothing of the count left.
+    read->strength.maia_model = "5M";
+    PlaySettings page;
+    page.takebacks = true;
+    page.hints     = true;
+    page.warn      = false;
+    page.remarks   = true;
+    CHECK(recountKeptGame(*read, page));
+    CHECK_FALSE(read->counted);
+    CHECK(read->settings.takebacks);
+    CHECK(read->settings.hints);
+    CHECK_FALSE(read->settings.warn);
+    CHECK(read->settings.remarks);
+    for (const auto aid : {PlayAid::Takeback, PlayAid::Hint, PlayAid::Warning, PlayAid::ShowAids, PlayAid::Remarks})
+        CHECK(aidLocked(*read, aid).empty());
+    CHECK_FALSE(pauseHidesBoard(*read, true));
+    CHECK_FALSE(recountKeptGame(*read, page));  // once
+    // Kept again at its next move: not counted from then on.
+    REQUIRE(writeKeptGame(dir, *read));
+    const auto again = readKeptGame(dir);
+    REQUIRE(again);
+    CHECK_FALSE(again->counted);
+    CHECK(again->settings.takebacks);
+
+    // Maia 1's rating alone, without the way (a kept game's settings as written by hand): not counted either.
+    auto by_rating         = k;
+    by_rating.settings.way = PlayWay::Engine;
+    CHECK(whyNotCounted(countFacts(by_rating)) == NotCounted::Human);
+    CHECK(recountKeptGame(by_rating, page));
+    CHECK_FALSE(by_rating.counted);
+
+    // A counted game kept against an engine set by its Elo: still counted, its aids still locked.
+    KeptGame engine;
+    engine.engine    = "Gaia";
+    engine.strength  = {1500, 0};
+    engine.start_fen = START;
+    engine.clocks    = {GameClock{900, 10}, GameClock{900, 10}};
+    REQUIRE(countGame(engine, true) == NotCounted::None);
+    CHECK_FALSE(recountKeptGame(engine, page));
+    CHECK(engine.counted);
+    CHECK_FALSE(engine.settings.takebacks);
+    CHECK_FALSE(aidLocked(engine, PlayAid::Hint).empty());
+    // Not counted, it stays as it is, its aids as chosen.
+    KeptGame uncounted = engine;
+    uncounted.counted  = false;
+    CHECK_FALSE(recountKeptGame(uncounted, page));
+    CHECK_FALSE(uncounted.settings.takebacks);
+}
+
+TEST_CASE("play rating: a game counted against Maia 1 by a version before stays in the rating") {
+    const ScratchDir dir("fcg-play-rating-maia-lines");
+    // Counted against Maia 1 at 1400, then against an engine at 1500, as the lines of games.jsonl keep them.
+    PlayedGame maia =
+        line("1-0", 1'750'000'000, rateCountedGame(EngineRating{}, std::nullopt, 1400, 1, GameClock{900, 10}));
+    maia.engine   = "Maia 1400";
+    maia.strength = "Maia 1400";
+    appendPlayedGame(dir, maia);
+    playRated(dir, {{1500, 0}}, 1'750'003'600);
+    {
+        std::ifstream in(dir / "games.jsonl");
+        std::string first;
+        REQUIRE(std::getline(in, first));
+        CHECK(first.find("\"Maia 1400\"") != std::string::npos);
+        CHECK(first.find("\"model\"") == std::string::npos);  // Maia 1's: no model
+    }
+    const auto games = readPlayedGames(dir);
+    REQUIRE(games.size() == 2);
+    CHECK(games[0].rated.on);
+    const auto rating = engineRating(games);
+    REQUIRE(rating.games.size() == 2);
+    CHECK(rating.games[0].engine == "Maia 1400");
+    CHECK(rating.games[0].opponent == 1400);
+    CHECK(rating.won == 1);
+    CHECK(rating.drawn == 1);
+    // As the Glicko-2 of the two games gives it: the win against Maia 1 at 1400 counted, the rating not rewritten.
+    study::glicko2::Rating expected{1500, START_DEVIATION, START_VOLATILITY};
+    for (const auto& [opponent, score] : {std::pair{1400, 1.0}, std::pair{1500, 0.5}}) {
+        const study::glicko2::Game game{static_cast<double>(opponent), OPPONENT_DEVIATION, score};
+        expected = study::glicko2::rate(expected, std::span(&game, 1));
+    }
+    CHECK(rating.glicko.rating == doctest::Approx(expected.rating));
+    CHECK(rating.games[0].after == doctest::Approx(games[0].rated.after).epsilon(0.00001));
 }
 
 TEST_CASE("play rating: Glicko-2 against declared strengths, from 1500 or the Lichess rapid rating") {

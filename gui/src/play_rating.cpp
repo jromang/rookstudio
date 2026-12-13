@@ -73,6 +73,9 @@ NotCounted whyNotCounted(const CountFacts& f) {
     // The opponent: a declared strength.
     if (f.way == PlayWay::Practical || f.strength.practical) return NotCounted::Practical;
     if (f.way == PlayWay::Tactics) return NotCounted::Tactics;
+    // Maia-3 (#252), Maia 1 of a game kept from before it too: measured against engines, it does not play at the rating
+    // it is given; its games count once its strength on that scale is measured (#253).
+    if (f.way == PlayWay::Human || f.strength.maia > 0) return NotCounted::Human;
     if (f.strength.maia <= 0 && f.strength.elo <= 0)
         return f.strength.nodes > 0 ? NotCounted::Nodes : NotCounted::FullStrength;
     // The game: as it comes, from the start.
@@ -126,6 +129,16 @@ NotCounted countGame(KeptGame& kept, bool ticked) {
     return NotCounted::None;
 }
 
+bool recountKeptGame(KeptGame& kept, const PlaySettings& page) {
+    if (!kept.counted || whyNotCounted(countFacts(kept)) == NotCounted::None) return false;
+    kept.counted            = false;
+    kept.settings.takebacks = page.takebacks;
+    kept.settings.hints     = page.hints;
+    kept.settings.warn      = page.warn;
+    kept.settings.remarks   = page.remarks;
+    return true;
+}
+
 std::string aidLocked(const KeptGame& game, PlayAid aid) {
     if (!game.counted) return {};
     switch (aid) {
@@ -144,14 +157,19 @@ std::string aidLocked(const KeptGame& game, PlayAid aid) {
 }
 
 std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine, bool remarks) {
+    // Maia-3 counts for nothing yet (#253), whatever else the choice would allow.
+    if (way == PlayWay::Human && (why == NotCounted::None || why == NotCounted::Unchecked)) why = NotCounted::Human;
     // Unticked with its remarks asked for (#220): they are why it does not count.
     if (why == NotCounted::Unchecked && remarks) return TR("Not counted: its remarks during the game are an aid.");
     switch (why) {
         case NotCounted::None:
         case NotCounted::Unchecked:
             // What locking the aids means is said by the handicap's and the aids' cards: here only what counts.
-            if (way == PlayWay::Human) return trf("Maia-3 at {0} counts for {0}.", strength);
             return trf("{} counts for {}, the Elo it is set to (UCI_Elo).", engine, strength);
+        case NotCounted::Human:
+            return TR(
+                "Not counted for now: against engines, Maia-3 does not play at the rating it is given. Its games will "
+                "count once its strength on that scale is measured.");
         case NotCounted::Variant:
             return TR("Not counted: your rating against engines is a chess rating; a variant's game is not counted.");
         case NotCounted::FullStrength:
@@ -182,6 +200,14 @@ std::string countText(NotCounted why, PlayWay way, int strength, const std::stri
             return TR("Not counted: the game did not end with a result.");
     }
     return {};
+}
+
+std::string countTip(NotCounted why) {
+    if (why != NotCounted::Human) return {};
+    // The measure of #252's third part (docs/design/study.md): the 5M against Gaia 4.5.1 set by its UCI_Elo, 15 + 10.
+    return TR(
+        "Measured against an engine set by its Elo, Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and "
+        "1460. A game against an engine set by its Elo (UCI_Elo) counts.");
 }
 
 // ---------------------------------------------------------------------------

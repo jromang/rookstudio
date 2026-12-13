@@ -1054,6 +1054,9 @@ void App::loadKeptEngineGame() {
     forget_board_game_ = false;
     board_back_.reset();
     board_.flip     = !kept->white;
+    // Counted when it began, by a rule that has changed since (#253: against Maia 1, resumed against Maia-3): no longer
+    // counted, its aids the Play page's.
+    (void)recountKeptGame(*kept, playSettings());
     engine_game_    = std::make_unique<EngineGame>();
     auto& g         = *engine_game_;
     g.kept          = *kept;

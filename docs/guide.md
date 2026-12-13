@@ -4461,7 +4461,8 @@ RookStudio used before.
   from. *At your level*, under the slider, sets it to your rating against engines to the nearest 50 (else your Lichess
   rapid rating, else 1500) and follows it after each counted game; the slider leaves it (see [Your rating against
   engines](#your-rating-against-engines)). Since it does not search, the time control makes it neither stronger nor
-  weaker.
+  weaker. A game against Maia-3 does not count for your rating against engines for now: measured against engines, it
+  does not play at the rating it is given.
 - **Its opponent's rating**: Maia-3 also takes the rating of the player it faces, and plays differently against a
   stronger one. It is given yours: your rating against engines, else your Lichess rapid rating, else the same as its
   own; the card says which.
@@ -4482,8 +4483,9 @@ RookStudio used before.
   (see [Popular engines](#popular-engines)); the largest model in your profile plays.
 - **Maia 1's networks**: the nine networks of 1100 to 1900 that an earlier version downloaded are no longer used. The
   engine picker's card says so, and *Remove them…* shows their files and sizes, then moves them to the trash, where
-  they can be put back from. Your games against *Maia 1500* stay as they are; a game kept against Maia 1 goes on with
-  Maia-3 at the same rating, and so does a tournament begun with Maia 1, its card saying it once.
+  they can be put back from. Your games against *Maia 1500* stay as they are, those counted in your rating too; a game
+  kept against Maia 1 goes on with Maia-3 at the same rating, no longer counted, and so does a tournament begun with
+  Maia 1, its card saying it once.
 - **In the game**: its openings as chosen (*Its own*: the moves of players of its rating from the first move). Offered a
   draw, it takes it when it expects less than about a third of the point, or no better than even once 20 moves are
   played. It never ponders. The game card says *Against Maia-3 1500 · like a player of 1500*; the game's `Strength` tag
@@ -4682,10 +4684,10 @@ and its curve), or *none yet: from 1500* (*from your Lichess rapid rating (1620)
 history ›*.
 
 **Count this game**, under it, ticked at first, is offered when the game can count, with what the opponent counts for
-(*Gaia 4.5.1 counts for 1500, the Elo it is set to (UCI_Elo).*, *Maia-3 at 1500 counts for 1500.*); when it cannot, it is
-greyed and says why (*Not counted: a game with a handicap.*). A game counts when:
+(*Gaia 4.5.1 counts for 1500, the Elo it is set to (UCI_Elo).*); when it cannot, it is greyed and says why (*Not
+counted: a game with a handicap.*). A game counts when:
 
-- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`), or Maia-3, which counts for its rating;
+- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`);
 - it is played from the initial position, as it comes: no goal, no handicap (its openings from a book or a database are
   fine);
 - both sides have the same time control, 3 minutes a player at least, measured as the time for 40 moves: the base plus
@@ -4693,10 +4695,17 @@ greyed and says why (*Not counted: a game with a handicap.*). A game counts when
   times): 3 + 0 counts, 2 + 1 does not;
 - it ends with a result: mate or a draw by the rules, your resignation, a draw agreed, a loss on time on either side.
 
-Not counted: an engine at full strength or at nodes a move (its strength is not known on your scale), practical chances,
-tactics left, a goal, a handicap, unequal time controls, a side without a clock, Chess960, another start (the Board's
-position, a pawn game), a variant, a game stopped, an engine that stops or plays an illegal move, a game where you did
-not move; nor ever a game on Lichess.
+Not counted: an engine at full strength or at nodes a move (its strength is not known on your scale), Maia-3 for now,
+practical chances, tactics left, a goal, a handicap, unequal time controls, a side without a clock, Chess960, another
+start (the Board's position, a pawn game), a variant, a game stopped, an engine that stops or plays an illegal move, a
+game where you did not move; nor ever a game on Lichess.
+
+**Maia-3's games do not count for now** (*Not counted for now: against engines, Maia-3 does not play at the rating it is
+given. Its games will count once its strength on that scale is measured.*): measured against an engine set by its Elo,
+Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and 1460, so that counting it for its rating would put a
+wrong number on yours. A game against an engine set by its Elo counts. Your games counted against Maia 1 by an earlier
+version stay in your rating; a game kept against Maia 1, counted when it began, goes on with Maia-3 not counted, its
+aids then those of the Play page.
 
 **Ticked, the aids are locked** for the game: no takeback, no hint, no warning before a losing move, no remarks, no
 *Show them*. The handicap's card greys them (they come back when it is unticked); Ctrl+Z, Alt+H and Ctrl+K say so
@@ -4707,9 +4716,9 @@ keeps the game for the next launch, still counted; *Stop* ends it without a resu
 **The scale** is Glicko-2, as your puzzle rating: it starts at your Lichess rapid rating when an account is linked, else
 at 1500, ± 350, and the *±* says how sure it is, wide during the first games. Each game counts against the opponent's
 declared strength, ± 50. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against
-other engines), while Maia-3's rating is a Lichess one: so the rating reads *against engines*, apart from your other
-ratings. It is computed again from the games of the profile's `play/games.jsonl`; nothing is sent, and no account is
-needed. A counted game is saved with `WhiteElo` and `BlackElo`: your rating before it, and the opponent's strength.
+other engines): so the rating reads *against engines*, apart from your other ratings. It is computed again from the
+games of the profile's `play/games.jsonl`; nothing is sent, and no account is needed. A counted game is saved with
+`WhiteElo` and `BlackElo`: your rating before it, and the opponent's strength.
 
 **At your level**, a chip of the strength card (*At your level · 1540*), sets the engine's `UCI_Elo` to your rating,
 within the range the engine plays (the card says so when your rating is beyond it), and follows your rating after each
@@ -4727,8 +4736,8 @@ At the end of a counted game, *1529 (−16)* under the result, with the ± and w
 level's games, the rating after it and *At your level · 1529* for the next game. From 5 counted games, the Home page has
 a tile **Against engines**, beside the Lichess ratings (else alone): the rating, the games, the curve of the last twenty
 and the change in 30 days, a click opening the history. Ctrl+K *Play a counted game at your level* sets an engine by its
-Elo at your level (or Maia-3 at your rating) and starts the game, unless something else of the choice keeps it from
-counting: the Play page then says what.
+Elo at your level (in place of Maia-3, practical chances or tactics left, which do not count) and starts the game,
+unless something else of the choice keeps it from counting: the Play page then says what.
 
 ### Playing a position
 
@@ -4888,9 +4897,9 @@ theirs among themselves played in the background. Ctrl+K *Start a tournament of 
 - **The rules**: chess, Chess960 (a start a round, at random or by its number, the same for every game of the round), or
   a variant, which every opponent must play (Maia-3 knows chess only), see [Chess variants](#chess-variants).
 - **The count**: *Count your games for your rating (without aids, as on the Play page)*, ticked, each game counts as a
-  counted game of the Play page does, against its opponent's declared strength (see [Your rating against
-  engines](#your-rating-against-engines)); unticked, your games have the Play page's aids. Your games are played with
-  the engines' own openings, without handicap or goal.
+  counted game of the Play page does, against its opponent's declared strength, your games against Maia-3 aside for
+  now (see [Your rating against engines](#your-rating-against-engines)); unticked, your games have the Play page's
+  aids. Your games are played with the engines' own openings, without handicap or goal.
 
 **The tournament** then has its card in the part, with a chip for each tournament (*Tournament of December · round 3 of
 5*, and *+ A new tournament*):

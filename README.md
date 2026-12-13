@@ -494,8 +494,9 @@ cmake --build build
 
 The videos beside a game, a lesson's recorded voice and the moves said aloud need FFmpeg (reduced to decoding),
 dav1d and libopus, built from their release sources when `FCG_VIDEO` is on (the default): that takes GNU make, and
-nasm, meson and pkg-config for the x86 assembly, AV1 and the lessons' voice (configure says which is missing, and what
-it leaves out without it). `-DFCG_VIDEO=OFF` builds without them, and the program then says what is unavailable.
+nasm, meson and pkg-config for the x86 assembly, AV1 and the lessons' voice. Configure says which is missing and what it
+leaves out without it; without GNU make it builds without them all, as `-DFCG_VIDEO=OFF` does, and the program then
+says what is unavailable (`-DFCG_VIDEO_REQUIRED=ON`, the CI's, makes a missing make an error instead).
 
 The assistant's runtime is built by default (`-DFCG_ASSISTANT=OFF` leaves it out), as shared libraries beside the
 program, with llama.cpp's processor backend; `-DFCG_ASSISTANT_VULKAN=ON` adds its Vulkan backend (the Vulkan headers

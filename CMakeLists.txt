@@ -733,6 +733,21 @@ if(FCG_BUILD_GUI)
     # cmake/ffmpeg.cmake (their own configure, meson and CMake; nasm for the x86 assembly, meson and pkg-config for
     # dav1d, pkg-config for libopus). Off, the player says the build has no decoder, and a lesson cannot be recorded.
     option(FCG_VIDEO "Decode the videos attached to games (a minimal FFmpeg and dav1d, built from their sources)" ON)
+    # FFmpeg is built with GNU make, which some systems lack (MSYS2 does not install it): without it the build goes on
+    # without the videos, said, before anything is downloaded; FCG_VIDEO_REQUIRED (the CI's builds) makes it an error,
+    # so that no release goes out without them by accident.
+    option(FCG_VIDEO_REQUIRED "Stop when FCG_VIDEO cannot be built, rather than building without it" OFF)
+    if(FCG_VIDEO)
+        find_program(FCG_MAKE_PROGRAM NAMES gmake make)
+        if(NOT FCG_MAKE_PROGRAM)
+            if(FCG_VIDEO_REQUIRED)
+                message(FATAL_ERROR "FCG_VIDEO: FFmpeg is built with GNU make, which is missing")
+            endif()
+            message(WARNING "FCG_VIDEO: FFmpeg is built with GNU make, which is missing: built without the videos "
+                            "beside a game, a lesson's recording and the moves said aloud (MSYS2: pacman -S make)")
+            set(FCG_VIDEO OFF)
+        endif()
+    endif()
     if(FCG_VIDEO)
         FetchContent_Declare(ffmpeg
             URL https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz

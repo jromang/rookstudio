@@ -111,6 +111,8 @@ the position found](docs/screenshots/search.png)
 - A DGT board follows the Board, on USB or Bluetooth: its moves go into the game, the squares to set right are shown
   when the two boards differ, the position editor follows its pieces, and a game against an engine or on Lichess is
   played on it, with the opponent's move and the clocks on a DGT 3000.
+- The opponent's moves said aloud, in the interface's language, by a man's or a woman's voice shipped with the program:
+  "Knight takes e5, check", the end of the game and the clock too if you wish; Alt+S says the last move again.
 
 | The annotator's tools: variations coloured by depth, one folded, a diagram, a comment in two languages | A score sheet typed as written: a move kept, the repairs ranked by how far the sheet then plays |
 |---|---|
@@ -556,9 +558,11 @@ RookStudio comes in previews, each a step of the plan:
   exercises drawn from your databases, achievements) and play (classical time controls, a human-like opponent,
   practical chances and tactics left to find, a rating against engines, an opponent that talks, chess variants, a
   tournament of your own).
+- Preview 16: the opponent's moves said aloud, in eight languages, a man's or a woman's voice; the rail folded away by
+  a click on its logo; the likelihood of superiority rounded once; a native Windows build in MSYS2.
 
 Next, the Chess space's other batches of features, a preview every few batches: reports and players, export, the
-assistant, then events, more electronic boards and moves said aloud. Alongside, what testers report; the
+assistant, then events, more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the
 assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new training of
 its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then 1.0, when
 RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its repository archived.

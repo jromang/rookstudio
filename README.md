@@ -194,10 +194,10 @@ Everything here is optional, and each request is said where you choose it.
   the assistant hidden until the end. A game left when RookStudio closes waits for you; at its end, its review, a
   rematch, and your results against that engine at that level.
 - Classical time controls (several periods, a delay, a fixed time a move), the pause and Move now; a human-like
-  opponent from Maia's networks, an engine that plays for practical chances or leaves you tactics to find, and one that
-  talks during the game; a rating of your own from the games you count; Chess960 and Lichess's seven variants against
-  an engine that plays them (Fairy-Stockfish offered when none does); a tournament of your own among engines, theirs
-  played in the background while you play yours.
+  opponent at any rating from 600 to 2600 (Maia-3, computed by RookStudio itself), an engine that plays for practical
+  chances or leaves you tactics to find, and one that talks during the game; a rating of your own from the games you
+  count; Chess960 and Lichess's seven variants against an engine that plays them (Fairy-Stockfish offered when none
+  does); a tournament of your own among engines, theirs played in the background while you play yours.
 
 | The Training page: the day's review and the exercises by kind | A puzzle of Lichess's database, solved offline |
 |---|---|
@@ -558,8 +558,9 @@ RookStudio comes in previews, each a step of the plan:
   exercises drawn from your databases, achievements) and play (classical time controls, a human-like opponent,
   practical chances and tactics left to find, a rating against engines, an opponent that talks, chess variants, a
   tournament of your own).
-- Preview 16: the opponent's moves said aloud, in eight languages, a man's or a woman's voice; the rail folded away by
-  a click on its logo; the likelihood of superiority rounded once; a native Windows build in MSYS2.
+- Preview 16: Maia-3, a human-like opponent at any rating from 600 to 2600, in place of Maia 1; the opponent's moves
+  said aloud, in eight languages, a man's or a woman's voice; the rail folded away by a click on its logo; downloads
+  from Hugging Face mended; the likelihood of superiority rounded once; a native Windows build in MSYS2.
 
 Next, the Chess space's other batches of features, a preview every few batches: reports and players, export, the
 assistant, then events, more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the

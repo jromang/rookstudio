@@ -74,7 +74,7 @@ configuration est gardée : la prochaine fois, choisissez la version suivante co
 <!-- en: the-window 3a5230d4 -->
 
 ### Les pages
-<!-- en: the-pages 00623af5 -->
+<!-- en: the-pages 220b6da5 -->
 
 Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée, dans son ordre :
 
@@ -94,6 +94,13 @@ Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée
 | Classements | Une seule liste de classement sur toutes les parties de tous les tournois |
 | Journal | La sortie de fastchess lui-même et les messages du programme, et *Signaler un problème…* |
 | Réglages | Langue, thème, taille de l'interface, notifications, apparence des échiquiers, vues, assistant, dossiers du profil et des tournois, machines distantes, jeton lichess, version, manière de dessiner la fenêtre : d'abord les sections des pages de la vue, les autres sous *Autres réglages* |
+
+Un clic sur le logo en haut de la barre la replie, pour plus de place : il reste une bande étroite avec un petit logo,
+et la page prend la largeur rendue. Un clic sur la bande la déplie. <kbd>Ctrl</kbd>+<kbd>B</kbd> fait l'un et l'autre,
+et Ctrl+K propose *Replier la barre de navigation* ou *Déplier la barre de navigation*. Repliée, les pages
+s'atteignent toujours par leurs touches et Ctrl+K, et un point sous le petit logo indique que tourne quelque chose que
+montrent les boutons de la barre (l'analyse de l'Échiquier, les parties des tournois) : son infobulle dit quoi. La barre
+reste comme vous l'avez laissée au lancement suivant, dans toutes les vues ; le grand écran n'a pas de barre.
 
 ### Vues
 <!-- en: views 9c72e404 -->
@@ -461,7 +468,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts 82453ff0 -->
+<!-- en: keyboard-shortcuts 75260422 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -470,6 +477,7 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 |---|---|---|
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Partout | La palette de commandes |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>3</kbd> | Partout | Afficher la première, la deuxième, la troisième vue |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | Partout | Replier la barre de navigation ; une seconde fois : la déplier |
 | <kbd>F1</kbd> | Partout | Ce guide, à la section de ce qui est sous la souris ; une seconde fois : le ferme |
 | <kbd>F11</kbd> | Partout | Plein écran, et retour (la fenêtre propre d'un échiquier détaché quand elle a le clavier) |
 | <kbd>Ctrl</kbd>+molette, <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> | Partout | Taille de l'interface ; <kbd>Ctrl</kbd>+<kbd>0</kbd> : retour à 100 % |

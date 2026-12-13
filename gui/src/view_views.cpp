@@ -10,7 +10,11 @@
 #include <fmt/include/fmt/format.h>
 
 #include "app.hpp"
+#include "guide.hpp"
 #include "i18n.hpp"
+#include "key_bindings.hpp"
+#include "logo.hpp"
+#include "rail.hpp"
 #include "ui.hpp"
 
 namespace fcg {
@@ -366,6 +370,104 @@ void App::drawViewRail(float width, float button) {
             }
         }
     }
+}
+
+// The rail folded away (#251, mockup M30): the strip 20 pixels wide, the page taking the 56 given back.
+
+void App::foldRail(bool folded) {
+    if (folded == rail_folded_) return;
+    rail_folded_ = folded;
+    storage_.setRailFolded(folded);
+}
+
+rail::Activity App::railActivity() const {
+    rail::Activity a;
+    a.analysing        = board_.analysing;
+    a.analyser_waiting = !board_.analysing && board_.analyser->active();
+    a.games_playing    = gamesPlaying(true);
+    return a;
+}
+
+namespace {
+
+// "Fold the rail · Ctrl+B": the gesture and its key, which the user may have changed or taken away.
+std::string railGesture(const char* what) {
+    const auto key = keys::name("rail");
+    return key.empty() ? std::string(what) : fmt::format("{} · {}", what, key);
+}
+
+ImU32 logoGlyph() { return ui::currentTheme() == ui::Theme::Dark ? IM_COL32(11, 18, 32, 255) : IM_COL32_WHITE; }
+
+// The window padding before the rail pushed its own, which a tooltip opened in the rail would take: its text would
+// touch its border.
+ImVec2 tooltipPadding() {
+    for (const auto& v : GImGui->StyleVarStack)
+        if (v.VarIdx == ImGuiStyleVar_WindowPadding) return ImVec2(v.BackupFloat[0], v.BackupFloat[1]);
+    return ImGui::GetStyle().WindowPadding;
+}
+
+}  // namespace
+
+void App::drawRailLogo(float width) {
+    const auto pos   = ImGui::GetCursorScreenPos();
+    const float size = px(36);
+    // The logo is the button: nothing more is drawn, the rail unfolded looks as it did.
+    ImGui::SetCursorScreenPos(ImVec2(pos.x + (width - size) * 0.5f, pos.y));
+    const bool clicked = ImGui::InvisibleButton("##rail_logo", ImVec2(size, size));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, tooltipPadding());
+    if (ImGui::IsItemHovered()) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+        ImGui::SetTooltip("%s", railGesture(TR("Fold the rail")).c_str());
+    }
+    ui::topic(guide::topics::Pages);
+    ImGui::PopStyleVar();
+    logo::draw(ImGui::GetWindowDrawList(), ImVec2(pos.x + (width - size) * 0.5f, pos.y), size, ui::ACCENT, logoGlyph());
+    ImGui::SetCursorScreenPos(pos);
+    ImGui::Dummy(ImVec2(width, size + px(12)));
+    if (clicked) foldRail(true);
+}
+
+void App::drawFoldedRail(float width) {
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, ImGui::ColorConvertU32ToFloat4(ui::RAIL_BG));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    ImGui::BeginChild("##rail_folded", ImVec2(width, 0), ImGuiChildFlags_None,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    auto* dl         = ImGui::GetWindowDrawList();
+    const auto top   = ImGui::GetCursorScreenPos();
+    const float tall = std::max(1.0f, ImGui::GetContentRegionAvail().y);
+    // The whole strip unfolds the rail: a target as tall as the window, at its edge. Nothing opens on hover.
+    const bool clicked = ImGui::InvisibleButton("##rail_unfold", ImVec2(width, tall));
+    const bool hovered = ImGui::IsItemHovered();
+    if (hovered) {
+        dl->AddRectFilled(top, ImVec2(top.x + width, top.y + tall), ImGui::GetColorU32(ImGuiCol_FrameBgHovered));
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    }
+    // The small logo, where the logo was; under it, the dot of what runs.
+    const float size = px(14);
+    const ImVec2 logo_at(top.x + (width - size) * 0.5f, top.y + px(14));
+    logo::draw(dl, logo_at, size, ui::ACCENT, logoGlyph());
+    const auto activity = railActivity();
+    const auto dot      = rail::dot(activity, view().pages);
+    if (dot != rail::Dot::None) {
+        dl->AddCircleFilled(ImVec2(top.x + width * 0.5f, logo_at.y + size + px(8) + px(3)), px(3),
+                            dot == rail::Dot::Running ? ui::GOOD : ui::MUTED);
+    }
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, tooltipPadding());
+    if (hovered) {
+        ImGui::BeginTooltip();
+        ImGui::TextUnformatted(railGesture(TR("Unfold the rail")).c_str());
+        if (const auto lines = rail::dotLines(activity, view().pages); !lines.empty()) {
+            ImGui::Separator();
+            for (const auto& line : lines) ImGui::TextUnformatted(line.c_str());
+        }
+        ImGui::EndTooltip();
+    }
+    ui::topic(guide::topics::Pages);
+    ImGui::PopStyleVar();
+    if (clicked) foldRail(false);
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
 }
 
 void App::drawPageInNoView() {

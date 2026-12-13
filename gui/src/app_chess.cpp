@@ -1138,6 +1138,12 @@ bool App::applyChessFocusWord(const std::string& w) {
     // (focus_words.hpp).
     FocusWords words(w);
     words.on({"chess-home"}, [&] { page_ = Page::ChessHome; });
+    // rail-folded[,WORD]: the rail folded away (#251), for this run only (the profile keeps what it had); then WORD,
+    // another of these words (rail-folded,board-analyse).
+    words.on({"rail-folded", "rail-folded,*"}, [&] {
+        rail_folded_ = true;
+        if (const auto comma = w.find(','); comma != std::string::npos) focus_next_ = w.substr(comma + 1);
+    });
     // An electronic board (#132): eboard, a simulated DGT board in the start position on the Board; eboard=SCENE:
     // play (a game begun on it, a move taken back and another played), impossible (a rook moved through its pawn),
     // knocked (pieces knocked over), detail (its detail open), editor (the position editor following it), game (a

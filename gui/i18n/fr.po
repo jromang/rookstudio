@@ -7783,6 +7783,9 @@ msgstr "Tout replier sauf cette ligne"
 msgid "Fold all variations"
 msgstr "Replier toutes les variantes"
 
+msgid "Fold or unfold the rail"
+msgstr "Replier ou déplier la barre de navigation"
+
 msgid "Fold or unfold the variation"
 msgstr "Replier ou déplier la variante"
 
@@ -7803,6 +7806,9 @@ msgstr "Replier les chapitres de la leçon : sa voix continue"
 
 msgid "Fold the other lines"
 msgstr "Replier les autres lignes"
+
+msgid "Fold the rail"
+msgstr "Replier la barre de navigation"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "Replier la barre des symboles, pour laisser de la place aux coups sous la vidéo"
@@ -24221,6 +24227,9 @@ msgstr "Déplier toutes les variantes"
 
 msgid "Unfold the branch (→)"
 msgstr "Déplier la branche (→)"
+
+msgid "Unfold the rail"
+msgstr "Déplier la barre de navigation"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Déplier la variante{}\nD'autres programmes appellent cela la développer"

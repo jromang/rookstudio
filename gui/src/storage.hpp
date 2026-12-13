@@ -86,6 +86,10 @@ class Storage {
     [[nodiscard]] nlohmann::json viewsJson() const;
     [[nodiscard]] int shownView() const;
     void setViews(const nlohmann::json& views, int shown) const;
+    // The rail folded away (#251), for every view (settings.json "rail_folded"): unfolded when the profile does not
+    // say.
+    [[nodiscard]] bool railFolded() const;
+    void setRailFolded(bool folded) const;
     // The pages a view made before them was offered once (settings.json "pages_offered"): "training" (#80), whatever
     // the answer.
     [[nodiscard]] std::vector<std::string> pagesOffered() const;

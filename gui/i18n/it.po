@@ -7783,6 +7783,9 @@ msgstr "Comprimi tutte tranne questa linea"
 msgid "Fold all variations"
 msgstr "Comprimi tutte le varianti"
 
+msgid "Fold or unfold the rail"
+msgstr "Comprimi o espandi la barra laterale"
+
 msgid "Fold or unfold the variation"
 msgstr "Comprimi o espandi la variante"
 
@@ -7803,6 +7806,9 @@ msgstr "Comprimi i capitoli della lezione: la sua voce continua"
 
 msgid "Fold the other lines"
 msgstr "Comprimi le altre linee"
+
+msgid "Fold the rail"
+msgstr "Comprimi la barra laterale"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "Comprimi la barra dei simboli, per dare spazio alle mosse sotto il video"
@@ -24221,6 +24227,9 @@ msgstr "Espandi tutte le varianti"
 
 msgid "Unfold the branch (→)"
 msgstr "Apri il ramo (→)"
+
+msgid "Unfold the rail"
+msgstr "Espandi la barra laterale"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Espandi la variante{}\nAltri programmi lo chiamano aprirla"

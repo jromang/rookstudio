@@ -19,6 +19,7 @@ namespace topics {
 inline constexpr const char* Intro              = "rookstudio-user-guide";
 inline constexpr const char* QuickStart         = "quick-start";
 inline constexpr const char* Window             = "the-window";
+inline constexpr const char* Pages              = "the-pages";  // and the rail, folded away (#251)
 inline constexpr const char* Help               = "help-in-the-program";
 inline constexpr const char* Palette            = "the-command-palette";
 inline constexpr const char* Language           = "language-theme-and-size";

@@ -7783,6 +7783,9 @@ msgstr "Plegar todo salvo esta línea"
 msgid "Fold all variations"
 msgstr "Plegar todas las variantes"
 
+msgid "Fold or unfold the rail"
+msgstr "Plegar o desplegar la barra lateral"
+
 msgid "Fold or unfold the variation"
 msgstr "Plegar o desplegar la variante"
 
@@ -7803,6 +7806,9 @@ msgstr "Plegar los capítulos de la lección: su voz sigue sonando"
 
 msgid "Fold the other lines"
 msgstr "Plegar las otras líneas"
+
+msgid "Fold the rail"
+msgstr "Plegar la barra lateral"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "Plegar la barra de símbolos, para dejar sitio a las jugadas bajo el vídeo"
@@ -24221,6 +24227,9 @@ msgstr "Desplegar todas las variantes"
 
 msgid "Unfold the branch (→)"
 msgstr "Desplegar la rama (→)"
+
+msgid "Unfold the rail"
+msgstr "Desplegar la barra lateral"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Desplegar la variante{}\nOtros programas lo llaman expandirla"

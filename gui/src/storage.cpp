@@ -366,6 +366,14 @@ void Storage::setViews(const nlohmann::json& views, int shown) const {
     save(root_ / "settings.json", settings);
 }
 
+bool Storage::railFolded() const { return setting(settings(), "rail_folded", false); }
+
+void Storage::setRailFolded(bool folded) const {
+    auto settings           = this->settings();
+    settings["rail_folded"] = folded;
+    save(root_ / "settings.json", settings);
+}
+
 std::vector<std::string> Storage::pagesOffered() const {
     std::vector<std::string> out;
     const auto s = settings();

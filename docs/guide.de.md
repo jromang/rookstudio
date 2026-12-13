@@ -76,7 +76,7 @@ klicken Sie beim beendeten Match auf *Neu starten mit…*.
 <!-- en: the-window 3a5230d4 -->
 
 ### Die Seiten
-<!-- en: the-pages 00623af5 -->
+<!-- en: the-pages 220b6da5 -->
 
 Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansichten), in ihrer Reihenfolge:
 
@@ -96,6 +96,14 @@ Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansic
 | Elo-Listen | Eine Rangliste über alle Partien aller Turniere |
 | Protokoll | Die eigene Ausgabe von fastchess und die Meldungen des Programms, und *Problem melden…* |
 | Einstellungen | Sprache, Design, Größe der Oberfläche, Benachrichtigungen, das Aussehen der Bretter, die Ansichten, der Assistent, der Profil- und der Turnierordner, die entfernten Maschinen, das lichess-Token, die Version, die Art, wie das Fenster gezeichnet wird: zuerst die Abschnitte der Seiten der Ansicht, die anderen unter *Weitere Einstellungen* |
+
+Ein Klick auf das Logo oben in der Leiste klappt sie weg, für mehr Platz: Ein schmaler Streifen mit einem kleinen Logo
+bleibt, und die Seite nimmt die frei gewordene Breite ein. Ein Klick auf den Streifen klappt sie wieder auf.
+<kbd>Strg</kbd>+<kbd>B</kbd> tut beides, und Strg+K bietet *Navigationsleiste zuklappen* oder *Navigationsleiste
+aufklappen*. Zugeklappt erreichen Sie die Seiten weiter über ihre Tasten und Strg+K, und ein Punkt unter dem kleinen
+Logo zeigt an, wenn etwas läuft, das die Knöpfe der Leiste zeigen (die Analyse des Bretts, die Partien der Turniere):
+Sein Tooltip sagt, was. Die Leiste bleibt beim nächsten Start so, wie Sie sie verlassen haben, in jeder Ansicht; das
+Großbild hat keine Leiste.
 
 ### Ansichten
 <!-- en: views 9c72e404 -->
@@ -472,7 +480,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts 82453ff0 -->
+<!-- en: keyboard-shortcuts 75260422 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -481,6 +489,7 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 |---|---|---|
 | <kbd>Strg</kbd>+<kbd>K</kbd> | Überall | Die Befehlspalette |
 | <kbd>Strg</kbd>+<kbd>1</kbd>, <kbd>Strg</kbd>+<kbd>2</kbd>, <kbd>Strg</kbd>+<kbd>3</kbd> | Überall | Die erste, die zweite, die dritte Ansicht zeigen |
+| <kbd>Strg</kbd>+<kbd>B</kbd> | Überall | Die Navigationsleiste zuklappen; noch einmal: aufklappen |
 | <kbd>F1</kbd> | Überall | Diese Anleitung, beim Abschnitt zu dem, was unter der Maus liegt; noch einmal: schließt sie |
 | <kbd>F11</kbd> | Überall | Vollbild und zurück (das eigene Fenster eines abgetrennten Bretts, wenn es die Tastatur hat) |
 | <kbd>Strg</kbd>+Mausrad, <kbd>Strg</kbd>+<kbd>+</kbd>, <kbd>Strg</kbd>+<kbd>-</kbd> | Überall | Größe der Oberfläche; <kbd>Strg</kbd>+<kbd>0</kbd>: zurück auf 100 % |

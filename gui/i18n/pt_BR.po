@@ -7783,6 +7783,9 @@ msgstr "Recolher todas menos esta linha"
 msgid "Fold all variations"
 msgstr "Recolher todas as variantes"
 
+msgid "Fold or unfold the rail"
+msgstr "Recolher ou expandir a barra lateral"
+
 msgid "Fold or unfold the variation"
 msgstr "Recolher ou expandir a variante"
 
@@ -7803,6 +7806,9 @@ msgstr "Recolher os capítulos da aula: a voz dela continua"
 
 msgid "Fold the other lines"
 msgstr "Recolher as outras linhas"
+
+msgid "Fold the rail"
+msgstr "Recolher a barra lateral"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "Recolher a barra de símbolos, para dar espaço aos lances sob o vídeo"
@@ -24221,6 +24227,9 @@ msgstr "Expandir todas as variantes"
 
 msgid "Unfold the branch (→)"
 msgstr "Expandir o ramo (→)"
+
+msgid "Unfold the rail"
+msgstr "Expandir a barra lateral"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Expandir a variante{}\nOutros programas chamam isso de abri-la"

@@ -105,7 +105,8 @@ App::App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions o
     }
     view_pages_.clear();
     for (const auto& v : views_) view_pages_.push_back(pageFor(v.pages.front()));
-    page_ = view_pages_[static_cast<std::size_t>(view_)];
+    page_        = view_pages_[static_cast<std::size_t>(view_)];
+    rail_folded_ = storage_.railFolded();  // the rail as it was left (#251)
 
     // The guide panel: its width kept, the `?` of the titles and the messages opening it, links in the browser.
     {

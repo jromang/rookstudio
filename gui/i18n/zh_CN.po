@@ -7716,6 +7716,9 @@ msgstr "折叠除此变化以外的全部变化"
 msgid "Fold all variations"
 msgstr "折叠全部变化"
 
+msgid "Fold or unfold the rail"
+msgstr "折叠或展开导航栏"
+
 msgid "Fold or unfold the variation"
 msgstr "折叠或展开变化"
 
@@ -7736,6 +7739,9 @@ msgstr "收起课程的章节：语音继续播放"
 
 msgid "Fold the other lines"
 msgstr "折叠其他变化"
+
+msgid "Fold the rail"
+msgstr "折叠导航栏"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "收起符号栏，在视频下方为着法留出空间"
@@ -24030,6 +24036,9 @@ msgstr "展开全部变化"
 
 msgid "Unfold the branch (→)"
 msgstr "展开分支（→）"
+
+msgid "Unfold the rail"
+msgstr "展开导航栏"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "展开变化{}\n其他程序称之为展开变化"

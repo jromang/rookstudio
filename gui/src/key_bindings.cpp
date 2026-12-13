@@ -20,6 +20,8 @@ constexpr Command COMMANDS[] = {
     {"view1", N_("The first view"), Scope::Everywhere, CTRL | ImGuiKey_1},
     {"view2", N_("The second view"), Scope::Everywhere, CTRL | ImGuiKey_2},
     {"view3", N_("The third view"), Scope::Everywhere, CTRL | ImGuiKey_3},
+    // The rail folded away, and back (#251).
+    {"rail", N_("Fold or unfold the rail"), Scope::Everywhere, CTRL | ImGuiKey_B},
     {"open_pgn", N_("Open a PGN file"), Scope::Everywhere, CTRL | ImGuiKey_O},
     {"new_game", N_("A new game on the Board"), Scope::Everywhere, CTRL | ImGuiKey_N},
     {"save", N_("Save the game"), Scope::Board, CTRL | ImGuiKey_S},

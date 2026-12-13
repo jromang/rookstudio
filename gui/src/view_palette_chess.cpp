@@ -165,6 +165,11 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(trf("View: {}", views_[static_cast<std::size_t>(i)].name), fmt::format("Ctrl+{}", i + 1),
             [this, i] { switchView(i); });
     add(TR("Edit the views…"), TR("Settings"), [this] { openViewsSheet(view_); });
+    // The rail folded away, and back (#251): the one that applies; none on the big screen, which has no rail.
+    if (!big_.on) {
+        add(rail_folded_ ? TR("Unfold the rail") : TR("Fold the rail"), keys::name("rail"),
+            [this] { foldRail(!rail_folded_); });
+    }
     addEboardCommands(add);  // an electronic board (#132)
     // Each with the view it opens in: the view shown when it holds the page, else the first that does.
     const auto where = [this](Page p) -> std::string {

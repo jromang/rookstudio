@@ -7850,6 +7850,9 @@ msgstr "Свернуть все, кроме этой линии"
 msgid "Fold all variations"
 msgstr "Свернуть все варианты"
 
+msgid "Fold or unfold the rail"
+msgstr "Свернуть или развернуть панель навигации"
+
 msgid "Fold or unfold the variation"
 msgstr "Свернуть или развернуть вариант"
 
@@ -7870,6 +7873,9 @@ msgstr "Свернуть главы урока: его голос продолж
 
 msgid "Fold the other lines"
 msgstr "Свернуть остальные линии"
+
+msgid "Fold the rail"
+msgstr "Свернуть панель навигации"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "Свернуть панель знаков, чтобы освободить место для ходов под видео"
@@ -24412,6 +24418,9 @@ msgstr "Развернуть все варианты"
 
 msgid "Unfold the branch (→)"
 msgstr "Развернуть ветвь (→)"
+
+msgid "Unfold the rail"
+msgstr "Развернуть панель навигации"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Развернуть вариант{}\nДругие программы называют это разворачиванием"

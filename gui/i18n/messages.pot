@@ -7783,6 +7783,9 @@ msgstr ""
 msgid "Fold all variations"
 msgstr ""
 
+msgid "Fold or unfold the rail"
+msgstr ""
+
 msgid "Fold or unfold the variation"
 msgstr ""
 
@@ -7802,6 +7805,9 @@ msgid "Fold the lesson's chapters: its voice plays on"
 msgstr ""
 
 msgid "Fold the other lines"
+msgstr ""
+
+msgid "Fold the rail"
 msgstr ""
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
@@ -24220,6 +24226,9 @@ msgid "Unfold all variations"
 msgstr ""
 
 msgid "Unfold the branch (→)"
+msgstr ""
+
+msgid "Unfold the rail"
 msgstr ""
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"

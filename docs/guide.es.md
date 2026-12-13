@@ -74,7 +74,7 @@ match terminado.
 <!-- en: the-window 3a5230d4 -->
 
 ### Las páginas
-<!-- en: the-pages 00623af5 -->
+<!-- en: the-pages 220b6da5 -->
 
 Una barra de navegación a la izquierda lleva a las páginas de la [vista](#vistas) mostrada, en su orden:
 
@@ -94,6 +94,14 @@ Una barra de navegación a la izquierda lleva a las páginas de la [vista](#vist
 | Clasificaciones | Una lista de rating sobre todas las partidas de todos los torneos |
 | Registro | La salida propia de fastchess y los mensajes del programa, e *Informar de un problema…* |
 | Ajustes | Idioma, tema, tamaño de la interfaz, notificaciones, la apariencia de los tableros, las vistas, el asistente, las carpetas del perfil y de torneos, las máquinas remotas, el token de lichess, la versión, la forma en que se dibuja la ventana: primero las secciones de las páginas de la vista, las demás en *Otros ajustes* |
+
+Un clic en el logotipo de arriba de la barra lateral la pliega, para tener más espacio: queda una franja estrecha con
+un logotipo pequeño, y la página ocupa el ancho liberado. Un clic en la franja la despliega.
+<kbd>Ctrl</kbd>+<kbd>B</kbd> hace las dos cosas, y Ctrl+K ofrece *Plegar la barra lateral* o *Desplegar la barra
+lateral*. Plegada, las páginas siguen al alcance de sus teclas y de Ctrl+K, y un punto bajo el logotipo pequeño indica
+que está en marcha algo que muestran los botones de la barra (el análisis del Tablero, las partidas de los torneos): su
+descripción emergente dice qué. La barra queda como la dejó en el siguiente inicio, en todas las vistas; la pantalla
+grande no tiene barra.
 
 ### Vistas
 <!-- en: views 9c72e404 -->
@@ -463,7 +471,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts 82453ff0 -->
+<!-- en: keyboard-shortcuts 75260422 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -472,6 +480,7 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 |---|---|---|
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | En todas partes | La paleta de comandos |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>3</kbd> | En todas partes | Mostrar la primera, la segunda, la tercera vista |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | En todas partes | Plegar la barra lateral; otra vez: desplegarla |
 | <kbd>F1</kbd> | En todas partes | Esta guía, en la sección de lo que está bajo el ratón; otra vez: la cierra |
 | <kbd>F11</kbd> | En todas partes | Pantalla completa, y vuelta atrás (la ventana propia de un tablero separado cuando tiene el teclado) |
 | <kbd>Ctrl</kbd>+rueda, <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> | En todas partes | Tamaño de la interfaz; <kbd>Ctrl</kbd>+<kbd>0</kbd>: volver al 100 % |

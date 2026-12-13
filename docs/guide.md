@@ -84,6 +84,13 @@ A navigation rail on the left leads to the pages of the [view](#views) shown, in
 | Log | fastchess' own output and the messages of the program, and *Report a problem…* |
 | Settings | Language, theme, interface size, notifications, the appearance of the boards, the views, the assistant, the profile and tournaments folders, the remote machines, the lichess token, the version, the way the window is drawn: the sections of the view's pages first, the others under *Other settings* |
 
+A click on the logo at the top of the rail folds the rail away, for more room: a narrow strip with a small logo stays,
+and the page takes the width given back. A click on the strip unfolds it. <kbd>Ctrl</kbd>+<kbd>B</kbd> does both, and
+Ctrl+K has *Fold the rail* or *Unfold the rail*. Folded, the pages are still reached by their keys and Ctrl+K, and a
+dot under the small logo tells when something runs that the rail's buttons show (the Board's analysis, the
+tournaments' games): its tooltip says what. The rail stays as you left it at the next start, in every view; the big
+screen has no rail.
+
 ### Views
 
 A view is a set of pages of your own: up to three, each with its name, icon and colour, switched at the top of the
@@ -419,6 +426,7 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 |---|---|---|
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Everywhere | The command palette |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>3</kbd> | Everywhere | Show the first, the second, the third view |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | Everywhere | Fold the rail away; again: unfold it |
 | <kbd>F1</kbd> | Everywhere | This guide, at the section of what is under the mouse; again: closes it |
 | <kbd>F11</kbd> | Everywhere | Full screen, and back (a detached board's own window when it has the keyboard) |
 | <kbd>Ctrl</kbd>+wheel, <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> | Everywhere | Interface size; <kbd>Ctrl</kbd>+<kbd>0</kbd>: back to 100 % |

@@ -28,6 +28,7 @@ const std::vector<const char*>& allTopics() {
     static const std::vector<const char*> all{Intro,
                                               QuickStart,
                                               Window,
+                                              Pages,
                                               Help,
                                               Palette,
                                               Language,

@@ -207,8 +207,13 @@ void App::drawShell() {
         }
     }
 
-    const float rail = px(76);
-    drawRail(rail);
+    // The rail, or the strip it was folded into (#251): Ctrl+B folds and unfolds it, a text field having the keys too.
+    if (keys::pressedAnywhere("rail")) foldRail(!rail_folded_);
+    const float rail = rail_folded_ ? px(20) : px(76);
+    if (rail_folded_)
+        drawFoldedRail(rail);
+    else
+        drawRail(rail);
     ImGui::SameLine(0, 0);
 
     // The guide panel, when open, at the right of the page: the page keeps working beside it.
@@ -330,14 +335,7 @@ void App::drawRail(float width) {
     const float spacing = ImGui::GetStyle().ItemSpacing.y;
     const float n       = static_cast<float>(view().pages.size() + 1);
 
-    // The logo, on the accent colour.
-    {
-        const auto pos   = ImGui::GetCursorScreenPos();
-        const float size = px(36);
-        logo::draw(ImGui::GetWindowDrawList(), ImVec2(pos.x + (width - size) * 0.5f, pos.y), size, ui::ACCENT,
-                   ui::currentTheme() == ui::Theme::Dark ? IM_COL32(11, 18, 32, 255) : IM_COL32_WHITE);
-        ImGui::Dummy(ImVec2(width, size + px(12)));
-    }
+    drawRailLogo(width);  // the logo, on the accent colour: a click folds the rail (#251)
     drawViewSwitch(width);
     // What is left under them, measured rather than foreseen.
     const float button = std::clamp((ImGui::GetContentRegionAvail().y - n * spacing - px(6)) / n,

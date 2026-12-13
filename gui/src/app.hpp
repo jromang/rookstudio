@@ -129,6 +129,7 @@
 #include "publish_game.hpp"
 #include "publish_gif.hpp"
 #include "qr.hpp"
+#include "rail.hpp"
 #include "refreshing.hpp"
 #include "remote_run.hpp"
 #include "repairs.hpp"
@@ -423,6 +424,14 @@ class App {
     void openViewsSheet(int selected);
     void drawViewsSheet();
     void drawBoardRailButton(float width, float button);  // in both rails, with its analysis's dot
+    // The rail folded away (#251, mockup M30; rail.hpp, view_views.cpp): a click on its logo, Ctrl+B or Ctrl+K fold it
+    // into a strip with a small logo, whose click unfolds it. Kept in the profile for every view; the big screen has
+    // no rail.
+    bool rail_folded_ = false;
+    void foldRail(bool folded);                         // and kept
+    void drawRailLogo(float width);                     // the logo at the top of the rail, which folds it
+    void drawFoldedRail(float width);                   // the strip in its place
+    [[nodiscard]] rail::Activity railActivity() const;  // what runs that the rail's buttons show
     void drawChessHome();
     Page nav_page_ = Page::Home;  // the page ImGui's keyboard cursor was last hidden for (view_shell.cpp)
     void openBoardPgnDialog();    // Ctrl+O in the Chess space: a PGN file on the board

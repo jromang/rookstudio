@@ -7783,6 +7783,9 @@ msgstr "Alle außer dieser Linie zuklappen"
 msgid "Fold all variations"
 msgstr "Alle Varianten zuklappen"
 
+msgid "Fold or unfold the rail"
+msgstr "Die Navigationsleiste zu- oder aufklappen"
+
 msgid "Fold or unfold the variation"
 msgstr "Die Variante zu- oder aufklappen"
 
@@ -7803,6 +7806,9 @@ msgstr "Die Kapitel der Lektion zuklappen: Die Stimme läuft weiter"
 
 msgid "Fold the other lines"
 msgstr "Die anderen Linien einklappen"
+
+msgid "Fold the rail"
+msgstr "Navigationsleiste zuklappen"
 
 msgid "Fold the symbols' bar, to give the moves room under the video"
 msgstr "Die Leiste der Symbole zuklappen, um den Zügen unter dem Video Platz zu geben"
@@ -24221,6 +24227,9 @@ msgstr "Alle Varianten aufklappen"
 
 msgid "Unfold the branch (→)"
 msgstr "Den Zweig aufklappen (→)"
+
+msgid "Unfold the rail"
+msgstr "Navigationsleiste aufklappen"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Die Variante aufklappen{}\nAndere Programme nennen das Ausklappen"

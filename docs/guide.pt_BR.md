@@ -71,7 +71,7 @@ próxima vez, escolha a versão seguinte como A e clique em **Iniciar**, ou em *
 <!-- en: the-window 3a5230d4 -->
 
 ### As páginas
-<!-- en: the-pages 00623af5 -->
+<!-- en: the-pages 220b6da5 -->
 
 Uma barra de navegação à esquerda leva às páginas da [visão](#visões) mostrada, na ordem dela:
 
@@ -91,6 +91,13 @@ Uma barra de navegação à esquerda leva às páginas da [visão](#visões) mos
 | Ratings | Uma lista de rating sobre todas as partidas de todos os torneios |
 | Log | A saída do próprio fastchess e as mensagens do programa, e *Relatar um problema…* |
 | Preferências | Idioma, tema, tamanho da interface, notificações, a aparência dos tabuleiros, as visões, o assistente, as pastas do perfil e dos torneios, as máquinas remotas, o token do lichess, a versão, a forma como a janela é desenhada: as seções das páginas da visão primeiro, as outras em *Outras preferências* |
+
+Um clique no logo no alto da barra lateral a recolhe, para ganhar espaço: fica uma faixa estreita com um logo
+pequeno, e a página ocupa a largura liberada. Um clique na faixa a expande. <kbd>Ctrl</kbd>+<kbd>B</kbd> faz as duas
+coisas, e o Ctrl+K oferece *Recolher a barra lateral* ou *Expandir a barra lateral*. Recolhida, as páginas continuam ao
+alcance das teclas delas e do Ctrl+K, e um ponto sob o logo pequeno indica que está rodando algo que os botões da barra
+mostram (a análise do Tabuleiro, as partidas dos torneios): a dica dele diz o quê. A barra fica como você a deixou na
+próxima inicialização, em todas as visões; a tela grande não tem barra.
 
 ### Visões
 <!-- en: views 9c72e404 -->
@@ -450,7 +457,7 @@ tabuleiros continuam planos e *Aparência* diz por quê. As peças são as Staun
 MIT; *Aparência* tem o link para elas.
 
 ## Atalhos de teclado
-<!-- en: keyboard-shortcuts 82453ff0 -->
+<!-- en: keyboard-shortcuts 75260422 -->
 
 Estas são as teclas originais; numa visão para estudo, *Preferências* > *Teclas* as altera (veja [Suas teclas, e as
 configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-ao-padrão)).
@@ -459,6 +466,7 @@ configurações de volta ao padrão](#suas-teclas-e-as-configurações-de-volta-
 |---|---|---|
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Em todo lugar | A paleta de comandos |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>3</kbd> | Em todo lugar | Mostrar a primeira, a segunda, a terceira visão |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | Em todo lugar | Recolher a barra lateral; de novo: expandi-la |
 | <kbd>F1</kbd> | Em todo lugar | Este guia, na seção do que está sob o mouse; de novo: fecha-o |
 | <kbd>F11</kbd> | Em todo lugar | Tela cheia, e volta (a janela própria de um tabuleiro destacado quando ele tem o teclado) |
 | <kbd>Ctrl</kbd>+roda, <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> | Em todo lugar | Tamanho da interface; <kbd>Ctrl</kbd>+<kbd>0</kbd>: volta a 100 % |

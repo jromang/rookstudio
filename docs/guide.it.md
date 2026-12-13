@@ -73,7 +73,7 @@ match terminato.
 <!-- en: the-window 3a5230d4 -->
 
 ### Le pagine
-<!-- en: the-pages 00623af5 -->
+<!-- en: the-pages 220b6da5 -->
 
 Una barra di navigazione a sinistra porta alle pagine della [vista](#viste) mostrata, nel suo ordine:
 
@@ -93,6 +93,13 @@ Una barra di navigazione a sinistra porta alle pagine della [vista](#viste) most
 | Classifiche | Una sola lista Elo su tutte le partite di tutti i tornei |
 | Log | L'output di fastchess stesso e i messaggi del programma, e *Segnala un problema…* |
 | Impostazioni | Lingua, tema, dimensione dell'interfaccia, notifiche, aspetto delle scacchiere, viste, assistente, cartelle del profilo e dei tornei, macchine remote, token lichess, versione, modo in cui viene disegnata la finestra: prima le sezioni delle pagine della vista, le altre sotto *Altre impostazioni* |
+
+Un clic sul logo in cima alla barra laterale la comprime, per avere più spazio: resta una striscia stretta con un logo
+piccolo, e la pagina prende la larghezza liberata. Un clic sulla striscia la espande. <kbd>Ctrl</kbd>+<kbd>B</kbd> fa
+l'una e l'altra cosa, e Ctrl+K offre *Comprimi la barra laterale* o *Espandi la barra laterale*. Compressa, le pagine
+restano raggiungibili con i loro tasti e con Ctrl+K, e un punto sotto il logo piccolo indica che è in corso qualcosa
+che i pulsanti della barra mostrano (l'analisi della Scacchiera, le partite dei tornei): il suo tooltip dice cosa. La
+barra resta come l'ha lasciata all'avvio successivo, in ogni vista; lo schermo grande non ha la barra.
 
 ### Viste
 <!-- en: views 9c72e404 -->
@@ -466,7 +473,7 @@ piatte e *Aspetto* dice perché. I pezzi sono gli Staunton-Pieces di clarkerubbe
 collegamento.
 
 ## Scorciatoie da tastiera
-<!-- en: keyboard-shortcuts 82453ff0 -->
+<!-- en: keyboard-shortcuts 75260422 -->
 
 Questi sono i tasti d'origine; in una vista per lo studio, *Impostazioni* > *Tasti* li cambia (si veda [I suoi tasti,
 e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valori-predefiniti)).
@@ -475,6 +482,7 @@ e le impostazioni ai valori predefiniti](#i-suoi-tasti-e-le-impostazioni-ai-valo
 |---|---|---|
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Ovunque | La tavolozza dei comandi |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>3</kbd> | Ovunque | Mostra la prima, la seconda, la terza vista |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | Ovunque | Comprimi la barra laterale; di nuovo: espandila |
 | <kbd>F1</kbd> | Ovunque | Questa guida, alla sezione di ciò che è sotto il mouse; di nuovo: la chiude |
 | <kbd>F11</kbd> | Ovunque | Schermo intero, e ritorno (la finestra propria di una scacchiera staccata quando ha la tastiera) |
 | <kbd>Ctrl</kbd>+rotellina, <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> | Ovunque | Dimensione dell'interfaccia; <kbd>Ctrl</kbd>+<kbd>0</kbd>: ritorno al 100 % |

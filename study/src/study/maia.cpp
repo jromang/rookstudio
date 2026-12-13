@@ -499,6 +499,41 @@ std::vector<float> maiaInput(const chess::Board& start, std::span<const chess::M
     return planes;
 }
 
+chess::Move MaiaEval::drawn(double temperature, double uniform) const {
+    std::vector<float> shares;
+    shares.reserve(moves.size());
+    for (const auto& m : moves) shares.push_back(m.share);
+    const int i = maiaDrawIndex(shares, temperature, uniform);
+    return i < 0 ? chess::Move() : moves[static_cast<std::size_t>(i)].move;
+}
+
+int maiaDrawIndex(std::span<const float> shares, double temperature, double uniform) {
+    if (shares.empty()) return -1;
+    if (!(temperature > 0.0)) return 0;
+    // Each share's weight, p^(1/T) (p itself at 1, with no pow() to round differently from one library to the other),
+    // and their sum: the uniform scaled by it renormalises them.
+    std::vector<double> weights(shares.size());
+    double total = 0.0;
+    for (std::size_t i = 0; i < shares.size(); ++i) {
+        const double p = std::max(0.0, static_cast<double>(shares[i]));
+        weights[i]     = temperature == 1.0 ? p : std::pow(p, 1.0 / temperature);
+        total += weights[i];
+    }
+    if (!(total > 0.0)) return 0;
+    const double target = std::clamp(uniform, 0.0, 1.0) * total;
+    double sum          = 0.0;
+    for (std::size_t i = 0; i < weights.size(); ++i) {
+        sum += weights[i];
+        if (target < sum) return static_cast<int>(i);
+    }
+    // Past the sum by rounding: the last move with a share.
+    for (std::size_t i = weights.size(); i-- > 0;)
+        if (weights[i] > 0.0) return static_cast<int>(i);
+    return 0;
+}
+
+double maiaUniform(std::mt19937_64& generator) { return static_cast<double>(generator() >> 11) * 0x1.0p-53; }
+
 float MaiaEval::shareOf(chess::Move move) const noexcept {
     for (const auto& m : moves)
         if (m.move == move) return m.share;

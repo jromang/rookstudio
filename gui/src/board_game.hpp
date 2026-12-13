@@ -174,7 +174,7 @@ struct BoardMatchSetup {
         std::string uci;
         std::optional<std::array<int64_t, 3>> wdl;  // its win, draw and loss, permille, from its side
         bool takes_draw = false;                    // it takes a draw the user offered
-        float share     = 1.0f;                     // the share its network gives its move: how sure it is of it
+        float share     = 1.0f;  // how sure it is: the share its network gives its most probable move (#252)
     };
     std::function<std::optional<InProcessMove>(const chess::Board& start, std::span<const chess::Move> moves)>
         in_process;
@@ -217,10 +217,11 @@ struct BoardMatchSetup {
 // femtochess's think_time(), rewritten here under MIT with its author's agreement (2026-12-13). Its budget: its time
 // left (`left` ms, its clock `clock` after its `made` moves) over the moves to go in its period (30 when it lasts to
 // the end), plus 0.8 times its seconds a move (increment or delay); at a fixed time a move, 0.6 times that time;
-// without a clock, 3 s. The move's difficulty: 0.1 + 1.6 x (1 - share)^1.5, `share` the share its network gives the
-// move it plays (0.1 for a move it is sure of, a recapture; up to 1.7 when it hesitates), times 0.4 while the game's
-// move number (`move_number`, the position's) is 6 or less. The time: budget x difficulty x `spread` (drawn from 0.5 to
-// 1.5 a move), at most a quarter of its time left (the fixed time; 20 s without a clock), never below 0.
+// without a clock, 3 s. The move's difficulty: 0.1 + 1.6 x (1 - share)^1.5, `share` the share its network gives its
+// most probable move, whichever move it draws (0.1 for a move it is sure of, a recapture; up to 1.7 when it
+// hesitates), times 0.4 while the game's move number (`move_number`, the position's) is 6 or less. The time: budget x
+// difficulty x `spread` (drawn from 0.5 to 1.5 a move), at most a quarter of its time left (the fixed time; 20 s
+// without a clock), never below 0.
 inline constexpr int HUMAN_THINK_MOVES        = 30;
 inline constexpr double HUMAN_THINK_INCREMENT = 0.8;
 inline constexpr double HUMAN_THINK_FIXED     = 0.6;

@@ -22,6 +22,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <random>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -256,6 +257,10 @@ struct EndgameRun {
     std::vector<std::string> win_line;  // "See the win": the tables' line from the position before the fault
     std::future<lichess::Answer<std::vector<std::string>>> win_line_job;
     EndgameOutcome outcome = EndgameOutcome::Going;
+    // The human-like defender's draws (#252): a generator seeded for each task (`maia_seed`, maiaSeed()), one draw a
+    // move.
+    uint64_t maia_seed = 0;
+    std::mt19937_64 maia_draws;
     std::chrono::steady_clock::time_point started, task_started, reply_at;
     int64_t next_review = 0;  // a card played again: when it comes back
 

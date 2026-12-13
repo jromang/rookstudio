@@ -4194,13 +4194,13 @@ fewest good answers). Above the question: the tables' verdict now (*The tables: 
 mate when Lichess knows them, else the moves at most before a capture or a pawn move.
 
 The column also offers the opponent, kept for the next endgames. Defending an endgame you win, *The defender*: *the
-tables, the longest resistance*; *like a human, Maia-3 at 1500*, the move a player of the Play page's rating would play,
-mistakes included, so that the win is played out as against a person (Maia-3 in your profile, see [A human-like
-opponent](#a-human-like-opponent); otherwise the tables defend, and the card says so); or *practical chances*, among the
-moves that keep the tables' result, the one that leaves you the most replies that throw the win away. Attacking an
-endgame you hold, *The attacker*: *the tables, the fewest ways to hold*, or *practical chances*, the move that leaves
-you the most replies that lose (see [Practical chances](#practical-chances)). Practical chances weigh every reply in the
-tables on your disk; with Lichess's online tables, the tables play.
+tables, the longest resistance*; *like a human, Maia-3 at 1500*, the moves of players of the Play page's rating, drawn
+as often as they play them, mistakes included, so that the win is played out as against a person (Maia-3 in your
+profile, see [A human-like opponent](#a-human-like-opponent); otherwise the tables defend, and the card says so); or
+*practical chances*, among the moves that keep the tables' result, the one that leaves you the most replies that throw
+the win away. Attacking an endgame you hold, *The attacker*: *the tables, the fewest ways to hold*, or *practical
+chances*, the move that leaves you the most replies that lose (see [Practical chances](#practical-chances)). Practical
+chances weigh every reply in the tables on your disk; with Lichess's online tables, the tables play.
 
 - **Ctrl+Z**: take back your last move and the tables' answer.
 - **Alt+H**: the next hint (see [Hints, one step at a time](#hints-one-step-at-a-time)): the moment (the tables' verdict
@@ -4449,11 +4449,12 @@ same chips for your games (see [A tournament of your own](#a-tournament-of-your-
 
 *Like a human*, among the ways of playing of the Play page's opponent card, puts Maia-3 in place of the engine: a
 network that its authors (CSSLab, University of Toronto) taught the moves of Lichess players, at every rating from 600
-to 2600. It plays the move a player of the rating chosen would play, mistakes included, and the same move every time in
-the same position and history. It does not search: no engine and no graphics card needed, a move in about 13 ms on one
-thread with the 5M model, read and computed by RookStudio itself. It reads the last eight positions of the game, not
-only the current one, as players do. Measured on Lichess games, its move is the one played two to four and a half points
-more often than Maia 1's, which RookStudio used before.
+to 2600. It plays as players of the rating chosen do, mistakes included: it draws its move with the frequencies of their
+moves, not always the most frequent one, so that the same position does not always bring the same move. It does not
+search: no engine and no graphics card needed, a move in about 13 ms on one thread with the 5M model, read and computed
+by RookStudio itself. It reads the last eight positions of the game, not only the current one, as players do. Measured
+on Lichess games, its most probable move is the one played two to four and a half points more often than Maia 1's, which
+RookStudio used before.
 
 - **Its rating**: a slider from *600* to *2600* by 50, in place of the engine's strength; ← and → move it by 50 too, the
   number shown large beside *Its rating*. These are Lichess blitz ratings: those of the players whose games it learnt

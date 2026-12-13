@@ -4,6 +4,7 @@
 #include <cmath>
 #include <map>
 #include <mutex>
+#include <random>
 
 #include <fmt/include/fmt/format.h>
 
@@ -163,17 +164,32 @@ bool maiaAcceptsDraw(float win, float draw, float loss, int plies) {
     return plies >= 40 && win - loss <= MAIA_DRAW_EVEN;
 }
 
+uint64_t maiaSeed() {
+    std::random_device device;
+    return (static_cast<uint64_t>(device()) << 32) ^ static_cast<uint64_t>(device());
+}
+
 std::optional<BoardMatchSetup::InProcessMove> maiaMove(const study::Maia3Net& net, const chess::Board& start,
-                                                       std::span<const chess::Move> moves, int rating, int opponent) {
+                                                       std::span<const chess::Move> moves, int rating, int opponent,
+                                                       double uniform) {
     const auto eval = net.evaluate(start, moves, rating, opponent);
     if (eval.moves.empty()) return std::nullopt;
     BoardMatchSetup::InProcessMove out;
-    out.uci             = chess::uci::moveToUci(eval.best(), start.chess960());
-    out.share           = eval.moves.front().share;
+    out.uci             = chess::uci::moveToUci(eval.drawn(MAIA_TEMPERATURE, uniform), start.chess960());
+    out.share           = eval.moves.front().share;  // how sure it is: its most probable move's, whichever is drawn
     const auto permille = [](float p) { return static_cast<int64_t>(std::lround(p * 1000.0f)); };
     out.wdl             = std::array<int64_t, 3>{permille(eval.win), permille(eval.draw), permille(eval.loss)};
     out.takes_draw      = maiaAcceptsDraw(eval.win, eval.draw, eval.loss, static_cast<int>(moves.size()));
     return out;
+}
+
+MaiaPlayer maiaPlayer(std::shared_ptr<const study::Maia3Net> net, int rating, int opponent, uint64_t seed) {
+    // One generator for the game, shared by the copies the game makes of the player: one draw a move.
+    auto generator = std::make_shared<std::mt19937_64>(seed);
+    return [net = std::move(net), rating, opponent, generator](const chess::Board& start,
+                                                               std::span<const chess::Move> moves) {
+        return maiaMove(*net, start, moves, rating, opponent, study::maiaUniform(*generator));
+    };
 }
 
 }  // namespace fcg

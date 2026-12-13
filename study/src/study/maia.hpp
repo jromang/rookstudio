@@ -5,8 +5,8 @@
 // The Maia 1 networks (CSSLab, GPL-3.0, release v1.0 of github.com/CSSLab/maia-chess, maia-1100.pb.gz to
 // maia-1900.pb.gz) are weight files of Lc0, the Leela Chess Zero engine. Each one learnt the moves of the Lichess
 // players of a rating band; one evaluation of a position gives, for every legal move, the share of those players who
-// would play it, and the game's outcome from the side to move's view (win, draw, loss). The move played is the most
-// probable one: the same move every time in the same position, as Lc0 plays it searching a single node.
+// would play it, and the game's outcome from the side to move's view (win, draw, loss). Lc0 searching a single node
+// plays the most probable one; RookStudio's players draw it among them instead (#252, maiaDrawIndex()).
 //
 // The format, as this code reads it. The description was read in Lc0's public sources (github.com/LeelaChessZero:
 // the protobuf schema proto/net.proto of lczero-common; src/neural/encoder.cc, network_legacy.cc,
@@ -49,12 +49,13 @@
 //   are zeros when it is the starting position, else that position repeated (a pawn that has just moved two squares, as
 //   the en passant square says, put back).
 //
-// The policy's share is the softmax at temperature 1, the networks' own; the move played does not depend on it.
+// The policy's share is the softmax at temperature 1, the networks' own.
 
 #include <array>
 #include <cstdint>
 #include <filesystem>
 #include <optional>
+#include <random>
 #include <span>
 #include <string>
 #include <string_view>
@@ -89,12 +90,26 @@ struct MaiaEval {
     // The game's outcome from the side to move's view: win, draw and loss add up to 1.
     float win = 0.0f, draw = 0.0f, loss = 0.0f;
 
-    // The move it plays: the most probable one (the first of a tie, in move-generation order); none without a legal
-    // move.
+    // The most probable move (the first of a tie, in move-generation order); none without a legal move.
     [[nodiscard]] chess::Move best() const noexcept { return moves.empty() ? chess::Move() : moves.front().move; }
+    // The move drawn as players of its rating play (#252), maiaDrawIndex() below of the shares; none without a legal
+    // move.
+    [[nodiscard]] chess::Move drawn(double temperature, double uniform) const;
     // The share of a move; 0 for a move not among them.
     [[nodiscard]] float shareOf(chess::Move move) const noexcept;
 };
+
+// A move drawn among the legal moves with their shares, as a player of the rating draws it rather than always the most
+// probable (#252, as Maia-3's authors' engine plays by default): `shares` a distribution over the legal moves, the most
+// probable first (MaiaEval's), each raised to 1 / `temperature` (the share itself at 1, the most probable at 0 or
+// below) and renormalised; `uniform` in [0, 1) falls in their running sum, walked in that order. A uniform past the
+// sum (rounding, shares that add up to slightly less than 1) takes the last move with a share. The index drawn; -1
+// without a move.
+[[nodiscard]] int maiaDrawIndex(std::span<const float> shares, double temperature, double uniform);
+// A uniform number in [0, 1) from a game's generator: its output's 53 high bits times 2^-53. Not
+// std::uniform_real_distribution, whose numbers differ from one standard library to the other: the same seed draws the
+// same moves on Linux, Windows and macOS.
+[[nodiscard]] double maiaUniform(std::mt19937_64& generator);
 
 class MaiaNet {
    public:

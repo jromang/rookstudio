@@ -102,12 +102,32 @@ inline constexpr double MAIA_DRAW_WORSE = 0.35;
 inline constexpr double MAIA_DRAW_EVEN  = 0.05;
 [[nodiscard]] bool maiaAcceptsDraw(float win, float draw, float loss, int plies);
 
+// How Maia-3 draws the move it plays (#252, decided 2026-12-13, as its authors' engine does by default): among the
+// legal moves with their shares raised to 1 / MAIA_TEMPERATURE and renormalised (study::maiaDrawIndex()), 1 drawing
+// with the shares themselves, as players of its rating play; not always the most probable move, so that the same
+// position does not always bring the same move. Where it only judges (practical chances' weighting, the "Played at"
+// column, the remarks' mood, the endgames' practical move), its shares are read as they are.
+inline constexpr double MAIA_TEMPERATURE = 1.0;
+
+// A seed for a game's draws, from std::random_device: once for each game (a game resumed from current.json gets a
+// new one).
+[[nodiscard]] uint64_t maiaSeed();
+
 // The human-like opponent as the game's loop asks it (BoardMatchSetup::in_process), Maia-3 at `rating` told its
-// opponent's (`opponent`), the game's whole history given: its move (the most probable) and how sure it is (its
-// share, which its thinking time reads), its win, draw and loss, and its answer to a draw.
+// opponent's (`opponent`), the game's whole history given: its move, drawn with `uniform` (in [0, 1),
+// study::maiaUniform() of the game's generator) at MAIA_TEMPERATURE; how sure it is, its most probable move's share
+// whichever move is drawn (its thinking time reads it); its win, draw and loss, and its answer to a draw.
 [[nodiscard]] std::optional<BoardMatchSetup::InProcessMove> maiaMove(const study::Maia3Net& net,
                                                                      const chess::Board& start,
                                                                      std::span<const chess::Move> moves, int rating,
-                                                                     int opponent);
+                                                                     int opponent, double uniform);
+
+// The same as a player of a game (BoardMatchSetup::in_process, or one of `computed`): its draws from a generator of its
+// own (std::mt19937_64) seeded with `seed` (maiaSeed() in the program, a fixed one in the tests: the same seed, the
+// same moves on every system), asked from the game's thread.
+using MaiaPlayer =
+    std::function<std::optional<BoardMatchSetup::InProcessMove>(const chess::Board&, std::span<const chess::Move>)>;
+[[nodiscard]] MaiaPlayer maiaPlayer(std::shared_ptr<const study::Maia3Net> net, int rating, int opponent,
+                                    uint64_t seed);
 
 }  // namespace fcg

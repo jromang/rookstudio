@@ -1,7 +1,8 @@
 // The Maia networks read and computed by RookStudio (#129, study/maia.hpp): the policy's moves and their indexes, the
 // input planes of positions (the side to move's view, castling, the 50-move count, the history and the repetitions),
 // a network of the format written by the test (random weights, a size of its own) read, plain and gzip'd, one of
-// another format refused, and its evaluation: the policy over the legal moves, the value, a deterministic choice.
+// another format refused, and its evaluation: the policy over the legal moves, the value, a deterministic choice; a
+// move drawn with the shares at a temperature (#252), from a uniform number the same on every system.
 // A published network is tried when FCG_MAIA_NETWORK names one (a test of its own, skipped otherwise).
 
 #include <doctest/doctest.hpp>
@@ -11,6 +12,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <numeric>
+#include <random>
 #include <set>
 #include <string>
 #include <vector>
@@ -334,6 +336,71 @@ TEST_CASE("maia: a network of another format, or damaged, is refused with the re
     std::string error;
     CHECK_FALSE(MaiaNet::load("no such file.pb.gz", error));
     CHECK(error.find("cannot open") != std::string::npos);
+}
+
+TEST_CASE("maia: a move drawn with the shares at a temperature; a uniform number the same on every system") {
+    // Four moves, the most probable first, their running sum 0.5, 0.75, 0.875, 1: a boundary is the next move's.
+    const std::vector<float> shares = {0.5f, 0.25f, 0.125f, 0.125f};
+    const double below_one          = std::nextafter(1.0, 0.0);
+    CHECK(maiaDrawIndex(shares, 1.0, 0.0) == 0);
+    CHECK(maiaDrawIndex(shares, 1.0, std::nextafter(0.5, 0.0)) == 0);
+    CHECK(maiaDrawIndex(shares, 1.0, 0.5) == 1);
+    CHECK(maiaDrawIndex(shares, 1.0, std::nextafter(0.75, 0.0)) == 1);
+    CHECK(maiaDrawIndex(shares, 1.0, 0.75) == 2);
+    CHECK(maiaDrawIndex(shares, 1.0, 0.875) == 3);
+    CHECK(maiaDrawIndex(shares, 1.0, below_one) == 3);
+    // At 0.5 each share squared and renormalised (8/11, 2/11, 1/22, 1/22): the most probable more often.
+    CHECK(maiaDrawIndex(shares, 0.5, 0.72) == 0);
+    CHECK(maiaDrawIndex(shares, 0.5, 0.73) == 1);
+    CHECK(maiaDrawIndex(shares, 0.5, 0.90) == 1);
+    CHECK(maiaDrawIndex(shares, 0.5, 0.91) == 2);
+    CHECK(maiaDrawIndex(shares, 0.5, 0.96) == 3);
+    // At 2 their square roots: flatter (0.369, 0.261, 0.185, 0.185).
+    CHECK(maiaDrawIndex(shares, 2.0, 0.36) == 0);
+    CHECK(maiaDrawIndex(shares, 2.0, 0.38) == 1);
+    CHECK(maiaDrawIndex(shares, 2.0, 0.81) == 2);
+    CHECK(maiaDrawIndex(shares, 2.0, 0.82) == 3);
+    // At 0 (or below), the most probable whatever the uniform.
+    CHECK(maiaDrawIndex(shares, 0.0, below_one) == 0);
+    CHECK(maiaDrawIndex(shares, -1.0, 0.9) == 0);
+    // A single legal move; none.
+    const std::vector<float> one = {1.0f};
+    CHECK(maiaDrawIndex(one, 1.0, 0.0) == 0);
+    CHECK(maiaDrawIndex(one, 1.0, below_one) == 0);
+    CHECK(maiaDrawIndex({}, 1.0, 0.5) == -1);
+    // Shares that add up to slightly less than 1 (a float's rounding): the uniform past their sum takes the last move;
+    // a move without a share is never drawn.
+    const std::vector<float> short_of_one = {0.6f, 0.3f, 0.0999f};
+    CHECK(maiaDrawIndex(short_of_one, 1.0, below_one) == 2);
+    CHECK(maiaDrawIndex(short_of_one, 1.0, 1.0) == 2);
+    CHECK(maiaDrawIndex(short_of_one, 0.7, below_one) == 2);
+    const std::vector<float> nothing_last = {0.6f, 0.4f, 0.0f};
+    CHECK(maiaDrawIndex(nothing_last, 1.0, below_one) == 1);
+    CHECK(maiaDrawIndex(nothing_last, 1.0, 1.0) == 1);
+
+    // MaiaEval's move drawn: the move at that index; none without a move.
+    chess::Board board;
+    MaiaEval eval;
+    for (const char* u : {"e2e4", "d2d4", "g1f3", "c2c4"})
+        eval.moves.push_back({chess::uci::uciToMove(board, u), shares[eval.moves.size()]});
+    CHECK(chess::uci::moveToUci(eval.drawn(1.0, 0.0)) == "e2e4");
+    CHECK(chess::uci::moveToUci(eval.drawn(1.0, 0.8)) == "g1f3");
+    CHECK(chess::uci::moveToUci(eval.drawn(0.0, 0.8)) == "e2e4");
+    CHECK(MaiaEval{}.drawn(1.0, 0.5) == chess::Move());
+
+    // The uniform: the 53 high bits of std::mt19937_64's output times 2^-53, whose 10 000th number from its default
+    // seed the C++ standard fixes; in [0, 1), about 0.5 on average.
+    std::mt19937_64 generator;
+    generator.discard(9999);
+    CHECK(maiaUniform(generator) == static_cast<double>(9981545732273789042ULL >> 11) * 0x1.0p-53);
+    double sum = 0.0;
+    for (int i = 0; i < 10000; ++i) {
+        const double u = maiaUniform(generator);
+        REQUIRE(u >= 0.0);
+        REQUIRE(u < 1.0);
+        sum += u;
+    }
+    CHECK(sum / 10000 == doctest::Approx(0.5).epsilon(0.02));
 }
 
 TEST_CASE("maia: a published network, when FCG_MAIA_NETWORK names one: its moves where players' moves are plain") {

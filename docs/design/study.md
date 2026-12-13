@@ -723,6 +723,85 @@ games is January 2013 (CC0, `lichess_db_standard_rated_2013-01.pgn.zst`, 121 332
   engines still counts it for the rating chosen (the rule unchanged; the decision is the user's). By hand, with a
   driver of #252's own linking `fcg_study` (not in the repository): about 0.8 s a game on one core.
 
+- Maia-3 drawing its moves (#252, decided on 2026-12-13): wherever it plays, Maia-3 now draws its move among the legal
+  moves with their shares (temperature 1, `MAIA_TEMPERATURE`, as its authors' engine plays by default) instead of
+  always playing its most probable one. Measured again on 2026-12-13 in the conditions above (50 named openings each
+  played twice, the rules end a game, the game's history given, no thinking time), each game drawn from a seed of its
+  own, with the 5M and the 23M (`maia3-23m.pt`), by the same kind of driver; about 40 % of its moves are then not its
+  most probable. Maia-3's score, with its margin at 95 % from the pairs of games.
+
+  Against Maia 1 at the same rating, Maia 1 playing its most probable move (the anchor "Maia 1500 counts for 1500"
+  had), Maia-3 told its opponent is of its rating; beside it, the 5M's most probable move above:
+
+  | Rating | Model | Maia-3 won, drawn, lost | Score | Elo difference | Its most probable move |
+  |---|---|---|---|---|---|
+  | 1100 | 5M | 19, 14, 67 | 26.0 % ± 7.7 | −182 (−259 to −118) | +119 |
+  | 1500 | 5M | 16, 14, 70 | 23.0 % ± 8.7 | −210 (−311 to −133) | +100 |
+  | 1900 | 5M | 29, 18, 53 | 38.0 % ± 9.5 | −85 (−160 to −17) | +215 |
+  | 1100 | 23M | 30, 18, 52 | 39.0 % ± 8.6 | −78 (−144 to −16) | |
+  | 1500 | 23M | 36, 15, 49 | 43.5 % ± 9.2 | −45 (−113 to +19) | |
+  | 1900 | 23M | 41, 15, 44 | 48.5 % ± 8.6 | −10 (−71 to +49) | |
+
+  Against itself 400 points higher, both drawing, each told the other's rating (the Elo scale would give the lower one
+  9 %, −400):
+
+  | Maia-3 | Model | The lower one won, drawn, lost | Score | Elo difference |
+  |---|---|---|---|---|
+  | 1100 against 1500 | 5M | 19, 5, 76 | 21.5 % ± 7.4 | −225 (−314 to −156) |
+  | 1500 against 1900 | 5M | 17, 11, 72 | 22.5 % ± 8.1 | −215 (−309 to −142) |
+  | 1100 against 1500 | 23M | 27, 6, 67 | 30.0 % ± 7.3 | −147 (−213 to −90) |
+  | 1500 against 1900 | 23M | 21, 2, 77 | 22.0 % ± 8.4 | −220 (−321 to −144) |
+
+  Against an engine set by its Elo, the scale on which the rating against engines counts them: Gaia 4.5.1 (the
+  catalogue's first engine; `UCI_LimitStrength` and `UCI_Elo`, from 580 to 2640), one thread, its own book left on as
+  the Play page leaves it, at 15 + 10 (the Play page's default for a counted game), Maia-3 told its opponent is of its
+  rating; Gaia's levels took little of their clock, a game about a second. At the same rating first, then against Gaia
+  set nearer its strength; then, for reference, Maia-3's most probable move and Maia 1's against Gaia at the same
+  rating:
+
+  | Maia-3 | Gaia's UCI_Elo | Model | Maia-3 won, drawn, lost | Score | Elo difference |
+  |---|---|---|---|---|---|
+  | 1100 | 1100 | 5M | 60, 12, 28 | 66.0 % ± 8.8 | +115 (+50 to +189) |
+  | 1500 | 1500 | 5M | 16, 8, 76 | 20.0 % ± 7.4 | −241 (−337 to −169) |
+  | 1900 | 1900 | 5M | 2, 1, 97 | 2.5 % ± 4.0 | −636 (−∞ to −463) |
+  | 1100 | 1100 | 23M | 72, 5, 23 | 74.5 % ± 8.5 | +186 (+116 to +275) |
+  | 1500 | 1500 | 23M | 11, 8, 81 | 15.0 % ± 7.3 | −301 (−431 to −217) |
+  | 1900 | 1900 | 23M | 2, 1, 97 | 2.5 % ± 2.9 | −636 (−∞ to −498) |
+  | 1100 | 1300 | 5M | 47, 9, 44 | 51.5 % ± 9.3 | +10 (−55 to +76) |
+  | 1500 | 1300 | 5M | 50, 14, 36 | 57.0 % ± 8.7 | +49 (−12 to +113) |
+  | 1500 | 1420 | 5M | 28, 17, 55 | 36.5 % ± 8.3 | −96 (−162 to −36) |
+  | 1900 | 1300 | 5M | 78, 10, 12 | 83.0 % ± 6.6 | +275 (+204 to +375) |
+  | 1900 | 1420 | 5M | 54, 8, 38 | 58.0 % ± 9.6 | +56 (−11 to +128) |
+  | 1900 | 1500 | 5M | 31, 6, 63 | 34.0 % ± 8.7 | −115 (−188 to −51) |
+  | 1100 | 1300 | 23M | 47, 11, 42 | 52.5 % ± 8.9 | +17 (−45 to +81) |
+  | 1500 | 1300 | 23M | 70, 10, 20 | 75.0 % ± 7.7 | +191 (+126 to +271) |
+  | 1500 | 1420 | 23M | 37, 4, 59 | 39.0 % ± 9.0 | −78 (−147 to −14) |
+  | 1900 | 1300 | 23M | 78, 8, 14 | 82.0 % ± 8.0 | +263 (+181 to +383) |
+  | 1900 | 1420 | 23M | 61, 10, 29 | 66.0 % ± 8.1 | +115 (+55 to +183) |
+  | 1900 | 1500 | 23M | 49, 10, 41 | 54.0 % ± 8.7 | +28 (−33 to +90) |
+  | 1100, its most probable move | 1100 | 5M | 87, 5, 8 | 89.5 % ± 5.6 | +372 (+287 to +516) |
+  | 1500, its most probable move | 1500 | 5M | 52, 10, 38 | 57.0 % ± 9.4 | +49 (−17 to +118) |
+  | 1900, its most probable move | 1900 | 5M | 6, 8, 86 | 10.0 % ± 5.0 | −382 (−513 to −301) |
+  | 1100, its most probable move | 1100 | 23M | 92, 3, 5 | 93.5 % ± 4.4 | +463 (+365 to +666) |
+  | 1500, its most probable move | 1500 | 23M | 47, 17, 36 | 55.5 % ± 9.6 | +38 (−29 to +109) |
+  | 1900, its most probable move | 1900 | 23M | 15, 6, 79 | 18.0 % ± 6.3 | −263 (−351 to −198) |
+  | Maia 1 1100 | 1100 | | 70, 22, 8 | 81.0 % ± 5.9 | +252 (+192 to +328) |
+  | Maia 1 1500 | 1500 | | 25, 23, 52 | 36.5 % ± 7.6 | −96 (−156 to −41) |
+  | Maia 1 1900 | 1900 | | 1, 9, 90 | 5.5 % ± 3.5 | −494 (−677 to −402) |
+
+  Drawing its move costs Maia-3 about 300 points against Maia 1 (the 5M from +100 to +215 down to −85 to −210); the
+  23M loses less (−10 to −80). Its rating input spreads its strength about half as much as the Elo scale says (−150
+  to −225 for 400 points). On the engines' scale it is compressed further: over all its games against Gaia, each Gaia
+  counted at the Elo it was set to, the 5M at 1100, 1500 and 1900 performs at about 1270, 1320 and 1460 (± 40 to 50),
+  the 23M at about 1300, 1355 and 1520; Maia 1 at the same ratings at about 1350, 1400 and 1405. The cross-check
+  through Maia 1 (the first table) gives 100 to 135 points less for the 5M, and for the 23M the same at 1100 and 1500,
+  120 less at 1900. The draw brings, at every rating, the occasional move of a low share, which a searching engine
+  punishes: against Gaia, "Maia-3 at R counts for R" holds near 1300 to 1350, rates it too low below and too high
+  above, by about 450 points at 1900 with the 5M (380 with the 23M). Gaia's levels themselves are steeper than their
+  labels against these players (Maia-3 at 1900 performs at 1575, 1476, 1385 and about 1260 against Gaia at 1300, 1420,
+  1500 and 1900). The rule is unchanged; the decision is the user's. About 0.8 s of processor a game with the 5M, 2.8 s
+  with the 23M, Gaia's included.
+
 - The tactics an engine leaves to find (#216, `gui/src/tactics_left.hpp`), measured on 2026-12-11 on the first 30 games
   of the Lichess month of January 2013 (CC0) with Gaia 4.5.1 on one thread, by the game loop's own searches
   (`tacticsSearch()`), each side in turn as the engine, from move 10 to 40, every candidate checked whatever its kind:

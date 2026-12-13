@@ -949,9 +949,7 @@ TEST_CASE("play tournament: Maia-3 at a rating plays the engines' games as the P
         if (p.band <= 0) return mockSeat(p, cmd);
         TourEngines::Seat s;
         s.entry.name = maiaName(p.band);  // no program: computed in the program
-        s.computed   = [net, rating = p.band](const chess::Board& start, std::span<const chess::Move> moves) {
-            return maiaMove(*net, start, moves, rating, rating);
-        };
+        s.computed   = maiaPlayer(net, p.band, p.band, 7);  // its moves drawn, from a seed of the test's
         return s;
     };
     TourEngines engines;

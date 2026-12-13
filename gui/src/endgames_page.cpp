@@ -821,6 +821,9 @@ void EndgamesPage::beginEndgameTask() {
     r.tables_mate.reset();
     r.win_line.clear();
     r.outcome = EndgameOutcome::Going;
+    // The human-like defender's draws (#252): a seed of the task's own.
+    r.maia_seed = maiaSeed();
+    r.maia_draws.seed(r.maia_seed);
     r.missing.clear();
     r.waiting.clear();
     r.phase        = EgPhase::Asking;
@@ -991,11 +994,11 @@ void EndgamesPage::endgameTablesMove() {
     auto move        = tablesMove(*r.answer);
     if (!move) return;  // the game is over there: said by endgameOutcome() after the user's move
     // The human-like defender (#129): in an endgame lost for it, Maia-3's move at the Play page's rating (#252), told
-    // the user's, when it is in the profile; the tables' otherwise.
+    // the user's, drawn as players of that rating play, when it is in the profile; the tables' otherwise.
     if (const auto net = humanDefender()) {
-        const auto eval =
-            net->evaluate(chess::Board(r.start_fen), r.moves, app_.humanRating(), app_.humanOpponentRating());
-        if (!eval.moves.empty()) move = chess::uci::moveToUci(eval.best());
+        if (const auto drawn = maiaMove(*net, chess::Board(r.start_fen), r.moves, app_.humanRating(),
+                                        app_.humanOpponentRating(), study::maiaUniform(r.maia_draws)))
+            move = drawn->uci;
     } else if (auto chance = practicalMove()) {
         move = std::move(chance);  // for practical chances (#129)
     }

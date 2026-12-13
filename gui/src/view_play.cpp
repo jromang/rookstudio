@@ -362,15 +362,14 @@ BoardMatchSetup App::engineGameSetup(const KeptGame& kept, const EngineEntry& en
     if (!kept.tournament.empty()) setup.round = std::to_string(kept.tournament_round);
     setup.ponder = kept.settings.ponder;  // thinking on the user's time (#218)
     // The human-like opponent (#129): Maia-3's move at its rating (#252), told the user's (point 5), computed here, no
-    // engine started; it does not ponder, and thinks as a player would (humanThinkMs()).
+    // engine started; it does not ponder, and thinks as a player would (humanThinkMs()). Its moves are drawn as players
+    // of its rating play them, from a seed of the game's own: a game resumed from current.json gets a new one.
     if (kept.strength.maia > 0) {
         setup.ponder = false;
         if (auto net = maia3Network(storage_.root())) {
             const int rating   = kept.strength.maia;
             const int opponent = maiaOpponentRating(ratingAgainstEngines(), lichessRapidRating(), rating);
-            setup.in_process = [net, rating, opponent](const chess::Board& start, std::span<const chess::Move> moves) {
-                return maiaMove(*net, start, moves, rating, opponent);
-            };
+            setup.in_process   = maiaPlayer(std::move(net), rating, opponent, maiaSeed());
         }
     }
     // An engine playing for practical chances (#129): at full strength, its time weighing the user's replies, not

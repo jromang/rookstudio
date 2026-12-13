@@ -4,15 +4,19 @@
 // kept and read back, games.jsonl's lines; the catalogue's Maia-3 models and their Hugging Face addresses, and the
 // catalogue read the way preview 15 reads it (Maia 1's networks found there, Maia-3's left out); a model's download
 // checked against the catalogue's SHA-256, the largest one playing; Maia 1's networks found and moved to the trash; the
-// thinking time's rule; the draw it takes, its move; and games against it played by the game loop to their end, with
-// networks the test writes itself (the published ones are never needed).
+// thinking time's rule; the draw it takes, its move drawn as players of its rating play (#252) from a seed of the
+// game's, how sure it is; and games against it played by the game loop to their end, with networks the test writes
+// itself (the published ones are never needed).
 
 #include <doctest/doctest.hpp>
 
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <map>
+#include <random>
 #include <regex>
 #include <thread>
 
@@ -601,21 +605,33 @@ TEST_CASE("maia play: the draw it takes, its move, how sure it is and its outcom
 
     const auto net = tinyNet();
     const chess::Board start;
-    const auto move = maiaMove(*net, start, {}, 1500, 1620);
+    const auto eval = net->evaluate(start, {}, 1500, 1620);
+    REQUIRE(eval.moves.size() == 20);
+    // Its move drawn with the uniform given, at temperature 1: 0 its most probable move, just under 1 its least.
+    const auto move = maiaMove(*net, start, {}, 1500, 1620, 0.0);
     REQUIRE(move);
     chess::Movelist legal;
     chess::movegen::legalmoves(legal, start);
     const auto played = chess::uci::uciToMove(start, move->uci);
     CHECK(std::find(legal.begin(), legal.end(), played) != legal.end());
-    // Its move is the network's most probable, its share how sure it is.
-    const auto eval = net->evaluate(start, {}, 1500, 1620);
     CHECK(played == eval.best());
+    const auto least = maiaMove(*net, start, {}, 1500, 1620, std::nextafter(1.0, 0.0));
+    REQUIRE(least);
+    CHECK(chess::uci::uciToMove(start, least->uci) == eval.moves.back().move);
+    // Between, the move where the uniform falls in the running sum of the shares.
+    const double past_first = eval.moves[0].share + eval.moves[1].share / 2;
+    CHECK(chess::uci::uciToMove(start, maiaMove(*net, start, {}, 1500, 1620, past_first)->uci) == eval.moves[1].move);
+    CHECK(MAIA_TEMPERATURE == 1.0);
+    // How sure it is: its most probable move's share, whichever move is drawn (its thinking time reads it).
     CHECK(move->share == doctest::Approx(eval.moves.front().share));
+    CHECK(least->share == doctest::Approx(eval.moves.front().share));
+    CHECK(least->share > eval.moves.back().share);
     CHECK(move->share > 0.0f);
     CHECK(move->share <= 1.0f);
     REQUIRE(move->wdl);
     CHECK((*move->wdl)[0] + (*move->wdl)[1] + (*move->wdl)[2] == doctest::Approx(1000).epsilon(0.01));
-    CHECK(maiaMove(*net, start, {}, 1500, 1620)->uci == move->uci);  // the same every time
+    CHECK(least->wdl == move->wdl);
+    CHECK(maiaMove(*net, start, {}, 1500, 1620, 0.37)->uci == maiaMove(*net, start, {}, 1500, 1620, 0.37)->uci);
     // The game's history given: the moves before the position.
     chess::Board board = start;
     std::vector<chess::Move> line;
@@ -623,11 +639,51 @@ TEST_CASE("maia play: the draw it takes, its move, how sure it is and its outcom
         line.push_back(chess::uci::uciToMove(board, u));
         board.makeMove<true>(line.back());
     }
-    const auto later = maiaMove(*net, start, line, 2200, 2200);
+    const auto later = maiaMove(*net, start, line, 2200, 2200, 0.0);
     REQUIRE(later);
     CHECK(chess::uci::uciToMove(board, later->uci) == net->evaluate(start, line, 2200, 2200).best());
     // No move in a position that has none.
-    CHECK_FALSE(maiaMove(*net, chess::Board("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"), {}, 1500, 1500));
+    CHECK_FALSE(maiaMove(*net, chess::Board("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"), {}, 1500, 1500, 0.5));
+}
+
+TEST_CASE("maia play: its moves drawn from a seed of the game's, the same again; over 1 000 draws, as its shares say") {
+    const auto net = tinyNet();
+    const chess::Board start;
+    const auto eval = net->evaluate(start, {}, 1500, 1500);
+    // A game's player, seeded: the same seed draws the same moves, each from the generator's next uniform.
+    constexpr int DRAWS = 1000;
+    const uint64_t seed = 252;
+    auto first = maiaPlayer(net, 1500, 1500, seed), again = maiaPlayer(net, 1500, 1500, seed);
+    std::mt19937_64 generator(seed);
+    std::vector<std::string> moves, repeated;
+    std::map<std::string, int> counts;
+    for (int i = 0; i < DRAWS; ++i) {
+        const auto a = first(start, {});
+        const auto b = again(start, {});
+        REQUIRE(a);
+        REQUIRE(b);
+        REQUIRE(a->share == eval.moves.front().share);  // how sure it is, whichever move is drawn
+        moves.push_back(a->uci);
+        repeated.push_back(b->uci);
+        ++counts[a->uci];
+        REQUIRE(a->uci == chess::uci::moveToUci(eval.drawn(MAIA_TEMPERATURE, study::maiaUniform(generator))));
+    }
+    CHECK(moves == repeated);
+    // Another seed, other moves.
+    auto other = maiaPlayer(net, 1500, 1500, seed + 1);
+    std::vector<std::string> others;
+    for (int i = 0; i < 50; ++i) others.push_back(other(start, {})->uci);
+    CHECK(others != std::vector<std::string>(moves.begin(), moves.begin() + 50));
+    // Each move as often as its share: within four standard deviations of a binomial's over the draws, plus one draw
+    // (the seed is fixed: the same counts on every system).
+    CHECK(counts.size() > 1);
+    for (const auto& m : eval.moves) {
+        const auto uci = chess::uci::moveToUci(m.move);
+        CAPTURE(uci);
+        const double p    = m.share;
+        const double seen = static_cast<double>(counts[uci]) / DRAWS;
+        CHECK(std::abs(seen - p) <= 4 * std::sqrt(p * (1 - p) / DRAWS) + 1.0 / DRAWS);
+    }
 }
 
 TEST_CASE("maia play: a game against Maia-3 played by the game loop to its end, its thinking time within its clock") {
@@ -642,9 +698,7 @@ TEST_CASE("maia play: a game against Maia-3 played by the game loop to its end, 
     setup.human        = 0;
     setup.tags         = {{"Strength", strengthTag(Strength{0, 0, 1500, false, "5M"})}};
     const auto net     = tinyNet();
-    setup.in_process   = [net](const chess::Board& start, std::span<const chess::Move> moves) {
-        return maiaMove(*net, start, moves, 1500, 1500);
-    };
+    setup.in_process   = maiaPlayer(net, 1500, 1500, 252);  // its moves drawn, from a seed of the test's
     EngineEntry you, maia;
     you.name  = "You";
     maia.name = maiaName(1500);  // no program: computed in the program

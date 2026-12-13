@@ -22,6 +22,7 @@
 #include <map>
 #include <mutex>
 #include <optional>
+#include <random>
 #include <string>
 #include <utility>
 #include <vector>
@@ -541,8 +542,11 @@ TEST_CASE("endgames page: the defender like a human, Maia-3 at the user's rating
     CHECK(replied(page) == EndgameRun::Phase::Asking);
     const auto& run = *page.session();
     REQUIRE(run.moves.size() == 2);
+    // Its move drawn as players of 1500 play, the task's generator's first draw.
     const std::vector<chess::Move> before = {run.moves[0]};
-    CHECK(run.moves[1] == net->evaluate(chess::Board(run.start_fen), before, 1500, 1620).best());
+    std::mt19937_64 generator(run.maia_seed);
+    CHECK(run.moves[1] == net->evaluate(chess::Board(run.start_fen), before, 1500, 1620)
+                              .drawn(MAIA_TEMPERATURE, study::maiaUniform(generator)));
     // The choice kept in the record; a record without it reads as the tables.
     page.saveEndgameRecord();
     CHECK(readEndgameRecord(profile / "endgames").human);

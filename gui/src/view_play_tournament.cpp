@@ -208,7 +208,7 @@ void App::pollPlayTournaments() {
         TourEngines::Seat s;
         if (p.band > 0) {
             // The human-like opponent, as the Play page's (#129): Maia-3 at the player's rating (#252), its opponent
-            // taken for one of its own rating.
+            // taken for one of its own rating, its moves drawn from a seed of the game's own.
             s.entry.name = maiaName(p.band);
             std::string why;
             const auto net = maia3Network(storage_.root(), &why);
@@ -216,9 +216,7 @@ void App::pollPlayTournaments() {
                 s.error = trf("Maia-3 is not in your profile: {}", why);
                 return s;
             }
-            s.computed = [net, rating = p.band](const chess::Board& start, std::span<const chess::Move> moves) {
-                return maiaMove(*net, start, moves, rating, rating);
-            };
+            s.computed = maiaPlayer(net, p.band, p.band, maiaSeed());
             return s;
         }
         const auto* e = engineNamed(p.engine);

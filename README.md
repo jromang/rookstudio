@@ -485,7 +485,17 @@ open build/RookStudio.app
 # Windows, cross-compiled from Linux with mingw-w64
 cmake -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64.cmake
 cmake --build build-win
+
+# Windows, natively in MSYS2's UCRT64 shell: its gcc, cmake, ninja and make packages (and nasm, meson, pkgconf),
+# for instance pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,nasm,meson,pkgconf} make
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
+
+The videos beside a game, a lesson's recorded voice and the moves said aloud need FFmpeg (reduced to decoding),
+dav1d and libopus, built from their release sources when `FCG_VIDEO` is on (the default): that takes GNU make, and
+nasm, meson and pkg-config for the x86 assembly, AV1 and the lessons' voice (configure says which is missing, and what
+it leaves out without it). `-DFCG_VIDEO=OFF` builds without them, and the program then says what is unavailable.
 
 The assistant's runtime is built by default (`-DFCG_ASSISTANT=OFF` leaves it out), as shared libraries beside the
 program, with llama.cpp's processor backend; `-DFCG_ASSISTANT_VULKAN=ON` adds its Vulkan backend (the Vulkan headers
@@ -497,6 +507,7 @@ cmake --build build --target check             # every test case of every progra
 ./build/fcg-tournament-tests                   # the tournament library: schedules, journal, resume, pairings, ratings
 ./build/fcg-study-tests                        # databases, PGN, searches, the opening tree
 ./build/fcg-commentary-tests                   # the assistant's facts, templates and checker
+./build/fcg-eboard-tests                       # electronic boards: the DGT protocol, following a board, matching its position
 ./build/fastchess-gui-tests                    # the program, including real tournaments with a mock engine
 make -C app tests && ./app/fastchess-tests     # upstream fastchess tests, run from the repository root
 ```

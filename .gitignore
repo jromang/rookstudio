@@ -67,6 +67,9 @@ random_mover
 !gui/tests/data/*.json
 # Lichess's tablebase answers the Endgames tab's tests read (#42)
 !gui/tests/data/tablebase/*.json
+# The moves said aloud (#250): the voices' indexes, and the phrasebook they are made from
+!gui/assets/voices/*.json
+!tools/voices/phrasebook.json
 
 # Scripts
 *.bat

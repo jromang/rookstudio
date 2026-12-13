@@ -30,6 +30,16 @@ endif()
 find_program(FCG_MESON meson)
 find_program(FCG_NASM nasm)
 find_program(FCG_PKG_CONFIG NAMES pkg-config pkgconf)
+# FFmpeg's configure is a shell script, which Windows cannot start by itself: built on Windows (MSYS2), it is run
+# through MSYS2's sh (#248).
+set(FCG_FFMPEG_SHELL "")
+if(CMAKE_HOST_WIN32)
+    find_program(FCG_SH NAMES sh bash)
+    if(NOT FCG_SH)
+        message(FATAL_ERROR "FCG_VIDEO: FFmpeg's configure needs a shell (sh), which is missing (or -DFCG_VIDEO=OFF)")
+    endif()
+    set(FCG_FFMPEG_SHELL ${FCG_SH})
+endif()
 if(CMAKE_GENERATOR MATCHES "Ninja")
     set(FCG_MESON_NINJA ${CMAKE_MAKE_PROGRAM})
 else()
@@ -277,7 +287,7 @@ function(fcg_ffmpeg_build suffix arch)
         DEPENDS ${dav1d_step} ${opus_step}
         # pkg-config sees dav1d's prefix only: nothing of the system's (nor of the host's, cross-built).
         CONFIGURE_COMMAND ${FCG_FFMPEG_ENV} PKG_CONFIG_LIBDIR=<INSTALL_DIR>/lib/pkgconfig PKG_CONFIG_PATH=
-                          <SOURCE_DIR>/configure --prefix=<INSTALL_DIR> "--cc=${cc_text}" ${cross}
+                          ${FCG_FFMPEG_SHELL} <SOURCE_DIR>/configure --prefix=<INSTALL_DIR> "--cc=${cc_text}" ${cross}
                           "--extra-cflags=${cflags_text}" "--extra-ldflags=${ldflags_text}"
                           --disable-all --disable-autodetect --disable-everything --disable-network --disable-debug
                           --disable-doc --enable-static --disable-shared --enable-pic ${asm_args}

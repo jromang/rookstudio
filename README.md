@@ -490,6 +490,7 @@ cmake --build build-win
 
 # Windows, natively in MSYS2's UCRT64 shell: its gcc, cmake, ninja and make packages (and nasm, meson, pkgconf),
 # for instance pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,nasm,meson,pkgconf} make
+# (meson's package brings MSYS2's Python with it, about 28 MB)
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```

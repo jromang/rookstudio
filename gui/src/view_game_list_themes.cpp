@@ -681,10 +681,17 @@ void App::drawThemeChosen(std::size_t index, const std::shared_ptr<const study::
     const bool open = ui::primaryButton(TR("Open these games · Enter")) ||
                       (keys && !none && themes_removing_ == 0 && keyboard::enterPressed()) ||
                       (std::exchange(themes_open_, false) && !none);
-    ImGui::SameLine();
+    // The buttons go on as many lines as the card's width needs (the guide open beside it narrows it).
+    const auto sameLineIfFits = [](const char* label) {
+        const auto& style = ImGui::GetStyle();
+        const float width = ImGui::CalcTextSize(label, nullptr, true).x + style.FramePadding.x * 2;
+        const float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+        if (ImGui::GetItemRectMax().x + style.ItemSpacing.x + width <= right) ImGui::SameLine();
+    };
+    sameLineIfFits(TR("Search with this theme · Ctrl+F"));
     const bool search = ImGui::Button(TR("Search with this theme · Ctrl+F")) ||
                         (keys && !none && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_F));
-    ImGui::SameLine();
+    sameLineIfFits(TR("Tree of these games"));
     const bool tree = ImGui::Button(TR("Tree of these games"));
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("The Board's Tree tab on these games: the moves they play from its position, year "

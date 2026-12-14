@@ -27409,7 +27409,10 @@ msgstr "Sus ejercicios"
 msgid "Your exercises: EPD (bm, am), PGN with their solution, lists of FEN."
 msgstr "Sus ejercicios: EPD (bm, am), PGN con su solución, listas de FEN."
 
-msgid "Your federation: the one chosen with ▾, else that of your names (Settings › Your names) on the list."
+msgid "Your federation: the one chosen with ▾, else that of your names (Settings › Your names) on the list; when neither is known, choose it here."
+msgstr ""
+
+msgid "Your federation…"
 msgstr ""
 
 msgid "Your first counted game gives it."

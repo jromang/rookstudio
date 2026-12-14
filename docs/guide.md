@@ -3687,7 +3687,8 @@ list in place of the page, Escape going back (see [FIDE's rating list](#fides-ra
 2026*, its active players rated at the speed chosen, the highest first. The chips choose who:
 
 - your federation, or *All federations*: yours is the one chosen with ▾ (kept in your profile), else that of your names
-  (*Settings › Your names*) when the list has one player of that name, else France;
+  (*Settings › Your names*) when the list has one player of that name; when neither is known, the chip reads *Your
+  federation…* and opens the list of federations;
 - *Women*;
 - *Juniors (20 and under)*, *Seniors (50 and over)*, *Seniors (65 and over)*, by FIDE's rule on the birth year: the
   list's year less the year of birth;

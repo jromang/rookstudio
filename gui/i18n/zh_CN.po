@@ -27189,7 +27189,10 @@ msgstr "您的练习"
 msgid "Your exercises: EPD (bm, am), PGN with their solution, lists of FEN."
 msgstr "您的练习：EPD（bm、am）、带解答的 PGN、FEN 列表。"
 
-msgid "Your federation: the one chosen with ▾, else that of your names (Settings › Your names) on the list."
+msgid "Your federation: the one chosen with ▾, else that of your names (Settings › Your names) on the list; when neither is known, choose it here."
+msgstr ""
+
+msgid "Your federation…"
 msgstr ""
 
 msgid "Your first counted game gives it."

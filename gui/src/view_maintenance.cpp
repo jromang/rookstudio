@@ -216,6 +216,7 @@ void App::pollFideList() {
         fide_previous_.reset();  // the list it replaced, in short (#225), read again when needed
         fide_previous_read_ = false;
         own_federation_.clear();
+        own_federation_read_ = false;
         Console::instance().add(trf("FIDE's rating list of {}: {} players, kept in your profile",
                                     fide::monthText(outcome.kept.month), ui::exactCount(outcome.kept.info.players)));
         if (!outcome.previous_error.empty())

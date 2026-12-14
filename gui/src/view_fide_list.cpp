@@ -60,7 +60,9 @@ std::shared_ptr<const study::FidePrevious> App::fidePrevious() {
 }
 
 std::string App::ownFederation() {
-    if (!own_federation_.empty()) return own_federation_;
+    if (own_federation_read_) return own_federation_;
+    own_federation_read_ = true;
+    own_federation_.clear();
     if (auto chosen = storage_.fideFederation(); !chosen.empty()) return own_federation_ = chosen;
     // The federation of the user's names on the list, when one player of the list has one of them.
     if (const auto list = fideList()) {
@@ -74,7 +76,8 @@ std::string App::ownFederation() {
             if (found.size() == 1 && !found.front().empty()) return own_federation_ = found.front();
         }
     }
-    return own_federation_ = "FRA";  // nothing else known: France, as the mockup (#225)
+    // Nothing else known: none rather than a guess; the chip asks for one.
+    return own_federation_;
 }
 
 void App::openFideBrowse() {
@@ -211,10 +214,17 @@ void App::drawFideBrowse() {
 
     // The chips: the user's federation or all, women, juniors, seniors, the biggest rises; the speed's menu.
     const auto fed = ownFederation();
-    if (ui::chip(federationName(fed).c_str(), b.own_federation, "fed_own")) b.own_federation = true;
+    if (fed.empty()) b.own_federation = false;
+    const auto fed_label = fed.empty() ? std::string(TR("Your federation…")) : federationName(fed);
+    if (ui::chip(fed_label.c_str(), b.own_federation, "fed_own")) {
+        if (fed.empty())
+            ImGui::OpenPopup("##fide_federations");
+        else
+            b.own_federation = true;
+    }
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("Your federation: the one chosen with ▾, else that of your names (Settings › Your "
-                                   "names) on the list."));
+                                   "names) on the list; when neither is known, choose it here."));
     ImGui::SameLine(0, px(2));
     if (ImGui::SmallButton("▾##fed_menu")) ImGui::OpenPopup("##fide_federations");
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("Another federation, kept in your profile"));
@@ -233,7 +243,8 @@ void App::drawFideBrowse() {
             const auto label = fmt::format("{} · {}", code, federationName(code));
             if (!folded.empty() && study::foldText(label).find(folded) == std::string::npos) continue;
             if (ImGui::Selectable(label.c_str(), code == fed)) {
-                own_federation_ = code;
+                own_federation_      = code;
+                own_federation_read_ = true;
                 if (!options_.scripted) storage_.setFideFederation(code);
                 b.own_federation = true;
                 ImGui::CloseCurrentPopup();

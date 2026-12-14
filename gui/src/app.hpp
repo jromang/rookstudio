@@ -818,9 +818,10 @@ class App {
     void openFideBrowse();
     void drawFideBrowse();
     // The user's federation, for the chip: the one chosen on the page (the profile's "fide_federation"), else that of
-    // their names (Settings › Your names) on the list when one player has it, else France.
+    // their names (Settings › Your names) on the list when one player has it, else none (empty: the chip asks).
     [[nodiscard]] std::string ownFederation();
-    std::string own_federation_;  // as read or chosen; empty until asked
+    std::string own_federation_;        // as read or chosen; empty when none is known
+    bool own_federation_read_ = false;  // own_federation_ looked for since the list or the choice changed
     // A player's dossier from the list: by their FIDE id in the tables of names or their name as the list writes it,
     // else by a name their FIDE card was confirmed for; false when no database has games of theirs.
     bool openFideDossier(int64_t id, const std::string& name, int born);

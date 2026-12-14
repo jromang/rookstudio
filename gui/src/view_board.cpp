@@ -2933,9 +2933,11 @@ void App::drawBoardBackButton() {
         const bool dossier    = board_back_->dossier && dossier_;
         const bool crosstable = board_back_->crosstable && crosstable_;  // #92
         const bool report     = board_back_->report && opening_report_;  // #91
+        const bool text       = board_back_->text && db_reader_;         // #163
         const char* back      = dossier                                 ? TR("Back to the dossier")
                                 : crosstable                            ? TR("Back to the crosstable")
                                 : report                                ? TR("Back to the report")
+                                : text                                  ? TR("Back to the text")
                                 : board_back_->page == Page::Tournament ? TR("Back to the tournament")
                                 : board_back_->page == Page::Books      ? TR("Back to the books")
                                                                         : TR("Back");

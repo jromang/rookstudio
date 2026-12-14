@@ -237,6 +237,9 @@ inline constexpr const char* Crosstables        = "tournaments-and-crosstables";
 inline constexpr const char* GameThemes         = "themes-of-the-games";
 inline constexpr const char* YourThemes         = "your-own-themes";
 inline constexpr const char* EcoFill            = "the-eco-and-the-opening-filled-in";
+// Batch 10 (M32, Texts, #163): a database's texts, read and written. Added to allTopics() by the guide's commit.
+inline constexpr const char* DatabaseTexts      = "a-databases-texts";
+inline constexpr const char* WritingText        = "writing-a-text";
 inline constexpr const char* OpeningReport      = "the-opening-report";
 inline constexpr const char* Export             = "exporting-and-printing";
 inline constexpr const char* Tiebreaks          = "tie-breaks-performance-and-rating-change";

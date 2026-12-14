@@ -16,6 +16,7 @@
 
 #include <study/comment_langs.hpp>
 #include <study/comment_links.hpp>
+#include <study/db_texts.hpp>
 #include <study/game_clean.hpp>
 #include <study/game_tree.hpp>
 #include <study/pgn_export.hpp>
@@ -449,6 +450,11 @@ void App::openDatabaseExport(bool all, int format) {
     e.all_text =
         trn("the {} game of the filter", "the {} games of the filter", e.ids.size(), ui::exactCount(e.ids.size()));
     e.all_title = s.entries()[index].name;
+    // Its introduction (#163): a PGN of its games begins with it.
+    if (const auto* texts = databaseTexts(index); texts && texts->texts.intro()) {
+        const auto at = *texts->texts.intro();
+        e.intro       = study::PgnIntroduction{texts->texts.texts[at].title, texts->bodies[at]};
+    }
     e.all_stem  = publish::fileStem(s.entries()[index].name);
     if (e.all_stem.empty()) e.all_stem = "games";
     e.formats = {ExportFormat::Html, ExportFormat::Gif, ExportFormat::Pdf, ExportFormat::Pgn};
@@ -842,11 +848,15 @@ void App::exportTo(const fs::path& chosen) {
             e.done   = std::make_shared<std::atomic<int>>(0);
             e.total  = std::make_shared<std::atomic<int>>(static_cast<int>(e.ids.size()));
             e.saving = path;
-            e.job    = std::async(std::launch::async,
-                                  [snap = e.snapshot, ids = e.ids, names = st.write_names, drop = st.pgn_drop, path,
-                                   cancel = e.cancel, count = e.done]() -> std::string {
+            // The database's introduction first, a game without moves (#163).
+            std::string intro;
+            if (e.intro && st.pgn_intro) intro = study::introductionPgn(e.intro->title, e.intro->body) + "\n";
+            e.job = std::async(std::launch::async,
+                               [snap = e.snapshot, ids = e.ids, names = st.write_names, drop = st.pgn_drop, path,
+                                cancel = e.cancel, count = e.done, intro]() -> std::string {
                                    std::ofstream out(path, std::ios::binary | std::ios::trunc);
                                    if (!out) return unwrittenSaid(path);
+                                   out << intro;
                                    for (const auto id : ids) {
                                        if (*cancel) return TR("Cancelled.");
                                        auto pgn = study::exportedPgn(*snap, id, names);
@@ -855,7 +865,7 @@ void App::exportTo(const fs::path& chosen) {
                                        ++*count;
                                    }
                                    return out ? std::string() : unwrittenSaid(path);
-                                  });
+                               });
             break;
         }
     }
@@ -1606,6 +1616,13 @@ void App::drawExportOptions() {
                            {TR("This game"), trn("The {} game of the filter", "The {} games of the filter",
                                                  e.ids.size(), ui::exactCount(e.ids.size()))}))
                     e.all = all == 1;
+            }
+            // The database's introduction (#163), before the filter's games.
+            if (e.intro && e.all) {
+                keep(ImGui::Checkbox(TR("Its introduction first, as a game without moves"), &st.pgn_intro));
+                note(
+                    TR("Its text as the comment of a first game without moves, which other programs show as it is "
+                       "and RookStudio offers as the introduction when the file is imported."));
             }
             keep(ImGui::Checkbox(TR("Write the names in the games"), &st.write_names));
             note(TR(

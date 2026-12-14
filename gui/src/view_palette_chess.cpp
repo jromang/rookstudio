@@ -205,6 +205,38 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         db_tournaments_ = false;
         db_names_tab_   = THEMES_TAB;
     });
+    // A database's texts (#163): a new one, its introduction read; of the database chosen, else of the first.
+    const auto textsOf = [this]() -> std::optional<std::size_t> {
+        auto& dbs = shelf();
+        if (dbs.entries().empty()) return std::nullopt;
+        if (db_selected_ < 0 || db_selected_ >= static_cast<int>(dbs.entries().size())) db_selected_ = 0;
+        const auto i = static_cast<std::size_t>(db_selected_);
+        page_        = Page::Databases;
+        if (dbs.entries()[i].source) {
+            db_list_ = false;
+            db_texts_said_ =
+                TR("A tournament's games or a file read without a copy keep no text: import them "
+                   "into a database of yours first.");
+            db_texts_said_at_ = ImGui::GetTime();
+            return std::nullopt;
+        }
+        return i;
+    };
+    add(TR("New text in this database"), where(Page::Databases), [this, textsOf] {
+        if (const auto i = textsOf()) openTextEditor(*i, std::nullopt);
+    });
+    add(TR("Read the introduction"), where(Page::Databases), [this, textsOf] {
+        const auto i = textsOf();
+        if (!i) return;
+        const auto* t = databaseTexts(*i, true);
+        if (t && t->texts.intro()) {
+            openTextReader(*i, *t->texts.intro());
+        } else {
+            db_list_          = false;
+            db_texts_said_    = TR("This database has no introduction yet: New text… (Ctrl+N) writes one.");
+            db_texts_said_at_ = ImGui::GetTime();
+        }
+    });
     // The database itself (#157, M18, board 5): of the database chosen.
     const bool own = db_selected_ >= 0 && db_selected_ < static_cast<int>(shelf().entries().size()) &&
                      !shelf().entries()[static_cast<std::size_t>(db_selected_)].source;

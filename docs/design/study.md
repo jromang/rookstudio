@@ -613,6 +613,23 @@ a c- or e-pawn (9.5 %), a middlegame without queens any one with the pieces left
 within two of its side's moves and the game won within twenty, a gambit a pawn pushed and taken at once, the isolani
 the commentary's (d4 against no d-pawn), the queenless middlegame the material even.
 
+## A database's texts (#163)
+
+An introduction, articles and surveys kept with the games (`db_texts.hpp`): a Markdown file each in the database's
+folder, `texts/<id>.md`, its pictures beside it, and `texts/texts.json` for their order, titles and which one is the
+introduction. They are not named in the manifest: a text is written whole (a temporary file renamed over it, never in
+place) and its index after it, so that a version's hard links (`linkFolder`) keep the texts as they were, a backup
+(`zipFolder`) and a copy of the folder carry them, and `load()`'s tidying, which removes only the store's own leftovers
+(`seg-`, `edits-`, `players-`, `themes-`, `own-themes-`, top-level `.tmp`), never sees them. `readTexts()` is lenient: a
+file the index does not name (copied by hand, or a save cut short before its index) is listed after the others, an
+entry whose file is gone left out. The Markdown has three tokens of the program's own: `[diagram FEN]` on a line of its
+own, the comments' game link `[%rs game "label" "database" number "White" "Black" "date" "round" ply]`, found again by
+its number then by its headers (a game deleted or whose headers changed reads "game removed"), and
+`[%rs position "label" "FEN"]`. In PGN, the introduction is the comment of a first game without moves (`introductionPgn`,
+its lines as they are, a `}` written `)`); since the reader joins a comment's lines, `pgnIntroduction()` reads the
+file's first game with the lexer, its comment as written, and offers it when it is long (160 characters, or a heading or
+a diagram in it).
+
 ## Benchmark
 
 `fcg-study-bench` measures the store on real files. It is built with `-DFCG_STUDY_BENCH=ON` and never runs in the CI:

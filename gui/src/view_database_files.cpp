@@ -304,6 +304,15 @@ void App::databaseMoved(const fs::path& from, const fs::path& to) {
         saveListColumns();
     }
     if (board_origin_ && board_origin_->folder == from) board_origin_->folder = to;
+    // Its texts went with it (#163): what names them follows.
+    if (introHidden(from)) {
+        setIntroHidden(from, false);
+        setIntroHidden(to, true);
+    }
+    if (db_texts_ && db_texts_->folder == from) db_texts_.reset();
+    if (db_reader_ && db_reader_->folder == from) db_reader_->folder = to;
+    if (db_editor_ && db_editor_->folder == from) db_editor_->folder = to;
+    if (db_text_removed_ && db_text_removed_->folder == from) db_text_removed_->folder = to;
 }
 
 // Its deletion, previewed in place (Del); the trash refusing, a second confirmation before it is deleted for good.

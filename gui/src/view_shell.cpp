@@ -203,7 +203,8 @@ void App::drawShell() {
         drawRecentGames();  // Ctrl+Tab, on any of its pages
         if (keyboard::available()) {
             if (keys::pressedAnywhere("open_pgn")) openBoardPgnDialog();
-            if (keys::pressedAnywhere("new_game")) newBoardGame();
+            // On the Databases page, Ctrl+N is a new text of the database chosen (#163).
+            if (keys::pressedAnywhere("new_game") && !textsTakeNew()) newBoardGame();
         }
     }
 

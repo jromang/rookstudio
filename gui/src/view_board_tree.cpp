@@ -803,6 +803,12 @@ void App::drawBoardTree() {
     if (tree_dossier_request_ >= 0 && dossier) tree_source_ = dossier_at + tree_dossier_request_;
     tree_dossier_request_ = -1;
     tree_source_          = std::clamp(tree_source_, 0, count - 1);
+    if (!tree_database_request_.empty()) {  // a database's own tree: a diagram of its text opened (#163)
+        for (std::size_t k = 0; k < databases.size(); ++k)
+            if (s.entries()[databases[k].second].folder == tree_database_request_)
+                tree_source_ = together + static_cast<int>(k);
+        tree_database_request_.clear();
+    }
     if (!tree_book_request_.empty()) {  // a book the Books page opened in the tree (#68)
         for (std::size_t i = 0; i < books.size(); ++i)
             if (books[i]->path == tree_book_request_) tree_source_ = books_at + static_cast<int>(i);

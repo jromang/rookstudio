@@ -69,6 +69,7 @@
 #include "console.hpp"
 #include "crosstables.hpp"
 #include "databases.hpp"
+#include "db_text_doc.hpp"
 #include "dialogs.hpp"
 #include "dossier.hpp"
 #include "earlier_games.hpp"
@@ -454,6 +455,8 @@ class App {
         uint64_t games = 0, bytes = 0;  // the database's before it
         bool pasted  = false;
         bool created = false;  // the database was made for it: discarded when the file brings nothing
+        // The file begins with an introduction (#163): a game without moves and a long comment, read before the import.
+        std::optional<study::PgnIntroduction> intro;
     };
     std::optional<ImportStart> db_import_start_;
     struct ImportOutcome {
@@ -473,9 +476,15 @@ class App {
         // board 1): told here, merged on a click.
         std::vector<study::DuplicateGroup> duplicates;
         uint64_t games_before = 0;
+        // The introduction the file begins with (#163), offered as the database's; the game without moves that held
+        // it, when the import added it (its number), set aside once it is kept; what was done with it.
+        std::optional<study::PgnIntroduction> intro;
+        std::optional<study::GameId> intro_game;
+        int intro_done = 0;  // 1 kept, 2 left as a game
     };
     std::optional<ImportOutcome> db_outcome_;
     void drawImportOutcome(std::size_t index);
+    void drawImportIntroduction(std::size_t index);  // the introduction a PGN began with, offered (#163)
     // A ChessBase database dropped or chosen (#69, mockup M10, board 1), or a Scid database (#127, the same card):
     // what it brings and leaves, asked before its copy into a RookStudio database; an enciphered archive's password
     // (.cbz, .2cbz) asked there, not kept, and tried on the archive's first block before the copy starts: a wrong one
@@ -1169,6 +1178,98 @@ class App {
     std::optional<EcoShown> care_eco_;
     bool care_eco_open_ = false;
     void drawCareEco(std::size_t index);
+    // A database's texts (#163, mockup M32, Texts; view_database_texts.cpp): kept in its folder (study/db_texts.hpp),
+    // listed on its card, read and edited in place of the page (Esc back), the introduction folded above its list.
+    struct TextsShown {  // the chosen database's, read again when it changes or one is saved
+        std::filesystem::path folder;
+        study::DbTexts texts;
+        std::vector<std::string> bodies;  // by text
+    };
+    std::optional<TextsShown> db_texts_;
+    int db_text_row_ = -1;  // the text chosen on the card (↑ ↓): Enter reads it; -1 none, Enter opens the list
+    std::array<char, 128> db_text_find_{};  // words looked for across its texts
+    std::string db_texts_said_;             // what the last gesture on them did, said a while on the card
+    double db_texts_said_at_ = -100;
+    // Where a link of a text leads: the database (the shelf's index) and the game; none found, "game removed".
+    struct TextLinkTarget {
+        int database     = -1;
+        study::GameId id = 0;
+    };
+    struct TextReader {
+        std::filesystem::path folder;
+        std::string name;  // the database's
+        std::string id, title, body;
+        TextDoc doc;
+        std::vector<std::optional<TextLinkTarget>> targets;  // by token, its games' places (none for the others)
+        uint64_t targets_of = ~uint64_t{0};                  // the database's generation they were found at
+        std::array<char, 128> find{};                        // Ctrl+F in the text
+        bool finding = false, find_focus = false;
+        int match = 0, matches = 0;  // the match shown (its block brought into view), and how many
+        bool scroll_match = false;
+    };
+    std::optional<TextReader> db_reader_;
+    struct TextEditor {
+        std::filesystem::path folder;
+        std::string name;    // the database's
+        study::DbText text;  // its id, title and whether it is the introduction
+        bool fresh = false;  // not saved yet
+        std::string body, saved_body;
+        std::array<char, 160> title{};
+        std::string saved_title;
+        bool saved_intro = false;
+        std::string insert;   // put at the cursor at the next frame, the source then having the keys (undone by Ctrl+Z)
+        int insert_kind = 0;  // 0 in the line, 1 on a line of its own, 2 at the line's start
+        int cursor      = 0;  // the source's cursor, as last seen
+        int restore     = -1;  // put back as the source takes the keys again
+        bool focus      = true;
+        bool leaving    = false;  // Esc with changes: asked in place
+        bool deleting   = false;  // its deletion shown before
+        std::string said;
+        bool said_error = false;
+        TextDoc preview;
+        std::string preview_of;
+    };
+    std::optional<TextEditor> db_editor_;
+    struct TextRemoved {  // what Ctrl+Z on the card puts back
+        std::filesystem::path folder;
+        study::DbText text;
+        std::string body;
+        std::size_t place = 0;
+    };
+    std::optional<TextRemoved> db_text_removed_;
+    // The databases whose introduction the list no longer shows ("Do not show it again"), by folder, in the profile's
+    // intro-hidden.json; the one unfolded ("Read more").
+    std::set<std::string> intro_hidden_;
+    bool intro_hidden_read_ = false;
+    std::string intro_unfolded_;
+    std::string intro_doc_of_;  // the introduction unfolded, read, and its links' games
+    TextDoc intro_doc_;
+    std::vector<std::optional<TextLinkTarget>> intro_targets_;
+    // Ctrl+N on the Databases page is a new text of the database chosen, not a new game on the Board (#163).
+    [[nodiscard]] bool textsTakeNew() const;
+    std::map<std::string, std::pair<ImTextureID, ImVec2>> text_pictures_;  // the texts' pictures, by file
+    TextsShown* databaseTexts(std::size_t index, bool again = false);
+    [[nodiscard]] bool introHidden(const std::filesystem::path& folder);
+    void setIntroHidden(const std::filesystem::path& folder, bool hidden);
+    void drawDatabaseTexts(std::size_t index);
+    void drawListIntroduction(std::size_t index);
+    void openTextReader(std::size_t index, std::size_t text, const std::string& find = {});
+    void openTextEditor(std::size_t index, std::optional<std::size_t> text);
+    bool drawTextReader();  // false when none is shown
+    bool drawTextEditor();
+    // A text's blocks drawn `width` wide, its game links found in database `index`: a click follows a link or opens a
+    // diagram on the Board. The words of `highlight` marked; `match_block`, when given, gets the first block of the
+    // match `match` (its top, for scrolling) and the matches counted.
+    void drawTextDoc(const TextDoc& doc, std::size_t index, const std::vector<std::optional<TextLinkTarget>>* targets,
+                     float width, const std::vector<std::u32string>& highlight, int match = -1,
+                     float* match_y = nullptr, int* matches = nullptr);
+    [[nodiscard]] std::optional<TextLinkTarget> textLinkTarget(std::size_t index, const study::GameLink& link);
+    void followTextGame(const TextLinkTarget& target, const study::GameLink& link);
+    void openTextPosition(std::size_t index, const std::string& fen, const std::string& title);
+    void openTextsExport(std::size_t index, std::optional<std::size_t> one, bool html, bool print = false);
+    bool saveTextEditor();  // false and said when it could not be written
+    ImTextureID textPicture(const std::filesystem::path& file, ImVec2& size);
+    std::filesystem::path tree_database_request_;  // the database the Board's tree shows once drawn (a text's diagram)
     // The headers of many games edited (#159, M18, board 2), in the list's place: each kept, replaced or cleared, the
     // ratings from the table of names; the first games read for the preview.
     struct HeadersSheet {
@@ -3276,6 +3377,8 @@ class App {
         bool all             = false;  // the filter's games, not the chosen one
         // With the filter's games (the page, PGN): what the sheet says of them, their file's name, the page's title.
         std::string all_text, all_stem, all_title;
+        // The database's introduction (#163): a PGN of the filter's games begins with it, a game without moves.
+        std::optional<study::PgnIntroduction> intro;
         int repertoire = -1;
         std::optional<publish::Document> document;  // a report's, made at the opening
         std::array<char, 160> caption{};
@@ -6000,6 +6103,7 @@ class App {
         bool dossier    = false;  // opened from a player's dossier: back to it (#90)
         bool crosstable = false;  // from a tournament's crosstable: back to it (#92)
         bool report     = false;  // from an opening report: back to it (#91)
+        bool text       = false;  // from a database's text: back to it (#163)
     };
     std::optional<BoardBack> board_back_;
     bool board_key_taken_  = false;  // key A served a board this frame

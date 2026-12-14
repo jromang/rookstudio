@@ -1178,6 +1178,52 @@ bool App::applyChessFocusWord(const std::string& w) {
             if (const auto db = shelf().open(0); db && !db->snapshot()->ownThemes()->empty())
                 themes_row_ = THEMES_OWN + static_cast<int>(db->snapshot()->ownThemes()->themes.front().id);
     });
+    // A database's texts (#163): databases-texts, the first database's card with its texts, the first one chosen;
+    // databases-text[=N], its text N read (the first by default), databases-text-find=WORDS the first read with WORDS
+    // found (the first text that has them); databases-text-edit[=N|new], text N written, or a new one;
+    // databases-texts-export[=N], the Export sheet of its texts (text N alone); databases-intro[=open], the list with
+    // its introduction folded, or unfolded.
+    words.on({"databases-texts"}, [&] {
+        page_        = Page::Databases;
+        db_selected_ = 0;
+        db_list_     = false;
+        if (const auto* t = databaseTexts(0, true); t && !t->texts.empty()) db_text_row_ = 0;
+    });
+    words.on({"databases-text", "databases-text=*"}, [&] {
+        const auto n = w.size() > 15 ? std::atoi(w.substr(15).c_str()) : 0;
+        if (databaseTexts(0, true)) openTextReader(0, static_cast<std::size_t>(std::max(0, n)));
+    });
+    words.on({"databases-text-find=*"}, [&] {
+        const auto* t = databaseTexts(0, true);
+        if (!t) return;
+        const auto words_found = w.substr(20);
+        const auto hits        = searchTexts(t->bodies, words_found);
+        openTextReader(0, hits.empty() ? 0 : hits.front().text, words_found);
+    });
+    words.on({"databases-texts-export", "databases-texts-export=*"}, [&] {  // =N: text N alone
+        page_        = Page::Databases;
+        db_selected_ = 0;
+        if (!databaseTexts(0, true)) return;
+        if (w.size() > 23)
+            openTextsExport(0, static_cast<std::size_t>(std::max(0, std::atoi(w.substr(23).c_str()))), false);
+        else
+            openTextsExport(0, std::nullopt, false);
+    });
+    words.on({"databases-text-edit", "databases-text-edit=*"}, [&] {
+        const auto what = w.size() > 20 ? w.substr(20) : std::string("0");
+        if (!databaseTexts(0, true)) return;
+        if (what == "new")
+            openTextEditor(0, std::nullopt);
+        else
+            openTextEditor(0, static_cast<std::size_t>(std::max(0, std::atoi(what.c_str()))));
+    });
+    words.on({"databases-intro", "databases-intro=*"}, [&] {
+        page_        = Page::Databases;
+        db_selected_ = 0;
+        db_list_     = true;
+        if (const auto* t = databaseTexts(0, true); t && w == "databases-intro=open")
+            intro_unfolded_ = t->folder.string();
+    });
     words.on({"databases-file-theme"}, [&] {
         page_        = Page::Databases;
         db_selected_ = 0;

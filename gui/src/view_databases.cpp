@@ -20,6 +20,7 @@
 #include <imgui_internal.h>  // SetKeyOwner
 
 #include <study/background.hpp>
+#include <study/db_texts.hpp>
 #include <study/db_versions.hpp>
 #include <study/game_marks.hpp>
 #include <study/import.hpp>
@@ -209,6 +210,9 @@ void App::importIntoDatabase(int index, const std::filesystem::path& file, bool 
     start.created = created;
     if (const auto db = s.open(static_cast<std::size_t>(index))) start.games = db->snapshot()->games();
     start.bytes = s.facts(static_cast<std::size_t>(index)).bytes;
+    // A PGN that begins with a game without moves and a long comment (#163): offered as the database's introduction
+    // once imported, read now (a pasted file goes once read).
+    start.intro = study::fileIntroduction(file);
     if (careBusy(s.entries()[static_cast<std::size_t>(index)].folder)) {
         db_message_ = {trf("“{}” is being compacted: import once it has finished.",
                            s.entries()[static_cast<std::size_t>(index)].name)};
@@ -299,6 +303,7 @@ void App::pollDatabases() {
         o.pasted       = start.pasted;
         o.duplicates   = std::move(found.groups);
         o.games_before = start.games;
+        o.intro        = start.intro;
         if (index < shelf_->entries().size()) {
             o.folder = shelf_->entries()[index].folder;
             if (!report->error.empty()) {
@@ -312,6 +317,13 @@ void App::pollDatabases() {
                         static_cast<uint64_t>(static_cast<double>(total - read) *
                                               static_cast<double>(now - start.bytes) / static_cast<double>(read));
             }
+            // The game without moves that held the introduction, when the import added it.
+            if (o.intro)
+                if (const auto db = shelf_->open(index)) {
+                    const auto snap = db->snapshot();
+                    if (start.games < snap->games() && snap->numbers(start.games).plies == 0)
+                        o.intro_game = start.games;
+                }
             if (report->damaged > 0)
                 if (const auto db = shelf_->open(index)) {
                     const auto snap = db->snapshot();
@@ -680,6 +692,8 @@ void App::drawImportOutcome(std::size_t index) {
                                             "Stayed out: {} games marked deleted.", deleted, ui::exactCount(deleted))
                                             .c_str());
     }
+    // The file began with an introduction (#163): offered as the database's, never taken without a click.
+    if (o.intro && o.report.read.error.empty()) drawImportIntroduction(index);
     if (ImGui::SmallButton(TR("Close"))) {
         db_outcome_.reset();
         closeFileLines();
@@ -712,6 +726,10 @@ void App::drawDatabases() {
         drawListReport();
         return;
     }
+    const bool texts_shown = db_editor_ || db_reader_;
+    if (db_editor_ && drawTextEditor()) return;                 // a text of the database written in place (#163)
+    if (db_reader_ && drawTextReader()) return;                 // and read in place
+    if (texts_shown) db_named_frame_ = ImGui::GetFrameCount();  // left by a key: Enter or Esc is not the card's too
     if (db_list_ && db_selected_ >= 0 && db_selected_ < static_cast<int>(s.entries().size())) {
         drawGameList();
         return;
@@ -1010,13 +1028,15 @@ void App::drawDatabases() {
     // Enter is the ChessBase card's while it is shown (its password field's too).
     if (ui::iconButton("db_open_list", ui::Icon::Contents, TR("Open the list")) ||
         (!db_naming_ && !db_chessbase_ && !db_deleting_ && !db_trash_refused_ && !db_renaming_ && !db_describing_ &&
-         db_named_frame_ != ImGui::GetFrameCount() && !linkCardTakesKeys() &&
-         ImGui::IsKeyPressed(ImGuiKey_Enter, false))) {
+         db_named_frame_ != ImGui::GetFrameCount() && !linkCardTakesKeys() && db_text_row_ < 0 &&
+         !ImGui::GetIO().WantTextInput && ImGui::IsKeyPressed(ImGuiKey_Enter, false))) {
         db_list_ = true;
         db_row_  = 0;
     }
-    ImGui::SameLine(0, px(4));
-    ImGui::TextDisabled("%s", TR("Enter"));
+    if (db_text_row_ < 0) {  // a text chosen below: Enter is its (#163)
+        ImGui::SameLine(0, px(4));
+        ImGui::TextDisabled("%s", TR("Enter"));
+    }
     ImGui::SameLine();
     // Ctrl+F as its hint says, the search of the database chosen: no text field having the keys, nor the guide's
     // panel (its own search).
@@ -1122,6 +1142,14 @@ void App::drawDatabases() {
         ImGui::PushTextWrapPos();
         ImGui::TextUnformatted(db_shelf_notice_.c_str());
         ImGui::PopTextWrapPos();
+    }
+    // Its texts (#163): listed, read, written.
+    if (facts.error.empty()) {
+        drawDatabaseTexts(index);
+        if (db_editor_ || db_reader_) {  // one opened: shown at the next frame
+            ImGui::EndChild();
+            return;
+        }
     }
     drawDatabaseVersions(index);
     ImGui::EndChild();
@@ -1332,6 +1360,9 @@ void App::drawGameList() {
         drawEmptyDatabase(index);
         return;
     }
+
+    // The database's introduction, folded (#163).
+    if (!s.entries()[index].source) drawListIntroduction(index);
 
     // The quick filter.
     ImGui::SetNextItemWidth(std::min(px(460), ImGui::GetContentRegionAvail().x));

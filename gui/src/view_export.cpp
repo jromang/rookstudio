@@ -520,8 +520,10 @@ void App::openCrosstableExport(bool html) {
     e.stem         = publish::fileStem(c.title);
     if (e.stem.empty()) e.stem = "crosstable";
     const auto letter = exportSettings().paper < 0 ? publish::systemLetter() : exportSettings().paper == 1;
-    e.document =
-        crosstableDocument(c.table, c.title, static_cast<uint32_t>(c.input->games.size()), letter, exportLook());
+    const auto games  = static_cast<uint32_t>(c.input->games.size());
+    e.document        = c.teams      ? teamEventDocument(*c.teams, c.table, c.title, games, letter, exportLook())
+                        : c.knockout ? knockoutDocument(*c.knockout, c.table, c.title, games, letter, exportLook())
+                                     : crosstableDocument(c.table, c.title, games, letter, exportLook());
     e.formats = {ExportFormat::Html, ExportFormat::Pdf};
     showExport(std::move(e), static_cast<int>(html ? ExportFormat::Html : ExportFormat::Pdf));
 }

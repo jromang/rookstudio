@@ -896,6 +896,20 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
             for (std::size_t i = 0; i < s.entries().size(); ++i)
                 if (s.entries()[i].folder == folder) openCrosstable(i, key);
         });
+    // The crosstable of the tournament of the list's chosen game, else of the Board's (#164): named when the
+    // database's tournaments are listed, none for a game of no tournament.
+    if (const auto game = gameForCrosstable()) {
+        std::string label = TR("Crosstable of this tournament");
+        if (const auto* kept = tournamentsOf(game->first, false)) {
+            const auto db = shelf().open(game->first);
+            if (const auto* e = study::tournamentOf(*kept->snapshot, *kept->list, game->second))
+                label = trf("{}: {}", label, tournamentLabel(*kept->snapshot, *e));
+            else if (db && kept->generation == db->snapshot()->generation())
+                label.clear();
+        }
+        if (!label.empty())
+            add(label, TR("Databases"), [this, game = *game] { openCrosstableOfGame(game.first, game.second); });
+    }
     // The tournament on the user's own Lichess broadcast (#51).
     if (run_->running() && !setup_.broadcast_lichess)
         add(TR("Broadcast on Lichess…"), TR("Tournament"), [this] {

@@ -9,6 +9,7 @@
 #include <fstream>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include <fmt/include/fmt/format.h>
@@ -235,6 +236,115 @@ TEST_CASE("crosstables: a followed broadcast's crosstable from its games and the
     const auto alone = liveCrosstableInput(followed, nullptr, {});
     CHECK(alone.saved == 0);
     CHECK(alone.games.size() == 3);
+}
+
+TEST_CASE("crosstables: a team event's and a knockout's words; a broadcast's teams (#164)") {
+    CHECK(matchScore(2.5, 1.5) == "2½–1½");
+    CHECK(matchScore(1, 1, 2) == "1–1?");
+    CHECK(timeControlText(5400, 30) == "90 + 30");
+    CHECK(timeControlText(45, 0) == "45 s + 0");
+    CHECK(timeControlText(0, 0).empty());
+    study::KnockoutPart part;
+    part.part      = study::MatchPart::Classical;
+    part.base      = 5400;
+    part.increment = 30;
+    CHECK(matchPartName(part, false) == "Classical games (90 + 30)");
+    part.part      = study::MatchPart::Rapid;
+    part.base      = 900;
+    part.increment = 10;
+    CHECK(matchPartName(part, true) == "Rapid tie-break (15 + 10)");
+    part.part          = study::MatchPart::Armageddon;
+    part.white_minutes = 5;
+    part.black_minutes = 4;
+    CHECK(matchPartName(part, true) == "Armageddon (5 min against 4)");
+    part.part = study::MatchPart::TieBreak;
+    CHECK(matchPartName(part, true) == "Tie-break games");
+    // The rounds' names, counted back from the final: 4 places, 2, 1.
+    study::KnockoutTable table;
+    table.rounds   = {1, 2, 3, 4};
+    const auto add = [&](int round, int count) {
+        for (int k = 0; k < count; ++k) {
+            study::KnockoutMatch m;
+            m.round = round;
+            m.a     = 0;
+            m.b     = 1;
+            table.matches.push_back(m);
+        }
+    };
+    add(1, 5);
+    add(2, 4);
+    add(3, 2);
+    add(4, 1);
+    CHECK(knockoutRoundName(table, 3) == "Final");
+    CHECK(knockoutRoundName(table, 2) == "Semi-finals");
+    CHECK(knockoutRoundName(table, 1) == "Quarter-finals");
+    CHECK(knockoutRoundName(table, 0) == "Round 1");
+    // A match's scores and its end.
+    std::vector<study::CrossPlayer> players(2);
+    players[0].name = "Moreau, Jean";
+    players[1].name = "Varga, Anna";
+    study::KnockoutMatch m;
+    m.a = 0;
+    m.b = 1;
+    study::KnockoutPart first, second;
+    first.a  = 1;
+    first.b  = 1;
+    second.a = 1.5;
+    second.b = 0.5;
+    m.parts  = {first, second};
+    CHECK(partScores(m, true) == "1 · 1½");
+    CHECK(partScores(m, false) == "1 · ½");
+    m.qualified = 0;
+    m.how       = study::Qualified::TieBreaks;
+    CHECK(qualifiedText(m, players) == "Moreau, Jean goes through on the tie-breaks");
+    m.qualified = 1;
+    m.how       = study::Qualified::Armageddon;
+    CHECK(qualifiedText(m, players) == "The armageddon drawn: Varga, Anna, with Black, goes through");
+    m.how = study::Qualified::NotYet;
+    CHECK(qualifiedText(m, players) == "Not finished");
+    // A broadcast's games giving teams: a team event, its boards and teams read; the rounds kept too.
+    const std::string event = "League 2026";
+    const auto teamGame     = [&](const std::string& round, const std::string& white, const std::string& black,
+                                  const std::string& result, const std::string& wt, const std::string& bt) {
+        return game(event, round, white, black, result, 2400, 2380,
+                    fmt::format("[WhiteTeam \"{}\"]\n[BlackTeam \"{}\"]\n", wt, bt));
+    };
+    auto saved = databaseOf("ct-team-broadcasts",
+                            {teamGame("1.1", "Arslan, Deniz", "Fujita, Ren", "1-0", "Ankara", "Osaka"),
+                             teamGame("1.2", "Diallo, Awa", "Borg, Ingrid", "1/2-1/2", "Osaka", "Ankara"),
+                             teamGame("1.3", "Castro, Mateo", "Eriksen, Jonas", "0-1", "Ankara", "Osaka")});
+    std::vector<lichess::BroadcastGame> followed;
+    for (const auto& [white, black, wt, bt, board] :
+         {std::tuple{"Fujita, Ren", "Borg, Ingrid", "Osaka", "Ankara", "1"},
+          std::tuple{"Arslan, Deniz", "Diallo, Awa", "Ankara", "Osaka", "2"}}) {
+        lichess::BroadcastGame g;
+        g.url    = std::string("https://lichess.org/broadcast/league/round-2/") + board;
+        g.white  = white;
+        g.black  = black;
+        g.result = "*";
+        g.round  = "2";
+        g.board  = board;
+        g.pgn    = teamGame(std::string("2.") + board, white, black, "*", wt, bt);
+        followed.push_back(g);
+    }
+    const auto snap = saved->snapshot();
+    const auto list = listOf(snap);
+    REQUIRE(list.tournaments.size() == 1);
+    CHECK(list.tournaments[0].shape.system.system == study::TournamentSystem::Team);
+    std::atomic<bool> cancel{false};
+    const auto earlier = study::tournamentGames(*snap, list.tournaments[0].ref, cancel);
+    const auto live    = liveCrosstableInput(followed, snap.get(), earlier);
+    CHECK(live.teamEvent());
+    CHECK(live.teams == std::vector<std::string>{"Osaka", "Ankara"});
+    REQUIRE(live.games.size() == 5);
+    CHECK(live.games[1].board == 2);
+    const auto teams = study::makeTeamTable(live.players, live.games, live.teams);
+    REQUIRE(teams.matches.size() == 2);
+    CHECK(teams.matches[0].round == 1);
+    CHECK(teams.matches[0].first == 1);  // Ankara: White on board 1
+    CHECK(teams.matches[0].first_points == 1.5);
+    CHECK(teams.matches[1].unknown == 2);
+    CHECK_FALSE(teams.matches[1].decided());
 }
 
 TEST_CASE("crosstables: Ctrl+K's names; the games missing found in another database and copied in") {

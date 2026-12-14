@@ -4,7 +4,10 @@
 // the list, Esc going back. A round robin's crosstable has a cell for each opponent, a Swiss's one for each round
 // ("4b½": against no. 4, with Black, a draw); then the points, FIDE's tie-breaks (a click on a heading changes them,
 // kept for the tournament), the performance and the rating change. What is wrong with the data is said above it, one
-// click each. A followed broadcast's crosstable takes the place of its mosaic (view_broadcast_mosaic.cpp).
+// click each. A followed broadcast's crosstable takes the place of its mosaic (view_broadcast_mosaic.cpp). A team
+// event's (#164, mockup M32, Teams) has four tabs: its teams' standings (a team chosen, its matches and players under
+// them), its matches board by board, each board's players, its players' crosstable; a knockout's, its bracket (a
+// column a round, a card a match, the match chosen part by part with its games) and its players' crosstable.
 
 #include <algorithm>
 #include <chrono>
@@ -119,6 +122,35 @@ std::string listed(const std::vector<std::string>& items) {
 }
 
 bool resultKnown(char r) { return r == '1' || r == '0' || r == '='; }
+
+// A side's dot before a player's name (#164): white, or black, as the board's men.
+void colourDot(bool white) {
+    const float r   = ImGui::GetTextLineHeight() * 0.22f;
+    const auto pos  = ImGui::GetCursorScreenPos();
+    const ImVec2 at = ImVec2(pos.x + r + px(1), pos.y + ImGui::GetTextLineHeight() * 0.5f);
+    auto* dl        = ImGui::GetWindowDrawList();
+    dl->AddCircleFilled(at, r, white ? IM_COL32(245, 245, 240, 255) : IM_COL32(30, 30, 34, 255));
+    dl->AddCircle(at, r, IM_COL32(128, 128, 128, 255), 0, px(1));
+    ImGui::Dummy(ImVec2(r * 2 + px(2), ImGui::GetTextLineHeight()));
+    ImGui::SameLine(0, px(5));
+}
+
+// Up, Down, Page Up and Page Down on a list of `count` lines: `row` moved; true when it moved. The keys taken from the
+// navigation while the list has them.
+bool listKeys(const char* owner, std::size_t& row, std::size_t count) {
+    if (count == 0) return false;
+    const auto id = ImGui::GetID(owner);
+    for (const auto key : {ImGuiKey_UpArrow, ImGuiKey_DownArrow, ImGuiKey_PageUp, ImGuiKey_PageDown, ImGuiKey_Enter,
+                           ImGuiKey_KeypadEnter})
+        ImGui::SetKeyOwner(key, id);
+    const auto before = row;
+    if (ImGui::IsKeyPressed(ImGuiKey_DownArrow)) row = std::min(row + 1, count - 1);
+    if (ImGui::IsKeyPressed(ImGuiKey_UpArrow) && row > 0) --row;
+    if (ImGui::IsKeyPressed(ImGuiKey_PageDown)) row = std::min(row + 20, count - 1);
+    if (ImGui::IsKeyPressed(ImGuiKey_PageUp)) row = row > 20 ? row - 20 : 0;
+    row = std::min(row, count - 1);
+    return row != before;
+}
 
 // A line of what is wrong with the data: an icon, a title in its tone, its explanation.
 void issueLine(ui::Icon icon, ImU32 tone, const std::string& title, const std::string& text) {
@@ -243,6 +275,20 @@ void App::pollTournaments() {
                 }
             crosstable_request_.reset();
         }
+    }
+    // Ctrl+K "Crosstable of this tournament" (#164), once its database's list is made.
+    if (crosstable_of_game_) {
+        auto& s           = shelf();
+        const auto wanted = *crosstable_of_game_;
+        bool found        = false;
+        for (std::size_t i = 0; i < s.entries().size(); ++i) {
+            if (s.entries()[i].folder != wanted.first) continue;
+            found            = true;
+            const auto* kept = tournamentsOf(i, false);
+            const auto db    = s.open(i);
+            if (kept && db && kept->generation == db->snapshot()->generation()) openCrosstableOfGame(i, wanted.second);
+        }
+        if (!found) crosstable_of_game_.reset();
     }
     // The next list asked for.
     if (db_tournaments_job_.idle() && !tournaments_wanted_.empty()) {
@@ -457,23 +503,19 @@ void App::drawTournamentList(std::size_t database) {
                 const auto settings = crosstableStore().get(crosstablePlace(entry.folder, e.key));
                 const auto system   = settings.system.value_or(e.shape.system);
                 std::string said    = systemName(system);
-                if (system.system == study::TournamentSystem::Team ||
-                    system.system == study::TournamentSystem::Knockout)
-                    said = trf("{}: in a later version", said);
-                else if (e.shape.uncertain && !settings.system)
-                    said += " ?";
-                const bool later = system.system == study::TournamentSystem::Team ||
-                                   system.system == study::TournamentSystem::Knockout;
-                if (later) {
-                    cellText(said, std::nullopt, true);
-                } else {
-                    if (ImGui::SmallButton(fmt::format("{}##system", said).c_str())) system_menu = i;
-                    if (ImGui::IsItemHovered())
-                        ImGui::SetTooltip("%s", settings.system ? TR("Chosen by you: a click changes it.")
-                                                : e.shape.uncertain
-                                                    ? TR("Guessed, uncertain: a click chooses it.")
-                                                    : TR("Guessed from its games: a click changes it."));
-                }
+                if (e.shape.uncertain && !settings.system) said += " ?";
+                // A team event and a knockout (#164) said as the others, their own crosstables opening.
+                if (ImGui::SmallButton(fmt::format("{}##system", said).c_str())) system_menu = i;
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("%s", settings.system ? TR("Chosen by you: a click changes it.")
+                                            : e.shape.system.system == study::TournamentSystem::Team
+                                                ? TR("Read from its games' teams (WhiteTeam, BlackTeam): a click "
+                                                     "changes it.")
+                                            : e.shape.system.system == study::TournamentSystem::Knockout
+                                                ? TR("Guessed from its games: matches of several games between two "
+                                                     "players in a round. A click changes it.")
+                                            : e.shape.uncertain ? TR("Guessed, uncertain: a click chooses it.")
+                                                                : TR("Guessed from its games: a click changes it."));
                 ImGui::TableNextColumn();
                 ImGui::Text("%u", e.shape.players);
                 ImGui::TableNextColumn();
@@ -503,8 +545,9 @@ void App::drawTournamentList(std::size_t database) {
     if (rows.empty()) ImGui::TextDisabled("%s", TR("No tournament matches."));
     ImGui::PushTextWrapPos();
     ImGui::TextDisabled("%s", TR("A tournament: the games of one event, its site and year. Its system is guessed (a "
-                                 "round robin when each played each, Swiss otherwise); a click on it changes it. A "
-                                 "click on a tournament, or Enter, opens its crosstable; Esc goes back."));
+                                 "round robin when each played each, a team event when its games give teams, a "
+                                 "knockout for matches of several games, Swiss otherwise); a click on it changes it. "
+                                 "A click on a tournament, or Enter, opens its crosstable; Esc goes back."));
     ImGui::PopTextWrapPos();
 
     // The system chosen.
@@ -528,6 +571,8 @@ void App::drawTournamentList(std::size_t database) {
             item({study::TournamentSystem::RoundRobin, 1});
             item({study::TournamentSystem::RoundRobin, 2});
             item({study::TournamentSystem::Swiss, 1});
+            item({study::TournamentSystem::Knockout, 1});
+            if (e.shape.system.system == study::TournamentSystem::Team) item({study::TournamentSystem::Team, 1});
             if (settings.system) {
                 ImGui::Separator();
                 if (ImGui::MenuItem(trf("As guessed: {}", systemName(e.shape.system)).c_str())) {
@@ -570,6 +615,7 @@ void App::openCrosstable(std::size_t database, const std::string& key) {
     v.entry     = *it;
     v.title     = tournamentLabel(*kept->snapshot, *it);
     v.settings  = crosstableStore().get(crosstablePlace(v.folder, key));
+    if (crosstable_tab_request_ >= 0) v.view.tab = std::exchange(crosstable_tab_request_, -1);  // --focus
     crosstable_ = std::move(v);
     if (crosstable_undo_folder_ != crosstable_->folder) {
         crosstable_undo_.clear();
@@ -612,10 +658,12 @@ void App::startCrosstable() {
     c.snapshot          = snapshot;
     c.generation        = snapshot->generation();
     c.cancel            = std::make_shared<std::atomic<bool>>(false);
-    c.job = std::async(std::launch::async, [snapshot, ref = c.entry.ref, cancel = c.cancel, list = fideList()] {
+    // A knockout's games read whole: the sides' clocks tell an armageddon (#164).
+    const bool clocks = c.settings.system.value_or(c.entry.shape.system).system == study::TournamentSystem::Knockout;
+    c.job = std::async(std::launch::async, [snapshot, ref = c.entry.ref, cancel = c.cancel, list = fideList(), clocks] {
         study::enterBackground();
         const auto ids = study::tournamentGames(*snapshot, ref, *cancel);
-        return study::tournamentInput(*snapshot, ids, list.get());
+        return study::tournamentInput(*snapshot, ids, list.get(), clocks);
     });
 }
 
@@ -677,6 +725,20 @@ void App::remakeCrosstable() {
     options.year   = c.input->year;
     options.team   = c.input->team;
     c.table        = study::makeCrosstable(c.input->players, c.input->games, options);
+    // A team event's matches and standings, a knockout's bracket (#164): its games with the results set by hand of
+    // those without one (the games the crosstable adds for a game missing come after them, left out).
+    c.teams.reset();
+    c.knockout.reset();
+    const auto kind = c.table.system.system;
+    if (kind == study::TournamentSystem::Team || kind == study::TournamentSystem::Knockout) {
+        const auto n = std::min(c.table.games.size(), c.input->games.size());
+        const std::vector<study::CrossGame> games(c.table.games.begin(),
+                                                  c.table.games.begin() + static_cast<std::ptrdiff_t>(n));
+        if (kind == study::TournamentSystem::Team)
+            c.teams = study::makeTeamTable(c.input->players, games, c.input->teams);
+        else
+            c.knockout = study::makeKnockout(c.input->players, games);
+    }
 }
 
 void App::keepCrosstableSettings() {
@@ -806,7 +868,8 @@ void App::drawCrossTiebreakLine(const study::Crosstable& table, bool& open, int&
     }
 }
 
-App::CrossClicks App::drawCrossTable(const study::Crosstable& table, bool all, bool live) {
+App::CrossClicks App::drawCrossTable(const study::Crosstable& table, bool all, bool live,
+                                     const study::TeamTable* teams) {
     CrossClicks clicks;
     // A Swiss's, and a team event's or a knockout's (each game in its player's row), by round.
     const bool swiss = table.system.system != study::TournamentSystem::RoundRobin;
@@ -820,7 +883,7 @@ App::CrossClicks App::drawCrossTable(const study::Crosstable& table, bool all, b
     const bool accent = swiss && rows.size() < table.rows.size();
     const int middle  = swiss ? std::max(table.rounds, 1) : static_cast<int>(rows.size());
     const int tbs     = static_cast<int>(table.tiebreaks.size());
-    const int first   = swiss ? 4 : 3;  // place, (number), player, Elo
+    const int first   = (swiss ? 4 : 3) + (teams ? 1 : 0);  // place, (number), player, (team), Elo
     // A tie-break's column with quarters (a Sonneborn-Berger of a double round robin): two decimals all along it.
     std::vector<bool> decimals(static_cast<std::size_t>(tbs), false);
     for (const auto& row : table.rows)
@@ -845,6 +908,7 @@ App::CrossClicks App::drawCrossTable(const study::Crosstable& table, bool all, b
     ImGui::TableSetupColumn(TR("Pl."), ImGuiTableColumnFlags_WidthFixed);
     if (swiss) ImGui::TableSetupColumn(TR("No."), ImGuiTableColumnFlags_WidthFixed);
     ImGui::TableSetupColumn(TR("Player"), ImGuiTableColumnFlags_WidthFixed, px(210));
+    if (teams) ImGui::TableSetupColumn(TR("Team"), ImGuiTableColumnFlags_WidthFixed, px(150));
     ImGui::TableSetupColumn(TR("Elo"), ImGuiTableColumnFlags_WidthFixed);
     std::vector<std::string> middle_names;
     for (int k = 0; k < middle; ++k) {
@@ -985,6 +1049,11 @@ App::CrossClicks App::drawCrossTable(const study::Crosstable& table, bool all, b
                     ImGui::SameLine(0, px(6));
                     ImGui::TextDisabled("%s", fed.c_str());
                 }
+            }
+            if (teams) {
+                ImGui::TableNextColumn();
+                const auto team = row.player < teams->team_of.size() ? teams->team_of[row.player] : study::NO_TEAM;
+                if (team < teams->teams.size()) cellText(teams->teams[team], std::nullopt, true);
             }
             ImGui::TableNextColumn();
             if (player.elo > 0) ImGui::Text("%d", player.elo);
@@ -1162,8 +1231,15 @@ void App::drawStudyCrosstable() {
     {
         std::vector<std::string> parts;
         parts.push_back(systemName(t.system));
-        parts.push_back(trn("{} player", "{} players", t.players.size(), t.players.size()));
-        if (t.rounds > 0) parts.push_back(trn("{} round", "{} rounds", t.rounds, t.rounds));
+        if (c.teams) {  // a team event's teams and boards (#164)
+            parts.push_back(trn("{} team", "{} teams", c.teams->rows.size(), c.teams->rows.size()));
+            if (c.teams->rounds > 0) parts.push_back(trn("{} round", "{} rounds", c.teams->rounds, c.teams->rounds));
+            if (c.teams->board_count > 0)
+                parts.push_back(trn("{} board", "{} boards", c.teams->board_count, c.teams->board_count));
+        } else {
+            parts.push_back(trn("{} player", "{} players", t.players.size(), t.players.size()));
+            if (t.rounds > 0) parts.push_back(trn("{} round", "{} rounds", t.rounds, t.rounds));
+        }
         if (t.mean_elo > 0) parts.push_back(trf("mean Elo {}", t.mean_elo));
         if (swiss && !c.all && t.rows.size() > 10) parts.push_back(TR("the first ten"));
         std::string line;
@@ -1220,11 +1296,33 @@ void App::drawStudyCrosstable() {
         const auto* r = t.rowOf(p);
         return r ? trf("no. {}", r->start) : std::string("?");
     };
-    if (t.system.system == study::TournamentSystem::Team || t.system.system == study::TournamentSystem::Knockout) {
-        issueLine(ui::Icon::Info, ImGui::GetColorU32(ImGuiCol_Text),
-                  t.system.system == study::TournamentSystem::Team ? TR("A team event: its crosstable comes later.")
-                                                                   : TR("A knockout: its crosstable comes later."),
-                  TR("Below, each player's points and games, round by round."));
+    // A team event's games without two teams, a knockout's without a round: left out, said, one click to see them
+    // (#164).
+    if (const auto* left = c.teams      ? &c.teams->left_out
+                           : c.knockout ? &c.knockout->left_out
+                                        : nullptr;
+        left && !left->empty()) {
+        const auto n = left->size();
+        issueLine(ui::Icon::Info, ui::WARN,
+                  c.teams ? trn("{} game without a team, left out of the crosstable",
+                                "{} games without a team, left out of the crosstable", n, ui::exactCount(n))
+                          : trn("{} game without a round, left out of the bracket",
+                                "{} games without a round, left out of the bracket", n, ui::exactCount(n)),
+                  c.teams ? TR("Their headers give no WhiteTeam and BlackTeam of two teams; they stay in the players' "
+                               "crosstable.")
+                          : TR("Their Round tag tells no round; they stay in the players' crosstable."));
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("See them"))) {
+            std::vector<study::GameId> ids;
+            for (const auto g : *left)
+                if (g < t.games.size() && t.games[g].ref != UINT64_MAX) ids.push_back(t.games[g].ref);
+            std::sort(ids.begin(), ids.end());
+            db_only_        = std::move(ids);
+            db_only_said_   = c.teams ? TR("games without a team") : TR("games without a round");
+            db_tournaments_ = false;
+            leaveCrosstable();
+            return;
+        }
     }
     if (!t.missing.empty()) {
         std::vector<std::string> games;
@@ -1506,11 +1604,13 @@ void App::drawStudyCrosstable() {
     }
     ImGui::Dummy(ImVec2(0, px(2)));
 
-    // The tie-breaks, then the table.
+    // The tie-breaks, then the table; a team event's and a knockout's tabs (#164).
     bool menu = false;
     int which = -1;
     if (t.system.system == study::TournamentSystem::RoundRobin || swiss) drawCrossTiebreakLine(t, menu, which);
-    const auto clicks = drawCrossTable(t, c.all || !swiss, false);
+    const auto clicks = c.teams      ? drawTeamEvent(*c.teams, t, c.view, false)
+                        : c.knockout ? drawKnockout(*c.knockout, t, c.view, false)
+                                     : drawCrossTable(t, c.all || !swiss, false);
     if (clicks.tiebreak) {
         menu  = true;
         which = *clicks.tiebreak;
@@ -1533,8 +1633,9 @@ void App::drawStudyCrosstable() {
         ImGui::EndPopup();
     }
     ImGui::PushTextWrapPos();
-    ImGui::TextDisabled("%s", swiss
-                                  ? TR("“4b½”: against no. 4, with Black, a draw; “+” and “−” forfeits. In the accent "
+    if (!c.teams && !c.knockout)
+        ImGui::TextDisabled("%s",
+                            swiss ? TR("“4b½”: against no. 4, with Black, a draw; “+” and “−” forfeits. In the accent "
                                        "colour, the games between the players shown. A click on a game opens it, on "
                                        "a name their dossier, on a tie-break's heading changes the tie-breaks, kept "
                                        "for this tournament. The start numbers follow the ratings.")
@@ -1649,6 +1750,607 @@ void App::drawStudyCrosstable() {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// A team event's and a knockout's crosstables (#164, mockup M32, Teams)
+
+bool App::drawEventTabs(EventView& view, bool team) {
+    const char* team_tabs[] = {TR("Teams"), TR("Matches"), TR("Boards"), TR("Players")};
+    const char* ko_tabs[]   = {TR("Bracket"), TR("Players")};
+    const int count         = team ? 4 : 2;
+    view.tab                = std::clamp(view.tab, 0, count - 1);
+    int chosen              = segments("##event_tabs", team ? team_tabs : ko_tabs, count, view.tab);
+    if (!ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup))
+        for (int k = 0; k < count; ++k)
+            if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) chosen = k;
+    ImGui::SameLine(0, px(10));
+    ImGui::TextDisabled("%s", team ? TR("Alt+1 to Alt+4") : TR("Alt+1, Alt+2"));
+    if (chosen == view.tab) return false;
+    view.tab    = chosen;
+    view.scroll = true;
+    return true;
+}
+
+App::CrossClicks App::drawTeamEvent(const study::TeamTable& teams, const study::Crosstable& table, EventView& view,
+                                    bool live) {
+    const ui::TopicRegion topic(guide::topics::TeamEvents);
+    CrossClicks clicks;
+    drawEventTabs(view, true);
+    const bool keys    = !ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup);
+    const float line   = ImGui::GetTextLineHeightWithSpacing();
+    const float help_h = line * 2.4f;
+    const auto name = [&](uint32_t p) { return p < table.players.size() ? table.players[p].name : std::string("?"); };
+    const auto team = [&](uint32_t k) { return k < teams.teams.size() ? teams.teams[k] : std::string("?"); };
+    const auto withElo = [&](uint32_t p) {
+        return p < table.players.size() && table.players[p].elo > 0 ? trf("{} ({})", name(p), table.players[p].elo)
+                                                                    : name(p);
+    };
+    const auto help = [&](const char* text) {
+        ImGui::PushTextWrapPos();
+        ImGui::TextDisabled("%s", text);
+        ImGui::PopTextWrapPos();
+    };
+    const auto perfTip = [&](const study::BoardRow& b) {
+        if (!b.performance || !ImGui::IsItemHovered()) return;
+        const double share = b.rated ? b.rated_points / b.rated : 0;
+        ImGui::SetTooltip(
+            "%s", trf("The opponents' average {} over {} games, {} %: {} (FIDE's table).", b.opponents_rating, b.rated,
+                      static_cast<int>(std::lround(share * 100)),
+                      *b.performance >= b.opponents_rating ? fmt::format("+{}", *b.performance - b.opponents_rating)
+                                                           : fmt::format("−{}", b.opponents_rating - *b.performance))
+                      .c_str());
+    };
+    // The games of the Matches tab, match after match: each game's place among them.
+    std::vector<uint32_t> listed;
+    for (const auto& m : teams.matches) listed.insert(listed.end(), m.games.begin(), m.games.end());
+    const auto showMatch = [&](std::size_t match) {
+        std::size_t at = 0;
+        for (std::size_t m = 0; m < match && m < teams.matches.size(); ++m) at += teams.matches[m].games.size();
+        view.tab      = 1;
+        view.game_row = at;
+        view.scroll   = true;
+    };
+    constexpr auto flags = ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV |
+                           ImGuiTableFlags_SizingFixedFit;
+
+    if (view.tab == 0) {
+        // The standings: a team chosen (a click, or the arrows), its matches and players under them.
+        const auto& rows = teams.rows;
+        if (rows.empty()) {
+            ImGui::TextDisabled("%s", TR("No match between two teams."));
+            return clicks;
+        }
+        view.team_row     = std::min(view.team_row, rows.size() - 1);
+        bool moved        = keys && listKeys("##team_keys", view.team_row, rows.size());
+        const float row_h = ImGui::GetTextLineHeight() + ImGui::GetStyle().CellPadding.y * 2;
+        const float standings_h =
+            std::min(row_h * (static_cast<float>(rows.size()) + 1) + px(6), ImGui::GetContentRegionAvail().y * 0.45f);
+        if (ImGui::BeginTable("##team_standings", 8, flags, ImVec2(0, standings_h))) {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(TR("Pl."), ImGuiTableColumnFlags_WidthFixed);
+            ImGui::TableSetupColumn(TR("Team"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn(TR("Matches"), ImGuiTableColumnFlags_WidthFixed, px(70));
+            ImGui::TableSetupColumn(TR("Points"), ImGuiTableColumnFlags_WidthFixed, px(64));
+            ImGui::TableSetupColumn(TR("Board pts"), ImGuiTableColumnFlags_WidthFixed, px(76));
+            ImGui::TableSetupColumn(TR("SB"), ImGuiTableColumnFlags_WidthFixed, px(60));
+            ImGui::TableSetupColumn(TR("+ = −"), ImGuiTableColumnFlags_WidthFixed, px(70));
+            ImGui::TableSetupColumn(TR("Players"), ImGuiTableColumnFlags_WidthFixed, px(64));
+            ImGui::TableNextRow(ImGuiTableRowFlags_Headers);
+            const char* tips[] = {nullptr,
+                                  nullptr,
+                                  TR("The matches played, their result known."),
+                                  TR("Match points: 2 a match won, 1 drawn, 0 lost. Other programs call them team "
+                                     "points."),
+                                  TR("Board points: the points of the team's games, also called game points."),
+                                  TR("The teams' Sonneborn-Berger: each opponent's match points times the board points "
+                                     "scored against it, added up. It breaks a tie on match points and board points."),
+                                  TR("Matches won, drawn and lost."),
+                                  TR("The players who played for the team.")};
+            for (int col = 0; col < 8; ++col) {
+                ImGui::TableSetColumnIndex(col);
+                ImGui::TableHeader(ImGui::TableGetColumnName(col));
+                if (tips[col] && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tips[col]);
+            }
+            for (std::size_t r = 0; r < rows.size(); ++r) {
+                const auto& row = rows[r];
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::PushID(static_cast<int>(r));
+                const bool chosen = r == view.team_row;
+                const auto pos    = ImGui::GetCursorPos();
+                if (ImGui::Selectable("##team", chosen,
+                                      ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap))
+                    view.team_row = r;
+                if (chosen && (moved || view.scroll)) ImGui::SetScrollHereY();
+                ImGui::SameLine();
+                ImGui::SetCursorPos(pos);
+                ImGui::TextDisabled("%s", row.place_from == row.place_to
+                                              ? std::to_string(row.place_from).c_str()
+                                              : fmt::format("{}–{}", row.place_from, row.place_to).c_str());
+                ImGui::TableNextColumn();
+                cellText(team(row.team));
+                ImGui::TableNextColumn();
+                ImGui::Text("%d", row.played);
+                ImGui::TableNextColumn();
+                {
+                    const auto text = std::to_string(row.match_points) + (row.undecided ? "?" : "");
+                    if (row.undecided) {
+                        ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", text.c_str());
+                        if (ImGui::IsItemHovered())
+                            ImGui::SetTooltip("%s", TR("A match is not decided: results are missing from the "
+                                                       "database, or the games are being played."));
+                    } else {
+                        ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+                        ImGui::TextUnformatted(text.c_str());
+                        ImGui::PopFont();
+                    }
+                }
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(pointsText(row.game_points, row.unknown).c_str());
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(
+                    (tiebreakValue(study::Tiebreak::SonnebornBerger, row.sb) + (row.undecided ? "?" : "")).c_str());
+                ImGui::TableNextColumn();
+                ImGui::TextDisabled("%s", fmt::format("{} {} {}", row.won, row.drawn, row.lost).c_str());
+                ImGui::TableNextColumn();
+                int players = 0;
+                for (const auto t : teams.team_of) players += t == row.team;
+                ImGui::TextDisabled("%d", players);
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        view.scroll = false;
+        // The team chosen: its matches beside its players.
+        const auto& chosen = rows[view.team_row];
+        ImGui::Dummy(ImVec2(0, px(4)));
+        ImGui::TextUnformatted(team(chosen.team).c_str());
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", TR("· its matches and its players; a click on a match shows its games"));
+        const float avail_h = ImGui::GetContentRegionAvail().y - help_h;
+        const float half    = (ImGui::GetContentRegionAvail().x - px(12)) * 0.5f;
+        if (ImGui::BeginTable("##team_matches", 4, flags, ImVec2(half, std::max(avail_h, line * 3)))) {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(TR("Round"), ImGuiTableColumnFlags_WidthFixed, px(54));
+            ImGui::TableSetupColumn(TR("Against"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn(TR("Score"), ImGuiTableColumnFlags_WidthFixed, px(64));
+            ImGui::TableSetupColumn(TR("Points"), ImGuiTableColumnFlags_WidthFixed, px(52));
+            ImGui::TableHeadersRow();
+            for (const auto m : chosen.matches) {
+                const auto& match = teams.matches[m];
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::PushID(static_cast<int>(m));
+                const auto pos = ImGui::GetCursorPos();
+                if (ImGui::Selectable("##match", false,
+                                      ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap))
+                    showMatch(m);
+                ImGui::SameLine();
+                ImGui::SetCursorPos(pos);
+                ImGui::TextDisabled("%s", match.round > 0 ? std::to_string(match.round).c_str() : "?");
+                ImGui::TableNextColumn();
+                cellText(team(match.opponentOf(chosen.team)));
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(matchScore(match.pointsOf(chosen.team),
+                                                  match.pointsOf(match.opponentOf(chosen.team)), match.unknown)
+                                           .c_str());
+                ImGui::TableNextColumn();
+                if (const auto mp = match.matchPoints(chosen.team))
+                    ImGui::Text("%d", *mp);
+                else
+                    ImGui::TextDisabled("?");
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        ImGui::SameLine(0, px(12));
+        if (ImGui::BeginTable("##team_players", 6, flags, ImVec2(half, std::max(avail_h, line * 3)))) {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(TR("Board"), ImGuiTableColumnFlags_WidthFixed, px(48));
+            ImGui::TableSetupColumn(TR("Player"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn(TR("Elo"), ImGuiTableColumnFlags_WidthFixed, px(44));
+            ImGui::TableSetupColumn(TR("Games"), ImGuiTableColumnFlags_WidthFixed, px(48));
+            ImGui::TableSetupColumn(TR("Pts"), ImGuiTableColumnFlags_WidthFixed, px(40));
+            ImGui::TableSetupColumn(TR("Perf."), ImGuiTableColumnFlags_WidthFixed, px(48));
+            ImGui::TableHeadersRow();
+            int k = 0;
+            for (const auto& b : teams.boards) {
+                if (b.team != chosen.team) continue;
+                ImGui::TableNextRow();
+                ImGui::PushID(k++);
+                ImGui::TableNextColumn();
+                ImGui::TextDisabled("%d", b.board);
+                ImGui::TableNextColumn();
+                const auto who = name(b.player);
+                if (ImGui::Selectable(who.c_str(), false, 0, ImVec2(ImGui::CalcTextSize(who.c_str()).x, 0)))
+                    clicks.player = b.player;
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("A click opens their dossier."));
+                ImGui::TableNextColumn();
+                if (b.player < table.players.size() && table.players[b.player].elo > 0)
+                    ImGui::Text("%d", table.players[b.player].elo);
+                ImGui::TableNextColumn();
+                ImGui::Text("%d", b.games);
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(pointsText(b.points, b.unknown).c_str());
+                ImGui::TableNextColumn();
+                if (b.performance) ImGui::Text("%d", *b.performance);
+                perfTip(b);
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        help(live ? TR("Match points 2, 1, 0, then board points, then the teams' Sonneborn-Berger. A click on a team, "
+                       "or the arrows, shows its matches and players. Lichess's own team standings stay beside.")
+                  : TR("Match points 2, 1, 0, then board points, then the teams' Sonneborn-Berger. A click on a team, "
+                       "or the arrows, shows its matches and players."));
+        return clicks;
+    }
+
+    if (view.tab == 1) {
+        // The matches, round by round, their games board by board: the first team's player on the left.
+        struct Line {
+            int kind          = 0;  // 0 a round, 1 a match, 2 a game
+            std::size_t match = 0;
+            uint32_t game     = 0;
+            std::size_t row   = 0;  // a game's place among the games
+        };
+        std::vector<Line> lines;
+        int round       = -1;
+        std::size_t row = 0;
+        for (std::size_t m = 0; m < teams.matches.size(); ++m) {
+            const auto& match = teams.matches[m];
+            if (match.round != round) {
+                round = match.round;
+                lines.push_back({0, m, 0, 0});
+            }
+            lines.push_back({1, m, 0, 0});
+            for (const auto g : match.games) lines.push_back({2, m, g, row++});
+        }
+        if (listed.empty()) {
+            ImGui::TextDisabled("%s", TR("No match between two teams."));
+            return clicks;
+        }
+        view.game_row    = std::min(view.game_row, listed.size() - 1);
+        const bool moved = keys && listKeys("##match_keys", view.game_row, listed.size());
+        if (keys && keyboard::enterPressed()) clicks.game = listed[view.game_row];
+        std::size_t at_line = 0;
+        for (std::size_t k = 0; k < lines.size(); ++k)
+            if (lines[k].kind == 2 && lines[k].row == view.game_row) at_line = k;
+        if (ImGui::BeginTable("##team_games", 4, flags, ImVec2(0, -help_h))) {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(TR("Board"), ImGuiTableColumnFlags_WidthFixed, px(56));
+            ImGui::TableSetupColumn(TR("Player"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn(TR("Result"), ImGuiTableColumnFlags_WidthFixed, px(70));
+            ImGui::TableSetupColumn(TR("Opponent"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableHeadersRow();
+            ImGuiListClipper clipper;
+            clipper.Begin(static_cast<int>(lines.size()));
+            clipper.IncludeItemByIndex(static_cast<int>(at_line));
+            while (clipper.Step())
+                for (int k = clipper.DisplayStart; k < clipper.DisplayEnd; ++k) {
+                    const auto& l     = lines[static_cast<std::size_t>(k)];
+                    const auto& match = teams.matches[l.match];
+                    ImGui::TableNextRow();
+                    ImGui::PushID(k);
+                    if (l.kind == 0) {
+                        ImGui::TableSetColumnIndex(1);
+                        ImGui::TextDisabled(
+                            "%s", match.round > 0 ? trf("Round {}", match.round).c_str() : TR("Round not known"));
+                    } else if (l.kind == 1) {
+                        ImGui::TableSetColumnIndex(1);
+                        ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+                        cellText(team(match.first));
+                        ImGui::TableNextColumn();
+                        const auto score = matchScore(match.first_points, match.second_points, match.unknown);
+                        ImGui::SetCursorPosX(
+                            ImGui::GetCursorPosX() +
+                            std::max(0.0f,
+                                     (ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(score.c_str()).x) * 0.5f));
+                        ImGui::TextUnformatted(score.c_str());
+                        ImGui::TableNextColumn();
+                        cellText(team(match.second));
+                        ImGui::PopFont();
+                    } else {
+                        const auto& g      = table.games[l.game];
+                        const bool first_w = g.white_team == match.first;
+                        const auto mine    = first_w ? g.white : g.black;
+                        const auto theirs  = first_w ? g.black : g.white;
+                        const bool chosen  = l.row == view.game_row;
+                        ImGui::TableNextColumn();
+                        const auto pos = ImGui::GetCursorPos();
+                        if (ImGui::Selectable(
+                                "##game", chosen,
+                                ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap)) {
+                            view.game_row = l.row;
+                            clicks.game   = l.game;
+                        }
+                        // Its board in the match: the Board tag's, else the round's, counted from the match's first.
+                        int board = 0;
+                        for (std::size_t q = 0; q < match.games.size() && q < match.boards.size(); ++q)
+                            if (match.games[q] == l.game) board = match.boards[q];
+                        if (ImGui::IsItemHovered())
+                            ImGui::SetTooltip("%s", trf("Board {}: {} (White) – {} (Black). Enter, or a click, opens "
+                                                        "the game.",
+                                                        board, name(g.white), name(g.black))
+                                                        .c_str());
+                        if (chosen && (moved || view.scroll)) ImGui::SetScrollHereY();
+                        ImGui::SameLine();
+                        ImGui::SetCursorPos(pos);
+                        ImGui::TextDisabled("%d", board);
+                        ImGui::TableNextColumn();
+                        colourDot(first_w);
+                        cellText(withElo(mine));
+                        ImGui::TableNextColumn();
+                        const char r    = g.result;
+                        const auto text = g.live     ? std::string("●")
+                                          : r == '=' ? std::string("½–½")
+                                          : r == '1' ? std::string(first_w ? "1–0" : "0–1")
+                                          : r == '0' ? std::string(first_w ? "0–1" : "1–0")
+                                                     : std::string("?");
+                        ImGui::SetCursorPosX(
+                            ImGui::GetCursorPosX() +
+                            std::max(0.0f,
+                                     (ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(text.c_str()).x) * 0.5f));
+                        if (g.live)
+                            ImGui::TextColored(LIVE_RED, "%s", text.c_str());
+                        else if (!resultKnown(r))
+                            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::WARN), "%s", text.c_str());
+                        else
+                            ImGui::TextUnformatted(text.c_str());
+                        ImGui::TableNextColumn();
+                        colourDot(!first_w);
+                        cellText(withElo(theirs));
+                    }
+                    ImGui::PopID();
+                }
+            ImGui::EndTable();
+        }
+        view.scroll = false;
+        help(
+            TR("The first team named has White on the first board; the colours alternate board by board, as in the "
+               "games (the dot). The result is said for the player on the left. Enter on a game, or a click, opens "
+               "it on the Board."));
+        return clicks;
+    }
+
+    if (view.tab == 2) {
+        // Each board's players, the best performance first.
+        if (ImGui::BeginTable("##team_boards", 7, flags, ImVec2(0, -help_h))) {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(TR("Board"), ImGuiTableColumnFlags_WidthFixed, px(56));
+            ImGui::TableSetupColumn(TR("Player"), ImGuiTableColumnFlags_WidthFixed, px(230));
+            ImGui::TableSetupColumn(TR("Team"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableSetupColumn(TR("Elo"), ImGuiTableColumnFlags_WidthFixed, px(48));
+            ImGui::TableSetupColumn(TR("Pts"), ImGuiTableColumnFlags_WidthFixed, px(70));
+            ImGui::TableSetupColumn("%", ImGuiTableColumnFlags_WidthFixed, px(44));
+            ImGui::TableSetupColumn(TR("Perf."), ImGuiTableColumnFlags_WidthFixed, px(52));
+            ImGui::TableHeadersRow();
+            int board = 0;
+            for (std::size_t k = 0; k < teams.boards.size(); ++k) {
+                const auto& b = teams.boards[k];
+                ImGui::PushID(static_cast<int>(k));
+                if (b.board != board) {
+                    board = b.board;
+                    ImGui::TableNextRow();
+                    ImGui::TableSetColumnIndex(0);
+                    ImGui::PushFont(ui::titleFont(), ImGui::GetStyle().FontSizeBase);
+                    ImGui::Text("%d", board);
+                    ImGui::PopFont();
+                }
+                ImGui::TableNextRow();
+                ImGui::TableSetColumnIndex(1);
+                const auto who = name(b.player);
+                if (ImGui::Selectable(who.c_str(), false, 0, ImVec2(ImGui::CalcTextSize(who.c_str()).x, 0)))
+                    clicks.player = b.player;
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("A click opens their dossier."));
+                ImGui::TableNextColumn();
+                cellText(b.team == study::NO_TEAM ? std::string() : team(b.team), std::nullopt, true);
+                ImGui::TableNextColumn();
+                if (b.player < table.players.size() && table.players[b.player].elo > 0)
+                    ImGui::Text("%d", table.players[b.player].elo);
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(trf("{} / {}", pointsText(b.points, b.unknown), b.games).c_str());
+                ImGui::TableNextColumn();
+                if (b.games > 0) ImGui::TextDisabled("%d", static_cast<int>(std::lround(100.0 * b.points / b.games)));
+                ImGui::TableNextColumn();
+                if (b.performance) ImGui::Text("%d", *b.performance);
+                perfTip(b);
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        help(
+            TR("Each board's players, the best performance first: FIDE's, over the games against rated opponents. A "
+               "board is the Board tag's, else the round's (“5.2”: board 2), counted from the match's first."));
+        return clicks;
+    }
+
+    // The players' crosstable, with their teams.
+    clicks = drawCrossTable(table, true, live, &teams);
+    help(
+        TR("Each player's games round by round (“4b½”: against no. 4, with Black, a draw), with their team. A click "
+           "on a game opens it, on a name their dossier."));
+    return clicks;
+}
+
+App::CrossClicks App::drawKnockout(const study::KnockoutTable& knockout, const study::Crosstable& table,
+                                   EventView& view, bool live) {
+    const ui::TopicRegion topic(guide::topics::Knockouts);
+    CrossClicks clicks;
+    drawEventTabs(view, false);
+    const float line = ImGui::GetTextLineHeightWithSpacing();
+    const auto help  = [&](const char* text) {
+        ImGui::PushTextWrapPos();
+        ImGui::TextDisabled("%s", text);
+        ImGui::PopTextWrapPos();
+    };
+    if (view.tab == 1) {
+        clicks = drawCrossTable(table, true, live);
+        help(
+            TR("Each player's games round by round, the tie-breaks among them. A click on a game opens it, on a name "
+               "their dossier."));
+        return clicks;
+    }
+    const auto& matches = knockout.matches;
+    if (matches.empty()) {
+        ImGui::TextDisabled("%s", TR("No match: the games' rounds are not known."));
+        return clicks;
+    }
+    const auto name = [&](uint32_t p) { return p < table.players.size() ? table.players[p].name : std::string("?"); };
+    view.match      = std::min(view.match, matches.size() - 1);
+    // The keys: Up and Down within a round, Left and Right to the round before or after (the match its players come
+    // from or go to), Enter opens the match's first game.
+    const bool keys = !ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup);
+    bool moved      = false;
+    if (keys) {
+        const auto id = ImGui::GetID("##bracket_keys");
+        for (const auto key : {ImGuiKey_UpArrow, ImGuiKey_DownArrow, ImGuiKey_LeftArrow, ImGuiKey_RightArrow,
+                               ImGuiKey_Enter, ImGuiKey_KeypadEnter})
+            ImGui::SetKeyOwner(key, id);
+        const auto& now = matches[view.match];
+        if (ImGui::IsKeyPressed(ImGuiKey_DownArrow) && view.match + 1 < matches.size() &&
+            matches[view.match + 1].round == now.round) {
+            ++view.match;
+            moved = true;
+        }
+        if (ImGui::IsKeyPressed(ImGuiKey_UpArrow) && view.match > 0 && matches[view.match - 1].round == now.round) {
+            --view.match;
+            moved = true;
+        }
+        const auto step = [&](bool forward) {
+            const auto at = std::find(knockout.rounds.begin(), knockout.rounds.end(), now.round);
+            if (at == knockout.rounds.end()) return;
+            if (forward ? at + 1 == knockout.rounds.end() : at == knockout.rounds.begin()) return;
+            const int other = forward ? *(at + 1) : *(at - 1);
+            std::optional<std::size_t> to;
+            for (std::size_t k = 0; k < matches.size(); ++k) {
+                const auto& m = matches[k];
+                if (m.round != other) continue;
+                if (!to) to = k;  // the round's first, when no player of the match is there
+                if ((now.a != study::NO_PLAYER && (m.a == now.a || m.b == now.a)) ||
+                    (now.b != study::NO_PLAYER && (m.a == now.b || m.b == now.b))) {
+                    to = k;
+                    break;
+                }
+            }
+            if (to) {
+                view.match = *to;
+                moved      = true;
+            }
+        };
+        if (ImGui::IsKeyPressed(ImGuiKey_RightArrow)) step(true);
+        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow)) step(false);
+        const auto& chosen = matches[view.match];
+        if (keyboard::enterPressed() && !chosen.parts.empty()) clicks.game = chosen.parts.front().games.front();
+    }
+
+    // The match chosen, under the bracket: its parts, each with its score and its games.
+    const auto& chosen   = matches[view.match];
+    const float detail_h = line * (static_cast<float>(std::max<std::size_t>(chosen.parts.size(), 1)) + 1.6f) + px(26);
+    const float help_h   = line * 2.4f;
+    const float column   = px(230);
+    const float bracket  = std::max(line * 4, ImGui::GetContentRegionAvail().y - detail_h - help_h - px(8));
+    ImGui::BeginChild("##ko_bracket", ImVec2(0, bracket), ImGuiChildFlags_None, ImGuiWindowFlags_HorizontalScrollbar);
+    const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows);
+    for (std::size_t r = 0; r < knockout.rounds.size(); ++r) {
+        if (r > 0) ImGui::SameLine(0, px(24));
+        ImGui::BeginGroup();
+        ImGui::TextDisabled("%s", knockoutRoundName(knockout, r).c_str());
+        for (std::size_t k = 0; k < matches.size(); ++k) {
+            const auto& m = matches[k];
+            if (m.round != knockout.rounds[r]) continue;
+            ImGui::PushID(static_cast<int>(k));
+            ui::beginCard("match", ImVec2(column, 0));
+            for (int side = 0; side < 2; ++side) {
+                const auto p = side == 0 ? m.a : m.b;
+                if (m.bye() && side == 1) break;
+                const bool through = m.qualified != study::NO_PLAYER && m.qualified == p;
+                ImGui::PushStyleColor(ImGuiCol_Text, through ? ui::GOOD : ImGui::GetColorU32(ImGuiCol_Text));
+                const auto score  = m.bye() ? std::string(TR("bye")) : partScores(m, side == 0);
+                const float w     = ImGui::CalcTextSize(score.c_str()).x;
+                const float room  = ImGui::GetContentRegionAvail().x - w - px(8);
+                std::string shown = name(p);
+                if (ImGui::CalcTextSize(shown.c_str()).x > room) {
+                    while (!shown.empty() && ImGui::CalcTextSize((shown + "…").c_str()).x > room) {
+                        while (!shown.empty() && (static_cast<unsigned char>(shown.back()) & 0xC0) == 0x80)
+                            shown.pop_back();
+                        if (!shown.empty()) shown.pop_back();
+                    }
+                    shown += "…";
+                }
+                ImGui::TextUnformatted(shown.c_str());
+                ImGui::PopStyleColor();
+                ImGui::SameLine(ImGui::GetContentRegionMax().x - w);
+                if (m.bye())
+                    ImGui::TextDisabled("%s", score.c_str());
+                else
+                    ImGui::TextUnformatted(score.c_str());
+            }
+            if (!m.bye() && m.how == study::Qualified::NotYet)
+                ImGui::TextDisabled("%s", m.unknown > 0 ? TR("not finished") : TR("level, not decided"));
+            ui::endCard();
+            const auto lo = ImGui::GetItemRectMin(), hi = ImGui::GetItemRectMax();
+            if (hovered && ImGui::IsMouseHoveringRect(lo, hi)) {
+                if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) view.match = k;
+                ImGui::SetTooltip("%s", m.bye() ? TR("No game in this round: a bye, or its games are not in the "
+                                                     "database.")
+                                                : TR("A click shows the match's games under the bracket."));
+            }
+            if (k == view.match) {
+                ImGui::GetWindowDrawList()->AddRect(lo, hi, ui::ACCENT, px(6), 0, px(2));
+                if (moved || view.scroll) ImGui::ScrollToRect(ImGui::GetCurrentWindow(), ImRect(lo, hi));
+            }
+            ImGui::PopID();
+        }
+        ImGui::EndGroup();
+    }
+    ImGui::EndChild();
+    view.scroll = false;
+
+    ui::beginCard("ko_match", ImVec2(0, detail_h));
+    if (chosen.bye()) {
+        ImGui::TextUnformatted(trf("{}: a bye in this round", name(chosen.a)).c_str());
+        ImGui::TextDisabled("%s", TR("No game in this round: a bye, or its games are not in the database."));
+    } else {
+        ImGui::TextUnformatted(trf("{} – {}", name(chosen.a), name(chosen.b)).c_str());
+        ImGui::SameLine();
+        const auto said = qualifiedText(chosen, table.players);
+        if (chosen.how == study::Qualified::NotYet)
+            ImGui::TextDisabled("· %s", said.c_str());
+        else
+            ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::GOOD), "· %s", said.c_str());
+        int number = 0;
+        for (std::size_t k = 0; k < chosen.parts.size(); ++k) {
+            const auto& p = chosen.parts[k];
+            ImGui::TextDisabled("%s",
+                                trf("{} · {}:", matchPartName(p, k > 0), matchScore(p.a, p.b, p.unknown)).c_str());
+            for (const auto g : p.games) {
+                ++number;
+                ImGui::SameLine();
+                ImGui::PushID(static_cast<int>(g));
+                const auto label = trf("game {}", number);
+                const auto& game = table.games[g];
+                const char r     = game.result;
+                const auto res   = r == '1' ? "1-0" : r == '0' ? "0-1" : r == '=' ? "½-½" : game.live ? "●" : "*";
+                ImGui::PushStyleColor(ImGuiCol_Text, ui::ACCENT);
+                if (ImGui::Selectable(label.c_str(), false, 0, ImVec2(ImGui::CalcTextSize(label.c_str()).x, 0)))
+                    clicks.game = g;
+                ImGui::PopStyleColor();
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("%s", trf("{} – {}, {}: a click opens it on the Board.", name(game.white),
+                                                name(game.black), res)
+                                                .c_str());
+                ImGui::PopID();
+            }
+        }
+    }
+    ui::endCard();
+    help(
+        TR("A match: the games of two players in a round. Its tie-breaks: the games of a shorter time control, or of "
+           "a sub-round (“3.1.3”); an armageddon by the word in its event or the sides' clocks. Who goes through is "
+           "in green. The arrows choose a match, Enter opens its first game."));
+    return clicks;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // A followed broadcast's crosstable
 
 void App::drawBroadcastCrosstable() {
@@ -1701,7 +2403,15 @@ void App::drawBroadcastCrosstable() {
         options.format     = round->entry.tour.format;
         options.system     = l.settings.system;
         options.order      = l.settings.order;
+        options.team       = l.input.teamEvent();
         l.table            = study::makeCrosstable(l.input.players, l.input.games, options);
+        // A team event's matches and standings, a knockout's bracket (#164).
+        l.teams.reset();
+        l.knockout.reset();
+        if (l.table.system.system == study::TournamentSystem::Team)
+            l.teams = study::makeTeamTable(l.input.players, l.input.games, l.input.teams);
+        else if (l.table.system.system == study::TournamentSystem::Knockout)
+            l.knockout = study::makeKnockout(l.input.players, l.input.games);
         l.changes          = changes;
         l.saved_generation = saved_generation;
         l.made_at          = now;
@@ -1729,11 +2439,6 @@ void App::drawBroadcastCrosstable() {
         }
         ImGui::TextDisabled("%s", line.c_str());
     }
-    if (t.system.system == study::TournamentSystem::Team) {
-        ImGui::TextDisabled("%s",
-                            TR("A team event: Lichess's team standings stay beside; its crosstable comes later."));
-        return;
-    }
     // Its system chosen: not sure while it is being played.
     if (t.shape.uncertain && !l.settings.system && t.shape.choices.size() >= 2) {
         ImGui::TextDisabled("%s", TR("The system is uncertain while the tournament is played:"));
@@ -1750,8 +2455,11 @@ void App::drawBroadcastCrosstable() {
     }
     bool menu = false;
     int which = -1;
-    drawCrossTiebreakLine(t, menu, which);
-    const auto clicks = drawCrossTable(t, true, true);
+    // A team event's and a knockout's tabs (#164); Lichess's team standings stay beside.
+    if (!l.teams && !l.knockout) drawCrossTiebreakLine(t, menu, which);
+    const auto clicks = l.teams      ? drawTeamEvent(*l.teams, t, l.view, true)
+                        : l.knockout ? drawKnockout(*l.knockout, t, l.view, true)
+                                     : drawCrossTable(t, true, true);
     if (clicks.tiebreak) {
         menu  = true;
         which = *clicks.tiebreak;
@@ -1775,9 +2483,11 @@ void App::drawBroadcastCrosstable() {
         ImGui::EndPopup();
     }
     ImGui::PushTextWrapPos();
-    ImGui::TextDisabled("%s", TR("● a game being played (a click follows it on the board); · not played yet. Made of "
-                                 "the rounds RookStudio follows and those it kept in the “Broadcasts” database; "
-                                 "Lichess's standings stay beside. Nothing more is asked of Lichess for it."));
+    if (!l.teams && !l.knockout)
+        ImGui::TextDisabled("%s", TR("● a game being played (a click follows it on the board); · not played yet. Made "
+                                     "of the rounds RookStudio follows and those it kept in the “Broadcasts” "
+                                     "database; Lichess's standings stay beside. Nothing more is asked of Lichess for "
+                                     "it."));
     ImGui::PopTextWrapPos();
     if (clicks.game) {
         const auto& g = t.games[*clicks.game];
@@ -1805,6 +2515,46 @@ void App::drawBroadcastCrosstable() {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Ctrl+K
+
+std::optional<std::pair<std::size_t, study::GameId>> App::gameForCrosstable() {
+    auto& s = shelf();
+    // The list's chosen game, while a database's games are listed.
+    if (page_ == Page::Databases && db_list_ && !db_tournaments_ && !crosstable_ && db_selected_ >= 0 &&
+        db_selected_ < static_cast<int>(s.entries().size()) && db_view_ && db_view_->snapshot &&
+        db_row_ < db_view_->ids.size()) {
+        const auto index = static_cast<std::size_t>(db_selected_);
+        if (db_view_of_.substr(0, db_view_of_.find('|')) == s.entries()[index].folder.string())
+            return std::make_pair(index, db_view_->ids[db_row_]);
+    }
+    // The Board's game, a database's.
+    if (board_origin_ && !board_origin_->folder.empty())
+        for (std::size_t i = 0; i < s.entries().size(); ++i)
+            if (s.entries()[i].folder == board_origin_->folder) return std::make_pair(i, board_origin_->id);
+    return std::nullopt;
+}
+
+void App::openCrosstableOfGame(std::size_t database, study::GameId id) {
+    auto& s = shelf();
+    crosstable_of_game_.reset();
+    if (database >= s.entries().size()) return;
+    const auto* kept   = tournamentsOf(database, true);
+    const auto db      = s.open(database);
+    const bool current = kept && db && kept->generation == db->snapshot()->generation();
+    if (kept)
+        if (const auto* e = study::tournamentOf(*kept->snapshot, *kept->list, id)) {
+            openCrosstable(database, e->key);
+            return;
+        }
+    // Its tournaments shown meanwhile: listed in the background, the crosstable opened once they are; a game of none
+    // leaves them shown.
+    leaveCrosstable();
+    page_           = Page::Databases;
+    db_selected_    = static_cast<int>(database);
+    db_list_        = true;
+    db_tournaments_ = true;
+    db_search_open_ = false;
+    if (!current) crosstable_of_game_ = std::make_pair(s.entries()[database].folder, id);
+}
 
 void App::lookForCrosstableNames(const std::string& query) {
     // The words typed, less the start of the command's own name ("cross", "crosstable").
@@ -1988,6 +2738,211 @@ publish::Document crosstableDocument(const study::Crosstable& table, const std::
         d.blocks.push_back(publish::note(trn("{} game is missing from the database: its result is counted “?”.",
                                              "{} games are missing from the database: their results are counted “?”.",
                                              table.missing.size(), table.missing.size())));
+    return d;
+}
+
+namespace {
+
+// The players' crosstable of a team event or a knockout, after a heading, its title and line left out.
+void appendPlayers(publish::Document& d, const study::Crosstable& table, const std::string& title, uint32_t games,
+                   bool letter, const publish::DocumentLook& look) {
+    auto players = crosstableDocument(table, title, games, letter, look);
+    d.blocks.push_back(publish::heading(TR("Players")));
+    d.blocks.back().keep_with_next = true;
+    for (auto& b : players.blocks)
+        if (b.kind != publish::Block::Kind::Title && b.kind != publish::Block::Kind::Subtitle)
+            d.blocks.push_back(std::move(b));
+}
+
+publish::Document eventDocument(const std::string& title, bool letter, const publish::DocumentLook& look) {
+    publish::Document d;
+    d.title     = title;
+    d.header    = title;
+    d.letter    = letter;
+    d.landscape = true;
+    d.size      = 9;
+    d.pieces    = look.pieces;
+    d.colours   = look.colours;
+    d.lang      = look.lang;
+    return d;
+}
+
+std::string lineOf(const std::vector<std::string>& parts) {
+    std::string line;
+    for (const auto& p : parts) line = line.empty() ? p : trf("{} · {}", line, p);
+    return line;
+}
+
+}  // namespace
+
+publish::Document teamEventDocument(const study::TeamTable& teams, const study::Crosstable& table,
+                                    const std::string& title, uint32_t games, bool letter,
+                                    const publish::DocumentLook& look) {
+    using publish::Cell;
+    auto d          = eventDocument(title, letter, look);
+    const auto name = [&](uint32_t p) { return p < table.players.size() ? table.players[p].name : std::string("?"); };
+    const auto team = [&](uint32_t k) { return k < teams.teams.size() ? teams.teams[k] : std::string("?"); };
+    std::vector<std::string> parts{systemName(table.system),
+                                   trn("{} team", "{} teams", teams.rows.size(), teams.rows.size())};
+    if (teams.rounds > 0) parts.push_back(trn("{} round", "{} rounds", teams.rounds, teams.rounds));
+    if (teams.board_count > 0) parts.push_back(trn("{} board", "{} boards", teams.board_count, teams.board_count));
+    parts.push_back(trn("{} game", "{} games", games, ui::exactCount(games)));
+    d.blocks.push_back(publish::title(title));
+    d.blocks.push_back(publish::subtitle(lineOf(parts)));
+    constexpr publish::Rgba warn{178, 93, 16, 255};
+
+    // The standings.
+    {
+        publish::Block b;
+        b.kind  = publish::Block::Kind::Table;
+        auto& t = b.table;
+        t.head  = {TR("Pl."), TR("Team"), TR("Matches"), TR("Points"), TR("Board pts"), TR("SB"), TR("+ = −")};
+        t.align = {1, 0, 1, 1, 1, 1, 1};
+        for (const auto& row : teams.rows) {
+            std::vector<Cell> cells;
+            cells.emplace_back(row.place_from == row.place_to ? std::to_string(row.place_from)
+                                                              : fmt::format("{}–{}", row.place_from, row.place_to),
+                               publish::FontId::Regular, publish::MUTED_COLOUR);
+            cells.emplace_back(team(row.team));
+            cells.emplace_back(std::to_string(row.played));
+            cells.emplace_back(std::to_string(row.match_points) + (row.undecided ? "?" : ""), publish::FontId::SemiBold,
+                               row.undecided ? warn : publish::TEXT_COLOUR);
+            cells.emplace_back(pointsText(row.game_points, row.unknown));
+            cells.emplace_back(tiebreakValue(study::Tiebreak::SonnebornBerger, row.sb) + (row.undecided ? "?" : ""));
+            cells.emplace_back(fmt::format("{} {} {}", row.won, row.drawn, row.lost));
+            t.rows.push_back(std::move(cells));
+        }
+        d.blocks.push_back(std::move(b));
+        d.blocks.push_back(
+            publish::note(TR("Ranked by match points (2 a match won, 1 drawn, 0 lost), then board points, then the "
+                             "teams' Sonneborn-Berger: each opponent's match points times the board points scored "
+                             "against it, added up.")));
+    }
+    if (!teams.left_out.empty())
+        d.blocks.push_back(publish::note(trn("{} game without a team is left out of the crosstable.",
+                                             "{} games without a team are left out of the crosstable.",
+                                             teams.left_out.size(), ui::exactCount(teams.left_out.size()))));
+
+    // The matches, round by round.
+    d.blocks.push_back(publish::heading(TR("Matches")));
+    d.blocks.back().keep_with_next = true;
+    {
+        publish::Block b;
+        b.kind  = publish::Block::Kind::Table;
+        auto& t = b.table;
+        t.head  = {TR("Round"), TR("Board"), TR("Player"), TR("Result"), TR("Opponent")};
+        t.align = {1, 1, 0, 2, 0};
+        for (const auto& match : teams.matches) {
+            std::vector<Cell> head;
+            head.emplace_back(match.round > 0 ? std::to_string(match.round) : std::string("?"));
+            head.emplace_back("");
+            head.emplace_back(team(match.first), publish::FontId::SemiBold);
+            head.emplace_back(matchScore(match.first_points, match.second_points, match.unknown),
+                              publish::FontId::SemiBold);
+            head.emplace_back(team(match.second), publish::FontId::SemiBold);
+            t.rows.push_back(std::move(head));
+            for (std::size_t k = 0; k < match.games.size(); ++k) {
+                const auto& g      = table.games[match.games[k]];
+                const bool first_w = g.white_team == match.first;
+                const char r       = g.result;
+                const auto result  = r == '='   ? std::string("½–½")
+                                     : r == '1' ? std::string(first_w ? "1–0" : "0–1")
+                                     : r == '0' ? std::string(first_w ? "0–1" : "1–0")
+                                                : std::string("?");
+                // The colour of the left player: (w) or (b), the side as the game has it.
+                const auto side = [&](uint32_t p, bool white) {
+                    return trf("{} ({})", name(p), white ? TR("White") : TR("Black"));
+                };
+                std::vector<Cell> cells;
+                cells.emplace_back("");
+                cells.emplace_back(k < match.boards.size() ? std::to_string(match.boards[k]) : std::string(),
+                                   publish::FontId::Regular, publish::MUTED_COLOUR);
+                cells.emplace_back(side(first_w ? g.white : g.black, first_w));
+                cells.emplace_back(result);
+                cells.emplace_back(side(first_w ? g.black : g.white, !first_w));
+                t.rows.push_back(std::move(cells));
+            }
+        }
+        d.blocks.push_back(std::move(b));
+    }
+
+    // Each board's players.
+    d.blocks.push_back(publish::heading(TR("Boards")));
+    d.blocks.back().keep_with_next = true;
+    {
+        publish::Block b;
+        b.kind  = publish::Block::Kind::Table;
+        auto& t = b.table;
+        t.head  = {TR("Board"), TR("Player"), TR("Team"), TR("Elo"), TR("Pts"), TR("Perf.")};
+        t.align = {1, 0, 0, 1, 1, 1};
+        for (const auto& row : teams.boards) {
+            std::vector<Cell> cells;
+            cells.emplace_back(std::to_string(row.board), publish::FontId::Regular, publish::MUTED_COLOUR);
+            cells.emplace_back(name(row.player));
+            cells.emplace_back(row.team == study::NO_TEAM ? std::string() : team(row.team));
+            const int elo = row.player < table.players.size() ? table.players[row.player].elo : 0;
+            cells.emplace_back(elo > 0 ? std::to_string(elo) : std::string());
+            cells.emplace_back(trf("{} / {}", pointsText(row.points, row.unknown), row.games));
+            cells.emplace_back(row.performance ? std::to_string(*row.performance) : std::string());
+            t.rows.push_back(std::move(cells));
+        }
+        d.blocks.push_back(std::move(b));
+    }
+    appendPlayers(d, table, title, games, letter, look);
+    return d;
+}
+
+publish::Document knockoutDocument(const study::KnockoutTable& knockout, const study::Crosstable& table,
+                                   const std::string& title, uint32_t games, bool letter,
+                                   const publish::DocumentLook& look) {
+    using publish::Cell;
+    auto d          = eventDocument(title, letter, look);
+    const auto name = [&](uint32_t p) { return p < table.players.size() ? table.players[p].name : std::string("?"); };
+    std::vector<std::string> parts{systemName(table.system),
+                                   trn("{} player", "{} players", table.players.size(), table.players.size())};
+    if (!knockout.rounds.empty())
+        parts.push_back(trn("{} round", "{} rounds", knockout.rounds.size(), knockout.rounds.size()));
+    parts.push_back(trn("{} game", "{} games", games, ui::exactCount(games)));
+    d.blocks.push_back(publish::title(title));
+    d.blocks.push_back(publish::subtitle(lineOf(parts)));
+    for (std::size_t r = 0; r < knockout.rounds.size(); ++r) {
+        d.blocks.push_back(publish::heading(knockoutRoundName(knockout, r)));
+        d.blocks.back().keep_with_next = true;
+        publish::Block b;
+        b.kind  = publish::Block::Kind::Table;
+        auto& t = b.table;
+        t.head  = {TR("Player"), TR("Score"), TR("Opponent"), TR("Score"), TR("The match")};
+        t.align = {0, 1, 0, 1, 0};
+        for (const auto& m : knockout.matches) {
+            if (m.round != knockout.rounds[r]) continue;
+            const bool a_through = m.qualified == m.a && m.a != study::NO_PLAYER;
+            const bool b_through = m.qualified == m.b && m.b != study::NO_PLAYER;
+            std::vector<Cell> cells;
+            cells.emplace_back(name(m.a), a_through ? publish::FontId::SemiBold : publish::FontId::Regular);
+            cells.emplace_back(m.bye() ? std::string() : partScores(m, true));
+            cells.emplace_back(m.bye() ? std::string(TR("bye")) : name(m.b),
+                               b_through ? publish::FontId::SemiBold : publish::FontId::Regular,
+                               m.bye() ? publish::MUTED_COLOUR : publish::TEXT_COLOUR);
+            cells.emplace_back(m.bye() ? std::string() : partScores(m, false));
+            // Its parts, then who went through.
+            std::vector<std::string> said;
+            for (std::size_t k = 0; k < m.parts.size(); ++k)
+                said.push_back(trf("{} {}", matchPartName(m.parts[k], k > 0),
+                                   matchScore(m.parts[k].a, m.parts[k].b, m.parts[k].unknown)));
+            said.push_back(qualifiedText(m, table.players));
+            cells.emplace_back(lineOf(said), publish::FontId::Regular, publish::MUTED_COLOUR);
+            t.rows.push_back(std::move(cells));
+        }
+        d.blocks.push_back(std::move(b));
+    }
+    if (!knockout.left_out.empty())
+        d.blocks.push_back(publish::note(trn("{} game without a round is left out of the bracket.",
+                                             "{} games without a round are left out of the bracket.",
+                                             knockout.left_out.size(), ui::exactCount(knockout.left_out.size()))));
+    d.blocks.push_back(publish::note(
+        TR("A match: the games of two players in a round. Its tie-breaks: the games of a shorter time control, or of "
+           "a sub-round; an armageddon drawn sends Black through.")));
+    appendPlayers(d, table, title, games, letter, look);
     return d;
 }
 

@@ -235,6 +235,89 @@ TEST_CASE("publish: a crosstable printed on landscape pages, and as a page of HT
     CHECK(html.find("Cburnett") == std::string::npos);
 }
 
+TEST_CASE("publish: a team event's and a knockout's crosstables printed, and as pages of HTML (#164)") {
+    using namespace study;
+    std::vector<CrossPlayer> players(4);
+    const char* names[] = {"Ansel, Pia", "Brandt, Ole", "Chen, Mei", "Duarte, Luis"};
+    for (std::size_t i = 0; i < 4; ++i) {
+        players[i].name = names[i];
+        players[i].elo  = 2400 - static_cast<int>(i) * 30;
+    }
+    // Two teams of two boards, two rounds: North 1½–½, then 1–1.
+    std::vector<CrossGame> games;
+    const auto game = [&](uint32_t w, uint32_t b, char result, int round, int board, uint32_t wt, uint32_t bt) {
+        CrossGame g;
+        g.white       = w;
+        g.black       = b;
+        g.result      = result;
+        g.round.round = round;
+        g.board       = board;
+        g.plies       = 60;
+        g.white_team  = wt;
+        g.black_team  = bt;
+        g.ref         = games.size();
+        games.push_back(g);
+    };
+    game(0, 2, '1', 1, 1, 0, 1);
+    game(3, 1, '=', 1, 2, 1, 0);
+    game(2, 0, '=', 2, 1, 1, 0);
+    game(1, 3, '=', 2, 2, 0, 1);
+    CrossOptions options;
+    options.team     = true;
+    const auto table = makeCrosstable(players, games, options);
+    const auto teams = makeTeamTable(players, games, {"North Club", "South Club"});
+    const auto doc   = teamEventDocument(teams, table, "Interclubs 2026", 4, false, look());
+    const auto pages = layOut(doc);
+    REQUIRE_FALSE(pages.empty());
+    CHECK(pages.front().width > pages.front().height);
+    auto text = pageText(pages);
+    CHECK(text.find("Interclubs 2026") != std::string::npos);
+    CHECK(text.find("2 teams") != std::string::npos);
+    CHECK(text.find("North Club") != std::string::npos);
+    CHECK(text.find("1½–½") != std::string::npos);  // the first match's score
+    CHECK(text.find("Board pts") != std::string::npos);
+    CHECK(text.find("Sonneborn-Berger") != std::string::npos);
+    CHECK(text.find("Players") != std::string::npos);  // the players' crosstable after
+    checkPdf(pages, doc.title);
+    auto html = documentHtml(doc);
+    CHECK(html.find("South Club") != std::string::npos);
+    CHECK(html.find("Ansel, Pia (White)") != std::string::npos);
+    CHECK(html.find("<script") == std::string::npos);
+    // A knockout: Ansel beats Chen on the tie-breaks, Brandt and Duarte level, not finished.
+    games.clear();
+    const auto ko = [&](uint32_t w, uint32_t b, char result, int round, int sub, uint32_t base) {
+        CrossGame g;
+        g.white       = w;
+        g.black       = b;
+        g.result      = result;
+        g.round.round = round;
+        g.round.board = sub;
+        g.depth       = 2;
+        g.base        = base;
+        g.plies       = 60;
+        g.ref         = games.size();
+        games.push_back(g);
+    };
+    ko(0, 2, '=', 1, 1, 5400);
+    ko(2, 0, '=', 1, 2, 5400);
+    ko(0, 2, '1', 1, 3, 900);
+    ko(2, 0, '=', 1, 4, 900);
+    ko(1, 3, '1', 1, 1, 5400);
+    ko(3, 1, '1', 1, 2, 5400);
+    const auto ktable   = makeCrosstable(players, games, {});
+    const auto knockout = makeKnockout(players, games);
+    const auto kdoc     = knockoutDocument(knockout, ktable, "Winter Cup 2026", 6, false, look());
+    text                = pageText(layOut(kdoc));
+    CHECK(text.find("Winter Cup 2026") != std::string::npos);
+    CHECK(text.find("Round 1") != std::string::npos);  // two matches: not a final
+    checkPdf(layOut(kdoc), kdoc.title);
+    html = documentHtml(kdoc);
+    CHECK(html.find("Classical games (90 + 0)") != std::string::npos);
+    CHECK(html.find("Rapid tie-break (15 + 0)") != std::string::npos);
+    CHECK(html.find("Ansel, Pia goes through on the tie-breaks") != std::string::npos);
+    CHECK(html.find("Not finished") != std::string::npos);
+}
+
 TEST_CASE("publish: a player's dossier printed, and as a page whose lines replay") {
     // Rui Ferreira's games, under our own names.
     std::vector<study::ImportedGame> games;

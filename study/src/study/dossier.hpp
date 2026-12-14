@@ -66,6 +66,14 @@ struct DossierSource {
 
 enum class Speed : uint8_t { Unknown, Bullet, Blitz, Rapid, Classical, Correspondence };
 
+// A time control's first period ("5400", "5400+30", "40/7200", "1/259200"): its seconds, its increment, the moves it is
+// for (0: the game); none for "?", "-" or what does not read.
+struct TimePeriod {
+    double base = 0, increment = 0;
+    int moves = 0;
+};
+[[nodiscard]] std::optional<TimePeriod> firstTimePeriod(std::string_view time_control);
+
 // A game's speed from its time control ("5400+30", "40/7200:3600", "180+2", "1/259200", "-") and, without one, from its
 // event's words ("Blitz", "Rapid"). Online it is counted as Lichess counts it (the base and 40 increments: under 3
 // minutes bullet, under 8 blitz, under 25 rapid), over the board as FIDE does (the base and 60 increments: 10 minutes

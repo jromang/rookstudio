@@ -83,21 +83,13 @@ DossierSource findSubject(std::string database, std::shared_ptr<const Snapshot> 
 // ---------------------------------------------------------------------------------------------------------------------
 // The games
 
-namespace {
-
-// "5400", "5400+30", "40/7200", "1/259200": the seconds of the first period, its increment, its moves (0 none).
-struct Period {
-    double base = 0, increment = 0;
-    int moves = 0;
-};
-
-std::optional<Period> firstPeriod(std::string_view tc) {
+std::optional<TimePeriod> firstTimePeriod(std::string_view tc) {
     while (!tc.empty() && tc.front() == ' ') tc.remove_prefix(1);
     while (!tc.empty() && tc.back() == ' ') tc.remove_suffix(1);
     if (const auto colon = tc.find(':'); colon != std::string_view::npos) tc = tc.substr(0, colon);
     if (tc.empty() || tc == "?" || tc == "-") return std::nullopt;
     if (tc.front() == '*') tc.remove_prefix(1);  // a sandglass
-    Period p;
+    TimePeriod p;
     if (const auto slash = tc.find('/'); slash != std::string_view::npos) {
         p.moves = std::atoi(std::string(tc.substr(0, slash)).c_str());
         tc      = tc.substr(slash + 1);
@@ -115,12 +107,10 @@ std::optional<Period> firstPeriod(std::string_view tc) {
     return p;
 }
 
-}  // namespace
-
 Speed gameSpeed(std::string_view time_control, std::string_view event, bool online) {
     const auto tc = time_control;
     if (online && (tc == "-" || tc == "–")) return Speed::Correspondence;
-    if (const auto p = firstPeriod(tc)) {
+    if (const auto p = firstTimePeriod(tc)) {
         if (p->moves == 1 && p->base >= 86400) return Speed::Correspondence;  // days a move
         if (online) {
             const double seconds = p->base + 40 * p->increment;

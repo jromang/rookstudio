@@ -526,6 +526,36 @@ ms; its largest round robin, a double one of 22 players, 462 games: 78 ms, 0.2 m
 kept its names' keys of its own; both done once now. The mockup expected a few milliseconds ("it is a sort"): so they
 are for a database of a few thousand games, a large one's list is made in the background with its progress (R18).
 
+## Team events and knockouts (#164)
+
+Both are read from the games' headers by `tournamentInput` (`readEventHeaders`): the teams of WhiteTeam and BlackTeam
+(their spellings folded together), the board of Board, else the round's ("5.2"), the round's numbers after the first
+("3.1.3"), the first period of TimeControl, the word "armageddon" in the event or the round, and for a knockout the
+sides' clocks after their first moves (the game read whole, only when its system is a knockout).
+
+`makeTeamTable`: a match is the games of two teams in a round (a round not known: their date), its first team the one
+with White on its first board; a match is decided when every result is known or the lead is larger than the games
+missing. A board told over the round ("3.5" to "3.8" for a second match of four) is counted from the match's first when
+its lowest is past the match's number of games; a game without a board takes the first board left. The standings follow
+the match points (2, 1, 0), then the board points, then the teams' Sonneborn-Berger (the sum of each opponent's match
+points times the board points scored against it, the Olympiad's rule without its cut), the point decided by the user
+(M32, point 9); a tie left shares its places. Each board's players carry FIDE's performance over their games there
+against rated opponents. A game without two teams is left out and said.
+
+`makeKnockout`: a match is the games of two players in a round, ordered by the round's other numbers, their date and
+their place. Its parts: an armageddon (the word, or White's first clock half a minute and a tenth above Black's), each
+time control met, else the main games and a sub-round's (a round with more numbers than the match's first games); an
+armageddon last. The player through: the first part whose score is not level, else Black of an armageddon drawn, else
+the one of the two who plays a later round (the score not saying, or saying the other while only one plays on). A
+player whose first match comes after the first round has a bye in the rounds before; so has a player against a bye's
+name. The bracket's order: the last round as its games came, each round before it after the matches it leads to.
+
+Checked by hand on 2026-12-14 on a knockout of the reference database (some two hundred players over eight rounds,
+"r.g" rounds without time controls): its seeds' byes in the first round, the bracket ordered round after round as the
+players met, each match's games in one part; the crosstable opened at once. The reading of a knockout whose games repeat
+one Round ("1" for a whole match) between the same colours is the duplicates' rule's: such games read as one game come
+twice, as before.
+
 ## An opening report (#91)
 
 `makeOpeningReport` (`opening_report.hpp`) makes a position's report from the databases' opening trees and their games,

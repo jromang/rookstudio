@@ -12,6 +12,12 @@
 //
 // The computations take players and games of their own (CrossPlayer, CrossGame): a database's are made by
 // crosstableInput(), a followed broadcast's by the window from the games it follows (gui/src/crosstables.hpp).
+//
+// Team events and knockouts (#164, mockup M32, Teams) are read from the same games' headers: a team event's teams from
+// WhiteTeam and BlackTeam, each game's board from Board (else its round's "5.2"), a match the games of two teams in a
+// round, its standings by match points, game points and the teams' Sonneborn-Berger (makeTeamTable()); a knockout's
+// matches the games of two players in a round, their tie-breaks told by a shorter time control or a sub-round
+// ("3.1.3"), an armageddon by its word in the event or the sides' clocks, the player qualified (makeKnockout()).
 
 #include <atomic>
 #include <cstdint>
@@ -20,6 +26,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 #include "background.hpp"
@@ -61,8 +68,8 @@ enum class TournamentSystem : uint8_t {
     Unknown,
     RoundRobin,  // each plays each, `cycles` times
     Swiss,
-    Team,      // a team event: its crosstable later (a team broadcast keeps Lichess's team standings)
-    Knockout,  // matches of several games each round: later
+    Team,      // a team event: its teams' matches and standings (makeTeamTable()), its players' games by round
+    Knockout,  // matches of several games each round: its bracket (makeKnockout())
 };
 
 struct SystemChoice {
@@ -101,6 +108,7 @@ inline constexpr std::size_t TIEBREAKS = 14;
 // What a crosstable is made of
 
 inline constexpr uint32_t NO_PLAYER = UINT32_MAX;
+inline constexpr uint32_t NO_TEAM   = UINT32_MAX;
 
 struct CrossPlayer {
     std::string name;  // as shown: the table of names' name, else as written
@@ -122,6 +130,18 @@ struct CrossGame {
     bool hand       = false;  // its result set by hand
     uint64_t ref    = 0;      // its number in its database, or its place among a broadcast's games
     uint32_t source = 0;      // 0: the database's; the window's own sources otherwise
+    // What a team event and a knockout read of it (#164). Its players' teams (in TournamentInput::teams); its board
+    // (the Board tag, else its round's "5.2"; 0 not known).
+    uint32_t white_team = NO_TEAM, black_team = NO_TEAM;
+    int board = 0;
+    // Its round's numbers after the first ("3.1.3": `round.board` 1, `sub` 3) and how many it has (0 none known).
+    int sub       = 0;
+    uint8_t depth = 0;
+    // Its time control's first period, in seconds (`base` 0: not known); the sides' clocks after their first moves,
+    // in milliseconds (-1 not known); the word "armageddon" in its event or round.
+    uint32_t base = 0, increment = 0;
+    int32_t white_clock = -1, black_clock = -1;
+    bool armageddon = false;
 };
 
 // A result set by hand, kept with the tournament: a missing game's (`white` and `black`), or the points of a player's
@@ -318,12 +338,166 @@ struct TournamentInput {
     std::vector<Twice> twice;
     RatingKind kind = RatingKind::Standard;
     int year        = 0;
-    bool team       = false;
+    bool team       = false;         // its games make a team event (teamMatches())
+    std::vector<std::string> teams;  // its games' teams (#164), as first written; the games' `white_team` index them
 };
 // `list`, FIDE's rating list when taken, gives the K of the players matched with it in the table of names, when it is
-// of the tournament's year or the next.
+// of the tournament's year or the next. `clocks`: the sides' clocks after their first moves read too (a knockout's
+// armageddon; each game read whole).
 [[nodiscard]] TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId> ids,
-                                              const FideList* list = nullptr);
+                                              const FideList* list = nullptr, bool clocks = false);
+
+// What a team event and a knockout read of a game's headers (#164), as written.
+struct EventHeaders {
+    std::string_view white_team, black_team, board, round, time_control, event;
+    std::span<const int32_t> clocks;  // its [%clk] after each ply, when read
+};
+// Teams told apart by their names folded (letter case, accents and spaces aside), each named as first written.
+class TeamNames {
+   public:
+    [[nodiscard]] uint32_t of(std::string_view name);  // NO_TEAM for a name of none
+    std::vector<std::string> names;
+
+   private:
+    std::unordered_map<std::string, uint32_t> keys_;
+};
+// `headers` read into `game`: its teams (named in `teams`), its board (else its round's), its sub-round, its time
+// control, the sides' first clocks, the word "armageddon".
+void readEventHeaders(CrossGame& game, const EventHeaders& headers, TeamNames& teams);
+
+// The tournament of `list` a game of `snapshot` is in (its event, year and site), none when it is in none.
+[[nodiscard]] const TournamentEntry* tournamentOf(const Snapshot& snapshot, const TournamentList& list, GameId id);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Team events (#164)
+
+// A match: two teams in a round, their games board by board.
+struct TeamMatch {
+    int round = 0;  // 0 not known (its games' date then tells it from another)
+    // `first`: the team with White on the match's first board; the points each team scored.
+    uint32_t first = NO_TEAM, second = NO_TEAM;
+    std::vector<uint32_t> games;  // in the games given, by board
+    std::vector<int> boards;      // each game's board in the match
+    double first_points = 0, second_points = 0;
+    int unknown = 0;  // its games without a result
+    // Whether its result is known: every game's, or a lead the games without one cannot change.
+    [[nodiscard]] bool decided() const;
+    // A team's match points in it: 2 won, 1 drawn, 0 lost; none while not decided.
+    [[nodiscard]] std::optional<int> matchPoints(uint32_t team) const;
+    [[nodiscard]] double pointsOf(uint32_t team) const { return team == first ? first_points : second_points; }
+    [[nodiscard]] uint32_t opponentOf(uint32_t team) const { return team == first ? second : first; }
+};
+
+// A team's line of the standings.
+struct TeamRow {
+    uint32_t team  = 0;
+    int place_from = 0, place_to = 0;  // shared when the tie-breaks leave a tie
+    int played = 0, won = 0, drawn = 0, lost = 0;
+    int match_points   = 0;
+    double game_points = 0;
+    double sb          = 0;         // the teams' Sonneborn-Berger
+    int unknown        = 0;         // its games without a result
+    bool undecided     = false;     // a match of its not decided: its match points and Sonneborn-Berger may change
+    std::vector<uint32_t> matches;  // its matches, by round
+};
+
+// A player's games on one board.
+struct BoardRow {
+    int board       = 0;
+    uint32_t player = 0, team = NO_TEAM;
+    int games     = 0;  // with a result
+    double points = 0;
+    int unknown   = 0;  // without
+    // The performance over the games played against rated opponents (C.07 10.2), its parts; none without such a game.
+    std::optional<int> performance;
+    int opponents_rating = 0;
+    int rated            = 0;
+    double rated_points  = 0;
+};
+
+struct TeamTable {
+    std::vector<std::string> teams;
+    std::vector<TeamMatch> matches;  // by round, then as their games came
+    std::vector<TeamRow> rows;       // the standings, first to last
+    std::vector<BoardRow> boards;    // board by board, each board's best performance first
+    std::vector<uint32_t> team_of;   // each player's team: the one they played most games for
+    std::vector<uint32_t> left_out;  // games without two teams, in the games given
+    int rounds = 0, board_count = 0;
+    uint32_t games = 0;  // in the matches
+    [[nodiscard]] const TeamRow* rowOf(uint32_t team) const;
+};
+
+// Whether games that give teams make a team event: most of them in matches, two teams meeting on two boards or more
+// in a round, each meeting no other team there (an open whose games give the players' clubs does not).
+[[nodiscard]] bool teamMatches(std::span<const CrossGame> games);
+
+// The team event of `games` (counted once) between `players`, `teams` naming their teams. A match is the games of two
+// teams in a round; a game's board is its Board tag's, else its round's ("5.2"), else its place among its match's
+// games. The standings follow the match points (2 a match won, 1 drawn, 0 lost), then the game points, then the teams'
+// Sonneborn-Berger: the sum, over a team's matches, of the opponent's match points times the game points scored
+// against it (FIDE's Olympiad rule, without its cut). A game without two teams is left out.
+[[nodiscard]] TeamTable makeTeamTable(const std::vector<CrossPlayer>& players, const std::vector<CrossGame>& games,
+                                      std::vector<std::string> teams);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Knockouts (#164)
+
+// A part of a knockout match: its games at one time control.
+enum class MatchPart : uint8_t {
+    Games,       // its time control not known: the match's games
+    TieBreak,    // a sub-round's games ("3.1.3" after "3.1"), their time control not known
+    Classical,   // by its time control's length as FIDE counts it (the base and 60 increments): an hour or more
+    Rapid,       // more than 10 minutes
+    Blitz,       // 10 minutes or less
+    Armageddon,  // the word in its event or round, or the sides' clocks apart at their first moves
+};
+
+struct KnockoutPart {
+    MatchPart part = MatchPart::Games;
+    uint32_t base = 0, increment = 0;  // its time control, in seconds (`base` 0: not known)
+    // An armageddon's times, in whole minutes, read from the sides' clocks at their first moves (0 not known).
+    int white_minutes = 0, black_minutes = 0;
+    std::vector<uint32_t> games;  // in the games given, in their order
+    double a = 0, b = 0;          // the points of the match's players
+    int unknown = 0;              // its games without a result
+};
+
+// How a match's player went through.
+enum class Qualified : uint8_t {
+    NotYet,      // a match not finished: a result missing, or level with nothing more
+    Score,       // their score in the match's first part
+    TieBreaks,   // their score in a tie-break, the parts before it level
+    Armageddon,  // the armageddon drawn: Black goes through
+    NextRound,   // the score does not say: their games in a later round do
+    Bye,         // no opponent in the round
+};
+
+struct KnockoutMatch {
+    int round = 0;
+    // `a`: the player with White in its first game (a bye's player); `b` NO_PLAYER for a bye.
+    uint32_t a = NO_PLAYER, b = NO_PLAYER;
+    std::vector<KnockoutPart> parts;  // in their order: its main games first, then its tie-breaks
+    double a_points = 0, b_points = 0;
+    int unknown        = 0;
+    uint32_t qualified = NO_PLAYER;
+    Qualified how      = Qualified::NotYet;
+    [[nodiscard]] bool bye() const { return b == NO_PLAYER; }
+};
+
+struct KnockoutTable {
+    std::vector<int> rounds;             // its rounds, in order
+    std::vector<KnockoutMatch> matches;  // round by round, each round in the bracket's order (who meets whom next)
+    uint32_t games = 0;                  // in its matches
+    uint32_t byes  = 0;
+    std::vector<uint32_t> left_out;  // games of no match: their round not known
+};
+
+// The knockout of `games` (counted once) between `players`. A match is the games of two players in a round (its first
+// number); its games ordered by their round's other numbers, their date and their place; its parts by their time
+// control (a shorter one: a tie-break) or their sub-round, an armageddon last. Its qualified player: the first part
+// whose score is not level, else Black of an armageddon drawn, else the one who plays a later round. A player whose
+// first match comes after the first round, or a game against a bye, has a bye in the rounds before.
+[[nodiscard]] KnockoutTable makeKnockout(const std::vector<CrossPlayer>& players, const std::vector<CrossGame>& games);
 
 // A name read as a bye's: "bye", "BYE", "-", "Freilos", or a name of no one (anonymousName()).
 [[nodiscard]] bool byeName(std::string_view name);

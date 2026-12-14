@@ -3189,6 +3189,14 @@ class App {
     const TournamentsKept* tournamentsOf(std::size_t database, bool start);
     void pollTournaments();  // each frame: a list made, the next one asked for started
     void drawTournamentList(std::size_t database);
+    // What is chosen in a team event's or a knockout's crosstable (#164, mockup M32, Teams).
+    struct EventView {
+        int tab              = 0;      // a team event's Teams, Matches, Boards, Players; a knockout's Bracket, Players
+        std::size_t team_row = 0;      // the standings' line chosen: its team's matches and players under them
+        std::size_t game_row = 0;      // the Matches tab's game chosen
+        std::size_t match    = 0;      // the bracket's match chosen (in the knockout's matches)
+        bool scroll          = false;  // the line chosen brought into sight
+    };
     // The crosstable shown, of a database's tournament.
     struct CrosstableView {
         std::filesystem::path folder;
@@ -3215,6 +3223,10 @@ class App {
         std::vector<MissingAsked> asked;
         std::string said;
         StoreFailure error;  // its database's, with the store's code: a damaged file offers its check (#146)
+        // A team event's matches and standings, a knockout's bracket (#164), made with the crosstable.
+        std::optional<study::TeamTable> teams;
+        std::optional<study::KnockoutTable> knockout;
+        EventView view;
     };
     std::optional<CrosstableView> crosstable_;
     std::vector<Care::Undo> crosstable_undo_;  // its changes to the database, Ctrl+Z
@@ -3241,7 +3253,26 @@ class App {
         std::optional<std::pair<int, int>> unknown;  // row, entry
         std::optional<int> tiebreak;                 // a heading: its place
     };
-    CrossClicks drawCrossTable(const study::Crosstable& table, bool all, bool live);
+    // `teams`: a team event's, each player's team in a column of its own.
+    CrossClicks drawCrossTable(const study::Crosstable& table, bool all, bool live,
+                               const study::TeamTable* teams = nullptr);
+    // A team event's tabs (#164, M32, Teams): its standings (a team chosen, its matches and players under them), its
+    // matches board by board, each board's players, its players' crosstable; Alt+1 to Alt+4. A click on a game, a
+    // player.
+    CrossClicks drawTeamEvent(const study::TeamTable& teams, const study::Crosstable& table, EventView& view,
+                              bool live);
+    // A knockout's bracket (a column a round, a card a match, its player qualified in green) and the match chosen
+    // part by part with its games; its players' crosstable; Alt+1, Alt+2.
+    CrossClicks drawKnockout(const study::KnockoutTable& knockout, const study::Crosstable& table, EventView& view,
+                             bool live);
+    // The tabs of a team event or a knockout: true when another was chosen.
+    bool drawEventTabs(EventView& view, bool team);
+    // Ctrl+K "Crosstable of this tournament": the tournament of the list's chosen game, else of the Board's; its
+    // database's list made first when it is not.
+    [[nodiscard]] std::optional<std::pair<std::size_t, study::GameId>> gameForCrosstable();
+    void openCrosstableOfGame(std::size_t database, study::GameId id);
+    std::optional<std::pair<std::filesystem::path, study::GameId>> crosstable_of_game_;  // waiting for its list
+    int crosstable_tab_request_ = -1;  // --focus crosstable-tab=N: the tab a crosstable opens on
     // The menu of a tie-break heading: put first, moved, replaced, removed, FIDE's again. True when changed.
     bool crossTiebreakMenu(std::vector<study::Tiebreak>& order, int index, const study::Crosstable& table, bool custom,
                            bool& reset);
@@ -3259,6 +3290,9 @@ class App {
         CrosstableSettings settings;
         int tiebreak_menu       = -1;
         bool tiebreak_menu_open = false;
+        std::optional<study::TeamTable> teams;  // a team event's, a knockout's (#164)
+        std::optional<study::KnockoutTable> knockout;
+        EventView view;
     };
     LiveCrosstableState live_crosstable_;
     void drawBroadcastCrosstable();  // of the round the mosaic shows

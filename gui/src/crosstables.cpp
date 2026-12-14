@@ -341,8 +341,101 @@ std::string crossCellText(const study::Crosstable& table, const study::CrossEntr
     return e.white ? trf("{}w{}", number, result()) : trf("{}b{}", number, result());
 }
 
+std::string matchScore(double a, double b, int unknown) {
+    return fmt::format("{}–{}{}", pointsText(a), pointsText(b), unknown > 0 ? "?" : "");
+}
+
+std::string timeControlText(uint32_t base, uint32_t increment) {
+    if (base == 0) return {};
+    return base % 60 == 0 ? fmt::format("{} + {}", base / 60, increment) : fmt::format("{} s + {}", base, increment);
+}
+
+std::string matchPartName(const study::KnockoutPart& part, bool tiebreak) {
+    using P       = study::MatchPart;
+    const auto tc = timeControlText(part.base, part.increment);
+    std::string name;
+    switch (part.part) {
+        case P::Games:
+            return TR("Games");
+        case P::TieBreak:
+            return TR("Tie-break games");
+        case P::Classical:
+            name = tiebreak ? TR("Classical tie-break") : TR("Classical games");
+            break;
+        case P::Rapid:
+            name = tiebreak ? TR("Rapid tie-break") : TR("Rapid games");
+            break;
+        case P::Blitz:
+            name = tiebreak ? TR("Blitz tie-break") : TR("Blitz games");
+            break;
+        case P::Armageddon:
+            if (part.white_minutes > 0 && part.black_minutes > 0)
+                return trf("Armageddon ({} min against {})", part.white_minutes, part.black_minutes);
+            return tc.empty() ? std::string(TR("Armageddon")) : trf("Armageddon ({})", tc);
+    }
+    return tc.empty() ? name : trf("{} ({})", name, tc);
+}
+
+std::string knockoutRoundName(const study::KnockoutTable& table, std::size_t index) {
+    const auto count = [&](std::size_t k) {  // its places: its matches and byes
+        int n = 0;
+        for (const auto& m : table.matches) n += m.round == table.rounds[k];
+        return n;
+    };
+    if (index >= table.rounds.size()) return {};
+    // Counting back from the last round: 1 place, then 2, then 4.
+    const std::size_t last = table.rounds.size() - 1;
+    int expected           = 1;
+    for (std::size_t k = last + 1; k-- > index;) {
+        if (count(k) != expected) return trf("Round {}", table.rounds[index]);
+        if (k == index) break;
+        expected *= 2;
+    }
+    switch (last - index) {
+        case 0:
+            return TR("Final");
+        case 1:
+            return TR("Semi-finals");
+        case 2:
+            return TR("Quarter-finals");
+        default:
+            return trf("Round {}", table.rounds[index]);
+    }
+}
+
+std::string partScores(const study::KnockoutMatch& match, bool a) {
+    std::string out;
+    for (const auto& p : match.parts) {
+        auto text = pointsText(a ? p.a : p.b, p.unknown);
+        out       = out.empty() ? text : trf("{} · {}", out, text);
+    }
+    return out;
+}
+
+std::string qualifiedText(const study::KnockoutMatch& match, const std::vector<study::CrossPlayer>& players) {
+    using Q         = study::Qualified;
+    const auto name = match.qualified < players.size() ? players[match.qualified].name : std::string("?");
+    switch (match.how) {
+        case Q::Bye:
+            return trf("{}: a bye", name);
+        case Q::Score:
+            return trf("{} goes through", name);
+        case Q::TieBreaks:
+            return trf("{} goes through on the tie-breaks", name);
+        case Q::Armageddon:
+            return trf("The armageddon drawn: {}, with Black, goes through", name);
+        case Q::NextRound:
+            return trf("{} plays the next round", name);
+        case Q::NotYet:
+            break;
+    }
+    return TR("Not finished");
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // A followed broadcast's crosstable
+
+bool LiveCrosstable::teamEvent() const { return !teams.empty() && study::teamMatches(games); }
 
 LiveCrosstable liveCrosstableInput(const std::vector<lichess::BroadcastGame>& followed, const study::Snapshot* saved,
                                    std::span<const study::GameId> earlier) {
@@ -362,6 +455,7 @@ LiveCrosstable liveCrosstableInput(const std::vector<lichess::BroadcastGame>& fo
     };
     // The rounds the broadcast still sends.
     std::vector<int> followed_rounds;
+    study::TeamNames teams;
     for (const auto& g : followed) {
         study::ImportedGame game;
         const bool read = study::readImportedGame(g.pgn, game);
@@ -378,6 +472,20 @@ LiveCrosstable liveCrosstableInput(const std::vector<lichess::BroadcastGame>& fo
         if (read && out.event.empty())
             for (const auto& [tag, value] : game.tags)
                 if (tag == "Event") out.event = value;
+        // Its teams, board, time control and clocks (#164).
+        {
+            const auto tag = [&](std::string_view name) -> std::string_view {
+                for (const auto& [key, value] : game.tags)
+                    if (key == name) return value;
+                return {};
+            };
+            const auto board = tag("Board");
+            study::readEventHeaders(c,
+                                    study::EventHeaders{tag("WhiteTeam"), tag("BlackTeam"),
+                                                        board.empty() ? std::string_view(g.board) : board, tag("Round"),
+                                                        tag("TimeControl"), tag("Event"), game.clocks},
+                                    teams);
+        }
         if (c.round.round > 0 &&
             std::find(followed_rounds.begin(), followed_rounds.end(), c.round.round) == followed_rounds.end())
             followed_rounds.push_back(c.round.round);
@@ -394,13 +502,16 @@ LiveCrosstable liveCrosstableInput(const std::vector<lichess::BroadcastGame>& fo
             if (g.round.round > 0 &&
                 std::find(followed_rounds.begin(), followed_rounds.end(), g.round.round) != followed_rounds.end())
                 continue;
-            g.white  = g.white == study::NO_PLAYER ? study::NO_PLAYER : local[g.white];
-            g.black  = g.black == study::NO_PLAYER ? study::NO_PLAYER : local[g.black];
-            g.source = 0;
+            g.white      = g.white == study::NO_PLAYER ? study::NO_PLAYER : local[g.white];
+            g.black      = g.black == study::NO_PLAYER ? study::NO_PLAYER : local[g.black];
+            g.white_team = g.white_team < in.teams.size() ? teams.of(in.teams[g.white_team]) : study::NO_TEAM;
+            g.black_team = g.black_team < in.teams.size() ? teams.of(in.teams[g.black_team]) : study::NO_TEAM;
+            g.source     = 0;
             out.games.push_back(g);
             ++out.saved;
         }
     }
+    out.teams = std::move(teams.names);
     return out;
 }
 

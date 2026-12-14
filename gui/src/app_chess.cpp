@@ -1380,6 +1380,16 @@ bool App::applyChessFocusWord(const std::string& w) {
         for (std::size_t i = 0; i < s.entries().size(); ++i)
             if (!base.empty() && s.entries()[i].name == base) db_selected_ = static_cast<int>(i);
     });
+    words.on({"crosstable-tab=*"}, [&] {
+        // crosstable-tab=N,WORD: the tab the next crosstable opens on (#164: a team event's 0 Teams, 1 Matches, 2
+        // Boards, 3 Players; a knockout's 0 Bracket, 1 Players), then WORD (crosstable=…).
+        auto spec = w.substr(15);
+        if (const auto comma = spec.find(','); comma != std::string::npos) {
+            focus_next_ = spec.substr(comma + 1);
+            spec        = spec.substr(0, comma);
+        }
+        crosstable_tab_request_ = std::atoi(spec.c_str());
+    });
     words.on({"broadcast-follow=*"}, [&] {
         // broadcast-follow=ROUND@TOUR@NAME[@FORMAT][,WORD]: a broadcast's round followed (lichess-api= before it),
         // its mosaic shown (#92); then WORD, another of these (broadcast-crosstable).

@@ -76,6 +76,24 @@ class CrosstableStore {
 // game, "?" not known.
 [[nodiscard]] std::string crossCellText(const study::Crosstable& table, const study::CrossEntry& entry, bool swiss);
 
+// A team event's and a knockout's words (#164, mockup M32, Teams).
+// A score of a match: "2½–1½", "1–1?" when results are not known.
+[[nodiscard]] std::string matchScore(double a, double b, int unknown = 0);
+// A time control as players say it: "90 + 30" (minutes and the increment's seconds), "45 s + 0"; empty when not known.
+[[nodiscard]] std::string timeControlText(uint32_t base, uint32_t increment);
+// A knockout match's part: "Classical games (90 + 30)", "Rapid tie-break (15 + 10)", "Armageddon (5 min against 4)",
+// "Games", "Tie-break games"; `tiebreak`: after the match's first part.
+[[nodiscard]] std::string matchPartName(const study::KnockoutPart& part, bool tiebreak);
+// A knockout round's name: "Final", "Semi-finals", "Quarter-finals" counting back from the last round while each has
+// half the matches of the one before it, else "Round 3".
+[[nodiscard]] std::string knockoutRoundName(const study::KnockoutTable& table, std::size_t index);
+// A match's player's scores part by part: "1 · 1½ · ½".
+[[nodiscard]] std::string partScores(const study::KnockoutMatch& match, bool a);
+// How a match ends: "Moreau goes through", "Varga goes through on the tie-breaks", "a draw in the armageddon: Caron,
+// Black, goes through", "not finished", "a bye".
+[[nodiscard]] std::string qualifiedText(const study::KnockoutMatch& match,
+                                        const std::vector<study::CrossPlayer>& players);
+
 // ---------------------------------------------------------------------------------------------------------------------
 // A followed broadcast's crosstable
 
@@ -86,6 +104,9 @@ struct LiveCrosstable {
     std::vector<std::string> pgns;        // and their text, as Lichess last sent it
     std::string event;                    // their event, as its games write it
     int saved = 0;                        // games taken from the "Broadcasts" database
+    std::vector<std::string> teams;       // a team event's teams (#164), named by the games' WhiteTeam and BlackTeam
+    // Whether its games make a team event (study::teamMatches()).
+    [[nodiscard]] bool teamEvent() const;
 };
 
 // The crosstable of a broadcast's followed games (those being played among them), with the games of its rounds kept

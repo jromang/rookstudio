@@ -240,6 +240,9 @@ inline constexpr const char* EcoFill            = "the-eco-and-the-opening-fille
 // Batch 10 (M32, Texts, #163): a database's texts, read and written. Added to allTopics() by the guide's commit.
 inline constexpr const char* DatabaseTexts      = "a-databases-texts";
 inline constexpr const char* WritingText        = "writing-a-text";
+// Batch 10 (M32, Teams, #164): a team event's and a knockout's crosstables. Added to allTopics() by the guide's commit.
+inline constexpr const char* TeamEvents         = "team-events";
+inline constexpr const char* Knockouts          = "knockouts";
 inline constexpr const char* OpeningReport      = "the-opening-report";
 inline constexpr const char* Export             = "exporting-and-printing";
 inline constexpr const char* Tiebreaks          = "tie-breaks-performance-and-rating-change";

@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <bit>
 #include <chrono>
+#include <cmath>
 #include <map>
 #include <mutex>
 #include <numeric>
@@ -573,10 +574,22 @@ class TournamentLister {
         const auto players = static_cast<uint32_t>(local.size());
         if (players < 3 || kept.size() < 2) return std::nullopt;
         CrossOptions options;
-        // A team event: its first games give teams.
+        // A team event: its first games give teams, and its games make matches (#164).
+        bool teams = false;
         for (std::size_t k = 0; k < std::min<std::size_t>(games.size(), 3); ++k)
             if (!snap_.tag(games[k]->id, "WhiteTeam").empty() && !snap_.tag(games[k]->id, "BlackTeam").empty())
-                options.team = true;
+                teams = true;
+        if (teams) {
+            TeamNames names;
+            std::size_t at = 0;
+            for (std::size_t k = 0; k < games.size(); ++k) {
+                if (gone[k]) continue;
+                kept[at].white_team = names.of(snap_.tag(games[k]->id, "WhiteTeam"));
+                kept[at].black_team = names.of(snap_.tag(games[k]->id, "BlackTeam"));
+                ++at;
+            }
+            options.team = teamMatches(kept);
+        }
         TournamentEntry e;
         e.shape = tournamentShape(players, kept, options);
         // Online games have no rounds and do not meet each other all: not a tournament.
@@ -675,7 +688,79 @@ std::vector<GameId> tournamentGames(const Snapshot& snapshot, const TournamentRe
     return out;
 }
 
-TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId> ids, const FideList* list) {
+uint32_t TeamNames::of(std::string_view name) {
+    while (!name.empty() && (name.front() == ' ' || name.front() == '\t')) name.remove_prefix(1);
+    while (!name.empty() && (name.back() == ' ' || name.back() == '\t')) name.remove_suffix(1);
+    if (name.empty() || name == "?" || name == "-") return NO_TEAM;
+    std::string key;
+    for (const char c : foldText(name))
+        if (c != ' ' && c != '.' && c != '-' && c != '_') key += c;
+    if (key.empty()) key = std::string(name);
+    const auto [it, added] = keys_.emplace(std::move(key), static_cast<uint32_t>(names.size()));
+    if (added) names.emplace_back(name);
+    return it->second;
+}
+
+void readEventHeaders(CrossGame& game, const EventHeaders& headers, TeamNames& teams) {
+    game.white_team = teams.of(headers.white_team);
+    game.black_team = teams.of(headers.black_team);
+    // Its board: the Board tag's, else its round's.
+    int board = 0;
+    for (const char c : headers.board) {
+        if (c == ' ') continue;
+        if (c < '0' || c > '9' || board > 100000) {
+            board = 0;
+            break;
+        }
+        board = board * 10 + (c - '0');
+    }
+    game.board = board > 0 ? board : game.round.board;
+    // Its round's numbers: "3.1.3".
+    {
+        auto text = headers.round;
+        while (!text.empty() && text.front() == ' ') text.remove_prefix(1);
+        int numbers = 0, last = 0;
+        std::size_t at = 0;
+        while (numbers < 3 && at < text.size() && text[at] >= '0' && text[at] <= '9') {
+            long v = 0;
+            while (at < text.size() && text[at] >= '0' && text[at] <= '9' && v < 100000)
+                v = v * 10 + (text[at++] - '0');
+            ++numbers;
+            last = static_cast<int>(v);
+            if (at < text.size() && text[at] == '.')
+                ++at;
+            else
+                break;
+        }
+        game.depth = static_cast<uint8_t>(game.round.round > 0 ? numbers : 0);
+        game.sub   = game.depth >= 3 ? last : 0;
+    }
+    if (const auto p = firstTimePeriod(headers.time_control); p && p->base > 0 && p->moves != 1) {
+        game.base      = static_cast<uint32_t>(std::lround(p->base));
+        game.increment = static_cast<uint32_t>(std::lround(p->increment));
+    }
+    if (!headers.clocks.empty() && headers.clocks[0] >= 0) game.white_clock = headers.clocks[0];
+    if (headers.clocks.size() > 1 && headers.clocks[1] >= 0) game.black_clock = headers.clocks[1];
+    const auto has  = [](std::string_view text) { return foldText(text).find("armageddon") != std::string::npos; };
+    game.armageddon = has(headers.event) || has(headers.round);
+}
+
+const TournamentEntry* tournamentOf(const Snapshot& snapshot, const TournamentList& list, GameId id) {
+    if (id >= snapshot.games() || snapshot.deleted(id)) return nullptr;
+    const auto names = snapshot.rowIds(id);
+    const int year   = static_cast<int>(snapshot.numbers(id).date >> 9);
+    for (const auto& e : list.tournaments) {
+        const auto& ref = e.ref;
+        if (!std::binary_search(ref.events.begin(), ref.events.end(), names.event)) continue;
+        if (year == 0 ? !ref.undated : (year < ref.year_from || year > ref.year_to)) continue;
+        if (!ref.sites.empty() && !std::binary_search(ref.sites.begin(), ref.sites.end(), names.site)) continue;
+        return &e;
+    }
+    return nullptr;
+}
+
+TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId> ids, const FideList* list,
+                                bool clocks) {
     TournamentInput in;
     const auto& snap  = snapshot;
     const auto& table = *snap.players();
@@ -752,6 +837,7 @@ TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId
         }
         return it->second;
     };
+    TeamNames teams;
     for (std::size_t k = 0; k < raw.size(); ++k) {
         if (gone[k]) continue;
         const auto& r = raw[k];
@@ -763,6 +849,22 @@ TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId
         g.plies         = r.numbers.plies;
         g.date          = r.numbers.date;
         g.ref           = ids[k];
+        // What a team event and a knockout read (#164).
+        {
+            const auto white_team = snap.tag(ids[k], "WhiteTeam"), black_team = snap.tag(ids[k], "BlackTeam");
+            const auto board = snap.tag(ids[k], "Board");
+            const auto row   = snap.row(ids[k]);
+            std::vector<int32_t> first_clocks;
+            if (clocks) {
+                const auto whole = snap.game(ids[k]);
+                first_clocks.assign(
+                    whole.clocks.begin(),
+                    whole.clocks.begin() + static_cast<std::ptrdiff_t>(std::min<std::size_t>(whole.clocks.size(), 2)));
+            }
+            readEventHeaders(
+                g, EventHeaders{white_team, black_team, board, row.round, row.time_control, row.event, first_clocks},
+                teams);
+        }
         const int round = g.round.round > 0 ? g.round.round : INT32_MAX - 1;
         for (const bool white : {true, false}) {
             const auto p   = white ? g.white : g.black;
@@ -783,6 +885,8 @@ TournamentInput tournamentInput(const Snapshot& snapshot, std::span<const GameId
         for (std::size_t k = 0; k < std::min<std::size_t>(ids.size(), 3); ++k)
             if (!snap.tag(ids[k], "WhiteTeam").empty() && !snap.tag(ids[k], "BlackTeam").empty()) in.team = true;
     }
+    in.team       = in.team && teamMatches(in.games);
+    in.teams      = std::move(teams.names);
     uint32_t most = 0;
     for (const auto& [year, count] : years)
         if (count > most) {

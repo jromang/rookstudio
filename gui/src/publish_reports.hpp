@@ -20,6 +20,16 @@ namespace fcg {
 [[nodiscard]] publish::Document crosstableDocument(const study::Crosstable& table, const std::string& title,
                                                    uint32_t games, bool letter, const publish::DocumentLook& look);
 
+// A team event's crosstable (#164): its standings, its matches round by round with their games board by board, each
+// board's players, then its players' crosstable (crosstableDocument()'s table).
+[[nodiscard]] publish::Document teamEventDocument(const study::TeamTable& teams, const study::Crosstable& table,
+                                                  const std::string& title, uint32_t games, bool letter,
+                                                  const publish::DocumentLook& look);
+// A knockout's (#164): its rounds, each match with its parts' scores and who went through; its players' crosstable.
+[[nodiscard]] publish::Document knockoutDocument(const study::KnockoutTable& knockout, const study::Crosstable& table,
+                                                 const std::string& title, uint32_t games, bool letter,
+                                                 const publish::DocumentLook& look);
+
 // A player's dossier: who they are, what it is made of, the overview's six cards, their last games, their lines with
 // each colour (each a line to replay on the page of HTML), their rating year by year, their structures, the gaps of
 // the user's repertoires against them. `sources` names the dossier's databases, in its order.

@@ -3,12 +3,15 @@
 #include <algorithm>
 #include <array>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <iterator>
 
 #include <tour/files.hpp>
 
 #include "players.hpp"
+#include "query.hpp"  // foldText
 #include "sources.hpp"
 
 namespace fcg::study {
@@ -331,6 +334,22 @@ FidePlayer FideList::player(std::size_t i) const {
     return out;
 }
 
+FideRow FideList::row(std::size_t i) const {
+    FideRow out;
+    const auto o   = i * record_;
+    out.id         = readAt<uint32_t>(records_, o);
+    out.born       = readAt<uint16_t>(records_, o + 8);
+    out.ratings    = {readAt<uint16_t>(records_, o + 10), readAt<uint16_t>(records_, o + 12),
+                      readAt<uint16_t>(records_, o + 14)};
+    out.federation = records_[o + 16];
+    out.title      = records_[o + 17];
+    out.woman      = records_[o + 18] & FLAG_WOMAN;
+    out.inactive   = records_[o + 18] & FLAG_INACTIVE;
+    return out;
+}
+
+std::string_view FideList::titleName(uint8_t title) { return title < TITLES.size() ? TITLES[title] : ""; }
+
 std::optional<std::size_t> FideList::byId(uint32_t id) const {
     std::size_t lo = 0, hi = count_;
     while (lo < hi) {
@@ -377,6 +396,165 @@ std::vector<std::size_t> FideList::bySkeleton(std::string_view skeleton) const {
     if (skeleton.empty()) return {};
     return range(by_skeleton_, count_, skeleton,
                  [&](std::size_t i) { return nameSkeleton(nameParts(nameOf(i)).surname); });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The month before, in short
+
+namespace {
+
+constexpr std::array<char, 8> PREVIOUS_MAGIC{'R', 'S', 'F', 'P', 'R', 'E', 'V', '1'};
+constexpr std::size_t PREVIOUS_HEADER = 20;
+
+}  // namespace
+
+void writeFidePrevious(const FideList& list, const fs::path& out) {
+    std::string body;
+    uint32_t count = 0, last = 0;
+    body.reserve(list.size() * 4);
+    for (std::size_t i = 0; i < list.size(); ++i) {
+        const auto r   = list.row(i);
+        uint8_t speeds = 0;
+        for (std::size_t s = 0; s < 3; ++s)
+            if (r.ratings[s] > 0) speeds |= static_cast<uint8_t>(1u << s);
+        if (speeds == 0 || r.id <= last) continue;
+        for (uint32_t gap = r.id - last;; gap >>= 7) {  // the id, as its gap from the one before
+            if (gap < 0x80) {
+                body += static_cast<char>(gap);
+                break;
+            }
+            body += static_cast<char>((gap & 0x7F) | 0x80);
+        }
+        body += static_cast<char>(speeds);
+        for (std::size_t s = 0; s < 3; ++s)
+            if (r.ratings[s] > 0) put(body, r.ratings[s]);
+        last = r.id;
+        ++count;
+    }
+    std::string file(PREVIOUS_HEADER, '\0');
+    std::memcpy(file.data(), PREVIOUS_MAGIC.data(), PREVIOUS_MAGIC.size());
+    const auto& month = list.info().month;
+    std::memcpy(file.data() + 8, month.data(), std::min<std::size_t>(month.size(), 8));
+    std::memcpy(file.data() + 16, &count, 4);
+    file += body;
+    std::error_code ec;
+    fs::create_directories(out.parent_path(), ec);
+    tour::replaceFile(out, file);
+}
+
+FidePrevious::FidePrevious(const fs::path& file) {
+    std::ifstream in(file, std::ios::binary);
+    const auto bad = [&] { return std::runtime_error(file.string() + ": not a month of FIDE's list in short"); };
+    if (!in) throw bad();
+    std::string bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    if (bytes.size() < PREVIOUS_HEADER || std::memcmp(bytes.data(), PREVIOUS_MAGIC.data(), PREVIOUS_MAGIC.size()) != 0)
+        throw bad();
+    month_.assign(bytes.data() + 8, strnlen(bytes.data() + 8, 8));
+    uint32_t count = 0;
+    std::memcpy(&count, bytes.data() + 16, 4);
+    if (count > bytes.size()) throw bad();
+    ids_.reserve(count);
+    ratings_.reserve(count);
+    const auto* p   = reinterpret_cast<const uint8_t*>(bytes.data()) + PREVIOUS_HEADER;
+    const auto* end = reinterpret_cast<const uint8_t*>(bytes.data()) + bytes.size();
+    uint64_t id     = 0;
+    for (uint32_t k = 0; k < count; ++k) {
+        uint64_t gap = 0;
+        for (int shift = 0;; shift += 7) {
+            if (p >= end || shift > 28) throw bad();
+            const uint8_t b = *p++;
+            gap |= static_cast<uint64_t>(b & 0x7F) << shift;
+            if (!(b & 0x80)) break;
+        }
+        id += gap;
+        if (gap == 0 || id > UINT32_MAX || p >= end) throw bad();
+        const uint8_t speeds = *p++;
+        std::array<uint16_t, 3> ratings{};
+        for (std::size_t s = 0; s < 3; ++s)
+            if (speeds & (1u << s)) {
+                if (end - p < 2) throw bad();
+                ratings[s] = readAt<uint16_t>(p, 0);
+                p += 2;
+            }
+        ids_.push_back(static_cast<uint32_t>(id));
+        ratings_.push_back(ratings);
+    }
+    if (p != end) throw bad();
+}
+
+std::optional<std::array<uint16_t, 3>> FidePrevious::ratings(uint32_t id) const {
+    const auto it = std::lower_bound(ids_.begin(), ids_.end(), id);
+    if (it == ids_.end() || *it != id) return std::nullopt;
+    return ratings_[static_cast<std::size_t>(it - ids_.begin())];
+}
+
+std::optional<std::array<uint16_t, 3>> FidePrevious::ratingsFrom(std::size_t& at, uint32_t id) const {
+    while (at < ids_.size() && ids_[at] < id) ++at;
+    if (at < ids_.size() && ids_[at] == id) return ratings_[at];
+    return std::nullopt;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The list browsed
+
+bool fideJunior(int born, int year) noexcept { return born > 0 && year - born <= 20; }
+
+bool fideSenior(int born, int year, int age) noexcept { return born > 0 && year - born >= age; }
+
+std::vector<FideBrowseRow> browseFideList(const FideList& list, const FidePrevious* previous,
+                                          const FideBrowseQuery& query, const std::atomic<bool>* cancel) {
+    std::vector<FideBrowseRow> out;
+    const auto speed = static_cast<std::size_t>(std::clamp(query.speed, 0, 2));
+    int federation   = -1;  // any
+    if (!query.federation.empty()) {
+        const auto& feds = list.federations();
+        const auto it    = std::find(feds.begin(), feds.end(), query.federation);
+        if (it == feds.end()) return out;  // nobody of that federation in the list
+        federation = static_cast<int>(it - feds.begin());
+    }
+    const int year   = list.info().month.size() >= 4 ? std::atoi(list.info().month.substr(0, 4).c_str()) : 0;
+    const bool rises = query.rises && previous != nullptr;
+    std::size_t at   = 0;  // in the month before, the ids in order as the list's
+    for (std::size_t i = 0; i < list.size(); ++i) {
+        if (cancel && (i & 0xFFFF) == 0 && cancel->load(std::memory_order_relaxed)) return {};
+        const auto r = list.row(i);
+        if (r.inactive || r.ratings[speed] == 0) continue;
+        if (federation >= 0 && r.federation != federation) continue;
+        if (query.women && !r.woman) continue;
+        switch (query.age) {
+            case FideAge::Juniors:
+                if (!fideJunior(r.born, year)) continue;
+                break;
+            case FideAge::Seniors50:
+                if (!fideSenior(r.born, year, 50)) continue;
+                break;
+            case FideAge::Seniors65:
+                if (!fideSenior(r.born, year, 65)) continue;
+                break;
+            case FideAge::Any:
+                break;
+        }
+        if (!query.name.empty() && foldText(list.name(i)).find(query.name) == std::string::npos) continue;
+        FideBrowseRow row;
+        row.index  = static_cast<uint32_t>(i);
+        row.rating = r.ratings[speed];
+        if (previous) {
+            if (const auto before = previous->ratingsFrom(at, r.id); before && (*before)[speed] > 0) {
+                row.known  = true;
+                row.change = static_cast<int16_t>(static_cast<int>(r.ratings[speed]) - (*before)[speed]);
+            }
+        }
+        if (rises && !row.known) continue;
+        out.push_back(row);
+    }
+    if (rises)
+        std::stable_sort(out.begin(), out.end(), [](const FideBrowseRow& a, const FideBrowseRow& b) {
+            return a.change != b.change ? a.change > b.change : a.rating > b.rating;
+        });
+    else
+        std::stable_sort(out.begin(), out.end(),
+                         [](const FideBrowseRow& a, const FideBrowseRow& b) { return a.rating > b.rating; });
+    return out;
 }
 
 }  // namespace fcg::study

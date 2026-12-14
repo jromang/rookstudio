@@ -1357,13 +1357,71 @@ bool App::applyChessFocusWord(const std::string& w) {
         subject.name = spec;
         if (online) subject.lichess = spec;
         openDossier(std::move(subject), online);
-        if (dossier_)
+        if (dossier_) {
             dossier_->tab = tab == "openings"  ? 1
                             : tab == "rating"  ? 2
                             : tab == "style"   ? 3
                             : tab == "moves"   ? 4
                             : tab == "lichess" ? 5
                                                : 0;
+            dossier_->places_focus = tab == "places";  // the overview's card of the places played (#225)
+        }
+    });
+    words.on({"fide-browse", "fide-browse=*"}, [&] {
+        // fide-browse[=CHIP+CHIP…]: FIDE's list browsed (#225), its chips all, women, juniors, seniors50, seniors65,
+        // rises, rapid, blitz.
+        openFideBrowse();
+        auto& b        = *fide_browse_;
+        const auto has = [&](std::string_view chip) {
+            const auto eq = w.find('=');
+            if (eq == std::string::npos) return false;
+            const auto spec = "+" + w.substr(eq + 1) + "+";
+            return spec.find("+" + std::string(chip) + "+") != std::string::npos;
+        };
+        b.own_federation = !has("all");
+        b.women          = has("women");
+        b.age            = has("juniors")     ? study::FideAge::Juniors
+                           : has("seniors50") ? study::FideAge::Seniors50
+                           : has("seniors65") ? study::FideAge::Seniors65
+                                              : study::FideAge::Any;
+        b.rises          = has("rises");
+        b.speed          = has("rapid") ? 1 : has("blitz") ? 2 : 0;
+    });
+    words.on({"fide-card=*"}, [&] {
+        // fide-card=ID: the FIDE card of a player (#57, #225) over FIDE's list browsed, as Enter on its row opens it:
+        // from the cards kept in the profile, else from the list kept there; nothing asked of Lichess.
+        const auto id = std::atoll(w.substr(10).c_str());
+        openFideBrowse();
+        if (const auto* kept = fideCards().byId(id)) {
+            showFideCard(*kept, kept->name);
+        } else if (const auto list = fideList(); list && id > 0 && id <= UINT32_MAX) {
+            if (const auto i = list->byId(static_cast<uint32_t>(id))) {
+                const auto p = list->player(*i);
+                lichess::FideCard c;
+                c.id         = p.id;
+                c.name       = std::string(p.name);
+                c.title      = p.title;
+                c.federation = p.federation;
+                c.year       = p.born;
+                c.standard   = p.standard;
+                c.rapid      = p.rapid;
+                c.blitz      = p.blitz;
+                showFideCard(std::move(c), std::string(p.name));
+            }
+        }
+    });
+    words.on({"tournaments-map", "tournaments-map=*"}, [&] {
+        // tournaments-map[=DATABASE]: the places played (#225), the Tournaments' map of the first database or of the
+        // one of that name.
+        page_            = Page::Databases;
+        db_selected_     = 0;
+        db_list_         = true;
+        db_tournaments_  = true;
+        tournaments_map_ = true;
+        const auto eq    = w.find('=');
+        auto& s          = shelf();
+        for (std::size_t i = 0; i < s.entries().size(); ++i)
+            if (eq != std::string::npos && s.entries()[i].name == w.substr(eq + 1)) db_selected_ = static_cast<int>(i);
     });
     words.on({"tournaments", "tournaments=*", "crosstable=*"}, [&] {
         // tournaments[=DATABASE]: the tournaments of the first database, or of the one of that name (#92);

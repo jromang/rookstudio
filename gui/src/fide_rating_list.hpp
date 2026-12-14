@@ -9,6 +9,8 @@
 //                                    one before, maybe still mapped, removed once the new one is kept)
 //   <profile>/fide/list.json         its file, its month, the day FIDE published it, its counts, the last month the
 //                                    Home page offered
+//   <profile>/fide/previous.bin      the list it replaced, in short (#225): each rated player's three ratings, for
+//                                    the change of a month and the biggest rises (study::FidePrevious)
 
 #include <atomic>
 #include <cstdint>
@@ -55,8 +57,12 @@ struct Kept {
 [[nodiscard]] std::optional<Kept> readKept(const std::filesystem::path& profile);
 void writeKept(const std::filesystem::path& profile, const Kept& kept);
 [[nodiscard]] std::filesystem::path listFile(const std::filesystem::path& profile, const Kept& kept);
-// Its list removed from the profile ("Remove it"): the database's players brought together stay as they are.
+// Its list removed from the profile ("Remove it"), its month before too: the database's players brought together stay
+// as they are.
 void removeKept(const std::filesystem::path& profile);
+// The month before the list kept, in short; its size (0 when there is none).
+[[nodiscard]] std::filesystem::path previousFile(const std::filesystem::path& profile);
+[[nodiscard]] uint64_t previousBytes(const std::filesystem::path& profile);
 
 // The month whose list is due: the one after the kept list's, once it has begun (FIDE publishes one a month), and not
 // offered and set aside yet; empty when none.
@@ -79,6 +85,7 @@ struct Job {
         NetFailure net;     // the request's or the download's failure `error` says (#141): its kind, the file beside
         std::string month;  // of the list tried, "2026-12"
         Kept kept;          // the list now in the profile, when ok
+        std::string previous_error;  // why the list replaced could not be kept in short (#225), the new one kept
     };
     std::future<Outcome> done;
 };

@@ -718,6 +718,10 @@ void App::drawDatabases() {
             pasteGamesInto(db_selected_);
     }
     drawLinkCard();
+    if (fide_browse_ && fide_browse_->shown) {  // FIDE's list browsed (#225), over the maintenance it came from
+        drawFideBrowse();
+        return;
+    }
     if (care_) {  // a database's maintenance (M13, board 1)
         drawCare();
         return;

@@ -150,9 +150,18 @@ void writeKept(const fs::path& profile, const Kept& k) {
     tour::replaceFile(keptFile(profile), j.dump(1) + "\n");
 }
 
+fs::path previousFile(const fs::path& profile) { return folder(profile) / "previous.bin"; }
+
+uint64_t previousBytes(const fs::path& profile) {
+    std::error_code ec;
+    const auto size = fs::file_size(previousFile(profile), ec);
+    return ec ? 0 : size;
+}
+
 void removeKept(const fs::path& profile) {
     std::error_code ec;
     fs::remove(keptFile(profile), ec);
+    fs::remove(previousFile(profile), ec);
     // Every list there: the one kept, and those a mapping kept before.
     for (const auto& entry : fs::directory_iterator(folder(profile), ec)) {
         const auto name = entry.path().filename().string();
@@ -255,6 +264,16 @@ std::unique_ptr<Job> start(const fs::path& profile, const fs::path& file) {
                 k.file = "list-" + day->monthKey() + "-" + std::to_string(n) + ".bin";
             const auto info =
                 study::prepareFideList(source, folder(profile) / k.file, day->monthKey(), j->reading, j->cancel);
+            // The list it replaces, of an earlier month, kept in short for the change of a month (#225); its own
+            // month read again (another file of it) keeps the month before as it was.
+            if (before && before->month < day->monthKey()) {
+                try {
+                    const study::FideList old(listFile(profile, *before));
+                    study::writeFidePrevious(old, previousFile(profile));
+                } catch (const std::exception& e) {
+                    out.previous_error = e.what();  // the new list is kept all the same
+                }
+            }
             k.month     = day->monthKey();
             k.published = day->text();
             k.info      = info;

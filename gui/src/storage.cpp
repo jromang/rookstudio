@@ -404,6 +404,25 @@ void Storage::setPlayerNames(const std::vector<std::string>& names) const {
     save(root_ / "settings.json", settings);
 }
 
+std::string Storage::fidePhotos() const {
+    const auto s = setting(settings(), "fide_photos", std::string("ask"));
+    return s == "always" || s == "never" ? s : std::string("ask");
+}
+
+void Storage::setFidePhotos(const std::string& photos) const {
+    auto settings           = this->settings();
+    settings["fide_photos"] = photos;
+    save(root_ / "settings.json", settings);
+}
+
+std::string Storage::fideFederation() const { return setting(settings(), "fide_federation", std::string()); }
+
+void Storage::setFideFederation(const std::string& federation) const {
+    auto settings               = this->settings();
+    settings["fide_federation"] = federation;
+    save(root_ / "settings.json", settings);
+}
+
 void Storage::setUpdateSettings(const update::Settings& updates) const {
     auto settings                     = this->settings();
     settings["check_new_version"]     = updates.enabled;

@@ -224,6 +224,17 @@ then every clip spoken by a clone of it made with Qwen/Qwen3-TTS-12Hz-1.7B-Base.
 nothing runs them in the program; the clips they made, the words of the phrasebook and the packs are under the
 program's license.
 
+## The map of the places played (`study/data/countries-110m.txt`)
+
+The countries of the map that a player's dossier and a database's Tournaments draw (#225) are Natural Earth's
+"Admin 0 - Countries" at 1:110m, version 5.1.1 (https://www.naturalearthdata.com/, downloaded as
+https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip, SHA-256
+0f243aeac8ac6cf26f0417285b0bd33ac47f1b5bdb719fd3e0df37d03ea37110), which is in the public domain
+(https://www.naturalearthdata.com/about/terms-of-use/). `tools/make_world_map.py` keeps their codes, names and outer
+rings, in hundredths of a degree, Antarctica left out. The points of the countries too small for that scale, the
+table of FIDE's federations and the names of countries that sites write are written for RookStudio, under the
+program's license.
+
 ## Starter repertoires (`repertoires/*.pgn`)
 
 Written for RookStudio from the lines of Lichess's chess-openings (https://github.com/lichess-org/chess-openings,
@@ -290,7 +301,7 @@ pages of HTML draw the piece set in use and carry its notice.
 | QR Code generator 1.8.0 by Project Nayuki | MIT, below |
 | md4c 0.5.2 by Martin Mitáš (the guide's Markdown) | MIT, below |
 | hunspell 1.7.6 by Németh László and its contributors, after MySpell by Kevin Hendricks (the spelling of the comments) | Tri-licensed MPL 1.1 / GPL 2 / LGPL 2.1: used under the LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
-| FFmpeg 9.1 by the FFmpeg developers, reduced to decoding (the videos attached to games) and to writing a lesson's voice in Ogg Opus | LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
+| FFmpeg 9.1 by the FFmpeg developers, reduced to decoding (the videos attached to games, the FIDE players' photos) and to writing a lesson's voice in Ogg Opus | LGPL 2.1 or later, [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt), below |
 | dav1d 1.5.5 by VideoLAN and the dav1d authors (AV1 videos) | BSD-2-Clause, below |
 | libopus 1.6.1 by Xiph.Org and the Opus authors (the voice of a lesson recorded on the board) | BSD-3-Clause, below |
 | tinygettext | zlib, below |
@@ -380,9 +391,9 @@ download: English (SCOWL, MIT and BSD), French (Grammalecte, MPL-2.0), German (i
 FFmpeg's notice: FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project; its libraries are
 copyright their authors (see its sources' CREDITS). RookStudio compiles in, unchanged, the libraries of FFmpeg 9.1
 (libavformat, libavcodec, libavfilter, libswscale, libswresample, libavutil) configured for decoding only: the MP4/MOV,
-MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio
-filters (atempo, aresample, aformat and the buffers) and the file protocol, and to write a lesson's voice, its libopus
-encoder and Ogg muxer, without its GPL or non-free parts. It uses
+MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, WebP, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders,
+four audio filters (atempo, aresample, aformat and the buffers) and the file protocol, and to write a lesson's voice,
+its libopus encoder and Ogg muxer, without its GPL or non-free parts. It uses
 them under the GNU Lesser General Public License version 2.1 or later. Their exact source is FFmpeg's release
 https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz (SHA-256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433),
 and the options it is built with are in cmake/ffmpeg.cmake of RookStudio's sources, which are public: the program can be

@@ -328,7 +328,16 @@ endif()
 # ---------------------------------------------------------------------------
 
 file(GLOB FCG_STUDY_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/study/src/study/*.cpp)
-add_library(fcg_study STATIC ${FCG_STUDY_SOURCES})
+# The countries of the map of the places played (#225): Natural Earth's at 1:110m (public domain), made by
+# tools/make_world_map.py, embedded as a byte array.
+set(FCG_WORLD_CPP ${CMAKE_CURRENT_BINARY_DIR}/generated/world_countries.cpp)
+add_custom_command(
+    OUTPUT ${FCG_WORLD_CPP}
+    COMMAND ${CMAKE_COMMAND} -DIN=${CMAKE_CURRENT_SOURCE_DIR}/study/data/countries-110m.txt -DOUT=${FCG_WORLD_CPP}
+            -DSYMBOL=world_countries -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/study/data/countries-110m.txt ${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_binary.cmake
+    COMMENT "Embedding the map's countries")
+add_library(fcg_study STATIC ${FCG_STUDY_SOURCES} ${FCG_WORLD_CPP})
 target_compile_features(fcg_study PUBLIC cxx_std_20)
 target_include_directories(fcg_study PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/study/src)
 target_link_libraries(fcg_study PRIVATE fcg_warnings)

@@ -45,6 +45,7 @@
 #include <study/name_lists.hpp>
 #include <study/names.hpp>
 #include <study/opening_catalogue.hpp>
+#include <study/places.hpp>
 #include <study/problems.hpp>
 #include <study/query.hpp>
 #include <study/repertoire_games.hpp>
@@ -786,6 +787,43 @@ class App {
     std::shared_ptr<const study::FideList> fide_list_;
     std::unique_ptr<fide::Job> fide_job_;
     std::optional<fide::Job::Outcome> fide_outcome_;  // the last one's, said on the list's card
+    // The month before the list kept, in short (#225): for the change of a month and the rises; none before a second
+    // list is downloaded.
+    [[nodiscard]] std::shared_ptr<const study::FidePrevious> fidePrevious();
+    std::shared_ptr<const study::FidePrevious> fide_previous_;
+    bool fide_previous_read_ = false;
+    // FIDE's list browsed (#225, mockup M32, board "Players"): from Maintenance › FIDE's rating list › Browse and
+    // Ctrl+K "FIDE list", in place of the Databases page (Esc goes back); the month's list as it was downloaded, never
+    // sent anywhere. Its rows made in the background at each change of a chip.
+    struct FideBrowse {
+        bool shown          = true;
+        bool own_federation = true;  // the chip of the user's federation, else all federations
+        bool women          = false;
+        study::FideAge age  = study::FideAge::Any;
+        bool rises          = false;
+        int speed           = 0;  // 0 standard, 1 rapid, 2 blitz
+        std::array<char, 64> find{};
+        bool find_focus = false;
+        std::vector<study::FideBrowseRow> rows;
+        std::string rows_of;  // the query they answer
+        std::future<std::vector<study::FideBrowseRow>> job;
+        std::string job_of;
+        std::shared_ptr<std::atomic<bool>> cancel;
+        double seconds  = 0;  // the last rows' making
+        std::size_t row = 0;
+        std::string said;      // a key's outcome: "No game of theirs in your databases."
+        int popup_frame = -1;  // the last frame a popup (the card) was open: its Esc is not the page's
+    };
+    std::optional<FideBrowse> fide_browse_;
+    void openFideBrowse();
+    void drawFideBrowse();
+    // The user's federation, for the chip: the one chosen on the page (the profile's "fide_federation"), else that of
+    // their names (Settings › Your names) on the list when one player has it, else France.
+    [[nodiscard]] std::string ownFederation();
+    std::string own_federation_;  // as read or chosen; empty until asked
+    // A player's dossier from the list: by their FIDE id in the tables of names or their name as the list writes it,
+    // else by a name their FIDE card was confirmed for; false when no database has games of theirs.
+    bool openFideDossier(int64_t id, const std::string& name, int born);
     // The chosen database's games (mockup M1, board 2), in place of the list of databases: a quick filter, a sort, the
     // view made in the background, the game chosen.
     void drawGameList();
@@ -3148,6 +3186,15 @@ class App {
         std::vector<uint32_t> pick_games;
         std::string pick_said;
         bool pick_open = false;
+        // The places played (#225): their games of the databases by country, read once the overview shows them.
+        struct Places {
+            const study::Dossier* of = nullptr;
+            std::vector<std::pair<std::string, uint64_t>> countries;  // the most games first
+            std::vector<std::vector<uint32_t>> games;                 // each country's, in Dossier::games
+            uint64_t games_read = 0, without = 0;
+        };
+        Places places;
+        bool places_focus = false;  // Ctrl+K "The places played": the card brought into sight
     };
     std::optional<DossierState> dossier_;
     void openDossier(study::DossierSubject subject, bool lichess = false);
@@ -3173,6 +3220,8 @@ class App {
     void startDossierStyle();
     // Games of the dossier (in its games) in the list of their database, or of the one chosen among theirs.
     void dossierGamesInList(const std::vector<uint32_t>& games, std::string said);
+    void drawDossierPick();    // the menu of dossierGamesInList(), when the games are in several databases
+    void drawDossierPlaces();  // the overview's card of the places played (#225)
     void drawDossierGaps(const std::vector<DossierGap>& gaps, const char* how);
     void openDossierGame(std::size_t index);                                  // on the Board, the dossier as its list
     void openDossierLine(const std::vector<std::string>& moves, bool white);  // the Tree tab on their games
@@ -3283,6 +3332,27 @@ class App {
     const TournamentsKept* tournamentsOf(std::size_t database, bool start);
     void pollTournaments();  // each frame: a list made, the next one asked for started
     void drawTournamentList(std::size_t database);
+    // The places played (#225, mockup M32, board "Players"): the Tournaments' map, a database's games by country
+    // (study/places.hpp), read in the background once for its snapshot; a click on a country, its games in the list.
+    bool tournaments_map_ = false;  // the map in place of the list of tournaments
+    struct PlacesState : study::JobProgress {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+    };
+    struct PlacesKept {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        std::shared_ptr<const study::Places> places;
+    };
+    std::optional<PlacesKept> db_places_;
+    Job<study::Places, PlacesState> db_places_job_{jobs_};
+    void pollPlaces();
+    void drawTournamentsMap(std::size_t database);
+    // A map of the countries played in, `games` by country code (study::WorldMap's), fitted to those with games (the
+    // world when none), `size` large; the three with the most named on it, a tooltip under the mouse ("France · 812
+    // games"). The code of a country with games clicked, if any.
+    std::optional<std::string> drawPlacesMap(const char* id, const std::vector<std::pair<std::string, uint64_t>>& games,
+                                             ImVec2 size);
     // What is chosen in a team event's or a knockout's crosstable (#164, mockup M32, Teams).
     struct EventView {
         int tab              = 0;      // a team event's Teams, Matches, Boards, Players; a knockout's Bracket, Players
@@ -5361,14 +5431,48 @@ class App {
         std::optional<std::vector<lichess::FideCard>> choices;  // namesakes: the user chooses
         std::optional<lichess::FideCard> shown;
         lichess::Failure error;  // Lichess's as it came (#141); no namesake on the list, in its own words
+        // Its photo and its rating month by month (#225): each asked once on a gesture, one request a player (the
+        // card asked again first when it was FIDE's list's, for the photo's address).
+        std::future<lichess::Answer<lichess::FideCard>> photo_card;
+        std::future<lichess::Answer<std::string>> photo;
+        std::future<lichess::Answer<study::FideHistory>> history;
+        lichess::Failure photo_error, history_error;
+        bool photo_none  = false;  // Lichess has no photo of them
+        bool photo_tried = false;  // asked by the setting "always" already
+        bool from_list   = false;  // the card is FIDE's list's (browsed), not Lichess's
     };
     std::optional<FideAsk> fide_ask_;
     bool fide_popup_ = false;  // opened the next frame
     void askFideCard(std::string name, int64_t id);
+    // A card known already (FIDE's list browsed): shown, nothing asked.
+    void showFideCard(lichess::FideCard card, std::string name);
     void pollFideCards();
     void drawFideCard(const lichess::FideCard& card);  // its lines
     void drawFidePopup();                              // the card asked for, or the namesakes, by the mouse
     void drawFideAsk(FideAsk& ask);                    // the popup's content
+    // The photos: the setting on the card itself (R1, the profile's "fide_photos"), the pictures kept beside the
+    // cards (lichess-cache/fide-photos/), made textures once shown.
+    enum class FidePhotos : uint8_t { OnRequest, Always, Never };
+    [[nodiscard]] FidePhotos fidePhotos();
+    void setFidePhotos(FidePhotos photos);
+    std::optional<FidePhotos> fide_photos_;
+    [[nodiscard]] std::filesystem::path fidePhotoFolder() const;
+    struct FidePicture {
+        ImTextureID texture = ImTextureID_Invalid;
+        int width = 0, height = 0;
+        bool unreadable = false;  // kept, but not a picture this build decodes
+    };
+    std::map<int64_t, FidePicture> fide_pictures_;
+    [[nodiscard]] const FidePicture* fidePicture(int64_t id);
+    void askFidePhoto();    // of the card shown
+    void askFideHistory();  // of the card shown
+    // The rating histories kept (lichess-cache/fide-history.json).
+    std::unique_ptr<study::FideHistories> fide_histories_;
+    [[nodiscard]] study::FideHistories& fideHistories();
+    // The months of a player's curve: Lichess's, the lists' kept, and the list kept now and its month before.
+    [[nodiscard]] std::array<study::FideMonths, study::FIDE_SPEEDS> fideCurve(int64_t id);
+    void drawFidePhoto(FideAsk& ask);
+    void drawFideHistory(FideAsk& ask);
     std::string explorer_seen_;
     double explorer_since_ = 0;
     std::map<std::string, std::shared_ptr<tour::PolyglotBook>> tree_books_;

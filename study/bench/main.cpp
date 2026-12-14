@@ -35,6 +35,10 @@
 //   fcg-study-bench compact <database>             (the database compacted in place: work on a copy)
 //   fcg-study-bench fide <players_list.zip> <list.bin>   (FIDE's rating list read into RookStudio's file, timed)
 //   fcg-study-bench fide-names <database> <list.bin>     (the database's players matched with the list, timed)
+//   fcg-study-bench fide-browse <list.bin>|invented <folder>   (the list browsed as the FIDE list page does, #225: its
+//                                                 month before written in short and read, its size; each chip's
+//                                                 filter timed. "invented": a list of 1.9 million invented players
+//                                                 made in FIDE's format in <folder> first, read as `fide` reads one)
 //   fcg-study-bench dossier <database> [--threads N] [--openings FILE]   (the dossiers of the players with the most
 //                                                 games, timed: their spellings, their games, what they tell; only
 //                                                 their numbers printed, never a name. FILE: the named openings'
@@ -2207,6 +2211,87 @@ int runFide(const Args& a) {
     return 0;
 }
 
+int runFideBrowse(const Args& a) {
+    if (a.words.size() < 3) return 2;
+    const fs::path folder = a.words[2];
+    fs::create_directories(folder);
+    fs::path bin = a.words[1];
+    if (a.words[1] == "invented") {
+        // As many players as FIDE's combined list, invented: 60 % rated, three in seven active.
+        constexpr std::size_t WIDTHS[] = {15, 61, 4, 4, 5, 5, 15, 4, 6, 4, 3, 6, 4, 3, 6, 4, 3, 6, 4};
+        const auto row                 = [&](const std::vector<std::string>& values) {
+            std::string out;
+            for (std::size_t c = 0; c < values.size(); ++c) {
+                auto v = values[c];
+                v.resize(std::max(v.size(), WIDTHS[c]), ' ');
+                out += v;
+            }
+            return out + "\r\n";
+        };
+        const auto text = folder / "invented.txt";
+        {
+            std::ofstream out(text, std::ios::binary);
+            out << row({"ID Number", "Name", "Fed", "Sex", "Tit", "WTit", "OTit", "FOA", "SRtng", "SGm", "SK", "RRtng",
+                        "RGm", "Rk", "BRtng", "BGm", "BK", "B-day", "Flag"});
+            std::mt19937 random(7);
+            const char* feds[] = {"FRA", "GER", "ESP", "IND", "RUS", "USA", "ITA", "POL", "SRB", "ARG"};
+            for (std::size_t i = 0; i < 1'900'000; ++i) {
+                const auto r     = random();
+                const bool rated = r % 100 < 60;
+                const auto v     = [&](bool has, uint32_t x) { return has ? std::to_string(1400 + x % 1400) : "0"; };
+                out << row({std::to_string(1000000 + i * 37), "Player, Number" + std::to_string(i), feds[r % 10],
+                            r % 9 == 0 ? "F" : "M", "", "", "", "", v(rated, r >> 4), "0", "20",
+                            v(rated && r % 3 == 0, r >> 7), "0", "20", v(rated && r % 4 == 0, r >> 9), "0", "20",
+                            std::to_string(1940 + r % 80), r % 7 < 3 ? "" : "i"});
+            }
+        }
+        FidePrepareProgress progress;
+        std::atomic<bool> cancel{false};
+        bin             = folder / "invented.bin";
+        const auto t    = Clock::now();
+        const auto info = prepareFideList(text, bin, "2026-12", progress, cancel);
+        std::printf("invented list read in %.2f s: %llu players, %llu rated\n", seconds(t),
+                    static_cast<unsigned long long>(info.players), static_cast<unsigned long long>(info.rated));
+    }
+    const FideList list(bin);
+    const auto previous_file = folder / "previous.bin";
+    auto t                   = Clock::now();
+    writeFidePrevious(list, previous_file);
+    std::printf("the month before in short: written in %.0f ms, %.2f MB\n", ms(t),
+                static_cast<double>(fs::file_size(previous_file)) / 1e6);
+    t = Clock::now();
+    const FidePrevious previous(previous_file);
+    std::printf("read in %.0f ms: %zu rated players\n", ms(t), previous.size());
+    std::string federation = "FRA";
+    if (list.federations().end() == std::find(list.federations().begin(), list.federations().end(), federation))
+        federation = list.federations().empty() ? std::string() : list.federations().front();
+    FideBrowseQuery q;
+    const auto timed = [&](const char* what) {
+        const auto t1   = Clock::now();
+        const auto rows = browseFideList(list, &previous, q);
+        std::printf("%-28s %8zu rows in %6.1f ms\n", what, rows.size(), ms(t1));
+    };
+    timed("all federations, standard");
+    q.speed = 2;
+    timed("all federations, blitz");
+    q.speed      = 0;
+    q.federation = federation;
+    timed("one federation");
+    q.age = FideAge::Juniors;
+    timed("its juniors");
+    q.age   = FideAge::Any;
+    q.women = true;
+    timed("its women");
+    q.women      = false;
+    q.federation = {};
+    q.rises      = true;
+    timed("the biggest rises");
+    q.rises = false;
+    q.name  = "number12345";
+    timed("a name's letters");
+    return 0;
+}
+
 int runFideNames(const Args& a) {
     if (a.words.size() < 3) return 2;
     const auto db = Database::openReadOnly(a.words[1]);
@@ -2820,6 +2905,7 @@ int main(int argc, char** argv) {
         if (a.words[0] == "compact") rc = runCompact(a);
         if (a.words[0] == "fide") rc = runFide(a);
         if (a.words[0] == "fide-names") rc = runFideNames(a);
+        if (a.words[0] == "fide-browse") rc = runFideBrowse(a);
         if (a.words[0] == "dossier") rc = runDossier(a);
         if (a.words[0] == "crosstables") rc = runCrosstables(a);
         if (a.words[0] == "opening-report") rc = runOpeningReport(a);

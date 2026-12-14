@@ -201,3 +201,44 @@ TEST_CASE("fide list: downloaded, read into the profile, not downloaded again; a
     CHECK(lists == 1);
     CHECK(fide::readKept(profile)->file == "list-2026-10.bin");
 }
+
+TEST_CASE("fide list: the list a new month replaces kept in short, for the change of a month") {
+    const uint16_t date = static_cast<uint16_t>(((2026 - 1980) << 9) | (11 << 5) | 22);
+    const ScratchDir profile("fide-previous");
+    {
+        FakeFide fide(zipArchive("players_list_foa.txt", list(), 0, date));
+        REQUIRE(wait(fide::start(profile)).ok);
+        CHECK_FALSE(fs::exists(fide::previousFile(profile)));  // no month before yet
+        CHECK(fide::previousBytes(profile) == 0);
+    }
+    {
+        // December's: November's kept in short, each rated player's three ratings.
+        auto december = list();
+        december.replace(december.find("2398"), 4, "2411");
+        FakeFide fide(zipArchive("players_list_foa.txt", december, 0, date), "Tue, 22 Dec 2026 21:00:00 GMT");
+        const auto got = wait(fide::start(profile));
+        REQUIRE(got.ok);
+        CHECK(got.previous_error.empty());
+        CHECK(got.kept.month == "2026-12");
+        REQUIRE(fs::exists(fide::previousFile(profile)));
+        CHECK(fide::previousBytes(profile) > 0);
+        const study::FidePrevious previous(fide::previousFile(profile));
+        CHECK(previous.month() == "2026-11");
+        CHECK(previous.size() == 2);
+        REQUIRE(previous.ratings(90300002));
+        CHECK((*previous.ratings(90300002))[0] == 2398);
+        const study::FideList now(fide::listFile(profile, got.kept));
+        study::FideBrowseQuery q;
+        const auto rows = study::browseFideList(now, &previous, q);
+        REQUIRE(rows.size() == 2);
+        CHECK(rows[0].change == 13);  // Lindqvist: 2411 now, 2398 in November
+    }
+    // Its own month read again: the month before stays November.
+    {
+        FakeFide fide(zipArchive("players_list_foa.txt", list(), 0, date), "Tue, 22 Dec 2026 21:00:00 GMT");
+        CHECK(wait(fide::start(profile)).same);
+    }
+    CHECK(study::FidePrevious(fide::previousFile(profile)).month() == "2026-11");
+    fide::removeKept(profile);
+    CHECK_FALSE(fs::exists(fide::previousFile(profile)));
+}

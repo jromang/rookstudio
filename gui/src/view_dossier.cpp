@@ -935,6 +935,10 @@ void App::drawDossierOverview() {
         ImGui::EndTable();
     }
 
+    // The places they played (#225): a map, their countries shaded by games.
+    ImGui::Dummy(ImVec2(0, px(2)));
+    drawDossierPlaces();
+
     // Their last games: a click opens one, the dossier as its list.
     ImGui::Dummy(ImVec2(0, px(4)));
     constexpr auto flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchProp;

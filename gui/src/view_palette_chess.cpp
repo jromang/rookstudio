@@ -185,6 +185,8 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     add(TR("Duplicate games"), where(Page::Databases), [this] { openCare(db_selected_, CarePart::Duplicates); });
     add(TR("Players' names"), where(Page::Databases), [this] { openCare(db_selected_, CarePart::Names); });
     add(TR("FIDE's rating list"), where(Page::Databases), [this] { openCare(db_selected_, CarePart::Names); });
+    // FIDE's list browsed in place (#225): its players ranked by federation, women, juniors, seniors, rises.
+    add(TR("FIDE list"), where(Page::Databases), [this] { openFideBrowse(); });
     add(TR("Check the database"), where(Page::Databases), [this] {
         openCare(db_selected_, CarePart::Checks);
         if (care_) care_->start_check = true;
@@ -960,6 +962,30 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(trf("The dossier of {} as an HTML page…", dossier_->subject.name), TR("Dossier"),
             [this] { openDossierExport(true); });
     }
+    // The players (#225): a FIDE card not shown yet, its photo, the places played.
+    if (dossier_ && dossier_->shown && dossier_->report) {
+        const auto& subject = dossier_->report->subject;
+        if (subject.fide > 0 && !(fide_ask_ && fide_ask_->shown && fide_ask_->shown->id == subject.fide))
+            add(trf("The FIDE card of {}", dossier_->subject.name), TR("Dossier"),
+                [this, name = dossier_->subject.name, id = subject.fide] { askFideCard(name, id); });
+        if (dossier_->report->board.games > 0)
+            add(TR("The places played"), trf("{} · {}", TR("Dossier"), dossier_->subject.name), [this] {
+                dossier_->tab          = 0;
+                dossier_->places_focus = true;
+            });
+    }
+    if (page_ == Page::Databases && db_list_ && db_selected_ >= 0 && !(dossier_ && dossier_->shown))
+        add(TR("The places played"), TR("Tournaments · Map"), [this] {
+            db_tournaments_  = true;
+            tournaments_map_ = true;
+            db_names_tab_    = 0;
+        });
+    if (fide_ask_ && fide_ask_->shown && !liveGameOn() && fidePhotos() != FidePhotos::Never &&
+        !fidePicture(fide_ask_->shown->id))
+        add(TR("Show the photo"), trf("{} · Lichess", fide_ask_->shown->name), [this] {
+            fide_popup_ = true;  // the card shown again, its photo coming
+            askFidePhoto();
+        });
     if (db_report_ && db_report_->report && page_ == Page::Databases)
         add(TR("Analyse the games of this report's players"), TR("Databases"),
             [this] { db_report_->quality_start = true; });

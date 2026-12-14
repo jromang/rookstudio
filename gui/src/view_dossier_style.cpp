@@ -179,12 +179,37 @@ void App::dossierGamesInList(const std::vector<uint32_t>& games, std::string sai
     dossier_->pick_open  = true;
 }
 
+void App::drawDossierPick() {
+    auto& d = *dossier_;
+    if (!d.report || !d.report->dossier) return;
+    const auto& dossier = *d.report->dossier;
+    if (d.pick_open) {
+        ImGui::OpenPopup("##dossier_pick");
+        d.pick_open = false;
+    }
+    if (const ui::Popup popup("##dossier_pick"); popup) {
+        std::map<uint32_t, std::vector<study::GameId>> by;
+        for (const auto i : d.pick_games)
+            if (i < dossier.games.size()) by[dossier.games[i].source].push_back(dossier.games[i].id);
+        for (auto& [source, ids] : by) {
+            if (source >= d.folders.size()) continue;
+            if (ImGui::Selectable(fmt::format("{} · {}##pick{}", d.folders[source].second,
+                                              trn("{} game", "{} games", ids.size(), ui::exactCount(ids.size())),
+                                              source)
+                                      .c_str())) {
+                dossierInList(source, std::move(ids), d.pick_said);
+                ImGui::CloseCurrentPopup();
+                break;
+            }
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // The tab
 
 void App::drawDossierStyle() {
-    auto& d       = *dossier_;
-    const auto& r = *d.report;
+    auto& d = *dossier_;
     const ui::TopicRegion topic(guide::topics::DossierStyle);
     const ui::TextWrap wrap;
     const auto* st = d.style ? &*d.style : nullptr;
@@ -209,8 +234,7 @@ void App::drawDossierStyle() {
         }
         return;
     }
-    const auto& dossier = *r.dossier;
-    const auto& name    = d.subject.name;
+    const auto& name = d.subject.name;
 
     ImGui::TextDisabled("%s",
                         TR("Statistics of their games, compared with the average of the games of these databases "
@@ -578,27 +602,7 @@ void App::drawDossierStyle() {
         }
     }
 
-    // Their games in several databases: which one's list.
-    if (d.pick_open) {
-        ImGui::OpenPopup("##dossier_pick");
-        d.pick_open = false;
-    }
-    if (const ui::Popup popup("##dossier_pick"); popup) {
-        std::map<uint32_t, std::vector<study::GameId>> by;
-        for (const auto i : d.pick_games)
-            if (i < dossier.games.size()) by[dossier.games[i].source].push_back(dossier.games[i].id);
-        for (auto& [source, ids] : by) {
-            if (source >= d.folders.size()) continue;
-            if (ImGui::Selectable(fmt::format("{} · {}##pick{}", d.folders[source].second,
-                                              trn("{} game", "{} games", ids.size(), ui::exactCount(ids.size())),
-                                              source)
-                                      .c_str())) {
-                dossierInList(source, std::move(ids), d.pick_said);
-                ImGui::CloseCurrentPopup();
-                break;
-            }
-        }
-    }
+    drawDossierPick();  // their games in several databases: which one's list
 
     ImGui::Dummy(ImVec2(0, px(4)));
     ImGui::TextDisabled(

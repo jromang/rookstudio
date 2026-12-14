@@ -317,6 +317,18 @@ void App::drawTournamentList(std::size_t database) {
     ImGui::TextUnformatted(entry.name.c_str());
     ImGui::SameLine(0, px(14));
     if (drawListSwitch()) return;
+    // The places played (#225): the database's games by country, on a map in place of the list (M).
+    ImGui::SameLine(0, px(12));
+    if (ui::chip(TR("Map · M"), tournaments_map_, "tournaments_map") ||
+        (keyboard::plain() && ImGui::IsKeyPressed(ImGuiKey_M, false)))
+        tournaments_map_ = !tournaments_map_;
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", TR("The places played: the database's games by country, from their sites, on a map "
+                                   "drawn by RookStudio (nothing asked online)."));
+    if (tournaments_map_) {
+        drawTournamentsMap(database);
+        return;
+    }
     const auto* kept   = tournamentsOf(database, true);
     const auto* job    = dbTournamentsJob();
     const bool running = job && job->folder == entry.folder;

@@ -675,7 +675,7 @@
             "name": "FFmpeg",
             "version": "9.1",
             "description":
-                "Decoding of the videos attached to games: libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil reduced to the MP4/MOV, MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio filters and the file protocol, and the libopus encoder and Ogg muxer that write a lesson's voice; built from its release sources by cmake/ffmpeg.cmake, static, without --enable-gpl or --enable-nonfree: LGPL 2.1 or later.",
+                "Decoding of the videos attached to games: libavformat, libavcodec, libavfilter, libswscale, libswresample and libavutil reduced to the MP4/MOV, MKV/WebM, Ogg, MP3 and WAV demuxers, the H.264, HEVC, VP8, VP9, WebP (the FIDE players' photos), AAC, MP3, Opus, Vorbis, FLAC and PCM decoders, four audio filters and the file protocol, and the libopus encoder and Ogg muxer that write a lesson's voice; built from its release sources by cmake/ffmpeg.cmake, static, without --enable-gpl or --enable-nonfree: LGPL 2.1 or later.",
             "purl": "pkg:github/FFmpeg/FFmpeg@n9.1",
             "licenses": [
                 {
@@ -1239,6 +1239,39 @@
                 {
                     "type": "vcs",
                     "url": "https://github.com/clarkerubber/Staunton-Pieces.git"
+                }
+            ]
+        },
+        {
+            "type": "data",
+            "bom-ref": "study:natural-earth-countries",
+            "name": "Natural Earth Admin 0 - Countries 1:110m",
+            "version": "5.1.1",
+            "description":
+                "Natural Earth's countries at 1:110m (ne_110m_admin_0_countries.zip), made by tools/make_world_map.py into study/data/countries-110m.txt (their outer rings in hundredths of a degree, Antarctica left out) and embedded: the map of the places played (#225).",
+            "purl": "pkg:generic/natural-earth/ne_110m_admin_0_countries@5.1.1",
+            "licenses": [
+                {
+                    "license": {
+                        "name": "Public domain (Natural Earth's terms of use)",
+                        "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+                    }
+                }
+            ],
+            "hashes": [
+                {
+                    "alg": "SHA-256",
+                    "content": "0f243aeac8ac6cf26f0417285b0bd33ac47f1b5bdb719fd3e0df37d03ea37110"
+                }
+            ],
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip"
+                },
+                {
+                    "type": "website",
+                    "url": "https://www.naturalearthdata.com/"
                 }
             ]
         }

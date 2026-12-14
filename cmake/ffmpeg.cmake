@@ -8,7 +8,8 @@
 # What it decodes, decided on 8 December (PLAN.md, M24 point 16): MP4/MOV, MKV/WebM, Ogg, MP3 and WAV files from the
 # disk only (no network, no other protocol); H.264, HEVC, VP8, VP9 and AV1 (dav1d) pictures, AAC, MP3, Opus, Vorbis,
 # FLAC and PCM sound; swscale for RGBA pictures, swresample and four audio filters (atempo for 1.5x at the voice's
-# pitch). Neither --enable-gpl nor --enable-nonfree: LGPL-2.1-or-later.
+# pitch). Neither --enable-gpl nor --enable-nonfree: LGPL-2.1-or-later. Its WebP decoder too (#225, 14 December): the
+# FIDE players' photos, which Lichess serves only as WebP (a format asked for otherwise breaks its address's signature).
 #
 # A lesson recorded on the board (#186, part 2): its voice encoded by libopus (FFmpeg's libopus encoder, about 24 kbit/s
 # for a voice) and written as it comes by FFmpeg's Ogg muxer, a page every second: Ogg Opus, which every current
@@ -252,7 +253,8 @@ function(fcg_ffmpeg_build suffix arch)
         set(dav1d_step fcg_dav1d_build${suffix})
     endif()
 
-    set(decoders h264,hevc,vp8,vp9,aac,mp3,opus,vorbis,flac,pcm_s16le)
+    # WebP too (#225): the FIDE players' photos, which Lichess serves only as WebP; it is VP8's intra frames.
+    set(decoders h264,hevc,vp8,vp9,webp,aac,mp3,opus,vorbis,flac,pcm_s16le)
     set(dav1d_args "")
     if(FCG_DAV1D OR FCG_OPUS)
         set(dav1d_args --pkg-config=${FCG_PKG_CONFIG} --pkg-config-flags=--static)

@@ -290,6 +290,34 @@ Measured on the list of November 2026 (downloaded once, on this machine only): 1
 to 50 µs. The reference database's spellings (about 480 000) matched in 19 s (about 270 000 players at once, 33 000 to
 confirm); the month of Lichess games' 4 879 accounts are names of one word, all kept as they are.
 
+### The list browsed, and the month before (#225)
+
+`browseFideList` reads each player's numbers (`FideList::row`, no string made) and keeps the active players rated at the
+speed asked, filtered by federation, sex and age (FIDE's rule on the birth year: the list's year less the birth year,
+juniors 20 and under, seniors 50 and over or 65 and over), and by letters of the name (folded) when Ctrl+F asks; then
+sorted by rating, or by the change of a month for the biggest rises. The change is the list's rating less the month
+before's, read by walking both in the order of their ids. When a new list replaces the one kept, `writeFidePrevious`
+keeps the one replaced in short (`fide/previous.bin`): each rated player, the gap from the id before as a varint, a byte
+of the speeds rated, those ratings on two bytes. Measured by hand (`fcg-study-bench fide-browse invented <folder>`: 1.9
+million invented players, 1.14 million rated, in FIDE's format, read as the program reads a list): the month before
+written in 45 ms into 5.97 MB, read in 16 ms; all federations in standard (488 862 rows) 44 ms, in blitz 21 ms, one
+federation 20 ms, its juniors 17 ms, its women 14 ms, the biggest rises 45 ms, letters of a name 34 ms. FIDE's list of
+November 2026 had 800 241 rated players and 1.38 million ratings: about 5 MB in short (the mockup's 3 MB would have kept
+one rating a player).
+
+## The places played (#225)
+
+A game's country (`places.hpp`): a code at the end of its Site ("Cappelle-la-Grande FRA", "London (ENG)") read as
+FIDE's (208 codes: 206 federations of a country of today, England, Scotland and Wales as the United Kingdom, AHO and
+FID as none; FRG and GDR as Germany; URS, TCH, YUG, SCG and INT as none, those countries being several of today's),
+else as an ISO code of a country of the map; else a country's name after the last comma, in the last brackets, or the
+whole site, in English or as the country writes it ("España", "Schweiz"); else the EventCountry tag of its event (read
+once an event). The map is Natural Earth's countries at 1:110m (public domain), made into `study/data/countries-110m.txt`
+by `tools/make_world_map.py`: 176 countries, 9 652 points, 104 KB embedded, read and cut into triangles (ear clipping)
+at first use; 36 countries too small for that scale are points at their capital. Natural Earth's projection; a country
+under the mouse is the smallest whose rings hold the point (Lesotho before South Africa), a point within six pixels
+first.
+
 ## Signatures
 
 `sig.bin` holds 24 bytes a game: for each pawn's home square, the first ply after which its pawn is gone (255: still

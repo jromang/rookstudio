@@ -99,6 +99,13 @@ class Storage {
     // those where one of them plays (#81).
     [[nodiscard]] std::vector<std::string> playerNames() const;
     void setPlayerNames(const std::vector<std::string>& names) const;
+
+    // The FIDE players' photos (#225): "ask" (on request, the default), "always" or "never"; and the federation the
+    // FIDE list's chip shows, when the user chose one ("FRA"; empty: none chosen).
+    [[nodiscard]] std::string fidePhotos() const;
+    void setFidePhotos(const std::string& photos) const;
+    [[nodiscard]] std::string fideFederation() const;
+    void setFideFederation(const std::string& federation) const;
     // How the boards look and sound (settings.json): colours, pieces, move sounds.
     [[nodiscard]] appearance::Settings appearance() const;
     void setAppearance(const appearance::Settings& settings) const;

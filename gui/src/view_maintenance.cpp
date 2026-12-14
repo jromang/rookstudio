@@ -213,8 +213,26 @@ void App::pollFideList() {
         fide_list_.reset();  // the new one read when needed
         fide_kept_      = outcome.kept;
         fide_kept_read_ = true;
+        fide_previous_.reset();  // the list it replaced, in short (#225), read again when needed
+        fide_previous_read_ = false;
+        own_federation_.clear();
         Console::instance().add(trf("FIDE's rating list of {}: {} players, kept in your profile",
                                     fide::monthText(outcome.kept.month), ui::exactCount(outcome.kept.info.players)));
+        if (!outcome.previous_error.empty())
+            Console::instance().add(trf("The list it replaced could not be kept in short: {}", outcome.previous_error),
+                                    true);
+        // The rating histories kept (#225), completed by its month where Lichess gave none.
+        if (const auto list = fideList(); list && fideHistories().size() > 0) {
+            const int month = study::fideMonthOf(list->info().month);
+            if (fideHistories().addListMonth(month, [&](int64_t id) -> std::optional<std::array<int, 3>> {
+                    if (id <= 0 || id > UINT32_MAX) return std::nullopt;
+                    const auto i = list->byId(static_cast<uint32_t>(id));
+                    if (!i) return std::nullopt;
+                    const auto r = list->row(*i).ratings;
+                    return std::array<int, 3>{r[0], r[1], r[2]};
+                }))
+                fideHistories().save();
+        }
     }
     if (outcome.same && fideKept()) {
         fide_kept_->offered = fide::monthDue(*fide_kept_, std::time(nullptr));  // set aside until the next month
@@ -1097,10 +1115,18 @@ void App::drawFideListCard() {
             "%s", trf("· published on {} · {} players, {} rated · {} in your profile", kept->published,
                       ui::exactCount(kept->info.players), ui::exactCount(kept->info.rated), formatBytes(kept->bytes))
                       .c_str());
+        // Browsed in place (#225): its players ranked, by federation, women, juniors, seniors, the biggest rises.
+        if (ImGui::SmallButton(TR("Browse"))) openFideBrowse();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", TR("Its players ranked, in place: your federation or all, women, juniors, seniors, "
+                                       "the biggest rises (Ctrl+K “FIDE list”)."));
+        ImGui::SameLine();
         if (ImGui::SmallButton(TR("Look for a newer list"))) startFideList();
         ImGui::SameLine();
         if (ImGui::SmallButton(TR("Remove it"))) {
             fide_list_.reset();  // let go before its file goes
+            fide_previous_.reset();
+            fide_previous_read_ = false;
             fide::removeKept(storage_.root());
             fide_kept_.reset();
             if (care_) care_->names_of = ~uint64_t{0};

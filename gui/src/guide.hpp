@@ -249,6 +249,11 @@ inline constexpr const char* DossierStyle       = "a-players-style";
 // the guide's commit.
 inline constexpr const char* MovesQuality       = "the-quality-of-the-moves";
 inline constexpr const char* PlaysLike          = "plays-like";
+// Batch 10 (M32, Players, #225): a FIDE card's photo and rating history, FIDE's list browsed, the places played. Added
+// to allTopics() by the guide's commit.
+inline constexpr const char* FidePhotoHistory   = "a-players-photo-and-fide-history";
+inline constexpr const char* FideBrowse         = "fides-list-browsed";
+inline constexpr const char* PlacesPlayed       = "the-places-played";
 inline constexpr const char* OpeningReport      = "the-opening-report";
 inline constexpr const char* Export             = "exporting-and-printing";
 inline constexpr const char* Tiebreaks          = "tie-breaks-performance-and-rating-change";

@@ -1128,7 +1128,7 @@ void App::pollAwake() {
     wants.display = (video_.player && video_.player->playing()) || lessonRecording() || liveGameOn() != nullptr ||
                     (engine_game_ && !engine_game_->over && !engine_game_->waiting) || eboardInGame();
     // The engines working through the night.
-    wants.machine = analysis_projects_->projects().anyRunning() || !queue_runs_.empty() ||
+    wants.machine = analysis_projects_->projects().anyRunning() || !queue_runs_.empty() || quality_job_ ||
                     (novelties_ && novelties_->anyRunning()) || (hunt_ && hunt_state_ && !hunt_state_->paused) ||
                     (tour_engines_ && tour_engines_->playingCount() > 0);  // a tournament's engines' games (#219)
     awake_.follow(wants);
@@ -1343,8 +1343,8 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"dossier=*", "dossier-lichess=*"}, [&] {
         // dossier=NAME[@TAB]: the dossier of NAME (as the databases write it) over the Databases page (#90), at
-        // its tab (overview, openings, rating, style, lichess); dossier-lichess=ACCOUNT[@TAB]: theirs from the Lichess
-        // page's "Prepare a game against", its Lichess source ticked (with lichess-api= before it).
+        // its tab (overview, openings, rating, style, moves, lichess); dossier-lichess=ACCOUNT[@TAB]: theirs from the
+        // Lichess page's "Prepare a game against", its Lichess source ticked (with lichess-api= before it).
         const bool online = w[7] == '-';
         auto spec         = w.substr(w.find('=') + 1);
         std::string tab;
@@ -1358,7 +1358,12 @@ bool App::applyChessFocusWord(const std::string& w) {
         if (online) subject.lichess = spec;
         openDossier(std::move(subject), online);
         if (dossier_)
-            dossier_->tab = tab == "openings" ? 1 : tab == "rating" ? 2 : tab == "style" ? 3 : tab == "lichess" ? 4 : 0;
+            dossier_->tab = tab == "openings"  ? 1
+                            : tab == "rating"  ? 2
+                            : tab == "style"   ? 3
+                            : tab == "moves"   ? 4
+                            : tab == "lichess" ? 5
+                                               : 0;
     });
     words.on({"tournaments", "tournaments=*", "crosstable=*"}, [&] {
         // tournaments[=DATABASE]: the tournaments of the first database, or of the one of that name (#92);
@@ -1383,7 +1388,8 @@ bool App::applyChessFocusWord(const std::string& w) {
     });
     words.on({"crosstable-tab=*"}, [&] {
         // crosstable-tab=N,WORD: the tab the next crosstable opens on (#164: a team event's 0 Teams, 1 Matches, 2
-        // Boards, 3 Players; a knockout's 0 Bracket, 1 Players), then WORD (crosstable=…).
+        // Boards, 3 Players, 4 Their moves; a knockout's 0 Bracket, 1 Players, 2 Their moves; a players' crosstable's
+        // 0 Crosstable, 1 Their moves, #175), then WORD (crosstable=…).
         auto spec = w.substr(15);
         if (const auto comma = spec.find(','); comma != std::string::npos) {
             focus_next_ = spec.substr(comma + 1);

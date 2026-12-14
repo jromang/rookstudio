@@ -1,8 +1,8 @@
 // A player's dossier (#90, mockup M13, board 3), in place of the page it was opened from (Esc goes back): who they are
 // (FIDE's list, when matched), what it is made of (the user's databases, Lichess when ticked), then its tabs (Alt+1 to
-// Alt+5): an overview (six cards, their last games), their openings with each colour and the gaps of the user's
+// Alt+6): an overview (six cards, their last games), their openings with each colour and the gaps of the user's
 // repertoires, their rating year by year, structures and reviewed games, their style (#174, view_dossier_style.cpp),
-// and with Lichess what they play online beside the board.
+// their moves (#175, view_move_quality.cpp), and with Lichess what they play online beside the board.
 // Made again in the background at each opening (dossier.hpp); its games open on the Board page with the dossier as
 // their list, its lines with the Tree tab on their games alone.
 
@@ -246,6 +246,7 @@ void App::pollDossier() {
         if (!report.namesakes.empty() && d.namesake >= static_cast<int>(report.namesakes.size())) d.namesake = 0;
         d.listed.reset();
         d.report = std::move(report);
+        d.quality.reset();    // their moves, read again from these games when shown (#175)
         startDossierStyle();  // their style, from these games (#174)
     }
     // Their style made.
@@ -773,9 +774,10 @@ void App::drawDossier() {
             trn("{} game: hints, not trends", "{} games: hints, not trends", b.games, ui::exactCount(b.games)).c_str());
     }
 
-    // The tabs (Ctrl+Page Down, Ctrl+Page Up, Alt+1 to Alt+5). #175 puts "Their moves" before Lichess (Alt+5).
-    constexpr int LICHESS_TAB = 4;
-    const char* tabs[] = {TR("Overview"), TR("Openings"), TR("Rating and structures"), TR("Their style"), "Lichess"};
+    // The tabs (Ctrl+Page Down, Ctrl+Page Up, Alt+1 to Alt+6): "Their moves" (#175) before Lichess.
+    constexpr int LICHESS_TAB = 5;
+    const char* tabs[]        = {TR("Overview"),    TR("Openings"),    TR("Rating and structures"),
+                                 TR("Their style"), TR("Their moves"), "Lichess"};
     const int count    = d.lichess ? LICHESS_TAB + 1 : LICHESS_TAB;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageDown)) d.tab = (d.tab + 1) % count;
     if (!typing && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_PageUp)) d.tab = (d.tab + count - 1) % count;
@@ -810,6 +812,9 @@ void App::drawDossier() {
             break;
         case 3:
             drawDossierStyle();
+            break;
+        case 4:
+            drawDossierMoves();
             break;
         default:
             drawDossierOnline();

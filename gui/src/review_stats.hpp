@@ -31,6 +31,27 @@ struct SideStats {
     std::array<std::optional<double>, 3> phase_accuracy;  // opening, middlegame, endgame
 };
 
+// The lichess accuracy of some moves (their accuracies and volatility weights): the mean of the volatility-weighted
+// mean and the harmonic mean; none without a move.
+[[nodiscard]] std::optional<double> combinedAccuracy(const std::vector<double>& accuracy,
+                                                     const std::vector<double>& weight);
+
+// A move gameStats() judges (out of the book, both positions analysed), as it counts it: for the figures summed over
+// many games (#175, move_quality.hpp).
+struct MoveFigures {
+    int ply         = 0;       // its index among the game's moves
+    int side        = 0;       // 0 White, 1 Black
+    double accuracy = 0;       // lichess's, 0 to 100
+    double weight   = 1;       // its volatility weight
+    double loss     = 0;       // centipawns, within 0 and 1000
+    double before   = 0;       // the mover's evaluation before it, centipawns within ±1000 (a mate ±1000)
+    std::optional<bool> best;  // whether the analysis would also play it; none when it gives no best move
+    Judgement judgement = Judgement::None;
+    Phase phase         = Phase::Opening;
+};
+[[nodiscard]] std::vector<MoveFigures> moveFigures(const ReplayGame& game, bool chess960, const GameReview& review,
+                                                   const std::vector<MoveReview>& judged, const GamePhases& phases);
+
 // The analysis written into a game's comments (Lichess's or ChessBase's [%eval]) as a review, to be set beside the
 // engines' (#49); none when its evaluations are not one analyst's (evaluationsAnnotated()). Its first position has
 // no score, the comments being after the moves.

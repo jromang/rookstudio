@@ -135,7 +135,9 @@ void App::openListReport(bool filter) {
         if (!db) return;
         snap = db->snapshot();
     }
-    db_report_ = std::move(rep);
+    rep.snapshot = snap;
+    rep.ids      = std::make_shared<const std::vector<study::GameId>>(ids);
+    db_report_   = std::move(rep);
     db_report_job_.start([snap, ids = std::move(ids)](TaskState<study::JobProgress>& job) {
         study::enterBackground();
         return study::reportOn(*snap, ids, job, job.cancel);
@@ -288,6 +290,8 @@ void App::drawListReport() {
     ImGui::TextDisabled("%s", TR("a click opens the Players or Tournaments tab"));
     ui::endCard();
     ImGui::EndTable();
+    // The quality of the moves of its most present players (#175).
+    if (db_report_) drawReportQuality();
     ImGui::EndChild();
 }
 

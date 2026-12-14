@@ -257,8 +257,14 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Back up the database…"), where(Page::Databases),
             [this] { askBackup(static_cast<std::size_t>(db_selected_)); });
         // The report (#165): on the list's filter while a filtered list is shown, else on the whole database.
-        if (page_ == Page::Databases && db_list_ && db_filter_[0])
+        if (page_ == Page::Databases && db_list_ && db_filter_[0]) {
             add(TR("Report on this filter"), TR("Databases"), [this] { openListReport(true); });
+            // The quality of the moves of its most present players (#175), analysed in the background.
+            add(TR("Analyse the games of this filter"), TR("Databases"), [this] {
+                openListReport(true);
+                if (db_report_) db_report_->quality_start = true;
+            });
+        }
         add(TR("Report on this database"), where(Page::Databases), [this] { openListReport(false); });
     }
     add(TR("Restore a backup…"), where(Page::Databases), [this] {
@@ -946,18 +952,37 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Copy the diagram"), "Ctrl+Shift+C", [this] { copyDiagram(); });
     }
     if (dossier_ && dossier_->shown && dossier_->report && dossier_->report->board.games > 0) {
-        // Their style (#174): the dossier's fourth tab.
+        // Their style (#174): the dossier's fourth tab; their moves (#175), its fifth.
         add(trf("The style of {}", dossier_->subject.name), "Alt+4", [this] { dossier_->tab = 3; });
+        add(trf("Their moves: {}", dossier_->subject.name), "Alt+5", [this] { dossier_->tab = 4; });
         add(trf("Print the dossier of {}…", dossier_->subject.name), TR("Dossier"),
             [this] { openDossierExport(false); });
         add(trf("The dossier of {} as an HTML page…", dossier_->subject.name), TR("Dossier"),
             [this] { openDossierExport(true); });
     }
+    if (db_report_ && db_report_->report && page_ == Page::Databases)
+        add(TR("Analyse the games of this report's players"), TR("Databases"),
+            [this] { db_report_->quality_start = true; });
     if (opening_report_ && opening_report_->shown && opening_report_->report) {
         add(TR("Print the opening report…"), TR("Board"), [this] { openReportExport(false); });
         add(TR("The opening report as an HTML page…"), TR("Board"), [this] { openReportExport(true); });
     }
     if (crosstable_ && crosstable_->input) {
+        // Their moves (#175): the players' crosstable's tab, and its games analysed in the background.
+        const auto movesTab = [this] {
+            auto& c = *crosstable_;
+            if (c.teams)
+                c.view.tab = TEAM_MOVES_TAB;
+            else if (c.knockout)
+                c.view.tab = KNOCKOUT_MOVES_TAB;
+            else
+                c.moves = true;
+        };
+        add(trf("Their moves: {}", crosstable_->title), TR("Databases"), movesTab);
+        add(TR("Analyse the games of this tournament"), TR("Databases"), [this, movesTab] {
+            movesTab();
+            crosstable_->quality_start = true;
+        });
         add(trf("Print the crosstable of {}…", crosstable_->title), TR("Databases"),
             [this] { openCrosstableExport(false); });
         add(trf("The crosstable of {} as an HTML page…", crosstable_->title), TR("Databases"),

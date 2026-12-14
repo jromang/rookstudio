@@ -31,32 +31,14 @@ double stdDev(const std::vector<double>& xs) {
     return std::sqrt(sum / static_cast<double>(xs.size()));
 }
 
-// lichess: the mean of the volatility-weighted mean and the harmonic mean of the moves' accuracies.
 std::optional<double> combine(const std::vector<double>& accuracy, const std::vector<double>& weight) {
-    if (accuracy.empty()) return std::nullopt;
-    double weighted = 0, weights = 0, inverse = 0;
-    for (std::size_t i = 0; i < accuracy.size(); ++i) {
-        weighted += accuracy[i] * weight[i];
-        weights += weight[i];
-        inverse += 1.0 / std::max(accuracy[i], 1.0);
-    }
-    const double harmonic = static_cast<double>(accuracy.size()) / inverse;
-    return (weighted / std::max(weights, 1e-9) + harmonic) / 2;
+    return combinedAccuracy(accuracy, weight);
 }
 
-}  // namespace
-
-double moveAccuracy(double before, double after) {
-    const double loss = std::max(0.0, before - after);
-    return std::clamp(103.1668 * std::exp(-0.04354 * loss) - 3.1669, 0.0, 100.0);
-}
-
-std::array<SideStats, 2> gameStats(const ReplayGame& game, bool chess960, const GameReview& review,
-                                   const std::vector<MoveReview>& judged, const GamePhases& phases) {
-    std::array<SideStats, 2> out;
-    const auto n = std::min(game.moves.size(), review.positions.size() > 0 ? review.positions.size() - 1 : 0);
-    // White's winning chances at each position, for the weights of the moves: how much the game swings around
-    // them (lichess: windows of n/10 plies, 2 to 8).
+// The moves the review has both positions of, and the volatility weight of each: how much the game swings around
+// them (lichess: windows of n/10 plies, 2 to 8, White's winning chances).
+std::vector<double> volatilityWeights(const ReplayGame& game, const GameReview& review, std::size_t& n) {
+    n = std::min(game.moves.size(), review.positions.size() > 0 ? review.positions.size() - 1 : 0);
     std::vector<double> white(n + 1, 50.0);
     for (std::size_t p = 0; p <= n; ++p) {
         const auto& s = review.positions[p].score;
@@ -76,6 +58,61 @@ std::array<SideStats, 2> gameStats(const ReplayGame& game, bool chess960, const 
                                                            white.begin() + static_cast<std::ptrdiff_t>(end))),
                                 0.5, 12.0);
     }
+    return weights;
+}
+
+}  // namespace
+
+std::optional<double> combinedAccuracy(const std::vector<double>& accuracy, const std::vector<double>& weight) {
+    // lichess: the mean of the volatility-weighted mean and the harmonic mean of the moves' accuracies.
+    if (accuracy.empty()) return std::nullopt;
+    double weighted = 0, weights = 0, inverse = 0;
+    for (std::size_t i = 0; i < accuracy.size(); ++i) {
+        weighted += accuracy[i] * weight[i];
+        weights += weight[i];
+        inverse += 1.0 / std::max(accuracy[i], 1.0);
+    }
+    const double harmonic = static_cast<double>(accuracy.size()) / inverse;
+    return (weighted / std::max(weights, 1e-9) + harmonic) / 2;
+}
+
+double moveAccuracy(double before, double after) {
+    const double loss = std::max(0.0, before - after);
+    return std::clamp(103.1668 * std::exp(-0.04354 * loss) - 3.1669, 0.0, 100.0);
+}
+
+std::vector<MoveFigures> moveFigures(const ReplayGame& game, bool chess960, const GameReview& review,
+                                     const std::vector<MoveReview>& judged, const GamePhases& phases) {
+    std::vector<MoveFigures> out;
+    std::size_t n      = 0;
+    const auto weights = volatilityWeights(game, review, n);
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto& m = game.moves[i];
+        if (m.book) continue;
+        const auto& before = review.positions[i];
+        const auto& after  = review.positions[i + 1];
+        const auto b = cpOf(before.score), a = cpOf(after.score);
+        if (!b || !a) continue;
+        MoveFigures f;
+        f.ply      = static_cast<int>(i);
+        f.side     = m.mover == chess::Color::WHITE ? 0 : 1;
+        f.accuracy = moveAccuracy(winChance(*before.score), 100.0 - winChance(*after.score));
+        f.weight   = weights[i];
+        f.loss     = std::clamp(*b + *a, 0.0, 1000.0);  // the mover's before less after
+        f.before   = *b;
+        if (!before.best.empty()) f.best = before.best == chess::uci::moveToUci(m.move, chess960);
+        if (i < judged.size()) f.judgement = judged[i].judgement;
+        f.phase = phaseAt(phases, static_cast<int>(i));
+        out.push_back(f);
+    }
+    return out;
+}
+
+std::array<SideStats, 2> gameStats(const ReplayGame& game, bool chess960, const GameReview& review,
+                                   const std::vector<MoveReview>& judged, const GamePhases& phases) {
+    std::array<SideStats, 2> out;
+    std::size_t n      = 0;
+    const auto weights = volatilityWeights(game, review, n);
 
     std::array<std::vector<double>, 2> acc, wts;
     std::array<std::array<std::vector<double>, 3>, 2> phase_acc, phase_wts;

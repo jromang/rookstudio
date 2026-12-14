@@ -615,7 +615,10 @@ void App::openCrosstable(std::size_t database, const std::string& key) {
     v.entry     = *it;
     v.title     = tournamentLabel(*kept->snapshot, *it);
     v.settings  = crosstableStore().get(crosstablePlace(v.folder, key));
-    if (crosstable_tab_request_ >= 0) v.view.tab = std::exchange(crosstable_tab_request_, -1);  // --focus
+    if (crosstable_tab_request_ >= 0) {  // --focus; a players' crosstable's second tab: "Their moves" (#175)
+        v.view.tab = std::exchange(crosstable_tab_request_, -1);
+        v.moves    = v.view.tab == 1;
+    }
     crosstable_ = std::move(v);
     if (crosstable_undo_folder_ != crosstable_->folder) {
         crosstable_undo_.clear();
@@ -676,6 +679,7 @@ void App::pollCrosstable() {
             if (!*c.cancel) {
                 if (!c.input) c.error = {};  // without its games, its error line could only say why they were not
                 c.input = std::move(input);
+                c.quality.reset();  // "Their moves" read again from its games (#175)
                 remakeCrosstable();
             }
         } catch (const std::exception& e) {
@@ -1604,13 +1608,33 @@ void App::drawStudyCrosstable() {
     }
     ImGui::Dummy(ImVec2(0, px(2)));
 
+    // A players' crosstable's two tabs: the crosstable, their moves (#175, Alt+1, Alt+2).
+    if (!c.teams && !c.knockout) {
+        const char* tabs[] = {TR("Crosstable"), TR("Their moves")};
+        int chosen         = segments("##crosstable_tabs", tabs, 2, c.moves ? 1 : 0);
+        if (!ImGui::GetIO().WantTextInput && !popup)
+            for (int k = 0; k < 2; ++k)
+                if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) chosen = k;
+        c.moves = chosen == 1;
+        ImGui::SameLine(0, px(10));
+        ImGui::TextDisabled("%s", TR("Alt+1, Alt+2"));
+    }
+    const bool moves = c.teams ? c.view.tab == TEAM_MOVES_TAB : c.knockout ? c.view.tab == KNOCKOUT_MOVES_TAB : c.moves;
+
     // The tie-breaks, then the table; a team event's and a knockout's tabs (#164).
     bool menu = false;
     int which = -1;
-    if (t.system.system == study::TournamentSystem::RoundRobin || swiss) drawCrossTiebreakLine(t, menu, which);
+    if ((t.system.system == study::TournamentSystem::RoundRobin || swiss) && !moves)
+        drawCrossTiebreakLine(t, menu, which);
     const auto clicks = c.teams      ? drawTeamEvent(*c.teams, t, c.view, false)
                         : c.knockout ? drawKnockout(*c.knockout, t, c.view, false)
+                        : moves      ? CrossClicks{}
                                      : drawCrossTable(t, c.all || !swiss, false);
+    // "Their moves" (#175): the players' figures over the tournament's games (a tab chosen in this frame too).
+    if (c.teams ? c.view.tab == TEAM_MOVES_TAB : c.knockout ? c.view.tab == KNOCKOUT_MOVES_TAB : c.moves) {
+        drawCrosstableMoves();
+        return;
+    }
     if (clicks.tiebreak) {
         menu  = true;
         which = *clicks.tiebreak;
@@ -1752,17 +1776,19 @@ void App::drawStudyCrosstable() {
 // ---------------------------------------------------------------------------------------------------------------------
 // A team event's and a knockout's crosstables (#164, mockup M32, Teams)
 
-bool App::drawEventTabs(EventView& view, bool team) {
-    const char* team_tabs[] = {TR("Teams"), TR("Matches"), TR("Boards"), TR("Players")};
-    const char* ko_tabs[]   = {TR("Bracket"), TR("Players")};
-    const int count         = team ? 4 : 2;
+bool App::drawEventTabs(EventView& view, bool team, bool moves) {
+    // "Their moves" (#175) last, a database's tournament's only (not a broadcast's being followed).
+    const char* team_tabs[] = {TR("Teams"), TR("Matches"), TR("Boards"), TR("Players"), TR("Their moves")};
+    const char* ko_tabs[]   = {TR("Bracket"), TR("Players"), TR("Their moves")};
+    const int count         = (team ? 4 : 2) + (moves ? 1 : 0);
     view.tab                = std::clamp(view.tab, 0, count - 1);
     int chosen              = segments("##event_tabs", team ? team_tabs : ko_tabs, count, view.tab);
     if (!ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup))
         for (int k = 0; k < count; ++k)
             if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) chosen = k;
     ImGui::SameLine(0, px(10));
-    ImGui::TextDisabled("%s", team ? TR("Alt+1 to Alt+4") : TR("Alt+1, Alt+2"));
+    ImGui::TextDisabled("%s", team ? (moves ? TR("Alt+1 to Alt+5") : TR("Alt+1 to Alt+4"))
+                                   : (moves ? TR("Alt+1 to Alt+3") : TR("Alt+1, Alt+2")));
     if (chosen == view.tab) return false;
     view.tab    = chosen;
     view.scroll = true;
@@ -1773,7 +1799,8 @@ App::CrossClicks App::drawTeamEvent(const study::TeamTable& teams, const study::
                                     bool live) {
     const ui::TopicRegion topic(guide::topics::TeamEvents);
     CrossClicks clicks;
-    drawEventTabs(view, true);
+    drawEventTabs(view, true, !live);
+    if (view.tab == TEAM_MOVES_TAB) return clicks;  // the caller draws "Their moves" (#175)
     const bool keys    = !ImGui::GetIO().WantTextInput && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup);
     const float line   = ImGui::GetTextLineHeightWithSpacing();
     const float help_h = line * 2.4f;
@@ -2175,7 +2202,8 @@ App::CrossClicks App::drawKnockout(const study::KnockoutTable& knockout, const s
                                    EventView& view, bool live) {
     const ui::TopicRegion topic(guide::topics::Knockouts);
     CrossClicks clicks;
-    drawEventTabs(view, false);
+    drawEventTabs(view, false, !live);
+    if (view.tab == KNOCKOUT_MOVES_TAB) return clicks;  // the caller draws "Their moves" (#175)
     const float line = ImGui::GetTextLineHeightWithSpacing();
     const auto help  = [&](const char* text) {
         ImGui::PushTextWrapPos();

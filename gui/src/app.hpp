@@ -118,6 +118,7 @@
 #include "machine_run.hpp"
 #include "maia_play.hpp"
 #include "model.hpp"
+#include "move_quality.hpp"
 #include "notice.hpp"
 #include "novelty_searches.hpp"
 #include "offline_evals.hpp"
@@ -132,6 +133,7 @@
 #include "publish_game.hpp"
 #include "publish_gif.hpp"
 #include "qr.hpp"
+#include "quality_job.hpp"
 #include "rail.hpp"
 #include "refreshing.hpp"
 #include "remote_run.hpp"
@@ -270,6 +272,7 @@ class BookEditor;
 class App {
     // Books › NAME › Edit (#181): the Books page's detail of a Polyglot book edited by hand (book_editor.hpp).
     friend class BookEditor;
+    struct QualityView;  // #175: the quality of the moves read in a place, below
 
    public:
     App(SDL_Window* window, Storage storage, CpuTopology topology, AppOptions options);
@@ -1018,6 +1021,12 @@ class App {
         std::string filter;  // the quick filter's text; empty: the whole database
         bool from_list = false;
         std::optional<study::GameReport> report;
+        // The quality of the moves of its most present players (#175): read once the report is made, from its games
+        // (the filter's, else the database's).
+        std::shared_ptr<const study::Snapshot> snapshot;
+        std::shared_ptr<const std::vector<study::GameId>> ids;
+        std::unique_ptr<QualityView> quality;
+        bool quality_start = false;  // Ctrl+K "Analyse the games of this filter": started once they are read
     };
     std::optional<ListReport> db_report_;
     Job<study::GameReport, study::JobProgress> db_report_job_{jobs_};
@@ -3132,6 +3141,9 @@ class App {
         std::optional<study::DossierStyle> style;
         std::string style_error;  // why it could not be made
         bool style_cancelled = false;
+        // Their moves (#175, mockup M32, Quality; view_move_quality.cpp): read once the tab shows, from the games of
+        // the databases (the online ones left out, as their style).
+        std::unique_ptr<QualityView> quality;
         // A line's games in several databases: which one's list they go to (a menu at the cursor).
         std::vector<uint32_t> pick_games;
         std::string pick_said;
@@ -3146,6 +3158,7 @@ class App {
     void drawDossierOpenings();
     void drawDossierRating();
     void drawDossierStyle();
+    void drawDossierMoves();  // #175
     void drawDossierOnline();
     // Their style made in the background from the dossier just made; the sample of its databases' games kept for the
     // next dossier of the same databases (their folders and generations), as the tournaments' lists are.
@@ -3169,6 +3182,58 @@ class App {
     std::string dossier_list_said_;  // what the list the dossier opened says: while it shows them, Esc goes back
     // A name of the game list or of a game's preview: its dossier, the table's player when it is one.
     void openDossierOf(const study::Snapshot& snapshot, uint32_t name_id);
+    // The quality of the moves over many games (#175, mockup M32, Quality; view_move_quality.cpp, move_quality.hpp,
+    // quality_job.hpp), read in three places: a tournament's crosstable ("Their moves", a tab), the report on a
+    // database or a filter (its most present players), a player's dossier ("Their moves", Alt+5). One analysis in
+    // the background for the three, the reviews kept and the games' own [%eval] serving first.
+    struct QualityRead {
+        std::shared_ptr<const QualityAsk> ask;
+        QualityTable table;
+    };
+    struct QualityView {
+        std::string place;                      // what the analysis says it analyses: "the games of Spring Open 2025"
+        std::vector<std::string> names;         // the subjects', as shown (a report's: once read)
+        std::shared_ptr<const QualityAsk> ask;  // made at once (a crosstable, a dossier)
+        std::function<QualityAsk(const std::atomic<bool>&)> make;  // else in the background (a report)
+        std::unique_ptr<Job<QualityRead, study::JobProgress>> reading;
+        std::optional<QualityRead> read;
+        uint64_t version = ~uint64_t{0};  // quality_version_ when it was read
+        double read_at   = -100;          // ImGui's time it was last asked
+        double took      = 0;             // what that reading took, in seconds
+        bool settings    = false;         // "Change the engine or the time…" open
+        std::size_t row  = 0;             // the table's line chosen (↑ ↓; D opens the dossier)
+        bool see_cost    = false;         // the dossier's "See them"
+        std::string said;                 // why the analysis could not start
+    };
+    [[nodiscard]] std::unique_ptr<QualityView> qualityView(std::string place, std::vector<std::string> names,
+                                                           QualityAsk ask);
+    void readQuality(QualityView& v);      // its games read in the background
+    void followQuality(QualityView& v);    // each frame it shows: read, read again as the analysis goes on
+    void startQualityJob(QualityView& v);  // its games not analysed, to the analysis (one for the three places)
+    void pollMoveQuality();                // each frame: the analysis
+    // A table of the subjects in `order` (their places in the view's names), with their rank and points when given;
+    // "Plays like" as a column when `plays_like` (else the legend says where it is): a click on a name, or D on the
+    // line chosen, opens their dossier (`dossier`).
+    struct QualityLine {
+        uint32_t subject = 0;
+        std::string rank, points;
+    };
+    void drawQualityTable(QualityView& v, const std::vector<QualityLine>& lines, const char* points_head,
+                          bool plays_like, const std::function<void(uint32_t)>& dossier);
+    void drawQualityJob(QualityView& v);         // "Their analysed games": what is analysed, the analysis's card
+    void drawPlaysLike(const QualityPlayer& p);  // the dossier's estimate, its scale, its margin; else why not
+    void drawCrosstableMoves();
+    void drawReportQuality();
+    std::unique_ptr<QualityJob> quality_job_;
+    std::string quality_job_place_;  // what it analyses: the place it was started from
+    uint64_t quality_version_  = 0;  // one more at each side read and each game analysed, whatever the analysis
+    uint64_t quality_job_seen_ = 0;  // the analysis's own version last polled
+    std::string quality_engine_;     // the engine chosen for it; empty: the Board's analysis engine
+    int quality_budget_ = 0;         // QUALITY_BUDGETS
+    // The 5M (study/plays_like.hpp: the calibration is the 5M's), read once; its identity as the sums kept name it.
+    std::shared_ptr<const study::Maia3Net> plays_like_net_;
+    std::string plays_like_net_id_;
+    [[nodiscard]] std::shared_ptr<const study::Maia3Net> playsLikeNet(std::string& id);
     int tree_dossier_request_ = -1;  // a dossier's line opened: the Tree tab on their games with White (0), Black (1)
     // Ctrl+K's "Dossier: …": the players whose names have the words typed, looked for in the background.
     struct DossierNamesJob {
@@ -3256,6 +3321,11 @@ class App {
         std::optional<study::TeamTable> teams;
         std::optional<study::KnockoutTable> knockout;
         EventView view;
+        // "Their moves" (#175): the players' crosstable's tab (a team event's fifth, a knockout's third), read once
+        // shown; `moves` the plain crosstable's segment chosen.
+        bool moves = false;
+        std::unique_ptr<QualityView> quality;
+        bool quality_start = false;  // Ctrl+K "Analyse the games of this tournament": started once they are read
     };
     std::optional<CrosstableView> crosstable_;
     std::vector<Care::Undo> crosstable_undo_;  // its changes to the database, Ctrl+Z
@@ -3295,7 +3365,10 @@ class App {
     CrossClicks drawKnockout(const study::KnockoutTable& knockout, const study::Crosstable& table, EventView& view,
                              bool live);
     // The tabs of a team event or a knockout: true when another was chosen.
-    bool drawEventTabs(EventView& view, bool team);
+    bool drawEventTabs(EventView& view, bool team, bool moves);
+    // "Their moves" (#175): a team event's fifth tab, a knockout's third.
+    static constexpr int TEAM_MOVES_TAB     = 4;
+    static constexpr int KNOCKOUT_MOVES_TAB = 2;
     // Ctrl+K "Crosstable of this tournament": the tournament of the list's chosen game, else of the Board's; its
     // database's list made first when it is not.
     [[nodiscard]] std::optional<std::pair<std::size_t, study::GameId>> gameForCrosstable();

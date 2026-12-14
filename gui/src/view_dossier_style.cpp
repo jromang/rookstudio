@@ -1,7 +1,8 @@
 // A player's style (#174, mockup M32, Style): the dossier's fourth tab (Alt+4). Statistics of their games beside the
 // average of the games of the dossier's databases (study/style.hpp): six cards of traits, each row their figure and
 // the average, in the accent colour when the difference is larger than its 95 % margin, grey otherwise, nothing
-// compared under 30 games; their score by the opponents' strength against FIDE's table; their opponents and events.
+// compared under 30 games; a score's rows (the endgames', the themes') beside their own score in their other games
+// instead; their score by the opponents' strength against FIDE's table; their opponents and events.
 // Each row opens its games in the list of their database. Made in the background once the dossier is, the sample of
 // the databases' games kept for the next dossier of the same databases.
 
@@ -42,6 +43,15 @@ std::string differenceText(double difference) {
 
 std::string score(const study::DossierScore& s) { return fmt::format("+{} ={} −{}", s.won, s.drawn, s.lost); }
 
+// A tooltip of several sentences, wrapped at a reading width rather than at the screen's edge.
+void wrappedTip(const std::string& text) {
+    ImGui::BeginTooltip();
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 36.0f);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::EndTooltip();
+}
+
 // Today, for the lines new this year (packDate()).
 uint32_t today() {
     const auto day =
@@ -74,6 +84,34 @@ std::string numbersSaid(const study::StyleFigure& f, const std::string& theirs, 
                        : trf("The margin at 95 % (a test of proportions): ±{} points.", margin));
     out += " " + std::string(f.test->apart ? TR("The difference is larger: in blue.")
                                            : TR("The difference stays within it: in grey."));
+    return out;
+}
+
+// What a score's numbers say at the cursor (#174): theirs, their score in their other games it is compared with, the
+// margin and the test, then why, with the databases' average for information.
+std::string scoreSaid(const study::StyleFigure& f) {
+    std::string out = trn("Theirs: {}, over {} game.", "Theirs: {}, over {} games.", f.games, percentText(f.value),
+                          ui::exactCount(f.games));
+    if (!f.own) {
+        out += " " + std::string(TR("None of their other games to compare it with."));
+    } else {
+        out += " " + trn("Their score in their other game, at the same speeds and colours: {}, over {} game.",
+                         "Their score in their other games, at the same speeds and colours: {}, over {} games.",
+                         f.own_games, percentText(*f.own), ui::exactCount(f.own_games));
+        if (!f.test) {
+            out += " " + std::string(TR("Fewer than 30 games here or in their other games: not compared."));
+        } else {
+            out += " " + trf("The margin at 95 % (a t-interval of the difference, each group with its own spread, a "
+                             "draw a half): ±{} points.",
+                             fmt::format("{:.1f}", f.test->margin * 100));
+            out += " " + std::string(f.test->apart ? TR("The difference is larger: in blue.")
+                                                   : TR("The difference stays within it: in grey."));
+        }
+    }
+    out += "\n" + std::string(TR("Compared with their own score rather than with the average of these databases' "
+                                 "games, which a strong player's score is above everywhere: that would say their "
+                                 "strength, not their style."));
+    if (f.base) out += " " + trf("That average, for information: {}.", percentText(*f.base));
     return out;
 }
 
@@ -175,9 +213,10 @@ void App::drawDossierStyle() {
     const auto& name    = d.subject.name;
 
     ImGui::TextDisabled("%s",
-                        TR("Statistics of their games, compared with the average of the games of these databases: "
-                           "in blue what differs from it more than chance would explain (a margin at 95 %), in "
-                           "grey what stays within it. Each line opens its games."));
+                        TR("Statistics of their games, compared with the average of the games of these databases "
+                           "(a score of theirs with their score in their other games): in blue what differs from it "
+                           "more than chance would explain (a margin at 95 %), in grey what stays within it. Each line "
+                           "opens its games."));
     if (st->games < study::style_rule::COMPARED) {
         ui::inlineIcon(ui::Icon::Info, ui::MUTED);
         ImGui::SameLine();
@@ -197,10 +236,13 @@ void App::drawDossierStyle() {
             ImGui::TextDisabled("%s", empty);
             return;
         }
+        // The last column as wide as its longest words ("other games 54 %", a score's), else as the mockup's.
+        float average_w = px(98);
+        for (const auto& row : rows) average_w = std::max(average_w, ImGui::CalcTextSize(row.average.c_str()).x);
         if (const ui::Table t(id, 3, ImGuiTableFlags_SizingFixedFit); t) {
             ImGui::TableSetupColumn("##what", ImGuiTableColumnFlags_WidthStretch);
             ImGui::TableSetupColumn("##theirs", ImGuiTableColumnFlags_WidthFixed, px(66));
-            ImGui::TableSetupColumn("##average", ImGuiTableColumnFlags_WidthFixed, px(98));
+            ImGui::TableSetupColumn("##average", ImGuiTableColumnFlags_WidthFixed, average_w);
             for (std::size_t i = 0; i < rows.size(); ++i) {
                 const auto& row = rows[i];
                 ImGui::TableNextRow();
@@ -212,8 +254,7 @@ void App::drawDossierStyle() {
                         ImGuiSelectableFlags_SpanAllColumns | (opens ? 0 : ImGuiSelectableFlags_Disabled)) &&
                     opens)
                     dossierGamesInList(*row.games, trf("the games of {}: {}", name, row.label));
-                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !row.tip.empty())
-                    ImGui::SetTooltip("%s", row.tip.c_str());
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !row.tip.empty()) wrappedTip(row.tip);
                 ImGui::SameLine(0, 0);
                 ImGui::TextUnformatted(row.label.c_str());
                 ImGui::TableNextColumn();
@@ -230,18 +271,26 @@ void App::drawDossierStyle() {
         }
     };
 
-    // A figure's row: theirs and the average as `text` says them.
+    // A figure's row: theirs and the average as `text` says them. A score's (#174): beside their score in their other
+    // games, the databases' average said at the cursor.
     using study::StyleTrait;
     const auto figureRow = [&](std::size_t figure, std::string label, const char* rule,
                                const std::function<std::string(double)>& text,
                                const std::function<std::string(double)>& margin = {}) {
         const auto& f = st->figures[figure];
         Row row;
-        row.label   = std::move(label);
-        row.games   = &f.shown;
-        row.theirs  = f.games ? text(f.value) : std::string("–");
+        row.label  = std::move(label);
+        row.games  = &f.shown;
+        row.theirs = f.games ? text(f.value) : std::string("–");
+        row.apart  = f.test && f.test->apart;
+        if (study::styleScore(figure)) {
+            row.average =
+                f.own && f.test ? trf("other games {}", text(*f.own)) : std::string(f.own ? TR("too few") : "–");
+            row.tip = std::string(rule) + "\n\n" +
+                      (f.games ? scoreSaid(f) : std::string(TR("None of their games counts here.")));
+            return row;
+        }
         row.average = f.base && f.test ? trf("average {}", text(*f.base)) : std::string(f.base ? TR("too few") : "–");
-        row.apart   = f.test && f.test->apart;
         row.tip     = std::string(rule) + "\n\n" +
                       (f.games ? numbersSaid(f, row.theirs, f.base ? text(*f.base) : std::string(),
                                              study::styleMean(figure), margin ? margin : text)
@@ -294,7 +343,7 @@ void App::drawDossierStyle() {
                      "the d- or e-file."),
                   share),
     };
-    // A score's row: their score in all their games beside it, the average being the databases'.
+    // A score's row: their score in all their games too, at the cursor.
     const auto overall = [&](Row row) {
         if (st->score) row.tip += "\n" + trf("Their score in all their games compared: {}.", percentText(*st->score));
         return row;
@@ -302,9 +351,10 @@ void App::drawDossierStyle() {
     std::vector<Row> endgames{
         figureRow(trait(StyleTrait::Endgames), TR("Reached"),
                   TR("Their games that reached an endgame: six pieces or fewer besides the kings and pawns."), share),
-        overall(figureRow(
-            trait(StyleTrait::EndgameScore), TR("Their score in them"),
-            TR("Their score in the games that reached an endgame; the average, that of the same colours."), share)),
+        overall(figureRow(trait(StyleTrait::EndgameScore), TR("Their score in them"),
+                          TR("Their score in the games that reached an endgame, against their score in their other "
+                             "games."),
+                          share)),
         figureRow(trait(StyleTrait::RookEndgames), TR("Rook endgames"),
                   TR("Of their endgames, those of rooks alone (and pawns), as the Themes tab finds them."), share),
         figureRow(trait(StyleTrait::MinorEndgames), TR("Minor-piece endgames"),
@@ -371,26 +421,19 @@ void App::drawDossierStyle() {
         repertoire.push_back(std::move(lines));
     }
 
-    // By theme: the themes of their games (the Themes tab's), those apart first, then the most met.
-    std::vector<std::size_t> themes;
-    for (std::size_t t = 0; t < study::THEME_COUNT; ++t)
-        if (st->figures[study::themeFigure(static_cast<study::Theme>(t))].games > 0) themes.push_back(t);
-    std::stable_sort(themes.begin(), themes.end(), [&](std::size_t a, std::size_t b) {
-        const auto& x = st->figures[study::themeFigure(static_cast<study::Theme>(a))];
-        const auto& y = st->figures[study::themeFigure(static_cast<study::Theme>(b))];
-        const bool xa = x.test && x.test->apart, ya = y.test && y.test->apart;
-        if (xa != ya) return xa;
-        return x.games > y.games;
-    });
-    if (themes.size() > 5) themes.resize(5);
+    // By theme: the themes of their games (the Themes tab's), those whose score stands apart from their score in their
+    // other games first, then the most met (study::styleThemes()).
     std::vector<Row> by_theme;
-    for (const auto t : themes) {
-        const auto theme    = static_cast<study::Theme>(t);
+    for (const auto theme : study::styleThemes(*st)) {
         const char* name_of = themeName(theme);
+        // A winning sacrifice's score, 100 % by its rule, against the databases' as before (study::styleScore()).
         by_theme.push_back(figureRow(
             study::themeFigure(theme), study::themeSided(theme) ? trf("{}, theirs", name_of) : std::string(name_of),
-            TR("Their score in their games with that theme (theirs: they had it), against the score of the side that "
-               "had it in these databases' games, in the same colours."),
+            study::styleScore(study::themeFigure(theme))
+                ? TR("Their score in their games with that theme (theirs: they had it), against their score in their "
+                     "other games.")
+                : TR("Their score in their games with that theme (theirs: they had it), against the score of the side "
+                     "that had it in these databases' games, in the same colours."),
             share));
         by_theme.back()     = overall(std::move(by_theme.back()));
         by_theme.back().tip = std::string(themeRule(theme)) + "\n\n" + by_theme.back().tip;
@@ -449,7 +492,7 @@ void App::drawDossierStyle() {
                                              fmt::format("{:.1f}", band.test->margin * 100));
                         else
                             tip += " " + std::string(TR("Fewer than 30 games: nothing said."));
-                        ImGui::SetTooltip("%s", tip.c_str());
+                        wrappedTip(tip);
                     }
                     ImGui::SameLine(0, 0);
                     ImGui::TextUnformatted(labels[b]);

@@ -118,6 +118,14 @@ bool styleMean(std::size_t figure) noexcept {
     }
 }
 
+bool styleScore(std::size_t figure) noexcept {
+    // A winning sacrifice's score is the result its rule asks for (the side that gave won): 100 % for anyone, so
+    // against the databases' average as before, never against their other games.
+    if (figure >= STYLE_TRAITS)
+        return figure < STYLE_FIGURES && static_cast<Theme>(figure - STYLE_TRAITS) != Theme::WinningSacrifice;
+    return static_cast<StyleTrait>(figure) == StyleTrait::EndgameScore;
+}
+
 std::optional<double> styleValue(std::size_t figure, const StyleGame& g, int side) noexcept {
     const bool result   = g.result == '1' || g.result == '0' || g.result == '=';
     const bool won      = (g.result == '1' && side == WHITE_SIDE) || (g.result == '0' && side == BLACK_SIDE);
@@ -387,7 +395,43 @@ struct Theirs {
     StyleGame style;
 };
 
-// A figure of theirs against the sample's strata.
+// A side's points in a game with a result.
+std::optional<double> pointsOf(const StyleGame& g, int side) noexcept {
+    if (g.result == '=') return 0.5;
+    if (g.result != '1' && g.result != '0') return std::nullopt;
+    return (g.result == '1') == (side == WHITE_SIDE) ? 1.0 : 0.0;
+}
+
+// What a figure's games (`weights`, by stratum) are compared with: the mean of `population`'s strata weighed as they
+// are, a stratum of fewer than THIN_STRATUM games read from its colour's games of every speed; the variance a game
+// would have under it, and that of its estimate. None when no game of `population` is in their strata.
+struct Weighed {
+    double base = 0, null_variance = 0, base_variance = 0, weighed = 0;
+};
+std::optional<Weighed> weighedBy(std::size_t figure, const std::array<double, STRATA>& weights,
+                                 const std::array<Moments, STRATA>& population) {
+    std::array<Moments, 2> pooled{};
+    for (std::size_t s = 0; s < STRATA; ++s) pooled[s % 2].add(population[s]);
+    Weighed out;
+    for (std::size_t s = 0; s < STRATA; ++s) {
+        if (weights[s] == 0) continue;
+        const auto& p = population[s].n >= THIN_STRATUM ? population[s] : pooled[s % 2];
+        if (p.n == 0) continue;
+        const double w = weights[s];
+        out.weighed += w;
+        out.base += w * p.mean();
+        const double var = styleMean(figure) ? p.variance() : p.mean() * (1 - p.mean());
+        out.null_variance += w * var;
+        out.base_variance += w * w * var / p.n;
+    }
+    if (out.weighed == 0) return std::nullopt;
+    out.base /= out.weighed;
+    out.null_variance /= out.weighed;
+    out.base_variance /= out.weighed * out.weighed;
+    return out;
+}
+
+// A figure of theirs against the sample's strata; a score against their other games' (#174).
 StyleFigure figureOf(std::size_t figure, const std::vector<Theirs>& theirs,
                      const std::array<Moments, STRATA>& population) {
     StyleFigure f;
@@ -405,30 +449,29 @@ StyleFigure figureOf(std::size_t figure, const std::vector<Theirs>& theirs,
     }
     f.games = static_cast<uint32_t>(mine.n);
     if (mine.n == 0) return f;
-    f.value = mine.mean();
-    // Each colour's games of every speed, for a stratum too thin.
-    std::array<Moments, 2> pooled{};
-    for (std::size_t s = 0; s < STRATA; ++s) pooled[s % 2].add(population[s]);
-    double base = 0, null_variance = 0, base_variance = 0, weighed = 0;
-    for (std::size_t s = 0; s < STRATA; ++s) {
-        if (weights[s] == 0) continue;
-        const auto& p = population[s].n >= THIN_STRATUM ? population[s] : pooled[s % 2];
-        if (p.n == 0) continue;
-        const double w = weights[s];
-        weighed += w;
-        base += w * p.mean();
-        const double var = styleMean(figure) ? p.variance() : p.mean() * (1 - p.mean());
-        null_variance += w * var;
-        base_variance += w * w * var / p.n;
+    f.value            = mine.mean();
+    const auto average = weighedBy(figure, weights, population);
+    if (average) f.base = average->base;
+    if (styleScore(figure)) {
+        // Their score there against their score in their other games with a result, at the same speeds and colours:
+        // two groups of their games, apart.
+        std::array<Moments, STRATA> others{};
+        for (const auto& t : theirs)
+            if (!styleValue(figure, t.style, t.side))
+                if (const auto p = pointsOf(t.style, t.side)) others[stratum(t.speed, t.side)].add(*p);
+        for (const auto& o : others) f.own_games += static_cast<uint32_t>(o.n);
+        const auto own = weighedBy(figure, weights, others);
+        if (!own) return f;
+        f.own = own->base;
+        if (mine.n >= COMPARED && f.own_games >= COMPARED)
+            f.test = meanTest(f.value, mine.variance(), mine.n, own->base, own->base_variance);
+        return f;
     }
-    if (weighed == 0) return f;
-    base /= weighed;
-    null_variance /= weighed;
-    base_variance /= weighed * weighed;
-    f.base = base;
-    if (mine.n >= COMPARED && weighed >= COMPARED)
-        f.test = styleMean(figure) ? meanTest(f.value, mine.variance(), mine.n, base, base_variance)
-                                   : shareTest(f.value, mine.n, base, null_variance, base_variance);
+    if (!average) return f;
+    if (mine.n >= COMPARED && average->weighed >= COMPARED)
+        f.test = styleMean(figure)
+                     ? meanTest(f.value, mine.variance(), mine.n, average->base, average->base_variance)
+                     : shareTest(f.value, mine.n, average->base, average->null_variance, average->base_variance);
     return f;
 }
 
@@ -466,6 +509,21 @@ bool year(std::string_view token) {
 }
 
 }  // namespace
+
+std::vector<Theme> styleThemes(const DossierStyle& style) {
+    std::vector<Theme> out;
+    for (std::size_t t = 0; t < THEME_COUNT; ++t)
+        if (style.figures[themeFigure(static_cast<Theme>(t))].games > 0) out.push_back(static_cast<Theme>(t));
+    std::stable_sort(out.begin(), out.end(), [&](Theme a, Theme b) {
+        const auto& x = style.figures[themeFigure(a)];
+        const auto& y = style.figures[themeFigure(b)];
+        const bool xa = x.test && x.test->apart, ya = y.test && y.test->apart;
+        if (xa != ya) return xa;
+        return x.games > y.games;
+    });
+    if (out.size() > STYLE_THEMES_SHOWN) out.resize(STYLE_THEMES_SHOWN);
+    return out;
+}
 
 std::string eventFamily(std::string_view event) {
     std::string out;

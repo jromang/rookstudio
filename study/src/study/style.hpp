@@ -6,9 +6,11 @@
 // at the clock (correspondence games left out, the player's own too), weighed by the speeds and colours of theirs: a
 // blitz game of theirs is compared with blitz games, their figures with White with White's. A difference stands out
 // when it is larger than its 95 % margin: a test of proportions for a share (the binomial's normal approximation), a
-// t-interval for a mean; under 30 games, nothing is compared. Then their score by their opponents' strength against
-// the score FIDE's table expects from the rating difference, their opponents and events, and the breadth of their
-// repertoire against players of the same databases with as many games.
+// t-interval for a mean; under 30 games, nothing is compared. A score (theirs in the endgames, in a theme) is compared
+// with their own score in their other games instead, at the same speeds and colours: against the databases' average a
+// strong player's scores all stand out, which says their strength, not their style. Then their score by their
+// opponents' strength against the score FIDE's table expects from the rating difference, their opponents and events,
+// and the breadth of their repertoire against players of the same databases with as many games.
 //
 // The rules reuse what the program already finds: the sacrifices of the Striking column (striking.hpp, without an
 // engine), the themes of the games (themes.hpp: the gambits, opposite castling, the kinds of endgames, the score by
@@ -113,6 +115,9 @@ inline constexpr std::size_t STYLE_FIGURES = STYLE_TRAITS + THEME_COUNT;
 
 // A figure is a mean (else a share, 0 or 1 a game).
 [[nodiscard]] bool styleMean(std::size_t figure) noexcept;
+// A figure is their score (in the endgames, in a theme): compared with their own score in their other games. Not a
+// winning sacrifice's, 100 % by its rule (the side that gave won the game), compared with the databases' as before.
+[[nodiscard]] bool styleScore(std::size_t figure) noexcept;
 // What a game gives a figure from a side's point of view (WHITE_SIDE, BLACK_SIDE): none when it does not count there.
 [[nodiscard]] std::optional<double> styleValue(std::size_t figure, const StyleGame& game, int side) noexcept;
 
@@ -176,6 +181,12 @@ struct StyleFigure {
     std::optional<double> base;
     std::optional<StyleTest> test;
     std::vector<uint32_t> shown;  // the games that show it (in Dossier::games)
+    // A score (styleScore(), #174, decided on 2026-12-14): their score in their other games with a result (`own_games`
+    // of them), weighed by the speeds and colours of the games it counts as the average is; `test` is then against it,
+    // from 30 games counted and 30 others (the t-interval of the difference, each group with its own variance, draws as
+    // halves), `base` the databases' average, said for information.
+    std::optional<double> own;
+    uint32_t own_games = 0;
 };
 
 // Their score against opponents of a band of the rating difference (the opponent's less theirs): from `low` to `high`
@@ -212,8 +223,8 @@ struct StyleRepertoire {
 struct DossierStyle {
     uint32_t games  = 0;  // theirs compared: of the databases, at the clock, from the start, with moves
     uint64_t sample = 0;  // the sample's games, theirs left out
-    // Their score over those games with a result, 0 to 1 (none without one): what their score in the endgames and by
-    // theme are read beside, the average being the databases' (a strong player's is above it everywhere).
+    // Their score over those games with a result, 0 to 1 (none without one), said beside their score in the endgames
+    // and by theme, which are compared with their score in their other games (StyleFigure::own).
     std::optional<double> score;
     std::array<StyleFigure, STYLE_FIGURES> figures{};
     std::array<StyleRepertoire, 2> repertoire{};  // White, Black
@@ -242,6 +253,11 @@ struct StyleAsk {
 
 // Their style from their dossier's games of the databases (the online ones left out), in the background.
 [[nodiscard]] DossierStyle dossierStyle(const StyleAsk& ask, JobProgress& progress, const std::atomic<bool>& cancel);
+
+// The themes the "By theme" card shows: those of their games, those whose score stands apart from their score in their
+// other games first (#174), then the most met, STYLE_THEMES_SHOWN at most.
+inline constexpr std::size_t STYLE_THEMES_SHOWN = 5;
+[[nodiscard]] std::vector<Theme> styleThemes(const DossierStyle& style);
 
 // The name of an event without its years ("Autumn Open 2024" → "Autumn Open"): its editions together.
 [[nodiscard]] std::string eventFamily(std::string_view event);

@@ -1,10 +1,12 @@
 // A player's style (#174, mockup M32, Style): each trait of a game read by hand on games of our own, and on random
 // games against a count made apart on chess.hpp's board; the tests of a share and of a mean just inside and just
 // outside their margins; the average weighed by the speeds and colours of the player's games, their own left out;
-// their score by the opponents' strength against FIDE's table; where their games leave the known games; the breadth of
-// their repertoire against players with as many games; their opponents and events. Players' names are invented.
+// their score in the endgames and by theme against their score in their other games, the 30 games each side; their
+// score by the opponents' strength against FIDE's table; where their games leave the known games; the breadth of their
+// repertoire against players with as many games; their opponents and events. Players' names are invented.
 #include <doctest/doctest.hpp>
 
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <filesystem>
@@ -378,6 +380,132 @@ TEST_CASE("style: each figure against the average of the same speeds and colours
     CHECK(theirs.value == 1);
     CHECK(theirs.base);
     CHECK_FALSE(theirs.test);
+}
+
+TEST_CASE("style: a score against their score in their other games, not the databases' average") {
+    // A random game that reaches an endgame (the first such of the seeds), and lines that reach none.
+    std::string endgame;
+    for (uint32_t seed = 1; endgame.empty(); ++seed) {
+        REQUIRE(seed < 500);
+        const auto moves = randomMoves(seed, 300);
+        if (apart(moves).endgame) endgame = moves;
+    }
+    const std::string ruy      = "e4 e5 Nf3 Nc6 Bb5 a6";
+    const std::string opposite = "d4 d5 Nf3 Nc6 e3 Bf5 Be2 Qd7 O-O O-O-O";  // opposite castling, the queens on
+
+    // `n` games of `who`, White and Black in turn, blitz; `won(i)` whether the i-th is theirs, else lost.
+    const auto play = [](std::vector<Game>& games, const std::string& who, const std::string& moves, int n,
+                         const auto& won) {
+        for (int i = 0; i < n; ++i) {
+            const bool white = i % 2 == 0;
+            const bool wins  = won(i);
+            const auto rival = "Rival" + std::to_string(i % 5);
+            games.push_back({white ? who : rival, white ? rival : who, moves, wins == white ? '1' : '0', 0, 0,
+                             "2025.01.01", "180+2"});
+        }
+    };
+    const auto three_in_four = [](int i) { return i % 4 != 3; };  // White's all won, Black's half: 75 %
+    const auto one_in_four   = [](int i) { return i % 4 == 0; };  // White's half won, Black's none: 25 %
+    // The databases' games: their endgames drawn (50 %), the others won by White. Each player in a database of their
+    // own with them, so that the average is theirs alone.
+    std::vector<Game> club;
+    for (int i = 0; i < 40; ++i) {
+        club.push_back({"Club" + std::to_string(i % 8), "Other" + std::to_string(i % 6), endgame, '=', 0, 0,
+                        "2025.01.01", "180+2"});
+        club.push_back(
+            {"Club" + std::to_string(i % 8), "Other" + std::to_string(i % 6), ruy, '1', 0, 0, "2025.01.01", "180+2"});
+    }
+    std::vector<std::shared_ptr<Database>> kept;  // their databases, open while the snapshots are read
+    const auto score_of = [&](const std::string& who, const std::string& in_them, int in, int out, const auto& won) {
+        auto games = club;
+        play(games, who, in_them, in, won);
+        play(games, who, ruy, out, three_in_four);
+        kept.push_back(databaseOf("style-own-score-" + std::to_string(kept.size()), games));
+        return styleOfDossier(dossierOf(kept.back()->snapshot(), who));
+    };
+    REQUIRE(styleScore(figure(StyleTrait::EndgameScore)));
+    REQUIRE(styleScore(themeFigure(Theme::OppositeCastling)));
+    CHECK_FALSE(styleScore(figure(StyleTrait::Endgames)));
+    CHECK_FALSE(styleScore(figure(StyleTrait::Decisive)));
+    CHECK_FALSE(styleScore(themeFigure(Theme::WinningSacrifice)));  // 100 % by its rule: the databases' as before
+    for (std::size_t t = 0; t < THEME_COUNT; ++t)
+        CHECK(styleScore(themeFigure(static_cast<Theme>(t))) == (static_cast<Theme>(t) != Theme::WinningSacrifice));
+
+    // Vidal: 75 % in her endgames as in her other games, a strong player against the databases' 50 %: grey.
+    const auto vidal = score_of("Vidal, Anna", endgame, 40, 40, three_in_four);
+    REQUIRE(vidal.score);
+    CHECK(*vidal.score == doctest::Approx(0.75));
+    const auto& even = vidal.figures[figure(StyleTrait::EndgameScore)];
+    CHECK(even.games == 40);
+    CHECK(even.value == doctest::Approx(0.75));
+    REQUIRE(even.own);
+    CHECK(*even.own == doctest::Approx(0.75));
+    CHECK(even.own_games == 40);
+    REQUIRE(even.base);
+    CHECK(*even.base == doctest::Approx(0.5));  // the databases' average, said for information
+    REQUIRE(even.test);
+    CHECK(even.test->base == doctest::Approx(0.75));
+    CHECK_FALSE(even.test->apart);
+    // Against the databases' average, as before: it would have stood out.
+    CHECK(meanTest(even.value, 0.25 * 40 / 39 * 0.75, 40, *even.base).apart);
+    // The other rows keep the databases' average.
+    const auto& reached = vidal.figures[figure(StyleTrait::Endgames)];
+    CHECK_FALSE(reached.own);
+    REQUIRE(reached.test);
+    CHECK(reached.test->base == doctest::Approx(*reached.base));
+
+    // Roux: 25 % in his endgames, 75 % in his other games: blue, below. By colour, his endgames are weighed as his
+    // other games of the same colour: White 50 % against 100 %, Black 0 % against 50 %.
+    const auto roux   = score_of("Roux, Paul", endgame, 40, 40, one_in_four);
+    const auto& below = roux.figures[figure(StyleTrait::EndgameScore)];
+    CHECK(below.value == doctest::Approx(0.25));
+    REQUIRE(below.own);
+    CHECK(*below.own == doctest::Approx(0.75));
+    REQUIRE(below.test);
+    CHECK(below.test->apart);
+    CHECK(below.value < below.test->base);
+    // The margin: t(39) × √(his variance / 40 + that of the other games' score, by colour).
+    const double mine   = (10 * 0.75 * 0.75 + 30 * 0.25 * 0.25) / 39;
+    const double others = (20 * 0.0 / 20 + 20 * 20 * (0.25 * 20 / 19) / 20) / (40.0 * 40.0);
+    CHECK(below.test->margin == doctest::Approx(tQuantile975(39) * std::sqrt(mine / 40 + others)).epsilon(0.001));
+
+    // 30 games counted and 30 others, else the score of the others told, nothing compared: Garnier has 40 endgames
+    // and 20 other games, Fabre 20 endgames and 40 other games.
+    const auto garnier     = score_of("Garnier, Lou", endgame, 40, 20, one_in_four);
+    const auto& few_others = garnier.figures[figure(StyleTrait::EndgameScore)];
+    CHECK(few_others.games == 40);
+    CHECK(few_others.own_games == 20);
+    CHECK(few_others.own);
+    CHECK_FALSE(few_others.test);
+    const auto fabre = score_of("Fabre, Nils", endgame, 20, 40, one_in_four);
+    const auto& few  = fabre.figures[figure(StyleTrait::EndgameScore)];
+    CHECK(few.games == 20);
+    CHECK(few.own_games == 40);
+    CHECK(few.own);
+    CHECK_FALSE(few.test);
+
+    // By theme: the same comparison, the theme that stands apart first. Mercier: 25 % with opposite castling, 75 % in
+    // his other games.
+    const auto mercier  = score_of("Mercier, Theo", opposite, 40, 40, one_in_four);
+    const auto& castled = mercier.figures[themeFigure(Theme::OppositeCastling)];
+    CHECK(castled.games == 40);
+    CHECK(castled.value == doctest::Approx(0.25));
+    REQUIRE(castled.own);
+    CHECK(*castled.own == doctest::Approx(0.75));
+    CHECK(castled.own_games == 40);
+    REQUIRE(castled.test);
+    CHECK(castled.test->apart);
+    const auto themes = styleThemes(mercier);
+    REQUIRE_FALSE(themes.empty());
+    CHECK(themes.front() == Theme::OppositeCastling);
+    CHECK(themes.size() <= STYLE_THEMES_SHOWN);
+    // Vidal's themes, none apart from her other games: the most met first.
+    const auto calm = styleThemes(vidal);
+    for (std::size_t i = 0; i < calm.size(); ++i) {
+        const auto& f = vidal.figures[themeFigure(calm[i])];
+        CHECK_FALSE((f.test && f.test->apart));
+        if (i > 0) CHECK(vidal.figures[themeFigure(calm[i - 1])].games >= f.games);
+    }
 }
 
 TEST_CASE("style: the sample, the same whatever the threads, and the players' games by colour") {

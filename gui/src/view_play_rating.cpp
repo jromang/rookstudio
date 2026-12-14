@@ -59,8 +59,8 @@ const char* scaleText() {
         "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an "
         "engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other "
         "engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer "
-        "only. Maia-3's games do not count for now: against engines, it does not play at the rating it is given. "
-        "Nothing is sent.");
+        "only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is "
+        "given. Nothing is sent.");
 }
 
 // "± 70 · 23 games · +38 in 30 days" (the counts with `counts`).
@@ -95,10 +95,11 @@ void sparkline(const EngineRating& r, ImVec2 size, std::size_t first = 0) {
 
 const char* resultName(int score) { return score > 0 ? TR("won") : score < 0 ? TR("lost") : TR("drawn"); }
 
-// The opponent as a row says it: "Maia-3 1600" ("Maia 1600" for Maia 1, before #252), "Gaia 4.5.1 at 1550".
+// The opponent as a row says it: "Maia-3 1900, counted for 1440" (#253: its strength measured against engines), "Maia
+// 1600" for Maia 1 (before #252, counted for its rating), "Gaia 4.5.1 at 1550".
 std::string opponentText(const RatedGame& g) {
-    return g.engine.rfind("Maia ", 0) == 0 || g.engine.rfind("Maia-3 ", 0) == 0 ? g.engine
-                                                                                : trf("{} at {}", g.engine, g.opponent);
+    if (g.engine.rfind("Maia-3 ", 0) == 0) return trf("{}, counted for {}", g.engine, g.opponent);
+    return g.engine.rfind("Maia ", 0) == 0 ? g.engine : trf("{} at {}", g.engine, g.opponent);
 }
 
 }  // namespace
@@ -133,7 +134,7 @@ void App::syncPlayLevel(PlaySettings& s) {
 }
 
 Strength App::playStrength(const PlaySettings& s, const EngineEntry* engine) {
-    if (s.way == PlayWay::Human) return {0, 0, humanRating()};
+    if (s.way == PlayWay::Human) return {0, 0, humanRating(), false, maia3Model()};  // its model: what it counts for
     if (s.way == PlayWay::Practical) return {0, 0, 0, true};
     if (!engine) return {};
     return strengthFor(s, *engine);
@@ -202,29 +203,34 @@ void App::drawPlayRatingCard(PlaySettings& s, const EngineEntry* engine, bool& c
         "Every counted game, their chart over 30 days or all of them, what counts and the scale. Esc brings you back "
         "here."));
     // Count this game (point 15): offered when the game can count, else said why, disabled.
-    const auto why  = playCountWhy(s, engine);
-    const bool can  = why == NotCounted::None;
-    bool ticked     = can && s.count;
-    const int count = playStrength(s, engine).elo;  // Maia-3 counts for nothing for now (#253)
+    const auto why = playCountWhy(s, engine);
+    const bool can = why == NotCounted::None;
+    bool ticked    = can && s.count;
+    // What the opponent counts for: an engine's UCI_Elo; Maia-3's rating and its model, its strength measured against
+    // engines (#253).
+    const auto strength = playStrength(s, engine);
+    const bool human    = s.way == PlayWay::Human;
     ImGui::BeginDisabled(!can);
     if (ImGui::Checkbox(TR("Count this game##play_count"), &ticked) && can) {
         s.count = ticked;
         changed = true;
     }
     ImGui::EndDisabled();
-    // Maia-3 (#253): the measure, and what counts instead.
-    const auto more = countTip(why);
-    tip(can            ? TR("Ticked, the game counts for your rating against engines once it ends with a result: a "
-                            "declared strength, 3 minutes a player or more, from the initial position. Until its end "
-                            "it has no takeback, no hint, no warning, no remarks from its opponent and no “Show them”.")
-        : more.empty() ? TR("This game cannot count: the words beside it say why.")
-                       : more);
+    // Maia-3 of a model not measured (#253): which are.
+    const auto models = countTip(why, s.way);
+    tip(can ? TR("Ticked, the game counts for your rating against engines once it ends with a result: a "
+                 "declared strength, 3 minutes a player or more, from the initial position. Until its end "
+                 "it has no takeback, no hint, no warning, no remarks from its opponent and no “Show them”.")
+        : models.empty() ? TR("This game cannot count: the words beside it say why.")
+                         : models);
     ImGui::SameLine(0, px(8));
     // Unticked with the opponent's remarks asked for (#220): they are the aid that keeps it from counting.
     const auto unticked = can && !ticked ? NotCounted::Unchecked : why;
-    wrapped(countText(unticked, s.way, count, engine ? engine->name : std::string(), s.remarks && can && !ticked),
-            !ticked);
-    if (!more.empty()) tip(more);
+    const bool remarks     = s.remarks && can && !ticked;
+    const std::string name = human ? strength.maia_model : engine ? engine->name : std::string();
+    wrapped(countText(unticked, s.way, human ? strength.maia : strength.elo, name, remarks), !ticked);
+    // Maia-3 (#253): how its strength was measured, how well it is known.
+    if (const auto more = countTip(unticked, s.way, remarks); !more.empty()) tip(more);
     ImGui::PopTextWrapPos();
     endTinted();
 }
@@ -339,7 +345,7 @@ void App::drawPlayHistory() {
                 ? trf("It starts from your Lichess rapid rating ({}); your first counted game gives it.", level.rating)
                 : std::string(TR("It starts from 1500; your first counted game gives it.")));
         wrapped(
-            TR("To start: an engine set by its Elo (not Maia-3, for now); 3 minutes a player or more; “Count this "
+            TR("To start: an engine set by its Elo, or Maia-3 at a rating; 3 minutes a player or more; “Count this "
                "game” left ticked on the Play page; then Play (Enter). Ctrl+K “Play a counted game at your level” does "
                "it in one go."),
             true);
@@ -493,7 +499,7 @@ void App::drawPlayHistory() {
                         true);
         }
         wrapped(TR("They stay in “My games against engines”, with their WhiteElo and BlackElo tags: your rating then, "
-                   "the opponent's declared strength."),
+                   "what the opponent counted for."),
                 true);
         ImGui::PopTextWrapPos();
         ui::endCard();
@@ -505,16 +511,15 @@ void App::drawPlayHistory() {
     ui::beginCard("##history_counts");
     heading(TR("What counts"));
     wrapped(
-        TR("A game played to its end against a declared strength: an engine set by its UCI_Elo; 3 minutes a player "
-           "at least (its base plus 40 times its increment), the same for both, from the initial position; “Count "
-           "this game” ticked on the Play page."));
+        TR("A game played to its end against a declared strength: an engine set by its UCI_Elo, or Maia-3 at a "
+           "rating; 3 minutes a player at least (its base plus 40 times its increment), the same for both, from the "
+           "initial position; “Count this game” ticked on the Play page."));
     wrapped(
         TR("Ticked, the aids are locked for the game: no takeback, no hint, no warning, no remarks from the "
            "opponent, no “Show them”. The pause hides the board."));
-    wrapped(TR("Not counted: full strength or nodes a move (its strength is not known), Maia-3 for now (against "
-               "engines, it does not play at the rating it is given), practical chances, tactics left, a goal, a "
-               "handicap, unequal clocks, a start other than the initial position (Chess960 included), a variant, a "
-               "game stopped; nor a game on Lichess."),
+    wrapped(TR("Not counted: full strength or nodes a move (its strength is not known), practical chances, tactics "
+               "left, a goal, a handicap, unequal clocks, a start other than the initial position (Chess960 included), "
+               "a variant, a game stopped; nor a game on Lichess."),
             true);
     ui::endCard();
     ImGui::Dummy(ImVec2(0, px(4)));
@@ -525,8 +530,9 @@ void App::drawPlayHistory() {
            "else 1500; “±” says how sure it is, wide during the first games."));
     wrapped(
         TR("The opponent counts for its declared strength. An engine set to 1500 is not a player of 1500 (its scale "
-           "is its authors', measured against other engines). Your rating reads “against engines”, apart from "
-           "Lichess and the puzzles, on this computer only."));
+           "is its authors', measured against other engines). Maia-3's rating is a Lichess one: it counts for its "
+           "strength measured against an engine set by its Elo (set to 1900, the 5M counts for 1440). Your rating "
+           "reads “against engines”, apart from Lichess and the puzzles, on this computer only."));
     wrapped(TR("Nothing is sent; no account."), true);
     ui::endCard();
     ImGui::Dummy(ImVec2(0, px(4)));
@@ -611,8 +617,9 @@ void App::openRatedGame(std::size_t index) {
 
 void App::playCountedAtLevel() {
     auto& s = playSettings();
-    // An engine set by its Elo, the way "An engine" whichever was chosen (practical chances, tactics left and Maia-3,
-    // #253, cannot count); the engine chosen, else the library's first with an Elo setting.
+    // An engine set by its Elo, the way "An engine" whichever was chosen (practical chances and tactics left cannot
+    // count; Maia-3 counts, but tops out near 1600 against engines, #253); the engine chosen, else the library's first
+    // with an Elo setting.
     s.way              = PlayWay::Engine;
     s.full             = false;
     s.at_level         = true;

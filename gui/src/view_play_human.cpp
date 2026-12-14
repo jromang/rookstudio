@@ -119,6 +119,21 @@ bool App::maia3Present() {
     return !m.used->empty();
 }
 
+std::string App::maia3Model() {
+    const auto* set = maia3Catalogue();
+    if (!maia3Present()) {
+        const auto* first = set ? maia3Default(*set) : nullptr;
+        return first ? first->model : std::string(MAIA3_COUNTED_DEFAULT);
+    }
+    const auto file = maia_.used->filename().string();
+    if (set)
+        for (const auto& f : set->files)
+            if (f.asset == file) return f.model;
+    // A file the catalogue does not name: the network's own size, as a game says it.
+    const auto net = maia3Network(storage_.root());
+    return net ? net->size() : std::string();
+}
+
 void App::downloadMaia3Model(const catalogue::NetworkFile& file) {
     auto& m = maia_;
     if (m.job.valid()) return;

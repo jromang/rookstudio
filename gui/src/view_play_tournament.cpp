@@ -826,14 +826,16 @@ void App::drawTournamentNew(bool enter) {
             probe.clock     = d.clock;
             probe.fixed_too = d.fixed_too;
             probe.rules     = d.rules;
-            // What the rule says of a game against the first opponent that could count, else the first.
-            auto why = NotCounted::FullStrength;
+            // What the rule says of a game against the first opponent that could count, else the first; Maia-3 by the
+            // model that plays (#253).
+            auto why         = NotCounted::FullStrength;
+            const auto model = maia3Model();
             for (const auto& p : d.opponents) {
                 probe.players.resize(1);
                 probe.players.push_back(p);
                 TourGame g;
                 g.round = 1, g.white = 0, g.black = 1, g.chess960 = d.chess960_number;
-                why = tourCountWhy(probe, g);
+                why = tourCountWhy(probe, g, model);
                 if (why == NotCounted::None) break;
             }
             const bool can = why == NotCounted::None;
@@ -843,14 +845,14 @@ void App::drawTournamentNew(bool enter) {
                 d.count = ticked;
             ImGui::EndDisabled();
             tip(can ? TR("Each game counts as the Play page's counted games do, against its opponent's declared "
-                         "strength (an engine at full strength does not count, nor Maia-3 for now); until its end it "
-                         "has no takeback, no hint, no warning and no remarks. Unticked, your games have the Play "
-                         "page's aids.")
+                         "strength (an engine at full strength does not count; Maia-3 counts for its strength measured "
+                         "against engines); until its end it has no takeback, no hint, no warning and no remarks. "
+                         "Unticked, your games have the Play page's aids.")
                     : TR("These games cannot count: the words below say why."));
             if (!can) {
                 ImGui::PushTextWrapPos();
-                wrapped(countText(why, PlayWay::Engine, 0, {}), true);
-                if (const auto more = countTip(why); !more.empty()) tip(more);  // Maia-3 (#253)
+                wrapped(countText(why, PlayWay::Engine, 0, why == NotCounted::Human ? model : std::string()), true);
+                if (const auto more = countTip(why, PlayWay::Engine); !more.empty()) tip(more);  // Maia-3 (#253)
                 ImGui::PopTextWrapPos();
             }
         }
@@ -1033,16 +1035,22 @@ void App::drawTournamentNext(PlayTournament& t, bool enter) {
         if (g.round < plannedRounds(t))
             waits += (waits.empty() ? "" : "; ") + trf("round {} starts after yours", g.round + 1);
         if (!waits.empty()) wrapped(waits, true);
-        // Counted or not.
-        const auto why = tourCountWhy(t, g);
-        wrapped(!t.count
-                    ? std::string(
-                          TR("Not counted for your rating: “Count your games” was unticked when the tournament began."))
-                : why == NotCounted::None
-                    ? std::string(TR("Counted for your rating."))  // the opponent's strength is in the line above
-                    : countText(why, PlayWay::Engine, 0, {}),
-                true);
-        if (const auto more = countTip(why); t.count && !more.empty()) tip(more);  // Maia-3 (#253)
+        // Counted or not; against Maia-3, what it counts for (#253: its strength measured against engines, by the
+        // model that plays).
+        const auto model   = opp.band > 0 ? maia3Model() : std::string();
+        const auto why     = tourCountWhy(t, g, model);
+        const auto counted = opp.band > 0 ? maia3Strength(opp.band, model) : std::nullopt;
+        wrapped(
+            !t.count ? std::string(TR(
+                           "Not counted for your rating: “Count your games” was unticked when the tournament began."))
+            : why == NotCounted::None
+                ? (counted ? trf("Counted for your rating: Maia-3 at {} counts for {} against engines.", opp.band,
+                                 *counted)
+                           : std::string(TR("Counted for your rating.")))  // the opponent's Elo is in the line above
+                : countText(why, PlayWay::Engine, 0, model),
+            true);
+        if (const auto more = countTip(why, opp.band > 0 ? PlayWay::Human : PlayWay::Engine); t.count && !more.empty())
+            tip(more);  // Maia-3 (#253)
     } else {
         // A Swiss's next round, paired once the last is over.
         const auto waits = roundWaitText(t, currentRound(t) - 1, playing);

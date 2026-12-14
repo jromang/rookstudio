@@ -2127,6 +2127,9 @@ class App {
     // Maia-3 in the profile (a model), and the catalogue's set (the profile's catalogue, else the program's).
     [[nodiscard]] bool maia3Present();
     [[nodiscard]] const catalogue::NetworkSet* maia3Catalogue();
+    // The model that plays ("5M"): the catalogue's name of the file used, else the network's own; the default model
+    // while there is none, the one the Play page offers (#253: what a game against it counts for depends on it).
+    [[nodiscard]] std::string maia3Model();
     void downloadMaia3Model(const catalogue::NetworkFile& file);
     void pollMaiaDownload();
     // The download of `file` offered (none: only what follows): its button (Enter with `enter`, said beside it), its

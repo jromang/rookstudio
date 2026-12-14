@@ -1,6 +1,7 @@
 #include "play_rating.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <span>
 #include <sstream>
@@ -73,11 +74,15 @@ NotCounted whyNotCounted(const CountFacts& f) {
     // The opponent: a declared strength.
     if (f.way == PlayWay::Practical || f.strength.practical) return NotCounted::Practical;
     if (f.way == PlayWay::Tactics) return NotCounted::Tactics;
-    // Maia-3 (#252), Maia 1 of a game kept from before it too: measured against engines, it does not play at the rating
-    // it is given; its games count once its strength on that scale is measured (#253).
-    if (f.way == PlayWay::Human || f.strength.maia > 0) return NotCounted::Human;
-    if (f.strength.maia <= 0 && f.strength.elo <= 0)
+    if (f.way == PlayWay::Human || f.strength.maia > 0) {
+        // Maia-3 (#252): at its strength measured against engines, a model measured (#253). A model not said yet is
+        // the one that plays, said when the game starts or resumes (a game kept against Maia 1 before #252 too).
+        const auto& model = f.strength.maia_model;
+        if (f.strength.maia <= 0 || (!model.empty() && !maia3Strength(f.strength.maia, model)))
+            return NotCounted::Human;
+    } else if (f.strength.elo <= 0) {
         return f.strength.nodes > 0 ? NotCounted::Nodes : NotCounted::FullStrength;
+    }
     // The game: as it comes, from the start.
     if (f.goal != PlayGoal::None) return NotCounted::Goal;
     if (f.handicap != Handicap::None) return NotCounted::Handicap;
@@ -87,6 +92,36 @@ NotCounted whyNotCounted(const CountFacts& f) {
     if (!sameControl(f.clocks[0], f.clocks[1])) return NotCounted::Unequal;
     if (clockEstimateS(f.clocks[0]) < COUNT_LEAST_S) return NotCounted::Short;
     return NotCounted::None;
+}
+
+namespace {
+
+// Maia-3's strength against Gaia 4.5.1 set by its UCI_Elo, at 15 + 10 (#253, measured on 2026-12-14,
+// docs/design/study.md): what each setting from 600 to 2600, by 100, counts for, at temperature 1 (MAIA_TEMPERATURE).
+constexpr int MAIA3_LOW = 600, MAIA3_STEP = 100;
+constexpr std::array<int, 21> MAIA3_5M  = {600,  750,  900,  1020, 1140, 1230, 1260, 1280, 1310, 1330, 1360,
+                                           1380, 1410, 1440, 1470, 1500, 1530, 1540, 1550, 1560, 1570};
+constexpr std::array<int, 21> MAIA3_23M = {600,  780,  960,  1050, 1140, 1260, 1290, 1310, 1340, 1360, 1400,
+                                           1440, 1470, 1510, 1540, 1580, 1610, 1610, 1610, 1610, 1610};
+
+}  // namespace
+
+std::optional<int> maia3Strength(int rating, std::string_view model) {
+    const auto* table = model == "5M" ? &MAIA3_5M : model == "23M" ? &MAIA3_23M : nullptr;
+    if (!table || rating <= 0) return std::nullopt;
+    const int last = static_cast<int>(table->size()) - 1;
+    const int held = std::clamp(rating, MAIA3_LOW, MAIA3_LOW + last * MAIA3_STEP) - MAIA3_LOW;
+    const int i    = std::min(held / MAIA3_STEP, last - 1);
+    const double t = static_cast<double>(held - i * MAIA3_STEP) / MAIA3_STEP;
+    const double v = (*table)[static_cast<std::size_t>(i)] +
+                     t * ((*table)[static_cast<std::size_t>(i) + 1] - (*table)[static_cast<std::size_t>(i)]);
+    return static_cast<int>(std::lround(v / 10.0)) * 10;
+}
+
+int countedStrength(const Strength& strength) {
+    if (strength.maia <= 0) return std::max(strength.elo, 0);
+    const auto& model = strength.maia_model;
+    return maia3Strength(strength.maia, model.empty() ? MAIA3_COUNTED_DEFAULT : std::string_view(model)).value_or(0);
 }
 
 double clockEstimateS(const GameClock& c) {
@@ -157,19 +192,25 @@ std::string aidLocked(const KeptGame& game, PlayAid aid) {
 }
 
 std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine, bool remarks) {
-    // Maia-3 counts for nothing yet (#253), whatever else the choice would allow.
-    if (way == PlayWay::Human && (why == NotCounted::None || why == NotCounted::Unchecked)) why = NotCounted::Human;
     // Unticked with its remarks asked for (#220): they are why it does not count.
     if (why == NotCounted::Unchecked && remarks) return TR("Not counted: its remarks during the game are an aid.");
     switch (why) {
         case NotCounted::None:
         case NotCounted::Unchecked:
             // What locking the aids means is said by the handicap's and the aids' cards: here only what counts.
+            // Maia-3 (#253): its rating, a Lichess one, and what it counts for on the engines' scale.
+            if (way == PlayWay::Human)
+                return trf(
+                    "Maia-3 at {0} plays like players rated {0}; your game counts for {1} against engines (its "
+                    "strength measured against an engine set by its Elo).",
+                    strength, countedStrength(Strength{0, 0, strength, false, engine}));
             return trf("{} counts for {}, the Elo it is set to (UCI_Elo).", engine, strength);
         case NotCounted::Human:
-            return TR(
-                "Not counted for now: against engines, Maia-3 does not play at the rating it is given. Its games will "
-                "count once its strength on that scale is measured.");
+            return engine.empty()
+                       ? std::string(TR("Not counted: this model of Maia-3 is not measured against engines; the 5M and "
+                                        "the 23M are."))
+                       : trf("Not counted: Maia-3's {} model is not measured against engines; the 5M and the 23M are.",
+                             engine);
         case NotCounted::Variant:
             return TR("Not counted: your rating against engines is a chess rating; a variant's game is not counted.");
         case NotCounted::FullStrength:
@@ -202,12 +243,16 @@ std::string countText(NotCounted why, PlayWay way, int strength, const std::stri
     return {};
 }
 
-std::string countTip(NotCounted why) {
-    if (why != NotCounted::Human) return {};
-    // The measure of #252's third part (docs/design/study.md): the 5M against Gaia 4.5.1 set by its UCI_Elo, 15 + 10.
+std::string countTip(NotCounted why, PlayWay way, bool remarks) {
+    if (why == NotCounted::Human)
+        return TR(
+            "A game against Maia-3's 5M or 23M model counts, as does one against an engine set by its Elo "
+            "(UCI_Elo).");
+    if (way != PlayWay::Human || (why != NotCounted::None && (why != NotCounted::Unchecked || remarks))) return {};
+    // #253's measure (docs/design/study.md): each setting's performance against Gaia 4.5.1 set by its UCI_Elo.
     return TR(
-        "Measured against an engine set by its Elo, Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and "
-        "1460. A game against an engine set by its Elo (UCI_Elo) counts.");
+        "Measured against Gaia 4.5.1 set by its Elo, at 15 + 10: known to within 40 to 50 points, 100 below 1100. "
+        "Above 2200 a higher setting adds little; Stockfish, set by its Elo too, rates it 80 to 180 points lower.");
 }
 
 // ---------------------------------------------------------------------------

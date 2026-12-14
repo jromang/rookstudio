@@ -854,17 +854,18 @@ void App::endEngineGame(ReplayGame game, int takebacks) {
         r.final_fen = boardAt(game, g.kept.chess960, plies).getFen();
     }
     // Counted for the user's rating (#217, point 16): rated when it ended as the rule says (a result by the rules, a
-    // resignation, a draw agreed, the clock); its WhiteElo and BlackElo, the user's rating then and the opponent's
-    // declared strength.
-    if (g.kept.counted && moved && countedEnd(game, g.kept.chess960, g.me, g.kept.engine)) {
-        const int opponent = g.kept.strength.maia > 0 ? g.kept.strength.maia : g.kept.strength.elo;
+    // resignation, a draw agreed, the clock), against what the opponent counts for, kept with the game (an engine's
+    // UCI_Elo; Maia-3's strength measured against engines by the table of today, #253, so that a later one does not
+    // rewrite it); its WhiteElo and BlackElo, the user's rating then and that strength.
+    const int opponent = countedStrength(g.kept.strength);
+    if (g.kept.counted && moved && opponent > 0 && countedEnd(game, g.kept.chess960, g.me, g.kept.engine))
         r.rated = rateCountedGame(engineRatingNow(), lichessRapidRating(), opponent, userScore(r).value_or(0),
                                   g.kept.clocks[g.kept.white ? 0 : 1]);
-        setRatedTags(game, g.kept.white, r.rated.before, opponent);
-    }
-    // A tournament's game (#219): its Event, Round, WhiteElo and BlackElo (the user's rating before it).
+    // A tournament's game (#219): its Event, Round, WhiteElo and BlackElo (the user's rating before it); counted, the
+    // opponent's as on the Play page (Maia-3's measured strength, not its rating).
     if (!g.kept.tournament.empty())
         tagTournamentGame(game, r.rated.on ? std::optional<int>(shownRating(r.rated.before)) : ratingAgainstEngines());
+    if (r.rated.on) setRatedTags(game, g.kept.white, r.rated.before, opponent);
     if (goal.on()) {
         // Its accuracy, counts and summary; its mistakes made cards of the day's review, the card it played again
         // graded.
@@ -1054,8 +1055,9 @@ void App::loadKeptEngineGame() {
     forget_board_game_ = false;
     board_back_.reset();
     board_.flip     = !kept->white;
-    // Counted when it began, by a rule that has changed since (#253: against Maia 1, resumed against Maia-3): no longer
-    // counted, its aids the Play page's.
+    // Counted when it began, by a rule that has changed since: no longer counted, its aids the Play page's. A game
+    // begun counted against Maia 1 before #252 stays counted: Maia-3 plays it on, counted at its measured strength
+    // (#253).
     (void)recountKeptGame(*kept, playSettings());
     engine_game_    = std::make_unique<EngineGame>();
     auto& g         = *engine_game_;

@@ -6,14 +6,15 @@
 // tags of a counted game.
 //
 // The scales differ: an engine set to 1500 is not a player of 1500 (its authors' scale, measured against other
-// engines). Maia-3's rating is a Lichess one, and measured against engines it does not play at the rating it is given:
-// its games do not count until its strength on that scale is measured (#253). The rating reads "against engines", apart
-// from Lichess's and the puzzles', on this computer only; nothing is sent.
+// engines). Maia-3's rating is a Lichess one, and against engines it does not play at the rating it is given: its games
+// count for its strength measured against an engine set by its Elo (#253, maia3Strength()). The rating reads "against
+// engines", apart from Lichess's and the puzzles', on this computer only; nothing is sent.
 
 #include <array>
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <study/glicko2.hpp>
@@ -34,7 +35,7 @@ enum class NotCounted {
     Nodes,         // an engine set by nodes a move: the same
     Practical,     // for practical chances: at full strength
     Tactics,       // leaving tactics: it errs on purpose
-    Human,         // Maia-3 (#252): not at its rating against engines, until its strength is measured (#253)
+    Human,         // Maia-3 (#252) of a model whose strength against engines is not measured (#253: the 5M and 23M are)
     Goal,          // a position played with a goal
     Handicap,      // a man given
     Position,      // not from the initial position (Chess960 included)
@@ -61,12 +62,26 @@ struct CountFacts {
 [[nodiscard]] CountFacts countFacts(const PlaySettings& settings, const Strength& strength,
                                     const std::string& start_fen, bool chess960);
 
-// Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo), not at full strength nor by
-// nodes, neither for practical chances nor leaving tactics, nor Maia-3 (`way` Human or Maia's rating, Maia 1's of a
-// game kept from before #252 too: not until its strength is measured, #253); no goal, no handicap; from the initial
-// position; the same time control for both, a clock each, COUNT_LEAST_S a player at least. The one place of the rule:
-// the variants (#215) first, the rating being chess's; Chess960 is not from the initial position.
+// Whether a game can count (the end aside): a declared strength (an engine's UCI_Elo, or Maia-3's rating, `way` Human
+// or Maia's rating, of a model measured against engines, #253; a model not said yet is the one that plays, said when
+// the game starts or resumes, as for a game kept against Maia 1 before #252), not at full strength nor by nodes,
+// neither for practical chances nor leaving tactics; no goal, no handicap; from the initial position; the same time
+// control for both, a clock each, COUNT_LEAST_S a player at least. The one place of the rule: the variants (#215)
+// first, the rating being chess's; Chess960 is not from the initial position.
 [[nodiscard]] NotCounted whyNotCounted(const CountFacts& facts);
+
+// What a game against Maia-3 at `rating` counts for (#253, decided on 2026-12-14): its strength measured against an
+// engine set by its Elo, Gaia 4.5.1 at 15 + 10, the scale the rating counts on (docs/design/study.md), by model ("5M",
+// "23M"): each setting's performance, linear between the settings measured, rounded to 10, a column every 100 from 600
+// to 2600; between two columns (the ratings by 50) linear again, rounded to 10; beyond the ends, the end's. Known to
+// within 40 to 50 points (100 below 1100). None for another model, or without a rating.
+[[nodiscard]] std::optional<int> maia3Strength(int rating, std::string_view model);
+// The model whose table counts when none is said (a game's start or resumption says it): the 5M, the default.
+inline constexpr std::string_view MAIA3_COUNTED_DEFAULT = "5M";
+// What the opponent of a counted game counts for, kept with the game when it ends (games.jsonl's `rated.opponent`, its
+// WhiteElo or BlackElo): an engine's UCI_Elo; Maia-3's strength by its model (maia3Strength(), the 5M's when none is
+// said); 0 when there is none.
+[[nodiscard]] int countedStrength(const Strength& strength);
 
 // The least time a player, and how a time control is measured: the time it gives a player for a game of
 // ESTIMATE_MOVES moves, as Lichess estimates one (base + 40 × increment): each period's time as it comes and its
@@ -96,19 +111,22 @@ enum class PlayAid { Takeback, Hint, Warning, ShowAids, Remarks };
 
 // The Play page's words beside the checkbox: why the game does not count ("Not counted: at full strength, its strength
 // is not known on your scale."), or what the opponent counts for ("Gaia counts for 1540, the Elo it is set to
-// (UCI_Elo)."): `strength` is the engine's UCI_Elo, `engine` its name. Maia-3 (`way` Human) counts for nothing for
-// now (#253, the alternative of mockup M31's point 6): its reason in place of what it would count for.
+// (UCI_Elo)."): `strength` is the engine's UCI_Elo, `engine` its name. For Maia-3 (`way` Human, #253), `strength` is
+// its rating and `engine` its model: "Maia-3 at 1900 plays like players rated 1900; your game counts for 1440 against
+// engines (its strength measured against an engine set by its Elo)."; NotCounted::Human names the model `engine`.
 // Unticked with the opponent's remarks asked for (`remarks`, #220), that they are an aid.
 [[nodiscard]] std::string countText(NotCounted why, PlayWay way, int strength, const std::string& engine,
                                     bool remarks = false);
-// What those words say more when hovered: for Maia-3 (#253), the measure in one sentence and what counts instead;
-// empty for the others, whose words say it all.
-[[nodiscard]] std::string countTip(NotCounted why);
+// What those words say more when hovered, for Maia-3 (#253): how its strength was measured and how well it is known
+// (`way` Human, counted or unticked), or which models were measured (NotCounted::Human, whatever the way); empty for
+// the others, whose words say it all.
+[[nodiscard]] std::string countTip(NotCounted why, PlayWay way, bool remarks = false);
 
 // A game kept in play/current.json, read again: counted when it began, it stays counted while the rule still allows
-// it. One the rule no longer allows (#253: begun counted against Maia 1 by a version before, resumed against Maia-3) is
-// no longer counted, and its aids, which the count had locked, are the Play page's (`page`): takebacks, hints, the
-// warning, the remarks. Returns whether it changed.
+// it (a game begun counted against Maia 1 before #252 too, resumed with Maia-3: counted at maia3Strength() for the
+// model that plays its end, #253). One the rule no longer allows is no longer counted, and its aids, which the count
+// had locked, are the Play page's (`page`): takebacks, hints, the warning, the remarks. Returns whether it changed. A
+// game not counted is never made counted: its aids were not locked.
 bool recountKeptGame(KeptGame& kept, const PlaySettings& page);
 
 // ---------------------------------------------------------------------------
@@ -131,8 +149,8 @@ inline constexpr int RATING_DAYS      = 30;
 struct RatedGame {
     std::size_t line = 0;  // its line among those read
     int64_t at       = 0;
-    std::string engine;   // the opponent's name ("Gaia 4.5.1"; "Maia 1500", Maia 1's, counted before #252 and kept)
-    int opponent = 0;     // its declared strength
+    std::string engine;  // the opponent's name ("Gaia 4.5.1", "Maia-3 1900"; "Maia 1500", Maia 1's, before #252)
+    int opponent = 0;    // what it counted for: an engine's UCI_Elo, Maia-3's measured strength (#253), Maia 1's rating
     bool white   = true;  // the user's colour
     int score    = 0;     // 1 won, 0 drawn, -1 lost
     GameClock clock;
@@ -154,8 +172,8 @@ struct EngineRating {
 // #217, or not counted) do not count, nor a counted one without a result.
 [[nodiscard]] EngineRating engineRating(const std::vector<PlayedGame>& games);
 
-// The record of a counted game that ended: the rating before it (the user's now, else the start), its opponent's
-// declared strength, the user's score (1, 0, -1), the time control; the rating after it.
+// The record of a counted game that ended: the rating before it (the user's now, else the start), what its opponent
+// counts for (countedStrength()), the user's score (1, 0, -1), the time control; the rating after it.
 [[nodiscard]] RatedRecord rateCountedGame(const EngineRating& now, std::optional<int> lichess_rapid, int opponent,
                                           int score, const GameClock& clock);
 
@@ -194,7 +212,8 @@ struct LevelElo {
 // ---------------------------------------------------------------------------
 // The saved game
 
-// WhiteElo and BlackElo of a counted game: the user's rating before it, the opponent's declared strength.
+// WhiteElo and BlackElo of a counted game: the user's rating before it, what the opponent counted for (an engine's
+// UCI_Elo, Maia-3's measured strength).
 void setRatedTags(ReplayGame& game, bool user_white, double before, int opponent);
 
 }  // namespace fcg

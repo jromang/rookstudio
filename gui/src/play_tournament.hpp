@@ -65,8 +65,9 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(TourPlayer, you, engine, elo, ba
 [[nodiscard]] std::string playerShort(const TourPlayer& player);
 // Its name in the games' PGN: the engine's own ("Gaia 4.5.1"), "Maia-3 1400", the user's name `you`.
 [[nodiscard]] std::string playerPgnName(const TourPlayer& player, const std::string& you);
-// What the Play page's loop is told of its strength (Maia's rating, an Elo, full strength).
-[[nodiscard]] Strength tourStrength(const TourPlayer& player);
+// What the Play page's loop is told of its strength (Maia's rating, an Elo, full strength); Maia-3's model when it is
+// known (`maia_model`, #253: what a game against it counts for), else the game's start says it.
+[[nodiscard]] Strength tourStrength(const TourPlayer& player, const std::string& maia_model = {});
 
 // A game of the tournament, in the order its rounds were paired. A bye (a Swiss with an odd number of players) is a
 // game of `white` alone, worth one point.
@@ -226,8 +227,9 @@ bool pairNext(PlayTournament& t, std::mt19937& rng);
 // own openings, no goal, no handicap, from the start position.
 [[nodiscard]] PlaySettings tourPlaySettings(const PlayTournament& t, const TourGame& game, const PlaySettings& play);
 // Whether the user's game `game` counts for their rating, by the Play page's rule (whyNotCounted()), "Count your
-// games" ticked or not.
-[[nodiscard]] NotCounted tourCountWhy(const PlayTournament& t, const TourGame& game);
+// games" ticked or not; Maia-3's model that would play, when known (`maia_model`, #253).
+[[nodiscard]] NotCounted tourCountWhy(const PlayTournament& t, const TourGame& game,
+                                      const std::string& maia_model = {});
 // Its opponent, and whether the user has White.
 [[nodiscard]] int opponentOf(const TourGame& game, int you);
 

@@ -99,8 +99,8 @@ std::string playerPgnName(const TourPlayer& p, const std::string& you) {
     return p.engine;
 }
 
-Strength tourStrength(const TourPlayer& p) {
-    if (p.band > 0) return {0, 0, p.band};
+Strength tourStrength(const TourPlayer& p, const std::string& maia_model) {
+    if (p.band > 0) return {0, 0, p.band, false, maia_model};
     if (p.elo > 0) return {p.elo, 0};
     return {};
 }
@@ -475,12 +475,12 @@ PlaySettings tourPlaySettings(const PlayTournament& t, const TourGame& game, con
     return s;
 }
 
-NotCounted tourCountWhy(const PlayTournament& t, const TourGame& game) {
+NotCounted tourCountWhy(const PlayTournament& t, const TourGame& game, const std::string& maia_model) {
     const int you   = userIndex(t);
     const int other = opponentOf(game, you);
     if (other < 0 || static_cast<std::size_t>(other) >= t.players.size()) return NotCounted::Unfinished;
     const auto s = tourPlaySettings(t, game, PlaySettings{});
-    return whyNotCounted(countFacts(s, tourStrength(t.players[static_cast<std::size_t>(other)]),
+    return whyNotCounted(countFacts(s, tourStrength(t.players[static_cast<std::size_t>(other)], maia_model),
                                     rulesStartFen(t.rules, game.chess960), t.rules == study::Variant::Chess960));
 }
 

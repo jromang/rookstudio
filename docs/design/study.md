@@ -879,6 +879,187 @@ games is January 2013 (CC0, `lichess_db_standard_rated_2013-01.pgn.zst`, 121 332
   1500 and 1900). The rule is unchanged; the decision is the user's. About 0.8 s of processor a game with the 5M, 2.8 s
   with the 23M, Gaia's included.
 
+- Maia-3 calibrated (#253), measured on 2026-12-14 in the conditions above (50 named openings each played twice with
+  the colours reversed, the rules end a game, the game's history given, no thinking time, each game drawn from a seed
+  of its own written in the games file), Maia-3 told its opponent's real rating, by the same kind of driver (not in the
+  repository). Maia-3's score, or the lower one's, with its margin at 95 % from the pairs of games.
+
+  First the way of drawing the move: the 5M against itself 400 points higher, both drawing the same way (the Elo scale
+  would give the lower one 9 %, −400): temperature 1 (the program's draw; its games came out move for move as above),
+  0.7, 0.5 and 0.3 (each share raised to 1 / T, renormalised); nucleus ("top-p") 0.95, 0.9 and 0.8 at temperature 1
+  (the most probable moves kept until their shares reach p, renormalised); the most probable move. Beside each, how
+  many of the moves drawn were not the most probable and how many had a share below 5 % (both sides together):
+
+  | Draw | Maia-3 | The lower one won, drawn, lost | Score | Elo difference | Not its most probable | Share below 5 % |
+  |---|---|---|---|---|---|---|
+  | Temperature 1 | 1100 against 1500 | 19, 5, 76 | 21.5 % ± 7.4 | −225 (−314 to −156) | 45 % | 12.7 % |
+  | Temperature 1 | 1500 against 1900 | 17, 11, 72 | 22.5 % ± 8.1 | −215 (−309 to −142) | 42 % | 10.6 % |
+  | Temperature 0.7 | 1100 against 1500 | 17, 9, 74 | 21.5 % ± 7.4 | −225 (−314 to −156) | 33 % | 4.0 % |
+  | Temperature 0.7 | 1500 against 1900 | 29, 20, 51 | 39.0 % ± 9.0 | −78 (−147 to −14) | 31 % | 3.5 % |
+  | Temperature 0.5 | 1100 against 1500 | 24, 16, 60 | 32.0 % ± 8.7 | −131 (−207 to −65) | 24 % | 1.1 % |
+  | Temperature 0.5 | 1500 against 1900 | 20, 13, 67 | 26.5 % ± 6.3 | −177 (−239 to −124) | 23 % | 0.9 % |
+  | Temperature 0.3 | 1100 against 1500 | 21, 27, 52 | 34.5 % ± 7.7 | −111 (−174 to −55) | 15 % | 0.1 % |
+  | Temperature 0.3 | 1500 against 1900 | 24, 17, 59 | 32.5 % ± 8.5 | −127 (−201 to −63) | 14 % | 0.1 % |
+  | Top-p 0.95 | 1100 against 1500 | 28, 10, 62 | 33.0 % ± 8.1 | −123 (−192 to −63) | 43 % | 8.8 % |
+  | Top-p 0.95 | 1500 against 1900 | 22, 14, 64 | 29.0 % ± 8.4 | −156 (−235 to −89) | 41 % | 7.2 % |
+  | Top-p 0.9 | 1100 against 1500 | 18, 15, 67 | 25.5 % ± 8.2 | −186 (−272 to −117) | 41 % | 5.8 % |
+  | Top-p 0.9 | 1500 against 1900 | 25, 12, 63 | 31.0 % ± 8.8 | −139 (−218 to −72) | 38 % | 4.2 % |
+  | Top-p 0.8 | 1100 against 1500 | 27, 7, 66 | 30.5 % ± 8.7 | −143 (−222 to −77) | 36 % | 1.8 % |
+  | Top-p 0.8 | 1500 against 1900 | 20, 6, 74 | 23.0 % ± 7.5 | −210 (−295 to −143) | 34 % | 0.8 % |
+  | Its most probable move | 1100 against 1500 | 21, 18, 61 | 30.0 % ± 8.5 | −147 (−225 to −81) | 0 % | 0 % |
+  | Its most probable move | 1500 against 1900 | 27, 17, 56 | 35.5 % ± 8.3 | −104 (−171 to −43) | 0 % | 0 % |
+
+  None comes near −400. Both pairings together (200 games), the lower one makes 22.0 % ± 5.5 at temperature 1 (−220,
+  −281 to −169), 26.8 to 33.5 % with the others (−175 to −119; its most probable move −125). A lower temperature or a
+  cut tail takes mistakes from both sides and brings each nearer its most probable move, which the rating changes
+  less: temperature 1 spreads strength the most, and keeps the most variety.
+
+  Over the whole range, 400 points apart, the 5M at temperature 1 and with the two nearest draws; then the 23M (at
+  temperature 1 its games came out as above):
+
+  | Draw | Maia-3 | Model | The lower one won, drawn, lost | Score | Elo difference |
+  |---|---|---|---|---|---|
+  | Temperature 1 | 600 against 1000 | 5M | 11, 11, 78 | 16.5 % ± 7.4 | −282 (−399 to −202) |
+  | Temperature 1 | 1000 against 1400 | 5M | 19, 11, 70 | 24.5 % ± 8.7 | −196 (−290 to −122) |
+  | Temperature 1 | 1400 against 1800 | 5M | 24, 6, 70 | 27.0 % ± 7.9 | −173 (−251 to −108) |
+  | Temperature 1 | 1800 against 2200 | 5M | 13, 17, 70 | 21.5 % ± 7.8 | −225 (−320 to −153) |
+  | Temperature 1 | 2200 against 2600 | 5M | 27, 15, 58 | 34.5 % ± 7.1 | −111 (−169 to −59) |
+  | Top-p 0.9 | 600 against 1000 | 5M | 9, 8, 83 | 13.0 % ± 6.1 | −330 (−453 to −250) |
+  | Top-p 0.9 | 1000 against 1400 | 5M | 21, 6, 73 | 24.0 % ± 8.4 | −200 (−293 to −128) |
+  | Top-p 0.9 | 1400 against 1800 | 5M | 27, 10, 63 | 32.0 % ± 8.9 | −131 (−209 to −64) |
+  | Top-p 0.9 | 1800 against 2200 | 5M | 18, 12, 70 | 24.0 % ± 7.8 | −200 (−285 to −133) |
+  | Top-p 0.9 | 2200 against 2600 | 5M | 33, 20, 47 | 43.0 % ± 8.0 | −49 (−108 to +7) |
+  | Top-p 0.8 | 600 against 1000 | 5M | 7, 11, 82 | 12.5 % ± 5.8 | −338 (−458 to −260) |
+  | Top-p 0.8 | 1000 against 1400 | 5M | 13, 17, 70 | 21.5 % ± 7.3 | −225 (−312 to −157) |
+  | Top-p 0.8 | 1400 against 1800 | 5M | 25, 13, 62 | 31.5 % ± 8.8 | −135 (−213 to −68) |
+  | Top-p 0.8 | 1800 against 2200 | 5M | 27, 12, 61 | 33.0 % ± 8.0 | −123 (−191 to −63) |
+  | Top-p 0.8 | 2200 against 2600 | 5M | 27, 23, 50 | 38.5 % ± 6.6 | −81 (−132 to −34) |
+  | Temperature 1 | 1100 against 1500 | 23M | 27, 6, 67 | 30.0 % ± 7.3 | −147 (−213 to −90) |
+  | Temperature 1 | 1500 against 1900 | 23M | 21, 2, 77 | 22.0 % ± 8.4 | −220 (−321 to −144) |
+  | Top-p 0.9 | 1100 against 1500 | 23M | 24, 11, 65 | 29.5 % ± 8.0 | −151 (−225 to −89) |
+  | Top-p 0.9 | 1500 against 1900 | 23M | 26, 6, 68 | 29.0 % ± 9.0 | −156 (−241 to −85) |
+
+  From 600 to 2600 its own scale adds up to about 990 points at temperature 1, 910 and 900 with top-p 0.9 and 0.8, for
+  2000: half the Elo scale over the whole range.
+
+  Then temperature 1, kept, against an engine set by its Elo, the scale on which the rating against engines counts:
+  Gaia 4.5.1 (UCI_LimitStrength and UCI_Elo, 580 to 2640; its book on, one thread) at 15 + 10, at each setting at the
+  same Elo and at two levels near its strength; for comparison the 5M at top-p 0.9. For a cross-check, Stockfish 19
+  (UCI_LimitStrength and UCI_Elo, 1320 to 3190, anchored on CCRL's blitz list as its source says; one thread) at
+  60 + 0.6: it picks its weakened move at depth 1 + its level, then searches on to the end of its time, so that at
+  15 + 10 a game takes about 21 minutes (6 hours for 100 games at 6 at once); the clock changes its strength only
+  through what the longer search leaves in its hash.
+
+  | Maia-3 | Engine's UCI_Elo | Model | Maia-3 won, drawn, lost | Score | Elo difference |
+  |---|---|---|---|---|---|
+  | 600 | Gaia 600 | 5M | 39, 13, 48 | 45.5 % ± 9.3 | −31 (−98 to +33) |
+  | 600 | Gaia 700 | 5M | 34, 14, 52 | 41.0 % ± 10.0 | −63 (−139 to +7) |
+  | 800 | Gaia 800 | 5M | 47, 10, 43 | 52.0 % ± 9.8 | +14 (−55 to +83) |
+  | 800 | Gaia 1000 | 5M | 43, 10, 47 | 48.0 % ± 8.7 | −14 (−76 to +47) |
+  | 1000 | Gaia 1000 | 5M | 57, 9, 34 | 61.5 % ± 10.1 | +81 (+10 to +161) |
+  | 1000 | Gaia 1200 | 5M | 43, 13, 44 | 49.5 % ± 9.1 | −3 (−68 to +61) |
+  | 1100 | Gaia 1100 | 5M | 61, 9, 30 | 65.5 % ± 8.7 | +111 (+47 to +184) |
+  | 1100 | Gaia 1150 | 5M | 56, 8, 36 | 60.0 % ± 8.6 | +70 (+10 to +136) |
+  | 1100 | Gaia 1350 | 5M | 33, 11, 56 | 38.5 % ± 9.3 | −81 (−154 to −15) |
+  | 1500 | Gaia 1200 | 5M | 68, 8, 24 | 72.0 % ± 8.9 | +164 (+93 to +251) |
+  | 1500 | Gaia 1400 | 5M | 40, 7, 53 | 43.5 % ± 9.5 | −45 (−115 to +21) |
+  | 1500 | Gaia 1500 | 5M | 17, 5, 78 | 19.5 % ± 7.0 | −246 (−339 to −177) |
+  | 1900 | Gaia 1350 | 5M | 72, 7, 21 | 75.5 % ± 7.9 | +196 (+128 to +280) |
+  | 1900 | Gaia 1550 | 5M | 21, 13, 66 | 27.5 % ± 7.3 | −168 (−239 to −109) |
+  | 1900 | Gaia 1900 | 5M | 1, 0, 99 | 1.0 % ± 2.0 | −798 (−∞ to −606) |
+  | 2200 | Gaia 1400 | 5M | 64, 8, 28 | 68.0 % ± 9.2 | +131 (+62 to +212) |
+  | 2200 | Gaia 1600 | 5M | 35, 9, 56 | 39.5 % ± 8.6 | −74 (−140 to −13) |
+  | 2600 | Gaia 1400 | 5M | 68, 12, 20 | 74.0 % ± 7.8 | +182 (+117 to +261) |
+  | 2600 | Gaia 1600 | 5M | 40, 10, 50 | 45.0 % ± 10.7 | −35 (−113 to +40) |
+  | 2600 | Gaia 2600 | 5M | 0, 0, 100 | 0.0 % | −∞ |
+  | 600 | Gaia 600 | 23M | 36, 21, 43 | 46.5 % ± 8.9 | −24 (−88 to +37) |
+  | 600 | Gaia 700 | 23M | 33, 12, 55 | 39.0 % ± 8.6 | −78 (−144 to −16) |
+  | 800 | Gaia 800 | 23M | 60, 9, 31 | 64.5 % ± 8.4 | +104 (+43 to +172) |
+  | 800 | Gaia 1000 | 23M | 46, 12, 42 | 52.0 % ± 9.9 | +14 (−55 to +84) |
+  | 1000 | Gaia 1000 | 23M | 64, 12, 24 | 70.0 % ± 9.2 | +147 (+76 to +232) |
+  | 1000 | Gaia 1200 | 23M | 35, 10, 55 | 40.0 % ± 9.2 | −70 (−140 to −6) |
+  | 1100 | Gaia 1100 | 23M | 62, 15, 23 | 69.5 % ± 8.1 | +143 (+81 to +216) |
+  | 1100 | Gaia 1150 | 23M | 60, 6, 34 | 63.0 % ± 9.5 | +92 (+24 to +169) |
+  | 1100 | Gaia 1350 | 23M | 37, 13, 50 | 43.5 % ± 10.5 | −45 (−123 to +28) |
+  | 1500 | Gaia 1250 | 23M | 65, 8, 27 | 69.0 % ± 8.6 | +139 (+73 to +216) |
+  | 1500 | Gaia 1450 | 23M | 39, 3, 58 | 40.5 % ± 9.1 | −67 (−135 to −3) |
+  | 1500 | Gaia 1500 | 23M | 22, 6, 72 | 25.0 % ± 7.7 | −191 (−271 to −126) |
+  | 1900 | Gaia 1400 | 23M | 59, 9, 32 | 63.5 % ± 8.7 | +96 (+34 to +165) |
+  | 1900 | Gaia 1600 | 23M | 40, 11, 49 | 45.5 % ± 9.6 | −31 (−100 to +35) |
+  | 1900 | Gaia 1900 | 23M | 2, 2, 96 | 3.0 % ± 3.0 | −604 (−∞ to −478) |
+  | 2200 | Gaia 1450 | 23M | 76, 7, 17 | 79.5 % ± 7.8 | +235 (+162 to +334) |
+  | 2200 | Gaia 1650 | 23M | 32, 8, 60 | 36.0 % ± 9.0 | −100 (−173 to −35) |
+  | 2600 | Gaia 1450 | 23M | 81, 5, 14 | 83.5 % ± 7.1 | +282 (+204 to +393) |
+  | 2600 | Gaia 1650 | 23M | 28, 8, 64 | 32.0 % ± 8.5 | −131 (−205 to −67) |
+  | 2600 | Gaia 2600 | 23M | 0, 1, 99 | 0.5 % ± 1.0 | −920 (−∞ to −729) |
+  | 1100 | Stockfish 1320 | 5M | 27, 2, 71 | 28.0 % ± 8.8 | −164 (−250 to −94) |
+  | 1500 | Stockfish 1320 | 5M | 31, 7, 62 | 34.5 % ± 7.7 | −111 (−174 to −55) |
+  | 1900 | Stockfish 1320 | 5M | 48, 4, 48 | 50.0 % ± 9.9 | 0 (−70 to +70) |
+  | 2600 | Stockfish 1320 | 5M | 59, 5, 36 | 61.5 % ± 8.1 | +81 (+24 to +144) |
+  | 2600 | Stockfish 1500 | 5M | 33, 2, 65 | 34.0 % ± 9.6 | −115 (−196 to −45) |
+  | 600, top-p 0.9 | Gaia 600 | 5M | 57, 12, 31 | 63.0 % ± 8.8 | +92 (+29 to +162) |
+  | 600, top-p 0.9 | Gaia 700 | 5M | 42, 12, 46 | 48.0 % ± 8.1 | −14 (−71 to +43) |
+  | 1100, top-p 0.9 | Gaia 1150 | 5M | 62, 13, 25 | 68.5 % ± 7.9 | +135 (+75 to +204) |
+  | 1100, top-p 0.9 | Gaia 1350 | 5M | 53, 15, 32 | 60.5 % ± 8.9 | +74 (+11 to +142) |
+  | 1900, top-p 0.9 | Gaia 1350 | 5M | 88, 7, 5 | 91.5 % ± 4.6 | +413 (+329 to +555) |
+  | 1900, top-p 0.9 | Gaia 1550 | 5M | 39, 7, 54 | 42.5 % ± 9.0 | −53 (−119 to +10) |
+  | 2600, top-p 0.9 | Gaia 1400 | 5M | 74, 11, 15 | 79.5 % ± 7.4 | +235 (+165 to +328) |
+  | 2600, top-p 0.9 | Gaia 1600 | 5M | 59, 6, 35 | 62.0 % ± 9.6 | +85 (+17 to +161) |
+
+  Gaia against itself 200 points apart, 15 + 10:
+
+  | Gaia | The lower one won, drawn, lost | Score | Elo difference |
+  |---|---|---|---|
+  | 600 against 800 | 12, 14, 74 | 19.0 % ± 6.9 | −252 (−345 to −182) |
+  | 800 against 1000 | 31, 12, 57 | 37.0 % ± 8.2 | −92 (−157 to −34) |
+  | 1000 against 1200 | 22, 8, 70 | 26.0 % ± 9.0 | −182 (−275 to −108) |
+  | 1200 against 1400 | 9, 5, 86 | 11.5 % ± 6.1 | −354 (−499 to −268) |
+  | 1400 against 1600 | 14, 9, 77 | 18.5 % ± 7.0 | −258 (−354 to −186) |
+
+  Each setting's performance, all its games against the engine together, the engine counted at the Elo it was set to
+  (the rating whose expected score against the levels met equals the score made; its margin at 95 %):
+
+  | Setting | 5M, Gaia | 23M, Gaia | 5M top-p 0.9, Gaia | 5M, Stockfish |
+  |---|---|---|---|---|
+  | 600 | 602 ± 49 | 598 ± 49 | 689 ± 49 | |
+  | 800 | 900 ± 50 | 963 ± 51 | | |
+  | 1000 | 1142 ± 50 | 1138 ± 50 | | |
+  | 1100 | 1234 ± 41 | 1265 ± 42 | 1362 ± 52 | 1156 ± 76 |
+  | 1500 | 1329 ± 42 | 1363 ± 41 | | 1209 ± 72 |
+  | 1900 | 1440 ± 47 | 1509 ± 46 | 1583 ± 53 | 1320 ± 68 |
+  | 2200 | 1528 ± 50 | 1609 ± 51 | | |
+  | 2600 | 1571 ± 51 | 1610 ± 51 | 1666 ± 55 | 1393 ± 50 |
+
+  No way of drawing tried gives Maia-3 the Elo scale's spread: its rating input spreads strength about half as much
+  against itself, and less again against engines. On Gaia's scale, at temperature 1, it plays about its setting at
+  600, then gains about 1.25 points a point up to 1100 and 0.23 above: the 5M counts for about
+  1250 + 1.25 × (setting − 1100) up to 1100 and 1250 + 0.23 × (setting − 1100) above (within 27 points of every
+  setting measured), the 23M for about 1280 + 1.3 × and 1280 + 0.25 × (within 75), some 30 points more. Without search
+  its strength tops out near 1600: from 2200 to 2600 the 5M gains 45 points, the 23M none. Gaia's levels keep their
+  labels on average from 1000 to 1650 (223 points for 200 over the 15 pairs of lines that met two levels 200 apart
+  there, each ± 95), not below: 800 and 1000 are 30 to 90 points apart against Maia-3 and 92 against Gaia itself, so a
+  setting below 1100 counts for a label known to about ± 100. Stockfish rates the 5M 80 to 180 points lower than Gaia,
+  the gap growing with the setting; its own step held (1320 to 1500: 196 points against Maia-3 at 2600). Top-p 0.9,
+  which leaves out the moves of a share below about 1 %, plays 90 to 140 points stronger at every setting with the
+  same span (980 points from 600 to 2600 against 970). Part 3's lines against Gaia near its strength, Maia-3 told its
+  opponent was of its own rating, gave the same within 40. About 75 s a game against Stockfish at 60 + 0.6, a few
+  seconds against Gaia.
+
+  Decided by the user on 2026-12-14: the draw stays at temperature 1 (`MAIA_TEMPERATURE`), and a game against Maia-3
+  counts for the rating against engines at its strength measured here, on Gaia's scale, by model (`maia3Strength()`,
+  `gui/src/play_rating.hpp`): each setting's performance against Gaia (the last table), linear between the settings
+  measured, rounded to 10, a column every 100; a setting by 50 between two columns, linear again, rounded to 10:
+
+  | Setting | 600 | 700 | 800 | 900 | 1000 | 1100 | 1200 | 1300 | 1400 | 1500 | 1600 | 1700 | 1800 | 1900 | 2000 | 2100 | 2200 | 2300 | 2400 | 2500 | 2600 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | 5M | 600 | 750 | 900 | 1020 | 1140 | 1230 | 1260 | 1280 | 1310 | 1330 | 1360 | 1380 | 1410 | 1440 | 1470 | 1500 | 1530 | 1540 | 1550 | 1560 | 1570 |
+  | 23M | 600 | 780 | 960 | 1050 | 1140 | 1260 | 1290 | 1310 | 1340 | 1360 | 1400 | 1440 | 1470 | 1510 | 1540 | 1580 | 1610 | 1610 | 1610 | 1610 | 1610 |
+
+  The value a game counted for is written with it when it is counted (`rated.opponent` in `play/games.jsonl`, its
+  `WhiteElo` or `BlackElo`), so that a later table does not rewrite the rating; the games played while Maia-3 was not
+  counted stay so. "At your level" still sets Maia-3's rating to the user's, and Ctrl+K "Play a counted game at your
+  level" still chooses an engine: Maia-3 tops out near 1600 on this scale.
+
 - The tactics an engine leaves to find (#216, `gui/src/tactics_left.hpp`), measured on 2026-12-11 on the first 30 games
   of the Lichess month of January 2013 (CC0) with Gaia 4.5.1 on one thread, by the game loop's own searches
   (`tacticsSearch()`), each side in turn as the engine, from move 10 to 40, every candidate checked whatever its kind:

@@ -670,7 +670,14 @@ TEST_CASE("play tournament: the counting rule for a tournament game") {
         FAIL("no game");
         return TourGame{};
     };
-    CHECK(tourCountWhy(t, gameWith(1)) == NotCounted::Human);  // Maia-3: not until its strength is measured (#253)
+    // Maia-3 (#253): counted at its strength measured against engines, by the model that plays; not a model not
+    // measured.
+    CHECK(tourCountWhy(t, gameWith(1)) == NotCounted::None);
+    CHECK(tourCountWhy(t, gameWith(1), "5M") == NotCounted::None);
+    CHECK(tourCountWhy(t, gameWith(1), "23M") == NotCounted::None);
+    CHECK(tourCountWhy(t, gameWith(1), "79M") == NotCounted::Human);
+    CHECK(tourStrength(t.players[1], "23M").maia_model == "23M");
+    CHECK(countedStrength(tourStrength(t.players[1], "5M")) == 1330);
     CHECK(tourCountWhy(t, gameWith(2)) == NotCounted::None);
     CHECK(tourCountWhy(t, gameWith(3)) == NotCounted::FullStrength);
     // The settings the Play page starts it with: the tournament's opponent, colour, time control and rules; the Play

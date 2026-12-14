@@ -45,6 +45,14 @@ std::string spoken(const std::vector<std::string>& ids, const std::string& fallb
     return text.empty() ? fallback : text;
 }
 
+// A move said, as the screen shows it: its words with its squares as the board writes them ("Cavalier prend e5,
+// échec"), not as the clips spell them for the voice ("euh cinq", #133); `fallback` without the phrasebook's words.
+std::string written(const std::vector<std::string>& ids, const std::string& fallback) {
+    const auto language = voiceLanguage();
+    auto text           = voice::writtenText(ids, voice::words(language), language);
+    return text.empty() ? fallback : text;
+}
+
 // The sample sentence: a knight taking on e5 with check, and before it e4 when both sides are said.
 const std::vector<std::string> SAMPLE_MOVE = {"piece.N", "takes", "sq.e5.mid", "check"};
 const std::vector<std::string> SAMPLE_PAWN = {"sq.e4.end"};
@@ -125,7 +133,7 @@ void App::hearMove(SoundPlace place, const chess::Board& before, chess::Move mov
             if (said && board) {
                 voice_said_.ply  = ply;
                 voice_said_.move = move;
-                voice_said_.text = spoken(voice::moveClips(before, move), chess::uci::moveToSan(before, move));
+                voice_said_.text = written(voice::moveClips(before, move), chess::uci::moveToSan(before, move));
             }
         }
     }
@@ -169,7 +177,7 @@ void App::sayLastMove() {
     if (sayClips(ids)) {
         voice_said_.ply  = b.ply - 1;
         voice_said_.move = move;
-        voice_said_.text = spoken(ids, chess::uci::moveToSan(before, move));
+        voice_said_.text = written(ids, chess::uci::moveToSan(before, move));
     }
 }
 

@@ -153,6 +153,11 @@ void speak(std::span<const float> samples, int rate) {
     std::vector<float> out(samples.begin(), samples.end());
     for (auto& v : out) v *= gain;
     SDL_PutAudioStreamData(g_voice, out.data(), static_cast<int>(out.size() * sizeof(float)));
+    // The sentence is whole: flushed, so that the stream empties once it is heard (#133). The device plays at its own
+    // rate (44.1 or 48 kHz), and SDL's resampler keeps the last few samples of what it was given until more come or
+    // the stream is flushed: unflushed, speaking() never fell back to zero after a sentence, and every sentence after
+    // it waited for ever, shown as said, never heard (Try and Alt+S, which cut the voice first, were heard).
+    SDL_FlushAudioStream(g_voice);
 }
 
 double speaking() {

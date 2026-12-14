@@ -87,6 +87,12 @@ struct Index {
 [[nodiscard]] std::string sentenceText(const std::vector<std::string>& ids,
                                        const std::map<std::string, std::string, std::less<>>& words,
                                        std::string_view language);
+// The same sentence as a player reads it, for the screen (#133): its squares, files and ranks as the board writes them
+// ("Knight takes e5, check", "Cavalier prend e5, échec"), the other words as said; the clips' spellings ("ee five",
+// "euh cinq") are for the voice. Empty when a clip is not in `words`.
+[[nodiscard]] std::string writtenText(const std::vector<std::string>& ids,
+                                      const std::map<std::string, std::string, std::less<>>& words,
+                                      std::string_view language);
 
 // The pack's language for the interface's ("fr", "pt", "zh"; "pt_BR" and "zh_CN" read as "pt" and "zh").
 [[nodiscard]] std::string packLanguage(std::string_view interface_code);

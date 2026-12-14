@@ -31,7 +31,7 @@ void play(Kind kind);
 // voice still says, through a stream of their own on the same device (a knock played meanwhile does not cut a sentence
 // short). Nothing when not ready().
 void speak(std::span<const float> samples, int rate);
-// The seconds of voice put and not heard yet.
+// The seconds of voice put and not heard yet: zero once the last sentence put has been heard to its end.
 [[nodiscard]] double speaking();
 // The voice cut short.
 void hush();

@@ -1,19 +1,26 @@
 // The moves said aloud (#250, mockup M29): a move and its position made the ids of the clips said, in each case
 // (pieces, their disambiguation, pawns, en passant, promotions, castling in chess and Chess960, check, mate), every id
 // one the phrasebook and the packs have; the end and the clock; who is said where; the settings read and written; a
-// pack's index read, damaged ones refused; the French packs decoded, a sentence made of their clips. Nothing is
-// played: the test machine has no one to hear it, and the sentences are checked by their clips and their length.
+// pack's index read, damaged ones refused; the French packs decoded, a sentence made of their clips; the sentences
+// said one after the other through SDL's disk audio driver, a file in place of a sound device: nothing is played aloud,
+// the test machine has no one to hear it.
 
 #include <doctest/doctest.hpp>
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstring>
+#include <filesystem>
 #include <fstream>
+#include <numbers>
 #include <set>
 #include <sstream>
 
+#include <SDL3/SDL_hints.h>
+
 #include "appearance.hpp"
+#include "sound.hpp"
 #include "voice.hpp"
 #include "voice_pack.hpp"
 
@@ -266,6 +273,20 @@ TEST_CASE("voice: every clip a move, an end or the clock can need is in the phra
     std::map<std::string, std::string, std::less<>> zh;
     for (auto& [id, text] : voice::phrasebookClips(book["languages"]["zh"])) zh.emplace(id, text);
     CHECK(voice::sentenceText({"piece.N", "sq.f6.end"}, zh, "zh") == "马f六");
+    // The words shown on the screen: the squares as the board writes them, the spellings being the voice's (#133).
+    std::map<std::string, std::string, std::less<>> fr;
+    for (auto& [id, text] : voice::phrasebookClips(book["languages"]["fr"])) fr.emplace(id, text);
+    CHECK(voice::writtenText({"sq.e5.end"}, fr, "fr") == "e5");
+    CHECK(voice::writtenText({"piece.B", "sq.g7.end"}, fr, "fr") == "Fou g7");
+    CHECK(voice::writtenText({"piece.N", "takes", "sq.e5.mid", "check"}, fr, "fr") == "Cavalier prend e5, échec");
+    CHECK(voice::writtenText({"file.d", "takes", "sq.e6.mid", "en_passant.end"}, fr, "fr") == "d prend e6, en passant");
+    CHECK(voice::writtenText({"piece.R", "rank.1", "sq.a3.end"}, fr, "fr") == "Tour 1 a3");
+    CHECK(voice::writtenText({"castle_long.mid", "check"}, fr, "fr") == "Grand roque, échec");
+    CHECK(voice::writtenText({"piece.N", "takes", "sq.e5.mid", "check"}, en, "en") == "Knight takes e5, check");
+    CHECK(voice::writtenText({"sq.e8.mid", "promo.Q.end"}, en, "en") == "e8, queen");
+    CHECK(voice::writtenText({"piece.N", "file.b", "sq.d2.end"}, en, "en") == "Knight b d2");
+    CHECK(voice::writtenText({"piece.N", "takes", "sq.e5.mid", "check"}, zh, "zh") == "马吃e5，将军");
+    CHECK(voice::writtenText({"piece.N", "nothing"}, en, "en").empty());
     CHECK(voice::packLanguage("pt_BR") == "pt");
     CHECK(voice::packLanguage("zh_CN") == "zh");
     CHECK(voice::packLanguage("fr") == "fr");
@@ -372,4 +393,87 @@ TEST_CASE("voice: the French packs decoded, a sentence their clips end to end" *
         CHECK(voice::sentence(*decoded, {"piece.N", "nothing"}, missing).empty());
         CHECK(missing == "nothing");
     }
+}
+
+namespace {
+
+// SDL's disk audio driver in place of a sound device: what is played is written to `file`, at five times its pace;
+// the sounds switched off and the hints given back at the end, whatever the way out.
+struct DiskAudio {
+    explicit DiskAudio(const std::filesystem::path& file) {
+        SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "disk");
+        SDL_SetHint(SDL_HINT_AUDIO_DISK_OUTPUT_FILE, file.string().c_str());
+        SDL_SetHint(SDL_HINT_AUDIO_DISK_TIMESCALE, "0.2");
+        sound::configure(true, 100);
+    }
+    ~DiskAudio() {
+        voice::release();
+        sound::configure(false, 100);
+        SDL_ResetHint(SDL_HINT_AUDIO_DRIVER);
+        SDL_ResetHint(SDL_HINT_AUDIO_DISK_OUTPUT_FILE);
+        SDL_ResetHint(SDL_HINT_AUDIO_DISK_TIMESCALE);
+    }
+    DiskAudio(const DiskAudio&)            = delete;
+    DiskAudio& operator=(const DiskAudio&) = delete;
+};
+
+}  // namespace
+
+TEST_CASE("voice: a sentence heard to its end, the next one said after it, through the sound device" *
+          doctest::timeout(120)) {
+    const test::ScratchDir dir("voice-device");
+    const auto file = dir.path() / "heard.raw";
+    {
+        const DiskAudio audio(file);
+        REQUIRE_MESSAGE(sound::ready(), "SDL's disk audio driver did not open");
+        // Half a second at the packs' rate, which the device does not play at: resampled.
+        std::vector<float> tone(static_cast<std::size_t>(voice::RATE / 2));
+        for (std::size_t i = 0; i < tone.size(); ++i)
+            tone[i] = 0.5f *
+                      static_cast<float>(std::sin(2 * std::numbers::pi * 440.0 * static_cast<double>(i) / voice::RATE));
+        sound::speak(tone, voice::RATE);
+        CHECK(sound::speaking() > 0.3);
+        // Heard to its end, nothing of it left: the voice is free for the next sentence (#133: the resampler kept the
+        // last samples of an unflushed stream, and every sentence after the first waited for ever).
+        CHECK(test::waitUntil([] { return sound::speaking() == 0.0; }));
+        sound::speak(tone, voice::RATE);
+        CHECK(sound::speaking() > 0.3);
+        CHECK(test::waitUntil([] { return sound::speaking() == 0.0; }));
+
+        // The path of a game's moves: say(), then poll() once a frame. The engine's move while the first sentence is
+        // heard waits for its end, then is said.
+        if (voice::decodes() && voice::builtIn("fr", voice::MAN)) {
+            CHECK(voice::say({"sq.e4.end"}, "fr", voice::MAN));
+            // Its pack decoded in the background, then the sentence put.
+            CHECK(test::waitUntil([] {
+                voice::poll();
+                return sound::speaking() > 0.0;
+            }));
+            CHECK(voice::say({"piece.N", "takes", "sq.e5.mid", "check"}, "fr", voice::MAN));
+            // The voice's queue only shrinks while the first is heard; it grows when the second is put after it.
+            double least = sound::speaking();
+            CHECK(test::waitUntil([&] {
+                voice::poll();
+                const double now = sound::speaking();
+                least            = std::min(least, now);
+                return now > least + 0.3;
+            }));
+            CHECK(test::waitUntil([] {
+                voice::poll();
+                return sound::speaking() == 0.0;
+            }));
+        } else {
+            MESSAGE("no French pack or no decoder: the sentences of a game are not said here");
+        }
+    }
+    // What was played reached the device: the file holds the tone, not only silence.
+    const auto bytes = test::readFile(file);
+    std::size_t loud = 0;
+    for (std::size_t at = 0; at + sizeof(float) <= bytes.size(); at += sizeof(float)) {
+        float v = 0;
+        std::memcpy(&v, bytes.data() + at, sizeof v);
+        if (std::abs(v) > 0.1f) ++loud;
+    }
+    MESSAGE(bytes.size() << " bytes written by the disk driver, " << loud << " samples over 0.1");
+    CHECK(loud > 10000);
 }

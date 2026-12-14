@@ -283,6 +283,27 @@ std::string sentenceText(const std::vector<std::string>& ids,
     return text;
 }
 
+std::string writtenText(const std::vector<std::string>& ids,
+                        const std::map<std::string, std::string, std::less<>>& words, std::string_view language) {
+    std::map<std::string, std::string, std::less<>> written;
+    for (const auto& id : ids) {
+        const auto it = words.find(id);
+        if (it == words.end() || it->second.empty()) return {};
+        const std::string_view said = it->second, name = id;
+        // The comma or the stop the clip's words end with, kept: where the sentence pauses.
+        std::string_view mark;
+        for (const std::string_view m : {",", ".", "，", "。"})
+            if (said.ends_with(m)) mark = m;
+        std::string word = it->second;
+        if (name.starts_with("sq.") && name.size() >= 5)
+            word = std::string(name.substr(3, 2)) + std::string(mark);  // "sq.e5.mid": "e5,"
+        else if ((name.starts_with("file.") || name.starts_with("rank.")) && name.size() == 6)
+            word = std::string(name.substr(5)) + std::string(mark);  // "file.d": "d"
+        written.emplace(id, std::move(word));
+    }
+    return sentenceText(ids, written, language);
+}
+
 std::string packLanguage(std::string_view code) {
     const auto cut = code.find_first_of("_-");
     return std::string(code.substr(0, cut));

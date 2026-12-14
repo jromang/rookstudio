@@ -66,7 +66,14 @@ card and the game's card say why, and the moves keep their sounds.
 - **A sentence is heard whole.** A new sentence while one is heard waits for its end, the newest only: with both
   sides said, the user's move then the engine's quick reply are both heard; the voice is never more than one sentence
   behind the board. The voice has its own audio stream on the sounds' device, so a knock played meanwhile does not
-  cut it. Alt+S and Try cut what is heard: they are asked for.
+  cut it. Alt+S and Try cut what is heard: they are asked for. Each sentence put is flushed (`SDL_FlushAudioStream`):
+  the device plays at its own rate (44.1 or 48 kHz), and SDL's resampler keeps the last samples of an unflushed
+  stream for what comes next; unflushed, the stream never emptied, and every sentence after the first waited for good,
+  shown as said but never heard (#133, preview 16; `voice_tests.cpp` checks it through SDL's disk audio driver).
+- **The words shown are written, the words said are spelled.** The player's line above the board and the electronic
+  board's card show the sentence as a player reads it, its squares as the board writes them ("Cavalier prend e5,
+  échec"); the phrasebook's spellings ("euh cinq", "ee five") are for the voice, and the sounds' card shows them where
+  it explains how a square is said (#133).
 - **A run of moves says nothing.** On the Board (the study's moves, a broadcast's game followed), a move forward less
   than 0.35 s after the one before is part of a run (an arrow held, the wheel): nothing is said, and the sentence
   under way is cut. Moves that arrive (an engine's, a broadcast's) are never a run: the rule is the Board's

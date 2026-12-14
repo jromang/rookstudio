@@ -52,12 +52,19 @@
 //   fcg-study-bench merge <database> [N]          (N games of eighty moves or more (100 by default) merged into
 //                                                 another, whole and cut ten plies after their departure, timed; their
 //                                                 reading timed apart; only counts and times printed)
+//   fcg-study-bench plays-like <games.pgn> <out.tsv> [--maia <network.pt>] [--ratings LOW:HIGH:STEP] [--threads N]
+//                                                 ("Plays like", #175: each side's figures in each game, one line
+//                                                 each: the review's accuracy, average loss and judgements from the
+//                                                 games' [%eval], and with a Maia-3 network the log-likelihood of the
+//                                                 side's moves at each rating of the grid, 600:2800:200 by default;
+//                                                 a tag PlaysLikeSides "w", "b" or "wb" limits Maia-3 to those sides)
 //
 // <games>: PGN, .pgn.zst, .pgn.gz or .zip. A database that does not exist is made.
 
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -72,6 +79,7 @@
 #include <thread>
 #include <vector>
 
+#include <fmt/include/fmt/format.h>
 #include <chess.hpp>
 #include <tour/chess_text.hpp>
 
@@ -82,10 +90,12 @@
 #include <study/duplicates.hpp>
 #include <study/evals_index.hpp>
 #include <study/fide_list.hpp>
+#include <study/game_tree.hpp>
 #include <study/import.hpp>
 #include <study/import_into.hpp>
 #include <study/imported_game.hpp>
 #include <study/maia.hpp>
+#include <study/maia3.hpp>
 #include <study/mapped_file.hpp>
 #include <study/merge_games.hpp>
 #include <study/names.hpp>
@@ -177,6 +187,8 @@ struct Args {
     int min_men             = 0;
     std::size_t run_entries = std::size_t{1} << 23;
     std::string openings    = "commentary/data/openings.tsv";
+    std::string maia;     // plays-like: a Maia-3 network
+    std::string ratings;  // plays-like: its grid, LOW:HIGH:STEP
 };
 
 Args parse(int argc, char** argv) {
@@ -206,6 +218,10 @@ Args parse(int argc, char** argv) {
             a.run_entries = std::stoul(value());
         } else if (word == "--openings") {
             a.openings = value();
+        } else if (word == "--maia") {
+            a.maia = value();
+        } else if (word == "--ratings") {
+            a.ratings = value();
         } else if (word == "--keep-duplicates") {
             a.keep_duplicates = true;
         } else if (word == "--quiet") {
@@ -2542,6 +2558,238 @@ int runThemes(const Args& a) {
     return 0;
 }
 
+// "Plays like" (#175): each side's figures in each game of a PGN file, for the study of how to estimate a rating from
+// them (docs/design/study.md, "'Plays like': the method measured"). Method A: the review's figures from the games'
+// [%eval] comments (Lichess's analysis, or an engine's written the same way), computed as gui/src/review_stats.cpp
+// does: the accuracy (lichess's formula, the volatility-weighted and harmonic means), the average loss, the
+// inaccuracies, mistakes and blunders. Method B, the one chosen, with a Maia-3 network: the log-likelihood of the
+// side's moves (the natural log of each move's share among the legal moves, summed) at each rating of a grid, the side
+// rated so, its opponent as in the game, the game's history given. One line per side and game, tab-separated, the
+// games numbered in the file's order from 0.
+namespace playslike {
+
+std::optional<double> cpOf(const std::optional<fastchess::Score>& score) {
+    if (!score) return std::nullopt;
+    if (score->type == fastchess::ScoreType::MATE) return score->value > 0 ? 1000.0 : -1000.0;
+    if (score->type != fastchess::ScoreType::CP) return std::nullopt;
+    return std::clamp(static_cast<double>(score->value), -1000.0, 1000.0);
+}
+
+double winChance(const fastchess::Score& score) {
+    if (score.type == fastchess::ScoreType::MATE) return score.value > 0 ? 100.0 : 0.0;
+    const double cp = std::clamp(static_cast<double>(score.value), -10000.0, 10000.0);
+    return 50.0 + 50.0 * (2.0 / (1.0 + std::exp(-0.00368208 * cp)) - 1.0);
+}
+
+double moveAccuracy(double before, double after) {
+    const double loss = std::max(0.0, before - after);
+    return std::clamp(103.1668 * std::exp(-0.04354 * loss) - 3.1669, 0.0, 100.0);
+}
+
+double stdDev(const double* xs, std::size_t n) {
+    if (n == 0) return 0;
+    double mean = 0;
+    for (std::size_t i = 0; i < n; ++i) mean += xs[i];
+    mean /= static_cast<double>(n);
+    double sum = 0;
+    for (std::size_t i = 0; i < n; ++i) sum += (xs[i] - mean) * (xs[i] - mean);
+    return std::sqrt(sum / static_cast<double>(n));
+}
+
+std::optional<double> combine(const std::vector<double>& accuracy, const std::vector<double>& weight) {
+    if (accuracy.empty()) return std::nullopt;
+    double weighted = 0, weights = 0, inverse = 0;
+    for (std::size_t i = 0; i < accuracy.size(); ++i) {
+        weighted += accuracy[i] * weight[i];
+        weights += weight[i];
+        inverse += 1.0 / std::max(accuracy[i], 1.0);
+    }
+    const double harmonic = static_cast<double>(accuracy.size()) / inverse;
+    return (weighted / std::max(weights, 1e-9) + harmonic) / 2;
+}
+
+struct Side {
+    int moves = 0;  // judged
+    std::optional<double> accuracy, loss;
+    std::array<int, 3> judgements{};  // inaccuracies, mistakes, blunders: a loss of 10, 20, 30 winning chances
+    int maia = 0;                     // the moves Maia-3 was asked (two legal moves or more)
+    std::vector<double> ll;           // their log-likelihood at each rating of the grid
+};
+
+// The review of a game from its comments (commentsReview()): the position after each move scored from its side to
+// move's view, the first position not scored; then gameStats()'s figures.
+std::array<Side, 2> reviewFigures(const fcg::ReplayGame& game) {
+    std::array<Side, 2> out;
+    const std::size_t n = game.moves.size();
+    std::vector<std::optional<fastchess::Score>> scores(n + 1);
+    for (std::size_t i = 0; i < n; ++i)
+        if (const auto& s = game.moves[i].score) scores[i + 1] = fastchess::Score{s->type, -s->value};
+    std::vector<double> white(n + 1, 50.0);
+    for (std::size_t p = 0; p <= n; ++p) {
+        if (!scores[p]) continue;
+        const double own = winChance(*scores[p]);
+        const bool w     = p < n ? game.moves[p].mover == chess::Color::WHITE
+                                 : n > 0 && game.moves.back().mover == chess::Color::BLACK;
+        white[p]         = w ? own : 100.0 - own;
+    }
+    const std::size_t window = std::clamp<std::size_t>(n / 10, 2, 8);
+    std::vector<double> weights(n, 1.0);
+    for (std::size_t i = 0; i < n; ++i) {
+        const std::size_t end   = std::min(white.size(), std::max(i + 2, window));
+        const std::size_t begin = end >= window ? end - window : 0;
+        weights[i]              = std::clamp(stdDev(white.data() + begin, end - begin), 0.5, 12.0);
+    }
+    std::array<std::vector<double>, 2> acc, wts;
+    std::array<double, 2> loss{};
+    for (std::size_t i = 0; i < n; ++i) {
+        const auto& m        = game.moves[i];
+        const std::size_t sd = m.mover == chess::Color::WHITE ? 0 : 1;
+        if (m.book) continue;
+        const auto b = cpOf(scores[i]), a = cpOf(scores[i + 1]);
+        if (!b || !a) continue;
+        out[sd].moves++;
+        const double was = winChance(*scores[i]), is = 100.0 - winChance(*scores[i + 1]);
+        acc[sd].push_back(moveAccuracy(was, is));
+        wts[sd].push_back(weights[i]);
+        loss[sd] += std::clamp(*b + *a, 0.0, 1000.0);
+        const double lost = was - is;
+        if (lost >= 30.0)
+            out[sd].judgements[2]++;
+        else if (lost >= 20.0)
+            out[sd].judgements[1]++;
+        else if (lost >= 10.0)
+            out[sd].judgements[0]++;
+    }
+    for (std::size_t sd = 0; sd < 2; ++sd) {
+        out[sd].accuracy = combine(acc[sd], wts[sd]);
+        if (out[sd].moves > 0) out[sd].loss = loss[sd] / out[sd].moves;
+    }
+    return out;
+}
+
+int ratingOf(const fcg::ReplayGame& game, const char* key) {
+    const auto text = game.header(key);
+    if (text.empty() || !std::isdigit(static_cast<unsigned char>(text[0]))) return -1;
+    return std::atoi(text.c_str());
+}
+
+// Maia-3's log-likelihood of each side's moves at each rating of `grid` (a standard game from the start position);
+// only the sides its tag PlaysLikeSides names ("w", "b", "wb") when it has one.
+void maiaFigures(const Maia3Net& net, const fcg::ReplayGame& game, const std::vector<int>& grid,
+                 std::array<Side, 2>& sides) {
+    const int ratings[2] = {ratingOf(game, "WhiteElo"), ratingOf(game, "BlackElo")};
+    for (auto& s : sides) s.ll.assign(grid.size(), 0.0);
+    const auto asked     = game.header("PlaysLikeSides");
+    const bool wanted[2] = {asked.empty() || asked.find('w') != std::string::npos,
+                            asked.empty() || asked.find('b') != std::string::npos};
+    const chess::Board start;
+    chess::Board board = start;
+    std::vector<chess::Move> moves;
+    moves.reserve(game.moves.size());
+    for (const auto& m : game.moves) {
+        chess::Movelist legal;
+        chess::movegen::legalmoves(legal, board);
+        const std::size_t sd = board.sideToMove() == chess::Color::WHITE ? 0 : 1;
+        if (legal.size() >= 2 && wanted[sd]) {
+            const int played = maia3MoveIndex(board, m.move);
+            std::vector<int> indices;
+            for (const auto& l : legal) indices.push_back(maia3MoveIndex(board, l));
+            const auto input = maia3Input(start, moves);
+            for (std::size_t r = 0; r < grid.size(); ++r) {
+                const auto out = net.compute(input, grid[r], ratings[1 - sd]);
+                double top     = -1e30;
+                for (const int i : indices)
+                    if (i >= 0) top = std::max(top, static_cast<double>(out.moves[static_cast<std::size_t>(i)]));
+                double sum = 0;
+                for (const int i : indices)
+                    if (i >= 0) sum += std::exp(static_cast<double>(out.moves[static_cast<std::size_t>(i)]) - top);
+                sides[sd].ll[r] +=
+                    static_cast<double>(out.moves[static_cast<std::size_t>(played)]) - top - std::log(sum);
+            }
+            sides[sd].maia++;
+        }
+        moves.push_back(m.move);
+        board.makeMove<true>(m.move);
+    }
+}
+
+}  // namespace playslike
+
+// fcg-study-bench plays-like <games.pgn> <out.tsv> [--maia <network.pt>] [--ratings LOW:HIGH:STEP] [--threads N]
+int runPlaysLike(const Args& a) {
+    if (a.words.size() != 3) return 2;
+    std::string text;
+    {
+        std::ifstream in(a.words[1], std::ios::binary);
+        text.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+    }
+    std::vector<std::string_view> chunks;
+    for (std::size_t pos = text.find("[Event "); pos != std::string::npos;) {
+        auto next = text.find("\n[Event ", pos + 1);
+        chunks.emplace_back(text.data() + pos, (next == std::string::npos ? text.size() : next + 1) - pos);
+        pos = next == std::string::npos ? next : next + 1;
+    }
+    std::optional<Maia3Net> net;
+    if (!a.maia.empty()) {
+        std::string error;
+        net = Maia3Net::load(a.maia, error);
+        if (!net) {
+            std::fprintf(stderr, "%s\n", error.c_str());
+            return 1;
+        }
+    }
+    std::vector<int> grid;
+    {
+        int low = 600, high = 2800, step = 200;
+        if (!a.ratings.empty() && std::sscanf(a.ratings.c_str(), "%d:%d:%d", &low, &high, &step) != 3) return 2;
+        for (int r = low; r <= high; r += std::max(1, step)) grid.push_back(r);
+    }
+    const int threads = threadCount(a.threads);
+    std::vector<std::string> lines(chunks.size());
+    std::atomic<std::size_t> next{0}, done{0};
+    const auto t0     = Clock::now();
+    const auto worker = [&] {
+        for (std::size_t g; (g = next++) < chunks.size();) {
+            const auto read = readPgnGame(chunks[g]);
+            if (!read.tree || read.chess960 || read.variant != Variant::Standard) continue;
+            const auto game = fcg::lineOf(*read.tree, -1);
+            if ((!game.start_fen.empty() && game.start_fen != chess::constants::STARTPOS) || game.moves.empty())
+                continue;
+            auto sides = playslike::reviewFigures(game);
+            if (net) playslike::maiaFigures(*net, game, grid, sides);
+            std::string out;
+            for (std::size_t sd = 0; sd < 2; ++sd) {
+                const auto& s = sides[sd];
+                out += fmt::format("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.3f}\t{:.2f}\t{}\t{}\t{}\t{}", g,
+                                   sd == 0 ? 'w' : 'b', game.header(sd == 0 ? "White" : "Black"),
+                                   playslike::ratingOf(game, sd == 0 ? "WhiteElo" : "BlackElo"),
+                                   playslike::ratingOf(game, sd == 0 ? "BlackElo" : "WhiteElo"), game.header("Event"),
+                                   game.header("TimeControl"), game.moves.size(), s.moves,
+                                   s.accuracy ? *s.accuracy : std::nan(""), s.loss ? *s.loss : std::nan(""),
+                                   s.judgements[0], s.judgements[1], s.judgements[2], s.maia);
+                for (const double ll : s.ll) out += fmt::format("\t{:.4f}", ll);
+                out += '\n';
+            }
+            lines[g]     = std::move(out);
+            const auto d = ++done;
+            if (net && d % 500 == 0)
+                std::fprintf(stderr, "  %zu of %zu games, %.0f s\n", d, chunks.size(), seconds(t0));
+        }
+    };
+    std::vector<std::thread> pool;
+    for (int t = 0; t < threads; ++t) pool.emplace_back(worker);
+    for (auto& t : pool) t.join();
+    std::ofstream out(a.words[2], std::ios::binary);
+    out << "game\tside\tname\trating\topponent\tevent\ttime_control\tplies\tjudged"
+           "\taccuracy\tloss\tinaccuracies\tmistakes\tblunders\tmaia_moves";
+    for (const int r : (net ? grid : std::vector<int>{})) out << "\tll" << r;
+    out << '\n';
+    for (const auto& l : lines) out << l;
+    std::printf("plays-like: %zu games, %zu read, %.1f s on %d threads%s\n", chunks.size(), done.load(), seconds(t0),
+                threads, net ? fmt::format(", Maia-3 {} at {} ratings", net->size(), grid.size()).c_str() : "");
+    return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -2577,6 +2825,7 @@ int main(int argc, char** argv) {
         if (a.words[0] == "opening-report") rc = runOpeningReport(a);
         if (a.words[0] == "merge") rc = runMerge(a);
         if (a.words[0] == "themes") rc = runThemes(a);
+        if (a.words[0] == "plays-like") rc = runPlaysLike(a);
 #ifndef _WIN32
         if (a.words[0] == "crash") {
             // posix_spawn takes a path: the program's own, wherever it was started from.

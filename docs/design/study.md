@@ -660,6 +660,186 @@ its lines as they are, a `}` written `)`); since the reader joins a comment's li
 file's first game with the lexer, its comment as written, and offers it when it is long (160 characters, or a heading or
 a diagram in it).
 
+## "Plays like": the method measured (#175)
+
+"Plays like" (decided point 15) is a rating estimate with its margin, from 20 games of a player or more. Two ways of
+making it were measured on the same held-out players before any of it was coded:
+
+- A, accuracy turned into a rating: each game's figures as the review computes them (`gameStats()`: Lichess's accuracy,
+  the average loss, the judgements), pooled over the player's games, then mapped to a rating by a curve fitted on games
+  of known ratings;
+- B, Maia-3: the rating at which Maia-3 finds the player's moves most probable (the natural log of each move's share
+  among the legal moves, summed over the player's moves, the player rated R and its opponent as in the game, the game's
+  history given; its highest point over R), then calibrated.
+
+B is chosen: at 20 and 50 games it is wrong about half as much as A or less at every speed (at 200 games, 10 blitz
+players only, 139 points against 161), its margin is honest (91 to 94 % of the players inside the stated 95 %), and it
+needs no analysis. Measured on 2026-12-14; each game's figures by `fcg-study-bench plays-like` (the review's formulas
+written again from `gui/src/review_stats.cpp`, Maia-3 by `study/maia3.hpp`), the engine driven, the samples drawn and
+the fits made by Python scripts kept outside the repository with the games.
+
+### Data and sample
+
+Lichess's month of November 2026 (`lichess_db_standard_rated_2026-11.pgn.zst`, CC0), its first 1.5 GB only (the file is
+30.9 GB): 4 592 317 games of 1 and 2 November, 10 % of them with Lichess's analysis in their [%eval] (5.8 % of the
+bullet games, 9.6 % of the blitz, 18.5 % of the rapid, 32 % of the classical). A game counts when it is chess from the
+start position, of 30 plies or more, ended normally or on time (not abandoned, not a rules infraction), neither player
+a bot. Its speed is Lichess's, from its time control (base + 40 × increment: under 179 s bullet, under 479 blitz, under
+1 499 rapid, else classical). A player's games in a speed count when its rating there is established (the file does not
+mark a provisional rating, which moves by 30 points a game or more): the median of its rating changes in those games
+under 12 points, and a game where its own change is 25 or more left out. A player's true rating is the mean of its
+rating before each of the games used.
+
+Split by player: no game of a player tested is among those A's curves are fitted on, and B's calibration and both
+margins are fitted on the other players of a five-fold split. The players were drawn with fixed seeds among those with
+enough games in the 1.5 days (players who play a lot), then completed by a second draw in the rating bands the first
+one barely held:
+
+| Speed | Players | Games each | Their ratings |
+|---|---|---|---|
+| Blitz | 84 (60, then 12 under 1 200 and 12 from 2 400) | 50 | 608 to 2 702 |
+| Blitz, 200 games | 10 (of the 37 with that many) | 200 | 1 361 to 2 253 |
+| Rapid | 87 (60, then 12 under 1 200, 8 from 2 000 to 2 399, 7 from 2 400) | 50 (20 for 6 from 2 400) | 693 to 2 476 |
+| Classical | 40 (of the 114 with 20 games or more) | 20 | 983 to 2 012 |
+| Bullet | 15 | 50 | 1 612 to 2 377 |
+
+At 20 and 50 games a player is measured on five random draws of 20 of its games and on its 50 (the players of 200
+games: five draws of 20, five of 50, and their 200); a player's draws count as one player. The sample's size came from
+the machine's budget (8 threads niced, about three hours): 11 900 games analysed by the engine (about 1 s of one core a
+game at the setting below) and every side tested read by Maia-3 (about 4.4 s of one core a game's side), 2 h 45 in all.
+
+### Settings
+
+A's figures of the test games come from Gaia 4.5.1 at 20 000 nodes a position (one thread, a 16 MB hash new for each
+game, the position given with the game's moves, the evaluations written as Lichess writes [%eval]): every test game,
+analysed or not on Lichess. A's curves come from Lichess's own [%eval] in the analysed games of the players not tested
+(433 820 games, 867 640 sides: 384 172 blitz, 287 846 rapid, 17 370 classical, 178 252 bullet). Whether one curve
+serves both (each side's accuracy by the review's formula):
+
+| Against Lichess's [%eval] | Mean difference | Spread (sd) | Correlation |
+|---|---|---|---|
+| Gaia 4.5.1 at 320 000 nodes (the review's pass of about 0.3 s, the analysis's default), 100 games | −0.61 | 2.37 | 0.987 |
+| Gaia at 20 000 nodes (the test's), the same 100 games | −0.78 | 4.40 | 0.953 |
+| Gaia at 20 000 nodes against Gaia at 320 000, the same games | −0.16 | 3.65 | 0.966 |
+| Gaia at 20 000 nodes, the test games Lichess had analysed (850 blitz, 710 rapid, 167 classical sides) | −0.11, +0.16, −0.23 | 3.3 to 3.9 | 0.96 to 0.98 |
+
+A game's accuracy varies by 13 to 15 points between games of one rating, so these add little; the 0.6 point that Gaia
+gives less than Lichess at the default is worth 50 (rapid) to 70 (blitz) rating points. B: the 5M network
+(`maia3-5m.pt`, the smaller of the two the program offers), each move of the player with two legal moves or more, at 7
+ratings (600 to 3 000, every 400), a natural cubic spline through the 7 sums and its highest point found every 5
+points. On 40 games read every 100 points from 500 to 3 000, the 7 ratings' spline put the highest point 17 points from
+the fine grid's on average for the sums of 20 sides (55 at most), 11 for 50 sides.
+
+### The two methods' errors
+
+A's curve differs by speed (a side's mean accuracy at a rating, Lichess's [%eval]):
+
+| Rating | Bullet | Blitz | Rapid | Classical |
+|---|---|---|---|---|
+| 1 025 | 69.6 | 68.9 | 68.0 | 65.7 (at 975) |
+| 1 425 | 71.8 | 72.6 | 73.8 | 71.3 (at 1 375) |
+| 1 825 | 72.2 | 76.0 | 77.2 | 78.6 (at 1 775) |
+| 2 225 | 75.3 | 79.8 | 83.0 | 85.5 (at 2 175) |
+
+Against a spread of 13 to 15 points between games of one rating, the slope (0.9 points a hundred rating points in
+blitz, 1.3 in rapid, 0.5 in bullet) makes one game's accuracy worth little: about ± 1 000 points (one σ) in blitz. The
+average loss and the blunders added nothing to the accuracy (the three in one regression gave the same errors), and the
+mean of the games' accuracies did better than their median or their mean weighed by their moves; it is the one below,
+its curve inverted and then calibrated as B's is. B's calibration: the estimate is regressed on the true rating, a + b ×
+true, over the training players, and inverted, (estimate − a) / b, so that it is not drawn towards the sample's mean
+(a regression the other way would rate strong players too low). The margin is 1.96 σ(N), σ(N)² = σp² + σg² / N: σg the
+spread of one game, σp the spread between players of one rating that no number of games removes, both fitted on the
+training players' errors at 20 and 50 games.
+
+Each held-out player's error (the estimate less its true rating): the mean absolute error, the mean (bias), the 95 %
+margin stated and the share of players within it:
+
+| Speed | Games | Players | A: error, bias, margin, within | B: error, bias, margin, within |
+|---|---|---|---|---|
+| Blitz | 20 | 94 | 306, +9, ± 743, 94 % | 161, +3, ± 389, 93 % |
+| Blitz | 50 | 94 | 273, +3, ± 670, 93 % | 156, +2, ± 381, 93 % |
+| Blitz | 200 | 10 | 161, +1, ± 629, 100 % | 139, +12, ± 379, 90 % |
+| Rapid | 20 | 87 | 242, +13, ± 578, 94 % | 99, +3, ± 253, 94 % |
+| Rapid | 50 | 81 | 181, −14, ± 428, 93 % | 91, −5, ± 232, 91 % |
+| Classical | 20 | 40 | 186, −6, ± 424, 92 % | 79, −1, ± 187, 92 % |
+| Bullet | 20 | 15 | 1 773, −943, ± 3 617, 87 % | 388, −28, ± 788, 84 % |
+| Bullet | 50 | 15 | 1 610, −696, ± 3 206, 87 % | 390, −25, ± 778, 80 % |
+
+By rating band, at 20 games (at 50 the same within a few points): the bias, then the mean absolute error, the share
+within the margin, the players:
+
+| Speed | Method | Under 1 200 | 1 200 to 1 599 | 1 600 to 1 999 | 2 000 to 2 399 | 2 400 and more |
+|---|---|---|---|---|---|---|
+| Blitz | A | −23, 249, 97 % (13) | +127, 346, 92 % (18) | −96, 292, 94 % (35) | +45, 342, 93 % (17) | +120, 301, 98 % (12) |
+| Blitz | B | −1, 250, 77 % (13) | +45, 124, 94 % (18) | −62, 150, 95 % (35) | +25, 166, 95 % (17) | +95, 146, 100 % (12) |
+| Rapid | A | +90, 296, 91 % (16) | +49, 265, 90 % (17) | −70, 240, 95 % (31) | +13, 193, 99 % (17) | +115, 195, 100 % (7) |
+| Rapid | B | +16, 104, 86 % (16) | +34, 95, 98 % (17) | −42, 89, 95 % (31) | −10, 92, 100 % (17) | +128, 153, 89 % (7) |
+| Classical | A | −75 (1) | +65, 204, 100 % (15) | −56, 182, 87 % (23) | +144 (1) | |
+| Classical | B | +52 (1) | −5, 82, 87 % (15) | −8, 74, 96 % (23) | +165 (1) | |
+
+- A's error shrinks with the games (blitz 306, 273, then 161 at 200; σg about 940 to 1 140 points a game) but stays
+  twice B's: its 95 % margin is ± 630 to 740 points in blitz, ± 430 to 580 in rapid.
+- B levels off at once: σg is 225 points a game in blitz, 300 in rapid, and σp, the players of one rating who play more
+  or less as Maia-3 expects, 192 in blitz and 111 in rapid. Twenty games already give nearly all a hundred give.
+- Below 1 200 B's error is as large as A's in blitz and its margin holds for 77 % (blitz) to 86 % (rapid) of the
+  players only; above it, 87 to 100 %.
+- Bullet only adds noise: A's curve is nearly flat there, and B is wrong by 390 points. Left out.
+- Uncalibrated, B is wrong by 146 (blitz) and 97 (rapid) points, less than calibrated, but it rates the players under
+  1 600 too high (+200 to +270 in blitz under 1 600, +90 to +120 in rapid): Maia-3's rating input spreads the players
+  less than their ratings do, below 1 600 above all. A calibration made of two lines meeting at 1 600 errs as much in
+  all (161, 97) and less above 2 400 (+40 in blitz, +77 in rapid), more under 1 200 (−100 in blitz); the single line is
+  kept.
+- One calibration for all speeds does not hold: blitz's applied to rapid's players rates them 90 to 110 points too low,
+  to classical's 170. Rapid's and classical's together, in one calibration, err by 95 and 90 points on the rapid
+  players at 20 and 50 games (99 and 91 with their own) and by 102 on the classical ones (79 with theirs, −39 bias).
+- The games Lichess analysed are not a player's ordinary games: the same players' analysed games are 0.7 (blitz), 1.9
+  (rapid) and 3.8 (classical) points of accuracy below their others, the analysis asked for after a bad game. A,
+  computed from the games' [%eval] alone, would rate a player 80 (blitz) to 250 (classical) points too low; B reads
+  every game, analysed or not.
+
+### What the program does
+
+- The games read: a player's games of one speed class, standard chess from the start position (no set-up position, no
+  Chess960 or other variant), 30 plies or more, the opponent's rating known (Maia-3's input; a game without it is left
+  out, not measured otherwise). 20 games at least; fewer: "too few games". A game needs no analysis.
+- The speed classes, from the TimeControl tag (base + 40 × increment, Lichess's rule): blitz (179 to 478 s) on Lichess's
+  blitz scale; slow (479 s and more, and a game without a time control: over-the-board games mostly) on Lichess's rapid
+  scale, rapid's and classical's players calibrated together; bullet and faster: no estimate. The scale is said: "a
+  Lichess blitz rating", "a Lichess rapid rating".
+- Each game, each move of the player with two legal moves or more: Maia-3's 5M evaluated with the game's history (the
+  5M whatever network the Play page uses: the program takes the largest one present, and the calibration is the 5M's),
+  the player rated r and its opponent as in the game, for r = 600, 1 000, 1 400, 1 800, 2 200, 2 600 and 3 000; the
+  natural log of the played move's share among the legal moves (a softmax of their logits), added up for each r: seven
+  numbers a game, kept with the game.
+- The player: the seven numbers summed over the games read, a natural cubic spline through them (the second derivative
+  zero at 600 and 3 000), its highest point on 600 to 3 000 every 5 points: the raw estimate. Then the calibration,
+  rating = (raw − a) / b:
+
+  | Class | a | b | σp | σg | Margin at 20, 30, 50, 100, 200 games |
+  |---|---|---|---|---|---|
+  | Blitz | 534.5 | 0.7428 | 192 | 225 | ± 390, 386, 382, 380, 379 |
+  | Slow | 176.8 | 0.9082 | 112 | 252 | ± 245, 237, 230, 224, 222 |
+
+  Margin = 1.96 × √(σp² + σg² / N), rounded to ten. Measured from 600 to 2 700 in blitz and 700 to 2 500 in slow games
+  (classical to 2 000 only): an estimate beyond is said by that bound ("over 2 500"). Under 1 200 the margin is one
+  and a half times as wide: as above, it held for 85 to 92 % of the estimates under 1 200 (77 to 86 % of the players
+  truly under 1 200); one and a half times, for all of them here (10 to 15 players a speed).
+- The cost: seven Maia-3 evaluations a move, 17 ms each on one core of the measuring machine (busy, niced): about 4.4 s
+  a game's side, 15 minutes of one core for 212 games, under 4 on four; less than the analysis at 0.3 s a position
+  (about 25 s a game) that "Their moves" makes anyway.
+
+### Limits
+
+- Lichess games of players who play a lot (1.5 days of a month), online; over-the-board games, at a slower clock
+  still, were not measured. Classical's players alone are rated 39 points lower by the slow calibration than by their
+  own.
+- Few strong players at slow speeds (7 rapid players from 2 400, one classical player from 2 000), and 10 players only
+  at 200 games.
+- The opponent's rating as in the game: a game without it was not measured, nor the 23M network (its calibration would
+  be its own), nor the accuracy weighed by the positions' difficulty (#202; its pass of five lines at 200 000 nodes a
+  position would cost far more than B), nor the agreement with the engine (Lichess's [%eval] gives no best move).
+- An estimate, never a measure; a statistic, never a suspicion.
+
 ## Benchmark
 
 `fcg-study-bench` measures the store on real files. It is built with `-DFCG_STUDY_BENCH=ON` and never runs in the CI:
@@ -683,6 +863,8 @@ build/fcg-study-bench fide-names <database> <list.bin>         # the database's 
 build/fcg-study-bench merge <database> [N]                     # N games of 80 moves or more merged into another
 build/fcg-study-bench themes <database> [--threads N]          # the themes of every game found, the share of each
 build/fcg-study-bench maia <network.pb.gz> <games.pgn> BAND [N] # a Maia network's moves against the moves played
+build/fcg-study-bench plays-like <games.pgn> <out.tsv> [--maia <network.pt>] [--ratings 600:3000:400]
+                                         # each side's accuracy and Maia-3 log-likelihoods (#175, "Plays like")
 ```
 
 ### Results

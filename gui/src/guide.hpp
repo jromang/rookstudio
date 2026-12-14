@@ -233,24 +233,22 @@ inline constexpr const char* DuplicateGames     = "duplicate-games";
 inline constexpr const char* PlayersNames       = "players-names";
 inline constexpr const char* Dossier            = "a-players-dossier";
 inline constexpr const char* Crosstables        = "tournaments-and-crosstables";
-// Batch 10 of #232 (mockup M32, Main, #162): the themes of the games. Added to allTopics() by the guide's commit.
+// Batch 10 of #232 (mockup M32, Main, #162): the themes of the games, and the ECO and opening names filled in.
 inline constexpr const char* GameThemes         = "themes-of-the-games";
 inline constexpr const char* YourThemes         = "your-own-themes";
 inline constexpr const char* EcoFill            = "the-eco-and-the-opening-filled-in";
-// Batch 10 (M32, Texts, #163): a database's texts, read and written. Added to allTopics() by the guide's commit.
+// Batch 10 (M32, Texts, #163): a database's texts, read and written.
 inline constexpr const char* DatabaseTexts      = "a-databases-texts";
 inline constexpr const char* WritingText        = "writing-a-text";
-// Batch 10 (M32, Teams, #164): a team event's and a knockout's crosstables. Added to allTopics() by the guide's commit.
+// Batch 10 (M32, Teams, #164): a team event's and a knockout's crosstables.
 inline constexpr const char* TeamEvents         = "team-events";
 inline constexpr const char* Knockouts          = "knockouts";
-// Batch 10 (M32, Style, #174): a player's style in their dossier. Added to allTopics() by the guide's commit.
+// Batch 10 (M32, Style, #174): a player's style in their dossier.
 inline constexpr const char* DossierStyle       = "a-players-style";
-// Batch 10 (M32, Quality, #175): the quality of the moves over many games, and "Plays like". Added to allTopics() by
-// the guide's commit.
+// Batch 10 (M32, Quality, #175): the quality of the moves over many games, and "Plays like".
 inline constexpr const char* MovesQuality       = "the-quality-of-the-moves";
 inline constexpr const char* PlaysLike          = "plays-like";
-// Batch 10 (M32, Players, #225): a FIDE card's photo and rating history, FIDE's list browsed, the places played. Added
-// to allTopics() by the guide's commit.
+// Batch 10 (M32, Players, #225): a FIDE card's photo and rating history, FIDE's list browsed, the places played.
 inline constexpr const char* FidePhotoHistory   = "a-players-photo-and-fide-history";
 inline constexpr const char* FideBrowse         = "fides-list-browsed";
 inline constexpr const char* PlacesPlayed       = "the-places-played";

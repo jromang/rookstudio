@@ -42,6 +42,12 @@ std::string shown(const char* label) {
 
 const char* App::guideSection() const {
     using namespace guide::topics;
+    // A player's dossier in place of the page (#90): its tabs are drawn in a child window, which a region around them
+    // does not see under the mouse; their style (#174) and their moves (#175) have sections of their own.
+    if (dossier_ && dossier_->shown && dossier_->over == page_ && !views_sheet_.open)
+        return dossier_->tab == 3   ? guide::topics::DossierStyle
+               : dossier_->tab == 4 ? guide::topics::MovesQuality
+                                    : guide::topics::Dossier;
     switch (page_) {
         case Page::Home:
             return TournamentsPage;
@@ -103,7 +109,22 @@ const char* App::guideSection() const {
                     return StudyBoard;
             }
         case Page::Databases:
-            return db_list_ && db_tournaments_ && !care_ ? Crosstables : Databases;
+            // What takes the place of the list (#162, #163, #164, #175, #225): its cards and tables are child windows,
+            // which a region around them does not see under the mouse.
+            if (fide_browse_ && fide_browse_->shown) return guide::topics::FideBrowse;
+            if (db_editor_) return guide::topics::WritingText;
+            if (db_reader_) return guide::topics::DatabaseTexts;
+            if (!db_list_ || care_) return Databases;
+            if (crosstable_) {
+                const auto& c = *crosstable_;
+                if (c.teams)
+                    return c.view.tab == TEAM_MOVES_TAB ? guide::topics::MovesQuality : guide::topics::TeamEvents;
+                if (c.knockout)
+                    return c.view.tab == KNOCKOUT_MOVES_TAB ? guide::topics::MovesQuality : guide::topics::Knockouts;
+                return c.moves ? guide::topics::MovesQuality : Crosstables;
+            }
+            if (db_tournaments_) return tournaments_map_ ? guide::topics::PlacesPlayed : Crosstables;
+            return db_names_tab_ == THEMES_TAB ? guide::topics::GameThemes : Databases;
         case Page::Openings:
             // Its parts (#176), a new repertoire's sheet in its place (#177), the chosen repertoire's tab (#180).
             if (openings_part_ == OpeningsPart::Theory) return TheoryStudies;

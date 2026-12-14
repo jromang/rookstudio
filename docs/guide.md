@@ -72,7 +72,7 @@ A navigation rail on the left leads to the pages of the [view](#views) shown, in
 | Home | The game to resume, what to start, the recent games, your databases, Lichess and what runs: cards of the view's pages (see [The Home page](#the-home-page)) |
 | Tournaments | What runs and what needs action, the queue, the last tournaments finished, every tournament of the profile, *New tournament* |
 | Board | A game or a position from anywhere, analysed by an engine of the library; in a view for study, the notation written in place (see [The study Board](#the-study-board)) |
-| Databases | Your game databases: import, the game list, the searches |
+| Databases | Your game databases: import, the game list, the searches, the themes of the games, a database's texts, its tournaments' crosstables, the players' dossiers and FIDE's list |
 | Openings | Your repertoires, their coverage and their gaps |
 | Training | The day's review, Lichess's puzzles, your mistakes as exercises, guessing the moves, endgames against the tables, mates, board vision (see [The Training page](#the-training-page)) |
 | Play | A game against an engine of the library or a human-like opponent at the strength you choose, with its openings, a time control, chess's rules or a variant's; a tournament of your own among engines; and your games on Lichess, all played on the Board page (see [The Play page](#the-play-page)) |
@@ -455,7 +455,7 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Alt</kbd>+<kbd>L</kbd> | A comment being written | The comment's next language; on the last one: English, else the list of languages |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The list of a comment's languages | Choose a language; add it (or the code typed); back to the comment |
 | <kbd>Escape</kbd> | The Board page | The game back after a line was shown; put down the piece picked up; a game followed from a mosaic: back to the mosaic |
-| <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | A view for study | Open a PGN file on the Board page; a new game there |
+| <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | A view for study | Open a PGN file on the Board page; a new game there (on the Databases page, a database chosen: a new text of it) |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | A view for study | The recent games; letting Ctrl go opens the one chosen |
 | <kbd>Enter</kbd> | The Home page | Resume the game on the board; with a tournament of your own waiting: its card on the Play page |
 | A letter of a move | The study Board | Type the move: the legal moves that begin so are offered, in the letters of the interface's language or in English ones; <kbd>↑</kbd> <kbd>↓</kbd> choose, Enter plays it |
@@ -556,14 +556,38 @@ to their defaults](#your-keys-and-settings-back-to-their-defaults)).
 | <kbd>Shift</kbd> held, <kbd>F2</kbd> | Blindfold | The pieces shown 2 seconds, three times a game; *Where is…?* |
 | <kbd>N</kbd>, <kbd>n</kbd>, <kbd>-</kbd> | A line read in your head | The piece as FEN writes it (a white knight, a black one), or none |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | A game list | Go through the list, open the game |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>7</kbd> | A database's list | The Games, Tournaments, Players, Annotators, Sources, Teams and Themes tabs |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | A game list | File the games chosen, else the one under the cursor, in a theme of yours |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | The study Board | File the game shown, a game of your databases, in a theme of yours |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd> | The box of <kbd>Ctrl</kbd>+<kbd>T</kbd> | Choose a theme; file the games in it (in a new theme when the name typed is new); leave |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd> | The Themes tab | Choose a theme; open its games in the list; search with it |
+| <kbd>N</kbd>, <kbd>F2</kbd>, <kbd>Delete</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | The Themes tab, your themes | A new theme; rename the one chosen; remove it (shown first: <kbd>Enter</kbd> removes, <kbd>Escape</kbd> keeps); put it back |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>E</kbd>, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd>, <kbd>Escape</kbd> | A database's texts, on its card | Choose a text; read it; edit it; move it in the list; choose none |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A database's card | Put back the text just deleted |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Enter</kbd>, <kbd>Shift</kbd>+<kbd>Enter</kbd>, <kbd>E</kbd>, <kbd>Escape</kbd> | A text read | Find words in it; the next, the one before; edit it; close the search, then the text |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>L</kbd> | A text being written | The Board's position as a diagram; a link to the game chosen in the list, else the Board's |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Escape</kbd> | A text being written | Save it; undo; leave (with changes: asked first, <kbd>Enter</kbd> saves and leaves, <kbd>Escape</kbd> keeps writing) |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | The Databases page | The search panel |
 | <kbd>Escape</kbd> | The Databases page | Close the search panel, then the list |
 | <kbd>Enter</kbd>, <kbd>Escape</kbd>, <kbd>Tab</kbd> | The sheet of an event's games | Make the games (<kbd>Ctrl</kbd>+<kbd>Z</kbd> takes them back while none has moves); leave the sheet; complete a player's name |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | A player's dossier | The next tab, the previous one |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | A player's dossier | Its tabs: Overview, Openings, Rating and structures, Their style, Their moves, Lichess |
+| <kbd>Escape</kbd> | A list of games a dossier showed | Back to the dossier |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>D</kbd>, <kbd>Enter</kbd> | Their moves (a crosstable, a report, a dossier) | Choose a player's line; their dossier; start the analysis offered |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A player's dossier | Choose among namesakes, keep the choice; undo it |
 | <kbd>Escape</kbd> | A player's dossier | Back to the page it was opened from |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | A database's tournaments | Choose a tournament, open its crosstable |
+| <kbd>M</kbd> | A database's tournaments | The places played, on a map in place of the list; again: the list |
 | <kbd>Escape</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | A tournament's crosstable | Back to the tournaments; undo its last change to the database |
+| <kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd> | A tournament's crosstable | The Crosstable and Their moves tabs |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>5</kbd> | A team event's crosstable | The Teams, Matches, Boards, Players and Their moves tabs |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Page Up</kbd> <kbd>Page Down</kbd>, <kbd>Enter</kbd> | A team event's Teams and Matches | Choose a team or a game; open the game |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>3</kbd> | A knockout's crosstable | The Bracket, Players and Their moves tabs |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd> | A knockout's bracket | A match of the round; the match its players come from or go to; its first game on the Board page |
+| <kbd>Enter</kbd> | A FIDE card | Ask Lichess for the player's rating month by month |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Page Up</kbd> <kbd>Page Down</kbd>, <kbd>Home</kbd> <kbd>End</kbd> | FIDE's list browsed | Go through the players |
+| <kbd>Enter</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Escape</kbd> | FIDE's list browsed | The player's FIDE card; their dossier; find a name; empty the name, then back |
+| <kbd>Enter</kbd>, <kbd>Escape</kbd> | The ECO and the opening filled in, its preview | Write into the headers; leave without writing |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | An opening report | The next section, the previous one |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | An opening report's moves | Choose a move, play it on the Board page |
 | <kbd>Escape</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | An opening report | Back to the position; take out the moves added to the repertoire |
@@ -2524,7 +2548,9 @@ lichess.org is *lichess.org…*'s, see [Positions and games to Lichess](#positio
   first, the games as they were read) writes White and Black as the database's table of names has them (see
   [Players' names](#players-names)), with the players' FIDE ids and titles when it knows them; the database itself
   does not change. *What it keeps* leaves out the comments, the variations, the symbols, the arrows and squares, the
-  evaluations and clock times or the training questions (see [Cleaning a game](#cleaning-a-game)).
+  evaluations and clock times or the training questions (see [Cleaning a game](#cleaning-a-game)). The filter's games
+  of a database with an introduction begin with it, the comment of a game without moves, while *Its introduction first,
+  as a game without moves* is ticked (see [A database's texts](#a-databases-texts)).
 
 What an export shows names the players as the table of names does, as the game list shows them. The HTML pages and the
 PDFs end with the notice of the pieces drawn (*Cburnett*, BSD 3-clause license; *Chessnut*, Apache 2.0; *Celtic* and
@@ -2533,8 +2559,11 @@ PDFs end with the notice of the pieces drawn (*Cburnett*, BSD 3-clause license; 
 *Print…* is also where there is something to read on paper: a repertoire on the Openings page (each line under the one
 it leaves, a diagram at each branching, your notes, and its coverage and gaps as an annex, when measured; an empty
 repertoire has nothing to print, its moves starred in the Tree tab first), a player's dossier, an opening report and a
-tournament's crosstable (on landscape pages, every player listed). The dossier, the report and the crosstable also have
-*HTML page*: the same content as a page of its own, their lines replayable on a board beside the text. The Engines
+tournament's crosstable (on landscape pages, every player listed; a team event's standings, matches, boards and
+players, a knockout's rounds match by match). The dossier, the report and the crosstable also have *HTML page*: the
+same content as a page of its own, their lines replayable on a board beside the text. A database's texts are made a PDF
+or a page from their card or from a text read (*Export…*, *Print…*): the texts first, then the games they link, each
+link followed by its game's number in the document (see [A database's texts](#a-databases-texts)). The Engines
 space's Board keeps its own exports (*Copy PGN*, *Save the game as PGN…*).
 
 ## Databases
@@ -2557,7 +2586,9 @@ each kept up to that move with its text as it was; *See them in the list*, or a 
 line. The games already there from another source, the same game with its headers written otherwise, are told with
 *Merge them* and *See them first* (see [Duplicate games](#duplicate-games)). A full disk, a stop asked for or another error says what is kept and what is needed, with *Resume the import* and
 *Open the database's folder*; a file that cannot be read on says why, the games read before it kept. Then the
-database's opening tree is built, in the background.
+database's opening tree is built, in the background. A PGN file that begins with an introduction, the comment of a game
+without moves, offers it as the database's (see [A database's texts](#a-databases-texts)), and the themes of the new
+games are found when the database's themes were (see [Themes of the games](#themes-of-the-games)).
 
 A file whose bytes are not text (a program, a picture, an archive the import does not know) is refused before it is
 read as a PGN: nothing is imported, and a new database made for it is not kept.
@@ -2583,7 +2614,8 @@ before they join their database; it is kept until you empty it.
 
 F2, or *Rename* beside its name, renames the database chosen in place: Enter renames its folder too, when nothing else
 uses it (an import, the opening tree being built), Esc keeps the name. *Describe it* adds a line saying what it holds,
-shown under its name.
+shown under its name. Its card also lists its texts, an introduction and articles kept with its games (see [A
+database's texts](#a-databases-texts)).
 
 *Find databases…* reads your personal folder and its subfolders in the background (the hidden folders and the
 program's profile left out), or another folder with *Another folder…*; it lists the databases found, those already
@@ -2610,6 +2642,84 @@ left out (it is built again). The file is opened again with *Add a database…*,
 is restored as a new database, its contents checked, the original never touched. Ctrl+K has *Rename the database*,
 *Delete the database…*, *Back up the database…*, *Restore a backup…* and *Find databases…*.
 
+### A database's texts
+
+A database keeps texts beside its games: an introduction, surveys of an opening, lessons, each linking to its games and
+its positions. They are files of the database's folder (`texts/`, a Markdown file a text, its pictures beside it), so
+they go wherever the database goes: a copy of its folder, a rename, a backup and its restore, a version (see [Backups
+and versions](#backups-and-versions)).
+
+On the Databases page, the card of the database chosen lists them under *Its texts · 3*: ↓ chooses one (↑ ↓ go through
+them), Enter or a double click reads it, **E** edits it, **Alt+↑** and **Alt+↓** move it in the list, Escape chooses
+none (Enter then opens the game list again). **Ctrl+N** (or *New text… · Ctrl+N*, or Ctrl+K *New text in this database*)
+writes a new one (see [Writing a text](#writing-a-text)); on the other pages Ctrl+N stays a new game. *Find words in its
+texts* lists the texts that have them. *Export…* makes them a PDF or an HTML page: the texts first, then the games they
+link, each link followed by its game's number in the document (*game 3*, or *game removed*), see [Exporting and
+printing](#exporting-and-printing). A text deleted is put back by *Put it back · Ctrl+Z* on the card.
+
+**Reading** a text shows it in place of the page; Escape, or *Back*, goes back. Its headings, paragraphs, bold and
+italics, lists, tables and pictures are laid out, its diagrams drawn as boards, and its links lead on:
+
+- a click on a diagram opens its position on the Board page, the Tree tab on this database;
+- a click on a game opens it on the Board page at its move, *Back to the text* returning; a game the database no longer
+  has (deleted, or its headers changed since) stays grey, *game removed*;
+- a click on a position opens it on the Board page.
+
+Ctrl+F finds words in the text (Enter the next, Shift+Enter the one before, Escape closes the search). *Edit · E*,
+*Export…* and *Print…* are on its title's line.
+
+**The introduction**, one text of the database at most, shows folded above its game list when the list opens: its title
+and its first three lines, *Read more* unfolding it, *Fold it* folding it again. *Do not show it again* stops showing it
+there, for that database: a choice of your profile, the database itself left as it is; the text stays among the others,
+*Show the introduction above the list again* on the card brings it back, and Ctrl+K *Read the introduction* reads it.
+
+**In a PGN file**, an introduction is the comment of a first game without moves, which other programs show as it is. A
+PGN export of the filter's games begins with it when *Its introduction first, as a game without moves* is ticked. A PGN
+file imported that begins so (a long comment, or one with a heading or a diagram) offers it on the import's card, never
+kept without your click: *Keep it as the database's introduction* (*Make it the database's introduction* when there is
+one, which then stays among the texts), the game without moves that held it marked deleted; *Leave it as a game* keeps
+it as it came. The texts of a ChessBase database are counted at its import and left out (see [ChessBase
+databases](#chessbase-databases)).
+
+A database another program writes to has its texts read-only until that program lets it go; a tournament or a PGN file
+read without a copy keeps none (import it first).
+
+### Writing a text
+
+A text is written in place of the page: *New text… · Ctrl+N* on the database's card, **E** on a text chosen there, or
+*Edit · E* while reading it. At the top, its title (*Introduction* for a database's first text), *The database's
+introduction* (ticked, it becomes the one shown above the list, in place of the one before), *Save · Ctrl+S* and
+*Delete…*. The source is on the left, as you type it, and its preview on the right, as it will read.
+
+The buttons over the source write at the cursor:
+
+- *Heading*: `## ` at the start of the line;
+- *Diagram of the Board's position · Ctrl+D*: the position on the Board page now, drawn as a board where it stands
+  (greyed for a variant's game);
+- *Link to the chosen game · Ctrl+L*: the game chosen in this database's list, else the Board's game when it comes from
+  this database, at the move shown; the line under the buttons names it (*The chosen game: …*);
+- *Link to the Board's position*: words that open the Board's position, *this position*, which you change in the source
+  to your own.
+
+The text is Markdown: `**bold**`, `*italic*`, `- ` at the start of a line for a list, `## ` for a heading,
+`![A caption](picture.png)` for a picture put in the database's `texts` folder. The buttons write three marks of
+RookStudio's own, which other programs show as they are written:
+
+```
+[diagram 8/8/4k3/8/2K5/8/3P4/8 w - - 0 1]
+[%rs game "the game of round 5" "Club 2026" 41 "Duval, Anne" "Lindqvist, Erik" "2026.03.14" "5" 23]
+[%rs position "this position" "8/8/4k3/8/2K5/8/3P4/8 w - - 0 1"]
+```
+
+a diagram on a line of its own, a game (its words, its database, its number, its players, date and round, the ply it
+opens at; a game whose number changed is found again by its headers), and a position. Ctrl+Z undoes, what the buttons
+wrote included.
+
+Ctrl+S saves (*Saved.*). Escape, or *Back*, leaves; with changes not saved it first asks in place: *Save and leave ·
+Enter*, *Leave without saving*, or *Keep writing · Esc*. *Delete…* asks too (*Delete “Najdorf plans”?*): *Delete ·
+Enter* takes its file out of the database's folder, *Keep it · Esc* keeps it; on the database's card, Ctrl+Z puts it
+back.
+
 ### Files from the file manager
 
 A double click on a `.pgn`, `.fen` or `.epd` file can open RookStudio: one game on the Board, several on the Databases
@@ -2627,10 +2737,12 @@ The list gives each game's number, players, Elo, result, event, date, ECO code a
 it. A player's spellings brought together in the database's table of names (see [Players' names](#players-names)) show
 under the player's name, and under the mouse the name says how the game writes it. The quick filter above takes free words: players, event, year, ECO code, result (`carlsen 2024 B90`). ↑ ↓ go
 through the list and the game chosen shows beside, on a small board with its moves; Enter or a double click opens it
-on the Board page. Millions of games scroll and sort at once. **Games**, **Players**, **Tournaments**, **Annotators**,
-**Sources** and **Teams**, beside the database's name above the list (Alt+1 to Alt+6), switch between its games and
-its names (see [Players, annotators, sources and teams](#players-annotators-sources-and-teams) and
-[Tournaments and crosstables](#tournaments-and-crosstables)).
+on the Board page. Millions of games scroll and sort at once. **Games**, **Tournaments**, **Players**, **Annotators**,
+**Sources**, **Teams** and **Themes**, beside the database's name above the list (Alt+1 to Alt+7), switch between its
+games, its names and the themes of its games (see [Players, annotators, sources and
+teams](#players-annotators-sources-and-teams), [Tournaments and crosstables](#tournaments-and-crosstables) and [Themes
+of the games](#themes-of-the-games)). A database's introduction shows folded above its list (see [A database's
+texts](#a-databases-texts)).
 *Export…*, after the count of the games, makes the chosen game or the filter's games a page to replay, an animated GIF, a
 PDF or a PGN file, the players' names from the table of names written in it if asked (see
 [Exporting and printing](#exporting-and-printing)). *Draw exercises…*, in the list's bar, has the engine find in the
@@ -2645,14 +2757,16 @@ follows acts on the games chosen, else on the game under the cursor. **C** copie
 *Scratch*), **D** moves them, in the background with their progress. **Del** deletes them: a deleted game stays in the
 database, greyed under the *Deleted* chip of the bar (which shows or hides them), and Enter on it brings it back;
 *Compact the database* removes the deleted games for good (see [Maintenance](#maintenance)). **K** marks them,
-**E** edits their headers, **N** cleans them (see [Cleaning a game](#cleaning-a-game)). Ctrl+Z undoes the last of these changes, and the copied games are taken out of their new
-database.
+**E** edits their headers, **N** cleans them (see [Cleaning a game](#cleaning-a-game)), **Ctrl+T** files them in a
+theme of yours (see [Your own themes](#your-own-themes)). Ctrl+Z undoes the last of these changes, and the copied games
+are taken out of their new database.
 
 ### Columns of the list
 
 *Columns…*, above the list, shows or hides the columns that are not there by default: site, round, annotator, opening,
-time control, notes, average Elo, the variant (see [Chess variants](#chess-variants)). Each database keeps its own
-columns, their order and their widths, as you leave them.
+time control, notes, average Elo, the variant (see [Chess variants](#chess-variants)), the game's first three themes
+(see [Themes of the games](#themes-of-the-games)). Each database keeps its own columns, their order and their widths, as
+you leave them.
 
 ### Marks and critical positions
 
@@ -2673,6 +2787,93 @@ names with their games: Enter shows the games; two spellings of one name are cho
 merges them, every game of the other spelling written with the one kept (*Keep the other spelling* swaps them), Ctrl+Z
 undoing it.
 
+### Themes of the games
+
+**Themes**, the seventh tab above a database's list (Alt+7, or Ctrl+K *Themes of this database*), sorts its games by
+what happens in them: eighteen themes RookStudio finds from the moves alone, without an engine, and a tree of your own
+(see [Your own themes](#your-own-themes)).
+
+The first time the tab shows a database, its games are looked at in the background, on the cores the machine leaves,
+with their progress, *Pause* and *Cancel*; the themes found show as they come. One core looks at about 165,000 games a
+second: a database of five million games takes about half a minute. What is found is kept beside the database, as its
+table of names is, and goes with its copies, backups and versions; nothing is written into the games. The games an
+import adds to a database whose themes were found are looked at once it ends; those replaced or put back, when the tab
+next shows the database; and when a new version of RookStudio changes the rules, every game is looked at again. A run
+cancelled keeps what it found (*12,000 of its 48,000 games looked at*, *Look at the others*). A database another program
+writes to has its themes found for the session only.
+
+On the left, the themes by group, each with its games, then *Your themes*; ↑ ↓ choose one, and a theme's rule shows at
+the cursor. In the middle, the theme chosen: its games and their share of the database, then how the side that had it
+scored against the database's White score (*The side that had it: +512 =401 −397, 54.4 % (the database: 52.8 % for
+White). As White 56.1 %, as Black 51.9 %.*), or, for a theme of the whole board (opposite castling, an open centre, an
+endgame…), White's score in its games. Then:
+
+- *Open these games · Enter*: the list with these games alone;
+- *Search with this theme · Ctrl+F*: the search panel with its *Theme* criterion set to it, to add other criteria;
+- *Tree of these games*: the Board's Tree tab on these games, their moves from its position by year and rating (see [The
+  tree of a filter, by year and rating](#the-tree-of-a-filter-by-year-and-rating)).
+
+| Group | Theme | Found when |
+|---|---|---|
+| The attack | Attack on the king | Three of a side's pieces or more, its queen among them, attack the squares around the other king (where it stands and next to it) for three moves in a row, between moves 9 and 40 |
+| | Opposite castling | White castled on one wing and Black on the other, the queens still on the board |
+| Material given | Winning sacrifice | A capture or a check by a side at most a pawn behind, after which it stays two pawns or more behind for the opponent's next two replies (a minor piece counts 3, a rook 5, a queen 9), followed by a check of its own within two moves, in a game it won within twenty moves |
+| | Gambit | In its first ten moves a side pushed a pawn that was taken at once, and was still a pawn or more behind five moves later |
+| The pawns | Isolated d-pawn | A pawn on d4 (d5 for Black) without a c- or e-pawn of its side, the other side having no d-pawn but a c- or e-pawn, kept eight moves in a row between moves 12 and 30 |
+| | Carlsbad | d4 against d5, the side without its c-pawn (its e-pawn at home or a step up) against the side without its e-pawn (its c-pawn at home or a step up), for five moves in a row |
+| | Maroczy bind | Pawns on c4 and e4 without a d-pawn, against a d-pawn on d6 or d7, no c-pawn and no e-pawn past e5, for five moves in a row |
+| | Hedgehog | Pawns on a6, b6, d6 and e6 (a3, b3, d3 and e3 for White) without a c-pawn, against pawns on c4 and e4 and no d-pawn, for five moves in a row |
+| | Minority attack | After a Carlsbad structure, its side without the c-pawn brings its b-pawn to b5 (b4 for Black) while d4 still faces d5 and the other's c-pawn is at home or a step up |
+| The pieces | Bishop pair | A side keeps both its bishops against an opponent without both, for ten moves in a row from move 11 |
+| | Opposite-coloured bishops | Each side has one bishop, on squares of opposite colours, for five moves in a row |
+| | Fianchetto | A bishop on its knight's second square (g2, b2, g7 or b7) behind the knight's pawn a step up, for five moves in a row |
+| The centre | Open centre | No pawn on the d- and e-files, for eight moves in a row between moves 9 and 40 |
+| | Closed centre | White's d- and e-pawns each blocked by a black pawn right in front of it, for eight moves in a row between moves 9 and 40 |
+| Without the queens | Middlegame without queens | No queen on the board from before move 26, each side keeping two rooks and a minor piece or as much (13 in pieces), the material even within a pawn, for five moves in a row |
+| The endgames | Rook endgame | Kings, rooks and pawns alone, a rook each at least, for two moves in a row or at the game's end |
+| | Minor-piece endgame | Kings, bishops, knights and pawns alone, a minor piece each at least, for two moves in a row or at the game's end |
+| | Pawn endgame | Kings and pawns alone, for two moves in a row or at the game's end |
+
+The rules ask for a theme to last, so that a blunder of a fast game is not read as a plan: on a month of Lichess's games
+(CC0, mostly blitz), the attack on the king was found in about 3 % of them, a winning sacrifice in 6 %, a fianchetto in
+30 %. The attack on the king, a sacrifice, a gambit, the pawn formations, the bishop pair and a fianchetto belong to the
+side that had them, and a game can have them for both sides; the other themes are of the whole board.
+
+Elsewhere: the list's *Themes* column (*Columns…*) gives each game's first three themes, those found then yours, and the
+preview of the game chosen a *Themes:* line. The search's **Headers** tab has a *Theme* criterion: *Any*, a theme found,
+or one of yours; for a theme of a side, *either way*, *the side that had it won* or *the side that had it lost*. A kept
+search keeps it (see [Searching](#searching)). A player's dossier scores them by theme (see [A player's
+style](#a-players-style)).
+
+### Your own themes
+
+Your own themes are a tree kept in the database, with its copies, backups and versions: a theme is a folder of games, a
+game can be in several, and a theme can hold others.
+
+**Ctrl+T** files games in one of them: in the game list, the games chosen, else the one under the cursor (Ctrl+K *File
+in a theme… · Ctrl+T*); on the Board page, the game shown, when it comes from a database of yours (*File this game in a
+theme… · Ctrl+T*). A box in the middle of the window asks which: type a few letters of one of yours, or a new one's name
+(*Enter: a new theme “Najdorf plans”*); ↑ ↓ choose, Enter files them, Escape leaves. The page then says how many went
+where, and Ctrl+Z (or *Undo · Ctrl+Z*) takes them out again.
+
+On the Themes tab, under *Your themes*:
+
+- **N** (or *+ New theme… (N)*) makes one: its name, then Enter;
+- **F2** (or *Rename · F2*) renames the theme chosen;
+- dragging a theme onto another puts it inside it, onto *Your themes* back at the top; *A theme inside it* makes a new
+  one there;
+- **Del** (or *Remove · Del*) shows first what goes (*Remove “Najdorf plans” and the 2 themes in it?*): Enter removes
+  it, Escape keeps it; its games stay in the database, and Ctrl+Z puts the theme back;
+- *Follow a kept search…* makes its games those a search kept in the search panel finds (see [Searching](#searching)),
+  found again at each import, besides those filed by hand; *rule* shows beside its count, and *Stop following it* ends
+  it. The search's criteria are copied into the database, so that the theme goes with it.
+
+A theme's count is of its own games, not of the themes inside it. *Open these games*, *Search with this theme* and *Tree
+of these games* work as for the themes found, and the side's score is White's in its games. Your themes are not marks:
+the marks (best game, novelty…) stay what they are, a column and a criterion (see [Marks and critical
+positions](#marks-and-critical-positions)). A tournament or a PGN file read without a copy, and a database another
+program writes to, take no theme of yours: their themes stay as they are.
+
 ### Headers of many games
 
 **E** opens the headers of the games chosen (or of a tournament, from the **Tournaments** tab): each field is kept as it
@@ -2686,9 +2887,11 @@ them in the background, Ctrl+Z undoing it. More than 1,000 games: a version of t
 *Report*, under a database or beside the list's quick filter (*Report on this filter*), shows a page in the list's
 place: its games by year, the results with their shares, the average rating and its range, the average length, the
 openings played most (their ECO code with their name), the players and the events with the most games. An opening
-clicked filters the list by its ECO code; a player or an event opens the **Players** or **Tournaments** tab. *Export as
-PDF…* and *HTML page…* make it a file (see [Exporting and printing](#exporting-and-printing)); Esc goes back. Ctrl+K
-has *Report on this database* and, a filter typed, *Report on this filter*.
+clicked filters the list by its ECO code; a player or an event opens the **Players** or **Tournaments** tab. Under
+them, *The quality of the moves* of its ten most present players, from their analysed games, the rest analysed at your
+click (see [The quality of the moves](#the-quality-of-the-moves); Ctrl+K *Analyse the games of this report's
+players*). *Export as PDF…* and *HTML page…* make it a file (see [Exporting and printing](#exporting-and-printing)); Esc
+goes back. Ctrl+K has *Report on this database* and, a filter typed, *Report on this filter*.
 
 ### FIDE cards
 
@@ -2699,7 +2902,33 @@ Lichess's broadcasts do) sends that id; otherwise the name is sent, and when sev
 that way, you choose which one it is. The card is kept in your profile for that name: it then shows under the mouse
 over the name, and in the preview. *On lichess.org* opens the player's page there, *Dossier of …* their dossier (see
 [A player's dossier](#a-players-dossier)). A player matched with FIDE's rating list in the database's table of names
-shows the list's card instead, without asking Lichess.
+shows the list's card instead, without asking Lichess. The card also offers the player's photo and their rating month by
+month, each asked of Lichess when you ask (see [A player's photo and FIDE history](#a-players-photo-and-fide-history)).
+
+### A player's photo and FIDE history
+
+A FIDE card (the right click on a name, the game's preview, **F** on the Players tab, Ctrl+K *The FIDE card of …* in a
+dossier, Enter in FIDE's list) has two things more, each asked of Lichess only when you ask, without an account, and
+never during a game of yours on Lichess (see [Fair play](#fair-play)).
+
+**The photo**: beside the card's lines, *Show the photo · Lichess, ~5 KB*. A click asks Lichess for the photo its FIDE
+card names: one request, or two for a card that came from FIDE's list or was kept by an earlier version (Lichess's card
+first, for the photo's address, then the photo). It is a small WebP picture, about 5 KB, kept in your profile beside the
+cards with its credit under it (*Photo: …*), and never sent anywhere. *No photo on Lichess* when there is none.
+**Players' photos**, on the card itself: *on request* (the click above), *always* (each card shown asks Lichess for its
+photo by itself, one request a player, never during a game on Lichess) or *never* (no photo shown nor asked; those kept
+stay in your profile).
+
+**Their FIDE rating, month by month**: a curve of their standard rating (in the accent colour), rapid and blitz
+(lighter), the years under it, a month's ratings under the mouse. *Ask Lichess · Enter* asks Lichess once for the months
+it keeps (one request with the FIDE id); until then the curve has the months of the FIDE lists in your profile. It is
+kept, and completed by each FIDE list you download afterwards, a list's month never replacing one Lichess gave (*From
+Lichess, asked on …; completed by the FIDE lists you download*). A month of FIDE's calendar without a rating is a gap in
+the curve, not a slope. When Lichess does not answer, the card says so with *Try again*; *Lichess asks to wait a minute*
+means just that.
+
+What leaves the machine: the FIDE id, or the photo's address on Lichess's image server, when you click (or, with
+*always*, when a card shows); nothing else, and nothing about you.
 
 ### A player's dossier
 
@@ -2708,7 +2937,7 @@ of the right click on a name of the game list, in a game's preview or on a FIDE 
 Lichess page's *Prepare a game against* (see [Preparing a game](#preparing-a-game)). It shows in place of the page, Esc
 going back. It is made again each time it opens, from your databases as they are, in the background at a low priority
 with its progress and *Cancel* (a few seconds at most, even for a player with thousands of games in millions); nothing
-of it is kept.
+of it is kept but the sample its style is compared with and the analyses of their games, which serve again.
 
 Its games are found through each database's table of names (see [Players' names](#players-names)): all of a player's
 spellings together, in every database of yours but those of Lichess players' games (*Lichess · name*: their account's is
@@ -2721,14 +2950,14 @@ Enter keeps the choice in the tables of names, and the dossier then takes only t
 At its top: the player's title, federation, birth year and FIDE ratings when they are matched with the list, and what
 it is made of: your databases, with their games and years, and Lichess when its source is ticked. *Their games in the
 list* shows them on the Databases page; *Print…* makes the dossier a PDF of a few pages, *HTML page* a page of its own
-whose lines replay on a board (see [Exporting and printing](#exporting-and-printing)). Then four tabs (Ctrl+Page Down
-and Ctrl+Page Up go from one to the next):
+whose lines replay on a board (see [Exporting and printing](#exporting-and-printing)). Then its tabs, Alt+1 to Alt+6
+(Ctrl+Page Down and Ctrl+Page Up go from one to the next):
 
 - **Overview**: their first moves with White and their score, their answers with Black to the first moves they meet
   most, their rating over the years, their results against stronger and weaker players, their pawn structures, and
   your games against them (your names are those of *Settings › Your names*); then their last games. A click opens one
   on the Board page with the dossier as its list: Ctrl+← and Ctrl+→ go through their games, and *Back to the dossier*
-  returns;
+  returns. Under them, the places they played, on a map (see [The places played](#the-places-played));
 - **Openings**: their lines with White and with Black, by ECO code, each with its games, its wins, draws and losses,
   their score and the last year they played it. A click opens the line on the Board page, its Tree tab on their games
   alone, from their side (*Duval, Anne with White*). Below, the gaps of your repertoires against them: the lines they
@@ -2738,8 +2967,15 @@ and Ctrl+Page Up go from one to the next):
   assistant's facts name them (none under five games), a click showing those games in the list with the Structure
   search starting from their pawns; and when you reviewed games of theirs (Alt+G), their accuracy in each phase and
   where their clear mistakes fall;
+- **Their style**: their figures against the average of the databases' games, in six cards, then their score by the
+  opponents' strength, their opponents and their events (see [A player's style](#a-players-style));
+- **Their moves**: their accuracy, loss and agreement over their analysed games, where their errors fall and what they
+  cost them, and *Plays like* (see [The quality of the moves](#the-quality-of-the-moves) and [Plays like](#plays-like));
 - **Lichess**, with its source: what they play over the board and online side by side, their level online, your games
   against them on both, and your repertoires' gaps over both sources.
+
+What shows games of the dossier in the list (*Their games in the list*, a structure, a row of their style, a country)
+puts *Dossier* in place of *Databases* above the list: that button, or Escape, goes back to the dossier.
 
 *+ Lichess…* links their Lichess account to them, the link kept in the tables of names, and ticks the source: their
 games of the last year come as for a game prepared against them; a click on the source's chip takes it out, or puts
@@ -2748,6 +2984,170 @@ databases is told so, with *From a source…* and *+ Lichess…* to bring some. 
 Lichess source ticked, what preparing a game sends: their name with the filters of their games, and their public
 profile. Offline, the source shows the games of its last sync, dated. While you play them on Lichess, the dossier shows
 nothing of them.
+
+### A player's style
+
+**Their style**, the dossier's fourth tab (Alt+4, or Ctrl+K *The style of Duval*), gives statistics of a player's games,
+without an engine, each beside the average of the games of the dossier's databases: in blue what differs from it more
+than chance would explain, in grey what stays within it. It is made in the background once the dossier is, with its
+progress and *Cancel*. Its cards:
+
+- **Results and length**: their decisive games, their draws in fewer than 25 moves, the average length of their games,
+  and their wins that reached an endgame (six pieces or fewer besides the kings and pawns, as the reviews divide a
+  game);
+- **The risk**: their sacrifices per 10 games, as the *Striking* column finds them without an engine (material given,
+  two pawns or more behind after the reply and still after the next one, see [Sacrifices and
+  combinations](#sacrifices-and-combinations)); their gambits with White and opposite castling, by the Themes tab's
+  rules (see [Themes of the games](#themes-of-the-games)); their losses in fewer than 30 moves;
+- **Exchanges and the king**: both queens off the board by move 25, their first castling short or long, their king in
+  the centre at move 20 (not castled, on the d- or e-file);
+- **The endgames**: how often they reach one, their score there, and their rook, minor-piece and pawn endgames;
+- **Their repertoire**: the openings (ECO codes, as the dossier names them by their positions) that 80 % of their last
+  100 games with each colour reach, against players of the same databases with as many games; the move where their games
+  leave the known games, on average: the first after which fewer than five other games of their database reach the
+  position (its opening tree, their own other games counted); the named openings they played with a colour for the first
+  time in the last twelve months (not compared);
+- **By theme**: their score in the games of a theme of the Themes tab (*Opposite castling*, or *Isolated d-pawn, theirs*
+  when they had it), the themes whose score stands apart from their other games first, then the most met, five at most.
+
+Below them, **By the opponent's strength**: their score against opponents 200 points or more below them, 100 to 199
+below, within 100, 100 to 199 above, and 200 or more above, against the score FIDE's table expects for each game's
+rating difference (B.02 8.1.2, without its 400-point cap), with a verdict against stronger and against weaker opponents:
+*above the expected score*, *as expected*, *below the expected score*, or *too few games to say*. The bands follow each
+game's ratings rather than fixed ones: they read alike for a club player and a grandmaster, and do not mix the years a
+player was weaker with those they were stronger. Then **Their opponents and events**: those they met most, their events,
+an event's editions together (*Autumn Open · 6 times · 54 games*).
+
+Each row opens its games in the list of their database (a menu asks which when they are in several), and Escape on that
+list goes back to the dossier.
+
+**The average** is that of a sample of the databases' games at the clock: 5,000 of each speed at most, from 3 million
+games looked at at most, in an order of their own, the same at each run; the player's own games, correspondence games,
+games from a set-up position and games without moves are left out. It is weighed by the speeds and colours of the
+player's games: a blitz game of theirs is compared with blitz games, their figures with White with White's. The sample
+is made once and kept for the next dossiers of the same databases; nothing leaves the machine.
+
+**Blue or grey**: a figure is in blue when its difference from the average is larger than its margin at 95 %: a test of
+proportions for a share, a t-interval for a mean, both counting the sample's own uncertainty; the breadth of the
+repertoire against a t prediction interval of 10 to 60 players of the same databases. Under 30 games at the clock
+nothing is compared: their figures show alone. Over many games a small difference turns blue: blue says that a
+difference is not chance, not that it is large.
+
+**A score is compared with their own**: the rows that are a score (*Their score in them*, *By theme*) are compared with
+their score in their other games at the same speeds and colours (*69 %*, *other games 78 %*), not with the databases'
+average, which a strong player is above everywhere. The test is a t-interval of the difference at 95 %, each group with
+its own spread, a draw counting a half, from 30 games in each group; the row's tooltip says it, with the databases'
+average for information. A winning sacrifice's score stays against the databases': its rule makes it 100 %.
+
+While you play them on Lichess, the tab shows nothing of them, as the rest of the dossier (see [Fair play](#fair-play)).
+
+### The quality of the moves
+
+**Their moves** sums up the analysed games of many players: their accuracy, their average loss, how often they played
+the analysis's move, their blunders. It is in three places of the Chess space:
+
+- a tournament's crosstable: *Their moves*, the switch beside *Crosstable* (Alt+2); a team event's fifth tab (Alt+5), a
+  knockout's third (Alt+3);
+- the report on a database or a filter: its section *The quality of the moves*, for its ten most present players (see
+  [The report on a database](#the-report-on-a-database));
+- a player's dossier: its fifth tab (Alt+5, or Ctrl+K *Their moves: Duval*), with where their errors fall and what they
+  cost them.
+
+A line a player, ↑ ↓ choosing one: *Analysed* (*7 of 9*, their games here with an analysis); *Accuracy*, Lichess's
+formula as a game's review gives it, the mean of their games'; *Loss*, the average loss a move in hundredths of a pawn;
+*Agreement*, the share of their moves that are the analysis's first choice, over the moves an engine's analysis gives a
+best move for (a game's own evaluations give none); *?? /100*, their blunders per 100 moves (a move that loses 30 points
+of winning chances, as the review judges it, see [Analysing a whole game](#analysing-a-whole-game)); and *Plays like*
+(see [Plays like](#plays-like)). A click on a name, or **D** on the line chosen, opens their dossier.
+
+**What is analysed already serves first**: the reviews kept in your profile (the Board's, the queues', this analysis's:
+one store, so that a game analysed here opens reviewed on the Board); then a game's own evaluations (`[%eval]`:
+Lichess's analysis, a broadcast's) when they score 9 of its 10 moves at least, counted apart (*11 from their own
+evaluations*). A game with evaluations on some moves only is analysed by the engine, its own left aside. The games
+someone asked Lichess to analyse are often their worse ones: measured on Lichess's games, 0.7 to 3.8 points of accuracy
+below the same players' others. A figure read from them alone would flatter nobody. Left out: the games being played,
+without moves, of a variant or Chess960; a game in two databases counts once.
+
+**The rest is analysed here**, at your click: *Analyse the 42 games that are not · Gaia 4.5.1, 0.3 s a move, 8 cores ·
+about 12 min*, then *Start · Enter*. *Change the engine or the time…* chooses the engine (the Board's analysis engine at
+first) and the time a move: *0.3 s*, *1.3 s* or *5 s*, the review's passes up to 320,000, 1,280,000 or 5,120,000 nodes a
+position, one core each (the time said is that of a core of a thousand nodes a millisecond). It runs in the background,
+on the cores the tournaments leave as the queues do, a few games at once, with *Pause* and *Cancel*: first Maia-3's
+reading for *Plays like*, the cheaper part, then the engine's. It waits while you play a game on Lichess, and while the
+Board's analysis runs. The tables fill as the games come; each analysis stays, one a game, as a review does, and what
+was done stays after *Cancel*. One analysis serves the three places: another place's games join the one under way (*Add
+its 12 games to it*). Ctrl+K starts it too: *Analyse the games of this tournament*, *of this filter*, *of this report's
+players*.
+
+**Where their errors fall**, in the dossier, the accuracy of their moves in each case, their moves and games at the
+cursor:
+
+- *By phase*: opening, middlegame, endgame, as the review divides a game;
+- *By the position*: sharp (one move holds, or the evaluation swings from one depth to the next) or calm, measured only
+  where the Board's review measured how hard the game was (see [How hard the game was to
+  play](#how-hard-the-game-was-to-play));
+- *Against*: weaker or stronger players, 100 rating points or more apart in the game;
+- *When they are*: winning (+2.00 or more for them before their move), equal (−0.50 to +0.50) or losing (−2.00 or less);
+  the positions between are in neither.
+
+**What they cost them**: the games where they had +2.00 or more before one of their moves and did not win, and the
+points lost so (½ a draw, 1 a loss). *See them* lists them; a click opens one at the move that gave back the most from a
+winning position, the others as the Board's list (Ctrl+← and Ctrl+→).
+
+**Statistics, never a suspicion**: these figures prove nothing about how a game was played. The agreement with an engine
+depends on the engine, on its time and on the kind of positions: a strong player's agreement is high in quiet positions,
+where the good moves are plain; no threshold separates honest play from anything else; and a few games say little (under
+20, the dossier says *hints, not trends*). The agreement is shown, never interpreted, and nothing of an online game in
+progress is read.
+
+### Plays like
+
+**Plays like** estimates a player's rating from their moves: the rating at which Maia-3 (the 5M network, whichever
+network the Play page uses) finds their moves most likely, calibrated on Lichess games of known ratings (Lichess's
+database, CC0, November 2026). It is an estimate, not a measure: always with its margin at 95 %, its scale and its games
+(*≈ 2,280 ± 220, a Lichess rapid rating, on 212 games*). It needs no engine analysis.
+
+The games read: 20 at least of one speed class; standard chess from the start position, 30 plies or more; the opponent's
+rating known (Maia-3 reads a move with both players' ratings: a game without it is counted and said, left out). Blitz
+(the base plus 40 times the increment from 179 to 478 s) gives *a Lichess blitz rating*; slower games (from 479 s, or
+without a time control: over-the-board games mostly) *a Lichess rapid rating*; bullet and correspondence games are not
+estimated. A player with 20 games of both gets both lines.
+
+**Its margin**: about ± 390 in blitz; at a slower clock ± 250 at 20 games, down to ± 220 at 200 (players of one rating
+differ that much, whatever their number of games); one and a half times as wide under 1,200. Beyond the ratings measured
+(600 to 2,700 in blitz, 700 to 2,500 at a slower clock) it says the bound (*over 2,500*). **Its limits**: measured on
+online games of players who play a lot; over-the-board games, at a slower clock still, were not measured; above 2,400 it
+reads about 100 points high, and few strong players were measured at slow speeds.
+
+**The 5M**: without it, nothing falls back to the accuracy. The dossier's *Their moves* offers its download in place,
+the Play page's: 21 MB from Hugging Face, its licence the AGPL-3.0, checked on arrival, never downloaded by itself (see
+[A human-like opponent](#a-human-like-opponent)). What leaves the machine: that download, at your click; the games are
+read on the machine.
+
+In a crosstable, the column shows when a player has 20 games of one class there; else their dossier (D) gives it over
+all their games. Each side of a game costs about 4.4 s of one core (seven evaluations a move), read once and kept beside
+the game's analysis, under the network's name: another network reads them again.
+
+### The places played
+
+Where a player's games, or a database's, were played, on a map drawn by RookStudio:
+
+- in a player's dossier, a card of the *Overview*: *The places played*, their countries shaded by their games, their
+  list beside, the three with most (*France 212 · Germany 87 · Spain 40 · 9 other countries*);
+- on a database's *Tournaments* tab, *Map · M* (or **M**) puts the map in place of the list: its games by country, with
+  their games and tournaments; M again brings the list back.
+
+Ctrl+K has *The places played* for both. A country under the mouse says its games; a click on it, on the map or in the
+list, shows those games in the game list (Escape back to the dossier when it came from there).
+
+A game's country is read from its `Site`: a code at its end (*Paris FRA*, *London (ENG)*), FIDE's federations first,
+then the country codes of the map, else a country's name, in English or as the country writes it (*España*, *Schweiz*);
+else from its event's `EventCountry` tag. England, Scotland and Wales count as the United Kingdom, FRG and GDR as
+Germany; URS, TCH, YUG, SCG and INT give none, those countries being several of today's. A game whose site says no
+country (online, or a city alone) is counted apart (*42 games without a country*).
+
+The map is Natural Earth's (public domain), shipped with the program: no tile is fetched, nothing is asked online. The
+countries too small for its scale are points at their capital.
 
 ### Tournaments and crosstables
 
@@ -2758,11 +3158,15 @@ tournament and offers *Games*. Each tournament gives its system, its players, it
 and its games, *286 of 288* in orange when games are missing. The list is sorted by mean Elo; a click on a heading
 sorts it otherwise, and its filter (Ctrl+L) takes words of the event, the site or the year. A large database's list is
 made in the background with its progress (a few seconds for ten million games), and kept until the database changes.
+*Map · M* (or **M**) shows the database's games by country in place of the list (see [The places
+played](#the-places-played)).
 
 The system is guessed from the games: a round robin when each played each (a double round robin when each pair met
-twice), Swiss otherwise; *?* when it is not sure (a pair met more often than its system lets them, games missing in a
-field as small as a round robin's). Team events and knockouts are said, their crosstables for later. A click on the
-system changes it, kept for the tournament.
+twice), a team event when its games give teams that meet in matches (see [Team events](#team-events)), a knockout when
+its pairs play several games in a round (see [Knockouts](#knockouts)), Swiss otherwise; *?* when it is not sure (a pair
+met more often than its system lets them, games missing in a field as small as a round robin's). A click on the system
+changes it, kept for the tournament. Ctrl+K *Crosstable of this tournament* opens the crosstable of the tournament of
+the game chosen in the list, else of the Board's game.
 
 A click on a tournament, or Enter, opens its **crosstable** in place of the list, Esc going back; Ctrl+K opens one too
 (*Crosstable: Autumn Open*). Its players are those of the database's table of names (see
@@ -2780,7 +3184,8 @@ A click on a game opens it on the Board page, the tournament's games as its list
 crosstable*); a click on a name opens the player's dossier (see [A player's dossier](#a-players-dossier)). The
 performance and the rating change say how they were counted under the mouse. *Print…* makes the crosstable a PDF on
 landscape pages, every player listed, and *HTML page* a page of its own (see [Exporting and
-printing](#exporting-and-printing)).
+printing](#exporting-and-printing)). *Their moves*, beside *Crosstable* (Alt+1 and Alt+2), shows the players' accuracy,
+loss and agreement over the tournament's games instead (see [The quality of the moves](#the-quality-of-the-moves)).
 
 Above the crosstable, a line for each thing wrong with the data, with what fixes it:
 
@@ -2801,7 +3206,69 @@ A followed broadcast has its crosstable too: *Crosstable*, beside the standings 
 place of the boards (*The mosaic*, or Esc, brings them back). It is made of the rounds RookStudio follows and of those
 it kept in the *Broadcasts* database: ● a game being played (a click follows it on the Board page), · a game to come,
 the points, the games played and the rating change so far. Lichess's own standings stay beside it, and nothing more is
-asked of Lichess for it; a team broadcast keeps Lichess's team standings.
+asked of Lichess for it; a team broadcast keeps Lichess's team standings, beside a team event's or a knockout's tabs
+when its games make one.
+
+### Team events
+
+A tournament whose games give their players' teams (`WhiteTeam` and `BlackTeam`) and make matches, two teams meeting on
+two boards or more in a round, each meeting no other team in that round, is a **team event**: the list of tournaments
+says *team event*, and a click on it, or Enter, opens its crosstable in place of the list, Esc going back. An open whose
+games give the players' clubs makes no matches and stays a Swiss; a team event read wrongly is put right by a click on
+its system, as for the others (see [Tournaments and crosstables](#tournaments-and-crosstables)). The teams' spellings
+are brought together as the players' are.
+
+A game's board is its `Board` tag, else read from its round (*5.2*: round 5, board 2), counted from the match's first
+board when the boards run on over the round (*3.5* to *3.8* for a second match of four boards); a game without a board
+takes the first one left. A match whose results are not all known is decided only when its lead is larger than the games
+missing.
+
+Its crosstable has four tabs, Alt+1 to Alt+4, and for a database's tournament a fifth, *Their moves* (Alt+5, see [The
+quality of the moves](#the-quality-of-the-moves)):
+
+- **Teams**: the standings, by match points (2 a match won, 1 drawn, 0 lost; other programs call them team points), then
+  board points (the points of the team's games, also called game points), then the teams' Sonneborn-Berger (each
+  opponent's match points times the board points scored against it, the Olympiad's rule without its cut); a tie left
+  shares its places, and *?* stands for a match not decided yet. The team chosen, by a click or the arrows, shows its
+  matches round by round and its players with their games, points and performance; a click on a match opens it in
+  *Matches*;
+- **Matches**: round by round, each match's games board by board, the first team (White on the first board) on the left,
+  a dot for each player's colour; Enter or a click opens the game on the Board page, the tournament's games as its list;
+- **Boards**: each board's players, the best performance first (FIDE's, over their games against rated opponents);
+- **Players**: the players' crosstable round by round (*4b½*: against number 4, with Black, a draw), with their team.
+
+A click on a player's name opens their dossier. The games without two teams are left out and said (*3 games without a
+team, left out of the crosstable*), *See them* showing them in the list; they stay in the players' crosstable. *Print…*
+and *HTML page* give the standings, the matches board by board, the boards and the players' crosstable (see [Exporting
+and printing](#exporting-and-printing)). A followed broadcast whose games make a team event shows the same tabs,
+Lichess's own team standings staying beside.
+
+### Knockouts
+
+A tournament whose pairs play several games in a round is a **knockout**: the list of tournaments says *knockout*, and
+its crosstable opens in place as the others do. A match is the games of two players in a round. Its parts are its time
+controls, a shorter one a tie-break (*Classical games*, *Rapid tie-break*, *Blitz tie-break*), else its main games and a
+sub-round's (*3.1.3* after *3.1*), then an armageddon, told by the word *armageddon* in its event or its round, or by
+the clocks (White's first clock half a minute and a tenth above Black's: the games must give their `[%clk]`).
+
+Who goes through, in that order: the player ahead in the first part that is not level; else Black of an armageddon
+drawn; else the one who plays a later round (*plays the next round*). A player whose first match comes after the first
+round has a *bye* in the rounds before it, which also covers a match whose games are not in the database (*No game in
+this round: a bye, or its games are not in the database.*); a match with results missing is *not finished*, a match
+level without more games *level, not decided*.
+
+Its crosstable has two tabs, Alt+1 and Alt+2, and for a database's tournament a third, *Their moves* (Alt+3, see [The
+quality of the moves](#the-quality-of-the-moves)):
+
+- **Bracket**: a column a round (*Quarter-finals*, *Semi-finals*, *Final* when the matches halve each round, else *Round
+  3*), a card a match with each part's score, the player through in green. ↑ ↓ choose a match in the round, ← → go to
+  the match its players come from or go to, and a click chooses one too. Under the bracket, the match chosen: who goes
+  through and how, each part with its score and its games (*game 1*, *game 2*…), a click opening one on the Board page;
+  Enter opens its first game;
+- **Players**: the players' crosstable round by round, with their tie-break games.
+
+The games whose round tells nothing are left out of the bracket and said, *See them* showing them. *Print…* and *HTML
+page* give its rounds match by match. A followed broadcast whose games make a knockout shows the same tabs.
 
 ### Tie-breaks, performance and rating change
 
@@ -2839,7 +3306,8 @@ to the next); the list follows each criterion as it is typed:
   and capitals aside), games *With* comments, variations or a symbol chosen in the list, the annotator and the round,
   the moves at least and at most, the *Average Elo* of the two players at least, *Upsets* (the lower-rated player won by
   at least so many points, 200 at first), and the material *At the end* (a rook, queen, minor-piece or pawn endgame,
-  opposite-coloured bishops); *Damaged games only*;
+  opposite-coloured bishops); the *Theme* of the games, found by the program or yours, with how the side that had it did
+  (see [Themes of the games](#themes-of-the-games)); *Damaged games only*;
 - **Position**: the Board page's position, or one set up (*Set up the pieces…*): its games are found in the
   background, those that cannot reach it (their pawns, their material) left out without being replayed; *Between
   moves* and *In the variations too* (those written in annotated games, a game found there opening where its variation
@@ -3126,7 +3594,8 @@ but the games. Any .7z of PGN files can be imported, or dropped on the page, the
 A database's ⋯, beside its buttons on the Databases page, or a right click on it in the list, opens its maintenance in
 place of the page, in four parts: *Duplicate games*, *Players' names*, *What the games say*, *Check and compact*; Esc
 comes back. Ctrl+K has
-*Duplicate games*, *Players' names*, *FIDE's rating list*, *Check the database* and *Compact the database*. Each long
+*Duplicate games*, *Players' names*, *FIDE's rating list*, *FIDE list* (the list browsed), *Fill in the ECO and the
+opening…*, *Check the database* and *Compact the database*. Each long
 task runs in the background at a low priority, with its progress and *Cancel*, the database read all along: a
 tournament beside it loses no time. Ctrl+Z undoes the last merge, the last players brought together, or the damaged
 games set aside. A database another program writes to is open read-only: its maintenance waits until that program
@@ -3185,6 +3654,18 @@ does not have (the 31st of April). A player twice in one round of an event (said
 itself; each line's number opens the game alone. *Apply the … fixes ticked* writes them in the background, Ctrl+Z
 undoing them; *Copy the report* puts the findings in the clipboard.
 
+### The ECO and the opening filled in
+
+*What the games say* has a card of its own, *The ECO and the opening name filled in*. *Fill in the ECO and the opening…*
+(also in Ctrl+K) finds in the background the games without an ECO code or an opening name, and names each by its
+positions with Lichess's table of openings (CC0): the last named position among its first 40 plies, whatever the move
+order that reached it. Nothing is written before its preview: the games without them, those found, a few of them as they
+will read (*Game 12: B90 · Sicilian Defense: Najdorf Variation*), and those left aside, with fewer than four moves, from
+a set-up position, or reaching no named position. *Write into the headers · Enter* writes only what each game lacks (a
+game that has its ECO code gets its name alone), in the background with its progress and *Cancel*; a version of the
+database is kept before (see [Backups and versions](#backups-and-versions)), and Ctrl+Z undoes it all at once. *Cancel ·
+Escape* leaves without writing anything.
+
 ### FIDE's rating list
 
 FIDE publishes its rating list each month, about two million players: their FIDE ids, names, federations, titles,
@@ -3194,7 +3675,36 @@ MB), where it stays, never sent anywhere; *A file already downloaded…* reads o
 where it stopped (*Resume*). Each month after, the Home page says that a new list is out, with *Take it*: it is never
 taken without your click. *Look for a newer list* asks again; *Remove it* takes the list out of your profile, the
 players brought together staying as they are. A list whose columns changed is refused, the list before staying in
-service, with *Report it*. What leaves the machine: the request for the file, when you download it.
+service, with *Report it*. When a new list replaces the one kept, the one replaced is kept in short (about 5 MB) for the
+changes of a month, and the FIDE cards' rating histories take the new list's month (see [FIDE's list
+browsed](#fides-list-browsed) and [A player's photo and FIDE history](#a-players-photo-and-fide-history)). *Browse*
+shows its players ranked. What leaves the machine: the request for the file, when you download it.
+
+### FIDE's list browsed
+
+*Browse*, beside FIDE's rating list on the *Players' names* part of the maintenance (or Ctrl+K *FIDE list*), shows the
+list in place of the page, Escape going back (see [FIDE's rating list](#fides-rating-list)): *FIDE's list of November
+2026*, its active players rated at the speed chosen, the highest first. The chips choose who:
+
+- your federation, or *All federations*: yours is the one chosen with ▾ (kept in your profile), else that of your names
+  (*Settings › Your names*) when the list has one player of that name, else France;
+- *Women*;
+- *Juniors (20 and under)*, *Seniors (50 and over)*, *Seniors (65 and over)*, by FIDE's rule on the birth year: the
+  list's year less the year of birth;
+- *The biggest rises*: the change since the month before, those not rated then left out.
+
+The speed's menu ranks *Standard*, *Rapid* or *Blitz*. The columns: *Rank*, *Name*, *Title*, *Born*, the three ratings
+(the speed ranked in full, the others greyed, *–* none) and *Month*, the change since the list before at the speed
+ranked (*new* for a player not rated then, *–* while no month before is kept). The month before is kept in short (about
+5 MB, the ratings of each player rated) when the next list you download replaces this one: *Month* and the rises come
+then. Each chip's rows are made in the background, in a few hundredths of a second for FIDE's 800,000 rated players.
+
+↑ ↓, Page Up, Page Down, Home and End go through the rows. **Enter** opens the player's FIDE card from the list, nothing
+asked (its photo and history are then asked as on any card, see [A player's photo and FIDE
+history](#a-players-photo-and-fide-history)); **D** opens their dossier when your databases have games of theirs: by
+their FIDE id in a table of names, by their name as the list writes it, or by a name their FIDE card was confirmed for.
+**Ctrl+F** finds a name, letters in any case and accents aside; Escape empties it, then leaves. Nothing leaves the
+machine.
 
 ### Checking and compacting
 
@@ -4463,8 +4973,9 @@ which RookStudio used before.
   from. *At your level*, under the slider, sets it to your rating against engines to the nearest 50 (else your Lichess
   rapid rating, else 1500) and follows it after each counted game; moving the slider leaves it (see [Your rating against
   engines](#your-rating-against-engines)). Since it does not search, the time control makes it neither stronger nor
-  weaker. A game against Maia-3 does not count for your rating against engines for now: measured against engines, it
-  does not play at the rating it is given.
+  weaker. A game against Maia-3 counts for your rating against engines at its strength measured against engines, not at
+  the rating it is given: set to 1900, the 5M counts for 1440 (see [Your rating against
+  engines](#your-rating-against-engines)).
 - **Its opponent's rating**: Maia-3 also takes the rating of the player it faces, and plays differently against a
   stronger one. It is given yours: your rating against engines, else your Lichess rapid rating, else the same as its
   own; the card says which.
@@ -4487,8 +4998,9 @@ which RookStudio used before.
 - **Maia 1's networks**: the nine networks of 1100 to 1900 that an earlier version downloaded are no longer used. The
   engine picker's card says so; *Remove them…* shows their files and size, and *Move them to the trash* moves them
   there, where they can be put back from. Your games against *Maia 1500* stay as they are, those counted in your rating
-  too; a game kept against Maia 1 goes on with Maia-3 at the same rating, no longer counted, and so does a tournament
-  begun with Maia 1, its card saying it once.
+  too, at their setting. A game kept against Maia 1 goes on with Maia-3 at the same rating, and so does a tournament
+  begun with Maia 1, its card saying it once; a game that counted when it began still counts, at Maia-3's measured
+  strength.
 - **In the game**: its openings as chosen (*Its own*: the moves of players of its rating from the first move). Offered a
   draw, it takes it when it expects less than about a third of the point, or no better than even once 20 moves are
   played. It never ponders. The game card says *Against Maia-3 1500 · like a player of 1500*; the game's `Strength` tag
@@ -4498,8 +5010,9 @@ which RookStudio used before.
   1500*, the share of the players of the Play page's rating who would play each candidate (*46 %*: 46 % of the players
   of 1500 would play it), once Maia-3 is in your profile (see [Practical moves](#practical-moves)). Practical chances
   weigh your replies with it (see [Practical chances](#practical-chances)), and a tournament of your own takes Maia-3 at
-  any rating among its players (see [A tournament of your own](#a-tournament-of-your-own)). Chess960 and the variants
-  turn it off: it learnt from standard games.
+  any rating among its players (see [A tournament of your own](#a-tournament-of-your-own)). A player's *Plays like*
+  reads their moves with the 5M (see [Plays like](#plays-like)). Chess960 and the variants turn it off: it learnt from
+  standard games.
 
 Ctrl+K *Play against a human-like opponent* opens the Play page with it. What leaves the machine: the file downloaded,
 at your click; nothing during a game.
@@ -4690,7 +5203,8 @@ history ›*.
 (*Gaia 4.5.1 counts for 1500, the Elo it is set to (UCI_Elo).*); when it cannot, it is greyed and says why (*Not
 counted: a game with a handicap.*). A game counts when:
 
-- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`);
+- its opponent has a declared strength: an engine set by its Elo (`UCI_Elo`), or Maia-3 at a rating, which counts for
+  its strength measured against engines (below);
 - it is played from the initial position, as it comes: no goal, no handicap (its openings from a book or a database are
   fine);
 - both sides have the same time control, 3 minutes a player at least, measured as the time for 40 moves: the base plus
@@ -4698,17 +5212,31 @@ counted: a game with a handicap.*). A game counts when:
   times): 3 + 0 counts, 2 + 1 does not;
 - it ends with a result: mate or a draw by the rules, your resignation, a draw agreed, a loss on time on either side.
 
-Not counted: an engine at full strength or at nodes a move (its strength is not known on your scale), Maia-3 for now,
-practical chances, tactics left, a goal, a handicap, unequal time controls, a side without a clock, Chess960, another
-start (the Board's position, a pawn game), a variant, a game stopped, an engine that stops or plays an illegal move, a
-game where you did not move; nor ever a game on Lichess.
+Not counted: an engine at full strength or at nodes a move (its strength is not known on your scale), a model of
+Maia-3 that RookStudio does not name (a file other than its 5M and 23M: not measured), practical chances, tactics left,
+a goal, a handicap, unequal time controls, a side without a clock, Chess960, another start (the Board's position, a pawn
+game), a variant, a game stopped, an engine that stops or plays an illegal move, a game where you did not move; nor ever
+a game on Lichess.
 
-**Maia-3's games do not count for now** (*Not counted for now: against engines, Maia-3 does not play at the rating it is
-given. Its games will count once its strength on that scale is measured.*): measured against an engine set by its Elo,
-Maia-3 set to 1100, 1500 and 1900 played at about 1270, 1320 and 1460, so that counting it for its rating would put a
-wrong number on yours. A game against an engine set by its Elo counts. Your games counted against Maia 1 by an earlier
-version stay in your rating; a game kept against Maia 1, counted when it began, goes on with Maia-3 not counted, its
-aids then those of the Play page.
+**Maia-3 counts for its strength measured against engines**, not for its rating, which is a Lichess one (*Maia-3 at
+1900 plays like players rated 1900; your game counts for 1440 against engines (its strength measured against an engine
+set by its Elo).*). Each setting of each model played 100 games against Gaia 4.5.1 set by its Elo, at 15 + 10; the
+table counts linearly between the settings measured, rounded to 10, and again between two of its columns for a setting
+by 50:
+
+| Maia-3 set to | 600 | 1100 | 1500 | 1900 | 2200 | 2600 |
+|---|---|---|---|---|---|---|
+| The 5M counts for | 600 | 1230 | 1330 | 1440 | 1530 | 1570 |
+| The 23M counts for | 600 | 1260 | 1360 | 1510 | 1610 | 1610 |
+
+Each value is known to within 40 to 50 points, 100 below 1100. Above 2200 a higher setting adds little: Maia-3 does not
+search, and tops out near 1600 against engines. Stockfish set by its Elo rates it 80 to 180 points lower: these are
+strengths on Gaia's scale, as the engines' Elo are on their authors'. The model counted is the one that plays (the 5M
+while none is downloaded). The value counted is kept with the game when it ends, so that a later table does not rewrite
+your rating. The games played against Maia-3 while an earlier version did not count it stay not counted, a game kept
+from then included; your games counted against Maia 1 by an earlier version stay in your rating at their setting, and a
+game kept against Maia 1, counted when it began, is played on by Maia-3, counted at the table for the model that plays
+its end.
 
 **Ticked, the aids are locked** for the game: no takeback, no hint, no warning before a losing move, no remarks, no
 *Show them*. The handicap's card greys them (they come back when it is unticked); Ctrl+Z, Alt+H and Ctrl+K say so
@@ -4717,11 +5245,11 @@ game, and the pause hides the board (see [The game against an engine](#the-game-
 keeps the game for the next launch, still counted; *Stop* ends it without a result, not counted.
 
 **The scale** is Glicko-2, as your puzzle rating: it starts at your Lichess rapid rating when an account is linked, else
-at 1500, ± 350, and the *±* says how sure it is, wide during the first games. Each game counts against the opponent's
-declared strength, ± 50. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against
+at 1500, ± 350, and the *±* says how sure it is, wide during the first games. Each game counts against what the
+opponent counts for, ± 50. An engine set to 1500 is not a player of 1500 (its scale is its authors', measured against
 other engines): so the rating reads *against engines*, apart from your other ratings. It is computed again from the
 games of the profile's `play/games.jsonl`; nothing is sent, and no account is needed. A counted game is saved with
-`WhiteElo` and `BlackElo`: your rating before it, and the opponent's strength.
+`WhiteElo` and `BlackElo`: your rating before it, and what the opponent counted for.
 
 **At your level**, a chip of the strength card (*At your level · 1540*), sets the engine's `UCI_Elo` to your rating,
 within the range the engine plays (the card says so when your rating is beyond it), and follows your rating after each
@@ -4731,16 +5259,17 @@ rating to the nearest 50. Without a rating yet, it takes your Lichess rapid rati
 **The history**, from *The history ›*, Home's tile, the end of a counted game or Ctrl+K *Your rating against engines*,
 takes the place of the page: the rating, its ±, the games counted, won, drawn and lost, the change in 30 days; a chart
 over *30 days* or *all time*, a mark for each game (won in blue, drawn in grey, lost in orange), its details at the
-cursor; a click on a mark, or the arrows then Enter, opens its game on the Board; the last counted games, a click on a
-row opening its game; *What counts*, *The scale* and *At your level* (*Choose it · 1540*). Escape, or *‹ The Play page*,
-goes back.
+cursor; a click on a mark, or the arrows then Enter, opens its game on the Board; the last counted games (*Gaia 4.5.1
+at 1550*, *Maia-3 1900, counted for 1440*), a click on a row opening its game; *What counts*, *The scale* and *At your
+level* (*Choose it · 1540*). Escape, or *‹ The Play page*, goes back.
 
 At the end of a counted game, *1529 (−16)* under the result, with the ± and what the opponent counted for; under the
 level's games, the rating after it and *At your level · 1529* for the next game. From 5 counted games, the Home page has
 a tile **Against engines**, beside the Lichess ratings (else alone): the rating, the games, the curve of the last twenty
 and the change in 30 days, a click opening the history. Ctrl+K *Play a counted game at your level* sets an engine by its
-Elo at your level (in place of Maia-3, practical chances or tactics left, which do not count) and starts the game,
-unless something else of the choice keeps it from counting: the Play page then says what.
+Elo at your level (in place of practical chances or tactics left, which do not count, and of Maia-3, which counts but
+tops out near 1600 against engines) and starts the game, unless something else of the choice keeps it from counting:
+the Play page then says what.
 
 ### Playing a position
 
@@ -4899,8 +5428,8 @@ pace, theirs among themselves played in the background. Ctrl+K *Start a tourname
 - **The rules**: chess, Chess960 (a start a round, at random or by its number, the same for every game of the round), or
   a variant, which every opponent must play (Maia-3 knows chess only), see [Chess variants](#chess-variants).
 - **The count**: *Count your games for your rating (without aids, as on the Play page)*, ticked, each game counts as a
-  counted game of the Play page does, against its opponent's declared strength, your games against Maia-3 aside for
-  now (see [Your rating against engines](#your-rating-against-engines)); unticked, your games have the Play page's
+  counted game of the Play page does, against its opponent's declared strength, Maia-3 at its strength measured against
+  engines (see [Your rating against engines](#your-rating-against-engines)); unticked, your games have the Play page's
   aids. Your games are played with the engines' own openings, without handicap or goal.
 
 **The tournament** then has its card in the part, with a chip for each tournament (*Tournament of December · round 3 of
@@ -4910,7 +5439,8 @@ pace, theirs among themselves played in the background. Ctrl+K *Start a tourname
   players now play as Maia-3, at the same ratings;
 - **the next game**: *Round 3: your turn, against Maia-3 1600, with White* and *Play · Enter* (*Back to it*, or *Resume*
   for a game kept); what the round waits for (*the 2 other games of the round are finished (0-1, ½-½); round 4 starts
-  after yours*); whether it counts (*Counted for your rating.*); the engines' games under way;
+  after yours*); whether it counts (*Counted for your rating.*, or against Maia-3 *Counted for your rating: Maia-3 at
+  1600 counts for 1360 against engines.*); the engines' games under way;
 - **the standings**: place, player, strength, points, games, wins, draws and losses, *SB*, and *BH* in a Swiss: ranked
   by points, then Sonneborn-Berger, then the games among those tied; in a Swiss, by points, then Buchholz, then
   Sonneborn-Berger;

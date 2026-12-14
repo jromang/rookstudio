@@ -325,6 +325,7 @@ void App::drawTournamentList(std::size_t database) {
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("The places played: the database's games by country, from their sites, on a map "
                                    "drawn by RookStudio (nothing asked online)."));
+    ui::topic(guide::topics::PlacesPlayed);
     if (tournaments_map_) {
         drawTournamentsMap(database);
         return;

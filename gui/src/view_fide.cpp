@@ -303,6 +303,7 @@ void App::drawFidePhoto(FideAsk& a) {
         const float scale = std::min(side / static_cast<float>(pic->width), side / static_cast<float>(pic->height));
         const ImVec2 size(static_cast<float>(pic->width) * scale, static_cast<float>(pic->height) * scale);
         ImGui::Image(ImTextureRef(pic->texture), size);
+        ui::topic(guide::topics::FidePhotoHistory);
         // Its credit under it, as Lichess gives it.
         ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + side);
         ImGui::TextDisabled("%s",
@@ -316,6 +317,7 @@ void App::drawFidePhoto(FideAsk& a) {
     ImGui::PushID("fide_photo");
     const bool clicked = ImGui::InvisibleButton("##photo", ImVec2(side, side)) && can;
     const bool hovered = ImGui::IsItemHovered();
+    ui::topic(guide::topics::FidePhotoHistory);
     ImGui::PopID();
     dl->AddRectFilled(at, ImVec2(at.x + side, at.y + side), alpha(ui::ACCENT, hovered && can ? 48 : 26), px(6));
     // Its dashed border.

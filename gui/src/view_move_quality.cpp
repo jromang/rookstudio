@@ -890,7 +890,7 @@ void App::drawDossierMoves() {
                 cellChip(TR("endgame"), f.phase[2]);
                 line(TR("By the position"),
                      TR("Sharp: one move holds, or the evaluation swings from one depth to the next; calm: several "
-                        "hold (the Review tab's difficulty, #202). Measured where the Board's review measured how hard "
+                        "hold (the Review tab's difficulty). Measured where the Board's review measured how hard "
                         "the game was."));
                 if (f.sharp_games > 0) {
                     cellChip(TR("sharp"), f.sharpness[0]);

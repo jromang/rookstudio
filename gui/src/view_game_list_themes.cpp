@@ -295,6 +295,7 @@ bool App::drawFileTheme() {
     ImGui::SetNextItemWidth(-1);
     ImGui::InputTextWithHint("##file_theme_text", TR("A theme of yours, or a new one's name"), f.text.data(),
                              f.text.size());
+    ui::topic(guide::topics::YourThemes);
     const std::string typed = study::foldText(f.text.data());
     std::vector<uint32_t> rows;
     for (const auto& t : own.themes)
@@ -315,6 +316,7 @@ bool App::drawFileTheme() {
     const bool enter = ImGui::IsKeyPressed(ImGuiKey_Enter, false) || ImGui::IsKeyPressed(ImGuiKey_KeypadEnter, false);
     if (enter && !rows.empty()) to = rows[static_cast<std::size_t>(f.row)];
     ImGui::TextDisabled("%s", TR("↑↓ choose · Enter files · Escape leaves"));
+    ui::topic(guide::topics::YourThemes);
     if (to != 0 || (enter && fresh)) {
         const auto ids  = f.ids;
         const auto name = std::string(f.text.data());

@@ -1120,6 +1120,7 @@ void App::drawFideListCard() {
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", TR("Its players ranked, in place: your federation or all, women, juniors, seniors, "
                                        "the biggest rises (Ctrl+K “FIDE list”)."));
+        ui::topic(guide::topics::FideBrowse);
         ImGui::SameLine();
         if (ImGui::SmallButton(TR("Look for a newer list"))) startFideList();
         ImGui::SameLine();

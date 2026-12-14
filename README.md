@@ -73,6 +73,12 @@ your Lichess account and your games in progress there, and what the day's traini
   brought together, with FIDE's rating list downloaded on a click; what the games say against themselves (a result
   the final position contradicts, a date that cannot be); a database checked and compacted. Ctrl+Z undoes each. A
   database is renamed, backed up in one `.zip`, and kept as a version before an import or a compaction.
+- The themes of a database's games, found by RookStudio from the moves alone (an attack on the king, a winning
+  sacrifice, the isolated d-pawn, a minority attack, opposite-coloured bishops, a rook endgame… eighteen in all), with
+  their scores, and a tree of themes of your own (Ctrl+T files the chosen games); the ECO and the opening filled in
+  from the positions.
+- Texts kept with a database: an introduction shown above its list, and articles with diagrams and links to its games,
+  written in place beside their preview, printed and exported with the games.
 - The tournaments of the profile and the PGN file on the Board are read as databases, without a copy.
 
 ![The search panel on 121,228 online games of invented players: the sacrifice on h7, found in 29 games, each listed at
@@ -194,7 +200,8 @@ Everything here is optional, and each request is said where you choose it.
   the assistant hidden until the end. A game left when RookStudio closes waits for you; at its end, its review, a
   rematch, and your results against that engine at that level.
 - Classical time controls (several periods, a delay, a fixed time a move), the pause and Move now; a human-like
-  opponent at any rating from 600 to 2600 (Maia-3, computed by RookStudio itself), an engine that plays for practical
+  opponent at any rating from 600 to 2600 (Maia-3, computed by RookStudio itself, its games counted at the strength
+  measured against engines), an engine that plays for practical
   chances or leaves you tactics to find, and one that talks during the game; a rating of your own from the games you
   count; Chess960 and Lichess's seven variants against an engine that plays them (Fairy-Stockfish offered when none
   does); a tournament of your own among engines, theirs played in the background while you play yours.
@@ -251,10 +258,15 @@ and checked against the review's facts](docs/screenshots/study-review.png)
   held to those figures.
 - A player's dossier: their openings with White and with Black, their rating over the years, their pawn structures,
   your games against them, and the lines your repertoires leave unanswered against them; with their Lichess games
-  beside, to prepare a game.
-- The crosstable of a tournament of a database, or of a broadcast followed: round robin or Swiss, FIDE's tie-breaks, the
-  performance and the rating change, and what is wrong with the data (a game missing, a player under two names, games
-  come twice), each with its fix.
+  beside, to prepare a game. Their style, as statistics against the average of the same games (what stands out beyond
+  chance), their moves' accuracy and where their errors fall, an estimate of the rating they play like, and the places
+  they played on a map that comes with the program.
+- The crosstable of a tournament of a database, or of a broadcast followed: round robin, Swiss, team events (match
+  points, then board points) and knockouts (tie-breaks and armageddon), FIDE's tie-breaks, the performance and the
+  rating change, the players' accuracy from one analysis in the background, and what is wrong with the data (a game
+  missing, a player under two names, games come twice), each with its fix.
+- FIDE's rating list browsed in place (a federation, women, juniors, seniors, the biggest rises), a player's FIDE
+  rating month by month and their photo, asked of Lichess only when you click.
 - Export: a page of HTML in one file, which replays the game offline, on a phone too; a diagram in PNG or SVG
   (Ctrl+Shift+C copies it); an animated GIF; a PDF made by RookStudio, its text selectable, to print; a PGN with the
   players' names as the database's table of names writes them. Repertoires, dossiers, reports and crosstables print
@@ -562,9 +574,12 @@ RookStudio comes in previews, each a step of the plan:
 - Preview 16: Maia-3, a human-like opponent at any rating from 600 to 2600, in place of Maia 1; the opponent's moves
   said aloud, in eight languages, a man's or a woman's voice; the rail folded away by a click on its logo; downloads
   from Hugging Face mended; the likelihood of superiority rounded once; a native Windows build in MSYS2.
+- Preview 17: reports and players (the themes of the games, texts kept with a database, team events and knockouts, a
+  player's style and the quality of their moves, "Plays like", FIDE's list browsed, a player's FIDE history and photo,
+  the places played on a map); Maia-3's games counted for your rating; every move said aloud again.
 
-Next, the Chess space's other batches of features, a preview every few batches: reports and players, export, the
-assistant, then events, more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the
+Next, the Chess space's other batches of features, a preview every few batches: export, the assistant, then events,
+more electronic boards, voice input and the commentary read aloud. Alongside, what testers report; the
 assistant's comments in the six other languages of the interface, which needs phrasebooks for each and a new training of
 its model; more of Lichess (the token's permissions, bookmarks synced both ways, notes on players). Then 1.0, when
 RookStudio replaces fastchess-gui: a last fastchess-gui release pointing here, and its repository archived.

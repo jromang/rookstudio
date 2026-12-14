@@ -584,6 +584,35 @@ priority on Windows, the utility class on macOS), and so does every thread the l
 readers and workers, the opening tree's, the searches', the lists'. The window starts the study's long work from such a
 thread, so that the engines of a running tournament, processes of their own, keep the machine first.
 
+## The themes of the games (#162)
+
+`classifyGame` (`themes.hpp`) finds eighteen themes in a game from its moves alone, replayed once on the databases' board
+(`scan_board.hpp`): each position's men counted, its pawns read for the formations (the commentary's Carlsbad, Maroczy,
+hedgehog and isolani, written again on bitboards: `commentary/` is above `study/`), the pieces around each king attacked
+(the attack sets of chess.hpp), the castlings played; then the material at each position read back for the sacrifices
+and gambits. Each rule holds for some plies in a row inside a window of plies (`theme_rule`), and is said in one
+sentence by the window (`gui/src/theme_labels.cpp`), the numbers the same. Kept beside the database as its table of
+names is: `themes-NNNNNN.bin` (8 bytes a game: White's themes, Black's, and a bit "looked at"; the versions of the games
+replaced when they were looked at) and the user's tree, `own-themes-NNNNNN.json`, both named in the manifest and
+committed with it (`Database::setFoundThemes`, `setOwnThemes`), left out by `clear()`. A game is looked at again when its
+version changed (a replace, an undo, a compaction), when it was not yet (an import), and every game when `THEME_RULES`
+changed. `ThemeFinder` runs on threads of its own at the lowest priority, its work readable as it goes, and commits once
+at its end (or when cancelled, what it found).
+
+Measured on 2026-12-14 on the Lichess month of January 2013 (CC0, 121 332 games), beside other work that kept the
+machine's load near 22 of its 32 threads (`fcg-study-bench themes`): 165 000 games a second on one thread (0.73 s),
+562 000 on 4 (140 000 a thread); a database of 5 million games takes about half a minute of one core. The share of each
+theme there (amateur games, mostly blitz): the attack on the king 3.2 %, opposite castling 11.7 %, a winning sacrifice
+6.1 %, a gambit 5.0 %, the isolated d-pawn 1.8 %, Carlsbad 2.0 %, Maroczy 0.33 %, the hedgehog 8 games, the minority
+attack 0.31 %, the bishop pair 17.3 %, opposite-coloured bishops 9.9 %, a fianchetto 29.5 %, an open centre 12.8 %, a
+closed one 4.0 %, a middlegame without queens 9.3 %, rook, minor-piece and pawn endgames 7.9, 4.5 and 4.3 %. The side
+that had the attack on the king scored 75 %, the bishop pair 58 %, a gambit 43 % (White 52.8 %). The first rules found
+the blunders of these games as well: a sacrifice was any capture or check its side stayed two pawns behind after and won
+the game (17.6 %), a gambit any pawn or two behind in the first ten moves (17.2 %), the isolated d-pawn any d-pawn without
+a c- or e-pawn (9.5 %), a middlegame without queens any one with the pieces left (17.8 %); a sacrifice now needs a check
+within two of its side's moves and the game won within twenty, a gambit a pawn pushed and taken at once, the isolani
+the commentary's (d4 against no d-pawn), the queenless middlegame the material even.
+
 ## Benchmark
 
 `fcg-study-bench` measures the store on real files. It is built with `-DFCG_STUDY_BENCH=ON` and never runs in the CI:
@@ -605,6 +634,7 @@ build/fcg-study-bench compact <database>                       # compacted in pl
 build/fcg-study-bench fide <players_list.zip> <list.bin>       # FIDE's list read into RookStudio's file
 build/fcg-study-bench fide-names <database> <list.bin>         # the database's players matched with the list
 build/fcg-study-bench merge <database> [N]                     # N games of 80 moves or more merged into another
+build/fcg-study-bench themes <database> [--threads N]          # the themes of every game found, the share of each
 build/fcg-study-bench maia <network.pb.gz> <games.pgn> BAND [N] # a Maia network's moves against the moves played
 ```
 

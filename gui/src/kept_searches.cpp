@@ -13,6 +13,7 @@
 #include "profile_entries.hpp"
 #include "search_fields.hpp"
 #include "storage.hpp"
+#include "theme_labels.hpp"
 
 namespace fcg {
 
@@ -96,7 +97,9 @@ nlohmann::json keptSearchJson(const KeptSearch& k) {
               {"position_from", text(f.more.position_from)},
               {"position_to", text(f.more.position_to)},
               {"pattern_from", text(f.more.pattern_from)},
-              {"pattern_to", text(f.more.pattern_to)}}},
+              {"pattern_to", text(f.more.pattern_to)},
+              {"theme", f.more.theme},  // #162
+              {"theme_outcome", f.more.theme_outcome}}},
             {"character",
              {{"set", f.character.set},
               {"wings", f.character.wings},
@@ -206,6 +209,8 @@ KeptSearch keptSearchFrom(const nlohmann::json& j) {
         set(o.position_to, str("position_to"));
         set(o.pattern_from, str("pattern_from"));
         set(o.pattern_to, str("pattern_to"));
+        o.theme         = str("theme");  // #162
+        o.theme_outcome = number("theme_outcome", 0, 0, 2);
     }
     if (const auto c = j.find("character"); c != j.end() && c->is_object()) {
         auto& o           = f.character;
@@ -296,6 +301,10 @@ std::string App::keptSearchName(const SearchFields& f) const {
     }
     if (f.structure.set)
         add(f.structure.said.empty() ? std::string(TR("a pawn structure")) : trf("structure {}", f.structure.said));
+    if (const auto t = study::themeOfKey(f.more.theme))
+        add(themeName(*t));  // #162
+    else if (!f.more.theme.empty())
+        add(TR("a theme of yours"));
     if (f.damaged) add(TR("damaged games"));
     return name.empty() ? std::string(TR("A search")) : name;
 }
@@ -311,7 +320,7 @@ void App::applyKeptSearch(std::size_t index) {
     // The tab of its first criterion.
     const auto& f    = db_search_;
     const bool heads = f.player[0] || f.opponent[0] || f.event[0] || f.year_from[0] || f.year_to[0] || f.eco_from[0] ||
-                       f.eco_to[0] || f.elo_min[0] || f.result || f.damaged;
+                       f.eco_to[0] || f.elo_min[0] || f.result || f.damaged || !f.more.theme.empty();
     const bool material = std::any_of(f.material.begin(), f.material.end(), [](const auto& m) { return m[0] != 0; });
     const bool pattern  = !f.language.empty() ||
                           std::any_of(f.pattern.begin(), f.pattern.end(), [](int8_t v) { return v >= 0; }) ||

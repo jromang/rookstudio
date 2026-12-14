@@ -59,6 +59,12 @@ struct Filter {
     uint16_t upset       = 0;
     // The games of one rules (#215): standard chess, Chess960 or one of Lichess's variants; none for any.
     std::optional<Variant> variant;
+    // A theme (#162, themes.hpp): one the program found (a Theme's number; -1 none), the side that had it having won
+    // (outcome 1) or lost (2), a theme of the game read for White; or one of the user's (its id; 0 none). The themes
+    // the snapshot keeps: those of other rules read as none.
+    int theme             = -1;
+    uint8_t theme_outcome = 0;
+    uint32_t own_theme    = 0;
 
     [[nodiscard]] bool empty() const noexcept;
 };

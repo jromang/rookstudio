@@ -10,8 +10,15 @@
 #include <string>
 #include <vector>
 
+#include <atomic>
+#include <memory>
+#include <optional>
+#include <utility>
+
 #include <json.hpp>
 #include <study/patterns.hpp>
+#include <study/query.hpp>
+#include <study/search.hpp>
 
 namespace fcg {
 
@@ -85,6 +92,10 @@ struct SearchFields {
         int end                  = 0;
         bool position_variations = false, pattern_variations = false;
         std::array<char, 4> position_from{}, position_to{}, pattern_from{}, pattern_to{};  // move numbers
+        // A theme (#162): one found by the program (its key, study::themeKey()) or one of the user's in the database
+        // ("own:" and its id); empty for any. How the side that had it did: 0 either way, 1 won, 2 lost.
+        std::string theme;
+        int theme_outcome = 0;
     } more;
     // The Character tab (#168, board 2): the pawns, a side's weaknesses, the bishops, when.
     struct Character {
@@ -104,6 +115,24 @@ struct KeptSearch {
     std::string name;
     SearchFields fields;
 };
+
+// The Headers tab's criteria added to a list's filter (its quick filter and the deleted games are the list's own); a
+// theme of the user's named by its id when the database has it (`own_ids`, sorted), else none matches.
+void addHeaderCriteria(study::Filter& filter, const SearchFields& fields, const std::vector<uint32_t>& own_ids = {});
+// The other tabs' searches, none when a tab asks nothing (the Character tab: when it is set).
+[[nodiscard]] std::optional<study::MaterialQuery> materialQueryOf(const SearchFields& fields);
+[[nodiscard]] std::optional<study::PatternQuery> patternQueryOf(const SearchFields& fields);
+[[nodiscard]] std::optional<study::TextQuery> textQueryOf(const SearchFields& fields);
+[[nodiscard]] std::optional<study::SearchQuery> endQueryOf(const SearchFields& fields);
+[[nodiscard]] study::CharacterQuery characterQueryOf(const SearchFields& fields);
+[[nodiscard]] std::optional<study::StructureQuery> structureQueryOf(const SearchFields& fields);
+// "" any, "2" exactly, "0-2" (or "0 – 2") from low to high; nullopt when it cannot be read.
+[[nodiscard]] std::optional<std::pair<int, int>> readRange(std::string text);
+// The games a kept search finds in a snapshot, sorted (#162: a theme of the user's that follows it): its headers, then
+// each search its tabs ask (a position only when it kept one, a route from anywhere or from the position it kept), all
+// of them at once. Empty when cancelled; what a search throws is thrown.
+[[nodiscard]] std::vector<study::GameId> keptSearchGames(const std::shared_ptr<const study::Snapshot>& snapshot,
+                                                         const SearchFields& fields, const std::atomic<bool>& cancel);
 
 // The pattern of the fields: their men on squares and their language together.
 [[nodiscard]] study::Pattern fullPattern(const SearchFields& fields);

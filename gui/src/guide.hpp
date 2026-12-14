@@ -233,6 +233,10 @@ inline constexpr const char* DuplicateGames     = "duplicate-games";
 inline constexpr const char* PlayersNames       = "players-names";
 inline constexpr const char* Dossier            = "a-players-dossier";
 inline constexpr const char* Crosstables        = "tournaments-and-crosstables";
+// Batch 10 of #232 (mockup M32, Main, #162): the themes of the games. Added to allTopics() by the guide's commit.
+inline constexpr const char* GameThemes         = "themes-of-the-games";
+inline constexpr const char* YourThemes         = "your-own-themes";
+inline constexpr const char* EcoFill            = "the-eco-and-the-opening-filled-in";
 inline constexpr const char* OpeningReport      = "the-opening-report";
 inline constexpr const char* Export             = "exporting-and-printing";
 inline constexpr const char* Tiebreaks          = "tie-breaks-performance-and-rating-change";

@@ -46,6 +46,7 @@ constexpr Command COMMANDS[] = {
     {"to_repertoire", N_("Add the game to the repertoire"), Scope::Board, ALT | ImGuiKey_R},
     {"overlays", N_("The overlays' bar"), Scope::Board, ALT | ImGuiKey_O},
     {"alike", N_("Games like this one"), Scope::Board, ALT | ImGuiKey_L},
+    {"board_file_theme", N_("File the game in a theme of yours"), Scope::Board, CTRL | ImGuiKey_T},
     {"keep_position", N_("Keep the engine on this position"), Scope::Board, ALT | ImGuiKey_P},
     {"all_moves", N_("Every legal move evaluated"), Scope::Board, ALT | ImGuiKey_E},
     {"replay", N_("Replay the game by itself"), Scope::Board, ImGuiKey_Space},
@@ -64,6 +65,7 @@ constexpr Command COMMANDS[] = {
     {"lesson_chapter", N_("A new chapter of the lesson"), Scope::Lesson, ALT | ImGuiKey_C},
     {"list_filter", N_("The list's quick filter"), Scope::GameList, CTRL | ImGuiKey_L},
     {"db_search", N_("Search the database"), Scope::GameList, CTRL | ImGuiKey_F},
+    {"file_theme", N_("File the chosen games in a theme of yours"), Scope::GameList, CTRL | ImGuiKey_T},
     {"import", N_("Import a file of games"), Scope::GameList, CTRL | ImGuiKey_I},
 };
 

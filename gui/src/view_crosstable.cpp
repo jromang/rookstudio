@@ -139,12 +139,13 @@ void issueLine(ui::Icon icon, ImU32 tone, const std::string& title, const std::s
 // The lists of tournaments
 
 bool App::drawListSwitch() {
-    // A database's games, its tournaments (#92), and its names (#159, #165): Alt+1 to Alt+6.
-    const char* labels[] = {TR("Games"),      TR("Tournaments"), TR("Players"),
-                            TR("Annotators"), TR("Sources"),     TR("Teams")};
+    // A database's games, its tournaments (#92), its names (#159, #165) and the themes of its games (#162): Alt+1 to
+    // Alt+7.
+    const char* labels[] = {TR("Games"),   TR("Tournaments"), TR("Players"), TR("Annotators"),
+                            TR("Sources"), TR("Teams"),       TR("Themes")};
     const int on         = db_tournaments_ ? 1 : db_names_tab_;
-    int chosen           = segments("##list_switch", labels, 6, on);
-    for (int k = 0; k < 6; ++k)
+    int chosen           = segments("##list_switch", labels, 7, on);
+    for (int k = 0; k < 7; ++k)
         if (ImGui::IsKeyChordPressed(ImGuiMod_Alt | static_cast<ImGuiKey>(ImGuiKey_1 + k))) chosen = k;
     if (chosen == on) return false;
     db_tournaments_ = chosen == 1;

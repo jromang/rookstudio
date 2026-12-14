@@ -1566,6 +1566,13 @@ void App::drawBoardPage() {
         else
             openAlike(alike_kind_);
     }
+    // The game shown filed in a theme of the user's (#162): Ctrl+T, the theme typed; a game of a database of theirs.
+    if (!file_theme_ && board_origin_ && !board_origin_->linked && keys::pressed("board_file_theme")) {
+        auto& dbs = shelf();
+        for (std::size_t i = 0; i < dbs.entries().size(); ++i)
+            if (dbs.entries()[i].folder == board_origin_->folder) openFileTheme(i, {board_origin_->id});
+    }
+    if (page_ == Page::Board) drawFileTheme();
     if (keys && !b.editor && letter(ImGuiKey_G, "review")) {
         if (b.reviewing())
             cancelGameReview();

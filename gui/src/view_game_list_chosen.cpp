@@ -356,6 +356,9 @@ void App::drawListNotice() {
     if (db_undo_) {
         ImGui::SameLine();
         if (ImGui::SmallButton(TR("Undo · Ctrl+Z"))) undoListChange();
+    } else if (themes_undo_ && themes_undo_at_ == db_notice_at_) {
+        ImGui::SameLine();
+        if (ImGui::SmallButton(TR("Undo · Ctrl+Z##themes"))) undoOwnThemes();
     }
 }
 
@@ -401,8 +404,17 @@ bool App::drawListChosen(std::size_t index, const std::vector<study::GameId>& vi
     }
     if (keys && ImGui::IsKeyPressed(ImGuiKey_Space, false) && db_row_ < view_ids.size())
         chooseInList(view_ids, db_row_, true, false);
-    if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z) && db_undo_)
-        undoListChange();
+    if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiKey_Z)) {
+        // The last change: the user's themes (#162, the games just filed) or the games'.
+        if (themes_undo_ && themes_undo_->folder == folder && themes_undo_at_ == db_notice_at_)
+            undoOwnThemes();
+        else if (db_undo_)
+            undoListChange();
+    }
+    // The chosen games, else the cursor's, filed in a theme of the user's (#162): Ctrl+T, the theme typed.
+    if (!linked && !file_theme_ && !targets.empty() &&
+        (keys::pressedAnywhere("file_theme") || std::exchange(db_file_theme_asked_, false)))
+        openFileTheme(index, targets);
 
     const auto snap = s.open(index) ? s.open(index)->snapshot() : nullptr;
     const auto deletedOnes =

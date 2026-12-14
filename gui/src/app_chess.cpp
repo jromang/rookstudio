@@ -1162,6 +1162,28 @@ bool App::applyChessFocusWord(const std::string& w) {
         if (w.size() > 15) std::snprintf(db_filter_.data(), db_filter_.size(), "%s", w.substr(15).c_str());
         openHuntPanel();
     });
+    // The themes of the games (#162): databases-themes[=KEY], the first database's Themes tab (its games classified
+    // in the background), a theme found chosen by its key ("isolated-d-pawn"), `mine` the first of the user's, or
+    // `paused` its run paused as it starts; databases-file-theme, the list with Ctrl+T's box open on its first game.
+    words.on({"databases-themes", "databases-themes=*"}, [&] {
+        page_           = Page::Databases;
+        db_selected_    = 0;
+        db_list_        = true;
+        db_tournaments_ = false;
+        db_names_tab_   = THEMES_TAB;
+        const auto key  = w.size() > 17 ? w.substr(17) : std::string();
+        if (const auto t = study::themeOfKey(key)) themes_row_ = static_cast<int>(*t);
+        themes_pause_start_ = key == "paused";  // the run shown as it starts
+        if (key == "mine" && !shelf().entries().empty())
+            if (const auto db = shelf().open(0); db && !db->snapshot()->ownThemes()->empty())
+                themes_row_ = THEMES_OWN + static_cast<int>(db->snapshot()->ownThemes()->themes.front().id);
+    });
+    words.on({"databases-file-theme"}, [&] {
+        page_        = Page::Databases;
+        db_selected_ = 0;
+        db_list_     = true;
+        if (!shelf().entries().empty()) openFileTheme(0, {0});
+    });
     words.on({"databases-list", "databases-list=*"}, [&] {
         // The first database's games; databases-list=WORDS: through that quick filter.
         page_        = Page::Databases;
@@ -1259,13 +1281,15 @@ bool App::applyChessFocusWord(const std::string& w) {
         db_selected_ = 0;
     });
     words.on({"databases-care", "databases-care=*"}, [&] {
-        // databases-care[=names|games|checks|check|pair]: the first database's maintenance (#88), at that part;
-        // games: what the games say (#160); check: its check started; pair: its first group of duplicates compared.
+        // databases-care[=names|games|eco|checks|check|pair]: the first database's maintenance (#88), at that part;
+        // games: what the games say (#160); eco: there, the ECO and opening filled in, its preview (#162); check: its
+        // check started; pair: its first group of duplicates compared.
         const auto part = w.size() > 15 ? w.substr(15) : std::string("duplicates");
         openCare(0, part == "names"                       ? CarePart::Names
-                    : part == "games"                     ? CarePart::Games
+                    : part == "games" || part == "eco"    ? CarePart::Games
                     : part == "checks" || part == "check" ? CarePart::Checks
                                                           : CarePart::Duplicates);
+        care_eco_open_ = part == "eco";
         if (care_) {
             care_->start_check     = part == "check";
             care_->open_first_pair = part == "pair";

@@ -790,18 +790,7 @@ std::optional<study::ManoeuvreQuery> App::routeQuery() {
     return q;
 }
 
-std::optional<study::StructureQuery> App::structureQuery() const {
-    const auto& s = db_search_.structure;
-    if (!s.taken) return std::nullopt;
-    study::StructureQuery q;
-    q.pawns      = s.pawns;
-    q.distance   = std::clamp(s.distance, 0, 2);
-    q.both_sides = s.both_sides;
-    q.side       = s.side;
-    q.reversed   = s.reversed;
-    q.plies      = static_cast<uint32_t>(std::max(1, s.plies));
-    return q;
-}
+std::optional<study::StructureQuery> App::structureQuery() const { return structureQueryOf(db_search_); }
 
 void App::patternChanged() {
     pruneVariables(db_search_.language);

@@ -52,6 +52,7 @@
 #include <study/repertoire_tree.hpp>
 #include <study/score_sheet.hpp>
 #include <study/search.hpp>
+#include <study/themes.hpp>
 #include <study/training.hpp>
 #include <tour/polyglot.hpp>
 #include "assistant_notes.hpp"
@@ -1055,6 +1056,119 @@ class App {
     std::array<char, 96> db_name_filter_{};
     void drawNameTab(std::size_t index);
     void pollNames();
+    // The themes of a database's games (#162, mockup M32, Main): the list's seventh tab (Alt+7, db_names_tab_
+    // THEMES_TAB, view_game_list_themes.cpp). The themes found in the background (study::ThemeFinder), one database at
+    // a time: the first time the tab opens on a database whose games were not all looked at, and after an import into
+    // one that has them; what it found shown as it goes, committed beside the database at its end (or when cancelled).
+    // The tallies made in the background. The user's own tree of themes, kept in the database.
+    static constexpr int THEMES_TAB = 6;
+    struct ThemesRun {
+        std::filesystem::path folder;
+        std::string name;                            // the database's
+        std::shared_ptr<study::ThemeFinder> finder;  // shared with the job that reads what it found
+    };
+    std::unique_ptr<ThemesRun> themes_run_;
+    std::vector<std::filesystem::path> themes_wanted_;  // databases whose games wait for the run before
+    std::filesystem::path themes_import_;               // the database an import runs into
+    std::string themes_said_;                           // how the last run ended
+    bool themes_pause_start_ = false;                   // the next run paused at once (a capture's)
+    // What the tab shows: the games' themes (the run's as it goes), their tallies, the user's themes' own.
+    struct OwnTally {
+        uint32_t id    = 0;
+        uint64_t games = 0;
+        study::ThemeScore white;
+    };
+    struct ThemesMade {
+        std::shared_ptr<const std::vector<uint64_t>> words;
+        study::ThemeStats stats;
+        std::vector<OwnTally> own;
+    };
+    struct ThemesShown : ThemesMade {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        uint64_t looked     = 0;  // the run's, when made from it
+    };
+    std::optional<ThemesShown> themes_shown_;
+    struct ThemesMadeState {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        uint64_t looked     = 0;
+    };
+    Job<ThemesMade, ThemesMadeState> themes_made_job_{jobs_};
+    double themes_made_at_ = 0;
+    // The line chosen in the tree: a found theme (its number), or one of the user's (THEMES_OWN + its id).
+    static constexpr int THEMES_OWN = 1000;
+    int themes_row_                 = 0;
+    bool themes_open_               = false;  // a line opened by a double click
+    std::string themes_opened_;               // the database and generation the tab last opened on
+    // A theme of the user's named (new: under `themes_parent_`) or renamed (F2), its removal shown before (Del), and
+    // what Ctrl+Z puts back.
+    enum class ThemeNaming { None, New, Rename };
+    ThemeNaming themes_naming_ = ThemeNaming::None;
+    uint32_t themes_parent_    = 0;
+    std::array<char, 96> themes_name_{};
+    bool themes_name_focus_   = false;
+    uint32_t themes_removing_ = 0;
+    struct ThemesUndo {
+        std::filesystem::path folder;
+        study::OwnThemes before;
+        std::string what;
+    };
+    std::optional<ThemesUndo> themes_undo_;
+    double themes_undo_at_    = -1;     // the notice it said: Ctrl+Z in the list undoes it while it is the last
+    bool themes_tree_pending_ = false;  // "Tree of these games": the Board's tree once the list shows them
+    // A theme of the user's that follows a kept search: its games found again in the background once the database
+    // has new games.
+    struct RuleState {
+        std::filesystem::path folder;
+        uint32_t id    = 0;
+        uint64_t games = 0;  // what it was found for: the database's games, and those whose themes it kept
+    };
+    Job<std::vector<study::GameId>, RuleState> themes_rule_job_{jobs_};
+    bool themes_rule_menu_ = false;
+    // Ctrl+T: the chosen games (or the Board's game) filed in a theme of the user's chosen by typing.
+    struct FileTheme {
+        std::filesystem::path folder;
+        std::vector<study::GameId> ids;
+        std::array<char, 96> text{};
+        int row     = 0;
+        bool focus  = true;
+        bool opened = false;
+    };
+    std::optional<FileTheme> file_theme_;
+    bool db_file_theme_asked_ = false;  // Ctrl+K asked it
+    void drawThemesTab(std::size_t index);
+    void drawThemesTree(std::size_t index, const study::Snapshot& snapshot);
+    void drawThemeChosen(std::size_t index, const std::shared_ptr<const study::Snapshot>& snapshot);
+    void drawThemesRun(std::size_t index, const study::Snapshot& snapshot);
+    void pollThemes();
+    // The themes of a database found in the background (the run started, or queued after the one going on).
+    void findThemes(std::size_t index);
+    // The database's games' themes as the list shows them: the run's while it goes, else those kept that still hold.
+    [[nodiscard]] const ThemesShown* themesShown(const std::filesystem::path& folder) const;
+    // The user's themes of the database shown, by id (sorted): what the search's criterion names.
+    [[nodiscard]] std::vector<uint32_t> ownThemeIds() const;
+    // The user's tree changed in one commit, what Ctrl+Z puts back kept; false when it could not be (said).
+    bool changeOwnThemes(std::size_t index, const std::function<bool(study::OwnThemes&)>& change, std::string what);
+    void undoOwnThemes();
+    void openFileTheme(std::size_t index, std::vector<study::GameId> ids);
+    bool drawFileTheme();  // true the frame it took Enter or Escape: the page then leaves them alone
+    // The ECO codes and opening names filled in (#162, Maintenance › What the games say): the games without them
+    // counted and named in the background, then written into their headers by startListEdit (a version kept before,
+    // Ctrl+Z).
+    struct EcoState : study::JobProgress {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+    };
+    Job<study::EcoPlan, EcoState> care_eco_job_{jobs_};
+    struct EcoShown {
+        std::filesystem::path folder;
+        uint64_t generation = 0;
+        study::EcoPlan plan;
+    };
+    std::optional<EcoShown> care_eco_;
+    bool care_eco_open_ = false;
+    void drawCareEco(std::size_t index);
     // The headers of many games edited (#159, M18, board 2), in the list's place: each kept, replaced or cleared, the
     // ratings from the table of names; the first games read for the preview.
     struct HeadersSheet {

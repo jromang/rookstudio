@@ -33,6 +33,7 @@
 #include "players.hpp"
 #include "scan_board.hpp"
 #include "store_error.hpp"
+#include "theme_data.hpp"
 
 namespace fcg::study {
 
@@ -219,6 +220,10 @@ class Snapshot {
 
     // The table of names (players.hpp): never null, empty when none was made.
     [[nodiscard]] const std::shared_ptr<const PlayerTable>& players() const noexcept { return players_; }
+    // The themes found in its games, and the user's tree of themes (#162, theme_data.hpp): never null, empty when
+    // none. The games found again since are not in them (themes.hpp: themesToFind()).
+    [[nodiscard]] const std::shared_ptr<const FoundThemes>& foundThemes() const noexcept { return themes_; }
+    [[nodiscard]] const std::shared_ptr<const OwnThemes>& ownThemes() const noexcept { return own_themes_; }
     // A player's name as everything shows it: the name of the player of the table it belongs to, else as written.
     [[nodiscard]] std::string_view shownName(uint32_t name_id) const;
     // The game's state as its edits leave it, for undoing them.
@@ -235,6 +240,8 @@ class Snapshot {
         std::string source;
     };
     [[nodiscard]] std::vector<SegmentInfo> segmentInfos() const;
+    // The games replaced, by number: where each one's last version is.
+    [[nodiscard]] const std::vector<Version>& replacedVersions() const noexcept { return replaced_; }
 
    private:
     friend class Database;
@@ -273,6 +280,8 @@ class Snapshot {
     std::vector<bool> versions_;              // whether each segment holds versions
     std::shared_ptr<const PlayerTable> players_ = std::make_shared<const PlayerTable>();
     std::string players_file_;
+    std::shared_ptr<const FoundThemes> themes_   = std::make_shared<const FoundThemes>();
+    std::shared_ptr<const OwnThemes> own_themes_ = std::make_shared<const OwnThemes>();
 };
 
 // The board a game starts from, as its flags say (GameMoves::flags: a FEN of its own, Chess960 or not); false when it
@@ -380,6 +389,10 @@ class Database {
     void restore(std::span<const GameState> states);
     // The table of names replaced, in one commit.
     void setPlayers(PlayerTable table);
+    // The themes found in its games (those of games past its own left out), and the user's tree of themes, each
+    // replaced in one commit (#162). Throws as setPlayers().
+    void setFoundThemes(FoundThemes themes);
+    void setOwnThemes(OwnThemes themes);
     // Every game taken out, in one commit: the database as one just made (no segment, edits nor table of names), its
     // generation going on, so that what was built or kept of its games before (an opening tree, the window's views
     // and caches, which go by generation) no longer holds; the same Database for whoever holds it. A snapshot taken
@@ -430,11 +443,13 @@ class Database {
     void load(bool clean = true, int tries = 4);
     uint32_t nameId(const std::string& name, std::vector<std::string>& added);
     // Writes `games` in new segments (of versions when `versions`) and commits them with the edits `replaced` and
-    // `deleted` (the snapshot's own when null) and the table of names `players` (the snapshot's when null), in one
-    // manifest. Under the writers' lock, mutex_ taken only for a moment: snapshot() never waits for its writes.
+    // `deleted` (the snapshot's own when null), the table of names `players` and the themes (the snapshot's when
+    // null), in one manifest. Under the writers' lock, mutex_ taken only for a moment: snapshot() never waits for its
+    // writes.
     void commit(std::vector<ImportedGame>& games, const std::vector<uint64_t>& keys, bool versions,
                 const std::vector<Snapshot::Version>* replaced, const std::vector<uint64_t>* deleted,
-                const PlayerTable* players = nullptr, const std::string& source = {});
+                const PlayerTable* players = nullptr, const std::string& source = {},
+                const FoundThemes* themes = nullptr, const OwnThemes* own_themes = nullptr);
     void dropLeftovers();  // a compaction's files and keepReadable()'s, at closing
     // The released segments' files that no snapshot holds any longer removed; closing, all of them.
     void removeReleased(bool closing = false);

@@ -40,6 +40,7 @@
 #include "key_bindings.hpp"
 #include "keyboard.hpp"
 #include "machines.hpp"
+#include "theme_labels.hpp"
 #include "ui.hpp"
 #include "widgets.hpp"
 
@@ -97,8 +98,29 @@ std::string criticalPositions(const study::Snapshot& snap, study::GameId id) {
 }
 
 // The game list's columns shown on demand (#158): site, round, annotator, opening, time control, notes, average Elo,
-// interest and striking (#170), the variant (#215, last: the columns kept before it keep their places).
-constexpr std::size_t OPTIONAL_COLUMNS = 10;
+// interest and striking (#170), the variant (#215), the themes (#162): each new one last, the columns kept before it
+// keeping their places.
+constexpr std::size_t OPTIONAL_COLUMNS = 11;
+
+// A game's first three themes (#162): those found (`words`, the Themes tab's, when given; else those the snapshot keeps
+// under these rules), then the user's.
+std::string gameThemeNames(const study::Snapshot& snap, study::GameId id, const std::vector<uint64_t>* words) {
+    uint64_t kept = 0;
+    if (words && id < words->size())
+        kept = (*words)[id];
+    else if (snap.foundThemes()->rules == study::THEME_RULES)
+        kept = snap.foundThemes()->of(id);
+    const auto found = study::firstThemes(kept, 3);
+    std::string text = themeNames(found);
+    std::size_t n    = found.size();
+    const auto& own  = *snap.ownThemes();
+    if (n < 3 && !own.empty())
+        for (const auto theme : own.themesOf(id)) {
+            if (n++ >= 3) break;
+            text += (text.empty() ? "" : " · ") + own.find(theme)->name;
+        }
+    return text;
+}
 
 const std::vector<std::pair<std::string, std::string>>& gameFiles() {
     static const std::vector<std::pair<std::string, std::string>> filters = {
@@ -236,6 +258,7 @@ void App::pollDatabases() {
     pollListEdit();     // games marked, their headers changed, fixed (#159, #160, #161)
     pollNames();        // a database's names listed (#159, #165)
     pollTournaments();  // the lists of tournaments, the crosstable shown (#92)
+    pollThemes();       // the themes of the games found, the user's themes' kept searches (#162)
     if (!shelf_) return;
     shelf_->pollTreeJob();
     shelf_->keepReadOnlyCurrent();
@@ -1261,6 +1284,12 @@ void App::drawGameList() {
         drawTournamentList(index);
         return;
     }
+    if (drawFileTheme()) return;  // games filed in a theme of the user's (#162), whatever the tab; its Enter its own
+    // The themes of its games (#162).
+    if (db_names_tab_ == THEMES_TAB && snapshot->games() > 0) {
+        drawThemesTab(index);
+        return;
+    }
     // Its names (#159, #165), and the headers of games being edited (#159), in place of its games.
     if (db_names_tab_ >= 2 && snapshot->games() > 0) {
         drawNameTab(index);
@@ -1310,7 +1339,7 @@ void App::drawGameList() {
     ImGui::InputTextWithHint("##db_filter", TR("Quick filter: players, event, year, ECO, result"), db_filter_.data(),
                              db_filter_.size());
     // The list's keys work while the quick filter is typed, not while another field is (the search panel's).
-    const bool list_keys = !ImGui::GetIO().WantTextInput || ImGui::IsItemActive();
+    const bool list_keys = (!ImGui::GetIO().WantTextInput || ImGui::IsItemActive()) && !file_theme_;
     ImGui::SameLine(0, px(4));
     ImGui::TextDisabled("%s", keys::name("list_filter").c_str());
     ImGui::SameLine();
@@ -1361,6 +1390,7 @@ void App::drawGameList() {
         narrowing + (p.damaged ? "|damaged" : "") + (db_show_deleted_ ? "|deleted" : "") +
             (p.variant >= 0 ? "|variant" + std::to_string(p.variant) : "") +
             (db_only_ ? "|only" + std::to_string(db_only_->size()) : "") +
+            (p.more.theme.empty() ? "" : "|theme" + p.more.theme + std::to_string(p.more.theme_outcome)) +
             fmt::format("|{}|{}|{}|{}|{}|{}{}", p.more.annotator.data(), p.more.round.data(), p.more.moves_min.data(),
                         p.more.moves_max.data(), p.more.elo_average.data(), p.more.upset, p.more.upset_gap.data()));
     if (db_view_of_ != of && (!db_view_job_ || db_view_job_->of != of)) {
@@ -1427,6 +1457,14 @@ void App::drawGameList() {
         }
         db_view_job_.reset();
     }
+    // "Tree of these games" (#162): the Board's Tree tab on them, once the list shows them.
+    if (themes_tree_pending_ && !db_view_job_ && db_only_) {
+        themes_tree_pending_ = false;
+        toStudyBoard();
+        board_side_tab_      = 2;
+        tree_filter_request_ = true;
+        return;
+    }
     if (db_only_) {
         ImGui::SameLine(0, px(16));
         ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::ACCENT), "%s", trf("Only {}", db_only_said_).c_str());
@@ -1461,9 +1499,9 @@ void App::drawGameList() {
     if (ui::iconButton("db_columns", ui::Icon::Layout, TR("Columns…"))) ImGui::OpenPopup("##db_columns_menu");
     if (ImGui::BeginPopup("##db_columns_menu")) {
         ImGui::TextDisabled("%s", TR("The columns of this database"));
-        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),         TR("Round"),  TR("Annotator"),   TR("Opening"),
-                                               TR("Time control"), TR("Notes"),  TR("Average Elo"), TR("Interest"),
-                                               TR("Striking"),     TR("Variant")};
+        const char* names[OPTIONAL_COLUMNS] = {TR("Site"),         TR("Round"),   TR("Annotator"),   TR("Opening"),
+                                               TR("Time control"), TR("Notes"),   TR("Average Elo"), TR("Interest"),
+                                               TR("Striking"),     TR("Variant"), TR("Themes")};
         for (int c = 0; c < static_cast<int>(OPTIONAL_COLUMNS); ++c) {
             bool on = db_columns_on_ & (uint64_t{1} << c);
             if (ImGui::Checkbox(names[c], &on)) db_column_toggle_ = c;
@@ -1500,6 +1538,10 @@ void App::drawGameList() {
                                             : std::min(px(300), ImGui::GetContentRegionAvail().x * 0.3f);
     // Each game at the position its search found it at (the most precise search set): a column says the move.
     const auto* found_job = foundJob();
+    // The Themes column (#162): the tab's themes while they are of this snapshot (a run's as it goes), else those kept.
+    const std::vector<uint64_t>* themes_words = nullptr;
+    if (const auto* t = themesShown(s.entries()[index].folder); t && snap && t->generation == snap->generation())
+        themes_words = t->words.get();
     const auto found      = found_job && !found_job->hits->empty() ? found_job->hits : nullptr;
     constexpr auto flags  = ImGuiTableFlags_Sortable | ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg |
                             ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable | ImGuiTableFlags_Hideable |
@@ -1557,6 +1599,8 @@ void App::drawGameList() {
         ImGui::TableSetupColumn(TR("Striking"), hidden | ImGuiTableColumnFlags_NoSort, px(90));
         // #215: the game's rules, Lichess's variants by name (Chess960 too); empty for standard chess.
         ImGui::TableSetupColumn(TR("Variant"), hidden | ImGuiTableColumnFlags_NoSort, px(116));
+        // #162: the game's first three themes, found by the program, then the user's.
+        ImGui::TableSetupColumn(TR("Themes"), hidden | ImGuiTableColumnFlags_NoSort, px(200));
         ImGui::TableHeadersRow();
         // The Columns… menu's choices, applied here; what is shown, kept for it.
         if (db_column_toggle_ >= 0) {
@@ -1577,8 +1621,8 @@ void App::drawGameList() {
                 const bool on   = ImGui::TableGetColumnFlags(first_optional + c) & ImGuiTableColumnFlags_IsEnabled;
                 if (want != on) ImGui::TableSetColumnEnabled(first_optional + c, want);
             }
-            // Widths kept before the Variant column came (#215) are those of the columns before it.
-            if (static_cast<int>(kept.widths.size()) == columns || static_cast<int>(kept.widths.size()) + 1 == columns)
+            // Widths kept before the Variant (#215) and Themes (#162) columns came are those of the columns before.
+            if (const int k = static_cast<int>(kept.widths.size()); k <= columns && k + 2 >= columns)
                 for (int c = 0; c < static_cast<int>(kept.widths.size()); ++c)
                     if (c != event_col && kept.widths[static_cast<std::size_t>(c)] >= px(20))
                         ImGui::TableSetColumnWidth(c, kept.widths[static_cast<std::size_t>(c)]);
@@ -1836,6 +1880,11 @@ void App::drawGameList() {
                         ImGui::TextDisabled("?");  // a variant of a later version's
                     }
                 }
+                if (ImGui::TableNextColumn()) {
+                    const auto names = gameThemeNames(*snap, id, themes_words);
+                    ImGui::TextUnformatted(names.c_str());
+                    if (!names.empty() && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", names.c_str());
+                }
                 if (gone) ImGui::PopStyleColor();
             }
         }
@@ -1909,6 +1958,9 @@ void App::drawGameList() {
         if (study::lichessVariant(study::gameVariant(row.flags)))
             add(variantLabel(study::gameVariant(row.flags)));  // its rules (#215)
         ImGui::TextDisabled("%s", where.c_str());
+        // Its themes (#162).
+        if (const auto themes = gameThemeNames(*snap, id, themes_words); !themes.empty())
+            ImGui::TextDisabled("%s", trf("Themes: {}", themes).c_str());
         // Its marks and its critical positions (#161).
         if (const auto marks = study::gameMarks(*snap, id)) {
             std::string names;
@@ -1969,68 +2021,11 @@ void App::drawGameList() {
 study::Filter App::listFilter() const {
     auto f         = quickFilter(db_filter_.data());
     f.with_deleted = db_show_deleted_;  // #156
-    const auto& p  = db_search_;
-    const auto add = [](std::string& to, const char* words) {
-        if (*words) to += (to.empty() ? "" : " ") + std::string(words);
-    };
-    if (p.side == 1)
-        add(f.white, p.player.data());
-    else if (p.side == 2)
-        add(f.black, p.player.data());
-    else
-        add(f.player, p.player.data());
-    if (p.side == 1)
-        add(f.black, p.opponent.data());
-    else if (p.side == 2)
-        add(f.white, p.opponent.data());
-    else
-        add(f.words, p.opponent.data());
-    add(f.words, p.event.data());
-    const int from = std::atoi(p.year_from.data()), to = std::atoi(p.year_to.data());
-    if (from > 0) f.date_from = study::packDate(fmt::format("{:04d}.01.01", from));
-    if (to > 0) f.date_to = study::packDate(fmt::format("{:04d}.12.31", to));
-    const auto eco = [](const char* code, char fill) {
-        std::string c(code);
-        if (c.empty()) return uint16_t{0};
-        c[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(c[0])));
-        while (c.size() < 3) c += fill;
-        return study::packEco(c);
-    };
-    if (p.eco_from[0]) f.eco_from = eco(p.eco_from.data(), '0');
-    if (p.eco_to[0] || p.eco_from[0]) f.eco_to = eco(p.eco_to[0] ? p.eco_to.data() : p.eco_from.data(), '9');
-    if (const int elo = std::atoi(p.elo_min.data()); elo > 0) f.elo_min = static_cast<uint16_t>(std::min(elo, 4000));
-    if (p.result) f.result = p.result;
-    f.damaged = p.damaged;
-    if (p.variant >= 0 && p.variant < study::VARIANT_COUNT) f.variant = static_cast<study::Variant>(p.variant);  // #215
-    // The headers beyond (#167): the annotator, the round, the length in moves, the average rating, an upset.
-    const auto& o = p.more;
-    f.annotator   = o.annotator.data();
-    f.round       = o.round.data();
-    if (const int n = std::atoi(o.moves_min.data()); n > 0) f.plies_min = static_cast<uint32_t>(2 * n - 1);
-    if (const int n = std::atoi(o.moves_max.data()); n > 0) f.plies_max = static_cast<uint32_t>(2 * n);
-    if (const int n = std::atoi(o.elo_average.data()); n > 0) f.elo_average = static_cast<uint16_t>(std::min(n, 4000));
-    if (o.upset) f.upset = static_cast<uint16_t>(std::clamp(std::atoi(o.upset_gap.data()), 1, 2000));
+    addHeaderCriteria(f, db_search_, ownThemeIds());
     return f;
 }
 
 namespace {
-
-// "" any, "2" exactly, "0-2" (or "0 – 2") from low to high; nullopt when it cannot be read.
-std::optional<std::pair<int, int>> readRange(std::string text) {
-    for (std::size_t at; (at = text.find("–")) != std::string::npos;) text.replace(at, std::strlen("–"), "-");
-    std::erase(text, ' ');
-    if (text.empty()) return std::pair{-1, -1};
-    const auto dash   = text.find('-');
-    const auto number = [](const std::string& t) -> std::optional<int> {
-        if (t.empty() || t.size() > 2 || !std::all_of(t.begin(), t.end(), [](char c) { return c >= '0' && c <= '9'; }))
-            return std::nullopt;
-        return std::stoi(t);
-    };
-    const auto low  = number(text.substr(0, dash));
-    const auto high = dash == std::string::npos ? low : number(text.substr(dash + 1));
-    if (!low || !high || *low > *high) return std::nullopt;
-    return std::pair{*low, *high};
-}
 
 std::string searchTime(double ms) {
     return ms < 1000 ? fmt::format("{} ms", static_cast<int>(std::lround(ms))) : fmt::format("{:.1f} s", ms / 1000);
@@ -2038,36 +2033,9 @@ std::string searchTime(double ms) {
 
 }  // namespace
 
-std::optional<study::MaterialQuery> App::materialQuery() const {
-    study::MaterialQuery q;
-    bool any = false;
-    for (std::size_t i = 0; i < 10; ++i) {
-        const auto range = readRange(db_search_.material[i].data());
-        if (!range || range->first < 0) continue;
-        q.low[i]  = static_cast<uint8_t>(range->first);
-        q.high[i] = static_cast<uint8_t>(std::min<int>(range->second, q.high[i]));
-        any       = true;
-    }
-    q.plies = static_cast<uint32_t>(std::max(1, db_search_.material_plies));
-    return any ? std::optional(q) : std::nullopt;
-}
+std::optional<study::MaterialQuery> App::materialQuery() const { return materialQueryOf(db_search_); }
 
-std::optional<study::PatternQuery> App::patternQuery() const {
-    study::PatternQuery q;
-    bool any = false;
-    for (int sq = 0; sq < 64; ++sq) {
-        const int v = db_search_.pattern[static_cast<std::size_t>(sq)];
-        if (v < 0) continue;
-        any = true;
-        if (v == kEmptySquare)
-            q.empty |= uint64_t{1} << sq;
-        else
-            q.men[static_cast<std::size_t>(v / 6)][static_cast<std::size_t>(v % 6)] |= uint64_t{1} << sq;
-    }
-    q.only_these_pawns = db_search_.only_pawns;
-    any                = any || q.only_these_pawns[0] || q.only_these_pawns[1];
-    return any ? std::optional(q) : std::nullopt;
-}
+std::optional<study::PatternQuery> App::patternQuery() const { return patternQueryOf(db_search_); }
 
 std::unique_ptr<study::Search> App::startSearch(std::shared_ptr<const study::Snapshot> snapshot,
                                                 study::SearchQuery query, const study::Search* resume) {
@@ -2219,84 +2187,11 @@ void App::pollSearches(const std::shared_ptr<const study::Snapshot>& snapshot, c
     poll(db_character_job_, character_of, std::move(character));
 }
 
-std::optional<study::TextQuery> App::textQuery() const {
-    const auto& o = db_search_.more;
-    study::TextQuery q;
-    std::string word;
-    for (const char c : study::foldText(o.words.data()) + " ") {
-        if (c == ' ' || c == ',' || c == ';') {
-            if (!word.empty()) q.words.push_back(std::move(word));
-            word.clear();
-        } else {
-            word += c;
-        }
-    }
-    q.any        = o.any;
-    q.whole      = o.whole;
-    q.comments   = o.comments;
-    q.variations = o.variations;
-    q.nag        = o.symbol ? static_cast<uint8_t>(std::clamp(o.nag, 1, 255)) : uint8_t{0};
-    if (q.words.empty() && !q.comments && !q.variations && !q.nag) return std::nullopt;
-    return q;
-}
+std::optional<study::TextQuery> App::textQuery() const { return textQueryOf(db_search_); }
 
-std::optional<study::SearchQuery> App::endQuery() const {
-    const int end = db_search_.more.end;
-    if (end <= 0) return std::nullopt;
-    if (end == 5) {  // bishops of opposite colours at the end: a character
-        study::CharacterQuery q;
-        q.bishops = study::CharacterQuery::Bishops::Opposite;
-        q.when    = study::CharacterQuery::When::End;
-        return q;
-    }
-    // For each side: pawns, knights, bishops, rooks, queens.
-    study::MaterialQuery q;
-    q.at_end = true;
-    for (int side = 0; side < 2; ++side) {
-        const auto at = [&](int kind) { return static_cast<std::size_t>(side * 5 + kind); };
-        q.low[at(0)] = 0, q.high[at(0)] = 8;
-        switch (end) {
-            case 1:  // rooks, without queens or minor pieces
-                q.high[at(1)] = q.high[at(2)] = q.high[at(4)] = 0;
-                q.low[at(3)] = 1, q.high[at(3)] = 2;
-                break;
-            case 2:  // queens alone
-                q.high[at(1)] = q.high[at(2)] = q.high[at(3)] = 0;
-                q.low[at(4)] = 1, q.high[at(4)] = 2;
-                break;
-            case 3:  // minor pieces alone
-                q.high[at(3)] = q.high[at(4)] = 0;
-                q.high[at(1)] = q.high[at(2)] = 2;
-                q.minors                      = true;
-                break;
-            default:  // pawns alone
-                q.high[at(1)] = q.high[at(2)] = q.high[at(3)] = q.high[at(4)] = 0;
-                break;
-        }
-    }
-    return q;
-}
+std::optional<study::SearchQuery> App::endQuery() const { return endQueryOf(db_search_); }
 
-study::CharacterQuery App::characterQuery() const {
-    const auto& c = db_search_.character;
-    study::CharacterQuery q;
-    q.wings          = static_cast<study::CharacterQuery::Wings>(std::clamp(c.wings, 0, 3));
-    q.centre         = static_cast<study::CharacterQuery::Centre>(std::clamp(c.centre, 0, 3));
-    q.side           = c.side == 1 ? study::BLACK_SIDE : study::WHITE_SIDE;
-    q.doubled        = c.doubled;
-    q.isolated       = c.isolated;
-    q.iqp            = c.iqp;
-    q.passed         = c.passed;
-    q.queen_majority = c.queen_majority;
-    q.king_majority  = c.king_majority;
-    q.bishops        = static_cast<study::CharacterQuery::Bishops>(std::clamp(c.bishops, 0, 4));
-    q.when           = static_cast<study::CharacterQuery::When>(std::clamp(c.when, 0, 3));
-    const int n      = std::max(1, std::atoi(c.moment.data()));
-    // At move N: the position before White's Nth move; N moves in a row: 2N plies.
-    q.ply = q.when == study::CharacterQuery::When::AtPly ? static_cast<uint32_t>(2 * (n - 1))
-                                                         : static_cast<uint32_t>(2 * n);
-    return q;
-}
+study::CharacterQuery App::characterQuery() const { return characterQueryOf(db_search_); }
 
 study::PlyRange App::searchRange(bool pattern) const {
     const auto& o = db_search_.more;
@@ -2462,6 +2357,59 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
         for (int i = 0; i < 4; ++i) {
             if (i > 0) ImGui::SameLine(0, px(2));
             if (ImGui::RadioButton(results[i], result == i)) p.result = values[i];
+        }
+        // A theme (#162): found by the program, or one of the user's in this database; how the side that had it did.
+        label(TR("Theme"));
+        {
+            const auto found = study::themeOfKey(p.more.theme);
+            const study::OwnThemes* own =
+                db_view_ && db_view_->snapshot ? db_view_->snapshot->ownThemes().get() : nullptr;
+            std::string shown = TR("Any");
+            if (found)
+                shown = themeName(*found);
+            else if (p.more.theme.rfind("own:", 0) == 0)
+                if (const auto* t =
+                        own ? own->find(static_cast<uint32_t>(std::atoi(p.more.theme.c_str() + 4))) : nullptr)
+                    shown = own->path(t->id);
+            ImGui::SetNextItemWidth(px(220));
+            if (ImGui::BeginCombo("##s_theme", shown.c_str(), ImGuiComboFlags_HeightLarge)) {
+                if (ImGui::Selectable(TR("Any"), p.more.theme.empty())) p.more.theme.clear();
+                for (std::size_t g = 0; g < study::THEME_GROUP_COUNT; ++g) {
+                    ImGui::SeparatorText(themeGroupName(static_cast<study::ThemeGroup>(g)));
+                    for (std::size_t t = 0; t < study::THEME_COUNT; ++t) {
+                        const auto theme = static_cast<study::Theme>(t);
+                        if (study::themeGroup(theme) != static_cast<study::ThemeGroup>(g)) continue;
+                        if (ImGui::Selectable(themeName(theme), found == theme))
+                            p.more.theme = std::string(study::themeKey(theme));
+                        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", themeRule(theme));
+                    }
+                }
+                if (own && !own->empty()) {
+                    ImGui::SeparatorText(TR("Your themes"));
+                    for (const auto& t : own->themes) {
+                        const auto key = fmt::format("own:{}", t.id);
+                        if (ImGui::Selectable(fmt::format("{}##own{}", own->path(t.id), t.id).c_str(),
+                                              p.more.theme == key))
+                            p.more.theme = key;
+                    }
+                }
+                ImGui::EndCombo();
+            }
+            ui::topic(guide::topics::GameThemes);
+            const bool sided = found && study::themeSided(*found);
+            // How the side that had it did, on the line under it (a theme of a side only).
+            if (sided) {
+                ImGui::SetCursorPosX(ImGui::GetCursorPosX() + label_w);
+                ImGui::BeginGroup();
+                const char* outcomes[] = {TR("either way"), TR("the side that had it won"),
+                                          TR("the side that had it lost")};
+                for (int i = 0; i < 3; ++i) {
+                    if (i > 0) ui::sameLineOrWrap(ImGui::CalcTextSize(outcomes[i]).x + ImGui::GetFrameHeight() + px(8));
+                    if (ImGui::RadioButton(outcomes[i], p.more.theme_outcome == i)) p.more.theme_outcome = i;
+                }
+                ImGui::EndGroup();
+            }
+            if (!sided) p.more.theme_outcome = 0;
         }
         drawHeadersMore(label_w);  // #167
         // The games of one rules (#215): standard chess, Chess960 or one of Lichess's variants.

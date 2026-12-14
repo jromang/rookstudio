@@ -159,6 +159,24 @@ std::string playersName(uint64_t generation) {
     return name;
 }
 
+// The themes found in the games, and the user's own (#162).
+std::string themesName(uint64_t generation) {
+    char name[32];
+    std::snprintf(name, sizeof name, "themes-%06llu.bin", static_cast<unsigned long long>(generation));
+    return name;
+}
+std::string ownThemesName(uint64_t generation) {
+    char name[40];
+    std::snprintf(name, sizeof name, "own-themes-%06llu.json", static_cast<unsigned long long>(generation));
+    return name;
+}
+
+std::string readWhole(const fs::path& file) {
+    std::ifstream in(file, std::ios::binary);
+    if (!in) throw StoreError(StoreErrc::Damaged, file.string() + ": missing");
+    return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+}
+
 // A table of names without the name ids past a database's `names` (a file damaged or made by hand): no spelling of its,
 // and the callers index arrays of names() entries with them (#102).
 PlayerTable spellingsWithin(PlayerTable table, uint32_t names) {
@@ -327,10 +345,12 @@ Manifest Manifest::parse(std::string_view text, const fs::path& dir) {
     if (games > 0 && names == 0) throw damaged();
     m.edits = j.value("edits", std::string());
     if (j.contains("edits_generation")) m.edits_generation = j.at("edits_generation").get<uint64_t>();
-    m.players = j.value("players", std::string());
+    m.players    = j.value("players", std::string());
+    m.themes     = j.value("themes", std::string());
+    m.own_themes = j.value("own_themes", std::string());
     for (const auto& [key, value] : j.items())
         if (key != "format" && key != "version" && key != "generation" && key != "segments" && key != "edits" &&
-            key != "edits_generation" && key != "players")
+            key != "edits_generation" && key != "players" && key != "themes" && key != "own_themes")
             m.others[key] = value;
     return m;
 }
@@ -355,6 +375,8 @@ std::string Manifest::text() const {
     if (!edits.empty()) j["edits"] = edits;
     if (edits_generation) j["edits_generation"] = *edits_generation;
     if (!players.empty()) j["players"] = players;
+    if (!themes.empty()) j["themes"] = themes;
+    if (!own_themes.empty()) j["own_themes"] = own_themes;
     return j.dump(1);
 }
 
@@ -1063,6 +1085,19 @@ void Database::load(bool clean, int tries) {
             std::make_shared<const PlayerTable>(spellingsWithin(PlayerTable::fromBytes(text), snap->names_));
         snap->players_file_ = players;
     }
+    // The themes it names (#162): those of games it no longer has (a file made by hand) left out.
+    // A file of found themes that does not read is no loss: they are found again.
+    if (!manifest.themes.empty()) {
+        try {
+            auto found = FoundThemes::fromBytes(readWhole(dir_ / manifest.themes));
+            if (found.games.size() > snap->games_) found.games.resize(snap->games_);
+            snap->themes_ = std::make_shared<const FoundThemes>(std::move(found));
+        } catch (const std::exception&) {
+        }
+    }
+    if (!manifest.own_themes.empty())
+        snap->own_themes_ =
+            std::make_shared<const OwnThemes>(OwnThemes::fromBytes(readWhole(dir_ / manifest.own_themes)));
     // The segments that cannot be read: their one empty game named as games without names are.
     if (!unread.empty()) {
         const auto blank = snap->blankName().value_or(0);
@@ -1090,7 +1125,9 @@ void Database::load(bool clean, int tries) {
                 if (temporary || std::find(named.begin(), named.end(), name) == named.end())
                     fs::remove_all(entry.path(), ec);
             } else if (temporary || (name.rfind("edits-", 0) == 0 && name != edits) ||
-                       (name.rfind("players-", 0) == 0 && name != players)) {
+                       (name.rfind("players-", 0) == 0 && name != players) ||
+                       (name.rfind("themes-", 0) == 0 && name != manifest.themes) ||
+                       (name.rfind("own-themes-", 0) == 0 && name != manifest.own_themes)) {
                 fs::remove_all(entry.path(), ec);
             }
         }
@@ -1115,7 +1152,8 @@ uint32_t Database::nameId(const std::string& name, std::vector<std::string>& add
 
 void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64_t>& keys, bool versions,
                       const std::vector<Snapshot::Version>* replaced, const std::vector<uint64_t>* deleted,
-                      const PlayerTable* players, const std::string& source) {
+                      const PlayerTable* players, const std::string& source, const FoundThemes* themes,
+                      const OwnThemes* own_themes) {
     if (!names_indexed_) {
         // A name lost with a segment that cannot be read is no game's to come: it reads "?" for its own.
         for (uint32_t id = 0; id < current_->names_; ++id)
@@ -1129,7 +1167,8 @@ void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64
     auto manifest             = Manifest::read(dir_);
     const auto edits_before   = manifest.edits;
     const auto players_before = manifest.players;
-    std::string edits_written, players_written;
+    const auto themes_before = manifest.themes, own_before = manifest.own_themes;
+    std::string edits_written, players_written, themes_written, own_written;
     bool committed = false;
     try {
         for (std::size_t from = 0; from < games.size(); from += SEGMENT_GAMES) {
@@ -1159,6 +1198,16 @@ void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64
             writeFile(dir_ / players_written, players->bytes());
             manifest.players = players_written;
         }
+        if (themes) {
+            themes_written = themesName(current_->generation_ + 1);
+            writeFile(dir_ / themes_written, themes->bytes());
+            manifest.themes = themes_written;
+        }
+        if (own_themes) {
+            own_written = ownThemesName(current_->generation_ + 1);
+            writeFile(dir_ / own_written, own_themes->bytes());
+            manifest.own_themes = own_written;
+        }
         if (replaced || deleted) {
             edits_written = editsName(current_->generation_ + 1);
             writeFile(dir_ / edits_written,
@@ -1179,6 +1228,8 @@ void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64
         std::error_code ec;
         if (!edits_written.empty()) fs::remove(dir_ / edits_written, ec);
         if (!players_written.empty()) fs::remove(dir_ / players_written, ec);
+        if (!themes_written.empty()) fs::remove(dir_ / themes_written, ec);
+        if (!own_written.empty()) fs::remove(dir_ / own_written, ec);
         throw;
     }
 
@@ -1201,6 +1252,8 @@ void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64
         snap->players_      = std::make_shared<const PlayerTable>(*players);
         snap->players_file_ = players_written;
     }
+    if (themes) snap->themes_ = std::make_shared<const FoundThemes>(*themes);
+    if (own_themes) snap->own_themes_ = std::make_shared<const OwnThemes>(*own_themes);
     if (replaced || deleted) snap->edits_generation_ = snap->generation_;
     if (replaced) snap->replaced_ = *replaced;
     if (deleted) {
@@ -1210,7 +1263,7 @@ void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64
     }
     snap->settle();
     // Published: the readers take it from now on, never having waited for the files written above.
-    bool edits_kept = false, players_kept = false;
+    bool edits_kept = false, players_kept = false, themes_kept = false, own_kept = false;
     {
         std::lock_guard lock(mutex_);
         const auto kept = [&](const std::string& name) {
@@ -1219,17 +1272,20 @@ void Database::commit(std::vector<ImportedGame>& games, const std::vector<uint64
         };
         edits_kept   = kept(edits_before);
         players_kept = kept(players_before);
+        themes_kept  = kept(themes_before);
+        own_kept     = kept(own_before);
         current_     = std::move(snap);
     }
     // The files before, unless a compaction keeps them for its undoing: read by nobody, they are in memory.
-    if (!edits_written.empty() && !edits_before.empty() && edits_before != edits_written && !edits_kept) {
+    const auto drop = [&](const std::string& written, const std::string& before, bool kept) {
+        if (written.empty() || before.empty() || before == written || kept) return;
         std::error_code gone;
-        fs::remove(dir_ / edits_before, gone);
-    }
-    if (!players_written.empty() && !players_before.empty() && players_before != players_written && !players_kept) {
-        std::error_code gone;
-        fs::remove(dir_ / players_before, gone);
-    }
+        fs::remove(dir_ / before, gone);
+    };
+    drop(edits_written, edits_before, edits_kept);
+    drop(players_written, players_before, players_kept);
+    drop(themes_written, themes_before, themes_kept);
+    drop(own_written, own_before, own_kept);
     removeReleased();
 }
 
@@ -1420,6 +1476,21 @@ void Database::setPlayers(PlayerTable table) {
     commit(none, {}, false, nullptr, nullptr, &table);
 }
 
+void Database::setFoundThemes(FoundThemes themes) {
+    if (!lock_) throw readOnlyError(dir_);
+    std::lock_guard writing(write_mutex_);
+    if (themes.games.size() > current_->games_) themes.games.resize(current_->games_);
+    std::vector<ImportedGame> none;
+    commit(none, {}, false, nullptr, nullptr, nullptr, {}, &themes);
+}
+
+void Database::setOwnThemes(OwnThemes themes) {
+    if (!lock_) throw readOnlyError(dir_);
+    std::lock_guard writing(write_mutex_);
+    std::vector<ImportedGame> none;
+    commit(none, {}, false, nullptr, nullptr, nullptr, {}, nullptr, &themes);
+}
+
 void Database::clear() {
     if (!lock_) throw readOnlyError(dir_);
     std::lock_guard writing(write_mutex_);
@@ -1427,6 +1498,7 @@ void Database::clear() {
     auto manifest             = Manifest::read(dir_);
     const auto edits_before   = manifest.edits;
     const auto players_before = manifest.players;
+    const auto themes_before = manifest.themes, own_before = manifest.own_themes;
     // As a database just made, its generation going on; every game taken out, as edits do: what was built from the
     // games before (an opening tree) no longer holds, nor what the window keeps by generation. A compaction under way
     // stops before its commit for it.
@@ -1436,6 +1508,8 @@ void Database::clear() {
     manifest.generation       = generation;
     manifest.edits.clear();
     manifest.players.clear();
+    manifest.themes.clear();  // of games it no longer has (#162)
+    manifest.own_themes.clear();
     step("write manifest");
     manifest.write(dir_);
     step("manifest written");
@@ -1443,7 +1517,7 @@ void Database::clear() {
     snap->generation_       = generation;
     snap->edits_generation_ = generation;
     snap->settle();
-    bool edits_kept = false, players_kept = false;
+    bool edits_kept = false, players_kept = false, themes_kept = false, own_kept = false;
     {
         std::lock_guard lock(mutex_);
         const auto kept = [&](const std::string& name) {
@@ -1452,6 +1526,8 @@ void Database::clear() {
         };
         edits_kept   = kept(edits_before);
         players_kept = kept(players_before);
+        themes_kept  = kept(themes_before);
+        own_kept     = kept(own_before);
         current_     = std::move(snap);
     }
     name_ids_.clear();
@@ -1464,6 +1540,8 @@ void Database::clear() {
     std::error_code gone;
     if (!edits_before.empty() && !edits_kept) fs::remove(dir_ / edits_before, gone);  // in memory, read by nobody
     if (!players_before.empty() && !players_kept) fs::remove(dir_ / players_before, gone);
+    if (!themes_before.empty() && !themes_kept) fs::remove(dir_ / themes_before, gone);
+    if (!own_before.empty() && !own_kept) fs::remove(dir_ / own_before, gone);
     removeReleased();  // an earlier clear's, let go of since
 }
 

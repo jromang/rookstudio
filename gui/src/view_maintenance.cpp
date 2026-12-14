@@ -531,6 +531,9 @@ void App::drawCare() {
         !typing && ImGui::IsKeyPressed(ImGuiKey_Escape) && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup);
     if (escape && care_->pair >= 0) {
         care_->pair = -1;
+    } else if (escape && care_eco_open_ && care_->part == CarePart::Games) {
+        care_eco_job_.cancel();  // the preview of the ECO filled in (#162) closed first
+        care_eco_open_ = false;
     } else if (ui::iconButton("care_back", ui::Icon::Back, TR("Databases")) || escape) {
         care_.reset();
         return;
@@ -660,6 +663,8 @@ void App::drawCare() {
         }
         case CarePart::Games: {
             ui::TopicRegion part(guide::topics::CheckCompact);
+            drawCareEco(index);  // #162
+            ImGui::Dummy(ImVec2(0, px(6)));
             drawCareGames(index);
             break;
         }

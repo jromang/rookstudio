@@ -245,6 +245,8 @@ struct Manifest {
     // The generation of the last commit that replaced or deleted games (Snapshot::editsGeneration()): none until one.
     std::optional<uint64_t> edits_generation;
     std::string players;                               // the table of names' file, empty when none
+    std::string themes;      // the themes found in the games (#162, theme_data.hpp), empty when none
+    std::string own_themes;  // the user's tree of themes, empty when none
     nlohmann::json others = nlohmann::json::object();  // its keys not known here
 
     // The manifest of the database in `dir`, `text` its file's. Throws StoreError: Damaged when it does not read (no

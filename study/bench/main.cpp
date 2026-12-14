@@ -46,6 +46,9 @@
 //   fcg-study-bench opening-report <database> [--threads N]   (the opening reports of a few positions, popular and
 //                                                 rare, timed section by section as the program makes them in the
 //                                                 background; only counts and times printed, never a name)
+//   fcg-study-bench themes <database> [--threads N]   (the themes of every game found as the program finds them in
+//                                                 the background (#162), on one thread then on N: games a second per
+//                                                 core, and the share of each theme; nothing written)
 //   fcg-study-bench merge <database> [N]          (N games of eighty moves or more (100 by default) merged into
 //                                                 another, whole and cut ten plies after their departure, timed; their
 //                                                 reading timed apart; only counts and times printed)
@@ -97,6 +100,7 @@
 #include <study/search.hpp>
 #include <study/sources.hpp>
 #include <study/store.hpp>
+#include <study/themes.hpp>
 #include <study/tree.hpp>
 
 #ifndef _WIN32
@@ -2507,6 +2511,37 @@ int runOpeningReport(const Args& a) {
     return 0;
 }
 
+// The themes of every game (#162), found on one thread then on the machine's (or --threads), nothing written: the games
+// a second per core, and the share of each theme.
+int runThemes(const Args& a) {
+    if (a.words.size() != 2) return 2;
+    auto db         = Database::open(a.words[1]);
+    const auto snap = db->snapshot();
+    const int many  = threadCount(a.threads);
+    std::printf("themes %s: %llu games\n", a.words[1].c_str(), static_cast<unsigned long long>(snap->games()));
+    std::vector<uint64_t> words;
+    for (const int threads : {1, many}) {
+        const auto t = Clock::now();
+        ThemeFinder finder(snap, threads);
+        while (!finder.done()) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        const double s = ms(t) / 1000.0;
+        std::printf("  %2d threads: %llu games in %.2f s, %.0f games a second, %.0f a second per core\n", threads,
+                    static_cast<unsigned long long>(finder.looked()), s, static_cast<double>(finder.looked()) / s,
+                    static_cast<double>(finder.looked()) / s / threads);
+        words = finder.words();
+    }
+    const auto stats = themeStats(*snap, words);
+    std::printf("  White's score: %.1f %%\n", 100.0 * stats.white.score());
+    for (std::size_t t = 0; t < THEME_COUNT; ++t) {
+        const auto& tally = stats.themes[t];
+        std::printf("  %-18s %8llu games, %5.2f %%; the side with it %.1f %% (as White %.1f %%, as Black %.1f %%)\n",
+                    std::string(themeKey(static_cast<Theme>(t))).c_str(), static_cast<unsigned long long>(tally.games),
+                    100.0 * static_cast<double>(tally.games) / static_cast<double>(std::max<uint64_t>(1, stats.looked)),
+                    100.0 * tally.side.score(), 100.0 * tally.as_white.score(), 100.0 * tally.as_black.score());
+    }
+    return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -2541,6 +2576,7 @@ int main(int argc, char** argv) {
         if (a.words[0] == "crosstables") rc = runCrosstables(a);
         if (a.words[0] == "opening-report") rc = runOpeningReport(a);
         if (a.words[0] == "merge") rc = runMerge(a);
+        if (a.words[0] == "themes") rc = runThemes(a);
 #ifndef _WIN32
         if (a.words[0] == "crash") {
             // posix_spawn takes a path: the program's own, wherever it was started from.

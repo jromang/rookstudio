@@ -2,6 +2,7 @@
 
 #include "parallel.hpp"
 #include "striking.hpp"
+#include "themes.hpp"
 
 #include <algorithm>
 #include <map>
@@ -145,7 +146,8 @@ std::string foldText(std::string_view text) {
 bool Filter::empty() const noexcept {
     return words.empty() && white.empty() && black.empty() && player.empty() && date_from == 0 && date_to == 0 &&
            elo_min == 0 && eco_from == 0 && eco_to == 0 && result == 0 && !annotated && !damaged && annotator.empty() &&
-           round.empty() && plies_min == 0 && plies_max == 0 && elo_average == 0 && upset == 0 && !variant;
+           round.empty() && plies_min == 0 && plies_max == 0 && elo_average == 0 && upset == 0 && !variant &&
+           theme < 0 && own_theme == 0;
 }
 
 View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& filter, SortBy sort, bool descending,
@@ -167,6 +169,17 @@ View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& fil
         const auto k = std::min<std::size_t>(list.size(), 32);
         return k == 32 ? ~0u : (1u << k) - 1;
     };
+
+    // The themes asked for (#162): the found ones of these rules, the games of one of the user's.
+    const auto& found        = *snapshot->foundThemes();
+    const bool themes_hold   = found.rules == THEME_RULES;
+    const uint32_t theme_bit = filter.theme >= 0 && filter.theme < static_cast<int>(THEME_COUNT)
+                                   ? themeBit(static_cast<Theme>(filter.theme))
+                                   : 0;
+    const bool theme_sided   = theme_bit && themeSided(static_cast<Theme>(filter.theme));
+    std::vector<GameId> own_games;
+    if (filter.own_theme)
+        if (const auto* t = snapshot->ownThemes()->find(filter.own_theme)) own_games = t->all();
 
     std::vector<std::vector<GameId>> parts(static_cast<std::size_t>(threads));
     const bool hide_deleted = !filter.with_deleted && snapshot->deletedCount() > 0;
@@ -208,6 +221,19 @@ View makeView(const std::shared_ptr<const Snapshot>& snapshot, const Filter& fil
                 const bool black_won = row.result == '0' && row.black_elo + filter.upset <= row.white_elo;
                 if (!rated || (!white_won && !black_won)) continue;
             }
+            if (filter.theme >= 0) {
+                const auto kept = themes_hold ? found.of(id) : 0;
+                const auto g    = themesOfKept(kept);
+                if (!(kept & THEMES_FOUND) || !(g.any() & theme_bit)) continue;
+                if (filter.theme_outcome) {
+                    const bool w = !theme_sided || (g.white & theme_bit), b = theme_sided && (g.black & theme_bit);
+                    const bool won  = (w && row.result == '1') || (b && row.result == '0');
+                    const bool lost = (w && row.result == '0') || (b && row.result == '1');
+                    if (filter.theme_outcome == 1 ? !won : !lost) continue;
+                }
+            }
+            if (filter.own_theme && !std::binary_search(own_games.begin(), own_games.end(), static_cast<GameId>(id)))
+                continue;
             // The annotator and the round, each of their words in it.
             if (!annotator.empty() || !round.empty()) {
                 const auto r       = snapshot->row(id);

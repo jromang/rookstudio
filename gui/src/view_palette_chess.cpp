@@ -190,6 +190,21 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         if (care_) care_->start_check = true;
     });
     add(TR("Compact the database"), where(Page::Databases), [this] { openCare(db_selected_, CarePart::Checks); });
+    // The ECO codes and opening names filled in (#162): Maintenance › What the games say, its preview open.
+    add(TR("Fill in the ECO and the opening…"), where(Page::Databases), [this] {
+        openCare(db_selected_, CarePart::Games);
+        care_eco_open_ = true;
+    });
+    // The themes of the games (#162): the list's Themes tab, of the database chosen, else of the first.
+    add(TR("Themes of this database"), where(Page::Databases), [this] {
+        page_ = Page::Databases;
+        if (db_selected_ < 0 || db_selected_ >= static_cast<int>(shelf().entries().size())) db_selected_ = 0;
+        if (shelf().entries().empty()) return;
+        care_.reset();
+        db_list_        = true;
+        db_tournaments_ = false;
+        db_names_tab_   = THEMES_TAB;
+    });
     // The database itself (#157, M18, board 5): of the database chosen.
     const bool own = db_selected_ >= 0 && db_selected_ < static_cast<int>(shelf().entries().size()) &&
                      !shelf().entries()[static_cast<std::size_t>(db_selected_)].source;
@@ -251,6 +266,10 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
         add(TR("Move the chosen games to another database…"), TR("Databases"), [this] { db_copy_asked_ = 2; });
         add(TR("Delete the chosen games"), TR("Databases"), [this] { db_delete_asked_ = true; });
         add(TR("Mark the chosen games…"), TR("Databases"), [this] { db_mark_asked_ = true; });
+        add(TR("File in a theme… · Ctrl+T"), TR("Databases"), [this] {
+            db_file_theme_asked_ = true;
+            db_names_tab_        = 0;
+        });
         add(TR("Edit the headers of the chosen games…"), TR("Databases"), [this] { db_headers_asked_ = true; });
         add(TR("Clean the chosen games… · N"), TR("Databases"), [this] { db_clean_asked_ = true; });
         // The chosen games, else the filter, annotated with earlier games (#188).
@@ -278,6 +297,13 @@ void App::addChessCommands(const PaletteAdd& add, const PalettePage& page) {
     }
     add(TR("Put this game into the scratch database"), where(Page::Board), [this] { boardToScratch(); });
     add(TR("Mark this position critical · Alt+K"), where(Page::Board), [this] { boardToggleCritical(); });
+    // The game shown filed in a theme of the user's (#162).
+    if (page_ == Page::Board && board_origin_ && !board_origin_->linked)
+        add(TR("File this game in a theme… · Ctrl+T"), TR("Board"), [this] {
+            auto& dbs = shelf();
+            for (std::size_t i = 0; i < dbs.entries().size(); ++i)
+                if (dbs.entries()[i].folder == board_origin_->folder) openFileTheme(i, {board_origin_->id});
+        });
     // Through a long game (#187).
     if (page_ == Page::Board && chessBoard()) {
         add(TR("Go to a move… · Ctrl+G"), TR("Board"), [this] {

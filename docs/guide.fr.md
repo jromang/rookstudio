@@ -74,7 +74,7 @@ configuration est gardée : la prochaine fois, choisissez la version suivante co
 <!-- en: the-window 3a5230d4 -->
 
 ### Les pages
-<!-- en: the-pages 220b6da5 -->
+<!-- en: the-pages ea448d7c -->
 
 Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée, dans son ordre :
 
@@ -83,7 +83,7 @@ Une barre de navigation, à gauche, mène aux pages de la [vue](#vues) affichée
 | Accueil | La partie à reprendre, ce qu'on peut lancer, les parties récentes, vos bases, Lichess et ce qui tourne : des cartes des pages de la vue (voir [La page Accueil](#la-page-accueil)) |
 | Tournois | Ce qui tourne et ce qui demande une action, la file d'attente, les derniers tournois terminés, tous les tournois du profil, *Nouveau tournoi* |
 | Échiquier | Une partie ou une position venue de n'importe où, analysée par un moteur de la bibliothèque ; dans une vue pour l'étude, la notation écrite sur place (voir [L'Échiquier d'étude](#léchiquier-détude)) |
-| Bases | Vos bases de parties : l'import, la liste des parties, les recherches |
+| Bases | Vos bases de parties : l'import, la liste des parties, les recherches, les thèmes des parties, les textes d'une base, les tableaux croisés de ses tournois, les dossiers des joueurs et la liste de la FIDE |
 | Ouvertures | Vos répertoires, leur couverture et leurs lacunes |
 | Entraînement | La révision du jour, les problèmes de Lichess, vos erreurs en exercices, deviner les coups, les finales contre les tables, les mats, la vision de l'échiquier (voir [La page Entraînement](#la-page-entraînement)) |
 | Jouer | Une partie contre un moteur de la bibliothèque ou un adversaire qui joue comme un humain, à la force que vous choisissez, avec ses ouvertures, une cadence, les règles des échecs ou celles d'une variante ; votre propre tournoi entre moteurs ; et vos parties sur Lichess, toutes jouées sur la page Échiquier (voir [La page Jouer](#la-page-jouer)) |
@@ -468,7 +468,7 @@ L'échiquier 3D demande OpenGL 3.3. Là où la fenêtre est dessinée sans lui (
 licence MIT ; *Apparence* donne le lien vers elles.
 
 ## Raccourcis clavier
-<!-- en: keyboard-shortcuts ce3cca29 -->
+<!-- en: keyboard-shortcuts 5d80bbb4 -->
 
 Ce sont les touches d'origine ; dans une vue pour l'étude, *Réglages* > *Touches* les change (voir [Vos touches, et les
 réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorigine)).
@@ -506,7 +506,7 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Alt</kbd>+<kbd>L</kbd> | Un commentaire en cours d'écriture | La langue suivante du commentaire ; sur la dernière : l'anglais, sinon la liste des langues |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La liste des langues d'un commentaire | Choisir une langue ; l'ajouter (ou le code tapé) ; retour au commentaire |
 | <kbd>Échap</kbd> | La page Échiquier | Rétablir la partie après qu'une ligne a été montrée ; reposer la pièce prise en main ; une partie suivie depuis une mosaïque : retour à la mosaïque |
-| <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Une vue pour l'étude | Ouvrir un fichier PGN sur la page Échiquier ; y commencer une nouvelle partie |
+| <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Une vue pour l'étude | Ouvrir un fichier PGN sur la page Échiquier ; y commencer une nouvelle partie (sur la page Bases, une base choisie : un nouveau texte de celle-ci) |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Tab</kbd> | Une vue pour l'étude | Les parties récentes ; relâcher Ctrl ouvre celle choisie |
 | <kbd>Entrée</kbd> | La page Accueil | Reprendre la partie sur l'échiquier ; avec votre propre tournoi en attente : sa carte sur la page Jouer |
 | Une lettre d'un coup | L'Échiquier d'étude | Taper le coup : les coups légaux qui commencent ainsi sont proposés, dans les lettres de la langue de l'interface ou dans les lettres anglaises ; <kbd>↑</kbd> <kbd>↓</kbd> choisissent, Entrée le joue |
@@ -607,14 +607,38 @@ réglages aux valeurs d'origine](#vos-touches-et-les-réglages-aux-valeurs-dorig
 | <kbd>Maj</kbd> enfoncée, <kbd>F2</kbd> | À l'aveugle | Les pièces montrées 2 secondes, trois fois par partie ; *Où est… ?* |
 | <kbd>N</kbd>, <kbd>n</kbd>, <kbd>-</kbd> | Une ligne lue de tête | La pièce comme l'écrit le FEN (un cavalier blanc, un noir), ou aucune |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Une liste de parties | Parcourir la liste, ouvrir la partie |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>7</kbd> | La liste d'une base | Les onglets Parties, Tournois, Joueurs, Annotateurs, Sources, Équipes et Thèmes |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | Une liste de parties | Classer les parties choisies, sinon celle sous le curseur, dans un de vos thèmes |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | L'Échiquier d'étude | Classer la partie affichée, une partie de vos bases, dans un de vos thèmes |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Échap</kbd> | La boîte de <kbd>Ctrl</kbd>+<kbd>T</kbd> | Choisir un thème ; y classer les parties (dans un nouveau thème quand le nom tapé est nouveau) ; quitter |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd> | L'onglet Thèmes | Choisir un thème ; ouvrir ses parties dans la liste ; rechercher avec lui |
+| <kbd>N</kbd>, <kbd>F2</kbd>, <kbd>Suppr</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | L'onglet Thèmes, vos thèmes | Un nouveau thème ; renommer celui choisi ; le retirer (montré d'abord : <kbd>Entrée</kbd> le retire, <kbd>Échap</kbd> le garde) ; le remettre |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>E</kbd>, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd>, <kbd>Échap</kbd> | Les textes d'une base, sur sa carte | Choisir un texte ; le lire ; le modifier ; le déplacer dans la liste ; n'en choisir aucun |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La carte d'une base | Remettre le texte qui vient d'être supprimé |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Entrée</kbd>, <kbd>Maj</kbd>+<kbd>Entrée</kbd>, <kbd>E</kbd>, <kbd>Échap</kbd> | Un texte lu | Y chercher des mots ; l'occurrence suivante, la précédente ; le modifier ; fermer la recherche, puis le texte |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un texte en cours d'écriture | La position de l'Échiquier en diagramme ; un lien vers la partie choisie dans la liste, sinon celle de l'Échiquier |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Échap</kbd> | Un texte en cours d'écriture | L'enregistrer ; annuler ; quitter (avec des modifications : demandé d'abord, <kbd>Entrée</kbd> enregistre et quitte, <kbd>Échap</kbd> continue l'écriture) |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | La page Bases | Le panneau de recherche |
 | <kbd>Échap</kbd> | La page Bases | Fermer le panneau de recherche, puis la liste |
 | <kbd>Entrée</kbd>, <kbd>Échap</kbd>, <kbd>Tab</kbd> | La feuille des parties d'un événement | Créer les parties (<kbd>Ctrl</kbd>+<kbd>Z</kbd> les reprend tant qu'aucune n'a de coups) ; quitter la feuille ; compléter le nom d'un joueur |
 | <kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd>, <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> | Le dossier d'un joueur | L'onglet suivant, le précédent |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | Le dossier d'un joueur | Ses onglets : Vue d'ensemble, Ouvertures, Classement et structures, Son style, Ses coups, Lichess |
+| <kbd>Échap</kbd> | Une liste de parties montrée par un dossier | Revenir au dossier |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>D</kbd>, <kbd>Entrée</kbd> | Ses coups (un tableau croisé, un rapport, un dossier) | Choisir la ligne d'un joueur ; son dossier ; lancer l'analyse proposée |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le dossier d'un joueur | Choisir parmi les homonymes, garder le choix ; l'annuler |
 | <kbd>Échap</kbd> | Le dossier d'un joueur | Revenir à la page d'où il a été ouvert |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Les tournois d'une base | Choisir un tournoi, ouvrir son tableau croisé |
+| <kbd>M</kbd> | Les tournois d'une base | Les lieux des parties, sur une carte à la place de la liste ; de nouveau : la liste |
 | <kbd>Échap</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Le tableau croisé d'un tournoi | Revenir aux tournois ; annuler sa dernière modification de la base |
+| <kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd> | Le tableau croisé d'un tournoi | Les onglets Tableau croisé et Ses coups |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>5</kbd> | Le tableau croisé d'une compétition par équipes | Les onglets Équipes, Matchs, Échiquiers, Joueurs et Ses coups |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Page préc.</kbd> <kbd>Page suiv.</kbd>, <kbd>Entrée</kbd> | Les Équipes et les Matchs d'une compétition par équipes | Choisir une équipe ou une partie ; ouvrir la partie |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>3</kbd> | Le tableau croisé d'une élimination directe | Les onglets Tableau, Joueurs et Ses coups |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Entrée</kbd> | Le tableau d'une élimination directe | Un match de la ronde ; le match d'où viennent ses joueurs ou celui où ils vont ; sa première partie sur la page Échiquier |
+| <kbd>Entrée</kbd> | Une fiche FIDE | Demander à Lichess le classement du joueur mois par mois |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Page préc.</kbd> <kbd>Page suiv.</kbd>, <kbd>Origine</kbd> <kbd>Fin</kbd> | La liste FIDE parcourue | Parcourir les joueurs |
+| <kbd>Entrée</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Échap</kbd> | La liste FIDE parcourue | La fiche FIDE du joueur ; son dossier ; chercher un nom ; vider le nom, puis revenir |
+| <kbd>Entrée</kbd>, <kbd>Échap</kbd> | L'ECO et l'ouverture remplis, leur aperçu | Écrire dans les en-têtes ; quitter sans rien écrire |
 | <kbd>Ctrl</kbd>+<kbd>Page suiv.</kbd>, <kbd>Ctrl</kbd>+<kbd>Page préc.</kbd> | Un rapport d'ouverture | La section suivante, la précédente |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Entrée</kbd> | Les coups d'un rapport d'ouverture | Choisir un coup, le jouer sur la page Échiquier |
 | <kbd>Échap</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Un rapport d'ouverture | Revenir à la position ; retirer les coups ajoutés au répertoire |
@@ -2777,7 +2801,7 @@ qu'établissent le moteur, vos bases et les faits. Les deux sont verrouillés pe
 Lichess, et masqués pendant une partie contre un moteur jusqu'à sa fin.
 
 ### Exporter et imprimer
-<!-- en: exporting-and-printing 388c916e -->
+<!-- en: exporting-and-printing 96d7943a -->
 
 *Exporter…* sous l'Échiquier d'étude, à côté de *Copier le FEN* et de *lichess.org…*, ouvre la feuille Export à la
 place de la page ; Échap y revient. Ses formats sont des pastilles en haut, celui choisi la dernière fois déjà choisi
@@ -2831,7 +2855,9 @@ RookStudio, sur votre disque : rien n'est envoyé nulle part (partager une parti
   la base (voir [Noms des joueurs](#noms-des-joueurs)), avec les identifiants FIDE et les titres des joueurs quand elle
   les connaît ; la base elle-même ne change pas. *Ce qu'il garde* laisse de côté les commentaires, les variantes, les
   symboles, les flèches et les cases, les évaluations et les temps de pendule ou les questions d'entraînement (voir
-  [Nettoyer une partie](#nettoyer-une-partie)).
+  [Nettoyer une partie](#nettoyer-une-partie)). Les parties du filtre d'une base qui a une introduction commencent par
+  celle-ci, le commentaire d'une partie sans coups, tant que *Son introduction en premier, comme une partie sans coups*
+  est coché (voir [Les textes d'une base](#les-textes-dune-base)).
 
 Ce qu'un export montre nomme les joueurs comme le fait la table des noms, comme les montre la liste des parties. Les
 pages HTML et les PDF se terminent par la mention des pièces dessinées (*Cburnett*, licence BSD 3-clause ; *Chessnut*,
@@ -2842,9 +2868,13 @@ texte, son SVG dans un commentaire.
 sous celle qu'elle quitte, un diagramme à chaque embranchement, vos notes, et sa couverture et ses lacunes en annexe,
 quand elles sont mesurées ; un répertoire vide n'a rien à imprimer, ses coups à marquer d'abord d'une étoile dans
 l'onglet Arbre), le dossier d'un joueur, un rapport d'ouverture et le tableau croisé d'un tournoi (sur des pages en
-paysage, chaque joueur listé). Le dossier, le rapport et le tableau croisé ont aussi *Page HTML* : le même contenu en
-page à part, leurs lignes rejouables sur un échiquier à côté du texte. L'Échiquier de l'espace Moteurs garde ses
-propres exports (*Copier le PGN*, *Enregistrer la partie en PGN…*).
+paysage, chaque joueur listé ; le classement, les matchs, les échiquiers et les joueurs d'une compétition par équipes,
+les rondes d'une élimination directe match par match). Le dossier, le rapport et le tableau croisé ont aussi *Page
+HTML* : le même contenu en page à part, leurs lignes rejouables sur un échiquier à côté du texte. Les textes d'une base
+deviennent un PDF ou une page depuis leur carte ou depuis un texte lu (*Exporter…*, *Imprimer…*) : les textes d'abord,
+puis les parties vers lesquelles ils renvoient, chaque lien suivi du numéro de sa partie dans le document (voir [Les
+textes d'une base](#les-textes-dune-base)). L'Échiquier de l'espace Moteurs garde ses propres exports (*Copier le
+PGN*, *Enregistrer la partie en PGN…*).
 
 ## Bases
 <!-- en: databases e5980ed0 -->
@@ -2853,7 +2883,7 @@ La page **Bases** contient vos bases de parties : leur liste à gauche, les part
 est un dossier à part (`Name.fcgdb`), lu vite même avec des millions de parties.
 
 ### Importer des parties
-<!-- en: importing-games 2f19fd8b -->
+<!-- en: importing-games 585f61e7 -->
 
 *Nouvelle base* en crée une, nommée sur place ; *Ajouter une base…* liste un dossier de base créé ailleurs, ses
 fichiers laissés où ils sont. *Importer dans cette base…* prend un fichier PGN, ou un fichier `.zst`, `.gz` ou `.zip`
@@ -2871,7 +2901,9 @@ d'elles, montre le fichier à sa ligne. Les parties déjà là, venues d'une aut
 double](#parties-en-double)). Un disque plein, un arrêt demandé ou une autre erreur dit ce qui est gardé et ce
 qu'il faut, avec *Reprendre l'import* et *Ouvrir le dossier de la base* ; un fichier dont la lecture ne peut pas
 continuer dit pourquoi, les parties lues avant étant gardées. Puis l'arbre d'ouvertures de la base se construit, en
-arrière-plan.
+arrière-plan. Un fichier PGN qui commence par une introduction, le commentaire d'une partie sans coups, la propose comme
+celle de la base (voir [Les textes d'une base](#les-textes-dune-base)), et les thèmes des nouvelles parties sont
+trouvés quand ceux de la base l'ont été (voir [Les thèmes des parties](#les-thèmes-des-parties)).
 
 Un fichier dont les octets ne sont pas du texte (un programme, une image, une archive que l'import ne connaît pas) est
 refusé avant d'être lu comme un PGN : rien n'est importé, et une nouvelle base créée pour lui n'est pas gardée.
@@ -2889,7 +2921,7 @@ seule : la liste, l'arbre et les recherches fonctionnent ; l'import et l'enregis
 programme ait fini. *Retirer de la liste* laisse les fichiers d'une base où ils sont.
 
 ### Les bases elles-mêmes
-<!-- en: the-databases-themselves cedc49d9 -->
+<!-- en: the-databases-themselves eb5ce57a -->
 
 La liste des bases est regroupée par genre : *Brouillon*, *Mes parties*, *Parties*, *Ouvertures*, *Entraînement*, puis
 les tournois et les fichiers PGN *Lus sans copie*. Une base glissée sur un autre groupe change de genre ; *Genre*, sous
@@ -2899,7 +2931,8 @@ recherche, le temps de les trier avant qu'elles rejoignent leur base ; elle est 
 
 F2, ou *Renommer* à côté de son nom, renomme sur place la base choisie : Entrée renomme aussi son dossier, quand rien
 d'autre ne l'utilise (un import, l'arbre d'ouvertures en construction), Échap garde le nom. *La décrire* ajoute une
-ligne qui dit ce qu'elle contient, affichée sous son nom.
+ligne qui dit ce qu'elle contient, affichée sous son nom. Sa carte liste aussi ses textes, une introduction et des
+articles gardés avec ses parties (voir [Les textes d'une base](#les-textes-dune-base)).
 
 *Chercher des bases…* lit votre dossier personnel et ses sous-dossiers en arrière-plan (les dossiers cachés et le
 profil du programme exclus), ou un autre dossier avec *Un autre dossier…* ; les bases trouvées s'affichent, celles déjà
@@ -2929,6 +2962,92 @@ l'arbre d'ouvertures (il est reconstruit). Le fichier se rouvre avec *Ajouter un
 Bases : il est restauré comme nouvelle base, son contenu vérifié, l'original jamais touché. Ctrl+K a *Renommer la
 base*, *Supprimer la base…*, *Sauvegarder la base…*, *Restaurer une sauvegarde…* et *Chercher des bases…*.
 
+### Les textes d'une base
+<!-- en: a-databases-texts 6f42795c -->
+
+Une base garde des textes à côté de ses parties : une introduction, des panoramas d'une ouverture, des leçons, chacun
+renvoyant vers ses parties et ses positions. Ce sont des fichiers du dossier de la base (`texts/`, un fichier Markdown
+par texte, ses images à côté), si bien qu'ils vont partout où va la base : une copie de son dossier, un renommage, une
+sauvegarde et sa restauration, une version (voir [Sauvegardes et versions](#sauvegardes-et-versions)).
+
+Sur la page Bases, la carte de la base choisie les liste sous *Ses textes · 3* : ↓ en choisit un (↑ ↓ les parcourent),
+Entrée ou un double clic le lit, **E** le modifie, **Alt+↑** et **Alt+↓** le déplacent dans la liste, Échap n'en
+choisit aucun (Entrée rouvre alors la liste des parties). **Ctrl+N** (ou *Nouveau texte… · Ctrl+N*, ou Ctrl+K *Nouveau
+texte dans cette base*) en écrit un nouveau (voir [Écrire un texte](#écrire-un-texte)) ; sur les autres pages, Ctrl+N
+reste une nouvelle partie. *Chercher des mots dans ses textes* liste les textes qui les contiennent. *Exporter…* en fait
+un PDF ou une page HTML : les textes d'abord, puis les parties vers lesquelles ils renvoient, chaque lien suivi du
+numéro de sa partie dans le document (*partie 3*, ou *partie retirée*), voir [Exporter et
+imprimer](#exporter-et-imprimer). Un texte supprimé est remis par *Le remettre · Ctrl+Z* sur la carte.
+
+**Lire** un texte l'affiche à la place de la page ; Échap, ou *Retour*, revient en arrière. Ses intertitres,
+paragraphes, gras et italiques, listes, tableaux et images sont mis en page, ses diagrammes dessinés en échiquiers, et
+ses liens mènent plus loin :
+
+- un clic sur un diagramme ouvre sa position sur la page Échiquier, l'onglet Arbre sur cette base ;
+- un clic sur une partie l'ouvre sur la page Échiquier à son coup, *Revenir au texte* y ramenant ; une partie que la
+  base n'a plus (supprimée, ou ses en-têtes changés depuis) reste grise, *partie retirée* ;
+- un clic sur une position l'ouvre sur la page Échiquier.
+
+Ctrl+F cherche des mots dans le texte (Entrée la suivante, Maj+Entrée la précédente, Échap ferme la recherche).
+*Modifier · E*, *Exporter…* et *Imprimer…* sont sur la ligne de son titre.
+
+**L'introduction**, un seul texte de la base au plus, s'affiche repliée au-dessus de sa liste des parties quand la
+liste s'ouvre : son titre et ses trois premières lignes, *Lire la suite* la dépliant, *Replier* la repliant. *Ne plus
+l'afficher* cesse de l'afficher là, pour cette base : un choix de votre profil, la base elle-même restant telle quelle ;
+le texte reste parmi les autres, *Afficher de nouveau l'introduction au-dessus de la liste* sur la carte la ramène, et
+Ctrl+K *Lire l'introduction* la lit.
+
+**Dans un fichier PGN**, une introduction est le commentaire d'une première partie sans coups, que d'autres programmes
+montrent tel quel. Un export PGN des parties du filtre commence par elle quand *Son introduction en premier, comme une
+partie sans coups* est coché. Un fichier PGN importé qui commence ainsi (un long commentaire, ou un commentaire avec un
+intertitre ou un diagramme) la propose sur la carte de l'import, jamais gardée sans votre clic : *La garder comme
+introduction de la base* (*En faire l'introduction de la base* quand elle en a une, qui reste alors parmi les textes),
+la partie sans coups qui la contenait étant marquée supprimée ; *La laisser comme partie* la garde telle qu'elle est
+venue. Les textes d'une base ChessBase sont comptés à son import et laissés de côté (voir [Bases
+ChessBase](#bases-chessbase)).
+
+Une base dans laquelle un autre programme écrit a ses textes en lecture seule jusqu'à ce que ce programme la libère ;
+un tournoi ou un fichier PGN lu sans copie n'en garde aucun (importez-le d'abord).
+
+### Écrire un texte
+<!-- en: writing-a-text 724ff765 -->
+
+Un texte s'écrit à la place de la page : *Nouveau texte… · Ctrl+N* sur la carte de la base, **E** sur un texte choisi
+là, ou *Modifier · E* pendant sa lecture. En haut, son titre (*Introduction* pour le premier texte d'une base),
+*L'introduction de la base* (coché, il devient celui affiché au-dessus de la liste, à la place du précédent),
+*Enregistrer · Ctrl+S* et *Supprimer…*. La source est à gauche, telle que vous la tapez, et son aperçu à droite, tel
+qu'il se lira.
+
+Les boutons au-dessus de la source écrivent au curseur :
+
+- *Intertitre* : `## ` au début de la ligne ;
+- *Diagramme de la position de l'Échiquier · Ctrl+D* : la position de la page Échiquier maintenant, dessinée en
+  échiquier là où elle se trouve (grisé pour une partie d'une variante) ;
+- *Lien vers la partie choisie · Ctrl+L* : la partie choisie dans la liste de cette base, sinon la partie de
+  l'Échiquier quand elle vient de cette base, au coup affiché ; la ligne sous les boutons la nomme (*La partie choisie :
+  …*) ;
+- *Lien vers la position de l'Échiquier* : des mots qui ouvrent la position de l'Échiquier, *cette position*, que vous
+  remplacez dans la source par les vôtres.
+
+Le texte est du Markdown : `**bold**`, `*italic*`, `- ` au début d'une ligne pour une liste, `## ` pour un intertitre,
+`![A caption](picture.png)` pour une image placée dans le dossier `texts` de la base. Les boutons écrivent trois
+marques propres à RookStudio, que d'autres programmes montrent telles qu'elles sont écrites :
+
+```
+[diagram 8/8/4k3/8/2K5/8/3P4/8 w - - 0 1]
+[%rs game "the game of round 5" "Club 2026" 41 "Duval, Anne" "Lindqvist, Erik" "2026.03.14" "5" 23]
+[%rs position "this position" "8/8/4k3/8/2K5/8/3P4/8 w - - 0 1"]
+```
+
+un diagramme sur une ligne à lui, une partie (ses mots, sa base, son numéro, ses joueurs, sa date et sa ronde, le
+demi-coup où elle s'ouvre ; une partie dont le numéro a changé est retrouvée par ses en-têtes), et une position.
+Ctrl+Z annule, y compris ce que les boutons ont écrit.
+
+Ctrl+S enregistre (*Enregistré.*). Échap, ou *Retour*, quitte ; avec des modifications non enregistrées, il demande
+d'abord sur place : *Enregistrer et quitter · Entrée*, *Quitter sans enregistrer*, ou *Continuer d'écrire · Échap*.
+*Supprimer…* demande aussi (*Supprimer « Plans de la Najdorf » ?*) : *Supprimer · Entrée* retire son fichier du dossier
+de la base, *Le garder · Échap* le garde ; sur la carte de la base, Ctrl+Z le remet.
+
 ### Les fichiers du gestionnaire de fichiers
 <!-- en: files-from-the-file-manager b12bbff1 -->
 
@@ -2943,25 +3062,27 @@ déclare elle-même les types. Un fichier donné sur la ligne de commande (`rook
 façon.
 
 ### La liste des parties
-<!-- en: the-game-list 7f836491 -->
+<!-- en: the-game-list 4351c6a6 -->
 
-La liste donne pour chaque partie son numéro, ses joueurs, leur Elo, son résultat, son événement, sa date, son code
-ECO et sa longueur ; un clic sur un titre de colonne la trie. Les graphies d'un joueur réunies dans la table des noms
-de la base (voir [Noms des joueurs](#noms-des-joueurs)) s'affichent sous le nom du joueur, et sous la souris le nom
-dit comment la partie l'écrit. Le filtre rapide au-dessus prend des mots libres : joueurs, événement, année, code
-ECO, résultat (`carlsen 2024 B90`). ↑ ↓ parcourent la liste et la partie choisie s'affiche à côté, sur un petit
-échiquier avec ses coups ; Entrée ou un double clic l'ouvre sur la page Échiquier. Des millions de parties défilent et
-se trient aussitôt. **Parties**, **Joueurs**, **Tournois**, **Annotateurs**, **Sources** et **Équipes**, à côté du nom
-de la base au-dessus de la liste (Alt+1 à Alt+6), passent de ses parties à ses noms (voir [Joueurs, annotateurs,
-sources et équipes](#joueurs-annotateurs-sources-et-équipes) et [Tournois et tableaux
-croisés](#tournois-et-tableaux-croisés)). *Exporter…*, après le nombre de parties, fait de la partie choisie ou des
-parties du filtre une page à rejouer, un GIF animé, un PDF ou un fichier PGN, les noms des joueurs de la table des noms
-écrits dedans si on le demande (voir [Exporter et imprimer](#exporter-et-imprimer)). *Tirer des exercices…*, dans la
-barre de la liste, fait trouver au moteur, en arrière-plan, les positions de ces parties où un seul coup gagne ou sauve
-la partie, une collection à résoudre (voir [Des exercices tirés d'une base](#des-exercices-tirés-dune-base)).
+La liste donne pour chaque partie son numéro, ses joueurs, leur Elo, son résultat, son événement, sa date, son code ECO
+et sa longueur ; un clic sur un titre de colonne la trie. Les graphies d'un joueur réunies dans la table des noms de la
+base (voir [Noms des joueurs](#noms-des-joueurs)) s'affichent sous le nom du joueur, et sous la souris le nom dit
+comment la partie l'écrit. Le filtre rapide au-dessus prend des mots libres : joueurs, événement, année, code ECO,
+résultat (`carlsen 2024 B90`). ↑ ↓ parcourent la liste et la partie choisie s'affiche à côté, sur un petit échiquier
+avec ses coups ; Entrée ou un double clic l'ouvre sur la page Échiquier. Des millions de parties défilent et se trient
+aussitôt. **Parties**, **Tournois**, **Joueurs**, **Annotateurs**, **Sources**, **Équipes** et **Thèmes**, à côté du nom
+de la base au-dessus de la liste (Alt+1 à Alt+7), passent de ses parties à ses noms et aux thèmes de ses parties (voir
+[Joueurs, annotateurs, sources et équipes](#joueurs-annotateurs-sources-et-équipes), [Tournois et tableaux
+croisés](#tournois-et-tableaux-croisés) et [Les thèmes des parties](#les-thèmes-des-parties)). L'introduction d'une base
+s'affiche repliée au-dessus de sa liste (voir [Les textes d'une base](#les-textes-dune-base)). *Exporter…*, après le
+nombre de parties, fait de la partie choisie ou des parties du filtre une page à rejouer, un GIF animé, un PDF ou un
+fichier PGN, les noms des joueurs de la table des noms écrits dedans si on le demande (voir [Exporter et
+imprimer](#exporter-et-imprimer)). *Tirer des exercices…*, dans la barre de la liste, fait trouver au moteur, en
+arrière-plan, les positions de ces parties où un seul coup gagne ou sauve la partie, une collection à résoudre (voir
+[Des exercices tirés d'une base](#des-exercices-tirés-dune-base)).
 
 ### Choisir des parties
-<!-- en: choosing-games 91cb8433 -->
+<!-- en: choosing-games a168e0d6 -->
 
 Ctrl+clic ajoute une partie à celles choisies ou l'en retire, Maj+clic choisit toutes les parties depuis la dernière
 cliquée, Espace la partie sous le curseur, Ctrl+A toutes les parties du filtre ; une barre au-dessus de la liste dit
@@ -2970,15 +3091,17 @@ dans une autre base (ou *Brouillon*), **D** les déplace, en arrière-plan avec 
 supprime : une partie supprimée reste dans la base, grisée sous la pastille *Supprimées* de la barre (qui les affiche ou
 les masque), et Entrée sur elle la rétablit ; *Compacter la base* retire définitivement les parties supprimées (voir
 [Maintenance](#maintenance)). **K** les marque, **E** modifie leurs en-têtes, **N** les nettoie (voir [Nettoyer une
-partie](#nettoyer-une-partie)). Ctrl+Z annule la dernière de ces modifications, et les parties copiées sont retirées
-de leur nouvelle base.
+partie](#nettoyer-une-partie)), **Ctrl+T** les classe dans un de vos thèmes (voir [Vos propres
+thèmes](#vos-propres-thèmes)). Ctrl+Z annule la dernière de ces modifications, et les parties copiées sont retirées de
+leur nouvelle base.
 
 ### Les colonnes de la liste
-<!-- en: columns-of-the-list 05ca1fbf -->
+<!-- en: columns-of-the-list 1411b757 -->
 
 *Colonnes…*, au-dessus de la liste, affiche ou masque les colonnes qui ne sont pas là par défaut : lieu, ronde,
 annotateur, ouverture, cadence, notes, Elo moyen, la variante (voir [Les variantes des
-échecs](#les-variantes-des-échecs)). Chaque base garde ses propres colonnes, leur ordre et leurs largeurs, telles que
+échecs](#les-variantes-des-échecs)), les trois premiers thèmes de la partie (voir [Les thèmes des
+parties](#les-thèmes-des-parties)). Chaque base garde ses propres colonnes, leur ordre et leurs largeurs, telles que
 vous les laissez.
 
 ### Marques et positions critiques
@@ -3004,6 +3127,102 @@ réunit une autre graphie de son nom dans *Noms des joueurs* (voir [Noms des jou
 graphies d'un même nom se choisissent avec Ctrl+clic ou Espace, puis **F** les fusionne, chaque partie de l'autre
 graphie étant réécrite avec celle gardée (*Garder l'autre graphie* les inverse), Ctrl+Z l'annulant.
 
+### Les thèmes des parties
+<!-- en: themes-of-the-games 5a040f1b -->
+
+**Thèmes**, le septième onglet au-dessus de la liste d'une base (Alt+7, ou Ctrl+K *Thèmes de cette base*), trie ses
+parties selon ce qui s'y passe : dix-huit thèmes que RookStudio trouve d'après les seuls coups, sans moteur, et un arbre
+à vous (voir [Vos propres thèmes](#vos-propres-thèmes)).
+
+La première fois que l'onglet montre une base, ses parties sont examinées en arrière-plan, sur les cœurs que la machine
+laisse libres, avec leur progression, *Pause* et *Annuler* ; les thèmes trouvés s'affichent à mesure. Un cœur examine
+environ 165 000 parties par seconde : une base de cinq millions de parties prend environ une demi-minute. Ce qui est
+trouvé est gardé à côté de la base, comme sa table des noms, et suit ses copies, ses sauvegardes et ses versions ; rien
+n'est écrit dans les parties. Les parties qu'un import ajoute à une base dont les thèmes ont été trouvés sont examinées
+une fois l'import fini ; celles remplacées ou rétablies, la prochaine fois que l'onglet montre la base ; et quand une
+nouvelle version de RookStudio change les règles, chaque partie est examinée de nouveau. Une passe annulée garde ce
+qu'elle a trouvé (*12 000 de ses 48 000 parties examinées*, *Examiner les autres*). Une base dans laquelle un autre
+programme écrit a ses thèmes trouvés pour la session seulement.
+
+À gauche, les thèmes par groupe, chacun avec ses parties, puis *Vos thèmes* ; ↑ ↓ en choisissent un, et la règle d'un
+thème s'affiche au curseur. Au milieu, le thème choisi : ses parties et leur part de la base, puis le score du camp qui
+l'avait face au score des Blancs dans la base (*Le camp qui l'avait : +512 =401 −397, 54.4 % (la base : 52.8 % pour les
+Blancs). Avec les Blancs 56.1 %, avec les Noirs 51.9 %.*), ou, pour un thème de tout l'échiquier (roques opposés, un
+centre ouvert, une finale…), le score des Blancs dans ses parties. Puis :
+
+- *Ouvrir ces parties · Entrée* : la liste avec ces seules parties ;
+- *Rechercher avec ce thème · Ctrl+F* : le panneau de recherche avec son critère *Thème* réglé sur lui, pour ajouter
+  d'autres critères ;
+- *Arbre de ces parties* : l'onglet Arbre de l'Échiquier sur ces parties, leurs coups depuis sa position par année et
+  par classement (voir [L'arbre d'un filtre, par année et par Elo](#larbre-dun-filtre-par-année-et-par-elo)).
+
+| Groupe | Thème | Trouvé quand |
+|---|---|---|
+| L'attaque | Attaque contre le roi | Trois pièces d'un camp ou plus, dont sa dame, attaquent les cases autour de l'autre roi (celle où il se trouve et celles d'à côté) trois coups de suite, entre les coups 9 et 40 |
+| | Roques opposés | Les Blancs ont roqué d'un côté et les Noirs de l'autre, les dames encore sur l'échiquier |
+| Matériel donné | Sacrifice gagnant | Une prise ou un échec d'un camp en retard d'un pion au plus, après quoi il reste en retard de deux pions ou plus pendant les deux réponses suivantes de l'adversaire (une pièce mineure compte 3, une tour 5, une dame 9), suivi d'un échec de sa part dans les deux coups, dans une partie qu'il a gagnée dans les vingt coups |
+| | Gambit | Dans ses dix premiers coups, un camp a poussé un pion pris aussitôt, et avait encore un pion ou plus de retard cinq coups plus tard |
+| Les pions | Pion dame isolé | Un pion en d4 (d5 pour les Noirs) sans pion c ni pion e de son camp, l'autre camp n'ayant pas de pion d mais un pion c ou e, gardé huit coups de suite entre les coups 12 et 30 |
+| | Carlsbad | d4 contre d5, le camp sans son pion c (son pion e sur sa case de départ ou avancé d'une case) contre le camp sans son pion e (son pion c sur sa case de départ ou avancé d'une case), cinq coups de suite |
+| | Étau de Maroczy | Des pions en c4 et e4 sans pion d, contre un pion d en d6 ou d7, aucun pion c et aucun pion e au-delà de e5, cinq coups de suite |
+| | Hérisson | Des pions en a6, b6, d6 et e6 (a3, b3, d3 et e3 pour les Blancs) sans pion c, contre des pions en c4 et e4 et aucun pion d, cinq coups de suite |
+| | Attaque de minorité | Après une structure Carlsbad, son camp sans pion c amène son pion b en b5 (b4 pour les Noirs) tant que d4 fait encore face à d5 et que le pion c de l'autre camp est sur sa case de départ ou avancé d'une case |
+| Les pièces | Paire de fous | Un camp garde ses deux fous contre un adversaire qui ne les a plus tous les deux, dix coups de suite à partir du coup 11 |
+| | Fous de couleurs opposées | Chaque camp a un fou, sur des cases de couleurs opposées, cinq coups de suite |
+| | Fianchetto | Un fou sur la deuxième case de son cavalier (g2, b2, g7 ou b7) derrière le pion du cavalier avancé d'une case, cinq coups de suite |
+| Le centre | Centre ouvert | Aucun pion sur les colonnes d et e, huit coups de suite entre les coups 9 et 40 |
+| | Centre fermé | Les pions d et e des Blancs bloqués chacun par un pion noir juste devant lui, huit coups de suite entre les coups 9 et 40 |
+| Sans les dames | Milieu de partie sans dames | Aucune dame sur l'échiquier dès avant le coup 26, chaque camp gardant deux tours et une pièce mineure ou autant (13 en pièces), le matériel égal à un pion près, cinq coups de suite |
+| Les finales | Finale de tours | Rois, tours et pions seuls, au moins une tour chacun, deux coups de suite ou à la fin de la partie |
+| | Finale de pièces mineures | Rois, fous, cavaliers et pions seuls, au moins une pièce mineure chacun, deux coups de suite ou à la fin de la partie |
+| | Finale de pions | Rois et pions seuls, deux coups de suite ou à la fin de la partie |
+
+Les règles demandent qu'un thème dure, pour qu'une gaffe d'une partie rapide ne soit pas lue comme un plan : sur un mois
+de parties de Lichess (CC0, surtout du blitz), l'attaque contre le roi a été trouvée dans environ 3 % d'entre elles, un
+sacrifice gagnant dans 6 %, un fianchetto dans 30 %. L'attaque contre le roi, un sacrifice, un gambit, les formations
+de pions, la paire de fous et un fianchetto appartiennent au camp qui les avait, et une partie peut les avoir pour les
+deux camps ; les autres thèmes sont de tout l'échiquier.
+
+Ailleurs : la colonne *Thèmes* de la liste (*Colonnes…*) donne les trois premiers thèmes de chaque partie, ceux trouvés
+puis les vôtres, et l'aperçu de la partie choisie une ligne *Thèmes :*. L'onglet **En-têtes** de la recherche a un
+critère *Thème* : *Peu importe*, un thème trouvé, ou l'un des vôtres ; pour un thème d'un camp, *peu importe l'issue*,
+*le camp qui l'avait a gagné* ou *le camp qui l'avait a perdu*. Une recherche gardée le garde (voir
+[Rechercher](#rechercher)). Le dossier d'un joueur donne ses scores par thème (voir [Le style d'un
+joueur](#le-style-dun-joueur)).
+
+### Vos propres thèmes
+<!-- en: your-own-themes f107eada -->
+
+Vos propres thèmes sont un arbre gardé dans la base, avec ses copies, ses sauvegardes et ses versions : un thème est un
+dossier de parties, une partie peut être dans plusieurs, et un thème peut en contenir d'autres.
+
+**Ctrl+T** classe des parties dans l'un d'eux : dans la liste des parties, les parties choisies, sinon celle sous le
+curseur (Ctrl+K *Classer dans un thème… · Ctrl+T*) ; sur la page Échiquier, la partie affichée, quand elle vient d'une
+de vos bases (*Classer cette partie dans un thème… · Ctrl+T*). Une boîte au milieu de la fenêtre demande lequel : tapez
+quelques lettres de l'un des vôtres, ou le nom d'un nouveau (*Entrée : un nouveau thème « Plans de la Najdorf »*) ; ↑ ↓
+choisissent, Entrée les y classe, Échap quitte. La page dit alors combien de parties sont allées où, et Ctrl+Z (ou
+*Annuler · Ctrl+Z*) les en retire.
+
+Dans l'onglet Thèmes, sous *Vos thèmes* :
+
+- **N** (ou *+ Nouveau thème… (N)*) en crée un : son nom, puis Entrée ;
+- **F2** (ou *Renommer · F2*) renomme le thème choisi ;
+- glisser un thème sur un autre le met dedans, sur *Vos thèmes* le remet en haut ; *Un thème à l'intérieur* en crée un
+  nouveau là ;
+- **Suppr** (ou *Retirer · Suppr*) montre d'abord ce qui part (*Retirer « Plans de la Najdorf » et les 2 thèmes qu'il
+  contient ?*) : Entrée le retire, Échap le garde ; ses parties restent dans la base, et Ctrl+Z remet le thème ;
+- *Suivre une recherche gardée…* fait de ses parties celles que trouve une recherche gardée dans le panneau de recherche
+  (voir [Rechercher](#rechercher)), retrouvées à chaque import, en plus de celles classées à la main ; *règle*
+  s'affiche à côté de son nombre, et *Ne plus la suivre* y met fin. Les critères de la recherche sont copiés dans la
+  base, pour que le thème aille partout avec elle.
+
+Le nombre d'un thème est celui de ses propres parties, pas de celles des thèmes qu'il contient. *Ouvrir ces parties*,
+*Rechercher avec ce thème* et *Arbre de ces parties* fonctionnent comme pour les thèmes trouvés, et le score du camp est
+celui des Blancs dans ses parties. Vos thèmes ne sont pas des marques : les marques (meilleure partie, nouveauté…)
+restent ce qu'elles sont, une colonne et un critère (voir [Marques et positions
+critiques](#marques-et-positions-critiques)). Un tournoi ou un fichier PGN lu sans copie, et une base dans laquelle un
+autre programme écrit, ne prennent aucun de vos thèmes : leurs thèmes restent tels quels.
+
 ### Les en-têtes de nombreuses parties
 <!-- en: headers-of-many-games b4a371d6 -->
 
@@ -3014,18 +3233,20 @@ ce que chacune deviendrait ; *Appliquer* les écrit en arrière-plan, Ctrl+Z l'a
 version de la base est gardée avant (voir [Sauvegardes et versions](#sauvegardes-et-versions)).
 
 ### Le rapport sur une base
-<!-- en: the-report-on-a-database e839c274 -->
+<!-- en: the-report-on-a-database 5db2774c -->
 
 *Rapport*, sous une base ou à côté du filtre rapide de la liste (*Rapport sur ce filtre*), affiche une page à la place
 de la liste : ses parties par année, les résultats avec leurs parts, le classement moyen et son étendue, la longueur
 moyenne, les ouvertures les plus jouées (leur code ECO avec leur nom), les joueurs et les événements qui ont le plus de
 parties. Une ouverture cliquée filtre la liste par son code ECO ; un joueur ou un événement ouvre l'onglet **Joueurs**
-ou **Tournois**. *Exporter en PDF…* et *Page HTML…* en font un fichier (voir [Exporter et
+ou **Tournois**. En dessous, *La qualité des coups* de ses dix joueurs les plus présents, d'après leurs parties
+analysées, le reste analysé sur votre clic (voir [La qualité des coups](#la-qualité-des-coups) ; Ctrl+K *Analyser les
+parties des joueurs de ce rapport*). *Exporter en PDF…* et *Page HTML…* en font un fichier (voir [Exporter et
 imprimer](#exporter-et-imprimer)) ; Échap revient. Ctrl+K a *Rapport sur cette base* et, un filtre tapé, *Rapport sur ce
 filtre*.
 
 ### Fiches FIDE
-<!-- en: fide-cards 20b6e988 -->
+<!-- en: fide-cards cdb94a31 -->
 
 La **fiche FIDE** d'un joueur (titre, fédération, année de naissance, identifiant FIDE, classements standard, rapide et
 blitz) est demandée à Lichess, qui tient la liste de la FIDE, sans compte et seulement quand vous le demandez : *Fiche
@@ -3035,17 +3256,48 @@ sinon, le nom est envoyé, et quand plusieurs joueurs de la liste de la FIDE s'a
 c'est. La fiche est gardée dans votre profil pour ce nom : elle s'affiche ensuite sous la souris sur le nom, et dans
 l'aperçu. *Sur lichess.org* y ouvre la page du joueur, *Dossier de …* son dossier (voir [Le dossier d'un
 joueur](#le-dossier-dun-joueur)). Un joueur rapproché de la liste de classement FIDE dans la table des noms de la base
-montre à la place la fiche de la liste, sans demander à Lichess.
+montre à la place la fiche de la liste, sans demander à Lichess. La fiche propose aussi la photo du joueur et son
+classement mois par mois, chacun demandé à Lichess quand vous le demandez (voir [La photo d'un joueur et son historique
+FIDE](#la-photo-dun-joueur-et-son-historique-fide)).
+
+### La photo d'un joueur et son historique FIDE
+<!-- en: a-players-photo-and-fide-history cad50461 -->
+
+Une fiche FIDE (le clic droit sur un nom, l'aperçu de la partie, **F** dans l'onglet Joueurs, Ctrl+K *La fiche FIDE de
+…* dans un dossier, Entrée dans la liste de la FIDE) a deux choses de plus, chacune demandée à Lichess seulement quand
+vous le demandez, sans compte, et jamais pendant une de vos parties sur Lichess (voir [Fair-play](#fair-play)).
+
+**La photo** : à côté des lignes de la fiche, *Afficher la photo · Lichess, ~5 Ko*. Un clic demande à Lichess la photo
+que nomme sa fiche FIDE : une requête, ou deux pour une fiche venue de la liste de la FIDE ou gardée par une version
+antérieure (la fiche de Lichess d'abord, pour l'adresse de la photo, puis la photo). C'est une petite image WebP,
+d'environ 5 Ko, gardée dans votre profil à côté des fiches avec son crédit dessous (*Photo : …*), et jamais envoyée
+nulle part. *Pas de photo sur Lichess* quand il n'y en a pas. **Photos des joueurs**, sur la fiche elle-même : *sur
+demande* (le clic ci-dessus), *toujours* (chaque fiche affichée demande d'elle-même sa photo à Lichess, une requête par
+joueur, jamais pendant une partie sur Lichess) ou *jamais* (aucune photo affichée ni demandée ; celles gardées restent
+dans votre profil).
+
+**Son classement FIDE, mois par mois** : une courbe de son classement standard (dans la couleur d'accent), rapide et
+blitz (plus clairs), les années dessous, les classements d'un mois sous la souris. *Demander à Lichess · Entrée*
+demande une fois à Lichess les mois qu'il garde (une requête avec l'identifiant FIDE) ; jusque-là, la courbe a les mois
+des listes FIDE de votre profil. Elle est gardée, et complétée par chaque liste FIDE que vous téléchargez ensuite, le
+mois d'une liste ne remplaçant jamais celui que Lichess a donné (*De Lichess, demandé le … ; complété par les listes
+FIDE que vous téléchargez*). Un mois du calendrier de la FIDE sans classement est un trou dans la courbe, pas une pente.
+Quand Lichess ne répond pas, la fiche le dit avec *Réessayer* ; *Lichess demande d'attendre une minute* veut dire
+exactement cela.
+
+Ce qui quitte la machine : l'identifiant FIDE, ou l'adresse de la photo sur le serveur d'images de Lichess, quand vous
+cliquez (ou, avec *toujours*, quand une fiche s'affiche) ; rien d'autre, et rien sur vous.
 
 ### Le dossier d'un joueur
-<!-- en: a-players-dossier 3e1a2bc7 -->
+<!-- en: a-players-dossier 92979d12 -->
 
 Le **dossier** d'un joueur rassemble ce que vos bases savent de lui. Il s'ouvre depuis son nom : *Dossier de …* dans
 le menu du clic droit sur un nom de la liste des parties, dans l'aperçu d'une partie ou sur une fiche FIDE ; Ctrl+K,
 *Dossier : Duval* ; *Préparer une partie contre* de la page Lichess (voir [Préparer une
 partie](#préparer-une-partie)). Il s'affiche à la place de la page, Échap revenant en arrière. Il est refait à chaque
 ouverture, d'après vos bases telles qu'elles sont, en arrière-plan à basse priorité avec sa progression et *Annuler*
-(quelques secondes au plus, même pour un joueur de milliers de parties parmi des millions) ; rien n'en est gardé.
+(quelques secondes au plus, même pour un joueur de milliers de parties parmi des millions) ; rien n'en est gardé, sauf
+l'échantillon auquel son style est comparé et les analyses de ses parties, qui resservent.
 
 Ses parties sont trouvées par la table des noms de chaque base (voir [Noms des joueurs](#noms-des-joueurs)) : toutes
 les graphies d'un joueur réunies, dans chacune de vos bases sauf celles des parties de joueurs Lichess (*Lichess ·
@@ -3060,14 +3312,15 @@ En haut : le titre du joueur, sa fédération, son année de naissance et ses cl
 la liste, et ce dont il est fait : vos bases, avec leurs parties et leurs années, et Lichess quand sa source est cochée.
 *Ses parties dans la liste* les montre sur la page Bases ; *Imprimer…* fait du dossier un PDF de quelques pages, *Page
 HTML* une page à part dont les lignes se rejouent sur un échiquier (voir [Exporter et
-imprimer](#exporter-et-imprimer)). Puis quatre onglets (Ctrl+Page suiv. et Ctrl+Page préc. passent de l'un à
-l'autre) :
+imprimer](#exporter-et-imprimer)). Puis ses onglets, Alt+1 à Alt+6 (Ctrl+Page suiv. et Ctrl+Page préc. passent de
+l'un à l'autre) :
 
 - **Vue d'ensemble** : ses premiers coups avec les Blancs et son score, ses réponses avec les Noirs aux premiers coups
   qu'il rencontre le plus, son classement au fil des années, ses résultats contre des joueurs plus forts et plus
   faibles, ses structures de pions, et vos parties contre lui (vos noms sont ceux de *Réglages › Vos noms*) ; puis ses
   dernières parties. Un clic en ouvre une sur la page Échiquier avec le dossier comme liste : Ctrl+← et Ctrl+→
-  parcourent ses parties, et *Revenir au dossier* y ramène ;
+  parcourent ses parties, et *Revenir au dossier* y ramène. En dessous, les lieux où il a joué, sur une carte (voir
+  [Les lieux des parties](#les-lieux-des-parties)) ;
 - **Ouvertures** : ses lignes avec les Blancs et avec les Noirs, par code ECO, chacune avec ses parties, ses gains,
   nulles et pertes, son score et la dernière année où il l'a jouée. Un clic ouvre la ligne sur la page Échiquier, son
   onglet Arbre sur ses seules parties, de son côté (*Duval, Anne avec les Blancs*). En dessous, les lacunes de vos
@@ -3078,8 +3331,15 @@ l'autre) :
   structures de pions au 20e coup, telles que les nomment les faits de l'assistant (aucune sous cinq parties), un clic
   montrant ces parties dans la liste avec la recherche Structure partant de ses pions ; et quand vous avez fait le bilan
   de parties à lui (Alt+G), sa précision dans chaque phase et où tombent ses erreurs nettes ;
+- **Son style** : ses chiffres face à la moyenne des parties des bases, en six cartes, puis son score selon la force de
+  ses adversaires, ses adversaires et ses événements (voir [Le style d'un joueur](#le-style-dun-joueur)) ;
+- **Ses coups** : sa précision, sa perte et son accord sur ses parties analysées, où tombent ses erreurs et ce qu'elles
+  lui ont coûté, et *Joue comme* (voir [La qualité des coups](#la-qualité-des-coups) et [Joue comme](#joue-comme)) ;
 - **Lichess**, avec sa source : ce qu'il joue sur l'échiquier et en ligne côte à côte, son niveau en ligne, vos parties
   contre lui des deux côtés, et les lacunes de vos répertoires sur les deux sources.
+
+Ce qui montre des parties du dossier dans la liste (*Ses parties dans la liste*, une structure, une ligne de son style,
+un pays) met *Dossier* à la place de *Bases* au-dessus de la liste : ce bouton, ou Échap, revient au dossier.
 
 *+ Lichess…* lui associe son compte Lichess, le lien gardé dans les tables des noms, et coche la source : ses parties
 de la dernière année arrivent comme pour une partie préparée contre lui ; un clic sur la pastille de la source la
@@ -3089,8 +3349,190 @@ la machine, sauf, avec la source Lichess cochée, ce qu'envoie la préparation d
 ses parties, et son profil public. Hors ligne, la source montre les parties de sa dernière synchronisation, datées.
 Pendant que vous jouez contre lui sur Lichess, le dossier ne montre rien de lui.
 
+### Le style d'un joueur
+<!-- en: a-players-style b6f18f34 -->
+
+**Son style**, le quatrième onglet du dossier (Alt+4, ou Ctrl+K *Le style de Duval*), donne des statistiques des parties
+d'un joueur, sans moteur, chacune à côté de la moyenne des parties des bases du dossier : en bleu ce qui s'en écarte
+plus que le hasard ne l'expliquerait, en gris ce qui reste dedans. Il se fait en arrière-plan une fois le dossier fait,
+avec sa progression et *Annuler*. Ses cartes :
+
+- **Résultats et longueur** : ses parties décisives, ses nulles en moins de 25 coups, la longueur moyenne de ses
+  parties, et ses victoires qui ont atteint une finale (six pièces ou moins en plus des rois et des pions, comme les
+  bilans découpent une partie) ;
+- **Le risque** : ses sacrifices pour 10 parties, tels que la colonne *Éclat* les trouve sans moteur (du matériel
+  donné, deux pions ou plus de retard après la réponse et encore après la suivante, voir [Sacrifices et
+  combinaisons](#sacrifices-et-combinaisons)) ; ses gambits avec les Blancs et les roques opposés, selon les règles de
+  l'onglet Thèmes (voir [Les thèmes des parties](#les-thèmes-des-parties)) ; ses défaites en moins de 30 coups ;
+- **Les échanges et le roi** : les deux dames hors de l'échiquier au coup 25, son premier roque petit ou grand, son roi
+  au centre au coup 20 (pas roqué, sur la colonne d ou e) ;
+- **Les finales** : combien de fois il en atteint une, son score dans celles-ci, et ses finales de tours, de pièces
+  mineures et de pions ;
+- **Son répertoire** : les ouvertures (codes ECO, tels que le dossier les nomme d'après leurs positions) qu'atteignent
+  80 % de ses 100 dernières parties avec chaque couleur, face aux joueurs des mêmes bases avec autant de parties ; le
+  coup où ses parties sortent des parties connues, en moyenne : le premier après lequel moins de cinq autres parties de
+  sa base atteignent la position (son arbre d'ouvertures, ses propres autres parties comptées) ; les ouvertures nommées
+  qu'il a jouées avec une couleur pour la première fois dans les douze derniers mois (pas comparées) ;
+- **Par thème** : son score dans les parties d'un thème de l'onglet Thèmes (*Roques opposés*, ou *Pion dame isolé, à
+  lui* quand il l'avait), les thèmes dont le score se détache de ses autres parties d'abord, puis les plus rencontrés,
+  cinq au plus.
+
+Sous elles, **Selon la force de l'adversaire** : son score contre des adversaires de 200 points ou plus en dessous de
+lui, de 100 à 199 en dessous, à moins de 100, de 100 à 199 au-dessus, et de 200 ou plus au-dessus, face au score que la
+table de la FIDE attend pour l'écart de classement de chaque partie (B.02 8.1.2, sans son plafond de 400 points), avec
+un verdict contre des adversaires plus forts et contre des plus faibles : *au-dessus du score attendu*, *comme attendu*,
+*en dessous du score attendu*, ou *trop peu de parties pour le dire*. Les tranches suivent les classements de chaque
+partie plutôt que des classements fixes : elles se lisent de même pour un joueur de club et pour un grand maître, et ne
+mélangent pas les années où un joueur était plus faible avec celles où il était plus fort. Puis **Ses adversaires et
+ses événements** : ceux qu'il a le plus rencontrés, ses événements, les éditions d'un même événement ensemble (*Open
+d'automne · 6 fois · 54 parties*).
+
+Chaque ligne ouvre ses parties dans la liste de leur base (un menu demande laquelle quand elles sont dans plusieurs), et
+Échap sur cette liste revient au dossier.
+
+**La moyenne** est celle d'un échantillon des parties à la pendule des bases : 5 000 de chaque cadence au plus, sur 3
+millions de parties examinées au plus, dans un ordre à elles, le même à chaque passe ; les propres parties du joueur,
+les parties par correspondance, les parties depuis une position mise en place et les parties sans coups en sont
+écartées. Elle est pondérée par les cadences et les couleurs des parties du joueur : une partie de blitz à lui est
+comparée à des parties de blitz, ses chiffres avec les Blancs à ceux des Blancs. L'échantillon est fait une fois et
+gardé pour les prochains dossiers des mêmes bases ; rien ne quitte la machine.
+
+**Bleu ou gris** : un chiffre est en bleu quand son écart à la moyenne est plus grand que sa marge à 95 % : un test de
+proportions pour une part, un intervalle t pour une moyenne, les deux comptant l'incertitude propre de l'échantillon ;
+l'étendue du répertoire face à un intervalle de prédiction t de 10 à 60 joueurs des mêmes bases. Sous 30 parties à la
+pendule, rien n'est comparé : ses chiffres s'affichent seuls. Sur beaucoup de parties, un petit écart passe en bleu : le
+bleu dit qu'un écart n'est pas le hasard, pas qu'il est grand.
+
+**Un score est comparé au sien** : les lignes qui sont un score (*Son score dans celles-ci*, *Par thème*) sont
+comparées à son score dans ses autres parties aux mêmes cadences et couleurs (*69 %*, *autres parties 78 %*), pas à la
+moyenne des bases, au-dessus de laquelle un joueur fort se trouve partout. Le test est un intervalle t de l'écart à
+95 %, chaque groupe avec sa propre dispersion, une nulle comptant une demie, à partir de 30 parties dans chaque groupe ;
+l'infobulle de la ligne le dit, avec la moyenne des bases pour information. Le score d'un sacrifice gagnant reste
+comparé à celui des bases : sa règle le met à 100 %.
+
+Pendant que vous jouez contre lui sur Lichess, l'onglet ne montre rien de lui, comme le reste du dossier (voir
+[Fair-play](#fair-play)).
+
+### La qualité des coups
+<!-- en: the-quality-of-the-moves f82440ac -->
+
+**Ses coups** résume les parties analysées de nombreux joueurs : leur précision, leur perte moyenne, la fréquence à
+laquelle ils ont joué le coup de l'analyse, leurs gaffes. Il est à trois endroits de l'espace Échecs :
+
+- le tableau croisé d'un tournoi : *Ses coups*, le sélecteur à côté de *Tableau croisé* (Alt+2) ; le cinquième onglet
+  d'une compétition par équipes (Alt+5), le troisième d'une élimination directe (Alt+3) ;
+- le rapport sur une base ou un filtre : sa section *La qualité des coups*, pour ses dix joueurs les plus présents (voir
+  [Le rapport sur une base](#le-rapport-sur-une-base)) ;
+- le dossier d'un joueur : son cinquième onglet (Alt+5, ou Ctrl+K *Ses coups : Duval*), avec où tombent ses erreurs et
+  ce qu'elles lui ont coûté.
+
+Une ligne par joueur, ↑ ↓ en choisissant une : *Analysées* (*7 sur 9*, ses parties d'ici qui ont une analyse) ;
+*Précision*, la formule de Lichess comme la donne le bilan d'une partie, la moyenne de celles de ses parties ; *Perte*,
+la perte moyenne par coup en centièmes de pion ; *Accord*, la part de ses coups qui sont le premier choix de l'analyse,
+sur les coups pour lesquels l'analyse d'un moteur donne un meilleur coup (les propres évaluations d'une partie n'en
+donnent aucun) ; *?? /100*, ses gaffes pour 100 coups (un coup qui perd 30 points de chances de gain, tel que le bilan
+le juge, voir [Analyser une partie entière](#analyser-une-partie-entière)) ; et *Joue comme* (voir [Joue
+comme](#joue-comme)). Un clic sur un nom, ou **D** sur la ligne choisie, ouvre son dossier.
+
+**Ce qui est déjà analysé sert d'abord** : les bilans gardés dans votre profil (ceux de l'Échiquier, des files, de
+cette analyse : un seul stock, si bien qu'une partie analysée ici s'ouvre avec son bilan sur l'Échiquier) ; puis les
+propres évaluations d'une partie (`[%eval]` : l'analyse de Lichess, celle d'une diffusion) quand elles notent au moins
+9 de ses 10 coups, comptées à part (*11 d'après leurs propres évaluations*). Une partie avec des évaluations sur
+certains coups seulement est analysée par le moteur, les siennes laissées de côté. Les parties qu'on a demandé à
+Lichess d'analyser sont souvent les moins bonnes : mesurées sur les parties de Lichess, de 0,7 à 3,8 points de
+précision sous les autres parties des mêmes joueurs. Un chiffre lu sur elles seules ne flatterait personne. Écartées :
+les parties en cours, sans coups, d'une variante ou en Chess960 ; une partie dans deux bases compte une fois.
+
+**Le reste est analysé ici**, sur votre clic : *Analyser les 42 parties qui ne le sont pas · Gaia 4.5.1, 0,3 s par
+coup, 8 cœurs · environ 12 min*, puis *Commencer · Entrée*. *Changer le moteur ou le temps…* choisit le moteur (le
+moteur d'analyse de l'Échiquier au départ) et le temps par coup : *0,3 s*, *1,3 s* ou *5 s*, les passes du bilan
+jusqu'à 320 000, 1 280 000 ou 5 120 000 nœuds par position, un cœur chacune (le temps indiqué est celui d'un
+cœur de mille nœuds par milliseconde). Elle tourne en arrière-plan, sur les cœurs que laissent les tournois comme le
+font les files, quelques parties à la fois, avec *Pause* et *Annuler* : d'abord la lecture de Maia-3 pour *Joue comme*,
+la part la moins coûteuse, puis celle du moteur. Elle attend pendant que vous jouez une partie sur Lichess, et pendant
+que l'analyse de l'Échiquier tourne. Les tableaux se remplissent à mesure que les parties arrivent ; chaque analyse
+reste, une par partie, comme un bilan, et ce qui a été fait reste après *Annuler*. Une analyse sert aux trois
+endroits : les parties d'un autre endroit rejoignent celle en cours (*Y ajouter ses 12 parties*). Ctrl+K la lance
+aussi : *Analyser les parties de ce tournoi*, *de ce filtre*, *des joueurs de ce rapport*.
+
+**Où tombent ses erreurs**, dans le dossier, la précision de ses coups dans chaque cas, ses coups et ses parties au
+curseur :
+
+- *Par phase* : ouverture, milieu de partie, finale, comme le bilan découpe une partie ;
+- *Selon la position* : tranchante (un seul coup tient, ou l'évaluation oscille d'une profondeur à l'autre) ou calme,
+  mesuré seulement là où le bilan de l'Échiquier a mesuré la difficulté de la partie (voir [La difficulté de jeu d'une
+  partie](#la-difficulté-de-jeu-dune-partie)) ;
+- *Contre* : des joueurs plus faibles ou plus forts, à 100 points de classement ou plus d'écart dans la partie ;
+- *Quand il est* : gagnant (+2.00 ou plus pour lui avant son coup), à égalité (−0.50 à +0.50) ou perdant (−2.00 ou
+  moins) ; les positions entre les deux ne comptent dans aucune catégorie.
+
+**Ce qu'elles lui ont coûté** : les parties où il avait +2.00 ou plus avant un de ses coups et n'a pas gagné, et les
+points ainsi perdus (½ pour une nulle, 1 pour une défaite). *Les voir* les liste ; un clic en ouvre une au coup qui a
+rendu le plus d'une position gagnante, les autres comme liste de l'Échiquier (Ctrl+← et Ctrl+→).
+
+**Des statistiques, jamais un soupçon** : ces chiffres ne prouvent rien sur la façon dont une partie a été jouée.
+L'accord avec un moteur dépend du moteur, de son temps et du genre de positions : l'accord d'un joueur fort est élevé
+dans les positions calmes, où les bons coups sont évidents ; aucun seuil ne sépare un jeu honnête de quoi que ce soit
+d'autre ; et quelques parties disent peu de chose (sous 20, le dossier dit *des indices, pas des tendances*). L'accord
+est montré, jamais interprété, et rien d'une partie en ligne en cours n'est lu.
+
+### Joue comme
+<!-- en: plays-like a54d0767 -->
+
+**Joue comme** estime le classement d'un joueur d'après ses coups : le classement auquel Maia-3 (le réseau 5M, quel que
+soit le réseau qu'utilise la page Jouer) trouve ses coups les plus probables, calibré sur des parties Lichess de
+classements connus (la base de Lichess, CC0, novembre 2026). C'est une estimation, pas une mesure : toujours avec sa
+marge à 95 %, son échelle et ses parties (*≈ 2 280 ± 220, un classement rapide Lichess, sur 212 parties*). Il ne
+demande aucune analyse de moteur.
+
+Les parties lues : 20 au moins d'une même classe de cadence ; des échecs standard depuis la position de départ, 30
+demi-coups ou plus ; le classement de l'adversaire connu (Maia-3 lit un coup avec les classements des deux joueurs :
+une partie sans lui est comptée et signalée, écartée). Le blitz (la base plus 40 fois l'incrément de 179 à 478 s) donne
+*un classement blitz Lichess* ; les parties plus lentes (à partir de 479 s, ou sans cadence : surtout des parties sur
+l'échiquier) *un classement rapide Lichess* ; les parties de bullet et par correspondance ne sont pas estimées. Un
+joueur avec 20 parties des deux a les deux lignes.
+
+**Sa marge** : environ ± 390 en blitz ; à une cadence plus lente, ± 250 à 20 parties, jusqu'à ± 220 à 200 (des joueurs
+d'un même classement diffèrent d'autant, quel que soit leur nombre de parties) ; une fois et demie plus large sous
+1 200. Au-delà des classements mesurés (600 à 2 700 en blitz, 700 à 2 500 à une cadence plus lente), il donne la
+borne (*plus de 2 500*). **Ses limites** : mesuré sur des parties en ligne de joueurs qui jouent beaucoup ; les
+parties sur l'échiquier, à une cadence plus lente encore, n'ont pas été mesurées ; au-dessus de 2 400, l'estimation
+est environ 100 points trop haute, et peu de joueurs forts ont été mesurés aux cadences lentes.
+
+**Le 5M** : sans lui, rien ne se rabat sur la précision. *Ses coups* dans le dossier propose son téléchargement sur
+place, celui de la page Jouer : 21 Mo depuis Hugging Face, sa licence l'AGPL-3.0, vérifié à l'arrivée, jamais
+téléchargé de lui-même (voir [Un adversaire qui joue comme un humain](#un-adversaire-qui-joue-comme-un-humain)). Ce qui
+quitte la machine : ce téléchargement, sur votre clic ; les parties sont lues sur la machine.
+
+Dans un tableau croisé, la colonne s'affiche quand un joueur y a 20 parties d'une même classe ; sinon son dossier (D) la
+donne sur toutes ses parties. Chaque camp d'une partie coûte environ 4,4 s d'un cœur (sept évaluations par coup), lu une
+fois et gardé à côté de l'analyse de la partie, sous le nom du réseau : un autre réseau les relit.
+
+### Les lieux des parties
+<!-- en: the-places-played 99ee55d8 -->
+
+Où les parties d'un joueur, ou d'une base, ont été jouées, sur une carte dessinée par RookStudio :
+
+- dans le dossier d'un joueur, une carte de la *Vue d'ensemble* : *Les lieux des parties*, ses pays ombrés selon ses
+  parties, leur liste à côté, les trois qui en ont le plus (*France 212 · Germany 87 · Spain 40 · 9 autres pays*) ;
+- dans l'onglet *Tournois* d'une base, *Carte · M* (ou **M**) met la carte à la place de la liste : ses parties par
+  pays, avec leurs parties et leurs tournois ; M de nouveau ramène la liste.
+
+Ctrl+K a *Les lieux des parties* pour les deux. Un pays sous la souris dit ses parties ; un clic dessus, sur la carte ou
+dans la liste, montre ces parties dans la liste des parties (Échap revenant au dossier quand elle en vient).
+
+Le pays d'une partie se lit dans son `Site` : un code à sa fin (*Paris FRA*, *London (ENG)*), les fédérations de la FIDE
+d'abord, puis les codes de pays de la carte, sinon le nom d'un pays, en anglais ou tel que le pays l'écrit (*España*,
+*Schweiz*) ; sinon dans la balise `EventCountry` de son événement. L'Angleterre, l'Écosse et le pays de Galles comptent
+comme le Royaume-Uni, FRG et GDR comme l'Allemagne ; URS, TCH, YUG, SCG et INT n'en donnent aucun, ces pays étant
+plusieurs de ceux d'aujourd'hui. Une partie dont le lieu ne dit aucun pays (en ligne, ou une ville seule) est comptée à
+part (*42 parties sans pays*).
+
+La carte est celle de Natural Earth (domaine public), livrée avec le programme : aucune tuile n'est téléchargée, rien
+n'est demandé en ligne. Les pays trop petits pour son échelle sont des points à leur capitale.
+
 ### Tournois et tableaux croisés
-<!-- en: tournaments-and-crosstables 208330d7 -->
+<!-- en: tournaments-and-crosstables 07feea90 -->
 
 *Tournois*, à côté de *Parties* au-dessus de la liste d'une base, montre ses tournois : les parties d'un même
 événement, de son lieu et de son année (un tournoi de décembre à janvier reste un seul tournoi ; le même événement en
@@ -3100,13 +3542,17 @@ rondes sont indiquées, ne sont dans aucun : une base de telles parties dit qu'e
 *286 sur 288* en orange quand des parties manquent. La liste est triée par Elo moyen ; un clic sur un en-tête la trie
 autrement, et son filtre (Ctrl+L) prend des mots de l'événement, du lieu ou de l'année. La liste d'une grande base se
 fait en arrière-plan avec sa progression (quelques secondes pour dix millions de parties), et elle est gardée jusqu'à
-ce que la base change.
+ce que la base change. *Carte · M* (ou **M**) montre les parties de la base par pays à la place de la liste (voir [Les
+lieux des parties](#les-lieux-des-parties)).
 
 Le système est deviné d'après les parties : toutes rondes quand chacun a joué contre chacun (toutes rondes
-aller-retour quand chaque paire s'est rencontrée deux fois), suisse sinon ; *?* quand ce n'est pas sûr (une paire s'est
-rencontrée plus souvent que son système ne le permet, des parties manquent dans un groupe aussi petit que celui d'un
-toutes rondes). Les compétitions par équipes et les éliminations directes sont signalées, leurs tableaux croisés pour
-plus tard. Un clic sur le système le change, gardé pour le tournoi.
+aller-retour quand chaque paire s'est rencontrée deux fois), compétition par équipes quand ses parties donnent des
+équipes qui se rencontrent en matchs (voir [Les compétitions par équipes](#les-compétitions-par-équipes)), élimination
+directe quand ses paires jouent plusieurs parties dans une ronde (voir [Les éliminations
+directes](#les-éliminations-directes)), suisse sinon ; *?* quand ce n'est pas sûr (une paire s'est rencontrée plus
+souvent que son système ne le permet, des parties manquent dans un groupe aussi petit que celui d'un toutes rondes). Un
+clic sur le système le change, gardé pour le tournoi. Ctrl+K *Tableau croisé de ce tournoi* ouvre le tableau croisé du
+tournoi de la partie choisie dans la liste, sinon de la partie de l'Échiquier.
 
 Un clic sur un tournoi, ou Entrée, ouvre son **tableau croisé** à la place de la liste, Échap revenant en arrière ;
 Ctrl+K en ouvre un aussi (*Tableau croisé : Open d'automne*). Ses joueurs sont ceux de la table des noms de la base
@@ -3126,7 +3572,9 @@ Un clic sur une partie l'ouvre sur la page Échiquier, les parties du tournoi co
 au tableau croisé*) ; un clic sur un nom ouvre le dossier du joueur (voir [Le dossier d'un
 joueur](#le-dossier-dun-joueur)). La performance et la variation de classement disent sous la souris comment elles ont
 été comptées. *Imprimer…* fait du tableau croisé un PDF sur des pages en paysage, chaque joueur listé, et *Page HTML*
-une page à part (voir [Exporter et imprimer](#exporter-et-imprimer)).
+une page à part (voir [Exporter et imprimer](#exporter-et-imprimer)). *Ses coups*, à côté de *Tableau croisé* (Alt+1 et
+Alt+2), montre à la place la précision, la perte et l'accord des joueurs sur les parties du tournoi (voir [La qualité
+des coups](#la-qualité-des-coups)).
 
 Au-dessus du tableau croisé, une ligne pour chaque chose qui ne va pas dans les données, avec ce qui la corrige :
 
@@ -3150,7 +3598,80 @@ mosaïque, le montre à la place des échiquiers (*La mosaïque*, ou Échap, les
 RookStudio suit et de celles qu'il a gardées dans la base *Diffusions* : ● une partie en cours (un clic la suit sur la
 page Échiquier), · une partie à venir, les points, les parties jouées et la variation de classement jusqu'ici. Le
 classement propre de Lichess reste à côté, et rien de plus n'est demandé à Lichess pour lui ; une diffusion par équipes
-garde le classement par équipes de Lichess.
+garde le classement par équipes de Lichess, à côté des onglets d'une compétition par équipes ou d'une élimination
+directe quand ses parties en forment une.
+
+### Les compétitions par équipes
+<!-- en: team-events 040f9010 -->
+
+Un tournoi dont les parties donnent les équipes de leurs joueurs (`WhiteTeam` et `BlackTeam`) et forment des matchs,
+deux équipes se rencontrant sur deux échiquiers ou plus dans une ronde, chacune ne rencontrant aucune autre équipe dans
+cette ronde, est une **compétition par équipes** : la liste des tournois dit *compétition par équipes*, et un clic
+dessus, ou Entrée, ouvre son tableau croisé à la place de la liste, Échap revenant en arrière. Un open dont les parties
+donnent les clubs des joueurs ne forme pas de matchs et reste un suisse ; une compétition par équipes mal lue se corrige
+par un clic sur son système, comme pour les autres (voir [Tournois et tableaux croisés](#tournois-et-tableaux-croisés)).
+Les graphies des équipes sont réunies comme celles des joueurs.
+
+L'échiquier d'une partie est sa balise `Board`, sinon il est lu dans sa ronde (*5.2* : ronde 5, échiquier 2), compté
+depuis le premier échiquier du match quand les échiquiers se suivent sur toute la ronde (*3.5* à *3.8* pour un deuxième
+match de quatre échiquiers) ; une partie sans échiquier prend le premier qui reste. Un match dont les résultats ne sont
+pas tous connus n'est décidé que quand son avance est plus grande que les parties qui manquent.
+
+Son tableau croisé a quatre onglets, Alt+1 à Alt+4, et pour un tournoi d'une base un cinquième, *Ses coups* (Alt+5, voir
+[La qualité des coups](#la-qualité-des-coups)) :
+
+- **Équipes** : le classement, par points de match (2 par match gagné, 1 nul, 0 perdu ; d'autres programmes les
+  appellent points d'équipe), puis points d'échiquier (les points des parties de l'équipe, aussi appelés points de
+  partie), puis le Sonneborn-Berger des équipes (les points de match de chaque adversaire multipliés par les points
+  d'échiquier marqués contre lui, la règle des Olympiades sans sa coupure) ; une égalité qui reste partage ses places,
+  et *?* tient lieu d'un match pas encore décidé. L'équipe choisie, par un clic ou les flèches, montre ses matchs ronde
+  par ronde et ses joueurs avec leurs parties, leurs points et leur performance ; un clic sur un match l'ouvre dans
+  *Matchs* ;
+- **Matchs** : ronde par ronde, les parties de chaque match échiquier par échiquier, la première équipe (les Blancs au
+  premier échiquier) à gauche, un point pour la couleur de chaque joueur ; Entrée ou un clic ouvre la partie sur la
+  page Échiquier, les parties du tournoi comme liste ;
+- **Échiquiers** : les joueurs de chaque échiquier, la meilleure performance d'abord (celle de la FIDE, sur leurs
+  parties contre des adversaires classés) ;
+- **Joueurs** : le tableau croisé des joueurs ronde par ronde (*4n½* : contre le numéro 4, avec les Noirs, une nulle),
+  avec leur équipe.
+
+Un clic sur le nom d'un joueur ouvre son dossier. Les parties sans deux équipes sont écartées et signalées (*3 parties
+sans équipe, écartées du tableau croisé*), *Les voir* les montrant dans la liste ; elles restent dans le tableau croisé
+des joueurs. *Imprimer…* et *Page HTML* donnent le classement, les matchs échiquier par échiquier, les échiquiers et le
+tableau croisé des joueurs (voir [Exporter et imprimer](#exporter-et-imprimer)). Une diffusion suivie dont les parties
+forment une compétition par équipes montre les mêmes onglets, le classement par équipes propre à Lichess restant à
+côté.
+
+### Les éliminations directes
+<!-- en: knockouts 38ba5fbb -->
+
+Un tournoi dont les paires jouent plusieurs parties dans une ronde est une **élimination directe** : la liste des
+tournois dit *élimination directe*, et son tableau croisé s'ouvre sur place comme les autres. Un match est fait des
+parties de deux joueurs dans une ronde. Ses étapes sont ses cadences, une plus courte étant un départage (*Parties
+classiques*, *Départage en rapide*, *Départage en blitz*), sinon ses parties principales et celles d'une sous-ronde
+(*3.1.3* après *3.1*), puis un armageddon, reconnu au mot *armageddon* dans son événement ou sa ronde, ou aux pendules
+(la première pendule des Blancs une demi-minute et un dixième au-dessus de celle des Noirs : les parties doivent donner
+leur `[%clk]`).
+
+Qui se qualifie, dans cet ordre : le joueur en tête dans la première étape qui n'est pas à égalité ; sinon les Noirs
+d'un armageddon nul ; sinon celui qui joue une ronde suivante (*joue la ronde suivante*). Un joueur dont le premier
+match vient après la première ronde est *exempt* dans les rondes d'avant, ce qui couvre aussi un match dont les parties
+ne sont pas dans la base (*Aucune partie dans cette ronde : une exemption, ou ses parties ne sont pas dans la base.*) ;
+un match dont des résultats manquent est *pas terminé*, un match à égalité sans plus de parties *à égalité, pas décidé*.
+
+Son tableau croisé a deux onglets, Alt+1 et Alt+2, et pour un tournoi d'une base un troisième, *Ses coups* (Alt+3, voir
+[La qualité des coups](#la-qualité-des-coups)) :
+
+- **Tableau** : une colonne par ronde (*Quarts de finale*, *Demi-finales*, *Finale* quand les matchs se divisent par
+  deux à chaque ronde, sinon *Ronde 3*), une carte par match avec le score de chaque étape, le joueur qualifié en vert.
+  ↑ ↓ choisissent un match dans la ronde, ← → vont au match d'où viennent ses joueurs ou à celui où ils vont, et un clic
+  en choisit un aussi. Sous le tableau, le match choisi : qui se qualifie et comment, chaque étape avec son score et ses
+  parties (*partie 1*, *partie 2*…), un clic en ouvrant une sur la page Échiquier ; Entrée ouvre sa première partie ;
+- **Joueurs** : le tableau croisé des joueurs ronde par ronde, avec leurs parties de départage.
+
+Les parties dont la ronde ne dit rien sont écartées du tableau et signalées, *Les voir* les montrant. *Imprimer…* et
+*Page HTML* donnent ses rondes match par match. Une diffusion suivie dont les parties forment une élimination directe
+montre les mêmes onglets.
 
 ### Départages, performance et variation de classement
 <!-- en: tie-breaks-performance-and-rating-change 18737372 -->
@@ -3183,7 +3704,7 @@ partir de 2400, 20 sinon, moins quand 700 serait dépassé sur l'ensemble de ses
 les règles rapide et blitz de la FIDE. Un forfait ne compte que dans les points.
 
 ### Rechercher
-<!-- en: searching b5a8ab5d -->
+<!-- en: searching 66f3aa2d -->
 
 *Rechercher* (Ctrl+F) ouvre le panneau de recherche à côté de la liste, en sept onglets (Ctrl+Page suiv. et Ctrl+Page
 préc. passent de l'un à l'autre) ; la liste suit chaque critère à mesure qu'il est tapé :
@@ -3194,8 +3715,9 @@ préc. passent de l'un à l'autre) ; la liste suit chaque critère à mesure qu'
   ou non, sans tenir compte des accents ni des majuscules), les parties *Avec* des commentaires, des variantes ou un
   symbole choisi dans la liste, l'annotateur et la ronde, les coups au moins et au plus, l'*Elo moyen* des deux joueurs
   au moins, les *Surprises* (le moins bien classé a gagné, d'au moins tant de points, 200 au départ), et le matériel *À
-  la fin* (une finale de tours, de dames, de pièces mineures ou de pions, des fous de couleurs opposées) ; *Parties
-  endommagées seulement* ;
+  la fin* (une finale de tours, de dames, de pièces mineures ou de pions, des fous de couleurs opposées) ; le *Thème*
+  des parties, trouvé par le programme ou à vous, avec le résultat du camp qui l'avait (voir [Les thèmes des
+  parties](#les-thèmes-des-parties)) ; *Parties endommagées seulement* ;
 - **Position** : la position de la page Échiquier, ou une position mise en place (*Placer les pièces…*) : ses parties
   sont trouvées en arrière-plan, celles qui ne peuvent pas l'atteindre (leurs pions, leur matériel) étant écartées sans
   être rejouées ; *Entre le coup … et le coup …* et *Aussi dans les variantes* (celles écrites dans les parties
@@ -3525,12 +4047,13 @@ fichiers passés, rien n'étant écrit sur le disque que les parties. N'importe 
 importé, ou déposé sur la page, de la même façon.
 
 ### Maintenance
-<!-- en: maintenance 7c3bcd4e -->
+<!-- en: maintenance 25e01f30 -->
 
 Le ⋯ d'une base, à côté de ses boutons sur la page Bases, ou un clic droit sur elle dans la liste, ouvre sa maintenance
 à la place de la page, en quatre parties : *Parties en double*, *Noms des joueurs*, *Ce que disent les parties*,
 *Vérifier et compacter* ; Échap revient. Ctrl+K a *Parties en double*, *Noms des joueurs*, *Liste de classement
-FIDE*, *Vérifier la base* et *Compacter la base*. Chaque tâche longue tourne en arrière-plan à basse priorité, avec sa progression et *Annuler*, la base
+FIDE*, *Liste FIDE* (la liste parcourue), *Remplir l'ECO et l'ouverture…*, *Vérifier la base* et *Compacter la base*.
+Chaque tâche longue tourne en arrière-plan à basse priorité, avec sa progression et *Annuler*, la base
 restant lisible tout du long : un tournoi à côté ne perd pas de temps. Ctrl+Z annule la dernière fusion, les derniers
 joueurs réunis, ou les parties endommagées mises de côté. Une base dans laquelle un autre programme écrit est ouverte en
 lecture seule : sa maintenance attend que ce programme la libère. La page Accueil ne parle de la maintenance que
@@ -3599,8 +4122,22 @@ au moins). Une correction devinée n'est jamais cochée d'elle-même ; le numér
 *Appliquer les … corrections cochées* les écrit en arrière-plan, Ctrl+Z les annulant ; *Copier le rapport* met les
 constats dans le presse-papiers.
 
+### L'ECO et l'ouverture remplis
+<!-- en: the-eco-and-the-opening-filled-in 0cf6583d -->
+
+*Ce que disent les parties* a une carte à elle, *L'ECO et le nom de l'ouverture remplis*. *Remplir l'ECO et
+l'ouverture…* (aussi dans Ctrl+K) trouve en arrière-plan les parties sans code ECO ou sans nom d'ouverture, et nomme
+chacune d'après ses positions avec la table des ouvertures de Lichess (CC0) : la dernière position nommée parmi ses 40
+premiers demi-coups, quel que soit l'ordre de coups qui l'a atteinte. Rien n'est écrit avant son aperçu : les parties
+qui n'en ont pas, celles trouvées, quelques-unes telles qu'elles se liront (*Partie 12 : B90 · Sicilian Defense: Najdorf
+Variation*), et celles laissées de côté, avec moins de quatre coups, depuis une position mise en place, ou n'atteignant
+aucune position nommée. *Écrire dans les en-têtes · Entrée* n'écrit que ce qui manque à chaque partie (une partie qui a
+son code ECO ne reçoit que son nom), en arrière-plan avec sa progression et *Annuler* ; une version de la base est
+gardée avant (voir [Sauvegardes et versions](#sauvegardes-et-versions)), et Ctrl+Z annule tout d'un coup. *Annuler ·
+Échap* quitte sans rien écrire.
+
 ### La liste de classement FIDE
-<!-- en: fides-rating-list 85d6baa0 -->
+<!-- en: fides-rating-list deda0ea2 -->
 
 La FIDE publie sa liste de classement chaque mois, environ deux millions de joueurs : leurs identifiants FIDE, noms,
 fédérations, titres, classements et années de naissance. RookStudio ne la livre pas, puisque la FIDE ne lui donne
@@ -3610,7 +4147,42 @@ déjà téléchargé…* en lit un que vous avez. Un téléchargement interrompu
 mois ensuite, la page Accueil dit qu'une nouvelle liste est parue, avec *La télécharger* : elle n'est jamais prise sans
 votre clic. *Chercher une liste plus récente* redemande ; *La retirer* retire la liste de votre profil, les joueurs
 réunis restant tels quels. Une liste dont les colonnes ont changé est refusée, la précédente restant en service, avec
-*Le signaler*. Ce qui quitte la machine : la demande du fichier, quand vous le téléchargez.
+*Le signaler*. Quand une nouvelle liste remplace celle gardée, celle remplacée est gardée en abrégé (environ 5 Mo)
+pour les variations d'un mois, et les historiques de classement des fiches FIDE prennent le mois de la nouvelle liste
+(voir [Parcourir la liste FIDE](#parcourir-la-liste-fide) et [La photo d'un joueur et son historique
+FIDE](#la-photo-dun-joueur-et-son-historique-fide)). *Parcourir* montre ses joueurs classés. Ce qui quitte la machine :
+la demande du fichier, quand vous le téléchargez.
+
+### Parcourir la liste FIDE
+<!-- en: fides-list-browsed e90a8c9c -->
+
+*Parcourir*, à côté de la liste de classement FIDE dans la partie *Noms des joueurs* de la maintenance (ou Ctrl+K *Liste
+FIDE*), montre la liste à la place de la page, Échap revenant en arrière (voir [La liste de classement
+FIDE](#la-liste-de-classement-fide)) : *liste FIDE (novembre 2026)*, ses joueurs actifs classés à la cadence
+choisie, le plus haut d'abord. Les pastilles choisissent qui :
+
+- votre fédération, ou *Toutes les fédérations* : la vôtre est celle choisie avec ▾ (gardée dans votre profil), sinon
+  celle de vos noms (*Réglages › Vos noms*) quand la liste a un seul joueur de ce nom ; quand aucune n'est connue, la
+  pastille indique *Votre fédération…* et ouvre la liste des fédérations ;
+- *Femmes* ;
+- *Juniors (20 ans et moins)*, *Seniors (50 ans et plus)*, *Seniors (65 ans et plus)*, selon la règle de la FIDE sur
+  l'année de naissance : l'année de la liste moins l'année de naissance ;
+- *Les plus fortes hausses* : la variation depuis le mois précédent, ceux qui n'étaient pas classés alors étant écartés.
+
+Le menu de la cadence classe *Standard*, *Rapide* ou *Blitz*. Les colonnes : *Rang*, *Nom*, *Titre*, *Naissance*, les
+trois classements (la cadence classée en entier, les autres grisés, *–* aucun) et *Mois*, la variation depuis la liste
+précédente à la cadence classée (la mention *nouvelle* pour un joueur qui n'était pas classé alors, *–* tant qu'aucun
+mois précédent n'est gardé). Le mois précédent est gardé en abrégé (environ 5 Mo, les classements de chaque joueur
+classé) quand la prochaine liste que vous téléchargez remplace celle-ci : *Mois* et les hausses viennent alors. Les
+lignes de chaque pastille se font en arrière-plan, en quelques centièmes de seconde pour les 800 000 joueurs classés de
+la FIDE.
+
+↑ ↓, Page préc., Page suiv., Origine et Fin parcourent les lignes. **Entrée** ouvre la fiche FIDE du joueur d'après la
+liste, sans rien demander (sa photo et son historique se demandent ensuite comme sur toute fiche, voir [La photo d'un
+joueur et son historique FIDE](#la-photo-dun-joueur-et-son-historique-fide)) ; **D** ouvre son dossier quand vos bases
+ont de ses parties : par son identifiant FIDE dans une table des noms, par son nom tel que la liste l'écrit, ou par un
+nom pour lequel sa fiche FIDE a été confirmée. **Ctrl+F** cherche un nom, sans tenir compte des majuscules ni des
+accents ; Échap le vide, puis quitte. Rien ne quitte la machine.
 
 ### Vérifier et compacter
 <!-- en: checking-and-compacting d17eb6df -->
@@ -5025,7 +5597,7 @@ périodes ou un délai, chaque coup porte sa pendule (`[%clk]`), pour que la par
 Votre propre tournoi prend les mêmes pastilles pour vos parties (voir [Votre propre tournoi](#votre-propre-tournoi)).
 
 ### Un adversaire qui joue comme un humain
-<!-- en: a-human-like-opponent c34537ed -->
+<!-- en: a-human-like-opponent 4a00eaba -->
 
 *Comme un humain*, parmi les façons de jouer de la carte de l'adversaire de la page Jouer, met Maia-3 à la place du
 moteur : un réseau auquel ses auteurs (CSSLab, Université de Toronto) ont appris les coups des joueurs de Lichess, à
@@ -5042,8 +5614,9 @@ le joueur de deux à quatre points et demi de pourcentage plus souvent que Maia 
   contre les moteurs arrondi à 50 près (sinon votre classement rapide Lichess, sinon 1500) et le suit après chaque
   partie comptée ; déplacer le curseur la quitte (voir [Votre classement contre les
   moteurs](#votre-classement-contre-les-moteurs)). Comme il ne cherche pas, la cadence ne le rend ni plus fort ni plus
-  faible. Une partie contre Maia-3 ne compte pas pour votre classement contre les moteurs pour l'instant : mesuré contre
-  des moteurs, il ne joue pas au classement qu'on lui donne.
+  faible. Une partie contre Maia-3 compte pour votre classement contre les moteurs à sa force mesurée contre les
+  moteurs, pas au classement qu'on lui donne : réglé à 1900, le 5M compte pour 1440 (voir [Votre classement contre les
+  moteurs](#votre-classement-contre-les-moteurs)).
 - **Le classement de son adversaire** : Maia-3 prend aussi le classement du joueur qu'il affronte, et joue autrement
   contre un plus fort. On lui donne le vôtre : votre classement contre les moteurs, sinon votre classement rapide
   Lichess, sinon le même que le sien ; la carte dit lequel.
@@ -5067,8 +5640,9 @@ le joueur de deux à quatre points et demi de pourcentage plus souvent que Maia 
 - **Les réseaux de Maia 1** : les neuf réseaux de 1100 à 1900 qu'une version précédente a téléchargés ne servent plus.
   Sa carte dans les moteurs populaires le dit ; *Les retirer…* montre leurs fichiers et leur taille, et *Les mettre à la
   corbeille* les y envoie, d'où ils peuvent être restaurés. Vos parties contre *Maia 1500* restent telles quelles,
-  celles comptées dans votre classement aussi ; une partie gardée contre Maia 1 continue avec Maia-3 au même classement,
-  sans plus être comptée, de même qu'un tournoi commencé avec Maia 1, dont la carte le dit une fois.
+  celles comptées dans votre classement aussi, à leur réglage. Une partie gardée contre Maia 1 continue avec Maia-3 au
+  même classement, de même qu'un tournoi commencé avec Maia 1, dont la carte le dit une fois ; une partie qui comptait
+  quand elle a commencé compte toujours, à la force mesurée de Maia-3.
 - **Dans la partie** : ses ouvertures telles que choisies (*Les siennes* : les coups des joueurs de son classement dès
   le premier coup). Quand on lui propose la nulle, il l'accepte s'il attend moins d'environ un tiers du point, ou pas
   mieux que l'égalité une fois 20 coups joués. Il ne réfléchit jamais sur votre temps. La carte de la partie dit *Contre
@@ -5080,8 +5654,8 @@ le joueur de deux à quatre points et demi de pourcentage plus souvent que Maia 
   (*46 %* : 46 % des joueurs à 1500 le joueraient), une fois Maia-3 dans votre profil (voir [Coups
   pratiques](#coups-pratiques)). Les chances pratiques pèsent vos réponses avec lui (voir [Les chances
   pratiques](#les-chances-pratiques)), et votre propre tournoi accepte Maia-3 à n'importe quel classement parmi ses
-  joueurs (voir [Votre propre tournoi](#votre-propre-tournoi)). Le Chess960 et les variantes le désactivent : il a
-  appris de parties standard.
+  joueurs (voir [Votre propre tournoi](#votre-propre-tournoi)). *Joue comme*, pour un joueur, lit ses coups avec le 5M
+  (voir [Joue comme](#joue-comme)). Le Chess960 et les variantes le désactivent : il a appris de parties standard.
 
 Ctrl+K *Jouer contre un adversaire qui joue comme un humain* ouvre la page Jouer avec lui. Ce qui quitte la machine :
 le fichier téléchargé, à votre clic ; rien pendant une partie.
@@ -5279,7 +5853,7 @@ avec *À votre niveau* pour la partie suivante ; pour les chances pratiques, pas
 aussi une ligne du `play/games.jsonl` du profil.
 
 ### Votre classement contre les moteurs
-<!-- en: your-rating-against-engines 3554def8 -->
+<!-- en: your-rating-against-engines 53ff01fd -->
 
 Vos parties contre les moteurs peuvent vous donner un classement à vous, à part de ceux de Lichess et des problèmes, sur
 cet ordinateur seulement. Au-dessus de *Jouer*, la carte **Votre classement contre les moteurs** le montre (*1540*, puis
@@ -5291,7 +5865,8 @@ pour quoi compte l'adversaire (*Gaia 4.5.1 compte pour 1500, l'Elo sur lequel il
 partie ne le peut pas, la case est grisée et dit pourquoi (*Pas comptée : une partie avec handicap.*). Une partie
 compte quand :
 
-- son adversaire a une force déclarée : un moteur réglé par son Elo (`UCI_Elo`) ;
+- son adversaire a une force déclarée : un moteur réglé par son Elo (`UCI_Elo`), ou Maia-3 à un classement, qui compte
+  pour sa force mesurée contre les moteurs (ci-dessous) ;
 - elle est jouée depuis la position initiale, telle quelle : pas d'objectif, pas de handicap (ses ouvertures d'un livre
   ou d'une base conviennent) ;
 - les deux camps ont la même cadence, 3 minutes par joueur au moins, mesurée comme le temps pour 40 coups : la base plus
@@ -5300,19 +5875,32 @@ compte quand :
 - elle se termine par un résultat : mat ou nulle réglementaire, votre abandon, une nulle convenue, une perte au temps
   d'un côté ou de l'autre.
 
-Pas comptées : un moteur à pleine force ou à nœuds par coup (sa force n'est pas connue sur votre échelle), Maia-3 pour
-l'instant, les chances pratiques, les tactiques laissées, un objectif, un handicap, des cadences inégales, un camp sans
-pendule, le Chess960, un autre départ (la position de l'Échiquier, une partie de pions), une variante, une partie
-arrêtée, un moteur qui s'arrête ou joue un coup illégal, une partie où vous n'avez pas joué ; ni jamais une partie sur
-Lichess.
+Pas comptées : un moteur à pleine force ou à nœuds par coup (sa force n'est pas connue sur votre échelle), un modèle de
+Maia-3 que RookStudio ne nomme pas (un fichier autre que son 5M et son 23M : pas mesuré), les chances pratiques, les
+tactiques laissées, un objectif, un handicap, des cadences inégales, un camp sans pendule, le Chess960, un autre départ
+(la position de l'Échiquier, une partie de pions), une variante, une partie arrêtée, un moteur qui s'arrête ou joue un
+coup illégal, une partie où vous n'avez pas joué ; ni jamais une partie sur Lichess.
 
-**Les parties contre Maia-3 ne comptent pas pour l'instant** (*Pas comptée pour l'instant : contre les moteurs, Maia-3
-ne joue pas au classement qu'on lui donne. Ses parties compteront une fois sa force mesurée sur cette échelle.*) :
-mesuré contre un moteur réglé par son Elo, Maia-3 réglé à 1100, 1500 et 1900 a joué à environ 1270, 1320 et 1460, si
-bien que le compter pour son classement fausserait le vôtre. Une partie contre un moteur réglé par son Elo compte. Vos
-parties comptées contre Maia 1 par une version précédente restent dans votre classement ; une partie gardée contre
-Maia 1, comptée quand elle a commencé, continue avec Maia-3 sans être comptée, ses aides étant alors celles de la page
-Jouer.
+**Maia-3 compte pour sa force mesurée contre les moteurs**, pas pour son classement, qui est un classement Lichess
+(*Maia-3 à 1900 joue comme les joueurs classés 1900 ; votre partie compte pour 1440 contre les moteurs (sa force
+mesurée contre un moteur réglé par son Elo).*). Chaque réglage de chaque modèle a joué 100 parties contre Gaia 4.5.1
+réglé par son Elo, en 15 + 10 ; la table compte linéairement entre les réglages mesurés, arrondi à 10, et de nouveau
+entre deux de ses colonnes pour un réglage par pas de 50 :
+
+| Maia-3 réglé à | 600 | 1100 | 1500 | 1900 | 2200 | 2600 |
+|---|---|---|---|---|---|---|
+| Le 5M compte pour | 600 | 1230 | 1330 | 1440 | 1530 | 1570 |
+| Le 23M compte pour | 600 | 1260 | 1360 | 1510 | 1610 | 1610 |
+
+Chaque valeur est connue à 40 à 50 points près, 100 sous 1100. Au-dessus de 2200, un réglage plus haut ajoute peu :
+Maia-3 ne cherche pas, et plafonne vers 1600 contre les moteurs. Stockfish réglé par son Elo le classe de 80 à 180
+points plus bas : ce sont des forces sur l'échelle de Gaia, comme les Elo des moteurs sont sur celle de leurs auteurs.
+Le modèle compté est celui qui joue (le 5M tant qu'aucun n'est téléchargé). La valeur comptée est gardée avec la partie
+quand elle se termine, pour qu'une table ultérieure ne réécrive pas votre classement. Les parties jouées contre Maia-3
+quand une version précédente ne le comptait pas restent non comptées, y compris une partie gardée de cette époque ; vos
+parties comptées contre Maia 1 par une version précédente restent dans votre classement à leur réglage, et une partie
+gardée contre Maia 1, comptée quand elle a commencé, est poursuivie par Maia-3, comptée selon la table du modèle qui
+joue sa fin.
 
 **Coché, les aides sont verrouillées** pour la partie : ni reprise, ni indice, ni avertissement avant un coup perdant,
 ni remarques, ni *Les montrer*. La carte du handicap les grise (elles reviennent quand la case est décochée) ; Ctrl+Z,
@@ -5323,11 +5911,11 @@ moteur](#la-partie-contre-un-moteur)). Fermer RookStudio garde la partie pour le
 
 **L'échelle** est Glicko-2, comme votre classement aux problèmes : elle part de votre classement rapide Lichess quand un
 compte est associé, sinon de 1500, ± 350, et le *±* dit sa certitude, large pendant les premières parties. Chaque partie
-compte contre la force déclarée de l'adversaire, ± 50. Un moteur réglé à 1500 n'est pas un joueur à 1500 (son échelle
+compte contre ce pour quoi compte l'adversaire, ± 50. Un moteur réglé à 1500 n'est pas un joueur à 1500 (son échelle
 est celle de ses auteurs, mesurée contre d'autres moteurs) : ce classement se lit donc *contre les moteurs*, à part de
 vos autres classements. Il est recalculé à partir des parties du
 `play/games.jsonl` du profil ; rien n'est envoyé, et aucun compte n'est nécessaire. Une partie comptée est enregistrée
-avec `WhiteElo` et `BlackElo` : votre classement avant elle, et la force de l'adversaire.
+avec `WhiteElo` et `BlackElo` : votre classement avant elle, et ce pour quoi l'adversaire a compté.
 
 **À votre niveau**, une pastille de la carte de la force (*À votre niveau · 1540*), règle l'`UCI_Elo` du moteur sur
 votre classement, dans la plage que joue le moteur (la carte le dit quand votre classement est au-delà), et suit votre
@@ -5339,15 +5927,17 @@ Lichess, sinon 1500.
 classement contre les moteurs*, prend la place de la page : le classement, son ±, les parties comptées, gagnées, nulles
 et perdues, l'évolution sur 30 jours ; un graphique sur *30 jours* ou *depuis le début*, une marque pour chaque partie
 (gagnée en bleu, nulle en gris, perdue en orange), ses détails au curseur ; un clic sur une marque, ou les flèches puis
-Entrée, ouvre sa partie sur l'Échiquier ; les dernières parties comptées, un clic sur une ligne ouvrant sa partie ; *Ce
-qui compte*, *L'échelle* et *À votre niveau* (*Le choisir · 1540*). Échap, ou *‹ La page Jouer*, revient en arrière.
+Entrée, ouvre sa partie sur l'Échiquier ; les dernières parties comptées (*Gaia 4.5.1 à 1550*, *Maia-3 1900, compté pour
+1440*), un clic sur une ligne ouvrant sa partie ; *Ce qui compte*, *L'échelle* et *À votre niveau* (*Le choisir ·
+1540*). Échap, ou *‹ La page Jouer*, revient en arrière.
 
 À la fin d'une partie comptée, *1529 (−16)* sous le résultat, avec le ± et ce pour quoi l'adversaire a compté ; sous les
 parties du niveau, le classement après elle et *À votre niveau · 1529* pour la partie suivante. À partir de 5 parties
 comptées, la page Accueil a une tuile **Contre les moteurs**, à côté des classements Lichess (sinon seule) : le
 classement, les parties, la courbe des vingt dernières et l'évolution sur 30 jours, un clic ouvrant l'historique. Ctrl+K
-*Jouer une partie comptée à votre niveau* règle un moteur par son Elo à votre niveau (à la place de Maia-3, des chances
-pratiques ou des tactiques laissées, qui ne comptent pas) et lance la partie, sauf si autre chose dans le choix
+*Jouer une partie comptée à votre niveau* règle un moteur par son Elo à votre niveau (à la place des chances pratiques
+ou des tactiques laissées, qui ne comptent pas, et de Maia-3, qui compte mais plafonne vers 1600 contre les moteurs) et
+lance la partie, sauf si autre chose dans le choix
 l'empêche de compter : la page Jouer dit alors quoi.
 
 ### Jouer une position
@@ -5500,7 +6090,7 @@ d'une telle base sans leurs coups, et sa *Vérifier* les signale comme lues autr
 qui peut être lu* sur une telle base, ni ne modifiez les en-têtes de ces parties, car cela viderait leurs coups.
 
 ### Votre propre tournoi
-<!-- en: a-tournament-of-your-own 4134ebeb -->
+<!-- en: a-tournament-of-your-own 0a444703 -->
 
 La section **Un tournoi** de la page Jouer, entre *Contre un moteur* et *Sur Lichess*, joue votre propre tournoi : vous
 contre un plateau de moteurs et de Maia-3 à des classements autour de votre niveau, vos parties sur l'Échiquier une à la
@@ -5528,9 +6118,9 @@ de nouveau tournoi.
   parties de la ronde), ou une variante, que chaque adversaire doit jouer (Maia-3 ne connaît que les échecs), voir [Les
   variantes des échecs](#les-variantes-des-échecs).
 - **Le compte** : *Compter vos parties pour votre classement (sans aides, comme sur la page Jouer)*, coché, chaque
-  partie compte comme une partie comptée de la page Jouer, contre la force déclarée de son adversaire, vos parties
-  contre Maia-3 mises à part pour l'instant (voir [Votre classement contre les
-  moteurs](#votre-classement-contre-les-moteurs)) ; décoché, vos parties ont les aides de la page
+  partie compte comme une partie comptée de la page Jouer, contre la force déclarée de son adversaire, Maia-3 à sa
+  force mesurée contre les moteurs (voir [Votre classement contre les moteurs](#votre-classement-contre-les-moteurs)) ;
+  décoché, vos parties ont les aides de la page
   Jouer. Vos parties se jouent avec les ouvertures propres des moteurs, sans handicap ni objectif.
 
 **Le tournoi** a ensuite sa carte dans la section, avec une pastille pour chaque tournoi (*Tournoi de décembre · ronde
@@ -5540,8 +6130,9 @@ de nouveau tournoi.
   fois que ses joueurs Maia sont désormais joués par Maia-3, aux mêmes classements ;
 - **la prochaine partie** : *Ronde 3 : à vous, contre Maia-3 1600, avec les Blancs* et *Jouer · Entrée* (*Y revenir*, ou
   *Reprendre* pour une partie gardée) ; ce que la ronde attend (*les 2 autres parties de la ronde sont terminées (0-1,
-  ½-½) ; la ronde 4 commence après la vôtre*) ; si elle compte (*Comptée pour votre classement.*) ; les parties des
-  moteurs en cours ;
+  ½-½) ; la ronde 4 commence après la vôtre*) ; si elle compte (*Comptée pour votre classement.*, ou contre Maia-3
+  *Comptée pour votre classement : Maia-3 à 1600 compte pour 1360 contre les moteurs.*) ; les parties des moteurs en
+  cours ;
 - **le classement** : place, joueur, force, points, parties, gains, nulles et défaites, *SB*, et *BH* dans un suisse :
   classés par points, puis Sonneborn-Berger, puis les parties entre les ex æquo ; dans un suisse, par points, puis
   Buchholz, puis Sonneborn-Berger ;

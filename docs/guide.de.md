@@ -76,7 +76,7 @@ klicken Sie beim beendeten Match auf *Neu starten mit…*.
 <!-- en: the-window 3a5230d4 -->
 
 ### Die Seiten
-<!-- en: the-pages 220b6da5 -->
+<!-- en: the-pages ea448d7c -->
 
 Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansichten), in ihrer Reihenfolge:
 
@@ -85,7 +85,7 @@ Eine Navigationsleiste links führt zu den Seiten der gezeigten [Ansicht](#ansic
 | Startseite | Die Partie zum Weitermachen, was sich starten lässt, die letzten Partien, Ihre Datenbanken, Lichess und was läuft: Karten der Seiten der Ansicht (siehe [Die Startseite](#die-startseite)) |
 | Turniere | Was läuft und was zu erledigen ist, die Warteschlange, die zuletzt beendeten Turniere, alle Turniere des Profils, *Neues Turnier* |
 | Brett | Eine Partie oder eine Stellung von irgendwoher, analysiert von einer Engine der Bibliothek; in einer Ansicht fürs Studium die direkt bearbeitete Notation (siehe [Das Brett fürs Studium](#das-brett-fürs-studium)) |
-| Datenbanken | Ihre Partiedatenbanken: Import, die Partieliste, die Suchen |
+| Datenbanken | Ihre Partiedatenbanken: Import, die Partieliste, die Suchen, die Themen der Partien, die Texte einer Datenbank, die Kreuztabellen ihrer Turniere, die Dossiers der Spieler und die FIDE-Liste |
 | Eröffnungen | Ihre Repertoires, ihre Abdeckung und ihre Lücken |
 | Training | Die Wiederholung des Tages, die Aufgaben von Lichess, Ihre Fehler als Übungen, Züge erraten, Endspiele gegen die Tablebases, Matts, Brettvisualisierung (siehe [Die Seite Training](#die-seite-training)) |
 | Spielen | Eine Partie gegen eine Engine der Bibliothek oder einen menschenähnlichen Gegner in der Stärke, die Sie wählen, mit ihren Eröffnungen, einer Bedenkzeit, den Regeln des Schachs oder einer Variante; ein eigenes Turnier unter Engines; und Ihre Partien auf Lichess, alle auf der Seite Brett gespielt (siehe [Die Seite Spielen](#die-seite-spielen)) |
@@ -480,7 +480,7 @@ bleiben die Bretter flach, und die *Darstellung* sagt, warum. Die Figuren sind c
 der MIT-Lizenz; die *Darstellung* verlinkt sie.
 
 ## Tastenkürzel
-<!-- en: keyboard-shortcuts ce3cca29 -->
+<!-- en: keyboard-shortcuts 5d80bbb4 -->
 
 Dies sind die ursprünglichen Tasten; in einer Ansicht fürs Studium ändert *Einstellungen* > *Tasten* sie (siehe [Ihre
 Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstellungen-zurück-auf-standard)).
@@ -518,7 +518,7 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Alt</kbd>+<kbd>L</kbd> | Ein Kommentar, der gerade geschrieben wird | Die nächste Sprache des Kommentars; auf der letzten: Englisch, sonst die Liste der Sprachen |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | Die Liste der Sprachen eines Kommentars | Eine Sprache wählen; sie hinzufügen (oder den getippten Code); zurück zum Kommentar |
 | <kbd>Esc</kbd> | Die Seite Brett | Die Partie zurückholen, nachdem eine Linie gezeigt wurde; die aufgenommene Figur wieder ablegen; eine aus einem Mosaik verfolgte Partie: zurück zum Mosaik |
-| <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Strg</kbd>+<kbd>N</kbd> | Eine Ansicht fürs Studium | Eine PGN-Datei auf der Seite Brett öffnen; dort eine neue Partie |
+| <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Strg</kbd>+<kbd>N</kbd> | Eine Ansicht fürs Studium | Eine PGN-Datei auf der Seite Brett öffnen; dort eine neue Partie (auf der Seite Datenbanken, eine Datenbank gewählt: ein neuer Text von ihr) |
 | <kbd>Strg</kbd>+<kbd>Tab</kbd>, <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Tab</kbd> | Eine Ansicht fürs Studium | Die letzten Partien; Loslassen von Strg öffnet die gewählte |
 | <kbd>Enter</kbd> | Die Startseite | Die Partie auf dem Brett fortsetzen; wenn ein eigenes Turnier wartet: seine Karte auf der Seite Spielen |
 | Ein Buchstabe eines Zugs | Das Brett fürs Studium | Den Zug tippen: Die legalen Züge, die so beginnen, werden angeboten, in den Buchstaben der Sprache der Oberfläche oder in englischen; <kbd>↑</kbd> <kbd>↓</kbd> wählen, Enter spielt ihn |
@@ -619,14 +619,38 @@ Tasten und die Einstellungen zurück auf Standard](#ihre-tasten-und-die-einstell
 | <kbd>Umschalt</kbd> gehalten, <kbd>F2</kbd> | Blind | Die Figuren 2 Sekunden lang gezeigt, dreimal pro Partie; *Wo steht…?* |
 | <kbd>N</kbd>, <kbd>n</kbd>, <kbd>-</kbd> | Eine Variante im Kopf nachspielen | Die Figur, wie FEN sie schreibt (ein weißer Springer, ein schwarzer), oder keine |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Eine Partieliste | Durch die Liste gehen, die Partie öffnen |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>7</kbd> | Die Liste einer Datenbank | Die Tabs Partien, Turniere, Spieler, Kommentatoren, Quellen, Mannschaften und Themen |
+| <kbd>Strg</kbd>+<kbd>T</kbd> | Eine Partieliste | Die gewählten Partien, sonst die unter dem Cursor, in ein Thema von Ihnen einordnen |
+| <kbd>Strg</kbd>+<kbd>T</kbd> | Das Brett fürs Studium | Die gezeigte Partie, eine Partie Ihrer Datenbanken, in ein Thema von Ihnen einordnen |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> | Das Feld von <kbd>Strg</kbd>+<kbd>T</kbd> | Ein Thema wählen; die Partien darin einordnen (in einem neuen Thema, wenn der getippte Name neu ist); verlassen |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>F</kbd> | Der Tab Themen | Ein Thema wählen; seine Partien in der Liste öffnen; mit ihm suchen |
+| <kbd>N</kbd>, <kbd>F2</kbd>, <kbd>Entf</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Der Tab Themen, Ihre Themen | Ein neues Thema; das gewählte umbenennen; es entfernen (vorher gezeigt: <kbd>Enter</kbd> entfernt, <kbd>Esc</kbd> behält); es zurückholen |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>E</kbd>, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd>, <kbd>Esc</kbd> | Die Texte einer Datenbank, auf ihrer Karte | Einen Text wählen; ihn lesen; ihn bearbeiten; ihn in der Liste verschieben; keinen wählen |
+| <kbd>Strg</kbd>+<kbd>Z</kbd> | Die Karte einer Datenbank | Den eben gelöschten Text zurückholen |
+| <kbd>Strg</kbd>+<kbd>F</kbd>, <kbd>Enter</kbd>, <kbd>Umschalt</kbd>+<kbd>Enter</kbd>, <kbd>E</kbd>, <kbd>Esc</kbd> | Ein gelesener Text | Wörter darin suchen; der nächste Treffer, der vorige; ihn bearbeiten; die Suche schließen, dann den Text |
+| <kbd>Strg</kbd>+<kbd>D</kbd>, <kbd>Strg</kbd>+<kbd>L</kbd> | Ein Text beim Schreiben | Die Stellung des Bretts als Diagramm; ein Link zur in der Liste gewählten Partie, sonst zu der des Bretts |
+| <kbd>Strg</kbd>+<kbd>S</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | Ein Text beim Schreiben | Ihn speichern; rückgängig machen; verlassen (mit Änderungen: erst nachgefragt, <kbd>Enter</kbd> speichert und verlässt, <kbd>Esc</kbd> schreibt weiter) |
 | <kbd>Strg</kbd>+<kbd>F</kbd> | Die Seite Datenbanken | Der Suchbereich |
 | <kbd>Esc</kbd> | Die Seite Datenbanken | Den Suchbereich schließen, dann die Liste |
 | <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> | Das Blatt der Partien einer Veranstaltung | Die Partien erstellen (<kbd>Strg</kbd>+<kbd>Z</kbd> nimmt sie zurück, solange keine Züge hat); das Blatt verlassen; den Namen eines Spielers ergänzen |
 | <kbd>Strg</kbd>+<kbd>Bild↓</kbd>, <kbd>Strg</kbd>+<kbd>Bild↑</kbd> | Das Dossier eines Spielers | Der nächste Tab, der vorige |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | Das Dossier eines Spielers | Seine Tabs: Übersicht, Eröffnungen, Wertung und Strukturen, Spielstil, Zugqualität, Lichess |
+| <kbd>Esc</kbd> | Eine von einem Dossier gezeigte Partieliste | Zurück zum Dossier |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>D</kbd>, <kbd>Enter</kbd> | Zugqualität (eine Kreuztabelle, ein Bericht, ein Dossier) | Die Zeile eines Spielers wählen; sein Dossier; die angebotene Analyse starten |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Das Dossier eines Spielers | Unter Namensvettern wählen, die Wahl behalten; sie rückgängig machen |
 | <kbd>Esc</kbd> | Das Dossier eines Spielers | Zurück zur Seite, von der aus es geöffnet wurde |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Die Turniere einer Datenbank | Ein Turnier wählen, seine Kreuztabelle öffnen |
+| <kbd>M</kbd> | Die Turniere einer Datenbank | Die Spielorte, auf einer Karte anstelle der Liste; noch einmal: die Liste |
 | <kbd>Esc</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Die Kreuztabelle eines Turniers | Zurück zu den Turnieren; seine letzte Änderung an der Datenbank rückgängig machen |
+| <kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd> | Die Kreuztabelle eines Turniers | Die Tabs Kreuztabelle und Zugqualität |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>5</kbd> | Die Kreuztabelle eines Mannschaftsturniers | Die Tabs Mannschaften, Matches, Bretter, Spieler und Zugqualität |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Bild↑</kbd> <kbd>Bild↓</kbd>, <kbd>Enter</kbd> | Mannschaften und Matches eines Mannschaftsturniers | Eine Mannschaft oder eine Partie wählen; die Partie öffnen |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>3</kbd> | Die Kreuztabelle eines K.-o.-Turniers | Die Tabs Turnierbaum, Spieler und Zugqualität |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Enter</kbd> | Der Turnierbaum eines K.-o.-Turniers | Ein Match der Runde; das Match, aus dem seine Spieler kommen oder in das sie gehen; seine erste Partie auf der Seite Brett |
+| <kbd>Enter</kbd> | Eine FIDE-Karte | Lichess nach der Wertung des Spielers Monat für Monat fragen |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Bild↑</kbd> <kbd>Bild↓</kbd>, <kbd>Pos1</kbd> <kbd>Ende</kbd> | Die durchblätterte FIDE-Liste | Durch die Spieler gehen |
+| <kbd>Enter</kbd>, <kbd>D</kbd>, <kbd>Strg</kbd>+<kbd>F</kbd>, <kbd>Esc</kbd> | Die durchblätterte FIDE-Liste | Die FIDE-Karte des Spielers; sein Dossier; einen Namen suchen; den Namen leeren, dann zurück |
+| <kbd>Enter</kbd>, <kbd>Esc</kbd> | ECO und Eröffnung ergänzen, die Vorschau | In die Kopfdaten schreiben; verlassen, ohne zu schreiben |
 | <kbd>Strg</kbd>+<kbd>Bild↓</kbd>, <kbd>Strg</kbd>+<kbd>Bild↑</kbd> | Ein Eröffnungsbericht | Der nächste Abschnitt, der vorige |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Enter</kbd> | Die Züge eines Eröffnungsberichts | Einen Zug wählen, ihn auf der Seite Brett spielen |
 | <kbd>Esc</kbd>, <kbd>Strg</kbd>+<kbd>Z</kbd> | Ein Eröffnungsbericht | Zurück zur Stellung; die zum Repertoire hinzugefügten Züge wieder herausnehmen |
@@ -2834,7 +2858,7 @@ Datenbanken und die Fakten belegen. Beides ist gesperrt, solange eine Ihrer Part
 während einer Partie gegen eine Engine bis zu ihrem Ende ausgeblendet.
 
 ### Exportieren und drucken
-<!-- en: exporting-and-printing 388c916e -->
+<!-- en: exporting-and-printing 96d7943a -->
 
 *Exportieren…* unter dem Brett fürs Studium, neben *FEN kopieren* und *lichess.org…*, öffnet anstelle der Seite den
 Bereich Exportieren; Esc geht zurück zur Seite. Seine Formate sind Chips oben, das zuletzt gewählte schon gewählt
@@ -2889,7 +2913,9 @@ Festplatte: Nichts wird irgendwohin gesendet (eine Partie auf lichess.org zu tei
   Datenbank sie hat (siehe [Spielernamen](#spielernamen)), mit den FIDE-IDs und Titeln der Spieler, wenn sie sie kennt;
   die Datenbank selbst ändert sich nicht. *Was sie behält* lässt die Kommentare, die Varianten, die Symbole, die Pfeile
   und Felder, die Bewertungen und Restzeiten oder die Trainingsfragen weg (siehe [Eine Partie
-  bereinigen](#eine-partie-bereinigen)).
+  bereinigen](#eine-partie-bereinigen)). Die Partien des Filters einer Datenbank mit einer Einleitung beginnen mit
+  ihr, dem Kommentar einer Partie ohne Züge, solange *Zuerst die Einleitung der Datenbank, als Partie ohne Züge*
+  angehakt ist (siehe [Die Texte einer Datenbank](#die-texte-einer-datenbank)).
 
 Was ein Export zeigt, nennt die Spieler so, wie die Namenstabelle es tut, so wie die Partieliste sie zeigt. Die
 HTML-Seiten und die PDFs enden mit dem Hinweis zu den gezeichneten Figuren (*Cburnett*, BSD-3-Clause-Lizenz; *Chessnut*,
@@ -2900,9 +2926,13 @@ sein SVG in einem Kommentar.
 Variante unter der, die sie verlässt, ein Diagramm an jeder Verzweigung, Ihre Notizen und, wenn gemessen, seine
 Abdeckung und seine Lücken als Anhang; ein leeres Repertoire hat nichts zu drucken, seine Züge zuerst im Tab Baum mit
 Sternen markieren), das Dossier eines Spielers, ein Eröffnungsbericht und die Kreuztabelle eines Turniers (im
-Querformat, alle Spieler aufgeführt). Das Dossier, der Bericht und die Kreuztabelle haben auch *HTML-Seite*: derselbe
-Inhalt als eigene Seite, ihre Varianten auf einem Brett neben dem Text nachspielbar. Das Brett des Bereichs Engines
-behält seine eigenen Exporte (*PGN kopieren*, *Partie als PGN speichern…*).
+Querformat, alle Spieler aufgeführt; bei einem Mannschaftsturnier Tabelle, Matches, Bretter und Spieler, bei einem
+K.-o.-Turnier seine Runden Match für Match). Das Dossier, der Bericht und die Kreuztabelle haben auch *HTML-Seite*:
+derselbe Inhalt als eigene Seite, ihre Varianten auf einem Brett neben dem Text nachspielbar. Die Texte einer Datenbank
+werden von ihrer Karte oder von einem gelesenen Text aus zu einem PDF oder einer Seite (*Exportieren…*, *Drucken…*):
+zuerst die Texte, dann die Partien, auf die sie verweisen, auf jeden Link folgt die Nummer seiner Partie im Dokument
+(siehe [Die Texte einer Datenbank](#die-texte-einer-datenbank)). Das Brett des Bereichs Engines behält seine eigenen
+Exporte (*PGN kopieren*, *Partie als PGN speichern…*).
 
 ## Datenbanken
 <!-- en: databases e5980ed0 -->
@@ -2911,7 +2941,7 @@ Die Seite **Datenbanken** enthält Ihre Partiedatenbanken: ihre Liste links, die
 Datenbank ist ein eigener Ordner (`Name.fcgdb`), schnell gelesen, selbst mit Millionen Partien.
 
 ### Partien importieren
-<!-- en: importing-games 2f19fd8b -->
+<!-- en: importing-games 585f61e7 -->
 
 *Neue Datenbank* erstellt eine, direkt benannt; *Datenbank hinzufügen…* listet einen anderswo erstellten
 Datenbankordner auf, seine Dateien bleiben, wo sie sind. *In diese Datenbank importieren…* nimmt eine PGN-Datei oder
@@ -2930,7 +2960,10 @@ Partie mit anders geschriebenen Kopfdaten, werden mit *Zusammenführen* und *Ers
 Partien](#doppelte-partien)). Eine volle Festplatte, ein gewünschter Abbruch oder ein anderer
 Fehler sagt, was behalten ist und was gebraucht wird, mit *Import fortsetzen* und *Ordner der Datenbank öffnen*; eine
 Datei, die sich nicht weiterlesen lässt, sagt, warum, und die davor gelesenen Partien bleiben. Danach wird der
-Eröffnungsbaum der Datenbank im Hintergrund erstellt.
+Eröffnungsbaum der Datenbank im Hintergrund erstellt. Eine PGN-Datei, die mit einer Einleitung beginnt, dem Kommentar
+einer Partie ohne Züge, bietet sie als Einleitung der Datenbank an (siehe [Die Texte einer
+Datenbank](#die-texte-einer-datenbank)), und die Themen der neuen Partien werden gefunden, wenn die der Datenbank
+gefunden wurden (siehe [Themen der Partien](#themen-der-partien)).
 
 Eine Datei, deren Bytes kein Text sind (ein Programm, ein Bild, ein Archiv, das der Import nicht kennt), wird abgelehnt,
 bevor sie als PGN gelesen wird: Nichts wird importiert, und eine dafür angelegte neue Datenbank wird nicht behalten.
@@ -2948,7 +2981,7 @@ Eine Datenbank, in die ein anderes Programm schreibt (zum Beispiel ein anderes R
 warten, bis dieses Programm fertig ist. *Aus der Liste entfernen* lässt die Dateien einer Datenbank, wo sie sind.
 
 ### Die Datenbanken selbst
-<!-- en: the-databases-themselves cedc49d9 -->
+<!-- en: the-databases-themselves eb5ce57a -->
 
 Die Liste der Datenbanken ist nach Art gruppiert: *Ablage*, *Meine Partien*, *Partien*, *Eröffnungen*, *Training*,
 dann die Turniere und PGN-Dateien *Ohne Kopie gelesen*. Eine auf eine andere Gruppe gezogene Datenbank ändert ihre Art;
@@ -2958,7 +2991,9 @@ für die Zeit, sie zu sortieren, bevor sie in ihre Datenbank kommen; sie bleibt,
 
 F2 oder *Umbenennen* neben ihrem Namen benennt die gewählte Datenbank direkt um: Enter benennt auch ihren Ordner um,
 wenn nichts anderes ihn benutzt (ein Import, der Aufbau des Eröffnungsbaums), Esc behält den Namen. *Beschreiben* fügt
-eine Zeile hinzu, die sagt, was sie enthält, unter ihrem Namen gezeigt.
+eine Zeile hinzu, die sagt, was sie enthält, unter ihrem Namen gezeigt. Die Karte der Datenbank listet auch ihre
+Texte auf, eine Einleitung und Artikel, die mit ihren Partien aufbewahrt werden (siehe [Die Texte einer
+Datenbank](#die-texte-einer-datenbank)).
 
 *Datenbanken suchen…* liest Ihren persönlichen Ordner und seine Unterordner im Hintergrund (ohne die versteckten Ordner
 und das Profil des Programms) oder mit *Anderer Ordner…* einen anderen Ordner; es listet die gefundenen Datenbanken auf,
@@ -2989,6 +3024,94 @@ Seite Datenbanken gezogen: Sie wird als neue Datenbank wiederhergestellt, ihr In
 Strg+K hat *Datenbank umbenennen*, *Datenbank löschen…*, *Datenbank sichern…*, *Eine Sicherung wiederherstellen…* und
 *Datenbanken suchen…*.
 
+### Die Texte einer Datenbank
+<!-- en: a-databases-texts 6f42795c -->
+
+Eine Datenbank bewahrt neben ihren Partien Texte auf: eine Einleitung, Überblicke über eine Eröffnung, Lektionen, jeder
+mit Links zu ihren Partien und ihren Stellungen. Die Texte sind Dateien im Ordner der Datenbank (`texts/`, eine
+Markdown-Datei pro Text, ihre Bilder daneben), also gehen sie mit, wohin die Datenbank auch geht: eine Kopie ihres
+Ordners, eine Umbenennung, eine Sicherung und ihre Wiederherstellung, eine Version (siehe [Sicherungen und
+Versionen](#sicherungen-und-versionen)).
+
+Auf der Seite Datenbanken listet die Karte der gewählten Datenbank sie unter *Die Texte · 3* auf: ↓ wählt einen (↑ ↓
+gehen durch sie), Enter oder ein Doppelklick liest ihn, **E** bearbeitet ihn, **Alt+↑** und **Alt+↓** verschieben ihn in
+der Liste, Esc wählt keinen (Enter öffnet dann wieder die Partieliste). **Strg+N** (oder *Neuer Text… · Strg+N*, oder
+Strg+K *Neuer Text in dieser Datenbank*) schreibt einen neuen (siehe [Einen Text schreiben](#einen-text-schreiben)); auf
+den anderen Seiten bleibt Strg+N eine neue Partie. *Wörter in ihren Texten suchen* listet die Texte auf, die sie
+enthalten. *Exportieren…* macht aus ihnen ein PDF oder eine HTML-Seite: zuerst die Texte, dann die Partien, auf die sie
+verweisen, auf jeden Link folgt die Nummer seiner Partie im Dokument (*Partie 3* oder *Partie entfernt*), siehe
+[Exportieren und drucken](#exportieren-und-drucken). Ein gelöschter Text wird mit *Zurückholen · Strg+Z* auf der Karte
+zurückgeholt.
+
+**Lesen** zeigt einen Text anstelle der Seite; Esc oder *Zurück* kehrt zurück. Seine Überschriften, Absätze, Fett und
+Kursiv, Listen, Tabellen und Bilder werden gesetzt, seine Diagramme als Bretter gezeichnet, und seine Links führen
+weiter:
+
+- ein Klick auf ein Diagramm öffnet seine Stellung auf der Seite Brett, den Tab Baum auf dieser Datenbank;
+- ein Klick auf eine Partie öffnet sie auf der Seite Brett bei ihrem Zug, *Zurück zum Text* kehrt zurück; eine Partie,
+  die die Datenbank nicht mehr hat (gelöscht, oder ihre Kopfdaten haben sich seitdem geändert), bleibt grau, *Partie
+  entfernt*;
+- ein Klick auf eine Stellung öffnet sie auf der Seite Brett.
+
+Strg+F sucht Wörter im Text (Enter der nächste Treffer, Umschalt+Enter der vorige, Esc schließt die Suche).
+*Bearbeiten · E*, *Exportieren…* und *Drucken…* stehen in der Zeile seines Titels.
+
+**Die Einleitung**, höchstens ein Text der Datenbank, erscheint zugeklappt über ihrer Partieliste, wenn die Liste sich
+öffnet: ihr Titel und ihre ersten drei Zeilen, *Weiterlesen* klappt sie auf, *Zuklappen* klappt sie wieder zu. *Nicht
+mehr anzeigen* zeigt sie dort nicht mehr an, für diese Datenbank: eine Wahl Ihres Profils, die Datenbank selbst bleibt,
+wie sie ist; der Text bleibt unter den anderen, *Die Einleitung wieder über der Liste zeigen* auf der Karte holt sie
+zurück, und Strg+K *Die Einleitung lesen* liest sie.
+
+**In einer PGN-Datei** ist eine Einleitung der Kommentar einer ersten Partie ohne Züge, den andere Programme so zeigen,
+wie er ist. Ein PGN-Export der Partien des Filters beginnt mit ihr, wenn *Zuerst die Einleitung der Datenbank, als
+Partie ohne Züge* angehakt ist. Eine importierte PGN-Datei, die so beginnt (ein langer Kommentar oder einer mit einer
+Überschrift oder einem Diagramm), bietet sie auf der Karte des Imports an, nie ohne Ihren Klick behalten: *Als
+Einleitung der Datenbank behalten* (*Zur Einleitung der Datenbank machen*, wenn sie schon eine hat, die dann unter den
+Texten bleibt), die Partie ohne Züge, die sie enthielt, als gelöscht markiert; *Als Partie lassen* behält sie, wie sie
+kam. Die Texte einer ChessBase-Datenbank werden bei ihrem Import gezählt und weggelassen (siehe
+[ChessBase-Datenbanken](#chessbase-datenbanken)).
+
+Eine Datenbank, in die ein anderes Programm schreibt, hat ihre Texte schreibgeschützt, bis dieses Programm sie
+freigibt; ein Turnier oder eine ohne Kopie gelesene PGN-Datei behält keine (importieren Sie sie zuerst).
+
+### Einen Text schreiben
+<!-- en: writing-a-text 724ff765 -->
+
+Ein Text wird anstelle der Seite geschrieben: *Neuer Text… · Strg+N* auf der Karte der Datenbank, **E** auf einem dort
+gewählten Text oder *Bearbeiten · E* beim Lesen. Oben sein Titel (*Einleitung* für den ersten Text einer Datenbank),
+*Die Einleitung der Datenbank* (angehakt wird er die über der Liste gezeigte, anstelle der vorigen), *Speichern ·
+Strg+S* und *Löschen…*. Links die Quelle, wie Sie sie tippen, und rechts ihre Vorschau, wie sie sich lesen wird.
+
+Die Schaltflächen über der Quelle schreiben an der Cursorposition:
+
+- *Überschrift*: `## ` am Anfang der Zeile;
+- *Diagramm der Stellung auf dem Brett · Strg+D*: die Stellung, die jetzt auf der Seite Brett steht, als Brett dort
+  gezeichnet, wo sie steht (ausgegraut für die Partie einer Variante);
+- *Link zur gewählten Partie · Strg+L*: die in der Liste dieser Datenbank gewählte Partie, sonst die Partie des Bretts,
+  wenn sie aus dieser Datenbank stammt, beim gezeigten Zug; die Zeile unter den Schaltflächen nennt sie (*Die gewählte
+  Partie: …*);
+- *Link zur Stellung auf dem Brett*: Wörter, die die Stellung des Bretts öffnen, *diese Stellung*, die Sie in der Quelle
+  in Ihre eigenen ändern.
+
+Der Text ist Markdown: `**bold**`, `*italic*`, `- ` am Anfang einer Zeile für eine Liste, `## ` für eine Überschrift,
+`![A caption](picture.png)` für ein Bild, das in den Ordner `texts` der Datenbank gelegt wird. Die Schaltflächen
+schreiben drei Zeichen, die RookStudio eigen sind und die andere Programme so zeigen, wie sie geschrieben sind:
+
+```
+[diagram 8/8/4k3/8/2K5/8/3P4/8 w - - 0 1]
+[%rs game "the game of round 5" "Club 2026" 41 "Duval, Anne" "Lindqvist, Erik" "2026.03.14" "5" 23]
+[%rs position "this position" "8/8/4k3/8/2K5/8/3P4/8 w - - 0 1"]
+```
+
+ein Diagramm auf einer eigenen Zeile, eine Partie (ihre Wörter, ihre Datenbank, ihre Nummer, ihre Spieler, Datum und
+Runde, der Halbzug, bei dem sie sich öffnet; eine Partie, deren Nummer sich geändert hat, wird über ihre Kopfdaten
+wiedergefunden) und eine Stellung. Strg+Z macht rückgängig, auch was die Schaltflächen geschrieben haben.
+
+Strg+S speichert (*Gespeichert.*). Esc oder *Zurück* verlässt den Text; mit nicht gespeicherten Änderungen fragt es
+zuerst an Ort und Stelle: *Speichern und verlassen · Enter*, *Verlassen ohne zu speichern* oder *Weiterschreiben · Esc*.
+*Löschen…* fragt ebenfalls (*„Najdorf-Pläne“ löschen?*): *Löschen · Enter* nimmt seine Datei aus dem Ordner der
+Datenbank, *Behalten · Esc* behält ihn; auf der Karte der Datenbank holt Strg+Z ihn zurück.
+
 ### Dateien aus dem Dateimanager
 <!-- en: files-from-the-file-manager b12bbff1 -->
 
@@ -3002,7 +3125,7 @@ Ihren Anwendungen, die Typen FEN und EPD), und der Dateimanager bietet es an: Si
 Anwendung die Typen selbst an. Eine auf der Kommandozeile übergebene Datei (`rookstudio game.pgn`) öffnet sich ebenso.
 
 ### Die Partieliste
-<!-- en: the-game-list 7f836491 -->
+<!-- en: the-game-list 4351c6a6 -->
 
 Die Liste zeigt für jede Partie Nummer, Spieler, Elo, Ergebnis, Veranstaltung, Datum, ECO-Code und Länge; ein Klick auf
 eine Überschrift sortiert sie. Die in der Namenstabelle der Datenbank zusammengeführten Schreibweisen eines Spielers
@@ -3010,10 +3133,12 @@ eine Überschrift sortiert sie. Die in der Namenstabelle der Datenbank zusammeng
 Partie ihn schreibt. Der Schnellfilter darüber nimmt freie Wörter: Spieler, Veranstaltung, Jahr, ECO-Code,
 Ergebnis (`carlsen 2024 B90`). ↑ ↓ gehen durch die Liste, und die gewählte Partie erscheint daneben, auf einem kleinen
 Brett mit ihren Zügen; Enter oder ein Doppelklick öffnet sie auf der Seite Brett. Millionen Partien scrollen und
-sortieren sich sofort. **Partien**, **Spieler**, **Turniere**, **Kommentatoren**, **Quellen** und **Mannschaften**,
-neben dem Namen der Datenbank über der Liste (Alt+1 bis Alt+6), wechseln zwischen ihren Partien und ihren Namen (siehe
-[Spieler, Kommentatoren, Quellen und Mannschaften](#spieler-kommentatoren-quellen-und-mannschaften) und
-[Turniere und Kreuztabellen](#turniere-und-kreuztabellen)). *Exportieren…*, nach der Zahl der Partien, macht aus der
+sortieren sich sofort. **Partien**, **Turniere**, **Spieler**, **Kommentatoren**, **Quellen**, **Mannschaften** und
+**Themen**, neben dem Namen der Datenbank über der Liste (Alt+1 bis Alt+7), wechseln zwischen ihren Partien, ihren
+Namen und den Themen ihrer Partien (siehe [Spieler, Kommentatoren, Quellen und
+Mannschaften](#spieler-kommentatoren-quellen-und-mannschaften), [Turniere und Kreuztabellen](#turniere-und-kreuztabellen)
+und [Themen der Partien](#themen-der-partien)). Die Einleitung einer Datenbank erscheint zugeklappt über ihrer Liste
+(siehe [Die Texte einer Datenbank](#die-texte-einer-datenbank)). *Exportieren…*, nach der Zahl der Partien, macht aus der
 gewählten Partie oder den Partien des Filters eine Seite zum Nachspielen, ein animiertes GIF, ein PDF oder eine
 PGN-Datei, auf Wunsch mit den Spielernamen aus der Namenstabelle (siehe [Exportieren
 und drucken](#exportieren-und-drucken)). *Übungen entnehmen…*, in der Leiste der Liste, lässt die Engine im
@@ -3021,7 +3146,7 @@ Hintergrund die Stellungen dieser Partien finden, in denen ein Zug gewinnt oder 
 Lösen (siehe [Übungen aus einer Datenbank](#übungen-aus-einer-datenbank)).
 
 ### Partien wählen
-<!-- en: choosing-games 91cb8433 -->
+<!-- en: choosing-games a168e0d6 -->
 
 Strg+Klick fügt eine Partie zu den gewählten hinzu oder nimmt sie heraus, Umschalt+Klick wählt alle Partien ab der
 zuletzt angeklickten, die Leertaste die Partie unter dem Cursor, Strg+A jede Partie des Filters; eine Leiste über der
@@ -3030,15 +3155,17 @@ Liste sagt, wie viele gewählt sind. Was folgt, wirkt auf die gewählten Partien
 **Entf** löscht sie: Eine gelöschte Partie bleibt in der Datenbank, ausgegraut unter dem Chip *Gelöscht* der Leiste (der
 sie zeigt oder ausblendet), und Enter auf ihr holt sie zurück; *Datenbank komprimieren* entfernt die gelöschten Partien
 endgültig (siehe [Wartung](#wartung)). **K** markiert sie, **E** bearbeitet ihre Kopfdaten, **N** bereinigt sie (siehe
-[Eine Partie bereinigen](#eine-partie-bereinigen)). Strg+Z macht die letzte dieser Änderungen rückgängig, und die
-kopierten Partien werden aus ihrer neuen Datenbank herausgenommen.
+[Eine Partie bereinigen](#eine-partie-bereinigen)), **Strg+T** ordnet sie in ein Thema von Ihnen ein (siehe [Ihre
+eigenen Themen](#ihre-eigenen-themen)). Strg+Z macht die letzte dieser Änderungen rückgängig, und die kopierten Partien
+werden aus ihrer neuen Datenbank herausgenommen.
 
 ### Spalten der Liste
-<!-- en: columns-of-the-list 05ca1fbf -->
+<!-- en: columns-of-the-list 1411b757 -->
 
 *Spalten…*, über der Liste, zeigt oder verbirgt die Spalten, die standardmäßig nicht da sind: Ort, Runde, Kommentator,
-Eröffnung, Bedenkzeit, Notizen, Elo-Schnitt, die Variante (siehe [Schachvarianten](#schachvarianten)). Jede Datenbank
-behält ihre eigenen Spalten, ihre Reihenfolge und ihre Breiten, so wie Sie sie verlassen.
+Eröffnung, Bedenkzeit, Notizen, Elo-Schnitt, die Variante (siehe [Schachvarianten](#schachvarianten)), die ersten drei
+Themen der Partie (siehe [Themen der Partien](#themen-der-partien)). Jede Datenbank behält ihre eigenen Spalten, ihre
+Reihenfolge und ihre Breiten, so wie Sie sie verlassen.
 
 ### Markierungen und kritische Stellungen
 <!-- en: marks-and-critical-positions 538f0092 -->
@@ -3064,6 +3191,102 @@ zwei Schreibweisen eines Namens werden mit Strg+Klick oder der Leertaste gewähl
 Partie der anderen Schreibweise mit der behaltenen neu geschrieben (*Die andere Schreibweise behalten* vertauscht sie),
 und Strg+Z macht es rückgängig.
 
+### Themen der Partien
+<!-- en: themes-of-the-games 5a040f1b -->
+
+**Themen**, der siebte Tab über der Liste einer Datenbank (Alt+7, oder Strg+K *Themen dieser Datenbank*), ordnet ihre
+Partien danach, was in ihnen geschieht: achtzehn Themen, die RookStudio allein aus den Zügen findet, ohne Engine, und
+ein eigener Baum (siehe [Ihre eigenen Themen](#ihre-eigenen-themen)).
+
+Wenn der Tab eine Datenbank zum ersten Mal zeigt, werden ihre Partien im Hintergrund angesehen, auf den Kernen, die der
+Rechner frei lässt, mit ihrem Fortschritt, *Pause* und *Abbrechen*; die gefundenen Themen erscheinen nach und nach. Ein
+Kern sieht etwa 165.000 Partien pro Sekunde an: Eine Datenbank mit fünf Millionen Partien braucht etwa eine halbe Minute.
+Was gefunden wird, wird neben der Datenbank aufbewahrt, wie ihre Namenstabelle, und geht mit ihren Kopien, Sicherungen
+und Versionen; in die Partien wird nichts geschrieben. Die Partien, die ein Import einer Datenbank hinzufügt, deren
+Themen gefunden wurden, werden nach seinem Ende angesehen; ersetzte oder zurückgeholte, wenn der Tab die Datenbank das
+nächste Mal zeigt; und wenn eine neue Version von RookStudio die Regeln ändert, wird jede Partie erneut angesehen. Ein
+abgebrochener Lauf behält, was er gefunden hat (*12.000 von 48.000 Partien der Datenbank angesehen.*, *Die übrigen
+durchsehen*). Eine Datenbank, in die ein anderes Programm schreibt, bekommt ihre Themen nur für die Sitzung.
+
+Links die Themen nach Gruppe, jedes mit seinen Partien, dann *Ihre Themen*; ↑ ↓ wählen eines, und die Regel eines
+Themas erscheint am Cursor. In der Mitte das gewählte Thema: seine Partien und ihr Anteil an der Datenbank, dann wie die
+Seite, die es hatte, abschnitt, gegenüber der Ausbeute von Weiß in der Datenbank (*Die Seite, die es hatte: +512 =401
+−397, 54,4 % (die Datenbank: 52,8 % für Weiß). Als Weiß 56,1 %, als Schwarz 51,9 %.*), oder, bei einem Thema des ganzen
+Bretts (entgegengesetzte Rochaden, ein offenes Zentrum, ein Endspiel…), die Ausbeute von Weiß in seinen Partien. Dann:
+
+- *Diese Partien öffnen · Enter*: die Liste nur mit diesen Partien;
+- *Mit diesem Thema suchen · Strg+F*: der Suchbereich mit seinem Kriterium *Thema* darauf gesetzt, um weitere Kriterien
+  hinzuzufügen;
+- *Baum dieser Partien*: der Tab Baum des Bretts mit diesen Partien, ihre Züge aus seiner Stellung nach Jahr und
+  Wertung (siehe [Der Baum eines Filters, nach Jahr und Wertung](#der-baum-eines-filters-nach-jahr-und-wertung)).
+
+| Gruppe | Thema | Gefunden, wenn |
+|---|---|---|
+| Der Angriff | Königsangriff | Drei oder mehr Figuren einer Seite, ihre Dame darunter, greifen die Felder um den anderen König an (sein Feld und die Nachbarfelder), drei Züge in Folge, zwischen den Zügen 9 und 40 |
+| | Entgegengesetzte Rochaden | Weiß rochierte auf einem Flügel und Schwarz auf dem anderen, die Damen noch auf dem Brett |
+| Materialopfer | Gewinnbringendes Opfer | Ein Schlagzug oder Schach einer Seite, die höchstens einen Bauern zurückliegt, nach dem sie während der nächsten zwei Antworten des Gegners zwei Bauern oder mehr zurückliegt (eine Leichtfigur zählt 3, ein Turm 5, eine Dame 9), gefolgt von einem eigenen Schach innerhalb von zwei Zügen, in einer Partie, die sie innerhalb von zwanzig Zügen gewann |
+| | Gambit | In ihren ersten zehn Zügen zog eine Seite einen Bauern vor, der sofort geschlagen wurde, und lag fünf Züge später noch einen Bauern oder mehr zurück |
+| Die Bauern | Isolierter d-Bauer | Ein Bauer auf d4 (d5 für Schwarz) ohne c- oder e-Bauern seiner Seite, die andere Seite ohne d-Bauern, aber mit einem c- oder e-Bauern, acht Züge in Folge zwischen den Zügen 12 und 30 gehalten |
+| | Karlsbader Struktur | d4 gegen d5, die Seite ohne ihren c-Bauern (ihr e-Bauer auf dem Ausgangsfeld oder einen Schritt vorgerückt) gegen die Seite ohne ihren e-Bauern (ihr c-Bauer auf dem Ausgangsfeld oder einen Schritt vorgerückt), fünf Züge in Folge |
+| | Maróczy-Aufbau | Bauern auf c4 und e4 ohne d-Bauern, gegen einen d-Bauern auf d6 oder d7, keinen c-Bauern und keinen e-Bauern jenseits von e5, fünf Züge in Folge |
+| | Igel | Bauern auf a6, b6, d6 und e6 (a3, b3, d3 und e3 für Weiß) ohne c-Bauern, gegen Bauern auf c4 und e4 und keinen d-Bauern, fünf Züge in Folge |
+| | Minoritätsangriff | Nach einer Karlsbader Struktur bringt die Seite ohne c-Bauern ihren b-Bauern nach b5 (b4 für Schwarz), während d4 noch d5 gegenübersteht und der c-Bauer der anderen Seite auf seinem Ausgangsfeld oder einen Schritt vorgerückt steht |
+| Die Figuren | Läuferpaar | Eine Seite behält beide Läufer gegen einen Gegner, der nicht mehr beide hat, zehn Züge in Folge ab Zug 11 |
+| | Ungleichfarbige Läufer | Jede Seite hat einen Läufer, auf Feldern entgegengesetzter Farbe, fünf Züge in Folge |
+| | Fianchetto | Ein Läufer auf dem zweiten Feld seines Springers (g2, b2, g7 oder b7) hinter dem einen Schritt vorgerückten Springerbauern, fünf Züge in Folge |
+| Das Zentrum | Offenes Zentrum | Kein Bauer auf der d- und der e-Linie, acht Züge in Folge zwischen den Zügen 9 und 40 |
+| | Geschlossenes Zentrum | Der d- und der e-Bauer von Weiß, jeder von einem schwarzen Bauern direkt davor blockiert, acht Züge in Folge zwischen den Zügen 9 und 40 |
+| Ohne Damen | Mittelspiel ohne Damen | Keine Dame auf dem Brett ab vor Zug 26, jede Seite mit zwei Türmen und einer Leichtfigur oder gleichwertigem Material (13 in Figuren), das Material bis auf einen Bauern gleich, fünf Züge in Folge |
+| Die Endspiele | Turmendspiel | Nur Könige, Türme und Bauern, mindestens ein Turm auf jeder Seite, zwei Züge in Folge oder am Ende der Partie |
+| | Leichtfigurenendspiel | Nur Könige, Läufer, Springer und Bauern, mindestens eine Leichtfigur auf jeder Seite, zwei Züge in Folge oder am Ende der Partie |
+| | Bauernendspiel | Nur Könige und Bauern, zwei Züge in Folge oder am Ende der Partie |
+
+Die Regeln verlangen, dass ein Thema anhält, damit ein grober Fehler einer schnellen Partie nicht als Plan gelesen
+wird: in einem Monat Lichess-Partien (CC0, meist Blitz) wurde der Königsangriff in etwa 3 % von ihnen gefunden, ein
+gewinnbringendes Opfer in 6 %, ein Fianchetto in 30 %. Der Königsangriff, ein Opfer, ein Gambit, die Bauernformationen,
+das Läuferpaar und ein Fianchetto gehören der Seite, die sie hatte, und eine Partie kann sie für beide Seiten haben; die
+anderen Themen betreffen das ganze Brett.
+
+Anderswo: Die Spalte *Themen* der Liste (*Spalten…*) gibt die ersten drei Themen jeder Partie an, zuerst die gefundenen,
+dann Ihre, und die Vorschau der gewählten Partie eine Zeile *Themen:*. Der Tab **Kopfdaten** der Suche hat ein Kriterium
+*Thema*: *Beliebig*, ein gefundenes Thema oder eines von Ihnen; bei einem Thema einer Seite *jedes Ergebnis*, *die
+Seite, die es hatte, gewann* oder *die Seite, die es hatte, verlor*. Eine gespeicherte Suche behält es (siehe
+[Suchen](#suchen)). Das Dossier eines Spielers wertet sie nach Thema aus (siehe [Der Spielstil eines
+Spielers](#der-spielstil-eines-spielers)).
+
+### Ihre eigenen Themen
+<!-- en: your-own-themes f107eada -->
+
+Ihre eigenen Themen sind ein Baum, der in der Datenbank aufbewahrt wird, mit ihren Kopien, Sicherungen und Versionen:
+Ein Thema ist ein Ordner von Partien, eine Partie kann in mehreren sein, und ein Thema kann andere enthalten.
+
+**Strg+T** ordnet Partien in eines davon ein: in der Partieliste die gewählten Partien, sonst die unter dem Cursor
+(Strg+K *In ein Thema einordnen… · Strg+T*); auf der Seite Brett die gezeigte Partie, wenn sie aus einer Ihrer
+Datenbanken stammt (*Diese Partie in ein Thema einordnen… · Strg+T*). Ein Feld in der Mitte des Fensters fragt, in
+welches: Tippen Sie ein paar Buchstaben eines Ihrer Themen oder den Namen eines neuen (*Enter: ein neues Thema
+„Najdorf-Pläne“*); ↑ ↓ wählen, Enter ordnet sie ein, Esc verlässt das Feld. Die Seite sagt dann, wie viele wohin kamen,
+und Strg+Z (oder *Rückgängig · Strg+Z*) nimmt sie wieder heraus.
+
+Auf dem Tab Themen, unter *Ihre Themen*:
+
+- **N** (oder *+ Neues Thema… (N)*) legt eines an: sein Name, dann Enter;
+- **F2** (oder *Umbenennen · F2*) benennt das gewählte Thema um;
+- ein auf ein anderes gezogenes Thema kommt in dieses hinein, auf *Ihre Themen* gezogen zurück auf die oberste Ebene;
+  *Ein Thema darin* legt dort ein neues an;
+- **Entf** (oder *Entfernen · Entf*) zeigt zuerst, was geht (*„Najdorf-Pläne“ und die 2 Themen darin entfernen?*): Enter
+  entfernt es, Esc behält es; seine Partien bleiben in der Datenbank, und Strg+Z holt das Thema zurück;
+- *Einer gespeicherten Suche folgen…* macht seine Partien zu denen, die eine im Suchbereich gespeicherte Suche findet
+  (siehe [Suchen](#suchen)), bei jedem Import neu gefunden, neben den von Hand eingeordneten; *Regel* erscheint neben
+  seiner Zahl, und *Nicht mehr verfolgen* beendet es. Die Kriterien der Suche werden in die Datenbank kopiert, damit
+  das Thema mit ihr geht.
+
+Die Zahl eines Themas ist die seiner eigenen Partien, nicht die der Themen darin. *Diese Partien öffnen*, *Mit diesem
+Thema suchen* und *Baum dieser Partien* funktionieren wie bei den gefundenen Themen, und die Ausbeute der Seite ist die
+von Weiß in seinen Partien. Ihre Themen sind keine Markierungen: Die Markierungen (beste Partie, Neuerung…) bleiben,
+was sie sind, eine Spalte und ein Kriterium (siehe [Markierungen und kritische
+Stellungen](#markierungen-und-kritische-stellungen)). Ein Turnier oder eine ohne Kopie gelesene PGN-Datei und eine
+Datenbank, in die ein anderes Programm schreibt, nehmen kein Thema von Ihnen an: Deren Themen bleiben, wie sie sind.
+
 ### Kopfdaten vieler Partien
 <!-- en: headers-of-many-games b4a371d6 -->
 
@@ -3074,18 +3297,20 @@ behalten, wie es ist, auf einen Wert gesetzt oder geleert, und die Wertungen las
 Partien: Vorher wird eine Version der Datenbank behalten (siehe [Sicherungen und Versionen](#sicherungen-und-versionen)).
 
 ### Der Bericht zu einer Datenbank
-<!-- en: the-report-on-a-database e839c274 -->
+<!-- en: the-report-on-a-database 5db2774c -->
 
 *Bericht*, unter einer Datenbank oder neben dem Schnellfilter der Liste (*Bericht zu diesem Filter*), zeigt anstelle der
 Liste eine Seite: ihre Partien nach Jahr, die Ergebnisse mit ihren Anteilen, die mittlere Wertung und ihre Spanne, die
 mittlere Länge, die meistgespielten Eröffnungen (ihr ECO-Code mit ihrem Namen), die Spieler und die Veranstaltungen mit
 den meisten Partien. Eine angeklickte Eröffnung filtert die Liste nach ihrem ECO-Code; ein Spieler oder eine
-Veranstaltung öffnet den Tab **Spieler** oder **Turniere**. *Als PDF exportieren…* und *HTML-Seite…* machen eine Datei
-daraus (siehe [Exportieren und drucken](#exportieren-und-drucken)); Esc kehrt zurück. Strg+K hat *Bericht zu dieser
-Datenbank* und, wenn ein Filter eingegeben ist, *Bericht zu diesem Filter*.
+Veranstaltung öffnet den Tab **Spieler** oder **Turniere**. Darunter *Die Qualität der Züge* ihrer zehn häufigsten
+Spieler, aus ihren analysierten Partien, der Rest auf Ihren Klick analysiert (siehe [Die Qualität der
+Züge](#die-qualität-der-züge); Strg+K *Die Partien der Spieler dieses Berichts analysieren*). *Als PDF exportieren…* und
+*HTML-Seite…* machen eine Datei daraus (siehe [Exportieren und drucken](#exportieren-und-drucken)); Esc kehrt zurück.
+Strg+K hat *Bericht zu dieser Datenbank* und, wenn ein Filter eingegeben ist, *Bericht zu diesem Filter*.
 
 ### FIDE-Karten
-<!-- en: fide-cards 20b6e988 -->
+<!-- en: fide-cards cdb94a31 -->
 
 Die **FIDE-Karte** eines Spielers (Titel, Föderation, Geburtsjahr, FIDE-ID, Standard-, Schnellschach- und Blitzwertung)
 wird bei Lichess abgefragt, das die Liste der FIDE führt, ohne Konto und nur, wenn Sie es verlangen: *FIDE-Karte von …*,
@@ -3095,10 +3320,40 @@ und wenn mehrere Spieler der FIDE-Liste so heißen, wählen Sie, welcher es ist.
 Profil gespeichert: Sie erscheint dann, wenn die Maus über dem Namen steht, und in der Vorschau. *Auf lichess.org*
 öffnet dort die Seite des Spielers, *Dossier von …* sein Dossier (siehe [Das Dossier eines
 Spielers](#das-dossier-eines-spielers)). Ein Spieler, der in der Namenstabelle der Datenbank der FIDE-Elo-Liste
-zugeordnet ist, zeigt stattdessen die Karte der Liste, ohne Lichess zu fragen.
+zugeordnet ist, zeigt stattdessen die Karte der Liste, ohne Lichess zu fragen. Die Karte bietet auch das Foto des
+Spielers und seine Wertung Monat für Monat an, jedes bei Lichess abgefragt, wenn Sie es verlangen (siehe [Foto und
+FIDE-Verlauf eines Spielers](#foto-und-fide-verlauf-eines-spielers)).
+
+### Foto und FIDE-Verlauf eines Spielers
+<!-- en: a-players-photo-and-fide-history cad50461 -->
+
+Eine FIDE-Karte (der Rechtsklick auf einen Namen, die Vorschau der Partie, **F** auf dem Tab Spieler, Strg+K *Die
+FIDE-Karte von …* in einem Dossier, Enter in der FIDE-Liste) hat zwei Dinge mehr, jedes nur bei Lichess abgefragt, wenn
+Sie es verlangen, ohne Konto und nie während einer Ihrer Partien auf Lichess (siehe [Fairplay](#fairplay)).
+
+**Das Foto**: neben den Zeilen der Karte *Foto zeigen · Lichess, ~5 KB*. Ein Klick fragt Lichess nach dem Foto, das
+seine FIDE-Karte nennt: eine Anfrage, oder zwei bei einer Karte, die aus der FIDE-Liste stammt oder von einer früheren
+Version aufbewahrt wurde (zuerst die Karte von Lichess, für die Adresse des Fotos, dann das Foto). Es ist ein kleines
+WebP-Bild, etwa 5 KB, in Ihrem Profil neben den Karten aufbewahrt, mit seinem Bildnachweis darunter (*Foto: …*), und nie
+irgendwohin gesendet. *Kein Foto auf Lichess*, wenn es keines gibt. **Spielerfotos**, auf der Karte selbst: *auf
+Anfrage* (der Klick oben), *immer* (jede gezeigte Karte fragt Lichess selbst nach ihrem Foto, eine Anfrage pro Spieler,
+nie während einer Partie auf Lichess) oder *nie* (kein Foto gezeigt oder abgefragt; die aufbewahrten bleiben in Ihrem
+Profil).
+
+**Seine FIDE-Wertung, Monat für Monat**: eine Kurve seiner Standardwertung (in der Akzentfarbe), Schnellschach- und
+Blitzwertung (heller), die Jahre darunter, die Wertungen eines Monats unter der Maus. *Lichess fragen · Enter* fragt
+Lichess einmal nach den Monaten, die es aufbewahrt (eine Anfrage mit der FIDE-ID); bis dahin hat die Kurve die Monate
+der FIDE-Listen in Ihrem Profil. Sie wird aufbewahrt und durch jede FIDE-Liste ergänzt, die Sie danach herunterladen,
+wobei der Monat einer Liste nie einen ersetzt, den Lichess geliefert hat (*Von Lichess, abgefragt am …; ergänzt durch
+die FIDE-Listen, die Sie herunterladen*). Ein Monat im Kalender der FIDE ohne Wertung ist eine Lücke in der Kurve, kein
+Gefälle. Wenn Lichess nicht antwortet, sagt die Karte es, mit *Erneut versuchen*; *Lichess bittet, eine Minute zu
+warten* bedeutet genau das.
+
+Was den Rechner verlässt: die FIDE-ID oder die Adresse des Fotos auf dem Bildserver von Lichess, wenn Sie klicken (oder,
+mit *immer*, wenn eine Karte erscheint); nichts sonst und nichts über Sie.
 
 ### Das Dossier eines Spielers
-<!-- en: a-players-dossier 3e1a2bc7 -->
+<!-- en: a-players-dossier 92979d12 -->
 
 Das **Dossier** eines Spielers stellt zusammen, was Ihre Datenbanken über ihn wissen. Es öffnet sich über seinen Namen:
 *Dossier von …* im Menü des Rechtsklicks auf einen Namen der Partieliste, in der Vorschau einer Partie oder auf einer
@@ -3106,7 +3361,8 @@ FIDE-Karte; Strg+K, *Dossier: Duval*; *Eine Partie vorbereiten gegen* auf der Se
 vorbereiten](#eine-partie-vorbereiten)). Es erscheint anstelle der Seite, und Esc geht zurück. Es wird bei jedem Öffnen
 neu erstellt, aus Ihren Datenbanken, wie sie sind, im Hintergrund mit niedriger Priorität, mit seinem Fortschritt und
 *Abbrechen* (höchstens ein paar Sekunden, selbst für einen Spieler mit Tausenden von Partien unter Millionen); nichts
-davon wird aufbewahrt.
+davon wird aufbewahrt außer der Stichprobe, mit der sein Spielstil verglichen wird, und den Analysen seiner Partien, die
+wieder dienen.
 
 Seine Partien werden über die Namenstabelle jeder Datenbank gefunden (siehe [Spielernamen](#spielernamen)): alle
 Schreibweisen eines Spielers zusammen, in jeder Ihrer Datenbanken außer denen mit Partien von Lichess-Spielern (*Lichess
@@ -3121,13 +3377,15 @@ Oben: Titel, Föderation, Geburtsjahr und FIDE-Wertungen des Spielers, wenn er d
 besteht: Ihre Datenbanken, mit ihren Partien und Jahren, und Lichess, wenn seine Quelle angehakt ist. *Seine Partien in
 der Liste* zeigt sie auf der Seite Datenbanken; *Drucken…* macht aus dem Dossier ein PDF von wenigen Seiten,
 *HTML-Seite* eine eigene Seite, deren Varianten sich auf einem Brett nachspielen lassen (siehe [Exportieren und
-drucken](#exportieren-und-drucken)). Dann vier Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum nächsten):
+drucken](#exportieren-und-drucken)). Dann seine Tabs, Alt+1 bis Alt+6 (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
+nächsten):
 
 - **Übersicht**: seine ersten Züge mit Weiß und seine Ausbeute, seine Antworten mit Schwarz auf die ersten Züge, die ihm
   am häufigsten begegnen, seine Wertung über die Jahre, seine Ergebnisse gegen stärkere und schwächere Spieler, seine
   Bauernstrukturen und Ihre Partien gegen ihn (Ihre Namen sind die aus *Einstellungen › Ihre Namen*); dann seine letzten
   Partien. Ein Klick öffnet eine auf der Seite Brett, mit dem Dossier als Liste: Strg+← und Strg+→ gehen durch seine
-  Partien, und *Zurück zum Dossier* kehrt zurück;
+  Partien, und *Zurück zum Dossier* kehrt zurück. Darunter die Orte, an denen er gespielt hat, auf einer Karte (siehe
+  [Die Spielorte](#die-spielorte));
 - **Eröffnungen**: seine Varianten mit Weiß und mit Schwarz, nach ECO-Code, jede mit ihren Partien, ihren Gewinnen,
   Remis und Verlusten, seiner Ausbeute und dem letzten Jahr, in dem er sie gespielt hat. Ein Klick öffnet die Variante
   auf der Seite Brett, ihren Tab Baum nur auf seinen Partien, von seiner Seite aus (*Duval, Anne mit Weiß*). Darunter
@@ -3138,8 +3396,18 @@ drucken](#exportieren-und-drucken)). Dann vier Tabs (Strg+Bild↓ und Strg+Bild�
   beim 20. Zug, wie die Fakten des Assistenten sie benennen (keine unter fünf Partien), ein Klick zeigt diese Partien in
   der Liste, die Suche Struktur geht von seinen Bauern aus; und wenn Sie Partien von ihm ausgewertet haben (Alt+G),
   seine Genauigkeit in jeder Phase und wohin seine klaren Fehler fallen;
+- **Spielstil**: seine Zahlen gegenüber dem Durchschnitt der Partien der Datenbanken, in sechs Karten, dann seine
+  Ausbeute nach Stärke der Gegner, seine Gegner und seine Veranstaltungen (siehe [Der Spielstil eines
+  Spielers](#der-spielstil-eines-spielers));
+- **Zugqualität**: seine Genauigkeit, sein Verlust und seine Übereinstimmung über seine analysierten Partien, wo seine
+  Fehler liegen und was sie ihn gekostet haben, und *Spielt wie* (siehe [Die Qualität der Züge](#die-qualität-der-züge)
+  und [Spielt wie](#spielt-wie));
 - **Lichess**, mit seiner Quelle: was er am Brett und online spielt, nebeneinander, sein Niveau online, Ihre Partien
   gegen ihn auf beiden und die Lücken Ihrer Repertoires über beide Quellen.
+
+Was Partien des Dossiers in der Liste zeigt (*Seine Partien in der Liste*, eine Struktur, eine Zeile seines Spielstils,
+ein Land), setzt *Dossier* anstelle von *Datenbanken* über die Liste: Diese Schaltfläche oder Esc führt zurück zum
+Dossier.
 
 *+ Lichess…* verknüpft sein Lichess-Konto mit ihm, die Verknüpfung in den Namenstabellen gespeichert, und hakt die
 Quelle an: Seine Partien des letzten Jahres kommen wie bei einer gegen ihn vorbereiteten Partie; ein Klick auf den Chip
@@ -3149,8 +3417,193 @@ um welche zu holen. Nichts verlässt den Computer, außer, mit angehakter Quelle
 Partie sendet: sein Name mit den Filtern seiner Partien und sein öffentliches Profil. Offline zeigt die Quelle die
 Partien ihres letzten Abgleichs, mit Datum. Solange Sie auf Lichess gegen ihn spielen, zeigt das Dossier nichts von ihm.
 
+### Der Spielstil eines Spielers
+<!-- en: a-players-style b6f18f34 -->
+
+**Spielstil**, der vierte Tab des Dossiers (Alt+4, oder Strg+K *Der Spielstil von Duval*), gibt Statistiken der Partien
+eines Spielers, ohne Engine, jede neben dem Durchschnitt der Partien der Datenbanken des Dossiers: in Blau, was mehr
+davon abweicht, als der Zufall erklären würde, in Grau, was innerhalb bleibt. Er wird im Hintergrund erstellt, sobald
+das Dossier fertig ist, mit seinem Fortschritt und *Abbrechen*. Seine Karten:
+
+- **Ergebnisse und Länge**: seine entschiedenen Partien, seine Remisen in weniger als 25 Zügen, die mittlere Länge
+  seiner Partien und seine Siege, die ein Endspiel erreichten (sechs Figuren oder weniger außer Königen und Bauern, wie
+  die Auswertungen eine Partie einteilen);
+- **Das Risiko**: seine Opfer pro 10 Partien, wie die Spalte *Spektakulär* sie ohne Engine findet (Material gegeben,
+  zwei Bauern oder mehr zurück nach der Antwort und auch nach der nächsten, siehe [Opfer und
+  Kombinationen](#opfer-und-kombinationen)); seine Gambits mit Weiß und entgegengesetzte Rochaden, nach den Regeln des
+  Tabs Themen (siehe [Themen der Partien](#themen-der-partien)); seine Niederlagen in weniger als 30 Zügen;
+- **Abtausch und König**: beide Damen bis zum 25. Zug vom Brett, seine erste Rochade kurz oder lang, sein König im
+  Zentrum bei Zug 20 (nicht rochiert, auf der d- oder e-Linie);
+- **Die Endspiele**: wie oft er eines erreicht, seine Ausbeute dort, und seine Turm-, Leichtfiguren- und Bauernendspiele;
+- **Sein Repertoire**: die Eröffnungen (ECO-Codes, wie das Dossier sie nach ihren Stellungen benennt), die 80 % seiner
+  letzten 100 Partien mit jeder Farbe erreichen, gegenüber Spielern derselben Datenbanken mit ebenso vielen Partien; der
+  Zug, bei dem seine Partien die bekannten Partien verlassen, im Durchschnitt: der erste, nach dem weniger als fünf
+  andere Partien seiner Datenbank die Stellung erreichen (ihr Eröffnungsbaum, seine eigenen anderen Partien
+  mitgezählt); die benannten Eröffnungen, die er in den letzten zwölf Monaten zum ersten Mal mit einer Farbe gespielt
+  hat (nicht verglichen);
+- **Nach Thema**: seine Ausbeute in den Partien eines Themas des Tabs Themen (*Entgegengesetzte Rochaden* oder
+  *Isolierter d-Bauer, seines*, wenn er ihn hatte), zuerst die Themen, deren Ausbeute sich von seinen anderen Partien
+  abhebt, dann die häufigsten, höchstens fünf.
+
+Darunter **Nach Stärke des Gegners**: seine Ausbeute gegen Gegner 200 Punkte oder mehr unter ihm, 100 bis 199 darunter,
+innerhalb von 100, 100 bis 199 darüber und 200 oder mehr darüber, gegenüber der Ausbeute, die die Tabelle der FIDE für
+die Wertungsdifferenz jeder Partie erwartet (B.02 8.1.2, ohne ihre Grenze von 400 Punkten), mit einem Urteil gegen
+stärkere und gegen schwächere Gegner: *über der erwarteten Ausbeute*, *wie erwartet*, *unter der erwarteten Ausbeute*
+oder *zu wenige Partien für eine Aussage*. Die Bereiche folgen den Wertungen jeder Partie statt festen Werten: So lesen
+sie sich für einen Vereinsspieler und einen Großmeister gleich und vermischen nicht die Jahre, in denen ein Spieler
+schwächer war, mit denen, in denen er stärker war. Dann **Seine Gegner und Veranstaltungen**: die, denen er am
+häufigsten begegnet ist, seine Veranstaltungen, die Ausgaben einer Veranstaltung zusammen (*Autumn Open · 6-mal · 54
+Partien*).
+
+Jede Zeile öffnet ihre Partien in der Liste ihrer Datenbank (ein Menü fragt, welche, wenn sie in mehreren sind), und
+Esc auf dieser Liste führt zurück zum Dossier.
+
+**Der Durchschnitt** ist der einer Stichprobe der Partien mit Uhr der Datenbanken: höchstens 5.000 pro
+Bedenkzeitklasse, aus höchstens 3 Millionen angesehenen Partien, in einer eigenen Reihenfolge, bei jedem Lauf derselben;
+die eigenen Partien des Spielers, Fernschachpartien, Partien aus einer aufgebauten Stellung und Partien ohne Züge werden
+weggelassen. Er wird nach den Bedenkzeiten und Farben der Partien des Spielers gewichtet: Eine Blitzpartie von ihm wird
+mit Blitzpartien verglichen, seine Zahlen mit Weiß mit denen von Weiß. Die Stichprobe wird einmal erstellt und für die
+nächsten Dossiers derselben Datenbanken aufbewahrt; nichts verlässt den Rechner.
+
+**Blau oder grau**: Eine Zahl ist blau, wenn ihre Differenz zum Durchschnitt größer ist als ihre Fehlerspanne bei 95 %:
+ein Test für Anteile bei einem Anteil, ein t-Intervall bei einem Mittelwert, beide mit der eigenen Unsicherheit der
+Stichprobe; die Breite des Repertoires gegenüber einem t-Vorhersageintervall von 10 bis 60 Spielern derselben
+Datenbanken. Unter 30 Partien mit Uhr wird nichts verglichen: Seine Zahlen stehen allein. Über viele Partien wird eine
+kleine Differenz blau: Blau sagt, dass eine Differenz kein Zufall ist, nicht, dass sie groß ist.
+
+**Eine Ausbeute wird mit seiner eigenen verglichen**: Die Zeilen, die eine Ausbeute sind (*Seine Ausbeute darin*, *Nach
+Thema*), werden mit seiner Ausbeute in seinen anderen Partien bei denselben Bedenkzeiten und Farben verglichen (*69 %*,
+*andere Partien 78 %*), nicht mit dem Durchschnitt der Datenbanken, über dem ein starker Spieler überall liegt. Der Test
+ist ein t-Intervall der Differenz bei 95 %, jede Gruppe mit ihrer eigenen Streuung, ein Remis als halber Punkt, ab 30
+Partien in jeder Gruppe; der Tooltip der Zeile sagt es, mit dem Durchschnitt der Datenbanken zur Information. Die
+Ausbeute eines gewinnbringenden Opfers bleibt gegenüber der der Datenbanken: Seine Regel macht sie zu 100 %.
+
+Solange Sie auf Lichess gegen ihn spielen, zeigt der Tab nichts von ihm, wie der Rest des Dossiers (siehe
+[Fairplay](#fairplay)).
+
+### Die Qualität der Züge
+<!-- en: the-quality-of-the-moves f82440ac -->
+
+**Zugqualität** fasst die analysierten Partien vieler Spieler zusammen: ihre Genauigkeit, ihren mittleren Verlust, wie
+oft sie den Zug der Analyse gespielt haben, ihre groben Fehler. Sie steht an drei Stellen des Bereichs Schach:
+
+- in der Kreuztabelle eines Turniers: *Zugqualität*, der Umschalter neben *Kreuztabelle* (Alt+2); der fünfte Tab eines
+  Mannschaftsturniers (Alt+5), der dritte eines K.-o.-Turniers (Alt+3);
+- im Bericht zu einer Datenbank oder einem Filter: sein Abschnitt *Die Qualität der Züge*, für seine zehn häufigsten
+  Spieler (siehe [Der Bericht zu einer Datenbank](#der-bericht-zu-einer-datenbank));
+- im Dossier eines Spielers: sein fünfter Tab (Alt+5, oder Strg+K *Zugqualität: Duval*), mit dem, wo seine Fehler
+  liegen und was sie ihn gekostet haben.
+
+Eine Zeile pro Spieler, ↑ ↓ wählen einen: *Analysiert* (*7 von 9*, seine Partien hier mit einer Analyse);
+*Genauigkeit*, die Formel von Lichess, wie sie die Auswertung einer Partie liefert, der Mittelwert über seine Partien;
+*Verlust*, der mittlere Verlust pro Zug in Hundertstel eines Bauern; *Übereinstimmung*, der Anteil seiner Züge, die die
+erste Wahl der Analyse sind, über die Züge, für die die Analyse einer Engine einen besten Zug angibt (die eigenen
+Bewertungen einer Partie geben keinen an); *?? /100*, seine groben Fehler pro 100 Züge (ein Zug, der 30 Punkte
+Gewinnchancen verliert, wie die Auswertung ihn beurteilt, siehe [Eine ganze Partie
+analysieren](#eine-ganze-partie-analysieren)); und *Spielt wie* (siehe [Spielt wie](#spielt-wie)). Ein Klick auf einen
+Namen oder **D** auf der gewählten Zeile öffnet sein Dossier.
+
+**Was schon analysiert ist, dient zuerst**: die in Ihrem Profil aufbewahrten Auswertungen (die des Bretts, die der
+Warteschlangen, die dieser Analyse: ein einziger Speicher, sodass eine hier analysierte Partie auf dem Brett ausgewertet
+öffnet); dann die eigenen Bewertungen einer Partie (`[%eval]`: die Analyse von Lichess, die einer Übertragung), wenn sie
+mindestens 9 ihrer 10 Züge bewerten, getrennt gezählt (*11 aus ihren eigenen Bewertungen*). Eine Partie mit Bewertungen
+nur bei einigen Zügen wird von der Engine analysiert, ihre eigenen beiseitegelassen. Die Partien, deren Analyse jemand
+bei Lichess angefordert hat, sind oft die schwächeren eines Spielers: an Lichess-Partien gemessen 0,7 bis 3,8
+Genauigkeitspunkte unter den übrigen derselben Spieler. Eine nur aus ihnen gelesene Zahl würde niemandem schmeicheln.
+Weggelassen: die laufenden Partien, die ohne Züge, die einer Variante oder von Chess960; eine Partie in zwei Datenbanken
+zählt einmal.
+
+**Der Rest wird hier analysiert**, auf Ihren Klick: *Die 42 nicht analysierten Partien analysieren · Gaia 4.5.1, 0,3 s
+pro Zug, 8 Kerne · etwa 12 min*, dann *Starten · Enter*. *Die Engine oder die Zeit ändern…* wählt die Engine (zu Beginn
+die Analyse-Engine des Bretts) und die Zeit pro Zug: *0,3 s*, *1,3 s* oder *5 s*, die Durchgänge der Auswertung bis
+320.000, 1.280.000 oder 5.120.000 Knoten pro Stellung, je ein Kern (die genannte Zeit ist die eines Kerns mit tausend
+Knoten pro Millisekunde). Sie läuft im Hintergrund, auf den Kernen, die die Turniere frei lassen, wie die
+Warteschlangen, ein paar Partien auf einmal, mit *Pause* und *Abbrechen*: zuerst das Lesen durch Maia-3 für *Spielt
+wie*, der günstigere Teil, dann das der Engine. Sie wartet, während Sie eine Partie auf Lichess spielen und während die
+Analyse des Bretts läuft. Die Tabellen füllen sich, während die Partien kommen; jede Analyse bleibt, eine pro Partie, wie
+eine Auswertung, und was erledigt ist, bleibt nach *Abbrechen*. Eine Analyse dient den drei Stellen: Die Partien einer
+anderen Stelle schließen sich der laufenden an (*Seine 12 Partien dazunehmen*). Strg+K startet sie auch: *Die Partien
+dieses Turniers analysieren*, *Die Partien dieses Filters analysieren*, *Die Partien der Spieler dieses Berichts
+analysieren*.
+
+**Wo seine Fehler liegen**, im Dossier, die Genauigkeit seiner Züge in jedem Fall, seine Züge und Partien am Cursor:
+
+- *Nach Phase*: Eröffnung, Mittelspiel, Endspiel, wie die Auswertung eine Partie einteilt;
+- *Nach Stellung*: scharf (ein Zug hält, oder die Bewertung schwankt von einer Tiefe zur nächsten) oder ruhig, nur
+  gemessen, wo die Auswertung des Bretts die Schwierigkeit der Partie gemessen hat (siehe [Wie schwer die Partie zu
+  spielen war](#wie-schwer-die-partie-zu-spielen-war));
+- *Gegen*: schwächere oder stärkere Spieler, 100 Wertungspunkte oder mehr auseinander in der Partie;
+- *Seine Stellung*: auf Gewinn (+2,00 oder mehr für ihn vor seinem Zug), ausgeglichen (−0,50 bis +0,50) oder auf
+  Verlust (−2,00 oder weniger); die Stellungen dazwischen zählen zu keiner Gruppe.
+
+**Was sie ihn gekostet haben**: die Partien, in denen er vor einem seiner Züge +2,00 oder mehr hatte und nicht gewann,
+und die so verlorenen Punkte (½ für ein Remis, 1 für eine Niederlage). *Ansehen* listet sie auf; ein Klick öffnet eine
+bei dem Zug, der aus einer Gewinnstellung am meisten hergab, die anderen als Liste des Bretts (Strg+← und Strg+→).
+
+**Statistik, niemals ein Verdacht**: Diese Zahlen beweisen nichts darüber, wie eine Partie gespielt wurde. Die
+Übereinstimmung mit einer Engine hängt von der Engine ab, von ihrer Zeit und von der Art der Stellungen: Die
+Übereinstimmung eines starken Spielers ist in ruhigen Stellungen hoch, wo die guten Züge offensichtlich sind; keine
+Schwelle trennt ehrliches Spiel von irgendetwas anderem; und wenige Partien sagen wenig aus (unter 20 sagt das Dossier
+*Hinweise, keine Trends*). Die Übereinstimmung wird gezeigt, nie gedeutet, und von einer laufenden Online-Partie wird
+nichts gelesen.
+
+### Spielt wie
+<!-- en: plays-like a54d0767 -->
+
+**Spielt wie** schätzt die Wertung eines Spielers aus seinen Zügen: die Wertung, bei der Maia-3 (das Netz 5M, welches
+Netz auch immer die Seite Spielen verwendet) seine Züge am wahrscheinlichsten findet, kalibriert an Lichess-Partien mit
+bekannten Wertungen (die Datenbank von Lichess, CC0, November 2026). Es ist eine Schätzung, keine Messung: immer mit
+ihrer Fehlerspanne bei 95 %, ihrer Skala und ihren Partien (*≈ 2280 ± 220, eine Lichess-Schnellschachwertung, in 212
+Partien*). Sie braucht keine Engine-Analyse.
+
+Die gelesenen Partien: mindestens 20 einer Bedenkzeitklasse; Standardschach aus der Ausgangsstellung, 30 Halbzüge oder
+mehr; die Wertung des Gegners bekannt (Maia-3 liest einen Zug mit den Wertungen beider Spieler: Eine Partie ohne sie
+wird gezählt und genannt, weggelassen). Blitz (die Grundzeit plus 40-mal das Inkrement von 179 bis 478 s) ergibt *eine
+Lichess-Blitzwertung*; langsamere Partien (ab 479 s oder ohne Bedenkzeit: meist Partien am Brett) *eine
+Lichess-Schnellschachwertung*; Bullet- und Fernschachpartien werden nicht geschätzt. Ein Spieler mit 20 Partien von
+beidem bekommt beide Zeilen.
+
+**Die Fehlerspanne**: etwa ± 390 im Blitz; mit langsamerer Bedenkzeit ± 250 bei 20 Partien, bis hinunter zu ± 220 bei
+200 (Spieler einer Wertung unterscheiden sich so stark, wie viele Partien sie auch haben); anderthalbmal so breit unter
+1200. Jenseits der gemessenen Wertungen (600 bis 2700 im Blitz, 700 bis 2500 mit langsamerer Bedenkzeit) nennt sie die
+Grenze (*über 2500*). **Die Grenzen**: gemessen an Online-Partien von Spielern, die viel spielen; Partien am Brett, mit
+noch langsamerer Bedenkzeit, wurden nicht gemessen; über 2400 liegt sie etwa 100 Punkte zu hoch, und wenige starke
+Spieler wurden bei langsamen Bedenkzeiten gemessen.
+
+**Das 5M**: Ohne es fällt nichts auf die Genauigkeit zurück. *Zugqualität* im Dossier bietet seinen Download an Ort und
+Stelle an, den der Seite Spielen: 21 MB von Hugging Face, seine Lizenz die AGPL-3.0, bei der Ankunft geprüft, nie von
+selbst heruntergeladen (siehe [Ein menschenähnlicher Gegner](#ein-menschenähnlicher-gegner)). Was den Rechner verlässt:
+dieser Download, auf Ihren Klick; die Partien werden auf dem Rechner gelesen.
+
+In einer Kreuztabelle erscheint die Spalte, wenn ein Spieler dort 20 Partien einer Klasse hat; sonst gibt sein Dossier
+(D) sie über alle seine Partien an. Jede Seite einer Partie kostet etwa 4,4 s eines Kerns (sieben Bewertungen pro Zug),
+einmal gelesen und neben der Analyse der Partie aufbewahrt, unter dem Namen des Netzes: Ein anderes Netz liest sie neu.
+
+### Die Spielorte
+<!-- en: the-places-played 99ee55d8 -->
+
+Wo die Partien eines Spielers oder einer Datenbank gespielt wurden, auf einer von RookStudio gezeichneten Karte:
+
+- im Dossier eines Spielers eine Karte der *Übersicht*: *Die Spielorte*, seine Länder nach seinen Partien schattiert,
+  ihre Liste daneben, die drei mit den meisten (*France 212 · Germany 87 · Spain 40 · 9 andere Länder*);
+- auf dem Tab *Turniere* einer Datenbank setzt *Karte · M* (oder **M**) die Karte anstelle der Liste: ihre Partien nach
+  Land, mit ihren Partien und Turnieren; M noch einmal bringt die Liste zurück.
+
+Strg+K hat *Die Spielorte* für beide. Ein Land unter der Maus nennt seine Partien; ein Klick darauf, auf der Karte oder
+in der Liste, zeigt diese Partien in der Partieliste (Esc zurück zum Dossier, wenn sie von dort kam).
+
+Das Land einer Partie wird aus ihrem `Site` gelesen: ein Code an seinem Ende (*Paris FRA*, *London (ENG)*), zuerst die
+Föderationen der FIDE, dann die Ländercodes der Karte, sonst der Name eines Landes, auf Englisch oder wie das Land ihn
+schreibt (*España*, *Schweiz*); sonst aus dem Tag `EventCountry` ihrer Veranstaltung. England, Schottland und Wales
+zählen als Vereinigtes Königreich, FRG und GDR als Deutschland; URS, TCH, YUG, SCG und INT ergeben keines, da diese
+Länder mehrere heutige sind. Eine Partie, deren Ort kein Land nennt (online oder nur eine Stadt), wird getrennt gezählt
+(*42 Partien ohne Land*).
+
+Die Karte ist die von Natural Earth (gemeinfrei), mit dem Programm ausgeliefert: Keine Kachel wird geholt, online wird
+nichts abgefragt. Die für ihren Maßstab zu kleinen Länder sind Punkte an ihrer Hauptstadt.
+
 ### Turniere und Kreuztabellen
-<!-- en: tournaments-and-crosstables 208330d7 -->
+<!-- en: tournaments-and-crosstables 07feea90 -->
 
 *Turniere*, neben *Partien* über der Liste einer Datenbank, zeigt ihre Turniere: die Partien einer Veranstaltung, ihr
 Ort und ihr Jahr (ein Turnier von Dezember bis Januar bleibt eines; dieselbe Veranstaltung an zwei Orten, mit eigenen
@@ -3160,13 +3613,17 @@ Spieler, seine Runden, den Elo-Schnitt seiner Spieler und seine Partien an, *286
 fehlen. Die Liste ist nach Elo-Schnitt sortiert; ein Klick auf eine Überschrift sortiert sie anders, und ihr Filter
 (Strg+L) nimmt Wörter der Veranstaltung, des Orts oder des Jahres. Die Liste einer großen Datenbank wird im
 Hintergrund mit ihrem Fortschritt erstellt (ein paar Sekunden für zehn Millionen Partien) und aufbewahrt, bis sich die
-Datenbank ändert.
+Datenbank ändert. *Karte · M* (oder **M**) zeigt die Partien der Datenbank nach Land anstelle der Liste (siehe [Die
+Spielorte](#die-spielorte)).
 
 Das System wird aus den Partien geschätzt: ein Rundenturnier, wenn jeder gegen jeden gespielt hat (ein doppelrundiges,
-wenn sich jedes Paar zweimal getroffen hat), sonst Schweizer System; *?*, wenn es nicht sicher ist (ein Paar hat sich
-öfter getroffen, als sein System es zulässt, Partien fehlen in einem Feld, das so klein ist wie das eines
-Rundenturniers). Mannschaftsturniere und K.-o.-Turniere werden genannt, ihre Kreuztabellen kommen später. Ein Klick
-auf das System ändert es, für das Turnier gespeichert.
+wenn sich jedes Paar zweimal getroffen hat), ein Mannschaftsturnier, wenn seine Partien Mannschaften angeben, die in
+Matches aufeinandertreffen (siehe [Mannschaftsturniere](#mannschaftsturniere)), ein K.-o.-Turnier, wenn seine Paare in
+einer Runde mehrere Partien spielen (siehe [K.-o.-Turniere](#k-o-turniere)), sonst Schweizer System; *?*, wenn es nicht
+sicher ist (ein Paar hat sich öfter getroffen, als sein System es zulässt, Partien fehlen in einem Feld, das so klein
+ist wie das eines Rundenturniers). Ein Klick auf das System ändert es, für das Turnier gespeichert. Strg+K
+*Kreuztabelle dieses Turniers* öffnet die Kreuztabelle des Turniers der in der Liste gewählten Partie, sonst der Partie
+des Bretts.
 
 Ein Klick auf ein Turnier oder Enter öffnet anstelle der Liste seine **Kreuztabelle**, und Esc geht zurück; auch Strg+K
 öffnet eine (*Kreuztabelle: Autumn Open*). Die Spieler sind die der Namenstabelle der Datenbank (siehe
@@ -3186,7 +3643,9 @@ Ein Klick auf eine Partie öffnet sie auf der Seite Brett, mit den Partien des T
 *Zurück zur Kreuztabelle*); ein Klick auf einen Namen öffnet das Dossier des Spielers (siehe [Das Dossier eines
 Spielers](#das-dossier-eines-spielers)). Die Performance und die Wertungsänderung sagen unter der Maus, wie sie
 gezählt wurden. *Drucken…* macht aus der Kreuztabelle ein PDF im Querformat, alle Spieler aufgeführt, und *HTML-Seite*
-eine eigene Seite (siehe [Exportieren und drucken](#exportieren-und-drucken)).
+eine eigene Seite (siehe [Exportieren und drucken](#exportieren-und-drucken)). *Zugqualität*, neben *Kreuztabelle*
+(Alt+1 und Alt+2), zeigt stattdessen Genauigkeit, Verlust und Übereinstimmung der Spieler über die Partien des Turniers
+(siehe [Die Qualität der Züge](#die-qualität-der-züge)).
 
 Über der Kreuztabelle steht für jeden Fehler in den Daten eine Zeile, mit dem, was ihn behebt:
 
@@ -3210,7 +3669,82 @@ Mosaikansicht, zeigt sie anstelle der Bretter (*Mosaik* oder Esc holt sie zurüc
 RookStudio verfolgt, und denen, die es in der Datenbank *Übertragungen* aufbewahrt hat: ● eine laufende Partie (ein
 Klick verfolgt sie auf der Seite Brett), · eine kommende Partie, die Punkte, die gespielten Partien und die bisherige
 Wertungsänderung. Die eigene Tabelle von Lichess bleibt daneben, und dafür wird Lichess nichts weiter gefragt; eine
-Mannschaftsübertragung behält die Mannschaftstabelle von Lichess.
+Mannschaftsübertragung behält die Mannschaftstabelle von Lichess, neben den Tabs eines Mannschaftsturniers oder eines
+K.-o.-Turniers, wenn ihre Partien eines ergeben.
+
+### Mannschaftsturniere
+<!-- en: team-events 040f9010 -->
+
+Ein Turnier, dessen Partien die Mannschaften ihrer Spieler angeben (`WhiteTeam` und `BlackTeam`) und Matches bilden,
+zwei Mannschaften, die sich in einer Runde an zwei oder mehr Brettern treffen, jede in dieser Runde gegen keine andere
+Mannschaft, ist ein **Mannschaftsturnier**: Die Liste der Turniere sagt *Mannschaftsturnier*, und ein Klick darauf oder
+Enter öffnet seine Kreuztabelle anstelle der Liste, Esc kehrt zurück. Ein Open, dessen Partien die Vereine der Spieler
+angeben, bildet keine Matches und bleibt ein Schweizer System; ein falsch gelesenes Mannschaftsturnier wird durch einen
+Klick auf sein System berichtigt, wie bei den anderen (siehe [Turniere und Kreuztabellen](#turniere-und-kreuztabellen)).
+Die Schreibweisen der Mannschaften werden zusammengeführt wie die der Spieler.
+
+Das Brett einer Partie ist ihr Tag `Board`, sonst aus ihrer Runde gelesen (*5.2*: Runde 5, Brett 2), gezählt ab dem
+ersten Brett des Matches, wenn die Bretter über die Runde weiterlaufen (*3.5* bis *3.8* für ein zweites Match an vier
+Brettern); eine Partie ohne Brett nimmt das erste freie. Ein Match, dessen Ergebnisse nicht alle bekannt sind, ist nur
+entschieden, wenn sein Vorsprung größer ist als die fehlenden Partien.
+
+Seine Kreuztabelle hat vier Tabs, Alt+1 bis Alt+4, und bei einem Turnier einer Datenbank einen fünften, *Zugqualität*
+(Alt+5, siehe [Die Qualität der Züge](#die-qualität-der-züge)):
+
+- **Mannschaften**: die Tabelle, nach Mannschaftspunkten (2 für ein gewonnenes Match, 1 für ein Unentschieden, 0 für
+  ein verlorenes; andere Programme nennen sie Matchpunkte), dann Brettpunkten (die Punkte aus den Partien der
+  Mannschaft, auch Partiepunkte genannt), dann der Sonneborn-Berger-Wertung der Mannschaften (die Mannschaftspunkte
+  jedes Gegners mal die gegen ihn erzielten Brettpunkte, die Regel der Olympiade ohne ihre Streichung); ein
+  verbleibender Gleichstand teilt sich die Plätze, und *?* steht für ein noch nicht entschiedenes Match. Die gewählte
+  Mannschaft, per Klick oder mit den Pfeiltasten, zeigt ihre Matches Runde für Runde und ihre Spieler mit ihren Partien,
+  Punkten und ihrer Performance; ein Klick auf ein Match öffnet es in *Matches*;
+- **Matches**: Runde für Runde die Partien jedes Matches Brett für Brett, die erste Mannschaft (Weiß am ersten Brett)
+  links, ein Punkt für die Farbe jedes Spielers; Enter oder ein Klick öffnet die Partie auf der Seite Brett, mit den
+  Partien des Turniers als Liste;
+- **Bretter**: die Spieler jedes Bretts, die beste Performance zuerst (die der FIDE, über ihre Partien gegen gewertete
+  Gegner);
+- **Spieler**: die Kreuztabelle der Spieler Runde für Runde (*4s½*: gegen Nummer 4, mit Schwarz, remis), mit ihrer
+  Mannschaft.
+
+Ein Klick auf den Namen eines Spielers öffnet sein Dossier. Die Partien ohne zwei Mannschaften werden weggelassen und
+genannt (*3 Partien ohne Mannschaft, außerhalb der Kreuztabelle gelassen*), *Ansehen* zeigt sie in der Liste; sie
+bleiben in der Kreuztabelle der Spieler. *Drucken…* und *HTML-Seite* geben die Tabelle, die Matches Brett für Brett, die
+Bretter und die Kreuztabelle der Spieler aus (siehe [Exportieren und drucken](#exportieren-und-drucken)). Eine verfolgte
+Übertragung, deren Partien ein Mannschaftsturnier bilden, zeigt dieselben Tabs, die eigene Mannschaftstabelle von
+Lichess daneben.
+
+### K.-o.-Turniere
+<!-- en: knockouts 38ba5fbb -->
+
+Ein Turnier, dessen Paare in einer Runde mehrere Partien spielen, ist ein **K.-o.-Turnier**: Die Liste der Turniere
+sagt *K.-o.-System*, und seine Kreuztabelle öffnet sich an Ort und Stelle wie die anderen. Ein Match sind die Partien
+zweier Spieler in einer Runde. Seine Teile sind seine Bedenkzeiten, eine kürzere ein Stichkampf (*Klassische Partien*,
+*Schnellschach-Stichkampf*, *Blitz-Stichkampf*), sonst seine Hauptpartien und die einer Unterrunde (*3.1.3* nach
+*3.1*), dann ein Armageddon, erkannt am Wort *armageddon* in seiner Veranstaltung oder seiner Runde oder an den Uhren
+(die erste Uhr von Weiß eine halbe Minute und ein Zehntel über der von Schwarz: Die Partien müssen ihr `[%clk]`
+angeben).
+
+Wer weiterkommt, in dieser Reihenfolge: der Spieler, der im ersten Teil vorn liegt, der nicht ausgeglichen ist; sonst
+Schwarz bei einem Remis im Armageddon; sonst der, der eine spätere Runde spielt (*spielt die nächste Runde*). Ein
+Spieler, dessen erstes Match nach der ersten Runde kommt, ist in den Runden davor *spielfrei*, was auch ein Match
+abdeckt, dessen Partien nicht in der Datenbank sind (*Keine Partie in dieser Runde: spielfrei, oder ihre Partien sind
+nicht in der Datenbank.*); ein Match mit fehlenden Ergebnissen ist *nicht beendet*, ein ausgeglichenes Match ohne
+weitere Partien *Gleichstand, nicht entschieden*.
+
+Seine Kreuztabelle hat zwei Tabs, Alt+1 und Alt+2, und bei einem Turnier einer Datenbank einen dritten, *Zugqualität*
+(Alt+3, siehe [Die Qualität der Züge](#die-qualität-der-züge)):
+
+- **Turnierbaum**: eine Spalte pro Runde (*Viertelfinale*, *Halbfinale*, *Finale*, wenn sich die Matches mit jeder Runde
+  halbieren, sonst *Runde 3*), eine Karte pro Match mit dem Stand jedes Teils, der Spieler, der weiterkommt, in Grün. ↑ ↓
+  wählen ein Match in der Runde, ← → gehen zu dem Match, aus dem seine Spieler kommen oder in das sie gehen, und ein
+  Klick wählt auch eines. Unter dem Turnierbaum das gewählte Match: wer weiterkommt und wie, jeder Teil mit seinem Stand
+  und seinen Partien (*Partie 1*, *Partie 2*…), ein Klick öffnet eine auf der Seite Brett; Enter öffnet seine erste
+  Partie;
+- **Spieler**: die Kreuztabelle der Spieler Runde für Runde, mit ihren Stichkampfpartien.
+
+Die Partien, deren Runde nichts angibt, werden aus dem Turnierbaum weggelassen und genannt, *Ansehen* zeigt sie.
+*Drucken…* und *HTML-Seite* geben seine Runden Match für Match aus. Eine verfolgte Übertragung, deren Partien ein
+K.-o.-Turnier bilden, zeigt dieselben Tabs.
 
 ### Feinwertungen, Performance und Wertungsänderung
 <!-- en: tie-breaks-performance-and-rating-change 18737372 -->
@@ -3245,7 +3779,7 @@ würden. Ein Schnellschach- oder Blitzturnier folgt den Schnellschach- und Blitz
 zählt nur bei den Punkten.
 
 ### Suchen
-<!-- en: searching b5a8ab5d -->
+<!-- en: searching 66f3aa2d -->
 
 *Suche* (Strg+F) öffnet den Suchbereich neben der Liste, in sieben Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
 nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
@@ -3257,7 +3791,8 @@ nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
   Symbol, der Kommentator und die Runde, die Züge mindestens und höchstens, der *Elo-Schnitt* der beiden Spieler
   mindestens, *Überraschungen* (der niedriger bewertete Spieler gewann mit mindestens so vielen Punkten Unterschied,
   anfangs 200) und das Material *Am Ende* (ein Turm-, Damen-, Leichtfiguren- oder Bauernendspiel, ungleichfarbige
-  Läufer); *Nur beschädigte Partien*;
+  Läufer); das *Thema* der Partien, vom Programm gefunden oder eines von Ihnen, mit dem Abschneiden der Seite, die es
+  hatte (siehe [Themen der Partien](#themen-der-partien)); *Nur beschädigte Partien*;
 - **Stellung**: die Stellung der Seite Brett oder eine aufgebaute (*Figuren aufstellen…*): Die Partien werden im
   Hintergrund gefunden, die, die sie nicht erreichen können (ihre Bauern, ihr Material), ausgelassen, ohne nachgespielt
   zu werden; *Zwischen Zug* und *Auch in den Varianten* (die in kommentierten Partien notierten; eine dort gefundene
@@ -3595,17 +4130,18 @@ seine anderen Dateien übergangen, nichts außer den Partien wird auf die Festpl
 PGN-Dateien lässt sich genauso importieren oder auf die Seite ziehen.
 
 ### Wartung
-<!-- en: maintenance 7c3bcd4e -->
+<!-- en: maintenance 25e01f30 -->
 
 Das ⋯ einer Datenbank, neben ihren Knöpfen auf der Seite Datenbanken, oder ein Rechtsklick auf sie in der Liste öffnet
 anstelle der Seite ihre Wartung, in vier Teilen: *Doppelte Partien*, *Spielernamen*, *Was die Partien sagen*, *Prüfen
-und komprimieren*; Esc kehrt zurück. Strg+K hat *Doppelte Partien*, *Spielernamen*, *FIDE-Elo-Liste*, *Datenbank prüfen* und *Datenbank
-komprimieren*. Jede lange Aufgabe läuft im Hintergrund mit niedriger Priorität, mit ihrem Fortschritt und *Abbrechen*,
-während die Datenbank die ganze Zeit lesbar bleibt: Ein Turnier daneben verliert keine Zeit. Strg+Z macht die letzte
-Zusammenführung, die zuletzt zusammengeführten Spieler oder die beiseitegelegten beschädigten Partien rückgängig. Eine
-Datenbank, in die ein anderes Programm schreibt, ist schreibgeschützt geöffnet: Die Wartung wartet, bis das Programm sie
-freigibt. Die Startseite spricht von der Wartung nur, wenn sie etwas findet: Duplikate nach einem Import, beschädigte
-Partien, die eine Prüfung oder das Öffnen einer Datenbank gefunden hat.
+und komprimieren*; Esc kehrt zurück. Strg+K hat *Doppelte Partien*, *Spielernamen*, *FIDE-Elo-Liste*, *FIDE-Liste* (die
+durchblätterte Liste), *ECO und Eröffnung ergänzen…*, *Datenbank prüfen* und *Datenbank komprimieren*. Jede lange
+Aufgabe läuft im Hintergrund mit niedriger Priorität, mit ihrem Fortschritt und *Abbrechen*, während die Datenbank die
+ganze Zeit lesbar bleibt: Ein Turnier daneben verliert keine Zeit. Strg+Z macht die letzte Zusammenführung, die zuletzt
+zusammengeführten Spieler oder die beiseitegelegten beschädigten Partien rückgängig. Eine Datenbank, in die ein anderes
+Programm schreibt, ist schreibgeschützt geöffnet: Die Wartung wartet, bis das Programm sie freigibt. Die Startseite
+spricht von der Wartung nur, wenn sie etwas findet: Duplikate nach einem Import, beschädigte Partien, die eine Prüfung
+oder das Öffnen einer Datenbank gefunden hat.
 
 ### Doppelte Partien
 <!-- en: duplicate-games f3c8990b -->
@@ -3670,8 +4206,22 @@ im selben Monat abweicht (mindestens vier). Eine vermutete Korrektur wird nie vo
 Zeile öffnet die Partie allein. *Die … angehakten Korrekturen anwenden* schreibt sie im Hintergrund, und Strg+Z macht
 sie rückgängig; *Bericht kopieren* legt die Befunde in die Zwischenablage.
 
+### ECO und Eröffnung ergänzt
+<!-- en: the-eco-and-the-opening-filled-in 0cf6583d -->
+
+*Was die Partien sagen* hat eine eigene Karte, *ECO und Eröffnungsname ergänzt*. *ECO und Eröffnung ergänzen…* (auch in
+Strg+K) findet im Hintergrund die Partien ohne ECO-Code oder Eröffnungsnamen und benennt jede nach ihren Stellungen mit
+der Eröffnungstabelle von Lichess (CC0): die letzte benannte Stellung unter ihren ersten 40 Halbzügen, gleich, über
+welche Zugfolge sie erreicht wurde. Vor ihrer Vorschau wird nichts geschrieben: die Partien ohne sie, die gefundenen,
+einige davon so, wie sie sich lesen werden (*Partie 12: B90 · Sicilian Defense: Najdorf Variation*), und die
+beiseitegelassenen, mit weniger als vier Zügen, aus einer aufgebauten Stellung oder ohne benannte Stellung. *In die
+Kopfdaten schreiben · Enter* schreibt nur, was jeder Partie fehlt (eine Partie, die ihren ECO-Code hat, bekommt nur ihren
+Namen), im Hintergrund mit seinem Fortschritt und *Abbrechen*; vorher wird eine Version der Datenbank aufbewahrt (siehe
+[Sicherungen und Versionen](#sicherungen-und-versionen)), und Strg+Z macht alles auf einmal rückgängig. *Abbrechen ·
+Esc* verlässt die Vorschau, ohne etwas zu schreiben.
+
 ### Die FIDE-Elo-Liste
-<!-- en: fides-rating-list 85d6baa0 -->
+<!-- en: fides-rating-list deda0ea2 -->
 
 Die FIDE veröffentlicht jeden Monat ihre Elo-Liste, etwa zwei Millionen Spieler: ihre FIDE-IDs, Namen, Föderationen,
 Titel, Wertungen und Geburtsjahre. RookStudio liefert sie nicht mit, da die FIDE ihr keine Lizenz gibt. *Herunterladen*
@@ -3681,7 +4231,41 @@ die Sie haben. Ein unterbrochener Download geht dort weiter, wo er aufhörte (*F
 Startseite, dass eine neue Liste erschienen ist, mit *Übernehmen*: Sie wird nie ohne Ihren Klick übernommen. *Nach einer
 neueren Liste suchen* fragt erneut; *Entfernen* nimmt die Liste aus Ihrem Profil, die zusammengeführten Spieler bleiben,
 wie sie sind. Eine Liste, deren Spalten sich geändert haben, wird abgelehnt, und die vorige bleibt in Gebrauch, mit
-*Melden*. Was den Computer verlässt: die Anfrage nach der Datei, wenn Sie sie herunterladen.
+*Melden*. Wenn eine neue Liste die aufbewahrte ersetzt, wird die ersetzte in Kurzform aufbewahrt (etwa 5 MB), für die
+Veränderungen eines Monats, und die Wertungsverläufe der FIDE-Karten übernehmen den Monat der neuen Liste (siehe [Die
+FIDE-Liste durchblättern](#die-fide-liste-durchblättern) und [Foto und FIDE-Verlauf eines
+Spielers](#foto-und-fide-verlauf-eines-spielers)). *Durchblättern* zeigt ihre Spieler eingestuft. Was den Computer
+verlässt: die Anfrage nach der Datei, wenn Sie sie herunterladen.
+
+### Die FIDE-Liste durchblättern
+<!-- en: fides-list-browsed e90a8c9c -->
+
+*Durchblättern*, neben der FIDE-Elo-Liste im Teil *Spielernamen* der Wartung (oder Strg+K *FIDE-Liste*), zeigt die
+Liste anstelle der Seite, Esc kehrt zurück (siehe [Die FIDE-Elo-Liste](#die-fide-elo-liste)): *FIDE-Liste vom November
+2026*, ihre aktiven Spieler mit Wertung in der gewählten Bedenkzeit, die höchsten zuerst. Die Chips wählen, wer:
+
+- Ihre Föderation oder *Alle Föderationen*: Ihre ist die mit ▾ gewählte (in Ihrem Profil gespeichert), sonst die Ihrer
+  Namen (*Einstellungen › Ihre Namen*), wenn die Liste einen Spieler dieses Namens hat; wenn keine von beiden bekannt
+  ist, lautet der Chip *Ihre Föderation…* und öffnet die Liste der Föderationen;
+- *Frauen*;
+- *Junioren (20 und jünger)*, *Senioren (50 und älter)*, *Senioren (65 und älter)*, nach der Regel der FIDE zum
+  Geburtsjahr: das Jahr der Liste minus das Geburtsjahr;
+- *Die größten Zuwächse*: die Veränderung seit dem Vormonat, die damals nicht gewerteten weggelassen.
+
+Das Menü der Bedenkzeit stuft nach *Standard*, *Schnellschach* oder *Blitz* ein. Die Spalten: *Rang*, *Name*, *Titel*,
+*Geb.*, die drei Wertungen (die eingestufte Bedenkzeit voll, die anderen ausgegraut, *–* keine) und *Monat*, die
+Veränderung seit der vorigen Liste in der eingestuften Bedenkzeit (*neu* für einen damals nicht gewerteten Spieler, *–*,
+solange kein Vormonat aufbewahrt ist). Der Vormonat wird in Kurzform aufbewahrt (etwa 5 MB, die Wertungen jedes
+gewerteten Spielers), wenn die nächste Liste, die Sie herunterladen, diese ersetzt: *Monat* und die Zuwächse kommen dann.
+Die Zeilen jedes Chips werden im Hintergrund erstellt, in ein paar Hundertstelsekunden für die 800.000 gewerteten
+Spieler der FIDE.
+
+↑ ↓, Bild↑, Bild↓, Pos1 und Ende gehen durch die Zeilen. **Enter** öffnet die FIDE-Karte des Spielers aus der Liste,
+ohne Anfrage (Foto und Verlauf werden dann wie auf jeder Karte abgefragt, siehe [Foto und FIDE-Verlauf eines
+Spielers](#foto-und-fide-verlauf-eines-spielers)); **D** öffnet sein Dossier, wenn Ihre Datenbanken Partien von ihm
+haben: über seine FIDE-ID in einer Namenstabelle, über seinen Namen, wie die Liste ihn schreibt, oder über einen Namen,
+für den seine FIDE-Karte bestätigt wurde. **Strg+F** sucht einen Namen, Groß- und Kleinschreibung und Akzente beiseite;
+Esc leert ihn, dann verlässt es die Liste. Nichts verlässt den Rechner.
 
 ### Prüfen und komprimieren
 <!-- en: checking-and-compacting d17eb6df -->
@@ -5107,7 +5691,7 @@ Partie die Uhren weiterhin zeigt. Ein eigenes Turnier nimmt dieselben Chips für
 Turnier](#ein-eigenes-turnier)).
 
 ### Ein menschenähnlicher Gegner
-<!-- en: a-human-like-opponent c34537ed -->
+<!-- en: a-human-like-opponent 4a00eaba -->
 
 *Wie ein Mensch*, unter den Spielweisen der Karte des Gegners auf der Seite Spielen, setzt Maia-3 anstelle der Engine
 ein: ein Netz, dem seine Autoren (CSSLab, University of Toronto) die Züge von Lichess-Spielern beigebracht haben, für
@@ -5124,8 +5708,9 @@ bis viereinhalb Prozentpunkte öfter voraus als Maia 1, die RookStudio vorher ve
   Schieberegler, stellt sie auf Ihre Wertung gegen Engines ein, auf 50 gerundet (sonst Ihre
   Lichess-Schnellschachwertung, sonst 1500), und folgt ihr nach jeder gewerteten Partie; ein Verschieben des
   Schiebereglers wählt den Chip ab (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)). Da Maia-3 nicht
-  sucht, macht die Bedenkzeit sie weder stärker noch schwächer. Eine Partie gegen Maia-3 zählt vorerst nicht für Ihre
-  Wertung gegen Engines: Gegen Engines gemessen, spielt Maia-3 nicht auf dem Niveau der eingestellten Wertung.
+  sucht, macht die Bedenkzeit sie weder stärker noch schwächer. Eine Partie gegen Maia-3 zählt für Ihre Wertung gegen
+  Engines als ihre gegen Engines gemessene Stärke, nicht als die eingestellte Wertung: auf 1900 eingestellt, zählt das
+  5M als 1440 (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)).
 - **Die Wertung ihres Gegners**: Maia-3 bekommt auch die Wertung des Spielers, gegen den sie spielt, und spielt gegen
   einen stärkeren anders. Maia-3 bekommt Ihre: Ihre Wertung gegen Engines, sonst Ihre Lichess-Schnellschachwertung,
   sonst dieselbe wie ihre eigene; die Karte sagt, welche.
@@ -5150,9 +5735,10 @@ bis viereinhalb Prozentpunkte öfter voraus als Maia 1, die RookStudio vorher ve
 - **Die Netze von Maia 1**: Die neun Netze von 1100 bis 1900, die eine frühere Version heruntergeladen hat, werden nicht
   mehr verwendet. Die Karte in der Engine-Auswahl sagt es, und *Entfernen…* zeigt ihre Dateien und ihre Größe, und *In
   den Papierkorb verschieben* verschiebt sie dorthin, von wo sie sich wiederherstellen lassen. Ihre Partien gegen *Maia
-  1500* bleiben, wie sie sind, auch die in Ihrer Wertung gezählten; eine gegen Maia 1 aufbewahrte Partie geht mit Maia-3
-  bei derselben Wertung weiter, nicht mehr gewertet, ebenso ein mit Maia 1 begonnenes Turnier, dessen Karte es einmal
-  sagt.
+  1500* bleiben, wie sie sind, auch die in Ihrer Wertung gezählten, mit ihrer Einstellung. Eine gegen Maia 1
+  aufbewahrte Partie geht mit Maia-3 bei derselben Wertung weiter, ebenso ein mit Maia 1 begonnenes Turnier, dessen
+  Karte es einmal sagt; eine Partie, die bei ihrem Beginn gewertet wurde, wird weiter gewertet, mit der gemessenen
+  Stärke von Maia-3.
 - **In der Partie**: ihre Eröffnungen wie gewählt (*Eigene des Gegners*: die Züge von Spielern ihrer Wertung ab dem
   ersten Zug). Bietet man ihr Remis an, nimmt sie es an, wenn sie weniger als etwa ein Drittel des Punktes erwartet,
   oder nicht mehr als Ausgleich, sobald 20 Züge gespielt sind. Maia-3 pondert nie. Die Karte der Partie sagt *Gegen
@@ -5164,8 +5750,8 @@ bis viereinhalb Prozentpunkte öfter voraus als Maia 1, die RookStudio vorher ve
   Kandidaten spielen würden (*46 %*: 46 % der Spieler mit 1500 würden ihn spielen), sobald Maia-3 in Ihrem Profil ist
   (siehe [Praktische Züge](#praktische-züge)). Praktische Chancen gewichten Ihre Antworten mit ihr (siehe [Praktische
   Chancen](#praktische-chancen)), und ein eigenes Turnier nimmt Maia-3 mit jeder Wertung unter seine Spieler auf (siehe
-  [Ein eigenes Turnier](#ein-eigenes-turnier)). Chess960 und die Varianten schalten sie aus: Maia-3 hat aus
-  Standardpartien gelernt.
+  [Ein eigenes Turnier](#ein-eigenes-turnier)). *Spielt wie* eines Spielers liest seine Züge mit dem 5M (siehe [Spielt
+  wie](#spielt-wie)). Chess960 und die Varianten schalten sie aus: Maia-3 hat aus Standardpartien gelernt.
 
 Strg+K *Gegen einen menschenähnlichen Gegner spielen* öffnet die Seite Spielen damit. Was den Computer verlässt: die
 heruntergeladene Datei, auf Ihren Klick; nichts während einer Partie.
@@ -5369,7 +5955,7 @@ Ihre Wertung gegen Engines, mit *Auf Ihrem Niveau* für die nächste Partie; auf
 wählen. Jede Partie ist außerdem eine Zeile von `play/games.jsonl` im Profil.
 
 ### Ihre Wertung gegen Engines
-<!-- en: your-rating-against-engines 3554def8 -->
+<!-- en: your-rating-against-engines 53ff01fd -->
 
 Ihre Partien gegen Engines können Ihnen eine eigene Wertung geben, getrennt von der von Lichess und der der Aufgaben,
 nur auf diesem Computer. Über *Spielen* zeigt sie die Karte **Ihre Wertung gegen Engines** (*1540*, dann *± 72 · 30
@@ -5380,7 +5966,8 @@ mit einem verknüpften Konto), mit *Der Verlauf ›*.
 was der Gegner zählt (*Gaia 4.5.1 zählt als 1500, die eingestellte Elo (UCI_Elo).*); wenn nicht, ist es ausgegraut und
 sagt, warum (*Nicht gewertet: eine Partie mit Vorgabe.*). Eine Partie wird gewertet, wenn:
 
-- ihr Gegner eine angegebene Stärke hat: eine über ihre Elo eingestellte Engine (`UCI_Elo`);
+- ihr Gegner eine angegebene Stärke hat: eine über ihre Elo eingestellte Engine (`UCI_Elo`) oder Maia-3 mit einer
+  Wertung, die als ihre gegen Engines gemessene Stärke zählt (siehe unten);
 - sie aus der Ausgangsstellung gespielt wird, so wie sie kommt: kein Ziel, keine Vorgabe (ihre Eröffnungen aus einem
   Buch oder einer Datenbank sind in Ordnung);
 - beide Seiten dieselbe Bedenkzeit haben, mindestens 3 Minuten pro Spieler, gemessen als die Zeit für 40 Züge: die
@@ -5390,18 +5977,32 @@ sagt, warum (*Nicht gewertet: eine Partie mit Vorgabe.*). Eine Partie wird gewer
   Zeitüberschreitung auf einer der beiden Seiten.
 
 Nicht gewertet: eine Engine mit voller Stärke oder mit Knoten pro Zug (ihre Stärke ist auf Ihrer Skala nicht bekannt),
-vorerst Maia-3, praktische Chancen, überlassene Taktiken, ein Ziel, eine Vorgabe, ungleiche Bedenkzeiten, eine Seite
-ohne Uhr, Chess960, ein anderer Beginn (die Stellung des Bretts, eine Bauernpartie), eine Variante, eine abgebrochene
-Partie, eine Engine, die abbricht oder einen illegalen Zug spielt, eine Partie, in der Sie nicht gezogen haben; und nie
-eine Partie auf Lichess.
+ein Modell von Maia-3, das RookStudio nicht benennt (eine andere Datei als sein 5M und sein 23M: nicht gemessen),
+praktische Chancen, überlassene Taktiken, ein Ziel, eine Vorgabe, ungleiche Bedenkzeiten, eine Seite ohne Uhr,
+Chess960, ein anderer Beginn (die Stellung des Bretts, eine Bauernpartie), eine Variante, eine abgebrochene Partie, eine
+Engine, die abbricht oder einen illegalen Zug spielt, eine Partie, in der Sie nicht gezogen haben; und nie eine Partie
+auf Lichess.
 
-**Die Partien gegen Maia-3 zählen vorerst nicht** (*Vorerst nicht gewertet: Gegen Engines spielt Maia-3 nicht auf dem
-Niveau der eingestellten Wertung. Die Partien gegen Maia-3 werden gewertet, sobald ihre Stärke auf dieser Skala gemessen
-ist.*): Gegen eine über ihre Elo eingestellte Engine gemessen, erreichte Maia-3, auf 1100, 1500 und 1900 eingestellt,
-etwa 1270, 1320 und 1460; sie als ihre eingestellte Wertung zu zählen, würde Ihre Wertung verfälschen. Eine Partie gegen
-eine über ihre Elo eingestellte Engine zählt. Ihre von einer früheren Version gegen Maia 1 gewerteten Partien bleiben in
-Ihrer Wertung; eine gegen Maia 1 aufbewahrte Partie, zu Beginn gewertet, geht mit Maia-3 ungewertet weiter, ihre
-Hilfsmittel dann die der Seite Spielen.
+**Maia-3 zählt als ihre gegen Engines gemessene Stärke**, nicht als ihre Wertung, die eine Lichess-Wertung ist (*Maia-3
+mit 1900 spielt wie Spieler mit einer Wertung von 1900; Ihre Partie zählt als 1440 gegen Engines (ihre Stärke, gemessen
+gegen eine über ihre Elo eingestellte Engine).*). Jede Einstellung jedes Modells spielte 100 Partien gegen Gaia 4.5.1,
+über seine Elo eingestellt, bei 15 + 10; die Tabelle rechnet linear zwischen den gemessenen Einstellungen, auf 10
+gerundet, und noch einmal zwischen zwei ihrer Spalten für eine Einstellung in Schritten von 50:
+
+| Maia-3 eingestellt auf | 600 | 1100 | 1500 | 1900 | 2200 | 2600 |
+|---|---|---|---|---|---|---|
+| Das 5M zählt als | 600 | 1230 | 1330 | 1440 | 1530 | 1570 |
+| Das 23M zählt als | 600 | 1260 | 1360 | 1510 | 1610 | 1610 |
+
+Jeder Wert ist auf 40 bis 50 Punkte genau bekannt, 100 unter 1100. Über 2200 bringt eine höhere Einstellung wenig:
+Maia-3 sucht nicht und kommt gegen Engines nicht über etwa 1600 hinaus. Stockfish, über seine Elo eingestellt, schätzt
+sie 80 bis 180 Punkte niedriger ein: Das sind Stärken auf der Skala von Gaia, so wie die Elo der Engines auf der ihrer
+Autoren liegen. Das gezählte Modell ist das, welches spielt (das 5M, solange keines heruntergeladen ist). Der gezählte
+Wert wird mit der Partie gespeichert, wenn sie endet, damit eine spätere Tabelle Ihre Wertung nicht umschreibt. Die
+Partien gegen Maia-3, die eine frühere Version nicht gewertet hat, bleiben ungewertet, eine von damals aufbewahrte
+Partie eingeschlossen; Ihre von einer früheren Version gegen Maia 1 gewerteten Partien bleiben mit ihrer Einstellung in
+Ihrer Wertung, und eine gegen Maia 1 aufbewahrte Partie, bei ihrem Beginn gewertet, wird von Maia-3 weitergespielt,
+gewertet nach der Tabelle für das Modell, das ihr Ende spielt.
 
 **Angehakt sind die Hilfsmittel** für die Partie gesperrt: keine Zugrücknahme, kein Hinweis, keine Warnung vor einem
 verlierenden Zug, keine Bemerkungen, kein *Zeigen*. Die Karte der Vorgabe graut sie aus (sie kommen zurück, wenn der
@@ -5412,11 +6013,11 @@ den nächsten Start auf, weiterhin gewertet; *Stopp* beendet sie ohne Ergebnis, 
 
 **Die Skala** ist Glicko-2, wie Ihre Aufgabenwertung: Sie beginnt bei Ihrer Lichess-Schnellschachwertung, wenn ein Konto
 verknüpft ist, sonst bei 1500, ± 350, und das *±* sagt, wie sicher sie ist, breit während der ersten Partien. Jede
-Partie zählt gegen die angegebene Stärke des Gegners, ± 50. Eine auf 1500 eingestellte Engine ist kein Spieler mit 1500
+Partie zählt gegen das, als was der Gegner zählt, ± 50. Eine auf 1500 eingestellte Engine ist kein Spieler mit 1500
 (ihre Skala ist die ihrer Autoren, gegen andere Engines gemessen): Daher heißt die Wertung *gegen Engines*, getrennt
 von Ihren anderen Wertungen. Sie wird aus den Partien von `play/games.jsonl` im Profil neu berechnet; nichts wird
 gesendet, und kein Konto ist nötig. Eine gewertete Partie wird mit `WhiteElo` und `BlackElo` gespeichert: Ihrer Wertung
-vor ihr und der Stärke des Gegners.
+vor ihr und dem, als was der Gegner gezählt hat.
 
 **Auf Ihrem Niveau**, ein Chip der Stärke-Karte (*Auf Ihrem Niveau · 1540*), stellt `UCI_Elo` der Engine auf Ihre
 Wertung ein, innerhalb des Bereichs, den die Engine spielt (die Karte sagt es, wenn Ihre Wertung außerhalb liegt), und
@@ -5428,17 +6029,18 @@ Lichess-Schnellschachwertung, sonst 1500.
 Wertung gegen Engines*, nimmt den Platz der Seite ein: die Wertung, ihr ±, die gewerteten Partien, gewonnen, remis und
 verloren, die Veränderung in 30 Tagen; ein Diagramm über *30 Tage* oder *gesamt*, eine Markierung für jede Partie
 (gewonnen in Blau, remis in Grau, verloren in Orange), ihre Einzelheiten unter dem Mauszeiger; ein Klick auf eine
-Markierung, oder die Pfeiltasten und dann Enter, öffnet ihre Partie auf dem Brett; die letzten gewerteten Partien, ein
-Klick auf eine Zeile öffnet ihre Partie; *Was zählt*, *Die Skala* und *Auf Ihrem Niveau* (*Wählen · 1540*). Esc oder *‹
-Die Seite Spielen* geht zurück.
+Markierung, oder die Pfeiltasten und dann Enter, öffnet ihre Partie auf dem Brett; die letzten gewerteten Partien
+(*Gaia 4.5.1 bei 1550*, *Maia-3 1900, gezählt als 1440*), ein Klick auf eine Zeile öffnet ihre Partie; *Was zählt*,
+*Die Skala* und *Auf Ihrem Niveau* (*Wählen · 1540*). Esc oder *‹ Die Seite Spielen* geht zurück.
 
 Am Ende einer gewerteten Partie *1529 (−16)* unter dem Ergebnis, mit dem ± und dem, als was der Gegner gezählt hat;
 unter den Partien des Niveaus die Wertung danach und *Auf Ihrem Niveau · 1529* für die nächste Partie. Ab 5 gewerteten
 Partien hat die Startseite eine Kachel **Gegen Engines**, neben den Lichess-Wertungen (sonst allein): die Wertung, die
 Partien, die Kurve der letzten zwanzig und die Veränderung in 30 Tagen; ein Klick öffnet den Verlauf. Strg+K *Eine
-gewertete Partie auf Ihrem Niveau spielen* stellt eine Engine über ihre Elo auf Ihr Niveau ein (anstelle von Maia-3,
-praktischen Chancen oder überlassenen Taktiken, die nicht zählen) und startet die Partie, es sei denn, etwas anderes an
-der Wahl verhindert die Wertung: Die Seite Spielen sagt dann, was.
+gewertete Partie auf Ihrem Niveau spielen* stellt eine Engine über ihre Elo auf Ihr Niveau ein (anstelle von
+praktischen Chancen oder überlassenen Taktiken, die nicht zählen, und von Maia-3, die zählt, aber gegen Engines nicht
+über etwa 1600 hinauskommt) und startet die Partie, es sei denn, etwas anderes an der Wahl verhindert die Wertung: Die
+Seite Spielen sagt dann, was.
 
 ### Eine Stellung spielen
 <!-- en: playing-a-position 635fbacb -->
@@ -5594,7 +6196,7 @@ ohne ihre Züge, und sein *Prüfen* meldet sie als anders gelesen: Verwenden Sie
 *Behalten, was lesbar ist* und bearbeiten Sie nicht die Kopfdaten dieser Partien, denn das würde ihre Züge leeren.
 
 ### Ein eigenes Turnier
-<!-- en: a-tournament-of-your-own 4134ebeb -->
+<!-- en: a-tournament-of-your-own 0a444703 -->
 
 Der Teil **Ein Turnier** der Seite Spielen, zwischen *Gegen eine Engine* und *Auf Lichess*, spielt ein eigenes Turnier:
 Sie gegen ein Feld von Engines und Maia-3 mit Wertungen um Ihr Niveau herum, Ihre Partien auf dem Brett, eine nach der
@@ -5622,8 +6224,8 @@ beginnen* öffnet seine Karte für ein neues Turnier.
   Runde gleich) oder eine Variante, die jeder Gegner spielen muss (Maia-3 kennt nur Schach), siehe
   [Schachvarianten](#schachvarianten).
 - **Die Wertung**: *Ihre Partien für Ihre Wertung zählen (ohne Hilfsmittel, wie auf der Seite Spielen)*, angehakt, zählt
-  jede Partie wie eine gewertete Partie der Seite Spielen, gegen die angegebene Stärke ihres Gegners, Ihre Partien
-  gegen Maia-3 vorerst ausgenommen (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)); nicht angehakt
+  jede Partie wie eine gewertete Partie der Seite Spielen, gegen die angegebene Stärke ihres Gegners, Maia-3 als ihre
+  gegen Engines gemessene Stärke (siehe [Ihre Wertung gegen Engines](#ihre-wertung-gegen-engines)); nicht angehakt
   haben Ihre Partien die Hilfsmittel der Seite Spielen. Ihre Partien werden mit den eigenen Eröffnungen der Engines
   gespielt, ohne Vorgabe und ohne Ziel.
 
@@ -5634,8 +6236,8 @@ und *+ Ein neues Turnier*):
   Turnier sagt einmal, dass seine Maia-Spieler jetzt als Maia-3 spielen, mit denselben Wertungen;
 - **die nächste Partie**: *Runde 3: Sie sind dran, gegen Maia-3 1600, mit Weiß* und *Spielen · Enter* (*Zurück zu ihr*
   oder *Fortsetzen* für eine aufbewahrte Partie); worauf die Runde wartet (*die 2 weiteren Partien der Runde sind
-  beendet (0-1, ½-½); Runde 4 beginnt nach Ihrer*); ob sie gewertet wird (*Zählt für Ihre Wertung.*); die laufenden
-  Partien der Engines;
+  beendet (0-1, ½-½); Runde 4 beginnt nach Ihrer*); ob sie gewertet wird (*Zählt für Ihre Wertung.* oder gegen Maia-3
+  *Zählt für Ihre Wertung: Maia-3 mit 1600 zählt als 1360 gegen Engines.*); die laufenden Partien der Engines;
 - **die Tabelle**: Platz, Spieler, Stärke, Punkte, Partien, Siege, Remis und Niederlagen, *SB* und im Schweizer System
   *BH*: nach Punkten geordnet, dann Sonneborn-Berger, dann die Partien der Punktgleichen untereinander; im Schweizer
   System nach Punkten, dann Buchholz, dann Sonneborn-Berger;

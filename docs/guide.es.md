@@ -74,7 +74,7 @@ match terminado.
 <!-- en: the-window 3a5230d4 -->
 
 ### Las páginas
-<!-- en: the-pages 220b6da5 -->
+<!-- en: the-pages ea448d7c -->
 
 Una barra de navegación a la izquierda lleva a las páginas de la [vista](#vistas) mostrada, en su orden:
 
@@ -83,7 +83,7 @@ Una barra de navegación a la izquierda lleva a las páginas de la [vista](#vist
 | Inicio | La partida que retomar, lo que se puede empezar, las partidas recientes, sus bases de datos, Lichess y lo que está en marcha: tarjetas de las páginas de la vista (consulte [La página Inicio](#la-página-inicio)) |
 | Torneos | Lo que está en marcha y lo que requiere atención, la cola, los últimos torneos terminados, todos los torneos del perfil, *Nuevo torneo* |
 | Tablero | Una partida o una posición de cualquier procedencia, analizada por un motor de la biblioteca; en una vista para estudiar, la notación escrita en su sitio (consulte [El Tablero de estudio](#el-tablero-de-estudio)) |
-| Bases de datos | Sus bases de datos de partidas: importación, la lista de partidas, las búsquedas |
+| Bases de datos | Sus bases de datos de partidas: importación, la lista de partidas, las búsquedas, los temas de las partidas, los textos de una base de datos, las tablas cruzadas de sus torneos, los dosieres de los jugadores y la lista de la FIDE |
 | Aperturas | Sus repertorios, su cobertura y sus huecos |
 | Entrenamiento | El repaso del día, los ejercicios de Lichess, sus errores como ejercicios, adivinar las jugadas, finales contra las tablas, mates, visión del tablero (consulte [La página Entrenamiento](#la-página-entrenamiento)) |
 | Jugar | Una partida contra un motor de la biblioteca o un rival de estilo humano con la fuerza que elija, con sus aperturas, un ritmo de juego, las reglas del ajedrez o las de una variante; un torneo propio entre motores; y sus partidas en Lichess, todas jugadas en la página Tablero (consulte [La página Jugar](#la-página-jugar)) |
@@ -471,7 +471,7 @@ tableros siguen planos y *Apariencia* dice por qué. Las piezas son las Staunton
 licencia MIT; *Apariencia* enlaza con ellas.
 
 ## Atajos de teclado
-<!-- en: keyboard-shortcuts ce3cca29 -->
+<!-- en: keyboard-shortcuts 5d80bbb4 -->
 
 Estas son las teclas originales; en una vista para estudiar, *Ajustes* > *Teclas* las cambia (consulte [Sus teclas, y
 restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
@@ -509,7 +509,7 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Alt</kbd>+<kbd>L</kbd> | Un comentario que se está escribiendo | El idioma siguiente del comentario; en el último: el inglés, o si no la lista de idiomas |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | La lista de idiomas de un comentario | Elegir un idioma; añadirlo (o el código escrito); volver al comentario |
 | <kbd>Esc</kbd> | La página Tablero | Devolver la partida tras mostrar una línea; soltar la pieza cogida; una partida seguida desde un mosaico: volver al mosaico |
-| <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista para estudiar | Abrir un archivo PGN en la página Tablero; una partida nueva allí |
+| <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Ctrl</kbd>+<kbd>N</kbd> | Una vista para estudiar | Abrir un archivo PGN en la página Tablero; una partida nueva allí (en la página Bases de datos, con una base de datos elegida: un texto nuevo de esta) |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Tab</kbd> | Una vista para estudiar | Las partidas recientes; al soltar Ctrl se abre la elegida |
 | <kbd>Intro</kbd> | La página Inicio | Retomar la partida en el tablero; con un torneo propio en espera: su tarjeta en la página Jugar |
 | Una letra de una jugada | El Tablero de estudio | Escribir la jugada: se ofrecen las jugadas legales que empiezan así, con las letras del idioma de la interfaz o con las inglesas; <kbd>↑</kbd> <kbd>↓</kbd> eligen, Intro la juega |
@@ -610,14 +610,38 @@ restablecer los ajustes](#sus-teclas-y-restablecer-los-ajustes)).
 | <kbd>Mayús</kbd> pulsada, <kbd>F2</kbd> | A ciegas | Las piezas visibles 2 segundos, tres veces por partida; *¿Dónde está…?* |
 | <kbd>N</kbd>, <kbd>n</kbd>, <kbd>-</kbd> | Una línea leída mentalmente | La pieza como la escribe la FEN (un caballo blanco, uno negro), o ninguna |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd> | Una lista de partidas | Recorrer la lista, abrir la partida |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>7</kbd> | La lista de una base de datos | Las pestañas Partidas, Torneos, Jugadores, Comentaristas, Fuentes, Equipos y Temas |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | Una lista de partidas | Archivar las partidas elegidas, si no la que está bajo el cursor, en un tema suyo |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd> | El Tablero de estudio | Archivar la partida mostrada, una partida de sus bases de datos, en un tema suyo |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Esc</kbd> | El cuadro de <kbd>Ctrl</kbd>+<kbd>T</kbd> | Elegir un tema; archivar en él las partidas (en un tema nuevo cuando el nombre escrito es nuevo); salir |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd> | La pestaña Temas | Elegir un tema; abrir sus partidas en la lista; buscar con él |
+| <kbd>N</kbd>, <kbd>F2</kbd>, <kbd>Supr</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La pestaña Temas, sus temas | Un tema nuevo; renombrar el elegido; quitarlo (se muestra antes: <kbd>Intro</kbd> lo quita, <kbd>Esc</kbd> lo conserva); restaurarlo |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>E</kbd>, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd>, <kbd>Esc</kbd> | Los textos de una base de datos, en su tarjeta | Elegir un texto; leerlo; editarlo; moverlo en la lista; no elegir ninguno |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La tarjeta de una base de datos | Restaurar el texto que se acaba de eliminar |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Intro</kbd>, <kbd>Mayús</kbd>+<kbd>Intro</kbd>, <kbd>E</kbd>, <kbd>Esc</kbd> | Un texto que se lee | Buscar palabras en él; la siguiente, la anterior; editarlo; cerrar la búsqueda, luego el texto |
+| <kbd>Ctrl</kbd>+<kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>L</kbd> | Un texto que se escribe | La posición del Tablero como diagrama; un enlace a la partida elegida en la lista, si no a la del Tablero |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Esc</kbd> | Un texto que se escribe | Guardarlo; deshacer; salir (con cambios: se pregunta antes, <kbd>Intro</kbd> guarda y sale, <kbd>Esc</kbd> sigue escribiendo) |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | La página Bases de datos | El panel de búsqueda |
 | <kbd>Esc</kbd> | La página Bases de datos | Cerrar el panel de búsqueda, luego la lista |
 | <kbd>Intro</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> | La hoja de las partidas de un evento | Crear las partidas (<kbd>Ctrl</kbd>+<kbd>Z</kbd> las revierte mientras ninguna tenga jugadas); salir de la hoja; completar el nombre de un jugador |
 | <kbd>Ctrl</kbd>+<kbd>Av Pág</kbd>, <kbd>Ctrl</kbd>+<kbd>Re Pág</kbd> | El dosier de un jugador | La pestaña siguiente, la anterior |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>6</kbd> | El dosier de un jugador | Sus pestañas: Vista general, Aperturas, Rating y estructuras, Su estilo, Sus jugadas, Lichess |
+| <kbd>Esc</kbd> | Una lista de partidas que mostró un dosier | Volver al dosier |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>D</kbd>, <kbd>Intro</kbd> | Sus jugadas (una tabla cruzada, un informe, un dosier) | Elegir la línea de un jugador; su dosier; iniciar el análisis propuesto |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | El dosier de un jugador | Elegir entre homónimos, guardar la elección; deshacerla |
 | <kbd>Esc</kbd> | El dosier de un jugador | Volver a la página desde la que se abrió |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd> | Los torneos de una base de datos | Elegir un torneo, abrir su tabla cruzada |
+| <kbd>M</kbd> | Los torneos de una base de datos | Los lugares de juego, en un mapa en lugar de la lista; otra vez: la lista |
 | <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | La tabla cruzada de un torneo | Volver a los torneos; deshacer su último cambio en la base de datos |
+| <kbd>Alt</kbd>+<kbd>1</kbd>, <kbd>Alt</kbd>+<kbd>2</kbd> | La tabla cruzada de un torneo | Las pestañas Tabla cruzada y Sus jugadas |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>5</kbd> | La tabla cruzada de un torneo por equipos | Las pestañas Equipos, Encuentros, Tableros, Jugadores y Sus jugadas |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd>, <kbd>Intro</kbd> | Equipos y Encuentros de un torneo por equipos | Elegir un equipo o una partida; abrir la partida |
+| <kbd>Alt</kbd>+<kbd>1</kbd> … <kbd>Alt</kbd>+<kbd>3</kbd> | La tabla cruzada de una eliminatoria | Las pestañas Cuadro, Jugadores y Sus jugadas |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd>, <kbd>Intro</kbd> | El cuadro de una eliminatoria | Un match de la ronda; el match del que vienen sus jugadores o al que van; su primera partida en la página Tablero |
+| <kbd>Intro</kbd> | Una ficha FIDE | Pedir a Lichess el rating del jugador mes a mes |
+| <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd>, <kbd>Inicio</kbd> <kbd>Fin</kbd> | Explorar la lista de la FIDE | Recorrer los jugadores |
+| <kbd>Intro</kbd>, <kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Esc</kbd> | Explorar la lista de la FIDE | La ficha FIDE del jugador; su dosier; buscar un nombre; vaciar el nombre, luego volver |
+| <kbd>Intro</kbd>, <kbd>Esc</kbd> | El ECO y la apertura completados, su vista previa | Escribir en las cabeceras; salir sin escribir |
 | <kbd>Ctrl</kbd>+<kbd>Av Pág</kbd>, <kbd>Ctrl</kbd>+<kbd>Re Pág</kbd> | Un informe de apertura | La sección siguiente, la anterior |
 | <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Intro</kbd> | Las jugadas de un informe de apertura | Elegir una jugada, jugarla en la página Tablero |
 | <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Un informe de apertura | Volver a la posición; quitar las jugadas añadidas al repertorio |
@@ -2762,7 +2786,7 @@ responde lo que establecen el motor, sus bases de datos y los hechos. Ambas se b
 de sus partidas, y se ocultan durante una partida contra un motor hasta que termina.
 
 ### Exportar e imprimir
-<!-- en: exporting-and-printing 388c916e -->
+<!-- en: exporting-and-printing 96d7943a -->
 
 *Exportar…* bajo el Tablero de estudio, junto a *Copiar FEN* y *lichess.org…*, abre la hoja Exportar en lugar de la
 página; Esc vuelve a ella. Sus formatos son botones en lo alto, con el elegido la última vez ya seleccionado
@@ -2814,7 +2838,10 @@ Lichess](#posiciones-y-partidas-a-lichess)).
   tabla de nombres de la base de datos (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)), con los id FIDE
   y los títulos de los jugadores cuando los conoce; la base de datos misma no cambia. *Qué conserva* deja fuera los
   comentarios, las variantes, los símbolos, las flechas y casillas, las evaluaciones y los tiempos de reloj o las
-  preguntas de entrenamiento (consulte [Limpiar una partida](#limpiar-una-partida)).
+  preguntas de entrenamiento (consulte [Limpiar una partida](#limpiar-una-partida)). Las partidas del filtro de una
+  base de datos con introducción empiezan con ella, el comentario de una partida sin jugadas, mientras esté marcado *Su
+  introducción primero, como una partida sin jugadas* (consulte [Los textos de una base de
+  datos](#los-textos-de-una-base-de-datos)).
 
 Lo que muestra una exportación nombra a los jugadores como lo hace la tabla de nombres, como los muestra la lista de
 partidas. Las páginas HTML y los PDF terminan con el aviso de las piezas dibujadas (*Cburnett*, licencia BSD de 3
@@ -2824,9 +2851,13 @@ lleva en su texto, y su SVG en un comentario.
 *Imprimir…* también está donde hay algo que leer en papel: un repertorio en la página Aperturas (cada línea bajo la que
 deja, un diagrama en cada bifurcación, sus notas, y su cobertura y sus huecos como anexo, cuando se han medido; un
 repertorio vacío no tiene nada que imprimir: antes marque sus jugadas con estrella en la pestaña Árbol), el dosier de un
-jugador, un informe de apertura y la tabla cruzada de un torneo (en páginas apaisadas, con todos los jugadores). El
-dosier, el informe y la tabla cruzada también tienen *Página HTML*: el mismo contenido como página propia, con sus
-líneas reproducibles en un tablero junto al texto. El Tablero del espacio Motores conserva sus propias exportaciones
+jugador, un informe de apertura y la tabla cruzada de un torneo (en páginas apaisadas, con todos los jugadores; la
+clasificación, los encuentros, los tableros y los jugadores de un torneo por equipos, las rondas de una eliminatoria
+match a match). El dosier, el informe y la tabla cruzada también tienen *Página HTML*: el mismo contenido como página
+propia, con sus líneas reproducibles en un tablero junto al texto. Los textos de una base de datos se convierten en un
+PDF o una página desde su tarjeta o desde un texto que se lee (*Exportar…*, *Imprimir…*): primero los textos, luego las
+partidas que enlazan, cada enlace seguido del número de su partida en el documento (consulte [Los textos de una base de
+datos](#los-textos-de-una-base-de-datos)). El Tablero del espacio Motores conserva sus propias exportaciones
 (*Copiar PGN*, *Guardar la partida como PGN…*).
 
 ## Bases de datos
@@ -2836,7 +2867,7 @@ La página **Bases de datos** reúne sus bases de datos de partidas: su lista a 
 la derecha. Una base de datos es una carpeta propia (`Name.fcgdb`), que se lee rápido incluso con millones de partidas.
 
 ### Importar partidas
-<!-- en: importing-games 2f19fd8b -->
+<!-- en: importing-games 585f61e7 -->
 
 *Nueva base de datos* crea una, con su nombre escrito en el sitio; *Añadir una base de datos…* lista una carpeta de base
 de datos creada en otro sitio, y sus archivos se quedan donde están. *Importar a esta base de datos…* toma un archivo
@@ -2854,6 +2885,9 @@ de otra manera, se indican con *Fusionarlas* y *Verlas antes* (consulte [Partida
 Un disco lleno, una detención pedida u otro error dicen lo que se conserva y lo que hace falta, con *Reanudar la
 importación* y *Abrir la carpeta de la base de datos*; un archivo que no se puede seguir leyendo dice por qué, y las
 partidas leídas antes se conservan. Luego se construye el árbol de aperturas de la base de datos, en segundo plano.
+Un archivo PGN que empieza con una introducción, el comentario de una partida sin jugadas, la ofrece como la de la base
+de datos (consulte [Los textos de una base de datos](#los-textos-de-una-base-de-datos)), y los temas de las partidas
+nuevas se buscan cuando se buscaron los de la base de datos (consulte [Temas de las partidas](#temas-de-las-partidas)).
 
 Un archivo cuyos bytes no son texto (un programa, una imagen, un archivo comprimido que la importación no conoce) se
 rechaza antes de leerlo como PGN: no se importa nada, y una base de datos nueva creada para él no se conserva.
@@ -2870,7 +2904,7 @@ lectura: la lista, el árbol y las búsquedas funcionan; la importación y el gu
 programa haya terminado. *Quitar de la lista* deja los archivos de una base de datos donde están.
 
 ### Las bases de datos en sí
-<!-- en: the-databases-themselves cedc49d9 -->
+<!-- en: the-databases-themselves eb5ce57a -->
 
 La lista de bases de datos se agrupa por tipo: *Borrador*, *Mis partidas*, *Partidas*, *Aperturas*, *Entrenamiento*, y
 luego los torneos y archivos PGN *Leídas sin copia*. Una base de datos arrastrada a otro grupo cambia de tipo; *Tipo*,
@@ -2881,7 +2915,9 @@ usted la vacía.
 
 F2, o *Renombrar* junto a su nombre, renombra en el sitio la base de datos elegida: Intro también renombra su carpeta,
 cuando nada más la usa (una importación, el árbol de aperturas en construcción), y Esc conserva el nombre.
-*Describirla* añade una línea que dice lo que contiene, mostrada bajo su nombre.
+*Describirla* añade una línea que dice lo que contiene, mostrada bajo su nombre. Su tarjeta también lista sus textos,
+una introducción y artículos guardados con sus partidas (consulte [Los textos de una base de
+datos](#los-textos-de-una-base-de-datos)).
 
 *Buscar bases de datos…* lee su carpeta personal y sus subcarpetas en segundo plano (sin las carpetas ocultas ni el
 perfil del programa), u otra carpeta con *Otra carpeta…*; lista las bases de datos encontradas, en gris las que ya están
@@ -2912,6 +2948,92 @@ datos…*, o soltándolo sobre la página Bases de datos: se restaura como base 
 sin tocar nunca el original. Ctrl+K tiene *Renombrar la base de datos*, *Eliminar la base de datos…*, *Hacer una copia
 de seguridad de la base de datos…*, *Restaurar una copia de seguridad…* y *Buscar bases de datos…*.
 
+### Los textos de una base de datos
+<!-- en: a-databases-texts 6f42795c -->
+
+Una base de datos guarda textos junto a sus partidas: una introducción, estudios de una apertura, lecciones, cada uno
+enlazando a sus partidas y a sus posiciones. Son archivos de la carpeta de la base de datos (`texts/`, un archivo
+Markdown por texto, con sus imágenes al lado), así que van adonde vaya la base de datos: una copia de su carpeta, un
+cambio de nombre, una copia de seguridad y su restauración, una versión (consulte [Copias de seguridad y
+versiones](#copias-de-seguridad-y-versiones)).
+
+En la página Bases de datos, la tarjeta de la base de datos elegida los lista bajo *Sus textos · 3*: ↓ elige uno (↑ ↓
+los recorren), Intro o un doble clic lo lee, **E** lo edita, **Alt+↑** y **Alt+↓** lo mueven en la lista, Esc no elige
+ninguno (Intro vuelve entonces a abrir la lista de partidas). **Ctrl+N** (o *Texto nuevo… · Ctrl+N*, o Ctrl+K *Texto
+nuevo en esta base de datos*) escribe uno nuevo (consulte [Escribir un texto](#escribir-un-texto)); en las demás
+páginas, Ctrl+N sigue siendo una partida nueva. *Buscar palabras en sus textos* lista los textos que las contienen.
+*Exportar…* los convierte en un PDF o una página HTML: primero los textos, luego las partidas que enlazan, cada enlace
+seguido del número de su partida en el documento (*partida 3*, o *partida eliminada*), consulte [Exportar e
+imprimir](#exportar-e-imprimir). Un texto eliminado se restaura con *Restaurarlo · Ctrl+Z* en la tarjeta.
+
+**Leer** un texto lo muestra en lugar de la página; Esc, o *Volver*, vuelve atrás. Sus encabezados, párrafos, negritas y
+cursivas, listas, tablas e imágenes se maquetan, sus diagramas se dibujan como tableros, y sus enlaces llevan más allá:
+
+- un clic en un diagrama abre su posición en la página Tablero, con la pestaña Árbol sobre esta base de datos;
+- un clic en una partida la abre en la página Tablero en su jugada, y *Volver al texto* regresa; una partida que la base
+  de datos ya no tiene (eliminada, o con sus cabeceras cambiadas desde entonces) se queda en gris, *partida eliminada*;
+- un clic en una posición la abre en la página Tablero.
+
+Ctrl+F busca palabras en el texto (Intro la siguiente, Mayús+Intro la anterior, Esc cierra la búsqueda). *Editar · E*,
+*Exportar…* e *Imprimir…* están en la línea de su título.
+
+**La introducción**, como mucho un texto de la base de datos, se muestra plegada encima de su lista de partidas cuando
+se abre la lista: su título y sus tres primeras líneas, *Leer más* la despliega, *Plegarla* la vuelve a plegar. *No
+volver a mostrarla* deja de mostrarla allí, para esa base de datos: una elección de su perfil, la base de datos en sí se
+queda como está; el texto se queda entre los demás, *Volver a mostrar la introducción encima de la lista* en la tarjeta
+la recupera, y Ctrl+K *Leer la introducción* la lee.
+
+**En un archivo PGN**, una introducción es el comentario de una primera partida sin jugadas, que otros programas
+muestran tal cual. Una exportación PGN de las partidas del filtro empieza con ella cuando está marcado *Su introducción
+primero, como una partida sin jugadas*. Un archivo PGN importado que empieza así (un comentario largo, o uno con un
+encabezado o un diagrama) la ofrece en la tarjeta de la importación, y nunca se guarda sin su clic: *Guardarla como
+introducción de la base de datos* (*Hacerla la introducción de la base de datos* cuando ya hay una, que entonces se
+queda entre los textos), con la partida sin jugadas que la contenía marcada como borrada; *Dejarla como partida* la
+conserva tal como llegó. Los textos de una base de datos ChessBase se cuentan al importarla y se dejan fuera (consulte
+[Bases de datos ChessBase](#bases-de-datos-chessbase)).
+
+Una base de datos en la que escribe otro programa tiene sus textos en solo lectura hasta que ese programa la libere; un
+torneo o un archivo PGN leído sin copia no guarda ninguno (impórtelo primero).
+
+### Escribir un texto
+<!-- en: writing-a-text 724ff765 -->
+
+Un texto se escribe en lugar de la página: *Texto nuevo… · Ctrl+N* en la tarjeta de la base de datos, **E** sobre un
+texto elegido allí, o *Editar · E* mientras se lee. Arriba, su título (*Introducción* para el primer texto de una base
+de datos), *La introducción de la base de datos* (marcada, pasa a ser la que se muestra encima de la lista, en lugar de
+la anterior), *Guardar · Ctrl+S* y *Eliminar…*. El código fuente está a la izquierda, tal como lo escribe, y su vista
+previa a la derecha, tal como se leerá.
+
+Los botones sobre el código fuente escriben en el cursor:
+
+- *Encabezado*: `## ` al principio de la línea;
+- *Diagrama de la posición del Tablero · Ctrl+D*: la posición actual de la página Tablero, dibujada como un tablero
+  donde está el cursor (en gris para una partida de una variante);
+- *Enlace a la partida elegida · Ctrl+L*: la partida elegida en la lista de esta base de datos, si no la partida del
+  Tablero cuando viene de esta base de datos, en la jugada mostrada; la línea bajo los botones la nombra (*La partida
+  elegida: …*);
+- *Enlace a la posición del Tablero*: palabras que abren la posición del Tablero, *esta posición*, que usted cambia en
+  el código fuente por las suyas.
+
+El texto es Markdown: `**bold**`, `*italic*`, `- ` al principio de una línea para una lista, `## ` para un encabezado,
+`![A caption](picture.png)` para una imagen puesta en la carpeta `texts` de la base de datos. Los botones escriben tres
+marcas propias de RookStudio, que otros programas muestran tal como están escritas:
+
+```
+[diagram 8/8/4k3/8/2K5/8/3P4/8 w - - 0 1]
+[%rs game "the game of round 5" "Club 2026" 41 "Duval, Anne" "Lindqvist, Erik" "2026.03.14" "5" 23]
+[%rs position "this position" "8/8/4k3/8/2K5/8/3P4/8 w - - 0 1"]
+```
+
+un diagrama en una línea propia, una partida (sus palabras, su base de datos, su número, sus jugadores, su fecha y su
+ronda, la media jugada en la que se abre; una partida cuyo número cambió se vuelve a encontrar por sus cabeceras), y una
+posición. Ctrl+Z deshace, incluido lo que escribieron los botones.
+
+Ctrl+S guarda (*Guardado.*). Esc, o *Volver*, sale; con cambios sin guardar, pregunta antes en el sitio: *Guardar y
+salir · Intro*, *Salir sin guardar* o *Seguir escribiendo · Esc*. *Eliminar…* también pregunta (*¿Eliminar «Planes de
+la Najdorf»?*): *Eliminar · Intro* saca su archivo de la carpeta de la base de datos, *Conservarlo · Esc* lo conserva;
+en la tarjeta de la base de datos, Ctrl+Z lo restaura.
+
 ### Archivos desde el gestor de archivos
 <!-- en: files-from-the-file-manager b12bbff1 -->
 
@@ -2925,7 +3047,7 @@ gestor de archivos lo ofrece: usted lo elige. En macOS, la propia aplicación de
 línea de comandos (`rookstudio game.pgn`) se abre del mismo modo.
 
 ### La lista de partidas
-<!-- en: the-game-list 7f836491 -->
+<!-- en: the-game-list 4351c6a6 -->
 
 La lista da de cada partida su número, sus jugadores, su Elo, su resultado, el evento, la fecha, el código ECO y la
 longitud; un clic en un encabezado la ordena. Las grafías de un jugador unidas en la tabla de nombres de la base de
@@ -2933,10 +3055,12 @@ datos (consulte [Nombres de los jugadores](#nombres-de-los-jugadores)) se muestr
 ratón el nombre dice cómo lo escribe la partida. El filtro rápido de arriba acepta palabras libres: jugadores, evento,
 año, código ECO, resultado (`carlsen 2024 B90`). ↑ ↓ recorren la lista y la partida elegida se muestra al lado, en un
 tablero pequeño con sus jugadas; Intro o un doble clic la abre en la página Tablero. Millones de partidas se desplazan y
-se ordenan al instante. **Partidas**, **Jugadores**, **Torneos**, **Comentaristas**, **Fuentes** y **Equipos**, junto
-al nombre de la base de datos sobre la lista (Alt+1 a Alt+6), alternan entre sus partidas y sus nombres (consulte
-[Jugadores, comentaristas, fuentes y equipos](#jugadores-comentaristas-fuentes-y-equipos) y [Torneos y tablas
-cruzadas](#torneos-y-tablas-cruzadas)). *Exportar…*, tras el número de partidas, convierte la partida elegida o las
+se ordenan al instante. **Partidas**, **Torneos**, **Jugadores**, **Comentaristas**, **Fuentes**, **Equipos** y
+**Temas**, junto al nombre de la base de datos sobre la lista (Alt+1 a Alt+7), alternan entre sus partidas, sus nombres
+y los temas de sus partidas (consulte [Jugadores, comentaristas, fuentes y
+equipos](#jugadores-comentaristas-fuentes-y-equipos), [Torneos y tablas cruzadas](#torneos-y-tablas-cruzadas) y [Temas
+de las partidas](#temas-de-las-partidas)). La introducción de una base de datos se muestra plegada encima de su lista
+(consulte [Los textos de una base de datos](#los-textos-de-una-base-de-datos)). *Exportar…*, tras el número de partidas, convierte la partida elegida o las
 partidas del filtro en una página para reproducir, un GIF animado, un PDF o un archivo PGN, con los nombres de los
 jugadores de la tabla de nombres escritos en ella si se pide (consulte [Exportar e imprimir](#exportar-e-imprimir)).
 *Extraer ejercicios…*, en la barra de la lista, hace que el motor encuentre en segundo plano las posiciones de estas
@@ -2944,7 +3068,7 @@ partidas en las que una jugada gana o salva la partida, una colección que resol
 datos](#ejercicios-de-una-base-de-datos)).
 
 ### Elegir partidas
-<!-- en: choosing-games 91cb8433 -->
+<!-- en: choosing-games a168e0d6 -->
 
 Ctrl+clic añade una partida a las elegidas o la quita, Mayús+clic elige todas las partidas desde la última en la que se
 hizo clic, Espacio la partida bajo el cursor, Ctrl+A todas las partidas del filtro; una barra sobre la lista dice
@@ -2953,15 +3077,16 @@ copia a otra base de datos (o a *Borrador*), **D** las mueve, en segundo plano c
 partida borrada se queda en la base de datos, en gris bajo el botón *Borradas* de la barra (que las muestra u oculta),
 e Intro sobre ella la recupera; *Compactar la base de datos* elimina definitivamente las partidas borradas (consulte
 [Mantenimiento](#mantenimiento)). **K** las marca, **E** edita sus cabeceras, **N** las limpia (consulte [Limpiar una
-partida](#limpiar-una-partida)). Ctrl+Z deshace el último de estos cambios, y las partidas copiadas se sacan de su nueva
+partida](#limpiar-una-partida)), **Ctrl+T** las archiva en un tema suyo (consulte [Sus propios
+temas](#sus-propios-temas)). Ctrl+Z deshace el último de estos cambios, y las partidas copiadas se sacan de su nueva
 base de datos.
 
 ### Columnas de la lista
-<!-- en: columns-of-the-list 05ca1fbf -->
+<!-- en: columns-of-the-list 1411b757 -->
 
 *Columnas…*, sobre la lista, muestra u oculta las columnas que no están por defecto: lugar, ronda, comentarista,
-apertura, ritmo de juego, notas, Elo medio, la variante (consulte [Variantes del ajedrez](#variantes-del-ajedrez)). Cada
-base de datos conserva sus propias columnas, su orden y sus anchos, tal como usted los deja.
+apertura, ritmo de juego, notas, Elo medio, la variante (consulte [Variantes del ajedrez](#variantes-del-ajedrez)), los
+tres primeros temas de la partida (consulte [Temas de las partidas](#temas-de-las-partidas)). Cada base de datos conserva sus propias columnas, su orden y sus anchos, tal como usted los deja.
 
 ### Marcas y posiciones críticas
 <!-- en: marks-and-critical-positions 538f0092 -->
@@ -2986,6 +3111,103 @@ grafía de su nombre en *Nombres de los jugadores* (consulte [Nombres de los jug
 grafías de un mismo nombre se eligen con Ctrl+clic o Espacio, y luego **F** las fusiona: cada partida de la otra grafía
 se reescribe con la conservada (*Conservar la otra grafía* las intercambia), y Ctrl+Z lo deshace.
 
+### Temas de las partidas
+<!-- en: themes-of-the-games 5a040f1b -->
+
+**Temas**, la séptima pestaña sobre la lista de una base de datos (Alt+7, o Ctrl+K *Temas de esta base de datos*),
+clasifica sus partidas según lo que ocurre en ellas: dieciocho temas que RookStudio encuentra solo a partir de las
+jugadas, sin motor, y un árbol propio de usted (consulte [Sus propios temas](#sus-propios-temas)).
+
+La primera vez que la pestaña muestra una base de datos, sus partidas se examinan en segundo plano, en los núcleos que
+deja libres la máquina, con su progreso, *Pausa* y *Cancelar*; los temas encontrados se muestran a medida que llegan.
+Un núcleo examina unas 165.000 partidas por segundo: una base de datos de cinco millones de partidas tarda alrededor de
+medio minuto. Lo encontrado se guarda junto a la base de datos, como su tabla de nombres, y va con sus copias, sus
+copias de seguridad y sus versiones; no se escribe nada en las partidas. Las partidas que una importación añade a una
+base de datos cuyos temas ya se buscaron se examinan cuando termina; las sustituidas o restauradas, la próxima vez que
+la pestaña muestre la base de datos; y cuando una versión nueva de RookStudio cambia las reglas, se vuelven a examinar
+todas las partidas. Una ejecución cancelada conserva lo encontrado (*12.000 de sus 48.000 partidas examinadas*,
+*Examinar las demás*). Una base de datos en la que escribe otro programa tiene sus temas buscados solo para la sesión.
+
+A la izquierda, los temas por grupo, cada uno con sus partidas, y luego *Sus temas*; ↑ ↓ eligen uno, y la regla de un
+tema se muestra en el cursor. En el centro, el tema elegido: sus partidas y su proporción en la base de datos, y luego
+cómo puntuó el bando que lo tuvo frente a la puntuación de las blancas en la base de datos (*El bando que lo tuvo: +512
+=401 −397, 54,4 % (la base de datos: 52,8 % para las blancas). Con blancas 56,1 %, con negras 51,9 %.*), o, para un
+tema de todo el tablero (enroques opuestos, un centro abierto, un final…), la puntuación de las blancas en sus
+partidas. Luego:
+
+- *Abrir estas partidas · Intro*: la lista solo con estas partidas;
+- *Buscar con este tema · Ctrl+F*: el panel de búsqueda con su criterio *Tema* puesto en él, para añadir otros
+  criterios;
+- *Árbol de estas partidas*: la pestaña Árbol del Tablero sobre estas partidas, sus jugadas desde su posición por año y
+  por rating (consulte [El árbol de un filtro, por año y por Elo](#el-árbol-de-un-filtro-por-año-y-por-elo)).
+
+| Grupo | Tema | Se encuentra cuando |
+|---|---|---|
+| El ataque | Ataque al rey | Tres piezas o más de un bando, entre ellas su dama, atacan las casillas alrededor del otro rey (donde está y junto a él) durante tres jugadas seguidas, entre las jugadas 9 y 40 |
+| | Enroques opuestos | Las blancas se enrocaron en un flanco y las negras en el otro, con las damas aún en el tablero |
+| Material entregado | Sacrificio ganador | Una captura o un jaque de un bando que va como mucho un peón por detrás, tras lo cual se queda dos peones o más por detrás durante las dos respuestas siguientes del rival (una pieza menor cuenta 3, una torre 5, una dama 9), seguida de un jaque propio en las dos jugadas siguientes, en una partida que ganó en menos de veinte jugadas |
+| | Gambito | En sus diez primeras jugadas, un bando avanzó un peón que fue capturado enseguida, y cinco jugadas después seguía un peón o más por detrás |
+| Los peones | Peón de dama aislado | Un peón en d4 (d5 para las negras) sin peón c ni e de su bando, sin peón d en el otro bando pero con un peón c o e, mantenido ocho jugadas seguidas entre las jugadas 12 y 30 |
+| | Carlsbad | d4 frente a d5, el bando sin su peón c (con su peón e en su casilla inicial o avanzado una casilla) frente al bando sin su peón e (con su peón c en su casilla inicial o avanzado una casilla), durante cinco jugadas seguidas |
+| | Cerrojo Maroczy | Peones en c4 y e4 sin peón d, frente a un peón d en d6 o d7, sin peón c y sin peón e más allá de e5, durante cinco jugadas seguidas |
+| | Erizo | Peones en a6, b6, d6 y e6 (a3, b3, d3 y e3 para las blancas) sin peón c, frente a peones en c4 y e4 y sin peón d, durante cinco jugadas seguidas |
+| | Ataque de minorías | Tras una estructura Carlsbad, el bando sin peón c lleva su peón b a b5 (b4 para las negras) mientras d4 sigue frente a d5 y el peón c del otro está en su casilla inicial o avanzado una casilla |
+| Las piezas | Pareja de alfiles | Un bando conserva sus dos alfiles frente a un rival que no los tiene ambos, durante diez jugadas seguidas desde la jugada 11 |
+| | Alfiles de distinto color | Cada bando tiene un alfil, en casillas de distinto color, durante cinco jugadas seguidas |
+| | Fianchetto | Un alfil en la segunda casilla de su caballo (g2, b2, g7 o b7) detrás del peón de caballo avanzado una casilla, durante cinco jugadas seguidas |
+| El centro | Centro abierto | Ningún peón en las columnas d y e, durante ocho jugadas seguidas entre las jugadas 9 y 40 |
+| | Centro cerrado | Los peones d y e de las blancas bloqueados cada uno por un peón negro justo delante, durante ocho jugadas seguidas entre las jugadas 9 y 40 |
+| Sin damas | Medio juego sin damas | Ninguna dama en el tablero desde antes de la jugada 26, cada bando con dos torres y una pieza menor o equivalente (13 en piezas), el material igualado a un peón, durante cinco jugadas seguidas |
+| Los finales | Final de torres | Solo reyes, torres y peones, al menos una torre cada uno, durante dos jugadas seguidas o al final de la partida |
+| | Final de piezas menores | Solo reyes, alfiles, caballos y peones, al menos una pieza menor cada uno, durante dos jugadas seguidas o al final de la partida |
+| | Final de peones | Solo reyes y peones, durante dos jugadas seguidas o al final de la partida |
+
+Las reglas piden que un tema dure, para que un error grave de una partida rápida no se lea como un plan: en un mes de
+partidas de Lichess (CC0, sobre todo blitz), el ataque al rey se encontró en alrededor del 3 % de ellas, un sacrificio
+ganador en el 6 %, un fianchetto en el 30 %. El ataque al rey, un sacrificio, un gambito, las formaciones de peones, la
+pareja de alfiles y un fianchetto pertenecen al bando que los tuvo, y una partida puede tenerlos para ambos bandos; los
+demás temas son de todo el tablero.
+
+En otros sitios: la columna *Temas* de la lista (*Columnas…*) da los tres primeros temas de cada partida, primero los
+encontrados y luego los suyos, y la vista previa de la partida elegida una línea *Temas:*. La pestaña **Cabeceras** de
+la búsqueda tiene un criterio *Tema*: *Cualquiera*, un tema encontrado o uno suyo; para un tema de un bando, *en
+cualquier caso*, *ganó el bando que lo tuvo* o *perdió el bando que lo tuvo*. Una búsqueda guardada lo conserva
+(consulte [Buscar](#buscar)). El dosier de un jugador puntúa sus partidas por tema (consulte [El estilo de un
+jugador](#el-estilo-de-un-jugador)).
+
+### Sus propios temas
+<!-- en: your-own-themes f107eada -->
+
+Sus propios temas son un árbol guardado en la base de datos, con sus copias, sus copias de seguridad y sus versiones:
+un tema es una carpeta de partidas, una partida puede estar en varios, y un tema puede contener otros.
+
+**Ctrl+T** archiva partidas en uno de ellos: en la lista de partidas, las partidas elegidas, si no la que está bajo el
+cursor (Ctrl+K *Archivar en un tema… · Ctrl+T*); en la página Tablero, la partida mostrada, cuando viene de una base de
+datos suya (*Archivar esta partida en un tema… · Ctrl+T*). Un cuadro en el centro de la ventana pregunta en cuál:
+escriba unas letras de uno de los suyos, o el nombre de uno nuevo (*Intro: un tema nuevo «Planes de la Najdorf»*); ↑ ↓
+eligen, Intro las archiva, Esc sale. La página dice entonces cuántas fueron adónde, y Ctrl+Z (o *Deshacer · Ctrl+Z*)
+las vuelve a sacar.
+
+En la pestaña Temas, bajo *Sus temas*:
+
+- **N** (o *+ Nuevo tema… (N)*) crea uno: su nombre, y luego Intro;
+- **F2** (o *Renombrar · F2*) renombra el tema elegido;
+- arrastrar un tema sobre otro lo mete dentro de él, y sobre *Sus temas* lo devuelve al nivel superior; *Un tema
+  dentro* crea uno nuevo allí;
+- **Supr** (o *Quitar · Supr*) muestra primero lo que se va (*¿Quitar «Planes de la Najdorf» y los 2 temas que
+  contiene?*): Intro lo quita, Esc lo conserva; sus partidas se quedan en la base de datos, y Ctrl+Z restaura el tema;
+- *Seguir una búsqueda guardada…* hace que sus partidas sean las que encuentra una búsqueda guardada en el panel de
+  búsqueda (consulte [Buscar](#buscar)), buscadas de nuevo en cada importación, además de las archivadas a mano;
+  *regla* se muestra junto a su número, y *Dejar de seguirla* lo termina. Los criterios de la búsqueda se copian en la
+  base de datos, para que el tema vaya con ella.
+
+El número de un tema es el de sus propias partidas, no el de los temas que contiene. *Abrir estas partidas*, *Buscar
+con este tema* y *Árbol de estas partidas* funcionan como para los temas encontrados, y la puntuación del bando es la
+de las blancas en sus partidas. Sus temas no son marcas: las marcas (mejor partida, novedad…) siguen siendo lo que son,
+una columna y un criterio (consulte [Marcas y posiciones críticas](#marcas-y-posiciones-críticas)). Un torneo o un
+archivo PGN leído sin copia, y una base de datos en la que escribe otro programa, no admiten temas suyos: sus temas se
+quedan como están.
+
 ### Cabeceras de muchas partidas
 <!-- en: headers-of-many-games b4a371d6 -->
 
@@ -2996,18 +3218,20 @@ convertiría cada una; *Aplicar* las escribe en segundo plano, y Ctrl+Z lo desha
 guarda una versión de la base de datos (consulte [Copias de seguridad y versiones](#copias-de-seguridad-y-versiones)).
 
 ### El informe sobre una base de datos
-<!-- en: the-report-on-a-database e839c274 -->
+<!-- en: the-report-on-a-database 5db2774c -->
 
 *Informe*, bajo una base de datos o junto al filtro rápido de la lista (*Informe sobre este filtro*), muestra una página
 en lugar de la lista: sus partidas por año, los resultados con sus porcentajes, el rating medio y su intervalo, la
 longitud media, las aperturas más jugadas (su código ECO con su nombre), los jugadores y los eventos con más partidas.
 Un clic en una apertura filtra la lista por su código ECO; un jugador o un evento abre la pestaña **Jugadores** o
-**Torneos**. *Exportar como PDF…* y *Página HTML…* lo convierten en un archivo (consulte [Exportar e
+**Torneos**. Debajo, *La calidad de las jugadas* de sus diez jugadores más presentes, a partir de sus partidas
+analizadas, y el resto se analiza con su clic (consulte [La calidad de las jugadas](#la-calidad-de-las-jugadas); Ctrl+K
+*Analizar las partidas de los jugadores de este informe*). *Exportar como PDF…* y *Página HTML…* lo convierten en un archivo (consulte [Exportar e
 imprimir](#exportar-e-imprimir)); Esc vuelve atrás. Ctrl+K tiene *Informe sobre esta base de datos* y, con un filtro
 escrito, *Informe sobre este filtro*.
 
 ### Fichas FIDE
-<!-- en: fide-cards 20b6e988 -->
+<!-- en: fide-cards cdb94a31 -->
 
 La **ficha FIDE** de un jugador (título, federación, año de nacimiento, id FIDE, ratings estándar, rápido y blitz) se
 pide a Lichess, que mantiene la lista de la FIDE, sin cuenta y solo cuando lo pide: *Ficha FIDE de …*, en el menú del
@@ -3017,17 +3241,46 @@ varios jugadores de la lista de la FIDE se llaman así, usted elige cuál es. La
 nombre: se muestra entonces bajo el ratón sobre el nombre, y en la vista previa. *En lichess.org* abre allí la página del
 jugador, *Dosier de …* su dosier (consulte [El dosier de un jugador](#el-dosier-de-un-jugador)). Un jugador
 identificado con la lista de rating de la FIDE en la tabla de nombres de la base de datos muestra en su lugar la ficha
-de la lista, sin preguntar a Lichess.
+de la lista, sin preguntar a Lichess. La ficha también ofrece la foto del jugador y su rating mes a mes, cada uno pedido
+a Lichess cuando usted lo pide (consulte [La foto y el historial FIDE de un
+jugador](#la-foto-y-el-historial-fide-de-un-jugador)).
+
+### La foto y el historial FIDE de un jugador
+<!-- en: a-players-photo-and-fide-history cad50461 -->
+
+Una ficha FIDE (el clic derecho sobre un nombre, la vista previa de la partida, **F** en la pestaña Jugadores, Ctrl+K
+*La ficha FIDE de …* en un dosier, Intro en la lista de la FIDE) tiene dos cosas más, cada una pedida a Lichess solo
+cuando usted lo pide, sin cuenta, y nunca durante una partida suya en Lichess (consulte [Juego limpio](#juego-limpio)).
+
+**La foto**: junto a las líneas de la ficha, *Mostrar la foto · Lichess, ~5 KB*. Un clic pide a Lichess la foto que
+nombra su ficha FIDE: una petición, o dos para una ficha que vino de la lista de la FIDE o que guardó una versión
+anterior (primero la ficha de Lichess, para la dirección de la foto, y luego la foto). Es una pequeña imagen WebP, de
+unos 5 KB, guardada en su perfil junto a las fichas con su crédito debajo (*Foto: …*), y nunca se envía a ningún sitio.
+*Sin foto en Lichess* cuando no hay ninguna. **Fotos de los jugadores**, en la propia ficha: *a petición* (el clic de
+arriba), *siempre* (cada ficha mostrada pide por sí sola su foto a Lichess, una petición por jugador, nunca durante una
+partida en Lichess) o *nunca* (no se muestra ni se pide ninguna foto; las guardadas se quedan en su perfil).
+
+**Su rating FIDE, mes a mes**: una curva de su rating estándar (en el color de acento), rápido y blitz (más claros), con
+los años debajo y los ratings de un mes bajo el ratón. *Pedir a Lichess · Intro* pide una vez a Lichess los meses que
+guarda (una petición con el id FIDE); hasta entonces la curva tiene los meses de las listas FIDE de su perfil. Se
+guarda, y se completa con cada lista FIDE que descargue después, sin que el mes de una lista sustituya nunca a uno que
+dio Lichess (*De Lichess, pedido el …; completado con las listas FIDE que usted descargue*). Un mes del calendario de la
+FIDE sin rating es un hueco en la curva, no una pendiente. Cuando Lichess no responde, la ficha lo dice con
+*Reintentar*; *Lichess pide esperar un minuto* significa exactamente eso.
+
+Lo que sale de la máquina: el id FIDE, o la dirección de la foto en el servidor de imágenes de Lichess, cuando usted
+hace clic (o, con *siempre*, cuando se muestra una ficha); nada más, y nada sobre usted.
 
 ### El dosier de un jugador
-<!-- en: a-players-dossier 3e1a2bc7 -->
+<!-- en: a-players-dossier 92979d12 -->
 
 El **dosier** de un jugador reúne lo que sus bases de datos saben de él. Se abre desde su nombre: *Dosier de …* en el
 menú del clic derecho sobre un nombre de la lista de partidas, en la vista previa de una partida o en una ficha FIDE;
 Ctrl+K, *Dosier: Duval*; *Preparar una partida contra* de la página Lichess (consulte [Preparar una
 partida](#preparar-una-partida)). Se muestra en lugar de la página, y Esc vuelve atrás. Se rehace cada vez que se abre, a
 partir de sus bases de datos tal como están, en segundo plano y con prioridad baja, con su progreso y *Cancelar* (unos
-segundos como mucho, incluso para un jugador con miles de partidas entre millones); no se guarda nada de él.
+segundos como mucho, incluso para un jugador con miles de partidas entre millones); no se guarda nada de él salvo la
+muestra con la que se compara su estilo y los análisis de sus partidas, que vuelven a servir.
 
 Sus partidas se encuentran a través de la tabla de nombres de cada base de datos (consulte [Nombres de los
 jugadores](#nombres-de-los-jugadores)): todas las grafías de un jugador juntas, en todas sus bases de datos salvo las de
@@ -3042,13 +3295,15 @@ Arriba: el título del jugador, su federación, su año de nacimiento y sus rati
 lista, y con qué está hecho: sus bases de datos, con sus partidas y sus años, y Lichess cuando su fuente está marcada.
 *Sus partidas en la lista* las muestra en la página Bases de datos; *Imprimir…* convierte el dosier en un PDF de unas
 pocas páginas, y *Página HTML* en una página propia cuyas líneas se reproducen en un tablero (consulte [Exportar e
-imprimir](#exportar-e-imprimir)). Luego cuatro pestañas (Ctrl+Av Pág y Ctrl+Re Pág pasan de una a otra):
+imprimir](#exportar-e-imprimir)). Luego sus pestañas, de Alt+1 a Alt+6 (Ctrl+Av Pág y Ctrl+Re Pág pasan de una a
+otra):
 
 - **Vista general**: sus primeras jugadas con blancas y su puntuación, sus respuestas con negras a las primeras jugadas
   que más encuentra, su rating a lo largo de los años, sus resultados contra jugadores más fuertes y más débiles, sus
   estructuras de peones, y las partidas de usted contra este jugador (sus nombres son los de *Ajustes › Sus nombres*);
   luego sus últimas partidas. Un clic abre una en la página Tablero con el dosier como su lista: Ctrl+← y Ctrl+→
-  recorren sus partidas, y *Volver al dosier* regresa;
+  recorren sus partidas, y *Volver al dosier* regresa. Debajo, los lugares donde jugó, en un mapa (consulte [Los
+  lugares de juego](#los-lugares-de-juego));
 - **Aperturas**: sus líneas con blancas y con negras, por código ECO, cada una con sus partidas, sus victorias, tablas y
   derrotas, su puntuación y el último año en que la jugó. Un clic abre la línea en la página Tablero, con su pestaña
   Árbol solo sobre sus partidas, desde su lado (*Duval, Anne con blancas*). Debajo, los huecos de sus repertorios contra
@@ -3059,8 +3314,17 @@ imprimir](#exportar-e-imprimir)). Luego cuatro pestañas (Ctrl+Av Pág y Ctrl+Re
   como las nombran los hechos del asistente (ninguna por debajo de cinco partidas), con un clic que muestra esas
   partidas en la lista y la búsqueda Estructura partiendo de sus peones; y cuando revisó partidas suyas (Alt+G), su
   precisión en cada fase y dónde caen sus errores claros;
+- **Su estilo**: sus cifras frente a la media de las partidas de las bases de datos, en seis tarjetas, y luego su
+  puntuación según la fuerza de los rivales, sus rivales y sus eventos (consulte [El estilo de un
+  jugador](#el-estilo-de-un-jugador));
+- **Sus jugadas**: su precisión, su pérdida y su acuerdo sobre sus partidas analizadas, dónde caen sus errores y lo que
+  le costaron, y *Juega como* (consulte [La calidad de las jugadas](#la-calidad-de-las-jugadas) y [Juega
+  como](#juega-como));
 - **Lichess**, con su fuente: lo que juega sobre el tablero y en línea, uno junto a otro, su nivel en línea,
   las partidas de usted contra este jugador en ambos, y los huecos de los repertorios de usted en las dos fuentes.
+
+Lo que muestra partidas del dosier en la lista (*Sus partidas en la lista*, una estructura, una fila de su estilo, un
+país) pone *Dosier* en lugar de *Bases de datos* encima de la lista: ese botón, o Esc, vuelve al dosier.
 
 *+ Lichess…* vincula su cuenta de Lichess con él, con el vínculo guardado en las tablas de nombres, y marca la fuente:
 sus partidas del último año llegan como para una partida preparada contra él; un clic en el botón de la fuente la quita,
@@ -3070,8 +3334,190 @@ de la máquina, salvo, con la fuente Lichess marcada, lo que envía la preparaci
 filtros de sus partidas, y su perfil público. Sin conexión, la fuente muestra las partidas de su última sincronización,
 con fecha. Mientras juega contra este jugador en Lichess, el dosier no muestra nada de él.
 
+### El estilo de un jugador
+<!-- en: a-players-style b6f18f34 -->
+
+**Su estilo**, la cuarta pestaña del dosier (Alt+4, o Ctrl+K *El estilo de Duval*), da estadísticas de las partidas de
+un jugador, sin motor, cada una junto a la media de las partidas de las bases de datos del dosier: en azul lo que se
+aparta de ella más de lo que explicaría el azar, en gris lo que queda dentro. Se calcula en segundo plano una vez hecho
+el dosier, con su progreso y *Cancelar*. Sus tarjetas:
+
+- **Resultados y duración**: sus partidas decisivas, sus tablas en menos de 25 jugadas, la duración media de sus
+  partidas, y sus victorias que llegaron a un final (seis piezas o menos aparte de los reyes y los peones, como dividen
+  una partida las revisiones);
+- **El riesgo**: sus sacrificios cada 10 partidas, tal como los encuentra la columna *Impacto* sin motor (material
+  entregado, dos peones o más por detrás tras la respuesta y todavía tras la siguiente, consulte [Sacrificios y
+  combinaciones](#sacrificios-y-combinaciones)); sus gambitos con blancas y los enroques opuestos, según las reglas de la
+  pestaña Temas (consulte [Temas de las partidas](#temas-de-las-partidas)); sus derrotas en menos de 30 jugadas;
+- **Los cambios y el rey**: las dos damas fuera del tablero antes de la jugada 25, su primer enroque corto o largo, su rey en
+  el centro en la jugada 20 (sin enrocar, en la columna d o e);
+- **Los finales**: con qué frecuencia llega a uno, su puntuación en ellos, y sus finales de torres, de piezas menores y
+  de peones;
+- **Su repertorio**: las aperturas (códigos ECO, tal como el dosier las nombra por sus posiciones) a las que llega el
+  80 % de sus últimas 100 partidas con cada color, frente a jugadores de las mismas bases de datos con tantas partidas;
+  la jugada en la que sus partidas salen de las partidas conocidas, de media: la primera tras la cual menos de otras
+  cinco partidas de su base de datos llegan a la posición (su árbol de aperturas, contando sus otras partidas propias);
+  las aperturas con nombre que jugó con un color por primera vez en los últimos doce meses (no se comparan);
+- **Por tema**: su puntuación en las partidas de un tema de la pestaña Temas (*Enroques opuestos*, o *Peón de dama
+  aislado, suyo* cuando lo tuvo), primero los temas cuya puntuación se aparta de la de sus otras partidas, luego los más
+  frecuentes, cinco como mucho.
+
+Debajo, **Según la fuerza del rival**: su puntuación contra rivales con 200 puntos o más por debajo, de 100 a 199 por
+debajo, a menos de 100, de 100 a 199 por encima y 200 o más por encima, frente a la puntuación que la tabla de la FIDE
+espera para la diferencia de rating de cada partida (B.02 8.1.2, sin su tope de 400 puntos), con un veredicto contra
+rivales más fuertes y contra más débiles: *por encima de la puntuación esperada*, *según lo esperado*, *por debajo de la
+puntuación esperada* o *demasiado pocas partidas para decirlo*. Las franjas siguen los ratings de cada partida en lugar
+de unos fijos: se leen igual para un jugador de club y para un gran maestro, y no mezclan los años en que un jugador
+era más débil con aquellos en que era más fuerte. Luego **Sus rivales y eventos**: los que más ha encontrado, sus
+eventos, con las ediciones de un evento juntas (*Autumn Open · 6 veces · 54 partidas*).
+
+Cada fila abre sus partidas en la lista de su base de datos (un menú pregunta cuál cuando están en varias), y Esc en esa
+lista vuelve al dosier.
+
+**La media** es la de una muestra de las partidas con reloj de las bases de datos: 5.000 de cada ritmo como mucho, de 3
+millones de partidas examinadas como mucho, en un orden propio, el mismo en cada ejecución; se dejan fuera las partidas
+del propio jugador, las partidas por correspondencia, las partidas desde una posición preparada y las partidas sin
+jugadas. Se pondera según los ritmos y los colores de las partidas del jugador: una partida suya de blitz se compara
+con partidas de blitz, sus cifras con blancas con las de las blancas. La muestra se hace una vez y se guarda para los
+próximos dosieres de las mismas bases de datos; nada sale de la máquina.
+
+**Azul o gris**: una cifra está en azul cuando su diferencia con la media es mayor que su margen al 95 %: un test de
+proporciones para una proporción, un intervalo t para una media, ambos contando la incertidumbre propia de la muestra;
+la amplitud del repertorio frente a un intervalo de predicción t de 10 a 60 jugadores de las mismas bases de datos. Por
+debajo de 30 partidas con reloj no se compara nada: sus cifras se muestran solas. Sobre muchas partidas, una diferencia
+pequeña se vuelve azul: el azul dice que una diferencia no es fruto del azar, no que sea grande.
+
+**Una puntuación se compara con la suya propia**: las filas que son una puntuación (*Su puntuación en ellos*, *Por
+tema*) se comparan con su puntuación en sus otras partidas a los mismos ritmos y colores (*69 %*, *otras partidas
+78 %*), no con la media de las bases de datos, por encima de la cual está en todo un jugador fuerte. El test es un
+intervalo t de la diferencia al 95 %, cada grupo con su propia dispersión, unas tablas contando medio punto, a partir de
+30 partidas en cada grupo; la descripción emergente de la fila lo dice, con la media de las bases de datos a título
+informativo. La puntuación de un sacrificio ganador se sigue comparando con la de las bases de datos: su regla la hace
+del 100 %.
+
+Mientras juega contra este jugador en Lichess, la pestaña no muestra nada de él, como el resto del dosier (consulte
+[Juego limpio](#juego-limpio)).
+
+### La calidad de las jugadas
+<!-- en: the-quality-of-the-moves f82440ac -->
+
+**Sus jugadas** resume las partidas analizadas de muchos jugadores: su precisión, su pérdida media, con qué frecuencia
+jugaron la jugada del análisis, sus errores graves. Está en tres lugares del espacio Ajedrez:
+
+- la tabla cruzada de un torneo: *Sus jugadas*, el selector junto a *Tabla cruzada* (Alt+2); la quinta pestaña de un
+  torneo por equipos (Alt+5), la tercera de una eliminatoria (Alt+3);
+- el informe sobre una base de datos o un filtro: su sección *La calidad de las jugadas*, para sus diez jugadores más
+  presentes (consulte [El informe sobre una base de datos](#el-informe-sobre-una-base-de-datos));
+- el dosier de un jugador: su quinta pestaña (Alt+5, o Ctrl+K *Sus jugadas: Duval*), con dónde caen sus errores y lo
+  que le costaron.
+
+Una línea por jugador, y ↑ ↓ eligen una: *Analizadas* (*7 de 9*, sus partidas de aquí con un análisis); *Precisión*, la
+fórmula de Lichess tal como la da la revisión de una partida, la media de las de sus partidas; *Pérdida*, la pérdida
+media por jugada en centésimas de peón; *Acuerdo*, la proporción de sus jugadas que son la primera elección del
+análisis, sobre las jugadas para las que el análisis de un motor da una mejor jugada (las propias evaluaciones de una
+partida no dan ninguna); *?? /100*, sus errores graves cada 100 jugadas (una jugada que pierde 30 puntos de
+posibilidades de victoria, según la juzga la revisión, consulte [Analizar una partida
+entera](#analizar-una-partida-entera)); y *Juega como* (consulte [Juega como](#juega-como)). Un clic en un nombre, o
+**D** en la línea elegida, abre su dosier.
+
+**Lo ya analizado sirve primero**: las revisiones guardadas en su perfil (las del Tablero, las de las colas, las de este
+análisis: un solo almacén, para que una partida analizada aquí se abra revisada en el Tablero); luego las propias
+evaluaciones de una partida (`[%eval]`: el análisis de Lichess, el de una retransmisión) cuando puntúan al menos 9 de
+cada 10 de sus jugadas, contadas aparte (*11 a partir de sus propias evaluaciones*). Una partida con evaluaciones solo
+en algunas jugadas la analiza el motor, dejando aparte las suyas. Las partidas que alguien pidió analizar a Lichess
+suelen ser sus peores: medido en partidas de Lichess, de 0,7 a 3,8 puntos de precisión por debajo de las demás de los
+mismos jugadores. Una cifra leída solo de ellas no favorecería a nadie. Se dejan fuera: las partidas en juego, sin
+jugadas, de una variante o de Chess960; una partida que está en dos bases de datos cuenta una vez.
+
+**El resto se analiza aquí**, con su clic: *Analizar las 42 partidas que no lo están · Gaia 4.5.1, 0,3 s por jugada, 8
+núcleos · unos 12 min*, y luego *Empezar · Intro*. *Cambiar el motor o el tiempo…* elige el motor (al principio, el
+motor de análisis del Tablero) y el tiempo por jugada: *0,3 s*, *1,3 s* o *5 s*, con las pasadas de la revisión hasta
+320.000, 1.280.000 o 5.120.000 nodos por posición, un núcleo cada una (el tiempo indicado es el de un núcleo de mil
+nodos por milisegundo). Se ejecuta en segundo plano, en los núcleos que dejan libres los torneos, como las colas, unas
+pocas partidas a la vez, con *Pausa* y *Cancelar*: primero la lectura de Maia-3 para *Juega como*, la parte más barata,
+y luego la del motor. Espera mientras usted juega una partida en Lichess, y mientras funciona el análisis del Tablero.
+Las tablas se llenan a medida que llegan las partidas; cada análisis se queda, uno por partida, como una revisión, y lo
+hecho se conserva tras *Cancelar*. Un solo análisis sirve para los tres lugares: las partidas de otro lugar se unen al
+que está en curso (*Añadirle sus 12 partidas*). Ctrl+K también lo inicia: *Analizar las partidas de este torneo*, *de
+este filtro*, *de los jugadores de este informe*.
+
+**Dónde caen sus errores**, en el dosier, la precisión de sus jugadas en cada caso, con sus jugadas y sus partidas en el
+cursor:
+
+- *Por fase*: apertura, medio juego, final, como divide una partida la revisión;
+- *Según la posición*: aguda (solo aguanta una jugada, o la evaluación oscila de una profundidad a la siguiente) o
+  tranquila, medido solo donde la revisión del Tablero midió lo difícil que era la partida (consulte [Lo difícil que fue
+  jugar la partida](#lo-difícil-que-fue-jugar-la-partida));
+- *Contra*: jugadores más débiles o más fuertes, con 100 puntos de rating o más de diferencia en la partida;
+- *Cuando tiene*: ventaja (+2,00 o más a su favor antes de su jugada), igualdad (de −0,50 a +0,50) o desventaja (−2,00
+  o menos); las posiciones intermedias no están en ninguna.
+
+**Lo que le costaron**: las partidas en las que tuvo +2,00 o más antes de una de sus jugadas y no ganó, y los puntos
+perdidos así (½ por unas tablas, 1 por una derrota). *Verlas* las lista; un clic abre una en la jugada que más devolvió
+de una posición ganadora, con las demás como lista del Tablero (Ctrl+← y Ctrl+→).
+
+**Estadísticas, nunca una sospecha**: estas cifras no prueban nada sobre cómo se jugó una partida. El acuerdo con un
+motor depende del motor, de su tiempo y del tipo de posiciones: el acuerdo de un jugador fuerte es alto en posiciones
+tranquilas, donde las buenas jugadas son evidentes; ningún umbral separa el juego honesto de cualquier otra cosa; y unas
+pocas partidas dicen poco (por debajo de 20, el dosier dice *indicios, no tendencias*). El acuerdo se muestra, nunca se
+interpreta, y no se lee nada de una partida en línea en curso.
+
+### Juega como
+<!-- en: plays-like a54d0767 -->
+
+**Juega como** estima el rating de un jugador a partir de sus jugadas: el rating al que Maia-3 (la red 5M, sea cual sea
+la red que use la página Jugar) encuentra sus jugadas más probables, calibrado con partidas de Lichess de rating
+conocido (la base de datos de Lichess, CC0, noviembre de 2026). Es una estimación, no una medida: siempre con su margen
+al 95 %, su escala y sus partidas (*≈ 2280 ± 220, un rating de rápidas de Lichess, en 212 partidas*). No necesita ningún
+análisis de motor.
+
+Las partidas leídas: al menos 20 de una misma clase de ritmo; ajedrez estándar desde la posición inicial, 30 medias
+jugadas o más; con el rating del rival conocido (Maia-3 lee una jugada con los ratings de ambos jugadores: una partida
+sin él se cuenta, se indica y se deja fuera). El blitz (la base más 40 veces el incremento, de 179 a 478 s) da *un
+rating de blitz de Lichess*; las partidas más lentas (desde 479 s, o sin ritmo de juego: sobre todo partidas sobre el
+tablero) *un rating de rápidas de Lichess*; las partidas de bullet y por correspondencia no se estiman. Un jugador con
+20 partidas de ambas clases obtiene las dos líneas.
+
+**Su margen**: unos ± 390 en blitz; a un ritmo más lento, ± 250 con 20 partidas, bajando hasta ± 220 con 200 (los
+jugadores de un mismo rating difieren todo eso, sea cual sea su número de partidas); una vez y media más ancho por
+debajo de 1200. Más allá de los ratings medidos (de 600 a 2700 en blitz, de 700 a 2500 a un ritmo más lento) indica el
+límite (*más de 2500*). **Sus límites**: medido en partidas en línea de jugadores que juegan mucho; las partidas sobre
+el tablero, a un ritmo aún más lento, no se midieron; por encima de 2400 da unos 100 puntos de más, y se midieron pocos
+jugadores fuertes a ritmos lentos.
+
+**El 5M**: sin él, nada recurre a la precisión en su lugar. *Sus jugadas* del dosier ofrece su descarga allí mismo, la
+de la página Jugar: 21 MB desde Hugging Face, con licencia AGPL-3.0, verificada al llegar, nunca descargada por sí sola
+(consulte [Un rival de estilo humano](#un-rival-de-estilo-humano)). Lo que sale de la máquina: esa descarga, con su
+clic; las partidas se leen en la máquina.
+
+En una tabla cruzada, la columna aparece cuando un jugador tiene allí 20 partidas de una misma clase; si no, su dosier
+(D) lo da sobre todas sus partidas. Cada bando de una partida cuesta unos 4,4 s de un núcleo (siete evaluaciones por
+jugada), leído una vez y guardado junto al análisis de la partida, bajo el nombre de la red: otra red los vuelve a leer.
+
+### Los lugares de juego
+<!-- en: the-places-played 99ee55d8 -->
+
+Dónde se jugaron las partidas de un jugador, o las de una base de datos, en un mapa dibujado por RookStudio:
+
+- en el dosier de un jugador, una tarjeta de la *Vista general*: *Los lugares de juego*, sus países sombreados según
+  sus partidas, con su lista al lado, los tres con más (*France 212 · Germany 87 · Spain 40 · 9 países más*);
+- en la pestaña *Torneos* de una base de datos, *Mapa · M* (o **M**) pone el mapa en lugar de la lista: sus partidas
+  por país, con sus partidas y sus torneos; M otra vez devuelve la lista.
+
+Ctrl+K tiene *Los lugares de juego* para ambos. Un país bajo el ratón dice sus partidas; un clic en él, en el mapa o en
+la lista, muestra esas partidas en la lista de partidas (Esc vuelve al dosier cuando se llegó desde allí).
+
+El país de una partida se lee de su `Site`: un código al final (*Paris FRA*, *London (ENG)*), primero las federaciones
+de la FIDE, luego los códigos de país del mapa, si no el nombre de un país, en inglés o como lo escribe el propio país
+(*España*, *Schweiz*); si no, de la etiqueta `EventCountry` de su evento. Inglaterra, Escocia y Gales cuentan como el
+Reino Unido, FRG y GDR como Alemania; URS, TCH, YUG, SCG e INT no dan ninguno, porque esos países son hoy varios. Una
+partida cuyo lugar no indica ningún país (en línea, o una ciudad sola) se cuenta aparte (*42 partidas sin país*).
+
+El mapa es el de Natural Earth (dominio público), incluido con el programa: no se descarga ningún mosaico y no se pide
+nada en línea. Los países demasiado pequeños para su escala son puntos en su capital.
+
 ### Torneos y tablas cruzadas
-<!-- en: tournaments-and-crosstables 208330d7 -->
+<!-- en: tournaments-and-crosstables 07feea90 -->
 
 *Torneos*, junto a *Partidas* sobre la lista de una base de datos, muestra sus torneos: las partidas de un evento, su
 lugar y su año (un torneo de diciembre a enero sigue siendo uno; el mismo evento en dos lugares, con jugadores propios,
@@ -3080,13 +3526,16 @@ datos de ellas dice que no tiene torneos y ofrece *Partidas*. Cada torneo da su 
 Elo medio de sus jugadores y sus partidas, *286 de 288* en naranja cuando faltan partidas. La lista se ordena por Elo
 medio; un clic en un encabezado la ordena de otra manera, y su filtro (Ctrl+L) acepta palabras del evento, del lugar o
 del año. La lista de una base de datos grande se hace en segundo plano con su progreso (unos segundos para diez millones
-de partidas), y se conserva hasta que la base de datos cambia.
+de partidas), y se conserva hasta que la base de datos cambia. *Mapa · M* (o **M**) muestra las partidas de la base de
+datos por país en lugar de la lista (consulte [Los lugares de juego](#los-lugares-de-juego)).
 
 El sistema se deduce de las partidas: todos contra todos cuando cada uno jugó contra cada uno (a doble vuelta cuando
-cada pareja se enfrentó dos veces), suizo si no; *?* cuando no es seguro (una pareja se enfrentó más veces de lo que
-permite su sistema, faltan partidas en un torneo tan pequeño como uno de todos contra todos). Los torneos por equipos y
-las eliminatorias se indican, con sus tablas cruzadas para más adelante. Un clic en el sistema lo cambia, y se guarda
-para el torneo.
+cada pareja se enfrentó dos veces), por equipos cuando sus partidas indican equipos que se enfrentan en encuentros
+(consulte [Torneos por equipos](#torneos-por-equipos)), una eliminatoria cuando sus parejas juegan varias partidas en
+una ronda (consulte [Eliminatorias](#eliminatorias)), suizo si no; *?* cuando no es seguro (una pareja se enfrentó más
+veces de lo que permite su sistema, faltan partidas en un torneo tan pequeño como uno de todos contra todos). Un clic en
+el sistema lo cambia, y se guarda para el torneo. Ctrl+K *Tabla cruzada de este torneo* abre la tabla cruzada del
+torneo de la partida elegida en la lista, si no de la partida del Tablero.
 
 Un clic en un torneo, o Intro, abre su **tabla cruzada** en lugar de la lista, y Esc vuelve atrás; Ctrl+K también abre
 una (*Tabla cruzada: Autumn Open*). Sus jugadores son los de la tabla de nombres de la base de datos (consulte [Nombres
@@ -3106,7 +3555,9 @@ Un clic en una partida la abre en la página Tablero, con las partidas del torne
 *Volver a la tabla cruzada*); un clic en un nombre abre el dosier del jugador (consulte [El dosier de un
 jugador](#el-dosier-de-un-jugador)). El rendimiento y la variación de rating dicen bajo el ratón cómo se contaron.
 *Imprimir…* convierte la tabla cruzada en un PDF en páginas apaisadas, con todos los jugadores, y *Página HTML* en una
-página propia (consulte [Exportar e imprimir](#exportar-e-imprimir)).
+página propia (consulte [Exportar e imprimir](#exportar-e-imprimir)). *Sus jugadas*, junto a *Tabla cruzada* (Alt+1 y
+Alt+2), muestra en su lugar la precisión, la pérdida y el acuerdo de los jugadores sobre las partidas del torneo
+(consulte [La calidad de las jugadas](#la-calidad-de-las-jugadas)).
 
 Sobre la tabla cruzada, una línea por cada fallo de los datos, con lo que lo arregla:
 
@@ -3130,7 +3581,79 @@ mosaico, la muestra en lugar de los tableros (*El mosaico*, o Esc, los devuelve)
 RookStudio sigue y de las que guardó en la base de datos *Retransmisiones*: ● una partida en juego (un clic la sigue en
 la página Tablero), · una partida por venir, los puntos, las partidas jugadas y la variación de rating hasta ahora. La
 clasificación propia de Lichess se queda al lado, y no se pide nada más a Lichess para ella; una retransmisión por
-equipos conserva la clasificación por equipos de Lichess.
+equipos conserva la clasificación por equipos de Lichess, junto a las pestañas de un torneo por equipos o de una
+eliminatoria cuando sus partidas forman uno.
+
+### Torneos por equipos
+<!-- en: team-events 040f9010 -->
+
+Un torneo cuyas partidas indican los equipos de sus jugadores (`WhiteTeam` y `BlackTeam`) y forman encuentros, dos
+equipos que se enfrentan en dos tableros o más en una ronda, sin que ninguno se enfrente a otro equipo en esa ronda, es
+un **torneo por equipos**: la lista de torneos dice *por equipos*, y un clic en él, o Intro, abre su tabla cruzada en
+lugar de la lista, y Esc vuelve atrás. Un abierto cuyas partidas indican los clubes de los jugadores no forma
+encuentros y sigue siendo un suizo; un torneo por equipos mal leído se corrige con un clic en su sistema, como los demás
+(consulte [Torneos y tablas cruzadas](#torneos-y-tablas-cruzadas)). Las grafías de los equipos se unen como las de los
+jugadores.
+
+El tablero de una partida es su etiqueta `Board`, si no se lee de su ronda (*5.2*: ronda 5, tablero 2), contado desde
+el primer tablero del encuentro cuando los tableros siguen numerándose a lo largo de la ronda (*3.5* a *3.8* para un
+segundo encuentro de cuatro tableros); una partida sin tablero toma el primero que queda libre. Un encuentro cuyos
+resultados no se conocen todos solo está decidido cuando su ventaja es mayor que las partidas que faltan.
+
+Su tabla cruzada tiene cuatro pestañas, de Alt+1 a Alt+4, y para un torneo de una base de datos una quinta, *Sus
+jugadas* (Alt+5, consulte [La calidad de las jugadas](#la-calidad-de-las-jugadas)):
+
+- **Equipos**: la clasificación, por puntos de encuentro (2 por encuentro ganado, 1 por empate, 0 por derrota; otros
+  programas los llaman puntos de equipo), luego por puntos de tablero (los puntos de las partidas del equipo, también
+  llamados puntos individuales), luego por el Sonneborn-Berger de los equipos (los puntos de encuentro de cada rival
+  multiplicados por los puntos de tablero obtenidos contra él, la regla de la Olimpiada sin su corte); un empate que
+  persiste comparte sus puestos, y *?* indica un encuentro aún sin decidir. El equipo elegido, con un clic o las
+  flechas, muestra sus encuentros ronda a ronda y sus jugadores con sus partidas, sus puntos y su rendimiento; un clic
+  en un encuentro lo abre en *Encuentros*;
+- **Encuentros**: ronda a ronda, las partidas de cada encuentro tablero a tablero, el primer equipo (blancas en el
+  primer tablero) a la izquierda, con un punto para el color de cada jugador; Intro o un clic abre la partida en la
+  página Tablero, con las partidas del torneo como su lista;
+- **Tableros**: los jugadores de cada tablero, el mejor rendimiento primero (el de la FIDE, sobre sus partidas contra
+  rivales con rating);
+- **Jugadores**: la tabla cruzada de los jugadores ronda a ronda (*4n½*: contra el número 4, con negras, tablas), con su
+  equipo.
+
+Un clic en el nombre de un jugador abre su dosier. Las partidas sin dos equipos se dejan fuera y se indican (*3
+partidas sin equipo, fuera de la tabla cruzada*), y *Verlas* las muestra en la lista; se quedan en la tabla cruzada de
+los jugadores. *Imprimir…* y *Página HTML* dan la clasificación, los encuentros tablero a tablero, los tableros y la
+tabla cruzada de los jugadores (consulte [Exportar e imprimir](#exportar-e-imprimir)). Una retransmisión seguida cuyas
+partidas forman un torneo por equipos muestra las mismas pestañas, con la clasificación por equipos de Lichess al lado.
+
+### Eliminatorias
+<!-- en: knockouts 38ba5fbb -->
+
+Un torneo cuyas parejas juegan varias partidas en una ronda es una **eliminatoria**: la lista de torneos dice
+*eliminatoria*, y su tabla cruzada se abre en el sitio como las demás. Un match son las partidas de dos jugadores en una
+ronda. Sus partes son sus ritmos de juego, uno más corto un desempate (*Partidas clásicas*, *Desempate rápido*,
+*Desempate de blitz*), si no sus partidas principales y las de una subronda (*3.1.3* tras *3.1*), y luego un armagedón,
+que se reconoce por la palabra *armageddon* en su evento o en su ronda, o por los relojes (el primer reloj de las
+blancas medio minuto y una décima parte por encima del de las negras: las partidas deben dar su `[%clk]`).
+
+Quién se clasifica, en este orden: el jugador que va por delante en la primera parte que no está igualada; si no, las
+negras de un armagedón en tablas; si no, el que juega una ronda posterior (*juega la ronda siguiente*). Un jugador cuyo
+primer match llega después de la primera ronda *descansa* en las rondas anteriores, lo que también cubre un match cuyas
+partidas no están en la base de datos (*Ninguna partida en esta ronda: un descanso, o sus partidas no están en la base
+de datos.*); un match con resultados que faltan está *sin terminar*, y un match igualado sin más partidas, *igualado,
+sin decidir*.
+
+Su tabla cruzada tiene dos pestañas, Alt+1 y Alt+2, y para un torneo de una base de datos una tercera, *Sus jugadas*
+(Alt+3, consulte [La calidad de las jugadas](#la-calidad-de-las-jugadas)):
+
+- **Cuadro**: una columna por ronda (*Cuartos de final*, *Semifinales*, *Final* cuando los matches se reducen a la
+  mitad en cada ronda, si no *Ronda 3*), una tarjeta por match con el marcador de cada parte, y el jugador clasificado
+  en verde. ↑ ↓ eligen un match de la ronda, ← → van al match del que vienen sus jugadores o al que van, y un clic
+  también elige uno. Bajo el cuadro, el match elegido: quién se clasifica y cómo, cada parte con su marcador y sus
+  partidas (*partida 1*, *partida 2*…), y un clic abre una en la página Tablero; Intro abre su primera partida;
+- **Jugadores**: la tabla cruzada de los jugadores ronda a ronda, con sus partidas de desempate.
+
+Las partidas cuya ronda no dice nada se dejan fuera del cuadro y se indican, y *Verlas* las muestra. *Imprimir…* y
+*Página HTML* dan sus rondas match a match. Una retransmisión seguida cuyas partidas forman una eliminatoria muestra las
+mismas pestañas.
 
 ### Desempates, rendimiento y variación de rating
 <!-- en: tie-breaks-performance-and-rating-change 18737372 -->
@@ -3163,7 +3686,7 @@ superarían 700 sobre todas sus partidas. Un torneo de rápidas o de blitz sigue
 Una incomparecencia solo cuenta en los puntos.
 
 ### Buscar
-<!-- en: searching b5a8ab5d -->
+<!-- en: searching 66f3aa2d -->
 
 *Buscar* (Ctrl+F) abre el panel de búsqueda junto a la lista, en siete pestañas (Ctrl+Av Pág y Ctrl+Re Pág pasan de
 una a otra); la lista sigue cada criterio a medida que se escribe:
@@ -3174,8 +3697,9 @@ una a otra); la lista sigue cada criterio a medida que se escribe:
   ellas*, *Palabras completas* o no, sin contar acentos ni mayúsculas), las partidas *Con* comentarios, variantes o un
   símbolo elegido en la lista, el comentarista y la ronda, el mínimo y el máximo de jugadas, el *Elo medio* mínimo de
   los dos jugadores, *Sorpresas* (ganó el jugador de menor Elo, con al menos tantos puntos menos, 200 al principio), y
-  el material *Al final* (un final de torres, de damas, de piezas menores o de peones, alfiles de distinto color); *Solo
-  partidas dañadas*;
+  el material *Al final* (un final de torres, de damas, de piezas menores o de peones, alfiles de distinto color); el
+  *Tema* de las partidas, encontrado por el programa o suyo, con cómo le fue al bando que lo tuvo (consulte [Temas de
+  las partidas](#temas-de-las-partidas)); *Solo partidas dañadas*;
 - **Posición**: la posición de la página Tablero, o una preparada (*Colocar las piezas…*): sus partidas se encuentran en
   segundo plano, y las que no pueden llegar a ella (por sus peones, su material) se descartan sin reproducirlas; *Entre
   las jugadas* y *También en las variantes* (las escritas en las partidas comentadas; una partida encontrada en ellas
@@ -3505,12 +4029,13 @@ el disco nada más que las partidas. Cualquier .7z de archivos PGN se puede impo
 manera.
 
 ### Mantenimiento
-<!-- en: maintenance 7c3bcd4e -->
+<!-- en: maintenance 25e01f30 -->
 
 El ⋯ de una base de datos, junto a sus botones en la página Bases de datos, o un clic derecho sobre ella en la lista,
 abre su mantenimiento en lugar de la página, en cuatro partes: *Partidas duplicadas*, *Nombres de los jugadores*,
-*Lo que dicen las partidas*, *Comprobar y compactar*; Esc vuelve atrás. Ctrl+K tiene *Partidas duplicadas*, *Nombres de los jugadores*, *Lista de
-rating de la FIDE*, *Comprobar la base de datos* y *Compactar la base de datos*. Cada tarea larga se hace en segundo
+*Lo que dicen las partidas*, *Comprobar y compactar*; Esc vuelve atrás. Ctrl+K tiene *Partidas duplicadas*, *Nombres
+de los jugadores*, *Lista de rating de la FIDE*, *Lista FIDE* (la lista explorada), *Completar el ECO y la apertura…*,
+*Comprobar la base de datos* y *Compactar la base de datos*. Cada tarea larga se hace en segundo
 plano con prioridad baja, con su progreso y *Cancelar*, y la base de datos se puede leer todo el tiempo: un torneo que se
 juegue al lado no pierde tiempo. Ctrl+Z deshace la última fusión, los últimos jugadores unidos o las partidas dañadas
 apartadas. Una base de datos en la que escribe otro programa se abre en solo lectura: su mantenimiento espera a que ese
@@ -3577,8 +4102,22 @@ mes (cuatro como mínimo). Una corrección supuesta nunca se marca sola; el núm
 *Aplicar las … correcciones marcadas* las escribe en segundo plano, y Ctrl+Z las deshace; *Copiar el informe* pone los
 hallazgos en el portapapeles.
 
+### El ECO y la apertura completados
+<!-- en: the-eco-and-the-opening-filled-in 0cf6583d -->
+
+*Lo que dicen las partidas* tiene una tarjeta propia, *El ECO y el nombre de la apertura completados*. *Completar el ECO
+y la apertura…* (también en Ctrl+K) busca en segundo plano las partidas sin código ECO o sin nombre de apertura, y
+nombra cada una por sus posiciones con la tabla de aperturas de Lichess (CC0): la última posición con nombre entre sus
+40 primeras medias jugadas, sea cual sea el orden de jugadas que llegó a ella. No se escribe nada antes de su vista
+previa: las partidas sin ellos, las encontradas, algunas de ellas tal como se leerán (*Partida 12: B90 · Sicilian
+Defense: Najdorf Variation*), y las dejadas aparte, con menos de cuatro jugadas, desde una posición preparada o sin
+llegar a ninguna posición con nombre. *Escribir en las cabeceras · Intro* escribe solo lo que le falta a cada partida
+(una partida que tiene su código ECO recibe solo su nombre), en segundo plano con su progreso y *Cancelar*; antes se
+guarda una versión de la base de datos (consulte [Copias de seguridad y versiones](#copias-de-seguridad-y-versiones)), y
+Ctrl+Z lo deshace todo de una vez. *Cancelar · Esc* sale sin escribir nada.
+
 ### La lista de rating de la FIDE
-<!-- en: fides-rating-list 85d6baa0 -->
+<!-- en: fides-rating-list deda0ea2 -->
 
 La FIDE publica su lista de rating cada mes, unos dos millones de jugadores: sus id FIDE, nombres, federaciones,
 títulos, ratings y años de nacimiento. RookStudio no la incluye, ya que la FIDE no le da ninguna licencia. *Descargar*,
@@ -3587,8 +4126,42 @@ su perfil (unos 90 MB), donde se queda, sin enviarse nunca a ninguna parte; *Un 
 tenga. Una descarga interrumpida se reanuda donde se detuvo (*Reanudar*). Cada mes siguiente, la página Inicio dice
 que ha salido una lista nueva, con *Obtenerla*: nunca se obtiene sin su clic. *Buscar una lista más reciente* vuelve a
 preguntar; *Quitarla* saca la lista de su perfil, y los jugadores unidos se quedan como están. Una lista cuyas columnas
-cambiaron se rechaza, y la lista anterior sigue en servicio, con *Informar del problema*. Lo que sale de la máquina: la
-petición del archivo, cuando lo descarga.
+cambiaron se rechaza, y la lista anterior sigue en servicio, con *Informar del problema*. Cuando una lista nueva
+sustituye a la guardada, la sustituida se guarda en resumen (unos 5 MB) para los cambios de un mes, y los historiales de
+rating de las fichas FIDE toman el mes de la lista nueva (consulte [Explorar la lista de la
+FIDE](#explorar-la-lista-de-la-fide) y [La foto y el historial FIDE de un
+jugador](#la-foto-y-el-historial-fide-de-un-jugador)). *Explorar* muestra sus jugadores clasificados. Lo que sale de la
+máquina: la petición del archivo, cuando lo descarga.
+
+### Explorar la lista de la FIDE
+<!-- en: fides-list-browsed e90a8c9c -->
+
+*Explorar*, junto a la lista de rating de la FIDE en la parte *Nombres de los jugadores* del mantenimiento (o Ctrl+K
+*Lista FIDE*), muestra la lista en lugar de la página, y Esc vuelve atrás (consulte [La lista de rating de la
+FIDE](#la-lista-de-rating-de-la-fide)): *lista de la FIDE de noviembre de 2026*, sus jugadores activos con rating en el
+ritmo elegido, el más alto primero. Los botones eligen a quién:
+
+- su federación, o *Todas las federaciones*: la suya es la elegida con ▾ (guardada en su perfil), si no la de sus
+  nombres (*Ajustes › Sus nombres*) cuando la lista tiene un solo jugador con ese nombre; cuando no se conoce ninguna de
+  las dos, el botón dice *Su federación…* y abre la lista de federaciones;
+- *Mujeres*;
+- *Juveniles (20 años o menos)*, *Veteranos (50 años o más)*, *Veteranos (65 años o más)*, según la regla de la FIDE
+  sobre el año de nacimiento: el año de la lista menos el año de nacimiento;
+- *Las mayores subidas*: el cambio desde el mes anterior, excluidos los que entonces no tenían rating.
+
+El menú del ritmo clasifica por *Estándar*, *Rápida* o *Blitz*. Las columnas: *Puesto*, *Nombre*, *Título*, *Nac.*, los
+tres ratings (el del ritmo clasificado en claro, los demás en gris, *–* ninguno) y *Mes*, el cambio desde la lista
+anterior en el ritmo clasificado (*nueva* para un jugador que entonces no tenía rating, *–* mientras no se guarde ningún
+mes anterior). El mes anterior se guarda en resumen (unos 5 MB, los ratings de cada jugador con rating) cuando la
+próxima lista que descargue sustituya a esta: *Mes* y las subidas llegan entonces. Las filas de cada botón se calculan
+en segundo plano, en unas pocas centésimas de segundo para los 800.000 jugadores con rating de la FIDE.
+
+↑ ↓, Re Pág, Av Pág, Inicio y Fin recorren las filas. **Intro** abre la ficha FIDE del jugador a partir de la lista, sin
+pedir nada (su foto y su historial se piden luego como en cualquier ficha, consulte [La foto y el historial FIDE de un
+jugador](#la-foto-y-el-historial-fide-de-un-jugador)); **D** abre su dosier cuando sus bases de datos tienen partidas
+suyas: por su id FIDE en una tabla de nombres, por su nombre tal como lo escribe la lista, o por un nombre para el que
+se confirmó su ficha FIDE. **Ctrl+F** busca un nombre, sin distinguir mayúsculas ni acentos; Esc lo vacía, y luego
+sale. Nada sale de la máquina.
 
 ### Comprobar y compactar
 <!-- en: checking-and-compacting d17eb6df -->
@@ -4989,7 +5562,7 @@ periodos o un retardo, cada jugada lleva su reloj (`[%clk]`), para que la partid
 Un torneo propio usa los mismos botones para las partidas de usted (consulte [Un torneo propio](#un-torneo-propio)).
 
 ### Un rival de estilo humano
-<!-- en: a-human-like-opponent c34537ed -->
+<!-- en: a-human-like-opponent 4a00eaba -->
 
 *Como un humano*, entre las formas de jugar de la tarjeta del rival de la página Jugar, pone a Maia-3 en lugar del
 motor: una red a la que sus autores (CSSLab, University of Toronto) enseñaron las jugadas de los jugadores de Lichess,
@@ -5006,8 +5579,8 @@ jugador entre 2 y 4,5 puntos porcentuales más a menudo que Maia 1, que RookStud
   motores redondeado al múltiplo de 50 más cercano (si no, a su rating de rápidas de Lichess, si no a 1500) y lo sigue
   tras cada partida que cuente; mover el control deslizante lo desactiva (consulte [Su rating contra
   motores](#su-rating-contra-motores)). Como no busca, el ritmo de juego no lo hace ni más fuerte ni más débil. Una
-  partida contra Maia-3 no cuenta por ahora para su rating contra motores: medido contra motores, no juega al nivel del
-  rating que se le asigna.
+  partida contra Maia-3 cuenta para su rating contra motores por su fuerza medida contra motores, no por el rating que
+  se le da: ajustado a 1900, el 5M cuenta como 1440 (consulte [Su rating contra motores](#su-rating-contra-motores)).
 - **El rating de su rival**: Maia-3 también tiene en cuenta el rating del jugador al que se enfrenta, y juega de otra
   forma contra uno más fuerte. Se le da el de usted: su rating contra motores, si no su rating de rápidas de Lichess, si
   no el mismo que el de Maia-3; la tarjeta dice cuál.
@@ -5032,8 +5605,9 @@ jugador entre 2 y 4,5 puntos porcentuales más a menudo que Maia 1, que RookStud
 - **Las redes de Maia 1**: las nueve redes de 1100 a 1900 que descargó una versión anterior ya no se usan. La tarjeta
   del selector de motores lo indica; *Quitarlas…* muestra sus archivos y su tamaño, y *Moverlas a la papelera* las lleva
   allí, desde donde se pueden recuperar. Sus partidas contra *Maia 1500* se quedan como están, también las contadas en
-  su rating; una partida conservada contra Maia 1 continúa con Maia-3 al mismo rating, ya sin contar, y lo mismo un
-  torneo empezado con Maia 1, cuya tarjeta lo indica una vez.
+  su rating, con su ajuste. Una partida conservada contra Maia 1 continúa con Maia-3 al mismo rating, y lo mismo un
+  torneo empezado con Maia 1, cuya tarjeta lo indica una vez; una partida que contaba cuando empezó sigue contando, con
+  la fuerza medida de Maia-3.
 - **En la partida**: sus aperturas según lo elegido (*Las suyas*: las jugadas de los jugadores de su rating desde la
   primera jugada). Si se le ofrecen tablas, las acepta cuando espera menos de un tercio del punto aproximadamente, o
   nada mejor que la igualdad tras 20 jugadas. Nunca hace ponder. La tarjeta de la partida dice *Contra Maia-3 1500 ·
@@ -5045,8 +5619,8 @@ jugador entre 2 y 4,5 puntos porcentuales más a menudo que Maia 1, que RookStud
   (*46 %*: el 46 % de los jugadores de 1500 la jugaría), una vez que Maia-3 está en su perfil (consulte [Jugadas
   prácticas](#jugadas-prácticas)). Las posibilidades prácticas sopesan sus respuestas con él (consulte [Posibilidades
   prácticas](#posibilidades-prácticas)), y un torneo propio admite a Maia-3 a cualquier rating entre sus jugadores
-  (consulte [Un torneo propio](#un-torneo-propio)). Chess960 y las variantes lo desactivan: aprendió de partidas
-  estándar.
+  (consulte [Un torneo propio](#un-torneo-propio)). *Juega como* de un jugador lee sus jugadas con el 5M (consulte
+  [Juega como](#juega-como)). Chess960 y las variantes lo desactivan: aprendió de partidas estándar.
 
 Ctrl+K *Jugar contra un rival de estilo humano* abre la página Jugar con él. Lo que sale de la máquina: el archivo
 descargado, cuando usted hace clic; nada durante una partida.
@@ -5241,7 +5815,7 @@ buscando posibilidades prácticas, no hay nivel que elegir. Cada partida es tamb
 perfil.
 
 ### Su rating contra motores
-<!-- en: your-rating-against-engines 3554def8 -->
+<!-- en: your-rating-against-engines 53ff01fd -->
 
 Sus partidas contra motores pueden darle un rating propio, aparte del de Lichess y del de los ejercicios, solo en este
 equipo. Sobre *Jugar*, la tarjeta **Su rating contra motores** lo muestra (*1540*, luego *± 72 · 30 partidas · −38 en
@@ -5252,7 +5826,8 @@ vinculada), con *El historial ›*.
 rival (*Gaia 4.5.1 cuenta como 1500, el Elo al que está ajustado (UCI_Elo).*); cuando no puede, aparece en gris y dice
 por qué (*No cuenta: una partida con ventaja.*). Una partida cuenta cuando:
 
-- su rival tiene una fuerza declarada: un motor ajustado por su Elo (`UCI_Elo`);
+- su rival tiene una fuerza declarada: un motor ajustado por su Elo (`UCI_Elo`), o Maia-3 a un rating, que cuenta por
+  su fuerza medida contra motores (más abajo);
 - se juega desde la posición inicial, tal cual: sin objetivo, sin ventaja (sus aperturas de un libro o de una base de
   datos están bien);
 - ambos bandos tienen el mismo ritmo de juego, 3 minutos por jugador como mínimo, medido como el tiempo para 40
@@ -5261,17 +5836,31 @@ por qué (*No cuenta: una partida con ventaja.*). Una partida cuenta cuando:
 - termina con un resultado: mate o tablas por las reglas, su abandono, tablas acordadas, una pérdida por tiempo de
   cualquiera de los dos bandos.
 
-No cuentan: un motor a fuerza máxima o con nodos por jugada (su fuerza no se conoce en su escala), Maia-3 por ahora, las
-posibilidades prácticas, las tácticas dejadas, un objetivo, una ventaja, ritmos de juego desiguales, un bando sin reloj,
-Chess960, otro inicio (la posición del Tablero, una partida de peones), una variante, una partida detenida, un motor que
-se detiene o hace una jugada ilegal, una partida en la que usted no movió; ni nunca una partida en Lichess.
+No cuentan: un motor a fuerza máxima o con nodos por jugada (su fuerza no se conoce en su escala), un modelo de Maia-3
+que RookStudio no nombra (un archivo distinto de su 5M y su 23M: no medido), las posibilidades prácticas, las tácticas
+dejadas, un objetivo, una ventaja, ritmos de juego desiguales, un bando sin reloj, Chess960, otro inicio (la posición
+del Tablero, una partida de peones), una variante, una partida detenida, un motor que se detiene o hace una jugada
+ilegal, una partida en la que usted no movió; ni nunca una partida en Lichess.
 
-**Las partidas de Maia-3 no cuentan por ahora** (*No cuenta por ahora: contra motores, Maia-3 no juega al nivel del
-rating que se le asigna. Sus partidas contarán cuando se haya medido su fuerza en esa escala.*): medido contra un motor
-ajustado por su Elo, Maia-3 ajustado a 1100, 1500 y 1900 jugó a unos 1270, 1320 y 1460, de modo que contarlo por su
-rating pondría una cifra errónea en el de usted. Una partida contra un motor ajustado por su Elo sí cuenta. Sus partidas
-contadas contra Maia 1 por una versión anterior se quedan en su rating; una partida conservada contra Maia 1, que
-contaba cuando empezó, continúa con Maia-3 sin contar, y sus ayudas pasan a ser las de la página Jugar.
+**Maia-3 cuenta por su fuerza medida contra motores**, no por su rating, que es uno de Lichess (*Maia-3 a 1900 juega
+como jugadores de 1900 de rating; su partida cuenta como 1440 contra motores (su fuerza medida contra un motor ajustado
+por su Elo).*). Cada ajuste de cada modelo jugó 100 partidas contra Gaia 4.5.1 ajustado por su Elo, a 15 + 10; la tabla
+cuenta linealmente entre los ajustes medidos, redondeando a 10, y de nuevo entre dos de sus columnas para un ajuste en
+pasos de 50:
+
+| Maia-3 ajustado a | 600 | 1100 | 1500 | 1900 | 2200 | 2600 |
+|---|---|---|---|---|---|---|
+| El 5M cuenta como | 600 | 1230 | 1330 | 1440 | 1530 | 1570 |
+| El 23M cuenta como | 600 | 1260 | 1360 | 1510 | 1610 | 1610 |
+
+Cada valor se conoce con un margen de 40 a 50 puntos, 100 por debajo de 1100. Por encima de 2200 un ajuste más alto
+añade poco: Maia-3 no busca, y se estanca cerca de 1600 contra motores. Stockfish ajustado por su Elo lo valora de 80 a
+180 puntos más bajo: son fuerzas en la escala de Gaia, como los Elo de los motores lo son en la de sus autores. El
+modelo contado es el que juega (el 5M mientras no se haya descargado ninguno). El valor contado se guarda con la partida
+cuando termina, para que una tabla posterior no reescriba su rating. Las partidas jugadas contra Maia-3 mientras una
+versión anterior no lo contaba siguen sin contar, incluida una partida conservada de entonces; sus partidas contadas
+contra Maia 1 por una versión anterior se quedan en su rating con su ajuste, y una partida conservada contra Maia 1, que
+contaba cuando empezó, la continúa Maia-3, contada según la tabla del modelo que juega su final.
 
 **Marcado, las ayudas se bloquean** para la partida: sin deshacer jugadas, sin pistas, sin aviso antes de una jugada
 perdedora, sin observaciones, sin *Mostrarlas*. La tarjeta de la ventaja las pone en gris (vuelven cuando se desmarca);
@@ -5282,11 +5871,11 @@ motor](#la-partida-contra-un-motor)). Cerrar RookStudio conserva la partida para
 
 **La escala** es Glicko-2, como su rating de ejercicios: empieza en su rating de rápidas de Lichess cuando hay una
 cuenta vinculada, si no en 1500, ± 350, y el *±* indica lo seguro que es, amplio durante las primeras partidas. Cada
-partida cuenta frente a la fuerza declarada del rival, ± 50. Un motor ajustado a 1500 no es un jugador de 1500 (su
+partida cuenta frente a lo que cuenta el rival, ± 50. Un motor ajustado a 1500 no es un jugador de 1500 (su
 escala es la de sus autores, medida contra otros motores): por eso el rating se lee *contra motores*, aparte de sus
 otros ratings. Se vuelve a calcular a partir de las partidas del `play/games.jsonl` del perfil; no se envía nada, y no
-hace falta ninguna cuenta. Una partida que cuenta se guarda con `WhiteElo` y `BlackElo`: su rating antes de ella, y la
-fuerza del rival.
+hace falta ninguna cuenta. Una partida que cuenta se guarda con `WhiteElo` y `BlackElo`: su rating antes de ella, y lo
+que contó el rival.
 
 **A su nivel**, un botón de la tarjeta de fuerza (*A su nivel · 1540*), ajusta el `UCI_Elo` del motor a su rating,
 dentro del rango en que juega el motor (la tarjeta lo dice cuando su rating queda fuera), y sigue su rating tras cada
@@ -5298,15 +5887,17 @@ si no 1500.
 contra motores*, ocupa el lugar de la página: el rating, su ±, las partidas contadas, ganadas, tablas y perdidas, la
 variación en 30 días; un gráfico de *30 días* o de *todo el periodo*, una marca por partida (ganada en azul, tablas en
 gris, perdida en naranja), sus detalles bajo el cursor; un clic en una marca, o las flechas y luego Intro, abre su
-partida en el Tablero; las últimas partidas que cuentan, con un clic en una fila que abre su partida; *Lo que cuenta*,
+partida en el Tablero; las últimas partidas que cuentan (*Gaia 4.5.1 en 1550*, *Maia-3 1900, contado como 1440*), con
+un clic en una fila que abre su partida; *Lo que cuenta*,
 *La escala* y *A su nivel* (*Elegirlo · 1540*). Esc, o *‹ La página Jugar*, vuelve atrás.
 
 Al final de una partida que cuenta, *1529 (−16)* bajo el resultado, con el ± y lo que contó el rival; bajo las partidas
 del nivel, el rating tras ella y *A su nivel · 1529* para la próxima partida. A partir de 5 partidas que cuentan, la
 página Inicio tiene un recuadro **Contra motores**, junto a los ratings de Lichess (si no, solo): el rating, las
 partidas, la curva de las veinte últimas y la variación en 30 días, con un clic que abre el historial. Ctrl+K *Jugar una
-partida que cuente a su nivel* ajusta un motor por su Elo a su nivel (en lugar de Maia-3, de las posibilidades prácticas
-o de las tácticas dejadas, que no cuentan) e inicia la partida, salvo que otra cosa de la elección le impida contar: la
+partida que cuente a su nivel* ajusta un motor por su Elo a su nivel (en lugar de las posibilidades prácticas o de las
+tácticas dejadas, que no cuentan, y de Maia-3, que cuenta pero se estanca cerca de 1600 contra motores) e inicia la
+partida, salvo que otra cosa de la elección le impida contar: la
 página Jugar dice entonces qué.
 
 ### Jugar una posición
@@ -5460,7 +6051,7 @@ una base de datos así sin sus jugadas, y su *Comprobar* las señala como leída
 jugadas.
 
 ### Un torneo propio
-<!-- en: a-tournament-of-your-own 4134ebeb -->
+<!-- en: a-tournament-of-your-own 0a444703 -->
 
 La parte **Un torneo** de la página Jugar, entre *Contra un motor* y *En Lichess*, juega un torneo propio: usted contra
 un grupo de motores y de Maia-3 a distintos ratings en torno a su nivel, sus partidas en el Tablero una a una y a su
@@ -5487,9 +6078,9 @@ ritmo, las de ellos entre sí jugadas en segundo plano. Ctrl+K *Empezar un torne
   ronda), o una variante, que todos los rivales deben jugar (Maia-3 solo conoce el ajedrez), consulte [Variantes del
   ajedrez](#variantes-del-ajedrez).
 - **La cuenta**: *Contar sus partidas para su rating (sin ayudas, como en la página Jugar)*, marcado, hace que cada
-  partida cuente como cuenta una partida que cuenta de la página Jugar, frente a la fuerza declarada de su rival, salvo
-  sus partidas contra Maia-3 por ahora (consulte [Su rating contra motores](#su-rating-contra-motores)); sin marcar, sus
-  partidas tienen las ayudas de la página Jugar. Sus partidas se juegan con las aperturas propias de los motores, sin
+  partida cuente como cuenta una partida que cuenta de la página Jugar, frente a la fuerza declarada de su rival, con
+  Maia-3 por su fuerza medida contra motores (consulte [Su rating contra motores](#su-rating-contra-motores)); sin
+  marcar, sus partidas tienen las ayudas de la página Jugar. Sus partidas se juegan con las aperturas propias de los motores, sin
   ventaja ni objetivo.
 
 **El torneo** tiene entonces su tarjeta en la parte, con un botón por torneo (*Torneo de diciembre · ronda 3 de 5*, y
@@ -5499,8 +6090,8 @@ ritmo, las de ellos entre sí jugadas en segundo plano. Ctrl+K *Empezar un torne
   jugadores Maia juegan ahora como Maia-3, con los mismos ratings;
 - **la siguiente partida**: *Ronda 3: le toca a usted, contra Maia-3 1600, con blancas* y *Jugar · Intro* (*Volver a
   ella*, o *Reanudar* para una partida guardada); lo que espera la ronda (*las 2 otras partidas de la ronda han
-  terminado (0-1, ½-½); la ronda 4 empieza tras la suya*); si cuenta (*Cuenta para su rating.*); las partidas de los
-  motores en curso;
+  terminado (0-1, ½-½); la ronda 4 empieza tras la suya*); si cuenta (*Cuenta para su rating.*, o contra Maia-3
+  *Cuenta para su rating: Maia-3 a 1600 cuenta como 1360 contra motores.*); las partidas de los motores en curso;
 - **la clasificación**: puesto, jugador, fuerza, puntos, partidas, victorias, tablas y derrotas, *SB*, y *BH* en un
   suizo: ordenada por puntos, luego Sonneborn-Berger, luego las partidas entre los empatados; en un suizo, por puntos,
   luego Buchholz, luego Sonneborn-Berger;

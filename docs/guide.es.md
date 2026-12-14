@@ -3112,7 +3112,7 @@ grafías de un mismo nombre se eligen con Ctrl+clic o Espacio, y luego **F** las
 se reescribe con la conservada (*Conservar la otra grafía* las intercambia), y Ctrl+Z lo deshace.
 
 ### Temas de las partidas
-<!-- en: themes-of-the-games 5a040f1b -->
+<!-- en: themes-of-the-games 2a9eea9f -->
 
 **Temas**, la séptima pestaña sobre la lista de una base de datos (Alt+7, o Ctrl+K *Temas de esta base de datos*),
 clasifica sus partidas según lo que ocurre en ellas: dieciocho temas que RookStudio encuentra solo a partir de las
@@ -3500,7 +3500,7 @@ jugada), leído una vez y guardado junto al análisis de la partida, bajo el nom
 Dónde se jugaron las partidas de un jugador, o las de una base de datos, en un mapa dibujado por RookStudio:
 
 - en el dosier de un jugador, una tarjeta de la *Vista general*: *Los lugares de juego*, sus países sombreados según
-  sus partidas, con su lista al lado, los tres con más (*France 212 · Germany 87 · Spain 40 · 9 países más*);
+  sus partidas, con su lista al lado, los tres con más (*Francia 212 · Alemania 87 · España 40 · 9 países más*);
 - en la pestaña *Torneos* de una base de datos, *Mapa · M* (o **M**) pone el mapa en lugar de la lista: sus partidas
   por país, con sus partidas y sus torneos; M otra vez devuelve la lista.
 
@@ -3625,14 +3625,15 @@ tabla cruzada de los jugadores (consulte [Exportar e imprimir](#exportar-e-impri
 partidas forman un torneo por equipos muestra las mismas pestañas, con la clasificación por equipos de Lichess al lado.
 
 ### Eliminatorias
-<!-- en: knockouts 38ba5fbb -->
+<!-- en: knockouts 71f1f5e7 -->
 
 Un torneo cuyas parejas juegan varias partidas en una ronda es una **eliminatoria**: la lista de torneos dice
 *eliminatoria*, y su tabla cruzada se abre en el sitio como las demás. Un match son las partidas de dos jugadores en una
 ronda. Sus partes son sus ritmos de juego, uno más corto un desempate (*Partidas clásicas*, *Desempate rápido*,
 *Desempate de blitz*), si no sus partidas principales y las de una subronda (*3.1.3* tras *3.1*), y luego un armagedón,
 que se reconoce por la palabra *armageddon* en su evento o en su ronda, o por los relojes (el primer reloj de las
-blancas medio minuto y una décima parte por encima del de las negras: las partidas deben dar su `[%clk]`).
+blancas por encima del de las negras en al menos 30 segundos y al menos una décima parte del tiempo de las blancas: las
+partidas deben dar su `[%clk]`).
 
 Quién se clasifica, en este orden: el jugador que va por delante en la primera parte que no está igualada; si no, las
 negras de un armagedón en tablas; si no, el que juega una ronda posterior (*juega la ronda siguiente*). Un jugador cuyo
@@ -3686,7 +3687,7 @@ superarían 700 sobre todas sus partidas. Un torneo de rápidas o de blitz sigue
 Una incomparecencia solo cuenta en los puntos.
 
 ### Buscar
-<!-- en: searching 66f3aa2d -->
+<!-- en: searching 1c0d083e -->
 
 *Buscar* (Ctrl+F) abre el panel de búsqueda junto a la lista, en siete pestañas (Ctrl+Av Pág y Ctrl+Re Pág pasan de
 una a otra); la lista sigue cada criterio a medida que se escribe:
@@ -4134,12 +4135,12 @@ jugador](#la-foto-y-el-historial-fide-de-un-jugador)). *Explorar* muestra sus ju
 máquina: la petición del archivo, cuando lo descarga.
 
 ### Explorar la lista de la FIDE
-<!-- en: fides-list-browsed e90a8c9c -->
+<!-- en: fides-list-browsed 811931a9 -->
 
 *Explorar*, junto a la lista de rating de la FIDE en la parte *Nombres de los jugadores* del mantenimiento (o Ctrl+K
 *Lista FIDE*), muestra la lista en lugar de la página, y Esc vuelve atrás (consulte [La lista de rating de la
-FIDE](#la-lista-de-rating-de-la-fide)): *lista de la FIDE de noviembre de 2026*, sus jugadores activos con rating en el
-ritmo elegido, el más alto primero. Los botones eligen a quién:
+FIDE](#la-lista-de-rating-de-la-fide)): *Lista de rating de la FIDE de noviembre de 2026*, sus jugadores activos con
+rating en el ritmo elegido, el más alto primero. Los botones eligen a quién:
 
 - su federación, o *Todas las federaciones*: la suya es la elegida con ▾ (guardada en su perfil), si no la de sus
   nombres (*Ajustes › Sus nombres*) cuando la lista tiene un solo jugador con ese nombre; cuando no se conoce ninguna de
@@ -4151,7 +4152,7 @@ ritmo elegido, el más alto primero. Los botones eligen a quién:
 
 El menú del ritmo clasifica por *Estándar*, *Rápida* o *Blitz*. Las columnas: *Puesto*, *Nombre*, *Título*, *Nac.*, los
 tres ratings (el del ritmo clasificado en claro, los demás en gris, *–* ninguno) y *Mes*, el cambio desde la lista
-anterior en el ritmo clasificado (*nueva* para un jugador que entonces no tenía rating, *–* mientras no se guarde ningún
+anterior en el ritmo clasificado (*nuevo* para un jugador que entonces no tenía rating, *–* mientras no se guarde ningún
 mes anterior). El mes anterior se guarda en resumen (unos 5 MB, los ratings de cada jugador con rating) cuando la
 próxima lista que descargue sustituya a esta: *Mes* y las subidas llegan entonces. Las filas de cada botón se calculan
 en segundo plano, en unas pocas centésimas de segundo para los 800.000 jugadores con rating de la FIDE.

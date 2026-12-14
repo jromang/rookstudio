@@ -1202,7 +1202,8 @@ bool App::drawTextEditor() {
         e.focus = true;
     };
     if (ImGui::Button(TR("Heading"))) insert("## ", 2);
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", TR("“## ” at the start of the line: a heading."));
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", trf("“{} ” at the start of the line: a heading.", "##").c_str());
     ImGui::SameLine();
     const bool variant = board_.variantGame();
     ImGui::BeginDisabled(variant);

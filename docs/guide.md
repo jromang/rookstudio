@@ -2809,7 +2809,7 @@ White). As White 56.1 %, as Black 51.9 %.*), or, for a theme of the whole board 
 endgame…), White's score in its games. Then:
 
 - *Open these games · Enter*: the list with these games alone;
-- *Search with this theme · Ctrl+F*: the search panel with its *Theme* criterion set to it, to add other criteria;
+- *Search with this theme · Ctrl+F*: the search panel with its *Game theme* criterion set to it, to add other criteria;
 - *Tree of these games*: the Board's Tree tab on these games, their moves from its position by year and rating (see [The
   tree of a filter, by year and rating](#the-tree-of-a-filter-by-year-and-rating)).
 
@@ -2840,9 +2840,9 @@ The rules ask for a theme to last, so that a blunder of a fast game is not read 
 side that had them, and a game can have them for both sides; the other themes are of the whole board.
 
 Elsewhere: the list's *Themes* column (*Columns…*) gives each game's first three themes, those found then yours, and the
-preview of the game chosen a *Themes:* line. The search's **Headers** tab has a *Theme* criterion: *Any*, a theme found,
-or one of yours; for a theme of a side, *either way*, *the side that had it won* or *the side that had it lost*. A kept
-search keeps it (see [Searching](#searching)). A player's dossier scores them by theme (see [A player's
+preview of the game chosen a *Themes:* line. The search's **Headers** tab has a *Game theme* criterion: *Any*, a theme
+found, or one of yours; for a theme of a side, *either way*, *the side that had it won* or *the side that had it lost*.
+A kept search keeps it (see [Searching](#searching)). A player's dossier scores them by theme (see [A player's
 style](#a-players-style)).
 
 ### Your own themes
@@ -3249,7 +3249,8 @@ A tournament whose pairs play several games in a round is a **knockout**: the li
 its crosstable opens in place as the others do. A match is the games of two players in a round. Its parts are its time
 controls, a shorter one a tie-break (*Classical games*, *Rapid tie-break*, *Blitz tie-break*), else its main games and a
 sub-round's (*3.1.3* after *3.1*), then an armageddon, told by the word *armageddon* in its event or its round, or by
-the clocks (White's first clock half a minute and a tenth above Black's: the games must give their `[%clk]`).
+the clocks (White's first clock above Black's by at least 30 seconds and at least a tenth of White's time: the games
+must give their `[%clk]`).
 
 Who goes through, in that order: the player ahead in the first part that is not level; else Black of an armageddon
 drawn; else the one who plays a later round (*plays the next round*). A player whose first match comes after the first
@@ -3306,7 +3307,7 @@ to the next); the list follows each criterion as it is typed:
   and capitals aside), games *With* comments, variations or a symbol chosen in the list, the annotator and the round,
   the moves at least and at most, the *Average Elo* of the two players at least, *Upsets* (the lower-rated player won by
   at least so many points, 200 at first), and the material *At the end* (a rook, queen, minor-piece or pawn endgame,
-  opposite-coloured bishops); the *Theme* of the games, found by the program or yours, with how the side that had it did
+  opposite-coloured bishops); the *Game theme*, found by the program or yours, with how the side that had it did
   (see [Themes of the games](#themes-of-the-games)); *Damaged games only*;
 - **Position**: the Board page's position, or one set up (*Set up the pieces…*): its games are found in the
   background, those that cannot reach it (their pawns, their material) left out without being replayed; *Between
@@ -3683,8 +3684,8 @@ shows its players ranked. What leaves the machine: the request for the file, whe
 ### FIDE's list browsed
 
 *Browse*, beside FIDE's rating list on the *Players' names* part of the maintenance (or Ctrl+K *FIDE list*), shows the
-list in place of the page, Escape going back (see [FIDE's rating list](#fides-rating-list)): *FIDE's list of November
-2026*, its active players rated at the speed chosen, the highest first. The chips choose who:
+list in place of the page, Escape going back (see [FIDE's rating list](#fides-rating-list)): *FIDE's rating list of
+November 2026*, its active players rated at the speed chosen, the highest first. The chips choose who:
 
 - your federation, or *All federations*: yours is the one chosen with ▾ (kept in your profile), else that of your names
   (*Settings › Your names*) when the list has one player of that name; when neither is known, the chip reads *Your
@@ -3694,11 +3695,12 @@ list in place of the page, Escape going back (see [FIDE's rating list](#fides-ra
   list's year less the year of birth;
 - *The biggest rises*: the change since the month before, those not rated then left out.
 
-The speed's menu ranks *Standard*, *Rapid* or *Blitz*. The columns: *Rank*, *Name*, *Title*, *Born*, the three ratings
-(the speed ranked in full, the others greyed, *–* none) and *Month*, the change since the list before at the speed
-ranked (*new* for a player not rated then, *–* while no month before is kept). The month before is kept in short (about
-5 MB, the ratings of each player rated) when the next list you download replaces this one: *Month* and the rises come
-then. Each chip's rows are made in the background, in a few hundredths of a second for FIDE's 800,000 rated players.
+The speed's menu ranks by *Standard rating*, *Rapid rating* or *Blitz rating*. The columns: *Rank*, *Name*, *Title*,
+*Born*, the three ratings (the speed ranked in full, the others greyed, *–* none) and *Month*, the change since the list
+before at the speed ranked (*new entry* for a player not rated then, *–* while no month before is kept). The month
+before is kept in short (about 5 MB, the ratings of each player rated) when the next list you download replaces this
+one: *Month* and the rises come then. Each chip's rows are made in the background, in a few hundredths of a second for
+FIDE's 800,000 rated players.
 
 ↑ ↓, Page Up, Page Down, Home and End go through the rows. **Enter** opens the player's FIDE card from the list, nothing
 asked (its photo and history are then asked as on any card, see [A player's photo and FIDE

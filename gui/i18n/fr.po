@@ -2484,6 +2484,9 @@ msgstr "Avantage"
 msgid "Affinity ignored: an engine uses %d threads."
 msgstr "Affinité ignorée : un moteur utilise %d threads."
 
+msgid "Afghanistan"
+msgstr "Afghanistan"
+
 msgid "After"
 msgstr "Après"
 
@@ -2661,6 +2664,12 @@ msgstr "En avance : {} % du jeu en {} % de l'objectif."
 
 msgid "Aimed against"
 msgstr "Dirigé contre"
+
+msgid "Albania"
+msgstr "Albanie"
+
+msgid "Algeria"
+msgstr "Algérie"
 
 msgid "All"
 msgstr "Toutes"
@@ -3191,6 +3200,12 @@ msgid_plural "And {} more games."
 msgstr[0] "Et {} partie de plus."
 msgstr[1] "Et {} parties de plus."
 
+msgid "Andorra"
+msgstr "Andorre"
+
+msgid "Angola"
+msgstr "Angola"
+
 msgid "Animated GIF"
 msgstr "GIF animé"
 
@@ -3325,6 +3340,9 @@ msgstr "Répond à {}."
 msgid "Antichess"
 msgstr "Antiéchecs"
 
+msgid "Antigua and Barbuda"
+msgstr "Antigua-et-Barbuda"
+
 msgid "Any"
 msgstr "Peu importe"
 
@@ -3392,6 +3410,9 @@ msgstr "Partie d'arène en direct : les aides sont verrouillées"
 msgid "Arenas you can play from RookStudio"
 msgstr "Les arènes que vous pouvez jouer depuis RookStudio"
 
+msgid "Argentina"
+msgstr "Argentine"
+
 msgid "Arguments"
 msgstr "Arguments"
 
@@ -3404,6 +3425,9 @@ msgstr "Armageddon ({} min contre {})"
 msgid "Armageddon ({})"
 msgstr "Armageddon ({})"
 
+msgid "Armenia"
+msgstr "Arménie"
+
 msgid "Around the board"
 msgstr "Autour de l'échiquier"
 
@@ -3412,6 +3436,9 @@ msgstr "Disposer les panneaux : une disposition toute prête, ou l'une des vôtr
 
 msgid "Arrows"
 msgstr "Flèches"
+
+msgid "Aruba"
+msgstr "Aruba"
 
 msgid "As BBCode, for a forum"
 msgstr "En BBCode, pour un forum"
@@ -3755,6 +3782,12 @@ msgstr "août"
 msgid "August {}"
 msgstr "août {}"
 
+msgid "Australia"
+msgstr "Australie"
+
+msgid "Austria"
+msgstr "Autriche"
+
 msgid "Author: {} → {}"
 msgstr "Auteur : {} → {}"
 
@@ -3810,6 +3843,9 @@ msgstr "Profondeur moy."
 
 msgid "Avg. Elo"
 msgstr "Elo moy."
+
+msgid "Azerbaijan"
+msgstr "Azerbaïdjan"
 
 msgid "B (baseline)"
 msgstr "B (référence)"
@@ -4026,6 +4062,12 @@ msgstr "Sauvegarde de « {} » dans {}"
 msgid "Backups and versions"
 msgstr "Sauvegardes et versions"
 
+msgid "Bahamas"
+msgstr "Bahamas"
+
+msgid "Bahrain"
+msgstr "Bahreïn"
+
 msgid "Balance again: well defended."
 msgstr "De nouveau l'équilibre : bien défendu."
 
@@ -4034,6 +4076,12 @@ msgstr "De nouveau l'équilibre ; je me sens mieux."
 
 msgid "Balestra mate"
 msgstr "Mat de Balestra"
+
+msgid "Bangladesh"
+msgstr "Bangladesh"
+
+msgid "Barbados"
+msgstr "Barbade"
 
 msgid "Base (s)"
 msgstr "Temps de base (s)"
@@ -4083,11 +4131,26 @@ msgstr "En construction à partir de {}"
 msgid "Being shared."
 msgstr "Partage en cours."
 
+msgid "Belarus"
+msgstr "Biélorussie"
+
+msgid "Belgium"
+msgstr "Belgique"
+
+msgid "Belize"
+msgstr "Belize"
+
+msgid "Benin"
+msgstr "Bénin"
+
 msgid "Benoni"
 msgstr "Benoni"
 
 msgid "Berger tables: {}, {}, all made at once"
 msgstr "Tables de Berger : {}, {}, toutes créées d'un coup"
+
+msgid "Bermuda"
+msgstr "Bermudes"
 
 msgid "Berserk"
 msgstr "Berserk"
@@ -4154,6 +4217,9 @@ msgstr "Au-delà de {:.2f} du meilleur : pas un candidat, gardé pour mémoire."
 
 msgid "Beyond {} games, a page per game in a folder, with their list."
 msgstr "Au-delà de {} parties, une page par partie dans un dossier, avec leur liste."
+
+msgid "Bhutan"
+msgstr "Bhoutan"
 
 msgid "Big screen"
 msgstr "Grand écran"
@@ -4355,6 +4421,9 @@ msgstr "Les arènes de blitz et de bullet se suivent sur la page Lichess et se j
 msgid "Blitz games"
 msgstr "Parties de blitz"
 
+msgid "Blitz rating"
+msgstr "Blitz"
+
 msgid "Blitz tie-break"
 msgstr "Départage en blitz"
 
@@ -4420,6 +4489,9 @@ msgstr "Échiquiers"
 
 msgid "Boden's mate"
 msgstr "Mat de Boden"
+
+msgid "Bolivia"
+msgstr "Bolivie"
 
 msgid "Book"
 msgstr "Livre"
@@ -4499,6 +4571,9 @@ msgstr "Livres › {} › Modifier"
 msgid "Born"
 msgstr "Naissance"
 
+msgid "Bosnia and Herzegovina"
+msgstr "Bosnie-Herzégovine"
+
 msgid "Both"
 msgstr "Les deux"
 
@@ -4544,8 +4619,14 @@ msgstr "Les deux camps : vos noms ne sont pas définis (Réglages › Vos noms).
 msgid "Bots"
 msgstr "Bots"
 
+msgid "Botswana"
+msgstr "Botswana"
+
 msgid "Bracket"
 msgstr "Tableau"
+
+msgid "Brazil"
+msgstr "Brésil"
 
 msgid "Breakthrough"
 msgstr "Percée"
@@ -4579,6 +4660,9 @@ msgstr "Réunir les {} · Entrée"
 
 msgid "Bring your king back toward the pawn at once: with its king beside it, the rook alone cannot stop it."
 msgstr "Ramenez tout de suite votre roi vers le pion : avec son roi à côté de lui, la tour seule ne peut pas l'arrêter."
+
+msgid "British Virgin Islands"
+msgstr "Îles Vierges britanniques"
 
 msgid "Broadcast"
 msgstr "Diffusion"
@@ -4621,6 +4705,9 @@ msgstr "Parcourir"
 msgid "Browse…"
 msgstr "Parcourir…"
 
+msgid "Brunei"
+msgstr "Brunei"
+
 msgid "Buchholz"
 msgstr "Buchholz"
 
@@ -4660,11 +4747,20 @@ msgstr "Construction de l'arbre d'ouvertures de « {} »"
 msgid "Build…"
 msgstr "Construire…"
 
+msgid "Bulgaria"
+msgstr "Bulgarie"
+
 msgid "Bullet"
 msgstr "Bullet"
 
 msgid "Bullet is not played through the Board API: three minutes at least, the increment counted forty times."
 msgstr "Le bullet ne se joue pas par la Board API : trois minutes au moins, l'incrément compté quarante fois."
+
+msgid "Burkina Faso"
+msgstr "Burkina Faso"
+
+msgid "Burundi"
+msgstr "Burundi"
 
 msgid "By FIDE's rule on the birth year: 20 or under in the list's year (born in it less 20, or after)."
 msgstr "Selon la règle de la FIDE sur l'année de naissance : 20 ans ou moins dans l'année de la liste (né cette année-là moins 20, ou après)."
@@ -4765,6 +4861,15 @@ msgstr "Calme"
 msgid "Calm: four moves or more hold, the evaluation still. Technical: two or three hold. Sharp: one only, or the evaluation moves 0.75 or more from one depth to the next. Very sharp: both. A move holds within 0.50 of the best, or keeping a win or the tables' verdict."
 msgstr "Calme : quatre coups ou plus tiennent, l'évaluation stable. Technique : deux ou trois tiennent. Tranchant : un seul, ou l'évaluation bouge de 0,75 ou plus d'une profondeur à la suivante. Très tranchant : les deux. Un coup tient à moins de 0,50 du meilleur, ou en gardant un gain ou le verdict des tables."
 
+msgid "Cambodia"
+msgstr "Cambodge"
+
+msgid "Cameroon"
+msgstr "Cameroun"
+
+msgid "Canada"
+msgstr "Canada"
+
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -4796,9 +4901,6 @@ msgid "Cancel the reviews of my games"
 msgstr "Annuler les bilans de mes parties"
 
 msgid "Cancel · Esc"
-msgstr "Annuler · Échap"
-
-msgid "Cancel · Escape"
 msgstr "Annuler · Échap"
 
 msgid "Cancel, then change the engine and start again: what is done stays."
@@ -4888,6 +4990,9 @@ msgstr "Impossible d'écrire {}."
 msgid "Cannot write {}: {}"
 msgstr "Impossible d'écrire {} : {}"
 
+msgid "Cape Verde"
+msgstr "Cap-Vert"
+
 msgid "Caption:"
 msgstr "Légende :"
 
@@ -4972,8 +5077,17 @@ msgstr "Catalogue"
 msgid "Catch up the cycles already started"
 msgstr "Rattraper les cycles déjà commencés"
 
+msgid "Cayman Islands"
+msgstr "Îles Caïmans"
+
 msgid "Cells:"
 msgstr "Cases :"
+
+msgid "Central African Republic"
+msgstr "République centrafricaine"
+
+msgid "Chad"
+msgstr "Tchad"
 
 msgid "Challenge a player"
 msgstr "Défier un joueur"
@@ -5223,8 +5337,17 @@ msgstr "Base ChessBase · {} · seulement lue"
 msgid "ChessGUI (ChsGUI_Eng.TXT), cutechess or Banksia (engines.json), Arena…"
 msgstr "ChessGUI (ChsGUI_Eng.TXT), cutechess ou Banksia (engines.json), Arena…"
 
+msgid "Chile"
+msgstr "Chili"
+
+msgid "China"
+msgstr "Chine"
+
 msgid "Chinese"
 msgstr "chinois"
+
+msgid "Chinese Taipei"
+msgstr "Taipei chinois"
 
 msgid "Choose"
 msgstr "Choisir"
@@ -5557,6 +5680,9 @@ msgstr "Collections…"
 msgid "Collinear move"
 msgstr "Coup colinéaire"
 
+msgid "Colombia"
+msgstr "Colombie"
+
 msgid "Colour"
 msgstr "Couleur"
 
@@ -5613,6 +5739,9 @@ msgstr "Réglages communs, imposés à tous les moteurs (0 = celui de chaque mot
 
 msgid "Common settings: {}"
 msgstr "Réglages communs : {}"
+
+msgid "Comoros"
+msgstr "Comores"
 
 msgid "Compact"
 msgstr "Compacter"
@@ -5688,6 +5817,9 @@ msgstr "Des conditions, une par ligne, toutes vraies dans la même position. Un 
 
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "Confirmé : « {} ». Ctrl+Z annule."
+
+msgid "Congo"
+msgstr "Congo"
 
 msgid "Connect this board again as soon as it is there"
 msgstr "Reconnecter cet échiquier dès qu'il est là"
@@ -5955,6 +6087,9 @@ msgstr "Partie par correspondance contre {} : le moteur est verrouillé sur la p
 msgid "Correspondence game against {}: the engine is locked on this game"
 msgstr "Partie par correspondance contre {} : le moteur est verrouillé sur cette partie"
 
+msgid "Costa Rica"
+msgstr "Costa Rica"
+
 msgid "Could not check for a new version: {}"
 msgstr "Impossible de vérifier s'il y a une nouvelle version : {}"
 
@@ -6112,6 +6247,9 @@ msgstr "Critique"
 msgid "Critical position: {}"
 msgstr "Position critique : {}"
 
+msgid "Croatia"
+msgstr "Croatie"
+
 msgid "Crosstable"
 msgstr "Tableau croisé"
 
@@ -6184,6 +6322,12 @@ msgstr "Ctrl+clic (ou Espace) sur une seconde ligne pour fusionner deux graphies
 msgid "Ctrl+click to type a value."
 msgstr "Ctrl+clic pour taper une valeur."
 
+msgid "Cuba"
+msgstr "Cuba"
+
+msgid "Curaçao"
+msgstr "Curaçao"
+
 msgid "Custom"
 msgstr "Personnalisé"
 
@@ -6226,6 +6370,15 @@ msgstr "Cycle {} : {}, objectif manqué · {} % justes"
 msgid "Cycles"
 msgstr "Cycles"
 
+msgid "Cyprus"
+msgstr "Chypre"
+
+msgid "Czechia"
+msgstr "Tchéquie"
+
+msgid "Côte d'Ivoire"
+msgstr "Côte d'Ivoire"
+
 msgid "DE"
 msgstr "DE"
 
@@ -6254,6 +6407,9 @@ msgstr[1] "DGT · ≠ {} cases"
 
 msgid "DGT, version {} · "
 msgstr "DGT, version {} · "
+
+msgid "DR Congo"
+msgstr "RD Congo"
 
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {} : demi-coups avant une prise ou un coup de pion"
@@ -6409,6 +6565,9 @@ msgstr "Supprimée ; « {} » la redemande : téléchargée à nouveau depuis sa
 msgid "Delete…"
 msgstr "Supprimer…"
 
+msgid "Denmark"
+msgstr "Danemark"
+
 msgid "Depth"
 msgstr "Profondeur"
 
@@ -6493,6 +6652,9 @@ msgstr "Tout fermer"
 msgid "Dismiss what changed: {}"
 msgstr "Fermer l'avis des changements : {}"
 
+msgid "Djibouti"
+msgstr "Djibouti"
+
 msgid "Do not show it again"
 msgstr "Ne plus l'afficher"
 
@@ -6501,6 +6663,12 @@ msgstr "Ne reprenez pas tout de suite : un coup fait mieux."
 
 msgid "Do not take back at once: one move wins more."
 msgstr "Ne reprenez pas tout de suite : un coup gagne davantage."
+
+msgid "Dominica"
+msgstr "Dominique"
+
+msgid "Dominican Republic"
+msgstr "République dominicaine"
 
 msgid "Don't keep it"
 msgstr "Ne pas la garder"
@@ -7021,6 +7189,9 @@ msgstr "Très facile"
 msgid "Easy: the winning move takes a man left undefended, or mates; medium: a check or a capture that starts a combination; hard: a quiet move. Only in a contested game (within 2 pawns), from move {} to move {}, checked by the analysis engine on the engine's own time. Measured on 30 Lichess games: 0.7 occasions a side and a game, mostly hard or medium; an easy one is rare."
 msgstr "Facile : le coup gagnant prend une pièce laissée sans défense, ou mate ; moyenne : un échec ou une prise qui commence une combinaison ; difficile : un coup tranquille. Seulement dans une partie disputée (à 2 pions près), du coup {} au coup {}, vérifié par le moteur d'analyse sur le temps du moteur. Mesuré sur 30 parties Lichess : 0,7 occasion par camp et par partie, surtout difficiles ou moyennes ; une facile est rare."
 
+msgid "Ecuador"
+msgstr "Équateur"
+
 msgid "Edit"
 msgstr "Modifier"
 
@@ -7063,11 +7234,17 @@ msgstr "Modifier · E"
 msgid "Edit…"
 msgstr "Modifier…"
 
+msgid "Egypt"
+msgstr "Égypte"
+
 msgid "Eight pawns against eight"
 msgstr "Huit pions contre huit"
 
 msgid "Either colour"
 msgstr "Les deux couleurs"
+
+msgid "El Salvador"
+msgstr "Salvador"
 
 msgid "Electronic board"
 msgstr "Échiquier électronique"
@@ -7285,6 +7462,9 @@ msgstr "Moteurs sur cette machine ({})"
 msgid "Engines' own books off"
 msgstr "Livres propres des moteurs désactivés"
 
+msgid "England"
+msgstr "Angleterre"
+
 msgid "English"
 msgstr "anglais"
 
@@ -7423,8 +7603,14 @@ msgstr "Position égale"
 msgid "Equality"
 msgstr "Égalité"
 
+msgid "Equatorial Guinea"
+msgstr "Guinée équatoriale"
+
 msgid "Eraser"
 msgstr "Gomme"
+
+msgid "Eritrea"
+msgstr "Érythrée"
 
 msgid "Error: {}"
 msgstr "Erreur : {}"
@@ -7470,6 +7656,15 @@ msgstr "Échap aussi : l'échiquier revient à la question."
 
 msgid "Escape: the tabs again"
 msgstr "Échap : retour aux onglets"
+
+msgid "Estonia"
+msgstr "Estonie"
+
+msgid "Eswatini"
+msgstr "Eswatini"
+
+msgid "Ethiopia"
+msgstr "Éthiopie"
 
 msgid "Eval"
 msgstr "Éval"
@@ -7869,6 +8064,9 @@ msgstr "Champs en plus dans les commentaires :"
 msgid "F1: more in the guide"
 msgstr "F1 : en savoir plus dans le guide"
 
+msgid "FIDE"
+msgstr "FIDE"
+
 msgid "FIDE card of {}"
 msgstr "Fiche FIDE de {}"
 
@@ -7920,6 +8118,9 @@ msgstr "Liste de classement FIDE"
 msgid "FIDE's rating list in the profile cannot be read: {}"
 msgstr "La liste de classement FIDE du profil ne peut pas être lue : {}"
 
+msgid "FIDE's rating list of {}"
+msgstr "Liste de classement FIDE ({})"
+
 msgid "FIDE's rating list of {}: {} players, kept in your profile"
 msgstr "La liste de classement FIDE ({}) : {} joueurs, gardée dans votre profil"
 
@@ -7932,8 +8133,14 @@ msgstr "Échec : {}"
 msgid "Fair play: nothing is searched while you play a live game, nor while one of your games in progress is at one of its positions. It goes on after."
 msgstr "Fair-play : rien n'est cherché pendant que vous jouez une partie en direct, ni pendant qu'une de vos parties en cours est à l'une de ses positions. La recherche continue après."
 
+msgid "Falkland Islands / Malvinas"
+msgstr "Îles Falkland / Malouines"
+
 msgid "Families"
 msgstr "Familles"
+
+msgid "Faroe Islands"
+msgstr "Îles Féroé"
 
 msgid "Fast"
 msgstr "Rapide"
@@ -7985,6 +8192,9 @@ msgstr "Figurines"
 
 msgid "Figurines in the notation"
 msgstr "Figurines dans la notation"
+
+msgid "Fiji"
+msgstr "Fidji"
 
 msgid "File"
 msgstr "Fichier"
@@ -8089,6 +8299,9 @@ msgstr "Terminé"
 
 msgid "Finishes the running games first, or stops now; either way the tournament can be resumed where it stopped."
 msgstr "Termine d'abord les parties en cours, ou arrête tout de suite ; dans les deux cas, le tournoi peut reprendre là où il s'est arrêté."
+
+msgid "Finland"
+msgstr "Finlande"
 
 msgid "Firmware"
 msgstr "Micrologiciel"
@@ -8423,6 +8636,9 @@ msgstr "Quatre échelons : le moment, l'idée, la pièce, le coup. Alt+H de nouv
 msgid "Frame {} of {}"
 msgstr "Image {} sur {}"
 
+msgid "France"
+msgstr "France"
+
 msgid "Free board"
 msgstr "Échiquier libre"
 
@@ -8437,6 +8653,9 @@ msgstr "Gratuit, sans compte : ses adresses changent de temps en temps, et son d
 
 msgid "French"
 msgstr "français"
+
+msgid "French Southern and Antarctic Lands"
+msgstr "Terres australes et antarctiques françaises"
 
 msgid "French, Milner, 1.e4 e6 2.d4, C02…"
 msgstr "Française, Milner, 1.e4 e6 2.d4, C02…"
@@ -8585,8 +8804,14 @@ msgstr "GPU"
 msgid "GPUs"
 msgstr "GPU"
 
+msgid "Gabon"
+msgstr "Gabon"
+
 msgid "Gain space"
 msgstr "Gagner de l'espace"
+
+msgid "Gambia"
+msgstr "Gambie"
 
 msgid "Gambit"
 msgstr "Gambit"
@@ -8634,6 +8859,9 @@ msgstr "Points de partie"
 
 msgid "Game shown:"
 msgstr "Partie diffusée :"
+
+msgid "Game theme"
+msgstr "Thème"
 
 msgid "Game {}"
 msgstr "Partie {}"
@@ -8761,8 +8989,14 @@ msgstr "Gauntlet {} contre {} moteurs"
 msgid "Generate Chess324 book"
 msgstr "Générer un livre Chess324"
 
+msgid "Georgia"
+msgstr "Géorgie"
+
 msgid "German"
 msgstr "allemand"
+
+msgid "Germany"
+msgstr "Allemagne"
 
 msgid "Get a batch · {} puzzle"
 msgid_plural "Get a batch · {} puzzles"
@@ -8771,6 +9005,9 @@ msgstr[1] "Obtenir un lot · {} problèmes"
 
 msgid "Getting started"
 msgstr "Premiers pas"
+
+msgid "Ghana"
+msgstr "Ghana"
 
 msgid "GitHub answered {} for {}"
 msgstr "GitHub a répondu {} pour {}"
@@ -8847,8 +9084,8 @@ msgstr "Donne {}."
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
 msgstr "Glicko-2, comme Lichess classe les problèmes : un problème résolu du premier coup, sans indice, est gagné contre son propre classement. Il part de votre classement de problèmes Lichess quand votre compte est associé, sinon de 1500 ; les résultats des problèmes hors ligne ne peuvent pas retourner à Lichess. {} problèmes classés jusqu'ici."
 
-msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is given. Nothing is sent."
-msgstr "Glicko-2, comme votre classement aux problèmes, « ± » sa certitude. L'adversaire compte pour sa force déclarée : un moteur réglé à 1500 n'est pas un joueur à 1500 (son échelle est celle de ses auteurs, mesurée contre d'autres moteurs). Ce classement se lit donc « contre les moteurs », à part de Lichess et des problèmes, sur cet ordinateur seulement. Maia-3 compte pour sa force mesurée contre un moteur réglé par son Elo, pas pour le classement qu'on lui donne. Rien n'est envoyé."
+msgid "Glicko-2, as your puzzle rating, “±” says how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is given. Nothing is sent."
+msgstr "Glicko-2, comme votre classement aux problèmes ; « ± » indique sa certitude. L'adversaire compte pour sa force déclarée : un moteur réglé à 1500 n'est pas un joueur à 1500 (son échelle est celle de ses auteurs, mesurée contre d'autres moteurs). Ce classement se lit donc « contre les moteurs », à part de Lichess et des problèmes, sur cet ordinateur seulement. Maia-3 compte pour sa force mesurée contre un moteur réglé par son Elo, pas pour le classement qu'on lui donne. Rien n'est envoyé."
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
 msgstr "Glicko-2, comme votre classement aux problèmes. Au départ, votre classement rapide Lichess quand un compte est associé, sinon 1500 ; « ± » dit sa certitude, large pendant les premières parties."
@@ -8913,11 +9150,20 @@ msgstr "Bon coup"
 msgid "Good, {}. I hoped you would miss it."
 msgstr "Bien, {}. J'espérais que vous le manqueriez."
 
+msgid "Greece"
+msgstr "Grèce"
+
 msgid "Greek"
 msgstr "grec"
 
 msgid "Green"
 msgstr "Vert"
+
+msgid "Greenland"
+msgstr "Groenland"
+
+msgid "Grenada"
+msgstr "Grenade"
 
 msgid "Grey"
 msgstr "Gris"
@@ -8939,6 +9185,15 @@ msgstr "Groupes : {}"
 
 msgid "Grünfeld"
 msgstr "Grünfeld"
+
+msgid "Guam"
+msgstr "Guam"
+
+msgid "Guatemala"
+msgstr "Guatemala"
+
+msgid "Guernsey"
+msgstr "Guernesey"
 
 msgid "Guess a live game's next move, on or off"
 msgstr "Deviner le prochain coup d'une partie en direct, activé ou non"
@@ -9000,6 +9255,15 @@ msgstr "Visite guidée"
 msgid "Guided visit of the key moments"
 msgstr "Visite guidée des moments clés"
 
+msgid "Guinea"
+msgstr "Guinée"
+
+msgid "Guinea-Bissau"
+msgstr "Guinée-Bissau"
+
+msgid "Guyana"
+msgstr "Guyana"
+
 msgid "G{}"
 msgstr "P{}"
 
@@ -9017,6 +9281,9 @@ msgstr "Page HTML"
 
 msgid "HTML page…"
 msgstr "Page HTML…"
+
+msgid "Haiti"
+msgstr "Haïti"
 
 msgid "Half as fast again, the voice at its pitch"
 msgstr "Une fois et demie plus vite, la voix à sa hauteur"
@@ -9222,6 +9489,12 @@ msgstr "Accueil · Échiquier · Bases · Ouvertures · Lichess · Moteurs"
 msgid "Home's “In progress” says where it stands; Enter leads there. Several tournaments may wait; one game is played at a time. Giving a tournament up loses your remaining games, after a preview."
 msgstr "« En cours » de la page Accueil dit où il en est ; Entrée y mène. Plusieurs tournois peuvent attendre ; une partie se joue à la fois. Abandonner un tournoi perd vos parties restantes par forfait, après un aperçu."
 
+msgid "Honduras"
+msgstr "Honduras"
+
+msgid "Hong Kong"
+msgstr "Hong Kong"
+
 msgid "Hook mate"
 msgstr "Mat du crochet"
 
@@ -9306,6 +9579,9 @@ msgstr "Humain"
 msgid "Humans"
 msgstr "Humains"
 
+msgid "Hungary"
+msgstr "Hongrie"
+
 msgid "I am back in the game."
 msgstr "Je suis de retour dans la partie."
 
@@ -9344,6 +9620,9 @@ msgstr "J'aime ma position."
 
 msgid "I think I am winning."
 msgstr "Je crois que je gagne."
+
+msgid "Iceland"
+msgstr "Islande"
 
 msgid "Icon"
 msgstr "Icône"
@@ -9650,6 +9929,12 @@ msgstr "Inactif : absent des sélecteurs de moteurs."
 msgid "Increment (s)"
 msgstr "Incrément (s)"
 
+msgid "India"
+msgstr "Inde"
+
+msgid "Indonesia"
+msgstr "Indonésie"
+
 msgid "Infinite"
 msgstr "Infini"
 
@@ -9782,6 +10067,18 @@ msgstr "Dans « {} », sous son numéro · Ctrl+Maj+S : une copie ailleurs"
 msgid "Introduction"
 msgstr "Introduction"
 
+msgid "Iran"
+msgstr "Iran"
+
+msgid "Iraq"
+msgstr "Irak"
+
+msgid "Ireland"
+msgstr "Irlande"
+
+msgid "Isle of Man"
+msgstr "Île de Man"
+
 msgid "Isolated d-pawn"
 msgstr "Pion dame isolé"
 
@@ -9790,6 +10087,9 @@ msgstr "Pion dame isolé"
 
 msgid "Isolated, doubled and passed pawns."
 msgstr "Les pions isolés, doublés et passés."
+
+msgid "Israel"
+msgstr "Israël"
 
 msgid "Issue"
 msgstr "Numéro"
@@ -10039,6 +10339,9 @@ msgstr "italien"
 
 msgid "Italian Game"
 msgstr "Partie italienne"
+
+msgid "Italy"
+msgstr "Italie"
 
 msgid "Its PGN asked again, the changed chapters marked."
 msgstr "Son PGN redemandé, les chapitres changés marqués."
@@ -10553,11 +10856,20 @@ msgstr "Il…"
 msgid "JPEG or PNG, copied into the game's media folder"
 msgstr "JPEG ou PNG, copiée dans le dossier des médias de la partie"
 
+msgid "Jamaica"
+msgstr "Jamaïque"
+
 msgid "Jan"
 msgstr "janv."
 
 msgid "January {}"
 msgstr "janvier {}"
+
+msgid "Japan"
+msgstr "Japon"
+
+msgid "Jersey"
+msgstr "Jersey"
 
 msgid "Join"
 msgstr "Rejoindre"
@@ -10573,6 +10885,9 @@ msgstr "Inscription…"
 
 msgid "Joins the arena again: Lichess pairs you, the aids are locked again."
 msgstr "Rejoint l'arène : Lichess vous apparie, les aides sont de nouveau verrouillées."
+
+msgid "Jordan"
+msgstr "Jordanie"
 
 msgid "Judge the moves with it"
 msgstr "Juger les coups avec elle"
@@ -10610,6 +10925,9 @@ msgstr "MOMENTS CLÉS"
 msgid "KS"
 msgstr "KS"
 
+msgid "Kazakhstan"
+msgstr "Kazakhstan"
+
 msgid "Keep"
 msgstr "Garder"
 
@@ -10638,9 +10956,6 @@ msgid "Keep it in a database…"
 msgstr "Le garder dans une base…"
 
 msgid "Keep it · Esc"
-msgstr "Le garder · Échap"
-
-msgid "Keep it · Escape"
 msgstr "Le garder · Échap"
 
 msgid "Keep it: its voice up to {}, its {} and {} join the lesson; the moves it played come back into the game."
@@ -10732,6 +11047,9 @@ msgstr "Garder {} sur cette position"
 
 msgid "Keep {} too"
 msgstr "Garder aussi {}"
+
+msgid "Kenya"
+msgstr "Kenya"
 
 msgid "Kept among its texts and shown above its list; the game without moves that held it is marked deleted."
 msgstr "Gardée parmi ses textes et affichée au-dessus de sa liste ; la partie sans coups qui la contenait est marquée supprimée."
@@ -10900,8 +11218,17 @@ msgstr "Savoir quand mes parties Lichess commencent et se terminent…"
 msgid "Know when one of your games starts and ends, wherever you play"
 msgstr "Savoir quand une de vos parties commence et se termine, où que vous jouiez"
 
+msgid "Kosovo"
+msgstr "Kosovo"
+
 msgid "Koya"
 msgstr "Koya"
+
+msgid "Kuwait"
+msgstr "Koweït"
+
+msgid "Kyrgyzstan"
+msgstr "Kirghizistan"
 
 msgid "LOS {:.1f} %"
 msgstr "LOS {:.1f} %"
@@ -10914,6 +11241,9 @@ msgstr "En paysage, chaque joueur listé."
 
 msgid "Language"
 msgstr "Langue"
+
+msgid "Laos"
+msgstr "Laos"
 
 msgid "Large tournament"
 msgstr "Grand tournoi"
@@ -10950,6 +11280,9 @@ msgstr "Derniers résultats"
 
 msgid "Latest version on GitHub: {} (this is {})"
 msgstr "Dernière version sur GitHub : {} (version actuelle : {})"
+
+msgid "Latvia"
+msgstr "Lettonie"
 
 msgid "Layout"
 msgstr "Disposition"
@@ -11008,6 +11341,9 @@ msgstr "Quitter · Échap"
 msgid "Leaving you tactics"
 msgstr "En vous laissant des tactiques"
 
+msgid "Lebanon"
+msgstr "Liban"
+
 msgid "Left on purpose: {} mated by force ({})."
 msgstr "Tactique laissée exprès : {} matait par force ({})."
 
@@ -11037,6 +11373,9 @@ msgstr "Laissées de côté : une recapture sur la case qui vient d'être prise 
 
 msgid "Length"
 msgstr "Longueur"
+
+msgid "Lesotho"
+msgstr "Lesotho"
 
 msgid "Less"
 msgstr "Moins"
@@ -11068,11 +11407,17 @@ msgstr "Lettres dans la notation"
 msgid "Level"
 msgstr "Niveau"
 
+msgid "Liberia"
+msgstr "Liberia"
+
 msgid "Library"
 msgstr "Bibliothèque"
 
 msgid "Library engine"
 msgstr "Moteur de la bibliothèque"
+
+msgid "Libya"
+msgstr "Libye"
 
 msgid "License: {} · {}"
 msgstr "Licence : {} · {}"
@@ -11761,9 +12106,6 @@ msgstr "Lichess, gardées hors ligne"
 msgid "Lichess, {:+.2f} to {:+.2f}: {} positions at depth {} or more, after {} to {} plies"
 msgstr "Lichess, {:+.2f} à {:+.2f} : {} positions à la profondeur {} ou plus, après {} à {} demi-coups"
 
-msgid "Lichess, ~5 KB"
-msgstr "Lichess, ~5 Ko"
-
 msgid "Lichess: the account could not be kept: {}"
 msgstr "Lichess : le compte n'a pas pu être gardé : {}"
 
@@ -11787,6 +12129,9 @@ msgstr "Lichess : {}"
 
 msgid "Lichess: “{}” could not be made: {}"
 msgstr "Lichess : la base « {} » n'a pas pu être créée : {}"
+
+msgid "Liechtenstein"
+msgstr "Liechtenstein"
 
 msgid "Lies"
 msgstr "Posé"
@@ -11961,6 +12306,9 @@ msgstr "Recherche de ses tournois…"
 
 msgid "Listing the tablebases of {}…"
 msgstr "Liste des tables de finales de {}…"
+
+msgid "Lithuania"
+msgstr "Lituanie"
 
 msgid "Live"
 msgstr "Direct"
@@ -12200,6 +12548,9 @@ msgstr "Lucena"
 msgid "Lumbra's Gigabase (.7z, .pgn)"
 msgstr "Lumbra's Gigabase (.7z, .pgn)"
 
+msgid "Luxembourg"
+msgstr "Luxembourg"
+
 msgid "Lyon"
 msgstr "Lyon"
 
@@ -12215,6 +12566,9 @@ msgstr "Mo de mémoire (actuellement {})"
 msgid "MB; 0: the engine's own."
 msgstr "Mo ; 0 : celui du moteur."
 
+msgid "Macau"
+msgstr "Macao"
+
 msgid "Machine {}"
 msgstr "Machine {}"
 
@@ -12223,6 +12577,9 @@ msgstr "Machine : {} cœurs physiques, {} threads"
 
 msgid "Machines"
 msgstr "Machines"
+
+msgid "Madagascar"
+msgstr "Madagascar"
 
 msgid "Made by the program, without a sound file: a knock for a move, a heavier one for a capture, a sharp one for a check, two ticks when your clock runs low, two soft notes at the end of a game. Where each is heard is chosen below."
 msgstr "Produits par le programme, sans fichier son : un claquement pour un coup, un plus lourd pour une prise, un plus sec pour un échec, deux tics quand votre pendule est basse, deux notes douces à la fin d'une partie. Où chacun s'entend se choisit plus bas."
@@ -12394,6 +12751,21 @@ msgstr "Création du dossier {}…"
 
 msgid "Making the report: {}… {} %"
 msgstr "Préparation du rapport : {}… {} %"
+
+msgid "Malawi"
+msgstr "Malawi"
+
+msgid "Malaysia"
+msgstr "Malaisie"
+
+msgid "Maldives"
+msgstr "Maldives"
+
+msgid "Mali"
+msgstr "Mali"
+
+msgid "Malta"
+msgstr "Malte"
 
 msgid "Man"
 msgstr "Homme"
@@ -12590,6 +12962,12 @@ msgstr "Mats"
 msgid "Mates in 1 to 5 of the puzzles; Q, R, 2B, B+N against the tables."
 msgstr "Les mats en 1 à 5 coups des problèmes ; D, T, 2F, F+C contre les tables."
 
+msgid "Mauritania"
+msgstr "Mauritanie"
+
+msgid "Mauritius"
+msgstr "Maurice"
+
 msgid "Max games"
 msgstr "Parties max"
 
@@ -12706,6 +13084,9 @@ msgstr "Fusion : {} · Ctrl+Z la reprend"
 msgid "Merging in the background… Escape cancels."
 msgstr "Fusion en arrière-plan… Échap annule."
 
+msgid "Mexico"
+msgstr "Mexique"
+
 msgid "Microphone"
 msgstr "Microphone"
 
@@ -12793,11 +13174,23 @@ msgstr "Partie modèle"
 msgid "Modified"
 msgstr "Modifié"
 
+msgid "Moldova"
+msgstr "Moldavie"
+
 msgid "Moment {} of {} · your game played {}"
 msgstr "Moment {} sur {} · votre partie a joué {}"
 
+msgid "Monaco"
+msgstr "Monaco"
+
 msgid "Monday"
 msgstr "Lundi"
+
+msgid "Mongolia"
+msgstr "Mongolie"
+
+msgid "Montenegro"
+msgstr "Monténégro"
 
 msgid "Month"
 msgstr "Mois"
@@ -12816,6 +13209,9 @@ msgstr "Plus : la maintenance de la base"
 
 msgid "More…"
 msgstr "Plus…"
+
+msgid "Morocco"
+msgstr "Maroc"
 
 msgid "Morphy's mate"
 msgstr "Mat de Morphy"
@@ -12923,6 +13319,9 @@ msgstr "Des coups que vous avez joués, pas encore dans l'arbre : Entrée les en
 msgid "Moving to “{}”…"
 msgstr "Déplacement vers « {} »…"
 
+msgid "Mozambique"
+msgstr "Mozambique"
+
 msgid "MultiPV {}"
 msgstr "MultiPV {}"
 
@@ -12983,6 +13382,9 @@ msgstr "Ma position s'effondre."
 msgid "My rook on {} is where I wanted it."
 msgstr "Ma tour en {} est là où je la voulais."
 
+msgid "Myanmar"
+msgstr "Birmanie"
+
 msgid "N, the novelty: the first move no earlier game had played (theory: a move {} earlier games played at least). Other programs call it a novelty, or TN."
 msgstr "N, la nouveauté : le premier coup qu'aucune partie antérieure n'avait joué (théorie : un coup qu'au moins {} parties antérieures ont joué). D'autres programmes l'appellent une nouveauté, ou NT."
 
@@ -13010,8 +13412,14 @@ msgstr "Nom : {} → {}"
 msgid "Names of the list that are no library engine"
 msgstr "Noms de la liste qui ne sont pas des moteurs de la bibliothèque"
 
+msgid "Namibia"
+msgstr "Namibie"
+
 msgid "Narrow: the best moves"
 msgstr "Étroite : les meilleurs coups"
+
+msgid "Nauru"
+msgstr "Nauru"
 
 msgid "Navigation buttons under the boards"
 msgstr "Boutons de navigation sous les échiquiers"
@@ -13025,6 +13433,15 @@ msgstr "À traiter"
 msgid "Neither an engine nor offline evaluations"
 msgstr "Ni moteur ni évaluations hors ligne"
 
+msgid "Nepal"
+msgstr "Népal"
+
+msgid "Netherlands"
+msgstr "Pays-Bas"
+
+msgid "Netherlands Antilles"
+msgstr "Antilles néerlandaises"
+
 msgid "Never"
 msgstr "Jamais"
 
@@ -13033,6 +13450,12 @@ msgstr "Jamais dans une partie sur Lichess, classée ou amicale : fair-play. La 
 
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
 msgstr "Jamais plus du quart de sa pendule ; « Jouer maintenant » (Alt+M) le fait jouer aussitôt."
+
+msgid "New Caledonia"
+msgstr "Nouvelle-Calédonie"
+
+msgid "New Zealand"
+msgstr "Nouvelle-Zélande"
 
 msgid "New achievement: {}, {} ({})"
 msgstr "Nouveau succès : {}, {} ({})"
@@ -13176,6 +13599,15 @@ msgid "Next: {} position of “{}”"
 msgid_plural "Next: {} positions of “{}”"
 msgstr[0] "Ensuite : {} position de « {} »"
 msgstr[1] "Ensuite : {} positions de « {} »"
+
+msgid "Nicaragua"
+msgstr "Nicaragua"
+
+msgid "Niger"
+msgstr "Niger"
+
+msgid "Nigeria"
+msgstr "Nigeria"
 
 msgid "Nimzo-Indian"
 msgstr "Nimzo-indienne"
@@ -13863,11 +14295,11 @@ msgstr "Aucun pion sur les colonnes d et e, huit coups de suite entre les coups 
 msgid "No pawn push nor piece route is played in a tenth of the games."
 msgstr "Aucune poussée de pion ni aucun trajet de pièce n'est joué dans un dixième des parties."
 
-msgid "No photo"
-msgstr "Pas de photo"
-
 msgid "No photo shown nor asked; those kept stay in your profile."
 msgstr "Aucune photo affichée ni demandée ; celles gardées restent dans votre profil."
+
+msgid "No photo\non Lichess"
+msgstr "Pas de photo\nsur Lichess"
 
 msgid "No plans nor structures under 50 games: a frequency needs them."
 msgstr "Pas de plans ni de structures sous 50 parties : une fréquence en a besoin."
@@ -14288,6 +14720,18 @@ msgstr "Elo normalisé (fishtest, OpenBench), avec son intervalle à 95 %."
 msgid "Normally"
 msgstr "Normalement"
 
+msgid "North Korea"
+msgstr "Corée du Nord"
+
+msgid "North Macedonia"
+msgstr "Macédoine du Nord"
+
+msgid "Northern Cyprus"
+msgstr "Chypre du Nord"
+
+msgid "Norway"
+msgstr "Norvège"
+
 msgid "Not"
 msgstr "Pas"
 
@@ -14414,9 +14858,6 @@ msgstr "Non fait : {}. Ce qui a été fait avant reste."
 msgid "Not downloaded"
 msgstr "Non téléchargé"
 
-msgid "Not during"
-msgstr "Pas pendant"
-
 msgid "Not during a game on Lichess (fair play)."
 msgstr "Pas pendant une partie sur Lichess (fair-play)."
 
@@ -14431,6 +14872,9 @@ msgstr "Pas pendant votre partie sur Lichess : les parties antérieures attenden
 
 msgid "Not during your live game on Lichess"
 msgstr "Pas pendant votre partie en direct sur Lichess"
+
+msgid "Not during\na game"
+msgstr "Pas pendant\nune partie"
 
 msgid "Not enough memory to draw it."
 msgstr "Pas assez de mémoire pour la dessiner."
@@ -14888,6 +15332,9 @@ msgstr "Diffusions officielles"
 
 msgid "Offline"
 msgstr "Hors ligne"
+
+msgid "Oman"
+msgstr "Oman"
 
 msgid "On Enter only"
 msgstr "Sur Entrée seulement"
@@ -15784,11 +16231,29 @@ msgstr "Paires gagnées / perdues"
 msgid "Pairs: those scoring 1 for each engine, a win and a loss or two draws."
 msgstr "Paires : celles qui rapportent 1 point à chaque moteur, une victoire et une défaite ou deux nulles."
 
+msgid "Pakistan"
+msgstr "Pakistan"
+
+msgid "Palau"
+msgstr "Palaos"
+
+msgid "Palestine"
+msgstr "Palestine"
+
+msgid "Panama"
+msgstr "Panama"
+
 msgid "Panels"
 msgstr "Panneaux"
 
 msgid "Paper:"
 msgstr "Papier :"
+
+msgid "Papua New Guinea"
+msgstr "Papouasie-Nouvelle-Guinée"
+
+msgid "Paraguay"
+msgstr "Paraguay"
 
 msgid "Part of a FEN, or moves of a PGN book (e4 e5 Nf3)."
 msgstr "Une partie d'une FEN, ou des coups d'un livre PGN (e4 e5 Nf3)."
@@ -15959,6 +16424,9 @@ msgstr "Périodes : ce qui reste de l'une passe à la suivante. Le moteur reçoi
 msgid "Perpetual check"
 msgstr "Échec perpétuel"
 
+msgid "Peru"
+msgstr "Pérou"
+
 msgid "Petroff"
 msgstr "Petroff"
 
@@ -15967,6 +16435,9 @@ msgstr "Philidor"
 
 msgid "Philidor's defence"
 msgstr "La défense de Philidor"
+
+msgid "Philippines"
+msgstr "Philippines"
 
 msgid "Photo: Lichess"
 msgstr "Photo : Lichess"
@@ -16342,6 +16813,9 @@ msgstr "Pointez une pièce sur l'échiquier, puis Ctrl+K « Cette manœuvre »."
 msgid "Points"
 msgstr "Points"
 
+msgid "Poland"
+msgstr "Pologne"
+
 msgid "Polish"
 msgstr "polonais"
 
@@ -16377,6 +16851,9 @@ msgstr "Mode portable"
 
 msgid "Portable mode: off"
 msgstr "Mode portable : désactivé"
+
+msgid "Portugal"
+msgstr "Portugal"
 
 msgid "Portuguese"
 msgstr "portugais"
@@ -16655,6 +17132,9 @@ msgstr "Publique : listée sur Lichess"
 msgid "Publish on the internet"
 msgstr "Publier sur internet"
 
+msgid "Puerto Rico"
+msgstr "Porto Rico"
+
 msgid "Push the games to lichess"
 msgstr "Envoyer les parties sur lichess"
 
@@ -16771,6 +17251,9 @@ msgstr "Problèmes : {}"
 
 msgid "Puzzles: {} · {}"
 msgstr "Problèmes : {} · {}"
+
+msgid "Qatar"
+msgstr "Qatar"
 
 msgid "Quality %d samples"
 msgstr "Qualité %d échantillons"
@@ -16908,6 +17391,9 @@ msgstr "Rapide"
 
 msgid "Rapid games"
 msgstr "Parties rapides"
+
+msgid "Rapid rating"
+msgstr "Rapide"
 
 msgid "Rapid tie-break"
 msgstr "Départage en rapide"
@@ -17720,6 +18206,9 @@ msgstr "Juste cette fois : redemandée dans cette séance, puis demain."
 msgid "Right: {}."
 msgstr "Juste : {}."
 
+msgid "Romania"
+msgstr "Roumanie"
+
 msgid "Rook"
 msgstr "Tour"
 
@@ -17963,11 +18452,17 @@ msgstr "Tourne sur"
 msgid "Runs on {}: {}"
 msgstr "Tourne sur {} : {}"
 
+msgid "Russia"
+msgstr "Russie"
+
 msgid "Russian"
 msgstr "russe"
 
 msgid "Ruy Lopez"
 msgstr "Partie espagnole"
+
+msgid "Rwanda"
+msgstr "Rwanda"
 
 msgid "R{}"
 msgstr "R{}"
@@ -18056,14 +18551,29 @@ msgstr "Dit une fois, aujourd'hui : un clic montre tous les succès et la ligne 
 msgid "Said only when the tables say so: written from their verdicts and distances, without the model."
 msgstr "Dit seulement quand les tables le disent : écrit d'après leurs verdicts et leurs distances, sans le modèle."
 
+msgid "Saint Kitts and Nevis"
+msgstr "Saint-Christophe-et-Niévès"
+
+msgid "Saint Lucia"
+msgstr "Sainte-Lucie"
+
+msgid "Saint Vincent and the Grenadines"
+msgstr "Saint-Vincent-et-les-Grenadines"
+
 msgid "Same move as the analysis"
 msgstr "Même coup que l'analyse"
 
 msgid "Same number of games"
 msgstr "Même nombre de parties"
 
+msgid "San Marino"
+msgstr "Saint-Marin"
+
 msgid "Saturday"
 msgstr "Samedi"
+
+msgid "Saudi Arabia"
+msgstr "Arabie saoudite"
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -18199,6 +18709,9 @@ msgstr "Scores en pions, du point de vue des Blancs, quel que soit le camp au tr
 
 msgid "Scotch"
 msgstr "Partie écossaise"
+
+msgid "Scotland"
+msgstr "Écosse"
 
 msgid "Scratch"
 msgstr "Brouillon"
@@ -18422,6 +18935,9 @@ msgstr "Envoie de nouveau la même demande ; rien d'autre n'est envoyé."
 msgid "Sends the same request to {} again; nothing else is sent."
 msgstr "Envoie de nouveau la même demande à {} ; rien d'autre n'est envoyé."
 
+msgid "Senegal"
+msgstr "Sénégal"
+
 msgid "Seniors (50 and over)"
 msgstr "Seniors (50 ans et plus)"
 
@@ -18484,6 +19000,9 @@ msgstr "septembre {}"
 
 msgid "Sequential probability ratio test, as fishtest and OpenBench run it: plays until it can tell, with the error rates alpha and beta, whether A is worth elo1 more than B (H1 accepted) or only elo0."
 msgstr "Test séquentiel du rapport de vraisemblance, comme fishtest et OpenBench : joue jusqu'à pouvoir dire, avec les taux d'erreur alpha et beta, si A vaut elo1 de plus que B (H1 acceptée) ou seulement elo0."
+
+msgid "Serbia"
+msgstr "Serbie"
 
 msgid "Serve the web page"
 msgstr "Servir la page web"
@@ -18593,6 +19112,9 @@ msgstr "Plusieurs joueurs de ce nom sur la liste."
 
 msgid "Several tournaments may wait; one game is played at a time."
 msgstr "Plusieurs tournois peuvent attendre ; une partie se joue à la fois."
+
+msgid "Seychelles"
+msgstr "Seychelles"
 
 msgid "Share"
 msgstr "Part"
@@ -18728,6 +19250,9 @@ msgstr "Afficher la barre des calques"
 msgid "Show the photo"
 msgstr "Afficher la photo"
 
+msgid "Show the photo\nLichess, ~5 KB"
+msgstr "Afficher la photo\nLichess, ~5 Ko"
+
 msgid "Show the search for sacrifices"
 msgstr "Afficher la recherche des sacrifices"
 
@@ -18785,6 +19310,9 @@ msgstr "Côte à côte, les fous forment un mur ; avec votre roi, poussez l'autr
 msgid "Side lines"
 msgstr "Lignes secondaires"
 
+msgid "Sierra Leone"
+msgstr "Sierra Leone"
+
 msgid "Since"
 msgstr "Depuis"
 
@@ -18808,6 +19336,9 @@ msgid "Since {}: {} game. Still rare."
 msgid_plural "Since {}: {} games. Still rare."
 msgstr[0] "Depuis {} : {} partie. Encore rare."
 msgstr[1] "Depuis {} : {} parties. Encore rare."
+
+msgid "Singapore"
+msgstr "Singapour"
 
 msgid "Site"
 msgstr "Lieu"
@@ -18842,6 +19373,12 @@ msgstr "Passer celui-ci · Espace"
 msgid "Slav"
 msgstr "Slave"
 
+msgid "Slovakia"
+msgstr "Slovaquie"
+
+msgid "Slovenia"
+msgstr "Slovénie"
+
 msgid "Slow"
 msgstr "Lente"
 
@@ -18859,6 +19396,9 @@ msgstr "Rendu logiciel"
 
 msgid "Solid"
 msgstr "Solide"
+
+msgid "Solomon Islands"
+msgstr "Îles Salomon"
 
 msgid "Solution"
 msgstr "Solution"
@@ -18890,6 +19430,12 @@ msgstr "Résolu après un indice : il compte comme difficile, et votre classemen
 msgid "Solved now, it counts as hard and your rating does not rise; the piece or the move would make it missed."
 msgstr "Résolu maintenant, il compte comme difficile et votre classement ne monte pas ; la pièce ou le coup le feraient compter comme manqué."
 
+msgid "Somalia"
+msgstr "Somalie"
+
+msgid "Somaliland"
+msgstr "Somaliland"
+
 msgid "Some engines take every core by default. Games played at the same time then slow each other down, and the engines lose on time or play weaker than they are."
 msgstr "Certains moteurs prennent tous les cœurs par défaut. Les parties jouées en même temps se ralentissent alors, et les moteurs perdent au temps ou jouent plus faiblement qu'ils ne sont."
 
@@ -18920,6 +19466,15 @@ msgstr "Sources, celles de l'onglet Arbre :"
 msgid "Sources: {}"
 msgstr "Sources : {}"
 
+msgid "South Africa"
+msgstr "Afrique du Sud"
+
+msgid "South Korea"
+msgstr "Corée du Sud"
+
+msgid "South Sudan"
+msgstr "Soudan du Sud"
+
 msgid "Space"
 msgstr "Espace"
 
@@ -18934,6 +19489,9 @@ msgstr "Répétition espacée (SRS) : les positions de la branche à revoir aujo
 
 msgid "Spaced repetition: FSRS, the scheduler Anki uses. Each position where it is your move comes back further apart each time you know it."
 msgstr "Répétition espacée : FSRS, le planificateur qu'utilise Anki. Chaque position où c'est à vous de jouer revient à intervalles plus longs chaque fois que vous la savez."
+
+msgid "Spain"
+msgstr "Espagne"
 
 msgid "Spanish"
 msgstr "espagnol"
@@ -18956,6 +19514,9 @@ msgstr "Orthographe"
 msgid "Squares as a1, a-h2, f3, g3"
 msgstr "Des cases comme a1, a-h2, f3, g3"
 
+msgid "Sri Lanka"
+msgstr "Sri Lanka"
+
 msgid "Stalemate"
 msgstr "Pat"
 
@@ -18973,6 +19534,9 @@ msgstr "Numéro standard ${}"
 
 msgid "Standard numbers ${} and ${}"
 msgstr "Numéros standard ${} et ${}"
+
+msgid "Standard rating"
+msgstr "Standard"
 
 msgid "Standard with tablebases"
 msgstr "Standard avec tables"
@@ -19370,6 +19934,9 @@ msgstr "Liste de contrôle avant envoi"
 msgid "Such a pair is voided and played again from another opening, at most {} times."
 msgstr "Une telle paire est annulée et rejouée depuis une autre ouverture, au plus {} fois."
 
+msgid "Sudan"
+msgstr "Soudan"
+
 msgid "Suggest"
 msgstr "Suggérer"
 
@@ -19391,6 +19958,9 @@ msgstr "Dimanche"
 msgid "Super GM games"
 msgstr "Parties de super GM"
 
+msgid "Suriname"
+msgstr "Suriname"
+
 msgid "Swallow's tail mate"
 msgstr "Mat du guéridon"
 
@@ -19399,6 +19969,9 @@ msgstr "Échanger A et B"
 
 msgid "Swap the engines and their clocks."
 msgstr "Échanger les moteurs et leurs pendules."
+
+msgid "Sweden"
+msgstr "Suède"
 
 msgid "Swiss"
 msgstr "Suisse"
@@ -19416,6 +19989,9 @@ msgid "Swiss, {} round"
 msgid_plural "Swiss, {} rounds"
 msgstr[0] "Suisse, {} ronde"
 msgstr[1] "Suisse, {} rondes"
+
+msgid "Switzerland"
+msgstr "Suisse"
 
 msgid "Symbol ${}"
 msgstr "Symbole ${}"
@@ -19446,6 +20022,9 @@ msgstr "Synchronisation · un clic sur un coup, ou →, le marque à {}"
 
 msgid "Syncing: a click on a move, or →, marks it at the video's time"
 msgstr "Synchronisation : un clic sur un coup, ou →, le marque au temps de la vidéo"
+
+msgid "Syria"
+msgstr "Syrie"
 
 msgid "System"
 msgstr "Système"
@@ -19493,6 +20072,9 @@ msgstr "SyzygyPath = {}"
 
 msgid "SyzygyPath of {}"
 msgstr "SyzygyPath de {}"
+
+msgid "São Tomé and Príncipe"
+msgstr "Sao Tomé-et-Principe"
 
 msgid "TB"
 msgstr "TB"
@@ -19585,6 +20167,9 @@ msgstr "Onglets"
 msgid "Tactics"
 msgstr "Tactique"
 
+msgid "Tajikistan"
+msgstr "Tadjikistan"
+
 msgid "Take B here as a variation"
 msgstr "Prendre B ici comme variante"
 
@@ -19674,6 +20259,9 @@ msgstr "Reprendre un coup : autorisé, compté (Ctrl+Z)"
 
 msgid "Talk to the engine: type commands (an option, a position, a go with given limits, a stop) and read its answers."
 msgstr "Parler au moteur : taper des commandes (une option, une position, un go avec des limites données, un stop) et lire ses réponses."
+
+msgid "Tanzania"
+msgstr "Tanzanie"
 
 msgid "Teal"
 msgstr "Bleu canard"
@@ -19770,6 +20358,9 @@ msgstr "Tests"
 
 msgid "Text"
 msgstr "Texte"
+
+msgid "Thailand"
+msgstr "Thaïlande"
 
 msgid "Thank you for the game!"
 msgstr "Merci pour la partie !"
@@ -24339,10 +24930,8 @@ msgstr "Leur fichier PGN, ses parties listées à côté des coups."
 msgid "Their Round tag tells no round; they stay in the players' crosstable."
 msgstr "Leur balise Round ne donne aucune ronde ; elles restent dans le tableau croisé des joueurs."
 
-msgid "Their accuracy over {} move of {} game."
-msgid_plural "Their accuracy over {} moves of {} games."
-msgstr[0] "Sa précision sur {} coup de {} partie."
-msgstr[1] "Sa précision sur {} coups de {} parties."
+msgid "Their accuracy over {} of {}."
+msgstr "Sa précision sur {} de {}."
 
 msgid "Their analysed games"
 msgstr "Ses parties analysées"
@@ -24375,9 +24964,7 @@ msgid "Their evaluation before the move: winning from +{}, losing from −{}, eq
 msgstr "Son évaluation avant le coup : gagnant dès +{}, perdant dès −{}, à égalité entre −{} et +{} ; les positions entre les deux ne comptent dans aucune catégorie."
 
 msgid "Their events: {}, the most played:"
-msgid_plural "Their events: {}, the most played:"
-msgstr[0] "Ses événements : {}, les plus joués :"
-msgstr[1] "Ses événements : {}, les plus joués :"
+msgstr "Ses événements : {}, les plus joués :"
 
 msgid "Their first castling, long."
 msgstr "Son premier roque, grand."
@@ -24460,6 +25047,9 @@ msgstr "Ses coups : {}"
 
 msgid "Their name on Lichess"
 msgstr "Son nom sur Lichess"
+
+msgid "Their only event:"
+msgstr "Son seul événement :"
 
 msgid "Their opponents and events"
 msgstr "Ses adversaires et ses événements"
@@ -24671,9 +25261,6 @@ msgstr "Les threads, le hash et les lignes propres à cette analyse : ils ne cha
 msgid "This book cannot play for an engine: {}"
 msgstr "Ce livre ne peut pas jouer pour un moteur : {}"
 
-msgid "This build"
-msgstr "Cette version"
-
 msgid "This build has no man's voice in {}: the moves keep their sounds."
 msgstr "Cette version n'a pas de voix d'homme en {} : les coups gardent leurs sons."
 
@@ -24691,6 +25278,9 @@ msgstr "Cette version de RookStudio ne peut pas enregistrer de leçon (compilée
 
 msgid "This build of RookStudio has no video decoder (built without FCG_VIDEO)."
 msgstr "Cette version de RookStudio n'a pas de décodeur vidéo (compilée sans FCG_VIDEO)."
+
+msgid "This build\ncannot show it"
+msgstr "Cette version\nne peut pas l'afficher"
 
 msgid "This collection has no exercise."
 msgstr "Cette collection n'a aucun exercice."
@@ -25024,6 +25614,9 @@ msgstr "Contre la montre, {} min"
 msgid "Times"
 msgstr "Fois"
 
+msgid "Timor-Leste"
+msgstr "Timor oriental"
+
 msgid "Title"
 msgstr "Titre"
 
@@ -25134,6 +25727,12 @@ msgstr "Aujourd'hui {}"
 
 msgid "Today: {}, {}."
 msgstr "Aujourd'hui : {}, {}."
+
+msgid "Togo"
+msgstr "Togo"
+
+msgid "Tonga"
+msgstr "Tonga"
 
 msgid "Too fast for me"
 msgstr "Trop rapide pour moi"
@@ -25323,6 +25922,9 @@ msgstr "Essais"
 msgid "Tries: {}"
 msgstr "Essais : {}"
 
+msgid "Trinidad and Tobago"
+msgstr "Trinité-et-Tobago"
+
 msgid "Trust the new key"
 msgstr "Faire confiance à la nouvelle clé"
 
@@ -25359,6 +25961,9 @@ msgstr "Essai de démarrage en cours…"
 msgid "Tuesday"
 msgstr "Mardi"
 
+msgid "Tunisia"
+msgstr "Tunisie"
+
 msgid "Tunnel: connecting to {}"
 msgstr "Tunnel : connexion à {}"
 
@@ -25376,6 +25981,9 @@ msgstr "Tunnel : {}"
 
 msgid "Tunnel: {}; connecting again in {} s"
 msgstr "Tunnel : {} ; nouvelle connexion dans {} s"
+
+msgid "Turkmenistan"
+msgstr "Turkménistan"
 
 msgid "Turn its remarks off"
 msgstr "Désactiver ses remarques"
@@ -25486,6 +26094,9 @@ msgstr "Tapez votre coup (Cf3, Entrée) ou jouez-le sur l'échiquier. Le moteur 
 msgid "Typed · a click opens it"
 msgstr "Saisie · un clic l'ouvre"
 
+msgid "Türkiye"
+msgstr "Turquie"
+
 msgid "UCI compliance report"
 msgstr "Rapport de conformité UCI"
 
@@ -25494,6 +26105,15 @@ msgstr "Conformité UCI : l'étape {} a échoué, voir le rapport"
 
 msgid "UDP port"
 msgstr "Port UDP"
+
+msgid "US Virgin Islands"
+msgstr "Îles Vierges des États-Unis"
+
+msgid "Uganda"
+msgstr "Ouganda"
+
+msgid "Ukraine"
+msgstr "Ukraine"
 
 msgid "UltraBullet"
 msgstr "UltraBullet"
@@ -25576,6 +26196,15 @@ msgstr "Déplier la barre de navigation"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Déplier la variante{}\nD'autres programmes appellent cela la développer"
+
+msgid "United Arab Emirates"
+msgstr "Émirats arabes unis"
+
+msgid "United Kingdom"
+msgstr "Royaume-Uni"
+
+msgid "United States"
+msgstr "États-Unis"
 
 msgid "Unknown engine: {}"
 msgstr "Moteur inconnu : {}"
@@ -25700,6 +26329,9 @@ msgstr "Mettre à jour {}"
 msgid "Upsets"
 msgstr "Surprises"
 
+msgid "Uruguay"
+msgstr "Uruguay"
+
 msgid "Use"
 msgstr "Utiliser"
 
@@ -25730,11 +26362,17 @@ msgstr "Utilisateur"
 msgid "Uses a GPU"
 msgstr "Utilise un GPU"
 
+msgid "Uzbekistan"
+msgstr "Ouzbékistan"
+
 msgid "Value"
 msgstr "Valeur"
 
 msgid "Vancura"
 msgstr "Vancura"
+
+msgid "Vanuatu"
+msgstr "Vanuatu"
 
 msgid "Variance ratio"
 msgstr "Rapport des variances"
@@ -25778,6 +26416,9 @@ msgstr "Vernis %.0f %%"
 msgid "Vary: at random among the moves played at least {} times"
 msgstr "Varier : au hasard parmi les coups joués au moins {} fois"
 
+msgid "Venezuela"
+msgstr "Venezuela"
+
 msgid "Version"
 msgstr "Version"
 
@@ -25810,6 +26451,9 @@ msgstr "Vidéos (MP4, MOV, MKV, WebM, Ogg)"
 
 msgid "Videos are attached to games on the Chess space's Board."
 msgstr "Les vidéos se joignent aux parties sur l'Échiquier de l'espace Échecs."
+
+msgid "Vietnam"
+msgstr "Vietnam"
 
 msgid "View"
 msgstr "Vue"
@@ -25906,6 +26550,9 @@ msgstr "En attente, tel que tapé : {}. Rien n'est perdu ; Échap le laisse en a
 msgid "Waits after the moves waiting, as typed · Enter"
 msgstr "Attend après les coups en attente, tel que tapé · Entrée"
 
+msgid "Wales"
+msgstr "Pays de Galles"
+
 msgid "Walnut"
 msgstr "Noyer"
 
@@ -25970,6 +26617,9 @@ msgstr "Bien vu, {} : ce clouage fait mal."
 
 msgid "Well seen, {}: the only move."
 msgstr "Bien vu, {} : le seul coup."
+
+msgid "Western Sahara"
+msgstr "Sahara occidental"
 
 msgid "What Lichess asks in return"
 msgstr "Ce que Lichess demande en retour"
@@ -27110,6 +27760,9 @@ msgstr "Année"
 msgid "Years"
 msgstr "Années"
 
+msgid "Yemen"
+msgstr "Yémen"
+
 msgid "Yesterday {}"
 msgstr "Hier {}"
 
@@ -27965,6 +28618,12 @@ msgstr "Les vôtres"
 msgid "Yours: {}, its squares in green."
 msgstr "Le vôtre : {}, ses cases en vert."
 
+msgid "Zambia"
+msgstr "Zambie"
+
+msgid "Zimbabwe"
+msgstr "Zimbabwe"
+
 msgid "Zip written to {}"
 msgstr "Zip écrit dans {}"
 
@@ -28084,9 +28743,6 @@ msgstr "un fichier de la base est endommagé"
 
 msgid "a fixed time a move · {} s"
 msgstr "un temps fixe par coup · {} s"
-
-msgid "a game"
-msgstr "une partie"
 
 msgid "a game copied in"
 msgstr "une partie copiée ici"
@@ -28805,9 +29461,6 @@ msgstr "candidats {} sur {}"
 
 msgid "cannot be opened"
 msgstr "impossible à ouvrir"
-
-msgid "cannot show it"
-msgstr "ne peut pas l'afficher"
 
 msgid "capture"
 msgstr "prise"
@@ -30182,6 +30835,9 @@ msgstr "jamais testée : testez sa connexion dans Réglages > Machines"
 msgid "new"
 msgstr "nouvelle"
 
+msgid "new entry"
+msgstr "nouveau"
+
 msgid "new today"
 msgstr "nouvelles aujourd'hui"
 
@@ -30512,9 +31168,6 @@ msgstr "activé"
 
 msgid "on Friday"
 msgstr "vendredi"
-
-msgid "on Lichess"
-msgstr "sur Lichess"
 
 msgid "on Monday"
 msgstr "lundi"
@@ -35460,9 +36113,6 @@ msgid_plural "{} points, as Guess the moves counts them"
 msgstr[0] "{} point, comme les compte Deviner les coups"
 msgstr[1] "{} points, comme les compte Deviner les coups"
 
-msgid "{} points"
-msgstr "{} points"
-
 msgid "{} points apart."
 msgstr "{} points d'écart."
 
@@ -37669,9 +38319,6 @@ msgstr "— dans vos lignes jusqu'au bout"
 msgid "— proposed: the nearest to its games' ratings"
 msgstr "— proposé : le plus proche des classements de ses parties"
 
-msgid "“"
-msgstr "“"
-
 msgid "“4b½”: against no. 4, with Black, a draw; “+” and “−” forfeits. In the accent colour, the games between the players shown. A click on a game opens it, on a name their dossier, on a tie-break's heading changes the tie-breaks, kept for this tournament. The start numbers follow the ratings."
 msgstr "« 4n½ » : contre le n° 4, avec les Noirs, nulle ; « + » et « − » : des forfaits. Dans la couleur d'accent, les parties entre les joueurs affichés. Un clic sur une partie l'ouvre, sur un nom ouvre son dossier, sur l'en-tête d'un départage change les départages, gardés pour ce tournoi. Les numéros de départ suivent les classements."
 
@@ -37712,6 +38359,9 @@ msgstr "« Ses coups » demande des parties analysées. Ce qui est déjà analys
 
 msgid "“{} {}” is not legal in this position"
 msgstr "« {} {} » n'est pas légal dans cette position"
+
+msgid "“{} ” at the start of the line: a heading."
+msgstr "« {} » en début de ligne : un intertitre."
 
 msgid "“{}.{}” is not a legal move; kept without its moves"
 msgstr "« {}.{} » n'est pas un coup légal ; gardée sans ses coups"

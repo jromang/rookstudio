@@ -132,7 +132,7 @@ void App::drawCareEco(std::size_t index) {
                        (found > 0 && !typing && !db->readOnly() && keyboard::enterPressed());
     ImGui::EndDisabled();
     ImGui::SameLine();
-    const bool back = ImGui::Button(TR("Cancel · Escape"));
+    const bool back = ImGui::Button(TR("Cancel · Esc"));
     ImGui::TextDisabled("%s", TR("Written in the background; a version of the database is kept before, and Ctrl+Z "
                                  "undoes it all at once."));
     if (write) {

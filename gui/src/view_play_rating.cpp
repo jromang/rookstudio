@@ -56,7 +56,7 @@ void heading(const char* text) {
 // What the rating's figure says when hovered (point 16): the scales differ.
 const char* scaleText() {
     return TR(
-        "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an "
+        "Glicko-2, as your puzzle rating, “±” says how sure it is. The opponent counts for its declared strength: an "
         "engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other "
         "engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer "
         "only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is "

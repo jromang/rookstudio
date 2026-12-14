@@ -3031,7 +3031,7 @@ escolhidas com Ctrl+clique ou Espaço, depois **F** as mescla, e cada partida da
 (*Manter a outra grafia* as inverte), com Ctrl+Z desfazendo isso.
 
 ### Temas das partidas
-<!-- en: themes-of-the-games 5a040f1b -->
+<!-- en: themes-of-the-games 2a9eea9f -->
 
 **Temas**, a sétima aba acima da lista de uma base (Alt+7, ou Ctrl+K *Temas desta base*), classifica as partidas dela
 pelo que acontece nelas: dezoito temas que o RookStudio encontra só pelos lances, sem engine, e uma árvore só sua (veja
@@ -3534,15 +3534,15 @@ cruzada dos jogadores (veja [Exportar e imprimir](#exportar-e-imprimir)). Uma tr
 formam um torneio por equipes mostra as mesmas abas, com a classificação por equipes do próprio Lichess ao lado.
 
 ### Mata-matas
-<!-- en: knockouts 38ba5fbb -->
+<!-- en: knockouts 71f1f5e7 -->
 
 Um torneio cujos pares jogam várias partidas numa rodada é um **mata-mata**: a lista de torneios diz *mata-mata*, e a
 tabela cruzada dele abre no lugar, como as outras. Um match são as partidas de dois jogadores numa rodada. As partes
 dele são os controles de tempo dele, sendo um mais curto um desempate (*Partidas clássicas*, *Desempate rápido*,
 *Desempate blitz*), senão as partidas principais dele e as de uma sub-rodada (*3.1.3* depois de *3.1*), depois um
-armageddon, reconhecido pela palavra *armageddon* no evento ou na rodada dele, ou pelos relógios (o primeiro relógio
-das Brancas acima do das Pretas em pelo menos meio minuto e um décimo do próprio tempo: as partidas precisam dar o
-`[%clk]` delas).
+armageddon, reconhecido pela palavra *armageddon* no evento ou na rodada dele, ou pelos relógios (o primeiro relógio das
+Brancas acima do das Pretas em pelo menos 30 segundos e em pelo menos um décimo do tempo das Brancas: as partidas
+precisam dar o `[%clk]` delas).
 
 Quem avança, nesta ordem: o jogador à frente na primeira parte que não terminou empatada; senão as Pretas de um
 armageddon empatado; senão quem joga uma rodada posterior (*joga a rodada seguinte*). Um jogador cujo primeiro match vem
@@ -3594,7 +3594,7 @@ ultrapassado no total das partidas dele. Um torneio rápido ou blitz segue as re
 conta só nos pontos.
 
 ### Buscar
-<!-- en: searching 66f3aa2d -->
+<!-- en: searching 1c0d083e -->
 
 *Buscar* (Ctrl+F) abre o painel de busca ao lado da lista, em sete abas (Ctrl+Page Down e Ctrl+Page Up passam de uma
 à outra); a lista acompanha cada critério enquanto ele é digitado:
@@ -4029,11 +4029,11 @@ FIDE](#explorar-a-lista-da-fide) e [A foto e o histórico FIDE de um jogador](#a
 *Explorar* mostra os jogadores dela classificados. O que sai da máquina: o pedido do arquivo, quando você o baixa.
 
 ### Explorar a lista da FIDE
-<!-- en: fides-list-browsed e90a8c9c -->
+<!-- en: fides-list-browsed 811931a9 -->
 
-*Explorar*, ao lado da lista de rating da FIDE na parte *Nomes dos jogadores* da manutenção (ou Ctrl+K *Lista da
-FIDE*), mostra a lista no lugar da página, e Esc volta (veja [A lista de rating da FIDE](#a-lista-de-rating-da-fide)):
-*lista da FIDE de novembro de 2026*, os jogadores ativos dela com rating no ritmo escolhido, os mais altos primeiro. Os
+*Explorar*, ao lado da lista de rating da FIDE na parte *Nomes dos jogadores* da manutenção (ou Ctrl+K *Lista da FIDE*),
+mostra a lista no lugar da página, e Esc volta (veja [A lista de rating da FIDE](#a-lista-de-rating-da-fide)): *Lista de
+rating da FIDE de novembro de 2026*, os jogadores ativos dela com rating no ritmo escolhido, os mais altos primeiro. Os
 chips escolhem quem:
 
 - a sua federação, ou *Todas as federações*: a sua é a escolhida com ▾ (guardada no seu perfil), senão a dos seus nomes
@@ -4044,9 +4044,9 @@ chips escolhem quem:
   ano de nascimento: o ano da lista menos o ano de nascimento;
 - *As maiores subidas*: a variação desde o mês anterior, deixando de fora os que não tinham rating então.
 
-O menu do ritmo classifica por *Padrão*, *Rápida* ou *Blitz*. As colunas: *Pos.*, *Nome*, *Título*, *Nasc.*, os três
+O menu do ritmo classifica por *Clássico*, *Rápido* ou *Blitz*. As colunas: *Pos.*, *Nome*, *Título*, *Nasc.*, os três
 ratings (o do ritmo classificado em cor normal, os outros em cinza, *–* nenhum) e *Mês*, a variação desde a lista
-anterior no ritmo classificado (*nova* para um jogador sem rating então, *–* enquanto nenhum mês anterior estiver
+anterior no ritmo classificado (*novo* para um jogador sem rating então, *–* enquanto nenhum mês anterior estiver
 guardado). O mês anterior fica guardado em resumo (cerca de 5 MB, os ratings de cada jogador com rating) quando a
 próxima lista que você baixar substituir esta: *Mês* e as subidas vêm então. As linhas de cada chip são feitas em
 segundo plano, em alguns centésimos de segundo para os 800.000 jogadores com rating da FIDE.

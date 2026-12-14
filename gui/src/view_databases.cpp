@@ -2401,7 +2401,7 @@ void App::drawSearchPanel(const std::shared_ptr<const study::Snapshot>& snapshot
             if (ImGui::RadioButton(results[i], result == i)) p.result = values[i];
         }
         // A theme (#162): found by the program, or one of the user's in this database; how the side that had it did.
-        label(TR("Theme"));
+        label(TR("Game theme"));
         {
             const auto found = study::themeOfKey(p.more.theme);
             const study::OwnThemes* own =

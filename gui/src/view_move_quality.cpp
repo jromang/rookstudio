@@ -128,11 +128,13 @@ void figureChip(const std::string& text, const std::string& tip) {
 // "opening 94.1", its count said at the cursor.
 void cellChip(const char* what, const QualityCell& cell) {
     const auto text = fmt::format("{} {}", what, accuracyText(cell.accuracy()));
-    figureChip(text, cell.moves > 0
-                         ? trn("Their accuracy over {} move of {} game.", "Their accuracy over {} moves of {} games.",
-                               static_cast<uint64_t>(cell.moves), ui::exactCount(static_cast<uint64_t>(cell.moves)),
-                               cell.games)
-                         : std::string(TR("None of their moves here.")));
+    // The moves and the games each in their own plural: a language agrees each noun with its own number.
+    figureChip(text, cell.moves > 0 ? trf("Their accuracy over {} of {}.",
+                                          trn("{} move", "{} moves", static_cast<uint64_t>(cell.moves),
+                                              ui::exactCount(static_cast<uint64_t>(cell.moves))),
+                                          trn("{} game", "{} games", static_cast<uint64_t>(cell.games),
+                                              ui::exactCount(static_cast<uint64_t>(cell.games))))
+                                    : std::string(TR("None of their moves here.")));
 }
 
 }  // namespace
@@ -922,8 +924,13 @@ void App::drawDossierMoves() {
                 cellChip(TR("losing"), f.standing[2]);
                 // What they cost them.
                 ImGui::Dummy(ImVec2(0, px(4)));
-                const auto points = f.points_lost > 1.0 ? trf("{} points", pointsText(f.points_lost))
-                                                        : trf("{} point", pointsText(f.points_lost));
+                // The points in the plural their number asks: whole ones by themselves; with a half (1½), as 2,
+                // which most languages say of a fraction (Russian's « очка »); a half alone in a message of its own.
+                const auto whole  = static_cast<uint64_t>(std::floor(f.points_lost + 1e-9));
+                const bool half   = f.points_lost - static_cast<double>(whole) > 0.25;
+                const auto points = half && whole == 0
+                                        ? std::string(TR("½ point"))
+                                        : trn("{} point", "{} points", half ? 2 : whole, pointsText(f.points_lost));
                 ImGui::TextUnformatted(trn("What they cost them: {} over {} game, winning positions drawn ({}) or "
                                            "lost ({}).",
                                            "What they cost them: {} over {} games, winning positions drawn ({}) or "

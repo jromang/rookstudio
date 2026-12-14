@@ -3128,7 +3128,7 @@ graphies d'un même nom se choisissent avec Ctrl+clic ou Espace, puis **F** les 
 graphie étant réécrite avec celle gardée (*Garder l'autre graphie* les inverse), Ctrl+Z l'annulant.
 
 ### Les thèmes des parties
-<!-- en: themes-of-the-games 5a040f1b -->
+<!-- en: themes-of-the-games 2a9eea9f -->
 
 **Thèmes**, le septième onglet au-dessus de la liste d'une base (Alt+7, ou Ctrl+K *Thèmes de cette base*), trie ses
 parties selon ce qui s'y passe : dix-huit thèmes que RookStudio trouve d'après les seuls coups, sans moteur, et un arbre
@@ -3514,7 +3514,7 @@ fois et gardé à côté de l'analyse de la partie, sous le nom du réseau : un 
 Où les parties d'un joueur, ou d'une base, ont été jouées, sur une carte dessinée par RookStudio :
 
 - dans le dossier d'un joueur, une carte de la *Vue d'ensemble* : *Les lieux des parties*, ses pays ombrés selon ses
-  parties, leur liste à côté, les trois qui en ont le plus (*France 212 · Germany 87 · Spain 40 · 9 autres pays*) ;
+  parties, leur liste à côté, les trois qui en ont le plus (*France 212 · Allemagne 87 · Espagne 40 · 9 autres pays*) ;
 - dans l'onglet *Tournois* d'une base, *Carte · M* (ou **M**) met la carte à la place de la liste : ses parties par
   pays, avec leurs parties et leurs tournois ; M de nouveau ramène la liste.
 
@@ -3643,15 +3643,15 @@ forment une compétition par équipes montre les mêmes onglets, le classement p
 côté.
 
 ### Les éliminations directes
-<!-- en: knockouts 38ba5fbb -->
+<!-- en: knockouts 71f1f5e7 -->
 
 Un tournoi dont les paires jouent plusieurs parties dans une ronde est une **élimination directe** : la liste des
 tournois dit *élimination directe*, et son tableau croisé s'ouvre sur place comme les autres. Un match est fait des
 parties de deux joueurs dans une ronde. Ses étapes sont ses cadences, une plus courte étant un départage (*Parties
 classiques*, *Départage en rapide*, *Départage en blitz*), sinon ses parties principales et celles d'une sous-ronde
 (*3.1.3* après *3.1*), puis un armageddon, reconnu au mot *armageddon* dans son événement ou sa ronde, ou aux pendules
-(la première pendule des Blancs une demi-minute et un dixième au-dessus de celle des Noirs : les parties doivent donner
-leur `[%clk]`).
+(la première pendule des Blancs au-dessus de celle des Noirs d'au moins 30 secondes et d'au moins un dixième du temps
+des Blancs : les parties doivent donner leur `[%clk]`).
 
 Qui se qualifie, dans cet ordre : le joueur en tête dans la première étape qui n'est pas à égalité ; sinon les Noirs
 d'un armageddon nul ; sinon celui qui joue une ronde suivante (*joue la ronde suivante*). Un joueur dont le premier
@@ -3704,7 +3704,7 @@ partir de 2400, 20 sinon, moins quand 700 serait dépassé sur l'ensemble de ses
 les règles rapide et blitz de la FIDE. Un forfait ne compte que dans les points.
 
 ### Rechercher
-<!-- en: searching 66f3aa2d -->
+<!-- en: searching 1c0d083e -->
 
 *Rechercher* (Ctrl+F) ouvre le panneau de recherche à côté de la liste, en sept onglets (Ctrl+Page suiv. et Ctrl+Page
 préc. passent de l'un à l'autre) ; la liste suit chaque critère à mesure qu'il est tapé :
@@ -4154,12 +4154,12 @@ FIDE](#la-photo-dun-joueur-et-son-historique-fide)). *Parcourir* montre ses joue
 la demande du fichier, quand vous le téléchargez.
 
 ### Parcourir la liste FIDE
-<!-- en: fides-list-browsed e90a8c9c -->
+<!-- en: fides-list-browsed 811931a9 -->
 
 *Parcourir*, à côté de la liste de classement FIDE dans la partie *Noms des joueurs* de la maintenance (ou Ctrl+K *Liste
 FIDE*), montre la liste à la place de la page, Échap revenant en arrière (voir [La liste de classement
-FIDE](#la-liste-de-classement-fide)) : *liste FIDE (novembre 2026)*, ses joueurs actifs classés à la cadence
-choisie, le plus haut d'abord. Les pastilles choisissent qui :
+FIDE](#la-liste-de-classement-fide)) : *Liste de classement FIDE (novembre 2026)*, ses joueurs actifs classés à la
+cadence choisie, le plus haut d'abord. Les pastilles choisissent qui :
 
 - votre fédération, ou *Toutes les fédérations* : la vôtre est celle choisie avec ▾ (gardée dans votre profil), sinon
   celle de vos noms (*Réglages › Vos noms*) quand la liste a un seul joueur de ce nom ; quand aucune n'est connue, la
@@ -4171,7 +4171,7 @@ choisie, le plus haut d'abord. Les pastilles choisissent qui :
 
 Le menu de la cadence classe *Standard*, *Rapide* ou *Blitz*. Les colonnes : *Rang*, *Nom*, *Titre*, *Naissance*, les
 trois classements (la cadence classée en entier, les autres grisés, *–* aucun) et *Mois*, la variation depuis la liste
-précédente à la cadence classée (la mention *nouvelle* pour un joueur qui n'était pas classé alors, *–* tant qu'aucun
+précédente à la cadence classée (la mention *nouveau* pour un joueur qui n'était pas classé alors, *–* tant qu'aucun
 mois précédent n'est gardé). Le mois précédent est gardé en abrégé (environ 5 Mo, les classements de chaque joueur
 classé) quand la prochaine liste que vous téléchargez remplace celle-ci : *Mois* et les hausses viennent alors. Les
 lignes de chaque pastille se font en arrière-plan, en quelques centièmes de seconde pour les 800 000 joueurs classés de

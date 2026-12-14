@@ -7,6 +7,9 @@
 #include <set>
 #include <string>
 
+#include <study/places.hpp>
+
+#include "country_names.hpp"
 #include "i18n.hpp"
 #include "strict_translations.hpp"
 #include "test_support.hpp"
@@ -153,4 +156,30 @@ TEST_CASE("translation keeps ImGui ids and falls back to English") {
     for (const auto& l : i18n::languages()) CHECK(i18n::resolve(l.code) == l.language);
     CHECK(i18n::resolve("pt") == i18n::Language::Portuguese);
     CHECK(i18n::resolve("zh") == i18n::Language::Chinese);
+}
+
+TEST_CASE("every country and federation name of the study layer is marked for translation, and shown translated") {
+    // study::countryName() gives a federation's name, else the map's, else the code: each name it can give is in
+    // country_names.cpp, and only those, so that the two lists cannot drift apart.
+    const auto marked = countryNames();
+    const std::set<std::string> names(marked.begin(), marked.end());
+    CHECK(names.size() == marked.size());
+    std::set<std::string> given;
+    for (const auto& f : study::fideFederations()) given.insert(std::string(f.name));
+    for (const auto& c : study::worldMap().countries())
+        if (const auto name = study::countryName(c.code); name != c.code) given.insert(name);
+    for (const auto& name : given) CHECK_MESSAGE(names.count(name) == 1, "not marked for translation: " << name);
+    for (const auto& name : names)
+        CHECK_MESSAGE(given.count(name) == 1, "no longer a name of the study layer: " << name);
+    CHECK(names.size() > 200);
+
+    i18n::setLanguage(i18n::Language::French);
+    CHECK(countryLabel("DEU") == "Allemagne");
+    CHECK(countryLabel("GBR") == "Royaume-Uni");  // the map's name: England, Scotland and Wales together
+    CHECK(federationLabel("GER") == "Allemagne");
+    CHECK(federationLabel("XYZ") == "XYZ");  // no federation of that code
+    CHECK(countryLabel("").empty());
+    i18n::setLanguage(i18n::Language::English);
+    CHECK(countryLabel("DEU") == "Germany");
+    CHECK(federationLabel("ENG") == "England");
 }

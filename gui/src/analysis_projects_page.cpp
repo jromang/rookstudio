@@ -1436,7 +1436,7 @@ void AnalysisProjectsPage::drawSheet() {
     const bool go = ui::primaryButton(s.editing ? TR("Save · Enter") : TR("Start · Enter")) ||
                     (ImGui::IsKeyPressed(ImGuiKey_Enter) && !ImGui::GetIO().WantTextInput);
     ImGui::SameLine();
-    if (ImGui::Button(TR("Cancel · Escape")) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+    if (ImGui::Button(TR("Cancel · Esc")) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
         sheet_.reset();
         return;
     }

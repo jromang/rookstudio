@@ -2455,6 +2455,9 @@ msgstr "优势"
 msgid "Affinity ignored: an engine uses %d threads."
 msgstr "已忽略亲和性：某个引擎使用 %d 个线程。"
 
+msgid "Afghanistan"
+msgstr "阿富汗"
+
 msgid "After"
 msgstr "走过"
 
@@ -2630,6 +2633,12 @@ msgstr "领先：已完成题组的 {} %，用时为目标的 {} %。"
 
 msgid "Aimed against"
 msgstr "针对"
+
+msgid "Albania"
+msgstr "阿尔巴尼亚"
+
+msgid "Algeria"
+msgstr "阿尔及利亚"
 
 msgid "All"
 msgstr "全部"
@@ -3155,6 +3164,12 @@ msgid "And {} more game."
 msgid_plural "And {} more games."
 msgstr[0] "以及另外 {} 局对局。"
 
+msgid "Andorra"
+msgstr "安道尔"
+
+msgid "Angola"
+msgstr "安哥拉"
+
 msgid "Animated GIF"
 msgstr "GIF 动画"
 
@@ -3288,6 +3303,9 @@ msgstr "应答 {}。"
 msgid "Antichess"
 msgstr "弃子棋"
 
+msgid "Antigua and Barbuda"
+msgstr "安提瓜和巴布达"
+
 msgid "Any"
 msgstr "任意"
 
@@ -3353,6 +3371,9 @@ msgstr "竞技场对局进行中：辅助功能已锁定"
 msgid "Arenas you can play from RookStudio"
 msgstr "可从 RookStudio 参加的竞技场"
 
+msgid "Argentina"
+msgstr "阿根廷"
+
 msgid "Arguments"
 msgstr "参数"
 
@@ -3365,6 +3386,9 @@ msgstr "末日决战（{} 分钟对 {}）"
 msgid "Armageddon ({})"
 msgstr "末日决战（{}）"
 
+msgid "Armenia"
+msgstr "亚美尼亚"
+
 msgid "Around the board"
 msgstr "棋盘四周"
 
@@ -3373,6 +3397,9 @@ msgstr "排列面板：现成的布局，或您自己的布局。按住标签拖
 
 msgid "Arrows"
 msgstr "箭头"
+
+msgid "Aruba"
+msgstr "阿鲁巴"
 
 msgid "As BBCode, for a forum"
 msgstr "BBCode 格式，用于论坛"
@@ -3716,6 +3743,12 @@ msgstr "8月"
 msgid "August {}"
 msgstr "{}年8月"
 
+msgid "Australia"
+msgstr "澳大利亚"
+
+msgid "Austria"
+msgstr "奥地利"
+
 msgid "Author: {} → {}"
 msgstr "作者：{} → {}"
 
@@ -3770,6 +3803,9 @@ msgstr "平均深度"
 
 msgid "Avg. Elo"
 msgstr "平均 Elo"
+
+msgid "Azerbaijan"
+msgstr "阿塞拜疆"
 
 msgid "B (baseline)"
 msgstr "B（基准）"
@@ -3985,6 +4021,12 @@ msgstr "正在把“{}”备份到 {}"
 msgid "Backups and versions"
 msgstr "备份与版本"
 
+msgid "Bahamas"
+msgstr "巴哈马"
+
+msgid "Bahrain"
+msgstr "巴林"
+
 msgid "Balance again: well defended."
 msgstr "又平衡了：防守得好。"
 
@@ -3993,6 +4035,12 @@ msgstr "又平衡了；我感觉好些了。"
 
 msgid "Balestra mate"
 msgstr "弩形杀"
+
+msgid "Bangladesh"
+msgstr "孟加拉国"
+
+msgid "Barbados"
+msgstr "巴巴多斯"
 
 msgid "Base (s)"
 msgstr "基本时间 (s)"
@@ -4042,11 +4090,26 @@ msgstr "正在由 {} 生成"
 msgid "Being shared."
 msgstr "正在分享。"
 
+msgid "Belarus"
+msgstr "白俄罗斯"
+
+msgid "Belgium"
+msgstr "比利时"
+
+msgid "Belize"
+msgstr "伯利兹"
+
+msgid "Benin"
+msgstr "贝宁"
+
 msgid "Benoni"
 msgstr "别诺尼结构"
 
 msgid "Berger tables: {}, {}, all made at once"
 msgstr "Berger 表：{}，{}，一次全部生成"
+
+msgid "Bermuda"
+msgstr "百慕大"
 
 msgid "Berserk"
 msgstr "狂暴"
@@ -4113,6 +4176,9 @@ msgstr "与最佳着法相差超过 {:.2f}：不是候选着法，保留仅供�
 
 msgid "Beyond {} games, a page per game in a folder, with their list."
 msgstr "超过 {} 局时，每局一个页面，放在一个文件夹中，并附对局列表。"
+
+msgid "Bhutan"
+msgstr "不丹"
 
 msgid "Big screen"
 msgstr "大屏幕"
@@ -4313,6 +4379,9 @@ msgstr "超快棋和子弹棋竞技场在 Lichess 页面上跟随，在 lichess.
 msgid "Blitz games"
 msgstr "超快棋对局"
 
+msgid "Blitz rating"
+msgstr "超快棋"
+
 msgid "Blitz tie-break"
 msgstr "超快棋加赛"
 
@@ -4378,6 +4447,9 @@ msgstr "棋盘"
 
 msgid "Boden's mate"
 msgstr "博登杀"
+
+msgid "Bolivia"
+msgstr "玻利维亚"
 
 msgid "Book"
 msgstr "开局库"
@@ -4457,6 +4529,9 @@ msgstr "开局库 › {} › 编辑"
 msgid "Born"
 msgstr "出生"
 
+msgid "Bosnia and Herzegovina"
+msgstr "波斯尼亚和黑塞哥维那"
+
 msgid "Both"
 msgstr "两者"
 
@@ -4502,8 +4577,14 @@ msgstr "双方：您的名称尚未设置（设置 › 您的名称）。"
 msgid "Bots"
 msgstr "机器人"
 
+msgid "Botswana"
+msgstr "博茨瓦纳"
+
 msgid "Bracket"
 msgstr "对阵表"
+
+msgid "Brazil"
+msgstr "巴西"
 
 msgid "Breakthrough"
 msgstr "突破"
@@ -4537,6 +4618,9 @@ msgstr "合并这 {} 位 · Enter"
 
 msgid "Bring your king back toward the pawn at once: with its king beside it, the rook alone cannot stop it."
 msgstr "立即把您的王调回兵的方向：兵有王在旁支援时，单车拦不住它。"
+
+msgid "British Virgin Islands"
+msgstr "英属维尔京群岛"
 
 msgid "Broadcast"
 msgstr "直播"
@@ -4578,6 +4662,9 @@ msgstr "浏览"
 msgid "Browse…"
 msgstr "浏览…"
 
+msgid "Brunei"
+msgstr "文莱"
+
 msgid "Buchholz"
 msgstr "对手分"
 
@@ -4617,11 +4704,20 @@ msgstr "正在构建“{}”的开局树"
 msgid "Build…"
 msgstr "生成…"
 
+msgid "Bulgaria"
+msgstr "保加利亚"
+
 msgid "Bullet"
 msgstr "子弹棋"
 
 msgid "Bullet is not played through the Board API: three minutes at least, the increment counted forty times."
 msgstr "Board API 不能下子弹棋：至少三分钟，加秒按四十次计算。"
+
+msgid "Burkina Faso"
+msgstr "布基纳法索"
+
+msgid "Burundi"
+msgstr "布隆迪"
 
 msgid "By FIDE's rule on the birth year: 20 or under in the list's year (born in it less 20, or after)."
 msgstr "按 FIDE 关于出生年份的规则：在名单所属年份为 20 岁或以下（出生于该年份减 20 年或之后）。"
@@ -4722,6 +4818,15 @@ msgstr "平稳"
 msgid "Calm: four moves or more hold, the evaluation still. Technical: two or three hold. Sharp: one only, or the evaluation moves 0.75 or more from one depth to the next. Very sharp: both. A move holds within 0.50 of the best, or keeping a win or the tables' verdict."
 msgstr "平稳：四步或以上守得住，评估不变。技术性：两到三步守得住。尖锐：只有一步，或评估在相邻深度之间变动 0.75 或以上。非常尖锐：两者兼有。与最佳着法相差 0.50 以内，或保持胜势或残局库结论的着法，即为守得住。"
 
+msgid "Cambodia"
+msgstr "柬埔寨"
+
+msgid "Cameroon"
+msgstr "喀麦隆"
+
+msgid "Canada"
+msgstr "加拿大"
+
 msgid "Cancel"
 msgstr "取消"
 
@@ -4753,9 +4858,6 @@ msgid "Cancel the reviews of my games"
 msgstr "取消复盘我的对局"
 
 msgid "Cancel · Esc"
-msgstr "取消 · Esc"
-
-msgid "Cancel · Escape"
 msgstr "取消 · Esc"
 
 msgid "Cancel, then change the engine and start again: what is done stays."
@@ -4845,6 +4947,9 @@ msgstr "无法写入 {}。"
 msgid "Cannot write {}: {}"
 msgstr "无法写入 {}：{}"
 
+msgid "Cape Verde"
+msgstr "佛得角"
+
 msgid "Caption:"
 msgstr "说明文字："
 
@@ -4929,8 +5034,17 @@ msgstr "目录"
 msgid "Catch up the cycles already started"
 msgstr "补齐已经开始的循环"
 
+msgid "Cayman Islands"
+msgstr "开曼群岛"
+
 msgid "Cells:"
 msgstr "格子："
+
+msgid "Central African Republic"
+msgstr "中非共和国"
+
+msgid "Chad"
+msgstr "乍得"
 
 msgid "Challenge a player"
 msgstr "挑战一位棋手"
@@ -5179,8 +5293,17 @@ msgstr "ChessBase 数据库 · {} · 只读"
 msgid "ChessGUI (ChsGUI_Eng.TXT), cutechess or Banksia (engines.json), Arena…"
 msgstr "ChessGUI (ChsGUI_Eng.TXT)、cutechess 或 Banksia (engines.json)、Arena…"
 
+msgid "Chile"
+msgstr "智利"
+
+msgid "China"
+msgstr "中国"
+
 msgid "Chinese"
 msgstr "中文"
+
+msgid "Chinese Taipei"
+msgstr "中华台北"
 
 msgid "Choose"
 msgstr "选择"
@@ -5511,6 +5634,9 @@ msgstr "题集…"
 msgid "Collinear move"
 msgstr "共线着法"
 
+msgid "Colombia"
+msgstr "哥伦比亚"
+
 msgid "Colour"
 msgstr "颜色"
 
@@ -5567,6 +5693,9 @@ msgstr "通用设置，强制用于所有引擎（0 = 各引擎自己的设置�
 
 msgid "Common settings: {}"
 msgstr "通用设置：{}"
+
+msgid "Comoros"
+msgstr "科摩罗"
 
 msgid "Compact"
 msgstr "压缩"
@@ -5642,6 +5771,9 @@ msgstr "条件，每行一个，须在同一局面中全部成立。单击某个
 
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "已确认：“{}”。Ctrl+Z 可撤销。"
+
+msgid "Congo"
+msgstr "刚果（布）"
 
 msgid "Connect this board again as soon as it is there"
 msgstr "此棋盘一出现就再次连接"
@@ -5908,6 +6040,9 @@ msgstr "对阵 {} 的通信棋：引擎在初始局面上已锁定"
 msgid "Correspondence game against {}: the engine is locked on this game"
 msgstr "对阵 {} 的通信棋：此对局上的引擎已锁定"
 
+msgid "Costa Rica"
+msgstr "哥斯达黎加"
+
 msgid "Could not check for a new version: {}"
 msgstr "无法检查新版本：{}"
 
@@ -6063,6 +6198,9 @@ msgstr "关键"
 msgid "Critical position: {}"
 msgstr "关键局面：{}"
 
+msgid "Croatia"
+msgstr "克罗地亚"
+
 msgid "Crosstable"
 msgstr "交叉表"
 
@@ -6135,6 +6273,12 @@ msgstr "Ctrl+单击（或按空格键）第二行，即可合并同一名称的�
 msgid "Ctrl+click to type a value."
 msgstr "Ctrl+单击可直接输入数值。"
 
+msgid "Cuba"
+msgstr "古巴"
+
+msgid "Curaçao"
+msgstr "库拉索"
+
 msgid "Custom"
 msgstr "自定义"
 
@@ -6177,6 +6321,15 @@ msgstr "第 {} 轮：{}，未达目标 · 答对 {} %"
 msgid "Cycles"
 msgstr "循环数"
 
+msgid "Cyprus"
+msgstr "塞浦路斯"
+
+msgid "Czechia"
+msgstr "捷克"
+
+msgid "Côte d'Ivoire"
+msgstr "科特迪瓦"
+
 msgid "DE"
 msgstr "DE"
 
@@ -6204,6 +6357,9 @@ msgstr[0] "DGT · ≠ {} 格"
 
 msgid "DGT, version {} · "
 msgstr "DGT，版本 {} · "
+
+msgid "DR Congo"
+msgstr "刚果（金）"
 
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {}：距吃子或兵步的半回合数"
@@ -6357,6 +6513,9 @@ msgstr "已删除；“{}”再次需要它：从其发布版本重新下载，�
 msgid "Delete…"
 msgstr "删除…"
 
+msgid "Denmark"
+msgstr "丹麦"
+
 msgid "Depth"
 msgstr "深度"
 
@@ -6441,6 +6600,9 @@ msgstr "全部关闭"
 msgid "Dismiss what changed: {}"
 msgstr "关闭更改提示：{}"
 
+msgid "Djibouti"
+msgstr "吉布提"
+
 msgid "Do not show it again"
 msgstr "不再显示"
 
@@ -6449,6 +6611,12 @@ msgstr "不要立即回吃：有一步棋更好。"
 
 msgid "Do not take back at once: one move wins more."
 msgstr "不要立即回吃：有一步棋赢得更多。"
+
+msgid "Dominica"
+msgstr "多米尼克"
+
+msgid "Dominican Republic"
+msgstr "多米尼加共和国"
 
 msgid "Don't keep it"
 msgstr "不保存"
@@ -6960,6 +7128,9 @@ msgstr "最容易"
 msgid "Easy: the winning move takes a man left undefended, or mates; medium: a check or a capture that starts a combination; hard: a quiet move. Only in a contested game (within 2 pawns), from move {} to move {}, checked by the analysis engine on the engine's own time. Measured on 30 Lichess games: 0.7 occasions a side and a game, mostly hard or medium; an easy one is rare."
 msgstr "简单：制胜着法吃掉无保护的棋子，或将杀；中等：开始一个组合的将军或吃子；困难：一步安静着法。只在胜负未分的对局中（相差 2 兵以内），从第 {} 回合到第 {} 回合，由分析引擎用对手引擎自己的时间检查。在 30 局 Lichess 对局上测得：每方每局 0.7 次机会，大多为困难或中等；简单的很少。"
 
+msgid "Ecuador"
+msgstr "厄瓜多尔"
+
 msgid "Edit"
 msgstr "编辑"
 
@@ -7002,11 +7173,17 @@ msgstr "编辑 · E"
 msgid "Edit…"
 msgstr "编辑…"
 
+msgid "Egypt"
+msgstr "埃及"
+
 msgid "Eight pawns against eight"
 msgstr "八兵对八兵"
 
 msgid "Either colour"
 msgstr "任一方"
+
+msgid "El Salvador"
+msgstr "萨尔瓦多"
 
 msgid "Electronic board"
 msgstr "电子棋盘"
@@ -7224,6 +7401,9 @@ msgstr "此机器上的引擎（{}）"
 msgid "Engines' own books off"
 msgstr "关闭引擎自带开局库"
 
+msgid "England"
+msgstr "英格兰"
+
 msgid "English"
 msgstr "英语"
 
@@ -7359,8 +7539,14 @@ msgstr "均势"
 msgid "Equality"
 msgstr "均势"
 
+msgid "Equatorial Guinea"
+msgstr "赤道几内亚"
+
 msgid "Eraser"
 msgstr "橡皮擦"
+
+msgid "Eritrea"
+msgstr "厄立特里亚"
 
 msgid "Error: {}"
 msgstr "错误：{}"
@@ -7406,6 +7592,15 @@ msgstr "也可以按 Esc：棋盘回到问题。"
 
 msgid "Escape: the tabs again"
 msgstr "Esc：返回标签页"
+
+msgid "Estonia"
+msgstr "爱沙尼亚"
+
+msgid "Eswatini"
+msgstr "斯威士兰"
+
+msgid "Ethiopia"
+msgstr "埃塞俄比亚"
 
 msgid "Eval"
 msgstr "评估"
@@ -7804,6 +7999,9 @@ msgstr "注释中的额外字段："
 msgid "F1: more in the guide"
 msgstr "F1：指南中有更多说明"
 
+msgid "FIDE"
+msgstr "FIDE"
+
 msgid "FIDE card of {}"
 msgstr "{} 的 FIDE 卡片"
 
@@ -7855,6 +8053,9 @@ msgstr "FIDE 等级分名单"
 msgid "FIDE's rating list in the profile cannot be read: {}"
 msgstr "无法读取配置文件夹中的 FIDE 等级分名单：{}"
 
+msgid "FIDE's rating list of {}"
+msgstr "{}的 FIDE 等级分名单"
+
 msgid "FIDE's rating list of {}: {} players, kept in your profile"
 msgstr "{}的 FIDE 等级分名单：{} 名棋手，已保存到您的配置文件夹"
 
@@ -7867,8 +8068,14 @@ msgstr "失败：{}"
 msgid "Fair play: nothing is searched while you play a live game, nor while one of your games in progress is at one of its positions. It goes on after."
 msgstr "公平竞赛：您下实时对局期间，或您某盘进行中的对局处于其某个局面时，不进行任何搜索。之后会继续。"
 
+msgid "Falkland Islands / Malvinas"
+msgstr "福克兰群岛 / 马尔维纳斯群岛"
+
 msgid "Families"
 msgstr "类别"
+
+msgid "Faroe Islands"
+msgstr "法罗群岛"
 
 msgid "Fast"
 msgstr "快速"
@@ -7920,6 +8127,9 @@ msgstr "棋子图形"
 
 msgid "Figurines in the notation"
 msgstr "棋谱中使用棋子图形"
+
+msgid "Fiji"
+msgstr "斐济"
 
 msgid "File"
 msgstr "文件"
@@ -8023,6 +8233,9 @@ msgstr "已结束"
 
 msgid "Finishes the running games first, or stops now; either way the tournament can be resumed where it stopped."
 msgstr "先下完进行中的对局，或立即停止；无论哪种方式，锦标赛都可以从停止处继续。"
+
+msgid "Finland"
+msgstr "芬兰"
 
 msgid "Firmware"
 msgstr "固件"
@@ -8354,6 +8567,9 @@ msgstr "四步：局势、思路、棋子、着法。再按 Alt+H 给出下一�
 msgid "Frame {} of {}"
 msgstr "第 {} / {} 帧"
 
+msgid "France"
+msgstr "法国"
+
 msgid "Free board"
 msgstr "自由棋盘"
 
@@ -8368,6 +8584,9 @@ msgstr "免费，无需账户：其地址会不时变化，速度受限。"
 
 msgid "French"
 msgstr "法语"
+
+msgid "French Southern and Antarctic Lands"
+msgstr "法属南部和南极领地"
 
 msgid "French, Milner, 1.e4 e6 2.d4, C02…"
 msgstr "French, Milner, 1.e4 e6 2.d4, C02…"
@@ -8516,8 +8735,14 @@ msgstr "GPU"
 msgid "GPUs"
 msgstr "GPU"
 
+msgid "Gabon"
+msgstr "加蓬"
+
 msgid "Gain space"
 msgstr "扩大空间"
+
+msgid "Gambia"
+msgstr "冈比亚"
 
 msgid "Gambit"
 msgstr "弃兵"
@@ -8564,6 +8789,9 @@ msgstr "小分"
 
 msgid "Game shown:"
 msgstr "显示的对局："
+
+msgid "Game theme"
+msgstr "主题"
 
 msgid "Game {}"
 msgstr "第 {} 局"
@@ -8691,8 +8919,14 @@ msgstr "车轮战：{} 对 {} 个引擎"
 msgid "Generate Chess324 book"
 msgstr "生成 Chess324 开局库"
 
+msgid "Georgia"
+msgstr "格鲁吉亚"
+
 msgid "German"
 msgstr "德语"
+
+msgid "Germany"
+msgstr "德国"
 
 msgid "Get a batch · {} puzzle"
 msgid_plural "Get a batch · {} puzzles"
@@ -8700,6 +8934,9 @@ msgstr[0] "获取一批 · {} 道谜题"
 
 msgid "Getting started"
 msgstr "开始使用"
+
+msgid "Ghana"
+msgstr "加纳"
 
 msgid "GitHub answered {} for {}"
 msgstr "GitHub 返回了 {}（仓库 {}）"
@@ -8776,7 +9013,7 @@ msgstr "弃掉 {}。"
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
 msgstr "Glicko-2，与 Lichess 为谜题评分的方式相同：一次解出且未用提示的谜题，算作战胜了与谜题等级分相同的对手。关联账户时从您的 Lichess 谜题等级分开始，否则从 1500 开始；离线谜题的结果无法回传给 Lichess。目前已有 {} 道谜题计入等级分。"
 
-msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is given. Nothing is sent."
+msgid "Glicko-2, as your puzzle rating, “±” says how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is given. Nothing is sent."
 msgstr "Glicko-2，与您的谜题等级分相同，“±”表示其可信程度。对手按其标称棋力计算：设为 1500 的引擎并不等于 1500 的棋手（其标尺是作者定的，是与其他引擎对比测得的）。因此这个等级分应理解为“对引擎”的等级分，与 Lichess 和谜题的等级分分开，只在这台电脑上。Maia-3 按与按 Elo 设定的引擎对比测得的棋力计算，而不是按给它设定的等级分计算。不会发送任何内容。"
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
@@ -8842,11 +9079,20 @@ msgstr "好着"
 msgid "Good, {}. I hoped you would miss it."
 msgstr "好棋，{}。我本希望您会漏掉它。"
 
+msgid "Greece"
+msgstr "希腊"
+
 msgid "Greek"
 msgstr "希腊语"
 
 msgid "Green"
 msgstr "绿色"
+
+msgid "Greenland"
+msgstr "格陵兰"
+
+msgid "Grenada"
+msgstr "格林纳达"
 
 msgid "Grey"
 msgstr "灰色"
@@ -8868,6 +9114,15 @@ msgstr "分组：{}"
 
 msgid "Grünfeld"
 msgstr "格林菲尔德防御"
+
+msgid "Guam"
+msgstr "关岛"
+
+msgid "Guatemala"
+msgstr "危地马拉"
+
+msgid "Guernsey"
+msgstr "根西"
 
 msgid "Guess a live game's next move, on or off"
 msgstr "猜直播对局的下一步：开启或关闭"
@@ -8929,6 +9184,15 @@ msgstr "导览"
 msgid "Guided visit of the key moments"
 msgstr "关键时刻导览"
 
+msgid "Guinea"
+msgstr "几内亚"
+
+msgid "Guinea-Bissau"
+msgstr "几内亚比绍"
+
+msgid "Guyana"
+msgstr "圭亚那"
+
 msgid "G{}"
 msgstr "循环{}"
 
@@ -8946,6 +9210,9 @@ msgstr "HTML 页面"
 
 msgid "HTML page…"
 msgstr "HTML 页面…"
+
+msgid "Haiti"
+msgstr "海地"
 
 msgid "Half as fast again, the voice at its pitch"
 msgstr "1.5 倍速，语音保持原有音调"
@@ -9148,6 +9415,12 @@ msgstr "主页 · 棋盘 · 数据库 · 开局 · Lichess · 引擎"
 msgid "Home's “In progress” says where it stands; Enter leads there. Several tournaments may wait; one game is played at a time. Giving a tournament up loses your remaining games, after a preview."
 msgstr "主页的“进行中”会显示其进展；按 Enter 前往。可以有多个锦标赛在等待；一次只下一局。放弃锦标赛会在预览后判您剩余的对局为负。"
 
+msgid "Honduras"
+msgstr "洪都拉斯"
+
+msgid "Hong Kong"
+msgstr "香港"
+
 msgid "Hook mate"
 msgstr "钩形杀"
 
@@ -9232,6 +9505,9 @@ msgstr "人类"
 msgid "Humans"
 msgstr "人类"
 
+msgid "Hungary"
+msgstr "匈牙利"
+
 msgid "I am back in the game."
 msgstr "我扳回来了。"
 
@@ -9270,6 +9546,9 @@ msgstr "我喜欢我的局面。"
 
 msgid "I think I am winning."
 msgstr "我想我要赢了。"
+
+msgid "Iceland"
+msgstr "冰岛"
 
 msgid "Icon"
 msgstr "图标"
@@ -9569,6 +9848,12 @@ msgstr "停用：不出现在引擎选择列表中。"
 msgid "Increment (s)"
 msgstr "加秒 (s)"
 
+msgid "India"
+msgstr "印度"
+
+msgid "Indonesia"
+msgstr "印度尼西亚"
+
 msgid "Infinite"
 msgstr "无限"
 
@@ -9701,6 +9986,18 @@ msgstr "存入“{}”，保持原编号 · Ctrl+Shift+S：副本存到别处"
 msgid "Introduction"
 msgstr "简介"
 
+msgid "Iran"
+msgstr "伊朗"
+
+msgid "Iraq"
+msgstr "伊拉克"
+
+msgid "Ireland"
+msgstr "爱尔兰"
+
+msgid "Isle of Man"
+msgstr "马恩岛"
+
 msgid "Isolated d-pawn"
 msgstr "孤立后兵"
 
@@ -9709,6 +10006,9 @@ msgstr "孤立后兵"
 
 msgid "Isolated, doubled and passed pawns."
 msgstr "孤兵、叠兵和通路兵。"
+
+msgid "Israel"
+msgstr "以色列"
 
 msgid "Issue"
 msgstr "期号"
@@ -9955,6 +10255,9 @@ msgstr "意大利语"
 
 msgid "Italian Game"
 msgstr "意大利开局"
+
+msgid "Italy"
+msgstr "意大利"
 
 msgid "Its PGN asked again, the changed chapters marked."
 msgstr "重新请求其 PGN，并标记有更改的章。"
@@ -10466,11 +10769,20 @@ msgstr "它…"
 msgid "JPEG or PNG, copied into the game's media folder"
 msgstr "JPEG 或 PNG，复制到对局的媒体文件夹中"
 
+msgid "Jamaica"
+msgstr "牙买加"
+
 msgid "Jan"
 msgstr "1月"
 
 msgid "January {}"
 msgstr "{}年1月"
+
+msgid "Japan"
+msgstr "日本"
+
+msgid "Jersey"
+msgstr "泽西"
 
 msgid "Join"
 msgstr "加入"
@@ -10486,6 +10798,9 @@ msgstr "正在加入…"
 
 msgid "Joins the arena again: Lichess pairs you, the aids are locked again."
 msgstr "重新加入竞技场：Lichess 会为您配对，辅助功能再次锁定。"
+
+msgid "Jordan"
+msgstr "约旦"
 
 msgid "Judge the moves with it"
 msgstr "用它评判着法"
@@ -10523,6 +10838,9 @@ msgstr "关键时刻"
 msgid "KS"
 msgstr "KS"
 
+msgid "Kazakhstan"
+msgstr "哈萨克斯坦"
+
 msgid "Keep"
 msgstr "保留"
 
@@ -10551,9 +10869,6 @@ msgid "Keep it in a database…"
 msgstr "保存到数据库…"
 
 msgid "Keep it · Esc"
-msgstr "保留 · Esc"
-
-msgid "Keep it · Escape"
 msgstr "保留 · Esc"
 
 msgid "Keep it: its voice up to {}, its {} and {} join the lesson; the moves it played come back into the game."
@@ -10645,6 +10960,9 @@ msgstr "把 {} 固定在此局面"
 
 msgid "Keep {} too"
 msgstr "同时保留 {}"
+
+msgid "Kenya"
+msgstr "肯尼亚"
 
 msgid "Kept among its texts and shown above its list; the game without moves that held it is marked deleted."
 msgstr "保留在其文章中，并显示在其列表上方；承载它的无着法对局被标记为已删除。"
@@ -10812,8 +11130,17 @@ msgstr "获知我的 Lichess 对局何时开始和结束…"
 msgid "Know when one of your games starts and ends, wherever you play"
 msgstr "无论您在哪里下棋，都能知道您的对局何时开始和结束"
 
+msgid "Kosovo"
+msgstr "科索沃"
+
 msgid "Koya"
 msgstr "科亚分"
+
+msgid "Kuwait"
+msgstr "科威特"
+
+msgid "Kyrgyzstan"
+msgstr "吉尔吉斯斯坦"
 
 msgid "LOS {:.1f} %"
 msgstr "LOS {:.1f} %"
@@ -10826,6 +11153,9 @@ msgstr "横向，列出每位棋手。"
 
 msgid "Language"
 msgstr "语言"
+
+msgid "Laos"
+msgstr "老挝"
 
 msgid "Large tournament"
 msgstr "大型锦标赛"
@@ -10862,6 +11192,9 @@ msgstr "最近成绩"
 
 msgid "Latest version on GitHub: {} (this is {})"
 msgstr "GitHub 上的最新版本：{}（当前为 {}）"
+
+msgid "Latvia"
+msgstr "拉脱维亚"
 
 msgid "Layout"
 msgstr "布局"
@@ -10920,6 +11253,9 @@ msgstr "放弃 · Esc"
 msgid "Leaving you tactics"
 msgstr "给您留战术"
 
+msgid "Lebanon"
+msgstr "黎巴嫩"
+
 msgid "Left on purpose: {} mated by force ({})."
 msgstr "故意留下：{} 可强制将杀（{}）。"
 
@@ -10949,6 +11285,9 @@ msgstr "排除：在刚被吃子的格子上回吃；合法着法不超过三步
 
 msgid "Length"
 msgstr "长度"
+
+msgid "Lesotho"
+msgstr "莱索托"
 
 msgid "Less"
 msgstr "收起"
@@ -10980,11 +11319,17 @@ msgstr "棋谱中使用字母"
 msgid "Level"
 msgstr "水平"
 
+msgid "Liberia"
+msgstr "利比里亚"
+
 msgid "Library"
 msgstr "引擎库"
 
 msgid "Library engine"
 msgstr "库引擎"
+
+msgid "Libya"
+msgstr "利比亚"
 
 msgid "License: {} · {}"
 msgstr "许可证：{} · {}"
@@ -11670,9 +12015,6 @@ msgstr "Lichess（离线保存）"
 msgid "Lichess, {:+.2f} to {:+.2f}: {} positions at depth {} or more, after {} to {} plies"
 msgstr "Lichess，{:+.2f} 至 {:+.2f}：{} 个深度 {} 及以上的局面，走过 {} 至 {} 个半回合"
 
-msgid "Lichess, ~5 KB"
-msgstr "Lichess，约 5 KB"
-
 msgid "Lichess: the account could not be kept: {}"
 msgstr "Lichess：无法保存账户：{}"
 
@@ -11696,6 +12038,9 @@ msgstr "Lichess：{}"
 
 msgid "Lichess: “{}” could not be made: {}"
 msgstr "Lichess：无法创建“{}”：{}"
+
+msgid "Liechtenstein"
+msgstr "列支敦士登"
 
 msgid "Lies"
 msgstr "朝向"
@@ -11870,6 +12215,9 @@ msgstr "正在列出其锦标赛…"
 
 msgid "Listing the tablebases of {}…"
 msgstr "正在列出 {} 上的残局库…"
+
+msgid "Lithuania"
+msgstr "立陶宛"
 
 msgid "Live"
 msgstr "实时"
@@ -12107,6 +12455,9 @@ msgstr "卢塞纳"
 msgid "Lumbra's Gigabase (.7z, .pgn)"
 msgstr "Lumbra's Gigabase（.7z、.pgn）"
 
+msgid "Luxembourg"
+msgstr "卢森堡"
+
 msgid "Lyon"
 msgstr "里昂"
 
@@ -12122,6 +12473,9 @@ msgstr "MB 内存（当前 {}）"
 msgid "MB; 0: the engine's own."
 msgstr "MB；0：使用引擎自己的设置。"
 
+msgid "Macau"
+msgstr "澳门"
+
 msgid "Machine {}"
 msgstr "机器 {}"
 
@@ -12130,6 +12484,9 @@ msgstr "本机：{} 个物理核心，{} 个线程"
 
 msgid "Machines"
 msgstr "机器"
+
+msgid "Madagascar"
+msgstr "马达加斯加"
 
 msgid "Made by the program, without a sound file: a knock for a move, a heavier one for a capture, a sharp one for a check, two ticks when your clock runs low, two soft notes at the end of a game. Where each is heard is chosen below."
 msgstr "由程序生成，无需声音文件：走棋时一声敲击，吃子时更沉重，将军时更清脆，您的时间不多时两声嘀嗒，对局结束时两个柔和的音符。每种声音在哪里播放，在下方选择。"
@@ -12301,6 +12658,21 @@ msgstr "正在创建文件夹 {}…"
 
 msgid "Making the report: {}… {} %"
 msgstr "正在生成报告：{}… {} %"
+
+msgid "Malawi"
+msgstr "马拉维"
+
+msgid "Malaysia"
+msgstr "马来西亚"
+
+msgid "Maldives"
+msgstr "马尔代夫"
+
+msgid "Mali"
+msgstr "马里"
+
+msgid "Malta"
+msgstr "马耳他"
 
 msgid "Man"
 msgstr "男声"
@@ -12494,6 +12866,12 @@ msgstr "杀法"
 msgid "Mates in 1 to 5 of the puzzles; Q, R, 2B, B+N against the tables."
 msgstr "谜题中的 1 至 5 步杀；后、车、双象、象马与残局库对下。"
 
+msgid "Mauritania"
+msgstr "毛里塔尼亚"
+
+msgid "Mauritius"
+msgstr "毛里求斯"
+
 msgid "Max games"
 msgstr "最大局数"
 
@@ -12609,6 +12987,9 @@ msgstr "已合并：{} · Ctrl+Z 撤回"
 msgid "Merging in the background… Escape cancels."
 msgstr "正在后台合并… Esc 取消。"
 
+msgid "Mexico"
+msgstr "墨西哥"
+
 msgid "Microphone"
 msgstr "麦克风"
 
@@ -12696,11 +13077,23 @@ msgstr "范例对局"
 msgid "Modified"
 msgstr "修改时间"
 
+msgid "Moldova"
+msgstr "摩尔多瓦"
+
 msgid "Moment {} of {} · your game played {}"
 msgstr "第 {} / {} 个时刻 · 您的对局中走的是 {}"
 
+msgid "Monaco"
+msgstr "摩纳哥"
+
 msgid "Monday"
 msgstr "周一"
+
+msgid "Mongolia"
+msgstr "蒙古"
+
+msgid "Montenegro"
+msgstr "黑山"
 
 msgid "Month"
 msgstr "月份"
@@ -12719,6 +13112,9 @@ msgstr "更多：数据库维护"
 
 msgid "More…"
 msgstr "更多…"
+
+msgid "Morocco"
+msgstr "摩洛哥"
 
 msgid "Morphy's mate"
 msgstr "莫菲杀"
@@ -12824,6 +13220,9 @@ msgstr "您走的着法，尚未在树中：回车把它们送到队列最前面
 msgid "Moving to “{}”…"
 msgstr "正在移到“{}”…"
 
+msgid "Mozambique"
+msgstr "莫桑比克"
+
 msgid "MultiPV {}"
 msgstr "MultiPV {}"
 
@@ -12884,6 +13283,9 @@ msgstr "我的局面要崩溃了。"
 msgid "My rook on {} is where I wanted it."
 msgstr "我在 {} 的车正在我想要的位置上。"
 
+msgid "Myanmar"
+msgstr "缅甸"
+
 msgid "N, the novelty: the first move no earlier game had played (theory: a move {} earlier games played at least). Other programs call it a novelty, or TN."
 msgstr "N，即新着：没有任何先前的对局走过的第一步着法（理论：至少有 {} 局先前的对局走过的着法）。其他程序称之为新着或 TN。"
 
@@ -12911,8 +13313,14 @@ msgstr "名称：{} → {}"
 msgid "Names of the list that are no library engine"
 msgstr "列表中不属于库中引擎的名称"
 
+msgid "Namibia"
+msgstr "纳米比亚"
+
 msgid "Narrow: the best moves"
 msgstr "窄：只看最佳着法"
+
+msgid "Nauru"
+msgstr "瑙鲁"
 
 msgid "Navigation buttons under the boards"
 msgstr "棋盘下方的导航按钮"
@@ -12926,6 +13334,15 @@ msgstr "需要处理"
 msgid "Neither an engine nor offline evaluations"
 msgstr "既没有引擎，也没有离线评估"
 
+msgid "Nepal"
+msgstr "尼泊尔"
+
+msgid "Netherlands"
+msgstr "荷兰"
+
+msgid "Netherlands Antilles"
+msgstr "荷属安的列斯"
+
 msgid "Never"
 msgstr "从不"
 
@@ -12934,6 +13351,12 @@ msgstr "Lichess 上的对局，无论计分与否，都绝不提供（公平竞�
 
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
 msgstr "绝不超过其棋钟剩余时间的四分之一；“立即走棋”（Alt+M）让它马上走。"
+
+msgid "New Caledonia"
+msgstr "新喀里多尼亚"
+
+msgid "New Zealand"
+msgstr "新西兰"
 
 msgid "New achievement: {}, {} ({})"
 msgstr "新成就：{}，{}（{}）"
@@ -13070,6 +13493,15 @@ msgstr[0] "下一节：带目标对局的 {} 个出错局面"
 msgid "Next: {} position of “{}”"
 msgid_plural "Next: {} positions of “{}”"
 msgstr[0] "下一项：{} 个局面，来自“{}”"
+
+msgid "Nicaragua"
+msgstr "尼加拉瓜"
+
+msgid "Niger"
+msgstr "尼日尔"
+
+msgid "Nigeria"
+msgstr "尼日利亚"
 
 msgid "Nimzo-Indian"
 msgstr "尼姆佐-印度防御"
@@ -13756,11 +14188,11 @@ msgstr "d 线和 e 线上都没有兵，在第 9 到 40 回合之间连续保持
 msgid "No pawn push nor piece route is played in a tenth of the games."
 msgstr "没有任何挺兵或棋子路线在十分之一的对局中出现。"
 
-msgid "No photo"
-msgstr "无照片"
-
 msgid "No photo shown nor asked; those kept stay in your profile."
 msgstr "不显示也不请求照片；已保存的照片仍留在您的配置文件夹中。"
+
+msgid "No photo\non Lichess"
+msgstr "Lichess 上\n无照片"
 
 msgid "No plans nor structures under 50 games: a frequency needs them."
 msgstr "少于 50 局时不给出计划和兵型：频率需要足够的对局。"
@@ -14180,6 +14612,18 @@ msgstr "归一化 Elo（fishtest、OpenBench），及其 95 % 区间。"
 msgid "Normally"
 msgstr "正常"
 
+msgid "North Korea"
+msgstr "朝鲜"
+
+msgid "North Macedonia"
+msgstr "北马其顿"
+
+msgid "Northern Cyprus"
+msgstr "北塞浦路斯"
+
+msgid "Norway"
+msgstr "挪威"
+
 msgid "Not"
 msgstr "不能走"
 
@@ -14306,9 +14750,6 @@ msgstr "未完成：{}。此前已完成的部分保留。"
 msgid "Not downloaded"
 msgstr "未下载"
 
-msgid "Not during"
-msgstr "对局期间"
-
 msgid "Not during a game on Lichess (fair play)."
 msgstr "在 Lichess 上对局期间不可用（公平竞赛）。"
 
@@ -14323,6 +14764,9 @@ msgstr "您在 Lichess 上对局期间不可用：先前的对局要等对局结
 
 msgid "Not during your live game on Lichess"
 msgstr "在您于 Lichess 上下实时对局期间不可用"
+
+msgid "Not during\na game"
+msgstr "对局期间\n不显示"
 
 msgid "Not enough memory to draw it."
 msgstr "内存不足，无法绘制。"
@@ -14778,6 +15222,9 @@ msgstr "官方直播"
 
 msgid "Offline"
 msgstr "离线"
+
+msgid "Oman"
+msgstr "阿曼"
 
 msgid "On Enter only"
 msgstr "仅按 Enter 时"
@@ -15672,11 +16119,29 @@ msgstr "胜 / 负对局对"
 msgid "Pairs: those scoring 1 for each engine, a win and a loss or two draws."
 msgstr "对局对：每个引擎各得 1 分的，即一胜一负或两局和棋。"
 
+msgid "Pakistan"
+msgstr "巴基斯坦"
+
+msgid "Palau"
+msgstr "帕劳"
+
+msgid "Palestine"
+msgstr "巴勒斯坦"
+
+msgid "Panama"
+msgstr "巴拿马"
+
 msgid "Panels"
 msgstr "面板"
 
 msgid "Paper:"
 msgstr "纸张："
+
+msgid "Papua New Guinea"
+msgstr "巴布亚新几内亚"
+
+msgid "Paraguay"
+msgstr "巴拉圭"
 
 msgid "Part of a FEN, or moves of a PGN book (e4 e5 Nf3)."
 msgstr "FEN 的一部分，或 PGN 开局库中的着法（e4 e5 Nf3）。"
@@ -15845,6 +16310,9 @@ msgstr "时段：一个时段剩余的时间会累加到下一个时段。引擎
 msgid "Perpetual check"
 msgstr "长将"
 
+msgid "Peru"
+msgstr "秘鲁"
+
 msgid "Petroff"
 msgstr "彼得罗夫防御"
 
@@ -15853,6 +16321,9 @@ msgstr "菲利多尔"
 
 msgid "Philidor's defence"
 msgstr "菲利多尔防守"
+
+msgid "Philippines"
+msgstr "菲律宾"
 
 msgid "Photo: Lichess"
 msgstr "照片：Lichess"
@@ -16227,6 +16698,9 @@ msgstr "指向棋盘上的一个棋子，然后按 Ctrl+K 选择“此调动”�
 msgid "Points"
 msgstr "积分"
 
+msgid "Poland"
+msgstr "波兰"
+
 msgid "Polish"
 msgstr "波兰语"
 
@@ -16262,6 +16736,9 @@ msgstr "便携模式"
 
 msgid "Portable mode: off"
 msgstr "便携模式：关闭"
+
+msgid "Portugal"
+msgstr "葡萄牙"
 
 msgid "Portuguese"
 msgstr "葡萄牙语"
@@ -16538,6 +17015,9 @@ msgstr "公开：列入 Lichess 的直播列表"
 msgid "Publish on the internet"
 msgstr "发布到互联网"
 
+msgid "Puerto Rico"
+msgstr "波多黎各"
+
 msgid "Push the games to lichess"
 msgstr "将对局推送到 lichess"
 
@@ -16654,6 +17134,9 @@ msgstr "谜题：{}"
 
 msgid "Puzzles: {} · {}"
 msgstr "谜题：{} · {}"
+
+msgid "Qatar"
+msgstr "卡塔尔"
 
 msgid "Quality %d samples"
 msgstr "质量 %d 个采样"
@@ -16790,6 +17273,9 @@ msgstr "快棋"
 
 msgid "Rapid games"
 msgstr "快棋对局"
+
+msgid "Rapid rating"
+msgstr "快棋"
 
 msgid "Rapid tie-break"
 msgstr "快棋加赛"
@@ -17585,6 +18071,9 @@ msgstr "这次答对了：本次训练中会再问一次，然后明天再问。
 msgid "Right: {}."
 msgstr "正确：{}。"
 
+msgid "Romania"
+msgstr "罗马尼亚"
+
 msgid "Rook"
 msgstr "车"
 
@@ -17828,11 +18317,17 @@ msgstr "运行于"
 msgid "Runs on {}: {}"
 msgstr "运行于 {}：{}"
 
+msgid "Russia"
+msgstr "俄罗斯"
+
 msgid "Russian"
 msgstr "俄语"
 
 msgid "Ruy Lopez"
 msgstr "西班牙开局"
+
+msgid "Rwanda"
+msgstr "卢旺达"
 
 msgid "R{}"
 msgstr "第{}轮"
@@ -17921,14 +18416,29 @@ msgstr "今天只提示一次：单击显示所有成就，此行随即消失；
 msgid "Said only when the tables say so: written from their verdicts and distances, without the model."
 msgstr "只说残局库所说的内容：根据其结论和步数撰写，不使用模型。"
 
+msgid "Saint Kitts and Nevis"
+msgstr "圣基茨和尼维斯"
+
+msgid "Saint Lucia"
+msgstr "圣卢西亚"
+
+msgid "Saint Vincent and the Grenadines"
+msgstr "圣文森特和格林纳丁斯"
+
 msgid "Same move as the analysis"
 msgstr "与分析着法相同"
 
 msgid "Same number of games"
 msgstr "对局数不变"
 
+msgid "San Marino"
+msgstr "圣马力诺"
+
 msgid "Saturday"
 msgstr "周六"
+
+msgid "Saudi Arabia"
+msgstr "沙特阿拉伯"
 
 msgid "Save"
 msgstr "保存"
@@ -18064,6 +18574,9 @@ msgstr "评分以兵为单位，以白方视角，无论轮到谁走；着法与
 
 msgid "Scotch"
 msgstr "苏格兰开局"
+
+msgid "Scotland"
+msgstr "苏格兰"
 
 msgid "Scratch"
 msgstr "临时"
@@ -18287,6 +18800,9 @@ msgstr "再次发送同一请求；不会发送其他任何内容。"
 msgid "Sends the same request to {} again; nothing else is sent."
 msgstr "再次向 {} 发送同一请求；不会发送其他任何内容。"
 
+msgid "Senegal"
+msgstr "塞内加尔"
+
 msgid "Seniors (50 and over)"
 msgstr "元老（50 岁及以上）"
 
@@ -18349,6 +18865,9 @@ msgstr "{}年9月"
 
 msgid "Sequential probability ratio test, as fishtest and OpenBench run it: plays until it can tell, with the error rates alpha and beta, whether A is worth elo1 more than B (H1 accepted) or only elo0."
 msgstr "序贯概率比检验，与 fishtest 和 OpenBench 相同：一直对局，直到能以错误率 alpha 和 beta 判断 A 比 B 强 elo1（接受 H1）还是只强 elo0。"
+
+msgid "Serbia"
+msgstr "塞尔维亚"
 
 msgid "Serve the web page"
 msgstr "提供网页服务"
@@ -18456,6 +18975,9 @@ msgstr "名单中有几位同名棋手。"
 
 msgid "Several tournaments may wait; one game is played at a time."
 msgstr "可以有多个锦标赛在等待；一次只下一局。"
+
+msgid "Seychelles"
+msgstr "塞舌尔"
 
 msgid "Share"
 msgstr "占比"
@@ -18590,6 +19112,9 @@ msgstr "显示叠加层栏"
 msgid "Show the photo"
 msgstr "显示照片"
 
+msgid "Show the photo\nLichess, ~5 KB"
+msgstr "显示照片\nLichess，约 5 KB"
+
 msgid "Show the search for sacrifices"
 msgstr "显示弃子搜索"
 
@@ -18647,6 +19172,9 @@ msgstr "两象并排形成一堵墙；配合您的王，把对方的王赶到角
 msgid "Side lines"
 msgstr "支线"
 
+msgid "Sierra Leone"
+msgstr "塞拉利昂"
+
 msgid "Since"
 msgstr "起点"
 
@@ -18667,6 +19195,9 @@ msgstr[0] "自 {} 年以来：{} 局，白方 {} %。仍然少见。"
 msgid "Since {}: {} game. Still rare."
 msgid_plural "Since {}: {} games. Still rare."
 msgstr[0] "自 {} 年以来：{} 局。仍然少见。"
+
+msgid "Singapore"
+msgstr "新加坡"
 
 msgid "Site"
 msgstr "地点"
@@ -18701,6 +19232,12 @@ msgstr "跳过这一道 · Space"
 msgid "Slav"
 msgstr "斯拉夫防御"
 
+msgid "Slovakia"
+msgstr "斯洛伐克"
+
+msgid "Slovenia"
+msgstr "斯洛文尼亚"
+
 msgid "Slow"
 msgstr "慢速"
 
@@ -18718,6 +19255,9 @@ msgstr "软件渲染"
 
 msgid "Solid"
 msgstr "稳健"
+
+msgid "Solomon Islands"
+msgstr "所罗门群岛"
 
 msgid "Solution"
 msgstr "答案"
@@ -18749,6 +19289,12 @@ msgstr "提示后解出：计为困难，您的等级分保持不变。"
 msgid "Solved now, it counts as hard and your rating does not rise; the piece or the move would make it missed."
 msgstr "现在解出计为困难，您的等级分不会上升；再显示棋子或着法就会计为答错。"
 
+msgid "Somalia"
+msgstr "索马里"
+
+msgid "Somaliland"
+msgstr "索马里兰"
+
 msgid "Some engines take every core by default. Games played at the same time then slow each other down, and the engines lose on time or play weaker than they are."
 msgstr "有些引擎默认占用所有核心。同时进行的对局会互相拖慢，引擎会超时判负或发挥失常。"
 
@@ -18779,6 +19325,15 @@ msgstr "来源（与“开局树”标签页相同）："
 msgid "Sources: {}"
 msgstr "来源：{}"
 
+msgid "South Africa"
+msgstr "南非"
+
+msgid "South Korea"
+msgstr "韩国"
+
+msgid "South Sudan"
+msgstr "南苏丹"
+
 msgid "Space"
 msgstr "空格"
 
@@ -18793,6 +19348,9 @@ msgstr "间隔重复（SRS）：分支中今天到期的局面，以及从未训
 
 msgid "Spaced repetition: FSRS, the scheduler Anki uses. Each position where it is your move comes back further apart each time you know it."
 msgstr "间隔重复：FSRS，即 Anki 使用的调度算法。每个轮到您走棋的局面，您每答对一次，再次出现的间隔就更长。"
+
+msgid "Spain"
+msgstr "西班牙"
 
 msgid "Spanish"
 msgstr "西班牙语"
@@ -18815,6 +19373,9 @@ msgstr "拼写"
 msgid "Squares as a1, a-h2, f3, g3"
 msgstr "格子，例如 a1, a-h2, f3, g3"
 
+msgid "Sri Lanka"
+msgstr "斯里兰卡"
+
 msgid "Stalemate"
 msgstr "逼和"
 
@@ -18832,6 +19393,9 @@ msgstr "标准编号 ${}"
 
 msgid "Standard numbers ${} and ${}"
 msgstr "标准编号 ${} 和 ${}"
+
+msgid "Standard rating"
+msgstr "标准棋"
 
 msgid "Standard with tablebases"
 msgstr "标准，含残局库"
@@ -19220,6 +19784,9 @@ msgstr "提交检查清单"
 msgid "Such a pair is voided and played again from another opening, at most {} times."
 msgstr "这样的一对会被作废并用另一个开局重下，最多 {} 次。"
 
+msgid "Sudan"
+msgstr "苏丹"
+
 msgid "Suggest"
 msgstr "建议"
 
@@ -19241,6 +19808,9 @@ msgstr "周日"
 msgid "Super GM games"
 msgstr "超级特级大师对局"
 
+msgid "Suriname"
+msgstr "苏里南"
+
 msgid "Swallow's tail mate"
 msgstr "燕尾杀"
 
@@ -19249,6 +19819,9 @@ msgstr "交换 A 和 B"
 
 msgid "Swap the engines and their clocks."
 msgstr "交换引擎及其棋钟。"
+
+msgid "Sweden"
+msgstr "瑞典"
 
 msgid "Swiss"
 msgstr "瑞士制"
@@ -19265,6 +19838,9 @@ msgstr "瑞士制，{} 个引擎"
 msgid "Swiss, {} round"
 msgid_plural "Swiss, {} rounds"
 msgstr[0] "瑞士制，{} 轮"
+
+msgid "Switzerland"
+msgstr "瑞士"
 
 msgid "Symbol ${}"
 msgstr "符号 ${}"
@@ -19295,6 +19871,9 @@ msgstr "同步中 · 单击一步着法或按 →，即把它标记在 {}"
 
 msgid "Syncing: a click on a move, or →, marks it at the video's time"
 msgstr "同步中：单击一步着法或按 →，即在视频的当前时间标记该着法"
+
+msgid "Syria"
+msgstr "叙利亚"
 
 msgid "System"
 msgstr "赛制"
@@ -19338,6 +19917,9 @@ msgstr "SyzygyPath = {}"
 
 msgid "SyzygyPath of {}"
 msgstr "{} 的 SyzygyPath"
+
+msgid "São Tomé and Príncipe"
+msgstr "圣多美和普林西比"
 
 msgid "TB"
 msgstr "TB"
@@ -19428,6 +20010,9 @@ msgstr "标签页"
 msgid "Tactics"
 msgstr "战术"
 
+msgid "Tajikistan"
+msgstr "塔吉克斯坦"
+
 msgid "Take B here as a variation"
 msgstr "在此处把 B 作为变化加入"
 
@@ -19517,6 +20102,9 @@ msgstr "悔棋：允许，计入次数（Ctrl+Z）"
 
 msgid "Talk to the engine: type commands (an option, a position, a go with given limits, a stop) and read its answers."
 msgstr "与引擎对话：输入命令（选项、局面、带限制的 go、stop）并查看它的回答。"
+
+msgid "Tanzania"
+msgstr "坦桑尼亚"
 
 msgid "Teal"
 msgstr "青色"
@@ -19613,6 +20201,9 @@ msgstr "测试"
 
 msgid "Text"
 msgstr "文本"
+
+msgid "Thailand"
+msgstr "泰国"
 
 msgid "Thank you for the game!"
 msgstr "感谢这局对局！"
@@ -24151,9 +24742,8 @@ msgstr "它们的 PGN 文件，对局列在着法旁边。"
 msgid "Their Round tag tells no round; they stay in the players' crosstable."
 msgstr "其 Round 标签没有给出轮次；它们仍保留在棋手交叉表中。"
 
-msgid "Their accuracy over {} move of {} game."
-msgid_plural "Their accuracy over {} moves of {} games."
-msgstr[0] "其准确率，基于 {} 步着法（{} 局对局）。"
+msgid "Their accuracy over {} of {}."
+msgstr "其准确率，基于 {}（{}）。"
 
 msgid "Their analysed games"
 msgstr "其已分析的对局"
@@ -24186,8 +24776,7 @@ msgid "Their evaluation before the move: winning from +{}, losing from −{}, eq
 msgstr "着法之前对其的评估：+{} 起为胜势，−{} 起为败势，−{} 到 +{} 之间为均势；介于两者之间的局面不归入任何一类。"
 
 msgid "Their events: {}, the most played:"
-msgid_plural "Their events: {}, the most played:"
-msgstr[0] "其赛事：{}，下得最多的："
+msgstr "其赛事：{}，下得最多的："
 
 msgid "Their first castling, long."
 msgstr "其第一次易位为长易位。"
@@ -24268,6 +24857,9 @@ msgstr "其着法：{}"
 
 msgid "Their name on Lichess"
 msgstr "其 Lichess 用户名"
+
+msgid "Their only event:"
+msgstr "其唯一赛事："
 
 msgid "Their opponents and events"
 msgstr "其对手与赛事"
@@ -24476,9 +25068,6 @@ msgstr "本分析自己的线程、哈希和变化数：既不改变库中的引
 msgid "This book cannot play for an engine: {}"
 msgstr "此开局库不能代替引擎走棋：{}"
 
-msgid "This build"
-msgstr "此版本"
-
 msgid "This build has no man's voice in {}: the moves keep their sounds."
 msgstr "此版本没有{}男声：着法仍播放原有的声音。"
 
@@ -24496,6 +25085,9 @@ msgstr "此版本的 RookStudio 无法录制课程（构建时未启用 FCG_VIDE
 
 msgid "This build of RookStudio has no video decoder (built without FCG_VIDEO)."
 msgstr "此版本的 RookStudio 没有视频解码器（构建时未启用 FCG_VIDEO）。"
+
+msgid "This build\ncannot show it"
+msgstr "此版本\n无法显示"
 
 msgid "This collection has no exercise."
 msgstr "这个题集没有练习。"
@@ -24828,6 +25420,9 @@ msgstr "限时，{} 分钟"
 msgid "Times"
 msgstr "次数"
 
+msgid "Timor-Leste"
+msgstr "东帝汶"
+
 msgid "Title"
 msgstr "称号"
 
@@ -24938,6 +25533,12 @@ msgstr "今天 {}"
 
 msgid "Today: {}, {}."
 msgstr "今天：{}，{}。"
+
+msgid "Togo"
+msgstr "多哥"
+
+msgid "Tonga"
+msgstr "汤加"
 
 msgid "Too fast for me"
 msgstr "对我来说太快"
@@ -25126,6 +25727,9 @@ msgstr "试着"
 msgid "Tries: {}"
 msgstr "试着：{}"
 
+msgid "Trinidad and Tobago"
+msgstr "特立尼达和多巴哥"
+
 msgid "Trust the new key"
 msgstr "信任新密钥"
 
@@ -25162,6 +25766,9 @@ msgstr "正在尝试启动…"
 msgid "Tuesday"
 msgstr "周二"
 
+msgid "Tunisia"
+msgstr "突尼斯"
+
 msgid "Tunnel: connecting to {}"
 msgstr "隧道：正在连接 {}"
 
@@ -25179,6 +25786,9 @@ msgstr "隧道：{}"
 
 msgid "Tunnel: {}; connecting again in {} s"
 msgstr "隧道：{}；{} 秒后重新连接"
+
+msgid "Turkmenistan"
+msgstr "土库曼斯坦"
 
 msgid "Turn its remarks off"
 msgstr "关闭它的评论"
@@ -25287,6 +25897,9 @@ msgstr "输入您的着法（Nf3，Enter）或在棋盘上走出。对局期间�
 msgid "Typed · a click opens it"
 msgstr "已录入 · 单击即可打开"
 
+msgid "Türkiye"
+msgstr "土耳其"
+
 msgid "UCI compliance report"
 msgstr "UCI 合规性报告"
 
@@ -25295,6 +25908,15 @@ msgstr "UCI 合规性：第 {} 步失败，请查看报告"
 
 msgid "UDP port"
 msgstr "UDP 端口"
+
+msgid "US Virgin Islands"
+msgstr "美属维尔京群岛"
+
+msgid "Uganda"
+msgstr "乌干达"
+
+msgid "Ukraine"
+msgstr "乌克兰"
 
 msgid "UltraBullet"
 msgstr "超级子弹棋"
@@ -25375,6 +25997,15 @@ msgstr "展开导航栏"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "展开变化{}\n其他程序称之为展开变化"
+
+msgid "United Arab Emirates"
+msgstr "阿联酋"
+
+msgid "United Kingdom"
+msgstr "英国"
+
+msgid "United States"
+msgstr "美国"
 
 msgid "Unknown engine: {}"
 msgstr "未知引擎：{}"
@@ -25499,6 +26130,9 @@ msgstr "更新 {}"
 msgid "Upsets"
 msgstr "爆冷"
 
+msgid "Uruguay"
+msgstr "乌拉圭"
+
 msgid "Use"
 msgstr "使用"
 
@@ -25529,11 +26163,17 @@ msgstr "用户"
 msgid "Uses a GPU"
 msgstr "使用 GPU"
 
+msgid "Uzbekistan"
+msgstr "乌兹别克斯坦"
+
 msgid "Value"
 msgstr "值"
 
 msgid "Vancura"
 msgstr "万库拉"
+
+msgid "Vanuatu"
+msgstr "瓦努阿图"
 
 msgid "Variance ratio"
 msgstr "方差比"
@@ -25577,6 +26217,9 @@ msgstr "清漆 %.0f %%"
 msgid "Vary: at random among the moves played at least {} times"
 msgstr "变化：在至少下过 {} 次的着法中随机选择"
 
+msgid "Venezuela"
+msgstr "委内瑞拉"
+
 msgid "Version"
 msgstr "版本"
 
@@ -25609,6 +26252,9 @@ msgstr "视频（MP4、MOV、MKV、WebM、Ogg）"
 
 msgid "Videos are attached to games on the Chess space's Board."
 msgstr "视频在研究用棋盘上附加到对局。"
+
+msgid "Vietnam"
+msgstr "越南"
 
 msgid "View"
 msgstr "视图"
@@ -25704,6 +26350,9 @@ msgstr "按输入的原样待定：{}。不会丢失任何内容；Esc 让它保
 msgid "Waits after the moves waiting, as typed · Enter"
 msgstr "按输入的原样排在待定着法之后 · Enter"
 
+msgid "Wales"
+msgstr "威尔士"
+
 msgid "Walnut"
 msgstr "胡桃木"
 
@@ -25767,6 +26416,9 @@ msgstr "看得准，{}：这个牵制很难受。"
 
 msgid "Well seen, {}: the only move."
 msgstr "看得准，{}：唯一的着法。"
+
+msgid "Western Sahara"
+msgstr "西撒哈拉"
 
 msgid "What Lichess asks in return"
 msgstr "Lichess 的要求"
@@ -26891,6 +27543,9 @@ msgstr "年份"
 msgid "Years"
 msgstr "年份"
 
+msgid "Yemen"
+msgstr "也门"
+
 msgid "Yesterday {}"
 msgstr "昨天 {}"
 
@@ -27734,6 +28389,12 @@ msgstr "您的"
 msgid "Yours: {}, its squares in green."
 msgstr "您的着法：{}，其格子以绿色显示。"
 
+msgid "Zambia"
+msgstr "赞比亚"
+
+msgid "Zimbabwe"
+msgstr "津巴布韦"
+
 msgid "Zip written to {}"
 msgstr "Zip 已写入 {}"
 
@@ -27853,9 +28514,6 @@ msgstr "数据库的某个文件已损坏"
 
 msgid "a fixed time a move · {} s"
 msgstr "每步固定时间 · {} 秒"
-
-msgid "a game"
-msgstr "不显示"
 
 msgid "a game copied in"
 msgstr "复制进来的对局"
@@ -28563,9 +29221,6 @@ msgstr "候选着法 {} / {}"
 
 msgid "cannot be opened"
 msgstr "无法打开"
-
-msgid "cannot show it"
-msgstr "无法显示"
 
 msgid "capture"
 msgstr "吃子"
@@ -29912,6 +30567,9 @@ msgstr "从未测试：请在 设置 > 机器 中测试其连接"
 msgid "new"
 msgstr "新增"
 
+msgid "new entry"
+msgstr "新上榜"
+
 msgid "new today"
 msgstr "今天新增"
 
@@ -30240,9 +30898,6 @@ msgstr "开启"
 
 msgid "on Friday"
 msgstr "周五"
-
-msgid "on Lichess"
-msgstr "（Lichess 上）"
 
 msgid "on Monday"
 msgstr "周一"
@@ -34858,9 +35513,6 @@ msgid "{} point, as Guess the moves counts them"
 msgid_plural "{} points, as Guess the moves counts them"
 msgstr[0] "{} 分（按“猜着法”的计分方式）"
 
-msgid "{} points"
-msgstr "{} 分"
-
 msgid "{} points apart."
 msgstr "相差 {} 个百分点。"
 
@@ -36951,9 +37603,6 @@ msgstr "— 全程在您的变化中"
 msgid "— proposed: the nearest to its games' ratings"
 msgstr "—— 建议：与其对局等级分最接近的"
 
-msgid "“"
-msgstr "“"
-
 msgid "“4b½”: against no. 4, with Black, a draw; “+” and “−” forfeits. In the accent colour, the games between the players shown. A click on a game opens it, on a name their dossier, on a tie-break's heading changes the tie-breaks, kept for this tournament. The start numbers follow the ratings."
 msgstr "“4黑½”：执黑对 4 号，和棋；“+” 和 “−” 表示弃权。强调色标出所显示棋手之间的对局。单击对局可打开它，单击名字打开其档案，单击破同分列标题可更改破同分规则（为此锦标赛保存）。起始编号按等级分排列。"
 
@@ -36993,6 +37642,9 @@ msgstr "“其着法”需要已分析的对局。已有的分析优先使用：
 
 msgid "“{} {}” is not legal in this position"
 msgstr "“{} {}”在此局面中不合法"
+
+msgid "“{} ” at the start of the line: a heading."
+msgstr "行首的“{} ”：小标题。"
 
 msgid "“{}.{}” is not a legal move; kept without its moves"
 msgstr "“{}.{}”不是合法着法；保留时不含着法"

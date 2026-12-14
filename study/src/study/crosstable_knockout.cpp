@@ -33,8 +33,8 @@ double pointsOf(char result, bool white) {
 
 bool known(char result) { return result == '1' || result == '0' || result == '='; }
 
-// The sides' clocks apart at their first moves, White's the larger, by half a minute and a tenth at least: the times
-// of an armageddon.
+// The sides' clocks apart at their first moves, White's the larger by 30 seconds at least and by a tenth of White's
+// time at least: the times of an armageddon.
 bool clocksApart(const CrossGame& g) {
     if (g.white_clock < 0 || g.black_clock < 0 || g.white_clock <= g.black_clock) return false;
     const int32_t gap = g.white_clock - g.black_clock;

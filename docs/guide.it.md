@@ -3110,7 +3110,7 @@ uno stesso nome si scelgono con Ctrl+clic o Spazio, poi **F** le fonde, e ogni p
 con quella tenuta (*Tieni l'altra grafia* le scambia), con Ctrl+Z che annulla.
 
 ### I temi delle partite
-<!-- en: themes-of-the-games 5a040f1b -->
+<!-- en: themes-of-the-games 2a9eea9f -->
 
 **Temi**, la settima scheda sopra la lista di un database (Alt+7, o Ctrl+K *Temi di questo database*), ordina le sue
 partite secondo ciò che vi accade: diciotto temi che RookStudio trova dalle sole mosse, senza motore, e un albero tutto
@@ -3495,7 +3495,7 @@ rilegge.
 Dove sono state giocate le partite di un giocatore, o di un database, su una mappa disegnata da RookStudio:
 
 - nel dossier di un giocatore, un riquadro della *Panoramica*: *I luoghi di gioco*, i suoi paesi colorati secondo le
-  sue partite, il loro elenco accanto, i tre con più partite (*France 212 · Germany 87 · Spain 40 · 9 altri paesi*);
+  sue partite, il loro elenco accanto, i tre con più partite (*Francia 212 · Germania 87 · Spagna 40 · 9 altri paesi*);
 - nella scheda *Tornei* di un database, *Mappa · M* (o **M**) mette la mappa al posto della lista: le sue partite per
   paese, con le loro partite e i loro tornei; M di nuovo riporta la lista.
 
@@ -3622,14 +3622,15 @@ trasmissione seguita le cui partite formano un torneo a squadre mostra le stesse
 Lichess accanto.
 
 ### Tornei a eliminazione diretta
-<!-- en: knockouts 38ba5fbb -->
+<!-- en: knockouts 71f1f5e7 -->
 
 Un torneo le cui coppie giocano più partite in un turno è a **eliminazione diretta**: l'elenco dei tornei dice
 *eliminazione diretta*, e la sua tabella incrociata si apre sul posto come le altre. Un match sono le partite di due
 giocatori in un turno. Le sue parti sono le sue cadenze, una più breve essendo uno spareggio (*Partite classiche*,
 *Spareggio rapid*, *Spareggio blitz*), altrimenti le sue partite principali e quelle di un sottoturno (*3.1.3* dopo
 *3.1*), poi un armageddon, riconosciuto dalla parola *armageddon* nel suo evento o nel suo turno, o dagli orologi (il
-primo tempo del Bianco di mezzo minuto e un decimo sopra quello del Nero: le partite devono dare il loro `[%clk]`).
+primo tempo del Bianco sopra quello del Nero di almeno 30 secondi e di almeno un decimo del tempo del Bianco: le partite
+devono dare il loro `[%clk]`).
 
 Chi passa il turno, in quest'ordine: il giocatore in vantaggio nella prima parte che non è in parità; altrimenti il Nero
 di un armageddon finito patta; altrimenti quello che gioca un turno successivo (*gioca il turno successivo*). Un
@@ -3683,7 +3684,7 @@ piccolo quando si supererebbero i 700 su tutte le sue partite. Un torneo rapid o
 della FIDE. Un forfait conta solo nei punti.
 
 ### Cercare
-<!-- en: searching 66f3aa2d -->
+<!-- en: searching 1c0d083e -->
 
 *Cerca* (Ctrl+F) apre il pannello di ricerca accanto alla lista, in sette schede (Ctrl+Pag↓ e Ctrl+Pag↑ passano
 dall'una all'altra); la lista segue ogni criterio man mano che viene digitato:
@@ -4126,12 +4127,12 @@ giocatore](#la-foto-e-lo-storico-fide-di-un-giocatore)). *Sfoglia* mostra i suoi
 dalla macchina: la richiesta del file, quando lo scarica.
 
 ### Sfogliare la lista FIDE
-<!-- en: fides-list-browsed e90a8c9c -->
+<!-- en: fides-list-browsed 811931a9 -->
 
 *Sfoglia*, accanto alla lista Elo FIDE nella parte *Nomi dei giocatori* della manutenzione (o Ctrl+K *Lista FIDE*),
 mostra la lista al posto della pagina, ed Esc torna indietro (si veda [La lista Elo FIDE](#la-lista-elo-fide)): *Lista
-FIDE di novembre 2026*, i suoi giocatori attivi con rating alla cadenza scelta, i più alti per primi. I chip scelgono
-chi:
+Elo FIDE di novembre 2026*, i suoi giocatori attivi con rating alla cadenza scelta, i più alti per primi. I chip
+scelgono chi:
 
 - la sua federazione, o *Tutte le federazioni*: la sua è quella scelta con ▾ (conservata nel suo profilo), altrimenti
   quella dei suoi nomi (*Impostazioni › I suoi nomi*) quando la lista ha un solo giocatore con quel nome; quando nessuna
@@ -4143,7 +4144,7 @@ chi:
 
 Il menu della cadenza mette in classifica per *Standard*, *Rapida* o *Blitz*. Le colonne: *Pos.*, *Nome*, *Titolo*,
 *Nascita*, i tre rating (la cadenza in classifica per intero, le altre in grigio, *–* nessuno) e *Mese*, la variazione
-dalla lista precedente alla cadenza in classifica (*nuova* per un giocatore allora senza rating, *–* finché non è
+dalla lista precedente alla cadenza in classifica (*nuovo* per un giocatore allora senza rating, *–* finché non è
 conservato alcun mese precedente). Il mese precedente viene conservato in forma ridotta (circa 5 MB, i rating di ogni
 giocatore con rating) quando la prossima lista che scarica sostituisce questa: *Mese* e i progressi arrivano allora. Le
 righe di ogni chip vengono fatte in background, in qualche centesimo di secondo per gli 800.000 giocatori con rating

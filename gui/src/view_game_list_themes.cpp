@@ -797,7 +797,7 @@ void App::drawThemeChosen(std::size_t index, const std::shared_ptr<const study::
             const bool confirm = ImGui::Button(TR("Remove · Enter")) || keyboard::enterPressed() ||
                                  ImGui::IsKeyPressed(ImGuiKey_Delete, false);
             ImGui::SameLine();
-            const bool keep = ImGui::Button(TR("Keep it · Escape")) || ImGui::IsKeyPressed(ImGuiKey_Escape, false);
+            const bool keep = ImGui::Button(TR("Keep it · Esc")) || ImGui::IsKeyPressed(ImGuiKey_Escape, false);
             if (confirm) {
                 const auto id    = gone->id;
                 const auto name  = gone->name;

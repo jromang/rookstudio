@@ -3192,7 +3192,7 @@ Partie der anderen Schreibweise mit der behaltenen neu geschrieben (*Die andere 
 und Strg+Z macht es rückgängig.
 
 ### Themen der Partien
-<!-- en: themes-of-the-games 5a040f1b -->
+<!-- en: themes-of-the-games 2a9eea9f -->
 
 **Themen**, der siebte Tab über der Liste einer Datenbank (Alt+7, oder Strg+K *Themen dieser Datenbank*), ordnet ihre
 Partien danach, was in ihnen geschieht: achtzehn Themen, die RookStudio allein aus den Zügen findet, ohne Engine, und
@@ -3585,7 +3585,7 @@ einmal gelesen und neben der Analyse der Partie aufbewahrt, unter dem Namen des 
 Wo die Partien eines Spielers oder einer Datenbank gespielt wurden, auf einer von RookStudio gezeichneten Karte:
 
 - im Dossier eines Spielers eine Karte der *Übersicht*: *Die Spielorte*, seine Länder nach seinen Partien schattiert,
-  ihre Liste daneben, die drei mit den meisten (*France 212 · Germany 87 · Spain 40 · 9 andere Länder*);
+  ihre Liste daneben, die drei mit den meisten (*Frankreich 212 · Deutschland 87 · Spanien 40 · 9 andere Länder*);
 - auf dem Tab *Turniere* einer Datenbank setzt *Karte · M* (oder **M**) die Karte anstelle der Liste: ihre Partien nach
   Land, mit ihren Partien und Turnieren; M noch einmal bringt die Liste zurück.
 
@@ -3714,15 +3714,15 @@ Bretter und die Kreuztabelle der Spieler aus (siehe [Exportieren und drucken](#e
 Lichess daneben.
 
 ### K.-o.-Turniere
-<!-- en: knockouts 38ba5fbb -->
+<!-- en: knockouts 71f1f5e7 -->
 
-Ein Turnier, dessen Paare in einer Runde mehrere Partien spielen, ist ein **K.-o.-Turnier**: Die Liste der Turniere
-sagt *K.-o.-System*, und seine Kreuztabelle öffnet sich an Ort und Stelle wie die anderen. Ein Match sind die Partien
-zweier Spieler in einer Runde. Seine Teile sind seine Bedenkzeiten, eine kürzere ein Stichkampf (*Klassische Partien*,
-*Schnellschach-Stichkampf*, *Blitz-Stichkampf*), sonst seine Hauptpartien und die einer Unterrunde (*3.1.3* nach
-*3.1*), dann ein Armageddon, erkannt am Wort *armageddon* in seiner Veranstaltung oder seiner Runde oder an den Uhren
-(die erste Uhr von Weiß eine halbe Minute und ein Zehntel über der von Schwarz: Die Partien müssen ihr `[%clk]`
-angeben).
+Ein Turnier, dessen Paare in einer Runde mehrere Partien spielen, ist ein **K.-o.-Turnier**: Die Liste der Turniere sagt
+*K.-o.-System*, und seine Kreuztabelle öffnet sich an Ort und Stelle wie die anderen. Ein Match sind die Partien zweier
+Spieler in einer Runde. Seine Teile sind seine Bedenkzeiten, eine kürzere ein Stichkampf (*Klassische Partien*,
+*Schnellschach-Stichkampf*, *Blitz-Stichkampf*), sonst seine Hauptpartien und die einer Unterrunde (*3.1.3* nach *3.1*),
+dann ein Armageddon, erkannt am Wort *armageddon* in seiner Veranstaltung oder seiner Runde oder an den Uhren (die erste
+Uhr von Weiß über der von Schwarz, um mindestens 30 Sekunden und um mindestens ein Zehntel der Zeit von Weiß: Die
+Partien müssen ihr `[%clk]` angeben).
 
 Wer weiterkommt, in dieser Reihenfolge: der Spieler, der im ersten Teil vorn liegt, der nicht ausgeglichen ist; sonst
 Schwarz bei einem Remis im Armageddon; sonst der, der eine spätere Runde spielt (*spielt die nächste Runde*). Ein
@@ -3779,7 +3779,7 @@ würden. Ein Schnellschach- oder Blitzturnier folgt den Schnellschach- und Blitz
 zählt nur bei den Punkten.
 
 ### Suchen
-<!-- en: searching 66f3aa2d -->
+<!-- en: searching 1c0d083e -->
 
 *Suche* (Strg+F) öffnet den Suchbereich neben der Liste, in sieben Tabs (Strg+Bild↓ und Strg+Bild↑ gehen von einem zum
 nächsten); die Liste folgt jedem Kriterium, während es eingetippt wird:
@@ -4238,10 +4238,10 @@ Spielers](#foto-und-fide-verlauf-eines-spielers)). *Durchblättern* zeigt ihre S
 verlässt: die Anfrage nach der Datei, wenn Sie sie herunterladen.
 
 ### Die FIDE-Liste durchblättern
-<!-- en: fides-list-browsed e90a8c9c -->
+<!-- en: fides-list-browsed 811931a9 -->
 
-*Durchblättern*, neben der FIDE-Elo-Liste im Teil *Spielernamen* der Wartung (oder Strg+K *FIDE-Liste*), zeigt die
-Liste anstelle der Seite, Esc kehrt zurück (siehe [Die FIDE-Elo-Liste](#die-fide-elo-liste)): *FIDE-Liste vom November
+*Durchblättern*, neben der FIDE-Elo-Liste im Teil *Spielernamen* der Wartung (oder Strg+K *FIDE-Liste*), zeigt die Liste
+anstelle der Seite, Esc kehrt zurück (siehe [Die FIDE-Elo-Liste](#die-fide-elo-liste)): *FIDE-Elo-Liste vom November
 2026*, ihre aktiven Spieler mit Wertung in der gewählten Bedenkzeit, die höchsten zuerst. Die Chips wählen, wer:
 
 - Ihre Föderation oder *Alle Föderationen*: Ihre ist die mit ▾ gewählte (in Ihrem Profil gespeichert), sonst die Ihrer
@@ -4256,8 +4256,8 @@ Das Menü der Bedenkzeit stuft nach *Standard*, *Schnellschach* oder *Blitz* ein
 *Geb.*, die drei Wertungen (die eingestufte Bedenkzeit voll, die anderen ausgegraut, *–* keine) und *Monat*, die
 Veränderung seit der vorigen Liste in der eingestuften Bedenkzeit (*neu* für einen damals nicht gewerteten Spieler, *–*,
 solange kein Vormonat aufbewahrt ist). Der Vormonat wird in Kurzform aufbewahrt (etwa 5 MB, die Wertungen jedes
-gewerteten Spielers), wenn die nächste Liste, die Sie herunterladen, diese ersetzt: *Monat* und die Zuwächse kommen dann.
-Die Zeilen jedes Chips werden im Hintergrund erstellt, in ein paar Hundertstelsekunden für die 800.000 gewerteten
+gewerteten Spielers), wenn die nächste Liste, die Sie herunterladen, diese ersetzt: *Monat* und die Zuwächse kommen
+dann. Die Zeilen jedes Chips werden im Hintergrund erstellt, in ein paar Hundertstelsekunden für die 800.000 gewerteten
 Spieler der FIDE.
 
 ↑ ↓, Bild↑, Bild↓, Pos1 und Ende gehen durch die Zeilen. **Enter** öffnet die FIDE-Karte des Spielers aus der Liste,

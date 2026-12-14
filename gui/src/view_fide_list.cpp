@@ -19,6 +19,7 @@
 
 #include "app.hpp"
 #include "console.hpp"
+#include "country_names.hpp"
 #include "fide_rating_list.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
@@ -31,12 +32,6 @@ namespace fcg {
 namespace {
 
 float px(float v) { return v * ImGui::GetFontSize() / 16.0f; }
-
-// A federation's name, in English, for its code: "France" for FRA; the code itself when FIDE lists none of that code.
-std::string federationName(const std::string& code) {
-    const auto* f = study::fideFederation(code);
-    return f ? std::string(f->name) : code;
-}
 
 // The speed within a sentence.
 const char* speedWord(int speed) { return speed == 1 ? TR("rapid") : speed == 2 ? TR("blitz") : TR("standard"); }
@@ -202,7 +197,8 @@ void App::drawFideBrowse() {
     // Its title: the month, how many.
     ImGui::Dummy(ImVec2(0, px(4)));
     ImGui::PushFont(ui::titleFont(), ImGui::GetFontSize() * 1.2f);
-    ImGui::TextUnformatted(trf("FIDE's list of {}", fide::monthText(list->info().month)).c_str());
+    // Its own message, not the dossier's "FIDE's list of {}" within a sentence: a title may be capitalised.
+    ImGui::TextUnformatted(trf("FIDE's rating list of {}", fide::monthText(list->info().month)).c_str());
     ImGui::PopFont();
     ImGui::SameLine(0, px(12));
     ImGui::AlignTextToFramePadding();
@@ -215,7 +211,7 @@ void App::drawFideBrowse() {
     // The chips: the user's federation or all, women, juniors, seniors, the biggest rises; the speed's menu.
     const auto fed = ownFederation();
     if (fed.empty()) b.own_federation = false;
-    const auto fed_label = fed.empty() ? std::string(TR("Your federation…")) : federationName(fed);
+    const auto fed_label = fed.empty() ? std::string(TR("Your federation…")) : federationLabel(fed);
     if (ui::chip(fed_label.c_str(), b.own_federation, "fed_own")) {
         if (fed.empty())
             ImGui::OpenPopup("##fide_federations");
@@ -240,7 +236,7 @@ void App::drawFideBrowse() {
         ImGui::BeginChild("##fed_list", ImVec2(px(260), px(280)));
         for (const auto& code : list->federations()) {
             if (code.empty()) continue;
-            const auto label = fmt::format("{} · {}", code, federationName(code));
+            const auto label = fmt::format("{} · {}", code, federationLabel(code));
             if (!folded.empty() && study::foldText(label).find(folded) == std::string::npos) continue;
             if (ImGui::Selectable(label.c_str(), code == fed)) {
                 own_federation_      = code;
@@ -278,8 +274,14 @@ void App::drawFideBrowse() {
                                          : TR("No month before is kept yet: it is, in short, when the next list you "
                                               "download replaces this one. The rises and “Month” come then."));
     ImGui::SameLine(0, px(16));
-    ImGui::SetNextItemWidth(px(120));
-    const char* speeds[] = {TR("Standard"), TR("Rapid"), TR("Blitz")};
+    // FIDE's speeds, each its own message: "Standard" alone is also the variant and a profile, which a language may
+    // say otherwise ("classical").
+    const char* speeds[] = {TR("Standard rating"), TR("Rapid rating"), TR("Blitz rating")};
+    float speeds_w       = px(120);
+    for (const char* s : speeds)
+        speeds_w = std::max(speeds_w,
+                            ImGui::CalcTextSize(s).x + ImGui::GetFrameHeight() + ImGui::GetStyle().FramePadding.x * 2);
+    ImGui::SetNextItemWidth(speeds_w);
     ImGui::Combo("##fide_speed", &b.speed, speeds, 3);
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("%s", TR("The speed ranked: its active rated players, the highest first"));
@@ -314,7 +316,8 @@ void App::drawFideBrowse() {
         ImGui::TableSetupColumn(TR("Std"), ImGuiTableColumnFlags_WidthFixed, px(52));
         ImGui::TableSetupColumn(TR("Rapid"), ImGuiTableColumnFlags_WidthFixed, px(52));
         ImGui::TableSetupColumn(TR("Blitz"), ImGuiTableColumnFlags_WidthFixed, px(52));
-        ImGui::TableSetupColumn(TR("Month"), ImGuiTableColumnFlags_WidthFixed, px(60));
+        ImGui::TableSetupColumn(TR("Month"), ImGuiTableColumnFlags_WidthFixed,
+                                std::max(px(60), ImGui::CalcTextSize(TR("new entry")).x));
         ImGui::TableHeadersRow();
         if (ImGui::TableGetHoveredColumn() == 7 && ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", previous ? trf("The change since the list of {}, at the speed ranked",
@@ -379,7 +382,7 @@ void App::drawFideBrowse() {
                 if (!previous)
                     ImGui::TextDisabled("–");
                 else if (!row.known)
-                    ImGui::TextDisabled("%s", TR("new"));
+                    ImGui::TextDisabled("%s", TR("new entry"));
                 else if (row.change > 0)
                     ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(ui::GOOD), "+%d", row.change);
                 else if (row.change < 0)

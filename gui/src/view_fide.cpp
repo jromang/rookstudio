@@ -329,18 +329,20 @@ void App::drawFidePhoto(FideAsk& a) {
         dl->AddLine(ImVec2(at.x, at.y + t), ImVec2(at.x, at.y + e), border);
         dl->AddLine(ImVec2(at.x + side, at.y + t), ImVec2(at.x + side, at.y + e), border);
     }
-    // What the place says, each line centred, a little smaller than the text.
+    // What the place says, each line centred, a little smaller than the text. Each is one message with its line
+    // break, so that a translation may put the break where its words allow (or leave it out).
+    const char* says = asking                   ? TR("Asking Lichess…")
+                       : a.photo_none           ? TR("No photo\non Lichess")
+                       : pic && pic->unreadable ? TR("This build\ncannot show it")
+                       : locked                 ? TR("Not during\na game")
+                                                : TR("Show the photo\nLichess, ~5 KB");
     std::vector<std::string> lines;
-    if (asking)
-        lines = {TR("Asking Lichess…")};
-    else if (a.photo_none)
-        lines = {TR("No photo"), TR("on Lichess")};
-    else if (pic && pic->unreadable)
-        lines = {TR("This build"), TR("cannot show it")};
-    else if (locked)
-        lines = {TR("Not during"), TR("a game")};
-    else
-        lines = {TR("Show the photo"), TR("Lichess, ~5 KB")};
+    for (std::string_view rest = says;;) {
+        const auto cut = rest.find('\n');
+        lines.emplace_back(rest.substr(0, cut));
+        if (cut == std::string_view::npos) break;
+        rest.remove_prefix(cut + 1);
+    }
     {
         const float size  = ImGui::GetFontSize() * 0.82f;
         const float line  = size * 1.25f;
@@ -491,7 +493,7 @@ void App::drawFideHistory(FideAsk& a) {
     if (a.history_error.failed() && failureLine(a.history_error, "history")) askFideHistory();
     // Its legend, and where it comes from.
     {
-        const char* names[study::FIDE_SPEEDS]   = {TR("Standard"), TR("Rapid"), TR("Blitz")};
+        const char* names[study::FIDE_SPEEDS]   = {TR("Standard rating"), TR("Rapid rating"), TR("Blitz rating")};
         const ImU32 colours[study::FIDE_SPEEDS] = {ui::ACCENT, alpha(ui::ACCENT, 120), alpha(ui::ACCENT, 70)};
         for (std::size_t s = 0; s < study::FIDE_SPEEDS; ++s) {
             if (s > 0) ImGui::SameLine(0, px(12));

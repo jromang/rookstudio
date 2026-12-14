@@ -16,6 +16,7 @@
 #include <study/background.hpp>
 
 #include "app.hpp"
+#include "country_names.hpp"
 #include "guide.hpp"
 #include "i18n.hpp"
 #include "keyboard.hpp"
@@ -147,9 +148,8 @@ std::optional<std::string> App::drawPlacesMap(const char* id,
                                 ImDrawFlags_Closed, px(1.5f));
             }
             if (c.point) dl->AddCircle(screen({c.box[0], c.box[1]}), px(5), ImGui::GetColorU32(ImGuiCol_Text));
-            ImGui::SetTooltip("%s", of[*under] > 0
-                                        ? trf("{} · {}", study::countryName(c.code), gamesText(of[*under])).c_str()
-                                        : trf("{} · {}", study::countryName(c.code), TR("no game")).c_str());
+            ImGui::SetTooltip("%s", of[*under] > 0 ? trf("{} · {}", countryLabel(c.code), gamesText(of[*under])).c_str()
+                                                   : trf("{} · {}", countryLabel(c.code), TR("no game")).c_str());
         }
     }
 
@@ -163,7 +163,7 @@ std::optional<std::string> App::drawPlacesMap(const char* id,
         const auto& c     = countries[order[k]];
         const auto box    = mainBox(c);
         const auto centre = screen({(box[0] + box[2]) / 2, (box[1] + box[3]) / 2});
-        const auto label  = fmt::format("{} {}", study::countryName(c.code), ui::exactCount(of[order[k]]));
+        const auto label  = fmt::format("{} {}", countryLabel(c.code), ui::exactCount(of[order[k]]));
         const auto ts     = ImGui::CalcTextSize(label.c_str());
         std::optional<ImRect> where;
         for (const float shift : {0.0f, 1.2f, -1.2f, 2.4f, -2.4f}) {
@@ -264,8 +264,7 @@ void App::drawTournamentsMap(std::size_t database) {
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             ImGui::PushID(static_cast<int>(k));
-            if (ImGui::Selectable(study::countryName(games[k].first).c_str(), false,
-                                  ImGuiSelectableFlags_SpanAllColumns))
+            if (ImGui::Selectable(countryLabel(games[k].first).c_str(), false, ImGuiSelectableFlags_SpanAllColumns))
                 chosen = games[k].first;
             ImGui::PopID();
             ImGui::TableNextColumn();
@@ -291,7 +290,7 @@ void App::drawTournamentsMap(std::size_t database) {
         for (std::size_t k = 0; k < p.countries.size(); ++k)
             if (p.countries[k] == *chosen) {
                 db_only_        = p.gamesOf(k);
-                db_only_said_   = trf("the games played in {}", study::countryName(*chosen));
+                db_only_said_   = trf("the games played in {}", countryLabel(*chosen));
                 db_tournaments_ = false;
                 db_names_tab_   = 0;
                 db_row_         = 0;
@@ -370,7 +369,7 @@ void App::drawDossierPlaces() {
                 ImGui::TableNextRow();
                 ImGui::TableNextColumn();
                 ImGui::PushID(static_cast<int>(k));
-                if (ImGui::Selectable(study::countryName(pl.countries[k].first).c_str(), false,
+                if (ImGui::Selectable(countryLabel(pl.countries[k].first).c_str(), false,
                                       ImGuiSelectableFlags_SpanAllColumns))
                     code = pl.countries[k].first;
                 ImGui::PopID();
@@ -384,12 +383,12 @@ void App::drawDossierPlaces() {
             for (std::size_t k = 0; k < pl.countries.size(); ++k)
                 if (pl.countries[k].first == *code)
                     dossierGamesInList(pl.games[k],
-                                       trf("the games of {} played in {}", d.subject.name, study::countryName(*code)));
+                                       trf("the games of {} played in {}", d.subject.name, countryLabel(*code)));
         }
         std::vector<std::string> top;
         for (std::size_t k = 0; k < pl.countries.size() && k < 3; ++k)
-            top.push_back(fmt::format("{} {}", study::countryName(pl.countries[k].first),
-                                      ui::exactCount(pl.countries[k].second)));
+            top.push_back(
+                fmt::format("{} {}", countryLabel(pl.countries[k].first), ui::exactCount(pl.countries[k].second)));
         std::string line;
         for (const auto& t : top) line += (line.empty() ? "" : " · ") + t;
         if (pl.countries.size() > 3)

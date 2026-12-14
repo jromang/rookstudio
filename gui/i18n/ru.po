@@ -2513,6 +2513,9 @@ msgstr "Преимущество"
 msgid "Affinity ignored: an engine uses %d threads."
 msgstr "Привязка к CPU не применяется: движок использует несколько потоков (%d)."
 
+msgid "Afghanistan"
+msgstr "Афганистан"
+
 msgid "After"
 msgstr "После"
 
@@ -2692,6 +2695,12 @@ msgstr "Опережение: {} % набора за {} % целевого вр�
 
 msgid "Aimed against"
 msgstr "Направлено против"
+
+msgid "Albania"
+msgstr "Албания"
+
+msgid "Algeria"
+msgstr "Алжир"
 
 msgid "All"
 msgstr "Все"
@@ -3227,6 +3236,12 @@ msgstr[0] "И ещё {} партия."
 msgstr[1] "И ещё {} партии."
 msgstr[2] "И ещё {} партий."
 
+msgid "Andorra"
+msgstr "Андорра"
+
+msgid "Angola"
+msgstr "Ангола"
+
 msgid "Animated GIF"
 msgstr "Анимированный GIF"
 
@@ -3362,6 +3377,9 @@ msgstr "Отвечает на {}."
 msgid "Antichess"
 msgstr "Анти-Шахматы"
 
+msgid "Antigua and Barbuda"
+msgstr "Антигуа и Барбуда"
+
 msgid "Any"
 msgstr "Любой"
 
@@ -3431,6 +3449,9 @@ msgstr "Идёт партия арены: средства анализа заб
 msgid "Arenas you can play from RookStudio"
 msgstr "Арены, в которых можно играть из RookStudio"
 
+msgid "Argentina"
+msgstr "Аргентина"
+
 msgid "Arguments"
 msgstr "Аргументы"
 
@@ -3443,6 +3464,9 @@ msgstr "Армагеддон ({} мин против {})"
 msgid "Armageddon ({})"
 msgstr "Армагеддон ({})"
 
+msgid "Armenia"
+msgstr "Армения"
+
 msgid "Around the board"
 msgstr "Вокруг доски"
 
@@ -3451,6 +3475,9 @@ msgstr "Расположить панели: готовая раскладка �
 
 msgid "Arrows"
 msgstr "Стрелки"
+
+msgid "Aruba"
+msgstr "Аруба"
 
 msgid "As BBCode, for a forum"
 msgstr "В BBCode, для форума"
@@ -3794,6 +3821,12 @@ msgstr "авг."
 msgid "August {}"
 msgstr "август {}"
 
+msgid "Australia"
+msgstr "Австралия"
+
+msgid "Austria"
+msgstr "Австрия"
+
 msgid "Author: {} → {}"
 msgstr "Автор: {} → {}"
 
@@ -3850,6 +3883,9 @@ msgstr "Средн. глубина"
 
 msgid "Avg. Elo"
 msgstr "Ср. Elo"
+
+msgid "Azerbaijan"
+msgstr "Азербайджан"
 
 msgid "B (baseline)"
 msgstr "B (базовый)"
@@ -4067,6 +4103,12 @@ msgstr "Резервное копирование «{}» в {}"
 msgid "Backups and versions"
 msgstr "Резервные копии и версии"
 
+msgid "Bahamas"
+msgstr "Багамы"
+
+msgid "Bahrain"
+msgstr "Бахрейн"
+
 msgid "Balance again: well defended."
 msgstr "Снова равенство: хорошая защита."
 
@@ -4075,6 +4117,12 @@ msgstr "Снова равенство; мне полегчало."
 
 msgid "Balestra mate"
 msgstr "Мат «балестра»"
+
+msgid "Bangladesh"
+msgstr "Бангладеш"
+
+msgid "Barbados"
+msgstr "Барбадос"
 
 msgid "Base (s)"
 msgstr "Базовое время (с)"
@@ -4124,11 +4172,26 @@ msgstr "Строится из {}"
 msgid "Being shared."
 msgstr "Уже отправляется."
 
+msgid "Belarus"
+msgstr "Беларусь"
+
+msgid "Belgium"
+msgstr "Бельгия"
+
+msgid "Belize"
+msgstr "Белиз"
+
+msgid "Benin"
+msgstr "Бенин"
+
 msgid "Benoni"
 msgstr "Бенони"
 
 msgid "Berger tables: {}, {}, all made at once"
 msgstr "Таблицы Бергера: {}, {}, все создаются сразу"
+
+msgid "Bermuda"
+msgstr "Бермуды"
 
 msgid "Berserk"
 msgstr "Берсерк"
@@ -4195,6 +4258,9 @@ msgstr "Дальше {:.2f} от лучшего: не кандидат, оста
 
 msgid "Beyond {} games, a page per game in a folder, with their list."
 msgstr "Больше {} партий — по странице на партию в папке, со списком."
+
+msgid "Bhutan"
+msgstr "Бутан"
 
 msgid "Big screen"
 msgstr "Большой экран"
@@ -4397,6 +4463,9 @@ msgstr "За аренами по блицу и пуле следят на стр
 msgid "Blitz games"
 msgstr "Партии блица"
 
+msgid "Blitz rating"
+msgstr "Блиц"
+
 msgid "Blitz tie-break"
 msgstr "Тай-брейк (блиц)"
 
@@ -4462,6 +4531,9 @@ msgstr "Доски"
 
 msgid "Boden's mate"
 msgstr "Мат Бодена"
+
+msgid "Bolivia"
+msgstr "Боливия"
 
 msgid "Book"
 msgstr "Книга"
@@ -4541,6 +4613,9 @@ msgstr "Книги › {} › Изменение"
 msgid "Born"
 msgstr "Г. р."
 
+msgid "Bosnia and Herzegovina"
+msgstr "Босния и Герцеговина"
+
 msgid "Both"
 msgstr "Оба вида"
 
@@ -4586,8 +4661,14 @@ msgstr "Обе стороны: ваши имена не заданы (Парам
 msgid "Bots"
 msgstr "Боты"
 
+msgid "Botswana"
+msgstr "Ботсвана"
+
 msgid "Bracket"
 msgstr "Сетка"
+
+msgid "Brazil"
+msgstr "Бразилия"
 
 msgid "Breakthrough"
 msgstr "Прорыв"
@@ -4621,6 +4702,9 @@ msgstr "Объединить ({}) · Enter"
 
 msgid "Bring your king back toward the pawn at once: with its king beside it, the rook alone cannot stop it."
 msgstr "Сразу возвращайте короля к пешке: когда рядом с ней её король, одна ладья её не остановит."
+
+msgid "British Virgin Islands"
+msgstr "Британские Виргинские острова"
 
 msgid "Broadcast"
 msgstr "Трансляция"
@@ -4664,6 +4748,9 @@ msgstr "Просмотр"
 msgid "Browse…"
 msgstr "Обзор…"
 
+msgid "Brunei"
+msgstr "Бруней"
+
 msgid "Buchholz"
 msgstr "Бухгольц"
 
@@ -4703,11 +4790,20 @@ msgstr "Построение дебютного дерева «{}»"
 msgid "Build…"
 msgstr "Построить…"
 
+msgid "Bulgaria"
+msgstr "Болгария"
+
 msgid "Bullet"
 msgstr "Пуля"
 
 msgid "Bullet is not played through the Board API: three minutes at least, the increment counted forty times."
 msgstr "Пуля не играется через Board API: не меньше трёх минут, добавка считается сорок раз."
+
+msgid "Burkina Faso"
+msgstr "Буркина-Фасо"
+
+msgid "Burundi"
+msgstr "Бурунди"
 
 msgid "By FIDE's rule on the birth year: 20 or under in the list's year (born in it less 20, or after)."
 msgstr "По правилу ФИДЕ о годе рождения: 20 лет или меньше в год списка (год рождения — год списка минус 20 или позже)."
@@ -4808,6 +4904,15 @@ msgstr "Спокойная"
 msgid "Calm: four moves or more hold, the evaluation still. Technical: two or three hold. Sharp: one only, or the evaluation moves 0.75 or more from one depth to the next. Very sharp: both. A move holds within 0.50 of the best, or keeping a win or the tables' verdict."
 msgstr "Спокойная: держатся четыре хода или больше, оценка стабильна. Техническая: держатся два или три. Острая: только один, или оценка сдвигается на 0.75 и больше от одной глубины к следующей. Очень острая: и то и другое. Ход держится, если он в пределах 0.50 от лучшего или сохраняет выигрыш либо вердикт таблиц."
 
+msgid "Cambodia"
+msgstr "Камбоджа"
+
+msgid "Cameroon"
+msgstr "Камерун"
+
+msgid "Canada"
+msgstr "Канада"
+
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -4839,9 +4944,6 @@ msgid "Cancel the reviews of my games"
 msgstr "Отменить разборы моих партий"
 
 msgid "Cancel · Esc"
-msgstr "Отмена · Esc"
-
-msgid "Cancel · Escape"
 msgstr "Отмена · Esc"
 
 msgid "Cancel, then change the engine and start again: what is done stays."
@@ -4931,6 +5033,9 @@ msgstr "Не удаётся записать {}."
 msgid "Cannot write {}: {}"
 msgstr "Не удаётся записать {}: {}"
 
+msgid "Cape Verde"
+msgstr "Кабо-Верде"
+
 msgid "Caption:"
 msgstr "Подпись:"
 
@@ -5015,8 +5120,17 @@ msgstr "Каталог"
 msgid "Catch up the cycles already started"
 msgstr "Догнать уже начатые циклы"
 
+msgid "Cayman Islands"
+msgstr "Каймановы острова"
+
 msgid "Cells:"
 msgstr "Ячейки:"
+
+msgid "Central African Republic"
+msgstr "Центральноафриканская Республика"
+
+msgid "Chad"
+msgstr "Чад"
 
 msgid "Challenge a player"
 msgstr "Вызвать игрока"
@@ -5267,8 +5381,17 @@ msgstr "База ChessBase · {} · только чтение"
 msgid "ChessGUI (ChsGUI_Eng.TXT), cutechess or Banksia (engines.json), Arena…"
 msgstr "ChessGUI (ChsGUI_Eng.TXT), cutechess или Banksia (engines.json), Arena…"
 
+msgid "Chile"
+msgstr "Чили"
+
+msgid "China"
+msgstr "Китай"
+
 msgid "Chinese"
 msgstr "Китайский"
+
+msgid "Chinese Taipei"
+msgstr "Китайский Тайбэй"
 
 msgid "Choose"
 msgstr "Выбрать"
@@ -5603,6 +5726,9 @@ msgstr "Коллекции…"
 msgid "Collinear move"
 msgstr "Коллинеарный ход"
 
+msgid "Colombia"
+msgstr "Колумбия"
+
 msgid "Colour"
 msgstr "Цвет"
 
@@ -5659,6 +5785,9 @@ msgstr "Общие настройки, обязательные для всех 
 
 msgid "Common settings: {}"
 msgstr "Общие настройки: {}"
+
+msgid "Comoros"
+msgstr "Коморы"
 
 msgid "Compact"
 msgstr "Сжатие"
@@ -5734,6 +5863,9 @@ msgstr "Условия, по одному в строке, все выполня
 
 msgid "Confirmed: “{}”. Ctrl+Z undoes."
 msgstr "Подтверждено: «{}». Ctrl+Z — отменить."
+
+msgid "Congo"
+msgstr "Конго"
 
 msgid "Connect this board again as soon as it is there"
 msgstr "Снова подключать эту доску, как только она появится"
@@ -6002,6 +6134,9 @@ msgstr "Партия по переписке против {}: движок за�
 msgid "Correspondence game against {}: the engine is locked on this game"
 msgstr "Партия по переписке против {}: движок заблокирован для этой партии"
 
+msgid "Costa Rica"
+msgstr "Коста-Рика"
+
 msgid "Could not check for a new version: {}"
 msgstr "Не удалось проверить наличие новой версии: {}"
 
@@ -6161,6 +6296,9 @@ msgstr "Критическая"
 msgid "Critical position: {}"
 msgstr "Критическая позиция: {}"
 
+msgid "Croatia"
+msgstr "Хорватия"
+
 msgid "Crosstable"
 msgstr "Перекрёстная таблица"
 
@@ -6233,6 +6371,12 @@ msgstr "Ctrl+щелчок (или Пробел) по второй строке �
 msgid "Ctrl+click to type a value."
 msgstr "Ctrl+щелчок — ввести значение."
 
+msgid "Cuba"
+msgstr "Куба"
+
+msgid "Curaçao"
+msgstr "Кюрасао"
+
 msgid "Custom"
 msgstr "Своя"
 
@@ -6275,6 +6419,15 @@ msgstr "Цикл {}: {}, цель не достигнута · верно {} %"
 msgid "Cycles"
 msgstr "Циклы"
 
+msgid "Cyprus"
+msgstr "Кипр"
+
+msgid "Czechia"
+msgstr "Чехия"
+
+msgid "Côte d'Ivoire"
+msgstr "Кот-д’Ивуар"
+
 msgid "DE"
 msgstr "DE"
 
@@ -6304,6 +6457,9 @@ msgstr[2] "DGT · ≠ {} полей"
 
 msgid "DGT, version {} · "
 msgstr "DGT, версия {} · "
+
+msgid "DR Congo"
+msgstr "ДР Конго"
 
 msgid "DTZ {}: half-moves to a capture or a pawn move"
 msgstr "DTZ {}: полуходов до взятия или хода пешкой"
@@ -6461,6 +6617,9 @@ msgstr "Удалена; «{}» снова её запрашивает: загр�
 msgid "Delete…"
 msgstr "Удалить…"
 
+msgid "Denmark"
+msgstr "Дания"
+
 msgid "Depth"
 msgstr "Глубина"
 
@@ -6545,6 +6704,9 @@ msgstr "Закрыть все"
 msgid "Dismiss what changed: {}"
 msgstr "Закрыть уведомление об изменениях: {}"
 
+msgid "Djibouti"
+msgstr "Джибути"
+
 msgid "Do not show it again"
 msgstr "Больше не показывать"
 
@@ -6553,6 +6715,12 @@ msgstr "Не берите сразу обратно: один ход сильн�
 
 msgid "Do not take back at once: one move wins more."
 msgstr "Не берите сразу обратно: один ход выигрывает больше."
+
+msgid "Dominica"
+msgstr "Доминика"
+
+msgid "Dominican Republic"
+msgstr "Доминиканская Республика"
 
 msgid "Don't keep it"
 msgstr "Не сохранять"
@@ -7082,6 +7250,9 @@ msgstr "Намного легче"
 msgid "Easy: the winning move takes a man left undefended, or mates; medium: a check or a capture that starts a combination; hard: a quiet move. Only in a contested game (within 2 pawns), from move {} to move {}, checked by the analysis engine on the engine's own time. Measured on 30 Lichess games: 0.7 occasions a side and a game, mostly hard or medium; an easy one is rare."
 msgstr "Лёгкая: выигрывающий ход берёт незащищённую фигуру или ставит мат; средняя: шах или взятие, начинающее комбинацию; трудная: тихий ход. Только в партии с борьбой (в пределах 2 пешек), с {}-го по {}-й ход, с проверкой движком анализа за счёт собственного времени движка. Измерено на 30 партиях Lichess: 0.7 возможности на сторону за партию, в основном трудные или средние; лёгкие редки."
 
+msgid "Ecuador"
+msgstr "Эквадор"
+
 msgid "Edit"
 msgstr "Изменить"
 
@@ -7124,11 +7295,17 @@ msgstr "Изменить · E"
 msgid "Edit…"
 msgstr "Изменить…"
 
+msgid "Egypt"
+msgstr "Египет"
+
 msgid "Eight pawns against eight"
 msgstr "Восемь пешек против восьми"
 
 msgid "Either colour"
 msgstr "Любой цвет"
+
+msgid "El Salvador"
+msgstr "Сальвадор"
 
 msgid "Electronic board"
 msgstr "Электронная доска"
@@ -7346,6 +7523,9 @@ msgstr "Движки на этой машине ({})"
 msgid "Engines' own books off"
 msgstr "Собственные книги движков выключены"
 
+msgid "England"
+msgstr "Англия"
+
 msgid "English"
 msgstr "Английский"
 
@@ -7487,8 +7667,14 @@ msgstr "Равная позиция"
 msgid "Equality"
 msgstr "Уравнивание"
 
+msgid "Equatorial Guinea"
+msgstr "Экваториальная Гвинея"
+
 msgid "Eraser"
 msgstr "Ластик"
+
+msgid "Eritrea"
+msgstr "Эритрея"
 
 msgid "Error: {}"
 msgstr "Ошибка: {}"
@@ -7534,6 +7720,15 @@ msgstr "Также Esc: доска возвращается к вопросу."
 
 msgid "Escape: the tabs again"
 msgstr "Esc — снова вкладки"
+
+msgid "Estonia"
+msgstr "Эстония"
+
+msgid "Eswatini"
+msgstr "Эсватини"
+
+msgid "Ethiopia"
+msgstr "Эфиопия"
 
 msgid "Eval"
 msgstr "Оценка"
@@ -7934,6 +8129,9 @@ msgstr "Дополнительные поля в комментариях:"
 msgid "F1: more in the guide"
 msgstr "F1: подробнее в руководстве"
 
+msgid "FIDE"
+msgstr "ФИДЕ"
+
 msgid "FIDE card of {}"
 msgstr "Карточка ФИДЕ: {}"
 
@@ -7985,6 +8183,9 @@ msgstr "Рейтинг-лист ФИДЕ"
 msgid "FIDE's rating list in the profile cannot be read: {}"
 msgstr "Не удаётся прочитать рейтинг-лист ФИДЕ в профиле: {}"
 
+msgid "FIDE's rating list of {}"
+msgstr "Рейтинг-лист ФИДЕ за {}"
+
 msgid "FIDE's rating list of {}: {} players, kept in your profile"
 msgstr "Рейтинг-лист ФИДЕ за {}: игроков — {}, хранится в вашем профиле"
 
@@ -7997,8 +8198,14 @@ msgstr "Не удалось: {}"
 msgid "Fair play: nothing is searched while you play a live game, nor while one of your games in progress is at one of its positions. It goes on after."
 msgstr "Честная игра: ничего не рассчитывается, пока вы играете партию в реальном времени или пока одна из ваших текущих партий находится в одной из его позиций. Поиск продолжится потом."
 
+msgid "Falkland Islands / Malvinas"
+msgstr "Фолклендские острова / Мальвины"
+
 msgid "Families"
 msgstr "Семейства"
+
+msgid "Faroe Islands"
+msgstr "Фарерские острова"
 
 msgid "Fast"
 msgstr "Быстро"
@@ -8050,6 +8257,9 @@ msgstr "Фигурки"
 
 msgid "Figurines in the notation"
 msgstr "Фигурки в нотации"
+
+msgid "Fiji"
+msgstr "Фиджи"
 
 msgid "File"
 msgstr "Файл"
@@ -8155,6 +8365,9 @@ msgstr "Завершён"
 
 msgid "Finishes the running games first, or stops now; either way the tournament can be resumed where it stopped."
 msgstr "Сначала доигрывает текущие партии или останавливает сразу; в обоих случаях турнир можно продолжить с того места, где он остановился."
+
+msgid "Finland"
+msgstr "Финляндия"
 
 msgid "Firmware"
 msgstr "Прошивка"
@@ -8492,6 +8705,9 @@ msgstr "Четыре ступени: момент, идея, фигура, хо�
 msgid "Frame {} of {}"
 msgstr "Кадр {} из {}"
 
+msgid "France"
+msgstr "Франция"
+
 msgid "Free board"
 msgstr "Свободная доска"
 
@@ -8506,6 +8722,9 @@ msgstr "Бесплатно, без учётной записи: адреса в�
 
 msgid "French"
 msgstr "Французский"
+
+msgid "French Southern and Antarctic Lands"
+msgstr "Французские Южные и Антарктические территории"
 
 msgid "French, Milner, 1.e4 e6 2.d4, C02…"
 msgstr "French, Milner, 1.e4 e6 2.d4, C02…"
@@ -8654,8 +8873,14 @@ msgstr "GPU"
 msgid "GPUs"
 msgstr "GPU"
 
+msgid "Gabon"
+msgstr "Габон"
+
 msgid "Gain space"
 msgstr "Захватить пространство"
+
+msgid "Gambia"
+msgstr "Гамбия"
 
 msgid "Gambit"
 msgstr "Гамбит"
@@ -8704,6 +8929,9 @@ msgstr "Игровые очки"
 
 msgid "Game shown:"
 msgstr "Показываемая партия:"
+
+msgid "Game theme"
+msgstr "Тема"
 
 msgid "Game {}"
 msgstr "Партия {}"
@@ -8831,8 +9059,14 @@ msgstr "Гаунтлет, движков: {} против {}"
 msgid "Generate Chess324 book"
 msgstr "Создать книгу Chess324"
 
+msgid "Georgia"
+msgstr "Грузия"
+
 msgid "German"
 msgstr "Немецкий"
+
+msgid "Germany"
+msgstr "Германия"
 
 msgid "Get a batch · {} puzzle"
 msgid_plural "Get a batch · {} puzzles"
@@ -8842,6 +9076,9 @@ msgstr[2] "Получить пакет · {} задач"
 
 msgid "Getting started"
 msgstr "Первые шаги"
+
+msgid "Ghana"
+msgstr "Гана"
 
 msgid "GitHub answered {} for {}"
 msgstr "GitHub ответил кодом {} по репозиторию {}"
@@ -8918,8 +9155,8 @@ msgstr "Отдаёт {}."
 msgid "Glicko-2, as Lichess rates puzzles: a puzzle solved at the first try, without a hint, is won against its own rating. It starts from your Lichess puzzle rating when your account is linked, else at 1500; results of offline puzzles cannot go back to Lichess. {} puzzles rated so far."
 msgstr "Glicko-2, как Lichess оценивает задачи: задача, решённая с первой попытки без подсказки, считается выигранной против её собственного рейтинга. Начальный рейтинг — ваш рейтинг в задачах на Lichess, если учётная запись привязана, иначе 1500; результаты офлайн-задач не могут вернуться на Lichess. Задач с рейтингом пока: {}."
 
-msgid "Glicko-2, as your puzzle rating, “±” how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is given. Nothing is sent."
-msgstr "Glicko-2, как ваш рейтинг в задачах; «±» — насколько он точен. Соперник засчитывается по заявленной силе: движок, настроенный на 1500, — не игрок с рейтингом 1500 (его шкала — шкала его авторов, измеренная против других движков). Поэтому этот рейтинг читается как «против движков», отдельно от Lichess и задач, только на этом компьютере. Maia-3 засчитывается по своей силе, измеренной против движка, настроенного по Elo, а не по заданному ей рейтингу. Ничего не отправляется."
+msgid "Glicko-2, as your puzzle rating, “±” says how sure it is. The opponent counts for its declared strength: an engine set to 1500 is not a player of 1500 (its scale is its authors', measured against other engines). So this rating reads “against engines”, apart from Lichess and the puzzles, on this computer only. Maia-3 counts for its strength measured against an engine set by its Elo, not for the rating it is given. Nothing is sent."
+msgstr "Glicko-2, как ваш рейтинг в задачах; «±» показывает, насколько он точен. Соперник засчитывается по заявленной силе: движок, настроенный на 1500, — не игрок с рейтингом 1500 (его шкала — шкала его авторов, измеренная против других движков). Поэтому этот рейтинг читается как «против движков», отдельно от Lichess и задач, только на этом компьютере. Maia-3 засчитывается по своей силе, измеренной против движка, настроенного по Elo, а не по заданному ей рейтингу. Ничего не отправляется."
 
 msgid "Glicko-2, as your puzzle rating. At the start, your Lichess rapid rating when an account is linked, else 1500; “±” says how sure it is, wide during the first games."
 msgstr "Glicko-2, как ваш рейтинг в задачах. В начале — ваш рейтинг в рапиде на Lichess, если учётная запись привязана, иначе 1500; «±» говорит, насколько он точен, и в первых партиях он широк."
@@ -8984,11 +9221,20 @@ msgstr "Хороший ход"
 msgid "Good, {}. I hoped you would miss it."
 msgstr "Хорошо, {}. А я надеялся, что вы это пропустите."
 
+msgid "Greece"
+msgstr "Греция"
+
 msgid "Greek"
 msgstr "Греческий"
 
 msgid "Green"
 msgstr "Зелёная"
+
+msgid "Greenland"
+msgstr "Гренландия"
+
+msgid "Grenada"
+msgstr "Гренада"
 
 msgid "Grey"
 msgstr "Серая"
@@ -9010,6 +9256,15 @@ msgstr "Группы: {}"
 
 msgid "Grünfeld"
 msgstr "Защита Грюнфельда"
+
+msgid "Guam"
+msgstr "Гуам"
+
+msgid "Guatemala"
+msgstr "Гватемала"
+
+msgid "Guernsey"
+msgstr "Гернси"
 
 msgid "Guess a live game's next move, on or off"
 msgstr "Угадывать следующий ход партии в реальном времени (вкл./выкл.)"
@@ -9071,6 +9326,15 @@ msgstr "Экскурсия по партии"
 msgid "Guided visit of the key moments"
 msgstr "Экскурсия по ключевым моментам"
 
+msgid "Guinea"
+msgstr "Гвинея"
+
+msgid "Guinea-Bissau"
+msgstr "Гвинея-Бисау"
+
+msgid "Guyana"
+msgstr "Гайана"
+
 msgid "G{}"
 msgstr "Ц{}"
 
@@ -9088,6 +9352,9 @@ msgstr "Страница HTML"
 
 msgid "HTML page…"
 msgstr "HTML-страница…"
+
+msgid "Haiti"
+msgstr "Гаити"
 
 msgid "Half as fast again, the voice at its pitch"
 msgstr "В полтора раза быстрее, голос сохраняет тон"
@@ -9296,6 +9563,12 @@ msgstr "Главная · Доска · Базы · Дебюты · Lichess · �
 msgid "Home's “In progress” says where it stands; Enter leads there. Several tournaments may wait; one game is played at a time. Giving a tournament up loses your remaining games, after a preview."
 msgstr "«Выполняется» на странице «Главная» показывает, на чём он остановился; Enter ведёт туда. Ждать могут несколько турниров; одновременно играется одна партия. Отказ от турнира засчитывает поражения в оставшихся ваших партиях, после предварительного показа."
 
+msgid "Honduras"
+msgstr "Гондурас"
+
+msgid "Hong Kong"
+msgstr "Гонконг"
+
 msgid "Hook mate"
 msgstr "Мат «крюк»"
 
@@ -9380,6 +9653,9 @@ msgstr "Человек"
 msgid "Humans"
 msgstr "Люди"
 
+msgid "Hungary"
+msgstr "Венгрия"
+
 msgid "I am back in the game."
 msgstr "Я снова в игре."
 
@@ -9418,6 +9694,9 @@ msgstr "Мне нравится моя позиция."
 
 msgid "I think I am winning."
 msgstr "Думаю, я выигрываю."
+
+msgid "Iceland"
+msgstr "Исландия"
 
 msgid "Icon"
 msgstr "Значок"
@@ -9731,6 +10010,12 @@ msgstr "Неактивен: не предлагается при выборе д
 msgid "Increment (s)"
 msgstr "Добавление (с)"
 
+msgid "India"
+msgstr "Индия"
+
+msgid "Indonesia"
+msgstr "Индонезия"
+
 msgid "Infinite"
 msgstr "Бесконечно"
 
@@ -9863,6 +10148,18 @@ msgstr "В «{}», под её номером · Ctrl+Shift+S: копия в д�
 msgid "Introduction"
 msgstr "Введение"
 
+msgid "Iran"
+msgstr "Иран"
+
+msgid "Iraq"
+msgstr "Ирак"
+
+msgid "Ireland"
+msgstr "Ирландия"
+
+msgid "Isle of Man"
+msgstr "Остров Мэн"
+
 msgid "Isolated d-pawn"
 msgstr "Изолированная пешка d"
 
@@ -9871,6 +10168,9 @@ msgstr "Изолированная ферзевая пешка"
 
 msgid "Isolated, doubled and passed pawns."
 msgstr "Изолированные, сдвоенные и проходные пешки."
+
+msgid "Israel"
+msgstr "Израиль"
 
 msgid "Issue"
 msgstr "Выпуск"
@@ -10123,6 +10423,9 @@ msgstr "Итальянский"
 
 msgid "Italian Game"
 msgstr "Итальянская партия"
+
+msgid "Italy"
+msgstr "Италия"
 
 msgid "Its PGN asked again, the changed chapters marked."
 msgstr "Его PGN запрашивается заново, изменённые главы отмечаются."
@@ -10640,11 +10943,20 @@ msgstr "Он…"
 msgid "JPEG or PNG, copied into the game's media folder"
 msgstr "JPEG или PNG, копируется в папку медиафайлов партии"
 
+msgid "Jamaica"
+msgstr "Ямайка"
+
 msgid "Jan"
 msgstr "янв."
 
 msgid "January {}"
 msgstr "январь {}"
+
+msgid "Japan"
+msgstr "Япония"
+
+msgid "Jersey"
+msgstr "Джерси"
 
 msgid "Join"
 msgstr "Участвовать"
@@ -10660,6 +10972,9 @@ msgstr "Вступление…"
 
 msgid "Joins the arena again: Lichess pairs you, the aids are locked again."
 msgstr "Снова вступает в арену: Lichess подбирает вам пары, средства анализа снова блокируются."
+
+msgid "Jordan"
+msgstr "Иордания"
 
 msgid "Judge the moves with it"
 msgstr "Оценивать ходы по нему"
@@ -10697,6 +11012,9 @@ msgstr "КЛЮЧЕВЫЕ МОМЕНТЫ"
 msgid "KS"
 msgstr "KS"
 
+msgid "Kazakhstan"
+msgstr "Казахстан"
+
 msgid "Keep"
 msgstr "Оставить"
 
@@ -10725,9 +11043,6 @@ msgid "Keep it in a database…"
 msgstr "Сохранить в базе…"
 
 msgid "Keep it · Esc"
-msgstr "Оставить · Esc"
-
-msgid "Keep it · Escape"
 msgstr "Оставить · Esc"
 
 msgid "Keep it: its voice up to {}, its {} and {} join the lesson; the moves it played come back into the game."
@@ -10819,6 +11134,9 @@ msgstr "Закрепить {} на этой позиции"
 
 msgid "Keep {} too"
 msgstr "Оставить и {}"
+
+msgid "Kenya"
+msgstr "Кения"
 
 msgid "Kept among its texts and shown above its list; the game without moves that held it is marked deleted."
 msgstr "Хранится среди её текстов и показывается над её списком; партия без ходов, где оно хранилось, помечается удалённой."
@@ -10988,8 +11306,17 @@ msgstr "Узнавать о начале и конце моих партий н�
 msgid "Know when one of your games starts and ends, wherever you play"
 msgstr "Узнавать о начале и конце ваших партий, где бы вы ни играли"
 
+msgid "Kosovo"
+msgstr "Косово"
+
 msgid "Koya"
 msgstr "Койя"
+
+msgid "Kuwait"
+msgstr "Кувейт"
+
+msgid "Kyrgyzstan"
+msgstr "Киргизия"
 
 msgid "LOS {:.1f} %"
 msgstr "LOS {:.1f} %"
@@ -11002,6 +11329,9 @@ msgstr "Альбомная ориентация, перечислены все �
 
 msgid "Language"
 msgstr "Язык"
+
+msgid "Laos"
+msgstr "Лаос"
 
 msgid "Large tournament"
 msgstr "Большой турнир"
@@ -11038,6 +11368,9 @@ msgstr "Последние результаты"
 
 msgid "Latest version on GitHub: {} (this is {})"
 msgstr "Последняя версия на GitHub: {} (текущая: {})"
+
+msgid "Latvia"
+msgstr "Латвия"
 
 msgid "Layout"
 msgstr "Раскладка"
@@ -11096,6 +11429,9 @@ msgstr "Выйти · Esc"
 msgid "Leaving you tactics"
 msgstr "Оставляет вам тактику"
 
+msgid "Lebanon"
+msgstr "Ливан"
+
 msgid "Left on purpose: {} mated by force ({})."
 msgstr "Оставлено намеренно: {} — форсированный мат ({})."
 
@@ -11125,6 +11461,9 @@ msgstr "Не учитываются: ответное взятие на поле
 
 msgid "Length"
 msgstr "Длина"
+
+msgid "Lesotho"
+msgstr "Лесото"
 
 msgid "Less"
 msgstr "Меньше"
@@ -11156,11 +11495,17 @@ msgstr "Буквы в нотации"
 msgid "Level"
 msgstr "Уровень"
 
+msgid "Liberia"
+msgstr "Либерия"
+
 msgid "Library"
 msgstr "Библиотека"
 
 msgid "Library engine"
 msgstr "Движок библиотеки"
+
+msgid "Libya"
+msgstr "Ливия"
 
 msgid "License: {} · {}"
 msgstr "Лицензия: {} · {}"
@@ -11852,9 +12197,6 @@ msgstr "Lichess, сохранённые офлайн"
 msgid "Lichess, {:+.2f} to {:+.2f}: {} positions at depth {} or more, after {} to {} plies"
 msgstr "Lichess, от {:+.2f} до {:+.2f}: позиций — {} на глубине {} и более, после {}–{} полуходов"
 
-msgid "Lichess, ~5 KB"
-msgstr "Lichess, ~5 КБ"
-
 msgid "Lichess: the account could not be kept: {}"
 msgstr "Lichess: не удалось сохранить учётную запись: {}"
 
@@ -11878,6 +12220,9 @@ msgstr "Lichess: {}"
 
 msgid "Lichess: “{}” could not be made: {}"
 msgstr "Lichess: не удалось создать «{}»: {}"
+
+msgid "Liechtenstein"
+msgstr "Лихтенштейн"
 
 msgid "Lies"
 msgstr "Лежит"
@@ -12052,6 +12397,9 @@ msgstr "Составление списка турниров…"
 
 msgid "Listing the tablebases of {}…"
 msgstr "Список эндшпильных таблиц на {}…"
+
+msgid "Lithuania"
+msgstr "Литва"
 
 msgid "Live"
 msgstr "Онлайн"
@@ -12293,6 +12641,9 @@ msgstr "Лусена"
 msgid "Lumbra's Gigabase (.7z, .pgn)"
 msgstr "Lumbra's Gigabase (.7z, .pgn)"
 
+msgid "Luxembourg"
+msgstr "Люксембург"
+
 msgid "Lyon"
 msgstr "Лион"
 
@@ -12308,6 +12659,9 @@ msgstr "МБ памяти (сейчас {})"
 msgid "MB; 0: the engine's own."
 msgstr "МБ; 0 — собственный размер движка."
 
+msgid "Macau"
+msgstr "Макао"
+
 msgid "Machine {}"
 msgstr "Машина {}"
 
@@ -12316,6 +12670,9 @@ msgstr "Компьютер: {} физических ядер, {} потоков"
 
 msgid "Machines"
 msgstr "Машины"
+
+msgid "Madagascar"
+msgstr "Мадагаскар"
 
 msgid "Made by the program, without a sound file: a knock for a move, a heavier one for a capture, a sharp one for a check, two ticks when your clock runs low, two soft notes at the end of a game. Where each is heard is chosen below."
 msgstr "Создаются самой программой, без звуковых файлов: стук на ход, более тяжёлый — на взятие, резкий — на шах, два тика, когда на ваших часах остаётся мало времени, две мягкие ноты в конце партии. Где слышен каждый из них, выбирается ниже."
@@ -12487,6 +12844,21 @@ msgstr "Создание папки {}…"
 
 msgid "Making the report: {}… {} %"
 msgstr "Составление отчёта: {}… {} %"
+
+msgid "Malawi"
+msgstr "Малави"
+
+msgid "Malaysia"
+msgstr "Малайзия"
+
+msgid "Maldives"
+msgstr "Мальдивы"
+
+msgid "Mali"
+msgstr "Мали"
+
+msgid "Malta"
+msgstr "Мальта"
 
 msgid "Man"
 msgstr "Мужской"
@@ -12686,6 +13058,12 @@ msgstr "Маты"
 msgid "Mates in 1 to 5 of the puzzles; Q, R, 2B, B+N against the tables."
 msgstr "Маты в 1–5 ходов из задач; Ф, Л, 2С, С+К против таблиц."
 
+msgid "Mauritania"
+msgstr "Мавритания"
+
+msgid "Mauritius"
+msgstr "Маврикий"
+
 msgid "Max games"
 msgstr "Макс. партий"
 
@@ -12803,6 +13181,9 @@ msgstr "Слито: {} · Ctrl+Z отменяет"
 msgid "Merging in the background… Escape cancels."
 msgstr "Слияние в фоне… Esc отменяет."
 
+msgid "Mexico"
+msgstr "Мексика"
+
 msgid "Microphone"
 msgstr "Микрофон"
 
@@ -12890,11 +13271,23 @@ msgstr "Образцовая партия"
 msgid "Modified"
 msgstr "Изменён"
 
+msgid "Moldova"
+msgstr "Молдавия"
+
 msgid "Moment {} of {} · your game played {}"
 msgstr "Момент {} из {} · в вашей партии сыграно {}"
 
+msgid "Monaco"
+msgstr "Монако"
+
 msgid "Monday"
 msgstr "Понедельник"
+
+msgid "Mongolia"
+msgstr "Монголия"
+
+msgid "Montenegro"
+msgstr "Черногория"
 
 msgid "Month"
 msgstr "Месяц"
@@ -12913,6 +13306,9 @@ msgstr "Ещё: обслуживание базы"
 
 msgid "More…"
 msgstr "Ещё…"
+
+msgid "Morocco"
+msgstr "Марокко"
 
 msgid "Morphy's mate"
 msgstr "Мат Морфи"
@@ -13022,6 +13418,9 @@ msgstr "Ваши ходы, ещё не в дереве: Enter ставит их 
 msgid "Moving to “{}”…"
 msgstr "Перемещение в «{}»…"
 
+msgid "Mozambique"
+msgstr "Мозамбик"
+
 msgid "MultiPV {}"
 msgstr "MultiPV {}"
 
@@ -13082,6 +13481,9 @@ msgstr "Моя позиция разваливается."
 msgid "My rook on {} is where I wanted it."
 msgstr "Моя ладья на {} там, где я и хотел."
 
+msgid "Myanmar"
+msgstr "Мьянма"
+
 msgid "N, the novelty: the first move no earlier game had played (theory: a move {} earlier games played at least). Other programs call it a novelty, or TN."
 msgstr "N, новинка: первый ход, которого не играла ни одна более ранняя партия (теория — ход, сыгранный не менее чем в {} более ранних партиях). Другие программы называют это новинкой или TN."
 
@@ -13109,8 +13511,14 @@ msgstr "Имя: {} → {}"
 msgid "Names of the list that are no library engine"
 msgstr "Имена из списка, которых нет среди движков библиотеки"
 
+msgid "Namibia"
+msgstr "Намибия"
+
 msgid "Narrow: the best moves"
 msgstr "Узкая: лучшие ходы"
+
+msgid "Nauru"
+msgstr "Науру"
 
 msgid "Navigation buttons under the boards"
 msgstr "Кнопки навигации под досками"
@@ -13124,6 +13532,15 @@ msgstr "Требует внимания"
 msgid "Neither an engine nor offline evaluations"
 msgstr "Нет ни движка, ни офлайн-оценок"
 
+msgid "Nepal"
+msgstr "Непал"
+
+msgid "Netherlands"
+msgstr "Нидерланды"
+
+msgid "Netherlands Antilles"
+msgstr "Нидерландские Антильские острова"
+
 msgid "Never"
 msgstr "Никогда"
 
@@ -13132,6 +13549,12 @@ msgstr "Никогда в партии на Lichess, рейтинговой ил
 
 msgid "Never more than a quarter of its clock; “Move now” (Alt+M) has it play at once."
 msgstr "Никогда не больше четверти времени на её часах; «Ходить сейчас» (Alt+M) заставляет её сходить сразу."
+
+msgid "New Caledonia"
+msgstr "Новая Каледония"
+
+msgid "New Zealand"
+msgstr "Новая Зеландия"
 
 msgid "New achievement: {}, {} ({})"
 msgstr "Новое достижение: {}, {} ({})"
@@ -13282,6 +13705,15 @@ msgid_plural "Next: {} positions of “{}”"
 msgstr[0] "Далее: {} позиция «{}»"
 msgstr[1] "Далее: {} позиции «{}»"
 msgstr[2] "Далее: {} позиций «{}»"
+
+msgid "Nicaragua"
+msgstr "Никарагуа"
+
+msgid "Niger"
+msgstr "Нигер"
+
+msgid "Nigeria"
+msgstr "Нигерия"
 
 msgid "Nimzo-Indian"
 msgstr "Защита Нимцовича"
@@ -13970,11 +14402,11 @@ msgstr "Нет пешек на линиях d и e — восемь ходов �
 msgid "No pawn push nor piece route is played in a tenth of the games."
 msgstr "Ни одно продвижение пешки и ни один маршрут фигуры не встречается в десятой части партий."
 
-msgid "No photo"
-msgstr "Нет фото"
-
 msgid "No photo shown nor asked; those kept stay in your profile."
 msgstr "Фото не показываются и не запрашиваются; сохранённые остаются в вашем профиле."
+
+msgid "No photo\non Lichess"
+msgstr "Нет фото\nна Lichess"
 
 msgid "No plans nor structures under 50 games: a frequency needs them."
 msgstr "При менее чем 50 партиях нет ни планов, ни структур: для частоты нужно столько партий."
@@ -14396,6 +14828,18 @@ msgstr "Elo в нормализованной шкале (fishtest, OpenBench), 
 msgid "Normally"
 msgstr "Как обычно"
 
+msgid "North Korea"
+msgstr "Северная Корея"
+
+msgid "North Macedonia"
+msgstr "Северная Македония"
+
+msgid "Northern Cyprus"
+msgstr "Северный Кипр"
+
+msgid "Norway"
+msgstr "Норвегия"
+
 msgid "Not"
 msgstr "Плохо"
 
@@ -14522,9 +14966,6 @@ msgstr "Не выполнено: {}. Сделанное ранее остаёт�
 msgid "Not downloaded"
 msgstr "Не скачан"
 
-msgid "Not during"
-msgstr "Не во время"
-
 msgid "Not during a game on Lichess (fair play)."
 msgstr "Не во время партии на Lichess (честная игра)."
 
@@ -14539,6 +14980,9 @@ msgstr "Не во время вашей партии на Lichess: более р
 
 msgid "Not during your live game on Lichess"
 msgstr "Не во время вашей партии в реальном времени на Lichess"
+
+msgid "Not during\na game"
+msgstr "Не во время\nпартии"
 
 msgid "Not enough memory to draw it."
 msgstr "Недостаточно памяти, чтобы его нарисовать."
@@ -14998,6 +15442,9 @@ msgstr "Официальные трансляции"
 
 msgid "Offline"
 msgstr "Офлайн"
+
+msgid "Oman"
+msgstr "Оман"
 
 msgid "On Enter only"
 msgstr "Только по Enter"
@@ -15896,11 +16343,29 @@ msgstr "Выигранные / проигранные пары"
 msgid "Pairs: those scoring 1 for each engine, a win and a loss or two draws."
 msgstr "Пары: те, что дают по 1 очку каждому движку — победа и поражение или две ничьи."
 
+msgid "Pakistan"
+msgstr "Пакистан"
+
+msgid "Palau"
+msgstr "Палау"
+
+msgid "Palestine"
+msgstr "Палестина"
+
+msgid "Panama"
+msgstr "Панама"
+
 msgid "Panels"
 msgstr "Панели"
 
 msgid "Paper:"
 msgstr "Бумага:"
+
+msgid "Papua New Guinea"
+msgstr "Папуа — Новая Гвинея"
+
+msgid "Paraguay"
+msgstr "Парагвай"
 
 msgid "Part of a FEN, or moves of a PGN book (e4 e5 Nf3)."
 msgstr "Часть FEN или ходы книги PGN (e4 e5 Nf3)."
@@ -16073,6 +16538,9 @@ msgstr "Периоды: остаток одного переходит в сле
 msgid "Perpetual check"
 msgstr "Вечный шах"
 
+msgid "Peru"
+msgstr "Перу"
+
 msgid "Petroff"
 msgstr "Русская партия"
 
@@ -16081,6 +16549,9 @@ msgstr "Филидор"
 
 msgid "Philidor's defence"
 msgstr "Защита Филидора"
+
+msgid "Philippines"
+msgstr "Филиппины"
 
 msgid "Photo: Lichess"
 msgstr "Фото: Lichess"
@@ -16457,6 +16928,9 @@ msgstr "Наведите курсор на фигуру на доске, зат�
 msgid "Points"
 msgstr "Очки"
 
+msgid "Poland"
+msgstr "Польша"
+
 msgid "Polish"
 msgstr "Польский"
 
@@ -16492,6 +16966,9 @@ msgstr "Портативный режим"
 
 msgid "Portable mode: off"
 msgstr "Портативный режим: выключен"
+
+msgid "Portugal"
+msgstr "Португалия"
 
 msgid "Portuguese"
 msgstr "Португальский"
@@ -16772,6 +17249,9 @@ msgstr "Публично: в списках Lichess"
 msgid "Publish on the internet"
 msgstr "Опубликовать в интернете"
 
+msgid "Puerto Rico"
+msgstr "Пуэрто-Рико"
+
 msgid "Push the games to lichess"
 msgstr "Отправлять партии на lichess"
 
@@ -16888,6 +17368,9 @@ msgstr "Задачи: {}"
 
 msgid "Puzzles: {} · {}"
 msgstr "Задачи: {} · {}"
+
+msgid "Qatar"
+msgstr "Катар"
 
 msgid "Quality %d samples"
 msgstr "Качество: %d сэмплов"
@@ -17026,6 +17509,9 @@ msgstr "Рапид"
 
 msgid "Rapid games"
 msgstr "Партии рапида"
+
+msgid "Rapid rating"
+msgstr "Рапид"
 
 msgid "Rapid tie-break"
 msgstr "Тай-брейк (рапид)"
@@ -17855,6 +18341,9 @@ msgstr "На этот раз верно: вопрос повторится в э
 msgid "Right: {}."
 msgstr "Верно: {}."
 
+msgid "Romania"
+msgstr "Румыния"
+
 msgid "Rook"
 msgstr "Ладья"
 
@@ -18098,11 +18587,17 @@ msgstr "Где работает"
 msgid "Runs on {}: {}"
 msgstr "Работает на {}: {}"
 
+msgid "Russia"
+msgstr "Россия"
+
 msgid "Russian"
 msgstr "Русский"
 
 msgid "Ruy Lopez"
 msgstr "Испанская партия"
+
+msgid "Rwanda"
+msgstr "Руанда"
 
 msgid "R{}"
 msgstr "Т{}"
@@ -18191,14 +18686,29 @@ msgstr "Сообщается один раз, сегодня: щелчок по�
 msgid "Said only when the tables say so: written from their verdicts and distances, without the model."
 msgstr "Говорится, только если так говорят таблицы: написано по их вердиктам и расстояниям, без модели."
 
+msgid "Saint Kitts and Nevis"
+msgstr "Сент-Китс и Невис"
+
+msgid "Saint Lucia"
+msgstr "Сент-Люсия"
+
+msgid "Saint Vincent and the Grenadines"
+msgstr "Сент-Винсент и Гренадины"
+
 msgid "Same move as the analysis"
 msgstr "Тот же ход, что у анализа"
 
 msgid "Same number of games"
 msgstr "Число партий не меняется"
 
+msgid "San Marino"
+msgstr "Сан-Марино"
+
 msgid "Saturday"
 msgstr "Суббота"
+
+msgid "Saudi Arabia"
+msgstr "Саудовская Аравия"
 
 msgid "Save"
 msgstr "Сохранить"
@@ -18334,6 +18844,9 @@ msgstr "Оценки в пешках, с точки зрения белых, к�
 
 msgid "Scotch"
 msgstr "Шотландская партия"
+
+msgid "Scotland"
+msgstr "Шотландия"
 
 msgid "Scratch"
 msgstr "Черновик"
@@ -18557,6 +19070,9 @@ msgstr "Повторяет тот же запрос; больше ничего �
 msgid "Sends the same request to {} again; nothing else is sent."
 msgstr "Повторяет тот же запрос к {}; больше ничего не отправляется."
 
+msgid "Senegal"
+msgstr "Сенегал"
+
 msgid "Seniors (50 and over)"
 msgstr "Сеньоры (50 лет и старше)"
 
@@ -18619,6 +19135,9 @@ msgstr "сентябрь {}"
 
 msgid "Sequential probability ratio test, as fishtest and OpenBench run it: plays until it can tell, with the error rates alpha and beta, whether A is worth elo1 more than B (H1 accepted) or only elo0."
 msgstr "Последовательный критерий отношения правдоподобия, как в fishtest и OpenBench: играет, пока с ошибками alpha и beta не станет ясно, сильнее ли A, чем B, на elo1 (H1 принята) или только на elo0."
+
+msgid "Serbia"
+msgstr "Сербия"
 
 msgid "Serve the web page"
 msgstr "Раздавать веб-страницу"
@@ -18730,6 +19249,9 @@ msgstr "В списке несколько игроков с таким имен
 
 msgid "Several tournaments may wait; one game is played at a time."
 msgstr "Ждать могут несколько турниров; одновременно играется одна партия."
+
+msgid "Seychelles"
+msgstr "Сейшелы"
 
 msgid "Share"
 msgstr "Доля"
@@ -18866,6 +19388,9 @@ msgstr "Показать панель наложений"
 msgid "Show the photo"
 msgstr "Показать фото"
 
+msgid "Show the photo\nLichess, ~5 KB"
+msgstr "Показать фото\nLichess, ~5 КБ"
+
 msgid "Show the search for sacrifices"
 msgstr "Показать поиск жертв"
 
@@ -18923,6 +19448,9 @@ msgstr "Слоны рядом образуют стену; вместе с ва�
 msgid "Side lines"
 msgstr "Побочные варианты"
 
+msgid "Sierra Leone"
+msgstr "Сьерра-Леоне"
+
 msgid "Since"
 msgstr "Период"
 
@@ -18949,6 +19477,9 @@ msgid_plural "Since {}: {} games. Still rare."
 msgstr[0] "С {} г.: {} партия. Всё ещё редкость."
 msgstr[1] "С {} г.: {} партии. Всё ещё редкость."
 msgstr[2] "С {} г.: {} партий. Всё ещё редкость."
+
+msgid "Singapore"
+msgstr "Сингапур"
 
 msgid "Site"
 msgstr "Место"
@@ -18983,6 +19514,12 @@ msgstr "Пропустить задачу · Пробел"
 msgid "Slav"
 msgstr "Славянская защита"
 
+msgid "Slovakia"
+msgstr "Словакия"
+
+msgid "Slovenia"
+msgstr "Словения"
+
 msgid "Slow"
 msgstr "Медленно"
 
@@ -19000,6 +19537,9 @@ msgstr "Программная отрисовка"
 
 msgid "Solid"
 msgstr "Солидная"
+
+msgid "Solomon Islands"
+msgstr "Соломоновы Острова"
 
 msgid "Solution"
 msgstr "Решение"
@@ -19031,6 +19571,12 @@ msgstr "Решена после подсказки: считается труд�
 msgid "Solved now, it counts as hard and your rating does not rise; the piece or the move would make it missed."
 msgstr "Решённая сейчас, она считается трудной, и ваш рейтинг не растёт; фигура или ход сделали бы её нерешённой."
 
+msgid "Somalia"
+msgstr "Сомали"
+
+msgid "Somaliland"
+msgstr "Сомалиленд"
+
 msgid "Some engines take every core by default. Games played at the same time then slow each other down, and the engines lose on time or play weaker than they are."
 msgstr "Некоторые движки по умолчанию занимают все ядра. Тогда одновременные партии замедляют друг друга, и движки проигрывают по времени или играют слабее, чем могут."
 
@@ -19061,6 +19607,15 @@ msgstr "Источники, как на вкладке «Дерево»:"
 msgid "Sources: {}"
 msgstr "Источники: {}"
 
+msgid "South Africa"
+msgstr "ЮАР"
+
+msgid "South Korea"
+msgstr "Южная Корея"
+
+msgid "South Sudan"
+msgstr "Южный Судан"
+
 msgid "Space"
 msgstr "Пробел"
 
@@ -19075,6 +19630,9 @@ msgstr "Интервальное повторение (SRS): позиции ве
 
 msgid "Spaced repetition: FSRS, the scheduler Anki uses. Each position where it is your move comes back further apart each time you know it."
 msgstr "Интервальное повторение: FSRS, планировщик, который использует Anki. Каждая позиция с вашим ходом возвращается всё реже, если вы её знаете."
+
+msgid "Spain"
+msgstr "Испания"
 
 msgid "Spanish"
 msgstr "Испанский"
@@ -19097,6 +19655,9 @@ msgstr "Орфография"
 msgid "Squares as a1, a-h2, f3, g3"
 msgstr "Поля в виде a1, a-h2, f3, g3"
 
+msgid "Sri Lanka"
+msgstr "Шри-Ланка"
+
 msgid "Stalemate"
 msgstr "Пат"
 
@@ -19114,6 +19675,9 @@ msgstr "Стандартный номер ${}"
 
 msgid "Standard numbers ${} and ${}"
 msgstr "Стандартные номера ${} и ${}"
+
+msgid "Standard rating"
+msgstr "Классика"
 
 msgid "Standard with tablebases"
 msgstr "Стандартное с таблицами"
@@ -19520,6 +20084,9 @@ msgstr "Чек-лист перед отправкой"
 msgid "Such a pair is voided and played again from another opening, at most {} times."
 msgstr "Такая пара аннулируется и переигрывается из другого дебюта, не больше {} раз."
 
+msgid "Sudan"
+msgstr "Судан"
+
 msgid "Suggest"
 msgstr "Предложить"
 
@@ -19541,6 +20108,9 @@ msgstr "Воскресенье"
 msgid "Super GM games"
 msgstr "Партии супергроссмейстеров"
 
+msgid "Suriname"
+msgstr "Суринам"
+
 msgid "Swallow's tail mate"
 msgstr "Мат «ласточкин хвост»"
 
@@ -19549,6 +20119,9 @@ msgstr "Поменять местами A и B"
 
 msgid "Swap the engines and their clocks."
 msgstr "Поменять движки и их часы местами."
+
+msgid "Sweden"
+msgstr "Швеция"
 
 msgid "Swiss"
 msgstr "Швейцарская система"
@@ -19567,6 +20140,9 @@ msgid_plural "Swiss, {} rounds"
 msgstr[0] "Швейцарская система, {} тур"
 msgstr[1] "Швейцарская система, {} тура"
 msgstr[2] "Швейцарская система, {} туров"
+
+msgid "Switzerland"
+msgstr "Швейцария"
 
 msgid "Symbol ${}"
 msgstr "Знак ${}"
@@ -19597,6 +20173,9 @@ msgstr "Синхронизация · щелчок по ходу или → от
 
 msgid "Syncing: a click on a move, or →, marks it at the video's time"
 msgstr "Синхронизация: щелчок по ходу или → отмечает его на текущем времени видео"
+
+msgid "Syria"
+msgstr "Сирия"
 
 msgid "System"
 msgstr "Система"
@@ -19648,6 +20227,9 @@ msgstr "SyzygyPath = {}"
 
 msgid "SyzygyPath of {}"
 msgstr "SyzygyPath движка {}"
+
+msgid "São Tomé and Príncipe"
+msgstr "Сан-Томе и Принсипи"
 
 msgid "TB"
 msgstr "TB"
@@ -19742,6 +20324,9 @@ msgstr "Вкладки"
 msgid "Tactics"
 msgstr "Тактика"
 
+msgid "Tajikistan"
+msgstr "Таджикистан"
+
 msgid "Take B here as a variation"
 msgstr "Взять B сюда вариантом"
 
@@ -19831,6 +20416,9 @@ msgstr "Возврат хода: разрешён, учитывается (Ctrl+
 
 msgid "Talk to the engine: type commands (an option, a position, a go with given limits, a stop) and read its answers."
 msgstr "Поговорить с движком: вводить команды (параметр, позицию, go с заданными ограничениями, stop) и читать его ответы."
+
+msgid "Tanzania"
+msgstr "Танзания"
 
 msgid "Teal"
 msgstr "Бирюзовая"
@@ -19927,6 +20515,9 @@ msgstr "Тесты"
 
 msgid "Text"
 msgstr "Текст"
+
+msgid "Thailand"
+msgstr "Таиланд"
 
 msgid "Thank you for the game!"
 msgstr "Спасибо за игру!"
@@ -24527,11 +25118,8 @@ msgstr "Их PGN-файл, партии перечислены рядом с х�
 msgid "Their Round tag tells no round; they stay in the players' crosstable."
 msgstr "Их тег Round не указывает тур; они остаются в перекрёстной таблице игроков."
 
-msgid "Their accuracy over {} move of {} game."
-msgid_plural "Their accuracy over {} moves of {} games."
-msgstr[0] "Его точность по {} ходу (партий: {})."
-msgstr[1] "Его точность по {} ходам (партий: {})."
-msgstr[2] "Его точность по {} ходам (партий: {})."
+msgid "Their accuracy over {} of {}."
+msgstr "Его точность за {} ({})."
 
 msgid "Their analysed games"
 msgstr "Проанализированные партии"
@@ -24564,10 +25152,7 @@ msgid "Their evaluation before the move: winning from +{}, losing from −{}, eq
 msgstr "Его оценка перед ходом: выигрыш — от +{}, проигрыш — от −{}, равенство — между −{} и +{}; промежуточные позиции не входят никуда."
 
 msgid "Their events: {}, the most played:"
-msgid_plural "Their events: {}, the most played:"
-msgstr[0] "Его соревнования ({}), самые частые:"
-msgstr[1] "Его соревнования ({}), самые частые:"
-msgstr[2] "Его соревнования ({}), самые частые:"
+msgstr "Его соревнования ({}), самые частые:"
 
 msgid "Their first castling, long."
 msgstr "Его первая рокировка — длинная."
@@ -24652,6 +25237,9 @@ msgstr "Качество ходов: {}"
 
 msgid "Their name on Lichess"
 msgstr "Его имя на Lichess"
+
+msgid "Their only event:"
+msgstr "Его единственное соревнование:"
 
 msgid "Their opponents and events"
 msgstr "Соперники и соревнования"
@@ -24866,9 +25454,6 @@ msgstr "Собственные потоки, хеш и варианты этог
 msgid "This book cannot play for an engine: {}"
 msgstr "Эта книга не может играть за движок: {}"
 
-msgid "This build"
-msgstr "Эта сборка"
-
 msgid "This build has no man's voice in {}: the moves keep their sounds."
 msgstr "В этой сборке нет мужского голоса для языка «{}»: ходы сохраняют свои звуки."
 
@@ -24886,6 +25471,9 @@ msgstr "Эта сборка RookStudio не может записать урок
 
 msgid "This build of RookStudio has no video decoder (built without FCG_VIDEO)."
 msgstr "В этой сборке RookStudio нет видеодекодера (собрана без FCG_VIDEO)."
+
+msgid "This build\ncannot show it"
+msgstr "Эта сборка\nне может его показать"
 
 msgid "This collection has no exercise."
 msgstr "В этой коллекции нет упражнений."
@@ -25220,6 +25808,9 @@ msgstr "На время, {} мин"
 msgid "Times"
 msgstr "Раз"
 
+msgid "Timor-Leste"
+msgstr "Восточный Тимор"
+
 msgid "Title"
 msgstr "Зв."
 
@@ -25330,6 +25921,12 @@ msgstr "Сегодня {}"
 
 msgid "Today: {}, {}."
 msgstr "Сегодня: {}, {}."
+
+msgid "Togo"
+msgstr "Того"
+
+msgid "Tonga"
+msgstr "Тонга"
 
 msgid "Too fast for me"
 msgstr "Слишком быстро для меня"
@@ -25520,6 +26117,9 @@ msgstr "Ложные следы"
 msgid "Tries: {}"
 msgstr "Ложные следы: {}"
 
+msgid "Trinidad and Tobago"
+msgstr "Тринидад и Тобаго"
+
 msgid "Trust the new key"
 msgstr "Доверять новому ключу"
 
@@ -25556,6 +26156,9 @@ msgstr "Пробуем запустить…"
 msgid "Tuesday"
 msgstr "Вторник"
 
+msgid "Tunisia"
+msgstr "Тунис"
+
 msgid "Tunnel: connecting to {}"
 msgstr "Туннель: подключение к {}"
 
@@ -25573,6 +26176,9 @@ msgstr "Туннель: {}"
 
 msgid "Tunnel: {}; connecting again in {} s"
 msgstr "Туннель: {}; повторное подключение через {} с"
+
+msgid "Turkmenistan"
+msgstr "Туркмения"
 
 msgid "Turn its remarks off"
 msgstr "Выключить его реплики"
@@ -25685,6 +26291,9 @@ msgstr "Введите ход (Nf3, Enter) или сделайте его на �
 msgid "Typed · a click opens it"
 msgstr "Введена · щелчок открывает её"
 
+msgid "Türkiye"
+msgstr "Турция"
+
 msgid "UCI compliance report"
 msgstr "Отчёт о соответствии UCI"
 
@@ -25693,6 +26302,15 @@ msgstr "Соответствие UCI: этап {} не пройден, см. о�
 
 msgid "UDP port"
 msgstr "Порт UDP"
+
+msgid "US Virgin Islands"
+msgstr "Виргинские Острова (США)"
+
+msgid "Uganda"
+msgstr "Уганда"
+
+msgid "Ukraine"
+msgstr "Украина"
 
 msgid "UltraBullet"
 msgstr "Ультра-пуля"
@@ -25777,6 +26395,15 @@ msgstr "Развернуть панель навигации"
 
 msgid "Unfold the variation{}\nOther programs call it expanding it"
 msgstr "Развернуть вариант{}\nДругие программы называют это разворачиванием"
+
+msgid "United Arab Emirates"
+msgstr "ОАЭ"
+
+msgid "United Kingdom"
+msgstr "Великобритания"
+
+msgid "United States"
+msgstr "США"
 
 msgid "Unknown engine: {}"
 msgstr "Неизвестный движок: {}"
@@ -25901,6 +26528,9 @@ msgstr "Обновить {}"
 msgid "Upsets"
 msgstr "Сенсации"
 
+msgid "Uruguay"
+msgstr "Уругвай"
+
 msgid "Use"
 msgstr "Использовать"
 
@@ -25931,11 +26561,17 @@ msgstr "Пользователь"
 msgid "Uses a GPU"
 msgstr "Использует GPU"
 
+msgid "Uzbekistan"
+msgstr "Узбекистан"
+
 msgid "Value"
 msgstr "Значение"
 
 msgid "Vancura"
 msgstr "Ванчура"
+
+msgid "Vanuatu"
+msgstr "Вануату"
 
 msgid "Variance ratio"
 msgstr "Отношение дисперсий"
@@ -25979,6 +26615,9 @@ msgstr "Лак %.0f %%"
 msgid "Vary: at random among the moves played at least {} times"
 msgstr "Разнообразить: случайно среди ходов, сыгранных не меньше {} раз"
 
+msgid "Venezuela"
+msgstr "Венесуэла"
+
 msgid "Version"
 msgstr "Версия"
 
@@ -26011,6 +26650,9 @@ msgstr "Видео (MP4, MOV, MKV, WebM, Ogg)"
 
 msgid "Videos are attached to games on the Chess space's Board."
 msgstr "Видео прикрепляются к партиям на доске пространства «Шахматы»."
+
+msgid "Vietnam"
+msgstr "Вьетнам"
 
 msgid "View"
 msgstr "Вид"
@@ -26108,6 +26750,9 @@ msgstr "Ожидает в том виде, как введён: {}. Ничего
 msgid "Waits after the moves waiting, as typed · Enter"
 msgstr "Ждёт после ожидающих ходов, как введён · Enter"
 
+msgid "Wales"
+msgstr "Уэльс"
+
 msgid "Walnut"
 msgstr "Орех"
 
@@ -26173,6 +26818,9 @@ msgstr "Хорошо замечено, {}: эта связка неприятн�
 
 msgid "Well seen, {}: the only move."
 msgstr "Хорошо замечено, {}: единственный ход."
+
+msgid "Western Sahara"
+msgstr "Западная Сахара"
 
 msgid "What Lichess asks in return"
 msgstr "Что Lichess требует взамен"
@@ -27329,6 +27977,9 @@ msgstr "Год"
 msgid "Years"
 msgstr "Годы"
 
+msgid "Yemen"
+msgstr "Йемен"
+
 msgid "Yesterday {}"
 msgstr "Вчера {}"
 
@@ -28196,6 +28847,12 @@ msgstr "Ваши"
 msgid "Yours: {}, its squares in green."
 msgstr "В репертуаре: {}, его поля — зелёным."
 
+msgid "Zambia"
+msgstr "Замбия"
+
+msgid "Zimbabwe"
+msgstr "Зимбабве"
+
 msgid "Zip written to {}"
 msgstr "Zip записан в {}"
 
@@ -28315,9 +28972,6 @@ msgstr "файл базы повреждён"
 
 msgid "a fixed time a move · {} s"
 msgstr "фиксированное время на ход · {} с"
-
-msgid "a game"
-msgstr "партии"
 
 msgid "a game copied in"
 msgstr "копирование партии"
@@ -29047,9 +29701,6 @@ msgstr "кандидаты {} из {}"
 
 msgid "cannot be opened"
 msgstr "не открывается"
-
-msgid "cannot show it"
-msgstr "не может его показать"
 
 msgid "capture"
 msgstr "взятие"
@@ -30452,6 +31103,9 @@ msgstr "ни разу не проверялась: проверьте её по�
 msgid "new"
 msgstr "новая"
 
+msgid "new entry"
+msgstr "новый"
+
 msgid "new today"
 msgstr "новых сегодня"
 
@@ -30784,9 +31438,6 @@ msgstr "вкл."
 
 msgid "on Friday"
 msgstr "в пятницу"
-
-msgid "on Lichess"
-msgstr "на Lichess"
 
 msgid "on Monday"
 msgstr "в понедельник"
@@ -36062,9 +36713,6 @@ msgstr[0] "{} очко, как считает «Угадывать ходы»"
 msgstr[1] "{} очка, как считает «Угадывать ходы»"
 msgstr[2] "{} очков, как считает «Угадывать ходы»"
 
-msgid "{} points"
-msgstr "{} оч."
-
 msgid "{} points apart."
 msgstr "Расхождение в пунктах: {}."
 
@@ -38387,9 +39035,6 @@ msgstr "— в ваших вариантах до конца"
 msgid "— proposed: the nearest to its games' ratings"
 msgstr "— предложено: ближайший к рейтингам в его партиях"
 
-msgid "“"
-msgstr "“"
-
 msgid "“4b½”: against no. 4, with Black, a draw; “+” and “−” forfeits. In the accent colour, the games between the players shown. A click on a game opens it, on a name their dossier, on a tie-break's heading changes the tie-breaks, kept for this tournament. The start numbers follow the ratings."
 msgstr "«4ч½»: против № 4, чёрными, ничья; «+» и «−» — неявки. Акцентным цветом — партии между показанными игроками. Щелчок по партии открывает её, по имени — досье игрока, по заголовку дополнительного показателя — меняет дополнительные показатели, сохраняемые для этого турнира. Стартовые номера следуют рейтингам."
 
@@ -38431,6 +39076,9 @@ msgstr "Для «Качества ходов» нужны проанализир
 
 msgid "“{} {}” is not legal in this position"
 msgstr "«{} {}»: нелегальный ход в этой позиции"
+
+msgid "“{} ” at the start of the line: a heading."
+msgstr "«{} » в начале строки: заголовок."
 
 msgid "“{}.{}” is not a legal move; kept without its moves"
 msgstr "«{}.{}» — нелегальный ход; сохранена без ходов"

@@ -436,7 +436,7 @@ bool App::drawNoveltySheet() {
                 tip(s.engine.empty() ? TR("An engine first: one of the library")
                                      : TR("No position of yours to look at"));
             ImGui::SameLine();
-            if (ImGui::Button(TR("Cancel · Escape"))) {
+            if (ImGui::Button(TR("Cancel · Esc"))) {
                 novelty_sheet_.reset();
                 return true;
             }

@@ -455,7 +455,7 @@ bool App::drawHeadersSheet(std::size_t index) {
         return true;
     }
     ImGui::SameLine();
-    if (ImGui::Button(TR("Cancel · Escape")) || (!typing && ImGui::IsKeyPressed(ImGuiKey_Escape, false)))
+    if (ImGui::Button(TR("Cancel · Esc")) || (!typing && ImGui::IsKeyPressed(ImGuiKey_Escape, false)))
         db_headers_.reset();
     ImGui::TextDisabled("%s", TR("In the background for a large database, with its progress and Cancel; Ctrl+Z then "
                                  "undoes it all at once."));

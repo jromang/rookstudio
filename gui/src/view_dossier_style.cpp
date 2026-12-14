@@ -583,10 +583,10 @@ void App::drawDossierStyle() {
             if (st->events.empty()) {
                 ImGui::TextDisabled("%s", TR("No event named in their games."));
             } else {
-                ImGui::TextDisabled("%s",
-                                    trn("Their events: {}, the most played:", "Their events: {}, the most played:",
-                                        st->event_count, ui::exactCount(st->event_count))
-                                        .c_str());
+                ImGui::TextDisabled(
+                    "%s", st->event_count == 1
+                              ? TR("Their only event:")
+                              : trf("Their events: {}, the most played:", ui::exactCount(st->event_count)).c_str());
                 for (std::size_t i = 0; i < st->events.size() && i < 5; ++i) {
                     const auto& e = st->events[i];
                     line("event", i, e,

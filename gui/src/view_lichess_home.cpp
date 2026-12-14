@@ -35,8 +35,9 @@ const char* speedName(std::string_view key) {
 std::string agoText(int64_t then) {
     const auto seconds = static_cast<int64_t>(std::time(nullptr)) - then;
     if (seconds < 60) return TR("just now");
-    if (seconds < 3600) return trf("{} min ago", seconds / 60);
-    if (seconds < 86400) return trf("{} h ago", seconds / 3600);
+    // Plural messages, as the Theory tab's: a language agrees them with the number.
+    if (seconds < 3600) return trn("{} min ago", "{} min ago", static_cast<uint64_t>(seconds / 60), seconds / 60);
+    if (seconds < 86400) return trn("{} h ago", "{} h ago", static_cast<uint64_t>(seconds / 3600), seconds / 3600);
     return ui::dayText(then);
 }
 
